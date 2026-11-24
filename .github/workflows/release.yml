@@ -1,1160 +1,228 @@
 name: Release
 
+# Ported from PNut-TS's release workflow so the two compilers ship the same way:
+# the same six platforms, the same package names
+#   pnut-fusion-<platform>-<packed version>.zip   (1.0.3 -> 010003)
+# each holding a pnut_fusion/ folder with the binary and its documents, macOS as
+# a signed and notarized DMG inside the zip, a checksums file, and a release
+# body taken from CHANGELOG.md. The build is a Go cross-compile in place of pkg.
+
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (skip release creation)'
+        type: boolean
+        default: false
 
+# Least privilege: every job reads; only the release job writes (it creates the release).
 permissions:
-  contents: write
+  contents: read
+
+env:
+  # Same Go as the dev container and ci.yml. Bump them together.
+  GO_VERSION: '1.27'
+  # The command's main package and the name its binary ships under. Change both
+  # here if the layout differs; the build fails clearly if MAIN_PACKAGE is absent.
+  MAIN_PACKAGE: ./cmd/pnut-fusion
+  BINARY_NAME: pnut-fusion
 
 jobs:
-  # Build Linux AMD64 with CGO (native OCR)
-  build-linux-amd64:
-    name: Build & Test Linux AMD64
+  # Build all platform binaries
+  build:
+    name: Build Packages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Get version
-        id: version
-        run: echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      # Native (no qemu): this runner is amd64, so Dockerfile.static builds the
-      # amd64 static binary directly. The fully static binary carries its own
-      # Leptonica/Tesseract + embedded tessdata, so no apt libtesseract-dev /
-      # libleptonica-dev and no host-side tessdata download are needed.
-      - name: Build Linux AMD64 static binary
-        run: |
-          docker buildx build \
-            -f Dockerfile.static \
-            --target export-binaries \
-            --build-arg VERSION="${{ steps.version.outputs.VERSION }}" \
-            --build-arg BUILD_TIME="$(date -u +"%Y-%m-%d %H:%M:%S UTC")" \
-            --build-arg GIT_COMMIT="$(git rev-parse --short HEAD)" \
-            -o type=local,dest=build-out \
-            .
-          mv build-out/image-tools-mcp "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64"
-          chmod +x "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64"
-
-      # Protection point: fail the build if the binary is not fully static.
-      - name: Assert static binary
-        run: |
-          BIN="image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64"
-          ldd "$BIN" 2>&1 | grep -q "not a dynamic executable" \
-            || { echo "ERROR: $BIN is dynamically linked"; ldd "$BIN"; exit 1; }
-          file "$BIN" | grep -q "statically linked" \
-            || { echo "ERROR: file does not report statically linked"; file "$BIN"; exit 1; }
-          echo "OK: $BIN is statically linked"
-
-      - name: Smoke test - Version
-        run: |
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64 --version
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64 --version | grep -q "${{ steps.version.outputs.VERSION }}"
-
-      - name: Smoke test - MCP tools/list
-        run: |
-          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | \
-            timeout 5 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64 | \
-            grep -q "image_load"
-
-      - name: Smoke test - Image operations
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-
-          # Test image_load
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_load\",\"arguments\":{\"path\":\"${TEST_IMAGE}\"}}}" | \
-            timeout 10 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64 | head -50)
-          echo "image_load response: $RESPONSE"
-          echo "$RESPONSE" | grep -q width || { echo "ERROR: width not found"; exit 1; }
-          echo "OK: image_load returned width"
-
-          # Test image_sample_color
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"image_sample_color\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"x\":10,\"y\":10}}}" | \
-            timeout 10 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64 | head -50)
-          echo "image_sample_color response: $RESPONSE"
-          echo "$RESPONSE" | grep -q hex || { echo "ERROR: hex not found"; exit 1; }
-          echo "OK: image_sample_color returned hex"
-
-      - name: Smoke test - OCR (should work with embedded tesseract)
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_ocr_full\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"language\":\"eng\"}}}" | \
-            timeout 30 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-amd64 | head -50)
-          echo "OCR Response: $RESPONSE"
-          # Should NOT contain "tesseract not found"
-          if echo "$RESPONSE" | grep -q "tesseract not found"; then
-            echo "ERROR: OCR should work on Linux with embedded tesseract"
-            exit 1
-          fi
-
-      - name: Upload Linux AMD64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-linux-amd64
-          path: image-tools-mcp-v*-linux-amd64
-          retention-days: 1
-
-  # Build Linux ARM64 with CGO (native OCR)
-  # Public repo has access to ARM64 runners
-  build-linux-arm64:
-    name: Build & Test Linux ARM64
-    runs-on: ubuntu-24.04-arm
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Get version
-        id: version
-        run: echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      # Native (no qemu): this runner is arm64, so Dockerfile.static builds the
-      # arm64 static binary directly. The fully static binary carries its own
-      # Leptonica/Tesseract + embedded tessdata, so no apt libtesseract-dev /
-      # libleptonica-dev and no host-side tessdata download are needed.
-      - name: Build Linux ARM64 static binary
-        run: |
-          docker buildx build \
-            -f Dockerfile.static \
-            --target export-binaries \
-            --build-arg VERSION="${{ steps.version.outputs.VERSION }}" \
-            --build-arg BUILD_TIME="$(date -u +"%Y-%m-%d %H:%M:%S UTC")" \
-            --build-arg GIT_COMMIT="$(git rev-parse --short HEAD)" \
-            -o type=local,dest=build-out \
-            .
-          mv build-out/image-tools-mcp "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64"
-          chmod +x "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64"
-
-      # Protection point: fail the build if the binary is not fully static.
-      - name: Assert static binary
-        run: |
-          BIN="image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64"
-          ldd "$BIN" 2>&1 | grep -q "not a dynamic executable" \
-            || { echo "ERROR: $BIN is dynamically linked"; ldd "$BIN"; exit 1; }
-          file "$BIN" | grep -q "statically linked" \
-            || { echo "ERROR: file does not report statically linked"; file "$BIN"; exit 1; }
-          echo "OK: $BIN is statically linked"
-
-      - name: Smoke test - Version
-        run: |
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64 --version
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64 --version | grep -q "${{ steps.version.outputs.VERSION }}"
-
-      - name: Smoke test - MCP tools/list
-        run: |
-          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | \
-            timeout 5 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64 | \
-            grep -q "image_load"
-
-      - name: Smoke test - Image operations
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-
-          # Test image_load
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_load\",\"arguments\":{\"path\":\"${TEST_IMAGE}\"}}}" | \
-            timeout 10 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64 | head -50)
-          echo "image_load response: $RESPONSE"
-          echo "$RESPONSE" | grep -q width || { echo "ERROR: width not found"; exit 1; }
-          echo "OK: image_load returned width"
-
-          # Test image_sample_color
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"image_sample_color\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"x\":10,\"y\":10}}}" | \
-            timeout 10 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64 | head -50)
-          echo "image_sample_color response: $RESPONSE"
-          echo "$RESPONSE" | grep -q hex || { echo "ERROR: hex not found"; exit 1; }
-          echo "OK: image_sample_color returned hex"
-
-      - name: Smoke test - OCR (should work with embedded tesseract)
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_ocr_full\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"language\":\"eng\"}}}" | \
-            timeout 30 ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-linux-arm64 | head -50)
-          echo "OCR Response: $RESPONSE"
-          # Should NOT contain "tesseract not found"
-          if echo "$RESPONSE" | grep -q "tesseract not found"; then
-            echo "ERROR: OCR should work on Linux with embedded tesseract"
-            exit 1
-          fi
-
-      - name: Upload Linux ARM64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-linux-arm64
-          path: image-tools-mcp-v*-linux-arm64
-          retention-days: 1
-
-  # Build and test macOS AMD64
-  build-darwin-amd64:
-    name: Build & Test macOS AMD64
-    runs-on: macos-15-large  # Intel Mac (macos-13 retired, using macos-15-large for Intel)
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.25'
+          go-version: ${{ env.GO_VERSION }}
 
-      - name: Get version
+      # The tag is the version: there is no package.json to check it against.
+      # A -testN / -rcN / -beta / -alpha suffix marks a pre-release, and the
+      # packed form in the file names comes from the base version.
+      - name: Get version from tag
         id: version
-        run: echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      - name: Build macOS AMD64 binary
         run: |
-          LDFLAGS="-s -w"
-          LDFLAGS="${LDFLAGS} -X 'main.Version=${{ steps.version.outputs.VERSION }}'"
-          LDFLAGS="${LDFLAGS} -X 'main.BuildTime=$(date -u +"%Y-%m-%d %H:%M:%S UTC")'"
-          LDFLAGS="${LDFLAGS} -X 'main.GitCommit=$(git rev-parse --short HEAD)'"
-
-          CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build \
-            -ldflags="${LDFLAGS}" \
-            -o "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-amd64" \
-            ./cmd/image-mcp
-
-      - name: Smoke test - Version
-        run: |
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-amd64 --version
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-amd64 --version | grep -q "${{ steps.version.outputs.VERSION }}"
-
-      - name: Smoke test - MCP tools/list
-        run: |
-          # Use perl for timeout on macOS (no gtimeout/timeout available)
-          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | \
-            perl -e 'alarm 10; exec @ARGV' ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-amd64 | \
-            head -100 | grep -q "image_load"
-
-      - name: Smoke test - Image operations
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-
-          # Test image_load
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_load\",\"arguments\":{\"path\":\"${TEST_IMAGE}\"}}}" | \
-            ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-amd64 2>&1 | head -50)
-          echo "image_load response: $RESPONSE"
-          echo "$RESPONSE" | grep -q width || { echo "ERROR: width not found"; exit 1; }
-          echo "OK: image_load returned width"
-
-          # Test image_sample_color
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"image_sample_color\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"x\":10,\"y\":10}}}" | \
-            ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-amd64 2>&1 | head -50)
-          echo "image_sample_color response: $RESPONSE"
-          echo "$RESPONSE" | grep -q hex || { echo "ERROR: hex not found"; exit 1; }
-          echo "OK: image_sample_color returned hex"
-
-      - name: Smoke test - OCR (should return install instructions)
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_ocr_full\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"language\":\"eng\"}}}" | \
-            ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-amd64 2>&1 | head -50)
-          echo "OCR Response: $RESPONSE"
-          # Should contain "tesseract not found" or "brew install"
-          if echo "$RESPONSE" | grep -qE "tesseract not found|brew install"; then
-            echo "OK: OCR correctly reports tesseract not installed"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG_VERSION="${GITHUB_REF#refs/tags/v}"
           else
-            echo "ERROR: OCR should report tesseract not found on macOS without tesseract"
+            # workflow_dispatch from a branch: a dry-run style build.
+            TAG_VERSION="0.0.0-dev"
+          fi
+          VERSION=$(echo "$TAG_VERSION" | sed -E 's/-(test|rc|beta|alpha|dev)[0-9]*$//')
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "ERROR: tag version '${TAG_VERSION}' is not MAJOR.MINOR.PATCH[-suffix]" >&2
             exit 1
           fi
+          PACKED_VERSION=$(echo "$VERSION" | awk -F. '{printf "%02d%02d%02d", $1, $2, $3}')
+          echo "TAG_VERSION=${TAG_VERSION}" >> $GITHUB_OUTPUT
+          echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
+          echo "PACKED_VERSION=${PACKED_VERSION}" >> $GITHUB_OUTPUT
+          echo "Tag version: ${TAG_VERSION}  Base: ${VERSION}  Packed: ${PACKED_VERSION}"
 
-      - name: Upload macOS AMD64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-darwin-amd64
-          path: image-tools-mcp-v*-darwin-amd64
-          retention-days: 1
+      - name: Run tests
+        run: go test -race ./...
 
-  # Build and test macOS ARM64
-  build-darwin-arm64:
-    name: Build & Test macOS ARM64
-    runs-on: macos-latest  # ARM64 Mac
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.25'
-
-      - name: Get version
-        id: version
-        run: echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      - name: Build macOS ARM64 binary
-        run: |
-          LDFLAGS="-s -w"
-          LDFLAGS="${LDFLAGS} -X 'main.Version=${{ steps.version.outputs.VERSION }}'"
-          LDFLAGS="${LDFLAGS} -X 'main.BuildTime=$(date -u +"%Y-%m-%d %H:%M:%S UTC")'"
-          LDFLAGS="${LDFLAGS} -X 'main.GitCommit=$(git rev-parse --short HEAD)'"
-
-          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build \
-            -ldflags="${LDFLAGS}" \
-            -o "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-arm64" \
-            ./cmd/image-mcp
-
-      - name: Smoke test - Version
-        run: |
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-arm64 --version
-          ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-arm64 --version | grep -q "${{ steps.version.outputs.VERSION }}"
-
-      - name: Smoke test - MCP tools/list
-        run: |
-          # Use perl for timeout on macOS (no gtimeout/timeout available)
-          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | \
-            perl -e 'alarm 10; exec @ARGV' ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-arm64 | \
-            head -100 | grep -q "image_load"
-
-      - name: Smoke test - Image operations
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-
-          # Test image_load
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_load\",\"arguments\":{\"path\":\"${TEST_IMAGE}\"}}}" | \
-            ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-arm64 2>&1 | head -50)
-          echo "image_load response: $RESPONSE"
-          echo "$RESPONSE" | grep -q width || { echo "ERROR: width not found"; exit 1; }
-          echo "OK: image_load returned width"
-
-          # Test image_sample_color
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"image_sample_color\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"x\":10,\"y\":10}}}" | \
-            ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-arm64 2>&1 | head -50)
-          echo "image_sample_color response: $RESPONSE"
-          echo "$RESPONSE" | grep -q hex || { echo "ERROR: hex not found"; exit 1; }
-          echo "OK: image_sample_color returned hex"
-
-      - name: Smoke test - OCR (should return install instructions)
-        run: |
-          TEST_IMAGE="$(pwd)/testdata/simple_diagram.png"
-          RESPONSE=$(echo "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"image_ocr_full\",\"arguments\":{\"path\":\"${TEST_IMAGE}\",\"language\":\"eng\"}}}" | \
-            ./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-darwin-arm64 2>&1 | head -50)
-          echo "OCR Response: $RESPONSE"
-          # Should contain "tesseract not found" or "brew install"
-          if echo "$RESPONSE" | grep -qE "tesseract not found|brew install"; then
-            echo "OK: OCR correctly reports tesseract not installed"
-          else
-            echo "ERROR: OCR should report tesseract not found on macOS without tesseract"
-            exit 1
-          fi
-
-      - name: Upload macOS ARM64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-darwin-arm64
-          path: image-tools-mcp-v*-darwin-arm64
-          retention-days: 1
-
-  # Build and test Windows AMD64
-  build-windows-amd64:
-    name: Build & Test Windows AMD64
-    runs-on: windows-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.25'
-
-      - name: Get version
-        id: version
-        shell: bash
-        run: echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      - name: Build Windows AMD64 binary
-        shell: bash
-        run: |
-          LDFLAGS="-s -w"
-          LDFLAGS="${LDFLAGS} -X 'main.Version=${{ steps.version.outputs.VERSION }}'"
-          LDFLAGS="${LDFLAGS} -X 'main.BuildTime=$(date -u +"%Y-%m-%d %H:%M:%S UTC")'"
-          LDFLAGS="${LDFLAGS} -X 'main.GitCommit=$(git rev-parse --short HEAD)'"
-
-          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build \
-            -ldflags="${LDFLAGS}" \
-            -o "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-amd64.exe" \
-            ./cmd/image-mcp
-
-      - name: Smoke test - Version
-        shell: pwsh
-        run: |
-          $output = & "./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-amd64.exe" --version 2>&1 | Out-String
-          Write-Host "Version output: $output"
-          if ($output -notlike "*${{ steps.version.outputs.VERSION }}*") {
-            throw "Version mismatch: expected ${{ steps.version.outputs.VERSION }} in output"
-          }
-
-      - name: Smoke test - MCP tools/list
-        shell: pwsh
-        run: |
-          $response = '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | & "./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-amd64.exe"
-          Write-Host $response
-          if ($response -notmatch "image_load") {
-            throw "tools/list failed"
-          }
-
-      - name: Smoke test - Image operations
-        shell: pwsh
-        run: |
-          $testImage = (Get-Location).Path + "/testdata/simple_diagram.png"
-          $testImage = $testImage -replace '\\', '/'
-
-          # Test image_load
-          $json = '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"image_load","arguments":{"path":"' + $testImage + '"}}}'
-          $response = ($json | & "./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-amd64.exe") | Out-String
-          Write-Host "image_load response: $response"
-          if ($response -notmatch 'width') {
-            throw "image_load failed - width not found in response"
-          }
-
-          # Test image_sample_color
-          $json = '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"image_sample_color","arguments":{"path":"' + $testImage + '","x":10,"y":10}}}'
-          $response = ($json | & "./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-amd64.exe") | Out-String
-          Write-Host "image_sample_color response: $response"
-          if ($response -notmatch 'hex') {
-            throw "image_sample_color failed - hex not found in response"
-          }
-
-      - name: Smoke test - OCR (should return install instructions)
-        shell: pwsh
-        run: |
-          $testImage = (Get-Location).Path + "/testdata/simple_diagram.png"
-          $testImage = $testImage -replace '\\', '/'
-          $json = '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"image_ocr_full","arguments":{"path":"' + $testImage + '","language":"eng"}}}'
-          $response = ($json | & "./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-amd64.exe") | Out-String
-          Write-Host "OCR response: $response"
-          if ($response -match "tesseract not found" -or $response -match "UB-Mannheim") {
-            Write-Host "OK: OCR correctly reports tesseract not installed"
-          } else {
-            throw "OCR should report tesseract not found on Windows without tesseract"
-          }
-
-      - name: Upload Windows AMD64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-windows-amd64
-          path: image-tools-mcp-v*-windows-amd64.exe
-          retention-days: 1
-
-  # Build and test Windows ARM64
-  build-windows-arm64:
-    name: Build & Test Windows ARM64
-    runs-on: windows-latest  # Cross-compile, can't run native tests
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.25'
-
-      - name: Get version
-        id: version
-        shell: bash
-        run: echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      - name: Build Windows ARM64 binary
-        shell: bash
-        run: |
-          LDFLAGS="-s -w"
-          LDFLAGS="${LDFLAGS} -X 'main.Version=${{ steps.version.outputs.VERSION }}'"
-          LDFLAGS="${LDFLAGS} -X 'main.BuildTime=$(date -u +"%Y-%m-%d %H:%M:%S UTC")'"
-          LDFLAGS="${LDFLAGS} -X 'main.GitCommit=$(git rev-parse --short HEAD)'"
-
-          CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build \
-            -ldflags="${LDFLAGS}" \
-            -o "image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-arm64.exe" \
-            ./cmd/image-mcp
-
-      - name: Verify binary was created
-        shell: pwsh
-        run: |
-          if (!(Test-Path "./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-arm64.exe")) {
-            throw "Binary was not created"
-          }
-          $size = (Get-Item "./image-tools-mcp-v${{ steps.version.outputs.VERSION }}-windows-arm64.exe").Length
-          Write-Host "Binary size: $size bytes"
-          if ($size -lt 1000000) {
-            throw "Binary seems too small"
-          }
-
-      # Note: Cannot run ARM64 binary on AMD64 runner
-      # The binary will be tested by the user on actual ARM64 Windows
-
-      - name: Upload Windows ARM64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-windows-arm64
-          path: image-tools-mcp-v*-windows-arm64.exe
-          retention-days: 1
-
-  # Assemble container-tools package (only after all builds pass)
-  # Follows Container Tools MCP Integration Guide specification
-  assemble-package:
-    name: Assemble Container Tools Package
-    runs-on: ubuntu-latest
-    needs:
-      - build-linux-amd64
-      - build-linux-arm64
-      - build-darwin-amd64
-      - build-darwin-arm64
-      - build-windows-amd64
-      - build-windows-arm64
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Get version
-        id: version
-        run: echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      - name: Download all binaries
-        uses: actions/download-artifact@v4
-        with:
-          path: binaries/
-          pattern: binary-*
-          merge-multiple: true
-
-      - name: List downloaded binaries
-        run: ls -la binaries/
-
-      - name: Create container-tools package structure
-        run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
-          # Package naming per Integration Guide
-          PACKAGE_NAME="container-tools-image-tools-mcp-v${VERSION}"
-          MCP_NAME="image-tools-mcp"
-
-          # Directory structure:
-          #   package-name/
-          #   └── image-tools-mcp/        # MCP's territory (all content here)
-          #       ├── bin/
-          #       │   ├── image-tools-mcp (launcher)
-          #       │   └── platforms/
-          #       ├── install.sh
-          #       ├── LICENSE
-          #       ├── CHANGELOG.md
-          #       ├── README.md
-          #       └── VERSION_MANIFEST.txt
-
-          mkdir -p "${PACKAGE_NAME}/${MCP_NAME}/bin/platforms"
-
-          # Copy all binaries to platforms directory
-          cp binaries/* "${PACKAGE_NAME}/${MCP_NAME}/bin/platforms/"
-          chmod +x "${PACKAGE_NAME}/${MCP_NAME}/bin/platforms"/*
-
-          # Copy LICENSE and CHANGELOG
-          cp LICENSE "${PACKAGE_NAME}/${MCP_NAME}/"
-          cp CHANGELOG.md "${PACKAGE_NAME}/${MCP_NAME}/"
-
-          echo "PACKAGE_NAME=${PACKAGE_NAME}" >> $GITHUB_ENV
-
-      - name: Create universal launcher
+      # Pure Go, so all six targets cross-compile from this one runner.
+      # -X main.version receives the tag version; declare `var version = "dev"`
+      # in package main to use it (the linker ignores -X for a missing variable).
+      - name: Build standalone executables
         env:
-          PACKAGE_NAME: ${{ env.PACKAGE_NAME }}
+          CGO_ENABLED: 0
         run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
-          MCP_NAME="image-tools-mcp"
-          LAUNCHER_FILE="${PACKAGE_NAME}/${MCP_NAME}/bin/${MCP_NAME}"
+          if [ ! -d "${MAIN_PACKAGE}" ]; then
+            echo "ERROR: main package '${MAIN_PACKAGE}' not found; set MAIN_PACKAGE at the top of release.yml" >&2
+            exit 1
+          fi
+          VERSION="${{ steps.version.outputs.TAG_VERSION }}"
+          mkdir -p pkgs
+          for platform in win-x64 win-arm64 linux-x64 linux-arm64 macos-x64 macos-arm64; do
+            case "$platform" in
+              win-*)   GOOS=windows ;;
+              linux-*) GOOS=linux ;;
+              macos-*) GOOS=darwin ;;
+            esac
+            case "$platform" in
+              *-x64)   GOARCH=amd64 ;;
+              *-arm64) GOARCH=arm64 ;;
+            esac
+            EXT=""; [ "$GOOS" = windows ] && EXT=".exe"
+            echo "Building ${platform} (${GOOS}/${GOARCH})"
+            GOOS=$GOOS GOARCH=$GOARCH go build -trimpath \
+              -ldflags="-s -w -X main.version=${VERSION}" \
+              -o "pkgs/${BINARY_NAME}-${platform}${EXT}" "${MAIN_PACKAGE}"
+          done
+          echo "Built packages:"
+          ls -la pkgs/
 
-          # Write launcher script (using quoted heredoc to preserve content)
-          cat > "$LAUNCHER_FILE" << 'LAUNCHEREOF'
-          #!/usr/bin/env bash
-          #
-          # Universal launcher for image-tools-mcp
-          # Auto-detects OS, architecture, and container environment
-          #
-          set -e
-
-          LAUNCHER_VERSION="__VERSION__"
-          MCP_NAME="image-tools-mcp"
-
-          # Resolve the real path of this script, following symlinks
-          # This is needed when the launcher is invoked via /opt/container-tools/bin/ symlink
-          resolve_script_path() {
-              local script="${BASH_SOURCE[0]}"
-              while [ -L "$script" ]; do
-                  local script_dir="$(cd "$(dirname "$script")" && pwd)"
-                  script="$(readlink "$script")"
-                  # If relative symlink, resolve it relative to the symlink's directory
-                  [[ "$script" != /* ]] && script="$script_dir/$script"
-              done
-              cd "$(dirname "$script")" && pwd
-          }
-
-          BIN_DIR="$(resolve_script_path)"
-          PLATFORMS_DIR="${BIN_DIR}/platforms"
-
-          # Debug mode
-          debug() {
-              if [ -n "${IMAGE_TOOLS_MCP_DEBUG}" ]; then
-                  echo "[DEBUG] $*" >&2
-              fi
-          }
-
-          # Container detection
-          is_container() {
-              [ -f /.dockerenv ] && return 0
-              [ -n "${CONTAINER}" ] && return 0
-              [ -f /proc/1/cgroup ] && grep -qE 'docker|containerd|podman|kubernetes' /proc/1/cgroup 2>/dev/null && return 0
-              return 1
-          }
-
-          # Architecture detection
-          detect_arch() {
-              case "$(uname -m)" in
-                  x86_64|amd64) echo "amd64" ;;
-                  aarch64|arm64) echo "arm64" ;;
-                  *) echo "unknown" ;;
-              esac
-          }
-
-          # OS detection
-          detect_os() {
-              case "$(uname -s | tr '[:upper:]' '[:lower:]')" in
-                  darwin) echo "darwin" ;;
-                  linux) echo "linux" ;;
-                  mingw*|msys*|cygwin*) echo "windows" ;;
-                  *) echo "unknown" ;;
-              esac
-          }
-
-          # Binary selection
-          select_binary() {
-              local os=$(detect_os)
-              local arch=$(detect_arch)
-              local suffix=""
-
-              # Always use Linux binary in containers
-              if is_container; then
-                  debug "Container detected, using Linux binary"
-                  os="linux"
-              fi
-
-              if [ "$os" = "windows" ]; then
-                  suffix=".exe"
-              fi
-
-              local binary="${PLATFORMS_DIR}/${MCP_NAME}-v${LAUNCHER_VERSION}-${os}-${arch}${suffix}"
-
-              debug "OS: ${os}, Arch: ${arch}, Container: $(is_container && echo yes || echo no)"
-              debug "Selected binary: ${binary}"
-
-              if [ ! -f "$binary" ]; then
-                  echo "ERROR: Binary not found: ${binary}" >&2
-                  echo "Available binaries:" >&2
-                  ls -1 "${PLATFORMS_DIR}/" >&2
-                  exit 1
-              fi
-
-              echo "$binary"
-          }
-
-          # Execute
-          exec "$(select_binary)" "$@"
-          LAUNCHEREOF
-
-          # Strip the leading indentation (10 spaces) that YAML required
-          sed -i 's/^          //' "$LAUNCHER_FILE"
-          sed -i "s/__VERSION__/${VERSION}/g" "$LAUNCHER_FILE"
-          chmod +x "$LAUNCHER_FILE"
-
-      - name: Create install script
+      - name: Prepare package contents
         run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
-          MCP_NAME="image-tools-mcp"
-          INSTALL_FILE="${PACKAGE_NAME}/${MCP_NAME}/install.sh"
+          PACKED_VERSION="${{ steps.version.outputs.PACKED_VERSION }}"
 
-          # Per Integration Guide Section 8 - Full installer template
-          # Content is indented for YAML, will strip leading spaces
-          cat > "$INSTALL_FILE" << 'INSTALLEOF'
-          #!/bin/bash
-          #
-          # image-tools-mcp installer for container-tools
-          #
-          # Usage:
-          #   ./install.sh [OPTIONS] [target-dir]
-          #
-          # Options:
-          #   --target DIR    Install to DIR (default: /opt/container-tools)
-          #   --uninstall     Remove/rollback image-tools-mcp from container-tools
-          #   --help          Show this help
-          #
-          # Default target: /opt/container-tools
-          #
+          for platform in win-x64 win-arm64 linux-x64 linux-arm64 macos-x64 macos-arm64; do
+            PKG="packages/pnut-fusion-${platform}-${PACKED_VERSION}/pnut_fusion"
+            mkdir -p "$PKG"
 
-          set -e
+            # This list is the authority for what ships in a release. A missing
+            # file is a hard failure: a release must not publish without its docs.
+            for doc in README.md CHANGELOG.md AUTHORS CommandLine.md Preprocessor.md copyright; do
+              if [ ! -f "${doc}" ]; then
+                echo "ERROR: required package document '${doc}' not found" >&2
+                exit 1
+              fi
+              cp "${doc}" "$PKG/"
+            done
+            cp LICENSE.txt "$PKG/" 2>/dev/null || cp LICENSE "$PKG/LICENSE.txt"
 
-          YOUR_MCP="image-tools-mcp"
-          VERSION="__VERSION__"
-
-          # Colors
-          GREEN='\033[0;32m'
-          YELLOW='\033[1;33m'
-          RED='\033[0;31m'
-          BLUE='\033[0;34m'
-          NC='\033[0m'
-
-          info() { echo -e "${GREEN}[INFO]${NC} $1"; }
-          warn() { echo -e "${YELLOW}[WARN]${NC} $1"; }
-          error() { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
-
-          # Parse arguments
-          UNINSTALL=false
-          TARGET="/opt/container-tools"
-
-          while [[ $# -gt 0 ]]; do
-              case $1 in
-                  --uninstall)
-                      UNINSTALL=true
-                      shift
-                      ;;
-                  --target)
-                      TARGET="$2"
-                      shift 2
-                      ;;
-                  --help|-h)
-                      head -20 "$0" | tail -15
-                      exit 0
-                      ;;
-                  *)
-                      TARGET="$1"
-                      shift
-                      ;;
-              esac
+            if [[ "$platform" == win-* ]]; then
+              cp "pkgs/${BINARY_NAME}-${platform}.exe" "$PKG/${BINARY_NAME}.exe"
+            else
+              cp "pkgs/${BINARY_NAME}-${platform}" "$PKG/${BINARY_NAME}"
+              chmod +x "$PKG/${BINARY_NAME}"
+            fi
           done
 
-          # Check for sudo if needed
-          need_sudo() {
-              if [ -w "$TARGET" ] 2>/dev/null || [ -w "$(dirname "$TARGET")" ] 2>/dev/null; then
-                  echo ""
-              else
-                  echo "sudo"
-              fi
-          }
-          SUDO=$(need_sudo)
-
-          # Get script directory (install.sh is inside the MCP folder)
-          SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-          #
-          # PLATFORM DETECTION
-          #
-          detect_platform() {
-              local os=$(uname -s | tr '[:upper:]' '[:lower:]')
-              local arch=$(uname -m)
-              case "$arch" in
-                  x86_64|amd64) arch="amd64" ;;
-                  aarch64|arm64) arch="arm64" ;;
-                  *) arch="unknown" ;;
-              esac
-              echo "${os}-${arch}"
-          }
-
-          #
-          # LEGACY CLEANUP (migrate from hooks-dispatcher pattern)
-          #
-          cleanup_legacy_hooks() {
-              # Remove obsolete hooks-dispatcher if no other MCPs use hooks.d
-              if [ -f "$TARGET/etc/hooks-dispatcher.sh" ]; then
-                  local hooks_d_count=0
-                  if [ -d "$TARGET/etc/hooks.d" ]; then
-                      hooks_d_count=$(find "$TARGET/etc/hooks.d" -type f -name "*.sh" 2>/dev/null | wc -l)
-                  fi
-
-                  if [ "$hooks_d_count" -eq 0 ]; then
-                      $SUDO rm -f "$TARGET/etc/hooks-dispatcher.sh"
-                      $SUDO rm -rf "$TARGET/etc/hooks.d"
-                      info "Cleaned up obsolete hooks-dispatcher"
-                  fi
-              fi
-
-              # Remove old hook format from mcp.json (hooks key doesn't belong there)
-              if [ -f "$TARGET/etc/mcp.json" ] && command -v jq &> /dev/null; then
-                  if jq -e '.hooks' "$TARGET/etc/mcp.json" > /dev/null 2>&1; then
-                      $SUDO jq 'del(.hooks)' "$TARGET/etc/mcp.json" > "/tmp/mcp.json.tmp"
-                      $SUDO mv "/tmp/mcp.json.tmp" "$TARGET/etc/mcp.json"
-                      info "Removed obsolete hooks from mcp.json"
-                  fi
-              fi
-          }
-
-          #
-          # UNINSTALL / ROLLBACK
-          #
-          if [ "$UNINSTALL" = true ]; then
-              info "Uninstalling $YOUR_MCP from $TARGET..."
-
-              # Check if we have a prior installation to roll back to
-              if [ -d "$TARGET/$YOUR_MCP/backup/prior" ]; then
-                  info "Prior installation found - performing rollback..."
-
-                  # 1. Move prior installation to temp location
-                  $SUDO mv "$TARGET/$YOUR_MCP/backup/prior" "/tmp/$YOUR_MCP-restore"
-
-                  # 2. Remove current installation
-                  $SUDO rm -rf "$TARGET/$YOUR_MCP"
-
-                  # 3. Restore prior installation from temp
-                  $SUDO mv "/tmp/$YOUR_MCP-restore" "$TARGET/$YOUR_MCP"
-                  info "Restored prior installation"
-
-                  # 4. Rollback mcp.json entry (merge prior entry into current mcp.json)
-                  PRIOR_MCP_JSON="$TARGET/$YOUR_MCP/backup/mcp.json-prior"
-                  CURRENT_MCP_JSON="$TARGET/etc/mcp.json"
-
-                  if [ -f "$PRIOR_MCP_JSON" ] && command -v jq &> /dev/null; then
-                      PRIOR_ENTRY=$($SUDO cat "$PRIOR_MCP_JSON" | jq ".mcpServers[\"$YOUR_MCP\"]")
-
-                      if [ "$PRIOR_ENTRY" != "null" ]; then
-                          $SUDO jq --argjson entry "$PRIOR_ENTRY" \
-                             ".mcpServers[\"$YOUR_MCP\"] = \$entry" \
-                             "$CURRENT_MCP_JSON" > "/tmp/mcp.json.tmp"
-                          $SUDO mv "/tmp/mcp.json.tmp" "$CURRENT_MCP_JSON"
-                          info "Rolled back mcp.json entry to prior version"
-                      fi
-                  fi
-
-                  # 5. Update symlink to point to restored version
-                  case "$OSTYPE" in
-                      msys*|cygwin*|win32*) ;;
-                      *)
-                          $SUDO rm -f "$TARGET/bin/$YOUR_MCP"
-                          $SUDO ln -sf "../$YOUR_MCP/bin/$YOUR_MCP" "$TARGET/bin/$YOUR_MCP"
-                          ;;
-                  esac
-
-                  info "Rollback complete - restored prior version"
-              else
-                  info "No prior installation - performing full removal..."
-
-                  # Remove our directory
-                  $SUDO rm -rf "$TARGET/$YOUR_MCP"
-
-                  # Remove our symlink
-                  $SUDO rm -f "$TARGET/bin/$YOUR_MCP"
-
-                  # Remove our entry from mcp.json
-                  if command -v jq &> /dev/null && [ -f "$TARGET/etc/mcp.json" ]; then
-                      $SUDO jq "del(.mcpServers[\"$YOUR_MCP\"])" \
-                         "$TARGET/etc/mcp.json" > "/tmp/mcp.json.tmp"
-                      $SUDO mv "/tmp/mcp.json.tmp" "$TARGET/etc/mcp.json"
-                      info "Removed $YOUR_MCP from mcp.json"
-                  fi
-
-                  info "Uninstall complete"
-              fi
-              exit 0
-          fi
-
-          #
-          # INSTALL
-          #
-
-          # Check if already up to date (skip-if-identical optimization)
-          PLATFORM=$(detect_platform)
-          SOURCE_BIN=$(find "$SCRIPT_DIR/bin/platforms" -name "*-${PLATFORM}" -o -name "*-${PLATFORM}.exe" 2>/dev/null | head -1)
-          DEST_BIN=$(find "$TARGET/$YOUR_MCP/bin/platforms" -name "*-${PLATFORM}" -o -name "*-${PLATFORM}.exe" 2>/dev/null | head -1)
-
-          if [ -n "$SOURCE_BIN" ] && [ -n "$DEST_BIN" ]; then
-              SOURCE_MD5=$(md5sum "$SOURCE_BIN" 2>/dev/null | awk '{print $1}')
-              DEST_MD5=$(md5sum "$DEST_BIN" 2>/dev/null | awk '{print $1}')
-              if [ -n "$SOURCE_MD5" ] && [ "$SOURCE_MD5" = "$DEST_MD5" ]; then
-                  info "Already up to date (${PLATFORM} binary unchanged)"
-                  exit 0
-              fi
-          fi
-
-          echo ""
-          echo "========================================="
-          echo -e "${BLUE}Installing $YOUR_MCP v${VERSION}${NC}"
-          echo "========================================="
-          echo ""
-          info "Target: $TARGET"
-
-          # 1. Create directory structure if first-time install
-          if [ ! -d "$TARGET" ]; then
-              info "Creating container-tools directory structure..."
-              $SUDO mkdir -p "$TARGET/bin"
-              $SUDO mkdir -p "$TARGET/etc"
-          fi
-
-          # Ensure subdirectories exist
-          $SUDO mkdir -p "$TARGET/bin"
-          $SUDO mkdir -p "$TARGET/etc"
-
-          # 2. Backup existing installation (if any) to temp, then install new, then move backup inside
-          PRIOR_TEMP=""
-          if [ -d "$TARGET/$YOUR_MCP" ]; then
-              info "Backing up previous installation..."
-
-              # Backup mcp.json to existing installation (so it travels with the backup)
-              $SUDO mkdir -p "$TARGET/$YOUR_MCP/backup"
-              [ -f "$TARGET/etc/mcp.json" ] && $SUDO cp "$TARGET/etc/mcp.json" "$TARGET/$YOUR_MCP/backup/mcp.json-prior"
-
-              # Move existing installation to temp (removing any old temp backup)
-              $SUDO rm -rf "/tmp/$YOUR_MCP-prior"
-              $SUDO mv "$TARGET/$YOUR_MCP" "/tmp/$YOUR_MCP-prior"
-              PRIOR_TEMP="/tmp/$YOUR_MCP-prior"
-          fi
-
-          # 3. Install MCP directory (SCRIPT_DIR is the MCP folder itself)
-          info "Installing $YOUR_MCP..."
-          $SUDO cp -r "$SCRIPT_DIR" "$TARGET/$YOUR_MCP"
-
-          # 4. Move prior installation into new installation's backup/prior/
-          if [ -n "$PRIOR_TEMP" ] && [ -d "$PRIOR_TEMP" ]; then
-              $SUDO mkdir -p "$TARGET/$YOUR_MCP/backup"
-              $SUDO rm -rf "$TARGET/$YOUR_MCP/backup/prior"
-              $SUDO mv "$PRIOR_TEMP" "$TARGET/$YOUR_MCP/backup/prior"
-              info "Prior installation saved to $YOUR_MCP/backup/prior/"
-          fi
-
-          # 5. Ensure binaries are executable
-          $SUDO chmod +x "$TARGET/$YOUR_MCP/bin/$YOUR_MCP"
-          $SUDO chmod +x "$TARGET/$YOUR_MCP/bin/platforms"/* 2>/dev/null || true
-
-          # 6. Create symlink (Linux/macOS only)
-          case "$OSTYPE" in
-              msys*|cygwin*|win32*)
-                  warn "Windows detected - skipping symlink"
-                  warn "Add $TARGET/$YOUR_MCP/bin to your PATH"
-                  ;;
-              *)
-                  $SUDO ln -sf "../$YOUR_MCP/bin/$YOUR_MCP" "$TARGET/bin/$YOUR_MCP"
-                  info "Created symlink: $TARGET/bin/$YOUR_MCP"
-                  ;;
-          esac
-
-          # 7. Update mcp.json (MCP server definition only)
-          MCP_JSON="$TARGET/etc/mcp.json"
-          YOUR_COMMAND="$TARGET/$YOUR_MCP/bin/$YOUR_MCP"
-
-          if [ ! -f "$MCP_JSON" ]; then
-              info "Creating mcp.json..."
-              $SUDO tee "$MCP_JSON" > /dev/null << MCPEOF
-          {
-            "mcpServers": {
-              "$YOUR_MCP": {
-                "command": "$YOUR_COMMAND",
-                "args": ["--mode", "stdio"]
-              }
-            }
-          }
-          MCPEOF
-          elif command -v jq &> /dev/null; then
-              info "Merging into mcp.json..."
-              $SUDO jq --arg name "$YOUR_MCP" \
-                 --arg cmd "$YOUR_COMMAND" \
-                 '.mcpServers[$name] = {"command": $cmd, "args": ["--mode", "stdio"]}' \
-                 "$MCP_JSON" > "/tmp/mcp.json.tmp"
-              $SUDO mv "/tmp/mcp.json.tmp" "$MCP_JSON"
-          else
-              warn "jq not found - please manually configure mcp.json"
-              warn "Add this to $MCP_JSON under 'mcpServers':"
-              warn '  "'$YOUR_MCP'": {'
-              warn '    "command": "'$YOUR_COMMAND'",'
-              warn '    "args": ["--mode", "stdio"]'
-              warn '  }'
-          fi
-
-          # 8. Clean up legacy hooks-dispatcher pattern (if migrating from old version)
-          cleanup_legacy_hooks
-
-          # 9. Verify installation
-          echo ""
-          info "Verifying installation..."
-          if [ -x "$TARGET/$YOUR_MCP/bin/$YOUR_MCP" ]; then
-              VERSION_OUTPUT=$("$TARGET/$YOUR_MCP/bin/$YOUR_MCP" --version 2>&1 | head -1)
-              info "Installed: $VERSION_OUTPUT"
-          else
-              error "Installation verification failed - launcher not executable"
-          fi
-
-          # Summary
-          echo ""
-          echo "========================================="
-          echo -e "${GREEN}Installation complete!${NC}"
-          echo "========================================="
-          echo ""
-          echo "Installed to: $TARGET/$YOUR_MCP/"
-          echo ""
-          echo -e "${BLUE}Next steps:${NC}"
-          case "$OSTYPE" in
-              msys*|cygwin*|win32*)
-              echo "  1. Add $TARGET/$YOUR_MCP/bin to your PATH"
-              ;;
-          *)
-              echo "  1. Add $TARGET/bin to your PATH (if not already)"
-              ;;
-          esac
-          echo "  2. Restart Claude Code to load the new MCP"
-          echo ""
-          echo -e "${BLUE}Test:${NC}"
-          echo "  $TARGET/$YOUR_MCP/bin/$YOUR_MCP --version"
-          echo ""
-          echo -e "${BLUE}Rollback (if needed):${NC}"
-          echo "  ./install.sh --uninstall"
-          echo ""
-          INSTALLEOF
-
-          sed -i 's/^          //' "$INSTALL_FILE"
-          sed -i "s/__VERSION__/${VERSION}/g" "$INSTALL_FILE"
-          chmod +x "$INSTALL_FILE"
-
-      - name: Create README and manifest
+      - name: Create Windows/Linux ZIP packages
         run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
-          MCP_NAME="image-tools-mcp"
-          README_FILE="${PACKAGE_NAME}/${MCP_NAME}/README.md"
-          MANIFEST_FILE="${PACKAGE_NAME}/${MCP_NAME}/VERSION_MANIFEST.txt"
+          PACKED_VERSION="${{ steps.version.outputs.PACKED_VERSION }}"
+          cd packages
 
-          cat > "$README_FILE" << READMEEOF
-          # Image Tools MCP v${VERSION}
+          for platform in win-x64 win-arm64 linux-x64 linux-arm64; do
+            zip -r "../pnut-fusion-${platform}-${PACKED_VERSION}.zip" "pnut-fusion-${platform}-${PACKED_VERSION}"
+            echo "Created: pnut-fusion-${platform}-${PACKED_VERSION}.zip"
+          done
 
-          MCP server providing image analysis tools for Claude.
-
-          ## Features
-
-          - Image loading and metadata extraction
-          - Color sampling (single point and multi-point)
-          - Dominant color extraction
-          - Image cropping (coordinates and named regions)
-          - Distance measurement
-          - Grid overlay generation
-          - Edge detection
-          - Shape detection (rectangles, circles, lines)
-          - Text region detection
-          - OCR (built-in on Linux; macOS/Windows require Tesseract CLI)
-
-          ## Installation
-
-          Run the installer from the extracted package:
-
-          \`\`\`bash
-          ./image-tools-mcp/install.sh
-          \`\`\`
-
-          Or specify a custom target:
-
-          \`\`\`bash
-          ./image-tools-mcp/install.sh --target /custom/path
-          \`\`\`
-
-          ## Usage
-
-          After installation, the universal launcher is available at:
-
-          \`\`\`bash
-          /opt/container-tools/image-tools-mcp/bin/image-tools-mcp --version
-          \`\`\`
-
-          Or via the symlink:
-
-          \`\`\`bash
-          /opt/container-tools/bin/image-tools-mcp --version
-          \`\`\`
-
-          ## MCP Configuration
-
-          The installer automatically configures \`/opt/container-tools/etc/mcp.json\`.
-
-          Manual configuration (if needed):
-
-          \`\`\`json
-          {
-            "mcpServers": {
-              "image-tools-mcp": {
-                "command": "/opt/container-tools/image-tools-mcp/bin/image-tools-mcp",
-                "args": []
-              }
-            }
-          }
-          \`\`\`
-
-          ## Uninstall / Rollback
-
-          To uninstall or rollback to a prior version:
-
-          \`\`\`bash
-          ./image-tools-mcp/install.sh --uninstall
-          \`\`\`
-
-          If a prior installation exists, it will be restored. Otherwise, the MCP is fully removed.
-
-          ## Build Info
-
-          - Version: ${VERSION}
-          - Git Commit: $(git rev-parse --short HEAD)
-          - Build Date: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
-          READMEEOF
-          sed -i 's/^          //' "$README_FILE"
-
-          cat > "$MANIFEST_FILE" << MANIFESTEOF
-          Package: ${MCP_NAME}
-          Version: ${VERSION}
-          Git Commit: $(git rev-parse --short HEAD)
-          Build Date: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
-
-          Directory Structure:
-            ${MCP_NAME}/           - MCP installation directory
-            ${MCP_NAME}/bin/       - Universal launcher and platform binaries
-            etc/                   - Shared configuration (hooks dispatcher)
-
-          Platforms:
-            - linux-amd64 (CGO, embedded OCR)
-            - linux-arm64 (CGO, embedded OCR)
-            - darwin-amd64 (CLI fallback for OCR)
-            - darwin-arm64 (CLI fallback for OCR)
-            - windows-amd64 (CLI fallback for OCR)
-            - windows-arm64 (CLI fallback for OCR)
-
-          Container Tools Integration Guide Compliant: Yes
-          MANIFESTEOF
-          sed -i 's/^          //' "$MANIFEST_FILE"
-
-      - name: Create tarball
-        run: |
-          tar -czf "${PACKAGE_NAME}.tar.gz" "${PACKAGE_NAME}"
-
-      - name: Upload container-tools package
-        uses: actions/upload-artifact@v4
+      - name: Upload Windows/Linux packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: container-tools-package
-          path: container-tools-image-tools-mcp-v*.tar.gz
-          retention-days: 1
+          name: packages-zip
+          path: pnut-fusion-*.zip
+          retention-days: 5
 
-  # Sign macOS binaries (optional)
-  sign-macos:
-    name: Sign macOS Binaries
+      - name: Upload macOS x64 package directory
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: macos-x64-pkg
+          path: packages/pnut-fusion-macos-x64-*/
+          retention-days: 5
+
+      - name: Upload macOS arm64 package directory
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: macos-arm64-pkg
+          path: packages/pnut-fusion-macos-arm64-*/
+          retention-days: 5
+
+    outputs:
+      TAG_VERSION: ${{ steps.version.outputs.TAG_VERSION }}
+      VERSION: ${{ steps.version.outputs.VERSION }}
+      PACKED_VERSION: ${{ steps.version.outputs.PACKED_VERSION }}
+
+  # Sign macOS binaries and create DMGs
+  macos-sign:
+    name: Sign & Package macOS
     runs-on: macos-latest
-    needs: [build-darwin-amd64, build-darwin-arm64, assemble-package]
-    if: ${{ vars.MACOS_SIGNING_ENABLED == 'true' }}
+    needs: build
+    env:
+      PACKED_VERSION: ${{ needs.build.outputs.PACKED_VERSION }}
     steps:
-      - name: Download darwin-amd64 binary
-        uses: actions/download-artifact@v4
-        with:
-          name: binary-darwin-amd64
-          path: binaries/
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-      - name: Download darwin-arm64 binary
-        uses: actions/download-artifact@v4
+      - name: Download macOS x64 package
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: binary-darwin-arm64
-          path: binaries/
+          name: macos-x64-pkg
+          path: packages/
 
-      - name: Download container-tools package
-        uses: actions/download-artifact@v4
+      - name: Download macOS arm64 package
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: container-tools-package
-          path: package/
+          name: macos-arm64-pkg
+          path: packages/
+
+      - name: Install Python dependencies
+        run: |
+          # Use --break-system-packages for Homebrew-managed Python on macOS
+          python3 -m pip install Pillow --break-system-packages
+
+      - name: List downloaded packages
+        run: |
+          ls -la packages/
+          find packages -type f
+
+      - name: Restore executable permissions
+        run: |
+          # GitHub Actions artifacts don't preserve Unix permissions
+          for arch in x64 arm64; do
+            BINARY="packages/pnut-fusion-macos-${arch}-${PACKED_VERSION}/pnut_fusion/${BINARY_NAME}"
+            if [ -f "$BINARY" ]; then
+              chmod +x "$BINARY"
+              echo "Set executable: $BINARY"
+            fi
+          done
+
+      - name: Record the signing toolchain
+        run: |
+          # When a run that worked stops working, the variable is usually the
+          # runner image, which nobody versions. Record what this run was handed.
+          # Never fails the job.
+          echo "== macOS =="
+          sw_vers || true
+          echo "== Xcode =="
+          xcodebuild -version 2>/dev/null || echo "xcodebuild unavailable"
+          echo "== tools =="
+          echo "codesign: $(xcrun --find codesign 2>/dev/null || echo 'not found')"
+          echo "notarytool: $(xcrun --find notarytool 2>/dev/null || echo 'not found')"
+          xcrun notarytool --version 2>&1 | head -2 || true
+          exit 0
 
       - name: Import signing certificate
         env:
@@ -1162,6 +230,15 @@ jobs:
           MACOS_CERTIFICATE_PWD: ${{ secrets.MACOS_CERTIFICATE_PWD }}
           KEYCHAIN_PWD: ${{ secrets.KEYCHAIN_PWD }}
         run: |
+          # Skip if no certificate configured: the DMGs are then built unsigned.
+          if [ -z "$MACOS_CERTIFICATE" ]; then
+            echo "No signing certificate configured, skipping signing"
+            echo "SIGNING_ENABLED=false" >> $GITHUB_ENV
+            exit 0
+          fi
+
+          echo "SIGNING_ENABLED=true" >> $GITHUB_ENV
+
           CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
           KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
 
@@ -1170,283 +247,465 @@ jobs:
           security create-keychain -p "$KEYCHAIN_PWD" $KEYCHAIN_PATH
           security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
           security unlock-keychain -p "$KEYCHAIN_PWD" $KEYCHAIN_PATH
-
           security import $CERTIFICATE_PATH -P "$MACOS_CERTIFICATE_PWD" -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
           security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PWD" $KEYCHAIN_PATH
           security list-keychain -d user -s $KEYCHAIN_PATH
 
+          # `security import` reports success for a p12 that carries no private
+          # key, and the failure then surfaces later inside codesign. Prove here
+          # that the import produced a usable codesigning identity. The listing
+          # itself is not echoed: the job log is public and the identity string
+          # carries the team ID.
+          IDENTITIES=$(security find-identity -v -p codesigning "$KEYCHAIN_PATH" 2>&1 || true)
+          IDENTITY_COUNT=$(printf '%s\n' "$IDENTITIES" | sed -n 's/^ *\([0-9][0-9]*\) valid identities found.*/\1/p' | tail -1)
+          printf '%s\n' "$IDENTITIES" | sed -n 's/.*"\([^:"]*\):.*/  identity class: \1/p' | sort -u
+
+          if [ -z "$IDENTITY_COUNT" ] || [ "$IDENTITY_COUNT" -eq 0 ]; then
+            echo "ERROR: the certificate imported, but the keychain holds no codesigning identity." >&2
+            echo "  MACOS_CERTIFICATE must be base64 of a .p12 exported WITH ITS PRIVATE KEY," >&2
+            echo "  MACOS_CERTIFICATE_PWD must be that p12's own password, and the certificate" >&2
+            echo "  must not have expired. Signing cannot proceed." >&2
+            exit 1
+          fi
+          if ! printf '%s\n' "$IDENTITIES" | grep -q "Developer ID Application"; then
+            echo "WARNING: no 'Developer ID Application' identity is present. A Development or" >&2
+            echo "  Distribution certificate can sign, but Apple will not notarize what it signs." >&2
+          fi
+          echo "Certificate imported: ${IDENTITY_COUNT} codesigning identity(ies) available"
+
+      # No entitlements: unlike PNut-TS's embedded Node runtime, a Go binary
+      # needs no JIT or unsigned-executable-memory exceptions under the
+      # hardened runtime.
       - name: Sign macOS binaries
+        if: env.SIGNING_ENABLED == 'true'
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_DEVELOPER_NAME: ${{ secrets.APPLE_DEVELOPER_NAME }}
         run: |
-          for binary in binaries/*darwin*; do
-            echo "Signing $binary..."
-            codesign --force --options runtime \
-              --sign "Developer ID Application: ${{ secrets.APPLE_DEVELOPER_NAME }} ($APPLE_TEAM_ID)" \
-              --timestamp \
-              "$binary"
-            codesign --verify --verbose "$binary"
+          for arch in x64 arm64; do
+            BINARY="packages/pnut-fusion-macos-${arch}-${PACKED_VERSION}/pnut_fusion/${BINARY_NAME}"
+            if [ -f "$BINARY" ]; then
+              echo "Signing ${arch} binary..."
+              codesign --force --sign "Developer ID Application: ${APPLE_DEVELOPER_NAME} (${APPLE_TEAM_ID})" \
+                --options runtime \
+                --timestamp \
+                "$BINARY"
+              codesign --verify --verbose=2 "$BINARY"
+              echo "${arch} binary signed successfully"
+            else
+              echo "WARNING: Binary not found: $BINARY"
+            fi
           done
 
-      - name: Notarize binaries
+      - name: Create DMG background
+        run: |
+          cat > create_dmg_bg.py << 'PYTHON_SCRIPT'
+          from PIL import Image, ImageDraw, ImageFont
+          import os
+
+          width, height = 500, 300
+          img = Image.new('RGB', (width, height), color='white')
+          draw = ImageDraw.Draw(img)
+
+          try:
+              font_title = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 28)
+              font_subtitle = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 14)
+              font_instruction = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 18)
+          except:
+              font_title = ImageFont.load_default()
+              font_subtitle = font_title
+              font_instruction = font_title
+
+          title = "PNut-Fusion"
+          title_color = (128, 0, 0)
+          bbox = draw.textbbox((0, 0), title, font=font_title)
+          x = (width - (bbox[2] - bbox[0])) // 2
+          draw.text((x, 25), title, fill=title_color, font=font_title)
+
+          subtitle = "Propeller P1 + P2 Spin/Spin2 Compiler"
+          bbox = draw.textbbox((0, 0), subtitle, font=font_subtitle)
+          x = (width - (bbox[2] - bbox[0])) // 2
+          draw.text((x, 58), subtitle, fill=(80, 80, 80), font=font_subtitle)
+
+          arrow_y, arrow_left, arrow_right = 150, 200, 290
+          arrow_color = (128, 0, 0)
+          draw.rectangle([(arrow_left, arrow_y - 2), (arrow_right - 12, arrow_y + 2)], fill=arrow_color)
+          draw.polygon([(arrow_right, arrow_y), (arrow_right - 12, arrow_y - 12), (arrow_right - 12, arrow_y + 12)], fill=arrow_color)
+
+          instruction = "Drag to Applications Folder to Install"
+          bbox = draw.textbbox((0, 0), instruction, font=font_instruction)
+          x = (width - (bbox[2] - bbox[0])) // 2
+          draw.text((x, 255), instruction, fill=(80, 80, 80), font=font_instruction)
+
+          # DMG-surface company logo -- same block as PNut-TS and PNut-Term-TS release.yml
+          logo_path = "assets/logo.png"
+          if os.path.exists(logo_path):
+              try:
+                  logo = Image.open(logo_path).convert("RGBA")
+                  logo_h = 85
+                  scale = logo_h / logo.size[1]
+                  logo = logo.resize((int(logo.size[0] * scale), logo_h), Image.LANCZOS)
+                  x = width - logo.size[0] - 18
+                  img.paste(logo, (x, 12), logo)
+              except:
+                  pass
+
+          img.save('dmg-background.png')
+          print("Created dmg-background.png (500x300)")
+          PYTHON_SCRIPT
+
+          python3 create_dmg_bg.py
+          rm -f create_dmg_bg.py
+
+      - name: Create DMGs
+        run: |
+          cat > /tmp/dmg-style.scpt << 'APPLESCRIPT'
+          tell application "Finder"
+            tell disk "PNut-Fusion"
+              open
+              set current view of container window to icon view
+              set toolbar visible of container window to false
+              set statusbar visible of container window to false
+              set the bounds of container window to {400, 100, 900, 400}
+              set theViewOptions to the icon view options of container window
+              set arrangement of theViewOptions to not arranged
+              set icon size of theViewOptions to 72
+              set background picture of theViewOptions to file ".background:background.png"
+              set position of item "pnut_fusion" of container window to {125, 150}
+              set position of item "Applications" of container window to {375, 150}
+              close
+              open
+              update without registering applications
+              delay 2
+              close
+            end tell
+          end tell
+          APPLESCRIPT
+
+          for arch in x64 arm64; do
+            PKG_DIR="packages/pnut-fusion-macos-${arch}-${PACKED_VERSION}"
+            DMG_NAME="pnut-fusion-macos-${arch}-${PACKED_VERSION}.dmg"
+
+            if [ -d "$PKG_DIR" ]; then
+              echo "Creating DMG for ${arch}..."
+
+              STAGING="dmg-staging-${arch}"
+              rm -rf "$STAGING"
+              mkdir -p "$STAGING"
+              cp -r "$PKG_DIR/pnut_fusion" "$STAGING/"
+
+              # Set folder icon if app-icon.icns exists
+              if [ -f "assets/app-icon.icns" ]; then
+                echo "Setting folder icon..."
+                sips -s format png assets/app-icon.icns --out /tmp/folder-icon.png >/dev/null 2>&1 || true
+                python3 -c "
+          from PIL import Image, ImageDraw
+          img = Image.open('/tmp/folder-icon.png').convert('RGBA')
+          size = img.size[0]
+          radius = int(size * 0.22)
+          mask = Image.new('L', (size, size), 0)
+          draw = ImageDraw.Draw(mask)
+          draw.rounded_rectangle([(0, 0), (size-1, size-1)], radius=radius, fill=255)
+          result = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+          result.paste(img, (0, 0), mask)
+          result.save('/tmp/folder-icon-rounded.png', 'PNG')
+          "
+                osascript -e 'use framework "Cocoa"' \
+                  -e "set iconPath to POSIX file \"/tmp/folder-icon-rounded.png\"" \
+                  -e "set folderPath to POSIX file \"$PWD/$STAGING/pnut_fusion\"" \
+                  -e "set iconImage to current application's NSImage's alloc()'s initWithContentsOfFile:(POSIX path of iconPath)" \
+                  -e "current application's NSWorkspace's sharedWorkspace()'s setIcon:iconImage forFile:(POSIX path of folderPath) options:0"
+                rm -f /tmp/folder-icon.png /tmp/folder-icon-rounded.png
+              fi
+
+              ln -s /Applications "$STAGING/Applications"
+
+              if [ -f "dmg-background.png" ]; then
+                mkdir -p "$STAGING/.background"
+                cp dmg-background.png "$STAGING/.background/background.png"
+              fi
+
+              if [ -f "assets/volume-icon.icns" ]; then
+                cp assets/volume-icon.icns "$STAGING/.VolumeIcon.icns"
+              fi
+
+              FOLDER_SIZE_KB=$(du -sk "$STAGING" | cut -f1)
+              DMG_SIZE=$(( (FOLDER_SIZE_KB / 1024) + 20 ))
+
+              # Temporary read-write DMG with HFS+ (required for custom icons)
+              echo "Building DMG (${DMG_SIZE}MB)..."
+              hdiutil create -volname "PNut-Fusion" \
+                -srcfolder "$STAGING" \
+                -fs HFS+ \
+                -ov -format UDRW \
+                -size ${DMG_SIZE}m \
+                "temp-$DMG_NAME"
+
+              MOUNT_OUTPUT=$(hdiutil attach -readwrite -noverify -noautoopen "temp-$DMG_NAME" 2>&1)
+              DEVICE=$(echo "$MOUNT_OUTPUT" | egrep '^/dev/' | sed 1q | awk '{print $1}')
+              sleep 2
+
+              # Window styling FIRST (AppleScript can delete the volume icon)
+              echo "Applying window styling..."
+              osascript /tmp/dmg-style.scpt || true
+              sleep 1
+
+              if [ -f "assets/volume-icon.icns" ]; then
+                echo "Setting volume icon..."
+                cp assets/volume-icon.icns "/Volumes/PNut-Fusion/.VolumeIcon.icns"
+                SetFile -c icnC "/Volumes/PNut-Fusion/.VolumeIcon.icns" 2>/dev/null || true
+                SetFile -a C "/Volumes/PNut-Fusion" 2>/dev/null || true
+              fi
+
+              sync
+              sleep 2
+
+              # Unmount with retry loop (disk can be busy)
+              echo "Unmounting disk..."
+              DETACH_ATTEMPTS=0
+              MAX_DETACH_ATTEMPTS=5
+              while [ $DETACH_ATTEMPTS -lt $MAX_DETACH_ATTEMPTS ]; do
+                if hdiutil detach "${DEVICE}" 2>/dev/null; then
+                  echo "Disk unmounted successfully"
+                  break
+                fi
+                DETACH_ATTEMPTS=$((DETACH_ATTEMPTS + 1))
+                echo "Unmount attempt $DETACH_ATTEMPTS failed, waiting..."
+                sleep 3
+              done
+              if [ $DETACH_ATTEMPTS -eq $MAX_DETACH_ATTEMPTS ]; then
+                echo "Force unmounting..."
+                hdiutil detach "${DEVICE}" -force || true
+                sleep 2
+              fi
+              sleep 3
+
+              echo "Compressing DMG..."
+              hdiutil convert "temp-$DMG_NAME" -format UDZO -imagekey zlib-level=9 -o "$DMG_NAME"
+              rm -f "temp-$DMG_NAME"
+              echo "Created: $DMG_NAME"
+
+              rm -rf "$STAGING"
+            fi
+          done
+
+          rm -f /tmp/dmg-style.scpt
+
+      - name: Sign DMGs
+        if: env.SIGNING_ENABLED == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_DEVELOPER_NAME: ${{ secrets.APPLE_DEVELOPER_NAME }}
+        run: |
+          for dmg in pnut-fusion-macos-*.dmg; do
+            if [ -f "$dmg" ]; then
+              echo "Signing DMG: $dmg"
+              codesign --force --sign "Developer ID Application: ${APPLE_DEVELOPER_NAME} (${APPLE_TEAM_ID})" \
+                --options runtime \
+                --timestamp \
+                "$dmg"
+              codesign --verify --verbose=2 "$dmg"
+            fi
+          done
+
+      - name: Notarize DMGs
+        if: env.SIGNING_ENABLED == 'true'
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_ID_PASSWORD: ${{ secrets.APPLE_ID_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          cd binaries
-          for binary in *darwin*; do
-            echo "Notarizing $binary..."
-            zip "${binary}.zip" "$binary"
-            xcrun notarytool submit "${binary}.zip" \
-              --apple-id "$APPLE_ID" \
-              --password "$APPLE_ID_PASSWORD" \
-              --team-id "$APPLE_TEAM_ID" \
-              --wait
-            # Note: stapler doesn't work on standalone binaries, only on .app/.pkg/.dmg
-            # Notarization alone is sufficient - Apple records the notarization and
-            # Gatekeeper will check it online when the binary is first run
-            rm "${binary}.zip"
-          done
+          for dmg in pnut-fusion-macos-*.dmg; do
+            if [ -f "$dmg" ]; then
+              echo "Notarizing: $dmg"
 
-      - name: Rebuild container-tools package with signed binaries
-        run: |
-          cd package
-          tar -xzf *.tar.gz
-          rm *.tar.gz
-          PACKAGE_DIR=$(ls -d */ | head -1)
-          # Correct path per Integration Guide: {mcp-name}/bin/platforms/ (no extra opt/)
-          cp ../binaries/*darwin* "${PACKAGE_DIR}/image-tools-mcp/bin/platforms/"
-          tar -czf "${PACKAGE_DIR%/}.tar.gz" "$PACKAGE_DIR"
+              # `notarytool submit --wait` reports the SUBMISSION, not the
+              # verdict: a rejected package can still leave it exiting 0. Read
+              # the status ourselves, and print Apple's log when it is anything
+              # but Accepted.
+              SUBMIT_OUTPUT=$(xcrun notarytool submit "$dmg" \
+                --apple-id "$APPLE_ID" \
+                --password "$APPLE_ID_PASSWORD" \
+                --team-id "$APPLE_TEAM_ID" \
+                --output-format json \
+                --wait 2>&1) || true
 
-      - name: Upload signed darwin-amd64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-darwin-amd64-signed
-          path: binaries/*darwin-amd64*
+              echo "Notarytool output:"
+              echo "$SUBMIT_OUTPUT"
 
-      - name: Upload signed darwin-arm64 binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: binary-darwin-arm64-signed
-          path: binaries/*darwin-arm64*
+              SUBMISSION_ID=$(echo "$SUBMIT_OUTPUT" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+              STATUS=$(echo "$SUBMIT_OUTPUT" | grep -o '"status":"[^"]*"' | tail -1 | cut -d'"' -f4)
 
-      - name: Upload signed container-tools package
-        uses: actions/upload-artifact@v4
-        with:
-          name: container-tools-package-signed
-          path: package/*.tar.gz
+              echo "Submission ID: $SUBMISSION_ID"
+              echo "Status: $STATUS"
 
-  # Create GitHub Release (only after all builds, tests, and optional signing pass)
-  create-release:
-    name: Create GitHub Release
-    runs-on: ubuntu-latest
-    needs: [assemble-package, sign-macos]
-    if: ${{ always() && needs.assemble-package.result == 'success' && (needs.sign-macos.result == 'success' || needs.sign-macos.result == 'skipped') }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Get version
-        id: version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
-
-      # Download all individual platform binaries
-      - name: Download linux-amd64 binary
-        uses: actions/download-artifact@v4
-        with:
-          name: binary-linux-amd64
-          path: binaries/
-
-      - name: Download linux-arm64 binary
-        uses: actions/download-artifact@v4
-        with:
-          name: binary-linux-arm64
-          path: binaries/
-
-      - name: Download darwin-amd64 binary
-        uses: actions/download-artifact@v4
-        with:
-          name: binary-darwin-amd64
-          path: binaries/
-
-      - name: Download darwin-arm64 binary
-        uses: actions/download-artifact@v4
-        with:
-          name: binary-darwin-arm64
-          path: binaries/
-
-      - name: Download windows-amd64 binary
-        uses: actions/download-artifact@v4
-        with:
-          name: binary-windows-amd64
-          path: binaries/
-
-      - name: Download windows-arm64 binary
-        uses: actions/download-artifact@v4
-        with:
-          name: binary-windows-arm64
-          path: binaries/
-
-      # Download container-tools package (unsigned)
-      - name: Download container-tools package
-        uses: actions/download-artifact@v4
-        with:
-          name: container-tools-package
-          path: packages/
-
-      # Download signed artifacts if available
-      - name: Download signed darwin-amd64 binary (if available)
-        uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: binary-darwin-amd64-signed
-          path: binaries-signed/
-
-      - name: Download signed darwin-arm64 binary (if available)
-        uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: binary-darwin-arm64-signed
-          path: binaries-signed/
-
-      - name: Download signed container-tools package (if available)
-        uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: container-tools-package-signed
-          path: packages-signed/
-
-      - name: Use signed artifacts if available
-        run: |
-          # Check if signed container-tools package exists
-          if [ -d "packages-signed" ] && [ "$(ls -A packages-signed 2>/dev/null)" ]; then
-            echo "Using signed container-tools package"
-            rm -rf packages/*
-            mv packages-signed/* packages/
-            echo "SIGNED=true" >> $GITHUB_ENV
-          else
-            echo "Using unsigned container-tools package"
-            echo "SIGNED=false" >> $GITHUB_ENV
-          fi
-
-          # Replace darwin binaries with signed versions if available
-          if [ -d "binaries-signed" ] && [ "$(ls -A binaries-signed 2>/dev/null)" ]; then
-            echo "Using signed darwin binaries"
-            for signed in binaries-signed/*; do
-              if [ -f "$signed" ]; then
-                echo "  Replacing with signed: $(basename $signed)"
-                cp "$signed" binaries/
+              if [ "$STATUS" != "Accepted" ]; then
+                echo "::error::Notarization failed with status: $STATUS"
+                echo "========== NOTARIZATION LOG =========="
+                if [ -n "$SUBMISSION_ID" ]; then
+                  xcrun notarytool log "$SUBMISSION_ID" \
+                    --apple-id "$APPLE_ID" \
+                    --password "$APPLE_ID_PASSWORD" \
+                    --team-id "$APPLE_TEAM_ID" || echo "Failed to fetch log"
+                else
+                  echo "No submission ID available to fetch log"
+                fi
+                echo "======================================"
+                exit 1
               fi
-            done
-          fi
 
-      - name: Create individual binary archives
-        run: |
-          mkdir -p release
-          cd binaries
-          for binary in *; do
-            if [[ "$binary" == *.exe ]]; then
-              # Windows: create .zip
-              zip "../release/${binary%.exe}.zip" "$binary"
-            else
-              # Linux/macOS: create .tar.gz
-              tar -czf "../release/${binary}.tar.gz" "$binary"
+              echo "Stapling notarization ticket..."
+              xcrun stapler staple "$dmg"
+              xcrun stapler validate "$dmg"
+              echo "$dmg notarized and stapled successfully"
             fi
           done
-          # Move container-tools package to release
-          mv ../packages/*.tar.gz ../release/
+
+      - name: Create macOS ZIP packages (containing signed/notarized DMGs)
+        run: |
+          for arch in x64 arm64; do
+            DMG_FILE="pnut-fusion-macos-${arch}-${PACKED_VERSION}.dmg"
+            ZIP_FILE="pnut-fusion-macos-${arch}-${PACKED_VERSION}.zip"
+            if [ -f "$DMG_FILE" ]; then
+              zip "$ZIP_FILE" "$DMG_FILE"
+              echo "Created: $ZIP_FILE (containing $DMG_FILE)"
+            else
+              echo "WARNING: DMG not found: $DMG_FILE"
+            fi
+          done
+
+      - name: Upload macOS ZIPs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: packages-macos-zip
+          path: pnut-fusion-macos-*.zip
+          retention-days: 5
+
+  # Create GitHub Release
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    needs: [build, macos-sign]
+    if: ${{ !inputs.dry_run && startsWith(github.ref, 'refs/tags/') }}
+    permissions:
+      contents: write
+    env:
+      TAG_VERSION: ${{ needs.build.outputs.TAG_VERSION }}
+      VERSION: ${{ needs.build.outputs.VERSION }}
+      PACKED_VERSION: ${{ needs.build.outputs.PACKED_VERSION }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Download ZIP packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: packages-zip
+          path: release/
+
+      - name: Download macOS ZIP packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: packages-macos-zip
+          path: release/
 
       - name: List release artifacts
-        run: |
-          echo "Release artifacts:"
-          ls -la release/
+        run: ls -la release/
 
       - name: Generate checksums
         run: |
           cd release
           sha256sum * > checksums.txt
-          echo ""
-          echo "Checksums:"
           cat checksums.txt
 
-      - name: Check if signed
-        id: check-signed
+      - name: Determine release type
+        id: release_type
         run: |
-          if [ "$SIGNED" = "true" ]; then
-            echo "MACOS_NOTE=macOS binaries are signed and notarized." >> $GITHUB_OUTPUT
+          if [ "$TAG_VERSION" != "$VERSION" ]; then
+            echo "IS_PRERELEASE=true" >> $GITHUB_OUTPUT
+            echo "RELEASE_NAME=PNut-Fusion v${TAG_VERSION} (Test Release)" >> $GITHUB_OUTPUT
           else
-            echo "MACOS_NOTE=macOS binaries are unsigned. Run \`xattr -d com.apple.quarantine <binary>\` after download." >> $GITHUB_OUTPUT
+            echo "IS_PRERELEASE=false" >> $GITHUB_OUTPUT
+            echo "RELEASE_NAME=PNut-Fusion v${TAG_VERSION}" >> $GITHUB_OUTPUT
           fi
 
+      - name: Generate release body
+        run: |
+          TAG="${{ github.ref_name }}"
+
+          # Extract the changelog section for this version. Tolerates both
+          # heading forms, `## v1.0.3 (2026-12-01)` and `## [1.0.3] 2026-12-01`,
+          # per the central changelog guide (changelog-voicing §1.5).
+          VERSION_RE=$(printf '%s' "${VERSION}" | sed 's/\./\\./g')
+          CHANGELOG_CONTENT=$(awk "/^## \[?v?${VERSION_RE}\]? /{flag=1; next} /^## /{flag=0} flag" CHANGELOG.md | sed '/^$/N;/^\n$/d')
+
+          # The one-line summary is the entry's lede: the prose paragraph that
+          # opens the entry, before any heading or bullet (the guide's mandated
+          # "theme line"). Falls back to the first bullet.
+          SUMMARY_LINE=$(echo "${CHANGELOG_CONTENT}" | awk '
+            /^(#|-)/ { exit }
+            /^[[:space:]]*$/ { if (n) exit; next }
+            { line[n++] = $0 }
+            END { for (i = 0; i < n; i++) printf "%s%s", (i ? " " : ""), line[i] }
+          ')
+          if [ -z "${SUMMARY_LINE}" ]; then
+            SUMMARY_LINE=$(echo "${CHANGELOG_CONTENT}" | awk '
+              /^- / { if (f) exit; f = 1; s = substr($0, 3); next }
+              f && /^[[:space:]]+[^[:space:]]/ { sub(/^[[:space:]]+/, ""); s = s " " $0; next }
+              f { exit }
+              END { gsub(/\*\*/, "", s); print s }
+            ')
+          fi
+
+          cat > release_body.md << RELEASE_EOF
+          ## PNut-Fusion ${TAG}
+
+          Two Propellers. One compiler. A native, cross-platform compiler for the Parallax Propeller P1 and P2.
+
+          **This release:** ${SUMMARY_LINE:-Bug fixes and improvements}
+
+          ---
+
+          ### What's New in This Release
+
+          ${CHANGELOG_CONTENT}
+
+          See [CHANGELOG.md](https://github.com/ironsheep/PNut-Fusion/blob/main/CHANGELOG.md) for complete history.
+
+          ---
+
+          ### Downloads
+
+          | Platform | Architecture | Download |
+          |----------|--------------|----------|
+          | **macOS** | Apple Silicon (M1 and later) | \`pnut-fusion-macos-arm64-${PACKED_VERSION}.zip\` |
+          | **macOS** | Intel x64 | \`pnut-fusion-macos-x64-${PACKED_VERSION}.zip\` |
+          | **Windows** | x64 | \`pnut-fusion-win-x64-${PACKED_VERSION}.zip\` |
+          | **Windows** | ARM64 | \`pnut-fusion-win-arm64-${PACKED_VERSION}.zip\` |
+          | **Linux** | x64 | \`pnut-fusion-linux-x64-${PACKED_VERSION}.zip\` |
+          | **Linux** | ARM64 | \`pnut-fusion-linux-arm64-${PACKED_VERSION}.zip\` |
+
+          ---
+
+          ### Installing
+
+          See [Installing PNut-Fusion](https://github.com/ironsheep/PNut-Fusion#installing-pnut-fusion).
+
+          ---
+
+          ### Checksums
+
+          See \`checksums.txt\` for SHA256 checksums of all files.
+          RELEASE_EOF
+
+          cat release_body.md
+
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
         with:
-          name: Release ${{ steps.version.outputs.VERSION }}
+          name: ${{ steps.release_type.outputs.RELEASE_NAME }}
           draft: false
-          prerelease: false
+          prerelease: ${{ steps.release_type.outputs.IS_PRERELEASE == 'true' }}
           files: |
             release/*
-          body: |
-            ## Image Tools MCP ${{ steps.version.outputs.VERSION }}
-
-            MCP server providing image analysis tools for Claude.
-
-            ### OCR Support
-            - **Linux (AMD64 & ARM64)**: Built-in OCR with embedded Tesseract - no installation required
-            - **macOS & Windows**: Requires Tesseract CLI installation (`brew install tesseract` or download from GitHub)
-
-            ---
-
-            ### Option 1: Container-Tools Package (Recommended)
-
-            Best for users with `/opt/container-tools/` setup (works alongside todo-mcp, etc.)
-
-            ```bash
-            # Download and extract
-            tar -xzf container-tools-image-tools-mcp-${{ steps.version.outputs.VERSION }}.tar.gz
-            cd container-tools-image-tools-mcp-${{ steps.version.outputs.VERSION }}
-
-            # Install (creates or merges into /opt/container-tools/)
-            ./image-tools-mcp/install.sh
-
-            # Verify
-            /opt/container-tools/image-tools-mcp/bin/image-tools-mcp --version
-            ```
-
-            ---
-
-            ### Option 2: Standalone Binary
-
-            Download a single binary for your platform:
-
-            | Platform | File | OCR |
-            |----------|------|-----|
-            | Linux AMD64 | `image-tools-mcp-${{ steps.version.outputs.VERSION }}-linux-amd64.tar.gz` | Built-in |
-            | Linux ARM64 | `image-tools-mcp-${{ steps.version.outputs.VERSION }}-linux-arm64.tar.gz` | Built-in |
-            | macOS Apple Silicon | `image-tools-mcp-${{ steps.version.outputs.VERSION }}-darwin-arm64.tar.gz` | Requires CLI |
-            | macOS Intel | `image-tools-mcp-${{ steps.version.outputs.VERSION }}-darwin-amd64.tar.gz` | Requires CLI |
-            | Windows AMD64 | `image-tools-mcp-${{ steps.version.outputs.VERSION }}-windows-amd64.zip` | Requires CLI |
-            | Windows ARM64 | `image-tools-mcp-${{ steps.version.outputs.VERSION }}-windows-arm64.zip` | Requires CLI |
-
-            ---
-
-            ### Platform Notes
-            - **Linux**: Self-contained binaries with embedded OCR
-            - **macOS**: ${{ steps.check-signed.outputs.MACOS_NOTE }}
-            - **Windows**: Requires Tesseract from https://github.com/UB-Mannheim/tesseract/wiki
-
-            ### Features
-            - Image loading and metadata
-            - Color sampling (single & multi-point)
-            - Dominant color extraction
-            - Image cropping (coordinates and named regions)
-            - Distance measurement
-            - Grid overlay
-            - Edge detection
-            - Shape detection (rectangles, circles, lines)
-            - Text region detection
-            - OCR text extraction
-
-            ### Checksums
-            See `checksums.txt` for SHA256 checksums of all files.
+          body_path: release_body.md
