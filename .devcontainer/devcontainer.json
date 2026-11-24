@@ -1,0 +1,72 @@
+// See https://aka.ms/vscode-remote/devcontainer.json for format details.
+{
+  "name": "PNut-Fusion Development",
+  "dockerComposeFile": ["docker-compose.yml", "docker-compose.override.yml"],
+  "service": "dev",
+  "workspaceFolder": "/workspaces/PNut-Fusion",
+  "containerEnv": {
+    // Relocates git's GLOBAL config away from ~/.gitconfig, which the Dev Containers
+    // extension copies from the macOS host at every container start and which would
+    // otherwise outrank (system < global) the identity baked into /etc/gitconfig. Set
+    // here, not in .bashrc, so it reaches every process rather than only login shells.
+    // Full reasoning: .devcontainer/Dockerfile.
+    "GIT_CONFIG_GLOBAL": "/home/vscode/.config/git/config",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8"
+  },
+  "remoteUser": "vscode",
+  // Runs on the host before every open and rebuild:
+  //   1. creates an empty local override if there is none, so the container always starts;
+  //   2. if local image additions exist, writes Dockerfile.local = this Dockerfile + them
+  //      (both local files are gitignored);
+  //   3. builds the image the compose file names. Built here, not by a compose `build:`,
+  //      because the Dev Containers extension builds a compose service from a generated
+  //      Dockerfile in the macOS temp folder, which buildx >= 0.37.2 refuses to read
+  //      ("additional privileges requested: --allow=fs.read=..."). An image-only service
+  //      is used as-is. For the same reason there are no `features` here: any feature
+  //      forces the generated Dockerfile, so Node is baked into the Dockerfile instead.
+  //      Cached layers make this about a second when nothing changed; to force a fresh
+  //      build, run the same `docker build` with --no-cache.
+  "initializeCommand": "test -f .devcontainer/docker-compose.override.yml || echo 'services: {}' > .devcontainer/docker-compose.override.yml; DF=Dockerfile; if [ -f .devcontainer/Dockerfile.local-additions ]; then cat .devcontainer/Dockerfile .devcontainer/Dockerfile.local-additions > .devcontainer/Dockerfile.local; DF=Dockerfile.local; fi; docker build -f .devcontainer/$DF --build-arg LOCAL_USER=vscode -t pnut-fusion-dev:local .devcontainer",
+  // Only genuinely runtime work lives here. Go tools, Node, pnut-ts and shell aliases
+  // are baked into the image (see Dockerfile).
+  //   1. chown ~/.local  -- a fresh named volume mounted under it arrives root-owned.
+  //   2. ssh copy        -- keys arrive read-only at /tmp/.ssh; copy so perms can be set.
+  //   3. ssh config sed  -- the copied macOS config is unusable on Linux: the host
+  //      IdentityFile path does not exist here, and `UseKeychain` is a macOS-only
+  //      option that makes Linux OpenSSH abort parsing the WHOLE file, silently
+  //      dropping every later directive. Rewrites the COPY only, never the host
+  //      original (mounted :ro). Idempotent: `#UseKeychain` no longer matches.
+  //   4. go mod download -- only once a go.mod exists; the module cache is runtime state.
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.local 2>/dev/null || true; mkdir -p ~/.ssh && cp /tmp/.ssh/* ~/.ssh/ 2>/dev/null; chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_* 2>/dev/null; chmod 644 ~/.ssh/*.pub 2>/dev/null; sed -i -e 's#/Users/stephen/\\.ssh/#/home/vscode/.ssh/#g' -e 's|^\\([[:space:]]*\\)UseKeychain|\\1#UseKeychain|' ~/.ssh/config 2>/dev/null || true; test -f go.mod && go mod download || true;",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "ironsheepproductionsllc.spin2",
+        "eamodio.gitlens",
+        "yzhang.markdown-all-in-one",
+        "davidanson.vscode-markdownlint",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        // The Go tools are pinned in the Dockerfile; don't let the extension replace them.
+        "go.toolsManagement.checkForUpdates": "off",
+        "go.toolsManagement.autoUpdate": false,
+        "go.useLanguageServer": true,
+        "go.lintTool": "golangci-lint",
+        "editor.formatOnSave": true,
+        "[go]": {
+          "editor.defaultFormatter": "golang.go"
+        },
+        "files.eol": "\n",
+        "files.trimTrailingWhitespace": true,
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.watcherExclude": {
+          "**/.git/**": true,
+          "**/.history/**": true
+        }
+      }
+    }
+  }
+}

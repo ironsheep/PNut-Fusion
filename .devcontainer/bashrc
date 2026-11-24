@@ -1,0 +1,10 @@
+#!/bin/bash
+# Workspace shell customizations — baked into ~/.bashrc by the devcontainer Dockerfile.
+
+# User-installed tools in ~/.local/bin
+if [ -d "$HOME/.local/bin" ] ; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
+alias ll='ls -lG'
+alias lsf='ls -FG'
