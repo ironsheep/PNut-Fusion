@@ -206,7 +206,7 @@ for tiny inputs; x86 uses only the low 5 bits of that count. Does PNut.exe fold 
 Then `T1`–`T3` all `$3F80_0000` means PNut is correct and pnut-ts is not; any other value (pnut-ts
 gives `$3F91_7578`, `$3FC3_BD30`, `$3F99_EE12`) means PNut folds them wrong.
 
-**Result (2026-12-02, `pnut-exe/exp_tiny.lst.GOLD`):** controls `$3F80_0000`, `$4000_0000`,
+**Result (PNut.exe v55, 2026-12-02, `pnut-exe/exp_tiny.lst.GOLD`):** controls `$3F80_0000`, `$4000_0000`,
 `$3F80_0000` as stated; `T1`–`T3` read `$3F91_7578`, `$3FC3_BD30`, `$3F99_EE12`. **PNut folds them
 wrong**, and pnut-ts matches it (the `.obj` is byte-identical to PNut.exe's).
 
@@ -219,7 +219,7 @@ to 1.0 on PNut.exe, while leaving normal arguments alone? Where exactly does the
 states (`D1`/`D2` show the compiler still has the defect, so the workaround legs test something).
 Then `W1`–`W5` must read as stated.
 
-**Result (2026-12-02, `pnut-exe/exp_tiny_workaround.lst.GOLD`):** every line reads as stated:
+**Result (PNut.exe v55, 2026-12-02, `pnut-exe/exp_tiny_workaround.lst.GOLD`):** every line reads as stated:
 `EXP2(2.4e-10)` correct, `EXP2(2.3e-10)` `$3FFD_DA0E` and `EXP2(-2.3e-10)` `$3F01_154D` (the
 defect, just below 2^-32), guarded forms `$3F80_0000`, guarded `EXP2(0.5)` `$3FB5_04F3`.
 **The workaround is proven and may be published.** pnut-ts's `.obj` is byte-identical to PNut.exe's.
