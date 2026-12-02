@@ -1,0 +1,39 @@
+{
+  "description": "Test 4: Constant override instances - each override changes compiled bytes, so param_child forks into three distinct images",
+  "top_file": "override_top.spin2",
+  "images": [
+    { "source": "override_top.spin2", "methods": ["main", "getTotal"], "dat": [], "pasm_labels": [] },
+    { "source": "param_child.spin2", "methods": ["compute", "getResult"], "dat": [], "pasm_labels": [] },
+    { "source": "param_child.spin2", "methods": ["compute", "getResult"], "dat": [], "pasm_labels": [] },
+    { "source": "param_child.spin2", "methods": ["compute", "getResult"], "dat": [], "pasm_labels": [] }
+  ],
+  "instances": [
+    {
+      "path": "(top)",
+      "image": 0,
+      "vars": [{ "name": "total", "type": "LONG", "size": 4 }]
+    },
+    {
+      "path": "CHILD1",
+      "image": 1,
+      "overrides": "-",
+      "vars": [{ "name": "result", "type": "LONG", "size": 4 }]
+    },
+    {
+      "path": "CHILD2",
+      "image": 2,
+      "overrides": "DEFAULT_VALUE=20",
+      "vars": [{ "name": "result", "type": "LONG", "size": 4 }]
+    },
+    {
+      "path": "CHILD3",
+      "image": 3,
+      "overrides": "DEFAULT_VALUE=30,MULTIPLIER=5",
+      "vars": [{ "name": "result", "type": "LONG", "size": 4 }]
+    }
+  ],
+  "totals": {
+    "instance_count": 4,
+    "image_count": 4
+  }
+}

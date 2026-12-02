@@ -1,0 +1,19 @@
+{
+  "description": "Test 7: Explicit {Spin2_v45} language version directive is reflected in the map header",
+  "top_file": "version_top.spin2",
+  "language_version": 45,
+  "images": [
+    { "source": "version_top.spin2", "methods": ["go", "getValue"], "dat": [], "pasm_labels": [] }
+  ],
+  "instances": [
+    {
+      "path": "(top)",
+      "image": 0,
+      "vars": [{ "name": "value", "type": "LONG", "size": 4 }]
+    }
+  ],
+  "totals": {
+    "instance_count": 1,
+    "image_count": 1
+  }
+}

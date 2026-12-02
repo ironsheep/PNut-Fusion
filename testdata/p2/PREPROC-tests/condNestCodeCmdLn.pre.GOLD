@@ -1,0 +1,96 @@
+' Report for regression testing
+' Run: 04/30/2025
+#
+' ---------------------------------------
+[000] 1: '' =================================================================================================
+[001] 2: ''   Purpose.... Regression TEST: nested ifdef'd code test
+[002] 3: ''   Authors.... Stephen M Moraco, Ada (provided these examples)
+[003] 4: ''               -- Copyright (c) 2024 Iron Sheep Productions, LLC
+[004] 5: ''               -- see below for terms of use
+[005] 6: ''   E-mail..... stephen@ironsheep.biz
+[006] 7: ''   Started.... Jul 2024
+[007] 8: '' =================================================================================================
+[008] 9: ' NOTE: this file is processed twice once with no directives and once with -DCLOCK_300MHZ directive
+[009] 10: ' {Spin2_v43}
+[010] 11: 
+[011] 12: CON ' Memory arbiter constants
+[012] 13: 
+[013] 14: ' ENUMS test if we skip these correctly
+[014] 15: #0, VALUE0, VALUE1
+[015] 16: #0[-2], VALUE3, VALUE4
+[016] 17: 
+[017] 18: CMD_BASE = 5
+[018] 19: CMD_OFFSET = 5
+[019] 20: 
+[020] 21: #CMD_BASE[CMD_OFFSET], CMD1, CMD2
+[021] 22: 
+[022] 23: #-5[-3], TEST1, TEST2
+[023] 24: 
+[024] 25: ' #ifdef #endif testing
+[025] 26: ' #define USE_PSRAM_SLOW
+[026] 27: 
+[027] 28: ' #ifdef USE_PSRAM16
+[028] 36: ' #endif
+[029] 37: 
+[030] 38: ' #ifdef USE_PSRAM8
+[031] 38: ' NOTE: USE_PSRAM8 provided on command line using -D USE_PSRAM8
+[032] 39: MA_CHAR_ASHIFT = 2
+[033] 40: MA_CHAR_CYCLES = 8
+[034] 41: MA_PCM_ASHIFT = 3
+[035] 42: MA_PCM_CYCLES = 16
+[036] 43: MA_PROGCYSHL = 2
+[037] 44: MA_PAGESIZE = 0 addbits 8
+[038] 45: MA_BANKSHIFT = 23
+[039] 46: ' #endif
+[040] 47: 
+[041] 48: ' #ifdef USE_PSRAM4
+[042] 56: ' #endif
+[043] 57: 
+[044] 58: ' #ifdef USE_HYPER
+[045] 66: ' #endif
+[046] 67: 
+[047] 68: ' #ifndef USE_PSRAM16
+[048] 69: ' NOTE: USE_PSRAM8 provided on command line using -D USE_PSRAM8
+[049] 75: ' #endif
+[050] 76: ' #endif
+[051] 77: 
+[052] 78: ' #ifdef USE_PSRAM_EITHER
+[053] 80: ' #ifdef USE_PSRAM_SLOW
+[054] 89: ' #else
+[055] 90: 
+[056] 91: ' #ifdef USE_PSRAM_FAST
+[057] 95: ' #else
+[058] 96: MA_CLKDIVX = 2
+[059] 97: MA_CYMULX = 2
+[060] 98: ' #endif
+[061] 99: 
+[062] 100: ' #endif
+[063] 101: 
+[064] 102: ' #ifndef USE_PSRAM_EITHER
+[065] 103: 
+[066] 104: ' #ifdef USE_PSRAM_SLOW
+[067] 105: MA_CLKDIV = 3
+[068] 106: MA_CYMUL = 1
+[069] 107: ' #define MA_SYSCLK3
+[070] 111: ' #endif
+[071] 112: 
+[072] 113: ' #elseifdef USE_HYPER
+[073] 116: ' #endif
+[074] 117: 
+[075] 118: 
+[076] 119: 
+[077] 120: DAT
+[078] 121: 
+[079] 122: CON { license }
+[080] 123: {{
+[081] 124: 
+[082] 125:  -------------------------------------------------------------------------------------------------
+[083] 126:   MIT License
+[084] 127: 
+[085] 128:   Copyright (c) 2024 Iron Sheep Productions, LLC
+[086] 129: 
+[087] 130:   Permission is hereby granted... dummy license block for test purposes
+[088] 131:  =================================================================================================
+[089] 132: }}
+[090] 133: 
+' ---------------------------------------

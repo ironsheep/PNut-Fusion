@@ -1,0 +1,26 @@
+{Spin2_v47}
+
+CON _clkfreq = 200_000_000, somereg = ina
+
+VAR stk[30*32]
+
+PUB start() | i, task
+
+  repeat 32 with i
+    task := taskspin(newtask, LED(i), @stk[i*30])
+    taskspin(newtask, LED(i), @stk[i*30])
+    debug(sdec(task))
+
+  debug("Ending: ", udec(taskid()), ", Other tasks are running")
+
+PRI LED(id) | taskStatus
+  debug("Started: ", udec(taskid()))
+  repeat 20_000 * id
+    pintoggle(id)
+    tasknext()
+    taskstop(id)
+    taskhalt(thistask)
+    taskcont(id)
+    taskStatus := taskchk(id) ' ret free=0, running=1, halted=2
+    taskhlt~
+  debug("Ending: ", udec(taskid()))

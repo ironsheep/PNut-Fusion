@@ -1,0 +1,27 @@
+{
+  "description": "Test 1: Simple parent/child hierarchy - one image per object, one instance each",
+  "top_file": "simple_top.spin2",
+  "images": [
+    { "source": "simple_top.spin2", "methods": ["go", "addNums"], "dat": [], "pasm_labels": [] },
+    { "source": "simple_child.spin2", "methods": ["getValue"], "dat": [{ "name": "myValue", "type": "LONG" }], "pasm_labels": [] }
+  ],
+  "instances": [
+    {
+      "path": "(top)",
+      "image": 0,
+      "vars": [
+        { "name": "counter", "type": "LONG", "size": 4 },
+        { "name": "flags", "type": "BYTE", "size": 1 }
+      ]
+    },
+    {
+      "path": "CHILD",
+      "image": 1,
+      "vars": [{ "name": "state", "type": "LONG", "size": 4 }]
+    }
+  ],
+  "totals": {
+    "instance_count": 2,
+    "image_count": 2
+  }
+}

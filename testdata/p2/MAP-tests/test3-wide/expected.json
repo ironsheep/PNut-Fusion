@@ -1,0 +1,60 @@
+{
+  "description": "Test 3: Wide hierarchy - one top with three sibling children, each its own image (one has DAT, one PASM labels)",
+  "top_file": "wide_top.spin2",
+  "images": [
+    { "source": "wide_top.spin2", "methods": ["main", "getResult"], "dat": [], "pasm_labels": [] },
+    {
+      "source": "wide_a.spin2",
+      "methods": ["getA", "setA"],
+      "dat": [
+        { "name": "multipliers", "type": "WORD" },
+        { "name": "maxValue", "type": "LONG" }
+      ],
+      "pasm_labels": []
+    },
+    {
+      "source": "wide_b.spin2",
+      "methods": ["getB", "runPasm"],
+      "dat": [],
+      "pasm_labels": ["entry", "loop", "done"]
+    },
+    {
+      "source": "wide_c.spin2",
+      "methods": ["getC", "setIndex", "lookupVal"],
+      "dat": [{ "name": "table", "type": "LONG" }],
+      "pasm_labels": []
+    }
+  ],
+  "instances": [
+    {
+      "path": "(top)",
+      "image": 0,
+      "vars": [{ "name": "result", "type": "LONG", "size": 4 }]
+    },
+    {
+      "path": "CHILDA",
+      "image": 1,
+      "vars": [
+        { "name": "valueA", "type": "BYTE", "size": 1 },
+        { "name": "flagA", "type": "BYTE", "size": 1 }
+      ]
+    },
+    {
+      "path": "CHILDB",
+      "image": 2,
+      "vars": [{ "name": "valueB", "type": "WORD", "size": 2 }]
+    },
+    {
+      "path": "CHILDC",
+      "image": 3,
+      "vars": [
+        { "name": "valueC", "type": "LONG", "size": 4 },
+        { "name": "indexC", "type": "LONG", "size": 4 }
+      ]
+    }
+  ],
+  "totals": {
+    "instance_count": 4,
+    "image_count": 4
+  }
+}

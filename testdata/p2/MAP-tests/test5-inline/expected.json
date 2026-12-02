@@ -1,0 +1,18 @@
+{
+  "description": "Test 5: Inline PASM (cog-mode ORG/END block inside a method) - Inline PASM sub-table with Cog addresses",
+  "top_file": "inline_top.spin2",
+  "images": [
+    { "source": "inline_top.spin2", "methods": ["main", "runInline"], "dat": [], "pasm_labels": [] }
+  ],
+  "instances": [
+    {
+      "path": "(top)",
+      "image": 0,
+      "vars": [{ "name": "result", "type": "LONG", "size": 4 }]
+    }
+  ],
+  "totals": {
+    "instance_count": 1,
+    "image_count": 1
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "description": "Test 2: Deep nesting (top -> mid -> leaf), three images, one instance each",
+  "top_file": "deep_top.spin2",
+  "images": [
+    { "source": "deep_top.spin2", "methods": ["run", "internal"], "dat": [], "pasm_labels": [] },
+    { "source": "deep_mid.spin2", "methods": ["process", "getState"], "dat": [], "pasm_labels": [] },
+    {
+      "source": "deep_leaf.spin2",
+      "methods": ["compute", "squared"],
+      "dat": [
+        { "name": "multiplier", "type": "LONG" },
+        { "name": "offset", "type": "WORD" }
+      ],
+      "pasm_labels": []
+    }
+  ],
+  "instances": [
+    {
+      "path": "(top)",
+      "image": 0,
+      "vars": [
+        { "name": "topValue", "type": "LONG", "size": 4 },
+        { "name": "topFlags", "type": "WORD", "size": 2 }
+      ]
+    },
+    {
+      "path": "MID",
+      "image": 1,
+      "vars": [
+        { "name": "midState", "type": "LONG", "size": 4 },
+        { "name": "midCount", "type": "BYTE", "size": 1 }
+      ]
+    },
+    {
+      "path": "MID.LEAF",
+      "image": 2,
+      "vars": [{ "name": "lastResult", "type": "LONG", "size": 4 }]
+    }
+  ],
+  "totals": {
+    "instance_count": 3,
+    "image_count": 3
+  }
+}
