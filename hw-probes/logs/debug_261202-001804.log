@@ -1,0 +1,51 @@
+=== Debug Logger Session Started at 2026-12-02T00:18:04.492 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:18:04.391] [SYSTEM] BAUD_RATE_SET 230400 baud (preferences/default)
+
+=== Session ended - Download Started at 2026-12-02T00:18:04.541 ===
+=== Debug Logger Session Started at 2026-12-02T00:18:04.542 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:18:04.541] [SYSTEM] [DOWNLOAD TO RAM] File: calld_far_hub_legs.bin | Size: 21801 bytes | Modified: 2026-12-02T07:17:49.756Z
+[2026-12-02T00:18:04.542] [SYSTEM] Download Session Started
+[2026-12-02T00:18:05.423] [SYSTEM] * P2 checksum verification: SUCCESS - '.' received after 10ms
+[2026-12-02T00:18:05.423] [SYSTEM] [DOWNLOAD SUCCESS] calld_far_hub_legs.bin successfully downloaded to RAM
+[2026-12-02T00:18:05.424] Cog0  INIT $0000_0000 $0000_0000 load
+[2026-12-02T00:18:05.424] Cog0  compiled 'calld pa,#m804' at $400 = tmp = $FE10_0100
+[2026-12-02T00:18:05.424] Cog0  leg 1: word $FD80_0404  landed id 1  bytes-predicts 1  longs-predicts 1
+[2026-12-02T00:18:05.424] Cog0    -> as predicted
+[2026-12-02T00:18:05.424] Cog0  leg 2: word $FD80_0724  landed id 2  bytes-predicts 2  longs-predicts 2
+[2026-12-02T00:18:05.424] Cog0    -> as predicted
+[2026-12-02T00:18:05.424] Cog0  leg 3: word $FD80_0804  landed id 3  bytes-predicts 3  longs-predicts 3
+[2026-12-02T00:18:05.424] Cog0    -> as predicted
+[2026-12-02T00:18:05.425] Cog0  leg 4: word $FD80_1404  landed id 4  bytes-predicts 4  longs-predicts 4
+[2026-12-02T00:18:05.425] Cog0    -> as predicted
+[2026-12-02T00:18:05.425] Cog0  leg 5: word $FD80_4404  landed id 5  bytes-predicts 5  longs-predicts 5
+[2026-12-02T00:18:05.425] Cog0    -> as predicted
+[2026-12-02T00:18:05.425] Cog0  leg 6: word $FD80_07EC  landed id 0  bytes-predicts 0  longs-predicts 0
+[2026-12-02T00:18:05.425] Cog0    -> as predicted
+[2026-12-02T00:18:05.426] Cog0  leg 7: word $FB27_ECC8  landed id 2  bytes-predicts 2  longs-predicts 2
+[2026-12-02T00:18:05.426] Cog0    -> as predicted
+[2026-12-02T00:18:05.426] Cog0  leg 8: word $FE10_0400  landed id 3  bytes-predicts 3  longs-predicts 4
+[2026-12-02T00:18:05.426] Cog0    -> BYTES
+[2026-12-02T00:18:05.427] Cog0  leg 9: word $FE10_1000  landed id 4  bytes-predicts 4  longs-predicts 5
+[2026-12-02T00:18:05.427] Cog0    -> BYTES
+[2026-12-02T00:18:05.427] Cog0  leg 10: word $FE30_0400  landed id 3  bytes-predicts 3  longs-predicts 4
+[2026-12-02T00:18:05.427] Cog0    -> BYTES
+[2026-12-02T00:18:05.428] Cog0  leg 11: word $FE50_0400  landed id 3  bytes-predicts 3  longs-predicts 4
+[2026-12-02T00:18:05.428] Cog0    -> BYTES
+[2026-12-02T00:18:05.428] Cog0  leg 12: word $FE70_0400  landed id 3  bytes-predicts 3  longs-predicts 4
+[2026-12-02T00:18:05.428] Cog0    -> BYTES
+[2026-12-02T00:18:05.429] Cog0  leg 13: word $FE10_03E8  landed id 0  bytes-predicts 0  longs-predicts 0
+[2026-12-02T00:18:05.429] Cog0    -> as predicted
+[2026-12-02T00:18:05.429] Cog0  leg 14: word $FE10_0100  landed id 0  bytes-predicts 0  longs-predicts 3
+[2026-12-02T00:18:05.429] Cog0    -> BYTES
+[2026-12-02T00:18:05.445] Cog0  SUMMARY: legs 14  bytes 6  longs 0  unexpected 0
+[2026-12-02T00:18:05.446] Cog0  END_SESSION
+
+=== Debug Logger Session Ended at 2026-12-02T00:18:12.384 ===

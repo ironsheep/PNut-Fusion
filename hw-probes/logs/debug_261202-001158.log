@@ -1,0 +1,22 @@
+=== Debug Logger Session Started at 2026-12-02T00:11:58.666 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:11:58.564] [SYSTEM] BAUD_RATE_SET 230400 baud (preferences/default)
+
+=== Session ended - Download Started at 2026-12-02T00:11:58.749 ===
+=== Debug Logger Session Started at 2026-12-02T00:11:58.751 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:11:58.749] [SYSTEM] [DOWNLOAD TO RAM] File: calld_far_hub_compiled.bin | Size: 7285 bytes | Modified: 2026-12-02T07:11:41.997Z
+[2026-12-02T00:11:58.750] [SYSTEM] Download Session Started
+[2026-12-02T00:11:59.444] [SYSTEM] * P2 checksum verification: SUCCESS - '.' received after 2ms
+[2026-12-02T00:11:59.445] [SYSTEM] [DOWNLOAD SUCCESS] calld_far_hub_compiled.bin successfully downloaded to RAM
+[2026-12-02T00:11:59.453] Cog0  INIT $0000_0000 $0000_0000 load
+[2026-12-02T00:11:59.467] Cog0  SHORT: compiled CALLD landed 1/4 of the way (chip read the long-count field as bytes)
+[2026-12-02T00:11:59.467] Cog0  END_SESSION
+
+=== Debug Logger Session Ended at 2026-12-02T00:12:04.893 ===

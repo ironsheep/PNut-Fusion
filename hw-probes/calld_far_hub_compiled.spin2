@@ -1,0 +1,48 @@
+' calld_far_hub_compiled.spin2 - where does the COMPILER's own encoding of a
+' far relative CALLD PA,#label from hub actually land?
+'
+' The CALLD is written as an instruction aimed at land_target, 1024 bytes past
+' the next instruction. PNut v55 (p2com.asm @@op_calld_irh) and pnut-ts store
+' that distance in longs: field = 1024/4 = 256. Read by the chip as longs it
+' lands on land_target; read as bytes it lands 256 bytes ahead, on land_short.
+' Every gap is filled with jumps to TRAP so nothing can slide into a marker.
+'
+' Expected listing addresses (check them before running; README.md probe 1):
+'   probe        $00400   CALLD PA,#land_target (pnut-ts 1.55.12: long $FE10_0100)
+'   land_short   $00504   = $400 + 4 + 256         (field 256 read as bytes)
+'   land_target  $00804   = $400 + 4 + 256 * 4     (field 256 read as longs = the label)
+'   trap         $01000   any other landing
+
+CON
+  _clkfreq = 180_000_000
+  TRAP_ADDR = $1000
+  TRAPJ     = $FD80_0000 | TRAP_ADDR                    ' jmp #\TRAP_ADDR, hand-encoded
+
+DAT
+                org     0
+                jmp     #\probe                         ' leave cog execution for hub execution
+
+'-- the instruction under test ------------------------------------------------
+                orgh    $400
+probe           calld   pa,#land_target
+                debug("NEITHER: CALLD fell through")
+                debug("END_SESSION")
+                jmp     #$
+                long    TRAPJ[($504 - $) >> 2]
+
+                orgh    $504
+land_short      debug("SHORT: compiled CALLD landed 1/4 of the way (chip read the long-count field as bytes)")
+                debug("END_SESSION")
+                jmp     #$
+                long    TRAPJ[($804 - $) >> 2]
+
+                orgh    $804
+land_target     debug("TARGET: compiled CALLD landed on its label")
+                debug("END_SESSION")
+                jmp     #$
+                long    TRAPJ[(TRAP_ADDR - $) >> 2]
+
+                orgh    TRAP_ADDR
+trap            debug("TRAP: CALLD landed at an unexpected address")
+                debug("END_SESSION")
+                jmp     #$

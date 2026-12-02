@@ -1,0 +1,146 @@
+' calld_far_hub_legs.spin2 - probe 1 with its control legs, in one run.
+'
+' One launch slot at hub $400. For each leg the runner writes an instruction
+' word into the slot and jumps to it; the instruction transfers control
+' somewhere, and whatever runs there reports where it landed. Every landing
+' site is a marker with an id; every other long in the area jumps to TRAP
+' (id 0), so nothing can slide into a marker.
+'
+'   id 1  $0404  fell through (the slot did not transfer)
+'   id 2  $0724  rel9 control target
+'   id 3  $0804  = $404 + 1024
+'   id 4  $1404  = $404 + 4096          (= $404 + 1024 * 4)
+'   id 5  $4404  = $404 + 4096 * 4
+'   id 0  TRAP   anything else
+'
+' Each leg lists the id predicted if the chip reads the 20-bit CALLD field as
+' BYTES and the id predicted if it reads LONGS. Control legs predict the same
+' id both ways; a control that lands anywhere else invalidates the run.
+'
+' Build and run: README.md, probe 1.
+
+CON
+  _clkfreq  = 180_000_000
+
+  TRAP_ADDR = $4700
+  TRAPJ     = $FD80_0000 | TRAP_ADDR                    ' jmp #\TRAP_ADDR (absolute, R=0)
+  SLOT      = $400
+
+  JMPABS    = $FD80_0000                                ' jmp #\addr
+  CALLD_PA  = $FE10_0000                                ' calld pa,#rel20   (R=1)
+  CALLD_PB  = $FE30_0000                                ' calld pb,#rel20   (R=1)
+  CALLD_PTRA= $FE50_0000                                ' calld ptra,#rel20 (R=1)
+  CALLD_PTRB= $FE70_0000                                ' calld ptrb,#rel20 (R=1)
+  CALLD_R9PA= $FB24_0000 | ($1F6 << 9)                  ' calld pa,#rel9 (I=1, D=PA); hub: PC += rel9*4
+
+DAT
+                org     0
+                jmp     #\runner                        ' leave cog execution for hub execution
+leg             long    0
+ins             long    0
+expb            long    0
+expl            long    0
+actual          long    0
+ptr             long    0
+tmp             long    0
+nfail           long    0
+nbytes          long    0
+nlongs          long    0
+
+'-- launch slot and landing area ----------------------------------------------
+                orgh    SLOT
+launch          calld   pa,#m804                       ' the COMPILER's far CALLD, read by the runner as leg 14
+m404            mov     actual,#1
+                jmp     #report
+                long    TRAPJ[($724 - $) >> 2]
+
+                orgh    $724
+m724            mov     actual,#2
+                jmp     #report
+                long    TRAPJ[($804 - $) >> 2]
+
+                orgh    $804
+m804            mov     actual,#3
+                jmp     #report
+                long    TRAPJ[($1404 - $) >> 2]
+
+                orgh    $1404
+m1404           mov     actual,#4
+                jmp     #report
+                long    TRAPJ[($4404 - $) >> 2]
+
+                orgh    $4404
+m4404           mov     actual,#5
+                jmp     #report
+                long    TRAPJ[(TRAP_ADDR - $) >> 2]
+
+                orgh    TRAP_ADDR
+trap            mov     actual,#0
+                jmp     #report
+
+'-- runner ----------------------------------------------------------------------
+runner          rdlong  tmp,##SLOT                      ' the compiler's encoding, before the slot is reused
+                wrlong  tmp,##leg14_ins
+                debug("compiled 'calld pa,#m804' at $400 = ", uhex_long(tmp))
+                mov     ptr,##legtable
+run             rdlong  ins,ptr
+                add     ptr,#4
+                cmp     ins,#0                  wz
+        if_z    jmp     #done
+                rdlong  expb,ptr
+                add     ptr,#4
+                rdlong  expl,ptr
+                add     ptr,#4
+                add     leg,#1
+                wrlong  ins,##SLOT
+                jmp     #\SLOT
+
+report          debug("leg ", udec_(leg), ": word ", uhex_long_(ins), "  landed id ", udec_(actual), "  bytes-predicts ", udec_(expb), "  longs-predicts ", udec_(expl))
+                mov     tmp,#0
+                cmp     actual,expb             wz
+        if_z    or      tmp,#1
+                cmp     actual,expl             wz
+        if_z    or      tmp,#2
+                cmp     tmp,#3                  wz
+        if_z    jmp     #v_ctrl
+                cmp     tmp,#1                  wz
+        if_z    jmp     #v_bytes
+                cmp     tmp,#2                  wz
+        if_z    jmp     #v_longs
+                debug("  -> UNEXPECTED: matches neither prediction")
+                add     nfail,#1
+                jmp     #run
+v_ctrl          debug("  -> as predicted")
+                jmp     #run
+v_bytes         debug("  -> BYTES")
+                add     nbytes,#1
+                jmp     #run
+v_longs         debug("  -> LONGS")
+                add     nlongs,#1
+                jmp     #run
+
+done            debug("SUMMARY: legs ", udec_(leg), "  bytes ", udec_(nbytes), "  longs ", udec_(nlongs), "  unexpected ", udec_(nfail))
+                debug("END_SESSION")
+                jmp     #$
+
+'-- legs: instruction word, id if BYTES, id if LONGS ---------------------------
+legtable
+' controls: absolute jumps (unambiguous) prove every marker reports, and the fill traps
+                long    JMPABS | $0404,  1, 1          '  1 marker 1 reachable
+                long    JMPABS | $0724,  2, 2          '  2 marker 2 reachable
+                long    JMPABS | $0804,  3, 3          '  3 marker 3 reachable
+                long    JMPABS | $1404,  4, 4          '  4 marker 4 reachable
+                long    JMPABS | $4404,  5, 5          '  5 marker 5 reachable
+                long    JMPABS | $07EC,  0, 0          '  6 a landing in the fill reaches TRAP (no slide)
+' control: the short relative form, documented as scaled by 4 in hub
+                long    CALLD_R9PA | 200, 2, 2         '  7 $404 + 200*4 = $724
+' tests: the 20-bit relative field
+                long    CALLD_PA   | 1024, 3, 4        '  8 PA,   field 1024
+                long    CALLD_PA   | 4096, 4, 5        '  9 PA,   field 4096
+                long    CALLD_PB   | 1024, 3, 4        ' 10 PB
+                long    CALLD_PTRA | 1024, 3, 4        ' 11 PTRA (the form in the COV golden)
+                long    CALLD_PTRB | 1024, 3, 4        ' 12 PTRB
+                long    CALLD_PA   | 1000, 0, 0        ' 13 field 1000: no marker either way -> TRAP
+' the compiler's own encoding (field 256): bytes -> $504 (TRAP), longs -> $804
+leg14_ins       long    0, 0, 3                        ' 14 word copied from the slot at start
+                long    0                              ' end of table

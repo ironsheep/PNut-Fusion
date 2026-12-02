@@ -1,0 +1,22 @@
+=== Debug Logger Session Started at 2026-12-02T00:12:14.135 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:12:14.034] [SYSTEM] BAUD_RATE_SET 230400 baud (preferences/default)
+
+=== Session ended - Download Started at 2026-12-02T00:12:14.188 ===
+=== Debug Logger Session Started at 2026-12-02T00:12:14.190 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:12:14.188] [SYSTEM] [DOWNLOAD TO RAM] File: calld_far_hub_raw.bin | Size: 9302 bytes | Modified: 2026-12-02T07:11:34.000Z
+[2026-12-02T00:12:14.189] [SYSTEM] Download Session Started
+[2026-12-02T00:12:14.916] [SYSTEM] * P2 checksum verification: SUCCESS - '.' received after 7ms
+[2026-12-02T00:12:14.916] [SYSTEM] [DOWNLOAD SUCCESS] calld_far_hub_raw.bin successfully downloaded to RAM
+[2026-12-02T00:12:14.918] Cog0  INIT $0000_0000 $0000_0000 load
+[2026-12-02T00:12:14.932] Cog0  BYTES: hub CALLD relative field is a byte offset
+[2026-12-02T00:12:14.932] Cog0  END_SESSION
+
+=== Debug Logger Session Ended at 2026-12-02T00:12:23.173 ===

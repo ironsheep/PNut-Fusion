@@ -1,0 +1,35 @@
+' Check the workaround for the EXP2/EXP10/EXP tiny-constant fold (PNut v55).
+' Compile with PNut.exe and read the CON values in its listing (or with -l).
+' The fold happens at compile time, so the listing is the whole proof: nothing runs.
+'
+' The defect: for a nonzero x with |x * log2(base)| < 2^-32, the fold shifts the mantissa
+' by (count mod 32) instead of clearing it. The true result is 1.0 ($3F80_0000).
+'
+' Controls (must read exactly as shown, or the check is invalid):
+'   C0 = EXP2(0.0)        -> $3F80_0000 (1.0)
+'   C1 = EXP2(0.5)        -> $3FB5_04F3 (1.414..)
+'   C2 = EXP2(2.4e-10)    -> $3F80_0000 (just above 2^-32: unaffected)
+'   D1 = EXP2(2.3e-10)    -> $3FFD_DA0E (just below 2^-32: the defect, ~1.98)
+'   D2 = EXP2(-2.3e-10)   -> $3F01_154D (the defect, negative side, ~0.50)
+'   D1 and D2 show this compiler still has the defect, so the W legs test something.
+' Workaround legs (every one must read as shown):
+'   W1..W3 guarded, tiny argument      -> $3F80_0000
+'   W4 = guarded EXP2(0.5)             -> $3FB5_04F3 (the guard leaves normal arguments alone)
+'   W5 = the literal 1.0               -> $3F80_0000
+{Spin2_v51}
+CON
+  C0 = EXP2(0.0)
+  C1 = EXP2(0.5)
+  C2 = EXP2(2.4e-10)
+  D1 = EXP2(2.3e-10)
+  D2 = EXP2(-2.3e-10)
+
+  X  = 1e-20
+  H  = 0.5
+  W1 = FABS(X) <. 1e-9 ? 1.0 : EXP2(X)
+  W2 = FABS(X) <. 1e-9 ? 1.0 : EXP10(X)
+  W3 = FABS(X) <. 1e-9 ? 1.0 : EXP(X)
+  W4 = FABS(H) <. 1e-9 ? 1.0 : EXP2(H)
+  W5 = 1.0
+
+PUB main()

@@ -1,0 +1,46 @@
+=== Debug Logger Session Started at 2026-12-02T00:36:44.445 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:36:44.343] [SYSTEM] BAUD_RATE_SET 230400 baud (preferences/default)
+
+=== Session ended - Download Started at 2026-12-02T00:36:44.520 ===
+=== Debug Logger Session Started at 2026-12-02T00:36:44.522 ===
+PNut-Term-TS: v1.1.2
+Program: debug
+=====================================
+
+[2026-12-02T00:36:44.521] [SYSTEM] [DOWNLOAD TO RAM] File: calld_far_hub_workaround.bin | Size: 11498 bytes | Modified: 2026-12-02T07:36:35.352Z
+[2026-12-02T00:36:44.521] [SYSTEM] Download Session Started
+[2026-12-02T00:36:45.264] [SYSTEM] * P2 checksum verification: SUCCESS - '.' received after 4ms
+[2026-12-02T00:36:45.264] [SYSTEM] [DOWNLOAD SUCCESS] calld_far_hub_workaround.bin successfully downloaded to RAM
+[2026-12-02T00:36:45.277] Cog0  INIT $0000_0000 $0000_0000 load
+[2026-12-02T00:36:45.277] Cog0  leg 1: site $0000_0404  word $F604_0A01  landed id 1  expected 1
+[2026-12-02T00:36:45.277] Cog0    -> as expected
+[2026-12-02T00:36:45.277] Cog0  leg 2: site $0000_1824  word $F604_0A02  landed id 2  expected 2
+[2026-12-02T00:36:45.277] Cog0    -> as expected
+[2026-12-02T00:36:45.278] Cog0  leg 3: site $0000_0C24  word $FD80_2000  landed id 0  expected 0
+[2026-12-02T00:36:45.278] Cog0    -> as expected
+[2026-12-02T00:36:45.279] Cog0  leg 4: site $0000_0728  word $FD80_2000  landed id 0  expected 0
+[2026-12-02T00:36:45.279] Cog0    -> as expected
+[2026-12-02T00:36:45.279] Cog0  leg 5: site $0000_0800  word $FE00_1824  landed id 2  expected 2
+[2026-12-02T00:36:45.280] Cog0    -> as expected
+[2026-12-02T00:36:45.280] Cog0  leg 6: site $0000_0804  word $FE10_101C  landed id 2  expected 2
+[2026-12-02T00:36:45.280] Cog0    -> as expected
+[2026-12-02T00:36:45.281] Cog0  leg 7: site $0000_0808  word $FE00_0404  landed id 1  expected 1
+[2026-12-02T00:36:45.281] Cog0    -> as expected
+[2026-12-02T00:36:45.282] Cog0  leg 8: site $0000_080C  word $FE1F_FBF4  landed id 1  expected 1
+[2026-12-02T00:36:45.283] Cog0    -> as expected
+[2026-12-02T00:36:45.283] Cog0  leg 9: site $0000_0810  word $FE50_1010  landed id 2  expected 2
+[2026-12-02T00:36:45.283] Cog0    -> as expected
+[2026-12-02T00:36:45.284] Cog0  leg 10: site $0000_0814  word $FE5F_FBEC  landed id 1  expected 1
+[2026-12-02T00:36:45.284] Cog0    -> as expected
+[2026-12-02T00:36:45.285] Cog0  leg 11: site $0000_0820  word $FE10_0400  landed id 0  expected 0
+[2026-12-02T00:36:45.285] Cog0    -> as expected
+[2026-12-02T00:36:45.285] Cog0  leg 12: site $0000_0830  word $FE1F_FEF4  landed id 0  expected 0
+[2026-12-02T00:36:45.286] Cog0    -> as expected
+[2026-12-02T00:36:45.286] Cog0  SUMMARY: legs 12  unexpected 0
+[2026-12-02T00:36:45.301] Cog0  END_SESSION
+
+=== Debug Logger Session Ended at 2026-12-02T00:36:54.076 ===

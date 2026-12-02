@@ -25,6 +25,11 @@ profile.cov
 # Build output (make build / make cross)
 /dist/
 
+# Hardware probes: compiler outputs are rebuilt from the .spin2; sources, README and logs are kept
+/hw-probes/*.bin
+/hw-probes/*.lst
+/hw-probes/*.obj
+
 # Dependency directories (remove the comment below to include it)
 # vendor/
 

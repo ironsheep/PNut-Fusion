@@ -1,0 +1,112 @@
+' Probe 2: do the documented workarounds for far relative CALLD from hub land on their labels?
+'
+' Erratum: PNut v55 encodes a far, long-aligned relative CALLD PA|PB|PTRA|PTRB,#label in hub
+' code as a count of longs; the chip reads bytes (probe 1b). Two workarounds are tested here,
+' forward and backward, and the compiler's own form is run beside them as a negative leg.
+'
+'   absolute:  calld pa,#\label                          (code runs at its assembled hub address)
+'   raw long:  long CALLD_PA | ((label - ($ + 4)) & $F_FFFF)   (position-independent)
+'
+' Each leg jumps to a site; wherever control lands, a marker reports an id. Every other long in
+' the area jumps to TRAP (id 0). Markers: BACK at $404 (id 1), FWD at $1824 (id 2).
+' Expected listing addresses (check with pnut-ts -d -l): BACK $404, sites $800..$814, site E $820,
+' site F $830, FWD $1824, TRAP $2000.
+'
+' Run: pnut-ts -d calld_far_hub_workaround.spin2
+'      pnut-term-ts --headless -r calld_far_hub_workaround.bin --end-marker --timeout 10
+
+CON
+  TRAP_ADDR  = $2000
+  TRAPJ      = $FD80_0000 | TRAP_ADDR                   ' jmp #\TRAP_ADDR
+  CALLD_PA   = $FE10_0000                               ' calld pa,#rel20   (R=1)
+  CALLD_PTRA = $FE50_0000                               ' calld ptra,#rel20 (R=1)
+
+DAT
+                org     0
+                jmp     #\runner                        ' leave cog execution for hub execution
+leg             long    0
+site            long    0
+ins             long    0
+expect          long    0
+actual          long    0
+ptr             long    0
+nfail           long    0
+
+'-- backward marker ---------------------------------------------------------------
+                orgh    $400
+                long    TRAPJ
+mback           mov     actual,#1
+                jmp     #\report
+                long    TRAPJ[($800 - $) >> 2]
+
+'-- sites under test ----------------------------------------------------------------
+                orgh    $800
+site_a          calld   pa,#\mfwd                                   ' absolute, forward
+site_b          long    CALLD_PA   | ((mfwd  - ($ + 4)) & $F_FFFF)  ' raw long, forward
+site_c          calld   pa,#\mback                                  ' absolute, backward
+site_d          long    CALLD_PA   | ((mback - ($ + 4)) & $F_FFFF)  ' raw long, backward
+site_g          long    CALLD_PTRA | ((mfwd  - ($ + 4)) & $F_FFFF)  ' raw long, PTRA, forward
+site_h          long    CALLD_PTRA | ((mback - ($ + 4)) & $F_FFFF)  ' raw long, PTRA, backward
+                long    TRAPJ[($820 - $) >> 2]
+
+                orgh    $820
+site_e          calld   pa,#mfwd                ' the compiler's relative form, forward: 1024 longs encoded, lands $C24
+                long    TRAPJ[($830 - $) >> 2]
+
+                orgh    $830
+site_f          calld   pa,#mback               ' the compiler's relative form, backward: -268 encoded, lands $728
+                long    TRAPJ[($1824 - $) >> 2]
+
+'-- forward marker ----------------------------------------------------------------
+                orgh    $1824
+mfwd            mov     actual,#2
+                jmp     #\report
+                long    TRAPJ[(TRAP_ADDR - $) >> 2]
+
+                orgh    TRAP_ADDR
+trap            mov     actual,#0
+                jmp     #\report
+
+'-- runner ----------------------------------------------------------------------
+runner          mov     ptr,##legtable
+run             rdlong  site,ptr
+                add     ptr,#4
+                cmp     site,#0                 wz
+        if_z    jmp     #done
+                rdlong  expect,ptr
+                add     ptr,#4
+                add     leg,#1
+                rdlong  ins,site
+                jmp     site
+
+report          debug("leg ", udec_(leg), ": site ", uhex_long_(site), "  word ", uhex_long_(ins), "  landed id ", udec_(actual), "  expected ", udec_(expect))
+                cmp     actual,expect           wz
+        if_nz   jmp     #bad
+                debug("  -> as expected")
+                jmp     #run
+bad             add     nfail,#1
+                debug("  -> UNEXPECTED")
+                jmp     #run
+
+done            debug("SUMMARY: legs ", udec_(leg), "  unexpected ", udec_(nfail))
+                debug("END_SESSION")
+                jmp     #$
+
+'-- legs: address to jump to, expected id ----------------------------------------
+legtable
+' controls
+                long    mback,  1               '  1 BACK reports when reached
+                long    mfwd,   2               '  2 FWD reports when reached
+                long    $C24,   0               '  3 site E's wrong landing traps
+                long    $728,   0               '  4 site F's wrong landing traps
+' workarounds
+                long    site_a, 2               '  5 absolute, forward
+                long    site_b, 2               '  6 raw long, forward
+                long    site_c, 1               '  7 absolute, backward
+                long    site_d, 1               '  8 raw long, backward
+                long    site_g, 2               '  9 raw long, PTRA, forward
+                long    site_h, 1               ' 10 raw long, PTRA, backward
+' negative: the erratum itself (id 2 / 1 here would mean the compiler encodes it correctly)
+                long    site_e, 0               ' 11 compiler relative, forward
+                long    site_f, 0               ' 12 compiler relative, backward
+                long    0                       ' end of table

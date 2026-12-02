@@ -1,0 +1,51 @@
+' calld_far_hub_raw.spin2 - how does the P2 read the 20-bit field of a
+' relative CALLD PA,#addr executed from hub? Bytes or longs?
+'
+' The CALLD under test is written as a raw long, so no assembler encodes it.
+' Its relative field is 1024. The two possible landing addresses each hold a
+' marker that reports which reading the chip used. Every gap between markers
+' is filled with jumps to TRAP, so a landing anywhere else cannot slide into a
+' marker (zero-filled hub would execute as NOPs and slide).
+'
+' Expected listing addresses (check them before running; README.md probe 1):
+'   probe        $00400   raw long $FE10_0400 (CALLD PA, R=1, field 1024)
+'   land_bytes   $00804   = $400 + 4 + 1024        (field read as bytes)
+'   land_longs   $01404   = $400 + 4 + 1024 * 4    (field read as longs)
+'   trap         $01800   any other landing
+
+CON
+  _clkfreq = 180_000_000
+  TRAP_ADDR = $1800
+  TRAPJ     = $FD80_0000 | TRAP_ADDR                    ' jmp #\TRAP_ADDR, hand-encoded
+
+DAT
+                org     0
+                jmp     #\probe                         ' leave cog execution for hub execution
+
+'-- the instruction under test ------------------------------------------------
+' %1111_11100_00_1_AAAAAAAAAAAAAAAAAAAA : always, CALLD PA, R=1 (relative), A=1024
+                orgh    $400
+probe           long    $FE10_0000 | 1024
+                debug("NEITHER: CALLD fell through")
+                debug("END_SESSION")
+                jmp     #$
+                long    TRAPJ[($804 - $) >> 2]
+
+'-- landing pad if the field is a byte offset -------------------------------
+                orgh    $804
+land_bytes      debug("BYTES: hub CALLD relative field is a byte offset")
+                debug("END_SESSION")
+                jmp     #$
+                long    TRAPJ[($1404 - $) >> 2]
+
+'-- landing pad if the field is a long offset -------------------------------
+                orgh    $1404
+land_longs      debug("LONGS: hub CALLD relative field is a long offset")
+                debug("END_SESSION")
+                jmp     #$
+                long    TRAPJ[(TRAP_ADDR - $) >> 2]
+
+                orgh    TRAP_ADDR
+trap            debug("TRAP: CALLD landed at an unexpected address")
+                debug("END_SESSION")
+                jmp     #$

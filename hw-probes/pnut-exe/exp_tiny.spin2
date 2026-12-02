@@ -1,0 +1,22 @@
+' Check: does PNut fold EXP2/EXP10/EXP of a tiny constant correctly?
+' Compile with PNut.exe and read the CON values in its listing (or with -l).
+'
+' Controls (must read exactly as shown, or the check is invalid):
+'   C0 = EXP2(0.0)    -> $3F80_0000 (1.0)
+'   C1 = EXP2(1.0)    -> $4000_0000 (2.0)
+'   C2 = EXP2(1e-9)   -> $3F80_0000 (1.0, input small but shift count < 32)
+' Tests (every one should be $3F80_0000; a different value proves the defect):
+'   T1 = EXP2(1e-20)  pnut-ts 1.55.12 gives $3F91_7578
+'   T2 = EXP10(1e-20) pnut-ts 1.55.12 gives $3FC3_BD30
+'   T3 = EXP(1e-20)   pnut-ts 1.55.12 gives $3F99_EE12
+' pnut-ts 1.55.12 reads every control as shown (checked 2026-12-02).
+{Spin2_v51}
+CON
+  C0 = EXP2(0.0)
+  C1 = EXP2(1.0)
+  C2 = EXP2(1e-9)
+  T1 = EXP2(1e-20)
+  T2 = EXP10(1e-20)
+  T3 = EXP(1e-20)
+
+PUB main()
