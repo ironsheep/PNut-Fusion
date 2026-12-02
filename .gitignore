@@ -55,6 +55,10 @@ CLAUDE.md
 
 # Todo MCP data (local only)
 .todo-mcp/
+tasks/
+
+# Working records: plans, studies, punch list (local only, never committed)
+/planning/
 
 # Devcontainer local files (user-specific mounts and image additions)
 .devcontainer/docker-compose.override.yml

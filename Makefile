@@ -14,7 +14,9 @@
 BINARY  := pnut-fusion
 MAIN    := ./cmd/pnut-fusion
 DIST    := dist
-VERSION ?= dev
+# The version is carried in the binary (pnut-fusion -V). Release builds pass
+# VERSION from the tag; local builds take it from the nearest tag.
+VERSION ?= $(or $(patsubst v%,%,$(shell git describe --tags --always --dirty 2>/dev/null)),dev)
 LDFLAGS := -s -w -X main.version=$(VERSION)
 
 PNUT_TS ?= /usr/local/bin/pnut-ts
