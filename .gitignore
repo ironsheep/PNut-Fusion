@@ -19,6 +19,12 @@ coverage.xml
 *.coverprofile
 profile.cov
 
+# Reference sources (PNut-TS, OpenSpin, spin-tools): local study only, never committed
+/REF-NO-COMMIT/
+
+# Build output (make build / make cross)
+/dist/
+
 # Dependency directories (remove the comment below to include it)
 # vendor/
 
