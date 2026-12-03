@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/p2/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
@@ -43,6 +44,26 @@ type object struct {
 
 	// dat is the assembler pass running, and nil outside one.
 	dat *datAssembler
+
+	// image is the object's bytes as far as they are compiled.
+	image objImage
+
+	// asmLocal is the count of local-label scopes the assembler opened.
+	asmLocal int
+
+	// structRecords are the structures the last CON pass defined, by id.
+	structRecords []*structRecord
+
+	// varSize is the size of the object's variables, which the VAR blocks
+	// lay out from 4, past the long that points to the object.
+	varSize int
+
+	// files are the data files of the object's FILE statements.
+	files []datFile
+
+	// clock is the clock setting the constants ask for, which ASMCLK
+	// assembles.
+	clock clock.Config
 }
 
 // export is an entry of the object's interface: what a parent object can

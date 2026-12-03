@@ -24,8 +24,9 @@ type Token struct {
 	//   - anything else: 0.
 	Value int64
 
-	// Name is the upper-cased text of a name no built-in table holds
-	// (TypeUndefined).
+	// Name is the upper-cased text of a name: of one no built-in table holds
+	// (TypeUndefined), which is what the compiler looks up, and of a built-in
+	// one, which a local label of a DAT block can be spelt as.
 	Name string
 
 	Pos Pos

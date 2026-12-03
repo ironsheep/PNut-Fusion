@@ -318,9 +318,11 @@ func (e *evaluator) constant() (bool, uint32, error) {
 		v, err := e.toInt(t.Type == spin2.TypeRound)
 		return true, v, err
 	case spin2.TypeSizeof:
-		return true, 0, e.o.notInConOrObj(errtext.SizeofOnlyIn)
+		v, err := e.sizeof()
+		return true, v, err
 	case spin2.TypeOffsetof:
-		return true, 0, e.o.notInConOrObj(errtext.OffsetofOnlyIn)
+		v, err := e.offsetof()
+		return true, v, err
 	}
 	return e.symbolConstant()
 }
@@ -410,14 +412,50 @@ func (e *evaluator) toInt(round bool) (uint32, error) {
 	return uint32(n), err
 }
 
-// notInConOrObj is SIZEOF and OFFSETOF: an error in a CON or OBJ block.
-// Elsewhere they read a structure.
-func (o *object) notInConOrObj(err errtext.Error) error {
-	if o.block == inConBlock || o.block == inObjBlock {
-		return err
+// sizeof evaluates SIZEOF(structure): the size of the structure in bytes.
+// It is an error in a CON or OBJ block, which come before the structures.
+func (e *evaluator) sizeof() (uint32, error) {
+	if e.o.inConOrObj() {
+		return 0, errtext.SizeofOnlyIn
 	}
-	return ErrUnbuilt
+	if err := e.intTerm(); err != nil {
+		return 0, err
+	}
+	if err := e.o.cur.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
+		return 0, err
+	}
+	if _, err := e.o.getObj(); err != nil {
+		return 0, err
+	}
+	size, ok := e.o.sizeOfStruct()
+	if !ok {
+		return 0, errtext.ExpectedStructure
+	}
+	return size, e.o.cur.expect(spin2.TypeRight, errtext.ExpectedRightParen)
 }
+
+// offsetof evaluates OFFSETOF(structure.member): the offset of the member in
+// bytes. It is an error in a CON or OBJ block.
+func (e *evaluator) offsetof() (uint32, error) {
+	if e.o.inConOrObj() {
+		return 0, errtext.OffsetofOnlyIn
+	}
+	if err := e.intTerm(); err != nil {
+		return 0, err
+	}
+	if err := e.o.cur.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
+		return 0, err
+	}
+	off, err := e.o.offsetOf()
+	if err != nil {
+		return 0, err
+	}
+	return off, e.o.cur.expect(spin2.TypeRight, errtext.ExpectedRightParen)
+}
+
+// inConOrObj reports whether the block being compiled is a CON or an OBJ
+// block.
+func (o *object) inConOrObj() bool { return o.block == inConBlock || o.block == inObjBlock }
 
 // symbolConstant is the rest of constant: a name not yet defined, $, $$, a
 // register, a method's local as inline PASM2 sees it, @ and a DAT symbol,
@@ -425,9 +463,12 @@ func (o *object) notInConOrObj(err errtext.Error) error {
 func (e *evaluator) symbolConstant() (bool, uint32, error) {
 	o := e.o
 	cur := o.cur
-	if e.mode.operand() && (cur.cur.Type == spin2.TypeDot || cur.cur.Type == spin2.TypeColon) {
-		// A local label: the DAT assembler's.
-		return false, 0, ErrUnbuilt
+	if e.mode.operand() && o.dat != nil {
+		// A local label stands for the symbol of its scope, or for a name
+		// not yet defined.
+		if _, err := o.localSymbol(o.dat); err != nil {
+			return false, 0, err
+		}
 	}
 	if undefined, err := e.undefined(); undefined || err != nil {
 		return true, 0, err

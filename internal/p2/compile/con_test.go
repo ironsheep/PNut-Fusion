@@ -287,10 +287,52 @@ func TestBlockNotInFirstColumn(t *testing.T) {
 }
 
 // STRUCT definitions are stepped over until the last pass, which defines
-// them; the compiler does not define structures yet.
+// them, numbered from 0, with the size and the member offsets they make.
 func TestConStruct(t *testing.T) {
-	_, err := compileConV(t, 50, "CON\n  STRUCT S(LONG A), B = 1\n  STRUCT T = S\n")
-	if !errors.Is(err, ErrUnbuilt) {
-		t.Errorf("STRUCT: %v, want ErrUnbuilt", err)
+	o, err := compileConV(t, 50, "CON\n  STRUCT S(LONG A, BYTE B[3], W), B = 1\n  STRUCT T = S\n  STRUCT U(S P, LONG Z)\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, id := range map[string]uint32{"S": 0, "T": 1, "U": 2} {
+		if got := constant(t, o, name); got.Type != spin2.TypeConStruct || got.Value != id {
+			t.Errorf("%s = %v %d, want a structure numbered %d", name, got.Type, got.Value, id)
+		}
+	}
+	if s := o.structRecords[0]; s.size != 4+3+4 || s.members[1].offset != 4 || s.members[2].offset != 7 || s.members[2].name != "W" {
+		t.Errorf("S = %+v", *s)
+	}
+	if o.structRecords[1] != o.structRecords[0] {
+		t.Error("T = S is a copy of S's definition")
+	}
+	// The one member of a structure may have no name; any other must.
+	if o, err = compileConV(t, 54, "CON\n  STRUCT V(LONG)\n"); err != nil || o.structRecords[0].members[0].name != "" {
+		t.Errorf("nameless member: %v", err)
+	}
+	for _, c := range []struct {
+		src  string
+		want errtext.Error
+	}{
+		{"CON\n  STRUCT S(LONG A, LONG)\n", errtext.ExpectedMemberName},
+		{"CON\n  STRUCT S(LONG A B)\n", errtext.ExpectedCommaOrRightParen},
+		{"CON\n  STRUCT S = 5\n", errtext.ExpectedExistingStruct},
+		{"CON\n  STRUCT S(LONG A[0])\n", errtext.InstanceCountLow},
+		{"CON\n  STRUCT S(LONG A.b[32])\n", errtext.BitNumber},
+		{"CON\n  STRUCT S(LONG A.b[2..3])\n", errtext.BitNumberOrder},
+		{"CON\n  STRUCT S(BYTE A[$20000])\n", errtext.InstanceCountHigh},
+	} {
+		_, err := compileConV(t, 54, c.src)
+		wantError(t, c.src, err, c.want, 2)
+	}
+}
+
+// OFFSETOF finds a member's offset through nested structures and indexes,
+// and SIZEOF the size, in a block after CON.
+func TestStructOffsetsAndSizes(t *testing.T) {
+	src := "CON\n  STRUCT P(LONG X, LONG Y)\n  STRUCT Q(BYTE T, P PT[4], WORD W)\nDAT\n" +
+		"  long OFFSETOF(P.Y), OFFSETOF(Q.PT[2].Y), OFFSETOF(Q.W), SIZEOF(Q), OFFSETOF(Q[3])\n"
+	got, err := assemble(t, src)
+	want := []uint32{4, 1 + 16 + 4, 1 + 32, 1 + 32 + 2, 3 * 35}
+	if l := longs(got); err != nil || !slices.Equal(l, want) {
+		t.Errorf("= %v, %v; want %v", l, err, want)
 	}
 }

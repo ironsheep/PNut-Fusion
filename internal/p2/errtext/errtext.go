@@ -47,6 +47,8 @@ const (
 	ExpectedRegister Error = "Expected a register symbol"
 	// SizeofOnlyIn is a SIZEOF in a CON or OBJ block.
 	SizeofOnlyIn Error = "SIZEOF() is only allowed in DAT, VAR, PUB, and PRI blocks"
+	// ExpectedStructure is a SIZEOF of a name that is not a structure.
+	ExpectedStructure Error = "Expected a structure name (m201)"
 	// OffsetofOnlyIn is an OFFSETOF in a CON or OBJ block.
 	OffsetofOnlyIn Error = "OFFSETOF() is only allowed in DAT, VAR, PUB, and PRI blocks"
 	// DollarOnlyInDat is a $ in a CON or OBJ block.
@@ -100,6 +102,9 @@ const (
 	// StructUnclosed is a STRUCT definition whose line ends before its
 	// closing parenthesis.
 	StructUnclosed Error = `Expected ")" (m300)`
+	// ExpectedEqualOrLeft is a STRUCT name, in the last pass, followed by
+	// neither = nor (.
+	ExpectedEqualOrLeft Error = `Expected "=", or "("`
 	// SymbolDefined is a constant a later CON pass finds defined with a
 	// different type or value.
 	SymbolDefined Error = "Symbol is already defined (m541)"
@@ -133,6 +138,210 @@ const (
 	ClkFreqRange Error = "_CLKFREQ must be from 3_333_333 to 500_000_000"
 	// AutoClockNotInteger is an _AUTOCLK that is not an integer constant.
 	AutoClockNotInteger Error = "_AUTOCLK can only be defined as an integer constant"
+)
+
+// Texts of the DAT block compiler: the line forms, the origin directives,
+// FILE, DITTO and the data it enters.
+const (
+	// ExpectedEndOfLine is a line with more on it than its statement takes.
+	ExpectedEndOfLine Error = "Expected end of line (m281)"
+	// ExpectedComma and ExpectedPound are the punctuation an operand list
+	// requires.
+	ExpectedComma Error = `Expected ","`
+	ExpectedPound Error = `Expected "#"`
+
+	// ExpectedLocalSymbol is a . or : not followed by a name.
+	ExpectedLocalSymbol Error = "Expected a local symbol"
+	// TooManyDatSymbols is a DAT block that opens more than 9999 label
+	// scopes.
+	TooManyDatSymbols Error = "Limit of 10k DAT symbols exceeded"
+	// DatSymbolDefined is a label, or a local label of its scope, that a DAT
+	// line starts with when it is already defined.
+	DatSymbolDefined Error = "Symbol is already defined (m540)"
+	// DatStructNotHub is a DAT structure declared outside ORGH mode.
+	DatStructNotHub Error = "DAT structures can only be declared in ORGH mode"
+	// DatStructNoSymbol is a DAT structure declared with no name before it.
+	DatStructNoSymbol Error = "DAT structure must be preceded by a symbol"
+	// ExpectedDatLineStart is a DAT line that starts with none of a name,
+	// BYTE, WORD, LONG, an instruction, or a directive.
+	ExpectedDatLineStart Error = "Expected a unique name, BYTE, WORD, LONG, or assembly instruction"
+	// ExpectedAsmInstruction is a condition not followed by an instruction.
+	ExpectedAsmInstruction Error = "Expected an assembly instruction"
+	// DirectiveNoSymbol is FIT, ORG, ORGH or ORGF with a name before it.
+	DirectiveNoSymbol Error = "This directive cannot be preceded by a symbol"
+
+	// ExpectedDittoEnd is a DITTO block with no END: at the end of the file,
+	// at a block designator, or in an inline block.
+	ExpectedDittoEndFile   Error = "Expected DITTO END (m260)"
+	ExpectedDittoEndInline Error = "Expected DITTO END (m261)"
+	ExpectedDittoEndBlock  Error = "Expected DITTO END (m262)"
+	// ExpectedEndInline is an inline block that reaches its end with no END.
+	ExpectedEndInline Error = "Expected END (m270)"
+	// ExpectedEndAfterDitto is a line inside a DITTO block, at its closing
+	// DITTO, that is not END.
+	ExpectedEndAfterDitto Error = "Expected END (m271)"
+	// ExpectedInlineLine is a line of an inline block that is none of an
+	// instruction, a directive, data or END.
+	ExpectedInlineLine Error = "Expected instruction, directive, BYTE/WORD/LONG, or END"
+	// DittoCount is a negative DITTO count.
+	DittoCount Error = "DITTO count must be a positive integer or zero"
+
+	// FvarTooBigSigned and FvarTooBig are FVARS and FVAR values that do not
+	// fit 29 bits.
+	FvarTooBigSigned Error = "FVAR/FVARS data is too big (m350)"
+	FvarTooBig       Error = "FVAR/FVARS data is too big (m351)"
+	// ByteFit and WordFit are BYTEFIT and WORDFIT values out of range.
+	ByteFit Error = "BYTEFIT values must range from -$80 to $FF"
+	WordFit Error = "WORDFIT values must range from -$8000 to $FFFF"
+
+	// HubFit and CogFit are FIT directives whose address is already passed.
+	HubFit Error = "Hub address exceeds FIT limit"
+	CogFit Error = "Cog address exceeds FIT limit"
+	// ResInHub is RES in ORGH mode.
+	ResInHub Error = "RES is not allowed in ORGH mode"
+	// OrgfInHub is ORGF in ORGH mode.
+	OrgfInHub Error = "ORGF is not allowed in ORGH mode"
+	// OrgfBehind is ORGF to a cog address already passed.
+	OrgfBehind Error = "Origin already exceeds target"
+	// OrgInInline, OrghInInline and AlignInInline are directives an inline
+	// block does not allow.
+	OrgInInline   Error = "ORG not allowed within inline assembly code"
+	OrghInInline  Error = "ORGH not allowed within inline assembly code"
+	AlignInInline Error = "ALIGNW/ALIGNL not allowed within inline assembly code"
+	// OrgInDitto and OrghInDitto are ORG and ORGH inside a DITTO block.
+	OrgInDitto  Error = "ORG not allowed within a DITTO block"
+	OrghInDitto Error = "ORGH not allowed within a DITTO block"
+
+	// The cog address limits, by the site that checks them.
+	CogLimitRes       Error = "Cog address exceeds limit (m110)"
+	CogLimitOrgf      Error = "Cog address exceeds limit (m111)"
+	CogLimitFile      Error = "Cog address exceeds limit (m112)"
+	CogLimitData      Error = "Cog address exceeds limit (m113)"
+	CogLimitResCount  Error = "Cog address exceeds limit (m114)"
+	CogLimitOrgLimit  Error = "Cog address exceeds limit (m115)"
+	CogCeilingOrg     Error = "Cog address exceeds $400 limit (m120)"
+	CogCeilingOrgEnd  Error = "Cog address exceeds $400 limit (m121)"
+	CogSymbolAligned  Error = "Cog symbol must be long-aligned"
+	HubBelowCode      Error = "Hub address below $400 limit"
+	HubCeilingOrgh    Error = "Hub address exceeds $100000 ceiling (m360)"
+	HubCeilingOrghEnd Error = "Hub address exceeds $100000 ceiling (m361)"
+	HubLimitOrgh      Error = "Hub address exceeds limit (m370)"
+	HubLimitFile      Error = "Hub address exceeds limit (m371)"
+	HubLimitData      Error = "Hub address exceeds limit (m372)"
+	HubDecrease       Error = "Hub address cannot decrease"
+
+	// InvalidFilename and its kin are a FILE name that is not a quoted
+	// string of allowed characters.
+	InvalidFilename          Error = `Invalid filename, use "FilenameInQuotes"`
+	InvalidFilenameCharacter Error = "Invalid filename character"
+	FilenameTooLong          Error = "Filename too long"
+)
+
+// Texts of the structure definitions of the CON blocks and of OFFSETOF.
+const (
+	StructLimit               Error = "Limit of 4096 data structure definitions exceeded (m622)"
+	ExpectedExistingStruct    Error = "Expected an existing STRUCT name (m641)"
+	ExpectedMemberName        Error = "Expected a symbol (m191)"
+	ExpectedBitfieldName      Error = "Expected a symbol (m192)"
+	ExpectedCommaOrRightParen Error = `Expected "," or ")"`
+	ExpectedLeftBrack         Error = `Expected "["`
+	InstanceCountLow          Error = "Instance count cannot be less than 1"
+	InstanceCountHigh         Error = "Instance count cannot exceed $10000"
+	IndexedStructSizeMember   Error = "Indexed structures cannot exceed $FFFF bytes in size (m400)"
+	IndexedStructSize         Error = "Indexed structures cannot exceed $FFFF bytes in size (m402)"
+	StructSizeMember          Error = "Structure exceeds hub range of $FFFFF (m530)"
+	StructSize                Error = "Structure exceeds hub range of $FFFFF (m531)"
+	StructSizeIndex           Error = "Structure exceeds hub range of $FFFFF (m534)"
+	StructSizeOffset          Error = "Structure exceeds hub range of $FFFFF (m535)"
+	BitfieldNotBWL            Error = "Bitfields are only allowed for BYTE/WORD/LONG members"
+	BitNumber                 Error = "Bit number exceeds BYTE/WORD/LONG boundary (m680)"
+	BitNumberOrder            Error = "Lower bit number cannot exceed upper bit number"
+	// ExpectedExistingStructOffsetof, ExpectedMemberNameOffsetof and
+	// MemberNotFound are the names an OFFSETOF does not find.
+	ExpectedExistingStructOffsetof Error = "Expected an existing STRUCT name (m640)"
+	ExpectedMemberNameOffsetof     Error = "Expected a structure member name (m650)"
+	MemberNotFound                 Error = "Structure does not contain this BYTE/WORD/LONG/STRUCT name (m660)"
+	StructIndex                    Error = "Structure index must be from 0 to $FFFF (m670)"
+)
+
+// Texts of the VAR block compiler.
+const (
+	// ExpectedVarStart is a VAR item that starts with none of a new name, a
+	// size, ^, a structure name, ALIGNW or ALIGNL.
+	ExpectedVarStart Error = `Expected a unique variable name, STRUCT name, BYTE, WORD, LONG, "^", ALIGNW, or ALIGNL (m240)`
+	// ExpectedVarName is a variable type with no new name after it.
+	ExpectedVarName Error = "Expected a unique variable name"
+	// ExpectedVarPointerType is a ^ not followed by a size or a structure
+	// name.
+	ExpectedVarPointerType Error = "Expected BYTE, WORD, LONG, or STRUCT name"
+	// PointerArray is a pointer variable given a count.
+	PointerArray Error = "Pointers cannot be arrays (m480)"
+	// VarSpaceCount, VarSpace and VarSpaceAlign are the VAR blocks asking for
+	// more variable space than there is, by the site that finds it.
+	VarSpaceCount Error = "Too much variable space is declared (m600)"
+	VarSpace      Error = "Too much variable space is declared (m601)"
+	VarSpaceAlign Error = "Too much variable space is declared (m602)"
+)
+
+// InvalidFilenameDefined is a FILE name that is a preprocessor symbol from
+// -D or an exportdef, written where a quoted name belongs.
+func InvalidFilenameDefined(name string) Error {
+	return Error(`Invalid filename: "` + name + `" is a preprocessor symbol (from -D or #pragma exportdef); ` +
+		`such symbols carry presence only and cannot be used as a value here -- use a quoted filename`)
+}
+
+// DatFileNotFound is a FILE whose data file no folder holds, found by the
+// check before the first pass or by the assembler.
+func DatFileNotFound(name string, preload bool) Error {
+	if preload {
+		return Error("DAT file not found [" + name + "] (preload)")
+	}
+	return Error("DAT file not found [" + name + "]")
+}
+
+// DatFileMissing is a FILE whose data file the assembler added to the
+// object's data files, but whose name the list does not answer to.
+func DatFileMissing(name string) Error {
+	return Error("ERROR[INTERNAL] file [" + name + "] missing from mid-pass list of data files")
+}
+
+// Texts of the PASM2 instruction operands and effects.
+const (
+	RegisterTooBig      Error = "Register cannot exceed $1FF"
+	ConstantTooBig      Error = "Constant must be from 0 to 511 (m130)"
+	ConstantTooBigPtr   Error = "Constant must be from 0 to 255"
+	AddressTooBigLoc    Error = "Address must not exceed $FFFFF (m000)"
+	AddressTooBigBr     Error = "Address must not exceed $FFFFF (m001)"
+	RelativeCrossing    Error = "Relative addresses cannot cross between cog and hub domains"
+	RelativeAlignedLng  Error = "Relative address is not aligned with instruction (m500)"
+	RelativeAligned     Error = "Relative address is not aligned with instruction (m501)"
+	RelativeRange       Error = "Relative address is out of range"
+	RepAlignment        Error = "REP block end is out of alignment"
+	RepRange            Error = "REP block end is out of range"
+	NopCondition        Error = "NOP cannot have a condition or _RET_"
+	ExpectedWcWzWcz     Error = "Expected WC, WZ, or WCZ"
+	ExpectedEffectOrEnd Error = "Expected an assembly effect or end of line"
+	EffectNotAllowed    Error = "This effect is not allowed for this instruction"
+	ExpectedLogicEffect Error = "Expected WC, WZ, ANDC, ANDZ, ORC, ORZ, XORC, or XORZ"
+	PtrIndexRange16     Error = "PTRA/PTRB index constant must range from 1 to 16"
+	PtrIndexRange6      Error = "PTRA/PTRB index constant must range from -32 to 31"
+
+	// The CALLD, LOC and similar D registers that must name PA, PB, PTRA or
+	// PTRB, by the site that checks them.
+	CalldRegisterHub      Error = "D register must be PA/PB/PTRA/PTRB (m160)"
+	CalldRegisterHubFar   Error = "D register must be PA/PB/PTRA/PTRB (m161)"
+	CalldRegisterCog      Error = "D register must be PA/PB/PTRA/PTRB (m162)"
+	CalldRegisterAbsolute Error = "D register must be PA/PB/PTRA/PTRB (m163)"
+	LocRegister           Error = "D register must be PA/PB/PTRA/PTRB (m164)"
+
+	// The selector of SETNIB, GETBYTE and the like, by the size of its range
+	// and whether it is the set or the get form.
+	SelectorTo1Set Error = "Selector must be 0 to 1 (m550)"
+	SelectorTo1Get Error = "Selector must be 0 to 1 (m551)"
+	SelectorTo3Set Error = "Selector must be 0 to 3 (m560)"
+	SelectorTo3Get Error = "Selector must be 0 to 3 (m561)"
+	SelectorTo7Set Error = "Selector must be 0 to 7 (m570)"
+	SelectorTo7Get Error = "Selector must be 0 to 7 (m571)"
 )
 
 // Texts of the placement of an object in hub RAM.

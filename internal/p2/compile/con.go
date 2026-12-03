@@ -254,14 +254,20 @@ func (o *object) conSeenAgain(name string, defined symbol, en *enumeration) erro
 }
 
 // conStruct compiles a STRUCT definition. Before the last pass it is only
-// stepped over.
+// stepped over; the last pass defines the structure.
 func (o *object) conStruct(p conPass) error {
 	c := o.cur
-	if c.get().Type != spin2.TypeUndefined {
+	name := c.get()
+	if name.Type != spin2.TypeUndefined {
 		return errtext.ExpectedStructName
 	}
 	if p.resolve == resolveMust {
-		return ErrUnbuilt
+		id, err := o.buildStruct()
+		if err != nil {
+			return err
+		}
+		o.main.Add(name.Name, symbols.Own, symbol{Type: spin2.TypeConStruct, Value: id})
+		return nil
 	}
 	switch c.peek() {
 	case spin2.TypeLeft:

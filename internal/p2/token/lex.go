@@ -183,7 +183,7 @@ func (l *lexer) name(first bool) error {
 	name := jsstr.ToUpper(string(text))
 	t := Token{Type: spin2.TypeUndefined, Name: name, Len: n}
 	if b, ok := symbols.Lookup(name, l.version); ok {
-		t = Token{Type: b.Type, Value: int64(int32(b.Value)), Len: n}
+		t = Token{Type: b.Type, Value: int64(int32(b.Value)), Name: name, Len: n}
 		if b.Type == spin2.TypeDebug && first {
 			l.debug = foundDebug
 		}

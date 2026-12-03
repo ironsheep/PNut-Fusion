@@ -1,0 +1,187 @@
+package compile
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+)
+
+// varBlocks lays out the object's VAR blocks: each variable takes the next
+// place in the object's variables, which start at 4, after the long that
+// points to the object, and the variables end at a long. A line is a list of
+// names, each of the size, the pointer or the structure the last type on
+// the line gave, and an optional count in brackets. ALIGNW and ALIGNL align
+// the next variable.
+//
+// A structure has no size here yet, so a variable of a structure type, or a
+// pointer to one, ends the compile unbuilt.
+func (o *object) varBlocks() error {
+	c := o.cur
+	o.varSize = 4
+	c.reset(0)
+	for {
+		found, err := o.nextBlock(spin2.BlockVar)
+		if err != nil || !found {
+			return o.finishVar(err)
+		}
+		for {
+			if _, err := o.getObj(); err != nil {
+				return err
+			}
+			if c.cur.Type == spin2.TypeEnd {
+				if _, err := o.getObj(); err != nil {
+					return err
+				}
+			}
+			if c.cur.Type == spin2.TypeEndFile {
+				break
+			}
+			if c.cur.Type == spin2.TypeBlock { // an empty VAR block
+				c.back()
+				break
+			}
+			c.back()
+			if err := o.varLine(); err != nil {
+				return err
+			}
+			if c.peek() == spin2.TypeBlock {
+				break
+			}
+		}
+	}
+}
+
+// finishVar ends the VAR blocks: the variables end at a long.
+func (o *object) finishVar(err error) error {
+	if err != nil {
+		return err
+	}
+	return o.alignVar(0b11)
+}
+
+// varLine lays out the variables of one line.
+func (o *object) varLine() error {
+	c := o.cur
+	typ, size := spin2.TypeVarLong, 4
+	for {
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+		if mask, ok := alignMask(c.cur); ok {
+			if err := o.alignVar(mask); err != nil {
+				return err
+			}
+		} else if err := o.varName(&typ, &size); err != nil {
+			return err
+		}
+		if more, err := o.commaOrEnd(); err != nil || !more {
+			return err
+		}
+	}
+}
+
+// varName lays out one variable of a line, whose type and size the line's
+// last type set, and which this variable's own type may change.
+func (o *object) varName(typ *spin2.ElementType, size *int) error {
+	c := o.cur
+	hadType := false
+	if c.cur.Type == spin2.TypeSize {
+		n := spin2.ElementType(c.cur.Value)
+		*size, *typ = 1<<n, spin2.TypeVarByte+n
+		hadType = true
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+	}
+	if c.cur.Type == spin2.TypeConStruct {
+		return ErrUnbuilt
+	}
+	if op, ok := operatorOf(c.cur); ok && op.Op == spin2.OpBitxor { // ^
+		hadType = true
+		*size = 4
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+		switch c.cur.Type {
+		case spin2.TypeSize:
+			*typ = spin2.TypeVarBytePtr + spin2.ElementType(c.cur.Value)
+		case spin2.TypeConStruct:
+			return ErrUnbuilt
+		default:
+			return errtext.ExpectedVarPointerType
+		}
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+	}
+	if c.cur.Type != spin2.TypeUndefined && !hadType {
+		return errtext.ExpectedVarStart
+	}
+	c.back()
+	if _, err := o.getObj(); err != nil {
+		return err
+	}
+	if c.cur.Type != spin2.TypeUndefined {
+		return errtext.ExpectedVarName
+	}
+	name := c.cur.Name
+	count := uint32(1)
+	if c.accept(spin2.TypeLeftb) {
+		if isPointer(*typ) {
+			return errtext.PointerArray
+		}
+		n, err := o.getValue(exprInt, resolveMust)
+		if err != nil {
+			return err
+		}
+		if n.v > objSizeLimit {
+			return errtext.VarSpaceCount
+		}
+		count = n.v
+		if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
+			return err
+		}
+	}
+	at := o.varSize
+	if o.varSize += int(count) * *size; o.varSize >= objSizeLimit {
+		return errtext.VarSpace
+	}
+	o.main.Add(name, symbols.Own, symbol{Type: *typ, Value: uint32(at)})
+	return nil
+}
+
+// alignMask reports whether the token is ALIGNW or ALIGNL, and gives the
+// mask of the alignment.
+func alignMask(t token.Token) (int, bool) {
+	if t.Type != spin2.TypeAsmDir {
+		return 0, false
+	}
+	switch spin2.Directive(t.Value) {
+	case spin2.DirAlignw:
+		return 0b01, true
+	case spin2.DirAlignl:
+		return 0b11, true
+	}
+	return 0, false
+}
+
+// alignVar moves the next variable to the alignment the mask gives. The
+// limit is tested only when alignment moved it.
+func (o *object) alignVar(mask int) error {
+	if o.varSize&mask != 0 {
+		if o.varSize = (o.varSize | mask) + 1; o.varSize >= objSizeLimit {
+			return errtext.VarSpaceAlign
+		}
+	}
+	return nil
+}
+
+// isPointer reports whether a variable type is a pointer.
+func isPointer(t spin2.ElementType) bool {
+	switch t {
+	case spin2.TypeVarBytePtr, spin2.TypeVarWordPtr, spin2.TypeVarLongPtr, spin2.TypeVarStructPtr:
+		return true
+	}
+	return false
+}

@@ -1,8 +1,6 @@
 package compile
 
 import (
-	"errors"
-
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
@@ -23,10 +21,7 @@ func ProgramOf(toks []token.Token, obj []byte, debug bool) (compose.Program, err
 	if err != nil {
 		return compose.Program{}, err
 	}
-	// A STRUCT definition ends the last pass early, as the compiler is not
-	// yet able to compile it. The constants the image reads are defined by
-	// then in every case of the corpus, which the golden images confirm.
-	if err := o.conSecond(); err != nil && !errors.Is(err, ErrUnbuilt) {
+	if err := o.conSecond(); err != nil {
 		return compose.Program{}, o.cur.at(err)
 	}
 	p := compose.Program{Object: obj, Spin: !o.pasmMode, Clock: cfg}

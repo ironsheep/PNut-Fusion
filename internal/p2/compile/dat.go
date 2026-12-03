@@ -77,6 +77,14 @@ type datAssembler struct {
 	// the repetition being assembled.
 	inDitto    bool
 	dittoIndex uint32
+	// dittoCount is the repetitions asked for, dittoMark where the block's
+	// first line is in the tokens, and dittoOffset the image offset it
+	// starts at.
+	dittoCount  uint32
+	dittoMark   int
+	dittoOffset int
+
+	pass int // 0 for the first pass, 1 for the second
 
 	// label is the name that starts the line being assembled, which the
 	// line defines; empty when the line starts with no new name.
@@ -123,6 +131,7 @@ func newPass(loc *location, pass int, at datStart) *datAssembler {
 	}
 	return &datAssembler{
 		loc:         loc,
+		pass:        pass,
 		resolve:     resolve,
 		hubOrgLimit: objSizeLimit,
 		wordSize:    sizeByte,

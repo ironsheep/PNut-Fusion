@@ -45,9 +45,11 @@ func TestNames(t *testing.T) {
 	if names := undefinedNames(got); strings.Join(names, ",") != "ABC_1,FOO" {
 		t.Errorf("names %q, want ABC_1, FOO", names)
 	}
-	for _, tk := range got[2:] {
-		if tk.Name != "" {
-			t.Errorf("built-in %s carries the name %q", tk.Type, tk.Name)
+	// A built-in name carries its text too, as a DAT local label may be
+	// spelt with one (.byte).
+	for i, want := range []string{"PINWRITE", "_", "_RET_", "CON", "", ""} {
+		if tk := got[2+i]; tk.Name != want {
+			t.Errorf("built-in %s carries the name %q, want %q", tk.Type, tk.Name, want)
 		}
 	}
 }

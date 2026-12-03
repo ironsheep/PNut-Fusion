@@ -212,6 +212,9 @@ func TestObjectConstant(t *testing.T) {
 //	"$$" (DITTO index) is only allowed ...       U E    gen_err_c_diioa
 //	Register is not allowed here                 U      later: gen_err_c_register_in_array_size
 //	Expected a DAT symbol                        U      later: gen_err_c_eads
+//	Expected a structure name (m201)             U E    gen_err_b_easn_m201 (dat_test.go)
+//	Expected a local symbol                      U E    gen_err_d_eals (dat_test.go)
+//	Expected "#"                                 U      dat_test.go TestOperandErrors
 //	Expected an object constant, structure, .    U      the OBJ stage's cases
 //	Expected a constant name (m081)              U E    gen_err_c_eacn
 //	Undefined symbol                             U E    gen_err_c_us
@@ -235,8 +238,8 @@ func TestObjectConstant(t *testing.T) {
 //
 // The folder's texts are reached by package fold's tests, m145 here too.
 // m450 and m451 (inline PASM2 locals) are raised by the evaluator but
-// reached with the method compiler; m201, SIZEOF's and OFFSETOF's
-// structure, with the structure compiler.
+// reached with the method compiler; m200, a method's SIZEOF of a name that
+// is not a structure, with it too.
 type errorReach struct {
 	text    errtext.Error
 	version int

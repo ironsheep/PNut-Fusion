@@ -15,6 +15,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/ext"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -171,7 +172,9 @@ func (s *session) run() int {
 	if !s.abort && valid && !showingHelp {
 		s.report.verboseLine("Compiling file [" + filename + "]")
 		if !slices.Contains(o.Pass, "preprocess") {
-			return s.compile()
+			if code := s.compile(); code != 0 {
+				return code
+			}
 		}
 	}
 	if !o.Quiet && !showingHelp {
@@ -367,7 +370,10 @@ func (s *session) compile() int {
 			return 1
 		}
 	}
-	err := s.build()
+	res, err := s.build()
+	if err == nil && s.opts.Map {
+		err = compile.ErrUnbuilt // the memory map is not written yet
+	}
 	if errors.Is(err, compile.ErrUnbuilt) {
 		_, _ = fmt.Fprintf(s.env.Stderr, "%s: %v\n", programName, err)
 		return 1
@@ -376,16 +382,54 @@ func (s *session) compile() int {
 		s.report.diagnostic(s.diagnostic(err))
 		return 1
 	}
-	return 0
+	return s.writeBuild(res)
 }
 
 // build lexes and compiles the preprocessed source.
-func (s *session) build() error {
+func (s *session) build() (*compile.Result, error) {
 	toks, err := token.Lex(s.document)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return compile.NewSession().Compile(toks)
+	cs := compile.NewSession()
+	cs.Configure(compile.Options{
+		Debug:    s.opts.Debug,
+		Flash:    s.opts.FlashFile,
+		Defined:  s.defines,
+		DataFile: s.dataFile,
+	})
+	return cs.Compile(toks)
+}
+
+// dataFile finds and reads the data file of a DAT FILE statement: in the
+// folder of the source, then the library folder, then the include folders.
+func (s *session) dataFile(name string) (compile.DataFile, bool) {
+	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
+	spec, ok := source.Locate(source.Data, roots, name, s.exists)
+	if !ok {
+		return compile.DataFile{}, false
+	}
+	data, err := source.Tree{Root: s.workDir}.LoadBinary(spec)
+	return compile.DataFile{Path: spec, Data: data, Readable: err == nil}, true
+}
+
+// writeBuild writes the outputs of a build that compiled: the object and
+// listing the options ask for, and the program's image.
+func (s *session) writeBuild(res *compile.Result) int {
+	a := artifacts{binary: append([]byte{}, res.Image...)}
+	if s.opts.Obj {
+		a.object = append([]byte{}, res.Object()...)
+	}
+	if s.opts.List {
+		l := res.Listing
+		l.Version = s.document.Version
+		a.listing = listing.Render(l)
+	}
+	if err := s.writeOutputs(s.outputs, a); err != nil {
+		s.report.error(err.Error())
+		return 1
+	}
+	return 0
 }
 
 // diagnostic is a lexer or compiler error as a diagnostic: the message
