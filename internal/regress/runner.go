@@ -5,7 +5,7 @@ import (
 	"errors"
 	"os/exec"
 
-	"github.com/ironsheep/PNut-Fusion/internal/cli"
+	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
 // Result is what one compiler invocation produced, apart from files.
@@ -28,11 +28,11 @@ type InProcess struct{}
 // Name identifies the runner in test output.
 func (InProcess) Name() string { return "in-process pnut-fusion" }
 
-// Run calls cli.Run with captured output.
+// Run calls cli.Run in dir through testkit, with captured output and
+// testkit's fixed clock.
 func (InProcess) Run(dir string, args []string) Result {
-	var stdout, stderr bytes.Buffer
-	code := cli.Run(args, cli.Env{Stdout: &stdout, Stderr: &stderr, Version: "regress", WorkDir: dir})
-	return Result{ExitCode: code, Stdout: stdout.Bytes(), Stderr: stderr.Bytes()}
+	r := testkit.Invocation{Dir: dir, Version: "regress"}.Run(args...)
+	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr)}
 }
 
 // External runs a compiler executable. Pointed at the reference pnut-ts it

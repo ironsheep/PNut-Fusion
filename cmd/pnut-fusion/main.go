@@ -7,6 +7,7 @@ package main
 
 import (
 	"os"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli"
 )
@@ -19,5 +20,6 @@ func main() {
 		Stdout:  os.Stdout,
 		Stderr:  os.Stderr,
 		Version: version,
+		Clock:   time.Now,
 	}))
 }

@@ -1,12 +1,12 @@
 # PNut-Fusion build, test and coverage entry points.
 #
 #   make            build ./dist/pnut-fusion for this machine
-#   make test       unit + regression tests (race detector on)
+#   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
 #   make cover      tests with coverage across every package -> coverage.out
 #   make cover-html coverage.out rendered to coverage.html
-#   make regress    P2 golden regression suite against the Go compiler
-#   make regress-ref the same suite against the reference pnut-ts (proves the harness)
-#   make regress-cover regression suite with coverage of every package -> regress.cover.out
+#   make regress    P2 golden regression suites against the Go compiler; prints each declared case
+#   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
+#   make regress-cover regression suites with coverage of every package -> regress.cover.out
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -20,7 +20,11 @@ VERSION ?= $(or $(patsubst v%,%,$(shell git describe --tags --always --dirty 2>/
 LDFLAGS := -s -w -X main.version=$(VERSION)
 
 PNUT_TS ?= /usr/local/bin/pnut-ts
-REGRESS := PNUT_FUSION_REGRESS=1 go test -count=1 -timeout 60m ./internal/regress/
+# The regression targets run go test in local-directory mode (go -C, no
+# package argument), which shows a passing run's output: make regress must
+# print each declared case.
+REGRESS := PNUT_FUSION_REGRESS=1 go -C internal/regress test -count=1 -timeout 60m
+MODULE  := $(shell go list -m)
 
 .PHONY: all build test cover cover-html regress regress-ref regress-cover lint cross clean
 
@@ -46,11 +50,15 @@ cover-html: cover
 regress:
 	$(REGRESS)
 
+# Only the golden suites run against an external compiler; it must report
+# the level testdata/p2/REFERENCE names.
 regress-ref:
-	PNUT_FUSION_COMPILER=$(PNUT_TS) $(REGRESS)
+	PNUT_FUSION_COMPILER=$(PNUT_TS) $(REGRESS) -run '^(TestP2|TestP2Include)$$'
 
+# -coverpkg names the whole module by its import path: ./... would be read
+# relative to internal/regress.
 regress-cover:
-	$(REGRESS) -covermode=atomic -coverpkg=./... -coverprofile=regress.cover.out
+	$(REGRESS) -covermode=atomic -coverpkg=$(MODULE)/... -coverprofile=$(CURDIR)/regress.cover.out
 	go tool cover -func=regress.cover.out | tail -1
 
 lint:

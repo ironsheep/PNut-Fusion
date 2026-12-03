@@ -8,13 +8,21 @@ import (
 	"sort"
 	"strings"
 	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
-// The P2 regression suite. It is opt-in until the Go compiler exists:
+// The P2 regression suite compiles fixtures, so it is opt-in and the unit
+// tests stay fast (make regress, make regress-ref):
 //
-//	PNUT_FUSION_REGRESS=1 go test ./internal/regress/           (Go compiler, in-process)
+//	PNUT_FUSION_REGRESS=1 go -C internal/regress test     (Go compiler, in-process)
 //	PNUT_FUSION_REGRESS=1 PNUT_FUSION_COMPILER=/usr/local/bin/pnut-ts \
-//	    go test ./internal/regress/                              (an external compiler)
+//	    go -C internal/regress test -run '^(TestP2|TestP2Include)$'   (the reference)
+//
+// Without package arguments go test shows a passing run's output, which
+// holds the declared lines. An external compiler stands for the reference
+// the goldens came from: it must report the level testdata/p2/REFERENCE
+// names, and the declared list does not apply to it.
 //
 // Run one suite with -run 'TestP2/EXCEPT$' and one file with
 // -run 'TestP2/OBJ/spin_test10$'.
@@ -27,44 +35,66 @@ func runnerFromEnv(t *testing.T) Runner {
 		t.Skip("regression suite is opt-in: set PNUT_FUSION_REGRESS=1 (see make regress)")
 	}
 	if path := os.Getenv("PNUT_FUSION_COMPILER"); path != "" {
-		return External{Path: path}
+		runner := External{Path: path}
+		requireReferenceLevel(t, runner)
+		return runner
 	}
 	return InProcess{}
 }
 
 func TestP2(t *testing.T) {
 	runner := runnerFromEnv(t)
+	declared := declarationsFor(runner)
 	t.Logf("compiler under test: %s", runner.Name())
 	for _, suite := range P2Suites {
 		t.Run(suite.Name, func(t *testing.T) {
 			t.Parallel()
 			dir := stageCorpus(t, suite.Dir)
 			for _, file := range suiteFiles(t, suite, dir) {
-				base := strings.TrimSuffix(filepath.Base(file), ".spin2")
-				// Name by path within the suite: LARGE holds the same basename
-				// in more than one project folder.
-				name, _ := filepath.Rel(dir, strings.TrimSuffix(file, ".spin2"))
-				t.Run(filepath.ToSlash(name), func(t *testing.T) {
+				name := caseName(dir, file)
+				t.Run(name, func(t *testing.T) {
 					t.Parallel()
-					c := &caseRun{t: t, runner: runner, suite: suite, file: file, base: base,
-						dir: filepath.Dir(file), stem: strings.TrimSuffix(file, ".spin2")}
+					c := newCaseRun(t, runner, suite, file)
 					c.run()
+					declared.settle(t, os.Stdout, suite.Name+"/"+name, c.problems)
 				})
 			}
 		})
 	}
 }
 
-// stageCorpus copies a corpus directory into a fresh temp dir, so outputs
-// never land in the source tree and every run starts clean.
+// caseName names a suite's source file by its slash-separated path within
+// the suite directory, without .spin2: LARGE holds the same basename in
+// more than one project folder.
+func caseName(suiteDir, file string) string {
+	name, _ := filepath.Rel(suiteDir, strings.TrimSuffix(file, ".spin2"))
+	return filepath.ToSlash(name)
+}
+
+// TestDeclaredCasesExist requires every declared case path to name a case
+// of the corpus, so a misspelt entry cannot sit in the list unjudged.
+func TestDeclaredCasesExist(t *testing.T) {
+	var cases []string
+	for _, suite := range P2Suites {
+		dir := filepath.Join(corpusRoot, suite.Dir)
+		for _, file := range suiteFiles(t, suite, dir) {
+			cases = append(cases, suite.Name+"/"+caseName(dir, file))
+		}
+	}
+	for _, c := range includeCases {
+		cases = append(cases, "INCLUDE/"+c.name)
+	}
+	for _, c := range Declared.Unknown(cases) {
+		t.Errorf("declared case %s is not a case of the corpus", c)
+	}
+}
+
+// stageCorpus copies the corpus directory testdata/p2/<rel> into a fresh
+// temp dir, so outputs never land in the source tree and every run starts
+// clean.
 func stageCorpus(t *testing.T, rel string) string {
 	t.Helper()
-	src := filepath.Join(corpusRoot, rel)
-	dst := filepath.Join(t.TempDir(), filepath.FromSlash(rel))
-	if err := os.CopyFS(dst, os.DirFS(src)); err != nil {
-		t.Fatalf("staging %s: %v", rel, err)
-	}
-	return dst
+	return testkit.StageCorpus(t, "p2/"+rel)
 }
 
 func suiteFiles(t *testing.T, suite Suite, dir string) []string {
@@ -79,10 +109,14 @@ func suiteFiles(t *testing.T, suite Suite, dir string) []string {
 	}
 	var files []string
 	for _, m := range matches {
-		base := strings.TrimSuffix(filepath.Base(m), ".spin2")
-		if suite.Select == nil || suite.Select(base) {
-			files = append(files, m)
+		stem := strings.TrimSuffix(m, ".spin2")
+		if suite.Select != nil && !suite.Select(filepath.Base(stem)) {
+			continue
 		}
+		if suite.CaseGold != "" && !exists(stem+suite.CaseGold+".GOLD") {
+			continue
+		}
+		files = append(files, m)
 	}
 	sort.Strings(files)
 	if len(files) == 0 {
@@ -101,6 +135,15 @@ type caseRun struct {
 	dir    string // directory holding the file
 	stem   string // file without .spin2; outputs are stem + ext
 	result Result
+	// problems are the case's differences from its golden, in the order
+	// found. Whether they fail the case is the declarations' decision.
+	problems []string
+}
+
+func newCaseRun(t *testing.T, runner Runner, suite Suite, file string) *caseRun {
+	stem := strings.TrimSuffix(file, ".spin2")
+	return &caseRun{t: t, runner: runner, suite: suite, file: file,
+		base: filepath.Base(stem), dir: filepath.Dir(file), stem: stem}
 }
 
 func (c *caseRun) out(ext string) string  { return c.stem + ext }
@@ -117,8 +160,7 @@ func (c *caseRun) compile() {
 }
 
 func (c *caseRun) fail(format string, args ...any) {
-	c.t.Helper()
-	c.t.Errorf(format, args...)
+	c.problems = append(c.problems, fmt.Sprintf(format, args...))
 }
 
 func (c *caseRun) diagnostics() string {
@@ -236,12 +278,10 @@ func (c *caseRun) flowExcept() {
 	}
 }
 
-// flowLarge ports LARGE-tests/pnut-ts-large.test.ts: a file is a case only
-// if its .lst.GOLD exists; each artifact with a GOLD is compared.
+// flowLarge ports LARGE-tests/pnut-ts-large.test.ts: each artifact with a
+// GOLD is compared. Its cases are only the files with a .lst.GOLD (the
+// suite's CaseGold).
 func (c *caseRun) flowLarge() {
-	if !exists(c.gold(".lst")) {
-		c.t.Skip("no .lst.GOLD (local-only fixture)")
-	}
 	if len(c.result.Stderr) > 0 {
 		c.writeErrout()
 	}
@@ -296,45 +336,72 @@ func (c *caseRun) flowPreproc() {
 }
 
 // TestP2Include ports INCLUDE-tests/pnut-ts-include.test.ts, which uses a
-// fixed file list and keeps two of its goldens under flattened/.
+// fixed file list and keeps two of its goldens under flattened/. Its cases
+// are settled through the declared list as "INCLUDE/<name>".
 func TestP2Include(t *testing.T) {
 	runner := runnerFromEnv(t)
+	declared := declarationsFor(runner)
 	dir := stageCorpus(t, "INCLUDE-tests")
 	for _, want := range []string{"lib", "inc", "flattened"} {
 		if fi, err := os.Stat(filepath.Join(dir, want)); err != nil || !fi.IsDir() {
 			t.Fatalf("INCLUDE-tests/%s missing", want)
 		}
 	}
-
-	t.Run("inc_test_abs_path", func(t *testing.T) {
-		file := filepath.Join(dir, "inc_test_abs_path.spin2")
-		r := runner.Run(dir, []string{"-l", "-I", filepath.Join(dir, "lib"), "--", file})
-		if !exists(strings.TrimSuffix(file, ".spin2") + ".bin") {
-			t.Errorf("no .bin produced (exit %d)\n%s", r.ExitCode, r.Stderr)
-		}
-	})
-	for _, base := range []string{"inc_consts_only", "inc_with_pub"} {
-		t.Run(base, func(t *testing.T) {
-			file := filepath.Join(dir, base+".spin2")
-			r := runner.Run(dir, []string{"-l", "-O", "-I", filepath.Join(dir, "inc"), "--", file})
-			if r.ExitCode != 0 {
-				t.Fatalf("compile failed (exit %d)\n%s", r.ExitCode, r.Stderr)
-			}
-			for _, ext := range []string{".lst", ".obj", ".bin"} {
-				out := filepath.Join(dir, base+ext)
-				gold := filepath.Join(dir, "flattened", base+ext+".GOLD")
-				var err error
-				if ext == ".lst" {
-					err = CompareListing(out, gold, nil)
-				} else {
-					err = CompareBinary(out, gold)
-				}
-				if err != nil {
-					t.Errorf("%s: %v", ext, err)
-				}
-			}
+	for _, c := range includeCases {
+		t.Run(c.name, func(t *testing.T) {
+			declared.settle(t, os.Stdout, "INCLUDE/"+c.name, c.check(runner, dir, c.name))
 		})
 	}
+}
+
+// includeCase is one case of TestP2Include. check compiles <name>.spin2 in
+// the staged INCLUDE-tests directory and returns its differences from its
+// golden, in the order found.
+type includeCase struct {
+	name  string
+	check func(runner Runner, dir, name string) []string
+}
+
+var includeCases = []includeCase{
+	{"inc_test_abs_path", checkIncludeLibrary},
+	{"inc_consts_only", checkIncludeFlattened},
+	{"inc_with_pub", checkIncludeFlattened},
+}
+
+// checkIncludeLibrary requires a .bin from compiling with lib/ as an
+// include folder; the jest suite compares nothing else.
+func checkIncludeLibrary(runner Runner, dir, name string) []string {
+	file := filepath.Join(dir, name+".spin2")
+	r := runner.Run(dir, []string{"-l", "-I", filepath.Join(dir, "lib"), "--", file})
+	if !exists(filepath.Join(dir, name+".bin")) {
+		return []string{fmt.Sprintf("no .bin produced (exit %d)\n%s", r.ExitCode, r.Stderr)}
+	}
+	return nil
+}
+
+// checkIncludeFlattened compiles with inc/ as an include folder and
+// compares .lst, .obj and .bin with the goldens under flattened/.
+func checkIncludeFlattened(runner Runner, dir, name string) []string {
+	file := filepath.Join(dir, name+".spin2")
+	r := runner.Run(dir, []string{"-l", "-O", "-I", filepath.Join(dir, "inc"), "--", file})
+	if r.ExitCode != 0 {
+		return []string{fmt.Sprintf("compile failed (exit %d)\n%s", r.ExitCode, r.Stderr)}
+	}
+	var problems []string
+	for _, ext := range []string{".lst", ".obj", ".bin"} {
+		out := filepath.Join(dir, name+ext)
+		gold := filepath.Join(dir, "flattened", name+ext+".GOLD")
+		var err error
+		if ext == ".lst" {
+			err = CompareListing(out, gold, nil)
+		} else {
+			err = CompareBinary(out, gold)
+		}
+		if err != nil {
+			problems = append(problems, fmt.Sprintf("%s: %v", ext, err))
+		}
+	}
+	return problems
 }
 
 // TestCorpusPresent guards against a partial checkout: every suite's

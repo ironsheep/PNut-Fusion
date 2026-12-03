@@ -8,6 +8,7 @@ package cli
 import (
 	"fmt"
 	"io"
+	"time"
 )
 
 // Env holds what a single invocation reads from or writes to its host.
@@ -19,6 +20,11 @@ type Env struct {
 	// Empty means the process working directory. The compiler must use
 	// this rather than os.Chdir so concurrent in-process runs stay isolated.
 	WorkDir string
+	// Clock reports the current time: the preprocessor's __DATE__ and
+	// __TIME__ and the map file's Generated: line come from it. Run never
+	// reads the process clock itself; the host supplies one (time.Now in
+	// the command, a fixed instant in tests).
+	Clock func() time.Time
 }
 
 // Run executes one invocation with args (excluding the program name) and

@@ -19,8 +19,8 @@ const (
 	// stderr as .errout, and optionally asserts that artifacts with no
 	// .GOLD were not produced.
 	FlowExcept
-	// FlowLarge is FlowExcept without the absence check; a file is a
-	// case only if its .lst.GOLD exists.
+	// FlowLarge is FlowExcept without the absence check. Its suite sets
+	// CaseGold, so a file without a .lst.GOLD is not a case.
 	FlowLarge
 	// FlowPreproc is PREPROC-tests (.pre required, .lst/.bin when gold exists).
 	FlowPreproc
@@ -39,6 +39,11 @@ type Suite struct {
 	// Select reports whether a basename (no extension) is a case.
 	// Nil selects every file the glob matched.
 	Select func(base string) bool
+	// CaseGold, when set, names the artifact (".lst") whose .GOLD must
+	// exist beside a selected file for the file to be a case. Files
+	// without it are left out before any case is named, as jest leaves
+	// them out before defining its tests.
+	CaseGold string
 	// Args returns the options placed before "-- <file>".
 	Args func(base, dir string) []string
 	Flow Flow
@@ -65,33 +70,35 @@ var (
 	reExceptChild   = regexp.MustCompile(`^(debug_)?gen_.*__`)
 	reLangFeatGen   = regexp.MustCompile(`^gen_`)
 	lstObjBin       = []string{".lst", ".obj", ".bin"}
-	elementOpts     = []string{"-v", "-l", "-O", "--regression", "element"}
-	elementDbgOpts  = []string{"-d", "-v", "-l", "-O", "--regression", "element"}
+	listOpts        = []string{"-v", "-l", "-O"}
+	debugListOpts   = []string{"-d", "-v", "-l", "-O"}
 	exceptDbgPrefix = []string{"debug_", "isp_", "coverage_debug_"}
 )
 
-// P2Suites is the P2 regression corpus as PNut-TS runs it. Option strings,
-// selections and compared artifacts are copied from src/tests/*/*.test.ts.
+// P2Suites is the P2 regression corpus as PNut-TS runs it. Selections and
+// compared artifacts are copied from src/tests/*/*.test.ts, and so are the
+// options, less the element report the jest suites also request: no suite
+// compares that report.
 var P2Suites = []Suite{
 	{Name: "CON", Dir: "CON-tests", Select: notPre, Flow: FlowGolden,
-		Args: fixed("-v", "-l", "--regression", "element"), Compare: []string{".lst"}},
-	{Name: "SPIN", Dir: "SPIN-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: lstObjBin},
-	{Name: "ENCODING", Dir: "ENCODING-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: lstObjBin},
-	{Name: "VAR", Dir: "VAR-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: lstObjBin},
-	{Name: "DAT-PASM", Dir: "DAT-PASM-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: lstObjBin},
-	{Name: "OBJ", Dir: "OBJ-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: lstObjBin,
+		Args: fixed("-v", "-l"), Compare: []string{".lst"}},
+	{Name: "SPIN", Dir: "SPIN-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: lstObjBin},
+	{Name: "ENCODING", Dir: "ENCODING-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: lstObjBin},
+	{Name: "VAR", Dir: "VAR-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: lstObjBin},
+	{Name: "DAT-PASM", Dir: "DAT-PASM-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: lstObjBin},
+	{Name: "OBJ", Dir: "OBJ-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: lstObjBin,
 		Select: func(b string) bool { return !reGenChild.MatchString(b) }},
-	{Name: "EXT", Dir: "EXT-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: []string{".lst", ".obj"},
+	{Name: "EXT", Dir: "EXT-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: []string{".lst", ".obj"},
 		Select: func(b string) bool { return notPre(b) && !strings.Contains(b, "v44") }},
-	{Name: "DBG", Dir: "DBG-tests", Select: notPre, Flow: FlowGolden, Args: fixed(elementDbgOpts...), Compare: lstObjBin},
-	{Name: "DBG-CROP", Dir: "DBG-CROP-tests", Select: notPre, Flow: FlowGolden, Args: fixed(elementDbgOpts...), Compare: lstObjBin},
-	{Name: "COL", Dir: "COL-tests", Select: notPre, Flow: FlowGolden, Args: fixed(elementDbgOpts...), Compare: lstObjBin},
+	{Name: "DBG", Dir: "DBG-tests", Select: notPre, Flow: FlowGolden, Args: fixed(debugListOpts...), Compare: lstObjBin},
+	{Name: "DBG-CROP", Dir: "DBG-CROP-tests", Select: notPre, Flow: FlowGolden, Args: fixed(debugListOpts...), Compare: lstObjBin},
+	{Name: "COL", Dir: "COL-tests", Select: notPre, Flow: FlowGolden, Args: fixed(debugListOpts...), Compare: lstObjBin},
 	{Name: "FLASH", Dir: "FLASH-tests", Select: notPre, Flow: FlowGolden,
-		Args: fixed("-v", "-l", "-O", "-F", "--regression", "element"), Compare: []string{".lst", ".obj", ".bin", ".flash"}},
-	{Name: "LOADER", Dir: "LOADER-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: lstObjBin,
+		Args: fixed("-v", "-l", "-O", "-F"), Compare: []string{".lst", ".obj", ".bin", ".flash"}},
+	{Name: "LOADER", Dir: "LOADER-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: lstObjBin,
 		// jest drops isp_dummy_flash* only when the glob matched more than one file.
 		Select: func(b string) bool { return !strings.HasPrefix(b, "isp_dummy_flash") }},
-	{Name: "LANG-FEAT", Dir: "LANG-FEAT-tests", Flow: FlowGolden, Args: fixed(elementOpts...), Compare: lstObjBin,
+	{Name: "LANG-FEAT", Dir: "LANG-FEAT-tests", Flow: FlowGolden, Args: fixed(listOpts...), Compare: lstObjBin,
 		Select: func(b string) bool {
 			return notPre(b) && (strings.HasPrefix(b, "field_") || strings.HasPrefix(b, "struct_") ||
 				(reLangFeatGen.MatchString(b) && !strings.Contains(b, "__")))
@@ -99,36 +106,36 @@ var P2Suites = []Suite{
 	{Name: "LANG-VER", Dir: "LANG-VER-tests", Select: notPre, Flow: FlowGolden, Compare: lstObjBin,
 		Args: func(b, _ string) []string {
 			if b == "spin_builtin_math_v51" {
-				return elementOpts
+				return listOpts
 			}
-			return elementDbgOpts
+			return debugListOpts
 		}},
 	{Name: "V52A", Dir: "V52A-tests", Select: notPre, Flow: FlowGolden, Compare: lstObjBin,
 		Args: func(b, _ string) []string {
 			if strings.Contains(strings.ToLower(b), "debug") {
-				return elementDbgOpts
+				return debugListOpts
 			}
-			return elementOpts
+			return listOpts
 		}},
 	{Name: "COV", Dir: "COV-tests", Select: notPre, Flow: FlowGolden, Compare: lstObjBin,
 		Args: func(b, _ string) []string {
 			if hasAnyPrefixOf(b, exceptDbgPrefix...) || b == "coverage_clock_003" {
-				return []string{"-v", "-l", "-d", "-O", "--regression", "element"}
+				return []string{"-v", "-l", "-d", "-O"}
 			}
-			return []string{"-v", "-l", "-O", "--regression", "element"}
+			return []string{"-v", "-l", "-O"}
 		}},
 	{Name: "EXCEPT-debug", Dir: "EXCEPT-tests", Flow: FlowExcept,
 		Select: func(b string) bool { return hasAnyPrefixOf(b, exceptDbgPrefix...) && !reExceptChild.MatchString(b) },
-		Args:   fixed("-d", "--regression", "element")},
+		Args:   fixed("-d")},
 	{Name: "EXCEPT", Dir: "EXCEPT-tests", Flow: FlowExcept, CheckAbsent: true,
 		Select: func(b string) bool { return !hasAnyPrefixOf(b, exceptDbgPrefix...) && !reExceptChild.MatchString(b) },
-		Args:   fixed("--regression", "element")},
-	{Name: "LARGE", Dir: "LARGE-tests", Glob: "*/*.spin2", Flow: FlowLarge,
+		Args:   fixed()},
+	{Name: "LARGE", Dir: "LARGE-tests", Glob: "*/*.spin2", Flow: FlowLarge, CaseGold: ".lst",
 		Args: func(b, _ string) []string {
 			if hasAnyPrefixOf(b, "flash_fs_demo", "demo_octo", "demo_p2gw", "demo_180", "demo_quad") {
-				return []string{"-d", "-O", "-l", "--regression", "element"}
+				return []string{"-d", "-O", "-l"}
 			}
-			return []string{"-O", "-l", "--regression", "element"}
+			return []string{"-O", "-l"}
 		}},
 	{Name: "PREPROC", Dir: "PREPROC-tests", Flow: FlowPreproc,
 		Select: func(b string) bool { return notPre(b) && !strings.HasSuffix(b, ".byHandPre") },

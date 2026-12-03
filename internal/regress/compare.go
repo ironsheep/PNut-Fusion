@@ -11,11 +11,19 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 )
 
 // The comparison rules below are ports of PNut-TS src/tests/testUtils.ts and
 // src/tests/FULL/pnut-ts-resolver.test.ts. Each returns nil on a match, or an
-// error that describes the first difference.
+// error that describes the first difference. Text is trimmed and split with
+// JavaScript's semantics (package jsstr), so a verdict here matches the one
+// the TypeScript suite gives for the same files.
+//
+// One deliberate difference: Node decodes files as UTF-8, turning malformed
+// bytes into U+FFFD before comparing. These rules compare the raw bytes,
+// which is stricter: two different malformed sequences never compare equal.
 
 // DefaultListingExclusions are the line prefixes compareListingFiles drops
 // when the caller passes no exclusion list (testUtils.ts:230-240).
@@ -80,8 +88,8 @@ func CompareListing(out, gold string, exclusions []string) error {
 	}
 	load := func(data []byte) []string {
 		var kept []string
-		for _, line := range splitLinesAnyEOL(string(data)) {
-			line = jsTrim(line)
+		for _, line := range jsstr.SplitLines(string(data)) {
+			line = jsstr.Trim(line)
 			if line == "" || hasAnyPrefix(line, exclusions) {
 				continue
 			}
@@ -116,15 +124,9 @@ func hasAnyPrefix(s string, prefixes []string) bool {
 	return false
 }
 
-// jsSpaceClass is the JavaScript \s class, for use inside RE2 patterns.
-const jsSpaceClass = `[\t\n\v\f\r \x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]`
-
-// jsDot is the JavaScript "." (anything but a line terminator).
-const jsDot = `[^\n\r\x{2028}\x{2029}]`
-
 var (
-	errorCodeSuffix = regexp.MustCompile(jsSpaceClass + `*\(m\d+\)` + jsSpaceClass + `*$`)
-	errorWithPath   = regexp.MustCompile(`^` + jsDot + `*[/\\]([^/\\]+\.spin2:\d+:(?:error|warning):` + jsDot + `*)$`)
+	errorCodeSuffix = regexp.MustCompile(jsstr.SpaceClass + `*\(m\d+\)` + jsstr.SpaceClass + `*$`)
+	errorWithPath   = regexp.MustCompile(`^` + jsstr.DotClass + `*[/\\]([^/\\]+\.spin2:\d+:(?:error|warning):` + jsstr.DotClass + `*)$`)
 	emptyErrorGold  = regexp.MustCompile(`\.spin2:\d+:error:$`)
 	anyErrorLine    = regexp.MustCompile(`:error:`)
 )
@@ -136,11 +138,11 @@ func normalizeErrorLine(line string) string {
 	if m := errorWithPath.FindStringSubmatch(line); m != nil {
 		line = m[1]
 	}
-	return jsTrim(line)
+	return jsstr.Trim(line)
 }
 
 func dropTrailingBlank(lines []string) []string {
-	for len(lines) > 0 && jsTrim(lines[len(lines)-1]) == "" {
+	for len(lines) > 0 && jsstr.Trim(lines[len(lines)-1]) == "" {
 		lines = lines[:len(lines)-1]
 	}
 	return lines
@@ -156,8 +158,8 @@ func CompareException(out, gold string) error {
 	if err != nil {
 		return err
 	}
-	report := dropTrailingBlank(splitReportLines(string(o)))
-	golden := dropTrailingBlank(splitGoldErrorLines(string(g)))
+	report := dropTrailingBlank(jsstr.SplitSpaceLF(string(o)))
+	golden := dropTrailingBlank(jsstr.SplitSpaceCR(string(g)))
 
 	goldNorm := make([]string, len(golden))
 	for i, line := range golden {

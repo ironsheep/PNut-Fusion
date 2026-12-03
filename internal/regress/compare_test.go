@@ -3,51 +3,8 @@ package regress
 import (
 	"os"
 	"path/filepath"
-	"reflect"
 	"testing"
 )
-
-// Expected values below were worked out from the JavaScript semantics of
-// the expressions named in each test (String.split with the given regex).
-
-func TestSplitReportLines(t *testing.T) {
-	// "a  \r\n\n  b\nc".split(/\s*\r?\n/) -> ["a", "  b", "c"]
-	got := splitReportLines("a  \r\n\n  b\nc")
-	want := []string{"a", "  b", "c"}
-	if !reflect.DeepEqual(got, want) {
-		t.Errorf("got %q, want %q", got, want)
-	}
-	// trailing newline leaves an empty last piece
-	if got := splitReportLines("x\n"); !reflect.DeepEqual(got, []string{"x", ""}) {
-		t.Errorf("got %q", got)
-	}
-}
-
-func TestSplitGoldErrorLines(t *testing.T) {
-	// a bare \n never splits
-	if got := splitGoldErrorLines("a\nb"); !reflect.DeepEqual(got, []string{"a\nb"}) {
-		t.Errorf("bare LF: got %q", got)
-	}
-	// "a \r\n\r\nb\rc".split(/\s*\r\n|\s*\r/) -> ["a", "b", "c"]
-	if got := splitGoldErrorLines("a \r\n\r\nb\rc"); !reflect.DeepEqual(got, []string{"a", "b", "c"}) {
-		t.Errorf("got %q", got)
-	}
-	// "a\r\n\rb": the \r\n alternative ends the match, the lone \r then
-	// splits again -> ["a", "", "b"]
-	if got := splitGoldErrorLines("a\r\n\rb"); !reflect.DeepEqual(got, []string{"a", "", "b"}) {
-		t.Errorf("got %q", got)
-	}
-}
-
-func TestJSTrim(t *testing.T) {
-	if got := jsTrim("\uFEFF\u00A0 x \u3000"); got != "x" {
-		t.Errorf("got %q", got)
-	}
-	// U+0085 (NEL) is not JS whitespace
-	if got := jsTrim("\u0085x"); got != "\u0085x" {
-		t.Errorf("got %q", got)
-	}
-}
 
 func TestNormalizeErrorLine(t *testing.T) {
 	cases := map[string]string{
