@@ -96,6 +96,48 @@ func TestImageKeepsTheLaterOfTwoIdenticalChildren(t *testing.T) {
 	}
 }
 
+// Distill says where the objects it kept moved to, and not where the ones it
+// removed were: each byte of the image returned that came from the image given
+// is in a move, and the moves tile the image returned.
+func TestDistillMovesTileTheImageReturned(t *testing.T) {
+	a, b := leaf("aa"), leaf("bb")
+	root := &node{payload: "rr", subs: []*node{a, b, a}}
+	img := root.image()
+	got, moves, err := distill.Distill(wordLayout{}, img)
+	if err != nil {
+		t.Fatal(err)
+	}
+	at := 0
+	for _, m := range moves {
+		if m.To != at {
+			t.Fatalf("move %+v does not start where the one before ended, %d", m, at)
+		}
+		if !bytes.Equal(img[m.From:m.From+m.Size], got[m.To:m.To+m.Size]) && m.From != 0 {
+			// Child offsets are rewritten; the payloads of the leaves are not.
+			t.Errorf("move %+v: the bytes are not the same", m)
+		}
+		at += m.Size
+	}
+	if at != len(got) {
+		t.Errorf("the moves end at %d, the image is %d bytes", at, len(got))
+	}
+	// The first of the two copies of a is removed, so its bytes are in no
+	// move, and the later copy's are in one.
+	rootLen := len(root.own([]int{0, 0, 0}))
+	removed, kept := rootLen, rootLen+len(a.image())+len(b.image())
+	covered := func(off int) bool {
+		for _, m := range moves {
+			if off >= m.From && off < m.From+m.Size {
+				return true
+			}
+		}
+		return false
+	}
+	if covered(removed) || !covered(kept) {
+		t.Errorf("the removed copy at %d is in a move: %v; the kept copy at %d is in one: %v", removed, covered(removed), kept, covered(kept))
+	}
+}
+
 // Objects are the same only when their children are the same objects.
 func TestImageRemovesEqualParentsOfEqualChildren(t *testing.T) {
 	p := &node{payload: "pp", subs: []*node{leaf("ll")}}

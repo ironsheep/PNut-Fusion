@@ -423,6 +423,7 @@ func (s *session) compiler() *compile.Session {
 	cs.Configure(compile.Options{
 		Debug:    s.opts.Debug,
 		Flash:    s.opts.FlashFile,
+		Source:   s.document,
 		Defined:  slices.Concat(s.defines, s.exports),
 		DataFile: s.dataFile,
 		Objects:  newObjectFiles(s),
@@ -445,7 +446,7 @@ func (s *session) dataFile(name string) (compile.DataFile, bool) {
 // writeBuild writes the outputs of a build that compiled: the object and
 // listing the options ask for, and the program's image.
 func (s *session) writeBuild(res *compile.Result) int {
-	a := artifacts{binary: append([]byte{}, res.Image...)}
+	a := artifacts{binary: append([]byte{}, res.Image...), flash: res.Flash}
 	if s.opts.Obj {
 		a.object = append([]byte{}, res.Object()...)
 	}

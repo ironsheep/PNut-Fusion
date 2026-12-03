@@ -158,6 +158,163 @@ func TestComposeFailures(t *testing.T) {
 	}
 }
 
+// extClock is a clock a DEBUG build may have: an external one, of 200 MHz.
+var extClock = clock.Config{Mode: 0x010009FB, Freq: 200_000_000}
+
+// A DEBUG build puts the debugger first, then the DEBUG records, then the
+// program as it is without DEBUG, whose interpreter is given the receive pin.
+func TestDebugBuildIsTheDebuggerTheRecordsAndTheProgram(t *testing.T) {
+	rt := runtime(t)
+	obj := spinObject(0x34, 0x40, 1, 2, 0x8000_0005)
+	data := []byte{0x0B, 0, 6, 0, 8, 0, 1, 0, 2, 3, 0}
+	dbg := &Debug{Data: data, TxPin: 62, RxPin: 63, Baud: 2_000_000}
+	img, err := Build(Program{Object: obj, Spin: true, Clock: extClock, Debug: dbg})
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, err := Build(Program{Object: obj, Spin: true, Clock: extClock})
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := len(rt.Debugger)
+	if len(img) != d+len(data)+len(plain) || !bytes.Equal(img[d:d+len(data)], data) {
+		t.Fatalf("image of %d bytes, want the debugger (%d), the records (%d) and the program (%d)", len(img), d, len(data), len(plain))
+	}
+	app := img[d+len(data):]
+	for off := 0; off < len(plain); off += 4 {
+		switch off {
+		case interpNoDebug, interpNoDebug + 4, interpNoDebug + 8:
+			continue
+		}
+		if le(app, off) != le(plain, off) {
+			t.Fatalf("program long at %#x is %#x, want %#x", off, le(app, off), le(plain, off))
+		}
+	}
+	rx := uint32(63)
+	for off, want := range map[int]uint32{
+		interpNoDebug:     le(rt.Interpreter, interpNoDebug) | rx<<9,
+		interpNoDebug + 4: le(rt.Interpreter, interpNoDebug+4) | rx,
+		interpNoDebug + 8: le(rt.Interpreter, interpNoDebug+8) | rx<<9,
+	} {
+		if got := le(app, off); got != want {
+			t.Errorf("interpreter long at %#x is %#x, want %#x", off, got, want)
+		}
+	}
+	for off, want := range map[int]uint32{
+		dbgAppSize: uint32(len(plain)), dbgClkFreq: extClock.Freq, dbgClkMode2: extClock.Mode,
+		dbgClkMode1: extClock.Mode &^ 3, dbgBaud: 2_000_000,
+	} {
+		if got := le(img, off); got != want {
+			t.Errorf("debugger long at %#x is %#x, want %#x", off, got, want)
+		}
+	}
+	if img[dbgTxPin] != 62 || img[dbgRxPin] != 63 {
+		t.Errorf("pins %d, %d; want 62, 63", img[dbgTxPin], img[dbgRxPin])
+	}
+	// What the program is not told leaves the debugger as it is.
+	for off := 0; off < d; off++ {
+		switch {
+		case off >= dbgClkFreq && off < dbgAppSize+4, off == dbgHubset, off == dbgTxPin, off == dbgRxPin,
+			off >= dbgBaud && off < dbgBaud+4:
+			continue
+		}
+		if img[off] != rt.Debugger[off] {
+			t.Fatalf("debugger byte at %#x changed to %#x", off, img[off])
+		}
+	}
+}
+
+// A PASM-only DEBUG build is the debugger, the records and the program, and
+// has no clock setter.
+func TestPASMDebugBuildHasNoClockSetter(t *testing.T) {
+	rt := runtime(t)
+	obj := bytes.Repeat([]byte{0xAB, 0xCD, 0xEF, 0x01}, 10)
+	data := []byte{2, 0}
+	img, err := Build(Program{Object: obj, Clock: extClock, ClockSetter: true, Debug: &Debug{Data: data, TxPin: 62, RxPin: 63, Baud: 1}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := len(rt.Debugger)
+	if len(img) != d+len(data)+len(obj) || !bytes.Equal(img[d+len(data):], obj) {
+		t.Errorf("image of %d bytes, want the debugger, the records and the program of %d", len(img), len(obj))
+	}
+	if got := le(img, dbgAppSize); got != uint32(len(obj)) {
+		t.Errorf("the debugger is told the program is %d bytes, want %d", got, len(obj))
+	}
+}
+
+// The constants the debugger is set from.
+func TestDebugSettings(t *testing.T) {
+	obj := spinObject(0, 8, 0x8000_0000)
+	build := func(d Debug) []byte {
+		t.Helper()
+		d.Data, d.TxPin, d.RxPin = []byte{2, 0}, 62, 63
+		img, err := Build(Program{Object: obj, Spin: true, Clock: extClock, Debug: &d})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return img
+	}
+	defined := func(v uint32) Setting { return Setting{Defined: true, Integer: true, Value: v} }
+
+	if img := build(Debug{Cogs: defined(0x1AB)}); img[dbgHubset] != 0xAB {
+		t.Errorf("DEBUG_COGS $1AB sets the byte to $%02X, want $AB", img[dbgHubset])
+	}
+	if got := le(build(Debug{CogInit: Setting{Defined: true}}), dbgBrkCond); got != 0x110 {
+		t.Errorf("DEBUG_COGINIT, of any kind, sets the break condition to $%X, want $110", got)
+	}
+	if got := le(build(Debug{CogInit: defined(1), Main: Setting{Defined: true}}), dbgBrkCond); got != 1 {
+		t.Errorf("DEBUG_MAIN and DEBUG_COGINIT set the break condition to $%X, want $1: main wins", got)
+	}
+	if img := build(Debug{Timestamp: Setting{Defined: true}, RxPin: 63}); img[dbgRxPin+3] != 0x80 {
+		t.Errorf("DEBUG_TIMESTAMP sets byte $%02X, want $80", img[dbgRxPin+3])
+	}
+	// The delay is in milliseconds of the clock, and no more than a long.
+	for _, c := range []struct{ ms, want uint32 }{{10, 2_000_000}, {0, 0}, {0x6000, 0xFFFFFFFF}, {0xFFFF_FFFF, 0xFFFFFFFF}} {
+		if got := le(build(Debug{Delay: defined(c.ms)}), dbgDelay); got != c.want {
+			t.Errorf("DEBUG_DELAY %d at 200 MHz gives $%X, want $%X", c.ms, got, c.want)
+		}
+	}
+	// The kilohertz are whole: 12.345 MHz is 12345 of them.
+	fractional := Program{Object: obj, Spin: true, Clock: clock.Config{Mode: 0x010009FB, Freq: 12_345_678},
+		Debug: &Debug{Data: []byte{2, 0}, Delay: defined(3)}}
+	img, err := Build(fractional)
+	if err != nil || le(img, dbgDelay) != 3*12_345 {
+		t.Errorf("DEBUG_DELAY 3 at 12,345,678 Hz gives $%X, %v; want %d", le(img, dbgDelay), err, 3*12_345)
+	}
+}
+
+func TestDebugBuildFailures(t *testing.T) {
+	obj := spinObject(0, 8, 0x8000_0000)
+	notInt := Setting{Defined: true}
+	const interp, code = 6280, 8 // the interpreter, and the code of the objects below
+	for _, c := range []struct {
+		name string
+		prog Program
+		want errtext.Error
+	}{
+		{"an internal clock", Program{Object: obj, Spin: true, Clock: clock.Config{Mode: 1, Freq: 200_000_000}, Debug: &Debug{}}, errtext.DebugClock},
+		{"no clock set", Program{Object: obj, Spin: true, Debug: &Debug{}}, errtext.DebugClock},
+		{"a clock under 10 MHz", Program{Object: obj, Spin: true, Clock: clock.Config{Mode: 0x010009FB, Freq: 9_999_999}, Debug: &Debug{}}, errtext.DebugClock},
+		{"DEBUG_COGS a float", Program{Object: obj, Spin: true, Clock: extClock, Debug: &Debug{Cogs: notInt}}, errtext.DebugCogsNotInteger},
+		{"DEBUG_DELAY a float", Program{Object: obj, Spin: true, Clock: extClock, Debug: &Debug{Delay: notInt}}, errtext.DebugDelayNotInteger},
+		// Five bytes over the hub with the debugger's room, and under it
+		// without.
+		{"a Spin program past the hub with the debugger", Program{
+			Object: spinObject(hubLimit-interp-code-stackBytes-debugReserve+5, code, 0x8000_0000), Spin: true, Clock: extClock, Debug: &Debug{},
+		}, errtext.HubExceeded(5)},
+		{"a PASM program past the hub with the debugger", Program{Object: make([]byte, hubLimit-debugReserve+4), Clock: extClock, Debug: &Debug{}}, errtext.HubExceeded(4)},
+		{"a Spin program past the object buffer with the debugger", Program{
+			Object: spinObject(objectLimit-interp-code-stackBytes-debugReserve+1, code, 0x8000_0000), Spin: true, Clock: extClock, Debug: &Debug{},
+		}, errtext.ObjectTooLargeInterpreter},
+	} {
+		_, err := Build(c.prog)
+		if !errors.Is(err, c.want) {
+			t.Errorf("%s: error %v, want %q", c.name, err, c.want)
+		}
+	}
+}
+
 // TestBuildRefusesAShortRuntime requires a runtime image that does not reach
 // its patch sites, as a missing one does not, to be an error and not an
 // image without a runtime.

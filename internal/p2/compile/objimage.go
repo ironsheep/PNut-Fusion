@@ -1,15 +1,44 @@
 package compile
 
-import "encoding/binary"
+import (
+	"encoding/binary"
+	"slices"
+)
+
+// BrkKind is what a break site holds the number of a DEBUG record in.
+type BrkKind uint8
+
+const (
+	// BrkSpin is the byte that ends a DEBUG statement of a method.
+	BrkSpin BrkKind = iota
+	// BrkPasm is the long of a BRK instruction, whose bits 9 to 16 hold the
+	// record.
+	BrkPasm
+)
+
+// BrkSite is a place in an object's image that holds the number of a DEBUG
+// record: the break code the debugger is given when the statement runs.
+type BrkSite struct {
+	// Offset is where the byte, or the instruction, is in the image, as the
+	// image is at the time the site is read.
+	Offset int
+	Kind   BrkKind
+	// Index is the number of the record, which is the break code there.
+	Index int
+}
 
 // objImage is the image of the object being compiled: the bytes written so
 // far, and the offset the next byte goes to. The offset can be set back, as
 // the assembler's second pass starts over at the first pass's start, and
 // bytes written past it are lost to the image but stay in the buffer, as
 // bytes written over by the next write.
+//
+// The image also lists its break sites. Setting the offset back drops the
+// sites at and past it, whose bytes are written again.
 type objImage struct {
-	buf []byte
-	off int
+	buf   []byte
+	off   int
+	sites []BrkSite
 }
 
 // offset is where the next byte is written, which is the image's length.
@@ -18,7 +47,31 @@ func (m *objImage) offset() int { return m.off }
 // setOffset moves the write offset.
 func (m *objImage) setOffset(n int) {
 	m.grow(n)
+	if n < m.off {
+		m.sites = slices.DeleteFunc(m.sites, func(s BrkSite) bool { return s.Offset >= n })
+	}
 	m.off = n
+}
+
+// addBrk lists a break site.
+func (m *objImage) addBrk(s BrkSite) { m.sites = append(m.sites, s) }
+
+// shiftBrk moves every break site by delta bytes.
+func (m *objImage) shiftBrk(delta int) {
+	for i := range m.sites {
+		m.sites[i].Offset += delta
+	}
+}
+
+// brkFrom returns the break sites at or past offset at.
+func (m *objImage) brkFrom(at int) []BrkSite {
+	var out []BrkSite
+	for _, s := range m.sites {
+		if s.Offset >= at {
+			out = append(out, s)
+		}
+	}
+	return out
 }
 
 // put writes one byte.

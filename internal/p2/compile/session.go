@@ -5,10 +5,12 @@ import (
 	"strings"
 	"sync/atomic"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // defaultDownloadBaud is DOWNLOAD_BAUD when no object has defined it.
@@ -33,6 +35,12 @@ type Session struct {
 	loc location
 
 	opts Options
+
+	// debug holds the DEBUG records of every object of the compile, which
+	// the statements of all of them share. debugData is the table as the
+	// debugger is given it, which the top object's compile makes of it.
+	debug     *debugdata.Table
+	debugData []byte
 
 	// blockCompiles counts the flow-control blocks compiled, each until its
 	// size settled; a block replayed from a kept compile is not counted.
@@ -72,9 +80,12 @@ var verifyReplays atomic.Bool
 
 // Options are what a compile is given besides its source.
 type Options struct {
-	// Debug and Flash are the -d and -F options. A build with either goes no
-	// further than the stages of the compiler built for the plain build.
+	// Debug and Flash are the -d and -F options: the build is a DEBUG build,
+	// and its image is also made into a flash image.
 	Debug, Flash bool
+	// Source is the top object's preprocessed source, whose lines the text of
+	// a DEBUG statement is read from.
+	Source *source.Document
 	// Defined are the preprocessor symbols of -D and exportdef, upper case,
 	// which a FILE name written as a name is told to be.
 	Defined []string
@@ -100,6 +111,9 @@ type ObjectFiles interface {
 type ObjectSource struct {
 	// Name is the file's name as messages give it.
 	Name string
+	// Source is the file's preprocessed text, which a DEBUG statement of the
+	// file takes its source from.
+	Source *source.Document
 	// Lex returns the file's tokens. It is called once the compile has
 	// reached the file, which is when its lexical errors are found.
 	Lex func() ([]token.Token, error)
@@ -119,6 +133,7 @@ type DataFile struct {
 func NewSession() *Session {
 	return &Session{
 		downloadBaud: defaultDownloadBaud,
+		debug:        debugdata.New(),
 		verifyMemo:   verifyReplays.Load(),
 		children:     newStore(),
 		copies:       newBuffer(errtext.ChildObjectsTooLarge),

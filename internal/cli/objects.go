@@ -68,6 +68,7 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 	}
 	return compile.ObjectSource{
 		Name:    doc.Base,
+		Source:  doc,
 		Exports: exports,
 		Lex: func() ([]token.Token, error) {
 			if toks, ok := f.tokens[path]; ok {

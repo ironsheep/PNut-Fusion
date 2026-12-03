@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -14,12 +15,14 @@ import (
 // compileCorpusCase compiles the case as a build of it does, in a session of
 // its own, and returns the result with the session.
 func compileCorpusCase(c corpusCase) (*compile.Result, *compile.Session, error) {
-	toks, err := c.tokens()
+	toks, doc, err := c.lex()
 	if err != nil {
 		return nil, nil, err
 	}
 	s := compile.NewSession()
 	s.Configure(compile.Options{
+		Debug:   slices.Contains(c.args, "-d"),
+		Source:  doc,
 		Defined: upper(c.option("-D")),
 		DataFile: func(name string) (compile.DataFile, bool) {
 			for _, dir := range append([]string{c.dir}, c.option("-I")...) {
@@ -97,6 +100,26 @@ func TestDeepBlocksCompileQuickly(t *testing.T) {
 				}
 			case <-time.After(5 * time.Second):
 				t.Fatal("the compile took more than 5 s")
+			}
+		})
+	}
+}
+
+// The kept compiles of blocks are replayed as faithfully in a DEBUG build,
+// where a block's compile holds DEBUG bytecode and break sites: every case of
+// the corpus built with DEBUG and no child objects compiles with each replay
+// checked against a real compile, and gives its golden object file.
+func TestReplaysVerifiedWithDebug(t *testing.T) {
+	prev := compile.VerifyReplays(true)
+	t.Cleanup(func() { compile.VerifyReplays(prev) })
+	cases := debugCases(t)
+	if len(cases) < 30 {
+		t.Fatalf("%d DEBUG cases found", len(cases))
+	}
+	for _, c := range cases {
+		t.Run(c.name(), func(t *testing.T) {
+			if _, err := checkObject(c); err != nil {
+				t.Error(err)
 			}
 		})
 	}

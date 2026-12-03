@@ -2,9 +2,11 @@ package compile
 
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/clock"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // object is the compile of one object: everything that lives from the
@@ -100,6 +102,12 @@ type object struct {
 	math       mathMode
 	debugFirst bool
 	debugDepth int
+
+	// record is the DEBUG record of the statement being compiled, and
+	// source the object's preprocessed text, which the statement's text is
+	// taken from.
+	record debugdata.Record
+	source *source.Document
 }
 
 // export is an entry of the object's interface: what a parent object can

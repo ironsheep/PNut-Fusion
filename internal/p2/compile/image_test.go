@@ -105,6 +105,41 @@ func imageCases(t testing.TB) []corpusCase {
 	return out
 }
 
+// debugCases returns the cases of the corpus built with DEBUG that have an
+// object file to reproduce, and no child objects.
+func debugCases(t testing.TB) []corpusCase {
+	t.Helper()
+	var out []corpusCase
+	for _, s := range regress.P2Suites {
+		if s.Flow != regress.FlowGolden || s.Args == nil {
+			continue
+		}
+		dir := filepath.Join(corpusRoot, s.Dir)
+		files, err := filepath.Glob(filepath.Join(dir, "*.spin2"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range files {
+			base := strings.TrimSuffix(filepath.Base(f), ".spin2")
+			if s.Select != nil && !s.Select(base) {
+				continue
+			}
+			c := corpusCase{suite: s.Name, dir: dir, base: base, args: s.Args(base, dir)}
+			if !slices.Contains(c.args, "-d") || !exists(c.path(".obj.GOLD")) {
+				continue
+			}
+			data, err := os.ReadFile(c.path(".spin2"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reObj.MatchString(source.Decode(data)) {
+				out = append(out, c)
+			}
+		}
+	}
+	return out
+}
+
 func exists(path string) bool {
 	_, err := os.Stat(path)
 	return err == nil
@@ -123,11 +158,17 @@ func (c corpusCase) option(flag string) []string {
 
 // tokens preprocesses and lexes the case's source as a build of it does.
 func (c corpusCase) tokens() ([]token.Token, error) {
+	toks, _, err := c.lex()
+	return toks, err
+}
+
+// lex is tokens, and returns the preprocessed source the tokens are of.
+func (c corpusCase) lex() ([]token.Token, *source.Document, error) {
 	name := c.base + ".spin2"
 	tree := source.Tree{Root: c.dir}
 	lines, err := tree.Load(name)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	reg := &source.Registry{}
 	res := preproc.Run(lines, preproc.Env{
@@ -141,9 +182,10 @@ func (c corpusCase) tokens() ([]token.Token, error) {
 		IncludeDirs: c.option("-I"),
 	})
 	if res.Err != nil {
-		return nil, res.Err
+		return nil, nil, res.Err
 	}
-	return token.Lex(res.Doc)
+	toks, err := token.Lex(res.Doc)
+	return toks, res.Doc, err
 }
 
 func upper(ss []string) []string {

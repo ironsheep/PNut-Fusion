@@ -152,6 +152,52 @@ const (
 	DebugMaskNotInteger    Error = "DEBUG_MASK can only be defined as an integer constant"
 )
 
+// Texts of a DEBUG statement and the DEBUG data it makes.
+const (
+	// DebugRecordTooLong is a DEBUG record of more than 255 bytes, its
+	// terminator among them.
+	DebugRecordTooLong Error = "DEBUG data is too long (m150)"
+	// DebugDataFull is a DEBUG record that does not fit the 16 KB of the table
+	// that holds the records.
+	DebugDataFull Error = "DEBUG data is too long (m151)"
+	// DebugStackTooLong is a DEBUG statement that pushes more than 127 bytes
+	// of values.
+	DebugStackTooLong Error = "DEBUG data is too long (m152)"
+	// DebugRecordsFull is a 256th distinct DEBUG record.
+	DebugRecordsFull Error = "DEBUG data is too long (m153)"
+	// DebugDataTooLong is DEBUG data that, collapsed with its table, is more
+	// than the debugger holds.
+	DebugDataTooLong Error = "DEBUG data is too long (m154)"
+	// DebugMaskBit is a DEBUG[n] whose n is not a bit of the mask.
+	DebugMaskBit Error = "DEBUG mask bit-number must be 0..31"
+	// DebugMaskUndefined is a DEBUG[n] in a program that defines no
+	// DEBUG_MASK.
+	DebugMaskUndefined Error = "DEBUG_MASK symbol must be defined for DEBUG[0..31] usage"
+	// DebugBackTickCommand is something after a ` that is not a DEBUG command
+	// or one of the forms that stand for one.
+	DebugBackTickCommand Error = `Expected "?", ".", "(", "$", "%", "#", or DEBUG command`
+	// OpenString is a DEBUG string that no ` or line-ending ) ends.
+	OpenString Error = "Open string"
+	// DebugSimpleNoParams is a DEBUG command that shows its values as they are,
+	// whose name ends in _, given none.
+	DebugSimpleNoParams Error = "Expected an expression term (m171)"
+	// DebugDualNoParams is the same of a command that takes its values in
+	// pairs.
+	DebugDualNoParams Error = "Expected an expression term (m170)"
+	// DebugDualOdd is a pair command given an odd number of values.
+	DebugDualOdd Error = "Expected an even number of parameters"
+	// DebugRegisterRange is a register parameter of DEBUG in assembly that
+	// is not a cog register.
+	DebugRegisterRange Error = "Register parameter cannot exceed $3FF"
+	// DebugClock is a DEBUG build whose clock is not an external one of at
+	// least 10 MHz.
+	DebugClock Error = "DEBUG requires at least 10 MHz of crystal/external clocking"
+	// DebugCogsNotInteger and DebugDelayNotInteger are the settings the
+	// debugger is patched with, defined as anything but an integer constant.
+	DebugCogsNotInteger  Error = "DEBUG_COGS can only be defined as an integer constant"
+	DebugDelayNotInteger Error = "DEBUG_DELAY can only be defined as an integer constant"
+)
+
 // Texts of the DAT block compiler: the line forms, the origin directives,
 // FILE, DITTO and the data it enters.
 const (

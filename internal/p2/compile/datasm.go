@@ -95,6 +95,7 @@ type asmLine struct {
 	img     isa.Image
 	effects uint32 // the effects the instruction takes: WC in bit 1, WZ in bit 0
 	skip    bool   // the instruction is not written: a DEBUG in a build with no DEBUG
+	brk     int    // the record number a BRK instruction holds, 0 for none
 }
 
 func (a *asmLine) cur() *cursor { return a.o.cur }
@@ -315,6 +316,9 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 	}
 	if a.skip {
 		return nil
+	}
+	if a.brk > 0 {
+		o.image.addBrk(BrkSite{Offset: o.image.offset(), Kind: BrkPasm, Index: a.brk})
 	}
 	return o.enterData(d, a.img.Long(), sizeLong, 1, false)
 }
@@ -707,17 +711,52 @@ func (a *asmLine) asmclk() error {
 	return nil
 }
 
-// debug is DEBUG in assembly: in a build without DEBUG the rest of the line
-// is skipped and nothing is written.
+// debug is DEBUG in assembly. In a build without DEBUG, or with DEBUG
+// disabled, the rest of the line is skipped and nothing is written. Otherwise
+// it is a BRK instruction: BRK #0 for DEBUG alone, and for DEBUG(list) BRK
+// with the number of the list's record, which the second pass finds. An
+// instruction with a condition other than always is made always, and
+// preceded by the instruction that skips it when the condition does not hold.
 func (a *asmLine) debug() error {
-	if a.o.s.opts.Debug {
-		return ErrUnbuilt
-	}
+	o := a.o
 	c := a.cur()
-	for t := c.peek(); t != spin2.TypeEnd && t != spin2.TypeEndFile; t = c.peek() {
-		c.get()
+	emit, err := o.debugWillEmit()
+	if err != nil {
+		return err
 	}
-	a.skip = true
+	if !emit {
+		o.skipToEnd()
+		a.skip = true
+		return nil
+	}
+	if cond := uint32(a.img.Cond()); cond != 0 && cond != 0xF {
+		if err := o.enterData(a.d, cond<<28^0xFD640231, sizeLong, 1, false); err != nil {
+			return err
+		}
+		a.img = a.img.With(0xF0000000)
+	}
+	if !c.accept(spin2.TypeLeft) {
+		a.img = a.img.With(1 << 18)
+		if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+			return err
+		}
+		c.back()
+		return nil
+	}
+	if a.d.pass == 0 {
+		o.skipToEnd()
+		return nil
+	}
+	brk, err := o.ciDebugAsm()
+	if err != nil {
+		return err
+	}
+	a.img = a.img.With(1<<18 | isa.Image(brk)<<9)
+	if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+		return err
+	}
+	c.back()
+	a.brk = brk
 	return nil
 }
 

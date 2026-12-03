@@ -2,6 +2,7 @@ package compile
 
 import (
 	"bytes"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -155,6 +156,7 @@ type memoLabel struct{ level, index, value int }
 type memoEntry struct {
 	labels     []memoLabel
 	bytes      []byte
+	brk        []BrkSite
 	next       int
 	cur        token.Token
 	scope      int
@@ -256,6 +258,7 @@ func (o *object) optimizeBlock(body blockBody, sub int) error {
 	e := &memoEntry{
 		labels:     frame.labels,
 		bytes:      bytes.Clone(o.image.bytes()[start:]),
+		brk:        o.image.brkFrom(start),
 		next:       c.mark(),
 		cur:        c.cur,
 		scope:      o.scopeColumn,
@@ -295,6 +298,9 @@ func (o *object) replayMemo(e *memoEntry) {
 		o.noteLabel(l.level, l.index, l.value)
 	}
 	o.image.putAll(e.bytes)
+	for _, s := range e.brk {
+		o.image.addBrk(s)
+	}
 	c := o.cur
 	c.reset(e.next)
 	c.cur = e.cur
@@ -317,7 +323,7 @@ func sameCompile(a, b *memoEntry) bool {
 			return false
 		}
 	}
-	return bytes.Equal(a.bytes, b.bytes) && a.next == b.next && a.cur == b.cur &&
+	return bytes.Equal(a.bytes, b.bytes) && slices.Equal(a.brk, b.brk) && a.next == b.next && a.cur == b.cur &&
 		a.scope == b.scope && a.line == b.line && a.math == b.math &&
 		a.debugFirst == b.debugFirst && a.debugDepth == b.debugDepth && a.hubMode == b.hubMode
 }

@@ -64,31 +64,49 @@ type record struct {
 	subIDs []uint32
 }
 
+// Move is a run of an image's bytes that the distiller moved: the bytes at
+// From of the image it was given are at To of the image it returned.
+type Move struct {
+	From, To, Size int
+}
+
 // Image returns img with its duplicate objects removed, and the number of
 // bytes that saved. The root object starts at offset 0 of img, and layout
 // reads the objects.
 func Image(layout Layout, img []byte) ([]byte, int, error) {
+	out, _, err := Distill(layout, img)
+	if err != nil {
+		return nil, 0, err
+	}
+	return out, len(img) - len(out), nil
+}
+
+// Distill is Image, and returns, in place of the bytes saved, where each of
+// the objects it kept moved to; the bytes of an object it removed are in no
+// move.
+func Distill(layout Layout, img []byte) ([]byte, []Move, error) {
 	d := &distiller{layout: layout, work: append([]byte(nil), img...)}
 	if _, err := d.build(0, 0, 1); err != nil {
-		return nil, 0, err
+		return nil, nil, err
 	}
 	d.scrub()
 	for d.eliminate() {
 	}
 	out, err := d.rebuild()
 	if err != nil {
-		return nil, 0, err
+		return nil, nil, err
 	}
 	if err := d.reconnect(out, 0, make(map[int]bool)); err != nil {
-		return nil, 0, err
+		return nil, nil, err
 	}
-	return out, len(img) - len(out), nil
+	return out, d.moves, nil
 }
 
 type distiller struct {
 	layout Layout
 	work   []byte
 	list   []*record
+	moves  []Move
 }
 
 // build lists the object at offset and, after it, the objects below it, each
@@ -197,6 +215,7 @@ func (d *distiller) rebuild() ([]byte, error) {
 			return nil, fmt.Errorf("ERROR[INTERNAL] object at %d runs past the end of the image", r.offset)
 		}
 		out = append(out, d.work[r.offset:r.offset+r.span]...)
+		d.moves = append(d.moves, Move{From: r.offset, To: len(out) - r.span, Size: r.span})
 		r.offset = len(out) - r.span
 	}
 	return out, nil

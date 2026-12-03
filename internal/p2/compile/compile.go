@@ -5,6 +5,8 @@ import (
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/flash"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
@@ -14,8 +16,15 @@ import (
 type Result struct {
 	Program compose.Program
 	// Image is the program as it is downloaded: the file the .bin holds.
-	Image   []byte
+	Image []byte
+	// Flash is the flash image of the program, made when the compile is
+	// asked for one.
+	Flash   []byte
 	Listing listing.Listing
+	// BrkSites are the places in the object file where the break codes of the
+	// DEBUG statements are, for a DEBUG build: the places in the image of a
+	// PASM-only program.
+	BrkSites []BrkSite
 }
 
 // Object is the object file of the program as the compiler writes it.
@@ -23,51 +32,76 @@ func (r *Result) Object() []byte { return r.Program.Object }
 
 // Compile compiles the top object, whose tokens are toks, and the objects
 // its OBJ blocks name, which the session's Objects supply. A compile error is
-// returned as an *Error; a compile that reaches a part of the language not
-// yet compiled ends with ErrUnbuilt.
+// returned as an *Error. The result is the program as the session's options
+// make it: a DEBUG build has the debugger and its records in its image, and
+// a build asked for a flash image has one.
 func (s *Session) Compile(toks []token.Token) (*Result, error) {
-	if s.opts.Debug || s.opts.Flash {
-		return s.compileUnbuilt(toks)
-	}
 	b, removed, err := s.compileTree(toks)
 	if err != nil {
 		return nil, err
 	}
 	o := b.o
+	var res *Result
 	if o.pasmMode {
-		return o.result()
+		res, err = o.result()
+	} else {
+		res, err = o.spinResult(b, removed)
 	}
-	prog := compose.Program{Object: b.file, Spin: true, Clock: o.clock}
+	if err != nil {
+		return nil, err
+	}
+	res.BrkSites = b.brk
+	if s.opts.Flash {
+		if res.Flash, err = flash.Pack(res.Image); err != nil {
+			return nil, o.cur.at(err)
+		}
+	}
+	return res, nil
+}
+
+// spinResult is the program of a top object with methods: its object file
+// run under the interpreter.
+func (o *object) spinResult(b *built, removed int) (*Result, error) {
+	prog := compose.Program{Object: b.file, Spin: true, Clock: o.clock, Debug: o.debugImage()}
 	img, err := compose.Build(prog)
 	if err != nil {
 		return nil, o.cur.at(err)
 	}
-	return &Result{
-		Program: prog,
-		Image:   img,
-		Listing: listing.Listing{
-			Symbols:      o.listingSymbols(),
-			XinFreq:      o.clock.XinFreq,
-			Image:        b.file[8 : 8+b.program],
-			RemovedBytes: removed,
-			VarBytes:     o.varSize,
-		},
-	}, nil
+	l := listing.Listing{
+		Symbols:      o.listingSymbols(),
+		XinFreq:      o.clock.XinFreq,
+		Image:        b.file[8 : 8+b.program],
+		RemovedBytes: removed,
+		VarBytes:     o.varSize,
+	}
+	if prog.Debug != nil {
+		n := o.s.debug.Count()
+		l.Debug = &listing.DebugUse{
+			Records: n, MaxRecords: debugdata.MaxRecords,
+			Bytes: o.s.debug.Len() - debugdata.IndexBytes, MaxBytes: debugdata.MaxCollapsed - (n+1)*2,
+		}
+		l.DebugData = prog.Debug.Data
+	}
+	return &Result{Program: prog, Image: img, Listing: l}, nil
 }
 
-// compileUnbuilt compiles the top object as far as a DEBUG or flash build
-// is built, which is through its VAR blocks.
-func (s *Session) compileUnbuilt(toks []token.Token) (*Result, error) {
-	o, err := s.compileConStage(toks, true)
-	if err != nil {
-		return nil, err
+// debugImage is what a DEBUG build is composed with, from the top object's
+// constants and the DEBUG records of the compile. It is nil for a build
+// without DEBUG.
+func (o *object) debugImage() *compose.Debug {
+	if !o.s.opts.Debug {
+		return nil
 	}
-	if !o.pasmMode {
-		if err := o.varBlocks(); err != nil {
-			return nil, o.cur.at(err)
-		}
+	setting := func(name string) compose.Setting {
+		c, ok := o.mainConstant(name)
+		return compose.Setting{Defined: ok, Integer: c.Integer, Value: c.Value}
 	}
-	return nil, ErrUnbuilt
+	return &compose.Debug{
+		Data:  o.s.debugData,
+		TxPin: o.debug.pinTx, RxPin: o.debug.pinRx, Baud: o.debug.baud,
+		Cogs: setting("DEBUG_COGS"), CogInit: setting("DEBUG_COGINIT"), Main: setting("DEBUG_MAIN"),
+		Delay: setting("DEBUG_DELAY"), Timestamp: setting("DEBUG_TIMESTAMP"),
+	}
 }
 
 // CompileCon compiles the top object, whose tokens are toks, as far as its
@@ -75,32 +109,15 @@ func (s *Session) compileUnbuilt(toks []token.Token) (*Result, error) {
 // settings. It is the compile --pass con-block asks for, which makes no
 // image, and reports only the errors of that far.
 func (s *Session) CompileCon(toks []token.Token) error {
-	_, err := s.compileConStage(toks, false)
-	return err
-}
-
-// compileConStage starts the compile of the object whose tokens are toks
-// and runs it through its CON blocks: the first CON pass, the reading of
-// its data files when files is set, the clock setting, the last CON pass,
-// and the download and DEBUG settings. It leaves out the object's OBJ blocks.
-func (s *Session) compileConStage(toks []token.Token, files bool) (*object, error) {
 	o, err := newObject(s, toks)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	o.determinePasmMode()
 	if err := o.conFirst(); err != nil {
-		return nil, o.cur.at(err)
+		return o.cur.at(err)
 	}
-	if files {
-		if err := o.preloadFiles(); err != nil {
-			return nil, err
-		}
-	}
-	if err := o.conLast(); err != nil {
-		return nil, err
-	}
-	return o, nil
+	return o.conLast()
 }
 
 // conLast runs the object's compile from the clock setting on through its
@@ -125,8 +142,9 @@ func (o *object) conLast() error {
 // image, and it runs on its own, with the clock setter before it when the
 // program sets a clock.
 func (o *object) result() (*Result, error) {
-	prog := compose.Program{Object: o.image.bytes(), Clock: o.clock}
-	if o.clock.Mode != 0 {
+	prog := compose.Program{Object: o.image.bytes(), Clock: o.clock, Debug: o.debugImage()}
+	// A DEBUG build has no clock setter, so does not ask for one.
+	if o.clock.Mode != 0 && prog.Debug == nil {
 		var err error
 		if prog.ClockSetter, err = o.autoClock(); err != nil {
 			return nil, err
@@ -136,16 +154,16 @@ func (o *object) result() (*Result, error) {
 	if err != nil {
 		return nil, o.cur.at(err)
 	}
-	return &Result{
-		Program: prog,
-		Image:   img,
-		Listing: listing.Listing{
-			Symbols:  o.listingSymbols(),
-			XinFreq:  o.clock.XinFreq,
-			PasmMode: true,
-			Image:    prog.Object,
-		},
-	}, nil
+	l := listing.Listing{
+		Symbols:  o.listingSymbols(),
+		XinFreq:  o.clock.XinFreq,
+		PasmMode: true,
+		Image:    prog.Object,
+	}
+	if prog.Debug != nil {
+		l.DebugData = prog.Debug.Data
+	}
+	return &Result{Program: prog, Image: img, Listing: l}, nil
 }
 
 // compileCon runs the CON passes. The child objects and the clock setting,

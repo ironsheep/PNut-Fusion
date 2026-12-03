@@ -62,12 +62,13 @@ func (d *diskObjects) Load(spec string) (compile.ObjectSource, error) {
 		d.reg.Add(res.Doc)
 		doc = res.Doc
 	}
-	return compile.ObjectSource{Name: doc.Base, Lex: func() ([]token.Token, error) { return token.Lex(doc) }}, nil
+	return compile.ObjectSource{Name: doc.Base, Source: doc, Lex: func() ([]token.Token, error) { return token.Lex(doc) }}, nil
 }
 
 // compileTree writes the files in a folder and compiles top, the plain build
-// of it, with its OBJ and FILE names searched for in the folder.
-func compileTree(t testing.TB, fs files, top string) built {
+// of it unless set changes the options, with its OBJ and FILE names searched
+// for in the folder.
+func compileTree(t testing.TB, fs files, top string, set ...func(*compile.Options)) built {
 	t.Helper()
 	dir := t.TempDir()
 	for name, content := range fs {
@@ -96,21 +97,26 @@ func compileTree(t testing.TB, fs files, top string) built {
 		t.Fatalf("lex: %v", err)
 	}
 	s := compile.NewSession()
-	s.Configure(compile.Options{
+	opts := compile.Options{
+		Source:  res.Doc,
 		Objects: &diskObjects{tree: tree, reg: reg},
 		DataFile: func(name string) (compile.DataFile, bool) {
 			data, err := os.ReadFile(filepath.Join(dir, name))
 			return compile.DataFile{Path: filepath.Join(dir, name), Data: data, Readable: err == nil}, err == nil
 		},
-	})
+	}
+	for _, f := range set {
+		f(&opts)
+	}
+	s.Configure(opts)
 	out, err := s.Compile(toks)
 	return built{res: out, err: err, reg: reg}
 }
 
 // mustCompile compiles the tree and fails the test if it does not compile.
-func mustCompile(t testing.TB, fs files, top string) *compile.Result {
+func mustCompile(t testing.TB, fs files, top string, set ...func(*compile.Options)) *compile.Result {
 	t.Helper()
-	b := compileTree(t, fs, top)
+	b := compileTree(t, fs, top, set...)
 	if b.err != nil {
 		file, line := b.where()
 		t.Fatalf("compile: %v (%s:%d)", b.err, file, line)

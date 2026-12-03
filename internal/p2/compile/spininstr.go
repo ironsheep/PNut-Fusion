@@ -566,21 +566,3 @@ func (o *object) ciUnary(op symbols.OpInfo) error {
 	}
 	return o.compileVarPre(op.ByteCode - spin2.BcLognot + spin2.BcLognotWrite)
 }
-
-// ciDebug compiles a DEBUG statement. A build without DEBUG compiles
-// nothing for it, but the statement still starts a new DEBUG record.
-func (o *object) ciDebug() error {
-	o.debugFirst = true
-	o.debugDepth = 0
-	if o.s.opts.Debug {
-		return ErrUnbuilt
-	}
-	c := o.cur
-	for {
-		switch c.peek() {
-		case spin2.TypeEnd, spin2.TypeEndFile:
-			return nil
-		}
-		c.get()
-	}
-}

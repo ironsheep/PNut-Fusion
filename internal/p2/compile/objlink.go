@@ -25,6 +25,9 @@ type built struct {
 	file []byte
 	// program is the bytes of the file's program part.
 	program int
+	// brk is the object's break sites, at their places in file. A PASM
+	// object's are at their places in its image.
+	brk []BrkSite
 }
 
 // compileTree compiles the top object, whose tokens are toks, and the objects
@@ -32,7 +35,7 @@ type built struct {
 // from the images of all of them: PNut's total of the duplicate objects
 // removed, which the listing reports.
 func (s *Session) compileTree(toks []token.Token) (*built, int, error) {
-	top := ObjectSource{Lex: func() ([]token.Token, error) { return toks, nil }}
+	top := ObjectSource{Source: s.opts.Source, Lex: func() ([]token.Token, error) { return toks, nil }}
 	return objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, objStackLimit)
 }
 
@@ -74,6 +77,7 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 		return nil, err
 	}
 	o.overrides = d.overrides
+	o.source = src.Source
 	o.determinePasmMode()
 	if err := o.conFirst(); err != nil {
 		return nil, o.cur.at(err)
@@ -89,7 +93,7 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	if o.pasmMode && depth > 0 {
 		return nil, o.atEOF(errtext.PasmObject(src.Name))
 	}
-	return &objUnit{o: o, decls: decls}, nil
+	return &objUnit{o: o, decls: decls, top: depth == 0}, nil
 }
 
 // objUnit is an object between its passes.
@@ -98,6 +102,11 @@ type objUnit struct {
 	decls []objDecl
 	// children are the object files of the declared children, read.
 	children []objfile.File
+	// sites are the break sites of each of the children, at their places in
+	// the child's file.
+	sites [][]BrkSite
+	// top is set for the program's top object.
+	top bool
 }
 
 // Children returns the declarations of the object's OBJ blocks.
@@ -111,9 +120,11 @@ func (u *objUnit) Adopt(children []*built) error {
 	o := u.o
 	o.s.parserAt = o.eofPos()
 	files := make([][]byte, len(children))
+	u.sites = make([][]BrkSite, len(children))
 	offset := 0
 	for i, c := range children {
 		files[i] = c.file
+		u.sites[i] = c.brk
 		if err := o.s.copies.ensureFits("GlbObjData", offset, len(c.file)); err != nil {
 			return o.atEOF(err)
 		}
@@ -140,12 +151,15 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if err := o.compileDat(); err != nil {
 			return nil, 0, err
 		}
-		return &built{o: o}, 0, nil
+		if err := o.collapseDebug(u.top); err != nil {
+			return nil, 0, o.atEOF(err)
+		}
+		return &built{o: o, brk: o.image.sites}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
 		return nil, 0, o.cur.at(err)
 	}
-	b, removed, err := o.compileSpin(u.children)
+	b, removed, err := o.compileSpin(u.children, u.sites, u.top)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -173,7 +187,7 @@ func (o *object) atEOF(err error) error {
 // blocks after it, the methods, the children's programs after them, and the
 // image's header and interface.
 // It also returns the bytes its distilling removed from the image.
-func (o *object) compileSpin(children []objfile.File) (*built, int, error) {
+func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, top bool) (*built, int, error) {
 	o.memo.clear()
 	if err := o.methodTable(); err != nil {
 		return nil, 0, o.cur.at(err)
@@ -184,18 +198,21 @@ func (o *object) compileSpin(children []objfile.File) (*built, int, error) {
 	if err := o.compileMethods(); err != nil {
 		return nil, 0, o.cur.at(err)
 	}
-	if err := o.linkChildren(children); err != nil {
+	if err := o.linkChildren(children, sites); err != nil {
 		return nil, 0, err
 	}
 	removed, err := o.distill()
 	if err != nil {
 		return nil, 0, o.atEOF(err)
 	}
+	if err := o.collapseDebug(top); err != nil {
+		return nil, 0, o.atEOF(err)
+	}
 	file, program, err := o.compileFinal()
 	if err != nil {
 		return nil, 0, o.atEOF(err)
 	}
-	return &built{o: o, file: file, program: program}, removed, nil
+	return &built{o: o, file: file, program: program, brk: o.image.sites}, removed, nil
 }
 
 // importChildren reads the object files of the declared children, enters
@@ -264,7 +281,11 @@ func (o *object) atLineOne(err error) error {
 // image, each at a long, and fills the object's table of child instances: for
 // each instance, the offset of its child's program and the offset of its
 // variables, which follow the object's own, each instance after the one before.
-func (o *object) linkChildren(children []objfile.File) error {
+//
+// A child's break sites go with its program: a site that lies in the program,
+// which the file's 8-byte header comes before, is listed at its place in the
+// object's image.
+func (o *object) linkChildren(children []objfile.File, sites [][]BrkSite) error {
 	for o.image.offset()&3 != 0 {
 		o.image.put(0)
 	}
@@ -275,6 +296,12 @@ func (o *object) linkChildren(children []objfile.File) error {
 			return o.atEOF(err)
 		}
 		o.image.putAll(f.Program)
+		for _, s := range sites[i] {
+			if rel := s.Offset - objfile.HeaderSize; rel >= 0 && rel < len(f.Program) {
+				s.Offset = at[i] + rel
+				o.image.addBrk(s)
+			}
+		}
 	}
 	for k := range o.instances {
 		entry := k * 8
@@ -289,15 +316,28 @@ func (o *object) linkChildren(children []objfile.File) error {
 }
 
 // distill removes the duplicate objects from the object's image, and
-// returns the bytes that took out.
+// returns the bytes that took out. The break sites move with the bytes they
+// are in; those of an object removed go with it.
 func (o *object) distill() (int, error) {
-	img, saved, err := distill.Image(objlayout.Layout{}, o.image.bytes())
+	before := o.image.bytes()
+	img, moves, err := distill.Distill(objlayout.Layout{}, before)
 	if err != nil {
 		return 0, err
 	}
+	var sites []BrkSite
+	for _, s := range o.image.sites {
+		for _, m := range moves {
+			if s.Offset >= m.From && s.Offset < m.From+m.Size {
+				s.Offset += m.To - m.From
+				sites = append(sites, s)
+				break
+			}
+		}
+	}
 	o.image = objImage{}
 	o.image.putAll(img)
-	return saved, nil
+	o.image.sites = sites
+	return len(before) - len(img), nil
 }
 
 // compileFinal ends a Spin object's image: a checksum byte and the
@@ -317,8 +357,11 @@ func (o *object) compileFinal() ([]byte, int, error) {
 	if err := imageFull(len(file)); err != nil {
 		return nil, 0, err
 	}
+	sites := o.image.sites
 	o.image = objImage{}
 	o.image.putAll(file)
+	o.image.sites = sites
+	o.image.shiftBrk(objfile.HeaderSize)
 	return file, len(f.Program), nil
 }
 
