@@ -1,6 +1,8 @@
 package compile
 
 import (
+	"encoding/binary"
+
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
@@ -8,21 +10,54 @@ import (
 // maxStructures is the number of structures an object defines at most.
 const maxStructures = 0x1000
 
+// maxStructBytes is the room PNut keeps for the records of an object's
+// structure definitions, which the definitions must fit.
+const maxStructBytes = 0x20000
+
 // structRecord is a structure definition: its size in bytes and its members,
 // in the order they were given. A member lies after the ones before it, with
 // no padding.
 type structRecord struct {
 	size    uint32
 	members []structMember
+	// recLen is the length of the definition's record as PNut writes it:
+	// a word and a long, then each member's offset, type, name, bitfields
+	// and continuation byte, a nested structure's record inline.
+	recLen int
 }
 
 // structMember is one member of a structure: a BYTE, a WORD or a LONG, or a
 // structure of its own. A member of an array is that many times its size.
 type structMember struct {
-	name   string // empty for the one nameless member of a structure
-	offset uint32
-	size   uint32 // 0, 1 or 2 for a BYTE, WORD or LONG, memberStruct for a structure
-	nested *structRecord
+	name      string // empty for the one nameless member of a structure
+	offset    uint32
+	size      uint32 // 0, 1 or 2 for a BYTE, WORD or LONG, memberStruct for a structure
+	nested    *structRecord
+	bitfields []structBitfield
+}
+
+// structBitfield is a named bitfield of a BYTE, WORD or LONG member: its
+// descriptor is its lowest bit, and above bit 5 its span less one.
+type structBitfield struct {
+	name string
+	desc uint32
+}
+
+// structEnter takes n bytes of the room for structure records.
+func (o *object) structEnter(n int) error {
+	if o.structBytes+n > maxStructBytes {
+		return errtext.StructDefinitionsLimit
+	}
+	o.structBytes += n
+	return nil
+}
+
+// structSize is the size of the structure whose id is id.
+func (o *object) structSize(id uint32) uint32 {
+	if int(id) < len(o.structRecords) {
+		return o.structRecords[id].size
+	}
+	return 0
 }
 
 // memberStruct is the member size that marks a structure.
@@ -43,12 +78,19 @@ func (o *object) buildStruct() (uint32, error) {
 		if c.cur.Type != spin2.TypeConStruct {
 			return 0, errtext.ExpectedExistingStruct
 		}
-		return o.addStruct(o.structRecords[c.cur.Value]), nil
+		rec := o.structRecords[c.cur.Value]
+		if err := o.structEnter(rec.recLen); err != nil {
+			return 0, err
+		}
+		return o.addStruct(rec), nil
 	}
 	if !c.accept(spin2.TypeLeft) {
 		return 0, errtext.ExpectedEqualOrLeft
 	}
-	rec := &structRecord{}
+	rec := &structRecord{recLen: 6}
+	if err := o.structEnter(6); err != nil {
+		return 0, err
+	}
 	for first := true; ; first = false {
 		more, err := o.structMember(rec, first)
 		if err != nil {
@@ -75,9 +117,17 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 	c := o.cur
 	m := structMember{offset: rec.size}
 	var unit uint32 // the size of what the count counts
+	enter := func(n int) error {
+		rec.recLen += n
+		return o.structEnter(n)
+	}
+	if err := enter(4); err != nil { // the member's offset
+		return false, err
+	}
 	if _, err := o.getObj(); err != nil {
 		return false, err
 	}
+	typeLen := 1
 	switch c.cur.Type {
 	case spin2.TypeSize:
 		m.size = uint32(c.cur.Value)
@@ -85,9 +135,13 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 	case spin2.TypeConStruct:
 		m.size, m.nested = memberStruct, o.structRecords[c.cur.Value]
 		unit = m.nested.size
+		typeLen += m.nested.recLen
 	default:
 		m.size, unit = 2, 4
 		c.back()
+	}
+	if err := enter(typeLen); err != nil {
+		return false, err
 	}
 	name, ok := o.getSymbol()
 	nameless := false
@@ -99,6 +153,9 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 	default:
 		c.back()
 		nameless = true
+	}
+	if err := enter(1 + len(m.name)); err != nil {
+		return false, err
 	}
 	count := uint32(1)
 	if !nameless && c.accept(spin2.TypeLeftb) {
@@ -115,21 +172,25 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 		if m.size == memberStruct {
 			return false, errtext.BitfieldNotBWL
 		}
-		if err := o.bitfields(8 << m.size); err != nil {
+		if m.bitfields, err = o.bitfields(8<<m.size, enter); err != nil {
 			return false, err
 		}
 	}
 	rec.members = append(rec.members, m)
 	if nameless {
-		return false, c.expect(spin2.TypeRight, errtext.ExpectedRightParen)
+		if err := c.expect(spin2.TypeRight, errtext.ExpectedRightParen); err != nil {
+			return false, err
+		}
+		return false, enter(1)
 	}
 	switch c.get().Type {
 	case spin2.TypeComma:
-		return true, nil
+		more = true
 	case spin2.TypeRight:
-		return false, nil
+	default:
+		return false, errtext.ExpectedCommaOrRightParen
 	}
-	return false, errtext.ExpectedCommaOrRightParen
+	return more, enter(1)
 }
 
 // memberCount reads the count of a member of an array, after its [, and
@@ -157,36 +218,43 @@ func (o *object) memberCount(unit uint32) (uint32, error) {
 // bitfields reads the named bitfields of a member, after the first dot:
 // name[bit] or name[high..low] for each, with a dot before the next. A bit
 // number is below the bits of the member.
-func (o *object) bitfields(bits uint32) error {
+func (o *object) bitfields(bits uint32, enter func(int) error) ([]structBitfield, error) {
 	c := o.cur
+	var out []structBitfield
 	for {
-		if _, ok := o.getSymbol(); !ok {
-			return errtext.ExpectedBitfieldName
+		name, ok := o.getSymbol()
+		if !ok {
+			return nil, errtext.ExpectedBitfieldName
 		}
 		if err := c.expect(spin2.TypeLeftb, errtext.ExpectedLeftBrack); err != nil {
-			return err
+			return nil, err
 		}
 		high, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		if high.v >= bits {
-			return errtext.BitNumber
+			return nil, errtext.BitNumber
 		}
+		low := high
 		if c.accept(spin2.TypeDotdot) {
-			low, err := o.getValue(exprInt, resolveMust)
-			if err != nil {
-				return err
+			if low, err = o.getValue(exprInt, resolveMust); err != nil {
+				return nil, err
 			}
 			if low.v > high.v {
-				return errtext.BitNumberOrder
+				return nil, errtext.BitNumberOrder
 			}
 		}
 		if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
-			return err
+			return nil, err
+		}
+		span := high.v - low.v + 1
+		out = append(out, structBitfield{name: name, desc: low.v&0x1F | (span-1)&0x3FF<<5})
+		if err := enter(4 + len(name)); err != nil {
+			return nil, err
 		}
 		if !c.accept(spin2.TypeDot) {
-			return nil
+			return out, nil
 		}
 	}
 }
@@ -232,6 +300,39 @@ func (o *object) offsetOf() (uint32, error) {
 		}
 		rec = m.nested
 	}
+}
+
+// bytes is the structure's definition record as PNut writes it, which the
+// object's interface carries: the record's length, a word, and the
+// structure's size, a long; then for each member its offset, a long, its
+// type, a byte, a nested structure's record, its name, a length byte and
+// the characters, each bitfield after a 2 byte, by its name and its
+// descriptor, a word, and a byte that is 1 if another member follows, 0
+// after the last.
+func (r *structRecord) bytes() []byte {
+	out := make([]byte, 0, r.recLen)
+	out = binary.LittleEndian.AppendUint16(out, uint16(r.recLen))
+	out = binary.LittleEndian.AppendUint32(out, r.size)
+	for i, m := range r.members {
+		out = binary.LittleEndian.AppendUint32(out, m.offset)
+		out = append(out, byte(m.size))
+		if m.nested != nil {
+			out = append(out, m.nested.bytes()...)
+		}
+		out = append(out, byte(len(m.name)))
+		out = append(out, m.name...)
+		for _, bf := range m.bitfields {
+			out = append(out, 2, byte(len(bf.name)))
+			out = append(out, bf.name...)
+			out = append(out, byte(bf.desc), byte(bf.desc>>8))
+		}
+		more := byte(0)
+		if i < len(r.members)-1 {
+			more = 1
+		}
+		out = append(out, more)
+	}
+	return out
 }
 
 // member returns the member of the structure with the given name.

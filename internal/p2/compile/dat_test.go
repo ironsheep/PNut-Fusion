@@ -186,6 +186,36 @@ func TestLocalLabelNamedLikeABuiltin(t *testing.T) {
 	}
 }
 
+// A local label's name is the text of whatever token follows the dot, a
+// number among them. Measured on pnut-ts 1.55.12 with "pnut-ts -q -O":
+//
+//	DAT / orgh / .5  long 1 / jmp #.5            -> 01 00 00 00 00 00 80 fd
+//	DAT / orgh / lab / .5  long 1 / long .5      -> 01 00 00 00 00 00 00 00
+//
+// The jump goes back over the long it follows, and lab opens a new scope
+// whose .5 is the long at hub address 0. A dot before a number is still no
+// term of an expression: "X = .5" in CON gives `Expected a constant, unary
+// operator, or "("` and "x := .5" in a method `Expected an expression
+// term (m172)`, each at line 2.
+func TestNumericLocalLabel(t *testing.T) {
+	for _, c := range []struct {
+		src  string
+		want []byte
+	}{
+		{"DAT\n  orgh\n.5  long 1\n  jmp #.5\n", []byte{0x01, 0, 0, 0, 0, 0, 0x80, 0xfd}},
+		{"DAT\n  orgh\nlab\n.5  long 1\n  long .5\n", []byte{0x01, 0, 0, 0, 0, 0, 0, 0}},
+	} {
+		got, err := assemble(t, c.src)
+		if err != nil || !bytes.Equal(got, c.want) {
+			t.Errorf("%q: % x, %v; want % x", c.src, got, err, c.want)
+		}
+	}
+	_, err := assemble(t, "CON\n  X = .5\n")
+	wantError(t, "a dot before a number in CON", err, errtext.ExpectedTerm, 2)
+	_, err = assemble(t, "PUB main() | x\n  x := .5\n")
+	wantError(t, "a dot before a number in a method", err, errtext.ExpectedTerm172, 2)
+}
+
 // $ is the cog address in longs in cog code and the hub address in hub
 // code, and $$ is the number of the DITTO repetition.
 func TestDollarAndDitto(t *testing.T) {

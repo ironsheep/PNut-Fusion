@@ -53,6 +53,82 @@ func (o *object) clockSetting(debug bool) (clock.Config, error) {
 	return cfg, nil
 }
 
+// debugSettings are the download and DEBUG settings an object's constants
+// make, which the debugger and the loader are given.
+type debugSettings struct {
+	pinTx, pinRx uint32
+	baud         uint32
+	disable      bool
+	mask         uint32
+	maskDefined  bool
+}
+
+// integerSetting reads the constant name: whether the object defines it,
+// and its value. A definition that is not an integer constant is the error
+// notInt.
+func (o *object) integerSetting(name string, notInt errtext.Error) (uint32, bool, error) {
+	c, ok := o.mainConstant(name)
+	switch {
+	case !ok:
+		return 0, false, nil
+	case !c.Integer:
+		return 0, true, o.cur.at(notInt)
+	}
+	return c.Value, true, nil
+}
+
+// bauds reads the download baud, the DEBUG pins and the DEBUG baud from
+// the constants that set them. DOWNLOAD_BAUD outlives the object: an object
+// that does not define it, and the DEBUG baud by default, take it from the
+// last object compiled that did, as PNut keeps it in a global it never
+// resets.
+func (o *object) bauds() error {
+	if v, ok, err := o.integerSetting("DOWNLOAD_BAUD", errtext.DownloadBaudNotInteger); err != nil {
+		return err
+	} else if ok {
+		o.s.downloadBaud = v
+	}
+	d := &o.debug
+	d.pinTx = 62
+	for _, name := range []struct {
+		sym    string
+		notInt errtext.Error
+	}{{"DEBUG_PIN", errtext.DebugPinNotInteger}, {"DEBUG_PIN_TX", errtext.DebugPinTxNotInteger}} {
+		if v, ok, err := o.integerSetting(name.sym, name.notInt); err != nil {
+			return err
+		} else if ok {
+			d.pinTx = v & 0x3F
+		}
+	}
+	d.pinRx = 63
+	if v, ok, err := o.integerSetting("DEBUG_PIN_RX", errtext.DebugPinRxNotInteger); err != nil {
+		return err
+	} else if ok {
+		d.pinRx = v & 0x3F
+	}
+	d.baud = o.s.downloadBaud
+	if v, ok, err := o.integerSetting("DEBUG_BAUD", errtext.DebugBaudNotInteger); err != nil {
+		return err
+	} else if ok {
+		d.baud = v
+	}
+	return nil
+}
+
+// debugEnables reads DEBUG_DISABLE and DEBUG_MASK.
+func (o *object) debugEnables() error {
+	d := &o.debug
+	v, ok, err := o.integerSetting("DEBUG_DISABLE", errtext.DebugDisableNotInteger)
+	if err != nil {
+		return err
+	}
+	d.disable = ok && v != 0
+	if d.mask, d.maskDefined, err = o.integerSetting("DEBUG_MASK", errtext.DebugMaskNotInteger); err != nil {
+		return err
+	}
+	return nil
+}
+
 // autoClock reports whether _AUTOCLK allows the clock setter.
 func (o *object) autoClock() (bool, error) {
 	ok, err := clock.AutoClock(o.mainConstant)

@@ -1,0 +1,1070 @@
+package compile
+
+import (
+	"bytes"
+	"strconv"
+	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+)
+
+// unsetLabel is the address a block's labels hold before the block's first
+// pass sets them: far enough that a branch to it takes the longest form.
+const unsetLabel = 0x7FFFF
+
+// Limits of the flow-control blocks.
+const (
+	ifLimit       = 256 // ELSEIF/ELSEIFNOTs of an IF
+	caseLimit     = 256 // cases of a CASE
+	caseFastLimit = 256 // cases of a CASE_FAST
+)
+
+// Slots of a REPEAT block's frame.
+const (
+	repeatNext = 0 // where NEXT goes
+	repeatQuit = 1 // where QUIT goes
+	repeatLoop = 2 // the top of the loop
+)
+
+// Slots of a CASE_FAST block's frame.
+const (
+	caseFastFinal  = 0 // the address after the block
+	caseFastTable  = 1 // the image offset of the jump table
+	caseFastSource = 2 // the cursor mark of the first case
+	caseFastMin    = 3 // the lowest case value
+	caseFastMax    = 4 // the highest case value
+	caseFastAddrs  = 5 // the first of the cases' addresses
+)
+
+// labelFrame is one open flow-control block: its kind and its labels, the
+// addresses its branches go to, which its passes settle.
+type labelFrame struct {
+	kind  spin2.ElementType
+	slots []int
+}
+
+// blockStack is the flow-control blocks open around the statement being
+// compiled, innermost last.
+type blockStack struct{ frames []labelFrame }
+
+func (b *blockStack) reset() { b.frames = b.frames[:0] }
+
+// push opens a block of the given kind with n labels, all unset.
+func (b *blockStack) push(kind spin2.ElementType, n int) {
+	slots := make([]int, n)
+	for i := range slots {
+		slots[i] = unsetLabel
+	}
+	b.frames = append(b.frames, labelFrame{kind: kind, slots: slots})
+}
+
+func (b *blockStack) pop() {
+	if len(b.frames) > 0 {
+		b.frames = b.frames[:len(b.frames)-1]
+	}
+}
+
+// top is the index of the innermost block, -1 with none open.
+func (b *blockStack) top() int { return len(b.frames) - 1 }
+
+func (b *blockStack) setKind(kind spin2.ElementType) {
+	if len(b.frames) > 0 {
+		b.frames[len(b.frames)-1].kind = kind
+	}
+}
+
+// writeHere sets label i of the innermost block.
+func (b *blockStack) writeHere(i, v int) {
+	if len(b.frames) > 0 {
+		b.frames[len(b.frames)-1].slots[i] = v
+	}
+}
+
+// read is label i of the innermost block.
+func (b *blockStack) read(i int) int { return b.readAt(b.top(), i) }
+
+// readAt is label i of the block at level.
+func (b *blockStack) readAt(level, i int) int {
+	if level < 0 || level >= len(b.frames) || i >= len(b.frames[level].slots) {
+		return 0
+	}
+	return b.frames[level].slots[i]
+}
+
+func (b *blockStack) kindAt(level int) spin2.ElementType {
+	if level < 0 || level >= len(b.frames) {
+		return spin2.TypeUndefined
+	}
+	return b.frames[level].kind
+}
+
+// kinds is the kinds of the open blocks, outermost first, as one string.
+func (b *blockStack) kinds() string {
+	var sb strings.Builder
+	for i, f := range b.frames {
+		if i > 0 {
+			sb.WriteByte('.')
+		}
+		sb.WriteString(strconv.Itoa(int(f.kind)))
+	}
+	return sb.String()
+}
+
+// blockKind names the body a block compiles on each of its passes.
+type blockBody uint8
+
+const (
+	blockLookBody blockBody = iota
+	blockIf
+	blockIfNot
+	blockCase
+	blockCaseFast
+	blockRepeat
+	blockRepeatCount
+	blockRepeatCountVar
+	blockRepeatPreWhileUntil
+	blockRepeatVar
+)
+
+// blockLook names the LOOKUP/LOOKDOWN body, which is never memoised.
+const blockLook = blockLookBody
+
+// memoKey is what a block's compile depends on, besides the labels of the
+// blocks around it that it reads: the same key and labels give the same
+// bytes and leave the compile in the same state.
+type memoKey struct {
+	body       blockBody
+	sub        int
+	next       int
+	offset     int
+	scope      int
+	line       int
+	math       mathMode
+	debugFirst bool
+	debugDepth int
+	hubMode    bool
+	kinds      string
+}
+
+// memoLabel is a label of an enclosing block a memoised block read.
+type memoLabel struct{ level, index, value int }
+
+// memoEntry is a block's compile, kept to be replayed.
+type memoEntry struct {
+	labels     []memoLabel
+	bytes      []byte
+	next       int
+	cur        token.Token
+	scope      int
+	line       int
+	math       mathMode
+	debugFirst bool
+	debugDepth int
+	hubMode    bool
+	verified   bool
+}
+
+// memoFrame gathers the enclosing labels a block being compiled reads.
+type memoFrame struct {
+	level  int
+	labels []memoLabel
+}
+
+func (f *memoFrame) note(level, index, value int) {
+	for i := range f.labels {
+		if f.labels[i].level == level && f.labels[i].index == index {
+			f.labels[i].value = value
+			return
+		}
+	}
+	f.labels = append(f.labels, memoLabel{level, index, value})
+}
+
+// blockMemo holds the compiles of a method's blocks.
+type blockMemo struct {
+	entries map[memoKey][]*memoEntry
+	frames  []*memoFrame
+	// taint counts the inline PASM blocks compiled. Their labels change the
+	// symbol tables, so a block that compiled one is not kept.
+	taint int
+	// verifying counts the blocks being compiled again to check a kept
+	// compile. Within one, a block whose kept compile is already checked is
+	// replayed, which keeps checking every replay from costing what the
+	// memo saves.
+	verifying int
+}
+
+func (m *blockMemo) clear() {
+	m.entries = make(map[memoKey][]*memoEntry)
+	m.frames = m.frames[:0]
+}
+
+// noteLabel records that the block at level's label index, of value v, was
+// read: it is an input of every open block nested in that one.
+func (o *object) noteLabel(level, index, v int) {
+	for _, f := range o.memo.frames {
+		if level < f.level {
+			f.note(level, index, v)
+		}
+	}
+}
+
+// optimizeBlock compiles a flow-control block until its size settles,
+// replaying a compile of the same block in the same state when it has one.
+// A LOOKUP/LOOKDOWN, part of an expression, is never kept.
+func (o *object) optimizeBlock(body blockBody, sub int) error {
+	if body == blockLook {
+		return o.compileUntilStable(body, sub)
+	}
+	c := o.cur
+	key := memoKey{
+		body: body, sub: sub, next: c.mark(), offset: o.image.offset(),
+		scope: o.scopeColumn, line: c.lineColumn, math: o.math,
+		debugFirst: o.debugFirst, debugDepth: o.debugDepth, hubMode: o.s.loc.hubMode,
+		kinds: o.blocks.kinds(),
+	}
+	var known *memoEntry
+	for _, e := range o.memo.entries[key] {
+		if o.memoLabelsMatch(e) {
+			known = e
+			break
+		}
+	}
+	if known != nil && (!o.s.verifyMemo || known.verified && o.memo.verifying > 0) {
+		o.replayMemo(known)
+		return nil
+	}
+
+	start := o.image.offset()
+	taint := o.memo.taint
+	frame := &memoFrame{level: o.blocks.top()}
+	o.memo.frames = append(o.memo.frames, frame)
+	if known != nil {
+		o.memo.verifying++
+	}
+	err := o.compileUntilStable(body, sub)
+	if known != nil {
+		o.memo.verifying--
+	}
+	o.memo.frames = o.memo.frames[:len(o.memo.frames)-1]
+	if err != nil || o.memo.taint != taint {
+		return err
+	}
+
+	e := &memoEntry{
+		labels:     frame.labels,
+		bytes:      bytes.Clone(o.image.bytes()[start:]),
+		next:       c.mark(),
+		cur:        c.cur,
+		scope:      o.scopeColumn,
+		line:       c.lineColumn,
+		math:       o.math,
+		debugFirst: o.debugFirst,
+		debugDepth: o.debugDepth,
+		hubMode:    o.s.loc.hubMode,
+		verified:   !o.s.verifyMemo,
+	}
+	if known != nil {
+		if !sameCompile(known, e) {
+			return errtext.InternalOptimizeBlockReplay
+		}
+		known.verified = true
+		return nil
+	}
+	o.memo.entries[key] = append(o.memo.entries[key], e)
+	if o.s.kept != nil {
+		o.s.kept(e)
+	}
+	return nil
+}
+
+func (o *object) memoLabelsMatch(e *memoEntry) bool {
+	for _, l := range e.labels {
+		if o.blocks.readAt(l.level, l.index) != l.value {
+			return false
+		}
+	}
+	return true
+}
+
+// replayMemo puts a kept compile in place of compiling the block again.
+func (o *object) replayMemo(e *memoEntry) {
+	for _, l := range e.labels {
+		o.noteLabel(l.level, l.index, l.value)
+	}
+	o.image.putAll(e.bytes)
+	c := o.cur
+	c.reset(e.next)
+	c.cur = e.cur
+	c.lineColumn = e.line
+	o.scopeColumn = e.scope
+	o.math = e.math
+	o.debugFirst = e.debugFirst
+	o.debugDepth = e.debugDepth
+	o.s.loc.hubMode = e.hubMode
+}
+
+// sameCompile reports whether a kept compile is what compiling the block
+// again gave.
+func sameCompile(a, b *memoEntry) bool {
+	if len(a.labels) != len(b.labels) {
+		return false
+	}
+	for i := range a.labels {
+		if a.labels[i] != b.labels[i] {
+			return false
+		}
+	}
+	return bytes.Equal(a.bytes, b.bytes) && a.next == b.next && a.cur == b.cur &&
+		a.scope == b.scope && a.line == b.line && a.math == b.math &&
+		a.debugFirst == b.debugFirst && a.debugDepth == b.debugDepth && a.hubMode == b.hubMode
+}
+
+// compileUntilStable compiles a block's body pass after pass, from the same
+// place, until a pass ends at the offset the one before it ended at: the
+// labels the passes set have then settled.
+func (o *object) compileUntilStable(body blockBody, sub int) error {
+	c := o.cur
+	o.s.blockCompiles++
+	mark, at := c.mark(), o.image.offset()
+	last := 0
+	postWhileUntil := false
+	for {
+		c.reset(mark)
+		o.image.setOffset(at)
+		var err error
+		switch body {
+		case blockLook:
+			err = o.blockLook(sub)
+		case blockIf:
+			err = o.blockIfNot(spin2.BcJz)
+		case blockIfNot:
+			err = o.blockIfNot(spin2.BcJnz)
+		case blockCase:
+			err = o.blockCase()
+		case blockCaseFast:
+			err = o.blockCaseFast()
+		case blockRepeat:
+			postWhileUntil, err = o.blockRepeat(postWhileUntil)
+		case blockRepeatCount:
+			err = o.blockRepeatCount()
+		case blockRepeatCountVar:
+			err = o.blockRepeatCountVar()
+		case blockRepeatPreWhileUntil:
+			err = o.blockRepeatPreWhileUntil(spin2.ByteCode(sub))
+		case blockRepeatVar:
+			err = o.blockRepeatVar()
+		}
+		if err != nil {
+			return err
+		}
+		done := last == o.image.offset()
+		last = o.image.offset()
+		if done {
+			return nil
+		}
+	}
+}
+
+// compileBlockAddress writes label i of the innermost block as a constant,
+// in the shortest form for its value.
+func (o *object) compileBlockAddress(i int) {
+	a := uint32(o.blocks.read(i))
+	switch {
+	case a > 0xFFFF:
+		o.emit(spin2.BcConRflong)
+		o.image.putAll([]byte{byte(a), byte(a >> 8), byte(a >> 16), byte(a >> 24)})
+	case a > 0xFF:
+		o.emit(spin2.BcConRfword)
+		o.image.putAll([]byte{byte(a), byte(a >> 8)})
+	default:
+		o.emit(spin2.BcConRfbyte)
+		o.image.put(byte(a))
+	}
+}
+
+// compileBlockBranch writes a branch to label i of the innermost block.
+func (o *object) compileBlockBranch(i int, bc spin2.ByteCode) {
+	o.compileBranch(bc, o.blocks.read(i))
+}
+
+// compileBranch writes a branch to the image offset addr, relative to the
+// end of the branch's bytecode.
+func (o *object) compileBranch(bc spin2.ByteCode, addr int) {
+	o.emit(bc)
+	o.emitRfvars(uint32(addr - o.image.offset()))
+}
+
+// here sets label i of the innermost block to the current offset.
+func (o *object) here(i int) { o.blocks.writeHere(i, o.image.offset()) }
+
+// compileBlock compiles the statements of a block: the lines indented past
+// column col.
+func (o *object) compileBlock(col int) error {
+	c := o.cur
+	o.scopeColumn = col
+	defer func() { o.scopeColumn = col }()
+	for {
+		t, err := o.getObj()
+		if err != nil {
+			return err
+		}
+		switch t.Type {
+		case spin2.TypeEndFile:
+			o.scopeColumn = col
+			return nil
+		case spin2.TypeEnd:
+			continue
+		case spin2.TypeBlock:
+			c.back()
+			o.scopeColumn = col
+			return nil
+		}
+		c.column()
+		if c.lineColumn <= col {
+			c.back()
+			o.scopeColumn = col
+			return nil
+		}
+		switch t.Type {
+		case spin2.TypeIf, spin2.TypeIfnot:
+			err = o.cbIf()
+		case spin2.TypeCase:
+			err = o.cbCase()
+		case spin2.TypeCaseFast:
+			err = o.cbCaseFast()
+		case spin2.TypeRepeat:
+			err = o.cbRepeat()
+		default:
+			if err = o.compileInstruction(); err == nil {
+				err = o.cur.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine)
+			}
+		}
+		if err != nil {
+			return err
+		}
+	}
+}
+
+// skipBlock reads a block and writes nothing for it.
+func (o *object) skipBlock() error {
+	at := o.image.offset()
+	err := o.compileBlock(o.scopeColumn)
+	o.image.setOffset(at)
+	return err
+}
+
+// skipRange reads a value or range and writes nothing for it.
+func (o *object) skipRange() error {
+	at := o.image.offset()
+	_, err := o.compileRange()
+	o.image.setOffset(at)
+	return err
+}
+
+func (o *object) cbIf() error {
+	body := blockIf
+	if o.cur.cur.Type == spin2.TypeIfnot {
+		body = blockIfNot
+	}
+	o.scopeColumn = o.cur.lineColumn
+	o.blocks.push(spin2.TypeIf, ifLimit+16)
+	err := o.optimizeBlock(body, 0)
+	o.blocks.pop()
+	return err
+}
+
+// blockIfNot is the body of an IF or IFNOT and its ELSEIFs and ELSE: each
+// condition branches past its block with bc, and each block but the last
+// jumps to the end.
+func (o *object) blockIfNot(bc spin2.ByteCode) error {
+	c := o.cur
+	slot := 1
+	for {
+		if err := o.compileExpression(); err != nil {
+			return err
+		}
+		if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+			return err
+		}
+		o.compileBlockBranch(slot, bc)
+		if err := o.compileBlock(o.scopeColumn); err != nil {
+			return err
+		}
+		t := c.get()
+		if t.Type == spin2.TypeEndFile {
+			break
+		}
+		c.column()
+		if c.lineColumn < o.scopeColumn {
+			c.back()
+			break
+		}
+		elseIf := t.Type == spin2.TypeElseif || t.Type == spin2.TypeElseifnot
+		if !elseIf && t.Type != spin2.TypeElse {
+			c.back()
+			break
+		}
+		if elseIf {
+			bc = spin2.BcJz
+			if t.Type == spin2.TypeElseifnot {
+				bc = spin2.BcJnz
+			}
+		}
+		o.compileBlockBranch(0, spin2.BcJmp)
+		o.here(slot)
+		slot++
+		if !elseIf {
+			if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+				return err
+			}
+			if err := o.compileBlock(o.scopeColumn); err != nil {
+				return err
+			}
+			break
+		}
+		if slot == ifLimit+2 {
+			return errtext.ElseIfLimit
+		}
+	}
+	o.here(slot)
+	o.here(0)
+	return nil
+}
+
+func (o *object) cbCase() error {
+	o.scopeColumn = o.cur.lineColumn
+	o.blocks.push(spin2.TypeCase, caseLimit+1)
+	err := o.optimizeBlock(blockCase, 0)
+	o.blocks.pop()
+	return err
+}
+
+// blockCase is the body of a CASE: the address after it and the target,
+// then the cases' values, each branching to its block, OTHER's block, and
+// the blocks.
+func (o *object) blockCase() error {
+	c := o.cur
+	o.compileBlockAddress(0)
+	if err := o.compileExpression(); err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+		return err
+	}
+	first := c.mark()
+	count := 0
+	other := false
+	otherMark := 0
+	for {
+		t := c.get()
+		if t.Type == spin2.TypeEndFile {
+			break
+		}
+		isOther := t.Type == spin2.TypeOther
+		c.column()
+		c.back()
+		if c.lineColumn <= o.scopeColumn {
+			break
+		}
+		saved := o.scopeColumn
+		o.scopeColumn = c.lineColumn
+		if other {
+			c.get()
+			return errtext.OtherLast470
+		}
+		if isOther {
+			other = true
+			c.get()
+			otherMark = c.mark() - 1
+		} else {
+			if count++; count > caseLimit {
+				c.get()
+				return errtext.CaseLimit
+			}
+			for {
+				isRange, err := o.compileRange()
+				if err != nil {
+					return err
+				}
+				bc := spin2.BcCaseValue
+				if isRange {
+					bc = spin2.BcCaseRange
+				}
+				o.compileBlockBranch(count, bc)
+				if !c.accept(spin2.TypeComma) {
+					break
+				}
+			}
+		}
+		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
+			return err
+		}
+		if err := o.skipBlock(); err != nil {
+			return err
+		}
+		o.scopeColumn = saved
+	}
+	if count < 1 {
+		return errtext.NoCases460
+	}
+	if other {
+		c.reset(otherMark)
+		c.get()
+		c.column()
+		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
+			return err
+		}
+		saved := o.scopeColumn
+		o.scopeColumn = c.lineColumn
+		if err := o.compileBlock(o.scopeColumn); err != nil {
+			return err
+		}
+		o.scopeColumn = saved
+	}
+	o.emit(spin2.BcCaseDone)
+	c.reset(first)
+	count = 0
+	for {
+		t := c.get()
+		if t.Type == spin2.TypeEndFile {
+			break
+		}
+		isOther := t.Type == spin2.TypeOther
+		c.column()
+		c.back()
+		if c.lineColumn <= o.scopeColumn {
+			break
+		}
+		saved := o.scopeColumn
+		o.scopeColumn = c.lineColumn
+		if isOther {
+			c.get()
+			if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
+				return err
+			}
+			if err := o.skipBlock(); err != nil {
+				return err
+			}
+		} else {
+			for {
+				if err := o.skipRange(); err != nil {
+					return err
+				}
+				if !c.accept(spin2.TypeComma) {
+					break
+				}
+			}
+			if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
+				return err
+			}
+			count++
+			o.here(count)
+			if err := o.compileBlock(o.scopeColumn); err != nil {
+				return err
+			}
+			o.emit(spin2.BcCaseDone)
+		}
+		o.scopeColumn = saved
+	}
+	o.here(0)
+	return nil
+}
+
+func (o *object) cbCaseFast() error {
+	o.scopeColumn = o.cur.lineColumn
+	o.blocks.push(spin2.TypeCaseFast, caseFastLimit+6+1)
+	err := o.optimizeBlock(blockCaseFast, 0)
+	o.blocks.pop()
+	return err
+}
+
+// blockCaseFast is the body of a CASE_FAST: the address after it and the
+// target, a jump table indexed by the target less the lowest case value,
+// and the cases' blocks.
+func (o *object) blockCaseFast() error {
+	c := o.cur
+	b := &o.blocks
+	o.compileBlockAddress(caseFastFinal)
+	if err := o.compileExpression(); err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+		return err
+	}
+	o.emit(spin2.BcCaseFastInit)
+	o.image.putAll(make([]byte, 6)) // the lowest value, a long, and the span, a word
+	o.here(caseFastTable)
+	b.writeHere(caseFastSource, c.mark())
+	b.writeHere(caseFastMin, 0x7FFFFFFF)
+	b.writeHere(caseFastMax, -0x80000000)
+
+	count := 0
+	other := false
+	for {
+		t := c.get()
+		if t.Type == spin2.TypeEndFile {
+			break
+		}
+		isOther := t.Type == spin2.TypeOther
+		c.column()
+		c.back()
+		if c.lineColumn <= o.scopeColumn {
+			break
+		}
+		if other {
+			c.get()
+			return errtext.OtherLast471
+		}
+		saved := o.scopeColumn
+		o.scopeColumn = c.lineColumn
+		if isOther {
+			other = true
+			c.get()
+		} else {
+			if count++; count > caseFastLimit {
+				c.get()
+				return errtext.CaseFastLimit
+			}
+			for {
+				lo, hi, err := o.getRange()
+				if err != nil {
+					return err
+				}
+				if err := o.updateMinMax(lo); err != nil {
+					return err
+				}
+				if err := o.updateMinMax(hi); err != nil {
+					return err
+				}
+				if !c.accept(spin2.TypeComma) {
+					break
+				}
+			}
+		}
+		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
+			return err
+		}
+		if err := o.skipBlock(); err != nil {
+			return err
+		}
+		o.scopeColumn = saved
+	}
+	if count < 1 {
+		return errtext.NoCases461
+	}
+	table := b.read(caseFastTable)
+	low, high := b.read(caseFastMin), b.read(caseFastMax)
+	o.image.replaceLong(table-6, uint32(low))
+	span := high - low + 1
+	o.image.replaceWord(table-2, uint16(span))
+	otherIndex := count
+	for i := 0; i <= span; i++ {
+		o.image.putAll([]byte{byte(otherIndex), byte(otherIndex >> 8)})
+	}
+	c.reset(b.read(caseFastSource))
+	count = 0
+	for {
+		t := c.get()
+		if t.Type == spin2.TypeEndFile {
+			break
+		}
+		isOther := t.Type == spin2.TypeOther
+		c.column()
+		c.back()
+		if c.lineColumn <= o.scopeColumn {
+			break
+		}
+		saved := o.scopeColumn
+		o.scopeColumn = c.lineColumn
+		if isOther {
+			c.get()
+		} else {
+			for {
+				lo, hi, err := o.getRange()
+				if err != nil {
+					return err
+				}
+				at := b.read(caseFastTable) + (lo-b.read(caseFastMin))<<1
+				for n := hi - lo + 1; n > 0; n-- {
+					if int(o.image.readWord(at)) != otherIndex&0xFFFF {
+						return errtext.CaseFastNotUnique
+					}
+					o.image.replaceWord(at, uint16(count))
+					at += 2
+				}
+				if !c.accept(spin2.TypeComma) {
+					break
+				}
+			}
+		}
+		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
+			return err
+		}
+		o.here(caseFastAddrs + count)
+		if err := o.compileBlock(o.scopeColumn); err != nil {
+			return err
+		}
+		count++
+		o.here(caseFastAddrs + count)
+		if o.image.offset()-b.read(caseFastTable) > 0xFFFF {
+			c.get()
+			return errtext.CaseFastTooBig
+		}
+		o.emit(spin2.BcCaseFastDone)
+		o.scopeColumn = saved
+	}
+	o.here(caseFastFinal)
+	base := b.read(caseFastTable)
+	at := base
+	for n := int(o.image.readWord(base-2)) + 1; n > 0; n-- {
+		index := int(o.image.readWord(at))
+		o.image.replaceWord(at, uint16(b.read(caseFastAddrs+index)-base))
+		at += 2
+	}
+	return nil
+}
+
+// getRange reads a case value or range of a CASE_FAST, low first.
+func (o *object) getRange() (int, int, error) {
+	v, err := o.getValue(exprInt, resolveMust)
+	if err != nil {
+		return 0, 0, err
+	}
+	lo := int(int32(v.v))
+	hi := lo
+	if o.cur.accept(spin2.TypeDotdot) {
+		v, err := o.getValue(exprInt, resolveMust)
+		if err != nil {
+			return 0, 0, err
+		}
+		hi = int(int32(v.v))
+		if lo > hi {
+			lo, hi = hi, lo
+		}
+	}
+	return lo, hi, nil
+}
+
+// updateMinMax widens the CASE_FAST's value range to v; it may span 256.
+func (o *object) updateMinMax(v int) error {
+	b := &o.blocks
+	if v < b.read(caseFastMin) {
+		b.writeHere(caseFastMin, v)
+	}
+	if v > b.read(caseFastMax) {
+		b.writeHere(caseFastMax, v)
+	}
+	if b.read(caseFastMax)-b.read(caseFastMin) > 255 {
+		return errtext.CaseFastSpan
+	}
+	return nil
+}
+
+func (o *object) cbRepeat() error {
+	c := o.cur
+	o.scopeColumn = c.lineColumn
+	o.blocks.push(spin2.TypeRepeat, 3)
+	defer o.blocks.pop()
+	switch c.get().Type {
+	case spin2.TypeEnd:
+		return o.optimizeBlock(blockRepeat, 0)
+	case spin2.TypeWhile:
+		return o.optimizeBlock(blockRepeatPreWhileUntil, int(spin2.BcJz))
+	case spin2.TypeUntil:
+		return o.optimizeBlock(blockRepeatPreWhileUntil, int(spin2.BcJnz))
+	}
+	c.back()
+	mark := c.mark()
+	if err := o.skipExpression(); err != nil {
+		return err
+	}
+	t := c.get()
+	c.reset(mark)
+	switch t.Type {
+	case spin2.TypeEnd:
+		o.blocks.setKind(spin2.TypeRepeatCount)
+		return o.optimizeBlock(blockRepeatCount, 0)
+	case spin2.TypeWith:
+		o.blocks.setKind(spin2.TypeRepeatCountVar)
+		return o.optimizeBlock(blockRepeatCountVar, 0)
+	}
+	o.blocks.setKind(spin2.TypeRepeatVar)
+	return o.optimizeBlock(blockRepeatVar, 0)
+}
+
+// blockRepeat is the body of a plain REPEAT, which may end with a WHILE or
+// UNTIL line. A pass after one that found it keeps NEXT at the condition.
+func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
+	c := o.cur
+	o.here(repeatLoop)
+	if !postWhileUntil {
+		o.here(repeatNext)
+	}
+	if err := o.compileBlock(o.scopeColumn); err != nil {
+		return postWhileUntil, err
+	}
+	t := c.get()
+	c.column()
+	switch {
+	case t.Type == spin2.TypeEndFile:
+	case c.lineColumn < o.scopeColumn:
+		c.back()
+	case t.Type == spin2.TypeWhile || t.Type == spin2.TypeUntil:
+		postWhileUntil = true
+		o.here(repeatNext)
+		if err := o.compileExpression(); err != nil {
+			return postWhileUntil, err
+		}
+		if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+			return postWhileUntil, err
+		}
+		bc := spin2.BcJnz
+		if t.Type == spin2.TypeUntil {
+			bc = spin2.BcJz
+		}
+		o.compileBlockBranch(repeatLoop, bc)
+		o.here(repeatQuit)
+		return postWhileUntil, nil
+	default:
+		c.back()
+	}
+	o.compileBlockBranch(repeatLoop, spin2.BcJmp)
+	o.here(repeatQuit)
+	return postWhileUntil, nil
+}
+
+// blockRepeatCount is the body of REPEAT count.
+func (o *object) blockRepeatCount() error {
+	c := o.cur
+	v, ok, err := o.compileExpressionCheckCon()
+	if err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+		return err
+	}
+	if ok && v == 0 {
+		return o.skipBlock()
+	}
+	if ok {
+		o.compileConstant(v)
+	} else {
+		o.compileBlockBranch(repeatQuit, spin2.BcTjz)
+	}
+	o.here(repeatLoop)
+	if err := o.compileBlock(o.scopeColumn); err != nil {
+		return err
+	}
+	o.here(repeatNext)
+	o.compileBlockBranch(repeatLoop, spin2.BcDjnz)
+	o.here(repeatQuit)
+	return nil
+}
+
+// blockRepeatCountVar is the body of REPEAT count WITH variable.
+func (o *object) blockRepeatCountVar() error {
+	c := o.cur
+	o.compileBlockAddress(repeatLoop)
+	if err := o.compileExpression(); err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeWith, errtext.ExpectedWith); err != nil {
+		return err
+	}
+	v, err := o.getVariable()
+	if err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+		return err
+	}
+	if err := o.compileVarAssign(v, spin2.BcRepeatVarInitN); err != nil {
+		return err
+	}
+	o.here(repeatLoop)
+	if err := o.compileBlock(o.scopeColumn); err != nil {
+		return err
+	}
+	o.here(repeatNext)
+	if err := o.compileVarAssign(v, spin2.BcRepeatVarLoop); err != nil {
+		return err
+	}
+	o.here(repeatQuit)
+	return nil
+}
+
+// blockRepeatPreWhileUntil is the body of REPEAT WHILE or REPEAT UNTIL.
+func (o *object) blockRepeatPreWhileUntil(bc spin2.ByteCode) error {
+	c := o.cur
+	o.here(repeatNext)
+	if err := o.compileExpression(); err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+		return err
+	}
+	o.compileBlockBranch(repeatQuit, bc)
+	if err := o.compileBlock(o.scopeColumn); err != nil {
+		return err
+	}
+	o.compileBlockBranch(repeatNext, spin2.BcJmp)
+	o.here(repeatQuit)
+	return nil
+}
+
+// blockRepeatVar is the body of REPEAT variable FROM a TO b {STEP c}: the
+// TO, the STEP and then the FROM expressions are compiled, in that order.
+func (o *object) blockRepeatVar() error {
+	c := o.cur
+	o.compileBlockAddress(repeatLoop)
+	v, err := o.getVariable()
+	if err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeFrom, errtext.ExpectedFrom); err != nil {
+		return err
+	}
+	from := c.mark()
+	if err := o.skipExpression(); err != nil {
+		return err
+	}
+	if err := c.expect(spin2.TypeTo, errtext.ExpectedTo); err != nil {
+		return err
+	}
+	if err := o.compileExpression(); err != nil {
+		return err
+	}
+	bc := spin2.BcRepeatVarInit1
+	switch c.get().Type {
+	case spin2.TypeStep:
+		bc = spin2.BcRepeatVarInit
+		if err := o.compileExpression(); err != nil {
+			return err
+		}
+		if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
+			return err
+		}
+	case spin2.TypeEnd:
+	default:
+		return errtext.ExpectedStepOrEnd
+	}
+	if err := o.compileOutOfSequenceExpression(from); err != nil {
+		return err
+	}
+	if err := o.compileVarAssign(v, bc); err != nil {
+		return err
+	}
+	o.here(repeatLoop)
+	if err := o.compileBlock(o.scopeColumn); err != nil {
+		return err
+	}
+	o.here(repeatNext)
+	if err := o.compileVarAssign(v, spin2.BcRepeatVarLoop); err != nil {
+		return err
+	}
+	o.here(repeatQuit)
+	return nil
+}

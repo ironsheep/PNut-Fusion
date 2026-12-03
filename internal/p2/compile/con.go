@@ -187,10 +187,9 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 			return err
 		}
 		if v.resolved {
-			o.defineConstant(name, v)
-		} else {
-			o.conUnresolved = true
+			return o.defineConstant(name, v)
 		}
+		o.conUnresolved = true
 	case spin2.TypeLeftb:
 		count, err := o.getValue(exprInt, p.resolve)
 		if err != nil {
@@ -200,15 +199,14 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 			return err
 		}
 		if count.resolved && en.valid {
-			o.defineConstant(name, value{v: en.next(count.v), resolved: true})
-		} else {
-			en.valid = false
-			o.conUnresolved = true
+			return o.defineConstant(name, value{v: en.next(count.v), resolved: true})
 		}
+		en.valid = false
+		o.conUnresolved = true
 	case spin2.TypeComma, spin2.TypeEnd:
 		c.back()
 		if en.valid {
-			o.defineConstant(name, value{v: en.next(1), resolved: true})
+			return o.defineConstant(name, value{v: en.next(1), resolved: true})
 		}
 	default:
 		if v := symbols.RequiredVersion(name); v > 0 {
@@ -267,7 +265,7 @@ func (o *object) conStruct(p conPass) error {
 			return err
 		}
 		o.main.Add(name.Name, symbols.Own, symbol{Type: spin2.TypeConStruct, Value: id})
-		return nil
+		return o.addExport(export{name: name.Name, record: o.structRecords[id].bytes()})
 	}
 	switch c.peek() {
 	case spin2.TypeLeft:
@@ -284,13 +282,38 @@ func (o *object) conStruct(p conPass) error {
 // in the object's interface. A constant the parent object overrides takes
 // the parent's type and value; its interface entry keeps the float flag of
 // its own definition.
-func (o *object) defineConstant(name string, v value) {
+func (o *object) defineConstant(name string, v value) error {
 	sym := conSymbol(v)
 	if over, ok := o.override(name); ok {
 		sym = over
 	}
 	o.main.Add(name, symbols.Own, sym)
-	o.exports = append(o.exports, export{name: name, float: v.float, value: sym.Value})
+	return o.addExport(export{name: name, float: v.float, value: sym.Value})
+}
+
+// interfaceLimit is the room PNut keeps for an object's interface.
+const interfaceLimit = 0x10000
+
+// addExport enters a constant or a structure in the object's interface.
+func (o *object) addExport(e export) error {
+	n := 1 + len(e.name) + 4
+	if e.record != nil {
+		n = 1 + len(e.name) + len(e.record)
+	}
+	if err := o.reserveInterface(n); err != nil {
+		return err
+	}
+	o.exports = append(o.exports, e)
+	return nil
+}
+
+// reserveInterface takes n bytes of the room for the object's interface.
+func (o *object) reserveInterface(n int) error {
+	if o.interfaceSize+n > interfaceLimit {
+		return errtext.InterfaceOverflow
+	}
+	o.interfaceSize += n
+	return nil
 }
 
 // verifyConstant requires a defined constant's line, met again, to give

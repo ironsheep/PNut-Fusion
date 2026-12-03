@@ -29,6 +29,9 @@ type object struct {
 	// exports is the object's interface, in the order its entries were
 	// made: a constant is entered when a CON pass first resolves it.
 	exports []export
+	// interfaceSize is the bytes the interface's entries take, the PUB
+	// methods' with the constants' and structures'.
+	interfaceSize int
 
 	// conUnresolved is set when the last CON pass left a constant
 	// unresolved, which calls for another.
@@ -53,6 +56,8 @@ type object struct {
 
 	// structRecords are the structures the last CON pass defined, by id.
 	structRecords []*structRecord
+	// structBytes is the room the records of the definitions take.
+	structBytes int
 
 	// varSize is the size of the object's variables, which the VAR blocks
 	// lay out from 4, past the long that points to the object.
@@ -64,6 +69,33 @@ type object struct {
 	// clock is the clock setting the constants ask for, which ASMCLK
 	// assembles.
 	clock clock.Config
+
+	// debug is the DEBUG settings the constants ask for.
+	debug debugSettings
+
+	// pubs are the PUB methods, in the object's interface after its
+	// constants.
+	pubs []pubExport
+
+	// listingLocal are the names of the methods' parameters, results and
+	// locals, and of their inline blocks' labels, which the listing shows
+	// with the object's own names.
+	listingLocal []listedSymbol
+
+	// The state of the method compiler: the flow-control blocks open, the
+	// compiles of blocks kept to be replayed, the column the block being
+	// compiled is indented past, and the method's result count.
+	blocks      blockStack
+	memo        blockMemo
+	scopeColumn int
+	results     int
+
+	// math is what the last constant expression evaluated was, which a
+	// kept block compile is keyed by, as debugFirst and debugDepth are by
+	// the DEBUG statement state.
+	math       mathMode
+	debugFirst bool
+	debugDepth int
 }
 
 // export is an entry of the object's interface: what a parent object can
@@ -72,6 +104,9 @@ type export struct {
 	name  string
 	float bool // a constant defined by a float expression
 	value uint32
+	// record is a structure's definition record, for a structure; nil for
+	// a constant.
+	record []byte
 }
 
 // blockKind is the kind of block whose lines are being compiled, as far as

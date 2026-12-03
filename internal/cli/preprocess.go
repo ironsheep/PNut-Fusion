@@ -47,6 +47,7 @@ func (s *session) preprocess() bool {
 	}
 	s.registry.AddTop(res.Doc)
 	s.document = res.Doc
+	s.exports = res.Exports
 	return true
 }
 

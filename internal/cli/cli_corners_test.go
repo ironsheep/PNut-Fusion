@@ -3,6 +3,7 @@ package cli_test
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -18,6 +19,199 @@ const minimalSource = "PUB main()\n  return\n"
 
 // output is what a run wrote, stdout followed by stderr.
 func output(r testkit.Result) string { return r.Stdout + r.Stderr }
+
+// fileDataSource places a data file, which a test finds only through -I.
+const fileDataSource = "PUB main()\n  return\nDAT\n  orgh\n  file \"incdata.bin\"\n"
+
+// fileDataBytes are the data file's bytes.
+const fileDataBytes = "\xde\xad\xbe\xef\x12\x34\x56\x78"
+
+// binaryHolds requires the file name to exist and to hold data.
+func binaryHolds(t *testing.T, name, data string) {
+	t.Helper()
+	b, err := os.ReadFile(name)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(b), data) {
+		t.Errorf("%s does not hold % x", name, data)
+	}
+}
+
+// FILE data held only in a -I folder is found and placed in the binary.
+func TestCornersIncludeFolderFindsFileData(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"withdata.spin2": fileDataSource, "inc/incdata.bin": fileDataBytes})
+	r := testkit.Run(dir, "-I", "inc", "--", "withdata.spin2")
+	if r.Code != 0 {
+		t.Fatalf("exit %d\n%s", r.Code, output(r))
+	}
+	binaryHolds(t, filepath.Join(dir, "withdata.bin"), fileDataBytes)
+}
+
+// The same source without -I does not find the data file.
+func TestCornersFileDataNotFoundWithoutIncludeFolder(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"withdata.spin2": fileDataSource, "inc/incdata.bin": fileDataBytes})
+	r := testkit.Run(dir, "--", "withdata.spin2")
+	if r.Code != 1 || !strings.Contains(output(r), "DAT file not found [incdata.bin]") {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(filepath.Join(dir, "withdata.bin")); err == nil {
+		t.Error("withdata.bin was written")
+	}
+}
+
+// A relative -I folder is taken from the working directory even when the
+// source is in another folder.
+func TestCornersRelativeIncludeFolderIsFromTheWorkingDirectory(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"src/withdata.spin2": fileDataSource, "src/inc/incdata.bin": fileDataBytes})
+	r := testkit.Run(dir, "-I", "src/inc", "--", "src/withdata.spin2")
+	if r.Code != 0 {
+		t.Fatalf("exit %d\n%s", r.Code, output(r))
+	}
+	binaryHolds(t, filepath.Join(dir, "src", "withdata.bin"), fileDataBytes)
+}
+
+// -v reports the Go version the command runs on.
+func TestCornersVerboseReportsTheGoVersion(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"bare.spin2": minimalSource})
+	r := testkit.Run(dir, "-v", "bare.spin2")
+	if r.Code != 0 || !strings.Contains(output(r), "Go version: "+runtime.Version()) {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+}
+
+// A file name given without its extension resolves to the .spin2 file.
+func TestCornersNameWithoutExtensionCompiles(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"bare.spin2": minimalSource})
+	r := testkit.Run(dir, "-v", "--", "bare")
+	if r.Code != 0 || !strings.Contains(output(r), "Resolved [bare] to [bare.spin2]") {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(filepath.Join(dir, "bare.bin")); err != nil {
+		t.Error(err)
+	}
+}
+
+// --log all names every logging area it switches on, and the compile
+// still succeeds; --log preproc switches on the preprocessor's only.
+func TestCornersLogAreas(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"logged.spin2": minimalSource})
+	r := testkit.Run(dir, "-v", "logged.spin2", "--log", "all")
+	if r.Code != 0 || !strings.Contains(output(r), "MODE: Logging:") {
+		t.Errorf("--log all: exit %d\n%s", r.Code, output(r))
+	}
+	for _, area := range []string{" Outline", " Distiller", " Elementizer", " Parser", " Compile", " Resolver"} {
+		if !strings.Contains(output(r), area) {
+			t.Errorf("--log all: output lacks %q", area)
+		}
+	}
+	if strings.Contains(output(r), " PreProcessor") {
+		t.Error("--log all named the preprocessor")
+	}
+	if _, err := os.Stat(filepath.Join(dir, "logged.bin")); err != nil {
+		t.Error(err)
+	}
+
+	r = testkit.Run(dir, "-v", "logged.spin2", "--log", "preproc")
+	if r.Code != 0 || !strings.Contains(output(r), " PreProcessor") || strings.Contains(output(r), " Resolver") {
+		t.Errorf("--log preproc: exit %d\n%s", r.Code, output(r))
+	}
+}
+
+// --pass stops cleanly after the pass it names: exit 0, no error and no
+// output files.
+func TestCornersPassStopsCleanly(t *testing.T) {
+	for _, pass := range []string{"preprocess", "elementize", "con-block"} {
+		t.Run(pass, func(t *testing.T) {
+			dir := testkit.Dir(t, testkit.Files{"passed.spin2": minimalSource})
+			r := testkit.Run(dir, "-q", "-l", "passed.spin2", "--pass", pass)
+			if r.Code != 0 || strings.Contains(output(r), "error") {
+				t.Errorf("exit %d\n%s", r.Code, output(r))
+			}
+			for _, name := range []string{"passed.bin", "passed.lst"} {
+				if _, err := os.Stat(filepath.Join(dir, name)); err == nil {
+					t.Errorf("%s was written", name)
+				}
+			}
+		})
+	}
+}
+
+// --pass con-block compiles as far as the CON blocks: an error in them is
+// reported, one in a method is not reached; --pass elementize reaches
+// neither. Measured on pnut-ts 1.55.12 with "-q -l x.spin2 --pass ...":
+// "CON / X = 1 / PUB main() / y :=" exits 0 with no output under
+// con-block; "CON / X = Y / PUB main()" gives "x.spin2:2:error:Undefined
+// symbol" under con-block, and exits 0 with no output under elementize.
+func TestCornersPassEndsTheCompile(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"method.spin2": "CON\n  X = 1\nPUB main()\n  y :=\n",
+		"con.spin2":    "CON\n  X = Y\nPUB main()\n",
+	})
+	for _, tc := range []struct {
+		pass, file, stderr string
+		code               int
+	}{
+		{"con-block", "method.spin2", "", 0},
+		{"con-block", "con.spin2", "con.spin2:2:error:Undefined symbol\r\n", 1},
+		{"elementize", "con.spin2", "", 0},
+	} {
+		r := testkit.Run(dir, "-q", "-l", tc.file, "--pass", tc.pass)
+		if r.Code != tc.code || r.Stderr != tc.stderr || r.Stdout != "" {
+			t.Errorf("--pass %s %s: exit %d, stdout %q, stderr %q; want exit %d, stderr %q",
+				tc.pass, tc.file, r.Code, r.Stdout, r.Stderr, tc.code, tc.stderr)
+		}
+	}
+}
+
+// -o with a relative name writes the binary beside the source, and with an
+// absolute name at exactly that path.
+func TestCornersOutputName(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"named.spin2": minimalSource})
+	if r := testkit.Run(dir, "-o", "relative.bin", "--", "named.spin2"); r.Code != 0 {
+		t.Errorf("relative: exit %d\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(filepath.Join(dir, "relative.bin")); err != nil {
+		t.Error(err)
+	}
+	absolute := filepath.Join(dir, "absolute.bin")
+	if r := testkit.Run(dir, "-o", absolute, "--", "named.spin2"); r.Code != 0 {
+		t.Errorf("absolute: exit %d\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(absolute); err != nil {
+		t.Error(err)
+	}
+}
+
+// 40 nested IF blocks compile. (PNut-TS also compiles them with its
+// environment's developer mode, which checks every reused block; that check
+// is the compiler's tests' here, and no environment reaches it.)
+func TestCornersFortyNestedIfs(t *testing.T) {
+	var src strings.Builder
+	src.WriteString("PUB main() : r\n")
+	for depth := range 40 {
+		src.WriteString(strings.Repeat(" ", depth+2) + "if r\n")
+	}
+	src.WriteString(strings.Repeat(" ", 42) + "r := 1\n")
+	dir := testkit.Dir(t, testkit.Files{"deep.spin2": src.String()})
+	if r := testkit.Run(dir, "-q", "--", "deep.spin2"); r.Code != 0 {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(filepath.Join(dir, "deep.bin")); err != nil {
+		t.Error(err)
+	}
+}
+
+// A single source file name compiles.
+func TestCornersSingleSourceCompiles(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"only.spin2": minimalSource})
+	if r := testkit.Run(dir, "-q", "only.spin2"); r.Code != 0 {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(filepath.Join(dir, "only.bin")); err != nil {
+		t.Error(err)
+	}
+}
 
 func TestCornersPassConBlockNamesThePass(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"passed.spin2": minimalSource})

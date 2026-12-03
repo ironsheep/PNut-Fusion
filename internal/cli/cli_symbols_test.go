@@ -31,6 +31,52 @@ func compileGuarded(t *testing.T, flags ...string) testkit.Result {
 	return testkit.Run(dir, args...)
 }
 
+// A file name written straight after -D or -U, with no --, is the source
+// file, not a symbol.
+func TestFileNameAfterDefineIsTheSource(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"app.spin2": guardedSource})
+	src := filepath.Join(dir, "app.spin2")
+	for _, flags := range [][]string{{"-D", "SYM"}, {"-D", "SYM", "-U", "OTHER"}} {
+		r := testkit.Run(dir, append(flags, src)...)
+		if r.Code != 0 || strings.Contains(r.Stderr, "not a valid preprocessor symbol name") {
+			t.Errorf("%q: exit %d, stderr:\n%s", flags, r.Code, r.Stderr)
+		}
+	}
+}
+
+// -D SYM, bare and presence-only, defines the symbol, so the guarded call
+// compiles; without it, or with only -U SYM, the call is undefined and the
+// compile fails.
+func TestBareDefineGuardsTheCompile(t *testing.T) {
+	for _, tc := range []struct {
+		flags []string
+		code  int
+	}{
+		{[]string{"-D", "SYM"}, 0},
+		{nil, 1},
+		{[]string{"-U", "SYM"}, 1},
+	} {
+		if r := compileGuarded(t, tc.flags...); r.Code != tc.code {
+			t.Errorf("%q: exit %d, want %d\n%s", tc.flags, r.Code, tc.code, output(r))
+		}
+	}
+}
+
+// -D SYM_2, of letters, digits and an underscore, is accepted.
+func TestDefineOfLettersDigitsAndUnderscore(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"app2.spin2": "PUB main()\n" +
+		"  onlyDefinedWhenSymIsSet()\n" +
+		"  repeat\n" +
+		"\n" +
+		"#ifdef SYM_2\n" +
+		"PRI onlyDefinedWhenSymIsSet()\n" +
+		"  repeat\n" +
+		"#endif\n"})
+	if r := testkit.Run(dir, "-D", "SYM_2", "--", filepath.Join(dir, "app2.spin2")); r.Code != 0 {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+}
+
 func TestSymbolWithValueIsRefusedForDefine(t *testing.T) {
 	r := compileGuarded(t, "-D", "SYM=1")
 	if r.Code != 1 {

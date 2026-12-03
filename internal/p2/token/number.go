@@ -16,8 +16,9 @@ func (l *lexer) decimal() error {
 		if err != nil {
 			return l.fail(err.Error())
 		}
+		text := l.upperText(n)
 		l.skip(n)
-		l.emit(Token{Type: spin2.TypeConFloat, Value: int64(bits), Len: n})
+		l.emit(Token{Type: spin2.TypeConFloat, Value: int64(bits), Name: text, Len: n})
 		return nil
 	}
 	return l.integer(0, end, 10)
@@ -74,8 +75,9 @@ func (l *lexer) packed() error {
 	for i := range n {
 		v |= int64(int32(uint32(l.unit(2+i)) << (8 * i)))
 	}
+	text := l.upperText(n + 3)
 	l.skip(n + 3)
-	l.emit(Token{Type: spin2.TypeConInt, Value: v, Len: n + 3})
+	l.emit(Token{Type: spin2.TypeConInt, Value: v, Name: text, Len: n + 3})
 	return nil
 }
 
@@ -94,8 +96,9 @@ func (l *lexer) integer(start, end int, radix uint64) error {
 			return l.fail("Constant exceeds 32 bits")
 		}
 	}
+	text := l.upperText(end)
 	l.skip(end)
-	l.emit(Token{Type: spin2.TypeConInt, Value: int64(v), Len: end})
+	l.emit(Token{Type: spin2.TypeConInt, Value: int64(v), Name: text, Len: end})
 	return nil
 }
 

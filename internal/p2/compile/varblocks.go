@@ -13,9 +13,6 @@ import (
 // names, each of the size, the pointer or the structure the last type on
 // the line gave, and an optional count in brackets. ALIGNW and ALIGNL align
 // the next variable.
-//
-// A structure has no size here yet, so a variable of a structure type, or a
-// pointer to one, ends the compile unbuilt.
 func (o *object) varBlocks() error {
 	c := o.cur
 	o.varSize = 4
@@ -63,7 +60,7 @@ func (o *object) finishVar(err error) error {
 // varLine lays out the variables of one line.
 func (o *object) varLine() error {
 	c := o.cur
-	typ, size := spin2.TypeVarLong, 4
+	l := varLineType{typ: spin2.TypeVarLong, size: 4}
 	for {
 		if _, err := o.getObj(); err != nil {
 			return err
@@ -72,7 +69,7 @@ func (o *object) varLine() error {
 			if err := o.alignVar(mask); err != nil {
 				return err
 			}
-		} else if err := o.varName(&typ, &size); err != nil {
+		} else if err := o.varName(&l); err != nil {
 			return err
 		}
 		if more, err := o.commaOrEnd(); err != nil || !more {
@@ -81,35 +78,50 @@ func (o *object) varLine() error {
 	}
 }
 
-// varName lays out one variable of a line, whose type and size the line's
-// last type set, and which this variable's own type may change.
-func (o *object) varName(typ *spin2.ElementType, size *int) error {
+// varLineType is the type the last variable of a VAR line was given, which
+// the variables after it on the line take unless they give their own: its
+// type, its size, and the structure it is or points to. The structure is
+// kept by a variable that gives a size, as PNut keeps it.
+type varLineType struct {
+	typ  spin2.ElementType
+	size int
+	id   uint32
+}
+
+// varName lays out one variable of a line, whose type the line's last type
+// set, and which this variable's own type may change.
+func (o *object) varName(l *varLineType) error {
 	c := o.cur
 	hadType := false
 	if c.cur.Type == spin2.TypeSize {
 		n := spin2.ElementType(c.cur.Value)
-		*size, *typ = 1<<n, spin2.TypeVarByte+n
+		l.size, l.typ = 1<<n, spin2.TypeVarByte+n
 		hadType = true
 		if _, err := o.getObj(); err != nil {
 			return err
 		}
 	}
 	if c.cur.Type == spin2.TypeConStruct {
-		return ErrUnbuilt
-	}
-	if op, ok := operatorOf(c.cur); ok && op.Op == spin2.OpBitxor { // ^
 		hadType = true
-		*size = 4
+		l.id = c.cur.Bits()
+		l.size = int(o.structSize(l.id))
+		l.typ = spin2.TypeVarStruct
 		if _, err := o.getObj(); err != nil {
 			return err
 		}
-		switch c.cur.Type {
-		case spin2.TypeSize:
-			*typ = spin2.TypeVarBytePtr + spin2.ElementType(c.cur.Value)
-		case spin2.TypeConStruct:
-			return ErrUnbuilt
-		default:
-			return errtext.ExpectedVarPointerType
+	}
+	isPtr, err := o.checkPtr()
+	if err != nil {
+		return err
+	}
+	if isPtr {
+		hadType = true
+		l.size = 4
+		if c.cur.Type == spin2.TypeSize {
+			l.typ = spin2.TypeVarBytePtr + spin2.ElementType(c.cur.Value)
+		} else {
+			l.id = c.cur.Bits()
+			l.typ = spin2.TypeVarStructPtr
 		}
 		if _, err := o.getObj(); err != nil {
 			return err
@@ -128,7 +140,7 @@ func (o *object) varName(typ *spin2.ElementType, size *int) error {
 	name := c.cur.Name
 	count := uint32(1)
 	if c.accept(spin2.TypeLeftb) {
-		if isPointer(*typ) {
+		if isPointer(l.typ) {
 			return errtext.PointerArray
 		}
 		n, err := o.getValue(exprInt, resolveMust)
@@ -144,10 +156,10 @@ func (o *object) varName(typ *spin2.ElementType, size *int) error {
 		}
 	}
 	at := o.varSize
-	if o.varSize += int(count) * *size; o.varSize >= objSizeLimit {
+	if o.varSize += int(count) * l.size; o.varSize >= objSizeLimit {
 		return errtext.VarSpace
 	}
-	o.main.Add(name, symbols.Own, symbol{Type: *typ, Value: uint32(at)})
+	o.main.Add(name, symbols.Own, symbol{Type: l.typ, Value: l.id<<20 | uint32(at)})
 	return nil
 }
 

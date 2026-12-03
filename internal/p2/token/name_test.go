@@ -54,6 +54,22 @@ func TestNames(t *testing.T) {
 	}
 }
 
+// A number or an operator carries its source text, upper-cased, as a DAT
+// local label may be spelt with one (.5); $, $$, % alone and the ends of
+// line and file carry none.
+func TestNumberAndOperatorText(t *testing.T) {
+	got := lex(t, `  12 $1f %%13 %0_1 1.5e2 %"ab" += $ $$ %`) // += is + and =
+	want := []string{"12", "$1F", "%%13", "%0_1", "1.5E2", `%"AB"`, "+", "=", "", "", "", "", ""}
+	if len(got) != len(want) {
+		t.Fatalf("%d tokens, want %d", len(got), len(want))
+	}
+	for i, w := range want {
+		if got[i].Name != w || (w != "" && got[i].Len != len(w)) {
+			t.Errorf("token %d (%s): name %q, length %d; want %q", i, got[i].Type, got[i].Name, got[i].Len, w)
+		}
+	}
+}
+
 // A name is at most 30 characters.
 func TestNameLength(t *testing.T) {
 	long := "a" + strings.Repeat("_9", 14) + "z"

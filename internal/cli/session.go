@@ -53,6 +53,7 @@ type session struct {
 	includes  []string // -I folders that exist, absolute
 	defines   []string // -D symbols, upper case
 	undefines []string // -U symbols, upper case
+	exports   []string // #pragma exportdef symbols, upper case, once preprocessed
 
 	abort bool // a step failed; the run ends with "Aborted!" and exit 1
 }
@@ -370,6 +371,13 @@ func (s *session) compile() int {
 			return 1
 		}
 	}
+	if slices.Contains(s.opts.Pass, "elementize") || slices.Contains(s.opts.Pass, "con-block") {
+		if err := s.compileFront(); err != nil {
+			s.report.diagnostic(s.diagnostic(err))
+			return 1
+		}
+		return 0
+	}
 	res, err := s.build()
 	if err == nil && s.opts.Map {
 		err = compile.ErrUnbuilt // the memory map is not written yet
@@ -391,14 +399,31 @@ func (s *session) build() (*compile.Result, error) {
 	if err != nil {
 		return nil, err
 	}
+	return s.compiler().Compile(toks)
+}
+
+// compileFront runs the passes --pass asks the build to end after, which
+// write nothing: the lexing of the preprocessed source (elementize), and
+// then the compile of its CON blocks (con-block). Elementize ends first
+// when both are asked for.
+func (s *session) compileFront() error {
+	toks, err := token.Lex(s.document)
+	if err != nil || slices.Contains(s.opts.Pass, "elementize") {
+		return err
+	}
+	return s.compiler().CompileCon(toks)
+}
+
+// compiler returns a compile session with the build's options.
+func (s *session) compiler() *compile.Session {
 	cs := compile.NewSession()
 	cs.Configure(compile.Options{
 		Debug:    s.opts.Debug,
 		Flash:    s.opts.FlashFile,
-		Defined:  s.defines,
+		Defined:  slices.Concat(s.defines, s.exports),
 		DataFile: s.dataFile,
 	})
-	return cs.Compile(toks)
+	return cs
 }
 
 // dataFile finds and reads the data file of a DAT FILE statement: in the

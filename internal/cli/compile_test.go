@@ -36,6 +36,59 @@ func TestLexError(t *testing.T) {
 	}
 }
 
+// A FILE name written as a symbol that #pragma exportdef defined is refused
+// as one -D defined is. Measured on pnut-ts 1.55.12 with "pnut-ts -q
+// x.spin2" for the source below:
+//
+//	x.spin2:4:error:Invalid filename: "XYZ" is a preprocessor symbol (from
+//	-D or #pragma exportdef); such symbols carry presence only and cannot be
+//	used as a value here -- use a quoted filename
+//
+// (one line), and exit 1.
+func TestFileNamedByExportdefSymbol(t *testing.T) {
+	const want = `x.spin2:4:error:Invalid filename: "XYZ" is a preprocessor symbol (from -D or #pragma exportdef); ` +
+		"such symbols carry presence only and cannot be used as a value here -- use a quoted filename\r\n"
+	dir := testkit.Dir(t, testkit.Files{"x.spin2": "#pragma exportdef XYZ\nDAT\n  orgh\n  file XYZ\n"})
+	r := testkit.Run(dir, "-q", "x.spin2")
+	if r.Code != 1 || r.Stderr != want {
+		t.Errorf("exit %d, stderr %q, want %q", r.Code, r.Stderr, want)
+	}
+	// The symbol defined by -D gives the same error. Written lower case it
+	// is the same symbol, and the error names it upper case: measured with
+	// "pnut-ts -q -D XYZ -- x.spin2", the error above, word for word.
+	dir = testkit.Dir(t, testkit.Files{"x.spin2": "DAT\n  orgh\n\n  file xyz\n"})
+	r = testkit.Run(dir, "-q", "-D", "XYZ", "--", "x.spin2")
+	if r.Code != 1 || r.Stderr != want {
+		t.Errorf("-D: exit %d, stderr %q, want %q", r.Code, r.Stderr, want)
+	}
+}
+
+// Two included files of the same name in different folders are two files.
+// pnut-ts 1.55.12 takes them as one: with a/x.spin2 holding "PUB fa()" and
+// b/x.spin2 "PUB fb()", both included, "pnut-ts -q t.spin2" gives
+// "t.spin2:1:error:Expected a unique method name", and compiles when the
+// second is named b/y.spin2. Here both methods are compiled.
+func TestSameNamedIncludesInTwoFolders(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"a/x.spin2": "PUB fa()\n",
+		"b/x.spin2": "PUB fb()\n",
+		"t.spin2":   "#include \"a/x.spin2\"\n#include \"b/x.spin2\"\nPUB main()\n",
+	})
+	r := testkit.Run(dir, "-q", "-l", "t.spin2")
+	if r.Code != 0 {
+		t.Fatalf("exit %d\n%s", r.Code, output(r))
+	}
+	lst, err := os.ReadFile(filepath.Join(dir, "t.lst"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"NAME: FA", "NAME: FB", "NAME: MAIN"} {
+		if !strings.Contains(string(lst), name) {
+			t.Errorf("t.lst lacks %q", name)
+		}
+	}
+}
+
 // --regression resolver writes the resolver report before the source is
 // compiled, so a build that then fails still leaves it. Measured on pnut-ts
 // 1.55.12 with "-q --regression resolver" on this source: the .resolv

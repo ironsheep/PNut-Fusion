@@ -176,11 +176,7 @@ func (l *lexer) name(first bool) error {
 	if n > maxNameLen {
 		return l.fail("Symbol exceeds 30 characters")
 	}
-	text := make([]byte, n)
-	for i := range text {
-		text[i] = byte(l.unit(i))
-	}
-	name := jsstr.ToUpper(string(text))
+	name := l.upperText(n)
 	t := Token{Type: spin2.TypeUndefined, Name: name, Len: n}
 	if b, ok := symbols.Lookup(name, l.version); ok {
 		t = Token{Type: b.Type, Value: int64(int32(b.Value)), Name: name, Len: n}
@@ -205,7 +201,7 @@ func (l *lexer) operator() error {
 	if !ok {
 		return l.fail("Unrecognized character")
 	}
-	t := Token{Type: op.Type, Len: len(op.Text)}
+	t := Token{Type: op.Type, Name: op.Text, Len: len(op.Text)}
 	if op.Type == spin2.TypeOp {
 		t.Value = int64(op.Code.Value())
 	}
@@ -428,6 +424,15 @@ func (l *lexer) unit(i int) uint16 {
 		return l.text[j]
 	}
 	return 0
+}
+
+// upperText is the first n units of the rest, upper-cased.
+func (l *lexer) upperText(n int) string {
+	units := make([]uint16, n)
+	for i := range units {
+		units[i] = l.unit(i)
+	}
+	return jsstr.ToUpper(string(utf16.Decode(units)))
 }
 
 func (l *lexer) hasPrefix(s string) bool {

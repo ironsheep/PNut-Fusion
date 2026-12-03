@@ -71,6 +71,70 @@ func TestBareElseifIsDiagnosedOnItsOwnLine(t *testing.T) {
 	}
 }
 
+// The supported spellings compile cleanly: #ifdef / #elseifdef / #else /
+// #endif with -D SYM, and #ifndef / #elseifndef.
+func TestSupportedConditionalsCompile(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"app_ok.spin2": "" +
+			"PUB main()\n" +
+			"  onlyDefinedWhenSymIsSet()\n" +
+			"  repeat\n" +
+			"\n" +
+			"#ifdef SYM\n" +
+			"PRI onlyDefinedWhenSymIsSet()\n" +
+			"  repeat\n" +
+			"#elseifdef OTHER\n" +
+			"PRI onlyDefinedWhenSymIsSet()\n" +
+			"  repeat\n" +
+			"#else\n" +
+			"PRI onlyDefinedWhenSymIsSet()\n" +
+			"  repeat\n" +
+			"#endif\n",
+		"app_ok2.spin2": "" +
+			"PUB main()\n" +
+			"  onlyDefinedWhenSymIsSet()\n" +
+			"  repeat\n" +
+			"\n" +
+			"#ifndef SYM\n" +
+			"PRI onlyDefinedWhenSymIsSet()\n" +
+			"  repeat\n" +
+			"#elseifndef OTHER\n" +
+			"PRI onlyDefinedWhenSymIsSet()\n" +
+			"  repeat\n" +
+			"#endif\n",
+	})
+	for _, args := range [][]string{{"-D", "SYM", "--", "app_ok.spin2"}, {"--", "app_ok2.spin2"}} {
+		r := testkit.Run(dir, args...)
+		if r.Code != 0 || strings.Contains(r.Stderr, "is not a supported preprocessor directive") {
+			t.Errorf("%q: exit %d, stderr %q", args, r.Code, r.Stderr)
+		}
+	}
+}
+
+// '#else' and '#endif' match only as whole words: '#elsewhere, A, B' starts
+// a CON enumeration at the constant ELSEWHERE, and is no '#else' followed
+// by text.
+func TestEnumerationNamedLikeADirective(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"app_enum.spin2": "" +
+		"CON\n" +
+		"  elsewhere = 5\n" +
+		"  endifx = 9\n" +
+		"#elsewhere, alpha, beta\n" +
+		"#endifx, gamma\n" +
+		"\n" +
+		"PUB main() | v\n" +
+		"  v := alpha + beta + gamma\n" +
+		"#ifdef NOPE\n" +
+		"  v := 0\n" +
+		"#else ' a comment after the directive\n" +
+		"  v := 1\n" +
+		"#endif' and one with no space\n"})
+	r := testkit.Run(dir, "--", "app_enum.spin2")
+	if r.Code != 0 || strings.Contains(r.Stderr, "Must be preceeded by") {
+		t.Errorf("exit %d, stderr %q", r.Code, r.Stderr)
+	}
+}
+
 func TestPreprocessorFailurePrintsItsDiagnosticsOnceAndNotTheSummary(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{
 		"stray.spin2":   "#endif\n" + diagnosticsSource,

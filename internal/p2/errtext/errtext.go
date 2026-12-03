@@ -140,6 +140,18 @@ const (
 	AutoClockNotInteger Error = "_AUTOCLK can only be defined as an integer constant"
 )
 
+// Texts of the download and DEBUG settings, which constants of those names
+// make.
+const (
+	DownloadBaudNotInteger Error = "DOWNLOAD_BAUD can only be defined as an integer constant"
+	DebugPinNotInteger     Error = "DEBUG_PIN can only be defined as an integer constant"
+	DebugPinTxNotInteger   Error = "DEBUG_PIN_TX can only be defined as an integer constant"
+	DebugPinRxNotInteger   Error = "DEBUG_PIN_RX can only be defined as an integer constant"
+	DebugBaudNotInteger    Error = "DEBUG_BAUD can only be defined as an integer constant"
+	DebugDisableNotInteger Error = "DEBUG_DISABLE can only be defined as an integer constant"
+	DebugMaskNotInteger    Error = "DEBUG_MASK can only be defined as an integer constant"
+)
+
 // Texts of the DAT block compiler: the line forms, the origin directives,
 // FILE, DITTO and the data it enters.
 const (
@@ -343,6 +355,161 @@ const (
 	SelectorTo7Set Error = "Selector must be 0 to 7 (m570)"
 	SelectorTo7Get Error = "Selector must be 0 to 7 (m571)"
 )
+
+// Texts of the method declarations: the method table pass and the
+// parameters, results and locals of the method compile.
+const (
+	NoPubOrDat               Error = "No PUB method or DAT block found"
+	ExpectedUniqueMethodName Error = "Expected a unique method name"
+	ExpectedParamName220     Error = "Expected a unique parameter name (m220)"
+	ExpectedParamName221     Error = "Expected a unique parameter name (m221)"
+	ExpectedResultName230    Error = "Expected a unique result name (m230)"
+	ExpectedResultName231    Error = "Expected a unique result name (m231)"
+	ExpectedLocalName241     Error = `Expected a unique variable name, STRUCT name, BYTE, WORD, LONG, "^", ALIGNW, or ALIGNL (m241)`
+	ExpectedLocalName242     Error = `Expected a unique variable name, STRUCT name, BYTE, WORD, LONG, "^", ALIGNW, or ALIGNL (m242)`
+	PointerArrayLocal        Error = "Pointers cannot be arrays (m481)"
+	ParamsLimit              Error = "Limit of 127 parameters exceeded (m430)"
+	ParamsLimitPtr           Error = "Limit of 127 parameters exceeded (m431)"
+	ResultsLimit             Error = "Limit of 15 results exceeded (m440)"
+	ResultsLimitPtr          Error = "Limit of 15 results exceeded (m441)"
+	SubsLimit                Error = "Limit of 1024 PUB/PRI methods exceeded"
+	LocalsLimit              Error = "Limit of 64KB of local variables exceeded"
+	ExpectedPipeOrEnd        Error = `Expected "|" or end of line`
+	// InterfaceOverflow is an object whose constants, structures and PUB
+	// methods fill more than the 64 KB its interface may take.
+	InterfaceOverflow Error = "PUB/CON list overflow"
+	// ExpectedResultCount is a method pointer's :count that is neither an
+	// integer constant nor a structure.
+	ExpectedResultCount Error = "Expected integer constant or structure (for size)"
+)
+
+// Texts of the flow-control blocks of a method.
+const (
+	ElseIfLimit       Error = "Limit of 256 ELSEIF/ELSEIFNOTs exceeded"
+	OtherLast470      Error = "OTHER must be last case (m470)"
+	OtherLast471      Error = "OTHER must be last case (m471)"
+	CaseLimit         Error = "Limit of 256 CASE elements exceeded"
+	CaseFastLimit     Error = "Limit of 256 CASE_FAST elements exceeded"
+	NoCases460        Error = "No cases encountered (m460)"
+	NoCases461        Error = "No cases encountered (m461)"
+	CaseFastNotUnique Error = "CASE_FAST index is not unique"
+	CaseFastTooBig    Error = "CASE_FAST block exceeds 64KB"
+	CaseFastSpan      Error = "CASE_FAST values must be within 255 of each other"
+	ExpectedWith      Error = "Expected WITH"
+	ExpectedFrom      Error = "Expected FROM"
+	ExpectedTo        Error = "Expected TO"
+	ExpectedStepOrEnd Error = "Expected STEP or end of line"
+	NextQuitLevel     Error = "NEXT/QUIT level must be from 1 to 15"
+	NextQuitNotNested Error = "NEXT/QUIT is not sufficiently nested within REPEAT block(s)"
+	InternalNextQuit  Error = "Internal error! - ci_next_quit()"
+	// InternalOptimizeBlockReplay is a kept compile of a block that differs
+	// from compiling the block again, which a check of the replays finds.
+	InternalOptimizeBlockReplay Error = "Internal error! - optimizeBlock() replay differs from a real compile"
+)
+
+// Texts of a method's statements.
+const (
+	InstructionReturnsResults     Error = "This instruction can only be used as an expression term, since it returns results"
+	ExpectedInstructionOrVariable Error = "Expected an instruction or variable"
+	ExpectedStructOperator        Error = `Expected ":=", ":=:", "~", or "~~"`
+	VariableNeedsOperator         Error = "Variable needs an operator"
+	NotAssignableUnary            Error = "This operator cannot be used for assignment (m610)"
+	NotAssignableBinary           Error = "This operator cannot be used for assignment (m611)"
+	NotAssignableUnaryInst        Error = "This operator cannot be used for assignment (m612)"
+	SkipCount                     Error = "Constant must be from 1 to 15"
+	InlineOrgStart                Error = "Inline cog address exceeds $11F limit (m380)"
+	InlineOrgLimit                Error = "Inline cog address exceeds $11F limit (m381)"
+	InlineEmptyOrg                Error = "ORG/ORGH inline block is empty (m410)"
+	InlineEmptyOrgh               Error = "ORG/ORGH inline block is empty (m411)"
+	InlineOrghTooBig              Error = "ORGH inline block exceeds $FFFF longs (including the added RET instruction)"
+	ExpectedEndOfLine280          Error = "Expected end of line (m280)"
+	ExpectedSendData              Error = "Expected SEND data (m140)"
+	SendMultiple590               Error = "SEND parameter methods cannot return multiple values (m590)"
+	SendMultiple591               Error = "SEND parameter methods cannot return multiple values (m591)"
+	SendMultiple592               Error = "SEND parameter methods cannot return multiple values (m592)"
+	ExpectedEqual                 Error = `Expected "="`
+	ExpectedDot                   Error = `Expected "."`
+	ExpectedDotDot                Error = `Expected ".."`
+	ExpectedAssign                Error = `Expected ":="`
+	ExpectedSize                  Error = "Expected BYTE/WORD/LONG"
+)
+
+// Texts of a method's expressions and their terms.
+const (
+	TermSingleResult                   Error = "Expression terms must return a single result"
+	ExpectedTerm172                    Error = "Expected an expression term (m172)"
+	ExpectedEqualOrNotEqual            Error = `Expected "==" or "<>"`
+	PinsSamePort                       Error = "Pins must belong to the same port"
+	MethodPointerLong                  Error = "Method pointers must be long variables without bitfields"
+	RightBrackUnclosed                 Error = `Expected "]" (m310)`
+	TooManyParameters                  Error = "Expected number of parameters exceeded"
+	ObjectIndexBeforeConstant          Error = "Object index is not allowed before constants and structures"
+	ExpectedMethodObjectVariable       Error = "Expected a method, object, or variable"
+	ExpectedMethodName180              Error = "Expected a method name (m180)"
+	ExpectedMethodName181              Error = "Expected a method name (m181)"
+	ExpectedMethodName182              Error = "Expected a method name (m182)"
+	ExpectedMethodOrPointer            Error = "Expected a method, object, or method pointer"
+	ExpectedStringVariableMethodObject Error = "Expected a string, variable, method, or object"
+	AtRegister                         Error = "@register is not allowed, use ^@ to get field pointer"
+	AtBitfield                         Error = "@ is not allowed for bitfields, use ^@ to get field pointer"
+	ExpectedStringChar320              Error = "Expected a string character (m320)"
+	ExpectedStringChar321              Error = "Expected a string character (m321)"
+	ExpectedStringChar322              Error = "Expected a string character (m322)"
+	StringChar510                      Error = "STRING characters must range from 1 to 255 (m510)"
+	StringChar511                      Error = "STRING characters must range from 1 to 255 (m511)"
+	StringChar512                      Error = "STRING characters must range from 1 to 255 (m512)"
+	StringChar513                      Error = "STRING characters must range from 1 to 255 (m513)"
+	LStringChar                        Error = "LSTRING characters must range from 0 to 255"
+	StringTooLong520                   Error = `@"string"/STRING/LSTRING data cannot exceed 254 bytes (m520)`
+	StringTooLong521                   Error = `@"string"/STRING/LSTRING data cannot exceed 254 bytes (m521)`
+	StringTooLong522                   Error = `@"string"/STRING/LSTRING data cannot exceed 254 bytes (m522)`
+	ConDataTooLong                     Error = "BYTE/WORD/LONG data cannot exceed 255 bytes (m011)"
+	InvalidEscape390                   Error = "Invalid escape character (m390)"
+	InvalidEscape391                   Error = "Invalid escape character (m391)"
+	RecvOnlyTerm                       Error = `RECV() can be used only as a term and \RECV() is not allowed`
+	SendOnlyInstruction                Error = `SEND() can be used only as an instruction and \SEND() is not allowed`
+	ExpectedVariable250                Error = "Expected a variable (m250)"
+	MethodNoResults                    Error = "This method returns no results"
+	MethodMultipleResults              Error = "This method returns multiple result longs"
+	// FlexUnknown is a built-in method's bytecode with no built-in method
+	// table entry. Every built-in method has one.
+	FlexUnknown Error = "[CODE] unknown built-in method bytecode"
+)
+
+// Texts of a method's variables and the structures it reads and writes.
+const (
+	ExpectedVariable                Error = "Expected a variable (m251)"
+	ExpectedPointerOrIncDec         Error = `Expected pointer variable, "++", or "--"`
+	ExpectedPointer                 Error = "Expected pointer variable"
+	RegisterRange                   Error = "Constant must be from 0 to 511 (m131)"
+	ExpectedIntConstantBitfield     Error = "Expected integer constant (m290)"
+	ExpectedIntConstantBitfieldHigh Error = "Expected integer constant (m291)"
+	StructOnlyAddress               Error = "Only @ operator can be applied to a structure"
+	// ExpectedStructVariable is a variable that is not a structure where
+	// a structure's size is needed.
+	ExpectedStructVariable     Error = "Expected a structure name (m200)"
+	StructStackFit             Error = "Structures transferred on the stack must not exceed 15 longs"
+	StructSameSizeCompare      Error = "Structures must be same size (m580)"
+	StructSameSizeCopy         Error = "Structures must be same size (m581)"
+	ExpectedMemberNameStruct   Error = "Expected a structure member name (m651)"
+	StructNoSuchName           Error = "Structure does not contain this name (m661)"
+	ExpectedMemberNameBitfield Error = "Expected a structure member name (m652)"
+	StructNoSuchBitfield       Error = "Structure does not contain this name (m662)"
+	IndexedStructSizeSetup     Error = "Indexed structures cannot exceed $FFFF bytes in size (m401)"
+	StructIndexSetup           Error = "Structure index must be from 0 to $FFFF (m671)"
+	StructSizeScaled           Error = "Structure exceeds hub range of $FFFFF (m532)"
+	StructSizeIndexed          Error = "Structure exceeds hub range of $FFFFF (m533)"
+	StructLiveIndexes          Error = "Limit of 3 runtime structure index expressions exceeded"
+	// StructDefinitionsLimit is structure definitions whose records take
+	// more than the 128 KB kept for them.
+	StructDefinitionsLimit Error = "Data structure-definitions limit exceeded"
+)
+
+// StructRecordMissing is a structure id with no record. Every structure
+// name has one.
+func StructRecordMissing(id uint32) Error {
+	return Error("ERROR: couldn't find existing structure RCD#" + strconv.FormatUint(uint64(id), 10))
+}
 
 // Texts of the placement of an object in hub RAM.
 const (

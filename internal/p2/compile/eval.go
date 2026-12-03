@@ -87,7 +87,9 @@ func (o *object) getValue(mode exprMode, resolve resolveMode) (value, error) {
 	if mode == exprInt {
 		e.math = mathInt
 	}
-	if err := e.exp(symbols.LowestPrecedence); err != nil {
+	err := e.exp(symbols.LowestPrecedence)
+	o.math = e.math
+	if err != nil {
 		return value{}, o.cur.at(err)
 	}
 	return value{v: e.pop(), resolved: !e.unresolved, float: e.math == mathFloat}, nil

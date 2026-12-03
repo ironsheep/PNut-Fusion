@@ -217,11 +217,12 @@ func (o *object) datStruct(d *datAssembler) error {
 // recordSymbol defines a DAT label in the table the assembler fills: the
 // object's, or the inline block's.
 func (o *object) recordSymbol(d *datAssembler, name string, sym symbol) {
-	table := o.main
 	if d.inline {
-		table = o.inline
+		o.inline.Add(name, symbols.Own, sym)
+		o.listLocal(name, sym)
+		return
 	}
-	table.Add(name, symbols.Own, sym)
+	o.main.Add(name, symbols.Own, sym)
 }
 
 // enterDatSymbol defines the label the line starts with, if it has one, as

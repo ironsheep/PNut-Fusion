@@ -69,9 +69,25 @@ func TestRunReadsOnlyItsArguments(t *testing.T) {
 	os.Args = append(slices.Clone(saved), "--coverage", "--verbose")
 	t.Cleanup(func() { os.Args = saved })
 
-	r, _ := runWithSource(t, "app-coverage-shape")
+	r, bin := runWithSource(t, "app-coverage-shape")
 	if strings.Contains(output(r), "unknown option") || strings.Contains(r.Stdout, "Verbose") {
 		t.Errorf("the process's own arguments were parsed:\n%s", output(r))
+	}
+	if r.Code != 0 {
+		t.Errorf("exit code %d, want 0", r.Code)
+	}
+	if _, err := os.Stat(bin); err != nil {
+		t.Errorf("the binary was not written: %v", err)
+	}
+}
+
+func TestNormalCompileWritesTheBinary(t *testing.T) {
+	r, bin := runWithSource(t, "app-normal")
+	if r.Code != 0 {
+		t.Errorf("exit %d, output:\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(bin); err != nil {
+		t.Errorf("the binary was not written: %v", err)
 	}
 }
 

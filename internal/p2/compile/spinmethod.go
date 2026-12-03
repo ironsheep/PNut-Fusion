@@ -1,0 +1,520 @@
+package compile
+
+import (
+	"encoding/binary"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+)
+
+// Limits of an object's methods and of a method's locals.
+const (
+	subsLimit         = 1024
+	methodLocalsLimit = 0x10000 + methodParamsLimit*4 + methodResultsLimit*4
+	inlineOrgLimit    = 0x120
+)
+
+// pubExport is a PUB method in the object's interface.
+type pubExport struct {
+	name            string
+	params, results int
+}
+
+// methodTable enters the object's methods: a long each in the method
+// table, PUB methods first, and a symbol each, which numbers the method by
+// its long. The table ends with a long that the method compile fills in.
+func (o *object) methodTable() error {
+	start := o.image.offset() >> 2
+	found, err := o.methodIDs(spin2.BlockPub, start)
+	if err != nil {
+		return err
+	}
+	if !found {
+		return errtext.NoPubOrDat
+	}
+	if _, err := o.methodIDs(spin2.BlockPri, start); err != nil {
+		return err
+	}
+	o.putLong(0)
+	return nil
+}
+
+// methodIDs enters the methods of the PUB or PRI blocks.
+func (o *object) methodIDs(kind spin2.Block, start int) (bool, error) {
+	c := o.cur
+	c.reset(0)
+	found := false
+	for {
+		more, err := o.nextBlock(kind)
+		if err != nil || !more {
+			return found, err
+		}
+		t, err := o.getObj()
+		if err != nil {
+			return found, err
+		}
+		if t.Type != spin2.TypeUndefined {
+			return found, errtext.ExpectedUniqueMethodName
+		}
+		name := t.Name
+		params, results, err := o.methodSignatureSizes()
+		if err != nil {
+			return found, err
+		}
+		index := o.image.offset() >> 2
+		if index-start >= subsLimit {
+			return found, errtext.SubsLimit
+		}
+		o.main.Add(name, symbols.Own, symbol{
+			Type:  spin2.TypeMethod,
+			Value: uint32(params)<<24 | uint32(results)<<20 | uint32(index),
+		})
+		o.putLong(0x80000000 | uint32(params)<<24 | uint32(results)<<20)
+		if kind == spin2.BlockPub {
+			if err := o.reserveInterface(1 + len(name) + 2); err != nil {
+				return found, err
+			}
+			o.pubs = append(o.pubs, pubExport{name: name, params: params, results: results})
+		}
+		found = true
+	}
+}
+
+// methodSignatureSizes reads a method's parameters, results and locals for
+// the method table: the longs its parameters and results take.
+func (o *object) methodSignatureSizes() (params, results int, err error) {
+	c := o.cur
+	if err := c.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
+		return 0, 0, err
+	}
+	if !c.accept(spin2.TypeRight) {
+		for {
+			n, err := o.signatureItem(errtext.ExpectedParamName220)
+			if err != nil {
+				return 0, 0, err
+			}
+			if params += n; params > methodParamsLimit {
+				return 0, 0, errtext.ParamsLimit
+			}
+			more, err := o.commaOrRightParen()
+			if err != nil {
+				return 0, 0, err
+			}
+			if !more {
+				break
+			}
+		}
+	}
+	if c.accept(spin2.TypeColon) {
+		for {
+			n, err := o.signatureItem(errtext.ExpectedResultName230)
+			if err != nil {
+				return 0, 0, err
+			}
+			if results += n; results > methodResultsLimit {
+				return 0, 0, errtext.ResultsLimit
+			}
+			if !c.accept(spin2.TypeComma) {
+				break
+			}
+		}
+	}
+	hasLocals, err := o.pipeOrEnd()
+	if err != nil || !hasLocals {
+		return params, results, err
+	}
+	for {
+		if _, err := o.getObj(); err != nil {
+			return 0, 0, err
+		}
+		if _, ok := alignMask(c.cur); ok {
+			if _, err := o.getObj(); err != nil {
+				return 0, 0, err
+			}
+		}
+		pointer, named := false, false
+		if c.cur.Type == spin2.TypeSize {
+			if _, err := o.getObj(); err != nil {
+				return 0, 0, err
+			}
+		} else if c.cur.Type == spin2.TypeConStruct {
+			named = true
+		} else if isPtr, err := o.checkPtr(); err != nil {
+			return 0, 0, err
+		} else if isPtr {
+			pointer, named = true, true
+		}
+		if named {
+			if _, err := o.getObj(); err != nil {
+				return 0, 0, err
+			}
+		}
+		if c.cur.Type != spin2.TypeUndefined {
+			return 0, 0, errtext.ExpectedLocalName241
+		}
+		if c.accept(spin2.TypeLeftb) {
+			if pointer {
+				return 0, 0, errtext.PointerArrayLocal
+			}
+			if err := o.scanToRightBracket(); err != nil {
+				return 0, 0, err
+			}
+		}
+		more, err := o.commaOrEnd()
+		if err != nil {
+			return 0, 0, err
+		}
+		if !more {
+			return params, results, nil
+		}
+	}
+}
+
+// signatureItem reads a parameter or result for the method table, and
+// returns the longs it takes.
+func (o *object) signatureItem(notName errtext.Error) (int, error) {
+	c := o.cur
+	if _, err := o.getObj(); err != nil {
+		return 0, err
+	}
+	n, named := 1, false
+	if c.cur.Type == spin2.TypeConStruct {
+		n = int(o.structSize(c.cur.Bits())+3) >> 2
+		named = true
+	}
+	isPtr, err := o.checkPtr()
+	if err != nil {
+		return 0, err
+	}
+	if named || isPtr {
+		if _, err := o.getObj(); err != nil {
+			return 0, err
+		}
+	}
+	if c.cur.Type != spin2.TypeUndefined {
+		return 0, notName
+	}
+	return n, nil
+}
+
+// checkPtr reads ^ and the type it points to, BYTE, WORD, LONG or a
+// structure, if the current token is ^.
+func (o *object) checkPtr() (bool, error) {
+	if op, ok := operatorOf(o.cur.cur); !ok || op.Op != spin2.OpBitxor {
+		return false, nil
+	}
+	t, err := o.getObj()
+	if err != nil {
+		return false, err
+	}
+	if t.Type != spin2.TypeSize && t.Type != spin2.TypeConStruct {
+		return false, errtext.ExpectedVarPointerType
+	}
+	return true, nil
+}
+
+// pipeOrEnd reads the | before a method's locals, or the end of the line.
+func (o *object) pipeOrEnd() (bool, error) {
+	t := o.cur.get()
+	if op, ok := operatorOf(t); ok && op.Op == spin2.OpBitor {
+		return true, nil
+	}
+	if t.Type != spin2.TypeEnd {
+		return false, errtext.ExpectedPipeOrEnd
+	}
+	return false, nil
+}
+
+// compileMethods compiles the methods, PUB then PRI, each after the code
+// before it, and enters each one's offset in its method table long, and
+// the end of the last in the long after the table.
+func (o *object) compileMethods() error {
+	lastPub, err := o.compileMethodBlocks(spin2.BlockPub)
+	if err != nil {
+		return err
+	}
+	lastPri, err := o.compileMethodBlocks(spin2.BlockPri)
+	if err != nil {
+		return err
+	}
+	last := lastPri
+	if last == 0 {
+		last = lastPub
+	}
+	at := int((last+1)&0xFFFFF) << 2
+	o.image.replaceLong(at, o.image.readLong(at)|uint32(o.image.offset()))
+	return nil
+}
+
+// compileMethodBlocks compiles the methods of the PUB or PRI blocks and
+// returns the symbol value of the last.
+func (o *object) compileMethodBlocks(kind spin2.Block) (uint32, error) {
+	c := o.cur
+	c.reset(0)
+	var method uint32
+	for {
+		more, err := o.nextBlock(kind)
+		if err != nil || !more {
+			return method, err
+		}
+		method = c.get().Bits()
+		if err := o.compileMethod(method); err != nil {
+			return method, err
+		}
+	}
+}
+
+// compileMethod compiles one method, whose symbol value is method: its
+// parameters, results and locals become its local names, and its code
+// follows the count of its local longs.
+func (o *object) compileMethod(method uint32) error {
+	c := o.cur
+	o.local = symbols.NewTable[symbol](&o.s.seq)
+	defer func() { o.local = symbols.NewTable[symbol](&o.s.seq) }()
+	offset := uint32(0)
+	if err := c.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
+		return err
+	}
+	if !c.accept(spin2.TypeRight) {
+		for {
+			if err := o.methodParam(&offset, errtext.ExpectedParamName221); err != nil {
+				return err
+			}
+			more, err := o.commaOrRightParen()
+			if err != nil {
+				return err
+			}
+			if !more {
+				break
+			}
+		}
+	}
+	if c.accept(spin2.TypeColon) {
+		for {
+			if err := o.methodParam(&offset, errtext.ExpectedResultName231); err != nil {
+				return err
+			}
+			if !c.accept(spin2.TypeComma) {
+				break
+			}
+		}
+	}
+	localsStart := offset
+	hasLocals, err := o.pipeOrEnd()
+	if err != nil {
+		return err
+	}
+	for hasLocals {
+		if err := o.methodLocal(&offset); err != nil {
+			return err
+		}
+		if hasLocals, err = o.commaOrEnd(); err != nil {
+			return err
+		}
+	}
+	at := int(method&0xFFFFF) << 2
+	o.image.replaceLong(at, o.image.readLong(at)|uint32(o.image.offset()))
+	o.emitRfvar((offset - localsStart + 3) >> 2)
+	o.results = int(method>>20) & 0xF
+	return o.compileTopBlock()
+}
+
+// methodParam reads a parameter or result and defines it at offset, which
+// it moves past it.
+func (o *object) methodParam(offset *uint32, notName errtext.Error) error {
+	c := o.cur
+	if _, err := o.getObj(); err != nil {
+		return err
+	}
+	size, typ, id, named := uint32(4), spin2.TypeLocLong, uint32(0), false
+	if c.cur.Type == spin2.TypeConStruct {
+		id = c.cur.Bits()
+		size = (o.structSize(id) + 3) >> 2 << 2
+		typ, named = spin2.TypeLocStruct, true
+	}
+	isPtr, err := o.checkPtr()
+	if err != nil {
+		return err
+	}
+	if isPtr {
+		typ, id = o.pointerType(id)
+		named = true
+	}
+	if named {
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+	}
+	if c.cur.Type != spin2.TypeUndefined {
+		return notName
+	}
+	o.defineLocal(c.cur.Name, symbol{Type: typ, Value: id<<20 | *offset})
+	*offset += size
+	return nil
+}
+
+// pointerType is the local type of a pointer to what the current token
+// names, and the structure id it points to.
+func (o *object) pointerType(id uint32) (spin2.ElementType, uint32) {
+	if t := o.cur.cur; t.Type == spin2.TypeSize {
+		return spin2.TypeLocBytePtr + spin2.ElementType(t.Value), id
+	}
+	return spin2.TypeLocStructPtr, o.cur.cur.Bits()
+}
+
+// methodLocal reads a local variable and defines it at offset, which it
+// moves past it: an alignment, a size, a structure or a pointer, a name,
+// and a count.
+func (o *object) methodLocal(offset *uint32) error {
+	c := o.cur
+	if _, err := o.getObj(); err != nil {
+		return err
+	}
+	if mask, ok := alignMask(c.cur); ok {
+		if *offset&uint32(mask) != 0 {
+			*offset = (*offset | uint32(mask)) + 1
+		}
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+	}
+	size, typ, id, named := uint32(4), spin2.TypeLocLong, uint32(0), false
+	if c.cur.Type == spin2.TypeSize {
+		size = 1 << c.cur.Bits()
+		typ = spin2.TypeLocByte + spin2.ElementType(c.cur.Value)
+		named = true
+	}
+	if c.cur.Type == spin2.TypeConStruct {
+		id = c.cur.Bits()
+		size = o.structSize(id)
+		typ, named = spin2.TypeLocStruct, true
+	}
+	isPtr, err := o.checkPtr()
+	if err != nil {
+		return err
+	}
+	if isPtr {
+		typ, id = o.pointerType(id)
+		named = true
+	}
+	if named {
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+	}
+	if c.cur.Type != spin2.TypeUndefined {
+		return errtext.ExpectedLocalName242
+	}
+	o.defineLocal(c.cur.Name, symbol{Type: typ, Value: id<<20 | *offset})
+	count := uint32(1)
+	if c.accept(spin2.TypeLeftb) {
+		v, err := o.getValue(exprInt, resolveMust)
+		if err != nil {
+			return err
+		}
+		count = v.v
+		if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
+			return err
+		}
+	}
+	total := uint64(*offset) + uint64(size)*uint64(count)
+	if total > methodLocalsLimit {
+		return errtext.LocalsLimit
+	}
+	*offset = uint32(total)
+	return nil
+}
+
+// defineLocal defines a method's local name, which the listing shows.
+func (o *object) defineLocal(name string, sym symbol) {
+	o.local.Add(name, symbols.Own, sym)
+	o.listLocal(name, sym)
+}
+
+// listLocal records a name of a method or of an inline block for the
+// listing, which shows every one entered, even under a name met before.
+func (o *object) listLocal(name string, sym symbol) {
+	o.listingLocal = append(o.listingLocal, listedSymbol{
+		seq: o.s.seq.Next(),
+		sym: listing.Symbol{Type: sym.Type, Value: sym.Value, Name: name},
+	})
+}
+
+// listedSymbol is a symbol the listing shows, and when it was entered.
+type listedSymbol struct {
+	seq uint64
+	sym listing.Symbol
+}
+
+// compileTopBlock compiles a method's statements and its closing return.
+func (o *object) compileTopBlock() error {
+	o.blocks.reset()
+	o.memo.clear()
+	o.scopeColumn = 0
+	if err := o.compileBlock(0); err != nil {
+		return err
+	}
+	o.emit(spin2.BcReturnResults)
+	return nil
+}
+
+// compileFinal ends a Spin object's image: a checksum byte and the
+// interface follow the code, and the variable size and the code size are
+// put before it. It returns the size of the code, which the listing
+// shows.
+func (o *object) compileFinal() int {
+	for o.image.offset()&3 != 0 {
+		o.image.put(0)
+	}
+	codeSize := o.image.offset()
+	o.image.put(0)
+	o.image.putAll(o.interfaceBytes())
+	img := o.image.bytes()
+	full := make([]byte, 8, len(img)+8)
+	full = append(full, img...)
+	binary.LittleEndian.PutUint32(full[0:], uint32(o.varSize))
+	binary.LittleEndian.PutUint32(full[4:], uint32(codeSize))
+	var sum byte
+	for _, b := range full {
+		sum -= b
+	}
+	full[codeSize+8] = sum
+	o.image = objImage{}
+	o.image.putAll(full)
+	return codeSize
+}
+
+// interfaceBytes is the object's interface as its image holds it: the
+// constants the CON blocks defined, then the PUB methods.
+func (o *object) interfaceBytes() []byte {
+	var out []byte
+	for _, e := range o.exports {
+		kind := byte(1 << 5)
+		switch {
+		case e.record != nil:
+			kind = 3 << 5
+		case e.float:
+			kind = 2 << 5
+		}
+		out = append(out, kind|byte(len(e.name)))
+		out = append(out, e.name...)
+		if e.record != nil {
+			out = append(out, e.record...)
+			continue
+		}
+		out = binary.LittleEndian.AppendUint32(out, e.value)
+	}
+	for _, p := range o.pubs {
+		out = append(out, 4<<5|byte(len(p.name)))
+		out = append(out, p.name...)
+		out = append(out, byte(p.params), byte(p.results))
+	}
+	return out
+}
+
+// putLong appends a long to the image.
+func (o *object) putLong(v uint32) {
+	o.image.putAll(binary.LittleEndian.AppendUint32(nil, v))
+}

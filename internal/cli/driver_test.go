@@ -14,10 +14,6 @@ import (
 // okSource is a program pnut-ts compiles without error.
 const okSource = "PUB main()\n  repeat\n"
 
-// notImplemented is what every build that reaches the compiler writes on
-// stderr until the compiler exists.
-const notImplemented = "pnut-fusion: compiler not implemented yet\n"
-
 // TestLineEndings checks the line endings of both kinds of message.
 // Measured on pnut-ts 1.55.12 (od -c; here as JavaScript string escapes):
 //
@@ -25,7 +21,8 @@ const notImplemented = "pnut-fusion: compiler not implemented yet\n"
 //	  pnut-ts: * Propeller Spin2/PASM2 Compiler ...\r\n ...
 //	  pnut-ts: Verbose- Working with file [ok.spin2]\r\n\r\n
 //	  pnut-ts: Verbose- ext dir [...]\r\n ... pnut-ts: Verbose- wkg dir [.]\r\n\r\n
-//	  pnut-ts: Verbose- Node version: v22.23.2\r\n ..."
+//	  pnut-ts: Verbose- Node version: v22.23.2\r\n ...
+//	  pnut-ts: Wrote ok.bin (6292 bytes)\r\npnut-ts: Done\r\n", exit 0
 //	pnut-ts --bogus stderr: "PNut-TS: error: unknown option '--bogus'\n"
 //	pnut-ts --bogus stdout: "\r\n  (See --help for available options)\n\r\n"
 //
@@ -47,11 +44,13 @@ func TestLineEndings(t *testing.T) {
 		"\r\n" +
 		"pnut-fusion: Verbose- " + runtimeEmbeddedLine(t) + "\r\n" +
 		"pnut-fusion: Verbose- Go version: " + runtime.Version() + "\r\n" +
-		"pnut-fusion: Verbose- Compiling file [ok.spin2]\r\n"
+		"pnut-fusion: Verbose- Compiling file [ok.spin2]\r\n" +
+		"pnut-fusion: Wrote ok.bin (6292 bytes)\r\n" +
+		"pnut-fusion: Done\r\n"
 	if r.Stdout != want {
 		t.Errorf("-v ok.spin2: stdout\n%q\nwant\n%q", r.Stdout, want)
 	}
-	if r.Stderr != notImplemented || r.Code != 1 {
+	if r.Stderr != "" || r.Code != 0 {
 		t.Errorf("-v ok.spin2: exit %d, stderr %q", r.Code, r.Stderr)
 	}
 
@@ -195,8 +194,8 @@ func TestSymbolChecks(t *testing.T) {
 	}
 
 	r = testkit.Run(dir, "-q", "-D", "sym_2", "-U", "_x", "--", "ok.spin2")
-	if r.Stderr != notImplemented {
-		t.Errorf("valid symbols: stderr %q", r.Stderr)
+	if r.Stderr != "" || r.Code != 0 {
+		t.Errorf("valid symbols: exit %d, stderr %q", r.Code, r.Stderr)
 	}
 }
 
@@ -212,9 +211,9 @@ func TestSourceChoice(t *testing.T) {
 		stdout   string // a line stdout must hold, when not empty
 		observed string
 	}{
-		{"a file swallowed by -D is found", []string{"-v", "-D", "A", "ok.spin2"}, notImplemented,
+		{"a file swallowed by -D is found", []string{"-v", "-D", "A", "ok.spin2"}, "",
 			"Verbose- * Def [A,ok.spin2]", "Def [A,ok.spin2], Working with file [ok.spin2], Wrote ok.bin, Done"},
-		{"a file swallowed by -U is found", []string{"-v", "-U", "A", "ok.spin2"}, notImplemented,
+		{"a file swallowed by -U is found", []string{"-v", "-U", "A", "ok.spin2"}, "",
 			"Verbose- Working with file [ok.spin2]", "the same as -D"},
 		{"an attached value does not swallow", []string{"-q", "-DA", "B", "ok.spin2"}, moreThanOne, "",
 			"ERROR- Compiling more than one .spin2 files at a time, not supported!"},
@@ -222,9 +221,9 @@ func TestSourceChoice(t *testing.T) {
 			"ERROR- Compiling more than one .spin2 files at a time, not supported!"},
 		{"two operands", []string{"-q", "x.spin2", "y"}, moreThanOne, "",
 			"ERROR- Compiling more than one .spin2 files at a time, not supported!"},
-		{"an empty first operand gives way to a Spin file", []string{"-v", "", "ok.spin2"}, notImplemented,
+		{"an empty first operand gives way to a Spin file", []string{"-v", "", "ok.spin2"}, "",
 			"Verbose- Working with file [ok.spin2]", "the VS Code extension's ['', file.spin2] form compiles"},
-		{"a name without extension", []string{"-v", "--", "bare"}, notImplemented,
+		{"a name without extension", []string{"-v", "--", "bare"}, "",
 			"Verbose- Resolved [bare] to [bare.spin2]", "Resolved [bare] to [bare.spin2]"},
 		{"a .json file is not a source", []string{"-q", "settings.json"},
 			"pnut-fusion: ERROR- Missing filename argument\r\n", "", "ERROR- Missing filename argument"},
@@ -244,8 +243,13 @@ func TestSourceChoice(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := testkit.Dir(t, files)
 			r := testkit.Run(dir, tc.args...)
-			if r.Code != 1 || r.Stderr != tc.stderr {
-				t.Errorf("Run(%q): exit %d, stderr %q, want %q (pnut-ts: %s)", tc.args, r.Code, r.Stderr, tc.stderr, tc.observed)
+			// A run with no error compiles, and exits 0.
+			wantCode := 0
+			if tc.stderr != "" {
+				wantCode = 1
+			}
+			if r.Code != wantCode || r.Stderr != tc.stderr {
+				t.Errorf("Run(%q): exit %d, stderr %q, want exit %d, %q (pnut-ts: %s)", tc.args, r.Code, r.Stderr, wantCode, tc.stderr, tc.observed)
 			}
 			if tc.stdout != "" && !strings.Contains(r.Stdout, "pnut-fusion: "+tc.stdout+"\r\n") {
 				t.Errorf("Run(%q): stdout lacks %q:\n%s", tc.args, tc.stdout, r.Stdout)

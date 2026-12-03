@@ -3,6 +3,7 @@ package compile
 import (
 	"slices"
 	"strings"
+	"sync/atomic"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -30,7 +31,25 @@ type Session struct {
 	loc location
 
 	opts Options
+
+	// blockCompiles counts the flow-control blocks compiled, each until its
+	// size settled; a block replayed from a kept compile is not counted.
+	blockCompiles int
+
+	// verifyMemo makes the first replay of each kept block compile compile
+	// the block too, and compare.
+	verifyMemo bool
+	// kept, when set, is given each block compile as it is kept, which a
+	// test of the verification alters.
+	kept func(*memoEntry)
 }
+
+// verifyReplays is whether the sessions made from now on check their
+// replays of kept block compiles: the first replay of each also compiles
+// the block, and a compile whose bytes or state differ from the kept one
+// ends with an internal error. Only the package's tests set it; no option
+// of the command line or the environment reaches it.
+var verifyReplays atomic.Bool
 
 // Options are what a compile is given besides its source.
 type Options struct {
@@ -54,7 +73,7 @@ type DataFile struct {
 
 // NewSession returns the state of a new compile.
 func NewSession() *Session {
-	return &Session{downloadBaud: defaultDownloadBaud}
+	return &Session{downloadBaud: defaultDownloadBaud, verifyMemo: verifyReplays.Load()}
 }
 
 // Configure sets the options of the compile.

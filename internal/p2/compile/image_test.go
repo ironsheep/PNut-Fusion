@@ -68,17 +68,17 @@ func (c corpusCase) imageStage() (int, error) {
 	return 0, nil
 }
 
-// imageCases returns the cases of the corpus under root that have an
-// object file and an image to reproduce, and no DEBUG, flash or child
-// objects: the cases of stages 7 and 8.
-func imageCases(t testing.TB, root string) []corpusCase {
+// imageCases returns the cases of the corpus that have an object file and
+// an image to reproduce, and no DEBUG, flash or child objects: the cases of
+// stages 7 and 8.
+func imageCases(t testing.TB) []corpusCase {
 	t.Helper()
 	var out []corpusCase
 	for _, s := range regress.P2Suites {
 		if s.Flow != regress.FlowGolden && s.Flow != regress.FlowPreproc {
 			continue
 		}
-		dir := filepath.Join(root, s.Dir)
+		dir := filepath.Join(corpusRoot, s.Dir)
 		files, err := filepath.Glob(filepath.Join(dir, "*.spin2"))
 		if err != nil {
 			t.Fatal(err)
@@ -238,7 +238,7 @@ func checkCase(c corpusCase) error {
 // TestImagesReproduceTheGoldenBins composes every stage 7 and 8 case from
 // its golden object file and requires its golden .bin, byte for byte.
 func TestImagesReproduceTheGoldenBins(t *testing.T) {
-	cases := imageCases(t, corpusRoot)
+	cases := imageCases(t)
 	var pasm, spin int
 	for _, c := range cases {
 		if stage, _ := c.imageStage(); stage == 7 {
@@ -266,7 +266,7 @@ func TestImagesReproduceTheGoldenBins(t *testing.T) {
 // its golden image.
 func TestFlippedObjectByteFailsTheComparison(t *testing.T) {
 	first := map[string]corpusCase{}
-	for _, c := range imageCases(t, corpusRoot) {
+	for _, c := range imageCases(t) {
 		if _, ok := first[c.suite]; !ok {
 			first[c.suite] = c
 		}
@@ -306,7 +306,7 @@ func TestFlippedObjectByteFailsTheComparison(t *testing.T) {
 // holding the mode, unless the mode is 0.
 func TestClockSettingsOfTheCorpus(t *testing.T) {
 	byName := map[string]corpusCase{}
-	for _, c := range imageCases(t, corpusRoot) {
+	for _, c := range imageCases(t) {
 		byName[c.name()] = c
 	}
 	for _, w := range []struct {
