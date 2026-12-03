@@ -7,6 +7,7 @@
 #   make regress    P2 golden regression suites against the Go compiler; prints each declared case
 #   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
 #   make regress-cover regression suites with coverage of every package -> regress.cover.out
+#   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -26,7 +27,13 @@ PNUT_TS ?= /usr/local/bin/pnut-ts
 REGRESS := PNUT_FUSION_REGRESS=1 go -C internal/regress test -count=1 -timeout 60m
 MODULE  := $(shell go list -m)
 
-.PHONY: all build test cover cover-html regress regress-ref regress-cover lint cross clean
+# The PNut release whose p2com.asm the pfloat transcription audits compare
+# against, and the committed extract of it. A new release is a new REF_ASM
+# (and a deliberate update of the audits' expected version).
+REF_ASM     ?= REF-NO-COMMIT/PNut-v55/p2com.asm
+REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
+
+.PHONY: all build test cover cover-html regress regress-ref regress-cover ref-extract lint cross clean
 
 all: build
 
@@ -60,6 +67,11 @@ regress-ref:
 regress-cover:
 	$(REGRESS) -covermode=atomic -coverpkg=$(MODULE)/... -coverprofile=$(CURDIR)/regress.cover.out
 	go tool cover -func=regress.cover.out | tail -1
+
+# Exits non-zero, leaving the committed extract as it was, when REF_ASM is
+# missing or a marker is not found in it.
+ref-extract:
+	go run ./internal/tools/refextract -asm $(REF_ASM) -out $(REF_EXTRACT)
 
 lint:
 	golangci-lint run ./...
