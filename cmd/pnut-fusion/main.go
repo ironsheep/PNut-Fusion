@@ -7,6 +7,7 @@ package main
 
 import (
 	"os"
+	"runtime/debug"
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli"
@@ -20,6 +21,25 @@ func main() {
 		Stdout:  os.Stdout,
 		Stderr:  os.Stderr,
 		Version: version,
+		Built:   commitTime(),
 		Clock:   time.Now,
 	}))
+}
+
+// commitTime is the commit time of the source this binary was built from,
+// as the Go toolchain recorded it; zero when it recorded none.
+func commitTime() time.Time {
+	info, ok := debug.ReadBuildInfo()
+	if !ok {
+		return time.Time{}
+	}
+	for _, setting := range info.Settings {
+		if setting.Key == "vcs.time" {
+			t, err := time.Parse(time.RFC3339, setting.Value)
+			if err == nil {
+				return t
+			}
+		}
+	}
+	return time.Time{}
 }

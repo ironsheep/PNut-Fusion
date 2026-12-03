@@ -1,21 +1,34 @@
 // Package cli implements the pnut-fusion command line.
 //
 // Run is the whole program apart from os.Exit. It touches no process-global
-// state (it never changes the working directory and never reads os.Args), so
-// the regression harness can call it in-process, many times, with coverage.
+// state (it never changes the working directory and never reads os.Args or
+// the environment), so the regression harness can call it in-process, many
+// times, with coverage.
 package cli
 
 import (
+	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"time"
+
+	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
+
+// programName prefixes every line the command writes about itself.
+const programName = "pnut-fusion"
 
 // Env holds what a single invocation reads from or writes to its host.
 type Env struct {
 	Stdout  io.Writer
 	Stderr  io.Writer
 	Version string
+	// Built is when the source the binary was built from was committed;
+	// the banner shows its date. Zero when the build carries no version
+	// control information.
+	Built time.Time
 	// WorkDir is the directory relative paths are resolved against.
 	// Empty means the process working directory. The compiler must use
 	// this rather than os.Chdir so concurrent in-process runs stay isolated.
@@ -28,17 +41,42 @@ type Env struct {
 }
 
 // Run executes one invocation with args (excluding the program name) and
-// returns the process exit code.
+// returns the process exit code: 0 for success, 1 for any failure.
 //
-// This is a Phase 1 placeholder: only --version is implemented. The full
-// pnut-ts-compatible option set arrives with the P2 port.
+// A request for the version or for help is answered at once, and a
+// command line the option table rejects is reported. Otherwise the
+// arguments are acted on in the order pnut-ts acts on them (see session),
+// and when the build fails every output it may have left is removed.
 func Run(args []string, env Env) int {
-	for _, arg := range args {
-		if arg == "-V" || arg == "--version" {
-			_, _ = fmt.Fprintf(env.Stdout, "v%s\n", env.Version)
-			return 0
-		}
+	report := &reporter{stdout: env.Stdout, stderr: env.Stderr}
+	opts, err := cmdline.Parse(args)
+	var usage *cmdline.UsageError
+	switch {
+	case errors.Is(err, cmdline.ErrVersion):
+		report.raw(fmt.Sprintf("%s v%s (Spin2 v%d–v%d)\n",
+			programName, env.Version, spin2.MinVersion, spin2.MaxVersion))
+		return 0
+	case errors.Is(err, cmdline.ErrHelp):
+		report.raw(cmdline.Help(programName, env.Version))
+		return 0
+	case errors.As(err, &usage):
+		report.usageError(usage)
+		return 1
+	case err != nil:
+		report.usageError(&cmdline.UsageError{Msg: err.Error()})
+		return 1
 	}
-	_, _ = fmt.Fprintln(env.Stderr, "pnut-fusion: compiler not implemented yet")
-	return 1
+
+	// A version flag anywhere in the arguments, even where it was read as
+	// an option's value or an operand, ends the run quietly.
+	if slices.Contains(args, "-V") || slices.Contains(args, "--version") {
+		return 0
+	}
+
+	s := newSession(args, opts, env, report)
+	code := s.run()
+	if code != 0 {
+		s.removeOutputs()
+	}
+	return code
 }

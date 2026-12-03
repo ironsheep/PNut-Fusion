@@ -1,0 +1,72 @@
+package cli
+
+import (
+	"io"
+	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+)
+
+// reporter writes the command's messages about itself. The two kinds of
+// line end differently, as pnut-ts writes them:
+//
+//   - Lines about the run (info, verbose and error messages) end with CRLF.
+//     Info and verbose lines go to stdout, errors to stderr.
+//   - A rejected command line is reported as commander reports it: the
+//     error, and any suggestion, on stderr ending with LF; then on stdout a
+//     CRLF, the pointer to --help ending with LF, and a CRLF.
+//
+// Quiet mode is not the reporter's business: the few lines -q suppresses
+// are skipped by their callers.
+type reporter struct {
+	stdout, stderr io.Writer
+	verbose        bool
+}
+
+// line writes "pnut-fusion: msg" and CRLF to w.
+func (r *reporter) line(w io.Writer, msg string) {
+	_, _ = io.WriteString(w, programName+": "+msg+"\r\n")
+}
+
+// info writes msg to stdout. It is shown with or without -q.
+func (r *reporter) info(msg string) { r.line(r.stdout, msg) }
+
+// verboseLine writes msg to stdout, marked as verbose output, when -v is on.
+// An empty msg writes an empty line.
+func (r *reporter) verboseLine(msg string) {
+	if !r.verbose {
+		return
+	}
+	if msg == "" {
+		_, _ = io.WriteString(r.stdout, "\r\n")
+		return
+	}
+	r.line(r.stdout, "Verbose- "+msg)
+}
+
+// enableVerbose announces verbose output and turns it on.
+func (r *reporter) enableVerbose() {
+	r.info("Verbose output is enabled")
+	r.verbose = true
+}
+
+// error writes msg to stderr as an error.
+func (r *reporter) error(msg string) { r.line(r.stderr, "ERROR- "+msg) }
+
+// usageError reports a command line the option table rejected.
+func (r *reporter) usageError(err *cmdline.UsageError) {
+	msg := programName + ": error: " + err.Msg
+	switch len(err.Suggestions) {
+	case 0:
+	case 1:
+		msg += "\n(Did you mean " + err.Suggestions[0] + "?)"
+	default:
+		msg += "\n(Did you mean one of " + strings.Join(err.Suggestions, ", ") + "?)"
+	}
+	_, _ = io.WriteString(r.stderr, msg+"\n")
+	_, _ = io.WriteString(r.stdout, "\r\n  (See --help for available options)\n\r\n")
+}
+
+// raw writes text to stdout unchanged: help and the argument dump, which
+// carry their own LF line endings.
+func (r *reporter) raw(text string) { _, _ = io.WriteString(r.stdout, text) }

@@ -1,0 +1,367 @@
+package cli
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+)
+
+// Texts the driver reports.
+const (
+	signOn          = "Propeller Spin2/PASM2 Compiler 'pnut-fusion' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc."
+	errMoreThanOne  = "Compiling more than one .spin2 files at a time, not supported!"
+	errNoFilename   = "Missing filename argument"
+	defaultCacheDir = ".pnut-fusion-cache"
+)
+
+// session is one run of the command after its arguments parsed: what it
+// resolved and what it decided, step by step.
+type session struct {
+	env     Env
+	args    []string // as given, for the echo line
+	opts    cmdline.Options
+	report  *reporter
+	paths   jsstr.Flavor // how output names are formed
+	workDir string       // absolute
+
+	// The source as typed, and the names of its outputs, once the source
+	// has resolved to an existing .spin2 file; empty until then.
+	source  string
+	outputs outputFiles
+
+	// What the build is given besides the source.
+	includes  []string // -I folders that exist, absolute
+	defines   []string // -D symbols, upper case
+	undefines []string // -U symbols, upper case
+
+	abort bool // a step failed; the run ends with "Aborted!" and exit 1
+}
+
+func newSession(args []string, opts cmdline.Options, env Env, report *reporter) *session {
+	workDir := env.WorkDir
+	if workDir == "" {
+		workDir, _ = os.Getwd()
+	}
+	if abs, err := filepath.Abs(workDir); err == nil {
+		workDir = abs
+	}
+	return &session{
+		env:     env,
+		args:    args,
+		opts:    opts,
+		report:  report,
+		paths:   jsstr.Native(),
+		workDir: workDir,
+	}
+}
+
+// run takes the steps pnut-ts takes between parsing its arguments and
+// compiling, in the same order, because their messages interleave on the
+// two streams. It returns the exit code.
+func (s *session) run() int {
+	o := &s.opts
+	showingHelp := slices.Contains(o.Operands, "-h") || slices.Contains(o.Operands, "--help")
+
+	if o.Verbose {
+		s.report.enableVerbose()
+	}
+	if o.AltBin {
+		s.report.verboseLine("Writing .binary suffix binary files")
+	}
+	if !o.Quiet {
+		s.report.info("* " + signOn)
+		s.report.info("* Version " + s.env.Version + ", Build date: " + buildDate(s.env.Built))
+		if !showingHelp {
+			s.report.info("* " + programName + " " + strings.Join(s.args, " "))
+		}
+	}
+
+	chosen, named, ok := s.chooseSource()
+	if !ok {
+		s.report.error(errMoreThanOne)
+		return 1
+	}
+	filename := chosen
+
+	requiresFilename := !showingHelp || o.Regression != nil || o.Log != nil || o.Pass != nil || o.Debug
+	s.reportModes()
+	if o.Output != "" {
+		s.report.verboseLine("* Override output filename, now [" + o.Output + "]")
+	}
+	if o.Debug {
+		s.report.info("Compiling with DEBUG")
+	}
+	s.includes = s.includeFolders()
+	s.defines = s.symbols("-D", "* Def", o.Define, chosen, named)
+	s.undefines = s.symbols("-U", "* Undef", o.Undefine, chosen, named)
+
+	// A .json file is never a source; a name with no extension is the
+	// .spin2 file of that name when there is one.
+	haveFile := named && filename != "" && !strings.HasSuffix(filename, ".json")
+	if haveFile && s.paths.Ext(filename) == "" && s.exists(filename+".spin2") {
+		s.report.verboseLine("Resolved [" + filename + "] to [" + filename + ".spin2]")
+		filename += ".spin2"
+	}
+
+	valid := false
+	switch {
+	case haveFile:
+		s.report.verboseLine("Working with file [" + filename + "]")
+		valid = s.exists(filename) && isSpin2(filename)
+		if !valid {
+			s.report.error("File [" + filename + "] does not exist or is not a .spin2 file!")
+			s.abort = true
+			break
+		}
+		s.source = filename
+		s.outputs = nameOutputs(s.paths, filename, o)
+		if clash, found := s.outputs.overwrites(filename, s.resolve); found {
+			s.report.error("Output file [" + clash + "] would overwrite the source")
+			s.abort = true
+			break
+		}
+		if o.List {
+			s.report.verboseLine("* Write listing file: " + s.outputs.listing)
+		}
+		if o.Map {
+			s.report.verboseLine("* Write memory map file: " + s.outputs.mapFile)
+		}
+		if o.Obj {
+			s.report.verboseLine("* Write object file: " + s.outputs.object)
+		}
+	case requiresFilename:
+		if o.Verbose {
+			var shown *string
+			if named {
+				shown = &chosen
+			}
+			s.report.raw(argumentDump(o.Operands, s.args, o, shown))
+		}
+		s.report.error(errNoFilename)
+		s.abort = true
+	}
+
+	if !s.abort {
+		s.reportFolders(valid)
+	}
+	if !s.abort && valid && !showingHelp {
+		s.report.verboseLine("Compiling file [" + filename + "]")
+		return s.compile()
+	}
+	if !o.Quiet && !showingHelp {
+		if s.abort {
+			s.report.info("Aborted!")
+		} else {
+			s.report.info("Done")
+		}
+	}
+	if s.abort {
+		return 1
+	}
+	return 0
+}
+
+// chooseSource picks the source file from the arguments. named reports
+// whether there is one at all (it may be the empty string); ok is false
+// when more than one was given.
+//
+// The first operand is the source, unless a later one names a Spin file.
+// With no operand, the source may have been taken as one more value of a
+// list option (-D SYM file.spin2), so the -D, -U and -I values are
+// searched for a name ending in .spin2. No other option's value is
+// searched: the value of -o is never taken for the source.
+func (s *session) chooseSource() (filename string, named, ok bool) {
+	o := &s.opts
+	nonEmpty := 0
+	for _, a := range o.Operands {
+		if a != "" {
+			nonEmpty++
+		}
+	}
+	if nonEmpty > 1 {
+		return "", false, false
+	}
+	if len(o.Operands) > 0 {
+		filename, named = o.Operands[0], true
+	}
+	for _, a := range o.Operands {
+		if a != "" && strings.Contains(strings.ToLower(a), ".spin") {
+			filename, named = a, true
+		}
+	}
+	if named {
+		return filename, true, true
+	}
+	for _, values := range [][]string{o.Define, o.Undefine, o.Include} {
+		for _, v := range values {
+			if !isSpin2(v) {
+				continue
+			}
+			if named {
+				return "", false, false
+			}
+			filename, named = v, true
+		}
+	}
+	return filename, named, true
+}
+
+// reportModes announces the --regression, --log and --pass choices in
+// verbose output, each list in a fixed order whatever order they were
+// given in.
+func (s *session) reportModes() {
+	o := &s.opts
+	if o.Regression != nil {
+		s.report.verboseLine("MODE: Regression Testing- Gen Reports:")
+		s.verboseIf(slices.Contains(o.Regression, "preproc"), "  preProcessor Report")
+		s.verboseIf(slices.Contains(o.Regression, "resolver"), "  resolver Report")
+	}
+	if o.Log != nil {
+		all := slices.Contains(o.Log, "all")
+		s.report.verboseLine("MODE: Logging:")
+		for _, area := range []struct{ choice, name string }{
+			{"outline", "Outline"},
+			{"distiller", "Distiller"},
+			{"elementizer", "Elementizer"},
+			{"parser", "Parser"},
+			{"compiler", "Compile"},
+			{"resolver", "Resolver"},
+		} {
+			s.verboseIf(all || slices.Contains(o.Log, area.choice), "  "+area.name)
+		}
+		// "all" leaves the preprocessor out.
+		s.verboseIf(slices.Contains(o.Log, "preproc"), "  PreProcessor")
+	}
+	if o.Pass != nil {
+		s.report.verboseLine("MODE: End after:")
+		s.verboseIf(slices.Contains(o.Pass, "preprocess"), "  PreProcessing")
+		s.verboseIf(slices.Contains(o.Pass, "elementize"), "  Elementizer")
+		s.verboseIf(slices.Contains(o.Pass, "con-block"), "  ConBlocks")
+	}
+}
+
+func (s *session) verboseIf(cond bool, msg string) {
+	if cond {
+		s.report.verboseLine(msg)
+	}
+}
+
+// includeFolders returns the -I folders, each made absolute against the
+// working directory, leaving out any that is not an existing folder.
+func (s *session) includeFolders() []string {
+	var folders []string
+	for _, dir := range s.opts.Include {
+		abs := s.resolve(dir)
+		if info, err := os.Stat(abs); err == nil && info.IsDir() {
+			folders = append(folders, abs)
+		}
+	}
+	return folders
+}
+
+// symbols checks the -D or -U values and returns them in upper case. A
+// value that is the source file's name is skipped; a value that is not a
+// bare symbol name is reported and fails the run, and checking goes on.
+func (s *session) symbols(flag, label string, values []string, filename string, named bool) []string {
+	if values == nil {
+		return nil
+	}
+	s.report.verboseLine(label + " [" + strings.Join(values, ",") + "]")
+	var symbols []string
+	for _, v := range values {
+		if named && v == filename {
+			continue
+		}
+		switch {
+		case strings.Contains(v, "="):
+			bare, _, _ := strings.Cut(v, "=")
+			s.report.error(fmt.Sprintf("%s %s is not supported; %s takes a presence-only symbol name (use %s %s)",
+				flag, v, flag, flag, bare))
+			s.abort = true
+		case !isSymbolName(v):
+			shown := v
+			if shown == "" {
+				shown = `""`
+			}
+			s.report.error(flag + " " + shown + " is not a valid preprocessor symbol name")
+			s.abort = true
+		default:
+			symbols = append(symbols, strings.ToUpper(v))
+		}
+	}
+	return symbols
+}
+
+// reportFolders writes, in verbose output, the folders the build uses and
+// what each is for, and the Go runtime the compiler runs on.
+func (s *session) reportFolders(haveSource bool) {
+	wkg := s.workDir
+	if haveSource {
+		wkg = s.paths.Dir(s.source)
+	}
+	cacheDir := s.opts.CacheDir
+	if cacheDir == "" {
+		cacheDir = defaultCacheDir
+	}
+	cacheState := "off"
+	if s.opts.Cache || s.opts.CacheVerify {
+		cacheState = "on"
+	}
+	s.report.verboseLine("")
+	s.report.verboseLine("wkg dir [" + wkg + "] (searched 1st for OBJ and FILE)")
+	s.report.verboseLine("lib dir [" + s.resolve("lib") + "] (searched 2nd for OBJ and FILE)")
+	s.report.verboseLine("inc dir [" + strings.Join(s.includes, ",") + "] (searched 3rd for OBJ and FILE, 1st for #include)")
+	s.report.verboseLine("cache dir [" + s.resolve(cacheDir) + "] (object cache " + cacheState + ")")
+	s.report.verboseLine("")
+	s.report.verboseLine("Go version: " + runtime.Version())
+}
+
+// compile builds the source. The compiler is not implemented yet, so every
+// build that gets this far fails here.
+func (s *session) compile() int {
+	_, _ = fmt.Fprintf(s.env.Stderr, "%s: compiler not implemented yet\n", programName)
+	return 1
+}
+
+// exists reports whether name, relative to the working directory, is an
+// existing file or folder.
+func (s *session) exists(name string) bool {
+	if name == "" {
+		return false
+	}
+	_, err := os.Stat(s.resolve(name))
+	return err == nil
+}
+
+// isSymbolName reports whether s is a name a preprocessor conditional can
+// test: a letter or underscore, then letters, digits and underscores.
+func isSymbolName(s string) bool {
+	for i, c := range []byte(s) {
+		letter := ('A' <= c && c <= 'Z') || ('a' <= c && c <= 'z') || c == '_'
+		if !letter && (i == 0 || c < '0' || c > '9') {
+			return false
+		}
+	}
+	return s != ""
+}
+
+// isSpin2 reports whether name ends in .spin2, in any case.
+func isSpin2(name string) bool {
+	return strings.HasSuffix(strings.ToLower(name), ".spin2")
+}
+
+// buildDate is the banner's build date: the day, in UTC, the source was
+// committed, or "unknown".
+func buildDate(built time.Time) string {
+	if built.IsZero() {
+		return "unknown"
+	}
+	return built.UTC().Format(time.DateOnly)
+}

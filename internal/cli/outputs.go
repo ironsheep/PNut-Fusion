@@ -1,0 +1,146 @@
+package cli
+
+import (
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+
+	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+)
+
+// outputFiles names every file a build of one source can write, as the
+// user sees them: derived from the source name as it was typed, with Node's
+// path rules for the platform.
+type outputFiles struct {
+	listing string // .lst; every other name derives from it
+	mapFile string // .map
+	flash   string // .flash
+	object  string // .obj
+	binary  string // .bin, .binary with -a, or the -o name
+}
+
+// nameOutputs names the outputs of building source. Each name is the
+// listing name with its extension replaced; -o names the binary instead,
+// relative to the listing's folder unless it is absolute.
+//
+// Only the extension of the last path element is replaced, whatever its
+// case, so an upper-case "OK.SPIN2" gives "OK.lst" rather than itself, and
+// a folder named "x.spin2dir" is left alone.
+func nameOutputs(paths jsstr.Flavor, source string, opts *cmdline.Options) outputFiles {
+	listing := withExtension(paths, source, ".lst")
+	suffix := ".bin"
+	if opts.AltBin {
+		suffix = ".binary"
+	}
+	binary := withExtension(paths, listing, suffix)
+	if opts.Output != "" {
+		binary = opts.Output
+		if !paths.IsAbs(binary) {
+			binary = paths.Join(paths.Dir(listing), binary)
+		}
+	}
+	return outputFiles{
+		listing: listing,
+		mapFile: withExtension(paths, listing, ".map"),
+		flash:   withExtension(paths, listing, ".flash"),
+		object:  withExtension(paths, listing, ".obj"),
+		binary:  binary,
+	}
+}
+
+// withExtension is p with the extension of its last element, as Ext finds
+// it, replaced by ext.
+func withExtension(paths jsstr.Flavor, p, ext string) string {
+	return p[:len(p)-len(paths.Ext(p))] + ext
+}
+
+// removalOrder lists the outputs in the order a failed build removes them.
+func (o outputFiles) removalOrder() []string {
+	return []string{o.listing, o.mapFile, o.flash, o.object, o.binary}
+}
+
+// overwrites returns the first output, in removal order, that is the same
+// file as source, where resolve turns a name into an absolute path.
+func (o outputFiles) overwrites(source string, resolve func(string) string) (string, bool) {
+	src := resolve(source)
+	for _, name := range o.removalOrder() {
+		if resolve(name) == src {
+			return name, true
+		}
+	}
+	return "", false
+}
+
+// artifacts are the bytes a build produced, one per output kind; nil for
+// an output the build did not produce.
+type artifacts struct {
+	object, listing, mapFile, binary, flash []byte
+}
+
+// writeOutputs writes the build's artifacts to their files, in the order
+// pnut-ts writes them: object, listing, map, binary, flash. Each write is
+// announced with its name and, for the object, binary and flash images,
+// its size. The first write that fails stops the rest.
+func (s *session) writeOutputs(names outputFiles, a artifacts) error {
+	for _, out := range []struct {
+		name     string
+		data     []byte
+		showSize bool
+	}{
+		{names.object, a.object, true},
+		{names.listing, a.listing, false},
+		{names.mapFile, a.mapFile, false},
+		{names.binary, a.binary, true},
+		{names.flash, a.flash, true},
+	} {
+		if out.data == nil {
+			continue
+		}
+		if err := os.WriteFile(s.resolve(out.name), out.data, 0o644); err != nil {
+			return err
+		}
+		msg := "Wrote " + out.name
+		if out.showSize {
+			msg += fmt.Sprintf(" (%d bytes)", len(out.data))
+		}
+		s.report.info(msg)
+	}
+	return nil
+}
+
+// removeOutputs deletes what a failed build may have left behind, so no
+// stale output from an earlier build survives to look current. Nothing is
+// removed until the source has resolved: a run naming a missing source owns
+// no outputs. The source itself is never removed, whatever an output is
+// named, and neither is a folder.
+func (s *session) removeOutputs() {
+	if s.outputs.listing == "" {
+		return
+	}
+	source := s.resolve(s.source)
+	for _, name := range s.outputs.removalOrder() {
+		path := s.resolve(name)
+		if path == source {
+			continue
+		}
+		info, err := os.Lstat(path)
+		if err != nil || info.IsDir() {
+			continue
+		}
+		s.report.verboseLine("* Build failed, removing " + name)
+		if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			s.report.error(err.Error())
+		}
+	}
+}
+
+// resolve makes name, relative to the working directory, absolute.
+func (s *session) resolve(name string) string {
+	if filepath.IsAbs(name) {
+		return filepath.Clean(name)
+	}
+	return filepath.Join(s.workDir, name)
+}
