@@ -505,6 +505,62 @@ const (
 	StructDefinitionsLimit Error = "Data structure-definitions limit exceeded"
 )
 
+// Texts of the OBJ blocks and of linking the objects they name.
+const (
+	// ExpectedUniqueObjectName is an OBJ block line that starts with
+	// something other than a new name.
+	ExpectedUniqueObjectName Error = "Expected a unique object name"
+	// ObjectCountRange is an OBJ instance count outside 1 to 255.
+	ObjectCountRange Error = "Object count must be from 1 to 255"
+	// ObjectInstancesLimit is the 1025th OBJ instance.
+	ObjectInstancesLimit Error = "Limit of 1024 OBJ instances exceeded"
+	// ObjectFilesLimit is the 256th OBJ declaration. PNut's text says 32
+	// although its limit is 255.
+	ObjectFilesLimit Error = "Limit of 32 unique objects exceeded"
+	// ExpectedOverrideName is an OBJ constant override that does not start
+	// with a new name.
+	ExpectedOverrideName Error = "Expected a symbol (m190)"
+	// ObjectParamsLimit is the 17th constant override of an OBJ line.
+	ObjectParamsLimit Error = "Too many object parameters"
+	// ObjectNesting is an object declared 16 levels below the top.
+	ObjectNesting Error = "Object nesting exceeds 16 levels - illegal circular reference may exist"
+	// ObjectVarSpace is the variables of an object and its child instances
+	// asking for more than the variable space there is.
+	ObjectVarSpace Error = "Too much variable space is declared (m603)"
+	// StructImportLimit is a child's structure that has no room in the
+	// parent's 4096 structure definitions.
+	StructImportLimit Error = "Limit of 4096 data structure definitions exceeded (m621)"
+	// ProgramTooLarge is an object image that outgrows the 24 MB buffer.
+	ProgramTooLarge Error = "Program exceeds 24576KB (m491)"
+	// ChildObjectsTooLarge is the child objects kept for a program, or
+	// the copies a parent takes of its children, outgrowing the 24 MB
+	// buffer they are kept in.
+	ChildObjectsTooLarge Error = "Child Object exceeds 24576KB (m490)"
+	// ObjectDataTooLarge is the distinct objects of a program adding up to
+	// more than 24 MB.
+	ObjectDataTooLarge Error = "OBJ data exceeds 24576k limit (m691)"
+)
+
+// CannotFind is an OBJ file that no folder searched has.
+func CannotFind(name string) Error { return Error("Cannot find " + name) }
+
+// PasmObject is an OBJ file that is a PASM file, which cannot be an object.
+func PasmObject(name string) Error {
+	return Error(name + " is a PASM file and cannot be used as a Spin2 object")
+}
+
+// InvalidObjectImage is an object file that does not hold what an object
+// file does.
+func InvalidObjectImage(name string) Error {
+	return Error("Invalid object image found for file: " + name)
+}
+
+// UnknownInterfaceType is an interface entry of an object file whose type
+// no entry has.
+func UnknownInterfaceType(kind int, name string) Error {
+	return Error("ERROR[INTERNAL]: failed to decode object symbol type (" + strconv.Itoa(kind) + ") for [" + name + "]")
+}
+
 // StructRecordMissing is a structure id with no record. Every structure
 // name has one.
 func StructRecordMissing(id uint32) Error {

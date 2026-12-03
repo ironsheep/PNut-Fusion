@@ -1,0 +1,83 @@
+package cli
+
+import (
+	"slices"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
+)
+
+// objectFiles supplies the object files of OBJ blocks to a compile: it finds
+// each in the folders an object is searched for, and reads and preprocesses it
+// as the source was. A file is one document of the build, however many OBJ
+// lines name it, and is lexed once.
+type objectFiles struct {
+	s      *session
+	tokens map[string][]token.Token // by the document's path
+}
+
+func newObjectFiles(s *session) *objectFiles {
+	return &objectFiles{s: s, tokens: make(map[string][]token.Token)}
+}
+
+// Find returns where the object file called name is: in the folder of the
+// source, then the library folder, then the include folders.
+func (f *objectFiles) Find(name string) (string, bool) {
+	s := f.s
+	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
+	return source.Locate(source.Object, roots, name, s.exists)
+}
+
+// Load returns the object file at spec, preprocessed. A file the build has
+// read already, as an object or as an include, is that document and is not
+// read again. A file that fails to preprocess has said why, and ends the
+// build.
+func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
+	s := f.s
+	tree := source.Tree{Root: s.workDir}
+	path := tree.Resolve(spec)
+	doc, known := s.registry.Lookup(path)
+	var exports []string
+	if !known {
+		lines, err := tree.Load(spec)
+		if err != nil {
+			lines = []string{""} // a file that cannot be read is empty
+		}
+		res := preproc.Run(lines, preproc.Env{
+			File:        spec,
+			Tree:        tree,
+			Registry:    s.registry,
+			Version:     s.env.Version,
+			Debug:       s.opts.Debug,
+			Clock:       s.env.Clock,
+			Defines:     slices.Concat(s.defines, s.exports),
+			Undefines:   s.undefines,
+			IncludeDirs: s.includes,
+		})
+		for _, d := range res.Diagnostics {
+			s.report.diagnostic(d)
+		}
+		if !s.writeReports(res.Docs) || res.Err != nil {
+			return compile.ObjectSource{}, compile.ErrReported
+		}
+		s.registry.Add(res.Doc)
+		s.exports = append(s.exports, res.Exports...)
+		doc, exports = res.Doc, res.Exports
+	}
+	return compile.ObjectSource{
+		Name:    doc.Base,
+		Exports: exports,
+		Lex: func() ([]token.Token, error) {
+			if toks, ok := f.tokens[path]; ok {
+				return toks, nil
+			}
+			toks, err := token.Lex(doc)
+			if err == nil {
+				f.tokens[path] = toks
+			}
+			return toks, err
+		},
+	}, nil
+}

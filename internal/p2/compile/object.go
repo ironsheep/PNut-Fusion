@@ -41,6 +41,10 @@ type object struct {
 	// and DAT: its image is its DAT bytes alone.
 	pasmMode bool
 
+	// instances is the child instances the OBJ blocks made: the pairs of
+	// longs that start the image.
+	instances int
+
 	// block is the kind of block being compiled, which decides what an
 	// expression may use: no $ in CON and OBJ, registers in CON.
 	block blockKind

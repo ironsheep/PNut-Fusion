@@ -6,7 +6,6 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
-	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
@@ -22,10 +21,43 @@ type Result struct {
 // Object is the object file of the program as the compiler writes it.
 func (r *Result) Object() []byte { return r.Program.Object }
 
-// Compile compiles the top object, whose tokens are toks. A compile error
-// is returned as an *Error; a compile that reaches a part of the language
-// not yet compiled ends with ErrUnbuilt.
+// Compile compiles the top object, whose tokens are toks, and the objects
+// its OBJ blocks name, which the session's Objects supply. A compile error is
+// returned as an *Error; a compile that reaches a part of the language not
+// yet compiled ends with ErrUnbuilt.
 func (s *Session) Compile(toks []token.Token) (*Result, error) {
+	if s.opts.Debug || s.opts.Flash {
+		return s.compileUnbuilt(toks)
+	}
+	b, removed, err := s.compileTree(toks)
+	if err != nil {
+		return nil, err
+	}
+	o := b.o
+	if o.pasmMode {
+		return o.result()
+	}
+	prog := compose.Program{Object: b.file, Spin: true, Clock: o.clock}
+	img, err := compose.Build(prog)
+	if err != nil {
+		return nil, o.cur.at(err)
+	}
+	return &Result{
+		Program: prog,
+		Image:   img,
+		Listing: listing.Listing{
+			Symbols:      o.listingSymbols(),
+			XinFreq:      o.clock.XinFreq,
+			Image:        b.file[8 : 8+b.program],
+			RemovedBytes: removed,
+			VarBytes:     o.varSize,
+		},
+	}, nil
+}
+
+// compileUnbuilt compiles the top object as far as a DEBUG or flash build
+// is built, which is through its VAR blocks.
+func (s *Session) compileUnbuilt(toks []token.Token) (*Result, error) {
 	o, err := s.compileConStage(toks, true)
 	if err != nil {
 		return nil, err
@@ -35,16 +67,7 @@ func (s *Session) Compile(toks []token.Token) (*Result, error) {
 			return nil, o.cur.at(err)
 		}
 	}
-	if s.opts.Debug || s.opts.Flash || o.hasObjBlock() {
-		return nil, ErrUnbuilt
-	}
-	if o.pasmMode {
-		if err := o.compileDat(); err != nil {
-			return nil, err
-		}
-		return o.result()
-	}
-	return o.compileSpin()
+	return nil, ErrUnbuilt
 }
 
 // CompileCon compiles the top object, whose tokens are toks, as far as its
@@ -59,7 +82,7 @@ func (s *Session) CompileCon(toks []token.Token) error {
 // compileConStage starts the compile of the object whose tokens are toks
 // and runs it through its CON blocks: the first CON pass, the reading of
 // its data files when files is set, the clock setting, the last CON pass,
-// and the download and DEBUG settings.
+// and the download and DEBUG settings. It leaves out the object's OBJ blocks.
 func (s *Session) compileConStage(toks []token.Token, files bool) (*object, error) {
 	o, err := newObject(s, toks)
 	if err != nil {
@@ -74,63 +97,28 @@ func (s *Session) compileConStage(toks []token.Token, files bool) (*object, erro
 			return nil, err
 		}
 	}
-	cfg, err := o.clockSetting(s.opts.Debug)
-	if err != nil {
-		return nil, err
-	}
-	o.clock = cfg
-	if err := o.conSecond(); err != nil {
-		return nil, o.cur.at(err)
-	}
-	if err := o.bauds(); err != nil {
-		return nil, err
-	}
-	if err := o.debugEnables(); err != nil {
+	if err := o.conLast(); err != nil {
 		return nil, err
 	}
 	return o, nil
 }
 
-// compileSpin compiles an object with methods: the method table, the DAT
-// blocks after it, the methods, and the image's header and interface.
-func (o *object) compileSpin() (*Result, error) {
-	o.memo.clear()
-	if err := o.methodTable(); err != nil {
-		return nil, o.cur.at(err)
-	}
-	if err := o.compileDat(); err != nil {
-		return nil, err
-	}
-	if err := o.compileMethods(); err != nil {
-		return nil, o.cur.at(err)
-	}
-	codeSize := o.compileFinal()
-	prog := compose.Program{Object: o.image.bytes(), Spin: true, Clock: o.clock}
-	img, err := compose.Build(prog)
+// conLast runs the object's compile from the clock setting on through its
+// CON blocks: the clock setting, the last CON passes, and the download and
+// DEBUG settings.
+func (o *object) conLast() error {
+	cfg, err := o.clockSetting(o.s.opts.Debug)
 	if err != nil {
-		return nil, o.cur.at(err)
+		return err
 	}
-	return &Result{
-		Program: prog,
-		Image:   img,
-		Listing: listing.Listing{
-			Symbols:  o.listingSymbols(),
-			XinFreq:  o.clock.XinFreq,
-			Image:    prog.Object[8 : 8+codeSize],
-			VarBytes: o.varSize,
-		},
-	}, nil
-}
-
-// hasObjBlock reports whether the object has an OBJ block: child objects
-// are not compiled yet.
-func (o *object) hasObjBlock() bool {
-	for _, t := range o.cur.toks {
-		if t.Type == spin2.TypeBlock && spin2.Block(t.Value) == spin2.BlockObj {
-			return true
-		}
+	o.clock = cfg
+	if err := o.conSecond(); err != nil {
+		return o.cur.at(err)
 	}
-	return false
+	if err := o.bauds(); err != nil {
+		return err
+	}
+	return o.debugEnables()
 }
 
 // result is the program a PASM-only object is: its object file is its

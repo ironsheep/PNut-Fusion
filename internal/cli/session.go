@@ -386,6 +386,9 @@ func (s *session) compile() int {
 		_, _ = fmt.Fprintf(s.env.Stderr, "%s: %v\n", programName, err)
 		return 1
 	}
+	if errors.Is(err, compile.ErrReported) {
+		return 1
+	}
 	if err != nil {
 		s.report.diagnostic(s.diagnostic(err))
 		return 1
@@ -422,6 +425,7 @@ func (s *session) compiler() *compile.Session {
 		Flash:    s.opts.FlashFile,
 		Defined:  slices.Concat(s.defines, s.exports),
 		DataFile: s.dataFile,
+		Objects:  newObjectFiles(s),
 	})
 	return cs
 }

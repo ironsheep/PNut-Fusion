@@ -1,0 +1,236 @@
+// Package distill removes the duplicate child objects from a linked image of
+// objects, as PNut and OpenSpin do.
+//
+// A parent's image holds a full copy of the program of each child instance
+// declaration, and each of those copies holds its own children's. The
+// distiller finds the objects whose bytes and children are the same and
+// keeps one of each, then lays the survivors out again and points every
+// child table at them. The order it works in decides which copy survives and
+// so where each object lies in the result, which the image's bytes show.
+//
+// The algorithm is the same for every target. What differs is how an object's
+// tables are laid out, which a target describes with a Layout.
+package distill
+
+import (
+	"bytes"
+	"errors"
+	"fmt"
+)
+
+// ErrTruncated is an object that runs past the end of the image.
+var ErrTruncated = errors.New("object runs past the end of the image")
+
+// Object is what the distiller needs to know of one object in an image.
+type Object struct {
+	// Subs is the number of child instances the object holds.
+	Subs int
+	// Span is the bytes the object takes in the image, up to where the next
+	// object may start: what is compared, and what is moved. A target pads
+	// it to whatever its objects are aligned to.
+	Span int
+}
+
+// Layout describes where a target keeps the tables the distiller reads and
+// rewrites. The offset of an object is where its program part starts in the
+// image; the offset of one of its children is relative to the object's own.
+//
+// A P2 layout reads longs: a table of child instances, a pair of longs each,
+// leads the object, and the offset is the first of the pair (see
+// internal/p2/objlayout). A P1 layout reads 16-bit words, as OpenSpin does:
+// the object's length is the word at its start, which is its Span; the byte
+// at 3 counts its child objects; the byte at 2 is the index, in longs, of the
+// list of their offsets; and each offset is a word, in a long of its own.
+type Layout interface {
+	// Object reads the tables of the object at offset in img.
+	Object(img []byte, offset int) (Object, error)
+	// SubOffset reads the offset of the program of child i of the object at
+	// offset, relative to the object.
+	SubOffset(img []byte, offset, i int) (int, error)
+	// SetSubOffset writes the offset of the program of child i of the object
+	// at offset, relative to the object. The offset 0 clears it.
+	SetSubOffset(img []byte, offset, i, rel int)
+}
+
+// complete marks, in a record's list of child ids, a child whose duplicates
+// have all been found.
+const complete = 0x80000000
+
+// record is one object of the image.
+type record struct {
+	id     uint32
+	offset int // where the object lies in the image being worked on
+	span   int // the object's bytes
+	subIDs []uint32
+}
+
+// Image returns img with its duplicate objects removed, and the number of
+// bytes that saved. The root object starts at offset 0 of img, and layout
+// reads the objects.
+func Image(layout Layout, img []byte) ([]byte, int, error) {
+	d := &distiller{layout: layout, work: append([]byte(nil), img...)}
+	if _, err := d.build(0, 0, 1); err != nil {
+		return nil, 0, err
+	}
+	d.scrub()
+	for d.eliminate() {
+	}
+	out, err := d.rebuild()
+	if err != nil {
+		return nil, 0, err
+	}
+	if err := d.reconnect(out, 0, make(map[int]bool)); err != nil {
+		return nil, 0, err
+	}
+	return out, len(img) - len(out), nil
+}
+
+type distiller struct {
+	layout Layout
+	work   []byte
+	list   []*record
+}
+
+// build lists the object at offset and, after it, the objects below it, each
+// object before the objects it holds. id is the object's id and next the id
+// the first of its children takes; build returns the next id to hand out.
+func (d *distiller) build(id uint32, offset int, next uint32) (uint32, error) {
+	o, err := d.layout.Object(d.work, offset)
+	if err != nil {
+		return 0, err
+	}
+	if o.Span < 0 || offset+o.Span > len(d.work) {
+		return 0, ErrTruncated
+	}
+	r := &record{id: id, offset: offset, span: o.Span}
+	for i := range o.Subs {
+		r.subIDs = append(r.subIDs, next+uint32(i))
+	}
+	d.list = append(d.list, r)
+	next += uint32(o.Subs)
+	for i := range o.Subs {
+		rel, err := d.layout.SubOffset(d.work, offset, i)
+		if err != nil {
+			return 0, err
+		}
+		if next, err = d.build(r.subIDs[i], offset+rel, next); err != nil {
+			return 0, err
+		}
+	}
+	return next, nil
+}
+
+// scrub clears the child offsets of every object, so that two objects with
+// the same bytes compare equal wherever their children lie. Whatever else a
+// child table holds stays.
+func (d *distiller) scrub() {
+	for _, r := range d.list {
+		for i := range r.subIDs {
+			d.layout.SetSubOffset(d.work, r.offset, i, 0)
+		}
+	}
+}
+
+// eliminate removes one object that a later object duplicates, and reports
+// whether it found one. The earliest object whose children are all settled
+// is taken, and the first later object equal to it kept in its place.
+func (d *distiller) eliminate() bool {
+	for m, match := range d.list {
+		if !match.settled() {
+			continue
+		}
+		for _, search := range d.list[m+1:] {
+			if !d.equivalent(match, search) {
+				continue
+			}
+			d.replace(match.id, search.id)
+			d.list = append(d.list[:m], d.list[m+1:]...)
+			return true
+		}
+	}
+	return false
+}
+
+// settled reports whether every child of the object is flagged complete.
+// An object with no children is.
+func (r *record) settled() bool {
+	for _, id := range r.subIDs {
+		if id&complete == 0 {
+			return false
+		}
+	}
+	return true
+}
+
+// equivalent reports whether two objects have the same span, the same
+// children, and the same bytes over it.
+func (d *distiller) equivalent(a, b *record) bool {
+	if a.span != b.span || len(a.subIDs) != len(b.subIDs) {
+		return false
+	}
+	for i := range a.subIDs {
+		if a.subIDs[i] != b.subIDs[i] {
+			return false
+		}
+	}
+	return bytes.Equal(d.work[a.offset:a.offset+a.span], d.work[b.offset:b.offset+b.span])
+}
+
+// replace points every child reference to oldID, or to newID, at newID,
+// flagged complete.
+func (d *distiller) replace(oldID, newID uint32) {
+	for _, r := range d.list {
+		for i, id := range r.subIDs {
+			if id&^complete == oldID || id&^complete == newID {
+				r.subIDs[i] = newID | complete
+			}
+		}
+	}
+}
+
+// rebuild lays the surviving objects out in list order, and moves each
+// record to its new place.
+func (d *distiller) rebuild() ([]byte, error) {
+	var out []byte
+	for _, r := range d.list {
+		if r.offset+r.span > len(d.work) {
+			return nil, fmt.Errorf("ERROR[INTERNAL] object at %d runs past the end of the image", r.offset)
+		}
+		out = append(out, d.work[r.offset:r.offset+r.span]...)
+		r.offset = len(out) - r.span
+	}
+	return out, nil
+}
+
+// reconnect writes, into the child table of the object at list index i and,
+// below it, of each of its children, the offset of each child's program
+// relative to the object. An object shared by several parents is visited
+// from each, which writes the same bytes again, so it is visited once.
+func (d *distiller) reconnect(out []byte, i int, seen map[int]bool) error {
+	if seen[i] {
+		return nil
+	}
+	seen[i] = true
+	r := d.list[i]
+	for s, sub := range r.subIDs {
+		at := d.index(sub &^ complete)
+		if at < 0 {
+			return fmt.Errorf("ERROR[INTERNAL] failed to locate Object Id %d in list", sub&^complete)
+		}
+		d.layout.SetSubOffset(out, r.offset, s, d.list[at].offset-r.offset)
+		if err := d.reconnect(out, at, seen); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// index is the list index of the object with the given id, or -1.
+func (d *distiller) index(id uint32) int {
+	for i, r := range d.list {
+		if r.id&^complete == id {
+			return i
+		}
+	}
+	return -1
+}

@@ -1,0 +1,343 @@
+package compile
+
+import (
+	"errors"
+
+	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/objtree"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/objlayout"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+)
+
+// objStackLimit is the levels of objects a program nests, the top object's
+// among them.
+const objStackLimit = 16
+
+// built is a compiled object.
+type built struct {
+	o *object
+	// file is the object file, which a parent links. Nil for a PASM object,
+	// whose image is the program.
+	file []byte
+	// program is the bytes of the file's program part.
+	program int
+}
+
+// compileTree compiles the top object, whose tokens are toks, and the objects
+// its OBJ blocks name, and returns it and the bytes the distillers removed
+// from the images of all of them: PNut's total of the duplicate objects
+// removed, which the listing reports.
+func (s *Session) compileTree(toks []token.Token) (*built, int, error) {
+	top := ObjectSource{Lex: func() ([]token.Token, error) { return toks, nil }}
+	return objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, objStackLimit)
+}
+
+// treeTarget is the P2 compile of the objects of a tree. Each object is
+// compiled by a state of its own, and returns what it made; what a parent
+// takes of its children is the files they return. PNut compiles an object's
+// first pass again after its children, to the same result; one pass here
+// takes its place.
+type treeTarget struct{ s *Session }
+
+// Load loads the file an OBJ declaration names, from the registry the
+// includes are loaded from, and notes the preprocessor symbols it exported.
+func (t treeTarget) Load(d objDecl) (ObjectSource, error) {
+	src, err := t.s.opts.Objects.Load(d.spec)
+	if err != nil {
+		return ObjectSource{}, err
+	}
+	t.s.exported = append(t.s.exported, src.Exports...)
+	return src, nil
+}
+
+// TooDeep is the error of a declaration past the levels objects nest to, at
+// the end of the last object compiled.
+func (t treeTarget) TooDeep() error {
+	return &Error{Msg: string(errtext.ObjectNesting), Pos: t.s.parserAt}
+}
+
+// Begin is the first part of an object's compile, before its children's: the
+// CON blocks' first passes, the OBJ declarations, and the FILE names. d
+// carries the constants the parent sets for the object.
+func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[objDecl, *built], error) {
+	s := t.s
+	toks, err := src.Lex()
+	if err != nil {
+		return nil, err
+	}
+	o, err := newObject(s, toks)
+	if err != nil {
+		return nil, err
+	}
+	o.overrides = d.overrides
+	o.determinePasmMode()
+	if err := o.conFirst(); err != nil {
+		return nil, o.cur.at(err)
+	}
+	decls, err := o.objBlocksID()
+	if err != nil {
+		return nil, o.cur.at(err)
+	}
+	if err := o.preloadFiles(); err != nil {
+		return nil, err
+	}
+	s.parserAt = o.eofPos()
+	if o.pasmMode && depth > 0 {
+		return nil, o.atEOF(errtext.PasmObject(src.Name))
+	}
+	return &objUnit{o: o, decls: decls}, nil
+}
+
+// objUnit is an object between its passes.
+type objUnit struct {
+	o     *object
+	decls []objDecl
+	// children are the object files of the declared children, read.
+	children []objfile.File
+}
+
+// Children returns the declarations of the object's OBJ blocks.
+func (u *objUnit) Children() []objDecl { return u.decls }
+
+// Adopt takes the compiled children: a copy of each must fit the buffer PNut
+// keeps them in, and the object's FILE data then loads into the buffer for it,
+// after them. The interfaces of the children are then entered in the
+// object's names.
+func (u *objUnit) Adopt(children []*built) error {
+	o := u.o
+	o.s.parserAt = o.eofPos()
+	files := make([][]byte, len(children))
+	offset := 0
+	for i, c := range children {
+		files[i] = c.file
+		if err := o.s.copies.ensureFits("GlbObjData", offset, len(c.file)); err != nil {
+			return o.atEOF(err)
+		}
+		offset += len(c.file)
+	}
+	if err := o.loadFiles(); err != nil {
+		return o.atEOF(err)
+	}
+	var err error
+	u.children, err = o.importChildren(u.decls, files)
+	return err
+}
+
+// Finish is the second part of the object's compile: the last of its CON
+// blocks, and VAR, DAT and the methods, then the link of its children and the
+// image. It returns the object and the bytes its own distilling removed, and
+// deposits the object file where the object's parents find it.
+func (u *objUnit) Finish() (*built, int, error) {
+	o := u.o
+	if err := o.conLast(); err != nil {
+		return nil, 0, err
+	}
+	if o.pasmMode {
+		if err := o.compileDat(); err != nil {
+			return nil, 0, err
+		}
+		return &built{o: o}, 0, nil
+	}
+	if err := o.varBlocks(); err != nil {
+		return nil, 0, o.cur.at(err)
+	}
+	b, removed, err := o.compileSpin(u.children)
+	if err != nil {
+		return nil, 0, err
+	}
+	o.s.parserAt = o.eofPos()
+	if err := o.s.children.deposit(b.file); err != nil {
+		return nil, 0, o.atEOF(err)
+	}
+	return b, removed, nil
+}
+
+// eofPos is the position of the end of the object's file.
+func (o *object) eofPos() token.Pos { return o.cur.toks[len(o.cur.toks)-1].Pos }
+
+// atEOF gives err the position of the end of the object's file, where PNut
+// has its source position when it finds an error between its passes.
+func (o *object) atEOF(err error) error {
+	var e *Error
+	if errors.As(err, &e) {
+		return err
+	}
+	return &Error{Msg: err.Error(), Pos: o.eofPos()}
+}
+
+// compileSpin compiles an object with methods: the method table, the DAT
+// blocks after it, the methods, the children's programs after them, and the
+// image's header and interface.
+// It also returns the bytes its distilling removed from the image.
+func (o *object) compileSpin(children []objfile.File) (*built, int, error) {
+	o.memo.clear()
+	if err := o.methodTable(); err != nil {
+		return nil, 0, o.cur.at(err)
+	}
+	if err := o.compileDat(); err != nil {
+		return nil, 0, err
+	}
+	if err := o.compileMethods(); err != nil {
+		return nil, 0, o.cur.at(err)
+	}
+	if err := o.linkChildren(children); err != nil {
+		return nil, 0, err
+	}
+	removed, err := o.distill()
+	if err != nil {
+		return nil, 0, o.atEOF(err)
+	}
+	file, program, err := o.compileFinal()
+	if err != nil {
+		return nil, 0, o.atEOF(err)
+	}
+	return &built{o: o, file: file, program: program}, removed, nil
+}
+
+// importChildren reads the object files of the declared children, enters
+// what each names in the object's own names, and returns the files read. A
+// child's constant, structure or method is the object's own name for it
+// under the child's id. A structure becomes one of the object's own, with
+// an id after the ones before it.
+func (o *object) importChildren(decls []objDecl, files [][]byte) ([]objfile.File, error) {
+	out := make([]objfile.File, len(decls))
+	for id, d := range decls {
+		invalid := &Error{Msg: string(errtext.InvalidObjectImage(jsstr.Base(d.spec, ""))), Pos: d.pos}
+		f, err := objfile.Parse(files[id])
+		if unknown, ok := errors.AsType[*objfile.UnknownKindError](err); ok {
+			return nil, &Error{Msg: string(errtext.UnknownInterfaceType(unknown.Kind, jsstr.Base(d.spec, ""))), Pos: d.pos}
+		} else if err != nil {
+			return nil, invalid
+		}
+		tables, err := objlayout.Read(f.Program, 0)
+		if err != nil {
+			return nil, invalid
+		}
+		method := tables.Subs * 2
+		for _, e := range f.Interface {
+			switch e.Kind {
+			case objfile.ConInt, objfile.ConFloat:
+				typ := spin2.TypeObjConInt
+				if e.Kind == objfile.ConFloat {
+					typ = spin2.TypeObjConFloat
+				}
+				o.main.Add(e.Name, id, symbol{Type: typ, Value: e.Value})
+			case objfile.ConStruct:
+				if len(o.structRecords) >= maxStructures {
+					return nil, o.atLineOne(errtext.StructImportLimit)
+				}
+				rec, ok := parseStructRecord(e.Record)
+				if !ok {
+					return nil, invalid
+				}
+				if err := o.structEnter(len(e.Record)); err != nil {
+					return nil, o.atEOF(err)
+				}
+				o.main.Add(e.Name, id, symbol{Type: spin2.TypeObjConStruct, Value: o.addStruct(rec)})
+			case objfile.Pub:
+				if e.Params > methodParamsLimit || e.Results > methodResultsLimit {
+					return nil, invalid
+				}
+				o.main.Add(e.Name, id, symbol{
+					Type:  spin2.TypeObjPub,
+					Value: uint32(e.Params)<<24 | uint32(e.Results)<<20 | uint32(method),
+				})
+				method++
+			}
+		}
+		out[id] = f
+	}
+	return out, nil
+}
+
+// atLineOne gives err the first line of the object's file, where PNut
+// reports an error it finds with its source position cleared.
+func (o *object) atLineOne(err error) error {
+	return &Error{Msg: err.Error(), Pos: token.Pos{File: o.cur.toks[0].Pos.File, Line: 1}}
+}
+
+// linkChildren appends the programs of the declared children to the object's
+// image, each at a long, and fills the object's table of child instances: for
+// each instance, the offset of its child's program and the offset of its
+// variables, which follow the object's own, each instance after the one before.
+func (o *object) linkChildren(children []objfile.File) error {
+	for o.image.offset()&3 != 0 {
+		o.image.put(0)
+	}
+	at := make([]int, len(children))
+	for i, f := range children {
+		at[i] = o.image.offset()
+		if err := imageFull(at[i] + len(f.Program)); err != nil {
+			return o.atEOF(err)
+		}
+		o.image.putAll(f.Program)
+	}
+	for k := range o.instances {
+		entry := k * 8
+		file := int(o.image.readLong(entry))
+		o.image.replaceLong(entry, uint32(at[file]))
+		o.image.replaceLong(entry+4, uint32(o.varSize))
+		if o.varSize += int(children[file].VarSize); o.varSize > objSizeLimit {
+			return o.atEOF(errtext.ObjectVarSpace)
+		}
+	}
+	return nil
+}
+
+// distill removes the duplicate objects from the object's image, and
+// returns the bytes that took out.
+func (o *object) distill() (int, error) {
+	img, saved, err := distill.Image(objlayout.Layout{}, o.image.bytes())
+	if err != nil {
+		return 0, err
+	}
+	o.image = objImage{}
+	o.image.putAll(img)
+	return saved, nil
+}
+
+// compileFinal ends a Spin object's image: a checksum byte and the
+// interface follow the code, and the variable size and the code size are
+// put before it. It returns the object file and the size of the program,
+// which the listing shows.
+func (o *object) compileFinal() ([]byte, int, error) {
+	for o.image.offset()&3 != 0 {
+		o.image.put(0)
+	}
+	f := objfile.File{
+		VarSize:   uint32(o.varSize),
+		Program:   o.image.bytes(),
+		Interface: o.interfaceEntries(),
+	}
+	file := f.Encode()
+	if err := imageFull(len(file)); err != nil {
+		return nil, 0, err
+	}
+	o.image = objImage{}
+	o.image.putAll(file)
+	return file, len(f.Program), nil
+}
+
+// interfaceEntries is the object's interface as its file holds it: the
+// constants and structures the CON blocks defined, then the PUB methods.
+func (o *object) interfaceEntries() []objfile.Entry {
+	out := make([]objfile.Entry, 0, len(o.exports)+len(o.pubs))
+	for _, e := range o.exports {
+		entry := objfile.Entry{Kind: objfile.ConInt, Name: e.name, Value: e.value}
+		switch {
+		case e.record != nil:
+			entry.Kind, entry.Record = objfile.ConStruct, e.record
+		case e.float:
+			entry.Kind = objfile.ConFloat
+		}
+		out = append(out, entry)
+	}
+	for _, p := range o.pubs {
+		out = append(out, objfile.Entry{Kind: objfile.Pub, Name: p.name, Params: p.params, Results: p.results})
+	}
+	return out
+}

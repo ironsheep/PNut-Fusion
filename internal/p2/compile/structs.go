@@ -335,6 +335,95 @@ func (r *structRecord) bytes() []byte {
 	return out
 }
 
+// parseStructRecord reads a structure's definition record as an object's
+// interface carries it, which bytes writes. It reports false for bytes that
+// are not one.
+func parseStructRecord(b []byte) (*structRecord, bool) {
+	r := recordReader{b: b}
+	rec, ok := r.record()
+	return rec, ok && r.at == len(b)
+}
+
+// recordReader reads definition records from bytes.
+type recordReader struct {
+	b  []byte
+	at int
+}
+
+func (r *recordReader) take(n int) ([]byte, bool) {
+	if n < 0 || r.at+n > len(r.b) {
+		return nil, false
+	}
+	out := r.b[r.at : r.at+n]
+	r.at += n
+	return out, true
+}
+
+// record reads one record, a nested one included.
+func (r *recordReader) record() (*structRecord, bool) {
+	start := r.at
+	head, ok := r.take(6)
+	if !ok {
+		return nil, false
+	}
+	rec := &structRecord{size: binary.LittleEndian.Uint32(head[2:])}
+	for more := true; more; {
+		fixed, ok := r.take(5)
+		if !ok || fixed[4] > memberStruct {
+			return nil, false
+		}
+		m := structMember{offset: binary.LittleEndian.Uint32(fixed), size: uint32(fixed[4])}
+		if m.size == memberStruct {
+			if m.nested, ok = r.record(); !ok {
+				return nil, false
+			}
+		}
+		if m.name, ok = r.name(); !ok {
+			return nil, false
+		}
+	continuation:
+		for {
+			next, ok := r.take(1)
+			if !ok {
+				return nil, false
+			}
+			switch next[0] {
+			case 0:
+				more = false
+				break continuation
+			case 1:
+				break continuation
+			case 2:
+				var bf structBitfield
+				if bf.name, ok = r.name(); !ok {
+					return nil, false
+				}
+				desc, ok := r.take(2)
+				if !ok {
+					return nil, false
+				}
+				bf.desc = uint32(binary.LittleEndian.Uint16(desc))
+				m.bitfields = append(m.bitfields, bf)
+			default:
+				return nil, false
+			}
+		}
+		rec.members = append(rec.members, m)
+	}
+	rec.recLen = r.at - start
+	return rec, true
+}
+
+// name reads a name of a length byte and its characters.
+func (r *recordReader) name() (string, bool) {
+	n, ok := r.take(1)
+	if !ok {
+		return "", false
+	}
+	s, ok := r.take(int(n[0]))
+	return string(s), ok
+}
+
 // member returns the member of the structure with the given name.
 func (r *structRecord) member(name string) *structMember {
 	for i := range r.members {

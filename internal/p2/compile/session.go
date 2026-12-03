@@ -5,8 +5,10 @@ import (
 	"strings"
 	"sync/atomic"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
 // defaultDownloadBaud is DOWNLOAD_BAUD when no object has defined it.
@@ -36,6 +38,23 @@ type Session struct {
 	// size settled; a block replayed from a kept compile is not counted.
 	blockCompiles int
 
+	// The program's object buffers, as PNut keeps them: the distinct object
+	// files finished so far, and the copies a parent takes of its children.
+	// What they hold decides when a program too large for them is refused.
+	children *store
+	copies   buffer
+	// dataFiles is the buffer each object's FILE data is loaded into, from
+	// its start, once the object's children are compiled.
+	dataFiles buffer
+
+	// parserAt is where the compile of the last object ended, the end of its
+	// file, which an error of the compile between objects is reported at.
+	parserAt token.Pos
+
+	// exported are the preprocessor symbols the object files read since the
+	// compile began exported.
+	exported []string
+
 	// verifyMemo makes the first replay of each kept block compile compile
 	// the block too, and compare.
 	verifyMemo bool
@@ -62,6 +81,31 @@ type Options struct {
 	// DataFile finds and reads the file a FILE statement names, in the
 	// folders a data file is searched for in.
 	DataFile func(name string) (DataFile, bool)
+	// Objects finds and loads the files of the OBJ blocks.
+	Objects ObjectFiles
+}
+
+// ObjectFiles is where the object files of OBJ blocks come from.
+type ObjectFiles interface {
+	// Find returns where the file called name is, searching the folders an
+	// object file is searched for in.
+	Find(name string) (spec string, ok bool)
+	// Load reads and preprocesses the file found at spec. A file already
+	// loaded, by spec, is not preprocessed again. A failure the caller has
+	// reported is ErrReported.
+	Load(spec string) (ObjectSource, error)
+}
+
+// ObjectSource is an object file after preprocessing.
+type ObjectSource struct {
+	// Name is the file's name as messages give it.
+	Name string
+	// Lex returns the file's tokens. It is called once the compile has
+	// reached the file, which is when its lexical errors are found.
+	Lex func() ([]token.Token, error)
+	// Exports are the preprocessor symbols the file's preprocessing
+	// exported, in the order it did.
+	Exports []string
 }
 
 // DataFile is a data file found.
@@ -73,7 +117,13 @@ type DataFile struct {
 
 // NewSession returns the state of a new compile.
 func NewSession() *Session {
-	return &Session{downloadBaud: defaultDownloadBaud, verifyMemo: verifyReplays.Load()}
+	return &Session{
+		downloadBaud: defaultDownloadBaud,
+		verifyMemo:   verifyReplays.Load(),
+		children:     newStore(),
+		copies:       newBuffer(errtext.ChildObjectsTooLarge),
+		dataFiles:    newBuffer(errtext.ChildObjectsTooLarge),
+	}
 }
 
 // Configure sets the options of the compile.
@@ -81,7 +131,8 @@ func (s *Session) Configure(o Options) { s.opts = o }
 
 // defined reports whether name is a preprocessor symbol of the compile.
 func (s *Session) defined(name string) bool {
-	return slices.Contains(s.opts.Defined, strings.ToUpper(name))
+	name = strings.ToUpper(name)
+	return slices.Contains(s.opts.Defined, name) || slices.Contains(s.exported, name)
 }
 
 // symbol is what a name the program defines stands for: its type and its

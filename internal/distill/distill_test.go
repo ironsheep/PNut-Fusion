@@ -1,0 +1,150 @@
+package distill_test
+
+import (
+	"bytes"
+	"encoding/binary"
+	"errors"
+	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/distill"
+)
+
+// wordLayout is a layout of 16-bit words, the width a layout with a smaller
+// word than P2's long reads. An object is its length in bytes, its count of
+// children, the word offset of each child's program relative to the object,
+// and its payload; the children's programs follow it.
+type wordLayout struct{}
+
+func (wordLayout) word(img []byte, at int) (int, error) {
+	if at < 0 || at+2 > len(img) {
+		return 0, errTables
+	}
+	return int(binary.LittleEndian.Uint16(img[at:])), nil
+}
+
+var errTables = errors.New("tables run past the image")
+
+func (l wordLayout) Object(img []byte, offset int) (distill.Object, error) {
+	span, err := l.word(img, offset)
+	if err != nil {
+		return distill.Object{}, err
+	}
+	subs, err := l.word(img, offset+2)
+	if err != nil {
+		return distill.Object{}, err
+	}
+	return distill.Object{Subs: subs, Span: span}, nil
+}
+
+func (l wordLayout) SubOffset(img []byte, offset, i int) (int, error) {
+	return l.word(img, offset+4+i*2)
+}
+
+func (wordLayout) SetSubOffset(img []byte, offset, i, rel int) {
+	binary.LittleEndian.PutUint16(img[offset+4+i*2:], uint16(rel))
+}
+
+// node is an object to build an image of: its payload, and the children it
+// declares.
+type node struct {
+	payload string
+	subs    []*node
+}
+
+func (n *node) own(ptrs []int) []byte {
+	out := binary.LittleEndian.AppendUint16(nil, uint16(4+len(n.subs)*2+len(n.payload)))
+	out = binary.LittleEndian.AppendUint16(out, uint16(len(n.subs)))
+	for i := range n.subs {
+		out = binary.LittleEndian.AppendUint16(out, uint16(ptrs[i]))
+	}
+	return append(out, n.payload...)
+}
+
+// image is the object's own part with a full copy of each child's image
+// after it, as a parent is linked.
+func (n *node) image() []byte {
+	own := n.own(make([]int, len(n.subs)))
+	ptrs := make([]int, len(n.subs))
+	var kids []byte
+	for i, s := range n.subs {
+		ptrs[i] = len(own) + len(kids)
+		kids = append(kids, s.image()...)
+	}
+	return append(n.own(ptrs), kids...)
+}
+
+func leaf(payload string) *node { return &node{payload: payload} }
+
+// The distiller keeps the later of two identical children, and lays the
+// survivors out in the order the image listed them, whatever the target's
+// word size.
+func TestImageKeepsTheLaterOfTwoIdenticalChildren(t *testing.T) {
+	a, b := leaf("aa"), leaf("bb")
+	root := &node{payload: "rr", subs: []*node{a, b, a}}
+	got, saved, err := distill.Image(wordLayout{}, root.image())
+	if err != nil {
+		t.Fatal(err)
+	}
+	rootLen := len(root.own([]int{0, 0, 0}))
+	bLen := len(b.image())
+	want := bytes.Join([][]byte{root.own([]int{rootLen + bLen, rootLen, rootLen + bLen}), b.image(), a.image()}, nil)
+	if !bytes.Equal(got, want) {
+		t.Errorf("image\n got % x\nwant % x", got, want)
+	}
+	if saved != len(a.image()) {
+		t.Errorf("saved %d bytes, want %d", saved, len(a.image()))
+	}
+}
+
+// Objects are the same only when their children are the same objects.
+func TestImageRemovesEqualParentsOfEqualChildren(t *testing.T) {
+	p := &node{payload: "pp", subs: []*node{leaf("ll")}}
+	root := &node{payload: "rr", subs: []*node{p, p}}
+	got, saved, err := distill.Image(wordLayout{}, root.image())
+	if err != nil {
+		t.Fatal(err)
+	}
+	rootLen := len(root.own([]int{0, 0}))
+	want := append(root.own([]int{rootLen, rootLen}), p.image()...)
+	if !bytes.Equal(got, want) || saved != len(p.image()) {
+		t.Errorf("saved %d bytes, want %d; image\n got % x\nwant % x", saved, len(p.image()), got, want)
+	}
+}
+
+func TestImageKeepsDistinctObjects(t *testing.T) {
+	root := &node{payload: "rr", subs: []*node{
+		leaf("aa"),
+		leaf("bb"),
+		{payload: "aa", subs: []*node{leaf("cc")}}, // the payload of the first, but a child of its own
+		leaf("aaaa"), // the payload of the first, and more
+	}}
+	img := root.image()
+	got, saved, err := distill.Image(wordLayout{}, img)
+	if err != nil || saved != 0 || !bytes.Equal(got, img) {
+		t.Errorf("saved %d, err %v, image kept: %v", saved, err, bytes.Equal(got, img))
+	}
+}
+
+// The image given is not changed.
+func TestImageLeavesItsInputAlone(t *testing.T) {
+	root := &node{payload: "rr", subs: []*node{leaf("aa"), leaf("aa")}}
+	img := root.image()
+	before := bytes.Clone(img)
+	if _, _, err := distill.Image(wordLayout{}, img); err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(img, before) {
+		t.Error("the image given was altered")
+	}
+}
+
+func TestImageRefusesAnObjectPastTheImage(t *testing.T) {
+	root := &node{payload: "rr", subs: []*node{leaf("aa")}}
+	img := root.image()
+	if _, _, err := distill.Image(wordLayout{}, img[:len(img)-1]); !errors.Is(err, distill.ErrTruncated) {
+		t.Errorf("an image missing the end of its child: error %v, want ErrTruncated", err)
+	}
+	if _, _, err := distill.Image(wordLayout{}, img[:3]); !errors.Is(err, errTables) {
+		t.Errorf("an image cut inside its tables: error %v, want the layout's", err)
+	}
+}

@@ -460,60 +460,6 @@ func (o *object) compileTopBlock() error {
 	return nil
 }
 
-// compileFinal ends a Spin object's image: a checksum byte and the
-// interface follow the code, and the variable size and the code size are
-// put before it. It returns the size of the code, which the listing
-// shows.
-func (o *object) compileFinal() int {
-	for o.image.offset()&3 != 0 {
-		o.image.put(0)
-	}
-	codeSize := o.image.offset()
-	o.image.put(0)
-	o.image.putAll(o.interfaceBytes())
-	img := o.image.bytes()
-	full := make([]byte, 8, len(img)+8)
-	full = append(full, img...)
-	binary.LittleEndian.PutUint32(full[0:], uint32(o.varSize))
-	binary.LittleEndian.PutUint32(full[4:], uint32(codeSize))
-	var sum byte
-	for _, b := range full {
-		sum -= b
-	}
-	full[codeSize+8] = sum
-	o.image = objImage{}
-	o.image.putAll(full)
-	return codeSize
-}
-
-// interfaceBytes is the object's interface as its image holds it: the
-// constants the CON blocks defined, then the PUB methods.
-func (o *object) interfaceBytes() []byte {
-	var out []byte
-	for _, e := range o.exports {
-		kind := byte(1 << 5)
-		switch {
-		case e.record != nil:
-			kind = 3 << 5
-		case e.float:
-			kind = 2 << 5
-		}
-		out = append(out, kind|byte(len(e.name)))
-		out = append(out, e.name...)
-		if e.record != nil {
-			out = append(out, e.record...)
-			continue
-		}
-		out = binary.LittleEndian.AppendUint32(out, e.value)
-	}
-	for _, p := range o.pubs {
-		out = append(out, 4<<5|byte(len(p.name)))
-		out = append(out, p.name...)
-		out = append(out, byte(p.params), byte(p.results))
-	}
-	return out
-}
-
 // putLong appends a long to the image.
 func (o *object) putLong(v uint32) {
 	o.image.putAll(binary.LittleEndian.AppendUint32(nil, v))

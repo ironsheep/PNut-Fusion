@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -173,13 +174,27 @@ func (c *caseRun) compareArtifact(ext string) {
 	c.t.Helper()
 	var err error
 	if ext == ".lst" {
-		err = CompareListing(c.out(ext), c.gold(ext), nil)
+		err = CompareListing(c.out(ext), c.gold(ext), listingExclusions(c.runner))
 	} else {
 		err = CompareBinary(c.out(ext), c.gold(ext))
 	}
 	if err != nil {
 		c.fail("%s: %v", ext, err)
 	}
+}
+
+// listingExclusions are the listing lines left out of the comparison for
+// the compiler under test. pnut-ts miscounts the "Redundant OBJ bytes
+// removed" total (PNut-TS defects A15 and A16), so the reference's listings
+// are compared without it; PNut-Fusion prints PNut's total, and its
+// listings are compared with it.
+func listingExclusions(r Runner) []string {
+	if _, ok := r.(InProcess); !ok {
+		return nil
+	}
+	return slices.DeleteFunc(slices.Clone(DefaultListingExclusions), func(p string) bool {
+		return p == "Redundant OBJ bytes removed"
+	})
 }
 
 // writeErrout records stderr as <base>.errout, the way the in-process jest
@@ -393,7 +408,7 @@ func checkIncludeFlattened(runner Runner, dir, name string) []string {
 		gold := filepath.Join(dir, "flattened", name+ext+".GOLD")
 		var err error
 		if ext == ".lst" {
-			err = CompareListing(out, gold, nil)
+			err = CompareListing(out, gold, listingExclusions(runner))
 		} else {
 			err = CompareBinary(out, gold)
 		}

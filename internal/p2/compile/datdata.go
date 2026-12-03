@@ -263,6 +263,23 @@ func (o *object) addFile(name string) bool {
 	return f.found
 }
 
+// loadFiles takes the object's data files into the buffer PNut loads them
+// into, back to back from its start. A file that could not be read takes no
+// room.
+func (o *object) loadFiles() error {
+	offset := 0
+	for _, f := range o.files {
+		if !f.loaded {
+			continue
+		}
+		if err := o.s.dataFiles.ensureFits("datFileData", offset, len(f.data)); err != nil {
+			return err
+		}
+		offset += len(f.data)
+	}
+	return nil
+}
+
 // preloadFiles finds the data file of each FILE statement of the DAT
 // blocks, before the first pass of the compile, so that one that is not
 // there is an error at its statement and not at an assembler's pass.
