@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/diag"
 )
 
 // reporter writes the command's messages about itself. The two kinds of
@@ -55,7 +56,7 @@ func (r *reporter) error(msg string) { r.line(r.stderr, "ERROR- "+msg) }
 
 // diagnostic writes a message about a source line, file:line:error:text, to
 // stderr, ending with CRLF and carrying no program name.
-func (r *reporter) diagnostic(text string) { _, _ = io.WriteString(r.stderr, text+"\r\n") }
+func (r *reporter) diagnostic(d diag.Diagnostic) { _, _ = io.WriteString(r.stderr, d.String()+"\r\n") }
 
 // usageError reports a command line the option table rejected.
 func (r *reporter) usageError(err *cmdline.UsageError) {

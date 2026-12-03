@@ -15,9 +15,9 @@ package preproc
 
 import (
 	"slices"
-	"strconv"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
@@ -58,24 +58,6 @@ func (e *Env) now() time.Time {
 	return e.Clock()
 }
 
-// Diagnostic is a message about a line of a file.
-type Diagnostic struct {
-	File    string // as the build reached it
-	Line    int    // from 1
-	Warning bool   // otherwise an error
-	Text    string
-}
-
-// String is the diagnostic as the compiler prints it: file:line:error:text,
-// or warning in place of error.
-func (d Diagnostic) String() string {
-	kind := "error"
-	if d.Warning {
-		kind = "warning"
-	}
-	return d.File + ":" + strconv.Itoa(d.Line) + ":" + kind + ":" + d.Text
-}
-
 // Error says why preprocessing did not complete. The Diagnostics of the
 // Result already tell the author what was wrong, and a caller prints none of
 // this.
@@ -95,7 +77,7 @@ type Result struct {
 	Docs []*source.Document
 	// Diagnostics are every message, in the order they arose, across the
 	// files of the run.
-	Diagnostics []Diagnostic
+	Diagnostics []diag.Diagnostic
 	// Exports are the symbols #pragma exportdef added to the symbols defined
 	// from outside, in the order added. The files read next are to be given
 	// them with Env.Defines.
@@ -117,7 +99,7 @@ type run struct {
 	// chain holds the paths of the files being preprocessed, outermost
 	// first, to find an #include that closes a loop.
 	chain     []string
-	diags     []Diagnostic
+	diags     []diag.Diagnostic
 	completed []*source.Document
 }
 

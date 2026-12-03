@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -10,7 +11,11 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -336,11 +341,56 @@ func (s *session) reportFolders(haveSource bool) {
 	s.report.verboseLine("Go version: " + runtime.Version())
 }
 
-// compile builds the source. The compiler is not implemented yet, so every
-// build that gets this far fails here.
+// compile builds the preprocessed source, after writing the resolver
+// report when --regression asks for it. A compile error ends the run with
+// the error and nothing more. A build that gets past the part of the
+// compiler that is built fails with a line saying so.
 func (s *session) compile() int {
-	_, _ = fmt.Fprintf(s.env.Stderr, "%s: compiler not implemented yet\n", programName)
-	return 1
+	if slices.Contains(s.opts.Regression, "resolver") {
+		var now time.Time
+		if s.env.Clock != nil {
+			now = s.env.Clock()
+		}
+		name := regression.ResolverName(s.document.Dir, s.document.Base)
+		if !s.writeFile(name, regression.ResolverReport(now)) {
+			return 1
+		}
+	}
+	err := s.build()
+	if errors.Is(err, compile.ErrUnbuilt) {
+		_, _ = fmt.Fprintf(s.env.Stderr, "%s: %v\n", programName, err)
+		return 1
+	}
+	if err != nil {
+		s.report.diagnostic(s.diagnostic(err))
+		return 1
+	}
+	return 0
+}
+
+// build lexes and compiles the preprocessed source.
+func (s *session) build() error {
+	toks, err := token.Lex(s.document)
+	if err != nil {
+		return err
+	}
+	return compile.NewSession().Compile(toks)
+}
+
+// diagnostic is a lexer or compiler error as a diagnostic: the message
+// and the line of the file it was found in.
+func (s *session) diagnostic(err error) diag.Diagnostic {
+	d := diag.Diagnostic{File: s.document.Spec(), Msg: err.Error()}
+	file := s.document.ID
+	if e, ok := errors.AsType[*token.Error](err); ok {
+		file, d.Line = e.File, e.Line
+	} else if e, ok := errors.AsType[*compile.Error](err); ok {
+		file, d.Line = e.Pos.File, e.Pos.Line
+	}
+	if doc, ok := s.registry.ByID(file); ok {
+		d.File = doc.Spec()
+	}
+	return d
 }
 
 // exists reports whether name, relative to the working directory, is an

@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -122,7 +123,11 @@ func (p *pass) addIncludeDir(dir string) {
 // report records a diagnostic against line number num of this file. An error
 // makes the pass fail when it ends.
 func (p *pass) report(num int, text string, warning bool) {
-	p.r.diags = append(p.r.diags, Diagnostic{File: p.d.Spec(), Line: num, Warning: warning, Text: text})
+	severity := diag.Error
+	if warning {
+		severity = diag.Warning
+	}
+	p.r.diags = append(p.r.diags, diag.Diagnostic{File: p.d.Spec(), Line: num, Severity: severity, Msg: text})
 	if !warning {
 		p.fatal = true
 	}

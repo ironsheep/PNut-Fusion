@@ -1,0 +1,102 @@
+package compile
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+)
+
+// object is the compile of one object: everything that lives from the
+// object's first pass to its image.
+type object struct {
+	s   *Session
+	cur *cursor
+
+	// The object's names. main holds what the whole object sees: its
+	// constants, structures, variables, DAT labels, methods and objects,
+	// and its child objects' constants and methods. local holds the
+	// parameters, results and locals of the method being compiled, and
+	// inline the labels of the inline PASM2 block being assembled. A name
+	// is looked up in that order.
+	main, local, inline *symbols.Table[symbol]
+
+	// overrides are the constants the parent object sets for this one on
+	// its OBJ line. A constant of the object with one of their names takes
+	// the parent's type and value. Nil for the top object.
+	overrides *symbols.Table[symbol]
+
+	// exports is the object's interface, in the order its entries were
+	// made: a constant is entered when a CON pass first resolves it.
+	exports []export
+
+	// conUnresolved is set when the last CON pass left a constant
+	// unresolved, which calls for another.
+	conUnresolved bool
+
+	// pasmMode is set for an object with DAT blocks and no blocks but CON
+	// and DAT: its image is its DAT bytes alone.
+	pasmMode bool
+
+	// block is the kind of block being compiled, which decides what an
+	// expression may use: no $ in CON and OBJ, registers in CON.
+	block blockKind
+
+	// dat is the assembler pass running, and nil outside one.
+	dat *datAssembler
+}
+
+// export is an entry of the object's interface: what a parent object can
+// read of it.
+type export struct {
+	name  string
+	float bool // a constant defined by a float expression
+	value uint32
+}
+
+// blockKind is the kind of block whose lines are being compiled, as far as
+// the expression rules tell blocks apart.
+type blockKind uint8
+
+const (
+	inOtherBlock blockKind = iota
+	inConBlock
+	inObjBlock
+)
+
+// newObject starts the compile of the object whose tokens are toks.
+func newObject(s *Session, toks []token.Token) (*object, error) {
+	o := &object{
+		s:      s,
+		main:   symbols.NewTable[symbol](&s.seq),
+		local:  symbols.NewTable[symbol](&s.seq),
+		inline: symbols.NewTable[symbol](&s.seq),
+	}
+	c, err := newCursor(toks, o.lookup)
+	if err != nil {
+		return nil, err
+	}
+	o.cur = c
+	return o, nil
+}
+
+// datPass starts pass 0 or 1 of the assembler over the object's DAT
+// blocks.
+func (o *object) datPass(pass int, at datStart) *datAssembler {
+	o.dat = newDatPass(&o.s.loc, pass, at, o.pasmMode)
+	return o.dat
+}
+
+// dollar is the value of $ in an expression. Outside a DAT block it is the
+// location counter as the last assembler pass of the compile left it,
+// which may be another object's.
+func (o *object) dollar() (uint32, error) {
+	if o.block == inConBlock || o.block == inObjBlock {
+		return 0, o.cur.at(errtext.DollarOnlyInDat)
+	}
+	return o.s.loc.dollar(), nil
+}
+
+// lookup returns the symbol name stands for in the object's main table,
+// else among the current method's names, else among the current inline
+// block's labels.
+func (o *object) lookup(name string) (symbol, bool) { return o.lookupIn(name, symbols.Own) }

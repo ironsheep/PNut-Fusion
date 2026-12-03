@@ -37,7 +37,7 @@ func (s *session) preprocess() bool {
 		IncludeDirs: s.includes,
 	})
 	for _, d := range res.Diagnostics {
-		s.report.diagnostic(d.String())
+		s.report.diagnostic(d)
 	}
 	if !s.writeReports(res.Docs) {
 		return false
