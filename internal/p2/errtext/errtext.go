@@ -113,6 +113,46 @@ func RequiresVersion(name string, version int) Error {
 	return Error(`"` + name + `" requires {Spin2_v` + strconv.Itoa(version) + `} or later`)
 }
 
+// Texts of the clock setting, which the constants _CLKFREQ, _XTLFREQ,
+// _XINFREQ, _ERRFREQ, _RCFAST, _RCSLOW and _AUTOCLK select.
+const (
+	// ClockNotInteger is one of the clock constants defined as anything
+	// but an integer constant.
+	ClockNotInteger Error = "_CLKFREQ, _XTLFREQ, _XINFREQ, _ERRFREQ, _RCFAST, _RCSLOW can only be defined as integer constants"
+	// ClockSetByCompiler is CLKMODE_ or CLKFREQ_ defined by the program.
+	ClockSetByCompiler Error = "CLKMODE_ and CLKFREQ_ cannot be declared, since they are set by the compiler"
+	// ClockConflict is a combination of clock constants no clock setting
+	// follows from.
+	ClockConflict Error = "Conflicting or deficient _CLKFREQ/_XTLFREQ/_XINFREQ/_RCFAST/_RCSLOW symbols found"
+	// PLLNotAchievable is a _CLKFREQ no PLL setting reaches within
+	// _ERRFREQ.
+	PLLNotAchievable Error = "PLL settings could not be achieved per _CLKFREQ"
+	// XinFreqRange is a crystal or input frequency the PLL cannot use.
+	XinFreqRange Error = "_XINFREQ must be from 250_000 to 500_000_000"
+	// ClkFreqRange is a _CLKFREQ the PLL cannot make.
+	ClkFreqRange Error = "_CLKFREQ must be from 3_333_333 to 500_000_000"
+	// AutoClockNotInteger is an _AUTOCLK that is not an integer constant.
+	AutoClockNotInteger Error = "_AUTOCLK can only be defined as an integer constant"
+)
+
+// Texts of the placement of an object in hub RAM.
+const (
+	// ObjectTooLargeInterpreter is a program whose interpreter-prefixed
+	// image, variables and stack leave the 24 MB the object buffer holds.
+	ObjectTooLargeInterpreter Error = "Program exceeds 24576KB (m492)"
+	// ObjectTooLargeMove is an object that cannot be moved up in the
+	// object buffer.
+	ObjectTooLargeMove Error = "Program exceeds 24576KB (m493)"
+	// ObjectTableUnterminated is an object table with no entry that ends it.
+	ObjectTableUnterminated Error = "LOOP EXCEEDED EMPTY BUFFER"
+)
+
+// HubExceeded is a program that does not fit the 512 KB of hub RAM, by
+// over bytes.
+func HubExceeded(over int) Error {
+	return Error("Program requirement exceeds 512KB hub RAM by " + strconv.Itoa(over) + " bytes")
+}
+
 // Texts the constant folder raises.
 const (
 	// DivideByZeroDiv is an integer / by zero.

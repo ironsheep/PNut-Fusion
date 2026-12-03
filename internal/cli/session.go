@@ -14,6 +14,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/ext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -318,7 +319,9 @@ func (s *session) symbols(flag, label string, values []string, filename string, 
 }
 
 // reportFolders writes, in verbose output, the folders the build uses and
-// what each is for, and the Go runtime the compiler runs on.
+// what each is for, the runtime images the compiler carries and their
+// versions, and the Go runtime the compiler runs on. A compiler whose
+// embedded runtime is unusable stops the run.
 func (s *session) reportFolders(haveSource bool) {
 	wkg := s.workDir
 	if haveSource {
@@ -338,6 +341,14 @@ func (s *session) reportFolders(haveSource bool) {
 	s.report.verboseLine("inc dir [" + strings.Join(s.includes, ",") + "] (searched 3rd for OBJ and FILE, 1st for #include)")
 	s.report.verboseLine("cache dir [" + s.resolve(cacheDir) + "] (object cache " + cacheState + ")")
 	s.report.verboseLine("")
+	rt, err := ext.Get()
+	if err != nil {
+		s.report.error(err.Error())
+		s.abort = true
+		return
+	}
+	s.report.verboseLine("runtime embedded: interpreter " + rt.InterpreterVersion.String() +
+		", debugger " + rt.DebuggerVersion.String() + ", flash loader, clock setter")
 	s.report.verboseLine("Go version: " + runtime.Version())
 }
 

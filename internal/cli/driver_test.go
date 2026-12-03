@@ -3,6 +3,7 @@ package cli_test
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
 	"testing"
@@ -44,6 +45,7 @@ func TestLineEndings(t *testing.T) {
 		"pnut-fusion: Verbose- inc dir [] (searched 3rd for OBJ and FILE, 1st for #include)\r\n" +
 		"pnut-fusion: Verbose- cache dir [" + filepath.Join(dir, ".pnut-fusion-cache") + "] (object cache off)\r\n" +
 		"\r\n" +
+		"pnut-fusion: Verbose- " + runtimeEmbeddedLine(t) + "\r\n" +
 		"pnut-fusion: Verbose- Go version: " + runtime.Version() + "\r\n" +
 		"pnut-fusion: Verbose- Compiling file [ok.spin2]\r\n"
 	if r.Stdout != want {
@@ -56,6 +58,43 @@ func TestLineEndings(t *testing.T) {
 	r = testkit.Run(dir, "--bogus")
 	if r.Stderr != "pnut-fusion: error: unknown option '--bogus'\n" || r.Stdout != usageHint || r.Code != 1 {
 		t.Errorf("--bogus: exit %d, stdout %q, stderr %q", r.Code, r.Stdout, r.Stderr)
+	}
+}
+
+// runtimeEmbeddedLine is the verbose line that names the embedded runtime,
+// with the versions read from the headers of the committed runtime sources.
+func runtimeEmbeddedLine(t *testing.T) string {
+	t.Helper()
+	version := func(file string) string {
+		src, err := os.ReadFile(filepath.Join("..", "p2", "ext", file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		m := regexp.MustCompile(`(?m)^'\*.* - (v\d+) - \d{4}\.\d{2}\.\d{2}`).FindSubmatch(src)
+		if m == nil {
+			t.Fatalf("%s has no version in its header", file)
+		}
+		return string(m[1])
+	}
+	return "runtime embedded: interpreter " + version("Spin2_interpreter.spin2") +
+		", debugger " + version("Spin2_debugger.spin2") + ", flash loader, clock setter"
+}
+
+// TestVerboseRuntime checks that -v names the embedded runtime, once, with
+// the versions of the committed sources, in the folder block.
+func TestVerboseRuntime(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource})
+	r := testkit.Run(dir, "-v", "-q", "ok.spin2")
+	line := "pnut-fusion: Verbose- " + runtimeEmbeddedLine(t) + "\r\n"
+	if strings.Count(r.Stdout, line) != 1 {
+		t.Errorf("stdout lacks %q exactly once:\n%s", line, r.Stdout)
+	}
+	if strings.Count(r.Stdout, "runtime embedded:") != 1 {
+		t.Errorf("stdout has more than one runtime line:\n%s", r.Stdout)
+	}
+	// Without -v the block is not written.
+	if r = testkit.Run(dir, "-q", "ok.spin2"); strings.Contains(r.Stdout, "runtime embedded") {
+		t.Errorf("runtime line without -v:\n%s", r.Stdout)
 	}
 }
 
