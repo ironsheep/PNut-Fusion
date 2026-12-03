@@ -11,6 +11,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // Texts the driver reports.
@@ -35,6 +36,11 @@ type session struct {
 	// has resolved to an existing .spin2 file; empty until then.
 	source  string
 	outputs outputFiles
+
+	// The documents of the build, once the source has preprocessed: every
+	// file read, and the source's own.
+	registry *source.Registry
+	document *source.Document
 
 	// What the build is given besides the source.
 	includes  []string // -I folders that exist, absolute
@@ -127,6 +133,11 @@ func (s *session) run() int {
 			s.abort = true
 			break
 		}
+		// A source that fails to preprocess has told its author why, so the
+		// run ends with nothing more said.
+		if !s.preprocess() {
+			return 1
+		}
 		if o.List {
 			s.report.verboseLine("* Write listing file: " + s.outputs.listing)
 		}
@@ -153,7 +164,9 @@ func (s *session) run() int {
 	}
 	if !s.abort && valid && !showingHelp {
 		s.report.verboseLine("Compiling file [" + filename + "]")
-		return s.compile()
+		if !slices.Contains(o.Pass, "preprocess") {
+			return s.compile()
+		}
 	}
 	if !o.Quiet && !showingHelp {
 		if s.abort {

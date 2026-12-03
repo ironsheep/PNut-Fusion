@@ -12,6 +12,12 @@ linters:
     - revive
     - unconvert
     - unparam
+  settings:
+    misspell:
+      # PNut's diagnostic "Must be preceeded by #IFDEF or #IFNDEF" is
+      # reproduced byte for byte.
+      ignore-rules:
+        - preceeded
 
 formatters:
   enable:

@@ -53,6 +53,10 @@ func (r *reporter) enableVerbose() {
 // error writes msg to stderr as an error.
 func (r *reporter) error(msg string) { r.line(r.stderr, "ERROR- "+msg) }
 
+// diagnostic writes a message about a source line, file:line:error:text, to
+// stderr, ending with CRLF and carrying no program name.
+func (r *reporter) diagnostic(text string) { _, _ = io.WriteString(r.stderr, text+"\r\n") }
+
 // usageError reports a command line the option table rejected.
 func (r *reporter) usageError(err *cmdline.UsageError) {
 	msg := programName + ": error: " + err.Msg
