@@ -9,6 +9,7 @@
 #   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make regress-cover regression suites with coverage of every package -> regress.cover.out
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
+#   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -34,7 +35,7 @@ MODULE  := $(shell go list -m)
 REF_ASM     ?= REF-NO-COMMIT/PNut-v55/p2com.asm
 REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 
-.PHONY: all build test cover cover-html regress regress-ref regress-diff regress-cover ref-extract lint cross clean
+.PHONY: all build test cover cover-html regress regress-ref regress-diff regress-cover ref-extract doc-audit lint cross clean
 
 all: build
 
@@ -78,6 +79,10 @@ regress-cover:
 # missing or a marker is not found in it.
 ref-extract:
 	go run ./internal/tools/refextract -asm $(REF_ASM) -out $(REF_EXTRACT)
+
+# Findings never change the exit status; see internal/tools/docaudit.
+doc-audit: build
+	go run ./internal/tools/docaudit -bin $(DIST)/$(BINARY)
 
 lint:
 	golangci-lint run ./...

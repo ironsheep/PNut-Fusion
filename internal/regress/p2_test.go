@@ -6,7 +6,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"sort"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -128,28 +127,9 @@ func stageCorpus(t *testing.T, rel string) string {
 
 func suiteFiles(t *testing.T, suite Suite, dir string) []string {
 	t.Helper()
-	glob := suite.Glob
-	if glob == "" {
-		glob = "*.spin2"
-	}
-	matches, err := filepath.Glob(filepath.Join(dir, glob))
+	files, err := SuiteFiles(suite, dir)
 	if err != nil {
 		t.Fatal(err)
-	}
-	var files []string
-	for _, m := range matches {
-		stem := strings.TrimSuffix(m, ".spin2")
-		if suite.Select != nil && !suite.Select(filepath.Base(stem)) {
-			continue
-		}
-		if suite.CaseGold != "" && !exists(stem+suite.CaseGold+".GOLD") {
-			continue
-		}
-		files = append(files, m)
-	}
-	sort.Strings(files)
-	if len(files) == 0 {
-		t.Fatalf("suite %s selected no files in %s", suite.Name, glob)
 	}
 	return files
 }

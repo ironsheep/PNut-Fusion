@@ -212,6 +212,16 @@ func (opt *option) flags() string {
 	return b.String()
 }
 
+// Terms returns every option's term as help shows it ("-o, --output <name>",
+// "--cache-dir <dir>"), in table order. Its length is the number of options.
+func Terms() []string {
+	terms := make([]string, len(table))
+	for i := range table {
+		terms[i] = table[i].flags()
+	}
+	return terms
+}
+
 // is reports whether arg names the option exactly, by its short or its
 // long form.
 func (opt *option) is(arg string) bool {

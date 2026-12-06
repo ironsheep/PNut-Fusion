@@ -1,0 +1,217 @@
+// Command docaudit reports where the tracked user documents have drifted from
+// the built binary. It is run by `make doc-audit`:
+//
+//	docaudit [-root dir] [-bin path] [-corpus dir]
+//
+// It finds the documents itself (git ls-files '*.md', less planning/,
+// .claude/ and testdata/), prints that scope, then reports three classes of
+// finding, each with a verdict:
+//
+//	ORPHAN     CLI output or a command a document quotes that the binary does
+//	           not produce or accept
+//	DUPLICATE  the same transcript block in two documents
+//	COUNT      a number a document asserts that differs from its source: the
+//	           case count of the regression run, the option table's length,
+//	           the Spin2 range of -V
+//
+// The audit is advisory: findings never change the exit status. It exits
+// non-zero only when it could not run (no binary, no corpus, no git, an
+// unreadable document) or when its scope is empty.
+package main
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/regress"
+)
+
+// excludedDirs are the working areas that are not user-facing documents.
+var excludedDirs = []string{"planning/", ".claude/", "testdata/"}
+
+func main() {
+	root := flag.String("root", ".", "repository root; document paths are relative to it")
+	bin := flag.String("bin", "dist/pnut-fusion", "the built binary, relative to -root unless absolute")
+	corpus := flag.String("corpus", "testdata/p2", "the P2 regression corpus, relative to -root unless absolute")
+	flag.Parse()
+	if flag.NArg() != 0 {
+		fmt.Fprintln(os.Stderr, "usage: docaudit [-root dir] [-bin path] [-corpus dir]")
+		os.Exit(2)
+	}
+	cfg := Config{Root: *root, Binary: under(*root, *bin), Corpus: under(*root, *corpus), List: gitList}
+	os.Exit(run(cfg, os.Stdout, os.Stderr))
+}
+
+func under(root, path string) string {
+	if filepath.IsAbs(path) {
+		return path
+	}
+	return filepath.Join(root, path)
+}
+
+// Config says where the audit looks.
+type Config struct {
+	Root   string // document paths are relative to it
+	Binary string // the built compiler
+	Corpus string // the testdata/p2 directory
+	// List returns every tracked markdown file under root, slash-separated.
+	List func(root string) ([]string, error)
+}
+
+// gitList is `git ls-files '*.md'` in root.
+func gitList(root string) ([]string, error) {
+	cmd := exec.Command("git", "ls-files", "*.md")
+	cmd.Dir = root
+	out, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("git ls-files: %w", err)
+	}
+	return strings.Fields(string(out)), nil
+}
+
+// scope splits the tracked documents into those audited and those left out.
+func scope(tracked []string) (audited, left []string) {
+	for _, p := range tracked {
+		if excluded(p) {
+			left = append(left, p)
+		} else {
+			audited = append(audited, p)
+		}
+	}
+	return audited, left
+}
+
+func excluded(path string) bool {
+	for _, dir := range excludedDirs {
+		if strings.HasPrefix(path, dir) {
+			return true
+		}
+	}
+	return false
+}
+
+// run audits and writes the report to out, and the reason for any failure to
+// errw. It returns the exit status: 0 when it ran over a non-empty scope.
+func run(cfg Config, out, errw io.Writer) int {
+	// A report that cannot be written has nowhere to say so.
+	say := func(format string, args ...any) { _, _ = fmt.Fprintf(out, format, args...) }
+	fail := func(format string, args ...any) int {
+		_, _ = fmt.Fprintf(errw, "docaudit: "+format+"\n", args...)
+		return 1
+	}
+	tracked, err := cfg.List(cfg.Root)
+	if err != nil {
+		return fail("%v", err)
+	}
+	audited, left := scope(tracked)
+	say("doc-audit scope\n")
+	say("  documents: %d (git ls-files '*.md', less %s)\n", len(audited), strings.Join(excludedDirs, " "))
+	for _, p := range audited {
+		say("    %s\n", p)
+	}
+	say("  left out: %d tracked", len(left))
+	if len(left) > 0 {
+		say(" (%s)", strings.Join(left, ", "))
+	}
+	say("\n")
+	if len(audited) == 0 {
+		return fail("no documents in scope: nothing was audited")
+	}
+
+	truth, err := gather(cfg.Binary, cfg.Corpus)
+	if err != nil {
+		return fail("%v", err)
+	}
+	say("truth\n")
+	say("  binary: %s -> %q\n", cfg.Binary, truth.VersionLine)
+	say("  option table: %d options (internal/cli/cmdline)\n", len(truth.Terms))
+	say("  corpus: %d golden cases (counted as TestP2 selects them, %s)\n", truth.Cases, cfg.Corpus)
+
+	docs := make([]Doc, 0, len(audited))
+	for _, p := range audited {
+		text, err := os.ReadFile(filepath.Join(cfg.Root, filepath.FromSlash(p)))
+		if err != nil {
+			return fail("%v", err)
+		}
+		docs = append(docs, Doc{Path: p, Text: string(text)})
+	}
+
+	findings, seen := audit(docs, truth)
+	say("examined\n")
+	say("  %d fenced blocks: %d help, %d version, %d quoted command lines, %d option-help lines\n",
+		seen.FencedBlocks, seen.HelpBlocks, seen.VersionBlocks, seen.CommandLines, seen.OptionLines)
+	say("  %d quoted message spans, %d count claims\n", seen.MessageSpans, seen.CountClaims)
+
+	tally := map[string]int{}
+	say("findings\n")
+	for _, f := range findings {
+		tally[f.Class]++
+		say("%-9s %s:%d: %q -> %s\n", f.Class, f.Doc, f.Line, f.Quote, f.Verdict)
+	}
+	if len(findings) == 0 {
+		say("  none\n")
+	}
+	say("summary: %d %s, %d %s, %d %s over %d documents (advisory; the exit status says only that the audit ran)\n",
+		tally[classOrphan], classOrphan, tally[classDuplicate], classDuplicate, tally[classCount], classCount, len(audited))
+	return 0
+}
+
+var versionOutput = regexp.MustCompile(`^pnut-fusion v(\S+) \(Spin2 v(\d+)[–-]v(\d+)\)$`)
+
+// gather reads the truth the documents are checked against: the binary's -V
+// and -h output, the option table, and the corpus case count.
+func gather(binary, corpus string) (Truth, error) {
+	vout, err := capture(binary, "-V")
+	if err != nil {
+		return Truth{}, err
+	}
+	vline := strings.TrimSpace(vout)
+	m := versionOutput.FindStringSubmatch(vline)
+	if m == nil {
+		return Truth{}, fmt.Errorf("%s -V printed %q, which is not 'pnut-fusion v<version> (Spin2 vNN–vNN)'", binary, vline)
+	}
+	hout, err := capture(binary, "-h")
+	if err != nil {
+		return Truth{}, err
+	}
+	if !helpOpening.MatchString(strings.TrimSpace(hout)) {
+		return Truth{}, fmt.Errorf("%s -h printed no usage block", binary)
+	}
+	cases, err := regress.CaseCount(corpus)
+	if err != nil {
+		return Truth{}, fmt.Errorf("corpus: %w", err)
+	}
+	image, err := os.ReadFile(binary)
+	if err != nil {
+		return Truth{}, err
+	}
+	mark := func(s string) string { return strings.ReplaceAll(s, "v"+m[1], versionMark) }
+	return Truth{
+		Help:        mark(strings.ReplaceAll(hout, "\r\n", "\n")),
+		VersionLine: mark(vline),
+		Terms:       cmdline.Terms(),
+		Binary:      image,
+		SpinLow:     atoi(m[2]),
+		SpinHigh:    atoi(m[3]),
+		Cases:       cases,
+	}, nil
+}
+
+// capture runs the binary and returns its standard output. A non-zero exit
+// is no failure when the output is there; failing to start it is.
+func capture(binary string, args ...string) (string, error) {
+	out, err := exec.Command(binary, args...).Output()
+	var exit *exec.ExitError
+	if err != nil && (!errors.As(err, &exit) || len(out) == 0) {
+		return "", fmt.Errorf("%s %s: %w", binary, strings.Join(args, " "), err)
+	}
+	return string(out), nil
+}
