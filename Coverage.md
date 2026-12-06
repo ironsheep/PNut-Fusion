@@ -1,0 +1,119 @@
+# PNut-Fusion - Coverage Testing
+
+A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+
+![Project Maintenance][maintenance-shield]
+
+[![License][license-shield]](LICENSE)
+
+![GO][go-badge]
+
+[![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
+
+[![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
+
+This page covers how we measure which compiler lines the unit tests and the regression suite execute, how every line they miss is reviewed, and the history of those figures from release to release.
+
+## Table of Contents
+
+On this Page:
+
+- [Running coverage](#running-coverage) - the commands, and the exit codes of the check
+- [The review of unexecuted blocks](#the-review-of-unexecuted-blocks) - the three classes
+- [Coverage history](#coverage-history) - one row per release
+- [The next gap](#the-next-gap) - where the needs-test blocks are
+
+Additional pages:
+
+- [README](README.md) - top level page
+- [BUILD-RUN](BUILD-RUN.md) - how to build, run tests, etc.
+- [Testing](Testing.md) - how outside testers compare PNut-Fusion against PNut, and the release gate
+- [PACKAGING](PACKAGING.md) - where the gate sits in a release
+
+## Running coverage
+
+Two commands measure and check:
+
+```bash
+# one go test run over the unit tests and every regression suite (needs pnut-ts)
+make coverage
+
+# compare every unexecuted block with the committed review
+make coverage-check
+```
+
+`make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. It needs the reference compiler `pnut-ts`, because the diagnostic comparison drives it. The figure is the `go tool cover -func` total to one decimal place. The packages left out of the measure are the ones that are not shipped and exist to measure the compiler: the regression harness, the test support and the developer tools. They still run their tests.
+
+`make coverage-check` reads the profile and the review, and exits:
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Clean. Every unexecuted block is in the review. |
+| 1 | At least one unexecuted block is not in the review. |
+| 2 | Not evaluable. The run was filtered with `-run`, `-skip` or `-short`, or there is no profile. |
+| 3 | A reviewed entry has no real reason. |
+
+There is no percentage threshold: the check asks whether we have looked at every block, and not how many we executed.
+
+`make coverage-report VERSION=x.y.z` writes the HTML report to `docs/coverage/`: a history index, the `go tool cover -html` view and a gap report that groups the unexecuted blocks by compiler region. Only the current release's detail is kept in the tree; the detail of an older release is at its tag.
+
+## The review of unexecuted blocks
+
+`coverage/reviewed.json` records every unexecuted block, keyed by file, enclosing function and normalized text, with a one-line reason. Each is one of three classes:
+
+| Class | Meaning |
+| --- | --- |
+| `needs-test` | A test that does not exist yet could reach it. These are the gap. |
+| `defensive` | A guard that no valid or invalid source can fire. |
+| `host-failure` | Reached only by an operating-system or I/O failure. |
+
+## Coverage history
+
+One row for each release, newest first. A row is written from the `make coverage` and `make coverage-check` run on the tree that is tagged, and `make release-gate` refuses to pass until the row matches that run.
+
+| Release | Coverage | needs-test | defensive | host-failure | Detail |
+| --- | --- | --- | --- | --- | --- |
+| 0.1.0 | 92.6% (no previous release) | 333 (no previous release) | 34 | 16 | [gap report](docs/coverage/0.1.0/gaps.html) |
+
+## The next gap
+
+The needs-test blocks are not spread evenly. In 0.1.0, `internal/p2/compile` holds 233 of the 333, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (15) and `internal/preproc` (14). The gap report lists each block with its reason.
+
+## How to Contribute
+
+This is a project supporting our P2 Development Community. Please feel free to contribute to this project. You can contribute in the following ways:
+
+- File **Feature Requests** or **Issues** (describing things you are seeing while using our code) at the [Project Issue Tracking Page](https://github.com/ironsheep/PNut-Fusion/issues)
+- Fork this repo and then add your code to it. Finally, create a Pull Request to contribute your code back to this repository for inclusion with the projects code. See [Preparing a pull request](BUILD-RUN.md#preparing-a-pull-request)
+
+---
+
+> If you like my work and/or this has helped you in some way then feel free to help me out for a couple of :coffee:'s or :pizza: slices or support my work by contributing at Patreon!
+>
+> [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/DOCs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
+
+---
+
+## Disclaimer and Legal
+
+Parallax, Propeller Spin, and the Parallax and Propeller Hat logos are trademarks of Parallax Inc., dba Parallax Semiconductor
+
+---
+
+## License
+
+Licensed under the MIT License.
+
+Follow these links for more information:
+
+### [Copyright](copyright) | [License](LICENSE)
+
+[maintenance-shield]: https://img.shields.io/badge/maintainer-stephen%40ironsheep%2ebiz-blue.svg?style=for-the-badge
+
+[license-shield]: https://img.shields.io/badge/License-MIT-yellow.svg
+
+[Release-shield]: https://img.shields.io/github/release/ironsheep/PNut-Fusion/all.svg
+
+[Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
+
+[go-badge]: https://img.shields.io/badge/Go-v1.27-blue

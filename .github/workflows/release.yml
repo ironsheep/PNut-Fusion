@@ -70,6 +70,19 @@ jobs:
       - name: Run tests
         run: go test -race ./...
 
+      # A release must carry its own paperwork. Both checks read tracked files
+      # only, so they run here without the reference compiler: the Coverage.md
+      # row for the tag must match the committed coverage report, and
+      # CHANGELOG.md must have a section for it. A branch dry run has no tag to
+      # check.
+      - name: Check Coverage.md row
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: tools/coverage-row.sh "${{ steps.version.outputs.VERSION }}"
+
+      - name: Check CHANGELOG.md section
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: tools/changelog-section.sh "${{ steps.version.outputs.VERSION }}" > /dev/null
+
       # Pure Go, so all six targets cross-compile from this one runner.
       # -X main.version receives the tag version; declare `var version = "dev"`
       # in package main to use it (the linker ignores -X for a missing variable).
@@ -102,6 +115,19 @@ jobs:
           echo "Built packages:"
           ls -la pkgs/
 
+      # The tag, the CHANGELOG.md heading and the binary's -V output must
+      # agree. This runs the binary the linux-x64 package ships (the runner is
+      # linux-x64) and fails unless it reports the version it was tagged with.
+      - name: Check the binary reports the tag version
+        run: |
+          WANT="v${{ steps.version.outputs.TAG_VERSION }}"
+          GOT=$("pkgs/${BINARY_NAME}-linux-x64" -V)
+          echo "${BINARY_NAME} -V: ${GOT}"
+          case "$GOT" in
+            *"${WANT} "*) echo "reports ${WANT}" ;;
+            *) echo "ERROR: -V does not report ${WANT}" >&2; exit 1 ;;
+          esac
+
       - name: Prepare package contents
         run: |
           PACKED_VERSION="${{ steps.version.outputs.PACKED_VERSION }}"
@@ -112,7 +138,7 @@ jobs:
 
             # This list is the authority for what ships in a release. A missing
             # file is a hard failure: a release must not publish without its docs.
-            for doc in README.md CHANGELOG.md AUTHORS CommandLine.md Preprocessor.md copyright; do
+            for doc in README.md CHANGELOG.md AUTHORS CommandLine.md Preprocessor.md Porting.md ERRATA.md copyright; do
               if [ ! -f "${doc}" ]; then
                 echo "ERROR: required package document '${doc}' not found" >&2
                 exit 1
@@ -322,7 +348,7 @@ jobs:
           x = (width - (bbox[2] - bbox[0])) // 2
           draw.text((x, 25), title, fill=title_color, font=font_title)
 
-          subtitle = "Propeller P1 + P2 Spin/Spin2 Compiler"
+          subtitle = "Propeller 2 Spin2/PASM2 Compiler"
           bbox = draw.textbbox((0, 0), subtitle, font=font_subtitle)
           x = (width - (bbox[2] - bbox[0])) // 2
           draw.text((x, 58), subtitle, fill=(80, 80, 80), font=font_subtitle)
@@ -633,11 +659,10 @@ jobs:
         run: |
           TAG="${{ github.ref_name }}"
 
-          # Extract the changelog section for this version. Tolerates both
-          # heading forms, `## v1.0.3 (2026-12-01)` and `## [1.0.3] 2026-12-01`,
-          # per the central changelog guide (changelog-voicing §1.5).
-          VERSION_RE=$(printf '%s' "${VERSION}" | sed 's/\./\\./g')
-          CHANGELOG_CONTENT=$(awk "/^## \[?v?${VERSION_RE}\]? /{flag=1; next} /^## /{flag=0} flag" CHANGELOG.md | sed '/^$/N;/^\n$/d')
+          # The changelog section for this version. The script accepts the
+          # heading forms `## [1.0.3] - 2026-12-01` and `## v1.0.3 (2026-12-01)`,
+          # and fails, stopping the release, when there is no section.
+          CHANGELOG_CONTENT=$(tools/changelog-section.sh "${VERSION}")
 
           # The one-line summary is the entry's lede: the prose paragraph that
           # opens the entry, before any heading or bullet (the guide's mandated
@@ -660,7 +685,7 @@ jobs:
           cat > release_body.md << RELEASE_EOF
           ## PNut-Fusion ${TAG}
 
-          Two Propellers. One compiler. A native, cross-platform compiler for the Parallax Propeller P1 and P2.
+          A native, cross-platform compiler for the Parallax Propeller 2 (Spin2 and PASM2).
 
           **This release:** ${SUMMARY_LINE:-Bug fixes and improvements}
 

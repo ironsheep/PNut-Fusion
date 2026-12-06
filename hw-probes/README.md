@@ -1,13 +1,17 @@
 # Hardware probes
 
-Small Spin2/PASM2 programs that run on a real Propeller 2 to settle what the
-**chip** does, where a compiler cannot be its own witness. A compiler's
-encoding of an instruction cannot prove that the encoding is right; these
-programs are built so the answer comes from the silicon.
+Small Spin2/PASM2 programs that run on a real Propeller 2 to settle what the **chip** does, where a compiler cannot be its own witness, and PNut.exe checks that settle what PNut.exe compiles. The results are the evidence behind [ERRATA](../ERRATA.md).
 
-Each probe is listed below: what question it answers, why it is built the way
-it is, how to run it, and what each possible result means. New probes are
-added to the end of this page.
+| Filename | Purpose | Description |
+| --- | --- | --- |
+| [calld_far_hub_raw.spin2](calld_far_hub_raw.spin2) | Probe 1 | far `CALLD` written as a raw long: is the 20-bit field bytes or longs? |
+| [calld_far_hub_compiled.spin2](calld_far_hub_compiled.spin2) | Probe 1 | the same call encoded by the compiler |
+| [calld_far_hub_legs.spin2](calld_far_hub_legs.spin2) | Probe 1b | the same question with positive and negative control legs |
+| [calld_far_hub_workaround.spin2](calld_far_hub_workaround.spin2) | Probe 2 | do the two workarounds land on their labels? |
+| [pnut-exe/](pnut-exe/) | PNut.exe checks | `exp_tiny` and `exp_tiny_workaround`, with the listings and objects PNut.exe made as `.GOLD` files |
+| [logs/](logs/) | Results | the log of each probe run on a P2 |
+
+Each probe is described below: what question it answers, why it is built the way it is, how to run it, and what each possible result means. New probes are added to the end of this page.
 
 ## Running a probe
 
@@ -34,7 +38,7 @@ without trusting the instruction under test.
 
 ---
 
-## Probe 1 — far relative `CALLD` from hub: is the 20-bit field bytes or longs?
+## Probe 1 - far relative `CALLD` from hub: is the 20-bit field bytes or longs?
 
 **Files:** `calld_far_hub_raw.spin2`, `calld_far_hub_compiled.spin2`
 
@@ -76,9 +80,9 @@ base is right, every such call lands at the wrong address.
 |---|---|---|
 | `BYTES` | `SHORT` | The chip reads bytes; PNut's encoding is wrong. Report to Parallax with these two programs. |
 | `LONGS` | `TARGET` | The chip reads longs; PNut is right and the knowledge-base entry is wrong. |
-| `TRAP` or `NEITHER` | — | The probe's assumptions are wrong; stop and re-examine it before concluding anything. |
+| `TRAP` or `NEITHER` | (neither) | The probe's assumptions are wrong; stop and re-examine it before concluding anything. |
 
-### Probe 1b — the same question with positive and negative legs: `calld_far_hub_legs.spin2`
+### Probe 1b - the same question with positive and negative legs: `calld_far_hub_legs.spin2`
 
 The two programs above each answer once, but nothing in them shows the
 instrument working: the LONGS, TRAP and NEITHER markers never print, so a
@@ -149,7 +153,7 @@ long-aligned distance as a count of longs, so such calls land at a quarter of th
 
 ---
 
-## Probe 2 — do the workarounds for far hub `CALLD` land on their labels?
+## Probe 2 - do the workarounds for far hub `CALLD` land on their labels?
 
 **File:** `calld_far_hub_workaround.spin2`
 
@@ -189,14 +193,14 @@ the erratum affects backward calls too. **Both workarounds are proven and may be
 
 ---
 
-## PNut.exe checks — `pnut-exe/`
+## PNut.exe checks - `pnut-exe/`
 
 Some questions are about what PNut.exe itself compiles, not about the chip: a constant it folds,
 a message it prints. These files are compiled with PNut.exe on Windows (no P2 needed), and the
 listing is read against the controls in each file's header. As with the probes, the answer counts
 only when every control reads as stated.
 
-### Check 1 — `pnut-exe/exp_tiny.spin2`: `EXP2`/`EXP10`/`EXP` of a tiny constant
+### Check 1 - `pnut-exe/exp_tiny.spin2`: `EXP2`/`EXP10`/`EXP` of a tiny constant
 
 **Question.** PNut's float `EXP` routine shifts the fraction by a count that can reach 32 or more
 for tiny inputs; x86 uses only the low 5 bits of that count. Does PNut.exe fold `EXP2(1e-20)` to
@@ -210,7 +214,7 @@ gives `$3F91_7578`, `$3FC3_BD30`, `$3F99_EE12`) means PNut folds them wrong.
 `$3F80_0000` as stated; `T1`–`T3` read `$3F91_7578`, `$3FC3_BD30`, `$3F99_EE12`. **PNut folds them
 wrong**, and pnut-ts matches it (the `.obj` is byte-identical to PNut.exe's).
 
-### Check 2 — `pnut-exe/exp_tiny_workaround.spin2`: the workaround for Check 1
+### Check 2 - `pnut-exe/exp_tiny_workaround.spin2`: the workaround for Check 1
 
 **Question.** Does the guard `FABS(x) <. 1e-9 ? 1.0 : EXP2(x)` (and the `EXP10`, `EXP` forms) fold
 to 1.0 on PNut.exe, while leaving normal arguments alone? Where exactly does the defect start?
@@ -223,3 +227,7 @@ Then `W1`–`W5` must read as stated.
 `EXP2(2.4e-10)` correct, `EXP2(2.3e-10)` `$3FFD_DA0E` and `EXP2(-2.3e-10)` `$3F01_154D` (the
 defect, just below 2^-32), guarded forms `$3F80_0000`, guarded `EXP2(0.5)` `$3FB5_04F3`.
 **The workaround is proven and may be published.** pnut-ts's `.obj` is byte-identical to PNut.exe's.
+
+---
+
+- [Top README](../README.md) - Return to the top-level README for this repository

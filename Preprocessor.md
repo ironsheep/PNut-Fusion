@@ -1,0 +1,171 @@
+# PNut-Fusion - Preprocessor
+
+A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+
+![Project Maintenance][maintenance-shield]
+
+[![License][license-shield]](LICENSE)
+
+![GO][go-badge]
+
+[![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
+
+[![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
+
+On this page you'll learn what the PNut-Fusion preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. The preprocessor follows PNut-TS 1.55.13 rule for rule; every message and example below was run on both `pnut-fusion` and `pnut-ts` 1.55.13, and where they differ, the page says so.
+
+## Table of Contents
+
+On this Page:
+
+- [Command Line Options](#command-line-options) - `-D`, `-U`, `-I` and `-i`
+- [Preprocessor Directives](#preprocessor-directives) - what each directive does
+- [How Substitution Works](#how-substitution-works) - what a `#define` value replaces, and what it leaves alone
+- [Redefining a Symbol](#redefining-a-symbol) - the warning, and which value wins
+- [Including Files](#including-files) - textual includes, shared defines, inactive includes, cycles
+- [Diagnostics](#diagnostics) - messages for the conditions we ran
+- [Predefined Symbols](#predefined-symbols) - presence-only and substituting, and `__PNUT_FUSION__`
+
+Additional pages:
+
+- [README](README.md) - what PNut-Fusion is and how to install it
+- [CommandLine](CommandLine.md) - every option the compiler takes
+- [Porting](Porting.md) - what PNut-Fusion accepts that PNut does not
+- [ChangeLog](CHANGELOG.md) - history of releases
+
+## Command Line Options
+
+| Option | Effect |
+| --- | --- |
+| `-D <symbol>` | Defines a symbol for every file in the compile, as if each file began with `#define SYMBOL`. **`-D` is presence-only:** `-D SYMBOL=value` is rejected, with `-D SYMBOL=value is not supported; -D takes a presence-only symbol name (use -D SYMBOL)`. A `#define SYMBOL value` in your source gives a `-D` symbol a value. |
+| `-U <symbol>` | Blocks a `#pragma exportdef` of the named symbol, so the symbol stays private to the file that defined it. **NOTE:** *`-U` does not remove a symbol defined with `-D` or `#define`.* It is presence-only too. |
+| `-I <dir>` | A folder to search for files named by `#include`, and by the OBJ and DAT sections. A relative folder is taken from the current directory. |
+| `-i, --intermediate` | Writes `<name>__pre.spin2`, the source after preprocessing. Each directive and each changed line is kept as a `'` comment above the text that replaced it, so you can see what the compiler read. |
+
+A name that is not a legal symbol name (a leading digit, anything but letters, digits and underscores, or nothing) is rejected with `-D 1X is not a valid preprocessor symbol name` and exit status 1.
+
+## Preprocessor Directives
+
+PNut-Fusion understands `#define`, `#undef`, `#ifdef`, `#ifndef`, `#else`, `#endif`, `#elseifdef`, `#elseifndef`, `#error`, `#warn`, `#include` and `#pragma`. The set is the one FlexSpin has, so source moves between the compilers with fewer surprises. C-style `#if` and `#elseif` are **not** supported: there is no expression evaluator. Writing `#if` is an error that names `#ifdef` and `#ifndef` instead.
+
+- **`#define SYMBOL value`** gives `SYMBOL` the value, which is everything after the symbol on the line (a trailing `'` or `{` comment is not part of it). `#define SYMBOL` alone gives it the value `1`. A function-like `#define F(x) x` is an error, `Expected end of line`.
+- **`#undef SYMBOL`** removes a definition. Removing a symbol that was never defined is a warning, `#undef symbol [FOO] not found`, and the build goes on.
+- **`#ifdef`, `#ifndef`, `#elseifdef`, `#elseifndef`, `#else`, `#endif`** select lines by whether a symbol is defined. An `#ifdef` that is never closed is `Expected #ENDIF`, reported at the end of the file.
+- **`#error message`** stops the compile with your message. **`#warn message`** reports it and goes on. Both obey the branch they sit in: one in a branch that is not taken does nothing.
+- **`#include "name"`** is described [below](#including-files).
+- **`#pragma exportdef SYMBOL`** makes the *presence* of `SYMBOL` visible to every later file, objects included, as if `-D SYMBOL` had been given. The value is not exported.
+
+## How Substitution Works
+
+A symbol that has a value is replaced by it wherever its name appears as a **whole word**, in **any letter case**, in code and **inside strings** alike. With `#define ONE 5` in your source:
+
+| You wrote | The compiler reads | Why |
+| --- | --- | --- |
+| `"Press one key"` | `"Press 5 key"` | a whole word in any case is replaced, in a string too |
+| `"NONE and ONEX and xONE"` | unchanged | `ONE` is only part of a longer name each time |
+| `Total = ONE + 1` | `Total = 5 + 1` | |
+
+A bare `#define BAR` has the value `1`, so the word `BAR` in your text becomes `1`. A defined word in a message changes the message. Choose names such as `FEATURE_READY` that will not turn up in your text.
+
+## Redefining a Symbol
+
+A second `#define` of an existing symbol with a different value replaces it from that line on, and warns:
+
+```text
+pp.spin2:6:warning:#define [LEVEL] redefined: [1] replaced by [2]
+```
+
+With `#define LEVEL 1` at the top, `First = LEVEL` reads 1, and after `#define LEVEL 2`, `Second = LEVEL` reads 2. The same value again is silent. A built-in symbol (the `__*__` set) is never redefined: the build goes on with the built-in value and a warning, `#define [__P2__] redefines a built-in symbol; built-in kept`. `#undef` of a built-in warns too, `cannot undefine built-in symbol [__P2__]`.
+
+Warnings do not stop the build, and the output files are written.
+
+## Including Files
+
+An `#include` is textual: the line is replaced by the text of the file, and the lines of an included file are reported under that file's name and line numbers.
+
+- **Defines are shared.** A `#define` in the included file is visible after the `#include` in the includer, and one made before it is visible to the included file.
+- **An inactive include is not read.** An `#include` in a branch that is not taken is not opened and does not have to exist. The same line in an active branch stops with `File [nothere.spin2] not found in #include (m630)`.
+- **A file that includes itself, directly or through others, is an error that names the whole chain.** With **a.spin2** holding `#include "b"` and **b.spin2** holding `#include "a"`:
+
+```text
+b.spin2:1:error:#include cycle: a.spin2 -> b.spin2 (a.spin2:1) -> a.spin2 (b.spin2:1)
+```
+
+Included files are searched in the `-I` folders first, then in the folder of the file that wrote the `#include`. A name with no `.spin2` extension gets one.
+
+## Diagnostics
+
+Preprocessor errors and warnings go to standard error, one per line, in source order, as `<file>:<line>:error:<message>` or `<file>:<line>:warning:<message>`. An error stops the compile and the output files are removed; a warning does not.
+
+| Situation | Result |
+| --- | --- |
+| `#ifdef` never closed | error `Expected #ENDIF` |
+| `#error stop here` in an active branch | error `stop here`, and the pass stops |
+| `#warn careful` | warning `careful` |
+| `#if` or `#elseif` | error naming `#ifdef` and `#ifndef`, and a second error `Must be preceeded by #IFDEF or #IFNDEF` on the `#endif` that follows |
+| `#include` of a file that is not there | error `File [nothere.spin2] not found in #include (m630)` |
+| `#include` that closes a cycle | error `#include cycle: ...` naming the chain |
+| `#define F(x) x` | error `Expected end of line` |
+| `-D FOO=1` | error, exit status 1 |
+
+(The misspelling in `Must be preceeded by` is PNut's, reproduced on purpose.)
+
+## Predefined Symbols
+
+A presence-only symbol exists to be tested with `#ifdef`. A substituting symbol carries a text value that replaces the name by the one rule above.
+
+| Symbol | Kind | Meaning |
+| --- | --- | --- |
+| `__propeller__`, `__P2__`, `__propeller2__` | presence-only | compiling for a Propeller 2 |
+| `__PNUT_FUSION__` | presence-only | the PNut-Fusion compiler is in use |
+| `__PNUT_TS__` | presence-only | also defined, so source written to test for PNut-TS selects the same branch here. `pnut-ts` defines `__PNUT_TS__` only |
+| `__DEBUG__` | presence-only | defined when `-d` is given |
+| `__DATE__` | substituting | the date compilation of the file began, as `YYYY-MM-DD` |
+| `__TIME__` | substituting | the time compilation of the file began, as `HH:MM` |
+| `__FILE__` | substituting | the name of the file being preprocessed |
+| `__VERSION__` | substituting | the PNut-Fusion version, with no `v` (for example `0.1.0` in a release), where `pnut-ts` gives its own, `1.55.13` |
+
+Because `__VERSION__` is the PNut-Fusion version, source that tests it against a PNut-TS version number selects a different branch here. Test for `__PNUT_FUSION__` or `__PNUT_TS__` instead.
+
+A defined `__*__` symbol is protected from `#undef` and redefinition.
+
+**NOTE:** *`__VERSION__` is bare text, not a legal Spin2 expression, so `CON V = __VERSION__` fails. Use it inside a quoted string.*
+
+---
+
+> If you like my work and/or this has helped you in some way then feel free to help me out for a couple of :coffee:'s or :pizza: slices or support my work by contributing at Patreon!
+>
+> [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/DOCs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
+
+---
+
+## How to Contribute
+
+This is a project supporting our P2 Development Community. Please feel free to contribute to this project. You can contribute in the following ways:
+
+- File **Feature Requests** or **Issues** (describing things you are seeing while using our code) at the [Project Issue Tracking Page](https://github.com/ironsheep/PNut-Fusion/issues)
+- Fork this repo and then add your code to it. Finally, create a Pull Request to contribute your code back to this repository for inclusion with the projects code. See [BUILD-RUN](BUILD-RUN.md#preparing-a-pull-request)
+
+## Disclaimer and Legal
+
+Parallax, Propeller Spin, and the Parallax and Propeller Hat logos are trademarks of Parallax Inc., dba Parallax Semiconductor
+
+---
+
+## License
+
+Licensed under the MIT License.
+
+Follow these links for more information:
+
+### [Copyright](copyright) | [License](LICENSE)
+
+[maintenance-shield]: https://img.shields.io/badge/maintainer-stephen%40ironsheep%2ebiz-blue.svg?style=for-the-badge
+
+[license-shield]: https://img.shields.io/badge/License-MIT-yellow.svg
+
+[Release-shield]: https://img.shields.io/github/release/ironsheep/PNut-Fusion/all.svg
+
+[Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
+
+[go-badge]: https://img.shields.io/badge/Go-v1.27-blue

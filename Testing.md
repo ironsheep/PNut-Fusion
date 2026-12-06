@@ -1,0 +1,162 @@
+# PNut-Fusion - Testing a Release
+
+*Thank you for considering helping us do further testing of our new PNut-Fusion compiler!*
+
+A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+
+![Project Maintenance][maintenance-shield]
+
+[![License][license-shield]](LICENSE)
+
+![GO][go-badge]
+
+[![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
+
+[![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
+
+Testing consists of locating projects that compile with PNut on Windows, compiling that code on Windows, and then compiling the same code with PNut-Fusion. We then compare the two sets of output. This page covers that outside testing first, then the check the maintainers run before a release is tagged.
+
+## Table of Contents
+
+On this Page:
+
+- [How testing works](#how-testing-works) - the overview, and what the .GOLD suffix means
+- [Testing Steps](#testing-steps) - the recap, one numbered list
+- [Verifying that files are the same](#verifying-that-files-are-the-same) - how to compare .bin, .obj and .lst files, and the lines that may differ
+- [If you use the object cache](#if-you-use-the-object-cache) - one more check for `--cache` builds
+- [Send us your project](#send-us-your-project) - what to send us when you find a difference
+- [Before a release is tagged](#before-a-release-is-tagged) - `make release-gate`
+- [Thank You!](#thank-you)
+
+Additional pages:
+
+- [README](README.md) - what PNut-Fusion is and how to install it
+- [CommandLine](CommandLine.md) - every option, and where we differ from pnut-ts
+- [BUILD-RUN](BUILD-RUN.md) - how to build, run tests, etc.
+- [Coverage](Coverage.md) - what the regression suite exercises
+- [ERRATA](ERRATA.md) - errors carried from PNut v55, which show up as differences from what the chip does, not from PNut
+
+## How testing works
+
+With each compile you generate `.obj`, `.bin` and `.lst` files. You rename the files PNut generated to `.obj.GOLD`, `.bin.GOLD` and `.lst.GOLD`. (*The .GOLD suffix marks these as the expected output that PNut-Fusion must also generate to be working correctly.*)
+
+Next you compile the same code with PNut-Fusion, then compare each file type to its `.GOLD` counterpart. We expect them to match. The compiler's own regression corpus is built the same way, from the golden files in `testdata/p2`.
+
+## Testing Steps
+
+1. Locate project source to be tested.
+2. Compile the project source on Windows with the headless PNut shell, **PNut_shell.bat**, which lives in your PNut install folder (v55 is the version PNut-Fusion matches):<br>non-debug: `PNut_shell.bat -c {filename}.spin2`<br>-OR-<br>with-debug: `PNut_shell.bat -cd {filename}.spin2`
+3. The shell writes the `.obj`, `.bin` and `.lst` files next to the source.
+4. Rename these output files to their `.GOLD` counterparts (`.lst` to `.lst.GOLD`, and so on).
+5. Compile the same source with PNut-Fusion:<br>non-debug: `pnut-fusion -l -O {filename}.spin2`<br>-OR-<br>with-debug: `pnut-fusion -l -O -d {filename}.spin2`
+6. Compare each of the file pairs (`.lst` with `.lst.GOLD`, `.obj` with `.obj.GOLD`, and `.bin` with `.bin.GOLD`).
+7. If any files differ, decide whether the difference is an allowed one (below) or a code-generation issue.
+8. If you think you've found a code-generation issue then send it to us. See [Send us your project](#send-us-your-project).
+
+## Verifying that files are the same
+
+### Binary files: .bin vs. .bin.GOLD, and .obj vs. .obj.GOLD
+
+Generate a checksum for each file with `md5sum` on Linux, `shasum -a 256` on macOS or `Get-FileHash` in PowerShell on Windows, and compare the sums. There are no allowed differences in the binary files: a binary that differs is a finding. When the files differ, use a hex diff tool to see where.
+
+### Text files: .lst vs. .lst.GOLD
+
+We expect the `.lst` and `.lst.GOLD` files to compare exactly except for the lines below. Our own regression tests trim each line and drop blank lines before comparing, so line-end differences (Windows CRLF against Linux LF) and indentation are not findings. Use your diff tool's ignore-whitespace and ignore-blank-lines options.
+
+**Allowed differences.** Ignore any difference in a line that starts with one of these, and ignore the line missing from one listing:
+
+- `Redundant OBJ bytes removed`
+- `Early deduplication bytes saved`
+- `Distiller optimization bytes saved`
+- `Total redundant OBJ bytes removed`
+- `DEBUG records:` and `DEBUG data:`
+
+**NOTE:** *Two errors in PNut v55 are reproduced on purpose, so PNut-Fusion matches PNut where PNut is wrong. See [ERRATA](ERRATA.md) before you report a difference in far `CALLD` code or in the folded value of `EXP2`, `EXP10` or `EXP` of a tiny constant.*
+
+## If you use the object cache
+
+The object cache (`-C` / `--cache`) skips recompiling child objects whose inputs have not changed. It is also the one part of a compiler that can hand you a **wrong binary while reporting success**. So if you build with `--cache`, add one more step:
+
+```bash
+# compile twice, once with the cache and once without, and compare the results
+pnut-fusion --cache-verify -d -m my-top-level.spin2
+```
+
+`--cache-verify` compiles your project twice. The uncached build runs first, in a separate process, so nothing about the cached build can influence it. If the two results differ the build fails and names the artifact that disagreed. A plain `--cache` build has no such check, so this is a cheap thing to run in CI on a project layout our tests do not cover. A mismatch is worth reporting, always: include the command line, the output, and the sources if you can.
+
+After upgrading the compiler, expect the first cached build to be slow if the release changed the cache format; the old entries are discarded and everything recompiles.
+
+## Send us your project
+
+You've compiled your project and found differences that are more than the allowed ones. We would like your project (a .zip of all files needed to compile it) and a narrative describing what you found to be different. Screen captures are good too. Send it to **stephen "at" ironsheep.biz**, or file an issue at the [Project Issue Tracking Page](https://github.com/ironsheep/PNut-Fusion/issues).
+
+We perform the same steps you did and inspect everything ourselves. If you found a compiler issue, we make a smaller version of your code that causes the same failure, add it to the regression corpus, fix the problem, and record the fix and the release that carries it.
+
+## Before a release is tagged
+
+The maintainers run one command on the tree to be tagged, and tag only when it passes:
+
+```bash
+# stops at the first failure; nothing is tagged or pushed
+make release-gate VERSION=0.1.0
+```
+
+It runs, in order:
+
+1. `make lint`
+1. `make test`
+1. `make regress`, the golden corpus against the Go compiler
+1. `make regress-ref` and `make regress-diff`, which need `pnut-ts`: the same harness against the reference compiler, and the diagnostic cases through both, line for line
+1. `make coverage`, one merged coverage profile
+1. `make coverage-check`, which requires every unexecuted block to be reviewed
+1. `make coverage-report`, then a check that the report files are not ignored by git
+1. `tools/coverage-row.sh`, which requires [Coverage.md](Coverage.md) to carry a row for the version with the figures just measured
+1. `tools/changelog-section.sh`, which requires [CHANGELOG.md](CHANGELOG.md) to carry a section for the version
+1. `make doc-audit` with `-strict`, which requires the tracked documents to agree with the built binary
+
+A missing reference compiler fails the gate; it is never skipped. Any edit after a run means running it again.
+
+## Thank You!
+
+This compiler gets better with every finding you report. Thank you for your time in helping us make it as good as we can.
+
+\- *Stephen*
+
+---
+
+> If you like my work and/or this has helped you in some way then feel free to help me out for a couple of :coffee:'s or :pizza: slices or support my work by contributing at Patreon!
+>
+> [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/DOCs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
+
+---
+
+## How to Contribute
+
+This is a project supporting our P2 Development Community. Please feel free to contribute to this project. You can contribute in the following ways:
+
+- File **Feature Requests** or **Issues** (describing things you are seeing while using our code) at the [Project Issue Tracking Page](https://github.com/ironsheep/PNut-Fusion/issues)
+- Fork this repo and then add your code to it. Finally, create a Pull Request to contribute your code back to this repository for inclusion with the projects code. See [BUILD-RUN](BUILD-RUN.md#preparing-a-pull-request)
+
+## Disclaimer and Legal
+
+Parallax, Propeller Spin, and the Parallax and Propeller Hat logos are trademarks of Parallax Inc., dba Parallax Semiconductor
+
+---
+
+## License
+
+Licensed under the MIT License.
+
+Follow these links for more information:
+
+### [Copyright](copyright) | [License](LICENSE)
+
+[maintenance-shield]: https://img.shields.io/badge/maintainer-stephen%40ironsheep%2ebiz-blue.svg?style=for-the-badge
+
+[license-shield]: https://img.shields.io/badge/License-MIT-yellow.svg
+
+[Release-shield]: https://img.shields.io/github/release/ironsheep/PNut-Fusion/all.svg
+
+[Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
+
+[go-badge]: https://img.shields.io/badge/Go-v1.27-blue

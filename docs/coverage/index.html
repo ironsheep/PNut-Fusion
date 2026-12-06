@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PNut-Fusion coverage by release</title>
+<style>
+body { font-family: sans-serif; margin: 2em; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #999; padding: 0.3em 0.8em; text-align: right; }
+th:first-child, td:first-child, td:last-child { text-align: left; }
+</style>
+</head>
+<body>
+<h1>PNut-Fusion coverage by release</h1>
+<p>Coverage is the <code>go tool cover -func</code> total over every package the release binary links, measured over the unit tests and every regression suite together. The needs-test count is the number of unexecuted blocks the review classes as reachable by a test that does not exist yet. Each figure is shown beside the previous release's.</p>
+<p>Current release 0.1.0: <a href="0.1.0/coverage.html">annotated source</a>, <a href="0.1.0/gaps.html">gap report by compiler region</a>. Detail for older releases is at their tags.</p>
+<table>
+<tr><th>Version</th><th>Coverage</th><th>Needs-test</th><th>Detail</th></tr>
+<tr><td>0.1.0</td><td>92.6% (was —)</td><td>333 (was —)</td><td><a href="0.1.0/gaps.html">current</a></td></tr>
+</table>
+</body>
+</html>

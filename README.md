@@ -1,6 +1,6 @@
-# PNut Fusion Two Propellers. One compiler.<br>A native, cross-platform compiler for the Parallax Propeller P1 and P2.
+# PNut-Fusion
 
-
+A Parallax Propeller 2 (P2 or P2X8C4M64P) Spin2/PASM2 compiler written in Go, built to give the same output as PNut-TS.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -12,48 +12,126 @@
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-PNut Fusion builds on PNut-ts, reimplemented in Go and expanded to target both Propeller generations.
+PNut-Fusion compiles Spin2 and PASM2 for the P2 as one native executable for Windows, macOS and Linux. It reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. There is nothing to install beside it: no Node, no runtime.
+
+**This is the first release (0.1.0), and it is a P2 compiler only.** Propeller 1 (Spin1/PASM1) support is planned and is not part of this release; the same goes for removing unused code from the output. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
 
 ## Table of Contents
 
 On this Page:
 
-- [PNut-Fusion Features](#pnut-fusion-features)
-- [Installing PNut-Fusion](#installing-pnut-fusion) installation notes for the supported platforms
-- [Repository Configuration](#repository-configuration) - more about this Repo.
+- [PNut-Fusion Features](#pnut-fusion-features) - what this compiler does
+- [Using PNut-Fusion](#using-pnut-fusion) - a first compile
+- [Installing PNut-Fusion](#installing-pnut-fusion) - installation notes for the supported platforms
+- [Repository Configuration](#repository-configuration) - more about this Repo
+- [Credits](#credits) - who the behaviour and the runtime images come from
 
 Additional pages:
 
-- [PNut-Fusion Command-line](CommandLine.md) - command line reference
+- [PNut-Fusion Command-line](CommandLine.md) - command line reference, and where we differ from pnut-ts
 - [PNut-Fusion Preprocessor](Preprocessor.md) - conditional compilation support
-- [PNut-Fusion Repository notes](https://github.com/ironsheep/PNut-Fusion/blob/main/BUILD-RUN.md) - how to build, run tests, etc.
-- [PNut-Fusion Coverage notes](https://github.com/ironsheep/PNut-Fusion/blob/main/Coverage.md) - how to run coverage
-- [PNut-Fusion ChangeLog](CHANGELOG.md) - history of releases (Including what's new in this release!)
-- [P2\_PNut_Public](https://github.com/parallaxinc/P2_PNut_Public) - Pnut (for Windows) source is currently found in the Parallax Repo
-- [Open Spin](https://github.com/parallaxinc/OpenSpin) - P1 Compiler for all platforms
+- [PNut-Fusion Porting Guide](Porting.md) - what PNut-Fusion accepts that PNut does not
+- [PNut-Fusion Errata](ERRATA.md) - errors carried from PNut v55, with workarounds
+- [PNut-Fusion Repository notes](BUILD-RUN.md) - how to build, run tests, etc.
+- [PNut-Fusion Testing](Testing.md) - how to compare a release against PNut
+- [PNut-Fusion Coverage notes](Coverage.md) - how we measure what the regression suite exercises
+- [PNut-Fusion Packaging](PACKAGING.md) - how a release is built and published
+- [PNut-Fusion ChangeLog](CHANGELOG.md) - history of releases (including what's new in this release)
+- [P2\_PNut_Public](https://github.com/parallaxinc/P2_PNut_Public) - PNut (for Windows) source is found in the Parallax Repo
+- [PNut-TS](https://github.com/ironsheep/PNut-TS) - the TypeScript compiler whose behaviour we follow
 
 ## PNut-Fusion Features
 
-The features of this new implementation are:
+The features of this implementation are:
 
-- A full P2 Compiler (equivalent to PNut on Windows) for all platforms
-- A full P1 Compiler (equivalent to PNut on Windows) for all platforms
-- Written in a language which is relatively easy to maintain
-- A command line tool with standard option processing
-- Has a full featured light-weight [preprocessor](Preprocessor.md)
-- Listing, object, and binary compatible with PNut of same version.<BR>(PNut v43, initially (at testing release), now at PNut v55 with this release.)
-- A persistent object cache that skips recompiling child objects whose inputs have not changed - including inputs further down the tree, such as an object your object uses, or a file embedded with `DAT ... FILE` (as of v1.55.4)
-- `--cache-verify` proves a cached build is honest: it compiles the project a second time without the cache, in a separate process, and fails the build if the two results differ (as of v1.55.4)
-- A warning when one build reaches byte-identical source through two different paths, naming both files - the build still succeeds, but duplicated source is a structural smell only the compiler can see (as of v1.55.4)
-- The cache is checked for correctness, not just for speed: as of v1.55.5 a cached object also carries its nested objects' `debug()` information, so a cached build with `-d` produces the same binary as an uncached one whichever program filled the cache first (upgrading discards any existing cache, so the first build after it recompiles)
-- Memory map files (`-m`) naming each compiled *image* and each *instance* that runs it, with the address range, size and VAR block of every instance (the `.map` format changed again in v1.55.4 and v1.55.8 - see the CHANGELOG if you parse these files)
-- Internal table-size-limits are now easy to adjust if we find a need.
+- A full P2 compiler (equivalent to PNut on Windows) for all platforms, as one executable written in Go
+- Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against the PNut-TS 1.55.13 regression corpus of 893 golden cases
+- A command line tool with the same options as `pnut-ts`
+- A full featured light-weight [preprocessor](Preprocessor.md)
+- A persistent object cache that skips recompiling child objects whose inputs have not changed, including inputs further down the tree, such as an object your object uses, a file kept with `#include`, or a file embedded with `DAT ... FILE`. A warm cached build always equals a cold one
+- `--cache-verify` proves a cached build is honest: it compiles the project a second time without the cache, in a separate process, and fails the build if the two results differ
+- A warning when one build reaches byte-identical source through two different paths, naming both files
+- Memory map files (`-m`) naming each compiled *image* and each *instance* that runs it, with the address range, size and VAR block of every instance. The `.map` format is described in [MAP-File-Format](docs/internals/MAP-File-Format.md)
+- A failed build prints its diagnostic and nothing else: no `Wrote` line for a file it then removes
+
+## Using PNut-Fusion
+
+Compile a program, leaving a `.bin` file beside it, or add `-l` for a `.lst` listing too:
+
+```bash
+pnut-fusion my-top-level.spin2
+pnut-fusion -l my-top-level.spin2
+```
+
+`pnut-fusion -h` shows every option, and `pnut-fusion -V` shows the version and the Spin2 versions it compiles. [CommandLine](CommandLine.md) has both, option by option.
+
+## Installing PNut-Fusion
+
+Install .zip files available for each release:
+
+| Archive Name | Operating System | Architecture | Contents |
+| --- | --- | --- | --- |
+| pnut-fusion-linux-arm64-{MMmmpp}.zip | Linux, RPi | ARM 64 bit | pnut-fusion-linux-arm64-{MMmmpp}/ folder holding pnut_fusion/ |
+| pnut-fusion-linux-x64-{MMmmpp}.zip | Linux | Intel x86-64 bit | pnut-fusion-linux-x64-{MMmmpp}/ folder holding pnut_fusion/ |
+| pnut-fusion-macos-arm64-{MMmmpp}.zip | macOS | Apple Silicon | DMG installer |
+| pnut-fusion-macos-x64-{MMmmpp}.zip | macOS | Intel x86-64 bit | DMG installer |
+| pnut-fusion-win-arm64-{MMmmpp}.zip | Windows | ARM 64 bit | pnut-fusion-win-arm64-{MMmmpp}/ folder holding pnut_fusion/ |
+| pnut-fusion-win-x64-{MMmmpp}.zip | Windows | Intel x86-64 bit | pnut-fusion-win-x64-{MMmmpp}/ folder holding pnut_fusion/ |
+
+**NOTE:** *where {MMmmpp} is the packed release version. (E.g., 000100 means v0.1.0, 010003 means v1.0.3)*
+
+The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **Preprocessor.md**, **Porting.md**, **ERRATA.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
+
+The general steps:
+
+1. Identify and download the .zip file for your platform and architecture (from the latest release).
+1. Unzip the file:
+   - **Windows/Linux**: creates a `pnut-fusion-<platform>-{MMmmpp}/` folder with the `pnut_fusion/` folder one level down, containing the executable
+   - **macOS**: contains a DMG installer
+1. On **Windows** and **Linux** move the `pnut_fusion/` folder to your preferred install location. On **macOS** open the DMG and drag the `pnut_fusion/` folder to the /Applications folder.
+1. Set up an environment variable (typically PATH) so that the **pnut-fusion** executable can be run from anywhere.
+1. Run `pnut-fusion -V` to check it. A release prints its own version, for example `pnut-fusion v0.1.0 (Spin2 v41–v55)`.
+
+**NOTE:** *The macOS installers are signed and notarized, so they should run without Gatekeeper warnings. The Windows and Linux zips are not signed. See [PACKAGING](PACKAGING.md) for how each is built.*
+
+## Repository Configuration
+
+This project builds with Go 1.27 and `make`. The dev container in `.devcontainer/` has both, and the tools the tests need. To clone the repository, build the compiler and run the regression corpus, start with [BUILD-RUN](BUILD-RUN.md).
+
+## How to Contribute
+
+This is a project supporting our P2 Development Community. Please feel free to contribute to this project. You can contribute in the following ways:
+
+- File **Feature Requests** or **Issues** (describing things you are seeing while using our code) at the [Project Issue Tracking Page](https://github.com/ironsheep/PNut-Fusion/issues)
+- Fork this repo and then add your code to it. Finally, create a Pull Request to contribute your code back to this repository for inclusion with the projects code. See [BUILD-RUN](BUILD-RUN.md#preparing-a-pull-request)
 
 ---
 
 > If you like my work and/or this has helped you in some way then feel free to help me out for a couple of :coffee:'s or :pizza: slices or support my work by contributing at Patreon!
 >
 > [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/DOCs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
+
+---
+
+## Credits
+
+PNut-Fusion is jointly owned by Iron Sheep Productions and Parallax Inc., as the [copyright](copyright) file says, and is licensed under the MIT License.
+
+**The P2 compiler** takes its behaviour from two projects:
+
+- **PNut-TS**, by Stephen M Moraco and Chip Gracey (MIT, Iron Sheep Productions and Parallax Inc.), the TypeScript port of PNut. Its regression corpus and `.GOLD` files are what PNut-Fusion is checked against.
+- **PNut**, by Chip Gracey, the Windows compiler that PNut-TS ports. Thank you Chip!
+
+**The P1 compiler**, planned and not yet shipped, will follow **OpenSpin**, by Roy Eltham, from Chip Gracey's x86 code (MIT, 2012-2016 Parallax Inc.). Its preprocessor is by Eric R. Smith (2012 Total Spectrum Software Inc., MIT).
+
+**Parallax material committed in this repository.** Two things in the source tree are Parallax's, not ours:
+
+- the four runtime images every P2 program is built with (the Spin2 interpreter, the debugger, the flash loader and the clock setter), in `internal/p2/ext`
+- the extract of PNut's `p2com.asm` that the floating-point audits read, `internal/p2/pfloat/testdata/p2com_extract.txt`
+
+## Disclaimer and Legal
+
+Parallax, Propeller Spin, and the Parallax and Propeller Hat logos are trademarks of Parallax Inc., dba Parallax Semiconductor
 
 ---
 
@@ -73,4 +151,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.23.0-blue
+[go-badge]: https://img.shields.io/badge/Go-v1.27-blue

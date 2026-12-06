@@ -1,0 +1,124 @@
+# PNut-Fusion - Packaging
+
+A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+
+![Project Maintenance][maintenance-shield]
+
+[![License][license-shield]](LICENSE)
+
+![GO][go-badge]
+
+[![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
+
+[![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
+
+On this page you'll learn how a PNut-Fusion release is built, what each package holds, which packages are signed, and what has to be true before a tag is pushed. It describes `.github/workflows/release.yml` as it is.
+
+## Table of Contents
+
+On this Page:
+
+- [Distribution shape](#distribution-shape) - the six packages, and which are signed
+- [What release.yml does](#what-releaseyml-does) - the three jobs, step by step
+- [Before you tag](#before-you-tag) - the local gate that runs first
+- [Version numbering](#version-numbering) - the tag, the CHANGELOG heading and the binary agree
+
+Additional pages:
+
+- [README](README.md) - what PNut-Fusion is and how to install it
+- [BUILD-RUN](BUILD-RUN.md) - how to build, run tests, etc.
+- [Testing](Testing.md) - the release gate in detail
+- [ChangeLog](CHANGELOG.md) - history of releases
+
+## Distribution shape
+
+A release is six archives, one for each platform and architecture:
+
+| Archive | Contents | Signed |
+| --- | --- | --- |
+| `pnut-fusion-win-x64-{MMmmpp}.zip`, `pnut-fusion-win-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnut-fusion.exe` and the documents | no |
+| `pnut-fusion-linux-x64-{MMmmpp}.zip`, `pnut-fusion-linux-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnut-fusion` and the documents | no |
+| `pnut-fusion-macos-x64-{MMmmpp}.zip`, `pnut-fusion-macos-arm64-{MMmmpp}.zip` | a DMG holding the `pnut_fusion/` folder | **yes**: signed and notarized |
+
+`{MMmmpp}` is the packed version: 0.1.0 is 000100. The macOS binary and DMG are signed with a Developer ID certificate and the DMG is notarized and stapled, so Gatekeeper accepts it. **The Windows and Linux archives are unsigned.** Each folder holds the executable and README.md, CHANGELOG.md, AUTHORS, CommandLine.md, Preprocessor.md, Porting.md, ERRATA.md, copyright and LICENSE.txt. A `checksums.txt` of SHA-256 sums goes beside the archives in the release.
+
+The executables are pure Go (CGO off), so all six cross-compile from one Linux runner. There is no runtime to bundle.
+
+## What release.yml does
+
+The workflow runs on a push of a tag matching `v*`. A manual run from the Actions page does the same work, and its `dry_run` option stops it before it creates a release.
+
+### Job 1: build (ubuntu-latest)
+
+1. Takes the version from the tag. A `-test`, `-rc`, `-beta`, `-alpha` or `-dev` suffix marks a pre-release; the base version, which must be `MAJOR.MINOR.PATCH`, gives the packed version in the file names. A run that is not from a tag builds as `0.0.0-dev`.
+1. Runs `go test -race ./...`.
+1. On a tag, runs `tools/coverage-row.sh` for the version, which fails unless [Coverage.md](Coverage.md) has a row whose figures equal the committed coverage report's, and `tools/changelog-section.sh`, which fails unless [CHANGELOG.md](CHANGELOG.md) has a section for the version.
+1. Builds the six executables with `-ldflags="-s -w -X main.version=<tag version>"`.
+1. Runs the linux-x64 executable with `-V` and fails unless its output contains `v<tag version>`.
+1. Copies the executable and the required documents into each package folder. A missing document fails the job, so a release never publishes without its documentation.
+1. Zips the Windows and Linux folders and uploads them. It uploads the two macOS folders for the next job.
+
+### Job 2: macos-sign (macos-latest)
+
+1. Downloads the two macOS folders and restores their executable bits.
+1. Imports the signing certificate from the repository's secrets. **With no certificate configured, the DMGs are built unsigned** and the signing and notarizing steps are skipped.
+1. Signs each executable with the hardened runtime, builds a DMG for each (the folder, an Applications link and a background), signs it, submits it to Apple's notary service, checks the verdict itself (a rejected submission can still exit 0), and staples the ticket.
+1. Zips each DMG and uploads it.
+
+### Job 3: release (ubuntu-latest, after the two jobs above)
+
+It is skipped for a dry run and for a run that is not from a tag. It downloads all six archives, writes `checksums.txt`, and marks the release a pre-release when the tag carries a suffix. The release body is the CHANGELOG.md section for the base version, which `tools/changelog-section.sh` prints and fails without, headed by the section's theme line. Then it creates the GitHub release with the archives attached.
+
+## Before you tag
+
+The workflow checks a few things, and it cannot check what only the reference compiler can. That is what `make release-gate` is for. Run it locally on the tree to be tagged:
+
+```bash
+# runs every check, stops at the first failure, never tags or pushes
+make release-gate VERSION=0.1.0
+```
+
+It runs lint, the unit tests, the golden corpus, the corpus against `pnut-ts`, the coverage run and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit; [Testing](Testing.md) lists the ten steps. A release is a tag on a tree where it passed. Any edit after a run means running it again.
+
+## Version numbering
+
+One number, four places: the git tag `v<version>`, the `## [<version>] - <date>` heading of CHANGELOG.md, the row of Coverage.md, and what `pnut-fusion -V` prints. The release gate and the workflow each check the parts they can reach, so a tag that disagrees with the changelog, or a binary that does not report its tag, fails before anything is published. A local build reports the output of `git describe` instead, and is never compared with the changelog.
+
+## How to Contribute
+
+This is a project supporting our P2 Development Community. Please feel free to contribute to this project. You can contribute in the following ways:
+
+- File **Feature Requests** or **Issues** (describing things you are seeing while using our code) at the [Project Issue Tracking Page](https://github.com/ironsheep/PNut-Fusion/issues)
+- Fork this repo and then add your code to it. Finally, create a Pull Request to contribute your code back to this repository for inclusion with the projects code. See [BUILD-RUN](BUILD-RUN.md#preparing-a-pull-request)
+
+---
+
+> If you like my work and/or this has helped you in some way then feel free to help me out for a couple of :coffee:'s or :pizza: slices or support my work by contributing at Patreon!
+>
+> [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/DOCs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
+
+---
+
+## Disclaimer and Legal
+
+Parallax, Propeller Spin, and the Parallax and Propeller Hat logos are trademarks of Parallax Inc., dba Parallax Semiconductor
+
+---
+
+## License
+
+Licensed under the MIT License.
+
+Follow these links for more information:
+
+### [Copyright](copyright) | [License](LICENSE)
+
+[maintenance-shield]: https://img.shields.io/badge/maintainer-stephen%40ironsheep%2ebiz-blue.svg?style=for-the-badge
+
+[license-shield]: https://img.shields.io/badge/License-MIT-yellow.svg
+
+[Release-shield]: https://img.shields.io/github/release/ironsheep/PNut-Fusion/all.svg
+
+[Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
+
+[go-badge]: https://img.shields.io/badge/Go-v1.27-blue

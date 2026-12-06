@@ -16,8 +16,15 @@
 # Coverage.md does not exist); 2 the check could not run (no version given, or
 # no record of a coverage-check run).
 #
-# COVERAGE_MD and COVERAGE_STATS name the two files; they default to
-# Coverage.md and dist/coverage/stats.txt, relative to the working directory.
+# The figures come from the record of the latest make coverage-check run. On a
+# checkout that has no such record (the release workflow, which runs no
+# coverage), they come from the committed report's history instead: the entry
+# for <version> in docs/coverage/history.json, which make coverage-report wrote
+# from that run.
+#
+# COVERAGE_MD, COVERAGE_STATS and COVERAGE_HISTORY name the three files; they
+# default to Coverage.md, dist/coverage/stats.txt and docs/coverage/history.json,
+# relative to the working directory.
 
 version=${1:-}
 if [ -z "$version" ] || [ $# -ne 1 ]; then
@@ -27,15 +34,23 @@ fi
 version=${version#v}
 doc=${COVERAGE_MD:-Coverage.md}
 stats=${COVERAGE_STATS:-dist/coverage/stats.txt}
+history=${COVERAGE_HISTORY:-docs/coverage/history.json}
 
-if [ ! -f "$stats" ]; then
-	echo "coverage-row: no record of a coverage-check run at $stats (run make coverage and make coverage-check)" >&2
+if [ -f "$stats" ]; then
+	want_cov=$(sed -n 's/^coverage: //p' "$stats")
+	want_need=$(sed -n 's/^needs-test: //p' "$stats")
+	source=$stats
+elif [ -f "$history" ]; then
+	entry=$(grep "\"version\": *\"$version\"" "$history")
+	want_cov=$(printf '%s' "$entry" | sed -n 's/.*"coverage": *"\([0-9][0-9]*\.[0-9]\)".*/\1/p')
+	want_need=$(printf '%s' "$entry" | sed -n 's/.*"needsTest": *\([0-9][0-9]*\).*/\1/p')
+	source=$history
+else
+	echo "coverage-row: no record of a coverage-check run at $stats and no report history at $history (run make coverage and make coverage-check)" >&2
 	exit 2
 fi
-want_cov=$(sed -n 's/^coverage: //p' "$stats")
-want_need=$(sed -n 's/^needs-test: //p' "$stats")
 if [ -z "$want_cov" ] || [ -z "$want_need" ]; then
-	echo "coverage-row: $stats has no coverage or needs-test line" >&2
+	echo "coverage-row: $source has no coverage and needs-test figures for $version" >&2
 	exit 2
 fi
 

@@ -1,0 +1,159 @@
+# PNut-Fusion - Repository Build and Test Notes
+
+A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+
+![Project Maintenance][maintenance-shield]
+
+[![License][license-shield]](LICENSE)
+
+![GO][go-badge]
+
+[![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
+
+[![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
+
+On this page you'll learn how to get the PNut-Fusion source, build the compiler, run its tests and the golden regression corpus, and prepare a pull request. Everything here is a `make` target, and you run each from the top of the repository.
+
+## Table of Contents
+
+On this Page:
+
+- [Starting with this Repository](#starting-with-this-repository) - clone, build, run
+- [Reference: make targets](#reference-make-targets) - every target, and what it needs
+- [Reminder: getting latest from repository](#reminder-getting-latest-from-repository) - before you resume work
+- [Preparing a pull request](#preparing-a-pull-request) - how to get your changes back to us
+
+Additional pages:
+
+- [README](README.md) - what PNut-Fusion is and how to install it
+- [Testing](Testing.md) - how outside testers compare PNut-Fusion with PNut
+- [Coverage](Coverage.md) - what the regression suite exercises
+- [PACKAGING](PACKAGING.md) - how a release is built and published
+
+## Starting with this Repository
+
+You need Go 1.27 (the version `go.mod` names) and `make`. The dev container in `.devcontainer/` has both, plus `golangci-lint` v2.14.0 for `make lint` and the reference compiler `pnut-ts` at `/usr/local/bin/pnut-ts`. You only need `pnut-ts` for the targets marked below; the compiler itself is Go from end to end.
+
+### Step 1
+
+Clone the repository and build the compiler:
+
+```bash
+# get the source into a folder of its own
+git clone https://github.com/ironsheep/PNut-Fusion.git
+cd PNut-Fusion
+
+# builds dist/pnut-fusion for this machine
+make build
+```
+
+### Step 2
+
+Check what you built, then compile a program with it:
+
+```bash
+# a local build reports what git describe says; a release reports its tag
+dist/pnut-fusion -V
+
+# compile leaving .bin and .lst files beside the source
+dist/pnut-fusion -l my-top-level.spin2
+```
+
+### Step 3
+
+Run the tests:
+
+```bash
+# unit tests, with the race detector
+make test
+
+# the P2 golden corpus against the in-process Go compiler
+make regress
+```
+
+`make regress` compiles every case of the corpus in-process, and `make regress-ref` runs the same cases against `pnut-ts`, which takes longer. To run a single case, set `PNUT_FUSION_REGRESS=1` and name it:
+
+```bash
+# one case of the golden corpus
+PNUT_FUSION_REGRESS=1 go test ./internal/regress -run 'TestP2/OBJ/spin_test10$'
+```
+
+If you change the compiler, `make regress` is the one that matters: the golden files are the reference compilers' output and are never edited to make a test pass. When a case differs, the Go compiler is wrong until shown otherwise. `make regress-ref` runs the same harness against `pnut-ts`, so if `pnut-ts` also fails the case, the harness is at fault.
+
+## Reference: make targets
+
+| Target | What it does | Needs `pnut-ts` |
+| --- | --- | --- |
+| `make build` | builds `dist/pnut-fusion` | no |
+| `make test` | unit tests, race detector on | no |
+| `make lint` | `golangci-lint run ./...`, the same version CI uses | no |
+| `make regress` | the P2 golden corpus against the Go compiler | no |
+| `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes |
+| `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes |
+| `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes |
+| `make coverage-check` | every unexecuted block must be reviewed in `coverage/reviewed.json`. Exit 0 reviewed, 1 a new block, 2 not evaluable, 3 an entry with no reason | no |
+| `make coverage-report VERSION=x.y.z` | the HTML report into `docs/coverage/`: history index, `go tool cover -html`, and a gap report by compiler region | no |
+| `make doc-audit` | reports where the tracked documents have drifted from the built binary: ORPHAN, DUPLICATE and COUNT findings. `DOC_AUDIT_FLAGS=-strict` makes any finding exit 1 | no |
+| `make release-gate VERSION=x.y.z` | every check that must pass on the tree before it is tagged (see [PACKAGING](PACKAGING.md)) | yes |
+| `make ref-extract` | regenerates the committed extract of PNut's `p2com.asm` that the `pfloat` audits read; set `REF_ASM` to a new PNut's file | no, but needs the PNut source |
+| `make cross` | CGO-off builds for the six release platforms into `dist/` | no |
+| `make clean` | removes `dist/` | no |
+
+The version in the binary comes from `VERSION`, which defaults to `git describe`. A release build gets it from the tag. `make build VERSION=0.1.0` shows what a release binary prints.
+
+## Reminder: getting latest from repository
+
+Assuming you don't have any uncommitted changes in your workspace, these steps make sure you have the latest contents:
+
+1. From the top of the local repository run `git pull`
+1. Run `make build test` to check that the latest code builds and its tests pass
+1. You are ready to resume work with the newest repository content
+
+## Preparing a pull request
+
+There are conventional procedures to follow when preparing and then contributing changes to an open source project.
+
+Please refer to the GitHub document [Contributing to a project](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project) - an easy to follow process for creating your own local copy of this code, making changes, then filing a "pull request" (PR) to tell us you have a working change-set to be merged into the compiler. Before you file it, run `make lint test regress` and make sure all three pass.
+
+We're excited to see what changes you would like to contribute!
+
+\- *Stephen*
+
+## How to Contribute
+
+This is a project supporting our P2 Development Community. Please feel free to contribute to this project. You can contribute in the following ways:
+
+- File **Feature Requests** or **Issues** (describing things you are seeing while using our code) at the [Project Issue Tracking Page](https://github.com/ironsheep/PNut-Fusion/issues)
+- Fork this repo and then add your code to it. Finally, create a Pull Request to contribute your code back to this repository for inclusion with the projects code. See [Preparing a pull request](#preparing-a-pull-request)
+
+---
+
+> If you like my work and/or this has helped you in some way then feel free to help me out for a couple of :coffee:'s or :pizza: slices or support my work by contributing at Patreon!
+>
+> [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/DOCs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
+
+---
+
+## Disclaimer and Legal
+
+Parallax, Propeller Spin, and the Parallax and Propeller Hat logos are trademarks of Parallax Inc., dba Parallax Semiconductor
+
+---
+
+## License
+
+Licensed under the MIT License.
+
+Follow these links for more information:
+
+### [Copyright](copyright) | [License](LICENSE)
+
+[maintenance-shield]: https://img.shields.io/badge/maintainer-stephen%40ironsheep%2ebiz-blue.svg?style=for-the-badge
+
+[license-shield]: https://img.shields.io/badge/License-MIT-yellow.svg
+
+[Release-shield]: https://img.shields.io/github/release/ironsheep/PNut-Fusion/all.svg
+
+[Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
+
+[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
