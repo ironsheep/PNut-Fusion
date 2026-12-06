@@ -213,7 +213,7 @@ func (c *caseRun) compareArtifact(ext string) {
 
 // listingExclusions are the listing lines left out of the comparison for
 // the compiler under test. pnut-ts miscounts the "Redundant OBJ bytes
-// removed" total (PNut-TS defects A15 and A16), so the reference's listings
+// removed" total, so the reference's listings
 // are compared without it; PNut-Fusion prints PNut's total, and its
 // listings are compared with it.
 func listingExclusions(r Runner) []string {

@@ -188,8 +188,8 @@ func TestPartB9SecondExportdefIsAlreadyExported(t *testing.T) {
 	})
 }
 
-// S6 and S7 are in the source package: the encodings decide what the lines
-// are before the preprocessor sees them.
+// The encodings decide what the lines are in the source package, before the
+// preprocessor sees them.
 
 // How a run ends: with an error naming the file when a fatal diagnostic was
 // reported or an #error stopped it, and with none otherwise. The messages

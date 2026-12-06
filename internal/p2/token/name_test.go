@@ -195,22 +195,22 @@ func TestDocCommentAfterComment(t *testing.T) {
 	}
 }
 
-// S13 in planning/studies/pnut-suspicions.md, reproduced: a {{ }} comment
+// Reproduces pnut-ts: a {{ }} comment
 // that ends a line leaves its text as the unread tail, which the next scan
 // reads again as a { comment. pnut-ts 1.55.12 on these lines:
 //
 //	:5:error:Expected "}"
-func TestSuspicionS13StaleTailRescan(t *testing.T) {
+func TestDocCommentTailIsRescanned(t *testing.T) {
 	e := lexErr(t, "CON", "  A = 1 {{{a{{b}}", "  B = 2", "PUB main()", "")
 	if e.Line != 5 || e.Msg != `Expected "}"` {
 		t.Errorf("%+v", *e)
 	}
 }
 
-// S14 in planning/studies/pnut-suspicions.md, reproduced: a '...' is a
-// continuation only where a scan starts, so after a mid-line { } comment it
-// is '..' and '.'. The tokens are at their true offsets.
-func TestSuspicionS14ContinuationAfterComment(t *testing.T) {
+// Reproduces pnut-ts: a '...' is a continuation only where a scan starts, so
+// after a mid-line { } comment it is '..' and '.'. The tokens are at their
+// true offsets.
+func TestContinuationOnlyWhereAScanStarts(t *testing.T) {
 	check(t, lex(t, "  A {c} ...", "  B", ""), []tok{
 		{1, 2, undef, 0, 3, 1, false},
 		{1, 8, spin2.TypeDotdot, 0, 9, 2, false},

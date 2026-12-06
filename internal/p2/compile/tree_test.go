@@ -174,7 +174,7 @@ func TestChildLinkedIntoItsParent(t *testing.T) {
 	}
 }
 
-// A12: the data a FILE statement names belongs to the object that names it.
+// The data a FILE statement names belongs to the object that names it.
 // Two objects naming one data file each get its bytes. pnut-ts 1.55.12 gives
 // the top, which names a.dat first, "AAAA" twice and four bytes of x.dat.
 func TestDataFileIsPerObject(t *testing.T) {
@@ -256,7 +256,7 @@ func TestFileDataOfTheParentLoadsAfterTheChildren(t *testing.T) {
 	}
 }
 
-// A15 and A16: the listing reports PNut's total of the bytes the distiller
+// The listing reports PNut's total of the bytes the distiller
 // removed, from the top's image and from the image of every object compiled
 // below it, as the "Redundant OBJ bytes removed" lines of the corpus
 // listings show (OBJ spin_test15: 140, the top's 92 and its children's 32

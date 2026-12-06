@@ -92,7 +92,7 @@ func TestVariableLengthNumbers(t *testing.T) {
 
 // Byte and word data are integers, so a float in one is an error, whether the
 // size is the line's or an override inside long data; long data may be a float,
-// which is its bits (S10, measured on pnut-ts 1.55.13: `byte 1.5` and
+// which is its bits (measured on pnut-ts 1.55.13: `byte 1.5` and
 // `word 2.0` give "Floating-point not allowed in integer expression", as does
 // `long byte 2.0`, while `long 1.5` compiles to 00 00 C0 3F).
 func TestFloatInByteAndWordIsAnError(t *testing.T) {
@@ -118,7 +118,7 @@ func TestFloatInByteAndWordIsAnError(t *testing.T) {
 
 // A DAT structure symbol is entered in the first pass, as every DAT symbol
 // is, so a second declaration of the name is an error at once, whether it is
-// another structure or data (S5, measured on pnut-ts 1.55.13: `{Spin2_v52}`,
+// another structure or data (measured on pnut-ts 1.55.13: `{Spin2_v52}`,
 // CON STRUCT pt(long a), DAT orgh, `p pt`, then `p pt` or `p long 0` gives
 // "error:Symbol is already defined").
 func TestDatStructSymbolIsDefinedInTheFirstPass(t *testing.T) {
@@ -135,7 +135,7 @@ func TestDatStructSymbolIsDefinedInTheFirstPass(t *testing.T) {
 }
 
 // The STRUCT keyword starting a DAT line is not a DAT symbol, so the line is
-// not one (S5, measured on pnut-ts 1.55.13).
+// not one (measured on pnut-ts 1.55.13).
 func TestStructKeywordStartsNoDatLine(t *testing.T) {
 	src := "{Spin2_v52}\nPUB main()\nDAT\n  orgh\n  struct q(long a)\n"
 	_, err := NewSession().Compile(lexV(t, 52, src))
@@ -390,7 +390,7 @@ func inlineAssemble(t *testing.T, cogOrg, limit uint32, src string) ([]byte, err
 }
 
 // An inline block runs in cog RAM below $120 longs, and its END adds a RET,
-// so a block that starts at $11F has room for the RET alone (S2, measured on
+// so a block that starts at $11F has room for the RET alone (measured on
 // pnut-ts 1.55.12: `org $11F` with only END compiles, `org $11F` and one
 // instruction fails with "Cog address exceeds limit (m113)" at the END, as
 // does `org $120`; `org $121` fails the method compiler's own check with

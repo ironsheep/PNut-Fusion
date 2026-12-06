@@ -311,7 +311,7 @@ func TestDefineUndefineAndExportReachThePreprocessor(t *testing.T) {
 	}
 }
 
-// S6 and S7: how pnut-ts 1.55.13 reads the encodings, as the intermediate
+// How pnut-ts 1.55.13 reads the encodings, as the intermediate
 // source it writes for each. A byte order mark of UTF-8 or of UTF-16 in either
 // order is dropped, and the {Spin2_v46} tag under it is read. A NUL that no
 // mark or UTF-16 text explains stops the run, at the line it is on.

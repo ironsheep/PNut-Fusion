@@ -34,7 +34,7 @@ func requireSameObject(t *testing.T, what string, a, b files, top string) {
 	}
 }
 
-// A20: a child's ORGH limit does not reach its parent's check of its
+// A child's ORGH limit does not reach its parent's check of its
 // variables. pnut-ts 1.55.12 refuses the parent with m601.
 func TestChildOrghLimitDoesNotLimitItsParentsVariables(t *testing.T) {
 	mustCompile(t, files{
@@ -43,7 +43,7 @@ func TestChildOrghLimitDoesNotLimitItsParentsVariables(t *testing.T) {
 	}, "top.spin2")
 }
 
-// A21: an object has at most 1024 child instances. pnut-ts 1.55.12 takes the
+// An object has at most 1024 child instances. pnut-ts 1.55.12 takes the
 // 1025th and rejects the 1026th.
 func TestInstanceLimit(t *testing.T) {
 	declare := func(last int) files {
@@ -57,7 +57,7 @@ func TestInstanceLimit(t *testing.T) {
 	wantFailure(t, declare(5), errtext.ObjectInstancesLimit, "top.spin2", 6)
 }
 
-// A25: an object's id is unsigned, so a member of any of the 255 OBJ files can
+// An object's id is unsigned, so a member of any of the 255 OBJ files can
 // be referenced. pnut-ts 1.55.12 cannot reference the 129th and later.
 func TestMembersOfTheLastObjectFilesCanBeReferenced(t *testing.T) {
 	const child = "CON\n  V = 7\nPUB p() : r\n  r := 1\n"
@@ -76,7 +76,7 @@ func TestMembersOfTheLastObjectFilesCanBeReferenced(t *testing.T) {
 	wantFailure(t, fs, errtext.ObjectFilesLimit, "top.spin2", 257)
 }
 
-// A26: the id of a child object is part of the name of its members, and is
+// The id of a child object is part of the name of its members, and is
 // not folded with the name: o96.K is not o64.K. pnut-ts 1.55.12 gives both
 // the constant 64.
 func TestMembersOfDistinctObjectsAreDistinct(t *testing.T) {
@@ -95,7 +95,7 @@ func TestMembersOfDistinctObjectsAreDistinct(t *testing.T) {
 	}
 }
 
-// A26, aliases: PNut keeps a member of child n under its name followed by the
+// Aliases: PNut keeps a member of child n under its name followed by the
 // character n+1, in the one table every name is in, and compares byte for
 // byte. So o64.GO000, whose key is GO000A, is the user's GO000a when that was
 // entered first, and no member; and o86.PIN, whose key is PINW, is the
@@ -130,7 +130,7 @@ func TestMemberKeyThatSpellsAnotherNameFindsThatName(t *testing.T) {
 	wantFailure(t, builtin(87, "  R86 = o86.PIN\n"), errtext.ExpectedObjectMember, "top.spin2", 1+87+1+1)
 }
 
-// A27: a structure's id is unsigned in the value that packs it with an
+// A structure's id is unsigned in the value that packs it with an
 // offset, so structures 2047, 2048 and 4095 can be used. An object's own
 // definitions reach only some 2300 before its interface is full, so the ids
 // above are the ones its children's structures take: two children of 2048
@@ -163,7 +163,7 @@ func TestChildStructureUsedByItsParent(t *testing.T) {
 	requireSameObject(t, "SIZEOF", top("  n := SIZEOF(c.pt)\n"+body), top("  n := 9\n"+body), "top.spin2")
 }
 
-// A31: an object file is the file that is found for its name, not an
+// An object file is the file that is found for its name, not an
 // included file of the same name in another folder. pnut-ts 1.55.12 takes
 // the included a/c.spin2 for the object c.
 func TestObjectIsNotAnIncludedFileOfTheSameName(t *testing.T) {

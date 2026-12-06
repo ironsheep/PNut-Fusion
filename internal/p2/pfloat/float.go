@@ -4,8 +4,8 @@
 // Parity, not mathematical truth, is the goal. A constant folded here equals
 // the one PNut folds, truncations and all, so these routines are deliberately
 // not IEEE 754 arithmetic and must not be improved. In particular PNut v55's
-// exponential keeps the x86 shift-count mask on its shift-down (erratum E2 in
-// planning/PNUT-DEFECTS.md), and Go's shift operators do not mask, so every
+// exponential keeps the x86 shift-count mask on its shift-down (erratum E2),
+// and Go's shift operators do not mask, so every
 // shift whose count is not a constant masks it explicitly.
 //
 // A float is its packed IEEE-754 single bit pattern in a uint32. Routines that
