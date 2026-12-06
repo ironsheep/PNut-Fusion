@@ -8,6 +8,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // directive acts on a line that begins with "#". Whatever it does to the
@@ -244,6 +245,13 @@ func (p *pass) include(ls *lineState, idx int) error {
 	roots := source.Roots{Folder: p.d.Dir, Includes: p.incDirs}
 	spec, found := source.Locate(source.Include, roots, name, env.Tree.Exists)
 	p.replace = commentOut(line)
+	if tr := env.Trace; tr.On(trace.PreProcessor) {
+		if found {
+			tr.Printf(trace.PreProcessor, "%s:%d: #include [%s] found at %s", p.d.Base, idx+1, name, spec)
+		} else {
+			tr.Printf(trace.PreProcessor, "%s:%d: #include [%s] not found", p.d.Base, idx+1, name)
+		}
+	}
 	if !found {
 		p.report(idx+1, "File ["+name+"] not found in #include (m630)", false)
 		return nil

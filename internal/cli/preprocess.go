@@ -30,11 +30,13 @@ func (s *session) preprocess() bool {
 		Defines:     s.defines,
 		Undefines:   s.undefines,
 		IncludeDirs: s.includes,
+		Trace:       s.trace,
 	})
 	for _, d := range res.Diagnostics {
 		s.report.diagnostic(d)
 	}
-	if !s.writeReports(res.Docs) {
+	if err := s.writeReports(res.Docs); err != nil {
+		s.report.error(err.Error())
 		return false
 	}
 	if res.Err != nil {
@@ -47,32 +49,32 @@ func (s *session) preprocess() bool {
 }
 
 // writeReports writes the preprocessor reports of docs, in the order they
-// completed. It reports whether all were written.
-func (s *session) writeReports(docs []*source.Document) bool {
+// completed. It returns the first write that failed, as a *writeError.
+func (s *session) writeReports(docs []*source.Document) error {
 	for _, doc := range docs {
 		if slices.Contains(s.opts.Regression, "preproc") {
 			var now time.Time
 			if s.env.Clock != nil {
 				now = s.env.Clock()
 			}
-			if !s.writeFile(regression.PreName(doc.Dir, doc.Base), regression.PreReport(doc.Lines, now)) {
-				return false
+			if err := s.writeFile(regression.PreName(doc.Dir, doc.Base), regression.PreReport(doc.Lines, now)); err != nil {
+				return err
 			}
 		}
 		if s.opts.Intermediate {
-			if !s.writeFile(regression.IntermediateName(doc.Dir, doc.Base), regression.Intermediate(doc.Lines)) {
-				return false
+			if err := s.writeFile(regression.IntermediateName(doc.Dir, doc.Base), regression.Intermediate(doc.Lines)); err != nil {
+				return err
 			}
 		}
 	}
-	return true
+	return nil
 }
 
-// writeFile writes a report file, naming a failure. It reports success.
-func (s *session) writeFile(name string, data []byte) bool {
+// writeFile writes a report file, returning a failure as a *writeError that
+// names the file as it was named, in Node's wording.
+func (s *session) writeFile(name string, data []byte) error {
 	if err := os.WriteFile(s.resolve(name), data, 0o644); err != nil {
-		s.report.error(err.Error())
-		return false
+		return &writeError{Name: name, Err: err}
 	}
-	return true
+	return nil
 }

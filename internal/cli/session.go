@@ -21,6 +21,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // Texts the driver reports.
@@ -63,6 +64,8 @@ type session struct {
 	reference *reference
 	// duplicates notices source reached at two paths.
 	duplicates source.DuplicateWatch
+	// trace writes the log of the areas --log switches on; nil when none is.
+	trace *trace.Tracer
 
 	abort bool // a step failed; the run ends with "Aborted!" and exit 1
 }
@@ -75,7 +78,7 @@ func newSession(args []string, opts cmdline.Options, env Env, report *reporter) 
 	if abs, err := filepath.Abs(workDir); err == nil {
 		workDir = abs
 	}
-	return &session{
+	s := &session{
 		env:     env,
 		args:    args,
 		opts:    opts,
@@ -83,6 +86,47 @@ func newSession(args []string, opts cmdline.Options, env Env, report *reporter) 
 		paths:   jsstr.Native(),
 		workDir: workDir,
 	}
+	if areas := loggedAreas(opts.Log); len(areas) > 0 {
+		s.trace = trace.New(env.Stdout, areas...)
+	}
+	return s
+}
+
+// logArea is an area --log names: the choice that switches it on, and the
+// name -v gives it.
+type logArea struct {
+	choice, name string
+	area         trace.Area
+}
+
+// logAreas are the areas --log switches on, in the order the driver reports
+// them. The choice "all" switches on every one of them; the preprocessor is
+// the only area it leaves out.
+var logAreas = []logArea{
+	{"outline", "Outline", trace.Outline},
+	{"distiller", "Distiller", trace.Distiller},
+	{"elementizer", "Elementizer", trace.Elementizer},
+	{"parser", "Parser", trace.Parser},
+	{"compiler", "Compile", trace.Compile},
+	{"resolver", "Resolver", trace.Resolver},
+}
+
+// preprocLog is the --log choice for the preprocessor's area.
+var preprocLog = logArea{"preproc", "PreProcessor", trace.PreProcessor}
+
+// loggedAreas returns the areas the --log choices switch on, in order.
+func loggedAreas(choices []string) []trace.Area {
+	var areas []trace.Area
+	all := slices.Contains(choices, "all")
+	for _, a := range logAreas {
+		if all || slices.Contains(choices, a.choice) {
+			areas = append(areas, a.area)
+		}
+	}
+	if slices.Contains(choices, preprocLog.choice) {
+		areas = append(areas, preprocLog.area)
+	}
+	return areas
 }
 
 // run takes the steps pnut-ts takes between parsing its arguments and
@@ -266,18 +310,10 @@ func (s *session) reportModes() {
 	if o.Log != nil {
 		all := slices.Contains(o.Log, "all")
 		s.report.verboseLine("MODE: Logging:")
-		for _, area := range []struct{ choice, name string }{
-			{"outline", "Outline"},
-			{"distiller", "Distiller"},
-			{"elementizer", "Elementizer"},
-			{"parser", "Parser"},
-			{"compiler", "Compile"},
-			{"resolver", "Resolver"},
-		} {
-			s.verboseIf(all || slices.Contains(o.Log, area.choice), "  "+area.name)
+		for _, a := range logAreas {
+			s.verboseIf(all || slices.Contains(o.Log, a.choice), "  "+a.name)
 		}
-		// "all" leaves the preprocessor out.
-		s.verboseIf(slices.Contains(o.Log, "preproc"), "  PreProcessor")
+		s.verboseIf(slices.Contains(o.Log, preprocLog.choice), "  "+preprocLog.name)
 	}
 	if o.Pass != nil {
 		s.report.verboseLine("MODE: End after:")
@@ -391,7 +427,10 @@ func (s *session) compile() int {
 	s.noteDuplicate(s.document.Path)
 	if slices.Contains(s.opts.Regression, "resolver") {
 		name := regression.ResolverName(s.document.Dir, s.document.Base)
-		if !s.writeFile(name, regression.ResolverReport(s.now())) {
+		if err := s.writeFile(name, regression.ResolverReport(s.now())); err != nil {
+			// The report is written before the first line is compiled, so the
+			// failure is at the first line of the source.
+			s.report.diagnostic(s.diagnostic(&compile.Error{Msg: err.Error(), Pos: token.Pos{File: s.document.ID, Line: 1}}))
 			return 1
 		}
 	}
@@ -436,7 +475,7 @@ func (s *session) noteDuplicate(path string) {
 // build lexes and compiles the preprocessed source. It returns the compile's
 // session, nil when the source did not lex, for what it knows of the compile.
 func (s *session) build() (*compile.Result, *compile.Session, error) {
-	toks, err := token.Lex(s.document)
+	toks, err := s.lex(s.document)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -450,11 +489,20 @@ func (s *session) build() (*compile.Result, *compile.Session, error) {
 // then the compile of its CON blocks (con-block). Elementize ends first
 // when both are asked for.
 func (s *session) compileFront() error {
-	toks, err := token.Lex(s.document)
+	toks, err := s.lex(s.document)
 	if err != nil || slices.Contains(s.opts.Pass, "elementize") {
 		return err
 	}
 	return s.compiler().CompileCon(toks)
+}
+
+// lex reads a preprocessed file into tokens, and traces what it read.
+func (s *session) lex(doc *source.Document) ([]token.Token, error) {
+	toks, err := token.Lex(doc)
+	if err == nil && s.trace.On(trace.Elementizer) {
+		s.trace.Printf(trace.Elementizer, "%s: %d lines read into %d tokens", doc.Base, len(doc.Lines), len(toks))
+	}
+	return toks, err
 }
 
 // compiler returns a compile session with the build's options.
@@ -468,6 +516,7 @@ func (s *session) compiler() *compile.Session {
 		DataFile: s.dataFile,
 		Objects:  newObjectFiles(s),
 		Cache:    s.cacheOptions(),
+		Trace:    s.trace,
 	})
 	return cs
 }

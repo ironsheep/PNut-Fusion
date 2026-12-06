@@ -9,8 +9,9 @@
 // about a line can name them. A directive stays in the output as a comment.
 //
 // Run is a function of what it is given. It writes no file, prints nothing
-// and reads neither the environment nor the clock; the files an #include
-// needs are read through Env, and what was done is in the Result.
+// but the trace lines of the Tracer it is given, and reads neither the
+// environment nor the clock; the files an #include needs are read through Env,
+// and what was done is in the Result.
 package preproc
 
 import (
@@ -21,6 +22,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // Env is what a preprocessing run is given besides the lines.
@@ -51,6 +53,10 @@ type Env struct {
 	Defines, Exported, Undefines []string
 	// IncludeDirs are the -I folders, absolute and existing.
 	IncludeDirs []string
+
+	// Trace, when set, is told which files are preprocessed and where each
+	// #include is found. It only reports: the result does not depend on it.
+	Trace *trace.Tracer
 }
 
 func (e *Env) now() time.Time {
@@ -187,6 +193,10 @@ func (r *run) document(spec string, lines []string, name, includedAt string) (*s
 		return nil, err
 	}
 	d.Lines = p.out
+	if tr := r.env.Trace; tr.On(trace.PreProcessor) {
+		tr.Printf(trace.PreProcessor, "%s: %d lines read, %d lines out, %d included files",
+			name, len(lines), len(d.Lines), len(d.Includes))
+	}
 	r.completed = append(r.completed, d)
 	return d, nil
 }

@@ -56,11 +56,15 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 			Exported:    s.exports,
 			Undefines:   s.undefines,
 			IncludeDirs: s.includes,
+			Trace:       s.trace,
 		})
 		for _, d := range res.Diagnostics {
 			s.report.diagnostic(d)
 		}
-		if !s.writeReports(res.Docs) || res.Err != nil {
+		if err := s.writeReports(res.Docs); err != nil {
+			return compile.ObjectSource{}, err
+		}
+		if res.Err != nil {
 			return compile.ObjectSource{}, compile.ErrReported
 		}
 		s.registry.Add(res.Doc)
@@ -75,7 +79,7 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 			if toks, ok := f.tokens[path]; ok {
 				return toks, nil
 			}
-			toks, err := token.Lex(doc)
+			toks, err := s.lex(doc)
 			if err == nil {
 				f.tokens[path] = toks
 			}

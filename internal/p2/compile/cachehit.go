@@ -10,6 +10,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // The object cache makes a compile that finds an object unchanged skip it: the
@@ -130,8 +131,16 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 			return nil, nil, err
 		}
 		if served {
+			if tr := s.opts.Trace; tr.On(trace.Outline) {
+				tr.Printf(trace.Outline, "%s: served from the object cache", m.name)
+			}
 			return u, nil, nil
 		}
+		if tr := s.opts.Trace; tr.On(trace.Outline) {
+			tr.Printf(trace.Outline, "%s: object cache entry cannot be used, compiling", m.name)
+		}
+	} else if tr := s.opts.Trace; tr.On(trace.Outline) {
+		tr.Printf(trace.Outline, "%s: not in the object cache, compiling", m.name)
 	}
 	// The object compiles: its subtree is measured from here.
 	m.deepest, s.deepest = s.deepest, depth

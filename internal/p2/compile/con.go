@@ -4,6 +4,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // The CON blocks are compiled in up to four passes, because a constant may
@@ -32,8 +33,13 @@ func (o *object) conFirst() error {
 	if err := o.conBlocks(conPass{resolve: resolveTry, first: true}); err != nil {
 		return err
 	}
+	o.traceConPass("A")
 	if o.conUnresolved {
-		return o.conBlocks(conPass{resolve: resolveTry})
+		err := o.conBlocks(conPass{resolve: resolveTry})
+		if err == nil {
+			o.traceConPass("B")
+		}
+		return err
 	}
 	return nil
 }
@@ -44,8 +50,25 @@ func (o *object) conSecond() error {
 		if err := o.conBlocks(conPass{resolve: resolveTry}); err != nil {
 			return err
 		}
+		o.traceConPass("C")
 	}
-	return o.conBlocks(conPass{resolve: resolveMust})
+	err := o.conBlocks(conPass{resolve: resolveMust})
+	if err == nil {
+		o.traceConPass("D")
+	}
+	return err
+}
+
+// traceConPass reports a CON pass that ran to its end: whether it left a
+// constant unresolved, for the pass after it.
+func (o *object) traceConPass(pass string) {
+	if tr := o.s.opts.Trace; tr.On(trace.Resolver) {
+		name := o.name
+		if name == "" {
+			name = "top object"
+		}
+		tr.Printf(trace.Resolver, "%s: CON pass %s done, constants left unresolved: %t", name, pass, o.conUnresolved)
+	}
 }
 
 // enumeration is the counter of a CON block's #start[step] enumeration.

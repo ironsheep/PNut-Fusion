@@ -13,6 +13,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // defaultDownloadBaud is DOWNLOAD_BAUD when no object has defined it.
@@ -129,6 +130,9 @@ type Options struct {
 	// Cache, when set, keeps the objects the compile finishes, and serves them
 	// to a later compile that finds them unchanged.
 	Cache *CacheOptions
+	// Trace, when set, is told what the compile does as it goes. It only
+	// reports: what the compile makes does not depend on it.
+	Trace *trace.Tracer
 }
 
 // CacheOptions are what a compile is given to use the object cache.
@@ -161,7 +165,8 @@ type ObjectFiles interface {
 	Find(name string) (spec string, ok bool)
 	// Load reads and preprocesses the file found at spec. A file already
 	// loaded, by spec, is not preprocessed again. A failure the caller has
-	// reported is ErrReported.
+	// reported is ErrReported; any other error ends the compile, reported at
+	// the end of the last object compiled.
 	Load(spec string) (ObjectSource, error)
 }
 

@@ -13,6 +13,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // objStackLimit is the levels of objects a program nests, the top object's
@@ -65,9 +66,18 @@ type treeTarget struct{ s *Session }
 // Load loads the file an OBJ declaration names, from the registry the
 // includes are loaded from, and notes the preprocessor symbols it exported.
 func (t treeTarget) Load(d objDecl) (ObjectSource, error) {
+	if tr := t.s.opts.Trace; tr.On(trace.Outline) {
+		tr.Printf(trace.Outline, "loading object file %s", d.spec)
+	}
 	src, err := t.s.opts.Objects.Load(d.spec)
 	if err != nil {
-		return ObjectSource{}, err
+		if _, ok := errors.AsType[*Error](err); ok || errors.Is(err, ErrReported) {
+			return ObjectSource{}, err
+		}
+		// The loader could not read or write something it needed, which is no
+		// fault of a line of the declaring object: it is reported where PNut
+		// is, at the end of the last object compiled.
+		return ObjectSource{}, &Error{Msg: err.Error(), Pos: t.s.parserAt}
 	}
 	t.s.exported = append(t.s.exported, src.Exports...)
 	return src, nil
@@ -120,6 +130,16 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 		return nil, err
 	}
 	s.parserAt = o.eofPos()
+	if tr := s.opts.Trace; tr.On(trace.Outline) {
+		tr.Printf(trace.Outline, "object %s at depth %d declares %d child objects", o.name, depth, len(decls))
+	}
+	if tr := s.opts.Trace; tr.On(trace.Parser) {
+		kind := "Spin object"
+		if o.pasmMode {
+			kind = "PASM-only object"
+		}
+		tr.Printf(trace.Parser, "%s: %s of %d tokens, %d OBJ declarations", o.name, kind, len(toks), len(decls))
+	}
 	if o.pasmMode && depth > 0 {
 		return nil, o.atEOF(errtext.PasmObject(src.Name))
 	}
@@ -199,6 +219,12 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if err := o.collapseDebug(u.top); err != nil {
 			return nil, 0, o.atEOF(err)
 		}
+		if tr := o.s.opts.Trace; tr.On(trace.Compile) {
+			tr.Printf(trace.Compile, "%s: PASM-only object, image of %d bytes", o.name, o.image.offset())
+		}
+		if tr := o.s.opts.Trace; tr.On(trace.Distiller) {
+			tr.Printf(trace.Distiller, "%s: PASM-only object, nothing to distill", o.name)
+		}
 		return &built{o: o, name: o.name, brk: o.image.sites, variant: o.variant()}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
@@ -209,6 +235,10 @@ func (u *objUnit) Finish() (*built, int, error) {
 		return nil, 0, err
 	}
 	b.variant, b.kids, b.name = o.variant(), u.kids, o.name
+	if tr := o.s.opts.Trace; tr.On(trace.Compile) {
+		tr.Printf(trace.Compile, "%s: object file of %d bytes, program %d bytes, variables %d bytes",
+			o.name, len(b.file), b.program, o.varSize)
+	}
 	o.s.removedTotal += removed
 	o.s.parserAt = o.eofPos()
 	if u.mark != nil {
@@ -389,6 +419,10 @@ func (o *object) distill() (int, error) {
 	o.image = objImage{}
 	o.image.putAll(img)
 	o.image.sites = sites
+	if tr := o.s.opts.Trace; tr.On(trace.Distiller) {
+		tr.Printf(trace.Distiller, "%s: image of %d bytes distilled to %d bytes, %d bytes removed",
+			o.name, len(before), len(img), len(before)-len(img))
+	}
 	return len(before) - len(img), nil
 }
 
