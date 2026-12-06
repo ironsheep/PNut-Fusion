@@ -6,47 +6,42 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
-// Where the behaviour of pnut-ts and its Preprocessor.md disagree, the code
-// side is kept until the owner of PNut-TS says which is right. Each test
-// gives the text it was measured with and the output pnut-ts 1.55.12 wrote
-// for it with "--pass preprocess --regression preproc": the lines of the .pre
-// report, and what went to stderr. A test fails if the behaviour is
-// changed, and says nothing about whether it should be.
+// Each test gives the text it was measured with and the output pnut-ts
+// 1.55.13 wrote for it with "--pass preprocess --regression preproc": the
+// lines of the .pre report, and what went to stderr.
 
-// B1: the document says the preprocessor is case insensitive; substitution
-// is not. After "#define foo 7", FOO becomes 7, and foo is left as it was,
-// to be an undefined symbol for the compiler.
-func TestPartB1SubstitutionIsCaseSensitive(t *testing.T) {
+// B1: a symbol is replaced in any case. After "#define foo 7", FOO and foo
+// both become 7.
+func TestPartB1SubstitutionIsCaseInsensitive(t *testing.T) {
 	// b1.spin2 = "#define foo 7\nx = FOO\ny = foo\n"
 	o := runText(t, "#define foo 7\nx = FOO\ny = foo\n")
 	wantLines(t, "report", body(t, o.Doc), []string{
 		"[000] 1: ' #define foo 7",
 		"[001] 2: ' x = FOO",
 		"[002] 2: x = 7",
-		"[003] 3: y = foo",
-		"[004] 4: ",
+		"[003] 3: ' y = foo",
+		"[004] 3: y = 7",
+		"[005] 4: ",
 	})
 }
 
-// B2: the symbol is replaced wherever its text is found, inside longer
-// names and in strings, and of two that begin at one place the first defined
-// wins, not the longest.
-func TestPartB2SubstitutionIsBySubstring(t *testing.T) {
+// B2: the symbol is replaced where it stands as a whole word, in code and in
+// strings; part of a longer name is not replaced, and of two names that begin
+// at one place the one that is the whole word is.
+func TestPartB2SubstitutionIsByWholeWord(t *testing.T) {
 	// b2.spin2 = "#define ONE 5\n#define AB 1\n#define ABC 2\na = NONE_X\nb = ONEONE = ONE\nc = ABCD\nd = \"ONE\"\n"
 	o := runText(t, "#define ONE 5\n#define AB 1\n#define ABC 2\na = NONE_X\nb = ONEONE = ONE\nc = ABCD\nd = \"ONE\"\n")
 	wantLines(t, "report", body(t, o.Doc), []string{
 		"[000] 1: ' #define ONE 5",
 		"[001] 2: ' #define AB 1",
 		"[002] 3: ' #define ABC 2",
-		"[003] 4: ' a = NONE_X",
-		"[004] 4: a = N5_X",
-		"[005] 5: ' b = ONEONE = ONE",
-		"[006] 5: b = 55 = 5",
-		"[007] 6: ' c = ABCD",
-		"[008] 6: c = 1CD",
-		"[009] 7: ' d = \"ONE\"",
-		"[010] 7: d = \"5\"",
-		"[011] 8: ",
+		"[003] 4: a = NONE_X",
+		"[004] 5: ' b = ONEONE = ONE",
+		"[005] 5: b = ONEONE = 5",
+		"[006] 6: c = ABCD",
+		"[007] 7: ' d = \"ONE\"",
+		"[008] 7: d = \"5\"",
+		"[009] 8: ",
 	})
 }
 
@@ -63,10 +58,10 @@ func TestPartB3BareDefineReplacesWithOne(t *testing.T) {
 	})
 }
 
-// B4: -D is not "equivalent to #define SYMBOL": it only makes the symbol
-// exist, with no text, and a later "#define SYMBOL value" is ignored without
-// a diagnostic.
-func TestPartB4CommandLineDefineIsPresenceOnlyAndPreEmpts(t *testing.T) {
+// B4: -D makes the symbol exist, with no text, and a later
+// "#define SYMBOL value" gives it that value from that line on, without a
+// diagnostic.
+func TestPartB4CommandLineDefineIsPresenceOnlyAndTakesTheFilesValue(t *testing.T) {
 	// b4.spin2 = "#ifdef SYMBOL\ni = 1\n#endif\n#define SYMBOL value\ns = SYMBOL\n", run with -D SYMBOL
 	o := runText(t, "#ifdef SYMBOL\ni = 1\n#endif\n#define SYMBOL value\ns = SYMBOL\n", defines("SYMBOL"))
 	wantLines(t, "report", body(t, o.Doc), []string{
@@ -75,16 +70,16 @@ func TestPartB4CommandLineDefineIsPresenceOnlyAndPreEmpts(t *testing.T) {
 		"[002] 2: i = 1",
 		"[003] 3: ' #endif",
 		"[004] 4: ' #define SYMBOL value",
-		"[005] 5: s = SYMBOL",
-		"[006] 6: ",
+		"[005] 5: ' s = SYMBOL",
+		"[006] 5: s = value",
+		"[007] 6: ",
 	})
 	wantLines(t, "diagnostics", diagnostics(o.Result), nil)
 }
 
-// B5: an included file is not typed into the includer: it is preprocessed
-// alone, so what either defines the other does not see, in text or in
-// #ifdef.
-func TestPartB5IncludedFileIsPreprocessedSeparately(t *testing.T) {
+// B5: an included file is typed into the includer: what either defines the
+// other sees from then on, in text and in #ifdef.
+func TestPartB5IncludedFileSharesTheDefines(t *testing.T) {
 	// b5.spin2 = "#define TOPSYM 1\n#include \"b5inc.spin2\"\nt = TOPSYM\nu = INCSYM\n#ifdef INCSYM\nv = 1\n#endif\n"
 	// b5inc.spin2 = "#define INCSYM 2\nw = TOPSYM\n#ifdef TOPSYM\nz = 1\n#endif\n"
 	o := run(t, testkit.Files{
@@ -95,24 +90,27 @@ func TestPartB5IncludedFileIsPreprocessedSeparately(t *testing.T) {
 		"[000] 1: ' #define TOPSYM 1",
 		"[001] 2: ' #include \"b5inc.spin2\"",
 		"[002] 1: ' #define INCSYM 2",
-		"[003] 2: w = TOPSYM",
-		"[004] 3: ' #ifdef TOPSYM",
-		"[005] 5: ' #endif",
-		"[006] 6: ",
-		"[007] 3: ' t = TOPSYM",
-		"[008] 3: t = 1",
-		"[009] 4: u = INCSYM",
-		"[010] 5: ' #ifdef INCSYM",
-		"[011] 7: ' #endif",
-		"[012] 8: ",
+		"[003] 2: ' w = TOPSYM",
+		"[004] 2: w = 1",
+		"[005] 3: ' #ifdef TOPSYM",
+		"[006] 4: z = 1",
+		"[007] 5: ' #endif",
+		"[008] 6: ",
+		"[009] 3: ' t = TOPSYM",
+		"[010] 3: t = 1",
+		"[011] 4: ' u = INCSYM",
+		"[012] 4: u = 2",
+		"[013] 5: ' #ifdef INCSYM",
+		"[014] 6: v = 1",
+		"[015] 7: ' #endif",
+		"[016] 8: ",
 	})
 	wantLines(t, "diagnostics", diagnostics(o.Result), nil)
 }
 
 // B6: "every preprocessor error in a file is reported from a single build" is
-// not so for #error, which stops at once, for an error in an included file,
-// which stops the includer at the #include, and for the version error, which
-// is reported after the others.
+// so but for #error, which stops at once; an error in an included file does
+// not stop the includer, and the version error is reported after the others.
 func TestPartB6SomeErrorsStopTheRun(t *testing.T) {
 	t.Run("#error stops at once", func(t *testing.T) {
 		// b6a.spin2 = "#endif\n#error first stop\n#endif\nx = 1\n"; pnut-ts wrote
@@ -127,19 +125,22 @@ func TestPartB6SomeErrorsStopTheRun(t *testing.T) {
 			t.Errorf("Err = %v", o.Err)
 		}
 	})
-	t.Run("an error in an included file stops the includer", func(t *testing.T) {
+	t.Run("an error in an included file does not stop the includer", func(t *testing.T) {
 		// b6b.spin2 = "{Spin2_v99}\n#include \"b6binc.spin2\"\n#endif\nx = 1\n",
-		// b6binc.spin2 = "x = 2\n#else\ny = 3\n"; pnut-ts wrote only
+		// b6binc.spin2 = "x = 2\n#else\ny = 3\n"; pnut-ts wrote
 		//   b6binc.spin2:2:error:Must be preceeded by #IFDEF or #IFNDEF
-		// and nothing for the version tag or the #endif of the includer.
+		//   b6b.spin2:3:error:Must be preceeded by #IFDEF or #IFNDEF
+		//   b6b.spin2:1:error:Highest selectable Spin2 version is v55
 		o := run(t, testkit.Files{
 			"b6b.spin2":    "{Spin2_v99}\n#include \"b6binc.spin2\"\n#endif\nx = 1\n",
 			"b6binc.spin2": "x = 2\n#else\ny = 3\n",
 		}, "b6b.spin2")
 		wantLines(t, "diagnostics", diagnostics(o.Result), []string{
 			"b6binc.spin2:2:error:Must be preceeded by #IFDEF or #IFNDEF",
+			"b6b.spin2:3:error:Must be preceeded by #IFDEF or #IFNDEF",
+			"b6b.spin2:1:error:Highest selectable Spin2 version is v55",
 		})
-		if o.Err == nil || o.Err.Error() != "Preprocessing failed for [b6binc.spin2]" {
+		if o.Err == nil || o.Err.Error() != "Preprocessing failed for [b6b.spin2]" {
 			t.Errorf("Err = %v", o.Err)
 		}
 	})
@@ -157,31 +158,30 @@ func TestPartB6SomeErrorsStopTheRun(t *testing.T) {
 	})
 }
 
-// B8: a brace comment that does not begin in column 0 is not followed, so a
-// directive inside one is run.
-func TestPartB8DirectiveInsideAMidLineBraceCommentRuns(t *testing.T) {
+// B8: a directive inside a brace comment is not run, wherever the comment
+// begins: the lines it covers are comment text.
+func TestPartB8DirectiveInsideAMidLineBraceCommentIsNotRun(t *testing.T) {
 	// b8.spin2 = "CON X = 1 { open\n#define INSIDE\n}\n#ifdef INSIDE\ni = 1\n#endif\n"
 	o := runText(t, "CON X = 1 { open\n#define INSIDE\n}\n#ifdef INSIDE\ni = 1\n#endif\n")
 	wantLines(t, "report", body(t, o.Doc), []string{
 		"[000] 1: CON X = 1 { open",
-		"[001] 2: ' #define INSIDE",
+		"[001] 2: #define INSIDE",
 		"[002] 3: }",
 		"[003] 4: ' #ifdef INSIDE",
-		"[004] 5: i = 1",
-		"[005] 6: ' #endif",
-		"[006] 7: ",
+		"[004] 6: ' #endif",
+		"[005] 7: ",
 	})
 }
 
-// B9: the second #pragma exportdef of a symbol is "IGNORED, already defined
-// by -D", though no -D was given: the first exported it.
-func TestPartB9SecondExportdefClaimsCommandLine(t *testing.T) {
+// B9: the second #pragma exportdef of a symbol is "IGNORED, already
+// exported", since no -D was given: the first exported it.
+func TestPartB9SecondExportdefIsAlreadyExported(t *testing.T) {
 	// b9.spin2 = "#pragma exportdef ZED\n#pragma exportdef ZED\n#ifdef ZED\nz = 1\n#endif\n"
 	o := runText(t, "#pragma exportdef ZED\n#pragma exportdef ZED\n#ifdef ZED\nz = 1\n#endif\n")
 	wantLines(t, "report", body(t, o.Doc), []string{
 		"[000] 1: ' #pragma exportdef ZED",
 		"[001] 2: ' #pragma exportdef ZED",
-		"[002] 2: ' NOTE: #pragma EXPORTDEF ZED IGNORED, already defined by \"-D ZED\" on command line",
+		"[002] 2: ' NOTE: #pragma exportdef ZED IGNORED, already exported",
 		"[003] 3: ' #ifdef ZED",
 		"[004] 5: ' #endif",
 		"[005] 6: ",

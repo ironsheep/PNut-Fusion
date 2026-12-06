@@ -56,11 +56,11 @@ func (o *object) datBlocks(d *datAssembler) error {
 }
 
 // isDatStorage reports whether a DAT line starts with a name an earlier
-// pass defined as a label. The set is PNut-TS's: it lists type_struct, the
-// STRUCT keyword, where PNut lists the DAT structure symbol.
+// pass defined as a label: data, a reservation or a structure. The STRUCT
+// keyword is not one, so a line that starts with it is no DAT line.
 func isDatStorage(t spin2.ElementType) bool {
 	switch t {
-	case spin2.TypeDatByte, spin2.TypeDatWord, spin2.TypeDatLong, spin2.TypeStruct, spin2.TypeDatLongRes:
+	case spin2.TypeDatByte, spin2.TypeDatWord, spin2.TypeDatLong, spin2.TypeDatStruct, spin2.TypeDatLongRes:
 		return true
 	}
 	return false
@@ -199,9 +199,11 @@ func pad4(n int) string {
 }
 
 // datStruct is a structure declared as a DAT symbol: a name, then the
-// STRUCT's name. Only the second pass defines it.
+// STRUCT's name. The first pass defines it, as it does every DAT symbol, so
+// the listing has it in source order and a second declaration of the name is
+// an error at once.
 func (o *object) datStruct(d *datAssembler) error {
-	if d.pass > 0 {
+	if d.pass == 0 {
 		switch {
 		case !d.loc.hubMode:
 			return errtext.DatStructNotHub

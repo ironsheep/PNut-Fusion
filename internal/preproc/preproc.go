@@ -14,6 +14,7 @@
 package preproc
 
 import (
+	"errors"
 	"slices"
 	"time"
 
@@ -44,9 +45,10 @@ type Env struct {
 	// the day in the zone of the time it returns.
 	Clock func() time.Time
 
-	// Defines are the symbols defined from outside the file, in upper case:
-	// -D, and what files read earlier exported. Undefines are the -U symbols.
-	Defines, Undefines []string
+	// Defines are the symbols -D defined, in upper case, and Exported those
+	// that files read earlier exported with #pragma exportdef. Undefines are
+	// the -U symbols.
+	Defines, Exported, Undefines []string
 	// IncludeDirs are the -I folders, absolute and existing.
 	IncludeDirs []string
 }
@@ -63,6 +65,10 @@ func (e *Env) now() time.Time {
 // this.
 type Error struct {
 	Msg string
+	// Stopped says an #error directive ended the pass, which ends the whole
+	// run. Any other failure ends only the file it was in: the file that
+	// includes it goes on, so that its own errors are reported in the same run.
+	Stopped bool
 }
 
 func (e *Error) Error() string { return e.Msg }
@@ -72,8 +78,9 @@ type Result struct {
 	// Doc is the preprocessed document of the file, nil if Err is not nil.
 	Doc *source.Document
 	// Docs are the documents the run made, each when it was complete: a
-	// file that is included is before the file that includes it. A file read
-	// before another failed is among them; the files that failed are not.
+	// file that is included is before the file that includes it, and one
+	// included twice is there twice. A file read before another failed is
+	// among them; the files that failed are not.
 	Docs []*source.Document
 	// Diagnostics are every message, in the order they arose, across the
 	// files of the run.
@@ -87,18 +94,33 @@ type Result struct {
 	Err error
 }
 
+// frame is one file on the nesting of #includes, from the file the run began
+// with down to the file being preprocessed.
+type frame struct {
+	// path is the absolute path of the file, its identity.
+	path string
+	// name is the file as its reader knows it: as the #include line that
+	// named it wrote it, or the file's own name at the top.
+	name string
+	// includedAt is the #include line that named the file, as "file:line", and
+	// is empty at the top.
+	includedAt string
+}
+
 // run is the state of one Run, shared by the files it reads.
 type run struct {
 	env Env
 	reg *source.Registry
 
-	// defines is Env.Defines and then every symbol exported since: what each
-	// file read from now on starts with.
-	defines []string
+	// defs are the symbols of the top file, which the files it includes share.
+	defs *defines
+	// defined is Env.Defines, Env.Exported and then every symbol exported
+	// since.
+	defined []string
 	exports []string
-	// chain holds the paths of the files being preprocessed, outermost
-	// first, to find an #include that closes a loop.
-	chain     []string
+	// frames are the files being preprocessed, outermost first, to find an
+	// #include that closes a loop.
+	frames    []frame
 	diags     []diag.Diagnostic
 	completed []*source.Document
 }
@@ -106,15 +128,17 @@ type run struct {
 // Run preprocesses lines, the lines of env.File, and every file they
 // include.
 //
-// The order of events is observable. A directive that stops the pass, a
-// live #error or an included file that fails, ends the run there: nothing
-// later in the file is looked at, and nothing is reported for it.
+// The order of events is observable. A live #error ends the run there:
+// nothing later in the file is looked at, and nothing is reported for it. An
+// included file that fails otherwise has said why, and the file including it
+// goes on, so that all its errors are reported.
 func Run(lines []string, env Env) Result {
-	r := &run{env: env, reg: env.Registry, defines: slices.Clone(env.Defines)}
+	r := &run{env: env, reg: env.Registry, defs: newDefines()}
+	r.defined = slices.Concat(env.Defines, env.Exported)
 	if r.reg == nil {
 		r.reg = &source.Registry{}
 	}
-	doc, err := r.document(env.File, lines)
+	doc, err := r.document(env.File, lines, "", "")
 	res := Result{Docs: r.completed, Diagnostics: r.diags, Exports: r.exports, Err: err}
 	if err == nil {
 		res.Doc = doc
@@ -122,8 +146,22 @@ func Run(lines []string, env Env) Result {
 	return res
 }
 
-// document preprocesses one file, given as spec, with the lines it holds.
-func (r *run) document(spec string, lines []string) (*source.Document, error) {
+// unreadable reports why the file of d could not be used as source: it could
+// not be read, or it holds a NUL byte that no byte order mark or UTF-16 text
+// explains, which is reported at the line it is on.
+func (r *run) unreadable(d *source.Document, err error) error {
+	num, msg := 1, "Unable to read file: "+err.Error()
+	if nul, ok := errors.AsType[*source.NulError](err); ok {
+		num, msg = nul.Line, nul.Error()
+	}
+	r.diags = append(r.diags, diag.Diagnostic{File: d.Spec(), Line: num, Severity: diag.Error, Msg: msg})
+	return &Error{Msg: "Preprocessing failed for [" + d.Base + "]"}
+}
+
+// document preprocesses one file, given as spec, with the lines it holds, or
+// reads them when lines is nil. A file that is included is given the name its
+// #include line wrote and where that line is; the top file has neither.
+func (r *run) document(spec string, lines []string, name, includedAt string) (*source.Document, error) {
 	clean := source.SpecFromURI(spec)
 	d := &source.Document{
 		ID:   r.reg.NewID(),
@@ -131,10 +169,20 @@ func (r *run) document(spec string, lines []string) (*source.Document, error) {
 		Base: jsstr.Base(clean, ""),
 		Path: r.env.Tree.Resolve(spec),
 	}
-	r.chain = append(r.chain, d.Path)
-	defer func() { r.chain = r.chain[:len(r.chain)-1] }()
+	if name == "" {
+		name = d.Base
+	}
+	top := len(r.frames) == 0
+	r.frames = append(r.frames, frame{path: d.Path, name: name, includedAt: includedAt})
+	defer func() { r.frames = r.frames[:len(r.frames)-1] }()
 
-	p := newPass(r, d, lines)
+	if lines == nil {
+		var err error
+		if lines, err = r.env.Tree.Load(spec); err != nil {
+			return nil, r.unreadable(d, err)
+		}
+	}
+	p := newPass(r, d, lines, top)
 	if err := p.preprocess(); err != nil {
 		return nil, err
 	}

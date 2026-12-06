@@ -95,6 +95,41 @@ func TestMembersOfDistinctObjectsAreDistinct(t *testing.T) {
 	}
 }
 
+// A26, aliases: PNut keeps a member of child n under its name followed by the
+// character n+1, in the one table every name is in, and compares byte for
+// byte. So o64.GO000, whose key is GO000A, is the user's GO000a when that was
+// entered first, and no member; and o86.PIN, whose key is PINW, is the
+// built-in PINW. Each is "Expected an object constant, structure, or method"
+// (measured on pnut-ts 1.55.13). The same members, with no name that spells
+// their keys, are found.
+func TestMemberKeyThatSpellsAnotherNameFindsThatName(t *testing.T) {
+	children := func(count int, member string) files {
+		out := files{}
+		for i := range count {
+			out[fmt.Sprintf("c%d.spin2", i)] = fmt.Sprintf("CON\n  K = %d\n  %s = %d\nPUB p()\n  return\n", i, member, i)
+		}
+		return out
+	}
+	top := func(count int, con string) files {
+		out := children(count, "GO000")
+		out["top.spin2"] = "OBJ\n" + numbered("  o%d : \"c%[1]d\"\n", 0, count) + "CON\n" + con + "PUB main()\n  return\n"
+		return out
+	}
+	// The user's GO000a is entered before the members of the children.
+	const alias = "  GO000a = 7\n  U1 = GO000a\n  R64 = o64.K\n"
+	mustCompile(t, top(65, alias), "top.spin2")
+	mustCompile(t, top(65, "  R2 = o64.GO000\n"), "top.spin2")
+	wantFailure(t, top(65, alias+"  R2 = o64.GO000\n"), errtext.ExpectedObjectMember, "top.spin2", 1+65+1+4)
+
+	builtin := func(count int, con string) files {
+		out := children(count, "PIN")
+		out["top.spin2"] = "OBJ\n" + numbered("  o%d : \"c%[1]d\"\n", 0, count) + "CON\n" + con + "PUB main()\n  return\n"
+		return out
+	}
+	mustCompile(t, builtin(87, "  R85 = o85.PIN\n"), "top.spin2")
+	wantFailure(t, builtin(87, "  R86 = o86.PIN\n"), errtext.ExpectedObjectMember, "top.spin2", 1+87+1+1)
+}
+
 // A27: a structure's id is unsigned in the value that packs it with an
 // offset, so structures 2047, 2048 and 4095 can be used. An object's own
 // definitions reach only some 2300 before its interface is full, so the ids

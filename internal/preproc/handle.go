@@ -1,6 +1,8 @@
 package preproc
 
 import (
+	"errors"
+	"fmt"
 	"slices"
 	"strings"
 
@@ -55,7 +57,7 @@ func (p *pass) directive(ls *lineState, idx int) error {
 			// #error is a stop the author placed on purpose, so it does not
 			// wait for the end of the pass.
 			p.report(idx+1, directiveMessage(arg), false)
-			return &Error{Msg: "Preprocessing stopped by #error in [" + p.d.Base + "]"}
+			return &Error{Msg: "Preprocessing stopped by #error in [" + p.d.Base + "]", Stopped: true}
 		}
 	case dirWarn:
 		p.replace = commentOut(line)
@@ -87,16 +89,19 @@ func (p *pass) other(ls *lineState, idx int) {
 		return
 	}
 	if isEnumStart(line) {
-		return // "#alpha, beta" is for the lexer
+		// "#alpha, beta" is for the lexer, and so is a comment it leaves open.
+		p.passCarried = p.comment.braceDepth > 0
+		return
 	}
 	p.report(idx+1, "Undefined symbol", false)
 	ls.skip = true
 }
 
 // define handles #define SYMBOL [text]. On a line that is in effect the
-// symbol is defined to stand for the text, or for "1" when there is none; an
-// existing symbol of that name, defined earlier or from outside, keeps its
-// meaning and nothing is said.
+// symbol is defined to stand for the text, or for "1" when there is none.
+// A symbol that is defined already takes the new meaning from this line on,
+// with a warning when the meaning differs; a predefined symbol keeps its own,
+// with a warning.
 func (p *pass) define(ls *lineState, idx int) {
 	symbol, value, ok := defineParts(ls.cur)
 	p.replace = commentOut(ls.cur)
@@ -106,8 +111,14 @@ func (p *pass) define(ls *lineState, idx int) {
 		// be wrong without knowing it.
 		p.report(idx+1, "Expected end of line", false)
 	case ok:
-		if p.live() {
-			p.syms.define(symbol, value, true)
+		if !p.live() {
+			return
+		}
+		switch outcome, old := p.defs.set(symbol, value); outcome {
+		case keptBuiltin:
+			p.report(idx+1, "#define ["+symbol+"] redefines a built-in symbol; built-in kept", true)
+		case replaced:
+			p.report(idx+1, "#define ["+symbol+"] redefined: ["+old+"] replaced by ["+value+"]", true)
 		}
 	default:
 		p.report(idx+1, msgExpectedSymbol, false)
@@ -128,9 +139,9 @@ func (p *pass) undef(ls *lineState, idx int) {
 		return
 	}
 	switch {
-	case p.builtin[symbol]:
+	case p.defs.builtin[symbol]:
 		p.report(idx+1, "cannot undefine built-in symbol ["+symbol+"]", true)
-	case !p.syms.remove(symbol):
+	case !p.defs.remove(symbol):
 		p.report(idx+1, "#undef symbol ["+symbol+"] not found", true)
 	}
 	p.replace = commentOut(ls.cur)
@@ -177,10 +188,13 @@ func (p *pass) conditional(ls *lineState, idx int, elseForm, negate bool) {
 		p.report(idx+1, msgExpectedSymbol, false)
 		return
 	}
-	if p.fromOutside(symbol) {
+	switch {
+	case p.defs.fromCommandLine(symbol):
 		ls.insert = []source.Line{p.note("NOTE: "+symbol+" provided on command line using -D "+symbol, idx)}
+	case p.defs.fromExport(symbol):
+		ls.insert = []source.Line{p.note("NOTE: "+symbol+" provided by #pragma exportdef "+symbol, idx)}
 	}
-	c.setCondition(p.syms.exists(symbol) != negate)
+	c.setCondition(p.defs.exists(symbol) != negate)
 	if !negate {
 		ls.force = true
 	}
@@ -206,12 +220,16 @@ func (p *pass) note(text string, idx int) source.Line {
 
 // include handles #include "file". On a line that is in effect, the file is
 // searched for in the -I folders and then the folder of the including file,
-// preprocessed on its own, and its lines put in after the directive. The
-// included file does not see the includer's symbols and the includer does
-// not see its; a file already read in this compile is not read again.
+// preprocessed, and its lines put in after the directive. An include is text
+// in its includer: the two share their symbols, so a #define on either side is
+// seen by the other from then on. The file is preprocessed afresh at every
+// place it is included, since it can come out differently under the symbols of
+// each.
 //
 // A file that includes itself, directly or through others, is reported at
-// the #include that closes the loop.
+// the #include that closes the loop. A file that fails has said why; the file
+// that includes it goes on, so that its own errors are reported too, unless
+// the failure was an #error, which ends the run.
 func (p *pass) include(ls *lineState, idx int) error {
 	if !p.live() {
 		return nil
@@ -232,22 +250,20 @@ func (p *pass) include(ls *lineState, idx int) error {
 	}
 	ls.cur = ""
 	path := env.Tree.Resolve(spec)
-	if slices.Contains(p.r.chain, path) {
-		p.report(idx+1, "Recursive #include of ["+name+"]", false)
+	if start := slices.IndexFunc(p.r.frames, func(f frame) bool { return f.path == path }); start >= 0 {
+		p.report(idx+1, p.r.cycleMessage(start, name, idx+1), false)
 		return nil
 	}
-	inc, known := p.r.reg.Lookup(path)
-	if !known {
-		lines, err := env.Tree.Load(spec)
-		if err != nil {
-			lines = []string{""} // a file that cannot be read is empty
-		}
-		inc, err = p.r.document(spec, lines)
-		if err != nil {
+	includer := p.r.frames[len(p.r.frames)-1]
+	inc, err := p.r.document(spec, nil, name, fmt.Sprintf("%s:%d", includer.name, idx+1))
+	if err != nil {
+		if e, ok := errors.AsType[*Error](err); ok && e.Stopped {
 			return err
 		}
-		p.r.reg.Add(inc)
+		p.fatal = true
+		return nil
 	}
+	p.r.reg.AddInclude(inc)
 	ls.insert = inc.Lines
 	return nil
 }
@@ -272,10 +288,35 @@ func (p *pass) includeFile(line string, idx int) (string, bool) {
 	}
 }
 
+// cycleMessage is the text for an #include that closes a loop, such as
+// "#include cycle: a.spin2 -> b.spin2 (a.spin2:2) -> a.spin2 (b.spin2:2)". It
+// runs from the file the loop returns to, found at index start of the frames,
+// down the nesting to the file the closing line names. Each file is named as
+// its #include line wrote it, followed by that line as "includer:line"; the
+// top file has no such line and is named by its file name. line is the number
+// of the closing #include line.
+func (r *run) cycleMessage(start int, name string, line int) string {
+	describe := func(name, at string) string {
+		if at == "" {
+			return name
+		}
+		return name + " (" + at + ")"
+	}
+	loop := r.frames[start:]
+	parts := make([]string, 0, len(loop)+1)
+	for _, f := range loop {
+		parts = append(parts, describe(f.name, f.includedAt))
+	}
+	last := r.frames[len(r.frames)-1]
+	parts = append(parts, describe(name, fmt.Sprintf("%s:%d", last.name, line)))
+	return "#include cycle: " + strings.Join(parts, " -> ")
+}
+
 // pragma handles #pragma. Only "exportdef SYMBOL" is known: on a line that
 // is in effect it defines the symbol for the files read after this one, as
 // -D would have, unless the command line already defined it or removed it
-// with -U, which is noted. It does not define the symbol in this file.
+// with -U, which is noted. It does not define the symbol in this file, nor in
+// the files it includes.
 func (p *pass) pragma(ls *lineState, idx int) {
 	command, symbol := pragmaParts(ls.cur)
 	p.replace = commentOut(ls.cur)
@@ -289,14 +330,18 @@ func (p *pass) pragma(ls *lineState, idx int) {
 	}
 	env := &p.r.env
 	prevented := slices.Contains(env.Undefines, symbol)
-	already := slices.Contains(p.r.defines, symbol)
+	already := slices.Contains(p.r.defined, symbol)
 	switch {
 	case p.live() && !prevented && !already:
-		p.r.defines = append(p.r.defines, symbol)
+		p.r.defined = append(p.r.defined, symbol)
 		p.r.exports = append(p.r.exports, symbol)
 	case prevented:
-		ls.insert = []source.Line{p.note("NOTE: #pragma "+command+" "+symbol+` prevented by command line "-U `+symbol+`"`, idx)}
+		ls.insert = []source.Line{p.note("NOTE: #pragma exportdef "+symbol+` prevented by command line "-U `+symbol+`"`, idx)}
 	case already:
-		ls.insert = []source.Line{p.note("NOTE: #pragma "+command+" "+symbol+` IGNORED, already defined by "-D `+symbol+`" on command line`, idx)}
+		why := "already exported"
+		if p.defs.fromCommandLine(symbol) {
+			why = `already defined by "-D ` + symbol + `" on command line`
+		}
+		ls.insert = []source.Line{p.note("NOTE: #pragma exportdef "+symbol+" IGNORED, "+why, idx)}
 	}
 }

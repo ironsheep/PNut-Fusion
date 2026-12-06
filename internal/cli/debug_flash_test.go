@@ -42,12 +42,12 @@ func checkFlash(t *testing.T, dir, name string) []byte {
 }
 
 // DITTO 0 repeats nothing, which leaves the longs of its body in the buffer
-// past the image's end. pnut-ts 1.55.12 sums those for the loader's check
-// long, so "pnut-ts -q -F d2.spin2" gives a .flash whose first kilobyte sums
-// to $F41C4F1B (the check long, at $8C, is $EBFAA999). The image is the
-// same as for the program without the block, and sums to $706F7250, as the
-// boot ROM requires.
-func TestFlashChecksumIgnoresWhatDittoLeftBehind(t *testing.T) {
+// past the image's end. pnut-ts sums those for the loader's check long, so
+// "pnut-ts -q -F d2.spin2" gives a .flash whose first kilobyte sums to
+// $F41C4F1B and not to $706F7250 (the check long, at $8C, is $EBFAA999). The
+// image is the same as for the program without the block in every other byte,
+// and that one sums to $706F7250, as the boot ROM requires.
+func TestFlashChecksumCountsWhatDittoLeftBehind(t *testing.T) {
 	const withDitto = "{Spin2_v52}\nDAT\n  org 0\n  nop\n  ditto 0\n  long $DEADBEEF[$40]\n  ditto end\n  nop\n"
 	const without = "{Spin2_v52}\nDAT\n  org 0\n  nop\n  nop\n"
 	dir := testkit.Dir(t, testkit.Files{"d2.spin2": withDitto, "plain.spin2": without})
@@ -56,13 +56,28 @@ func TestFlashChecksumIgnoresWhatDittoLeftBehind(t *testing.T) {
 			t.Fatalf("%s: exit %d\n%s", name, r.Code, output(r))
 		}
 	}
-	d2 := checkFlash(t, dir, "d2.flash")
+	d2 := readFile(t, dir, "d2.flash")
 	plain := checkFlash(t, dir, "plain.flash")
-	if string(d2) != string(plain) {
-		t.Error("the flash image of the program with the DITTO block is not the one of the program without")
+	if len(d2) != len(plain) {
+		t.Fatalf("the flash image of the program with the DITTO block is %d bytes, want %d", len(d2), len(plain))
 	}
-	if got := binary.LittleEndian.Uint32(d2[0x8C:]); got == 0xEBFAA999 {
-		t.Errorf("the check long is pnut-ts's, $%08X, which sums the stale bytes", got)
+	for at := range d2 {
+		if at >= 0x8C && at < 0x90 {
+			continue
+		}
+		if d2[at] != plain[at] {
+			t.Fatalf("the flash images differ at $%X, outside the loader's check long", at)
+		}
+	}
+	if got := binary.LittleEndian.Uint32(d2[0x8C:]); got != 0xEBFAA999 {
+		t.Errorf("the check long is $%08X, want pnut-ts's $EBFAA999, which sums the stale bytes", got)
+	}
+	var sum uint32
+	for off := 0; off < flash.MinSize; off += 4 {
+		sum += binary.LittleEndian.Uint32(d2[off:])
+	}
+	if sum != 0xF41C4F1B {
+		t.Errorf("the first kilobyte sums to $%08X, want $F41C4F1B", sum)
 	}
 }
 

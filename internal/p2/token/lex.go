@@ -141,7 +141,7 @@ func (l *lexer) scan() error {
 		l.nextLine()
 		l.emit(Token{Type: spin2.TypeEnd})
 	case l.debug == inLeadingTick, l.debug == inTrailingTick:
-		l.tickString()
+		return l.tickString()
 	case c == '"':
 		return l.str()
 	case c == '\'':
@@ -254,20 +254,24 @@ func (l *lexer) str() error {
 
 // tickString reads the string part of a DEBUG backtick string: the rest up
 // to its first backtick, or failing that its first ')'. Its characters are
-// reported at their own offsets. Nothing is read when the rest starts with
-// the end, or has none; either way the scan then waits for a backtick
-// command's closing parenthesis.
-func (l *lexer) tickString() {
+// reported at their own offsets, once its braces are found to be sound.
+// Nothing is read when the rest starts with the end, or has none; either way
+// the scan then waits for a backtick command's closing parenthesis.
+func (l *lexer) tickString() error {
 	end := l.indexOf('`', 0)
 	if end < 0 {
 		end = l.indexOf(')', 0)
 	}
 	if end > 0 {
+		if err := l.checkTickBraces(end); err != nil {
+			return err
+		}
 		l.chars(0, end, l.pos)
 		l.skip(end)
 	}
 	l.lastWasEnd = false
 	l.debug = waitingCloseParen
+	return nil
 }
 
 // chars emits units from to to-1 of the rest as string characters, with a

@@ -2,36 +2,58 @@
 // the documents made from them.
 //
 // A source file is read as PNut reads it: one character per byte, because a
-// byte of a string literal must reach the object image unchanged, unless the
-// file holds a NUL byte, which marks UTF-16. A Document is a file's text
+// byte of a string literal must reach the object image unchanged, unless a
+// byte order mark or the look of the text says it is UTF-16. A Document is a file's text
 // after preprocessing, each line still knowing the file and line number it
 // came from.
 package source
 
 import (
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
+	"syscall"
 	"unicode/utf16"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 )
 
+// utf16ProbeBytes is how many bytes at the start of a file the test for
+// UTF-16 without a byte order mark looks at. UTF-16LE of ASCII letters has a
+// NUL in every odd byte, so 256 characters are plenty of evidence, while one
+// stray NUL in an 8-bit file cannot pass for it.
+const utf16ProbeBytes = 512
+
 // Decode returns the text of a source file's bytes.
 //
-// Every byte is the character of the same value (Latin-1), and so is every
-// ASCII byte, which is nearly all of any source. A file holding any NUL byte
-// is decoded again as UTF-16 little-endian, with or without a byte order
-// mark: a leading U+FEFF is dropped, and so is an odd last byte. The test is
-// that and no more, so a UTF-8 byte order mark is kept as the three
-// characters it is read as in Latin-1, and big-endian UTF-16 is decoded as
-// if it were little-endian, which makes nonsense of it.
+// The encoding is decided by the byte order mark, which is dropped:
+//   - EF BB BF is UTF-8, and the rest is read as Latin-1 below;
+//   - FF FE is UTF-16 little-endian, and FE FF is UTF-16 big-endian. An odd
+//     last byte is dropped.
+//
+// With no mark, the file is UTF-16 little-endian only when its start looks
+// like it, and otherwise every byte is the character of the same value
+// (Latin-1), and so is every ASCII byte, which is nearly all of any source.
+// A byte of a string must reach the object image unchanged, which is why a
+// UTF-8 file is not decoded as UTF-8.
 func Decode(data []byte) string {
-	for _, b := range data {
-		if b == 0 {
-			return decodeUTF16LE(data)
-		}
+	switch {
+	case len(data) >= 3 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF:
+		return decodeLatin1(data[3:])
+	case len(data) >= 2 && data[0] == 0xFF && data[1] == 0xFE:
+		return decodeUTF16(data[2:], false)
+	case len(data) >= 2 && data[0] == 0xFE && data[1] == 0xFF:
+		return decodeUTF16(data[2:], true)
+	case looksLikeUTF16LE(data):
+		return decodeUTF16(data, false)
 	}
+	return decodeLatin1(data)
+}
+
+func decodeLatin1(data []byte) string {
 	runes := make([]rune, len(data))
 	for i, b := range data {
 		runes[i] = rune(b)
@@ -39,15 +61,37 @@ func Decode(data []byte) string {
 	return string(runes)
 }
 
-func decodeUTF16LE(data []byte) string {
+func decodeUTF16(data []byte, bigEndian bool) string {
 	units := make([]uint16, len(data)/2)
 	for i := range units {
-		units[i] = uint16(data[2*i]) | uint16(data[2*i+1])<<8
-	}
-	if len(units) > 0 && units[0] == 0xFEFF {
-		units = units[1:]
+		lo, hi := data[2*i], data[2*i+1]
+		if bigEndian {
+			lo, hi = hi, lo
+		}
+		units[i] = uint16(lo) | uint16(hi)<<8
 	}
 	return string(utf16.Decode(units))
+}
+
+// looksLikeUTF16LE reports whether the start of data is UTF-16
+// little-endian text without a byte order mark: within the first
+// utf16ProbeBytes bytes no NUL is at an even offset, and at least three of
+// every four odd offsets are NUL.
+func looksLikeUTF16LE(data []byte) bool {
+	pairs := min(len(data), utf16ProbeBytes) / 2
+	if pairs == 0 {
+		return false
+	}
+	oddNULs := 0
+	for p := range pairs {
+		if data[2*p] == 0 {
+			return false
+		}
+		if data[2*p+1] == 0 {
+			oddNULs++
+		}
+	}
+	return oddNULs*4 >= pairs*3
 }
 
 // SplitLines cuts text into lines with the first line ending that occurs in
@@ -64,13 +108,50 @@ func SplitLines(text string) []string {
 	return strings.Split(text, "\r")
 }
 
-// Load reads the source file at path and returns its lines.
+// NulError says a source file holds a NUL byte that neither a byte order mark
+// nor UTF-16 text explains, so it is not source. Line is where the first is.
+type NulError struct {
+	Line int
+}
+
+func (e *NulError) Error() string { return fmt.Sprintf("File contains NUL bytes at line %d", e.Line) }
+
+// ReadError is a source file that could not be read. Its text is the reason
+// as a Node.js program reports it, which is how the compiler shows it: a
+// folder is "EISDIR: illegal operation on a directory, read", and a file that
+// may not be opened is "EACCES: permission denied, open 'path'".
+type ReadError struct {
+	Path string
+	Err  error
+}
+
+func (e *ReadError) Error() string {
+	switch {
+	case errors.Is(e.Err, syscall.EISDIR):
+		return "EISDIR: illegal operation on a directory, read"
+	case errors.Is(e.Err, syscall.EACCES):
+		return "EACCES: permission denied, open '" + e.Path + "'"
+	}
+	return e.Err.Error()
+}
+
+func (e *ReadError) Unwrap() error { return e.Err }
+
+// Load reads the source file at path and returns its lines. A file that
+// cannot be read gives a *ReadError, and one with a NUL in its text is
+// returned with a *NulError.
 func Load(path string) ([]string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, err
+		return nil, &ReadError{Path: path, Err: err}
 	}
-	return SplitLines(Decode(data)), nil
+	text := Decode(data)
+	lines := SplitLines(text)
+	if strings.ContainsRune(text, 0) {
+		at := slices.IndexFunc(lines, func(l string) bool { return strings.ContainsRune(l, 0) })
+		return lines, &NulError{Line: at + 1}
+	}
+	return lines, nil
 }
 
 // LoadBinary reads the data file at path unchanged. Failure is the error:

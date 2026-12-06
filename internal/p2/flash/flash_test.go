@@ -34,7 +34,7 @@ func TestTinyImage(t *testing.T) {
 		t.Fatal(err)
 	}
 	app := []byte{0, 0, 0, 0, 1, 2, 3}
-	img, err := Pack(app)
+	img, err := Pack(app, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -62,7 +62,7 @@ func TestBootSumHoldsForEveryLength(t *testing.T) {
 		for i := range app {
 			app[i] = byte(i*7 + 3)
 		}
-		img, err := Pack(app)
+		img, err := Pack(app, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -80,26 +80,44 @@ func TestBootSumHoldsForEveryLength(t *testing.T) {
 	}
 }
 
-// The check long counts the bytes of the first kilobyte past the program's
-// end as zero, whatever the slice the program was given in holds past its
-// length.
-func TestStaleBytesPastTheProgramAreNotCounted(t *testing.T) {
-	stale := bytes.Repeat([]byte{0xEF, 0xBE, 0xAD, 0xDE}, 0x100)
-	copy(stale, []byte{1, 2, 3, 4, 5, 6, 7, 8})
-	img, err := Pack(stale[:8:8])
+// Bytes the program's buffer holds past its end are counted by the check long
+// where they lie in the first kilobyte, and are zero in the image. The image
+// of a program built with a rewound DITTO is the golden file of
+// FLASH-tests/gen_flash_ditto_rewound: its check long is not the one that
+// would make the first kilobyte of the file sum to BootSum.
+func TestLeftoverBytesPastTheProgramAreCountedThenCleared(t *testing.T) {
+	app := []byte{0, 0, 0, 0, 1, 2, 3, 4}
+	leftover := bytes.Repeat([]byte{0xEF, 0xBE, 0xAD, 0xDE}, 0x100)
+	img, err := Pack(app, leftover)
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkBootSum(t, "stale bytes behind the program", img)
-	img, err = Pack(stale[:8])
+	clean, err := Pack(app, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkBootSum(t, "stale bytes in the program's capacity", img)
+	if !bytes.Equal(img[:0x88], clean[:0x88]) || !bytes.Equal(img[0x90:0x90+len(app)], clean[0x90:0x90+len(app)]) {
+		t.Error("the loader and the program differ with bytes left past the program")
+	}
+	if !bytes.Equal(img[0x90+len(app):], make([]byte, MinSize-0x90-len(app))) {
+		t.Error("the bytes past the program are not zero in the image")
+	}
+	// Past the program's new end the buffer is as it was at the same places:
+	// the leftover byte i is the buffer's byte len(app)+i.
+	var counted uint32
+	for at := 0x90 + len(app); at < MinSize; at += 4 {
+		counted += long(leftover, at-len(app))
+	}
+	if got, want := long(img, 0x8C), long(clean, 0x8C)-counted; got != want {
+		t.Errorf("the check long of the loader is $%08X, want $%08X", got, want)
+	}
+	if sum(img[:MinSize]) == BootSum {
+		t.Error("the first kilobyte sums to the boot value, so the leftover bytes were not counted")
+	}
 }
 
 func TestPackRefusesAShortLoader(t *testing.T) {
-	if img, err := pack(make([]byte, 0x100), []byte{1}); err == nil || img != nil {
+	if img, err := pack(make([]byte, 0x100), []byte{1}, nil); err == nil || img != nil {
 		t.Errorf("a loader of 256 bytes gave %d bytes and %v", len(img), err)
 	}
 }

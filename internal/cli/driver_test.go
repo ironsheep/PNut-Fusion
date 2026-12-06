@@ -261,6 +261,40 @@ func TestSourceChoice(t *testing.T) {
 	}
 }
 
+// An output file that is the source is refused, with nothing written, exit 1,
+// and the name -o was given as it was typed. Measured on pnut-ts 1.55.13 with
+// "pnut-ts -q -o NAME sub/x.spin2": the output of -o is relative to the folder
+// of the source, so "x.spin2" there is the source, and so is a name that goes
+// round to it.
+func TestOutputNamedLikeTheSourceIsRefused(t *testing.T) {
+	for _, tc := range []struct {
+		name, out string
+		args      []string
+		source    string
+	}{
+		{"as typed", "x.spin2", nil, "sub/x.spin2"},
+		{"with a dot folder, as typed", "./x.spin2", nil, "sub/x.spin2"},
+		{"with a path that goes round, as typed", "sub/../x.spin2", nil, "sub/x.spin2"},
+		{"beside the source, with -a", "x.spin2", []string{"-a"}, "x.spin2"},
+		{"in the folder of the source, as typed", "./x.spin2", nil, "x.spin2"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := testkit.Dir(t, testkit.Files{"sub/x.spin2": okSource, "x.spin2": okSource})
+			args := append(append([]string{"-q"}, tc.args...), "-o", tc.out, tc.source)
+			r := testkit.Run(dir, args...)
+			want := "pnut-fusion: ERROR- Output file [" + tc.out + "] would overwrite the source\r\n"
+			if r.Code != 1 || r.Stderr != want {
+				t.Errorf("exit %d, stderr %q, want exit 1, %q", r.Code, r.Stderr, want)
+			}
+			for _, name := range []string{"sub/x.spin2", "x.spin2"} {
+				if got, _ := os.ReadFile(filepath.Join(dir, name)); string(got) != okSource {
+					t.Errorf("%s was changed to %q", name, got)
+				}
+			}
+		})
+	}
+}
+
 // TestModeLines checks the verbose lines that list the --regression,
 // --log and --pass choices, in their fixed order. Measured on pnut-ts
 // 1.55.12 with "--regression resolver preproc --log all preproc --pass

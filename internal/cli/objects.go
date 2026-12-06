@@ -1,8 +1,6 @@
 package cli
 
 import (
-	"slices"
-
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/preproc"
@@ -31,9 +29,9 @@ func (f *objectFiles) Find(name string) (string, bool) {
 }
 
 // Load returns the object file at spec, preprocessed. A file the build has
-// read already, as an object or as an include, is that document and is not
-// read again. A file that fails to preprocess has said why, and ends the
-// build.
+// read already as an object is that document and is not read again; one it
+// only included is text in its includer, not an object, and is read afresh. A
+// file that fails to preprocess has said why, and ends the build.
 func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 	s := f.s
 	tree := source.Tree{Root: s.workDir}
@@ -41,18 +39,15 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 	doc, known := s.registry.Lookup(path)
 	var exports []string
 	if !known {
-		lines, err := tree.Load(spec)
-		if err != nil {
-			lines = []string{""} // a file that cannot be read is empty
-		}
-		res := preproc.Run(lines, preproc.Env{
+		res := preproc.Run(nil, preproc.Env{
 			File:        spec,
 			Tree:        tree,
 			Registry:    s.registry,
 			Version:     s.env.Version,
 			Debug:       s.opts.Debug,
 			Clock:       s.env.Clock,
-			Defines:     slices.Concat(s.defines, s.exports),
+			Defines:     s.defines,
+			Exported:    s.exports,
 			Undefines:   s.undefines,
 			IncludeDirs: s.includes,
 		})

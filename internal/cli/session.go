@@ -137,6 +137,10 @@ func (s *session) run() int {
 		s.source = filename
 		s.outputs = nameOutputs(s.paths, filename, o)
 		if clash, found := s.outputs.overwrites(filename, s.resolve); found {
+			// A name given with -o is shown as it was typed.
+			if clash == s.outputs.binary && o.Output != "" {
+				clash = o.Output
+			}
 			s.report.error("Output file [" + clash + "] would overwrite the source")
 			s.abort = true
 			break

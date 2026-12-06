@@ -2,6 +2,7 @@ package source_test
 
 import (
 	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -28,12 +29,16 @@ func TestDecode(t *testing.T) {
 		{"every byte is the character of its value", []byte{'a', 0xE9, 0xFF, 0x85}, "a\U000000E9\U000000FF\U00000085"},
 		{"UTF-8 text is read as two characters per accented one",
 			[]byte("\xc3\xa9"), "\U000000C3\U000000A9"},
-		{"a NUL selects UTF-16LE with no mark", utf16le('A', 'B', 0xE9), "AB\U000000E9"},
+		{"ASCII with a NUL in every odd byte is UTF-16LE with no mark", utf16le('A', 'B', 0xE9), "AB\U000000E9"},
 		{"the UTF-16LE mark is dropped", utf16le(0xFEFF, 'A'), "A"},
-		{"a mark that is not first is kept", utf16le('A', 0xFEFF), "A\U0000FEFF"},
+		{"a mark that is not first is kept", utf16le('A', 'B', 'C', 'D', 0xFEFF), "ABCD\U0000FEFF"},
 		{"an odd last byte of UTF-16 is dropped", append(utf16le('A'), 'B'), "A"},
-		{"a surrogate pair is one character", utf16le(0xD83D, 0xDE00), "\U0001F600"},
-		{"a NUL anywhere selects UTF-16LE", []byte("AB\x00"), "\U00004241"},
+		{"a surrogate pair is one character", utf16le(0xFEFF, 0xD83D, 0xDE00), "\U0001F600"},
+		{"a NUL at an even offset is not UTF-16LE with no mark", []byte("AB\x00"), "AB\x00"},
+		{"one stray NUL in 8-bit text is not UTF-16", []byte("PUB main()\x00 x"), "PUB main()\x00 x"},
+		{"the UTF-8 mark is dropped, and the rest is Latin-1", []byte("\xEF\xBB\xBFa\xC3\xA9"), "a\U000000C3\U000000A9"},
+		{"the UTF-16BE mark is dropped, and the units are big-endian", []byte{0xFE, 0xFF, 0, 'A', 0, 'B', 0xD8, 0x3D, 0xDE, 0x00}, "AB\U0001F600"},
+		{"a mark alone is nothing", []byte{0xFE, 0xFF}, ""},
 		{"nothing is nothing", nil, ""},
 	} {
 		if got := source.Decode(tc.in); got != tc.want {
@@ -42,51 +47,54 @@ func TestDecode(t *testing.T) {
 	}
 }
 
-// TestDecodeKeepsAUTF8Mark and TestDecodeReadsUTF16BEAsLE reproduce what
-// pnut-ts 1.55.12 does with the two encodings it does not recognise.
-// Measured by running it on each file with -i; the intermediate source it
-// wrote is quoted below (bytes in hex).
-func TestDecodeKeepsAUTF8Mark(t *testing.T) {
-	// bom.spin2 = EF BB BF "{Spin2_v46}\nPUB main()\n  repeat\n". pnut-ts
-	// wrote c3 af c2 bb c2 bf 7b 53 ... : the three bytes became three
-	// characters, written in UTF-8 as six, and the {Spin2_v46} line was
-	// therefore a code line. It then stopped with
-	// "bom.spin2:1:error:Unrecognized character".
-	got := source.Decode([]byte("\xEF\xBB\xBF{Spin2_v46}\nPUB main()\n  repeat\n"))
-	want := "\U000000EF\U000000BB\U000000BF{Spin2_v46}\nPUB main()\n  repeat\n"
-	if got != want {
-		t.Errorf("Decode = %q, want %q", got, want)
-	}
-}
-
-func TestDecodeReadsUTF16BEAsLE(t *testing.T) {
-	// be.spin2 = FE FF then "{Spin2_v46}\n..." as UTF-16 big-endian. Read as
-	// little-endian the mark is U+FFFE, which is not dropped, and every
-	// following unit has its bytes swapped: pnut-ts wrote the characters
-	// U+FFFE, U+7B00, U+5300, U+7000, U+6900, U+6E00, ... and stopped with
-	// "be.spin2:1:error:Unrecognized character".
-	src := "{Spin2_v46}\n"
-	var be []byte
+// The byte order marks of UTF-8 and of UTF-16 in both orders are dropped, and
+// the text under them is the source, as pnut-ts 1.55.13 reads it. PNut itself
+// reads neither the UTF-8 mark nor big-endian UTF-16.
+func TestDecodeDropsTheByteOrderMarks(t *testing.T) {
+	const src = "{Spin2_v46}\nPUB main()\n  repeat\n"
+	var be, le []byte
 	be = append(be, 0xFE, 0xFF)
+	le = append(le, 0xFF, 0xFE)
 	for _, c := range src {
 		be = append(be, 0, byte(c))
+		le = append(le, byte(c), 0)
 	}
-	got := []rune(source.Decode(be))
-	want := []rune{0xFFFE, 0x7B00, 0x5300, 0x7000, 0x6900, 0x6E00, 0x3200, 0x5F00, 0x7600, 0x3400, 0x3600, 0x7D00, 0x0A00}
-	if !reflect.DeepEqual(got, want) {
-		t.Errorf("Decode = %U, want %U", got, want)
+	for name, in := range map[string][]byte{
+		"UTF-8":    append([]byte{0xEF, 0xBB, 0xBF}, src...),
+		"UTF-16BE": be,
+		"UTF-16LE": le,
+	} {
+		if got := source.Decode(in); got != src {
+			t.Errorf("%s: Decode = %q, want %q", name, got, src)
+		}
 	}
 }
 
-func TestDecodeOneNULMakesTheFileUTF16(t *testing.T) {
-	// nul.spin2 = "{Spin2_v46}\nPUB main()\n  repeat\n" and one NUL byte at
-	// the end, 33 bytes. pnut-ts read it as UTF-16LE, dropping the odd byte,
-	// and wrote the single line U+537B U+6970 U+326E U+765F U+3634 U+0A7D
-	// U+5550 ...; it stopped with "nul.spin2:1:error:Unrecognized character".
-	got := []rune(source.Decode([]byte("{Spin2_v46}\nPUB main()\n  repeat\n\x00")))
-	want := []rune{0x537B, 0x6970, 0x326E, 0x765F, 0x3634, 0x0A7D, 0x5550, 0x2042, 0x616D, 0x6E69, 0x2928, 0x200A, 0x7220, 0x7065, 0x6165, 0x0A74}
-	if !reflect.DeepEqual(got, want) {
-		t.Errorf("Decode = %U, want %U", got, want)
+// A NUL that no mark or UTF-16 text explains is not source: Load names the
+// line it is on, and still returns the lines.
+func TestLoadReportsAStrayNUL(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "nul.spin2")
+	if err := os.WriteFile(path, []byte("{Spin2_v46}\nPUB main()\n  repeat\n\x00"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	lines, err := source.Load(path)
+	nul, ok := errors.AsType[*source.NulError](err)
+	if !ok || nul.Line != 4 || nul.Error() != "File contains NUL bytes at line 4" {
+		t.Errorf("Load error = %v, want a NUL at line 4", err)
+	}
+	if len(lines) != 4 {
+		t.Errorf("Load gave %d lines, want 4", len(lines))
+	}
+}
+
+// A folder cannot be read, and is reported as Node.js reports it.
+func TestLoadOfAFolderIsAReadError(t *testing.T) {
+	_, err := source.Load(t.TempDir())
+	if err == nil || err.Error() != "EISDIR: illegal operation on a directory, read" {
+		t.Errorf("Load of a folder: %v", err)
+	}
+	if re, ok := errors.AsType[*source.ReadError](err); !ok || re.Unwrap() == nil {
+		t.Errorf("the error is not a *ReadError: %T", err)
 	}
 }
 

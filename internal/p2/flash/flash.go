@@ -39,17 +39,24 @@ const (
 
 // Pack returns the flash image of the program image, with the embedded flash
 // loader. The program is padded to a long. The image is at least MinSize
-// bytes, and the bytes of it beyond the program are zero, as the check
-// long counts them.
-func Pack(image []byte) ([]byte, error) {
+// bytes, and the bytes of it beyond the program are zero.
+//
+// leftover is what the buffer the program was built in holds past the end of
+// the program, byte i being the buffer's byte len(image)+i; it is nil when the
+// buffer holds nothing there. A program built with a rewound DITTO leaves such
+// bytes. The check long of the loader counts them where they lie in the first
+// kilobyte, and only afterwards are they made zero, as the loader is built by
+// moving the program up in that buffer. The first kilobyte of the image then
+// does not sum to BootSum.
+func Pack(image, leftover []byte) ([]byte, error) {
 	rt, err := ext.Get()
 	if err != nil {
 		return nil, err
 	}
-	return pack(rt.FlashLoader, image)
+	return pack(rt.FlashLoader, image, leftover)
 }
 
-func pack(loader, image []byte) ([]byte, error) {
+func pack(loader, image, leftover []byte) ([]byte, error) {
 	if len(loader) < loaderEnd {
 		return nil, fmt.Errorf("the flash loader image is %d bytes, but its code ends at byte %d", len(loader), loaderEnd)
 	}
@@ -57,15 +64,20 @@ func pack(loader, image []byte) ([]byte, error) {
 	out := make([]byte, max(loaderSize+padded, MinSize))
 	copy(out, loader[loaderStart:loaderEnd])
 	copy(out[loaderSize:], image)
+	// The program moved up the buffer, so past its new end the buffer is as
+	// it was, at the same places.
+	end := loaderSize + padded
+	if end < MinSize {
+		copy(out[end:MinSize], leftover[min(end-len(image), len(leftover)):])
+	}
 
 	longs := uint32(padded >> 2)
 	put := func(at int, v uint32) { binary.LittleEndian.PutUint32(out[at:], v) }
 	put(appLongs, longs)
 	put(appLongs2, longs)
 	put(appSum, -sum(out[loaderSize:loaderSize+padded]))
-	// The check long counts the first kilobyte as the file has it, which is
-	// zero past the program's end.
 	put(loaderSum, -sum(out[:MinSize]))
+	clear(out[min(end, len(out)):])
 	return out, nil
 }
 

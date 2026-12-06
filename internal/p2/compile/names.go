@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -47,7 +48,7 @@ func (o *object) getObj() (token.Token, error) {
 func (o *object) objMember(obj token.Token) (spin2.ElementType, uint32, error) {
 	if name, ok := o.getSymbol(); ok {
 		id := int(obj.Bits() >> 24)
-		if sym, ok := o.lookupIn(name, id); ok {
+		if sym, ok := o.lookupIn(name, id); ok && !o.keyTaken(name, id) {
 			switch sym.Type {
 			case spin2.TypeObjPub:
 				return spin2.TypeObjPub, sym.Value, nil
@@ -61,6 +62,36 @@ func (o *object) objMember(obj token.Token) (spin2.ElementType, uint32, error) {
 		}
 	}
 	return 0, 0, errtext.ExpectedObjectMember
+}
+
+// keyTaken reports whether a name other than the member name of child id
+// takes its place in a lookup. PNut keeps a child's member under its upper-case
+// name followed by the one character id+1, in the table that holds every other
+// name, and compares the names byte for byte. A built-in name that spells the
+// key, such as PIN followed by character 87 (PINW), is found first, as is a
+// name of the object itself that spells it and was entered before the member,
+// such as GO000A for member GO000 of child 64. Either is not a member, so the
+// lookup fails.
+func (o *object) keyTaken(name string, id int) bool {
+	key := jsstr.ToUpper(name) + string(rune(id+1))
+	version := spin2.MinVersion
+	if o.source != nil {
+		version = o.source.Version
+	}
+	if _, ok := symbols.Lookup(key, version); ok {
+		return true
+	}
+	// A name is compared as written but a key is not upper-cased, so a key
+	// ending in a lower-case letter is spelled by no name.
+	if key != jsstr.ToUpper(key) {
+		return false
+	}
+	plain, ok := o.main.Lookup(key, symbols.Own)
+	if !ok {
+		return false
+	}
+	member, ok := o.main.Lookup(name, id)
+	return !ok || plain.Seq < member.Seq
 }
 
 // getSymbol reads the next token, with no symbol in a name's place, and

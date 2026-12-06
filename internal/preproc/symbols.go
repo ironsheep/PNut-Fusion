@@ -1,89 +1,114 @@
 package preproc
 
 import (
-	"strings"
+	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 )
 
-// symbols are the symbols one document's preprocessing has defined. Every
-// symbol is known by its upper-case name and is present; some also stand for
-// text, which replaces the name wherever it appears in a line.
-type symbols struct {
+// defines are the symbols a compile's preprocessing has defined. A file and
+// the files it #includes share one, since an include is text in its includer:
+// a define made on either side is seen by the other from then on.
+//
+// Every symbol is known by its upper-case name and is present; some also stand
+// for text, which replaces the name wherever it appears as a whole word.
+type defines struct {
 	present map[string]bool
-	// text is in the order the symbols were defined, which decides which of
-	// two names that begin at one place in a line is the one replaced.
-	text []textSymbol
+	text    map[string]string
+	// builtin holds the names of the predefined symbols, which neither #undef
+	// nor #define changes.
+	builtin map[string]bool
+	// cmdLine holds the symbols defined with -D, and exported those another
+	// file's #pragma exportdef defined, so that a conditional on one can say
+	// where it came from.
+	cmdLine, exported []string
 }
 
-type textSymbol struct {
-	name, value string
-}
-
-func newSymbols() *symbols {
-	return &symbols{present: make(map[string]bool)}
+func newDefines() *defines {
+	return &defines{
+		present: make(map[string]bool),
+		text:    make(map[string]string),
+		builtin: make(map[string]bool),
+	}
 }
 
 // exists reports whether a symbol of this name is defined, whatever its case.
-func (s *symbols) exists(name string) bool {
-	return s.present[jsstr.ToUpper(name)]
+func (d *defines) exists(name string) bool {
+	return d.present[jsstr.ToUpper(name)]
 }
 
-// define adds the symbol unless one of that name is defined already, in
-// which case the first definition stands and nothing is said. A symbol with
-// substitute set also stands for value in the text.
-func (s *symbols) define(name, value string, substitute bool) {
+// define adds the symbol unless one of that name is defined already, which
+// is left as it is. A symbol with substitute set also stands for value in the
+// text.
+func (d *defines) define(name, value string, substitute bool) {
 	key := jsstr.ToUpper(name)
-	if s.present[key] {
+	if d.present[key] {
 		return
 	}
-	s.present[key] = true
+	d.present[key] = true
 	if substitute {
-		s.text = append(s.text, textSymbol{key, value})
+		d.text[key] = value
 	}
 }
 
-// remove deletes the symbol and reports whether there was one. A symbol
-// defined again afterwards is last in order.
-func (s *symbols) remove(name string) bool {
+// remove deletes the symbol and reports whether there was one.
+func (d *defines) remove(name string) bool {
 	key := jsstr.ToUpper(name)
-	found := s.present[key]
-	delete(s.present, key)
-	for i, t := range s.text {
-		if t.name == key {
-			s.text = append(s.text[:i], s.text[i+1:]...)
-			found = true
-			break
-		}
+	found := d.present[key]
+	delete(d.present, key)
+	if _, ok := d.text[key]; ok {
+		delete(d.text, key)
+		found = true
 	}
 	return found
 }
 
-// substitute replaces the names of text symbols in line with their values.
-// It is one pass from left to right: at each place the first symbol, in the
-// order defined, whose name is found there is replaced, and the text put in
-// is not searched again. There are no word boundaries and the match is
-// case-sensitive against the upper-case names, so with ONE defined as 5,
-// "NONE" becomes "N5" and "one" is left alone.
-func (s *symbols) substitute(line string) string {
-	if len(s.text) == 0 {
-		return line
+// redefinition is what defining a symbol from a #define line did.
+type redefinition int
+
+const (
+	// defined is a symbol that was not defined before.
+	defined redefinition = iota
+	// unchanged is a symbol redefined with the value it has.
+	unchanged
+	// replaced is a symbol whose different value was replaced.
+	replaced
+	// keptBuiltin is a predefined symbol, which keeps its value.
+	keptBuiltin
+)
+
+// set defines the symbol from a #define line, with the value that stands for
+// it in the text. A symbol that exists is settled as a C compiler does:
+//   - a predefined symbol keeps its value;
+//   - a symbol given without a value, by -D or an export, takes the value
+//     silently;
+//   - a different value replaces the old one from here on, and the same
+//     value changes nothing.
+//
+// The old value is returned when it was replaced.
+func (d *defines) set(name, value string) (redefinition, string) {
+	key := jsstr.ToUpper(name)
+	if !d.present[key] {
+		d.define(name, value, true)
+		return defined, ""
 	}
-	var out strings.Builder
-	for i := 0; i < len(line); {
-		replaced := false
-		for _, t := range s.text {
-			if strings.HasPrefix(line[i:], t.name) {
-				out.WriteString(t.value)
-				i += len(t.name)
-				replaced = true
-				break
-			}
-		}
-		if !replaced {
-			out.WriteByte(line[i])
-			i++
-		}
+	if d.builtin[key] {
+		return keptBuiltin, ""
 	}
-	return out.String()
+	old, hasText := d.text[key]
+	if hasText && old == value {
+		return unchanged, ""
+	}
+	d.present[key] = true
+	d.text[key] = value
+	if hasText {
+		return replaced, old
+	}
+	return defined, ""
 }
+
+// fromCommandLine reports whether -D defined the symbol.
+func (d *defines) fromCommandLine(name string) bool { return slices.Contains(d.cmdLine, name) }
+
+// fromExport reports whether another file's #pragma exportdef defined it.
+func (d *defines) fromExport(name string) bool { return slices.Contains(d.exported, name) }

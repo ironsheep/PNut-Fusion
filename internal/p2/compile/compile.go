@@ -52,7 +52,7 @@ func (s *Session) Compile(toks []token.Token) (*Result, error) {
 	}
 	res.BrkSites = b.brk
 	if s.opts.Flash {
-		if res.Flash, err = flash.Pack(res.Image); err != nil {
+		if res.Flash, err = flash.Pack(res.Image, o.image.beyond(len(res.Image))); err != nil {
 			return nil, o.cur.at(err)
 		}
 	}

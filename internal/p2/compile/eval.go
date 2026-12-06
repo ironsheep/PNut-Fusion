@@ -83,8 +83,19 @@ type evaluator struct {
 // or PASM2 context. With resolveTry a name not yet defined leaves the
 // value unresolved; with resolveMust it is an error.
 func (o *object) getValue(mode exprMode, resolve resolveMode) (value, error) {
+	return o.evaluate(mode, resolve, mode == exprInt)
+}
+
+// getInteger is getValue with integer math forced from the first term, so a
+// float in the expression is an error, as in a count. It reads the operand of
+// byte and word data, which keeps no float.
+func (o *object) getInteger(mode exprMode, resolve resolveMode) (value, error) {
+	return o.evaluate(mode, resolve, true)
+}
+
+func (o *object) evaluate(mode exprMode, resolve resolveMode, integer bool) (value, error) {
 	e := &evaluator{o: o, mode: mode, resolve: resolve}
-	if mode == exprInt {
+	if integer {
 		e.math = mathInt
 	}
 	err := e.exp(symbols.LowestPrecedence)

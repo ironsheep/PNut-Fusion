@@ -90,35 +90,76 @@ func TestVariableLengthNumbers(t *testing.T) {
 	}
 }
 
-// A float in a BYTE or a WORD is not refused: its low bits are entered, so
-// 1.5, whose bits are $3FC00000, is 00 (S10, measured on pnut-ts 1.55.12:
-// `byte 1.5`, `word 1.5, 2.5`, `long 1.5` compile to the nine bytes
-// 00 00 00 00 00 00 00 C0 3F). PNut's @@tryvalueint refuses a float there,
-// which is not yet settled by a PNut.exe run, so this is pnut-ts's.
-func TestFloatInByteAndWordIsZeroS10(t *testing.T) {
-	got, err := assemble(t, "DAT\n  byte 1.5\n  word 1.5, 2.5\n  long 1.5\n")
-	want := []byte{0, 0, 0, 0, 0, 0, 0, 0xC0, 0x3F}
-	if err != nil || !bytes.Equal(got, want) {
-		t.Errorf("= % x, %v; want % x", got, err, want)
+// Byte and word data are integers, so a float in one is an error, whether the
+// size is the line's or an override inside long data; long data may be a float,
+// which is its bits (S10, measured on pnut-ts 1.55.13: `byte 1.5` and
+// `word 2.0` give "Floating-point not allowed in integer expression", as does
+// `long byte 2.0`, while `long 1.5` compiles to 00 00 C0 3F).
+func TestFloatInByteAndWordIsAnError(t *testing.T) {
+	got, err := assemble(t, "DAT\n  long 1.5\n")
+	if err != nil || !bytes.Equal(got, []byte{0, 0, 0xC0, 0x3F}) {
+		t.Errorf("long 1.5 = % x, %v; want 00 00 c0 3f", got, err)
 	}
-	got, err = assemble(t, "CON\n  F = 1.5\nDAT\n  byte F\n")
-	if err != nil || !bytes.Equal(got, []byte{0}) {
-		t.Errorf("byte F with F = 1.5: % x, %v", got, err)
+	for _, c := range []struct {
+		what, src string
+		line      int
+	}{
+		{"byte data", "DAT\n  b byte 1.5\n  l long 1.5\n", 2},
+		{"word data", "DAT\n  l long 1.5, word 7\n  w word 2.0\n", 3},
+		{"a byte override in long data", "DAT\n  l long byte 2.0\n", 2},
+		{"a word override in long data", "DAT\n  l long 1, word 2.0\n", 2},
+		{"a float constant in byte data", "CON\n  F = 1.5\nDAT\n  byte F\n", 4},
+		{"a float operation in word data", "DAT\n  word 1 + 2.0\n", 2},
+	} {
+		_, err := assemble(t, c.src)
+		wantError(t, c.what, err, errtext.FloatInInt, c.line)
 	}
 }
 
-// A line that starts with a label defined as DAT data is not a new label in
-// the second pass; PNut-TS lists type_struct, not type_dat_struct, as the
-// types of such a name, so a second line starting with a DAT structure
-// symbol is not a line start at all (S5, measured on pnut-ts 1.55.12:
-// `{Spin2_v52}`, CON STRUCT pt(long a), DAT orgh, `p pt`, `long 1`, `p pt`
-// gives "s5.spin2:8:error:Expected a unique name, BYTE, WORD, LONG, or
-// assembly instruction"). It is kept until PNut.exe settles it.
-func TestSecondDatStructLineS5(t *testing.T) {
-	src := "{Spin2_v52}\nCON\n  STRUCT pt(long a)\nDAT\n  orgh\np pt\n  long 1\np pt\n"
+// A DAT structure symbol is entered in the first pass, as every DAT symbol
+// is, so a second declaration of the name is an error at once, whether it is
+// another structure or data (S5, measured on pnut-ts 1.55.13: `{Spin2_v52}`,
+// CON STRUCT pt(long a), DAT orgh, `p pt`, then `p pt` or `p long 0` gives
+// "error:Symbol is already defined").
+func TestDatStructSymbolIsDefinedInTheFirstPass(t *testing.T) {
+	for _, c := range []struct {
+		what, line string
+	}{
+		{"a second line starting with the symbol", "p pt\n"},
+		{"a label of the same name", "p long 0\n"},
+	} {
+		src := "{Spin2_v52}\nCON\n  STRUCT pt(long a)\nDAT\n  orgh\np pt\n  long 1\n" + c.line
+		_, err := NewSession().Compile(lexV(t, 52, src))
+		wantError(t, c.what, err, errtext.DatSymbolDefined, 8)
+	}
+}
+
+// The STRUCT keyword starting a DAT line is not a DAT symbol, so the line is
+// not one (S5, measured on pnut-ts 1.55.13).
+func TestStructKeywordStartsNoDatLine(t *testing.T) {
+	src := "{Spin2_v52}\nPUB main()\nDAT\n  orgh\n  struct q(long a)\n"
+	_, err := NewSession().Compile(lexV(t, 52, src))
+	wantError(t, "STRUCT starting a DAT line", err, errtext.ExpectedDatLineStart, 5)
+}
+
+// A DAT structure symbol is listed where it is declared among the other
+// symbols, since the first pass enters it.
+func TestDatStructSymbolIsInSourceOrder(t *testing.T) {
+	src := "{Spin2_v52}\nCON\n  STRUCT pt(long a)\nDAT\n  orgh\nfirst long 1\np pt\nlast long 2\n"
 	s := NewSession()
-	_, err := s.Compile(lexV(t, 52, src))
-	wantError(t, "a second line starting with a DAT structure symbol", err, errtext.ExpectedDatLineStart, 8)
+	res, err := s.Compile(lexV(t, 52, src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var order []string
+	for _, sym := range res.Listing.Symbols {
+		if name := strings.ToLower(sym.Name); name == "first" || name == "p" || name == "last" {
+			order = append(order, name)
+		}
+	}
+	if got := strings.Join(order, " "); got != "first p last" {
+		t.Errorf("symbols of the program in the listing are %q, want first p last", got)
+	}
 }
 
 // Labels are the places of the image: the cog address in longs for cog code

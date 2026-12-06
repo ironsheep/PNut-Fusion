@@ -10,13 +10,14 @@ import (
 )
 
 // A file that includes itself, directly or through other files, is reported
-// at the #include that closes the loop, as a preprocessor error. pnut-ts
-// 1.55.12 runs out of stack on it and prints "Maximum call stack size
-// exceeded".
-func TestRecursiveIncludeIsReported(t *testing.T) {
+// at the #include that closes the loop, as a preprocessor error that names
+// each file of the loop as its #include line wrote it, with where that line
+// is. These are the messages of pnut-ts 1.55.13. The file that includes the
+// one that failed goes on, and fails at its end.
+func TestIncludeCycleIsReported(t *testing.T) {
 	t.Run("a file that includes itself", func(t *testing.T) {
 		o := run(t, testkit.Files{"s.spin2": "#include \"s.spin2\"\nPUB main()\n"}, "s.spin2")
-		wantLines(t, "diagnostics", diagnostics(o.Result), []string{"s.spin2:1:error:Recursive #include of [s.spin2]"})
+		wantLines(t, "diagnostics", diagnostics(o.Result), []string{"s.spin2:1:error:#include cycle: s.spin2 -> s.spin2 (s.spin2:1)"})
 		if o.Err == nil || o.Err.Error() != "Preprocessing failed for [s.spin2]" || o.Doc != nil {
 			t.Errorf("Err = %v, Doc = %v", o.Err, o.Doc)
 		}
@@ -26,8 +27,10 @@ func TestRecursiveIncludeIsReported(t *testing.T) {
 			"a.spin2": "#include \"b\"\nPUB a()\n",
 			"b.spin2": "PUB b()\n#include \"a\"\n",
 		}, "a.spin2")
-		wantLines(t, "diagnostics", diagnostics(o.Result), []string{"b.spin2:2:error:Recursive #include of [a.spin2]"})
-		if o.Err == nil || o.Err.Error() != "Preprocessing failed for [b.spin2]" {
+		wantLines(t, "diagnostics", diagnostics(o.Result), []string{
+			"b.spin2:2:error:#include cycle: a.spin2 -> b.spin2 (a.spin2:1) -> a.spin2 (b.spin2:2)",
+		})
+		if o.Err == nil || o.Err.Error() != "Preprocessing failed for [a.spin2]" {
 			t.Errorf("Err = %v", o.Err)
 		}
 	})
@@ -40,7 +43,7 @@ func TestRecursiveIncludeIsReported(t *testing.T) {
 		// Each name is looked for from the folder of the file that holds it,
 		// and the last names a.spin2 by a path that goes round.
 		wantLines(t, "diagnostics", diagnostics(o.Result), []string{
-			"sub/c.spin2:1:error:Recursive #include of [../sub/../a.spin2]",
+			"sub/c.spin2:1:error:#include cycle: a.spin2 -> sub/b.spin2 (a.spin2:1) -> ../sub/c.spin2 (sub/b.spin2:1) -> ../sub/../a.spin2 (../sub/c.spin2:1)",
 		})
 	})
 	t.Run("the loop is found through an -I folder", func(t *testing.T) {
@@ -54,7 +57,7 @@ func TestRecursiveIncludeIsReported(t *testing.T) {
 		lines, _ := tree.Load("main.spin2")
 		res := preproc.Run(lines, preproc.Env{File: "main.spin2", Tree: tree, IncludeDirs: []string{filepath.Join(dir, "lib")}})
 		wantLines(t, "diagnostics", diagnostics(res), []string{
-			filepath.Join(dir, "lib", "b.spin2") + ":1:error:Recursive #include of [a.spin2]",
+			filepath.Join(dir, "lib", "b.spin2") + ":1:error:#include cycle: lib/a.spin2 (main.spin2:1) -> b.spin2 (lib/a.spin2:1) -> a.spin2 (b.spin2:1)",
 		})
 	})
 	t.Run("a file included from two places is not a loop", func(t *testing.T) {
@@ -260,9 +263,9 @@ func TestSameNamedFilesInDifferentFoldersAreTwoFiles(t *testing.T) {
 		}
 	})
 	t.Run("an include and an object of the same name", func(t *testing.T) {
-		// The loader that reads a child object is the one that read the
-		// include. The object "c" is the file c.spin2 beside the top file,
-		// not a/c.spin2, which was included.
+		// An include is text in its includer, never an object. The object "c"
+		// is the file c.spin2 beside the top file, not a/c.spin2, which was
+		// included, and no spelling of either path finds the include.
 		o := run(t, testkit.Files{
 			"a/c.spin2": "PUB incfn()\n",
 			"c.spin2":   "CON K = 5\nPUB p()\n",
@@ -272,14 +275,14 @@ func TestSameNamedFilesInDifferentFoldersAreTwoFiles(t *testing.T) {
 			t.Fatalf("Err = %v", o.Err)
 		}
 		tree := source.Tree{Root: o.Dir}
-		if d, ok := o.Reg.Lookup(tree.Resolve("c.spin2")); ok {
-			t.Errorf("the object c.spin2 was taken to be the document %s", d.Path)
+		for _, name := range []string{"c.spin2", "a/c.spin2", "./a/../a/c.spin2"} {
+			if d, ok := o.Reg.Lookup(tree.Resolve(name)); ok {
+				t.Errorf("%s was found as the object file %s", name, d.Path)
+			}
 		}
-		if d, ok := o.Reg.Lookup(tree.Resolve("a/c.spin2")); !ok || d.Dir != "a" {
-			t.Errorf("the included file is not registered by its own path: %v %v", d, ok)
-		}
-		if d, ok := o.Reg.Lookup(tree.Resolve("./a/../a/c.spin2")); !ok || d.Dir != "a" {
-			t.Errorf("another spelling of the included file's path is not the same document")
+		inc := o.Docs[0]
+		if got, ok := o.Reg.ByID(inc.ID); !ok || got != inc || inc.Dir != "a" {
+			t.Errorf("the included file is not found by its ID: %v %v", got, ok)
 		}
 	})
 }

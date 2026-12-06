@@ -10,10 +10,11 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
-// The expected output of these tests is what pnut-ts 1.55.12 wrote for the
-// same text, read from the report it writes with --regression preproc (each
-// line "[index] number: text"), so they say what the preprocessor does and
-// not what it is thought to do.
+// The expected output of these tests is what pnut-ts wrote for the same text
+// (1.55.12, and 1.55.13 where the behaviour changed in it), read from the
+// report it writes with --regression preproc (each line "[index] number:
+// text"), so they say what the preprocessor does and not what it is thought
+// to do.
 
 // bodyCase is a text and the preprocessor report lines it gives.
 type bodyCase struct {
@@ -36,32 +37,42 @@ func checkBodies(t *testing.T, cases []bodyCase) {
 	}
 }
 
-// 1: substitution is a substring match, case-sensitive against the upper-case
-// names, one pass, and at one place the first symbol defined wins.
-func TestSubstitutionIsSubstringCaseSensitiveSinglePass(t *testing.T) {
+// 1: substitution replaces a whole word, in any case, in one pass: a symbol
+// is looked up by the whole name, so part of a longer name is never replaced.
+func TestSubstitutionIsWholeWordAnyCaseSinglePass(t *testing.T) {
 	checkBodies(t, []bodyCase{
-		{"inside longer names", "#define ONE 5\nNONE_X\nONEONE = ONE\none_lc\n", []string{
+		{"part of a longer name is left alone", "#define ONE 5\nNONE_X\nONEONE = ONE\none_lc\n", []string{
 			"[000] 1: ' #define ONE 5",
-			"[001] 2: ' NONE_X",
-			"[002] 2: N5_X",
-			"[003] 3: ' ONEONE = ONE",
-			"[004] 3: 55 = 5",
-			"[005] 4: one_lc",
-			"[006] 5: ",
+			"[001] 2: NONE_X",
+			"[002] 3: ' ONEONE = ONE",
+			"[003] 3: ONEONE = 5",
+			"[004] 4: one_lc",
+			"[005] 5: ",
 		}},
-		{"the first symbol defined wins, not the longest", "#define AB 1\n#define ABC 2\nABCD\n", []string{
+		{"the word in any case", "#define ONE 5\nNONE_X one ONE One\n", []string{
+			"[000] 1: ' #define ONE 5",
+			"[001] 2: ' NONE_X one ONE One",
+			"[002] 2: NONE_X 5 5 5",
+			"[003] 3: ",
+		}},
+		{"a longer name is looked up whole", "#define AB 1\n#define ABC 2\nABC AB ABCD\n", []string{
 			"[000] 1: ' #define AB 1",
 			"[001] 2: ' #define ABC 2",
-			"[002] 3: ' ABCD",
-			"[003] 3: 1CD",
+			"[002] 3: ' ABC AB ABCD",
+			"[003] 3: 2 1 ABCD",
 			"[004] 4: ",
 		}},
-		{"and the other way round", "#define ABC 2\n#define AB 1\nABCD\n", []string{
+		{"the order of definition does not matter", "#define ABC 2\n#define AB 1\nABCD\n", []string{
 			"[000] 1: ' #define ABC 2",
 			"[001] 2: ' #define AB 1",
-			"[002] 3: ' ABCD",
-			"[003] 3: 2D",
-			"[004] 4: ",
+			"[002] 3: ABCD",
+			"[003] 4: ",
+		}},
+		{"a number is passed over whole", "#define R 1\nr = $R + %R + 1_R + 0..R + o.R + 1.5e-3 + r.r\n", []string{
+			"[000] 1: ' #define R 1",
+			"[001] 2: ' r = $R + %R + 1_R + 0..R + o.R + 1.5e-3 + r.r",
+			"[002] 2: 1 = $R + %R + 1_R + 0..1 + o.R + 1.5e-3 + 1.r",
+			"[003] 3: ",
 		}},
 		{"the text put in is not searched again", "#define A B\n#define B C\nA\nB\n", []string{
 			"[000] 1: ' #define A B",
@@ -72,31 +83,46 @@ func TestSubstitutionIsSubstringCaseSensitiveSinglePass(t *testing.T) {
 			"[005] 4: C",
 			"[006] 5: ",
 		}},
-		{"a symbol removed and defined again is last", "#define AB 1\n#define ABC 2\n#undef AB\n#define AB 3\nABCD\n", []string{
+		{"a symbol removed and defined again", "#define AB 1\n#define ABC 2\n#undef AB\n#define AB 3\nABCD\n", []string{
 			"[000] 1: ' #define AB 1",
 			"[001] 2: ' #define ABC 2",
 			"[002] 3: ' #undef AB",
 			"[003] 4: ' #define AB 3",
-			"[004] 5: ' ABCD",
-			"[005] 5: 2D",
-			"[006] 6: ",
+			"[004] 5: ABCD",
+			"[005] 6: ",
 		}},
-		{"a name defined in lower case is replaced in upper case only", "#define lower 9\nLOWER lower2\n", []string{
+		{"a name defined in lower case is replaced in any case", "#define lower 9\nLOWER lower2\n", []string{
 			"[000] 1: ' #define lower 9",
 			"[001] 2: ' LOWER lower2",
 			"[002] 2: 9 lower2",
 			"[003] 3: ",
 		}},
-		{"a name with a dot is matched literally", "#define A.B 7\nA.B AXB\n", []string{
+		{"a name with a dot is never matched", "#define A.B 7\nA.B AXB\n", []string{
 			"[000] 1: ' #define A.B 7",
-			"[001] 2: ' A.B AXB",
-			"[002] 2: 7 AXB",
+			"[001] 2: A.B AXB",
+			"[002] 3: ",
+		}},
+		{"a doc comment is left as written", "#define ONE 5\n{{ ONE doc }}\n", []string{
+			"[000] 1: ' #define ONE 5",
+			"[001] 2: {{ ONE doc }}",
+			"[002] 3: ",
+		}},
+		{"a name in a string is replaced as a whole word", "#define ONE 5\nx = \"Press one key\" + ONE\n", []string{
+			"[000] 1: ' #define ONE 5",
+			"[001] 2: ' x = \"Press one key\" + ONE",
+			"[002] 2: x = \"Press 5 key\" + 5",
 			"[003] 3: ",
 		}},
-		{"a doc comment line is substituted in too", "#define ONE 5\n{{ ONE doc }}\n", []string{
-			"[000] 1: ' #define ONE 5",
-			"[001] 2: ' {{ ONE doc }}",
-			"[002] 2: {{ 5 doc }}",
+		{"a bare define is 1 in a string", "#define FLAG\nx = \"flag\"\n", []string{
+			"[000] 1: ' #define FLAG",
+			"[001] 2: ' x = \"flag\"",
+			"[002] 2: x = \"1\"",
+			"[003] 3: ",
+		}},
+		{"a quoted value keeps its quotes in a string", "#define Q \"q.txt\"\nx = Q \"Q\"\n", []string{
+			"[000] 1: ' #define Q \"q.txt\"",
+			"[001] 2: ' x = Q \"Q\"",
+			"[002] 2: x = \"q.txt\" \"\"q.txt\"\"",
 			"[003] 3: ",
 		}},
 		{"a sharp s in a name is upper-cased to two letters", "#define \xDF 7\nA = SS\n", []string{
@@ -126,14 +152,15 @@ func TestBareDefineStandsForOne(t *testing.T) {
 	})
 }
 
-// 3: a symbol from -D exists before the file's own #define of it, which is
-// then ignored, with nothing said.
-func TestCommandLineDefineIsDefinedBeforeTheFilesDefine(t *testing.T) {
+// 3: a symbol from -D exists before the file's own #define of it, which gives
+// it that value from its line on, with nothing said.
+func TestCommandLineDefineTakesTheFilesValue(t *testing.T) {
 	o := runText(t, "#define SYMBOL value\ns = SYMBOL\n", defines("SYMBOL"))
 	wantLines(t, "report", body(t, o.Doc), []string{
 		"[000] 1: ' #define SYMBOL value",
-		"[001] 2: s = SYMBOL",
-		"[002] 3: ",
+		"[001] 2: ' s = SYMBOL",
+		"[002] 2: s = value",
+		"[003] 3: ",
 	})
 	if len(o.Diagnostics) != 0 {
 		t.Errorf("diagnostics %v, want none", diagnostics(o.Result))
@@ -281,18 +308,18 @@ func TestDeadBranchDefineAndUndefAreIgnored(t *testing.T) {
 	})
 }
 
-// 9: only a { or {{ in column 0 is followed as a comment, so a directive
-// after any other brace comment runs; after one that is followed, it does
-// not.
-func TestOnlyColumnZeroCommentsAreTracked(t *testing.T) {
+// 9: a directive inside a { or {{ comment is never run, wherever the comment
+// was opened: in column 0, after indentation or after code. A comment opened
+// in code or after indentation is passed on as written, with every line it
+// covers, since a statement can continue through it.
+func TestDirectivesInsideBraceCommentsAreNotRun(t *testing.T) {
 	checkBodies(t, []bodyCase{
 		{"an indented brace", "  { open\n#define IN\n}\nIN\n", []string{
 			"[000] 1:   { open",
-			"[001] 2: ' #define IN",
+			"[001] 2: #define IN",
 			"[002] 3: }",
-			"[003] 4: ' IN",
-			"[004] 4: 1",
-			"[005] 5: ",
+			"[003] 4: IN",
+			"[004] 5: ",
 		}},
 		{"a column 0 brace", "{ open\n#define IN\n}\nIN\n", []string{
 			"[000] 4: IN",
@@ -307,12 +334,11 @@ func TestOnlyColumnZeroCommentsAreTracked(t *testing.T) {
 		}},
 		{"a brace opened in code, closed on a later line", "CON X = 1 { open\n#define INSIDE\n}\n#ifdef INSIDE\ni = 1\n#endif\n", []string{
 			"[000] 1: CON X = 1 { open",
-			"[001] 2: ' #define INSIDE",
+			"[001] 2: #define INSIDE",
 			"[002] 3: }",
 			"[003] 4: ' #ifdef INSIDE",
-			"[004] 5: i = 1",
-			"[005] 6: ' #endif",
-			"[006] 7: ",
+			"[004] 6: ' #endif",
+			"[005] 7: ",
 		}},
 	})
 }
@@ -353,9 +379,10 @@ func TestColumnZeroBraceLinesAreBlankedTrimmedAndDropped(t *testing.T) {
 	})
 }
 
-// 12: a symbol a file exports is one the files read after it see as given on
-// the command line, and exporting it again is noted as already done.
-func TestExportedSymbolsAreCommandLineDefines(t *testing.T) {
+// 12: a symbol a file exports is one the files read after it see, as objects,
+// and exporting it again is noted as already done. A file it includes is part
+// of it, and no more sees the export than the file itself does.
+func TestExportedSymbolsAreNotSeenByTheIncludes(t *testing.T) {
 	o := run(t, testkit.Files{
 		"ex.spin2":  "#pragma exportdef ZED\n#include \"exi\"\n",
 		"exi.spin2": "#ifdef ZED\nq\n#endif\n#pragma exportdef ZED\n",
@@ -364,13 +391,11 @@ func TestExportedSymbolsAreCommandLineDefines(t *testing.T) {
 		"[000] 1: ' #pragma exportdef ZED",
 		"[001] 2: ' #include \"exi\"",
 		"[002] 1: ' #ifdef ZED",
-		"[003] 1: ' NOTE: ZED provided on command line using -D ZED",
-		"[004] 2: q",
-		"[005] 3: ' #endif",
-		"[006] 4: ' #pragma exportdef ZED",
-		"[007] 4: ' NOTE: #pragma EXPORTDEF ZED IGNORED, already defined by \"-D ZED\" on command line",
-		"[008] 5: ",
-		"[009] 3: ",
+		"[003] 3: ' #endif",
+		"[004] 4: ' #pragma exportdef ZED",
+		"[005] 4: ' NOTE: #pragma exportdef ZED IGNORED, already exported",
+		"[006] 5: ",
+		"[007] 3: ",
 	})
 	if want := []string{"ZED"}; strings.Join(o.Exports, ",") != strings.Join(want, ",") {
 		t.Errorf("Exports = %v, want %v", o.Exports, want)
@@ -395,7 +420,7 @@ func TestPragmaExportdef(t *testing.T) {
 		o := runText(t, "#pragma exportdef ZED\n", undefines("ZED"))
 		wantLines(t, "report", body(t, o.Doc), []string{
 			"[000] 1: ' #pragma exportdef ZED",
-			"[001] 1: ' NOTE: #pragma EXPORTDEF ZED prevented by command line \"-U ZED\"",
+			"[001] 1: ' NOTE: #pragma exportdef ZED prevented by command line \"-U ZED\"",
 			"[002] 2: ",
 		})
 		if len(o.Exports) != 0 {
@@ -415,12 +440,12 @@ func TestPragmaExportdef(t *testing.T) {
 		o = runText(t, "#ifdef NOPE\n#pragma exportdef ZED\n#endif\n", defines("ZED"))
 		wantLines(t, "report with -D", body(t, o.Doc), []string{
 			"[000] 1: ' #ifdef NOPE",
-			"[001] 2: ' NOTE: #pragma EXPORTDEF ZED IGNORED, already defined by \"-D ZED\" on command line",
+			"[001] 2: ' NOTE: #pragma exportdef ZED IGNORED, already defined by \"-D ZED\" on command line",
 			"[002] 3: ' #endif",
 			"[003] 4: ",
 		})
 	})
-	t.Run("exports of earlier runs are given back through Defines", func(t *testing.T) {
+	t.Run("-D symbols are given as the command line's", func(t *testing.T) {
 		o := runText(t, "#ifdef ZED\nq\n#endif\n", defines("ZED"))
 		wantLines(t, "report", body(t, o.Doc), []string{
 			"[000] 1: ' #ifdef ZED",
@@ -429,6 +454,22 @@ func TestPragmaExportdef(t *testing.T) {
 			"[003] 3: ' #endif",
 			"[004] 4: ",
 		})
+	})
+	t.Run("exports of earlier files are given back through Exported", func(t *testing.T) {
+		// A child object of the file that exported ZED, as pnut-ts reads it.
+		o := runText(t, "#ifdef ZED\nq\n#endif\n#pragma exportdef ZED\n", func(e *preproc.Env) { e.Exported = []string{"ZED"} })
+		wantLines(t, "report", body(t, o.Doc), []string{
+			"[000] 1: ' #ifdef ZED",
+			"[001] 1: ' NOTE: ZED provided by #pragma exportdef ZED",
+			"[002] 2: q",
+			"[003] 3: ' #endif",
+			"[004] 4: ' #pragma exportdef ZED",
+			"[005] 4: ' NOTE: #pragma exportdef ZED IGNORED, already exported",
+			"[006] 5: ",
+		})
+		if len(o.Exports) != 0 {
+			t.Errorf("Exports = %v, want none: the symbol was exported already", o.Exports)
+		}
 	})
 }
 
@@ -559,20 +600,21 @@ func TestIncludeNameFollowsNodePath(t *testing.T) {
 		}
 		wantLines(t, "documents", names, []string{"sub/x.spin2", "y.spin2", "sd.spin2"})
 	})
-	t.Run("a folder named like a file reads as an empty file", func(t *testing.T) {
+	t.Run("a folder named like a file cannot be read", func(t *testing.T) {
+		// pnut-ts: dd.spin2:1:error:Unable to read file: EISDIR: illegal operation on a directory, read
 		o := run(t, testkit.Files{"dn.spin2": "#include \"dd.spin2\"\nz\n", "dd.spin2/keep.txt": "x"}, "dn.spin2")
-		wantLines(t, "report", body(t, o.Doc), []string{
-			"[000] 1: ' #include \"dd.spin2\"",
-			"[001] 1: ",
-			"[002] 2: z",
-			"[003] 3: ",
+		wantLines(t, "diagnostics", diagnostics(o.Result), []string{
+			"dd.spin2:1:error:Unable to read file: EISDIR: illegal operation on a directory, read",
 		})
+		if o.Err == nil || o.Err.Error() != "Preprocessing failed for [dn.spin2]" {
+			t.Errorf("Err = %v", o.Err)
+		}
 	})
 }
 
-// 17: a file included twice is preprocessed once, whatever each #include
-// spelled, and the second #include takes the lines of the first.
-func TestIncludedFileIsPreprocessedOnce(t *testing.T) {
+// 17: a file included twice is preprocessed afresh at each #include, and each
+// time comes in as its own document.
+func TestIncludedFileIsPreprocessedAtEachPlace(t *testing.T) {
 	o := run(t, testkit.Files{
 		"it.spin2":  "#include \"iti\"\n#include \"iti.spin2\"\nx\n",
 		"iti.spin2": "a\n#define Z 1\n",
@@ -589,14 +631,18 @@ func TestIncludedFileIsPreprocessedOnce(t *testing.T) {
 		"[008] 3: x",
 		"[009] 4: ",
 	})
-	if len(o.Docs) != 2 {
-		t.Errorf("%d documents were made, want 2 (the included file once, then the file)", len(o.Docs))
+	if len(o.Docs) != 3 {
+		t.Errorf("%d documents were made, want 3 (the included file at each place, then the file)", len(o.Docs))
+	}
+	if o.Docs[0] == o.Docs[1] || o.Docs[0].ID == o.Docs[1].ID {
+		t.Error("the two places the file is included share a document")
 	}
 }
 
-// 18: __DATE__ and __TIME__ are those of the moment each file's preprocessing
-// began, and __FILE__ is the file's own name.
-func TestDateTimeAndFileArePerDocument(t *testing.T) {
+// 18: __DATE__ and __TIME__ are those of the moment the top file's
+// preprocessing began, which the files it includes share, and __FILE__ is each
+// file's own name.
+func TestDateTimeAreTheTopFilesAndFileIsPerDocument(t *testing.T) {
 	tick := testkit.FixedTime
 	clock := func(e *preproc.Env) {
 		e.Clock = func() time.Time {
@@ -614,7 +660,7 @@ func TestDateTimeAndFileArePerDocument(t *testing.T) {
 		"[001] 1: fn.spin2 2026-03-04 05:06 1.2.3 __P2__",
 		"[002] 2: ' #include \"fni\"",
 		"[003] 1: ' __FILE__ __DATE__ __TIME__",
-		"[004] 1: fni.spin2 2026-03-04 06:08",
+		"[004] 1: fni.spin2 2026-03-04 05:06",
 		"[005] 2: ",
 		"[006] 3: ",
 	})
@@ -751,7 +797,7 @@ func TestMistakesAreReportedInSourceOrder(t *testing.T) {
 }
 
 // Anything after the symbol on an #ifdef is not looked at, and the keyword is
-// in any case.
+// in any case, as the symbol is where it is used.
 func TestIfdefIgnoresWhatFollowsTheSymbol(t *testing.T) {
 	o := runText(t, "#ifdef A B\nx\n#endif\n#Define lc 1\nlc LC\n")
 	wantLines(t, "report", body(t, o.Doc), []string{
@@ -759,7 +805,7 @@ func TestIfdefIgnoresWhatFollowsTheSymbol(t *testing.T) {
 		"[001] 3: ' #endif",
 		"[002] 4: ' #Define lc 1",
 		"[003] 5: ' lc LC",
-		"[004] 5: lc 1",
+		"[004] 5: 1 1",
 		"[005] 6: ",
 	})
 }

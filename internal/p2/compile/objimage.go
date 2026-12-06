@@ -115,6 +115,15 @@ func (m *objImage) replaceLong(at int, v uint32) {
 // bytes is the image: everything before the write offset.
 func (m *objImage) bytes() []byte { return m.buf[:m.off] }
 
+// beyond returns what the buffer holds from byte n on: bytes written past a
+// later, lower offset, which the image has lost.
+func (m *objImage) beyond(n int) []byte {
+	if n >= len(m.buf) {
+		return nil
+	}
+	return m.buf[n:]
+}
+
 func (m *objImage) grow(n int) {
 	if n > len(m.buf) {
 		m.buf = append(m.buf, make([]byte, n-len(m.buf))...)

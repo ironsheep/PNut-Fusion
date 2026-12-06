@@ -19,15 +19,10 @@ import (
 // The reports are written for each file that preprocessed, even when the
 // source itself then fails, which is how a failing run leaves them.
 func (s *session) preprocess() bool {
-	tree := source.Tree{Root: s.workDir}
-	lines, err := tree.Load(s.source)
-	if err != nil {
-		lines = []string{""} // a file that cannot be read is empty
-	}
 	s.registry = &source.Registry{}
-	res := preproc.Run(lines, preproc.Env{
+	res := preproc.Run(nil, preproc.Env{
 		File:        s.source,
-		Tree:        tree,
+		Tree:        source.Tree{Root: s.workDir},
 		Registry:    s.registry,
 		Version:     s.env.Version,
 		Debug:       s.opts.Debug,

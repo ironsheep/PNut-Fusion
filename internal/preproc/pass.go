@@ -26,31 +26,31 @@ const (
 // does not compile, because PNut changed its data structures after it.
 const unsupportedVersion = 44
 
-// pass is the preprocessing of one document: its symbols, the conditionals
-// open at the line being read, what the comments it has seen decide, and the
-// lines it has produced.
+// pass is the preprocessing of one document: the symbols it shares with the
+// files around it, the conditionals open at the line being read, what the
+// comments it has seen decide, and the lines it has produced.
 type pass struct {
 	r    *run
 	d    *source.Document
 	raw  []string
-	syms *symbols
-
-	// builtin holds the names of the predefined symbols, which #undef refuses
-	// to remove.
-	builtin map[string]bool
-	// cmdLine holds the symbols defined from outside the file, with -D or by
-	// another file's #pragma exportdef, which conditionals on them note.
-	cmdLine []string
+	defs *defines
+	// own holds the values of symbols that are the file's own, and not shared
+	// with the file that includes it.
+	own     map[string]string
 	incDirs []string
 	nest    []*conditional
 
-	// Comment tracking. Only a { or {{ in column 0 starts a comment here.
-	gathering bool // header comments are still being collected
-	header    []source.Line
-	inDoc     bool // inside a {{ }} comment
-	inNonDoc  bool // inside a { } comment
-	depth     int  // nesting depth of that comment
-	required  int  // the version a header selects, 0 for none
+	// Comment tracking. The state is advanced by every line of the file, kept
+	// or not, since a line that is not kept can still open or close a comment.
+	comment commentState
+	// passCarried says the { } comment open at the end of the last line was
+	// opened on a line of code, so the lines it covers are emitted as written
+	// and not blanked: a comment can span lines in the middle of a statement,
+	// and blanking would cut the statement in two.
+	passCarried bool
+	gathering   bool // header comments are still being collected
+	header      []source.Line
+	required    int // the version a header selects, 0 for none
 
 	// replace is a stand-in for the line being emitted, a directive as a
 	// comment. It is used by the next line that is emitted, not necessarily
@@ -61,21 +61,33 @@ type pass struct {
 	fatal bool
 }
 
-func newPass(r *run, d *source.Document, raw []string) *pass {
-	p := &pass{r: r, d: d, raw: raw, syms: newSymbols(), builtin: make(map[string]bool), gathering: true}
-	p.predefine()
+// newPass begins the preprocessing of a document. The top file starts with
+// the predefined symbols and the ones given from outside; a file it includes
+// shares the symbols of the file that includes it.
+func newPass(r *run, d *source.Document, raw []string, top bool) *pass {
+	p := &pass{
+		r: r, d: d, raw: raw, defs: r.defs, gathering: true,
+		own: map[string]string{"__FILE__": d.Base},
+	}
+	if top {
+		p.predefine()
+		for _, name := range r.env.Defines {
+			p.defs.define(name, "1", false)
+			p.defs.cmdLine = append(p.defs.cmdLine, name)
+		}
+		for _, name := range r.env.Exported {
+			p.defs.define(name, "1", false)
+			p.defs.exported = append(p.defs.exported, name)
+		}
+	}
 	for _, dir := range r.env.IncludeDirs {
 		p.addIncludeDir(dir)
-	}
-	for _, name := range r.defines {
-		p.syms.define(name, "1", false)
-		p.cmdLine = append(p.cmdLine, name)
 	}
 	return p
 }
 
-// predefine defines the symbols every file has. The date and time are those
-// of the moment this file was begun, so files of one compile can differ.
+// predefine defines the symbols every compile has. The date and time are those
+// of the moment the top file was begun.
 func (p *pass) predefine() {
 	env := &p.r.env
 	var now = env.now()
@@ -98,8 +110,8 @@ func (p *pass) predefine() {
 		if s.skip {
 			continue
 		}
-		p.syms.define(s.name, s.value, s.text)
-		p.builtin[jsstr.ToUpper(s.name)] = true
+		p.defs.define(s.name, s.value, s.text)
+		p.defs.builtin[jsstr.ToUpper(s.name)] = true
 	}
 }
 
@@ -148,6 +160,7 @@ func (p *pass) recordComment(text string, idx int) {
 // lineState is what the reading of one line decides about it.
 type lineState struct {
 	cur    string        // the text, which a comment or a directive can change
+	scan   lineScan      // the comments and strings of the line as written
 	skip   bool          // the line is not emitted
 	force  bool          // the line is emitted even on a side that does not emit
 	insert []source.Line // lines emitted after it, skipped or not
@@ -159,48 +172,57 @@ type lineState struct {
 func (p *pass) preprocess() error {
 	for idx := 0; idx < len(p.raw); idx++ {
 		ls := lineState{cur: p.raw[idx]}
+		u := toUnits(ls.cur)
+		ls.scan = p.comment.scan(u)
+		carried := ls.scan.carriedIn
+		kind := spanTick
+		if carried {
+			kind = ls.scan.spans[0].kind
+		}
 		switch {
-		case p.inNonDoc:
-			// Continuing a { } comment. A leading tick is comment text here,
-			// not a line comment, so a "}" after it still closes.
+		case carried && kind == spanBrace && p.passCarried:
+			// Continuing a { } comment that a line of code opened: the line is
+			// emitted as written, and is never a directive.
+			p.passCarried = p.comment.braceDepth > 0
+		case carried && kind == spanBrace:
+			// Continuing a { } comment opened on an earlier line. A leading
+			// tick or "#" is comment text here, so a "}" after a tick still
+			// closes and a #define is never run. What follows the closing
+			// brace is source.
 			if startsTick(ls.cur) {
 				p.recordComment(ls.cur, idx)
 			}
-			blanked, depth, enteredDoc := blankComments(ls.cur, p.depth)
-			p.depth, p.inNonDoc, p.inDoc = depth, depth > 0, enteredDoc
-			// What follows the closing brace is source.
-			ls.cur = jsstr.TrimEnd(blanked)
+			ls.cur = jsstr.TrimEnd(fromUnits(blanked(u, ls.scan, true)))
 			if jsstr.Trim(ls.cur) == "" {
 				ls.skip = true
 			}
+		case carried && kind == spanDoc:
+			// Continuing a {{ }} comment. Its text is kept for the lexer; only
+			// the part before the closing braces is a comment of the header.
+			doc := ls.scan.spans[0]
+			if doc.closes {
+				p.recordComment(fromUnits(u[:doc.end-1]), idx)
+			} else {
+				p.recordComment(ls.cur, idx)
+			}
+			ls.cur = blankOpen(ls.cur, u, ls.scan)
 		case startsTick(ls.cur):
 			p.recordComment(ls.cur, idx)
-		case p.inDoc:
-			if at := strings.Index(ls.cur, "}}"); at < 0 {
-				p.recordComment(ls.cur, idx)
-			} else {
-				p.recordComment(ls.cur[:at+1], idx)
-				p.inDoc = false
-			}
 		case startsHash(ls.cur):
 			p.gathering = false
 			if err := p.directive(&ls, idx); err != nil {
 				return err
 			}
 		case strings.HasPrefix(ls.cur, "{{"):
-			if !strings.Contains(ls.cur[2:], "}}") {
-				p.inDoc = true
-			}
 			p.recordComment(ls.cur, idx)
+			ls.cur = blankOpen(ls.cur, u, ls.scan)
 		case strings.HasPrefix(ls.cur, "{"):
-			blanked, depth, enteredDoc := blankComments(ls.cur, 0)
-			p.depth, p.inNonDoc, p.inDoc = depth, depth > 0, enteredDoc
 			p.recordComment(ls.cur, idx)
 			// Source outside the comments is emitted, even when a comment
 			// stays open past the end of the line.
-			ls.cur = jsstr.TrimEnd(blanked)
+			ls.cur = jsstr.TrimEnd(fromUnits(blanked(u, ls.scan, true)))
 			if jsstr.Trim(ls.cur) == "" {
-				if !p.inNonDoc {
+				if p.comment.braceDepth == 0 {
 					continue // a line of comment alone is dropped
 				}
 				ls.skip = true
@@ -209,6 +231,9 @@ func (p *pass) preprocess() error {
 			// A blank line does not end the header.
 		default:
 			p.gathering = false
+			// A { comment opened after indentation or code and left open is
+			// passed through as written, with every line it covers.
+			p.passCarried = p.comment.braceDepth > 0
 		}
 
 		if !ls.skip && p.open() {
@@ -224,11 +249,18 @@ func (p *pass) preprocess() error {
 	}
 
 	p.checkVersion()
-	if p.open() {
-		p.report(len(p.raw), msgExpectedEndif, false)
-	}
-	if p.inNonDoc {
+	// A comment still open at the end of the file swallowed every line after
+	// it, and any #endif there was. They are reported here, since the lexer
+	// does not see the lines a conditional leaves out.
+	braceOpen, docOpen := p.comment.braceDepth > 0, p.comment.doc
+	if braceOpen {
 		p.report(len(p.raw), `Expected "}"`, false)
+	}
+	if docOpen {
+		p.report(len(p.raw), `Expected "}}"`, false)
+	}
+	if p.open() && !braceOpen && !docOpen {
+		p.report(len(p.raw), msgExpectedEndif, false)
 	}
 	p.d.Version = p.required
 	if p.d.Version == 0 {
@@ -240,22 +272,33 @@ func (p *pass) preprocess() error {
 	return nil
 }
 
-// emitLine writes the line, with the symbols of the file substituted in it
-// when it is not a directive or a comment. A line that changes is written
-// twice: as a comment holding what the author wrote, then as it became.
-func (p *pass) emitLine(ls *lineState, idx int) {
-	substitute := !isDirective(ls.cur) && !startsTick(ls.cur)
-	text := ls.cur
-	if p.replace != "" {
-		text = p.replace
+// blankOpen is a line whose { } comment is still open at its end without the
+// comment's opening part and the trailing space; any other line is returned as
+// written.
+func blankOpen(cur string, u []uint16, scan lineScan) string {
+	b := blanked(u, scan, false)
+	if slices.Equal(b, u) {
+		return cur
 	}
-	if substitute {
-		if changed := p.syms.substitute(text); changed != text {
-			p.emit(commentOut(text), idx)
-			text = jsstr.TrimEnd(changed)
+	return jsstr.TrimEnd(fromUnits(b))
+}
+
+// emitLine writes the line, with the symbols substituted in it when it is not
+// a directive or a comment. A line that changes is written twice: as a comment
+// holding what the author wrote, then as it became.
+func (p *pass) emitLine(ls *lineState, idx int) {
+	skipSubst := p.replace != "" || isDirective(ls.cur) || startsTick(ls.cur)
+	line := ls.cur
+	if p.replace != "" {
+		line = p.replace
+	}
+	if !skipSubst {
+		if changed, ok := p.defs.substitute(toUnits(line), ls.scan, p.own); ok {
+			p.emit(commentOut(line), idx)
+			line = jsstr.TrimEnd(fromUnits(changed))
 		}
 	}
-	p.emit(text, idx)
+	p.emit(line, idx)
 	p.replace = ""
 }
 
@@ -285,9 +328,4 @@ func (p *pass) checkVersion() {
 			return
 		}
 	}
-}
-
-// fromOutside reports whether a symbol was defined from outside the file.
-func (p *pass) fromOutside(symbol string) bool {
-	return slices.Contains(p.cmdLine, symbol)
 }

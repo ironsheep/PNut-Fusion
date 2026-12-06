@@ -185,3 +185,31 @@ func TestDebugTickStringEdges(t *testing.T) {
 		{1, 11, endFile, 0, 12, 0, false},
 	})
 }
+
+// The braces in the text of a backtick string are checked as PNut's reader
+// sees them: a comment closed within the text is text, a tick ends the check,
+// a "}" with no "{" is an error, and a comment nothing closes is the
+// unclosed-comment error. Measured on PNut v55 through pnut-ts 1.55.13:
+// "`a {c} d", "`{c} d", "`a {{c}} d" and "`don't { x" build; "`a { b" with no
+// close and "`a } b" fail.
+func TestDebugTickStringBraces(t *testing.T) {
+	for _, text := range []string{"`a {c} d", "`{c} d", "`a {{c}} d", "`don't { x", "`a {b {c} d} e"} {
+		if _, err := Lex(doc("PUB main() | x", "  debug("+text+")", "  x := 1", "")); err != nil {
+			t.Errorf("debug(%s) failed: %v", text, err)
+		}
+	}
+	for _, tc := range []struct {
+		text, msg string
+		line      int
+	}{
+		{"`a } b", `"}" must be preceeded by "{" to form a comment`, 2},
+		{"`a }} b", `"}" must be preceeded by "{" to form a comment`, 2},
+		{"`a { b", `Expected "}"`, 4},
+		{"`a {{ b", `Expected "}}"`, 4},
+	} {
+		e := lexErr(t, "PUB main() | x", "  debug("+tc.text+")", "  x := 1", "")
+		if e.Msg != tc.msg || e.Line != tc.line {
+			t.Errorf("debug(%s): %q at line %d, want %q at line %d", tc.text, e.Msg, e.Line, tc.msg, tc.line)
+		}
+	}
+}

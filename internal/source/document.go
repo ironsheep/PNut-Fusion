@@ -78,10 +78,15 @@ func (d *Document) SourceLineAt(i, file int) Line {
 // is found again only by the absolute path of its file, so a/x.spin2 and
 // b/x.spin2 are two documents, and an object named "x" is the file of that
 // name only when it is that file.
+//
+// The text of an #include is kept apart, as one document for each place the
+// file is included: it is text in its includer, never an object, so it is
+// not found by path and an OBJ never takes it for its own file.
 type Registry struct {
-	docs   []*Document
-	byPath map[string]*Document
-	next   int
+	docs     []*Document
+	includes []*Document
+	byPath   map[string]*Document
+	next     int
 }
 
 // NewID returns the next document ID. The first is 0.
@@ -109,6 +114,13 @@ func (r *Registry) AddTop(d *Document) {
 	r.add(d, true)
 }
 
+// AddInclude registers d, one occurrence of an #include. It is found again
+// only by its ID, and an occurrence of a file already registered is another
+// document.
+func (r *Registry) AddInclude(d *Document) {
+	r.includes = append(r.includes, d)
+}
+
 func (r *Registry) add(d *Document, first bool) {
 	if _, dup := r.byPath[d.Path]; dup {
 		return
@@ -127,11 +139,14 @@ func (r *Registry) add(d *Document, first bool) {
 // Documents returns the registered documents in order.
 func (r *Registry) Documents() []*Document { return r.docs }
 
-// ByID returns the registered document with the given ID.
+// ByID returns the registered document with the given ID, an include
+// occurrence among them.
 func (r *Registry) ByID(id int) (*Document, bool) {
-	for _, d := range r.docs {
-		if d.ID == id {
-			return d, true
+	for _, list := range [][]*Document{r.docs, r.includes} {
+		for _, d := range list {
+			if d.ID == id {
+				return d, true
+			}
 		}
 	}
 	return nil, false

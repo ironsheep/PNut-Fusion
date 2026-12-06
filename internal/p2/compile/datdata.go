@@ -52,13 +52,18 @@ func (o *object) datData(d *datAssembler, fit bool) error {
 
 // datValue enters one value of a data line, repeated as many times as its
 // bracketed count says. A long may be a float, which is its bits; a byte or
-// a word is the low bits of the value, a float's included.
+// a word is an integer, so a float in one is an error, and so is a float in a
+// byte or word override inside long data.
 func (o *object) datValue(d *datAssembler, size wordSize, fit bool) error {
-	mode := exprOperandInt
+	var (
+		v   value
+		err error
+	)
 	if size == sizeLong {
-		mode = exprOperandIntOrFloat
+		v, err = o.getValue(exprOperandIntOrFloat, d.resolve)
+	} else {
+		v, err = o.getInteger(exprOperandInt, d.resolve)
 	}
-	v, err := o.getValue(mode, d.resolve)
 	if err != nil {
 		return err
 	}

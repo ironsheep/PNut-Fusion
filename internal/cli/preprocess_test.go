@@ -274,39 +274,47 @@ func TestPredefinedSymbolsComeFromTheCommand(t *testing.T) {
 }
 
 // The command-line symbols reach the preprocessor, upper-cased by the
-// command, and a file's export reaches the files read after it.
+// command, and a file's export reaches the objects read after it, but not the
+// files it includes.
 func TestDefineUndefineAndExportReachThePreprocessor(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{
-		"top.spin2": "#ifdef FROM_D\nd\n#endif\n#pragma exportdef LATER\n#pragma exportdef BLOCKED\n#include \"inc\"\n",
-		"inc.spin2": "#ifdef LATER\nlater\n#endif\n#ifdef BLOCKED\nblocked\n#endif\n",
+		"top.spin2":   "#ifdef FROM_D\nCON D_SEEN = 1\n#endif\n#pragma exportdef LATER\n#pragma exportdef BLOCKED\n#include \"inc\"\nOBJ\n  o : \"child\"\nPUB main()\n",
+		"inc.spin2":   "#ifdef LATER\nCON INCLUDE_SAW_LATER = 1\n#endif\n",
+		"child.spin2": "#ifdef LATER\nCON LATER_SEEN = 1\n#endif\n#ifdef BLOCKED\nCON BLOCKED_SEEN = 1\n#endif\nPUB p()\n",
 	})
-	r := testkit.Run(dir, "-q", "-i", "-D", "from_d", "-U", "blocked", "--pass", "preprocess", "--", "top.spin2")
+	r := testkit.Run(dir, "-q", "-i", "-D", "from_d", "-U", "blocked", "--", "top.spin2")
 	if r.Code != 0 {
 		t.Fatalf("exit %d\n%s", r.Code, output(r))
 	}
-	b, err := os.ReadFile(filepath.Join(dir, "top__pre.spin2"))
-	if err != nil {
-		t.Fatal(err)
+	read := func(name string) string {
+		b, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(b)
 	}
-	got := string(b)
+	top, child := read("top__pre.spin2"), read("child__pre.spin2")
 	for _, want := range []string{
-		"' NOTE: FROM_D provided on command line using -D FROM_D\nd\n",
-		"' NOTE: #pragma EXPORTDEF BLOCKED prevented by command line \"-U BLOCKED\"\n",
-		"' NOTE: LATER provided on command line using -D LATER\nlater\n",
+		"' NOTE: FROM_D provided on command line using -D FROM_D\nCON D_SEEN = 1\n",
+		"' NOTE: #pragma exportdef BLOCKED prevented by command line \"-U BLOCKED\"\n",
+		"' #include \"inc\"\n' #ifdef LATER\n' #endif\n",
 	} {
-		if !strings.Contains(got, want) {
-			t.Errorf("top__pre.spin2 lacks %q:\n%s", want, got)
+		if !strings.Contains(top, want) {
+			t.Errorf("top__pre.spin2 lacks %q:\n%s", want, top)
 		}
 	}
-	if strings.Contains(got, "\nblocked\n") {
-		t.Errorf("a symbol blocked with -U was exported:\n%s", got)
+	if want := "' NOTE: LATER provided by #pragma exportdef LATER\nCON LATER_SEEN = 1\n"; !strings.Contains(child, want) {
+		t.Errorf("child__pre.spin2 lacks %q:\n%s", want, child)
+	}
+	if strings.Contains(child, "BLOCKED_SEEN = 1") {
+		t.Errorf("a symbol blocked with -U was exported:\n%s", child)
 	}
 }
 
-// S6 and S7: how pnut-ts 1.55.12 reads the encodings it does not recognise,
-// as the intermediate source it writes for each (bytes shown in hex), kept
-// until its owner rules. Later stages then fail on the first line of the
-// first three with "<file>:1:error:Unrecognized character".
+// S6 and S7: how pnut-ts 1.55.13 reads the encodings, as the intermediate
+// source it writes for each. A byte order mark of UTF-8 or of UTF-16 in either
+// order is dropped, and the {Spin2_v46} tag under it is read. A NUL that no
+// mark or UTF-16 text explains stops the run, at the line it is on.
 func TestEncodingsAsPNutTSReadsThem(t *testing.T) {
 	const src = "{Spin2_v46}\nPUB main()\n  repeat\n"
 	utf16 := func(units []rune, order func(rune) []byte) string {
@@ -323,27 +331,19 @@ func TestEncodingsAsPNutTSReadsThem(t *testing.T) {
 	for _, c := range src {
 		plain = append(plain, c)
 	}
-	// nul.spin2: 33 bytes, one of them a NUL; read as UTF-16LE, the odd
-	// byte dropped, one line of characters that are not Spin.
-	nulWant := string([]rune{0x537B, 0x6970, 0x326E, 0x765F, 0x3634, 0x0A7D, 0x5550, 0x2042, 0x616D, 0x6E69, 0x2928, 0x200A, 0x7220, 0x7065, 0x6165, 0x0A74}) + "\n"
-	// be.spin2: FE FF then the text in big-endian units, read little-endian.
-	beWant := string([]rune{0xFFFE, 0x7B00, 0x5300, 0x7000, 0x6900, 0x6E00, 0x3200, 0x5F00, 0x7600, 0x3400, 0x3600, 0x7D00, 0x0A00,
-		0x5000, 0x5500, 0x4200, 0x2000, 0x6D00, 0x6100, 0x6900, 0x6E00, 0x2800, 0x2900, 0x0A00,
-		0x2000, 0x2000, 0x7200, 0x6500, 0x7000, 0x6500, 0x6100, 0x7400, 0x0A00}) + "\n"
+	const want = "PUB main()\n  repeat\n\n"
 
 	for _, tc := range []struct {
 		name, content, want string
 	}{
-		// bom.spin2: the byte order mark of UTF-8 is three characters, and
-		// they make the first line code, so the {Spin2_v46} tag is not read.
-		// pnut-ts wrote c3 af c2 bb c2 bf 7b 53 70 69 6e 32 5f 76 34 36 7d 0a ...
-		{"bom", "\xEF\xBB\xBF" + src, "\U000000EF\U000000BB\U000000BF{Spin2_v46}\nPUB main()\n  repeat\n\n"},
-		{"nul", src + "\x00", nulWant},
-		{"be", "\xFE\xFF" + utf16(plain, be), beWant},
+		// bom.spin2: the byte order mark of UTF-8, which is dropped.
+		{"bom", "\xEF\xBB\xBF" + src, want},
+		// be.spin2: FE FF then the text in big-endian units.
+		{"be", "\xFE\xFF" + utf16(plain, be), want},
 		// le.spin2: UTF-16LE with no byte order mark is read as it is meant.
-		{"le", utf16(plain, le), "PUB main()\n  repeat\n\n"},
+		{"le", utf16(plain, le), want},
 		// A byte order mark in front is dropped.
-		{"lebom", "\xFF\xFE" + utf16(plain, le), "PUB main()\n  repeat\n\n"},
+		{"lebom", "\xFF\xFE" + utf16(plain, le), want},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := testkit.Dir(t, testkit.Files{tc.name + ".spin2": tc.content})
@@ -359,5 +359,18 @@ func TestEncodingsAsPNutTSReadsThem(t *testing.T) {
 				t.Errorf("intermediate source = %q, want %q", b, tc.want)
 			}
 		})
+	}
+}
+
+// A stray NUL in an 8-bit source is reported at its own line, and the run
+// writes nothing for the file.
+func TestAStrayNULStopsTheRun(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"nul.spin2": "{Spin2_v46}\nPUB main()\n  repeat\n\x00"})
+	r := testkit.Run(dir, "-q", "-i", "--pass", "preprocess", "--", "nul.spin2")
+	if r.Code != 1 || r.Stderr != "nul.spin2:4:error:File contains NUL bytes at line 4\r\n" {
+		t.Errorf("exit %d, stderr %q", r.Code, r.Stderr)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "nul__pre.spin2")); err == nil {
+		t.Error("an intermediate source was written for the file that failed")
 	}
 }
