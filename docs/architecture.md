@@ -118,7 +118,7 @@ The design:
 
 ## 5. Testing and coverage
 
-- `make regress` runs the 828-case P2 golden corpus in-process. `make regress-ref` runs the same harness against the reference `pnut-ts`, which proves the harness itself: 828/828 pass, and 0/828 pass with a no-op compiler.
+- `make regress` runs the 893-case P2 golden corpus in-process. `make regress-ref` runs the same harness against the reference `pnut-ts` at the corpus's `REFERENCE` level, which proves the harness itself: 893/893 pass.
 - `make regress-cover` measures the coverage of every package from the regression run alone.
 - **Coverage audit.** Following PNut-TS's `coverage --check`, a committed list records the uncovered regions that have been reviewed. `make coverage-check` fails on any uncovered statement that is not on the list. That makes "which parts of the compiler does the regression suite prove" a gated, reviewable answer.
 - **Suites still to port.** These depend on features that don't exist yet, so each will be ported alongside its feature:
