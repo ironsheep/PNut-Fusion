@@ -1,7 +1,9 @@
 # Every built-in name: the table it is in, requiredVersionForSymbol, its type and value.
 # Source: p2-pnut-ts 1.55.12 (PNut-TS), src/classes/parseUtils.ts, automatic_symbols
 # rows at lines 1716-2909, requiredVersionForSymbol at 3055-3074. "table" is the
-# version of the versioned table holding the name, 0 for the base table.
+# version of the versioned table holding the name, 0 for the base table. The
+# "required" column of the version 44 rows is from 1.55.13, where
+# requiredVersionForSymbol (parseUtils.ts:3055-3077) names version 45 for them.
 # Measured once by running the reference's own SpinSymbolTables class under
 # Node 24 and printing its values; the Go tables are held to these rows.
 # name table required type value
@@ -936,14 +938,14 @@ EVENT_XRL 0 0 type_con_int 0x0000000D
 EVENT_ATN 0 0 type_con_int 0x0000000E
 EVENT_QMT 0 0 type_con_int 0x0000000F
 LSTRING 43 43 type_conlstr 0x00000000
-BYTESWAP 44 0 type_i_flex 0x0000836E
-BYTECOMP 44 0 type_i_flex 0x00008B70
-WORDSWAP 44 0 type_i_flex 0x00008376
-WORDCOMP 44 0 type_i_flex 0x00008B78
-LONGSWAP 44 0 type_i_flex 0x0000837E
-LONGCOMP 44 0 type_i_flex 0x00008B80
-BOOL 44 0 type_debug_cmd 0x00000020
-BOOL_ 44 0 type_debug_cmd 0x00000022
+BYTESWAP 44 45 type_i_flex 0x0000836E
+BYTECOMP 44 45 type_i_flex 0x00008B70
+WORDSWAP 44 45 type_i_flex 0x00008376
+WORDCOMP 44 45 type_i_flex 0x00008B78
+LONGSWAP 44 45 type_i_flex 0x0000837E
+LONGCOMP 44 45 type_i_flex 0x00008B80
+BOOL 44 45 type_debug_cmd 0x00000020
+BOOL_ 44 45 type_debug_cmd 0x00000022
 STRUCT 45 45 type_struct 0x00000000
 SIZEOF 45 45 type_sizeof 0x00000000
 C_Z 46 46 type_debug_cmd 0x0000000A

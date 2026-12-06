@@ -17,11 +17,13 @@ type nameRow struct {
 	value uint32
 }
 
-// unreportedVersion is the language version whose added names
-// RequiredVersion does not report. PNut leaves version 44 out of the check
-// that names the version a source must declare, so a name version 44 adds
-// is an unknown name below version 44, without the message saying why.
-const unreportedVersion = 44
+// reportedAsVersion is the language version a source must declare to use a
+// name that version 44 adds. The directive {Spin2_v44} itself is refused, so
+// version 45 is the first that enables those names, and the message names it.
+const (
+	removedVersion    = 44
+	reportedAsVersion = 45
+)
 
 // builtins holds every built-in name, by its upper-case spelling.
 var builtins = func() map[string]Builtin {
@@ -54,11 +56,14 @@ func Lookup(name string, version int) (Builtin, bool) {
 
 // RequiredVersion returns the language version a source must declare to
 // use the built-in name, or 0 when every version has it or it is not a
-// built-in name. Names added by version 44 give 0 as well, as in PNut.
+// built-in name. A name that version 44 adds needs version 45.
 func RequiredVersion(name string) int {
 	b, ok := builtins[name]
-	if !ok || b.Since <= spin2.MinVersion || b.Since == unreportedVersion {
+	if !ok || b.Since <= spin2.MinVersion {
 		return 0
+	}
+	if b.Since == removedVersion {
+		return reportedAsVersion
 	}
 	return b.Since
 }

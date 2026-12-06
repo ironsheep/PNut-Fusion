@@ -210,6 +210,23 @@ func TestConRedefinitions(t *testing.T) {
 	}
 }
 
+// A CON item that starts with a name a later version defines says which
+// version to declare. The names version 44 adds are said to need version 45,
+// the first that can be declared; every other name names its own version.
+func TestConItemOfALaterVersionNamesTheVersion(t *testing.T) {
+	for _, c := range []struct {
+		src     string
+		version int
+	}{
+		{"CON\n  byteswap 5\n", 45},
+		{"CON\n  sizeof 5\n", 45},
+		{"CON\n  offsetof 5\n", 53},
+	} {
+		_, err := compileCon(t, c.src)
+		wantError(t, c.src, err, errtext.RequiresVersion(strings.ToUpper(strings.Fields(c.src)[1]), c.version), 2)
+	}
+}
+
 // PNut compares a constant met again as 32 bits, so TRUE, -1 and
 // $FFFF_FFFF are one value.
 func TestRedefinitionComparesThirtyTwoBits(t *testing.T) {

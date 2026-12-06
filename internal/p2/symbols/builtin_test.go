@@ -82,20 +82,17 @@ func TestBuiltinTablesAreDisjoint(t *testing.T) {
 	}
 }
 
-// TestRequiredVersionSkips44 reproduces PNut-TS leaving version 44 out of
-// requiredVersionForSymbol (S9 in planning/studies/pnut-suspicions.md).
-// Measured on pnut-ts 1.55.12 with the CON line `  byteswap 5`, then
+// TestRequiredVersionNames44As45 pins the version a name that version 44
+// adds is said to need. {Spin2_v44} itself is refused, so the message names
+// version 45. Measured on pnut-ts 1.55.13 with the CON line `  byteswap 5`, then
 // `  sizeof 5`, each in a file that declares {Spin2_v43}:
 //
-//	s9_v44.spin2:3:error:Expected "=", "[" ",", or end of line
+//	s9_v44.spin2:3:error:"BYTESWAP" requires {Spin2_v45} or later
 //	s9_v45.spin2:3:error:"SIZEOF" requires {Spin2_v45} or later
-//
-// A version-44 name gets the generic message; every other later name names
-// its version.
-func TestRequiredVersionSkips44(t *testing.T) {
+func TestRequiredVersionNames44As45(t *testing.T) {
 	for _, name := range []string{"BYTESWAP", "BYTECOMP", "WORDSWAP", "WORDCOMP", "LONGSWAP", "LONGCOMP", "BOOL", "BOOL_"} {
-		if got := RequiredVersion(name); got != 0 {
-			t.Errorf("RequiredVersion(%s) = %d, want 0 as PNut-TS gives", name, got)
+		if got := RequiredVersion(name); got != 45 {
+			t.Errorf("RequiredVersion(%s) = %d, want 45", name, got)
 		}
 		if b, _ := Lookup(name, spin2.MaxVersion); b.Since != 44 {
 			t.Errorf("%s: Since = %d, want 44", name, b.Since)

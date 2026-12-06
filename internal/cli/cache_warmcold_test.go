@@ -226,4 +226,36 @@ func TestWarmCacheRestoresTheLocationCounterAChildLeft(t *testing.T) {
 	}
 }
 
+// An entry that is stored while one of the objects below it is a cache hit
+// holds that object's break sites, and each names the DEBUG record it points
+// at by the number the record had in the build that made the hit's entry. The
+// entry is later served to a program whose DEBUG table is numbered differently,
+// and every site must be patched to the record it stands for. Here sibrec_utils
+// is stored by sibrec_target, hit under wrap by top2, and wrap is stored there;
+// top3 enters sibrec_leaf's records first and then hits wrap. pnut-ts 1.55.13
+// writes 9649 bytes for top3 from this cache and 9617 uncached.
+func TestAnEntryStoredAboveACacheHitServesTheBytesAnUncachedBuildWrites(t *testing.T) {
+	tree := testkit.StageCache(t, "sibrec_leaf.spin2", "sibrec_mid.spin2", "sibrec_utils.spin2", "sibrec_filler.spin2", "sibrec_target.spin2")
+	for name, text := range map[string]string{
+		"wrap.spin2": "OBJ\n  filler : \"sibrec_filler\"\n  utils  : \"sibrec_utils\"\nPUB go()\n  filler.churn()\n  utils.work(1)\n",
+		"top2.spin2": "CON\n  _clkfreq = 200_000_000\nOBJ\n  w : \"wrap\"\nPUB main()\n  w.go()\n",
+		"top3.spin2": "CON\n  _clkfreq = 200_000_000\nOBJ\n  leaf : \"sibrec_leaf\"\n  w : \"wrap\"\nPUB main()\n  leaf.probe(3)\n  w.go()\n",
+	} {
+		if err := os.WriteFile(filepath.Join(tree.Dir, name), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	uncached := built(t, tree.Build(testkit.Uncached, "top3.spin2", "-d"))
+	built(t, tree.Build(testkit.Cold, "sibrec_target.spin2", "-d"))
+	top2 := built(t, tree.Build(testkit.Warm, "top2.spin2", "-d"))
+	if top2.Hits != 1 || top2.Misses != 2 {
+		t.Fatalf("top2 was to hit sibrec_utils and store wrap and sibrec_filler: %d hit(s), %d miss(es)", top2.Hits, top2.Misses)
+	}
+	warm := built(t, tree.Build(testkit.Warm, "top3.spin2", "-d"))
+	if warm.Hits != 2 || warm.Misses != 0 {
+		t.Errorf("top3 was to be served by the cache: %d hit(s), %d miss(es)", warm.Hits, warm.Misses)
+	}
+	sameOutputs(t, "top3 from the cache against uncached", warm, uncached)
+}
+
 func joinFlags(flags []string) string { return strings.Join(flags, " ") }
