@@ -119,8 +119,9 @@ The design:
 ## 5. Testing and coverage
 
 - `make regress` runs the 893-case P2 golden corpus in-process. `make regress-ref` runs the same harness against the reference `pnut-ts` at the corpus's `REFERENCE` level, which proves the harness itself: 893/893 pass.
-- `make regress-cover` measures the coverage of every package from the regression run alone.
-- **Coverage audit.** Following PNut-TS's `coverage --check`, a committed list records the uncovered regions that have been reviewed. `make coverage-check` fails on any uncovered statement that is not on the list. That makes "which parts of the compiler does the regression suite prove" a gated, reviewable answer.
+- **Coverage.** `make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. The figure is the `go tool cover -func` total to one decimal place.
+- **Coverage audit.** A committed review, `coverage/reviewed.json`, records every unexecuted block as `needs-test`, `defensive` or `host-failure`, each with a one-line reason, keyed by file, enclosing function and normalized text. `make coverage-check` (`tools/covercheck`) exits 0 when every unexecuted block is reviewed, 1 for a new one, 2 when the run is not evaluable (a filtered run, no profile) and 3 when an entry has no real reason. There is no percentage threshold. `make coverage-report` writes the history index and the current release's detail under `docs/coverage/`.
+- **Release gate.** `make release-gate` runs, in order, lint, tests, the regression suites, the coverage run, the review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit, and stops at the first failure. It runs locally on the tree to be tagged and never tags or pushes.
 - **Suites still to port.** These depend on features that don't exist yet, so each will be ported alongside its feature:
 
 | PNut-TS suite | Tests |

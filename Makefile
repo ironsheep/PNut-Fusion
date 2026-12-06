@@ -2,12 +2,13 @@
 #
 #   make            build ./dist/pnut-fusion for this machine
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
-#   make cover      tests with coverage across every package -> coverage.out
-#   make cover-html coverage.out rendered to coverage.html
 #   make regress    P2 golden regression suites against the Go compiler; prints each declared case
 #   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
 #   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
-#   make regress-cover regression suites with coverage of every package -> regress.cover.out
+#   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
+#   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
+#   make coverage-report VERSION=x.y.z  the HTML report (history index, go tool cover -html, gap report by compiler region) -> docs/coverage/
+#   make release-gate VERSION=x.y.z  every check that must pass on the tree before it is tagged; run locally, stops at the first failure
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make lint       golangci-lint (same version as CI)
@@ -27,7 +28,28 @@ PNUT_TS ?= /usr/local/bin/pnut-ts
 # package argument), which shows a passing run's output: make regress must
 # print each declared case.
 REGRESS := PNUT_FUSION_REGRESS=1 go -C internal/regress test -count=1 -timeout 60m
-MODULE  := $(shell go list -m)
+
+# Coverage outputs. Everything make coverage and make coverage-check produce
+# lives under dist/coverage, which is ignored and removed by make clean.
+COVDIR     := dist/coverage
+COVPROFILE := $(COVDIR)/coverage.out
+COVFUNC    := $(COVDIR)/func.txt
+COVSTAMP   := $(COVDIR)/run.stamp
+COVLOG     := $(COVDIR)/go-test.log
+comma      := ,
+COVSTATS   := $(COVDIR)/stats.txt
+COVREVIEW  := coverage/reviewed.json
+COVREPORT  := docs/coverage
+# The coverage denominator is every package the release binary links: the
+# compiler and its libraries. The regression harness (internal/regress), the
+# test support (internal/testkit) and the developer tools (tools/,
+# internal/tools) are not shipped and exist to measure the compiler, so their
+# own lines would only dilute the figure. They still run their tests.
+COVPKGS    := $(shell go list -deps -f '{{if not .Standard}}{{.ImportPath}}{{"\n"}}{{end}}' $(MAIN) | paste -sd, -)
+# Extra go test flags for a one-off experiment. A run that uses them is
+# recorded as filtered, and make coverage-check refuses it (exit 2).
+COVER_EXTRA ?=
+COVER_ARGS  := -count=1 -timeout 60m -covermode=atomic -coverpkg=$(COVPKGS) -coverprofile=$(CURDIR)/$(COVPROFILE)
 
 # The PNut release whose p2com.asm the pfloat transcription audits compare
 # against, and the committed extract of it. A new release is a new REF_ASM
@@ -35,7 +57,7 @@ MODULE  := $(shell go list -m)
 REF_ASM     ?= REF-NO-COMMIT/PNut-v55/p2com.asm
 REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 
-.PHONY: all build test cover cover-html regress regress-ref regress-diff regress-cover ref-extract doc-audit lint cross clean
+.PHONY: all build test regress regress-ref regress-diff coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean
 
 all: build
 
@@ -45,16 +67,6 @@ build:
 
 test:
 	go test -race ./...
-
-# -coverpkg=./... credits a line in any package to whichever test ran it, so
-# the regression suite (which drives the whole compiler through internal/cli)
-# reports coverage for every compiler package, not just its own.
-cover:
-	go test -covermode=atomic -coverpkg=./... -coverprofile=coverage.out ./...
-	go tool cover -func=coverage.out | tail -1
-
-cover-html: cover
-	go tool cover -html=coverage.out -o coverage.html
 
 regress:
 	$(REGRESS)
@@ -69,20 +81,90 @@ regress-ref:
 regress-diff:
 	PNUT_FUSION_DIFF=$(PNUT_TS) $(REGRESS) -run '^(TestP2Diff|TestDiffDiagnostics.*|TestDiffIsStricterThanTheGoldenRule)$$'
 
-# -coverpkg names the whole module by its import path: ./... would be read
-# relative to internal/regress.
-regress-cover:
-	$(REGRESS) -covermode=atomic -coverpkg=$(MODULE)/... -coverprofile=$(CURDIR)/regress.cover.out
-	go tool cover -func=regress.cover.out | tail -1
+# One go test run covers make test's packages and every regress suite, so the
+# profile is merged by the go command itself: it sums the counts of a block
+# reached from several test binaries, and nothing here merges profiles by
+# hand. The regression suites are opt-in through PNUT_FUSION_REGRESS and
+# PNUT_FUSION_DIFF, so both are set; the golden suites then compile in-process
+# and the diagnostic comparison drives the reference pnut-ts beside it, which
+# is why this target needs the reference binary. (regress-ref compares only
+# the reference with the corpus: it runs no Go code, so it adds no coverage.)
+#
+# -coverpkg credits a line in any package to whichever test ran it, so the
+# regression suite, which drives the whole compiler through internal/cli,
+# reports coverage for every compiler package, not just its own.
+#
+# The coverage percentage is the go tool cover -func total, to one decimal
+# place. The stamp records the exact command so that make coverage-check can
+# refuse a run that was filtered with -run, -skip or -short.
+coverage:
+	@mkdir -p $(COVDIR)
+	@rm -f $(COVPROFILE) $(COVFUNC) $(COVSTAMP) $(COVSTATS)
+	@echo "go test -covermode=atomic -coverpkg=<the $(words $(subst $(comma), ,$(COVPKGS))) packages the binary links> $(COVER_EXTRA) ./... (log: $(COVLOG))"
+	@PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=$(PNUT_TS) go test $(COVER_ARGS) $(COVER_EXTRA) ./... > $(COVLOG) 2>&1 || { cat $(COVLOG); exit 1; }
+	go tool cover -func=$(COVPROFILE) > $(COVFUNC)
+	@printf 'cmd: PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=%s GOFLAGS=%s go test %s %s ./...\n' '$(PNUT_TS)' '$(GOFLAGS)' '$(COVER_ARGS)' '$(COVER_EXTRA)' > $(COVSTAMP)
+	@tail -1 $(COVFUNC)
+
+# Exit 0: every unexecuted block is reviewed in coverage/reviewed.json. 1: a
+# block is not. 2: the run is not evaluable. 3: a reviewed entry has no
+# reason. There is no percentage threshold.
+coverage-check:
+	go run ./tools/covercheck -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -stats $(COVSTATS)
+
+# The report for one release: go tool cover -html, the gap report by compiler
+# region and the history index, in docs/coverage/<version>/. Detail for older
+# releases lives at their tags, so only the current one is kept in the tree.
+coverage-report:
+	@[ "$(origin VERSION)" = "command line" ] || { echo "coverage-report: pass the release, VERSION=x.y.z" >&2; exit 2; }
+	go run ./tools/covercheck -report $(COVREPORT) -version $(VERSION) -profile $(COVPROFILE) -reviewed $(COVREVIEW) -stats $(COVSTATS)
+	go tool cover -html=$(COVPROFILE) -o $(COVREPORT)/$(VERSION)/coverage.html
+
+# Run locally on the tree to be tagged; GitHub runs none of it. Any later edit
+# means running it again. It stops at the first failure and never tags or
+# pushes. A missing reference compiler is a failure, never a skip. Step 7 runs
+# git check-ignore without -v: only that form leaves out the negated matches
+# that keep docs/coverage tracked, so exit 1 (nothing ignored) is the pass.
+release-gate:
+	@[ "$(origin VERSION)" = "command line" ] || { echo "release-gate: pass the version to tag, VERSION=x.y.z" >&2; exit 2; }
+	@echo "release-gate $(VERSION): 1/10 lint"
+	@$(MAKE) --no-print-directory lint
+	@echo "release-gate $(VERSION): 2/10 test"
+	@$(MAKE) --no-print-directory test
+	@echo "release-gate $(VERSION): 3/10 regress"
+	@$(MAKE) --no-print-directory regress
+	@echo "release-gate $(VERSION): 4/10 regress-ref, regress-diff"
+	@command -v '$(PNUT_TS)' >/dev/null || { echo "release-gate: step 4 regress-ref: reference compiler $(PNUT_TS) is missing" >&2; exit 1; }
+	@$(MAKE) --no-print-directory regress-ref
+	@$(MAKE) --no-print-directory regress-diff
+	@echo "release-gate $(VERSION): 5/10 coverage"
+	@$(MAKE) --no-print-directory coverage
+	@echo "release-gate $(VERSION): 6/10 coverage-check"
+	@$(MAKE) --no-print-directory coverage-check
+	@echo "release-gate $(VERSION): 7/10 coverage-report, report files not ignored"
+	@$(MAKE) --no-print-directory coverage-report
+	@files=$$(find $(COVREPORT) -type f); [ -n "$$files" ] || { echo "release-gate: step 7: no files under $(COVREPORT)" >&2; exit 1; }; \
+		hits=$$(git check-ignore --no-index $$files); rc=$$?; \
+		[ $$rc -eq 1 ] || { echo "release-gate: step 7: git check-ignore (exit $$rc) reports ignored report files:" >&2; echo "$$hits" >&2; exit 1; }
+	@echo "release-gate $(VERSION): 8/10 Coverage.md row"
+	@tools/coverage-row.sh $(VERSION)
+	@echo "release-gate $(VERSION): 9/10 CHANGELOG.md section"
+	@[ -x tools/changelog-section.sh ] || { echo "release-gate: step 9: tools/changelog-section.sh missing (built with the docs)" >&2; exit 1; }
+	@tools/changelog-section.sh $(VERSION)
+	@echo "release-gate $(VERSION): 10/10 doc-audit -strict"
+	@$(MAKE) --no-print-directory doc-audit DOC_AUDIT_FLAGS=-strict
+	@go run ./tools/covercheck -summary -version $(VERSION) -stats $(COVSTATS)
 
 # Exits non-zero, leaving the committed extract as it was, when REF_ASM is
 # missing or a marker is not found in it.
 ref-extract:
 	go run ./internal/tools/refextract -asm $(REF_ASM) -out $(REF_EXTRACT)
 
-# Findings never change the exit status; see internal/tools/docaudit.
+# Findings never change the exit status unless DOC_AUDIT_FLAGS=-strict, which
+# make release-gate sets; see internal/tools/docaudit.
+DOC_AUDIT_FLAGS ?=
 doc-audit: build
-	go run ./internal/tools/docaudit -bin $(DIST)/$(BINARY)
+	go run ./internal/tools/docaudit -bin $(DIST)/$(BINARY) $(DOC_AUDIT_FLAGS)
 
 lint:
 	golangci-lint run ./...
@@ -97,4 +179,4 @@ cross:
 	done
 
 clean:
-	rm -rf $(DIST) coverage.out coverage.html
+	rm -rf $(DIST)

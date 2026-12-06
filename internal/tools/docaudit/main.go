@@ -1,7 +1,7 @@
 // Command docaudit reports where the tracked user documents have drifted from
 // the built binary. It is run by `make doc-audit`:
 //
-//	docaudit [-root dir] [-bin path] [-corpus dir]
+//	docaudit [-root dir] [-bin path] [-corpus dir] [-strict]
 //
 // It finds the documents itself (git ls-files '*.md', less planning/,
 // .claude/ and testdata/), prints that scope, then reports three classes of
@@ -16,7 +16,8 @@
 //
 // The audit is advisory: findings never change the exit status. It exits
 // non-zero only when it could not run (no binary, no corpus, no git, an
-// unreadable document) or when its scope is empty.
+// unreadable document) or when its scope is empty. With -strict, any finding
+// also exits 1; the release gate runs it that way.
 package main
 
 import (
@@ -41,12 +42,13 @@ func main() {
 	root := flag.String("root", ".", "repository root; document paths are relative to it")
 	bin := flag.String("bin", "dist/pnut-fusion", "the built binary, relative to -root unless absolute")
 	corpus := flag.String("corpus", "testdata/p2", "the P2 regression corpus, relative to -root unless absolute")
+	strict := flag.Bool("strict", false, "exit 1 when the audit has any finding")
 	flag.Parse()
 	if flag.NArg() != 0 {
-		fmt.Fprintln(os.Stderr, "usage: docaudit [-root dir] [-bin path] [-corpus dir]")
+		fmt.Fprintln(os.Stderr, "usage: docaudit [-root dir] [-bin path] [-corpus dir] [-strict]")
 		os.Exit(2)
 	}
-	cfg := Config{Root: *root, Binary: under(*root, *bin), Corpus: under(*root, *corpus), List: gitList}
+	cfg := Config{Root: *root, Binary: under(*root, *bin), Corpus: under(*root, *corpus), List: gitList, Strict: *strict}
 	os.Exit(run(cfg, os.Stdout, os.Stderr))
 }
 
@@ -64,6 +66,8 @@ type Config struct {
 	Corpus string // the testdata/p2 directory
 	// List returns every tracked markdown file under root, slash-separated.
 	List func(root string) ([]string, error)
+	// Strict makes any finding exit non-zero; otherwise findings are advisory.
+	Strict bool
 }
 
 // gitList is `git ls-files '*.md'` in root.
@@ -159,8 +163,15 @@ func run(cfg Config, out, errw io.Writer) int {
 	if len(findings) == 0 {
 		say("  none\n")
 	}
-	say("summary: %d %s, %d %s, %d %s over %d documents (advisory; the exit status says only that the audit ran)\n",
-		tally[classOrphan], classOrphan, tally[classDuplicate], classDuplicate, tally[classCount], classCount, len(audited))
+	status := "advisory; the exit status says only that the audit ran"
+	if cfg.Strict {
+		status = "strict; any finding exits 1"
+	}
+	say("summary: %d %s, %d %s, %d %s over %d documents (%s)\n",
+		tally[classOrphan], classOrphan, tally[classDuplicate], classDuplicate, tally[classCount], classCount, len(audited), status)
+	if cfg.Strict && len(findings) > 0 {
+		return fail("%d findings under -strict", len(findings))
+	}
 	return 0
 }
 

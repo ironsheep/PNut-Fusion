@@ -297,6 +297,22 @@ func TestFindingsDoNotChangeTheExitStatus(t *testing.T) {
 	}
 }
 
+// TestStrictExitsOneOnAnyFinding runs the same seeded finding with and
+// without -strict, and a clean tree under -strict.
+func TestStrictExitsOneOnAnyFinding(t *testing.T) {
+	cfg := seeded(t, map[string]func(string) string{"README.md": appendTo("```\npnut-fusion --frobnicate\n```")})
+	cfg.Strict = true
+	code, out, errw := runAudit(cfg)
+	if code != 1 || len(findingsOf(out, classOrphan, "--frobnicate")) != 1 || !strings.Contains(errw, "findings under -strict") {
+		t.Errorf("strict with a finding: exit %d, stderr %q, want 1 naming the findings:\n%s", code, errw, out)
+	}
+	clean := seeded(t, nil)
+	clean.Strict = true
+	if code, out, errw := runAudit(clean); code != 0 {
+		t.Errorf("strict on unmodified documents: exit %d (%s):\n%s", code, errw, out)
+	}
+}
+
 // TestRealDocumentsAreAuditedWithoutTrouble is the standing use: the tracked
 // documents run, and the examined counts show that checks had something to
 // look at.
