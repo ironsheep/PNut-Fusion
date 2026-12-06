@@ -164,6 +164,9 @@ func (o *object) debugEnterRecord() (int, error) {
 		return 0, err
 	}
 	n, err := o.s.debug.Inject(o.record.Bytes())
+	if err == nil && o.s.opts.Cache != nil {
+		o.s.injects = append(o.s.injects, injection{record: slices.Clone(o.record.Bytes()), index: n})
+	}
 	o.record.Clear()
 	return n, err
 }

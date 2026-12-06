@@ -463,6 +463,10 @@ func TestSymbolsBelongToTheCompileThatProducedThem(t *testing.T) {
 				t.Errorf("B's L2: %+v", datOf(in))
 			}
 		}
+		// Warm: the variants come back from the cache entries unchanged.
+		fill, warm := withCache(t, dir, "variants.spin2", false)
+		sameLayout(t, "fill", r, fill)
+		sameLayout(t, "warm", r, warm)
 	})
 }
 

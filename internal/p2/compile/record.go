@@ -77,7 +77,7 @@ var varTypeNames = map[spin2.ElementType]string{
 // it: position is the declaration's place among the parent's.
 func (d objDecl) node(position int, c *built) *layout.Node {
 	n := &layout.Node{
-		Source:   c.o.name,
+		Source:   c.name,
 		Position: position,
 		Elements: d.count,
 		Array:    d.array,

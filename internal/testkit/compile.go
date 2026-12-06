@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
@@ -33,6 +34,13 @@ func (c *Compiled) Listing() string {
 // program that does not compile fails the test.
 func Compile(t testing.TB, dir, top string, debug bool) *Compiled {
 	t.Helper()
+	return CompileCached(t, dir, top, debug, "")
+}
+
+// CompileCached is Compile with the object cache in the folder cacheDir, which
+// is made if it is not there. With no folder, it uses no cache.
+func CompileCached(t testing.TB, dir, top string, debug bool, cacheDir string) *Compiled {
+	t.Helper()
 	tree := source.Tree{Root: dir}
 	reg := &source.Registry{}
 	lines, err := tree.Load(top)
@@ -51,10 +59,19 @@ func Compile(t testing.TB, dir, top string, debug bool) *Compiled {
 	if err != nil {
 		t.Fatalf("testkit: lexing %s: %v", top, err)
 	}
+	var objectCache *compile.CacheOptions
+	if cacheDir != "" {
+		store, err := cache.Open(cacheDir)
+		if err != nil {
+			t.Fatalf("testkit: %v", err)
+		}
+		objectCache = &compile.CacheOptions{Store: store, Version: DefaultVersion, Now: FixedTime}
+	}
 	s := compile.NewSession()
 	s.Configure(compile.Options{
 		Debug:   debug,
 		Source:  res.Doc,
+		Cache:   objectCache,
 		Objects: &objects{tree: tree, reg: reg},
 		DataFile: func(name string) (compile.DataFile, bool) {
 			path := filepath.Join(dir, name)

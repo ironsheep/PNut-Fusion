@@ -264,6 +264,8 @@ func (p *pass) include(ls *lineState, idx int) error {
 		return nil
 	}
 	p.r.reg.AddInclude(inc)
+	p.d.Includes = append(p.d.Includes, inc.Path)
+	p.d.Includes = append(p.d.Includes, inc.Includes...)
 	ls.insert = inc.Lines
 	return nil
 }

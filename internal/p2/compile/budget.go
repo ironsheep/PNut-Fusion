@@ -54,6 +54,18 @@ func newStore() *store {
 	return &store{buf: newBuffer(errtext.ChildObjectsTooLarge), byHash: make(map[[sha256.Size]byte][][]byte)}
 }
 
+// exceeds reports whether depositing file would stop the compile: a file
+// that is not in the store yet, and that would end past the limit or inside
+// the 63 bytes PNut keeps ahead of a write.
+func (st *store) exceeds(file []byte) bool {
+	for _, have := range st.byHash[sha256.Sum256(file)] {
+		if bytes.Equal(have, file) {
+			return false
+		}
+	}
+	return st.offset+len(file)+62 > objLimit
+}
+
 // deposit enters the finished object file in the store, unless an identical
 // one is there. A new one must fit the 24 MB the program's objects share, and
 // the buffer that holds them.

@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
@@ -56,6 +57,13 @@ type session struct {
 	undefines []string // -U symbols, upper case
 	exports   []string // #pragma exportdef symbols, upper case, once preprocessed
 
+	// store is the object cache of the build, nil when it uses none.
+	store *cache.Store
+	// reference is what an uncached build left, for --cache-verify.
+	reference *reference
+	// duplicates notices source reached at two paths.
+	duplicates source.DuplicateWatch
+
 	abort bool // a step failed; the run ends with "Aborted!" and exit 1
 }
 
@@ -89,6 +97,9 @@ func (s *session) run() int {
 	}
 	if o.AltBin {
 		s.report.verboseLine("Writing .binary suffix binary files")
+	}
+	if o.CacheClear && !s.clearCache() {
+		return 1
 	}
 	if !o.Quiet {
 		s.report.info("* " + signOn)
@@ -160,7 +171,8 @@ func (s *session) run() int {
 		if o.Obj {
 			s.report.verboseLine("* Write object file: " + s.outputs.object)
 		}
-	case requiresFilename:
+	case requiresFilename && !o.CacheClear:
+		// --cache-clear has done its work, so it needs no source file.
 		if o.Verbose {
 			var shown *string
 			if named {
@@ -366,6 +378,17 @@ func (s *session) reportFolders(haveSource bool) {
 // the error and nothing more. A build that gets past the part of the
 // compiler that is built fails with a line saying so.
 func (s *session) compile() int {
+	if s.opts.CacheVerify {
+		ref, ok := s.captureReference()
+		if !ok {
+			return 1
+		}
+		s.reference = ref
+	}
+	if s.cacheOn() && !s.openCache() {
+		return 1
+	}
+	s.noteDuplicate(s.document.Path)
 	if slices.Contains(s.opts.Regression, "resolver") {
 		name := regression.ResolverName(s.document.Dir, s.document.Base)
 		if !s.writeFile(name, regression.ResolverReport(s.now())) {
@@ -379,24 +402,47 @@ func (s *session) compile() int {
 		}
 		return 0
 	}
-	res, err := s.build()
+	res, cs, err := s.build()
+	s.reportCache(cs)
 	if errors.Is(err, compile.ErrReported) {
+		return 1
+	}
+	if dir, ok := cacheDirFailure(err); ok {
+		s.report.error(dir.Error())
 		return 1
 	}
 	if err != nil {
 		s.report.diagnostic(s.diagnostic(err))
 		return 1
 	}
-	return s.writeBuild(res)
+	if code := s.writeBuild(res); code != 0 {
+		return code
+	}
+	if s.reference != nil && !s.verifyAgainst(s.reference) {
+		return 1
+	}
+	return 0
 }
 
-// build lexes and compiles the preprocessed source.
-func (s *session) build() (*compile.Result, error) {
+// noteDuplicate warns when the source file at path has the bytes of a file the
+// build has reached by another path. It is a warning and never an error, and
+// -q does not hide it.
+func (s *session) noteDuplicate(path string) {
+	if warning := s.duplicates.Note(path); warning != "" {
+		s.report.info("WARNING: " + warning)
+	}
+}
+
+// build lexes and compiles the preprocessed source. It returns the compile's
+// session, nil when the source did not lex, for what it knows of the compile.
+func (s *session) build() (*compile.Result, *compile.Session, error) {
 	toks, err := token.Lex(s.document)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return s.compiler().Compile(toks)
+	cs := s.compiler()
+	res, err := cs.Compile(toks)
+	return res, cs, err
 }
 
 // compileFront runs the passes --pass asks the build to end after, which
@@ -421,6 +467,7 @@ func (s *session) compiler() *compile.Session {
 		Defined:  slices.Concat(s.defines, s.exports),
 		DataFile: s.dataFile,
 		Objects:  newObjectFiles(s),
+		Cache:    s.cacheOptions(),
 	})
 	return cs
 }
@@ -433,8 +480,9 @@ func (s *session) dataFile(name string) (compile.DataFile, bool) {
 	if !ok {
 		return compile.DataFile{}, false
 	}
-	data, err := source.Tree{Root: s.workDir}.LoadBinary(spec)
-	return compile.DataFile{Path: spec, Data: data, Readable: err == nil}, true
+	tree := source.Tree{Root: s.workDir}
+	data, err := tree.LoadBinary(spec)
+	return compile.DataFile{Path: tree.Resolve(spec), Data: data, Readable: err == nil}, true
 }
 
 // now is the time the host's clock reports, or the zero time when it has none.

@@ -11,6 +11,7 @@ package debugdata
 import (
 	"bytes"
 	"encoding/binary"
+	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 )
@@ -112,6 +113,29 @@ func (t *Table) Inject(rec []byte) (int, error) {
 	t.setWord(0, t.end)
 	return n, nil
 }
+
+// Record returns the bytes of record n, its terminator among them, or nil
+// when the table has no record n. The records lie back to back, so a record
+// ends where the next starts.
+func (t *Table) Record(n int) []byte {
+	if n < 1 || n > MaxRecords || t.word(n<<1) == 0 {
+		return nil
+	}
+	end := t.word(0)
+	if n < MaxRecords && t.word((n+1)<<1) != 0 {
+		end = t.word((n + 1) << 1)
+	}
+	return slices.Clone(t.img[t.word(n<<1):end])
+}
+
+// Snapshot is a copy of a table, to put it back as it was.
+type Snapshot struct{ t Table }
+
+// Snapshot returns a copy of the table.
+func (t *Table) Snapshot() *Snapshot { return &Snapshot{t: *t} }
+
+// Restore puts the table back as snap found it.
+func (t *Table) Restore(snap *Snapshot) { *t = snap.t }
 
 // matches reports whether the bytes from where record n starts begin with
 // rec. A record that runs past the table does not match.

@@ -211,6 +211,7 @@ func (d *datAssembler) advance(n uint32) error {
 type datFile struct {
 	name   string // the name the statement gave, without a folder
 	stored string // the name of the file found, which its data is kept under
+	path   string // where the file was found
 	data   []byte
 	found  bool
 	loaded bool
@@ -261,7 +262,7 @@ func (o *object) addFile(name string) bool {
 	if find := o.s.opts.DataFile; find != nil {
 		if df, ok := find(name); ok {
 			f.found, f.loaded, f.data = true, df.Readable, df.Data
-			f.stored = filepath.Base(df.Path)
+			f.stored, f.path = filepath.Base(df.Path), df.Path
 		}
 	}
 	o.files = append(o.files, f)
@@ -269,13 +270,13 @@ func (o *object) addFile(name string) bool {
 }
 
 // loadFiles takes the object's data files into the buffer PNut loads them
-// into, back to back from its start. A file that could not be read takes no
-// room.
+// into, back to back from its start. A file that was found but cannot be read
+// stops the compile.
 func (o *object) loadFiles() error {
 	offset := 0
 	for _, f := range o.files {
 		if !f.loaded {
-			continue
+			return errtext.DatFileUnreadable(f.stored)
 		}
 		if err := o.s.dataFiles.ensureFits("datFileData", offset, len(f.data)); err != nil {
 			return err

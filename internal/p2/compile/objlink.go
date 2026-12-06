@@ -12,6 +12,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objlayout"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // objStackLimit is the levels of objects a program nests, the top object's
@@ -20,7 +21,10 @@ const objStackLimit = 16
 
 // built is a compiled object.
 type built struct {
+	// o is the compile of the object, nil for an object served from the cache.
 	o *object
+	// name is the name of the object's file.
+	name string
 	// file is the object file, which a parent links. Nil for a PASM object,
 	// whose image is the program.
 	file []byte
@@ -41,8 +45,15 @@ type built struct {
 // removed, which the listing reports.
 func (s *Session) compileTree(toks []token.Token) (*built, int, error) {
 	top := ObjectSource{Source: s.opts.Source, Lex: func() ([]token.Token, error) { return toks, nil }}
-	return objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, objStackLimit)
+	b, removed, err := objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, objStackLimit)
+	s.treeDone = err == nil
+	return b, removed, err
 }
+
+// TreeCompiled reports whether the compile got as far as finishing the top
+// object and every object below it. What comes after, the program's image,
+// can still fail.
+func (s *Session) TreeCompiled() bool { return s.treeDone }
 
 // treeTarget is the P2 compile of the objects of a tree. Each object is
 // compiled by a state of its own, and returns what it made; what a parent
@@ -73,6 +84,17 @@ func (t treeTarget) TooDeep() error {
 // carries the constants the parent sets for the object.
 func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[objDecl, *built], error) {
 	s := t.s
+	var mark *cacheMark
+	if depth > 0 && s.opts.Cache != nil {
+		hit, m, err := s.cacheLookup(src, d, depth)
+		if err != nil {
+			return nil, err
+		}
+		if hit != nil {
+			return hit, nil
+		}
+		mark = m
+	}
 	toks, err := src.Lex()
 	if err != nil {
 		return nil, err
@@ -101,7 +123,7 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	if o.pasmMode && depth > 0 {
 		return nil, o.atEOF(errtext.PasmObject(src.Name))
 	}
-	return &objUnit{o: o, decls: decls, top: depth == 0}, nil
+	return &objUnit{o: o, decls: decls, top: depth == 0, mark: mark, doc: src.Source}, nil
 }
 
 // objUnit is an object between its passes.
@@ -118,6 +140,11 @@ type objUnit struct {
 	kids []*layout.Node
 	// top is set for the program's top object.
 	top bool
+	// mark is where the compile of the object stands when it began, for an
+	// object the cache will keep; nil for one it will not. doc is the object's
+	// preprocessed source.
+	mark *cacheMark
+	doc  *source.Document
 }
 
 // Children returns the declarations of the object's OBJ blocks.
@@ -172,7 +199,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if err := o.collapseDebug(u.top); err != nil {
 			return nil, 0, o.atEOF(err)
 		}
-		return &built{o: o, brk: o.image.sites, variant: o.variant()}, 0, nil
+		return &built{o: o, name: o.name, brk: o.image.sites, variant: o.variant()}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
 		return nil, 0, o.cur.at(err)
@@ -181,8 +208,14 @@ func (u *objUnit) Finish() (*built, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	b.variant, b.kids = o.variant(), u.kids
+	b.variant, b.kids, b.name = o.variant(), u.kids, o.name
+	o.s.removedTotal += removed
 	o.s.parserAt = o.eofPos()
+	if u.mark != nil {
+		if err := u.store(b); err != nil {
+			return nil, 0, err
+		}
+	}
 	if err := o.s.children.deposit(b.file); err != nil {
 		return nil, 0, o.atEOF(err)
 	}

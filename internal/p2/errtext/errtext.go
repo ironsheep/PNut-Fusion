@@ -357,6 +357,10 @@ func DatFileNotFound(name string, preload bool) Error {
 	return Error("DAT file not found [" + name + "]")
 }
 
+// DatFileUnreadable is a data file found but not read, found when the entry of
+// an object that holds it is stored.
+func DatFileUnreadable(name string) Error { return Error("Unable to read DAT file [" + name + "]") }
+
 // DatFileMissing is a FILE whose data file the assembler added to the
 // object's data files, but whose name the list does not answer to.
 func DatFileMissing(name string) Error {

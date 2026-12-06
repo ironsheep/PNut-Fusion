@@ -20,6 +20,11 @@ func newObjectFiles(s *session) *objectFiles {
 	return &objectFiles{s: s, tokens: make(map[string][]token.Token)}
 }
 
+// Replay adds the symbols a cached object's subtree exported to those the
+// files read from now on are preprocessed with, as the reading of the
+// subtree's files would have.
+func (f *objectFiles) Replay(symbols []string) { f.s.exports = append(f.s.exports, symbols...) }
+
 // Find returns where the object file called name is: in the folder of the
 // source, then the library folder, then the include folders.
 func (f *objectFiles) Find(name string) (string, bool) {
@@ -36,6 +41,7 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 	s := f.s
 	tree := source.Tree{Root: s.workDir}
 	path := tree.Resolve(spec)
+	s.noteDuplicate(path)
 	doc, known := s.registry.Lookup(path)
 	var exports []string
 	if !known {

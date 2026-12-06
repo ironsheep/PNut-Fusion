@@ -4,7 +4,9 @@ import (
 	"slices"
 	"strings"
 	"sync/atomic"
+	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -63,6 +65,23 @@ type Session struct {
 	// compile began exported.
 	exported []string
 
+	// What the object cache needs of the compile as it goes. They are kept only
+	// when the compile has a cache.
+	//
+	// injects is every DEBUG record entered in the table, with the number it
+	// got, in order; the part from where an object began is the records of its
+	// subtree. manifests are the files the finished objects of the level being
+	// compiled were made of. removedTotal is the bytes the distillers have
+	// removed from every object finished. baudSets counts the settings of
+	// DOWNLOAD_BAUD. deepest is the deepest level of an object begun.
+	injects      []injection
+	manifests    [][]cache.File
+	removedTotal int
+	baudSets     int
+	deepest      int
+	// treeDone is set once the tree of objects has compiled.
+	treeDone bool
+
 	// verifyMemo makes the first replay of each kept block compile compile
 	// the block too, and compare.
 	verifyMemo bool
@@ -107,6 +126,32 @@ type Options struct {
 	DataFile func(name string) (DataFile, bool)
 	// Objects finds and loads the files of the OBJ blocks.
 	Objects ObjectFiles
+	// Cache, when set, keeps the objects the compile finishes, and serves them
+	// to a later compile that finds them unchanged.
+	Cache *CacheOptions
+}
+
+// CacheOptions are what a compile is given to use the object cache.
+type CacheOptions struct {
+	Store *cache.Store
+	// Version is the compiler's version, which is part of every key.
+	Version string
+	// Includes are the -I folders, absolute, in the order given, and Undefines
+	// the -U symbols. Both decide what an object compiles to, and are part of
+	// every key.
+	Includes, Undefines []string
+	// Now is the time the entries are stamped with in their notes.
+	Now time.Time
+}
+
+// ExportReplayer is what an ObjectFiles implements to be told the preprocessor
+// symbols a cached object's subtree exported. The compile does not read the
+// files of the subtree, so the files read after it would not otherwise be
+// preprocessed with those symbols.
+type ExportReplayer interface {
+	// Replay adds the symbols to those the files read from now on are
+	// preprocessed with.
+	Replay(symbols []string)
 }
 
 // ObjectFiles is where the object files of OBJ blocks come from.

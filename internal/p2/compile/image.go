@@ -87,6 +87,7 @@ func (o *object) bauds() error {
 		return err
 	} else if ok {
 		o.s.downloadBaud = v
+		o.s.baudSets++
 	}
 	d := &o.debug
 	d.pinTx = 62
