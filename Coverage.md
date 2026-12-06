@@ -73,11 +73,11 @@ One row for each release, newest first. A row is written from the `make coverage
 
 | Release | Coverage | needs-test | defensive | host-failure | Detail |
 | --- | --- | --- | --- | --- | --- |
-| 0.1.0 | 92.6% (no previous release) | 333 (no previous release) | 34 | 16 | [gap report](docs/coverage/0.1.0/gaps.html) |
+| 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | [gap report](docs/coverage/0.1.0/gaps.html) |
 
 ## The next gap
 
-The needs-test blocks are not spread evenly. In 0.1.0, `internal/p2/compile` holds 233 of the 333, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (15) and `internal/preproc` (14). The gap report lists each block with its reason.
+The needs-test blocks are not spread evenly. In 0.1.0, `internal/p2/compile` holds 230 of the 330, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (15) and `internal/preproc` (14). The gap report lists each block with its reason.
 
 ## How to Contribute
 

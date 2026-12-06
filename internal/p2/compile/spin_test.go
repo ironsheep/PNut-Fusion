@@ -125,6 +125,9 @@ func TestReplaysVerifiedWithDebug(t *testing.T) {
 			}
 		})
 	}
+	if verify.Checked() == 0 {
+		t.Error("no replay was checked against a real compile")
+	}
 }
 
 // TestReplaysVerifiedOverTheCorpus compiles every case of the corpus that
@@ -147,5 +150,8 @@ func TestReplaysVerifiedOverTheCorpus(t *testing.T) {
 	}
 	if spin < 100 {
 		t.Fatalf("%d Spin cases found", spin)
+	}
+	if verify.Checked() == 0 {
+		t.Error("no replay was checked against a real compile")
 	}
 }
