@@ -25,6 +25,9 @@ type Result struct {
 	// DEBUG statements are, for a DEBUG build: the places in the image of a
 	// PASM-only program.
 	BrkSites []BrkSite
+	// End is the end of the top object's file, where an error that comes
+	// after the compile, such as one writing an output file, is reported.
+	End token.Pos
 }
 
 // Object is the object file of the program as the compiler writes it.
@@ -51,6 +54,7 @@ func (s *Session) Compile(toks []token.Token) (*Result, error) {
 		return nil, err
 	}
 	res.BrkSites = b.brk
+	res.End = o.eofPos()
 	if s.opts.Flash {
 		if res.Flash, err = flash.Pack(res.Image, o.image.beyond(len(res.Image))); err != nil {
 			return nil, o.cur.at(err)

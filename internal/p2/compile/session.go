@@ -74,9 +74,22 @@ type Session struct {
 // verifyReplays is whether the sessions made from now on check their
 // replays of kept block compiles: the first replay of each also compiles
 // the block, and a compile whose bytes or state differ from the kept one
-// ends with an internal error. Only the package's tests set it; no option
-// of the command line or the environment reaches it.
+// ends with an internal error. It exists for tests: no option of the command
+// line or the environment reaches it.
 var verifyReplays atomic.Bool
+
+// replaysChecked counts the replays whose block was compiled again and found
+// to give the kept compile.
+var replaysChecked atomic.Int64
+
+// VerifyReplays sets whether the sessions made after it check their replays
+// of kept block compiles against a real compile. It returns the setting it
+// replaced.
+func VerifyReplays(on bool) bool { return verifyReplays.Swap(on) }
+
+// ReplaysChecked is the number of replays checked so far, in the sessions
+// made while VerifyReplays was on, that agreed with a real compile.
+func ReplaysChecked() int64 { return replaysChecked.Load() }
 
 // Options are what a compile is given besides its source.
 type Options struct {

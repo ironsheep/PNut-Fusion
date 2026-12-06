@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"syscall"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
@@ -80,6 +81,46 @@ type artifacts struct {
 	object, listing, mapFile, binary, flash []byte
 }
 
+// writeError is an output file that could not be written. Its text is the
+// reason as a Node.js program reports it, which is how the compiler shows
+// it: "EACCES: permission denied, open 'name'". A reason with no entry in
+// nodeReasons keeps the operating system's own text.
+type writeError struct {
+	Name string // the file as the output was named
+	Err  error
+}
+
+func (e *writeError) Error() string {
+	for _, r := range nodeReasons {
+		if errors.Is(e.Err, r.errno) {
+			return r.code + ": " + r.text + ", open '" + e.Name + "'"
+		}
+	}
+	return e.Err.Error()
+}
+
+func (e *writeError) Unwrap() error { return e.Err }
+
+// nodeReasons are the failures of opening a file for writing, with the code
+// and text Node.js gives each.
+var nodeReasons = []struct {
+	errno syscall.Errno
+	code  string
+	text  string
+}{
+	{syscall.EACCES, "EACCES", "permission denied"},
+	{syscall.ENOENT, "ENOENT", "no such file or directory"},
+	{syscall.EISDIR, "EISDIR", "illegal operation on a directory"},
+	{syscall.ENOTDIR, "ENOTDIR", "not a directory"},
+	{syscall.EROFS, "EROFS", "read-only file system"},
+	{syscall.ENOSPC, "ENOSPC", "no space left on device"},
+	{syscall.EPERM, "EPERM", "operation not permitted"},
+	{syscall.ENAMETOOLONG, "ENAMETOOLONG", "name too long"},
+	{syscall.ELOOP, "ELOOP", "too many symbolic links encountered"},
+	{syscall.EMFILE, "EMFILE", "too many open files"},
+	{syscall.EBUSY, "EBUSY", "resource busy or locked"},
+}
+
 // writeOutputs writes the build's artifacts to their files, in the order
 // pnut-ts writes them: object, listing, map, binary, flash. Each write is
 // announced with its name and, for the object, binary and flash images,
@@ -100,7 +141,7 @@ func (s *session) writeOutputs(names outputFiles, a artifacts) error {
 			continue
 		}
 		if err := os.WriteFile(s.resolve(out.name), out.data, 0o644); err != nil {
-			return err
+			return &writeError{Name: out.name, Err: err}
 		}
 		msg := "Wrote " + out.name
 		if out.showSize {

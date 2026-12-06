@@ -460,7 +460,7 @@ func (s *session) writeBuild(res *compile.Result) int {
 		a.listing = listing.Render(l)
 	}
 	if err := s.writeOutputs(s.outputs, a); err != nil {
-		s.report.error(err.Error())
+		s.report.diagnostic(s.diagnostic(&compile.Error{Msg: err.Error(), Pos: res.End}))
 		return 1
 	}
 	return 0

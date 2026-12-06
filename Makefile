@@ -6,6 +6,7 @@
 #   make cover-html coverage.out rendered to coverage.html
 #   make regress    P2 golden regression suites against the Go compiler; prints each declared case
 #   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
+#   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make regress-cover regression suites with coverage of every package -> regress.cover.out
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
 #   make lint       golangci-lint (same version as CI)
@@ -33,7 +34,7 @@ MODULE  := $(shell go list -m)
 REF_ASM     ?= REF-NO-COMMIT/PNut-v55/p2com.asm
 REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 
-.PHONY: all build test cover cover-html regress regress-ref regress-cover ref-extract lint cross clean
+.PHONY: all build test cover cover-html regress regress-ref regress-diff regress-cover ref-extract lint cross clean
 
 all: build
 
@@ -61,6 +62,11 @@ regress:
 # the level testdata/p2/REFERENCE names.
 regress-ref:
 	PNUT_FUSION_COMPILER=$(PNUT_TS) $(REGRESS) -run '^(TestP2|TestP2Include)$$'
+
+# The Go compiler and the reference each compile the diagnostic cases in their
+# own copy of the corpus; any difference not in the declared list fails.
+regress-diff:
+	PNUT_FUSION_DIFF=$(PNUT_TS) $(REGRESS) -run '^(TestP2Diff|TestDiffDiagnostics.*|TestDiffIsStricterThanTheGoldenRule)$$'
 
 # -coverpkg names the whole module by its import path: ./... would be read
 # relative to internal/regress.

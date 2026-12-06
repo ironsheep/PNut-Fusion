@@ -8,8 +8,10 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
@@ -24,6 +26,10 @@ import (
 // holds the declared lines. An external compiler stands for the reference
 // the goldens came from: it must report the level testdata/p2/REFERENCE
 // names, and the declared list does not apply to it.
+//
+// PNUT_FUSION_VERIFY_MEMO=1 on a Go-compiler run checks, in every compile,
+// each replay of a kept block compile against a real compile, and prints how
+// many cases and replays that covered.
 //
 // Run one suite with -run 'TestP2/EXCEPT$' and one file with
 // -run 'TestP2/OBJ/spin_test10$'.
@@ -40,7 +46,28 @@ func runnerFromEnv(t *testing.T) Runner {
 		requireReferenceLevel(t, runner)
 		return runner
 	}
+	if os.Getenv("PNUT_FUSION_VERIFY_MEMO") != "" {
+		verifyMemoForTest(t)
+	}
 	return InProcess{}
+}
+
+// casesRun counts the cases the golden tests have compiled in-process.
+var casesRun atomic.Int64
+
+// verifyMemoForTest makes every compile of the test, and of its parallel
+// subtests, check each replay of a kept block compile against a real compile
+// (PNUT_FUSION_VERIFY_MEMO=1 make regress). It writes what was checked when
+// the test and its subtests are done.
+func verifyMemoForTest(t *testing.T) {
+	t.Helper()
+	prev := compile.VerifyReplays(true)
+	cases, replays := casesRun.Load(), compile.ReplaysChecked()
+	t.Cleanup(func() {
+		compile.VerifyReplays(prev)
+		fmt.Printf("memo verification: %d cases compiled, %d replays checked against a real compile\n",
+			casesRun.Load()-cases, compile.ReplaysChecked()-replays)
+	})
 }
 
 func TestP2(t *testing.T) {
@@ -57,6 +84,7 @@ func TestP2(t *testing.T) {
 					t.Parallel()
 					c := newCaseRun(t, runner, suite, file)
 					c.run()
+					casesRun.Add(1)
 					declared.settle(t, os.Stdout, suite.Name+"/"+name, c.problems)
 				})
 			}
@@ -365,6 +393,7 @@ func TestP2Include(t *testing.T) {
 	for _, c := range includeCases {
 		t.Run(c.name, func(t *testing.T) {
 			declared.settle(t, os.Stdout, "INCLUDE/"+c.name, c.check(runner, dir, c.name))
+			casesRun.Add(1)
 		})
 	}
 }
