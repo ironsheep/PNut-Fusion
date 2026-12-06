@@ -149,7 +149,7 @@ release-gate:
 	@echo "release-gate $(VERSION): 8/10 Coverage.md row"
 	@tools/coverage-row.sh $(VERSION)
 	@echo "release-gate $(VERSION): 9/10 CHANGELOG.md section"
-	@[ -x tools/changelog-section.sh ] || { echo "release-gate: step 9: tools/changelog-section.sh missing (built with the docs)" >&2; exit 1; }
+	@[ -x tools/changelog-section.sh ] || { echo "release-gate: step 9: tools/changelog-section.sh is missing or not executable" >&2; exit 1; }
 	@tools/changelog-section.sh $(VERSION)
 	@echo "release-gate $(VERSION): 10/10 doc-audit -strict"
 	@$(MAKE) --no-print-directory doc-audit DOC_AUDIT_FLAGS=-strict

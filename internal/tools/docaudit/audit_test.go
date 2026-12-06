@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -70,19 +71,22 @@ func documentsPrinted(t *testing.T, report string) []string {
 	return docs
 }
 
-// TestScopeReconcilesWithGit requires the printed scope to be every tracked
-// markdown file less the named working areas, measured here with git itself.
+// TestScopeReconcilesWithGit requires the printed scope to be every markdown
+// file git tracks or would track (not ignored) less the named working areas,
+// measured here with git itself.
 func TestScopeReconcilesWithGit(t *testing.T) {
 	code, out, errw := runAudit(realConfig())
 	if code != 0 {
 		t.Fatalf("exit %d: %s", code, errw)
 	}
-	tracked, err := exec.Command("git", "-C", repo, "ls-files", "*.md").Output()
+	tracked, err := exec.Command("git", "-C", repo, "ls-files", "--cached", "--others", "--exclude-standard", "*.md").Output()
 	if err != nil {
 		t.Fatal(err)
 	}
+	listed := strings.Fields(string(tracked))
+	slices.Sort(listed)
 	var want []string
-	for _, p := range strings.Fields(string(tracked)) {
+	for _, p := range slices.Compact(listed) {
 		if !strings.HasPrefix(p, "planning/") && !strings.HasPrefix(p, ".claude/") && !strings.HasPrefix(p, "testdata/") {
 			want = append(want, p)
 		}

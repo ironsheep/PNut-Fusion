@@ -3,8 +3,8 @@
 //
 //	docaudit [-root dir] [-bin path] [-corpus dir] [-strict]
 //
-// It finds the documents itself (git ls-files '*.md', less planning/,
-// .claude/ and testdata/), prints that scope, then reports three classes of
+// It finds the documents itself (the '*.md' files git tracks, or would track
+// once added, less planning/, .claude/ and testdata/), prints that scope, then reports three classes of
 // finding, each with a verdict:
 //
 //	ORPHAN     CLI output or a command a document quotes that the binary does
@@ -29,6 +29,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
@@ -70,15 +71,22 @@ type Config struct {
 	Strict bool
 }
 
-// gitList is `git ls-files '*.md'` in root.
+// gitArgs list the markdown files git tracks or would track: committed ones,
+// and new ones not yet added that no .gitignore rule hides, so a page is
+// audited before its first commit.
+var gitArgs = []string{"ls-files", "--cached", "--others", "--exclude-standard", "*.md"}
+
+// gitList returns the markdown files gitArgs lists in root, sorted, each once.
 func gitList(root string) ([]string, error) {
-	cmd := exec.Command("git", "ls-files", "*.md")
+	cmd := exec.Command("git", gitArgs...)
 	cmd.Dir = root
 	out, err := cmd.Output()
 	if err != nil {
 		return nil, fmt.Errorf("git ls-files: %w", err)
 	}
-	return strings.Fields(string(out)), nil
+	files := strings.Fields(string(out))
+	slices.Sort(files)
+	return slices.Compact(files), nil
 }
 
 // scope splits the tracked documents into those audited and those left out.
@@ -117,7 +125,7 @@ func run(cfg Config, out, errw io.Writer) int {
 	}
 	audited, left := scope(tracked)
 	say("doc-audit scope\n")
-	say("  documents: %d (git ls-files '*.md', less %s)\n", len(audited), strings.Join(excludedDirs, " "))
+	say("  documents: %d ('*.md' tracked or not ignored, less %s)\n", len(audited), strings.Join(excludedDirs, " "))
 	for _, p := range audited {
 		say("    %s\n", p)
 	}
