@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
@@ -80,6 +81,27 @@ func TestFailedBuildKeepsAnUpperCaseSource(t *testing.T) {
 	}
 	if got := existing(dir, stale...); len(got) != 0 {
 		t.Errorf("after the failed build %q remain", got)
+	}
+}
+
+// An output name that is a link to the source is the source: the build is
+// refused, as pnut-ts refuses it, and the source is left as it was.
+func TestOutputThatLinksToTheSourceIsRefused(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"ok.spin2": goodSource})
+	source := filepath.Join(dir, "ok.spin2")
+	if err := os.Symlink(source, filepath.Join(dir, "ok.bin")); err != nil {
+		t.Skipf("no symbolic links here: %v", err)
+	}
+	before := sha(t, source)
+	r := testkit.Run(dir, "-q", "ok.spin2")
+	if r.Code != 1 {
+		t.Errorf("exit %d, want 1\n%s%s", r.Code, r.Stdout, r.Stderr)
+	}
+	if want := "ERROR- Output file ["; !strings.Contains(r.Stderr, want) || !strings.Contains(r.Stderr, "would overwrite the source") {
+		t.Errorf("stderr %q does not refuse the output", r.Stderr)
+	}
+	if sha(t, source) != before {
+		t.Error("the build changed the source")
 	}
 }
 

@@ -64,11 +64,21 @@ func (o outputFiles) removalOrder() []string {
 }
 
 // overwrites returns the first output, in removal order, that is the same
-// file as source, where resolve turns a name into an absolute path.
+// file as source, where resolve turns a name into an absolute path. Two names
+// are the same file when they resolve to one path, and also when the file
+// system says they reach one file: a link to the source is the source.
 func (o outputFiles) overwrites(source string, resolve func(string) string) (string, bool) {
 	src := resolve(source)
+	srcInfo, srcErr := os.Stat(src)
 	for _, name := range o.removalOrder() {
-		if resolve(name) == src {
+		path := resolve(name)
+		if path == src {
+			return name, true
+		}
+		if srcErr != nil {
+			continue
+		}
+		if info, err := os.Stat(path); err == nil && os.SameFile(info, srcInfo) {
 			return name, true
 		}
 	}
