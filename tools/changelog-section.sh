@@ -4,9 +4,10 @@
 # Prints the body of the CHANGELOG.md section for <version> (a leading "v" is
 # ignored), which is what the release workflow publishes as the release body:
 # the lines under the section's heading, up to the next "## " heading, with
-# runs of blank lines squeezed to one.
+# runs of blank lines squeezed to one. Link-definition lines
+# ("[v0.1.0]: https://...") are left out of it.
 #
-# A heading is "## [0.1.0] - 2026-12-05", "## [v0.1.0] (2026-12-05)" or
+# A heading is "## [v0.1.0] (2026-12-05)", "## [0.1.0] - 2026-12-05" or
 # "## v0.1.0 (2026-12-05)": the version, optionally in brackets and with a
 # leading "v", followed by a space. Requiring that space keeps 0.1.1 from
 # matching 0.1.10.
@@ -44,11 +45,11 @@ section=$(awk -v want="$version" '
 		if (heading_version($0) == want && $0 ~ /^## +\[?v?[^ ]+ /) { found = 1 }
 		next
 	}
-	found { print }
+	found && !/^\[[^]]+\]: / { print }
 ' "$doc")
 
 if ! found=$(printf '%s' "$section" | grep -c '[^[:space:]]') || [ "$found" -eq 0 ]; then
-	echo "changelog-section: $doc has no section with text for $version (expected a heading like '## [$version] - YYYY-MM-DD')" >&2
+	echo "changelog-section: $doc has no section with text for $version (expected a heading like '## [v$version] (YYYY-MM-DD)')" >&2
 	exit 1
 fi
 printf '%s\n' "$section" | sed '/^$/N;/^\n$/d'

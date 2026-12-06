@@ -10,7 +10,7 @@
 # percentage and the third with the needs-test count; text after the number,
 # such as "(was 91.0%)", is ignored:
 #
-#   | 0.1.0 | 92.6% (was —) | 333 (was —) |
+#   | 0.1.0 | 92.6% (no previous release) | 333 (no previous release) |
 #
 # Exit status: 0 the row matches; 1 the row is missing or differs (or
 # Coverage.md does not exist); 2 the check could not run (no version given, or

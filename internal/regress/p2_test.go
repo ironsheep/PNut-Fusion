@@ -46,7 +46,7 @@ func runnerFromEnv(t *testing.T) Runner {
 		return runner
 	}
 	if os.Getenv("PNUT_FUSION_VERIFY_MEMO") != "" {
-		verifyMemoForTest(t)
+		return InProcess{VerifyReplays: verifyMemoForTest(t)}
 	}
 	return InProcess{}
 }
@@ -54,19 +54,19 @@ func runnerFromEnv(t *testing.T) Runner {
 // casesRun counts the cases the golden tests have compiled in-process.
 var casesRun atomic.Int64
 
-// verifyMemoForTest makes every compile of the test, and of its parallel
-// subtests, check each replay of a kept block compile against a real compile
-// (PNUT_FUSION_VERIFY_MEMO=1 make regress). It writes what was checked when
-// the test and its subtests are done.
-func verifyMemoForTest(t *testing.T) {
+// verifyMemoForTest returns the check that makes every compile of the test,
+// and of its parallel subtests, check each replay of a kept block compile
+// against a real compile (PNUT_FUSION_VERIFY_MEMO=1 make regress). It writes
+// what was checked when the test and its subtests are done.
+func verifyMemoForTest(t *testing.T) *compile.ReplayCheck {
 	t.Helper()
-	prev := compile.VerifyReplays(true)
-	cases, replays := casesRun.Load(), compile.ReplaysChecked()
+	check := &compile.ReplayCheck{}
+	cases := casesRun.Load()
 	t.Cleanup(func() {
-		compile.VerifyReplays(prev)
 		fmt.Printf("memo verification: %d cases compiled, %d replays checked against a real compile\n",
-			casesRun.Load()-cases, compile.ReplaysChecked()-replays)
+			casesRun.Load()-cases, check.Checked())
 	})
+	return check
 }
 
 func TestP2(t *testing.T) {
@@ -182,7 +182,7 @@ func (c *caseRun) compareArtifact(ext string) {
 	c.t.Helper()
 	var err error
 	if ext == ".lst" {
-		err = CompareListing(c.out(ext), c.gold(ext), listingExclusions(c.runner))
+		err = CompareListing(c.out(ext), c.gold(ext), listingExclusions())
 	} else {
 		err = CompareBinary(c.out(ext), c.gold(ext))
 	}
@@ -191,15 +191,10 @@ func (c *caseRun) compareArtifact(ext string) {
 	}
 }
 
-// listingExclusions are the listing lines left out of the comparison for
-// the compiler under test. pnut-ts miscounts the "Redundant OBJ bytes
-// removed" total, so the reference's listings
-// are compared without it; PNut-Fusion prints PNut's total, and its
-// listings are compared with it.
-func listingExclusions(r Runner) []string {
-	if _, ok := r.(InProcess); !ok {
-		return nil
-	}
+// listingExclusions are the listing lines left out of the comparison, for
+// the reference compiler and the in-process one alike: the "Redundant OBJ
+// bytes removed" total is compared, and the other default exclusions apply.
+func listingExclusions() []string {
 	return slices.DeleteFunc(slices.Clone(DefaultListingExclusions), func(p string) bool {
 		return p == "Redundant OBJ bytes removed"
 	})
@@ -417,7 +412,7 @@ func checkIncludeFlattened(runner Runner, dir, name string) []string {
 		gold := filepath.Join(dir, "flattened", name+ext+".GOLD")
 		var err error
 		if ext == ".lst" {
-			err = CompareListing(out, gold, listingExclusions(runner))
+			err = CompareListing(out, gold, listingExclusions())
 		} else {
 			err = CompareBinary(out, gold)
 		}

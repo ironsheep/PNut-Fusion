@@ -276,7 +276,7 @@ func TestReportKeepsHistoryBesideThePreviousRelease(t *testing.T) {
 		t.Errorf("stdout = %q", out)
 	}
 	index := f.read("docs/coverage/index.html")
-	for _, want := range []string{"0.1.0", "66.7% (was 60.0%)", "1 (was 9)", "0.0.9", "60.0% (was —)", `href="0.1.0/coverage.html"`, "/tree/v0.0.9/docs/coverage/0.0.9"} {
+	for _, want := range []string{"0.1.0", "66.7% (was 60.0%)", "1 (was 9)", "0.0.9", "60.0% (no previous release)", `href="0.1.0/coverage.html"`, "/tree/v0.0.9/docs/coverage/0.0.9"} {
 		if !strings.Contains(index, want) {
 			t.Errorf("index.html lacks %q:\n%s", want, index)
 		}

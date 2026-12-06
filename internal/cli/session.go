@@ -517,6 +517,8 @@ func (s *session) compiler() *compile.Session {
 		Objects:  newObjectFiles(s),
 		Cache:    s.cacheOptions(),
 		Trace:    s.trace,
+
+		VerifyReplays: s.env.VerifyReplays,
 	})
 	return cs
 }

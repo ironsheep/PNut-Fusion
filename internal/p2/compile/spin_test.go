@@ -13,8 +13,9 @@ import (
 )
 
 // compileCorpusCase compiles the case as a build of it does, in a session of
-// its own, and returns the result with the session.
-func compileCorpusCase(c corpusCase) (*compile.Result, *compile.Session, error) {
+// its own, and returns the result with the session. A non-nil verify makes the
+// compile check each replay of a kept block compile against a real compile.
+func compileCorpusCase(c corpusCase, verify *compile.ReplayCheck) (*compile.Result, *compile.Session, error) {
 	toks, doc, err := c.lex()
 	if err != nil {
 		return nil, nil, err
@@ -24,6 +25,8 @@ func compileCorpusCase(c corpusCase) (*compile.Result, *compile.Session, error) 
 		Debug:   slices.Contains(c.args, "-d"),
 		Source:  doc,
 		Defined: upper(c.option("-D")),
+
+		VerifyReplays: verify,
 		DataFile: func(name string) (compile.DataFile, bool) {
 			for _, dir := range append([]string{c.dir}, c.option("-I")...) {
 				path := filepath.Join(dir, name)
@@ -40,8 +43,8 @@ func compileCorpusCase(c corpusCase) (*compile.Result, *compile.Session, error) 
 
 // checkObject compiles the case and compares its object file with the
 // golden one, returning the first difference.
-func checkObject(c corpusCase) (*compile.Session, error) {
-	res, s, err := compileCorpusCase(c)
+func checkObject(c corpusCase, verify *compile.ReplayCheck) (*compile.Session, error) {
+	res, s, err := compileCorpusCase(c, verify)
 	if err != nil {
 		return s, err
 	}
@@ -87,7 +90,7 @@ func TestDeepBlocksCompileQuickly(t *testing.T) {
 			}
 			done := make(chan outcome, 1)
 			go func() {
-				s, err := checkObject(spinCase(tc.base))
+				s, err := checkObject(spinCase(tc.base), nil)
 				done <- outcome{s, err}
 			}()
 			select {
@@ -110,15 +113,14 @@ func TestDeepBlocksCompileQuickly(t *testing.T) {
 // the corpus built with DEBUG and no child objects compiles with each replay
 // checked against a real compile, and gives its golden object file.
 func TestReplaysVerifiedWithDebug(t *testing.T) {
-	prev := compile.VerifyReplays(true)
-	t.Cleanup(func() { compile.VerifyReplays(prev) })
 	cases := debugCases(t)
 	if len(cases) < 30 {
 		t.Fatalf("%d DEBUG cases found", len(cases))
 	}
+	verify := &compile.ReplayCheck{}
 	for _, c := range cases {
 		t.Run(c.name(), func(t *testing.T) {
-			if _, err := checkObject(c); err != nil {
+			if _, err := checkObject(c, verify); err != nil {
 				t.Error(err)
 			}
 		})
@@ -130,16 +132,15 @@ func TestReplaysVerifiedWithDebug(t *testing.T) {
 // kept block compile checked against a real compile, and requires each
 // golden object file.
 func TestReplaysVerifiedOverTheCorpus(t *testing.T) {
-	prev := compile.VerifyReplays(true)
-	t.Cleanup(func() { compile.VerifyReplays(prev) })
 	var spin int
+	verify := &compile.ReplayCheck{}
 	for _, c := range imageCases(t) {
 		if stage, _ := c.imageStage(); stage != 8 {
 			continue
 		}
 		spin++
 		t.Run(c.name(), func(t *testing.T) {
-			if _, err := checkObject(c); err != nil {
+			if _, err := checkObject(c, verify); err != nil {
 				t.Error(err)
 			}
 		})

@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
 
@@ -38,6 +39,10 @@ type Env struct {
 	// reads the process clock itself; the host supplies one (time.Now in
 	// the command, a fixed instant in tests).
 	Clock func() time.Time
+	// VerifyReplays, when set, makes every compile check its replays of kept
+	// block compiles against real compiles, and count them there. Tests set
+	// it; the command does not.
+	VerifyReplays *compile.ReplayCheck
 }
 
 // Run executes one invocation with args (excluding the program name) and

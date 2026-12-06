@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 )
 
 // Files maps a slash-separated path, relative to the directory it is
@@ -148,6 +149,8 @@ type Invocation struct {
 	Dir     string    // working directory (cli.Env.WorkDir)
 	Version string    // version the command reports; "" means DefaultVersion
 	Now     time.Time // instant the clock reports; zero means FixedTime
+	// VerifyReplays, when set, is the cli.Env.VerifyReplays of the run.
+	VerifyReplays *compile.ReplayCheck
 }
 
 // Run calls cli.Run with args (excluding the program name) and returns its
@@ -168,6 +171,8 @@ func (inv Invocation) Run(args ...string) Result {
 		Version: version,
 		WorkDir: inv.Dir,
 		Clock:   func() time.Time { return now },
+
+		VerifyReplays: inv.VerifyReplays,
 	})
 	return Result{Code: code, Stdout: stdout.String(), Stderr: stderr.String()}
 }

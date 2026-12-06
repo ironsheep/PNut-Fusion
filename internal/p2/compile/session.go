@@ -91,25 +91,18 @@ type Session struct {
 	kept func(*memoEntry)
 }
 
-// verifyReplays is whether the sessions made from now on check their
-// replays of kept block compiles: the first replay of each also compiles
-// the block, and a compile whose bytes or state differ from the kept one
-// ends with an internal error. It exists for tests: no option of the command
-// line or the environment reaches it.
-var verifyReplays atomic.Bool
+// ReplayCheck makes a compile check its replays of kept block compiles: the
+// first replay of each also compiles the block, and a compile whose bytes or
+// state differ from the kept one ends with an internal error. It exists for
+// tests: no option of the command line reaches it. One ReplayCheck may be
+// shared by many compiles, concurrent ones included.
+type ReplayCheck struct {
+	checked atomic.Int64
+}
 
-// replaysChecked counts the replays whose block was compiled again and found
-// to give the kept compile.
-var replaysChecked atomic.Int64
-
-// VerifyReplays sets whether the sessions made after it check their replays
-// of kept block compiles against a real compile. It returns the setting it
-// replaced.
-func VerifyReplays(on bool) bool { return verifyReplays.Swap(on) }
-
-// ReplaysChecked is the number of replays checked so far, in the sessions
-// made while VerifyReplays was on, that agreed with a real compile.
-func ReplaysChecked() int64 { return replaysChecked.Load() }
+// Checked is the number of replays checked so far, in the compiles given
+// this ReplayCheck, whose block compiled again to the kept compile.
+func (r *ReplayCheck) Checked() int64 { return r.checked.Load() }
 
 // Options are what a compile is given besides its source.
 type Options struct {
@@ -133,6 +126,9 @@ type Options struct {
 	// Trace, when set, is told what the compile does as it goes. It only
 	// reports: what the compile makes does not depend on it.
 	Trace *trace.Tracer
+	// VerifyReplays, when set, makes the compile check each replay of a kept
+	// block compile against a real compile, and count the replays it checked.
+	VerifyReplays *ReplayCheck
 }
 
 // CacheOptions are what a compile is given to use the object cache.
@@ -197,7 +193,6 @@ func NewSession() *Session {
 	return &Session{
 		downloadBaud: defaultDownloadBaud,
 		debug:        debugdata.New(),
-		verifyMemo:   verifyReplays.Load(),
 		children:     newStore(),
 		copies:       newBuffer(errtext.ChildObjectsTooLarge),
 		dataFiles:    newBuffer(errtext.ChildObjectsTooLarge),
@@ -205,7 +200,10 @@ func NewSession() *Session {
 }
 
 // Configure sets the options of the compile.
-func (s *Session) Configure(o Options) { s.opts = o }
+func (s *Session) Configure(o Options) {
+	s.opts = o
+	s.verifyMemo = o.VerifyReplays != nil
+}
 
 // defined reports whether name is a preprocessor symbol of the compile.
 func (s *Session) defined(name string) bool {

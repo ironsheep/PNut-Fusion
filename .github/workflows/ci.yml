@@ -72,14 +72,7 @@ jobs:
       # -race needs cgo, which is on by default on this runner.
       - name: Run tests
         if: steps.mod.outputs.present == 'true'
-        run: go test -v -race -coverprofile=coverage.out ./...
-
-      - name: Upload coverage
-        if: steps.mod.outputs.present == 'true'
-        uses: codecov/codecov-action@v4
-        with:
-          files: ./coverage.out
-          fail_ci_if_error: false
+        run: go test -v -race ./...
 
   build:
     name: Build (${{ matrix.goos }}/${{ matrix.goarch }})

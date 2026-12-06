@@ -52,8 +52,6 @@ var goldCorpora = []goldCorpus{
 	{dir: "p2/LARGE-tests/MultSrvo", debug: startsWith("demo_quad")},
 	{dir: "p2/LARGE-tests/OctoSerial", debug: startsWith("demo_octo")},
 	{dir: "p2/LARGE-tests/TOF", debug: startsWith("demo_180"), blobs: []string{"vl53l5cx_mm1_1_fw.dat", "p2font16"}},
-	// A local-only corpus: it is in a checkout only where it was placed by hand.
-	{dir: "p2/WUMMI-tests", debug: func(string) bool { return true }},
 }
 
 // withChildren lists the programs of a corpus whose golden .obj has child
@@ -112,7 +110,7 @@ func TestGoldCorpora(t *testing.T) {
 		t.Run(c.dir, func(t *testing.T) {
 			src := testkit.Corpus(t, c.dir)
 			if _, err := os.Stat(src); err != nil {
-				t.Skipf("%s is not in this checkout", c.dir)
+				t.Fatalf("%s is not in this checkout", c.dir)
 			}
 			fixtures := c.withChildren(t, src)
 			if len(fixtures) == 0 {

@@ -17,7 +17,7 @@ Each probe is described below: what question it answers, why it is built the way
 
 From this folder, with a P2 connected:
 
-```
+```text
 pnut-ts -d <probe>.spin2
 pnut-term-ts --headless -r <probe>.bin --end-marker --timeout 10
 ```

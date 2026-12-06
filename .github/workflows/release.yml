@@ -660,8 +660,8 @@ jobs:
           TAG="${{ github.ref_name }}"
 
           # The changelog section for this version. The script accepts the
-          # heading forms `## [1.0.3] - 2026-12-01` and `## v1.0.3 (2026-12-01)`,
-          # and fails, stopping the release, when there is no section.
+          # heading forms `## [v1.0.3] (2026-12-01)`, `## [1.0.3] - 2026-12-01`
+          # and `## v1.0.3 (2026-12-01)`, and fails, stopping the release, when there is no section.
           CHANGELOG_CONTENT=$(tools/changelog-section.sh "${VERSION}")
 
           # The one-line summary is the entry's lede: the prose paragraph that

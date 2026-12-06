@@ -274,7 +274,9 @@ func (o *object) optimizeBlock(body blockBody, sub int) error {
 			return errtext.InternalOptimizeBlockReplay
 		}
 		known.verified = true
-		replaysChecked.Add(1)
+		if r := o.s.opts.VerifyReplays; r != nil {
+			r.checked.Add(1)
+		}
 		return nil
 	}
 	o.memo.entries[key] = append(o.memo.entries[key], e)

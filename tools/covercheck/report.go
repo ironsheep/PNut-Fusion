@@ -107,7 +107,11 @@ func (h history) write(file string) error {
 	return os.WriteFile(file, buf.Bytes(), 0o644)
 }
 
-// historyRow is one row of the index table, newest first.
+// noPrevious is what a figure of the first release is shown beside.
+const noPrevious = "no previous release"
+
+// historyRow is one row of the index table, newest first. PrevCoverage and
+// PrevNeeds are the words shown in parentheses beside each figure.
 type historyRow struct {
 	Version      string
 	Coverage     string
@@ -121,10 +125,10 @@ type historyRow struct {
 func (h history) rows(current string) []historyRow {
 	rows := make([]historyRow, 0, len(h.Releases))
 	for i, r := range h.Releases {
-		row := historyRow{Version: r.Version, Coverage: r.Coverage, NeedsTest: r.NeedsTest, PrevCoverage: "—", PrevNeeds: "—", Current: r.Version == current}
+		row := historyRow{Version: r.Version, Coverage: r.Coverage, NeedsTest: r.NeedsTest, PrevCoverage: noPrevious, PrevNeeds: noPrevious, Current: r.Version == current}
 		if i > 0 {
-			row.PrevCoverage = h.Releases[i-1].Coverage + "%"
-			row.PrevNeeds = strconv.Itoa(h.Releases[i-1].NeedsTest)
+			row.PrevCoverage = "was " + h.Releases[i-1].Coverage + "%"
+			row.PrevNeeds = "was " + strconv.Itoa(h.Releases[i-1].NeedsTest)
 		}
 		if row.Current {
 			row.DetailURL = r.Version + "/gaps.html"
@@ -206,7 +210,7 @@ th:first-child, td:first-child, td:last-child { text-align: left; }
 <p>Current release {{.Current}}: <a href="{{.Current}}/coverage.html">annotated source</a>, <a href="{{.Current}}/gaps.html">gap report by compiler region</a>. Detail for older releases is at their tags.</p>
 <table>
 <tr><th>Version</th><th>Coverage</th><th>Needs-test</th><th>Detail</th></tr>
-{{range .Rows}}<tr><td>{{.Version}}</td><td>{{.Coverage}}% (was {{.PrevCoverage}})</td><td>{{.NeedsTest}} (was {{.PrevNeeds}})</td><td><a href="{{.DetailURL}}">{{if .Current}}current{{else}}tag{{end}}</a></td></tr>
+{{range .Rows}}<tr><td>{{.Version}}</td><td>{{.Coverage}}% ({{.PrevCoverage}})</td><td>{{.NeedsTest}} ({{.PrevNeeds}})</td><td><a href="{{.DetailURL}}">{{if .Current}}current{{else}}tag{{end}}</a></td></tr>
 {{end}}</table>
 </body>
 </html>

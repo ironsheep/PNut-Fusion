@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os/exec"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
@@ -23,15 +24,19 @@ type Runner interface {
 
 // InProcess runs the Go compiler by calling cli.Run directly. This is the
 // normal mode: it is fast and its execution counts toward coverage.
-type InProcess struct{}
+type InProcess struct {
+	// VerifyReplays, when set, makes every compile check its replays of kept
+	// block compiles against real compiles, and count them there.
+	VerifyReplays *compile.ReplayCheck
+}
 
 // Name identifies the runner in test output.
 func (InProcess) Name() string { return "in-process pnut-fusion" }
 
 // Run calls cli.Run in dir through testkit, with captured output and
 // testkit's fixed clock.
-func (InProcess) Run(dir string, args []string) Result {
-	r := testkit.Invocation{Dir: dir, Version: "regress"}.Run(args...)
+func (p InProcess) Run(dir string, args []string) Result {
+	r := testkit.Invocation{Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays}.Run(args...)
 	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr)}
 }
 

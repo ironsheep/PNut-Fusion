@@ -58,7 +58,9 @@ func TestChangelogSectionScript(t *testing.T) {
 	const log = "# Changelog\n\n" +
 		"## [0.1.10] - 2026-12-09\n\nThe tenth patch.\n\n" +
 		"## [0.1.1] - 2026-12-06\n\nThe first patch.\n\n\n\nStill the first patch.\n\n" +
-		"## v0.1.0 (2026-12-05)\n\nThe first release.\n\n" +
+		"## [v0.1.0] (2026-12-05)\n\nThe first release.\n\n" +
+		"[v0.1.0]: https://example.invalid/releases/tag/v0.1.0\n\n" +
+		"## v0.0.8 (2026-10-01)\n\nThe prefix-only heading form.\n\n" +
 		"## [0.0.9] - 2026-11-01\n\n"
 	tests := []struct {
 		name    string
@@ -70,6 +72,8 @@ func TestChangelogSectionScript(t *testing.T) {
 	}{
 		{"the section is printed", "0.1.0", log, 0, "The first release.", "first patch"},
 		{"a leading v is ignored", "v0.1.0", log, 0, "The first release.", ""},
+		{"a link definition is left out", "0.1.0", log, 0, "The first release.", "example.invalid"},
+		{"a heading without brackets is found", "0.0.8", log, 0, "prefix-only heading form", ""},
 		{"0.1.1 is not 0.1.10", "0.1.1", log, 0, "The first patch.", "tenth"},
 		{"runs of blank lines are squeezed", "0.1.1", log, 0, "The first patch.\n\nStill the first patch.", ""},
 		{"a version with no section", "9.9.9", log, 1, "no section", ""},
@@ -119,7 +123,7 @@ func namesLevel(section, level string) bool {
 }
 
 func TestNamesLevel(t *testing.T) {
-	section := "Checked against the PNut-TS 1.55.13 corpus.\n"
+	section := "It matches PNut-TS 1.55.13.\n"
 	if !namesLevel(section, "1.55.13") {
 		t.Error("the level in the text is not found")
 	}
@@ -131,9 +135,8 @@ func TestNamesLevel(t *testing.T) {
 }
 
 // TestChangelogNamesTheCorpusLevel keeps the changelog's statement of what the
-// release was certified against equal to the corpus's own stamp, so a corpus
-// moved to a new PNut-TS level cannot ship under a changelog that still names
-// the old one.
+// release matches equal to the corpus's own stamp, so a corpus moved to a new
+// PNut-TS level cannot ship under a changelog that still names the old one.
 func TestChangelogNamesTheCorpusLevel(t *testing.T) {
 	root := repoRoot(t)
 	stamp, err := os.ReadFile(filepath.Join(root, "testdata", "p2", "REFERENCE"))
@@ -145,10 +148,10 @@ func TestChangelogNamesTheCorpusLevel(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// The newest release is the first "## [x.y.z]" heading.
+	// The newest release is the first "## [vX.Y.Z] (date)" heading.
 	var version string
 	for _, line := range strings.Split(string(log), "\n") {
-		if rest, ok := strings.CutPrefix(line, "## ["); ok {
+		if rest, ok := strings.CutPrefix(line, "## [v"); ok {
 			version, _, _ = strings.Cut(rest, "]")
 			break
 		}
@@ -165,6 +168,9 @@ func TestChangelogNamesTheCorpusLevel(t *testing.T) {
 	if !namesLevel(section, level) {
 		t.Errorf("the %s section of CHANGELOG.md does not name the corpus level %s that testdata/p2/REFERENCE states:\n%s", version, level, section)
 	}
+	if !strings.Contains(section, "It matches PNut-TS "+level) {
+		t.Errorf("the %s section does not say it matches PNut-TS %s:\n%s", version, level, section)
+	}
 	if !strings.Contains(section, "PNut v55") {
 		t.Errorf("the %s section does not name the PNut runtime level (v55):\n%s", version, section)
 	}
@@ -176,7 +182,7 @@ func TestChangelogNamesTheCorpusLevel(t *testing.T) {
 // TestAWrongCorpusLevelIsCaught is the negative leg: a stamp that differs
 // from what the changelog names must not satisfy the check above.
 func TestAWrongCorpusLevelIsCaught(t *testing.T) {
-	section := "The corpus is at PNut-TS 1.55.13.\n"
+	section := "It matches PNut-TS 1.55.13.\n"
 	if level := corpusLevel(t, "pnut-ts 1.55.14\n"); namesLevel(section, level) {
 		t.Errorf("a changelog naming 1.55.13 satisfies a corpus stamped %s", level)
 	}

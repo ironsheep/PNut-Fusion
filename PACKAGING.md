@@ -82,7 +82,7 @@ It runs lint, the unit tests, the golden corpus, the corpus against `pnut-ts`, t
 
 ## Version numbering
 
-One number, four places: the git tag `v<version>`, the `## [<version>] - <date>` heading of CHANGELOG.md, the row of Coverage.md, and what `pnut-fusion -V` prints. The release gate and the workflow each check the parts they can reach, so a tag that disagrees with the changelog, or a binary that does not report its tag, fails before anything is published. A local build reports the output of `git describe` instead, and is never compared with the changelog.
+One number, four places: the git tag `v<version>`, the `## [v<version>] (<date>)` heading of CHANGELOG.md, the row of Coverage.md, and what `pnut-fusion -V` prints. The release gate and the workflow each check the parts they can reach, so a tag that disagrees with the changelog, or a binary that does not report its tag, fails before anything is published. A local build reports the output of `git describe` instead, and is never compared with the changelog.
 
 ## How to Contribute
 
@@ -95,7 +95,7 @@ This is a project supporting our P2 Development Community. Please feel free to c
 
 > If you like my work and/or this has helped you in some way then feel free to help me out for a couple of :coffee:'s or :pizza: slices or support my work by contributing at Patreon!
 >
-> [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/DOCs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
+> [![coffee](https://www.buymeacoffee.com/assets/img/custom_images/black_img.png)](https://www.buymeacoffee.com/ironsheep) &nbsp;&nbsp; -OR- &nbsp;&nbsp; [![Patreon](https://raw.githubusercontent.com/ironsheep/PNut-Fusion/main/docs/images/patreon.png)](https://www.patreon.com/IronSheep?fan_landing=true)[Patreon.com/IronSheep](https://www.patreon.com/IronSheep?fan_landing=true)
 
 ---
 
