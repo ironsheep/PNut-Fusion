@@ -39,7 +39,7 @@ func (w *DuplicateWatch) Note(path string) string {
 	if err != nil {
 		return ""
 	}
-	here := realPath(path)
+	here := RealPath(path)
 	sum := sha256.Sum256(data)
 	previous, seen := w.first[sum]
 	switch {
@@ -65,9 +65,9 @@ func (w *DuplicateWatch) Note(path string) string {
 		"via -I, so edits cannot drift between them."
 }
 
-// realPath is the absolute path of the file, with links followed, or the
+// RealPath is the absolute path of the file, with links followed, or the
 // absolute path alone when they cannot be.
-func realPath(path string) string {
+func RealPath(path string) string {
 	abs, err := filepath.Abs(path)
 	if err != nil {
 		return path

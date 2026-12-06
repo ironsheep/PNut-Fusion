@@ -273,6 +273,48 @@ func TestPredefinedSymbolsComeFromTheCommand(t *testing.T) {
 	}
 }
 
+// readPre returns the preprocessed text the run of -i left for the file.
+func readPre(t *testing.T, dir, name string) string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join(dir, name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
+// A predefined name inside a longer word of a string is not substituted.
+//
+// Measured on pnut-ts 1.55.13: for byte "v__VERSION__x",0 the compile
+// succeeds and the preprocessed text holds the line as written.
+func TestAPredefinedNameInsideAStringWordIsLeftAlone(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin2": "DAT\n  byte \"v__VERSION__x\",0\nPUB main()\n"})
+	r := testkit.Run(dir, "-q", "-i", "-l", "--", "top.spin2")
+	if r.Code != 0 || r.Stderr != "" {
+		t.Fatalf("exit %d, stderr %q", r.Code, r.Stderr)
+	}
+	if pre := readPre(t, dir, "top__pre.spin2"); !strings.Contains(pre, "\n  byte \"v__VERSION__x\",0\n") {
+		t.Errorf("the preprocessed text does not hold the line as written:\n%s", pre)
+	}
+}
+
+// A value that holds quotes, substituted inside a string, ends the string
+// early: "say MSG" with MSG as "hi" is the strings "say " and "", and the
+// empty one is refused.
+//
+// Measured on pnut-ts 1.55.13: the preprocessed text holds byte "say "hi"",0
+// and the compile ends with "top.spin2:3:error:Empty string (m021)".
+func TestAQuotedValueSubstitutedInsideAStringLeavesAnEmptyString(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin2": "#define MSG \"hi\"\nDAT\n  byte \"say MSG\",0\nPUB main()\n"})
+	r := testkit.Run(dir, "-q", "-i", "-l", "--", "top.spin2")
+	if r.Code != 1 || r.Stderr != "top.spin2:3:error:Empty string (m021)\r\n" {
+		t.Errorf("exit %d, stderr %q", r.Code, r.Stderr)
+	}
+	if pre := readPre(t, dir, "top__pre.spin2"); !strings.Contains(pre, "\n  byte \"say \"hi\"\",0\n") {
+		t.Errorf("the preprocessed text does not hold the substituted line:\n%s", pre)
+	}
+}
+
 // The command-line symbols reach the preprocessor, upper-cased by the
 // command, and a file's export reaches the objects read after it, but not the
 // files it includes.

@@ -89,6 +89,36 @@ func TestSameNamedIncludesInTwoFolders(t *testing.T) {
 	}
 }
 
+// The constants of two included files of the same name in different folders
+// are both in effect.
+//
+// Measured on pnut-ts 1.55.13: for "#include "a/x"" and "#include "b/x"" with
+// CON FA = 1 and CON FB = 2, "pnut-ts -q -l top.spin2" lists FA as 00000001
+// and FB as 00000002.
+func TestSameNamedIncludesInTwoFoldersKeepTheirConstants(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin2": "#include \"a/x\"\n#include \"b/x\"\nPUB main() : r\n  r := FA + FB\n",
+		"a/x.spin2": "CON FA = 1\n",
+		"b/x.spin2": "CON FB = 2\n",
+	})
+	r := testkit.Run(dir, "-q", "-l", "top.spin2")
+	if r.Code != 0 {
+		t.Fatalf("exit %d\n%s", r.Code, output(r))
+	}
+	lst, err := os.ReadFile(filepath.Join(dir, "top.lst"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, row := range []string{
+		"TYPE: CON_INT           VALUE: 00000001          NAME: FA",
+		"TYPE: CON_INT           VALUE: 00000002          NAME: FB",
+	} {
+		if !strings.Contains(string(lst), row) {
+			t.Errorf("top.lst lacks %q", row)
+		}
+	}
+}
+
 // --regression resolver writes the resolver report before the source is
 // compiled, so a build that then fails still leaves it. Measured on pnut-ts
 // 1.55.12 with "-q --regression resolver" on this source: the .resolv

@@ -156,6 +156,19 @@ func TestErrorDirectiveInAnIncludeEndsTheRun(t *testing.T) {
 	}
 }
 
+// An #error ends the pass where it stands, so a second one is never read.
+//
+// Measured on pnut-ts 1.55.13: "pnut-ts -q top.spin2" for two #error lines
+// prints only "top.spin2:2:error:first" (the file's name differs here), and
+// exits 1.
+func TestOnlyTheFirstOfTwoErrorDirectivesIsReported(t *testing.T) {
+	o := runText(t, "CON X = 1\n#error first\nCON Y = 2\n#error second\nPUB main()\n")
+	wantLines(t, "diagnostics", diagnostics(o.Result), []string{"t.spin2:2:error:first"})
+	if e, ok := errors.AsType[*preproc.Error](o.Err); !ok || !e.Stopped {
+		t.Errorf("Err = %#v, want one that says an #error stopped the run", o.Err)
+	}
+}
+
 // A comment is not code: a doc comment or a comment closed on the line is
 // passed on as written wherever it stands, and no define reaches into one.
 func TestCommentsAreLeftAsWritten(t *testing.T) {

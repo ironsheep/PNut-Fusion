@@ -173,6 +173,46 @@ func TestAKeptIncludeIsInTheManifestOfEveryObjectAboveIt(t *testing.T) {
 	})
 }
 
+// An include reached through a symbolic link is in the manifest as the file
+// the link points to.
+//
+// Measured on pnut-ts 1.55.13: for c.spin2 holding #include "alias", with
+// alias.spin2 a link to real.spin2, the .dep of c's entry lists c.spin2 and
+// real.spin2, and no alias.spin2.
+func TestAnIncludeReachedThroughALinkIsInTheManifestAsItsTarget(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin2":  "OBJ\n  c : \"c\"\nPUB main()\n  c.go()\n",
+		"c.spin2":    "#include \"alias\"\nPUB go()\n  return\n",
+		"real.spin2": "CON R = 1\n",
+	})
+	if err := os.Symlink("real.spin2", filepath.Join(dir, "alias.spin2")); err != nil {
+		t.Skipf("no symbolic links here: %v", err)
+	}
+	cacheDir := filepath.Join(dir, "cache")
+	if r := testkit.Run(dir, "-q", "--cache", "--cache-dir", cacheDir, "--", "top.spin2"); r.Code != 0 {
+		t.Fatalf("exit %d\n%s", r.Code, output(r))
+	}
+	deps, err := filepath.Glob(filepath.Join(cacheDir, "*.dep"))
+	if err != nil || len(deps) != 1 {
+		t.Fatalf("%d manifests (%v), want one", len(deps), err)
+	}
+	data, err := os.ReadFile(deps[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	var dep depFile
+	if err := json.Unmarshal(data, &dep); err != nil {
+		t.Fatal(err)
+	}
+	var listed []string
+	for _, e := range dep.Entries {
+		listed = append(listed, filepath.Base(e.Path))
+	}
+	if want := []string{"c.spin2", "real.spin2"}; !slices.Equal(listed, want) {
+		t.Errorf("the manifest lists %v, want %v", listed, want)
+	}
+}
+
 func TestUndefineIsPartOfTheCacheKey(t *testing.T) {
 	tree := testkit.StageCache(t, undefFiles...)
 	cold := built(t, tree.Build(testkit.Cold, "undef_top.spin2"))

@@ -43,6 +43,35 @@ func TestChildOrghLimitDoesNotLimitItsParentsVariables(t *testing.T) {
 	}, "top.spin2")
 }
 
+// A child's ORGH limit does not shrink the variable space of its parent
+// either: variables that end one long below the $100000 limit pass the m601
+// check, and the later check of the whole program is what refuses them.
+//
+// Measured on pnut-ts 1.55.13: "top.spin2:7:error:Program requirement exceeds
+// 512KB hub RAM by 531632 bytes", with no m601.
+func TestVariablesBelowTheLimitPastAChildOrghLimitAreRefusedByTheHubCheck(t *testing.T) {
+	b := compileTree(t, files{
+		"top.spin2": "OBJ\n  c : \"c\"\nVAR\n  long b[$3FFFE]\nPUB main()\n  c.go()\n",
+		"c.spin2":   "PUB go()\nDAT\n  orgh $400,$404\n  long 0\n",
+	}, "top.spin2")
+	if _, ok := errors.AsType[*compile.Error](b.err); !ok || b.err.Error() != "Program requirement exceeds 512KB hub RAM by 531632 bytes" {
+		t.Errorf("error %v, want the hub RAM check's error of 531632 bytes", b.err)
+	}
+	if file, line := b.where(); file != "top.spin2" || line != 7 {
+		t.Errorf("error at %s:%d, want top.spin2:7", file, line)
+	}
+}
+
+// #symbol takes a DAT label as a register when the label is in the cog's
+// register range, up to register $3FF.
+//
+// Measured on pnut-ts 1.55.13: a label at ORG $3FF compiles.
+func TestHashSymbolOfTheLastCogRegisterCompiles(t *testing.T) {
+	mustCompile(t, files{
+		"top.spin2": "PUB main() | x\n  x := #topsym\nDAT\n  org $3FF\ntopsym long 0\n",
+	}, "top.spin2")
+}
+
 // An object has at most 1024 child instances. pnut-ts 1.55.12 takes the
 // 1025th and rejects the 1026th.
 func TestInstanceLimit(t *testing.T) {
@@ -145,6 +174,26 @@ func TestStructuresAboveTwoThousandAreUsable(t *testing.T) {
 		"cx.spin2": child("a"),
 		"cy.spin2": child("b"),
 	}, "top.spin2")
+}
+
+// The parent takes the structures of its children as its own, so two children
+// of 2047 and the parent's two reach 4096, and the next structure is one too
+// many, reported at its own line.
+//
+// Measured on pnut-ts 1.55.13: "over.spin2:8:error:Limit of 4096 data structure
+// definitions exceeded (m622)", line 8 being the third structure of the
+// parent.
+func TestThe4097thStructureIsOverTheLimit(t *testing.T) {
+	child := func(prefix string) string {
+		return "{Spin2_v55}\nCON\n" + numbered("  STRUCT "+prefix+"%04d(BYTE z)\n", 0, 2047) + "PUB go()\n  return\n"
+	}
+	wantFailure(t, files{
+		"top.spin2": "{Spin2_v55}\nOBJ\n  ca : \"ca\"\n  cb : \"cb\"\nCON\n" +
+			"  STRUCT s(LONG a, LONG b)\n  STRUCT t(LONG a, WORD b, BYTE c)\n  STRUCT x0(LONG a)\n" +
+			"VAR\n  s gv\nPUB main()\n  gv.b := 5\n",
+		"ca.spin2": child("fa"),
+		"cb.spin2": child("fb"),
+	}, errtext.StructLimit, "top.spin2", 8)
 }
 
 // A child's structure is a structure of its parent's: it has a size, members

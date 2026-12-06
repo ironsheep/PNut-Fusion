@@ -23,8 +23,9 @@ type Document struct {
 	// Lines is the text that goes on to the lexer. Lines of files the
 	// document included are among them, each carrying its own file.
 	Lines []Line
-	// Includes are the absolute paths of the files the document kept with
-	// #include, nested ones included, in the order they were reached. A file
+	// Includes are the absolute paths, with links followed, of the files the
+	// document kept with #include, nested ones included, in the order they
+	// were reached. A file
 	// reached more than once is listed each time.
 	Includes []string
 	// Version is the Spin2 language version the file selects, or the lowest
