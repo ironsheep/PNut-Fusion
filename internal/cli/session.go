@@ -16,6 +16,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/ext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/mapfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -366,12 +367,8 @@ func (s *session) reportFolders(haveSource bool) {
 // compiler that is built fails with a line saying so.
 func (s *session) compile() int {
 	if slices.Contains(s.opts.Regression, "resolver") {
-		var now time.Time
-		if s.env.Clock != nil {
-			now = s.env.Clock()
-		}
 		name := regression.ResolverName(s.document.Dir, s.document.Base)
-		if !s.writeFile(name, regression.ResolverReport(now)) {
+		if !s.writeFile(name, regression.ResolverReport(s.now())) {
 			return 1
 		}
 	}
@@ -383,13 +380,6 @@ func (s *session) compile() int {
 		return 0
 	}
 	res, err := s.build()
-	if err == nil && s.opts.Map {
-		err = compile.ErrUnbuilt // the memory map is not written yet
-	}
-	if errors.Is(err, compile.ErrUnbuilt) {
-		_, _ = fmt.Fprintf(s.env.Stderr, "%s: %v\n", programName, err)
-		return 1
-	}
 	if errors.Is(err, compile.ErrReported) {
 		return 1
 	}
@@ -447,8 +437,16 @@ func (s *session) dataFile(name string) (compile.DataFile, bool) {
 	return compile.DataFile{Path: spec, Data: data, Readable: err == nil}, true
 }
 
-// writeBuild writes the outputs of a build that compiled: the object and
-// listing the options ask for, and the program's image.
+// now is the time the host's clock reports, or the zero time when it has none.
+func (s *session) now() time.Time {
+	if s.env.Clock == nil {
+		return time.Time{}
+	}
+	return s.env.Clock()
+}
+
+// writeBuild writes the outputs of a build that compiled: the object, listing
+// and memory map the options ask for, and the program's image.
 func (s *session) writeBuild(res *compile.Result) int {
 	a := artifacts{binary: append([]byte{}, res.Image...), flash: res.Flash}
 	if s.opts.Obj {
@@ -459,11 +457,42 @@ func (s *session) writeBuild(res *compile.Result) int {
 		l.Version = s.document.Version
 		a.listing = listing.Render(l)
 	}
+	if s.opts.Map {
+		a.mapFile = s.memoryMap(res)
+	}
 	if err := s.writeOutputs(s.outputs, a); err != nil {
 		s.report.diagnostic(s.diagnostic(&compile.Error{Msg: err.Error(), Pos: res.End}))
 		return 1
 	}
 	return 0
+}
+
+// memoryMap is the memory map of the program, or nil when it cannot be made.
+// The map is explanation, not part of the build: one that cannot be made is
+// reported as a warning and the build goes on, and a map an earlier build left
+// is removed, so a map beside the new binary always describes it.
+func (s *session) memoryMap(res *compile.Result) []byte {
+	l, err := res.Layout()
+	if err != nil {
+		s.mapNotWritten(err.Error())
+		return nil
+	}
+	return mapfile.Render(l, s.document.Version, s.now())
+}
+
+// mapNotWritten says why no memory map is written and removes the stale one.
+func (s *session) mapNotWritten(reason string) {
+	s.report.info("WARNING: memory map not written: " + reason)
+	name := s.outputs.mapFile
+	path := s.resolve(name)
+	if path == s.resolve(s.source) {
+		return
+	}
+	if info, err := os.Lstat(path); err == nil && !info.IsDir() {
+		if err := os.Remove(path); err != nil {
+			s.report.error(err.Error())
+		}
+	}
 }
 
 // diagnostic is a lexer or compiler error as a diagnostic: the message

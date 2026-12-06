@@ -16,6 +16,7 @@ import (
 func (o *object) varBlocks() error {
 	c := o.cur
 	o.varSize = 4
+	o.varSizes = make(map[string]int)
 	c.reset(0)
 	for {
 		found, err := o.nextBlock(spin2.BlockVar)
@@ -54,7 +55,11 @@ func (o *object) finishVar(err error) error {
 	if err != nil {
 		return err
 	}
-	return o.alignVar(0b11)
+	if err := o.alignVar(0b11); err != nil {
+		return err
+	}
+	o.ownVar = o.varSize
+	return nil
 }
 
 // varLine lays out the variables of one line.
@@ -160,6 +165,7 @@ func (o *object) varName(l *varLineType) error {
 		return errtext.VarSpace
 	}
 	o.main.Add(name, symbols.Own, symbol{Type: l.typ, Value: l.id<<20 | uint32(at)})
+	o.varSizes[name] = int(count) * l.size
 	return nil
 }
 

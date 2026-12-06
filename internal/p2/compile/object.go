@@ -68,6 +68,14 @@ type object struct {
 	// varSize is the size of the object's variables, which the VAR blocks
 	// lay out from 4, past the long that points to the object.
 	varSize int
+	// varSizes are the bytes each VAR variable takes, by name: its size times
+	// its count.
+	varSizes map[string]int
+	// ownVar is the size of the object's own variable block, before the
+	// blocks of its children are added to varSize.
+	ownVar int
+	// name is the name of the object's file.
+	name string
 
 	// files are the data files of the object's FILE statements.
 	files []datFile

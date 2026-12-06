@@ -128,7 +128,6 @@ The design:
 | `CLI-tests/*` | option and diagnostic behaviour |
 | `CLEANUP-tests` | removing outputs after a failed build |
 | `CACHE-*`, `CACHE-SWEEP` | the object cache |
-| `MAP-tests` | `.map` files |
 | `COV-tests` unit tests (pnutFloat, cordicQ, constantScanAndCompare) | become Go unit tests of `fp32`/`cordic` |
 | `SHORT` | startup messages |
 

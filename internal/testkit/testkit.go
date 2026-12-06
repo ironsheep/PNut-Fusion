@@ -68,6 +68,44 @@ func StageCorpus(t testing.TB, rel string) string {
 	return dst
 }
 
+// Root returns the repository root, the folder that holds go.mod. A test reads
+// the documents and corpora under it and never writes there.
+func Root(t testing.TB) string {
+	t.Helper()
+	root, err := moduleRoot()
+	if err != nil {
+		t.Fatalf("testkit: %v", err)
+	}
+	return root
+}
+
+// Corpus returns the path of the corpus directory testdata/<rel> (rel is
+// slash-separated). A test reads it and never writes it: it stages what it
+// compiles.
+func Corpus(t testing.TB, rel string) string {
+	t.Helper()
+	return filepath.Join(Root(t), "testdata", filepath.FromSlash(rel))
+}
+
+// StageFiles copies the named files of the corpus directory testdata/<rel>
+// into a fresh t.TempDir() and returns it. The copy holds those files and no
+// others, so a compile there finds only what the program names.
+func StageFiles(t testing.TB, rel string, names ...string) string {
+	t.Helper()
+	src := Corpus(t, rel)
+	dst := t.TempDir()
+	for _, name := range names {
+		data, err := os.ReadFile(filepath.Join(src, name))
+		if err != nil {
+			t.Fatalf("testkit: staging %s: %v", name, err)
+		}
+		if err := os.WriteFile(filepath.Join(dst, name), data, 0o644); err != nil {
+			t.Fatalf("testkit: %v", err)
+		}
+	}
+	return dst
+}
+
 // moduleRoot is the nearest directory at or above the working directory
 // that holds go.mod. go test runs each package in its own directory, so
 // this is the repository root for every package in the module.

@@ -7,6 +7,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/flash"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
@@ -28,10 +29,36 @@ type Result struct {
 	// End is the end of the top object's file, where an error that comes
 	// after the compile, such as one writing an output file, is reported.
 	End token.Pos
+	// Record is what the compile kept for the memory map: the final image and
+	// the tree of objects with their symbols and overrides.
+	Record layout.Input
 }
 
 // Object is the object file of the program as the compiler writes it.
 func (r *Result) Object() []byte { return r.Program.Object }
+
+// Layout reads the memory layout of the program from its final image and the
+// record of its compile. An error is a record that disagrees with the image,
+// not a fault in the program.
+func (r *Result) Layout() (*layout.Layout, error) { return layout.Build(r.Record) }
+
+// mapRecord is the compile's record for the memory map. The program's image is
+// the last of the downloaded image, which the runtime comes before.
+func (o *object) mapRecord(b *built, code, downloaded []byte, vars int, pasm bool) layout.Input {
+	return layout.Input{
+		Pasm:     pasm,
+		Image:    code,
+		VarBytes: vars,
+		HubBase:  len(downloaded) - len(code),
+		Top: &layout.Node{
+			Source:   o.name,
+			Position: -1,
+			Elements: 1,
+			Variant:  b.variant,
+			Children: b.kids,
+		},
+	}
+}
 
 // Compile compiles the top object, whose tokens are toks, and the objects
 // its OBJ blocks name, which the session's Objects supply. A compile error is
@@ -46,7 +73,7 @@ func (s *Session) Compile(toks []token.Token) (*Result, error) {
 	o := b.o
 	var res *Result
 	if o.pasmMode {
-		res, err = o.result()
+		res, err = o.result(b)
 	} else {
 		res, err = o.spinResult(b, removed)
 	}
@@ -86,7 +113,8 @@ func (o *object) spinResult(b *built, removed int) (*Result, error) {
 		}
 		l.DebugData = prog.Debug.Data
 	}
-	return &Result{Program: prog, Image: img, Listing: l}, nil
+	code := b.file[8 : 8+b.program]
+	return &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, code, img, o.varSize, false)}, nil
 }
 
 // debugImage is what a DEBUG build is composed with, from the top object's
@@ -145,7 +173,7 @@ func (o *object) conLast() error {
 // result is the program a PASM-only object is: its object file is its
 // image, and it runs on its own, with the clock setter before it when the
 // program sets a clock.
-func (o *object) result() (*Result, error) {
+func (o *object) result(b *built) (*Result, error) {
 	prog := compose.Program{Object: o.image.bytes(), Clock: o.clock, Debug: o.debugImage()}
 	// A DEBUG build has no clock setter, so does not ask for one.
 	if o.clock.Mode != 0 && prog.Debug == nil {
@@ -167,7 +195,7 @@ func (o *object) result() (*Result, error) {
 	if prog.Debug != nil {
 		l.DebugData = prog.Debug.Data
 	}
-	return &Result{Program: prog, Image: img, Listing: l}, nil
+	return &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, prog.Object, img, 0, true)}, nil
 }
 
 // compileCon runs the CON passes. The child objects and the clock setting,

@@ -7,6 +7,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objlayout"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -28,6 +29,10 @@ type built struct {
 	// brk is the object's break sites, at their places in file. A PASM
 	// object's are at their places in its image.
 	brk []BrkSite
+	// variant is what the object's compile recorded for the memory map, and
+	// kids the records of the children the object declares.
+	variant layout.Variant
+	kids    []*layout.Node
 }
 
 // compileTree compiles the top object, whose tokens are toks, and the objects
@@ -78,6 +83,9 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	}
 	o.overrides = d.overrides
 	o.source = src.Source
+	if o.name = src.Name; o.name == "" && src.Source != nil {
+		o.name = src.Source.Base
+	}
 	o.determinePasmMode()
 	if err := o.conFirst(); err != nil {
 		return nil, o.cur.at(err)
@@ -105,6 +113,9 @@ type objUnit struct {
 	// sites are the break sites of each of the children, at their places in
 	// the child's file.
 	sites [][]BrkSite
+	// kids are the memory-map records of the children, with the declarations
+	// that made them.
+	kids []*layout.Node
 	// top is set for the program's top object.
 	top bool
 }
@@ -135,7 +146,14 @@ func (u *objUnit) Adopt(children []*built) error {
 	}
 	var err error
 	u.children, err = o.importChildren(u.decls, files)
-	return err
+	if err != nil {
+		return err
+	}
+	u.kids = make([]*layout.Node, len(children))
+	for i, c := range children {
+		u.kids[i] = u.decls[i].node(i, c)
+	}
+	return nil
 }
 
 // Finish is the second part of the object's compile: the last of its CON
@@ -154,7 +172,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if err := o.collapseDebug(u.top); err != nil {
 			return nil, 0, o.atEOF(err)
 		}
-		return &built{o: o, brk: o.image.sites}, 0, nil
+		return &built{o: o, brk: o.image.sites, variant: o.variant()}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
 		return nil, 0, o.cur.at(err)
@@ -163,6 +181,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
+	b.variant, b.kids = o.variant(), u.kids
 	o.s.parserAt = o.eofPos()
 	if err := o.s.children.deposit(b.file); err != nil {
 		return nil, 0, o.atEOF(err)

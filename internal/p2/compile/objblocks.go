@@ -35,6 +35,10 @@ type objDecl struct {
 	pos token.Pos
 	// overrides are the constants the line sets in the child, nil for none.
 	overrides *symbols.Table[symbol]
+	// count is the instances the line makes, and array is set when it wrote
+	// brackets for them, even around 1.
+	count int
+	array bool
 }
 
 // objBlocksID reads the object's OBJ blocks. Each line declares a name for a
@@ -82,7 +86,8 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 	c := o.cur
 	id := len(decls)
 	count := 1
-	if c.accept(spin2.TypeLeftb) {
+	array := c.accept(spin2.TypeLeftb)
+	if array {
 		v, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
 			return objDecl{}, err
@@ -102,7 +107,7 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 	if err != nil {
 		return objDecl{}, err
 	}
-	d := objDecl{pos: c.cur.Pos}
+	d := objDecl{pos: c.cur.Pos, count: count, array: array}
 	if d.spec, err = o.findObject(file, decls); err != nil {
 		return objDecl{}, err
 	}

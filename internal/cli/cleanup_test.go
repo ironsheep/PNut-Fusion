@@ -3,6 +3,7 @@ package cli_test
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
@@ -71,6 +72,42 @@ func TestFailedRebuildRemovesTheOutputs(t *testing.T) {
 				t.Errorf("after the failed build %q remain", got)
 			}
 		})
+	}
+}
+
+// every is the options that ask for every output a build can write.
+var every = []string{"-l", "-m", "-O", "-F"}
+
+// allOutputs are the files every asks for, for a source called app.
+var allOutputs = []string{"app.bin", "app.lst", "app.map", "app.obj", "app.flash"}
+
+// A rebuild that fails removes every artifact the options asked for, the
+// memory map among them.
+func TestFailedRebuildRemovesEveryRequestedArtifact(t *testing.T) {
+	dir := t.TempDir()
+	if code := compileApp(t, dir, "app.spin2", goodSource, every...); code != 0 {
+		t.Fatalf("good build: exit %d", code)
+	}
+	if got := existing(dir, allOutputs...); !slices.Equal(got, allOutputs) {
+		t.Fatalf("good build wrote %q, want %q", got, allOutputs)
+	}
+	if code := compileApp(t, dir, "app.spin2", badCompileSource, every...); code != 1 {
+		t.Errorf("bad build: exit %d, want 1", code)
+	}
+	if got := existing(dir, allOutputs...); len(got) != 0 {
+		t.Errorf("after the failed build %q remain", got)
+	}
+}
+
+// A build that fails with no earlier build to leave anything behind exits 1
+// and creates nothing.
+func TestFailingBuildWithNoPriorArtifactsCreatesNothing(t *testing.T) {
+	dir := t.TempDir()
+	if code := compileApp(t, dir, "app.spin2", badCompileSource, every...); code != 1 {
+		t.Errorf("bad build: exit %d, want 1", code)
+	}
+	if got := existing(dir, allOutputs...); len(got) != 0 {
+		t.Errorf("the failed build created %q", got)
 	}
 }
 
