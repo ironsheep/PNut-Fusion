@@ -1,0 +1,111 @@
+# Focused P1 cases of the preprocessor: one entry per case folder, naming its
+# inputs and its runs. The format is described in the package documentation of
+# internal/p1corpus (go doc ./internal/p1corpus).
+
+case alt_empty
+	file top.spin
+	run top.spin alt-preprocessor quiet define=FOO define=BAR
+
+case brace_string
+	file top.spin
+	run top.spin quiet
+
+case brace_string_control
+	file top.spin
+	run top.spin quiet
+
+case case_sensitive
+	file top.spin
+	run top.spin quiet
+
+case crlf_control
+	file top.spin
+	run top.spin quiet
+
+case crlf_define
+	file top.spin
+	run top.spin quiet
+
+case define_once
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case dir_cond
+	file top.spin
+	run top.spin quiet
+
+case directive_line1
+	file top.spin
+	file control.spin
+	run no-golden=29 top.spin symbols
+	run control.spin symbols
+
+case first_line_directive
+	file top.spin
+	run no-golden=29 top.spin quiet
+
+case first_line_directive_control
+	file top.spin
+	run top.spin quiet
+
+case include_1byte
+	file top.spin
+	file one.spin
+	run no-golden=39 top.spin quiet
+
+case include_2byte
+	file top.spin
+	file two.spin
+	run top.spin quiet
+
+case include_3byte_control
+	file top.spin
+	file three.spin
+	run top.spin quiet
+
+case include_basic
+	file top.spin
+	file empty.spin
+	file inc.spin
+	run top.spin quiet
+
+case latin1_first_byte
+	file top.spin
+	run no-golden=29 top.spin quiet
+
+case latin1_second_line_control
+	file top.spin
+	run top.spin quiet
+
+case linecomment_brace
+	file top.spin
+	run top.spin quiet
+
+case macro_nonrecursive
+	file top.spin
+	run top.spin quiet
+
+case only_newline
+	file top.spin
+	run no-golden=39 top.spin quiet
+
+case stray_endif
+	file top.spin
+	run top.spin quiet
+
+case underscore_macro
+	file top.spin
+	run top.spin quiet
+
+case utf16_control
+	file top.spin
+	run top.spin quiet
+
+case utf16_nobom
+	file top.spin
+	run top.spin quiet
+
+case utf16_odd
+	file top.spin
+	run no-golden=29 top.spin quiet

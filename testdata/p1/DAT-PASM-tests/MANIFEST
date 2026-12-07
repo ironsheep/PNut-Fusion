@@ -1,0 +1,102 @@
+# Focused P1 cases of DAT blocks, their data and PASM: one entry per case
+# folder, naming its inputs and its runs. The format is described in the
+# package documentation of internal/p1corpus (go doc ./internal/p1corpus).
+
+case dat_array_wrap
+	file top.spin
+	file control.spin
+	run top.spin eeprom-size=262144
+	run control.spin eeprom-size=262144
+
+case dat_directives
+	file top.spin
+	run top.spin quiet
+
+case dat_file_big
+	file top.spin
+	gen big.bin d281209cc72d47b090175b22621840d9eb8267d09cc05dc122bfaa759a82830f zero-bytes 131073
+	run top.spin quiet
+
+case dat_file_empty
+	file top.spin
+	file empty.bin
+	run top.spin quiet
+
+case dat_file_missing
+	file top.spin
+	run top.spin quiet
+
+case dat_label_limit_minus1
+	gen top.spin 8d9b28a0f9b9c1a2dbec86d13e11d6ac3782bffc04f9bb51330ca7971e193f3c dat-labels 1048575
+	run top.spin quiet
+
+case data_label_refs
+	file top.spin
+	run top.spin quiet
+
+case encodings
+	file top.spin
+	run top.spin quiet
+
+case file_concat_name
+	file top.spin
+	file five.bin
+	run top.spin quiet
+
+case file_include
+	file top.spin
+	file empty.bin
+	file five.bin
+	run top.spin quiet
+
+case filename_253_ok
+	file top.spin
+	run top.spin quiet
+
+case high_bytes_in_string
+	file top.spin
+	run no-golden=29 top.spin listing
+
+case label_size_carry
+	file top.spin
+	run top.spin quiet
+
+case label_size_ctl
+	file top.spin
+	run top.spin quiet
+
+case local_label_100
+	file top.spin
+	run top.spin listing
+
+case local_label_100_doc
+	file top.spin
+	run top.spin quiet
+
+case local_label_256
+	file top.spin
+	run no-golden=20 top.spin listing
+
+case local_label_256_doc
+	file top.spin
+	run no-golden=20 top.spin quiet
+
+case local_labels
+	file top.spin
+	run top.spin quiet
+
+case neg_operands
+	file top.spin
+	run top.spin quiet
+
+case neg_operands_ctl
+	file top.spin
+	run top.spin quiet
+
+case neg_origin
+	file top.spin
+	run top.spin quiet
+
+case obj_gt64k_wrap
+	file top.spin
+	run top.spin listing

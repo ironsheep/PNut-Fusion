@@ -1,0 +1,59 @@
+# Focused P1 cases of Spin methods and their statements: one entry per case
+# folder, naming its inputs and its runs. The format is described in the
+# package documentation of internal/p1corpus (go doc ./internal/p1corpus).
+
+case bit_range_increment
+	file top.spin
+	run top.spin quiet
+
+case case_256_ok
+	file top.spin
+	run top.spin quiet
+
+case coginit_sub_ok
+	file top.spin
+	run top.spin quiet
+
+case elseif_16_else_ok
+	file top.spin
+	run top.spin quiet
+
+case local_array_8192_accepted
+	file top.spin
+	run top.spin quiet
+
+case local_array_negative
+	file top.spin
+	run top.spin quiet
+
+case nest_8_if_next_control
+	file top.spin
+	run top.spin quiet
+
+case nest_9_if_next_wrong
+	file top.spin
+	run no-golden=18 top.spin quiet
+
+case params_15_accepted
+	file top.spin
+	run top.spin quiet
+
+case repeat_plain_nested_post_next
+	file top.spin
+	run top.spin quiet
+
+case repeat_post_nested_plain_next
+	file top.spin
+	run top.spin quiet
+
+case repeat_post_next_control
+	file top.spin
+	run top.spin quiet
+
+case string_count_256
+	file top.spin
+	run top.spin quiet
+
+case til_statement
+	file top.spin
+	run top.spin quiet

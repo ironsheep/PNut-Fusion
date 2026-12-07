@@ -1,0 +1,1998 @@
+# Focused P1 cases of compile errors and the compiler's limits: one entry per
+# case folder, naming its inputs and its runs. The format is described in the
+# package documentation of internal/p1corpus (go doc ./internal/p1corpus).
+
+case align_overflow
+	file top.spin
+	run top.spin quiet eeprom-size=140001
+
+case block_line1_two_spaces
+	file top.spin
+	run top.spin quiet
+
+case call_missing_comma
+	file top.spin
+	run top.spin quiet
+
+case call_missing_paren
+	file top.spin
+	run top.spin quiet
+
+case call_no_paren
+	file top.spin
+	run top.spin quiet
+
+case call_param_error
+	file top.spin
+	run top.spin quiet
+
+case case_257
+	file top.spin
+	run top.spin quiet
+
+case case_body_error
+	file top.spin
+	run top.spin quiet
+
+case case_expr_extra
+	file top.spin
+	run top.spin quiet
+
+case case_expr_undefined
+	file top.spin
+	run top.spin quiet
+
+case case_missing_colon
+	file top.spin
+	run top.spin quiet
+
+case case_none
+	file top.spin
+	run top.spin quiet
+
+case case_other_not_last
+	file top.spin
+	run top.spin quiet
+
+case case_value_undefined
+	file top.spin
+	run top.spin quiet
+
+case child_psize_over_32k
+	file top.spin
+	file big40k.spin
+	run no-golden=9 top.spin quiet eeprom-size=65536
+
+case child_psize_under_32k_control
+	file top.spin
+	file big30k.spin
+	run top.spin quiet eeprom-size=65536
+
+case circular_self
+	file top.spin
+	run top.spin quiet
+
+case clk_both_freqs
+	file top.spin
+	run top.spin quiet
+
+case clk_freq_float
+	file top.spin
+	run top.spin quiet
+
+case clk_freq_without_mode
+	file top.spin
+	run top.spin quiet
+
+case clk_mode_float
+	file top.spin
+	run top.spin quiet
+
+case clk_mode_zero
+	file top.spin
+	run top.spin quiet
+
+case clk_rc_with_freq
+	file top.spin
+	run top.spin quiet
+
+case clk_two_plls
+	file top.spin
+	run top.spin quiet
+
+case clk_two_xtals
+	file top.spin
+	run top.spin quiet
+
+case clk_xinfreq_float
+	file top.spin
+	run top.spin quiet
+
+case clk_xinfreq_without_mode
+	file top.spin
+	run top.spin quiet
+
+case clk_xtal_without_freq
+	file top.spin
+	run top.spin quiet
+
+case coginit_cogid_error
+	file top.spin
+	run top.spin quiet
+
+case coginit_no_comma
+	file top.spin
+	run top.spin quiet
+
+case coginit_no_paren
+	file top.spin
+	run top.spin quiet
+
+case coginit_sub_no_comma
+	file top.spin
+	run top.spin quiet
+
+case coginit_sub_no_paren
+	file top.spin
+	run top.spin quiet
+
+case coginit_sub_param_error
+	file top.spin
+	run top.spin quiet
+
+case coginit_sub_stack_error
+	file top.spin
+	run top.spin quiet
+
+case col_tab
+	file top.spin
+	run top.spin quiet
+
+case compound_expr_error
+	file top.spin
+	run top.spin quiet
+
+case con_bad
+	file top.spin
+	run top.spin quiet
+
+case con_bad_after_symbol
+	file top.spin
+	run top.spin quiet
+
+case con_bad_element
+	file top.spin
+	run top.spin quiet
+
+case con_dup_forward
+	file top.spin
+	run top.spin quiet
+
+case con_dup_name
+	file top.spin
+	run top.spin quiet
+
+case con_enuma_mismatch
+	file top.spin
+	run top.spin quiet
+
+case con_enumx_badexpr
+	file top.spin
+	run top.spin quiet
+
+case con_enumx_mismatch
+	file top.spin
+	run top.spin quiet
+
+case con_enumx_noclose
+	file top.spin
+	run top.spin quiet
+
+case con_eof
+	file top.spin
+	run top.spin quiet
+
+case con_indented_designator
+	file top.spin
+	run top.spin quiet
+
+case con_int_float_mix
+	file top.spin
+	run top.spin quiet
+
+case con_missing_comma
+	file top.spin
+	run top.spin quiet
+
+case con_name_junk
+	file top.spin
+	run top.spin quiet
+
+case con_pound_bad
+	file top.spin
+	run top.spin quiet
+
+case con_pound_undefined
+	file top.spin
+	run top.spin quiet
+
+case con_siad_mismatch
+	file top.spin
+	run top.spin quiet
+
+case dat_adv_data
+	file top.spin
+	run top.spin eeprom-size=131075
+
+case dat_adv_fit
+	file top.spin
+	run top.spin eeprom-size=131075
+
+case dat_adv_instr
+	file top.spin
+	run top.spin eeprom-size=131075
+
+case dat_adv_nop
+	file top.spin
+	run top.spin eeprom-size=131075
+
+case dat_adv_org
+	file top.spin
+	run top.spin eeprom-size=131075
+
+case dat_adv_orgx
+	file top.spin
+	run top.spin eeprom-size=131075
+
+case dat_adv_res
+	file top.spin
+	run top.spin eeprom-size=131075
+
+case dat_block_error
+	file top.spin
+	run top.spin quiet
+
+case dat_call_long_symbol
+	file top.spin
+	run top.spin quiet
+
+case dat_call_nopound
+	file top.spin
+	run top.spin quiet
+
+case dat_call_noret
+	file top.spin
+	run top.spin quiet
+
+case dat_call_nosymbol
+	file top.spin
+	run top.spin quiet
+
+case dat_call_notdat
+	file top.spin
+	run top.spin quiet
+
+case dat_call_range
+	file top.spin
+	run top.spin quiet
+
+case dat_call_ret_range
+	file top.spin
+	run top.spin quiet
+
+case dat_call_ret_unaligned
+	file top.spin
+	run top.spin quiet
+
+case dat_call_unaligned
+	file top.spin
+	run top.spin quiet
+
+case dat_call_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_cond_no_instruction
+	file top.spin
+	run top.spin quiet
+
+case dat_count_forward
+	file top.spin
+	run top.spin quiet
+
+case dat_count_noclose
+	file top.spin
+	run top.spin quiet
+
+case dat_count_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_data_ref_unaligned
+	file top.spin
+	run top.spin quiet
+
+case dat_data_ref_unaligned_ctl
+	file top.spin
+	run top.spin quiet
+
+case dat_data_trailing
+	file top.spin
+	run top.spin quiet
+
+case dat_data_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_dst_range
+	file top.spin
+	run top.spin quiet
+
+case dat_dst_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_effect_after_comma
+	file top.spin
+	run top.spin quiet
+
+case dat_effect_garbage
+	file top.spin
+	run top.spin quiet
+
+case dat_effect_mem_wr
+	file top.spin
+	run top.spin quiet
+
+case dat_effect_no_comma
+	file top.spin
+	run top.spin quiet
+
+case dat_error_order
+	file top.spin
+	run top.spin quiet
+
+case dat_error_order_ctl
+	file top.spin
+	run top.spin quiet
+
+case dat_file_badchar
+	file top.spin
+	run top.spin quiet
+
+case dat_file_badname
+	file top.spin
+	run top.spin quiet
+
+case dat_file_missing
+	file top.spin
+	run top.spin quiet
+
+case dat_file_too_big
+	file top.spin
+	gen big.bin d281209cc72d47b090175b22621840d9eb8267d09cc05dc122bfaa759a82830f zero-bytes 131073
+	run top.spin quiet
+
+case dat_file_trailing
+	file top.spin
+	run top.spin quiet
+
+case dat_fit_exceeded
+	file top.spin
+	run top.spin quiet
+
+case dat_fit_trailing
+	file top.spin
+	run top.spin quiet
+
+case dat_fit_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_full_byte
+	file top.spin
+	run top.spin quiet
+
+case dat_full_byte_fits
+	file top.spin
+	run top.spin quiet
+
+case dat_full_file
+	file top.spin
+	file twenty.bin
+	run top.spin quiet
+
+case dat_full_instr
+	file top.spin
+	run top.spin quiet
+
+case dat_full_long_b3
+	file top.spin
+	run top.spin quiet
+
+case dat_full_long_b4
+	file top.spin
+	run top.spin quiet
+
+case dat_full_nop
+	file top.spin
+	run top.spin quiet
+
+case dat_full_word_hi
+	file top.spin
+	run top.spin quiet
+
+case dat_indented_designator
+	file top.spin
+	run top.spin quiet
+
+case dat_jmp_range
+	file top.spin
+	run top.spin quiet
+
+case dat_jmp_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_label_limit_dup
+	gen top.spin 2ca95a66cc129db68a05201220812368a9a3ede2ba7d4a96652e0b9470897c08 dat-label-lines-dup 1048575
+	run top.spin quiet
+
+case dat_label_twice
+	file top.spin
+	run top.spin quiet
+
+case dat_lexical_error
+	file top.spin
+	run top.spin quiet
+
+case dat_line_start_constant
+	file top.spin
+	run top.spin quiet
+
+case dat_line_start_operator
+	file top.spin
+	run top.spin quiet
+
+case dat_local_name_256
+	file top.spin
+	run no-golden=20 top.spin quiet
+
+case dat_local_nosymbol
+	file top.spin
+	run top.spin quiet
+
+case dat_no_comma
+	file top.spin
+	run top.spin quiet
+
+case dat_nop_trailing
+	file top.spin
+	run top.spin quiet
+
+case dat_org_limit
+	file top.spin
+	run top.spin quiet
+
+case dat_org_trailing
+	file top.spin
+	run top.spin quiet
+
+case dat_org_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_orgx_trailing
+	file top.spin
+	run top.spin quiet
+
+case dat_res_in_orgx
+	file top.spin
+	run top.spin quiet
+
+case dat_res_limit
+	file top.spin
+	run top.spin quiet
+
+case dat_res_trailing
+	file top.spin
+	run top.spin quiet
+
+case dat_res_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_size_override
+	file top.spin
+	run top.spin quiet
+
+case dat_src_range
+	file top.spin
+	run top.spin quiet
+
+case dat_src_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_sys_d_range
+	file top.spin
+	run top.spin quiet
+
+case dat_sys_d_undef
+	file top.spin
+	run top.spin quiet
+
+case dat_trailing_comma
+	file top.spin
+	run top.spin quiet
+
+case debug_not_const
+	file top.spin
+	run top.spin quiet
+
+case dev_archive_badname
+	file top.spin
+	run top.spin quiet
+
+case dev_archive_trailing
+	file top.spin
+	run top.spin quiet
+
+case dev_bad_element
+	file top.spin
+	run top.spin quiet
+
+case dev_indented
+	file top.spin
+	run top.spin quiet
+
+case dev_lex_error_inside
+	file top.spin
+	run top.spin quiet
+
+case dev_lex_error_overwritten
+	file top.spin
+	run top.spin quiet
+
+case dev_precompile_badname
+	file top.spin
+	run top.spin quiet
+
+case dev_precompile_trailing
+	file top.spin
+	run top.spin quiet
+
+case dir_errors
+	file top.spin
+	run top.spin quiet
+
+case dot_index_error
+	file top.spin
+	run top.spin quiet
+
+case dot_not_size
+	file top.spin
+	run top.spin quiet
+
+case eeprom_exceeded
+	file top.spin
+	run top.spin quiet eeprom eeprom-size=28
+	run no-golden=33 top.spin quiet eeprom eeprom-size=4294967296
+
+case else_extra
+	file top.spin
+	run top.spin quiet
+
+case elseif_17
+	file top.spin
+	run top.spin quiet
+
+case elseif_cond_undefined
+	file top.spin
+	run top.spin quiet
+
+case elseifnot_cond_undefined
+	file top.spin
+	run top.spin quiet
+
+case empty_top
+	file top.spin
+	run top.spin quiet
+
+case final_checksum_overflow
+	file top.spin
+	run top.spin quiet eeprom-size=140000
+
+case final_header_overflow
+	file top.spin
+	run top.spin quiet eeprom-size=140000
+
+case final_pubcon_overflow
+	file top.spin
+	run top.spin quiet eeprom-size=140000
+
+case first_line_column
+	file top.spin
+	run top.spin quiet
+
+case free_not_const
+	file top.spin
+	run top.spin quiet
+
+case full_atat_addr
+	file top.spin
+	run top.spin quiet
+
+case full_atat_zero
+	file top.spin
+	run top.spin quiet
+
+case full_binary_op
+	file top.spin
+	run top.spin quiet
+
+case full_chipver
+	file top.spin
+	run top.spin quiet
+
+case full_clkfreq
+	file top.spin
+	run top.spin quiet
+
+case full_clkmode
+	file top.spin
+	run top.spin quiet
+
+case full_clkmode_arg
+	file top.spin
+	run top.spin quiet
+
+case full_cogid
+	file top.spin
+	run top.spin quiet
+
+case full_cognew_addr
+	file top.spin
+	run top.spin quiet
+
+case full_cognew_sub_const
+	file top.spin
+	run top.spin quiet
+
+case full_cognew_sub_run
+	file top.spin
+	run top.spin quiet
+
+case full_constant_expr
+	file top.spin
+	run top.spin quiet
+
+case full_lookup_addr
+	file top.spin
+	run top.spin quiet
+
+case full_lookup_done
+	file top.spin
+	run top.spin quiet
+
+case full_lookup_head
+	file top.spin
+	run top.spin quiet
+
+case full_lookup_item
+	file top.spin
+	run top.spin quiet
+
+case full_obj_anchor
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case full_obj_array_index
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case full_obj_call
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case full_obj_index
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case full_string_addr
+	file top.spin
+	run top.spin quiet
+
+case full_string_memcp
+	file top.spin
+	run top.spin quiet
+
+case full_sub_anchor
+	file top.spin
+	run top.spin quiet
+
+case full_sub_call
+	file top.spin
+	run top.spin quiet
+
+case full_unary_op
+	file top.spin
+	run top.spin quiet
+
+case ge_colon
+	file top.spin
+	run top.spin quiet
+
+case ge_comma
+	file top.spin
+	run top.spin quiet
+
+case ge_dot
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case ge_end
+	file top.spin
+	run top.spin quiet
+
+case ge_left
+	file top.spin
+	run top.spin quiet
+
+case ge_pound
+	file top.spin
+	run top.spin quiet
+
+case ge_right
+	file top.spin
+	run top.spin quiet
+
+case ge_rightb
+	file top.spin
+	run top.spin quiet
+
+case high_byte_in_code
+	file top.spin
+	run no-golden=29 top.spin quiet
+
+case if_body_error
+	file top.spin
+	run top.spin quiet
+
+case if_cond_extra
+	file top.spin
+	run top.spin quiet
+
+case if_cond_undefined
+	file top.spin
+	run top.spin quiet
+
+case ifnot_cond_undefined
+	file top.spin
+	run top.spin quiet
+
+case include_badquote
+	file top.spin
+	run top.spin quiet
+
+case include_lineno
+	file top.spin
+	file inc.spin
+	run top.spin quiet
+
+case lex_bin_e
+	file top.spin
+	run top.spin quiet
+
+case lex_bin_invalid
+	file top.spin
+	run top.spin quiet
+
+case lex_block_col
+	file top.spin
+	run top.spin quiet
+
+case lex_brace_eof
+	file top.spin
+	run top.spin quiet
+
+case lex_const_overflow
+	file top.spin
+	run top.spin quiet
+
+case lex_dblbin_invalid
+	file top.spin
+	run top.spin quiet
+
+case lex_docbrace_eof
+	file top.spin
+	run top.spin quiet
+
+case lex_error_wins
+	file top.spin
+	run top.spin quiet
+
+case lex_float_double_denormal
+	file top.spin
+	run top.spin quiet
+
+case lex_float_range
+	file top.spin
+	run top.spin quiet
+
+case lex_float_toolong
+	file top.spin
+	run top.spin quiet
+
+case lex_negcon_err
+	file top.spin
+	run top.spin quiet
+
+case lex_stray_brace
+	file top.spin
+	run top.spin quiet
+
+case lex_string_cr_cont
+	file top.spin
+	run top.spin quiet
+
+case lex_string_cr_first
+	file top.spin
+	run top.spin quiet
+
+case lex_string_empty
+	file top.spin
+	run top.spin quiet
+
+case lex_string_eof_cont
+	file top.spin
+	run top.spin quiet
+
+case lex_string_eof_first
+	file top.spin
+	run top.spin quiet
+
+case lex_sym_toolong
+	file top.spin
+	run top.spin quiet
+
+case lex_unrecognized
+	file top.spin
+	run top.spin quiet
+
+case list_fail_ascii
+	gen top.spin ee2f51daf91fc928671b3ae9512ec964d14c2bd3cc474df3a0ee0af542f078a0 list-fill 38457 9
+	run top.spin quiet
+
+case list_fail_freq
+	gen top.spin 1dafe7eb36faa69f3b4fa2a8a5d97ef94c4af7b5cf1d5c8701d53ffa3270ab4a list-fill 38458 30
+	run top.spin quiet
+
+case list_fail_hdr
+	gen top.spin cef21de9bef1b71572ffe6b64f0a3d7e14bee44228ede008134a3e3ca5825295 list-fill 38459 9
+	run top.spin quiet
+
+case list_fail_hex
+	gen top.spin c1e4c144b1a29bfefb328f43d998f0ecbb5085f41a3b5e62e2cc6894fa288cb7 list-fill 38458 8
+	run top.spin quiet
+
+case list_fail_mode
+	gen top.spin ebb77a5ba47a3262247a3b1e16d3d33db5874335544911251022ceb06cafe164 list-fill 38458 47
+	run top.spin quiet
+
+case list_fail_offs
+	gen top.spin 1a87fc809776ec488d7986ff1160f0411a735f45bd11b3b3bc1650ef2d68e2b7 list-fill 38458 14
+	run top.spin quiet
+
+case list_fail_pad1
+	gen top.spin c48fcd06d4f34809d5f8d1330e43bda1c5ca95f2a3c83e82eec14e5fcaba05ea list-fill 38457 16
+	run top.spin quiet
+
+case list_fail_pad2
+	gen top.spin 4b73dcee1fc77421b18653a30c7a7b8dc9c49c7cd6b8632774800425822aa4d6 list-fill 38457 15
+	run top.spin quiet
+
+case list_fail_pad3
+	gen top.spin 0783f1c80cb566b9e0462ece2f013a04db59a883265ed1fcd9baed7351be3f61 list-fill 38457 14
+	run top.spin quiet
+
+case list_limit
+	file top.spin
+	run top.spin quiet eeprom-size=1048576
+
+case list_overflow
+	gen top.spin d033559c1995af49c6e7d10c016ffa8fd650370591dd832a1668b529eee624a2 var-list 6700
+	run top.spin quiet
+
+case list_overflow_printobj
+	gen top.spin c2e039a1d62976522f4c66eac0d15760c3cc8b73b9de8ad29028203ba71c84d9 var-list 6600
+	run top.spin quiet
+
+case local_array_no_bracket
+	file top.spin
+	run top.spin quiet
+
+case local_array_too_big
+	file top.spin
+	run top.spin quiet
+
+case local_array_undefined
+	file top.spin
+	run top.spin quiet
+
+case local_is_const
+	file top.spin
+	run top.spin quiet
+
+case local_missing_comma
+	file top.spin
+	run top.spin quiet
+
+case locals_total_too_big
+	file top.spin
+	run top.spin quiet
+
+case missing_obj
+	file top.spin
+	run top.spin quiet
+
+case missing_top
+	file top.spin
+	run raw: -q nosuch.spin
+	run raw: -q -o nonexistent_dir/x.binary top.spin
+
+case nest_case_10
+	file top.spin
+	run no-golden=18 top.spin quiet
+
+case nest_if_10
+	file top.spin
+	run no-golden=18 top.spin quiet
+
+case nest_lookup_too_deep
+	file top.spin
+	run no-golden=18 top.spin quiet
+
+case nest_repeat_10
+	file top.spin
+	run no-golden=18 top.spin quiet
+
+case next_outside
+	file top.spin
+	run top.spin quiet
+
+case no_pub
+	file top.spin
+	run top.spin quiet
+
+case obj_bad_element
+	file top.spin
+	run top.spin quiet
+
+case obj_bad_filename
+	file top.spin
+	run top.spin quiet
+
+case obj_count_no_bracket
+	file top.spin
+	run top.spin quiet
+
+case obj_count_undefined
+	file top.spin
+	run top.spin quiet
+
+case obj_count_zero
+	file top.spin
+	run top.spin quiet
+
+case obj_dup_name
+	file top.spin
+	run top.spin quiet
+
+case obj_gt64k_control
+	file top.spin
+	run top.spin quiet
+
+case obj_image_overflow
+	file top.spin
+	run top.spin quiet include=../_shared/big_children
+
+case obj_indented_designator
+	file top.spin
+	run top.spin quiet
+
+case obj_instances_overflow
+	file top.spin
+	run top.spin quiet
+
+case obj_limit_byte
+	file top.spin
+	run top.spin quiet
+
+case obj_limit_long
+	file top.spin
+	run top.spin eeprom-size=262144 quiet
+
+case obj_no_colon
+	file top.spin
+	run top.spin quiet
+
+case obj_trailing
+	file top.spin
+	run top.spin quiet
+
+case obj_var_overflow
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case ovf_assign_write
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_body
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_body_done
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_const_first
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_const_second
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_done_table
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_other_skip
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_range_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_range_expr
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_range_op
+	file top.spin
+	run top.spin quiet
+
+case ovf_case_skiprange
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_1
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_10
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_2
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_3
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_4
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_5
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_6
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_7
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_8
+	file top.spin
+	run top.spin quiet
+
+case ovf_coginit_sub_9
+	file top.spin
+	run top.spin quiet
+
+case ovf_compound_operator
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_natural_a
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_natural_b
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_not1_a
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_not1_b
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_not1_c
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_not2_a
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_not2_b
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_not2_c
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_not2_d
+	file top.spin
+	run top.spin quiet
+
+case ovf_const_one
+	file top.spin
+	run top.spin quiet
+
+case ovf_else_jmp
+	file top.spin
+	run top.spin quiet
+
+case ovf_else_jmp_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_elseif_jmp
+	file top.spin
+	run top.spin quiet
+
+case ovf_elseifnot_jmp
+	file top.spin
+	run top.spin quiet
+
+case ovf_if_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_if_jz
+	file top.spin
+	run top.spin quiet
+
+case ovf_next_jmp
+	file top.spin
+	run top.spin quiet
+
+case ovf_quit_in_case_const_a
+	file top.spin
+	run top.spin quiet
+
+case ovf_quit_in_case_const_b
+	file top.spin
+	run top.spin quiet
+
+case ovf_quit_in_case_pop
+	file top.spin
+	run top.spin quiet
+
+case ovf_quit_jmp
+	file top.spin
+	run top.spin quiet
+
+case ovf_reboot_a
+	file top.spin
+	run top.spin quiet
+
+case ovf_reboot_b
+	file top.spin
+	run top.spin quiet
+
+case ovf_reboot_c
+	file top.spin
+	run top.spin quiet
+
+case ovf_reg
+	file top.spin
+	run top.spin quiet
+
+case ovf_reg_range
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_count_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_count_body
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_count_djnz
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_count_djnz_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_count_expr
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_count_tjz
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_jmp
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_jmp_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_post_expr
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_body
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_from
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_from_again
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_opcode
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_operator
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_step_body
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_step_expr
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_to_again
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_var_write
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_while_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_while_body
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_while_expr
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_while_jmp
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_while_jmp_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_repeat_while_jz
+	file top.spin
+	run top.spin quiet
+
+case ovf_return
+	file top.spin
+	run top.spin quiet
+
+case ovf_size_address
+	file top.spin
+	run top.spin quiet
+
+case ovf_size_index
+	file top.spin
+	run top.spin quiet
+
+case ovf_string_pool
+	file top.spin
+	run top.spin quiet
+
+case ovf_var_noncompact_byte
+	file top.spin
+	run top.spin quiet
+
+case ovf_var_two_byte_address
+	file top.spin
+	run top.spin quiet
+
+case p2_local_dup_param
+	file top.spin
+	run top.spin quiet
+
+case p2_param_dup_param
+	file top.spin
+	run top.spin quiet
+
+case p2_param_is_var
+	file top.spin
+	run top.spin quiet
+
+case p2_result_is_var
+	file top.spin
+	run top.spin quiet
+
+case preinc_index_error
+	file top.spin
+	run top.spin quiet
+
+case preinc_not_var
+	file top.spin
+	run top.spin quiet
+
+case presign_not_var
+	file top.spin
+	run top.spin quiet
+
+case pri_body_error
+	file top.spin
+	run top.spin quiet
+
+case pri_indented_designator
+	file top.spin
+	run top.spin quiet
+
+case pri_name_missing
+	file top.spin
+	run top.spin quiet
+
+case pubcon_full_pub_name
+	file top.spin
+	run top.spin quiet
+
+case pubcon_full_pub_params
+	file top.spin
+	run top.spin quiet
+
+case quit_outside
+	file top.spin
+	run top.spin quiet
+
+case r3_dat_label_limit
+	gen top.spin 961649857407e9a4d2ffb30ad2e5741411de9ad4046f1a5049b7dbbe08d584eb dat-labels 1048576
+	run top.spin quiet
+
+case r7_dat_label_limit
+	gen top.spin 8ed2de7095fa9e1d4bf7801151e7eb68f9bf6f2998e8bf2201e19192ba74bfff dat-label-lines 1048576
+	run top.spin quiet
+
+case reg_index_error
+	file top.spin
+	run top.spin quiet
+
+case reg_range_hi_error
+	file top.spin
+	run top.spin quiet
+
+case reg_range_missing_bracket
+	file top.spin
+	run top.spin quiet
+
+case rep_count_body_error
+	file top.spin
+	run top.spin quiet
+
+case rep_plain_body_error
+	file top.spin
+	run top.spin quiet
+
+case rep_post_expr_undefined
+	file top.spin
+	run top.spin quiet
+
+case rep_post_extra
+	file top.spin
+	run top.spin quiet
+
+case rep_pre_body_error
+	file top.spin
+	run top.spin quiet
+
+case rep_pre_expr_undefined
+	file top.spin
+	run top.spin quiet
+
+case rep_pre_extra
+	file top.spin
+	run top.spin quiet
+
+case rep_var_body_error
+	file top.spin
+	run top.spin quiet
+
+case rep_var_body_step_error
+	file top.spin
+	run top.spin quiet
+
+case rep_var_from_error
+	file top.spin
+	run top.spin quiet
+
+case rep_var_from_string
+	file top.spin
+	run top.spin quiet
+
+case rep_var_junk
+	file top.spin
+	run top.spin quiet
+
+case rep_var_no_from
+	file top.spin
+	run top.spin quiet
+
+case rep_var_no_to
+	file top.spin
+	run top.spin quiet
+
+case rep_var_not_var
+	file top.spin
+	run top.spin quiet
+
+case rep_var_step_error
+	file top.spin
+	run top.spin quiet
+
+case rep_var_step_extra
+	file top.spin
+	run top.spin quiet
+
+case rep_var_to_error
+	file top.spin
+	run top.spin quiet
+
+case repeat_skip_error
+	file top.spin
+	run top.spin quiet
+
+case res_addr_not_long
+	file top.spin
+	run top.spin quiet
+
+case res_addr_out_of_range
+	file top.spin
+	run top.spin quiet
+
+case res_after_term_lexerr
+	file top.spin
+	run top.spin quiet
+
+case res_asm_org_in_con
+	file top.spin
+	run top.spin quiet
+
+case res_at_float
+	file top.spin
+	run top.spin quiet
+
+case res_at_lexerr
+	file top.spin
+	run top.spin quiet
+
+case res_at_notdat
+	file top.spin
+	run top.spin quiet
+
+case res_at_undefined
+	file top.spin
+	run top.spin quiet
+
+case res_dat_float
+	file top.spin
+	run top.spin quiet
+
+case res_expect_term
+	file top.spin
+	run top.spin quiet
+
+case res_first_lexerr
+	file top.spin
+	run top.spin quiet
+
+case res_float_after_int
+	file top.spin
+	run top.spin quiet
+
+case res_floatkw_in_int
+	file top.spin
+	run top.spin quiet
+
+case res_floatkw_noclose
+	file top.spin
+	run top.spin quiet
+
+case res_floatkw_noparen
+	file top.spin
+	run top.spin quiet
+
+case res_hash_lexerr
+	file top.spin
+	run top.spin quiet
+
+case res_hash_noname
+	file top.spin
+	run top.spin quiet
+
+case res_int_after_float
+	file top.spin
+	run top.spin quiet
+
+case res_intop_in_float
+	file top.spin
+	run top.spin quiet
+
+case res_local_lexerr
+	file top.spin
+	run top.spin quiet
+
+case res_obj_nohash
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case res_paren_noclose
+	file top.spin
+	run top.spin quiet
+
+case res_reg_float
+	file top.spin
+	run top.spin quiet
+
+case res_reg_in_con
+	file top.spin
+	run top.spin quiet
+
+case res_round_in_float
+	file top.spin
+	run top.spin quiet
+
+case res_round_noclose
+	file top.spin
+	run top.spin quiet
+
+case res_round_noparen
+	file top.spin
+	run top.spin quiet
+
+case res_sqrt_negative
+	file top.spin
+	run top.spin quiet
+
+case res_too_complex
+	file top.spin
+	run top.spin quiet
+
+case res_trunc_in_float
+	file top.spin
+	run top.spin quiet
+
+case res_trunc_noclose
+	file top.spin
+	run top.spin quiet
+
+case res_trunc_noparen
+	file top.spin
+	run top.spin quiet
+
+case res_unary_intop_in_float
+	file top.spin
+	run top.spin quiet
+
+case res_unary_operand_err
+	file top.spin
+	run top.spin quiet
+
+case res_undefined_symbol
+	file top.spin
+	run top.spin quiet
+
+case return_expr_error
+	file top.spin
+	run top.spin quiet
+
+case rt_at_notvar
+	file top.spin
+	run top.spin quiet
+
+case rt_at_reg
+	file top.spin
+	run top.spin quiet
+
+case rt_atat_operand_err
+	file top.spin
+	run top.spin quiet
+
+case rt_back_noname
+	file top.spin
+	run top.spin quiet
+
+case rt_cognew_noclose
+	file top.spin
+	run top.spin quiet
+
+case rt_cognew_nocomma
+	file top.spin
+	run top.spin quiet
+
+case rt_cognew_noparen
+	file top.spin
+	run top.spin quiet
+
+case rt_cognew_stack_err
+	file top.spin
+	run top.spin quiet
+
+case rt_cognew_sub_params_err
+	file top.spin
+	run top.spin quiet
+
+case rt_constant_noparen
+	file top.spin
+	run top.spin quiet
+
+case rt_constant_undef
+	file top.spin
+	run top.spin quiet
+
+case rt_expect_term
+	file top.spin
+	run top.spin quiet
+
+case rt_inst_noparen
+	file top.spin
+	run top.spin quiet
+
+case rt_lookup_expr_err
+	file top.spin
+	run top.spin quiet
+
+case rt_lookup_noclose
+	file top.spin
+	run top.spin quiet
+
+case rt_lookup_nocolon
+	file top.spin
+	run top.spin quiet
+
+case rt_lookup_noparen
+	file top.spin
+	run top.spin quiet
+
+case rt_lookup_range_err
+	file top.spin
+	run top.spin quiet
+
+case rt_obj_index_err
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case rt_obj_nodot
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case rt_obj_nosuchpub
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case rt_obj_params_err
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case rt_paren_noclose
+	file top.spin
+	run top.spin quiet
+
+case rt_round_err
+	file top.spin
+	run top.spin quiet
+
+case rt_string_noclose
+	file top.spin
+	run top.spin quiet
+
+case rt_string_noparen
+	file top.spin
+	run top.spin quiet
+
+case rt_string_not_allowed
+	file top.spin
+	run top.spin quiet
+
+case rt_string_undef
+	file top.spin
+	run top.spin quiet
+
+case rt_string_zero
+	file top.spin
+	run top.spin quiet
+
+case rt_sub_params_err
+	file top.spin
+	run top.spin quiet
+
+case rt_unary_operand_err
+	file top.spin
+	run top.spin quiet
+
+case rt_var_index_err
+	file top.spin
+	run top.spin quiet
+
+case runtime_limit
+	file top.spin
+	run top.spin quiet
+
+case self_include
+	file top.spin
+	run top.spin quiet
+
+case size_expr_error
+	file top.spin
+	run top.spin quiet
+
+case size_index_error
+	file top.spin
+	run top.spin quiet
+
+case size_no_bracket
+	file top.spin
+	run top.spin quiet
+
+case size_override_larger
+	file top.spin
+	run top.spin quiet
+
+case spr_expr_error
+	file top.spin
+	run top.spin quiet
+
+case stack_not_const
+	file top.spin
+	run top.spin quiet
+
+case stack_too_big
+	file top.spin
+	run top.spin quiet
+
+case stmt_badchar
+	file top.spin
+	run top.spin quiet
+
+case stmt_extra_token
+	file top.spin
+	run top.spin quiet
+
+case stmt_not_variable
+	file top.spin
+	run top.spin quiet
+
+case str_buffer_limit
+	file top.spin
+	run top.spin quiet
+
+case str_buffer_limit_ctl
+	file top.spin
+	run top.spin quiet
+
+case string_chars_overflow
+	file top.spin
+	run top.spin quiet
+
+case string_count_257
+	file top.spin
+	run no-golden=19 top.spin quiet
+
+case string_count_258
+	file top.spin
+	run no-golden=19 top.spin quiet
+
+case string_too_many
+	file top.spin
+	run no-golden=19 top.spin quiet
+
+case sub_count_256
+	file top.spin
+	run top.spin quiet
+
+case sub_header_trailing
+	file top.spin
+	run top.spin quiet
+
+case sub_indented_designator
+	file top.spin
+	run top.spin quiet
+
+case sub_name_dup
+	file top.spin
+	run top.spin quiet
+
+case sub_name_missing
+	file top.spin
+	run top.spin quiet
+
+case sub_param_16
+	file top.spin
+	run top.spin quiet
+
+case sub_param_is_const
+	file top.spin
+	run top.spin quiet
+
+case sub_param_missing_comma
+	file top.spin
+	run top.spin quiet
+
+case sub_result_is_const
+	file top.spin
+	run top.spin quiet
+
+case token_error_beats_semantic_error
+	file top.spin
+	run top.spin quiet
+
+case unterminated_cross
+	file top.spin
+	file a.spin
+	file b.spin
+	run top.spin quiet
+
+case util_comma_or_end
+	file top.spin
+	run top.spin quiet
+
+case util_comma_or_right
+	file top.spin
+	run top.spin quiet
+
+case util_filename_badchar
+	file top.spin
+	run top.spin quiet
+
+case util_filename_long
+	file top.spin
+	run top.spin quiet
+
+case util_filename_noquote
+	file top.spin
+	run top.spin quiet
+
+case util_local_empty
+	file top.spin
+	run top.spin quiet
+
+case util_objname_limit
+	file top.spin
+	run top.spin quiet
+
+case util_objsym_nameless
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
+case util_pipe_or_end
+	file top.spin
+	run top.spin quiet
+
+case util_pubcon_name
+	file top.spin
+	run top.spin quiet
+
+case util_pubcon_type
+	file top.spin
+	run top.spin quiet
+
+case util_pubcon_value
+	file top.spin
+	run top.spin quiet
+
+case var_alone
+	file top.spin
+	run top.spin quiet
+
+case var_binary_no_equal
+	file top.spin
+	run top.spin quiet
+
+case var_class_overflow
+	file top.spin
+	run top.spin quiet
+
+case var_count_no_bracket
+	file top.spin
+	run top.spin quiet
+
+case var_count_too_big
+	file top.spin
+	run top.spin quiet
+
+case var_count_undefined
+	file top.spin
+	run top.spin quiet
+
+case var_indented_designator
+	file top.spin
+	run top.spin quiet
+
+case var_index_error
+	file top.spin
+	run top.spin quiet
+
+case var_index_missing_bracket
+	file top.spin
+	run top.spin quiet
+
+case var_missing_comma
+	file top.spin
+	run top.spin quiet
+
+case var_name_dup
+	file top.spin
+	run top.spin quiet
+
+case var_no_size
+	file top.spin
+	run top.spin quiet
+
+case var_total_overflow
+	file top.spin
+	run top.spin quiet
+
+# Child objects that obj_image_overflow reaches through its include folder.
+shared _shared/big_children
+	file c1.spin
+	file c2.spin
+	file c3.spin

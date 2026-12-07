@@ -1,0 +1,663 @@
+package p1corpus
+
+import (
+	"bufio"
+	"bytes"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path"
+	"regexp"
+	"strconv"
+	"strings"
+)
+
+// ManifestName is the name of the manifest file in an area directory.
+const ManifestName = "MANIFEST"
+
+// SharedDir is the conventional folder of an area directory that holds the
+// shared include data its cases reach.
+const SharedDir = "_shared"
+
+// LedgerEntries is the number of entries in the P1 defect ledger, so the
+// highest entry a no-golden marker may name.
+const LedgerEntries = 40
+
+// OutPlaceholder stands for an output path in a raw run's arguments. The
+// harness replaces it with a path in its staging copy (Run.Argv).
+const OutPlaceholder = "{out}"
+
+// Term is a neutral option of a run.
+type Term string
+
+// The terms a run may name. Each comment gives the OpenSpin option the term
+// stands for; the harness translates a term for the compiler it drives.
+const (
+	Quiet           Term = "quiet"            // -q: no banner, no text but errors
+	Unused          Term = "unused"           // -u: unused method elimination
+	Listing         Term = "listing"          // -v: the verbose listing
+	Doc             Term = "doc"              // -d: documentation mode
+	Tree            Term = "tree"             // -t: the object file tree only
+	Files           Term = "files"            // -f: the list of files read
+	Symbols         Term = "symbols"          // -s: the top object's PUB and CON symbols
+	DatOnly         Term = "dat-only"         // -c: only the DAT sections
+	Eeprom          Term = "eeprom"           // -e: the eeprom image
+	Binary          Term = "binary"           // -b: the binary image
+	NoPreprocessor  Term = "no-preprocessor"  // -p: the preprocessor disabled
+	AltPreprocessor Term = "alt-preprocessor" // -a: the alternative preprocessor rules
+	EepromSize      Term = "eeprom-size"      // -M N: the eeprom size; takes a decimal value
+	Define          Term = "define"           // -D NAME: a define; takes a value
+	Include         Term = "include"          // -I DIR: an include folder; takes a folder relative to the working folder
+)
+
+// valued reports, for every known term, whether it takes a value.
+var valued = map[Term]bool{
+	Quiet: false, Unused: false, Listing: false, Doc: false, Tree: false, Files: false,
+	Symbols: false, DatOnly: false, Eeprom: false, Binary: false, NoPreprocessor: false,
+	AltPreprocessor: false, EepromSize: true, Define: true, Include: true,
+}
+
+// Option is one neutral option of a run: a term, and its value if the term
+// takes one.
+type Option struct {
+	Term  Term
+	Value string
+}
+
+// String returns the option as a manifest writes it.
+func (o Option) String() string {
+	if valued[o.Term] {
+		return string(o.Term) + "=" + o.Value
+	}
+	return string(o.Term)
+}
+
+// Manifest is the parsed manifest of one area directory.
+type Manifest struct {
+	Name   string   // the file it was read from, for messages
+	Cases  []Case   // in file order, which is byte order of their names
+	Shared []Shared // in file order, which is byte order of their folders
+}
+
+// Case is one case folder and its runs.
+type Case struct {
+	Name      string      // the folder's name
+	Line      int         // the line of its case keyword
+	Files     []string    // its committed inputs, slash paths relative to the folder
+	Generated []Generated // its inputs that are made, not committed
+	Runs      []Run
+}
+
+// Generated is an input a generator makes in the staging copy.
+type Generated struct {
+	Path      string   // slash path relative to the case folder
+	SHA256    string   // the digest the made file must have, lower-case hex
+	Generator string   // the generator's name
+	Args      []string // the generator's arguments
+	Line      int
+}
+
+// Run is one compile of a case.
+type Run struct {
+	Line     int      // the line of its run keyword
+	Dir      string   // working folder, slash path relative to the case folder; "" is the case folder
+	Top      string   // the file the compiler is given, relative to Dir; "" in a raw run
+	Options  []Option // neutral options in the order they are passed; none in a raw run
+	Raw      bool     // the run passes RawArgs to the reference compiler verbatim
+	RawArgs  []string // a raw run's arguments, which may hold OutPlaceholder
+	NoGolden int      // the ledger entry of a leg with no golden; 0 for a leg with one
+}
+
+// Shared is a folder of include data in an area directory.
+type Shared struct {
+	Dir   string   // slash path relative to the area directory
+	Files []string // slash paths relative to Dir
+	Line  int
+}
+
+// ID identifies the run within its case: the run as the manifest writes it,
+// less its no-golden marker. A case's runs have distinct IDs.
+func (r Run) ID() string {
+	var parts []string
+	if r.Dir != "" {
+		parts = append(parts, "dir="+quote(r.Dir))
+	}
+	if r.Raw {
+		parts = append(parts, "raw:")
+		for _, a := range r.RawArgs {
+			parts = append(parts, quote(a))
+		}
+		return strings.Join(parts, " ")
+	}
+	parts = append(parts, quote(r.Top))
+	for _, o := range r.Options {
+		parts = append(parts, quote(o.String()))
+	}
+	return strings.Join(parts, " ")
+}
+
+// Has reports whether the run names term.
+func (r Run) Has(term Term) bool {
+	for _, o := range r.Options {
+		if o.Term == term {
+			return true
+		}
+	}
+	return false
+}
+
+// Values returns the values of every option of the run that names term, in
+// order. Values(Include) is the run's ordered include list.
+func (r Run) Values(term Term) []string {
+	var vals []string
+	for _, o := range r.Options {
+		if o.Term == term {
+			vals = append(vals, o.Value)
+		}
+	}
+	return vals
+}
+
+// Argv returns a raw run's arguments with every OutPlaceholder replaced by
+// out. It returns nil for a run that is not raw.
+func (r Run) Argv(out string) []string {
+	if !r.Raw {
+		return nil
+	}
+	argv := make([]string, len(r.RawArgs))
+	for i, a := range r.RawArgs {
+		argv[i] = strings.ReplaceAll(a, OutPlaceholder, out)
+	}
+	return argv
+}
+
+// Case returns the case named name.
+func (m *Manifest) Case(name string) (Case, bool) {
+	for _, c := range m.Cases {
+		if c.Name == name {
+			return c, true
+		}
+	}
+	return Case{}, false
+}
+
+// RunCount returns the number of runs over every case.
+func (m *Manifest) RunCount() int {
+	n := 0
+	for _, c := range m.Cases {
+		n += len(c.Runs)
+	}
+	return n
+}
+
+// ReadFile parses the manifest file at name.
+func ReadFile(name string) (*Manifest, error) {
+	data, err := os.ReadFile(name)
+	if err != nil {
+		return nil, err
+	}
+	return Parse(name, bytes.NewReader(data))
+}
+
+// Parse reads a manifest from r. name labels its messages. Parse checks
+// everything that needs no file system: the syntax, the terms and their
+// values, the paths, the order of the entries, the ledger range and the
+// absence of host paths. It reports every problem it finds, each prefixed
+// with name and line.
+func Parse(name string, r io.Reader) (*Manifest, error) {
+	p := &parser{m: &Manifest{Name: name}}
+	sc := bufio.NewScanner(r)
+	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+	for sc.Scan() {
+		p.line++
+		p.parseLine(sc.Text())
+	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("%s: %w", name, err)
+	}
+	p.finish()
+	if len(p.errs) > 0 {
+		return nil, errors.Join(p.errs...)
+	}
+	return p.m, nil
+}
+
+type parser struct {
+	m      *Manifest
+	line   int
+	cur    *Case   // the case whose entry is open, if any
+	shared *Shared // the shared folder whose entry is open, if any
+	errs   []error
+}
+
+func (p *parser) errorf(format string, args ...any) {
+	p.errs = append(p.errs, fmt.Errorf("%s:%d: %s", p.m.Name, p.line, fmt.Sprintf(format, args...)))
+}
+
+func (p *parser) parseLine(text string) {
+	trimmed := strings.TrimSpace(text)
+	if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+		return
+	}
+	toks, err := tokenize(trimmed)
+	if err != nil {
+		p.errorf("%v", err)
+		return
+	}
+	switch kw, args := toks[0], toks[1:]; kw {
+	case "case":
+		p.closeEntry()
+		p.parseCase(args)
+	case "shared":
+		p.closeEntry()
+		p.parseShared(args)
+	case "file":
+		p.parseFile(args)
+	case "gen":
+		p.parseGen(args)
+	case "run":
+		p.parseRun(args)
+	default:
+		p.errorf("unknown keyword %q", kw)
+	}
+}
+
+func (p *parser) parseCase(args []string) {
+	if len(args) != 1 {
+		p.errorf("case takes one name, got %d tokens", len(args))
+		p.cur = &Case{Line: p.line} // takes the entry's lines, kept out of the manifest
+		return
+	}
+	name := args[0]
+	if err := checkComponent(name); err != nil {
+		p.errorf("case %q: %v", name, err)
+		p.cur = &Case{Name: name, Line: p.line} // takes the entry's lines, kept out of the manifest
+		return
+	}
+	if n := len(p.m.Cases); n > 0 && p.m.Cases[n-1].Name >= name {
+		p.errorf("case %q follows %q: cases are in byte order, each once", name, p.m.Cases[n-1].Name)
+	}
+	p.m.Cases = append(p.m.Cases, Case{Name: name, Line: p.line})
+	p.cur = &p.m.Cases[len(p.m.Cases)-1]
+}
+
+func (p *parser) parseShared(args []string) {
+	if len(args) != 1 {
+		p.errorf("shared takes one folder, got %d tokens", len(args))
+		p.shared = &Shared{Line: p.line} // takes the entry's lines, kept out of the manifest
+		return
+	}
+	dir := args[0]
+	if err := checkPath(dir); err != nil {
+		p.errorf("shared %q: %v", dir, err)
+		p.shared = &Shared{Dir: dir, Line: p.line} // takes the entry's lines, kept out of the manifest
+		return
+	}
+	if n := len(p.m.Shared); n > 0 && p.m.Shared[n-1].Dir >= dir {
+		p.errorf("shared %q follows %q: shared folders are in byte order, each once", dir, p.m.Shared[n-1].Dir)
+	}
+	p.m.Shared = append(p.m.Shared, Shared{Dir: dir, Line: p.line})
+	p.shared = &p.m.Shared[len(p.m.Shared)-1]
+}
+
+func (p *parser) closeEntry() {
+	if p.cur != nil {
+		if len(p.cur.Runs) == 0 {
+			p.errs = append(p.errs, fmt.Errorf("%s:%d: case %s has no run", p.m.Name, p.cur.Line, p.cur.Name))
+		}
+		if len(p.cur.Files) == 0 && len(p.cur.Generated) == 0 {
+			p.errs = append(p.errs, fmt.Errorf("%s:%d: case %s names no input", p.m.Name, p.cur.Line, p.cur.Name))
+		}
+	}
+	if p.shared != nil && len(p.shared.Files) == 0 {
+		p.errs = append(p.errs, fmt.Errorf("%s:%d: shared %s names no file", p.m.Name, p.shared.Line, p.shared.Dir))
+	}
+	p.cur, p.shared = nil, nil
+}
+
+func (p *parser) finish() {
+	p.closeEntry()
+	cases := map[string]bool{}
+	for _, c := range p.m.Cases {
+		cases[c.Name] = true
+	}
+	for _, s := range p.m.Shared {
+		if top, _, _ := strings.Cut(s.Dir, "/"); cases[top] {
+			p.errs = append(p.errs, fmt.Errorf("%s:%d: shared %s lies in the folder of case %s", p.m.Name, s.Line, s.Dir, top))
+		}
+	}
+	for i := range p.m.Cases {
+		p.checkTops(&p.m.Cases[i])
+	}
+}
+
+// checkTops requires every run's top to be an input the case names, and the
+// runs of a case to be distinct.
+func (p *parser) checkTops(c *Case) {
+	inputs := map[string]bool{}
+	for _, f := range c.Files {
+		inputs[f] = true
+	}
+	for _, g := range c.Generated {
+		inputs[g.Path] = true
+	}
+	ids := map[string]int{}
+	for _, r := range c.Runs {
+		if prev, dup := ids[r.ID()]; dup {
+			p.errs = append(p.errs, fmt.Errorf("%s:%d: case %s: run repeats the run of line %d", p.m.Name, r.Line, c.Name, prev))
+		}
+		ids[r.ID()] = r.Line
+		if r.Raw {
+			continue
+		}
+		if top := path.Join(r.Dir, r.Top); !inputs[top] {
+			p.errs = append(p.errs, fmt.Errorf("%s:%d: case %s: top %s is not a file or gen of the case", p.m.Name, r.Line, c.Name, top))
+		}
+	}
+}
+
+func (p *parser) parseFile(args []string) {
+	if len(args) != 1 {
+		p.errorf("file takes one path, got %d tokens", len(args))
+		return
+	}
+	name := args[0]
+	if err := checkPath(name); err != nil {
+		p.errorf("file %q: %v", name, err)
+		return
+	}
+	switch {
+	case p.cur != nil:
+		if p.named(name) {
+			p.errorf("case %s names %s twice", p.cur.Name, name)
+			return
+		}
+		p.cur.Files = append(p.cur.Files, name)
+	case p.shared != nil:
+		for _, f := range p.shared.Files {
+			if f == name {
+				p.errorf("shared %s names %s twice", p.shared.Dir, name)
+				return
+			}
+		}
+		p.shared.Files = append(p.shared.Files, name)
+	default:
+		p.errorf("file outside a case or shared entry")
+	}
+}
+
+// named reports whether the open case already names rel as a file or gen.
+func (p *parser) named(rel string) bool {
+	for _, f := range p.cur.Files {
+		if f == rel {
+			return true
+		}
+	}
+	for _, g := range p.cur.Generated {
+		if g.Path == rel {
+			return true
+		}
+	}
+	return false
+}
+
+var (
+	reSHA256    = regexp.MustCompile(`^[0-9a-f]{64}$`)
+	reGenerator = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]*$`)
+	reDecimal   = regexp.MustCompile(`^[0-9]+$`)
+)
+
+func (p *parser) parseGen(args []string) {
+	if p.cur == nil {
+		p.errorf("gen outside a case entry")
+		return
+	}
+	if len(args) < 3 {
+		p.errorf("gen takes a path, a sha256 and a generator, got %d tokens", len(args))
+		return
+	}
+	g := Generated{Path: args[0], SHA256: args[1], Generator: args[2], Args: args[3:], Line: p.line}
+	if err := checkPath(g.Path); err != nil {
+		p.errorf("gen %q: %v", g.Path, err)
+		return
+	}
+	if p.named(g.Path) {
+		p.errorf("case %s names %s twice", p.cur.Name, g.Path)
+		return
+	}
+	if !reSHA256.MatchString(g.SHA256) {
+		p.errorf("gen %s: %q is not 64 lower-case hex digits", g.Path, g.SHA256)
+		return
+	}
+	if !reGenerator.MatchString(g.Generator) {
+		p.errorf("gen %s: %q is not a generator name", g.Path, g.Generator)
+		return
+	}
+	p.cur.Generated = append(p.cur.Generated, g)
+}
+
+func (p *parser) parseRun(args []string) {
+	if p.cur == nil {
+		p.errorf("run outside a case entry")
+		return
+	}
+	r := Run{Line: p.line}
+	ok := true
+	for len(args) > 0 {
+		key, val, isAttr := strings.Cut(args[0], "=")
+		if !isAttr || (key != "dir" && key != "no-golden") {
+			break
+		}
+		args = args[1:]
+		switch key {
+		case "dir":
+			if r.Dir != "" {
+				p.errorf("run names dir= twice")
+				ok = false
+			} else if err := checkPath(val); err != nil {
+				p.errorf("run dir %q: %v", val, err)
+				ok = false
+			}
+			r.Dir = val
+		case "no-golden":
+			n, err := strconv.Atoi(val)
+			switch {
+			case r.NoGolden != 0:
+				p.errorf("run names no-golden= twice")
+				ok = false
+			case err != nil || n < 1 || n > LedgerEntries:
+				p.errorf("run no-golden=%s: not a ledger entry 1-%d", val, LedgerEntries)
+				ok = false
+			default:
+				r.NoGolden = n
+			}
+		}
+	}
+	switch {
+	case len(args) == 0:
+		p.errorf("run names no top and no raw:")
+		ok = false
+	case args[0] == "raw:":
+		r.Raw = true
+		r.RawArgs = append([]string{}, args[1:]...)
+		for _, a := range r.RawArgs {
+			if err := checkRawArg(a); err != nil {
+				p.errorf("raw argument %q: %v", a, err)
+				ok = false
+			}
+		}
+	default:
+		r.Top = args[0]
+		if err := checkPath(r.Top); err != nil {
+			p.errorf("run top %q: %v", r.Top, err)
+			ok = false
+		}
+		for _, tok := range args[1:] {
+			opt, err := parseOption(tok)
+			if err != nil {
+				p.errorf("run option %q: %v", tok, err)
+				ok = false
+				continue
+			}
+			r.Options = append(r.Options, opt)
+		}
+	}
+	if ok {
+		p.cur.Runs = append(p.cur.Runs, r)
+	}
+}
+
+func parseOption(tok string) (Option, error) {
+	name, val, hasVal := strings.Cut(tok, "=")
+	term := Term(name)
+	takes, known := valued[term]
+	switch {
+	case !known:
+		return Option{}, errors.New("not a neutral term")
+	case takes && (!hasVal || val == ""):
+		return Option{}, fmt.Errorf("%s takes a value", name)
+	case !takes && hasVal:
+		return Option{}, fmt.Errorf("%s takes no value", name)
+	}
+	switch term {
+	case EepromSize:
+		if !reDecimal.MatchString(val) {
+			return Option{}, errors.New("the eeprom size is a decimal number")
+		}
+	case Include:
+		if err := checkRelative(val); err != nil {
+			return Option{}, err
+		}
+	}
+	return Option{Term: term, Value: val}, nil
+}
+
+// checkComponent requires name to be one ordinary path component.
+func checkComponent(name string) error {
+	if strings.Contains(name, "/") {
+		return errors.New("a case name is one folder, with no slash")
+	}
+	return checkPath(name)
+}
+
+// checkPath requires a slash path in clean form, relative and inside its
+// folder, with no hidden component.
+func checkPath(p string) error {
+	if p == "" {
+		return errors.New("empty path")
+	}
+	if strings.Contains(p, `\`) {
+		return errors.New("paths are written with slashes")
+	}
+	if path.IsAbs(p) || !isLocal(p) {
+		return errors.New("not a path inside its folder")
+	}
+	if path.Clean(p) != p {
+		return errors.New("not in clean form")
+	}
+	for _, comp := range strings.Split(p, "/") {
+		if strings.HasPrefix(comp, ".") {
+			return errors.New("hidden component")
+		}
+	}
+	return nil
+}
+
+// checkRelative requires a relative slash path in clean form; unlike
+// checkPath it may climb out of its folder with leading .. components.
+func checkRelative(p string) error {
+	if p == "" {
+		return errors.New("empty path")
+	}
+	if strings.Contains(p, `\`) {
+		return errors.New("paths are written with slashes")
+	}
+	if path.IsAbs(p) || isHostPath(p) {
+		return errors.New("a host path")
+	}
+	if path.Clean(p) != p {
+		return errors.New("not in clean form")
+	}
+	return nil
+}
+
+func isLocal(p string) bool {
+	for _, comp := range strings.Split(p, "/") {
+		if comp == ".." || comp == "" {
+			return false
+		}
+	}
+	return true
+}
+
+var reDrive = regexp.MustCompile(`^[A-Za-z]:([/\\]|$)`)
+
+// isHostPath reports whether s is a path into the host's file system rather
+// than one relative to the staging copy: absolute in POSIX or Windows form,
+// or under a home folder.
+func isHostPath(s string) bool {
+	return strings.HasPrefix(s, "/") || strings.HasPrefix(s, `\`) || strings.HasPrefix(s, "~") ||
+		reDrive.MatchString(s)
+}
+
+// checkRawArg rejects a raw argument that holds a host path, alone or after
+// an option letter (-o/tmp/x), and any placeholder but OutPlaceholder.
+func checkRawArg(a string) error {
+	candidates := []string{a}
+	if len(a) > 2 && a[0] == '-' {
+		candidates = append(candidates, a[2:])
+	}
+	for _, c := range candidates {
+		if isHostPath(c) {
+			return fmt.Errorf("a host path; write an output path as %s", OutPlaceholder)
+		}
+	}
+	if strings.Contains(strings.ReplaceAll(a, OutPlaceholder, ""), "{") {
+		return fmt.Errorf("the only placeholder is %s", OutPlaceholder)
+	}
+	return nil
+}
+
+// tokenize splits a line into tokens separated by blanks. A token that begins
+// with a double quote is a Go string literal.
+func tokenize(line string) ([]string, error) {
+	var toks []string
+	for {
+		line = strings.TrimLeft(line, " \t")
+		if line == "" {
+			return toks, nil
+		}
+		if line[0] == '"' {
+			lit, err := strconv.QuotedPrefix(line)
+			if err != nil {
+				return nil, fmt.Errorf("bad quoted token at %q", line)
+			}
+			s, err := strconv.Unquote(lit)
+			if err != nil {
+				return nil, fmt.Errorf("bad quoted token %s", lit)
+			}
+			line = line[len(lit):]
+			if line != "" && line[0] != ' ' && line[0] != '\t' {
+				return nil, fmt.Errorf("quoted token %s runs into %q", lit, line)
+			}
+			toks = append(toks, s)
+			continue
+		}
+		end := strings.IndexAny(line, " \t")
+		if end < 0 {
+			end = len(line)
+		}
+		toks = append(toks, line[:end])
+		line = line[end:]
+	}
+}
+
+// quote returns s as a token: bare when that reads back as s, else a Go
+// string literal.
+func quote(s string) string {
+	if s == "" || strings.ContainsAny(s, " \t\"") || strconv.Quote(s) != `"`+s+`"` {
+		return strconv.Quote(s)
+	}
+	return s
+}

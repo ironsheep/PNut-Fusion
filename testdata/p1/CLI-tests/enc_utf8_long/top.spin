@@ -1,0 +1,7 @@
+ï»¿PUB go
+  return
+
+DAT
+s1  byte "aÃ©â‚¬ðŸ˜€z"
+s2  byte "aø€€€€z"
+s3  byte "aü€€€€€z"

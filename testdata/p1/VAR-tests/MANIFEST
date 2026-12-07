@@ -1,0 +1,11 @@
+# Focused P1 cases of variable blocks: one entry per case folder, naming its
+# inputs and its runs. The format is described in the package documentation of
+# internal/p1corpus (go doc ./internal/p1corpus).
+
+case var_negative_count
+	file top.spin
+	run top.spin quiet
+
+case var_zero_count
+	file top.spin
+	run top.spin quiet

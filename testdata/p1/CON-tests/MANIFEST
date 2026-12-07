@@ -1,0 +1,136 @@
+# Focused P1 cases of constant blocks, constant expressions and the clock
+# settings: one entry per case folder, naming its inputs and its runs. The
+# format is described in the package documentation of internal/p1corpus
+# (go doc ./internal/p1corpus).
+
+case block_line1_space
+	file top.spin
+	run top.spin listing quiet
+
+case clk_rcfast_only
+	file top.spin
+	run top.spin quiet
+
+case clk_rcslow
+	file top.spin
+	run top.spin quiet
+
+case clk_xinput_clkfreq
+	file top.spin
+	run top.spin quiet
+
+case clk_xtal_pll_encodings
+	file top.spin
+	run top.spin quiet
+
+case con_float_fold
+	file top.spin
+	run top.spin quiet
+
+case con_float_fold_e24
+	file top.spin
+	run no-golden=24 top.spin quiet
+
+case con_float_fold_e28
+	file top.spin
+	run no-golden=28 top.spin quiet
+
+case con_float_limit_arms
+	file top.spin
+	run top.spin quiet
+
+case con_forward_enum
+	file top.spin
+	run top.spin quiet
+
+case con_int_fold
+	file top.spin
+	run top.spin quiet
+
+case con_int_fold_e25
+	file top.spin
+	run no-golden=25 top.spin quiet
+
+case con_int_fold_e26
+	file top.spin
+	run no-golden=26 top.spin quiet
+
+case con_int_fold_e27
+	file top.spin
+	run no-golden=27 top.spin quiet
+
+case con_int_fold_e40
+	file top.spin
+	run no-golden=40 top.spin quiet
+
+case debug_baud_const
+	file top.spin
+	run top.spin quiet
+
+case dev_block_ok
+	file top.spin
+	run top.spin quiet
+
+case div_zero
+	file top.spin
+	run no-golden=25 top.spin listing quiet
+
+case dup_same_value_accepted
+	file top.spin
+	run top.spin quiet
+
+case enum_forward
+	file top.spin
+	run top.spin listing
+
+case float_double_normal
+	file top.spin
+	run top.spin listing quiet
+
+case float_double_normal_e24
+	file top.spin
+	run no-golden=24 top.spin listing quiet
+
+case float_forms
+	file top.spin
+	run top.spin listing quiet
+
+case free_only
+	file top.spin
+	run top.spin quiet
+
+case hash_collision
+	file top.spin
+	run top.spin quiet
+
+case info_overflow
+	file top.spin
+	run top.spin quiet
+
+case leading_text_as_con
+	file top.spin
+	run top.spin quiet
+
+case numbers_lists
+	file top.spin
+	run top.spin listing
+
+case numbers_lists_e24
+	file top.spin
+	run no-golden=24 top.spin listing
+
+case rotate_ops
+	file top.spin
+	run top.spin listing
+
+case rotate_ops_e27
+	file top.spin
+	run no-golden=27 top.spin listing
+
+case stack_negative
+	file top.spin
+	run top.spin quiet
+
+case sym_256_ok
+	file top.spin
+	run top.spin listing quiet

@@ -1,0 +1,462 @@
+# Focused P1 cases of object references, the object tree and the object image:
+# one entry per case folder, naming its inputs and its runs. The format is
+# described in the package documentation of internal/p1corpus (go doc
+# ./internal/p1corpus).
+
+case define_scope
+	file top.spin
+	file child1.spin
+	file child2.spin
+	run top.spin quiet
+
+case dis_lim_4096
+	file top.spin
+	file L.spin
+	file M.spin
+	run top.spin quiet
+
+case dis_lim_4097
+	file top.spin
+	file L.spin
+	file M.spin
+	run top.spin quiet
+
+case dis_list_full
+	file top.spin
+	file chunk.spin
+	run top.spin quiet
+
+case dis_ovf_id
+	file top.spin
+	file L.spin
+	file M.spin
+	run top.spin quiet
+
+case dis_ovf_num
+	file top.spin
+	file L.spin
+	file M.spin
+	run top.spin quiet
+
+case dis_ovf_off
+	file top.spin
+	file L.spin
+	file M.spin
+	run top.spin quiet
+
+case dis_ovf_subid
+	file top.spin
+	file L.spin
+	file M.spin
+	run top.spin quiet
+
+case dis_ovf_trail
+	file top.spin
+	file L.spin
+	file M.spin
+	run top.spin quiet
+
+case dis_u16_wrap
+	file top.spin
+	file ctl3.spin
+	file C1.spin
+	file C2.spin
+	file C3.spin
+	file C4.spin
+	run top.spin
+	run ctl3.spin
+
+case ext_dedupe
+	file top.spin
+	file child.spin
+	run top.spin
+
+case heap_overflow
+	file top.spin
+	file m1.spin
+	file m2.spin
+	file m3.spin
+	file m4.spin
+	file m5.spin
+	file m6.spin
+	file m7.spin
+	file m8.spin
+	file m9.spin
+	file x1_0.spin
+	file x1_1.spin
+	file x1_10.spin
+	file x1_11.spin
+	file x1_12.spin
+	file x1_13.spin
+	file x1_14.spin
+	file x1_15.spin
+	file x1_16.spin
+	file x1_17.spin
+	file x1_18.spin
+	file x1_19.spin
+	file x1_2.spin
+	file x1_20.spin
+	file x1_21.spin
+	file x1_22.spin
+	file x1_23.spin
+	file x1_24.spin
+	file x1_25.spin
+	file x1_26.spin
+	file x1_27.spin
+	file x1_28.spin
+	file x1_29.spin
+	file x1_3.spin
+	file x1_30.spin
+	file x1_31.spin
+	file x1_4.spin
+	file x1_5.spin
+	file x1_6.spin
+	file x1_7.spin
+	file x1_8.spin
+	file x1_9.spin
+	file x2_0.spin
+	file x2_1.spin
+	file x2_10.spin
+	file x2_11.spin
+	file x2_12.spin
+	file x2_13.spin
+	file x2_14.spin
+	file x2_15.spin
+	file x2_16.spin
+	file x2_17.spin
+	file x2_18.spin
+	file x2_19.spin
+	file x2_2.spin
+	file x2_20.spin
+	file x2_21.spin
+	file x2_22.spin
+	file x2_23.spin
+	file x2_24.spin
+	file x2_25.spin
+	file x2_26.spin
+	file x2_27.spin
+	file x2_28.spin
+	file x2_29.spin
+	file x2_3.spin
+	file x2_30.spin
+	file x2_31.spin
+	file x2_4.spin
+	file x2_5.spin
+	file x2_6.spin
+	file x2_7.spin
+	file x2_8.spin
+	file x2_9.spin
+	file x3_0.spin
+	file x3_1.spin
+	file x3_10.spin
+	file x3_11.spin
+	file x3_12.spin
+	file x3_13.spin
+	file x3_14.spin
+	file x3_15.spin
+	file x3_16.spin
+	file x3_17.spin
+	file x3_18.spin
+	file x3_19.spin
+	file x3_2.spin
+	file x3_20.spin
+	file x3_21.spin
+	file x3_22.spin
+	file x3_23.spin
+	file x3_24.spin
+	file x3_25.spin
+	file x3_26.spin
+	file x3_27.spin
+	file x3_28.spin
+	file x3_29.spin
+	file x3_3.spin
+	file x3_30.spin
+	file x3_31.spin
+	file x3_4.spin
+	file x3_5.spin
+	file x3_6.spin
+	file x3_7.spin
+	file x3_8.spin
+	file x3_9.spin
+	file x4_0.spin
+	file x4_1.spin
+	file x4_10.spin
+	file x4_11.spin
+	file x4_12.spin
+	file x4_13.spin
+	file x4_14.spin
+	file x4_15.spin
+	file x4_16.spin
+	file x4_17.spin
+	file x4_18.spin
+	file x4_19.spin
+	file x4_2.spin
+	file x4_20.spin
+	file x4_21.spin
+	file x4_22.spin
+	file x4_23.spin
+	file x4_24.spin
+	file x4_25.spin
+	file x4_26.spin
+	file x4_27.spin
+	file x4_28.spin
+	file x4_29.spin
+	file x4_3.spin
+	file x4_30.spin
+	file x4_31.spin
+	file x4_4.spin
+	file x4_5.spin
+	file x4_6.spin
+	file x4_7.spin
+	file x4_8.spin
+	file x4_9.spin
+	file x5_0.spin
+	file x5_1.spin
+	file x5_10.spin
+	file x5_11.spin
+	file x5_12.spin
+	file x5_13.spin
+	file x5_14.spin
+	file x5_15.spin
+	file x5_16.spin
+	file x5_17.spin
+	file x5_18.spin
+	file x5_19.spin
+	file x5_2.spin
+	file x5_20.spin
+	file x5_21.spin
+	file x5_22.spin
+	file x5_23.spin
+	file x5_24.spin
+	file x5_25.spin
+	file x5_26.spin
+	file x5_27.spin
+	file x5_28.spin
+	file x5_29.spin
+	file x5_3.spin
+	file x5_30.spin
+	file x5_31.spin
+	file x5_4.spin
+	file x5_5.spin
+	file x5_6.spin
+	file x5_7.spin
+	file x5_8.spin
+	file x5_9.spin
+	file x6_0.spin
+	file x6_1.spin
+	file x6_10.spin
+	file x6_11.spin
+	file x6_12.spin
+	file x6_13.spin
+	file x6_14.spin
+	file x6_15.spin
+	file x6_16.spin
+	file x6_17.spin
+	file x6_18.spin
+	file x6_19.spin
+	file x6_2.spin
+	file x6_20.spin
+	file x6_21.spin
+	file x6_22.spin
+	file x6_23.spin
+	file x6_24.spin
+	file x6_25.spin
+	file x6_26.spin
+	file x6_27.spin
+	file x6_28.spin
+	file x6_29.spin
+	file x6_3.spin
+	file x6_30.spin
+	file x6_31.spin
+	file x6_4.spin
+	file x6_5.spin
+	file x6_6.spin
+	file x6_7.spin
+	file x6_8.spin
+	file x6_9.spin
+	file x7_0.spin
+	file x7_1.spin
+	file x7_10.spin
+	file x7_11.spin
+	file x7_12.spin
+	file x7_13.spin
+	file x7_14.spin
+	file x7_15.spin
+	file x7_16.spin
+	file x7_17.spin
+	file x7_18.spin
+	file x7_19.spin
+	file x7_2.spin
+	file x7_20.spin
+	file x7_21.spin
+	file x7_22.spin
+	file x7_23.spin
+	file x7_24.spin
+	file x7_25.spin
+	file x7_26.spin
+	file x7_27.spin
+	file x7_28.spin
+	file x7_29.spin
+	file x7_3.spin
+	file x7_30.spin
+	file x7_31.spin
+	file x7_4.spin
+	file x7_5.spin
+	file x7_6.spin
+	file x7_7.spin
+	file x7_8.spin
+	file x7_9.spin
+	file x8_0.spin
+	file x8_1.spin
+	file x8_10.spin
+	file x8_11.spin
+	file x8_12.spin
+	file x8_13.spin
+	file x8_14.spin
+	file x8_15.spin
+	file x8_16.spin
+	file x8_17.spin
+	file x8_18.spin
+	file x8_19.spin
+	file x8_2.spin
+	file x8_20.spin
+	file x8_21.spin
+	file x8_22.spin
+	file x8_23.spin
+	file x8_24.spin
+	file x8_25.spin
+	file x8_26.spin
+	file x8_27.spin
+	file x8_28.spin
+	file x8_29.spin
+	file x8_3.spin
+	file x8_30.spin
+	file x8_31.spin
+	file x8_4.spin
+	file x8_5.spin
+	file x8_6.spin
+	file x8_7.spin
+	file x8_8.spin
+	file x8_9.spin
+	file x9_0.spin
+	file x9_1.spin
+	file x9_10.spin
+	file x9_11.spin
+	file x9_12.spin
+	file x9_13.spin
+	file x9_14.spin
+	file x9_15.spin
+	file x9_16.spin
+	file x9_17.spin
+	file x9_18.spin
+	file x9_19.spin
+	file x9_2.spin
+	file x9_20.spin
+	file x9_21.spin
+	file x9_22.spin
+	file x9_23.spin
+	file x9_24.spin
+	file x9_25.spin
+	file x9_26.spin
+	file x9_27.spin
+	file x9_28.spin
+	file x9_29.spin
+	file x9_3.spin
+	file x9_30.spin
+	file x9_31.spin
+	file x9_4.spin
+	file x9_5.spin
+	file x9_6.spin
+	file x9_7.spin
+	file x9_8.spin
+	file x9_9.spin
+	run top.spin quiet
+
+case image_layout_two_files
+	file top.spin
+	file child.spin
+	file other.spin
+	run top.spin listing
+
+case incomment_leak
+	file top.spin
+	file child1.spin
+	run top.spin quiet
+
+case incomment_leak_control
+	file top.spin
+	file child1.spin
+	run top.spin quiet
+
+case nest_limit
+	file top.spin
+	file c10.spin
+	file c11.spin
+	file c12.spin
+	file c13.spin
+	file c14.spin
+	file c15.spin
+	file c16.spin
+	file c17.spin
+	file c2.spin
+	file c3.spin
+	file c4.spin
+	file c5.spin
+	file c6.spin
+	file c7.spin
+	file c8.spin
+	file c9.spin
+	run top.spin quiet
+
+case nest_ok
+	file top.spin
+	file c10.spin
+	file c11.spin
+	file c12.spin
+	file c13.spin
+	file c14.spin
+	file c15.spin
+	file c16.spin
+	file c2.spin
+	file c3.spin
+	file c4.spin
+	file c5.spin
+	file c6.spin
+	file c7.spin
+	file c8.spin
+	file c9.spin
+	run top.spin tree
+
+case obj_over_128k
+	file top.spin
+	file big1.spin
+	file big2.spin
+	file big3.spin
+	file big4.spin
+	file big5.spin
+	run top.spin quiet eeprom-size=262144
+
+case too_many_files
+	file top.spin
+	file l2a.spin
+	file l2b.spin
+	file l2c.spin
+	file l3a.spin
+	file l3b.spin
+	file l3c.spin
+	file l4a.spin
+	file l4b.spin
+	file l4c.spin
+	file l5a.spin
+	file l5b.spin
+	file l5c.spin
+	file l6a.spin
+	file l6b.spin
+	file l6c.spin
+	file l7a.spin
+	file l7b.spin
+	file l7c.spin
+	file l8a.spin
+	file l8b.spin
+	file l8c.spin
+	run top.spin quiet

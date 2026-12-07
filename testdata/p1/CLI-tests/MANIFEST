@@ -1,0 +1,193 @@
+# Focused P1 cases of the command line, the report modes and the source
+# encodings: one entry per case folder, naming its inputs and its runs. The
+# format is described in the package documentation of internal/p1corpus
+# (go doc ./internal/p1corpus).
+
+case alt_error
+	file top.spin
+	run top.spin alt-preprocessor quiet
+
+case basic
+	file top.spin
+	file child.spin
+	run top.spin
+	run raw:
+	run raw: -h
+	run raw: -z top.spin
+	run raw: top.spin child.spin
+	run raw: top.txt
+	run raw: top.spin -M
+	run top.spin eeprom-size=16777217
+	run raw: -M65536 -e -q -o {out} top.spin
+	run top.spin eeprom-size=65536 binary quiet
+	run raw: top.spin -o
+	run raw: -q -o{out} top.spin
+	run top.spin no-preprocessor define=X
+	run raw: top.spin -D
+	run raw: top.spin -o -D
+	run top.spin tree
+	run top.spin files
+	run top.spin symbols
+	run top.spin dat-only
+	run top.spin eeprom
+	run top.spin eeprom binary
+	run top.spin doc listing
+
+case big_eeprom_no_distill
+	file top.spin
+	run top.spin quiet eeprom-size=262144
+
+case datonly_bad_obj
+	file top.spin
+	file bad.spin
+	file good.spin
+	run top.spin quiet dat-only
+
+case datonly_bad_obj_first
+	file top.spin
+	file bad.spin
+	run top.spin quiet dat-only
+
+case datonly_big
+	file top.spin
+	run top.spin quiet dat-only eeprom-size=262144
+
+case defines
+	file top.spin
+	run raw: -DFOO -D BAR -s top.spin
+	run raw: -a -DFOO -s top.spin
+	run raw: -DFOO -p -s top.spin
+	run raw: -DFOO=5 -s top.spin
+
+case doc_comments
+	file top.spin
+	run top.spin doc listing
+
+case doc_full_1884
+	gen top.spin ca5222f697825e145980aa99158587734d29766fe6d773e56c98c42f8dc78899 doc-fill 31
+	run top.spin quiet doc
+
+case doc_full_1904
+	gen top.spin 9be6635c4e2f25a1872bc42027609a4dfdf9b456bab3db3e4ab7b931d6fb0c3d doc-fill 36
+	run top.spin quiet doc
+
+case doc_full_1919
+	gen top.spin 0dd59352bd404533c2dbb1ad7699aa645252bea9aab76556ef7adf68f1218f2b doc-fill 39
+	run top.spin quiet doc
+
+case doc_full_1938
+	gen top.spin b8d52ef8ddcf28e0571adb1805c8862724ed4b6ec8912a6b35102ab2a12d4f47 doc-fill 42
+	run top.spin quiet doc
+
+case doc_full_1965
+	gen top.spin 0abce3e2ff0b98d9edd422dba42576a1f8beada4a350641296987b9dad38b15f doc-fill 45
+	run top.spin quiet doc
+
+case doc_full_1993
+	gen top.spin 7e425bda81ca6afc58eed7db10f358afa71afd5a851e55075951cef094600219 doc-fill 83
+	run top.spin quiet doc
+
+case doc_full_2004
+	gen top.spin 306c63a4bd9872b50877f6428a87f932d0beb14ad5892919c17b8dc53f7cad82 doc-fill 84
+	run top.spin quiet doc
+
+case doc_full_2009
+	gen top.spin b4255993ad3cc284a14e32f4ff6f2e079aa58bba1d76ff7b96859535b29a838b doc-fill 103
+	run top.spin quiet doc
+
+case doc_full_2016
+	gen top.spin e5e2867eb7fbbd4665bf762d17031ba63ef3bee4313408feb2cb9150a9c5b1fb doc-fill 26
+	run top.spin quiet doc
+
+case doc_full_2028
+	gen top.spin 73d610a7a9c2461fd8ac6ad1cfa62c3106f213a8315150cf58ea000adb41d7a7 doc-fill 124
+	run top.spin quiet doc
+
+case doc_full_2064
+	gen top.spin 7ce9aabfc16a2a20201865c10643325030d1089faae66f5b22d843345a805b6a doc-fill 0
+	run top.spin quiet doc
+
+case doc_full_2076
+	gen top.spin 1b399633830d7ecad617024d3b7ec66690fa8f20d5bf3e323e5f5325bc270a02 doc-fill 1
+	run top.spin quiet doc
+
+case doc_full_2080
+	gen top.spin 1f9424e692e98f68306508099a49698e60e36fe6ae3855a992c3b2f6050ff684 doc-fill 12
+	run top.spin quiet doc
+
+case doc_full_2091
+	gen top.spin d4ea17d97813c21d78ab590f3d0bcd50b3fe3e2bda80aafdcd8062f3882d88fd doc-fill 46
+	run top.spin quiet doc
+
+case doc_mode_full
+	file top.spin
+	run top.spin doc listing
+
+case doc_mode_nodoc
+	file top.spin
+	run top.spin doc listing
+
+case doc_program_size_negative
+	file top.spin
+	run top.spin doc listing eeprom-size=65536
+
+case enc_line_endings
+	file top.spin
+	run top.spin no-preprocessor quiet
+
+case enc_utf16_be
+	file top.spin
+	run no-golden=29 top.spin no-preprocessor quiet
+
+case enc_utf16_bom
+	file top.spin
+	run top.spin no-preprocessor quiet
+	run top.spin quiet
+
+case enc_utf16_nobom
+	file top.spin
+	run top.spin no-preprocessor quiet
+
+case enc_utf8_bom
+	file top.spin
+	run no-golden=29 top.spin no-preprocessor quiet
+
+case enc_utf8_long
+	file top.spin
+	run no-golden=29 top.spin no-preprocessor quiet
+
+case enc_utf8_trunc
+	file top.spin
+	file control.spin
+	run no-golden=35 top.spin no-preprocessor quiet
+	run no-golden=29 control.spin no-preprocessor quiet
+
+case include_path
+	file top.spin
+	file both.spin
+	file lib1/both.spin
+	file lib1/inc_only.spin
+	file lib2/deep.spin
+	run raw: -Ilib1 -L lib2 -o {out} top.spin
+	run raw: top.spin -I
+	run top.spin include=lib2 quiet
+
+case no_preproc
+	file top.spin
+	run top.spin quiet
+
+case own_size_over_64k_truncated
+	file top.spin
+	run top.spin quiet
+
+case own_size_under_64k_control
+	file top.spin
+	run top.spin quiet
+
+case top_in_subdir
+	file sub/top.spin
+	file sub/selfref.spin
+	file sub/child.spin
+	run sub/top.spin tree
+	run sub/selfref.spin
+	run dir=sub selfref.spin
