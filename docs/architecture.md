@@ -77,6 +77,8 @@ internal/
   tools/
     docaudit/               make doc-audit: drift of the documents from the built binary
     refextract/             make ref-extract: the extract of PNut's p2com.asm
+    p1gen/                  makes the large P1 corpus inputs the manifests name by generator and
+                            sha256, into a staging folder (a library the P1 harness calls)
   p2/
     token/                  the tokenizer: preprocessed source to tokens
     symbols/                the symbol tables: built-ins, PASM2 and flexcode tables, operators
