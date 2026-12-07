@@ -135,9 +135,14 @@ func stageAliases(dst string, s p1corpus.Shared, folds bool) error {
 	return nil
 }
 
-// foldsCase reports whether the folder dir resolves names without regard to
-// case. It is a variable so a test can stand in for a case-insensitive
-// folder on a host that has none.
+// FoldsCase reports whether the folder dir resolves names without regard to
+// case, by writing a probe file in it and looking it up under another case.
+// Staging in such a folder cannot tell a file from its other spelling, so a
+// capture refuses to run there.
+func FoldsCase(dir string) (bool, error) { return foldsCase(dir) }
+
+// foldsCase is FoldsCase's probe. It is a variable so a test can stand in for
+// a case-insensitive folder on a host that has none.
 var foldsCase = probeFoldsCase
 
 // probeFoldsCase writes a probe file in dir and looks it up under another

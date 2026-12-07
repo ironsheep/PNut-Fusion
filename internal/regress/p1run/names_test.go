@@ -34,7 +34,7 @@ func parseRun(t *testing.T, runLine string, files ...string) p1corpus.Run {
 func TestNamesOf(t *testing.T) {
 	plain := func(key, output string, format Format, image string) Names {
 		return Names{Key: key, Output: output, Format: format, Image: image, EepromSize: DefaultEepromSize,
-			Errout: key + ".errout.GOLD", Stderr: key + ".stderr.GOLD"}
+			Errout: key + ".errout.GOLD", Exit: key + ".exit.GOLD", Stderr: key + ".stderr.GOLD"}
 	}
 	report := func(key, output string, format Format, image string) Names {
 		return Names{Key: key, Output: output, Format: format, Image: image, EepromSize: DefaultEepromSize,
@@ -149,7 +149,7 @@ func TestNamesAll(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"top.u.binary.GOLD", "top.u.errout.GOLD", "top.u.stderr.GOLD"}
+	want := []string{"top.u.binary.GOLD", "top.u.errout.GOLD", "top.u.exit.GOLD", "top.u.stderr.GOLD"}
 	if got := n.All(); !reflect.DeepEqual(got, want) {
 		t.Errorf("All = %v, want %v", got, want)
 	}

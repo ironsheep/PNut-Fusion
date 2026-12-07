@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"slices"
 	"sort"
 	"strings"
 
@@ -133,7 +132,7 @@ func p1Legs(area string, m *p1corpus.Manifest, kind p1run.Kind, mode p1Mode) (ju
 			switch {
 			case run.NoGolden != 0:
 				noGolden = append(noGolden, leg)
-			case mode == p1OutcomeAndBinary && !compilesOnly(run, p1corpus.Unused):
+			case mode == p1OutcomeAndBinary && !p1run.DefaultCompile(run, p1corpus.Unused):
 				outsideMode = append(outsideMode, leg)
 			default:
 				judged = append(judged, leg)
@@ -141,34 +140,6 @@ func p1Legs(area string, m *p1corpus.Manifest, kind p1run.Kind, mode p1Mode) (ju
 		}
 	}
 	return judged, noGolden, outsideMode
-}
-
-// defaultCompileTerms are the terms a default compile may name: those that
-// choose its inputs and how they are read, and quiet and binary, which leave
-// the compile as it is.
-var defaultCompileTerms = map[p1corpus.Term]bool{
-	p1corpus.Quiet:           true,
-	p1corpus.Binary:          true,
-	p1corpus.EepromSize:      true,
-	p1corpus.Define:          true,
-	p1corpus.Include:         true,
-	p1corpus.NoPreprocessor:  true,
-	p1corpus.AltPreprocessor: true,
-}
-
-// compilesOnly reports whether run is a default compile, or one that also
-// names the terms in extra: a quiet run, not raw, that writes the binary image
-// and names no term but those of defaultCompileTerms and extra.
-func compilesOnly(run p1corpus.Run, extra ...p1corpus.Term) bool {
-	if run.Raw || !run.Has(p1corpus.Quiet) {
-		return false
-	}
-	for _, o := range run.Options {
-		if !defaultCompileTerms[o.Term] && !slices.Contains(extra, o.Term) {
-			return false
-		}
-	}
-	return true
 }
 
 func fileExists(path string) bool {

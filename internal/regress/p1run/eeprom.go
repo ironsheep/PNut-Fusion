@@ -10,6 +10,21 @@ import (
 // eeprom image.
 var eepromMarker = []byte{0xFF, 0xFF, 0xF9, 0xFF, 0xFF, 0xFF, 0xF9, 0xFF}
 
+// maxDerivable is the length at which a binary image stops being one whose
+// eeprom the derivation rule can judge.
+const maxDerivable = 1 << 16
+
+// EepromDerivable reports whether the eeprom image of a default compile can be
+// judged by DeriveEeprom from its binary golden. The header keeps only the low
+// 16 bits of vbase and dbase (PropellerCompiler/CompileSpin.cpp:437) while the
+// eeprom marker uses the full dbase, so the rule holds only for a binary
+// shorter than 65,536 bytes. A longer one is an image OpenSpin truncates
+// silently with exit code 0 (defect ledger entry 8): its binary is a golden
+// like any other, but its eeprom is neither captured nor judged. The capture
+// and the harness both ask this, and an eeprom-format run or a raw eeprom
+// output that falls outside the range is not excused by it.
+func EepromDerivable(binary []byte) bool { return len(binary) < maxDerivable }
+
 // DeriveEeprom returns the eeprom image of size bytes that OpenSpin writes
 // for the program whose binary image is program.
 //

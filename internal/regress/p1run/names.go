@@ -31,8 +31,9 @@ const (
 //
 //   - A plain run (quiet, and none of tree, files or symbols) prints nothing
 //     but errors. It has Image when it compiles and Errout when it fails,
-//     never both: an Errout means the run must fail, exit 1, and write no
-//     output image. A plain run that compiles must print nothing on stdout.
+//     never both: an Errout means the run must fail, exit 1 unless it has an
+//     Exit golden, which names the code, and write no output image. A plain
+//     run that compiles must print nothing on stdout and exit 0.
 //   - A report run (not quiet, or tree, files or symbols, or raw) is kept
 //     whole. Exit always exists; Stdout, less the banner (StripBanner), exists
 //     when stdout is not empty; Image exists when the run writes its output.
@@ -67,15 +68,18 @@ type Names struct {
 	Stdout string
 	// Removed is a PROGRAMS removal leg's removal block.
 	Removed string
-	// Exit is a report run's exit code: decimal digits and a line feed.
+	// Exit is the run's exit code: decimal digits and a line feed. A report
+	// run always has it. A plain run has it only when its exit code breaks the
+	// plain pattern, 0 with Image or 1 with Errout; without it the pattern
+	// holds.
 	Exit string
 	// Stderr is the run's stderr.
 	Stderr string
 }
 
 // Report reports whether the run is a report run, whose stdout and exit code
-// are kept whole.
-func (n Names) Report() bool { return n.Exit != "" }
+// are kept whole. A plain run has the Errout name instead.
+func (n Names) Report() bool { return n.Errout == "" }
 
 // All returns every golden name the run has, in a fixed order.
 func (n Names) All() []string {
@@ -215,9 +219,9 @@ func withTokens(stem string, tokens []string) string {
 // names returns the stream goldens of the run whose key is key.
 func names(key string, report bool) Names {
 	n := Names{Key: key}
-	n.Stderr = n.gold("stderr")
+	n.Stderr, n.Exit = n.gold("stderr"), n.gold("exit")
 	if report {
-		n.Stdout, n.Exit = n.gold("stdout"), n.gold("exit")
+		n.Stdout = n.gold("stdout")
 	} else {
 		n.Errout = n.gold("errout")
 	}

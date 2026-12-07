@@ -12,7 +12,13 @@
 //     (BannerVersion);
 //   - how an eeprom image follows from its program part, so only the program
 //     part is kept (DeriveEeprom, ProgramPart);
-//   - which part of a PROGRAMS removal leg's stdout is kept (RemovalBlock).
+//   - which part of a PROGRAMS removal leg's stdout is kept, and the grammar
+//     it must follow (RemovalBlock);
+//   - which golden files an outcome of a run makes (Names.Goldens), what a
+//     default compile is (DefaultCompile) and the eeprom compile that proves
+//     the derivation rule for it (DerivedEepromRun);
+//   - which compiler level the corpus stamps, and how a compiler is held to it
+//     (ReadReference, CheckLevel).
 //
 // The manifest (package p1corpus) says what a run is. This package says how
 // a run is carried out and where its expectations live. Neither the harness

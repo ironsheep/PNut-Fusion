@@ -81,6 +81,8 @@ internal/
     refextract/             make ref-extract: the extract of PNut's p2com.asm
     p1gen/                  makes the large P1 corpus inputs the manifests name by generator and
                             sha256, into a staging folder (a library the P1 harness calls)
+    p1gold/                 captures the P1 goldens from the pinned OpenSpin, by the rules p1run
+                            shares with the harness; never overwrites a golden
     p1import/               imports the OBEX P1 programs into testdata/p1/PROGRAMS under the licence
                             rule, proving each program's read set; writes SOURCES.md, NONCOMPILING.md
   p2/

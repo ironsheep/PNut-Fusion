@@ -61,44 +61,13 @@ func requireReferenceLevel(t *testing.T, runner External) {
 	}
 }
 
-// p1StampLine is the P1 corpus's REFERENCE: one line, "openspin
-// <major>.<minor>.<patch>", the OpenSpin release whose output the P1 goldens
-// are.
-var p1StampLine = regexp.MustCompile(`^openspin (\d+\.\d+\.\d+)\r?\n?$`)
+// The P1 level check is shared with the golden capture (package p1run).
+const p1ReferenceProgram = p1run.LevelProgram
 
-// readP1Reference returns the level the P1 stamp at path names, such as
-// "1.00.81".
-func readP1Reference(path string) (string, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return "", err
-	}
-	m := p1StampLine.FindSubmatch(data)
-	if m == nil {
-		return "", fmt.Errorf("%s: want one line %q, got %q", path, "openspin <major>.<minor>.<patch>", data)
-	}
-	return string(m[1]), nil
-}
+var readP1Reference = p1run.ReadReference
 
-// p1ReferenceProgram is the program the P1 level check compiles, without
-// quiet, so the compiler prints its banner.
-const p1ReferenceProgram = "PUB main\n"
-
-// checkP1ReferenceLevel requires r, what a P1 compiler gave for compiling
-// p1ReferenceProgram, to be a compile that succeeds with a banner reporting
-// level.
 func checkP1ReferenceLevel(level string, r Result) error {
-	if r.ExitCode != 0 {
-		return fmt.Errorf("the level check's compile exited %d\n--- stdout ---\n%s--- stderr ---\n%s", r.ExitCode, r.Stdout, r.Stderr)
-	}
-	version, ok := p1run.BannerVersion(r.Stdout)
-	if !ok {
-		return fmt.Errorf("the level check's compile printed no banner version: %q", r.Stdout)
-	}
-	if version != level {
-		return fmt.Errorf("the banner reports version %s; the corpus REFERENCE needs %s", version, level)
-	}
-	return nil
+	return p1run.CheckLevel(level, r.ExitCode, r.Stdout, r.Stderr)
 }
 
 // requireP1ReferenceLevel stops t unless runner reports the level the P1

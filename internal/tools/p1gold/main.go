@@ -1,0 +1,95 @@
+// Command p1gold captures the P1 golden files from the pinned OpenSpin: for
+// every run a case's manifest names, it stages the case, runs OpenSpin as the
+// harness does and writes what the run made beside the case's top, under the
+// names package p1run gives them (<top>.<mode>.binary.GOLD, .errout.GOLD,
+// .stdout.GOLD, .exit.GOLD, .stderr.GOLD and, for the removal leg of a PROGRAMS
+// top, .u.removed.GOLD).
+//
+// It is run from the repository root, after make p1-tools:
+//
+//	go run ./internal/tools/p1gold -work <case-sensitive folder> [-corpus testdata/p1] [-out dir]
+//
+// The runs are the manifest's and nothing else, less each leg that names a
+// no-golden ledger entry. The tool refuses to:
+//
+//   - run when the OpenSpin it is given does not report the level the corpus's
+//     REFERENCE names, or when -work resolves names without regard to case;
+//   - write a golden where one already exists (nothing is ever overwritten),
+//     or for a leg that names a ledger entry;
+//   - write a case whose outcome the capture rules cannot hold: a removal block
+//     that does not parse, an exit code other than 0 and 1, or an eeprom image
+//     that is not the one the eeprom rule derives from the binary. It writes
+//     nothing for that case and prints the raw output; the other cases go on.
+//
+// A case is written whole or not at all. No eeprom golden is made: the eeprom
+// image a default compile writes is checked against its derivation, and an
+// eeprom-format run's golden holds only its program part.
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+)
+
+func main() {
+	var cfg config
+	var areas, cases string
+	openspin := os.Getenv("OPENSPIN")
+	if openspin == "" {
+		openspin = "dist/ref/openspin"
+	}
+	flag.StringVar(&cfg.corpus, "corpus", "testdata/p1", "the P1 corpus, whose manifests say what to run")
+	flag.StringVar(&cfg.out, "out", "", "where the goldens are written, laid out as the corpus (default: the corpus itself)")
+	flag.StringVar(&cfg.work, "work", "", "an existing folder on a case-sensitive file system, where each run is staged (required)")
+	flag.StringVar(&openspin, "openspin", openspin, "the pinned OpenSpin (make p1-tools); default $OPENSPIN, else dist/ref/openspin")
+	flag.StringVar(&areas, "area", "", "capture only these area directories, comma separated (default: every area)")
+	flag.StringVar(&cases, "case", "", "capture only these cases, comma separated (default: every case)")
+	flag.IntVar(&cfg.every, "every", 0, "in the PROGRAMS area, capture only every Nth case, the first, the (N+1)th and so on (default: every case)")
+	flag.IntVar(&cfg.jobs, "jobs", runtime.NumCPU(), "cases captured at once")
+	flag.Parse()
+	if cfg.work == "" || flag.NArg() != 0 || cfg.jobs < 1 || cfg.every < 0 {
+		fmt.Fprintln(os.Stderr, "usage: p1gold -work <case-sensitive folder> [-corpus dir] [-out dir] [-openspin path] [-area a,b] [-case c,d] [-every n] [-jobs n]")
+		os.Exit(2)
+	}
+	cfg.areas, cfg.cases = splitList(areas), splitList(cases)
+	for _, p := range []*string{&cfg.corpus, &cfg.out, &cfg.work, &openspin} {
+		if *p == "" {
+			continue
+		}
+		abs, err := filepath.Abs(*p)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "p1gold: %v\n", err)
+			os.Exit(1)
+		}
+		*p = abs
+	}
+	if cfg.out == "" {
+		cfg.out = cfg.corpus
+	}
+	if err := capture(cfg, execRunner{path: openspin}, os.Stdout, os.Stderr); err != nil {
+		fmt.Fprintf(os.Stderr, "p1gold: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func splitList(s string) []string {
+	if s == "" {
+		return nil
+	}
+	return strings.Split(s, ",")
+}
+
+// config is what a capture is asked for.
+type config struct {
+	corpus string   // the corpus, read only
+	out    string   // the corpus the goldens are written into
+	work   string   // the staging root
+	areas  []string // area directories to capture; none means all
+	cases  []string // cases to capture; none means all
+	every  int      // PROGRAMS keeps every Nth case; 0 and 1 keep all
+	jobs   int      // cases captured at once
+}

@@ -90,20 +90,14 @@ type P1Suite struct {
 	Kind p1run.Kind // the kind of corpus, which some golden names depend on
 }
 
-// P1Suites is the P1 corpus: one suite per area directory of focused cases,
-// and the imported whole programs as a suite of kind p1run.Programs.
-var P1Suites = []P1Suite{
-	{Name: "CON", Dir: "CON-tests"},
-	{Name: "VAR", Dir: "VAR-tests"},
-	{Name: "SPIN", Dir: "SPIN-tests"},
-	{Name: "DAT-PASM", Dir: "DAT-PASM-tests"},
-	{Name: "OBJ", Dir: "OBJ-tests"},
-	{Name: "PREPROC", Dir: "PREPROC-tests"},
-	{Name: "EXCEPT", Dir: "EXCEPT-tests"},
-	{Name: "CLI", Dir: "CLI-tests"},
-	{Name: "UNUSED", Dir: "UNUSED-tests"},
-	{Name: "PROGRAMS", Dir: "PROGRAMS", Kind: p1run.Programs},
-}
+// P1Suites is the P1 corpus, one suite per area of p1run.Areas.
+var P1Suites = func() []P1Suite {
+	suites := make([]P1Suite, len(p1run.Areas))
+	for i, a := range p1run.Areas {
+		suites[i] = P1Suite{Name: a.Name, Dir: a.Dir, Kind: a.Kind}
+	}
+	return suites
+}()
 
 func fixed(opts ...string) func(string, string) []string {
 	return func(string, string) []string { return opts }

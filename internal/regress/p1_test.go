@@ -8,7 +8,6 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -25,11 +24,15 @@ const (
 	// p1RequireRefsEnv, set to 1, makes an unset p1CompilerEnv a failure,
 	// for a gate that must not pass by skipping.
 	p1RequireRefsEnv = "PNUT_FUSION_P1_REQUIRE_REFS"
+	// p1CorpusEnv names the corpus root TestP1 reads, in place of
+	// TargetP1.Root in the repository: a copy of it that a golden capture was
+	// written into.
+	p1CorpusEnv = "PNUT_FUSION_P1_CORPUS"
 )
 
-// TestP1 judges the P1 corpus (P1Suites under TargetP1.Root) against the
-// external P1 compiler p1CompilerEnv names, which must first report the
-// level the corpus's REFERENCE names.
+// TestP1 judges the P1 corpus (P1Suites under TargetP1.Root, or under the
+// folder p1CorpusEnv names) against the external P1 compiler p1CompilerEnv
+// names, which must first report the level the corpus's REFERENCE names.
 func TestP1(t *testing.T) {
 	runner, skip, err := p1RunnerFromEnv(os.Getenv)
 	if err != nil {
@@ -39,6 +42,11 @@ func TestP1(t *testing.T) {
 		t.Skip(skip)
 	}
 	root := filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root))
+	if env := os.Getenv(p1CorpusEnv); env != "" {
+		if root, err = filepath.Abs(env); err != nil {
+			t.Fatalf("%s=%s: %v", p1CorpusEnv, env, err)
+		}
+	}
 	requireP1ReferenceLevel(t, runner, filepath.Join(root, "REFERENCE"))
 	runP1(t, runner, root, P1Suites, p1Full, os.Stdout)
 }
@@ -255,9 +263,7 @@ func (j *p1Judgement) compare() {
 		return
 	}
 	if errout, failing := j.gold(n.Errout); failing {
-		if r.ExitCode != 1 {
-			j.fail(n.Errout, "the compile must fail with exit 1; it exited %d\n%s", r.ExitCode, j.diagnostics())
-		}
+		j.compareFailureExit()
 		if d := textDifference(r.Stdout, errout); d != "" {
 			j.fail(n.Errout, "stdout differs: %s", d)
 		}
@@ -275,8 +281,24 @@ func (j *p1Judgement) compare() {
 		j.fail(n.Errout+" (absent)", "a compile that succeeds must print nothing on stdout: %s", textDifference(r.Stdout, nil))
 	}
 	j.compareImage()
-	if r.ExitCode == 0 && compilesOnly(j.leg.run) {
-		j.compareDerivedEeprom()
+	if eepromRun, ok := p1run.DerivedEepromRun(j.leg.run); ok && r.ExitCode == 0 {
+		j.compareDerivedEeprom(eepromRun)
+	}
+}
+
+// compareFailureExit holds a plain run that fails to its exit code: the one in
+// its Exit golden when it has one, else 1.
+func (j *p1Judgement) compareFailureExit() {
+	n, r := j.names, j.result
+	exit, ok := j.gold(n.Exit)
+	if !ok {
+		if r.ExitCode != 1 {
+			j.fail(n.Errout, "the compile must fail with exit 1; it exited %d\n%s", r.ExitCode, j.diagnostics())
+		}
+		return
+	}
+	if d := textDifference([]byte(strconv.Itoa(r.ExitCode)+"\n"), exit); d != "" {
+		j.fail(n.Exit, "exit code differs: %s\n%s", d, j.diagnostics())
 	}
 }
 
@@ -370,13 +392,15 @@ func (j *p1Judgement) compareImage() {
 	}
 }
 
-// compareDerivedEeprom compiles a default compile again with eeprom added,
-// in the same working folder, and compares the eeprom image it writes with
-// the one derived from the run's binary golden at the run's eeprom size.
-func (j *p1Judgement) compareDerivedEeprom() {
+// compareDerivedEeprom compiles run, a default compile with eeprom added
+// (p1run.DerivedEepromRun), in the same working folder, and compares the
+// eeprom image it writes with the one derived from the run's binary golden at
+// the run's eeprom size.
+func (j *p1Judgement) compareDerivedEeprom(run p1corpus.Run) {
 	label := j.names.Image + " (derived eeprom)"
-	run := j.leg.run
-	run.Options = append(slices.Clone(run.Options), p1corpus.Option{Term: p1corpus.Eeprom})
+	if program, ok := j.gold(j.names.Image); ok && !p1run.EepromDerivable(program) {
+		return // the rule cannot judge an image of 64 KiB or more
+	}
 	names, err := p1run.NamesOf(run, j.leg.kind)
 	if err != nil {
 		j.fail(label, "%v", err)
@@ -388,9 +412,8 @@ func (j *p1Judgement) compareDerivedEeprom() {
 		return
 	}
 	r := j.runner.Run(j.work, args)
-	if r.ExitCode != 0 || len(r.Stdout) > 0 || len(r.Stderr) > 0 {
-		j.fail(label, "the eeprom compile %s must succeed silently: exit %d\n--- stdout ---\n%s--- stderr ---\n%s",
-			strings.Join(args, " "), r.ExitCode, r.Stdout, r.Stderr)
+	if err := p1run.CheckDerivedEepromCompile(j.result.Stderr, p1run.Outcome{ExitCode: r.ExitCode, Stdout: r.Stdout, Stderr: r.Stderr}); err != nil {
+		j.fail(label, "%s: %v", strings.Join(args, " "), err)
 		return
 	}
 	j.compareEeprom(label, filepath.Join(j.work, filepath.FromSlash(names.Output)), names.EepromSize)
