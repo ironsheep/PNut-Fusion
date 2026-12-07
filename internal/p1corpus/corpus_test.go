@@ -10,16 +10,21 @@ import (
 // corpusRoot is the P1 corpus, relative to this package's folder.
 const corpusRoot = "../../testdata/p1"
 
-// areaDirs returns the area directories of the corpus. A corpus without one
-// fails the test, so the checks below never pass over nothing.
+// areaDirs returns the area directories of the corpus: every directory that
+// holds a manifest, the focused areas and the programs alike. A corpus
+// without one fails the test, so the checks below never pass over nothing.
 func areaDirs(t *testing.T) []string {
 	t.Helper()
-	dirs, err := filepath.Glob(filepath.Join(corpusRoot, "*-tests"))
+	manifests, err := filepath.Glob(filepath.Join(corpusRoot, "*", ManifestName))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(dirs) == 0 {
+	if len(manifests) == 0 {
 		t.Fatalf("no area directory under %s", corpusRoot)
+	}
+	dirs := make([]string, len(manifests))
+	for i, m := range manifests {
+		dirs[i] = filepath.Dir(m)
 	}
 	return dirs
 }
