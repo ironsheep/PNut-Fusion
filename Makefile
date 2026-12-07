@@ -11,6 +11,7 @@
 #   make release-gate VERSION=x.y.z  every check that must pass on the tree before it is tagged; run locally, stops at the first failure
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
+#   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage build, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -57,7 +58,19 @@ COVER_ARGS  := -count=1 -timeout 60m -covermode=atomic -coverpkg=$(COVPKGS) -cov
 REF_ASM     ?= REF-NO-COMMIT/PNut-v55/p2com.asm
 REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 
-.PHONY: all build test regress regress-ref regress-diff coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean
+# The P1 reference tools, built on demand into dist/ref from files already in
+# the working tree (nothing is fetched). OPENSPIN_SRC and SPIN_TOOLS_TGZ are
+# the inputs; OPENSPIN, OPENSPIN_GCOV and SPINC are the tools produced.
+# OPENSPIN_GCOV is the --coverage build, which also links the signal shim.
+# SPIN_TOOLS_TGZ is the release archive for this machine type.
+OPENSPIN       ?= dist/ref/openspin
+OPENSPIN_GCOV  ?= dist/ref/openspin-gcov
+SPINC          ?= dist/ref/spin-tools/spinc
+OPENSPIN_SRC   ?= REF-NO-COMMIT/OpenSpin-master
+SPIN_TOOLS_TGZ ?= REF-NO-COMMIT/spin-tools-0.58.1-linux-$(shell uname -m).tar.gz
+export OPENSPIN OPENSPIN_GCOV SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
+
+.PHONY: all build test regress regress-ref regress-diff coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools
 
 all: build
 
@@ -165,6 +178,9 @@ ref-extract:
 DOC_AUDIT_FLAGS ?=
 doc-audit: build
 	go run ./internal/tools/docaudit -bin $(DIST)/$(BINARY) $(DOC_AUDIT_FLAGS)
+
+p1-tools:
+	tools/p1-tools.sh all
 
 lint:
 	golangci-lint run ./...
