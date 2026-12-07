@@ -20,9 +20,10 @@ On this Page:
 - [Package layout](#2-package-layout) - every package, and the resolver's shape
 - [The seams](#3-the-seams) - objtree, distill and the target
 - [Dead-code removal](#4-dead-code-removal-both-targets) - the planned design
-- [Testing and coverage](#5-testing-and-coverage) - corpus, coverage, release gate
-- [P2 port milestones](#6-p2-port-milestones) - what was ported, in order
-- [Command line](#7-command-line) - options and the P1 collisions
+- [The P1 compiler](#5-the-p1-compiler) - the planned design
+- [Testing and coverage](#6-testing-and-coverage) - corpus, coverage, release gate
+- [P2 port milestones](#7-p2-port-milestones) - what was ported, in order
+- [Command line](#8-command-line) - options and the P1 collisions
 
 Additional pages:
 
@@ -101,7 +102,7 @@ tools/
   changelog-section.sh      prints the CHANGELOG.md section of a version, and fails without one
 ```
 
-*Planned, not built:* `internal/p1/` (the P1 lexer, compiler and composer, from OpenSpin, on the same seams), `internal/dce/` (call graph, mark from the roots, the used set), and a top-level driver that picks the target from the file extension.
+*Planned, not built:* `internal/p1/` (the P1 compiler, from OpenSpin, on the same seams: [§5](#5-the-p1-compiler)), `internal/dce/` (call graph, mark from the roots, the used set), and a top-level driver that picks the target from the file extension.
 
 ### The resolver package (`internal/p2/compile`)
 
@@ -165,7 +166,75 @@ The design:
 - **Objects with no live methods are dropped**, but their CONs stay resolvable, as in OpenSpin. This includes objects referenced only for constants.
 - The feature is **off by default**, so default output stays byte-identical to the reference compilers. It gets its own test suite: pruned output is compared against a hand-verified expected set, and every program in the corpus must still compile with it on.
 
-## 5. Testing and coverage
+## 5. The P1 compiler
+
+*Planned, not built.* The P1 compiler implements OpenSpin 1.00.81 in Go. OpenSpin's C++ specifies behaviour only: the output bytes, which error is reported and in what order, the error text and position, and the text of the listing, documentation and reports. Its structure does not carry over. OpenSpin is unmaintained, so where it is proven wrong PNut-Fusion is correct, and each difference is published to P1 users.
+
+### Stages
+
+```
+source bytes -> decode -> preprocess -> lex (whole file) -> object compile -> distill -> compose
+```
+
+| Stage | Input and output | What must be kept |
+|---|---|---|
+| decode | file bytes to text | OpenSpin's three-way sniff: a UTF-16 LE byte-order mark or a zero second byte means UTF-16, a UTF-8 byte-order mark means UTF-8, and anything else is Latin-1 |
+| preprocess | text to one flat source per object | OpenSpin's preprocessor dialect: `#` in column 0, case-sensitive names, single-pass substitution, and the comment depth carried across lines. Defines pass from object to object as a value. Messages are returned and never fail the compile, except `#error` under the alternate rules |
+| lex | flat source to tokens, plus the first lexical error | **The whole file is lexed before anything else is compiled**, so every lexical error is reported before any parse error, however early the parse error comes. Backing up is a move of the token index |
+| object compile | tokens to declarations (pass 1); the compiled children to the object image (pass 2) | OpenSpin's order: the block index, CON in two passes, VAR, DAT in two passes, PUB and PRI headers and bodies, the interface, the clock and stack checks, the listing and the documentation. Each method block is compiled again until two passes agree on its size |
+| distill | linked image to the image without duplicate children | the shared `internal/distill` over a P1 layout |
+| compose | the top object to `.binary`, `.eeprom` or the DAT-only image | the eeprom image is the binary padded to the eeprom size, with the two stack markers below the start of the stack |
+
+### Packages
+
+Everything P1-specific lives under `internal/p1/`, mirroring `internal/p2/`:
+
+```
+internal/p1/
+  preproc/      OpenSpin's preprocessor dialect (different in almost every rule from internal/preproc,
+                so a package of its own, not a mode)
+  token/        the lexer: columns with a tab stop of 8, number parsing, the whole-file lex
+  symbols/      the built-in table as Go data, three scopes (built-in, object, method locals),
+                ASCII-only case folding
+  errtext/      the texts of the compiler's error messages
+  expr/         the constant resolver: a typed value (integer or float32), the operator table and
+                OpenSpin's float32 rules
+  compile/      the object compiler: per-object state, the block passes, the method compiler with its
+                size-relaxation loop, the string pool, DAT and the assembler
+  isa/          the PASM1 encoder
+  clock/        the _clkmode, _xinfreq, _clkfreq, _stack and _free rules and their error order
+  listing/      the -v listing and the -s symbol report
+  doc/          the -d documentation
+  objlayout/    the P1 distill.Layout over the object header and its 16-bit offset words
+  compose/      the RAM image, the eeprom image and DAT-only output
+```
+
+These packages are shared and unchanged: `objtree`, `distill` (with the additions below), `source` (with P1's search order), `diag` (the position data) and `cli` (output writing and channels). The object cache is P2 only.
+
+### Where OpenSpin's global state goes
+
+OpenSpin keeps nearly everything in globals. Here each piece has an owner, under the no-global-state principle (§1):
+
+| OpenSpin state | Owner in Go |
+|---|---|
+| the compiler data block (the whole compile) | split three ways: compile-wide options in a configuration value, per-object state in the object compiler, per-pass state in the pass |
+| the first PUB's parameters and the current file name, which OpenSpin restores after compiling the children | fields of the object's own state, so nothing has to be restored |
+| the elementizer and its back-up ring | a token slice and an index |
+| the object heap (the first copy stored wins, case-insensitive key, every load counted toward the file limit) | the P1 `objtree.Target` |
+| the preprocessor's defines | a state value returned by one object's preprocess and passed to the next |
+| the unused-method tables | the dead-code-removal design (§4): a used set keyed by the object's compile key. The removal report keeps OpenSpin's text |
+
+### The seams
+
+- **`objtree.Target`** fits P1 as it stands. `Load` returns the source and the recorded path, which is also the key for the circular-reference check. `Begin` runs pass 1. `Adopt` takes the children. `Finish` loads the DAT files, runs pass 2, checks the size and returns the bytes. OpenSpin's `-u` second compile is a second whole walk with a used set, driven around the walk, not inside it.
+- **`distill`** gains three things for P1: a record limit (`Options{MaxWords}`, reporting overflow as an error), skipping images over 0x20000 bytes (the caller's decision), and the 16-bit offset words of P1 object headers.
+- **Errors.** P1 reports `file(line:col) : error : message`, followed by the `Line:` and `Offending Item:` lines, on stdout, with exit code 1. The position is the last token read. This text is P1-specific; it uses the shared position data but not the P2 diagnostic format. Preprocessor messages go to stderr.
+
+### One defined result where OpenSpin has none
+
+OpenSpin's output depends on the machine it was built for in a few places: the signedness of plain `char`, an integer divide by zero in a constant, and float-to-integer conversion out of range. OpenSpin's charter is the same output on every platform, so each of these is an OpenSpin defect. PNut-Fusion gives each one a single, documented result, the same on every host. A divide by zero in a constant is a compile error, and a byte-order mark is always skipped. Go has corners of its own of the same kind: an out-of-range float-to-integer conversion is implementation-dependent, and map iteration order is random. The compiler range-checks every such conversion to one defined result and never lets map order reach its output. Its tests run on both arm64 and amd64.
+
+## 6. Testing and coverage
 
 - `make regress` runs the 893-case P2 golden corpus in-process. `make regress-ref` runs the same harness against the reference `pnut-ts` at the corpus's `REFERENCE` level, which proves the harness itself: 893/893 pass.
 - **Coverage.** `make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. The figure is the `go tool cover -func` total to one decimal place.
@@ -174,7 +243,7 @@ The design:
 - **Suites outside the corpus.** The PNut-TS suites that were not golden-file cases are Go tests: the command line, clean-up after a failed build, the object cache and the startup messages are under `internal/cli` and `internal/cache`; the `pnutFloat` and `cordicQ` unit tests are under `internal/p2/pfloat`, and the constant-scan unit tests are in `internal/cli/constant_scan_test.go`.
 - **P1:** the OpenSpin golden corpus, once provided, goes in `testdata/p1/` and runs through the same harness. *Planned.*
 
-## 6. P2 port milestones
+## 7. P2 port milestones
 
 All eight milestones are complete: every case of the golden corpus passes, byte for byte.
 
@@ -191,7 +260,7 @@ All eight milestones are complete: every case of the golden corpus passes, byte 
 
 Next come the P1 port (OpenSpin), which reuses everything outside `p2/`, and then dead-code removal for both targets.
 
-## 7. Command line
+## 8. Command line
 
 The P2 options are those of pnut-ts 1.55.13, apart from the deliberate differences that [CommandLine.md](../CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists. In the P1 port the target will be chosen from the file extension, and P1-only options will be added as a union. Where an OpenSpin letter collides with a pnut-ts letter, the pnut-ts meaning wins and the OpenSpin feature gets a long-form name:
 
@@ -200,7 +269,14 @@ The P2 options are those of pnut-ts 1.55.13, apart from the deliberate differenc
 | `-d` doc mode | DEBUG | `--doc` |
 | `-a` alternate preprocessor rules | `.binary` name | `--alt-preproc` |
 
-Neither `--doc` nor `--alt-preproc` exists in release 0.1.0. The full mapping table will be settled with the P1 port.
+Two more differences share a letter's meaning but not its form, so the port decides them deliberately:
+
+| OpenSpin option | OpenSpin takes | pnut-ts takes |
+|---|---|---|
+| `-o` | the output file name, used verbatim | a base name, to which the extension is added |
+| `-D`, `-I` | exactly one value per option | one or more values per option |
+
+Neither `--doc` nor `--alt-preproc` exists in release 0.1.0. The full mapping table will be settled with the P1 port. The P1-only letters with no pnut-ts meaning (`-L -b -e -c -t -f -p -M -s -u`) join as a union.
 
 ## How to Contribute
 
