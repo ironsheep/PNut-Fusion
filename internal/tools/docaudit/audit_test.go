@@ -47,7 +47,8 @@ func TestMain(m *testing.M) {
 }
 
 func realConfig() Config {
-	return Config{Root: repo, Binary: testBinary, Corpus: filepath.Join(repo, "testdata", "p2"), List: gitList}
+	return Config{Root: repo, Binary: testBinary, Corpus: filepath.Join(repo, "testdata", "p2"),
+		P1Corpus: filepath.Join(repo, "testdata", "p1"), Makefile: filepath.Join(repo, "Makefile"), List: gitList}
 }
 
 func runAudit(cfg Config) (code int, stdout, stderr string) {
@@ -270,8 +271,16 @@ func TestEmptyScopeFails(t *testing.T) {
 func TestCouldNotRunFails(t *testing.T) {
 	missing := filepath.Join(t.TempDir(), "absent")
 	tests := map[string]func(*Config){
-		"missing binary":   func(c *Config) { c.Binary = missing },
-		"missing corpus":   func(c *Config) { c.Corpus = missing },
+		"missing binary":    func(c *Config) { c.Binary = missing },
+		"missing corpus":    func(c *Config) { c.Corpus = missing },
+		"missing P1 corpus": func(c *Config) { c.P1Corpus = missing },
+		"missing Makefile":  func(c *Config) { c.Makefile = missing },
+		"a Makefile with no gate labels": func(c *Config) {
+			c.Makefile = filepath.Join(t.TempDir(), "Makefile")
+			if err := os.WriteFile(c.Makefile, []byte("all:\n\ttrue\n"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		},
 		"git list failure": func(c *Config) { c.List = func(string) ([]string, error) { return nil, fmt.Errorf("no repository") } },
 		"unreadable doc": func(c *Config) {
 			c.List = func(string) ([]string, error) { return []string{"absent.md"}, nil }
@@ -313,7 +322,13 @@ func TestStrictExitsOneOnAnyFinding(t *testing.T) {
 	if code != 1 || len(findingsOf(out, classOrphan, "--frobnicate")) != 1 || !strings.Contains(errw, "findings under -strict") {
 		t.Errorf("strict with a finding: exit %d, stderr %q, want 1 naming the findings:\n%s", code, errw, out)
 	}
-	clean := seeded(t, nil)
+	cleanRoot := t.TempDir()
+	if err := os.WriteFile(filepath.Join(cleanRoot, "README.md"), []byte("# Title\n\nNothing here is checked.\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	clean := realConfig()
+	clean.Root = cleanRoot
+	clean.List = func(string) ([]string, error) { return []string{"README.md"}, nil }
 	clean.Strict = true
 	if code, out, errw := runAudit(clean); code != 0 {
 		t.Errorf("strict on unmodified documents: exit %d (%s):\n%s", code, errw, out)

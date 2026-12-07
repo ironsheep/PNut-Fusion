@@ -31,8 +31,13 @@ type Truth struct {
 	Binary []byte
 	// SpinLow and SpinHigh are the Spin2 versions the binary says it compiles.
 	SpinLow, SpinHigh int
-	// Cases is the number of cases the regression run compiles.
+	// Cases is the number of cases the P2 regression run compiles.
 	Cases int
+	// P1Cases is the number of cases the P1 regression run judges.
+	P1Cases int
+	// GateSteps is the number of steps of the release gate, read from the
+	// labels of the Makefile's release-gate recipe.
+	GateSteps int
 }
 
 // Doc is one document under audit.
@@ -421,17 +426,24 @@ func findDuplicates(blocks []block) []Finding {
 // Counts are read only from prose (a quoted transcript is the ORPHAN
 // check's), and only from explicit phrasings:
 //
-//	<N> case(s) / <N>-case          on a line that speaks of the corpus, the
-//	                                goldens or the regression run
+//	<N> [P1|P2] [golden] case(s)    on a line that speaks of the corpus, the
+//	/ <N>-case                      goldens or the regression run
 //	<N>/<M> pass                    a pass tally of the regression run
 //	<N> options                     the option table's length
 //	Spin2 vNN-vNN                   the range the binary prints for -V
+//	<N> steps                       in a paragraph that names the release gate
+//
+// A case count is of the P1 corpus when the claim says P1 before "case", or,
+// when it does not say, the last personality the line names before the claim
+// is P1 (P1, OpenSpin, Spin1); every other case count is of the P2 corpus.
 var (
-	caseClaim    = regexp.MustCompile(`\b(\d[\d,]*)[- ]cases?\b`)
+	caseClaim    = regexp.MustCompile(`\b(\d[\d,]*)[- ](?:(P[12])[- ])?(?:golden[- ])?cases?\b`)
 	caseContext  = regexp.MustCompile(`(?i)corpus|golden|regress`)
 	passTally    = regexp.MustCompile(`\b(\d[\d,]*)/(\d[\d,]*)\s+pass`)
 	optionClaim  = regexp.MustCompile(`\b(\d+)\s+(?:command[- ]line\s+)?options\b`)
 	spinRangeRef = regexp.MustCompile(`Spin2 v(\d+)\s*[–-]\s*v?(\d+)`)
+	personality  = regexp.MustCompile(`(?i)\bp1\b|\bp2\b|\bopenspin\b|\bspin ?1\b|\bpnut-ts\b|\bspin ?2\b`)
+	p1Marker     = regexp.MustCompile(`(?i)^(?:p1|openspin|spin ?1)$`)
 )
 
 func atoi(s string) int {
@@ -439,23 +451,116 @@ func atoi(s string) int {
 	return n
 }
 
-func checkCounts(doc string, prose []proseLine, truth Truth, seen *Examined) []Finding {
+// claimIsP1 reports whether the count claim at line[at:] speaks of the P1
+// corpus, given the personality tag the claim itself carries (empty when it
+// carries none).
+func claimIsP1(line string, at int, tag string) bool {
+	if tag != "" {
+		return tag == "P1"
+	}
+	marks := personality.FindAllString(line[:at], -1)
+	return len(marks) > 0 && p1Marker.MatchString(marks[len(marks)-1])
+}
+
+// A step claim is a count of steps: digits or a number word, then "steps".
+// "one" is left out because the plural never follows it.
+var (
+	stepClaim = regexp.MustCompile(`(?i)\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+steps\b`)
+	gateName  = regexp.MustCompile(`(?i)\brelease[- ]gate\b`)
+)
+
+var numberWords = map[string]int{
+	"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+	"eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+	"seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+}
+
+// paragraphs groups prose lines into paragraphs. A blank line ends one, except
+// where it touches a fenced block (the prose around a fence has a gap in its
+// line numbers): a command block belongs to the paragraph that introduces it,
+// and the sentence after it, to the same paragraph.
+func paragraphs(prose []proseLine) [][]proseLine {
+	var out [][]proseLine
+	var cur []proseLine
+	flush := func() {
+		if len(cur) > 0 {
+			out = append(out, cur)
+			cur = nil
+		}
+	}
+	for i, p := range prose {
+		if strings.TrimSpace(p.Text) == "" {
+			prevGap := i > 0 && prose[i-1].N != p.N-1
+			nextGap := i+1 < len(prose) && prose[i+1].N != p.N+1
+			if !prevGap && !nextGap {
+				flush()
+			}
+			continue
+		}
+		cur = append(cur, p)
+	}
+	flush()
+	return out
+}
+
+// checkSteps reports each step count that a paragraph naming the release gate
+// states differently from the gate's own.
+func checkSteps(doc string, prose []proseLine, truth Truth, seen *Examined) []Finding {
 	var out []Finding
+	for _, para := range paragraphs(prose) {
+		names := false
+		for _, p := range para {
+			names = names || gateName.MatchString(p.Text)
+		}
+		if !names {
+			continue
+		}
+		for _, p := range para {
+			for _, m := range stepClaim.FindAllStringSubmatch(p.Text, -1) {
+				seen.CountClaims++
+				n, isWord := numberWords[strings.ToLower(m[1])]
+				if !isWord {
+					n = atoi(m[1])
+				}
+				if n != truth.GateSteps {
+					out = append(out, Finding{classCount, doc, p.N, m[0],
+						fmt.Sprintf("this paragraph says the release gate has %d steps; the n/%d labels of the Makefile's release-gate recipe say %d", n, truth.GateSteps, truth.GateSteps)})
+				}
+			}
+		}
+	}
+	return out
+}
+
+func checkCounts(doc string, prose []proseLine, truth Truth, seen *Examined) []Finding {
+	out := checkSteps(doc, prose, truth, seen)
 	add := func(p proseLine, quote, verdict string) {
 		out = append(out, Finding{classCount, doc, p.N, quote, verdict})
 	}
+	corpusVerdict := func(isP1 bool) (int, string) {
+		if isP1 {
+			return truth.P1Cases, fmt.Sprintf("the P1 golden corpus has %d cases (as TestP1 counts them, one per case folder)", truth.P1Cases)
+		}
+		return truth.Cases, fmt.Sprintf("the golden corpus has %d cases (as TestP2 counts them)", truth.Cases)
+	}
 	for _, p := range prose {
 		if caseContext.MatchString(p.Text) {
-			for _, m := range caseClaim.FindAllStringSubmatch(p.Text, -1) {
+			for _, m := range caseClaim.FindAllStringSubmatchIndex(p.Text, -1) {
 				seen.CountClaims++
-				if n := atoi(m[1]); n != truth.Cases {
-					add(p, m[0], fmt.Sprintf("the golden corpus has %d cases (as TestP2 counts them)", truth.Cases))
+				tag := ""
+				if m[4] >= 0 {
+					tag = p.Text[m[4]:m[5]]
+				}
+				want, verdict := corpusVerdict(claimIsP1(p.Text, m[0], tag))
+				if n := atoi(p.Text[m[2]:m[3]]); n != want {
+					add(p, p.Text[m[0]:m[1]], verdict)
 				}
 			}
-			for _, m := range passTally.FindAllStringSubmatch(p.Text, -1) {
+			for _, m := range passTally.FindAllStringSubmatchIndex(p.Text, -1) {
 				seen.CountClaims++
-				if atoi(m[1]) != truth.Cases || atoi(m[2]) != truth.Cases {
-					add(p, m[0], fmt.Sprintf("the golden corpus has %d cases (as TestP2 counts them)", truth.Cases))
+				want, verdict := corpusVerdict(claimIsP1(p.Text, m[0], ""))
+				if atoi(p.Text[m[2]:m[3]]) != want || atoi(p.Text[m[4]:m[5]]) != want {
+					add(p, p.Text[m[0]:m[1]], verdict)
 				}
 			}
 		}

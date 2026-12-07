@@ -315,7 +315,13 @@ func writeReport(dir, version string, ev *evaluation) error {
 	return os.WriteFile(filepath.Join(dir, "index.html"), index.Bytes(), 0o644)
 }
 
-// runSummary prints the line that ends a passing release gate.
+// gateSteps is the number of steps of the Makefile's release-gate recipe, the
+// n/N of its labels.
+const gateSteps = 13
+
+// runSummary prints the line that ends a passing release gate: the corpora's
+// case counts, as the P2 and P1 golden tests count them, and the coverage
+// record of the Go profile.
 func runSummary(o options, out, errw io.Writer) int {
 	if !versionPattern.MatchString(o.version) {
 		return fail(errw, notEvaluable("-version %q is not a release version x.y.z", o.version))
@@ -324,11 +330,15 @@ func runSummary(o options, out, errw io.Writer) int {
 	if err != nil {
 		return fail(errw, err)
 	}
-	cases, err := regress.CaseCount(filepath.Join(o.in.root, "testdata", "p2"))
+	p2, err := regress.CaseCount(filepath.Join(o.in.root, filepath.FromSlash(regress.TargetP2.Root)))
 	if err != nil {
 		return fail(errw, notEvaluable("%v", err))
 	}
-	_, _ = fmt.Fprintf(out, "release-gate %s: all 10 steps passed; %d golden cases (%d declared in internal/regress/declared.go); coverage %s%%; unexecuted blocks reviewed: %d needs-test, %d defensive, %d host-failure\n",
-		o.version, cases, len(regress.Declared), s.coverage, s.needsTest, s.defensive, s.hostFailure)
+	p1, err := regress.P1CaseCount(filepath.Join(o.in.root, filepath.FromSlash(regress.TargetP1.Root)))
+	if err != nil {
+		return fail(errw, notEvaluable("%v", err))
+	}
+	_, _ = fmt.Fprintf(out, "release-gate %s: all %d steps passed; %d P2 golden cases (%d declared in internal/regress/declared.go); %d P1 golden cases; coverage %s%%; unexecuted blocks reviewed: %d needs-test, %d defensive, %d host-failure\n",
+		o.version, gateSteps, p2, len(regress.Declared), p1, s.coverage, s.needsTest, s.defensive, s.hostFailure)
 	return exitReviewed
 }

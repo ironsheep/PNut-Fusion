@@ -175,37 +175,58 @@ coverage-report:
 
 # Run locally on the tree to be tagged; GitHub runs none of it. Any later edit
 # means running it again. It stops at the first failure and never tags or
-# pushes. A missing reference compiler is a failure, never a skip. Step 7 runs
-# git check-ignore without -v: only that form leaves out the negated matches
-# that keep docs/coverage tracked, so exit 1 (nothing ignored) is the pass.
+# pushes. A missing reference compiler, OpenSpin, spinc or coverage build is a
+# failure, never a skip: steps 5, 6 and 9 build the P1 tools with make p1-tools,
+# check the one they use, and run with PNUT_FUSION_P1_REQUIRE_REFS=1 (GATE_ON),
+# which makes the P1 harness fail where it would otherwise skip. Every other
+# step runs with the variable removed (GATE_OFF), so the by-design skips of
+# make test stay skips. Step 10 runs git check-ignore without -v: only that
+# form leaves out the negated matches that keep docs/coverage tracked, so exit 1
+# (nothing ignored) is the pass. The n/13 labels are read by docaudit and
+# covercheck: a step added or removed changes every one of them.
+GATE_ON  := env PNUT_FUSION_P1_REQUIRE_REFS=1
+GATE_OFF := env -u PNUT_FUSION_P1_REQUIRE_REFS
 release-gate:
 	@[ "$(origin VERSION)" = "command line" ] || { echo "release-gate: pass the version to tag, VERSION=x.y.z" >&2; exit 2; }
-	@echo "release-gate $(VERSION): 1/10 lint"
-	@$(MAKE) --no-print-directory lint
-	@echo "release-gate $(VERSION): 2/10 test"
-	@$(MAKE) --no-print-directory test
-	@echo "release-gate $(VERSION): 3/10 regress"
-	@$(MAKE) --no-print-directory regress
-	@echo "release-gate $(VERSION): 4/10 regress-ref, regress-diff"
+	@echo "release-gate $(VERSION): 1/13 lint"
+	@$(GATE_OFF) $(MAKE) --no-print-directory lint
+	@echo "release-gate $(VERSION): 2/13 test"
+	@$(GATE_OFF) $(MAKE) --no-print-directory test
+	@echo "release-gate $(VERSION): 3/13 regress"
+	@$(GATE_OFF) $(MAKE) --no-print-directory regress
+	@echo "release-gate $(VERSION): 4/13 regress-ref, regress-diff"
 	@command -v '$(PNUT_TS)' >/dev/null || { echo "release-gate: step 4 regress-ref: reference compiler $(PNUT_TS) is missing" >&2; exit 1; }
-	@$(MAKE) --no-print-directory regress-ref
-	@$(MAKE) --no-print-directory regress-diff
-	@echo "release-gate $(VERSION): 5/10 coverage"
-	@$(MAKE) --no-print-directory coverage
-	@echo "release-gate $(VERSION): 6/10 coverage-check"
-	@$(MAKE) --no-print-directory coverage-check
-	@echo "release-gate $(VERSION): 7/10 coverage-report, report files not ignored"
-	@$(MAKE) --no-print-directory coverage-report
-	@files=$$(find $(COVREPORT) -type f); [ -n "$$files" ] || { echo "release-gate: step 7: no files under $(COVREPORT)" >&2; exit 1; }; \
+	@$(GATE_OFF) $(MAKE) --no-print-directory regress-ref
+	@$(GATE_OFF) $(MAKE) --no-print-directory regress-diff
+	@echo "release-gate $(VERSION): 5/13 regress-p1-ref"
+	@$(GATE_OFF) $(MAKE) --no-print-directory p1-tools || { echo "release-gate: step 5 regress-p1-ref: make p1-tools could not build OpenSpin $(OPENSPIN)" >&2; exit 1; }
+	@[ -x '$(OPENSPIN)' ] || { echo "release-gate: step 5 regress-p1-ref: OpenSpin $(OPENSPIN) is missing" >&2; exit 1; }
+	@$(GATE_ON) $(MAKE) --no-print-directory regress-p1-ref
+	@echo "release-gate $(VERSION): 6/13 regress-p1-spinc"
+	@$(GATE_OFF) $(MAKE) --no-print-directory p1-tools || { echo "release-gate: step 6 regress-p1-spinc: make p1-tools could not build spinc $(SPINC)" >&2; exit 1; }
+	@[ -x '$(SPINC)' ] || { echo "release-gate: step 6 regress-p1-spinc: spinc $(SPINC) is missing" >&2; exit 1; }
+	@$(GATE_ON) $(MAKE) --no-print-directory regress-p1-spinc
+	@echo "release-gate $(VERSION): 7/13 coverage"
+	@$(GATE_OFF) $(MAKE) --no-print-directory coverage
+	@echo "release-gate $(VERSION): 8/13 coverage-check"
+	@$(GATE_OFF) $(MAKE) --no-print-directory coverage-check
+	@echo "release-gate $(VERSION): 9/13 p1-refcover, p1-coverage-check"
+	@$(GATE_OFF) $(MAKE) --no-print-directory p1-tools || { echo "release-gate: step 9 p1-refcover: make p1-tools could not build the OpenSpin coverage build $(OPENSPIN_GCOV)" >&2; exit 1; }
+	@[ -x '$(OPENSPIN_GCOV)' ] || { echo "release-gate: step 9 p1-refcover: the OpenSpin coverage build $(OPENSPIN_GCOV) is missing" >&2; exit 1; }
+	@$(GATE_ON) $(MAKE) --no-print-directory p1-refcover
+	@$(GATE_ON) $(MAKE) --no-print-directory p1-coverage-check
+	@echo "release-gate $(VERSION): 10/13 coverage-report, report files not ignored"
+	@$(GATE_OFF) $(MAKE) --no-print-directory coverage-report
+	@files=$$(find $(COVREPORT) -type f); [ -n "$$files" ] || { echo "release-gate: step 10: no files under $(COVREPORT)" >&2; exit 1; }; \
 		hits=$$(git check-ignore --no-index $$files); rc=$$?; \
-		[ $$rc -eq 1 ] || { echo "release-gate: step 7: git check-ignore (exit $$rc) reports ignored report files:" >&2; echo "$$hits" >&2; exit 1; }
-	@echo "release-gate $(VERSION): 8/10 Coverage.md row"
+		[ $$rc -eq 1 ] || { echo "release-gate: step 10: git check-ignore (exit $$rc) reports ignored report files:" >&2; echo "$$hits" >&2; exit 1; }
+	@echo "release-gate $(VERSION): 11/13 Coverage.md row"
 	@tools/coverage-row.sh $(VERSION)
-	@echo "release-gate $(VERSION): 9/10 CHANGELOG.md section"
-	@[ -x tools/changelog-section.sh ] || { echo "release-gate: step 9: tools/changelog-section.sh is missing or not executable" >&2; exit 1; }
+	@echo "release-gate $(VERSION): 12/13 CHANGELOG.md section"
+	@[ -x tools/changelog-section.sh ] || { echo "release-gate: step 12: tools/changelog-section.sh is missing or not executable" >&2; exit 1; }
 	@tools/changelog-section.sh $(VERSION)
-	@echo "release-gate $(VERSION): 10/10 doc-audit -strict"
-	@$(MAKE) --no-print-directory doc-audit DOC_AUDIT_FLAGS=-strict
+	@echo "release-gate $(VERSION): 13/13 doc-audit -strict"
+	@$(GATE_OFF) $(MAKE) --no-print-directory doc-audit DOC_AUDIT_FLAGS=-strict
 	@go run ./tools/covercheck -summary -version $(VERSION) -stats $(COVSTATS)
 
 # Exits non-zero, leaving the committed extract as it was, when REF_ASM is

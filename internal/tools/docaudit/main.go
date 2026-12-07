@@ -1,7 +1,7 @@
 // Command docaudit reports where the tracked user documents have drifted from
 // the built binary. It is run by `make doc-audit`:
 //
-//	docaudit [-root dir] [-bin path] [-corpus dir] [-strict]
+//	docaudit [-root dir] [-bin path] [-corpus dir] [-p1corpus dir] [-makefile file] [-strict]
 //
 // It finds the documents itself (the '*.md' files git tracks, or would track
 // once added, less planning/, .claude/ and testdata/), prints that scope, then reports three classes of
@@ -11,8 +11,9 @@
 //	           not produce or accept
 //	DUPLICATE  the same transcript block in two documents
 //	COUNT      a number a document asserts that differs from its source: the
-//	           case count of the regression run, the option table's length,
-//	           the Spin2 range of -V
+//	           case counts of the P2 and P1 regression runs, the option
+//	           table's length, the Spin2 range of -V, the step count of the
+//	           release gate (in a paragraph that names the gate)
 //
 // The audit is advisory: findings never change the exit status. It exits
 // non-zero only when it could not run (no binary, no corpus, no git, an
@@ -43,13 +44,16 @@ func main() {
 	root := flag.String("root", ".", "repository root; document paths are relative to it")
 	bin := flag.String("bin", "dist/pnut-fusion", "the built binary, relative to -root unless absolute")
 	corpus := flag.String("corpus", "testdata/p2", "the P2 regression corpus, relative to -root unless absolute")
+	p1corpus := flag.String("p1corpus", "testdata/p1", "the P1 regression corpus, relative to -root unless absolute")
+	makefile := flag.String("makefile", "Makefile", "the Makefile whose release-gate labels give the gate's step count, relative to -root unless absolute")
 	strict := flag.Bool("strict", false, "exit 1 when the audit has any finding")
 	flag.Parse()
 	if flag.NArg() != 0 {
-		fmt.Fprintln(os.Stderr, "usage: docaudit [-root dir] [-bin path] [-corpus dir] [-strict]")
+		fmt.Fprintln(os.Stderr, "usage: docaudit [-root dir] [-bin path] [-corpus dir] [-p1corpus dir] [-makefile file] [-strict]")
 		os.Exit(2)
 	}
-	cfg := Config{Root: *root, Binary: under(*root, *bin), Corpus: under(*root, *corpus), List: gitList, Strict: *strict}
+	cfg := Config{Root: *root, Binary: under(*root, *bin), Corpus: under(*root, *corpus), P1Corpus: under(*root, *p1corpus),
+		Makefile: under(*root, *makefile), List: gitList, Strict: *strict}
 	os.Exit(run(cfg, os.Stdout, os.Stderr))
 }
 
@@ -65,6 +69,10 @@ type Config struct {
 	Root   string // document paths are relative to it
 	Binary string // the built compiler
 	Corpus string // the testdata/p2 directory
+	// P1Corpus is the testdata/p1 directory.
+	P1Corpus string
+	// Makefile is the file whose release-gate recipe labels the gate's steps.
+	Makefile string
 	// List returns every tracked markdown file under root, slash-separated.
 	List func(root string) ([]string, error)
 	// Strict makes any finding exit non-zero; otherwise findings are advisory.
@@ -139,14 +147,16 @@ func run(cfg Config, out, errw io.Writer) int {
 		return fail("no documents in scope: nothing was audited")
 	}
 
-	truth, err := gather(cfg.Binary, cfg.Corpus)
+	truth, err := gather(cfg)
 	if err != nil {
 		return fail("%v", err)
 	}
 	say("truth\n")
 	say("  binary: %s -> %q\n", cfg.Binary, truth.VersionLine)
 	say("  option table: %d options (internal/cli/cmdline)\n", len(truth.Terms))
-	say("  corpus: %d golden cases (counted as TestP2 selects them, %s)\n", truth.Cases, cfg.Corpus)
+	say("  corpus: %d P2 golden cases (counted as TestP2 selects them, %s)\n", truth.Cases, cfg.Corpus)
+	say("  corpus: %d P1 golden cases (counted as TestP1 judges them, one per case folder, %s)\n", truth.P1Cases, cfg.P1Corpus)
+	say("  release gate: %d steps (the n/%d labels of release-gate in %s)\n", truth.GateSteps, truth.GateSteps, cfg.Makefile)
 
 	docs := make([]Doc, 0, len(audited))
 	for _, p := range audited {
@@ -186,9 +196,39 @@ func run(cfg Config, out, errw io.Writer) int {
 
 var versionOutput = regexp.MustCompile(`^pnut-fusion v(\S+) \(Spin2 v(\d+)[–-]v(\d+)\)$`)
 
+// gateLabel is the label of a release-gate step in the Makefile: the echo
+// "release-gate $(VERSION): n/N name".
+var gateLabel = regexp.MustCompile(`release-gate \$\(VERSION\): (\d+)/(\d+) `)
+
+// gateStepCount returns the number of steps the release-gate recipe of the
+// Makefile text labels. Every label must give the same total and the labels
+// must number the steps 1 to that total in order; a recipe that does not is an
+// error, so that a half-renumbered gate is not read as either count.
+func gateStepCount(makefile string) (int, error) {
+	labels := gateLabel.FindAllStringSubmatch(makefile, -1)
+	if len(labels) == 0 {
+		return 0, errors.New("no 'release-gate $(VERSION): n/N' label found")
+	}
+	total := atoi(labels[0][2])
+	for i, l := range labels {
+		if atoi(l[2]) != total {
+			return 0, fmt.Errorf("the label %s/%s says %s steps, the first label says %d", l[1], l[2], l[2], total)
+		}
+		if atoi(l[1]) != i+1 {
+			return 0, fmt.Errorf("the label %d of the recipe is numbered %s; the steps are numbered 1 to %d in order", i+1, l[1], total)
+		}
+	}
+	if len(labels) != total {
+		return 0, fmt.Errorf("%d labels say the gate has %d steps", len(labels), total)
+	}
+	return total, nil
+}
+
 // gather reads the truth the documents are checked against: the binary's -V
-// and -h output, the option table, and the corpus case count.
-func gather(binary, corpus string) (Truth, error) {
+// and -h output, the option table, the case counts of the P2 and P1 corpora,
+// and the release gate's step count.
+func gather(cfg Config) (Truth, error) {
+	binary := cfg.Binary
 	vout, err := capture(binary, "-V")
 	if err != nil {
 		return Truth{}, err
@@ -205,9 +245,21 @@ func gather(binary, corpus string) (Truth, error) {
 	if !helpOpening.MatchString(strings.TrimSpace(hout)) {
 		return Truth{}, fmt.Errorf("%s -h printed no usage block", binary)
 	}
-	cases, err := regress.CaseCount(corpus)
+	cases, err := regress.CaseCount(cfg.Corpus)
 	if err != nil {
 		return Truth{}, fmt.Errorf("corpus: %w", err)
+	}
+	p1Cases, err := regress.P1CaseCount(cfg.P1Corpus)
+	if err != nil {
+		return Truth{}, fmt.Errorf("P1 corpus: %w", err)
+	}
+	makefile, err := os.ReadFile(cfg.Makefile)
+	if err != nil {
+		return Truth{}, err
+	}
+	steps, err := gateStepCount(string(makefile))
+	if err != nil {
+		return Truth{}, fmt.Errorf("%s: %w", cfg.Makefile, err)
 	}
 	image, err := os.ReadFile(binary)
 	if err != nil {
@@ -222,6 +274,8 @@ func gather(binary, corpus string) (Truth, error) {
 		SpinLow:     atoi(m[2]),
 		SpinHigh:    atoi(m[3]),
 		Cases:       cases,
+		P1Cases:     p1Cases,
+		GateSteps:   steps,
 	}, nil
 }
 
