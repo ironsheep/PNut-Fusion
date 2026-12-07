@@ -13,6 +13,7 @@
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage build, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
+#   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -73,7 +74,7 @@ export OPENSPIN OPENSPIN_GCOV SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # How many P1 runs regress-p1-ref compiles at once: each is one OpenSpin process.
 P1_PARALLEL ?= 4
 
-.PHONY: all build test regress regress-ref regress-diff regress-p1-ref coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools
+.PHONY: all build test regress regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools
 
 all: build
 
@@ -102,6 +103,17 @@ regress-diff:
 # the compiler is given as an absolute path.
 regress-p1-ref: p1-tools
 	PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^TestP1$$' -timeout 20m -parallel $(P1_PARALLEL)
+
+# The P1 corpus's default and unused compiles with Spin Tools' spinc, set against
+# OpenSpin's goldens: the disagreements are written whole to P1_SPINC_OUT and
+# must be the lines of testdata/p1/spinc-classes.txt. A spinc that is missing,
+# does not start, or does not behave as a compiler fails the run; the list of a
+# run that failed is removed first, so it is never a stale one.
+P1_SPINC_OUT ?= dist/p1-spinc
+regress-p1-spinc: p1-tools
+	@rm -f $(P1_SPINC_OUT)/p1-spinc-disagreements.txt
+	PNUT_FUSION_P1_SPINC=$(abspath $(SPINC)) PNUT_FUSION_P1_SPINC_OUT=$(abspath $(P1_SPINC_OUT)) go -C internal/regress test -count=1 -run '^TestP1Spinc$$' -timeout 45m -parallel $(P1_PARALLEL)
+	@echo "the disagreement list is $(P1_SPINC_OUT)/p1-spinc-disagreements.txt"
 
 # One go test run covers make test's packages and every regress suite, so the
 # profile is merged by the go command itself: it sums the counts of a block

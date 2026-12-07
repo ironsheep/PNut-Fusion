@@ -41,14 +41,23 @@ func TestP1(t *testing.T) {
 	if skip != "" {
 		t.Skip(skip)
 	}
+	root := p1CorpusRoot(t)
+	requireP1ReferenceLevel(t, runner, filepath.Join(root, "REFERENCE"))
+	runP1(t, runner, root, P1Suites, p1Full, os.Stdout)
+}
+
+// p1CorpusRoot returns the corpus root the P1 tests read: TargetP1.Root in
+// the repository, or the folder p1CorpusEnv names.
+func p1CorpusRoot(t testing.TB) string {
+	t.Helper()
 	root := filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root))
 	if env := os.Getenv(p1CorpusEnv); env != "" {
+		var err error
 		if root, err = filepath.Abs(env); err != nil {
 			t.Fatalf("%s=%s: %v", p1CorpusEnv, env, err)
 		}
 	}
-	requireP1ReferenceLevel(t, runner, filepath.Join(root, "REFERENCE"))
-	runP1(t, runner, root, P1Suites, p1Full, os.Stdout)
+	return root
 }
 
 // p1RunnerFromEnv returns the compiler the variables getenv reads name, as
@@ -56,23 +65,32 @@ func TestP1(t *testing.T) {
 // p1CompilerEnv unset it returns the reason to skip instead, or an error
 // when p1RequireRefsEnv is 1. A path that is not a file is an error.
 func p1RunnerFromEnv(getenv func(string) string) (runner External, skip string, err error) {
-	path := getenv(p1CompilerEnv)
+	return externalFromEnv(getenv, p1CompilerEnv, "the P1 compiler to judge",
+		p1CompilerEnv+" is not set: TestP1 judges an external P1 compiler at the corpus's REFERENCE level")
+}
+
+// externalFromEnv returns the executable the variable name names, as an
+// absolute path. With the variable unset it returns the reason to skip,
+// notSet, or an error naming what the gate needs when p1RequireRefsEnv is 1. A
+// path that is not a file is an error.
+func externalFromEnv(getenv func(string) string, name, what, notSet string) (tool External, skip string, err error) {
+	path := getenv(name)
 	if path == "" {
 		if getenv(p1RequireRefsEnv) == "1" {
-			return External{}, "", fmt.Errorf("%s=1 requires %s, the P1 compiler to judge", p1RequireRefsEnv, p1CompilerEnv)
+			return External{}, "", fmt.Errorf("%s=1 requires %s, %s", p1RequireRefsEnv, name, what)
 		}
-		return External{}, p1CompilerEnv + " is not set: TestP1 judges an external P1 compiler at the corpus's REFERENCE level", nil
+		return External{}, notSet, nil
 	}
 	abs, err := filepath.Abs(path)
 	if err != nil {
-		return External{}, "", fmt.Errorf("%s=%s: %w", p1CompilerEnv, path, err)
+		return External{}, "", fmt.Errorf("%s=%s: %w", name, path, err)
 	}
 	info, err := os.Stat(abs)
 	if err != nil {
-		return External{}, "", fmt.Errorf("%s=%s: %w", p1CompilerEnv, path, err)
+		return External{}, "", fmt.Errorf("%s=%s: %w", name, path, err)
 	}
 	if info.IsDir() {
-		return External{}, "", fmt.Errorf("%s=%s is a folder, not a compiler", p1CompilerEnv, path)
+		return External{}, "", fmt.Errorf("%s=%s is a folder, not a compiler", name, path)
 	}
 	return External{Path: abs}, "", nil
 }
@@ -441,28 +459,6 @@ func (j *p1Judgement) compareEeprom(label, out string, size int) {
 	if d := byteDifference(got, want); d != "" {
 		j.fail(label, "[%s] differs from the eeprom derived from the golden: %s", filepath.Base(out), d)
 	}
-}
-
-// byteDifference describes the first byte at which got differs from want,
-// or returns "" when they are equal.
-func byteDifference(got, want []byte) string {
-	if bytes.Equal(got, want) {
-		return ""
-	}
-	first := min(len(got), len(want))
-	for i := range first {
-		if got[i] != want[i] {
-			first = i
-			break
-		}
-	}
-	at := func(b []byte) string {
-		if first < len(b) {
-			return fmt.Sprintf("$%02X", b[first])
-		}
-		return "EOF"
-	}
-	return fmt.Sprintf("%d bytes against %d, first difference at byte %d: %s <=> %s", len(got), len(want), first, at(got), at(want))
 }
 
 // textDifference describes the first line at which got differs from want, or

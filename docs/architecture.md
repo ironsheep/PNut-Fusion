@@ -83,6 +83,8 @@ internal/
                             sha256, into a staging folder (a library the P1 harness calls)
     p1gold/                 captures the P1 goldens from the pinned OpenSpin, by the rules p1run
                             shares with the harness; never overwrites a golden
+    p1spinc/                generates testdata/p1/spinc-classes.txt, the adjudicated disagreements
+                            between Spin Tools' spinc and OpenSpin, from the corpus research
     p1import/               imports the OBEX P1 programs into testdata/p1/PROGRAMS under the licence
                             rule, proving each program's read set; writes SOURCES.md, NONCOMPILING.md
   p2/

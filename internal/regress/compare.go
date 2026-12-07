@@ -228,3 +228,25 @@ func CompareResolver(out, gold string) error {
 	}
 	return errors.New(b.String())
 }
+
+// byteDifference describes the first byte at which got differs from want,
+// or returns "" when they are equal.
+func byteDifference(got, want []byte) string {
+	if bytes.Equal(got, want) {
+		return ""
+	}
+	first := min(len(got), len(want))
+	for i := range first {
+		if got[i] != want[i] {
+			first = i
+			break
+		}
+	}
+	at := func(b []byte) string {
+		if first < len(b) {
+			return fmt.Sprintf("$%02X", b[first])
+		}
+		return "EOF"
+	}
+	return fmt.Sprintf("%d bytes against %d, first difference at byte %d: %s <=> %s", len(got), len(want), first, at(got), at(want))
+}

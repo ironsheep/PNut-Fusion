@@ -102,11 +102,18 @@ const (
 	// compiler whose messages are its own. Every other run is outside the
 	// mode.
 	p1OutcomeAndBinary
+	// p1SpincOutcome is the outcome-and-binary mode for Spin Tools' spinc: the
+	// runs that mode compares, less those spinc cannot carry out
+	// (p1run.SpincArgs), raw runs among them.
+	p1SpincOutcome
 )
 
 func (m p1Mode) String() string {
-	if m == p1OutcomeAndBinary {
+	switch m {
+	case p1OutcomeAndBinary:
 		return "outcome-and-binary"
+	case p1SpincOutcome:
+		return "spinc outcome-and-binary"
 	}
 	return "full"
 }
@@ -133,6 +140,8 @@ func p1Legs(area string, m *p1corpus.Manifest, kind p1run.Kind, mode p1Mode) (ju
 			case run.NoGolden != 0:
 				noGolden = append(noGolden, leg)
 			case mode == p1OutcomeAndBinary && !p1run.DefaultCompile(run, p1corpus.Unused):
+				outsideMode = append(outsideMode, leg)
+			case mode == p1SpincOutcome && (!p1run.DefaultCompile(run, p1corpus.Unused) || !p1run.SpincComparable(run)):
 				outsideMode = append(outsideMode, leg)
 			default:
 				judged = append(judged, leg)
