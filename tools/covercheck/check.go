@@ -37,18 +37,49 @@ type inputs struct {
 	profile  string
 	funcFile string // go tool cover -func output
 	stamp    string
+	// gcov is the folder of a make p1-refcover report. When it is set, the
+	// run judged is that report's, and profile, funcFile and stamp are unused.
+	gcov     string
 	reviewed string
 	// allowNoReview lets a missing reviewed file stand for an empty review,
 	// which is how a first review begins.
 	allowNoReview bool
 }
 
+// measurement is a coverage run read from its files, before its unexecuted
+// units are keyed: the Go profile make coverage writes, or the gcov lines of
+// OpenSpin make p1-refcover writes.
+type measurement interface {
+	// coverage is the run's figure, to one decimal place, with no percent sign.
+	coverage() string
+	regions() []region
+	// unexecuted keys every unit the run never executed. Its errors are
+	// *exitError values.
+	unexecuted() ([]unit, error)
+	wording() wording
+}
+
+// unit is one unexecuted piece of a run, a block or a line, keyed, and the
+// line it starts on.
+type unit struct {
+	key  key
+	line int
+}
+
+// wording is how the check's messages name a run's figure and its gaps.
+type wording struct {
+	headline string // the figure, as a passing check's line begins
+	gaps     string // what the unexecuted units are, in the plural
+	remedy   string // how an unreviewed gap is closed
+}
+
 // evaluation is the judged run.
 type evaluation struct {
-	coverage string // the go tool cover -func total, one decimal, no percent sign
+	coverage string // the run's figure, one decimal, no percent sign
 	regions  []region
 	gaps     []gap // every distinct unexecuted key, in key order
 	review   reviewFile
+	words    wording
 }
 
 func (ev *evaluation) unreviewed() []gap {
@@ -126,9 +157,58 @@ func testFlagName(word string) (string, bool) {
 	return name, true
 }
 
-// evaluate judges the run against the review. The errors it returns are
-// *exitError values.
+// evaluate judges the run against the review: it reads the run, then the
+// review, and keys the run's unexecuted units last, so a review that is not
+// properly reviewed is reported before a run that does not match its source.
+// The errors it returns are *exitError values.
 func evaluate(in inputs) (*evaluation, error) {
+	var m measurement
+	var err error
+	if in.gcov != "" {
+		m, err = readGcovRun(in)
+	} else {
+		m, err = readGoRun(in)
+	}
+	if err != nil {
+		return nil, err
+	}
+	review, err := loadCheckedReview(in, m.wording())
+	if err != nil {
+		return nil, err
+	}
+	units, err := m.unexecuted()
+	if err != nil {
+		return nil, err
+	}
+	return &evaluation{coverage: m.coverage(), regions: m.regions(), gaps: gapsOf(units, review.index()), review: review, words: m.wording()}, nil
+}
+
+// loadCheckedReview reads the review and requires every entry to be properly
+// reviewed. words names the run's gaps in its messages.
+func loadCheckedReview(in inputs, words wording) (reviewFile, error) {
+	review, exists, err := loadReview(in.reviewed)
+	switch {
+	case err != nil:
+		return reviewFile{}, notEvaluable("%v", err)
+	case !exists && !in.allowNoReview:
+		return reviewFile{}, notEvaluable("%s does not exist; classify the %s first (-emit-unlisted, -merge-reviewed)", in.reviewed, words.gaps)
+	}
+	if problems := review.problems(); len(problems) > 0 {
+		return reviewFile{}, &exitError{code: exitEntryNoReason, msg: fmt.Sprintf("%s: %d reviewed entries are not properly reviewed:\n  %s", in.reviewed, len(problems), strings.Join(problems, "\n  "))}
+	}
+	return review, nil
+}
+
+// goRun is a Go coverage profile of the certification set.
+type goRun struct {
+	root   string
+	figure string // the go tool cover -func total
+	blocks []block
+}
+
+// readGoRun reads the profile, the go tool cover -func output and the stamp
+// make coverage wrote, and refuses a run that is not evaluable.
+func readGoRun(in inputs) (*goRun, error) {
 	stamp, err := os.ReadFile(in.stamp)
 	if err != nil {
 		return nil, notEvaluable("no run stamp: %v (run make coverage first)", err)
@@ -161,23 +241,35 @@ func evaluate(in inputs) (*evaluation, error) {
 	if missing := missingPackages(pkgs, blocks, module); len(missing) > 0 {
 		return nil, notEvaluable("the profile has no block of %s, which the run covered: it is not this run's profile", strings.Join(missing, ", "))
 	}
+	return &goRun{root: in.root, figure: m[1], blocks: blocks}, nil
+}
 
-	review, exists, err := loadReview(in.reviewed)
-	switch {
-	case err != nil:
-		return nil, notEvaluable("%v", err)
-	case !exists && !in.allowNoReview:
-		return nil, notEvaluable("%s does not exist; classify the unexecuted blocks first (-emit-unlisted, -merge-reviewed)", in.reviewed)
-	}
-	if problems := review.problems(); len(problems) > 0 {
-		return nil, &exitError{code: exitEntryNoReason, msg: fmt.Sprintf("%s: %d reviewed entries are not properly reviewed:\n  %s", in.reviewed, len(problems), strings.Join(problems, "\n  "))}
-	}
+func (r *goRun) coverage() string  { return r.figure }
+func (r *goRun) regions() []region { return regions(r.blocks) }
 
-	gaps, err := unexecuted(in.root, blocks, review)
-	if err != nil {
-		return nil, notEvaluable("the profile does not match the tree: %v", err)
+func (r *goRun) wording() wording {
+	return wording{
+		headline: "coverage " + r.figure + "%",
+		gaps:     "unexecuted blocks",
+		remedy:   "add a test that executes them, or classify them (-emit-unlisted, then -merge-reviewed)",
 	}
-	return &evaluation{coverage: m[1], regions: regions(blocks), gaps: gaps, review: review}, nil
+}
+
+// unexecuted keys the zero-count blocks from the source tree.
+func (r *goRun) unexecuted() ([]unit, error) {
+	kr := newKeyer(r.root)
+	var units []unit
+	for _, b := range r.blocks {
+		if b.count != 0 {
+			continue
+		}
+		k, err := kr.keyOf(b)
+		if err != nil {
+			return nil, notEvaluable("the profile does not match the tree: %v", err)
+		}
+		units = append(units, unit{key: k, line: b.startLine})
+	}
+	return units, nil
 }
 
 // missingPackages names the covered packages that have no block in the profile.
@@ -195,29 +287,21 @@ func missingPackages(pkgs []string, blocks []block, module string) []string {
 	return missing
 }
 
-// unexecuted keys the zero-count blocks and attaches the review's entries.
-func unexecuted(root string, blocks []block, review reviewFile) ([]gap, error) {
-	kr := newKeyer(root)
-	idx := review.index()
+// gapsOf groups the unexecuted units by key, in key order, and attaches the
+// review's entries from idx.
+func gapsOf(units []unit, idx map[key]*entry) []gap {
 	byKey := map[key]*gap{}
 	var order []key
-	for _, b := range blocks {
-		if b.count != 0 {
-			continue
-		}
-		k, err := kr.keyOf(b)
-		if err != nil {
-			return nil, err
-		}
-		g := byKey[k]
+	for _, u := range units {
+		g := byKey[u.key]
 		if g == nil {
-			g = &gap{key: k, line: b.startLine, entry: idx[k]}
-			byKey[k] = g
-			order = append(order, k)
+			g = &gap{key: u.key, line: u.line, entry: idx[u.key]}
+			byKey[u.key] = g
+			order = append(order, u.key)
 		}
 		g.blocks++
-		if b.startLine < g.line {
-			g.line = b.startLine
+		if u.line < g.line {
+			g.line = u.line
 		}
 	}
 	sort.Slice(order, func(i, j int) bool { return order[i].less(order[j]) })
@@ -225,7 +309,7 @@ func unexecuted(root string, blocks []block, review reviewFile) ([]gap, error) {
 	for _, k := range order {
 		gaps = append(gaps, *byKey[k])
 	}
-	return gaps, nil
+	return gaps
 }
 
 // stats is the record of a clean check that the report, the summary and

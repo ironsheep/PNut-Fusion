@@ -14,6 +14,8 @@
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage build, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
 #   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
+#   make p1-refcover the coverage build of OpenSpin over every run of the P1 corpus -> per-line report of OpenSpin's lines in dist/p1-refcover (needs make p1-tools)
+#   make p1-coverage-check every unexecuted or partial OpenSpin line in dist/p1-refcover must be reviewed in coverage/openspin-reviewed.json; exit codes as coverage-check
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -74,7 +76,7 @@ export OPENSPIN OPENSPIN_GCOV SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # How many P1 runs regress-p1-ref compiles at once: each is one OpenSpin process.
 P1_PARALLEL ?= 4
 
-.PHONY: all build test regress regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools
+.PHONY: all build test regress regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-refcover p1-coverage-check
 
 all: build
 
@@ -114,6 +116,23 @@ regress-p1-spinc: p1-tools
 	@rm -f $(P1_SPINC_OUT)/p1-spinc-disagreements.txt
 	PNUT_FUSION_P1_SPINC=$(abspath $(SPINC)) PNUT_FUSION_P1_SPINC_OUT=$(abspath $(P1_SPINC_OUT)) go -C internal/regress test -count=1 -run '^TestP1Spinc$$' -timeout 45m -parallel $(P1_PARALLEL)
 	@echo "the disagreement list is $(P1_SPINC_OUT)/p1-spinc-disagreements.txt"
+
+# OpenSpin's own coverage, kept apart from PNut-Fusion's. Every run of the P1
+# corpus, and the eeprom compile derived from each default compile, runs
+# through the coverage build with its counters in one GCOV_PREFIX; gcov -j
+# reports each object, and the reports are merged by source line into
+# P1_REFCOVER/lines.tsv. The coverage build's objects and the source it
+# compiled are where tools/p1-tools.sh builds it. p1-coverage-check judges the
+# report against the review as coverage-check judges the Go profile.
+P1_REFCOVER        ?= dist/p1-refcover
+P1_REVIEW          := coverage/openspin-reviewed.json
+OPENSPIN_GCOV_OBJS := dist/ref/build/gcov
+OPENSPIN_GCOV_SRC  := dist/ref/openspin-src
+p1-refcover: p1-tools
+	go run ./internal/tools/p1refcover -openspin $(OPENSPIN_GCOV) -objects $(OPENSPIN_GCOV_OBJS) -src $(OPENSPIN_GCOV_SRC) -out $(P1_REFCOVER) -timeout 90m
+
+p1-coverage-check:
+	go run ./tools/covercheck -gcov $(P1_REFCOVER) -reviewed $(P1_REVIEW) -stats $(P1_REFCOVER)/stats.txt
 
 # One go test run covers make test's packages and every regress suite, so the
 # profile is merged by the go command itself: it sums the counts of a block

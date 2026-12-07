@@ -85,6 +85,8 @@ internal/
                             shares with the harness; never overwrites a golden
     p1spinc/                generates testdata/p1/spinc-classes.txt, the adjudicated disagreements
                             between Spin Tools' spinc and OpenSpin, from the corpus research
+    p1refcover/             make p1-refcover: runs every P1 corpus run through OpenSpin's gcov build
+                            and merges its line coverage into dist/p1-refcover/
     p1import/               imports the OBEX P1 programs into testdata/p1/PROGRAMS under the licence
                             rule, proving each program's read set; writes SOURCES.md, NONCOMPILING.md
   p2/
@@ -109,7 +111,8 @@ internal/
     mapfile/                the .map writer
     regression/             the reports the regression suite compares (.pre, .resolv)
 tools/
-  covercheck/               make coverage-check, coverage-report and the release summary
+  covercheck/               make coverage-check, coverage-report and the release summary; with -gcov,
+                            make p1-coverage-check over OpenSpin's line coverage, same review rules
   coverage-row.sh           the Coverage.md row check of the release gate
   changelog-section.sh      prints the CHANGELOG.md section of a version, and fails without one
   p1-tools.sh               make p1-tools: builds the pinned P1 reference tools into dist/ref

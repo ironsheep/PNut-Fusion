@@ -24,12 +24,23 @@
 // percentage threshold. The coverage percentage is the go tool cover -func
 // total to one decimal place, taken from the file given with -func.
 //
+// With -gcov DIR it judges the reference compiler's coverage instead: the
+// report make p1-refcover writes of the lines of OpenSpin the P1 corpus
+// executes, against coverage/openspin-reviewed.json (make p1-coverage-check).
+// Each line that is unexecuted, or partial (executed, with a block that never
+// ran), is keyed {file, enclosing function, normalized line text} and must be
+// reviewed in the same three classes, with the same exit statuses. A report
+// of a selection of the corpus is not evaluable. The percentage is the share
+// of lines executed, partial ones included.
+//
 // Other modes:
 //
 //	-emit-unlisted         write the unreviewed blocks as entries to classify
 //	-merge-reviewed FILE   merge a classified entries file into the review
 //	-report DIR            write the HTML report for -version under DIR
 //	-summary               print the release-gate summary line
+//	-generate-review FILE  with -gcov, write the review of OpenSpin's lines
+//	                       from the region review TSVs given as arguments
 package main
 
 import (
@@ -48,13 +59,16 @@ func main() {
 
 // options are the parsed command line.
 type options struct {
-	in            inputs
-	stats         string
-	emitUnlisted  bool
-	mergeReviewed string
-	report        string
-	version       string
-	summary       bool
+	in             inputs
+	stats          string
+	emitUnlisted   bool
+	mergeReviewed  string
+	report         string
+	version        string
+	summary        bool
+	generateReview string   // the review file -generate-review writes
+	corpus         string   // the P1 corpus the review TSVs' cases are found in
+	tsvs           []string // the review TSVs -generate-review reads
 }
 
 func parseFlags(args []string, errw io.Writer) (options, error) {
@@ -65,18 +79,29 @@ func parseFlags(args []string, errw io.Writer) (options, error) {
 	fs.StringVar(&o.in.profile, "profile", "dist/coverage/coverage.out", "merged coverage profile")
 	fs.StringVar(&o.in.funcFile, "func", "dist/coverage/func.txt", "go tool cover -func output of the profile")
 	fs.StringVar(&o.in.stamp, "stamp", "dist/coverage/run.stamp", "record of the command make coverage ran")
+	fs.StringVar(&o.in.gcov, "gcov", "", "judge the make p1-refcover report in `dir` instead of the Go profile")
 	fs.StringVar(&o.in.reviewed, "reviewed", "coverage/reviewed.json", "the review of unexecuted blocks")
-	fs.StringVar(&o.stats, "stats", "dist/coverage/stats.txt", "record of a clean check: written by the check, read by the report and the summary")
+	fs.StringVar(&o.stats, "stats", "dist/coverage/stats.txt", "record of a clean check: written by the check, read by the report and the summary (with -gcov, default <dir>/stats.txt)")
 	fs.BoolVar(&o.emitUnlisted, "emit-unlisted", false, "write the unreviewed blocks as entries to classify, and exit 0")
 	fs.StringVar(&o.mergeReviewed, "merge-reviewed", "", "merge the classified entries in `file` into the review")
 	fs.StringVar(&o.report, "report", "", "write the HTML report under `dir`; needs -version")
 	fs.StringVar(&o.version, "version", "", "the release the report or summary is for")
 	fs.BoolVar(&o.summary, "summary", false, "print the release-gate summary line; needs -version")
+	fs.StringVar(&o.generateReview, "generate-review", "", "with -gcov, write to `file` the review of the report's unexecuted and partial lines, from the review TSVs given as arguments")
+	fs.StringVar(&o.corpus, "corpus", "testdata/p1", "the P1 corpus, where -generate-review finds the cases the TSVs name")
 	if err := fs.Parse(args); err != nil {
 		return o, err
 	}
-	if fs.NArg() != 0 {
+	if o.generateReview != "" {
+		o.tsvs = fs.Args()
+	} else if fs.NArg() != 0 {
 		return o, fmt.Errorf("unexpected argument %q", fs.Arg(0))
+	}
+	set := map[string]bool{}
+	fs.Visit(func(f *flag.Flag) { set[f.Name] = true })
+	if o.in.gcov != "" && !set["stats"] {
+		// The Go profile's record must not be touched by a check of another run.
+		o.stats = filepath.Join(o.in.gcov, "stats.txt")
 	}
 	return o, nil
 }
@@ -96,11 +121,23 @@ func run(args []string, out, errw io.Writer) int {
 			*p = filepath.Join(o.in.root, *p)
 		}
 	}
-	if o.report != "" && !filepath.IsAbs(o.report) {
-		o.report = filepath.Join(o.in.root, o.report)
+	for _, p := range []*string{&o.report, &o.generateReview, &o.in.gcov, &o.corpus} {
+		if *p != "" && !filepath.IsAbs(*p) {
+			*p = filepath.Join(o.in.root, *p)
+		}
+	}
+	for i, t := range o.tsvs {
+		if !filepath.IsAbs(t) {
+			o.tsvs[i] = filepath.Join(o.in.root, t)
+		}
+	}
+	if o.in.gcov != "" && (o.report != "" || o.summary) {
+		return fail(errw, notEvaluable("-report and -summary are for the Go profile; a -gcov report has neither"))
 	}
 	var code int
 	switch {
+	case o.generateReview != "":
+		code = runGenerate(o, out, errw)
 	case o.mergeReviewed != "":
 		code = runMerge(o, out, errw)
 	case o.summary:
@@ -148,7 +185,7 @@ func runCheck(o options, out, errw io.Writer) int {
 	}
 	if len(unreviewed) > 0 {
 		const show = 40
-		_, _ = fmt.Fprintf(errw, "covercheck: %d unexecuted blocks are not reviewed in %s:\n", len(unreviewed), o.in.reviewed)
+		_, _ = fmt.Fprintf(errw, "covercheck: %d %s are not reviewed in %s:\n", len(unreviewed), ev.words.gaps, o.in.reviewed)
 		for i, g := range unreviewed {
 			if i == show {
 				_, _ = fmt.Fprintf(errw, "  ... and %d more\n", len(unreviewed)-show)
@@ -156,15 +193,15 @@ func runCheck(o options, out, errw io.Writer) int {
 			}
 			_, _ = fmt.Fprintf(errw, "  %s %s: %s\n", g.at(), g.key.Func, g.key.Text)
 		}
-		_, _ = fmt.Fprintln(errw, "covercheck: add a test that executes them, or classify them (-emit-unlisted, then -merge-reviewed)")
+		_, _ = fmt.Fprintln(errw, "covercheck: "+ev.words.remedy)
 		return exitUnreviewed
 	}
 	s := statsOf(ev)
 	if err := writeStats(o.stats, s); err != nil {
 		return fail(errw, notEvaluable("%v", err))
 	}
-	_, _ = fmt.Fprintf(out, "coverage %s%%; %d unexecuted blocks, all reviewed: %d needs-test, %d defensive, %d host-failure; %d reviewed entries, %d stale\n",
-		s.coverage, len(ev.gaps), s.needsTest, s.defensive, s.hostFailure, len(ev.review.Entries), stale(ev))
+	_, _ = fmt.Fprintf(out, "%s; %d %s, all reviewed: %d needs-test, %d defensive, %d host-failure; %d reviewed entries, %d stale\n",
+		ev.words.headline, len(ev.gaps), ev.words.gaps, s.needsTest, s.defensive, s.hostFailure, len(ev.review.Entries), stale(ev))
 	return exitReviewed
 }
 
