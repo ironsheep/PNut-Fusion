@@ -33,7 +33,8 @@ import (
 // Run one suite with -run 'TestP2/EXCEPT$' and one file with
 // -run 'TestP2/OBJ/spin_test10$'.
 
-const corpusRoot = "../../testdata/p2"
+// corpusRoot is the P2 corpus, relative to this package's folder.
+var corpusRoot = filepath.Join(repoRoot, filepath.FromSlash(TargetP2.Root))
 
 func runnerFromEnv(t *testing.T) Runner {
 	t.Helper()
@@ -164,8 +165,7 @@ func exists(path string) bool {
 }
 
 func (c *caseRun) compile() {
-	args := append(append([]string{}, c.suite.Args(c.base, c.dir)...), "--", c.file)
-	c.result = c.runner.Run(c.dir, args)
+	c.result = c.runner.Run(c.dir, c.suite.CommandLine(c.file))
 }
 
 func (c *caseRun) fail(format string, args ...any) {

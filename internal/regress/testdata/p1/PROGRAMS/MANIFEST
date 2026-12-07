@@ -1,0 +1,19 @@
+# Fixture corpus of programs for the P1 harness's own tests, shaped as
+# testdata/p1/PROGRAMS: lib/ and lib2/ are shared folders on the package's
+# ordered include list, and lib/ALIASES names a spelling of a lib/ file that
+# staging creates. The canned runner answers a run only when the files a
+# compile would read, the alias spelling among them, were staged. The
+# removal leg (unused listing, not quiet) keeps only its removal block.
+
+case demo_pkg
+	file Demo.spin
+	run Demo.spin quiet unused include=../lib2 include=../lib
+	run Demo.spin unused listing include=../lib2 include=../lib
+
+shared lib
+	file ALIASES
+	file FullDuplexSerial.spin
+	file Simple_Serial.spin
+
+shared lib2
+	file Simple_Serial.spin

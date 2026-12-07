@@ -99,9 +99,7 @@ func TestP2Diff(t *testing.T) {
 // suite gives it there.
 func runCase(r Runner, suite Suite, dir, rel string) Result {
 	file := filepath.Join(dir, rel)
-	base := strings.TrimSuffix(filepath.Base(rel), ".spin2")
-	args := append(append([]string{}, suite.Args(base, filepath.Dir(file))...), "--", file)
-	return r.Run(filepath.Dir(file), args)
+	return r.Run(filepath.Dir(file), suite.CommandLine(file))
 }
 
 // diffSettle reports a case's differences from the reference. A declared case

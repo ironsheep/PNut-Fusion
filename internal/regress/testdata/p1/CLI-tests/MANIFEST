@@ -1,0 +1,18 @@
+# Fixture area for the P1 harness's own tests. eeprom_forms holds the two
+# runs whose image is an eeprom: a run that names eeprom, judged from its
+# program part, and the raw run of the real CLI-tests area whose output
+# placeholder file is an eeprom. top_in_subdir holds a top in a nested folder
+# whose child lies beside it, compiled from the case folder and from the
+# nested folder; its sources are real Spin, so a test can compile them with
+# the reference.
+
+case eeprom_forms
+	file top.spin
+	run top.spin quiet eeprom eeprom-size=65536
+	run raw: -M65536 -e -q -o {out} top.spin
+
+case top_in_subdir
+	file sub/top.spin
+	file sub/child.spin
+	run sub/top.spin quiet unused
+	run dir=sub top.spin quiet unused

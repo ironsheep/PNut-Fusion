@@ -69,7 +69,9 @@ internal/
                             distill.Layout
   cache/                    the on-disk object cache: key, manifest, sidecars
   trace/                    the --log trace: lines per area, written as the compile goes
-  regress/                  the golden-file regression harness, and the comparison with pnut-ts
+  regress/                  the golden-file regression harness for both targets, and the comparison with pnut-ts
+    p1run/                  the rules a P1 run shares between harness and capture: golden names,
+                            OpenSpin arguments, per-run staging, the derived eeprom, the banner
   p1corpus/                 the P1 corpus under testdata/p1: each area's MANIFEST (cases, inputs,
                             runs), the checks that hold an area to it, and path portability
   testkit/                  scaffolding shared by tests that drive the command
@@ -248,7 +250,7 @@ OpenSpin's output depends on the machine it was built for in a few places: the s
 - **Coverage audit.** A committed review, `coverage/reviewed.json`, records every unexecuted block as `needs-test`, `defensive` or `host-failure`, each with a one-line reason, keyed by file, enclosing function and normalized text. `make coverage-check` (`tools/covercheck`) exits 0 when every unexecuted block is reviewed, 1 for a new one, 2 when the run is not evaluable (a filtered run, no profile) and 3 when an entry has no real reason. There is no percentage threshold. `make coverage-report` writes the history index and the current release's detail under `docs/coverage/`.
 - **Release gate.** `make release-gate` runs, in order, lint, tests, the regression suites, the coverage run, the review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit, and stops at the first failure. It runs locally on the tree to be tagged and never tags or pushes.
 - **Suites outside the corpus.** The PNut-TS suites that were not golden-file cases are Go tests: the command line, clean-up after a failed build, the object cache and the startup messages are under `internal/cli` and `internal/cache`; the `pnutFloat` and `cordicQ` unit tests are under `internal/p2/pfloat`, and the constant-scan unit tests are in `internal/cli/constant_scan_test.go`.
-- **P1:** `testdata/p1/` holds the focused cases, one folder per case in nine `<AREA>-tests` directories. Each directory's `MANIFEST` names every case's inputs and runs in neutral option terms, and `internal/p1corpus` parses it and holds the directory to it. Large inputs the repository can make are named by generator and sha256, not committed. A run whose OpenSpin result rests on undefined behaviour names its ledger entry and never gets a golden. A CI test also keeps every path portable to case-insensitive and Windows file systems. The goldens captured from OpenSpin 1.00.81, the OBEX program cases and the P1 harness are *planned*.
+- **P1:** `testdata/p1/` holds the focused cases, one folder per case in nine `<AREA>-tests` directories. Each directory's `MANIFEST` names every case's inputs and runs in neutral option terms, and `internal/p1corpus` parses it and holds the directory to it. Large inputs the repository can make are named by generator and sha256, not committed. A run whose OpenSpin result rests on undefined behaviour names its ledger entry and never gets a golden. A CI test also keeps every path portable to case-insensitive and Windows file systems. `TestP1` runs every manifest run in its own staging folder against an external P1 compiler (`PNUT_FUSION_P1_COMPILER`), which must report the level `testdata/p1/REFERENCE` names; `make regress-p1-ref` runs it against the pinned OpenSpin. The eeprom image is never a golden: the harness derives it from the binary golden and compares. The goldens captured from OpenSpin 1.00.81 and the OBEX program cases are *planned*.
 
 ## 7. P2 port milestones
 

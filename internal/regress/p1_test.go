@@ -1,0 +1,480 @@
+package regress
+
+import (
+	"bytes"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
+	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
+)
+
+// The variables that configure TestP1.
+const (
+	// p1CompilerEnv names the P1 compiler TestP1 judges. Unset, TestP1
+	// skips.
+	p1CompilerEnv = "PNUT_FUSION_P1_COMPILER"
+	// p1RequireRefsEnv, set to 1, makes an unset p1CompilerEnv a failure,
+	// for a gate that must not pass by skipping.
+	p1RequireRefsEnv = "PNUT_FUSION_P1_REQUIRE_REFS"
+)
+
+// TestP1 judges the P1 corpus (P1Suites under TargetP1.Root) against the
+// external P1 compiler p1CompilerEnv names, which must first report the
+// level the corpus's REFERENCE names.
+func TestP1(t *testing.T) {
+	runner, skip, err := p1RunnerFromEnv(os.Getenv)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if skip != "" {
+		t.Skip(skip)
+	}
+	root := filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root))
+	requireP1ReferenceLevel(t, runner, filepath.Join(root, "REFERENCE"))
+	runP1(t, runner, root, P1Suites, p1Full, os.Stdout)
+}
+
+// p1RunnerFromEnv returns the compiler the variables getenv reads name, as
+// an absolute path, since every run has its own working folder. With
+// p1CompilerEnv unset it returns the reason to skip instead, or an error
+// when p1RequireRefsEnv is 1. A path that is not a file is an error.
+func p1RunnerFromEnv(getenv func(string) string) (runner External, skip string, err error) {
+	path := getenv(p1CompilerEnv)
+	if path == "" {
+		if getenv(p1RequireRefsEnv) == "1" {
+			return External{}, "", fmt.Errorf("%s=1 requires %s, the P1 compiler to judge", p1RequireRefsEnv, p1CompilerEnv)
+		}
+		return External{}, p1CompilerEnv + " is not set: TestP1 judges an external P1 compiler at the corpus's REFERENCE level", nil
+	}
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		return External{}, "", fmt.Errorf("%s=%s: %w", p1CompilerEnv, path, err)
+	}
+	info, err := os.Stat(abs)
+	if err != nil {
+		return External{}, "", fmt.Errorf("%s=%s: %w", p1CompilerEnv, path, err)
+	}
+	if info.IsDir() {
+		return External{}, "", fmt.Errorf("%s=%s is a folder, not a compiler", p1CompilerEnv, path)
+	}
+	return External{Path: abs}, "", nil
+}
+
+// runP1 judges every run of every case of suites, the area directories under
+// root, against runner, OpenSpin's command line, comparing what mode
+// compares: a subtest per suite, per case and per run, named by the run as
+// the manifest writes it (Run.ID). Each run is staged on its own, so the
+// runs of one case never see each other's output. A leg whose run names a
+// no-golden ledger entry, or that mode does not compare, is not a subtest;
+// each suite writes to w how many such legs it has, and which they are.
+func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, w io.Writer) {
+	t.Helper()
+	for _, suite := range suites {
+		t.Run(suite.Name, func(t *testing.T) {
+			t.Parallel()
+			area := filepath.Join(root, suite.Dir)
+			m, err := p1corpus.Load(area)
+			if err != nil {
+				t.Fatal(err)
+			}
+			judged, noGolden, outsideMode := p1Legs(area, m, suite.Kind, mode)
+			reportUnjudged(w, suite.Name, mode, noGolden, outsideMode)
+			byCase := map[string][]p1Leg{}
+			for _, leg := range judged {
+				byCase[leg.c.Name] = append(byCase[leg.c.Name], leg)
+			}
+			for _, c := range m.Cases {
+				legs := byCase[c.Name]
+				if len(legs) == 0 {
+					continue // no run of the case is judged
+				}
+				t.Run(c.Name, func(t *testing.T) {
+					for _, leg := range legs {
+						t.Run(leg.run.ID(), func(t *testing.T) {
+							t.Parallel()
+							for _, problem := range leg.judge(t, runner) {
+								t.Error(problem)
+							}
+						})
+					}
+				})
+			}
+		})
+	}
+}
+
+// reportUnjudged writes, in one write, how many legs of the suite have no
+// golden, with each one's case, run and ledger entry, and how many mode does
+// not compare, with each one's case and run. A suite with neither writes
+// nothing.
+func reportUnjudged(w io.Writer, suite string, mode p1Mode, noGolden, outsideMode []p1Leg) {
+	var b strings.Builder
+	if len(noGolden) > 0 {
+		fmt.Fprintf(&b, "%s %s: %s no golden and %s not compared with the reference:\n",
+			TargetP1.Name, suite, legsHave(len(noGolden)), isAre(len(noGolden)))
+		for _, leg := range noGolden {
+			fmt.Fprintf(&b, "  %s [%s]: ledger entry %d\n", leg.c.Name, leg.run.ID(), leg.run.NoGolden)
+		}
+	}
+	if len(outsideMode) > 0 {
+		n := len(outsideMode)
+		fmt.Fprintf(&b, "%s %s: %d %s %s outside the %s mode and %s not compared:\n",
+			TargetP1.Name, suite, n, legNoun(n), isAre(n), mode, isAre(n))
+		for _, leg := range outsideMode {
+			fmt.Fprintf(&b, "  %s [%s]\n", leg.c.Name, leg.run.ID())
+		}
+	}
+	if b.Len() > 0 {
+		_, _ = io.WriteString(w, b.String())
+	}
+}
+
+func legNoun(n int) string {
+	if n == 1 {
+		return "leg"
+	}
+	return "legs"
+}
+
+func legsHave(n int) string {
+	if n == 1 {
+		return "1 leg has"
+	}
+	return strconv.Itoa(n) + " legs have"
+}
+
+func isAre(n int) string {
+	if n == 1 {
+		return "is"
+	}
+	return "are"
+}
+
+// judge stages the leg in a folder of t's, runs it with runner and returns
+// its differences from its goldens, each naming the case and the golden.
+func (l p1Leg) judge(t testing.TB, runner Runner) []string {
+	t.Helper()
+	j := &p1Judgement{leg: l, runner: runner}
+	names, err := p1run.NamesOf(l.run, l.kind)
+	if err != nil {
+		j.fail("", "%v", err)
+		return j.problems
+	}
+	args, err := p1run.OpenSpinArgs(l.run)
+	if err != nil {
+		j.fail("", "%v", err)
+		return j.problems
+	}
+	work, err := p1run.Stage(l.area, l.m, l.c, l.run, t.TempDir())
+	if err != nil {
+		j.fail("", "%v", err)
+		return j.problems
+	}
+	j.names, j.work, j.result = names, work, runner.Run(work, args)
+	if l.mode == p1OutcomeAndBinary {
+		j.compareOutcome()
+		return j.problems
+	}
+	j.compare()
+	return j.problems
+}
+
+// p1Judgement is one leg's run and its comparison with its goldens.
+type p1Judgement struct {
+	leg      p1Leg
+	runner   Runner
+	names    p1run.Names
+	work     string // the run's working folder in its staging copy
+	result   Result
+	problems []string
+}
+
+// fail records a difference. golden names the golden it concerns, "" for the
+// run as a whole.
+func (j *p1Judgement) fail(golden, format string, args ...any) {
+	label := j.leg.c.Name
+	if golden != "" {
+		label += "/" + golden
+	}
+	j.problems = append(j.problems, label+": "+fmt.Sprintf(format, args...))
+}
+
+func (j *p1Judgement) diagnostics() string {
+	return fmt.Sprintf("exit %d\n--- stdout ---\n%s--- stderr ---\n%s", j.result.ExitCode, j.result.Stdout, j.result.Stderr)
+}
+
+// goldPath is where the golden name lies in the corpus.
+func (j *p1Judgement) goldPath(name string) string {
+	return filepath.Join(j.leg.area, j.leg.c.Name, filepath.FromSlash(name))
+}
+
+// gold reads the golden name. A golden that does not exist, or a run with no
+// golden of that kind (name ""), reports false.
+func (j *p1Judgement) gold(name string) ([]byte, bool) {
+	if name == "" {
+		return nil, false
+	}
+	data, err := os.ReadFile(j.goldPath(name))
+	if err != nil {
+		if !errors.Is(err, fs.ErrNotExist) {
+			j.fail(name, "%v", err)
+		}
+		return nil, false
+	}
+	return data, true
+}
+
+// compare holds the run to its goldens by the rules p1run.Names states.
+func (j *p1Judgement) compare() {
+	n, r := j.names, j.result
+	j.compareStream(n.Stderr, "stderr", r.Stderr)
+	if n.Report() {
+		exit, ok := j.gold(n.Exit)
+		if !ok {
+			j.fail(n.Exit, "missing: the run has no golden\n%s", j.diagnostics())
+			return
+		}
+		if d := textDifference([]byte(strconv.Itoa(r.ExitCode)+"\n"), exit); d != "" {
+			j.fail(n.Exit, "exit code differs: %s", d)
+		}
+		if n.Removed != "" {
+			j.compareRemoval()
+		} else {
+			j.compareStream(n.Stdout, "stdout less the banner", p1run.StripBanner(r.Stdout))
+		}
+		j.compareImage()
+		return
+	}
+	if errout, failing := j.gold(n.Errout); failing {
+		if r.ExitCode != 1 {
+			j.fail(n.Errout, "the compile must fail with exit 1; it exited %d\n%s", r.ExitCode, j.diagnostics())
+		}
+		if d := textDifference(r.Stdout, errout); d != "" {
+			j.fail(n.Errout, "stdout differs: %s", d)
+		}
+		j.requireNoOutput(n.Errout)
+		return
+	}
+	if _, ok := j.gold(n.Image); !ok {
+		j.fail("", "the run has no golden: neither %s nor %s exists\n%s", n.Image, n.Errout, j.diagnostics())
+		return
+	}
+	if r.ExitCode != 0 {
+		j.fail(n.Image, "the compile must succeed; it exited %d\n%s", r.ExitCode, j.diagnostics())
+	}
+	if len(r.Stdout) > 0 {
+		j.fail(n.Errout+" (absent)", "a compile that succeeds must print nothing on stdout: %s", textDifference(r.Stdout, nil))
+	}
+	j.compareImage()
+	if r.ExitCode == 0 && compilesOnly(j.leg.run) {
+		j.compareDerivedEeprom()
+	}
+}
+
+// compareOutcome holds the run to its goldens in the outcome-and-binary
+// mode: a run with an Errout golden must fail, and one with an Image golden
+// must succeed and write that image. No text is compared.
+func (j *p1Judgement) compareOutcome() {
+	n, r := j.names, j.result
+	if _, failing := j.gold(n.Errout); failing {
+		if r.ExitCode == 0 {
+			j.fail(n.Errout, "the compile must fail; it exited 0\n%s", j.diagnostics())
+		}
+		j.requireNoOutput(n.Errout)
+		return
+	}
+	if _, ok := j.gold(n.Image); !ok {
+		j.fail("", "the run has no golden: neither %s nor %s exists\n%s", n.Image, n.Errout, j.diagnostics())
+		return
+	}
+	if r.ExitCode != 0 {
+		j.fail(n.Image, "the compile must succeed; it exited %d\n%s", r.ExitCode, j.diagnostics())
+	}
+	j.compareImage()
+}
+
+// requireNoOutput records a problem, against the golden that says the run
+// fails, when the run wrote its output file.
+func (j *p1Judgement) requireNoOutput(golden string) {
+	if out := j.names.Output; out != "" && fileExists(filepath.Join(j.work, filepath.FromSlash(out))) {
+		j.fail(golden, "a failing compile must write no output, but %s exists", out)
+	}
+}
+
+// compareStream compares one output stream with its golden. A golden that
+// is absent means the stream must be empty.
+func (j *p1Judgement) compareStream(golden, stream string, got []byte) {
+	want, ok := j.gold(golden)
+	if !ok {
+		if len(got) > 0 {
+			j.fail(golden+" (absent)", "%s must be empty: %s", stream, textDifference(got, nil))
+		}
+		return
+	}
+	if d := textDifference(got, want); d != "" {
+		j.fail(golden, "%s differs: %s", stream, d)
+	}
+}
+
+// compareRemoval compares the removal block of the run's stdout with the
+// Removed golden; the rest of stdout is not compared. A golden that is
+// absent means stdout holds no removal block.
+func (j *p1Judgement) compareRemoval() {
+	golden := j.names.Removed
+	block, err := p1run.RemovalBlock(j.result.Stdout)
+	want, ok := j.gold(golden)
+	switch {
+	case !ok && errors.Is(err, p1run.ErrNoRemovalBlock):
+		// no block, as the absent golden says
+	case !ok:
+		j.fail(golden+" (absent)", "stdout must hold no removal block: %s", textDifference(j.result.Stdout, nil))
+	case err != nil:
+		j.fail(golden, "%v\n%s", err, j.diagnostics())
+	default:
+		if d := textDifference(block, want); d != "" {
+			j.fail(golden, "the removal block differs: %s", d)
+		}
+	}
+}
+
+// compareImage compares the run's output image with its golden: whole, or,
+// for an eeprom image, against the eeprom derived from the golden's program
+// part. A golden that is absent means the run must write no image.
+func (j *p1Judgement) compareImage() {
+	n := j.names
+	if n.Output == "" {
+		return
+	}
+	out := filepath.Join(j.work, filepath.FromSlash(n.Output))
+	if _, ok := j.gold(n.Image); !ok {
+		if fileExists(out) {
+			j.fail(n.Image+" (absent)", "the run must write no image, but %s exists", n.Output)
+		}
+		return
+	}
+	if n.Format == p1run.FormatEeprom {
+		j.compareEeprom(n.Image, out, n.EepromSize)
+		return
+	}
+	if err := CompareBinary(out, j.goldPath(n.Image)); err != nil {
+		j.fail(n.Image, "%v", err)
+	}
+}
+
+// compareDerivedEeprom compiles a default compile again with eeprom added,
+// in the same working folder, and compares the eeprom image it writes with
+// the one derived from the run's binary golden at the run's eeprom size.
+func (j *p1Judgement) compareDerivedEeprom() {
+	label := j.names.Image + " (derived eeprom)"
+	run := j.leg.run
+	run.Options = append(slices.Clone(run.Options), p1corpus.Option{Term: p1corpus.Eeprom})
+	names, err := p1run.NamesOf(run, j.leg.kind)
+	if err != nil {
+		j.fail(label, "%v", err)
+		return
+	}
+	args, err := p1run.OpenSpinArgs(run)
+	if err != nil {
+		j.fail(label, "%v", err)
+		return
+	}
+	r := j.runner.Run(j.work, args)
+	if r.ExitCode != 0 || len(r.Stdout) > 0 || len(r.Stderr) > 0 {
+		j.fail(label, "the eeprom compile %s must succeed silently: exit %d\n--- stdout ---\n%s--- stderr ---\n%s",
+			strings.Join(args, " "), r.ExitCode, r.Stdout, r.Stderr)
+		return
+	}
+	j.compareEeprom(label, filepath.Join(j.work, filepath.FromSlash(names.Output)), names.EepromSize)
+}
+
+// compareEeprom compares the eeprom image at out with the one derived from
+// the program part in the run's Image golden at size bytes, recording a
+// difference against label.
+func (j *p1Judgement) compareEeprom(label, out string, size int) {
+	program, ok := j.gold(j.names.Image)
+	if !ok {
+		j.fail(label, "missing GOLDEN output [%s]", j.names.Image)
+		return
+	}
+	want, err := p1run.DeriveEeprom(program, size)
+	if err != nil {
+		j.fail(label, "no eeprom image can be derived from the golden: %v", err)
+		return
+	}
+	got, err := os.ReadFile(out)
+	if err != nil {
+		j.fail(label, "missing compile output [%s]", filepath.Base(out))
+		return
+	}
+	if d := byteDifference(got, want); d != "" {
+		j.fail(label, "[%s] differs from the eeprom derived from the golden: %s", filepath.Base(out), d)
+	}
+}
+
+// byteDifference describes the first byte at which got differs from want,
+// or returns "" when they are equal.
+func byteDifference(got, want []byte) string {
+	if bytes.Equal(got, want) {
+		return ""
+	}
+	first := min(len(got), len(want))
+	for i := range first {
+		if got[i] != want[i] {
+			first = i
+			break
+		}
+	}
+	at := func(b []byte) string {
+		if first < len(b) {
+			return fmt.Sprintf("$%02X", b[first])
+		}
+		return "EOF"
+	}
+	return fmt.Sprintf("%d bytes against %d, first difference at byte %d: %s <=> %s", len(got), len(want), first, at(got), at(want))
+}
+
+// textDifference describes the first line at which got differs from want, or
+// returns "" when they are equal byte for byte. Lines keep their line
+// endings, so a missing final line feed or a carriage return shows.
+func textDifference(got, want []byte) string {
+	if bytes.Equal(got, want) {
+		return ""
+	}
+	gl, wl := splitLines(got), splitLines(want)
+	for i := range max(len(gl), len(wl)) {
+		g, w := lineOrEOF(gl, i), lineOrEOF(wl, i)
+		if g != w {
+			return fmt.Sprintf("first difference at line %d:\n    got:    %s\n    golden: %s", i+1, g, w)
+		}
+	}
+	return "the bytes differ"
+}
+
+// splitLines splits data after each line feed; data that ends in one has no
+// empty last line.
+func splitLines(data []byte) [][]byte {
+	if len(data) == 0 {
+		return nil
+	}
+	lines := bytes.SplitAfter(data, []byte("\n"))
+	if len(lines[len(lines)-1]) == 0 {
+		lines = lines[:len(lines)-1]
+	}
+	return lines
+}
+
+func lineOrEOF(lines [][]byte, i int) string {
+	if i < len(lines) {
+		return strconv.Quote(string(lines[i]))
+	}
+	return "<EOF>"
+}

@@ -4,6 +4,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
 )
 
 // Flow names the check sequence a suite runs for each source file. Each
@@ -30,10 +32,25 @@ const (
 	FlowResolver
 )
 
-// Suite describes one ported jest suite.
+// Target is one Propeller generation as the harness sees it: the name of its
+// golden test and the corpus that test reads.
+type Target struct {
+	Name string // "P1" or "P2"
+	Root string // the corpus directory, a slash path from the repository root
+}
+
+// The two targets. Each suite's directory lies under its target's root: a
+// Suite's under TargetP2.Root, a P1Suite's under TargetP1.Root.
+var (
+	TargetP2 = Target{Name: "P2", Root: "testdata/p2"}
+	TargetP1 = Target{Name: "P1", Root: "testdata/p1"}
+)
+
+// Suite describes one ported jest suite of the P2 corpus. Its cases are the
+// source files its glob and selection pick out.
 type Suite struct {
 	Name string // subtest name, matches the jest suite directory
-	Dir  string // corpus directory under testdata/p2
+	Dir  string // corpus directory under TargetP2.Root
 	// Glob is the file pattern within Dir (default "*.spin2").
 	Glob string
 	// Select reports whether a basename (no extension) is a case.
@@ -51,6 +68,41 @@ type Suite struct {
 	Compare []string
 	// CheckAbsent enables FlowExcept's "no GOLD means no artifact" rule.
 	CheckAbsent bool
+}
+
+// CommandLine returns the arguments that compile file, one of the suite's
+// .spin2 cases: the options Args gives it, then "--" and the file. This is
+// the P2 argument builder; pnut-ts and pnut-fusion read the same command
+// line.
+func (s Suite) CommandLine(file string) []string {
+	base := strings.TrimSuffix(filepath.Base(file), ".spin2")
+	return append(append([]string{}, s.Args(base, filepath.Dir(file))...), "--", file)
+}
+
+// P1Suite is one area directory of the P1 corpus. Its cases and their runs
+// are the entries of the MANIFEST the directory holds (package p1corpus), so
+// a P1 suite has no selection of its own, and a run reaches a compiler's
+// command line through the translator of that compiler (package p1run for
+// OpenSpin).
+type P1Suite struct {
+	Name string     // subtest name: the area, as P2 names its suites
+	Dir  string     // area directory under TargetP1.Root
+	Kind p1run.Kind // the kind of corpus, which some golden names depend on
+}
+
+// P1Suites is the P1 corpus: one suite per area directory of focused cases.
+// The imported programs join it as a suite of kind p1run.Programs with the
+// directory that holds them.
+var P1Suites = []P1Suite{
+	{Name: "CON", Dir: "CON-tests"},
+	{Name: "VAR", Dir: "VAR-tests"},
+	{Name: "SPIN", Dir: "SPIN-tests"},
+	{Name: "DAT-PASM", Dir: "DAT-PASM-tests"},
+	{Name: "OBJ", Dir: "OBJ-tests"},
+	{Name: "PREPROC", Dir: "PREPROC-tests"},
+	{Name: "EXCEPT", Dir: "EXCEPT-tests"},
+	{Name: "CLI", Dir: "CLI-tests"},
+	{Name: "UNUSED", Dir: "UNUSED-tests"},
 }
 
 func fixed(opts ...string) func(string, string) []string {

@@ -12,6 +12,7 @@
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage build, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
+#   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -69,8 +70,10 @@ SPINC          ?= dist/ref/spin-tools/spinc
 OPENSPIN_SRC   ?= REF-NO-COMMIT/OpenSpin-master
 SPIN_TOOLS_TGZ ?= REF-NO-COMMIT/spin-tools-0.58.1-linux-$(shell uname -m).tar.gz
 export OPENSPIN OPENSPIN_GCOV SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
+# How many P1 runs regress-p1-ref compiles at once: each is one OpenSpin process.
+P1_PARALLEL ?= 4
 
-.PHONY: all build test regress regress-ref regress-diff coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools
+.PHONY: all build test regress regress-ref regress-diff regress-p1-ref coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools
 
 all: build
 
@@ -93,6 +96,12 @@ regress-ref:
 # own copy of the corpus; any difference not in the declared list fails.
 regress-diff:
 	PNUT_FUSION_DIFF=$(PNUT_TS) $(REGRESS) -run '^(TestP2Diff|TestDiffDiagnostics.*|TestDiffIsStricterThanTheGoldenRule)$$'
+
+# The P1 corpus against the pinned OpenSpin, which must first report the level
+# testdata/p1/REFERENCE names. Every run compiles in its own staging folder, so
+# the compiler is given as an absolute path.
+regress-p1-ref: p1-tools
+	PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^TestP1$$' -timeout 20m -parallel $(P1_PARALLEL)
 
 # One go test run covers make test's packages and every regress suite, so the
 # profile is merged by the go command itself: it sums the counts of a block

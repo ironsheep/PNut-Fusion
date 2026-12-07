@@ -1,0 +1,24 @@
+# Fixture area for the P1 harness's own tests. Three cases of the real
+# UNUSED-tests area, each run written as the real manifest writes it (one of
+# ume_verbose's four runs). The sources are stand-ins and the goldens are
+# shaped like OpenSpin's output; the tests answer each run from a canned
+# runner, never from a compiler.
+
+case cognew_order_fail
+	file top.spin
+	file iobj.spin
+	file jobj.spin
+	run top.spin quiet
+	run top.spin quiet unused
+
+case um_string_call
+	file top.spin
+	file ctl.spin
+	run ctl.spin unused listing
+	run no-golden=4 top.spin unused listing
+
+case ume_verbose
+	file top.spin
+	file used.spin
+	file unusedobj.spin
+	run top.spin unused tree
