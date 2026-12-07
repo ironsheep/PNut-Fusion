@@ -100,6 +100,9 @@ tools/
   covercheck/               make coverage-check, coverage-report and the release summary
   coverage-row.sh           the Coverage.md row check of the release gate
   changelog-section.sh      prints the CHANGELOG.md section of a version, and fails without one
+  p1-tools.sh               make p1-tools: builds the pinned P1 reference tools into dist/ref
+  p1ref/                    the checksum list that pins OpenSpin's source, and the signal shim
+                            linked into OpenSpin's coverage build
 ```
 
 *Planned, not built:* `internal/p1/` (the P1 compiler, from OpenSpin, on the same seams: [§5](#5-the-p1-compiler)), `internal/dce/` (call graph, mark from the roots, the used set), and a top-level driver that picks the target from the file extension.
