@@ -1,6 +1,6 @@
 # Changelog
 
-## [v0.2.0] (2026-12-08)
+## [Unreleased]
 
 A regression corpus for Propeller 1 (Spin1/PASM1) and the harness that runs it, for contributors; the compiler and its output are unchanged.
 
@@ -25,5 +25,5 @@ Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLin
 Two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
-[v0.2.0]: https://github.com/ironsheep/PNut-Fusion/compare/v0.1.0...v0.2.0
+[Unreleased]: https://github.com/ironsheep/PNut-Fusion/compare/v0.1.0...HEAD
 [v0.1.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.1.0

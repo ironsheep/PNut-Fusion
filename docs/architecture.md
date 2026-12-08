@@ -32,7 +32,7 @@ Additional pages:
 - [MAP-File-Format](internals/MAP-File-Format.md) - the `.map` format
 - [CommandLine](../CommandLine.md) - every option, and where we differ from pnut-ts
 
-Status: **the design as built for release 0.2.0, which ships the P2 compiler and the P1 regression corpus with its harness.** The P2 compiler follows the behaviour of PNut-TS 1.55.13. The P1 compiler (Spin1/PASM1, after OpenSpin) and dead-code removal for both targets are designed here and are **not built yet**; each is marked *planned* where it appears. The design of dead-code removal rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
+Status: **the design as built for release 0.1.0, which ships the P2 compiler; the tree since then also holds the P1 regression corpus and its harness.** The P2 compiler follows the behaviour of PNut-TS 1.55.13. The P1 compiler (Spin1/PASM1, after OpenSpin) and dead-code removal for both targets are designed here and are **not built yet**; each is marked *planned* where it appears. The design of dead-code removal rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
 
 ## 1. Principles
 

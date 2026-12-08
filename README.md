@@ -14,7 +14,7 @@ A Parallax Propeller 2 (P2 or P2X8C4M64P) Spin2/PASM2 compiler written in Go, bu
 
 PNut-Fusion compiles Spin2 and PASM2 for the P2 as one native executable for Windows, macOS and Linux. It reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. There is nothing to install beside it: no Node, no runtime.
 
-**This release (0.2.0) is a P2 compiler only.** It adds the Propeller 1 regression corpus that the P1 compiler will be certified against, for contributors; it changes nothing in the compiler or its output. Propeller 1 (Spin1/PASM1) compilation is planned and is not part of this release; the same goes for removing unused code from the output. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
+**This is the first release (0.1.0), and it is a P2 compiler only.** Propeller 1 (Spin1/PASM1) compilation is planned and is not part of this release; the repository already holds the P1 regression corpus it will be certified against, for contributors. The same goes for removing unused code from the output: planned, not part of this release. the same goes for removing unused code from the output. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
 
 ## Table of Contents
 
