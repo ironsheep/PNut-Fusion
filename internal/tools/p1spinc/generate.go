@@ -18,6 +18,8 @@ type classStats struct {
 	committed int // committed tops with a line of the class
 	gone      int // research cases that are not committed tops
 	noGolden  int // committed tops whose legs of the class have no golden
+	agree     int // committed tops whose legs of the class agree in the corpus
+	focused   int // focused tops with a line of the class
 	lines     map[spinc.Kind]int
 }
 
@@ -38,21 +40,29 @@ type noGoldenLeg struct {
 type baseline struct {
 	// legKinds counts the research cases' legs ("default" and "unused") by
 	// kind; "" counts the legs where the compilers agreed.
-	legKinds    map[string]map[spinc.Kind]int
-	entries     []spinc.Entry
-	stats       map[string]*classStats
-	gone        []goneCase
-	noGolden    []noGoldenLeg
-	researchTop int // research cases
-	committed   int // research cases that are committed tops
+	legKinds     map[string]map[spinc.Kind]int
+	entries      []spinc.Entry
+	stats        map[string]*classStats
+	gone         []goneCase
+	noGolden     []noGoldenLeg
+	agreesNow    []agreeingLeg
+	researchTop  int // research cases
+	committed    int // research cases that are committed tops
+	focusedLines int // lines of the focused cases
 }
 
 // generate joins the research's findings to the committed corpus and returns
 // the baseline. Every research case is either a committed top, whose legs give
 // lines, or is listed with the reason it is gone; every committed top has a
-// research case. A problem anywhere stops the generation with all of them.
+// research case. The focused cases' lines and the research legs the committed
+// corpus no longer shows come from the research's adjudication. A problem
+// anywhere stops the generation with all of them.
 func generate(researchDir, corpusDir string) (*baseline, error) {
 	r, err := loadResearch(researchDir)
+	if err != nil {
+		return nil, err
+	}
+	adj, err := loadAdjudication(researchDir)
 	if err != nil {
 		return nil, err
 	}
@@ -97,9 +107,11 @@ func generate(researchDir, corpusDir string) (*baseline, error) {
 		}
 		matched[key] = true
 		b.committed++
-		b.addLegs(tr, res, classes)
+		b.addLegs(tr, res, classes, adj.agrees)
 	}
 	problems = append(problems, c.unmatched(matched)...)
+	problems = append(problems, b.unusedAgrees(adj)...)
+	problems = append(problems, b.addFocused(corpusDir, adj.focused)...)
 	if len(problems) > 0 {
 		sort.Strings(problems)
 		return nil, errors.New(strings.Join(problems, "\n"))
@@ -108,9 +120,9 @@ func generate(researchDir, corpusDir string) (*baseline, error) {
 }
 
 // addLegs adds the lines of the two legs of a committed top, and counts the
-// classes of the top.
-func (b *baseline) addLegs(tr topRuns, res groupResult, classes []string) {
-	counted := map[string]bool{}
+// classes of the top. A leg agrees lists has no line.
+func (b *baseline) addLegs(tr topRuns, res groupResult, classes []string, agrees map[[2]string]string) {
+	counted, agreed := map[string]bool{}, map[string]bool{}
 	for _, leg := range []struct {
 		run    p1corpus.Run
 		result legResult
@@ -124,6 +136,13 @@ func (b *baseline) addLegs(tr topRuns, res groupResult, classes []string) {
 			b.noGolden = append(b.noGolden, noGoldenLeg{top: top, leg: label, entry: leg.run.NoGolden, res: leg.result})
 			continue
 		}
+		if why, ok := agrees[[2]string{top, label}]; ok {
+			b.agreesNow = append(b.agreesNow, agreeingLeg{top: top, leg: label, why: why, res: leg.result})
+			for _, name := range leg.result.classes {
+				agreed[name] = true
+			}
+			continue
+		}
 		for _, name := range leg.result.classes {
 			b.entries = append(b.entries, spinc.Entry{Case: top, Leg: label, Class: name})
 			b.stats[name].lines[leg.result.kind]++
@@ -131,9 +150,12 @@ func (b *baseline) addLegs(tr topRuns, res groupResult, classes []string) {
 		}
 	}
 	for _, name := range classes {
-		if counted[name] {
+		switch {
+		case counted[name]:
 			b.stats[name].committed++
-		} else {
+		case agreed[name]:
+			b.stats[name].agree++
+		default:
 			b.stats[name].noGolden++
 		}
 	}

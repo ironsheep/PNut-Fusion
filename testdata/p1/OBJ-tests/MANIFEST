@@ -3,6 +3,15 @@
 # described in the package documentation of internal/p1corpus (go doc
 # ./internal/p1corpus).
 
+case child_const_local_size
+	file top.spin
+	file via_con.spin
+	file control.spin
+	file child.spin
+	run top.spin quiet
+	run via_con.spin quiet
+	run control.spin quiet
+
 case define_scope
 	file top.spin
 	file child1.spin

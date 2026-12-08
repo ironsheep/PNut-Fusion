@@ -18,6 +18,9 @@ const (
 	SpincLarger Kind = "image-differs-spinc-larger"
 	// SpincSmaller: both compile and spinc's image is the shorter.
 	SpincSmaller Kind = "image-differs-spinc-smaller"
+	// SpincFails: spinc exits 1 with no diagnostic and no image, whatever
+	// OpenSpin did. It is never read as a rejection.
+	SpincFails Kind = "spinc-fails"
 )
 
 // imageKinds are the kinds in which both compilers write an image.
@@ -199,6 +202,267 @@ var Classes = []Class{
 		Adjudication: "legitimate difference: OpenSpin's -u recompiles without the removed methods, so every member compiling (rc 0) shows no live method was removed",
 		Authority:    "OpenSpin's own second pass",
 		Kinds:        sizeKinds,
+	},
+
+	// The classes of the focused cases, adjudicated on the first spinc run over
+	// the committed corpus. First the checks OpenSpin makes and spinc does not.
+	{
+		Name:         "OS-FLOAT-INT-MIX",
+		Symptom:      "an expression that mixes integer and floating-point terms or operators",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the check (OpenSpin's two messages are crossed, ledger entry 23, but the rejection stands)",
+		Authority:    "ExpressionResolver.cpp:293, 308, 323, 353, 384, 454, 490, 533, 585",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-SPECIAL-SYMBOL-INT",
+		Symptom:      "_CLKMODE, _CLKFREQ or _XINFREQ given a float, or _DEBUG given a VAR, where an integer constant is required",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the check",
+		Authority:    "PropellerCompiler.cpp:1718, 1726, 1734, 1843",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-LIMIT-LANG",
+		Symptom:      "a language limit: cases (the message says 64, the limit is 256, ledger entry 17), 16 ELSEIFs, 256 methods and objects, 15 parameters, a 256-character symbol, local-variable space (ledger entry 12)",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc has no such limit",
+		Authority:    "InstructionBlockCompiler.cpp:179, 337; PropellerCompiler.cpp:527, 590, 611, 673, 809; Elementizer.cpp:456",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-LIMIT-TABLE",
+		Symptom:      "a fixed compiler table overflows: the listing (List is too large), the PUB and CON list, the DAT symbols, the object distiller, the object heap, the nesting depth, the file count",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc has no such table",
+		Authority:    "Utilities.cpp:37, 608, 660; DistillObjects.cpp:27-31; CompileSpin.cpp:220-222, 380; SpinSource/openspin.cpp:107",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-DAT-CALL",
+		Symptom:      "the DAT CALL rules: a # operand, a DAT symbol with its _RET, long-aligned addresses in range",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the checks",
+		Authority:    "CompileDatBlocks.cpp:382-420",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-DAT-ADDR",
+		Symptom:      "a DAT label used as a cog address must be long-aligned and below $1F0",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the check",
+		Authority:    "ExpressionResolver.cpp:546-559",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-DAT-SYNTAX",
+		Symptom:      "a malformed DAT line: a missing ], a line that starts with a constant, a lone :, an effect list without commas or with a trailing comma, WR or NR on a memory instruction",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc is more permissive",
+		Authority:    "CompileDatBlocks.cpp:641, 669, 676, 894; Utilities.cpp:429, 449",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-DAT-RANGE",
+		Symptom:      "ORG or RES beyond $1F0, a destination above $1FF, RES in ORGX mode",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the checks",
+		Authority:    "CompileDatBlocks.cpp:305, 331, 359, 470, 580",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-SIZE-OVERRIDE",
+		Symptom:      "a size override that is not smaller (Spin) or not larger (DAT) than the declared size",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the check",
+		Authority:    "CompileDatBlocks.cpp:148; CompileUtilities.cpp:235",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-LEX-UNTERMINATED",
+		Symptom:      "an unterminated { or {{ comment, or string, at the end of a line or the file",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc accepts it",
+		Authority:    "Elementizer.cpp:187-198, 231-242, 338, 342",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-LEX-NUMBER",
+		Symptom:      "a literal out of range: an integer above 32 bits, a float outside +/-3.4e38",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc accepts it",
+		Authority:    "Elementizer.cpp:136, 539",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-STRING-USE",
+		Symptom:      "string() as a REPEAT FROM operand, and string(0)",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc accepts it",
+		Authority:    "CompileExpression.cpp:220, 243",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-CONST-EXPR",
+		Symptom:      "a register in a constant expression, and the square root of a negative float constant",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc accepts it",
+		Authority:    "ExpressionResolver.cpp:468, 862",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-STRUCTURE",
+		Symptom:      "a structure rule: no PUB, a VAR with no size, REPEAT var without FROM or TO, CASE with no cases, OTHER not last",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc is more permissive",
+		Authority:    "PropellerCompiler.cpp:698, 1165; InstructionBlockCompiler.cpp:318, 374, 650, 674",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-BLOCK-COL-LINE1",
+		Symptom:      "an indented block designator on line 1",
+		Adjudication: "OpenSpin behaviour, the P1 specification (its line-1 column rule, ledger entry 32): spinc ignores the indent",
+		Authority:    "Elementizer.cpp:620-623",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-LOCAL-SHADOW",
+		Symptom:      "a local, parameter or result that reuses a CON or VAR name",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc allows the shadowing",
+		Authority:    "PropellerCompiler.cpp:535, 553, 629",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-CHILD-CONST-LOCAL",
+		Symptom:      "a local array sized by a child object's constant, directly or through a CON of the parent, is an undefined symbol",
+		Adjudication: "OpenSpin behaviour, the P1 specification: locals are sized before the child objects are compiled (upstream issue #30)",
+		Authority:    "PropellerCompiler.cpp:580",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+
+	// OpenSpin defects and quirks the focused cases show.
+	{
+		Name:         "OS-NEGATIVE",
+		Symptom:      "a negative value where none is meaningful: _STACK = -1000, a[-1], a DAT operand #-1, ORG, RES or FIT -1",
+		Adjudication: "OpenSpin defect, ledger entries 11, 13, 21 and 22: the golden is the specification, spinc's reading the sound one",
+		Authority:    "the goldens: a stack shortfall of 1073732639 longs, an image that reads b at a[-1], jmp source fields wrapped below 0",
+		Kinds:        []Kind{SpincRejects, OpenSpinRejects, ImageSameSize},
+	},
+	{
+		Name:         "OS-IMAGE-64K",
+		Symptom:      "a program of 64 KiB or more: OpenSpin writes a truncated image, spinc rejects it",
+		Adjudication: "OpenSpin defect, ledger entry 8",
+		Authority:    "the binary golden is 4480 bytes for 69991 declared DAT bytes",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "OS-PP-INCOMMENT",
+		Symptom:      "a { inside a string or a line comment starts a comment in OpenSpin's macro expander, which then stops expanding",
+		Adjudication: "OpenSpin defect, ledger entry 39",
+		Authority:    "preprocess.cpp:626-638, 655-658",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-PP-MACRO",
+		Symptom:      "a macro whose body names a later macro is not expanded again; a macro name that starts with _ is never expanded",
+		Adjudication: "OpenSpin behaviour, the P1 specification (its preprocessor defects are ledger entry 39): spinc expands both",
+		Authority:    "preprocess.cpp:641, 643-647, 832",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+	{
+		Name:         "OS-U-OBJORDER",
+		Symptom:      "-u rejects a valid program that depends on the order of its OBJ lines (unused leg only)",
+		Adjudication: "OpenSpin defect, ledger entry 1",
+		Authority:    "the plain compile of the same sources is a binary golden, and spinc -u compiles it",
+		Kinds:        []Kind{OpenSpinRejects},
+	},
+
+	// Image differences of the focused cases.
+	{
+		Name:         "DATA-DOLLAR",
+		Symptom:      "$ in a DAT data line of several items: OpenSpin counts the items already emitted, spinc takes the line start",
+		Adjudication: "OpenSpin behaviour, the P1 specification",
+		Authority:    "DAT-PASM-tests/data_label_refs: the one difference outside the checksum is the fourth item of long lab, @lab, lab + 1, $",
+		Kinds:        []Kind{ImageSameSize},
+	},
+	{
+		Name:         "BITINC",
+		Symptom:      "reg[a..b]++ differs in the operator byte after the register-range prefix: OpenSpin $28, spinc $2E",
+		Adjudication: "OpenSpin behaviour, the P1 specification; whether spinc's byte runs the same is not established",
+		Authority:    "CompileInstruction.cpp:340-341; CompileUtilities.cpp:428",
+		Kinds:        []Kind{ImageSameSize},
+	},
+	{
+		Name:         "COGINIT-SUB",
+		Symptom:      "coginit(id, method(args), @stk) is encoded in a different order, and spinc's sequence is shorter",
+		Adjudication: "OpenSpin behaviour, the P1 specification; whether spinc's sequence runs the same is not established",
+		Authority:    "CompileInstruction.cpp:187-199",
+		Kinds:        []Kind{SpincSmaller},
+	},
+
+	// Sources of the focused cases that spinc rejects or fails on.
+	{
+		Name:         "REJ-NOTDAT",
+		Symptom:      "NOT as an operator in a DAT data item (long NOT x)",
+		Adjudication: "Spin Tools behaviour",
+		Authority:    "OpenSpin's goldens compile the lines (CON-tests/con_int_fold, con_float_fold)",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-FLOATDIV0",
+		Symptom:      "1.0/0.0 or 0.0/0.0 in a float constant: spinc stops with division by zero",
+		Adjudication: "Spin Tools behaviour: OpenSpin folds it to an infinity or NaN",
+		Authority:    "ExpressionResolver.cpp:816-843; OpenSpin's error_dbz has no raise site",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-DEVBLOCK",
+		Symptom:      "a DEV block with PRECOMPILE and ARCHIVE lines",
+		Adjudication: "Spin Tools behaviour: spinc does not know the block",
+		Authority:    "PropellerCompiler.cpp:280-330",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-RETEFFECT",
+		Symptom:      "RET with an effect (ret wz)",
+		Adjudication: "Spin Tools behaviour",
+		Authority:    "OpenSpin's golden compiles it; spinc compiles the same line without the effect",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-FILECONCAT",
+		Symptom:      "FILE \"fi\",\"ve.\",\"bin\": spinc looks for the first piece alone",
+		Adjudication: "Spin Tools behaviour: OpenSpin joins the quoted pieces",
+		Authority:    "CompileDatBlocks.cpp:205-216",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-FIXED-EEPROM",
+		Symptom:      "an image larger than 32 KiB built for a larger eeprom: spinc has a fixed limit and no option to change it",
+		Adjudication: "legitimate difference: spinc cannot be given the size",
+		Authority:    "spinc's usage screen has no eeprom-size option; CompileSpin.cpp:372",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-PP-INFO",
+		Symptom:      "the #info and #warn directives",
+		Adjudication: "Spin Tools behaviour: spinc does not implement them",
+		Authority:    "preprocess.cpp:917-923",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-PP-INCLUDE",
+		Symptom:      "the #include directive",
+		Adjudication: "Spin Tools behaviour: spinc does not implement it",
+		Authority:    "preprocess.cpp:933-935",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-PP-MISPLACED",
+		Symptom:      "a stray #else or #endif, or #error: OpenSpin reports it and still compiles, spinc fails",
+		Adjudication: "Spin Tools behaviour",
+		Authority:    "preprocess.cpp:722-729, 783-786, 909-916; the goldens are binaries",
+		Kinds:        []Kind{SpincRejects},
+	},
+	{
+		Name:         "REJ-SPECIAL-SILENT",
+		Symptom:      "_FREE as a method or _STACK as a VAR: OpenSpin rejects it with a message, spinc exits 1 after only a warning",
+		Adjudication: "the outcomes agree; Spin Tools behaviour: its rejection has no diagnostic",
+		Authority:    "PropellerCompiler.cpp:1652, 1660",
+		Kinds:        []Kind{SpincFails},
+	},
+	{
+		Name:         "REJ-EMPTY-CRASH",
+		Symptom:      "an empty top: spinc exits 1 with a Java exception, OpenSpin cannot open it",
+		Adjudication: "the outcomes agree; Spin Tools defect",
+		Authority:    "CompileSpin.cpp:233, 298",
+		Kinds:        []Kind{SpincFails},
 	},
 }
 

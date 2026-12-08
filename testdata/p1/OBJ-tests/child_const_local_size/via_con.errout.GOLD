@@ -1,0 +1,4 @@
+via_con.spin(10:19) : error : Undefined symbol
+Line:
+PUB init | params[COUNT]
+Offending Item: COUNT

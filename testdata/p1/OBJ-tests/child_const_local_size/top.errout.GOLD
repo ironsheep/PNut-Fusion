@@ -1,0 +1,4 @@
+top.spin(8:19) : error : Undefined symbol
+Line:
+PUB init | params[c#SIZE]
+Offending Item: c

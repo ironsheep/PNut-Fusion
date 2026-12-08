@@ -254,6 +254,30 @@ func TestP1SpincToolFaultsAreNotFindings(t *testing.T) {
 			}
 		})
 	}
+	for _, tc := range []struct {
+		name, stdout, want string
+	}{
+		{"an exception after Compiling...", "Spin Tools Compiler - Version 0.58.1\n\nCompiling...\njava.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0\n\tat x.y(Z.java:36)\n",
+			"java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0"},
+		{"only a warning after Compiling...", "Spin Tools Compiler - Version 0.58.1\n\nCompiling...\ntop.spin: 4:4 : warning : method \"_free\" is not used\n",
+			"spinc exited 1 with no diagnostic and no exception"},
+	} {
+		t.Run(tc.name+" is spinc-fails, not a rejection", func(t *testing.T) {
+			o, err := observeFixtureLeg(t, cannedAnswer{result: Result{ExitCode: 1, Stdout: []byte(tc.stdout)}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if o.Kind != spinc.SpincFails || o.Detail != tc.want {
+				t.Errorf("got %+v; want kind %s, detail %q", o, spinc.SpincFails, tc.want)
+			}
+		})
+	}
+	t.Run("an exit 1 after Compiling... that writes an image is a fault", func(t *testing.T) {
+		o, err := observeFixtureLeg(t, cannedAnswer{result: Result{ExitCode: 1, Stdout: []byte("Compiling...\n")}, files: image})
+		if err == nil || o.Disagrees() {
+			t.Errorf("got %+v, %v; want a fault", o, err)
+		}
+	})
 	t.Run("a compile that agrees is not a fault", func(t *testing.T) {
 		o, err := observeFixtureLeg(t, cannedAnswer{result: spincAccepted, files: image})
 		if err != nil || o.Disagrees() {

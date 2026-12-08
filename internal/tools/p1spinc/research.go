@@ -4,8 +4,10 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -151,8 +153,10 @@ func loadResearch(dir string) (*research, error) {
 	if err := r.readResults(filepath.Join(dir, "spinc", "results.txt")); err != nil {
 		return nil, err
 	}
-	for name, t := range classFiles {
-		if err := r.readClassList(filepath.Join(dir, "spinc", "classes", name), t); err != nil {
+	// In the order of the file names, so a case's tags, and every list made of
+	// them, come out the same on every run.
+	for _, name := range slices.Sorted(maps.Keys(classFiles)) {
+		if err := r.readClassList(filepath.Join(dir, "spinc", "classes", name), classFiles[name]); err != nil {
 			return nil, err
 		}
 	}

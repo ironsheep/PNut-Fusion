@@ -225,6 +225,79 @@ func TestGenerateJoinsTheResearchToTheCorpus(t *testing.T) {
 	}
 }
 
+// focusedFixture adds a focused area with one case to a fixture, and the
+// research's adjudication files.
+func focusedFixture(focused, agrees string) func(f map[string]string) {
+	return func(f map[string]string) {
+		f["corpus/SPIN-tests/MANIFEST"] = "case one\n\tfile top.spin\n\trun top.spin quiet\n\trun top.spin quiet unused\n\trun top.spin listing\n"
+		f["corpus/SPIN-tests/one/top.spin"] = "PUB main\n"
+		f["research/spinc/focused.txt"] = focused
+		f["research/spinc/agrees.txt"] = agrees
+	}
+}
+
+func TestGenerateAddsTheAdjudication(t *testing.T) {
+	saved := reviewedTops
+	reviewedTops = map[string]reviewedTop{"Lib/Label.spin": {def: as("LABEL"), unused: carry}}
+	defer func() { reviewedTops = saved }()
+
+	research, corpus := fixture(t, focusedFixture(
+		"SPIN-tests/one/top.spin|default|image-differs-same-size|PI\nSPIN-tests/one/top.spin|unused|spinc-rejects|REJ-ATAT\n",
+		"PROGRAMS/Pkg/Pi.spin|unused|the case lacks a child spinc needs\n"))
+	b, err := generate(research, corpus)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := spinc.FormatEntries(b.entries)
+	for _, want := range []string{"SPIN-tests/one/top.spin\tdefault\tPI\n", "SPIN-tests/one/top.spin\tunused\tREJ-ATAT\n", "PROGRAMS/Pkg/Pi.spin\tdefault\tPI\n"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("the lines lack %q:\n%s", want, got)
+		}
+	}
+	if strings.Contains(got, "PROGRAMS/Pkg/Pi.spin\tunused") {
+		t.Errorf("a leg that now agrees has a line:\n%s", got)
+	}
+	if pi := b.stats["PI"]; pi.focused != 1 || pi.committed != 1 || pi.total() != 2 {
+		t.Errorf("PI stats %+v", pi)
+	}
+	text := b.text()
+	for _, want := range []string{
+		"# PI: 1 research case, 1 committed top, 1 focused top; 2 lines: image-differs-same-size 2",
+		"#   PROGRAMS/Pkg/Pi.spin [unused]: research class PI; the case lacks a child spinc needs",
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("the baseline lacks %q", want)
+		}
+	}
+}
+
+func TestGenerateStopsOnABadAdjudication(t *testing.T) {
+	saved := reviewedTops
+	reviewedTops = map[string]reviewedTop{"Lib/Label.spin": {def: as("LABEL"), unused: carry}}
+	defer func() { reviewedTops = saved }()
+
+	for _, tc := range []struct {
+		name, focused, agrees, want string
+	}{
+		{"a leg the run does not judge", "SPIN-tests/one/top.spin|listing|spinc-rejects|REJ-ATAT\n", "",
+			"not a leg the spinc run judges in a focused area"},
+		{"an unknown class", "SPIN-tests/one/top.spin|default|spinc-rejects|NOPE\n", "", "not a class of the baseline"},
+		{"a kind the class does not admit", "SPIN-tests/one/top.spin|default|spinc-rejects|PI\n", "",
+			"the class does not admit the kind spinc-rejects"},
+		{"a leg listed twice", "SPIN-tests/one/top.spin|default|spinc-rejects|REJ-ATAT\nSPIN-tests/one/top.spin|default|spinc-rejects|REJ-ATAT\n", "",
+			"listed twice"},
+		{"an agreeing leg nothing reaches", "", "PROGRAMS/Pkg/Nope.spin|default|why\n",
+			"PROGRAMS/Pkg/Nope.spin [default] is not a disagreeing leg of a committed top"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			research, corpus := fixture(t, focusedFixture(tc.focused, tc.agrees))
+			if _, err := generate(research, corpus); err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Errorf("error %v, want one holding %q", err, tc.want)
+			}
+		})
+	}
+}
+
 func TestGenerateStopsOnWhatItCannotAccountFor(t *testing.T) {
 	saved := reviewedTops
 	reviewedTops = map[string]reviewedTop{"Lib/Label.spin": {def: as("LABEL"), unused: carry}}

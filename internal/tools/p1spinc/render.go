@@ -22,27 +22,28 @@ func (b *baseline) text() string {
 	}
 	comment("%s", generatedBy)
 	comment("")
-	comment("The legs of the P1 programs corpus (PROGRAMS) where Spin Tools' spinc 0.58.1, run as a black box,")
-	comment("and OpenSpin disagree: the default compile and the unused-method compile, binary image only.")
+	comment("The legs of the P1 corpus where Spin Tools' spinc 0.58.1, run as a black box, and OpenSpin")
+	comment("disagree: the default compile and the unused-method compile, binary image only.")
 	comment("make regress-p1-spinc runs spinc over the corpus and requires its disagreements to be these lines.")
 	comment("")
 	comment("A line is <top> TAB <leg> TAB <class>. The top is the committed path of the case's top; the leg is")
 	comment("\"default\" or \"unused\". A leg with two causes has a line for each. A class admits only the kinds of")
 	comment("disagreement it can show, so a case that moved to another class is reported by name. The kinds are")
 	comment("spinc-rejects and openspin-rejects (one compiles what the other rejects), and image-differs-same-size,")
-	comment("image-differs-spinc-larger and image-differs-spinc-smaller (both compile and the images differ).")
+	comment("image-differs-spinc-larger and image-differs-spinc-smaller (both compile and the images differ), and")
+	comment("spinc-fails (spinc started compiling, then exited 1 with no diagnostic and no image).")
 	comment("The unused leg of a case whose default leg differs has the default leg's classes too, where they can")
 	comment("show the unused leg's kind.")
-	comment("The classes were adjudicated in the P1 corpus research; the focused cases (SPIN-tests and the other")
-	comment("areas) have no line yet: each disagreement they show is adjudicated before it is added here.")
-	comment("BITINC (the op code of reg[a..b]++) has no corpus member; SPIN-tests/bit_range_increment is its case.")
+	comment("The classes of the programs (PROGRAMS) were adjudicated in the P1 corpus research on the OBEX programs;")
+	comment("those of the focused cases (SPIN-tests and the other areas) when the first spinc run over the committed")
+	comment("corpus showed them.")
 	comment("")
-	comment("Counts: research cases that show the class, committed tops that do, and the lines.")
+	comment("Counts: research cases that show the class, committed tops that do, focused tops that do, and the lines.")
 	for _, class := range spinc.Classes {
 		s := b.stats[class.Name]
 		comment("")
-		comment("%s: %s, %s%s; %s%s", class.Name, count(s.research, "research case"), count(s.committed, "committed top"),
-			s.difference(), count(s.total(), "line"), s.byKind())
+		comment("%s: %s, %s%s%s; %s%s", class.Name, count(s.research, "research case"), count(s.committed, "committed top"),
+			s.difference(), s.focusedPart(), count(s.total(), "line"), s.byKind())
 		comment("  what differs: %s", class.Symptom)
 		comment("  adjudication: %s", class.Adjudication)
 		comment("  authority:    %s", class.Authority)
@@ -68,6 +69,19 @@ func (b *baseline) text() string {
 			comment("  %s [%s]: ledger entry %d; research class %s", n.top, n.leg, n.entry, strings.Join(n.res.classes, ", "))
 		}
 	}
+	if len(b.agreesNow) > 0 {
+		comment("")
+		comment("Legs the research found disagreeing that agree in the committed corpus, so no line, and why:")
+		sort.Slice(b.agreesNow, func(i, j int) bool {
+			if b.agreesNow[i].top != b.agreesNow[j].top {
+				return b.agreesNow[i].top < b.agreesNow[j].top
+			}
+			return b.agreesNow[i].leg < b.agreesNow[j].leg
+		})
+		for _, g := range b.agreesNow {
+			comment("  %s [%s]: research class %s; %s", g.top, g.leg, strings.Join(g.res.classes, ", "), g.why)
+		}
+	}
 	comment("")
 	return w.String() + spinc.FormatEntries(b.entries)
 }
@@ -84,8 +98,8 @@ func count(n int, noun string) string {
 // research cases, the committed tops, the lines.
 func (b *baseline) summary() string {
 	var w strings.Builder
-	fmt.Fprintf(&w, "%d research cases, %d of them committed tops, %d not committed, %d legs without a golden\n",
-		b.researchTop, b.committed, len(b.gone), len(b.noGolden))
+	fmt.Fprintf(&w, "%d research cases, %d of them committed tops, %d not committed, %d legs without a golden, %d legs that now agree; %d focused lines\n",
+		b.researchTop, b.committed, len(b.gone), len(b.noGolden), len(b.agreesNow), b.focusedLines)
 	for _, leg := range []string{"default", "unused"} {
 		fmt.Fprintf(&w, "%s leg of the research cases: agree %d", leg, b.legKinds[leg][""])
 		for _, k := range []spinc.Kind{spinc.ImageSameSize, spinc.SpincLarger, spinc.SpincSmaller, spinc.SpincRejects, spinc.OpenSpinRejects} {
@@ -95,8 +109,8 @@ func (b *baseline) summary() string {
 	}
 	for _, class := range spinc.Classes {
 		s := b.stats[class.Name]
-		fmt.Fprintf(&w, "%-16s research %3d  committed %3d  gone %2d  no-golden %2d  lines %3d\n",
-			class.Name, s.research, s.committed, s.gone, s.noGolden, s.total())
+		fmt.Fprintf(&w, "%-16s research %3d  committed %3d  gone %2d  no-golden %2d  agree %d  focused %3d  lines %3d\n",
+			class.Name, s.research, s.committed, s.gone, s.noGolden, s.agree, s.focused, s.total())
 	}
 	fmt.Fprintf(&w, "%d lines\n", len(b.entries))
 	return w.String()
@@ -123,13 +137,24 @@ func (s *classStats) difference() string {
 	if s.noGolden > 0 {
 		why = append(why, fmt.Sprintf("%d with no golden for the leg", s.noGolden))
 	}
+	if s.agree > 0 {
+		why = append(why, fmt.Sprintf("%d that agree in the committed corpus, listed below", s.agree))
+	}
 	return " (" + strings.Join(why, ", ") + ")"
+}
+
+// focusedPart counts the focused tops of the class, where there are any.
+func (s *classStats) focusedPart() string {
+	if s.focused == 0 {
+		return ""
+	}
+	return ", " + count(s.focused, "focused top")
 }
 
 // byKind lists the lines of the class by kind, in the order of the kinds.
 func (s *classStats) byKind() string {
 	var parts []string
-	for _, k := range []spinc.Kind{spinc.SpincRejects, spinc.OpenSpinRejects, spinc.ImageSameSize, spinc.SpincLarger, spinc.SpincSmaller} {
+	for _, k := range []spinc.Kind{spinc.SpincRejects, spinc.OpenSpinRejects, spinc.ImageSameSize, spinc.SpincLarger, spinc.SpincSmaller, spinc.SpincFails} {
 		if n := s.lines[k]; n > 0 {
 			parts = append(parts, fmt.Sprintf("%s %d", k, n))
 		}

@@ -109,3 +109,8 @@ case utf16_nobom
 case utf16_odd
 	file top.spin
 	run no-golden=29 top.spin quiet
+
+case warning_twice_unused
+	file top.spin
+	run top.spin
+	run top.spin unused

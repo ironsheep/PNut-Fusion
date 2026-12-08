@@ -69,6 +69,10 @@ func (l p1Leg) observeSpinc(tool Runner, dst string) (spinc.Observation, error) 
 	}
 	r := tool.Run(work, args)
 	image, compiled, err := spincOutcome(r, filepath.Join(work, filepath.FromSlash(names.Output)))
+	if errors.Is(err, errSpincFailed) {
+		obs.Kind, obs.Detail = spinc.SpincFails, failureLine(r)
+		return obs, nil
+	}
 	if err != nil {
 		return obs, fmt.Errorf("spinc %s: %w", strings.Join(args, " "), err)
 	}
@@ -116,9 +120,32 @@ func (l p1Leg) openSpinOutcome(n p1run.Names) (compiled bool, image []byte, err 
 	return true, data, nil
 }
 
+// spincCompiling is the line spinc prints when it starts on a source, after
+// its banner. A run that stops before it never compiled anything.
+const spincCompiling = "Compiling..."
+
+// errSpincFailed is spincOutcome's error for a run that started compiling,
+// then exits 1 with no diagnostic and no image: spinc gave up on the source
+// without saying why (an exception, or only warnings). Such a leg is its own kind of
+// disagreement, spinc.SpincFails, which the baseline must list like any other;
+// it is never read as a rejection.
+var errSpincFailed = errors.New("exit 1 with no diagnostic line and no image")
+
+// failureLine is the detail of a SpincFails observation: the first line of a
+// Java exception spinc printed, or a note that it printed none.
+func failureLine(r Result) string {
+	for _, line := range strings.Split(string(r.Stdout)+"\n"+string(r.Stderr), "\n") {
+		if strings.Contains(line, "Exception") {
+			return oneLine(line)
+		}
+	}
+	return "spinc exited 1 with no diagnostic and no exception"
+}
+
 // spincOutcome reads what one spinc run did. A source it accepts exits 0 and
 // writes the image at out; a source it rejects exits 1, prints at least one
-// diagnostic and writes no image. Anything else is a tool that did not work,
+// diagnostic and writes no image. A run that started compiling and exits 1
+// with neither a diagnostic nor an image is errSpincFailed. Anything else is a tool that did not work,
 // whatever its exit code says, and is an error: it must never pass for a
 // rejection, since "spinc rejects it" is a finding about a program.
 func spincOutcome(r Result, out string) (image []byte, compiled bool, err error) {
@@ -134,6 +161,9 @@ func spincOutcome(r Result, out string) (image []byte, compiled bool, err error)
 		return image, true, nil
 	case 1:
 		if !spincDiagnostic.Match(append(append([]byte(nil), r.Stdout...), r.Stderr...)) {
+			if bytes.Contains(r.Stdout, []byte(spincCompiling)) && !fileExists(out) {
+				return nil, false, errSpincFailed
+			}
 			return nil, false, fmt.Errorf("exit 1 with no diagnostic line, so not a rejected source\n%s", diagnostics())
 		}
 		if fileExists(out) {
