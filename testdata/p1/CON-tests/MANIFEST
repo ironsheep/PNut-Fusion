@@ -53,7 +53,7 @@ case con_int_fold_e25
 
 case con_int_fold_e26
 	file top.spin
-	run no-golden=26 top.spin quiet
+	run top.spin quiet
 
 case con_int_fold_e27
 	file top.spin

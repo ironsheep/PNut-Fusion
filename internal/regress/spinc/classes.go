@@ -379,6 +379,13 @@ var Classes = []Class{
 		Kinds:        []Kind{ImageSameSize},
 	},
 	{
+		Name:         "SCL-HIGH",
+		Symptom:      "a constant ** (the upper 32 bits of the product) folds to a different value: $12345678 ** $9abcdef0, $80000000 ** 2, $0000ffff ** $0001ffff",
+		Adjudication: "OpenSpin behaviour, the P1 specification: its values there are the upper 32 bits of the unsigned product, spinc's are neither the unsigned nor the signed ones (where OpenSpin loses the carry, ledger entry 26, the two agree)",
+		Authority:    "ExpressionResolver.cpp:824-836, and the arithmetic of each product",
+		Kinds:        []Kind{ImageSameSize},
+	},
+	{
 		Name:         "COGINIT-SUB",
 		Symptom:      "coginit(id, method(args), @stk) is encoded in a different order, and spinc's sequence is shorter",
 		Adjudication: "OpenSpin behaviour, the P1 specification; whether spinc's sequence runs the same is not established",
