@@ -76,7 +76,8 @@ type layout struct {
 
 // The tops whose OpenSpin result rests on undefined behaviour: every
 // run of a top in the case of one of these, or only its unused runs, names the
-// ledger entry instead of getting a golden.
+// ledger entry instead of getting a golden. These are the runs the sanitizer
+// build of OpenSpin flags.
 var noGoldenTops = []struct {
 	top        string
 	entry      int
@@ -84,7 +85,11 @@ var noGoldenTops = []struct {
 	why        string
 }{
 	{"NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"NOSIC/antbot_nosic_networking.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"NOSIC/antbot_sebels.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"c3088 (cmucam) ASCII camera driver/propcamera_module_preproc_antbotlayout_pcb.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
 	{"RFID.Reader.Writer/RFID.Reader.Tester.spin", 4, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
+	{"USB and Bluetooth Host Stack/test-ft232-loopback.spin", 4, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
 }
 
 // plan lays the cases out as PROGRAMS/ will hold them.

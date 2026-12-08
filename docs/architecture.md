@@ -82,7 +82,8 @@ internal/
     p1gen/                  makes the large P1 corpus inputs the manifests name by generator and
                             sha256, into a staging folder (a library the P1 harness calls)
     p1gold/                 captures the P1 goldens from the pinned OpenSpin, by the rules p1run
-                            shares with the harness; never overwrites a golden
+                            shares with the harness; never overwrites a golden, and refuses a
+                            golden for a run the sanitizer build finds host-varying behaviour in
     p1spinc/                generates testdata/p1/spinc-classes.txt, the adjudicated disagreements
                             between Spin Tools' spinc and OpenSpin, from the corpus research
     p1refcover/             make p1-refcover: runs every P1 corpus run through OpenSpin's gcov build

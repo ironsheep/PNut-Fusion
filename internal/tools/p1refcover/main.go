@@ -46,7 +46,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"time"
 )
@@ -104,7 +103,7 @@ func parseFlags(args []string, errw io.Writer) (config, error) {
 	fs.StringVar(&cfg.work, "work", "", "an existing folder on a case-sensitive file system for staging and counters (default: a new temporary folder, removed after)")
 	fs.StringVar(&cfg.gcov, "gcov", "gcov", "the gcov of the compiler that made the coverage build")
 	fs.StringVar(&cfg.counters, "counters", "", "report the counters an earlier run wrote under this GCOV_PREFIX, and run nothing")
-	fs.IntVar(&cfg.jobs, "jobs", runtime.NumCPU(), "cases run at once")
+	fs.IntVar(&cfg.jobs, "jobs", 1, "cases run at once")
 	fs.DurationVar(&cfg.timeout, "timeout", 90*time.Minute, "the longest the whole measurement may take")
 	fs.StringVar(&areas, "area", "", "run only these areas, by name or directory, comma separated")
 	fs.StringVar(&cases, "case", "", "run only these cases, as <area directory>/<case> or <case>, comma separated")

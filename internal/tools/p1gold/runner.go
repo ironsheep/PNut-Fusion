@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"os"
 	"os/exec"
 	"time"
 )
@@ -24,8 +25,12 @@ type runner interface {
 // reports exit code -1, which no golden can hold.
 const runTimeout = 2 * time.Minute
 
-// execRunner is the OpenSpin executable at path.
-type execRunner struct{ path string }
+// execRunner is the OpenSpin executable at path, run with env added to this
+// process's environment.
+type execRunner struct {
+	path string
+	env  []string
+}
 
 func (e execRunner) run(dir string, args []string) result {
 	ctx, cancel := context.WithTimeout(context.Background(), runTimeout)
@@ -33,6 +38,9 @@ func (e execRunner) run(dir string, args []string) result {
 	var stdout, stderr bytes.Buffer
 	cmd := exec.CommandContext(ctx, e.path, args...)
 	cmd.Dir = dir
+	if len(e.env) > 0 {
+		cmd.Env = append(os.Environ(), e.env...)
+	}
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
 	exit := 0
@@ -40,6 +48,14 @@ func (e execRunner) run(dir string, args []string) result {
 		var exitErr *exec.ExitError
 		if errors.As(err, &exitErr) {
 			exit = exitErr.ExitCode()
+			if exit < 0 {
+				// Ended by a signal: the report says which, and whether it was
+				// the time limit that sent it.
+				stderr.WriteString("\n" + err.Error())
+				if ctx.Err() != nil {
+					stderr.WriteString(": " + ctx.Err().Error() + " after " + runTimeout.String())
+				}
+			}
 		} else {
 			exit = -1
 			stderr.WriteString(err.Error())

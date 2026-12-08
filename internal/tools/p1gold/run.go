@@ -28,6 +28,11 @@ func capture(cfg config, r runner, out, errs io.Writer) error {
 	if err := checkLevel(cfg.corpus, cfg.work, r); err != nil {
 		return err
 	}
+	if cfg.san != nil {
+		if err := checkLevel(cfg.corpus, cfg.work, cfg.san); err != nil {
+			return fmt.Errorf("the sanitizer build: %w", err)
+		}
+	}
 	areas, err := loadAreas(cfg)
 	if err != nil {
 		return err
@@ -57,7 +62,7 @@ func capture(cfg config, r runner, out, errs io.Writer) error {
 		err     error
 	}
 	outcomes := make([]outcome, len(tasks))
-	p := &capturer{runner: r, work: cfg.work}
+	p := &capturer{runner: r, san: cfg.san, work: cfg.work}
 	slots := make(chan struct{}, cfg.jobs)
 	var wg sync.WaitGroup
 	for i, t := range tasks {
@@ -73,6 +78,7 @@ func capture(cfg config, r runner, out, errs io.Writer) error {
 	wg.Wait()
 
 	stopped, files, runs, noGolden := 0, 0, 0, 0
+	var scan scanTally
 	for i, t := range tasks {
 		label := t.a.name + "/" + t.c.Name
 		o := outcomes[i]
@@ -84,10 +90,14 @@ func capture(cfg config, r runner, out, errs io.Writer) error {
 		files += len(o.goldens.files)
 		runs += o.goldens.runs
 		noGolden += o.goldens.noGolden
+		scan.merge(o.goldens.scan)
 		_, _ = fmt.Fprintf(out, "captured %s: %d goldens from %d runs, %d without a golden\n", label, len(o.goldens.files), o.goldens.runs-o.goldens.noGolden, o.goldens.noGolden)
 	}
 	_, _ = fmt.Fprintf(out, "%d cases captured, %d stopped; %d goldens written from %d runs, %d legs without a golden\n",
 		len(tasks)-stopped, stopped, files, runs-noGolden, noGolden)
+	if cfg.san != nil {
+		_, _ = fmt.Fprint(out, scan.report())
+	}
 	if stopped > 0 {
 		return fmt.Errorf("%d cases stopped", stopped)
 	}

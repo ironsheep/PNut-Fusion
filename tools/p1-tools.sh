@@ -3,13 +3,14 @@
 #
 #   tools/p1-tools.sh openspin       OpenSpin, plain build
 #   tools/p1-tools.sh openspin-gcov  OpenSpin built with --coverage, plus the signal shim
+#   tools/p1-tools.sh openspin-san   OpenSpin built with the address and undefined-behaviour sanitizers
 #   tools/p1-tools.sh spinc          Spin Tools, unpacked from its release archive
 #
 # Inputs and outputs come from the environment; make p1-tools passes them,
 # with their defaults:
 #   OPENSPIN_SRC    OpenSpin source tree, checked against tools/p1ref/openspin-d1991aa.sha256
 #   SPIN_TOOLS_TGZ  Spin Tools release archive for this machine
-#   OPENSPIN, OPENSPIN_GCOV, SPINC  the tools to produce
+#   OPENSPIN, OPENSPIN_GCOV, OPENSPIN_SAN, SPINC  the tools to produce
 #
 # OpenSpin is copied to dist/ref/openspin-src and built there, so nothing is
 # ever written into OPENSPIN_SRC. A tool that exists and is newer than every
@@ -25,7 +26,7 @@ shim=tools/p1ref/gcov-dump-on-signal.c
 copy=$ref/openspin-src
 spin_tools_page=https://github.com/maccasoft/spin-tools/releases/tag/0.58.1
 
-for var in OPENSPIN_SRC SPIN_TOOLS_TGZ OPENSPIN OPENSPIN_GCOV SPINC; do
+for var in OPENSPIN_SRC SPIN_TOOLS_TGZ OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC; do
 	[ -n "${!var:-}" ] || { echo "p1-tools: $var is not set; run make p1-tools" >&2; exit 1; }
 done
 
@@ -85,7 +86,11 @@ smoke_openspin() {
 	mkdir -p "$dir"
 	echo "PUB main" >"$dir/smoke.spin"
 	echo "+ $bin -o $dir/smoke.binary $dir/smoke.spin"
-	out=$("$bin" -o "$dir/smoke.binary" "$dir/smoke.spin" 2>&1) || rc=$?
+	# The sanitizer build reports its findings on every compile; these options
+	# keep its reports to one line and its stop-on-first-error checks to the
+	# ones that matter. The other builds ignore them.
+	out=$(UBSAN_OPTIONS=print_stacktrace=0 ASAN_OPTIONS=detect_leaks=0:new_delete_type_mismatch=0 \
+		"$bin" -o "$dir/smoke.binary" "$dir/smoke.spin" 2>&1) || rc=$?
 	echo "$out"
 	[ "$rc" -eq 0 ] || die "$bin: smoke test exited $rc, want 0"
 	echo "$out" | grep -q 'Version 1\.00\.81' || die "$bin: smoke test output lacks the Version 1.00.81 line"
@@ -118,6 +123,20 @@ build_openspin_gcov() {
 		"$build/openspin.o" "$build/pathentry.o" "$build/gcov-dump-on-signal.o" \
 		"$build/PropellerCompiler/libopenspin.a"
 	smoke_openspin "$OPENSPIN_GCOV"
+}
+
+build_openspin_san() {
+	fresh "$OPENSPIN_SAN" "$list" "$0" && { echo "p1-tools: $OPENSPIN_SAN is up to date"; return 0; }
+	stage_openspin
+	local build=$root/$ref/build/san
+	rm -rf "$build"
+	run mkdir -p "$build"
+	run make -C "$copy" BUILD="$build" \
+		MSTATIC="-fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer"
+	run mkdir -p "$(dirname "$OPENSPIN_SAN")"
+	run cp "$build/openspin" "$OPENSPIN_SAN"
+	[ -x "$OPENSPIN_SAN" ] || die "$OPENSPIN_SAN was not produced"
+	smoke_openspin "$OPENSPIN_SAN"
 }
 
 # spin_tools_sha ARCH: the sha256 of the pinned release archive for ARCH.
@@ -161,11 +180,13 @@ build_spinc() {
 case ${1:-all} in
 openspin) build_openspin ;;
 openspin-gcov) build_openspin_gcov ;;
+openspin-san) build_openspin_san ;;
 spinc) build_spinc ;;
 all)
 	build_openspin
 	build_openspin_gcov
+	build_openspin_san
 	build_spinc
 	;;
-*) die "usage: tools/p1-tools.sh [openspin|openspin-gcov|spinc|all]" ;;
+*) die "usage: tools/p1-tools.sh [openspin|openspin-gcov|openspin-san|spinc|all]" ;;
 esac

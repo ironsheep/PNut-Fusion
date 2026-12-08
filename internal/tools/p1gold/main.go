@@ -10,10 +10,16 @@
 //	go run ./internal/tools/p1gold -work <case-sensitive folder> [-corpus testdata/p1] [-out dir]
 //
 // The runs are the manifest's and nothing else, less each leg that names a
-// no-golden ledger entry. The tool refuses to:
+// no-golden ledger entry. Every run, those legs included, is also put through
+// the sanitizer build of OpenSpin ($OPENSPIN_SAN, -sanitizer), and the
+// findings are classified (sanitizer.go). The tool refuses to:
 //
-//   - run when the OpenSpin it is given does not report the level the corpus's
-//     REFERENCE names, or when -work resolves names without regard to case;
+//   - run when the OpenSpin it is given, or the sanitizer build, does not
+//     report the level the corpus's REFERENCE names, when the sanitizer build
+//     is missing, or when -work resolves names without regard to case;
+//   - write a golden for a run whose sanitizer report holds host-varying
+//     undefined behaviour and which names no ledger entry, naming the case, the
+//     run and the location;
 //   - write a golden where one already exists (nothing is ever overwritten),
 //     or for a leg that names a ledger entry;
 //   - write a case whose outcome the capture rules cannot hold: a removal block
@@ -31,7 +37,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 )
 
@@ -42,21 +47,26 @@ func main() {
 	if openspin == "" {
 		openspin = "dist/ref/openspin"
 	}
+	sanitizer := os.Getenv("OPENSPIN_SAN")
+	if sanitizer == "" {
+		sanitizer = "dist/ref/openspin-san"
+	}
 	flag.StringVar(&cfg.corpus, "corpus", "testdata/p1", "the P1 corpus, whose manifests say what to run")
 	flag.StringVar(&cfg.out, "out", "", "where the goldens are written, laid out as the corpus (default: the corpus itself)")
 	flag.StringVar(&cfg.work, "work", "", "an existing folder on a case-sensitive file system, where each run is staged (required)")
 	flag.StringVar(&openspin, "openspin", openspin, "the pinned OpenSpin (make p1-tools); default $OPENSPIN, else dist/ref/openspin")
+	flag.StringVar(&sanitizer, "sanitizer", sanitizer, "the sanitizer build of OpenSpin (make p1-tools); default $OPENSPIN_SAN, else dist/ref/openspin-san")
 	flag.StringVar(&areas, "area", "", "capture only these area directories, comma separated (default: every area)")
 	flag.StringVar(&cases, "case", "", "capture only these cases, comma separated (default: every case)")
 	flag.IntVar(&cfg.every, "every", 0, "in the PROGRAMS area, capture only every Nth case, the first, the (N+1)th and so on (default: every case)")
-	flag.IntVar(&cfg.jobs, "jobs", runtime.NumCPU(), "cases captured at once")
+	flag.IntVar(&cfg.jobs, "jobs", 1, "cases captured at once; a sanitizer run of a large program can take gigabytes, so raise it only where memory allows")
 	flag.Parse()
 	if cfg.work == "" || flag.NArg() != 0 || cfg.jobs < 1 || cfg.every < 0 {
-		fmt.Fprintln(os.Stderr, "usage: p1gold -work <case-sensitive folder> [-corpus dir] [-out dir] [-openspin path] [-area a,b] [-case c,d] [-every n] [-jobs n]")
+		fmt.Fprintln(os.Stderr, "usage: p1gold -work <case-sensitive folder> [-corpus dir] [-out dir] [-openspin path] [-sanitizer path] [-area a,b] [-case c,d] [-every n] [-jobs n]")
 		os.Exit(2)
 	}
 	cfg.areas, cfg.cases = splitList(areas), splitList(cases)
-	for _, p := range []*string{&cfg.corpus, &cfg.out, &cfg.work, &openspin} {
+	for _, p := range []*string{&cfg.corpus, &cfg.out, &cfg.work, &openspin, &sanitizer} {
 		if *p == "" {
 			continue
 		}
@@ -70,6 +80,11 @@ func main() {
 	if cfg.out == "" {
 		cfg.out = cfg.corpus
 	}
+	if _, err := os.Stat(sanitizer); err != nil {
+		fmt.Fprintf(os.Stderr, "p1gold: the sanitizer OpenSpin %s is not usable (%v); make p1-tools builds it, and OPENSPIN_SAN or -sanitizer names it\n", sanitizer, err)
+		os.Exit(1)
+	}
+	cfg.san = execRunner{path: sanitizer, env: sanitizerEnv}
 	if err := capture(cfg, execRunner{path: openspin}, os.Stdout, os.Stderr); err != nil {
 		fmt.Fprintf(os.Stderr, "p1gold: %v\n", err)
 		os.Exit(1)
@@ -83,6 +98,13 @@ func splitList(s string) []string {
 	return strings.Split(s, ",")
 }
 
+// sanitizerEnv keeps each sanitizer report to one line and leaves out the
+// checks that stop a run at its first error or that fire on every compile.
+var sanitizerEnv = []string{
+	"UBSAN_OPTIONS=print_stacktrace=0",
+	"ASAN_OPTIONS=detect_leaks=0:new_delete_type_mismatch=0",
+}
+
 // config is what a capture is asked for.
 type config struct {
 	corpus string   // the corpus, read only
@@ -92,4 +114,5 @@ type config struct {
 	cases  []string // cases to capture; none means all
 	every  int      // PROGRAMS keeps every Nth case; 0 and 1 keep all
 	jobs   int      // cases captured at once
+	san    runner   // the sanitizer build every run is put through; nil scans nothing
 }

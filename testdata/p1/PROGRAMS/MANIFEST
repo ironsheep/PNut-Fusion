@@ -9198,20 +9198,20 @@ case NOSIC
 	run Servo32v3.spin doc listing
 	run Servo32v3.spin tree
 	run Servo32v3.spin symbols
-	run antbot_nosic_networking.spin quiet
-	run antbot_nosic_networking.spin quiet unused
-	run antbot_nosic_networking.spin unused listing
-	run antbot_nosic_networking.spin listing
-	run antbot_nosic_networking.spin doc listing
-	run antbot_nosic_networking.spin tree
-	run antbot_nosic_networking.spin symbols
-	run antbot_sebels.spin quiet
-	run antbot_sebels.spin quiet unused
-	run antbot_sebels.spin unused listing
-	run antbot_sebels.spin listing
-	run antbot_sebels.spin doc listing
-	run antbot_sebels.spin tree
-	run antbot_sebels.spin symbols
+	run no-golden=27 antbot_nosic_networking.spin quiet
+	run no-golden=27 antbot_nosic_networking.spin quiet unused
+	run no-golden=27 antbot_nosic_networking.spin unused listing
+	run no-golden=27 antbot_nosic_networking.spin listing
+	run no-golden=27 antbot_nosic_networking.spin doc listing
+	run no-golden=27 antbot_nosic_networking.spin tree
+	run no-golden=27 antbot_nosic_networking.spin symbols
+	run no-golden=27 antbot_sebels.spin quiet
+	run no-golden=27 antbot_sebels.spin quiet unused
+	run no-golden=27 antbot_sebels.spin unused listing
+	run no-golden=27 antbot_sebels.spin listing
+	run no-golden=27 antbot_sebels.spin doc listing
+	run no-golden=27 antbot_sebels.spin tree
+	run no-golden=27 antbot_sebels.spin symbols
 	run equationparser_RPN.spin quiet
 	run equationparser_RPN.spin quiet unused
 	run equationparser_RPN.spin unused listing
@@ -14743,8 +14743,8 @@ case USB_and_Bluetooth_Host_Stack
 	run test-fsrw-usb.spin tree include=../lib
 	run test-fsrw-usb.spin symbols include=../lib
 	run test-ft232-loopback.spin quiet include=../lib
-	run test-ft232-loopback.spin quiet unused include=../lib
-	run test-ft232-loopback.spin unused listing include=../lib
+	run no-golden=4 test-ft232-loopback.spin quiet unused include=../lib
+	run no-golden=4 test-ft232-loopback.spin unused listing include=../lib
 	run test-ft232-loopback.spin listing include=../lib
 	run test-ft232-loopback.spin doc listing include=../lib
 	run test-ft232-loopback.spin tree include=../lib
@@ -15819,13 +15819,13 @@ case beau1button
 
 case c3088_cmucam_ASCII_camera_driver
 	file propcamera_module_preproc_antbotlayout_pcb.spin
-	run propcamera_module_preproc_antbotlayout_pcb.spin quiet include=../lib
-	run propcamera_module_preproc_antbotlayout_pcb.spin quiet unused include=../lib
-	run propcamera_module_preproc_antbotlayout_pcb.spin unused listing include=../lib
-	run propcamera_module_preproc_antbotlayout_pcb.spin listing include=../lib
-	run propcamera_module_preproc_antbotlayout_pcb.spin doc listing include=../lib
-	run propcamera_module_preproc_antbotlayout_pcb.spin tree include=../lib
-	run propcamera_module_preproc_antbotlayout_pcb.spin symbols include=../lib
+	run no-golden=27 propcamera_module_preproc_antbotlayout_pcb.spin quiet include=../lib
+	run no-golden=27 propcamera_module_preproc_antbotlayout_pcb.spin quiet unused include=../lib
+	run no-golden=27 propcamera_module_preproc_antbotlayout_pcb.spin unused listing include=../lib
+	run no-golden=27 propcamera_module_preproc_antbotlayout_pcb.spin listing include=../lib
+	run no-golden=27 propcamera_module_preproc_antbotlayout_pcb.spin doc listing include=../lib
+	run no-golden=27 propcamera_module_preproc_antbotlayout_pcb.spin tree include=../lib
+	run no-golden=27 propcamera_module_preproc_antbotlayout_pcb.spin symbols include=../lib
 
 case cogArrays
 	file ArraysInCOG.spin

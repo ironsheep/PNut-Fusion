@@ -17,7 +17,7 @@
 #
 # Counts: research cases that show the class, committed tops that do, and the lines.
 #
-# PI: 53 research cases, 53 committed tops; 105 lines: image-differs-same-size 94, image-differs-spinc-larger 8, image-differs-spinc-smaller 3
+# PI: 53 research cases, 52 committed tops (1 with no golden for the leg); 103 lines: image-differs-same-size 93, image-differs-spinc-larger 7, image-differs-spinc-smaller 3
 #   what differs: the constant pi is $40490FDC
 #   adjudication: Spin Tools behaviour
 #   authority:    arithmetic (the nearest float32 to pi is $40490FDB); SymbolEngine.cpp:285
@@ -27,7 +27,7 @@
 #   adjudication: Spin Tools behaviour
 #   authority:    IEEE single-precision arithmetic; ExpressionResolver.cpp:627-631, 816-843
 #
-# LABEL: 81 research cases, 81 committed tops; 157 lines: image-differs-same-size 144, image-differs-spinc-larger 4, image-differs-spinc-smaller 9
+# LABEL: 81 research cases, 80 committed tops (1 with no golden for the leg); 154 lines: image-differs-same-size 142, image-differs-spinc-larger 3, image-differs-spinc-smaller 9
 #   what differs: the size of a DAT label alone on its line
 #   adjudication: Spin Tools behaviour, provisional on U1
 #   authority:    CompileDatBlocks.cpp:740, 808, 843; README :4
@@ -107,7 +107,7 @@
 #   adjudication: OpenSpin defect, ledger entry 3
 #   authority:    the plain compile and spinc -u accept the program
 #
-# U-STUB: 87 research cases, 86 committed tops (1 with no golden for the leg); 86 lines: image-differs-spinc-larger 82, image-differs-spinc-smaller 4
+# U-STUB: 87 research cases, 85 committed tops (2 with no golden for the leg); 85 lines: image-differs-spinc-larger 81, image-differs-spinc-smaller 4
 #   what differs: spinc keeps an 8-byte stub for each removed object
 #   adjudication: legitimate difference: OpenSpin is smaller by 8 bytes per removed object
 #   authority:    both images are runnable
@@ -122,7 +122,7 @@
 #   adjudication: legitimate difference
 #   authority:    no dangling call; OpenSpin keeps cognew targets per object (F23)
 #
-# U-OPENSPIN-MORE: 20 research cases, 20 committed tops; 20 lines: image-differs-spinc-larger 20
+# U-OPENSPIN-MORE: 20 research cases, 18 committed tops (2 with no golden for the leg); 18 lines: image-differs-spinc-larger 18
 #   what differs: OpenSpin -u removes methods spinc -u keeps
 #   adjudication: legitimate difference: OpenSpin's -u recompiles without the removed methods, so every member compiling (rc 0) shows no live method was removed
 #   authority:    OpenSpin's own second pass
@@ -132,7 +132,11 @@
 #   SPI Driver for UM6 and UM6-LT UMI/UM6_SPI_Asm.Spin: refused by the command line: its extension is not .spin in lower case; agrees on both legs
 #
 # Legs that have no golden, so no line (a ledger entry of the corpus names why):
+#   PROGRAMS/NOSIC/antbot_sebels.spin [default]: ledger entry 27; research class LABEL, PI
+#   PROGRAMS/NOSIC/antbot_sebels.spin [unused]: ledger entry 27; research class U-OPENSPIN-MORE, U-STUB, LABEL, PI
 #   PROGRAMS/NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin [unused]: ledger entry 27; research class U-STUB
+#   PROGRAMS/USB_and_Bluetooth_Host_Stack/test-ft232-loopback.spin [unused]: ledger entry 4; research class LABEL
+#   PROGRAMS/c3088_cmucam_ASCII_camera_driver/propcamera_module_preproc_antbotlayout_pcb.spin [unused]: ledger entry 27; research class U-OPENSPIN-MORE
 #
 PROGRAMS/1-wire_Routines/OW-SearchDemo.spin	unused	U-OPENSPIN-MORE
 PROGRAMS/1Mbaud_FullDuplexSerial_Fixed_baud-rate/Ser1Mb.spin	default	LABEL
@@ -529,12 +533,6 @@ PROGRAMS/NOSIC/FtoF.spin	default	PI
 PROGRAMS/NOSIC/FtoF.spin	unused	PI
 PROGRAMS/NOSIC/FtoF.spin	unused	U-SPINC-MORE
 PROGRAMS/NOSIC/NOSIC_eeprom_driver.spin	unused	U-STUB
-PROGRAMS/NOSIC/antbot_sebels.spin	default	PI
-PROGRAMS/NOSIC/antbot_sebels.spin	default	LABEL
-PROGRAMS/NOSIC/antbot_sebels.spin	unused	PI
-PROGRAMS/NOSIC/antbot_sebels.spin	unused	LABEL
-PROGRAMS/NOSIC/antbot_sebels.spin	unused	U-STUB
-PROGRAMS/NOSIC/antbot_sebels.spin	unused	U-OPENSPIN-MORE
 PROGRAMS/NOSIC/equationparser_RPN.spin	default	PI
 PROGRAMS/NOSIC/equationparser_RPN.spin	unused	PI
 PROGRAMS/NOSIC/equationparser_RPN.spin	unused	U-STUB
@@ -723,7 +721,6 @@ PROGRAMS/USB_and_Bluetooth_Host_Stack/test-enumerate.spin	unused	LABEL
 PROGRAMS/USB_and_Bluetooth_Host_Stack/test-fsrw-usb.spin	default	LABEL
 PROGRAMS/USB_and_Bluetooth_Host_Stack/test-fsrw-usb.spin	unused	LABEL
 PROGRAMS/USB_and_Bluetooth_Host_Stack/test-ft232-loopback.spin	default	LABEL
-PROGRAMS/USB_and_Bluetooth_Host_Stack/test-ft232-loopback.spin	unused	LABEL
 PROGRAMS/USB_and_Bluetooth_Host_Stack/test-ft232.spin	default	LABEL
 PROGRAMS/USB_and_Bluetooth_Host_Stack/test-ft232.spin	unused	LABEL
 PROGRAMS/USB_and_Bluetooth_Host_Stack/test-hid.spin	default	LABEL
@@ -781,7 +778,6 @@ PROGRAMS/Xbox_360_Chatpad_Keyboard_Object__Chatpad_Demo_Version1.0/Chatpad_Seria
 PROGRAMS/ZyTemp_Infrared_Thermometer_Driver/ZyTemp_Demo.spin	default	CHARSET
 PROGRAMS/ZyTemp_Infrared_Thermometer_Driver/ZyTemp_Demo.spin	unused	CHARSET
 PROGRAMS/beau1button/beau1button-demo_v1.2.spin	unused	U-STUB
-PROGRAMS/c3088_cmucam_ASCII_camera_driver/propcamera_module_preproc_antbotlayout_pcb.spin	unused	U-OPENSPIN-MORE
 PROGRAMS/cogArrays/Debug_PC.spin	unused	U-STUB
 PROGRAMS/cyclic_redundancy_check_CRC/RPC_HostControler.spin	unused	U-STUB
 PROGRAMS/ezLCD-002/ezLCD-002.spin	unused	U-STUB

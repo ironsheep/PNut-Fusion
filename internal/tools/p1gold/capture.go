@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
@@ -30,7 +31,10 @@ type area struct {
 // rules p1run states for a run's goldens.
 type capturer struct {
 	runner runner
+	san    runner // the sanitizer build every run is also put through; nil scans nothing
 	work   string // a case-sensitive folder the runs are staged in
+
+	sanGate sync.RWMutex // sanitizer runs hold it shared; the rerun of a killed one holds it alone
 }
 
 // leg is one run of a case that has goldens: the goldens its outcome makes,
@@ -48,6 +52,7 @@ type caseGoldens struct {
 	files    map[string][]byte
 	runs     int
 	noGolden int
+	scan     scanTally // what the sanitizer pass found in the case's runs
 }
 
 // captureCase runs every run of c that has goldens and writes the goldens
@@ -71,6 +76,19 @@ func (p *capturer) captureCase(a area, c p1corpus.Case, outDir string) (caseGold
 			} else if !errors.Is(err, fs.ErrNotExist) {
 				return result, err
 			}
+		}
+	}
+	if p.san != nil {
+		// Every run is scanned, so that a case that is stopped names each run
+		// that stopped it.
+		var refused []error
+		for _, run := range c.Runs {
+			if err := p.scanRun(a, c, run, &result.scan); err != nil {
+				refused = append(refused, fmt.Errorf("run [%s]: %w", run.ID(), err))
+			}
+		}
+		if err := errors.Join(refused...); err != nil {
+			return result, err
 		}
 	}
 	var legs []leg
@@ -97,6 +115,63 @@ func (p *capturer) captureCase(a area, c p1corpus.Case, outDir string) (caseGold
 		}
 	}
 	return result, writeGoldens(outDir, result.files)
+}
+
+// sanitize runs the sanitizer build with args in work. A sanitized run can need
+// gigabytes (several for a large -u compile), so when the cases run in
+// parallel the system may kill one from outside. Such a run says nothing about
+// the program: it is run again alone, with every other sanitizer run held back
+// until it ends, and only a run that is killed alone is returned with an exit
+// code below zero.
+func (p *capturer) sanitize(work string, args []string) result {
+	p.sanGate.RLock()
+	res := p.san.run(work, args)
+	p.sanGate.RUnlock()
+	if res.exit >= 0 {
+		return res
+	}
+	p.sanGate.Lock()
+	defer p.sanGate.Unlock()
+	return p.san.run(work, args)
+}
+
+// scanRun puts run through the sanitizer build, in a staging copy of its own,
+// and adds what it found to tally. A run that has a golden and a host-varying
+// finding is refused, naming the location; a run with a no-golden marker is
+// expected to have one, and is listed for review when it does not.
+func (p *capturer) scanRun(a area, c p1corpus.Case, run p1corpus.Run, tally *scanTally) error {
+	args, err := p1run.OpenSpinArgs(run)
+	if err != nil {
+		return err
+	}
+	stage, err := os.MkdirTemp(p.work, "san-")
+	if err != nil {
+		return err
+	}
+	defer func() { _ = os.RemoveAll(stage) }()
+	work, err := p1run.Stage(a.dir, a.m, c, run, stage)
+	if err != nil {
+		return err
+	}
+	res := p.sanitize(work, args)
+	if res.exit < 0 {
+		return fmt.Errorf("the sanitizer run of openspin %s did not end normally (exit %d) even run alone, so it has no report\n%s",
+			strings.Join(args, " "), res.exit, res.diagnostics(args))
+	}
+	found := parseReport(res.stdout, res.stderr)
+	s := summarize(found)
+	noGolden := run.NoGolden != 0
+	if s.varying && !noGolden {
+		var locs []string
+		for _, f := range s.hostVarying {
+			locs = append(locs, f.location())
+		}
+		return fmt.Errorf("the sanitizer build reports host-varying undefined behaviour in openspin %s and the run has no no-golden marker, so no golden is made: %s",
+			strings.Join(args, " "), strings.Join(locs, "; "))
+	}
+	label := fmt.Sprintf("%s/%s [%s] no-golden=%d", a.name, c.Name, run.ID(), run.NoGolden)
+	tally.add(label, noGolden, s, found)
+	return nil
 }
 
 // captureRun carries out run, which must have goldens, in a staging copy of

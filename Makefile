@@ -11,7 +11,7 @@
 #   make release-gate VERSION=x.y.z  every check that must pass on the tree before it is tagged; run locally, stops at the first failure
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
-#   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage build, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
+#   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
 #   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
 #   make p1-refcover the coverage build of OpenSpin over every run of the P1 corpus -> per-line report of OpenSpin's lines in dist/p1-refcover (needs make p1-tools)
@@ -64,17 +64,21 @@ REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 
 # The P1 reference tools, built on demand into dist/ref from files already in
 # the working tree (nothing is fetched). OPENSPIN_SRC and SPIN_TOOLS_TGZ are
-# the inputs; OPENSPIN, OPENSPIN_GCOV and SPINC are the tools produced.
+# the inputs; OPENSPIN, OPENSPIN_GCOV, OPENSPIN_SAN and SPINC are the tools produced.
 # OPENSPIN_GCOV is the --coverage build, which also links the signal shim.
+# OPENSPIN_SAN is the address and undefined-behaviour sanitizer build that
+# p1gold runs every capture through.
 # SPIN_TOOLS_TGZ is the release archive for this machine type.
 OPENSPIN       ?= dist/ref/openspin
 OPENSPIN_GCOV  ?= dist/ref/openspin-gcov
+OPENSPIN_SAN   ?= dist/ref/openspin-san
 SPINC          ?= dist/ref/spin-tools/spinc
 OPENSPIN_SRC   ?= REF-NO-COMMIT/OpenSpin-master
 SPIN_TOOLS_TGZ ?= REF-NO-COMMIT/spin-tools-0.58.1-linux-$(shell uname -m).tar.gz
-export OPENSPIN OPENSPIN_GCOV SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
+export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # How many P1 runs regress-p1-ref compiles at once: each is one OpenSpin process.
-P1_PARALLEL ?= 4
+# One by default, so a run leaves the machine's other work its share.
+P1_PARALLEL ?= 1
 
 .PHONY: all build test regress regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-refcover p1-coverage-check
 
