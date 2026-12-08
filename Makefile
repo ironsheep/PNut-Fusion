@@ -12,6 +12,7 @@
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
+#   make p1-openspin, p1-spinc, p1-openspin-gcov  build only that one tool; each P1 target below builds the one it uses
 #   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
 #   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
 #   make p1-refcover the coverage build of OpenSpin over every run of the P1 corpus -> per-line report of OpenSpin's lines in dist/p1-refcover (needs make p1-tools)
@@ -106,19 +107,21 @@ regress-diff:
 
 # The P1 corpus against the pinned OpenSpin, which must first report the level
 # testdata/p1/REFERENCE names. Every run compiles in its own staging folder, so
-# the compiler is given as an absolute path.
+# the compiler is given as an absolute path. Every test that needs the P1
+# compiler is named here, since it skips anywhere the variable is unset.
 regress-p1-ref: p1-openspin
-	PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^TestP1$$' -timeout 20m -parallel $(P1_PARALLEL)
+	PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^(TestP1|TestP1NestedTopResolvesItsChildrenThere)$$' -timeout 20m -parallel $(P1_PARALLEL)
 
 # The P1 corpus's default and unused compiles with Spin Tools' spinc, set against
 # OpenSpin's goldens: the disagreements are written whole to P1_SPINC_OUT and
 # must be the lines of testdata/p1/spinc-classes.txt. A spinc that is missing,
 # does not start, or does not behave as a compiler fails the run; the list of a
-# run that failed is removed first, so it is never a stale one.
+# run that failed is removed first, so it is never a stale one. Every test that
+# needs spinc is named here, since it skips anywhere the variable is unset.
 P1_SPINC_OUT ?= dist/p1-spinc
 regress-p1-spinc: p1-spinc
 	@rm -f $(P1_SPINC_OUT)/p1-spinc-disagreements.txt
-	PNUT_FUSION_P1_SPINC=$(abspath $(SPINC)) PNUT_FUSION_P1_SPINC_OUT=$(abspath $(P1_SPINC_OUT)) go -C internal/regress test -count=1 -run '^TestP1Spinc$$' -timeout 45m -parallel $(P1_PARALLEL)
+	PNUT_FUSION_P1_SPINC=$(abspath $(SPINC)) PNUT_FUSION_P1_SPINC_OUT=$(abspath $(P1_SPINC_OUT)) go -C internal/regress test -count=1 -run '^(TestP1Spinc|TestP1SpincNestedTopWritesWhereOpenSpinWould)$$' -timeout 45m -parallel $(P1_PARALLEL)
 	@echo "the disagreement list is $(P1_SPINC_OUT)/p1-spinc-disagreements.txt"
 
 # OpenSpin's own coverage, kept apart from PNut-Fusion's. Every run of the P1

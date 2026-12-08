@@ -95,6 +95,7 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make coverage-check` | every unexecuted block must be reviewed in `coverage/reviewed.json`. Exit 0 reviewed, 1 a new block, 2 not evaluable, 3 an entry with no reason | no |
 | `make coverage-report VERSION=x.y.z` | the HTML report into `docs/coverage/`: history index, `go tool cover -html`, and a gap report by compiler region | no |
 | `make p1-tools` | builds the P1 reference tools into `dist/ref/` from files you place in `REF-NO-COMMIT/`; a second run rebuilds nothing | no, it builds them |
+| `make p1-openspin`, `make p1-spinc`, `make p1-openspin-gcov` | build only OpenSpin, only `spinc`, or only OpenSpin's coverage build; each P1 target below builds the one it uses | no, each builds its tool |
 | `make regress-p1-ref` | the P1 golden corpus (`testdata/p1`) against the pinned OpenSpin, which must report the level `testdata/p1/REFERENCE` names. `P1_PARALLEL=<n>` sets how many OpenSpin processes run at once, one by default | yes, OpenSpin |
 | `make regress-p1-spinc` | the P1 corpus's default and unused-method compiles with `spinc`, set against the goldens; its list of disagreements must equal `testdata/p1/spinc-classes.txt` | yes, `spinc` |
 | `make p1-refcover` | OpenSpin's line coverage over every run of the P1 corpus, into `dist/p1-refcover/` | yes, OpenSpin's coverage build |

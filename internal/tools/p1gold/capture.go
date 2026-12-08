@@ -15,10 +15,6 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
 )
 
-// eepromRuleScript is the independent check of the eeprom derivation rule
-// that a case which breaks it is handed to.
-const eepromRuleScript = "planning/studies/p1-research/scratch/eeprom-rule.py"
-
 // area is one area directory of the corpus, read.
 type area struct {
 	name string // the folder's name
@@ -251,9 +247,10 @@ func (p *capturer) checkDerivedEeprom(a area, eepromRun p1corpus.Run, work strin
 	}
 	if !bytes.Equal(got, want) {
 		return fmt.Errorf("the eeprom derivation rule is broken: the eeprom image %s is not the one derived from the binary (%s); "+
-			"nothing is written for the case; check it independently with %s: if that fails too the rule is disproved "+
-			"and Q8 goes back to Stephen with this case, and if it passes this tool is wrong",
-			names.Output, firstDifference(got, want), eepromRuleScript)
+			"nothing is written for the case; compare the two images by hand against the rule p1run.DeriveEeprom states: "+
+			"if the image breaks it there too, the rule is disproved and deriving eeprom images instead of committing "+
+			"them must be reconsidered with this case, and if it holds, this tool is wrong",
+			names.Output, firstDifference(got, want))
 	}
 	return nil
 }

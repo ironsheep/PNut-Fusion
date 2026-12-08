@@ -348,7 +348,7 @@ func TestCaptureStopsWhenTheEepromRuleBreaks(t *testing.T) {
 		eeprom []byte
 		want   []string
 	}{
-		{"a broken rule", image(), broken, []string{"derivation rule is broken", "first difference at byte 100", "eeprom-rule.py", "Q8"}},
+		{"a broken rule", image(), broken, []string{"derivation rule is broken", "first difference at byte 100", "p1run.DeriveEeprom", "must be reconsidered"}},
 		{"a header that is not the image's", badHeader, eepromOf(t), []string{"refused", "no eeprom image can be derived"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

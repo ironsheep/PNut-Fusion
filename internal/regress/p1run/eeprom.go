@@ -34,8 +34,9 @@ func EepromDerivable(binary []byte) bool { return len(binary) < maxDerivable }
 // through dbase-1 in the eeprom only (:420-427), and writes the same header,
 // code and checksum into both. So the eeprom is the binary, zero-filled to
 // the eeprom size, with the marker at dbase-8, where dbase is the header word
-// at 0x0A. Measured against the pinned OpenSpin, the rule held for 2,295 of
-// 2,295 compiling program tops.
+// at 0x0A. The P1 harness holds the rule to OpenSpin's own eeprom image after
+// every default compile that succeeds with an image the rule can judge
+// (EepromDerivable), so a reference run that breaks it fails.
 //
 // The header keeps only the low 16 bits of vbase and dbase (:436-437) while
 // the marker uses the full dbase, so the rule holds only while dbase is
