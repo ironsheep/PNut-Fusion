@@ -80,7 +80,7 @@ export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # One by default, so a run leaves the machine's other work its share.
 P1_PARALLEL ?= 1
 
-.PHONY: all build test regress regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-refcover p1-coverage-check
+.PHONY: all build test regress regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
 
 all: build
 
@@ -107,7 +107,7 @@ regress-diff:
 # The P1 corpus against the pinned OpenSpin, which must first report the level
 # testdata/p1/REFERENCE names. Every run compiles in its own staging folder, so
 # the compiler is given as an absolute path.
-regress-p1-ref: p1-tools
+regress-p1-ref: p1-openspin
 	PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^TestP1$$' -timeout 20m -parallel $(P1_PARALLEL)
 
 # The P1 corpus's default and unused compiles with Spin Tools' spinc, set against
@@ -116,7 +116,7 @@ regress-p1-ref: p1-tools
 # does not start, or does not behave as a compiler fails the run; the list of a
 # run that failed is removed first, so it is never a stale one.
 P1_SPINC_OUT ?= dist/p1-spinc
-regress-p1-spinc: p1-tools
+regress-p1-spinc: p1-spinc
 	@rm -f $(P1_SPINC_OUT)/p1-spinc-disagreements.txt
 	PNUT_FUSION_P1_SPINC=$(abspath $(SPINC)) PNUT_FUSION_P1_SPINC_OUT=$(abspath $(P1_SPINC_OUT)) go -C internal/regress test -count=1 -run '^TestP1Spinc$$' -timeout 45m -parallel $(P1_PARALLEL)
 	@echo "the disagreement list is $(P1_SPINC_OUT)/p1-spinc-disagreements.txt"
@@ -132,7 +132,7 @@ P1_REFCOVER        ?= dist/p1-refcover
 P1_REVIEW          := coverage/openspin-reviewed.json
 OPENSPIN_GCOV_OBJS := dist/ref/build/gcov
 OPENSPIN_GCOV_SRC  := dist/ref/openspin-src
-p1-refcover: p1-tools
+p1-refcover: p1-openspin-gcov
 	go run ./internal/tools/p1refcover -openspin $(OPENSPIN_GCOV) -objects $(OPENSPIN_GCOV_OBJS) -src $(OPENSPIN_GCOV_SRC) -out $(P1_REFCOVER) -timeout 90m
 
 p1-coverage-check:
@@ -180,8 +180,9 @@ coverage-report:
 # Run locally on the tree to be tagged; GitHub runs none of it. Any later edit
 # means running it again. It stops at the first failure and never tags or
 # pushes. A missing reference compiler, OpenSpin, spinc or coverage build is a
-# failure, never a skip: steps 5, 6 and 9 build the P1 tools with make p1-tools,
-# check the one they use, and run with PNUT_FUSION_P1_REQUIRE_REFS=1 (GATE_ON),
+# failure, never a skip: steps 5, 6 and 9 each build only the P1 tool they use
+# (make p1-openspin, p1-spinc, p1-openspin-gcov), so a missing one stops the
+# step that needs it, check it, and run with PNUT_FUSION_P1_REQUIRE_REFS=1 (GATE_ON),
 # which makes the P1 harness fail where it would otherwise skip. Every other
 # step runs with the variable removed (GATE_OFF), so the by-design skips of
 # make test stay skips. Step 10 runs git check-ignore without -v: only that
@@ -203,11 +204,11 @@ release-gate:
 	@$(GATE_OFF) $(MAKE) --no-print-directory regress-ref
 	@$(GATE_OFF) $(MAKE) --no-print-directory regress-diff
 	@echo "release-gate $(VERSION): 5/13 regress-p1-ref"
-	@$(GATE_OFF) $(MAKE) --no-print-directory p1-tools || { echo "release-gate: step 5 regress-p1-ref: make p1-tools could not build OpenSpin $(OPENSPIN)" >&2; exit 1; }
+	@$(GATE_OFF) $(MAKE) --no-print-directory p1-openspin || { echo "release-gate: step 5 regress-p1-ref: make p1-openspin could not build OpenSpin $(OPENSPIN)" >&2; exit 1; }
 	@[ -x '$(OPENSPIN)' ] || { echo "release-gate: step 5 regress-p1-ref: OpenSpin $(OPENSPIN) is missing" >&2; exit 1; }
 	@$(GATE_ON) $(MAKE) --no-print-directory regress-p1-ref
 	@echo "release-gate $(VERSION): 6/13 regress-p1-spinc"
-	@$(GATE_OFF) $(MAKE) --no-print-directory p1-tools || { echo "release-gate: step 6 regress-p1-spinc: make p1-tools could not build spinc $(SPINC)" >&2; exit 1; }
+	@$(GATE_OFF) $(MAKE) --no-print-directory p1-spinc || { echo "release-gate: step 6 regress-p1-spinc: make p1-spinc could not build spinc $(SPINC)" >&2; exit 1; }
 	@[ -x '$(SPINC)' ] || { echo "release-gate: step 6 regress-p1-spinc: spinc $(SPINC) is missing" >&2; exit 1; }
 	@$(GATE_ON) $(MAKE) --no-print-directory regress-p1-spinc
 	@echo "release-gate $(VERSION): 7/13 coverage"
@@ -215,7 +216,7 @@ release-gate:
 	@echo "release-gate $(VERSION): 8/13 coverage-check"
 	@$(GATE_OFF) $(MAKE) --no-print-directory coverage-check
 	@echo "release-gate $(VERSION): 9/13 p1-refcover, p1-coverage-check"
-	@$(GATE_OFF) $(MAKE) --no-print-directory p1-tools || { echo "release-gate: step 9 p1-refcover: make p1-tools could not build the OpenSpin coverage build $(OPENSPIN_GCOV)" >&2; exit 1; }
+	@$(GATE_OFF) $(MAKE) --no-print-directory p1-openspin-gcov || { echo "release-gate: step 9 p1-refcover: make p1-openspin-gcov could not build the OpenSpin coverage build $(OPENSPIN_GCOV)" >&2; exit 1; }
 	@[ -x '$(OPENSPIN_GCOV)' ] || { echo "release-gate: step 9 p1-refcover: the OpenSpin coverage build $(OPENSPIN_GCOV) is missing" >&2; exit 1; }
 	@$(GATE_ON) $(MAKE) --no-print-directory p1-refcover
 	@$(GATE_ON) $(MAKE) --no-print-directory p1-coverage-check
@@ -246,6 +247,15 @@ doc-audit: build
 
 p1-tools:
 	tools/p1-tools.sh all
+
+# One tool each, so a target that needs one tool builds only that one, and a
+# tool that cannot be built fails the target that uses it.
+p1-openspin:
+	tools/p1-tools.sh openspin
+p1-openspin-gcov:
+	tools/p1-tools.sh openspin-gcov
+p1-spinc:
+	tools/p1-tools.sh spinc
 
 lint:
 	golangci-lint run ./...

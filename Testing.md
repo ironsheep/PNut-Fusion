@@ -145,7 +145,7 @@ Every run is staged in a folder of its own, so one run never sees another's outp
 | `make regress-p1-spinc` | compiles the default and unused-method run of every case with Spin Tools' `spinc` and compares it with the goldens | 1,002 to 1,082 seconds (17 to 18 minutes) |
 | `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 9 minutes 47 seconds |
 
-These were measured one job at a time on the dev container, which is the default: each target uses one job so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make regress-p1-spinc` takes the longest of the three. All three build their tools first with `make p1-tools`, which [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
+These were measured one job at a time on the dev container, which is the default: each target uses one job so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make regress-p1-spinc` takes the longest of the three. Each first builds the one tool it uses, if it is not built yet; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
 
 **`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr.
 
