@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+Potato_Text_Start_01.Scroll
+Potato_Text_Start_01.ColorMode
+Potato_Text_Start_01.SetColors
+Potato_Text_Start_01.Interlace
+Potato_Text_Start_01.ClearText
+Potato_Text_Start_01.ClearColors
+Potato_Text_Start_01.SetColorCell
+Potato_Text_Start_01.SetTextAt
+Potato_Text_Start_01.Redefine
+Potato_Text_Start_01.RedefineDat
+Potato_Text_Start_01.PrintStringAt
+Potato_Text_Start_01.PrintChar
+Potato_Text_Start_01.PrintString
+Potato_Text_Start_01.PrintDec
+---------------
+   14 methods removed
+    0 objects removed
+  724 bytes saved
+--------------------------

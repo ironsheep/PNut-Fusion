@@ -1,0 +1,4 @@
+top.spin(6:19) : error : Expected ","
+Line:
+        mov     a b
+Offending Item: b

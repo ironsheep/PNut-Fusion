@@ -1,0 +1,4 @@
+top.spin(2:21) : error : Expected end of line
+Line:
+  data file "x.dat" y
+Offending Item: y

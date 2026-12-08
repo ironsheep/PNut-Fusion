@@ -1,0 +1,24 @@
+PARAM, FFloat, integer, 0, 0
+PUB, FFloat, 0, 1
+PARAM, FRound, single, 1, 0
+PUB, FRound, 1, 1
+PARAM, FTrunc, single, 2, 0
+PUB, FTrunc, 2, 1
+PARAM, FNeg, singleA, 3, 0
+PUB, FNeg, 3, 1
+PARAM, FAbs, singleA, 4, 0
+PUB, FAbs, 4, 1
+PARAM, FSqr, singleA, 5, 0
+PUB, FSqr, 5, 1
+PARAM, FAdd, singleA, 6, 0
+PARAM, FAdd, singleB, 6, 1
+PUB, FAdd, 6, 2
+PARAM, FSub, singleA, 7, 0
+PARAM, FSub, singleB, 7, 1
+PUB, FSub, 7, 2
+PARAM, FMul, singleA, 8, 0
+PARAM, FMul, singleB, 8, 1
+PUB, FMul, 8, 2
+PARAM, FDiv, singleA, 9, 0
+PARAM, FDiv, singleB, 9, 1
+PUB, FDiv, 9, 2

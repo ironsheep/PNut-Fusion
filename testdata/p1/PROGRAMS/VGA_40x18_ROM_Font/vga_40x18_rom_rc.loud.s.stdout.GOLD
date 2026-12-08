@@ -1,0 +1,20 @@
+CON, hp, 640
+CON, vp, 576
+CON, hf, 32
+CON, hs, 102
+CON, hb, 71
+CON, vf, 5
+CON, vs, 4
+CON, vb, 27
+CON, hn, 0
+CON, vn, 0
+CON, pf, 429457408
+CON, xtiles, 40
+CON, ytiles, 18
+CON, hv_inactive, 0
+PARAM, start, basepin, 0, 0
+PARAM, start, screenptr, 0, 1
+PARAM, start, colorsptr, 0, 2
+PARAM, start, userfontptr, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0

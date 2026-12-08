@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+SNEcog.stop
+SNEcog.setRegister
+SNEcog.flipRegisters
+SNEcog.updateRegisters
+SNEcog.play
+---------------
+    5 methods removed
+    0 objects removed
+  136 bytes saved
+--------------------------

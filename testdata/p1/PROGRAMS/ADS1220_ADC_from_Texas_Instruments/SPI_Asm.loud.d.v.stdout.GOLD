@@ -1,0 +1,379 @@
+Compiling...
+SPI_Asm.spin
+Done.
+Program size is 748 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MSBPRE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LSBPRE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: MSBPOST
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: LSBPOST
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: LSBFIRST
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: MSBFIRST
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _SHIFTOUT
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: _SHIFTIN
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: SHIFTOUT
+TYPE: 53   VALUE: 00000402 (00000004)   NAME: SHIFTIN
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000205 (00000005)   NAME: SETCOMMAND
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: COMMAND
+TYPE: 4A   VALUE: 00000018 (00000000)   NAME: LOOP
+TYPE: 4A   VALUE: 0000002C (00000014)   NAME: ARG
+TYPE: 4A   VALUE: 00000058 (00000040)   NAME: TABLE
+TYPE: 48   VALUE: 00000068 (00000050)   NAME: JUMPS
+TYPE: 4A   VALUE: 0000006C (00000054)   NAME: NOTUSED_
+TYPE: 4A   VALUE: 00000070 (00000058)   NAME: SHIFTOUT_
+TYPE: 4A   VALUE: 000000B4 (0000009c)   NAME: SHIFTIN_
+TYPE: 4A   VALUE: 00000104 (000000ec)   NAME: MSBPRE_
+TYPE: 4A   VALUE: 00000104 (000000ec)   NAME: MSBPRE_SIN
+TYPE: 4A   VALUE: 00000118 (00000100)   NAME: LSBPRE_
+TYPE: 4A   VALUE: 0000011C (00000104)   NAME: LSBPRE_SIN
+TYPE: 4A   VALUE: 0000013C (00000124)   NAME: MSBPOST_
+TYPE: 4A   VALUE: 0000013C (00000124)   NAME: MSBPOST_SIN
+TYPE: 4A   VALUE: 00000150 (00000138)   NAME: LSBPOST_
+TYPE: 4A   VALUE: 00000154 (0000013c)   NAME: LSBPOST_SIN
+TYPE: 4A   VALUE: 00000174 (0000015c)   NAME: LSBFIRST_
+TYPE: 4A   VALUE: 00000178 (00000160)   NAME: LSB_SOUT
+TYPE: 4A   VALUE: 00000198 (00000180)   NAME: MSBFIRST_
+TYPE: 4A   VALUE: 000001A8 (00000190)   NAME: MSB_SOUT
+TYPE: 4A   VALUE: 000001C8 (000001b0)   NAME: UPDATE_SHIFTIN
+TYPE: 4A   VALUE: 000001E0 (000001c8)   NAME: PRECLOCK
+TYPE: 4A   VALUE: 000001F8 (000001e0)   NAME: PRECLOCK_RET
+TYPE: 4A   VALUE: 000001FC (000001e4)   NAME: POSTCLOCK
+TYPE: 4A   VALUE: 00000214 (000001fc)   NAME: POSTCLOCK_RET
+TYPE: 4A   VALUE: 00000218 (00000200)   NAME: CLKDLY
+TYPE: 4A   VALUE: 0000021C (00000204)   NAME: CLKPAUSE
+TYPE: 4A   VALUE: 00000220 (00000208)   NAME: CLKDLY_RET
+TYPE: 4A   VALUE: 00000224 (0000020c)   NAME: DONE
+TYPE: 4A   VALUE: 0000023C (00000224)   NAME: ZERO
+TYPE: 4A   VALUE: 00000240 (00000228)   NAME: D0
+TYPE: 4A   VALUE: 00000244 (0000022c)   NAME: _MSBPRE
+TYPE: 4A   VALUE: 00000248 (00000230)   NAME: _LSBPRE
+TYPE: 4A   VALUE: 0000024C (00000234)   NAME: _MSBPOST
+TYPE: 4A   VALUE: 00000250 (00000238)   NAME: _LSBPOST
+TYPE: 4A   VALUE: 00000254 (0000023c)   NAME: _LSBFIRST
+TYPE: 4A   VALUE: 00000258 (00000240)   NAME: _MSBFIRST
+TYPE: 4A   VALUE: 0000025C (00000244)   NAME: CLOCKDELAY
+TYPE: 4A   VALUE: 00000260 (00000248)   NAME: CLOCKSTATE
+TYPE: 4A   VALUE: 00000264 (0000024c)   NAME: T1
+TYPE: 4A   VALUE: 00000268 (00000250)   NAME: T2
+TYPE: 4A   VALUE: 0000026C (00000254)   NAME: T3
+TYPE: 4A   VALUE: 00000270 (00000258)   NAME: T4
+TYPE: 4A   VALUE: 00000274 (0000025c)   NAME: T5
+TYPE: 4A   VALUE: 00000278 (00000260)   NAME: T6
+TYPE: 4A   VALUE: 0000027C (00000264)   NAME: ADDRESS
+TYPE: 4A   VALUE: 00000280 (00000268)   NAME: ARG0
+TYPE: 4A   VALUE: 00000284 (0000026c)   NAME: ARG1
+TYPE: 4A   VALUE: 00000288 (00000270)   NAME: ARG2
+TYPE: 4A   VALUE: 0000028C (00000274)   NAME: ARG3
+TYPE: 4A   VALUE: 00000290 (00000278)   NAME: ARG4
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: FLAG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DELAY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ARGPTR
+
+Distilled longs: 0
+
+OBJ bytes: 864
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 DC 02 DC 02 06 00 94 02 00 00 9A 02 08 00   ................
+0010- AC 02 00 00 C2 02 00 00 CD 02 00 00 F0 27 BD 0A   .............'..
+0020- 00 00 68 5C 9A 0A FC 54 93 28 BD A0 05 2A FD A0   ..h\...T.(...*..
+0030- 94 34 BD 08 8A 0A BC 80 04 28 FD 80 05 2A FD E4   .4.......(...*..
+0040- 93 32 BD A0 F0 13 3D 08 12 26 FD 20 14 26 FD 80   .2....=..&. .&..
+0050- 93 20 BC 50 02 26 FD 24 03 26 FD 2C 00 28 BD A0   . .P.&.$.&.,.(..
+0060- 93 28 BD 28 FF 28 FD 60 94 00 3C 5C 00 16 27 15   .(.(.(.`..<\..'.
+0070- 00 00 7C 5C 9D 2C BD A2 83 00 68 5C 01 26 FD A2   ..|\.,....h\.&..
+0080- 9A 26 BD 2C 93 E8 BF 78 93 EC BF 7C 01 28 FD A2   .&.,...x...|.(..
+0090- 9B 28 BD 2C 01 24 7D 61 94 E8 8F 78 94 E8 B3 7C   .(.,.$}a...x...|
+00A0- 94 EC BF 7C 9C 1E 3D 86 57 00 68 5C 9C 20 3D 86   ...|..=.W.h\. =.
+00B0- 60 00 68 5C 00 00 7C 5C 9D 2C BD A2 83 00 68 5C   `.h\..|\.,....h\
+00C0- 01 26 FD A2 9A 26 BD 2C 93 EC BF 78 01 28 FD A2   .&...&.,...x.(..
+00D0- 9B 28 BD 2C 01 24 7D 61 94 E8 8F 78 94 E8 B3 7C   .(.,.$}a...x...|
+00E0- 94 EC BF 7C 9C 16 3D 86 3B 00 68 5C 9C 18 3D 86   ...|..=.;.h\..=.
+00F0- 40 00 68 5C 9C 1A 3D 86 49 00 68 5C 9C 1C 3D 86   @.h\..=.I.h\..=.
+0100- 4E 00 68 5C 00 00 7C 5C F2 27 3D 61 01 2A FD 34   N.h\..|\.'=a.*.4
+0110- 72 F0 FC 5C 3B 2C FD E4 6C 00 7C 5C 01 2C FD 80   r..\;,..l.|\.,..
+0120- F2 27 3D 61 01 2A FD 30 72 F0 FC 5C 41 2C FD E4   .'=a.*.0r..\A,..
+0130- 20 2C FD A0 9D 2C BD 84 96 2A BD 28 6C 00 7C 5C    ,...,...*.(l.|\
+0140- 79 FE FC 5C F2 27 3D 61 01 2A FD 34 49 2C FD E4   y..\.'=a.*.4I,..
+0150- 6C 00 7C 5C 01 2C FD 80 79 FE FC 5C F2 27 3D 61   l.|\.,..y..\.'=a
+0160- 01 2A FD 30 4F 2C FD E4 20 2C FD A0 9D 2C BD 84   .*.0O,.. ,...,..
+0170- 96 2A BD 28 6C 00 7C 5C 9E 2A BD A0 01 2A 7D 61   .*.(l.|\.*...*}a
+0180- 93 E8 BF 70 01 2A FD 28 79 FE FC 5C 58 2C FD E4   ...p.*.(y..\X,..
+0190- 00 2A FD A2 93 E8 BF 7C 00 00 7C 5C 9E 2A BD A0   .*.....|..|\.*..
+01A0- 01 2E FD A0 9D 2E BD 2C 01 2E FD 28 97 2A 3D 61   .......,...(.*=a
+01B0- 93 E8 BF 70 01 2E FD 28 79 FE FC 5C 64 2C FD E4   ...p...(y..\d,..
+01C0- 00 2A FD A2 93 E8 BF 7C 00 00 7C 5C 99 26 BD A0   .*.....|..|\.&..
+01D0- 10 26 FD 80 93 2A 3D 08 04 26 FD 80 93 12 3D 08   .&...*=..&....=.
+01E0- 00 00 7C 5C 00 28 7D A0 F2 29 3D 62 94 E8 BF 78   ..|\.(}..)=b...x
+01F0- 80 04 FD 5C 94 E8 BF 7C 80 04 FD 5C 00 00 7C 5C   ...\...|...\..|\
+0200- 00 28 7D A0 F2 29 3D 62 80 04 FD 5C 94 E8 BF 78   .(}..)=b...\...x
+0210- 80 04 FD 5C 94 E8 BF 7C 00 00 7C 5C 91 30 BD A0   ...\...|..|\.0..
+0220- 81 30 FD E4 00 00 7C 5C 00 28 FD A0 F0 27 BD A0   .0....|\.(...'..
+0230- 04 26 FD 80 93 28 3D 08 01 26 FD 0C 03 26 7D 0C   .&...(=..&...&}.
+0240- 00 00 00 00 00 02 00 00 00 00 00 00 01 00 00 00   ................
+0250- 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00   ................
+0260- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0270- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0280- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0290- 00 00 00 00 00 00 00 00 01 36 67 05 05 32 36 79   .........6g..26y
+02A0- 01 37 00 67 05 05 78 35 FC 0B 02 04 79 74 61 32   .7.g..x5....yta2
+02B0- 01 05 04 64 C5 82 5C 68 C5 82 60 34 C7 18 47 28   ...d..\h..`4..G(
+02C0- 36 EC 42 80 61 32 40 0A 05 42 98 36 ED 21 46 18   6.B.a2@..B.6.!F.
+02D0- 32 64 37 03 E3 68 EC 45 44 0A 02 04 7B 32 00 00   2d7..h.ED...{2..
+02E0- 0F 4D 53 42 50 52 45 10 00 00 00 00 4C 53 42 50   .MSBPRE.....LSBP
+02F0- 52 45 10 01 00 00 00 4D 53 42 50 4F 53 54 10 02   RE.....MSBPOST..
+0300- 00 00 00 4C 53 42 50 4F 53 54 10 03 00 00 00 4C   ...LSBPOST.....L
+0310- 53 42 46 49 52 53 54 10 04 00 00 00 4D 53 42 46   SBFIRST.....MSBF
+0320- 49 52 53 54 10 05 00 00 00 5F 53 48 49 46 54 4F   IRST....._SHIFTO
+0330- 55 54 10 01 00 00 00 5F 53 48 49 46 54 49 4E 10   UT....._SHIFTIN.
+0340- 02 00 00 00 53 48 49 46 54 4F 55 54 05 53 48 49   ....SHIFTOUT.SHI
+0350- 46 54 49 4E 04 53 54 41 52 54 02 53 54 4F 50 00   FTIN.START.STOP.
+      
+************************************************
+* Propeller SPI Engine                    v1.2 *
+* Author: Beau Schwabe                         *
+* Copyright (c) 2009 Parallax                  *
+* See end of file for terms of use.            *
+************************************************
+
+Revision History:
+         V1.0   - original program
+         
+         V1.1   - fixed problem with SHIFTOUT MSBFIRST option
+                - fixed argument allocation in the SPI Engines main loop
+
+         V1.2   - Added Clock delay option and fixed bug in SHIFTIN function       
+
+Object "SPI_Asm" Interface:
+
+PUB  SHIFTOUT(Dpin, Cpin, Mode, Bits, Value)
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits)
+PUB  start(Delay, State) : 
+PUB  stop
+
+Program:  183 Longs
+Variable: 2 Longs
+ Used for SHIFTIN routines
+                               
+       =0      =1     =2      =3
+
+ MSBPRE   - Most Significant Bit first ; data is valid before the clock
+ LSBPRE   - Least Significant Bit first ; data is valid before the clock
+ MSBPOST  - Most Significant Bit first ; data is valid after the clock
+ LSBPOST  - Least Significant Bit first ; data is valid after the clock
+ Used for SHIFTOUT routines
+                
+       =4      =5
+
+ LSBFIRST - Least Significant Bit first ; data is valid after the clock
+ MSBFIRST - Most Significant Bit first ; data is valid after the clock
+ Used for operation Mode
+                
+       =1      =2
+
+____________________________________________
+PUB  SHIFTOUT(Dpin, Cpin, Mode, Bits, Value)
+
+If SHIFTOUT is called with 'Bits' set to Zero, then the COG will shut
+down.  Another way to shut the COG down is to call 'stop' from Spin.
+
+____________________________________
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits)
+
+If SHIFTIN is called with 'Bits' set to Zero, then the COG will shut
+down.  Another way to shut the COG down is to call 'stop' from Spin.
+Set Flag                                           
+Wait for Flag to clear ... data is ready
+
+___________________________
+PUB  start(Delay, State) : 
+
+
+         Delay := 15            ''Clock delay
+                                ''  = 300ns + (N-1) * 50ns
+
+                                '' Example1:
+                                ''     A Delay of 5 would be 500ns
+                                ''     300ns + 4 * 50ns = 500ns
+
+                                '' Example2:
+                                ''     A Delay of 15 would be 1us
+                                ''     300ns + 14 * 50ns = 1000ns = 1us
+
+         State := 1             '' 0 - Start Clock LOW
+                                '' 1 - Start Clock HIGH                                                         
+                                
+
+ Start SPI Engine - starts a cog
+ returns false if no cog available
+
+_________
+PUB  stop
+
+ Stop SPI Engine - frees a cog
+write command and pointer
+wait for command to be cleared, signifying receipt
+ SPI Engine - main loop
+wait for command
+get 5 arguments ; arg0 to arg4
+    ‘
+ºœ
+preserve address location for passing
+variables back to Spin language.
+zero command to signify command received
+lookup command address
+jump to command
+0
+1
+2
+3
+SHIFTOUT Entry
+     Load number of data bits
+     '0' number of Bits = Done
+     Configure DataPin
+          PreSet DataPin LOW
+          Set DataPin to an OUTPUT
+     Configure ClockPin
+          Set Mask             
+          Determine Starting State
+          PreSet ClockPin LOW
+          PreSet ClockPin HIGH              
+          Set ClockPin to an OUTPUT
+     Detect LSBFIRST mode for SHIFTOUT
+     Detect MSBFIRST mode for SHIFTOUT
+     Go wait for next command
+SHIFTIN Entry
+     Load number of data bits
+     '0' number of Bits = Done
+     Configure DataPin
+          Set DataPin to an INPUT
+     Configure ClockPin
+          Set Mask             
+          Determine Starting State
+          PreSet ClockPin LOW
+          PreSet ClockPin HIGH              
+          Set ClockPin to an OUTPUT
+     Detect MSBPRE mode for SHIFTIN
+     Detect LSBPRE mode for SHIFTIN
+     Detect MSBPOST mode for SHIFTIN
+     Detect LSBPOST mode for SHIFTIN
+     Go wait for next command
+     Receive Data MSBPRE
+          Read Data Bit into 'C' flag
+          rotate "C" flag into return value
+          Send clock pulse
+          Decrement t4 ; jump if not Zero
+     Pass received data to SHIFTIN receive variable
+     Receive Data LSBPRE
+          Read Data Bit into 'C' flag
+          rotate "C" flag into return value
+          Send clock pulse
+     Decrement t4 ; jump if not Zero
+     For LSB shift data right 32 - #Bits when done
+     Pass received data to SHIFTIN receive variable
+     Receive Data MSBPOST
+          Send clock pulse
+          Read Data Bit into 'C' flag
+          rotate "C" flag into return value
+          Decrement t4 ; jump if not Zero
+     Pass received data to SHIFTIN receive variable
+     Receive Data LSBPOST
+          Send clock pulse
+          Read Data Bit into 'C' flag
+          rotate "C" flag into return value
+          Decrement t4 ; jump if not Zero
+     For LSB shift data right 32 - #Bits when done
+     Pass received data to SHIFTIN receive variable
+     Send Data LSBFIRST
+          Load t3 with DataValue
+          Test LSB of DataValue
+          Set DataBit HIGH or LOW
+          Prepare for next DataBit
+          Send clock pulse
+          Decrement t4 ; jump if not Zero
+          Force DataBit LOW
+     Go wait for next command
+     Send Data MSBFIRST
+          Load t3 with DataValue
+          Create MSB mask     ;     load t5 with "1"
+          Shift "1" N number of bits to the left.
+          Shifting the number of bits left actually puts
+          us one more place to the left than we want. To
+          compensate we'll shift one position right.              
+          Test MSB of DataValue
+          Set DataBit HIGH or LOW
+          Prepare for next DataBit
+          Send clock pulse
+          Decrement t4 ; jump if not Zero
+          Force DataBit LOW
+     Go wait for next command
+     Write data back to Arg4
+          Arg0 = #0 ; Arg1 = #4 ; Arg2 = #8 ; Arg3 = #12 ; Arg4 = #16
+          Point t1 to Flag ... Arg4 + #4
+          Clear Flag ... indicates SHIFTIN data is ready
+     Go wait for next command
+     Clock Pin
+          Read ClockPin                                        
+          Set ClockPin to opposite  of read value
+          Restore ClockPin to original read value
+          return
+     Clock Pin
+          Read ClockPin
+          Set ClockPin to opposite  of read value
+          Restore ClockPin to original read value
+          return
+     Shut COG down
+          Preset temp variable to Zero
+          Read the address of the first perimeter
+          Add offset for the second perimeter ; The 'Flag' variable
+          Reset the 'Flag' variable to Zero
+          Read CogID
+          Stop this Cog!
+constants
+          Applies to SHIFTIN
+          Applies to SHIFTIN
+          Applies to SHIFTIN
+          Applies to SHIFTIN
+          Applies to SHIFTOUT
+          Applies to SHIFTOUT
+temp variables
+     Used for DataPin mask     and     COG shutdown 
+     Used for CLockPin mask    and     COG shutdown
+     Used to hold DataValue SHIFTIN/SHIFTOUT
+     Used to hold # of Bits
+     Used for temporary data mask
+     Used for Clock Delay
+     Used to hold return address of first Argument passed
+arguments passed to/from high-level Spin
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

@@ -1,0 +1,44 @@
+PARAM, High, pin, 0, 0
+PUB, High, 0, 1
+PARAM, Low, pin, 1, 0
+PUB, Low, 1, 1
+PARAM, In, pin, 2, 0
+PUB, In, 2, 1
+PARAM, Out, pin, 3, 0
+PARAM, Out, state, 3, 1
+PUB, Out, 3, 2
+PARAM, Dir, pin, 4, 0
+PARAM, Dir, direction, 4, 1
+PUB, Dir, 4, 2
+PARAM, GetDir, pin, 5, 0
+PUB, GetDir, 5, 1
+PARAM, Toggle, pin, 6, 0
+PUB, Toggle, 6, 1
+PARAM, Reverse, pin, 7, 0
+PUB, Reverse, 7, 1
+PARAM, Highs, first, 8, 0
+PARAM, Highs, last, 8, 1
+PUB, Highs, 8, 2
+PARAM, Lows, first, 9, 0
+PARAM, Lows, last, 9, 1
+PUB, Lows, 9, 2
+PARAM, Ins, first, 10, 0
+PARAM, Ins, last, 10, 1
+PUB, Ins, 10, 2
+PARAM, Outs, first, 11, 0
+PARAM, Outs, last, 11, 1
+PARAM, Outs, states, 11, 2
+PUB, Outs, 11, 3
+PARAM, Dirs, first, 12, 0
+PARAM, Dirs, last, 12, 1
+PARAM, Dirs, directions, 12, 2
+PUB, Dirs, 12, 3
+PARAM, GetDirs, first, 13, 0
+PARAM, GetDirs, last, 13, 1
+PUB, GetDirs, 13, 2
+PARAM, Toggles, first, 14, 0
+PARAM, Toggles, last, 14, 1
+PUB, Toggles, 14, 2
+PARAM, Reverses, first, 15, 0
+PARAM, Reverses, last, 15, 1
+PUB, Reverses, 15, 2

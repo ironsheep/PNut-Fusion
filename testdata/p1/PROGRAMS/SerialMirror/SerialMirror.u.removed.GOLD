@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+SerialMirror.rxflush
+SerialMirror.rxcheck
+SerialMirror.rxtime
+SerialMirror.rx
+SerialMirror.tx
+SerialMirror.str
+SerialMirror.dec
+SerialMirror.hex
+SerialMirror.bin
+SerialMirror.GetNumber
+SerialMirror.CrLf
+---------------
+   11 methods removed
+    0 objects removed
+  484 bytes saved
+--------------------------

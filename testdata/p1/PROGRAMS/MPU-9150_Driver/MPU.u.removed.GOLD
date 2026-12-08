@@ -1,0 +1,32 @@
+Unused Method Elimination:
+Unused Methods:
+MPU.Stop
+MPU.GetTemp
+MPU.GetgyroX
+MPU.GetgyroY
+MPU.GetgyroZ
+MPU.GetRX
+MPU.GetRY
+MPU.GetRZ
+MPU.GetaccelX
+MPU.GetaccelY
+MPU.GetaccelZ
+MPU.GetRawX
+MPU.GetRawY
+MPU.GetRawZ
+MPU.GetMagX
+MPU.GetMagY
+MPU.GetMagZ
+MPU.IsReady
+MPU.ITGReadRegisterByte
+MPU.ITGReadRegisterWord
+MPU.ReadByte
+MPU.InitADXL
+MPU.ADXLWriteRegisterByte
+MPU.ADXLReadRegisterByte
+MPU.ADXLStartRead
+---------------
+   25 methods removed
+    0 objects removed
+  384 bytes saved
+--------------------------

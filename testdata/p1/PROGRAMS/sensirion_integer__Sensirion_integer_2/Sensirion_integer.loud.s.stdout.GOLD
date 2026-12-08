@@ -1,0 +1,18 @@
+CON, CMD_TEMPERATURE, 3
+CON, CMD_HUMIDITY, 5
+CON, CMD_READSTATUS, 7
+CON, CMD_WRITESTATUS, 6
+CON, CMD_RESET, 30
+CON, T_OFFSET_5V0, 4000
+CON, T_OFFSET_3V3, 3964
+CON, T_OFFSET_3V0, 3960
+CON, T_OFFSET, 3964
+PARAM, Init, data_pin, 0, 0
+PARAM, Init, clock_pin, 0, 1
+PUB, Init, 0, 2
+PUB, ReadTemperature, 1, 0
+PUB, ReadHumidity, 2, 0
+PUB, ReadStatus, 3, 0
+PARAM, WriteStatus, n, 4, 0
+PUB, WriteStatus, 4, 1
+PUB, Reset, 5, 0

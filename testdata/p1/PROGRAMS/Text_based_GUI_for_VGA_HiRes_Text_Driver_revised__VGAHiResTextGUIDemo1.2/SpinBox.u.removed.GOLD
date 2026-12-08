@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+SpinBox.IsIn
+SpinBox.Clicked
+SpinBox.GetDataIndex
+SpinBox.set_gzidx
+SpinBox.get_gzidx
+---------------
+    5 methods removed
+    0 objects removed
+  120 bytes saved
+--------------------------

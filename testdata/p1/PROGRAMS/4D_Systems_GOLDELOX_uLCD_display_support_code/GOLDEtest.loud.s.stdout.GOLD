@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, ULCDCTS, 13
+CON, ULCDRESET, 14
+CON, ULCDTX, 15
+CON, ULCDRX, 16
+PUB, Main, 0, 0

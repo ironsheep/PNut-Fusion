@@ -1,0 +1,10 @@
+top.spin:2: error: #else without matching #if
+top.spin:3: error: #else without matching #if
+top.spin:4: error: #else without matching #if
+top.spin:5: error: #endif without matching #if
+top.spin:6: error:  is not a valid identifier for define
+top.spin:7: error: "quoted" is not a valid identifier for define
+top.spin:8: error:  is not a valid identifier for define
+top.spin:12: error: multiple #else statements in #if
+top.spin:14: error: #error:  stop here
+top.spin:21: error: Unterminated #if starting at line 20

@@ -1,0 +1,25 @@
+Unused Method Elimination:
+Unused Methods:
+Input Output Pins.High
+Input Output Pins.Low
+Input Output Pins.Out
+Input Output Pins.Dir
+Input Output Pins.GetDir
+Input Output Pins.Toggle
+Input Output Pins.Reverse
+Input Output Pins.Highs
+Input Output Pins.Lows
+Input Output Pins.Ins
+Input Output Pins.Outs
+Input Output Pins.Dirs
+Input Output Pins.GetDirs
+Input Output Pins.Toggles
+Input Output Pins.Reverses
+PropBOE Wheel Encoders.RESET
+PropBOE Wheel Encoders.ReadLeft
+PropBOE Wheel Encoders.ReadRight
+---------------
+   18 methods removed
+    0 objects removed
+  204 bytes saved
+--------------------------

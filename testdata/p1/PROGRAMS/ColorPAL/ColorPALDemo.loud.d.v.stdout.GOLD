@@ -1,0 +1,117 @@
+Compiling...
+ColorPALDemo.spin
+|-ColorPAL.spin
+  |-Simple_Serial.spin
+Done.
+Program size is 932 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: CP
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000302 (00000000)   NAME: LEDCOLOR
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: GETRED
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: GETGREEN
+TYPE: 50   VALUE: 00000005 (00000000)   NAME: GETBLUE
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: HEXCHARTODEC
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: RED
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: GREEN
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: BLUE
+
+Distilled longs: 0
+
+OBJ bytes: 952
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 38 00 94 03 44 00 02 01 0C 00 00 00 44 00 0C 00   8...D.......D...
+0010- 01 37 02 06 02 01 00 06 02 03 41 40 41 00 06 02   .7........A@A...
+0020- 04 45 44 45 00 06 02 05 49 48 49 01 40 37 00 F6   .EDE....IHI.@7..
+0030- 44 37 00 F6 48 37 00 F6 06 02 02 3F 91 35 C0 38   D7..H7.....?.5.8
+0040- 05 F4 EC 23 04 50 32 00 8C 02 07 01 30 00 08 00   ...#.P2.....0...
+0050- 7C 00 00 00 E3 00 0C 00 6D 01 0C 00 F1 01 0C 00   |.......m.......
+0060- 75 02 04 00 8C 02 14 00 30 31 32 33 34 35 36 37   u.......01234567
+0070- 38 39 41 42 43 44 45 46 35 64 3D B4 35 64 3D B6   89ABCDEF5d=.5d=.
+0080- 35 69 39 12 C0 6D 68 35 FC 0A 31 64 3D 92 35 FB   5i9..mh5..1d=.5.
+0090- 0A 28 36 64 3D B6 35 64 3D B4 3F 91 38 50 35 C0   .(6d=.5d=.?.8P5.
+00A0- F4 39 03 E8 F6 EC 23 36 64 3D B6 3F 91 38 0A 35   .9....#6d=.?.8.5
+00B0- C0 F4 39 03 E8 F6 EC 23 36 69 04 4A 01 64 64 6C   ..9....#6i.J.ddl
+00C0- 06 07 01 32 35 64 E4 37 27 E5 65 35 68 E4 37 27   ...25d.7'.e5h.7'
+00D0- E5 69 35 6C E4 37 27 E5 6D 01 87 80 DC 06 07 05   .i5l.7'.m.......
+00E0- 01 64 37 03 F6 94 20 06 07 04 01 64 37 03 F7 94   .d7... ....d7...
+00F0- 20 06 07 04 01 68 37 03 F6 94 20 06 07 04 01 68    ....h7... ....h
+0100- 37 03 F7 94 20 06 07 04 01 6C 37 03 F6 94 20 06   7... ....l7... .
+0110- 07 04 01 6C 37 03 F7 94 20 06 07 04 01 87 80 E0   ...l7... .......
+0120- 06 07 05 32 3D 20 72 00 20 21 00 01 87 81 5D 06   ...2= r. !....].
+0130- 07 05 35 65 00 06 07 03 64 99 00 35 37 00 66 02   ..5e....d..57.f.
+0140- 73 00 35 98 00 05 06 37 27 F4 00 36 98 00 05 06   s.5....7'..6....
+0150- 37 23 F4 EC 00 37 00 98 00 05 06 EC 69 01 87 81   7#...7......i...
+0160- 65 06 07 05 35 65 00 06 07 03 64 99 00 64 98 00   e...5e....d..d..
+0170- 64 99 09 35 37 00 66 02 6D 00 35 98 00 05 06 37   d..57.f.m.5....7
+0180- 27 F4 00 36 98 00 05 06 37 23 F4 EC 00 37 00 98   '..6....7#...7..
+0190- 00 05 06 EC 6D 6C 68 ED 35 FA 0A 06 6C 68 ED 33   ....mlh.5...lh.3
+01A0- 04 02 35 33 32 3D 20 58 20 73 20 21 00 3D 20 52   ..532= X s !.= R
+01B0- 20 73 20 21 00 01 87 81 E1 06 07 05 35 65 00 06    s !........5e..
+01C0- 07 03 64 99 00 35 37 00 66 02 73 00 35 98 00 05   ..d..57.f.s.5...
+01D0- 06 37 27 F4 00 36 98 00 05 06 37 23 F4 EC 00 37   .7'..6....7#...7
+01E0- 00 98 00 05 06 EC 69 01 87 81 E9 06 07 05 35 65   ......i.......5e
+01F0- 00 06 07 03 64 99 00 35 37 00 66 02 73 00 35 98   ....d..57.f.s.5.
+0200- 00 05 06 37 27 F4 00 36 98 00 05 06 37 23 F4 EC   ...7'..6....7#..
+0210- 00 37 00 98 00 05 06 EC 6D 6C 68 ED 35 FA 0A 06   .7......mlh.5...
+0220- 6C 68 ED 33 04 02 35 33 32 3D 20 58 20 73 20 21   lh.3..532= X s !
+0230- 00 3D 20 47 20 73 20 21 00 01 87 82 65 06 07 05   .= G s !....e...
+0240- 35 65 00 06 07 03 64 99 00 35 37 00 66 02 73 00   5e....d..57.f.s.
+0250- 35 98 00 05 06 37 27 F4 00 36 98 00 05 06 37 23   5....7'..6....7#
+0260- F4 EC 00 37 00 98 00 05 06 EC 69 01 87 82 6D 06   ...7......i...m.
+0270- 07 05 35 65 00 06 07 03 64 99 00 35 37 00 66 02   ..5e....d..57.f.
+0280- 73 00 35 98 00 05 06 37 27 F4 00 36 98 00 05 06   s.5....7'..6....
+0290- 37 23 F4 EC 00 37 00 98 00 05 06 EC 6D 6C 68 ED   7#...7......mlh.
+02A0- 35 FA 0A 06 6C 68 ED 33 04 02 35 33 32 3D 20 58   5...lh.3..532= X
+02B0- 20 73 20 21 00 3D 20 42 20 73 20 21 00 35 69 68    s !.= B s !.5ih
+02C0- 94 20 64 FC 0A 02 68 33 35 37 23 6A 02 71 35 33   . d...h357#j.q53
+02D0- 32 00 00 00 C4 00 06 00 18 00 00 00 3C 00 00 00   2...........<...
+02E0- 48 00 08 00 7F 00 04 00 B4 00 00 00 01 05 02 64   H..............d
+02F0- 34 FA 51 68 34 FA 55 64 37 24 E8 41 68 37 24 E8   4.Qh4.Ud7$.Ah7$.
+0300- 45 6C 35 F9 49 35 C0 6C E9 F6 4D 50 54 EA 33 32   El5.I5.l..MPT.32
+0310- 54 0A 04 44 3D D6 18 35 56 80 51 32 50 0A 33 40   T..D=..5V.Q2P.3@
+0320- 3D D6 18 48 40 F3 E8 40 F3 35 1B 3F 91 4C 36 E2   =..H@..@.5.?.L6.
+0330- EC 65 37 02 08 11 4C 66 CC 23 40 3D 92 37 22 E3   .e7...Lf.#@=.7".
+0340- 68 36 E2 EA 69 09 6F 64 4C EC 23 68 48 EB 37 27   h6..i.odL.#hH.7'
+0350- E8 33 32 54 0A 31 48 E7 44 3D B4 44 3D D6 1C 64   .32T.1H.D=.D=..d
+0360- 37 07 EA 37 00 E3 48 EB 65 3F 91 69 38 0A 08 0E   7..7..H.e?.i8...
+0370- 4C 6A CC 23 36 66 C2 36 E8 44 3D B4 09 72 44 40   Lj.#6f.6.D=..rD@
+0380- FC 0A 04 44 3D D6 18 32 54 0A 0C 64 16 08 08 01   ...D=..2T..d....
+0390- 66 AE 80 05 04 09 78 32 47 5F 43 4C 4B 4D 4F 44   f.....x2G_CLKMOD
+03A0- 45 10 08 04 00 00 5F 58 49 4E 46 52 45 51 10 40   E....._XINFREQ.@
+03B0- 4B 4C 00 4D 41 49 4E 00                           KL.MAIN.
+Object "ColorPALDemo" Interface:
+
+PUB  Main
+
+Program:  229 Longs
+Variable: 14 Longs
+
+_________
+PUB  Main
+
+Ÿž
+‘                           TERMS OF USE: MIT License                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this  ‘
+‘software and associated documentation files (the "Software"), to deal in the Software ‘ 
+‘without restriction, including without limitation the rights to use, copy, modify,    ‘
+‘merge, publish, distribute, sublicense, and/or sell copies of the Software, and to    ‘
+‘permit persons to whom the Software is furnished to do so, subject to the following   ‘
+‘conditions:                                                                           ‘                                            ‘
+‘                                                                                      ‘                                               ‘
+‘The above copyright notice and this permission notice shall be included in all copies ‘
+‘or substantial portions of the Software.                                              ‘
+‘                                                                                      ‘                                                ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,   ‘
+‘INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A         ‘
+‘PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT    ‘
+‘HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION     ‘
+‘OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE        ‘
+‘SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                ‘
+œ

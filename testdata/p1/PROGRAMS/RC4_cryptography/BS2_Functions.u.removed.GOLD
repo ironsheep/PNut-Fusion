@@ -1,0 +1,44 @@
+Unused Method Elimination:
+Unused Methods:
+BS2_Functions.COUNT
+BS2_Functions.DEBUG_CHAR
+BS2_Functions.DEBUG_BIN
+BS2_Functions.DEBUG_DEC
+BS2_Functions.DEBUG_HEX
+BS2_Functions.DEBUG_STR
+BS2_Functions.DEBUG_IBIN
+BS2_Functions.DEBUG_IHEX
+BS2_Functions.DEBUGIN_CHAR
+BS2_Functions.DEBUGIN_DEC
+BS2_Functions.DEBUGIN_STR
+BS2_Functions.FREQOUT
+BS2_Functions.FREQOUT_SET
+BS2_Functions.FREQIN
+BS2_Functions.PAUSE
+BS2_Functions.PAUSE_uS
+BS2_Functions.PULSOUT
+BS2_Functions.PULSOUT_uS
+BS2_Functions.PULSIN
+BS2_Functions.PULSIN_uS
+BS2_Functions.PULSIN_Clk
+BS2_Functions.PWM
+BS2_Functions.PWM_100
+BS2_Functions.PWM_140
+BS2_Functions.RCTIME
+BS2_Functions.SERIN_CHAR
+BS2_Functions.SERIN_DEC
+BS2_Functions.SERIN_STR
+BS2_Functions.SEROUT_CHAR
+BS2_Functions.SEROUT_DEC
+BS2_Functions.SEROUT_STR
+BS2_Functions.SHIFTIN
+BS2_Functions.SHIFTIN_SLV
+BS2_Functions.SHIFTOUT
+BS2_Functions.SHIFTOUT_SLV
+BS2_Functions.update
+BS2_Functions.CalcFrq
+---------------
+   37 methods removed
+    0 objects removed
+ 1908 bytes saved
+--------------------------

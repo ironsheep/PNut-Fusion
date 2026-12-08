@@ -1,0 +1,51 @@
+CON, type_MMC, 1
+CON, type_SD, 2
+CON, type_SDHC, 3
+CON, ERR_CARD_NOT_RESET, -1
+CON, ERR_3v3_NOT_SUPPORTED, -2
+CON, ERR_OCR_FAILED, -3
+CON, ERR_READ_HUNG, -4
+CON, ERR_WRITE_HUNG, -5
+CON, ERR_TIME_HUNG, -6
+CON, ERR_BLOCK_NOT_LONG_ALIGNED, -7
+CON, ERR_ASM_NO_READ_TOKEN, 100
+CON, ERR_ASM_BLOCK_NOT_WRITTEN, 101
+CON, ERR_SPI_ENGINE_NOT_RUNNING, -999
+CON, ERR_CARD_BUSY_TIMEOUT, -1000
+CON, CMD0, 64
+CON, CMD1, 65
+CON, ACMD41, 233
+CON, CMD8, 72
+CON, CMD9, 73
+CON, CMD10, 74
+CON, CMD12, 76
+CON, CMD13, 77
+CON, ACMD13, 205
+CON, CMD16, 80
+CON, CMD17, 81
+CON, CMD18, 82
+CON, CMD23, 87
+CON, ACMD23, 215
+CON, CMD24, 88
+CON, CMD25, 89
+CON, CMD55, 119
+CON, CMD58, 122
+CON, CMD59, 123
+CON, LOG_SIZE, 512
+PUB, get_log_pointer, 0, 0
+PARAM, start, basepin, 1, 0
+PUB, start, 1, 1
+PARAM, readblock, block_index, 2, 0
+PARAM, readblock, buffer_address, 2, 1
+PUB, readblock, 2, 2
+PARAM, writeblock, block_index, 3, 0
+PARAM, writeblock, buffer_address, 3, 1
+PUB, writeblock, 3, 2
+PUB, get_seconds, 4, 0
+PUB, get_milliseconds, 5, 0
+PARAM, start_explicit, DO, 6, 0
+PARAM, start_explicit, CLK, 6, 1
+PARAM, start_explicit, DI, 6, 2
+PARAM, start_explicit, CS, 6, 3
+PUB, start_explicit, 6, 4
+PUB, stop, 7, 0

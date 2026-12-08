@@ -1,0 +1,9 @@
+CON, SPIClockDelay, 8
+CON, SPIClockState, 1
+PARAM, start, in, 0, 0
+PARAM, start, out, 0, 1
+PARAM, start, clk, 0, 2
+PUB, start, 0, 3
+PARAM, printbuffer, bufptr, 1, 0
+PARAM, printbuffer, num, 1, 1
+PUB, printbuffer, 1, 2

@@ -1,0 +1,34 @@
+Unused Method Elimination:
+Unused Methods:
+simple_serial.rx
+serial_lcd.finalize
+serial_lcd.home
+serial_lcd.clrln
+serial_lcd.displayOff
+serial_lcd.displayOn
+serial_lcd.custom
+simple_numbers.decf
+simple_numbers.decx
+simple_numbers.hex
+simple_numbers.ihex
+simple_numbers.bin
+simple_numbers.ibin
+simple_numbers.hexstr
+simple_numbers.binstr
+Debug_Lcd.finalize
+Debug_Lcd.putc
+Debug_Lcd.decf
+Debug_Lcd.decx
+Debug_Lcd.hex
+Debug_Lcd.ihex
+Debug_Lcd.bin
+Debug_Lcd.ibin
+Debug_Lcd.home
+Debug_Lcd.clrln
+Debug_Lcd.display
+Debug_Lcd.custom
+---------------
+   27 methods removed
+    0 objects removed
+  720 bytes saved
+--------------------------

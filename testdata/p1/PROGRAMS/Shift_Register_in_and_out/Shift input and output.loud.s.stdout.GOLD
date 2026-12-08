@@ -1,0 +1,15 @@
+PARAM, init, _clock, 0, 0
+PARAM, init, _strobe, 0, 1
+PARAM, init, _data, 0, 2
+PARAM, init, _num_inputs, 0, 3
+PARAM, init, _num_outputs, 0, 4
+PUB, init, 0, 5
+PARAM, High, bit_pos, 1, 0
+PUB, High, 1, 1
+PARAM, Low, bit_pos, 2, 0
+PUB, Low, 2, 1
+PARAM, SetBit, bit_pos, 3, 0
+PARAM, SetBit, state, 3, 1
+PUB, SetBit, 3, 2
+PARAM, in_out, data_out, 4, 0
+PUB, in_out, 4, 1

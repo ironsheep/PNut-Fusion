@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Methods:
+Brilldea-GSCLK-Driver-Ver001.Stop
+Brilldea-LED_Painter-Driver-Ver008.StopTLC5940
+Brilldea-LED_Painter-Driver-Ver008.SetChValue
+Brilldea-LED_Painter-Driver-Ver008.UpdateScreen
+---------------
+    4 methods removed
+    0 objects removed
+  144 bytes saved
+--------------------------

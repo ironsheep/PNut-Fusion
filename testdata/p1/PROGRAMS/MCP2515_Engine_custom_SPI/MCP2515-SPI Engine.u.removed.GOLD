@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+MCP2515-SPI Engine.ReadRegister
+MCP2515-SPI Engine.UnloadRxBuffer
+MCP2515-SPI Engine.WriteRegister
+MCP2515-SPI Engine.LoadTxBuffer
+MCP2515-SPI Engine.SendTxBuffer
+MCP2515-SPI Engine.GetReadStatus
+MCP2515-SPI Engine.GetReceiveStatus
+MCP2515-SPI Engine.BitModifyRegister
+MCP2515-SPI Engine.OUTANDIN
+---------------
+    9 methods removed
+    0 objects removed
+  252 bytes saved
+--------------------------

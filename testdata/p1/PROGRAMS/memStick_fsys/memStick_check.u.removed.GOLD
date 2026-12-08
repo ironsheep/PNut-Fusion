@@ -1,0 +1,25 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+serial_terminal.startbd
+serial_terminal.startx
+serial_terminal.stop
+serial_terminal.dec
+serial_terminal.bin
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+memStick_check.comma
+---------------
+   18 methods removed
+    0 objects removed
+  364 bytes saved
+--------------------------

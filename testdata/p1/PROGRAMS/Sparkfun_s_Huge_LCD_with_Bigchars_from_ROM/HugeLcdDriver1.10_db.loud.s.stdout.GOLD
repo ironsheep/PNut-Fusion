@@ -1,0 +1,107 @@
+CON, WRPin, 16
+CON, RDPin, 17
+CON, CEPin, 18
+CON, CDPin, 19
+CON, BLPin, 20
+CON, DataEndPin, 7
+CON, DataBasePin, 0
+CON, xPixels, 160
+CON, yPixels, 128
+CON, columns, 20
+CON, rows, 16
+CON, ScreenChars, 320
+CON, ScreenBytes, 2560
+CON, TextBaseAddress, 0
+CON, GraphicsBaseAddress, 5120
+CON, CustomCharBaseAddress, 30720
+CON, ModeSetOr, 128
+CON, ModeSetExor, 129
+CON, ModeSetAnd, 131
+CON, ModeTextAttribute, 4
+CON, ModeAllExternalChars, 8
+CON, DisplaySetCmd, 144
+CON, DisplayGraphicsOn, 8
+CON, DisplayTextOn, 4
+CON, DisplayCursorOn, 2
+CON, DisplayCursorBlink, 1
+CON, Cursor1Line, 160
+CON, Cursor2Line, 161
+CON, Cursor3Line, 162
+CON, Cursor4Line, 163
+CON, Cursor5Line, 164
+CON, Cursor6Line, 165
+CON, Cursor7Line, 166
+CON, Cursor8Line, 167
+CON, CursorPositionCmd, 33
+CON, TextAreaCmd, 65
+CON, TextAddressCmd, 64
+CON, GraphicsAddressCmd, 66
+CON, GraphicsAreaCmd, 67
+CON, SetAddressCmd, 36
+CON, StartAutoCmd, 176
+CON, EndAutoCmd, 178
+CON, OffsetRegisterCmd, 34
+CON, WriteCmd, 192
+CON, ReadCmd, 193
+CON, DisableIncrement, 4
+CON, Decrement, 2
+CON, ROM0, 32768
+PUB, Start, 0, 0
+PARAM, SetPixel, x, 1, 0
+PARAM, SetPixel, y, 1, 1
+PUB, SetPixel, 1, 2
+PARAM, TogglePixel, x, 2, 0
+PARAM, TogglePixel, y, 2, 1
+PUB, TogglePixel, 2, 2
+PARAM, ClearPixel, x, 3, 0
+PARAM, ClearPixel, y, 3, 1
+PUB, ClearPixel, 3, 2
+PUB, CLS, 4, 0
+PUB, CLS_inverted, 5, 0
+PUB, CLS_Text, 6, 0
+PUB, CLS_Graphics, 7, 0
+PUB, CLS_Graphics_inverted, 8, 0
+PARAM, Goto, column, 9, 0
+PARAM, Goto, row, 9, 1
+PUB, Goto, 9, 2
+PARAM, PUTC, char, 10, 0
+PUB, PUTC, 10, 1
+PARAM, STR, pString, 11, 0
+PUB, STR, 11, 1
+PUB, BLON, 12, 0
+PUB, BLOFF, 13, 0
+PARAM, SetTextBaseAddress, address, 14, 0
+PUB, SetTextBaseAddress, 14, 1
+PARAM, SetGraphicsBaseAddress, address, 15, 0
+PUB, SetGraphicsBaseAddress, 15, 1
+PARAM, SetCustomCharacterAddress, address, 16, 0
+PUB, SetCustomCharacterAddress, 16, 1
+PARAM, SetCursorSize, nLines, 17, 0
+PUB, SetCursorSize, 17, 1
+PARAM, MoveCursor, column, 18, 0
+PARAM, MoveCursor, row, 18, 1
+PUB, MoveCursor, 18, 2
+PARAM, SetMode, bTextOn, 19, 0
+PARAM, SetMode, bGraphicsOn, 19, 1
+PARAM, SetMode, bCursorOn, 19, 2
+PARAM, SetMode, bCursorBlinking, 19, 3
+PUB, SetMode, 19, 4
+PARAM, WriteByte, address, 20, 0
+PARAM, WriteByte, char, 20, 1
+PUB, WriteByte, 20, 2
+PARAM, ReadByte, Address, 21, 0
+PUB, ReadByte, 21, 1
+PARAM, Smalldot, column, 22, 0
+PARAM, Smalldot, row, 22, 1
+PUB, Smalldot, 22, 2
+PARAM, bigfont, Asciichar, 23, 0
+PARAM, bigfont, column, 23, 1
+PARAM, bigfont, row, 23, 2
+PARAM, bigfont, inverted, 23, 3
+PUB, bigfont, 23, 4
+PARAM, bigstring, strpointer, 24, 0
+PARAM, bigstring, column, 24, 1
+PARAM, bigstring, row, 24, 2
+PARAM, bigstring, inverted, 24, 3
+PUB, bigstring, 24, 4
+PUB, commit, 25, 0

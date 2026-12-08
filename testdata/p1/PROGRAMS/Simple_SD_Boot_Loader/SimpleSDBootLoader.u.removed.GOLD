@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+SimpleSDBootLoader.pfillbuf
+SimpleSDBootLoader.pread
+SimpleSDBootLoader.pgetc
+SimpleSDBootLoader.opendir
+SimpleSDBootLoader.nextfile
+SimpleSDBootLoader.checkPresence
+SimpleSDBootLoader.writeWait
+SimpleSDBootLoader.stopSDCard
+SimpleSDBootLoader.getControl
+SimpleSDBootLoader.setControl
+---------------
+   10 methods removed
+    0 objects removed
+  600 bytes saved
+--------------------------

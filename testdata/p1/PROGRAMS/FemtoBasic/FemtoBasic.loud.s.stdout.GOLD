@@ -1,0 +1,33 @@
+CON, Demo, -1
+CON, Proto, 0
+CON, Hydra, 0
+CON, version, 3
+CON, release, 9
+CON, testLevel, 0
+CON, progsize, 8192
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _stack, 100
+CON, dspPins, 16
+CON, keyPins, 26
+CON, spiDO, 0
+CON, spiClk, 1
+CON, spiDI, 2
+CON, spiCS, 3
+CON, bspKey, 200
+CON, breakKey, 203
+CON, backspace, 8
+CON, fReturn, 13
+CON, fLinefeed, 10
+CON, fEof, -1
+CON, maxstack, 20
+CON, linelen, 256
+CON, quote, 34
+CON, caseBit, -33
+CON, _free, 2871
+CON, userPtr, 29472
+PUB, main, 0, 0
+PARAM, dumpMemory, pin, 1, 0
+PARAM, dumpMemory, addr, 1, 1
+PARAM, dumpMemory, size, 1, 2
+PUB, dumpMemory, 1, 3

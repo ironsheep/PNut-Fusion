@@ -1,0 +1,27 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, soh, 1
+CON, stx, 2
+CON, etx, 3
+CON, eot, 4
+CON, ack, 6
+CON, nak, 21
+CON, syn, 22
+CON, LcdPin, 24
+CON, LcdLines, 4
+CON, LcdBaud, 19200
+CON, LcdOn, 1
+CON, LcdOff, 0
+CON, ATxPin, 8
+CON, ARxPin, 9
+CON, ARtsPin, 10
+CON, BTxPin, 7
+CON, BRxPin, 6
+CON, BRtsPin, 5
+CON, MaxPacketSize, 60
+CON, TimeOutMs, 5000
+CON, PstBaud, 115200
+CON, SureBaud, 19200
+CON, Sure, 0
+CON, Term, 1
+PUB, Start, 0, 0

@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+sdspiFemto.getControl
+sdspiFemto.setControl
+fsrwFemto.stop
+fsrwFemto.stopSDCard
+fsrwFemto.readSDCard
+fsrwFemto.writeSDCard
+fsrwFemto.hex
+fsrwFemto.bin
+fsrwFemto.setdate
+fsrwFemto.get_filesize
+fsrwFemto.pputs
+fsrwFemto.seek
+fsrwFemto.tell
+fsrwFemto.getclustersize
+fsrwFemto.getclustercount
+vga_Drive.videoCog
+vga_Drive.bin
+comboKeyboard.peekkey
+comboKeyboard.newkey
+comboKeyboard.gotkey
+comboKeyboard.keystate
+---------------
+   21 methods removed
+    0 objects removed
+  444 bytes saved
+--------------------------

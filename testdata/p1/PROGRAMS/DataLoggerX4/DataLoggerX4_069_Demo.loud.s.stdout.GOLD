@@ -1,0 +1,39 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, trigmask, 4
+CON, trigstate, 4
+CON, trigdelay, 5
+CON, cyclesx4, 0
+CON, samples, 470
+CON, showclocks, -1
+CON, bmask, 0
+CON, bstate, 1
+CON, bdelay, 2
+CON, bcycles, 3
+CON, bsize, 4
+CON, bdata, 5
+PUB, Main, 0, 0
+PUB, StartDataLogger, 1, 0
+PUB, StopDataLogger, 2, 0
+PUB, DisplayInterleave, 3, 0
+PUB, DisplaySequential, 4, 0
+PUB, DisplayIntClocks, 5, 0
+PUB, DisplaySeqClocks, 6, 0
+PUB, DisplayClocksBOF, 7, 0
+PARAM, DisplayClocksHDR, inc, 8, 0
+PARAM, DisplayClocksHDR, siz, 8, 1
+PUB, DisplayClocksHDR, 8, 2
+PARAM, DisplayClocksBOL, j, 9, 0
+PUB, DisplayClocksBOL, 9, 1
+PARAM, DisplayClocks, i, 10, 0
+PARAM, DisplayClocks, data, 10, 1
+PARAM, DisplayClocks, p, 10, 2
+PUB, DisplayClocks, 10, 3
+PUB, DisplayClocksEOL, 11, 0
+PUB, DisplayClocksEOF, 12, 0
+PARAM, DisplayLine, i, 13, 0
+PARAM, DisplayLine, data, 13, 1
+PUB, DisplayLine, 13, 2
+PUB, DisplayCogs, 14, 0
+PARAM, WaitUS, DelayUS, 15, 0
+PUB, WaitUS, 15, 1

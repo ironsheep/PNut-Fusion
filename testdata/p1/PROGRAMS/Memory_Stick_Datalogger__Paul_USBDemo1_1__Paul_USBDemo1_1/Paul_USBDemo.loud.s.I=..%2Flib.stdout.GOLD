@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, clk_freq, 80000000
+CON, rxUSB, 10
+CON, txUSB, 11
+CON, LF, 10
+CON, CR, 13
+PUB, main, 0, 0

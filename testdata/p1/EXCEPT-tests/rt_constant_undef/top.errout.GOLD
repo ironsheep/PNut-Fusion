@@ -1,0 +1,4 @@
+top.spin(4:17) : error : Undefined symbol
+Line:
+  x := constant(foo1)
+Offending Item: foo1

@@ -1,0 +1,15 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, PULSE_HIGH_US, 5
+CON, PULSE_LOW_US, 5
+CON, DELAY_US, 20
+PARAM, Start, firstpin, 0, 0
+PARAM, Start, delay_requests_us, 0, 1
+PUB, Start, 0, 2
+PUB, Stop, 1, 0
+PUB, get_Data1, 2, 0
+PUB, get_Data2, 3, 0
+PUB, get_RightX, 4, 0
+PUB, get_RightY, 5, 0
+PUB, get_LeftX, 6, 0
+PUB, get_LeftY, 7, 0

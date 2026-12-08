@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+FloatMath.FTrunc
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FDiv
+iLoadMini.SetParam
+iLoadMini.SetTare
+iLoadMini.GetLoad
+---------------
+    7 methods removed
+    0 objects removed
+  260 bytes saved
+--------------------------

@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Expected an expression term
+Line:
+  spr[zz] := 1
+Offending Item: zz

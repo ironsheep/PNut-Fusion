@@ -1,0 +1,494 @@
+CON, SG2CpuPinRx, 3
+CON, SG2CpuPinTx, 4
+CON, SG2CpuPinRes, 5
+CON, SG2CpuBaudRate, 128000
+CON, Lcd160x120, 0
+CON, Lcd320x240, 1
+CON, Lcd480x320, 2
+CON, Lcd480x272, 3
+CON, Lcd800x480, 4
+CON, LcdType, 1
+CON, LandscapeXMax, 319
+CON, LandscapeYMax, 239
+CON, PortraitXMax, 239
+CON, PortraitYMax, 319
+CON, AllOrientationsMax, 239
+CON, OrientationHorizontalRight, 0
+CON, OrientationVerticalBottom, 1
+CON, OrientationHorizontalLeft, 2
+CON, OrientationVerticalTop, 3
+CON, SleepOff, 0
+CON, SleepOn, 1
+CON, CalibratePerform, 67
+CON, CalibrateSaveValues, 83
+CON, CalibrateDeleteValues, 68
+CON, FillModeUnfilled, 0
+CON, FillModeFilled, 1
+CON, DirectionHorizontal, 0
+CON, DirectionVertical, 1
+CON, QuadrantNorthEast, 1
+CON, QuadrantNorthWest, 2
+CON, QuadrantSouthWest, 3
+CON, QuadrantSouthEast, 4
+CON, StringMaxChars, 5000
+CON, ScaleFactor1_1, 0
+CON, ScaleFactor1_2, 1
+CON, ScaleFactor1_4, 2
+CON, ScaleFactor1_8, 3
+CON, AudioDacOff, 0
+CON, AudioDacOn, 1
+CON, AudioBoostOff, 0
+CON, AudioBoostOn, 1
+CON, TouchIconNone, 78
+CON, TouchIconHome, 72
+CON, TouchIconMessage, 77
+CON, TouchIconBook, 66
+CON, TouchIconPhone, 80
+CON, TouchIconSong, 83
+CON, FileDirNameMaxChars, 250
+CON, FileOpenModeReadOnly, 1
+CON, FileOpenModeWriteOnly, 2
+CON, FileOpenModeReadWrite, 3
+CON, FileStatusOk, 0
+CON, FileStatusDiskError, 1
+CON, FileStatusInternalError, 2
+CON, FileStatusNotReady, 3
+CON, FileStatusNoFile, 4
+CON, FileStatusNoPath, 5
+CON, FileStatusInvalidName, 6
+CON, FileStatusDenied, 7
+CON, FileStatusExists, 8
+CON, FileStatusInvalidObject, 9
+CON, FileStatusWriteProtected, 10
+CON, FileStatusInvalidDrive, 11
+CON, FileStatusNotEnabled, 12
+CON, FileStatusNoFileSystem, 13
+CON, FileStatusNotEnoughMemory, 17
+CON, FileStatusTooManyOpenFiles, 18
+CON, FileStatusInvalidParameter, 19
+CON, FatAttribReadOnly, 1
+CON, FatAttribHiddenFile, 2
+CON, FatAttribSystem, 4
+CON, FatAttribVolumeLabel, 8
+CON, FatAttribDirectory, 16
+CON, FatAttribArchive, 32
+CON, ObjectStateInactive, 0
+CON, ObjectStateActive, 1
+CON, ObjectHorizontal, 0
+CON, ObjectVertical, 1
+CON, ObjectWindowUnselectedTrans, 0
+CON, ObjectWindowSelectedTrans, 1
+CON, ObjectWindowSelectedGray, 2
+CON, ObjectWindowSelectedWhite, 3
+PARAM, SG2DisplayStartup, init_error_checking, 0, 0
+PUB, SG2DisplayStartup, 0, 1
+PUB, DisplaySetErrorCheckingOff, 1, 0
+PUB, DisplaySetErrorCheckingOn, 2, 0
+PUB, SG2EraseScreen, 3, 0
+PARAM, SG2SetEraseBackgroundColour, red8, 4, 0
+PARAM, SG2SetEraseBackgroundColour, green8, 4, 1
+PARAM, SG2SetEraseBackgroundColour, blue8, 4, 2
+PUB, SG2SetEraseBackgroundColour, 4, 3
+PARAM, SG2DisplayOrientation, orientation_mode, 5, 0
+PUB, SG2DisplayOrientation, 5, 1
+PARAM, SG2DisplayBrightness, brightness, 6, 0
+PUB, SG2DisplayBrightness, 6, 1
+PARAM, SG2Sleep, sleep_mode, 7, 0
+PUB, SG2Sleep, 7, 1
+PARAM, SG2CalibrateTouch, calibrate_mode, 8, 0
+PUB, SG2CalibrateTouch, 8, 1
+PUB, SG2SoftwareReset, 9, 0
+PARAM, SG2PutPixel, x, 10, 0
+PARAM, SG2PutPixel, y, 10, 1
+PARAM, SG2PutPixel, red8, 10, 2
+PARAM, SG2PutPixel, green8, 10, 3
+PARAM, SG2PutPixel, blue8, 10, 4
+PUB, SG2PutPixel, 10, 5
+PARAM, SG2DrawLine, x1, 11, 0
+PARAM, SG2DrawLine, y1, 11, 1
+PARAM, SG2DrawLine, x2, 11, 2
+PARAM, SG2DrawLine, y2, 11, 3
+PARAM, SG2DrawLine, red8, 11, 4
+PARAM, SG2DrawLine, green8, 11, 5
+PARAM, SG2DrawLine, blue8, 11, 6
+PUB, SG2DrawLine, 11, 7
+PARAM, SG2DrawRectangle, x1, 12, 0
+PARAM, SG2DrawRectangle, y1, 12, 1
+PARAM, SG2DrawRectangle, x2, 12, 2
+PARAM, SG2DrawRectangle, y2, 12, 3
+PARAM, SG2DrawRectangle, red8, 12, 4
+PARAM, SG2DrawRectangle, green8, 12, 5
+PARAM, SG2DrawRectangle, blue8, 12, 6
+PARAM, SG2DrawRectangle, fill_mode, 12, 7
+PUB, SG2DrawRectangle, 12, 8
+PARAM, SG2DrawRoundRectangle, x1, 13, 0
+PARAM, SG2DrawRoundRectangle, y1, 13, 1
+PARAM, SG2DrawRoundRectangle, x2, 13, 2
+PARAM, SG2DrawRoundRectangle, y2, 13, 3
+PARAM, SG2DrawRoundRectangle, radius, 13, 4
+PARAM, SG2DrawRoundRectangle, red8, 13, 5
+PARAM, SG2DrawRoundRectangle, green8, 13, 6
+PARAM, SG2DrawRoundRectangle, blue8, 13, 7
+PARAM, SG2DrawRoundRectangle, fill_mode, 13, 8
+PUB, SG2DrawRoundRectangle, 13, 9
+PARAM, SG2DrawGradientRectangle, x1, 14, 0
+PARAM, SG2DrawGradientRectangle, y1, 14, 1
+PARAM, SG2DrawGradientRectangle, x2, 14, 2
+PARAM, SG2DrawGradientRectangle, y2, 14, 3
+PARAM, SG2DrawGradientRectangle, red8_start, 14, 4
+PARAM, SG2DrawGradientRectangle, green8_start, 14, 5
+PARAM, SG2DrawGradientRectangle, blue8_start, 14, 6
+PARAM, SG2DrawGradientRectangle, red8_end, 14, 7
+PARAM, SG2DrawGradientRectangle, green8_end, 14, 8
+PARAM, SG2DrawGradientRectangle, blue8_end, 14, 9
+PARAM, SG2DrawGradientRectangle, direction, 14, 10
+PUB, SG2DrawGradientRectangle, 14, 11
+PARAM, SG2DrawArc, x, 15, 0
+PARAM, SG2DrawArc, y, 15, 1
+PARAM, SG2DrawArc, x_radius, 15, 2
+PARAM, SG2DrawArc, y_radius, 15, 3
+PARAM, SG2DrawArc, quadrant, 15, 4
+PARAM, SG2DrawArc, red8, 15, 5
+PARAM, SG2DrawArc, green8, 15, 6
+PARAM, SG2DrawArc, blue8, 15, 7
+PARAM, SG2DrawArc, fill_mode, 15, 8
+PUB, SG2DrawArc, 15, 9
+PARAM, SG2DrawCircle, x, 16, 0
+PARAM, SG2DrawCircle, y, 16, 1
+PARAM, SG2DrawCircle, radius, 16, 2
+PARAM, SG2DrawCircle, red8, 16, 3
+PARAM, SG2DrawCircle, green8, 16, 4
+PARAM, SG2DrawCircle, blue8, 16, 5
+PARAM, SG2DrawCircle, fill_mode, 16, 6
+PUB, SG2DrawCircle, 16, 7
+PARAM, SG2DrawEllipse, x, 17, 0
+PARAM, SG2DrawEllipse, y, 17, 1
+PARAM, SG2DrawEllipse, x_radius, 17, 2
+PARAM, SG2DrawEllipse, y_radius, 17, 3
+PARAM, SG2DrawEllipse, red8, 17, 4
+PARAM, SG2DrawEllipse, green8, 17, 5
+PARAM, SG2DrawEllipse, blue8, 17, 6
+PARAM, SG2DrawEllipse, fill_mode, 17, 7
+PUB, SG2DrawEllipse, 17, 8
+PARAM, SG2DrawTriangle, x1, 18, 0
+PARAM, SG2DrawTriangle, y1, 18, 1
+PARAM, SG2DrawTriangle, x2, 18, 2
+PARAM, SG2DrawTriangle, y2, 18, 3
+PARAM, SG2DrawTriangle, x3, 18, 4
+PARAM, SG2DrawTriangle, y3, 18, 5
+PARAM, SG2DrawTriangle, red8, 18, 6
+PARAM, SG2DrawTriangle, green8, 18, 7
+PARAM, SG2DrawTriangle, blue8, 18, 8
+PARAM, SG2DrawTriangle, fill_mode, 18, 9
+PUB, SG2DrawTriangle, 18, 10
+PARAM, SG2PutLetter, x, 19, 0
+PARAM, SG2PutLetter, y, 19, 1
+PARAM, SG2PutLetter, letter, 19, 2
+PARAM, SG2PutLetter, x_updated_ptr, 19, 3
+PUB, SG2PutLetter, 19, 4
+PARAM, SG2DisplayNumber, x, 20, 0
+PARAM, SG2DisplayNumber, y, 20, 1
+PARAM, SG2DisplayNumber, number, 20, 2
+PUB, SG2DisplayNumber, 20, 3
+PARAM, SG2DisplayString, x1, 21, 0
+PARAM, SG2DisplayString, y1, 21, 1
+PARAM, SG2DisplayString, x2, 21, 2
+PARAM, SG2DisplayString, y2, 21, 3
+PARAM, SG2DisplayString, str, 21, 4
+PARAM, SG2DisplayString, num_printed_ptr, 21, 5
+PUB, SG2DisplayString, 21, 6
+PARAM, SG2DisplayStringSD, x1, 22, 0
+PARAM, SG2DisplayStringSD, y1, 22, 1
+PARAM, SG2DisplayStringSD, x2, 22, 2
+PARAM, SG2DisplayStringSD, y2, 22, 3
+PARAM, SG2DisplayStringSD, start_char, 22, 4
+PARAM, SG2DisplayStringSD, num_chars, 22, 5
+PARAM, SG2DisplayStringSD, filename, 22, 6
+PARAM, SG2DisplayStringSD, num_printed_ptr, 22, 7
+PUB, SG2DisplayStringSD, 22, 8
+PARAM, SG2SetTextFontColour, red8, 23, 0
+PARAM, SG2SetTextFontColour, green8, 23, 1
+PARAM, SG2SetTextFontColour, blue8, 23, 2
+PUB, SG2SetTextFontColour, 23, 3
+PARAM, SG2SetTextBackgroundColour, red8, 24, 0
+PARAM, SG2SetTextBackgroundColour, green8, 24, 1
+PARAM, SG2SetTextBackgroundColour, blue8, 24, 2
+PUB, SG2SetTextBackgroundColour, 24, 3
+PARAM, SG2SetTextFontSize, size, 25, 0
+PUB, SG2SetTextFontSize, 25, 1
+PARAM, SG2SetTextBackgroundMode, fill_mode, 26, 0
+PUB, SG2SetTextBackgroundMode, 26, 1
+PARAM, SG2DrawImage, x1, 27, 0
+PARAM, SG2DrawImage, y1, 27, 1
+PARAM, SG2DrawImage, x2, 27, 2
+PARAM, SG2DrawImage, y2, 27, 3
+PARAM, SG2DrawImage, pixel_array_ptr, 27, 4
+PUB, SG2DrawImage, 27, 5
+PARAM, SG2ImageBMPSD, x, 28, 0
+PARAM, SG2ImageBMPSD, y, 28, 1
+PARAM, SG2ImageBMPSD, filename, 28, 2
+PUB, SG2ImageBMPSD, 28, 3
+PARAM, SG2ImageJPGSD, x, 29, 0
+PARAM, SG2ImageJPGSD, y, 29, 1
+PARAM, SG2ImageJPGSD, scale_factor, 29, 2
+PARAM, SG2ImageJPGSD, filename, 29, 3
+PUB, SG2ImageJPGSD, 29, 4
+PARAM, SG2ReadMemoryImage, x1, 30, 0
+PARAM, SG2ReadMemoryImage, y1, 30, 1
+PARAM, SG2ReadMemoryImage, x2, 30, 2
+PARAM, SG2ReadMemoryImage, y2, 30, 3
+PARAM, SG2ReadMemoryImage, pixel_array_ptr, 30, 4
+PUB, SG2ReadMemoryImage, 30, 5
+PUB, SG2ScreenshotBMP, 31, 0
+PARAM, SG2AllocateVideoSD, filename, 32, 0
+PARAM, SG2AllocateVideoSD, width_ptr, 32, 1
+PARAM, SG2AllocateVideoSD, height_ptr, 32, 2
+PARAM, SG2AllocateVideoSD, frames_per_sec_ptr, 32, 3
+PARAM, SG2AllocateVideoSD, num_frames_ptr, 32, 4
+PUB, SG2AllocateVideoSD, 32, 5
+PARAM, SG2PlayVideoSD, x, 33, 0
+PARAM, SG2PlayVideoSD, y, 33, 1
+PARAM, SG2PlayVideoSD, num_frames_to_play, 33, 2
+PUB, SG2PlayVideoSD, 33, 3
+PARAM, SG2SetFrameVideoSD, start_frame, 34, 0
+PUB, SG2SetFrameVideoSD, 34, 1
+PUB, SG2DeallocateVideoSD, 35, 0
+PARAM, SG2SetAudioDacState, audio_dac_state, 36, 0
+PUB, SG2SetAudioDacState, 36, 1
+PARAM, SG2PlayWAVFile, filename, 37, 0
+PARAM, SG2PlayWAVFile, duration_ptr, 37, 1
+PUB, SG2PlayWAVFile, 37, 2
+PUB, SG2PauseWAVFile, 38, 0
+PARAM, SG2AdvanceWAVFile, seconds, 39, 0
+PUB, SG2AdvanceWAVFile, 39, 1
+PUB, SG2StopWAVFile, 40, 0
+PARAM, SG2SetAudioVolume, volume, 41, 0
+PUB, SG2SetAudioVolume, 41, 1
+PARAM, SG2GetWAVPlayState, play_state_ptr, 42, 0
+PUB, SG2GetWAVPlayState, 42, 1
+PARAM, SG2SetAudioBoostState, audio_boost_state, 43, 0
+PUB, SG2SetAudioBoostState, 43, 1
+PARAM, SG2GetTouchscreen, x_ptr, 44, 0
+PARAM, SG2GetTouchscreen, y_ptr, 44, 1
+PUB, SG2GetTouchscreen, 44, 2
+PARAM, SG2GetTouchIcons, icon_ptr, 45, 0
+PUB, SG2GetTouchIcons, 45, 1
+PARAM, SG2FatGetNumDirsFiles, num_dirs_ptr, 46, 0
+PARAM, SG2FatGetNumDirsFiles, num_files_ptr, 46, 1
+PARAM, SG2FatGetNumDirsFiles, file_status_ptr, 46, 2
+PUB, SG2FatGetNumDirsFiles, 46, 3
+PARAM, SG2FatGetFileName, item_num, 47, 0
+PARAM, SG2FatGetFileName, filename_ptr, 47, 1
+PARAM, SG2FatGetFileName, file_status_ptr, 47, 2
+PUB, SG2FatGetFileName, 47, 3
+PARAM, SG2FatGetDirName, item_num, 48, 0
+PARAM, SG2FatGetDirName, dirname_ptr, 48, 1
+PARAM, SG2FatGetDirName, file_status_ptr, 48, 2
+PUB, SG2FatGetDirName, 48, 3
+PARAM, SG2FatGetDirPath, dir_path_name_ptr, 49, 0
+PARAM, SG2FatGetDirPath, file_status_ptr, 49, 1
+PUB, SG2FatGetDirPath, 49, 2
+PARAM, SG2FatNewDir, dirname, 50, 0
+PARAM, SG2FatNewDir, file_status_ptr, 50, 1
+PUB, SG2FatNewDir, 50, 2
+PARAM, SG2FatNewFile, filename, 51, 0
+PARAM, SG2FatNewFile, file_status_ptr, 51, 1
+PUB, SG2FatNewFile, 51, 2
+PARAM, SG2FatOpenDir, dirname, 52, 0
+PARAM, SG2FatOpenDir, file_status_ptr, 52, 1
+PUB, SG2FatOpenDir, 52, 2
+PARAM, SG2FatOpenFile, workspace_block_num, 53, 0
+PARAM, SG2FatOpenFile, open_mode, 53, 1
+PARAM, SG2FatOpenFile, filename, 53, 2
+PARAM, SG2FatOpenFile, file_status_ptr, 53, 3
+PUB, SG2FatOpenFile, 53, 4
+PARAM, SG2FatReadFile, workspace_block_num, 54, 0
+PARAM, SG2FatReadFile, num_bytes_to_read, 54, 1
+PARAM, SG2FatReadFile, buffer_ptr, 54, 2
+PARAM, SG2FatReadFile, num_bytes_read_ptr, 54, 3
+PARAM, SG2FatReadFile, file_status_ptr, 54, 4
+PUB, SG2FatReadFile, 54, 5
+PARAM, SG2FatReadFileLong, workspace_block_num, 55, 0
+PARAM, SG2FatReadFileLong, long_buf_ptr, 55, 1
+PARAM, SG2FatReadFileLong, num_bytes_read_ptr, 55, 2
+PARAM, SG2FatReadFileLong, file_status_ptr, 55, 3
+PUB, SG2FatReadFileLong, 55, 4
+PARAM, SG2FatReadFileLongAtPos, workspace_block_num, 56, 0
+PARAM, SG2FatReadFileLongAtPos, long_buf_ptr, 56, 1
+PARAM, SG2FatReadFileLongAtPos, position, 56, 2
+PARAM, SG2FatReadFileLongAtPos, num_bytes_read_ptr, 56, 3
+PARAM, SG2FatReadFileLongAtPos, file_status_ptr, 56, 4
+PUB, SG2FatReadFileLongAtPos, 56, 5
+PARAM, SG2FatWriteFile, workspace_block_num, 57, 0
+PARAM, SG2FatWriteFile, num_bytes_to_write, 57, 1
+PARAM, SG2FatWriteFile, buffer_ptr, 57, 2
+PARAM, SG2FatWriteFile, num_bytes_wrote_ptr, 57, 3
+PARAM, SG2FatWriteFile, file_status_ptr, 57, 4
+PUB, SG2FatWriteFile, 57, 5
+PARAM, SG2FatWriteFileLong, workspace_block_num, 58, 0
+PARAM, SG2FatWriteFileLong, long_buf_ptr, 58, 1
+PARAM, SG2FatWriteFileLong, num_bytes_wrote_ptr, 58, 2
+PARAM, SG2FatWriteFileLong, file_status_ptr, 58, 3
+PUB, SG2FatWriteFileLong, 58, 4
+PARAM, SG2FatWriteFileLongAtPos, workspace_block_num, 59, 0
+PARAM, SG2FatWriteFileLongAtPos, long_buf_ptr, 59, 1
+PARAM, SG2FatWriteFileLongAtPos, position, 59, 2
+PARAM, SG2FatWriteFileLongAtPos, num_bytes_wrote_ptr, 59, 3
+PARAM, SG2FatWriteFileLongAtPos, file_status_ptr, 59, 4
+PUB, SG2FatWriteFileLongAtPos, 59, 5
+PARAM, SG2FatSetFilePointer, workspace_block_num, 60, 0
+PARAM, SG2FatSetFilePointer, position, 60, 1
+PARAM, SG2FatSetFilePointer, file_status_ptr, 60, 2
+PUB, SG2FatSetFilePointer, 60, 3
+PARAM, SG2FatGetFilePointer, workspace_block_num, 61, 0
+PARAM, SG2FatGetFilePointer, position_ptr, 61, 1
+PARAM, SG2FatGetFilePointer, file_status_ptr, 61, 2
+PUB, SG2FatGetFilePointer, 61, 3
+PARAM, SG2FatSaveFile, workspace_block_num, 62, 0
+PARAM, SG2FatSaveFile, file_status_ptr, 62, 1
+PUB, SG2FatSaveFile, 62, 2
+PARAM, SG2FatTestFileError, workspace_block_num, 63, 0
+PARAM, SG2FatTestFileError, result_ptr, 63, 1
+PARAM, SG2FatTestFileError, file_status_ptr, 63, 2
+PUB, SG2FatTestFileError, 63, 3
+PARAM, SG2FatTestFileEOF, workspace_block_num, 64, 0
+PARAM, SG2FatTestFileEOF, result_ptr, 64, 1
+PARAM, SG2FatTestFileEOF, file_status_ptr, 64, 2
+PUB, SG2FatTestFileEOF, 64, 3
+PARAM, SG2FatCloseFile, workspace_block_num, 65, 0
+PARAM, SG2FatCloseFile, file_status_ptr, 65, 1
+PUB, SG2FatCloseFile, 65, 2
+PARAM, SG2FatTruncateFile, workspace_block_num, 66, 0
+PARAM, SG2FatTruncateFile, file_status_ptr, 66, 1
+PUB, SG2FatTruncateFile, 66, 2
+PARAM, SG2FatEraseDirFile, name, 67, 0
+PARAM, SG2FatEraseDirFile, file_status_ptr, 67, 1
+PUB, SG2FatEraseDirFile, 67, 2
+PARAM, SG2FatRenameOrMoveDirFile, oldname, 68, 0
+PARAM, SG2FatRenameOrMoveDirFile, newname, 68, 1
+PARAM, SG2FatRenameOrMoveDirFile, file_status_ptr, 68, 2
+PUB, SG2FatRenameOrMoveDirFile, 68, 3
+PARAM, SG2FatSetDirFileTimeDate, hour, 69, 0
+PARAM, SG2FatSetDirFileTimeDate, minute, 69, 1
+PARAM, SG2FatSetDirFileTimeDate, second, 69, 2
+PARAM, SG2FatSetDirFileTimeDate, day, 69, 3
+PARAM, SG2FatSetDirFileTimeDate, month, 69, 4
+PARAM, SG2FatSetDirFileTimeDate, year, 69, 5
+PARAM, SG2FatSetDirFileTimeDate, name, 69, 6
+PARAM, SG2FatSetDirFileTimeDate, file_status_ptr, 69, 7
+PUB, SG2FatSetDirFileTimeDate, 69, 8
+PARAM, SG2FatGetDirFileTimeDate, name, 70, 0
+PARAM, SG2FatGetDirFileTimeDate, hour_ptr, 70, 1
+PARAM, SG2FatGetDirFileTimeDate, minute_ptr, 70, 2
+PARAM, SG2FatGetDirFileTimeDate, second_ptr, 70, 3
+PARAM, SG2FatGetDirFileTimeDate, day_ptr, 70, 4
+PARAM, SG2FatGetDirFileTimeDate, month_ptr, 70, 5
+PARAM, SG2FatGetDirFileTimeDate, year_ptr, 70, 6
+PARAM, SG2FatGetDirFileTimeDate, file_status_ptr, 70, 7
+PUB, SG2FatGetDirFileTimeDate, 70, 8
+PARAM, SG2FatGetDirFileSize, name, 71, 0
+PARAM, SG2FatGetDirFileSize, size_ptr, 71, 1
+PARAM, SG2FatGetDirFileSize, file_status_ptr, 71, 2
+PUB, SG2FatGetDirFileSize, 71, 3
+PARAM, SG2FatGetDirFileAttribute, name, 72, 0
+PARAM, SG2FatGetDirFileAttribute, attribute_ptr, 72, 1
+PARAM, SG2FatGetDirFileAttribute, file_status_ptr, 72, 2
+PUB, SG2FatGetDirFileAttribute, 72, 3
+PARAM, SG2FatGetFreeTotalSpace, free_space_ptr, 73, 0
+PARAM, SG2FatGetFreeTotalSpace, total_space_ptr, 73, 1
+PARAM, SG2FatGetFreeTotalSpace, file_status_ptr, 73, 2
+PUB, SG2FatGetFreeTotalSpace, 73, 3
+PARAM, SG2RtcSetup, status_ptr, 74, 0
+PUB, SG2RtcSetup, 74, 1
+PARAM, SG2RtcGetTimeDate, hour_ptr, 75, 0
+PARAM, SG2RtcGetTimeDate, minute_ptr, 75, 1
+PARAM, SG2RtcGetTimeDate, second_ptr, 75, 2
+PARAM, SG2RtcGetTimeDate, day_ptr, 75, 3
+PARAM, SG2RtcGetTimeDate, month_ptr, 75, 4
+PARAM, SG2RtcGetTimeDate, year_ptr, 75, 5
+PUB, SG2RtcGetTimeDate, 75, 6
+PARAM, SG2RtcSetTimeDate, hour, 76, 0
+PARAM, SG2RtcSetTimeDate, minute, 76, 1
+PARAM, SG2RtcSetTimeDate, second, 76, 2
+PARAM, SG2RtcSetTimeDate, day, 76, 3
+PARAM, SG2RtcSetTimeDate, month, 76, 4
+PARAM, SG2RtcSetTimeDate, year, 76, 5
+PUB, SG2RtcSetTimeDate, 76, 6
+PUB, SG2FlashClearBuffer, 77, 0
+PARAM, SG2FlashReadBuffer, buffer_addr, 78, 0
+PARAM, SG2FlashReadBuffer, num_bytes_to_read, 78, 1
+PARAM, SG2FlashReadBuffer, buffer_ptr, 78, 2
+PARAM, SG2FlashReadBuffer, num_bytes_read_ptr, 78, 3
+PUB, SG2FlashReadBuffer, 78, 4
+PARAM, SG2FlashWriteBuffer, buffer_addr, 79, 0
+PARAM, SG2FlashWriteBuffer, num_bytes_to_write, 79, 1
+PARAM, SG2FlashWriteBuffer, buffer_ptr, 79, 2
+PARAM, SG2FlashWriteBuffer, num_bytes_wrote_ptr, 79, 3
+PUB, SG2FlashWriteBuffer, 79, 4
+PARAM, SG2FlashFillBufferFromPage, page_num, 80, 0
+PUB, SG2FlashFillBufferFromPage, 80, 1
+PARAM, SG2FlashSaveBufferToPage, page_num, 81, 0
+PUB, SG2FlashSaveBufferToPage, 81, 1
+PARAM, SG2FlashErasePage, page_num, 82, 0
+PUB, SG2FlashErasePage, 82, 1
+PARAM, SG2FlashCompareBufferToPage, page_num, 83, 0
+PARAM, SG2FlashCompareBufferToPage, result_ptr, 83, 1
+PUB, SG2FlashCompareBufferToPage, 83, 2
+PARAM, SG2ObjectCheckbox, x, 84, 0
+PARAM, SG2ObjectCheckbox, y, 84, 1
+PARAM, SG2ObjectCheckbox, size, 84, 2
+PARAM, SG2ObjectCheckbox, active_state, 84, 3
+PUB, SG2ObjectCheckbox, 84, 4
+PARAM, SG2ObjectButton, x1, 85, 0
+PARAM, SG2ObjectButton, y1, 85, 1
+PARAM, SG2ObjectButton, x2, 85, 2
+PARAM, SG2ObjectButton, y2, 85, 3
+PARAM, SG2ObjectButton, active_state, 85, 4
+PARAM, SG2ObjectButton, text, 85, 5
+PUB, SG2ObjectButton, 85, 6
+PARAM, SG2ObjectSwitch, x, 86, 0
+PARAM, SG2ObjectSwitch, y, 86, 1
+PARAM, SG2ObjectSwitch, size, 86, 2
+PARAM, SG2ObjectSwitch, active_state, 86, 3
+PUB, SG2ObjectSwitch, 86, 4
+PARAM, SG2ObjectProgressBar, x1, 87, 0
+PARAM, SG2ObjectProgressBar, y1, 87, 1
+PARAM, SG2ObjectProgressBar, x2, 87, 2
+PARAM, SG2ObjectProgressBar, y2, 87, 3
+PARAM, SG2ObjectProgressBar, percent, 87, 4
+PUB, SG2ObjectProgressBar, 87, 5
+PARAM, SG2ObjectScrollBar, x1, 88, 0
+PARAM, SG2ObjectScrollBar, y1, 88, 1
+PARAM, SG2ObjectScrollBar, x2, 88, 2
+PARAM, SG2ObjectScrollBar, y2, 88, 3
+PARAM, SG2ObjectScrollBar, bar_position, 88, 4
+PARAM, SG2ObjectScrollBar, divisions, 88, 5
+PARAM, SG2ObjectScrollBar, orientation, 88, 6
+PARAM, SG2ObjectScrollBar, active_state, 88, 7
+PUB, SG2ObjectScrollBar, 88, 8
+PARAM, SG2ObjectSliderBar, x1, 89, 0
+PARAM, SG2ObjectSliderBar, y1, 89, 1
+PARAM, SG2ObjectSliderBar, x2, 89, 2
+PARAM, SG2ObjectSliderBar, y2, 89, 3
+PARAM, SG2ObjectSliderBar, bar_position, 89, 4
+PARAM, SG2ObjectSliderBar, divisions, 89, 5
+PARAM, SG2ObjectSliderBar, orientation, 89, 6
+PUB, SG2ObjectSliderBar, 89, 7
+PARAM, SG2ObjectWindow, x1, 90, 0
+PARAM, SG2ObjectWindow, y1, 90, 1
+PARAM, SG2ObjectWindow, x2, 90, 2
+PARAM, SG2ObjectWindow, y2, 90, 3
+PARAM, SG2ObjectWindow, text_size, 90, 4
+PARAM, SG2ObjectWindow, win_type, 90, 5
+PARAM, SG2ObjectWindow, text, 90, 6
+PUB, SG2ObjectWindow, 90, 7
+PARAM, Red8Blue8Green8_To_Rgb565, red8, 91, 0
+PARAM, Red8Blue8Green8_To_Rgb565, green8, 91, 1
+PARAM, Red8Blue8Green8_To_Rgb565, blue8, 91, 2
+PUB, Red8Blue8Green8_To_Rgb565, 91, 3
+PARAM, Rgb565_To_Red8, rgb565, 92, 0
+PUB, Rgb565_To_Red8, 92, 1
+PARAM, Rgb565_To_Green8, rgb565, 93, 0
+PUB, Rgb565_To_Green8, 93, 1
+PARAM, Rgb565_To_Blue8, rgb565, 94, 0
+PUB, Rgb565_To_Blue8, 94, 1

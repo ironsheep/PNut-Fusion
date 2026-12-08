@@ -1,0 +1,20 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 6000000
+CON, offset, 16384
+PUB, go, 0, 0
+PUB, start_block_layer, 1, 0
+PUB, stop_block_layer, 2, 0
+PUB, start, 3, 0
+PARAM, error, s, 4, 0
+PUB, error, 4, 1
+PUB, mounttests, 5, 0
+PUB, dir, 6, 0
+PARAM, showspeed, b, 7, 0
+PUB, showspeed, 7, 1
+PARAM, addspeed, s, 8, 0
+PARAM, addspeed, dur, 8, 1
+PARAM, addspeed, n, 8, 2
+PUB, addspeed, 8, 3
+PUB, showallspeed, 9, 0
+PUB, rawspeed, 10, 0
+PUB, fsrwspeed, 11, 0

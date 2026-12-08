@@ -1,0 +1,4 @@
+PARAM, DOTW, Year, 0, 0
+PARAM, DOTW, Month, 0, 1
+PARAM, DOTW, Day, 0, 2
+PUB, DOTW, 0, 3

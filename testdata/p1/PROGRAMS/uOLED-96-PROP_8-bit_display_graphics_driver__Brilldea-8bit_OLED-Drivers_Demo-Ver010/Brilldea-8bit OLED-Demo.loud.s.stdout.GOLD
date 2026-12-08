@@ -1,0 +1,31 @@
+CON, _clkmode, 520
+CON, _xinfreq, 8000000
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _ON, 1
+CON, _LOW, 0
+CON, _OFF, 0
+CON, _ENABLE, 1
+CON, _DISABLE, 0
+CON, _xpixels, 96
+CON, _ypixels, 64
+CON, _pixelperlong, 4
+CON, _xtiles, 24
+CON, _ytiles, 16
+CON, _screensize, 1536
+CON, _red, 224
+CON, _green, 28
+CON, _blue, 3
+CON, _yellow, 252
+CON, _purple, 227
+CON, _turq, 31
+CON, _white, 255
+CON, _black, 0
+PUB, main, 0, 0
+PUB, splash, 1, 0
+PUB, wipes, 2, 0
+PUB, circles, 3, 0
+PUB, lines, 4, 0
+PUB, colors, 5, 0
+PUB, text, 6, 0

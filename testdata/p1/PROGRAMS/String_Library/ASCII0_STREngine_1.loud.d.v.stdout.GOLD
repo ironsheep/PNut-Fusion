@@ -1,0 +1,558 @@
+Compiling...
+ASCII0_STREngine_1.spin
+Done.
+Program size is 976 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: BUILDSTRING
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: BUILTSTRING
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: BUILDERNUMBER
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: BUILDERFULL
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: STRINGCOMPARECS
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: STRINGCOMPARECI
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: STRINGCOPY
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: STRINGCONCATENATE
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: STRINGTOLOWERCASE
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: STRINGTOUPPERCASE
+TYPE: 53   VALUE: 0000010B (00000004)   NAME: TRIMSTRING
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: TOKENIZESTRING
+TYPE: 53   VALUE: 0000020D (00000004)   NAME: FINDCHARACTER
+TYPE: 53   VALUE: 0000030E (00000004)   NAME: REPLACECHARACTER
+TYPE: 53   VALUE: 0000030F (00000004)   NAME: REPLACEALLCHARACTERS
+TYPE: 53   VALUE: 00000210 (00000004)   NAME: FINDSTRING
+TYPE: 53   VALUE: 00000311 (00000004)   NAME: REPLACESTRING
+TYPE: 53   VALUE: 00000312 (00000004)   NAME: REPLACEALLSTRINGS
+TYPE: 53   VALUE: 00000213 (00000004)   NAME: INTEGERTODECIMAL
+TYPE: 53   VALUE: 00000214 (00000004)   NAME: INTEGERTOHEXADECIMAL
+TYPE: 53   VALUE: 00000215 (00000004)   NAME: INTEGERTOBINARY
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: DECIMALTOINTEGER
+TYPE: 53   VALUE: 00000117 (00000004)   NAME: HEXADECIMALTOINTEGER
+TYPE: 53   VALUE: 00000118 (00000004)   NAME: BINARYTOINTEGER
+TYPE: 53   VALUE: 00000119 (00000005)   NAME: IGNORECASE
+TYPE: 53   VALUE: 0000011A (00000005)   NAME: IGNORESPACE
+TYPE: 53   VALUE: 0000021B (00000005)   NAME: CHECKSIGN
+TYPE: 53   VALUE: 0000031C (00000005)   NAME: CHECKDIGIT
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: TOKENSTRINGPOINTER
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: DECIMALSTRING
+TYPE: 45   VALUE: 0000000C (00000000)   NAME: HEXADECIMALSTRING
+TYPE: 45   VALUE: 00000015 (00000000)   NAME: BINARYSTRING
+TYPE: 45   VALUE: 00000036 (00000000)   NAME: CHARACTERTOSTRINGPOINTER
+TYPE: 45   VALUE: 00000037 (00000000)   NAME: CHARACTERTOSTRING
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RESETSTRING
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OTHERCHARACTERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OTHERCHARACTERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHERETOPUT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: WHERETOGET
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHERETOPUT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: WHERETOGET
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGTOSEARCH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CHARACTERTOFIND
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGTOSEARCH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CHARACTERTOREPLACE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CHARACTERTOREPLACEWITH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGTOSEARCH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CHARACTERTOREPLACE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CHARACTERTOREPLACEWITH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGTOSEARCH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRINGTOFIND
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGTOSEARCH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRINGTOREPLACE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: STRINGTOREPLACEWITH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGTOSEARCH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRINGTOREPLACE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: STRINGTOREPLACEWITH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LENGTH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LENGTH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LENGTH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SIGN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SIGN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SIGN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SIGNADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARACTERS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LOW
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: HIGH
+
+Distilled longs: 0
+
+OBJ bytes: 1341
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 38 01 C0 03 C0 03 1D 00 74 00 00 00 9F 00 00 00   8.......t.......
+0010- A8 00 00 00 AC 00 00 00 B3 00 00 00 C3 00 00 00   ................
+0020- D9 00 00 00 E3 00 00 00 F0 00 00 00 0D 01 00 00   ................
+0030- 2A 01 00 00 59 01 00 00 92 01 00 00 A3 01 00 00   *...Y...........
+0040- B1 01 00 00 BE 01 08 00 EF 01 00 00 08 02 00 00   ................
+0050- 15 02 00 00 6C 02 00 00 9C 02 00 00 BE 02 04 00   ....l...........
+0060- EC 02 04 00 34 03 04 00 60 03 00 00 72 03 00 00   ....4...`...r...
+0070- 94 03 00 00 B4 03 00 00 88 38 0B 06 8B 39 35 37   .........8...957
+0080- 27 18 88 38 64 37 02 FC F0 0A 08 35 8A 38 B2 99   '..8d7.....5.8..
+0090- 39 04 0F 64 88 38 38 FE FB F0 0A 06 64 8A 38 AA   9..d.88.....d.8.
+00A0- 99 39 32 64 FF 8A 38 48 8B 39 33 32 88 38 33 32   .92d..8H.932.832
+00B0- 88 38 38 FE FC 33 32 64 80 6A AE 80 ED 61 66 AE   .88..32d.j...af.
+00C0- 80 60 FF F0 0B 71 32 00 64 80 05 19 00 6A AE 80   .`...q2.d....j..
+00D0- 05 19 ED 61 66 AE 80 60 FF F0 0B 6B 32 64 68 68   ...af..`...k2dhh
+00E0- 16 36 EC 1C 64 33 32 64 64 16 EC 68 68 16 36 EC   .6..d32dd..hh.6.
+00F0- 1C 64 33 32 66 BE 16 08 17 66 A6 80 61 60 38 41   .d32f....f..a`8A
+0100- FE 60 38 5A FD F0 0A 06 60 37 04 EC 64 81 09 69   .`8Z....`7..d..i
+0110- 32 66 BE 16 08 17 66 A6 80 61 60 38 61 FE 60 38   2f....f..a`8a.`8
+0120- 7A FD F0 0A 06 60 37 04 ED 64 81 09 69 32 00 64   z....`7..d..i2.d
+0130- 05 1A 61 60 60 16 36 ED 35 E4 EC 65 39 01 56 64   ..a``.6.5..e9.Vd
+0140- 80 37 02 38 0D 0E 0E 37 04 0D 0A 37 26 0D 06 37   .7.8...7...7&..7
+0150- 02 14 04 08 0C 35 66 BE 81 0C 04 60 32 64 0A 03   .....5f....`2d..
+0160- 64 A9 00 00 A8 00 05 1A AA 00 80 61 A8 00 80 0A   d..........a....
+0170- 24 39 01 8F AA 00 AC 80 37 02 38 0D 0E 09 37 04   $9......7.8...7.
+0180- 0D 05 37 26 0D 01 0C 35 A8 00 36 ED 81 37 02 14   ..7&...5..6..7..
+0190- 04 03 0C 04 57 32 66 BE 16 08 0B 66 A6 80 68 FC   ....W2f....f..h.
+01A0- 0A 02 64 33 09 75 32 00 64 68 05 0D 61 60 0A 04   ..d3.u2.dh..a`..
+01B0- 6C 62 AE 81 32 64 0A 09 00 64 68 6C 05 0E 65 04   lb..2d...dhl..e.
+01C0- 74 32 68 16 71 72 BE 0A 29 66 BE 16 08 24 66 A6   t2h.qr..)f...$f.
+01D0- 80 68 80 FC 0A 1A 35 6D 64 6C 90 68 6C 90 FB 0A   .h....5mdl.hl...
+01E0- 04 34 61 04 05 35 70 6E 02 6E 62 98 0B 02 64 33   .4a..5pn.nb...d3
+01F0- 09 5C 32 00 64 68 05 10 61 60 0A 0F 6C 16 68 16   .\2.dh..a`..l.h.
+0200- E5 08 08 6E AE 80 62 AE 81 09 78 32 64 0A 09 00   ...n..b...x2d...
+0210- 64 68 6C 05 11 65 04 74 32 38 0A 68 38 0A E5 35   dhl..e.t28.h8..5
+0220- E4 ED 69 38 2B 89 02 64 35 F9 0A 04 38 2D 89 02   ..i8+..d5...8-..
+0230- 64 37 1E FC 0A 0A 8B 02 87 82 5E 38 0B 1C 04 18   d7........^8....
+0240- 38 0A 61 64 38 0A F7 E9 38 30 EC 60 99 02 38 0A   8.ad8...80.`..8.
+0250- 66 56 38 0A 36 62 02 6B 88 02 68 99 02 68 9B 02   fV8.6b.k..h..h..
+0260- 33 32 2D 32 31 34 37 34 38 33 36 34 38 4B 41 00   32-2147483648KA.
+0270- 37 22 61 35 39 02 82 64 37 23 E8 38 30 38 39 12   7"a59..d7#.8089.
+0280- 38 41 38 46 12 0F 60 99 0E 37 01 66 42 37 22 35   8A8F..`..7.fB7"5
+0290- 62 02 60 37 02 68 37 02 E5 35 E4 ED 9B 0E 33 32   b.`7.h7..5....32
+02A0- 37 24 61 64 36 E8 38 30 EC 60 99 17 36 66 42 37   7$ad6.80.`..6fB7
+02B0- 24 35 62 02 6E 37 04 68 37 04 E5 35 E4 ED 9B 17   $5b.n7.h7..5....
+02C0- 33 32 00 00 64 05 1A 6B 05 1B 65 64 16 38 0A E5   32..d..k..ed.8..
+02D0- 08 1A 00 64 38 30 38 39 05 1C 0B 02 0B 0E 60 38   ...d8089......`8
+02E0- 0A F4 66 AE 80 37 23 E8 EC 61 09 66 68 62 54 32   ..f..7#..a.fhbT2
+02F0- 00 00 64 05 1A 6B 05 1B 65 64 16 37 02 E5 08 34   ..d..k..ed.7...4
+0300- 00 64 38 30 38 39 05 1C 0B 1C 00 64 38 41 38 46   .d8089.....d8A8F
+0310- 05 1C 00 64 38 61 38 66 05 1C F2 0B 02 0B 15 3B   ...d8a8f.......;
+0320- 90 00 00 00 62 4C 60 37 01 E1 66 AE 80 37 23 E8   ....bL`7..f..7#.
+0330- EC 61 09 4C 68 62 54 32 00 00 64 05 1A 6B 05 1B   .a.LhbT2..d..k..
+0340- 65 64 16 37 04 E5 08 18 00 64 38 30 38 31 05 1C   ed.7.....d8081..
+0350- 0B 02 0B 0C 60 36 E3 66 AE 80 36 E8 EC 61 09 68   ....`6.f..6..a.h
+0360- 68 62 54 32 64 61 64 38 61 FE 64 38 7A FD F0 0A   hbT2dad8a.d8z...
+0370- 04 37 04 62 4D 32 64 61 66 BE 16 08 1A 39 03 91   .7.bM2daf....9..
+0380- 66 A6 80 37 02 38 0D 0E 0B 37 04 0D 07 37 26 0D   f..7.8...7...7&.
+0390- 03 64 33 0C 0C 09 66 32 64 80 38 2D FC 0A 02 34   .d3...f2d.8-...4
+03A0- 61 64 80 38 2B FC 0A 02 36 61 60 60 FF 36 E8 EC   ad.8+...6a``.6..
+03B0- 68 C1 64 60 E9 EC 33 32 64 80 61 68 60 FD 60 6C   h.d`..32d.ah`.`l
+03C0- FD F0 33 32 1E 42 55 49 4C 44 53 54 52 49 4E 47   ..32.BUILDSTRING
+03D0- 01 42 55 49 4C 54 53 54 52 49 4E 47 01 42 55 49   .BUILTSTRING.BUI
+03E0- 4C 44 45 52 4E 55 4D 42 45 52 00 42 55 49 4C 44   LDERNUMBER.BUILD
+03F0- 45 52 46 55 4C 4C 00 53 54 52 49 4E 47 43 4F 4D   ERFULL.STRINGCOM
+0400- 50 41 52 45 43 53 02 53 54 52 49 4E 47 43 4F 4D   PARECS.STRINGCOM
+0410- 50 41 52 45 43 49 02 53 54 52 49 4E 47 43 4F 50   PARECI.STRINGCOP
+0420- 59 02 53 54 52 49 4E 47 43 4F 4E 43 41 54 45 4E   Y.STRINGCONCATEN
+0430- 41 54 45 02 53 54 52 49 4E 47 54 4F 4C 4F 57 45   ATE.STRINGTOLOWE
+0440- 52 43 41 53 45 01 53 54 52 49 4E 47 54 4F 55 50   RCASE.STRINGTOUP
+0450- 50 45 52 43 41 53 45 01 54 52 49 4D 53 54 52 49   PERCASE.TRIMSTRI
+0460- 4E 47 01 54 4F 4B 45 4E 49 5A 45 53 54 52 49 4E   NG.TOKENIZESTRIN
+0470- 47 01 46 49 4E 44 43 48 41 52 41 43 54 45 52 02   G.FINDCHARACTER.
+0480- 52 45 50 4C 41 43 45 43 48 41 52 41 43 54 45 52   REPLACECHARACTER
+0490- 03 52 45 50 4C 41 43 45 41 4C 4C 43 48 41 52 41   .REPLACEALLCHARA
+04A0- 43 54 45 52 53 03 46 49 4E 44 53 54 52 49 4E 47   CTERS.FINDSTRING
+04B0- 02 52 45 50 4C 41 43 45 53 54 52 49 4E 47 03 52   .REPLACESTRING.R
+04C0- 45 50 4C 41 43 45 41 4C 4C 53 54 52 49 4E 47 53   EPLACEALLSTRINGS
+04D0- 03 49 4E 54 45 47 45 52 54 4F 44 45 43 49 4D 41   .INTEGERTODECIMA
+04E0- 4C 02 49 4E 54 45 47 45 52 54 4F 48 45 58 41 44   L.INTEGERTOHEXAD
+04F0- 45 43 49 4D 41 4C 02 49 4E 54 45 47 45 52 54 4F   ECIMAL.INTEGERTO
+0500- 42 49 4E 41 52 59 02 44 45 43 49 4D 41 4C 54 4F   BINARY.DECIMALTO
+0510- 49 4E 54 45 47 45 52 01 48 45 58 41 44 45 43 49   INTEGER.HEXADECI
+0520- 4D 41 4C 54 4F 49 4E 54 45 47 45 52 01 42 49 4E   MALTOINTEGER.BIN
+0530- 41 52 59 54 4F 49 4E 54 45 47 45 52 01            ARYTOINTEGER.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ASCII0 String Engine
+//
+// Author: Kwabena W. Agyeman
+// Updated: 8/28/2010
+// Designed For: P8X32A
+// Version: 1.2
+//
+// Copyright (c) 2010 Kwabena W. Agyeman
+// See end of file for terms of use.
+//
+// Update History:
+//
+// v1.0 - Original release - 4/10/2009.
+// v1.1 - Made code faster - 8/18/2009.
+// v1.2 - Updated library functions, fixed bugs, and made code more robust against whitespace and capitalization - 7/27/2010.
+//
+// For each included copy of this object only one spin interpreter should access it at a time.
+//
+// Nyamekye,
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Object "ASCII0_STREngine_1" Interface:
+
+PUB  buildString(character)
+PUB  builtString(resetString)
+PUB  builderNumber
+PUB  builderFull
+PUB  stringCompareCS(characters, otherCharacters)
+PUB  stringCompareCI(characters, otherCharacters)
+PUB  stringCopy(whereToPut, whereToGet)
+PUB  stringConcatenate(whereToPut, whereToGet)
+PUB  stringToLowerCase(characters)
+PUB  stringToUpperCase(characters)
+PUB  trimString(characters)
+PUB  tokenizeString(characters)
+PUB  findCharacter(stringToSearch, characterToFind)
+PUB  replaceCharacter(stringToSearch, characterToReplace, characterToReplaceWith)
+PUB  replaceAllCharacters(stringToSearch, characterToReplace, characterToReplaceWith)
+PUB  findString(stringToSearch, stringToFind)
+PUB  replaceString(stringToSearch, stringToReplace, stringToReplaceWith)
+PUB  replaceAllStrings(stringToSearch, stringToReplace, stringToReplaceWith)
+PUB  integerToDecimal(number, length)
+PUB  integerToHexadecimal(number, length)
+PUB  integerToBinary(number, length)
+PUB  decimalToInteger(characters)
+PUB  hexadecimalToInteger(characters)
+PUB  binaryToInteger(characters)
+
+Program:  240 Longs
+Variable: 78 Longs
+
+___________________________
+PUB  buildString(character)
+
+ 4 Stack longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Builds a string from individual characters. Use "builtString" to get the address of the string.
+ //
+ // If the backspace character is put into the string it is automatically evaluated by removing the previous character.
+ //
+ // If 254 characters are put into the string all characters excluding backspace that are put into the string are ignored.
+ //
+ // Character - The next character to include in the string. Null will be ignored.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_____________________________
+PUB  builtString(resetString)
+
+ 4 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Returns the pointer to the string built from individual characters.
+ //
+ // Reset - If true the next call to "buildString" will begin building a new string and the old string will be destroyed.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+__________________
+PUB  builderNumber
+
+ 3 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Returns the number of characters in the string builder buffer.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+________________
+PUB  builderFull
+
+ 3 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Returns true if the string builder buffer is full and false if not.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_________________________________________________
+PUB  stringCompareCS(characters, otherCharacters)
+
+ 5 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Compares two strings case sensitively.
+ //
+ // Returns zero if the two strings are equal.
+ // Returns a positive value if "characters" comes lexicographically after "otherCharacters".
+ // Returns a negative value if "characters" comes lexicographically before "otherCharacters".
+ //
+ // Characters - A pointer to a string of characters.
+ // OtherCharacters - A pointer to another string of characters.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_________________________________________________
+PUB  stringCompareCI(characters, otherCharacters)
+
+ 9 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Compares two strings case insensitively.
+ //
+ // Returns zero if the two strings are equal.
+ // Returns a positive value if "characters" comes lexicographically after "otherCharacters".
+ // Returns a negative value if "characters" comes lexicographically before "otherCharacters".
+ //
+ // Characters - A pointer to a string of characters.
+ // OtherCharacters - A pointer to another string of characters.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_______________________________________
+PUB  stringCopy(whereToPut, whereToGet)
+
+ 5 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Copies a string from one location to another. This method can corrupt memory.
+ //
+ // Returns a pointer to the new string.
+ //
+ // WhereToPut - Address of where to put the copied string.
+ // WhereToGet - Address of where to get the string to copy.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+______________________________________________
+PUB  stringConcatenate(whereToPut, whereToGet)
+
+ 5 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Concatenates a string onto the end of another. This method can corrupt memory.
+ //
+ // Returns a pointer to the new string.
+ //
+ // WhereToPut - Address of the string to concatenate a string to.
+ // WhereToGet - Address of where to get the string to concatenate.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+__________________________________
+PUB  stringToLowerCase(characters)
+
+ 4 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Demotes all upper case characters in the set of ("A","Z") to their lower case equivalents.
+ //
+ // Characters - A pointer to a string of characters to convert to lowercase.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+__________________________________
+PUB  stringToUpperCase(characters)
+
+ 4 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Promotes all lower case characters in the set of ("a","z") to their upper case equivalents.
+ //
+ // Characters - A pointer to a string of characters to convert to uppercase.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+___________________________
+PUB  trimString(characters)
+
+ 8 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Removes white space and new lines arround the outside of string of characters.
+ //
+ // Returns a pointer to the trimmed string of characters.
+ //
+ // Characters - A pointer to a string of characters to be trimmed.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_______________________________
+PUB  tokenizeString(characters)
+
+ 8 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Removes white space and new lines arround the inside of a string of characters.
+ //
+ // Returns a pointer to the tokenized string of characters, or an empty string when out of tokenized strings of characters.
+ //
+ // Characters - A pointer to a string of characters to be tokenized, or null to continue tokenizing a string of characters.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+___________________________________________________
+PUB  findCharacter(stringToSearch, characterToFind)
+
+ 5 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Searches a string of characters for the first occurence of the specified character.
+ //
+ // Returns the address of that character if found and zero if not found.
+ //
+ // StringToSearch - A pointer to the string of characters to search.
+ // CharacterToFind - The character to find in the string of characters to search.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_________________________________________________________________________________
+PUB  replaceCharacter(stringToSearch, characterToReplace, characterToReplaceWith)
+
+ 11 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Replaces the first occurence of the specified character in a string of characters with another character.
+ //
+ // Returns the address of the next character after the character replaced on success and zero on failure.
+ //
+ // StringToSearch - A pointer to the string of characters to search.
+ // CharacterToReplace - The character to find in the string of characters to search.
+ // CharacterToReplaceWith - The character to replace the character found in the string of characters to search.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_____________________________________________________________________________________
+PUB  replaceAllCharacters(stringToSearch, characterToReplace, characterToReplaceWith)
+
+ 17 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Replaces all occurences of the specified character in a string of characters with another character.
+ //
+ // StringToSearch - A pointer to the string of characters to search.
+ // CharacterToReplace - The character to find in the string of characters to search.
+ // CharacterToReplaceWith - The character to replace the character found in the string of characters to search.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_____________________________________________
+PUB  findString(stringToSearch, stringToFind)
+
+ 7 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Searches a string of characters for the first occurence of the specified string of characters.
+ //
+ // Returns the address of that string of characters if found and zero if not found.
+ //
+ // StringToSearch - A pointer to the string of characters to search.
+ // StringToFind - A pointer to the string of characters to find in the string of characters to search.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+________________________________________________________________________
+PUB  replaceString(stringToSearch, stringToReplace, stringToReplaceWith)
+
+ 13 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Replaces the first occurence of the specified string of characters in a string of characters with another string of
+ // characters. Will not enlarge or shrink a string of characters.
+ //
+ // Returns the address of the next character after the string of characters replaced on success and zero on failure.
+ //
+ // StringToSearch - A pointer to the string of characters to search.
+ // StringToReplace - A pointer to the string of characters to find in the string of characters to search.
+ // StringToReplaceWith - A pointer to the string of characters that will replace the string of characters found in the
+ //                       string of characters to search.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+____________________________________________________________________________
+PUB  replaceAllStrings(stringToSearch, stringToReplace, stringToReplaceWith)
+
+ 19 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Replaces all occurences of the specified string of characters in a string of characters with another string of
+ // characters. Will not enlarge or shrink a string of characters.
+ //
+ // StringToSearch - A pointer to the string of characters to search.
+ // StringToReplace - A pointer to the string of characters to find in the string of characters to search.
+ // StringToReplaceWith - A pointer to the string of characters that will replace the string of characters found in the
+ //                       string of characters to search.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_____________________________________
+PUB  integerToDecimal(number, length)
+
+ 5 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Converts an integer number to the decimal string of that number padded with zeros.
+ //
+ // Returns a pointer to the converted string.
+ //
+ // Number - A 32 bit signed integer number to be converted to a string.
+ // Length - The length of the converted string, "+" or "-" will be concatenated onto the head of converted string.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_________________________________________
+PUB  integerToHexadecimal(number, length)
+
+ 5 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Converts an integer number to the hexadecimal string of that number padded with zeros.
+ //
+ // Returns a pointer to the converted string.
+ //
+ // Number - A 32 bit signed integer number to be converted to a string.
+ // Length - The length of the converted string, negative numbers need a length of 8 for sign extension.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+____________________________________
+PUB  integerToBinary(number, length)
+
+ 5 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Converts an integer number to the binary string of that number padded with zeros.
+ //
+ // Returns a pointer to the converted string.
+ //
+ // Number - A 32 bit signed integer number to be converted to a string.
+ // Length - The length of the converted string, negative numbers need a length of 32 for sign extension.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_________________________________
+PUB  decimalToInteger(characters)
+
+ 10 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Converts a decimal string into an integer number. Expects a string with only "+-0123456789" characters.
+ //
+ // If the string has a "-" sign as its leading character the converted integer returned will be negated.
+ //
+ // If the string has a "+" sign as its leading character the converted integer returned will not be negated.
+ //
+ // Returns the converted integer. By default the number returned is positive and the "+" sign is unnecessary.
+ //
+ // Characters - A pointer to the decimal string to convert. The number returned will be 2's complement compatible.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_____________________________________
+PUB  hexadecimalToInteger(characters)
+
+ 10 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Converts a hexadecimal string into an integer number. Expects a string with only "+-0123456789ABCDEFabdcef" characters.
+ //
+ // If the string has a "-" sign as its leading character the converted integer returned will be negated.
+ //
+ // If the string has a "+" sign as its leading character the converted integer returned will not be negated.
+ //
+ // Returns the converted integer. By default the number returned is positive and the "+" sign is unnecessary.
+ //
+ // Characters - A pointer to the hexadecimal string to convert. The number returned will be 2's complement compatible.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+________________________________
+PUB  binaryToInteger(characters)
+
+ 10 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Converts a binary string into an integer number. Expects a string with only "+-01" characters.
+ //
+ // If the string has a "-" sign as its leading character the converted integer returned will be negated.
+ //
+ // If the string has a "+" sign as its leading character the converted integer returned will not be negated.
+ //
+ // Returns the converted integer. By default the number returned is positive and the "+" sign is unnecessary.
+ //
+ // Characters - A pointer to the binary string to convert. The number returned will be 2's complement compatible.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//                                                  TERMS OF USE: MIT License
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+// files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+// modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+// Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+// WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+// COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+// ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

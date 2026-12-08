@@ -1,0 +1,156 @@
+Compiling...
+adc0831_block.spin
+Done.
+Program size is 288 bytes
+TYPE: 43   VALUE: 00055730 (00000000)   NAME: ADCCLOCK
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: GETBLOCK
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: NS
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SAMPCNT
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PTR
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 00000010 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000018 (00000008)   NAME: MAIN
+TYPE: 4A   VALUE: 00000040 (00000030)   NAME: LOOP
+TYPE: 4A   VALUE: 00000068 (00000058)   NAME: SERIN
+TYPE: 4A   VALUE: 0000009C (0000008c)   NAME: CLK_MASK
+TYPE: 4A   VALUE: 000000A0 (00000090)   NAME: CS_MASK
+TYPE: 4A   VALUE: 000000A4 (00000094)   NAME: DO_MASK
+TYPE: 4A   VALUE: 000000A8 (00000098)   NAME: CLKCNT
+TYPE: 4A   VALUE: 000000AC (0000009c)   NAME: T1
+TYPE: 4B   VALUE: 000000B0 (000000a0)   NAME: T2
+TYPE: 4B   VALUE: 000000B0 (000000a4)   NAME: CNT1
+TYPE: 4B   VALUE: 000000B0 (000000a8)   NAME: CNT2
+TYPE: 4B   VALUE: 000000B0 (000000ac)   NAME: _PTR
+TYPE: 4B   VALUE: 000000B0 (000000b0)   NAME: _NS
+TYPE: 4B   VALUE: 000000B0 (000000b4)   NAME: _SAMPCNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLK
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: D0
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NSAMPLES
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SAMPLERATE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BUFPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: WAIT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TMP
+
+Distilled longs: 0
+
+OBJ bytes: 310
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 00 10 01 10 01 04 00 B0 00 00 00 E8 00 00 00   ................
+0010- F3 00 04 00 27 EC BF 68 24 E8 BF 68 F0 4F BC A0   ....'..h$..h.O..
+0020- 27 58 BC 08 00 58 7C C2 02 00 68 5C 04 4E FC 80   'X...X|...h\.N..
+0030- 27 5A BC 08 04 4E FC 80 27 56 BC 08 F1 53 BC A0   'Z...N..'V...S..
+0040- 2D 52 BC 80 2D 52 BC F8 24 E8 BF 64 00 4E FC A0   -R..-R..$..d.N..
+0050- 08 50 FC A0 F1 55 BC A0 26 54 BC 80 23 E8 BF 68   .P...U..&T..#..h
+0060- 26 54 BC F8 23 E8 BF 64 26 54 BC F8 23 E8 BF 68   &T..#..d&T..#..h
+0070- 26 54 BC F8 23 E8 BF 64 26 54 BC F8 F2 4B 3C 61   &T..#..d&T...K<a
+0080- 01 4E FC 34 16 50 FC E4 24 E8 BF 68 2B 4E 3C 00   .N.4.P..$..h+N<.
+0090- 01 56 FC 80 0C 58 FC E4 F0 59 3C 08 02 00 7C 5C   .V...X...Y<...|\
+00A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+00B0- 00 00 00 00 68 F3 C5 80 9C 64 F3 C5 80 A0 6C F3   ....h....d....l.
+00C0- C5 80 A4 C4 80 9C C4 80 A0 EC C5 80 AC 35 C0 3A   .............5.:
+00D0- 05 57 30 F6 37 00 F6 C5 80 A8 35 41 01 05 02 34   .W0.7.....5A...4
+00E0- C7 10 43 28 36 EC 89 0C 88 0C 33 32 88 0C 0A 06   ..C(6.....32....
+00F0- 8A 0C 98 36 ED 21 32 6C 49 68 75 39 75 30 76 45   ...6.!2lIhu9u0vE
+0100- 35 C0 74 F6 45 64 41 70 0A 07 40 35 FB 0A 02 04   5.t.EdAp..@5....
+0110- 79 32 00 00 04 41 44 43 43 4C 4F 43 4B 10 30 57   y2...ADCCLOCK.0W
+0120- 05 00 53 54 41 52 54 03 53 54 4F 50 00 47 45 54   ..START.STOP.GET
+0130- 42 4C 4F 43 4B 04                                 BLOCK.
+ adc0831_block.spin
+Ÿ———ž
+‘ adc0831_block             v1.0      ‘  BR            ‘ (C)2011             ‘  31May2011    ‘
+•–––”
+‘ ADC0831 8-bit ADC block sample driver, written in pasm. Uses a cog to get a user-specified ‘
+‘ number of 8-bit samples at a user-specified sample rate (max 30,000 samples/sec).  The     ‘
+‘ samples are placed in user-specified a buffer in hub memory.                               ‘
+‘                                                                                            ‘
+‘ Max theoretical sample rate is ~45,000 samples/sec (400KHz clk @ 8 bits/sample, w/ ovrhd) ‘
+‘ The highest sample rate relably demonstrated (using the part I have @3.3v attached to a   ‘
+‘  breadboard) is 30K samples/sec @ 80MHz                                                    ‘
+‘ Using Vcc of +5V (as spec'd) enables slightly higher sample rates,                        ‘
+‘  but is generally less convenient...if using +5V, adcClock can be 500K                     ‘
+‘ Vin is spec'd as +5v, but 3.3v seems to work OK for the part I have                       ‘
+‘ If using +5v, be sure to put a 2.2K resistor on the d0 pin. In practice, it doesn't hurt  ‘
+‘  to use a 2.2K resistor on all pins connected to the propeller, just to be safe.           ‘
+‘                                                                                            ‘
+‘ See end of file for terms of use.                                                          ‘
+œ
+
+Reference circuit w/ potentiometer
+============================================
+Typical connections for a simple adc test circuit with 0 at ground and max scale at Vdd.
+Example curcuit shown uses a potentiometer to make a variable voltage divider which
+can be used to see how adc output changes w/ voltage.  See data sheet for further example
+reference configurations (upper/lower bound scaling, differential voltage sampling, etc.).
+
+              
+                   ADC0831         Vcc(+5V spec'd, but +3.3V 
+              Ÿ„ž   ‘      seems to work OK)
+   cs pin ”1 -CS   VCC  8 •œ                
+         Ÿ”2 VIN+  CLK  7 •  clk pin 
+         ‘  Ÿ”3 VIN-  DO   6 •½¾  d0 pin (2.2K resistor)
+ sampled ‘  “”4 GND   Vref 5 •ž  
+ voltage ‘   œ       ‘                                    
+         ¢                            ‘
+      Ÿ½¾½¾š +3.3V (or 5V)    
+      ‘  pot                              
+ 100 ¼
+      
+
+TIMING LIMITS per data sheet (Aug1999)
+======================================
+fCLK, Clock Frequency Min = 10 khz
+                      Max = 400 khz (100 ticks on 80MHz clock)
+tSET-UP, CS Falling Edge or Data Input Valid to CLK Rising Edge = 250 ns
+   (20 ticks @ 80MHz)
+
+Object "adc0831_block" Interface:
+
+PUB  start(cs, clk, d0)
+PUB  stop
+PUB  getBlock(nSamples, sampleRate, bufPtr, wait)
+
+Program:  68 Longs
+Variable: 4 Longs
+
+_______________________
+PUB  start(cs, clk, d0)
+
+initilaizes adc0831 asm driver, sets cs pin high (idle state)
+cs       = adc0831 chip select pin
+clk      = adc0831 clock pin
+d0       = adc0831 serial data pin
+
+_________
+PUB  stop
+
+
+_________________________________________________
+PUB  getBlock(nSamples, sampleRate, bufPtr, wait)
+
+get a block of adc samples
+nSamples   = number of samples to be taken
+sampleRate = sample rate at which block data is to be acquired
+bufPtr     = beginning address of hub memory block into which data is to be placed
+             Buffer will be treated as BYTE-aligned memory locations
+wait       = T or F, wait for bloack data acquisition to finish before returning
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

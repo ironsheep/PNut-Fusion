@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+LCDBase_4bit_direct_HD44780.ReadBusy
+LCDBase_4bit_direct_HD44780.ReadData
+LCDBase_4bit_direct_HD44780.IsBusy
+LCDBase_4bit_direct_HD44780.WriteByte
+LCDBase_4bit_direct_HD44780.WriteData
+LCDBase_4bit_direct_HD44780.ResendFunctionSetCmd
+---------------
+    6 methods removed
+    0 objects removed
+  228 bytes saved
+--------------------------

@@ -1,0 +1,12 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, clk_freq, 80000000
+CON, mSec, 80000
+CON, uSec, 80
+PUB, Main, 0, 0
+PUB, Initiate, 1, 0
+PUB, ScanBus, 2, 0
+PUB, Read, 3, 0
+PUB, Write, 4, 0
+PUB, Batch, 5, 0
+PUB, Inspect, 6, 0

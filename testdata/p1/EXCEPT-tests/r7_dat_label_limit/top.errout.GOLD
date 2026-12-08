@@ -1,0 +1,4 @@
+top.spin(1048576:5) : error : Limit of 1,048,576 DAT symbols exceeded
+Line:
+DAT L1048576
+Offending Item: L1048576

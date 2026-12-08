@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CS, 3
+CON, DI, 2
+CON, CLK, 1
+CON, D0, 0
+PUB, demo, 0, 0

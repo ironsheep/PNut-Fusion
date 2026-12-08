@@ -1,0 +1,5 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, left_pin, 11
+CON, right_pin, 10
+PUB, Main, 0, 0

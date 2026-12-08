@@ -1,0 +1,12 @@
+PUB, start, 0, 0
+PARAM, init, rxpin, 1, 0
+PARAM, init, txpin, 1, 1
+PARAM, init, ctspin, 1, 2
+PARAM, init, filenameaddr, 1, 3
+PARAM, init, filecount, 1, 4
+PUB, init, 1, 5
+PUB, stop, 2, 0
+PARAM, addfield, address, 3, 0
+PARAM, addfield, digits, 3, 1
+PARAM, addfield, labeladdr, 3, 2
+PUB, addfield, 3, 3

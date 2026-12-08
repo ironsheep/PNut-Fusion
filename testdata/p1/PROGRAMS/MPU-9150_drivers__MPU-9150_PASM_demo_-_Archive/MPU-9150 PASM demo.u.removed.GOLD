@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+MPU-9150 PASM driver.get_gyro
+MPU-9150 PASM driver.get_roll
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+---------------
+    6 methods removed
+    0 objects removed
+  132 bytes saved
+--------------------------

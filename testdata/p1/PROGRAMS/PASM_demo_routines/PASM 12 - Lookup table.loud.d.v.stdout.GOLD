@@ -1,0 +1,97 @@
+Compiling...
+PASM 12 - Lookup table.spin
+Done.
+Program size is 212 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: TX_PIN
+TYPE: 43   VALUE: 00002580 (00000000)   NAME: BAUD
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 48   VALUE: 00000008 (00000000)   NAME: LOOKUP_TABLE
+TYPE: 4A   VALUE: 00000028 (00000000)   NAME: LOOKUP_TABLE_EXAMPLE
+TYPE: 4A   VALUE: 00000030 (00000008)   NAME: MAIN_LOOP
+TYPE: 4A   VALUE: 00000034 (0000000c)   NAME: SQUARES_LOOP
+TYPE: 4A   VALUE: 00000060 (00000038)   NAME: READ_TABLE
+TYPE: 4A   VALUE: 00000074 (0000004c)   NAME: LOOP
+TYPE: 4A   VALUE: 00000084 (0000005c)   NAME: READ_TABLE_RET
+TYPE: 4A   VALUE: 00000088 (00000060)   NAME: UART_TRANSMIT
+TYPE: 4A   VALUE: 0000009C (00000074)   NAME: LOOP
+TYPE: 4A   VALUE: 000000AC (00000084)   NAME: UART_TRANSMIT_RET
+TYPE: 4A   VALUE: 000000B0 (00000088)   NAME: TX_MASK
+TYPE: 4A   VALUE: 000000B4 (0000008c)   NAME: BIT_DELAY
+TYPE: 4A   VALUE: 000000B8 (00000090)   NAME: DELAY_1SEC
+TYPE: 4B   VALUE: 000000BC (00000094)   NAME: DELAY_COUNTER
+TYPE: 4B   VALUE: 000000BC (00000098)   NAME: UART_BYTE
+TYPE: 4B   VALUE: 000000BC (0000009c)   NAME: BIT_COUNTER
+TYPE: 4B   VALUE: 000000BC (000000a0)   NAME: INDEX
+TYPE: 4B   VALUE: 000000BC (000000a4)   NAME: ADDRESS
+TYPE: 4B   VALUE: 000000BC (000000a8)   NAME: LOOP_COUNTER
+
+Distilled longs: 0
+
+OBJ bytes: 252
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 00 00 C4 00 C4 00 02 00 BC 00 00 00 30 30 31 30   ............0010
+0010- 30 34 30 30 39 30 31 36 30 32 35 30 33 36 30 34   0400901602503604
+0020- 39 30 36 34 30 38 31 31 30 30 00 00 22 EC BF 68   9064081100.."..h
+0030- 22 E8 BF 68 00 50 FC A0 0E 2E FC 5C 0D 4C FC A0   "..h.P.....\.L..
+0040- 18 42 FC 5C 01 50 FC 80 0A 50 7C 86 03 00 54 5C   .B.\.P...P|...T\
+0050- 01 4C FC A0 18 42 FC 5C 24 4A BC A0 0C 4A FC E4   .L...B.\$J...J..
+0060- 02 00 7C 5C 28 52 BC A0 01 52 FC 2C 28 52 BC 80   ..|\(R...R.,(R..
+0070- F0 53 BC 80 03 54 FC A0 29 4C BC 00 18 42 FC 5C   .S...T..)L...B.\
+0080- 01 52 FC 80 13 54 FC E4 00 00 7C 5C 00 4D FC 68   .R...T....|\.M.h
+0090- 01 4C FC 2C 0A 4E FC A0 23 E2 BF A0 F1 E3 BF 80   .L.,.N..#.......
+00A0- 01 4C FC 29 22 E8 BF 70 23 E2 BF F8 1D 4E FC E4   .L.)"..p#....N..
+00B0- 00 00 7C 5C 00 00 00 40 8D 20 00 00 00 2D 31 01   ..|\...@. ...-1.
+00C0- 34 C7 28 87 08 2C 32 00 72 5F 43 4C 4B 4D 4F 44   4.(..,2.r_CLKMOD
+00D0- 45 10 08 04 00 00 5F 58 49 4E 46 52 45 51 10 40   E....._XINFREQ.@
+00E0- 4B 4C 00 54 58 5F 50 49 4E 10 1E 00 00 00 42 41   KL.TX_PIN.....BA
+00F0- 55 44 10 80 25 00 00 4D 41 49 4E 00               UD..%..MAIN.
+Ÿ      
+  ‘ PASM 12 - Using a lookup table           ‘      
+  ‘ Author: Chris Gadd                       ‘      
+  ‘ Copyright (c) 2012 Chris Gadd            ‘      
+  ‘ See end of file for terms of use.        ‘      
+  œ      
+
+  Lookup tables are useful for retrieving one value (element) based on a second value (index)
+  In this example, the squares of the first ten numbers are retrieved from a lookup table and displayed on the serial terminal
+                                                                                                                  gets passed to Example as par
+                                                                                                                  ¢
+  First, the address of the lookup table must be passed to the routine, easily done through par: cognew(@Example, @Lookup_table)
+  Next, an index is added to the address of the lookup table:  add     Address,Index
+  And the square is read from the table:                       rdbyte  UART_byte,Address
+  And the square is transmitted:                               call    #UART_Transmit
+
+  There is an added complication in that each element is three bytes long, meaning that the index needs to be multiplied by three.
+  To read all three characters, set a counter to loop three times, adding one to the indexed message address each time through the loop.   
+
+
+Object "PASM 12 - Lookup table" Interface:
+
+PUB  Main
+
+Program:  49 Longs
+Variable: 0 Longs
+
+_________
+PUB  Main
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

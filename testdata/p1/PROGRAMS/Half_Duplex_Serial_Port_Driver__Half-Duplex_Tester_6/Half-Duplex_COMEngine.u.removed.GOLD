@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+Half-Duplex_COMEngine.readShort
+Half-Duplex_COMEngine.readLong
+Half-Duplex_COMEngine.readString
+Half-Duplex_COMEngine.writeByte
+Half-Duplex_COMEngine.writeShort
+Half-Duplex_COMEngine.writeLong
+Half-Duplex_COMEngine.writeString
+Half-Duplex_COMEngine.writeData
+Half-Duplex_COMEngine.COMEngineStart
+Half-Duplex_COMEngine.COMEngineStop
+---------------
+   10 methods removed
+    0 objects removed
+  244 bytes saved
+--------------------------

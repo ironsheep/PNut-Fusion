@@ -1,0 +1,11 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, ARxPin, 2
+CON, ATxPin, 1
+CON, AEnable, 0
+CON, BRxPin, 5
+CON, BTxPin, 4
+CON, BEnable, 3
+CON, Led1, 16
+CON, Led2, 19
+PUB, Main, 0, 0

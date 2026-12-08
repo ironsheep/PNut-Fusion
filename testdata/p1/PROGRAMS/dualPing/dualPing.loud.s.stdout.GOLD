@@ -1,0 +1,23 @@
+CON, TO_IN_std, 74641
+CON, TO_CM_std, 29386
+PARAM, calibrate, Tamb, 0, 0
+PUB, calibrate, 0, 1
+PARAM, selectAB, AorB, 1, 0
+PUB, selectAB, 1, 1
+PARAM, Ticks, Pin, 2, 0
+PUB, Ticks, 2, 1
+PARAM, Inches, Pin, 3, 0
+PUB, Inches, 3, 1
+PARAM, Tenths, Pin, 4, 0
+PUB, Tenths, 4, 1
+PARAM, Centimeters, Pin, 5, 0
+PUB, Centimeters, 5, 1
+PARAM, Millimeters, Pin, 6, 0
+PUB, Millimeters, 6, 1
+PARAM, FirePing, Pin, 7, 0
+PUB, FirePing, 7, 1
+PUB, ReadPing, 8, 0
+PUB, ReadPingIn, 9, 0
+PUB, ReadPingTenths, 10, 0
+PUB, ReadPingCm, 11, 0
+PUB, ReadPingMm, 12, 0

@@ -1,0 +1,80 @@
+Compiling...
+Timing.spin
+Done.
+Program size is 132 bytes
+TYPE: 43   VALUE: 000186A0 (00000000)   NAME: _10US
+TYPE: 43   VALUE: 000003E8 (00000000)   NAME: _1MS
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _1S
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: PAUSE10US
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: PAUSE1MS
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: PAUSE1S
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: MARKSYNC10US
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: WAITSYNC
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: DELAY
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SYNCPOINT
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CLKCYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+
+Distilled longs: 0
+
+OBJ bytes: 197
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 74 00 74 00 06 00 18 00 00 00 30 00 00 00   ..t.t.......0...
+0010- 47 00 00 00 5C 00 00 00 6E 00 00 00 35 C0 3A 01   G...\...n...5.:.
+0020- 86 A0 F6 64 F4 39 10 C8 ED 39 01 7D E4 49 48 3F   ...d.9...9.}.IH?
+0030- 91 EC 23 32 35 C0 39 03 E8 F6 64 F4 39 10 C8 ED   ..#25.9...d.9...
+0040- 39 01 7D E4 49 48 3F 91 EC 23 32 35 C0 36 F6 64   9.}.IH?..#25.6.d
+0050- F4 39 10 C8 ED 39 01 7D E4 49 48 3F 91 EC 23 32   .9...9.}.IH?..#2
+0060- 35 C0 3A 01 86 A0 F6 64 F4 39 01 7D E4 41 3F 91   5.:....d.9.}.A?.
+0070- 45 32 40 46 CC 23 32 00 BD 5F 31 30 55 53 10 A0   E2@F.#2.._10US..
+0080- 86 01 00 5F 31 4D 53 10 E8 03 00 00 5F 31 53 10   ..._1MS....._1S.
+0090- 01 00 00 00 50 41 55 53 45 31 30 55 53 01 50 41   ....PAUSE10US.PA
+00A0- 55 53 45 31 4D 53 01 50 41 55 53 45 31 53 01 4D   USE1MS.PAUSE1S.M
+00B0- 41 52 4B 53 59 4E 43 31 30 55 53 01 57 41 49 54   ARKSYNC10US.WAIT
+00C0- 53 59 4E 43 00                                    SYNC.
+ *****************************
+ *  Timing                   *
+ *  (C) 2006 Parallax, Inc.  *
+ *****************************
+
+ This object provides time delay and time synchronization functions.
+
+Object "Timing" Interface:
+
+PUB  pause10us(period)
+PUB  pause1ms(period)
+PUB  pause1s(period)
+PUB  marksync10us(period)
+PUB  waitsync
+
+Program:  29 Longs
+Variable: 3 Longs
+
+______________________
+PUB  pause10us(period)
+
+ Pause execution for period (in units of 10 us)
+
+_____________________
+PUB  pause1ms(period)
+
+ Pause execution for period (in units of 1 ms).
+
+____________________
+PUB  pause1s(period)
+
+ Pause execution for period (in units of 1 sec).
+
+_________________________
+PUB  marksync10us(period)
+
+
+_____________
+PUB  waitsync
+

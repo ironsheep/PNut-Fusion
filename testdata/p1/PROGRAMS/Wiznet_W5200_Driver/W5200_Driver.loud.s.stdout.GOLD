@@ -1,0 +1,249 @@
+CON, _MR, 0
+CON, _GAR0, 1
+CON, _GAR1, 2
+CON, _GAR2, 3
+CON, _GAR3, 4
+CON, _SUBR0, 5
+CON, _SUBR1, 6
+CON, _SUBR2, 7
+CON, _SUBR3, 8
+CON, _SHAR0, 9
+CON, _SHAR1, 10
+CON, _SHAR2, 11
+CON, _SHAR3, 12
+CON, _SHAR4, 13
+CON, _SHAR5, 14
+CON, _SIPR0, 15
+CON, _SIPR1, 16
+CON, _SIPR2, 17
+CON, _SIPR3, 18
+CON, _IR, 21
+CON, _IMR2, 22
+CON, _RTR0, 23
+CON, _RTR1, 24
+CON, _RCR, 25
+CON, _PATR0, 28
+CON, _PATR1, 29
+CON, _PPPALGO, 30
+CON, _VERSIONR, 31
+CON, _PTIMER, 40
+CON, _PMAGIC, 41
+CON, _INTLEVEL0, 48
+CON, _INTLEVEL1, 49
+CON, _IR2, 52
+CON, _PSTATUS, 53
+CON, _IMR, 54
+CON, _S0_MR, 16384
+CON, _S0_CR, 16385
+CON, _S0_IR, 16386
+CON, _S0_SR, 16387
+CON, _S0_PORT0, 16388
+CON, _S0_PORT1, 16389
+CON, _S0_DHAR0, 16390
+CON, _S0_DHAR1, 16391
+CON, _S0_DHAR2, 16392
+CON, _S0_DHAR3, 16393
+CON, _S0_DHAR4, 16394
+CON, _S0_DHAR5, 16395
+CON, _S0_DIPR0, 16396
+CON, _S0_DIPR1, 16397
+CON, _S0_DIPR2, 16398
+CON, _S0_DIPR3, 16399
+CON, _S0_DPORT0, 16400
+CON, _S0_DPORT1, 16401
+CON, _S0_MSSR0, 16402
+CON, _S0_MSSR1, 16403
+CON, _S0_PROTO, 16404
+CON, _S0_TOS, 16405
+CON, _S0_TTL, 16406
+CON, _S0_RXMEM_SIZE, 16414
+CON, _S0_TXMEM_SIZE, 16415
+CON, _S0_TX_FSRO, 16416
+CON, _S0_TX_FSR1, 16417
+CON, _S0_TX_RD0, 16418
+CON, _S0_TX_RD1, 16419
+CON, _S0_TX_WR0, 16420
+CON, _S0_TX_WR1, 16421
+CON, _S0_RX_RSR0, 16422
+CON, _S0_RX_RSR1, 16423
+CON, _S0_RX_RD0, 16424
+CON, _S0_RX_RD1, 16425
+CON, _S0_RX_WR0, 16426
+CON, _S0_RX_WR1, 16427
+CON, _S0_IMR, 16428
+CON, _S0_FRAG0, 16429
+CON, _S0_FRAG1, 16430
+CON, _RSTMODE, 128
+CON, _PBMODE, 16
+CON, _PPPOEMODE, 8
+CON, _CONFLICTM, 128
+CON, _PPPoEM, 32
+CON, _S7_INTM, 128
+CON, _S6_INTM, 64
+CON, _S5_INTM, 32
+CON, _S4_INTM, 16
+CON, _S3_INTM, 8
+CON, _S2_INTM, 4
+CON, _S1_INTM, 2
+CON, _S0_INTM, 1
+CON, _LINK, 32
+CON, _PWR_DWN, 8
+CON, _S7_SM, 12288
+CON, _S6_SM, 3072
+CON, _S5_SM, 768
+CON, _S4_SM, 192
+CON, _S3_SM, 192
+CON, _S2_SM, 48
+CON, _S1_SM, 12
+CON, _S0_SM, 3
+CON, _1KB, 1
+CON, _2KB, 2
+CON, _4KB, 4
+CON, _8KB, 8
+CON, _16KB, 15
+CON, _MULTIM, 128
+CON, _MFM, 64
+CON, _ND_MCM, 32
+CON, _PROTOCOLM, 15
+CON, _CLOSEDPROTO, 0
+CON, _TCPPROTO, 1
+CON, _UDPPROTO, 2
+CON, _IPRAWPROTO, 3
+CON, _MACRAW, 4
+CON, _PPPOEPROTO, 5
+CON, _OPEN, 1
+CON, _LISTEN, 2
+CON, _CONNECT, 4
+CON, _DISCON, 8
+CON, _CLOSE, 16
+CON, _SEND, 32
+CON, _SEND_MAC, 33
+CON, _SEND_KEEP, 34
+CON, _RECV, 64
+CON, _SEND_OKM, 16
+CON, _TIMEOUTM, 8
+CON, _RECVM, 4
+CON, _DISCONM, 2
+CON, _CONM, 1
+CON, _SOCK_CLOSED, 0
+CON, _SOCK_INIT, 19
+CON, _SOCK_LISTEN, 20
+CON, _SOCK_ESTAB, 23
+CON, _SOCK_CLOSE_WT, 28
+CON, _SOCK_UDP, 34
+CON, _SOCK_IPRAW, 50
+CON, _SOCK_MACRAW, 66
+CON, _SOCK_PPPOE, 95
+CON, _SOCK_SYNSENT, 21
+CON, _SOCK_SYNRECV, 22
+CON, _SOCK_FIN_WAIT, 24
+CON, _SOCK_CLOSING, 26
+CON, _SOCK_TIME_WAIT, 27
+CON, _SOCK_LAST_ACK, 29
+CON, _SOCK_ARP, 1
+CON, _TX_base, 32768
+CON, _RX_base, 49152
+CON, _TX_mask, 2047
+CON, _RX_mask, 2047
+CON, _UDP_header, 8
+CON, _reserved, 0
+CON, _readSPI, 65536
+CON, _writeSPI, 131072
+CON, _SetMAC, 196608
+CON, _SetGateway, 262144
+CON, _SetSubnet, 327680
+CON, _SetIP, 393216
+CON, _ReadMAC, 458752
+CON, _ReadGateway, 524288
+CON, _ReadSubnet, 589824
+CON, _ReadIP, 655360
+CON, _PingBlock, 720896
+CON, _rstHW, 786432
+CON, _rstSW, 851968
+CON, _Sopen, 917504
+CON, _Sdiscon, 983040
+CON, _Sclose, 1048576
+CON, _lastCmd, 1114112
+CON, _Flag_ASMstarted, 2
+PARAM, start, _scs, 0, 0
+PARAM, start, _sclk, 0, 1
+PARAM, start, _mosi, 0, 2
+PARAM, start, _miso, 0, 3
+PARAM, start, _reset, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0
+PARAM, InitAddresses, _block, 2, 0
+PARAM, InitAddresses, _macPTR, 2, 1
+PARAM, InitAddresses, _gatewayPTR, 2, 2
+PARAM, InitAddresses, _subnetPTR, 2, 3
+PARAM, InitAddresses, _ipPTR, 2, 4
+PUB, InitAddresses, 2, 5
+PARAM, WriteMACaddress, _block, 3, 0
+PARAM, WriteMACaddress, _macPTR, 3, 1
+PUB, WriteMACaddress, 3, 2
+PARAM, WriteGatewayAddress, _block, 4, 0
+PARAM, WriteGatewayAddress, _gatewayPTR, 4, 1
+PUB, WriteGatewayAddress, 4, 2
+PARAM, WriteSubnetMask, _block, 5, 0
+PARAM, WriteSubnetMask, _subnetPTR, 5, 1
+PUB, WriteSubnetMask, 5, 2
+PARAM, WriteIPaddress, _block, 6, 0
+PARAM, WriteIPaddress, _ipPTR, 6, 1
+PUB, WriteIPaddress, 6, 2
+PARAM, ReadMACaddress, _macPTR, 7, 0
+PUB, ReadMACaddress, 7, 1
+PARAM, ReadGatewayAddress, _gatewayPTR, 8, 0
+PUB, ReadGatewayAddress, 8, 1
+PARAM, ReadSubnetMask, _subnetPTR, 9, 0
+PUB, ReadSubnetMask, 9, 1
+PARAM, ReadIPaddress, _ipPTR, 10, 0
+PUB, ReadIPaddress, 10, 1
+PARAM, PingBlock, _block, 11, 0
+PARAM, PingBlock, _bool, 11, 1
+PUB, PingBlock, 11, 2
+PARAM, ResetHardware, _block, 12, 0
+PUB, ResetHardware, 12, 1
+PARAM, ResetSoftware, _block, 13, 0
+PUB, ResetSoftware, 13, 1
+PARAM, SocketOpen, _socket, 14, 0
+PARAM, SocketOpen, _mode, 14, 1
+PARAM, SocketOpen, _srcPort, 14, 2
+PARAM, SocketOpen, _destPort, 14, 3
+PARAM, SocketOpen, _destIP, 14, 4
+PUB, SocketOpen, 14, 5
+PARAM, SocketClose, _socket, 15, 0
+PUB, SocketClose, 15, 1
+PARAM, SocketTCPlisten, _socket, 16, 0
+PUB, SocketTCPlisten, 16, 1
+PARAM, SocketTCPconnect, _socket, 17, 0
+PUB, SocketTCPconnect, 17, 1
+PARAM, SocketTCPestablished, _socket, 18, 0
+PUB, SocketTCPestablished, 18, 1
+PARAM, SocketTCPdisconnect, _socket, 19, 0
+PUB, SocketTCPdisconnect, 19, 1
+PARAM, rxTCP, _socket, 20, 0
+PARAM, rxTCP, _dataPtr, 20, 1
+PUB, rxTCP, 20, 2
+PARAM, txTCP, _socket, 21, 0
+PARAM, txTCP, _dataPtr, 21, 1
+PARAM, txTCP, _size, 21, 2
+PUB, txTCP, 21, 3
+PARAM, rxUDP, _socket, 22, 0
+PARAM, rxUDP, _dataPtr, 22, 1
+PUB, rxUDP, 22, 2
+PARAM, txUDP, _socket, 23, 0
+PARAM, txUDP, _dataPtr, 23, 1
+PUB, txUDP, 23, 2
+PUB, mutexInit, 24, 0
+PUB, mutexLock, 25, 0
+PUB, mutexRelease, 26, 0
+PUB, mutexReturn, 27, 0
+PARAM, readSPI, _register, 28, 0
+PARAM, readSPI, _dataPtr, 28, 1
+PARAM, readSPI, _Numbytes, 28, 2
+PUB, readSPI, 28, 3
+PARAM, writeSPI, _block, 29, 0
+PARAM, writeSPI, _register, 29, 1
+PARAM, writeSPI, _dataPtr, 29, 2
+PARAM, writeSPI, _Numbytes, 29, 3
+PUB, writeSPI, 29, 4

@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+jm_dmxin.write
+jm_dmxin.flushbuf
+DMX_Dimmer24_10_8_2013.set
+DMX_Dimmer24_10_8_2013.high
+DMX_Dimmer24_10_8_2013.address
+DMX_Dimmer24_10_8_2013.hc_ticks
+---------------
+    6 methods removed
+    0 objects removed
+  100 bytes saved
+--------------------------

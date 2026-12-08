@@ -1,0 +1,79 @@
+CONF, PAL, 985248.000000
+CONF, NTSC, 1022727.000000
+CONF, MAXF, 1031000.000000
+CON, TRIANGLE, 16
+CON, SAW, 32
+CON, SQUARE, 64
+CON, NOISE, 128
+CONF, C64_CLOCK_FREQ, 985248.000000
+CON, RESONANCE_OFFSET, 6
+CON, RESONANCE_FACTOR, 5
+CON, CUTOFF_LIMIT, 1100
+CON, LP_MAX_CUTOFF, 11
+CON, BP_MAX_CUTOFF, 10
+CON, FILTER_OFFSET, 12
+CON, START_LOG_LEVEL, 1566399837
+CON, DECAY_DIVIDE_REF, 1819044972
+CONF, ENV_CAL_FACTOR, 545014016.000000
+CON, NOISE_ADD, -1434451968
+CON, NOISE_TAP, 8448
+PARAM, start, right, 0, 0
+PARAM, start, left, 0, 1
+PUB, start, 0, 2
+PUB, stop, 1, 0
+PARAM, setRegister, reg, 2, 0
+PARAM, setRegister, val, 2, 1
+PUB, setRegister, 2, 2
+PARAM, updateRegisters, source, 3, 0
+PUB, updateRegisters, 3, 1
+PUB, resetRegisters, 4, 0
+PARAM, setVolume, volumeValue, 5, 0
+PUB, setVolume, 5, 1
+PARAM, play, channel, 6, 0
+PARAM, play, freq, 6, 1
+PARAM, play, waveform, 6, 2
+PARAM, play, attack, 6, 3
+PARAM, play, decay, 6, 4
+PARAM, play, sustain, 6, 5
+PARAM, play, release, 6, 6
+PUB, play, 6, 7
+PARAM, noteOn, channel, 7, 0
+PARAM, noteOn, freq, 7, 1
+PUB, noteOn, 7, 2
+PARAM, noteOff, channel, 8, 0
+PUB, noteOff, 8, 1
+PARAM, setFreq, channel, 9, 0
+PARAM, setFreq, freq, 9, 1
+PUB, setFreq, 9, 2
+PARAM, setWaveform, channel, 10, 0
+PARAM, setWaveform, waveform, 10, 1
+PUB, setWaveform, 10, 2
+PARAM, setPulseWidth, channel, 11, 0
+PARAM, setPulseWidth, pulseWidth, 11, 1
+PUB, setPulseWidth, 11, 2
+PARAM, setADSR, channel, 12, 0
+PARAM, setADSR, attack, 12, 1
+PARAM, setADSR, decay, 12, 2
+PARAM, setADSR, sustain, 12, 3
+PARAM, setADSR, release, 12, 4
+PUB, setADSR, 12, 5
+PARAM, setResonance, resonanceValue, 13, 0
+PUB, setResonance, 13, 1
+PARAM, setCutoff, cutoffValue, 14, 0
+PUB, setCutoff, 14, 1
+PARAM, setFilterMask, ch1, 15, 0
+PARAM, setFilterMask, ch2, 15, 1
+PARAM, setFilterMask, ch3, 15, 2
+PUB, setFilterMask, 15, 3
+PARAM, setFilterType, lp, 16, 0
+PARAM, setFilterType, bp, 16, 1
+PARAM, setFilterType, hp, 16, 2
+PUB, setFilterType, 16, 3
+PARAM, enableRingmod, ch1, 17, 0
+PARAM, enableRingmod, ch2, 17, 1
+PARAM, enableRingmod, ch3, 17, 2
+PUB, enableRingmod, 17, 3
+PARAM, enableSynchronization, ch1, 18, 0
+PARAM, enableSynchronization, ch2, 18, 1
+PARAM, enableSynchronization, ch3, 18, 2
+PUB, enableSynchronization, 18, 3

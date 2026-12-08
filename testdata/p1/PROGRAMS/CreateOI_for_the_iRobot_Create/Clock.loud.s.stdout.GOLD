@@ -1,0 +1,30 @@
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PUB, Resume, 2, 0
+PUB, Update, 3, 0
+PARAM, TMilliseconds, t, 4, 0
+PUB, TMilliseconds, 4, 1
+PARAM, TSeconds, t, 5, 0
+PUB, TSeconds, 5, 1
+PARAM, TMinutes, t, 6, 0
+PUB, TMinutes, 6, 1
+PARAM, THours, t, 7, 0
+PUB, THours, 7, 1
+PUB, Milliseconds, 8, 0
+PUB, Seconds, 9, 0
+PUB, Minute, 10, 0
+PUB, Hour, 11, 0
+PUB, Day, 12, 0
+PUB, TimeInSeconds, 13, 0
+PUB, TimeInMinutes, 14, 0
+PUB, TimeInMilliseconds, 15, 0
+PARAM, Set, d, 16, 0
+PARAM, Set, h, 16, 1
+PARAM, Set, m, 16, 2
+PARAM, Set, s, 16, 3
+PUB, Set, 16, 4
+PARAM, TReset, t, 17, 0
+PUB, TReset, 17, 1
+PUB, ResetC, 18, 0
+PARAM, Delay, ms, 19, 0
+PUB, Delay, 19, 1

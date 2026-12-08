@@ -1,0 +1,21 @@
+CON, frame_buffers, 8
+CON, frame_bytes, 16
+CON, frame_longs, 4
+CON, frame_buffer_bytes, 128
+CON, frame_buffer_longs, 32
+PARAM, start, tract_ptr, 0, 0
+PARAM, start, pos_pin, 0, 1
+PARAM, start, neg_pin, 0, 2
+PARAM, start, fm_offset, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0
+PARAM, set_attenuation, level, 2, 0
+PUB, set_attenuation, 2, 1
+PARAM, set_pace, percentage, 3, 0
+PUB, set_pace, 3, 1
+PARAM, go, time, 4, 0
+PUB, go, 4, 1
+PUB, full, 5, 0
+PUB, empty, 6, 0
+PUB, sample_ptr, 7, 0
+PUB, aural_id, 8, 0

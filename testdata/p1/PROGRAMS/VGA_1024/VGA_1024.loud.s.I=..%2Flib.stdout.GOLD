@@ -1,0 +1,40 @@
+CON, cols, 128
+CON, rows, 64
+CON, chars, 8192
+CON, esc, 203
+PARAM, start, BasePin, 0, 0
+PARAM, start, kbdflag, 0, 1
+PARAM, start, kbd_dpin, 0, 2
+PARAM, start, kbd_cpin, 0, 3
+PARAM, start, kbd_lock, 0, 4
+PARAM, start, kbd_auto, 0, 5
+PUB, start, 0, 6
+PARAM, bin, value, 1, 0
+PARAM, bin, digits, 1, 1
+PUB, bin, 1, 2
+PARAM, binFP, value, 2, 0
+PUB, binFP, 2, 1
+PUB, cls, 3, 0
+PARAM, color, ColorVal, 4, 0
+PUB, color, 4, 1
+PARAM, rowcolor, ColorVal, 5, 0
+PARAM, rowcolor, row, 5, 1
+PUB, rowcolor, 5, 2
+PARAM, rowtextcolor, ColorVal, 6, 0
+PARAM, rowtextcolor, row, 6, 1
+PUB, rowtextcolor, 6, 2
+PARAM, screentextcolor, ColorVal, 7, 0
+PUB, screentextcolor, 7, 1
+PARAM, cursloc, x, 8, 0
+PARAM, cursloc, y, 8, 1
+PUB, cursloc, 8, 2
+PARAM, dec, value, 9, 0
+PUB, dec, 9, 1
+PUB, getkey, 10, 0
+PARAM, hex, value, 11, 0
+PARAM, hex, digits, 11, 1
+PUB, hex, 11, 2
+PARAM, out, c, 12, 0
+PUB, out, 12, 1
+PARAM, str, string_ptr, 13, 0
+PUB, str, 13, 1

@@ -1,0 +1,5 @@
+CON, overlay_size, 320
+PUB, Start, 0, 0
+PARAM, OverlayParams, o_start, 1, 0
+PARAM, OverlayParams, o_end, 1, 1
+PUB, OverlayParams, 1, 2

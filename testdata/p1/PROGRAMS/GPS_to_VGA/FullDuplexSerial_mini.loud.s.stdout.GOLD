@@ -1,0 +1,7 @@
+PARAM, start, rxpin, 0, 0
+PARAM, start, txpin, 0, 1
+PARAM, start, mode, 0, 2
+PARAM, start, baudrate, 0, 3
+PUB, start, 0, 4
+PUB, rxcheck, 1, 0
+PUB, rx, 2, 0

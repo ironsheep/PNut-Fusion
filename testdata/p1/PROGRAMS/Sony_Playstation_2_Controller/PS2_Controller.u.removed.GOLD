@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+PS2_Controller.get_Data1
+PS2_Controller.get_Data2
+PS2_Controller.get_RightX
+PS2_Controller.get_RightY
+PS2_Controller.get_LeftX
+PS2_Controller.get_LeftY
+---------------
+    6 methods removed
+    0 objects removed
+   64 bytes saved
+--------------------------

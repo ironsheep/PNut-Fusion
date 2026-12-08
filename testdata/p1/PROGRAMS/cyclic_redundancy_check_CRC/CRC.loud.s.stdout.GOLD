@@ -1,0 +1,5 @@
+PARAM, CRC8_str, key, 0, 0
+PUB, CRC8_str, 0, 1
+PARAM, CRC8_bin, key, 1, 0
+PARAM, CRC8_bin, len, 1, 1
+PUB, CRC8_bin, 1, 2

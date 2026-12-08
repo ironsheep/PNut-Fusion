@@ -1,0 +1,25 @@
+Unused Method Elimination:
+Unused Methods:
+Format.isxdigit
+Format.sscanf
+Format.bscanf
+Format.atoib
+MultiCogSerialDebug.rxflush
+MultiCogSerialDebug.rxtime
+MultiCogSerialDebug.GetNumber
+DataloggerSPI.setShortCommandset
+DataloggerSPI.setExtendedCommandset
+DataloggerSPI.setMonitormodeAscii
+DataloggerSPI.setMonitormodeHex
+DataloggerSPI.echo
+DataloggerSPI.renameFile
+DataloggerSPI.seek
+DataloggerSPI.diskVolumeLabel
+DataloggerSPI.diskSuspend
+DataloggerSPI.diskWakeup
+DataloggerSPI.monitorSuspend
+---------------
+   18 methods removed
+    0 objects removed
+ 1164 bytes saved
+--------------------------

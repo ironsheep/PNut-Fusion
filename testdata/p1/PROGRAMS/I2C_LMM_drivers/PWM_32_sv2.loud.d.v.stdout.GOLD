@@ -1,0 +1,426 @@
+Compiling...
+PWM_32_sv2.spin
+Done.
+Program size is 2080 bytes
+TYPE: 43   VALUE: 00001FD6 (00000000)   NAME: RESOLUTION
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: UPDATETONTOFF
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: IO_STATE
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: DUTYOVERRIDE
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: SYNCPHASE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DUTY_DEFAULT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: DUTY_100
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: DUTY_0
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DISABLEPIN
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: ENABLEPIN
+TYPE: 43   VALUE: 000001F4 (00000000)   NAME: LOWRANGE
+TYPE: 43   VALUE: 000009C4 (00000000)   NAME: HIGHRANGE
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: PHASESYNC
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: DUTY
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: SERVO
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: SERVOFAST
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: PWM
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: STATEMODE
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: DUTYMODE
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: GETCODEPTR
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: GETCODESIZE
+TYPE: 53   VALUE: 0000040C (00000005)   NAME: DOCOMMAND
+TYPE: 48   VALUE: 00000034 (00000000)   NAME: ID
+TYPE: 4A   VALUE: 00000038 (00000004)   NAME: COG
+TYPE: 4A   VALUE: 0000003C (00000008)   NAME: COMMAND
+TYPE: 4A   VALUE: 00000040 (0000000c)   NAME: ARG0
+TYPE: 4A   VALUE: 00000044 (00000010)   NAME: ARG1
+TYPE: 4A   VALUE: 00000048 (00000014)   NAME: ARG2
+TYPE: 4A   VALUE: 0000004C (00000018)   NAME: PWM_ASM
+TYPE: 4A   VALUE: 0000006C (00000020)   NAME: MAIN_PWM_LOOP
+TYPE: 4A   VALUE: 00000070 (00000024)   NAME: CH01
+TYPE: 4A   VALUE: 00000080 (00000034)   NAME: CH02
+TYPE: 4A   VALUE: 00000090 (00000044)   NAME: CH03
+TYPE: 4A   VALUE: 000000A0 (00000054)   NAME: CH04
+TYPE: 4A   VALUE: 000000B0 (00000064)   NAME: CH05
+TYPE: 4A   VALUE: 000000C0 (00000074)   NAME: CH06
+TYPE: 4A   VALUE: 000000D0 (00000084)   NAME: CH07
+TYPE: 4A   VALUE: 000000E0 (00000094)   NAME: CH08
+TYPE: 4A   VALUE: 000000F0 (000000a4)   NAME: CH09
+TYPE: 4A   VALUE: 00000100 (000000b4)   NAME: CH10
+TYPE: 4A   VALUE: 00000110 (000000c4)   NAME: CH11
+TYPE: 4A   VALUE: 00000120 (000000d4)   NAME: CH12
+TYPE: 4A   VALUE: 00000130 (000000e4)   NAME: CH13
+TYPE: 4A   VALUE: 00000140 (000000f4)   NAME: CH14
+TYPE: 4A   VALUE: 00000150 (00000104)   NAME: CH15
+TYPE: 4A   VALUE: 00000160 (00000114)   NAME: CH16
+TYPE: 4A   VALUE: 00000170 (00000124)   NAME: CH17
+TYPE: 4A   VALUE: 00000180 (00000134)   NAME: CH18
+TYPE: 4A   VALUE: 00000190 (00000144)   NAME: CH19
+TYPE: 4A   VALUE: 000001A0 (00000154)   NAME: CH20
+TYPE: 4A   VALUE: 000001B0 (00000164)   NAME: CH21
+TYPE: 4A   VALUE: 000001C0 (00000174)   NAME: CH22
+TYPE: 4A   VALUE: 000001D0 (00000184)   NAME: CH23
+TYPE: 4A   VALUE: 000001E0 (00000194)   NAME: CH24
+TYPE: 4A   VALUE: 000001F0 (000001a4)   NAME: CH25
+TYPE: 4A   VALUE: 00000200 (000001b4)   NAME: CH26
+TYPE: 4A   VALUE: 00000210 (000001c4)   NAME: CH27
+TYPE: 4A   VALUE: 00000220 (000001d4)   NAME: CH28
+TYPE: 4A   VALUE: 00000230 (000001e4)   NAME: CH29
+TYPE: 4A   VALUE: 00000240 (000001f4)   NAME: CH30
+TYPE: 4A   VALUE: 00000250 (00000204)   NAME: CH31
+TYPE: 4A   VALUE: 00000260 (00000214)   NAME: CH32
+TYPE: 4A   VALUE: 00000320 (000002d4)   NAME: _UPDATE_TONTOFF
+TYPE: 4A   VALUE: 00000340 (000002f4)   NAME: TN
+TYPE: 4A   VALUE: 00000344 (000002f8)   NAME: TF
+TYPE: 4A   VALUE: 0000034C (00000300)   NAME: _UPDATE_IO_STATE
+TYPE: 4A   VALUE: 00000374 (00000328)   NAME: _DUTYOVERRIDE
+TYPE: 4A   VALUE: 000003A4 (00000358)   NAME: CHMODIFY
+TYPE: 4A   VALUE: 000003B0 (00000364)   NAME: _SYNCPHASE
+TYPE: 4A   VALUE: 000003C0 (00000374)   NAME: CH1_READ
+TYPE: 4A   VALUE: 000003DC (00000390)   NAME: CH2_WRITE
+TYPE: 4A   VALUE: 000003E8 (0000039c)   NAME: D_100
+TYPE: 4A   VALUE: 000003EC (000003a0)   NAME: D_0
+TYPE: 4A   VALUE: 000003F0 (000003a4)   NAME: D_DEFAULT
+TYPE: 4A   VALUE: 000003F4 (000003a8)   NAME: ZERO
+TYPE: 4A   VALUE: 000003F8 (000003ac)   NAME: TEMP2
+TYPE: 4A   VALUE: 000003FC (000003b0)   NAME: CMD_ADDRESS
+TYPE: 4A   VALUE: 00000400 (000003b4)   NAME: ARG_0
+TYPE: 4A   VALUE: 00000404 (000003b8)   NAME: ARG_1
+TYPE: 4A   VALUE: 00000408 (000003bc)   NAME: ARG_2
+TYPE: 4A   VALUE: 0000040C (000003c0)   NAME: TEMP
+TYPE: 4A   VALUE: 0000040C (000003c0)   NAME: TEMP1
+TYPE: 4A   VALUE: 00000410 (000003c4)   NAME: _INDEX
+TYPE: 4A   VALUE: 00000410 (000003c4)   NAME: _CH1
+TYPE: 4A   VALUE: 00000414 (000003c8)   NAME: _OVERRIDE
+TYPE: 4A   VALUE: 00000414 (000003c8)   NAME: _PINVALUE
+TYPE: 4A   VALUE: 00000414 (000003c8)   NAME: _TON
+TYPE: 4A   VALUE: 00000414 (000003c8)   NAME: _CH2
+TYPE: 4A   VALUE: 00000418 (000003cc)   NAME: _TOFF
+TYPE: 4A   VALUE: 00000418 (000003cc)   NAME: _PHASE
+TYPE: 4A   VALUE: 0000041C (000003d0)   NAME: MASK
+TYPE: 4A   VALUE: 0000049C (00000450)   NAME: T1
+TYPE: 4A   VALUE: 0000051C (000004d0)   NAME: T_OFF_CH
+TYPE: 4A   VALUE: 0000059C (00000550)   NAME: T_ON__CH
+TYPE: 4A   VALUE: 0000061C (000005d0)   NAME: CH
+TYPE: 4A   VALUE: 0000069C (00000650)   NAME: END
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PIN2
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PHASE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DUTYCYCLE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BASEPERIOD
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TON
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TOFF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PULSEWIDTH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TON
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: TOFF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PULSEWIDTH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MAXWIDTH
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: TON
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TOFF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ONTIME
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: OFFTIME
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _A0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _A1
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _A2
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _COM
+
+Distilled longs: 0
+
+OBJ bytes: 2331
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 10 08 10 08 0D 00 9C 06 00 00 A7 06 00 00   ................
+0010- BB 06 00 00 CE 06 0C 00 53 07 08 00 5C 07 08 00   ........S...\...
+0020- 85 07 00 00 D1 07 00 00 DA 07 00 00 E3 07 00 00   ................
+0030- E7 07 00 00 EF 07 00 00 00 00 00 00 00 00 00 00   ................
+0040- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0050- F0 E1 BD A0 F0 D8 BD A0 04 E0 FD 80 F0 DA BD A0   ................
+0060- 04 E0 FD 80 F0 DC BD A0 04 E0 FD 80 F0 DE BD A0   ................
+0070- 01 28 FE 85 F4 E8 B2 6E 34 29 A2 A0 54 29 92 A0   .(.....n4)..T)..
+0080- 01 2A FE 85 F5 EA B2 6E 35 2B A2 A0 55 2B 92 A0   .*.....n5+..U+..
+0090- 01 2C FE 85 F6 EC B2 6E 36 2D A2 A0 56 2D 92 A0   .,.....n6-..V-..
+00A0- 01 2E FE 85 F7 EE B2 6E 37 2F A2 A0 57 2F 92 A0   .......n7/..W/..
+00B0- 01 30 FE 85 F8 F0 B2 6E 38 31 A2 A0 58 31 92 A0   .0.....n81..X1..
+00C0- 01 32 FE 85 F9 F2 B2 6E 39 33 A2 A0 59 33 92 A0   .2.....n93..Y3..
+00D0- 01 34 FE 85 FA F4 B2 6E 3A 35 A2 A0 5A 35 92 A0   .4.....n:5..Z5..
+00E0- 01 36 FE 85 FB F6 B2 6E 3B 37 A2 A0 5B 37 92 A0   .6.....n;7..[7..
+00F0- 01 38 FE 85 FC F8 B2 6E 3C 39 A2 A0 5C 39 92 A0   .8.....n<9..\9..
+0100- 01 3A FE 85 FD FA B2 6E 3D 3B A2 A0 5D 3B 92 A0   .:.....n=;..];..
+0110- 01 3C FE 85 FE FC B2 6E 3E 3D A2 A0 5E 3D 92 A0   .<.....n>=..^=..
+0120- 01 3E FE 85 FF FE B2 6E 3F 3F A2 A0 5F 3F 92 A0   .>.....n??.._?..
+0130- 01 40 FE 85 00 01 B3 6E 40 41 A2 A0 60 41 92 A0   .@.....n@A..`A..
+0140- 01 42 FE 85 01 03 B3 6E 41 43 A2 A0 61 43 92 A0   .B.....nAC..aC..
+0150- 01 44 FE 85 02 05 B3 6E 42 45 A2 A0 62 45 92 A0   .D.....nBE..bE..
+0160- 01 46 FE 85 03 07 B3 6E 43 47 A2 A0 63 47 92 A0   .F.....nCG..cG..
+0170- 01 48 FE 85 04 09 B3 6E 44 49 A2 A0 64 49 92 A0   .H.....nDI..dI..
+0180- 01 4A FE 85 05 0B B3 6E 45 4B A2 A0 65 4B 92 A0   .J.....nEK..eK..
+0190- 01 4C FE 85 06 0D B3 6E 46 4D A2 A0 66 4D 92 A0   .L.....nFM..fM..
+01A0- 01 4E FE 85 07 0F B3 6E 47 4F A2 A0 67 4F 92 A0   .N.....nGO..gO..
+01B0- 01 50 FE 85 08 11 B3 6E 48 51 A2 A0 68 51 92 A0   .P.....nHQ..hQ..
+01C0- 01 52 FE 85 09 13 B3 6E 49 53 A2 A0 69 53 92 A0   .R.....nIS..iS..
+01D0- 01 54 FE 85 0A 15 B3 6E 4A 55 A2 A0 6A 55 92 A0   .T.....nJU..jU..
+01E0- 01 56 FE 85 0B 17 B3 6E 4B 57 A2 A0 6B 57 92 A0   .V.....nKW..kW..
+01F0- 01 58 FE 85 0C 19 B3 6E 4C 59 A2 A0 6C 59 92 A0   .X.....nLY..lY..
+0200- 01 5A FE 85 0D 1B B3 6E 4D 5B A2 A0 6D 5B 92 A0   .Z.....nM[..m[..
+0210- 01 5C FE 85 0E 1D B3 6E 4E 5D A2 A0 6E 5D 92 A0   .\.....nN]..n]..
+0220- 01 5E FE 85 0F 1F B3 6E 4F 5F A2 A0 6F 5F 92 A0   .^.....nO_..o_..
+0230- 01 60 FE 85 10 21 B3 6E 50 61 A2 A0 70 61 92 A0   .`...!.nPa..pa..
+0240- 01 62 FE 85 11 23 B3 6E 51 63 A2 A0 71 63 92 A0   .b...#.nQc..qc..
+0250- 01 64 FE 85 12 25 B3 6E 52 65 A2 A0 72 65 92 A0   .d...%.nRe..re..
+0260- 01 66 FE 85 13 27 B3 6E 53 67 A2 A0 73 67 92 A0   .f...'.nSg..sg..
+0270- 74 E1 BD A0 75 E1 BD 68 76 E1 BD 68 77 E1 BD 68   t...u..hv..hw..h
+0280- 78 E1 BD 68 79 E1 BD 68 7A E1 BD 68 7B E1 BD 68   x..hy..hz..h{..h
+0290- 7C E1 BD 68 7D E1 BD 68 7E E1 BD 68 7F E1 BD 68   |..h}..h~..h...h
+02A0- 80 E1 BD 68 81 E1 BD 68 82 E1 BD 68 83 E1 BD 68   ...h...h...h...h
+02B0- 84 E1 BD 68 85 E1 BD 68 86 E1 BD 68 87 E1 BD 68   ...h...h...h...h
+02C0- 88 E1 BD 68 89 E1 BD 68 8A E1 BD 68 8B E1 BD 68   ...h...h...h...h
+02D0- 8C E1 BD 68 8D E1 BD 68 8E E1 BD 68 8F E1 BD 68   ...h...h...h...h
+02E0- 90 E1 BD 68 91 E1 BD 68 92 E1 BD 68 93 E1 BD 68   ...h...h...h...h
+02F0- F0 E8 BF A0 EC E0 BD 0A 08 00 68 5C 01 E0 7D 6E   ..........h\..}n
+0300- B5 00 68 5C 02 E0 7D 6E C0 00 68 5C 03 E0 7D 6E   ..h\..}n..h\..}n
+0310- CA 00 68 5C 04 E0 7D 6E D9 00 68 5C EC D4 3D 08   ..h\..}n..h\..=.
+0320- 08 00 7C 5C ED E2 BD 08 EE E4 BD 08 34 E3 FD 80   ..|\........4...
+0330- F1 7C BD 54 EF E6 BD 08 20 E2 FD 80 F1 7A BD 54   .|.T.... ....z.T
+0340- EC D4 3D 08 F2 00 BC A0 F3 00 BC A0 08 00 7C 5C   ..=...........|\
+0350- ED E2 BD 08 EE E4 BD 08 01 E0 FD A0 F1 E0 BD 2C   ...............,
+0360- EC D4 3D 08 01 E4 7D 62 00 00 00 00 F0 EC 97 68   ..=...}b.......h
+0370- F0 EC AB 64 08 00 7C 5C ED E2 BD 08 EE E4 BD 08   ...d..|\........
+0380- F1 E0 BD A0 02 E0 FD 2C 09 E0 FD 80 F0 AC BD 54   .......,.......T
+0390- 00 00 00 00 E9 E0 BD A0 01 E4 7D 6E E7 E0 A9 A0   ..........}n....
+03A0- 02 E4 7D 6E E8 E0 A9 A0 F0 00 BC 58 EC D4 3D 08   ..}n.......X..=.
+03B0- 08 00 7C 5C ED E0 BD 08 14 E1 FD 80 F0 BA BD 50   ..|\...........P
+03C0- 00 00 00 00 00 E0 BD A0 EF D6 BD 08 EB E0 BD 80   ................
+03D0- EE D6 BD 08 14 D7 FD 80 EB C8 BD 54 00 00 00 00   ...........T....
+03E0- F0 00 BC A0 EC D4 3D 08 08 00 7C 5C D1 00 00 00   ......=...|\....
+03F0- C9 00 00 00 DD 00 00 00 00 00 00 00 00 00 00 00   ................
+0400- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0410- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0420- 01 00 00 00 02 00 00 00 04 00 00 00 08 00 00 00   ................
+0430- 10 00 00 00 20 00 00 00 40 00 00 00 80 00 00 00   .... ...@.......
+0440- 00 01 00 00 00 02 00 00 00 04 00 00 00 08 00 00   ................
+0450- 00 10 00 00 00 20 00 00 00 40 00 00 00 80 00 00   ..... ...@......
+0460- 00 00 01 00 00 00 02 00 00 00 04 00 00 00 08 00   ................
+0470- 00 00 10 00 00 00 20 00 00 00 40 00 00 00 80 00   ...... ...@.....
+0480- 00 00 00 01 00 00 00 02 00 00 00 04 00 00 00 08   ................
+0490- 00 00 00 10 00 00 00 20 00 00 00 40 00 00 00 80   ....... ...@....
+04A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04B0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0500- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0510- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0520- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0530- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0540- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0550- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0560- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0570- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0580- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0590- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+05A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+05B0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+05C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+05D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+05E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+05F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0600- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0610- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0620- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0630- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0640- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0650- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0660- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0670- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0680- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0690- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+06A0- C4 38 0A 06 C6 38 98 36 ED 21 32 C4 38 35 FC 0A   .8...8.6.!2.85..
+06B0- 0D 29 85 34 34 C7 4C C7 3C 28 36 EC C5 38 32 6C   .).44.L.<(6..82l
+06C0- 39 03 E8 F4 39 1F D6 F6 6D 01 64 68 6C 37 01 05   9...9...m.dhl7..
+06D0- 0C 32 6C 35 FB 0A 80 79 68 35 FC 0A 0B 01 64 37   .2l5...yh5....d7
+06E0- 00 05 09 01 64 36 05 08 68 38 64 FC 0A 0A 01 64   ....d6..h8d....d
+06F0- 36 05 09 01 64 36 05 08 68 35 FB 68 38 64 FB F0   6...d6..h5.h8d..
+0700- 0A 80 4C 6C 39 03 E8 F4 39 1F D6 F6 71 68 70 F4   ..Ll9...9...qhp.
+0710- 38 64 F6 75 70 74 ED 79 74 35 FC 0A 05 01 64 36   8d.upt.yt5....d6
+0720- 05 09 78 35 FC 0A 06 01 64 37 00 05 09 74 35 FC   ..x5....d7...t5.
+0730- 78 35 FC F0 0A 05 01 64 35 05 08 74 35 FB 78 35   x5.....d5..t5.x5
+0740- FB F2 0A 0B 01 64 74 78 05 07 01 64 35 05 09 04   .....dtx...d5...
+0750- 05 01 64 35 05 08 32 01 64 68 39 4E 20 05 06 32   ..d5..2.dh9N ..2
+0760- 68 35 FB 0A 1E 68 39 03 E8 F4 39 1F D6 F6 71 6C   h5...h9...9...ql
+0770- 68 ED 39 03 E8 F4 39 1F D6 F6 75 01 64 70 74 05   h.9...9...u.dpt.
+0780- 07 04 05 01 64 35 05 08 32 68 35 FC 0A 0B 01 64   ....d5..2h5....d
+0790- 37 00 05 09 01 64 36 05 08 6C 35 FC 0A 0A 01 64   7....d6..l5....d
+07A0- 36 05 09 01 64 36 05 08 68 35 FC 6C 35 FC F0 0A   6...d6..h5.l5...
+07B0- 05 01 64 35 05 08 68 35 FB 6C 35 FB F0 0A 15 01   ..d5..h5.l5.....
+07C0- 64 68 36 ED 6C 36 ED 36 05 0C 01 64 35 05 09 01   dh6.l6.6...d5...
+07D0- 64 36 05 08 32 01 64 68 35 37 00 05 0C 32 01 64   d6..2.dh57...2.d
+07E0- 68 35 37 21 05 0C 32 C7 4C 33 32 C7 86 9C C7 4C   h57!..2.L32....L
+07F0- ED 33 32 84 34 2A FF 0B 02 04 78 64 C5 40 68 C5   .32.4*....xd.@h.
+0800- 44 6C C5 48 70 C5 3C C4 3C 35 FC 0B 02 04 78 84   Dl.Hp.<.<5....x.
+0810- 34 2F 32 00 FD 52 45 53 4F 4C 55 54 49 4F 4E 10   4/2..RESOLUTION.
+0820- D6 1F 00 00 55 50 44 41 54 45 54 4F 4E 54 4F 46   ....UPDATETONTOF
+0830- 46 10 01 00 00 00 49 4F 5F 53 54 41 54 45 10 02   F.....IO_STATE..
+0840- 00 00 00 44 55 54 59 4F 56 45 52 52 49 44 45 10   ...DUTYOVERRIDE.
+0850- 03 00 00 00 53 59 4E 43 50 48 41 53 45 10 04 00   ....SYNCPHASE...
+0860- 00 00 44 55 54 59 5F 44 45 46 41 55 4C 54 10 00   ..DUTY_DEFAULT..
+0870- 00 00 00 44 55 54 59 5F 31 30 30 10 01 00 00 00   ...DUTY_100.....
+0880- 44 55 54 59 5F 30 10 02 00 00 00 44 49 53 41 42   DUTY_0.....DISAB
+0890- 4C 45 50 49 4E 10 00 00 00 00 45 4E 41 42 4C 45   LEPIN.....ENABLE
+08A0- 50 49 4E 10 01 00 00 00 4C 4F 57 52 41 4E 47 45   PIN.....LOWRANGE
+08B0- 10 F4 01 00 00 48 49 47 48 52 41 4E 47 45 10 C4   .....HIGHRANGE..
+08C0- 09 00 00 53 54 4F 50 00 53 54 41 52 54 00 50 48   ...STOP.START.PH
+08D0- 41 53 45 53 59 4E 43 03 44 55 54 59 03 53 45 52   ASESYNC.DUTY.SER
+08E0- 56 4F 02 53 45 52 56 4F 46 41 53 54 03 50 57 4D   VO.SERVOFAST.PWM
+08F0- 03 53 54 41 54 45 4D 4F 44 45 02 44 55 54 59 4D   .STATEMODE.DUTYM
+0900- 4F 44 45 02 47 45 54 43 4F 44 45 50 54 52 00 47   ODE.GETCODEPTR.G
+0910- 45 54 43 4F 44 45 53 49 5A 45 00                  ETCODESIZE.
+''*******************************************
+''*  PWM Object                        V2.0 *
+''*  Author: Beau Schwabe                   *
+''*  Copyright (c) 2009 Parallax, Inc.      *               
+''*  See end of file for terms of use.      *               
+''*******************************************
+
+Revision History:
+  Version 1.0   - (05/01/2009) initial release
+  Version 2.0   - (08/06/2009) bug/error fix:
+                                   1)Time on/off mode swapped in PWM function
+                                   2)locked I/O states when returning from 0% or 100% Duty Cycle modes
+                                     to 'normal' 1% to 99% Duty Cycle modes.
+
+Tim Moore
+  Version S2.0  - (08/10/2009)  modified to be usable across multiple cogs/objects
+                                since it can drive up to 32 pins only need 1 of these objects
+                                Copied servo low/highrange from servo32v6
+                  (05/14/2010)  Added ServoFast to support Servo output with different (faster) than 20ms cycle
+                  (05/25/2010)  Added functions to get hub pointer to cog code so it can be reused
+
+Object "PWM_32_sv2" Interface:
+
+PUB  Stop
+PUB  Start
+PUB  PhaseSync(Pin1, Pin2, Phase)
+PUB  Duty(Pin, DutyCycle, Period)
+PUB  Servo(Pin, PulseWidth)
+PUB  ServoFast(Pin, PulseWidth, MaxWidth)
+PUB  PWM(Pin, OnTime, OffTime)
+PUB  StateMode(Pin, State)
+PUB  DutyMode(Pin, Mode)
+PUB  getcodeptr
+PUB  getcodesize
+
+Program:  516 Longs
+Variable: 0 Longs
+Resolution
+Commands
+DutyModes
+StateModes
+
+_________
+PUB  Stop
+
+
+__________
+PUB  Start
+
+ Initialize PWM cog
+
+_________________________________
+PUB  PhaseSync(Pin1, Pin2, Phase)
+
+ Pin1 = 0 to 31                          
+ Pin2 = 0 to 31
+ Phase = amount of signal offset
+ in microseconds
+ The current Phase of Pin1 is copied,
+ the Phase offset is added to that
+ and the Phase of Pin2 is updated with
+ the new value.
+
+_________________________________
+PUB  Duty(Pin, DutyCycle, Period)
+
+ Pin = 0 to 31
+ DutyCycle = 0 to 100
+ Period is in micro seconds and
+ represents the repetition rate 
+ of the PWM signal. 
+ If Period = 0 then the pin is disabled
+
+___________________________
+PUB  Servo(Pin, PulseWidth)
+
+ Pin = 0 to 31
+Period is 20ms
+
+_________________________________________
+PUB  ServoFast(Pin, PulseWidth, MaxWidth)
+
+ Pin = 0 to 31
+ PulseWidth ... 1000 = 1us / 2000 = 2us
+ If Pulsewidth = 0 then the pin is disabled
+
+______________________________
+PUB  PWM(Pin, OnTime, OffTime)
+
+ Pin = 0 to 31
+ An OnTime value of 0 forces a 0% Duty Cycle
+ An OffTime value of 0 forces a 100% Duty Cycle                                     
+ If OnTime & OffTime are both 0 then the pin is         
+ disabled.
+ ONLY allow OnTime and OffTime to update if they are NOT Zero         
+
+__________________________
+PUB  StateMode(Pin, State)
+
+ Pin = 0 to 31
+ If State is 0 then pin is disabled
+ If State is 1 then pin is enabled
+
+________________________
+PUB  DutyMode(Pin, Mode)
+
+ Pin = 0 to 31
+ If Duty = 0 then the pin is in it's default state
+ If Duty = 1 then the pin is forced HIGH ; 100%
+ If Duty = 2 then the pin is forced LOW  ; 0%
+
+_______________
+PUB  getcodeptr
+
+
+________________
+PUB  getcodesize
+
+ Update IO Pins
+Check if Command is waiting
+Command Detected ; Check for valid Commands
+-------------------------Defined variables---------------------------------
+---------------------Defined Aliased variables-----------------------------
+------------------Defined PWM specific variables---------------------------
+----------------This Block of memory needs to stay intact-------------------
+----------------------------------------------------------------------------              
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

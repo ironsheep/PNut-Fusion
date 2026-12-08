@@ -1,0 +1,4 @@
+top.spin(4:5) : error : Expected a unique subroutine name
+Line:
+PRI main
+Offending Item: main

@@ -1,0 +1,30 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.tx
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+GPS_Str_NMEA_Lite.StopCOGs
+GPS_Str_NMEA_Lite.Str_UTC_Time
+GPS_Str_NMEA_Lite.Str_UTC_Date
+GPS_Str_NMEA_Lite.Str_Latitude
+GPS_Str_NMEA_Lite.Str_Lat_N_S
+GPS_Str_NMEA_Lite.Str_Longitude
+GPS_Str_NMEA_Lite.Str_Lon_E_W
+GPS_Str_NMEA_Lite.Str_Speed_Over_Ground
+GPS_Str_NMEA_Lite.Str_Course_Over_Ground
+GPS_Str_NMEA_Lite.Str_Mag_Variation
+GPS_Str_NMEA_Lite.Str_MagVar_E_W
+GPS_Str_NMEA_Lite.Str_Altitude_Above_MSL
+GPS_Str_NMEA_Lite.Str_Altitude_Unit
+GPS_Str_NMEA_Lite.Str_Geoid_Height
+GPS_Str_NMEA_Lite.Str_Geoid_Height_U
+GPS_Str_NMEA_Lite.Wait_For_New_Data_Decoded
+---------------
+   23 methods removed
+    0 objects removed
+  456 bytes saved
+--------------------------

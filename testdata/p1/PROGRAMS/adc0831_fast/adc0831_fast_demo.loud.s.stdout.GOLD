@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _XinFREQ, 5000000
+CON, cs, 0
+CON, clk, 1
+CON, d0, 2
+CON, sampleRate, 30000
+PUB, go, 0, 0

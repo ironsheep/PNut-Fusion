@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _irrpin, 0
+CON, _irxpin, 1
+PUB, start, 0, 0
+PUB, sp, 1, 0
+PUB, comma, 2, 0
+PUB, nl, 3, 0

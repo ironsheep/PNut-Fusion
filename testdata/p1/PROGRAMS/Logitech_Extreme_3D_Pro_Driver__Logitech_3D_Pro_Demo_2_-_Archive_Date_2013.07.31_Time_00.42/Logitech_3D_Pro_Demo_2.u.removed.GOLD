@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+MCP3208_fast_ADC.average
+MCP3208_fast_ADC.div
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+Logitech_3D_Pro_Demo_2.Stop
+---------------
+    7 methods removed
+    0 objects removed
+  172 bytes saved
+--------------------------

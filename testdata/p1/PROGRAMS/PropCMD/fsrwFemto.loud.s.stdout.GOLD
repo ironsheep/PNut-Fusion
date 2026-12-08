@@ -1,0 +1,72 @@
+CON, SECTORSIZE, 512
+CON, SECTORSHIFT, 9
+CON, DIRSIZE, 32
+CON, DIRSHIFT, 5
+CON, bootAddr, 7340032
+CON, vbase, 8
+PARAM, start, ioControl, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PARAM, checkPresence, address, 2, 0
+PUB, checkPresence, 2, 1
+PARAM, writeWait, address, 3, 0
+PUB, writeWait, 3, 1
+PARAM, initSDCard, DO, 4, 0
+PARAM, initSDCard, Clk, 4, 1
+PARAM, initSDCard, DI, 4, 2
+PARAM, initSDCard, CS, 4, 3
+PUB, initSDCard, 4, 4
+PUB, stopSDCard, 5, 0
+PUB, bootSDCard, 6, 0
+PARAM, readSDCard, address, 7, 0
+PARAM, readSDCard, bufAdr, 7, 1
+PARAM, readSDCard, size, 7, 2
+PUB, readSDCard, 7, 3
+PARAM, writeSDCard, address, 8, 0
+PARAM, writeSDCard, bufAdr, 8, 1
+PARAM, writeSDCard, size, 8, 2
+PUB, writeSDCard, 8, 3
+PUB, unmount, 9, 0
+PARAM, out, c, 10, 0
+PUB, out, 10, 1
+PARAM, str, stringptr, 11, 0
+PUB, str, 11, 1
+PARAM, dec, value, 12, 0
+PUB, dec, 12, 1
+PARAM, hex, value, 13, 0
+PARAM, hex, digits, 13, 1
+PUB, hex, 13, 2
+PARAM, bin, value, 14, 0
+PARAM, bin, digits, 14, 1
+PUB, bin, 14, 2
+PARAM, brword, b, 15, 0
+PUB, brword, 15, 1
+PARAM, brlong, b, 16, 0
+PUB, brlong, 16, 1
+PARAM, mount, DO, 17, 0
+PARAM, mount, Clk, 17, 1
+PARAM, mount, DI, 17, 2
+PARAM, mount, CS, 17, 3
+PUB, mount, 17, 4
+PUB, pflush, 18, 0
+PUB, pclose, 19, 0
+PARAM, popen, s, 20, 0
+PARAM, popen, mode, 20, 1
+PUB, popen, 20, 2
+PARAM, pread, ubuf, 21, 0
+PARAM, pread, count, 21, 1
+PUB, pread, 21, 2
+PUB, pgetc, 22, 0
+PARAM, pwrite, ubuf, 23, 0
+PARAM, pwrite, count, 23, 1
+PUB, pwrite, 23, 2
+PARAM, pputc, c, 24, 0
+PUB, pputc, 24, 1
+PUB, opendir, 25, 0
+PARAM, nextfile, fbuf, 26, 0
+PUB, nextfile, 26, 1
+PUB, dos_RootDir, 27, 0
+PUB, dos_fat, 28, 0
+PARAM, dos_clust2sd, aclust, 29, 0
+PUB, dos_clust2sd, 29, 1
+PUB, dos_fclust, 30, 0

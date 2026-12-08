@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+pc_debug.start
+pc_debug.stop
+pc_debug.out
+pc_debug.dec
+pc_debug.hex
+pc_debug.ihex
+pc_debug.bin
+pc_debug.ibin
+pc_debug.tab
+pc_debug.lf
+pc_debug.ff
+pc_debug.newline
+pc_debug.crlf
+---------------
+   13 methods removed
+    0 objects removed
+  268 bytes saved
+--------------------------

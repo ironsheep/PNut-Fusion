@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+MyLed.ShowByte
+MyLed.LShiftout
+MyLed.RShiftout
+---------------
+    3 methods removed
+    0 objects removed
+  152 bytes saved
+--------------------------

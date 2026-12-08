@@ -1,0 +1,8 @@
+PUB, STOP, 0, 0
+PARAM, Asm, DataAddress, 1, 0
+PUB, Asm, 1, 1
+PARAM, Spin, _Data, 2, 0
+PARAM, Spin, _BitResolution, 2, 1
+PARAM, Spin, _RefLOW, 2, 2
+PARAM, Spin, _RefHIGH, 2, 3
+PUB, Spin, 2, 4

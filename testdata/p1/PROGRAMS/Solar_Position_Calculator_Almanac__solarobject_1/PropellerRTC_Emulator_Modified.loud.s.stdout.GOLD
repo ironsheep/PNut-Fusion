@@ -1,0 +1,35 @@
+PARAM, Start, TimeAddress, 0, 0
+PUB, Start, 0, 1
+PARAM, SetSec, _SS, 1, 0
+PUB, SetSec, 1, 1
+PARAM, SetMin, _MM, 2, 0
+PUB, SetMin, 2, 1
+PARAM, SetHour, _HH, 3, 0
+PUB, SetHour, 3, 1
+PUB, GetHour, 4, 0
+PUB, GetMinute, 5, 0
+PUB, GetDay, 6, 0
+PUB, GetMonth, 7, 0
+PUB, GetYear, 8, 0
+PUB, GetSeconds, 9, 0
+PUB, GetAMPM, 10, 0
+PARAM, SetAMPM, _AP, 11, 0
+PUB, SetAMPM, 11, 1
+PARAM, SetDate, _DD, 12, 0
+PUB, SetDate, 12, 1
+PARAM, SetMonth, _MO, 13, 0
+PUB, SetMonth, 13, 1
+PARAM, SetYear, _YY, 14, 0
+PUB, SetYear, 14, 1
+PUB, Suspend, 15, 0
+PUB, Restart, 16, 0
+PARAM, Run, TimeAddress, 17, 0
+PUB, Run, 17, 1
+PARAM, UnParseTime, TimeAddress, 18, 0
+PUB, UnParseTime, 18, 1
+PARAM, ParseTime, TimeAddress, 19, 0
+PUB, ParseTime, 19, 1
+PARAM, ParseDateStamp, DataAddress, 20, 0
+PUB, ParseDateStamp, 20, 1
+PARAM, ParseTimeStamp, DataAddress, 21, 0
+PUB, ParseTimeStamp, 21, 1

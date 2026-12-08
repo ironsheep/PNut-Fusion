@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+Full-Duplex_COMEngine.readByte
+Full-Duplex_COMEngine.readShort
+Full-Duplex_COMEngine.readLong
+Full-Duplex_COMEngine.writeByte
+Full-Duplex_COMEngine.writeShort
+Full-Duplex_COMEngine.writeLong
+Full-Duplex_COMEngine.receiverFull
+Full-Duplex_COMEngine.transmitterFull
+Full-Duplex_COMEngine.receiverEmpty
+Full-Duplex_COMEngine.receiverFlush
+Full-Duplex_COMEngine.transmitterFill
+Full-Duplex_COMEngine.stopBitTiming
+propshell.putd
+---------------
+   13 methods removed
+    0 objects removed
+  180 bytes saved
+--------------------------

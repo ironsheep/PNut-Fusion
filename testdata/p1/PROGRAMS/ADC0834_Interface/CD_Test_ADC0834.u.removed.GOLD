@@ -1,0 +1,32 @@
+Unused Method Elimination:
+Unused Objects:
+Numbers
+Unused Methods:
+Graphics.setup
+Graphics.clear
+Graphics.copy
+Graphics.color
+Graphics.width
+Graphics.colorwidth
+Graphics.plot
+Graphics.line
+Graphics.arc
+Graphics.vec
+Graphics.vecarc
+Graphics.pix
+Graphics.pixarc
+Graphics.text
+Graphics.textarc
+Graphics.textmode
+Graphics.box
+Graphics.quad
+Graphics.tri
+Graphics.finish
+Graphics.fill
+Graphics.justify
+Graphics.setcommand
+---------------
+   23 methods removed
+    1 objects removed
+ 1408 bytes saved
+--------------------------

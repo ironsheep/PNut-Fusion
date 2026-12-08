@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+jm_ws2812.start
+jm_ws2812.start_b
+jm_ws2812.num_pixels
+jm_ws2812.wheel
+jm_ws2812.setx
+jm_ws2812.scale_rgb
+jm_ws2812.set_rgb
+jm_ws2812.set_red
+jm_ws2812.set_green
+jm_ws2812.set_blue
+jm_ws2812.fill
+jm_ws2812.read
+jm_ws2812.address
+jm_ws2812.transfer
+jm_ws2812.running
+jm_ws2812_demo.color_wipe
+jm_ws2812_demo.rainbow
+jm_ws2812_demo.rainbow_cycle
+jm_ws2812_demo.high
+jm_ws2812_demo.low
+jm_ws2812_demo.toggle
+jm_ws2812_demo.input
+---------------
+   22 methods removed
+    0 objects removed
+  584 bytes saved
+--------------------------

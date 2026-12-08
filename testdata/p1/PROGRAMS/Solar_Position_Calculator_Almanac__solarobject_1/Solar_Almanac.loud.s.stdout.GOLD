@@ -1,0 +1,10 @@
+CON, _clkmode, 1032
+CON, _XinFREQ, 5000000
+CON, Ver_Equ, 80
+CON, Sum_Sol, 172
+CON, Aut_Equ, 266
+CON, Win_Sol, 355
+CONF, CivilAngle, -6.000000
+CONF, NautAngle, -12.000000
+CONF, AstroAngle, -18.000000
+PUB, main, 0, 0

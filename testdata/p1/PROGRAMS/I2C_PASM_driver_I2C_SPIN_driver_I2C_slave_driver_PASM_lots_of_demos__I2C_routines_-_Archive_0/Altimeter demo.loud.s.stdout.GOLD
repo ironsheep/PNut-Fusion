@@ -1,0 +1,19 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SCL, 28
+CON, SDA, 29
+CON, ALT, 118
+CON, RESET, 30
+CON, ADC, 0
+CON, PRES, 64
+CON, TEMP, 80
+CON, PROM, 160
+CON, RES_256, 0
+CON, RES_512, 2
+CON, RES_1024, 4
+CON, RES_2048, 6
+CON, RES_4096, 8
+PUB, Main, 0, 0
+PUB, Altimeter_demo, 1, 0
+PARAM, Set_resolution, resol, 2, 0
+PUB, Set_resolution, 2, 1

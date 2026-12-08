@@ -1,0 +1,64 @@
+CON, bootName1, 1330594362
+CON, bootName2, 538976340
+CON, altBoot1, 1329740346
+CON, altBoot2, 538989647
+CON, blankName, 538976288
+CON, nameAddr, 32756
+CON, MaxSectorSize, 512
+CON, SectorSize, 512
+CON, SectorSizeMask, 511
+CON, SectorShift, 9
+CON, DirSize, 32
+CON, DirShift, 5
+CON, bootAddr, 7340032
+CON, vbase, 8
+PARAM, mountSDVol, spiDO, 0, 0
+PARAM, mountSDVol, spiClk, 0, 1
+PARAM, mountSDVol, spiDI, 0, 2
+PARAM, mountSDVol, spiCS, 0, 3
+PUB, mountSDVol, 0, 4
+PUB, unmountSDVol, 1, 0
+PUB, startSDFiles, 2, 0
+PARAM, nextSDFiles, fbuf, 3, 0
+PUB, nextSDFiles, 3, 1
+PARAM, openFile, s, 4, 0
+PARAM, openFile, mode, 4, 1
+PUB, openFile, 4, 2
+PUB, closeFile, 5, 0
+PUB, flushBuffer, 6, 0
+PARAM, readFile, address, 7, 0
+PARAM, readFile, count, 7, 1
+PUB, readFile, 7, 2
+PUB, getByte, 8, 0
+PARAM, writeFile, address, 9, 0
+PARAM, writeFile, count, 9, 1
+PUB, writeFile, 9, 2
+PUB, eepromPtrValue, 10, 0
+PARAM, bootFile, s, 11, 0
+PUB, bootFile, 11, 1
+PARAM, readEEPROM, address, 12, 0
+PARAM, readEEPROM, bufAdr, 12, 1
+PARAM, readEEPROM, size, 12, 2
+PUB, readEEPROM, 12, 3
+PARAM, writeEEPROM, address, 13, 0
+PARAM, writeEEPROM, bufAdr, 13, 1
+PARAM, writeEEPROM, size, 13, 2
+PUB, writeEEPROM, 13, 3
+PARAM, checkPresence, address, 14, 0
+PUB, checkPresence, 14, 1
+PARAM, writeWait, address, 15, 0
+PUB, writeWait, 15, 1
+PARAM, bootEEPROM, address, 16, 0
+PUB, bootEEPROM, 16, 1
+PARAM, out, c, 17, 0
+PUB, out, 17, 1
+PARAM, str, stringptr, 18, 0
+PUB, str, 18, 1
+PARAM, dec, value, 19, 0
+PUB, dec, 19, 1
+PARAM, hex, value, 20, 0
+PARAM, hex, digits, 20, 1
+PUB, hex, 20, 2
+PARAM, bin, value, 21, 0
+PARAM, bin, digits, 21, 1
+PUB, bin, 21, 2

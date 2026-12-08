@@ -1,0 +1,7 @@
+PUB, leftPulseLength, 0, 0
+PUB, rightPulseLength, 1, 0
+PARAM, SIGEngineStart, leftServoPin, 2, 0
+PARAM, SIGEngineStart, rightServoPin, 2, 1
+PARAM, SIGEngineStart, timeout, 2, 2
+PUB, SIGEngineStart, 2, 3
+PUB, SIGEngineStop, 3, 0

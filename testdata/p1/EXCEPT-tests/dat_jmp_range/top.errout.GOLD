@@ -1,0 +1,4 @@
+top.spin(5:18) : error : Source register/constant cannot exceed $1FF
+Line:
+        jmp     #$200
+Offending Item: $200

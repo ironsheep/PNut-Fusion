@@ -1,0 +1,56 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Demo, 0, 0
+PARAM, Start, par_txpin, 1, 0
+PARAM, Start, par_baudrate, 1, 1
+PUB, Start, 1, 2
+PUB, Stop, 2, 0
+PUB, Wait, 3, 0
+PARAM, GetCmd, par_inmode, 4, 0
+PARAM, GetCmd, par_outmode, 4, 1
+PARAM, GetCmd, par_len, 4, 2
+PARAM, GetCmd, par_address, 4, 3
+PUB, GetCmd, 4, 4
+PARAM, GetResetCmd, par_txpin, 5, 0
+PARAM, GetResetCmd, par_baudrate, 5, 1
+PUB, GetResetCmd, 5, 2
+PARAM, Str, parm_cmd, 6, 0
+PUB, Str, 6, 1
+PARAM, Tx, par_char, 7, 0
+PUB, Tx, 7, 1
+PARAM, Dec, par_value, 8, 0
+PARAM, Dec, par_inmode, 8, 1
+PUB, Dec, 8, 2
+PARAM, DecByte, par_value, 9, 0
+PUB, DecByte, 9, 1
+PARAM, DecWord, par_value, 10, 0
+PUB, DecWord, 10, 1
+PARAM, DecLong, par_value, 11, 0
+PUB, DecLong, 11, 1
+PARAM, SignedDec, par_value, 12, 0
+PARAM, SignedDec, par_inmode, 12, 1
+PUB, SignedDec, 12, 2
+PARAM, SignedDecByte, par_value, 13, 0
+PUB, SignedDecByte, 13, 1
+PARAM, SignedDecWord, par_value, 14, 0
+PUB, SignedDecWord, 14, 1
+PARAM, SignedDecLong, par_value, 15, 0
+PUB, SignedDecLong, 15, 1
+PARAM, Hex, par_value, 16, 0
+PARAM, Hex, par_inmode, 16, 1
+PUB, Hex, 16, 2
+PARAM, HexByte, par_value, 17, 0
+PUB, HexByte, 17, 1
+PARAM, HexWord, par_value, 18, 0
+PUB, HexWord, 18, 1
+PARAM, HexLong, par_value, 19, 0
+PUB, HexLong, 19, 1
+PARAM, Bin, par_value, 20, 0
+PARAM, Bin, par_inmode, 20, 1
+PUB, Bin, 20, 2
+PARAM, BinByte, par_value, 21, 0
+PUB, BinByte, 21, 1
+PARAM, BinWord, par_value, 22, 0
+PUB, BinWord, 22, 1
+PARAM, BinLong, par_value, 23, 0
+PUB, BinLong, 23, 1

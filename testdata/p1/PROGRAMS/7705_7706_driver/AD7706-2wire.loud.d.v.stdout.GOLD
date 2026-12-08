@@ -1,0 +1,175 @@
+Compiling...
+AD7706-2wire.spin
+Done.
+Program size is 456 bytes
+TYPE: 43   VALUE: 000003E8 (00000000)   NAME: WAIT_MS
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: WAIT_MS_NOLINE
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: CONFIGURECHANNEL1
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: CONFIGURECHANNEL2
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: CONFIGURECHANNEL3
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: GETCHANNEL1
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: GETCHANNEL2
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: GETCHANNEL3
+TYPE: 53   VALUE: 00000008 (00000005)   NAME: RESETCHIP
+TYPE: 53   VALUE: 00000109 (00000005)   NAME: WRITETOREG
+TYPE: 53   VALUE: 0000000A (00000005)   NAME: READRESULT
+TYPE: 53   VALUE: 0000000B (00000005)   NAME: WAITFORDRDY
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: CPIN
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: RXPIN
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: TXPIN
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: NDRDY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _SCLK
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _DOUT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _DIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _NDRDY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CLK_REG
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SETUP_REG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CLK_REG
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SETUP_REG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CLK_REG
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SETUP_REG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ADC_VAL
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ADC_VAL
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ADC_VAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: T
+
+Distilled longs: 0
+
+OBJ bytes: 571
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 B8 01 B8 01 0C 00 30 00 00 00 63 00 00 00   ........0...c...
+0010- 7C 00 00 00 95 00 00 00 AE 00 00 00 BE 00 00 00   |...............
+0020- CE 00 00 00 DE 00 00 00 19 01 00 00 5A 01 04 00   ............Z...
+0030- 78 01 04 00 64 89 00 68 89 01 6C 89 02 70 89 03   x...d..h..l..p..
+0040- 88 00 3D D6 1C 88 02 3D D6 1C 88 01 3D D6 18 88   ..=....=....=...
+0050- 03 3D D6 18 88 00 3D D4 1C 88 02 3D D4 18 88 01   .=....=....=....
+0060- 3D D4 18 01 05 08 32 01 05 0B 01 37 04 05 09 01   =.....2....7....
+0070- 64 05 09 01 37 03 05 09 01 68 05 09 01 05 0B 32   d...7....h.....2
+0080- 01 05 0B 01 38 21 05 09 01 64 05 09 01 38 11 05   ....8!...d...8..
+0090- 09 01 68 05 09 01 05 0B 32 01 05 0B 01 38 23 05   ..h.....2....8#.
+00A0- 09 01 64 05 09 01 38 13 05 09 01 68 05 09 01 05   ..d...8....h....
+00B0- 0B 32 01 38 38 05 09 01 05 0B 00 05 0A 61 01 05   .2.88........a..
+00C0- 0B 32 01 38 39 05 09 01 05 0B 00 05 0A 61 01 05   .2.89........a..
+00D0- 0B 32 01 38 3B 05 09 01 05 0B 00 05 0A 61 01 05   .2.8;........a..
+00E0- 0B 32 88 02 88 01 FC 0A 05 88 02 3D D6 1C 88 02   .2.........=....
+00F0- 3D D4 1C 37 05 08 0C 88 00 3D D4 47 88 00 3D D4   =..7.....=.G..=.
+0100- 47 09 74 88 02 3D D4 18 88 02 88 01 FC 0A 05 88   G.t..=..........
+0110- 01 3D D6 18 3F 91 3A 7A 12 00 EC 23 32 88 02 88   .=..?.:z...#2...
+0120- 01 FC 0A 05 88 02 3D D6 1C 37 02 08 24 64 37 22   ......=..7..$d7"
+0130- E2 88 02 3D B4 64 36 E3 65 88 00 3D D4 47 88 00   ...=.d6.e..=.G..
+0140- 3D D4 47 39 03 E8 3F 91 EC 23 88 02 3D D4 1C 09   =.G9..?..#..=...
+0150- 5C 88 02 88 01 FC 0A 05 88 01 3D D6 18 32 62 18   \.........=..2b.
+0160- 37 03 08 17 88 00 3D D4 47 88 00 3D D4 47 88 01   7.....=.G..=.G..
+0170- 3D 92 65 60 36 E3 64 EC 61 09 69 32 3F 91 65 88   =.e`6.d.a.i2?.e.
+0180- 03 35 F9 88 03 37 24 FA F2 0A 13 3F 91 64 ED 35   .5...7$....?.d.5
+0190- C0 39 03 E8 F6 F6 38 14 FA 0B 02 04 6E 32 88 03   .9....8.....n2..
+01A0- 3D 92 35 FC 3F 91 64 ED 35 C0 39 03 E8 F6 F6 39   =.5.?.d.5.9....9
+01B0- 03 E8 FA F2 0B 02 04 66 32 00 00 00 D3 57 41 49   .......f2....WAI
+01C0- 54 5F 4D 53 10 E8 03 00 00 57 41 49 54 5F 4D 53   T_MS.....WAIT_MS
+01D0- 5F 4E 4F 4C 49 4E 45 10 14 00 00 00 49 4E 49 54   _NOLINE.....INIT
+01E0- 04 43 4F 4E 46 49 47 55 52 45 43 48 41 4E 4E 45   .CONFIGURECHANNE
+01F0- 4C 31 02 43 4F 4E 46 49 47 55 52 45 43 48 41 4E   L1.CONFIGURECHAN
+0200- 4E 45 4C 32 02 43 4F 4E 46 49 47 55 52 45 43 48   NEL2.CONFIGURECH
+0210- 41 4E 4E 45 4C 33 02 47 45 54 43 48 41 4E 4E 45   ANNEL3.GETCHANNE
+0220- 4C 31 00 47 45 54 43 48 41 4E 4E 45 4C 32 00 47   L1.GETCHANNEL2.G
+0230- 45 54 43 48 41 4E 4E 45 4C 33 00                  ETCHANNEL3.
+
+  AD7705 Driver
+
+  Author: Jev Kuznetsov & spiritplumber@gmail.com
+
+  Version 1.3
+
+  Date: 24 November 2008  
+
+
+22.06.2009 : Fixed channel switch bug, changed data line to default high for a more robust interface
+
+03/03/2010 by spiritplumber@gmail.com added support for adc7706 and using only 2 wires instead of 4
+
+  
+Please notice that the pin notation is:
+propeller       adc7705
+RXpin-------------dout
+TXpin------------din
+sclk-------------sclk
+ndrdy------------ndrdy
+
+                                             
+to combine tx and rx wires:
+
+                +3/+5                       
+                —
+        220     ¼  10k
+TRXpin½¾“dout
+                din
+sclksclk
+                   ¯ndrdy
+
+                   
+Use ConfigureChannel funcitons after initialisation to configure the channels.
+TEST_PIN code can be omitted, it is being used for checking conversion speed and timing on an oscilloscope
+
+
+Object "AD7706-2wire" Interface:
+
+PUB  init(_sclk, _dout, _din, _ndrdy)
+PUB  ConfigureChannel1(_clk_reg, _setup_reg)
+PUB  ConfigureChannel2(_clk_reg, _setup_reg)
+PUB  ConfigureChannel3(_clk_reg, _setup_reg)
+PUB  GetChannel1 : 
+PUB  GetChannel2 : 
+PUB  GetChannel3 : 
+
+Program:  110 Longs
+Variable: 1 Longs
+
+_____________________________________
+PUB  init(_sclk, _dout, _din, _ndrdy)
+
+
+____________________________________________
+PUB  ConfigureChannel1(_clk_reg, _setup_reg)
+
+
+____________________________________________
+PUB  ConfigureChannel2(_clk_reg, _setup_reg)
+
+
+____________________________________________
+PUB  ConfigureChannel3(_clk_reg, _setup_reg)
+
+
+___________________
+PUB  GetChannel1 : 
+
+
+___________________
+PUB  GetChannel2 : 
+
+
+___________________
+PUB  GetChannel3 : 
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

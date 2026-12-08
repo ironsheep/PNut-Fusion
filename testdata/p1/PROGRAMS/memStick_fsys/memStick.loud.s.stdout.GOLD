@@ -1,0 +1,61 @@
+CON, _rchunk, 256
+CON, _cmdl, 32
+CON, _rl, 32
+CON, _rl2, 264
+PARAM, start, rxpin, 0, 0
+PARAM, start, txpin, 0, 1
+PARAM, start, rtspin, 0, 2
+PARAM, start, ctspin, 0, 3
+PARAM, start, rate, 0, 4
+PARAM, start, syncmax, 0, 5
+PUB, start, 0, 6
+PUB, stop, 1, 0
+PUB, getErrorString, 2, 0
+PARAM, sync, maxsec, 3, 0
+PUB, sync, 3, 1
+PARAM, open, fn, 4, 0
+PARAM, open, mode, 4, 1
+PUB, open, 4, 2
+PUB, close, 5, 0
+PARAM, read, data, 6, 0
+PARAM, read, n, 6, 1
+PARAM, read, posf, 6, 2
+PUB, read, 6, 3
+PARAM, write, data, 7, 0
+PARAM, write, n, 7, 1
+PUB, write, 7, 2
+PUB, gbyte, 8, 0
+PARAM, asciihex2bin, c, 9, 0
+PUB, asciihex2bin, 9, 1
+PARAM, gdec, along, 10, 0
+PUB, gdec, 10, 1
+PARAM, ghex, along, 11, 0
+PUB, ghex, 11, 1
+PARAM, gstr, p, 12, 0
+PUB, gstr, 12, 1
+PARAM, gline, p, 13, 0
+PUB, gline, 13, 1
+PARAM, gbin, addr, 14, 0
+PARAM, gbin, n, 14, 1
+PUB, gbin, 14, 2
+PARAM, seek, n, 15, 0
+PUB, seek, 15, 1
+PARAM, getDirectory, dbuf, 16, 0
+PARAM, getDirectory, dmax, 16, 1
+PUB, getDirectory, 16, 2
+PARAM, getFileLength, fn, 17, 0
+PUB, getFileLength, 17, 1
+PUB, getFreeSpace, 18, 0
+PARAM, sleep, wake, 19, 0
+PUB, sleep, 19, 1
+PARAM, cd, name, 20, 0
+PUB, cd, 20, 1
+PARAM, renameFile, old, 21, 0
+PARAM, renameFile, new, 21, 1
+PUB, renameFile, 21, 2
+PARAM, deleteFile, name, 22, 0
+PUB, deleteFile, 22, 1
+PARAM, makeDirectory, name, 23, 0
+PUB, makeDirectory, 23, 1
+PARAM, deleteDirectory, name, 24, 0
+PUB, deleteDirectory, 24, 1

@@ -1,0 +1,4 @@
+top.spin(2:5) : error : Expected BYTE, WORD, or LONG
+Line:
+  x.5 := 1
+Offending Item: 5

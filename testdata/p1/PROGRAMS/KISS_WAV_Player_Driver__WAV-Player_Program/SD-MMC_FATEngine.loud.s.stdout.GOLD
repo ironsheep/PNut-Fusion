@@ -1,0 +1,121 @@
+CON, Disk_IO_Error, 1
+CON, Clock_IO_Error, 2
+CON, File_System_Corrupted, 3
+CON, File_System_Unsupported, 4
+CON, Card_Not_Detected, 5
+CON, Card_Write_Protected, 6
+CON, Disk_May_Be_Full, 7
+CON, Directory_Full, 8
+CON, Expected_An_Entry, 9
+CON, Expected_A_Directory, 10
+CON, Entry_Not_Accessible, 11
+CON, Entry_Not_Modifiable, 12
+CON, Entry_Not_Found, 13
+CON, Entry_Already_Exist, 14
+CON, Directory_Link_Missing, 15
+CON, Directory_Not_Empty, 16
+CON, Not_A_Directory, 17
+CON, Not_A_File, 18
+PUB, readByte, 0, 0
+PUB, readShort, 1, 0
+PUB, readLong, 2, 0
+PARAM, readString, stringPointer, 3, 0
+PARAM, readString, maximumStringLength, 3, 1
+PUB, readString, 3, 2
+PARAM, writeByte, value, 4, 0
+PUB, writeByte, 4, 1
+PARAM, writeShort, value, 5, 0
+PUB, writeShort, 5, 1
+PARAM, writeLong, value, 6, 0
+PUB, writeLong, 6, 1
+PARAM, writeString, stringPointer, 7, 0
+PUB, writeString, 7, 1
+PARAM, readData, addressToPut, 8, 0
+PARAM, readData, count, 8, 1
+PUB, readData, 8, 2
+PARAM, writeData, addressToGet, 9, 0
+PARAM, writeData, count, 9, 1
+PUB, writeData, 9, 2
+PUB, flushData, 10, 0
+PUB, fileSize, 11, 0
+PUB, fileTell, 12, 0
+PARAM, fileSeek, position, 13, 0
+PUB, fileSeek, 13, 1
+PUB, closeFile, 14, 0
+PARAM, openFile, filePathName, 15, 0
+PARAM, openFile, mode, 15, 1
+PUB, openFile, 15, 2
+PARAM, changeDirectory, directoryPathName, 16, 0
+PUB, changeDirectory, 16, 1
+PARAM, deleteEntry, entryPathName, 17, 0
+PUB, deleteEntry, 17, 1
+PARAM, changeAttributes, entryPathName, 18, 0
+PARAM, changeAttributes, newAttributes, 18, 1
+PUB, changeAttributes, 18, 2
+PARAM, moveEntry, oldEntryPathName, 19, 0
+PARAM, moveEntry, newEntryPathName, 19, 1
+PUB, moveEntry, 19, 2
+PARAM, newFile, filePathName, 20, 0
+PUB, newFile, 20, 1
+PARAM, newDirectory, directoryPathName, 21, 0
+PUB, newDirectory, 21, 1
+PARAM, listEntries, mode, 22, 0
+PUB, listEntries, 22, 1
+PARAM, listEntry, entryPathName, 23, 0
+PUB, listEntry, 23, 1
+PUB, listName, 24, 0
+PUB, listSize, 25, 0
+PUB, listCreationDay, 26, 0
+PUB, listCreationMonth, 27, 0
+PUB, listCreationYear, 28, 0
+PUB, listCreationSeconds, 29, 0
+PUB, listCreationMinutes, 30, 0
+PUB, listCreationHours, 31, 0
+PUB, listAccessDay, 32, 0
+PUB, listAccessMonth, 33, 0
+PUB, listAccessYear, 34, 0
+PUB, listModificationDay, 35, 0
+PUB, listModificationMonth, 36, 0
+PUB, listModificationYear, 37, 0
+PUB, listModificationSeconds, 38, 0
+PUB, listModificationMinutes, 39, 0
+PUB, listModificationHours, 40, 0
+PUB, listIsReadOnly, 41, 0
+PUB, listIsHidden, 42, 0
+PUB, listIsSystem, 43, 0
+PUB, listIsDirectory, 44, 0
+PUB, listIsArchive, 45, 0
+PUB, partitionDiskSignature, 46, 0
+PUB, partitionVolumeIdentification, 47, 0
+PUB, partitionVolumeLabel, 48, 0
+PUB, partitionFileSystemType, 49, 0
+PUB, partitionBytesPerSector, 50, 0
+PUB, partitionSectorsPerCluster, 51, 0
+PUB, partitionDataSectors, 52, 0
+PUB, partitionCountOfClusters, 53, 0
+PARAM, partitionUsedSectorCount, mode, 54, 0
+PUB, partitionUsedSectorCount, 54, 1
+PARAM, partitionFreeSectorCount, mode, 55, 0
+PUB, partitionFreeSectorCount, 55, 1
+PUB, partitionError, 56, 0
+PUB, partitionMounted, 57, 0
+PUB, partitionWriteProtected, 58, 0
+PUB, partitionCardNotDetected, 59, 0
+PARAM, bootPartition, filePathName, 60, 0
+PUB, bootPartition, 60, 1
+PARAM, formatPartition, partition, 61, 0
+PUB, formatPartition, 61, 1
+PARAM, mountPartition, partition, 62, 0
+PUB, mountPartition, 62, 1
+PUB, unmountPartition, 63, 0
+PARAM, FATEngineStart, DOPin, 64, 0
+PARAM, FATEngineStart, CLKPin, 64, 1
+PARAM, FATEngineStart, DIPin, 64, 2
+PARAM, FATEngineStart, CSPin, 64, 3
+PARAM, FATEngineStart, WPPin, 64, 4
+PARAM, FATEngineStart, CDPin, 64, 5
+PARAM, FATEngineStart, RTCReserved1, 64, 6
+PARAM, FATEngineStart, RTCReserved2, 64, 7
+PARAM, FATEngineStart, RTCReserved3, 64, 8
+PUB, FATEngineStart, 64, 9
+PUB, FATEngineStop, 65, 0

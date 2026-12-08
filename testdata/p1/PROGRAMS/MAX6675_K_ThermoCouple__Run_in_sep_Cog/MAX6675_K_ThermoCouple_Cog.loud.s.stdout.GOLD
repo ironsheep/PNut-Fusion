@@ -1,0 +1,15 @@
+CON, bits, 16
+CON, RedLedPin, 21
+PARAM, Start, So, 0, 0
+PARAM, Start, CS, 0, 1
+PARAM, Start, SCK, 0, 2
+PARAM, Start, TempScale, 0, 3
+PARAM, Start, TempIn_Addr, 0, 4
+PUB, Start, 0, 5
+PUB, Stop, 1, 0
+PARAM, ReadTemp, So, 2, 0
+PARAM, ReadTemp, CS, 2, 1
+PARAM, ReadTemp, SCK, 2, 2
+PARAM, ReadTemp, TempScale, 2, 3
+PARAM, ReadTemp, TempIn_Addr, 2, 4
+PUB, ReadTemp, 2, 5

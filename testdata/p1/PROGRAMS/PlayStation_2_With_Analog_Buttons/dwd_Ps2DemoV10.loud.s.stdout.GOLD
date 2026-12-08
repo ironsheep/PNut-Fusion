@@ -1,0 +1,43 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _Ps2DataPin, 8
+CON, _Delay, 10000
+CON, _DebugBaud, 57600
+CON, CS, 16
+CON, CE, 11
+CON, CB, 12
+CON, HM, 1
+CON, PC, 2
+CON, PX, 14
+CON, PY, 15
+CON, NL, 13
+CON, LF, 10
+CON, ML, 3
+CON, MR, 4
+CON, MU, 5
+CON, MD, 6
+CON, TB, 9
+CON, BS, 8
+CON, BP, 7
+CON, _SquarePs2, 0
+CON, _CrossPs2, 1
+CON, _CirclePs2, 2
+CON, _TrianglePs2, 3
+CON, _R1Ps2, 4
+CON, _L1Ps2, 5
+CON, _R2Ps2, 6
+CON, _L2Ps2, 7
+CON, _LeftArrowPs2, 8
+CON, _DownArrowPs2, 9
+CON, _RightArrowPs2, 10
+CON, _UpArrowPs2, 11
+CON, _StartPs2, 12
+CON, _RightJoystickPs2, 13
+CON, _LeftJoystickPs2, 14
+CON, _SelectPs2, 15
+PUB, Setup, 0, 0
+PUB, DisplayInputTypes, 1, 0
+PUB, PointToMode, 2, 0
+PUB, PointToDebug, 3, 0
+PARAM, Pad, value, 4, 0
+PUB, Pad, 4, 1

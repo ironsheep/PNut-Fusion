@@ -1,0 +1,21 @@
+CON, UsaDateFormat, 0
+PUB, Init, 0, 0
+PUB, Now, 1, 0
+PARAM, SetETV, y, 2, 0
+PARAM, SetETV, mo, 2, 1
+PARAM, SetETV, d, 2, 2
+PARAM, SetETV, h, 2, 3
+PARAM, SetETV, m, 2, 4
+PARAM, SetETV, s, 2, 5
+PUB, SetETV, 2, 6
+PARAM, Set, newTime, 3, 0
+PUB, Set, 3, 1
+PARAM, ChangeSystemClockMode, newClockThingy, 4, 0
+PUB, ChangeSystemClockMode, 4, 1
+PUB, Poll, 5, 0
+PARAM, DateString, ts, 6, 0
+PUB, DateString, 6, 1
+PARAM, TimeString, ts, 7, 0
+PUB, TimeString, 7, 1
+PARAM, DurationString, dur, 8, 0
+PUB, DurationString, 8, 1

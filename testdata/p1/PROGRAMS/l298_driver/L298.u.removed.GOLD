@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+L298.set
+L298.gett
+L298.geta
+L298.getb
+L298.seta
+L298.setb
+---------------
+    6 methods removed
+    0 objects removed
+   64 bytes saved
+--------------------------

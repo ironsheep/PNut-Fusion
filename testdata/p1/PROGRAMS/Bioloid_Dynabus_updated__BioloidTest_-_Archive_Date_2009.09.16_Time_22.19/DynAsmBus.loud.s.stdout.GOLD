@@ -1,0 +1,21 @@
+PARAM, start, axpin, 0, 0
+PARAM, start, baudrate, 0, 1
+PUB, start, 0, 2
+PARAM, GetAxBuffer, index, 1, 0
+PUB, GetAxBuffer, 1, 1
+PARAM, SetAxBuffer, index, 2, 0
+PARAM, SetAxBuffer, value, 2, 1
+PUB, SetAxBuffer, 2, 2
+PARAM, SetTimeOut, Timems, 3, 0
+PUB, SetTimeOut, 3, 1
+PARAM, ExecuteCommand, length, 4, 0
+PARAM, ExecuteCommand, responseMode, 4, 1
+PUB, ExecuteCommand, 4, 2
+PUB, GetMode, 5, 0
+PUB, GetTimeout, 6, 0
+PUB, GetResponsePacketLength, 7, 0
+PUB, PurgeAxBuffer, 8, 0
+PUB, GetAxPin, 9, 0
+PUB, GetBitTicks, 10, 0
+PUB, GetCurrentBufferPointer, 11, 0
+PUB, GetBufferPointer, 12, 0

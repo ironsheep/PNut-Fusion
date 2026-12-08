@@ -1,0 +1,101 @@
+CON, Bsp, 8
+CON, Tab, 9
+CON, Lf, 10
+CON, Cr, 13
+CON, Esc, 27
+CON, noCursor, 0
+CON, cursorOn, 1
+CON, slowCurs, 2
+CON, fastCurs, 3
+CON, hp, 640
+CON, vp, 480
+CON, hf, 24
+CON, hs, 40
+CON, hb, 128
+CON, vf, 9
+CON, vs, 3
+CON, vb, 28
+CON, hn, 1
+CON, vn, 1
+CON, pr, 30
+CON, cols, 80
+CON, rows, 40
+CON, screen, 29568
+CON, font, 28032
+CON, colors, 27952
+CON, cursor, 27946
+CON, cogUse, 27944
+CON, sync, 27940
+CON, scanbuff, 1
+CON, scancode, 129
+CON, maincode, 387
+CON, main_size, 109
+CON, hv_inactive, 771
+PARAM, videoCog, i, 0, 0
+PUB, videoCog, 0, 1
+PARAM, start, basePin, 1, 0
+PUB, start, 1, 1
+PUB, stop, 2, 0
+PARAM, str, stringptr, 3, 0
+PUB, str, 3, 1
+PARAM, decString, value, 4, 0
+PARAM, decString, ptr, 4, 1
+PUB, decString, 4, 2
+PARAM, decFixed, value, 5, 0
+PARAM, decFixed, width, 5, 1
+PUB, decFixed, 5, 2
+PARAM, dec, value, 6, 0
+PUB, dec, 6, 1
+PARAM, hex, value, 7, 0
+PARAM, hex, digits, 7, 1
+PUB, hex, 7, 2
+PARAM, bin, value, 8, 0
+PARAM, bin, digits, 8, 1
+PUB, bin, 8, 2
+PARAM, out, c, 9, 0
+PUB, out, 9, 1
+PUB, newline, 10, 0
+PARAM, setCol, c, 11, 0
+PUB, setCol, 11, 1
+PARAM, setRow, r, 12, 0
+PUB, setRow, 12, 1
+PARAM, setCursor, c, 13, 0
+PARAM, setCursor, r, 13, 1
+PUB, setCursor, 13, 2
+PARAM, cursorMode, mode, 14, 0
+PARAM, cursorMode, under, 14, 1
+PUB, cursorMode, 14, 2
+PUB, getCol, 15, 0
+PUB, getRow, 16, 0
+PARAM, insertSpaces, xx, 17, 0
+PARAM, insertSpaces, yy, 17, 1
+PARAM, insertSpaces, w, 17, 2
+PUB, insertSpaces, 17, 3
+PARAM, deleteText, xx, 18, 0
+PARAM, deleteText, yy, 18, 1
+PARAM, deleteText, w, 18, 2
+PUB, deleteText, 18, 3
+PARAM, rollUpRegion, xx, 19, 0
+PARAM, rollUpRegion, yy, 19, 1
+PARAM, rollUpRegion, w, 19, 2
+PARAM, rollUpRegion, h, 19, 3
+PUB, rollUpRegion, 19, 4
+PARAM, rollDnRegion, xx, 20, 0
+PARAM, rollDnRegion, yy, 20, 1
+PARAM, rollDnRegion, w, 20, 2
+PARAM, rollDnRegion, h, 20, 3
+PUB, rollDnRegion, 20, 4
+PARAM, clearRegion, xx, 21, 0
+PARAM, clearRegion, yy, 21, 1
+PARAM, clearRegion, w, 21, 2
+PARAM, clearRegion, h, 21, 3
+PUB, clearRegion, 21, 4
+PARAM, getLine, p, 22, 0
+PARAM, getLine, xx, 22, 1
+PARAM, getLine, yy, 22, 2
+PARAM, getLine, w, 22, 3
+PUB, getLine, 22, 4
+PARAM, setLine, xx, 23, 0
+PARAM, setLine, yy, 23, 1
+PARAM, setLine, s, 23, 2
+PUB, setLine, 23, 3

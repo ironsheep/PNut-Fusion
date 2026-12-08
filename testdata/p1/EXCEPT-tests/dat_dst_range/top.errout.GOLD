@@ -1,0 +1,4 @@
+top.spin(5:17) : error : Destination register cannot exceed $1FF
+Line:
+        mov     $200, #1
+Offending Item: $200

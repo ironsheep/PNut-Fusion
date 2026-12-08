@@ -1,0 +1,27 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, DisplayTXPin, 30
+CON, DisplayRXPin, 31
+CON, DisplayBaud, 115200
+CON, CS, 12
+CON, CB, 12
+CON, CR, 13
+CON, LF, 10
+CON, TB, 9
+CON, BS, 8
+CON, Line0, 128
+CON, Line1, 148
+CON, CursorOn, 24
+CON, CursorOnBlink, 25
+CON, CursorOff, 22
+CON, BacklightOn, 17
+CON, BacklightOff, 18
+CON, HDCAddr, 64
+CON, HDCclockPin, 1
+CON, HDCdataPin, 2
+CON, HDCdataReady, 0
+CON, HDCclockDrive, 0
+PUB, Main, 0, 0
+PUB, serial_display_clear, 1, 0
+PARAM, WaitMS, millisec, 2, 0
+PUB, WaitMS, 2, 1

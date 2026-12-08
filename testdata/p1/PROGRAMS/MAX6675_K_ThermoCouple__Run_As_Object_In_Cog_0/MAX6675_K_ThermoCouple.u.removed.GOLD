@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Methods:
+Mirror_TV_Text.start
+Mirror_TV_Text.stop
+Mirror_TV_Text.bin
+Mirror_TV_Text.setcolors
+---------------
+    4 methods removed
+    0 objects removed
+ 1324 bytes saved
+--------------------------

@@ -1,0 +1,12 @@
+CON, fntsc, 3579545
+CON, lntsc, 3640
+CON, sntsc, 624
+CON, fpal, 4433618
+CON, lpal, 4540
+CON, spal, 848
+CON, paramcount, 14
+CON, colortable, 384
+PUB, ReturnCog, 0, 0
+PARAM, start, tvptr, 1, 0
+PUB, start, 1, 1
+PUB, stop, 2, 0

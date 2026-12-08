@@ -1,0 +1,18 @@
+CON, RMC, 1
+CON, GGA, 2
+PUB, Null, 0, 0
+PARAM, Start, GPS_pin, 1, 0
+PARAM, Start, bitrate, 1, 1
+PUB, Start, 1, 2
+PUB, stop, 2, 0
+PUB, getStatus, 3, 0
+PUB, setLock, 4, 0
+PUB, unLock, 5, 0
+PUB, timePtr, 6, 0
+PUB, datePtr, 7, 0
+PUB, latPtr, 8, 0
+PUB, lonPtr, 9, 0
+PUB, altPtr, 10, 0
+PUB, crsPtr, 11, 0
+PUB, spdPtr, 12, 0
+PUB, satsPtr, 13, 0

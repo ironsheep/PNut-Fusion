@@ -1,0 +1,62 @@
+Unused Method Elimination:
+Unused Methods:
+PS2_HIDEngine.keyboardScrollLock
+PS2_HIDEngine.keyboardNumberLock
+PS2_HIDEngine.keyboardCapsLock
+PS2_HIDEngine.XPosition
+PS2_HIDEngine.YPosition
+PS2_HIDEngine.ZPosition
+PS2_HIDEngine.XPositionAddress
+PS2_HIDEngine.YPositionAddress
+PS2_HIDEngine.leftButton
+PS2_HIDEngine.rightButton
+PS2_HIDEngine.middleButton
+PS2_HIDEngine.keyboardEvent
+PS2_HIDEngine.keyboardEventNumber
+PS2_HIDEngine.keyboardEventsFull
+PS2_HIDEngine.keyboardEventsFlush
+PS2_HIDEngine.mouseEvent
+PS2_HIDEngine.mouseEventNumber
+PS2_HIDEngine.mouseEventsFull
+PS2_HIDEngine.mouseEventsFlush
+PS2_HIDEngine.keyboardEventPrintable
+PS2_HIDEngine.keyboardEventCharacter
+PS2_HIDEngine.keyboardEventScrollLockState
+PS2_HIDEngine.keyboardEventNumberLockState
+PS2_HIDEngine.keyboardEventCapsLockState
+PS2_HIDEngine.keyboardEventMakeOrBreak
+PS2_HIDEngine.keyboardEventShiftState
+PS2_HIDEngine.keyboardEventControlState
+PS2_HIDEngine.keyboardEventAlternativeState
+PS2_HIDEngine.keyboardEventWindowsState
+PS2_HIDEngine.mouseEventLeftPressed
+PS2_HIDEngine.mouseEventRightPressed
+PS2_HIDEngine.mouseEventMiddlePressed
+PS2_HIDEngine.mouseEventLeftReleased
+PS2_HIDEngine.mouseEventRightReleased
+PS2_HIDEngine.mouseEventMiddleReleased
+PS2_HIDEngine.mouseEventXMovement
+PS2_HIDEngine.mouseEventYMovement
+PS2_HIDEngine.mouseEventXPosition
+PS2_HIDEngine.mouseEventYPosition
+PS2_HIDEngine.mouseEventXPixelBounds
+PS2_HIDEngine.mouseEventYPixelBounds
+PS2_HIDEngine.mouseEventTileRow
+PS2_HIDEngine.mouseEventTileColumn
+PS2_HIDEngine.mouseEventRowBounds
+PS2_HIDEngine.mouseEventColumnBounds
+PS2_HIDEngine.keyboardReady
+PS2_HIDEngine.mouseReady
+PS2_HIDEngine.keyboardConfiguration
+PS2_HIDEngine.mouseConfiguration
+PS2_HIDEngine.HIDEngineStart
+PS2_HIDEngine.HIDEngineStop
+PS2_HIDEngine.setKeyboardLock
+PS2_HIDEngine.clearKeyboardLock
+PS2_HIDEngine.setMouseLock
+PS2_HIDEngine.clearMouseLock
+---------------
+   55 methods removed
+    0 objects removed
+ 1016 bytes saved
+--------------------------

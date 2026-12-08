@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+hc4led_object.disptext
+hc4led_object.dispnum
+hc4led_object.dispsegments
+hc4led_object.isDone
+hc4led_object.stop
+---------------
+    5 methods removed
+    0 objects removed
+  416 bytes saved
+--------------------------

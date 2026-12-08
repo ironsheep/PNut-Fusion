@@ -1,0 +1,84 @@
+Unused Method Elimination:
+Unused Methods:
+Parallax Serial Terminal.Chars
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.StrInMax
+Parallax Serial Terminal.Dec
+Parallax Serial Terminal.DecIn
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.NewLine
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+Parallax Serial Terminal.StrToBase
+usb-fs-host.Start
+usb-fs-host.SetDebugFlags
+usb-fs-host.GetPortConnection
+usb-fs-host.Enumerate
+usb-fs-host.Configure
+usb-fs-host.UnConfigure
+usb-fs-host.ReadConfiguration
+usb-fs-host.DeviceDescriptor
+usb-fs-host.ConfigDescriptor
+usb-fs-host.VendorID
+usb-fs-host.ProductID
+usb-fs-host.ClearHalt
+usb-fs-host.NextDescriptor
+usb-fs-host.NextHeaderMatch
+usb-fs-host.FirstInterface
+usb-fs-host.NextInterface
+usb-fs-host.NextEndpoint
+usb-fs-host.FindInterface
+usb-fs-host.EndpointDirection
+usb-fs-host.EndpointType
+usb-fs-host.DeviceReset
+usb-fs-host.DeviceAddress
+usb-fs-host.Control
+usb-fs-host.ControlRead
+usb-fs-host.alloc
+usb-fs-host.ControlRaw
+usb-fs-host.ResetEndpointToggle
+bluetooth-hciusb.Enumerate
+bluetooth-hciusb.Identify
+bluetooth-hciusb.Init
+bluetooth-hciusb.Cmd32
+bluetooth-hciusb.EvtSize
+bluetooth-hciusb.Evt24
+bluetooth-host.Start
+bluetooth-host.GetLastError
+bluetooth-host.SetDiscoverable
+bluetooth-host.SetName
+bluetooth-host.SetClass
+bluetooth-host.LocalAddress
+bluetooth-host.AddService
+bluetooth-host.SetFixedPIN
+bluetooth-host.DiscoverDevices
+bluetooth-host.DiscoveryInProgress
+bluetooth-host.NumDiscoveredDevices
+bluetooth-host.DiscoveredClass
+bluetooth-host.ListenRFCOMM
+bluetooth-host.SocketFree
+bluetooth-host.SocketPeer
+bluetooth-host.SocketNew
+bluetooth-host.HardwareInit
+bluetooth-host.Command
+bluetooth-host.HCIWait
+---------------
+   77 methods removed
+    0 objects removed
+ 2116 bytes saved
+--------------------------

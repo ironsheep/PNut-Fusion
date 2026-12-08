@@ -1,0 +1,6 @@
+CON, RX_BUF_SIZEp2, 7
+CON, RX_BUF_SIZE, 128
+CON, RX_BUF_REMAINDER_MASK, 127
+PARAM, CogRun, pIndiciesAddress, 0, 0
+PARAM, CogRun, pReportAddress, 0, 1
+PUB, CogRun, 0, 2

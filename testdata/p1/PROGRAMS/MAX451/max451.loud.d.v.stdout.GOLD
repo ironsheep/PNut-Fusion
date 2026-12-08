@@ -1,0 +1,68 @@
+Compiling...
+max451.spin
+Done.
+Program size is 120 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: STEREO
+TYPE: 53   VALUE: 00000203 (00000005)   NAME: OUT
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: DIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SCLK
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CSL
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: CSR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _DIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SCLK
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _CSL
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _CSR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LEFT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RIGHT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PIN
+
+Distilled longs: 0
+
+OBJ bytes: 121
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 00 68 00 68 00 04 00 10 00 00 00 39 00 00 00   ..h.h.......9...
+0010- 44 00 00 00 64 41 68 45 6C 49 70 4D 48 3D D4 1C   D...dAhElIpMH=..
+0020- 4C 3D D4 1C 44 3D D4 18 40 3D D4 18 40 3D D6 1C   L=..D=..@=..@=..
+0030- 44 3D D6 1C 48 3D D6 1C 4C 3D D6 1C 32 01 64 48   D=..H=..L=..2.dH
+0040- 05 03 01 68 4C 05 03 32 68 3D D4 47 37 03 08 16   ...hL..2h=.G7...
+0050- 64 37 0E E8 35 FB 40 3D B4 36 66 43 44 3D D4 1C   d7..5.@=.6fCD=..
+0060- 44 3D D4 18 09 6A 68 3D D4 47 32 00 55 49 4E 49   D=...jh=.G2.UINI
+0070- 54 04 53 54 45 52 45 4F 02                        T.STEREO.
+Object "max451" Interface:
+
+PUB  init(_din, _sclk, _csl, _csr)
+PUB  stereo(left, right)
+
+Program:  26 Longs
+Variable: 4 Longs
+
+__________________________________
+PUB  init(_din, _sclk, _csl, _csr)
+
+
+________________________
+PUB  stereo(left, right)
+
+Ÿ
+‘                                     TERMS OF USE: MIT License                                       ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and    ‘
+‘associated documentation files (the "Software"), to deal in the Software without restriction,        ‘
+‘including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,‘
+‘and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,‘
+‘subject to the following conditions:                                                                 ‘
+‘                                                                                                     ‘                        ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial ‘
+‘portions of the Software.                                                                            ‘
+‘                                                                                                     ‘                        ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT‘
+‘LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  ‘
+‘IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER         ‘
+‘LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION‘
+‘WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                      ‘
+œ

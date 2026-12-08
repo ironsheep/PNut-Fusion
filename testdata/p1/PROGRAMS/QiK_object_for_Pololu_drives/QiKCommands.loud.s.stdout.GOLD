@@ -1,0 +1,84 @@
+CON, BaudQ, 115200
+CON, Drive0, 10
+CON, Drive1, 11
+CON, Drive2, 12
+CON, Drive3, 13
+CON, cM0F, 136
+CON, cM0R, 138
+CON, cM1F, 140
+CON, cM1R, 142
+CON, cM0B, 134
+CON, cM1B, 135
+CON, cGetM0Current, 144
+CON, cGetM1Current, 145
+CON, cGetM0Speed, 146
+CON, cGetM1Speed, 147
+CON, cGetError, 130
+CON, cGetFirmware, 129
+CON, cGetPar, 131
+CON, cSetPar, 132
+CON, cMotor0Fault, 1
+CON, cMotor1Fault, 2
+CON, cMotor0Current, 4
+CON, cMotor1Current, 8
+CON, cSerialError, 16
+CON, cCRCError, 32
+CON, cFormatError, 64
+CON, cTimeOut, 128
+CON, cDeviceID, 0
+CON, cPWMParameter, 1
+CON, cShutDownonError, 2
+CON, cSerialTimeout, 3
+CON, cMotorM0Acc, 4
+CON, cMotorM1Acc, 5
+CON, cMotorM0BrakeDur, 6
+CON, cMotorM1BrakeDur, 7
+CON, cMotorM0CurLimit, 8
+CON, cMotorM1CurLimit, 9
+CON, cMotorM0CurLimResp, 10
+CON, cMotorM1CurLimResp, 11
+CON, MaxParameters, 11
+PARAM, Init, RxPin, 0, 0
+PARAM, Init, TxPin, 0, 1
+PUB, Init, 0, 2
+PUB, AutoBaud, 1, 0
+PARAM, SetProtocol, lQiK, 2, 0
+PUB, SetProtocol, 2, 1
+PUB, GetProtocol, 3, 0
+PARAM, SetSpeedM0, Address, 4, 0
+PARAM, SetSpeedM0, Speed, 4, 1
+PUB, SetSpeedM0, 4, 2
+PARAM, SetSpeedM1, Address, 5, 0
+PARAM, SetSpeedM1, Speed, 5, 1
+PUB, SetSpeedM1, 5, 2
+PARAM, SetBrakeM0, Address, 6, 0
+PARAM, SetBrakeM0, Brake, 6, 1
+PUB, SetBrakeM0, 6, 2
+PARAM, SetBrakeM1, Address, 7, 0
+PARAM, SetBrakeM1, Brake, 7, 1
+PUB, SetBrakeM1, 7, 2
+PARAM, SetParameter, Address, 8, 0
+PARAM, SetParameter, Parameter, 8, 1
+PARAM, SetParameter, Value, 8, 2
+PUB, SetParameter, 8, 3
+PARAM, GetParameter, Address, 9, 0
+PARAM, GetParameter, Parameter, 9, 1
+PUB, GetParameter, 9, 2
+PARAM, GetCurrentM0, Address, 10, 0
+PUB, GetCurrentM0, 10, 1
+PARAM, GetCurrentM1, Address, 11, 0
+PUB, GetCurrentM1, 11, 1
+PARAM, GetSpeedM0, Address, 12, 0
+PUB, GetSpeedM0, 12, 1
+PARAM, GetSpeedM1, Address, 13, 0
+PUB, GetSpeedM1, 13, 1
+PARAM, GetFirmWare, Address, 14, 0
+PUB, GetFirmWare, 14, 1
+PARAM, GetError, Address, 15, 0
+PUB, GetError, 15, 1
+PARAM, Error2Str, Error, 16, 0
+PUB, Error2Str, 16, 1
+PARAM, Par2Str, ParNr, 17, 0
+PUB, Par2Str, 17, 1
+PARAM, SetParRes2str, Resnr, 18, 0
+PUB, SetParRes2str, 18, 1

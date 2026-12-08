@@ -1,0 +1,152 @@
+Compiling...
+QuadDecoderDEMO.spin
+|-QuadDecoder.spin
+|-FullDuplexSerial.spin
+Done.
+Program size is 1008 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000001B (00000000)   NAME: LCD_PIN
+TYPE: 43   VALUE: 00004B00 (00000000)   NAME: LCD_BAUD
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: LCD_LINES
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: LCD_COLS
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: ENCODER_PIN
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: QUAD
+TYPE: 4F   VALUE: 00000103 (00000000)   NAME: DB
+TYPE: 50   VALUE: 00000201 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: RXCHECK
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: RXTIME
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000020B (00000000)   NAME: BIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: OFFSET
+
+Distilled longs: 0
+
+OBJ bytes: 1096
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 50 00 E0 03 90 00 02 02 10 00 00 00 90 00 04 00   P...............
+0010- 30 01 08 00 01 37 24 38 1E 35 3A 01 C2 00 06 03   0....7$8.5:.....
+0020- 01 38 19 41 01 38 0C 43 06 02 01 01 87 80 53 06   .8.A.8.C......S.
+0030- 03 08 01 87 80 6D 06 03 08 01 87 80 87 06 03 08   .....m..........
+0040- 01 40 06 03 09 01 37 04 06 03 07 35 C0 38 0A F6   .@....7....5.8..
+0050- 3F 91 EC 23 04 55 32 01 51 75 61 64 72 61 74 75   ?..#.U2.Quadratu
+0060- 72 65 20 44 65 63 6F 64 65 72 20 44 65 6D 6F 0D   re Decoder Demo.
+0070- 00 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D   .---------------
+0080- 2D 2D 2D 2D 2D 2D 2D 2D 0D 0D 00 56 61 6C 75 65   --------...Value
+0090- 20 3D 20 00 A0 00 03 00 80 00 00 00 92 00 00 00    = .............
+00A0- F0 3B BC 08 03 3C FC A0 1C 3C BC 2C F2 3F BC A0   .;...<...<.,.?..
+00B0- 1E 3E BC 60 1C 3E BC 28 1F 40 BC A0 1E 40 FC 3C   .>.`.>.(.@...@.<
+00C0- 02 40 FC 6C 1F 42 BC A0 1E 42 FC 3C 01 42 FC 6C   .@.l.B...B.<.B.l
+00D0- F2 45 BC A0 1E 44 BC 60 1C 44 BC 28 22 40 3C 86   .E...D.`.D.("@<.
+00E0- 17 00 68 5C 22 42 3C 86 14 00 68 5C 0C 00 7C 5C   ..h\"B<...h\..|\
+00F0- 01 3A FC 80 F0 3B 3C 08 1A 00 7C 5C 01 3A FC 84   .:...;<...|\.:..
+0100- F0 3B 3C 08 1A 00 7C 5C 22 3E BC A0 06 00 7C 5C   .;<...|\">....|\
+0110- 0C 00 00 00 01 05 02 64 C5 7C 34 C7 0C 68 28 36   .......d.|4..h(6
+0120- EC 8A 00 80 61 32 88 00 0A 06 8A 00 98 36 ED 21   ....a2.......6.!
+0130- 32 00 00 00 B0 02 0C 00 80 01 00 00 A2 01 00 00   2...............
+0140- B0 01 00 00 BA 01 00 00 CD 01 04 00 EA 01 00 00   ................
+0150- F6 01 00 00 17 02 00 00 24 02 08 00 70 02 00 00   ........$...p...
+0160- 98 02 00 00 F0 A9 BC A0 10 A8 FC 80 54 AA BC 08   ............T...
+0170- 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08   ....U..,....T...
+0180- 01 BE FC A0 55 BE BC 2C 04 A8 FC 80 54 AE BC 08   ....U..,....T...
+0190- 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08   ....T.......T...
+01A0- 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62 02 AE 7C 61   Z.........|b..|a
+01B0- 5F E8 9B 68 5F EC AB 68 33 C8 FC A0 64 BC BC 5C   _..h_..h3...d..\
+01C0- 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C 09 B8 FC A0   ..|b..<a..d\....
+01D0- 58 BA BC A0 01 BA FC 28 F1 BB BC 80 58 BA BC 80   X......(....X...
+01E0- 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1   d..\].........|.
+01F0- 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4   ..L\..<a...0....
+0200- 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C   ...(...`..|b...l
+0210- F0 AB BC 08 5A AA BC 80 55 B6 3C 00 5A AA BC 84   ....Z...U.<.Z...
+0220- 01 AA FC 80 0F AA FC 60 F0 AB 3C 08 16 00 7C 5C   .......`..<...|\
+0230- 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80 54 AA BC 08   ^..\........T...
+0240- 04 A8 FC 80 54 AC BC 08 56 AA 3C 86 33 00 68 5C   ....T...V.<.3.h\
+0250- 60 AC BC 80 56 C2 BC 00 60 AC BC 84 01 AC FC 80   `...V...`.......
+0260- 0F AC FC 60 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C   ...`T.<....h...,
+0270- 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62   ...h..........|b
+0280- 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70   ..|a...l...)_..p
+0290- 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0   _..tX...^..\c...
+02A0- F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4   ......|.M.L\F...
+02B0- 33 00 7C 5C 01 05 02 47 35 37 01 1A 57 67 37 21   3.|\...G57..Wg7!
+02C0- 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34 C7 30 47 28   .5.p.. .(.$4.0G(
+02D0- 36 EC 42 80 61 32 40 0A 05 42 98 36 ED 21 47 35   6.B.a2@..B.6.!G5
+02E0- 38 09 1A 32 00 05 04 35 FE 0A 02 04 77 32 62 3E   8..2...5....w2b>
+02F0- 48 44 FB 0A 0B 48 98 28 61 48 36 EC 37 23 E8 49   HD...H.(aH6.7#.I
+0300- 32 3F 91 69 00 05 04 62 80 35 FE 3F 91 68 ED 35   2?.i...b.5.?.h.5
+0310- C0 39 03 E8 F6 F6 64 FA F2 0B 02 04 67 32 00 05   .9....d.....g2..
+0320- 04 62 80 35 F9 0A 02 04 75 32 50 4C 36 EC 37 23   .b.5....u2PL6.7#
+0330- E8 FB 0B 02 04 74 64 4C 99 38 4C 36 EC 37 23 E8   .....tdL.8L6.7#.
+0340- 4D 5C 37 02 E8 0A 03 01 05 06 32 64 16 08 08 01   M\7.......2d....
+0350- 66 AE 80 05 07 09 78 32 64 37 1E FC 6D 64 35 F9   f.....x2d7..md5.
+0360- 0A 0A 64 6C EC E9 65 01 38 2D 05 07 3B 3B 9A CA   ..dl..e.8-..;;..
+0370- 00 69 38 0A 08 2D 64 68 FE 0A 16 01 64 68 F6 38   .i8..-dh....dh.8
+0380- 30 EC 6C 68 36 FC F4 EC 05 07 68 66 57 62 1C 04   0.lh6.....hfWb..
+0390- 0C 60 68 36 FC F2 0A 05 01 38 30 05 07 38 0A 6A   .`h6.....80..8.j
+03A0- 56 09 53 32 37 02 68 ED 37 00 E3 66 43 68 08 1B   V.S27.h.7..fCh..
+03B0- 01 35 39 02 93 37 01 66 C1 37 23 E8 38 30 38 39   .59..7.f.7#.8089
+03C0- 12 38 41 38 46 12 0F 05 07 09 65 32 37 04 68 ED   .8A8F.....e27.h.
+03D0- 66 43 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05 07   fCh...6f.6.80...
+03E0- 09 73 32 00 60 5F 43 4C 4B 4D 4F 44 45 10 08 04   .s2.`_CLKMODE...
+03F0- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 4C   .._XINFREQ.@KL.L
+0400- 43 44 5F 50 49 4E 10 1B 00 00 00 4C 43 44 5F 42   CD_PIN.....LCD_B
+0410- 41 55 44 10 00 4B 00 00 4C 43 44 5F 4C 49 4E 45   AUD..K..LCD_LINE
+0420- 53 10 04 00 00 00 4C 43 44 5F 43 4F 4C 53 10 14   S.....LCD_COLS..
+0430- 00 00 00 45 4E 43 4F 44 45 52 5F 50 49 4E 10 0C   ...ENCODER_PIN..
+0440- 00 00 00 4D 41 49 4E 00                           ...MAIN.
+
+Ÿ
+‘ Quadrature Decoder DEMO                  ‘
+‘ Author: Luke Haywas                      ‘
+‘                                          ‘
+‘                                          ‘
+‘ Copyright (c) <2010> <Luke Haywas>       ‘               
+‘ See end of file for terms of use.        ‘                
+œ
+
+Description:
+Demonstrates how to use my object QuadDecoder.
+Quadrature encoder is connected to pins 12 and 13.
+(If connected to different pins, simply change the
+value of ENCODER_PIN below)
+
+Displays value of the accumulated variable in
+the serial debug terminal.
+
+
+Object "QuadDecoderDEMO" Interface:
+
+PUB  main
+
+Program:  248 Longs
+Variable: 20 Longs
+
+_________
+PUB  main
+
+Ÿ
+‘‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚ TERMS OF USE: MIT License …‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚…‚‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

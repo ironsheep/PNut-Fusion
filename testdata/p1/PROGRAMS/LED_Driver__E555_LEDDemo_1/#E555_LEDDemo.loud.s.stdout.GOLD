@@ -1,0 +1,5 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _LEDPinToUseForOutput, 4
+CON, _timeStepInMilliseconds, 100
+PUB, demo, 0, 0

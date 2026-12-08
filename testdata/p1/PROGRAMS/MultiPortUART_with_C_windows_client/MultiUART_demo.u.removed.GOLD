@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+MultiUARTFullDuplexSerial.readByteFromUARTn
+CogTestOfMultiUART.stop
+---------------
+    2 methods removed
+    0 objects removed
+   44 bytes saved
+--------------------------

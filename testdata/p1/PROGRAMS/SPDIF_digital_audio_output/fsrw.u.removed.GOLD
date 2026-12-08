@@ -1,0 +1,32 @@
+Unused Method Elimination:
+Unused Methods:
+sdspiqasm.writeblock
+fsrw.pflush
+fsrw.pclose
+fsrw.popen
+fsrw.pread
+fsrw.pgetc
+fsrw.pwrite
+fsrw.pputc
+fsrw.opendir
+fsrw.nextfile
+fsrw.writeblock2
+fsrw.flushifdirty
+fsrw.readblockc
+fsrw.brwword
+fsrw.brwlong
+fsrw.readbytec
+fsrw.readfat
+fsrw.followchain
+fsrw.nextcluster
+fsrw.freeclusters
+fsrw.datablock
+fsrw.uc
+fsrw.pflushbuf
+fsrw.pfillbuf
+fsrw.pdate
+---------------
+   25 methods removed
+    0 objects removed
+ 1588 bytes saved
+--------------------------

@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+cserial.stop
+cserial.rxflush
+cserial.rxcheck
+cserial.rxtime
+cserial.rx
+cserial.tx
+cserial.str
+cserial.dec
+cserial.hex
+cserial.bin
+cserial.rxflush1
+cserial.rxcheck1
+cserial.rxtime1
+cserial.rx1
+cserial.tx1
+cserial.str1
+cserial.dec1
+cserial.hex1
+cserial.bin1
+cserial.gethandle1
+cserial.txchar
+---------------
+   21 methods removed
+    0 objects removed
+  552 bytes saved
+--------------------------

@@ -1,0 +1,49 @@
+Unused Method Elimination:
+Unused Methods:
+EXP_SafeSPI.start
+EXP_FSRW.mount
+Experimental_Functions.StartExperiment_NoData
+Experimental_Functions.SetClock
+Experimental_Functions.Pause
+Experimental_Functions.StartSync
+Experimental_Functions.SyncPause
+Experimental_Functions.PulseOutput
+Experimental_Functions.Random
+Experimental_Functions.PseudoRandom
+Experimental_Functions.PseudoRandomRange
+Experimental_Functions.Probability
+Experimental_Functions.StartFrequencyGenerator
+Experimental_Functions.SetFrequency
+Experimental_Functions.PlayNote
+Experimental_Functions.StopFrequencyGenerator
+Experimental_Functions.StartPWM
+Experimental_Functions.SetPWM
+Experimental_Functions.StopPWM
+Experimental_Functions.RecordRawData
+Experimental_Functions.QuickSaveMemory
+Experimental_Functions.QuickSaveCustomMemory
+Experimental_Functions.NewMemoryFile
+Experimental_Functions.PrepareDataOutputForRawData
+Experimental_Functions.PrepareSeparateRawDataOutput
+Experimental_Functions.PrepareCustomOutputForRawData
+Experimental_Functions.PrepareSeparateCustomRawOutput
+Experimental_Functions.SaveRawData
+Experimental_Functions.SaveCustomRawData
+Experimental_Functions.PrintRawData
+Experimental_Event.DetectInverted
+Experimental_Event.DetectInverted_NoDebounce
+Experimental_Event.SetDebounce
+Experimental_Event.DeclareQuickStart
+Experimental_Event.DetectQuickStart
+Experimental_Event.AdjustQuickStartSensitivity
+Experimental_Event.DeclareManualEvent
+Experimental_Event.StartManualEvent
+Experimental_Event.StopManualEvent
+Experimental_Event.DeclareRawData
+Experimental_Event.Count
+Experimental_Event.SetCount
+---------------
+   42 methods removed
+    0 objects removed
+ 3176 bytes saved
+--------------------------

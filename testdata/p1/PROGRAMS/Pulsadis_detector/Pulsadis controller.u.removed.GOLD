@@ -1,0 +1,62 @@
+Unused Method Elimination:
+Unused Methods:
+RealTimeClock.Stop
+RealTimeClock.ReadStrWeekday
+RealTimeClock.ReadMsTime
+RealTimeClock.WriteMsTime
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.Dec
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.Hex
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+Full-Duplex_COMEngine.readByte
+Full-Duplex_COMEngine.readShort
+Full-Duplex_COMEngine.readLong
+Full-Duplex_COMEngine.writeByte
+Full-Duplex_COMEngine.writeShort
+Full-Duplex_COMEngine.writeLong
+Full-Duplex_COMEngine.writeString
+Full-Duplex_COMEngine.writeData
+Full-Duplex_COMEngine.receiverFull
+Full-Duplex_COMEngine.transmitterFull
+Full-Duplex_COMEngine.receiverEmpty
+Full-Duplex_COMEngine.transmitterFill
+Full-Duplex_COMEngine.stopBitTiming
+safe_spi.start
+safe_spi.get_seconds
+safe_spi.get_milliseconds
+fsrw.release
+fsrw.mount
+fsrw.setdate
+fsrw.get_filesize
+fsrw.pread
+fsrw.pgetc
+fsrw.seek
+fsrw.tell
+fsrw.opendir
+fsrw.nextfile
+fsrw.getclustersize
+fsrw.getclustercount
+fsrw.pfillbuf
+---------------
+   55 methods removed
+    0 objects removed
+ 1492 bytes saved
+--------------------------

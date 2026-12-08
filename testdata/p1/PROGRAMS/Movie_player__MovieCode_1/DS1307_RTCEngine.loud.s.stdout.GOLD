@@ -1,0 +1,61 @@
+CON, Sunday, 1
+CON, Monday, 2
+CON, Tuesday, 3
+CON, Wednesday, 4
+CON, Thursday, 5
+CON, Friday, 6
+CON, Saturday, 7
+CON, January, 1
+CON, February, 2
+CON, March, 3
+CON, April, 4
+CON, May, 5
+CON, June, 6
+CON, July, 7
+CON, August, 8
+CON, September, 9
+CON, October, 10
+CON, November, 11
+CON, December, 12
+CON, SWQ_1_Hz, 0
+CON, SQW_4096_Hz, 1
+CON, SQW_8192_Hz, 2
+CON, SQW_32768_Hz, 3
+CON, SQW_Off_OUT_Low, 0
+CON, SQW_On_OUT_Low, 1
+CON, SQW_Off_OUT_High, 2
+CON, SQW_On_OUT_High, 3
+PUB, checkSecond, 0, 0
+PUB, checkMinute, 1, 0
+PUB, checkHour, 2, 0
+PUB, checkDay, 3, 0
+PUB, checkDate, 4, 0
+PUB, checkMonth, 5, 0
+PUB, checkYear, 6, 0
+PUB, checkMeridiemHour, 7, 0
+PUB, checkMeridiemTime, 8, 0
+PUB, checkTime, 9, 0
+PARAM, changeTime, second, 10, 0
+PARAM, changeTime, minute, 10, 1
+PARAM, changeTime, hour, 10, 2
+PARAM, changeTime, day, 10, 3
+PARAM, changeTime, date, 10, 4
+PARAM, changeTime, month, 10, 5
+PARAM, changeTime, year, 10, 6
+PUB, changeTime, 10, 7
+PARAM, changeSquareWaveOut, frequency, 11, 0
+PARAM, changeSquareWaveOut, state, 11, 1
+PUB, changeSquareWaveOut, 11, 2
+PARAM, checkSRAM, index, 12, 0
+PUB, checkSRAM, 12, 1
+PARAM, changeSRAM, index, 13, 0
+PARAM, changeSRAM, value, 13, 1
+PUB, changeSRAM, 13, 2
+PARAM, pauseForSeconds, number, 14, 0
+PUB, pauseForSeconds, 14, 1
+PARAM, pauseForMilliseconds, number, 15, 0
+PUB, pauseForMilliseconds, 15, 1
+PARAM, RTCEngineStart, dataPinNumber, 16, 0
+PARAM, RTCEngineStart, clockPinNumber, 16, 1
+PUB, RTCEngineStart, 16, 2
+PUB, RTCEngineStop, 17, 0

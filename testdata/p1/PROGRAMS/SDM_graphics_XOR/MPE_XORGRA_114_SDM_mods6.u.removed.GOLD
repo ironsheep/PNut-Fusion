@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+SDM_graphics_XOR_025.copy
+SDM_graphics_XOR_025.colorwidth
+SDM_graphics_XOR_025.arc
+SDM_graphics_XOR_025.vec
+SDM_graphics_XOR_025.vecarc
+SDM_graphics_XOR_025.pix
+SDM_graphics_XOR_025.pixarc
+SDM_graphics_XOR_025.quad
+SDM_graphics_XOR_025.tri
+SDM_graphics_XOR_025.setFontPtr
+---------------
+   10 methods removed
+    0 objects removed
+  392 bytes saved
+--------------------------

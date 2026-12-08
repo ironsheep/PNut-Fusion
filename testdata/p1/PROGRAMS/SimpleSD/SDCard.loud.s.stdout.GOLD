@@ -1,0 +1,23 @@
+PARAM, start, mountBuffer, 0, 0
+PARAM, start, pinDO, 0, 1
+PARAM, start, pinSCLK, 0, 2
+PARAM, start, pinDI, 0, 3
+PARAM, start, pinCS, 0, 4
+PUB, start, 0, 5
+PARAM, readFileSectors, _memoryAddress, 1, 0
+PARAM, readFileSectors, _sectorOffset, 1, 1
+PARAM, readFileSectors, _count, 1, 2
+PUB, readFileSectors, 1, 3
+PARAM, witeFileSectors, _memoryAddress, 2, 0
+PARAM, witeFileSectors, _sectorOffset, 2, 1
+PARAM, witeFileSectors, _count, 2, 2
+PUB, witeFileSectors, 2, 3
+PUB, getFirstFileSector, 3, 0
+PARAM, readSectors, _memoryAddress, 4, 0
+PARAM, readSectors, _sectorAddress, 4, 1
+PARAM, readSectors, _count, 4, 2
+PUB, readSectors, 4, 3
+PARAM, writeSectors, _memoryAddress, 5, 0
+PARAM, writeSectors, _sectorAddress, 5, 1
+PARAM, writeSectors, _count, 5, 2
+PUB, writeSectors, 5, 3

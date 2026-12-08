@@ -1,0 +1,4 @@
+mid.spin(8:16) : error : Expected a constant name
+Line:
+  return w / l#K
+Offending Item: K

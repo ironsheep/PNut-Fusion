@@ -1,0 +1,5 @@
+CON, MemoryLocation, 32736
+PUB, initialize, 0, 0
+PARAM, idNum, x, 1, 0
+PUB, idNum, 1, 1
+PUB, idNumLocation, 2, 0

@@ -1,0 +1,30 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SHT_DATA, 0
+CON, SHT_CLOCK, 1
+CON, CLS, 0
+CON, CR, 13
+CON, Deg, 176
+PUB, main, 0, 0
+PARAM, displayString, row, 1, 0
+PARAM, displayString, col, 1, 1
+PARAM, displayString, s, 1, 2
+PUB, displayString, 1, 3
+PARAM, setPosition, row, 2, 0
+PARAM, setPosition, col, 2, 1
+PUB, setPosition, 2, 2
+PARAM, setColor, c, 3, 0
+PUB, setColor, 3, 1
+PARAM, celsius, t, 4, 0
+PUB, celsius, 4, 1
+PARAM, fahrenheit, t, 5, 0
+PUB, fahrenheit, 5, 1
+PARAM, humidity, t, 6, 0
+PARAM, humidity, rh, 6, 1
+PUB, humidity, 6, 2
+PARAM, dewpoint, t, 7, 0
+PARAM, dewpoint, rh, 7, 1
+PUB, dewpoint, 7, 2
+PUB, printRawValues, 8, 0
+PARAM, printLong, n, 9, 0
+PUB, printLong, 9, 1

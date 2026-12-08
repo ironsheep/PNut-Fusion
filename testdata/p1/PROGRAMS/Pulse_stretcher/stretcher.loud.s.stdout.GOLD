@@ -1,0 +1,10 @@
+CON, pinmin, 0
+CON, pinmax, 27
+CON, nocogavailable, -1
+CON, ready, -1
+CON, illegalpin, -2
+CON, illegalduration, -7
+PARAM, set, pin, 0, 0
+PARAM, set, duration, 0, 1
+PUB, set, 0, 2
+PUB, release, 1, 0

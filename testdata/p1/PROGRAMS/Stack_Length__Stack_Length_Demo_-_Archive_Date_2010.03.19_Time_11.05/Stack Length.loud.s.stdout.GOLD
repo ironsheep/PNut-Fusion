@@ -1,0 +1,6 @@
+PARAM, Init, StackAddr, 0, 0
+PARAM, Init, Longs, 0, 1
+PUB, Init, 0, 2
+PARAM, GetLength, TxPin, 1, 0
+PARAM, GetLength, BaudRate, 1, 1
+PUB, GetLength, 1, 2

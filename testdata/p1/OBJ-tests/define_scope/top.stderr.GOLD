@@ -1,0 +1,3 @@
+child1.spin:4: info: #info:  child1 sees TOPDEF
+child2.spin:3: warning: #warning:  child2 sees LEAK from sibling child1
+child2.spin:6: info: #info:  child2 sees TOPDEF

@@ -1,0 +1,4 @@
+top.spin(7:18) : error : Address is not long
+Line:
+        call    #lab
+Offending Item: lab

@@ -1,0 +1,192 @@
+Compiling...
+7-Segment_01.spin
+Done.
+Program size is 556 bytes
+TYPE: 43   VALUE: 00000088 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00989680 (00000000)   NAME: WAITING
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: GO
+TYPE: 53   VALUE: 00000202 (00000005)   NAME: TURNON_SEG
+TYPE: 53   VALUE: 00000003 (00000005)   NAME: WAIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: OUTPUTPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+
+Distilled longs: 0
+
+OBJ bytes: 586
+
+_CLKMODE: 6C
+_CLKFREQ: 00989680
+
+0000- 00 00 1C 02 1C 02 04 00 10 00 00 00 0D 02 00 00   ................
+0010- 12 02 00 00 35 37 22 3E D6 1C 35 37 22 3E D4 1C   ....57">..57">..
+0020- 01 05 03 01 35 35 05 02 01 36 35 05 02 01 37 00   ....55...65...7.
+0030- 35 05 02 01 37 21 36 05 02 01 37 01 35 05 02 01   5...7!6...7.5...
+0040- 38 05 35 05 02 01 38 06 35 05 02 01 37 22 36 05   8.5...8.5...7"6.
+0050- 02 01 05 03 01 35 36 05 02 01 36 36 05 02 01 37   .....56...66...7
+0060- 00 35 05 02 01 37 21 36 05 02 01 37 01 35 05 02   .5...7!6...7.5..
+0070- 01 38 05 36 05 02 01 38 06 36 05 02 01 37 22 36   .8.6...8.6...7"6
+0080- 05 02 01 05 03 01 35 35 05 02 01 36 35 05 02 01   ......55...65...
+0090- 37 00 36 05 02 01 37 21 36 05 02 01 37 01 35 05   7.6...7!6...7.5.
+00A0- 02 01 38 05 35 05 02 01 38 06 36 05 02 01 37 22   ..8.5...8.6...7"
+00B0- 35 05 02 01 05 03 01 35 36 05 02 01 36 35 05 02   5......56...65..
+00C0- 01 37 00 35 05 02 01 37 21 36 05 02 01 37 01 35   .7.5...7!6...7.5
+00D0- 05 02 01 38 05 35 05 02 01 38 06 36 05 02 01 37   ...8.5...8.6...7
+00E0- 22 35 05 02 01 05 03 01 35 36 05 02 01 36 36 05   "5......56...66.
+00F0- 02 01 37 00 35 05 02 01 37 21 36 05 02 01 37 01   ..7.5...7!6...7.
+0100- 35 05 02 01 38 05 36 05 02 01 38 06 35 05 02 01   5...8.6...8.5...
+0110- 37 22 35 05 02 01 05 03 01 35 36 05 02 01 36 35   7"5......56...65
+0120- 05 02 01 37 00 35 05 02 01 37 21 36 05 02 01 37   ...7.5...7!6...7
+0130- 01 36 05 02 01 38 05 35 05 02 01 38 06 35 05 02   .6...8.5...8.5..
+0140- 01 37 22 35 05 02 01 05 03 01 35 35 05 02 01 36   .7"5......55...6
+0150- 35 05 02 01 37 00 35 05 02 01 37 21 36 05 02 01   5...7.5...7!6...
+0160- 37 01 36 05 02 01 38 05 35 05 02 01 38 06 35 05   7.6...8.5...8.5.
+0170- 02 01 37 22 35 05 02 01 05 03 01 35 36 05 02 01   ..7"5......56...
+0180- 36 36 05 02 01 37 00 35 05 02 01 37 21 36 05 02   66...7.5...7!6..
+0190- 01 37 01 35 05 02 01 38 05 35 05 02 01 38 06 36   .7.5...8.5...8.6
+01A0- 05 02 01 37 22 36 05 02 01 05 03 01 35 35 05 02   ...7"6......55..
+01B0- 01 36 35 05 02 01 37 00 35 05 02 01 37 21 36 05   .65...7.5...7!6.
+01C0- 02 01 37 01 35 05 02 01 38 05 35 05 02 01 38 06   ..7.5...8.5...8.
+01D0- 35 05 02 01 37 22 35 05 02 01 05 03 01 35 36 05   5...7"5......56.
+01E0- 02 01 36 36 05 02 01 37 00 35 05 02 01 37 21 36   ..66...7.5...7!6
+01F0- 05 02 01 37 01 35 05 02 01 38 05 35 05 02 01 38   ...7.5...8.5...8
+0200- 06 35 05 02 01 37 22 35 05 02 01 05 03 04 FE 10   .5...7"5........
+0210- 32 68 64 3D B4 32 3A 98 96 80 3F 91 EC 23 32 00   2hd=.2:...?..#2.
+0220- 88 5F 43 4C 4B 4D 4F 44 45 10 88 00 00 00 5F 58   ._CLKMODE....._X
+0230- 49 4E 46 52 45 51 10 40 4B 4C 00 57 41 49 54 49   INFREQ.@KL.WAITI
+0240- 4E 47 10 80 96 98 00 47 4F 00                     NG.....GO.
+
+ 7-Segment_01.spin
+ Program to count from 0-9 with 7-segment LEDs
+
+ Created 2011-08-02 by Greg Denson
+
+ Copyright (c) 2011 Greg Denson - See MIT License and Terms of Use at bottom of this program listing
+ 
+ This program will count from 0 to 9 on a single 7-Segment LED, and then start over again, and continue to loop through the count
+
+ This is another of the simple demo programs that I have worked on and shared.  As usual, it is aimed at the beginner in an
+ effort to help them get started with some aspect of using the Propeller.  In this case, it is a first effort at using a
+ 7-segment LED
+
+Object "7-Segment_01" Interface:
+
+PUB  Go
+
+Program:  135 Longs
+Variable: 0 Longs
+___________________________________________________________________________________________________________________________
+
+HOOKING UP THE HARDWARE...
+
+Connections from the Propeller chip to the 7-Segment LED are shown below:                                                       
+
+IMPORTANT NOTE:  Since LED segments are turned on when the output pin is LOW or 0, you must send a zero to the output pin
+                 in order to turn each segment on.  You must send a '1' or HIGH to the segments you want to turn off.
+___________________________________________________________________________________________________________________________
+
+7-Segment Pinout:
+The 7-segment LED that I used has 5 connection pins across the top of the LED, and 5 pins across the bottom.  They are
+arranged and named in the following manner:
+
+1     2     3     4      5   <-- Top Row of Pin Connections to the Propeller  (In other words, connect 'A' to Prop Pin 1.)
+A     B    +V     C      D   <-- Top Segments and Their Names
+
+6     7     8     9     10   <-- Bottom Row of Pin Connections to the Propeller
+H     G    +V     F      E   <-- Bottom Segments
+___________________________________________________________________________________________________________________________
+
+LED Diagram:
+This diagrams shows which segment each of the above pins controls.  So, the pin with letter 'A' above controls the
+segment marked 'A' in this diagram: 
+     __C__
+  B |     |D
+    |__A__|
+  H |     |F
+    |__G__|   oE    'E' controls the right side decimal point.  I represented it with a small 'o' because the period is hard to see.
+
+IMPORTANT NOTE:  Notice that Pin 3 in the top row, and Pin 8 in the bottom row are BOTH marked as +V.  That is not a typo!  There is no 
+direct ground connection on this type of LED. the segments are connected to Ground or LOW when the program sets the output pin to LOW to 
+turn the segment on.  So, both rows of pins have, in their center, a common anode, or commond +V connection.  Both must be connect to 
+positive voltage.  My particular LED calls for +5 Volts.  Yours might be some other voltage, possibly +3.3 Volts, so check the specifications
+for your LED.
+___________________________________________________________________________________________________________________________
+
+Here's how I made the above connections to my Parallax Professional Development Board:
+These could be arranged differently, but the use of Prop pins 0-7 worked out well for me.
+
+Prop     LED
+Pin:     Segment:
+7          A
+6          B
+5          C
+4          D
+3          E
+2          F
+1          G
+0          H
+___________________________________________________________________________________________________________________________
+
+Here are the segments you want to use for creating each of the numerals from zero to nine:
+
+            LED
+Numeral     Segments     Prop Pins to set to LOW for each segment (all other pins are set to HIGH so their segments are OFF)
+
+0           BCDFGH       6,5,4,2,1,0
+1           DF           4,2  
+2           ACDGH        7,5,4,1,0
+3           ACDFG        7,5,4,2,1   
+4           ABDF         7,6,4,2
+5           ABCFG        7,6,5,2,1
+6           ABDFGH       7,6,4,2,1,0
+7           CDF          5,4,2
+8           ABCDFGH      7,6,5,4,2,1,0
+9           ABCDF        7,6,5,4,2
+___________________________________________________________________________________________________________________________
+
+Power Connections:
+Remember to connect Pins 3 and 8 of the LED (the middle pins on the top and bottom rows of LED pins) to +V with a jumper.
+In other words, connect V+ pins to the positive power strips on your breadboard.
+If you aren't using a breadboard, just be sure to connect those +V pins to the +V pins on your Propeller in some manner.
+
+___________________________________________________________________________________________________________________________
+
+So, finally, here's how the connections look from the LED to the Propeller:
+
+  LED PINS                  PROPELLER PINS (Professional Development Board or other Propeller Board)
+                 ž      Ÿ
+          A    1    ‘»‘ Pin 7
+Top       B    2    ‘»‘ Pin 6
+Row of   +V    3    ‘»‘ +V  (5V or 3.3V?  Check the specs for your LED)
+Pins      C    4    ‘»‘ Pin 5
+          D    5    ‘»‘ Pin 4
+                    ‘      ‘
+          E    6    ‘»‘ Pin 3
+Bottom    F    7    ‘»‘ Pin 2
+Row of   +V    8    ‘»‘ +V  (5V or 3.3V?  Check the specs for your LED)
+Pins      G    9    ‘»‘ Pin 1
+          H   10    ‘»‘ Pin 0 
+                 œ      
+
+ANOTHER IMPORTANT NOTE:  If your 7-Segment LED is not in the same type of package as mine, you will need to create  your own
+                         pin diagram - like the one above.  For example, if your pins are along the side instead of across the
+                         top and bottom, just find which pins on the LED equate to segments A through H, and which are the power pins,
+                         and then create a similar diagram to help with your hook ups.  I did look at a few of the other designs
+                         on the Internet, and most have the common Anodes in the center of each side.  However, the pin numbers
+                         are associated with different segments (letters A-H or A-G in some cases.) 
+
+_______
+PUB  Go
+
+ MIT License:
+Copyright (c) 2011 Greg Denson 
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+conditions: 
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. 
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                                 
+

@@ -1,0 +1,4 @@
+top.spin(4:18) : error : Object exceeds 128k (before distilling)
+Line:
+  x := string("a")
+Offending Item: )

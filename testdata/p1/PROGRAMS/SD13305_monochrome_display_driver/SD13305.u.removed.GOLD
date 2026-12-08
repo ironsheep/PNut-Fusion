@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+SD13305.ConsoleInit
+SD13305.ConsoleWriteS
+SD13305.ConsoleWriteCC
+SD13305.WriteText
+SD13305.WriteChar
+SD13305.SetPixel
+SD13305.Refresh
+SD13305.GetChangesBit
+SD13305.SetByte
+SD13305.WaitForDisp
+---------------
+   10 methods removed
+    0 objects removed
+  408 bytes saved
+--------------------------

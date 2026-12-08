@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+Keyboard.present
+Keyboard.newkey
+Keyboard.gotkey
+Keyboard.clearkeys
+Keyboard.keystate
+Synth.silence_a
+Synth.silence_b
+morse_code.start_up_extended
+morse_code.hex
+morse_code.bin
+morse_code.help
+morse_code.transmit
+---------------
+   12 methods removed
+    0 objects removed
+  204 bytes saved
+--------------------------

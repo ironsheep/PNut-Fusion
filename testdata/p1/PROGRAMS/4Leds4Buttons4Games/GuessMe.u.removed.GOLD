@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+4LEDS.sweep
+4LEDS.join_part
+4LEDS.dance
+4LEDS.playInvert
+4LEDS.showBackward
+4Switches.waitTimed
+4Switches.location
+4Switches.pushTime
+FunLib.getRandomSeq
+---------------
+    9 methods removed
+    0 objects removed
+  236 bytes saved
+--------------------------

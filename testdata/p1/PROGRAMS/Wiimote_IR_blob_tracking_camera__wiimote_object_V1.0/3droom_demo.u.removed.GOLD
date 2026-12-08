@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+graphics.arc
+graphics.vec
+graphics.vecarc
+graphics.pix
+graphics.pixarc
+graphics.text
+graphics.textarc
+graphics.textmode
+graphics.box
+graphics.quad
+graphics.tri
+graphics.finish
+graphics.fill
+graphics.justify
+wiicamera.getx
+wiicamera.gety
+wiicamera.getsize
+wiicamera.getxmin
+wiicamera.getymin
+wiicamera.getxmax
+wiicamera.getymax
+wiicamera.getintensity
+---------------
+   22 methods removed
+    0 objects removed
+  792 bytes saved
+--------------------------

@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+Clock.SetClock
+Clock.PauseUSec
+Clock.MarkSync
+Clock.WaitSyncUSec
+Clock.WaitSyncMSec
+Clock.WaitSyncSec
+---------------
+    6 methods removed
+    0 objects removed
+  132 bytes saved
+--------------------------

@@ -1,0 +1,113 @@
+CON, _DEF_MODE, 0
+CON, _DEF_BAUD, 9600
+CON, _TIMEOUT_MS, 2000
+CON, _MAX_SYNC_TRIALS, 32
+CON, _SECTOR_SIZE, 512
+CON, _MAXFILES, 42
+CON, _MAXDIRS, 8
+CON, _FNBUF_SIZE, 588
+CON, _DNBUF_SIZE, 112
+CON, _MAXIDDE, 14
+CON, _SIZEIDDE, 256
+CON, _STRBUF_SIZE, 32
+CON, _MAX_STR_LEN, 12
+CON, _32K, 32768
+CON, _APPBLK_SIZE, 64
+CON, _CPYBLK_SIZE, 64
+CON, _SHORT, 0
+CON, _EXTEN, 1
+CON, _NOTRECOG, -1
+CON, _NONE, 0
+CON, _NODISK, 1
+CON, _BADCOMMAND, 2
+CON, _CMDFAILED, 3
+CON, _DIRNOTEMPTY, 4
+CON, _FILEOPEN, 5
+CON, _BLOCKED, 6
+CON, _INVALID, 7
+CON, _FNINVALID, 8
+CON, _LONG, 0
+CON, _QVAL, 1
+CON, _FLOAT, 2
+PARAM, Start_Driver, rX, 0, 0
+PARAM, Start_Driver, tX, 0, 1
+PARAM, Start_Driver, rT, 0, 2
+PARAM, Start_Driver, cT, 0, 3
+PARAM, Start_Driver, rI, 0, 4
+PARAM, Start_Driver, rS, 0, 5
+PARAM, Start_Driver, reset, 0, 6
+PUB, Start_Driver, 0, 7
+PUB, Stop, 1, 0
+PUB, Some_Error, 2, 0
+PUB, Baud_Rate, 3, 0
+PUB, Status_Message, 4, 0
+PUB, Error_Message, 5, 0
+PUB, Error_Code, 6, 0
+PUB, Monitor_Reset, 7, 0
+PARAM, Monitor_BaudRate, baudRate, 8, 0
+PUB, Monitor_BaudRate, 8, 1
+PUB, Monitor_Suspend, 9, 0
+PUB, Monitor_WakeUp, 10, 0
+PUB, Disk_Online, 11, 0
+PARAM, Disk_IDDE, nID_, 12, 0
+PARAM, Disk_IDDE, ptrID_, 12, 1
+PUB, Disk_IDDE, 12, 2
+PARAM, Disk_Free_Space, hiFS_, 13, 0
+PARAM, Disk_Free_Space, loFS_, 13, 1
+PUB, Disk_Free_Space, 13, 2
+PARAM, Disk_Free_K, fsK_, 14, 0
+PUB, Disk_Free_K, 14, 1
+PUB, Disk_Suspend, 15, 0
+PUB, Disk_WakeUp, 16, 0
+PARAM, Dir_List, nF_, 17, 0
+PARAM, Dir_List, ptrFN_, 17, 1
+PARAM, Dir_List, nD_, 17, 2
+PARAM, Dir_List, ptrDN_, 17, 3
+PUB, Dir_List, 17, 4
+PARAM, Dir_Change, ptrDirName_, 18, 0
+PUB, Dir_Change, 18, 1
+PARAM, File_Size, ptrFileName_, 19, 0
+PARAM, File_Size, ptrSize_, 19, 1
+PUB, File_Size, 19, 2
+PARAM, File_Open_For_Read, ptrFileName_, 20, 0
+PUB, File_Open_For_Read, 20, 1
+PARAM, File_Seek, offset, 21, 0
+PUB, File_Seek, 21, 1
+PARAM, File_Open_For_Write, ptrFileName_, 22, 0
+PUB, File_Open_For_Write, 22, 1
+PARAM, File_Append, dataSize, 23, 0
+PARAM, File_Append, ptrData_, 23, 1
+PUB, File_Append, 23, 2
+PARAM, File_Close, ptrFileName_, 24, 0
+PUB, File_Close, 24, 1
+PARAM, File_Delete, ptrFileName_, 25, 0
+PUB, File_Delete, 25, 1
+PUB, Dir_Set_To_Root, 26, 0
+PARAM, File_Random_Access_Read, pFN_, 27, 0
+PARAM, File_Random_Access_Read, bP, 27, 1
+PARAM, File_Random_Access_Read, nB, 27, 2
+PARAM, File_Random_Access_Read, pB_, 27, 3
+PUB, File_Random_Access_Read, 27, 4
+PUB, Line_New, 28, 0
+PARAM, Line_Append_Int, iV, 29, 0
+PUB, Line_Append_Int, 29, 1
+PARAM, Line_Append_Qval, qV, 30, 0
+PUB, Line_Append_Qval, 30, 1
+PUB, Line_WriteCRLF, 31, 0
+PARAM, Line_Seek, pFN_, 32, 0
+PARAM, Line_Seek, line, 32, 1
+PUB, Line_Seek, 32, 2
+PARAM, Line_Read, pStr_, 33, 0
+PUB, Line_Read, 33, 1
+PARAM, Value_Read, index, 34, 0
+PARAM, Value_Read, valType, 34, 1
+PARAM, Value_Read, pStr_, 34, 2
+PUB, Value_Read, 34, 3
+PARAM, IntToStr, iV, 35, 0
+PUB, IntToStr, 35, 1
+PARAM, StrToInt, strP_, 36, 0
+PUB, StrToInt, 36, 1
+PARAM, QvalToStr, qV, 37, 0
+PUB, QvalToStr, 37, 1
+PARAM, StrToQval, strP_, 38, 0
+PUB, StrToQval, 38, 1

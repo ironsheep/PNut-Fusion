@@ -1,0 +1,4 @@
+top.spin(2:10) : error : Expected a variable
+Line:
+  repeat 5 from 1 to 2
+Offending Item: 5

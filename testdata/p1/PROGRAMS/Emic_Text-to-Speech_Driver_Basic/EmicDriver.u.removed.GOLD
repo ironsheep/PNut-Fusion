@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+EmicDriver.SAY
+EmicDriver.SAY_VALUE
+EmicDriver.VOLUME
+EmicDriver.SPEED
+EmicDriver.PITCH
+EmicDriver.ADDABBR
+EmicDriver.DELABBR
+EmicDriver.SET_LOAD
+EmicDriver.BUSY_RESET
+EmicDriver.IS_INITD
+EmicDriver.STOP
+EmicDriver.TX_STR
+---------------
+   12 methods removed
+    0 objects removed
+  608 bytes saved
+--------------------------

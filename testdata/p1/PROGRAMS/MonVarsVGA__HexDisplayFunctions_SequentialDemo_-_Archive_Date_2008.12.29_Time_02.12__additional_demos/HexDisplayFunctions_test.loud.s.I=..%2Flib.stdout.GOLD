@@ -1,0 +1,21 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, DisplaySize_long, 296
+CON, a, 0
+CON, b, 9
+CON, c, 12
+CON, d, 28
+CON, NumCogsToHog, 4
+CON, StackSize, 10
+CON, DoHogCogs, -1
+CON, bytes_per_longLog, 2
+CON, longs_per_line, 8
+CON, bytes_per_line, 32
+CON, a_long, 0
+CON, b_long, 72
+CON, c_long, 96
+CON, d_long, 224
+CON, a_byte, 0
+CON, b_byte, 288
+CON, c_byte, 384
+PUB, go, 0, 0

@@ -1,0 +1,33 @@
+Unused Method Elimination:
+Unused Objects:
+Timing
+Unused Methods:
+LCD-wintek-wd-c2401p-complete.PW
+LCD-wintek-wd-c2401p-complete.DO
+LCD-wintek-wd-c2401p-complete.DC
+LCD-wintek-wd-c2401p-complete.CN
+LCD-wintek-wd-c2401p-complete.CR
+LCD-wintek-wd-c2401p-complete.CL
+LCD-wintek-wd-c2401p-complete.CH
+LCD-wintek-wd-c2401p-complete.SR
+LCD-wintek-wd-c2401p-complete.DAu
+LCD-wintek-wd-c2401p-complete.DAl
+LCD-wintek-wd-c2401p-complete.CA
+LCD-wintek-wd-c2401p-complete.WD
+LCD-wintek-wd-c2401p-complete.RD
+LCD-wintek-wd-c2401p-complete.SC
+LCD-wintek-wd-c2401p-complete.INIT
+LCD-wintek-wd-c2401p-complete.MOVE
+LCD-wintek-wd-c2401p-complete.STR
+LCD-wintek-wd-c2401p-complete.INT
+LCD-wintek-wd-c2401p-complete.HEX
+LCD-wintek-wd-c2401p-complete.BIN
+LCD-wintek-wd-c2401p-complete.CAdata
+LCD-wintek-wd-c2401p-complete.INST
+LCD-wintek-wd-c2401p-complete.DATA
+LCD-wintek-wd-c2401p-complete.BUSY
+---------------
+   24 methods removed
+    1 objects removed
+  836 bytes saved
+--------------------------

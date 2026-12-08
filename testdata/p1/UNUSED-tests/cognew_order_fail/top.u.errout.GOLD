@@ -1,0 +1,4 @@
+jobj.spin(5:10) : error : Expected an expression term
+Line:
+  cognew(loop, @stack)
+Offending Item: loop

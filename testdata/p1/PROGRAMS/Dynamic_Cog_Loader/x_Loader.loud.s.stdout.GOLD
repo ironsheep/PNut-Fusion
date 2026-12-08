@@ -1,0 +1,19 @@
+CON, EEPROM, 160
+PARAM, Init, SCL, 0, 0
+PARAM, Init, SDA, 0, 1
+PARAM, Init, MemPtr, 0, 2
+PUB, Init, 0, 3
+PARAM, LoadCOG, MemAddr, 1, 0
+PARAM, LoadCOG, EntryAddr, 1, 1
+PUB, LoadCOG, 1, 2
+PARAM, SetEEAddress, hwaddr, 2, 0
+PUB, SetEEAddress, 2, 1
+PUB, Stop, 3, 0
+PARAM, Start, Address, 4, 0
+PARAM, Start, IsReading, 4, 1
+PUB, Start, 4, 2
+PARAM, Write, byteval, 5, 0
+PUB, Write, 5, 1
+PARAM, Read, AckIt, 6, 0
+PUB, Read, 6, 1
+PUB, GetAck, 7, 0

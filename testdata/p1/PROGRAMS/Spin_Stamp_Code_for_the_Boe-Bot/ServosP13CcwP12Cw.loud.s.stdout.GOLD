@@ -1,0 +1,3 @@
+CON, _clkmode, 520
+CON, _xinfreq, 10000000
+PUB, ServosP13CcwP12Cw, 0, 0

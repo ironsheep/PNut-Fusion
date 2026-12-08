@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+Button.ChkBtnPulse
+Button.ChkBtnHold
+---------------
+    2 methods removed
+    0 objects removed
+  104 bytes saved
+--------------------------

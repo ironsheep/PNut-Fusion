@@ -1,0 +1,123 @@
+Compiling...
+PASM 13c - Message table - using VAR.spin
+Done.
+Program size is 328 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: TX_PIN
+TYPE: 43   VALUE: 00002580 (00000000)   NAME: BAUD
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: BIT_DELAY_VAR
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: TX_PIN_VAR
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: MESSAGE_TABLE_VAR
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: BASE_ADDRESS_VAR
+TYPE: 48   VALUE: 00000008 (00000000)   NAME: MESSAGE_TABLE
+TYPE: 48   VALUE: 0000000C (00000004)   NAME: MESSAGE_1
+TYPE: 48   VALUE: 0000001F (00000017)   NAME: MESSAGE_2
+TYPE: 48   VALUE: 00000034 (0000002c)   NAME: MESSAGE_3
+TYPE: 48   VALUE: 0000004B (00000043)   NAME: MESSAGE_4
+TYPE: 48   VALUE: 00000061 (00000059)   NAME: MESSAGE_5
+TYPE: 4A   VALUE: 00000068 (00000000)   NAME: VAR_PAR_EXAMPLE
+TYPE: 4A   VALUE: 00000098 (00000030)   NAME: RESET
+TYPE: 4A   VALUE: 000000A0 (00000038)   NAME: LOOP	
+TYPE: 4A   VALUE: 000000C4 (0000005c)   NAME: GET_MESSAGE
+TYPE: 4A   VALUE: 000000D0 (00000068)   NAME: GET_MESSAGE_RET
+TYPE: 4A   VALUE: 000000D4 (0000006c)   NAME: READ_MESSAGE
+TYPE: 4A   VALUE: 000000D8 (00000070)   NAME: LOOP
+TYPE: 4A   VALUE: 000000EC (00000084)   NAME: READ_MESSAGE_RET
+TYPE: 4A   VALUE: 000000F0 (00000088)   NAME: UART_TRANSMIT
+TYPE: 4A   VALUE: 00000104 (0000009c)   NAME: LOOP
+TYPE: 4A   VALUE: 00000114 (000000ac)   NAME: UART_TRANSMIT_RET
+TYPE: 4A   VALUE: 00000118 (000000b0)   NAME: DELAY_1MS
+TYPE: 4B   VALUE: 0000011C (000000b4)   NAME: TABLE_ADDRESS
+TYPE: 4B   VALUE: 0000011C (000000b8)   NAME: MESSAGE_ADDRESS
+TYPE: 4B   VALUE: 0000011C (000000bc)   NAME: BASE_ADDRESS
+TYPE: 4B   VALUE: 0000011C (000000c0)   NAME: STRING_ADDRESS
+TYPE: 4B   VALUE: 0000011C (000000c4)   NAME: INDEX
+TYPE: 4B   VALUE: 0000011C (000000c8)   NAME: TX_MASK
+TYPE: 4B   VALUE: 0000011C (000000cc)   NAME: UART_BYTE
+TYPE: 4B   VALUE: 0000011C (000000d0)   NAME: BIT_COUNTER
+TYPE: 4B   VALUE: 0000011C (000000d4)   NAME: BIT_DELAY
+TYPE: 4B   VALUE: 0000011C (000000d8)   NAME: DELAY_COUNTER
+TYPE: 4B   VALUE: 0000011C (000000dc)   NAME: LOOP_COUNTER
+TYPE: 4B   VALUE: 0000011C (000000e0)   NAME: T1
+TYPE: 4B   VALUE: 0000011C (000000e4)   NAME: T2
+
+Distilled longs: 0
+
+OBJ bytes: 368
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 10 00 38 01 38 01 02 00 1C 01 00 00 0C 1F 34 4B   ..8.8.........4K
+0010- 54 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 20   This is message 
+0020- 31 0D 00 54 68 69 73 20 69 73 20 6D 65 73 73 61   1..This is messa
+0030- 67 65 20 74 77 6F 0D 00 54 68 69 73 20 69 73 20   ge two..This is 
+0040- 6D 65 73 73 61 67 65 20 74 68 72 65 65 0D 00 54   message three..T
+0050- 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 20 66   his is message f
+0060- 6F 75 72 0D 00 46 69 76 65 0D 00 00 F0 71 BC A0   our..Five....q..
+0070- 38 6A BC 08 04 70 FC 80 01 64 FC A0 38 72 BC 08   8j...p...d..8r..
+0080- 39 64 BC 2C 32 EC BF 68 32 E8 BF 68 04 70 FC 80   9d.,2..h2..h.p..
+0090- 38 5A BC 08 04 70 FC 80 38 5E BC 08 00 62 FC A0   8Z...p..8^...b..
+00A0- 04 6E FC A0 17 34 FC 5C 1B 42 FC 5C 01 62 FC 80   .n...4.\.B.\.b..
+00B0- 0E 6E FC E4 61 60 FC A0 1B 42 FC 5C 2C 6C BC A0   .n..a`...B.\,l..
+00C0- 15 6C FC E4 0C 00 7C 5C 2D 5C BC A0 31 5C BC 80   .l....|\-\..1\..
+00D0- 2E 60 BC 00 00 00 7C 5C 2F 60 BC 80 30 66 BC 02   .`....|\/`..0f..
+00E0- 21 00 28 5C 22 56 FC 5C 01 60 FC 80 1C 00 7C 5C   !.(\"V.\.`....|\
+00F0- 00 00 7C 5C 00 67 FC 68 01 66 FC 2C 0A 68 FC A0   ..|\.g.h.f.,.h..
+0100- 35 E2 BF A0 F1 E3 BF 80 01 66 FC 29 32 E8 BF 70   5........f.)2..p
+0110- 35 E2 BF F8 27 68 FC E4 00 00 7C 5C 20 4E 00 00   5...'h....|\ N..
+0120- 3A 4C 4B 40 37 03 F4 39 25 80 F6 41 38 1E 45 87   :LK@7..9%..A8.E.
+0130- 08 49 35 97 00 4D 34 C7 68 43 2C 32 A3 5F 43 4C   .I5..M4.hC,2._CL
+0140- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+0150- 45 51 10 40 4B 4C 00 54 58 5F 50 49 4E 10 1E 00   EQ.@KL.TX_PIN...
+0160- 00 00 42 41 55 44 10 80 25 00 00 4D 41 49 4E 00   ..BAUD..%..MAIN.
+Ÿ 
+  ‘ PASM 13c - Using a VAR to store the message address  ‘ 
+  ‘ Author: Chris Gadd                                   ‘ 
+  ‘ Copyright (c) 2012 Chris Gadd                        ‘ 
+  ‘ See end of file for terms of use.                    ‘ 
+  œ 
+
+  Programs that use a combination of SPIN variables and DAT strings are a bit more complicated as PAR can only be used to pass one address
+   In order to be able to access variables stored in a VAR block, and strings in a DAT block, the address of the strings must be stored in VAR variable
+   and that VAR variable address passed along with any others through par.
+  In order to read a string from a lookup table, the PASM routine must first read the table address from the VAR variable, then read the relative message address from the table,
+   then the program offset must be added to the message address to find the true string address in hub memory, and finally the string can be read from the string address.
+
+  Message_table_var      $0150  - Address of Bit_delay_var at $0148 gets passed along as par, #4 is added twice to reach the Message_table_var, stored as table_address in PASM
+  Base_address_var       $0154  - Contains the result of @@0 ($0010) and is stored as base_address in PASM 
+  Message_table address  $0018  - This address is read from table_address, and an index is added to the address to find the addresses $0C, $1F, $34, and $4B
+                                  The base_address ($0010) is added to the indexed table_address to reach... 
+  Message_1 at $001C
+  Message_2 at $002F
+  Message_3 at $0044
+  Message_4 at $005B
+
+
+Object "PASM 13c - Message table - using VAR" Interface:
+
+PUB  Main
+
+Program:  78 Longs
+Variable: 4 Longs
+
+_________
+PUB  Main
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

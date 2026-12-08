@@ -1,0 +1,15 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, TXPIN, 1073741824
+CON, RXPIN, -2147483648
+CON, DBGLEN, 6
+PARAM, debug, dP1, 0, 0
+PARAM, debug, dP2, 0, 1
+PUB, debug, 0, 2
+PARAM, share, firstVarPtr, 1, 0
+PARAM, share, lastVarPtr, 1, 1
+PUB, share, 1, 2
+PARAM, config, sptr, 2, 0
+PUB, config, 2, 1
+PARAM, register, mPtr, 3, 0
+PUB, register, 3, 1

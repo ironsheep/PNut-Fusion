@@ -1,0 +1,68 @@
+Compiling...
+Three_Servo_Assembly.spin
+Done.
+Program size is 220 bytes
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: DEMO
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: POSITION1
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: POSITION2
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: POSITION3
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: THREESERVOS
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: LOOP
+TYPE: 4A   VALUE: 00000064 (0000005c)   NAME: SERVOPIN1
+TYPE: 4A   VALUE: 00000068 (00000060)   NAME: SERVOPIN2
+TYPE: 4A   VALUE: 0000006C (00000064)   NAME: SERVOPIN3
+TYPE: 4A   VALUE: 00000070 (00000068)   NAME: P1
+TYPE: 4A   VALUE: 00000074 (0000006c)   NAME: P2
+TYPE: 4A   VALUE: 00000078 (00000070)   NAME: P3
+TYPE: 4A   VALUE: 0000007C (00000074)   NAME: ALLON
+TYPE: 4A   VALUE: 00000080 (00000078)   NAME: LOWTIME
+TYPE: 4B   VALUE: 00000084 (0000007c)   NAME: COUNTER
+TYPE: 4B   VALUE: 00000084 (00000080)   NAME: HIGHTIME
+
+Distilled longs: 0
+
+OBJ bytes: 240
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 0C 00 CC 00 CC 00 02 00 84 00 00 00 17 EC BF A0   ................
+0010- 1A 40 BC 08 F1 3F BC A0 1D E8 BF A0 20 3E BC 80   .@...?...... >..
+0020- 00 3E BC F8 00 E8 FF A0 18 EC BF A0 1B 40 BC 08   .>...........@..
+0030- F1 3F BC A0 1D E8 BF A0 20 3E BC 80 00 3E BC F8   .?...... >...>..
+0040- 00 E8 FF A0 19 EC BF A0 1C 40 BC 08 F1 3F BC A0   .........@...?..
+0050- 1D E8 BF A0 20 3E BC 80 1E 3E BC F8 00 E8 FF A0   .... >...>......
+0060- 00 3E BC F8 00 00 7C 5C 40 00 00 00 80 00 00 00   .>....|\@.......
+0070- 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0080- FF FF FF FF 00 35 0C 00 43 C5 70 47 C5 74 4B C5   .....5..C.pG.tK.
+0090- 78 34 C7 08 35 2C 3A 02 BF 20 41 3A 01 AD B0 45   x4..5,:.. A:...E
+00A0- 39 9C 40 49 35 C0 3F 91 EC 23 3A 01 AD B0 41 3A   9.@I5.?..#:...A:
+00B0- 01 AD B0 49 35 C0 3F 91 EC 23 39 9C 40 41 39 9C   ...I5.?..#9.@A9.
+00C0- 40 45 3A 02 BF 20 49 35 C0 3F 91 EC 23 04 47 32   @E:.. I5.?..#.G2
+00D0- 4D 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 5F 43   M_XINFREQ.@KL._C
+00E0- 4C 4B 4D 4F 44 45 10 08 04 00 00 44 45 4D 4F 00   LKMODE.....DEMO.
+Three_Servo_Assembly
+Author: Gavin Garner
+November 17, 2008   
+This program demonstrates how to control three RC servomotors by dedicating a cog to output signal pulses using a simple
+assembly program. Once the assembly program is loaded into a new cog, it continuously checks the value of the "position1",
+"position2", and "position 3" variables in the main RAM (the values of which code running on any other cogs can change at
+any time) and creates a steady stream of signal pulses with high parts that are equal to the position values times the
+clock period (1/80MHz) in length and low parts that are about 10ms in length. (This low part may need to be changed to 20ms
+depending on the brand of motor being used, but 10ms seems to work fine for Parallax/Futaba Standard Servos and gives a
+quicker response time than 20ms.) With an 80MHz system clock the servo signal's pulse resolution is between 12.5-50ns,
+however, the control circuitry inside most analog servomotors will probably not be able to distinguish between such small
+changes in the signal.
+
+Object "Three_Servo_Assembly" Interface:
+
+PUB  Demo
+
+Program:  51 Longs
+Variable: 3 Longs
+
+_________
+PUB  Demo
+

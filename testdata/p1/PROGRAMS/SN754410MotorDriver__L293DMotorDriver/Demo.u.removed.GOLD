@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+Random.nextLong
+SN754410.demo
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+---------------
+    6 methods removed
+    0 objects removed
+  164 bytes saved
+--------------------------

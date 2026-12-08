@@ -1,0 +1,28 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, videoPin, 12
+CON, PAL, 0
+CON, maxcols, 20
+CON, maxrows, 28
+CON, nChars, 20
+CON, screensize, 1120
+CON, lastrow, 1080
+CON, midX, 160
+CON, midY, 128
+CON, bitmap_2, 13568
+CON, tdXX, 3
+CON, tdYY, 6
+CON, tdXXsize, 106
+CON, tdYYsize, 40
+CON, QSIZE, 300
+PUB, demo, 0, 0
+PARAM, someDemos, width, 1, 0
+PUB, someDemos, 1, 1
+PUB, testColors, 2, 0
+PARAM, start, basepin, 3, 0
+PARAM, start, colRequest, 3, 1
+PARAM, start, interlaced, 3, 2
+PUB, start, 3, 3
+PARAM, configure, colRequest, 4, 0
+PARAM, configure, interlaced, 4, 1
+PUB, configure, 4, 2

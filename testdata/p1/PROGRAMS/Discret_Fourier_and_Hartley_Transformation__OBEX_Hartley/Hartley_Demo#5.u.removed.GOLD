@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+Display.Demo
+Display.Cr
+Display.Bs
+Display.Sig
+Display.Bin
+Display.Hex
+Display.LfChr
+Display.LfHex
+Hartley.Stop
+Hartley.Sync
+---------------
+   10 methods removed
+    0 objects removed
+  916 bytes saved
+--------------------------

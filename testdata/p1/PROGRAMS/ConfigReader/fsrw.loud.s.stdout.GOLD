@@ -1,0 +1,97 @@
+CON, SECTORSIZE, 512
+CON, SECTORSHIFT, 9
+CON, DIRSIZE, 32
+CON, DIRSHIFT, 5
+PARAM, vOpenSwap, slot, 0, 0
+PARAM, vOpenSwap, fname, 0, 1
+PUB, vOpenSwap, 0, 2
+PARAM, vGetSwap, slot, 1, 0
+PUB, vGetSwap, 1, 1
+PARAM, vCheckSector, slot, 2, 0
+PARAM, vCheckSector, adr, 2, 1
+PUB, vCheckSector, 2, 2
+PARAM, vPeek, slot, 3, 0
+PARAM, vPeek, adr, 3, 1
+PUB, vPeek, 3, 2
+PARAM, vPoke, slot, 4, 0
+PARAM, vPoke, adr, 4, 1
+PARAM, vPoke, val, 4, 2
+PUB, vPoke, 4, 3
+PARAM, vbPeek, slot, 5, 0
+PARAM, vbPeek, adr, 5, 1
+PUB, vbPeek, 5, 2
+PARAM, vbPoke, slot, 6, 0
+PARAM, vbPoke, adr, 6, 1
+PARAM, vbPoke, val, 6, 2
+PUB, vbPoke, 6, 3
+PARAM, vwMemCopy, slot, 7, 0
+PARAM, vwMemCopy, adr, 7, 1
+PARAM, vwMemCopy, buffer, 7, 2
+PARAM, vwMemCopy, len, 7, 3
+PUB, vwMemCopy, 7, 4
+PARAM, vwMemCopyNL, slot, 8, 0
+PARAM, vwMemCopyNL, adr, 8, 1
+PARAM, vwMemCopyNL, buffer, 8, 2
+PARAM, vwMemCopyNL, len, 8, 3
+PUB, vwMemCopyNL, 8, 4
+PARAM, vwMemCmpCopy, slot, 9, 0
+PARAM, vwMemCmpCopy, adr, 9, 1
+PARAM, vwMemCmpCopy, buffer, 9, 2
+PARAM, vwMemCmpCopy, len, 9, 3
+PUB, vwMemCmpCopy, 9, 4
+PARAM, vrMemCopy, slot, 10, 0
+PARAM, vrMemCopy, adr, 10, 1
+PARAM, vrMemCopy, buffer, 10, 2
+PARAM, vrMemCopy, len, 10, 3
+PUB, vrMemCopy, 10, 4
+PARAM, vrMemCopyNL, slot, 11, 0
+PARAM, vrMemCopyNL, adr, 11, 1
+PARAM, vrMemCopyNL, buffer, 11, 2
+PARAM, vrMemCopyNL, len, 11, 3
+PUB, vrMemCopyNL, 11, 4
+PARAM, vMemFlush, slot, 12, 0
+PUB, vMemFlush, 12, 1
+PUB, vMemFlushAll, 13, 0
+PARAM, vMemRollback, slot, 14, 0
+PUB, vMemRollback, 14, 1
+PUB, release, 15, 0
+PUB, unmount, 16, 0
+PARAM, mount_explicit, DO, 17, 0
+PARAM, mount_explicit, CLK, 17, 1
+PARAM, mount_explicit, DI, 17, 2
+PARAM, mount_explicit, CS, 17, 3
+PUB, mount_explicit, 17, 4
+PARAM, mount, basepin, 18, 0
+PUB, mount, 18, 1
+PUB, pflush, 19, 0
+PUB, pclose, 20, 0
+PARAM, setdate, year, 21, 0
+PARAM, setdate, month, 21, 1
+PARAM, setdate, day, 21, 2
+PARAM, setdate, hour, 21, 3
+PARAM, setdate, minute, 21, 4
+PARAM, setdate, second, 21, 5
+PUB, setdate, 21, 6
+PARAM, popen, s, 22, 0
+PARAM, popen, mode, 22, 1
+PUB, popen, 22, 2
+PUB, get_filesize, 23, 0
+PARAM, pread, ubuf, 24, 0
+PARAM, pread, count, 24, 1
+PUB, pread, 24, 2
+PUB, pgetc, 25, 0
+PARAM, pwrite, ubuf, 26, 0
+PARAM, pwrite, count, 26, 1
+PUB, pwrite, 26, 2
+PARAM, pputs, b, 27, 0
+PUB, pputs, 27, 1
+PARAM, pputc, c, 28, 0
+PUB, pputc, 28, 1
+PARAM, seek, pos, 29, 0
+PUB, seek, 29, 1
+PUB, tell, 30, 0
+PUB, opendir, 31, 0
+PARAM, nextfile, fbuf, 32, 0
+PUB, nextfile, 32, 1
+PUB, getclustersize, 33, 0
+PUB, getclustercount, 34, 0

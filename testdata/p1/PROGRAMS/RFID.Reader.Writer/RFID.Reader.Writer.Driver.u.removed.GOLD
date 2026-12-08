@@ -1,0 +1,35 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxcheck
+FullDuplexSerial.rxtime
+FullDuplexSerial.rx
+FullDuplexSerial.tx
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+RFID.Reader.Writer.Driver.TryGetCardSerialNumber
+RFID.Reader.Writer.Driver.TryGetLegacyCardNumber
+RFID.Reader.Writer.Driver.TryCardLogin
+RFID.Reader.Writer.Driver.TryToReadCardData
+RFID.Reader.Writer.Driver.TryToWriteDataToCard
+RFID.Reader.Writer.Driver.TrySetCardPassword
+RFID.Reader.Writer.Driver.TryCardReset
+RFID.Reader.Writer.Driver.TryCardUnlock
+RFID.Reader.Writer.Driver.TryCardLock
+RFID.Reader.Writer.Driver.PauseForSeconds
+RFID.Reader.Writer.Driver.ReadSerialNumber
+RFID.Reader.Writer.Driver.ReadLegacyCard
+RFID.Reader.Writer.Driver.LoginToCard
+RFID.Reader.Writer.Driver.ReadCardData
+RFID.Reader.Writer.Driver.WriteCardData
+RFID.Reader.Writer.Driver.SetCardPassword
+RFID.Reader.Writer.Driver.ResetTheCard
+RFID.Reader.Writer.Driver.UnlockTheCard
+RFID.Reader.Writer.Driver.LockTheCard
+---------------
+   28 methods removed
+    0 objects removed
+ 1104 bytes saved
+--------------------------

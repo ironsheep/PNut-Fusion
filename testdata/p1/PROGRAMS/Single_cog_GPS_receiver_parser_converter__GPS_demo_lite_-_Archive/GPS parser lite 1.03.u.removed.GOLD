@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+GPS parser lite 1.03.Start
+GPS parser lite 1.03.stop
+GPS parser lite 1.03.getStatus
+GPS parser lite 1.03.setLock
+GPS parser lite 1.03.unLock
+GPS parser lite 1.03.timePtr
+GPS parser lite 1.03.datePtr
+GPS parser lite 1.03.latPtr
+GPS parser lite 1.03.lonPtr
+GPS parser lite 1.03.altPtr
+GPS parser lite 1.03.crsPtr
+GPS parser lite 1.03.spdPtr
+GPS parser lite 1.03.satsPtr
+---------------
+   13 methods removed
+    0 objects removed
+  240 bytes saved
+--------------------------

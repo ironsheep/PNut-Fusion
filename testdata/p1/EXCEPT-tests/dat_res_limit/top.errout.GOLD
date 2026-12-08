@@ -1,0 +1,4 @@
+top.spin(5:1) : error : Origin exceeds $1F0 limit
+Line:
+        res     $1F1
+Offending Item: 

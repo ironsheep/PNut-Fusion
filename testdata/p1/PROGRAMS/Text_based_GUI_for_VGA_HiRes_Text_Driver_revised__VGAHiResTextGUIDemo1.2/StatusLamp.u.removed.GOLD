@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+StatusLamp.IsIn
+StatusLamp.Set
+StatusLamp.GetStatus
+StatusLamp.set_gzidx
+StatusLamp.get_gzidx
+---------------
+    5 methods removed
+    0 objects removed
+  124 bytes saved
+--------------------------

@@ -1,0 +1,34 @@
+CON, MUTE, 14
+CON, SAW, 16
+CON, TRIANGLE, 18
+CON, SQUARE, 22
+CON, NOISE, 25
+CON, SINE, 32
+CON, USER, 42
+CON, PW50, -2147483648
+CON, PW25, 1073741824
+CON, PW12_5, 536870912
+CON, freqRef, 536870912
+PARAM, start, outPin, 0, 0
+PARAM, start, invertedPin, 0, 1
+PARAM, start, syncPin, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PARAM, setWaveform, waveformType, 2, 0
+PUB, setWaveform, 2, 1
+PARAM, setFrequency, freq, 3, 0
+PUB, setFrequency, 3, 1
+PARAM, setFrequencyCentiHertz, freq, 4, 0
+PUB, setFrequencyCentiHertz, 4, 1
+PARAM, setPulseWidth, pulseWidthVal, 5, 0
+PUB, setPulseWidth, 5, 1
+PARAM, setDampLevel, dampLev, 6, 0
+PUB, setDampLevel, 6, 1
+PARAM, setUserWaveform, address, 7, 0
+PARAM, setUserWaveform, size, 7, 1
+PUB, setUserWaveform, 7, 2
+PARAM, setParameters, waveformType, 8, 0
+PARAM, setParameters, frequencyInHertz, 8, 1
+PARAM, setParameters, dampLev, 8, 2
+PARAM, setParameters, pulseWidthValue, 8, 3
+PUB, setParameters, 8, 4

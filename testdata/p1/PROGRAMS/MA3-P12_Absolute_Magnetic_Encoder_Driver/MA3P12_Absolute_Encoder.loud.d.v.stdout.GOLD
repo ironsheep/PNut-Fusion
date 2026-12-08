@@ -1,0 +1,64 @@
+Compiling...
+MA3P12_Absolute_Encoder.spin
+Done.
+Program size is 144 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: INITIALIZE
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: READ
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: PIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CONTROLLER
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: MOTOR
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: SET
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: COUNTER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INPUT
+
+Distilled longs: 0
+
+OBJ bytes: 149
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 38 00 80 00 80 00 03 00 0C 00 00 00 15 00 00 00   8...............
+0010- 64 3D D6 18 64 41 40 33 32 35 45 44 38 0A FC 0B   d=..dA@325ED8...
+0020- 2B 35 40 F3 35 1B 40 F3 40 F3 35 1B 3F 91 49 35   +5@.5.@.@.5.?.I5
+0030- 40 F3 35 1B 3F 91 4D 40 F3 40 F3 35 1B 4C 48 ED   @.5.?.M@.@.5.LH.
+0040- 38 28 F6 36 ED 44 D9 10 46 2E 04 4F 35 D8 10 36   8(.6.D..F..O5..6
+0050- D8 10 EC 37 00 D8 10 EC 37 21 D8 10 EC 37 01 D8   ...7....7!...7..
+0060- 10 EC 38 05 D8 10 EC 38 06 D8 10 EC 37 22 D8 10   ..8....8....7"..
+0070- EC 37 02 D8 10 EC 38 09 D8 10 EC 38 0A F6 49 48   .7....8....8..IH
+0080- 33 32 00 00 B0 49 4E 49 54 49 41 4C 49 5A 45 01   32...INITIALIZE.
+0090- 52 45 41 44 00                                    READ.
+Object "MA3P12_Absolute_Encoder" Interface:
+
+PUB  initialize(input)
+PUB  read
+
+Program:  32 Longs
+Variable: 14 Longs
+
+______________________
+PUB  initialize(input)
+
+
+_________
+PUB  read
+
+                            TERMS OF USE: MIT License                                                           
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

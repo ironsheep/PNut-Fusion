@@ -1,0 +1,20 @@
+PUB, Start_Debug_Window, 0, 0
+PARAM, Pause, time, 1, 0
+PUB, Pause, 1, 1
+PARAM, High, pin, 2, 0
+PUB, High, 2, 1
+PARAM, Low, pin, 3, 0
+PUB, Low, 3, 1
+PARAM, Input, pin, 4, 0
+PUB, Input, 4, 1
+PARAM, Sleep, period, 5, 0
+PUB, Sleep, 5, 1
+PARAM, Count, pin, 6, 0
+PARAM, Count, duration, 6, 1
+PARAM, Count, variable, 6, 2
+PUB, Count, 6, 3
+PARAM, Debug, str, 7, 0
+PUB, Debug, 7, 1
+PUB, Random, 8, 0
+PARAM, Toggle, pin, 9, 0
+PUB, Toggle, 9, 1

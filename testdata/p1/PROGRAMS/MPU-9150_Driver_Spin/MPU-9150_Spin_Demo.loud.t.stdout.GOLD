@@ -1,0 +1,5 @@
+MPU-9150_Spin_Demo.spin
+|-MPU-9150_Spin_Basic.spin
+  |-FullDuplexSerial.spin
+  |-FloatMath.spin
+|-FullDuplexSerial.spin

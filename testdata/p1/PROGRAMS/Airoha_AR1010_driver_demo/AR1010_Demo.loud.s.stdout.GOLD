@@ -1,0 +1,6 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _I2C_SCL, 14
+CON, _I2C_SDA, 15
+CON, _AR1010_ADDR, 32
+PUB, Init, 0, 0

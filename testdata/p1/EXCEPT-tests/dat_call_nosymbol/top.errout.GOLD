@@ -1,0 +1,4 @@
+top.spin(5:18) : error : Expected a DAT symbol
+Line:
+        call    #5
+Offending Item: 5

@@ -1,0 +1,83 @@
+Compiling...
+clockgen.spin
+Done.
+Program size is 148 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START_CLK
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: ACQ_PIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CLOCK_SRC
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CSEL_PIN
+TYPE: 48   VALUE: 00000008 (00000000)   NAME: GENSTART
+TYPE: 4A   VALUE: 00000028 (00000020)   NAME: CLOCK_SET
+TYPE: 4A   VALUE: 00000030 (00000028)   NAME: READ_ADC
+TYPE: 4A   VALUE: 0000004C (00000044)   NAME: ACQ_LP
+TYPE: 4A   VALUE: 0000006C (00000064)   NAME: CLKA_CTL
+TYPE: 4A   VALUE: 00000070 (00000068)   NAME: FRQA_DV
+TYPE: 4A   VALUE: 00000074 (0000006c)   NAME: CLOCK_CNT
+TYPE: 4B   VALUE: 00000078 (00000070)   NAME: SAMPLE_PIN
+TYPE: 4B   VALUE: 00000078 (00000074)   NAME: PCKPIN
+TYPE: 4B   VALUE: 00000078 (00000078)   NAME: PCSEL
+TYPE: 4B   VALUE: 00000078 (0000007c)   NAME: LONG_PTR
+TYPE: 4B   VALUE: 00000078 (00000080)   NAME: BASE_ADDX
+TYPE: 4B   VALUE: 00000078 (00000084)   NAME: CLK_CNTS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CCOG
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLOCK
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CSEL
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ACQP
+
+Distilled longs: 0
+
+OBJ bytes: 147
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 84 00 84 00 02 00 78 00 00 00 F0 3F BC A0   ........x....?..
+0010- F0 41 BC A0 1F 38 BC 08 04 3E FC 80 1F 3A BC 08   .A...8...>...:..
+0020- 04 3E FC 80 1F 3C BC 08 04 3E FC 80 19 F0 BF A0   .>...<...>......
+0030- 1A F4 BF A0 1E EC BF 68 1C EC BF 68 1E E8 BF 64   .......h...h...d
+0040- 1D EC BF 68 1D E8 BF 78 1B 42 BC A0 1D 3A 3C F4   ...h...x.B...:<.
+0050- 1D 3A 3C F0 1C E8 BF 68 1D 3A 3C F4 1C E8 BF 6C   .:<....h.:<....l
+0060- 11 42 FC E4 1D E8 BF 68 1E E8 BF 68 0A 00 7C 5C   .B.....h...h..|\
+0070- 00 02 00 10 00 00 00 05 0E 00 00 00 68 45 6C 49   ............hElI
+0080- 70 41 64 87 08 43 2C 32 86 53 54 41 52 54 5F 43   pAd..C,2.START_C
+0090- 4C 4B 04                                          LK.
+
+Ÿž
+‘ MCP3201 clock generator module 1.0       ‘
+‘ Author: Frank  Freedman                  ‘
+‘ Copyright (c) 2011 Frank Freedman        ‘
+‘ See end of file for terms of use.        ‘
+œ
+
+This module is used for setting clock cycle time,
+clock pulse generation to ADC, Chip Select time,
+as well as a sample pulse to another module for
+caputuring the output bits of the ADC
+CSEL and clk  pins identified in top level module.
+
+
+Object "clockgen" Interface:
+
+PUB  start_clk(ccog, clock, csel, acqp)
+
+Program:  33 Longs
+Variable: 3 Longs
+
+_______________________________________
+PUB  start_clk(ccog, clock, csel, acqp)
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

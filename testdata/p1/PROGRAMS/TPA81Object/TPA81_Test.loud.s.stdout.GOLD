@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, RadioRXPin, 0
+CON, RadioTXPin, 1
+CON, RADIOBAUD, 57600
+CON, i2cSCLPin, 24
+CON, i2cSDAPin, 25
+PUB, Main, 0, 0

@@ -1,0 +1,4 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, start, 0, 0
+PUB, printValues, 1, 0

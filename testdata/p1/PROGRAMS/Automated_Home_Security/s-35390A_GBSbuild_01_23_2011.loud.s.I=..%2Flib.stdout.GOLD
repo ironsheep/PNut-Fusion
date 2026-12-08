@@ -1,0 +1,59 @@
+CON, _clkmode, 1032
+CON, _clkfreq, 80000000
+CON, SCL, 28
+CON, DeviceID, 96
+CON, Command_Status1, 0
+CON, Command_Status2, 2
+CON, Command_DateTime, 4
+CON, Command_Time, 6
+CON, Command_Alarm1, 8
+CON, Command_Alarm2, 10
+CON, Command_ClockCorrection, 12
+CON, Command_UserData, 14
+CON, Read, 1
+CON, Write, 0
+PUB, start, 0, 0
+PUB, FmtDateTime, 1, 0
+PUB, GetYear, 2, 0
+PUB, GetMonth, 3, 0
+PUB, GetDay, 4, 0
+PUB, GetDayOfWeek, 5, 0
+PUB, GetHour, 6, 0
+PUB, GetMinutes, 7, 0
+PUB, GetSeconds, 8, 0
+PUB, Is24HourMode, 9, 0
+PUB, IsPM, 10, 0
+PARAM, DidAlarmOccur, whichAlarm, 11, 0
+PUB, DidAlarmOccur, 11, 1
+PARAM, Set24HourMode, state, 12, 0
+PUB, Set24HourMode, 12, 1
+PARAM, SetDateTime, month, 13, 0
+PARAM, SetDateTime, day, 13, 1
+PARAM, SetDateTime, year, 13, 2
+PARAM, SetDateTime, dayOfWeek, 13, 3
+PARAM, SetDateTime, hour, 13, 4
+PARAM, SetDateTime, minutes, 13, 5
+PARAM, SetDateTime, seconds, 13, 6
+PUB, SetDateTime, 13, 7
+PARAM, SetTime, hour, 14, 0
+PARAM, SetTime, minutes, 14, 1
+PARAM, SetTime, seconds, 14, 2
+PUB, SetTime, 14, 3
+PARAM, SetAlarm, alarmIndex, 15, 0
+PARAM, SetAlarm, dayOfWeek, 15, 1
+PARAM, SetAlarm, hour, 15, 2
+PARAM, SetAlarm, minutes, 15, 3
+PUB, SetAlarm, 15, 4
+PUB, GetUserData, 16, 0
+PARAM, SetUserData, value, 17, 0
+PUB, SetUserData, 17, 1
+PUB, GetStatus1, 18, 0
+PARAM, SetStatus1, value, 19, 0
+PUB, SetStatus1, 19, 1
+PUB, GetStatus2, 20, 0
+PARAM, SetStatus2, value, 21, 0
+PUB, SetStatus2, 21, 1
+PUB, Update, 22, 0
+PARAM, SetClockCorrection, value, 23, 0
+PUB, SetClockCorrection, 23, 1
+PUB, GetClockCorrection, 24, 0

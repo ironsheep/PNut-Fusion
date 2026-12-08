@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+FSMRunner.isFunctionRequest
+FSMRunner.getFunctionNumber
+FSMRunner.getNextState
+FSMRunner.getCurrentState
+FSMRunner.getFuncNumParams
+FSMRunner.getFunctionParamPtr
+FSMRunner.getFunctionParameter
+FSMRunner.replyToFunctionRequest
+---------------
+    8 methods removed
+    0 objects removed
+   64 bytes saved
+--------------------------

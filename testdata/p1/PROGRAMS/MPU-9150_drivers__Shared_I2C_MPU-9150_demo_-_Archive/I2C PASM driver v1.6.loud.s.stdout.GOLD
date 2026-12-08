@@ -1,0 +1,60 @@
+CON, EEPROM, 80
+CON, RTC, 104
+CON, ACC, 29
+CON, GYRO, 105
+CON, ALT, 118
+CON, IO, 33
+CON, MPU, 104
+CON, BMP085, 119
+CON, HMC5883L, 30
+CON, ADXL345, 29
+CON, ADXL345alt, 83
+CON, SINGLE_WRITE, 1
+CON, PAGE_WRITE, 2
+CON, SINGLE_READ, 3
+CON, REPEATED_READ, 4
+CON, PAGE_READ, 5
+CON, SEND_COMMAND, 6
+CON, WORD_READ, 7
+CON, WORD_PAGE, 8
+CON, EDGE_CASE, 9
+PARAM, start, clk_pin, 0, 0
+PARAM, start, data_pin, 0, 1
+PARAM, start, bitrate, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PARAM, write, device, 2, 0
+PARAM, write, address, 2, 1
+PARAM, write, data, 2, 2
+PUB, write, 2, 3
+PARAM, write_page, device, 3, 0
+PARAM, write_page, address, 3, 1
+PARAM, write_page, dataAddress, 3, 2
+PARAM, write_page, bytes, 3, 3
+PUB, write_page, 3, 4
+PARAM, command, device, 4, 0
+PARAM, command, comm, 4, 1
+PUB, command, 4, 2
+PARAM, read, device, 5, 0
+PARAM, read, address, 5, 1
+PUB, read, 5, 2
+PARAM, read_next, device, 6, 0
+PUB, read_next, 6, 1
+PARAM, read_page, device, 7, 0
+PARAM, read_page, address, 7, 1
+PARAM, read_page, dataAddress, 7, 2
+PARAM, read_page, bytes, 7, 3
+PUB, read_page, 7, 4
+PARAM, read_word, device, 8, 0
+PARAM, read_word, address, 8, 1
+PUB, read_word, 8, 2
+PARAM, read_words, device, 9, 0
+PARAM, read_words, address, 9, 1
+PARAM, read_words, dataAddress, 9, 2
+PARAM, read_words, words, 9, 3
+PUB, read_words, 9, 4
+PARAM, arbitrary, Out_address, 10, 0
+PARAM, arbitrary, Out_count, 10, 1
+PARAM, arbitrary, In_address, 10, 2
+PARAM, arbitrary, In_count, 10, 3
+PUB, arbitrary, 10, 4

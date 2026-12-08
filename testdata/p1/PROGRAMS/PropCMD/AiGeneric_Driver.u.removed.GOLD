@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+AiGeneric_Driver_002.Scroll
+AiGeneric_Driver_002.PokeChar
+AiGeneric_Driver_002.GetLogicAnalyserBit
+AiGeneric_Driver_002.GetColourCount
+AiGeneric_Driver.out
+AiGeneric_Driver.str
+AiGeneric_Driver.dec
+AiGeneric_Driver.hex
+AiGeneric_Driver.bin
+AiGeneric_Driver.TxRawByte
+AiGeneric_Driver.TxCrLf
+AiGeneric_Driver.Color
+AiGeneric_Driver.Scroll
+---------------
+   13 methods removed
+    0 objects removed
+  396 bytes saved
+--------------------------

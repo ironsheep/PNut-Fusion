@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+i2cObject.Start
+i2cObject.Stop
+i2cObject.getLastAckBit
+i2cObject.getError
+i2cObject.clearError
+i2cObject.isStarted
+i2cObject.testBus
+i2cObject.readLocation
+i2cObject.writeLocation
+i2cObject.i2cRead
+MAX6956Obj.stop
+MAX6956Obj.isStarted
+MAX6956Obj.geti2cError
+MAX6956Obj.writeConfig
+MAX6956Obj.writePortMode
+MAX6956Obj.setAllPorts2LED
+MAX6956Obj.DisplayTest
+MAX6956Obj.writePortCurrent
+MAX6956Obj.portOn
+MAX6956Obj.portOff
+MAX6956Obj.portWalk
+MAX6956Obj.multiPort
+---------------
+   22 methods removed
+    0 objects removed
+ 1244 bytes saved
+--------------------------

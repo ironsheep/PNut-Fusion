@@ -1,0 +1,4 @@
+X10.spin(99:9) : error : Expected a subroutine name
+Line:
+  pause.delay_ms(1)
+Offending Item: delay_ms

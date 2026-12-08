@@ -1,0 +1,4 @@
+top.spin(4:1) : error : Expected a memory variable after "@"
+Line:
+  x := @outa
+Offending Item: 

@@ -1,0 +1,4 @@
+top.spin(2:3) : error : Expected a unique object name
+Line:
+  5 : "x"
+Offending Item: 5

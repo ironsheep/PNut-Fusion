@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Objects:
+OLED_definitions
+Unused Methods:
+OLED_i2cSpiLdr.readEEPROM
+OLED_i2cSpiLdr.writeEEPROM
+OLED_i2cSpiLdr.checkPresence
+OLED_i2cSpiLdr.writeWait
+OLED_i2cSpiLdr.initSDCard
+OLED_i2cSpiLdr.stopSDCard
+OLED_i2cSpiLdr.readSDCard
+OLED_i2cSpiLdr.writeSDCard
+OLED_i2cSpiLdr.bootSDCard
+---------------
+    9 methods removed
+    1 objects removed
+  268 bytes saved
+--------------------------

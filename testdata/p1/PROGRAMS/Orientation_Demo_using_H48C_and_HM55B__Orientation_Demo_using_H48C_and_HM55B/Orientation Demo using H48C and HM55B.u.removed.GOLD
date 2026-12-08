@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+Sensor.H48C.Accelerometer.Stop
+Sensor.HM55B.Compass.Stop
+Sensor.HM55B.Compass.x
+Sensor.HM55B.Compass.y
+Sensor.HM55B.Compass.theta
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+---------------
+    9 methods removed
+    0 objects removed
+  164 bytes saved
+--------------------------

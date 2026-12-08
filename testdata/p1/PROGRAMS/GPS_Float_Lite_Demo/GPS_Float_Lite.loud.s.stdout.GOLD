@@ -1,0 +1,23 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, _RX_FM_GPS, 7
+CON, _TX_TO_GPS, 8
+CON, _GPS_SER_MODE, 0
+CON, _GPS_SER_BAUD, 4800
+PUB, Init, 0, 0
+PUB, Stop, 1, 0
+PUB, Long_Year, 2, 0
+PUB, Long_Month, 3, 0
+PUB, Long_Day, 4, 0
+PUB, Long_Hour, 5, 0
+PUB, Long_Minute, 6, 0
+PUB, Long_Second, 7, 0
+PUB, Float_Latitude_Deg, 8, 0
+PUB, Float_Longitude_Deg, 9, 0
+PUB, Float_Course_Over_Ground, 10, 0
+PUB, Float_Speed_Over_Ground, 11, 0
+PUB, Float_Altitude_Above_MSL, 12, 0
+PUB, Str_Altitude_Unit, 13, 0
+PUB, Float_Geoid_Height, 14, 0
+PUB, Str_Geoid_Height_U, 15, 0
+PUB, Float_Mag_Var_Deg, 16, 0

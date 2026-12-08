@@ -1,0 +1,39 @@
+Compiling...
+BlinkLED.spin
+Done.
+Program size is 52 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: LED
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: BLINKLED
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: DELAYTIME
+
+Distilled longs: 0
+
+OBJ bytes: 84
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 04 00 24 00 24 00 02 00 08 00 00 00 36 37 03 3D   ..$.$.......67.=
+0010- B6 37 03 3D 94 E7 37 03 3D B4 3F 91 3A 7A 12 00   .7.=..7.=.?.:z..
+0020- EC 41 40 23 04 6B 32 00 7C 5F 43 4C 4B 4D 4F 44   .A@#.k2.|_CLKMOD
+0030- 45 10 08 04 00 00 5F 58 49 4E 46 52 45 51 10 40   E....._XINFREQ.@
+0040- 4B 4C 00 4C 45 44 10 10 00 00 00 42 4C 49 4E 4B   KL.LED.....BLINK
+0050- 4C 45 44 00                                       LED.
+ Propeller "Hello, World!" demo
+ -- blink an LED on pin A16
+
+ A16>½¾¦¨
+       330     
+
+Object "BlinkLED" Interface:
+
+PUB  BlinkLED
+
+Program:  9 Longs
+Variable: 1 Longs
+
+_____________
+PUB  BlinkLED
+

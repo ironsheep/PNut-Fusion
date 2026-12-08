@@ -1,0 +1,58 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+Extended_FDSerial.Stop
+Extended_FDSerial.RxCheck
+Extended_FDSerial.RxFlush
+Extended_FDSerial.Rx
+Extended_FDSerial.RxTime
+Extended_FDSerial.str
+Extended_FDSerial.dec
+Extended_FDSerial.hex
+Extended_FDSerial.bin
+Extended_FDSerial.SetDelimiter
+Extended_FDSerial.SetDelimiter2
+Extended_FDSerial.rxDec
+Extended_FDSerial.rxDecTime
+Extended_FDSerial.rxHex
+Extended_FDSerial.rxHexTime
+Extended_FDSerial.RxStr
+Extended_FDSerial.RxStrTime
+Extended_FDSerial.IntOfString
+Extended_FDSerial.FracOfString
+Extended_FDSerial.DecPt
+PLX-DAQ.Label
+PLX-DAQ.Data
+PLX-DAQ.DataDiv
+PLX-DAQ.DataText
+PLX-DAQ.ClearData
+PLX-DAQ.ResetTimer
+PLX-DAQ.RowGet
+PLX-DAQ.RowSet
+PLX-DAQ.CellSet
+PLX-DAQ.CellSetDiv
+PLX-DAQ.CellSetText
+PLX-DAQ.CellGet
+PLX-DAQ.Msg
+PLX-DAQ.DownLoadGet
+PLX-DAQ.DownLoadSet
+PLX-DAQ.DownloadLabel
+PLX-DAQ.StoredSet
+PLX-DAQ.StoredGet
+PLX-DAQ.StoredLabel
+PLX-DAQ.USER1Label
+PLX-DAQ.USER1Set
+PLX-DAQ.USER1Get
+PLX-DAQ.USER2Label
+PLX-DAQ.USER2Set
+PLX-DAQ.USER2Get
+---------------
+   51 methods removed
+    0 objects removed
+ 2340 bytes saved
+--------------------------

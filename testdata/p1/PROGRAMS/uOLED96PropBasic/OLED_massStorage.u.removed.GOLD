@@ -1,0 +1,64 @@
+Unused Method Elimination:
+Unused Objects:
+OLED_definitions
+Unused Methods:
+OLED_i2cSpiLdr.bootEEPROM
+OLED_i2cSpiLdr.readEEPROM
+OLED_i2cSpiLdr.writeEEPROM
+OLED_i2cSpiLdr.checkPresence
+OLED_i2cSpiLdr.writeWait
+OLED_i2cSpiLdr.stopSDCard
+OLED_i2cSpiLdr.writeSDCard
+OLED_i2cSpiLdr.bootSDCard
+OLED_i2cSpiLdr.stopNotRegistered
+OLED_massStorage.unmountSDVol
+OLED_massStorage.startSDFiles
+OLED_massStorage.nextSDFiles
+OLED_massStorage.openFile
+OLED_massStorage.closeFile
+OLED_massStorage.flushBuffer
+OLED_massStorage.readFile
+OLED_massStorage.getByte
+OLED_massStorage.writeFile
+OLED_massStorage.eepromPtrValue
+OLED_massStorage.bootFile
+OLED_massStorage.readEEPROM
+OLED_massStorage.writeEEPROM
+OLED_massStorage.checkPresence
+OLED_massStorage.writeWait
+OLED_massStorage.bootEEPROM
+OLED_massStorage.out
+OLED_massStorage.str
+OLED_massStorage.dec
+OLED_massStorage.hex
+OLED_massStorage.bin
+OLED_massStorage.lookupName
+OLED_massStorage.writeblock2
+OLED_massStorage.flushifdirty
+OLED_massStorage.readblockc
+OLED_massStorage.brwword
+OLED_massStorage.brwlong
+OLED_massStorage.readbytec
+OLED_massStorage.readfat
+OLED_massStorage.followchain
+OLED_massStorage.nextcluster
+OLED_massStorage.freeclusters
+OLED_massStorage.datablock
+OLED_massStorage.uc
+OLED_massStorage.pflushbuf
+OLED_massStorage.pflush
+OLED_massStorage.pfillbuf
+OLED_massStorage.pclose
+OLED_massStorage.pdate
+OLED_massStorage.popen
+OLED_massStorage.pread
+OLED_massStorage.pgetc
+OLED_massStorage.pwrite
+OLED_massStorage.pputc
+OLED_massStorage.opendir
+OLED_massStorage.nextfile
+---------------
+   55 methods removed
+    1 objects removed
+ 2780 bytes saved
+--------------------------

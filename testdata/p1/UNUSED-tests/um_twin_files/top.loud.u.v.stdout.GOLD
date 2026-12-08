@@ -1,0 +1,7 @@
+Compiling...
+top.spin
+|-A.spin
+top.spin(7:5) : error : Expected a subroutine name
+Line:
+  b.go
+Offending Item: go

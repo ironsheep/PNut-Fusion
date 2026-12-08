@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+TSL1401Binary.CountPixels
+TSL1401Binary.FindPixel
+TSL1401Binary.FindEdge
+TSL1401Binary.FindLine
+TSL1401Binary.Denoise
+TSL1401Binary.LedOn
+TSL1401Binary.LedOff
+TSL1401Binary.Init
+---------------
+    8 methods removed
+    0 objects removed
+  448 bytes saved
+--------------------------

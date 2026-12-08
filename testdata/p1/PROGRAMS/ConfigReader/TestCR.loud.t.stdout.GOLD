@@ -1,0 +1,6 @@
+TestCR.spin
+|-CogOS_IO(Term).spin
+  |-FullDuplexSerial.spin
+|-ConfigReader.spin
+|-fsrw.spin
+  |-mb_rawb_spi.spin

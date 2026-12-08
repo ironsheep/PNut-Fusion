@@ -1,0 +1,37 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CLK_FREQ, 80000000
+CON, MS_001, 80000
+CON, US_001, 80
+CON, RX1, 31
+CON, TX1, 30
+CON, SDA, 29
+CON, SCL, 28
+CON, LEDS, 14
+CON, T0H, 700
+CON, T1H, 1800
+CON, T0L, 1800
+CON, T1L, 700
+CON, STRIP_LEN, 10
+PUB, main, 0, 0
+PARAM, color_chase, p_colors, 1, 0
+PARAM, color_chase, len, 1, 1
+PARAM, color_chase, ms, 1, 2
+PUB, color_chase, 1, 3
+PARAM, color_wipe, rgb, 2, 0
+PARAM, color_wipe, ms, 2, 1
+PUB, color_wipe, 2, 2
+PARAM, rainbow, ms, 3, 0
+PUB, rainbow, 3, 1
+PARAM, rainbow_cycle, ms, 4, 0
+PUB, rainbow_cycle, 4, 1
+PARAM, pause, ms, 5, 0
+PUB, pause, 5, 1
+PARAM, high, pin, 6, 0
+PUB, high, 6, 1
+PARAM, low, pin, 7, 0
+PUB, low, 7, 1
+PARAM, toggle, pin, 8, 0
+PUB, toggle, 8, 1
+PARAM, input, pin, 9, 0
+PUB, input, 9, 1

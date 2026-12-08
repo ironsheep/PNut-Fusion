@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+touchSPI.Stop
+touchSPI.readByteReg
+touchSPI.writeByteReg
+touchSPI.writeWordReg
+touchSPI.transferBlock
+tft-test-9325.countbits
+---------------
+    6 methods removed
+    0 objects removed
+  164 bytes saved
+--------------------------

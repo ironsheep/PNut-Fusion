@@ -1,0 +1,6 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Init, 0, 0
+PUB, GetMessage, 1, 0
+PUB, DisplaySevenSegment, 2, 0
+PUB, DisplayDebug, 3, 0

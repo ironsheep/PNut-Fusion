@@ -1,0 +1,9 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CS, 7
+CON, RST, 6
+CON, DC, 5
+CON, CLK, 4
+CON, DATA, 3
+PUB, SPI_DEMO, 0, 0
+PUB, GetRandomChar, 1, 0

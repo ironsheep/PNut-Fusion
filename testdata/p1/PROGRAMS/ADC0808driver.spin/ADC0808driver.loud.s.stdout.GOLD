@@ -1,0 +1,23 @@
+CON, _xinfreq, 5000000
+CON, _clkmode, 1032
+CON, OE, 12
+CON, D7, 0
+CON, D0, 7
+CON, EOC, 11
+CON, START, 27
+CON, AMUXA, 8
+CON, BMUXB, 9
+CON, CMUXC, 10
+CON, ALE, 26
+CON, CLOCK, 13
+PUB, startConversion, 0, 0
+PUB, stop, 1, 0
+PARAM, get, YourData0, 2, 0
+PARAM, get, YourData1, 2, 1
+PARAM, get, YourData2, 2, 2
+PARAM, get, YourData3, 2, 3
+PARAM, get, YourData4, 2, 4
+PARAM, get, YourData5, 2, 5
+PARAM, get, YourData6, 2, 6
+PARAM, get, YourData7, 2, 7
+PUB, get, 2, 8

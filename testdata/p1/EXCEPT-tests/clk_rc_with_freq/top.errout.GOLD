@@ -1,0 +1,4 @@
+top.spin(1:1) : error : _CLKFREQ/_XINFREQ not allowed with RCFAST/RCSLOW
+Line:
+N/A
+Offending Item: N/A

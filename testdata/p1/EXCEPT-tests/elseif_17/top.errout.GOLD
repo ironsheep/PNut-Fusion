@@ -1,0 +1,4 @@
+top.spin(36:3) : error : Limit of 16 ELSEIFs exceeded
+Line:
+  elseif x
+Offending Item: elseif

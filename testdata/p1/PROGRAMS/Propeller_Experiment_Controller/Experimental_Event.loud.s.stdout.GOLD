@@ -1,0 +1,34 @@
+PARAM, DeclareInput, Pin, 0, 0
+PARAM, DeclareInput, ClockID, 0, 1
+PUB, DeclareInput, 0, 2
+PUB, Detect, 1, 0
+PUB, DetectInverted, 2, 0
+PUB, Detect_NoDebounce, 3, 0
+PUB, DetectInverted_NoDebounce, 4, 0
+PARAM, SetDebounce, Time, 5, 0
+PUB, SetDebounce, 5, 1
+PARAM, DeclareQuickStart, Pin, 6, 0
+PARAM, DeclareQuickStart, ClockID, 6, 1
+PUB, DeclareQuickStart, 6, 2
+PUB, DetectQuickStart, 7, 0
+PARAM, AdjustQuickStartSensitivity, value, 8, 0
+PUB, AdjustQuickStartSensitivity, 8, 1
+PARAM, DeclareOutput, Pin, 9, 0
+PARAM, DeclareOutput, ClockID, 9, 1
+PUB, DeclareOutput, 9, 2
+PUB, TurnOn, 10, 0
+PUB, TurnOff, 11, 0
+PARAM, DeclareManualEvent, ClockID, 12, 0
+PUB, DeclareManualEvent, 12, 1
+PUB, StartManualEvent, 13, 0
+PUB, StopManualEvent, 14, 0
+PARAM, DeclareRawData, ClockID, 15, 0
+PUB, DeclareRawData, 15, 1
+PUB, State, 16, 0
+PUB, ID, 17, 0
+PUB, Count, 18, 0
+PARAM, SetCount, NewCount, 19, 0
+PUB, SetCount, 19, 1
+PUB, Duration, 20, 0
+PARAM, SetDuration, NewDuration, 21, 0
+PUB, SetDuration, 21, 1

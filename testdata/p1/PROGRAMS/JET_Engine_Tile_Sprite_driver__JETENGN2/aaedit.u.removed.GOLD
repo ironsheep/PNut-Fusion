@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+JET_v02_rendering.Return_Address
+JET_v02.tv_stop
+JET_v02.Set_Border_Color
+JET_v02.Set_Filter
+JET_v02.Set_Scrollborder
+Keyboard.present
+Keyboard.getkey
+Keyboard.newkey
+Keyboard.gotkey
+Keyboard.clearkeys
+---------------
+   10 methods removed
+    0 objects removed
+  124 bytes saved
+--------------------------

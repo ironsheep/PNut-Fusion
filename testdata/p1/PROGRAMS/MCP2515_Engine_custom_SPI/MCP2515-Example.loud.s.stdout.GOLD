@@ -1,0 +1,52 @@
+CON, MODE_LOOPBACK, 0
+CON, MODE_READONLY, 1
+CON, MODE_READWRITE, 2
+CON, LINE_INT, 1
+CON, LINE_RX0BF, 2
+CON, LINE_RX1BF, 4
+CON, RXS_NOTHING_READY, 0
+CON, RXS_STILL_MORE, 1
+CON, RXS_NO_MORE, 2
+CON, NBR_LONGS_RX_STACK, 128
+CON, RX0BFS_BIT_MASK, 16
+CON, RX1BFS_BIT_MASK, 32
+CON, WAKE_ERROR_INTR_BIT_MASK, 64
+CON, MODE_BITS_MASK, 224
+CON, MAX_CONFIG_SET_TRIES, 2
+CON, MAX_VERIFY_TRIES, 5
+PARAM, Start, pinCAN_RESETb_p, 0, 0
+PARAM, Start, pinCAN_CSb_p, 0, 1
+PARAM, Start, pinCAN_INTb_p, 0, 2
+PARAM, Start, pinCAN_Rx0BFb_p, 0, 3
+PARAM, Start, pinCAN_Rx1BFb_p, 0, 4
+PARAM, Start, pinSPI_Rx_p, 0, 5
+PARAM, Start, pinSPI_Tx_p, 0, 6
+PARAM, Start, pinSPI_Clk_p, 0, 7
+PUB, Start, 0, 8
+PUB, GetTxBufferPtr, 1, 0
+PUB, ClearCounters, 2, 0
+PARAM, GetCounters, pBffr_p, 3, 0
+PUB, GetCounters, 3, 1
+PARAM, OpenChannel, nOpenMode_p, 4, 0
+PUB, OpenChannel, 4, 1
+PUB, CloseChannel, 5, 0
+PARAM, SetCanRate, nSpeed_p, 6, 0
+PUB, SetCanRate, 6, 1
+PARAM, ReadRegister, nRegAddr_p, 7, 0
+PUB, ReadRegister, 7, 1
+PARAM, WriteRegister, nRegAddr_p, 8, 0
+PARAM, WriteRegister, nRegValue_p, 8, 1
+PUB, WriteRegister, 8, 2
+PARAM, ModifyRegisterBits, nRegAddr_p, 9, 0
+PARAM, ModifyRegisterBits, nRegBitMask_p, 9, 1
+PARAM, ModifyRegisterBits, nRegBitValue_p, 9, 2
+PUB, ModifyRegisterBits, 9, 3
+PARAM, SendPacket, nMsgId_p, 10, 0
+PARAM, SendPacket, nNbrBytes_p, 10, 1
+PARAM, SendPacket, pBffr_p, 10, 2
+PUB, SendPacket, 10, 3
+PUB, IsReceiveQueueEmpty, 11, 0
+PARAM, ReceivePacket, pDestBffr_p, 12, 0
+PUB, ReceivePacket, 12, 1
+PUB, Stop, 13, 0
+PUB, GetInterruptStatuses, 14, 0

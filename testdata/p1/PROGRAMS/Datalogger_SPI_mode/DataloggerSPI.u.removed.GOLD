@@ -1,0 +1,44 @@
+Unused Method Elimination:
+Unused Methods:
+DataloggerSPI.setShortCommandset
+DataloggerSPI.setExtendedCommandset
+DataloggerSPI.setMonitormodeAscii
+DataloggerSPI.setMonitormodeHex
+DataloggerSPI.diskPresent
+DataloggerSPI.firmwareVersion
+DataloggerSPI.echo
+DataloggerSPI.directory
+DataloggerSPI.directoryNext
+DataloggerSPI.changeDirectory
+DataloggerSPI.deleteDirectory
+DataloggerSPI.makeDirectory
+DataloggerSPI.deleteFile
+DataloggerSPI.closeFile
+DataloggerSPI.openFileForRead
+DataloggerSPI.openFileForWrite
+DataloggerSPI.readFromFile
+DataloggerSPI.writeToFile
+DataloggerSPI.readFile
+DataloggerSPI.filesize
+DataloggerSPI.renameFile
+DataloggerSPI.seek
+DataloggerSPI.diskFreeSpace
+DataloggerSPI.diskIdentify
+DataloggerSPI.diskVolumeLabel
+DataloggerSPI.diskSerialNumber
+DataloggerSPI.diskSuspend
+DataloggerSPI.diskWakeup
+DataloggerSPI.monitorSuspend
+DataloggerSPI.writeByte
+DataloggerSPI.readByte
+DataloggerSPI.receivePromptOrError
+DataloggerSPI.cdRoot
+DataloggerSPI.receiveTwoCR
+DataloggerSPI.writeName
+DataloggerSPI.isPrompt
+DataloggerSPI.transfer
+---------------
+   37 methods removed
+    0 objects removed
+ 2012 bytes saved
+--------------------------

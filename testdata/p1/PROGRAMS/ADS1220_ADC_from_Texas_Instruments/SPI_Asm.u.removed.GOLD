@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+SPI_Asm.SHIFTIN
+SPI_Asm.start
+SPI_Asm.stop
+---------------
+    3 methods removed
+    0 objects removed
+   64 bytes saved
+--------------------------

@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+Queue.IsNextEntryEmpty
+Queue.AllocEntry
+Queue.MarkEntryFilled
+Queue.IsNextEntryFilled
+Queue.PopEntry
+Queue.IsEmpty
+Queue.IsFull
+Queue.DidOverflow
+Queue.DidUnderflow
+Queue.GetQueueState
+Queue.GetAddrOfQueueVars
+Queue.IsEntryEmpty
+---------------
+   12 methods removed
+    0 objects removed
+  388 bytes saved
+--------------------------

@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+SPI_Spin.setMasterSlave
+SPI_Spin.SHIFTOUT
+SPI_Spin.SHIFTIN
+SPI_Spin.PostClock
+SPI_Spin.PreClock
+---------------
+    5 methods removed
+    0 objects removed
+  356 bytes saved
+--------------------------

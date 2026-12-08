@@ -1,0 +1,4 @@
+top.spin(6:1) : error : Expected "."
+Line:
+  x := o
+Offending Item: 

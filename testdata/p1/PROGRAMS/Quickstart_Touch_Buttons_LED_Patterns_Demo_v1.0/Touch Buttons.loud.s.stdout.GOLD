@@ -1,0 +1,5 @@
+CON, BUTTON_PINS, 255
+CON, SAMPLES, 32
+PARAM, Start, Rate, 0, 0
+PUB, Start, 0, 1
+PUB, State, 1, 0

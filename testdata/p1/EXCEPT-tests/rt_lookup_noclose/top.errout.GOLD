@@ -1,0 +1,4 @@
+top.spin(4:20) : error : Expected "," or ")"
+Line:
+  x := lookup(1: 2 3)
+Offending Item: 3

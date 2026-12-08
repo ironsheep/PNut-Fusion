@@ -1,0 +1,13 @@
+PARAM, start, clock_pin, 0, 0
+PARAM, start, data_pin, 0, 1
+PARAM, start, num_LEDs, 0, 2
+PARAM, start, LED_Address, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0
+PARAM, rgbColor, red, 2, 0
+PARAM, rgbColor, green, 2, 1
+PARAM, rgbColor, blue, 2, 2
+PUB, rgbColor, 2, 3
+PARAM, fillColor, color, 3, 0
+PUB, fillColor, 3, 1
+PUB, clear, 4, 0

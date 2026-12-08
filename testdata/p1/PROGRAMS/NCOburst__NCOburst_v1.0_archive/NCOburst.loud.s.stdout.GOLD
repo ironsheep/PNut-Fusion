@@ -1,0 +1,17 @@
+PARAM, make, pin, 0, 0
+PARAM, make, Fx, 0, 1
+PARAM, make, Nx, 0, 2
+PUB, make, 0, 3
+PARAM, init, pin, 1, 0
+PUB, init, 1, 1
+PARAM, math, Fx, 2, 0
+PARAM, math, Nx, 2, 1
+PUB, math, 2, 2
+PUB, execute, 3, 0
+PUB, suppress, 4, 0
+PUB, stop, 5, 0
+PARAM, binNormal, y, 6, 0
+PARAM, binNormal, x, 6, 1
+PARAM, binNormal, b, 6, 2
+PARAM, binNormal, r, 6, 3
+PUB, binNormal, 6, 4

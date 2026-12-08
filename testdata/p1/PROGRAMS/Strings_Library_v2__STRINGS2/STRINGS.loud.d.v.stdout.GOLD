@@ -1,0 +1,308 @@
+Compiling...
+STRINGS.spin
+Done.
+Program size is 932 bytes
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: STR_MAX_LENGTH
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: PAD_RIGHT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: PAD_LEFT
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: STRTOLOWER
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: STRTOUPPER
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: SUBSTR
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: STRPARSE
+TYPE: 53   VALUE: 00000305 (00000004)   NAME: STRSTR
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: STRPOS
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: STRREPLACE
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: COMBINE
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: STRREV
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: TRIM
+TYPE: 53   VALUE: 0000040B (00000004)   NAME: STRPAD
+TYPE: 53   VALUE: 0000020C (00000004)   NAME: STRREPEAT
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: CAPITALIZE
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: OSTR
+TYPE: 45   VALUE: 00000080 (00000000)   NAME: OSTR2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SEARCHADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: OFFSET
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SEARCHSIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SEARCHADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: OFFSET
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: SEARCHSIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SEARCHADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: REPLACEADDR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SEARCHSIZE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: REPSIZE
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: DPOS
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: SPOS
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: LOC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STR1ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STR2ADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SIZE1
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SIZE2
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: J
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LENGTH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PADSTRADDR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: LR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: SIZE1
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: SIZE2
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: LEN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SIZE
+
+Distilled longs: 0
+
+OBJ bytes: 1078
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 01 94 03 94 03 0E 00 38 00 08 00 6A 00 08 00   ........8...j...
+0010- 9C 00 04 00 CB 00 00 00 DE 00 04 00 05 01 08 00   ................
+0020- 28 01 14 00 8E 01 0C 00 BE 01 08 00 DD 01 0C 00   (...............
+0030- 55 02 0C 00 D8 02 08 00 2B 03 08 00 64 16 37 26   U.......+...d.7&
+0040- E5 6D 35 69 6C 08 1F 38 60 64 80 38 41 38 5A 0E   .m5il..8`d.8A8Z.
+0050- 08 66 AE 80 6A AE 99 00 0C 66 AE 80 37 04 EC 6A   .f..j....f..7..j
+0060- AE 99 00 0C 09 61 35 68 99 00 8B 00 33 32 64 16   .....a5h....32d.
+0070- 37 26 E5 6D 35 69 6C 08 1F 38 92 64 80 38 61 38   7&.m5il..8.d.8a8
+0080- 7A 0E 08 66 AE 80 6A AE 99 00 0C 66 AE 80 37 04   z..f..j....f..7.
+0090- ED 6A AE 99 00 0C 09 61 35 68 99 00 8B 00 33 32   .j.....a5h....32
+00A0- 64 16 71 68 35 F9 0A 04 70 68 EC 69 6C 35 F9 0A   d.qh5...ph.il5..
+00B0- 0B 70 6C EC 68 ED 37 26 E5 6D 04 04 37 26 6E 45   .pl.h.7&.m..7&nE
+00C0- 8B 00 64 68 EC 6C 1C 35 6C 99 00 8B 00 33 32 37   ..dh.l.5l....327
+00D0- 26 6E 45 8B 00 64 68 EC 6C 1C 35 6C 99 00 8B 00   &nE..dh.l.5l....
+00E0- 33 32 68 16 71 6C 70 EC 37 06 FA 0B 19 00 64 6E   32h.qlp.7.....dn
+00F0- AE 70 05 04 68 17 0A 0C 00 64 6C 36 ED 37 06 6C   .p..h....dl6.7.l
+0100- ED 05 04 33 04 5F 35 33 32 64 16 36 EC 71 68 16   ...3._532d.6.qh.
+0110- 75 6C 74 EC 70 FA 0B 11 00 64 6E AE 74 05 04 68   ult.p....dn.t..h
+0120- 17 0A 04 6C 36 ED 33 04 68 34 33 32 68 16 71 6C   ...l6.3.h432h.ql
+0130- 16 75 8B 80 80 35 37 06 18 35 79 35 7D 00 64 68   .u...57..5y5}.dh
+0140- 7C 05 06 CE 20 80 34 FB 78 CC 20 EC 7C ED 74 EC   |... .4.x. .|.t.
+0150- 37 06 F9 F0 0A 25 8B 80 80 78 EC 64 7C EC CC 20   7....%...x.d|.. 
+0160- 7C ED 1C CC 20 7C ED 7A 4C CC 20 70 EC 7D 8B 80   |... |.zL. p.}..
+0170- 80 78 EC 6C 74 1C 74 7A 4C 04 42 8B 80 80 78 EC   .x.lt.tzL.B...x.
+0180- 64 7C EC 64 16 7C ED 37 26 78 ED E5 1C 8B 80 80   d|.d.|.7&x......
+0190- 33 32 64 16 6D 68 16 71 8B 00 64 6C 37 26 E5 1C   32d.mh.q..dl7&..
+01A0- 6C 37 06 F9 0A 0F 8B 00 6C 37 06 E5 EC 68 37 26   l7......l7...h7&
+01B0- 6C ED 70 E5 1C 35 6C 70 EC 37 06 E5 99 00 8B 00   l.p..5lp.7......
+01C0- 33 32 64 16 37 26 E5 6D 35 69 6E BE 08 0B 64 6C   32d.7&.m5in...dl
+01D0- 68 ED 90 6A AE 99 00 09 75 35 68 99 00 8B 00 33   h..j....u5h....3
+01E0- 32 64 16 71 35 69 68 70 F9 0A 1F 39 02 04 64 68   2d.q5ihp...9..dh
+01F0- 90 38 09 38 0B 0E 0E 38 0D 0D 0A 37 04 0D 06 37   .8.8...8...7...7
+0200- 02 14 04 06 0C 6A 2E 0C 04 5C 68 70 FE 0A 03 8B   .....j...\hp....
+0210- 00 33 70 6D 6C 68 FA 0A 1E 39 02 31 64 6E B6 90   .3pmlh...9.1dn..
+0220- 38 09 38 0B 0E 0E 38 0D 0D 0A 37 04 0D 06 37 02   8.8...8...7...7.
+0230- 14 04 04 0C 0C 04 5D 6E A6 68 FC 0A 03 8B 00 33   ......]n.h.....3
+0240- 8B 00 64 68 EC 6C 68 ED 37 26 E5 1C 35 6C 68 ED   ..dh.lh.7&..5lh.
+0250- 37 06 E5 99 00 8B 00 33 32 64 16 37 26 E5 75 37   7......32d.7&.u7
+0260- 26 6A C5 7D 6C 16 68 74 ED E5 79 74 68 F9 0A 80   &j.}l.ht..yth...
+0270- 5E 39 02 C9 70 35 0D 09 36 0D 28 8B 00 64 68 1C   ^9..p5..6.(..dh.
+0280- 0C 8B 00 64 74 1C 74 78 EC 68 F9 0A 0C 8B 00 74   ...dt.tx.h.....t
+0290- EC 6C 78 1C 78 76 4C 04 6D 8B 00 74 EC 6C 68 74   .lx.xvL.m..t.lht
+02A0- ED 1C 0C 8B 00 68 EC 74 ED 64 74 1C 76 98 6A 4D   .....h.t.dt.v.jM
+02B0- 74 78 EC 68 F9 0A 0C 8B 00 74 EC 6C 78 1C 78 76   tx.h.....t.lx.xv
+02C0- 4C 04 6D 8B 00 74 EC 6C 68 74 ED 1C 0C 04 05 8B   L.m..t.lht......
+02D0- 00 64 68 1C 35 7C 99 00 8B 00 33 32 64 16 6D 6C   .dh.5|....32d.ml
+02E0- 68 F4 37 26 F9 0A 13 35 71 68 08 0C 8B 00 70 EC   h.7&...5qh....p.
+02F0- 64 6C 1C 6C 72 4C 09 74 04 2A 35 71 70 6C EC 37   dl.lrL.t.*5qpl.7
+0300- 26 F9 0A 0C 8B 00 70 EC 64 6C 1C 6C 72 4C 04 6C   &.....p.dl.lrL.l
+0310- 8B 00 70 EC 64 6C 37 26 70 ED E5 1C 6C 37 26 70   ..p.dl7&p...l7&p
+0320- ED E5 72 4C 35 70 37 06 E5 99 00 8B 00 33 32 64   ..rL5p7......32d
+0330- 16 37 26 E5 6D 35 69 39 03 51 64 80 38 61 38 7A   .7&.m5i9.Qd.8a8z
+0340- 0E 08 66 AE 80 6A AE 99 00 0C 66 AE 80 37 04 ED   ..f..j....f..7..
+0350- 6A AE 99 00 0C 68 6C F9 0A 35 39 03 89 64 36 ED   j....hl..59..d6.
+0360- 80 36 37 04 0E 08 66 AE 80 6A AE 99 00 0C 39 03   .67...f..j....9.
+0370- 88 64 80 38 61 38 7A 0E 08 66 AE 80 6A AE 99 00   .d.8a8z..f..j...
+0380- 0C 66 AE 80 37 04 ED 6A AE 99 00 0C 0C 04 46 35   .f..7..j......F5
+0390- 68 99 00 8B 00 33 32 00 14 53 54 52 5F 4D 41 58   h....32..STR_MAX
+03A0- 5F 4C 45 4E 47 54 48 10 80 00 00 00 50 41 44 5F   _LENGTH.....PAD_
+03B0- 52 49 47 48 54 10 00 00 00 00 50 41 44 5F 4C 45   RIGHT.....PAD_LE
+03C0- 46 54 10 01 00 00 00 53 54 52 54 4F 4C 4F 57 45   FT.....STRTOLOWE
+03D0- 52 01 53 54 52 54 4F 55 50 50 45 52 01 53 55 42   R.STRTOUPPER.SUB
+03E0- 53 54 52 03 53 54 52 50 41 52 53 45 03 53 54 52   STR.STRPARSE.STR
+03F0- 53 54 52 03 53 54 52 50 4F 53 03 53 54 52 52 45   STR.STRPOS.STRRE
+0400- 50 4C 41 43 45 03 43 4F 4D 42 49 4E 45 02 53 54   PLACE.COMBINE.ST
+0410- 52 52 45 56 01 54 52 49 4D 01 53 54 52 50 41 44   RREV.TRIM.STRPAD
+0420- 04 53 54 52 52 45 50 45 41 54 02 43 41 50 49 54   .STRREPEAT.CAPIT
+0430- 41 4C 49 5A 45 01                                 ALIZE.
+********************
+* Strings v1.3
+********************
+* Created by Brandon Nimon
+* Created 27/08/09 (August 27, 2009)
+* Copyright (c) 2009 Parallax, Inc.
+* See end of file for terms of use. 
+********************
+* Below is a list of string-affecting methods some are very similar in functionality to PHP's string functions by the same name.
+*
+* v1.0  - 27/08/09 - Initial release includes StrToLower, StrToUpper, SubStr, StrStr, and StrPos methods.
+* v1.1  - 28/08/09 - StrToUpper/Lower have been sped up. Fixed SubStr's negative values.
+* v1.2  - 02/09/09 - Added StrReplace, Combine, StrRev, Trim, StrPad, and Capitalize; removed STR_MAX_LENGTH limit from StrPos.
+* v1.3  - 08/09/09 - Major speed updates from v1.2. Added StrRepeat and StrParse (simpler/faster version of SubStr).
+* v1.31 - 16/11/09 - Fixed bug in StrPad when using PAD_LEFT. Fix for StrPos; last character was ingored.
+********************          
+
+Object "STRINGS" Interface:
+
+PUB  StrToLower(strAddr)
+PUB  StrToUpper(strAddr)
+PUB  SubStr(strAddr, start, count)
+PUB  StrParse(strAddr, start, count)
+PUB  StrStr(strAddr, searchAddr, offset)
+PUB  StrPos(strAddr, searchAddr, offset)
+PUB  StrReplace(strAddr, searchAddr, replaceAddr)
+PUB  Combine(str1Addr, str2Addr)
+PUB  StrRev(strAddr)
+PUB  Trim(strAddr)
+PUB  StrPad(strAddr, length, padstrAddr, lr)
+PUB  StrRepeat(strAddr, count)
+PUB  Capitalize(strAddr)
+
+Program:  229 Longs
+Variable: 64 Longs
+
+________________________
+PUB  StrToLower(strAddr)
+
+Sets all letters A..Z in string to lowercase a..z.
+StrToLower("aBcDeFgH 12345")
+Output: "abcdefgh 12345"
+
+________________________
+PUB  StrToUpper(strAddr)
+
+Sets all letters a..z in string to uppercase A..Z.
+StrToUpper("aBcDeFgH 12345")
+Output: "ABCDEFGH 12345"
+
+__________________________________
+PUB  SubStr(strAddr, start, count)
+
+Returns part of a string for count bytes starting from start byte.
+NOTE: forward counting starts at 0.
+example: char-position 01234567890
+string:                ABCDEFGHIJK
+SubStr("ABCDEFGHIJK",-4,2)
+Output: "HI"
+
+____________________________________
+PUB  StrParse(strAddr, start, count)
+
+Returns part of a string for count bytes starting from start byte.
+This is a faster and simpler version of SubStr.
+NOTE: forward counting starts at 0.
+example: char-position 01234567890
+string:                ABCDEFGHIJK
+SubParse("ABCDEFGHIJK",4,1)
+Output: "E"
+
+________________________________________
+PUB  StrStr(strAddr, searchAddr, offset)
+
+Finds first occurrence of search string and returns the remainder of str along with the search.
+string: ABCDEFGHIJK
+StrStr("ABCDEFGHIJK","GH",0)
+Output: "GHIJK"
+
+________________________________________
+PUB  StrPos(strAddr, searchAddr, offset)
+
+Returns location of first occurrence of search in str, returns -1 if search is not found.
+NOTE: counting starts at 0. 0 can be returned if search is found at first character of str.
+Faster than strstr if just searching for a string inside another str.
+StrPos("ABCDEFGHIJK","GH",0)
+Output: 6
+
+_________________________________________________
+PUB  StrReplace(strAddr, searchAddr, replaceAddr)
+
+Replace search strings with repalce within str.
+StrReplace("this test is a test", "test", "mouse")
+Output: "this mouse is a mouse"
+OMITTED because of use of second ostr. Uncomment this method and the ostr2 variable in VAR block to use this.
+
+________________________________
+PUB  Combine(str1Addr, str2Addr)
+
+Appends str2 to the end of str1
+Combine("12345", "6789")
+Output: "123456789"
+
+____________________
+PUB  StrRev(strAddr)
+
+Reverse the order of a string
+StrRev("12345")
+Output: "54321"
+
+__________________
+PUB  Trim(strAddr)
+
+Removes byte characters 9,10,11,13,32 from beginning and end of a string
+Trim(" Test here ",13)
+Output: "Test here"
+
+____________________________________________
+PUB  StrPad(strAddr, length, padstrAddr, lr)
+
+Pad a string with another string to length.
+lr is to pad the left or right. You can use STR#PAD_RIGHT or STR#PAD_LEFT. 
+Truncates str to length if it is longer than length
+StrPad("short", 10, "-_-", STR#PAD_RIGHT)
+Output: "short-_--_"
+
+______________________________
+PUB  StrRepeat(strAddr, count)
+
+Returns a string with str repeated count times.
+StrRepeat ("-=", 10)
+Output: "-=-=-=-=-=-=-=-=-=-="
+
+________________________
+PUB  Capitalize(strAddr)
+
+Capitalize letters that follow white space (byte characters: 1-32)
+Capitalize("test THIS string")
+Output: "Test THIS String"
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                  ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ë 
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareë
+ëis furnished to do so, subject to the following conditions:                                                                   ë
+ë                                                                                                                              ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.ë
+ë                                                                                                                              ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

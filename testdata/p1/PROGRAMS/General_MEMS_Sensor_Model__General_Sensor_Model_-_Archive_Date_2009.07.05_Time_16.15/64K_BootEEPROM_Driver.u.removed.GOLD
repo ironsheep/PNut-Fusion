@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+64K_BootEEPROM_Driver.Write
+64K_BootEEPROM_Driver.Read
+64K_BootEEPROM_Driver.Set_EEPROM_Address
+64K_BootEEPROM_Driver.I2C_Stop
+64K_BootEEPROM_Driver.I2C_ReadEEByte
+64K_BootEEPROM_Driver.I2C_SendACKBit
+---------------
+    6 methods removed
+    0 objects removed
+  208 bytes saved
+--------------------------

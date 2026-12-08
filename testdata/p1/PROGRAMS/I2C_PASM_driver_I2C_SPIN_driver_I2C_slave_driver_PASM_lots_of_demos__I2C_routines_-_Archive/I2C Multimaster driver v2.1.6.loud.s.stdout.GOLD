@@ -1,0 +1,50 @@
+CON, EEPROM, 80
+CON, RTC, 104
+CON, ACC, 29
+CON, GYRO, 105
+CON, ALT, 118
+CON, IO, 33
+CON, SINGLE_WRITE, 1
+CON, PAGE_WRITE, 2
+CON, SINGLE_READ, 3
+CON, REPEATED_READ, 4
+CON, PAGE_READ, 5
+CON, SEND_COMMAND, 6
+PARAM, start, clk_pin, 0, 0
+PARAM, start, data_pin, 0, 1
+PARAM, start, bitrate, 0, 2
+PARAM, start, slave_add, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0
+PARAM, write, device, 2, 0
+PARAM, write, address, 2, 1
+PARAM, write, data, 2, 2
+PUB, write, 2, 3
+PARAM, write_page, device, 3, 0
+PARAM, write_page, address, 3, 1
+PARAM, write_page, dataAddress, 3, 2
+PARAM, write_page, bytes, 3, 3
+PUB, write_page, 3, 4
+PARAM, command, device, 4, 0
+PARAM, command, comm, 4, 1
+PUB, command, 4, 2
+PARAM, read, device, 5, 0
+PARAM, read, address, 5, 1
+PUB, read, 5, 2
+PARAM, read_next, device, 6, 0
+PUB, read_next, 6, 1
+PARAM, read_page, device, 7, 0
+PARAM, read_page, address, 7, 1
+PARAM, read_page, dataAddress, 7, 2
+PARAM, read_page, bytes, 7, 3
+PUB, read_page, 7, 4
+PUB, get_address, 8, 0
+PUB, check, 9, 0
+PARAM, check_reg, index, 10, 0
+PUB, check_reg, 10, 1
+PARAM, get, index, 11, 0
+PUB, get, 11, 1
+PARAM, put, index, 12, 0
+PARAM, put, data, 12, 1
+PUB, put, 12, 2
+PUB, flush, 13, 0

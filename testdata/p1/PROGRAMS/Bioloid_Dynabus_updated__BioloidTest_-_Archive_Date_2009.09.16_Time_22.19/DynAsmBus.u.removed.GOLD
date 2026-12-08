@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+DynAsmBus.GetAxBuffer
+DynAsmBus.SetAxBuffer
+DynAsmBus.ExecuteCommand
+DynAsmBus.GetMode
+DynAsmBus.GetTimeout
+DynAsmBus.GetResponsePacketLength
+DynAsmBus.PurgeAxBuffer
+DynAsmBus.GetAxPin
+DynAsmBus.GetBitTicks
+DynAsmBus.GetCurrentBufferPointer
+DynAsmBus.GetBufferPointer
+---------------
+   11 methods removed
+    0 objects removed
+   88 bytes saved
+--------------------------

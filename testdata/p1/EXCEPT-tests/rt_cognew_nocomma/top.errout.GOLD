@@ -1,0 +1,4 @@
+top.spin(4:22) : error : Expected ","
+Line:
+  x := cognew(foo(1) 2)
+Offending Item: 2

@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.dec
+FullDuplexSerial.bin
+MCP2515_driver.Normal_Demo
+MCP2515_driver.ReadRxData
+---------------
+    6 methods removed
+    0 objects removed
+  220 bytes saved
+--------------------------

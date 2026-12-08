@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+SevenSegment.Enable
+SevenSegment.Disable
+SevenSegment.SetValue
+---------------
+    3 methods removed
+    0 objects removed
+   28 bytes saved
+--------------------------

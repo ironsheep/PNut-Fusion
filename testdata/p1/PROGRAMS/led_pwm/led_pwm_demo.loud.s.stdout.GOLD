@@ -1,0 +1,14 @@
+CON, _xinfreq, 5000000
+CON, _clkmode, 1032
+CON, _numleds, 8
+CON, _firstled, 16
+CON, _maxbright, 64
+CON, _delay, 16
+PUB, Main, 0, 0
+PARAM, Steady, bright, 1, 0
+PARAM, Steady, numsecs, 1, 1
+PUB, Steady, 1, 2
+PARAM, Pingpong, numpings, 2, 0
+PUB, Pingpong, 2, 1
+PARAM, Pulse, numpulses, 3, 0
+PUB, Pulse, 3, 1

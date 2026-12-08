@@ -1,0 +1,6 @@
+Compiling...
+kd_SensorArray.spin
+kd_SensorArray.spin(26:5) : error : Variable needs an operator
+Line:
+    sensorWait= cnt                   'Give a 10ms pause so pins can be set appropriately and sensor circuit can be powered
+Offending Item: sensorWait

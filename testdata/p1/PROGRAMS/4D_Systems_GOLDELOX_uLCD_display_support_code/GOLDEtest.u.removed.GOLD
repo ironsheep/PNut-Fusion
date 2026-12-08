@@ -1,0 +1,43 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial-wCTS.Str
+FullDuplexSerial-wCTS.Dec
+FullDuplexSerial-wCTS.Hex
+FullDuplexSerial-wCTS.Bin
+uLCDSerialIO.Stop
+uLCDSerialIO.GetByte
+uLCDSerialIO.SendWords
+GOLDE_UI.Stop
+GOLDE_UI.ShowVersion
+GOLDE_UI.Wchar
+GOLDE_UI.Hchar
+GOLDE_UI.ScreenMode
+GOLDE_UI.Clip
+GOLDE_UI.ClipWindow
+GOLDE_UI.BorderColor
+GOLDE_UI.TextColor
+GOLDE_UI.TextColorBG
+GOLDE_UI.Pixel
+GOLDE_UI.RectangleAt
+GOLDE_UI.CircleAt
+GOLDE_UI.Newline
+GOLDE_UI.StrIx
+GOLDE_UI.PrintDec
+GOLDE_UI.PrintDecAt
+GOLDE_UI.PrintInt
+GOLDE_UI.Hexadecimal
+GOLDE_UI.Hex4
+GOLDE_UI.Hex2
+GOLDE_UI.Hex1
+GOLDE_UI.HexadecimalAt
+GOLDE_UI.Hex2At
+GOLDE_UI.Hex1At
+GOLDE_UI.dec
+GOLDE_UI.decstr
+GOLDE_UI.bin
+GOLDE_UI.binstr
+---------------
+   36 methods removed
+    0 objects removed
+  984 bytes saved
+--------------------------

@@ -1,0 +1,243 @@
+CON, A_Key, 0
+CON, B_Key, 1
+CON, C_Key, 2
+CON, D_Key, 3
+CON, E_Key, 4
+CON, F_Key, 5
+CON, G_Key, 6
+CON, H_Key, 7
+CON, I_Key, 8
+CON, J_Key, 9
+CON, K_Key, 10
+CON, L_Key, 11
+CON, M_Key, 12
+CON, N_Key, 13
+CON, O_Key, 14
+CON, P_Key, 15
+CON, Q_Key, 16
+CON, R_Key, 17
+CON, S_Key, 18
+CON, T_Key, 19
+CON, U_Key, 20
+CON, V_Key, 21
+CON, W_Key, 22
+CON, X_Key, 23
+CON, Y_Key, 24
+CON, Z_Key, 25
+CON, Zero_Key, 26
+CON, One_Key, 27
+CON, Two_Key, 28
+CON, Three_Key, 29
+CON, Four_Key, 30
+CON, Five_Key, 31
+CON, Six_Key, 32
+CON, Seven_Key, 33
+CON, Eight_Key, 34
+CON, Nine_Key, 35
+CON, Apostrophe_Key, 36
+CON, Comma_Key, 37
+CON, Hyphen_Key, 38
+CON, Period_Key, 39
+CON, Forward_Slash_Key, 40
+CON, Semicolon_Key, 41
+CON, Equals_Sign_Key, 42
+CON, Left_Bracket_Key, 43
+CON, Back_Slash_Key, 44
+CON, Right_Bracket_Key, 45
+CON, Grave_Accent_Key, 46
+CON, Backspace_key, 47
+CON, Tab_Key, 48
+CON, Space_Key, 49
+CON, Enter_Key, 50
+CON, Enter_Key_Pad_Key, 51
+CON, Asterisk_Key_Pad_Key, 52
+CON, Plus_Sign_Key_Pad_Key, 53
+CON, Hyphen_Key_Pad_Key, 54
+CON, Fowrad_Slash_Key_Pad_Key, 55
+CON, Period_Key_Pad_Key, 56
+CON, Zero_Key_Pad_Key, 57
+CON, One_Key_Pad_Key, 58
+CON, Two_Key_Pad_Key, 59
+CON, Three_Key_Pad_Key, 60
+CON, Four_Key_Pad_Key, 61
+CON, Five_Key_Pad_Key, 62
+CON, Six_Key_Pad_Key, 63
+CON, Seven_Key_Pad_Key, 64
+CON, Eight_Key_Pad_Key, 65
+CON, Nine_Key_Pad_Key, 66
+CON, Scroll_Lock_Key, 67
+CON, Number_Lock_Key, 68
+CON, Caps_Lock_Key, 69
+CON, Left_Shift_Key, 70
+CON, Left_Control_Key, 71
+CON, Left_Alternative_Key, 72
+CON, Left_Windows_Key, 73
+CON, Right_Shift_Key, 74
+CON, Right_Control_Key, 75
+CON, Right_Alternative_Key, 76
+CON, Right_Windows_Key, 77
+CON, Left_Arrow_Key, 78
+CON, Right_Arrow_Key, 79
+CON, Up_Arrow_Key, 80
+CON, Down_Arrow_Key, 81
+CON, Page_Up_Key, 82
+CON, Page_Down_Key, 83
+CON, Home_Key, 84
+CON, End_Key, 85
+CON, Insert_Key, 86
+CON, Delete_Key, 87
+CON, Escape_Key, 88
+CON, Applications_Key, 89
+CON, Print_Screen_Key, 90
+CON, Pause_Break_Key, 91
+CON, F1_Key, 92
+CON, F2_Key, 93
+CON, F3_Key, 94
+CON, F4_Key, 95
+CON, F5_Key, 96
+CON, F6_Key, 97
+CON, F7_Key, 98
+CON, F8_Key, 99
+CON, F9_Key, 100
+CON, F10_Key, 101
+CON, F11_Key, 102
+CON, F12_Key, 103
+CON, Scroll_Lock_Event, 129
+CON, Number_Lock_Event, 130
+CON, Caps_Lock_Event, 131
+CON, Left_Shift_Event, 132
+CON, Left_Control_Event, 133
+CON, Left_Alternative_Event, 134
+CON, Left_Windows_Event, 135
+CON, Right_Shift_Event, 136
+CON, Right_Control_Event, 137
+CON, Right_Alternative_Event, 138
+CON, Right_Windows_Event, 139
+CON, Left_Arrow_Event, 140
+CON, Right_Arrow_Event, 141
+CON, Up_Arrow_Event, 142
+CON, Down_Arrow_Event, 143
+CON, Page_Up_Event, 144
+CON, Page_Down_Event, 145
+CON, Home_Event, 146
+CON, End_Event, 147
+CON, Insert_Event, 148
+CON, Delete_Event, 149
+CON, Escape_Event, 150
+CON, Applications_Event, 151
+CON, Print_Screen_Event, 152
+CON, Pause_Break_Event, 153
+CON, F1_Event, 154
+CON, F2_Event, 155
+CON, F3_Event, 156
+CON, F4_Event, 157
+CON, F5_Event, 158
+CON, F6_Event, 159
+CON, F7_Event, 160
+CON, F8_Event, 161
+CON, F9_Event, 162
+CON, F10_Event, 163
+CON, F11_Event, 164
+CON, F12_Event, 165
+CON, Bacspace_Event, 8
+CON, Tab_Event, 9
+CON, Line_Feed_Event, 10
+CON, Carriage_Return_Event, 13
+PARAM, keyboardButton, buttonNumber, 0, 0
+PUB, keyboardButton, 0, 1
+PUB, keyboardScrollLock, 1, 0
+PUB, keyboardNumberLock, 2, 0
+PUB, keyboardCapsLock, 3, 0
+PUB, XPosition, 4, 0
+PUB, YPosition, 5, 0
+PUB, ZPosition, 6, 0
+PUB, XPositionAddress, 7, 0
+PUB, YPositionAddress, 8, 0
+PUB, leftButton, 9, 0
+PUB, rightButton, 10, 0
+PUB, middleButton, 11, 0
+PUB, keyboardEvent, 12, 0
+PUB, keyboardEventNumber, 13, 0
+PUB, keyboardEventsFull, 14, 0
+PUB, keyboardEventsFlush, 15, 0
+PUB, mouseEvent, 16, 0
+PUB, mouseEventNumber, 17, 0
+PUB, mouseEventsFull, 18, 0
+PUB, mouseEventsFlush, 19, 0
+PARAM, keyboardEventPrintable, keyboardEventWord, 20, 0
+PUB, keyboardEventPrintable, 20, 1
+PARAM, keyboardEventCharacter, keyboardEventWord, 21, 0
+PUB, keyboardEventCharacter, 21, 1
+PARAM, keyboardEventScrollLockState, keyboardEventWord, 22, 0
+PUB, keyboardEventScrollLockState, 22, 1
+PARAM, keyboardEventNumberLockState, keyboardEventWord, 23, 0
+PUB, keyboardEventNumberLockState, 23, 1
+PARAM, keyboardEventCapsLockState, keyboardEventWord, 24, 0
+PUB, keyboardEventCapsLockState, 24, 1
+PARAM, keyboardEventMakeOrBreak, keyboardEventWord, 25, 0
+PUB, keyboardEventMakeOrBreak, 25, 1
+PARAM, keyboardEventShiftState, keyboardEventWord, 26, 0
+PUB, keyboardEventShiftState, 26, 1
+PARAM, keyboardEventControlState, keyboardEventWord, 27, 0
+PUB, keyboardEventControlState, 27, 1
+PARAM, keyboardEventAlternativeState, keyboardEventWord, 28, 0
+PUB, keyboardEventAlternativeState, 28, 1
+PARAM, keyboardEventWindowsState, keyboardEventWord, 29, 0
+PUB, keyboardEventWindowsState, 29, 1
+PARAM, mouseEventLeftPressed, mouseEventLong, 30, 0
+PUB, mouseEventLeftPressed, 30, 1
+PARAM, mouseEventRightPressed, mouseEventLong, 31, 0
+PUB, mouseEventRightPressed, 31, 1
+PARAM, mouseEventMiddlePressed, mouseEventLong, 32, 0
+PUB, mouseEventMiddlePressed, 32, 1
+PARAM, mouseEventLeftReleased, mouseEventLong, 33, 0
+PUB, mouseEventLeftReleased, 33, 1
+PARAM, mouseEventRightReleased, mouseEventLong, 34, 0
+PUB, mouseEventRightReleased, 34, 1
+PARAM, mouseEventMiddleReleased, mouseEventLong, 35, 0
+PUB, mouseEventMiddleReleased, 35, 1
+PARAM, mouseEventXMovement, mouseEventLong, 36, 0
+PUB, mouseEventXMovement, 36, 1
+PARAM, mouseEventYMovement, mouseEventLong, 37, 0
+PUB, mouseEventYMovement, 37, 1
+PARAM, mouseEventXPosition, mouseEventLong, 38, 0
+PUB, mouseEventXPosition, 38, 1
+PARAM, mouseEventYPosition, mouseEventLong, 39, 0
+PUB, mouseEventYPosition, 39, 1
+PARAM, mouseEventXPixelBounds, startPixel, 40, 0
+PARAM, mouseEventXPixelBounds, endPixel, 40, 1
+PARAM, mouseEventXPixelBounds, mouseEventLong, 40, 2
+PUB, mouseEventXPixelBounds, 40, 3
+PARAM, mouseEventYPixelBounds, startPixel, 41, 0
+PARAM, mouseEventYPixelBounds, endPixel, 41, 1
+PARAM, mouseEventYPixelBounds, mouseEventLong, 41, 2
+PUB, mouseEventYPixelBounds, 41, 3
+PARAM, mouseEventTileRow, mouseEventLong, 42, 0
+PUB, mouseEventTileRow, 42, 1
+PARAM, mouseEventTileColumn, mouseEventLong, 43, 0
+PUB, mouseEventTileColumn, 43, 1
+PARAM, mouseEventRowBounds, startRow, 44, 0
+PARAM, mouseEventRowBounds, endRow, 44, 1
+PARAM, mouseEventRowBounds, mouseEventLong, 44, 2
+PUB, mouseEventRowBounds, 44, 3
+PARAM, mouseEventColumnBounds, startColumn, 45, 0
+PARAM, mouseEventColumnBounds, endColumn, 45, 1
+PARAM, mouseEventColumnBounds, mouseEventLong, 45, 2
+PUB, mouseEventColumnBounds, 45, 3
+PUB, keyboardReady, 46, 0
+PUB, mouseReady, 47, 0
+PARAM, keyboardConfiguration, newKeyboardTypematicDelay, 48, 0
+PARAM, keyboardConfiguration, newKeyboardTypematicRate, 48, 1
+PUB, keyboardConfiguration, 48, 2
+PARAM, mouseConfiguration, newMouseResoltuion, 49, 0
+PARAM, mouseConfiguration, newMouseScaling, 49, 1
+PUB, mouseConfiguration, 49, 2
+PARAM, HIDEngineStart, KClockPin, 50, 0
+PARAM, HIDEngineStart, KDataPin, 50, 1
+PARAM, HIDEngineStart, MClockPin, 50, 2
+PARAM, HIDEngineStart, MDataPin, 50, 3
+PARAM, HIDEngineStart, keyboardLS, 50, 4
+PARAM, HIDEngineStart, mouseXMax, 50, 5
+PARAM, HIDEngineStart, mouseYMax, 50, 6
+PUB, HIDEngineStart, 50, 7
+PUB, HIDEngineStop, 51, 0

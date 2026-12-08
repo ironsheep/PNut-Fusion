@@ -1,0 +1,30 @@
+CON, setupCmd, 65536
+CON, resetCmd, 131072
+CON, writeCmd, 196608
+CON, readCmd, 262144
+CON, searchCmd, 327680
+CON, crc8Cmd, 393216
+CON, SEARCH_ROM, 240
+PARAM, start, dataPin, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PUB, reset, 2, 0
+PARAM, writeAddress, p, 3, 0
+PUB, writeAddress, 3, 1
+PARAM, readAddress, p, 4, 0
+PUB, readAddress, 4, 1
+PARAM, writeByte, b, 5, 0
+PUB, writeByte, 5, 1
+PARAM, writeBits, b, 6, 0
+PARAM, writeBits, n, 6, 1
+PUB, writeBits, 6, 2
+PUB, readByte, 7, 0
+PARAM, readBits, n, 8, 0
+PUB, readBits, 8, 1
+PARAM, search, f, 9, 0
+PARAM, search, n, 9, 1
+PARAM, search, p, 9, 2
+PUB, search, 9, 3
+PARAM, crc8, n, 10, 0
+PARAM, crc8, p, 10, 1
+PUB, crc8, 10, 2

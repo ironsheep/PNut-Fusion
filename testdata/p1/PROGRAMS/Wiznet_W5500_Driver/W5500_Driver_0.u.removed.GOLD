@@ -1,0 +1,35 @@
+Unused Method Elimination:
+Unused Methods:
+W5500_Driver_0.InitAddresses
+W5500_Driver_0.WriteMACaddress
+W5500_Driver_0.WriteGatewayAddress
+W5500_Driver_0.WriteSubnetMask
+W5500_Driver_0.WriteIPaddress
+W5500_Driver_0.ReadMACaddress
+W5500_Driver_0.ReadGatewayAddress
+W5500_Driver_0.ReadSubnetMask
+W5500_Driver_0.ReadIPaddress
+W5500_Driver_0.PingBlock
+W5500_Driver_0.ResetHardware
+W5500_Driver_0.ResetSoftware
+W5500_Driver_0.SocketOpen
+W5500_Driver_0.SocketClose
+W5500_Driver_0.SocketTCPlisten
+W5500_Driver_0.SocketTCPconnect
+W5500_Driver_0.SocketTCPestablished
+W5500_Driver_0.SocketTCPdisconnect
+W5500_Driver_0.rxTCP
+W5500_Driver_0.txTCP
+W5500_Driver_0.rxUDP
+W5500_Driver_0.txUDP
+W5500_Driver_0.mutexInit
+W5500_Driver_0.mutexLock
+W5500_Driver_0.mutexRelease
+W5500_Driver_0.mutexReturn
+W5500_Driver_0.readSPI
+W5500_Driver_0.writeSPI
+---------------
+   28 methods removed
+    0 objects removed
+ 1464 bytes saved
+--------------------------

@@ -1,0 +1,102 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, clk_freq, 80000000
+CON, mSec, 80000
+CON, uSec, 80
+CON, CONFIG, 0
+CON, EN_AA, 1
+CON, EN_RXADDR, 2
+CON, SETUP_AW, 3
+CON, SETUP_RETR, 4
+CON, RF_CH, 5
+CON, RF_SETUP, 6
+CON, STATUS, 7
+CON, OBSERVE_TX, 8
+CON, CD, 9
+CON, RX_ADDR_P0, 10
+CON, RX_ADDR_P1, 11
+CON, RX_ADDR_P2, 12
+CON, RX_ADDR_P3, 13
+CON, RX_ADDR_P4, 14
+CON, RX_ADDR_P5, 15
+CON, TX_ADDR, 16
+CON, RX_PW_P0, 17
+CON, RX_PW_P1, 18
+CON, RX_PW_P2, 19
+CON, RX_PW_P3, 20
+CON, RX_PW_P4, 21
+CON, RX_PW_P5, 22
+CON, FIFO_STATUS, 23
+CON, DYNPD, 28
+CON, FEATURE, 29
+PARAM, Init, PINmosi, 0, 0
+PARAM, Init, PINmiso, 0, 1
+PARAM, Init, PINclk, 0, 2
+PARAM, Init, _PINcs, 0, 3
+PARAM, Init, _PINce, 0, 4
+PUB, Init, 0, 5
+PARAM, SetPowerRadio, on, 1, 0
+PUB, SetPowerRadio, 1, 1
+PARAM, EnableRXpipes, bitpipe, 2, 0
+PUB, EnableRXpipes, 2, 1
+PARAM, SetRFchannel, ch, 3, 0
+PUB, SetRFchannel, 3, 1
+PARAM, SetPrimaryMode, mode, 4, 0
+PUB, SetPrimaryMode, 4, 1
+PARAM, SetShockburst, on, 5, 0
+PUB, SetShockburst, 5, 1
+PARAM, SetTransmitterPower, dB, 6, 0
+PUB, SetTransmitterPower, 6, 1
+PARAM, SetRadioDatarate, rate, 7, 0
+PUB, SetRadioDatarate, 7, 1
+PARAM, SetPayloadWidth, pipe, 8, 0
+PARAM, SetPayloadWidth, width, 8, 1
+PUB, SetPayloadWidth, 8, 2
+PARAM, WriteRxPipeAddress, ptrAddr, 9, 0
+PARAM, WriteRxPipeAddress, pipe, 9, 1
+PUB, WriteRxPipeAddress, 9, 2
+PARAM, WriteTxPipeAddress, ptrAddr, 10, 0
+PUB, WriteTxPipeAddress, 10, 1
+PUB, ReadNclearInterrupts, 11, 0
+PUB, IsPayloadRX, 12, 0
+PUB, IsPayloadPipe, 13, 0
+PUB, IsDataSent, 14, 0
+PUB, IsMaxRetries, 15, 0
+PUB, IsFullTX, 16, 0
+PUB, IsCarrier, 17, 0
+PARAM, NoOp, bytes, 18, 0
+PUB, NoOp, 18, 1
+PUB, WakeUpChip, 19, 0
+PARAM, ChipEnable, on, 20, 0
+PUB, ChipEnable, 20, 1
+PARAM, R_REGISTERbyte, reg, 21, 0
+PUB, R_REGISTERbyte, 21, 1
+PARAM, R_REGISTERdata, ptrData, 22, 0
+PARAM, R_REGISTERdata, bytes, 22, 1
+PARAM, R_REGISTERdata, reg, 22, 2
+PUB, R_REGISTERdata, 22, 3
+PARAM, W_REGISTERbyte, reg, 23, 0
+PARAM, W_REGISTERbyte, value, 23, 1
+PUB, W_REGISTERbyte, 23, 2
+PARAM, W_REGISTERdata, ptrData, 24, 0
+PARAM, W_REGISTERdata, bytes, 24, 1
+PARAM, W_REGISTERdata, reg, 24, 2
+PUB, W_REGISTERdata, 24, 3
+PARAM, R_RX_PAYLOAD, ptrData, 25, 0
+PARAM, R_RX_PAYLOAD, bytes, 25, 1
+PUB, R_RX_PAYLOAD, 25, 2
+PARAM, W_TX_PAYLOAD, ptrData, 26, 0
+PARAM, W_TX_PAYLOAD, bytes, 26, 1
+PUB, W_TX_PAYLOAD, 26, 2
+PUB, FLUSH_TX, 27, 0
+PUB, FLUSH_RX, 28, 0
+PUB, REUSE_TX_PL, 29, 0
+PUB, ACTIVATE, 30, 0
+PUB, R_RX_PL_WID, 31, 0
+PARAM, W_ACK_PAYLOAD, ptrData, 32, 0
+PARAM, W_ACK_PAYLOAD, bytes, 32, 1
+PARAM, W_ACK_PAYLOAD, pipe, 32, 2
+PUB, W_ACK_PAYLOAD, 32, 3
+PARAM, W_TX_PAYLOAD_NO_ACK, ptrData, 33, 0
+PARAM, W_TX_PAYLOAD_NO_ACK, bytes, 33, 1
+PUB, W_TX_PAYLOAD_NO_ACK, 33, 2

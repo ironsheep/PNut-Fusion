@@ -1,0 +1,36 @@
+CON, RS, 0
+CON, RW, 30
+CON, E, 27
+CON, DB0, 26
+CON, DB7, 19
+CON, Delay, 200000
+PUB, START, 0, 0
+PUB, CR, 1, 0
+PUB, Home, 2, 0
+PARAM, debug, value, 3, 0
+PARAM, debug, X, 3, 1
+PARAM, debug, Y, 3, 2
+PARAM, debug, digits, 3, 3
+PUB, debug, 3, 4
+PARAM, debugf, value, 4, 0
+PARAM, debugf, X, 4, 1
+PARAM, debugf, Y, 4, 2
+PARAM, debugf, digits, 4, 3
+PARAM, debugf, places, 4, 4
+PUB, debugf, 4, 5
+PARAM, CHAR, LCD_DATA, 5, 0
+PUB, CHAR, 5, 1
+PUB, CLEAR, 6, 0
+PARAM, MOVE, X, 7, 0
+PARAM, MOVE, Y, 7, 1
+PUB, MOVE, 7, 2
+PARAM, STR, STRINGPTR, 8, 0
+PUB, STR, 8, 1
+PARAM, DEC, VALUE, 9, 0
+PUB, DEC, 9, 1
+PARAM, HEX, VALUE, 10, 0
+PARAM, HEX, DIGITS, 10, 1
+PUB, HEX, 10, 2
+PARAM, BIN, VALUE, 11, 0
+PARAM, BIN, DIGITS, 11, 1
+PUB, BIN, 11, 2

@@ -1,0 +1,12 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Start, 0, 0
+PARAM, ChangeColor, c, 1, 0
+PUB, ChangeColor, 1, 1
+PARAM, PrintMouse, mx, 2, 0
+PARAM, PrintMouse, my, 2, 1
+PUB, PrintMouse, 2, 2
+PARAM, PrintButtons, bm, 3, 0
+PUB, PrintButtons, 3, 1
+PARAM, PrintKey, char, 4, 0
+PUB, PrintKey, 4, 1

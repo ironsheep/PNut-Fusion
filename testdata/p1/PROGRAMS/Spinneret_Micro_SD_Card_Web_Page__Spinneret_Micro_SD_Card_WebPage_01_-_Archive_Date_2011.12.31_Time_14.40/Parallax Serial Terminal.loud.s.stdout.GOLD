@@ -1,0 +1,77 @@
+CON, CS, 16
+CON, CE, 11
+CON, CB, 12
+CON, HM, 1
+CON, PC, 2
+CON, PX, 14
+CON, PY, 15
+CON, NL, 13
+CON, LF, 10
+CON, ML, 3
+CON, MR, 4
+CON, MU, 5
+CON, MD, 6
+CON, TB, 9
+CON, BS, 8
+CON, BP, 7
+CON, BUFFER_LENGTH, 64
+CON, BUFFER_MASK, 63
+CON, MAXSTR_LENGTH, 49
+PARAM, Start, baudrate, 0, 0
+PUB, Start, 0, 1
+PARAM, StartRxTx, rxpin, 1, 0
+PARAM, StartRxTx, txpin, 1, 1
+PARAM, StartRxTx, mode, 1, 2
+PARAM, StartRxTx, baudrate, 1, 3
+PUB, StartRxTx, 1, 4
+PUB, Stop, 2, 0
+PARAM, Char, bytechr, 3, 0
+PUB, Char, 3, 1
+PARAM, Chars, bytechr, 4, 0
+PARAM, Chars, count, 4, 1
+PUB, Chars, 4, 2
+PUB, CharIn, 5, 0
+PARAM, Str, stringptr, 6, 0
+PUB, Str, 6, 1
+PARAM, StrIn, stringptr, 7, 0
+PUB, StrIn, 7, 1
+PARAM, StrInMax, stringptr, 8, 0
+PARAM, StrInMax, maxcount, 8, 1
+PUB, StrInMax, 8, 2
+PARAM, Dec, value, 9, 0
+PUB, Dec, 9, 1
+PUB, DecIn, 10, 0
+PARAM, Bin, value, 11, 0
+PARAM, Bin, digits, 11, 1
+PUB, Bin, 11, 2
+PUB, BinIn, 12, 0
+PARAM, Hex, value, 13, 0
+PARAM, Hex, digits, 13, 1
+PUB, Hex, 13, 2
+PUB, HexIn, 14, 0
+PUB, Clear, 15, 0
+PUB, ClearEnd, 16, 0
+PUB, ClearBelow, 17, 0
+PUB, Home, 18, 0
+PARAM, Position, x, 19, 0
+PARAM, Position, y, 19, 1
+PUB, Position, 19, 2
+PARAM, PositionX, x, 20, 0
+PUB, PositionX, 20, 1
+PARAM, PositionY, y, 21, 0
+PUB, PositionY, 21, 1
+PUB, NewLine, 22, 0
+PUB, LineFeed, 23, 0
+PARAM, MoveLeft, x, 24, 0
+PUB, MoveLeft, 24, 1
+PARAM, MoveRight, x, 25, 0
+PUB, MoveRight, 25, 1
+PARAM, MoveUp, y, 26, 0
+PUB, MoveUp, 26, 1
+PARAM, MoveDown, y, 27, 0
+PUB, MoveDown, 27, 1
+PUB, Tab, 28, 0
+PUB, Backspace, 29, 0
+PUB, Beep, 30, 0
+PUB, RxCount, 31, 0
+PUB, RxFlush, 32, 0

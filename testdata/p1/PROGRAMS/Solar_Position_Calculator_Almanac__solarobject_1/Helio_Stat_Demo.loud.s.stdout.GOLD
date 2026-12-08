@@ -1,0 +1,12 @@
+CON, _clkmode, 1032
+CON, _XinFREQ, 5000000
+CON, _leftServoPin, 8
+CON, _rightServoPin, 9
+CON, _updateFrequencyInHertz, 50
+CONF, leftServospan, 169.000000
+CON, LSP_scalar, 1077
+CON, LSN_scalar, 1040
+CONF, rightServospan, 160.000000
+CON, RSP_scalar, 1084
+CON, RSN_scalar, 1029
+PUB, main, 0, 0

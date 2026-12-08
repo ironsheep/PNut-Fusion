@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+umath.gt
+umath.le
+ax25.outstr
+ax25.out
+ax25.transmit
+ax25.createPacketRaw
+ax25.createPacket
+ax25.sendPacket
+ax25.ComputeCRC
+---------------
+    9 methods removed
+    0 objects removed
+  644 bytes saved
+--------------------------

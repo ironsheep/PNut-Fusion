@@ -1,0 +1,24 @@
+CON, MAX_QUEUE_ENTRIES, 32
+CON, ENTRY_SIZE_IN_LONGS, 4
+CON, MARK_FILLED, 95
+CON, MARK_EMPTY, 62
+CON, QUEUE_INDEX_MASK, 31
+CON, EMPTY_FLAG_BYTE_OFFSET, 15
+PUB, Init, 0, 0
+PUB, IsNextEntryEmpty, 1, 0
+PUB, AllocEntry, 2, 0
+PARAM, MarkEntryFilled, pEntryBffr, 3, 0
+PUB, MarkEntryFilled, 3, 1
+PUB, IsNextEntryFilled, 4, 0
+PUB, PopEntry, 5, 0
+PARAM, MarkEntryEmpty, pEntryBffr, 6, 0
+PUB, MarkEntryEmpty, 6, 1
+PUB, IsEmpty, 7, 0
+PUB, IsFull, 8, 0
+PUB, DidOverflow, 9, 0
+PUB, DidUnderflow, 10, 0
+PARAM, GetQueueState, pBffr, 11, 0
+PUB, GetQueueState, 11, 1
+PARAM, GetAddrOfQueueVars, pBeginAddr, 12, 0
+PARAM, GetAddrOfQueueVars, pEndAddr, 12, 1
+PUB, GetAddrOfQueueVars, 12, 2

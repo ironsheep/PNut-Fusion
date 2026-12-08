@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+vs1002 mp3.WriteDataBuffer
+vs1002 mp3.WriteDataByte
+vs1002 mp3.SetBassBoost
+vs1002 mp3.SetFreqLimit
+vs1002 mp3.SetVolume
+vs1002 mp3.Volume
+vs1002 mp3.Mode
+vs1002 mp3.SetMode
+vs1002 mp3.ReadReg
+vs1002 mp3.WriteReg
+vs1002 mp3.stop
+---------------
+   11 methods removed
+    0 objects removed
+  284 bytes saved
+--------------------------

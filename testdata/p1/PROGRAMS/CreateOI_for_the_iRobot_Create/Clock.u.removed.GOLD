@@ -1,0 +1,25 @@
+Unused Method Elimination:
+Unused Methods:
+Clock.Stop
+Clock.Resume
+Clock.Update
+Clock.TMilliseconds
+Clock.TSeconds
+Clock.TMinutes
+Clock.THours
+Clock.Milliseconds
+Clock.Seconds
+Clock.Minute
+Clock.Hour
+Clock.Day
+Clock.TimeInSeconds
+Clock.TimeInMinutes
+Clock.TimeInMilliseconds
+Clock.Set
+Clock.TReset
+Clock.Delay
+---------------
+   18 methods removed
+    0 objects removed
+  388 bytes saved
+--------------------------

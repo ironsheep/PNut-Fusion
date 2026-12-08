@@ -1,0 +1,183 @@
+Compiling...
+ir_reader_nec.spin
+Done.
+Program size is 476 bytes
+TYPE: 43   VALUE: 000000C8 (00000000)   NAME: _SML
+TYPE: 43   VALUE: 000001F4 (00000000)   NAME: _ESL
+TYPE: 43   VALUE: 00000025 (00000000)   NAME: _ZTH
+TYPE: 43   VALUE: 000003E8 (00000000)   NAME: _SON
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: _QSIZE
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: _QSM1
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: FIFO_FLUSH
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: FIFO_PUT
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: FIFO_GET
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: FIFO_GET_LASTVALID
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: FIFO_DEBUG
+TYPE: 53   VALUE: 00000007 (00000005)   NAME: RECEIVE_IR
+TYPE: 53   VALUE: 00000008 (00000005)   NAME: GET_CODE
+TYPE: 53   VALUE: 00000009 (00000005)   NAME: GET_PAIR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: LASTVALID
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: DEVICEID
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: REPEATLAG
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: REPEATMARK
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: IRPIN
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: HEAD
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: TAIL
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: FIFO
+TYPE: 45   VALUE: 00000015 (00000000)   NAME: LOCK
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: STACK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: REPEATDELAY
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MARKREPEAT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: COG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: HT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REPEATED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NPAIRS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: P
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ECHK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IRON
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: IROFF
+
+Distilled longs: 0
+
+OBJ bytes: 586
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 6C 00 CC 01 CC 01 0A 00 28 00 04 00 65 00 00 00   l.......(...e...
+0010- 76 00 04 00 A6 00 04 00 C8 00 00 00 CB 00 04 00   v...............
+0020- E1 00 08 00 29 01 10 00 94 01 08 00 64 89 58 68   ....).......d.Xh
+0030- A9 54 6C 89 56 70 0A 06 37 06 89 57 04 03 8A 57   .Tl.Vp..7..W...W
+0040- 18 88 58 3D D6 18 29 89 6B 88 6B 34 FC 0A 02 34   ..X=..).k.k4...4
+0050- 33 01 05 02 42 18 37 22 47 15 28 75 74 34 FC 0A   3...B.7"G.(ut4..
+0060- 05 88 6B 22 34 33 74 33 32 88 6B 2A 0A 02 04 79   ..k"43t32.k*...y
+0070- 8A 59 18 8A 5A 18 88 6B 2F 32 88 6B 2A 0A 02 04   .Y..Z..k/2.k*...
+0080- 79 88 59 88 5A ED 69 68 35 F9 0A 04 37 07 6A 4C   y.Y.Z.ih5...7.jL
+0090- 68 37 03 FE 0A 05 88 6B 2F 35 33 64 8A 59 AA 37   h7.....k/53d.Y.7
+00A0- 23 E8 99 5B 88 6B 2F 34 33 32 88 6B 2A 0A 02 04   #..[.k/432.k*...
+00B0- 79 88 59 88 5A FC 0A 05 88 6B 2F 34 33 8A 5A AA   y.Y.Z....k/43.Z.
+00C0- 37 23 E8 98 5B 65 88 6B 2F 64 33 32 40 33 32 88   7#..[e.k/d32@32.
+00D0- 6B 2A 0A 02 04 79 88 59 37 03 E3 88 5A EA 65 88   k*...y.Y7...Z.e.
+00E0- 6B 2F 64 33 32 00 05 08 65 64 37 1E FC 40 35 FB   k/d32...ed7..@5.
+00F0- F0 0A 17 6A 2E 68 88 56 FA 0A 0D 01 40 37 03 E2   ...j.h.V....@7..
+0100- 37 27 E8 88 57 EA 05 03 04 1F A8 54 0A 0D A8 54   7'..W......T...T
+0110- 64 37 2F E8 FB 0A 04 42 18 04 4A 01 64 37 03 E2   d7/....B..J.d7..
+0120- 37 27 E8 05 03 6A 18 64 41 04 FF B9 32 66 18 6E   7'...j.dA...2f.n
+0130- 18 35 88 58 F3 35 1B 00 05 09 69 68 37 03 E2 37   .5.X.5....ih7..7
+0140- 2F E8 38 C8 F9 0A 02 04 64 00 05 09 69 68 37 2F   /.8.....d...ih7/
+0150- E8 39 01 F4 FA 0A 28 64 35 FC 0A 03 37 1E 33 6C   .9....(d5...7.3l
+0160- 37 03 E2 37 27 E8 6C 38 18 E2 E7 37 27 E8 FC 71   7..7'.l8...7'..q
+0170- 64 37 04 FC 70 F0 0A 05 6C 37 37 E8 33 04 15 66   d7..p...l77.3..f
+0180- 2E 36 6E 42 68 37 2F E8 38 25 FA 0A 04 37 1E 6E   .6nBh7/.8%...7.n
+0190- 4A 04 FF B5 04 FF 96 32 66 18 6A 18 88 58 3D 92   J......2f.j..X=.
+01A0- 35 FC 0A 0D 66 2E 64 39 03 E8 FA 0A 02 04 02 04   5...f.d9........
+01B0- 6B 88 58 3D 92 36 FC 0A 0D 6A 2E 68 39 01 F4 FA   k.X=.6...j.h9...
+01C0- 0A 02 04 02 04 6B 64 37 03 E3 68 EA 33 32 00 00   .....kd7..h.32..
+01D0- E8 5F 53 4D 4C 10 C8 00 00 00 5F 45 53 4C 10 F4   ._SML....._ESL..
+01E0- 01 00 00 5F 5A 54 48 10 25 00 00 00 5F 53 4F 4E   ..._ZTH.%..._SON
+01F0- 10 E8 03 00 00 5F 51 53 49 5A 45 10 10 00 00 00   ....._QSIZE.....
+0200- 5F 51 53 4D 31 10 0F 00 00 00 49 4E 49 54 04 46   _QSM1.....INIT.F
+0210- 49 46 4F 5F 46 4C 55 53 48 00 46 49 46 4F 5F 50   IFO_FLUSH.FIFO_P
+0220- 55 54 01 46 49 46 4F 5F 47 45 54 00 46 49 46 4F   UT.FIFO_GET.FIFO
+0230- 5F 47 45 54 5F 4C 41 53 54 56 41 4C 49 44 00 46   _GET_LASTVALID.F
+0240- 49 46 4F 5F 44 45 42 55 47 00                     IFO_DEBUG.
+ ir_reader_nec.spin
+
+  Bob Belleville
+
+  This object receives input from an IR remote which
+  uses the 'NEC' 32 bit format and places valid keycodes
+  into a FiFo buffer.  Keycodes can then be removed and
+  used in an application.  This buffer is sized below
+  by the _qsize CON.  Unless the application goes off
+  for a very long time without calling fifo_get, 8 or
+  16 bytes is more than enough.
+
+  A single cog is used to watch for input.  A cog, a pin,
+  and a single lock bit must be available for this object
+  to function.
+
+  basic use is to:
+    import this object
+    init(pin, 0 or deviceID, repeatDelay, markRepeat)
+    key := fifo_get
+    if key == -1
+      there isn't any new key
+    else
+      use key to do some thing
+
+  see ir_reader_demo.spin for one example
+
+  to modify for another kind of remote protocol:
+    replace get_code/and perhaps get_pair
+    
+  see readme.pdf for more documentaton
+
+  2007/03/01 - derived ir_reader_nec_show.spin
+  2007/03/02 - added optional mark on repeated key codes
+
+
+Object "ir_reader_nec" Interface:
+
+PUB  init(pin, device, repeatdelay, markrepeat)
+PUB  fifo_flush
+PUB  fifo_put(code)
+PUB  fifo_get
+PUB  fifo_get_lastvalid
+PUB  fifo_debug
+
+Program:  115 Longs
+Variable: 27 Longs
+
+_______________________________________________
+PUB  init(pin, device, repeatdelay, markrepeat)
+
+  pin         - port A input pin where IR receiver module is wired
+  device      - 16 bit valid device code or 0 for any NEC device
+  repeatdelay - number of repeated input codes to skip before
+                adding last valid code to queue
+  markrepeat  - true to set high bit of repeated key codes else
+                not modified                
+
+  returns cog number if running or -1 if failed              
+  enqueue all valid keycodes
+
+_______________
+PUB  fifo_flush
+
+  empty or initialize ir remote input
+  first in first out queue
+
+___________________
+PUB  fifo_put(code)
+
+  if space is available insert code at head of
+  fifo and return true
+  else return false
+
+  (left public but be careful this is usually
+   only called by the input cog)
+
+_____________
+PUB  fifo_get
+
+  return next available code
+  or -1 if fifo empty
+
+_______________________
+PUB  fifo_get_lastvalid
+
+  return lastvalid long to see device gode
+
+_______________
+PUB  fifo_debug
+
+  return fifo head and tail indexes in a long

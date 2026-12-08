@@ -1,0 +1,4 @@
+top.spin(2:11) : error : Expected a constant, unary operator, or "("
+Line:
+  x = 1 + )
+Offending Item: )

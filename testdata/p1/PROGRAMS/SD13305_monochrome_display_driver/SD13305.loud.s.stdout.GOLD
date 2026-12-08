@@ -1,0 +1,44 @@
+CON, PIN_DISP_DATA_0, 0
+CON, PIN_DISP_A0, 8
+CON, PIN_DISP_WR, 9
+CON, PIN_DISP_RD, 10
+CON, conSet, 64
+CON, conScroll, 68
+CON, conCursorForm, 93
+CON, conCursorHdotScr, 90
+CON, conCursorAddress, 70
+CON, conCursorRight, 76
+CON, conCursorDown, 79
+CON, conOverlay, 91
+CON, conWrite, 66
+CON, conDisplayON, 89
+CON, conDisplayOFF, 88
+CON, conCharPerLine, 40
+PARAM, Init, NewCPUFrequ, 0, 0
+PUB, Init, 0, 1
+PARAM, ConsoleInit, YPos, 1, 0
+PUB, ConsoleInit, 1, 1
+PARAM, ConsoleWriteS, Text, 2, 0
+PARAM, ConsoleWriteS, Size, 2, 1
+PUB, ConsoleWriteS, 2, 2
+PARAM, ConsoleWriteCC, Text, 3, 0
+PUB, ConsoleWriteCC, 3, 1
+PARAM, WriteText, XPos, 4, 0
+PARAM, WriteText, YPos, 4, 1
+PARAM, WriteText, Text, 4, 2
+PUB, WriteText, 4, 3
+PARAM, WriteChar, XPos, 5, 0
+PARAM, WriteChar, YPos, 5, 1
+PARAM, WriteChar, Char, 5, 2
+PUB, WriteChar, 5, 3
+PUB, ClearText, 6, 0
+PARAM, SetPixel, XPos, 7, 0
+PARAM, SetPixel, YPos, 7, 1
+PARAM, SetPixel, Value, 7, 2
+PUB, SetPixel, 7, 3
+PUB, Refresh, 8, 0
+PUB, ClearGraphic, 9, 0
+PARAM, SendData, DataByte, 10, 0
+PUB, SendData, 10, 1
+PARAM, SetAddress, Adress, 11, 0
+PUB, SetAddress, 11, 1

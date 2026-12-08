@@ -1,0 +1,6 @@
+PARAM, Start, rpin, 0, 0
+PARAM, Start, lpin, 0, 1
+PUB, Start, 0, 2
+PUB, RESET, 1, 0
+PUB, ReadLeft, 2, 0
+PUB, ReadRight, 3, 0

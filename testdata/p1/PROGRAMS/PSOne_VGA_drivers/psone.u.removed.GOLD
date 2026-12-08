@@ -1,0 +1,47 @@
+Unused Method Elimination:
+Unused Methods:
+kbm.getkey
+kbm.newkey
+kbm.gotkey
+kbm.clearkeys
+kbm.keystate
+kbm.button
+kbm.abs_x
+kbm.abs_y
+kbm.abs_z
+kbm.delta_reset
+kbm.delta_z
+kbm.bound_limits
+kbm.bound_scales
+kbm.bound_preset
+kbm.bound_x
+kbm.bound_y
+kbm.bound_z
+kbm.bound
+pcFullDuplexSerial4FC.getCogID
+pcFullDuplexSerial4FC.rxflush
+pcFullDuplexSerial4FC.rxtime
+pcFullDuplexSerial4FC.txflush
+pcFullDuplexSerial4FC.strln
+pcFullDuplexSerial4FC.dec
+pcFullDuplexSerial4FC.decf
+pcFullDuplexSerial4FC.decx
+pcFullDuplexSerial4FC.decl
+pcFullDuplexSerial4FC.hex
+pcFullDuplexSerial4FC.ihex
+pcFullDuplexSerial4FC.bin
+pcFullDuplexSerial4FC.padchar
+pcFullDuplexSerial4FC.ibin
+pcFullDuplexSerial4FC.putc
+pcFullDuplexSerial4FC.newline
+pcFullDuplexSerial4FC.cls
+pcFullDuplexSerial4FC.getc
+config.GetI2C
+psone.ChangeColor
+psone.SetX
+psone.SetY
+---------------
+   40 methods removed
+    0 objects removed
+  760 bytes saved
+--------------------------

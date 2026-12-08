@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.Dec
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+---------------
+    3 methods removed
+    0 objects removed
+  152 bytes saved
+--------------------------

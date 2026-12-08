@@ -1,0 +1,10 @@
+PARAM, Init, addr, 0, 0
+PARAM, Init, i2c_scl, 0, 1
+PARAM, Init, i2c_sda, 0, 2
+PUB, Init, 0, 3
+PARAM, Mute, mut, 1, 0
+PUB, Mute, 1, 1
+PARAM, SetVolume, vol, 2, 0
+PUB, SetVolume, 2, 1
+PARAM, SetFrequency, freq, 3, 0
+PUB, SetFrequency, 3, 1

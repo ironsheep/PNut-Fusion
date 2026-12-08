@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+OneWire.reset
+OneWire.writeAddress
+OneWire.readAddress
+OneWire.writeByte
+OneWire.writeBits
+OneWire.readByte
+OneWire.readBits
+OneWire.search
+OneWire.crc8
+---------------
+    9 methods removed
+    0 objects removed
+  136 bytes saved
+--------------------------

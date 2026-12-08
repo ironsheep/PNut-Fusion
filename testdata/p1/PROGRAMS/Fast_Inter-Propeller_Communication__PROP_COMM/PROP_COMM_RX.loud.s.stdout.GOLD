@@ -1,0 +1,7 @@
+CON, BUFFER_SIZE, 512
+PARAM, recieve, pin, 0, 0
+PUB, recieve, 0, 1
+PUB, stop, 1, 0
+PUB, waitrx, 2, 0
+PARAM, waitrx_wd, watchdogms, 3, 0
+PUB, waitrx_wd, 3, 1

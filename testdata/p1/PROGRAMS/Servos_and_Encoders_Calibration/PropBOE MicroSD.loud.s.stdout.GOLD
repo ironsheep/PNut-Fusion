@@ -1,0 +1,128 @@
+CON, DO, 22
+CON, CLK, 23
+CON, DI, 24
+CON, CS, 25
+CON, CD, -1
+CON, WP, -1
+CON, rt1, -1
+CON, rt2, -1
+CON, rt3, -1
+CON, Disk_IO_Error, 1
+CON, Clock_IO_Error, 2
+CON, File_System_Corrupted, 3
+CON, File_System_Unsupported, 4
+CON, Card_Not_Detected, 5
+CON, Card_Write_Protected, 6
+CON, Disk_May_Be_Full, 7
+CON, Directory_Full, 8
+CON, Expected_An_Entry, 9
+CON, Expected_A_Directory, 10
+CON, Entry_Not_Accessible, 11
+CON, Entry_Not_Modifiable, 12
+CON, Entry_Not_Found, 13
+CON, Entry_Already_Exist, 14
+CON, Directory_Link_Missing, 15
+CON, Directory_Not_Empty, 16
+CON, Not_A_Directory, 17
+CON, Not_A_File, 18
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PARAM, Mount, partition, 2, 0
+PUB, Mount, 2, 1
+PUB, Unmount, 3, 0
+PARAM, Run, filePathName, 4, 0
+PUB, Run, 4, 1
+PARAM, FileNew, nameStr, 5, 0
+PUB, FileNew, 5, 1
+PARAM, FileOpen, nameStr, 6, 0
+PARAM, FileOpen, mode, 6, 1
+PUB, FileOpen, 6, 2
+PUB, FileClose, 7, 0
+PARAM, FileDelete, nameStr, 8, 0
+PUB, FileDelete, 8, 1
+PUB, ReadByte, 9, 0
+PUB, ReadWord, 10, 0
+PUB, ReadLong, 11, 0
+PARAM, ReadString, arrayAddr, 12, 0
+PARAM, ReadString, maxLenth, 12, 1
+PUB, ReadString, 12, 2
+PARAM, ReadData, arrayAddress, 13, 0
+PARAM, ReadData, byteCnt, 13, 1
+PUB, ReadData, 13, 2
+PARAM, WriteByte, value, 14, 0
+PUB, WriteByte, 14, 1
+PARAM, WriteWord, value, 15, 0
+PUB, WriteWord, 15, 1
+PARAM, WriteLong, value, 16, 0
+PUB, WriteLong, 16, 1
+PARAM, WriteStr, strPtr, 17, 0
+PUB, WriteStr, 17, 1
+PARAM, WriteData, arrayAddr, 18, 0
+PARAM, WriteData, count, 18, 1
+PUB, WriteData, 18, 2
+PUB, FlushBuffer, 19, 0
+PARAM, WriteDec, integer, 20, 0
+PUB, WriteDec, 20, 1
+PARAM, WriteHex, integer, 21, 0
+PUB, WriteHex, 21, 1
+PUB, Display, 22, 0
+PUB, NoDisplay, 23, 0
+PUB, DisplayText, 24, 0
+PUB, FileSize, 25, 0
+PUB, FindCursor, 26, 0
+PARAM, PlaceCursor, location, 27, 0
+PUB, PlaceCursor, 27, 1
+PARAM, Format, partition, 28, 0
+PUB, Format, 28, 1
+PARAM, SetFolder, pathName, 29, 0
+PUB, SetFolder, 29, 1
+PARAM, DeleteFolder, pathName, 30, 0
+PUB, DeleteFolder, 30, 1
+PARAM, Attributes, pathName, 31, 0
+PARAM, Attributes, attributeString, 31, 1
+PUB, Attributes, 31, 2
+PARAM, Move, oldPathName, 32, 0
+PARAM, Move, newPathName, 32, 1
+PUB, Move, 32, 2
+PARAM, FolderNew, pathStr, 33, 0
+PUB, FolderNew, 33, 1
+PARAM, ListFiles, mode, 34, 0
+PUB, ListFiles, 34, 1
+PARAM, LoadFileInfo, pathName, 35, 0
+PUB, LoadFileInfo, 35, 1
+PARAM, NextFileInfo, mode, 36, 0
+PUB, NextFileInfo, 36, 1
+PUB, ListName, 37, 0
+PUB, Size, 38, 0
+PUB, IsReadOnly, 39, 0
+PUB, IsHidden, 40, 0
+PUB, IsSystem, 41, 0
+PUB, IsFolder, 42, 0
+PUB, IsArchive, 43, 0
+PUB, DiskSignature, 44, 0
+PUB, VolumeId, 45, 0
+PUB, VolumeLabel, 46, 0
+PUB, SectorBytes, 47, 0
+PUB, ClustorSectors, 48, 0
+PUB, PartitionSectors, 49, 0
+PUB, PartitionClustors, 50, 0
+PARAM, SectorsUsed, mode, 51, 0
+PUB, SectorsUsed, 51, 1
+PARAM, SectorsFree, mode, 52, 0
+PUB, SectorsFree, 52, 1
+PUB, IsMounted, 53, 0
+PUB, IsWriteProtected, 54, 0
+PUB, CardNotDetected, 55, 0
+PUB, SecondCreated, 56, 0
+PUB, MinuteCreated, 57, 0
+PUB, DayCreated, 58, 0
+PUB, MonthCreated, 59, 0
+PUB, YearCreated, 60, 0
+PUB, DayAccessed, 61, 0
+PUB, MonthAccessed, 62, 0
+PUB, YearAccesssed, 63, 0
+PUB, SecondModified, 64, 0
+PUB, MinuteModified, 65, 0
+PUB, DayModified, 66, 0
+PUB, MonthModified, 67, 0
+PUB, YearModified, 68, 0

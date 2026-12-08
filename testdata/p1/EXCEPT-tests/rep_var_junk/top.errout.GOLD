@@ -1,0 +1,4 @@
+top.spin(2:24) : error : Expected STEP or end of line
+Line:
+  repeat x from 1 to 5 7
+Offending Item: 7

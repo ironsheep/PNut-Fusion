@@ -1,0 +1,107 @@
+Compiling...
+PASM 13a - Message table.spin
+Done.
+Program size is 248 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: TX_PIN
+TYPE: 43   VALUE: 00002580 (00000000)   NAME: BAUD
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 48   VALUE: 00000008 (00000000)   NAME: MESSAGE_TABLE
+TYPE: 48   VALUE: 0000000C (00000004)   NAME: MESSAGE_1
+TYPE: 48   VALUE: 0000001F (00000017)   NAME: MESSAGE_2
+TYPE: 48   VALUE: 00000034 (0000002c)   NAME: MESSAGE_3
+TYPE: 48   VALUE: 0000004B (00000043)   NAME: MESSAGE_4
+TYPE: 4A   VALUE: 00000064 (00000000)   NAME: MESSAGE_TABLE_EXAMPLE
+TYPE: 4A   VALUE: 0000006C (00000008)   NAME: MAIN_LOOP
+TYPE: 4A   VALUE: 00000070 (0000000c)   NAME: LOOP
+TYPE: 4A   VALUE: 00000088 (00000024)   NAME: READ_MESSAGE
+TYPE: 4A   VALUE: 00000098 (00000034)   NAME: LOOP	
+TYPE: 4A   VALUE: 000000AC (00000048)   NAME: READ_MESSAGE_RET
+TYPE: 4A   VALUE: 000000B0 (0000004c)   NAME: UART_TRANSMIT
+TYPE: 4A   VALUE: 000000C4 (00000060)   NAME: LOOP
+TYPE: 4A   VALUE: 000000D4 (00000070)   NAME: UART_TRANSMIT_RET
+TYPE: 4A   VALUE: 000000D8 (00000074)   NAME: TX_MASK
+TYPE: 4A   VALUE: 000000DC (00000078)   NAME: BIT_DELAY
+TYPE: 4B   VALUE: 000000E0 (0000007c)   NAME: MESSAGE_ADDRESS
+TYPE: 4B   VALUE: 000000E0 (00000080)   NAME: UART_BYTE
+TYPE: 4B   VALUE: 000000E0 (00000084)   NAME: BIT_COUNTER
+TYPE: 4B   VALUE: 000000E0 (00000088)   NAME: INDEX
+TYPE: 4B   VALUE: 000000E0 (0000008c)   NAME: ADDRESS
+TYPE: 4B   VALUE: 000000E0 (00000090)   NAME: LOOP_COUNTER
+
+Distilled longs: 0
+
+OBJ bytes: 288
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 00 00 E8 00 E8 00 02 00 E0 00 00 00 0C 1F 34 4B   ..............4K
+0010- 54 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 20   This is message 
+0020- 31 0D 00 54 68 69 73 20 69 73 20 6D 65 73 73 61   1..This is messa
+0030- 67 65 20 74 77 6F 0D 00 54 68 69 73 20 69 73 20   ge two..This is 
+0040- 6D 65 73 73 61 67 65 20 74 68 72 65 65 0D 00 54   message three..T
+0050- 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 20 66   his is message f
+0060- 6F 75 72 0D 00 00 00 00 1D EC BF 68 1D E8 BF 68   our........h...h
+0070- 00 48 FC A0 24 44 BC A0 09 24 FC 5C 01 48 FC 80   .H..$D...$.\.H..
+0080- 03 48 7C 86 03 00 54 5C 02 00 7C 5C F0 47 BC A0   .H|...T\..|\.G..
+0090- 22 46 BC 80 23 46 BC 00 10 46 FC 80 23 40 BC 02   "F..#F...F..#@..
+00A0- 12 00 28 5C 13 38 FC 5C 01 46 FC 80 0D 00 7C 5C   ..(\.8.\.F....|\
+00B0- 00 00 7C 5C 00 41 FC 68 01 40 FC 2C 0A 42 FC A0   ..|\.A.h.@.,.B..
+00C0- 1E E2 BF A0 F1 E3 BF 80 01 40 FC 29 1D E8 BF 70   .........@.)...p
+00D0- 1E E2 BF F8 18 42 FC E4 00 00 7C 5C 00 00 00 40   .....B....|\...@
+00E0- 8D 20 00 00 34 C7 64 87 08 2C 32 00 36 5F 43 4C   . ..4.d..,2.6_CL
+00F0- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+0100- 45 51 10 40 4B 4C 00 54 58 5F 50 49 4E 10 1E 00   EQ.@KL.TX_PIN...
+0110- 00 00 42 41 55 44 10 80 25 00 00 4D 41 49 4E 00   ..BAUD..%..MAIN.
+Ÿ 
+  ‘ PASM 13a - Using a message table - Stand-alone routine  ‘
+  ‘ Author: Chris Gadd                                      ‘ 
+  ‘ Copyright (c) 2012 Chris Gadd                           ‘ 
+  ‘ See end of file for terms of use.                       ‘ 
+  œ 
+
+  A lookup table is fine when all of the elements have the same length, but it gets a bit more complicated with elements of
+   varying lengths as you can't simply add a single offset to reach the right start address.
+
+  One method looked at in this routine uses the lookup table to store the start address of each message
+   That message address is retrieved by adding an index representing the message number to the base address of the lookup table
+
+   Run on its own, any program has a base address of $10, but varies if it is included as an object in another program.
+   
+    mov     Table_address,par                     ' par contains the address of the Message_table
+    add     Table_address,index                   ' index is the message number (starting from 0)
+    rdbyte  Message_address,Table_address         ' Retrieve the message address from the message table
+    add     Message_address,#$10                  ' Add an offset to get past the reserved bytes
+  :Loop
+    rdbyte  Message_character,Message_address     ' Retrieve the first character of the message, increment Message_address to read the rest
+    call    #Display_character
+    add     Message_address,#1
+    jmp     #:Loop
+
+Object "PASM 13a - Message table" Interface:
+
+PUB  Main
+
+Program:  58 Longs
+Variable: 0 Longs
+
+_________
+PUB  Main
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

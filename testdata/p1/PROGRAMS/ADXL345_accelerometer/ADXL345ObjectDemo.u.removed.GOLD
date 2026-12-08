@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Objects:
+FloatString
+Unused Methods:
+FullDuplexSerialPlus.rxflush
+FullDuplexSerialPlus.rxtime
+FullDuplexSerialPlus.getstr
+FullDuplexSerialPlus.GetDec
+FullDuplexSerialPlus.StrToDec
+FullDuplexSerialPlus.bin
+FullDuplexSerialPlus.GetBin
+FullDuplexSerialPlus.StrToBin
+FullDuplexSerialPlus.hex
+FullDuplexSerialPlus.GetHex
+FullDuplexSerialPlus.StrToHex
+---------------
+   11 methods removed
+    1 objects removed
+ 1808 bytes saved
+--------------------------

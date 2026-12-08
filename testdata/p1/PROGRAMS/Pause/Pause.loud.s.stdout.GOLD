@@ -1,0 +1,4 @@
+CON, cntMin, 400
+PUB, Start, 0, 0
+PARAM, Pause, dur, 1, 0
+PUB, Pause, 1, 1

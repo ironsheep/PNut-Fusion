@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+uPD161704A-spi.Start
+uPD161704A-spi.Synch
+uPD161704A-spi.ClearScreen
+uPD161704A-spi.DrawDot
+uPD161704A-spi.DrawLine
+uPD161704A-spi.DrawChar
+uPD161704A-spi.DrawCharSmall
+uPD161704A-spi.DrawString
+uPD161704A-spi.DrawStringSmall
+uPD161704A-spi.DrawRect
+uPD161704A-spi.SetColours
+---------------
+   11 methods removed
+    0 objects removed
+  276 bytes saved
+--------------------------

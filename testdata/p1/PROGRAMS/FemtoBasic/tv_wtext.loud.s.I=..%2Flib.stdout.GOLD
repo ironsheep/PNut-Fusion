@@ -1,0 +1,44 @@
+CON, cols, 40
+CON, rows, 13
+CON, screensize, 520
+CON, tv_count, 14
+CON, ZAP_COLOR, 1790
+CON, ZAP_CHAR, -1279
+CON, ClrWin, 0
+CON, Home, 1
+CON, MoveXY, 2
+CON, CursLt, 3
+CON, CursRt, 4
+CON, CursUp, 5
+CON, CursDn, 6
+CON, Color, 7
+CON, Bsp, 8
+CON, Tab, 9
+CON, Lf, 10
+CON, ClrEol, 11
+CON, ClrEow, 12
+CON, Cr, 13
+CON, MoveX, 14
+CON, MoveY, 15
+CON, SetWin, 16
+CON, UseWin, 17
+CON, SetColor, 18
+CON, WinColor, 23
+CON, EscChr, 31
+CON, Alt00, 255
+CON, ClrScr, 255
+PARAM, start, basepin, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PARAM, str, stringptr, 2, 0
+PUB, str, 2, 1
+PARAM, dec, value, 3, 0
+PUB, dec, 3, 1
+PARAM, hex, value, 4, 0
+PARAM, hex, digits, 4, 1
+PUB, hex, 4, 2
+PARAM, bin, value, 5, 0
+PARAM, bin, digits, 5, 1
+PUB, bin, 5, 2
+PARAM, out, c, 6, 0
+PUB, out, 6, 1

@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+fds1.rxflush
+fds1.rxcheck
+fds1.rxtime
+fds1.rx
+fds1.tx
+fds1.str
+fds1.dec
+fds1.hex
+fds1.bin
+---------------
+    9 methods removed
+    0 objects removed
+  304 bytes saved
+--------------------------

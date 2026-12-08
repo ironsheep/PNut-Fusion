@@ -1,0 +1,189 @@
+Compiling...
+FDS_sgf.spin
+Done.
+Program size is 532 bytes
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: GET
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: GET_STOP
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: PUT
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: TX_STATUS
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: RX_STATE
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: TX_STATE
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: ADDR_RX_CNT
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: RX_MAX
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: RX_PTR
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: TX_CNT
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: TX_PTR
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: RX_PIN
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: TX_PIN
+TYPE: 47   VALUE: 00000028 (00000000)   NAME: CTS_PIN
+TYPE: 47   VALUE: 0000002C (00000000)   NAME: RXTX_MODE
+TYPE: 47   VALUE: 00000030 (00000000)   NAME: BIT_TICKS
+TYPE: 4A   VALUE: 0000001C (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000074 (00000058)   NAME: RECEIVE
+TYPE: 4A   VALUE: 00000094 (00000078)   NAME: BIT
+TYPE: 4A   VALUE: 00000098 (0000007c)   NAME: WAIT
+TYPE: 4A   VALUE: 00000100 (000000e4)   NAME: STORE
+TYPE: 4A   VALUE: 00000124 (00000108)   NAME: TRANSMIT
+TYPE: 4A   VALUE: 0000014C (00000130)   NAME: GETNEXT
+TYPE: 4A   VALUE: 00000170 (00000154)   NAME: BIT
+TYPE: 4A   VALUE: 0000018C (00000170)   NAME: WAIT
+TYPE: 4B   VALUE: 000001BC (000001a0)   NAME: T1
+TYPE: 4B   VALUE: 000001BC (000001a4)   NAME: T2
+TYPE: 4B   VALUE: 000001BC (000001a8)   NAME: RXTXMODE
+TYPE: 4B   VALUE: 000001BC (000001ac)   NAME: BITTICKS
+TYPE: 4B   VALUE: 000001BC (000001b0)   NAME: RXMASK
+TYPE: 4B   VALUE: 000001BC (000001b4)   NAME: RXDATA
+TYPE: 4B   VALUE: 000001BC (000001b8)   NAME: RXBITS
+TYPE: 4B   VALUE: 000001BC (000001bc)   NAME: RXCNT
+TYPE: 4B   VALUE: 000001BC (000001c0)   NAME: RXCODE
+TYPE: 4B   VALUE: 000001BC (000001c4)   NAME: RXACNT
+TYPE: 4B   VALUE: 000001BC (000001c8)   NAME: RXCCNT
+TYPE: 4B   VALUE: 000001BC (000001cc)   NAME: RXMAX
+TYPE: 4B   VALUE: 000001BC (000001d0)   NAME: RXPTR
+TYPE: 4B   VALUE: 000001BC (000001d4)   NAME: TXMASK
+TYPE: 4B   VALUE: 000001BC (000001d8)   NAME: TXDATA
+TYPE: 4B   VALUE: 000001BC (000001dc)   NAME: TXBITS
+TYPE: 4B   VALUE: 000001BC (000001e0)   NAME: TXCNT
+TYPE: 4B   VALUE: 000001BC (000001e4)   NAME: TXCODE
+TYPE: 4B   VALUE: 000001BC (000001e8)   NAME: TXBC
+TYPE: 4B   VALUE: 000001BC (000001ec)   NAME: TXPTR
+TYPE: 4B   VALUE: 000001BC (000001f0)   NAME: CTSMASK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CTSPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BAUDRATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR_CNT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MAX_CNT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDR_BUFF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ADDR_PTR
+
+Distilled longs: 0
+
+OBJ bytes: 559
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 34 00 04 02 04 02 07 00 BC 01 00 00 D6 01 00 00   4...............
+0010- E4 01 00 00 F0 01 00 00 F3 01 00 00 00 02 00 00   ................
+0020- F0 D1 BC A0 1C D0 FC 80 68 D2 BC 08 01 D8 FC A0   ........h.......
+0030- 69 D8 BC 2C 04 D0 FC 80 68 D2 BC 08 01 EA FC A0   i..,....h.......
+0040- 69 EA BC 2C 04 D0 FC 80 68 D2 BC 08 01 F8 FC A0   i..,....h.......
+0050- 69 F8 BC 2C 04 D0 FC 80 68 D4 BC 08 04 D0 FC 80   i..,....h.......
+0060- 68 D6 BC 08 04 D4 7C 62 02 D4 7C 61 75 E8 9B 68   h.....|b..|au..h
+0070- 75 EC AB 68 42 F2 FC A0 79 E0 BC 5C 01 D4 7C 62   u..hB...y..\..|b
+0080- F2 D9 3C 61 16 00 64 5C 09 DC FC A0 6B DE BC A0   ..<a..d\....k...
+0090- 01 DE FC 28 F1 DF BC 80 6B DE BC 80 79 E0 BC 5C   ...(....k...y..\
+00A0- 6F D0 BC A0 F1 D1 BC 84 00 D0 7C C1 1F 00 4C 5C   o.........|...L\
+00B0- F2 D9 3C 61 01 DA FC 30 1E DC FC E4 17 DA FC 28   ..<a...0.......(
+00C0- FF DA FC 60 01 D4 7C 62 FF DA D4 6C F0 D3 BC 08   ...`..|b...l....
+00D0- 01 D2 7C 87 16 00 70 5C 39 00 68 5C F0 D1 BC A0   ..|...p\9.h\....
+00E0- 01 D2 FC A0 68 D2 3C 08 08 D0 FC 80 68 E2 BC 08   ....h.<.....h...
+00F0- 04 D0 FC 80 68 E6 BC 08 04 D0 FC 80 68 E8 BC 08   ....h.......h...
+0100- 00 E4 FC A0 73 E4 3C 85 16 00 4C 5C 74 DA 3C 00   ....s.<...L\t.<.
+0110- 01 E8 FC 80 01 E4 FC 80 71 D2 BC 08 01 D2 FC 80   ........q.......
+0120- 71 D2 3C 08 16 00 7C 5C 70 F2 BC 5C F0 D1 BC A0   q.<...|\p..\....
+0130- 04 D0 FC 80 68 D2 BC 08 01 D2 7C 62 42 00 68 5C   ....h.....|bB.h\
+0140- 10 D0 FC 80 68 F4 BC 08 04 D0 FC 80 68 F6 BC 08   ....h.......h...
+0150- 70 F2 BC 5C F2 F9 3C 62 4C 00 54 5C 7B EC BC 00   p..\..<bL.T\{...
+0160- 01 F6 FC 80 00 ED FC 68 01 EC FC 2C 0A EE FC A0   .......h...,....
+0170- F1 F1 BC A0 04 D4 7C 62 02 D4 7C 61 01 EC E0 6C   ......|b..|a...l
+0180- 01 EC FC 29 75 E8 AB 70 75 EC 97 74 6B F0 BC 80   ...)u..pu..tk...
+0190- 70 F2 BC 5C 78 D0 BC A0 F1 D1 BC 84 00 D0 7C C1   p..\x.........|.
+01A0- 5C 00 4C 5C 55 EE FC E4 4C F4 FC E4 F0 D1 BC A0   \.L\U...L.......
+01B0- 04 D0 FC 80 00 D2 FC A0 68 D2 3C 08 42 00 7C 5C   ........h.<.B.|\
+01C0- 01 05 02 CB 20 67 37 01 1E 35 C0 74 F6 C9 30 34   .... g7..5.t..04
+01D0- C7 1C 47 28 36 EC 42 80 61 32 40 0A 05 42 98 36   ..G(6.B.a2@..B.6
+01E0- ED 21 47 35 37 00 1A 32 4F 67 37 21 1E 64 C2 18   .!G57..2Og7!.d..
+01F0- 37 00 45 32 46 18 32 48 0A 02 04 7B 5B 67 37 00   7.E2F.2H...{[g7.
+0200- 1E 36 49 32 48 33 32 00 48 53 54 41 52 54 05 53   .6I2H32.HSTART.S
+0210- 54 4F 50 00 47 45 54 03 47 45 54 5F 53 54 4F 50   TOP.GET.GET_STOP
+0220- 00 50 55 54 02 54 58 5F 53 54 41 54 55 53 00      .PUT.TX_STATUS.
+ FDS_sgf.spin
+
+  From FullDuplexSerial.spin
+
+  Bob Belleville
+
+  2007/03/13 - begin modifications
+  2007/03/14 - functional
+  2007/11/13 - attempt to get CTS to control transmit
+               seems to work
+
+  FullDuplexSerial is essentially byte oriented.  When
+  communicating with high speed devices the buffers
+  will fill and data will be lost.  At high baud rates
+  spin programs are not fast enough to fill or clear the
+  buffers.
+
+  This modification is built to support communication
+  with the Parallax #27937 memory stick datalogger.
+  
+  Perhaps other devices will also find this design useful.
+
+  'sg' indicates scatter-gather. The serial transmitter
+  here is designed to take a string of n bytes and send
+  them as quickly as possible.  Strings from
+  the calling program don't have to be moved before
+  transmission --- gather.  The receiver is designed
+  to place bytes into the calling program's buffer
+  directly also eliminating a move --- scatter.
+
+************************************
+*  Full-Duplex Serial Driver v1.1  *
+*  (C) 2006 Parallax, Inc.         *
+************************************
+
+Object "FDS_sgf" Interface:
+
+PUB  start(rxpin, txpin, ctspin, mode, baudrate) : 
+PUB  stop
+PUB  get(addr_cnt, max_cnt, addr_buff)
+PUB  get_stop
+PUB  put(n, addr_ptr)
+PUB  tx_status
+
+Program:  129 Longs
+Variable: 13 Longs
+
+___________________________________________________
+PUB  start(rxpin, txpin, ctspin, mode, baudrate) : 
+
+ Start serial driver - starts a cog
+ returns false if no cog available
+
+ mode bit 0 = invert rx
+ mode bit 1 = invert tx
+ mode bit 2 = open-drain/source tx
+ mode bit 3 = ignore tx echo on rx
+
+_________
+PUB  stop
+
+ Stop serial driver - frees a cog
+
+______________________________________
+PUB  get(addr_cnt, max_cnt, addr_buff)
+
+ Start the receiver
+
+_____________
+PUB  get_stop
+
+ idle the receiver
+
+_____________________
+PUB  put(n, addr_ptr)
+
+ transmit n bytes from addr_ptr
+
+______________
+PUB  tx_status
+
+ returns state of tx busy bit

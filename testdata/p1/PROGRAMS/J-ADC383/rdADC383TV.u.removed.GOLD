@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+TV_text.stop
+TV_text.hex
+TV_text.bin
+---------------
+    3 methods removed
+    0 objects removed
+   80 bytes saved
+--------------------------

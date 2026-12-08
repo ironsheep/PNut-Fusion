@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+Keyboard.start
+Keyboard.present
+Keyboard.key
+Keyboard.getkey
+Keyboard.newkey
+Keyboard.gotkey
+Keyboard.clearkeys
+Keyboard.keystate
+VGA_1024.bin
+VGA_1024.binFP
+VGA_1024.color
+VGA_1024.rowcolor
+VGA_1024.rowtextcolor
+VGA_1024.screentextcolor
+VGA_1024.cursloc
+VGA_1024.dec
+VGA_1024.getkey
+VGA_1024.hex
+VGA_1024.out
+VGA_1024.str
+VGA_1024.newline
+---------------
+   21 methods removed
+    0 objects removed
+ 1172 bytes saved
+--------------------------

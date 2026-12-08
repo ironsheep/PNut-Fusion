@@ -1,0 +1,23 @@
+CON, VIDEO_BASE_PIN, 12
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, MAX_BUFFER_SIZE, 16
+PUB, Main, 0, 0
+PARAM, ShowBuffer, dataptr, 1, 0
+PARAM, ShowBuffer, len, 1, 1
+PUB, ShowBuffer, 1, 2
+PARAM, ComputeCRC32, dataptr, 2, 0
+PARAM, ComputeCRC32, len, 2, 1
+PUB, ComputeCRC32, 2, 2
+PARAM, ComputeCCITT16, dataptr, 3, 0
+PARAM, ComputeCCITT16, len, 3, 1
+PUB, ComputeCCITT16, 3, 2
+PARAM, ComputeCCITT16Init0, dataptr, 4, 0
+PARAM, ComputeCCITT16Init0, len, 4, 1
+PUB, ComputeCCITT16Init0, 4, 2
+PARAM, ComputeXMODEM, dataptr, 5, 0
+PARAM, ComputeXMODEM, len, 5, 1
+PUB, ComputeXMODEM, 5, 2
+PARAM, ComputeCRC16, dataptr, 6, 0
+PARAM, ComputeCRC16, len, 6, 1
+PUB, ComputeCRC16, 6, 2

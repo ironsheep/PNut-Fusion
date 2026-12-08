@@ -1,0 +1,42 @@
+CON, DIFF, 1
+CON, RESET, 4
+CON, OUTOFWAV, 8
+CON, PDOWN, 16
+CON, TESTS, 32
+CON, STREAM, 64
+CON, PLUSV, 128
+CON, DACT, 256
+CON, SDIORD, 512
+CON, SDISHARE, 1024
+CON, SDINEW, 2048
+CON, ADPCM, 4096
+CON, ADPCM_HP, 8192
+PARAM, Start, MOSIPin, 0, 0
+PARAM, Start, MISOPin, 0, 1
+PARAM, Start, CLKPin, 0, 2
+PARAM, Start, CSPin, 0, 3
+PARAM, Start, DCSPin, 0, 4
+PUB, Start, 0, 5
+PARAM, WriteDataBuffer, OutputDataAddr, 1, 0
+PUB, WriteDataBuffer, 1, 1
+PARAM, WriteDataByte, OutputData, 2, 0
+PUB, WriteDataByte, 2, 1
+PARAM, SetBassBoost, Value, 3, 0
+PUB, SetBassBoost, 3, 1
+PARAM, SetFreqLimit, Value, 4, 0
+PUB, SetFreqLimit, 4, 1
+PARAM, SetVolume, NewVol, 5, 0
+PARAM, SetVolume, CurrBalance, 5, 1
+PUB, SetVolume, 5, 2
+PUB, Volume, 6, 0
+PARAM, Mode, Bit, 7, 0
+PUB, Mode, 7, 1
+PARAM, SetMode, Bit, 8, 0
+PARAM, SetMode, Value, 8, 1
+PUB, SetMode, 8, 2
+PARAM, ReadReg, CurrRegName, 9, 0
+PUB, ReadReg, 9, 1
+PARAM, WriteReg, CurrRegName, 10, 0
+PARAM, WriteReg, CurrRegValue, 10, 1
+PUB, WriteReg, 10, 2
+PUB, stop, 11, 0

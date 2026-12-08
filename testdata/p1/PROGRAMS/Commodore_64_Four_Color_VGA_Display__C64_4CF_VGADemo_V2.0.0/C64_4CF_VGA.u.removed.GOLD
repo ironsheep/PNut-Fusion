@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+C64_4CF_VGA.Str
+C64_4CF_VGA.Pos
+C64_4CF_VGA.GetX
+C64_4CF_VGA.GetY
+C64_4CF_VGA.Cursor
+C64_4CF_VGA.Clear
+C64_4CF_VGA.Pixel
+C64_4CF_VGA.Line
+C64_4CF_VGA.LineTo
+C64_4CF_VGA.FrameCount
+C64_4CF_VGA.Color
+C64_4CF_VGA.Start
+C64_4CF_VGA.Stop
+---------------
+   13 methods removed
+    0 objects removed
+  428 bytes saved
+--------------------------

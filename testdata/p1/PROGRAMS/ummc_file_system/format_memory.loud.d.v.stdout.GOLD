@@ -1,0 +1,148 @@
+Compiling...
+format_memory.spin
+Done.
+Program size is 276 bytes
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: PBYTE
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: PBIN
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: PSTRZ
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: PSTRN
+TYPE: 53   VALUE: 00000305 (00000004)   NAME: PHEX
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: PDEC
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: PCOMMA
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: PSPACE
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: PEOL
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: NULL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: A
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STZ
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+
+Distilled longs: 0
+
+OBJ bytes: 322
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 04 01 04 01 0B 00 2C 00 00 00 33 00 00 00   ........,...3...
+0010- 42 00 04 00 52 00 00 00 61 00 00 00 8A 00 04 00   B...R...a.......
+0020- CA 00 00 00 D2 00 00 00 DA 00 00 00 FA 00 00 00   ................
+0030- 68 66 AE 81 64 33 32 6E BE 0A 08 6A AE 80 66 AE   hf..d32n...j..f.
+0040- 81 04 74 64 33 32 6A AE 80 6E 80 0A 06 6C 66 AE   ..td32j..n...lf.
+0050- 81 04 73 64 33 32 6E BE 0A 08 6A AE 80 66 AE 81   ..sd32n...j..f..
+0060- 04 74 64 33 32 37 02 6C ED 37 00 E3 6A 43 6C 08   .td327.l.7..jCl.
+0070- 1A 35 38 82 37 01 6A C1 37 23 E8 38 30 38 39 12   .58.7.j.7#.8089.
+0080- 38 41 38 46 12 0F 66 AE 81 09 66 64 33 32 68 35   8A8F..f...fd32h5
+0090- F9 0A 07 6A 46 38 2D 66 AE 81 3B 3B 9A CA 00 6D   ...jF8-f..;;...m
+00A0- 38 0A 08 27 68 6C FE 0A 10 68 6C F6 38 30 EC 66   8..'hl...hl.80.f
+00B0- AE 81 6C 6A 57 62 1C 04 0C 60 6C 36 FC F2 0A 05   ..ljWb...`l6....
+00C0- 38 30 66 AE 81 38 0A 6E 56 09 59 64 33 32 38 2C   80f..8.nV.Yd328,
+00D0- 66 AE 81 64 33 32 37 04 66 AE 81 64 33 32 68 35   f..d327.f..d32h5
+00E0- FC 68 37 00 FC F2 0A 05 38 0D 66 AE 81 68 35 FC   .h7.....8.f..h5.
+00F0- 68 36 FC F2 0A 05 38 0A 66 AE 81 64 33 32 66 AE   h6....8.f..d32f.
+0100- 82 18 64 33 32 00 00 00 10 50 42 59 54 45 02 50   ..d32....PBYTE.P
+0110- 42 49 4E 03 50 53 54 52 5A 02 50 53 54 52 4E 03   BIN.PSTRZ.PSTRN.
+0120- 50 48 45 58 03 50 44 45 43 02 50 43 4F 4D 4D 41   PHEX.PDEC.PCOMMA
+0130- 01 50 53 50 41 43 45 01 50 45 4F 4C 02 4E 55 4C   .PSPACE.PEOL.NUL
+0140- 4C 01                                             L.
+ format_memory.spin
+
+  Bob Belleville
+
+  2007/03/20 - separated to this module
+  
+  p* memory format methods
+
+  These methods take a pointer to a byte location in hub
+  memory and other data.  Data is then formatted into a
+  stream of bytes starting at p.  An updated p is returned.
+  
+
+Object "format_memory" Interface:
+
+PUB  pbyte(p, c)
+PUB  pbin(p, a, n)
+PUB  pstrz(p, stz)
+PUB  pstrn(p, stn, n)
+PUB  phex(p, value, digits)
+PUB  pdec(p, value)
+PUB  pcomma(p)
+PUB  pspace(p)
+PUB  peol(p, type)
+PUB  null(p)
+
+Program:  65 Longs
+Variable: 0 Longs
+
+________________
+PUB  pbyte(p, c)
+
+  single byte - one byte from c copied to p
+
+__________________
+PUB  pbin(p, a, n)
+
+  binary output - n bytes at a copied to p
+
+__________________
+PUB  pstrz(p, stz)
+
+  zero terminated string copied up to the null
+    but null not copied
+
+_____________________
+PUB  pstrn(p, stn, n)
+
+  n bytes starting at stn are copied to p (identical to pbin)
+
+___________________________
+PUB  phex(p, value, digits)
+
+  value as hex text with so many digits
+
+___________________
+PUB  pdec(p, value)
+
+  value as decimal text
+
+______________
+PUB  pcomma(p)
+
+  add a ,
+
+______________
+PUB  pspace(p)
+
+  add a space
+
+__________________
+PUB  peol(p, type)
+
+  add an end of line type:
+  0     crlf
+  1     lf
+  2     cr
+  other add do nothing
+
+____________
+PUB  null(p)
+
+  add a zero

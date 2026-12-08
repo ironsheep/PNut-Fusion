@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+ADS1118.ReadTempV
+ADS1118.Nread
+ADS1118.dbug
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+---------------
+    7 methods removed
+    0 objects removed
+  288 bytes saved
+--------------------------

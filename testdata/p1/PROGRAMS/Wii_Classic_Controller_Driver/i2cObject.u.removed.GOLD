@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+i2cObject.Stop
+i2cObject.getLastAckBit
+i2cObject.init
+i2cObject.getError
+i2cObject.clearError
+i2cObject.isStarted
+i2cObject.testBus
+i2cObject.devicePresent
+i2cObject.readLocation
+i2cObject.writeLocation
+i2cObject.i2cStop
+i2cObject.i2cStart
+i2cObject.i2cWrite
+i2cObject.i2cRead
+---------------
+   14 methods removed
+    0 objects removed
+  928 bytes saved
+--------------------------

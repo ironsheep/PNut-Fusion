@@ -1,0 +1,18 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _dopin, 0
+CON, _clkpin, 1
+CON, _dipin, 2
+CON, _cspin, 3
+CON, _cdpin, -1
+CON, _wppin, -1
+CON, _rtcres1, -1
+CON, _rtcres2, -1
+CON, _rtcres3, -1
+CON, _inpin, 8
+CON, _feedbackpin, 9
+CON, _rate, 22050
+CON, _stoplight, 23
+CON, _stoppin, 31
+PUB, demo, 0, 0
+PUB, spinRecorder, 1, 0

@@ -1,0 +1,683 @@
+Compiling...
+Winbond_Driver.spin
+Done.
+Program size is 2680 bytes
+TYPE: 43   VALUE: 00000100 (00000000)   NAME: WRSTAT
+TYPE: 43   VALUE: 02000000 (00000000)   NAME: WRDATA
+TYPE: 43   VALUE: 00020000 (00000000)   NAME: WRSRAM
+TYPE: 43   VALUE: 03000000 (00000000)   NAME: RDDATA
+TYPE: 43   VALUE: 00030000 (00000000)   NAME: RDSRAM
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: STATUS
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: WRTENA
+TYPE: 43   VALUE: 20000000 (00000000)   NAME: SECERA
+TYPE: 43   VALUE: 0000009F (00000000)   NAME: JEDEC
+TYPE: 43   VALUE: 001530EF (00000000)   NAME: JEDEC2M
+TYPE: 43   VALUE: 001630EF (00000000)   NAME: JEDEC4M
+TYPE: 43   VALUE: 001730EF (00000000)   NAME: JEDEC8M
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: SRAM0
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: SRAM1
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: FLASH
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: INVDEV
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: BUSY
+TYPE: 43   VALUE: FFFFFFFF (00000000)   NAME: ALLONES
+TYPE: 43   VALUE: 000000FE (00000000)   NAME: MAXSEG
+TYPE: 43   VALUE: 00001000 (00000000)   NAME: SECSIZE
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: SECHDR
+TYPE: 43   VALUE: 00000FFF (00000000)   NAME: SECMASK
+TYPE: 43   VALUE: 00000FF0 (00000000)   NAME: DATASIZE
+TYPE: 43   VALUE: 000007EC (00000000)   NAME: INITCKSM
+TYPE: 53   VALUE: 00000601 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: SETVIDEO
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: FLASHSIZE
+TYPE: 53   VALUE: 00000305 (00000004)   NAME: READSRAM
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: WRITESRAM
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: READDATA
+TYPE: 53   VALUE: 00000308 (00000004)   NAME: WRITEDATA
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: ERASEDATA
+TYPE: 53   VALUE: 0000020A (00000004)   NAME: INITFILE
+TYPE: 53   VALUE: 0000010B (00000004)   NAME: FIRSTFILE
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: NEXTFILE
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: OPENFILE
+TYPE: 53   VALUE: 0000010E (00000004)   NAME: ERASEFILE
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: CREATEFILE
+TYPE: 53   VALUE: 00000310 (00000004)   NAME: READFILE
+TYPE: 53   VALUE: 00000311 (00000004)   NAME: WRITEFILE
+TYPE: 53   VALUE: 00000212 (00000004)   NAME: WRITESTR
+TYPE: 53   VALUE: 00000213 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 00000314 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000315 (00000004)   NAME: BIN
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: BOOTFILE
+TYPE: 53   VALUE: 00000417 (00000005)   NAME: SENDRECV
+TYPE: 53   VALUE: 00000118 (00000005)   NAME: FINDFILE
+TYPE: 53   VALUE: 00000119 (00000005)   NAME: FINDFREE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: MAXSIZE
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PARAMS
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: CSPIN
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: CLKPIN
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: DIOPIN
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: DOPIN
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: CSPIN0
+TYPE: 47   VALUE: 00000028 (00000000)   NAME: CSPIN1
+TYPE: 47   VALUE: 0000002C (00000000)   NAME: FREEMAP
+TYPE: 4A   VALUE: 00000068 (00000000)   NAME: ENTRYPOINT
+TYPE: 4A   VALUE: 000000AC (00000044)   NAME: SELECTDEV
+TYPE: 4A   VALUE: 000000BC (00000054)   NAME: SCANMASK
+TYPE: 4A   VALUE: 000000D0 (00000068)   NAME: SENDIMM
+TYPE: 4A   VALUE: 000000E8 (00000080)   NAME: SKIPIMM
+TYPE: 4A   VALUE: 000000F4 (0000008c)   NAME: SENDDATA
+TYPE: 4A   VALUE: 00000100 (00000098)   NAME: BITLOOP
+TYPE: 4A   VALUE: 0000011C (000000b4)   NAME: SKIPSEND
+TYPE: 4A   VALUE: 00000124 (000000bc)   NAME: RECVBYTE
+TYPE: 4A   VALUE: 00000128 (000000c0)   NAME: BITLOOP
+TYPE: 4A   VALUE: 0000014C (000000e4)   NAME: SKIPRECV
+TYPE: 4A   VALUE: 00000164 (000000fc)   NAME: ENTRYBOOT
+TYPE: 4A   VALUE: 00000180 (00000118)   NAME: STOPCOGS
+TYPE: 4A   VALUE: 000001A8 (00000140)   NAME: READFLASH
+TYPE: 4A   VALUE: 000001C0 (00000158)   NAME: BITLOOP1
+TYPE: 4A   VALUE: 000001E4 (0000017c)   NAME: BITLOOP3
+TYPE: 4A   VALUE: 000001E8 (00000180)   NAME: BITLOOP4
+TYPE: 4A   VALUE: 000001F4 (0000018c)   NAME: HEADERACC
+TYPE: 4A   VALUE: 0000021C (000001b4)   NAME: BITLOOP6
+TYPE: 4A   VALUE: 00000220 (000001b8)   NAME: BITLOOP7
+TYPE: 4A   VALUE: 0000024C (000001e4)   NAME: PREAMBLEACC
+TYPE: 4A   VALUE: 00000258 (000001f0)   NAME: DOCHECKSUM
+TYPE: 4A   VALUE: 0000029C (00000234)   NAME: STARTUPSPIN
+TYPE: 4A   VALUE: 000002D8 (00000270)   NAME: ZEROIT	
+TYPE: 4A   VALUE: 000002FC (00000294)   NAME: CHANGECLOCK	
+TYPE: 4A   VALUE: 00000308 (000002a0)   NAME: STARTUPDLY	
+TYPE: 4A   VALUE: 00000318 (000002b0)   NAME: JUSTSTARTUP	
+TYPE: 4A   VALUE: 00000324 (000002bc)   NAME: TIME_XTAL
+TYPE: 4A   VALUE: 00000328 (000002c0)   NAME: INTERPRETER
+TYPE: 4A   VALUE: 0000032C (000002c4)   NAME: STACKMARK
+TYPE: 4A   VALUE: 00000330 (000002c8)   NAME: LOADSIZE
+TYPE: 4A   VALUE: 00000334 (000002cc)   NAME: INCRDEST
+TYPE: 4A   VALUE: 00000338 (000002d0)   NAME: ZEROVAL
+TYPE: 4A   VALUE: 0000033C (000002d4)   NAME: CMDMASK
+TYPE: 4A   VALUE: 00000340 (000002d8)   NAME: MSBMASK
+TYPE: 4A   VALUE: 00000344 (000002dc)   NAME: WORDMASK
+TYPE: 4A   VALUE: 00000348 (000002e0)   NAME: WORDSIGN
+TYPE: 4A   VALUE: 0000034C (000002e4)   NAME: STARTROM
+TYPE: 4A   VALUE: 00000350 (000002e8)   NAME: READCMD
+TYPE: 4A   VALUE: 00000354 (000002ec)   NAME: DIRAMASK
+TYPE: 4A   VALUE: 00000358 (000002f0)   NAME: OUTAMASK
+TYPE: 4A   VALUE: 0000035C (000002f4)   NAME: DOMASK
+TYPE: 4A   VALUE: 00000360 (000002f8)   NAME: DIOMASK
+TYPE: 4A   VALUE: 00000364 (000002fc)   NAME: CLKMASK
+TYPE: 4A   VALUE: 00000368 (00000300)   NAME: CS0MASK
+TYPE: 4A   VALUE: 0000036C (00000304)   NAME: CS1MASK
+TYPE: 4A   VALUE: 00000370 (00000308)   NAME: CSMASK
+TYPE: 4A   VALUE: 00000374 (0000030c)   NAME: VIDEOCOG1
+TYPE: 4A   VALUE: 00000378 (00000310)   NAME: VIDEOCOG2
+TYPE: 4B   VALUE: 0000037C (00000314)   NAME: CHECKSUM
+TYPE: 4B   VALUE: 0000037C (00000318)   NAME: SAVECLKFRQ
+TYPE: 4B   VALUE: 0000037C (0000031c)   NAME: SAVECLKMOD
+TYPE: 4B   VALUE: 0000037C (00000320)   NAME: LOADADDR
+TYPE: 4B   VALUE: 0000037C (00000324)   NAME: BITCOUNT
+TYPE: 4B   VALUE: 0000037C (00000328)   NAME: FLASHCNT
+TYPE: 4B   VALUE: 0000037C (0000032c)   NAME: FLASHTEMP
+TYPE: 4B   VALUE: 0000037C (00000330)   NAME: FLASHNEXT
+TYPE: 4B   VALUE: 0000037C (00000334)   NAME: FLASHMASK
+TYPE: 4B   VALUE: 0000037C (00000338)   NAME: HEADER
+TYPE: 4B   VALUE: 0000037C (00000348)   NAME: PREAMBLE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLK
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIO
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DO
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: CS0
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: CS1
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: COGNO1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COGNO2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: S
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: C
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: C
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: A
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: F
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: H
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: A
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: F
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: H
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: S
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: S
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: F0
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: F1
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: F2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: F0
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: F1
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: F0
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: F1
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: F2
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: F3
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: F4
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: F5
+TYPE: 4E   VALUE: 00000028 (00000000)   NAME: F6
+TYPE: 4E   VALUE: 0000002C (00000000)   NAME: F7
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: D
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RCT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: RA
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: B
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: B
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: C
+
+Distilled longs: 0
+
+OBJ bytes: 3122
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 2C 01 68 0A 68 0A 1A 00 7C 03 04 00 6E 04 00 00   ,.h.h...|...n...
+0010- 77 04 00 00 80 04 00 00 83 04 00 00 B0 04 00 00   w...............
+0020- D9 04 00 00 FE 04 08 00 4D 05 00 00 82 05 08 00   ........M.......
+0030- 22 06 00 00 2E 06 04 00 7E 06 00 00 97 06 08 00   ".......~.......
+0040- D2 06 08 00 2F 07 0C 00 DE 07 0C 00 8D 08 00 00   ..../...........
+0050- 96 08 14 00 E2 08 08 00 14 09 20 00 35 09 04 00   .......... .5...
+0060- 4E 09 08 00 82 09 18 00 ED 09 18 00 F0 97 BD A0   N...............
+0070- B9 96 3D 61 3F 00 70 5C CB A4 BD 08 04 96 FD 80   ..=a?.p\........
+0080- CB A6 BD 04 02 96 FD 80 B9 A6 3D 61 CB A8 BD 04   ..........=a....
+0090- B8 A6 B1 68 02 96 FD 80 CB AA BD 00 03 AA 7D 85   ...h..........}.
+00A0- 00 00 4C 5C C0 22 FC 50 D5 22 BC 80 BC E8 BF 68   ..L\.".P.".....h
+00B0- 00 E8 BF 64 BB EC BF 68 FF 9A FD A0 18 9A FD 2C   ...d...h.......,
+00C0- CD A4 3D 62 08 9A E9 28 15 9A 69 E8 B6 9A BD 60   ..=b...(..i....`
+00D0- 20 9A 7D EC CD A4 3D 62 BE E8 BF 7C BF E8 BF 68    .}...=b...|...h
+00E0- BF E8 BF 64 01 9A FD 28 1A 9A 7D E8 B5 A6 3D 61   ...d...(..}...=a
+00F0- 2D 00 4C 5C D3 A6 BD A4 80 9A FD A0 D4 96 BD 00   -.L\............
+0100- 01 A8 FD 80 CD 96 3D 62 BE E8 BF 7C BF E8 BF 68   ......=b...|...h
+0110- BF E8 BF 64 01 9A FD 28 26 9A 7D E8 23 A6 FD E4   ...d...(&.}.#...
+0120- BE EC BF 64 39 A6 7D EC 80 9A FD A0 BF E8 BF 68   ...d9.}........h
+0130- F2 7B 3D 62 CD 96 BD 7C BF E8 BF 64 01 9A FD 28   .{=b...|...d...(
+0140- 30 9A 7D E8 D4 96 3D 00 01 A8 FD 80 2F A6 FD E4   0.}...=...../...
+0150- BB EC BF 64 BB E8 BF 64 F0 97 BD A0 08 96 FD 80   ...d...d........
+0160- CB 6E 3D 00 00 00 7C 5C F0 99 BD A0 B9 98 BD 64   .n=...|\.......d
+0170- 0A 98 FD 2C B9 A8 BD A0 EC 8A FD A0 00 96 FD A0   ...,............
+0180- 01 94 FD 0C CA 96 3D 86 C3 96 15 86 C4 96 15 86   ......=.........
+0190- 03 96 55 0C 01 96 FD 80 08 96 7D 86 46 00 54 5C   ..U.......}.F.T\
+01A0- 00 8C FD 08 04 8E FD 00 00 90 FD A0 BC E8 BF 68   ...............h
+01B0- C2 E8 BF 64 BB EC BF 68 B5 9A BD A0 CC 96 BD A0   ...d...h........
+01C0- BA 96 BD 68 CD 96 3D 62 BE E8 BF 7C BF E8 BF 68   ...h..=b...|...h
+01D0- BF E8 BF 64 01 9A FD 2A 56 00 54 5C CE C6 FC 54   ...d...*V.T\...T
+01E0- 04 94 FD A0 80 9A FD A0 08 92 FD A0 F2 7B 3D 62   .............{=b
+01F0- BF E8 BF 68 BF E8 BF 64 CD 00 BC 7C 01 9A FD 20   ...h...d...|... 
+0200- 60 92 FD E4 10 9A FD 24 80 9A 7D 86 5F 00 54 5C   `......$..}._.T\
+0210- B3 C6 BC 80 5F 94 FD E4 B2 94 BD A0 D2 F2 FC 54   ...._..........T
+0220- 08 92 FD A0 F2 7B 3D 62 BF E8 BF 68 BF E8 BF 64   .....{=b...h...d
+0230- CD 96 BD 7C 01 9A FD 22 6E 92 FD E4 10 9A FD 24   ...|..."n......$
+0240- 80 9A 7D 86 6D 00 54 5C C8 96 3D 08 10 90 7D 85   ..}.m.T\..=...}.
+0250- CB 00 B0 A0 B3 F2 B0 80 04 90 FD 80 CB 92 BD A0   ................
+0260- 08 96 FD 28 C9 8A BD 80 FF 8A FD 60 7C 96 7D E8   ...(.......`|.}.
+0270- D4 96 BD A0 B7 96 BD 60 CB 90 3D 85 8D 00 4C 5C   .......`..=...L\
+0280- 6D 94 FD E4 C2 E8 BF 68 BB EC BF 64 D1 98 BD A0   m......h...d....
+0290- B7 98 BD 60 B7 98 3D 86 0C 98 D5 2C 50 00 54 5C   ...`..=....,P.T\
+02A0- C2 E8 BF 68 BB EC BF 64 FF 8A 7D 62 01 96 D5 0C   ...h...d..}b....
+02B0- 03 96 55 0C D4 96 BD A0 10 96 FD 28 04 96 FD 84   ..U........(....
+02C0- CB 62 3D 08 04 96 FD 84 CB 62 3D 08 D4 98 BD A0   .b=......b=.....
+02D0- B7 98 BD 60 CC 96 BD 84 02 96 FD 2A CC 68 15 08   ...`.......*.h..
+02E0- 04 98 D5 80 9C 96 CD E4 C6 A4 3D 86 D3 96 BD A0   ..........=.....
+02F0- FF 96 FD 60 A5 00 54 5C C7 96 3D 86 AC 00 68 5C   ...`..T\..=...h\
+0300- F8 96 FD 60 00 96 7D 0C AF 96 BD A0 A8 96 FD E4   ...`..}.........
+0310- D3 96 BD A0 FF 96 FD 60 00 96 7D 0C 01 96 FD 0C   .......`..}.....
+0320- B0 96 BD 68 02 96 7D 0C A0 86 01 00 10 C0 07 00   ...h..}.........
+0330- FF FF F9 FF FC 03 00 00 00 02 00 00 00 00 00 00   ................
+0340- 00 00 00 80 80 80 80 80 FF FF 00 00 00 00 FF FF   ................
+0350- 00 80 00 00 00 00 00 03 00 00 00 00 00 00 00 00   ................
+0360- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0370- 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF   ................
+0380- 01 05 02 70 F3 C5 83 5C 6C F3 C5 83 60 68 F3 C5   ...p...\l...`h..
+0390- 83 64 64 F3 C5 83 70 74 F3 C5 83 68 78 F3 C5 83   .dd...pt...hx...
+03A0- 6C C4 83 70 C4 83 68 EA C4 83 6C EA C5 83 58 C4   l..p..h...l...X.
+03B0- 83 60 C4 83 64 EA C4 83 70 EA C4 83 68 EA C4 83   .`..d...p...h...
+03C0- 6C EA C5 83 54 35 36 DA 08 80 35 D9 08 37 21 37   l...T56...5..7!7
+03D0- 00 D9 08 34 C7 68 4B 28 36 EC 46 80 0B 02 35 33   ...4.hK(6.F...53
+03E0- 74 34 FB 0A 0B 01 35 37 07 38 41 EA 35 35 05 17   t4....57.8A.55..
+03F0- 78 34 FB 0A 0B 01 36 37 07 38 41 EA 35 35 05 17   x4....67.8A.55..
+0400- CB 2C 35 37 05 1A 34 41 64 34 FB 0A 80 63 39 04   .,57..4Ad4...c9.
+0410- 42 00 37 00 38 9F 37 21 35 05 17 3A 15 30 EF 0D   B.7.8.7!5..:.0..
+0420- 0D 3A 16 30 EF 0D 0F 3A 17 30 EF 0D 11 0C 37 00   .:.0...:.0....7.
+0430- 38 14 F3 F4 41 0C 37 01 38 14 F3 F4 41 0C 37 02   8...A.7.8...A.7.
+0440- 38 14 F3 F4 41 0C 35 7D 00 7C 38 0B EC 35 34 05   8...A.5}.|8..54.
+0450- 07 37 27 FC 0A 11 7C 38 0C E2 37 24 E8 F3 7C 38   .7'...|8..7$..|8
+0460- 11 E2 DA 2C 4A 62 2E 37 0B 35 40 37 0B ED 7E 06   ...,Jb.7.5@7..~.
+0470- 57 32 44 0A 05 46 98 36 ED 21 32 64 C5 83 74 68   W2D..F.6.!2d..th
+0480- C5 83 78 32 40 33 32 6C 35 F9 0A 15 01 64 37 23   ..x2@32l5....d7#
+0490- E2 3A 03 00 00 64 37 2E E8 EA 6C E6 63 05 17 04   .:...d7...l.c...
+04A0- 12 01 64 37 23 E2 3A 03 00 00 64 37 2E E8 EA 6C   ..d7#.:...d7...l
+04B0- 68 05 17 32 6C 35 F9 0A 12 01 64 37 23 E2 37 10   h..2l5....d7#.7.
+04C0- 64 37 2E E8 EA 6C 6B 05 17 04 11 01 64 37 23 E2   d7...lk.....d7#.
+04D0- 37 10 64 37 2E E8 EA 6C E6 68 05 17 32 6C 35 F9   7.d7...l.h..2l5.
+04E0- 0A 11 01 37 00 3B 03 00 00 00 64 EA 6C E6 63 05   ...7.;....d.l.c.
+04F0- 17 04 0E 01 37 00 3B 03 00 00 00 64 EA 6C 68 05   ....7.;....d.lh.
+0500- 17 32 6C 35 F9 0A 07 6B 71 6C E6 6D 04 02 68 71   .2l5...kql.m..hq
+0510- 6C 35 FA 0A 3B 6C 37 07 64 37 27 E8 ED E5 75 01   l5..;l7.d7'...u.
+0520- 37 00 38 06 35 35 05 17 01 37 00 37 18 64 EA 74   7.8.55...7.7.d.t
+0530- E6 70 05 17 00 37 00 38 05 36 35 05 17 36 E8 35   .p...7.8.65..6.5
+0540- FC 0B 02 04 6F 74 66 4C 74 72 4C 74 6E 4D 04 40   ....otfLtrLtnM.@
+0550- 32 01 37 00 38 06 35 35 05 17 01 37 00 37 1C 64   2.7.8.55...7.7.d
+0560- EA 35 35 05 17 64 38 0C E2 37 24 E8 F3 64 38 11   .55..d8..7$..d8.
+0570- E2 DA 2C 4A 00 37 00 38 05 36 35 05 17 36 E8 35   ..,J.7.8.65..6.5
+0580- FC 0B 02 04 6F 32 35 6D 34 64 6C D1 35 37 21 6E   ....o25m4dl.57!n
+0590- 02 76 35 6D 39 05 D9 6A AE 80 72 80 38 2D 0D 20   .v5m9..j..r.8-. 
+05A0- 38 30 38 39 0E 1A 38 41 38 5A 0E 14 38 5F 0D 10   8089..8A8Z..8_..
+05B0- 38 61 38 7A 0E 0A 38 2E 0D 12 35 0D 15 35 33 0C   8a8z..8...5..53.
+05C0- 6C 37 02 F9 0A 05 70 64 6E AE 91 0C 37 02 14 04   l7....pdn...7...
+05D0- 0F 0C 64 35 D0 64 36 D0 E8 34 FB 33 0C 04 FF B4   ..d5.d6..4.3....
+05E0- 37 02 6D 39 06 1E 6A AE 80 72 80 38 2D 0D 1C 38   7.m9..j..r.8-..8
+05F0- 30 38 39 0E 16 38 41 38 5A 0E 10 38 5F 0D 0C 38   089..8A8Z..8_..8
+0600- 61 38 7A 0E 06 35 0D 0F 35 33 0C 6C 38 0B F9 0A   a8z..5..53.l8...
+0610- 05 70 64 6E AE 91 0C 64 35 D0 64 36 D0 E8 34 FB   .pdn...d5.d6..4.
+0620- 33 0C 04 FF BE 32 64 37 23 90 38 18 E3 64 37 21   3....2d7#.8..d7!
+0630- D1 32 64 37 21 D0 37 37 E8 69 68 38 11 E2 D8 2C   .2d7!.77.ih8...,
+0640- 68 38 0C E2 37 24 E8 F3 E8 0A 02 04 21 01 68 64   h8..7$......!.hd
+0650- 38 0C 05 07 64 38 0B 90 35 FC 0A 12 64 37 23 90   8...d8..5...d7#.
+0660- 38 18 E3 68 37 0B EC EA 64 37 21 D1 34 33 37 0B   8..h7...d7!.437.
+0670- 64 37 21 D0 37 37 E8 40 37 0B ED 6A 06 FF BB 35   d7!.77.@7..j...5
+0680- 33 32 37 37 64 37 00 D2 48 00 64 05 18 0A 02 34   3277d7..H.d....4
+0690- 33 37 77 64 37 00 D2 4A 35 33 32 37 37 64 37 00   37wd7..J53277d7.
+06A0- D2 48 00 64 05 18 0A 2B 64 37 21 D0 3A FF F0 00   .H.d...+d7!.:...
+06B0- E8 69 68 3B 0F FF F0 00 FC 0B 16 68 6D 00 6C 38   .ih;.......hm.l8
+06C0- 0C EC 35 37 60 05 07 38 0C E3 69 01 6C 05 09 04   ..57`..8..i.l...
+06D0- 61 34 33 35 33 32 64 35 D0 64 36 D0 E8 64 37 00   a43532d5.d6..d7.
+06E0- D0 37 77 EA E8 34 FC 0A 02 35 33 37 37 64 37 00   .7w..4...5377d7.
+06F0- D2 48 00 64 05 18 0A 29 64 37 21 D0 3A FF F0 00   .H.d...)d7!.:...
+0700- E8 69 68 3B 0F FF F0 00 FC 0B 16 68 6D 00 6C 38   .ih;.......hm.l8
+0710- 0C EC 35 37 60 05 07 38 0C E3 69 01 6C 05 09 04   ..57`..8..i.l...
+0720- 61 00 64 05 19 0A 02 34 33 37 77 64 37 00 D2 4A   a.d....437wd7..J
+0730- 35 33 32 64 37 21 D0 37 37 E8 71 70 3A FF F0 00   532d7!.77.qp:...
+0740- E8 38 0C EC 79 70 37 2B E8 37 03 FE 0A 25 6C 37   .8..yp7+.7...%l7
+0750- 0B 70 37 2B E8 ED E5 75 01 70 68 74 05 07 74 72   .p7+...u.pht..tr
+0760- 4C 70 37 2B E8 35 FC 0A 04 37 0B 72 4D 74 6A 4C   Lp7+.5...7.rMtjL
+0770- 74 6E 4D 6C 35 FA 0A 80 59 64 38 0B 90 38 FE FC   tnMl5...Yd8..8..
+0780- 0A 02 35 33 36 64 38 0B 92 4C 00 78 35 37 60 05   ..536d8..L.x57`.
+0790- 07 38 0C E3 71 70 3B 0F FF F0 00 FC 0A 02 35 33   .8..qp;.......53
+07A0- 70 3A FF F0 00 E8 38 0C EC 79 37 03 72 4C 6C 39   p:....8..y7.rLl9
+07B0- 0F F0 E5 75 01 70 68 74 05 07 74 72 4C 70 37 2B   ...u.pht..trLp7+
+07C0- E8 35 FC 0A 04 37 0B 72 4D 74 6A 4C 74 6E 4D 04   .5...7.rMtjLtnM.
+07D0- FF A1 64 37 23 90 38 18 E3 70 EA 64 37 21 D1 34   ..d7#.8..p.d7!.4
+07E0- 33 32 64 37 21 D0 37 37 E8 71 70 3A FF F0 00 E8   32d7!.77.qp:....
+07F0- 38 0C EC 79 70 37 2B E8 37 03 FE 0A 25 6C 37 0B   8..yp7+.7...%l7.
+0800- 70 37 2B E8 ED E5 75 01 70 68 74 05 08 74 72 4C   p7+...u.pht..trL
+0810- 70 37 2B E8 35 FC 0A 04 37 0B 72 4D 74 6A 4C 74   p7+.5...7.rMtjLt
+0820- 6E 4D 6C 35 FA 0A 80 59 64 38 0B 90 38 FE FC 0A   nMl5...Yd8..8...
+0830- 02 35 33 36 64 38 0B 92 4C 00 64 05 19 0B 02 35   .536d8..L.d....5
+0840- 33 64 37 21 D0 37 37 E8 71 01 78 70 38 0C E2 37   3d7!.77.q.xp8..7
+0850- 60 05 08 70 3A FF F0 00 E8 38 0C EC 79 6C 39 0F   `..p:....8..yl9.
+0860- F0 E5 75 01 70 68 74 05 08 74 72 4C 70 37 2B E8   ..u.pht..trLp7+.
+0870- 35 FC 0A 04 37 0B 72 4D 74 6A 4C 74 6E 4D 04 FF   5...7.rMtjLtnM..
+0880- A1 64 37 23 90 38 18 E3 70 EA 64 37 21 D1 34 33   .d7#.8..p.d7!.43
+0890- 32 00 64 68 68 16 05 11 33 32 35 61 6E 18 68 35   2.dhh...325an.h5
+08A0- F9 0A 08 6A 46 38 2D 62 AE 9D 14 3B 3B 9A CA 00   ...jF8-b...;;...
+08B0- 71 38 0A 08 29 68 70 FE 0A 11 68 70 F6 38 30 EC   q8..)hp...hp.80.
+08C0- 62 AE 9D 14 70 6A 57 6E 1C 04 0D 6C 70 36 FC F2   b...pjWn...lp6..
+08D0- 0A 06 38 30 62 AE 9D 14 38 0A 72 56 09 57 00 64   ..80b...8.rV.W.d
+08E0- 77 60 05 11 33 32 37 02 6C ED 37 00 E3 6A 43 35   w`..327.l.7..jC5
+08F0- 61 6C 08 1C 35 39 09 06 37 01 6A C1 37 23 E8 38   al..59..7.j.7#.8
+0900- 30 38 39 12 38 41 38 46 12 0F 62 AE 9D 10 09 64   089.8A8F..b....d
+0910- 00 64 73 6C 05 11 33 32 37 04 6C ED 6A 43 35 61   .dsl..327.l.jC5a
+0920- 6C 08 0E 36 6A C1 36 E8 38 30 EC 62 AE 9D 10 09   l..6j.6.80.b....
+0930- 72 00 64 73 6C 05 11 33 32 01 05 02 3F 89 C7 68   r.dsl..32...?..h
+0940- 64 37 21 D0 38 0A E2 39 7F FC E8 37 0E EA 2C 04   d7!.8..9...7..,.
+0950- 7E 32 37 02 98 08 37 21 F9 0A 02 04 75 68 35 D9   ~27...7!....uh5.
+0960- 08 6C 37 00 B9 08 70 0A 07 70 37 21 B9 08 04 05   .l7...p..p7!....
+0970- 63 37 21 B9 08 64 37 02 99 08 37 02 98 08 37 21   c7!..d7...7...7!
+0980- F9 0A 02 04 75 32 64 35 D0 64 36 D0 EB 64 37 00   ....u2d5.d6..d7.
+0990- D0 EB 6D 6E 8C 37 6B E8 6D 35 69 68 6C EC 40 36   ..mn.7k.m5ihl.@6
+09A0- ED E8 71 70 38 11 E2 D8 2C 70 38 0C E2 37 24 E8   ..qp8...,p8..7$.
+09B0- F3 E8 0A 02 04 2D 01 70 77 38 0C 05 07 64 35 D0   .....-.pw8...d5.
+09C0- 74 FC 64 36 D0 78 FC F0 64 37 00 D0 7C FC F0 0A   t.d6.x..d7..|...
+09D0- 12 64 37 23 90 38 18 E3 70 37 03 EC EA 64 37 21   .d7#.8..p7...d7!
+09E0- D1 34 33 37 0B 35 40 37 0B ED 6A 06 FF AD 35 33   .437.5@7..j...53
+09F0- 32 64 35 D0 64 36 D0 EB 64 37 00 D0 EB 6D 6E 8C   2d5.d6..d7...mn.
+0A00- 37 6B E8 6D 35 69 68 6C EC 40 36 ED E8 71 70 38   7k.m5ihl.@6..qp8
+0A10- 11 E2 D8 2C 70 38 0C E2 37 24 E8 F3 E8 0B 02 04   ...,p8..7$......
+0A20- 3D 01 70 77 38 0C 05 07 74 34 FC 78 34 FC F0 7C   =.pw8...t4.x4..|
+0A30- 34 FC F0 0A 29 64 37 23 90 38 18 E3 70 37 03 EC   4...)d7#.8..p7..
+0A40- EA 64 37 21 D1 01 70 64 38 0C 05 08 70 38 0C E2   .d7!..pd8...p8..
+0A50- 37 24 E8 F3 E7 70 38 11 E2 DA 2C 48 34 33 37 0B   7$...p8...,H437.
+0A60- 35 40 37 0B ED 6A 06 FF 9D 35 33 32 C4 57 52 53   5@7..j...532.WRS
+0A70- 54 41 54 10 00 01 00 00 57 52 44 41 54 41 10 00   TAT.....WRDATA..
+0A80- 00 00 02 57 52 53 52 41 4D 10 00 00 02 00 52 44   ...WRSRAM.....RD
+0A90- 44 41 54 41 10 00 00 00 03 52 44 53 52 41 4D 10   DATA.....RDSRAM.
+0AA0- 00 00 03 00 53 54 41 54 55 53 10 05 00 00 00 57   ....STATUS.....W
+0AB0- 52 54 45 4E 41 10 06 00 00 00 53 45 43 45 52 41   RTENA.....SECERA
+0AC0- 10 00 00 00 20 4A 45 44 45 43 10 9F 00 00 00 4A   .... JEDEC.....J
+0AD0- 45 44 45 43 32 4D 10 EF 30 15 00 4A 45 44 45 43   EDEC2M..0..JEDEC
+0AE0- 34 4D 10 EF 30 16 00 4A 45 44 45 43 38 4D 10 EF   4M..0..JEDEC8M..
+0AF0- 30 17 00 53 52 41 4D 30 10 00 00 00 00 53 52 41   0..SRAM0.....SRA
+0B00- 4D 31 10 01 00 00 00 46 4C 41 53 48 10 02 00 00   M1.....FLASH....
+0B10- 00 49 4E 56 44 45 56 10 03 00 00 00 42 55 53 59   .INVDEV.....BUSY
+0B20- 10 01 00 00 00 41 4C 4C 4F 4E 45 53 10 FF FF FF   .....ALLONES....
+0B30- FF 4D 41 58 53 45 47 10 FE 00 00 00 53 45 43 53   .MAXSEG.....SECS
+0B40- 49 5A 45 10 00 10 00 00 53 45 43 48 44 52 10 10   IZE.....SECHDR..
+0B50- 00 00 00 53 45 43 4D 41 53 4B 10 FF 0F 00 00 44   ...SECMASK.....D
+0B60- 41 54 41 53 49 5A 45 10 F0 0F 00 00 49 4E 49 54   ATASIZE.....INIT
+0B70- 43 4B 53 4D 10 EC 07 00 00 53 54 41 52 54 06 53   CKSM.....START.S
+0B80- 54 4F 50 00 53 45 54 56 49 44 45 4F 02 46 4C 41   TOP.SETVIDEO.FLA
+0B90- 53 48 53 49 5A 45 00 52 45 41 44 53 52 41 4D 03   SHSIZE.READSRAM.
+0BA0- 57 52 49 54 45 53 52 41 4D 03 52 45 41 44 44 41   WRITESRAM.READDA
+0BB0- 54 41 03 57 52 49 54 45 44 41 54 41 03 45 52 41   TA.WRITEDATA.ERA
+0BC0- 53 45 44 41 54 41 01 49 4E 49 54 46 49 4C 45 02   SEDATA.INITFILE.
+0BD0- 46 49 52 53 54 46 49 4C 45 01 4E 45 58 54 46 49   FIRSTFILE.NEXTFI
+0BE0- 4C 45 01 4F 50 45 4E 46 49 4C 45 01 45 52 41 53   LE.OPENFILE.ERAS
+0BF0- 45 46 49 4C 45 01 43 52 45 41 54 45 46 49 4C 45   EFILE.CREATEFILE
+0C00- 01 52 45 41 44 46 49 4C 45 03 57 52 49 54 45 46   .READFILE.WRITEF
+0C10- 49 4C 45 03 57 52 49 54 45 53 54 52 02 44 45 43   ILE.WRITESTR.DEC
+0C20- 02 48 45 58 03 42 49 4E 03 42 4F 4F 54 46 49 4C   .HEX.BIN.BOOTFIL
+0C30- 45 01                                             E.
+  Driver for Winbond SPI Flash Memory (W25X16AVDAIZ 2MB)
+  It also supports similar Winbond 4MB and 8MB flash memories.
+  It also supports 1 or 2 Microchip 23K256 SPI SRAMSs.
+  
+  A file system is supported with 8.3 file names and the usual
+  edited output methods are provided for strings and decimal,
+  hexadecimal, and binary values.  Multiple files can be open
+  at the same time with each file requiring a file control block.
+
+  Copyright (c) 2009 by Michael Green
+       See end of file for terms of use.
+ The start method is used to supply pin numbers for both the
+ Winbond Flash and Microchip SRAM chips.  Separate CS pins
+ are required for each chip.  If a chip is not provided, -1
+ should be used for the CS pin number.  The Clk, DI (DIO),
+ and DO pins are shared (in common) for all the chips used.
+ If present, the SRAM chips are initialized for sequential
+ mode.  If present, the size of the flash memory is read
+ from the device and available using the flashSize method.
+ To speed up searches for files and free space, a bitmap
+ of erased 4K sectors is initialized by the start method
+ and kept up to date as sectors are allocated and erased.
+ sendRecv is the low level SPI driver.  It provides for
+ sending a command code plus an address or other control
+ information followed by sending a block of data or receiving
+ a block of data.  There's no checking possible.
+ readSRAM and writeSRAM are the main user routines for SRAM
+ use.  See the method description below for details.  Note
+ that, although multiple 23K256 SRAMs are treated as one
+ contiguous address space, a single readSRAM or writeSRAM
+ that appears to span multiple SRAMs will not work as expected.
+ Each readSRAM or writeSRAM operation selects a single device
+ and the address will wraparound at the next 32K boundary.
+ readData, writeData, and eraseData are the main user routines
+ for Winbond flash access.  Reading can start at any address
+ and continue to the end of flash memory.  Writing can start
+ at any address and continue to the end of flash memory.  The
+ locations being written must be erased (value $FF) and the
+ write operation is done in 256 byte pages internal to the
+ write routine.  The erase operation is done for the 4K block
+ containing the address passed to eraseData.
+ initFile, openFile, createFile, eraseFile, readFile, writeFile,
+ firstFile, nextFile, and bootFile all support a file system
+ where files are allocated in 4K blocks.  There's no central
+ directory and file name and segment information is stored
+ in each 4K file segment.  Hashing is used to spread the
+ segments of a file across the flash memory to try to do simple
+ wear levelling.
+ To do a directory listing, you need to call firstFile to initialize an FCB.
+ Each time nextFile is called, either a file name is copied to the FCB or
+ nextFile returns FALSE indicating that no further file names are available.
+ openFile is used to open a file for sequential reading.  The file must be
+ present on the flash drive or FALSE is returned.
+ createFile is used to create a file for sequential writing.  If the file
+ is already present, it is erased.  The first 4K file segment of the new
+ file is allocated.  If there's no free space, FALSE is returned.
+ eraseFile is used to erase all segments of the file whose name is in the FCB.
+ If the file doesn't already exist, FALSE is returned.
+ readFile provides for sequential reading from an opened FCB.  This returns
+ FALSE if an attempt is made to read past the end of space allocated to the
+ file.  readFile keeps track (in the FCB) of the file position.
+ writeFile is used to sequentially write a file initialized with createFile.
+ New file space is allocated as needed as the file is written.  writeFile
+ returns FALSE if there's no free space when needed.  The file position is
+ recorded in the FCB.  There's no inherent end of file marker nor is the file
+ length recorded in the file.  Note that a file is initially erased to $FF.
+ bootFile is used to load and execute a Spin program from an opened file
+ beginning at the current file position (as stored in the FCB).  An assembly
+ loader is started in the cog calling bootFile.  This loader stops all other
+ cogs except for up to 2 cogs possibly running a video driver.  These are
+ supplied (prior to calling bootFile) with the setVideo call.  The intention
+ is that the video buffer may be in the high end of memory where it won't be
+ overlaid with the new program and the one or two cog video driver can be
+ left running while the new program loads and starts up.  The new Spin
+ interpreter is loaded into the cog used for the loader.
+ There's a file control block (FCB) associated with any file I/O.
+
+ ***********************************************************
+ *                    File Name Bytes 1-4                  *
+ ***********************************************************
+ *                    File Name Bytes 5-8                  *
+ ***********************************************************
+ * File Segment *        File Extension Bytes 1-3          *
+ ***********************************************************
+ *    Reserved  *          Current File Address            *
+ ***********************************************************
+
+ File Name      - Up to 8 bytes, padded with $FF
+ File Extension - Up to 3 bytes, padded with $FF
+ File Segment   - $00 to $FE.  $FF used for erased blocks
+ File Address   - Current flash memory address of file position
+
+ Each 4K block has a 16 byte prefix leaving 4080 bytes for data.
+ This prefix contains the first 12 bytes of the file control block,
+ followed by a word with the block number of the next block in the
+ file.  A value of $FFFF indicates that there's no next block.
+ The last word of the prefix is currently unused.
+
+ ***********************************************************
+ *                    File Name Bytes 1-4                  *
+ ***********************************************************
+ *                    File Name Bytes 5-8                  *
+ ***********************************************************
+ * File Segment *        File Extension Bytes 1-3          *
+ ***********************************************************
+ *          Reserved         *      Next Block Number      *
+ ***********************************************************
+
+Object "Winbond_Driver" Interface:
+
+PUB  start(CS, Clk, DIO, DO, CS0, CS1)
+PUB  stop
+PUB  setVideo(cogNo1, cogNo2)
+PUB  flashSize
+PUB  readSRAM(addr, data, count)
+PUB  writeSRAM(addr, data, count)
+PUB  readData(addr, data, count)
+PUB  writeData(addr, data, count)
+PUB  eraseData(addr)
+PUB  initFile(p, s)
+PUB  firstFile(p)
+PUB  nextFile(p)
+PUB  openFile(p)
+PUB  eraseFile(p)
+PUB  createFile(p)
+PUB  readFile(p, a, c)
+PUB  writeFile(p, a, c)
+PUB  writeStr(p, s)
+PUB  dec(p, value)
+PUB  hex(p, value, digits)
+PUB  bin(p, value, digits)
+PUB  bootFile(p)
+
+Program:  666 Longs
+Variable: 75 Longs
+
+______________________________________
+PUB  start(CS, Clk, DIO, DO, CS0, CS1)
+
+
+_________
+PUB  stop
+
+
+_____________________________
+PUB  setVideo(cogNo1, cogNo2)
+
+
+______________
+PUB  flashSize
+
+
+________________________________
+PUB  readSRAM(addr, data, count)
+
+
+_________________________________
+PUB  writeSRAM(addr, data, count)
+
+
+________________________________
+PUB  readData(addr, data, count)
+
+
+_________________________________
+PUB  writeData(addr, data, count)
+
+
+____________________
+PUB  eraseData(addr)
+
+
+___________________
+PUB  initFile(p, s)
+
+
+_________________
+PUB  firstFile(p)
+
+
+________________
+PUB  nextFile(p)
+
+
+________________
+PUB  openFile(p)
+
+
+_________________
+PUB  eraseFile(p)
+
+
+__________________
+PUB  createFile(p)
+
+
+______________________
+PUB  readFile(p, a, c)
+
+
+_______________________
+PUB  writeFile(p, a, c)
+
+
+___________________
+PUB  writeStr(p, s)
+
+
+__________________
+PUB  dec(p, value)
+
+
+__________________________
+PUB  hex(p, value, digits)
+
+
+__________________________
+PUB  bin(p, value, digits)
+
+
+________________
+PUB  bootFile(p)
+
+ I/O driver for Winbond flash and Microchip SRAM.  If the address passed in
+ PAR is > 32K, it is the starting block number of the file to be loaded * 4.
+ If the address is < 32K, it is the address of a three long parameter block.
+ The first long is a 0 to 4 byte literal value to be transmitted to the
+ device as described in sendRecv.  The next word is the number of bytes to
+ be read (> 0) or written (< 0).  The next word is the starting address for
+ the transfer.  The next byte is the device number.  2 is the Winbond flash.
+ 0 is the first Microchip SRAM and 1 is the second Microchip SRAM.  After
+ the operation is completed, the byte count is set to zero and the address
+ is updated.
+ Boot loader for Winbond flash memory.  This is passed the starting block
+ number of the file to be loaded (in 4K blocks) with bit 15 set.  This reads
+ each block in the file into memory up through the end of the program as
+ determined by pbase * 4.  Once the program is loaded, the stack is
+ initialized, variable space is zeroed, the required system clock is
+ initialized, and a Spin interpreter is started in the same cog as the loader.
+ If an error occurs, the Propeller will likely hang.
+                            TERMS OF USE: MIT License                                                           
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

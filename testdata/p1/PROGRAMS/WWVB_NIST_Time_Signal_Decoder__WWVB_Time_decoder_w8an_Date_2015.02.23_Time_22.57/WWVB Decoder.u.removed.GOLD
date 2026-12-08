@@ -1,0 +1,37 @@
+Unused Method Elimination:
+Unused Methods:
+WWVB Receiver.Start
+WWVB Decoder.GetClockHour
+WWVB Decoder.GetClockMinute
+WWVB Decoder.GetClockSecond
+WWVB Decoder.GetClockDoY
+WWVB Decoder.GetClockMonth
+WWVB Decoder.GetClockDay
+WWVB Decoder.GetClockYear
+WWVB Decoder.IsRcvrRunning
+WWVB Decoder.StartRcvr
+WWVB Decoder.StopRcvr
+WWVB Decoder.GetHour
+WWVB Decoder.GetMinute
+WWVB Decoder.GetSecond
+WWVB Decoder.GetYear
+WWVB Decoder.GetDoY
+WWVB Decoder.GetDstBit
+WWVB Decoder.GetStBit
+WWVB Decoder.IsTopOfMinute
+WWVB Decoder.GetSync
+WWVB Decoder.Quality
+WWVB Decoder.FrameBufferAddr
+WWVB Decoder.GetFramePtr
+WWVB Decoder.PulseBufferAddr
+WWVB Decoder.PulseBufferPtrAddr
+WWVB Decoder.PulseFrameAddr
+WWVB Decoder.GetFrameRefBit
+WWVB Decoder.HistoryDataAddr
+WWVB Decoder.ReadDST
+WWVB Decoder.IsDSTValid
+---------------
+   30 methods removed
+    0 objects removed
+  472 bytes saved
+--------------------------

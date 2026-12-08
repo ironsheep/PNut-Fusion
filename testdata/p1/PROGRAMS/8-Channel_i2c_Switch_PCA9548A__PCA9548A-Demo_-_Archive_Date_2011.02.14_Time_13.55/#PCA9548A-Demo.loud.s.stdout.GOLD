@@ -1,0 +1,11 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CLK_FREQ, 80000000
+CON, MS_001, 80000
+CON, US_001, 80
+CON, _Rx1, 31
+CON, _Tx1, 30
+CON, _PST_Mode, 0
+CON, _BaudRate, 57600
+CON, _add3AD_1, 29
+PUB, Main, 0, 0

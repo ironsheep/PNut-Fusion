@@ -1,0 +1,40 @@
+Unused Method Elimination:
+Unused Methods:
+LCDBase_4bit_direct_HD44780.ReadBusy
+LCDBase_4bit_direct_HD44780.ReadData
+LCDBase_4bit_direct_HD44780.IsBusy
+LCDBase_4bit_direct_HD44780.WriteByte
+LCDBase_4bit_direct_HD44780.WriteData
+LCDBase_4bit_direct_HD44780.ResendFunctionSetCmd
+LCD_20x4.RawSetPos
+LCD_20x4.RawWriteChr
+LCD_20x4.RawWriteStr
+LCD_20x4.RawReadData
+LCD_20x4.Clear
+LCD_20x4.GetPos
+LCD_20x4.SetPos
+LCD_20x4.SetRowCol
+LCD_20x4.PrintChr
+LCD_20x4.PrintStr
+LCD_20x4.Newline
+LCD_20x4.Home
+LCD_20x4.GetDisplayAddr
+LCD_20x4.usDelay
+LCD_20x4.CursorOff
+LCD_20x4.CursorBlink
+LCD_20x4.CursorSteady
+LCD_20x4.DisplayOff
+LCD_20x4.DisplayOn
+LCD_20x4.ShiftCursorLeft
+LCD_20x4.ShiftCursorRight
+LCD_20x4.ShiftDisplayLeft
+LCD_20x4.ShiftDisplayRight
+LCD_20x4.WriteCharGen
+LCD_20x4.WriteCharGenCnt
+LCD_20x4.MapAdrToLine
+LCD_20x4.MapAdrToCol
+---------------
+   33 methods removed
+    0 objects removed
+  896 bytes saved
+--------------------------

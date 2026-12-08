@@ -1,0 +1,120 @@
+Compiling...
+inverter_pwm_test.spin
+|-inverter_pwm.spin
+Done.
+Program size is 584 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 000009C4 (00000000)   NAME: PERIOD
+TYPE: 43   VALUE: 000004C4 (00000000)   NAME: MAX_DELTA
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: UPINH
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: UPINL
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: VPINH
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: VPINL
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: WPINH
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: WPINL
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 53   VALUE: 00000102 (00000005)   NAME: SINE
+TYPE: 4F   VALUE: 00000003 (00000000)   NAME: PWM
+TYPE: 51   VALUE: 00002710 (00000000)   NAME: COGDELAY
+TYPE: 50   VALUE: 00000A01 (00000000)   NAME: START6
+TYPE: 50   VALUE: 00000602 (00000000)   NAME: START3
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: STOP
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: UVAL
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: VVAL
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: WVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PHASE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STARTTIME
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+
+Distilled longs: 0
+
+OBJ bytes: 689
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 2C 00 38 02 B0 00 03 01 10 00 08 00 84 00 00 00   ,.8.............
+0010- B0 00 0C 00 3F 91 35 C0 EC 69 01 68 39 09 C4 37   ....?.5..i.h9..7
+0020- 00 F6 38 11 37 03 38 13 38 12 38 15 38 14 43 35   ..8.7.8.8.8.8.C5
+0030- 06 03 01 68 23 00 64 05 02 38 06 EE 39 04 C3 E7   ...h#.d..8..9...
+0040- E4 39 04 C4 E5 41 00 64 3B 55 55 55 55 EC 05 02   .9...A.d;UUUU...
+0050- 38 06 EE 39 04 C3 E7 E4 39 04 C4 E5 45 00 64 3B   8..9....9...E.d;
+0060- AA AA AA AB EC 05 02 38 06 EE 39 04 C3 E7 E4 39   .......8..9....9
+0070- 04 C4 E5 49 3A 33 33 33 66 4C 3F 91 35 C0 39 03   ...I:333fL?.5.9.
+0080- E8 F6 EC 23 04 FF AE 32 36 66 4A 64 35 F9 0A 07   ...#...26fJd5...
+0090- 00 64 E6 05 02 E6 33 64 37 1D FE 0A 08 00 37 1E   .d....3d7.....7.
+00A0- 64 ED 05 02 33 39 E0 00 64 38 13 E2 37 2A E8 B0   d...39..d8..7*..
+00B0- 33 32 00 00 88 01 04 00 00 01 00 00 5D 01 00 00   32..........]...
+00C0- 6B 01 04 00 F0 79 BC A0 3C 82 BC 08 04 78 FC 80   k....y..<....x..
+00D0- 3C 86 BC 08 04 78 FC 80 3C 7A BC 08 04 78 FC 80   <....x..<z...x..
+00E0- 3C 8A BC 08 04 78 FC 80 3C 84 BC 08 01 80 FC A0   <....x..<.......
+00F0- 01 7E FC A0 3D 7C BC A0 3F 7C FC 60 3E 80 BC 2C   .~..=|..?|.`>..,
+0100- 06 7A FC 28 3D 7C BC A0 3F 7C FC 60 3E 7E BC 2C   .z.(=|..?|.`>~.,
+0110- 3F 80 3C 86 00 80 E8 A0 3F EC BF 68 40 EC BF 68   ?.<.....?..h@..h
+0120- 00 8A 7C 86 28 00 54 5C 43 82 BC F8 42 88 BC 08   ..|.(.T\C...B...
+0130- 44 82 BC 84 44 82 BC F8 40 E8 BF 64 43 82 BC 80   D...D...@..dC...
+0140- 3F E8 BF 68 43 82 BC F8 42 88 BC 08 44 82 BC 80   ?..hC...B...D...
+0150- 43 82 BC F8 3F E8 BF 64 44 82 BC 84 40 E8 BF 68   C...?..dD...@..h
+0160- 19 00 7C 5C 40 E8 BF 68 43 82 BC F8 42 88 BC 08   ..|\@..hC...B...
+0170- 44 82 BC 84 44 82 BC F8 40 E8 BF 64 43 82 BC 80   D...D...@..dC...
+0180- 00 00 00 00 00 00 00 00 00 00 00 00 3F E8 BF 68   ............?..h
+0190- 43 82 BC F8 42 88 BC 08 44 82 BC 80 43 82 BC F8   C...B...D...C...
+01A0- 3F E8 BF 64 44 82 BC 84 00 00 00 00 00 00 00 00   ?..dD...........
+01B0- 28 00 7C 5C 01 05 03 64 41 68 45 6C 70 38 06 E3   (.|\...dAhElp8..
+01C0- EA 49 CC 24 51 CC 28 4D 36 34 C7 10 43 28 EC 35   .I.$Q.(M64..C(.5
+01D0- D9 14 3F 91 39 27 10 EC 23 74 78 38 06 E3 EA 49   ..?.9'..#tx8...I
+01E0- CC 24 37 01 EC 51 36 34 C7 10 43 28 EC 36 D9 14   .$7..Q64..C(.6..
+01F0- 3F 91 39 27 10 EC 23 7C CC 20 38 06 E3 EA 49 CC   ?.9'..#|. 8...I.
+0200- 24 37 02 EC 51 36 34 C7 10 43 28 EC 37 00 D9 14   $7..Q64..C(.7...
+0210- 32 01 64 68 6C 6C 70 70 74 74 78 35 05 01 32 35   2.dhllppttx5..25
+0220- 65 64 D8 14 35 FB 0A 0A 64 D8 14 36 ED 21 35 64   ed..5...d..6.!5d
+0230- D9 14 35 37 00 66 02 69 32 00 00 00 49 5F 43 4C   ..57.f.i2...I_CL
+0240- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+0250- 45 51 10 40 4B 4C 00 50 45 52 49 4F 44 10 C4 09   EQ.@KL.PERIOD...
+0260- 00 00 4D 41 58 5F 44 45 4C 54 41 10 C4 04 00 00   ..MAX_DELTA.....
+0270- 55 50 49 4E 48 10 10 00 00 00 55 50 49 4E 4C 10   UPINH.....UPINL.
+0280- 11 00 00 00 56 50 49 4E 48 10 12 00 00 00 56 50   ....VPINH.....VP
+0290- 49 4E 4C 10 13 00 00 00 57 50 49 4E 48 10 14 00   INL.....WPINH...
+02A0- 00 00 57 50 49 4E 4C 10 15 00 00 00 4D 41 49 4E   ..WPINL.....MAIN
+02B0- 00                                                .
+////////////////////////////////////////////////////////////////////////////////////////////
+//                  inverter_pwm_test.spin
+
+// Example test file for inverter_pwm.spin
+
+// Author: Mark Tillotson
+// Updated: 2014-08-03
+// Designed For: P8X32A
+
+////////////////////////////////////////////////////////////////////////////////////////////
+
+Object "inverter_pwm_test" Interface:
+
+PUB  Main
+
+Program:  142 Longs
+Variable: 11 Longs
+
+_________
+PUB  Main
+
+////////////////////////////////////////////////////////////////////////////////////////////
+//                                TERMS OF USE: MIT License
+////////////////////////////////////////////////////////////////////////////////////////////
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this 
+// software and associated documentation files (the "Software"), to deal in the Software 
+// without restriction, including without limitation the rights to use, copy, modify, merge,
+// publish, distribute, sublicense, and/or sell copies of the Software, and to permit 
+// persons to whom the Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or
+// substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+// INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+// PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+// FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR 
+// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER 
+// DEALINGS IN THE SOFTWARE.
+////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,0 +1,7 @@
+Compiling...
+AD7822.spin
+|-Parallax Serial Terminal.spin
+AD7822.spin(149:25) : error : Undefined symbol
+Line:
+PinPing       long      _PINMASKPING            'Pin number for mask.
+Offending Item: _PINMASKPING

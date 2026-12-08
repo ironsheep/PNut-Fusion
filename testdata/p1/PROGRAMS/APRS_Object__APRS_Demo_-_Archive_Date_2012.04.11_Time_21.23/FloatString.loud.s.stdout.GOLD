@@ -1,0 +1,22 @@
+PARAM, FloatToString, Single, 0, 0
+PUB, FloatToString, 0, 1
+PARAM, FloatToScientific, Single, 1, 0
+PUB, FloatToScientific, 1, 1
+PARAM, FloatToMetric, Single, 2, 0
+PARAM, FloatToMetric, SuffixChr, 2, 1
+PUB, FloatToMetric, 2, 2
+PARAM, FloatToFormat, single, 3, 0
+PARAM, FloatToFormat, width, 3, 1
+PARAM, FloatToFormat, dp, 3, 2
+PUB, FloatToFormat, 3, 3
+PARAM, SetPrecision, NumberOfDigits, 4, 0
+PUB, SetPrecision, 4, 1
+PARAM, SetPositiveChr, PositiveChr, 5, 0
+PUB, SetPositiveChr, 5, 1
+PARAM, SetDecimalChr, DecimalChr, 6, 0
+PUB, SetDecimalChr, 6, 1
+PARAM, SetSeparatorChrs, ThousandsChr, 7, 0
+PARAM, SetSeparatorChrs, ThousandthsChr, 7, 1
+PUB, SetSeparatorChrs, 7, 2
+PARAM, StringToFloat, strptr, 8, 0
+PUB, StringToFloat, 8, 1

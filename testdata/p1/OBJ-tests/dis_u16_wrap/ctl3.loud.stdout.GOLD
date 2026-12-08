@@ -1,0 +1,6 @@
+Compiling...
+ctl3.spin
+|-C1.spin
+|-C2.spin
+|-C3.spin
+ctl3.spin : error : Object exceeds runtime memory limit by 6846 longs.

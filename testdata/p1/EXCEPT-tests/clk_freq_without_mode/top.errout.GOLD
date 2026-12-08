@@ -1,0 +1,4 @@
+top.spin(1:1) : error : _CLKFREQ/_XINFREQ specified without _CLKMODE
+Line:
+N/A
+Offending Item: N/A

@@ -1,0 +1,15 @@
+CON, _xinfreq, 5000000
+CON, _clkmode, 1032
+PUB, init, 0, 0
+PARAM, print, lable, 1, 0
+PARAM, print, val, 1, 1
+PUB, print, 1, 2
+PARAM, print2, lable1, 2, 0
+PARAM, print2, val1, 2, 1
+PARAM, print2, lable2, 2, 2
+PARAM, print2, val2, 2, 3
+PUB, print2, 2, 4
+PARAM, print3Dec, val1, 3, 0
+PARAM, print3Dec, val2, 3, 1
+PARAM, print3Dec, val3, 3, 2
+PUB, print3Dec, 3, 3

@@ -1,0 +1,90 @@
+Compiling...
+ADS1252.spin
+Done.
+Program size is 208 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: SAMPLE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CPIN
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: POUT
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: CLK
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: DPIN
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: SPIN
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: OUTPUT
+TYPE: 4A   VALUE: 00000010 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000040 (00000030)   NAME: LOOPA
+TYPE: 4A   VALUE: 00000060 (00000050)   NAME: LOOPB
+TYPE: 4A   VALUE: 0000008C (0000007c)   NAME: CTRAFREQ
+TYPE: 4A   VALUE: 00000090 (00000080)   NAME: DELAY
+TYPE: 4B   VALUE: 00000094 (00000084)   NAME: T1
+TYPE: 4B   VALUE: 00000094 (00000088)   NAME: ACLK
+TYPE: 4B   VALUE: 00000094 (0000008c)   NAME: PINOUT
+TYPE: 4B   VALUE: 00000094 (00000090)   NAME: ADAT
+TYPE: 4B   VALUE: 00000094 (00000094)   NAME: ASER
+TYPE: 4B   VALUE: 00000094 (00000098)   NAME: BITCOUNT
+TYPE: 4B   VALUE: 00000094 (0000009c)   NAME: DATA
+TYPE: 4B   VALUE: 00000094 (000000a0)   NAME: ADC_DATA
+TYPE: 4B   VALUE: 00000094 (000000a4)   NAME: WAITTIMER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CPINX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DPINX
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SPINX
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+
+Distilled longs: 0
+
+OBJ bytes: 215
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 1C 00 C0 00 C0 00 04 00 94 00 00 00 B7 00 00 00   ................
+0010- BA 00 00 00 F0 43 BC A0 21 46 BC 08 23 EC BF 68   .....C..!F..#..h
+0020- 04 42 FC 80 21 44 BC 08 22 F0 BF A0 1F F4 BF A0   .B..!D..".......
+0030- 04 42 FC 80 21 48 BC 08 04 42 FC 80 21 4A BC 08   .B..!H...B..!J..
+0040- 04 42 FC 80 19 4C FC A0 00 4E FC A0 20 52 BC A0   .B...L...N.. R..
+0050- 24 48 3C F0 24 48 3C F4 24 48 3C F0 24 48 3C F4   $H<.$H<.$H<.$H<.
+0060- F1 53 BC 80 25 E8 BF 68 20 52 BC F8 F2 49 3C 61   .S..%..h R...I<a
+0070- 01 4E FC 34 25 E8 BF 6C 20 52 BC F8 14 4C FC E4   .N.4%..l R...L..
+0080- 27 50 BC A0 21 50 3C 08 0C 00 7C 5C 00 3C 7C F0   'P..!P<...|\.<|.
+0090- 33 33 33 33 12 00 00 00 4B 35 37 01 1A 64 F3 45   3333....K57..d.E
+00A0- 6C F3 55 68 F3 51 44 54 EA 49 37 01 38 1A E3 64   l.Uh.QDT.I7.8..d
+00B0- EC 4D 34 C7 10 4B 28 42 80 61 32 40 21 32 58 33   .M4..K(B.a2@!2X3
+00C0- 32 00 00 00 EA 53 54 41 52 54 03 53 54 4F 50 00   2....START.STOP.
+00D0- 53 41 4D 50 4C 45 00                              SAMPLE.
+Object "ADS1252" Interface:
+
+PUB  Start( cPinx, dPinx, sPinx) : 
+PUB  Stop
+PUB  sample
+
+Program:  48 Longs
+Variable: 7 Longs
+
+___________________________________
+PUB  Start( cPinx, dPinx, sPinx) : 
+
+
+_________
+PUB  Stop
+
+
+___________
+PUB  sample
+
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

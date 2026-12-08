@@ -1,0 +1,11 @@
+CON, SignFlag, 1
+CON, ZeroFlag, 2
+CON, NaNFlag, 8
+CON, int, 0
+CON, fp, 1
+PARAM, start, _inPtr, 0, 0
+PARAM, start, int_or_fp, 0, 1
+PUB, start, 0, 2
+PUB, stop, 1, 0
+PARAM, set_kernel, kern_ptr, 2, 0
+PUB, set_kernel, 2, 1

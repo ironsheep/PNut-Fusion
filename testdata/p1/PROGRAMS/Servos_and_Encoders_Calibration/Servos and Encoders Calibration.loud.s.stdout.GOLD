@@ -1,0 +1,10 @@
+CON, LeftServo, 18
+CON, RightServo, 19
+CON, LeftEncoder, 1
+CON, RightEncoder, 0
+CON, StartLED, 6
+CON, StopLED, 5
+CON, speedCnt, 13
+CON, speedStep, 25
+CON, speedStart, -150
+PUB, Go, 0, 0

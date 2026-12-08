@@ -1,0 +1,4 @@
+top.spin(2:11) : error : Expected an expression term
+Line:
+  coginit(zz, 1, 2)
+Offending Item: zz

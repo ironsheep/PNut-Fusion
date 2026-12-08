@@ -1,0 +1,4 @@
+top.spin(2:12) : error : Expected ","
+Line:
+  coginit(1)
+Offending Item: )

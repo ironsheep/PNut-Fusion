@@ -1,0 +1,24 @@
+Unused Method Elimination:
+Unused Methods:
+i2cObject.Start
+i2cObject.Stop
+i2cObject.getLastAckBit
+i2cObject.getError
+i2cObject.clearError
+i2cObject.isStarted
+i2cObject.testBus
+i2cObject.readLocation
+i2cObject.writeLocation
+i2cObject.i2cRead
+mcp23016Object.isStarted
+mcp23016Object.WriteIOregister0
+mcp23016Object.WriteIOregister1
+mcp23016Object.WriteGP0
+mcp23016Object.WriteGP1
+mcp23016Object.ReadGP0
+mcp23016Object.ReadGP1
+---------------
+   17 methods removed
+    0 objects removed
+  804 bytes saved
+--------------------------

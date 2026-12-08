@@ -1,0 +1,75 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, clk_freq, 80000000
+CON, mSec, 80000
+CON, uSec, 80
+CON, ACK, 0
+CON, NAK, 1
+PUB, Main, 0, 0
+PARAM, Init, _PINscl, 1, 0
+PARAM, Init, _PINsda, 1, 1
+PUB, Init, 1, 2
+PUB, IsInitialized, 2, 0
+PARAM, WriteByteA8, ChipAddr, 3, 0
+PARAM, WriteByteA8, RegAddr, 3, 1
+PARAM, WriteByteA8, Value, 3, 2
+PUB, WriteByteA8, 3, 3
+PARAM, WriteByteA16, ChipAddr, 4, 0
+PARAM, WriteByteA16, RegAddr, 4, 1
+PARAM, WriteByteA16, Value, 4, 2
+PUB, WriteByteA16, 4, 3
+PARAM, WriteWordA8, ChipAddr, 5, 0
+PARAM, WriteWordA8, RegAddr, 5, 1
+PARAM, WriteWordA8, Value, 5, 2
+PUB, WriteWordA8, 5, 3
+PARAM, WriteWordA16, ChipAddr, 6, 0
+PARAM, WriteWordA16, RegAddr, 6, 1
+PARAM, WriteWordA16, Value, 6, 2
+PUB, WriteWordA16, 6, 3
+PARAM, WriteLongA8, ChipAddr, 7, 0
+PARAM, WriteLongA8, RegAddr, 7, 1
+PARAM, WriteLongA8, Value, 7, 2
+PUB, WriteLongA8, 7, 3
+PARAM, WriteLongA16, ChipAddr, 8, 0
+PARAM, WriteLongA16, RegAddr, 8, 1
+PARAM, WriteLongA16, Value, 8, 2
+PUB, WriteLongA16, 8, 3
+PARAM, WriteByteDirect, ChipAddr, 9, 0
+PARAM, WriteByteDirect, FlagByte, 9, 1
+PARAM, WriteByteDirect, OneByte, 9, 2
+PUB, WriteByteDirect, 9, 3
+PARAM, WriteBlockDirect, ChipAddr, 10, 0
+PARAM, WriteBlockDirect, FlagByte, 10, 1
+PARAM, WriteBlockDirect, OneByte, 10, 2
+PARAM, WriteBlockDirect, begin_end, 10, 3
+PUB, WriteBlockDirect, 10, 4
+PARAM, ReadByteA8, ChipAddr, 11, 0
+PARAM, ReadByteA8, RegAddr, 11, 1
+PUB, ReadByteA8, 11, 2
+PARAM, ReadByteA16, ChipAddr, 12, 0
+PARAM, ReadByteA16, RegAddr, 12, 1
+PUB, ReadByteA16, 12, 2
+PARAM, ReadWordA8, ChipAddr, 13, 0
+PARAM, ReadWordA8, RegAddr, 13, 1
+PUB, ReadWordA8, 13, 2
+PARAM, ReadWordA16, ChipAddr, 14, 0
+PARAM, ReadWordA16, RegAddr, 14, 1
+PUB, ReadWordA16, 14, 2
+PARAM, ReadLongA8, ChipAddr, 15, 0
+PARAM, ReadLongA8, RegAddr, 15, 1
+PUB, ReadLongA8, 15, 2
+PARAM, ReadLongA16, ChipAddr, 16, 0
+PARAM, ReadLongA16, RegAddr, 16, 1
+PUB, ReadLongA16, 16, 2
+PUB, Reset, 17, 0
+PUB, IsBusy, 18, 0
+PARAM, WhoOnBus, ptrOnBusArr, 19, 0
+PUB, WhoOnBus, 19, 1
+PARAM, CallChip, ChipAddr, 20, 0
+PUB, CallChip, 20, 1
+PUB, Start, 21, 0
+PARAM, WriteBus, BusByte, 22, 0
+PUB, WriteBus, 22, 1
+PARAM, ReadBus, acknak, 23, 0
+PUB, ReadBus, 23, 1
+PUB, Stop, 24, 0

@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+Display.Ff
+Display.Cr
+Display.Bs
+Display.Sig
+Display.Bin
+Display.Hex
+Display.LfHex
+---------------
+    7 methods removed
+    0 objects removed
+  144 bytes saved
+--------------------------

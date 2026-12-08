@@ -1,0 +1,4 @@
+top.spin(6:1) : error : Symbol is already defined
+Line:
+a       long    2
+Offending Item: a

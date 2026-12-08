@@ -1,0 +1,24 @@
+Unused Method Elimination:
+Unused Methods:
+STRINGS2.StrToUpper
+STRINGS2.SubStr
+STRINGS2.Parse
+STRINGS2.StrStr
+STRINGS2.StrPos
+STRINGS2.StrReplace
+STRINGS2.Concatenate
+STRINGS2.StrRev
+STRINGS2.Trim
+STRINGS2.Pad
+STRINGS2.StrRepeat
+STRINGS2.Capitalize
+STRINGS2.StrCount
+STRINGS2.WordWrap
+STRINGS2.CharPos
+STRINGS2.CharRPos
+STRINGS2.StrParse
+---------------
+   17 methods removed
+    0 objects removed
+  804 bytes saved
+--------------------------

@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+Serial_Lcd.stop
+Serial_Lcd.putc
+Serial_Lcd.str
+Serial_Lcd.cls
+Serial_Lcd.home
+Serial_Lcd.clrln
+Serial_Lcd.newline
+Serial_Lcd.gotoxy
+Serial_Lcd.cursor
+Serial_Lcd.custom
+Serial_Lcd.backlight
+---------------
+   11 methods removed
+    0 objects removed
+  324 bytes saved
+--------------------------

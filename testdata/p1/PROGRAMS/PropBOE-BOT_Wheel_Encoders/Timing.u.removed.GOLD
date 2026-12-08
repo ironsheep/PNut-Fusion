@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+Timing.Mark
+Timing.SinceMark
+Timing.Wait
+Timing.Out
+Timing.Increment
+---------------
+    5 methods removed
+    0 objects removed
+   88 bytes saved
+--------------------------

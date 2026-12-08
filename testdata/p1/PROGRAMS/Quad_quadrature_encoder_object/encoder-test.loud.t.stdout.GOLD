@@ -1,0 +1,5 @@
+encoder-test.spin
+encoder-test.spin(28:3) : error : Expected a unique object name
+Line:
+  enc :  "encoder"       ' The encoder library being tested/demonstrated
+Offending Item: enc

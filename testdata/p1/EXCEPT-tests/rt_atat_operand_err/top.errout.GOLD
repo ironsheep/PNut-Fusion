@@ -1,0 +1,4 @@
+top.spin(4:10) : error : Expected an expression term
+Line:
+  x := @@)
+Offending Item: )

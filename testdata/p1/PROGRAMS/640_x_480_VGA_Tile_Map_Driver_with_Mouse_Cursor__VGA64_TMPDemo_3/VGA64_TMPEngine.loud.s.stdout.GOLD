@@ -1,0 +1,186 @@
+CON, Light_Grey, 252
+CON, Grey, 168
+CON, Dark_Grey, 84
+CON, Light_Red, 192
+CON, Red, 128
+CON, Dark_Red, 64
+CON, Light_Green, 48
+CON, Green, 32
+CON, Dark_Green, 16
+CON, Light_Blue, 12
+CON, Blue, 8
+CON, Dark_Blue, 4
+CON, Light_Orange, 240
+CON, Orange, 160
+CON, Dark_Orange, 80
+CON, Light_Purple, 204
+CON, Purple, 136
+CON, Dark_Purple, 68
+CON, Light_Teal, 60
+CON, Teal, 40
+CON, Dark_Teal, 20
+CON, White, 255
+CON, Black, 0
+CON, Cursor_Left, 0
+CON, Cursor_Right, 1
+CON, Cursor_Down, 10
+CON, Cursor_Up, 11
+CON, Focus, -1
+CON, Backspace, 8
+CON, Tab, 9
+CON, Line_feed, 10
+CON, Vertical_Tab, 11
+CON, Form_Feed, 12
+CON, Carriage_Return, 13
+PARAM, printString, characters, 0, 0
+PUB, printString, 0, 1
+PARAM, printCharacter, character, 1, 0
+PUB, printCharacter, 1, 1
+PARAM, printBoxColor, foregroundColor, 2, 0
+PARAM, printBoxColor, backgroundColor, 2, 1
+PUB, printBoxColor, 2, 2
+PARAM, printBoxSize, startRow, 3, 0
+PARAM, printBoxSize, startColumn, 3, 1
+PARAM, printBoxSize, endRow, 3, 2
+PARAM, printBoxSize, endColumn, 3, 3
+PUB, printBoxSize, 3, 4
+PARAM, printCursorColor, color, 4, 0
+PUB, printCursorColor, 4, 1
+PARAM, printCursorRate, rate, 5, 0
+PUB, printCursorRate, 5, 1
+PUB, printCursorRow, 6, 0
+PUB, printCursotColumn, 7, 0
+PARAM, scrollUp, lines, 8, 0
+PARAM, scrollUp, color, 8, 1
+PARAM, scrollUp, startRow, 8, 2
+PARAM, scrollUp, startColumn, 8, 3
+PARAM, scrollUp, endRow, 8, 4
+PARAM, scrollUp, endColumn, 8, 5
+PUB, scrollUp, 8, 6
+PARAM, scrollDown, lines, 9, 0
+PARAM, scrollDown, color, 9, 1
+PARAM, scrollDown, startRow, 9, 2
+PARAM, scrollDown, startColumn, 9, 3
+PARAM, scrollDown, endRow, 9, 4
+PARAM, scrollDown, endColumn, 9, 5
+PUB, scrollDown, 9, 6
+PARAM, display3DTextBox, characters, 10, 0
+PARAM, display3DTextBox, textColor, 10, 1
+PARAM, display3DTextBox, topColor, 10, 2
+PARAM, display3DTextBox, centerColor, 10, 3
+PARAM, display3DTextBox, bottomColor, 10, 4
+PARAM, display3DTextBox, row, 10, 5
+PARAM, display3DTextBox, column, 10, 6
+PUB, display3DTextBox, 10, 7
+PARAM, display2DTextBox, characters, 11, 0
+PARAM, display2DTextBox, forgroundColor, 11, 1
+PARAM, display2DTextBox, backgroundColor, 11, 2
+PARAM, display2DTextBox, row, 11, 3
+PARAM, display2DTextBox, column, 11, 4
+PUB, display2DTextBox, 11, 5
+PARAM, display3DBox, topColor, 12, 0
+PARAM, display3DBox, centerColor, 12, 1
+PARAM, display3DBox, bottomColor, 12, 2
+PARAM, display3DBox, startRow, 12, 3
+PARAM, display3DBox, startColumn, 12, 4
+PARAM, display3DBox, endRow, 12, 5
+PARAM, display3DBox, endColumn, 12, 6
+PUB, display3DBox, 12, 7
+PARAM, display3DFrame, topColor, 13, 0
+PARAM, display3DFrame, centerColor, 13, 1
+PARAM, display3DFrame, bottomColor, 13, 2
+PARAM, display3DFrame, startRow, 13, 3
+PARAM, display3DFrame, startColumn, 13, 4
+PARAM, display3DFrame, endRow, 13, 5
+PARAM, display3DFrame, endColumn, 13, 6
+PUB, display3DFrame, 13, 7
+PARAM, display2DBox, color, 14, 0
+PARAM, display2DBox, startRow, 14, 1
+PARAM, display2DBox, startColumn, 14, 2
+PARAM, display2DBox, endRow, 14, 3
+PARAM, display2DBox, endColumn, 14, 4
+PUB, display2DBox, 14, 5
+PARAM, display2DFrame, color, 15, 0
+PARAM, display2DFrame, startRow, 15, 1
+PARAM, display2DFrame, startColumn, 15, 2
+PARAM, display2DFrame, endRow, 15, 3
+PARAM, display2DFrame, endColumn, 15, 4
+PUB, display2DFrame, 15, 5
+PARAM, displayBackup, startRow, 16, 0
+PARAM, displayBackup, startColumn, 16, 1
+PARAM, displayBackup, endRow, 16, 2
+PARAM, displayBackup, endColumn, 16, 3
+PARAM, displayBackup, wordBufferAddress, 16, 4
+PARAM, displayBackup, longBufferAddress, 16, 5
+PUB, displayBackup, 16, 6
+PARAM, displayRestore, startRow, 17, 0
+PARAM, displayRestore, startColumn, 17, 1
+PARAM, displayRestore, endRow, 17, 2
+PARAM, displayRestore, endColumn, 17, 3
+PARAM, displayRestore, wordBufferAddress, 17, 4
+PARAM, displayRestore, longBufferAddress, 17, 5
+PUB, displayRestore, 17, 6
+PARAM, scrollString, characters, 18, 0
+PARAM, scrollString, characterRate, 18, 1
+PARAM, scrollString, foregroundColor, 18, 2
+PARAM, scrollString, backgroundColor, 18, 3
+PARAM, scrollString, row, 18, 4
+PARAM, scrollString, startColumn, 18, 5
+PARAM, scrollString, endColumn, 18, 6
+PUB, scrollString, 18, 7
+PARAM, scrollCharacter, character, 19, 0
+PARAM, scrollCharacter, foregroundColor, 19, 1
+PARAM, scrollCharacter, backgroundColor, 19, 2
+PARAM, scrollCharacter, row, 19, 3
+PARAM, scrollCharacter, startColumn, 19, 4
+PARAM, scrollCharacter, endColumn, 19, 5
+PUB, scrollCharacter, 19, 6
+PARAM, displayString, characters, 20, 0
+PARAM, displayString, foregroundColor, 20, 1
+PARAM, displayString, backgroundColor, 20, 2
+PARAM, displayString, row, 20, 3
+PARAM, displayString, column, 20, 4
+PUB, displayString, 20, 5
+PARAM, displayCharacter, character, 21, 0
+PARAM, displayCharacter, foregroundColor, 21, 1
+PARAM, displayCharacter, backgroundColor, 21, 2
+PARAM, displayCharacter, row, 21, 3
+PARAM, displayCharacter, column, 21, 4
+PUB, displayCharacter, 21, 5
+PARAM, displayTile, address, 22, 0
+PARAM, displayTile, primaryColor, 22, 1
+PARAM, displayTile, secondaryColor, 22, 2
+PARAM, displayTile, tertiaryColor, 22, 3
+PARAM, displayTile, row, 22, 4
+PARAM, displayTile, column, 22, 5
+PUB, displayTile, 22, 6
+PUB, displayCursor, 23, 0
+PARAM, mouseCursorTile, address, 24, 0
+PUB, mouseCursorTile, 24, 1
+PARAM, mouseCursorColor, color, 25, 0
+PUB, mouseCursorColor, 25, 1
+PARAM, mouseRowBounds, startRow, 26, 0
+PARAM, mouseRowBounds, endRow, 26, 1
+PUB, mouseRowBounds, 26, 2
+PARAM, mouseColumnBounds, startColumn, 27, 0
+PARAM, mouseColumnBounds, endColumn, 27, 1
+PUB, mouseColumnBounds, 27, 2
+PUB, mouseTileRow, 28, 0
+PUB, mouseTileRowOffset, 29, 0
+PUB, mouseTileColumn, 30, 0
+PUB, mouseTileColumnOffset, 31, 0
+PARAM, displayState, state, 32, 0
+PUB, displayState, 32, 1
+PARAM, displayRate, rate, 33, 0
+PUB, displayRate, 33, 1
+PARAM, displayWait, frames, 34, 0
+PUB, displayWait, 34, 1
+PARAM, displayColor, redAmount, 35, 0
+PARAM, displayColor, greenAmount, 35, 1
+PARAM, displayColor, blueAmount, 35, 2
+PUB, displayColor, 35, 3
+PARAM, TMPEngineStart, pinGroup, 36, 0
+PARAM, TMPEngineStart, axisXAddress, 36, 1
+PARAM, TMPEngineStart, axisYAddress, 36, 2
+PUB, TMPEngineStart, 36, 3
+PUB, TMPEngineStop, 37, 0

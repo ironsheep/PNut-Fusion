@@ -1,0 +1,88 @@
+Compiling...
+Timing.spin
+Done.
+Program size is 132 bytes
+TYPE: 43   VALUE: 000186A0 (00000000)   NAME: _10US
+TYPE: 43   VALUE: 000003E8 (00000000)   NAME: _1MS
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _1S
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 04C4B400 (00000000)   NAME: CLK_FREQ
+TYPE: 43   VALUE: 00000320 (00000000)   NAME: US_10
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: PAUSE10US
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: PAUSE1MS
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: PAUSE1S
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: MARKSYNC10US
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: WAITSYNC
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: DELAY
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SYNCPOINT
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CLKCYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+
+Distilled longs: 0
+
+OBJ bytes: 246
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 0C 00 74 00 74 00 06 00 18 00 04 00 30 00 00 00   ..t.t.......0...
+0010- 47 00 00 00 5C 00 00 00 6E 00 00 00 35 C0 3A 01   G...\...n...5.:.
+0020- 86 A0 F6 64 F4 39 10 C8 ED 39 01 7D E4 49 48 3F   ...d.9...9.}.IH?
+0030- 91 EC 23 32 35 C0 39 03 E8 F6 64 F4 39 10 C8 ED   ..#25.9...d.9...
+0040- 39 01 7D E4 49 48 3F 91 EC 23 32 35 C0 36 F6 64   9.}.IH?..#25.6.d
+0050- F4 39 10 C8 ED 39 01 7D E4 49 48 3F 91 EC 23 32   .9...9.}.IH?..#2
+0060- 35 C0 3A 01 86 A0 F6 64 F4 39 01 7D E4 41 3F 91   5.:....d.9.}.A?.
+0070- 45 32 40 46 CC 23 32 00 4E 5F 31 30 55 53 10 A0   E2@F.#2.N_10US..
+0080- 86 01 00 5F 31 4D 53 10 E8 03 00 00 5F 31 53 10   ..._1MS....._1S.
+0090- 01 00 00 00 5F 43 4C 4B 4D 4F 44 45 10 08 04 00   ...._CLKMODE....
+00A0- 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 43 4C   ._XINFREQ.@KL.CL
+00B0- 4B 5F 46 52 45 51 10 00 B4 C4 04 55 53 5F 31 30   K_FREQ.....US_10
+00C0- 10 20 03 00 00 50 41 55 53 45 31 30 55 53 01 50   . ...PAUSE10US.P
+00D0- 41 55 53 45 31 4D 53 01 50 41 55 53 45 31 53 01   AUSE1MS.PAUSE1S.
+00E0- 4D 41 52 4B 53 59 4E 43 31 30 55 53 01 57 41 49   MARKSYNC10US.WAI
+00F0- 54 53 59 4E 43 00                                 TSYNC.
+ *****************************
+ *  Timing                   *
+ *  (C) 2006 Parallax, Inc.  *
+ *****************************
+ 
+ This object provides time-delay and time-synchronization functions.
+
+Object "Timing" Interface:
+
+PUB  pause10us(period)
+PUB  pause1ms(period)
+PUB  pause1s(period)
+PUB  marksync10us(period)
+PUB  waitsync
+
+Program:  29 Longs
+Variable: 3 Longs
+
+______________________
+PUB  pause10us(period)
+
+ Pause execution for period (in units of 10 us)
+
+_____________________
+PUB  pause1ms(period)
+
+ Pause execution for period (in units of 1 ms).
+
+____________________
+PUB  pause1s(period)
+
+ Pause execution for period (in units of 1 sec).
+
+_________________________
+PUB  marksync10us(period)
+
+
+_____________
+PUB  waitsync
+

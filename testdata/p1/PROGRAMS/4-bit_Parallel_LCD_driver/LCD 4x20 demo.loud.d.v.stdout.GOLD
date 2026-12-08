@@ -1,0 +1,186 @@
+Compiling...
+LCD 4x20 demo.spin
+|-LCD SPIN driver - 4x20.spin
+Done.
+Program size is 1644 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000017 (00000000)   NAME: RS_PIN
+TYPE: 43   VALUE: 00000016 (00000000)   NAME: RW_PIN
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: E_PIN
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: D4_PIN
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: LCD
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: CLS
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: HM
+TYPE: 51   VALUE: 00000010 (00000000)   NAME: CL
+TYPE: 51   VALUE: 00000014 (00000000)   NAME: CR
+TYPE: 51   VALUE: 00000014 (00000000)   NAME: COLUMNS
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: SEND
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 00000205 (00000000)   NAME: HEX
+TYPE: 50   VALUE: 00000206 (00000000)   NAME: BIN
+TYPE: 50   VALUE: 00000207 (00000000)   NAME: SCROLL_R
+TYPE: 50   VALUE: 00000208 (00000000)   NAME: SCROLL_L
+TYPE: 50   VALUE: 00000809 (00000000)   NAME: SCROLL_ALL
+TYPE: 50   VALUE: 0000010A (00000000)   NAME: SCROLL_UP
+TYPE: 50   VALUE: 0000010B (00000000)   NAME: SCROLL_DOWN
+TYPE: 50   VALUE: 0000010C (00000000)   NAME: BLINK
+TYPE: 50   VALUE: 0000020D (00000000)   NAME: BLINK_IND
+TYPE: 50   VALUE: 0000000E (00000000)   NAME: CLEAR
+TYPE: 50   VALUE: 0000000F (00000000)   NAME: HOME
+TYPE: 50   VALUE: 00000210 (00000000)   NAME: MOVE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+
+Distilled longs: 0
+
+OBJ bytes: 1707
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 7C 00 5C 06 D4 01 02 01 0C 00 04 00 D4 01 00 00   |.\.............
+0010- 3F 91 35 C0 EC 23 01 38 15 38 16 38 17 37 03 06   ?.5..#.8.8.8.7..
+0020- 02 01 01 87 80 D5 06 02 03 35 C0 37 00 F4 3F 91   .........5.7..?.
+0030- EC 23 01 87 80 E2 36 06 02 07 01 87 81 0B 37 00   .#....6.......7.
+0040- 06 02 07 01 87 81 20 37 21 06 02 07 01 87 81 35   ...... 7!......5
+0050- 37 01 06 02 07 3F 91 35 C0 EC 23 01 87 81 4A 38   7....?.5..#...J8
+0060- 52 87 81 5F 38 52 87 81 74 38 4C 87 81 89 38 4C   R.._8R..t8L...8L
+0070- 06 02 09 3F 91 35 C0 37 00 F4 EC 23 01 87 81 9E   ...?.5.7...#....
+0080- 06 02 0A 37 01 08 10 3F 91 35 C0 37 00 F6 EC 23   ...7...?.5.7...#
+0090- 01 35 06 02 0A 09 70 01 87 81 A8 06 02 0B 37 01   .5....p.......7.
+00A0- 08 10 3F 91 35 C0 37 00 F6 EC 23 01 35 06 02 0B   ..?.5.7...#.5...
+00B0- 09 70 01 06 02 0E 01 87 81 B8 06 02 03 01 37 21   .p............7!
+00C0- 06 02 0C 01 37 00 36 06 02 10 01 87 81 C6 06 02   ....7.6.........
+00D0- 03 01 37 00 35 06 02 0D 32 48 65 6C 6C 6F 20 77   ..7.5...2Hello w
+00E0- 6F 72 6C 64 21 00 54 68 69 73 20 4C 43 44 20 64   orld!.This LCD d
+00F0- 72 69 76 65 72 20 73 75 70 70 6F 72 74 73 20 73   river supports s
+0100- 63 72 6F 6C 6C 69 6E 67 20 74 65 78 74 2C 00 69   crolling text,.i
+0110- 6E 64 65 70 65 6E 64 65 6E 74 6C 79 20 20 20 20   ndependently    
+0120- 20 20 20 00 6F 6E 20 61 6C 6C 20 20 20 20 20 20      .on all      
+0130- 20 20 20 20 20 20 20 20 00 66 6F 75 72 20 6C 69           .four li
+0140- 6E 65 73 2E 20 20 20 20 20 20 20 20 20 00 6F 72   nes.         .or
+0150- 20 61 6C 6C 20 6C 69 6E 65 73 20 20 20 20 20 20    all lines      
+0160- 20 20 00 73 69 6D 75 6C 74 61 6E 65 6F 75 73 6C     .simultaneousl
+0170- 79 20 20 20 20 20 20 00 69 6E 20 62 6F 74 68 20   y      .in both 
+0180- 20 20 20 20 20 20 20 20 20 20 20 20 00 64 69 72               .dir
+0190- 65 63 74 69 6F 6E 73 2E 20 20 20 20 20 20 20 20   ections.        
+01A0- 20 00 53 63 72 6F 6C 6C 20 75 70 00 61 6E 64 20    .Scroll up.and 
+01B0- 73 63 72 6F 6C 6C 20 64 6F 77 6E 00 41 6C 73 6F   scroll down.Also
+01C0- 20 62 6C 69 6E 6B 69 6E 67 00 6F 6E 20 65 61 63    blinking.on eac
+01D0- 68 20 6C 69 6E 65 2E 00 88 04 19 00 64 00 00 00   h line......d...
+01E0- 86 00 04 00 BB 00 00 00 C8 00 08 00 14 01 00 00   ................
+01F0- 3C 01 00 00 53 01 00 00 6A 01 04 00 86 01 24 00   <...S...j.....$.
+0200- 4D 02 08 00 88 02 08 00 C5 02 00 00 EC 02 04 00   M...............
+0210- 3C 03 00 00 4A 03 00 00 52 03 00 00 7A 03 00 00   <...J...R...z...
+0220- 9B 03 04 00 C8 03 00 00 26 04 00 00 32 04 00 00   ........&...2...
+0230- 40 04 00 00 54 04 04 00 7F 04 00 00 64 41 68 45   @...T.......dAhE
+0240- 6C 49 70 4D 70 37 21 EC 51 50 4C 3E D6 1C 44 3D   lIpMp7!.QPL>..D=
+0250- D6 1C 48 3D D6 1C 40 3D D6 1C 01 05 13 32 37 24   ..H=..@=.....27$
+0260- 64 F9 64 37 06 F9 F0 0A 25 64 54 99 18 01 54 05   d.d7....%dT...T.
+0270- 15 56 2E 38 B4 54 38 14 0D 0D 38 28 0D 09 38 3C   .V.8.T8...8(..8<
+0280- 0D 05 38 50 0D 01 0C 38 14 56 4D 0C 04 04 01 64   ..8P...8.VM....d
+0290- 05 14 32 64 16 08 08 01 66 AE 80 05 02 09 78 32   ..2d....f.....x2
+02A0- 64 37 1E FC 6D 64 35 F9 0A 0A 64 6C EC E9 65 01   d7..md5...dl..e.
+02B0- 38 2D 05 02 3B 3B 9A CA 00 69 38 0A 08 2D 64 68   8-..;;...i8..-dh
+02C0- FE 0A 16 01 64 68 F6 38 30 EC 6C 68 36 FC F4 EC   ....dh.80.lh6...
+02D0- 05 02 68 66 57 62 1C 04 0C 60 68 36 FC F2 0A 05   ..hfWb...`h6....
+02E0- 01 38 30 05 02 38 0A 6A 56 09 53 32 37 02 68 ED   .80..8.jV.S27.h.
+02F0- 37 00 E3 66 43 68 08 1B 01 35 39 01 37 37 01 66   7..fCh...59.77.f
+0300- C1 37 23 E8 38 30 38 39 12 38 41 38 46 12 0F 05   .7#.8089.8A8F...
+0310- 02 09 65 32 37 04 68 ED 66 43 68 08 0D 01 36 66   ..e27.h.fCh...6f
+0320- C1 36 E8 38 30 EC 05 02 09 73 32 64 16 08 12 3F   .6.80....s2d...?
+0330- 91 35 C0 38 0A F6 EC 23 01 66 AE 80 68 05 11 09   .5.8...#.f..h...
+0340- 6E 32 64 64 16 EC 6D 64 16 08 12 3F 91 35 C0 38   n2dd..md...?.5.8
+0350- 0A F6 EC 23 01 6E B6 80 68 05 12 09 6E 32 64 16   ...#.n..h...n2d.
+0360- CD 38 6C 16 CD 3C 74 16 CD 40 7C 16 CD 44 CC 38   .8l..<t..@|..D.8
+0370- CC 3C F2 CC 40 F2 CC 44 F2 0A 80 A8 3F 91 35 C0   .<..@..D....?.5.
+0380- 38 0A F6 EC 23 CC 38 0A 21 68 38 52 FC 0A 07 01   8...#.8.!h8R....
+0390- 66 AE 80 36 05 11 68 38 4C FC 0A 0B 01 64 CC 38   f..6..h8L....d.8
+03A0- EC 36 ED 80 36 05 12 CE 38 3E CC 3C 0A 23 70 38   .6..6...8>.<.#p8
+03B0- 52 FC 0A 08 01 6E AE 80 37 00 05 11 70 38 4C FC   R....n..7...p8L.
+03C0- 0A 0C 01 6C CC 3C EC 36 ED 80 37 00 05 12 CE 3C   ...l.<.6..7....<
+03D0- 3E CC 40 0A 23 78 38 52 FC 0A 08 01 76 AE 80 37   >.@.#x8R....v..7
+03E0- 21 05 11 78 38 4C FC 0A 0C 01 74 CC 40 EC 36 ED   !..x8L....t.@.6.
+03F0- 80 37 21 05 12 CE 40 3E CC 44 0A 25 CC 20 38 52   .7!...@>.D.%. 8R
+0400- FC 0A 08 01 7E AE 80 37 01 05 11 CC 20 38 4C FC   ....~..7.... 8L.
+0410- 0A 0C 01 7C CC 44 EC 36 ED 80 37 01 05 12 CE 44   ...|.D.6..7....D
+0420- 3E 04 FF 4A 32 37 01 6D 01 6C 36 05 10 35 69 01   >..J27.m.l6..5i.
+0430- 54 38 14 ED 98 18 05 02 35 38 14 36 ED 6A 02 6F   T8......58.6.j.o
+0440- 37 01 37 00 6E 02 61 01 36 36 05 10 01 64 05 03   7.7.n.a.66...d..
+0450- 54 38 14 36 ED FC 0B 07 01 37 04 05 02 04 71 32   T8.6.....7....q2
+0460- 36 6D 01 6C 36 05 10 35 69 01 54 38 14 EC 98 18   6m.l6..5i.T8....
+0470- 05 02 35 38 14 36 ED 6A 02 6F 36 37 21 6E 02 62   ..58.6.j.o67!n.b
+0480- 01 37 01 36 05 10 01 64 05 03 54 38 3C 38 14 EC   .7.6...d..T8<8..
+0490- 36 ED FC 0B 07 01 37 04 05 02 04 6E 32 66 B6 34   6.....7....n2f.4
+04A0- E4 66 80 0A 1E 35 C0 37 00 F6 3F 91 EC 23 01 37   .f...5.7..?..#.7
+04B0- 02 05 02 35 C0 37 00 F6 3F 91 EC 23 01 38 0C 05   ...5.7..?..#.8..
+04C0- 02 04 5A 32 8B 68 64 36 ED 38 14 F4 9B 18 38 14   ..Z2.hd6.8....8.
+04D0- 1C 6A B6 34 E4 6A 80 0A 3A 35 C0 37 00 F6 3F 91   .j.4.j..:5.7..?.
+04E0- EC 23 01 64 36 05 10 38 14 08 07 01 37 04 05 02   .#.d6..8....7...
+04F0- 09 79 35 C0 37 00 F6 3F 91 EC 23 01 64 36 05 10   .y5.7..?..#.d6..
+0500- 35 6D 01 6C 98 68 05 02 35 38 14 36 ED 6E 02 72   5m.l.h..58.6.n.r
+0510- 04 FF BE 32 01 36 05 02 35 55 8B 18 37 04 38 50   ...2.6..5U..7.8P
+0520- 18 32 01 37 00 05 02 35 55 32 01 37 06 64 36 ED   .2.7...5U2.7.d6.
+0530- 36 E8 37 05 F4 EA 64 36 ED 37 00 E8 38 0A F4 EA   6.7...d6.7..8...
+0540- 68 36 ED EC 05 02 64 36 ED 38 14 F4 68 EC 36 ED   h6....d6.8..h.6.
+0550- 55 32 01 68 36 05 10 68 36 ED 38 14 F4 55 38 14   U2.h6..h6.8..U8.
+0560- 36 ED 08 0A 01 54 36 EC 98 18 05 02 09 76 01 64   6....T6......v.d
+0570- 05 02 32 68 36 ED 38 14 F4 38 14 EC 36 ED 55 38   ..2h6.8..8..6.U8
+0580- 14 6D 01 68 6C 05 10 01 54 36 ED 98 18 05 02 38   .m.hl...T6.....8
+0590- 14 37 00 6E 02 6C 01 68 36 05 10 01 64 05 02 32   .7.n.l.h6...d..2
+05A0- 3F 91 35 C0 39 03 E8 F6 38 14 F4 EC 23 37 21 50   ?.5.9...8...#7!P
+05B0- 4C 3E B4 01 05 18 3F 91 35 C0 39 03 E8 F6 38 05   L>....?.5.9...8.
+05C0- F4 EC 23 37 21 50 4C 3E B4 01 05 18 3F 91 35 C0   ..#7!PL>....?.5.
+05D0- 39 03 E8 F6 EC 23 37 21 50 4C 3E B4 01 05 18 01   9....#7!PL>.....
+05E0- 05 17 37 00 50 4C 3E B4 01 05 18 01 38 28 05 14   ..7.PL>.....8(..
+05F0- 01 38 0C 05 14 01 38 06 05 14 01 05 0E 32 01 05   .8....8......2..
+0600- 17 48 3D D4 18 01 64 05 16 32 01 05 17 48 3D D4   .H=...d..2...H=.
+0610- 1C 01 64 98 18 05 16 32 64 37 01 E2 50 4C 3E B4   ..d....2d7..PL>.
+0620- 01 05 18 64 50 4C 3E B4 01 05 18 32 36 65 50 3D   ...dPL>....26eP=
+0630- D6 18 48 3D D4 18 44 3D D4 1C 64 0A 11 40 3D D4   ..H=..D=..d..@=.
+0640- 1C 50 3D 92 65 40 3D D4 18 01 05 18 04 6C 50 3D   .P=.e@=......lP=
+0650- D6 1C 44 3D D4 18 32 40 3D D4 1C 40 3D D4 18 32   ..D=..2@=..@=..2
+0660- C1 5F 43 4C 4B 4D 4F 44 45 10 08 04 00 00 5F 58   ._CLKMODE....._X
+0670- 49 4E 46 52 45 51 10 40 4B 4C 00 52 53 5F 50 49   INFREQ.@KL.RS_PI
+0680- 4E 10 17 00 00 00 52 57 5F 50 49 4E 10 16 00 00   N.....RW_PIN....
+0690- 00 45 5F 50 49 4E 10 15 00 00 00 44 34 5F 50 49   .E_PIN.....D4_PI
+06A0- 4E 10 10 00 00 00 4D 41 49 4E 00                  N.....MAIN.
+Ÿ
+  ‘ Parallel 4 x 20 LCD demo                 ‘   
+  ‘ Author: Chris Gadd                       ‘   
+  ‘ Copyright (c) 2013 Chris Gadd            ‘   
+  ‘ See end of file for terms of use.        ‘                                                         
+  œ
+
+  A short demonstration of my parallel LCD driver using a 4 x 20 display in 4-bit mode
+   Full details in LCD driver object
+  
+
+Object "LCD 4x20 demo" Interface:
+
+PUB  Main
+
+Program:  407 Longs
+Variable: 31 Longs
+
+_________
+PUB  Main
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

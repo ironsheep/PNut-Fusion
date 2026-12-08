@@ -1,0 +1,4 @@
+top.spin(2:12) : error : Expected end of line
+Line:
+  return 1 2
+Offending Item: 2

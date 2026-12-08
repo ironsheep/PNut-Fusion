@@ -1,0 +1,32 @@
+Unused Method Elimination:
+Unused Methods:
+W5100_Indirect_Driver.StartINDIRECT
+W5100_Indirect_Driver.InitAddresses
+W5100_Indirect_Driver.WriteMACaddress
+W5100_Indirect_Driver.WriteGatewayAddress
+W5100_Indirect_Driver.WriteSubnetMask
+W5100_Indirect_Driver.WriteIPaddress
+W5100_Indirect_Driver.ReadMACaddress
+W5100_Indirect_Driver.ReadGatewayAddress
+W5100_Indirect_Driver.ReadSubnetMask
+W5100_Indirect_Driver.ReadIPaddress
+W5100_Indirect_Driver.PingBlock
+W5100_Indirect_Driver.ResetHardware
+W5100_Indirect_Driver.ResetSoftware
+W5100_Indirect_Driver.SocketOpen
+W5100_Indirect_Driver.SocketTCPlisten
+W5100_Indirect_Driver.SocketTCPconnect
+W5100_Indirect_Driver.SocketTCPestablished
+W5100_Indirect_Driver.SocketTCPdisconnect
+W5100_Indirect_Driver.SocketClose
+W5100_Indirect_Driver.rxTCP
+W5100_Indirect_Driver.txTCP
+W5100_Indirect_Driver.rxUDP
+W5100_Indirect_Driver.txUDP
+W5100_Indirect_Driver.readIND
+W5100_Indirect_Driver.writeIND
+---------------
+   25 methods removed
+    0 objects removed
+ 1664 bytes saved
+--------------------------

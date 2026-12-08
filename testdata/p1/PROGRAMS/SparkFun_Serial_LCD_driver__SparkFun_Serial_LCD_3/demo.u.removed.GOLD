@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+simple_serial.rx
+SparkFun_Serial_LCD.dec
+SparkFun_Serial_LCD.hex
+SparkFun_Serial_LCD.clrln
+SparkFun_Serial_LCD.displayOff
+SparkFun_Serial_LCD.displayOn
+---------------
+    6 methods removed
+    0 objects removed
+  260 bytes saved
+--------------------------

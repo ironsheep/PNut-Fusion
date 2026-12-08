@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+vga_40x18_rom_hc.pasm_image
+VGA_40x18_rom_text.stop
+VGA_40x18_rom_text.str
+VGA_40x18_rom_text.dec
+VGA_40x18_rom_text.hex
+VGA_40x18_rom_text.bin
+---------------
+    6 methods removed
+    0 objects removed
+  172 bytes saved
+--------------------------

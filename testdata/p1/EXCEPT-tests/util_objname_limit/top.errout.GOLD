@@ -1,0 +1,4 @@
+top.spin(34:9) : error : Limit of 32 unique objects exceeded
+Line:
+  o33 : "f33"
+Offending Item: "f33"

@@ -1,0 +1,13 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, PIN_DEMO, 17
+CON, FRQX_DEMO, 1073741
+CON, FRQX_OFFSET_DEMO, 27
+PUB, demo, 0, 0
+PARAM, Triangle, pin, 1, 0
+PARAM, Triangle, frqx, 1, 1
+PARAM, Triangle, offset, 1, 2
+PUB, Triangle, 1, 3
+PARAM, PWMinverter, pin, 2, 0
+PARAM, PWMinverter, offset, 2, 1
+PUB, PWMinverter, 2, 2

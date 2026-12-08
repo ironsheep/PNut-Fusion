@@ -1,0 +1,43 @@
+Unused Method Elimination:
+Unused Methods:
+pcFullDuplexSerial4FC.AddPort
+pcFullDuplexSerial4FC.Start
+pcFullDuplexSerial4FC.getCogID
+pcFullDuplexSerial4FC.rxflush
+pcFullDuplexSerial4FC.rxcheck
+pcFullDuplexSerial4FC.rxtime
+pcFullDuplexSerial4FC.rx
+pcFullDuplexSerial4FC.tx
+pcFullDuplexSerial4FC.txflush
+pcFullDuplexSerial4FC.str
+pcFullDuplexSerial4FC.strln
+pcFullDuplexSerial4FC.dec
+pcFullDuplexSerial4FC.decf
+pcFullDuplexSerial4FC.decx
+pcFullDuplexSerial4FC.decl
+pcFullDuplexSerial4FC.hex
+pcFullDuplexSerial4FC.ihex
+pcFullDuplexSerial4FC.bin
+pcFullDuplexSerial4FC.padchar
+pcFullDuplexSerial4FC.ibin
+pcFullDuplexSerial4FC.putc
+pcFullDuplexSerial4FC.newline
+pcFullDuplexSerial4FC.cls
+pcFullDuplexSerial4FC.getc
+pcFullDuplexSerial4FC.dbprintf0
+pcFullDuplexSerial4FC.dbprintf1
+pcFullDuplexSerial4FC.dbprintf2
+pcFullDuplexSerial4FC.dbprintf3
+pcFullDuplexSerial4FC.dbprintf4
+pcFullDuplexSerial4FC.dbprintf5
+pcFullDuplexSerial4FC.dbprintf6
+pcFullDuplexSerial4FC.dbprintf
+pcFullDuplexSerial4FC.GetLock
+pcFullDuplexSerial4FC.FreeLock
+pcFullDuplexSerial4FC.getcodeptr
+pcFullDuplexSerial4FC.getcodesize
+---------------
+   36 methods removed
+    0 objects removed
+ 1336 bytes saved
+--------------------------

@@ -1,0 +1,34 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+usb-fs-host.SetDebugFlags
+usb-fs-host.UnConfigure
+usb-fs-host.DeviceDescriptor
+usb-fs-host.ConfigDescriptor
+usb-fs-host.VendorID
+usb-fs-host.ProductID
+usb-fs-host.ClearHalt
+usb-fs-host.FindInterface
+usb-fs-host.EndpointDirection
+usb-fs-host.EndpointType
+usb-fs-host.ControlWrite
+usb-fs-host.InterruptRead
+adb-shell-module.shellbuf
+adb-shell-module.tx
+adb-shell-module.dec
+adb-shell-module.blink
+adb-shell-module.lvc
+adb-shell-module.msgcmd
+stringoutput_external_buffer.buf
+stringoutput_external_buffer.last
+stringoutput_external_buffer.dec
+stringoutput_external_buffer.hex
+stringoutput_external_buffer.bin
+---------------
+   27 methods removed
+    0 objects removed
+  908 bytes saved
+--------------------------

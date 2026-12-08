@@ -1,0 +1,4 @@
+top.spin(5:1) : error : Expected a constant, unary operator, or "("
+Line:
+        byte    1,
+Offending Item: 

@@ -1,0 +1,4 @@
+top.spin(4:15) : error : Object exceeds 128k (before distilling)
+Line:
+  x := cognew(@stk, 0)
+Offending Item: @

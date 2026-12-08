@@ -1,0 +1,23 @@
+CON, _1us, 1000000
+CON, _W1, 343
+CON, _W2, 215
+CON, _W3, 311
+CON, _W4, 183
+CON, _Pression, 47
+CON, _Temperature, 79
+PARAM, Init, inSCLK, 0, 0
+PARAM, Init, inDOUT, 0, 1
+PARAM, Init, inDIN, 0, 2
+PUB, Init, 0, 3
+PARAM, TAct, void, 1, 0
+PUB, TAct, 1, 1
+PARAM, PAct, void, 2, 0
+PUB, PAct, 2, 1
+PARAM, Cx, num, 3, 0
+PUB, Cx, 3, 1
+PARAM, delay_us, period, 4, 0
+PUB, delay_us, 4, 1
+PARAM, lpf, Act, 5, 0
+PARAM, lpf, Awg, 5, 1
+PARAM, lpf, Coeff, 5, 2
+PUB, lpf, 5, 3

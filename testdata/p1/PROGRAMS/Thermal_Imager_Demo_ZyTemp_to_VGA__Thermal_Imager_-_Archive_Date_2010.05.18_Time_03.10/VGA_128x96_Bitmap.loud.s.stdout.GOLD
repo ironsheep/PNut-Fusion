@@ -1,0 +1,18 @@
+CON, hp, 128
+CON, vp, 96
+CON, hf, 8
+CON, hs, 48
+CON, hb, 80
+CON, vf, 1
+CON, vs, 3
+CON, vb, 28
+CON, hn, 1
+CON, vn, 1
+CON, pr, 55
+CON, xtiles, 32
+CON, hv_inactive, 50529027
+PARAM, start, BasePin, 0, 0
+PARAM, start, PixelPtr, 0, 1
+PARAM, start, SyncPtr, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0

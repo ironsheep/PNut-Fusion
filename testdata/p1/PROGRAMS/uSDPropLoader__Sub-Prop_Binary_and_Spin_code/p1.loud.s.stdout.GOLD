@@ -1,0 +1,4 @@
+CON, _clkmode, 1028
+CON, _xinfreq, 5000000
+CON, _ledStats, 15
+PUB, Main, 0, 0

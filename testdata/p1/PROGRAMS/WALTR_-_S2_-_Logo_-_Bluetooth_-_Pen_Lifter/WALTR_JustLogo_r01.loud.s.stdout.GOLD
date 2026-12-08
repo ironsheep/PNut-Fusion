@@ -1,0 +1,16 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, BUF_SIZE, 8192
+CON, BUF_ERR_NOSPACE, 1
+CON, MODE_LOGO, 1
+CON, MODE_DIRECT, 2
+CON, CR, 13
+CON, SPD_DEFAULT, 3
+CON, SPD_FB, 70
+CON, SPD_LR, 70
+CON, FORCE_7BIT_DATA, 0
+CON, TERRAPIN_V1, 0
+PUB, start, 0, 0
+PUB, bufcheck, 1, 0
+PARAM, bufadd, input_byte, 2, 0
+PUB, bufadd, 2, 1

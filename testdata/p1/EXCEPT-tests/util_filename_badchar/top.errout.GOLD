@@ -1,0 +1,4 @@
+top.spin(5:10) : error : Invalid filename character
+Line:
+  file "a/b"
+Offending Item: /

@@ -1,0 +1,11 @@
+PARAM, start, Pin, 0, 0
+PARAM, start, State, 0, 1
+PARAM, start, RCValueAddress, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PARAM, RCTIME, Pin, 2, 0
+PARAM, RCTIME, State, 2, 1
+PARAM, RCTIME, RCValueAddress, 2, 2
+PUB, RCTIME, 2, 3
+PARAM, Pause1ms, Period, 3, 0
+PUB, Pause1ms, 3, 1

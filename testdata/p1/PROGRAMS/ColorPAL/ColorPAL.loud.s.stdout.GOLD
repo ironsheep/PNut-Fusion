@@ -1,0 +1,11 @@
+PARAM, Init, pal_pin, 0, 0
+PUB, Init, 0, 1
+PARAM, LEDColor, r, 1, 0
+PARAM, LEDColor, g, 1, 1
+PARAM, LEDColor, b, 1, 2
+PUB, LEDColor, 1, 3
+PUB, GetRed, 2, 0
+PUB, GetGreen, 3, 0
+PUB, GetBlue, 4, 0
+PARAM, HexCharToDec, c, 5, 0
+PUB, HexCharToDec, 5, 1

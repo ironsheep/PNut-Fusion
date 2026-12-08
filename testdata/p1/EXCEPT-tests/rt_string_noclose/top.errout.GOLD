@@ -1,0 +1,4 @@
+top.spin(4:19) : error : Expected "," or ")"
+Line:
+  x := string("a" 1)
+Offending Item: 1

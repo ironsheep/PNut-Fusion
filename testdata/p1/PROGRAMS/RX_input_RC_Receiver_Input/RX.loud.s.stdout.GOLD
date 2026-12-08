@@ -1,0 +1,7 @@
+PARAM, Start, pins_array_address, 0, 0
+PARAM, Start, pulsewidth_array_address, 0, 1
+PUB, Start, 0, 2
+PUB, Stop, 1, 0
+PARAM, readPins, pins_address, 2, 0
+PARAM, readPins, pulsewidth_address, 2, 1
+PUB, readPins, 2, 2

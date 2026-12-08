@@ -1,0 +1,29 @@
+CON, _clkmode, 136
+CON, _xinfreq, 5000000
+CON, power, 1
+CON, circuit0, 2
+CON, circuit1, 3
+CON, circuit2, 4
+CON, circuit3, 5
+CON, circuit4, 6
+CON, circuit5, 7
+CON, circuit6, 8
+CON, circuit7, 9
+CON, TX_Pin2, 10
+CON, output_pin0, 16
+CON, output_pin1, 17
+CON, output_pin2, 18
+CON, output_pin3, 19
+CON, output_pin4, 20
+CON, output_pin5, 21
+CON, output_pin6, 22
+CON, output_pin7, 23
+CON, TX_Pin, 0
+CON, Baud1, 19200
+CON, Baud2, 32500
+PUB, Main, 0, 0
+PUB, Send_Display_Data, 1, 0
+PUB, MIDI_TX, 2, 0
+PUB, Run_Display, 3, 0
+PUB, Run_Display2, 4, 0
+PUB, Run_Display3, 5, 0

@@ -1,0 +1,28 @@
+PARAM, readByte, EEPROMaddress, 0, 0
+PUB, readByte, 0, 1
+PARAM, writeByte, EEPROMaddress, 1, 0
+PARAM, writeByte, value, 1, 1
+PUB, writeByte, 1, 2
+PARAM, readWord, EEPROMaddress, 2, 0
+PUB, readWord, 2, 1
+PARAM, writeWord, EEPROMaddress, 3, 0
+PARAM, writeWord, value, 3, 1
+PUB, writeWord, 3, 2
+PARAM, readLong, EEPROMaddress, 4, 0
+PUB, readLong, 4, 1
+PARAM, writeLong, EEPROMaddress, 5, 0
+PARAM, writeLong, value, 5, 1
+PUB, writeLong, 5, 2
+PARAM, readPage, EEPROMaddress, 6, 0
+PARAM, readPage, RAMaddress, 6, 1
+PARAM, readPage, byteCount, 6, 2
+PUB, readPage, 6, 3
+PARAM, writePage, EEPROMaddress, 7, 0
+PARAM, writePage, RAMaddress, 7, 1
+PARAM, writePage, byteCount, 7, 2
+PUB, writePage, 7, 3
+PARAM, ROMEngineStart, dataPinNumber, 8, 0
+PARAM, ROMEngineStart, clockPinNumber, 8, 1
+PARAM, ROMEngineStart, lockNumberToUse, 8, 2
+PUB, ROMEngineStart, 8, 3
+PUB, ROMEngineStop, 9, 0

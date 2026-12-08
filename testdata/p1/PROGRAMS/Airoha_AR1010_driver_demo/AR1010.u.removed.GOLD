@@ -1,0 +1,31 @@
+Unused Method Elimination:
+Unused Methods:
+Clock.SetClock
+Clock.PauseUSec
+Clock.PauseSec
+Clock.MarkSync
+Clock.WaitSyncUSec
+Clock.WaitSyncMSec
+Clock.WaitSyncSec
+Clock.Valid
+Clock.OneBit
+Basic_I2C_Driver.ReadPage
+Basic_I2C_Driver.ReadByte
+Basic_I2C_Driver.ReadWord
+Basic_I2C_Driver.ReadLong
+Basic_I2C_Driver.WritePage
+Basic_I2C_Driver.WriteByte
+Basic_I2C_Driver.WriteWord
+Basic_I2C_Driver.WriteLong
+Basic_I2C_Driver.WriteWait
+Basic_I2C_Driver.devicePresent
+Basic_I2C_Driver.writeLocation
+Basic_I2C_Driver.readLocation
+AR1010.Mute
+AR1010.SetVolume
+AR1010.SetFrequency
+---------------
+   24 methods removed
+    0 objects removed
+  988 bytes saved
+--------------------------

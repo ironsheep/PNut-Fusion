@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+Stepper.Stop
+Stepper.EnqueueCmd
+Stepper.EnqueueCmdArg
+Stepper.SetInterrupt
+Stepper.GetInterrupt
+Stepper.QueueEmpty
+Stepper.PurgeQueue
+Stepper.StartWatchLSws
+Stepper.StopWatchLSws
+Stepper.LSwStates
+Stepper.LSwLon
+Stepper.LSwRon
+Stepper.ResetLSwStates
+Stepper.Enqueue
+---------------
+   14 methods removed
+    0 objects removed
+  300 bytes saved
+--------------------------

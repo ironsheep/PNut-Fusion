@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+dualPing.selectAB
+dualPing.Ticks
+dualPing.Inches
+dualPing.Tenths
+dualPing.Centimeters
+dualPing.Millimeters
+dualPing.FirePing
+dualPing.ReadPing
+dualPing.ReadPingIn
+dualPing.ReadPingTenths
+dualPing.ReadPingCm
+dualPing.ReadPingMm
+---------------
+   12 methods removed
+    0 objects removed
+  284 bytes saved
+--------------------------

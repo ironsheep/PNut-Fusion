@@ -1,0 +1,4 @@
+top.spin(1:11) : error : Expected "," or ")"
+Line:
+PUB main(a b)
+Offending Item: b

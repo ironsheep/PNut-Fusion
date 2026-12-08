@@ -1,0 +1,73 @@
+Unused Method Elimination:
+Unused Methods:
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.Hex
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.NewLine
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+i2cDriver.Main
+i2cDriver.WriteByteA16
+i2cDriver.WriteWordA8
+i2cDriver.WriteWordA16
+i2cDriver.WriteLongA8
+i2cDriver.WriteLongA16
+i2cDriver.WriteByteDirect
+i2cDriver.WriteBlockDirect
+i2cDriver.ReadByteA16
+i2cDriver.ReadWordA8
+i2cDriver.ReadWordA16
+i2cDriver.ReadLongA8
+i2cDriver.ReadLongA16
+i2cDriver.IsBusy
+i2cDriver.WhoOnBus
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.Hex
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.NewLine
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+MCP23017Driver.CfgPUrB
+MCP23017Driver.CfgIntA
+MCP23017Driver.CfgIntB
+MCP23017Driver.SetA
+MCP23017Driver.SetB
+MCP23017Driver.SetAB
+MCP23017Driver.GetAB
+MCP23017Driver.GetPin
+MCP23017Driver.private_method_name
+---------------
+   66 methods removed
+    0 objects removed
+ 1816 bytes saved
+--------------------------

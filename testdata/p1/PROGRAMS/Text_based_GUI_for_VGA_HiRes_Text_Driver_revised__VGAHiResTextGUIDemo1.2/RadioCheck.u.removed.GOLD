@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+RadioCheck.DrawText
+RadioCheck.IsIn
+RadioCheck.Select
+RadioCheck.IsSet
+RadioCheck.set_gzidx
+RadioCheck.get_gzidx
+---------------
+    6 methods removed
+    0 objects removed
+  160 bytes saved
+--------------------------

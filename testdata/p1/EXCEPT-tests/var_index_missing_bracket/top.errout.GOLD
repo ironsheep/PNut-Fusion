@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Expected "]"
+Line:
+  x[1 2] := 1
+Offending Item: 2

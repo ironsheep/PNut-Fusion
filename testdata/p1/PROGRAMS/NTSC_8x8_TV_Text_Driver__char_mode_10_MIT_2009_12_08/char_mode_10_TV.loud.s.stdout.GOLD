@@ -1,0 +1,29 @@
+CON, _CLKMODE, 520
+CON, _XINFREQ, 10000000
+CON, NTSC_color_frequency, 3579545
+CON, NTSC_hsync_clocks, 624
+CON, NTSC_active_video_clocks, 3008
+CON, NTSC_lines_per_frame, 244
+CONF, number_of_chars_per_line, 40.000000
+CONF, horizontal_pixels, 320.000000
+CON, number_of_character_rows, 24
+CON, vertical_pixel_height, 1
+CON, horizontal_offset, 0
+CON, vertical_offset, 0
+CONF, overall_image_size, 200.000000
+CON, INT_horizontal_pixels, 320
+CON, clocks_per_active_scan_line, 2560
+CON, clocks_per_pixel, 8
+CON, number_of_active_scan_lines, 192
+CON, bytes_per_line, 40
+CON, waitvids_per_line, 40
+CON, clocks_per_waitvid_frame, 64
+CON, overscan, 448
+CON, color_correction, 0
+CON, backporch, 224
+CON, frontporch, 224
+CON, vert_overscan, 52
+CON, vert_backporch, 26
+CON, vert_frontporch, 26
+PARAM, start, params, 0, 0
+PUB, start, 0, 1

@@ -1,0 +1,4 @@
+top.spin(5:1) : error : Expected "]"
+Line:
+        byte    1[2
+Offending Item: 

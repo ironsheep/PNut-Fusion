@@ -1,0 +1,27 @@
+Unused Method Elimination:
+Unused Methods:
+VGA.graphics.Sine
+VGA.graphics.Cosine
+VGA.graphics.ArcSine
+VGA.graphics.ArcCosine
+VGA.graphics.plot
+VGA.graphics.point
+VGA.graphics.character
+VGA.graphics.line
+VGA.graphics.box
+VGA.graphics.boxfill
+VGA.graphics.pointcolor
+VGA.graphics.clear
+VGA.graphics.color
+VGA.graphics.Text
+VGA.graphics.deg
+VGA.graphics.bit13
+VGA.graphics.shape
+VGA.graphics.SimpleNum
+VGA.graphics.SimpleHEX
+VGA.graphics.HexCore
+---------------
+   20 methods removed
+    0 objects removed
+  596 bytes saved
+--------------------------

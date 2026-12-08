@@ -1,0 +1,4 @@
+top.spin(5:18) : error : Undefined ?_RET symbol
+Line:
+        call    #lab
+Offending Item: lab

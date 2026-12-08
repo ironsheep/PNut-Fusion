@@ -1,0 +1,8 @@
+PUB, stop, 0, 0
+PARAM, start, EnablePin, 1, 0
+PARAM, start, ClockPin, 1, 1
+PARAM, start, DataPin, 1, 2
+PUB, start, 1, 3
+PUB, x, 2, 0
+PUB, y, 3, 0
+PUB, theta, 4, 0

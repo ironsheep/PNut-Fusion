@@ -1,0 +1,483 @@
+Compiling...
+CD_Numbers.spin
+Done.
+Program size is 476 bytes
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: CHAR2
+TYPE: 43   VALUE: 00000060 (00000000)   NAME: CHAR3
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: CHAR4
+TYPE: 43   VALUE: 000000A0 (00000000)   NAME: CHAR5
+TYPE: 43   VALUE: 000000C0 (00000000)   NAME: CHAR6
+TYPE: 43   VALUE: 000000E0 (00000000)   NAME: CHAR7
+TYPE: 43   VALUE: 00000100 (00000000)   NAME: CHAR8
+TYPE: 43   VALUE: 00000120 (00000000)   NAME: CHAR9
+TYPE: 43   VALUE: 00000140 (00000000)   NAME: CHAR10
+TYPE: 43   VALUE: 00000160 (00000000)   NAME: CHAR11
+TYPE: 43   VALUE: 00000180 (00000000)   NAME: CHAR12
+TYPE: 43   VALUE: 000001A0 (00000000)   NAME: CHAR13
+TYPE: 43   VALUE: 000001C0 (00000000)   NAME: CHAR14
+TYPE: 43   VALUE: 000001E0 (00000000)   NAME: CHAR15
+TYPE: 43   VALUE: 00000200 (00000000)   NAME: CHAR16
+TYPE: 43   VALUE: 00000220 (00000000)   NAME: CHAR17
+TYPE: 43   VALUE: 00000240 (00000000)   NAME: CHAR18
+TYPE: 43   VALUE: 00000260 (00000000)   NAME: CHAR19
+TYPE: 43   VALUE: 00000280 (00000000)   NAME: CHAR20
+TYPE: 43   VALUE: 000002A0 (00000000)   NAME: CHAR21
+TYPE: 43   VALUE: 000002C0 (00000000)   NAME: CHAR22
+TYPE: 43   VALUE: 000002E0 (00000000)   NAME: CHAR23
+TYPE: 43   VALUE: 00000300 (00000000)   NAME: CHAR24
+TYPE: 43   VALUE: 00000320 (00000000)   NAME: CHAR25
+TYPE: 43   VALUE: 00000340 (00000000)   NAME: CHAR26
+TYPE: 43   VALUE: 00000360 (00000000)   NAME: CHAR27
+TYPE: 43   VALUE: 00000380 (00000000)   NAME: CHAR28
+TYPE: 43   VALUE: 000003A0 (00000000)   NAME: CHAR29
+TYPE: 43   VALUE: 000003C0 (00000000)   NAME: CHAR30
+TYPE: 43   VALUE: 000003E0 (00000000)   NAME: CHAR31
+TYPE: 43   VALUE: 00000400 (00000000)   NAME: CHAR32
+TYPE: 43   VALUE: 00000420 (00000000)   NAME: CHAR33
+TYPE: 43   VALUE: 00000440 (00000000)   NAME: CHAR34
+TYPE: 43   VALUE: 00000460 (00000000)   NAME: CHAR35
+TYPE: 43   VALUE: 00000480 (00000000)   NAME: CHAR36
+TYPE: 43   VALUE: 000004A0 (00000000)   NAME: CHAR37
+TYPE: 43   VALUE: 000004C0 (00000000)   NAME: CHAR38
+TYPE: 43   VALUE: 000004E0 (00000000)   NAME: CHAR39
+TYPE: 43   VALUE: 00000500 (00000000)   NAME: CHAR40
+TYPE: 43   VALUE: 00000520 (00000000)   NAME: CHAR41
+TYPE: 43   VALUE: 00000540 (00000000)   NAME: CHAR42
+TYPE: 43   VALUE: 00000560 (00000000)   NAME: CHAR43
+TYPE: 43   VALUE: 00000580 (00000000)   NAME: CHAR44
+TYPE: 43   VALUE: 000005A0 (00000000)   NAME: CHAR45
+TYPE: 43   VALUE: 000005C0 (00000000)   NAME: CHAR46
+TYPE: 43   VALUE: 000005E0 (00000000)   NAME: CHAR47
+TYPE: 43   VALUE: 00000600 (00000000)   NAME: CHAR48
+TYPE: 43   VALUE: 00000620 (00000000)   NAME: CHAR49
+TYPE: 43   VALUE: 00000800 (00000000)   NAME: SPCPAD
+TYPE: 43   VALUE: 00001000 (00000000)   NAME: PLUS
+TYPE: 43   VALUE: 00002000 (00000000)   NAME: COMMA
+TYPE: 43   VALUE: 00004000 (00000000)   NAME: USCORE
+TYPE: 43   VALUE: 00180000 (00000000)   NAME: HEXCHAR
+TYPE: 43   VALUE: 00200000 (00000000)   NAME: BINCHAR
+TYPE: 43   VALUE: 00010000 (00000000)   NAME: GROUP2
+TYPE: 43   VALUE: 00020000 (00000000)   NAME: GROUP3
+TYPE: 43   VALUE: 00030000 (00000000)   NAME: GROUP4
+TYPE: 43   VALUE: 00040000 (00000000)   NAME: GROUP5
+TYPE: 43   VALUE: 00050000 (00000000)   NAME: GROUP6
+TYPE: 43   VALUE: 00060000 (00000000)   NAME: GROUP7
+TYPE: 43   VALUE: 00070000 (00000000)   NAME: GROUP8
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: DEC
+TYPE: 43   VALUE: 0002200A (00000000)   NAME: DDEC
+TYPE: 43   VALUE: 0000004A (00000000)   NAME: DEC2
+TYPE: 43   VALUE: 0000006A (00000000)   NAME: DEC3
+TYPE: 43   VALUE: 0000008A (00000000)   NAME: DEC4
+TYPE: 43   VALUE: 000000AA (00000000)   NAME: DEC5
+TYPE: 43   VALUE: 000000CA (00000000)   NAME: DEC6
+TYPE: 43   VALUE: 000000EA (00000000)   NAME: DEC7
+TYPE: 43   VALUE: 0000010A (00000000)   NAME: DEC8
+TYPE: 43   VALUE: 0000012A (00000000)   NAME: DEC9
+TYPE: 43   VALUE: 0000014A (00000000)   NAME: DEC10
+TYPE: 43   VALUE: 0000016A (00000000)   NAME: DEC11
+TYPE: 43   VALUE: 0000086A (00000000)   NAME: SDEC3
+TYPE: 43   VALUE: 0000088A (00000000)   NAME: SDEC4
+TYPE: 43   VALUE: 000008AA (00000000)   NAME: SDEC5
+TYPE: 43   VALUE: 000008CA (00000000)   NAME: SDEC6
+TYPE: 43   VALUE: 000008EA (00000000)   NAME: SDEC7
+TYPE: 43   VALUE: 0000090A (00000000)   NAME: SDEC8
+TYPE: 43   VALUE: 0000092A (00000000)   NAME: SDEC9
+TYPE: 43   VALUE: 0000094A (00000000)   NAME: SDEC10
+TYPE: 43   VALUE: 0000096A (00000000)   NAME: SDEC11
+TYPE: 43   VALUE: 000228CA (00000000)   NAME: DSDEC6
+TYPE: 43   VALUE: 000228EA (00000000)   NAME: DSDEC7
+TYPE: 43   VALUE: 0002290A (00000000)   NAME: DSDEC8
+TYPE: 43   VALUE: 0002292A (00000000)   NAME: DSDEC9
+TYPE: 43   VALUE: 0002294A (00000000)   NAME: DSDEC10
+TYPE: 43   VALUE: 0002296A (00000000)   NAME: DSDEC11
+TYPE: 43   VALUE: 0002298A (00000000)   NAME: DSDEC12
+TYPE: 43   VALUE: 000229AA (00000000)   NAME: DSDEC13
+TYPE: 43   VALUE: 000229CA (00000000)   NAME: DSDEC14
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: CONFIG
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: TOSTR
+TYPE: 53   VALUE: 00000204 (00000005)   NAME: BINTOBCX
+TYPE: 53   VALUE: 00000605 (00000005)   NAME: BCXTOTEXT
+TYPE: 53   VALUE: 00000206 (00000005)   NAME: INBASERANGE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: BCX0
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: BCX1
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: BCX2
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: BCX3
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: SYMBOLS
+TYPE: 45   VALUE: 00000007 (00000000)   NAME: STRBUF
+TYPE: 48   VALUE: 0000001C (00000000)   NAME: DEFAULTSYMBOLS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SYMADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NUM
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: FORMAT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NUM
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BASE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ICHAR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: GROUPING
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SHOWPLUS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SPAD
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: FIELD
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: IDX
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: GCNT
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: SCHAR
+TYPE: 4E   VALUE: 00000028 (00000000)   NAME: GCHAR
+TYPE: 4E   VALUE: 0000002C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BASE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+
+Distilled longs: 0
+
+OBJ bytes: 1450
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 48 00 CC 01 CC 01 07 00 23 00 00 00 29 00 00 00   H.......#...)...
+0010- 30 00 00 00 66 00 04 00 8D 00 14 00 A0 01 00 00   0...f...........
+0020- 2C 5F 24 25 78 78 78 01 87 1C 05 02 32 8B 10 64   ,_$%xxx.....2..d
+0030- 37 22 1C 32 01 68 38 13 E2 37 22 E8 68 38 0D E2   7".2.h8..7".h8..
+0040- 37 25 E8 68 38 0C E2 36 E8 68 38 0B E2 36 E8 68   7%.h8..6.h8..6.h
+0050- 38 05 E2 37 25 E8 00 64 68 37 24 E8 37 00 E4 37   8..7%..dh7$.7..7
+0060- 03 E5 05 04 05 05 8B 17 61 32 43 35 37 01 1A 64   ........a2C57..d
+0070- 35 F9 37 1B E8 6D 64 68 F7 E9 37 01 60 36 E8 F4   5.7..mdh..7.`6..
+0080- E3 43 62 AE 36 E2 92 4C 68 66 D6 0B 69 6C 4E 4A   .Cb.6..Lhf..ilNJ
+0090- 32 36 64 35 FA ED CD 2C 66 B6 98 10 65 38 2B 37   26d5...,f...e8+7
+00A0- 00 4C 38 1C E2 F4 EC 38 0B 6C 4C 38 1C E2 EA FF   .L8....8.lL8....
+00B0- 78 36 FC 40 35 FC F0 F2 F4 EC CD 24 68 37 22 E8   x6.@5......$h7".
+00C0- 36 ED 35 E4 98 10 CD 28 74 35 FA 70 36 EB F0 78   6.5....(t5.p6..x
+00D0- 37 04 F9 F0 0A 07 37 3B 4E 48 37 04 79 37 21 6A   7.....7;NH7.y7!j
+00E0- C2 68 35 FA ED E6 68 36 EC 78 F9 F4 69 74 74 35   .h5...h6.x..itt5
+00F0- FC 78 CC 2C EC 78 36 ED 68 F6 EC F4 ED 38 31 E5   .x.,.x6.h....81.
+0100- 61 68 0A 1E 8B 17 60 78 ED 78 36 ED 68 F6 ED 37   ah....`x.x6.h..7
+0110- 00 E4 EC CC 28 78 78 36 ED 68 F6 EC 60 37 01 ED   ....(xx6.h..`7..
+0120- E5 18 7E 1C 7E A6 78 F9 7C 7C 68 F6 CE 20 80 EC   ..~.~.x.||h.. ..
+0130- 60 CC 2C ED F9 F0 0A 2B 35 39 01 52 43 7C 36 E2   `.,....+59.RC|6.
+0140- 90 37 01 7C 36 E8 F4 E2 37 03 F7 38 30 38 39 12   .7.|6...7..8089.
+0150- 38 41 38 46 12 0F 8B 17 60 7C ED 36 ED CC 20 ED   8A8F....`|.6.. .
+0160- 91 04 41 8B 17 37 04 60 7C ED 7C 36 ED 68 F6 ED   ..A..7.`|.|6.h..
+0170- 35 E4 18 CC 24 8B 17 60 CC 2C ED 7C ED 7C 36 ED   5...$..`.,.|.|6.
+0180- 68 F6 ED 35 E4 91 CC 2C 37 00 FC 0A 11 64 8B 17   h..5...,7....d..
+0190- 60 36 ED 7C ED 7C 36 ED 68 F6 ED 36 E4 91 35 8B   `6.|.|6.h..6..5.
+01A0- 17 60 91 32 64 38 2F ED 64 38 30 FE 64 38 39 FD   .`.2d8/.d80.d89.
+01B0- F0 F4 38 DF 66 C8 38 36 ED 64 38 41 FE 64 38 46   ..8.f.86.d8A.d8F
+01C0- FD F0 F4 EC 62 CD 60 6A A6 F9 E6 F4 61 32 00 00   ....b.`j....a2..
+01D0- 88 43 48 41 52 32 10 40 00 00 00 43 48 41 52 33   .CHAR2.@...CHAR3
+01E0- 10 60 00 00 00 43 48 41 52 34 10 80 00 00 00 43   .`...CHAR4.....C
+01F0- 48 41 52 35 10 A0 00 00 00 43 48 41 52 36 10 C0   HAR5.....CHAR6..
+0200- 00 00 00 43 48 41 52 37 10 E0 00 00 00 43 48 41   ...CHAR7.....CHA
+0210- 52 38 10 00 01 00 00 43 48 41 52 39 10 20 01 00   R8.....CHAR9. ..
+0220- 00 43 48 41 52 31 30 10 40 01 00 00 43 48 41 52   .CHAR10.@...CHAR
+0230- 31 31 10 60 01 00 00 43 48 41 52 31 32 10 80 01   11.`...CHAR12...
+0240- 00 00 43 48 41 52 31 33 10 A0 01 00 00 43 48 41   ..CHAR13.....CHA
+0250- 52 31 34 10 C0 01 00 00 43 48 41 52 31 35 10 E0   R14.....CHAR15..
+0260- 01 00 00 43 48 41 52 31 36 10 00 02 00 00 43 48   ...CHAR16.....CH
+0270- 41 52 31 37 10 20 02 00 00 43 48 41 52 31 38 10   AR17. ...CHAR18.
+0280- 40 02 00 00 43 48 41 52 31 39 10 60 02 00 00 43   @...CHAR19.`...C
+0290- 48 41 52 32 30 10 80 02 00 00 43 48 41 52 32 31   HAR20.....CHAR21
+02A0- 10 A0 02 00 00 43 48 41 52 32 32 10 C0 02 00 00   .....CHAR22.....
+02B0- 43 48 41 52 32 33 10 E0 02 00 00 43 48 41 52 32   CHAR23.....CHAR2
+02C0- 34 10 00 03 00 00 43 48 41 52 32 35 10 20 03 00   4.....CHAR25. ..
+02D0- 00 43 48 41 52 32 36 10 40 03 00 00 43 48 41 52   .CHAR26.@...CHAR
+02E0- 32 37 10 60 03 00 00 43 48 41 52 32 38 10 80 03   27.`...CHAR28...
+02F0- 00 00 43 48 41 52 32 39 10 A0 03 00 00 43 48 41   ..CHAR29.....CHA
+0300- 52 33 30 10 C0 03 00 00 43 48 41 52 33 31 10 E0   R30.....CHAR31..
+0310- 03 00 00 43 48 41 52 33 32 10 00 04 00 00 43 48   ...CHAR32.....CH
+0320- 41 52 33 33 10 20 04 00 00 43 48 41 52 33 34 10   AR33. ...CHAR34.
+0330- 40 04 00 00 43 48 41 52 33 35 10 60 04 00 00 43   @...CHAR35.`...C
+0340- 48 41 52 33 36 10 80 04 00 00 43 48 41 52 33 37   HAR36.....CHAR37
+0350- 10 A0 04 00 00 43 48 41 52 33 38 10 C0 04 00 00   .....CHAR38.....
+0360- 43 48 41 52 33 39 10 E0 04 00 00 43 48 41 52 34   CHAR39.....CHAR4
+0370- 30 10 00 05 00 00 43 48 41 52 34 31 10 20 05 00   0.....CHAR41. ..
+0380- 00 43 48 41 52 34 32 10 40 05 00 00 43 48 41 52   .CHAR42.@...CHAR
+0390- 34 33 10 60 05 00 00 43 48 41 52 34 34 10 80 05   43.`...CHAR44...
+03A0- 00 00 43 48 41 52 34 35 10 A0 05 00 00 43 48 41   ..CHAR45.....CHA
+03B0- 52 34 36 10 C0 05 00 00 43 48 41 52 34 37 10 E0   R46.....CHAR47..
+03C0- 05 00 00 43 48 41 52 34 38 10 00 06 00 00 43 48   ...CHAR48.....CH
+03D0- 41 52 34 39 10 20 06 00 00 53 50 43 50 41 44 10   AR49. ...SPCPAD.
+03E0- 00 08 00 00 50 4C 55 53 10 00 10 00 00 43 4F 4D   ....PLUS.....COM
+03F0- 4D 41 10 00 20 00 00 55 53 43 4F 52 45 10 00 40   MA.. ..USCORE..@
+0400- 00 00 48 45 58 43 48 41 52 10 00 00 18 00 42 49   ..HEXCHAR.....BI
+0410- 4E 43 48 41 52 10 00 00 20 00 47 52 4F 55 50 32   NCHAR... .GROUP2
+0420- 10 00 00 01 00 47 52 4F 55 50 33 10 00 00 02 00   .....GROUP3.....
+0430- 47 52 4F 55 50 34 10 00 00 03 00 47 52 4F 55 50   GROUP4.....GROUP
+0440- 35 10 00 00 04 00 47 52 4F 55 50 36 10 00 00 05   5.....GROUP6....
+0450- 00 47 52 4F 55 50 37 10 00 00 06 00 47 52 4F 55   .GROUP7.....GROU
+0460- 50 38 10 00 00 07 00 44 45 43 10 0A 00 00 00 44   P8.....DEC.....D
+0470- 44 45 43 10 0A 20 02 00 44 45 43 32 10 4A 00 00   DEC.. ..DEC2.J..
+0480- 00 44 45 43 33 10 6A 00 00 00 44 45 43 34 10 8A   .DEC3.j...DEC4..
+0490- 00 00 00 44 45 43 35 10 AA 00 00 00 44 45 43 36   ...DEC5.....DEC6
+04A0- 10 CA 00 00 00 44 45 43 37 10 EA 00 00 00 44 45   .....DEC7.....DE
+04B0- 43 38 10 0A 01 00 00 44 45 43 39 10 2A 01 00 00   C8.....DEC9.*...
+04C0- 44 45 43 31 30 10 4A 01 00 00 44 45 43 31 31 10   DEC10.J...DEC11.
+04D0- 6A 01 00 00 53 44 45 43 33 10 6A 08 00 00 53 44   j...SDEC3.j...SD
+04E0- 45 43 34 10 8A 08 00 00 53 44 45 43 35 10 AA 08   EC4.....SDEC5...
+04F0- 00 00 53 44 45 43 36 10 CA 08 00 00 53 44 45 43   ..SDEC6.....SDEC
+0500- 37 10 EA 08 00 00 53 44 45 43 38 10 0A 09 00 00   7.....SDEC8.....
+0510- 53 44 45 43 39 10 2A 09 00 00 53 44 45 43 31 30   SDEC9.*...SDEC10
+0520- 10 4A 09 00 00 53 44 45 43 31 31 10 6A 09 00 00   .J...SDEC11.j...
+0530- 44 53 44 45 43 36 10 CA 28 02 00 44 53 44 45 43   DSDEC6..(..DSDEC
+0540- 37 10 EA 28 02 00 44 53 44 45 43 38 10 0A 29 02   7..(..DSDEC8..).
+0550- 00 44 53 44 45 43 39 10 2A 29 02 00 44 53 44 45   .DSDEC9.*)..DSDE
+0560- 43 31 30 10 4A 29 02 00 44 53 44 45 43 31 31 10   C10.J)..DSDEC11.
+0570- 6A 29 02 00 44 53 44 45 43 31 32 10 8A 29 02 00   j)..DSDEC12..)..
+0580- 44 53 44 45 43 31 33 10 AA 29 02 00 44 53 44 45   DSDEC13..)..DSDE
+0590- 43 31 34 10 CA 29 02 00 49 4E 49 54 00 43 4F 4E   C14..)..INIT.CON
+05A0- 46 49 47 01 54 4F 53 54 52 02                     FIG.TOSTR.
+***************************
+* Numbers v1.0            *
+* Author: Jeff Martin     *
+* (C) 2005 Parallax, Inc. *
+***************************
+
+Object "CD_Numbers" Interface:
+
+PUB  Init
+PUB  Config(SymAddr)
+PUB  ToStr(Num, Format) : 
+
+Program:  115 Longs
+Variable: 18 Longs
+
+_________
+PUB  Init
+
+Initialize to default settings.  Init MUST be called before first object use.
+  Ÿž
+  ‘             DEFAULT SPECIAL SYMBOLS              ‘
+  •——”
+  ‘ ID  ‘ Char ‘ Usage                               ‘
+  •’’”
+  ‘  1  ‘  ,   ‘ Comma (digit group separator)       ‘
+  ‘  2  ‘  _   ‘ Underscore (digit group separator)  ‘
+  ‘  3  ‘  $   ‘ Dollar Sign (Hexadecimal indicator) ‘
+  ‘  4  ‘  %   ‘ Percent Sign (Binary indicator)     ‘
+  ‘ 5-7 ‘      ‘ Unused (User definable via Config)  ‘
+  ––œ
+
+____________________
+PUB  Config(SymAddr)
+
+Configure for custom symbols.
+  PARAMETERS: SymAddr = Address of a string of characters (7 or less) to be used as Special Symbols (indexed from 1 to 7).  New symbols can be added or
+              existing symbols can be modified based on regional customs.  Note:  The first four symbols must always be the logical: 1) digit group separator
+              (default is ','), 2) general separator (default is '_'), 3) hexadecimal base indicator (default is '$'), and 4) binary base indicator
+              (default is '%').
+__________________________
+PUB  ToStr(Num, Format) : 
+
+Convert long Num to z-string using Format; returns string address.
+  PARAMETERS: Num     = 32-bit signed value to translate to ASCII string.
+              Format  = Indicates output format: base, size, grouping, etc.  See "FORMAT SYNTAX" for more information.
+  RETURNS:    Actual length of output string, not including null terminator.
+
+**************************
+* FUNCTIONAL DESCRIPTION *
+**************************
+
+The Numbers object converts values in variables (longs) to strings and vice-versa in any base from 2 to 16.
+
+Standard/Default Features:
+   * supports full 32-bit signed values
+   * converts using any base from 2 to 16 (binary to hexadecimal)
+   * defaults to variable widths (ouputs entire number, regardless of size)
+   * uses ' ' or '-' for sign character
+
+Optional Features
+   * allows fixed widths (1 to 49 characters); left padded with either zeros (left justified) or spaces (right justified)
+   * can show plus sign for values > 0
+   * allows digit grouping (each 2 to 8 characters) with customizable separators; ex: 1000000 becomes 1,000,000 and 7AB14B9C becomes 7AB1_4B9C
+   * allows base indicator character (inserted right after sign) with customizable characters; ex: 7AB1 becomes $7AB1 and -1011 becomes -%1011 
+   * all special symbols can be customized
+
+
+**************************
+*     FORMAT SYNTAX      *
+**************************
+
+The Format parameter of ToStr() and FromStr() is a 22-bit value indicating the desired output or input format.  Custom values can be used for the Format
+parameter, however, a series of pre-defined constants for common formats as well as each of the elemental building blocks have already been defined by this
+object.  These pre-defined constants are listed below, followed by a detailed explanation of the syntax of the Format parameter.
+
+Ÿž          Ÿž
+‘                                 COMMON FORMAT CONSTANTS                                ‘          ‘            Working Examples           ‘
+•—————”          •——”
+‘       CONSTANT      ‘ INDICATED ‘ DELIMITING ‘ PADDING ‘    BASE     ‘      WIDTH      ‘          ‘ Long Value ‘ Format ‘ String Result   ‘
+‘                     ‘   BASE    ‘            ‘         ‘             ‘ (incl. symbols) ‘          •’’”
+•’’’’’”          ‘   -1234    ‘ DEC    ‘ -1234           ‘
+‘ BIN                 ‘           ‘            ‘         ‘   Binary    ‘     Variable    ‘          •’’”
+•’’’’’”          ‘    1234    ‘ DEC    ‘  1234           ‘
+‘ IBIN                ‘     %     ‘            ‘         ‘   Binary    ‘     Variable    ‘          •’’”
+•’’’’’”          ‘    1234    ‘ HEX    ‘  4D2            ‘
+‘ DBIN                ‘           ‘ Underscore ‘         ‘   Binary    ‘     Variable    ‘          •’’”
+•’’’’’”          ‘   -1234    ‘ IHEX   ‘ -$4D2           ‘
+‘ IDBIN               ‘     %     ‘ Underscore ‘         ‘   Binary    ‘     Variable    ‘          •’’”
+•’’’’’”          ‘    1234    ‘ BIN    ‘  10011010010    ‘
+‘ BIN2..BIN33         ‘           ‘            ‘   Zero  ‘   Binary    ‘      Fixed      ‘          •’’”
+•’’’’’”          ‘   -1234    ‘ IBIN   ‘ -%10011010010   ‘
+‘ IBIN3..IBIN34       ‘     %     ‘            ‘   Zero  ‘   Binary    ‘      Fixed      ‘          •’’”
+•’’’’’”          ‘    1234    ‘ DDEC   ‘  1,234          ‘
+‘ DBIN7..DBIN40       ‘           ‘ Underscore ‘   Zero  ‘   Binary    ‘      Fixed      ‘          •’’”
+•’’’’’”          ‘   -1234    ‘ DDEC8  ‘ -001,234        ‘
+‘ IDBIN8..IDBIN41     ‘     %     ‘ Underscore ‘   Zero  ‘   Binary    ‘      Fixed      ‘          •’’”
+•’’’’’”          ‘   -1234    ‘ DSDEC8 ‘   -1,234        ‘
+‘ SBIN3..SBIN33       ‘           ‘            ‘  Space  ‘   Binary    ‘      Fixed      ‘          •’’”
+•’’’’’”          ‘    1234    ‘ DBIN   ‘  100_1101_0010  ‘
+‘ ISBIN4..ISBIN34     ‘     %     ‘            ‘  Space  ‘   Binary    ‘      Fixed      ‘          •’’”
+•’’’’’”          ‘   -1234    ‘ DBIN15 ‘ -0100_1101_0010 ‘
+‘ DSBIN7..DSBIN40     ‘           ‘ Underscore ‘  Space  ‘   Binary    ‘      Fixed      ‘          ––œ
+•’’’’’”          *Note: In these examples, all positive
+‘ IDSBIN8..IDSBIN41   ‘     %     ‘ Underscore ‘  Space  ‘   Binary    ‘      Fixed      ‘                 values' output strings have a space
+•’’’’’”                 for the sign character.  Don't forget
+‘ DEC                 ‘           ‘            ‘         ‘   Decimal   ‘     Variable    ‘                 that fact when sizing string buffer
+•’’’’’”                 or otherwise using result.
+‘ DDEC                ‘           ‘   Comma    ‘         ‘   Decimal   ‘     Variable    ‘
+•’’’’’”
+‘ DEC2..DEC11         ‘           ‘            ‘   Zero  ‘   Decimal   ‘      Fixed      ‘
+•’’’’’”
+‘ SDEC3..SDEC11       ‘           ‘            ‘  Space  ‘   Decimal   ‘      Fixed      ‘
+•’’’’’”
+‘ DSDEC6..DSDEC14     ‘           ‘   Comma    ‘  Space  ‘   Decimal   ‘      Fixed      ‘
+•’’’’’”
+‘ HEX                 ‘           ‘            ‘         ‘ Hexadecimal ‘     Variable    ‘
+•’’’’’”
+‘ IHEX                ‘     $     ‘            ‘         ‘ Hexadecimal ‘     Variable    ‘
+•’’’’’”
+‘ DHEX                ‘           ‘ Underscore ‘         ‘ Hexadecimal ‘     Variable    ‘
+•’’’’’”
+‘ IDHEX               ‘     $     ‘ Underscore ‘         ‘ Hexadecimal ‘     Variable    ‘
+•’’’’’”
+‘ HEX2..HEX9          ‘           ‘            ‘   Zero  ‘ Hexadecimal ‘      Fixed      ‘
+•’’’’’”
+‘ IHEX3..IHEX10       ‘     $     ‘            ‘   Zero  ‘ Hexadecimal ‘      Fixed      ‘
+•’’’’’”
+‘ DHEX7..DHEX10       ‘           ‘ Underscore ‘   Zero  ‘ Hexadecimal ‘      Fixed      ‘
+•’’’’’”
+‘ IDHEX8..IDHEX11     ‘     $     ‘ Underscore ‘   Zero  ‘ Hexadecimal ‘      Fixed      ‘
+•’’’’’”
+‘ SHEX3..SHEX9        ‘           ‘            ‘  Space  ‘ Hexadecimal ‘      Fixed      ‘
+•’’’’’”
+‘ ISHEX4..ISHEX10     ‘     $     ‘            ‘  Space  ‘ Hexadecimal ‘      Fixed      ‘
+•’’’’’”
+‘ DSHEX7..DSHEX10     ‘           ‘ Underscore ‘  Space  ‘ Hexadecimal ‘      Fixed      ‘
+•’’’’’”
+‘ IDSHEX8..IDSHEX11   ‘     $     ‘ Underscore ‘  Space  ‘ Hexadecimal ‘      Fixed      ‘
+–––––œ
+
+
+If the desired format was not already defined by the Common Format Constants, above, you may use the following constants as building blocks to create
+the customer format you need.
+
+Ÿž
+‘          FORMAT CONSTANT "BUILDING BLOCKS"          ‘
+‘ (use these if no equivelant common format exisits)  ‘
+•—”
+‘     CONSTANT       ‘           DESCRIPTION          ‘
+•’”
+‘ BIN, DEC or HEX    ‘ Binary, Decimal or Hexadecimal ‘
+•’”
+‘ CHAR1..CHAR48      ‘ Field Width (includes symbols) ‘
+•’”
+‘ <nothing> / SPCPAD ‘        Zero / Space Pad        ‘
+•’”
+‘ <nothing> / PLUS   ‘        Hide / Show Plus        ‘
+•’”
+‘ COMMA, USCORE      ‘        Group Character         ‘
+•’”
+‘ GROUP2..GROUP8     ‘           Group Size           ‘
+•’”
+‘ BINCHAR or HEXCHAR ‘      Indicator Character       ‘
+–œ
+
+
+The detailed syntax of the Format parameter is described below.
+
+There are 7 elements of the Format parameter:
+  1) Base,
+  2) Field Width,
+  3) Zero/Space Padding,
+  4) Hide/Show Plus Sign,
+  5) Grouping Character ID,
+  6) Digit Group Size,
+  7) Indicator Character
+Only the Base element is required, all others are optional.
+
+The 22-bit syntax is as follows:
+
+  III ZZZ GGG P S FFFFFF BBBBB
+
+I : Indicator Character ID (0-7).  0 = no indicator character, 1 = Comma, 2 = Underscore, 3 = Dollar Sign, 4 = Percent Sign, etc., as defined by default Init; may be customized via call to Config().
+Z : Digit Group Size (0-7).  0 = no digit group characters, 1 = every 2 chars, 2 = every 3 chars, etc.
+G : Grouping Character ID (0-7).  0 or 1 = Comma, 2 = Underscore, etc., as defined by default Init; may be customized via call to Config().
+P : Hide/Show Plus Sign (0-1).  For Num values > 0, sign char is: ' ' (if P = 0), or '+' (if P = 1).
+S : Zero/Space Pad (0-1).  [Ignored unless Field Width > 0].  0 = left pad with zeros (left justified), 1 = left pad with spaces (right justified).
+F : Field Width (0-48).  String field size, including sign character and any special characters (not including zero terminator).
+B : Base (2-16).  Base to convert number to; 2 = binary, 10 = decimal, 16 = hexadecimal, etc.  This element is required.
+
+Examples:
+
+Conversion to variable-width decimal value:
+  Use Format of: %000_000_000_0_0_000000_01010, or simply %1010 (decimal 10).
+
+Conversion to 5-character wide, fixed-width hexadecimal value (left padded with zeros):
+  Use Format of: %000_000_000_0_0_000101_10000
+
+Conversion to 5-character wide, fixed-width hexadecimal value (left padded with spaces):
+  Use Format of: %000_000_000_0_1_000101_10000
+
+Conversion to variable-width decimal value comma-separated at thousands:
+  Use Format of: %000_010_001_0_0_000000_01010
+
+Conversion to Indicated, 6-character wide, fixed-width hexadecimal value (left padded with spaces):
+  Use Format of: %011_000_000_0_1_000110_10000
+
+For convenience and code readability, a number of pre-defined symbolic constants are included that can be added together for any format
+combination imaginable.  See "FORMAT CONSTANT 'BUILDING BLOCKS'", above.  For example, using these constants, the above example format values become
+the following, respectively:
+  DEC
+  HEX+CHAR5
+  HEX+CHAR5+SPCPAD
+  DEC+GROUP3+COMMA
+  HEX+CHAR6+HEXCHAR+SPCPAD
+
+
+Ÿž
+‘                                         32-Bit Statistics for Bases 2 to 16                                        ‘
+•———”
+‘ Base ‘ Max Digits ‘                                Range (Signed)                              ‘   Range Is Shown  ‘
+‘      ‘ w/o symbols‘               Minimum                ‘               Maximum               ‘     Grouped By    ‘ 
+•’’’’”
+‘   2  ‘     32     ‘ -10000000_00000000_00000000_00000000 ‘ +1111111_11111111_11111111_11111111 ‘    Bytes (exact)  ‘
+•’’’’”
+‘   3  ‘     20     ‘             -12112_12221_21102_02102 ‘            +12112_12221_21102_02101 ‘       Bytes       ‘
+•’’’’”
+‘   4  ‘     16     ‘                 -2000_0000_0000_0000 ‘                +1333_3333_3333_3333 ‘    Bytes (exact)  ‘
+•’’’’”
+‘   5  ‘     14     ‘                    -13_344223_434043 ‘                   +13_344223_434042 ‘       Words       ‘
+•’’’’”
+‘   6  ‘     12     ‘                       -553032_005532 ‘                      +553032_005531 ‘       Words       ‘
+•’’’’”
+‘   7  ‘     12     ‘                      -10_41342_11162 ‘                     +10_41342_11161 ‘       Words       ‘
+•’’’’”
+‘   8  ‘     11     ‘                       -2_00000_00000 ‘                      +1_77777_77777 ‘  Words (15 bits)  ‘
+•’’’’”
+‘   9  ‘     10     ‘                         -54787_73672 ‘                        +54787_73671 ‘       Words       ‘
+•’’’’”
+‘  10  ‘     10     ‘                       -2,147,483,648 ‘                      +2,147,483,647 ‘ Thousands (exact) ‘
+•’’’’”
+‘  11  ‘      9     ‘                         -A_0222_0282 ‘                        +A_0222_0281 ‘       Words       ‘
+•’’’’”
+‘  12  ‘      9     ‘                         -4_BB23_08A8 ‘                        +4_BB23_08A7 ‘       Words       ‘
+•’’’’”
+‘  13  ‘      9     ‘                         -2_82BA_4AAB ‘                        +2_82BA_4AAA ‘       Words       ‘
+•’’’’”
+‘  14  ‘      9     ‘                         -1_652C_A932 ‘                        +1_652C_A931 ‘       Words       ‘
+•’’’’”
+‘  15  ‘      8     ‘                           -C87D_66B8 ‘                          +C87D_66B7 ‘       Words       ‘
+•’’’’”
+‘  16  ‘      8     ‘                           -8000_0000 ‘                          +7FFF_FFFF ‘   Words (exact)   ‘
+––––œ

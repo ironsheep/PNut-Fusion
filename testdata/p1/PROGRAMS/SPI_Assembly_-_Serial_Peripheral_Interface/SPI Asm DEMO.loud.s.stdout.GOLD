@@ -1,0 +1,10 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, WrCfg, 12
+CON, StartC, 238
+CON, RdTmp, 170
+PUB, SPI_DEMO, 0, 0
+PARAM, HIGH, Pin, 1, 0
+PUB, HIGH, 1, 1
+PARAM, LOW, Pin, 2, 0
+PUB, LOW, 2, 1

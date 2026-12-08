@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+FloatMath.FFloat
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FAdd
+FloatMath.FSub
+FloatMath.FDiv
+FloatString.FloatToScientific
+FloatString.FloatToMetric
+FloatString.FloatToFormat
+FloatString.SetPrecision
+FloatString.SetPositiveChr
+FloatString.SetDecimalChr
+FloatString.SetSeparatorChrs
+FloatString.StringToFloat
+---------------
+   16 methods removed
+    0 objects removed
+  744 bytes saved
+--------------------------

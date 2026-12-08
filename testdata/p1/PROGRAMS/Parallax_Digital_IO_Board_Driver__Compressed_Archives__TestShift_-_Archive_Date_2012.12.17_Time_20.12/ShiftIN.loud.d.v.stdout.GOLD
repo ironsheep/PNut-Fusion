@@ -1,0 +1,135 @@
+Compiling...
+ShiftIN.spin
+Done.
+Program size is 172 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _CLKFREQ
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: SHIFTIN
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: DELAY
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: CLOCK
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: INSTACK
+TYPE: 47   VALUE: 00000080 (00000000)   NAME: COGON
+TYPE: 47   VALUE: 00000084 (00000000)   NAME: COG
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: BIT
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: BITR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLK_IN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LOAD_IN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: IN_REG_ADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLK_IN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LOAD_IN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: IN_REG_ADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLK_IN
+
+Distilled longs: 0
+
+OBJ bytes: 218
+
+_CLKMODE: 6F
+_CLKFREQ: 004C4B40
+
+0000- 8C 00 9C 00 9C 00 06 00 18 00 00 00 2F 00 00 00   ............/...
+0010- 3A 00 00 00 8E 00 00 00 90 00 00 00 01 05 02 64   :..............d
+0020- 68 6C 70 39 04 03 43 15 28 CA 80 84 80 35 FA C9   hlp9..C.(....5..
+0030- 80 80 32 CA 80 80 98 0A 04 C8 80 84 21 32 36 64   ..2.........!26d
+0040- 3D B6 36 68 3D B6 35 6C 3D B6 35 6C 3D B2 36 68   =.6h=.5l=.5l=.6h
+0050- 3D B4 01 64 05 05 35 68 3D B4 01 64 05 05 36 68   =..d..5h=..d..6h
+0060- 3D B4 88 80 88 37 02 E3 89 80 89 37 02 08 15 88   =....7.....7....
+0070- 80 88 36 E3 89 80 88 6C 3D 92 8A 80 88 4A 01 64   ..6....l=....J.d
+0080- 05 05 09 6B 88 80 88 89 80 88 88 80 88 70 81 04   ...k.........p..
+0090- 45 32 32 32 36 64 3D B4 35 64 3D B4 32 32 00 00   E2226d=.5d=.22..
+00A0- 2D 5F 43 4C 4B 4D 4F 44 45 10 08 04 00 00 5F 43   -_CLKMODE....._C
+00B0- 4C 4B 46 52 45 51 10 40 4B 4C 00 53 54 41 52 54   LKFREQ.@KL.START
+00C0- 04 53 54 4F 50 00 53 48 49 46 54 49 4E 04 44 45   .STOP.SHIFTIN.DE
+00D0- 4C 41 59 00 43 4C 4F 43 4B 01                     LAY.CLOCK.
+                         
+Ÿ
+‘ Shiftin version 1.0                      ‘
+‘ Author:  Michael du Plessis              ‘               
+‘ Copyright (c)   2011  Optimho            ‘               
+‘ See end of file for terms of use.        ‘                
+œ
+This program is ideally for the Parallax DIGITAL I/O Board
+ It should be able to be used with any device that makes use of the 74HC165 Parralel to Serial Register
+
+Pin Definitions for 2x5 Header
+__________________________________________________________________________________  
+Pin      Name          Function
+__________________________________________________________________________________
+1        V+            Relay Power (output to host controller)
+2        VDD           Logic Power (input from host controller)
+3        DIN           Serial Data In from 74HC165 (output to host controller)
+4        DATA_RLY      Serial Data Out to 74HC595 (input from host microcontroller)
+5        SCLK_IN       Synchronous Serial Clock (input from host microcontroller)
+6        SCLK_RLY      Synchronous Serial Clock (input from host microcontroller)
+7        LOAD_IN       Load Inputs (input from host microcontroller)
+8        LAT_RLY       Latch Relay Output (input from host microcontroller)
+9        VSS Ground
+10      /OE_RLY      Relay Output Enable (input from host microcontroller) Active Low
+
+
+
+
+Object "ShiftIN" Interface:
+
+PUB  start(SCLK_IN, LOAD_IN, DIN, IN_REG_Address)
+PUB  stop
+PUB  SHIFTin(SCLK_IN, LOAD_IN, DIN, IN_REG_Address)
+PUB  DELAY
+PUB  CLOCK(SCLK_IN)
+
+Program:  39 Longs
+Variable: 35 Longs
+
+_________________________________________________
+PUB  start(SCLK_IN, LOAD_IN, DIN, IN_REG_Address)
+
+ Start - starts a cog
+ returns false if no cog available
+  IN_REG_Address    - this is the input register, and should be the same as the inputs applied to the IO Board
+  SCLK_IN,LOAD_IN,DIN are the CPU pins that these outputs and inputs are wired to.
+  Start - starts a cog
+  returns false if no cog available
+
+_________
+PUB  stop
+
+ Stop - frees a cog
+
+___________________________________________________
+PUB  SHIFTin(SCLK_IN, LOAD_IN, DIN, IN_REG_Address)
+
+Prepare pin to be Synchrounous clock 
+Prepare this pin to be the Load Input pin
+Prepare this pin to be the Data input pin
+Clear the DIN Register
+Instruct the  74HC165 to  read data
+The following lines reads 8bits of data from 74HC165 into the IN_REG_Address register
+
+__________
+PUB  DELAY
+
+slow things down a bit if needed
+
+___________________
+PUB  CLOCK(SCLK_IN)
+
+Toggle the Clock line 
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

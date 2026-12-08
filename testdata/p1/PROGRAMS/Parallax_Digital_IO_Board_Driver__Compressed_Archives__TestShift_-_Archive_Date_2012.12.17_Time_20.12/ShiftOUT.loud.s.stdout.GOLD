@@ -1,0 +1,18 @@
+CON, _clkmode, 1032
+CON, _clkfreq, 5000000
+PARAM, start, SCLK_RLY, 0, 0
+PARAM, start, LAT_RLY, 0, 1
+PARAM, start, DATA_RLY, 0, 2
+PARAM, start, OE_RLY, 0, 3
+PARAM, start, OUT_REG, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0
+PARAM, SHIFTout, SCLK_RLY, 2, 0
+PARAM, SHIFTout, LAT_RLY, 2, 1
+PARAM, SHIFTout, DATA_RLY, 2, 2
+PARAM, SHIFTout, OE_RLY, 2, 3
+PARAM, SHIFTout, OUT_REG, 2, 4
+PUB, SHIFTout, 2, 5
+PUB, DELAY, 3, 0
+PARAM, CLOCK, SCLK_IN, 4, 0
+PUB, CLOCK, 4, 1

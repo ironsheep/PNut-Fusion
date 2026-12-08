@@ -1,0 +1,18 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, nWR, 8
+CON, nRD, 9
+CON, nCS, 10
+CON, RS, 11
+CON, nRES, 12
+CON, backLight, 13
+CON, VIDGP, 2
+CON, DELAY, 50000000
+CON, SCLK_TOUCH, 7
+CON, MISO_TOUCH, 6
+CON, MOSI_TOUCH, 5
+CON, CS_TOUCH, 4
+PUB, Main, 0, 0
+PUB, touchX, 1, 0
+PUB, touchY, 2, 0
+PUB, touchPres, 3, 0

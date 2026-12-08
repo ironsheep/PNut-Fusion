@@ -1,0 +1,46 @@
+Compiling...
+p1.spin
+Done.
+Program size is 52 bytes
+TYPE: 43   VALUE: 00000404 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: _LEDSTATS
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+
+Distilled longs: 0
+
+OBJ bytes: 86
+
+_CLKMODE: 67
+_CLKFREQ: 04C4B400
+
+0000- 00 00 24 00 24 00 02 00 08 00 00 00 37 23 3D D6   ..$.$.......7#=.
+0010- 1C 37 23 3D D4 18 37 23 3D D4 47 3F 91 35 C0 38   .7#=..7#=.G?.5.8
+0020- 05 F6 EC 23 04 70 32 00 93 5F 43 4C 4B 4D 4F 44   ...#.p2.._CLKMOD
+0030- 45 10 04 04 00 00 5F 58 49 4E 46 52 45 51 10 40   E....._XINFREQ.@
+0040- 4B 4C 00 5F 4C 45 44 53 54 41 54 53 10 0F 00 00   KL._LEDSTATS....
+0050- 00 4D 41 49 4E 00                                 .MAIN.
+=================================================================================================
+
+  File....... Sub-Prop 
+  Purpose.... Start working on MTY MP1 version
+               
+  Author..... MacTuxLin (Kenichi Kato)
+               -- see below for terms of use
+  E-mail..... MacTuxLin@gmail.com
+  Started.... 24 Mar 2011
+  Updated....
+        24 Mar 2011
+                1. Refer to main file 
+=================================================================================================
+
+Object "p1" Interface:
+
+PUB  Main
+
+Program:  9 Longs
+Variable: 0 Longs
+
+_________
+PUB  Main
+

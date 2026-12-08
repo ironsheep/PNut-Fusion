@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+EXP_SafeSPI.readblock
+EXP_SafeSPI.writeblock
+---------------
+    2 methods removed
+    0 objects removed
+  104 bytes saved
+--------------------------

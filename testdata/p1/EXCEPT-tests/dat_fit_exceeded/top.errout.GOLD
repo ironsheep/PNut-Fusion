@@ -1,0 +1,4 @@
+top.spin(6:1) : error : Origin exceeds FIT limit
+Line:
+        fit     $10
+Offending Item: 

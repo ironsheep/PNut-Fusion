@@ -1,0 +1,9 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, start_bit, 192000
+CON, one, 96000
+CON, zero, 48000
+CON, interval, 160000
+PUB, init, 0, 0
+PARAM, SendCode, Code, 1, 0
+PUB, SendCode, 1, 1

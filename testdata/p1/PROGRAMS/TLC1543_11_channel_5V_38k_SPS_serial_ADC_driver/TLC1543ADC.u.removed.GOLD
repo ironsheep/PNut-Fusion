@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Objects:
+TLC1543ADC_H
+Unused Methods:
+TLC1543ADC.Get
+TLC1543ADC.GetChannels
+---------------
+    2 methods removed
+    1 objects removed
+   40 bytes saved
+--------------------------

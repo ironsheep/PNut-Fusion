@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+OLED_AsmFast.startScrollDiagRight
+OLED_AsmFast.startScrollDiagLeft
+OLED_AsmFast.ssd1306_Data
+Numbers.Init
+Numbers.Config
+Numbers.FromStr
+Numbers.InBaseRange
+---------------
+    7 methods removed
+    0 objects removed
+  360 bytes saved
+--------------------------

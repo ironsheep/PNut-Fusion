@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+keyboard_iso_010.present
+keyboard_iso_010.key
+keyboard_iso_010.getkey
+keyboard_iso_010.newkey
+keyboard_iso_010.gotkey
+keyboard_iso_010.clearkeys
+keyboard_iso_010.keystate
+---------------
+    7 methods removed
+    0 objects removed
+   88 bytes saved
+--------------------------

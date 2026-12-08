@@ -1,0 +1,16 @@
+PARAM, start_up, trans_pin, 0, 0
+PUB, start_up, 0, 1
+PARAM, start_up_extended, trans_pin, 1, 0
+PARAM, start_up_extended, frqpin, 1, 1
+PUB, start_up_extended, 1, 2
+PARAM, str, stringptr, 2, 0
+PUB, str, 2, 1
+PARAM, hex, value, 3, 0
+PARAM, hex, digits, 3, 1
+PUB, hex, 3, 2
+PARAM, bin, value, 4, 0
+PARAM, bin, digits, 4, 1
+PUB, bin, 4, 2
+PUB, help, 5, 0
+PARAM, out, char, 6, 0
+PUB, out, 6, 1

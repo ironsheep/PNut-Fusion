@@ -1,0 +1,179 @@
+Compiling...
+morse_code.spin
+|-Synth.spin
+Done.
+Program size is 1056 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START_UP
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: START_UP_EXTENDED
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: BIN
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: HELP
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: OUT
+TYPE: 53   VALUE: 00000008 (00000005)   NAME: DOT
+TYPE: 53   VALUE: 00000009 (00000005)   NAME: DASH
+TYPE: 53   VALUE: 0000000A (00000005)   NAME: TRANSMIT
+TYPE: 4F   VALUE: 0000000B (00000000)   NAME: S
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: SYNTH
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: SILENCE_A
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: SILENCE_B
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: TPIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: FREQPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TRANS_PIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TRANS_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: FRQPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR
+
+Distilled longs: 0
+
+OBJ bytes: 1093
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 10 04 64 03 0B 01 30 00 00 00 37 00 00 00   ....d...0...7...
+0010- 47 00 00 00 54 00 00 00 7B 00 00 00 92 00 00 00   G...T...{.......
+0020- A2 00 00 00 0C 03 00 00 31 03 00 00 56 03 00 00   ........1...V...
+0030- 64 03 08 00 64 41 40 3D D6 1C 32 68 45 64 41 40   d...dA@=..2hEdA@
+0040- 3D D6 1C 44 3D D6 1C 01 05 0A 32 64 16 08 08 01   =..D=.....2d....
+0050- 66 AE 80 05 07 09 78 32 37 02 68 ED 37 00 E3 66   f.....x27.h.7..f
+0060- 43 68 08 1A 01 35 38 76 37 01 66 C1 37 23 E8 38   Ch...58v7.f.7#.8
+0070- 30 38 39 12 38 61 38 66 12 0F 05 07 09 66 32 37   089.8a8f.....f27
+0080- 04 68 ED 66 43 68 08 0D 01 36 66 C1 36 E8 38 30   .h.fCh...6f.6.80
+0090- EC 05 07 09 73 32 01 38 73 05 07 01 38 6F 05 07   ....s2.8s...8o..
+00A0- 01 38 73 05 07 32 39 03 0B 64 38 61 0D 80 B0 38   .8s..29..d8a...8
+00B0- 62 0D 80 B2 38 63 0D 80 BA 38 64 0D 80 C2 38 65   b...8c...8d...8e
+00C0- 0D 80 C7 38 66 0D 80 C6 38 67 0D 80 CE 38 68 0D   ...8f...8g...8h.
+00D0- 80 D3 38 69 0D 80 DB 38 6A 0D 80 DD 38 6B 0D 80   ..8i...8j...8k..
+00E0- E5 38 6C 0D 80 EA 38 6D 0D 80 F2 38 6E 0D 80 F4   .8l...8m...8n...
+00F0- 38 6F 0D 80 F6 38 70 0D 80 FB 38 71 0D 81 03 38   8o...8p...8q...8
+0100- 72 0D 81 0B 38 73 0D 81 10 38 74 0D 81 15 38 75   r...8s...8t...8u
+0110- 0D 81 14 38 76 0D 81 19 38 77 0D 81 21 38 78 0D   ...8v...8w..!8x.
+0120- 81 26 38 79 0D 81 2E 38 7A 0D 81 36 38 31 0D 81   .&8y...8z..681..
+0130- 3E 38 32 0D 81 49 38 33 0D 81 54 38 34 0D 81 5F   >82..I83..T84.._
+0140- 38 35 0D 81 6A 38 36 0D 81 75 38 37 0D 81 80 38   85..j86..u87...8
+0150- 38 0D 81 8B 38 39 0D 81 96 38 30 0D 81 A1 0C 01   8...89...80.....
+0160- 05 08 01 05 09 0C 01 05 09 01 05 08 01 05 08 01   ................
+0170- 05 08 0C 01 05 09 01 05 08 01 05 09 01 05 08 0C   ................
+0180- 01 05 09 01 05 08 01 05 08 0C 01 05 08 0C 01 05   ................
+0190- 08 01 05 08 01 05 09 01 05 08 0C 01 05 09 01 05   ................
+01A0- 09 01 05 08 0C 01 05 08 01 05 08 01 05 08 01 05   ................
+01B0- 08 0C 01 05 08 01 05 08 0C 01 05 08 01 05 09 01   ................
+01C0- 05 09 01 05 09 0C 01 05 09 01 05 08 01 05 09 0C   ................
+01D0- 01 05 08 01 05 09 01 05 08 01 05 08 0C 01 05 09   ................
+01E0- 01 05 09 0C 01 05 09 01 05 08 0C 01 05 09 01 05   ................
+01F0- 09 01 05 09 0C 01 05 08 01 05 09 01 05 09 01 05   ................
+0200- 08 0C 01 05 09 01 05 09 01 05 08 01 05 09 0C 01   ................
+0210- 05 08 01 05 09 01 05 08 0C 01 05 08 01 05 08 01   ................
+0220- 05 08 0C 01 05 09 0C 01 05 08 01 05 08 01 05 09   ................
+0230- 0C 01 05 08 01 05 08 01 05 08 01 05 09 0C 01 05   ................
+0240- 08 01 05 09 01 05 09 0C 01 05 09 01 05 08 01 05   ................
+0250- 08 01 05 09 0C 01 05 09 01 05 08 01 05 09 01 05   ................
+0260- 09 0C 01 05 09 01 05 09 01 05 08 01 05 08 0C 01   ................
+0270- 05 08 01 05 09 01 05 09 01 05 09 01 05 09 0C 01   ................
+0280- 05 08 01 05 08 01 05 09 01 05 09 01 05 09 0C 01   ................
+0290- 05 08 01 05 08 01 05 08 01 05 09 01 05 09 0C 01   ................
+02A0- 05 08 01 05 08 01 05 08 01 05 08 01 05 09 0C 01   ................
+02B0- 05 08 01 05 08 01 05 08 01 05 08 01 05 08 0C 01   ................
+02C0- 05 09 01 05 08 01 05 08 01 05 08 01 05 08 0C 01   ................
+02D0- 05 09 01 05 09 01 05 08 01 05 08 01 05 08 0C 01   ................
+02E0- 05 09 01 05 09 01 05 09 01 05 08 01 05 08 0C 01   ................
+02F0- 05 09 01 05 09 01 05 09 01 05 09 01 05 08 0C 01   ................
+0300- 05 09 01 05 09 01 05 09 01 05 09 01 05 09 0C 32   ...............2
+0310- 01 38 42 40 39 01 90 06 0B 01 35 C0 38 05 F6 3F   .8B@9.....5.8..?
+0320- 91 EC 23 01 38 42 40 35 06 0B 01 35 C0 37 00 F6   ..#.8B@5...5.7..
+0330- 3F 91 EC 23 32 01 38 42 40 39 01 90 06 0B 01 35   ?..#2.8B@9.....5
+0340- C0 37 00 F6 3F 91 EC 23 01 38 42 40 35 06 0B 01   .7..?..#.8B@5...
+0350- 35 C0 37 00 F6 3F 91 EC 23 32 01 38 41 44 3B 42   5.7..?..#2.8AD;B
+0360- B4 CC CD 06 0B 01 32 00 AC 00 05 00 14 00 10 00   ......2.........
+0370- 71 00 00 00 79 00 00 00 81 00 00 00 6C 35 E4 3B   q...y.......l5.;
+0380- 07 A1 20 00 E5 6D 6C 3A 07 A1 20 F9 0A 07 37 1B   .. ..ml:.. ...7.
+0390- 79 36 71 04 18 37 1A 79 6C 36 ED 3A 0F 42 40 F6   y6q..7.yl6.:.B@.
+03A0- F1 75 37 01 74 ED 71 74 38 17 E3 7A 4A 00 6C 35   .u7.t.qt8..zJ.l5
+03B0- C0 70 05 04 7D 68 7A 4A 64 38 41 FC 0A 0A 78 3F   .p..}hzJd8A...x?
+03C0- B8 7C 3F BA 68 3D D6 1C 64 38 42 FC 0A 0A 78 3F   .|?.h=..d8B...x?
+03D0- B9 7C 3F BB 68 3D D6 1C 32 01 38 41 64 35 05 01   .|?.h=..2.8Ad5..
+03E0- 32 01 38 42 64 35 05 01 32 6C 35 FA 0A 03 6C 66   2.8Bd5..2l5...lf
+03F0- 43 6C 35 F9 0A 04 6C E6 6A 43 37 04 08 12 36 62   Cl5...l.jC7...6b
+0400- 43 64 68 FE 0A 05 68 66 4D 62 2E 36 66 43 09 6E   Cdh...hfMb.6fC.n
+0410- 32 00 00 00 9D 53 54 41 52 54 5F 55 50 01 53 54   2....START_UP.ST
+0420- 41 52 54 5F 55 50 5F 45 58 54 45 4E 44 45 44 02   ART_UP_EXTENDED.
+0430- 53 54 52 01 48 45 58 02 42 49 4E 02 48 45 4C 50   STR.HEX.BIN.HELP
+0440- 00 4F 55 54 01                                    .OUT.
+
+Ÿ
+‘ morse_code                               ‘
+‘ Author: Thomas Earl McInnes              ‘               
+‘ See end of file for terms of use.        ‘                
+œ
+
+a *-
+b -***
+c -*-*
+d -**
+e *
+f **-*
+g --*
+
+
+Object "morse_code" Interface:
+
+PUB  start_up(trans_pin)
+PUB  start_up_extended(trans_pin, frqpin)
+PUB  str(stringptr)
+PUB  hex(value, digits)
+PUB  bin(value, digits)
+PUB  help
+PUB  out(char)
+
+Program:  260 Longs
+Variable: 2 Longs
+
+________________________
+PUB  start_up(trans_pin)
+
+
+_________________________________________
+PUB  start_up_extended(trans_pin, frqpin)
+
+
+___________________
+PUB  str(stringptr)
+
+
+_______________________
+PUB  hex(value, digits)
+
+
+_______________________
+PUB  bin(value, digits)
+
+ Print a binary number
+
+_________
+PUB  help
+
+
+______________
+PUB  out(char)
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

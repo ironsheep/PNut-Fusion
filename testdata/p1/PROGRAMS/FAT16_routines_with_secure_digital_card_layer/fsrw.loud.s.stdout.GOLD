@@ -1,0 +1,45 @@
+CON, SECTORSIZE, 512
+CON, SECTORSHIFT, 9
+CON, DIRSIZE, 32
+CON, DIRSHIFT, 5
+PUB, release, 0, 0
+PUB, unmount, 1, 0
+PARAM, mount_explicit, DO, 2, 0
+PARAM, mount_explicit, CLK, 2, 1
+PARAM, mount_explicit, DI, 2, 2
+PARAM, mount_explicit, CS, 2, 3
+PUB, mount_explicit, 2, 4
+PARAM, mount, basepin, 3, 0
+PUB, mount, 3, 1
+PUB, pflush, 4, 0
+PUB, pclose, 5, 0
+PARAM, setdate, year, 6, 0
+PARAM, setdate, month, 6, 1
+PARAM, setdate, day, 6, 2
+PARAM, setdate, hour, 6, 3
+PARAM, setdate, minute, 6, 4
+PARAM, setdate, second, 6, 5
+PUB, setdate, 6, 6
+PARAM, popen, s, 7, 0
+PARAM, popen, mode, 7, 1
+PUB, popen, 7, 2
+PUB, get_filesize, 8, 0
+PARAM, pread, ubuf, 9, 0
+PARAM, pread, count, 9, 1
+PUB, pread, 9, 2
+PUB, pgetc, 10, 0
+PARAM, pwrite, ubuf, 11, 0
+PARAM, pwrite, count, 11, 1
+PUB, pwrite, 11, 2
+PARAM, pputs, b, 12, 0
+PUB, pputs, 12, 1
+PARAM, pputc, c, 13, 0
+PUB, pputc, 13, 1
+PARAM, seek, pos, 14, 0
+PUB, seek, 14, 1
+PUB, tell, 15, 0
+PUB, opendir, 16, 0
+PARAM, nextfile, fbuf, 17, 0
+PUB, nextfile, 17, 1
+PUB, getclustersize, 18, 0
+PUB, getclustercount, 19, 0

@@ -1,0 +1,32 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, LaserServo, 6
+CON, txpin, 10
+CON, rxpin, 12
+CON, LedR, 16
+CON, LedG, 17
+CON, LedY, 18
+CON, baud, 9600
+CON, scp, 1500
+CON, end, 92
+PUB, Init, 0, 0
+PUB, A_Start, 1, 0
+PUB, A_Stop, 2, 0
+PUB, Go_A, 3, 0
+PUB, Read_Measures, 4, 0
+PUB, Get_Distance, 5, 0
+PARAM, Convert_String, ptr, 6, 0
+PARAM, Convert_String, indx, 6, 1
+PUB, Convert_String, 6, 2
+PUB, Fixed_Demo, 7, 0
+PUB, Scan_Demo, 8, 0
+PARAM, Pause_m, msec, 9, 0
+PUB, Pause_m, 9, 1
+PARAM, Signal, led, 10, 0
+PARAM, Signal, time, 10, 1
+PUB, Signal, 10, 2
+PARAM, RxStr, strptr, 11, 0
+PUB, RxStr, 11, 1
+PARAM, RxStrTime, strptr, 12, 0
+PARAM, RxStrTime, ms, 12, 1
+PUB, RxStrTime, 12, 2

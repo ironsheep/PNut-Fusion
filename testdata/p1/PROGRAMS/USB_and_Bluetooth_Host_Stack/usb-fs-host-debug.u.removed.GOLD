@@ -1,0 +1,102 @@
+Unused Method Elimination:
+Unused Methods:
+usb-fs-host.Start
+usb-fs-host.SetDebugFlags
+usb-fs-host.GetPortConnection
+usb-fs-host.Enumerate
+usb-fs-host.Configure
+usb-fs-host.UnConfigure
+usb-fs-host.ReadConfiguration
+usb-fs-host.DeviceDescriptor
+usb-fs-host.ConfigDescriptor
+usb-fs-host.VendorID
+usb-fs-host.ProductID
+usb-fs-host.ClearHalt
+usb-fs-host.NextDescriptor
+usb-fs-host.NextHeaderMatch
+usb-fs-host.FirstInterface
+usb-fs-host.NextInterface
+usb-fs-host.NextEndpoint
+usb-fs-host.FindInterface
+usb-fs-host.EndpointDirection
+usb-fs-host.EndpointType
+usb-fs-host.UWORD
+usb-fs-host.DeviceReset
+usb-fs-host.DeviceAddress
+usb-fs-host.Control
+usb-fs-host.ControlRead
+usb-fs-host.ControlWrite
+usb-fs-host.InterruptRead
+usb-fs-host.BulkWrite
+usb-fs-host.BulkRead
+usb-fs-host.alloc
+usb-fs-host.ControlRaw
+usb-fs-host.EndpointTableAddr
+usb-fs-host.EndpointMaxPacketSize
+usb-fs-host.ResetEndpointToggle
+usb-fs-host.DataIN
+usb-fs-host.WriteData
+usb-fs-host.RequestDataIN
+usb-fs-host.ReadDataIN
+usb-fs-host.SendToken
+Parallax Serial Terminal.Start
+Parallax Serial Terminal.StartRxTx
+Parallax Serial Terminal.Stop
+Parallax Serial Terminal.Chars
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.StrInMax
+Parallax Serial Terminal.DecIn
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.Hex
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.Clear
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.NewLine
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+Parallax Serial Terminal.StrToBase
+usb-fs-host-debug.Enumerate
+usb-fs-host-debug.Configure
+usb-fs-host-debug.ClearHalt
+usb-fs-host-debug.DeviceReset
+usb-fs-host-debug.DeviceAddress
+usb-fs-host-debug.Control
+usb-fs-host-debug.ControlRead
+usb-fs-host-debug.ControlWrite
+usb-fs-host-debug.InterruptRead
+usb-fs-host-debug.BulkWrite
+usb-fs-host-debug.BulkRead
+usb-fs-host-debug.DeviceDescriptor
+usb-fs-host-debug.ConfigDescriptor
+usb-fs-host-debug.VendorID
+usb-fs-host-debug.ProductID
+usb-fs-host-debug.NextDescriptor
+usb-fs-host-debug.NextHeaderMatch
+usb-fs-host-debug.FirstInterface
+usb-fs-host-debug.NextInterface
+usb-fs-host-debug.NextEndpoint
+usb-fs-host-debug.FindInterface
+usb-fs-host-debug.EndpointDirection
+usb-fs-host-debug.EndpointType
+usb-fs-host-debug.UWORD
+usb-fs-host-debug.logStatus
+usb-fs-host-debug.logComma
+usb-fs-host-debug.hexDump
+---------------
+   95 methods removed
+    0 objects removed
+ 3112 bytes saved
+--------------------------

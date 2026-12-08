@@ -1,0 +1,16 @@
+CON, RX1FIFO_SIZE, 167
+CON, TX1FIFO_SIZE, 168
+PARAM, Start, rxpin, 0, 0
+PARAM, Start, txpin, 0, 1
+PARAM, Start, baudrate, 0, 2
+PUB, Start, 0, 3
+PUB, Stop, 1, 0
+PUB, rxflush, 2, 0
+PUB, rxcheck, 3, 0
+PARAM, rxtime, ms, 4, 0
+PUB, rxtime, 4, 1
+PUB, rx, 5, 0
+PARAM, tx, txbyte, 6, 0
+PUB, tx, 6, 1
+PARAM, str, stringptr, 7, 0
+PUB, str, 7, 1

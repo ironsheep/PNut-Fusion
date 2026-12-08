@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+CANbus reader 1Mbps.ID
+CANbus reader 1Mbps.NextID
+CANbus reader 1Mbps.DataLength
+CANbus reader 1Mbps.ReadData
+CANbus reader 1Mbps.DataAddress
+CANbus reader 1Mbps.CheckRTR
+CANbus reader 1Mbps.SetFilters
+CANbus reader 1Mbps.Loopback
+CANbus reader 1Mbps.RecError
+---------------
+    9 methods removed
+    0 objects removed
+  188 bytes saved
+--------------------------

@@ -1,0 +1,4 @@
+top.spin(1:1) : error : Symbols _CLKMODE, _CLKFREQ, _XINFREQ can only be used as integer constants
+Line:
+N/A
+Offending Item: N/A

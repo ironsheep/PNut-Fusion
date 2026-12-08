@@ -1,0 +1,122 @@
+Compiling...
+NeoPixel.spin
+Done.
+Program size is 276 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: NEOCOG
+TYPE: 4A   VALUE: 00000024 (0000001c)   NAME: TOP
+TYPE: 4A   VALUE: 00000044 (0000003c)   NAME: REFRESH
+TYPE: 4A   VALUE: 00000054 (0000004c)   NAME: BITLOOP
+TYPE: 4A   VALUE: 00000064 (0000005c)   NAME: DOONE
+TYPE: 4A   VALUE: 00000068 (00000060)   NAME: BOTTOMLOOP
+TYPE: 4A   VALUE: 00000078 (00000070)   NAME: SENDZERO
+TYPE: 4A   VALUE: 00000080 (00000078)   NAME: LOOP3
+TYPE: 4A   VALUE: 0000008C (00000084)   NAME: LOOP4
+TYPE: 4A   VALUE: 00000090 (00000088)   NAME: SENDZERO_RET
+TYPE: 4A   VALUE: 00000094 (0000008c)   NAME: SENDONE
+TYPE: 4A   VALUE: 0000009C (00000094)   NAME: LOOP1
+TYPE: 4A   VALUE: 000000A8 (000000a0)   NAME: LOOP2
+TYPE: 4A   VALUE: 000000AC (000000a4)   NAME: SENDONE_RET
+TYPE: 4A   VALUE: 000000B0 (000000a8)   NAME: SENDDONE
+TYPE: 4A   VALUE: 000000B8 (000000b0)   NAME: LOOP5
+TYPE: 4A   VALUE: 000000BC (000000b4)   NAME: SENDDONE_RET
+TYPE: 4A   VALUE: 000000C0 (000000b8)   NAME: DONE
+TYPE: 4A   VALUE: 000000CC (000000c4)   NAME: C_RES
+TYPE: 4A   VALUE: 000000D0 (000000c8)   NAME: COMPTR
+TYPE: 4A   VALUE: 000000D4 (000000cc)   NAME: BUFPTR
+TYPE: 4A   VALUE: 000000D8 (000000d0)   NAME: NUMPTR
+TYPE: 4A   VALUE: 000000DC (000000d4)   NAME: PINPTR
+TYPE: 4A   VALUE: 000000E0 (000000d8)   NAME: COM
+TYPE: 4A   VALUE: 000000E4 (000000dc)   NAME: PPTR
+TYPE: 4A   VALUE: 000000E8 (000000e0)   NAME: PN
+TYPE: 4A   VALUE: 000000EC (000000e4)   NAME: NUM
+TYPE: 4A   VALUE: 000000F0 (000000e8)   NAME: C
+TYPE: 4A   VALUE: 000000F4 (000000ec)   NAME: BITCNT
+TYPE: 4A   VALUE: 000000F8 (000000f0)   NAME: PIXCNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PARAMBLOCK
+
+Distilled longs: 0
+
+OBJ bytes: 271
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 04 01 04 01 02 00 FC 00 00 00 F0 65 BC A0   .............e..
+0010- F0 67 BC A0 04 66 FC 80 F0 69 BC A0 08 68 FC 80   .g...f...i...h..
+0020- F0 6B BC A0 0C 6A FC 80 32 6C BC 0A 07 00 68 5C   .k...j..2l....h\
+0030- 35 6C BC 08 01 70 FC A0 36 70 BC 2C 38 EC BF 68   5l...p..6p.,8..h
+0040- 34 72 BC 08 33 6E BC 08 37 6C BC 08 04 6E FC 80   4r..3n..7l...n..
+0050- 08 6C FC 2C 18 76 FC A0 01 6C FC 2D 17 00 70 5C   .l.,.v...l.-..p\
+0060- 1C 44 FC 5C 18 00 7C 5C 23 52 FC 5C 13 76 FC E4   .D.\..|\#R.\.v..
+0070- 0F 72 FC E4 2A 5A FC 5C 2E 00 7C 5C 38 E8 BF 68   .r..*Z.\..|\8..h
+0080- 05 74 FC A0 1E 74 FC E4 38 E8 BF 64 0B 74 FC A0   .t...t..8..d.t..
+0090- 21 74 FC E4 00 00 7C 5C 38 E8 BF 68 0D 74 FC A0   !t....|\8..h.t..
+00A0- 25 74 FC E4 38 E8 BF 64 03 74 FC A0 28 74 FC E4   %t..8..d.t..(t..
+00B0- 00 00 7C 5C 38 E8 BF 64 31 74 BC A0 2C 74 FC E4   ..|\8..d1t..,t..
+00C0- 00 00 7C 5C 00 6C FC A0 32 6C 3C 08 07 00 7C 5C   ..|\.l..2l<...|\
+00D0- B0 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+00E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+00F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0100- 34 C7 08 64 28 33 32 00 FA 53 54 41 52 54 01      4..d(32..START.
+
+The driver is designed to run at 80MHz. For instance:
+
+  _clkmode        = xtal1 + pll16x
+  _xinfreq        = 5_000_000
+  
+The driver takes a pointer to four consecutive longs:
+
+    long   command    ' Command trigger -- write non-zero value
+    long   buffer     ' Pointer to the pixel data buffer
+    long   numPixels  ' Number of pixels to write
+    long   pin        ' The pin number to send data over
+
+When you write a non-zero value to "command" then the driver
+goes into action reading the pixel bytes from the pixel "buffer"
+and writing them over the "pin". When all pixels have been written
+the driver resets the "command" to zero.
+
+The data for each pixel is stored in a single long. The upper byte
+of the long is ignored. Only the lower three bytes are used:
+
+$00_GG_RR_BB
+
+Where "GG", "RR", and "BB" are the intensities for green, red, and blue.
+
+You can use the same driver COG to update multiple NeoPixel strips
+by changing the "pin" between update requests. Or you can spin up
+separate driver COGs for each strip. Each COG would have its own
+set of four parameter longs.
+
+Object "NeoPixel" Interface:
+
+PUB  start(paramBlock)
+
+Program:  65 Longs
+Variable: 0 Longs
+
+______________________
+PUB  start(paramBlock)
+
+ Start the NeoPixel driver cog
+    
+Ÿž
+‘                                TERMS OF USE: MIT License                                ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this     ‘
+‘software and associated documentation files (the "Software"), to deal in the Software    ‘
+‘without restriction, including without limitation the rights to use, copy, modify, merge,‘
+‘publish, distribute, sublicense, and/or sell copies of the Software, and to permit       ‘
+‘persons to whom the Software is furnished to do so, subject to the following conditions: ‘
+‘                                                                                         ‘
+‘The above copyright notice and this permission notice shall be included in all copies or ‘
+‘substantial portions of the Software.                                                    ‘
+‘                                                                                         ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESSED OR IMPLIED,    ‘
+‘INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR ‘
+‘PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE‘
+‘FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR     ‘
+‘OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER   ‘
+‘DEALINGS IN THE SOFTWARE.                                                                ‘
+œ

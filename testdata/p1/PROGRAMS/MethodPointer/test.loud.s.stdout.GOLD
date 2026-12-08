@@ -1,0 +1,9 @@
+CON, _clkfreq, 80000000
+CON, _clkmode, 1032
+PUB, main, 0, 0
+PARAM, Func1, parm1, 1, 0
+PUB, Func1, 1, 1
+PARAM, Func2, parm1, 2, 0
+PUB, Func2, 2, 1
+PARAM, Func3, parm1, 3, 0
+PUB, Func3, 3, 1

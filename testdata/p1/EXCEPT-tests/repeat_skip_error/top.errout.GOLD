@@ -1,0 +1,4 @@
+top.spin(2:10) : error : Expected an expression term
+Line:
+  repeat zz
+Offending Item: zz

@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+StringKeyMap.clear
+StringKeyMap.put
+StringKeyMap.putBinary
+StringKeyMap.get
+StringKeyMap.getBinary
+StringKeyMap.remove
+StringKeyMap.countEntries
+StringKeyMap.getEntry
+StringKeyMap.getKey
+StringKeyMap.getValue
+StringKeyMap.getValueBinary
+StringKeyMap.readWordFromMemory
+StringKeyMap.stringEquals
+---------------
+   13 methods removed
+    0 objects removed
+  548 bytes saved
+--------------------------

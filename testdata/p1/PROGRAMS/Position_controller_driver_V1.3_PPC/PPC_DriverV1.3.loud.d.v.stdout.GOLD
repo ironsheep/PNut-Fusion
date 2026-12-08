@@ -1,0 +1,294 @@
+Compiling...
+PPC_DriverV1.3.spin
+|-Simple_Serial.spin
+Done.
+Program size is 980 bytes
+TYPE: 43   VALUE: 0000017D (00000000)   NAME: WMIN
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: QPOS
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: QSPD
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: CHFA
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: TRVL
+TYPE: 43   VALUE: 00000028 (00000000)   NAME: CLRP
+TYPE: 43   VALUE: 00000030 (00000000)   NAME: SREV
+TYPE: 43   VALUE: 00000038 (00000000)   NAME: STXD
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: SMAX
+TYPE: 43   VALUE: 00000048 (00000000)   NAME: SSRR
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: ALLWHEELS
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: RIGHTWHEEL
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LEFTWHEEL
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: MAXWHEEL
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: MAXINDEX
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: MTRMOVE
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: EMERGENCYSTOP
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: ENABLE
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: DISABLE
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: POSITION
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: GETSETSPEED
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: GETSETPOSITION
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: GETSTATE
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: GETCNTR
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: GETENABLED
+TYPE: 53   VALUE: 0000010D (00000005)   NAME: MTRDRVLOOP
+TYPE: 53   VALUE: 0000010E (00000005)   NAME: PAUSEMSEC
+TYPE: 53   VALUE: 0000010F (00000005)   NAME: PAUSESEC
+TYPE: 53   VALUE: 00000110 (00000005)   NAME: GETSPEED
+TYPE: 53   VALUE: 00000111 (00000005)   NAME: GETPOSITION
+TYPE: 53   VALUE: 00000212 (00000005)   NAME: CHKFORARRIVAL
+TYPE: 53   VALUE: 00000213 (00000005)   NAME: SETTXDELAY
+TYPE: 53   VALUE: 00000114 (00000005)   NAME: CLEARPOSITION
+TYPE: 53   VALUE: 00000215 (00000005)   NAME: GOFORWARD
+TYPE: 53   VALUE: 00000216 (00000005)   NAME: SETMAXSPEED
+TYPE: 53   VALUE: 00000217 (00000005)   NAME: SETSPEEDRAMP
+TYPE: 53   VALUE: 00000118 (00000005)   NAME: SETASREVERSED
+TYPE: 4F   VALUE: 00000019 (00000000)   NAME: DRVMTR
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: FINALIZE
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: STR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: MTRCOGNUM
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: MTRCOGRUNNING
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: MTRCOGSTACK
+TYPE: 47   VALUE: 00000328 (00000000)   NAME: CUR_SPD
+TYPE: 47   VALUE: 0000032C (00000000)   NAME: REQ_SPD
+TYPE: 47   VALUE: 00000330 (00000000)   NAME: REQ_TURN
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: ACTSPEED
+TYPE: 46   VALUE: 00000004 (00000000)   NAME: ACTPOS
+TYPE: 47   VALUE: 00000334 (00000000)   NAME: SETPOSITION
+TYPE: 47   VALUE: 0000033C (00000000)   NAME: SETSPEED
+TYPE: 47   VALUE: 00000344 (00000000)   NAME: STATE
+TYPE: 47   VALUE: 00000348 (00000000)   NAME: CNTR
+TYPE: 47   VALUE: 0000034C (00000000)   NAME: ENABLED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MTRDRVPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SPD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TURN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LWHEEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LWHEEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LWHEEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MTRPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NXTSPD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NXTTURN
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: LORR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TSPEEDL
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: TSPEEDH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SPD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TOLLERANCE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ARVD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DELAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIST
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MAXSPEED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHEEL
+
+Distilled longs: 0
+
+OBJ bytes: 1240
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 70 03 C4 03 00 03 19 01 68 00 00 00 77 00 00 00   p.......h...w...
+0010- 7E 00 00 00 87 00 00 00 94 00 00 00 99 00 00 00   ~...............
+0020- 9E 00 00 00 BA 00 00 00 C6 00 00 00 D2 00 00 00   ................
+0030- D7 00 00 00 DC 00 00 00 E1 00 18 00 2B 02 00 00   ............+...
+0040- 40 02 00 00 51 02 04 00 6C 02 04 00 87 02 04 00   @...Q...l.......
+0050- A0 02 00 00 B0 02 00 00 B9 02 00 00 D0 02 00 00   ................
+0060- E7 02 00 00 F7 02 00 00 00 03 58 03 64 39 01 0D   ..........X.d9..
+0070- 4B 15 28 42 80 35 FA 45 40 33 32 46 98 0A 02 40   K.(B.5.E@32F...@
+0080- 21 32 64 C9 83 2C 68 C9 83 30 32 35 C9 83 2C 35   !2d..,h..025..,5
+0090- C9 83 30 01 35 05 14 32 34 C9 83 4C 32 35 C9 83   ..0.5..24..L25..
+00A0- 4C 32 35 64 E4 36 E5 65 38 B4 64 36 0D 01 0C 37   L25d.6.e8.d6...7
+00B0- 2F 64 B8 83 54 ED 33 0C 64 B8 83 54 33 32 35 64   /d..T.3.d..T325d
+00C0- E4 36 E5 65 64 D8 83 3C 33 32 35 64 E4 36 E5 65   .6.ed..<325d.6.e
+00D0- 64 D8 83 34 33 32 C8 83 44 33 32 C8 83 48 33 32   d..432..D32..H32
+00E0- C8 83 4C 33 32 01 36 05 0F 01 64 64 39 4B 00 06   ..L32.6...dd9K..
+00F0- 19 01 01 38 64 05 0E 01 35 05 14 01 38 64 05 0E   ...8d...5...8d..
+0100- 01 35 38 55 05 17 01 35 38 05 05 13 35 C9 83 28   .58U...58...5..(
+0110- 35 C9 83 30 35 C9 83 2C C8 83 2C 36 F6 69 C8 83   5..05..,..,6.i..
+0120- 30 37 21 F6 71 38 06 C9 83 44 C8 83 4C 0A 80 E1   07!.q8...D..L...
+0130- 38 05 C9 83 44 68 70 EC E9 7D 68 70 ED E9 79 68   8...Dhp..}hp..yh
+0140- 35 FE 70 35 FE F0 0A 22 68 70 ED 38 05 F6 35 D9   5.p5..."hp.8..5.
+0150- 83 34 68 70 EC 38 05 F6 36 D9 83 34 78 35 D9 83   .4hp.8..6..4x5..
+0160- 3C 7C 36 D9 83 3C 36 C9 83 44 68 35 F9 70 35 FE   <|6..<6..Dh5.p5.
+0170- F0 0A 23 68 70 EC 38 05 F6 35 D9 83 34 68 70 ED   ..#hp.8..5..4hp.
+0180- 38 05 F6 36 D9 83 34 7C 35 D9 83 3C 78 36 D9 83   8..6..4|5..<x6..
+0190- 3C 37 00 C9 83 44 68 35 FE 70 35 F9 F0 0A 23 68   <7...Dh5.p5...#h
+01A0- 70 ED 38 05 F6 35 D9 83 34 68 70 EC 38 05 F6 36   p.8..5..4hp.8..6
+01B0- D9 83 34 78 35 D9 83 3C 7C 36 D9 83 3C 37 21 C9   ..4x5..<|6..<7!.
+01C0- 83 44 68 35 F9 70 35 F9 F0 0A 23 68 70 EC 38 05   .Dh5.p5...#hp.8.
+01D0- F6 35 D9 83 34 68 70 ED 38 05 F6 36 D9 83 34 7C   .5..4hp.8..6..4|
+01E0- 35 D9 83 3C 78 36 D9 83 3C 37 01 C9 83 44 01 37   5..<x6..<7...D.7
+01F0- 00 35 D8 83 3C 05 16 01 36 36 D8 83 3C 05 16 01   .5..<...66..<...
+0200- 37 00 35 D8 83 34 E6 05 15 01 36 36 D8 83 34 05   7.5..4....66..4.
+0210- 15 00 36 05 11 35 B9 83 54 00 37 00 05 11 36 B9   ..6..5..T.7...6.
+0220- 83 54 CA 83 48 2E 01 38 32 05 0E 04 FE EA 32 35   .T..H..82.....25
+0230- C0 39 03 E8 F6 64 F4 39 0F 5C ED 39 01 7D E4 3F   .9...d.9.\.9.}.?
+0240- 91 EC 23 32 35 C0 64 F4 39 0B C8 ED 39 01 7D E4   ..#25.d.9...9.}.
+0250- 3F 91 EC 23 32 35 69 01 37 03 64 EC 06 19 04 00   ?..#25i.7.d.....
+0260- 06 19 03 36 9D 08 00 06 19 03 35 9D 08 68 33 32   ...6......5..h32
+0270- 35 69 01 37 02 64 EC 06 19 04 00 06 19 03 36 9D   5i.7.d........6.
+0280- 08 00 06 19 03 35 9D 08 68 33 32 01 38 18 64 EC   .....5..h32.8.d.
+0290- 06 19 04 01 35 9C 08 06 19 04 00 06 19 03 35 9D   ....5.........5.
+02A0- 0C 6C 33 32 01 38 38 64 EC 06 19 04 01 35 9C 08   .l32.88d.....5..
+02B0- 06 19 04 32 01 38 28 64 EC 06 19 04 32 01 37 04   ...2.8(d....2.7.
+02C0- 64 EC 06 19 04 01 36 9C 08 06 19 04 01 35 9C 08   d.....6......5..
+02D0- 06 19 04 32 01 37 05 64 EC 06 19 04 01 36 9C 08   ...2.7.d.....6..
+02E0- 06 19 04 01 35 9C 08 06 19 04 32 01 38 48 64 EC   ....5.....2.8Hd.
+02F0- 06 19 04 01 35 9C 08 06 19 04 32 01 38 30 64 EC   ....5.....2.80d.
+0300- 06 19 04 32 C4 00 06 00 18 00 00 00 3C 00 00 00   ...2........<...
+0310- 48 00 04 00 7F 00 04 00 B4 00 00 00 01 05 02 64   H..............d
+0320- 34 FA 51 68 34 FA 55 64 37 24 E8 41 68 37 24 E8   4.Qh4.Ud7$.Ah7$.
+0330- 45 6C 35 F9 49 35 C0 6C E9 F6 4D 50 54 EA 33 32   El5.I5.l..MPT.32
+0340- 54 0A 04 44 3D D6 18 35 56 80 51 32 50 0A 33 40   T..D=..5V.Q2P.3@
+0350- 3D D6 18 48 40 F3 E8 40 F3 35 1B 3F 91 4C 36 E2   =..H@..@.5.?.L6.
+0360- EC 65 37 02 08 11 4C 66 CC 23 40 3D 92 37 22 E3   .e7...Lf.#@=.7".
+0370- 60 36 E2 EA 61 09 6F 64 4C EC 23 60 48 EB 37 27   `6..a.odL.#`H.7'
+0380- E8 61 32 54 0A 31 48 E7 44 3D B4 44 3D D6 1C 64   .a2T.1H.D=.D=..d
+0390- 37 07 EA 37 00 E3 48 EB 65 3F 91 69 38 0A 08 0E   7..7..H.e?.i8...
+03A0- 4C 6A CC 23 36 66 C2 36 E8 44 3D B4 09 72 44 40   Lj.#6f.6.D=..rD@
+03B0- FC 0A 04 44 3D D6 18 32 54 0A 0C 64 16 08 08 01   ...D=..2T..d....
+03C0- 66 AE 80 05 04 09 78 32 98 57 4D 49 4E 10 7D 01   f.....x2.WMIN.}.
+03D0- 00 00 51 50 4F 53 10 08 00 00 00 51 53 50 44 10   ..QPOS.....QSPD.
+03E0- 10 00 00 00 43 48 46 41 10 18 00 00 00 54 52 56   ....CHFA.....TRV
+03F0- 4C 10 20 00 00 00 43 4C 52 50 10 28 00 00 00 53   L. ...CLRP.(...S
+0400- 52 45 56 10 30 00 00 00 53 54 58 44 10 38 00 00   REV.0...STXD.8..
+0410- 00 53 4D 41 58 10 40 00 00 00 53 53 52 52 10 48   .SMAX.@...SSRR.H
+0420- 00 00 00 41 4C 4C 57 48 45 45 4C 53 10 00 00 00   ...ALLWHEELS....
+0430- 00 52 49 47 48 54 57 48 45 45 4C 10 02 00 00 00   .RIGHTWHEEL.....
+0440- 4C 45 46 54 57 48 45 45 4C 10 01 00 00 00 4D 41   LEFTWHEEL.....MA
+0450- 58 57 48 45 45 4C 10 02 00 00 00 4D 41 58 49 4E   XWHEEL.....MAXIN
+0460- 44 45 58 10 01 00 00 00 53 54 41 52 54 01 53 54   DEX.....START.ST
+0470- 4F 50 00 4D 54 52 4D 4F 56 45 02 45 4D 45 52 47   OP.MTRMOVE.EMERG
+0480- 45 4E 43 59 53 54 4F 50 00 45 4E 41 42 4C 45 00   ENCYSTOP.ENABLE.
+0490- 44 49 53 41 42 4C 45 00 50 4F 53 49 54 49 4F 4E   DISABLE.POSITION
+04A0- 01 47 45 54 53 45 54 53 50 45 45 44 01 47 45 54   .GETSETSPEED.GET
+04B0- 53 45 54 50 4F 53 49 54 49 4F 4E 01 47 45 54 53   SETPOSITION.GETS
+04C0- 54 41 54 45 00 47 45 54 43 4E 54 52 00 47 45 54   TATE.GETCNTR.GET
+04D0- 45 4E 41 42 4C 45 44 00                           ENABLED.
+ Paralax_Position_Controller_Driver
+ PPC_DriverV1.3
+******************************************************************************* 
+*****  Hj Kiela Opteq June 2011                                           *****   
+*****  Derived from Michael Boswell's version                             ***** 
+*****                                                                     ***** 
+*****  See end of file for terms of use.                                  ***** 
+*****                                                                     *****  
+***** v1.1 first public release                                           *****
+***** v1.2 embeded PauseMsec and PauseSec as PRI                          *****
+***** v1.3 HJK Replaced original clock work with smooth control           *****
+*****      and position readout for Odometry with ROS                     *****    
+******************************************************************************* 
+
+Object "PPC_DriverV1.3" Interface:
+
+PUB  start(MtrDrvPin)
+PUB  stop
+PUB  MtrMove(Spd, Turn)
+PUB  EmergencyStop
+PUB  Enable
+PUB  Disable
+PUB  Position(lWheel)
+PUB  GetSetSpeed(lWheel)
+PUB  GetSetPosition(lWheel)
+PUB  GetState
+PUB  GetCntr
+PUB  GetEnabled
+
+Program:  241 Longs
+Variable: 220 Longs
+
+_____________________
+PUB  start(MtrDrvPin)
+
+ Start MtrLoop - starts a cog
+ returns false if no cog available
+
+
+_________
+PUB  stop
+
+  Stop MtrDrv - frees a cog
+******************************************************************************* 
+*****  Thes zre the objects to call to set the speed and turn amount        *****
+*****  After initialization, this and Emergency Stop are the only two     ***** 
+*****  objects that need to be called to use the driver.                  *****
+******************************************************************************* 
+
+_______________________
+PUB  MtrMove(Spd, Turn)
+
+
+__________________
+PUB  EmergencyStop
+
+
+___________
+PUB  Enable
+
+
+____________
+PUB  Disable
+
+
+_____________________
+PUB  Position(lWheel)
+
+
+________________________
+PUB  GetSetSpeed(lWheel)
+
+
+___________________________
+PUB  GetSetPosition(lWheel)
+
+
+_____________
+PUB  GetState
+
+
+____________
+PUB  GetCntr
+
+
+_______________
+PUB  GetEnabled
+
+******************************************************************************* 
+*****  This is the main loop for controlling the PPC. First it            *****
+*****  initializes the PPC and loop variables and then begins             ***** 
+*****  positive control                                                   ***** 
+*****                                                                     ***** 
+******************************************************************************* 
+Pause execution in milliseconds.
+  PARAMETERS: Duration = number of milliseconds to delay.
+Pause execution in seconds.
+  PARAMETERS: Duration = number of seconds to delay.
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

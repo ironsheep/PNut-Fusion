@@ -1,0 +1,4 @@
+top.spin(2:11) : error : Expected a unique variable name
+Line:
+  long a, a
+Offending Item: a

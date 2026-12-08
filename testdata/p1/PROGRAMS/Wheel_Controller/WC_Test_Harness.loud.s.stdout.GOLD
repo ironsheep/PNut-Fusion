@@ -1,0 +1,6 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, START_BUTTON, 0
+CON, RED_LED, 2
+CON, GREEN_LED, 3
+PUB, MAIN, 0, 0

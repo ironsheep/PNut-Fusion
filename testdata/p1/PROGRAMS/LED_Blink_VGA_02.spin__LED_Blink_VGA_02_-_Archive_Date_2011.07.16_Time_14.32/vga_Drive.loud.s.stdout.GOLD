@@ -1,0 +1,53 @@
+CON, ClrScr, 0
+CON, Home, 1
+CON, Bsp, 8
+CON, SetColor, 12
+CON, Cr, 13
+CON, MoveX, 14
+CON, MoveY, 15
+CON, hp, 640
+CON, vp, 480
+CON, hf, 24
+CON, hs, 40
+CON, hb, 128
+CON, vf, 9
+CON, vs, 3
+CON, vb, 28
+CON, hn, 1
+CON, vn, 1
+CON, pr, 30
+CON, cols, 80
+CON, rows, 40
+CON, screen, 29568
+CON, colors, 29488
+CON, cursor, 29482
+CON, cogUse, 29480
+CON, sync, 29476
+CON, scanbuff, 1
+CON, scancode, 129
+CON, maincode, 387
+CON, main_size, 109
+CON, hv_inactive, 771
+PARAM, videoCog, i, 0, 0
+PUB, videoCog, 0, 1
+PARAM, start, basePin, 1, 0
+PUB, start, 1, 1
+PARAM, startX, BasePin, 2, 0
+PARAM, startX, ScreenPtr, 2, 1
+PARAM, startX, ColorPtr, 2, 2
+PARAM, startX, CursorPtr, 2, 3
+PARAM, startX, SyncPtr, 2, 4
+PUB, startX, 2, 5
+PUB, stop, 3, 0
+PARAM, str, stringptr, 4, 0
+PUB, str, 4, 1
+PARAM, dec, value, 5, 0
+PUB, dec, 5, 1
+PARAM, hex, value, 6, 0
+PARAM, hex, digits, 6, 1
+PUB, hex, 6, 2
+PARAM, bin, value, 7, 0
+PARAM, bin, digits, 7, 1
+PUB, bin, 7, 2
+PARAM, out, c, 8, 0
+PUB, out, 8, 1

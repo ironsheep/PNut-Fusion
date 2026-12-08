@@ -1,0 +1,10 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PARAM, storecode, inpin, 0, 0
+PARAM, storecode, codeptr, 0, 1
+PARAM, storecode, lengthptr, 0, 2
+PUB, storecode, 0, 3
+PARAM, playcode, outpin, 1, 0
+PARAM, playcode, codeptr, 1, 1
+PARAM, playcode, lengthptr, 1, 2
+PUB, playcode, 1, 3

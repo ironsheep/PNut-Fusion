@@ -1,0 +1,5 @@
+Compiling...
+sub/selfref.spin
+|-selfref.spin
+  |-selfref.spin
+selfref.spin : error : Illegal Circular Reference

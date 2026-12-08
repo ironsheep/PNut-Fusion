@@ -1,0 +1,335 @@
+Compiling...
+pasm_i2c_driver.spin
+Done.
+Program size is 1012 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: ACK
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: NAK
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: XMIT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: RECV
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CMD_START
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CMD_STOP
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: CMD_READ
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: CMD_WRITE
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: CMD_INIT
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: CMD_READPAGE
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: CMD_WRITEPAGE
+TYPE: 43   VALUE: 0000003A (00000000)   NAME: DELAY_CYCLES
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: INITIALIZE
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: READ
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: WRITE
+TYPE: 53   VALUE: 00000506 (00000004)   NAME: READPAGE
+TYPE: 53   VALUE: 00000507 (00000004)   NAME: WRITEPAGE
+TYPE: 53   VALUE: 00000308 (00000004)   NAME: WRITEWAIT
+TYPE: 4A   VALUE: 00000024 (00000000)   NAME: COGNUM
+TYPE: 4A   VALUE: 00000028 (00000004)   NAME: CMDBUF
+TYPE: 4A   VALUE: 00000030 (00000000)   NAME: CMDLOOP
+TYPE: 4A   VALUE: 00000098 (00000068)   NAME: RETURNPARM
+TYPE: 4A   VALUE: 000000A4 (00000074)   NAME: SIGNAL_READY
+TYPE: 4A   VALUE: 000000B0 (00000080)   NAME: READPAGE1
+TYPE: 4A   VALUE: 000000B8 (00000088)   NAME: WRITEPAGE1
+TYPE: 4A   VALUE: 000000C0 (00000090)   NAME: READ_BYTE
+TYPE: 4A   VALUE: 000000CC (0000009c)   NAME: WRITE_BYTE
+TYPE: 4A   VALUE: 000000D8 (000000a8)   NAME: START1
+TYPE: 4A   VALUE: 000000E0 (000000b0)   NAME: STOP1
+TYPE: 4A   VALUE: 000000E8 (000000b8)   NAME: INITIALIZE1
+TYPE: 4A   VALUE: 000000F0 (000000c0)   NAME: READBYTEFUNC
+TYPE: 4A   VALUE: 00000104 (000000d4)   NAME: LOOP
+TYPE: 4A   VALUE: 00000150 (00000120)   NAME: READBYTEFUNC_RET
+TYPE: 4A   VALUE: 00000154 (00000124)   NAME: WRITEBYTEFUNC
+TYPE: 4A   VALUE: 0000015C (0000012c)   NAME: LOOP
+TYPE: 4A   VALUE: 000001B0 (00000180)   NAME: WRITEBYTEFUNC_RET
+TYPE: 4A   VALUE: 000001B4 (00000184)   NAME: STOPFUNC
+TYPE: 4A   VALUE: 000001D4 (000001a4)   NAME: STOPFUNC_RET
+TYPE: 4A   VALUE: 000001D8 (000001a8)   NAME: STARTFUNC
+TYPE: 4A   VALUE: 00000200 (000001d0)   NAME: STARTFUNC_RET
+TYPE: 4A   VALUE: 00000204 (000001d4)   NAME: INITIALIZEFUNC
+TYPE: 4A   VALUE: 00000218 (000001e8)   NAME: LOOP
+TYPE: 4A   VALUE: 00000238 (00000208)   NAME: INITIALIZEFUNC_RET
+TYPE: 4A   VALUE: 0000023C (0000020c)   NAME: DELAY
+TYPE: 4A   VALUE: 00000248 (00000218)   NAME: DELAY_RET
+TYPE: 4A   VALUE: 0000024C (0000021c)   NAME: READPAGEFUNC
+TYPE: 4A   VALUE: 000002A8 (00000278)   NAME: LOOP
+TYPE: 4A   VALUE: 000002CC (0000029c)   NAME: READPAGEFUNC_RET
+TYPE: 4A   VALUE: 000002D0 (000002a0)   NAME: WRITEPAGEFUNC
+TYPE: 4A   VALUE: 00000314 (000002e4)   NAME: LOOP
+TYPE: 4A   VALUE: 00000338 (00000308)   NAME: WRITEPAGEFUNC_RET
+TYPE: 4A   VALUE: 0000033C (0000030c)   NAME: SIGNBIT
+TYPE: 4B   VALUE: 00000340 (00000310)   NAME: SCL_BIT
+TYPE: 4B   VALUE: 00000340 (00000314)   NAME: SDA_BIT
+TYPE: 4B   VALUE: 00000340 (00000318)   NAME: COUNT1
+TYPE: 4B   VALUE: 00000340 (0000031c)   NAME: T1
+TYPE: 4B   VALUE: 00000340 (00000320)   NAME: T2
+TYPE: 4B   VALUE: 00000340 (00000324)   NAME: DATA1
+TYPE: 4B   VALUE: 00000340 (00000328)   NAME: ACKBIT1
+TYPE: 4B   VALUE: 00000340 (0000032c)   NAME: DELAYCNT
+TYPE: 4B   VALUE: 00000340 (00000330)   NAME: PARM1
+TYPE: 4B   VALUE: 00000340 (00000334)   NAME: DEVSEL1
+TYPE: 4B   VALUE: 00000340 (00000338)   NAME: ADDRREG1
+TYPE: 4B   VALUE: 00000340 (0000033c)   NAME: DATAPTR1
+TYPE: 4B   VALUE: 00000340 (00000340)   NAME: COUNT2
+TYPE: 4B   VALUE: 00000340 (00000344)   NAME: ACKBIT2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATAPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATAPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+
+Distilled longs: 0
+
+OBJ bytes: 1216
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 E4 03 E4 03 09 00 40 03 00 00 5D 03 00 00   ........@...]...
+0010- 6B 03 00 00 7A 03 00 00 8D 03 00 00 A0 03 00 00   k...z...........
+0020- B3 03 00 00 C6 03 00 00 00 00 00 00 00 00 00 00   ................
+0030- 00 00 00 00 F0 8F BD 0A 00 00 68 5C F0 99 BD A0   ..........h\....
+0040- 04 98 FD 80 CC 98 BD 08 CC 90 BD 08 04 98 FD 80   ................
+0050- 01 88 FD A0 C8 88 BD 2C C4 8A BD A0 01 8A FD 28   .......,.......(
+0060- 06 8E 7D 86 20 00 68 5C 07 8E 7D 86 22 00 68 5C   ..}. .h\..}.".h\
+0070- 03 8E 7D 86 24 00 68 5C 04 8E 7D 86 27 00 68 5C   ..}.$.h\..}.'.h\
+0080- 01 8E 7D 86 2A 00 68 5C 02 8E 7D 86 2C 00 68 5C   ..}.*.h\..}.,.h\
+0090- 05 8E 7D 86 2E 00 68 5C 01 98 FD A4 F0 8F BD A0   ..}...h\........
+00A0- 04 8E FD 80 C7 98 3D 08 00 8E FD A0 F0 8F 3D 00   ......=.......=.
+00B0- 00 00 7C 5C 87 4E FD 5C 1A 00 7C 5C A8 84 FD 5C   ..|\.N.\..|\...\
+00C0- 1A 00 7C 5C CC 98 BD 08 30 90 FC 5C 1A 00 7C 5C   ..|\....0..\..|\
+00D0- CC 98 BD 08 49 C0 FC 5C 1A 00 7C 5C 6A E8 FC 5C   ....I..\..|\j..\
+00E0- 1A 00 7C 5C 61 D2 FC 5C 1A 00 7C 5C 75 04 FD 5C   ..|\a..\..|\u..\
+00F0- 1A 00 7C 5C CC 94 BD A0 00 92 FD A0 C5 EC BF 64   ..|\...........d
+0100- 83 0C FD 5C 08 8C FD A0 83 0C FD 5C C4 E8 BF 68   ...\.......\...h
+0110- 83 0C FD 5C 01 92 FD 2C F2 8B 3D 62 01 92 D5 68   ...\...,..=b...h
+0120- C4 E8 BF 64 83 0C FD 5C 35 8C FD E4 00 94 7D 86   ...d...\5.....}.
+0130- C5 E8 AB 64 C5 E8 97 68 C5 EC BF 68 83 0C FD 5C   ...d...h...h...\
+0140- C4 E8 BF 68 83 0C FD 5C C4 E8 BF 64 83 0C FD 5C   ...h...\...d...\
+0150- C9 98 BD A0 00 00 7C 5C CC 92 BD A0 08 8C FD A0   ......|\........
+0160- 01 92 FD 2C 00 93 7D 62 C5 E8 AB 64 C5 E8 97 68   ...,..}b...d...h
+0170- 83 0C FD 5C C4 E8 BF 68 83 0C FD 5C C4 E8 BF 64   ...\...h...\...d
+0180- 83 0C FD 5C 4B 8C FD E4 C5 EC BF 64 83 0C FD 5C   ...\K......d...\
+0190- C4 E8 BF 68 83 0C FD 5C F2 8B 3D 62 00 94 E9 A0   ...h...\..=b....
+01A0- 01 94 D5 A0 C4 E8 BF 64 83 0C FD 5C C5 EC BF 68   .......d...\...h
+01B0- CA 98 BD A0 00 00 7C 5C C5 E8 BF 64 83 0C FD 5C   ......|\...d...\
+01C0- C4 E8 BF 68 83 0C FD 5C C5 E8 BF 68 83 0C FD 5C   ...h...\...h...\
+01D0- C4 EC BF 64 C5 EC BF 64 00 00 7C 5C C5 E8 BF 68   ...d...d..|\...h
+01E0- C5 EC BF 68 83 0C FD 5C C4 E8 BF 68 C4 EC BF 68   ...h...\...h...h
+01F0- 83 0C FD 5C C5 E8 BF 64 83 0C FD 5C C4 E8 BF 64   ...\...d...\...d
+0200- 83 0C FD 5C 00 00 7C 5C C5 EC BF 64 C4 E8 BF 68   ...\..|\...d...h
+0210- C4 EC BF 68 83 0C FD 5C 09 8C FD A0 C4 E8 BF 64   ...h...\.......d
+0220- 83 0C FD 5C 83 0C FD 5C C4 E8 BF 68 83 0C FD 5C   ...\...\...h...\
+0230- F2 8B 3D 62 82 00 54 5C 7A 8C FD E4 00 00 7C 5C   ..=b..T\z.....|\
+0240- F1 97 BD A0 3A 96 FD 80 00 96 FD F8 00 00 7C 5C   ....:.........|\
+0250- CC 9A BD 08 04 98 FD 80 CC 9C BD 08 04 98 FD 80   ................
+0260- CC 9E BD 08 04 98 FD 80 CC A0 BD 08 6A E8 FC 5C   ............j..\
+0270- CD 98 BD A0 00 98 FD 68 49 C0 FC 5C CC A2 BD A0   .......hI..\....
+0280- CE 98 BD A0 FF 98 FD 60 49 C0 FC 5C 01 A2 FD 2C   .......`I..\...,
+0290- CC A2 BD 68 6A E8 FC 5C CD 98 BD A0 01 98 FD 68   ...hj..\.......h
+02A0- 49 C0 FC 5C 01 A2 FD 2C CC A2 BD 68 01 A0 7D 86   I..\...,...h..}.
+02B0- 01 98 E9 A0 00 98 D5 A0 30 90 FC 5C CF 98 3D 00   ........0..\..=.
+02C0- 01 9E FD 80 9E A0 FD E4 61 D2 FC 5C D1 98 BD A0   ........a..\....
+02D0- 00 00 7C 5C CC 9A BD 08 04 98 FD 80 CC 9C BD 08   ..|\............
+02E0- 04 98 FD 80 CC 9E BD 08 04 98 FD 80 CC A0 BD 08   ................
+02F0- 6A E8 FC 5C CD 98 BD A0 00 98 FD 68 49 C0 FC 5C   j..\.......hI..\
+0300- CC A2 BD A0 CE 98 BD A0 FF 98 FD 60 49 C0 FC 5C   ...........`I..\
+0310- 01 A2 FD 2C CC A2 BD 68 01 A2 FD 2D C3 A2 B1 68   ...,...h...-...h
+0320- CF 98 BD 00 01 9E FD 80 49 C0 FC 5C CC A2 BD 68   ........I..\...h
+0330- B9 A0 FD E4 61 D2 FC 5C D1 98 BD A0 00 00 7C 5C   ....a..\......|\
+0340- 00 00 00 80 67 36 D5 28 38 05 C5 28 C4 24 0B 0A   ....g6.(8..(.$..
+0350- 34 C7 30 C7 28 28 36 EC C5 24 C4 28 0A 02 04 7A   4.0.((6..$.(...z
+0360- 32 67 36 D5 28 36 C5 28 C4 28 0A 02 04 7A 32 67   2g6.(6.(.(...z2g
+0370- 36 D5 28 37 00 C5 28 C4 28 0A 02 04 7A 32 67 36   6.(7..(.(...z2g6
+0380- D5 28 37 21 C5 28 C4 28 0A 02 04 7A 36 D4 28 61   .(7!.(.(...z6.(a
+0390- 32 67 36 D5 28 37 01 C5 28 C4 28 0A 02 04 7A 36   2g6.(7..(.(...z6
+03A0- D4 28 61 32 67 36 D5 28 38 06 C5 28 C4 28 0A 02   .(a2g6.(8..(.(..
+03B0- 04 7A 36 D4 28 61 32 67 36 D5 28 37 22 C5 28 C4   .z6.(a2g6.(7".(.
+03C0- 28 0A 02 04 7A 36 D4 28 61 32 6C 37 23 E2 38 0E   (...z6.(a2l7#.8.
+03D0- E8 6A 4A 01 64 05 02 00 64 68 35 EA 05 05 61 01   .jJ.d...dh5...a.
+03E0- 64 05 03 60 33 32 00 00 BB 41 43 4B 10 00 00 00   d..`32...ACK....
+03F0- 00 4E 41 4B 10 01 00 00 00 58 4D 49 54 10 00 00   .NAK.....XMIT...
+0400- 00 00 52 45 43 56 10 01 00 00 00 43 4D 44 5F 53   ..RECV.....CMD_S
+0410- 54 41 52 54 10 01 00 00 00 43 4D 44 5F 53 54 4F   TART.....CMD_STO
+0420- 50 10 02 00 00 00 43 4D 44 5F 52 45 41 44 10 03   P.....CMD_READ..
+0430- 00 00 00 43 4D 44 5F 57 52 49 54 45 10 04 00 00   ...CMD_WRITE....
+0440- 00 43 4D 44 5F 49 4E 49 54 10 05 00 00 00 43 4D   .CMD_INIT.....CM
+0450- 44 5F 52 45 41 44 50 41 47 45 10 06 00 00 00 43   D_READPAGE.....C
+0460- 4D 44 5F 57 52 49 54 45 50 41 47 45 10 07 00 00   MD_WRITEPAGE....
+0470- 00 44 45 4C 41 59 5F 43 59 43 4C 45 53 10 3A 00   .DELAY_CYCLES.:.
+0480- 00 00 49 4E 49 54 49 41 4C 49 5A 45 01 53 54 41   ..INITIALIZE.STA
+0490- 52 54 01 53 54 4F 50 01 52 45 41 44 02 57 52 49   RT.STOP.READ.WRI
+04A0- 54 45 02 52 45 41 44 50 41 47 45 05 57 52 49 54   TE.READPAGE.WRIT
+04B0- 45 50 41 47 45 05 57 52 49 54 45 57 41 49 54 03   EPAGE.WRITEWAIT.
+ PASM I2C Driver  Version 1.0
+ Copyright (c) 2010 Dave Hein
+ June 6, 2010
+ See end of file for terms of use
+ This is a PASM version of Mike Green's Basic I2C Driver.  The
+ low level I2C routines have been converted to PASM to increase the
+ I/O speed.  These routines use the same calling interface as
+ the Basic I2C Driver Version 1.1 in the OBEX, and should be fully
+ compatible with any existing code that uses the Basic I2C Driver.
+ Just like the Basic I2C Driver, the PASM I2C Driver assumes
+ that the SDA pin is one higher than the SCL pin.  It assumes that
+ neither the SDA nor the SCL pins have pullups, so drives both.
+ This object uses the Initialize method to start up a cog rather than using
+ the start method.  This is done to remain consistent with the Basic I2C
+ Driver routines.  Initialize must be called at the beginning of the program.
+ This loads the PASM code in a cog, and clocks the I2C bus to initialize
+ the devices on the bus.  Subsequent calls may be made to Initialize, and
+ it will not cause the cog to be stopped or reloaded.
+ The bus I/O speed is controlled by the constant DELAY_CYCLES.  This constant
+ is used in the delay routine.  The total delay consists of calling the delay
+ routine, performing a waitcnt of CNT + DELAY_CYCLES, and then returning
+ from the delay routine.  Therefore, the total delay will be about
+ 12 + DELAY_CYCLES.
+ The delay time represents the clock high time, and half the clock low time.
+ It is also used to determine the setup and hold times for the data bit for
+ read, write, start and stop operations.  DELAY_CYCLES is defined with a
+ value of 52, which gives a total delay of 64 cycles.  At 80 MHz, this is
+ 0.8 usecs, which is about one-third of a 400 KHz cycle time.  This value
+ should be modified to provide the optimal speed for a particular application.
+ Please see Mike Green's Basic I2C Driver object for more information on
+ the I2C routines, and on how EEPROMs are addressed
+
+ Modified by Joe Grand for use with LRF_OVM7690 (February 21, 2011):
+ * Adjusted timing for 96MHz Propeller clock
+ * Removed support for extended (>8-bit) addressing
+ * Adjusted clock speed delay time for OVM7690 SCCB specification
+ * Changed so SDA pin is one LOWER than SCL
+ * Commented out unused methods to save space
+
+
+Object "pasm_i2c_driver" Interface:
+
+PUB  Initialize(SCL)
+PUB  Start(SCL)
+PUB  Stop(SCL)
+PUB  Read(SCL, ackbit)
+PUB  Write(SCL, data)
+PUB  ReadPage(SCL, devSel, addrReg, dataPtr, count) : 
+PUB  WritePage(SCL, devSel, addrReg, dataPtr, count) : 
+PUB  WriteWait(SCL, devSel, addrReg) : 
+
+Program:  249 Longs
+Variable: 0 Longs
+
+____________________
+PUB  Initialize(SCL)
+
+ Start cog if not started, and initialize the devices on the I2C bus
+
+_______________
+PUB  Start(SCL)
+
+ Issue an I2C start command
+
+______________
+PUB  Stop(SCL)
+
+ Issue an I2C stop command
+
+______________________
+PUB  Read(SCL, ackbit)
+
+ Read in i2c data, Data byte is output MSB first, SDA data line is
+ valid only while the SCL line is HIGH.  SCL and SDA left in LOW state.
+
+_____________________
+PUB  Write(SCL, data)
+
+ Write i2c data.  Data byte is output MSB first, SDA data line is valid
+ only while the SCL line is HIGH.  Data is always 8 bits (+ ACK/NAK).
+ SDA is assumed LOW and SCL and SDA are both left in the LOW state.
+
+______________________________________________________
+PUB  ReadPage(SCL, devSel, addrReg, dataPtr, count) : 
+
+ Read in a block of i2c data.  Device select code is devSel.  Device starting
+ address is addrReg.  Data address is at dataPtr.  Number of bytes is count.
+ Return zero if no errors or the acknowledge bits if an error occurred.
+
+_______________________________________________________
+PUB  WritePage(SCL, devSel, addrReg, dataPtr, count) : 
+
+ Write out a block of i2c data.  Device select code is devSel.  Device starting
+ address is addrReg.  Data address is at dataPtr.  Number of bytes is count.
+ Most devices have a page size of at least 32 bytes, some as large as 256 bytes.
+ Return zero if no errors or the acknowledge bits if an error occurred.  If
+ more than 31 bytes are transmitted, the sign bit is "sticky" and is the
+ logical "or" of the acknowledge bits of any bytes past the 31st.
+
+_______________________________________
+PUB  WriteWait(SCL, devSel, addrReg) : 
+
+ Wait for a previous write to complete.  Device select code is devSel.  Device
+ starting address is addrReg.  The device will not respond if it is busy.
+ This returns zero if no error occurred or one if the device didn't respond.
+ This routine reads a byte and sends the ACK bit.  It assumes the clock
+ and data lines have been low for at least the minimum low clock time.
+ It exits with the clock and data low for the minimum low clock time.                        
+ This routine writes a byte and reads the ACK bit.  It assumes that the clock
+ and data are set as outputs, and the clock has been low for at least half the
+ minimum low clock time.  It exits with the clock and data set as outputs, and
+ with the clock low for half the minimum low clock time.                        
+ This routine transmits the stop sequence, which consists of the data line
+ going from low to high while the clock is high.  It assumes that data and
+ clock are set as outputs, and the clock has been low for half the minimum
+ low clock time.  It exits with the clock and data floating high for the
+ minimum  high clock time.
+ This routine transmits the start sequence, which consists of the data line
+ going from high to low while the clock is high.  It assumes that the clock
+ and data were floating high for the minimum high clock time, and it exits
+ with the clock and data low for half the minimum low clock time.
+ This routine puts the I2C bus in a known state.  It issues up to nine clock
+ pulses waiting for the input to be in a high state.  It exits with the clock
+ driven high and the data floating in the high state for the minimum high
+ clock time.
+ This routine delays for the minimum high clock time, or half the minimum
+ low clock time.  This delay routine is also used for the setup and hold
+ times for the start and stop signals, as well as the output data changes.
+ Read in a block of i2c data.  Device select code is devSel.  Device starting
+ address is addrReg.  Data address is at dataPtr.  Number of bytes is count.
+ Return zero if no errors or the acknowledge bits if an error occurred.
+ Write out a block of i2c data.  Device select code is devSel.  Device starting
+ address is addrReg.  Data address is at dataPtr.  Number of bytes is count.
+ Most devices have a page size of at least 32 bytes, some as large as 256 bytes.
+ Return zero if no errors or the acknowledge bits if an error occurred.  If
+ more than 31 bytes are transmitted, the sign bit is "sticky" and is the
+ logical "or" of the acknowledge bits of any bytes past the 31st.
+                            TERMS OF USE: MIT License                                                           
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

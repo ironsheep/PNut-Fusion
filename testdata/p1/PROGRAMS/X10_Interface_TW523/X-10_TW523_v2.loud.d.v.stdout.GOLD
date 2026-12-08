@@ -1,0 +1,126 @@
+Compiling...
+X-10_TW523_v2.spin
+Done.
+Program size is 348 bytes
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: X10_START
+TYPE: 43   VALUE: 00000032 (00000000)   NAME: X10_BUFLEN
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: RXCHECK
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: X10CODE
+TYPE: 47   VALUE: 000000CC (00000000)   NAME: BUFPTR
+TYPE: 4A   VALUE: 00000010 (00000000)   NAME: TW523
+TYPE: 4A   VALUE: 00000038 (00000028)   NAME: START
+TYPE: 4A   VALUE: 0000004C (0000003c)   NAME: LOOP1
+TYPE: 4A   VALUE: 00000084 (00000074)   NAME: LOOP2
+TYPE: 4A   VALUE: 000000A8 (00000098)   NAME: LOOP3
+TYPE: 4A   VALUE: 000000B8 (000000a8)   NAME: WRITE
+TYPE: 4A   VALUE: 000000DC (000000cc)   NAME: _RXPIN
+TYPE: 4A   VALUE: 000000E0 (000000d0)   NAME: _TXPIN
+TYPE: 4A   VALUE: 000000E4 (000000d4)   NAME: _ZXPIN
+TYPE: 4A   VALUE: 000000E8 (000000d8)   NAME: _USEC
+TYPE: 4A   VALUE: 000000EC (000000dc)   NAME: _ZERO
+TYPE: 4A   VALUE: 000000F0 (000000e0)   NAME: _ONE
+TYPE: 4B   VALUE: 000000F4 (000000e4)   NAME: _X10CODE
+TYPE: 4B   VALUE: 000000F4 (000000e8)   NAME: _T1
+TYPE: 4B   VALUE: 000000F4 (000000ec)   NAME: _T2
+TYPE: 4B   VALUE: 000000F4 (000000f0)   NAME: _PTR1
+TYPE: 4B   VALUE: 000000F4 (000000f4)   NAME: _PTR2
+TYPE: 4B   VALUE: 000000F4 (000000f8)   NAME: _RXMASK
+TYPE: 4B   VALUE: 000000F4 (000000fc)   NAME: _TXMASK
+TYPE: 4B   VALUE: 000000F4 (00000100)   NAME: _ZXMASK
+TYPE: 4B   VALUE: 000000F4 (00000104)   NAME: _PHASE
+TYPE: 4B   VALUE: 000000F4 (00000108)   NAME: _TIME
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ZXPIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CODE
+
+Distilled longs: 0
+
+OBJ bytes: 385
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- D0 00 4C 01 4C 01 04 00 F4 00 00 00 1D 01 00 00   ..L.L...........
+0010- 26 01 00 00 01 7C FC A0 33 7C BC 2C 01 7E FC A0   &....|..3|.,.~..
+0020- 34 7E BC 2C 01 80 FC A0 35 80 BC 2C F0 79 BC A0   4~.,....5..,.y..
+0030- 32 7A FC A0 02 7A FC 2C F0 7B BC 80 40 80 3C F0   2z...z.,.{..@.<.
+0040- 40 6E 3C F0 00 82 FC A0 00 72 FC A0 1C 74 FC A0   @n<......r...t..
+0050- 00 82 7C 86 40 80 28 F0 01 82 E8 A0 40 6E 14 F0   ..|.@.(.....@n..
+0060- 00 82 D4 A0 F1 85 BC A0 36 84 BC 80 36 84 BC F8   ........6...6...
+0070- F2 7D 3C 62 01 72 FC 2C 01 72 E8 68 0F 72 FC 60   .}<b.r.,.r.h.r.`
+0080- 0E 72 7C 86 0F 00 54 5C 00 82 7C 86 40 80 28 F0   .r|...T\..|.@.(.
+0090- 01 82 E8 A0 40 6E 14 F0 00 82 D4 A0 F1 85 BC A0   ....@n..........
+00A0- 36 84 BC 80 36 84 BC F8 F2 7D 3C 62 01 72 FC 2C   6...6....}<b.r.,
+00B0- 01 72 E8 68 40 6E 3C F0 1D 74 FC E4 3C 7A 3C 86   .r.h@n<..t..<z<.
+00C0- F0 79 A8 A0 3C 72 3C 08 04 78 FC 80 36 84 BC A0   .y..<r<..x..6...
+00D0- 04 84 FC 2C F1 85 BC 80 36 84 BC F8 0A 00 7C 5C   ...,....6.....|\
+00E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+00F0- 00 00 00 00 01 00 00 00 35 C0 3A 0F 42 40 F6 39   ........5.:.B@.9
+0100- 01 F4 F4 C5 80 E8 35 C9 80 CC 64 C5 80 DC 68 C5   ......5...d...h.
+0110- 80 E0 6C C5 80 E4 34 C7 10 47 28 36 EC 42 80 61   ..l...4..G(6.B.a
+0120- 32 40 0A 05 42 98 36 ED 21 32 C8 80 CC D8 04 35   2@..B.6.!2.....5
+0130- FB 0A 18 C8 80 CC D8 04 61 35 C8 80 CC D9 04 CA   ........a5......
+0140- 80 CC 2E 38 32 CA 80 CC 57 04 02 35 61 32 00 00   ...82...W..5a2..
+0150- 6E 58 31 30 5F 53 54 41 52 54 10 0E 00 00 00 58   nX10_START.....X
+0160- 31 30 5F 42 55 46 4C 45 4E 10 32 00 00 00 53 54   10_BUFLEN.2...ST
+0170- 41 52 54 03 53 54 4F 50 00 52 58 43 48 45 43 4B   ART.STOP.RXCHECK
+0180- 00                                                .
+************************************
+*  X-10 TW523 Interface Controller *
+*  (C) 2008 Sal Mustafa            *
+************************************
+
+This routine will return raw X-10 codes as seen by the TW523.
+
+With the exception of the start code (1110), all other bits are transmitted along with their inverse in two-bit pairs.
+
+For example, 
+
+House O / Code 8
+0 1 0 0 / 1 1 0 1 0
+
+becomes
+
+House O     / Code 8
+01 10 01 01 / 10 10 01 10 01
+
+And with the start code, will look like
+
+1110 01 10 01 01 10 10 01 10 01
+
+You can implement your own routine to detect transmission errors (ie where a pair is either 00 or 11).
+
+Some sample codes for House Code O:
+
+All Lights off
+11100110010101010101100000000000
+
+All Lights on
+11100110010101010110100000000000
+
+
+Object "X-10_TW523_v2" Interface:
+
+PUB  start(rxpin, txpin, zxpin) : 
+PUB  stop
+PUB  rxcheck : 
+
+Program:  83 Longs
+Variable: 52 Longs
+
+__________________________________
+PUB  start(rxpin, txpin, zxpin) : 
+
+
+_________
+PUB  stop
+
+
+_______________
+PUB  rxcheck : 
+

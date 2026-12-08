@@ -1,0 +1,4 @@
+pinout_indoor.spin(6:21) : error : Expected "," or end of line
+Line:
+  AntbotID = 0 or 1 depending
+Offending Item: depending

@@ -1,0 +1,4 @@
+top.spin(2:11) : error : Integer operator not allowed in floating-point expression
+Line:
+  a = 1.5 << 2
+Offending Item: <<

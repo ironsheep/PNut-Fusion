@@ -1,0 +1,106 @@
+Compiling...
+E555_SPKEngine.spin
+Done.
+Program size is 144 bytes
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: SPEAKERFREQUENCY
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: SPEAKERVOLUME
+TYPE: 53   VALUE: 00000203 (00000005)   NAME: SPEAKERSETUP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NEWFREQUENCY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SPEAKERPINNUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NEWVOLUME
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SPEAKERPINNUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ACTIVEORINACTIVE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SPEAKERPINNUMBER
+
+Distilled longs: 0
+
+OBJ bytes: 164
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 80 00 80 00 04 00 10 00 00 00 41 00 00 00   ............A...
+0010- 5D 00 00 00 01 64 34 FB 68 05 03 64 35 C0 E5 35   ]....d4.h..d5..5
+0020- E4 65 36 61 37 04 08 15 36 66 43 36 62 41 64 35   .e6a7...6fC6bAd5
+0030- C0 FE 0A 07 35 C0 66 4D 36 62 4C 09 6B 62 98 3F   ....5.fM6bL.kb.?
+0040- BA 35 3F BD 32 01 64 34 FB 68 05 03 38 64 64 38   .5?.2.d4.h..8dd8
+0050- 64 E5 35 E4 ED 3B 02 8F 5C 28 F4 37 22 EA 3F BB   d.5..;..\(.7".?.
+0060- 32 68 37 24 E5 35 E4 69 64 68 3D B6 35 68 3D B4   2h7$.5.idh=.5h=.
+0070- 37 1B 68 EC 64 E8 3F B8 3B 18 00 00 00 68 EC 64   7.h.d.?.;....h.d
+0080- E8 3F B9 32 FA 53 50 45 41 4B 45 52 46 52 45 51   .?.2.SPEAKERFREQ
+0090- 55 45 4E 43 59 02 53 50 45 41 4B 45 52 56 4F 4C   UENCY.SPEAKERVOL
+00A0- 55 4D 45 02                                       UME.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// E555 Speaker Engine
+//
+// Author: Kwabena W. Agyeman
+// Updated: 7/27/2010
+// Designed For: P8X32A
+// Version: 1.1
+//
+// Copyright (c) 2010 Kwabena W. Agyeman
+// See end of file for terms of use.
+//
+// Update History:
+//
+// v1.0 - Original release - 8/26/2009.
+// v1.1 - Added support for variable pin assignments - 7/27/2010.
+//
+// For each included copy of this object only one spin interpreter should access it at a time.
+//
+// Nyamekye,
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Speaker Circuit:
+//
+// SpeakerPinNumber --- Speaker Driver (Active High).
+//
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Object "E555_SPKEngine" Interface:
+
+PUB  speakerFrequency(newFrequency, speakerPinNumber)
+PUB  speakerVolume(newVolume, speakerPinNumber)
+
+Program:  32 Longs
+Variable: 0 Longs
+
+_____________________________________________________
+PUB  speakerFrequency(newFrequency, speakerPinNumber)
+
+ 10 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Changes the speaker frequency using the SPIN interpreter's counter modules.
+ //
+ // NewFrequency - The new frequency. Between 0 Hz and 80MHz @ 80MHz. -1 to reset the pin and counter modules.
+ // SpeakerPinNumber - Pin to use to drive the speaker circuit. Between 0 and 31.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+_______________________________________________
+PUB  speakerVolume(newVolume, speakerPinNumber)
+
+ 10 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Changes the speaker volume using the SPIN interpreter's counter modules.
+ //
+ // NewVolume - The new volume. Between 0% and 100%. -1 to reset the pin and counter modules.
+ // SpeakerPinNumber - Pin to use to drive the speaker circuit. Between 0 and 31.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//                                                  TERMS OF USE: MIT License
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+// files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+// modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+// Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+// WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+// COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+// ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

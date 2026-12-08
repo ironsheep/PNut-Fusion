@@ -1,0 +1,22 @@
+CON, TIX_DLY, 100
+CON, MAX_STR, 16
+CON, TMR_TIX, 0
+CON, TMR_SECS, 1
+CON, TMR_MINS, 2
+CON, TMR_HRS, 3
+CON, TMR_DAYS, 4
+PUB, start, 0, 0
+PUB, stop, 1, 0
+PARAM, set, h, 2, 0
+PARAM, set, m, 2, 1
+PARAM, set, s, 2, 2
+PUB, set, 2, 3
+PUB, reset, 3, 0
+PUB, hold, 4, 0
+PUB, run, 5, 0
+PARAM, rdReg, reg, 6, 0
+PUB, rdReg, 6, 1
+PARAM, wrReg, reg, 7, 0
+PARAM, wrReg, value, 7, 1
+PUB, wrReg, 7, 2
+PUB, showTimer, 8, 0

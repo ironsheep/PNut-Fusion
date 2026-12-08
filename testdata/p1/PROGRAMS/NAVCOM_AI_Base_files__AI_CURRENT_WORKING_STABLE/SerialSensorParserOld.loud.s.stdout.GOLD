@@ -1,0 +1,36 @@
+CON, numsensors, 8
+CON, SerialGrace, 400
+CONF, VaneDamageTre, 120.000000
+CONF, CompDamageTre, 20.000000
+CON, BatteryOffset, 0
+CON, BatteryMult, 5
+CON, CompassFrequency, 1
+CON, HeadingFrequency, 1
+CON, PSIAFrequency, 8
+CON, PSIDFrequency, 8
+CON, BathyFrequency, 4
+CON, SonarFrequency, 8
+CON, MedleyFrequency, 16
+CON, WindFrequency, 32
+CON, BatteryFrequency, 256
+CONF, utc, 86399.992188
+CON, echopin, -1
+PARAM, pincheck, pinIn, 0, 0
+PARAM, pincheck, checkfor, 0, 1
+PUB, pincheck, 0, 2
+PARAM, start, SensorBaud, 1, 0
+PARAM, start, BattPinRx, 1, 1
+PARAM, start, ADPinRx, 1, 2
+PARAM, start, HeadingPinRX, 1, 3
+PARAM, start, Sensor1Rx, 1, 4
+PARAM, start, Sensor2Rx, 1, 5
+PARAM, start, Sensor3Rx, 1, 6
+PARAM, start, Sensor4Rx, 1, 7
+PARAM, start, Sensor5Rx, 1, 8
+PARAM, start, Sensor6Rx, 1, 9
+PARAM, start, Sensor7Rx, 1, 10
+PARAM, start, SensorType, 1, 11
+PUB, start, 1, 12
+PUB, GetStackLength, 2, 0
+PUB, stop, 3, 0
+PUB, debug, 4, 0

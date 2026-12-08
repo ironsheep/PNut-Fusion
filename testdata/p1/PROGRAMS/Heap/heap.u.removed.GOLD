@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+heap.heap
+heap.integrity
+heap.available
+heap.allocate
+heap.free
+heap.length
+heap.isValid
+heap.writeWord
+heap.readWord
+---------------
+    9 methods removed
+    0 objects removed
+  600 bytes saved
+--------------------------

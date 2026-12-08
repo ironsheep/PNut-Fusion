@@ -1,0 +1,4 @@
+top.spin(2:3) : error : Object exceeds 128k (before distilling)
+Line:
+  case x
+Offending Item: case

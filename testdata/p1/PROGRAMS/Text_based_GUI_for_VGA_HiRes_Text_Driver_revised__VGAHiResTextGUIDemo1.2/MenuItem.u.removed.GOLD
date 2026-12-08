@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+MenuItem.DrawText
+MenuItem.IsIn
+MenuItem.SetText
+MenuItem.SetStatus
+MenuItem.GetStatus
+MenuItem.set_gzidx
+MenuItem.get_gzidx
+---------------
+    7 methods removed
+    0 objects removed
+  140 bytes saved
+--------------------------

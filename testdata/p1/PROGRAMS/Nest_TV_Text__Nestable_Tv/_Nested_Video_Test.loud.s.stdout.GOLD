@@ -1,0 +1,4 @@
+CON, _xinfreq, 5000000
+CON, _clkmode, 1032
+CON, LCDPin, 6
+PUB, NestedProg, 0, 0

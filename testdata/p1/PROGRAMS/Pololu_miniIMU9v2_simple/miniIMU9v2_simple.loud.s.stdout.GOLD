@@ -1,0 +1,50 @@
+CON, acc_adr, 50
+CON, mag_adr, 60
+CON, gyr_adr, 214
+CON, ctrl1, 32
+CON, ctrl4, 35
+CON, accx1, 40
+CON, accy1, 42
+CON, accz1, 44
+CON, gyrx1, 40
+CON, gyry1, 42
+CON, gyrz1, 44
+CON, astat, 39
+CON, gstat, 39
+CON, ctrla, 0
+CON, ctrlm, 1
+CON, ctrlr, 2
+CON, magx1, 131
+CON, magy1, 7
+CON, magz1, 5
+CON, mstat, 9
+CON, ACK, 0
+CON, NAK, 1
+CON, BOOT_SCL, 28
+CON, BOOT_SDA, 29
+PUB, readmx, 0, 0
+PUB, readmy, 1, 0
+PUB, readmz, 2, 0
+PUB, updatemag, 3, 0
+PARAM, readgyr, axis, 4, 0
+PUB, readgyr, 4, 1
+PARAM, readacc, axis, 5, 0
+PUB, readacc, 5, 1
+PARAM, readReg, devadr, 6, 0
+PARAM, readReg, reg, 6, 1
+PUB, readReg, 6, 2
+PARAM, writeReg, devadr, 7, 0
+PARAM, writeReg, regadr, 7, 1
+PARAM, writeReg, val, 7, 2
+PUB, writeReg, 7, 3
+PUB, setup, 8, 0
+PARAM, setupx, sclpin, 9, 0
+PARAM, setupx, sdapin, 9, 1
+PUB, setupx, 9, 2
+PUB, kill, 10, 0
+PUB, start, 11, 0
+PARAM, write, i2cbyte, 12, 0
+PUB, write, 12, 1
+PARAM, read, ackbit, 13, 0
+PUB, read, 13, 1
+PUB, stop, 14, 0

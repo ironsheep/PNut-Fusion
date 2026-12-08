@@ -1,0 +1,125 @@
+Compiling...
+BrownDetect.spin
+Done.
+Program size is 304 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: LINEFREQSIMULATOR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: V0
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SIMULATORTIME
+TYPE: 4A   VALUE: 0000000C (00000000)   NAME: SIMULATOR
+TYPE: 4A   VALUE: 00000020 (00000014)   NAME: SLOOP
+TYPE: 4A   VALUE: 00000030 (00000024)   NAME: DIRAVAL
+TYPE: 4A   VALUE: 00000034 (00000028)   NAME: CTRAVAL
+TYPE: 4A   VALUE: 00000038 (0000002c)   NAME: PERIOD
+TYPE: 4B   VALUE: 0000003C (00000030)   NAME: TIME
+TYPE: 4B   VALUE: 0000003C (00000034)   NAME: VALUE
+TYPE: 4A   VALUE: 0000003C (00000000)   NAME: BROWNOUT
+TYPE: 4A   VALUE: 00000044 (00000008)   NAME: LOOP1
+TYPE: 4A   VALUE: 00000060 (00000024)   NAME: LOOP2
+TYPE: 4A   VALUE: 00000084 (00000048)   NAME: LOOP3
+TYPE: 4A   VALUE: 000000AC (00000070)   NAME: DONE
+TYPE: 4A   VALUE: 000000BC (00000080)   NAME: DEBOUNCE
+TYPE: 4A   VALUE: 000000C8 (0000008c)   NAME: DEBOUNCE_RET
+TYPE: 4A   VALUE: 000000CC (00000090)   NAME: DELAY
+TYPE: 4A   VALUE: 000000DC (000000a0)   NAME: DELAY_RET
+TYPE: 4A   VALUE: 000000E0 (000000a4)   NAME: PGPIN
+TYPE: 4A   VALUE: 000000E4 (000000a8)   NAME: DBTIME
+TYPE: 4A   VALUE: 000000E8 (000000ac)   NAME: CYCLE
+TYPE: 4A   VALUE: 000000EC (000000b0)   NAME: SECOND
+TYPE: 4A   VALUE: 000000F0 (000000b4)   NAME: NULL
+TYPE: 4A   VALUE: 000000F4 (000000b8)   NAME: T0
+TYPE: 4A   VALUE: 000000F8 (000000bc)   NAME: T1
+TYPE: 4B   VALUE: 000000FC (000000c0)   NAME: D1
+TYPE: 4B   VALUE: 000000FC (000000c4)   NAME: D2
+TYPE: 4B   VALUE: 000000FC (000000c8)   NAME: STARTTIME
+TYPE: 4B   VALUE: 000000FC (000000cc)   NAME: ST1
+TYPE: 4B   VALUE: 000000FC (000000d0)   NAME: ST2
+TYPE: 4B   VALUE: 000000FC (000000d4)   NAME: ST3
+TYPE: 4B   VALUE: 000000FC (000000d8)   NAME: PREVCNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SQUAREWAVE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLOCKPIN
+
+Distilled longs: 0
+
+OBJ bytes: 343
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 08 00 20 01 20 01 03 00 FC 00 00 00 09 01 00 00   .. . ...........
+0010- 09 EC BF A0 0A F0 BF A0 01 F4 FF A0 F1 19 BC A0   ................
+0020- 0B 18 BC 80 F0 1B BC 08 0B 18 BC F8 0D F8 BF A4   ................
+0030- 05 00 7C 5C 00 00 00 00 00 00 00 10 2B 2C 0A 00   ..|\........+,..
+0040- 00 EC FF A0 00 5E FC A0 F1 5F BC A0 32 5E BC 84   .....^..._..2^..
+0050- F1 65 BC A0 F0 5D BC A0 2E 5E 3C 08 00 5E FC A0   .e...]...^<..^..
+0060- F1 6D BC A0 F1 69 BC A0 36 68 BC 84 34 56 3C 85   .m...i..6h..4V<.
+0070- 1C 00 70 5C 01 5E FC 80 F2 6B BC A0 29 6A BC 62   ..p\.^...k..)j.b
+0080- 09 00 68 5C 20 46 FC 5C F1 69 BC A0 36 68 BC 84   ..h\ F.\.i..6h..
+0090- 34 56 3C 85 1C 00 70 5C 01 5E FC 80 F2 6B BC A0   4V<...p\.^...k..
+00A0- 29 6A BC 62 12 00 54 5C 20 46 FC 5C 02 00 7C 5C   )j.b..T\ F.\..|\
+00B0- 00 5E FC A0 2E 5E 3C 08 24 50 FC 5C 02 00 7C 5C   .^...^<.$P.\..|\
+00C0- F1 61 BC A0 2A 60 BC 80 00 60 FC F8 00 00 7C 5C   .a..*`...`....|\
+00D0- 2C 60 BC A0 F1 63 BC A0 30 62 BC 80 00 62 FC F8   ,`...c..0b...b..
+00E0- 00 00 7C 5C 00 00 00 00 80 38 01 00 C0 5C 15 00   ..|\.....8...\..
+00F0- 00 B4 C4 04 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0100- 64 F3 C5 80 E0 34 C7 3C 43 2C 43 61 32 64 F3 C5   d....4.<C,Ca2d..
+0110- 30 C4 34 64 EC C5 34 34 C7 0C 47 2C 39 1F 40 45   0.4d..44..G,9.@E
+0120- 32 00 00 00 03 5F 43 4C 4B 4D 4F 44 45 10 08 04   2...._CLKMODE...
+0130- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 53   .._XINFREQ.@KL.S
+0140- 54 41 52 54 01 4C 49 4E 45 46 52 45 51 53 49 4D   TART.LINEFREQSIM
+0150- 55 4C 41 54 4F 52 01                              ULATOR.
+
+    Detect a lost AC cycle.
+  
+    By Don Starkey
+    Don@StarkeyMail.com
+    Ver 1.1
+    10/12/2011
+  
+
+    This PASM program constantly updates the value of the V0 LONG with an integer value of the length of time for each half 60-Hz cycle (120Hz)
+    When a phase loss is detected, the variable is cleared to 0 signalling a power failure.
+    Your SPIN program can use this as a signal to save variables to permanent storage while the filter capacitor is discharging.
+
+   ex. 
+   I/O 15, Pin 20 - Clipped AC from transformer @ 60-Hz via RC network. for brown out detection.
+
+                            47k         +3.3     1N4003 x 2-Places
+               ž  Ÿ½¾ž            Both diodes clamp voltage between 0 & 3.3Vdc.
+        120Vac    ¶‘‘¶ 12Vac  Ÿ¦§“¦§œ
+               œ               ½¾» To Propeller Input Pin 20 (I/O 15)  
+                                         10k
+
+    The 12Vac from the transformer secondary is used to power the Propeller circuit via appropriate voltage regulators.
+    I use a 5Vdc switching regulator and then a 3.3V LDO regulator to power the propeller which gives plenty of time to write
+    out configuration variables back to EEPROM in the event of a power loss or just turning off the power.
+
+
+Object "BrownDetect" Interface:
+
+PUB  Start(SquareWave)
+PUB  LineFreqSimulator(ClockPin)
+
+Program:  72 Longs
+Variable: 2 Longs
+
+______________________
+PUB  Start(SquareWave)
+
+Routine to constantly check the AC power for lost cycle.
+If a missing cycle is detected, then the pass-through variable V0 is set 0
+indicating a power failure.
+Otherwise, V0 is set to integer value of the length of time for each half 60-Hz cycle (120Hz)
+
+Enter with pin number for 60-Hz clipped sine-wave from a low voltage transformer
+(clamp this signal between 0 and 3.3Vdc so you don't damage the propeller chip)
+
+This routine returns the address of the pass-through LONG variable 
+RETURNS:  0 if missed AC Cycle otherwise a value close to 666_666 = 80_000_000 / 120hz
+
+________________________________
+PUB  LineFreqSimulator(ClockPin)
+
+assembly cog fetches the value in parameter for PWM perecentage

@@ -1,0 +1,28 @@
+CON, Cmd_Temperature, 3
+CON, Cmd_Humidity, 5
+CON, Cmd_ReadStatus, 7
+CON, Cmd_WriteStatus, 6
+CON, Cmd_Reset, 30
+CON, hiRes, 0
+CON, loRes, 1
+CON, off, 0
+CON, on, 1
+CON, yes, 0
+CON, no, 1
+PARAM, start, data_pin, 0, 0
+PARAM, start, clock_pin, 0, 1
+PUB, start, 0, 2
+PARAM, config, volt, 1, 0
+PARAM, config, heater, 1, 1
+PARAM, config, OTPreload, 1, 2
+PARAM, config, measRes, 1, 3
+PUB, config, 1, 4
+PUB, getTemperatureC, 2, 0
+PUB, getTemperatureF, 3, 0
+PUB, getHumidity, 4, 0
+PUB, readTemperature, 5, 0
+PUB, readHumidity, 6, 0
+PUB, readStatus, 7, 0
+PARAM, writeStatus, n, 8, 0
+PUB, writeStatus, 8, 1
+PUB, reset, 9, 0

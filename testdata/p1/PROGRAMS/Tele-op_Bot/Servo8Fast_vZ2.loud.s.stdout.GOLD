@@ -1,0 +1,12 @@
+CON, _1uS, 1000000
+CON, ZonePeriod, 4000
+CON, NoGlitchWindow, 4000
+PUB, Init, 0, 0
+PARAM, AddFastPin, Pin, 1, 0
+PUB, AddFastPin, 1, 1
+PARAM, AddSlowPin, Pin, 2, 0
+PUB, AddSlowPin, 2, 1
+PUB, Start, 3, 0
+PARAM, Set, Pin, 4, 0
+PARAM, Set, Width, 4, 1
+PUB, Set, 4, 2

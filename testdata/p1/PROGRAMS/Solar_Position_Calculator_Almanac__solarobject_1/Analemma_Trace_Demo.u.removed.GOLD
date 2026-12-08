@@ -1,0 +1,95 @@
+Unused Method Elimination:
+Unused Methods:
+Float32Full.Log
+Float32Full.Log10
+Float32Full.Exp
+Float32Full.Exp10
+Float32Full.FNeg
+Float32Full.FMax
+Float32Full.FMod
+Float32Full.ATan
+Float32Full.ATan2
+Float32Full.Ceil
+Float32Full.FFunc
+Solar2.4.Stop
+Solar2.4.Rotation_Connecting_Rod
+Solar2.4.Rotation_Fixed_Linear
+Solar2.4.Get_Elevation_Loss
+Solar2.4.Get_Spreading_Loss
+Solar2.4.Get_Cosine_Loss
+Solar2.4.Sun_Position
+Solar2.4.Get_Altitude
+Solar2.4.Get_Azimuth
+Solar2.4.Scout_Time
+Solar2.4.Solar_Time_From_AngleHour
+Solar2.4.Hour_Angle_Altitude
+Solar2.4.DayLight_Hours
+Solar2.4.Day_Number
+Solar2.4.Equation_Of_Time3
+Solar2.4.Equation_Of_Time
+Solar2.4.Intensity
+Parallax Serial Terminal.Chars
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.StrInMax
+Parallax Serial Terminal.DecIn
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.Hex
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.NewLine
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+Parallax Serial Terminal.StrToBase
+Simple_Serial.rx
+FloatMath.FFloat
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FAdd
+FloatMath.FSub
+FloatMath.FDiv
+FloatString.FloatToScientific
+FloatString.FloatToMetric
+FloatString.SetPrecision
+FloatString.SetPositiveChr
+FloatString.SetDecimalChr
+FloatString.SetSeparatorChrs
+Float32Full.Log
+Float32Full.Log10
+Float32Full.Exp
+Float32Full.Exp10
+Float32Full.FNeg
+Float32Full.FMax
+Float32Full.FMod
+Float32Full.ATan
+Float32Full.ATan2
+Float32Full.Ceil
+Float32Full.FFunc
+PropellerRTC_Emulator_Modified.GetMinute
+PropellerRTC_Emulator_Modified.GetDay
+PropellerRTC_Emulator_Modified.GetMonth
+PropellerRTC_Emulator_Modified.GetYear
+PropellerRTC_Emulator_Modified.GetSeconds
+PropellerRTC_Emulator_Modified.GetAMPM
+PropellerRTC_Emulator_Modified.ParseDateStamp
+PropellerRTC_Emulator_Modified.ParseTimeStamp
+---------------
+   88 methods removed
+    0 objects removed
+ 3072 bytes saved
+--------------------------

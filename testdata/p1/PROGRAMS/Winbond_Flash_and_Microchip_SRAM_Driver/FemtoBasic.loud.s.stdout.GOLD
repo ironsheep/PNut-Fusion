@@ -1,0 +1,22 @@
+CON, version, 4
+CON, release, 0
+CON, testLevel, 0
+CON, progsize, 2048
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, tvPins, 12
+CON, vgaPins, 16
+CON, keyPins, 26
+CON, bspKey, 200
+CON, breakKey, 204
+CON, fEof, 255
+CON, maxstack, 20
+CON, linelen, 256
+CON, quote, 34
+CON, caseBit, -33
+CON, userPtr, 27936
+PUB, main, 0, 0
+PARAM, dumpMemory, pin, 1, 0
+PARAM, dumpMemory, addr, 1, 1
+PARAM, dumpMemory, size, 1, 2
+PUB, dumpMemory, 1, 3

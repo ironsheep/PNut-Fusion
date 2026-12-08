@@ -1,0 +1,4 @@
+top.spin(4:15) : error : String characters must range from 1 to 255
+Line:
+  x := string(0)
+Offending Item: 0

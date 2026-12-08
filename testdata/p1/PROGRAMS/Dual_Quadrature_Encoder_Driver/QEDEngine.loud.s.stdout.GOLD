@@ -1,0 +1,10 @@
+CON, Encoder_A_Pin_A, 4
+CON, Encoder_A_Pin_B, 5
+CON, Encoder_B_Pin_A, 6
+CON, Encoder_B_Pin_B, 7
+CON, Encoder_Frequency, 100000
+PUB, getDeltaA, 0, 0
+PUB, getSpeedA, 1, 0
+PUB, getDeltaB, 2, 0
+PUB, getSpeedB, 3, 0
+PUB, QEDEngine, 4, 0

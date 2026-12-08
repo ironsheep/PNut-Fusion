@@ -1,0 +1,84 @@
+Compiling...
+Pushbutton_Reader_v.1.0.spin
+Done.
+Program size is 188 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: READINPUT
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: TIMEDINPUT
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: WAITFORINPUT
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: GETINPUTPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TIME
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: START
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: END
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: REPETITIONS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CURRPIN
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+
+Distilled longs: 0
+
+OBJ bytes: 223
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 AC 00 AC 00 05 00 14 00 04 00 33 00 00 00   ............3...
+0010- 5A 00 00 00 7E 00 0C 00 64 3D D6 1C 64 3D D4 1C   Z...~...d=..d=..
+0020- 64 3D D6 18 64 3D 92 69 68 36 FC 0A 02 34 33 68   d=..d=.ih6...43h
+0030- 35 FC 0A 02 35 33 32 68 08 21 64 3D D6 1C 64 3D   5...532h.!d=..d=
+0040- D4 1C 64 3D D6 18 64 3D 92 36 FC 0A 02 34 33 35   ..d=..d=.6...435
+0050- C0 39 03 E8 F6 3F 91 EC 23 09 5F 35 33 32 64 3D   .9...?..#._532d=
+0060- D6 1C 64 3D D4 1C 64 3D D6 18 64 3D 92 36 FC 0A   ..d=..d=..d=.6..
+0070- 02 04 0C 35 C0 39 03 E8 F6 3F 91 EC 23 04 5F 34   ...5.9...?..#._4
+0080- 33 32 64 68 3E D6 1C 64 68 3E D4 1C 64 68 3E D6   32dh>..dh>..dh>.
+0090- 18 68 64 ED 6D 64 71 6C 08 13 70 3D 92 36 FC 0A   .hd.mdql..p=.6..
+00A0- 0A 70 75 6C 68 74 ED ED 71 70 33 09 6D 35 33 32   .pulht..qp3.m532
+00B0- 07 52 45 41 44 49 4E 50 55 54 01 54 49 4D 45 44   .READINPUT.TIMED
+00C0- 49 4E 50 55 54 02 57 41 49 54 46 4F 52 49 4E 50   INPUT.WAITFORINP
+00D0- 55 54 01 47 45 54 49 4E 50 55 54 50 49 4E 02      UT.GETINPUTPIN.
+Button reading device. Short on 10K's? Connect buttons without pullup resistors!!
+Name: Pushbutton reading software
+Author: Corbin Adkins (microcontrolled)
+Version: 1.0
+Description: This object allows you to read buttons without the standard 10k pullup resistor. I have
+often been short of 10k's, so I figured out a way to avoid using them. If you comment out the rest of the
+code and only use the "ReadInput" (it is suitable alone for most people's purposes) then the object
+takes up a mere 10 longs.
+
+Object "Pushbutton_Reader_v.1.0" Interface:
+
+PUB  ReadInput(pin)
+PUB  TimedInput(pin, time)
+PUB  WaitForInput(pin)
+PUB  GetInputPin(start, end)
+
+Program:  43 Longs
+Variable: 0 Longs
+
+___________________
+PUB  ReadInput(pin)
+
+Read the pin. Returns TRUE or FALSE
+
+__________________________
+PUB  TimedInput(pin, time)
+
+This will allow you to set a time for an input to be recieved. If the input is recieved before the
+time runs out, the PUB will return TRUE. If it times out, it will return FALSE. The "time" parameter
+should be in milliseconds.
+
+______________________
+PUB  WaitForInput(pin)
+
+This is an endless version of the "TimedInput" PUB. This PUB will run and not let the calling program
+continue until an input is recieved on "pin". Returns TRUE.
+
+____________________________
+PUB  GetInputPin(start, end)
+
+WARNING!!! If a pin is being supplied voltage while the input is being read, the chip may suffer damage.
+This PUB will scan the pin "start" and the pin "end" along with everything inbetween them. "Start" must
+have a lesser pin number then "end". The object will return the pin number, 1 being the start pin and
+counting up from that. By modifing the code in the selected area, you can get it to return the actual pin number.

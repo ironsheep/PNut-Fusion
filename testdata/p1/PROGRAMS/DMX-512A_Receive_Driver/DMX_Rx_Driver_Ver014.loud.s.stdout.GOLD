@@ -1,0 +1,19 @@
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _ON, 1
+CON, _LOW, 0
+CON, _OFF, 0
+CON, _ENABLE, 1
+CON, _DISABLE, 0
+PARAM, start, _rxpin, 0, 0
+PARAM, start, _ledpin, 0, 1
+PUB, start, 0, 2
+PUB, stop, 1, 0
+PARAM, level, _channel, 2, 0
+PUB, level, 2, 1
+PUB, slots, 3, 0
+PUB, breaksize, 4, 0
+PUB, MABsize, 5, 0
+PUB, packetsize, 6, 0
+PUB, br2brsize, 7, 0

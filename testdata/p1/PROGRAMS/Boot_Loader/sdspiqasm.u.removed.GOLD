@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+sdspiqasm.start
+sdspiqasm.readblock
+sdspiqasm.writeblock
+---------------
+    3 methods removed
+    0 objects removed
+   96 bytes saved
+--------------------------

@@ -1,0 +1,34 @@
+CON, _MCP23016_GP0, 0
+CON, _MCP23016_GP1, 1
+CON, _MCP23016_OLAT0, 2
+CON, _MCP23016_OLAT1, 3
+CON, _MCP23016_IPOL0, 4
+CON, _MCP23016_IPOL1, 5
+CON, _MCP23016_IODIR0, 6
+CON, _MCP23016_IODIR1, 7
+CON, _MCP23016_INTCAP0, 8
+CON, _MCP23016_INTCAP1, 9
+CON, _MCP23016_IOCON0, 10
+CON, _MCP23016_IOCON1, 11
+PARAM, WriteIOregister0, i2cSCL, 0, 0
+PARAM, WriteIOregister0, _deviceAddress, 0, 1
+PARAM, WriteIOregister0, i2cData, 0, 2
+PUB, WriteIOregister0, 0, 3
+PARAM, WriteIOregister1, i2cSCL, 1, 0
+PARAM, WriteIOregister1, _deviceAddress, 1, 1
+PARAM, WriteIOregister1, i2cData, 1, 2
+PUB, WriteIOregister1, 1, 3
+PARAM, WriteGP0, i2cSCL, 2, 0
+PARAM, WriteGP0, _deviceAddress, 2, 1
+PARAM, WriteGP0, i2cData, 2, 2
+PUB, WriteGP0, 2, 3
+PARAM, WriteGP1, i2cSCL, 3, 0
+PARAM, WriteGP1, _deviceAddress, 3, 1
+PARAM, WriteGP1, i2cData, 3, 2
+PUB, WriteGP1, 3, 3
+PARAM, ReadGP0, i2cSCL, 4, 0
+PARAM, ReadGP0, _deviceAddress, 4, 1
+PUB, ReadGP0, 4, 2
+PARAM, ReadGP1, i2cSCL, 5, 0
+PARAM, ReadGP1, _deviceAddress, 5, 1
+PUB, ReadGP1, 5, 2

@@ -1,0 +1,6 @@
+PARAM, Set, CS, 0, 0
+PARAM, Set, SDI, 0, 1
+PARAM, Set, CLK, 0, 2
+PARAM, Set, DACaddress, 0, 3
+PARAM, Set, DACvalue, 0, 4
+PUB, Set, 0, 5

@@ -1,0 +1,10 @@
+PARAM, SetInstance, instnum, 0, 0
+PUB, SetInstance, 0, 1
+PARAM, Func1, parm1, 1, 0
+PUB, Func1, 1, 1
+PARAM, Func2, parm1, 2, 0
+PUB, Func2, 2, 1
+PARAM, Func3, parm1, 3, 0
+PUB, Func3, 3, 1
+PARAM, Func4, callback, 4, 0
+PUB, Func4, 4, 1

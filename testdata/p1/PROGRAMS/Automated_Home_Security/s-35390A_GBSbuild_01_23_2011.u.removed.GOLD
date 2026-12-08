@@ -1,0 +1,40 @@
+Unused Method Elimination:
+Unused Methods:
+basic_i2c_driver.ReadPage
+basic_i2c_driver.ReadByte
+basic_i2c_driver.ReadWord
+basic_i2c_driver.ReadLong
+basic_i2c_driver.WritePage
+basic_i2c_driver.WriteByte
+basic_i2c_driver.WriteWord
+basic_i2c_driver.WriteLong
+basic_i2c_driver.WriteWait
+basic_i2c_driver.devicePresent
+basic_i2c_driver.writeLocation
+basic_i2c_driver.readLocation
+s-35390A_GBSbuild_01_23_2011.FmtDateTime
+s-35390A_GBSbuild_01_23_2011.GetYear
+s-35390A_GBSbuild_01_23_2011.GetMonth
+s-35390A_GBSbuild_01_23_2011.GetDay
+s-35390A_GBSbuild_01_23_2011.GetDayOfWeek
+s-35390A_GBSbuild_01_23_2011.GetHour
+s-35390A_GBSbuild_01_23_2011.GetMinutes
+s-35390A_GBSbuild_01_23_2011.GetSeconds
+s-35390A_GBSbuild_01_23_2011.Is24HourMode
+s-35390A_GBSbuild_01_23_2011.IsPM
+s-35390A_GBSbuild_01_23_2011.DidAlarmOccur
+s-35390A_GBSbuild_01_23_2011.Set24HourMode
+s-35390A_GBSbuild_01_23_2011.SetDateTime
+s-35390A_GBSbuild_01_23_2011.SetTime
+s-35390A_GBSbuild_01_23_2011.SetAlarm
+s-35390A_GBSbuild_01_23_2011.GetUserData
+s-35390A_GBSbuild_01_23_2011.SetUserData
+s-35390A_GBSbuild_01_23_2011.SetStatus1
+s-35390A_GBSbuild_01_23_2011.SetClockCorrection
+s-35390A_GBSbuild_01_23_2011.GetClockCorrection
+s-35390A_GBSbuild_01_23_2011.ConvertToBCD
+---------------
+   33 methods removed
+    0 objects removed
+ 1628 bytes saved
+--------------------------

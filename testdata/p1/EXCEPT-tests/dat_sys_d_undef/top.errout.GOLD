@@ -1,0 +1,4 @@
+top.spin(5:17) : error : Undefined symbol
+Line:
+        clkset  nolabel
+Offending Item: nolabel

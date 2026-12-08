@@ -1,0 +1,37 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+serial_terminal.startbd
+serial_terminal.startx
+serial_terminal.stop
+serial_terminal.hex
+serial_terminal.bin
+serial_terminal.getc
+format_memory.pbin
+format_memory.pstrn
+format_memory.null
+FDS_sgf.tx_status
+format_memory.pbin
+format_memory.pstrn
+format_memory.null
+memStick.stop
+memStick.gbin
+memStick.getDirectory
+memStick.getFreeSpace
+memStick.sleep
+memStick.cd
+memStick.renameFile
+memStick.makeDirectory
+memStick.deleteDirectory
+memStick_demo.sp
+memStick_demo.comma
+---------------
+   30 methods removed
+    0 objects removed
+  720 bytes saved
+--------------------------

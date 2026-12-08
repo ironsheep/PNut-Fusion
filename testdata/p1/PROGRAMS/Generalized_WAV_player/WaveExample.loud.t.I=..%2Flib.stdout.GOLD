@@ -1,0 +1,7 @@
+WaveExample.spin
+|-FullDuplexSerial.spin
+|-WavePlayerSdAccess.spin
+  |-fsrw.spin
+    |-sdspiqasm.spin
+  |-wave_asm.spin
+  |-wav_decoder.spin

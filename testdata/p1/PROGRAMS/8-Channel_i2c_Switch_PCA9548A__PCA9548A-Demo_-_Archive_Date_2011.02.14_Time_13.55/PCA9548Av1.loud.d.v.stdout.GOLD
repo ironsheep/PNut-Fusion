@@ -1,0 +1,563 @@
+Compiling...
+PCA9548Av1.spin
+Done.
+Program size is 1308 bytes
+TYPE: 43   VALUE: 0000001A (00000000)   NAME: _PCA9548A_SCL
+TYPE: 43   VALUE: 0000001B (00000000)   NAME: _PCA9548A_SDA
+TYPE: 43   VALUE: 00000019 (00000000)   NAME: _PCA9548A_RST
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: _TOTI2CDEVICES
+TYPE: 43   VALUE: 00000070 (00000000)   NAME: _ADDPCA9548A
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: ACK
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: NAK
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: XMIT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: RECV
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: BOOTPIN
+TYPE: 43   VALUE: 000000A0 (00000000)   NAME: EEPROM
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: PINIT2
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: PRESET
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: PINIT
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: PSELECT
+TYPE: 53   VALUE: 00000305 (00000004)   NAME: PREADBYTE
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: PSELECT_SLAVEADD
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: PWRITEBYTE
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: PWRITEWORD
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: PADDRESS
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: PWRITEDEVICESEL
+TYPE: 53   VALUE: 0000040B (00000004)   NAME: PWRITEACCELREG
+TYPE: 53   VALUE: 0000030C (00000004)   NAME: DEBUG_PWRITEACCELREG
+TYPE: 53   VALUE: 0000020D (00000004)   NAME: GET3AD_X8
+TYPE: 53   VALUE: 0000030E (00000004)   NAME: GET3AD_1BYTE
+TYPE: 53   VALUE: 0000030F (00000004)   NAME: GET3AD
+TYPE: 53   VALUE: 00000210 (00000004)   NAME: PIN
+TYPE: 53   VALUE: 00000211 (00000004)   NAME: READ3AD
+TYPE: 53   VALUE: 00000112 (00000004)   NAME: INITIALIZE
+TYPE: 53   VALUE: 00000113 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000114 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000215 (00000004)   NAME: WRITE
+TYPE: 53   VALUE: 00000216 (00000004)   NAME: READ
+TYPE: 53   VALUE: 00000517 (00000004)   NAME: READPAGE
+TYPE: 53   VALUE: 00000318 (00000004)   NAME: READBYTE
+TYPE: 53   VALUE: 00000319 (00000004)   NAME: READWORD
+TYPE: 53   VALUE: 0000031A (00000004)   NAME: READLONG
+TYPE: 53   VALUE: 0000051B (00000004)   NAME: WRITEPAGE
+TYPE: 53   VALUE: 0000041C (00000004)   NAME: WRITEBYTE
+TYPE: 53   VALUE: 0000041D (00000004)   NAME: WRITEWORD
+TYPE: 53   VALUE: 0000041E (00000004)   NAME: WRITELONG
+TYPE: 53   VALUE: 0000031F (00000004)   NAME: WRITEWAIT
+TYPE: 53   VALUE: 00000220 (00000004)   NAME: DEVICEPRESENT
+TYPE: 53   VALUE: 00000421 (00000004)   NAME: WRITELOCATION
+TYPE: 53   VALUE: 00000322 (00000004)   NAME: READLOCATION
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RWBIT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RWBIT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: READWRITEBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2C_DEVICE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CMDREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CMDREG
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CMDREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CMDREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDEVICE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CDEVICEADD
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATAPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATAPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVSEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRREG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICEADDRESS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICE_ADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: REGISTER
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICE_ADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: REGISTER
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+
+Distilled longs: 0
+
+OBJ bytes: 1784
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 0C 05 0C 05 23 00 8C 00 00 00 93 00 00 00   ......#.........
+0010- A8 00 00 00 C6 00 00 00 E5 00 00 00 FF 00 00 00   ................
+0020- 0F 01 00 00 28 01 00 00 41 01 00 00 4E 01 00 00   ....(...A...N...
+0030- 58 01 04 00 8D 01 04 00 B9 01 00 00 C2 01 08 00   X...............
+0040- D7 01 08 00 22 02 04 00 4F 02 04 00 AE 02 04 00   ...."...O.......
+0050- D4 02 04 00 F1 02 04 00 06 03 04 00 3F 03 04 00   ............?...
+0060- 74 03 00 00 D4 03 00 00 E1 03 00 00 EF 03 00 00   t...............
+0070- FD 03 00 00 4D 04 00 00 64 04 00 00 7C 04 00 00   ....M...d...|...
+0080- 94 04 00 00 B0 04 00 00 CC 04 00 00 E4 04 00 00   ................
+0090- 00 38 1A 05 12 33 32 38 19 3D D4 1C 38 19 3D D6   .8...328.=..8.=.
+00A0- 1C 38 19 3D D4 18 38 19 3D D4 1C 32 38 19 3D D4   .8.=..8.=..28.=.
+00B0- 18 38 19 3D D6 1C 38 19 3D D6 18 01 38 1A 05 12   .8.=..8.=...8...
+00C0- 3F 91 35 C0 38 64 F6 EC 23 32 35 61 01 38 1A 05   ?.5.8d..#25a.8..
+00D0- 13 60 36 E3 00 68 05 09 EA 61 60 36 E3 00 64 05   .`6..h...a`6..d.
+00E0- 0A EA 61 01 38 1A 05 14 32 01 38 1A 05 13 01 36   ..a.8...2.8....6
+00F0- 05 09 01 64 05 0A 00 38 1A 6C 05 16 61 01 38 1A   ...d...8.l..a.8.
+0100- 05 14 32 01 38 1A 05 13 00 64 05 09 61 01 38 1A   ..2.8....d..a.8.
+0110- 05 14 32 01 38 1A 05 13 01 35 05 09 01 64 05 0A   ..2.8....5...d..
+0120- 01 38 1A 6C 05 15 01 38 1A 05 14 32 01 38 1A 05   .8.l...8...2.8..
+0130- 13 01 35 05 09 01 64 05 0A 01 38 1A 68 05 15 01   ..5...d...8.h...
+0140- 38 1A 05 14 32 00 38 1A 38 70 36 E3 64 EA 05 15   8...2.8.8p6.d...
+0150- 33 32 00 38 1A 36 64 E3 05 15 33 32 01 64 35 05   32.8.6d...32.d5.
+0160- 04 01 38 1A 05 13 00 38 1A 68 36 E3 05 15 75 74   ..8....8.h6...ut
+0170- 36 E3 00 38 1A 6C 05 15 76 80 EA 75 74 36 E3 00   6..8.l..v..ut6..
+0180- 38 1A 70 05 15 76 80 EA 75 74 33 01 38 1A 05 14   8.p..v..ut3.8...
+0190- 32 01 38 1A 05 13 00 38 1A 64 36 E3 05 15 71 70   2.8....8.d6...qp
+01A0- 36 E3 00 38 1A 68 05 15 EA 71 70 36 E3 00 38 1A   6..8.h...qp6..8.
+01B0- 6C 05 15 EA 71 70 33 01 38 1A 05 14 32 00 64 68   l...qp3.8...2.dh
+01C0- 38 06 05 0E 33 32 00 64 68 6C 05 0F 75 74 37 02   8...32.dhl..ut7.
+01D0- E2 71 70 38 18 E3 38 18 EE 33 32 00 64 35 05 04   .qp8..8..32.d5..
+01E0- 35 FA 0B 38 01 38 1A 05 13 00 38 1A 68 36 E3 05   5..8.8....8.h6..
+01F0- 15 71 00 38 1A 6C 05 15 71 70 35 FA 0A 07 38 13   .q.8.l..qp5...8.
+0200- 3D D4 1C 04 05 38 13 3D D4 18 01 38 1A 05 14 00   =....8.=...8....
+0210- 64 68 05 10 75 38 14 3D D4 18 04 07 38 14 3D D4   dh..u8.=....8.=.
+0220- 1C 34 75 74 33 32 01 64 35 05 04 01 38 1A 05 13   .4ut32.d5...8...
+0230- 00 38 1A 68 36 E3 36 EC 05 15 6D 6C 35 FC 0A 09   .8.h6.6...ml5...
+0240- 00 38 1A 35 05 11 61 04 02 34 61 01 38 1A 05 14   .8.5..a..4a.8...
+0250- 60 33 32 64 36 EC 6D 35 61 6C 3D D6 18 37 02 08   `32d6.m5al=..7..
+0260- 12 64 3D D4 1C 60 36 E3 6C 3D 92 EA 61 64 3D D4   .d=..`6.l=..ad=.
+0270- 18 09 6E 68 6C 3D B4 6C 3D D6 1C 64 3D D4 1C 64   ..nhl=.l=..d=..d
+0280- 3D D4 18 6C 3D D6 18 37 02 08 12 64 3D D4 1C 60   =..l=..7...d=..`
+0290- 36 E3 6C 3D 92 EA 61 64 3D D4 18 09 6E 36 6C 3D   6.l=..ad=...n6l=
+02A0- B4 6C 3D D6 1C 64 3D D4 1C 64 3D D4 18 6C 3D D4   .l=..d=..d=..l=.
+02B0- 18 32 64 36 EC 69 36 64 3D B4 36 64 3D B6 35 68   .2d6.i6d=.6d=.5h
+02C0- 3D B6 38 09 08 11 35 64 3D B4 36 64 3D B4 68 3D   =.8...5d=.6d=.h=
+02D0- 92 0A 02 0B 02 09 6F 32 64 36 EC 69 64 3D D4 1C   ......o2d6.id=..
+02E0- 64 3D D6 1C 68 3D D4 1C 68 3D D6 1C 68 3D D4 18   d=..h=..h=..h=..
+02F0- 64 3D D4 18 32 64 36 EC 69 64 3D D4 1C 68 3D D4   d=..2d6.id=..h=.
+0300- 1C 64 3D D6 18 68 3D D6 18 32 64 36 EC 6D 35 61   .d=..h=..2d6.m5a
+0310- 38 18 6A 43 37 02 08 12 36 6A C1 36 E8 6C 3D B4   8.jC7...6j.6.l=.
+0320- 64 3D D4 1C 64 3D D4 18 09 6E 6C 3D D6 18 64 3D   d=..d=...nl=..d=
+0330- D4 1C 6C 3D 92 61 64 3D D4 18 6C 3D D4 18 6C 3D   ..l=.ad=..l=..l=
+0340- D6 1C 32 64 36 EC 6D 35 61 6C 3D D6 18 37 02 08   ..2d6.m5al=..7..
+0350- 12 64 3D D4 1C 60 36 E3 6C 3D 92 EA 61 64 3D D4   .d=..`6.l=..ad=.
+0360- 18 09 6E 68 6C 3D B4 6C 3D D6 1C 64 3D D4 1C 64   ..nhl=.l=..d=..d
+0370- 3D D4 18 6C 3D D4 18 32 6C 37 23 E2 38 0E E8 6A   =..l=..2l7#.8..j
+0380- 4A 01 64 05 13 00 64 68 35 EA 05 15 61 60 36 E3   J.d...dh5...a`6.
+0390- 00 64 6C 37 02 E2 37 27 E8 05 15 EA 61 60 36 E3   .dl7..7'....a`6.
+03A0- 00 64 6C 37 27 E8 05 15 EA 61 01 64 05 13 60 36   .dl7'....a.d..`6
+03B0- E3 00 64 68 36 EA 05 15 EA 61 74 36 ED 08 0A 00   ..dh6....at6....
+03C0- 64 35 05 16 72 AE 81 09 76 00 64 36 05 16 72 AE   d5..r...v.d6..r.
+03D0- 81 01 64 05 14 60 33 32 00 64 68 6C 63 36 05 17   ..d..`32.dhlc6..
+03E0- 0A 02 34 33 32 00 64 68 6C 63 37 00 05 17 0A 02   ..432.dhlc7.....
+03F0- 34 33 32 00 64 68 6C 63 37 01 05 17 0A 02 34 33   432.dhlc7.....43
+0400- 32 6C 37 23 E2 38 0E E8 6A 4A 01 64 05 13 00 64   2l7#.8..jJ.d...d
+0410- 68 35 EA 05 15 61 60 36 E3 00 64 6C 37 02 E2 37   h5...a`6..dl7..7
+0420- 27 E8 05 15 EA 61 60 36 E3 00 64 6C 37 27 E8 05   '....a`6..dl7'..
+0430- 15 EA 61 74 08 14 60 36 E3 60 37 1E E8 EA 61 00   ..at..`6.`7...a.
+0440- 64 72 AE 80 05 15 62 4A 09 6C 01 64 05 14 60 33   dr....bJ.l.d..`3
+0450- 32 00 64 68 6C 73 36 05 1B 0A 02 34 33 3A 06 1A   2.dhls6....43:..
+0460- 80 3F 91 EC 23 35 33 32 00 64 68 6C 73 37 00 05   .?..#532.dhls7..
+0470- 1B 0A 02 34 33 3A 06 1A 80 3F 91 EC 23 35 33 32   ...43:...?..#532
+0480- 00 64 68 6C 73 37 01 05 1B 0A 02 34 33 3A 06 1A   .dhls7.....43:..
+0490- 80 3F 91 EC 23 35 33 32 6C 37 23 E2 38 0E E8 6A   .?..#532l7#.8..j
+04A0- 4A 01 64 05 13 00 64 68 35 EA 05 15 61 01 64 05   J.d...dh5...a.d.
+04B0- 14 60 33 32 01 64 05 13 00 64 68 35 EA 05 15 61   .`32.d...dh5...a
+04C0- 01 64 05 14 60 35 FC 0A 04 34 33 04 02 35 33 32   .d..`5...43..532
+04D0- 01 64 05 13 01 64 68 05 15 01 64 6C 05 15 01 64   .d...dh...dl...d
+04E0- 70 05 15 01 64 05 14 32 01 64 05 13 01 64 68 35   p...d..2.d...dh5
+04F0- EA 05 15 01 64 6C 05 15 01 64 05 13 01 64 68 36   ....dl...d...dh6
+0500- EA 05 15 00 64 36 05 16 61 01 64 05 14 60 33 32   ....d6..a.d..`32
+0510- 5F 5F 50 43 41 39 35 34 38 41 5F 53 43 4C 10 1A   __PCA9548A_SCL..
+0520- 00 00 00 5F 50 43 41 39 35 34 38 41 5F 53 44 41   ..._PCA9548A_SDA
+0530- 10 1B 00 00 00 5F 50 43 41 39 35 34 38 41 5F 52   ....._PCA9548A_R
+0540- 53 54 10 19 00 00 00 5F 54 4F 54 49 32 43 44 45   ST....._TOTI2CDE
+0550- 56 49 43 45 53 10 05 00 00 00 5F 41 44 44 50 43   VICES....._ADDPC
+0560- 41 39 35 34 38 41 10 70 00 00 00 41 43 4B 10 00   A9548A.p...ACK..
+0570- 00 00 00 4E 41 4B 10 01 00 00 00 58 4D 49 54 10   ...NAK.....XMIT.
+0580- 00 00 00 00 52 45 43 56 10 01 00 00 00 42 4F 4F   ....RECV.....BOO
+0590- 54 50 49 4E 10 1C 00 00 00 45 45 50 52 4F 4D 10   TPIN.....EEPROM.
+05A0- A0 00 00 00 50 49 4E 49 54 32 00 50 52 45 53 45   ....PINIT2.PRESE
+05B0- 54 00 50 49 4E 49 54 00 50 53 45 4C 45 43 54 02   T.PINIT.PSELECT.
+05C0- 50 52 45 41 44 42 59 54 45 03 50 53 45 4C 45 43   PREADBYTE.PSELEC
+05D0- 54 5F 53 4C 41 56 45 41 44 44 01 50 57 52 49 54   T_SLAVEADD.PWRIT
+05E0- 45 42 59 54 45 03 50 57 52 49 54 45 57 4F 52 44   EBYTE.PWRITEWORD
+05F0- 02 50 41 44 44 52 45 53 53 01 50 57 52 49 54 45   .PADDRESS.PWRITE
+0600- 44 45 56 49 43 45 53 45 4C 01 50 57 52 49 54 45   DEVICESEL.PWRITE
+0610- 41 43 43 45 4C 52 45 47 04 44 45 42 55 47 5F 50   ACCELREG.DEBUG_P
+0620- 57 52 49 54 45 41 43 43 45 4C 52 45 47 03 47 45   WRITEACCELREG.GE
+0630- 54 33 41 44 5F 58 38 02 47 45 54 33 41 44 5F 31   T3AD_X8.GET3AD_1
+0640- 42 59 54 45 03 47 45 54 33 41 44 03 50 49 4E 02   BYTE.GET3AD.PIN.
+0650- 52 45 41 44 33 41 44 02 49 4E 49 54 49 41 4C 49   READ3AD.INITIALI
+0660- 5A 45 01 53 54 41 52 54 01 53 54 4F 50 01 57 52   ZE.START.STOP.WR
+0670- 49 54 45 02 52 45 41 44 02 52 45 41 44 50 41 47   ITE.READ.READPAG
+0680- 45 05 52 45 41 44 42 59 54 45 03 52 45 41 44 57   E.READBYTE.READW
+0690- 4F 52 44 03 52 45 41 44 4C 4F 4E 47 03 57 52 49   ORD.READLONG.WRI
+06A0- 54 45 50 41 47 45 05 57 52 49 54 45 42 59 54 45   TEPAGE.WRITEBYTE
+06B0- 04 57 52 49 54 45 57 4F 52 44 04 57 52 49 54 45   .WRITEWORD.WRITE
+06C0- 4C 4F 4E 47 04 57 52 49 54 45 57 41 49 54 03 44   LONG.WRITEWAIT.D
+06D0- 45 56 49 43 45 50 52 45 53 45 4E 54 02 57 52 49   EVICEPRESENT.WRI
+06E0- 54 45 4C 4F 43 41 54 49 4F 4E 04 52 45 41 44 4C   TELOCATION.READL
+06F0- 4F 43 41 54 49 4F 4E 03                           OCATION.
+=================================================================================================
+  File....... PCA9548Av1 (8-Channel I2C Switch with Reset)
+  Purpose.... Propeller to control up to 8 I2C Devices
+  Author..... MacTuxLin
+                Copyright (c) 2011 
+                -- see below for terms of use
+  E-mail..... MacTuxLin@gmil.com
+  Started.... 30 Jan 2011
+  Updated....
+        v0.1    1. Needed to connect 5 3AD (MMA7455L) to Prop. Initially got it to work but had to
+                sacrifise 10 Prop-pins (Ouch). Found & Gotten samples for this Switch & tested out great!
+                Started designing this code for use to comm with 5 accelerometers.
+                Using the original Basic_I2C_Driver v1.1 & some from GG's PSB_i2cDriver,
+                I've basically just added the comm portion to PCA9548A (PSelect), the rest of the I2C comm to the
+                connected devices remains the same.
+
+        v0.2    14 Feb 2011
+                1. Add a number of descriptions to the PCA9548A functions
+                2. Add more descriptions to the demo
+
+        v1.0    14 Feb 2011
+                1. Uploaded to OBEX  
+=================================================================================================
+
+                                    Prop
+                                     
+                 Ÿ------------ž      ||
+       Ÿ-------A0|1         24|Vcc   ¼| 10k
+       |-------A1|2         23|SDA---œ¼ 10k           <-ž
+      Gnd   Reset|3         22|SCL----œ               <--I'm assuming this is not connected to EEPROM/RTC SCL/SDA
+              SD0|4         21|A2------ž
+              SC0|5         20|SC7    Gnd
+              SD1|6         19|SD7
+              SC1|7         18|SC6
+              SD2|8         17|SD6
+              SC2|9         16|SC5
+              SD3|10        15|SD5
+              SC3|11        14|SC4
+              Gnd|12        13|SD4
+                 œ
+
+
+Object "PCA9548Av1" Interface:
+
+PUB  PInit2
+PUB  PReset
+PUB  PInit
+PUB  PSelect(I2CDevice, RWBit) : 
+PUB  PReadByte(I2CDevice, I2CDeviceAdd, ackbit)
+PUB  PSelect_SlaveAdd(RWBit) : 
+PUB  PWriteByte(I2CDevice, I2CDeviceAdd, Data)
+PUB  PWriteWord(I2CDevice, Data)
+PUB  PAddress(ReadWriteBit)
+PUB  PWriteDeviceSel(I2C_Device)
+PUB  PWriteAccelReg(I2CDevice, I2CDeviceAdd, cmdReg, data)
+PUB  Debug_PWriteAccelReg(I2CDeviceAdd, cmdReg, data)
+PUB  Get3AD_X8(I2CDevice, I2CDeviceAdd)
+PUB  Get3AD_1Byte(I2CDevice, I2CDeviceAdd, cmdReg)
+PUB  Get3AD(I2CDevice, I2CDeviceAdd, cmdReg)
+PUB  PIn(I2CDevice, I2CDeviceAdd) : 
+PUB  Read3AD(SCL, ackbit) : 
+PUB  Initialize(SCL)
+PUB  Start(SCL)
+PUB  Stop(SCL)
+PUB  Write(SCL, data) : 
+PUB  Read(SCL, ackbit) : 
+PUB  ReadPage(SCL, devSel, addrReg, dataPtr, count) : 
+PUB  ReadByte(SCL, devSel, addrReg) : 
+PUB  ReadWord(SCL, devSel, addrReg) : 
+PUB  ReadLong(SCL, devSel, addrReg) : 
+PUB  WritePage(SCL, devSel, addrReg, dataPtr, count) : 
+PUB  WriteByte(SCL, devSel, addrReg, data)
+PUB  WriteWord(SCL, devSel, addrReg, data)
+PUB  WriteLong(SCL, devSel, addrReg, data)
+PUB  WriteWait(SCL, devSel, addrReg) : 
+PUB  devicePresent(SCL, deviceAddress) : 
+PUB  writeLocation(SCL, device_address, register, value)
+PUB  readLocation(SCL, device_address, register) : 
+
+Program:  323 Longs
+Variable: 0 Longs
+
+___________
+PUB  PInit2
+
+This is to initialise PCA9548A without connecting to Reset pin
+___________
+PUB  PReset
+
+Resetting PCA9548A if it is connected to Prop, else Pull-Up this pin with a resistor
+__________
+PUB  PInit
+
+Initialise the I2C devices
+_________________________________
+PUB  PSelect(I2CDevice, RWBit) : 
+
+I2CDevice = means which i2c device you are trying to switch to. It numbers from 0 to 7RWBit = means 1 for Read and 0 for Write
+_______________________________________________
+PUB  PReadByte(I2CDevice, I2CDeviceAdd, ackbit)
+
+I2CDevice = Number from 0 to 7
+Data = Byte-sized------------ Debugging Use Only ------------  
+
+_______________________________
+PUB  PSelect_SlaveAdd(RWBit) : 
+
+I used this for testing the reply for debugging purposes------------ Debugging Use Only ------------
+
+______________________________________________
+PUB  PWriteByte(I2CDevice, I2CDeviceAdd, Data)
+
+I2CDevice = Number from 0 to 7
+Data = Byte-sized
+________________________________
+PUB  PWriteWord(I2CDevice, Data)
+
+I2CDevice = Number from 0 to 7
+Data = Word-sized
+___________________________
+PUB  PAddress(ReadWriteBit)
+
+ReadWriteBit: 1=Read, 0=Write
+________________________________
+PUB  PWriteDeviceSel(I2C_Device)
+
+I2C_Device is from 0 to 7, which are 1 to 8 devices connected to PCA9548A
+__________________________________________________________
+PUB  PWriteAccelReg(I2CDevice, I2CDeviceAdd, cmdReg, data)
+
+
+_____________________________________________________
+PUB  Debug_PWriteAccelReg(I2CDeviceAdd, cmdReg, data)
+
+
+_______________________________________
+PUB  Get3AD_X8(I2CDevice, I2CDeviceAdd)
+
+
+__________________________________________________
+PUB  Get3AD_1Byte(I2CDevice, I2CDeviceAdd, cmdReg)
+
+
+____________________________________________
+PUB  Get3AD(I2CDevice, I2CDeviceAdd, cmdReg)
+
+
+____________________________________
+PUB  PIn(I2CDevice, I2CDeviceAdd) : 
+
+
+____________________________
+PUB  Read3AD(SCL, ackbit) : 
+
+ Read in i2c data, Data byte is output MSB first, SDA data line is
+ valid only while the SCL line is HIGH.  SCL and SDA left in LOW state.
+
+____________________
+PUB  Initialize(SCL)
+
+
+_______________
+PUB  Start(SCL)
+
+
+______________
+PUB  Stop(SCL)
+
+
+________________________
+PUB  Write(SCL, data) : 
+
+ Write i2c data.  Data byte is output MSB first, SDA data line is valid
+ only while the SCL line is HIGH.  Data is always 8 bits (+ ACK/NAK).
+ SDA is assumed LOW and SCL and SDA are both left in the LOW state.
+
+_________________________
+PUB  Read(SCL, ackbit) : 
+
+ Read in i2c data, Data byte is output MSB first, SDA data line is
+ valid only while the SCL line is HIGH.  SCL and SDA left in LOW state.
+
+______________________________________________________
+PUB  ReadPage(SCL, devSel, addrReg, dataPtr, count) : 
+
+ Read in a block of i2c data.  Device select code is devSel.  Device starting
+ address is addrReg.  Data address is at dataPtr.  Number of bytes is count.
+ The device select code is modified using the upper 3 bits of the 19 bit addrReg.
+ Return zero if no errors or the acknowledge bits if an error occurred.
+
+______________________________________
+PUB  ReadByte(SCL, devSel, addrReg) : 
+
+ Read in a single byte of i2c data.  Device select code is devSel.  Device
+ starting address is addrReg.  The device select code is modified using the
+ upper 3 bits of the 19 bit addrReg.  This returns true if an error occurred.
+
+______________________________________
+PUB  ReadWord(SCL, devSel, addrReg) : 
+
+ Read in a single word of i2c data.  Device select code is devSel.  Device
+ starting address is addrReg.  The device select code is modified using the
+ upper 3 bits of the 19 bit addrReg.  This returns true if an error occurred.
+
+______________________________________
+PUB  ReadLong(SCL, devSel, addrReg) : 
+
+ Read in a single long of i2c data.  Device select code is devSel.  Device
+ starting address is addrReg.  The device select code is modified using the
+ upper 3 bits of the 19 bit addrReg.  This returns true if an error occurred.
+ Note that you can't distinguish between a return value of -1 and true error.
+
+_______________________________________________________
+PUB  WritePage(SCL, devSel, addrReg, dataPtr, count) : 
+
+ Write out a block of i2c data.  Device select code is devSel.  Device starting
+ address is addrReg.  Data address is at dataPtr.  Number of bytes is count.
+ The device select code is modified using the upper 3 bits of the 19 bit addrReg.
+ Most devices have a page size of at least 32 bytes, some as large as 256 bytes.
+ Return zero if no errors or the acknowledge bits if an error occurred.  If
+ more than 31 bytes are transmitted, the sign bit is "sticky" and is the
+ logical "or" of the acknowledge bits of any bytes past the 31st.
+
+__________________________________________
+PUB  WriteByte(SCL, devSel, addrReg, data)
+
+ Write out a single byte of i2c data.  Device select code is devSel.  Device
+ starting address is addrReg.  The device select code is modified using the
+ upper 3 bits of the 19 bit addrReg.  This returns true if an error occurred.
+
+__________________________________________
+PUB  WriteWord(SCL, devSel, addrReg, data)
+
+ Write out a single word of i2c data.  Device select code is devSel.  Device
+ starting address is addrReg.  The device select code is modified using the
+ upper 3 bits of the 19 bit addrReg.  This returns true if an error occurred.
+ Note that the word value may not span an EEPROM page boundary.
+
+__________________________________________
+PUB  WriteLong(SCL, devSel, addrReg, data)
+
+ Write out a single long of i2c data.  Device select code is devSel.  Device
+ starting address is addrReg.  The device select code is modified using the
+ upper 3 bits of the 19 bit addrReg.  This returns true if an error occurred.
+ Note that the long word value may not span an EEPROM page boundary.
+
+_______________________________________
+PUB  WriteWait(SCL, devSel, addrReg) : 
+
+ Wait for a previous write to complete.  Device select code is devSel.  Device
+ starting address is addrReg.  The device will not respond if it is busy.
+ The device select code is modified using the upper 3 bits of the 18 bit addrReg.
+ This returns zero if no error occurred or one if the device didn't respond.
+
+_________________________________________
+PUB  devicePresent(SCL, deviceAddress) : 
+
+
+________________________________________________________
+PUB  writeLocation(SCL, device_address, register, value)
+
+
+___________________________________________________
+PUB  readLocation(SCL, device_address, register) : 
+
+
+  Terms of Use: MIT License
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software
+  without restriction, including without limitation the rights to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following
+  conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies
+  or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+  PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+  OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+

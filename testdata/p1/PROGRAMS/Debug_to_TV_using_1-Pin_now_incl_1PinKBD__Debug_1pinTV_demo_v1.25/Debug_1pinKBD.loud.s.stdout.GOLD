@@ -1,0 +1,13 @@
+CON, opt, 1
+PARAM, start, KdPin, 0, 0
+PARAM, start, startbit, 0, 1
+PARAM, start, databit, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PUB, rx, 2, 0
+PUB, in, 3, 0
+PUB, peek, 4, 0
+PUB, rxavail, 5, 0
+PUB, rxcheck, 6, 0
+PARAM, calckbdtime, kdpin, 7, 0
+PUB, calckbdtime, 7, 1

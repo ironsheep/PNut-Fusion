@@ -1,0 +1,7 @@
+PUB, New, 0, 0
+PARAM, AddChar, Char, 1, 0
+PUB, AddChar, 1, 1
+PARAM, AddStr, StrPtr, 2, 0
+PUB, AddStr, 2, 1
+PARAM, AddDec, value, 3, 0
+PUB, AddDec, 3, 1

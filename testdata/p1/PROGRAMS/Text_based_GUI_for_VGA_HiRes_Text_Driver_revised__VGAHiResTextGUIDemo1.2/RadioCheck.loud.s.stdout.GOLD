@@ -1,0 +1,19 @@
+PARAM, Init, pRow, 0, 0
+PARAM, Init, pCol, 0, 1
+PARAM, Init, pTextWidth, 0, 2
+PARAM, Init, pStyle, 0, 3
+PARAM, Init, pTextPtr, 0, 4
+PARAM, Init, pVgaPtr, 0, 5
+PARAM, Init, pVgaWidth, 0, 6
+PUB, Init, 0, 7
+PARAM, DrawText, pMode, 1, 0
+PUB, DrawText, 1, 1
+PARAM, IsIn, pCx, 2, 0
+PARAM, IsIn, pCy, 2, 1
+PUB, IsIn, 2, 2
+PARAM, Select, pSel, 3, 0
+PUB, Select, 3, 1
+PUB, IsSet, 4, 0
+PARAM, set_gzidx, gzidx, 5, 0
+PUB, set_gzidx, 5, 1
+PUB, get_gzidx, 6, 0

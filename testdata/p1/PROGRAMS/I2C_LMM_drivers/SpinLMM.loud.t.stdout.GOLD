@@ -1,0 +1,5 @@
+SpinLMM.spin
+SpinLMM.spin(150:35) : error : Expected "," or end of line
+Line:
+                        long    @@@boolnot
+Offending Item: @

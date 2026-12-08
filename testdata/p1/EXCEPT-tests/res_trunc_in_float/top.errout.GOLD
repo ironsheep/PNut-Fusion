@@ -1,0 +1,4 @@
+top.spin(2:13) : error : Floating-point not allowed in integer expression
+Line:
+  a = 1.5 + trunc(2.0)
+Offending Item: trunc

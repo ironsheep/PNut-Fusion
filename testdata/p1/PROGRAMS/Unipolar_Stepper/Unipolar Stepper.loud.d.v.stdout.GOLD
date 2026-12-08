@@ -1,0 +1,113 @@
+Compiling...
+Unipolar Stepper.spin
+Done.
+Program size is 496 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: FULLSTEP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: WAVE
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: HALFSTEP
+TYPE: 53   VALUE: 00000005 (00000005)   NAME: STEPFWD
+TYPE: 53   VALUE: 00000006 (00000005)   NAME: STEPREV
+TYPE: 53   VALUE: 00000007 (00000005)   NAME: STEPFWDWAVE
+TYPE: 53   VALUE: 00000008 (00000005)   NAME: STEPREVWAVE
+TYPE: 53   VALUE: 00000009 (00000005)   NAME: HALFSTEPFWD
+TYPE: 53   VALUE: 0000000A (00000005)   NAME: HALFSTEPREV
+TYPE: 53   VALUE: 0000010B (00000005)   NAME: PAUSE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: IDX
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: STPIDX
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: STPDELAY
+TYPE: 48   VALUE: 00000030 (00000000)   NAME: STEPS
+TYPE: 48   VALUE: 00000034 (00000004)   NAME: STEPSW
+TYPE: 48   VALUE: 00000038 (00000008)   NAME: STEPSH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: C
+
+Distilled longs: 0
+
+OBJ bytes: 539
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 0C 00 E0 01 E0 01 0C 00 40 00 00 00 51 00 00 00   ........@...Q...
+0010- AB 00 00 00 07 01 00 00 64 01 00 00 74 01 00 00   ........d...t...
+0020- 86 01 00 00 96 01 00 00 A8 01 00 00 B8 01 00 00   ................
+0030- CA 01 04 00 03 06 0C 09 01 02 04 08 01 03 02 06   ................
+0040- 04 0C 08 09 37 22 37 01 3E D6 1C 01 05 02 01 05   ....7"7.>.......
+0050- 03 01 05 04 32 38 41 49 39 01 F4 08 10 38 FA 49   ....28AI9....8.I
+0060- 01 05 05 35 C0 48 F6 3F 91 EC 23 09 70 01 39 01   ...5.H.?..#.p.9.
+0070- F4 05 0B 38 41 49 39 01 F4 08 15 48 37 21 EC 38   ...8AI9....H7!.8
+0080- FA E5 49 01 05 06 35 C0 48 F6 3F 91 EC 23 09 6B   ..I...5.H.?..#.k
+0090- 48 38 28 F9 0B 12 48 37 01 ED 49 35 C0 48 F6 3F   H8(...H7..I5.H.?
+00A0- 91 EC 23 01 05 06 04 68 01 39 01 F4 05 0B 32 38   ..#....h.9....28
+00B0- 41 49 39 01 F4 08 11 39 01 40 49 01 05 07 35 C0   AI9....9.@I...5.
+00C0- 48 F6 3F 91 EC 23 09 6F 01 39 01 F4 05 0B 38 41   H.?..#.o.9....8A
+00D0- 49 39 01 F4 08 16 48 37 21 EC 39 01 40 E5 49 01   I9....H7!.9.@.I.
+00E0- 05 08 35 C0 48 F6 3F 91 EC 23 09 6A 48 38 28 F9   ..5.H.?..#.jH8(.
+00F0- 0B 12 48 37 01 ED 49 01 05 08 35 C0 48 F6 3F 91   ..H7..I...5.H.?.
+0100- EC 23 04 68 01 39 01 F4 05 0B 32 38 41 49 39 01   .#.h.9....28AI9.
+0110- F4 08 11 39 01 40 49 01 05 09 35 C0 48 F6 3F 91   ...9.@I...5.H.?.
+0120- EC 23 09 6F 01 39 01 F4 05 0B 38 41 49 39 01 F4   .#.o.9....8AI9..
+0130- 08 16 48 37 21 EC 39 01 40 E5 49 01 05 0A 35 C0   ..H7!.9.@.I...5.
+0140- 48 F6 3F 91 EC 23 09 6A 48 38 28 F9 0B 12 48 37   H.?..#.jH8(...H7
+0150- 01 ED 49 35 C0 48 F6 3F 91 EC 23 01 05 0A 04 68   ..I5.H.?..#....h
+0160- 37 22 37 01 3E D6 18 32 46 A6 37 01 F7 45 44 94   7"7.>..2F.7..ED.
+0170- 30 37 22 37 01 3E B4 32 44 37 21 EC 37 01 F7 45   07"7.>.2D7!.7..E
+0180- 44 94 30 37 22 37 01 3E B4 32 46 A6 37 01 F7 45   D.07"7.>.2F.7..E
+0190- 44 94 34 37 22 37 01 3E B4 32 44 37 21 EC 37 01   D.47"7.>.2D7!.7.
+01A0- F7 45 44 94 34 37 22 37 01 3E B4 32 46 A6 37 02   .ED.47"7.>.2F.7.
+01B0- F7 45 44 94 38 37 22 37 01 3E B4 32 44 37 22 EC   .ED.87"7.>.2D7".
+01C0- 37 02 F7 45 44 94 38 37 22 37 01 3E B4 32 3F 91   7..ED.87"7.>.2?.
+01D0- 69 66 BE 35 FC 0B 0B 35 C0 39 03 E8 F6 6A CC 23   if.5...5.9...j.#
+01E0- 04 6F 32 00 92 5F 43 4C 4B 4D 4F 44 45 10 08 04   .o2.._CLKMODE...
+01F0- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 4D   .._XINFREQ.@KL.M
+0200- 41 49 4E 00 46 55 4C 4C 53 54 45 50 00 57 41 56   AIN.FULLSTEP.WAV
+0210- 45 00 48 41 4C 46 53 54 45 50 00                  E.HALFSTEP.
+This program runs a unipolar stepper in three modes. ramps up and down, goes forward
+ and reverse and powers down at the end. It would have to be modified in order for another
+ object to pass parameters to it. I may submit a demo but I would welcome feedback to see if
+ one is needed. You will see Jon Williams influence because I studied and adapted his work. My thanks
+ to Jon!
+Object "Unipolar Stepper" Interface:
+
+PUB  main
+PUB  FullStep
+PUB  Wave
+PUB  HalfStep
+
+Program:  120 Longs
+Variable: 3 Longs
+
+_________
+PUB  main
+
+
+_____________
+PUB  FullStep
+
+I want this to ramp so I start with a beginning stpDelay of 65 then increment by 3
+   until I reach the limit of 250 steps per/sec
+_________
+PUB  Wave
+
+
+_____________
+PUB  HalfStep
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

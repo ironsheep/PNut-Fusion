@@ -1,0 +1,4 @@
+top.spin(2:3) : error : Expected an instruction or variable
+Line:
+  5 := 1
+Offending Item: 5

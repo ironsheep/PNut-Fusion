@@ -1,0 +1,5 @@
+PARAM, init, piezoPin, 0, 0
+PUB, init, 0, 1
+PUB, on, 1, 0
+PUB, off, 2, 0
+PUB, chirp, 3, 0

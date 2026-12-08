@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _clkfreq, 80000000
+CON, PIN_DataIO, 19
+CON, PIN_Clock, 18
+CON, PIN_HC595, 17
+CON, PIN_HC165, 16
+PUB, main, 0, 0

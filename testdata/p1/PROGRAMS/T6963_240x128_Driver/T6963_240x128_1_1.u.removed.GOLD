@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+T6963_240x128_1_1.Turn_off_lcd
+T6963_240x128_1_1.getit
+T6963_240x128_1_1.UpdateLCD
+T6963_240x128_1_1.str
+T6963_240x128_1_1.strsp
+T6963_240x128_1_1.filestr
+T6963_240x128_1_1.filestrRev
+T6963_240x128_1_1.dec
+T6963_240x128_1_1.SetPixel
+T6963_240x128_1_1.ClearPixel
+T6963_240x128_1_1.bytein
+T6963_240x128_1_1.hex
+T6963_240x128_1_1.line
+T6963_240x128_1_1.Box
+T6963_240x128_1_1.bin
+T6963_240x128_1_1.writegraphics
+---------------
+   16 methods removed
+    0 objects removed
+  728 bytes saved
+--------------------------

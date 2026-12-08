@@ -1,0 +1,19 @@
+CON, SECTORSIZE, 512
+CON, SECTORSHIFT, 9
+CON, DIRSIZE, 32
+CON, DIRSHIFT, 5
+PARAM, log, ubuf, 0, 0
+PUB, log, 0, 1
+PARAM, open, filenameaddr, 1, 0
+PUB, open, 1, 1
+PUB, close, 2, 0
+PUB, buffaddr, 3, 0
+PUB, corestop, 4, 0
+PARAM, corestart, basepin, 5, 0
+PUB, corestart, 5, 1
+PARAM, readblock, n, 6, 0
+PARAM, readblock, b, 6, 1
+PUB, readblock, 6, 2
+PARAM, writeblock, n, 7, 0
+PARAM, writeblock, b, 7, 1
+PUB, writeblock, 7, 2

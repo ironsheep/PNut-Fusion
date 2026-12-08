@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CR, 13
+CON, FF, 12
+CON, LF, 10
+CON, Space, 32
+PUB, main, 0, 0

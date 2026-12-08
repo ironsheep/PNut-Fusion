@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+LCD_16x2_4Bit-VMA203H.DEC
+LCD_16x2_4Bit-VMA203H.HEX
+LCD_16x2_4Bit-VMA203H.BIN
+LCD_16x2_4Bit-VMA203H.END
+LCD_16x2_4Bit-VMA203H.DOFF
+LCD_16x2_4Bit-VMA203H.DON
+LCD_16x2_4Bit-VMA203H.Blink
+---------------
+    7 methods removed
+    0 objects removed
+  232 bytes saved
+--------------------------

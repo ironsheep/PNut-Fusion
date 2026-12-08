@@ -1,0 +1,20 @@
+CON, SetLargeFont, 180
+CON, SetSmallFont, 181
+CON, ToogleBackLight, 185
+CON, ClearDisplay, 186
+CON, SplashOnOff, 187
+CON, SetRowBase, 126
+CON, SetColBase, 135
+PARAM, Start, _pin, 0, 0
+PARAM, Start, _baud, 0, 1
+PUB, Start, 0, 2
+PUB, Clear, 1, 0
+PUB, SplashToggle, 2, 0
+PUB, toggleBackLight, 3, 0
+PARAM, Position, Row, 4, 0
+PARAM, Position, Col, 4, 1
+PUB, Position, 4, 2
+PARAM, tx, char, 5, 0
+PUB, tx, 5, 1
+PARAM, str, stringPtr, 6, 0
+PUB, str, 6, 1

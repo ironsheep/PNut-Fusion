@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+jm_io_basic.start
+jm_io_basic.high
+jm_io_basic.low
+jm_io_basic.toggle
+jm_io_basic.set
+jm_io_basic.input
+---------------
+    6 methods removed
+    0 objects removed
+   76 bytes saved
+--------------------------

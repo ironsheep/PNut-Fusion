@@ -1,0 +1,109 @@
+CON, _64K, 65536
+CON, _32K, 32768
+CON, _MAXABS, -2147483648
+CON, _Q1, 65536
+CON, _SEED, 131792896
+CON, _MAXANGLE, 94388224
+CON, _SQRTWO, 92682
+CON, _BASE_SINTABLE, 57344
+CON, _PIHALF, 2048
+CON, _STR2QVAL, 1
+CON, _QVAL2STR, 2
+CON, _QVAL, 3
+CON, _INTFRAC2QVAL, 4
+CON, _IANG2QVAL, 5
+CON, _QVAL2IANG, 6
+CON, _DEG2RAD, 7
+CON, _RAD2DEG, 8
+CON, _MUL, 9
+CON, _DIV, 10
+CON, _MULDIV, 11
+CON, _SQR, 12
+CON, _SIND, 13
+CON, _COSD, 14
+CON, _TAND, 15
+CON, _DASIN, 16
+CON, _DACOS, 17
+CON, _DATAN, 18
+CON, _DATAN2, 19
+CON, _QRADIUS, 20
+CON, _SINR, 21
+CON, _COSR, 22
+CON, _TRNG, 23
+CON, _PRNG, 24
+CON, _OVERFLOW, 1
+CON, _DIVZERO, 2
+CON, _INVALID_ARG, 3
+CON, _STRFORM_ERR, 4
+CON, _CONTINUE, 0
+CON, _NOTIFY, 1
+CON, _ABORT, 2
+CON, _MAX_STR_LEN, 12
+CON, _270D, 17694720
+CON, _180D, 11796480
+CON, _90D, 5898240
+PUB, Start_Driver, 0, 0
+PARAM, StrToQval, strP, 1, 0
+PUB, StrToQval, 1, 1
+PARAM, QvalToStr, qV, 2, 0
+PUB, QvalToStr, 2, 1
+PARAM, Qval, intP, 3, 0
+PUB, Qval, 3, 1
+PARAM, IangleToQval, iA, 4, 0
+PUB, IangleToQval, 4, 1
+PARAM, QvalToIangle, qV, 5, 0
+PUB, QvalToIangle, 5, 1
+PARAM, DegToRad, dg, 6, 0
+PUB, DegToRad, 6, 1
+PARAM, RadToDeg, dg, 7, 0
+PUB, RadToDeg, 7, 1
+PARAM, Q_EQ, arg1, 8, 0
+PARAM, Q_EQ, arg2, 8, 1
+PARAM, Q_EQ, eps, 8, 2
+PUB, Q_EQ, 8, 3
+PARAM, Q_GT, arg1, 9, 0
+PARAM, Q_GT, arg2, 9, 1
+PARAM, Q_GT, eps, 9, 2
+PUB, Q_GT, 9, 3
+PARAM, Qmul, arg1, 10, 0
+PARAM, Qmul, arg2, 10, 1
+PUB, Qmul, 10, 2
+PARAM, Qdiv, arg1, 11, 0
+PARAM, Qdiv, arg2, 11, 1
+PUB, Qdiv, 11, 2
+PARAM, Qmuldiv, arg1, 12, 0
+PARAM, Qmuldiv, arg2, 12, 1
+PARAM, Qmuldiv, arg3, 12, 2
+PUB, Qmuldiv, 12, 3
+PARAM, Qsqr, arg, 13, 0
+PUB, Qsqr, 13, 1
+PARAM, Qint, qV, 14, 0
+PUB, Qint, 14, 1
+PARAM, Qfrac, qV, 15, 0
+PUB, Qfrac, 15, 1
+PARAM, Qround, qV, 16, 0
+PUB, Qround, 16, 1
+PARAM, SIN_Deg, qVd, 17, 0
+PUB, SIN_Deg, 17, 1
+PARAM, COS_Deg, qVd, 18, 0
+PUB, COS_Deg, 18, 1
+PARAM, TAN_Deg, qVd, 19, 0
+PUB, TAN_Deg, 19, 1
+PARAM, Deg_ASIN, qVs, 20, 0
+PUB, Deg_ASIN, 20, 1
+PARAM, Deg_ACOS, qVc, 21, 0
+PUB, Deg_ACOS, 21, 1
+PARAM, Deg_ATAN, qVt, 22, 0
+PUB, Deg_ATAN, 22, 1
+PARAM, Deg_ATAN2, qX, 23, 0
+PARAM, Deg_ATAN2, qY, 23, 1
+PUB, Deg_ATAN2, 23, 2
+PARAM, Qradius, qX, 24, 0
+PARAM, Qradius, qY, 24, 1
+PUB, Qradius, 24, 2
+PARAM, Q_TRNG, qMin, 25, 0
+PARAM, Q_TRNG, qMax, 25, 1
+PUB, Q_TRNG, 25, 2
+PARAM, Q_PRNG, qMin, 26, 0
+PARAM, Q_PRNG, qMax, 26, 1
+PUB, Q_PRNG, 26, 2

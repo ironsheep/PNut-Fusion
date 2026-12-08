@@ -1,0 +1,48 @@
+Unused Method Elimination:
+Unused Methods:
+Clock.SetClock
+Clock.PauseUSec
+Clock.PauseSec
+Clock.MarkSync
+Clock.WaitSyncUSec
+Clock.WaitSyncMSec
+Clock.WaitSyncSec
+Clock.Valid
+Clock.OneBit
+Basic_I2C_Driver.ReadPage
+Basic_I2C_Driver.ReadByte
+Basic_I2C_Driver.ReadWord
+Basic_I2C_Driver.ReadLong
+Basic_I2C_Driver.WritePage
+Basic_I2C_Driver.WriteByte
+Basic_I2C_Driver.WriteWord
+Basic_I2C_Driver.WriteLong
+Basic_I2C_Driver.WriteWait
+Basic_I2C_Driver.devicePresent
+Basic_I2C_Driver.writeLocation
+Basic_I2C_Driver.readLocation
+Clock.SetClock
+Clock.PauseUSec
+Clock.PauseSec
+Clock.MarkSync
+Clock.WaitSyncUSec
+Clock.WaitSyncMSec
+Clock.WaitSyncSec
+Clock.Valid
+Clock.OneBit
+FullDuplexSerialPlus.rxflush
+FullDuplexSerialPlus.rxtime
+FullDuplexSerialPlus.getstr
+FullDuplexSerialPlus.GetDec
+FullDuplexSerialPlus.StrToDec
+FullDuplexSerialPlus.bin
+FullDuplexSerialPlus.GetBin
+FullDuplexSerialPlus.StrToBin
+FullDuplexSerialPlus.hex
+FullDuplexSerialPlus.GetHex
+FullDuplexSerialPlus.StrToHex
+---------------
+   41 methods removed
+    0 objects removed
+ 1168 bytes saved
+--------------------------

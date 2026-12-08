@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Objects:
+BB_definitions
+Unused Methods:
+BB_FullDuplexSerial.rxflush
+BB_FullDuplexSerial.breakCheck
+BB_FullDuplexSerial.rxpeek
+BB_FullDuplexSerial.rxcheck
+BB_FullDuplexSerial.rxtime
+BB_FullDuplexSerial.rx
+BB_FullDuplexSerial.tx
+BB_FullDuplexSerial.str
+BB_FullDuplexSerial.dec
+BB_FullDuplexSerial.hex
+BB_FullDuplexSerial.bin
+---------------
+   11 methods removed
+    1 objects removed
+  416 bytes saved
+--------------------------

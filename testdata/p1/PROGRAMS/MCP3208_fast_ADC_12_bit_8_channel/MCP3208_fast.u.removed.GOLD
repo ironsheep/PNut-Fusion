@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+MCP3208_fast.in
+MCP3208_fast.average
+MCP3208_fast.div
+---------------
+    3 methods removed
+    0 objects removed
+   56 bytes saved
+--------------------------

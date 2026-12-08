@@ -1,0 +1,23 @@
+CON, SECTORSIZE, 512
+CON, SECTORSHIFT, 9
+CON, DIRSIZE, 32
+CON, DIRSHIFT, 5
+PARAM, mount, basepin, 0, 0
+PUB, mount, 0, 1
+PUB, pflush, 1, 0
+PUB, pclose, 2, 0
+PARAM, popen, s, 3, 0
+PARAM, popen, mode, 3, 1
+PUB, popen, 3, 2
+PARAM, pread, ubuf, 4, 0
+PARAM, pread, count, 4, 1
+PUB, pread, 4, 2
+PUB, pgetc, 5, 0
+PARAM, pwrite, ubuf, 6, 0
+PARAM, pwrite, count, 6, 1
+PUB, pwrite, 6, 2
+PARAM, pputc, c, 7, 0
+PUB, pputc, 7, 1
+PUB, opendir, 8, 0
+PARAM, nextfile, fbuf, 9, 0
+PUB, nextfile, 9, 1

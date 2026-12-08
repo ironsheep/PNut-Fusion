@@ -1,0 +1,24 @@
+Unused Method Elimination:
+Unused Methods:
+SDCARD_LOGONLY.open
+SDCARD_LOGONLY.close
+SDCARD_LOGONLY.buffaddr
+SDCARD_LOGONLY.corestop
+SDCARD_LOGONLY.corestart
+SDCARD_LOGONLY.brword
+SDCARD_LOGONLY.brlong
+SDCARD_LOGONLY.mount
+SDCARD_LOGONLY.followchain
+SDCARD_LOGONLY.nextcluster
+SDCARD_LOGONLY.freeclusters
+SDCARD_LOGONLY.uc
+SDCARD_LOGONLY.pflush
+SDCARD_LOGONLY.pfillbuf
+SDCARD_LOGONLY.pclose
+SDCARD_LOGONLY.pdate
+SDCARD_LOGONLY.popen
+---------------
+   17 methods removed
+    0 objects removed
+ 1164 bytes saved
+--------------------------

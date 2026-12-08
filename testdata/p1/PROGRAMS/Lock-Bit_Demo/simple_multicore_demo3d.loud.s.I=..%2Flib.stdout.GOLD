@@ -1,0 +1,5 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Main, 0, 0
+PUB, Multicore_Routine_1, 1, 0
+PUB, Multicore_Routine_2, 2, 0

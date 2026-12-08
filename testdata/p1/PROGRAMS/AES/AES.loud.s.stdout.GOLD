@@ -1,0 +1,31 @@
+CON, IDLE, 0
+CON, OP_SBOXES, 1
+CON, OP_SETKEY, 2
+CON, OP_ENCRYPT, 3
+CON, OP_DECRYPT, 4
+CON, OP_CBC_ENCRYPT, 5
+CON, OP_CBC_DECRYPT, 6
+CON, OP_CLEAN, 7
+CON, MAX_ROUNDS, 14
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PARAM, SetKey, bits, 2, 0
+PARAM, SetKey, thekey, 2, 1
+PUB, SetKey, 2, 2
+PARAM, ECBEncrypt, plaintext, 3, 0
+PARAM, ECBEncrypt, ciphertext, 3, 1
+PUB, ECBEncrypt, 3, 2
+PARAM, ECBDecrypt, ciphertext, 4, 0
+PARAM, ECBDecrypt, plaintext, 4, 1
+PUB, ECBDecrypt, 4, 2
+PARAM, CBCEncrypt, plaintext, 5, 0
+PARAM, CBCEncrypt, ciphertext, 5, 1
+PARAM, CBCEncrypt, blockcount, 5, 2
+PARAM, CBCEncrypt, initvector, 5, 3
+PUB, CBCEncrypt, 5, 4
+PARAM, CBCDecrypt, ciphertext, 6, 0
+PARAM, CBCDecrypt, plaintext, 6, 1
+PARAM, CBCDecrypt, blockcount, 6, 2
+PARAM, CBCDecrypt, initvector, 6, 3
+PUB, CBCDecrypt, 6, 4
+PUB, ScrubState, 7, 0

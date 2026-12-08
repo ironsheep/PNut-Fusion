@@ -1,0 +1,122 @@
+Compiling...
+Button.spin
+Done.
+Program size is 280 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: CHKBTNHOLDTIME
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: CHKBTNPULSE
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: CHKBTNHOLD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ACTIVESTATE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MSECDELAY
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MSECMAX
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DELTA
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TIME1
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TIME2
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: MSEC
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: WAITTICKS
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: MAXTICKS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ACTIVESTATE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MSECDELAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: WASPRESSED
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: WAITTICKS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: MSEC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ACTIVESTATE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MSECDELAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: WASPRESSED
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: WAITTICKS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: MSEC
+
+Distilled longs: 0
+
+OBJ bytes: 307
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 08 01 08 01 04 00 10 00 14 00 A5 00 08 00   ................
+0010- DA 00 08 00 6C 36 F9 0A 02 36 6D 35 61 35 C0 39   ....l6...6m5a5.9
+0020- 03 E8 F6 7D 7C 6C F4 CD 20 7C 70 F4 CD 24 CC 24   ...}|l.. |p..$.$
+0030- 35 FA 0A 80 40 3F 91 75 64 3D 92 68 FC 0A 36 CC   5...@?.ud=.h..6.
+0040- 20 3F 91 EC 23 64 3D 92 68 FB 0A 03 32 04 26 3F    ?..#d=.h...2.&?
+0050- 91 74 CC 24 EC FA 0B 13 64 3D 92 68 FB 0A 0A 3F   .t.$....d=.h...?
+0060- 91 79 78 74 ED 7C F6 61 32 04 64 3F 91 79 78 74   .yxt.|.a2.d?.yxt
+0070- ED 7C F6 61 32 CC 24 35 FC 0A 2D 3F 91 75 64 3D   .|.a2.$5..-?.ud=
+0080- 92 68 FC 0A 23 CC 20 3F 91 EC 23 64 3D 92 68 FB   .h..#. ?..#d=.h.
+0090- 0A 03 32 04 13 64 3D 92 68 FB 0B 02 04 77 3F 91   ..2..d=.h....w?.
+00A0- 79 78 74 ED 7C F6 61 32 32 6C 36 F9 0A 02 36 6D   yxt.|.a22l6...6m
+00B0- 35 C0 39 03 E8 F6 75 74 6C F4 71 64 3D 92 68 FC   5.9...utl.qd=.h.
+00C0- 0A 19 70 3F 91 EC 23 64 3D 92 68 FC 0A 0B 64 3D   ..p?..#d=.h...d=
+00D0- 92 68 FC 0A 02 04 77 36 61 04 02 35 61 32 6C 36   .h....w6a..5a2l6
+00E0- F9 0A 02 36 6D 35 C0 39 03 E8 F6 75 74 6C F4 71   ...6m5.9...utl.q
+00F0- 64 3D 92 68 FC 0A 10 70 3F 91 EC 23 64 3D 92 68   d=.h...p?..#d=.h
+0100- FC 0A 02 36 61 04 02 35 61 32 00 00 C7 43 48 4B   ...6a..5a2...CHK
+0110- 42 54 4E 48 4F 4C 44 54 49 4D 45 04 43 48 4B 42   BTNHOLDTIME.CHKB
+0120- 54 4E 50 55 4C 53 45 03 43 48 4B 42 54 4E 48 4F   TNPULSE.CHKBTNHO
+0130- 4C 44 03                                          LD.
+  *********************************************************
+  * Button.spin                                           *
+  * Kyle Crane                                            *
+  * Built up from the PELabs example code.  This is a     *
+  * non-parallel object.  It can produce the following    *
+  * -Time a button was held down. (ChkBtnHoldTime)        *
+  * -If a button was pressed, held for a moment and       *
+  *    released. (ChkBtnPulse)                            *
+  * -If a button was pressed, held for at least some time *
+  *    period.  (ChkBtnHold)                              *
+  *                                                       *
+  *********************************************************
+
+Object "Button" Interface:
+
+PUB  ChkBtnHoldTime(pin, activeState, mSecDelay, mSecMax) : 
+PUB  ChkBtnPulse(pin, activeState, mSecDelay) : 
+PUB  ChkBtnHold(pin, activeState, mSecDelay) : 
+
+Program:  66 Longs
+Variable: 0 Longs
+
+____________________________________________________________
+PUB  ChkBtnHoldTime(pin, activeState, mSecDelay, mSecMax) : 
+
+This function checks to see if a button is pressed and then times the press to determine how long the
+button was held down.  It returns the time in milliseconds.  The time returned INCLUDES the requested
+settle delay which must be at least 1ms.  If active state is not held for at least the settle delay
+time then the fuction treats it as if no press occured.  It blocks execution until the the button is
+released or mSecMax is reached if it is greater than 0.
+
+Parameters:
+  pin           - The I/O pin to watch for the button press.
+  activeState   - The digital state that is considered a button press [0 or 1].
+  mSecDelay     - The debounce or settle time to ignore transitions during, defaults to 1 millisecond.
+  mSecMax       - The maximum time to allow the button to be held for.  After that time we force a return.
+                  A zero here inidicates no timeout, the function will not return until the button is
+                  released.  
+
+________________________________________________
+PUB  ChkBtnPulse(pin, activeState, mSecDelay) : 
+
+This function will return true if the button is held active for the designated delay time and then released.
+It will then return if that condition is met.  If this is called in a loop it will return a press
+only when the button has been pressed and released.  Other execution is blocked while the button is held down
+so it will not pruduce addtional presses if the user is holding the button down.
+
+Parameters:
+  Pin            - I/O pin to check
+  activeState    - The digital state that is considered a button press
+  mSecDelay      - The debounce or settle time in milliseconds for a valid press.
+
+
+_______________________________________________
+PUB  ChkBtnHold(pin, activeState, mSecDelay) : 
+
+This function will return true if the button is held high for the designated delay time.  It will then
+return immediately if that condition is met.  If this is called in a loop it will return a press each
+time it is called for as long as the button is held down.  Long delay values will block execution.
+
+Parameters:
+  pin            - I/O pin to check
+  activeState    - The digital state that is considered a button press
+  mSecDelay      - The debounce or settle time in milliseconds for a valid press.
+  

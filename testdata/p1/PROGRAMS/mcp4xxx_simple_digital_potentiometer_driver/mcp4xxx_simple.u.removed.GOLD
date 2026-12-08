@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+mcp4xxx_simple.setpot
+mcp4xxx_simple.increment
+mcp4xxx_simple.decrement
+mcp4xxx_simple.tcon
+mcp4xxx_simple.cbyte
+mcp4xxx_simple.shiftout
+---------------
+    6 methods removed
+    0 objects removed
+  264 bytes saved
+--------------------------

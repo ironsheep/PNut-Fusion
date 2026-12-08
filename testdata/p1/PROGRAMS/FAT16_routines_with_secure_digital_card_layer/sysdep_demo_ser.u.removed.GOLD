@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxcheck
+FullDuplexSerial.rxtime
+FullDuplexSerial.rx
+FullDuplexSerial.tx
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+sysdep_demo_ser.rx
+sysdep_demo_ser.rxtime
+sysdep_demo_ser.rxcheck
+sysdep_demo_ser.tx
+sysdep_demo_ser.str
+sysdep_demo_ser.dec
+sysdep_demo_ser.hex
+---------------
+   16 methods removed
+    0 objects removed
+  368 bytes saved
+--------------------------

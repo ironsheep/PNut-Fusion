@@ -1,0 +1,4 @@
+top.spin(2:18) : error : Expected end of line
+Line:
+  ARCHIVE "arc1" extra
+Offending Item: extra

@@ -1,0 +1,8 @@
+PARAM, Synth, CTR_AB, 0, 0
+PARAM, Synth, Pin, 0, 1
+PARAM, Synth, Freq, 0, 2
+PUB, Synth, 0, 3
+PARAM, silence_a, pin, 1, 0
+PUB, silence_a, 1, 1
+PARAM, silence_b, pin, 2, 0
+PUB, silence_b, 2, 1

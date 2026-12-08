@@ -1,0 +1,15 @@
+CON, _1uS, 1000000
+CON, ZonePeriod, 5000
+CON, LowRange, 500
+CON, HighRange, 2500
+PUB, Start, 0, 0
+PUB, Ramp, 1, 0
+PARAM, GetServoPosition, _Servo, 2, 0
+PUB, GetServoPosition, 2, 1
+PARAM, SetRamp, Pin, 3, 0
+PARAM, SetRamp, Width, 3, 1
+PARAM, SetRamp, Delay, 3, 2
+PUB, SetRamp, 3, 3
+PARAM, Set, Pin, 4, 0
+PARAM, Set, Width, 4, 1
+PUB, Set, 4, 2

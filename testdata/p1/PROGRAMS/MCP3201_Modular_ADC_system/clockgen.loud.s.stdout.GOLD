@@ -1,0 +1,5 @@
+PARAM, start_clk, ccog, 0, 0
+PARAM, start_clk, clock, 0, 1
+PARAM, start_clk, csel, 0, 2
+PARAM, start_clk, acqp, 0, 3
+PUB, start_clk, 0, 4

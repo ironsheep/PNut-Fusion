@@ -1,0 +1,15 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, serial_rx, 31
+CON, serial_tx, 30
+CON, rftx_btn, 27
+CON, rfrx_led, 26
+CON, rftx_led, 24
+CON, rf_ce, 20
+CON, rf_cs, 19
+CON, rf_dr, 18
+CON, rf_clk, 17
+CON, rf_dat, 16
+CON, status_led, 0
+PUB, main, 0, 0
+PUB, ShowHelp, 1, 0

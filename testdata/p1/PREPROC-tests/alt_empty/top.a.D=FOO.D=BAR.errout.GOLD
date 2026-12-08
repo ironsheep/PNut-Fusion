@@ -1,0 +1,4 @@
+top.spin(13:13) : error : Expected "," or end of line
+Line:
+  total = 5 NOVALUE
+Offending Item: NOVALUE

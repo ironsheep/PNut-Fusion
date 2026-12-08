@@ -1,0 +1,218 @@
+Compiling...
+CW Keyer Sinus.spin
+|-PropellerSignalGenerator.spin
+Done.
+Program size is 856 bytes
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: BUFFERLENGTH
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: ON
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: OFF
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: SEND
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETVOLUME
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SENDONECHAR
+TYPE: 53   VALUE: 00000006 (00000005)   NAME: KEYERLOOP
+TYPE: 53   VALUE: 00000107 (00000005)   NAME: KEYONECHAR
+TYPE: 53   VALUE: 00000208 (00000005)   NAME: GETBITBYTE
+TYPE: 4F   VALUE: 00000009 (00000000)   NAME: SG
+TYPE: 51   VALUE: 0000000E (00000000)   NAME: MUTE
+TYPE: 51   VALUE: 00000010 (00000000)   NAME: SAW
+TYPE: 51   VALUE: 00000012 (00000000)   NAME: TRIANGLE
+TYPE: 51   VALUE: 00000016 (00000000)   NAME: SQUARE
+TYPE: 51   VALUE: 00000019 (00000000)   NAME: NOISE
+TYPE: 51   VALUE: 00000020 (00000000)   NAME: SINUS
+TYPE: 51   VALUE: 0000002B (00000000)   NAME: USER
+TYPE: 51   VALUE: 80000000 (00000000)   NAME: PW50
+TYPE: 51   VALUE: 40000000 (00000000)   NAME: PW25
+TYPE: 51   VALUE: 20000000 (00000000)   NAME: PW12_5
+TYPE: 51   VALUE: 20000000 (00000000)   NAME: FREQREF
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: SETWAVEFORM
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: SETFREQUENCY
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: SETPULSEWIDTH
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: SETDAMPLEVEL
+TYPE: 50   VALUE: 00000207 (00000000)   NAME: SETUSERWAVEFORM
+TYPE: 50   VALUE: 00000408 (00000000)   NAME: SETPARAMETERS
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: NEXTTOSEND
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: NEXTTOFILL
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: COG
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: CWPIN
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: CWPITCH
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: CWSPEED
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: DOTCYCLES
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: DASHCYCLES
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: GAPCYCLES
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: IDLECYCLES
+TYPE: 47   VALUE: 00000028 (00000000)   NAME: CWVOLUME
+TYPE: 47   VALUE: 0000002C (00000000)   NAME: KEYERBUSYPIN
+TYPE: 47   VALUE: 00000030 (00000000)   NAME: STACK
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: MORSEBYTE
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: TXBUFFER
+TYPE: 45   VALUE: 00000015 (00000000)   NAME: MYBYTE
+TYPE: 48   VALUE: 00000028 (00000000)   NAME: CWTABLE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PITCH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SPEED
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: VOLUME
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BUSYPIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VOL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BYTECHR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHARIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STARTBIT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CURRENTBIT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VARIABLEADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BITPOINTER
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LOCALCOPY
+
+Distilled longs: 0
+
+OBJ bytes: 915
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- DC 00 48 03 C4 01 09 01 A8 00 00 00 F2 00 00 00   ..H.............
+0010- 03 01 00 00 10 01 00 00 1A 01 00 00 2F 01 00 00   ............/...
+0020- 66 01 0C 00 B7 01 04 00 C4 01 C0 00 00 00 00 00   f...............
+0030- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0040- 00 00 00 00 00 00 00 00 00 00 00 00 00 6B 52 00   .............kR.
+0050- 89 00 28 5E 36 6D 00 2A 73 61 55 32 3F 2F 27 23   ..(^6m.*saU2?/'#
+0060- 21 20 30 38 3C 3E 78 6A 00 31 00 4C 5A 05 18 1A   ! 08<>xj.1.LZ...
+0070- 0C 02 14 0E 10 04 17 0D 14 07 06 0F 16 1D 0A 08   ................
+0080- 03 09 11 0B 19 1B 1C 00 00 00 00 00 00 05 18 1A   ................
+0090- 0C 02 14 0E 10 04 17 0D 14 07 06 0F 16 1D 0A 08   ................
+00A0- 03 09 11 0B 19 1B 1C 00 00 00 00 00 64 4D 68 51   ............dMhQ
+00B0- 6C 55 74 C9 2C 70 C9 28 37 00 35 C0 F4 37 21 54   lUt.,p.(7.5..7!T
+00C0- F4 F6 59 58 37 21 F4 5D 58 C9 20 58 37 00 F4 C9   ..YX7!.]X. X7...
+00D0- 24 01 05 02 35 45 35 41 01 4C 37 04 37 04 06 09   $...5E5A.L7.7...
+00E0- 01 01 37 04 35 35 35 06 09 08 38 06 CB 30 15 28   ..7.555...8..0.(
+00F0- 36 EC 4A 80 61 32 01 06 09 02 35 4C 3D B6 48 0A   6.J.a2....5L=.H.
+0100- 05 4A 98 36 ED 21 32 64 16 08 08 01 66 AE 80 05   .J.6.!2d....f...
+0110- 05 09 78 32 64 C9 28 01 C8 28 06 09 06 32 44 40   ..x2d.(..(...2D@
+0120- ED 38 14 FE 0A 02 04 76 64 44 38 14 F7 99 80 A9   .8.....vdD8.....
+0130- 46 2E 32 C8 2C 34 FA C8 2C 37 04 F9 F0 0A 05 36   F.2.,4..,7.....6
+0140- C8 2C 3D B6 40 44 FC 0A 07 35 C8 2C 3D B4 04 74   .,=.@D...5.,=..t
+0150- 36 C8 2C 3D B4 40 38 14 F7 98 80 A9 89 80 BD 01   6.,=.@8.........
+0160- 88 80 BD 05 07 42 2E 04 5B 32 64 94 28 89 80 A8   .....B..[2d.(...
+0170- 35 69 37 22 71 00 8B 80 A8 70 05 08 6D 68 35 FC   5i7"q....p..mh5.
+0180- 0A 0B 6C 36 FC 0A 04 36 69 04 23 04 21 01 50 06   ..l6...6i.#.!.P.
+0190- 09 04 6C 35 FC 0A 07 58 3F 91 EC 23 04 05 5C 3F   ..l5...X?..#..\?
+01A0- 91 EC 23 01 35 06 09 04 C8 20 3F 91 EC 23 37 22   ..#.5.... ?..#7"
+01B0- 35 72 02 41 C8 24 3F 91 EC 23 32 64 80 6D 6C 36   5r.A.$?..#2d.ml6
+01C0- 68 E3 E8 68 E2 33 32 00 84 01 09 00 14 01 00 00   h..h.32.........
+01D0- 48 01 00 00 56 01 00 00 59 01 00 00 64 01 00 00   H...V...Y...d...
+01E0- 67 01 00 00 6A 01 00 00 72 01 00 00 39 F0 BF A0   g...j...r...9...
+01F0- 3A F2 BF A0 3B EC BF A0 31 0C 3C 86 3C 0C E8 54   :...;...1.<.<..T
+0200- F0 73 A8 A0 39 84 BC 08 38 0C BC 80 04 72 FC 80   .s..9...8....r..
+0210- 3E 02 BC 38 36 02 BC 80 01 F4 BF A0 3D F6 BF A0   >..86.......=...
+0220- 3C 00 3C 5C 00 02 FC A0 03 00 7C 5C FD 03 BC A0   <.<\......|\....
+0230- 03 00 7C 5C FD 03 BC AC 01 02 FC 2D 36 02 BC 84   ..|\.......-6...
+0240- 03 00 7C 5C FD 7F 3C 85 37 02 BC B0 03 00 7C 5C   ..|\..<.7.....|\
+0250- 3A 02 BC A0 FD 77 3C A1 10 76 FC 30 35 76 3C 86   :....w<..v.05v<.
+0260- F1 75 A8 80 3A 74 A8 20 03 00 7C 5C FD 03 BC A0   .u..:t. ..|\....
+0270- 13 02 FC 28 32 02 3C 61 33 02 3C 62 01 02 BC B0   ...(2.<a3.<b....
+0280- 34 02 BC 68 01 02 FC 2C 01 02 BC 04 01 02 BC BC   4..h...,........
+0290- 0F 02 FC 2C 03 00 7C 5C FD 03 BC A0 41 02 BC 28   ...,..|\....A..(
+02A0- 40 02 BC 80 01 02 BC 04 10 02 FC 2C 03 00 7C 5C   @..........,..|\
+02B0- 39 84 BC 08 00 08 00 00 00 10 00 00 00 70 00 00   9............p..
+02C0- FF FF 00 00 00 00 00 80 FF FF FF 7F 00 02 00 00   ................
+02D0- 01 00 00 00 01 00 00 00 01 00 00 00 01 05 02 38   ...............8
+02E0- 0E 41 3B 1C 00 00 00 64 EA 68 38 09 E3 EA C5 81   .A;....d.h8.....
+02F0- 08 37 1B 6C EA C5 81 0C 36 68 E3 36 64 E3 EA 36   .7.l....6h.6d..6
+0300- 6C E3 EA C5 81 10 34 C7 24 43 28 36 EC 89 18 32   l.....4.$C(6...2
+0310- 88 18 0A 09 8A 18 98 36 ED 21 35 89 18 32 64 41   .......6.!5..2dA
+0320- 32 37 1C 3A 98 96 80 64 F6 F6 45 32 64 4D 32 64   27.:...d..E2dM2d
+0330- 49 32 64 51 37 24 68 ED 55 32 01 64 05 03 01 68   I2dQ7$h.U2.d...h
+0340- 05 04 01 70 05 05 01 6C 05 06 32 00 F6 42 55 46   ...p...l..2..BUF
+0350- 46 45 52 4C 45 4E 47 54 48 10 14 00 00 00 4F 4E   FERLENGTH.....ON
+0360- 10 01 00 00 00 4F 46 46 10 00 00 00 00 53 54 41   .....OFF.....STA
+0370- 52 54 05 53 54 4F 50 00 53 45 4E 44 01 53 45 54   RT.STOP.SEND.SET
+0380- 56 4F 4C 55 4D 45 01 53 45 4E 44 4F 4E 45 43 48   VOLUME.SENDONECH
+0390- 41 52 01                                          AR.
+CW Keyer Sinus.spin
+
+Copyright (c) 2014 Thierry Eggen, ON5TE
+See end of file for terms of use 
+
+The signal generator code comes thanks to Johannes Ahlebrand (see OBEX)
+
+  This CW keyer is currently in use in a Ham Radio UHF repeater.
+
+  Being a non-blocking process, it requires one COG.
+
+  Calls:
+        Start :      initializes the local parameters based on the following
+                     pin     : pin via which the CW signal is delivered as synthesized sinusoide with PWM rectangular signal
+                     pitch   : CW tone frequency in Hz
+                     speed   : approximate speed in WPM
+                     volume  : attenuator (see propellersignalgenerator)
+                     busypin : this pin is ON when the keyer is busy transmitting, may be used for flow control withe anoher COG or a LED, or ...
+                               ignored if value outside range 0..31    
+        Stop :       frees the COG and obviously stops transmission
+        Send :       places the zero-terminated ascii string into the transmission buffer
+        SetVolume :  range 5..0, 0 being maximum volume and 5 being maximum damping at approx 6 dB per step       
+
+  How it works:                                
+        When a message is received from the calling program, it is inserted into the TxBuffer and the control is sent back to the caller, provided there is enough space free
+        in the buffer. The KeyerLoop then extracts the characters from the buffer one by one and sends them to tha keyer process, at the same time
+        it frees the space in the buffer. Buffer management is done via a quasi circular buffer and two pointers NextToSend and NextToFill.
+        The pin BusyPin may be used to indicaqte to any other COG that the keyer is busy transmitting or idle (its buffer is empty), for flow control
+        purpose or anything else you want.
+        We have here a non blocking process, in our case, the repeater software doesn't need to wait until message has been sent to do something else.
+        HOWEVER, if the buffer is full, then we operate as back pressure flow control and the calling program has to wait until his last message is completely in the buffer.
+        In our case, a buffer of 20 is large enough.
+  Notes
+        - the so called "circular buffer" is not really one, but a sliding window of BufferLength size mapped on a virtual string of more than two gigabytes,
+          so overflow is theoretically possible after continuous transmission for more than 25 years at 15 wpm ...
+        - CW code is expected to be OK and has been checked, however please keep me informed if you find anything wrong  
+        - if you want to make the calls blocking until Send command fully executed, just add  "waitpeq(0, |< busypin, 0) 'Wait for busypin to go low" after the Send
+          command in the calling program
+        - another way is to remove everyting related to the circular buffer and replace the SendOneChar call in PUB Send with KeyOneChar. This may save one COG if needed.  
+
+Object "CW Keyer Sinus" Interface:
+
+PUB  start(pin, pitch, speed, volume, busypin) : 
+PUB  Stop
+PUB  send(stringptr)
+PUB  setvolume(vol)
+PUB  SendOneChar(bytechr)
+
+Program:  210 Longs
+Variable: 55 Longs
+
+_________________________________________________
+PUB  start(pin, pitch, speed, volume, busypin) : 
+
+
+_________
+PUB  Stop
+
+Stop keyer; frees a cog.
+____________________
+PUB  send(stringptr)
+
+Send zero terminated string. Parameter: stringptr - pointer to zero terminated string to send.
+___________________
+PUB  setvolume(vol)
+
+
+_________________________
+PUB  SendOneChar(bytechr)
+
+abcde  etc.
+   MIT License:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: 
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. 
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+

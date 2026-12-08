@@ -1,0 +1,16 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, _MCLR, 3
+CON, _FCLK, 4
+CON, _FDIO, 5
+CON, _HD, 1
+CON, _TAS, 2
+CON, _CRS, 3
+CON, _GS, 4
+CON, _WD, 5
+CON, _WS, 6
+CON, _LEG, 7
+CON, _SWC, 8
+CON, _ETI, 9
+CON, _X, 10
+PUB, StartApplication, 0, 0

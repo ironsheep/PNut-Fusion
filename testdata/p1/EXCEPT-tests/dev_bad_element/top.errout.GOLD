@@ -1,0 +1,4 @@
+top.spin(3:3) : error : Expected PRECOMPILE or ARCHIVE
+Line:
+  FILE "x"
+Offending Item: FILE

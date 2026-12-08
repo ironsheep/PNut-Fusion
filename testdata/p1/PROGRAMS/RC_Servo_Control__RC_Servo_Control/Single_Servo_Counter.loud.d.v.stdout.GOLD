@@ -1,0 +1,59 @@
+Compiling...
+Single_Servo_Counter.spin
+Done.
+Program size is 132 bytes
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: DEMO
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: MOVEMOTOR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: POSITION
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: STACK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LOWTIME
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PERIOD
+
+Distilled longs: 0
+
+OBJ bytes: 162
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 18 00 74 00 74 00 03 00 0C 00 00 00 42 00 08 00   ..t.t.......B...
+0010- 37 22 39 01 02 47 15 2C 3A 01 38 80 41 35 C0 3F   7"9..G.,:.8.A5.?
+0020- 91 EC 23 3A 01 AD B0 41 35 C0 3F 91 EC 23 39 9C   ..#:...A5.?..#9.
+0030- 40 41 35 C0 3F 91 EC 23 3A 02 BF 20 41 35 C0 3F   @A5.?..#:.. A5.?
+0040- 91 EC 23 04 53 32 64 3D D6 1C 37 01 38 1E 38 1A   ..#.S2d=..7.8.8.
+0050- 3E B8 64 38 05 35 3E B8 36 3F BA 35 41 35 C0 38   >.d8.5>.6?.5A5.8
+0060- 64 F6 69 3F 91 6D 40 E6 3F BC 6C 40 EC 68 EC 6D   d.i?.m@.?.l@.h.m
+0070- 6C 23 04 72 32 00 00 00 9F 5F 58 49 4E 46 52 45   l#.r2...._XINFRE
+0080- 51 10 40 4B 4C 00 5F 43 4C 4B 4D 4F 44 45 10 08   Q.@KL._CLKMODE..
+0090- 04 00 00 44 45 4D 4F 00 4D 4F 56 45 4D 4F 54 4F   ...DEMO.MOVEMOTO
+00A0- 52 01                                             R.
+Single_Servo_Counter
+Author: Gavin Garner
+November 17, 2008
+This program demonstrates how to control a single RC servomotor by dedicating a cog to output signal pulses using one of 
+its two counters. Once the "MoveMotor" program is loaded into a new cog, it continuously checks the value of the "position"
+variable in the main RAM (the value of which code running on any other cog can change at any time) and creates a steady
+stream of signal pulses with a high part that is equal to the "position" value times the clock period (1/80MHz) in length
+and a low part that is 10ms in length. (This low part may need to be changed to 20ms depending on the brand of motor being
+used, but 10ms seems to work fine for Parallax/Futaba Standard Servos and gives a quicker response time than 20ms.) With an
+80MHz system clock the servo signal's pulse resolution is 12.5ns, however, the control circuitry inside most
+analog servomotors will probably not be able to distinguish between such small changes in the signal.
+
+Object "Single_Servo_Counter" Interface:
+
+PUB  Demo
+PUB  MoveMotor(Pin)
+
+Program:  29 Longs
+Variable: 6 Longs
+
+_________
+PUB  Demo
+
+
+___________________
+PUB  MoveMotor(Pin)
+

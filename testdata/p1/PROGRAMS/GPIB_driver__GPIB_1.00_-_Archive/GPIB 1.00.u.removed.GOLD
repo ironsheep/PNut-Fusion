@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+GPIB 1.00.Init
+GPIB 1.00.clearAll
+GPIB 1.00.goLocal
+GPIB 1.00.clear
+GPIB 1.00.getAdd
+GPIB 1.00.untalk
+GPIB 1.00.unlisten
+GPIB 1.00.trigger
+GPIB 1.00.Send
+GPIB 1.00.Receive
+GPIB 1.00.checkSRQ
+GPIB 1.00.serialPoll
+GPIB 1.00.Reset
+GPIB 1.00.sendAddress
+GPIB 1.00.Tx
+GPIB 1.00.Rx
+---------------
+   16 methods removed
+    0 objects removed
+  880 bytes saved
+--------------------------

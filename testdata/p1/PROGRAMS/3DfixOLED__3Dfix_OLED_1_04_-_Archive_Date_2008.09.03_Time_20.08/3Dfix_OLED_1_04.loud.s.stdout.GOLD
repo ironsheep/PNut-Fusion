@@ -1,0 +1,23 @@
+CON, _CLKMODE, 520
+CON, _XINFREQ, 8000000
+CON, dSlow, 50
+CON, dFast, 20
+CON, GPS_RX, 31
+CON, GPS_TX, 30
+CON, GPS_BAUD, 4800
+CON, MAX_NMEA, 128
+CON, LN_3D, 0
+CON, LN_MHD, 1
+CON, LN_UTC, 2
+CON, LN_LAT, 3
+CON, LN_LON, 4
+CON, LN_SPD, 5
+CON, LN_DIR, 6
+CON, LN_DAT, 7
+CON, FD_START, 0
+PUB, Demo, 0, 0
+PARAM, ExtractRMC, field, 1, 0
+PARAM, ExtractRMC, str, 1, 1
+PARAM, ExtractRMC, dstr, 1, 2
+PUB, ExtractRMC, 1, 3
+PUB, Splash, 2, 0

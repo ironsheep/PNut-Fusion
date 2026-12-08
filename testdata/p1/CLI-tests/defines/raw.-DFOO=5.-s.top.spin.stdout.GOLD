@@ -1,0 +1,5 @@
+CON, a, 2
+CON, b, 20
+CON, c, 100
+CON, d, 200
+PUB, main, 0, 0

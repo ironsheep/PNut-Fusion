@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+Servo32v3.stop
+Servo32v3.Set
+Servo32v3.Get
+---------------
+    3 methods removed
+    0 objects removed
+   60 bytes saved
+--------------------------

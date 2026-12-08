@@ -1,0 +1,10 @@
+DongleBasic.spin
+|-BB_definitions.spin
+|-BB_i2cSpiInit.spin
+  |-BB_definitions.spin
+|-BB_massStorage.spin
+  |-BB_definitions.spin
+  |-BB_i2cSpiLdr.spin
+    |-BB_definitions.spin
+|-BB_FullDuplexSerial.spin
+  |-BB_definitions.spin

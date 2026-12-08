@@ -1,0 +1,4 @@
+top.spin:5: warning: redefining `TWO'
+top.spin:8: warning: #warning:  warn text here
+top.spin:9: warning: #warning:  warning text here
+top.spin:10: info: #info:  info text here

@@ -1,0 +1,578 @@
+Compiling...
+I2C PASM driver v1.8od.spin
+Done.
+Program size is 1616 bytes
+TYPE: 43   VALUE: 00000050 (00000000)   NAME: EEPROM
+TYPE: 43   VALUE: 00000068 (00000000)   NAME: RTC
+TYPE: 43   VALUE: 0000001D (00000000)   NAME: ACC
+TYPE: 43   VALUE: 00000069 (00000000)   NAME: GYRO
+TYPE: 43   VALUE: 00000076 (00000000)   NAME: ALT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _WRITE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: _READ
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: _ARBITRARY
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _LITTLE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _BIG
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _BYTE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: _WORD
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: _LONG
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000603 (00000004)   NAME: WRITE
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: WRITEBYTE
+TYPE: 53   VALUE: 00000405 (00000004)   NAME: WRITEBYTES
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: WRITEWORDL
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: WRITEWORDB
+TYPE: 53   VALUE: 00000408 (00000004)   NAME: WRITEWORDSL
+TYPE: 53   VALUE: 00000409 (00000004)   NAME: WRITEWORDSB
+TYPE: 53   VALUE: 0000030A (00000004)   NAME: WRITELONGL
+TYPE: 53   VALUE: 0000030B (00000004)   NAME: WRITELONGB
+TYPE: 53   VALUE: 0000040C (00000004)   NAME: WRITELONGSL
+TYPE: 53   VALUE: 0000040D (00000004)   NAME: WRITELONGSB
+TYPE: 53   VALUE: 0000060E (00000004)   NAME: READ
+TYPE: 53   VALUE: 0000020F (00000004)   NAME: READBYTE
+TYPE: 53   VALUE: 00000410 (00000004)   NAME: READBYTES
+TYPE: 53   VALUE: 00000211 (00000004)   NAME: READWORDL
+TYPE: 53   VALUE: 00000212 (00000004)   NAME: READWORDB
+TYPE: 53   VALUE: 00000413 (00000004)   NAME: READWORDSL
+TYPE: 53   VALUE: 00000414 (00000004)   NAME: READWORDSB
+TYPE: 53   VALUE: 00000215 (00000004)   NAME: READLONGL
+TYPE: 53   VALUE: 00000216 (00000004)   NAME: READLONGB
+TYPE: 53   VALUE: 00000417 (00000004)   NAME: READLONGSL
+TYPE: 53   VALUE: 00000418 (00000004)   NAME: READLONGSB
+TYPE: 53   VALUE: 00000419 (00000004)   NAME: ARBITRARY
+TYPE: 53   VALUE: 0000021A (00000004)   NAME: COMMAND
+TYPE: 53   VALUE: 0000011B (00000004)   NAME: READNEXT
+TYPE: 53   VALUE: 0000001C (00000005)   NAME: WAIT_FOR_READY
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: BIT_TICKS
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PARAMETERS
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: SCL_PIN
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: SDA_PIN
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 00000074 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000088 (00000014)   NAME: LOOP
+TYPE: 4A   VALUE: 000000C4 (00000050)   NAME: TWIDDLE
+TYPE: 4A   VALUE: 000000D8 (00000064)   NAME: MAIN
+TYPE: 4A   VALUE: 000000F8 (00000084)   NAME: JUMP_TABLE
+TYPE: 4A   VALUE: 00000108 (00000094)   NAME: SEND
+TYPE: 4A   VALUE: 00000124 (000000b0)   NAME: COUNT_LOOP
+TYPE: 4A   VALUE: 00000150 (000000dc)   NAME: SIZE_LOOP
+TYPE: 4A   VALUE: 00000174 (00000100)   NAME: RECEIVE
+TYPE: 4A   VALUE: 000001A8 (00000134)   NAME: COUNT_LOOP
+TYPE: 4A   VALUE: 000001AC (00000138)   NAME: SIZE_LOOP
+TYPE: 4A   VALUE: 000001EC (00000178)   NAME: LOWER
+TYPE: 4A   VALUE: 00000208 (00000194)   NAME: EDGE_CASE
+TYPE: 4A   VALUE: 00000220 (000001ac)   NAME: ACK_POLL
+TYPE: 4A   VALUE: 0000024C (000001d8)   NAME: ARB_WRITE_LOOP
+TYPE: 4A   VALUE: 0000025C (000001e8)   NAME: ARB_READ
+TYPE: 4A   VALUE: 0000026C (000001f8)   NAME: ARB_READ_LOOP
+TYPE: 4A   VALUE: 00000288 (00000214)   NAME: ARB_END
+TYPE: 4A   VALUE: 00000290 (0000021c)   NAME: SEND_START
+TYPE: 4A   VALUE: 00000298 (00000224)   NAME: LOOP
+TYPE: 4A   VALUE: 000002DC (00000268)   NAME: SEND_START_RET
+TYPE: 4A   VALUE: 000002E0 (0000026c)   NAME: I2C_START
+TYPE: 4A   VALUE: 00000308 (00000294)   NAME: I2C_START_RET
+TYPE: 4A   VALUE: 0000030C (00000298)   NAME: I2C_WRITE
+TYPE: 4A   VALUE: 0000031C (000002a8)   NAME: LOOP
+TYPE: 4A   VALUE: 00000344 (000002d0)   NAME: READ_ACK_OR_NAK
+TYPE: 4A   VALUE: 00000368 (000002f4)   NAME: I2C_WRITE_RET
+TYPE: 4A   VALUE: 0000036C (000002f8)   NAME: I2C_READ
+TYPE: 4A   VALUE: 00000378 (00000304)   NAME: LOOP
+
+TYPE: 4A   VALUE: 000003A4 (00000330)   NAME: I2C_READ_RET
+TYPE: 4A   VALUE: 000003A8 (00000334)   NAME: I2C_ACK
+TYPE: 4A   VALUE: 000003CC (00000358)   NAME: I2C_ACK_RET
+TYPE: 4A   VALUE: 000003D0 (0000035c)   NAME: I2C_NAK
+TYPE: 4A   VALUE: 000003F4 (00000380)   NAME: I2C_NAK_RET
+TYPE: 4A   VALUE: 000003F8 (00000384)   NAME: I2C_STOP
+TYPE: 4A   VALUE: 00000424 (000003b0)   NAME: I2C_STOP_RET
+TYPE: 4A   VALUE: 00000428 (000003b4)   NAME: NO_RESPONSE
+TYPE: 4A   VALUE: 00000434 (000003c0)   NAME: CHECK_STRETCH
+TYPE: 4A   VALUE: 00000458 (000003e4)   NAME: CHECK_STRETCH_RET
+TYPE: 4A   VALUE: 0000045C (000003e8)   NAME: _10MS
+TYPE: 4A   VALUE: 00000460 (000003ec)   NAME: D1
+TYPE: 4B   VALUE: 00000464 (000003f0)   NAME: COMMAND_ADDRESS
+TYPE: 4B   VALUE: 00000464 (000003f4)   NAME: DEVICE_ADDRESS
+TYPE: 4B   VALUE: 00000464 (000003f8)   NAME: REGISTER_ADDRESS
+TYPE: 4B   VALUE: 00000464 (000003fc)   NAME: DATA_ADDRESS
+TYPE: 4B   VALUE: 00000464 (00000400)   NAME: COUNT_ADDRESS
+TYPE: 4B   VALUE: 00000464 (00000404)   NAME: ORDER_ADDRESS
+TYPE: 4B   VALUE: 00000464 (00000408)   NAME: SIZE_ADDRESS
+TYPE: 4B   VALUE: 00000464 (0000040c)   NAME: COMMAND_BYTE
+TYPE: 4B   VALUE: 00000464 (00000410)   NAME: DEVICE_BYTE
+TYPE: 4B   VALUE: 00000464 (00000414)   NAME: COUNT
+TYPE: 4B   VALUE: 00000464 (00000418)   NAME: ORDER
+TYPE: 4B   VALUE: 00000464 (0000041c)   NAME: SIZE
+TYPE: 4B   VALUE: 00000464 (00000420)   NAME: LOOP_COUNTER
+TYPE: 4B   VALUE: 00000464 (00000424)   NAME: SCL_MASK
+TYPE: 4B   VALUE: 00000464 (00000428)   NAME: SDA_MASK
+TYPE: 4B   VALUE: 00000464 (0000042c)   NAME: BIT_DELAY
+TYPE: 4B   VALUE: 00000464 (00000430)   NAME: DELAY_TARGET
+TYPE: 4B   VALUE: 00000464 (00000434)   NAME: BIT_COUNTER
+TYPE: 4B   VALUE: 00000464 (00000438)   NAME: I2C_DATA
+TYPE: 4B   VALUE: 00000464 (0000043c)   NAME: T1
+TYPE: 4B   VALUE: 00000464 (00000440)   NAME: T2
+TYPE: 4B   VALUE: 00000464 (00000444)   NAME: TIMEOUT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLK_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA_PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BITRATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ENDIAN
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ENDIAN
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTERADDRESS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: OUT_ADDRESS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OUT_COUNT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: IN_ADDRESS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: IN_COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COMM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEID
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: TEMP
+
+Distilled longs: 0
+
+OBJ bytes: 2001
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 24 00 40 06 40 06 1D 00 64 04 00 00 81 04 00 00   $.@.@...d.......
+0010- 8C 04 00 00 B7 04 00 00 C2 04 00 00 CD 04 00 00   ................
+0020- D9 04 00 00 E5 04 00 00 F1 04 00 00 FD 04 00 00   ................
+0030- 09 05 00 00 15 05 00 00 21 05 00 00 2D 05 00 00   ........!...-...
+0040- 5A 05 00 00 65 05 00 00 73 05 00 00 7F 05 00 00   Z...e...s.......
+0050- 8B 05 00 00 9A 05 00 00 A9 05 00 00 B5 05 00 00   ................
+0060- C1 05 00 00 D0 05 00 00 DF 05 00 00 06 06 04 00   ................
+0070- 19 06 00 00 27 06 00 00 F0 1F BE A0 0F 17 BE 08   ....'...........
+0080- 04 1E FE 80 FC 0A FC 54 07 10 FE A0 0F 01 BC A0   .......T........
+0090- 04 1E FE 80 FB 0A BC 80 05 10 FE E4 0F 21 BE 00   .............!..
+00A0- 01 12 FE A0 10 13 BE 2C 01 1E FE 80 0F 21 BE 00   .......,.....!..
+00B0- 01 14 FE A0 10 15 BE 2C F2 15 3E 62 19 00 54 5C   .......,..>b..T\
+00C0- 0B 19 BE A0 F1 19 BE 80 0B 19 BE F8 0B 19 BE F8   ................
+00D0- 09 ED BF 6C F2 15 3E 62 14 00 68 5C 09 ED BF 64   ...l..>b..h\...d
+00E0- FC 06 BE 02 19 00 68 5C FF 06 7E 86 19 00 68 5C   ......h\..~...h\
+00F0- FD 08 BE 08 03 1F BE A0 21 1E FE 80 0F 01 3C 5C   ........!.....<\
+0100- 25 00 7C 5C 40 00 7C 5C 65 00 7C 5C 00 0B BE 08   %.|\@.|\e.|\....
+0110- 02 0F BE 08 01 0D BE 08 01 0A 7E 86 FF 20 AA A0   ..........~.. ..
+0120- FF 20 96 08 87 34 FD 5C 07 11 BE A0 02 0E 7E 87   . ...4.\......~.
+0130- 10 1D 86 08 10 1D AA 04 10 1D B2 00 00 0C 7E 86   ..............~.
+0140- 37 00 68 5C 07 1F BE A0 01 1E FE 84 03 1E FE 2C   7.h\...........,
+0150- 0F 1D BE 20 A6 7A FD 5C 01 0C 7E 86 08 1C EA 24   ... .z.\..~....$
+0160- 08 1C D6 20 37 10 FE E4 07 21 BE 80 2C 0A FE E4   ... 7....!..,...
+0170- E1 D8 FD 5C 19 00 7C 5C 00 0B BE 08 02 0F BE 08   ...\..|\........
+0180- 01 0E 7E 86 01 0D 96 08 01 0C EA A0 01 0A 7E 86   ..~...........~.
+0190- FF 20 AA A0 FF 20 96 08 87 34 FD 5C 9B 4A FD 5C   . ... ...4.\.J.\
+01A0- 04 1D BE A0 01 1C FE 68 A6 7A FD 5C 07 11 BE A0   .......h.z.\....
+01B0- BE 98 FD 5C 00 0C 7E 86 10 1C EA 24 01 10 FE 86   ...\..~....$....
+01C0- CD AC D5 5C 4E 00 54 5C 01 0E 7E 86 10 1D 2A 00   ...\N.T\..~...*.
+01D0- 5E 00 68 5C 01 0C 7E 85 02 0E 7E 86 08 1C E2 20   ^.h\..~...~.... 
+01E0- 10 1D 2A 04 5E 00 68 5C 08 1C F2 24 10 1D 3E 08   ..*.^.h\...$..>.
+01F0- 07 21 BE 80 01 0A FE 86 CD AC D5 5C 4D 00 54 5C   .!.........\M.T\
+0200- D7 C0 FD 5C E1 D8 FD 5C 19 00 7C 5C 00 11 BE 08   ...\...\..|\....
+0210- 08 10 FE 2A 7A 00 68 5C FE 20 BE 08 FA 22 BE A0   ...*z.h\. ..."..
+0220- F1 23 BE 80 11 1F BE A0 F1 1F BE 84 00 1E 7E C1   .#............~.
+0230- ED 00 70 5C 9B 4A FD 5C 10 1D BE 00 A6 7A FD 5C   ..p\.J.\.....z.\
+0240- 6B 00 70 5C 01 10 FE 86 7A 00 68 5C 01 20 FE 80   k.p\....z.h\. ..
+0250- 10 1D BE 00 A6 7A FD 5C 01 20 FE 80 76 10 CE E4   .....z.\. ..v...
+0260- 00 11 BE 08 FF 10 FE 62 85 00 68 5C FF 20 BE 08   .......b..h\. ..
+0270- BE 98 FD 5C 10 1D 3E 00 01 20 FE 80 01 10 FE 86   ...\..>.. ......
+0280- CD AC D5 5C 7E 00 54 5C D7 C0 FD 5C E1 D8 FD 5C   ...\~.T\...\...\
+0290- 19 00 7C 5C FA 22 BE A0 F1 23 BE 80 11 1F BE A0   ..|\."...#......
+02A0- F1 1F BE 84 00 1E 7E C1 ED 00 70 5C 04 1D BE A0   ......~...p\....
+02B0- 9B 4A FD 5C A6 7A FD 5C 89 00 70 5C 04 1F BE A0   .J.\.z.\..p\....
+02C0- F0 1E FE 60 A0 1E 7E 86 FE 1C AA 04 08 1C EA 28   ...`..~........(
+02D0- A6 7A E9 5C FE 1C BE 04 A6 7A FD 5C 89 00 70 5C   .z.\.....z.\..p\
+02E0- 00 00 7C 5C 0B 19 BE A0 F1 19 BE 80 0A ED BF 64   ..|\...........d
+02F0- 09 ED BF 64 0B 19 BE F8 0B 19 BE F8 0A ED BF 68   ...d...........h
+0300- 0B 19 BE F8 09 ED BF 68 0B 19 BE F8 00 00 7C 5C   .......h......|\
+0310- 08 1A FE A0 18 1C FE 24 0B 19 BE A0 F1 19 BE 80   .......$........
+0320- 01 1C FE 25 0A ED BF 74 0B 19 BE F8 09 ED BF 64   ...%...t.......d
+0330- F0 F2 FD 5C 0B 19 BE F8 0B 19 BE F8 09 ED BF 68   ...\...........h
+0340- 0B 19 BE F8 AA 1A FE E4 0A ED BF 64 0B 19 BE F8   ...........d....
+0350- 09 ED BF 64 F0 F2 FD 5C 0B 19 BE F8 F2 15 3E 61   ...d...\......>a
+0360- 0B 19 BE F8 09 ED BF 68 0B 19 BE F8 00 00 7C 5C   .......h......|\
+0370- 08 1A FE A0 0B 19 BE A0 F1 19 BE 80 0A ED BF 64   ...............d
+0380- 0B 19 BE F8 09 ED BF 64 0B 19 BE F8 F0 F2 FD 5C   .......d.......\
+0390- F2 15 3E 61 01 1C FE 34 0B 19 BE F8 09 ED BF 68   ..>a...4.......h
+03A0- 0B 19 BE F8 C1 1A FE E4 00 00 7C 5C 0B 19 BE A0   ..........|\....
+03B0- F1 19 BE 80 0A ED BF 68 0B 19 BE F8 09 ED BF 64   .......h.......d
+03C0- 0B 19 BE F8 0B 19 BE F8 09 ED BF 68 0B 19 BE F8   ...........h....
+03D0- 00 00 7C 5C 0B 19 BE A0 F1 19 BE 80 0A ED BF 64   ..|\...........d
+03E0- 0B 19 BE F8 09 ED BF 64 0B 19 BE F8 0B 19 BE F8   .......d........
+03F0- 09 ED BF 68 0B 19 BE F8 00 00 7C 5C 0B 19 BE A0   ...h......|\....
+0400- F1 19 BE 80 0A ED BF 68 0B 19 BE F8 09 ED BF 64   .......h.......d
+0410- 0B 19 BE F8 0A ED BF 64 0B 19 BE F8 0B 19 BE F8   .......d........
+0420- FF 1E FE A0 FC 1E 3E 00 00 00 7C 5C 00 1E FE A0   ......>...|\....
+0430- FC 1E 3E 00 19 00 7C 5C F2 13 3E 61 F9 00 30 5C   ..>...|\..>a..0\
+0440- 0C 1F BE A0 F1 1F BE 84 00 1E 7E C1 F0 00 4C 5C   ..........~...L\
+0450- 09 13 3E F0 0B 19 BE A0 F1 19 BE 80 00 00 7C 5C   ..>...........|\
+0460- 00 35 0C 00 00 02 00 00 01 05 02 64 89 20 68 89   .5.........d. h.
+0470- 21 35 C0 6C 37 01 F4 F6 41 34 C7 74 43 28 36 EC   !5.l7...A4.tC(6.
+0480- 8A 22 80 61 32 88 22 0A 06 8A 22 98 36 ED 21 32   .".a2."...".6.!2
+0490- 64 36 E3 36 D9 04 68 37 00 D9 04 6C 37 21 D9 04   d6.6..h7...l7!..
+04A0- 70 37 01 D9 04 74 38 05 D9 04 78 38 06 D9 04 36   p7...t8...x8...6
+04B0- 35 D9 04 01 05 1C 35 D8 04 33 32 00 64 68 6C 36   5.....5..32.dhl6
+04C0- 35 36 05 03 33 32 00 64 68 6C 70 35 36 05 03 33   56..32.dhlp56..3
+04D0- 32 00 64 68 6C 36 35 37 00 05 03 33 32 00 64 68   2.dhl657...32.dh
+04E0- 6C 36 36 37 00 05 03 33 32 00 64 68 6C 70 35 37   l667...32.dhlp57
+04F0- 00 05 03 33 32 00 64 68 6C 70 36 37 00 05 03 33   ...32.dhlp67...3
+0500- 32 00 64 68 6C 36 35 37 01 05 03 33 32 00 64 68   2.dhl657...32.dh
+0510- 6C 36 36 37 01 05 03 33 32 00 64 68 6C 70 35 37   l667...32.dhlp57
+0520- 01 05 03 33 32 00 64 68 6C 70 36 37 01 05 03 33   ...32.dhlp67...3
+0530- 32 64 36 E3 36 D9 04 68 37 00 D9 04 6C 37 21 D9   2d6.6..h7...l7!.
+0540- 04 70 37 01 D9 04 74 38 05 D9 04 78 38 06 D9 04   .p7...t8...x8...
+0550- 37 00 35 D9 04 01 05 1C 37 21 D8 04 33 32 00 64   7.5.....7!..32.d
+0560- 68 35 36 35 36 05 0E 33 32 01 64 68 6C 70 35 36   h5656..32.dhlp56
+0570- 05 0E 35 D8 04 33 32 00 64 68 35 36 35 37 00 05   ..5..32.dh5657..
+0580- 0E 33 32 00 64 68 35 36 36 37 00 05 0E 33 32 01   .32.dh5667...32.
+0590- 64 68 6C 70 35 37 00 05 0E 35 D8 04 33 32 01 64   dhlp57...5..32.d
+05A0- 68 6C 70 36 37 00 05 0E 35 D8 04 33 32 00 64 68   hlp67...5..32.dh
+05B0- 35 36 35 37 01 05 0E 33 32 00 64 68 35 36 36 37   5657...32.dh5667
+05C0- 01 05 0E 33 32 01 64 68 6C 70 35 37 01 05 0E 35   ...32.dhlp57...5
+05D0- D8 04 33 32 01 64 68 6C 70 36 37 01 05 0E 35 D8   ..32.dhlp67...5.
+05E0- 04 33 32 64 37 00 D9 04 6C 37 21 D9 04 68 37 27   .32d7...l7!..h7'
+05F0- E8 37 02 E3 70 37 27 E8 EA 37 01 D9 04 37 21 35   .7..p7'..7...7!5
+0600- D9 04 01 05 1C 35 D8 04 33 32 68 37 02 E3 64 36   .....5..32h7..d6
+0610- E3 EA 6D 00 6F 37 00 35 35 05 19 33 32 64 36 E3   ..m.o7.55..32d6.
+0620- 36 EA 61 01 63 36 63 36 05 19 32 35 D8 04 37 27   6.a.c6c6..25..7'
+0630- FC 0A 02 34 33 35 D8 04 35 FC 0A 02 35 33 04 6B   ...435..5...53.k
+0640- 32 00 00 00 47 45 45 50 52 4F 4D 10 50 00 00 00   2...GEEPROM.P...
+0650- 52 54 43 10 68 00 00 00 41 43 43 10 1D 00 00 00   RTC.h...ACC.....
+0660- 47 59 52 4F 10 69 00 00 00 41 4C 54 10 76 00 00   GYRO.i...ALT.v..
+0670- 00 5F 57 52 49 54 45 10 01 00 00 00 5F 52 45 41   ._WRITE....._REA
+0680- 44 10 02 00 00 00 5F 41 52 42 49 54 52 41 52 59   D....._ARBITRARY
+0690- 10 03 00 00 00 5F 4C 49 54 54 4C 45 10 00 00 00   ....._LITTLE....
+06A0- 00 5F 42 49 47 10 01 00 00 00 5F 42 59 54 45 10   ._BIG....._BYTE.
+06B0- 01 00 00 00 5F 57 4F 52 44 10 02 00 00 00 5F 4C   ...._WORD....._L
+06C0- 4F 4E 47 10 04 00 00 00 53 54 41 52 54 03 53 54   ONG.....START.ST
+06D0- 4F 50 00 57 52 49 54 45 06 57 52 49 54 45 42 59   OP.WRITE.WRITEBY
+06E0- 54 45 03 57 52 49 54 45 42 59 54 45 53 04 57 52   TE.WRITEBYTES.WR
+06F0- 49 54 45 57 4F 52 44 4C 03 57 52 49 54 45 57 4F   ITEWORDL.WRITEWO
+0700- 52 44 42 03 57 52 49 54 45 57 4F 52 44 53 4C 04   RDB.WRITEWORDSL.
+0710- 57 52 49 54 45 57 4F 52 44 53 42 04 57 52 49 54   WRITEWORDSB.WRIT
+0720- 45 4C 4F 4E 47 4C 03 57 52 49 54 45 4C 4F 4E 47   ELONGL.WRITELONG
+0730- 42 03 57 52 49 54 45 4C 4F 4E 47 53 4C 04 57 52   B.WRITELONGSL.WR
+0740- 49 54 45 4C 4F 4E 47 53 42 04 52 45 41 44 06 52   ITELONGSB.READ.R
+0750- 45 41 44 42 59 54 45 02 52 45 41 44 42 59 54 45   EADBYTE.READBYTE
+0760- 53 04 52 45 41 44 57 4F 52 44 4C 02 52 45 41 44   S.READWORDL.READ
+0770- 57 4F 52 44 42 02 52 45 41 44 57 4F 52 44 53 4C   WORDB.READWORDSL
+0780- 04 52 45 41 44 57 4F 52 44 53 42 04 52 45 41 44   .READWORDSB.READ
+0790- 4C 4F 4E 47 4C 02 52 45 41 44 4C 4F 4E 47 42 02   LONGL.READLONGB.
+07A0- 52 45 41 44 4C 4F 4E 47 53 4C 04 52 45 41 44 4C   READLONGSL.READL
+07B0- 4F 4E 47 53 42 04 41 52 42 49 54 52 41 52 59 04   ONGSB.ARBITRARY.
+07C0- 43 4F 4D 4D 41 4E 44 02 52 45 41 44 4E 45 58 54   COMMAND.READNEXT
+07D0- 01                                                .
+Ÿ
+  ‘ I2C open-drain PASM driver          1.8od‘      This routine requires the use of pull-up resistors on the SCL and SDA lines
+  ‘ Author: Chris Gadd                       ‘      - Does not work with the EEPROM on the demo board, which only has a pull-up on SDA
+  ‘ Copyright (c) 2014 Chris Gadd            ‘      - This version supports clock stretching - limits the bitrate to just over 400Kbps
+  ‘ See end of file for terms of use.        ‘         Commenting out the 3 calls to check_stretch allows operation up to 1Mbps
+  œ
+
+  PUB methods:
+    start(SCL,SDA,BITRATE)                                            ' Start the I2C driver 
+    stop
+    write(DeviceID,RegisterAddress,SourceAddress,Number,Endian,Size)  ' Master method for all writes
+     writeByte   (DeviceID,RegisterAddress,Data)                      '  Write a single byte
+     writeWordL             "                                         '  Write a single little-endian word
+     writeWordB             "                                         '  Write a single big-endian word
+     writeLongL             "                                         '  Write a single little-endinal long
+     writeLongB             "                                         '  write a single big-endian long
+     writeBytes  (DeviceID,RegisterAddress,SourceAddress,Number)      '  Write many bytes
+     writeWordsL            "                                         '  Write many little-endian words
+     writeWordsB            "                                         '  Write many big-endian words
+     writeLongsL            "                                         '  Write many little-endian longs
+     writeLongsB            "                                         '  Write many big-endian longs
+    read(DeviceID,RegisterAddress,DestAddress,Number,Endian,Size)     ' Master method for all reads
+     readByte    (DeviceID,RegisterAddress)                           '  Read a single byte
+     readWordL              "                                         '  Read a single little-endian word 
+     readWordB              "                                         '  Read a single big-endian word    
+     readLongL              "                                         '  Read a single little-endinal long
+     readLongB              "                                         '  Read a single big-endian long
+     readBytes   (DeviceID,RegisterAddress,DestAddress,Number)        '  Read many bytes                         
+     readWordsL             "                                         '  Read many little-endian words           
+     readWordsB             "                                         '  Read many big-endian words              
+     readLongsL             "                                         '  Read many little-endian longs           
+     readLongsB             "                                         '  Read many big-endian longs              
+
+    arbitrary(Out_address,Out_count,In_address,In_count)              ' General purpose method for edge-cases - bytes are sent exactly as they're entered into the out_buffer
+     readNext(DeviceID)                                               '  Sends the deviceID with the read bit set, and returns 1 byte
+     command(DeviceID,command)                                        '  Pressure sensors take single byte instructions
+     
+    This routine performs ACK polling to determine when a device is ready.
+    Routine will abort a transmission if no ACK is received within 10ms of polling - prevents I2C routine from stalling if a device becomes disconnected
+    No other ACK testing is performed                                                                           Ÿ
+    All methods except single reads return true if the operation was successful, false if no response           ‘ if not I2C.writeByte(EEPROM,$0123,$01)   ‘
+     -single reads return the requested value                                                                   ‘   FDS.str(string("EEPROM not present"))  ‘
+                                                                                                                œ
+    This routine automatically uses two bytes when addressing an EEPROM.  The EEPROM is the only device, so far discovered, that uses two-byte addresses.
+                 
+'----------------------------------------------------------------------------------------------------------------------
+  This object uses a four step count for every bit sent.
+    T0 - Put bit to be sent on the SDA pin if writing, float if reading data or Ack/NAK
+    T1 - Float SCL pin (already floating on start)
+    T2 - Sample SDA pin if reading data or Ack/NAK, or set/release SDA pin for start/stop 
+    T3 - Pull SCL pin low (except on stop)
+
+        ŸStart—Bit 1—Bit 0—Ack(r)—Start—Read—Ack(t)—Read—NAK—Stop         
+    SCL ††††††…‚†††…‚†††…‚†††…‚†††…‚†††…‚†††…‚†††…‚†††…‚††††††         
+    SDA ††††…‚†††††††…„†††…„„†††††††…‚††††  
+        0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3    
+                                                                                           
+                                    sample          sample          sample                 
+
+Object "I2C PASM driver v1.8od" Interface:
+
+PUB  start(clk_pin, data_pin, bitrate) : 
+PUB  stop
+PUB  write(deviceID, registerAddress, dataAddress, number, endian, type)
+PUB  writeByte(deviceID, registerAddress, data)
+PUB  writeBytes(deviceID, registerAddress, dataAddress, number)
+PUB  writeWordL(deviceID, registerAddress, data)
+PUB  writeWordB(deviceID, registerAddress, data)
+PUB  writeWordsL(deviceID, registerAddress, dataAddress, number)
+PUB  writeWordsB(deviceID, registerAddress, dataAddress, number)
+PUB  writeLongL(deviceID, registerAddress, data)
+PUB  writeLongB(deviceID, registerAddress, data)
+PUB  writeLongsL(deviceID, registerAddress, dataAddress, number)
+PUB  writeLongsB(deviceID, registerAddress, dataAddress, number)
+PUB  read(deviceID, registerAddress, dataAddress, number, endian, type)
+PUB  readByte(deviceID, registerAddress)
+PUB  readBytes(deviceID, registerAddress, dataAddress, number)
+PUB  readWordL(deviceID, registerAddress)
+PUB  readWordB(deviceID, registerAddress)
+PUB  readWordsL(deviceID, registerAddress, dataAddress, number)
+PUB  readWordsB(deviceID, registerAddress, dataAddress, number)
+PUB  readLongL(deviceID, registerAddress)
+PUB  readLongB(deviceID, registerAddress)
+PUB  readLongsL(deviceID, registerAddress, dataAddress, number)
+PUB  readLongsB(deviceID, registerAddress, dataAddress, number)
+PUB  arbitrary(Out_address, Out_count, In_address, In_count)
+PUB  command(deviceID, comm)
+PUB  readNext(deviceID) : 
+
+Program:  400 Longs
+Variable: 9 Longs
+
+_________________________________________
+PUB  start(clk_pin, data_pin, bitrate) : 
+
+
+_________
+PUB  stop
+
+
+________________________________________________________________________
+PUB  write(deviceID, registerAddress, dataAddress, number, endian, type)
+
+ Write any number of big or little-endian bytes, words, or longs
+
+_______________________________________________
+PUB  writeByte(deviceID, registerAddress, data)
+
+ Write a single byte from an immediate value
+
+_______________________________________________________________
+PUB  writeBytes(deviceID, registerAddress, dataAddress, number)
+
+ Write many bytes from an array
+
+________________________________________________
+PUB  writeWordL(deviceID, registerAddress, data)
+
+ Write a single little-endian word      
+
+________________________________________________
+PUB  writeWordB(deviceID, registerAddress, data)
+
+ Write a single big-endian word         
+
+________________________________________________________________
+PUB  writeWordsL(deviceID, registerAddress, dataAddress, number)
+
+ Write many little-endian words         
+
+________________________________________________________________
+PUB  writeWordsB(deviceID, registerAddress, dataAddress, number)
+
+ Write many big-endian words            
+
+________________________________________________
+PUB  writeLongL(deviceID, registerAddress, data)
+
+ Write a single little-endian long      
+
+________________________________________________
+PUB  writeLongB(deviceID, registerAddress, data)
+
+ Write a single big-endian long         
+
+________________________________________________________________
+PUB  writeLongsL(deviceID, registerAddress, dataAddress, number)
+
+ Write many little-endian longs         
+
+________________________________________________________________
+PUB  writeLongsB(deviceID, registerAddress, dataAddress, number)
+
+ Write many big-endian longs            
+
+_______________________________________________________________________
+PUB  read(deviceID, registerAddress, dataAddress, number, endian, type)
+
+ Read any number of big or little-endian bytes, words, or longs
+
+________________________________________
+PUB  readByte(deviceID, registerAddress)
+
+ Read a single byte and return an immediate result
+
+______________________________________________________________
+PUB  readBytes(deviceID, registerAddress, dataAddress, number)
+
+ Read many bytes and store in an array
+
+_________________________________________
+PUB  readWordL(deviceID, registerAddress)
+
+ Read a single little-endian word
+
+_________________________________________
+PUB  readWordB(deviceID, registerAddress)
+
+ Read a single big-endian word
+
+_______________________________________________________________
+PUB  readWordsL(deviceID, registerAddress, dataAddress, number)
+
+ Read many little-endian words
+
+_______________________________________________________________
+PUB  readWordsB(deviceID, registerAddress, dataAddress, number)
+
+ Read many big-endian words
+
+_________________________________________
+PUB  readLongL(deviceID, registerAddress)
+
+ Read a single little-endian long
+
+_________________________________________
+PUB  readLongB(deviceID, registerAddress)
+
+ Read a single big-endian long
+
+_______________________________________________________________
+PUB  readLongsL(deviceID, registerAddress, dataAddress, number)
+
+ Read many little-endian longs
+
+_______________________________________________________________
+PUB  readLongsB(deviceID, registerAddress, dataAddress, number)
+
+ Read many big-endian longs
+
+____________________________________________________________
+PUB  arbitrary(Out_address, Out_count, In_address, In_count)
+
+ Sends bytes exactly as they're entered into the out_address array 
+
+____________________________
+PUB  command(deviceID, comm)
+
+ Write the deviceID and a single command byte.  Specifically used in pressures sensors
+
+__________________________
+PUB  readNext(deviceID) : 
+
+ Read the next byte.  Sends the Device ID with read bit set
+ returns true when ready, false if no response in 10ms
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

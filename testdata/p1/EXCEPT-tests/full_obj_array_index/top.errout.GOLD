@@ -1,0 +1,4 @@
+top.spin(6:10) : error : Object exceeds 128k (before distilling)
+Line:
+  x := o[1].m(y)
+Offending Item: 1

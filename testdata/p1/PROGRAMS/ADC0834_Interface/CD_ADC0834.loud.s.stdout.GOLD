@@ -1,0 +1,8 @@
+CON, AD0, 3
+CON, AD1, 7
+CON, AD2, 11
+CON, AD3, 15
+PARAM, start, pin_, 0, 0
+PUB, start, 0, 1
+PARAM, GetADC, chan, 1, 0
+PUB, GetADC, 1, 1

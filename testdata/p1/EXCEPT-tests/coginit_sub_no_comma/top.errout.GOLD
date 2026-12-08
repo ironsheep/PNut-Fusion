@@ -1,0 +1,4 @@
+top.spin(2:20) : error : Expected ","
+Line:
+  coginit(1, worker)
+Offending Item: )

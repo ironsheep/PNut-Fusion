@@ -1,0 +1,11 @@
+CON, _clkmode, 1032
+CON, _clkfreq, 80000000
+CON, CS, 3
+CON, DI, 2
+CON, CLK, 1
+CON, D0, 0
+CON, rxpin, 24
+CON, txpin, -1
+CON, baudrate, 19200
+PUB, start, 0, 0
+PUB, InitClock, 1, 0

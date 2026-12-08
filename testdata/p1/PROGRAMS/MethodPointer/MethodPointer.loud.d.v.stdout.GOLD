@@ -1,0 +1,266 @@
+Compiling...
+MethodPointer.spin
+Done.
+Program size is 644 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: INITIALIZE
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: DUMMY
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: SETMETHODPTR
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETMETHODPTREX
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: CALLMETHOD0
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: CALLMETHOD1
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: CALLMETHOD2
+TYPE: 53   VALUE: 00000408 (00000004)   NAME: CALLMETHOD3
+TYPE: 53   VALUE: 00000509 (00000004)   NAME: CALLMETHOD4
+TYPE: 53   VALUE: 0000060A (00000004)   NAME: CALLMETHOD5
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: WRITEOPS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: METHODSTRUCT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OBJNUM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: METHNUM
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: PBASE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VBASE
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: DOFFSET
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: PCURR
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OBJNUM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: METHNUM
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: PBASE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VBASE
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: DOFFSET
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: PCURR
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000028 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 0000002C (00000000)   NAME: OPCODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ARG1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ARG1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ARG2
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ARG1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ARG2
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ARG3
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ARG1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ARG2
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ARG3
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ARG4
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ARG1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ARG2
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ARG3
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ARG4
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ARG5
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: METHODPTR
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: DBASE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+
+Distilled longs: 0
+
+OBJ bytes: 759
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 74 02 74 02 0C 00 30 00 08 00 5F 00 00 00   ..t.t...0..._...
+0010- 60 00 18 00 AE 00 28 00 92 01 04 00 B2 01 04 00   `.....(.........
+0020- D2 01 04 00 F2 01 04 00 12 02 04 00 32 02 04 00   ............2...
+0030- 52 02 04 00 01 67 35 37 00 05 03 01 67 05 05 01   R....g57....g...
+0040- 35 67 05 06 01 35 35 67 05 07 01 35 35 35 67 05   5g...55g...555g.
+0050- 08 01 35 35 35 35 67 05 09 01 35 35 35 35 35 67   ..5555g...55555g
+0060- 05 0A 32 32 63 CD 20 CC 20 37 61 B0 39 FF FC E8   ..22c. . 7a.9...
+0070- 71 CC 20 37 40 B0 75 68 0A 13 68 36 E3 CD 24 70   q. 7@.uh..h6..$p
+0080- CC 24 36 EC B0 76 4C 70 CC 24 B0 72 4C 6C 36 E3   .$6..vLp.$.rLl6.
+0090- CD 24 70 CC 24 B0 70 EC 7D 70 CC 24 36 EC B0 79   .$p.$.p.}p.$6..y
+00A0- 7C 64 A1 74 64 36 B1 78 64 37 00 B1 70 64 37 21   |d.td6.xd7..pd7!
+00B0- B1 32 63 CD 20 CC 20 34 B0 CD 28 37 21 CE 28 4C   .2c. . 4..(7!.(L
+00C0- 35 CD 24 CE 28 AE 80 CD 2C CC 2C 38 05 FC 0A 09   5.$.(...,.,8....
+00D0- 6A 18 CC 28 80 6D 04 80 72 CC 2C 38 06 FC 0A 0C   j..(.m..r.,8....
+00E0- CE 28 AE 80 69 CC 28 80 6D 04 80 5F CC 2C 37 22   .(..i.(.m.._.,7"
+00F0- FC 0A 0F CE 28 AE 80 CC 24 EC 69 CC 28 80 6D 04   ....(...$.i.(.m.
+0100- 80 49 CC 2C 38 36 FC 0A 05 36 CD 24 04 3A CC 2C   .I.,86...6.$.:.,
+0110- 38 37 FC 0A 26 CE 28 AE 80 CD 2C 37 00 CC 2C E3   87..&.(...,7..,.
+0120- 37 24 E8 CD 24 CC 2C 37 04 E8 0A 03 CE 24 3E CC   7$..$.,7.....$>.
+0130- 2C 37 05 E8 0A 03 CE 24 47 04 0D CC 2C 38 38 FC   ,7.....$G...,88.
+0140- 0A 06 CE 28 AE 80 CD 24 04 FF 78 CC 20 37 61 B0   ...(...$..x. 7a.
+0150- 39 FF FC E8 71 CC 20 37 40 B0 75 68 0A 13 68 36   9...q. 7@.uh..h6
+0160- E3 CD 24 70 CC 24 36 EC B0 76 4C 70 CC 24 B0 72   ..$p.$6..vLp.$.r
+0170- 4C 6C 36 E3 CD 24 70 CC 24 B0 70 EC 7D 70 CC 24   Ll6..$p.$.p.}p.$
+0180- 36 EC B0 79 7C 64 A1 74 64 36 B1 78 64 37 00 B1   6..y|d.td6.xd7..
+0190- 70 64 37 21 B1 32 63 69 64 37 21 B0 3F B5 64 36   pd7!.2cid7!.?.d6
+01A0- B0 3F B5 64 37 00 B0 37 01 EC 68 EC 3F B5 64 A0   .?.d7..7..h.?.d.
+01B0- 3F B5 01 05 0B 32 63 6D 68 37 21 B0 3F B5 68 36   ?....2cmh7!.?.h6
+01C0- B0 3F B5 68 37 00 B0 37 02 EC 6C EC 3F B5 68 A0   .?.h7..7..l.?.h.
+01D0- 3F B5 01 05 0B 32 63 71 6C 37 21 B0 3F B5 6C 36   ?....2cql7!.?.l6
+01E0- B0 3F B5 6C 37 00 B0 38 0C EC 70 EC 3F B5 6C A0   .?.l7..8..p.?.l.
+01F0- 3F B5 01 05 0B 32 63 75 70 37 21 B0 3F B5 70 36   ?....2cup7!.?.p6
+0200- B0 3F B5 70 37 00 B0 37 03 EC 74 EC 3F B5 70 A0   .?.p7..7..t.?.p.
+0210- 3F B5 01 05 0B 32 63 79 74 37 21 B0 3F B5 74 36   ?....2cyt7!.?.t6
+0220- B0 3F B5 74 37 00 B0 38 14 EC 78 EC 3F B5 74 A0   .?.t7..8..x.?.t.
+0230- 3F B5 01 05 0B 32 63 7D 78 37 21 B0 3F B5 78 36   ?....2c}x7!.?.x6
+0240- B0 3F B5 78 37 00 B0 38 18 EC 7C EC 3F B5 78 A0   .?.x7..8..|.?.x.
+0250- 3F B5 01 05 0B 32 63 34 B0 65 38 AB 64 38 18 ED   ?....2c4.e8.d8..
+0260- 81 38 AC 64 38 13 ED 81 38 AF 64 37 02 ED 81 38   .8.d8...8.d7...8
+0270- AE 64 37 01 ED 81 32 00 C6 49 4E 49 54 49 41 4C   .d7...2..INITIAL
+0280- 49 5A 45 00 44 55 4D 4D 59 00 53 45 54 4D 45 54   IZE.DUMMY.SETMET
+0290- 48 4F 44 50 54 52 03 53 45 54 4D 45 54 48 4F 44   HODPTR.SETMETHOD
+02A0- 50 54 52 45 58 01 43 41 4C 4C 4D 45 54 48 4F 44   PTREX.CALLMETHOD
+02B0- 30 01 43 41 4C 4C 4D 45 54 48 4F 44 31 02 43 41   0.CALLMETHOD1.CA
+02C0- 4C 4C 4D 45 54 48 4F 44 32 03 43 41 4C 4C 4D 45   LLMETHOD2.CALLME
+02D0- 54 48 4F 44 33 04 43 41 4C 4C 4D 45 54 48 4F 44   THOD3.CALLMETHOD
+02E0- 34 05 43 41 4C 4C 4D 45 54 48 4F 44 35 06 57 52   4.CALLMETHOD5.WR
+02F0- 49 54 45 4F 50 53 00                              ITEOPS.
+  This object implements method pointers.  A method pointer points to an array
+  of two longs that contains the object base address, variable base address, stack
+  variable size and starting address of a method.  The contents of the method
+  struct can be set up with SetMethodPtr if the object and method numbers are known.
+  Otherwise, SetMethodPtrEx can be used by placing a dummy call to the target method
+  immediately after the call to SetMethodPtrEx as follows:
+
+    if SetMethodPtrEx(@methodstruct)
+      sample.Example(0, 0, 0)
+
+  SetMethodPtrEx always returns a value of zero, so the following function call will
+  not be performed.
+
+  The target method can be called with the method pointer by calling CallMethodN
+  where "N" is the number of parameters passed to the target method.  As an example,
+  sample.Example would be called with CallMethod3(parm1, parm2, parm3, @methodstruct).
+
+  The method pointer can be used to implement a callback technique by passing the method
+  pointer as a parameter.  The method pointer is not limited to methods that are compiled
+  and linked with a program.  It could be used call methods that are stored in the DAT area
+  or downloaded from a disk file.  In this case, it would be the responsiblity of the
+  calling program to properly set up the elements of the method struct.
+
+Object "MethodPointer" Interface:
+
+PUB  Initialize
+PUB  Dummy
+PUB  SetMethodPtr(methodptr, objnum, methnum)
+PUB  SetMethodPtrEx(methodptr)
+PUB  CallMethod0(methodptr)
+PUB  CallMethod1(arg1, methodptr)
+PUB  CallMethod2(arg1, arg2, methodptr)
+PUB  CallMethod3(arg1, arg2, arg3, methodptr)
+PUB  CallMethod4(arg1, arg2, arg3, arg4, methodptr)
+PUB  CallMethod5(arg1, arg2, arg3, arg4, arg5, methodptr)
+PUB  WriteOps
+
+Program:  157 Longs
+Variable: 0 Longs
+
+_______________
+PUB  Initialize
+
+  This method calls the CallMethod routines to intialize them.  It should be called only once
+  at the beginning of a program.  methodstruct is set up for a dummy routine in case this
+  method is called more than once.
+
+__________
+PUB  Dummy
+
+
+_____________________________________________
+PUB  SetMethodPtr(methodptr, objnum, methnum)
+
+  This method sets up the method struct using the object number and method number that are
+  passed as arguments.  The object and variable base addresses are extracted from the calling
+  frame on the stack.  If the object number is zero the method's starting address and
+  stack variable size is extracted from the caller's method table based on the method
+  number.  If the object number is not zero the object and variable bases are adjusted by
+  the offsets in the caller's method table, and the starting address and stack varible size
+  are extractd from the method table of the reference object.
+
+______________________________
+PUB  SetMethodPtrEx(methodptr)
+
+  This object sets up the method struct based on the object number and method number used
+  in the method call that immediatly follows the call to this method.  It assumes that this
+  method was called as follows:
+
+    if SetMethodPtrEx(@methodstruct)
+      sample.Example(0, 0, 0)
+
+  SetMethodPtrEx always return a value of zero, so the subsequent method call will not
+  be perform.  It examines the opcodes in the caller's code to extract the object number
+  and method number.  Object arrays can be used, but the index must be a constant value.
+
+___________________________
+PUB  CallMethod0(methodptr)
+
+  This method uses the method pointer to set up the object base addres, the variable
+  base address and the stack pointer.  It then jumps to the method's starting address.
+  The taget method has no additional calling parameters.
+
+_________________________________
+PUB  CallMethod1(arg1, methodptr)
+
+  This method uses the method pointer to set up the object base addres, the variable
+  base address and the stack pointer.  It then jumps to the method's starting address.
+  The taget method has one calling parameter.
+
+_______________________________________
+PUB  CallMethod2(arg1, arg2, methodptr)
+
+  This method uses the method pointer to set up the object base addres, the variable
+  base address and the stack pointer.  It then jumps to the method's starting address.
+  The taget method has two calling parameters.
+
+_____________________________________________
+PUB  CallMethod3(arg1, arg2, arg3, methodptr)
+
+  This method uses the method pointer to set up the object base addres, the variable
+  base address and the stack pointer.  It then jumps to the method's starting address.
+  The taget method has three calling parameters.
+
+___________________________________________________
+PUB  CallMethod4(arg1, arg2, arg3, arg4, methodptr)
+
+  This method uses the method pointer to set up the object base addres, the variable
+  base address and the stack pointer.  It then jumps to the method's starting address.
+  The taget method has four calling parameters.
+
+_________________________________________________________
+PUB  CallMethod5(arg1, arg2, arg3, arg4, arg5, methodptr)
+
+  This method uses the method pointer to set up the object base addres, the variable
+  base address and the stack pointer.  It then jumps to the method's starting address.
+  The taget method has five calling parameters.
+
+_____________
+PUB  WriteOps
+
+  This routine writes the register address for pbase, vbase, dcurr and pcurr into the
+  code of the calling routine.  It requires that these register addresses are used
+  at the precise offsets that are used.
++--------------------------------------------------------------------
+|  TERMS OF USE: MIT License
++--------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files
+(the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software,
+and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
++------------------------------------------------------------------

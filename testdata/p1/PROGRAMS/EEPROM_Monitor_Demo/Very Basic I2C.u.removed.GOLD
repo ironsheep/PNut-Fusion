@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+Very Basic I2C.Start
+Very Basic I2C.Stop
+Very Basic I2C.Write
+Very Basic I2C.Read
+Very Basic I2C.ByteWrite
+Very Basic I2C.RandomRead
+---------------
+    6 methods removed
+    0 objects removed
+  284 bytes saved
+--------------------------

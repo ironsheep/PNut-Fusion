@@ -1,0 +1,4 @@
+top.spin(2:11) : error : Invalid filename character
+Line:
+  ARCHIVE 5
+Offending Item: 5

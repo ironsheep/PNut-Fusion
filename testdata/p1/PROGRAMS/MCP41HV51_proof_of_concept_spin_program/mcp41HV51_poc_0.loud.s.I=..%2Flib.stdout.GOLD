@@ -1,0 +1,30 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CMD_READ, 0
+CON, CMD_DECR, 8
+CON, CMD_INCR, 4
+CON, MSBPRE, 0
+CON, LSBPRE, 1
+CON, MSBPOST, 2
+CON, LSBPOST, 3
+CON, LSBFIRST, 4
+CON, MSBFIRST, 5
+PUB, Main, 0, 0
+PARAM, init, _CS, 1, 0
+PARAM, init, _SCK, 1, 1
+PARAM, init, _SI, 1, 2
+PUB, init, 1, 3
+PUB, PotIncr, 2, 0
+PUB, PotDecr, 3, 0
+PARAM, setpot, databyte, 4, 0
+PUB, setpot, 4, 1
+PARAM, SHIFTOUT, Dpin, 5, 0
+PARAM, SHIFTOUT, Cpin, 5, 1
+PARAM, SHIFTOUT, Mode, 5, 2
+PARAM, SHIFTOUT, Bits, 5, 3
+PARAM, SHIFTOUT, Value, 5, 4
+PUB, SHIFTOUT, 5, 5
+PARAM, PostClock, _Cpin, 6, 0
+PUB, PostClock, 6, 1
+PARAM, PreClock, _Cpin, 7, 0
+PUB, PreClock, 7, 1

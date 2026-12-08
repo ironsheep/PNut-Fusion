@@ -1,0 +1,14 @@
+CON, BufferLength, 20
+CON, On, 1
+CON, Off, 0
+PARAM, start, pin, 0, 0
+PARAM, start, pitch, 0, 1
+PARAM, start, speed, 0, 2
+PARAM, start, volume, 0, 3
+PARAM, start, busypin, 0, 4
+PUB, start, 0, 5
+PUB, Stop, 1, 0
+PARAM, send, stringptr, 2, 0
+PUB, send, 2, 1
+PARAM, setvolume, vol, 3, 0
+PUB, setvolume, 3, 1

@@ -1,0 +1,667 @@
+Compiling...
+LCD_16x1_SxS.spin
+|-LCDBase_4bit_direct_HD44780.spin
+Done.
+Program size is 1432 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: NUMLINES
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: NUMCOLS
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: LINE0COL0ADDR
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: LINE0COL8ADDR
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: COLSINONEHALF
+TYPE: 43   VALUE: 00000038 (00000000)   NAME: LINE0COL8ADDR_LESS8
+TYPE: 43   VALUE: 00000028 (00000000)   NAME: CHARSINONELINE
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: RAWSETPOS
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: RAWWRITECHR
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: RAWWRITESTR
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: RAWREADDATA
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: CLEAR
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: GETPOS
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: SETPOS
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: SETROWCOL
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: PRINTCHR
+TYPE: 53   VALUE: 0000010B (00000004)   NAME: PRINTSTR
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: NEWLINE
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: HOME
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: GETDISPLAYADDR
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: USDELAY
+TYPE: 53   VALUE: 00000010 (00000004)   NAME: CURSOROFF
+TYPE: 53   VALUE: 00000011 (00000004)   NAME: CURSORBLINK
+TYPE: 53   VALUE: 00000012 (00000004)   NAME: CURSORSTEADY
+TYPE: 53   VALUE: 00000013 (00000004)   NAME: DISPLAYOFF
+TYPE: 53   VALUE: 00000014 (00000004)   NAME: DISPLAYON
+TYPE: 53   VALUE: 00000015 (00000004)   NAME: SHIFTCURSORLEFT
+TYPE: 53   VALUE: 00000016 (00000004)   NAME: SHIFTCURSORRIGHT
+TYPE: 53   VALUE: 00000017 (00000004)   NAME: SHIFTDISPLAYLEFT
+TYPE: 53   VALUE: 00000018 (00000004)   NAME: SHIFTDISPLAYRIGHT
+TYPE: 53   VALUE: 00000219 (00000004)   NAME: WRITECHARGEN
+TYPE: 53   VALUE: 0000041A (00000004)   NAME: WRITECHARGENCNT
+TYPE: 53   VALUE: 0000011B (00000005)   NAME: MAPHIGHTOLOW
+TYPE: 53   VALUE: 0000011C (00000005)   NAME: MAPLOWTOHIGH
+TYPE: 53   VALUE: 0000011D (00000005)   NAME: MAPADRTOCOL
+TYPE: 53   VALUE: 0000011E (00000005)   NAME: MAPCOLTOADR
+TYPE: 4F   VALUE: 0000001F (00000000)   NAME: LCDBASE
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: CLEARDISPLAYCMD
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: CURSORHOMECMD
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: ENTRYMODESET_INCR
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: ENTRYMODESET_DECR
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: ENTRYMODESET_DISPSHIFT
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: ENTRYMODESET_NODISPSHIFT
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: ENTRYMODESETCMD
+TYPE: 51   VALUE: 00000007 (00000000)   NAME: ENTRYMODESETCMD_INCR_SHIFT
+TYPE: 51   VALUE: 00000006 (00000000)   NAME: ENTRYMODESETCMD_INCR_NOSHIFT
+TYPE: 51   VALUE: 00000005 (00000000)   NAME: ENTRYMODESETCMD_DECR_SHIFT
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: ENTRYMODESETCMD_DECR_NOSHIFT
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: DISPCTL_DISPLAYON
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: DISPCTL_DISPLAYOFF
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: DISPCTL_CURSORON
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: DISPCTL_CURSOROFF
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: DISPCTL_BLINKING
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: DISPCTL_NOBLINKING
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: DISPCTLCMD
+TYPE: 51   VALUE: 0000000F (00000000)   NAME: DISPCTLCMD_ON_CRSRON_BLINK
+TYPE: 51   VALUE: 0000000E (00000000)   NAME: DISPCTLCMD_ON_CRSRON_NOBLINK
+TYPE: 51   VALUE: 0000000D (00000000)   NAME: DISPCTLCMD_ON_CRSROFF_BLINK
+TYPE: 51   VALUE: 0000000C (00000000)   NAME: DISPCTLCMD_ON_CRSROFF_NOBLINK
+TYPE: 51   VALUE: 0000000B (00000000)   NAME: DISPCTLCMD_OFF_CRSRON_BLINK
+TYPE: 51   VALUE: 0000000A (00000000)   NAME: DISPCTLCMD_OFF_CRSRON_NOBLINK
+TYPE: 51   VALUE: 00000009 (00000000)   NAME: DISPCTLCMD_OFF_CRSROFF_BLINK
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: DISPCTLCMD_OFF_CRSROFF_NOBLINK
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: CURSORSHIFT_RIGHT
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: CURSORSHIFT_LEFT
+TYPE: 51   VALUE: 00000010 (00000000)   NAME: CURSORSHIFTCMD
+TYPE: 51   VALUE: 00000014 (00000000)   NAME: CURSORSHIFTCMD_RIGHT
+TYPE: 51   VALUE: 00000010 (00000000)   NAME: CURSORSHIFTCMD_LEFT
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: DISPLAYSHIFT_RIGHT
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: DISPLAYSHIFT_LEFT
+TYPE: 51   VALUE: 00000018 (00000000)   NAME: DISPLAYSHIFTCMD
+TYPE: 51   VALUE: 0000001C (00000000)   NAME: DISPLAYSHIFTCMD_RIGHT
+TYPE: 51   VALUE: 00000018 (00000000)   NAME: DISPLAYSHIFTCMD_LEFT
+TYPE: 51   VALUE: 00000010 (00000000)   NAME: FUNCTIONSET_8BITMODE
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: FUNCTIONSET_4BITMODE
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: FUNCTIONSET_1LINE
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: FUNCTIONSET_2LINES
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: FUNCTIONSET_5X7FONT
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: FUNCTIONSET_5X10FONT
+TYPE: 51   VALUE: 00000020 (00000000)   NAME: FUNCTIONSETCMD
+TYPE: 51   VALUE: 00000030 (00000000)   NAME: FUNCTIONSETCMD_8BIT_1LINE_5X7
+TYPE: 51   VALUE: 00000034 (00000000)   NAME: FUNCTIONSETCMD_8BIT_1LINE_5X10
+TYPE: 51   VALUE: 00000038 (00000000)   NAME: FUNCTIONSETCMD_8BIT_2LINE_5X7
+TYPE: 51   VALUE: 0000003C (00000000)   NAME: FUNCTIONSETCMD_8BIT_2LINE_5X10
+TYPE: 51   VALUE: 00000020 (00000000)   NAME: FUNCTIONSETCMD_4BIT_1LINE_5X7
+TYPE: 51   VALUE: 00000024 (00000000)   NAME: FUNCTIONSETCMD_4BIT_1LINE_5X10
+TYPE: 51   VALUE: 00000028 (00000000)   NAME: FUNCTIONSETCMD_4BIT_2LINE_5X7
+TYPE: 51   VALUE: 0000002C (00000000)   NAME: FUNCTIONSETCMD_84IT_2LINE_5X10
+TYPE: 51   VALUE: 00000040 (00000000)   NAME: SETCGRAMADDRCMD
+TYPE: 51   VALUE: 00000080 (00000000)   NAME: SETDISPLAYRAMADDRCMD
+TYPE: 51   VALUE: 00000080 (00000000)   NAME: BUSYFLAG
+TYPE: 51   VALUE: 0000007F (00000000)   NAME: DISPLAYRAMADDRMASK
+TYPE: 51   VALUE: 0000003F (00000000)   NAME: CGRAMADDRMASK
+TYPE: 50   VALUE: 00000601 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: READBUSY
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: READDATA
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: ISBUSY
+TYPE: 50   VALUE: 00000005 (00000000)   NAME: WAITUNTILREADY
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: WRITECOMMAND
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: WRITEBYTE
+TYPE: 50   VALUE: 00000208 (00000000)   NAME: WRITEDATA
+TYPE: 50   VALUE: 00000009 (00000000)   NAME: RESENDFUNCTIONSETCMD
+TYPE: 50   VALUE: 0000010A (00000000)   NAME: USDELAY
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: CURDISPLAYCMD
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: CURDISPLAYSHIFT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: EPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RSPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RWPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DBHIGHPIN
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: DBLOWPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CHR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ROWANDCOL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LINE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: NEXTADR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: HIGHADR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LOWADR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ADR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: US
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CURADR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CURADR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PROWS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CURADR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LINE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PROWS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: LEN
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: CURADR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: HIADR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: LOADR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LOADR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: HIADR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ADR
+
+Distilled longs: 0
+
+OBJ bytes: 1831
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 88 05 00 03 1F 01 80 00 00 00 92 00 00 00   ................
+0010- 9B 00 00 00 A2 00 00 00 AA 00 00 00 B0 00 00 00   ................
+0020- BE 00 00 00 CA 00 00 00 D7 00 04 00 E4 00 08 00   ................
+0030- 48 01 00 00 55 01 00 00 5A 01 00 00 5F 01 00 00   H...U...Z..._...
+0040- 65 01 00 00 6B 01 00 00 7A 01 00 00 88 01 00 00   e...k...z.......
+0050- 9C 01 00 00 A9 01 00 00 B5 01 08 00 D3 01 08 00   ................
+0060- F7 01 00 00 0E 02 00 00 25 02 08 00 54 02 04 00   ........%...T...
+0070- 7D 02 00 00 8D 02 00 00 9D 02 00 00 C7 02 00 00   }...............
+0080- 00 03 04 00 01 34 64 68 6C 70 74 06 1F 01 38 0C   .....4dhlpt...8.
+0090- 89 00 35 89 01 32 01 37 06 64 EC 06 1F 06 32 00   ..5..2.7.d....2.
+00A0- 64 06 1F 07 33 32 01 64 64 16 06 1F 08 32 00 06   d...32.dd....2..
+00B0- 1F 03 61 32 01 36 06 1F 06 35 89 01 01 38 14 05   ..a2.6...5...8..
+00C0- 0F 32 00 00 06 1F 05 37 26 E8 05 1D 33 32 00 37   .2.....7&...32.7
+00D0- 06 00 64 05 1E EC 06 1F 06 33 32 00 37 06 00 68   ..d......32.7..h
+00E0- 05 1E EC 06 1F 06 33 32 00 64 06 1F 07 69 68 37   ......32.d...ih7
+00F0- 05 F9 0A 2A 68 6D 00 6C 05 1C 69 00 37 06 68 EC   ...*hm.l..i.7.h.
+0100- 06 1F 06 61 01 64 06 1F 07 60 37 05 FC 0A 04 35   ...a.d...`7....5
+0110- 61 04 09 60 38 67 FC 0A 03 38 27 61 04 26 00 68   a..`8g...8'a.&.h
+0120- 05 1B 6D 00 37 06 6C EC 06 1F 06 61 01 64 06 1F   ..m.7.l....a.d..
+0130- 07 60 35 FC 0A 05 37 05 61 04 09 60 38 27 FC 0A   .`5...7.a..`8'..
+0140- 03 38 67 61 01 00 60 05 1D 05 08 32 64 16 08 08   .8ga..`....2d...
+0150- 01 66 AE 80 05 0A 09 78 32 01 35 05 08 32 01 35   .f.....x2.5..2.5
+0160- 05 08 32 00 06 1F 05 33 32 01 64 06 1F 0A 32 37   ..2....32.d...27
+0170- 00 36 EA E7 8A 00 48 01 88 00 06 1F 06 32 37 00   .6....H......27.
+0180- 36 EA 8A 00 4A 01 88 00 06 1F 06 32 37 00 36 EA   6...J......27.6.
+0190- E7 8A 00 48 37 00 8A 00 4A 01 88 00 06 1F 06 32   ...H7...J......2
+01A0- 37 01 E7 8A 00 48 01 88 00 06 1F 06 32 37 01 8A   7....H......27..
+01B0- 00 4A 01 88 00 06 1F 06 32 00 37 03 06 1F 06 65   .J......2.7....e
+01C0- 00 64 05 1D 69 68 37 02 FC 68 37 03 FC F2 0A 06   .d..ih7..h7.....
+01D0- 01 68 36 ED 05 08 32 00 38 14 06 1F 06 65 00 64   .h6...2.8....e.d
+01E0- 05 1D 69 68 37 22 FC 0A 07 01 37 02 05 08 04 0A   ..ih7"....7.....
+01F0- 68 38 27 FC 0A 04 01 35 05 08 32 01 38 18 06 1F   h8'....5..2.8...
+0200- 06 36 8A 01 4C 88 01 38 28 FE 0A 05 38 28 8A 01   .6..L..8(...8(..
+0210- 4D 32 01 38 1C 06 1F 06 88 01 35 FC 0A 06 38 27   M2.8......5...8'
+0220- 89 01 04 04 36 8A 01 4D 32 00 37 05 64 37 22 E8   ....6..M2.7.d7".
+0230- 37 21 E3 EC 06 1F 06 71 6A AE 80 6D 6C 38 E0 E8   7!.....qj..ml8..
+0240- 35 FC 0A 0B 01 6C 06 1F 07 6A AE 80 6D 04 6D 01   5....l...j..m.m.
+0250- 37 06 70 EC 06 1F 06 32 00 37 05 64 37 22 E8 37   7.p....2.7.d7".7
+0260- 21 E3 EC 68 37 22 E8 EC 06 1F 06 75 70 08 09 01   !..h7".....up...
+0270- 6E AE 80 06 1F 07 09 77 01 37 06 74 EC 06 1F 06   n......w.7.t....
+0280- 32 64 38 38 ED 61 60 38 28 FE 0A 04 38 28 62 4D   2d88.a`8(...8(bM
+0290- 32 64 38 38 EC 61 60 37 05 F9 0A 04 38 28 62 4C   2d88.a`7....8(bL
+02A0- 32 64 37 05 FE 0A 04 38 38 66 4D 64 88 01 F9 0A   2d7....88fMd....
+02B0- 0A 64 38 28 EC 88 01 ED 61 04 05 64 88 01 ED 61   .d8(....a..d...a
+02C0- 60 38 28 FE 0A 04 38 28 62 4D 32 64 38 28 FE 0A   `8(...8(bM2d8(..
+02D0- 06 38 28 66 4D 04 74 64 37 02 F9 0A 11 88 01 64   .8(fM.td7......d
+02E0- EC 61 60 38 28 FE 0A 04 38 28 62 4D 04 12 88 01   .a`8(...8(bM....
+02F0- 64 EC 38 38 EC 61 60 38 68 FE 0A 04 38 28 62 4D   d.88.a`8h...8(bM
+0300- 32 00 00 00 88 02 0D 00 34 00 00 00 D1 00 00 00   2.......4.......
+0310- 1A 01 00 00 5F 01 00 00 69 01 04 00 D2 01 00 00   ...._...i.......
+0320- 1D 02 00 00 29 02 00 00 4C 02 00 00 52 02 00 00   ....)...L...R...
+0330- 64 02 00 00 7C 02 00 00 68 37 24 E8 89 00 70 37   d...|...h7$...p7
+0340- 24 E8 89 01 6C 37 24 E8 89 02 74 37 24 E8 89 04   $...l7$...t7$...
+0350- 78 37 24 E8 89 03 88 00 3D D4 18 88 02 3D D4 18   x7$.....=....=..
+0360- 88 01 3D D4 18 88 04 88 03 3E D4 18 88 04 88 03   ..=......>......
+0370- 3E D6 1C 88 02 3D D6 1C 88 01 3D D6 1C 88 00 3D   >....=....=....=
+0380- D6 1C 37 21 88 04 88 03 3E B4 01 05 0C 01 39 10   ..7!....>.....9.
+0390- 04 05 0A 01 05 0C 01 38 64 05 0A 01 05 0C 01 38   .......8d......8
+03A0- 25 05 0A 37 00 88 04 88 03 3E B4 01 05 0C 35 89   %..7.....>....5.
+03B0- 07 64 0A 06 38 28 89 06 04 04 37 04 89 06 01 88   .d..8(....7.....
+03C0- 06 05 06 01 36 05 06 01 38 0C 05 06 01 38 06 05   ....6...8....8..
+03D0- 06 8A 05 1C 32 88 04 88 03 3E D6 18 88 02 3D D4   ....2....>....=.
+03E0- 18 88 01 3D D4 1C 88 00 3D D4 1C 88 04 88 03 3E   ...=....=......>
+03F0- 92 37 01 E3 61 88 00 3D D4 18 88 00 3D D4 1C 88   .7..a..=....=...
+0400- 04 88 03 3E 92 62 4A 88 00 3D D4 18 88 01 3D D4   ...>.bJ..=....=.
+0410- 18 88 02 3D D4 1C 88 04 88 03 3E D6 1C 32 01 05   ...=......>..2..
+0420- 05 35 89 07 88 04 88 03 3E D6 18 88 01 3D D4 1C   .5......>....=..
+0430- 88 00 3D D4 1C 88 04 88 03 3E 92 37 01 E3 61 88   ..=......>.7..a.
+0440- 00 3D D4 18 88 00 3D D4 1C 88 04 88 03 3E 92 62   .=....=......>.b
+0450- 4A 88 00 3D D4 18 88 01 3D D4 18 88 04 88 03 3E   J..=....=......>
+0460- D6 1C 32 00 05 02 37 06 E8 35 FB 33 32 36 65 88   ..2...7..5.326e.
+0470- 07 0A 06 37 21 65 35 89 07 64 08 80 58 88 04 88   ...7!e5..d..X...
+0480- 03 3E D6 18 88 02 3D D4 18 88 01 3D D4 1C 37 06   .>....=....=..7.
+0490- 61 60 37 06 E8 35 FB 0A 28 88 00 3D D4 1C 88 04   a`7..5..(..=....
+04A0- 88 03 3E 92 37 01 E3 61 88 00 3D D4 18 88 00 3D   ..>.7..a..=....=
+04B0- D4 1C 88 04 88 03 3E 92 62 4A 88 00 3D D4 18 04   ......>.bJ..=...
+04C0- 50 88 01 3D D4 18 88 02 3D D4 1C 88 04 88 03 3E   P..=....=......>
+04D0- D6 1C 09 FF A8 32 00 05 05 61 64 37 06 E8 35 FB   .....2...ad7..5.
+04E0- 0A 12 88 05 64 60 37 06 EA FC F0 0A 02 60 33 8A   ....d`7......`3.
+04F0- 05 1C 04 19 64 37 05 E8 35 FB 0A 11 88 05 FF 64   ....d7..5......d
+0500- 60 37 05 EA FC F0 0A 02 60 33 8A 05 18 88 02 3D   `7......`3.....=
+0510- D4 18 01 64 05 0B 88 02 3D D4 1C 64 36 FC 89 07   ...d....=..d6...
+0520- 32 00 05 05 61 35 89 07 01 64 05 0B 32 00 05 05   2...a5...d..2...
+0530- 61 35 89 07 68 35 FA 0A 16 01 66 AE 80 05 0B 68   a5..h5....f....h
+0540- 36 ED 08 0B 01 05 05 01 66 AE 80 05 0B 09 75 32   6.......f.....u2
+0550- 01 88 06 05 06 32 35 C0 3A 0F 42 40 F6 64 F4 39   .....25.:.B@.d.9
+0560- 01 7E E4 3F 91 EC 23 32 64 37 01 E2 88 04 88 03   .~.?..#2d7......
+0570- 3E B4 01 05 0C 64 88 04 88 03 3E B4 01 05 0C 32   >....d....>....2
+0580- 88 00 3D D4 1C 88 00 3D D4 18 32 00 1B 4E 55 4D   ..=....=..2..NUM
+0590- 4C 49 4E 45 53 10 01 00 00 00 4E 55 4D 43 4F 4C   LINES.....NUMCOL
+05A0- 53 10 10 00 00 00 4C 49 4E 45 30 43 4F 4C 30 41   S.....LINE0COL0A
+05B0- 44 44 52 10 00 00 00 00 4C 49 4E 45 30 43 4F 4C   DDR.....LINE0COL
+05C0- 38 41 44 44 52 10 40 00 00 00 43 4F 4C 53 49 4E   8ADDR.@...COLSIN
+05D0- 4F 4E 45 48 41 4C 46 10 08 00 00 00 4C 49 4E 45   ONEHALF.....LINE
+05E0- 30 43 4F 4C 38 41 44 44 52 5F 4C 45 53 53 38 10   0COL8ADDR_LESS8.
+05F0- 38 00 00 00 43 48 41 52 53 49 4E 4F 4E 45 4C 49   8...CHARSINONELI
+0600- 4E 45 10 28 00 00 00 49 4E 49 54 05 52 41 57 53   NE.(...INIT.RAWS
+0610- 45 54 50 4F 53 01 52 41 57 57 52 49 54 45 43 48   ETPOS.RAWWRITECH
+0620- 52 01 52 41 57 57 52 49 54 45 53 54 52 01 52 41   R.RAWWRITESTR.RA
+0630- 57 52 45 41 44 44 41 54 41 00 43 4C 45 41 52 00   WREADDATA.CLEAR.
+0640- 47 45 54 50 4F 53 00 53 45 54 50 4F 53 01 53 45   GETPOS.SETPOS.SE
+0650- 54 52 4F 57 43 4F 4C 02 50 52 49 4E 54 43 48 52   TROWCOL.PRINTCHR
+0660- 01 50 52 49 4E 54 53 54 52 01 4E 45 57 4C 49 4E   .PRINTSTR.NEWLIN
+0670- 45 00 48 4F 4D 45 00 47 45 54 44 49 53 50 4C 41   E.HOME.GETDISPLA
+0680- 59 41 44 44 52 00 55 53 44 45 4C 41 59 01 43 55   YADDR.USDELAY.CU
+0690- 52 53 4F 52 4F 46 46 00 43 55 52 53 4F 52 42 4C   RSOROFF.CURSORBL
+06A0- 49 4E 4B 00 43 55 52 53 4F 52 53 54 45 41 44 59   INK.CURSORSTEADY
+06B0- 00 44 49 53 50 4C 41 59 4F 46 46 00 44 49 53 50   .DISPLAYOFF.DISP
+06C0- 4C 41 59 4F 4E 00 53 48 49 46 54 43 55 52 53 4F   LAYON.SHIFTCURSO
+06D0- 52 4C 45 46 54 00 53 48 49 46 54 43 55 52 53 4F   RLEFT.SHIFTCURSO
+06E0- 52 52 49 47 48 54 00 53 48 49 46 54 44 49 53 50   RRIGHT.SHIFTDISP
+06F0- 4C 41 59 4C 45 46 54 00 53 48 49 46 54 44 49 53   LAYLEFT.SHIFTDIS
+0700- 50 4C 41 59 52 49 47 48 54 00 57 52 49 54 45 43   PLAYRIGHT.WRITEC
+0710- 48 41 52 47 45 4E 02 57 52 49 54 45 43 48 41 52   HARGEN.WRITECHAR
+0720- 47 45 4E 43 4E 54 04                              GENCNT.
+Ÿ
+‘ 16x1 LCD Driver                ‘
+•–
+‘  Version : 1.3                                      ‘
+‘  By      : Tom Dinger                               ‘   
+‘            propeller@tomdinger.net                  ‘
+‘  Date    : 2010-11-14                               ‘
+‘  (c) Copyright 2010 Tom Dinger                      ‘
+‘  See end of file for terms of use.                  ‘
+•”
+‘  Width      : 16 Characters (columns)               ‘
+‘  Height     : 1 Line (row)                          ‘
+‘  Controller :  HD44780-based                        ‘
+‘                (KS0066 and similar)                 ‘
+œ
+
+This is a driver for a 16 character, 1 line LCD display.
+
+The display is part number AC-161B, manufactured by Ampire Co., Ltd.
+Documentation for the display is available in the Parallax Forums, at:
+    http://forums.parallax.com/showthread.php?t=124913
+Other 16x1 displays using HD44780-compatible commands will probably
+work with this drive as well.
+
+This driver provides direct access to the functions of the display:
+- writing text
+- positioning the cursor
+- setting the cursor mode: invisible, underline, blinking block
+- shifting the display left and right
+- shifting the cursor left and right.
+
+This driver uses a lower-level driver object that manages initialization
+of the display and data and command I/O, so that this object (and other
+objects at this level) can focus on management of displayed data for
+a particular geometry of display. 
+
+Resources:
+---------
+Ampire Co. Ltd. display AC-161B datasheet, in the Parallax Forums:
+    http://pdf1.alldatasheet.com/datasheet-pdf/view/277445/ZETTLER/AC161B.html
+    
+Hitachi HC44780U datasheet:
+  http://www.sparkfun.com/datasheets/LCD/HD44780.pdf
+Samsung KS0066U datasheet:
+  http://www.datasheetcatalog.org/datasheet/SamsungElectronic/mXuuzvr.pdf
+Samsung S6A0069 datasheet (successor to KS0066U):
+  http://www.datasheetcatalog.org/datasheet/SamsungElectronic/mXruzuq.pdf
+  
+
+Interface Pins to the Display Module:
+------------------------------------
+Note that the actual assignments of functions to pins is done by
+the code that uses this object -- the pin numbers are passed into
+the Init() method.
+
+   R/S  [Output] Indicates if the operation is a command or data:
+                   0 - Command (write) or Busy Flag + Address (read)
+                   1 - Data
+   R/W  [Output] I/O Direction:
+                   0 - Write to Module
+                   1 - Read From Module
+   E    [Output] Enable -- triggers the I/O operation 
+   DB0  [In/Out] Data Bus Pin 0 -- bidirectional, tristate 
+   DB1  [In/Out] Data Bus Pin 1 -- bidirectional, tristate
+   DB2  [In/Out] Data Bus Pin 2 -- bidirectional, tristate
+   DB3  [In/Out] Data Bus Pin 3 -- bidirectional, tristate
+   DB4  [In/Out] Data Bus Pin 4 -- bidirectional, tristate 
+   DB5  [In/Out] Data Bus Pin 5 -- bidirectional, tristate
+   DB6  [In/Out] Data Bus Pin 6 -- bidirectional, tristate
+   DB7  [In/Out] Data Bus Pin 7 -- bidirectional, tristate
+
+
+DDRAM Address Map:
+------------------   
+    00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15   <- CHARACTER POSITION
+   Ÿ———————————————
+   ‘00‘01‘02‘03‘04‘05‘06‘07‘40‘41‘42‘43‘44‘45‘46‘47‘  <- DDRAM ADDRESS (unshifted)
+   –––––––––––––––œ
+
+
+Object "LCD_16x1_SxS" Interface:
+
+PUB  Init( Epin, RSpin, RWpin, DBHighPin, DBLowPin )
+PUB  RawSetPos(addr)
+PUB  RawWriteChr( chr )
+PUB  RawWriteStr( str )
+PUB  RawReadData : 
+PUB  Clear
+PUB  GetPos : 
+PUB  SetPos(pos)
+PUB  SetRowCol(line, col)
+PUB  PrintChr( chr ) : 
+PUB  PrintStr( str )
+PUB  Newline
+PUB  Home
+PUB  GetDisplayAddr : 
+PUB  usDelay(us)
+PUB  CursorOff
+PUB  CursorBlink
+PUB  CursorSteady
+PUB  DisplayOff
+PUB  DisplayOn
+PUB  ShiftCursorLeft
+PUB  ShiftCursorRight
+PUB  ShiftDisplayLeft
+PUB  ShiftDisplayRight
+PUB  WriteCharGen( index, pRows )
+PUB  WriteCharGenCnt( index, line, pRows, len )
+
+Program:  354 Longs
+Variable: 3 Longs
+
+____________________________________________________
+PUB  Init( Epin, RSpin, RWpin, DBHighPin, DBLowPin )
+
+ Initialize the display: assign I/O pins to functions, initialize the
+ communication, clear it, turn the display on, turn the
+ cursor off.
+
+____________________
+PUB  RawSetPos(addr)
+
+ Setthe next display RAM address that will be written, without
+ doing any adjustments for the geometry of the display.
+ This method is intended for special uses, and will not be used
+ by typical applications.
+
+_______________________
+PUB  RawWriteChr( chr )
+
+ Write a character to the display, without adjustments for cursor
+ positioning on the display. Primarily used for "special effects".
+ Generally, PrintChr() will be more useful.
+
+_______________________
+PUB  RawWriteStr( str )
+
+ Write a series of characters (a string) to the display, without
+ adjusting for cursor positioning on the display. Primarily used for
+ "special effects". Generally, PrintStr() will be more useful.
+
+___________________
+PUB  RawReadData : 
+
+ read the data at the current position
+ NOTE: this does not always work as expected -- see the
+ relevant data sheets. It should always work right
+ after a cursor shift or cursor address operation.
+
+__________
+PUB  Clear
+
+ Clear the display: write all spaces to the Display RAM, set the
+ display back to unshifted, cursor back to first character (leftmost)
+ on the display.
+
+______________
+PUB  GetPos : 
+
+ Retrieve the cursor position, as an encoded row and column number:
+   (row << 8) | col
+ For this display, row will always be 0, so this will be just
+ the column number
+
+________________
+PUB  SetPos(pos)
+
+ Sets the cursor position, to the row and column encoded into the
+ position value:
+ pos -- row and column, encoded as (row << 8) | col
+        For this display, row == 0 always, so it is just the column
+
+_________________________
+PUB  SetRowCol(line, col)
+
+ Position the cursor to a specific line and character position (column)
+ within that line.
+ line -- 0-based line number; For this display this is ignored, and
+         presumed to be 0.
+ col  -- 0-based column number, or character position, in the line.
+         This will be the next position written, and the position at
+         which the cursor is shown. For this display, this may take
+         values 0..39.
+
+_______________________
+PUB  PrintChr( chr ) : 
+
+ Displays the character passed in at the current cursor position, and
+ advances the cursor position.
+ Returns the display RAM address of the cursor after writing the char,
+ i.e. the next display position that will be written.
+ As of now, there is no spcial interpretation for "carriage control"
+ characters such as CR and LF.
+
+____________________
+PUB  PrintStr( str )
+
+ Prints out each characters of the string by calling PrintChr().
+
+____________
+PUB  Newline
+
+ Advance to the start of the next line of the display.
+ For this display, all it does it return the cursor to the first
+ character position. On a mutliline display, perhaps it should also
+ clear to the end of the line?
+
+_________
+PUB  Home
+
+ Move the cursor (and the next write address) to the first character
+ position on the display.
+
+______________________
+PUB  GetDisplayAddr : 
+
+ Returns the next RAM address (the current cursor position).
+
+________________
+PUB  usDelay(us)
+
+ Delay the specified number of microseconds, but not less than 382 us.
+
+______________
+PUB  CursorOff
+
+ Turns the cursor off
+
+________________
+PUB  CursorBlink
+
+ Turn the cursor on -- for the tested display, it appears as a steady
+ underline, and the character cell alternates between the character
+ shown at that position, and all piels on (all black).
+
+_________________
+PUB  CursorSteady
+
+ Turns the cursor on -- for the tested display, it appears as a
+ steady underline.
+
+_______________
+PUB  DisplayOff
+
+ Turns the dislpay off.
+
+______________
+PUB  DisplayOn
+
+ Turns the display on -- makes no change to the contents of display RAM,
+ it just enabled the display of what is already in RAM.
+
+____________________
+PUB  ShiftCursorLeft
+
+ Shift the cursor position to the left one character.
+ This is done in the "virtual" 40-character line, so that the cursor
+ can be shifted off the left end of the display, and it will
+ eventually reappear on the right end.
+
+_____________________
+PUB  ShiftCursorRight
+
+ Shift the cursor position to the right one character.
+ This is done in the "virtual" 40-character line, so that the cursor
+ can be shifted off the right end of the display, and it will
+ eventually reappear on the left end.
+
+_____________________
+PUB  ShiftDisplayLeft
+
+ This shifts the entire display contents to the left one character.
+ The cursor will seem not to move, so it effectively moves to the
+ right one character in display RAM (but not on the display itself).
+
+______________________
+PUB  ShiftDisplayRight
+
+ This shifts the entire display contents to the right one character.
+ The cursor will seem not to move, so it effectively moves to the
+ leftt one character in display RAM (but not on the display itself).
+
+_________________________________
+PUB  WriteCharGen( index, pRows )
+
+ Write the supplied pattern to the character generator RAM.
+ index -- The character index to write, from 0..7
+          The value is masked to that range
+ pRows -- a pointer to the character cell row data; only the low
+          order 5 bits are used for the character.
+          Any byte outside the range $00..$1F will end the range
+          written to the Char Gen RAM
+
+_______________________________________________
+PUB  WriteCharGenCnt( index, line, pRows, len )
+
+ Write the supplied pattern to the character generator RAM.
+ index -- The character index to write, from 0..7
+          The value is masked to that range
+ line -- Scan line to start within the character, from 0..7
+         The value is masked to that range.
+ pRows -- A pointer to the character cell row data; only the low
+          order 5 bits are used for the character.
+          Any byte outside the range $00..$1F will end the range
+          written to the Char Gen RAM
+ len -- Number of character scan lines to write -- one character
+        contains 8 scan lines. NOTE: Not range-limited!
+Detailed Display Information:
+----------------------------
+
+The display seems to use the Samsung KS0066 LCD display controller,
+which accepts the same command set as the HD44780 controller, and has
+a parallel interface either 4 bits or 8 bits wide.
+
+It seems that it was designed as low-cost as possible, which leads to
+a quirk that makes it more difficult to use than other, larger LCD
+character displays. The 16 characters of the display are not mapped to
+consecutive memory addresses; the display internally is organized like
+a 2 line by 8 character display, but with the to "lines" side-by-side
+instead of above and below.
+
+In a larger, 2 line by 16 character display, the display is actually
+a 2x16 window into display memory organized as 2 lines by 40 characters,
+and the display can be treated as a sliding window over that display memory.
+
+This 1x16 display is very similar: each 8-character half of the display
+is a sliding window into the 40 character line in display memory. But that
+means that there is a discontinuity in memory addressing across the
+characters of the display, as seen in the following table:
+
+DDRAM Address Map:
+------------------   
+    00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15   <- CHARACTER POSITION
+   Ÿ———————————————
+   ‘00‘01‘02‘03‘04‘05‘06‘07‘40‘41‘42‘43‘44‘45‘46‘47‘  <- DDRAM ADDRESS (unshifted)
+   –––––––––––––––œ
+
+Furthermore, if the display controller commands to shift the dislpay
+left or right are used, the two halves do not act like they are
+connected: the left 8 characters only display portions of the memory
+region from $00 to $27, while the right 8 characters display the region
+from $40 to $67. Similarly, the commands to shift the cursor left and
+right do not cause the cursor to move across the two halves, and writing
+a series of characters does not cross the halves either.
+
+The goal of this driver is to make the display appear to be a single-line
+display of 16 conesutive characters within a 40 character display memory.
+
+The approach taken is to mirror the contents of each "line" of the display
+memory (addresses $00..$27 and $40..$67) into the other half at the proper
+offsets so that the display seems to shift correctly when those shift
+commands are used. Furthermore, writing to the display should appear to
+cross from one half of the display to the other, without requiring the
+caller to take any special action.
+
+This means:
+- When writing characters to the display, they need to be written twice:
+  once in the low addresses ($00..$27) and once in the matching high
+  addresses ($40..$67)
+- When writing characters, make sure the cursor (next RAM address) ends
+  up in the "right" place for cursor display on the screen.
+- Remember the amount of shift of the display, so that we can correctly
+  map from display position to display RAM address.
+- When shifting the cursor using the cursor shift commands for the
+  controller, we have to deal with the discontinuity between the two
+  halves of the display.
+
+  (c) Copyright 2010 Tom Dinger
+
+Ÿ
+‘                        TERMS OF USE: MIT License                           ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a     ‘
+‘copy of this software and associated documentation files (the               ‘
+‘"Software"), to deal in the Software without restriction, including         ‘
+‘without limitation the rights to use, copy, modify, merge, publish,         ‘
+‘distribute, sublicense, and/or sell copies of the Software, and to          ‘
+‘permit persons to whom the Software is furnished to do so, subject to       ‘
+‘the following conditions:                                                   ‘
+‘                                                                            ‘
+‘The above copyright notice and this permission notice shall be included     ‘
+‘in all copies or substantial portions of the Software.                      ‘
+‘                                                                            ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS     ‘
+‘OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF                  ‘
+‘MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.      ‘
+‘IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, ‘
+‘DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR       ‘
+‘OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE   ‘
+‘USE OR OTHER DEALINGS IN THE SOFTWARE.                                      ‘
+œ

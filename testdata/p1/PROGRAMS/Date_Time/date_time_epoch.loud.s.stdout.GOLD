@@ -1,0 +1,25 @@
+CON, _eunix, 2440588
+CON, _edos, 2444240
+CON, _eprop, 2451545
+CON, _epoch, 2440588
+PARAM, toJD, y, 0, 0
+PARAM, toJD, m, 0, 1
+PARAM, toJD, d, 0, 2
+PUB, toJD, 0, 3
+PARAM, toSPD, h, 1, 0
+PARAM, toSPD, m, 1, 1
+PARAM, toSPD, s, 1, 2
+PUB, toSPD, 1, 3
+PARAM, timeETV, etv, 2, 0
+PUB, timeETV, 2, 1
+PARAM, dateETV, etv, 3, 0
+PUB, dateETV, 3, 1
+PARAM, toETV, y, 4, 0
+PARAM, toETV, mo, 4, 1
+PARAM, toETV, d, 4, 2
+PARAM, toETV, h, 4, 3
+PARAM, toETV, m, 4, 4
+PARAM, toETV, s, 4, 5
+PUB, toETV, 4, 6
+PARAM, toCal, jd, 5, 0
+PUB, toCal, 5, 1

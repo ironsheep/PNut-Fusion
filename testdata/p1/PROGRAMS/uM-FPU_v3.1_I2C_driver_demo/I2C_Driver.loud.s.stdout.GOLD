@@ -1,0 +1,77 @@
+CON, _NAK, 1
+CON, _ACK, 0
+CON, _MAXSTRL, 16
+PARAM, Init, i2cSDA, 0, 0
+PARAM, Init, i2cSCL, 0, 1
+PUB, Init, 0, 2
+PARAM, PingDeviceAt, addr, 1, 0
+PUB, PingDeviceAt, 1, 1
+PARAM, ReadByteFrom, addr, 2, 0
+PARAM, ReadByteFrom, reg, 2, 1
+PUB, ReadByteFrom, 2, 2
+PARAM, Read2BytesFrom, addr, 3, 0
+PARAM, Read2BytesFrom, reg, 3, 1
+PUB, Read2BytesFrom, 3, 2
+PARAM, ReadRegFrom, addr, 4, 0
+PARAM, ReadRegFrom, reg, 4, 1
+PUB, ReadRegFrom, 4, 2
+PARAM, ReadStrFrom, addr, 5, 0
+PARAM, ReadStrFrom, reg, 5, 1
+PUB, ReadStrFrom, 5, 2
+PARAM, WriteByteTo, addr, 6, 0
+PARAM, WriteByteTo, reg, 6, 1
+PARAM, WriteByteTo, lng, 6, 2
+PUB, WriteByteTo, 6, 3
+PARAM, Write2BytesTo, addr, 7, 0
+PARAM, Write2BytesTo, reg, 7, 1
+PARAM, Write2BytesTo, b1, 7, 2
+PARAM, Write2BytesTo, b2, 7, 3
+PUB, Write2BytesTo, 7, 4
+PARAM, Write3BytesTo, addr, 8, 0
+PARAM, Write3BytesTo, reg, 8, 1
+PARAM, Write3BytesTo, b1, 8, 2
+PARAM, Write3BytesTo, b2, 8, 3
+PARAM, Write3BytesTo, b3, 8, 4
+PUB, Write3BytesTo, 8, 5
+PARAM, Write4BytesTo, addr, 9, 0
+PARAM, Write4BytesTo, reg, 9, 1
+PARAM, Write4BytesTo, b1, 9, 2
+PARAM, Write4BytesTo, b2, 9, 3
+PARAM, Write4BytesTo, b3, 9, 4
+PARAM, Write4BytesTo, b4, 9, 5
+PUB, Write4BytesTo, 9, 6
+PARAM, Write5BytesTo, addr, 10, 0
+PARAM, Write5BytesTo, reg, 10, 1
+PARAM, Write5BytesTo, b1, 10, 2
+PARAM, Write5BytesTo, b2, 10, 3
+PARAM, Write5BytesTo, b3, 10, 4
+PARAM, Write5BytesTo, b4, 10, 5
+PARAM, Write5BytesTo, b5, 10, 6
+PUB, Write5BytesTo, 10, 7
+PARAM, Write6BytesTo, addr, 11, 0
+PARAM, Write6BytesTo, reg, 11, 1
+PARAM, Write6BytesTo, b1, 11, 2
+PARAM, Write6BytesTo, b2, 11, 3
+PARAM, Write6BytesTo, b3, 11, 4
+PARAM, Write6BytesTo, b4, 11, 5
+PARAM, Write6BytesTo, b5, 11, 6
+PARAM, Write6BytesTo, b6, 11, 7
+PUB, Write6BytesTo, 11, 8
+PARAM, Write2BytesRegsTo, addr, 12, 0
+PARAM, Write2BytesRegsTo, reg, 12, 1
+PARAM, Write2BytesRegsTo, com, 12, 2
+PARAM, Write2BytesRegsTo, cntr, 12, 3
+PARAM, Write2BytesRegsTo, fPtr, 12, 4
+PUB, Write2BytesRegsTo, 12, 5
+PARAM, WriteByteStrTo, addr, 13, 0
+PARAM, WriteByteStrTo, reg, 13, 1
+PARAM, WriteByteStrTo, b, 13, 2
+PARAM, WriteByteStrTo, longPtr, 13, 3
+PUB, WriteByteStrTo, 13, 4
+PUB, Start, 14, 0
+PUB, Stop, 15, 0
+PARAM, Read, ackBit, 16, 0
+PUB, Read, 16, 1
+PUB, ReadChar, 17, 0
+PARAM, Write, lng, 18, 0
+PUB, Write, 18, 1

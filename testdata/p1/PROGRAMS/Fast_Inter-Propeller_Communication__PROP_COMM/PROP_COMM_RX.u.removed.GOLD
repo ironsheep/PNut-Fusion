@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+PROP_COMM_RX.waitrx
+PROP_COMM_RX.waitrx_wd
+---------------
+    2 methods removed
+    0 objects removed
+   56 bytes saved
+--------------------------

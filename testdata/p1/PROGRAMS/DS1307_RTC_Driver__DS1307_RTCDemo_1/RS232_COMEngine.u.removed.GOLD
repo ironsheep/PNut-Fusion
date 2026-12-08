@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+RS232_COMEngine.receiverFull
+RS232_COMEngine.receiverFlush
+RS232_COMEngine.transmitByte
+RS232_COMEngine.transmitString
+RS232_COMEngine.COMEngineStart
+RS232_COMEngine.COMEngineStop
+---------------
+    6 methods removed
+    0 objects removed
+  192 bytes saved
+--------------------------

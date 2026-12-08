@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _irrpin, 0
+CON, _device, 0
+CON, _dlyrpt, 6
+PUB, start, 0, 0
+PUB, sp, 1, 0
+PUB, nl, 2, 0

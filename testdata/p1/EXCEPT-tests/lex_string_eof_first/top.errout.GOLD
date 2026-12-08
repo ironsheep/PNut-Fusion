@@ -1,0 +1,4 @@
+top.spin(5:8) : error : Expected a terminating quote
+Line:
+  byte "
+Offending Item: "

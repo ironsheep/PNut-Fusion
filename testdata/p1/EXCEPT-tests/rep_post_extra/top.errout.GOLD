@@ -1,0 +1,4 @@
+top.spin(4:11) : error : Expected end of line
+Line:
+  while x y
+Offending Item: y

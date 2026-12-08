@@ -1,0 +1,29 @@
+CON, _clkmode, 1032
+CON, _clkfreq, 80000000
+CON, SCLpin, 2
+CON, SDApin, 4
+CON, WRITE, 210
+CON, READ, 211
+CON, CTRL_REG1, 32
+CON, CTRL_REG3, 34
+CON, CTRL_REG4, 35
+CON, STATUS_REG, 39
+CON, OUT_X_INC, 168
+CON, x_idx, 0
+CON, y_idx, 1
+CON, z_idx, 2
+PUB, Main, 0, 0
+PUB, RawXYZ, 1, 0
+PUB, Calibrate, 2, 0
+PUB, WaitForDataReady, 3, 0
+PARAM, Wrt_1B, SUB1, 4, 0
+PARAM, Wrt_1B, data, 4, 1
+PUB, Wrt_1B, 4, 2
+PARAM, Wrt_MultiB, SUB2, 5, 0
+PARAM, Wrt_MultiB, data, 5, 1
+PARAM, Wrt_MultiB, data2, 5, 2
+PUB, Wrt_MultiB, 5, 3
+PARAM, Read_1B, SUB3, 6, 0
+PUB, Read_1B, 6, 1
+PARAM, Read_MultiB, SUB3, 7, 0
+PUB, Read_MultiB, 7, 1

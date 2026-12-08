@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialUART.rxcheck
+FullDuplexSerialUART.rxtime
+FullDuplexSerialUART.rx
+FullDuplexSerialUART.tx
+FullDuplexSerialUART.str
+---------------
+    5 methods removed
+    0 objects removed
+  128 bytes saved
+--------------------------

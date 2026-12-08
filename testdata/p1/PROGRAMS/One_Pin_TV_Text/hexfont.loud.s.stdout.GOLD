@@ -1,0 +1,3 @@
+CON, AS_VIEWED, 0
+CON, FONT_CHARS, 256
+PUB, GetPtrToFontTable, 0, 0

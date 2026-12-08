@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+imumathq.StrToQval
+imumathq.QvalToIangle
+imumathq.Qmul
+imumathq.Qdiv
+imumathq.Qsqr
+imumathq.Qradius
+imumathq.Deg_ATAN2
+imumathq.SIN_ROM
+imumathq.QLn
+imumathq.Div64
+---------------
+   10 methods removed
+    0 objects removed
+ 1364 bytes saved
+--------------------------

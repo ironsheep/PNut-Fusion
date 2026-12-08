@@ -1,0 +1,60 @@
+Unused Method Elimination:
+Unused Methods:
+FPU64_ARITH_Driver.L32_To_F32
+FPU64_ARITH_Driver.F32_To_L32
+FPU64_ARITH_Driver.F32_To_F64
+FPU64_ARITH_Driver.F64_To_F32
+FPU64_ARITH_Driver.F32_To_STR
+FPU64_ARITH_Driver.L32_To_STR
+FPU64_ARITH_Driver.F64_To_STR
+FPU64_ARITH_Driver.L64_To_STR
+FPU64_ARITH_Driver.STR_To_F32
+FPU64_ARITH_Driver.STR_To_L32
+FPU64_ARITH_Driver.STR_To_F64
+FPU64_ARITH_Driver.STR_To_L64
+FPU64_ARITH_Driver.F32_NEG
+FPU64_ARITH_Driver.F32_INV
+FPU64_ARITH_Driver.F32_ADD
+FPU64_ARITH_Driver.F32_SUB
+FPU64_ARITH_Driver.F32_MUL
+FPU64_ARITH_Driver.F32_DIV
+FPU64_ARITH_Driver.F32_EQ
+FPU64_ARITH_Driver.F32_GT
+FPU64_ARITH_Driver.F64_NEG
+FPU64_ARITH_Driver.F64_INV
+FPU64_ARITH_Driver.F64_ADD
+FPU64_ARITH_Driver.F64_SUB
+FPU64_ARITH_Driver.F64_MUL
+FPU64_ARITH_Driver.F64_DIV
+FPU64_ARITH_Driver.L64_NEG
+FPU64_ARITH_Driver.L64_ADD
+FPU64_ARITH_Driver.L64_SUB
+FPU64_ARITH_Driver.L64_MUL
+FPU64_ARITH_Driver.L64_DIV
+FPU64_ARITH_Driver.Reset
+FPU64_ARITH_Driver.CheckReady
+FPU64_ARITH_Driver.Wait
+FPU64_ARITH_Driver.ReadSyncChar
+FPU64_ARITH_Driver.ReadInterVar
+FPU64_ARITH_Driver.ReadRaFloatAsStr
+FPU64_ARITH_Driver.ReadRaLongAsStr
+FPU64_ARITH_Driver.WriteCmd
+FPU64_ARITH_Driver.WriteCmdByte
+FPU64_ARITH_Driver.WriteCmd2Bytes
+FPU64_ARITH_Driver.WriteCmd3Bytes
+FPU64_ARITH_Driver.WriteCmd4Bytes
+FPU64_ARITH_Driver.WriteCmdLong
+FPU64_ARITH_Driver.WriteCmdDLong
+FPU64_ARITH_Driver.WriteCmdRnLong
+FPU64_ARITH_Driver.WriteCmdRnDLong
+FPU64_ARITH_Driver.WriteCmdStr
+FPU64_ARITH_Driver.WriteRegs
+FPU64_ARITH_Driver.ReadByte
+FPU64_ARITH_Driver.ReadReg
+FPU64_ARITH_Driver.ReadStr
+FPU64_ARITH_Driver.ReadRegs
+---------------
+   53 methods removed
+    0 objects removed
+ 1780 bytes saved
+--------------------------

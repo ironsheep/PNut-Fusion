@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+TextBox.IsIn
+TextBox.Clear
+TextBox.Print
+TextBox.Scroll
+TextBox.Title
+TextBox.set_gzidx
+TextBox.get_gzidx
+---------------
+    7 methods removed
+    0 objects removed
+  500 bytes saved
+--------------------------

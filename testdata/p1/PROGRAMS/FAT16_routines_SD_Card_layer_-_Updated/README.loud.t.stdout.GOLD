@@ -1,0 +1,5 @@
+README.spin
+README.spin(123:4) : error : Expected a unique object name
+Line:
+   sdrw_test: "sdrw_VGA_Demo" ' a simple Vga example of use including Changes
+Offending Item: sdrw_test

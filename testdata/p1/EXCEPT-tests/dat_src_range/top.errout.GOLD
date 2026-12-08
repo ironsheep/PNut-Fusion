@@ -1,0 +1,4 @@
+top.spin(5:21) : error : Source register/constant cannot exceed $1FF
+Line:
+        mov     a, #$200
+Offending Item: $200

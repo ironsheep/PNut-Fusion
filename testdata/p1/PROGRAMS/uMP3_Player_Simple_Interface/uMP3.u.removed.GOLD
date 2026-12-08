@@ -1,0 +1,26 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+Extended_FDSerial.RxCheck
+Extended_FDSerial.Tx
+Extended_FDSerial.Rx
+Extended_FDSerial.dec
+Extended_FDSerial.hex
+Extended_FDSerial.bin
+Extended_FDSerial.rxDec
+Extended_FDSerial.rxDecTime
+Extended_FDSerial.rxHex
+Extended_FDSerial.rxHexTime
+Extended_FDSerial.RxStr
+Extended_FDSerial.IntOfString
+Extended_FDSerial.FracOfString
+uMP3.play
+uMP3.setVol
+uMP3.wait
+---------------
+   19 methods removed
+    0 objects removed
+ 1212 bytes saved
+--------------------------

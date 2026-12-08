@@ -1,0 +1,273 @@
+Compiling...
+ShellSortTest.spin
+|-FullDuplexSerialPlus.spin
+|-ShellSort.spin
+Done.
+Program size is 1984 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: MAXDIRECTIONS
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: CR
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: TESTSHELLSORT
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: DEBUG
+TYPE: 4F   VALUE: 00000103 (00000000)   NAME: SORT
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000005 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: RXCHECK
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: RXTIME
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: GETSTR
+TYPE: 50   VALUE: 0000010A (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000000B (00000000)   NAME: GETDEC
+TYPE: 50   VALUE: 0000010C (00000000)   NAME: STRTODEC
+TYPE: 50   VALUE: 0000020D (00000000)   NAME: BIN
+TYPE: 50   VALUE: 0000000E (00000000)   NAME: GETBIN
+TYPE: 50   VALUE: 0000010F (00000000)   NAME: STRTOBIN
+TYPE: 50   VALUE: 00000210 (00000000)   NAME: HEX
+TYPE: 50   VALUE: 00000011 (00000000)   NAME: GETHEX
+TYPE: 50   VALUE: 00000112 (00000000)   NAME: STRTOHEX
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: SORT
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: PASS
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SENSORDIR
+TYPE: 47   VALUE: 00000204 (00000000)   NAME: SENSORDIST
+TYPE: 47   VALUE: 00000404 (00000000)   NAME: SEED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DIRECTIONS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ERRORS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: RANDDIR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: RANDDIST
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: RANDIDX
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: RANDROWMATCH
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: NUMBERSSORTED
+
+Distilled longs: 0
+
+OBJ bytes: 2038
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 50 04 B0 07 88 03 02 02 10 00 20 00 88 03 08 04   P......... .....
+0010- 40 07 50 04 01 37 24 38 1E 35 39 96 00 06 02 01   @.P..7$8.59.....
+0020- 36 41 35 6D 35 CD 20 39 D0 21 C9 84 04 35 7D 01   6A5m5. 9.!...5}.
+0030- 87 81 7E 06 02 08 01 40 06 02 0A 01 87 81 97 06   ..~....@........
+0040- 02 08 CA 84 04 8C E9 37 06 F7 65 64 35 FC 0A 02   .......7..ed5...
+0050- 36 65 01 87 81 C1 06 02 08 01 64 06 02 0A 01 87   6e........d.....
+0060- 81 E5 06 02 08 35 69 CA 84 04 8C E9 39 01 67 F7   .....5i.....9.g.
+0070- 68 D9 04 CA 84 04 8C E9 68 D9 82 04 CA 84 04 8C   h.......h.......
+0080- E9 64 36 ED F7 79 78 D8 04 71 78 D8 82 04 75 35   .d6..yx..qx...u5
+0090- 64 36 ED 6A 02 51 01 87 81 FD 06 02 08 01 CB 82   d6.j.Q..........
+00A0- 04 47 64 06 03 01 35 69 68 35 FA 0A 24 68 36 ED   .Gd...5ih5..$h6.
+00B0- D8 82 04 68 D8 82 04 FA 0A 17 01 87 82 14 06 02   ...h............
+00C0- 08 01 87 82 35 06 02 08 01 87 82 56 06 02 08 6E   ....5......V...n
+00D0- 2E 68 D8 82 04 74 FC 68 D8 04 70 FC F0 0A 02 34   .h...t.h..p....4
+00E0- 7D 35 64 36 ED 6A 02 40 7C 35 FC 0A 80 55 01 87   }5d6.j.@|5...U..
+00F0- 82 77 06 02 08 01 87 82 98 06 02 08 01 87 82 B9   .w..............
+0100- 06 02 08 01 87 82 DA 06 02 08 01 87 83 10 06 02   ................
+0110- 08 01 70 06 02 0A 01 87 83 1C 06 02 08 01 74 06   ..p...........t.
+0120- 02 0A 01 87 83 28 06 02 08 01 78 06 02 0A 01 87   .....(....x.....
+0130- 83 31 06 02 08 01 7C 06 02 0A 01 87 83 41 06 02   .1....|......A..
+0140- 08 6E 2E 6C 35 FC 0A 06 CC 20 64 EC CD 20 01 87   .n.l5.... d.. ..
+0150- 83 43 06 02 08 01 CC 20 06 02 0A 01 87 83 6B 06   .C..... ......k.
+0160- 02 08 01 87 83 6D 06 02 08 01 6C 06 02 0A 01 87   .....m....l.....
+0170- 83 83 06 02 08 01 87 83 85 06 02 08 42 2E 04 FE   ............B...
+0180- AC 32 53 68 65 6C 6C 20 53 6F 72 74 20 54 65 73   .2Shell Sort Tes
+0190- 74 20 2D 2D 20 50 61 73 73 20 00 0D 2D 2D 2D 2D   t -- Pass ..----
+01A0- 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D   ----------------
+01B0- 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D 2D   ----------------
+01C0- 2D 2D 2D 0D 00 4E 75 6D 62 65 72 20 6F 66 20 64   ---..Number of d
+01D0- 69 72 65 63 74 69 6F 6E 73 20 74 68 69 73 20 70   irections this p
+01E0- 61 73 73 20 69 73 3A 20 00 0D 46 69 6C 6C 69 6E   ass is: ..Fillin
+01F0- 67 20 61 72 72 61 79 73 20 2E 20 2E 20 2E 20 0D   g arrays . . . .
+0200- 00 53 6F 72 74 69 6E 67 20 61 72 72 61 79 73 20   .Sorting arrays 
+0210- 2E 20 2E 20 2E 20 0D 00 2A 2A 2A 2A 2A 2A 2A 2A   . . . ..********
+0220- 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A   ****************
+0230- 2A 2A 2A 2A 2A 2A 2A 0D 00 2A 2A 2A 2A 2A 20 45   *******..***** E
+0240- 52 52 4F 52 20 69 6E 20 73 6F 72 74 20 6F 72 64   RROR in sort ord
+0250- 65 72 20 2A 2A 2A 2A 2A 0D 00 2A 2A 2A 2A 2A 2A   er *****..******
+0260- 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A 2A   ****************
+0270- 2A 2A 2A 2A 2A 2A 2A 2A 2A 0D 00 40 40 40 40 40   *********..@@@@@
+0280- 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40   @@@@@@@@@@@@@@@@
+0290- 40 40 40 40 40 40 40 40 40 40 0D 00 40 40 40 40   @@@@@@@@@@..@@@@
+02A0- 40 40 40 40 20 45 52 52 4F 52 20 69 6E 20 73 6F   @@@@ ERROR in so
+02B0- 72 74 20 40 40 40 40 40 40 40 40 0D 00 40 40 40   rt @@@@@@@@..@@@
+02C0- 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40   @@@@@@@@@@@@@@@@
+02D0- 40 40 40 40 40 40 40 40 40 40 40 40 0D 00 43 6F   @@@@@@@@@@@@..Co
+02E0- 75 6C 64 20 6E 6F 74 20 66 69 6E 64 20 74 68 65   uld not find the
+02F0- 20 66 6F 6C 6C 6F 77 69 6E 67 20 72 6F 77 20 69    following row i
+0300- 6E 20 74 68 65 20 73 6F 72 74 65 64 20 64 61 74   n the sorted dat
+0310- 61 3A 0D 00 44 69 72 65 63 74 69 6F 6E 3A 20 00   a:..Direction: .
+0320- 20 44 69 73 74 61 6E 63 65 3A 20 00 20 49 6E 64    Distance: . Ind
+0330- 65 78 3A 20 00 20 72 61 6E 64 52 6F 77 4D 61 74   ex: . randRowMat
+0340- 63 68 3A 20 00 0D 00 43 6F 75 6E 74 20 6F 66 20   ch: ...Count of 
+0350- 6E 75 6D 62 65 72 73 20 73 6F 72 74 65 64 20 77   numbers sorted w
+0360- 69 74 68 6F 75 74 20 65 72 72 6F 72 3A 20 00 0D   ithout error: ..
+0370- 00 54 6F 74 61 6C 20 65 72 72 6F 72 73 20 73 6F   .Total errors so
+0380- 20 66 61 72 3A 20 00 0D 00 0D 00 00 B8 03 13 00    far: ..........
+0390- 9C 01 00 00 BE 01 00 00 CC 01 00 00 ED 01 00 00   ................
+03A0- F9 01 00 00 03 02 00 00 16 02 04 00 33 02 00 00   ............3...
+03B0- 40 02 04 00 56 02 04 00 94 02 2C 00 9E 02 0C 00   @...V.....,.....
+03C0- CE 02 00 00 E5 02 2C 00 EF 02 08 00 1F 03 00 00   ......,.........
+03D0- 47 03 2C 00 51 03 08 00 F0 A9 BC A0 10 A8 FC 80   G.,.Q...........
+03E0- 54 AA BC 08 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80   T.......U..,....
+03F0- 54 AA BC 08 01 BE FC A0 55 BE BC 2C 04 A8 FC 80   T.......U..,....
+0400- 54 AE BC 08 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80   T.......T.......
+0410- 54 B4 BC 08 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62   T...Z.........|b
+0420- 02 AE 7C 61 5F E8 9B 68 5F EC AB 68 33 C8 FC A0   ..|a_..h_..h3...
+0430- 64 BC BC 5C 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C   d..\..|b..<a..d\
+0440- 09 B8 FC A0 58 BA BC A0 01 BA FC 28 F1 BB BC 80   ....X......(....
+0450- 58 BA BC 80 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84   X...d..\].......
+0460- 00 A8 7C C1 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30   ..|...L\..<a...0
+0470- 1E B8 FC E4 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62   .......(...`..|b
+0480- FF B6 D4 6C F0 AB BC 08 5A AA BC 80 55 B6 3C 00   ...l....Z...U.<.
+0490- 5A AA BC 84 01 AA FC 80 0F AA FC 60 F0 AB 3C 08   Z..........`..<.
+04A0- 16 00 7C 5C 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80   ..|\^..\........
+04B0- 54 AA BC 08 04 A8 FC 80 54 AC BC 08 56 AA 3C 86   T.......T...V.<.
+04C0- 33 00 68 5C 60 AC BC 80 56 C2 BC 00 60 AC BC 84   3.h\`...V...`...
+04D0- 01 AC FC 80 0F AC FC 60 54 AC 3C 08 00 C3 FC 68   .......`T.<....h
+04E0- 02 C2 FC 2C 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0   ...,...h........
+04F0- 04 AE 7C 62 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29   ..|b..|a...l...)
+0500- 5F E8 AB 70 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C   _..p_..tX...^..\
+0510- 63 A8 BC A0 F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C   c.........|.M.L\
+0520- 46 C4 FC E4 33 00 7C 5C 01 05 02 47 35 37 01 1A   F...3.|\...G57..
+0530- 57 67 37 21 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34   Wg7!.5.p.. .(.$4
+0540- C7 4C 47 28 36 EC 42 80 61 32 40 0A 05 42 98 36   .LG(6.B.a2@..B.6
+0550- ED 21 47 35 38 09 1A 32 50 4C 36 EC 37 23 E8 FB   .!G58..2PL6.7#..
+0560- 0B 02 04 74 64 4C 99 38 4C 36 EC 37 23 E8 4D 5C   ...tdL.8L6.7#.M\
+0570- 37 02 E8 0A 03 01 05 04 32 00 05 06 62 80 35 F9   7.......2...b.5.
+0580- 0A 02 04 75 32 00 05 06 35 FE 0A 02 04 77 32 62   ...u2...5....w2b
+0590- 3E 48 44 FB 0A 0B 48 98 28 61 48 36 EC 37 23 E8   >HD...H.(aH6.7#.
+05A0- 49 32 3F 91 69 00 05 06 62 80 35 FE 3F 91 68 ED   I2?.i...b.5.?.h.
+05B0- 35 C0 39 03 E8 F6 F6 64 FA F2 0B 02 04 67 32 64   5.9....d.....g2d
+05C0- 16 08 08 01 66 AE 80 05 03 09 78 32 6A 18 00 05   ....f.....x2j...
+05D0- 04 64 6A AE 92 80 38 0D FC 0B 02 04 71 6A B6 82   .dj...8.....qj..
+05E0- 18 32 64 35 F9 0A 07 66 46 01 38 2D 05 03 3B 3B   .2d5...fF.8-..;;
+05F0- 9A CA 00 69 38 0A 08 27 64 68 FE 0A 10 01 64 68   ...i8..'dh....dh
+0600- F6 38 30 EC 05 03 68 66 57 62 1C 04 0C 60 68 36   .80...hfWb...`h6
+0610- FC F2 0A 05 01 38 30 05 03 38 0A 6A 56 09 59 32   .....80..8.jV.Y2
+0620- 01 67 05 09 00 67 05 0C 61 32 35 6E 80 61 64 6E   .g...g..a25n.adn
+0630- AE 90 6A 80 35 FC 0B 17 68 38 30 FE 68 38 39 FD   ..j.5...h80.h89.
+0640- F0 0A 0A 60 38 0A F4 68 38 30 ED EC 61 04 5F 64   ...`8..h80..a._d
+0650- 80 38 2D FC 0A 03 60 E6 61 32 37 04 68 ED 66 43   .8-...`.a27.h.fC
+0660- 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05 03 09 73   h...6f.6.80....s
+0670- 32 01 67 05 09 00 67 05 0F 61 32 35 6E 80 61 64   2.g...g..a25n.ad
+0680- 6E AE 90 6A 80 35 FC 0B 17 68 38 30 FE 68 38 31   n..j.5...h80.h81
+0690- FD F0 0A 0A 60 37 00 F4 68 38 30 ED EC 61 04 5F   ....`7..h80..a._
+06A0- 64 80 38 2D FC 0A 03 60 E6 61 32 37 02 68 ED 37   d.8-...`.a27.h.7
+06B0- 00 E3 66 43 68 08 1B 01 35 39 03 42 37 01 66 C1   ..fCh...59.B7.f.
+06C0- 37 23 E8 38 30 38 39 12 38 41 38 46 12 0F 05 03   7#.8089.8A8F....
+06D0- 09 65 32 01 67 05 09 00 67 05 12 61 32 35 6E 80   .e2.g...g..a25n.
+06E0- 61 64 6E AE 90 6A 80 35 FC 0B 80 4C 68 38 30 FE   adn..j.5...Lh80.
+06F0- 68 38 39 FD F0 0A 0C 60 37 03 F4 68 38 30 ED EC   h89....`7..h80..
+0700- 61 04 32 68 38 41 FE 68 38 46 FD F0 0A 0F 60 37   a.2h8A.h8F....`7
+0710- 03 F4 38 0A 68 EC 38 41 ED EC 61 04 18 68 38 61   ..8.h.8A..a..h8a
+0720- FE 68 38 66 FD F0 0A 0D 60 37 03 F4 38 0A 68 EC   .h8f....`7..8.h.
+0730- 38 61 ED EC 61 04 FF A9 64 80 38 2D FC 0A 03 60   8a..a...d.8-...`
+0740- E6 61 32 00 70 00 02 00 08 00 14 00 6C 37 00 F6   .a2.p.......l7..
+0750- 79 78 35 FA 0A 80 5B 78 71 70 75 64 70 D0 7D 68   yx5...[xqpudp.}h
+0760- 70 D0 CD 20 74 78 FE 64 74 78 ED D0 7C FA F0 0A   p.. tx.dtx..|...
+0770- 16 64 74 78 ED D0 64 74 D1 68 74 78 ED D0 68 74   .dtx..dt.htx..ht
+0780- D1 74 78 ED 75 04 5D 7C 64 74 D1 CC 20 68 74 D1   .tx.u.]|dt.. ht.
+0790- 78 6C 36 ED 72 02 42 78 37 00 FC 0A 04 36 79 04   xl6.r.Bx7....6y.
+07A0- 0E 78 36 FC 0A 04 35 79 04 05 78 37 00 F6 79 04   .x6...5y..x7..y.
+07B0- FF 9F 32 00 21 5F 43 4C 4B 4D 4F 44 45 10 08 04   ..2.!_CLKMODE...
+07C0- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 4D   .._XINFREQ.@KL.M
+07D0- 41 58 44 49 52 45 43 54 49 4F 4E 53 10 80 00 00   AXDIRECTIONS....
+07E0- 00 43 52 10 0D 00 00 00 54 45 53 54 53 48 45 4C   .CR.....TESTSHEL
+07F0- 4C 53 4F 52 54 00                                 LSORT.
+ ShellSortTest.spin
+
+ Copyright (c) 2008 Andrew Walton
+ See end of file for terms of use.
+
+ This file tests the ShellSort object.  It uses a contrived example to
+ create rows of data that are sorted.  The data is printed before and
+ after it is sorted and the sort order is checked.
+
+ This program requires no connections to the propeller other than the
+ prop plug or prop clip.  The output from the program can be viewed
+ using the basic stamp debug console.  Make sure the debug console is
+ set to serial port "none" when you program the propeller.  Then set the
+ debug window to whatever serial port is being emulated by the prop plug.
+
+ The example:
+
+      This test program simulates a range-finding sensor that can turn.
+      For every measurement, the range-finder captures a distance and a
+      direction.  The Shell sort is used to sort the distances in
+      ascending order.  Since the point of this program is to test the
+      sort, it uses random numbers instead of a real sensor.
+
+ The black box test: (http://en.wikipedia.org/wiki/Black_box_testing)
+
+      Since we want to test the ShellSort object, we do not need real sensor
+      data.  Instead, the test will use random numbers and will run in an
+      infinite loop to achieve good test coverage.
+
+      Since the user will not want to watch this run for a long time, the
+      test program keeps a running count of errors that have been seen.  You
+      will need to log the output to a file to get the details of any errors
+      that are discovered.
+ 
+
+Object "ShellSortTest" Interface:
+
+PUB  TestShellSort
+
+Program:  492 Longs
+Variable: 276 Longs
+
+ Objects Used
+ -------------------
+ FullDuplexSerialPlus is used to output to Basic Stamp Debug window.   
+ ShellSort is the sorting object under test.  
+
+__________________
+PUB  TestShellSort
+
+
+ Start Serial Port Cog using pins and baud rate for BS Debug window 
+ Initialize variables  
+ Generate sensor data (random directions and distances) and print it to
+ the Debug window
+ Check that directions != 0
+Debug.str(string("Index: "))
+Debug.dec(dir) 
+Debug.str(string(" Direction: "))
+Debug.dec(SensorDir[dir]) 
+Debug.str(string(" Distance: "))
+Debug.dec(SensorDist[dir])
+Debug.str(string(CR))
+ Remember a random row of the table to make sure the distance column
+ was moved with the direction column.
+ Sort the data from smallest distance to largest 
+ Print the sorted data
+ Check that list was sorted correctly
+ Check random row to see if direction column got moved with its
+ corresponding distance
+ Add cumulative count of numbers sorted without error
+ Print cumulative count of numbers sorted without error
+ Print running count of errors  
+
+                            TERMS OF USE: MIT License                                                           
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

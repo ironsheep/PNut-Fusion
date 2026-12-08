@@ -1,0 +1,20 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, Enable, 0
+CON, Clock, 1
+CON, Data, 2
+PUB, DEMO_Initialization, 0, 0
+PUB, Compass_Demo, 1, 0
+PARAM, DrawCompassNeedle, _Deg, 2, 0
+PARAM, DrawCompassNeedle, Character, 2, 1
+PUB, DrawCompassNeedle, 2, 2
+PUB, DrawCompassCircle, 3, 0
+PARAM, Deg2Bit13, _Deg, 4, 0
+PUB, Deg2Bit13, 4, 1
+PARAM, GetCosine, angle, 5, 0
+PUB, GetCosine, 5, 1
+PARAM, GetSine, angle, 6, 0
+PUB, GetSine, 6, 1
+PARAM, CRSRXY, X, 7, 0
+PARAM, CRSRXY, Y, 7, 1
+PUB, CRSRXY, 7, 2

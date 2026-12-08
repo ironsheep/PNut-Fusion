@@ -1,0 +1,22 @@
+CON, SCANLINE_BUFFER, 30720
+CON, NUM_LINES, 224
+CON, DISPLAY_LIST, 30556
+CON, ROM_FONT, 32768
+CON, Last_Scanline, 223
+CON, num_sprites, 32
+CON, Sfield, 0
+CON, DField, 9
+CON, oam_enable, 0
+CON, oam_flip, 4
+CON, oam_mirror, 8
+CON, oam_yexpand, 12
+CON, oam_xexpand, 16
+CON, oam_solid, 20
+CON, oam_ypos, 24
+CON, oam_xpos, 88
+CON, oam_pattern, 152
+CON, oam_palette, 184
+PARAM, start, cognum, 0, 0
+PARAM, start, readyptr, 0, 1
+PUB, start, 0, 2
+PUB, Return_Address, 1, 0

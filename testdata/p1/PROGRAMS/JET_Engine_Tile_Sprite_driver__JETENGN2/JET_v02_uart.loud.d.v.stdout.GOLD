@@ -1,0 +1,470 @@
+Compiling...
+JET_v02_uart.spin
+Done.
+Program size is 1128 bytes
+TYPE: 43   VALUE: 00369E99 (00000000)   NAME: FNTSC
+TYPE: 43   VALUE: 00000E38 (00000000)   NAME: LNTSC
+TYPE: 43   VALUE: 00000270 (00000000)   NAME: SNTSC
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: WNTSC
+TYPE: 43   VALUE: 0043A6D2 (00000000)   NAME: FPAL
+TYPE: 43   VALUE: 0000119C (00000000)   NAME: LPAL
+TYPE: 43   VALUE: 00000305 (00000000)   NAME: SPAL
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: WPAL
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: PARAMCOUNT
+TYPE: 43   VALUE: 00007800 (00000000)   NAME: SCANLINE_BUFFER
+TYPE: 43   VALUE: 000000E0 (00000000)   NAME: NUM_LINES
+TYPE: 43   VALUE: 0000775C (00000000)   NAME: DISPLAY_LIST
+TYPE: 43   VALUE: 0000775A (00000000)   NAME: REQUEST_SCANLINE
+TYPE: 43   VALUE: 00007754 (00000000)   NAME: BORDER_COLOR
+TYPE: 43   VALUE: 0000774C (00000000)   NAME: DEBUG_SHIZZLE
+TYPE: 43   VALUE: 00007740 (00000000)   NAME: BUFFER_ATTRIBS
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COGON
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 0000000C (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000014 (00000008)   NAME: INIT
+TYPE: 4A   VALUE: 0000001C (00000010)   NAME: SUPERFIELD
+TYPE: 4A   VALUE: 0000002C (00000020)   NAME: FIELD
+TYPE: 4A   VALUE: 00000030 (00000024)   NAME: BLACK
+TYPE: 4A   VALUE: 00000070 (00000064)   NAME: NEXTLINE
+TYPE: 4A   VALUE: 00000078 (0000006c)   NAME: VERT
+TYPE: 4A   VALUE: 000000DC (000000d0)   NAME: NOSMOOTH
+TYPE: 4A   VALUE: 0000011C (00000110)   NAME: DO_GFX
+TYPE: 4A   VALUE: 0000011C (00000110)   NAME: GFXLOOP
+TYPE: 4A   VALUE: 00000124 (00000118)   NAME: OVLI1_2
+TYPE: 4A   VALUE: 00000128 (0000011c)   NAME: OVLI2_2
+TYPE: 4A   VALUE: 0000013C (00000130)   NAME: DO_TEXT
+TYPE: 4A   VALUE: 0000013C (00000130)   NAME: TEXTLOOP
+TYPE: 4A   VALUE: 00000150 (00000144)   NAME: VIS_DONE
+TYPE: 4A   VALUE: 0000015C (00000150)   NAME: LINESKIP
+TYPE: 4A   VALUE: 000001A4 (00000198)   NAME: BLANK_LINES
+TYPE: 4A   VALUE: 000001B0 (000001a4)   NAME: BLANK_LINES_RET
+TYPE: 4A   VALUE: 000001B4 (000001a8)   NAME: SENDPIXELS
+TYPE: 4A   VALUE: 000001B8 (000001ac)   NAME: ENDPIXELS
+TYPE: 4A   VALUE: 000001C0 (000001b4)   NAME: SENDPIXELS_RET
+TYPE: 4A   VALUE: 000001C0 (000001b4)   NAME: ENDPIXELS_RET
+TYPE: 4A   VALUE: 000001C4 (000001b8)   NAME: SENDPIXELS_INT
+TYPE: 4A   VALUE: 000001C8 (000001bc)   NAME: LOOP
+TYPE: 4A   VALUE: 000001E8 (000001dc)   NAME: SENDPIXELS_INT_RET
+TYPE: 4A   VALUE: 000001EC (000001e0)   NAME: SERIAL_PAL
+TYPE: 4A   VALUE: 000001F0 (000001e4)   NAME: SERIAL_ALLON
+TYPE: 4A   VALUE: 000001F4 (000001e8)   NAME: TASKS
+TYPE: 4A   VALUE: 00000200 (000001f4)   NAME: LOAD
+TYPE: 4A   VALUE: 00000204 (000001f8)   NAME: PAR
+TYPE: 4A   VALUE: 00000238 (0000022c)   NAME: RD
+TYPE: 4A   VALUE: 00000248 (0000023c)   NAME: WR
+TYPE: 4A   VALUE: 00000264 (00000258)   NAME: LTAB
+TYPE: 4A   VALUE: 000002C0 (000002b4)   NAME: SCALE
+TYPE: 4A   VALUE: 000002D0 (000002c4)   NAME: OFF
+TYPE: 4A   VALUE: 00000338 (0000032c)   NAME: LASTTASK
+TYPE: 4A   VALUE: 00000340 (00000334)   NAME: DIVIDE
+TYPE: 4A   VALUE: 00000348 (0000033c)   NAME: LOOP
+TYPE: 4A   VALUE: 00000358 (0000034c)   NAME: DIVIDE_RET
+TYPE: 4A   VALUE: 0000035C (00000350)   NAME: MULTIPLY
+TYPE: 4A   VALUE: 00000364 (00000358)   NAME: LOOP
+TYPE: 4A   VALUE: 00000370 (00000364)   NAME: MULTIPLY_RET
+TYPE: 4A   VALUE: 00000374 (00000368)   NAME: DISABLED
+TYPE: 4A   VALUE: 00000398 (0000038c)   NAME: BORDERCOLOUR
+TYPE: 4A   VALUE: 0000039C (00000390)   NAME: M8
+TYPE: 4A   VALUE: 000003A0 (00000394)   NAME: M128
+TYPE: 4A   VALUE: 000003A4 (00000398)   NAME: D0
+TYPE: 4A   VALUE: 000003A8 (0000039c)   NAME: D6
+TYPE: 4A   VALUE: 000003AC (000003a0)   NAME: D0S1
+TYPE: 4A   VALUE: 000003B0 (000003a4)   NAME: INTERLACE
+TYPE: 4A   VALUE: 000003B4 (000003a8)   NAME: INVISIBLE
+TYPE: 4A   VALUE: 000003B8 (000003ac)   NAME: VISIBLE
+TYPE: 4A   VALUE: 000003BC (000003b0)   NAME: PHASEFLIP
+TYPE: 4A   VALUE: 000003C0 (000003b4)   NAME: PHASEMASK
+TYPE: 4A   VALUE: 000003C4 (000003b8)   NAME: LINE
+TYPE: 4A   VALUE: 000003C8 (000003bc)   NAME: CONDITION_BITS
+TYPE: 4A   VALUE: 000003CC (000003c0)   NAME: PINS0
+TYPE: 4A   VALUE: 000003D0 (000003c4)   NAME: PINS1
+TYPE: 4A   VALUE: 000003D4 (000003c8)   NAME: SYNC_HIGH1
+TYPE: 4A   VALUE: 000003D8 (000003cc)   NAME: SYNC_HIGH2
+TYPE: 4A   VALUE: 000003DC (000003d0)   NAME: SYNC_LOW1
+TYPE: 4A   VALUE: 000003E0 (000003d4)   NAME: SYNC_LOW2
+TYPE: 4A   VALUE: 000003E4 (000003d8)   NAME: _SCANLINE
+TYPE: 4A   VALUE: 000003E8 (000003dc)   NAME: _BORDERCOLOUR
+TYPE: 4A   VALUE: 000003EC (000003e0)   NAME: _NEXTLINE
+TYPE: 4A   VALUE: 000003F0 (000003e4)   NAME: _TVBUFFER_ATTRIBS
+TYPE: 4A   VALUE: 000003F4 (000003e8)   NAME: SERIAL_VCFG
+TYPE: 4A   VALUE: 000003F8 (000003ec)   NAME: SERIAL_VSCL
+TYPE: 4A   VALUE: 000003FC (000003f0)   NAME: PIN30
+TYPE: 49   VALUE: 00000400 (000003f4)   NAME: WTAB
+TYPE: 49   VALUE: 00000420 (00000414)   NAME: WTABX
+TYPE: 4A   VALUE: 00000420 (00000414)   NAME: LTAB
+TYPE: 4A   VALUE: 00000440 (00000434)   NAME: LTABX
+TYPE: 4B   VALUE: 00000440 (00000434)   NAME: TASKPTR
+TYPE: 4B   VALUE: 00000440 (00000438)   NAME: TASKRET
+TYPE: 4B   VALUE: 00000440 (0000043c)   NAME: T1
+TYPE: 4B   VALUE: 00000440 (00000440)   NAME: T2
+TYPE: 4B   VALUE: 00000440 (00000444)   NAME: T3
+TYPE: 4B   VALUE: 00000440 (00000448)   NAME: M1
+TYPE: 4B   VALUE: 00000440 (0000044c)   NAME: M2
+TYPE: 4B   VALUE: 00000440 (00000450)   NAME: X
+TYPE: 4B   VALUE: 00000440 (00000454)   NAME: HF
+TYPE: 4B   VALUE: 00000440 (00000458)   NAME: HB
+TYPE: 4B   VALUE: 00000440 (0000045c)   NAME: VF
+TYPE: 4B   VALUE: 00000440 (00000460)   NAME: VB
+TYPE: 4B   VALUE: 00000440 (00000464)   NAME: VX
+TYPE: 4B   VALUE: 00000440 (00000468)   NAME: TILE
+TYPE: 4B   VALUE: 00000440 (0000046c)   NAME: PIXELS
+TYPE: 4B   VALUE: 00000440 (00000470)   NAME: STMP
+TYPE: 4B   VALUE: 00000440 (00000474)   NAME: SITR
+TYPE: 4B   VALUE: 00000440 (00000478)   NAME: PIXSCROLL
+TYPE: 4B   VALUE: 00000440 (0000047c)   NAME: HVIS
+TYPE: 4B   VALUE: 00000440 (00000480)   NAME: HREST
+TYPE: 4B   VALUE: 00000440 (00000484)   NAME: HHALF
+TYPE: 4B   VALUE: 00000440 (00000488)   NAME: VVIS
+TYPE: 4B   VALUE: 00000440 (0000048c)   NAME: VINV
+TYPE: 4B   VALUE: 00000440 (00000490)   NAME: VREP
+TYPE: 4B   VALUE: 00000440 (00000494)   NAME: BURST
+TYPE: 4B   VALUE: 00000440 (00000498)   NAME: _HX
+TYPE: 4B   VALUE: 00000440 (0000049c)   NAME: FCOLOR
+TYPE: 4B   VALUE: 00000440 (000004a0)   NAME: SYNC_SCALE1
+TYPE: 4B   VALUE: 00000440 (000004a4)   NAME: SYNC_SCALE2
+TYPE: 4B   VALUE: 00000440 (000004a8)   NAME: SYNC_NORMAL
+TYPE: 4B   VALUE: 00000440 (000004ac)   NAME: _ENABLE
+TYPE: 4B   VALUE: 00000440 (000004b0)   NAME: _PINS
+TYPE: 4B   VALUE: 00000440 (000004b4)   NAME: _MODE
+TYPE: 4B   VALUE: 00000440 (000004b8)   NAME: _HO
+TYPE: 4B   VALUE: 00000440 (000004bc)   NAME: _VO
+TYPE: 4B   VALUE: 00000440 (000004c0)   NAME: _BROADCAST
+TYPE: 4B   VALUE: 00000440 (000004c4)   NAME: _AURALCOG
+TYPE: 4B   VALUE: 00000440 (000004c8)   NAME: _OVLI1
+TYPE: 4B   VALUE: 00000440 (000004cc)   NAME: _OVLS1_PTR
+TYPE: 4B   VALUE: 00000440 (000004d0)   NAME: _OVLS1_END
+TYPE: 4B   VALUE: 00000440 (000004d4)   NAME: _OVLS1_START
+TYPE: 4B   VALUE: 00000440 (000004d8)   NAME: _OVLI2
+TYPE: 4B   VALUE: 00000440 (000004dc)   NAME: _OVLS2_PTR
+TYPE: 4B   VALUE: 00000440 (000004e0)   NAME: _OVLS2_END
+TYPE: 4B   VALUE: 00000440 (000004e4)   NAME: _OVLS2_START
+TYPE: 4B   VALUE: 00000440 (000004e8)   NAME: _BORDERPAL
+TYPE: 4B   VALUE: 00000440 (000004ec)   NAME: _SCROLLBORDER_PTR
+TYPE: 4B   VALUE: 00000440 (000004f0)   NAME: _SCROLLBORDER_END
+TYPE: 4B   VALUE: 00000440 (000004f4)   NAME: _SCROLLBORDER_START
+TYPE: 4B   VALUE: 00000440 (000004f8)   NAME: PTR
+TYPE: 4B   VALUE: 00000440 (000004fc)   NAME: BUFFER_ATTRIB
+TYPE: 4B   VALUE: 00000440 (00000500)   NAME: Z_STORE
+TYPE: 4B   VALUE: 00000440 (00000504)   NAME: SCROLLBORDER_PATTERN
+TYPE: 4B   VALUE: 00000440 (00000508)   NAME: OVLS1
+TYPE: 4B   VALUE: 00000440 (0000050c)   NAME: OVLS2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TVPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+
+Distilled longs: 0
+
+OBJ bytes: 1345
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 58 04 58 04 03 00 40 04 00 00 50 04 00 00   ..X.X...@...P...
+0010- 7A 1A FE A0 0A 28 FE A0 0D 1D BE 5C 02 28 FE E4   z....(.....\.(..
+0020- 7A 1A FE A0 01 5A 7E 61 ED D8 CD A0 02 5A 7E 62   z....Z~a.....Z~b
+0030- 23 29 BE A0 0D 1D BE 5C 09 28 FE E4 FF 36 FE A0   #).....\.(...6..
+0040- 6A DA FC 5C 00 36 FE A0 6A DA FC 5C E3 36 BE A0   j..\.6..j..\.6..
+0050- 08 36 FE 2C FF 36 FE 68 08 36 FE 2C 01 36 FE 68   .6.,.6.h.6.,.6.h
+0060- 08 36 FE 2C 6A DA FC 5C 18 29 BE A0 66 D2 FC 5C   .6.,j..\.)..f..\
+0070- F0 D7 3D 08 01 32 FE A0 F8 DC 3D 04 01 80 FE 7C   ..=..2....=....|
+0080- F7 7C BE A0 3E C7 BD 08 E3 34 BE 6C EE 1E BE A0   .|..>....4.l....
+0090- 07 1E FE 60 F9 20 BE A0 0F 21 BE 80 10 7F BE 00   ...`. ...!......
+00A0- 08 1E FE 2C F6 7C BE A0 0F 7D BE 80 33 85 BE 08   ...,.|...}..3...
+00B0- 04 66 FE 80 34 67 3E 87 37 87 BE 08 35 67 AA A0   .f..4g>.7...5g..
+00C0- 04 6E FE 80 3B 83 BE 08 38 6F 3E 87 39 6F AA A0   .n..;...8o>.9o..
+00D0- 04 76 FE 80 3C 77 3E 87 3D 77 AA A0 10 28 FE A0   .v..<w>.=w...(..
+00E0- 02 28 FE 2C FF 36 FE A0 6A DA FC 5C 00 36 FE A0   .(.,.6..j..\.6..
+00F0- 6A DA FC 5C F7 36 BE A0 08 36 FE 2C 3F 37 BE 68   j..\.6...6.,?7.h
+0100- 10 36 FE 2C 6A DA FC 5C 3A 37 BE A0 6A DA FC 5C   .6.,j..\:7..j..\
+0110- 41 37 BE A0 6A DA FC 5C 80 7E 7E 61 4C 00 70 5C   A7..j..\.~~aL.p\
+0120- 3E 37 BE 08 04 7C FE 80 42 37 BE 60 43 37 BE 60   >7...|..B7.`C7.`
+0130- 6E EE FC 5C 44 28 FE E4 6B DA FC 5C 51 00 7C 5C   n..\D(..k..\Q.|\
+0140- 3E 37 BE 08 04 7C FE 80 6E EE FC 5C 4C 28 FE E4   >7...|..n..\L(..
+0150- 6B DA FC 5C 01 36 FE A4 6A DA FC 5C 01 80 FE 62   k..\.6..j..\...b
+0160- 01 80 FE 7C 1B 32 FE E4 01 DC FD 80 E0 DC 7D 87   ...|.2........}.
+0170- 19 00 70 5C F0 D5 3D 08 01 80 FE 62 01 D2 E9 6E   ..p\..=....b...n
+0180- 01 5A 7E 61 17 29 BE A0 01 28 D2 80 66 D2 FC 5C   .Z~a.)...(..f..\
+0190- 00 DC FD A0 F8 DC 3D 04 20 FF A7 A0 ED D8 A5 6C   ......=. ......l
+01A0- 08 00 68 5C 04 00 7C 5C F7 C6 BD 08 E3 34 BE 6C   ..h\..|\.....4.l
+01B0- 66 28 FE E4 00 00 7C 5C 6E EE FC 5C 00 F2 7C FC   f(....|\n..\..|.
+01C0- FC E8 BF 68 00 00 7C 5C 04 3A FE A0 1B 39 BE A0   ...h..|\.:...9..
+01D0- FF 38 FE 60 02 38 FE 2C 01 38 FE 68 1C F1 3C FC   .8.`.8.,.8.h..<.
+01E0- FC E8 BF 64 08 36 FE 20 6F 3A FE E4 00 00 7C 5C   ...d.6. o:....|\
+01F0- 00 FF 00 FF FF FF FF FF F0 1F BE A0 2B FD FC 54   ............+..T
+0200- 13 20 FE A0 04 1E FE 80 0F 01 BC 08 E6 FC BC 80   . ..............
+0210- 7D 20 FE E4 FB FE BF A0 FA FC BF A0 FC E8 BF 68   } .............h
+0220- FC EC BF 68 DA 56 7E EC 0E 1B BE 5C FD 16 FD 50   ...h.V~....\...P
+0230- 1F 1F FD 54 08 1E FE A0 01 5A 7E 61 00 20 BE A0   ...T.....Z~a. ..
+0240- 01 16 FD 80 10 20 CE 2C 10 20 FE 28 10 01 BC A0   ..... .,. .(....
+0250- E6 1E BD 80 8B 1E FE E4 05 2D CD 50 06 2D F1 50   .........-.P.-.P
+0260- 27 2D FD 54 04 1E FE A0 00 00 BC A0 E8 2C BD 80   '-.T.........,..
+0270- 96 1E FE E4 00 1E FE 08 01 1E FE 28 E4 1E 3E 85   ...........(..>.
+0280- 00 60 F2 A0 01 1E FE 28 27 1F 3E 85 DA 00 70 5C   .`.....('.>...p\
+0290- 0E 1B BE 5C 27 1F BE A0 CD A6 FD 5C 01 5A 7E 61   ...\'......\.Z~a
+02A0- 0F F0 FF 58 10 F5 BF A0 0E 1B BE 5C 30 1F BE A0   ...X.......\0...
+02B0- 00 20 FE A0 B1 1E 3E EC E4 1E BE 48 E5 1E BE 4C   . ....>....H...L
+02C0- 0C 20 FE A0 01 1E FE 28 0F C9 3D 85 01 20 F2 80   . .....(..=.. ..
+02D0- AD 00 70 5C CD A6 FD 5C 0E 1B BE 5C 10 1E FE A0   ..p\...\...\....
+02E0- 26 21 BE A0 D4 B2 FD 5C 1F 2B BE A0 0F 2B BE 84   &!.....\.+...+..
+02F0- 01 2A FE 29 2E 2D BE A0 15 2D BE C8 2E 2B BE 84   .*.).-...-...+..
+0300- 0E 1E FE A0 01 20 FE A0 D4 B2 FD 5C 02 5A 7E 61   ..... .....\.Z~a
+0310- 01 1E F2 28 22 2F BE A0 0F 2F BE 84 01 2E FE 29   ...("/.../.....)
+0320- 2F 31 BE A4 17 31 BE C8 2F 2F BE 80 02 5A FE 6C   /1...1..//...Z.l
+0330- 0E 1B BE 5C 32 8D BC 58 36 8F BC 58 0E 1B BE 5C   ...\2..X6..X...\
+0340- CB 00 7C 5C 00 24 FE 08 21 26 FE A0 12 1F BE E1   ..|\.$..!&......
+0350- 01 20 FE 34 01 1E FE 2C CF 26 FE E4 00 00 7C 5C   . .4...,.&....|\
+0360- 0B 20 FE 2C 08 24 FE A0 01 1E FE 29 10 1F B2 80   . .,.$.....)....
+0370- D6 24 FE E4 00 00 7C 5C 00 F0 FF A0 00 F2 FF A0   .$....|\........
+0380- 00 FC FF A0 00 1E FE 08 08 1E FE 28 03 1E FE 48   ...........(...H
+0390- F1 1F BE 80 00 1E FE F8 00 00 7C 5C 02 00 00 00   ..........|\....
+03A0- 00 12 7A 00 00 20 A1 07 00 02 00 00 00 80 00 00   ..z.. ..........
+03B0- 02 02 00 00 00 00 00 00 01 00 00 00 00 00 00 00   ................
+03C0- 00 00 00 00 F0 F0 F0 F0 00 00 00 00 00 00 3C 00   ..............<.
+03D0- 07 0F 70 F0 77 7F F7 FF A5 56 55 55 55 55 55 55   ..p.w....VUUUUUU
+03E0- A5 AA AA AA AA AA AA 6A 00 78 00 00 54 77 00 00   .......j.x..Tw..
+03F0- 5A 77 00 00 40 77 00 00 40 06 00 20 90 81 02 00   Zw..@w..@.. ....
+0400- 00 00 00 40 C8 0B 97 0E AC 04 C9 05 1C 07 CE 08   ...@............
+0410- F3 00 F3 00 0A 00 0A 00 06 00 05 00 7A 02 AA 02   ............z...
+0420- 0A 00 0C 00 E0 70 72 00 E0 70 72 00 70 72 02 00   .....pr..pr.pr..
+0430- 05 03 03 00 AC 34 04 00 C9 F5 04 00 A5 AA 06 50   .....4.........P
+0440- A5 AA 01 54 01 05 02 34 C7 0C 64 28 46 80 35 FA   ...T...4..d(F.5.
+0450- 42 80 61 32 42 98 0A 02 44 21 32 00 30 46 4E 54   B.a2B...D!2.0FNT
+0460- 53 43 10 99 9E 36 00 4C 4E 54 53 43 10 38 0E 00   SC...6.LNTSC.8..
+0470- 00 53 4E 54 53 43 10 70 02 00 00 57 4E 54 53 43   .SNTSC.p...WNTSC
+0480- 10 05 00 00 00 46 50 41 4C 10 D2 A6 43 00 4C 50   .....FPAL...C.LP
+0490- 41 4C 10 9C 11 00 00 53 50 41 4C 10 05 03 00 00   AL.....SPAL.....
+04A0- 57 50 41 4C 10 06 00 00 00 50 41 52 41 4D 43 4F   WPAL.....PARAMCO
+04B0- 55 4E 54 10 14 00 00 00 53 43 41 4E 4C 49 4E 45   UNT.....SCANLINE
+04C0- 5F 42 55 46 46 45 52 10 00 78 00 00 4E 55 4D 5F   _BUFFER..x..NUM_
+04D0- 4C 49 4E 45 53 10 E0 00 00 00 44 49 53 50 4C 41   LINES.....DISPLA
+04E0- 59 5F 4C 49 53 54 10 5C 77 00 00 52 45 51 55 45   Y_LIST.\w..REQUE
+04F0- 53 54 5F 53 43 41 4E 4C 49 4E 45 10 5A 77 00 00   ST_SCANLINE.Zw..
+0500- 42 4F 52 44 45 52 5F 43 4F 4C 4F 52 10 54 77 00   BORDER_COLOR.Tw.
+0510- 00 44 45 42 55 47 5F 53 48 49 5A 5A 4C 45 10 4C   .DEBUG_SHIZZLE.L
+0520- 77 00 00 42 55 46 46 45 52 5F 41 54 54 52 49 42   w..BUFFER_ATTRIB
+0530- 53 10 40 77 00 00 53 54 41 52 54 01 53 54 4F 50   S.@w..START.STOP
+0540- 00                                                .
+ JET ENGINE v2
+ (C)2019 IRQsome Software
+ TV output code
+ very loosley based on JT Cook's Ranquest driver (in turn based on TV.spin)
+
+ Specs:
+ Tilemap of 16x12 tiles
+ 32 Sprites per screen, lots of settings
+*****************************
+*  TV Driver v1.0           *
+*  (C) 2004 Parallax, Inc.  *
+*****************************
+
+Object "JET_v02_uart" Interface:
+
+PUB  start(tvptr) : 
+PUB  stop
+
+Program:  278 Longs
+Variable: 2 Longs
+$775C
+
+____________________
+PUB  start(tvptr) : 
+
+ Start TV driver - starts a cog
+ returns false if no cog available
+
+   tvptr = pointer to TV parameters
+
+_________
+PUB  stop
+
+ Stop TV driver - frees a cog
+Remark: interlaced mode currently unimplemented
+placeholder for screen filter
+496-49
+
+___
+VAR                   'TV parameters - 30 contiguous longs
+
+ 0  long  tv_status     '0/1/2 = off/invisible/visible           read-only
+ 1  long  tv_enable     '0/non-0 = off/on                        write-only
+ 2  long  tv_pins       '%pppmmmm = pin group, pin group mode    write-only
+ 3  long  tv_mode       '%ccip = chroma, interlace, ntsc/pal     write-only
+ 4  long  tv_hc         'horizontal count tiles                  write-only
+ 5  long  tv_vc         'vertical count tiles                    write-only
+ 6  long  tv_hx         'horizontal tile expansion               write-only
+ 7  long  tv_vx         'vertical tile expansion                 write-only
+ 8  long  tv_ho         'horizontal offset                       write-only
+ 9  long  tv_vo         'vertical offset                         write-only
+10  long  tv_broadcast  'broadcast frequency (Hz)                write-only
+11  long  tv_auralcog   'aural fm cog                            write-only
+12  long  tv_scanline   '256*8 bytes (64*8 longs) for display buffer write-only
+13  long  tv_bordercolour
+14  long  tv_nextline
+15  long  tv_DisplayList_ptr
+16  long  tv_vsync
+17  long  ovli1          
+19  long  ovls1_ptr   
+20  long  ovls1_end   
+21  long  ovls1_start 
+22  long  ovli2       
+23  long  ovls2_ptr   
+24  long  ovls2_end   
+25  long  ovls2_start 
+26  long  borderpal   
+27  long  scrollborder_ptr 
+28  long  scrollborder_end 
+29  long  scrollborder_start
+
+The preceding VAR section may be copied into your code.
+After setting variables, do start(@tv_status) to start driver.
+
+All parameters are reloaded each superframe, allowing you to make live
+changes. To minimize flicker, correlate changes with tv_status.
+
+Experimentation may be required to optimize some parameters.
+
+Parameter descriptions:
+  _________
+  tv_status
+
+    driver sets this to indicate status:
+      0: driver disabled (tv_enable = 0 or CLKFREQ < requirement)
+      1: currently outputting invisible sync data
+      2: currently outputting visible screen data
+  _________
+  tv_enable
+
+        0: disable (pins will be driven low, reduces power)
+    non-0: enable
+  _______
+  tv_pins
+
+    bits 6..4 select pin group:
+      %000: pins 7..0
+      %001: pins 15..8
+      %010: pins 23..16
+      %011: pins 31..24
+      %100: pins 39..32
+      %101: pins 47..40
+      %110: pins 55..48
+      %111: pins 63..56
+
+    bits 3..0 select pin group mode:
+      %0000: %0000_0111    -                    baseband
+      %0001: %0000_0111    -                    broadcast
+      %0010: %0000_1111    -                    baseband + chroma
+      %0011: %0000_1111    -                    broadcast + aural
+      %0100: %0111_0000    baseband             -
+      %0101: %0111_0000    broadcast            -
+      %0110: %1111_0000    baseband + chroma    -
+      %0111: %1111_0000    broadcast + aural    -
+      %1000: %0111_0111    broadcast            baseband
+      %1001: %0111_0111    baseband             broadcast
+      %1010: %0111_1111    broadcast            baseband + chroma
+      %1011: %0111_1111    baseband             broadcast + aural
+      %1100: %1111_0111    broadcast + aural    baseband
+      %1101: %1111_0111    baseband + chroma    broadcast
+      %1110: %1111_1111    broadcast + aural    baseband + chroma
+      %1111: %1111_1111    baseband + chroma    broadcast + aural
+      -----------------------------------------------------------
+            active pins    top nibble           bottom nibble
+
+      the baseband signal nibble is arranged as:
+        bit 3: chroma signal for s-video (attach via 560-ohm resistor)
+        bits 2..0: baseband video (sum 270/560/1100-ohm resistors to form 75-ohm 1V signal)
+
+      the broadcast signal nibble is arranged as:
+        bit 3: aural subcarrier (sum 560-ohm resistor into network below)
+        bits 2..0: visual carrier (sum 270/560/1100-ohm resistors to form 75-ohm 1V signal)
+  _______
+  tv_mode
+
+    bit 3 controls chroma mixing into broadcast:
+      0: mix chroma into broadcast (color)
+      1: strip chroma from broadcast (black/white)
+
+    bit 2 controls chroma mixing into baseband:
+      0: mix chroma into baseband (composite color)
+      1: strip chroma from baseband (black/white or s-video)
+
+    bit 1 controls interlace:
+      0: progressive scan (243 display lines for NTSC, 286 for PAL)
+           less flicker, good for motion
+      1: interlaced scan (486 display lines for NTSC, 572 for PAL)
+           doubles the vertical display lines, good for text
+
+    bit 0 selects NTSC or PAL format
+      0: NTSC
+           3016 horizontal display ticks
+           243 or 486 (interlaced) vertical display lines
+           CLKFREQ must be at least 14_318_180 (4 * 3_579_545 Hz)*
+      1: PAL
+           3692 horizontal display ticks
+           286 or 572 (interlaced) vertical display lines
+           CLKFREQ must be at least 17_734_472 (4 * 4_433_618 Hz)*
+
+      * driver will disable itself while CLKFREQ is below requirement
+  _____
+  tv_ht
+
+    horizontal number of 16 * 16 pixel tiles - must be at least 1
+    practical limit is 40 for NTSC, 50 for PAL
+  _____
+  tv_vt
+
+    vertical number of 16 * 16 pixel tiles - must be at least 1
+    practical limit is 13 for NTSC, 15 for PAL (26/30 max for interlaced NTSC/PAL)
+  _____
+  tv_hx
+
+    horizontal tile expansion factor - must be at least 3 for NTSC, 4 for PAL
+
+    make sure 16 * tv_ht * tv_hx + ||tv_ho + 32 is less than the horizontal display ticks
+  _____
+  tv_vx
+
+    vertical tile expansion factor - must be at least 1
+
+    make sure 16 * tv_vt * tv_vx + ||tv_vo + 1 is less than the display lines
+  _____
+  tv_ho
+
+    horizontal offset in ticks - pos/neg value (0 for centered image)
+    shifts the display right/left
+  _____
+  tv_vo
+
+    vertical offset in lines - pos/neg value (0 for centered image)
+    shifts the display up/down
+  ____________
+  tv_broadcast
+
+    broadcast frequency expressed in Hz (ie channel 2 is 55_250_000)
+    if 0, modulator is turned off - saves power
+
+    broadcasting requires CLKFREQ to be at least 16_000_000
+    while CLKFREQ is below 16_000_000, modulator will be turned off
+  ___________
+  tv_auralcog
+
+    selects cog to supply aural fm signal - 0..7
+    uses ctra pll output from selected cog
+
+    in NTSC, the offset frequency must be 4.5MHz and the max bandwidth +-25KHz
+    in PAL, the offset frequency is and max bandwidth vary by PAL type
+Ÿž
+‘                                    TERMS OF USE: Parallax Object Exchange License                                            ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

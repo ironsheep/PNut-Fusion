@@ -1,0 +1,57 @@
+Unused Method Elimination:
+Unused Objects:
+simple_numbers
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxcheck
+FullDuplexSerial.rxtime
+FullDuplexSerial.rx
+FullDuplexSerial.tx
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+LCD_ezDisplay.stop
+LCD_ezDisplay.custom
+LCD_ezDisplay.backlightOff
+LCD_ezDisplay.backlightOn
+LCD_ezDisplay.backlight
+LCD_ezDisplay.putc
+LCD_ezDisplay.cls
+LCD_ezDisplay.Erase
+LCD_ezDisplay.CursorOff
+LCD_ezDisplay.Cursor
+LCD_ezDisplay.AutoCursor
+LCD_ezDisplay.GetTouchX
+LCD_ezDisplay.GetTouchY
+LCD_ezDisplay.waitTouchX
+LCD_ezDisplay.touched
+LCD_ezDisplay.debounce
+LCD_ezDisplay.Line
+LCD_ezDisplay.Pixel
+LCD_ezDisplay.Screen
+LCD_ezDisplay.Save
+LCD_ezDisplay.Calibrate
+LCD_ezDisplay.Goto
+LCD_ezDisplay.CRLF
+LCD_ezDisplay.whiteSpace
+LCD_ezDisplay.bksp
+LCD_ezDisplay.debug
+LCD_ezDisplay.TF
+LCD_ezDisplay.putXY
+LCD_ezDisplay.putB
+LCD_ezDisplay.inverseON
+LCD_ezDisplay.dec
+LCD_ezDisplay.decf
+LCD_ezDisplay.decx
+LCD_ezDisplay.decXY
+LCD_ezDisplay.str
+LCD_ezDisplay.rectangle
+LCD_ezDisplay.fill
+LCD_ezDisplay.ezDisplay
+LCD_ezDisplay.ezDisplay2D
+---------------
+   48 methods removed
+    1 objects removed
+ 1672 bytes saved
+--------------------------

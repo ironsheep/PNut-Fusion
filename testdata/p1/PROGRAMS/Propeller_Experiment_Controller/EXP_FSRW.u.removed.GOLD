@@ -1,0 +1,27 @@
+Unused Method Elimination:
+Unused Methods:
+EXP_SafeSPI.start
+EXP_SafeSPI.start_explicit
+EXP_SafeSPI.crash
+EXP_SafeSPI.send_cmd_slow
+EXP_SafeSPI.send_slow
+EXP_SafeSPI.read_32_slow
+EXP_SafeSPI.read_slow
+EXP_FSRW.mount_explicit
+EXP_FSRW.mount
+EXP_FSRW.popen
+EXP_FSRW.pgetc
+EXP_FSRW.pwrite
+EXP_FSRW.pputs
+EXP_FSRW.pputc
+EXP_FSRW.getfstype
+EXP_FSRW.followchain
+EXP_FSRW.nextcluster
+EXP_FSRW.freeclusters
+EXP_FSRW.uc
+EXP_FSRW.pfillbuf
+---------------
+   20 methods removed
+    0 objects removed
+ 2072 bytes saved
+--------------------------

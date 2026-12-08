@@ -1,0 +1,9 @@
+PARAM, Start, outputEnablePin, 0, 0
+PARAM, Start, driveForwardPin, 0, 1
+PARAM, Start, driveForwardInversePin, 0, 2
+PARAM, Start, Frequency, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PUB, Halt, 2, 0
+PARAM, SetDuty, percent, 3, 0
+PUB, SetDuty, 3, 1

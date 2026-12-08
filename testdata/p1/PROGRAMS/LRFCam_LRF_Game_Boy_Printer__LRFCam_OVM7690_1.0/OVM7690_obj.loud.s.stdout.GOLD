@@ -1,0 +1,28 @@
+CON, OVM7690_Addr, 66
+CON, CamXVCLKFreq, 24000000
+CON, CamPWDN, 8
+CON, CamSDA, 9
+CON, CamSCL, 10
+CON, CamXVCLK, 14
+CON, GreySingle, 0
+CON, ColorSingle, 1
+CON, ColorRange, 2
+CON, ResultASCII, 0
+CON, ResultBinary, 1
+PUB, start, 0, 0
+PARAM, getFrame, type, 1, 0
+PUB, getFrame, 1, 1
+PARAM, getID, dataPtr1, 2, 0
+PARAM, getID, dataPtr2, 2, 1
+PUB, getID, 2, 2
+PARAM, setRes, resx, 3, 0
+PARAM, setRes, resy, 3, 1
+PUB, setRes, 3, 2
+PUB, calibrate, 4, 0
+PARAM, readByte, addrReg, 5, 0
+PARAM, readByte, dataPtr, 5, 1
+PUB, readByte, 5, 2
+PARAM, writeByte, addrReg, 6, 0
+PARAM, writeByte, data, 6, 1
+PUB, writeByte, 6, 2
+PUB, init, 7, 0

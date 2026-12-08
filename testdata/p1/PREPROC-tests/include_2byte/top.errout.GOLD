@@ -1,0 +1,4 @@
+top.spin(5:1) : error : Expected a unique constant name or "#"
+Line:
+55
+Offending Item: 55

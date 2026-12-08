@@ -1,0 +1,1160 @@
+Compiling...
+GOLDE_UI.spin
+|-uLCDSerialIO.spin
+  |-FullDuplexSerial-wCTS.spin
+Done.
+Program size is 2540 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CMD_MOVETOXY
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CMD_CLEAR
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: CMD_LINETO
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: CMD_PIXEL
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: CMD_COLOR
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: CMD_FILLMODE
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: CMD_COLORBG
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: CMD_SCREENMODE
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: CMD_COLORBORDER
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: CMD_LINEPATTERN
+TYPE: 43   VALUE: 0000000B (00000000)   NAME: CMD_CLIP
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: CMD_CLIPWINDOW
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: CMD_TXTCOLOR
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: CMD_TXTCOLORBG
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: CMD_TXTATTRIB
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: CMD_TXTOPAQUE
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: CMD_RECT
+TYPE: 43   VALUE: 00000021 (00000000)   NAME: CMD_CIRCLE
+TYPE: 43   VALUE: 00000050 (00000000)   NAME: CMD_MOVETOCR
+TYPE: 43   VALUE: 00000051 (00000000)   NAME: CMD_NEWLINE
+TYPE: 43   VALUE: 00000052 (00000000)   NAME: CMD_TEXTSIZE
+TYPE: 43   VALUE: 00000053 (00000000)   NAME: CMD_SET_STRING_AT_IX
+TYPE: 43   VALUE: 00000054 (00000000)   NAME: CMD_STRING_IX
+TYPE: 43   VALUE: 00000055 (00000000)   NAME: CMD_STRING_IX_AT
+TYPE: 43   VALUE: 00000056 (00000000)   NAME: CMD_STRING
+TYPE: 43   VALUE: 00000057 (00000000)   NAME: CMD_STRING_AT
+TYPE: 43   VALUE: 00000058 (00000000)   NAME: CMD_PRINT_DEC1
+TYPE: 43   VALUE: 00000059 (00000000)   NAME: CMD_PRINT_DEC1_AT
+TYPE: 43   VALUE: 0000005A (00000000)   NAME: CMD_PRINT_DEC2
+TYPE: 43   VALUE: 0000005B (00000000)   NAME: CMD_PRINT_DEC2_AT
+TYPE: 43   VALUE: 0000005C (00000000)   NAME: CMD_PRINT_INT
+TYPE: 43   VALUE: 0000005D (00000000)   NAME: CMD_PRINT_INT_AT
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: CMD_8LEDS
+TYPE: 43   VALUE: 00000081 (00000000)   NAME: CMD_1LED
+TYPE: 43   VALUE: 000000E0 (00000000)   NAME: CMD_XYMAX
+TYPE: 43   VALUE: 000000E1 (00000000)   NAME: CMD_CHRWH
+TYPE: 43   VALUE: 000000FF (00000000)   NAME: CMD_SHUTDOWN
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: SOLIDFILL
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: OUTLINE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CLIP_ON
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CLIP_OFF
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: TRANSPARENT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: OPAQUE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: NORMAL
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: BOLD
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: ITALIC
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: REVERSED
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: UNDERLINED
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LANDSCAPE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: LANDSCAPE_R
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: PORTRAIT
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: PORTRAIT_R
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: BLACK
+TYPE: 43   VALUE: 0000FFFF (00000000)   NAME: WHITE
+TYPE: 43   VALUE: 0000F800 (00000000)   NAME: RED
+TYPE: 43   VALUE: 000007E0 (00000000)   NAME: GREEN
+TYPE: 43   VALUE: 0000001F (00000000)   NAME: BLUE
+TYPE: 43   VALUE: 000007FF (00000000)   NAME: CYAN
+TYPE: 43   VALUE: 0000F81F (00000000)   NAME: MAGENTA
+TYPE: 43   VALUE: 0000FFE0 (00000000)   NAME: YELLOW
+TYPE: 43   VALUE: 000079EF (00000000)   NAME: LTGREY
+TYPE: 43   VALUE: 000038E7 (00000000)   NAME: GREY
+TYPE: 43   VALUE: 00001863 (00000000)   NAME: DKGREY
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: MAX_STR_LEN
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000503 (00000004)   NAME: SHOWVERSION
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: GETGEOMETRY
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: XMAX
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: YMAX
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: GETCHARGEOMETRY
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: WCHAR
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: HCHAR
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: SCREENMODE
+TYPE: 53   VALUE: 0000010B (00000004)   NAME: CLIP
+TYPE: 53   VALUE: 0000040C (00000004)   NAME: CLIPWINDOW
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: HOME
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: CLEAR
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: CLEARHOME
+TYPE: 53   VALUE: 00000110 (00000004)   NAME: FILLMODE
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: COLOR
+TYPE: 53   VALUE: 00000112 (00000004)   NAME: COLORBG
+TYPE: 53   VALUE: 00000113 (00000004)   NAME: BORDERCOLOR
+TYPE: 53   VALUE: 00000114 (00000004)   NAME: TEXTCOLOR
+TYPE: 53   VALUE: 00000115 (00000004)   NAME: TEXTCOLORBG
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: TEXTATTRIBUTES
+TYPE: 53   VALUE: 00000117 (00000004)   NAME: TEXTOPACITY
+TYPE: 53   VALUE: 00000118 (00000004)   NAME: LINEPATTERN
+TYPE: 53   VALUE: 00000219 (00000004)   NAME: MOVETO
+TYPE: 53   VALUE: 0000021A (00000004)   NAME: LINETO
+TYPE: 53   VALUE: 0000031B (00000004)   NAME: PIXEL
+TYPE: 53   VALUE: 0000021C (00000004)   NAME: RECTANGLE
+TYPE: 53   VALUE: 0000041D (00000004)   NAME: RECTANGLEAT
+TYPE: 53   VALUE: 0000011E (00000004)   NAME: CIRCLE
+TYPE: 53   VALUE: 0000031F (00000004)   NAME: CIRCLEAT
+TYPE: 53   VALUE: 00000320 (00000004)   NAME: EIGHTLEDS
+TYPE: 53   VALUE: 00000321 (00000004)   NAME: ONELED
+TYPE: 53   VALUE: 00000222 (00000004)   NAME: MOVETOCR
+TYPE: 53   VALUE: 00000023 (00000004)   NAME: NEWLINE
+TYPE: 53   VALUE: 00000124 (00000004)   NAME: TEXTSIZE
+TYPE: 53   VALUE: 00000225 (00000004)   NAME: SETSTRATIX
+TYPE: 53   VALUE: 00000126 (00000004)   NAME: STRIX
+TYPE: 53   VALUE: 00000327 (00000004)   NAME: STRIXAT
+TYPE: 53   VALUE: 00000128 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000329 (00000004)   NAME: STRAT
+TYPE: 53   VALUE: 0000022A (00000004)   NAME: PRINTDEC
+TYPE: 53   VALUE: 0000042B (00000004)   NAME: PRINTDECAT
+TYPE: 53   VALUE: 0000012C (00000004)   NAME: PRINTINT
+TYPE: 53   VALUE: 0000032D (00000004)   NAME: PRINTINTAT
+TYPE: 53   VALUE: 0000012E (00000004)   NAME: HEXADECIMAL
+TYPE: 53   VALUE: 0000012F (00000004)   NAME: HEX4
+TYPE: 53   VALUE: 00000130 (00000004)   NAME: HEX2
+TYPE: 53   VALUE: 00000131 (00000004)   NAME: HEX1
+TYPE: 53   VALUE: 00000332 (00000004)   NAME: HEXADECIMALAT
+TYPE: 53   VALUE: 00000333 (00000004)   NAME: HEX4AT
+TYPE: 53   VALUE: 00000334 (00000004)   NAME: HEX2AT
+TYPE: 53   VALUE: 00000335 (00000004)   NAME: HEX1AT
+TYPE: 53   VALUE: 00000136 (00000005)   NAME: DEC
+TYPE: 53   VALUE: 00000237 (00000005)   NAME: CLRSTR
+TYPE: 53   VALUE: 00000138 (00000005)   NAME: DECSTR
+TYPE: 53   VALUE: 00000239 (00000005)   NAME: HEX
+TYPE: 53   VALUE: 0000023A (00000005)   NAME: BIN
+TYPE: 53   VALUE: 0000023B (00000005)   NAME: HEXSTR
+TYPE: 53   VALUE: 0000023C (00000005)   NAME: BINSTR
+TYPE: 4F   VALUE: 0000003D (00000000)   NAME: LCD
+TYPE: 51   VALUE: 00000006 (00000000)   NAME: ACK
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: BSEND
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: WSEND
+TYPE: 50   VALUE: 00000005 (00000000)   NAME: GETBYTE
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: GETWORD
+TYPE: 50   VALUE: 00000007 (00000000)   NAME: GETACK
+TYPE: 50   VALUE: 00000208 (00000000)   NAME: SENDBYTES
+TYPE: 50   VALUE: 00000209 (00000000)   NAME: SENDWORDS
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: SZYYYYMMDDHHMM
+TYPE: 45   VALUE: 0000000D (00000000)   NAME: SCRNXMAX
+TYPE: 45   VALUE: 0000000E (00000000)   NAME: SCRNYMAX
+TYPE: 45   VALUE: 0000000F (00000000)   NAME: CHARW
+TYPE: 45   VALUE: 00000010 (00000000)   NAME: CHARH
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: SZIDX
+TYPE: 45   VALUE: 00000011 (00000000)   NAME: SZNSTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TX
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CTS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: RESET
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: HM
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: R
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: W
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: W
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: D
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FLAGS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y0
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X1
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: Y1
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: R
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: R
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RGB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ASZ
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: IX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ASZ
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ASZ
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: D
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: D
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: V
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIV
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Z_PAD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+
+Distilled longs: 0
+
+OBJ bytes: 3943
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 84 01 DC 09 34 06 3D 01 F8 00 00 00 3D 01 00 00   ....4.=.....=...
+0010- 55 01 00 00 8B 01 04 00 AB 01 00 00 AF 01 00 00   U...............
+0020- B3 01 04 00 D3 01 00 00 D7 01 00 00 DB 01 00 00   ................
+0030- F0 01 00 00 04 02 00 00 3F 02 00 00 4A 02 00 00   ........?...J...
+0040- 55 02 00 00 5C 02 00 00 70 02 00 00 80 02 00 00   U...\...p.......
+0050- 90 02 00 00 A0 02 00 00 B0 02 00 00 C0 02 00 00   ................
+0060- D3 02 00 00 E7 02 00 00 F7 02 00 00 0B 03 00 00   ................
+0070- 20 03 00 00 35 03 00 00 4A 03 00 00 72 03 00 00    ...5...J...r...
+0080- 82 03 00 00 A5 03 00 00 BF 03 00 00 D9 03 00 00   ................
+0090- EE 03 00 00 F9 03 00 00 0B 04 00 00 2E 04 00 00   ................
+00A0- 3E 04 00 00 58 04 00 00 71 04 00 00 94 04 00 00   >...X...q.......
+00B0- BA 04 00 00 E8 04 00 00 F8 04 00 00 12 05 00 00   ................
+00C0- 1C 05 00 00 26 05 00 00 30 05 00 00 39 05 00 00   ....&...0...9...
+00D0- 45 05 00 00 51 05 00 00 5D 05 00 00 68 05 00 00   E...Q...]...h...
+00E0- 75 05 00 00 7C 05 08 00 C2 05 00 00 D0 05 00 00   u...|...........
+00F0- DE 05 00 00 11 06 00 00 34 06 58 00 6C 3D D6 18   ........4.X.l=..
+0100- 01 64 68 3A 01 C2 00 6C 06 3D 01 70 3D D4 1C 70   .dh:...l.=.p=..p
+0110- 3D D6 1C 35 C0 3A 01 86 A0 F6 3F 91 EC 23 70 3D   =..5.:....?..#p=
+0120- D4 18 35 C0 38 0A F6 3F 91 EC 23 6C 3D 92 0A 72   ..5.8..?..#l=..r
+0130- 37 26 89 11 37 26 89 12 37 22 89 13 37 02 89 14   7&..7&..7"..7...
+0140- 32 01 37 27 06 3D 03 01 06 3D 07 35 C0 38 14 F6   2.7'.=...=.5.8..
+0150- 3F 91 EC 23 01 06 3D 02 32 8B 04 00 64 05 36 37   ?..#..=.2...d.67
+0160- 01 1C 8B 04 37 01 EC 00 39 27 10 68 EC 05 36 37   ....7...9'.h..67
+0170- 01 1C 8B 04 37 02 EC 00 39 27 10 6C EC 05 36 37   ....7...9'.l..67
+0180- 01 1C 35 38 0C 99 04 01 8B 04 70 74 05 29 32 01   ..58......pt.)2.
+0190- 38 E0 06 3D 03 00 06 3D 06 65 01 06 3D 07 64 39   8..=...=.e..=.d9
+01A0- FF 00 E8 37 02 E2 89 11 64 37 27 E8 89 12 32 88   ...7....d7'...2.
+01B0- 11 33 32 88 12 33 32 01 38 E1 06 3D 03 00 06 3D   .32..32.8..=...=
+01C0- 06 65 01 06 3D 07 64 39 FF 00 E8 37 02 E2 89 13   .e..=.d9...7....
+01D0- 64 37 27 E8 89 14 32 88 13 33 32 88 14 33 32 01   d7'...2..32..32.
+01E0- 37 02 06 3D 03 01 64 36 E4 37 01 E5 06 3D 03 01   7..=..d6.7...=..
+01F0- 06 3D 07 32 01 38 0B 06 3D 03 01 64 35 E4 36 E5   .=.2.8..=..d5.6.
+0200- 06 3D 03 01 06 3D 07 32 01 38 0C 06 3D 03 01 64   .=...=.2.8..=..d
+0210- 35 E4 88 11 36 ED E5 66 80 06 3D 03 01 68 35 E4   5...6..f..=..h5.
+0220- 88 12 36 ED E5 6A 80 06 3D 03 01 6C 64 E4 88 11   ..6..j..=..ld...
+0230- E5 06 3D 03 01 70 68 E4 88 12 E5 06 3D 03 01 06   ..=..ph.....=...
+0240- 3D 07 32 01 35 35 05 19 01 35 35 05 22 32 01 37   =.2.55...55."2.7
+0250- 00 06 3D 03 01 06 3D 07 32 01 05 0D 01 05 0E 32   ..=...=.2......2
+0260- 01 38 06 06 3D 03 01 64 35 E4 36 E5 06 3D 03 01   .8..=..d5.6..=..
+0270- 06 3D 07 32 01 38 05 06 3D 03 01 64 06 3D 04 01   .=.2.8..=..d.=..
+0280- 06 3D 07 32 01 37 22 06 3D 03 01 64 06 3D 04 01   .=.2.7".=..d.=..
+0290- 06 3D 07 32 01 38 09 06 3D 03 01 64 06 3D 04 01   .=.2.8..=..d.=..
+02A0- 06 3D 07 32 01 38 0D 06 3D 03 01 64 06 3D 04 01   .=.2.8..=..d.=..
+02B0- 06 3D 07 32 01 38 0E 06 3D 03 01 64 06 3D 04 01   .=.2.8..=..d.=..
+02C0- 06 3D 07 32 01 37 23 06 3D 03 01 64 38 F0 E8 06   .=.2.7#.=..d8...
+02D0- 3D 03 01 06 3D 07 32 01 37 03 06 3D 03 01 64 35   =...=.2.7..=..d5
+02E0- E4 36 E5 06 3D 03 01 06 3D 07 32 01 38 0A 06 3D   .6..=...=.2.8..=
+02F0- 03 01 64 06 3D 04 01 06 3D 07 32 01 36 06 3D 03   ..d.=...=.2.6.=.
+0300- 01 64 06 3D 03 01 68 06 3D 03 01 06 3D 07 32 01   .d.=..h.=...=.2.
+0310- 37 21 06 3D 03 01 64 06 3D 03 01 68 06 3D 03 01   7!.=..d.=..h.=..
+0320- 06 3D 07 32 01 37 01 06 3D 03 01 64 06 3D 03 01   .=.2.7..=..d.=..
+0330- 68 06 3D 03 01 06 3D 07 32 01 37 04 06 3D 03 01   h.=...=.2.7..=..
+0340- 64 06 3D 03 01 68 06 3D 03 01 06 3D 07 32 01 36   d.=..h.=...=.2.6
+0350- 06 3D 03 01 64 06 3D 03 01 68 06 3D 03 01 06 3D   .=..d.=..h.=...=
+0360- 07 01 37 04 06 3D 03 01 6C 06 3D 03 01 70 06 3D   ..7..=..l.=..p.=
+0370- 03 01 06 3D 07 32 01 38 21 06 3D 03 01 64 06 3D   ...=.2.8!.=..d.=
+0380- 03 01 06 3D 07 32 01 36 06 3D 03 01 68 06 3D 03   ...=.2.6.=..h.=.
+0390- 01 6C 06 3D 03 01 06 3D 07 01 38 21 06 3D 03 01   .l.=...=..8!.=..
+03A0- 64 06 3D 03 01 06 3D 07 32 01 37 06 06 3D 03 01   d.=...=.2.7..=..
+03B0- 64 06 3D 03 01 68 06 3D 03 01 6C 06 3D 03 01 06   d.=..h.=..l.=...
+03C0- 3D 07 32 01 38 81 06 3D 03 01 64 06 3D 03 01 68   =.2.8..=..d.=..h
+03D0- 06 3D 03 01 6C 06 3D 04 01 06 3D 07 32 01 38 50   .=..l.=...=.2.8P
+03E0- 06 3D 03 01 64 06 3D 03 01 68 06 3D 03 01 06 3D   .=..d.=..h.=...=
+03F0- 07 32 01 38 51 06 3D 03 01 06 3D 07 32 01 38 52   .2.8Q.=...=.2.8R
+0400- 06 3D 03 01 64 36 E4 06 3D 03 01 06 3D 07 32 01   .=..d6..=...=.2.
+0410- 38 53 06 3D 03 01 68 37 22 E5 35 E4 06 3D 03 01   8S.=..h7".5..=..
+0420- 64 64 16 36 EC 38 13 E5 36 E4 06 3D 08 01 06 3D   dd.6.8..6..=...=
+0430- 07 32 01 38 54 06 3D 03 01 64 06 3D 03 01 06 3D   .2.8T.=..d.=...=
+0440- 07 32 01 38 55 06 3D 03 01 68 06 3D 03 01 6C 06   .2.8U.=..h.=..l.
+0450- 3D 03 01 64 06 3D 03 01 06 3D 07 32 01 38 56 06   =..d.=...=.2.8V.
+0460- 3D 03 01 64 64 16 36 EC 38 13 E5 36 E4 06 3D 08   =..dd.6.8..6..=.
+0470- 01 06 3D 07 32 01 38 57 06 3D 03 01 68 06 3D 03   ..=.2.8W.=..h.=.
+0480- 01 6C 06 3D 03 01 64 64 16 36 EC 38 13 E5 36 E4   .l.=..dd.6.8..6.
+0490- 06 3D 08 01 06 3D 07 32 39 04 B0 68 36 E4 36 0D   .=...=.29..h6.6.
+04A0- 05 37 00 0D 08 0C 01 38 58 06 3D 03 0C 01 38 5A   .7.....8X.=...8Z
+04B0- 06 3D 03 0C 01 64 06 3D 04 01 06 3D 07 32 39 04   .=...d.=...=.29.
+04C0- D4 68 36 0D 05 37 00 0D 08 0C 01 38 59 06 3D 03   .h6..7.....8Y.=.
+04D0- 0C 01 38 5B 06 3D 03 0C 01 6C 06 3D 03 01 70 06   ..8[.=...l.=..p.
+04E0- 3D 03 01 64 06 3D 04 01 06 3D 07 32 01 38 5C 06   =..d.=...=.2.8\.
+04F0- 3D 03 01 64 06 3D 04 01 06 3D 07 32 01 38 5D 06   =..d.=...=.2.8].
+0500- 3D 03 01 68 06 3D 03 01 6C 06 3D 03 01 64 06 3D   =..h.=..l.=..d.=
+0510- 04 01 06 3D 07 32 01 00 64 37 02 05 39 05 28 32   ...=.2..d7..9.(2
+0520- 01 00 64 37 01 05 39 05 28 32 01 00 64 37 00 05   ..d7..9.(2..d7..
+0530- 39 05 28 32 01 00 64 36 05 39 05 28 32 01 00 64   9.(2..d6.9.(2..d
+0540- 37 02 05 39 68 6C 05 29 32 01 00 64 37 01 05 39   7..9hl.)2..d7..9
+0550- 68 6C 05 29 32 01 00 64 37 00 05 39 68 6C 05 29   hl.)2..d7..9hl.)
+0560- 32 01 00 64 36 05 39 68 6C 05 29 32 01 8B 15 37   2..d6.9hl.)2...7
+0570- 05 05 37 00 64 05 38 33 32 64 35 68 18 42 18 32   ..7.d.832d5h.B.2
+0580- 64 35 F9 0A 08 66 46 38 2D 42 AE 99 15 3B 3B 9A   d5...fF8-B...;;.
+0590- CA 00 69 6E 18 38 0A 08 29 64 68 FE 0A 11 64 68   ..in.8..)dh...dh
+05A0- F6 38 30 EC 42 AE 99 15 68 66 57 6E 1C 04 0D 6C   .80.B...hfWn...l
+05B0- 68 36 FC F2 0A 06 38 30 42 AE 99 15 38 0A 6A 56   h6....80B...8.jV
+05C0- 09 57 8B 15 33 32 01 8B 15 37 05 05 37 00 64 68   .W..32...7..7.dh
+05D0- 05 3B 33 32 01 8B 15 37 05 05 37 00 64 68 05 3C   .;32...7..7.dh.<
+05E0- 33 32 36 68 E4 37 02 E5 69 37 02 68 ED 37 00 E3   326h.7..i7.h.7..
+05F0- 66 43 68 08 1C 35 39 06 07 37 01 66 C1 37 23 E8   fCh..59..7.f.7#.
+0600- 38 30 38 39 12 38 41 38 46 12 0F 42 AE 99 15 09   8089.8A8F..B....
+0610- 64 8B 15 33 32 36 68 E4 37 04 E5 69 37 04 68 ED   d..326h.7..i7.h.
+0620- 66 43 68 08 0E 36 66 C1 36 E8 38 30 EC 42 AE 99   fCh..6f.6.80.B..
+0630- 15 09 72 8B 15 33 32 00 B4 00 0A 01 2C 00 00 00   ..r..32.....,...
+0640- 4E 00 00 00 53 00 00 00 59 00 00 00 67 00 00 00   N...S...Y...g...
+0650- 6D 00 00 00 7B 00 00 00 92 00 04 00 A3 00 04 00   m...{...........
+0660- B4 00 00 00 01 70 06 0A 01 01 64 68 35 6C 06 0A   .....p....dh5l..
+0670- 02 3A 0C 35 00 3F 91 EC 23 01 06 0A 04 3A 0C 35   .:.5.?..#....:.5
+0680- 00 3F 91 EC 23 32 01 06 0A 03 32 01 64 06 0A 08   .?..#2....2.d...
+0690- 32 01 64 37 02 E2 06 0A 08 01 64 06 0A 08 32 00   2.d7......d...2.
+06A0- 06 0A 07 33 32 00 06 0A 07 37 02 E3 00 06 0A 07   ...32....7......
+06B0- EA 33 32 00 39 01 F4 06 0A 06 61 60 34 FC 60 38   .32.9.....a`4.`8
+06C0- 06 FB F2 0A 04 01 06 0A 04 32 6A 36 35 6D 01 64   .........2j65m.d
+06D0- 6C 90 06 0A 08 35 68 6E 02 74 32 6A 36 35 6D 01   l....5hn.t2j65m.
+06E0- 64 6C B0 05 04 35 68 6E 02 75 32 00 F4 02 0D 00   dl...5hn.u2.....
+06F0- B0 01 00 00 B8 01 00 00 E4 01 00 00 F2 01 00 00   ................
+0700- FC 01 00 00 0F 02 04 00 2C 02 00 00 38 02 00 00   ........,...8...
+0710- 5A 02 00 00 67 02 08 00 B3 02 00 00 DB 02 00 00   Z...g...........
+0720- F0 BF BC A0 10 BE FC 80 5F C0 BC 08 01 C8 FC A0   ........_.......
+0730- 60 C8 BC 2C 04 BE FC 80 5F C0 BC 08 01 D4 FC A0   `..,...._.......
+0740- 60 D4 BC 2C 04 BE FC 80 5F C4 BC 08 04 BE FC 80   `..,...._.......
+0750- 5F C6 BC 08 04 BE FC 80 5F CA BC 08 65 D6 BC A0   _......._...e...
+0760- 80 D6 FC 80 04 BE FC 80 5F C0 BC 08 00 E0 FC A0   ........_.......
+0770- 20 C0 7C 85 01 E0 F0 A0 60 E0 B0 2C 04 C4 7C 62    .|.....`..,..|b
+0780- 02 C4 7C 61 6A E8 9B 68 6A EC AB 68 39 DE FC A0   ..|aj..hj..h9...
+0790- 6F D2 BC 5C 01 C4 7C 62 F2 C9 3C 61 1C 00 64 5C   o..\..|b..<a..d\
+07A0- 09 CE FC A0 63 D0 BC A0 01 D0 FC 28 F1 D1 BC 80   ....c......(....
+07B0- 63 D0 BC 80 6F D2 BC 5C 68 BE BC A0 F1 BF BC 84   c...o..\h.......
+07C0- 00 BE 7C C1 25 00 4C 5C F2 C9 3C 61 01 CC FC 30   ..|.%.L\..<a...0
+07D0- 24 CE FC E4 17 CC FC 28 FF CC FC 60 01 C4 7C 62   $......(...`..|b
+07E0- FF CC D4 6C F0 C1 BC 08 65 C0 BC 80 60 CC 3C 00   ...l....e...`.<.
+07F0- 65 C0 BC 84 01 C0 FC 80 7F C0 FC 60 F0 C1 3C 08   e..........`..<.
+0800- 1C 00 7C 5C 69 DE BC 5C 00 E0 7C 86 3E 00 68 5C   ..|\i..\..|.>.h\
+0810- F2 E1 3C 62 39 00 68 5C F0 BF BC A0 08 BE FC 80   ..<b9.h\........
+0820- 5F C0 BC 08 04 BE FC 80 5F C2 BC 08 61 C0 3C 86   _......._...a.<.
+0830- 39 00 68 5C 6B C2 BC 80 61 D8 BC 00 6B C2 BC 84   9.h\k...a...k...
+0840- 01 C2 FC 80 7F C2 FC 60 5F C2 3C 08 00 D9 FC 68   .......`_.<....h
+0850- 02 D8 FC 2C 01 D8 FC 68 0B DA FC A0 F1 DD BC A0   ...,...h........
+0860- 04 C4 7C 62 02 C4 7C 61 01 D8 E0 6C 01 D8 FC 29   ..|b..|a...l...)
+0870- 6A E8 AB 70 6A EC 97 74 63 DC BC 80 69 DE BC 5C   j..pj..tc...i..\
+0880- 6E BE BC A0 F1 BF BC 84 00 BE 7C C1 57 00 4C 5C   n.........|.W.L\
+0890- 50 DA FC E4 39 00 7C 5C 00 00 00 00 64 C9 28 36   P...9.|\....d.(6
+08A0- 85 81 AC 32 84 81 AC 0B 05 39 01 E0 C9 28 01 05   ...2.....9...(..
+08B0- 03 47 35 37 01 1A 57 67 37 21 1E 35 C0 70 F6 C9   .G57..Wg7!.5.p..
+08C0- 20 8B 2C C9 24 34 C7 34 47 28 36 EC 42 80 61 32    .,.$4.4G(6.B.a2
+08D0- 40 0A 05 42 98 36 ED 21 47 35 38 09 1A 32 00 05   @..B.6.!G58..2..
+08E0- 05 35 FE 0A 02 04 77 32 62 3E 48 44 FB 0A 0B 48   .5....w2b>HD...H
+08F0- 98 2C 61 48 36 EC 37 26 E8 49 32 3F 91 69 00 05   .,aH6.7&.I2?.i..
+0900- 05 62 80 35 FE 3F 91 68 ED 35 C0 39 03 E8 F6 F6   .b.5.?.h.5.9....
+0910- 64 FA F2 0B 02 04 67 32 00 05 05 62 80 35 F9 0A   d.....g2...b.5..
+0920- 02 04 75 32 50 4C 36 EC 37 26 E8 FB 0B 02 04 74   ..u2PL6.7&.....t
+0930- 64 4C 99 80 AC 4C 36 EC 37 26 E8 4D 5C 37 02 E8   dL...L6.7&.M\7..
+0940- 0A 03 01 05 07 32 64 16 08 08 01 66 AE 80 05 08   .....2d....f....
+0950- 09 78 32 64 37 1E FC 6D 64 35 F9 0A 0A 64 6C EC   .x2d7..md5...dl.
+0960- E9 65 01 38 2D 05 08 3B 3B 9A CA 00 69 38 0A 08   .e.8-..;;...i8..
+0970- 2D 64 68 FE 0A 16 01 64 68 F6 38 30 EC 6C 68 36   -dh....dh.80.lh6
+0980- FC F4 EC 05 08 68 66 57 62 1C 04 0C 60 68 36 FC   .....hfWb...`h6.
+0990- F2 0A 05 01 38 30 05 08 38 0A 6A 56 09 53 32 37   ....80..8.jV.S27
+09A0- 02 68 ED 37 00 E3 66 43 68 08 1B 01 35 39 02 D6   .h.7..fCh...59..
+09B0- 37 01 66 C1 37 23 E8 38 30 38 39 12 38 41 38 46   7.f.7#.8089.8A8F
+09C0- 12 0F 05 08 09 65 32 37 04 68 ED 66 43 68 08 0D   .....e27.h.fCh..
+09D0- 01 36 66 C1 36 E8 38 30 EC 05 08 09 73 32 00 00   .6f.6.80....s2..
+09E0- 6A 43 4D 44 5F 4D 4F 56 45 54 4F 58 59 10 01 00   jCMD_MOVETOXY...
+09F0- 00 00 43 4D 44 5F 43 4C 45 41 52 10 02 00 00 00   ..CMD_CLEAR.....
+0A00- 43 4D 44 5F 4C 49 4E 45 54 4F 10 03 00 00 00 43   CMD_LINETO.....C
+0A10- 4D 44 5F 50 49 58 45 4C 10 04 00 00 00 43 4D 44   MD_PIXEL.....CMD
+0A20- 5F 43 4F 4C 4F 52 10 05 00 00 00 43 4D 44 5F 46   _COLOR.....CMD_F
+0A30- 49 4C 4C 4D 4F 44 45 10 06 00 00 00 43 4D 44 5F   ILLMODE.....CMD_
+0A40- 43 4F 4C 4F 52 42 47 10 07 00 00 00 43 4D 44 5F   COLORBG.....CMD_
+0A50- 53 43 52 45 45 4E 4D 4F 44 45 10 08 00 00 00 43   SCREENMODE.....C
+0A60- 4D 44 5F 43 4F 4C 4F 52 42 4F 52 44 45 52 10 09   MD_COLORBORDER..
+0A70- 00 00 00 43 4D 44 5F 4C 49 4E 45 50 41 54 54 45   ...CMD_LINEPATTE
+0A80- 52 4E 10 0A 00 00 00 43 4D 44 5F 43 4C 49 50 10   RN.....CMD_CLIP.
+0A90- 0B 00 00 00 43 4D 44 5F 43 4C 49 50 57 49 4E 44   ....CMD_CLIPWIND
+0AA0- 4F 57 10 0C 00 00 00 43 4D 44 5F 54 58 54 43 4F   OW.....CMD_TXTCO
+0AB0- 4C 4F 52 10 0D 00 00 00 43 4D 44 5F 54 58 54 43   LOR.....CMD_TXTC
+0AC0- 4F 4C 4F 52 42 47 10 0E 00 00 00 43 4D 44 5F 54   OLORBG.....CMD_T
+0AD0- 58 54 41 54 54 52 49 42 10 0F 00 00 00 43 4D 44   XTATTRIB.....CMD
+0AE0- 5F 54 58 54 4F 50 41 51 55 45 10 10 00 00 00 43   _TXTOPAQUE.....C
+0AF0- 4D 44 5F 52 45 43 54 10 20 00 00 00 43 4D 44 5F   MD_RECT. ...CMD_
+0B00- 43 49 52 43 4C 45 10 21 00 00 00 43 4D 44 5F 4D   CIRCLE.!...CMD_M
+0B10- 4F 56 45 54 4F 43 52 10 50 00 00 00 43 4D 44 5F   OVETOCR.P...CMD_
+0B20- 4E 45 57 4C 49 4E 45 10 51 00 00 00 43 4D 44 5F   NEWLINE.Q...CMD_
+0B30- 54 45 58 54 53 49 5A 45 10 52 00 00 00 43 4D 44   TEXTSIZE.R...CMD
+0B40- 5F 53 45 54 5F 53 54 52 49 4E 47 5F 41 54 5F 49   _SET_STRING_AT_I
+0B50- 58 10 53 00 00 00 43 4D 44 5F 53 54 52 49 4E 47   X.S...CMD_STRING
+0B60- 5F 49 58 10 54 00 00 00 43 4D 44 5F 53 54 52 49   _IX.T...CMD_STRI
+0B70- 4E 47 5F 49 58 5F 41 54 10 55 00 00 00 43 4D 44   NG_IX_AT.U...CMD
+0B80- 5F 53 54 52 49 4E 47 10 56 00 00 00 43 4D 44 5F   _STRING.V...CMD_
+0B90- 53 54 52 49 4E 47 5F 41 54 10 57 00 00 00 43 4D   STRING_AT.W...CM
+0BA0- 44 5F 50 52 49 4E 54 5F 44 45 43 31 10 58 00 00   D_PRINT_DEC1.X..
+0BB0- 00 43 4D 44 5F 50 52 49 4E 54 5F 44 45 43 31 5F   .CMD_PRINT_DEC1_
+0BC0- 41 54 10 59 00 00 00 43 4D 44 5F 50 52 49 4E 54   AT.Y...CMD_PRINT
+0BD0- 5F 44 45 43 32 10 5A 00 00 00 43 4D 44 5F 50 52   _DEC2.Z...CMD_PR
+0BE0- 49 4E 54 5F 44 45 43 32 5F 41 54 10 5B 00 00 00   INT_DEC2_AT.[...
+0BF0- 43 4D 44 5F 50 52 49 4E 54 5F 49 4E 54 10 5C 00   CMD_PRINT_INT.\.
+0C00- 00 00 43 4D 44 5F 50 52 49 4E 54 5F 49 4E 54 5F   ..CMD_PRINT_INT_
+0C10- 41 54 10 5D 00 00 00 43 4D 44 5F 38 4C 45 44 53   AT.]...CMD_8LEDS
+0C20- 10 80 00 00 00 43 4D 44 5F 31 4C 45 44 10 81 00   .....CMD_1LED...
+0C30- 00 00 43 4D 44 5F 58 59 4D 41 58 10 E0 00 00 00   ..CMD_XYMAX.....
+0C40- 43 4D 44 5F 43 48 52 57 48 10 E1 00 00 00 43 4D   CMD_CHRWH.....CM
+0C50- 44 5F 53 48 55 54 44 4F 57 4E 10 FF 00 00 00 53   D_SHUTDOWN.....S
+0C60- 4F 4C 49 44 46 49 4C 4C 10 00 00 00 00 4F 55 54   OLIDFILL.....OUT
+0C70- 4C 49 4E 45 10 01 00 00 00 43 4C 49 50 5F 4F 4E   LINE.....CLIP_ON
+0C80- 10 00 00 00 00 43 4C 49 50 5F 4F 46 46 10 01 00   .....CLIP_OFF...
+0C90- 00 00 54 52 41 4E 53 50 41 52 45 4E 54 10 00 00   ..TRANSPARENT...
+0CA0- 00 00 4F 50 41 51 55 45 10 01 00 00 00 4E 4F 52   ..OPAQUE.....NOR
+0CB0- 4D 41 4C 10 00 00 00 00 42 4F 4C 44 10 10 00 00   MAL.....BOLD....
+0CC0- 00 49 54 41 4C 49 43 10 20 00 00 00 52 45 56 45   .ITALIC. ...REVE
+0CD0- 52 53 45 44 10 40 00 00 00 55 4E 44 45 52 4C 49   RSED.@...UNDERLI
+0CE0- 4E 45 44 10 80 00 00 00 4C 41 4E 44 53 43 41 50   NED.....LANDSCAP
+0CF0- 45 10 01 00 00 00 4C 41 4E 44 53 43 41 50 45 5F   E.....LANDSCAPE_
+0D00- 52 10 02 00 00 00 50 4F 52 54 52 41 49 54 10 03   R.....PORTRAIT..
+0D10- 00 00 00 50 4F 52 54 52 41 49 54 5F 52 10 04 00   ...PORTRAIT_R...
+0D20- 00 00 42 4C 41 43 4B 10 00 00 00 00 57 48 49 54   ..BLACK.....WHIT
+0D30- 45 10 FF FF 00 00 52 45 44 10 00 F8 00 00 47 52   E.....RED.....GR
+0D40- 45 45 4E 10 E0 07 00 00 42 4C 55 45 10 1F 00 00   EEN.....BLUE....
+0D50- 00 43 59 41 4E 10 FF 07 00 00 4D 41 47 45 4E 54   .CYAN.....MAGENT
+0D60- 41 10 1F F8 00 00 59 45 4C 4C 4F 57 10 E0 FF 00   A.....YELLOW....
+0D70- 00 4C 54 47 52 45 59 10 EF 79 00 00 47 52 45 59   .LTGREY..y..GREY
+0D80- 10 E7 38 00 00 44 4B 47 52 45 59 10 63 18 00 00   ..8..DKGREY.c...
+0D90- 4D 41 58 5F 53 54 52 5F 4C 45 4E 10 40 00 00 00   MAX_STR_LEN.@...
+0DA0- 53 54 41 52 54 04 53 54 4F 50 00 53 48 4F 57 56   START.STOP.SHOWV
+0DB0- 45 52 53 49 4F 4E 05 47 45 54 47 45 4F 4D 45 54   ERSION.GETGEOMET
+0DC0- 52 59 00 58 4D 41 58 00 59 4D 41 58 00 47 45 54   RY.XMAX.YMAX.GET
+0DD0- 43 48 41 52 47 45 4F 4D 45 54 52 59 00 57 43 48   CHARGEOMETRY.WCH
+0DE0- 41 52 00 48 43 48 41 52 00 53 43 52 45 45 4E 4D   AR.HCHAR.SCREENM
+0DF0- 4F 44 45 01 43 4C 49 50 01 43 4C 49 50 57 49 4E   ODE.CLIP.CLIPWIN
+0E00- 44 4F 57 04 48 4F 4D 45 00 43 4C 45 41 52 00 43   DOW.HOME.CLEAR.C
+0E10- 4C 45 41 52 48 4F 4D 45 00 46 49 4C 4C 4D 4F 44   LEARHOME.FILLMOD
+0E20- 45 01 43 4F 4C 4F 52 01 43 4F 4C 4F 52 42 47 01   E.COLOR.COLORBG.
+0E30- 42 4F 52 44 45 52 43 4F 4C 4F 52 01 54 45 58 54   BORDERCOLOR.TEXT
+0E40- 43 4F 4C 4F 52 01 54 45 58 54 43 4F 4C 4F 52 42   COLOR.TEXTCOLORB
+0E50- 47 01 54 45 58 54 41 54 54 52 49 42 55 54 45 53   G.TEXTATTRIBUTES
+0E60- 01 54 45 58 54 4F 50 41 43 49 54 59 01 4C 49 4E   .TEXTOPACITY.LIN
+0E70- 45 50 41 54 54 45 52 4E 01 4D 4F 56 45 54 4F 02   EPATTERN.MOVETO.
+0E80- 4C 49 4E 45 54 4F 02 50 49 58 45 4C 03 52 45 43   LINETO.PIXEL.REC
+0E90- 54 41 4E 47 4C 45 02 52 45 43 54 41 4E 47 4C 45   TANGLE.RECTANGLE
+0EA0- 41 54 04 43 49 52 43 4C 45 01 43 49 52 43 4C 45   AT.CIRCLE.CIRCLE
+0EB0- 41 54 03 45 49 47 48 54 4C 45 44 53 03 4F 4E 45   AT.EIGHTLEDS.ONE
+0EC0- 4C 45 44 03 4D 4F 56 45 54 4F 43 52 02 4E 45 57   LED.MOVETOCR.NEW
+0ED0- 4C 49 4E 45 00 54 45 58 54 53 49 5A 45 01 53 45   LINE.TEXTSIZE.SE
+0EE0- 54 53 54 52 41 54 49 58 02 53 54 52 49 58 01 53   TSTRATIX.STRIX.S
+0EF0- 54 52 49 58 41 54 03 53 54 52 01 53 54 52 41 54   TRIXAT.STR.STRAT
+0F00- 03 50 52 49 4E 54 44 45 43 02 50 52 49 4E 54 44   .PRINTDEC.PRINTD
+0F10- 45 43 41 54 04 50 52 49 4E 54 49 4E 54 01 50 52   ECAT.PRINTINT.PR
+0F20- 49 4E 54 49 4E 54 41 54 03 48 45 58 41 44 45 43   INTINTAT.HEXADEC
+0F30- 49 4D 41 4C 01 48 45 58 34 01 48 45 58 32 01 48   IMAL.HEX4.HEX2.H
+0F40- 45 58 31 01 48 45 58 41 44 45 43 49 4D 41 4C 41   EX1.HEXADECIMALA
+0F50- 54 03 48 45 58 34 41 54 03 48 45 58 32 41 54 03   T.HEX4AT.HEX2AT.
+0F60- 48 45 58 31 41 54 03                              HEX1AT.
+Ÿ
+‘ GOLDEUI.spin version 1.0.0                        ‘
+•”
+‘                                                   ‘               
+‘ Author: Mark M. Owen                              ‘
+‘                                                   ‘                 
+‘ Copyright (C)2015 Mark M. Owen                    ‘               
+‘ MIT License - see end of file for terms of use.   ‘                
+œ
+
+Description:
+
+  A minimal set of text and graphic operations sent via serial communications to
+  a 4D Systems uLCD display with a GOLDELOX processor.
+
+  As implemented, we have:
+        pixel level positioning
+        pixel coloration
+        line drawing
+        circle drawing
+        rectangle drawing
+        zero terminated string rendering (not to exceed 18 characters exclusive of the trailing null),
+        character geometry based row/column positioning for text
+        a string table (up to 8 entries) which can be preloaded to the display
+        rendering of integers and decimals (one or two places)
+        2, 4 or 8 character hexadecimal strings (code incorporated from Simple_Numbers object)
+        foreground, background, fill and outline colors
+        line patterns
+        screen geometry control
+
+  Requires:
+        a 4D Systems GOLDELOX based display                                     (Parallax and Mouser sell them)
+        uLCDserialGOLDE.4dg compiled and loaded to the display                  (source code included in the zip file)
+        the uLCDserialIO.spin                                                   (source code included in the zip file)
+        the FullDuplexSerial-wCTS.spin                                          (source code included in the zip file)                                                                                            
+
+  
+  Portions incorporated from 
+''*  Simple_Numbers                      *
+''*  Authors: Chip Gracey, Jon Williams  *
+''*  Copyright (c) 2006 Parallax, Inc.   *
+
+Revision History:
+  Initial release 2015-Feb-10
+
+
+Object "GOLDE_UI" Interface:
+
+PUB  Start(rx, tx, cts, reset)
+PUB  Stop
+PUB  ShowVersion(y, md, hm, c, r)
+PUB  GetGeometry
+PUB  Xmax
+PUB  Ymax
+PUB  GetCharGeometry
+PUB  Wchar
+PUB  Hchar
+PUB  ScreenMode(m)
+PUB  Clip(b)
+PUB  ClipWindow(a, b, c, d)
+PUB  Home
+PUB  Clear
+PUB  ClearHome
+PUB  FillMode(m)
+PUB  Color(c)
+PUB  ColorBG(c)
+PUB  BorderColor(c)
+PUB  TextColor(c)
+PUB  TextColorBG(c)
+PUB  TextAttributes(flags)
+PUB  TextOpacity(b)
+PUB  LinePattern(p)
+PUB  MoveTo(x, y)
+PUB  LineTo(x, y)
+PUB  Pixel(x, y, c)
+PUB  Rectangle(x, y)
+PUB  RectangleAt(x0, y0, x1, y1)
+PUB  Circle(r)
+PUB  CircleAt(r, x, y)
+PUB  EightLEDS(x, y, bits)
+PUB  OneLED(x, y, rgb)
+PUB  MoveToCR(x, y)
+PUB  Newline
+PUB  Textsize(n)
+PUB  SetStrAtIx(asz, ix)
+PUB  StrIx(ix)
+PUB  StrIxAt(ix, x, y)
+PUB  Str(asz)
+PUB  StrAt(asz, x, y)
+PUB  PrintDec(n, d)
+PUB  PrintDecAt(n, d, x, y)
+PUB  PrintInt(n)
+PUB  PrintIntAt(n, x, y)
+PUB  Hexadecimal(v)
+PUB  Hex4(v)
+PUB  Hex2(v)
+PUB  Hex1(v)
+PUB  HexadecimalAt(v, x, y)
+PUB  Hex4At(v, x, y)
+PUB  Hex2At(v, x, y)
+PUB  Hex1At(v, x, y)
+
+Program:  631 Longs
+Variable: 97 Longs
+
+______________________________
+PUB  Start(rx, tx, cts, reset)
+
+    Initializes 4D Systems display communications at 115200 baud.
+    Forces a reset of the 4D Systems display.
+    Waits for the display to complete its restart.
+
+    Parameters:
+      rx    receive data pin
+      tx    transmit data pin
+      cts   clear to send pin
+      reset display's reset pin
+    
+
+_________
+PUB  Stop
+
+    Terminates communications with the 4D Systems display by sending it a shutdown command. 
+
+
+_________________________________
+PUB  ShowVersion(y, md, hm, c, r)
+
+    Renders year month day hour and minute at a specified character position.
+
+    Parameters:
+      y       year
+      md      month and day
+      hm      hour and minute
+      c       horizonal character position
+      r       vertical character position
+
+
+________________
+PUB  GetGeometry
+
+    Caches the maximum horizontal and vertical pixel coordinates for displays with other than
+    128x128 pixels.
+
+    The maximum X and Y values can then be obtained by calling the Xmax and Y max methods when
+    needed.
+
+
+_________
+PUB  Xmax
+
+  returns the displays maximum horizontal pixel coordinate
+  
+
+_________
+PUB  Ymax
+
+  returns the displays maximum vertical pixel coordinate
+
+
+____________________
+PUB  GetCharGeometry
+
+    Caches the maximum horizontal and vertical pixel coordinates for characters other than the
+    default text size 1.
+
+    The size values can then be obtained by calling the Wchar and Hchar methods when needed.
+
+
+__________
+PUB  Wchar
+
+  returns the current text width in pixels
+  
+
+__________
+PUB  Hchar
+
+  returns the current text height in pixels
+
+
+__________________
+PUB  ScreenMode(m)
+
+    Sets the current screen orientation mode.
+
+    Parameters:
+      m     1 LANDSCAPE, 2 LANDSCAPE_R, 3 PORTRAIT, 4 PORTRAIT_R       
+
+
+____________
+PUB  Clip(b)
+
+    Sets the clipping state.
+
+    Parameters:
+      b       idiotic 4D Systems enumeration of on as 0 and off as one for this item
+
+
+___________________________
+PUB  ClipWindow(a, b, c, d)
+
+    Sets the clipping rectangle.
+    After calling this method, call Clip(CLIP_ON) to activate or Clip(CLIP_OFF) to deactivate.
+
+    Parameters:
+      a       left    pixel coordinate
+      b       top     pixel coordinate
+      c       right   pixel coordinate
+      d       bottom  pixel coordinate
+
+
+_________
+PUB  Home
+
+                                          
+    Resets the current pixel coordiates and character position to 0,0.
+
+__________
+PUB  Clear
+
+   Fills the screen with black.  Horribly slow however so use seldom.
+
+______________
+PUB  ClearHome
+
+    Combines Home and Clear functions.
+
+________________
+PUB  FillMode(m)
+
+    Sets the current rendering mode to solid or outline.
+
+    Parameters:
+      m       0 solid, 1 outline
+
+
+_____________
+PUB  Color(c)
+
+    Sets the current rendering colour.
+
+    Parameters:
+      c       16bit RGB color (565 format see constants)
+
+
+_______________
+PUB  ColorBG(c)
+
+    Sets the current background colour.
+
+    Parameters:
+      c       16bit RGB color (565 format see constants)
+
+
+___________________
+PUB  BorderColor(c)
+
+    Sets the current border/outline colour.
+
+    Parameters:
+      c       16bit RGB color (565 format see constants)
+
+
+_________________
+PUB  TextColor(c)
+
+    Sets the current text foreground rendering colour.
+
+    Parameters:
+      c       16bit RGB color (565 format see constants)
+
+
+___________________
+PUB  TextColorBG(c)
+
+    Sets the current text background rendering colour.
+
+    Parameters:
+      c       16bit RGB color (565 format see constants)
+
+
+__________________________
+PUB  TextAttributes(flags)
+
+    Sets the current text rendering styles. These settings are transient and apply only to
+    the next string rendered. 
+
+    Parameters:
+      flags   bits 4 through 7 represent bold, italic, reversed and underlined respectively
+
+
+___________________
+PUB  TextOpacity(b)
+
+    Sets the current text background rendering method.
+
+    Parameters:
+      b       0 - transparent background, 1 opaque background (TextColorBG)
+
+
+___________________
+PUB  LinePattern(p)
+
+    Sets the current line pattern bits (example: %1111000011110000).
+    Idiotically %0000_0000_0000_0000 produces a solid line hence
+    zeros are bits which are on and ones are off. 4DGL was developed by
+    nutcases?
+
+    Parameters:
+      p       16bit RGB color (565 format see constants)
+
+
+_________________
+PUB  MoveTo(x, y)
+
+    Changes the current pixel coordinates to the specified values (x,y).
+  
+    Parameters:
+      x       pixel horizontal coordinate (0..Xmax)
+      y       pixel vertical coordinate (0..Ymax)
+
+
+_________________
+PUB  LineTo(x, y)
+
+    Renders a line in the current color from the current pixel coordinates to the specified
+    pixel coordinates (x,y).
+
+    Parameters:
+      x       pixel horizontal coordinate (0..Xmax)
+      y       pixel vertical coordinate (0..Ymax)
+
+
+___________________
+PUB  Pixel(x, y, c)
+
+    Sets a pixel at the specified coordinates(x,y) to a specified colour (c).
+
+    Parameters:
+      x       pixel horizontal coordinate (0..Xmax)
+      y       pixel vertical coordinate (0..Ymax)
+      c       16bit RGB color (565 format see constants)
+
+
+____________________
+PUB  Rectangle(x, y)
+
+    Draws a rectangle from the current pixel coordinates to x,y using the object colour for fill
+    if fill mode is solid and the border/outline color for the border.
+
+    Parameters:
+      x       pixel horizontal coordinate (0..Xmax) end
+      y       pixel vertical coordinate (0..Ymax)   end
+
+
+________________________________
+PUB  RectangleAt(x0, y0, x1, y1)
+
+    Draws a rectangle from the current pixel coordinates to x,y using the object colour for fill
+    if fill mode is solid and the border/outline color for the border.
+
+    Parameters:
+      x0      pixel horizontal coordinate (0..Xmax) start
+      y0      pixel vertical coordinate (0..Ymax)   start
+      x1      pixel horizontal coordinate (0..Xmax) end
+      y1      pixel vertical coordinate (0..Ymax)   end
+
+
+______________
+PUB  Circle(r)
+
+    Draws a circle of radius r centered at the current pixel coordinates using the object colour for fill
+    if fill mode is solid and the border/outline color for the border.
+
+    Parameters:
+      r       radius
+
+
+______________________
+PUB  CircleAt(r, x, y)
+
+    Draws a circle of radius r centered at coordinates x,y using the object colour for fill
+    if fill mode is solid and the border/outline color for the border.
+
+    Parameters:
+      r       radius
+      x       pixel horizontal coordinate (0..Xmax) center
+      y       pixel vertical coordinate (0..Ymax)   center
+
+
+__________________________
+PUB  EightLEDS(x, y, bits)
+
+    Renders a set of eight simulated LEDs (red green) arranged horizontally
+    at specified pixel coordinates.
+
+    The entire array is 80 pixels wide and 10 high.
+
+    Parameters:
+      x       pixel horizontal coordinate (0..Xmax)
+      y       pixel vertical coordinate (0..Ymax)
+      bits    eight bits corresponding to the eight LEDs
+              displays red LED when bit is on
+              displays green LED when bit is off
+
+
+______________________
+PUB  OneLED(x, y, rgb)
+
+    Renders a similated LED in a specified colour at specified pixel coordinates.
+
+    The simulated LED is 10 pixels wide and high, so to place one at the top left
+    of the display and have it entirely visible use OneLed(5,5,<colour>).  Its origin
+    is at the center of a circle with radius 5 pixels.
+
+    Parameters:
+      x       pixel horizontal coordinate (0..Xmax)
+      y       pixel vertical coordinate (0..Ymax)
+      rgb     16bit RGB color (565 format see constants)
+
+
+___________________
+PUB  MoveToCR(x, y)
+
+    Changes the current character position to the specified values (x,y).
+
+    Parameters:
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+____________
+PUB  Newline
+
+    Advances current character vertical position by one row and resets the
+    current character horizontal position to zero.
+
+________________
+PUB  Textsize(n)
+
+    Sets the current text scale factors to n.
+
+    Parameters:
+      n     text scaling on both x and y axes (1 or greater). 
+
+
+________________________
+PUB  SetStrAtIx(asz, ix)
+
+    Stores a string in the display's string table.
+
+    Parameters:
+      asz     address of zero terminated string (18 characters maximum not including trailing null)
+      ix      string table index value (0 to 7)
+
+
+______________
+PUB  StrIx(ix)
+
+    Causes a previously stored string to be rendered by the display at the current row and column.
+    Use SetStrAtIx to preset the string table contents.
+
+    Parameters:
+      ix      string table index value (0 to 7)
+
+
+______________________
+PUB  StrIxAt(ix, x, y)
+
+    Causes a previously stored string to be rendered by the display at row y and column x.
+    Use SetStrAtIx to preset the string table contents.
+
+    Parameters:
+      ix      string table index value (0 to 7)
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+_____________
+PUB  Str(asz)
+
+    Causes a string to be rendered by the display at the current row and column.
+
+    Parameters:
+      asz     address of zero terminated string (18 characters maximum not including trailing null)
+
+
+_____________________
+PUB  StrAt(asz, x, y)
+
+    Causes a string to be rendered by the display at row y and column x.
+
+    Parameters:
+      asz     address of zero terminated string (18 characters maximum not including trailing null)
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+___________________
+PUB  PrintDec(n, d)
+
+    Renders an decimal number with "d" decimal places at the current character position.
+
+    Be sure to prescale the value n by either 10¹ or 10²corresponding to d before calling
+    this function.
+
+    For example:
+      n     d     output
+      123   1     12.3
+            2     1.23
+
+    Parameters:
+      n       value to be rendered
+      d       number of decimal places
+
+
+___________________________
+PUB  PrintDecAt(n, d, x, y)
+
+    Renders an decimal number with "d" decimal places at a specified current character position.
+
+    Be sure to prescale the value n by either 10¹ or 10²corresponding to d before calling
+    this function.
+
+    For example:
+      n     d     output
+      123   1     12.3
+            2     1.23
+
+    Parameters:
+      n       value to be rendered
+      d       number of decimal places
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+________________
+PUB  PrintInt(n)
+
+    Renders an integer at the current character position.
+
+    Parameters:
+      n       value to be rendered
+
+
+________________________
+PUB  PrintIntAt(n, x, y)
+
+    Renders an integer at a specified character position.
+
+    Parameters:
+      n       value to be rendered
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+___________________
+PUB  Hexadecimal(v)
+
+    Renders an eight character hexadecimal representation of v at the current character position.
+    
+    Parameters:
+      v       value to render as hexadecimal
+
+
+____________
+PUB  Hex4(v)
+
+    Renders a four character hexadecimal representation of v at the current character position.
+
+    Parameters:
+      v       value to render as hexadecimal
+
+
+____________
+PUB  Hex2(v)
+
+    Renders a two character hexadecimal representation of v at the current character position.
+
+    Parameters:
+      v       value to render as hexadecimal
+
+
+____________
+PUB  Hex1(v)
+
+    Renders a one character hexadecimal representation of v at the current character position.
+
+    Parameters:
+      v       value to render as hexadecimal
+
+
+___________________________
+PUB  HexadecimalAt(v, x, y)
+
+    Renders an eight character hexadecimal representation of v at a specified character position.
+
+    Parameters:
+      v       value to render as hexadecimal
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+____________________
+PUB  Hex4At(v, x, y)
+
+    Renders a four character hexadecimal representation of v at a specified character position.
+
+    Parameters:
+      v       value to render as hexadecimal
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+____________________
+PUB  Hex2At(v, x, y)
+
+    Renders a two character hexadecimal representation of v at a specified character position.
+
+    Parameters:
+      v       value to render as hexadecimal
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+
+____________________
+PUB  Hex1At(v, x, y)
+
+    Renders a one character hexadecimal representation of v at a specified character position.
+
+    Parameters:
+      v       value to render as hexadecimal
+      x       character column position (0..17)
+      y       character row position (0..16)
+
+''*  Simple_Numbers                      *
+''*  Authors: Chip Gracey, Jon Williams  *
+''*  Copyright (c) 2006 Parallax, Inc.   *
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

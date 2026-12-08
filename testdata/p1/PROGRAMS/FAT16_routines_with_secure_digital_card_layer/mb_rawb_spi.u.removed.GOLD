@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Methods:
+mb_rawb_spi.readblock
+mb_rawb_spi.writeblock
+mb_rawb_spi.get_seconds
+mb_rawb_spi.get_milliseconds
+---------------
+    4 methods removed
+    0 objects removed
+  184 bytes saved
+--------------------------

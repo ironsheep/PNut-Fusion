@@ -1,0 +1,4 @@
+top.spin(4:21) : error : Constant exceeds 32 bits
+Line:
+        mov     a, :99999999999
+Offending Item: 99999999999

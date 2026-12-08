@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.start
+FullDuplexSerial.stop
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+StringBuilder.AddDec
+BlueSmirf_Bluetooth_Modem.ExitCommandMode
+BlueSmirf_Bluetooth_Modem.SetAuthenticationMode
+BlueSmirf_Bluetooth_Modem.InquireAllBtDevices
+BlueSmirf_Bluetooth_Modem.HowManyFound
+BlueSmirf_Bluetooth_Modem.ReadArrayData
+BlueSmirf_Bluetooth_Modem.ConnectDeviceByName
+BlueSmirf_Bluetooth_Modem.rxflush
+BlueSmirf_Bluetooth_Modem.rxcheck
+BlueSmirf_Bluetooth_Modem.rx
+BlueSmirf_Bluetooth_Modem.tx
+BlueSmirf_Bluetooth_Modem.str
+BlueSmirf_Bluetooth_Modem.dec
+BlueSmirf_Bluetooth_Modem.hex
+BlueSmirf_Bluetooth_Modem.bin
+BlueSmirf_Bluetooth_Modem.MatchPartialString
+---------------
+   21 methods removed
+    0 objects removed
+  688 bytes saved
+--------------------------

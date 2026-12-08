@@ -1,0 +1,39 @@
+Unused Method Elimination:
+Unused Methods:
+Float32Full.FAdd
+Float32Full.FSub
+Float32Full.FMul
+Float32Full.FDiv
+Float32Full.FFloat
+Float32Full.FTrunc
+Float32Full.FRound
+Float32Full.FSqr
+Float32Full.FCmp
+Float32Full.Sin
+Float32Full.Cos
+Float32Full.Tan
+Float32Full.Log
+Float32Full.Log10
+Float32Full.Exp
+Float32Full.Exp10
+Float32Full.Pow
+Float32Full.Frac
+Float32Full.FNeg
+Float32Full.FAbs
+Float32Full.Radians
+Float32Full.Degrees
+Float32Full.FMin
+Float32Full.FMax
+Float32Full.FMod
+Float32Full.ASin
+Float32Full.ACos
+Float32Full.ATan
+Float32Full.ATan2
+Float32Full.Floor
+Float32Full.Ceil
+Float32Full.FFunc
+---------------
+   32 methods removed
+    0 objects removed
+  608 bytes saved
+--------------------------

@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+QDRO_Keyboard.present
+QDRO_Keyboard.key
+QDRO_Keyboard.getkey
+QDRO_Keyboard.newkey
+QDRO_Keyboard.gotkey
+QDRO_Keyboard.clearkeys
+QDRO_Keyboard.keystate
+---------------
+    7 methods removed
+    0 objects removed
+   84 bytes saved
+--------------------------

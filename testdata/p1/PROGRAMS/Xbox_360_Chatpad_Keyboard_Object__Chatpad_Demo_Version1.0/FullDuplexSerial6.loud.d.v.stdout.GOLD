@@ -1,0 +1,308 @@
+Compiling...
+FullDuplexSerial6.spin
+Done.
+Program size is 760 bytes
+TYPE: 43   VALUE: 00000100 (00000000)   NAME: BUFFERSIZE
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: TERMCHAR
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: RXFLUSH
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: TX_RXBUFFER
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: RXCHECK
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: RXTIME
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: RX
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: STR
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: DEC
+TYPE: 53   VALUE: 0000020B (00000004)   NAME: HEX
+TYPE: 53   VALUE: 0000020C (00000004)   NAME: BIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: RX_HEAD
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: RX_TAIL
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: TX_HEAD
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: TX_TAIL
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: RX_PIN
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: TX_PIN
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: RXTX_MODE
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: BIT_TICKS
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: BUFFER_PTR0
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: RX_BUFFER
+TYPE: 45   VALUE: 00000100 (00000000)   NAME: TX_BUFFER
+TYPE: 45   VALUE: 00000200 (00000000)   NAME: STRINGSIZE
+TYPE: 4A   VALUE: 00000034 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000090 (0000005c)   NAME: RECEIVE_HIGH
+TYPE: 4A   VALUE: 000000A0 (0000006c)   NAME: RECEIVE_LOW
+TYPE: 4A   VALUE: 000000C8 (00000094)   NAME: BIT
+TYPE: 4A   VALUE: 000000CC (00000098)   NAME: WAIT
+TYPE: 4A   VALUE: 00000124 (000000f0)   NAME: TRANSMIT
+TYPE: 4A   VALUE: 00000148 (00000114)   NAME: TRANSMIT_TXBUF
+TYPE: 4A   VALUE: 00000164 (00000130)   NAME: TRANSMIT_TXBUF_RET
+TYPE: 4A   VALUE: 00000168 (00000134)   NAME: TRANSMIT_BYTE
+TYPE: 4A   VALUE: 0000017C (00000148)   NAME: BIT
+TYPE: 4A   VALUE: 00000198 (00000164)   NAME: WAIT
+TYPE: 4A   VALUE: 000001B0 (0000017c)   NAME: TRANSMIT_BYTE_RET
+TYPE: 4B   VALUE: 000001B4 (00000180)   NAME: T1
+TYPE: 4B   VALUE: 000001B4 (00000184)   NAME: T2
+TYPE: 4B   VALUE: 000001B4 (00000188)   NAME: T3
+TYPE: 4B   VALUE: 000001B4 (0000018c)   NAME: RXTXMODE
+TYPE: 4B   VALUE: 000001B4 (00000190)   NAME: BITTICKS
+TYPE: 4B   VALUE: 000001B4 (00000194)   NAME: RXMASK
+TYPE: 4B   VALUE: 000001B4 (00000198)   NAME: RXBUFF
+TYPE: 4B   VALUE: 000001B4 (0000019c)   NAME: RXDATA
+TYPE: 4B   VALUE: 000001B4 (000001a0)   NAME: RXBITS
+TYPE: 4B   VALUE: 000001B4 (000001a4)   NAME: RXCNT
+TYPE: 4B   VALUE: 000001B4 (000001a8)   NAME: RXCODE
+TYPE: 4B   VALUE: 000001B4 (000001ac)   NAME: TXMASK
+TYPE: 4B   VALUE: 000001B4 (000001b0)   NAME: TXBUFF
+TYPE: 4B   VALUE: 000001B4 (000001b4)   NAME: TXDATA
+TYPE: 4B   VALUE: 000001B4 (000001b8)   NAME: TXBITS
+TYPE: 4B   VALUE: 000001B4 (000001bc)   NAME: TXCNT
+TYPE: 4B   VALUE: 000001B4 (000001c0)   NAME: TXCODE
+TYPE: 4B   VALUE: 000001B4 (000001c4)   NAME: SYNCMASK
+TYPE: 4B   VALUE: 000001B4 (000001c8)   NAME: BUFPTR
+TYPE: 4B   VALUE: 000001B4 (000001cc)   NAME: BUFCNT
+TYPE: 4B   VALUE: 000001B4 (000001d0)   NAME: BUFPTR_TEMP
+TYPE: 4B   VALUE: 000001B4 (000001d4)   NAME: LONG_TEMP
+TYPE: 4B   VALUE: 000001B4 (000001d8)   NAME: WRITELONG
+TYPE: 4B   VALUE: 000001B4 (000001dc)   NAME: BITTICKS_HALF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BAUDRATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+
+Distilled longs: 0
+
+OBJ bytes: 845
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 2C 02 E8 02 E8 02 0D 00 B4 01 00 00 D6 01 00 00   ,...............
+0010- E4 01 00 00 EE 01 04 00 FD 01 00 00 10 02 04 00   ................
+0020- 2D 02 00 00 39 02 00 00 5C 02 00 00 69 02 04 00   -...9...\...i...
+0030- A7 02 00 00 CF 02 00 00 F0 C1 BC A0 10 C0 FC 80   ................
+0040- 60 C2 BC 08 01 CA FC A0 61 CA BC 2C 04 C0 FC 80   `.......a..,....
+0050- 60 C2 BC 08 01 D6 FC A0 61 D6 BC 2C 04 C0 FC 80   `.......a..,....
+0060- 60 C6 BC 08 04 C0 FC 80 60 C8 BC 08 04 C0 FC 80   `.......`.......
+0070- 60 CC BC 08 66 D8 BC A0 00 D9 FC 80 04 C6 7C 62   `...f.........|b
+0080- 02 C6 7C 61 6B E8 9B 68 6B EC AB 68 3C E0 FC A0   ..|ak..hk..h<...
+0090- 1B 00 7C 5C 70 D4 BC 5C 01 C6 7C 62 F2 CB 3C 61   ..|\p..\..|b..<a
+00A0- 17 00 58 5C 70 D4 BC 5C 01 C6 7C 62 F2 CB 3C 61   ..X\p..\..|b..<a
+00B0- 1B 00 64 5C F1 D3 BC A0 64 EE BC A0 01 EE FC 28   ..d\....d......(
+00C0- 77 D2 BC 80 C8 D2 FC 84 09 D0 FC A0 64 D2 BC 80   w...........d...
+00D0- 70 D4 BC 5C 69 C0 BC A0 F1 C1 BC 84 00 C0 7C C1   p..\i.........|.
+00E0- 26 00 4C 5C F2 CB 3C 61 01 CE FC 30 25 D0 FC E4   &.L\..<a...0%...
+00F0- 17 CE FC 28 FF CF FC 60 01 C6 7C 62 FF CF D4 6C   ...(...`..|b...l
+0100- 00 CF 7C 62 17 00 68 5C F0 C3 BC 08 66 C2 BC 80   ..|b..h\....f...
+0110- 61 CE 3C 00 66 C2 BC 84 01 C2 FC 80 FF C2 FC 60   a.<.f..........`
+0120- F0 C3 3C 08 1B 00 7C 5C 6A E0 BC 5C F0 C1 BC A0   ..<...|\j..\....
+0130- 08 C0 FC 80 60 C2 BC 08 04 C0 FC 80 60 C4 BC 08   ....`.......`...
+0140- 62 C2 3C 86 45 98 D4 5C 3C 00 7C 5C 6C C4 BC 80   b.<.E..\<.|\l...
+0150- 62 DA BC 00 6C C4 BC 84 01 C4 FC 80 FF C4 FC 60   b...l..........`
+0160- 60 C4 3C 08 4D BE FC 5C 00 00 7C 5C 00 DB FC 68   `.<.M..\..|\...h
+0170- 02 DA FC 2C 01 DA FC 68 0B DC FC A0 F1 DF BC A0   ...,...h........
+0180- 04 C6 7C 62 02 C6 7C 61 01 DA E0 6C 01 DA FC 29   ..|b..|a...l...)
+0190- 6B E8 AB 70 6B EC 97 74 64 DE BC 80 6A E0 BC 5C   k..pk..td...j..\
+01A0- 6F C0 BC A0 F1 C1 BC 84 00 C0 7C C1 59 00 4C 5C   o.........|.Y.L\
+01B0- 52 DC FC E4 00 00 7C 5C 01 05 02 47 35 37 01 1A   R.....|\...G57..
+01C0- 57 67 37 21 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34   Wg7!.5.p.. .(.$4
+01D0- C7 34 47 28 36 EC 42 80 61 32 40 0A 05 42 98 36   .4G(6.B.a2@..B.6
+01E0- ED 21 47 35 38 09 1A 32 00 05 05 35 FE 0A 02 04   .!G58..2...5....
+01F0- 77 32 35 65 01 64 98 28 05 08 35 37 27 66 02 74   w25e.d.(..57'f.t
+0200- 32 62 3E 48 44 FB 0A 0B 48 98 28 61 48 36 EC 37   2b>HD...H.(aH6.7
+0210- 27 E8 49 32 3F 91 69 00 05 05 62 80 35 FE 3F 91   '.I2?.i...b.5.?.
+0220- 68 ED 35 C0 39 03 E8 F6 F6 64 FA F2 0B 02 04 67   h.5.9....d.....g
+0230- 32 00 05 05 62 80 35 F9 0A 02 04 75 32 50 4C 36   2...b.5....u2PL6
+0240- EC 37 27 E8 FB 0B 02 04 74 64 4C 99 81 28 4C 36   .7'.....tdL..(L6
+0250- EC 37 27 E8 4D 5C 37 02 E8 0A 04 01 36 05 06 32   .7'.M\7.....6..2
+0260- 64 16 08 08 01 66 AE 80 05 08 09 78 32 64 35 F9   d....f.....x2d5.
+0270- 0A 07 66 46 01 38 2D 05 08 3B 3B 9A CA 00 69 38   ..fF.8-..;;...i8
+0280- 0A 08 27 64 68 FE 0A 10 01 64 68 F6 38 30 EC 05   ..'dh....dh.80..
+0290- 08 68 66 57 62 1C 04 0C 60 68 36 FC F2 0A 05 01   .hfWb...`h6.....
+02A0- 38 30 05 08 38 0A 6A 56 09 59 32 37 02 68 ED 37   80..8.jV.Y27.h.7
+02B0- 00 E3 66 43 68 08 1B 01 35 39 02 CA 37 01 66 C1   ..fCh...59..7.f.
+02C0- 37 23 E8 38 30 38 39 12 38 41 38 46 12 0F 05 08   7#.8089.8A8F....
+02D0- 09 65 32 37 04 68 ED 66 43 68 08 0D 01 36 66 C1   .e27.h.fCh...6f.
+02E0- 36 E8 38 30 EC 05 08 09 73 32 00 00 3B 42 55 46   6.80....s2..;BUF
+02F0- 46 45 52 53 49 5A 45 10 00 01 00 00 54 45 52 4D   FERSIZE.....TERM
+0300- 43 48 41 52 10 0D 00 00 00 53 54 41 52 54 04 53   CHAR.....START.S
+0310- 54 4F 50 00 52 58 46 4C 55 53 48 00 54 58 5F 52   TOP.RXFLUSH.TX_R
+0320- 58 42 55 46 46 45 52 00 52 58 43 48 45 43 4B 00   XBUFFER.RXCHECK.
+0330- 52 58 54 49 4D 45 01 52 58 00 54 58 01 53 54 52   RXTIME.RX.TX.STR
+0340- 01 44 45 43 01 48 45 58 02 42 49 4E 02            .DEC.HEX.BIN.
+************************************
+*  Full-Duplex Serial Driver v3.0  *
+*  (C) 2006 Parallax, Inc.         *
+************************************
+*  Slightly modified Aug 24, 2006 by GP *
+*      ORIGINAL CODE AUTHORED BY PARALLAX
+*  ----------------------------------------------
+*  NOTE: Later versions of the 'official' serial object may have
+*        resolved some of the topics addressed below.
+*
+*    1)Stop-bit test added: rxdata discarded
+*      and rx_buffer index not advanced if test fails.
+*      Prior to a VB app's startup the PC may default its
+*      serial port transmit pin to a polarity equivalent
+*      to a 'start bit detected' state. Without a stop bit
+*      test, this causes the COG assembly receive code to
+*      continually feed 'null' characters to the rx_buffer.
+*  
+*    2)If a stop-bit goes undetected, rx_pin must first return
+*      to its 'MARKING' (default no signal) state before
+*      resuming its test for the next start-bit leading edge.
+*      This blocks further receive byte processing. The initial
+*      return to the 'MARKING' state at VB app startup during
+*      serial port opening will no longer be interpreted as the
+*      reception of a 'STOP' bit with the erroneous recording of
+*      a data byte to rx_buffer. The first discarded null character
+*      will trigger this 'wait for 'MARKING' state' protective mode.
+*
+*    3)Both Spin and assembly language code have been heavily
+*      commented. I hope that these detailed explanations
+*      will serve to accelerate other's understanding of
+*      Propeller code.
+*
+*    4)Rx_buffer & Tx_buffer sizes may now be specified using the
+*      BufferSize constant. Only specific values are permitted.
+*
+ RX:
+
+   Byte-Out      Serial-In
+      ^             |
+      |             v
+    SPIN (rx)     ASSEM
+      ^             |
+      |             v
+ (  rx_tail+ --> rx_head+  )        :=  RX_BUFFER()
+[tail chases head in endless loop]
+
+TX:
+
+    Serial-Out    Byte-In
+      ^             |
+      |             v
+    ASSEM          SPIN (tx)
+      ^             |
+      |             v
+ (  tx_tail+ --->  tx_head+ )       :=  TX_BUFFER()
+[tail chases head in endless loop]
+
+
+Object "FullDuplexSerial6" Interface:
+
+PUB  start(rxpin, txpin, mode, baudrate) : 
+PUB  stop
+PUB  rxflush
+PUB  tx_rxbuffer
+PUB  rxcheck : 
+PUB  rxtime(ms) : 
+PUB  rx : 
+PUB  tx(txbyte)
+PUB  str(stringptr)
+PUB  dec(value)
+PUB  hex(value, digits)
+PUB  bin(value, digits)
+
+Program:  186 Longs
+Variable: 139 Longs
+
+___________________________________________
+PUB  start(rxpin, txpin, mode, baudrate) : 
+
+ Start serial driver - starts a cog
+ returns false if no cog available
+
+ mode bit 0 = invert rx
+ mode bit 1 = invert tx
+ mode bit 2 = open-drain/source tx
+ mode bit 3 = ignore tx echo on rx
+
+_________
+PUB  stop
+
+ Stop serial driver - frees a cog
+
+____________
+PUB  rxflush
+
+ Flush receive buffer
+
+________________
+PUB  tx_rxbuffer
+
+ Flush receive buffer
+
+_______________
+PUB  rxcheck : 
+
+ Check if byte received (never waits)
+ returns -1 if no byte received, else $00..$FF if byte received
+
+__________________
+PUB  rxtime(ms) : 
+
+ Wait ms milliseconds for a byte to be received
+ returns -1 if no byte received, $00..$FF if byte
+
+__________
+PUB  rx : 
+
+ Receive byte (will wait indefinitely for a received byte !)
+ returns $00..$FF
+
+_______________
+PUB  tx(txbyte)
+
+Send byte (may wait for room in buffer)
+
+___________________
+PUB  str(stringptr)
+
+ Send string                    
+
+_______________
+PUB  dec(value)
+
+ Print a decimal number
+
+_______________________
+PUB  hex(value, digits)
+
+ Print a hexadecimal number
+
+_______________________
+PUB  bin(value, digits)
+
+ Print a binary number
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

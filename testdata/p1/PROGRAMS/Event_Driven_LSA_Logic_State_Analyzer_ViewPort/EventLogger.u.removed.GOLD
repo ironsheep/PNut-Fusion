@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+EventLogger.stop
+EventLogger.restart
+EventLogger.run
+EventLogger.setEventPinsMask
+EventLogger.setNevents
+EventLogger.setTriggerPinsMask
+EventLogger.setTriggerState0
+EventLogger.setTriggerState1
+EventLogger.setNtriggers
+---------------
+    9 methods removed
+    0 objects removed
+  108 bytes saved
+--------------------------

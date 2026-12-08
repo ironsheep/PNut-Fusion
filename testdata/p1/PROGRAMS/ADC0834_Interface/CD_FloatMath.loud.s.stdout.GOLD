@@ -1,0 +1,3 @@
+PARAM, FDiv, singleA, 0, 0
+PARAM, FDiv, singleB, 0, 1
+PUB, FDiv, 0, 2

@@ -1,0 +1,7 @@
+bluetooth-keyring-test.spin
+|-Parallax Serial Terminal.spin
+|-bluetooth-keyring.spin
+|-bluetooth-host.spin
+  |-bluetooth-hciusb.spin
+    |-usb-fs-host.spin
+  |-bluetooth-keyring.spin

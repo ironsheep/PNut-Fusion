@@ -1,0 +1,4 @@
+top.spin(4:10) : error : Expected a unique parameter name
+Line:
+PUB main(k)
+Offending Item: k

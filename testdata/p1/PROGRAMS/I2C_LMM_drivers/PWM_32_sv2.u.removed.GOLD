@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+PWM_32_sv2.Start
+PWM_32_sv2.PhaseSync
+PWM_32_sv2.Duty
+PWM_32_sv2.Servo
+PWM_32_sv2.ServoFast
+PWM_32_sv2.PWM
+PWM_32_sv2.StateMode
+PWM_32_sv2.DutyMode
+PWM_32_sv2.getcodeptr
+PWM_32_sv2.getcodesize
+PWM_32_sv2.DoCommand
+---------------
+   11 methods removed
+    0 objects removed
+  404 bytes saved
+--------------------------

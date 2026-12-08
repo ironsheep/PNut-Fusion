@@ -1,0 +1,24 @@
+Compiling...
+ctl.spin
+Done.
+Unused Method Elimination:
+Unused Methods:
+ctl.spare
+---------------
+    1 methods removed
+    0 objects removed
+    8 bytes saved
+--------------------------
+Program size is 36 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+
+Distilled longs: 0
+
+OBJ bytes: 30
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 14 00 14 00 02 00 08 00 04 00 87 80 0F 65   ...............e
+0010- 64 33 32 01 01 01 00 00 8E 4D 41 49 4E 00         d32......MAIN.

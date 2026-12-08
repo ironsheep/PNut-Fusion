@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+DMX_Rx_Driver_Ver014.level
+DMX_Rx_Driver_Ver014.slots
+DMX_Rx_Driver_Ver014.breaksize
+DMX_Rx_Driver_Ver014.MABsize
+DMX_Rx_Driver_Ver014.packetsize
+DMX_Rx_Driver_Ver014.br2brsize
+---------------
+    6 methods removed
+    0 objects removed
+   76 bytes saved
+--------------------------

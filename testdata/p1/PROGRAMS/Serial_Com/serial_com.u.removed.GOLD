@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+serial_com.start
+serial_com.tx
+serial_com.checkstop
+serial_com.rx
+serial_com.pause
+---------------
+    5 methods removed
+    0 objects removed
+  164 bytes saved
+--------------------------

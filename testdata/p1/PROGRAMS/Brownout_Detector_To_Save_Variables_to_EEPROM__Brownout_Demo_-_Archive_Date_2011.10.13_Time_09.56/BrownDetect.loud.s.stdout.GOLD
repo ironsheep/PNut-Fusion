@@ -1,0 +1,6 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+PARAM, Start, SquareWave, 0, 0
+PUB, Start, 0, 1
+PARAM, LineFreqSimulator, ClockPin, 1, 0
+PUB, LineFreqSimulator, 1, 1

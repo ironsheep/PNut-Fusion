@@ -1,0 +1,44 @@
+Unused Method Elimination:
+Unused Methods:
+Paul_StandardLibrary.pausems
+Paul_StandardLibrary.pause
+Paul_StandardLibrary.pauseus
+Paul_StandardLibrary.freqout
+Paul_StandardLibrary.incrementHundredsB
+Paul_StandardLibrary.decrementHundredsB
+Paul_StandardLibrary.incrementTensB
+Paul_StandardLibrary.decrementTensB
+Paul_StandardLibrary.incrementUnitsB
+Paul_StandardLibrary.decrementUnitsB
+Paul_StandardLibrary.incrementB
+Paul_StandardLibrary.decrementB
+Paul_StandardLibrary.incrementByteByDigit
+Paul_StandardLibrary.decrementByteByDigit
+Paul_StandardLibrary.incrementHundredsL
+Paul_StandardLibrary.decrementHundredsL
+Paul_StandardLibrary.incrementTensL
+Paul_StandardLibrary.decrementTensL
+Paul_StandardLibrary.incrementUnitsL
+Paul_StandardLibrary.decrementUnitsL
+Paul_StandardLibrary.incrementL
+Paul_StandardLibrary.decrementL
+Paul_StandardLibrary.putByteLong
+Paul_StandardLibrary.getByteLong
+Paul_StandardLibrary.longswap
+Paul_StandardLibrary.byteswap
+Paul_StandardLibrary.getBit
+Paul_StandardLibrary.setBit
+Paul_StandardLibrary.clrBit
+Paul_StandardLibrary.toggleBit
+Paul_StandardLibrary.findInString
+Paul_StandardLibrary.strcat
+Paul_StandardLibrary.strcopy
+Paul_StandardLibrary.strclr
+Paul_StandardLibrary.chartostr
+Paul_StandardLibrary.PaulDeffenbaugh
+Paul_StandardLibrary.dayOfTheWeek
+---------------
+   37 methods removed
+    0 objects removed
+ 1060 bytes saved
+--------------------------

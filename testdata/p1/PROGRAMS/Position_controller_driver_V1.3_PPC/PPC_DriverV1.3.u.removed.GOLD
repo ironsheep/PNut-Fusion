@@ -1,0 +1,22 @@
+Unused Method Elimination:
+Unused Methods:
+Simple_Serial.str
+PPC_DriverV1.3.stop
+PPC_DriverV1.3.MtrMove
+PPC_DriverV1.3.EmergencyStop
+PPC_DriverV1.3.Enable
+PPC_DriverV1.3.Disable
+PPC_DriverV1.3.Position
+PPC_DriverV1.3.GetSetSpeed
+PPC_DriverV1.3.GetSetPosition
+PPC_DriverV1.3.GetState
+PPC_DriverV1.3.GetCntr
+PPC_DriverV1.3.GetEnabled
+PPC_DriverV1.3.GetSpeed
+PPC_DriverV1.3.ChkForArrival
+PPC_DriverV1.3.SetAsReversed
+---------------
+   15 methods removed
+    0 objects removed
+  240 bytes saved
+--------------------------

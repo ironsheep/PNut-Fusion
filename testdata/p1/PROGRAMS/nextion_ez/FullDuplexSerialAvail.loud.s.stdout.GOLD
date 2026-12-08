@@ -1,0 +1,25 @@
+CON, BUFF_SIZE, 16
+PARAM, Start, rxPin, 0, 0
+PARAM, Start, txPin, 0, 1
+PARAM, Start, mode, 0, 2
+PARAM, Start, baudrate, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PUB, RxFlush, 2, 0
+PUB, Available, 3, 0
+PUB, RxCheck, 4, 0
+PARAM, RxTime, ms, 5, 0
+PUB, RxTime, 5, 1
+PUB, Rx, 6, 0
+PARAM, Tx, txByte, 7, 0
+PUB, Tx, 7, 1
+PARAM, Str, stringPtr, 8, 0
+PUB, Str, 8, 1
+PARAM, Dec, value, 9, 0
+PUB, Dec, 9, 1
+PARAM, Hex, value, 10, 0
+PARAM, Hex, digits, 10, 1
+PUB, Hex, 10, 2
+PARAM, Bin, value, 11, 0
+PARAM, Bin, digits, 11, 1
+PUB, Bin, 11, 2

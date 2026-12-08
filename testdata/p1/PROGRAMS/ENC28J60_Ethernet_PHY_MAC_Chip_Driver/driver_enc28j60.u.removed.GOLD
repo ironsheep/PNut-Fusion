@@ -1,0 +1,25 @@
+Unused Method Elimination:
+Unused Methods:
+driver_enc28j60.stop
+driver_enc28j60.rd_phy
+driver_enc28j60.rd_sram
+driver_enc28j60.wr_sram
+driver_enc28j60.get_frame
+driver_enc28j60.start_frame
+driver_enc28j60.wr_frame
+driver_enc28j60.wr_block
+driver_enc28j60.rd_block
+driver_enc28j60.send_frame
+driver_enc28j60.get_mac_pointer
+driver_enc28j60.get_rxlen
+driver_enc28j60.chksum_add
+driver_enc28j60.p_send_frame
+driver_enc28j60.delay_us
+driver_enc28j60.spi_in_cs
+driver_enc28j60.blockwrite
+driver_enc28j60.blockread
+---------------
+   18 methods removed
+    0 objects removed
+  584 bytes saved
+--------------------------

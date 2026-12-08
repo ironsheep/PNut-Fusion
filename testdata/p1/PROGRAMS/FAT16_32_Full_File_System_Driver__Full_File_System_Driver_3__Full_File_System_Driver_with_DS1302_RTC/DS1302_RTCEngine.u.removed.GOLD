@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+DS1302_RTCEngine.clockMinute
+DS1302_RTCEngine.clockHour
+DS1302_RTCEngine.clockDay
+DS1302_RTCEngine.clockDate
+DS1302_RTCEngine.clockMonth
+DS1302_RTCEngine.clockYear
+DS1302_RTCEngine.clockMeridiemHour
+DS1302_RTCEngine.clockMeridiemTime
+DS1302_RTCEngine.trickleCharge
+DS1302_RTCEngine.readTime
+DS1302_RTCEngine.writeTime
+DS1302_RTCEngine.readSRAM
+DS1302_RTCEngine.writeSRAM
+DS1302_RTCEngine.pauseForSeconds
+DS1302_RTCEngine.pauseForMilliseconds
+DS1302_RTCEngine.RTCEngineStart
+DS1302_RTCEngine.RTCEngineStop
+DS1302_RTCEngine.transmitPacket
+DS1302_RTCEngine.receivePacket
+DS1302_RTCEngine.startDataTransfer
+DS1302_RTCEngine.stopDataTransfer
+---------------
+   21 methods removed
+    0 objects removed
+  560 bytes saved
+--------------------------

@@ -1,0 +1,4 @@
+top.spin(2:10) : error : Expected "," or end of line
+Line:
+  byte a b
+Offending Item: b

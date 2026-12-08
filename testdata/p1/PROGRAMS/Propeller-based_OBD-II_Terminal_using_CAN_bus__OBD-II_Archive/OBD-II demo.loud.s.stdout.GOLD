@@ -1,0 +1,11 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CAN_rx, 25
+CON, CAN_tx, 24
+PUB, Main, 0, 0
+PUB, Direct, 1, 0
+PARAM, Query, pid, 2, 0
+PUB, Query, 2, 1
+PARAM, Poll, pid, 3, 0
+PUB, Poll, 3, 1
+PUB, List, 4, 0

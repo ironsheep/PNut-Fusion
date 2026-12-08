@@ -1,0 +1,60 @@
+CON, DONT_CREATE, 0
+CON, DYNAMIC, 1
+CON, STATIC, 2
+CON, HDR_HEAP, 0
+CON, HDR_SIZEBYTES, 1
+CON, HDR_ROOT, 2
+CON, HDR_FREE, 3
+CON, HDR_FREE_CNT, 4
+CON, HDR_FREE_OFF, 10
+CON, ELEM_LEFT, 0
+CON, ELEM_RIGHT, 1
+CON, ELEM_KEY, 2
+CON, ELEM_VALUE_LO, 3
+CON, ELEM_VALUE_HI, 4
+CON, HDR_SIZE, 10
+CON, ELEM_SIZE, 10
+PARAM, init, buf, 0, 0
+PARAM, init, sizeBytes, 0, 1
+PARAM, init, heap, 0, 2
+PUB, init, 0, 3
+PARAM, free_entries, buf, 1, 0
+PUB, free_entries, 1, 1
+PARAM, clear, buf, 2, 0
+PUB, clear, 2, 1
+PARAM, get, buf, 3, 0
+PARAM, get, k, 3, 1
+PUB, get, 3, 2
+PARAM, put, buf, 4, 0
+PARAM, put, k, 4, 1
+PARAM, put, val, 4, 2
+PUB, put, 4, 3
+PARAM, find, buf, 5, 0
+PARAM, find, k, 5, 1
+PARAM, find, create, 5, 2
+PUB, find, 5, 3
+PARAM, remove, buf, 6, 0
+PARAM, remove, k, 6, 1
+PUB, remove, 6, 2
+PARAM, root, buf, 7, 0
+PUB, root, 7, 1
+PARAM, left, elem, 8, 0
+PUB, left, 8, 1
+PARAM, right, elem, 9, 0
+PUB, right, 9, 1
+PARAM, key_handle, elem, 10, 0
+PUB, key_handle, 10, 1
+PARAM, key_deref, buf, 11, 0
+PARAM, key_deref, h, 11, 1
+PUB, key_deref, 11, 2
+PARAM, key, buf, 12, 0
+PARAM, key, elem, 12, 1
+PUB, key, 12, 2
+PARAM, value, elem, 13, 0
+PUB, value, 13, 1
+PARAM, set_value, elem, 14, 0
+PARAM, set_value, val, 14, 1
+PUB, set_value, 14, 2
+PARAM, strcmp, str1, 15, 0
+PARAM, strcmp, str2, 15, 1
+PUB, strcmp, 15, 2

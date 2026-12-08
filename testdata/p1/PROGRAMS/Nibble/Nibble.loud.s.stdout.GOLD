@@ -1,0 +1,72 @@
+PARAM, Pack, Value, 0, 0
+PARAM, Pack, Nib, 0, 1
+PARAM, Pack, Nibble, 0, 2
+PUB, Pack, 0, 3
+PARAM, UnPack, Value, 1, 0
+PARAM, UnPack, Nib, 1, 1
+PUB, UnPack, 1, 2
+PARAM, Toggle, Value, 2, 0
+PARAM, Toggle, Nib, 2, 1
+PUB, Toggle, 2, 2
+PARAM, ShiftRightLong, Value, 3, 0
+PUB, ShiftRightLong, 3, 1
+PARAM, ShiftRightWord, Value, 4, 0
+PUB, ShiftRightWord, 4, 1
+PARAM, ShiftRightByte, Value, 5, 0
+PUB, ShiftRightByte, 5, 1
+PARAM, ShiftLeftLong, Value, 6, 0
+PUB, ShiftLeftLong, 6, 1
+PARAM, ShiftLeftWord, Value, 7, 0
+PUB, ShiftLeftWord, 7, 1
+PARAM, ShiftLeftByte, Value, 8, 0
+PUB, ShiftLeftByte, 8, 1
+PARAM, ShiftSE, Value, 9, 0
+PARAM, ShiftSE, Start, 9, 1
+PARAM, ShiftSE, End, 9, 2
+PUB, ShiftSE, 9, 3
+PARAM, RotateSE, Value, 10, 0
+PARAM, RotateSE, Start, 10, 1
+PARAM, RotateSE, End, 10, 2
+PUB, RotateSE, 10, 3
+PARAM, RotateRightLong, Value, 11, 0
+PUB, RotateRightLong, 11, 1
+PARAM, RotateRightWord, Value, 12, 0
+PUB, RotateRightWord, 12, 1
+PARAM, RotateRightByte, Value, 13, 0
+PUB, RotateRightByte, 13, 1
+PARAM, RotateLeftLong, Value, 14, 0
+PUB, RotateLeftLong, 14, 1
+PARAM, RotateLeftWord, Value, 15, 0
+PUB, RotateLeftWord, 15, 1
+PARAM, RotateLeftByte, Value, 16, 0
+PUB, RotateLeftByte, 16, 1
+PARAM, ShiftRightSE, Value, 17, 0
+PARAM, ShiftRightSE, Start, 17, 1
+PARAM, ShiftRightSE, End, 17, 2
+PUB, ShiftRightSE, 17, 3
+PARAM, ShiftLeftSE, Value, 18, 0
+PARAM, ShiftLeftSE, Start, 18, 1
+PARAM, ShiftLeftSE, End, 18, 2
+PUB, ShiftLeftSE, 18, 3
+PARAM, RotateRightSE, Value, 19, 0
+PARAM, RotateRightSE, Start, 19, 1
+PARAM, RotateRightSE, End, 19, 2
+PUB, RotateRightSE, 19, 3
+PARAM, RotateLeftSE, Value, 20, 0
+PARAM, RotateLeftSE, Start, 20, 1
+PARAM, RotateLeftSE, End, 20, 2
+PUB, RotateLeftSE, 20, 3
+PARAM, FillLong, Value, 21, 0
+PARAM, FillLong, Nibble, 21, 1
+PUB, FillLong, 21, 2
+PARAM, FillWord, Value, 22, 0
+PARAM, FillWord, Nibble, 22, 1
+PUB, FillWord, 22, 2
+PARAM, FillByte, Value, 23, 0
+PARAM, FillByte, Nibble, 23, 1
+PUB, FillByte, 23, 2
+PARAM, FillSE, Value, 24, 0
+PARAM, FillSE, Start, 24, 1
+PARAM, FillSE, End, 24, 2
+PARAM, FillSE, Nibble, 24, 3
+PUB, FillSE, 24, 4

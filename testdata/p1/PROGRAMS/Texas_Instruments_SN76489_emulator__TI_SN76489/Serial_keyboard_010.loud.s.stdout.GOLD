@@ -1,0 +1,15 @@
+CON, BUFFER_LENGTH, 16
+CON, BUFFER_MASK, 15
+CON, MAXSTR_LENGTH, 49
+PARAM, Start, baudrate, 0, 0
+PUB, Start, 0, 1
+PARAM, StartRxTx, rxpin, 1, 0
+PARAM, StartRxTx, txpin, 1, 1
+PARAM, StartRxTx, mode, 1, 2
+PARAM, StartRxTx, baudrate, 1, 3
+PUB, StartRxTx, 1, 4
+PUB, Stop, 2, 0
+PUB, CharIn, 3, 0
+PUB, CharRx, 4, 0
+PUB, RxCount, 5, 0
+PUB, RxFlush, 6, 0

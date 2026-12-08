@@ -1,0 +1,147 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, _ACK, 6
+CON, _NAK, 21
+CON, _RX, 8
+CON, _TX, 9
+CON, _RES, 10
+CON, _OLED_UART_MODE, 0
+CON, _OLED_UART_BAUD, 115200
+CON, _ON, 1
+CON, _OFF, 0
+CON, _SD_SECTOR_SIZE, 512
+CON, _MAX_SD_SECT_ADDR, 1983999
+CON, _MAX_SD_ADDRRESS, 1015807999
+CON, _WIDTH, 128
+CON, _HEIGHT, 128
+PUB, InitDevice, 0, 0
+PUB, Reset, 1, 0
+PARAM, InitUart, rX, 2, 0
+PARAM, InitUart, tX, 2, 1
+PARAM, InitUart, mode, 2, 2
+PARAM, InitUart, baud, 2, 3
+PUB, InitUart, 2, 4
+PARAM, Device_Info, o, 3, 0
+PARAM, Device_Info, type_, 3, 1
+PARAM, Device_Info, hrdwr_, 3, 2
+PARAM, Device_Info, frmwr_, 3, 3
+PARAM, Device_Info, hres_, 3, 4
+PARAM, Device_Info, vres_, 3, 5
+PUB, Device_Info, 3, 6
+PUB, Ack_Message, 4, 0
+PUB, Error_Message, 5, 0
+PARAM, Pixels, onOff, 6, 0
+PUB, Pixels, 6, 1
+PARAM, Power, onOff, 7, 0
+PUB, Power, 7, 1
+PUB, Shut_Down, 8, 0
+PARAM, Contrast, c, 9, 0
+PUB, Contrast, 9, 1
+PUB, Clear_Screen, 10, 0
+PARAM, Background_Color, r, 11, 0
+PARAM, Background_Color, g, 11, 1
+PARAM, Background_Color, b, 11, 2
+PUB, Background_Color, 11, 3
+PARAM, Pen_Color, r, 12, 0
+PARAM, Pen_Color, g, 12, 1
+PARAM, Pen_Color, b, 12, 2
+PUB, Pen_Color, 12, 3
+PARAM, Pen_Size, p, 13, 0
+PUB, Pen_Size, 13, 1
+PARAM, Put_Pixel, x, 14, 0
+PARAM, Put_Pixel, y, 14, 1
+PUB, Put_Pixel, 14, 2
+PARAM, Read_Pixel, x, 15, 0
+PARAM, Read_Pixel, y, 15, 1
+PARAM, Read_Pixel, c_, 15, 2
+PARAM, Read_Pixel, r_, 15, 3
+PARAM, Read_Pixel, g_, 15, 4
+PARAM, Read_Pixel, b_, 15, 5
+PUB, Read_Pixel, 15, 6
+PARAM, Line, x1, 16, 0
+PARAM, Line, y1, 16, 1
+PARAM, Line, x2, 16, 2
+PARAM, Line, y2, 16, 3
+PUB, Line, 16, 4
+PARAM, Triangle, x1, 17, 0
+PARAM, Triangle, y1, 17, 1
+PARAM, Triangle, x2, 17, 2
+PARAM, Triangle, y2, 17, 3
+PARAM, Triangle, x3, 17, 4
+PARAM, Triangle, y3, 17, 5
+PUB, Triangle, 17, 6
+PARAM, Rectangle, x1, 18, 0
+PARAM, Rectangle, y1, 18, 1
+PARAM, Rectangle, x2, 18, 2
+PARAM, Rectangle, y2, 18, 3
+PUB, Rectangle, 18, 4
+PARAM, Poligon, n, 19, 0
+PARAM, Poligon, x_, 19, 1
+PARAM, Poligon, y_, 19, 2
+PUB, Poligon, 19, 3
+PARAM, Circle, x, 20, 0
+PARAM, Circle, y, 20, 1
+PARAM, Circle, r, 20, 2
+PUB, Circle, 20, 3
+PUB, Opaque_Text, 21, 0
+PUB, Transparent_Text, 22, 0
+PARAM, Text_Formatted, c, 23, 0
+PARAM, Text_Formatted, r, 23, 1
+PARAM, Text_Formatted, f, 23, 2
+PARAM, Text_Formatted, strPtr_, 23, 3
+PARAM, Text_Formatted, t, 23, 4
+PUB, Text_Formatted, 23, 5
+PARAM, Text_Unformatted, x, 24, 0
+PARAM, Text_Unformatted, y, 24, 1
+PARAM, Text_Unformatted, f, 24, 2
+PARAM, Text_Unformatted, w, 24, 3
+PARAM, Text_Unformatted, h, 24, 4
+PARAM, Text_Unformatted, strPtr_, 24, 5
+PARAM, Text_Unformatted, t, 24, 6
+PUB, Text_Unformatted, 24, 7
+PARAM, Char_Formatted, chr, 25, 0
+PARAM, Char_Formatted, c, 25, 1
+PARAM, Char_Formatted, r, 25, 2
+PUB, Char_Formatted, 25, 3
+PARAM, Chat_Unformatted, chr, 26, 0
+PARAM, Chat_Unformatted, x, 26, 1
+PARAM, Chat_Unformatted, y, 26, 2
+PARAM, Chat_Unformatted, w, 26, 3
+PARAM, Chat_Unformatted, h, 26, 4
+PUB, Chat_Unformatted, 26, 5
+PARAM, Copy_Image_To_SD, x, 27, 0
+PARAM, Copy_Image_To_SD, y, 27, 1
+PARAM, Copy_Image_To_SD, w, 27, 2
+PARAM, Copy_Image_To_SD, h, 27, 3
+PARAM, Copy_Image_To_SD, sAddr, 27, 4
+PUB, Copy_Image_To_SD, 27, 5
+PARAM, Disp_Image_From_SD, x, 28, 0
+PARAM, Disp_Image_From_SD, y, 28, 1
+PARAM, Disp_Image_From_SD, w, 28, 2
+PARAM, Disp_Image_From_SD, h, 28, 3
+PARAM, Disp_Image_From_SD, m, 28, 4
+PARAM, Disp_Image_From_SD, sAddr, 28, 5
+PUB, Disp_Image_From_SD, 28, 6
+PARAM, Set_SD_ByteAddress, addr, 29, 0
+PUB, Set_SD_ByteAddress, 29, 1
+PUB, Read_SD_Byte, 30, 0
+PARAM, Write_SD_Byte, b, 31, 0
+PUB, Write_SD_Byte, 31, 1
+PARAM, Write_SD_Sector, sectorAddr, 32, 0
+PARAM, Write_SD_Sector, sectorData_, 32, 1
+PUB, Write_SD_Sector, 32, 2
+PARAM, Read_SD_Sector, sectorAddr, 33, 0
+PARAM, Read_SD_Sector, sectorData_, 33, 1
+PUB, Read_SD_Sector, 33, 2
+PARAM, Write_Verify_SD_Sector, sectorAddr, 34, 0
+PARAM, Write_Verify_SD_Sector, sectorData_, 34, 1
+PUB, Write_Verify_SD_Sector, 34, 2
+PARAM, Collect_Image_From_Picture, ps, 35, 0
+PARAM, Collect_Image_From_Picture, ph, 35, 1
+PARAM, Collect_Image_From_Picture, pw, 35, 2
+PARAM, Collect_Image_From_Picture, ix, 35, 3
+PARAM, Collect_Image_From_Picture, iy, 35, 4
+PARAM, Collect_Image_From_Picture, is, 35, 5
+PUB, Collect_Image_From_Picture, 35, 6
+PARAM, Verify_Sector_Address, sa, 36, 0
+PUB, Verify_Sector_Address, 36, 1

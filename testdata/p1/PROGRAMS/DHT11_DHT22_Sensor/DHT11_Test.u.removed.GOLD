@@ -1,0 +1,33 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Dec
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FSub
+DHTnn_Object.Stop
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FSub
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FSub
+FloatString.FloatToScientific
+FloatString.FloatToMetric
+FloatString.SetPositiveChr
+FloatString.SetDecimalChr
+FloatString.SetSeparatorChrs
+---------------
+   26 methods removed
+    0 objects removed
+  428 bytes saved
+--------------------------

@@ -1,0 +1,4 @@
+top.spin(4:3) : error : Block designator must be in first column
+Line:
+  DAT
+Offending Item: DAT

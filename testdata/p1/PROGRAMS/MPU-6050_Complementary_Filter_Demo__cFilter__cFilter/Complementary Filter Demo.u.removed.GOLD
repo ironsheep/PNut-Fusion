@@ -1,0 +1,38 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+MPU-6050.TestMPU
+MPU-6050.Stop
+MPU-6050.GetTemp
+MPU-6050.GetARX
+MPU-6050.GetARY
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FSub
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FSub
+FloatString.FloatToScientific
+FloatString.FloatToMetric
+FloatString.FloatToFormat
+FloatString.SetPrecision
+FloatString.SetPositiveChr
+FloatString.SetDecimalChr
+FloatString.SetSeparatorChrs
+FloatString.StringToFloat
+---------------
+   31 methods removed
+    0 objects removed
+  996 bytes saved
+--------------------------

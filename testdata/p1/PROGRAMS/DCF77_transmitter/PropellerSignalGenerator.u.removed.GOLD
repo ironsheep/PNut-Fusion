@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+PropellerSignalGenerator.setWaveform
+PropellerSignalGenerator.setFrequency
+PropellerSignalGenerator.setPulseWidth
+PropellerSignalGenerator.setDampLevel
+PropellerSignalGenerator.setUserWaveform
+PropellerSignalGenerator.setParameters
+---------------
+    6 methods removed
+    0 objects removed
+   68 bytes saved
+--------------------------

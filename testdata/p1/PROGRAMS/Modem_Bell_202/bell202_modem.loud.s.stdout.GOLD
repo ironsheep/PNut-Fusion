@@ -1,0 +1,63 @@
+CON, BUFSIZE, 128
+CON, BUFMAX, 127
+CON, NONE, -2147483648
+CON, LVL0, 7
+CON, LVL1, 8
+CON, LVL2, 9
+CON, LVL3, 10
+CON, LVL4, 11
+CON, LVL5, 12
+CON, LVL6, 13
+CON, LVL7, 14
+CON, LVL8, 15
+CON, AUTOXR, 16
+CON, STSPAR, 8
+CON, STSAUT, 4
+CON, STSXMT, 2
+CON, STSRCV, 1
+CON, HYST, 0
+CON, SLICE, 16
+CON, NOISE, 48
+CON, INPBIT, 1
+PARAM, start_simple, rcvpin, 0, 0
+PARAM, start_simple, xmtpin, 0, 1
+PARAM, start_simple, pttpin, 0, 2
+PARAM, start_simple, mode, 0, 3
+PUB, start_simple, 0, 4
+PARAM, start_bp, mode, 1, 0
+PUB, start_bp, 1, 1
+PARAM, start_explicit, rcvmask, 2, 0
+PARAM, start_explicit, rfbmask, 2, 1
+PARAM, start_explicit, rhimask, 2, 2
+PARAM, start_explicit, rlomask, 2, 3
+PARAM, start_explicit, xmtmask, 2, 4
+PARAM, start_explicit, xhimask, 2, 5
+PARAM, start_explicit, xlomask, 2, 6
+PARAM, start_explicit, shimask, 2, 7
+PARAM, start_explicit, slomask, 2, 8
+PARAM, start_explicit, mode, 2, 9
+PUB, start_explicit, 2, 10
+PUB, stop, 3, 0
+PARAM, outstr, stringaddr, 4, 0
+PUB, outstr, 4, 1
+PARAM, out, char, 5, 0
+PUB, out, 5, 1
+PARAM, waitstr, straddr, 6, 0
+PARAM, waitstr, maxtime, 6, 1
+PUB, waitstr, 6, 2
+PARAM, inpstr, straddr, 7, 0
+PARAM, inpstr, terminator, 7, 1
+PARAM, inpstr, maxlen, 7, 2
+PARAM, inpstr, maxtime, 7, 3
+PUB, inpstr, 7, 4
+PUB, inp, 8, 0
+PUB, inp0, 9, 0
+PUB, outchars, 10, 0
+PUB, inpchars, 11, 0
+PUB, transmit, 12, 0
+PUB, receive, 13, 0
+PUB, standby, 14, 0
+PARAM, set, param, 15, 0
+PARAM, set, value, 15, 1
+PUB, set, 15, 2
+PUB, signal, 16, 0

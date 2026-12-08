@@ -1,0 +1,40 @@
+CON, ACK, 0
+CON, NAK, 1
+CON, Xmit, 0
+CON, Recv, 1
+CON, CMD_START, 1
+CON, CMD_STOP, 2
+CON, CMD_READ, 3
+CON, CMD_WRITE, 4
+CON, CMD_INIT, 5
+CON, CMD_READPAGE, 6
+CON, CMD_WRITEPAGE, 7
+CON, DELAY_CYCLES, 58
+PARAM, Initialize, SCL, 0, 0
+PUB, Initialize, 0, 1
+PARAM, Start, SCL, 1, 0
+PUB, Start, 1, 1
+PARAM, Stop, SCL, 2, 0
+PUB, Stop, 2, 1
+PARAM, Read, SCL, 3, 0
+PARAM, Read, ackbit, 3, 1
+PUB, Read, 3, 2
+PARAM, Write, SCL, 4, 0
+PARAM, Write, data, 4, 1
+PUB, Write, 4, 2
+PARAM, ReadPage, SCL, 5, 0
+PARAM, ReadPage, devSel, 5, 1
+PARAM, ReadPage, addrReg, 5, 2
+PARAM, ReadPage, dataPtr, 5, 3
+PARAM, ReadPage, count, 5, 4
+PUB, ReadPage, 5, 5
+PARAM, WritePage, SCL, 6, 0
+PARAM, WritePage, devSel, 6, 1
+PARAM, WritePage, addrReg, 6, 2
+PARAM, WritePage, dataPtr, 6, 3
+PARAM, WritePage, count, 6, 4
+PUB, WritePage, 6, 5
+PARAM, WriteWait, SCL, 7, 0
+PARAM, WriteWait, devSel, 7, 1
+PARAM, WriteWait, addrReg, 7, 2
+PUB, WriteWait, 7, 3

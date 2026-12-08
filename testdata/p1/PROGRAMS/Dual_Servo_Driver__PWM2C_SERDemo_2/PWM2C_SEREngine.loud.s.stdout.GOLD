@@ -1,0 +1,9 @@
+PARAM, leftPulseLength, microseconds, 0, 0
+PUB, leftPulseLength, 0, 1
+PARAM, rightPulseLength, microseconds, 1, 0
+PUB, rightPulseLength, 1, 1
+PARAM, SEREngineStart, leftServoPin, 2, 0
+PARAM, SEREngineStart, rightServoPin, 2, 1
+PARAM, SEREngineStart, cycleFrequency, 2, 2
+PUB, SEREngineStart, 2, 3
+PUB, SEREngineStop, 3, 0

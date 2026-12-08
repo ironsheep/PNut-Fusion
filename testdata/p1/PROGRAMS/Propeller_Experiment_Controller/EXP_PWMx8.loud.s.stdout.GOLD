@@ -1,0 +1,10 @@
+CON, resolution, 256
+CON, nlongs, 64
+PARAM, start, base, 0, 0
+PARAM, start, mask, 0, 1
+PARAM, start, freq, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PARAM, duty, pinno, 2, 0
+PARAM, duty, value, 2, 1
+PUB, duty, 2, 2

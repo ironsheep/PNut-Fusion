@@ -1,0 +1,31 @@
+PARAM, start, disp_ptr, 0, 0
+PUB, start, 0, 1
+PARAM, plot, x, 1, 0
+PARAM, plot, y, 1, 1
+PARAM, plot, color, 1, 2
+PUB, plot, 1, 3
+PARAM, unplot, x, 2, 0
+PARAM, unplot, y, 2, 1
+PARAM, unplot, color, 2, 2
+PUB, unplot, 2, 3
+PARAM, line, x0, 3, 0
+PARAM, line, y0, 3, 1
+PARAM, line, x1, 3, 2
+PARAM, line, y1, 3, 3
+PARAM, line, color, 3, 4
+PUB, line, 3, 5
+PUB, initScroll, 4, 0
+PUB, updateScroll, 5, 0
+PUB, setScrollBitmap, 6, 0
+PUB, showScroll, 7, 0
+PUB, clear_Display, 8, 0
+PARAM, print_char, row, 9, 0
+PARAM, print_char, col, 9, 1
+PARAM, print_char, char, 9, 2
+PARAM, print_char, color, 9, 3
+PUB, print_char, 9, 4
+PARAM, print_string, row, 10, 0
+PARAM, print_string, col, 10, 1
+PARAM, print_string, daString, 10, 2
+PARAM, print_string, color, 10, 3
+PUB, print_string, 10, 4

@@ -1,0 +1,72 @@
+Compiling...
+dither.spin
+Done.
+Program size is 156 bytes
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: DITHER
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000014 (0000000c)   NAME: LOOP
+TYPE: 4A   VALUE: 00000060 (00000058)   NAME: CTRA_
+TYPE: 4A   VALUE: 00000064 (0000005c)   NAME: CTRB_
+TYPE: 4A   VALUE: 00000068 (00000060)   NAME: DIRA_
+TYPE: 4A   VALUE: 0000006C (00000064)   NAME: LFSR0
+TYPE: 4A   VALUE: 00000070 (00000068)   NAME: LFSR1
+TYPE: 4A   VALUE: 00000074 (0000006c)   NAME: TAPS0
+TYPE: 4A   VALUE: 00000078 (00000070)   NAME: TAPS1
+TYPE: 4A   VALUE: 0000007C (00000074)   NAME: HFFFF0000
+TYPE: 4A   VALUE: 00000080 (00000078)   NAME: H80000000
+TYPE: 4B   VALUE: 00000084 (0000007c)   NAME: LEFT
+TYPE: 4B   VALUE: 00000084 (00000080)   NAME: RIGHT
+TYPE: 4B   VALUE: 00000084 (00000084)   NAME: T1
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PTR
+
+Distilled longs: 0
+
+OBJ bytes: 162
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 8C 00 8C 00 02 00 84 00 00 00 16 F0 BF A0   ................
+0010- 17 F2 BF A0 18 EC BF A0 F0 3F BC 08 1F 40 BC A0   .........?...@..
+0020- 1D 3E BC 60 10 40 FC 2C 1E 3E BC 80 1E 40 BC 80   .>.`.@.,.>...@..
+0030- 1B 32 3C 61 01 32 FC 34 1C 34 3C 61 01 34 FC 34   .2<a.2.4.4<a.4.4
+0040- 19 42 BC A0 05 42 FC 38 1F 42 BC 80 21 F4 BF A0   .B...B.8.B..!...
+0050- 1A 42 BC A0 05 42 FC 38 20 42 BC 80 21 F6 BF A0   .B...B.8 B..!...
+0060- 03 00 7C 5C 0B 00 00 18 0A 00 00 18 00 0C 00 00   ..|\............
+0070- 01 00 00 00 01 00 00 00 80 00 00 A4 00 10 A0 80   ................
+0080- 00 00 FF FF 00 00 00 80 34 C7 08 64 2C 32 00 00   ........4..d,2..
+0090- 41 44 49 54 48 45 52 10 05 00 00 00 53 54 41 52   ADITHER.....STAR
+00A0- 54 01                                             T.
+***************************************
+*  Dither v1.0                        *
+*  Author: Chip Gracey                *
+*  Copyright (c) 2006 Parallax, Inc.  *
+*  See end of file for terms of use.  *
+***************************************
+
+Object "dither" Interface:
+
+PUB  start(ptr)
+
+Program:  35 Longs
+Variable: 0 Longs
+
+_______________
+PUB  start(ptr)
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

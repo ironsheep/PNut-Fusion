@@ -1,0 +1,88 @@
+CON, SECTORSIZE, 512
+CON, SECTORSHIFT, 9
+CON, DIRSIZE, 32
+CON, DIRSHIFT, 5
+CON, bootAddr, 7340032
+CON, vbase, 8
+PARAM, start, ioControl, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PARAM, bootEEPROM, address, 2, 0
+PUB, bootEEPROM, 2, 1
+PARAM, readEEPROM, address, 3, 0
+PARAM, readEEPROM, bufAdr, 3, 1
+PARAM, readEEPROM, size, 3, 2
+PUB, readEEPROM, 3, 3
+PARAM, writeEEPROM, address, 4, 0
+PARAM, writeEEPROM, bufAdr, 4, 1
+PARAM, writeEEPROM, size, 4, 2
+PUB, writeEEPROM, 4, 3
+PARAM, checkPresence, address, 5, 0
+PUB, checkPresence, 5, 1
+PARAM, writeWait, address, 6, 0
+PUB, writeWait, 6, 1
+PARAM, initSDCard, DO, 7, 0
+PARAM, initSDCard, Clk, 7, 1
+PARAM, initSDCard, DI, 7, 2
+PARAM, initSDCard, CS, 7, 3
+PUB, initSDCard, 7, 4
+PUB, stopSDCard, 8, 0
+PUB, bootSDCard, 9, 0
+PARAM, readSDCard, address, 10, 0
+PARAM, readSDCard, bufAdr, 10, 1
+PARAM, readSDCard, size, 10, 2
+PUB, readSDCard, 10, 3
+PARAM, writeSDCard, address, 11, 0
+PARAM, writeSDCard, bufAdr, 11, 1
+PARAM, writeSDCard, size, 11, 2
+PUB, writeSDCard, 11, 3
+PUB, unmount, 12, 0
+PARAM, out, c, 13, 0
+PUB, out, 13, 1
+PARAM, str, stringptr, 14, 0
+PUB, str, 14, 1
+PARAM, dec, value, 15, 0
+PUB, dec, 15, 1
+PARAM, hex, value, 16, 0
+PARAM, hex, digits, 16, 1
+PUB, hex, 16, 2
+PARAM, bin, value, 17, 0
+PARAM, bin, digits, 17, 1
+PUB, bin, 17, 2
+PARAM, mount, DO, 18, 0
+PARAM, mount, CLK, 18, 1
+PARAM, mount, DI, 18, 2
+PARAM, mount, CS, 18, 3
+PUB, mount, 18, 4
+PUB, pflush, 19, 0
+PUB, pclose, 20, 0
+PARAM, setdate, year, 21, 0
+PARAM, setdate, month, 21, 1
+PARAM, setdate, day, 21, 2
+PARAM, setdate, hour, 21, 3
+PARAM, setdate, minute, 21, 4
+PARAM, setdate, second, 21, 5
+PUB, setdate, 21, 6
+PARAM, popen, s, 22, 0
+PARAM, popen, mode, 22, 1
+PUB, popen, 22, 2
+PUB, get_filesize, 23, 0
+PARAM, pread, ubuf, 24, 0
+PARAM, pread, count, 24, 1
+PUB, pread, 24, 2
+PUB, pgetc, 25, 0
+PARAM, pwrite, ubuf, 26, 0
+PARAM, pwrite, count, 26, 1
+PUB, pwrite, 26, 2
+PARAM, pputs, b, 27, 0
+PUB, pputs, 27, 1
+PARAM, pputc, c, 28, 0
+PUB, pputc, 28, 1
+PARAM, seek, pos, 29, 0
+PUB, seek, 29, 1
+PUB, tell, 30, 0
+PUB, opendir, 31, 0
+PARAM, nextfile, fbuf, 32, 0
+PUB, nextfile, 32, 1
+PUB, getclustersize, 33, 0
+PUB, getclustercount, 34, 0

@@ -1,0 +1,34 @@
+CON, _BASE_SINTABLE, 57344
+CON, _BASEHALF, 28672
+CON, _PIHALF, 2048
+CON, _360D, 23592960
+CON, _270D, 17694720
+CON, _180D, 11796480
+CON, _90D, 5898240
+CON, _MAX_STR_LENGTH, 10
+CON, _64K, 65536
+CON, _32K, 32768
+PARAM, QvalToStr, qV, 0, 0
+PUB, QvalToStr, 0, 1
+PARAM, StrToQval, strP, 1, 0
+PUB, StrToQval, 1, 1
+PARAM, QvalToIangle, qV, 2, 0
+PUB, QvalToIangle, 2, 1
+PARAM, Qmul, arg1, 3, 0
+PARAM, Qmul, arg2, 3, 1
+PUB, Qmul, 3, 2
+PARAM, Qdiv, arg1, 4, 0
+PARAM, Qdiv, arg2, 4, 1
+PUB, Qdiv, 4, 2
+PARAM, Qsqr, arg, 5, 0
+PUB, Qsqr, 5, 1
+PARAM, Qradius, qX, 6, 0
+PARAM, Qradius, qY, 6, 1
+PUB, Qradius, 6, 2
+PARAM, Deg_ATAN2, qX, 7, 0
+PARAM, Deg_ATAN2, qY, 7, 1
+PUB, Deg_ATAN2, 7, 2
+PARAM, SIN_ROM, x, 8, 0
+PUB, SIN_ROM, 8, 1
+PARAM, QLn, X, 9, 0
+PUB, QLn, 9, 1

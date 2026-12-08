@@ -1,0 +1,9 @@
+PARAM, config, pin1, 0, 0
+PARAM, config, mode1, 0, 1
+PARAM, config, state1, 0, 2
+PUB, config, 0, 3
+PARAM, set_motor1, pulse1, 1, 0
+PUB, set_motor1, 1, 1
+PARAM, set_motor2, pulse2, 2, 0
+PUB, set_motor2, 2, 1
+PUB, pulse_motors, 3, 0

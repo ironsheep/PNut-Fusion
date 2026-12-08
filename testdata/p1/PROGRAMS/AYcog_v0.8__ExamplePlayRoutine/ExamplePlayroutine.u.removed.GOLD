@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+AYcog.stop
+AYcog.setRegister
+AYcog.updateRegisters
+---------------
+    3 methods removed
+    0 objects removed
+   56 bytes saved
+--------------------------

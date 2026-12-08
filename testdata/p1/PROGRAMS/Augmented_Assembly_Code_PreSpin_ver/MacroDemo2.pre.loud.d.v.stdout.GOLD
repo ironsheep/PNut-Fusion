@@ -1,0 +1,6 @@
+Compiling...
+MacroDemo2.pre.spin
+MacroDemo2.pre.spin(17:9) : error : Expected a unique object name
+Line:
+        tv : "VGA_Text"       'VGA
+Offending Item: tv

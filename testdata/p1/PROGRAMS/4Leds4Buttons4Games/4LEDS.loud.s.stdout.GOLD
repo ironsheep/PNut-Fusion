@@ -1,0 +1,22 @@
+PARAM, pins, _start, 0, 0
+PARAM, pins, _end, 0, 1
+PUB, pins, 0, 2
+PARAM, config, rate, 1, 0
+PARAM, config, count, 1, 1
+PUB, config, 1, 2
+PUB, on, 2, 0
+PUB, off, 3, 0
+PUB, flash, 4, 0
+PUB, sweep, 5, 0
+PUB, side2side, 6, 0
+PUB, join_part, 7, 0
+PUB, dance, 8, 0
+PARAM, playInvert, m, 9, 0
+PUB, playInvert, 9, 1
+PARAM, show, val, 10, 0
+PUB, show, 10, 1
+PARAM, showTimed, val, 11, 0
+PARAM, showTimed, time, 11, 1
+PUB, showTimed, 11, 2
+PARAM, showBackward, val, 12, 0
+PUB, showBackward, 12, 1

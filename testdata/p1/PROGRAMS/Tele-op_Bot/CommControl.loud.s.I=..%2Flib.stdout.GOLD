@@ -1,0 +1,19 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, comRx, 20
+CON, comTx, 21
+CON, comBaud, 9600
+CON, comStart, 122
+CON, comForward, 1
+CON, comReverse, 2
+CON, comTurnLeft, 3
+CON, comTurnRight, 4
+CON, comStopAll, 170
+PARAM, Init, DirPtr, 0, 0
+PARAM, Init, RDYPtr, 0, 1
+PARAM, Init, MsVal, 0, 2
+PUB, Init, 0, 3
+PARAM, Start, DirPtr, 1, 0
+PARAM, Start, RDYPtr, 1, 1
+PUB, Start, 1, 2
+PUB, StopCore, 2, 0

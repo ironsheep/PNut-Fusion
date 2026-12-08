@@ -1,0 +1,4 @@
+JET_v02.spin(14:18) : error : Expected a constant name
+Line:
+ NUM_LINES = gfx#NUM_LINES
+Offending Item: NUM_LINES

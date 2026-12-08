@@ -1,0 +1,4 @@
+top.spin(2:7) : error : "$" is not allowed here
+Line:
+  a = $
+Offending Item: $

@@ -1,0 +1,9 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, apin, 8
+CON, bpin, 9
+CON, cpin, 10
+CON, tpin, 15
+CON, disc_in, 14
+CON, disc_conin, 13
+PUB, Main, 0, 0

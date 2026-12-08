@@ -1,0 +1,6 @@
+Compiling...
+top.spin
+top.spin(6:9) : error : Object exceeds 128k (before distilling)
+Line:
+        res     1
+Offending Item: res

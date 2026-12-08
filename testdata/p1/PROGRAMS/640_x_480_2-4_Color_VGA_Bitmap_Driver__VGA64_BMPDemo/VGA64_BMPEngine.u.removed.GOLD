@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+VGA64_BMPEngine.plotPixel
+VGA64_BMPEngine.displayState
+VGA64_BMPEngine.displayRate
+VGA64_BMPEngine.displayWait
+VGA64_BMPEngine.displayPointer
+VGA64_BMPEngine.displayColor
+VGA64_BMPEngine.displayClear
+VGA64_BMPEngine.BMPEngineStart
+VGA64_BMPEngine.BMPEngineStop
+---------------
+    9 methods removed
+    0 objects removed
+  484 bytes saved
+--------------------------

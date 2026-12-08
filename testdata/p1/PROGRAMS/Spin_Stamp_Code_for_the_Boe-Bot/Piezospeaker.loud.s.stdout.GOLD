@@ -1,0 +1,4 @@
+PARAM, beep, pin, 0, 0
+PARAM, beep, freq, 0, 1
+PARAM, beep, dur, 0, 2
+PUB, beep, 0, 3

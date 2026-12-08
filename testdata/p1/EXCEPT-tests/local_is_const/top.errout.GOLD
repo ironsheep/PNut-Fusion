@@ -1,0 +1,4 @@
+top.spin(4:12) : error : Expected a unique variable name
+Line:
+PUB main | k
+Offending Item: k

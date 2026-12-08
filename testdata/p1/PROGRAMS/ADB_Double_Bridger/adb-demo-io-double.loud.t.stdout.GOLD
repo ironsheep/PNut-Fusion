@@ -1,0 +1,7 @@
+adb-demo-io-double.spin
+|-FullDuplexSerial.spin
+|-adb-shell-module-01.spin
+  |-usb-fs-host-01.spin
+|-adb-shell-module-23.spin
+  |-usb-fs-host-23.spin
+|-stringoutput_external_buffer.spin

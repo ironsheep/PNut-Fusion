@@ -1,0 +1,4 @@
+top.spin(2:12) : error : Limit of 256 subroutines + objects exceeded
+Line:
+  a[255] : "x"
+Offending Item: "x"

@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+bluetooth-ring.Char
+bluetooth-ring.Chars
+bluetooth-ring.CharIn
+bluetooth-ring.Str
+bluetooth-ring.StrIn
+bluetooth-ring.StrInMax
+bluetooth-ring.Dec
+bluetooth-ring.Bin
+bluetooth-ring.Hex
+bluetooth-ring.CharCount
+bluetooth-ring.RxDiscard
+bluetooth-ring.RxCheck
+bluetooth-ring.TxFlush
+---------------
+   13 methods removed
+    0 objects removed
+  364 bytes saved
+--------------------------

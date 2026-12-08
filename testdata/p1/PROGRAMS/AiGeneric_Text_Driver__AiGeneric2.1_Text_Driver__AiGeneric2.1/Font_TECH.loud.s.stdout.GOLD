@@ -1,0 +1,13 @@
+CON, AS_VIEWED, -1
+CON, FONT_CHARS, 128
+PUB, GetPtrToFontTable, 0, 0
+PARAM, define, c, 1, 0
+PARAM, define, c0, 1, 1
+PARAM, define, c1, 1, 2
+PARAM, define, c2, 1, 3
+PARAM, define, c3, 1, 4
+PARAM, define, c4, 1, 5
+PARAM, define, c5, 1, 6
+PARAM, define, c6, 1, 7
+PARAM, define, c7, 1, 8
+PUB, define, 1, 9

@@ -1,0 +1,1 @@
+ERROR: spinfile must have .spin extension. You passed in: top.txt

@@ -1,0 +1,135 @@
+Compiling...
+servo4.spin
+Done.
+Program size is 284 bytes
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: NS
+TYPE: 53   VALUE: 00000801 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: MOVE_TO
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: IS_BUSY
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: WAIT
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: MAINTAIN_SERVOS
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: SERVOANG
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: SERVOPIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: SERVODELTA
+TYPE: 46   VALUE: 00000008 (00000000)   NAME: SERVOTGT
+TYPE: 46   VALUE: 00000010 (00000000)   NAME: SERVOCYCLE
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: SERVOSTK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: P0
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: A1
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: P1
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: A2
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: P2
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: A3
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: P3
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: UNIT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ANG
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: UNIT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: FLAG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: UNIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: W
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: S
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PP
+
+Distilled longs: 0
+
+OBJ bytes: 323
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 5C 00 0C 01 0C 01 06 00 18 00 00 00 49 00 00 00   \...........I...
+0010- 7F 00 00 00 84 00 00 00 8C 00 14 00 64 35 B9 40   ............d5.@
+0020- 6C 36 B9 40 74 37 00 B9 40 7C 37 21 B9 40 68 35   l6.@t7..@|7!.@h5
+0030- 99 58 70 36 99 58 78 37 00 99 58 CC 20 37 21 99   .Xp6.Xx7..X. 7!.
+0040- 58 AB 50 35 37 01 18 38 05 53 15 2C 32 68 35 FC   X.P57..8.S.,2h5.
+0050- 0A 0B 64 B8 40 64 B9 48 64 BA 40 18 32 64 B8 40   ..d.@d.Hd.@.2d.@
+0060- 35 FC 0A 06 64 B8 48 64 B9 40 68 64 B9 48 36 6E   5...d.Hd.@hd.H6n
+0070- 44 68 64 B8 40 ED 37 02 E3 6C F6 64 D9 00 6C 64   Dhd.@.7..l.d..ld
+0080- B9 50 32 64 B8 50 61 32 64 B8 50 0A 02 04 79 32   .P2d.Pa2d.P...y2
+0090- 35 C0 38 32 37 01 F4 F6 71 35 C0 3A 0F 42 40 F6   5.827...q5.:.B@.
+00A0- 75 35 69 68 B8 40 0A 06 68 98 58 3D D6 1C 35 37   u5ih.@..h.X=..57
+00B0- 21 6A 02 6F 3F 91 65 35 69 70 66 4C 68 B8 40 68   !j.o?.e5ipfLh.@h
+00C0- B8 50 F0 0A 23 68 B8 50 36 FC 0A 08 68 B8 48 68   .P..#h.P6...h.Hh
+00D0- B9 40 04 10 68 B8 40 37 02 E3 68 D8 00 EC 37 02   .@..h.@7..h...7.
+00E0- E2 68 B9 40 68 BA 50 3C 68 B8 40 74 F4 6D 64 23   .h.@h.P<h.@t.md#
+00F0- 6C 0A 10 68 98 58 3D D4 1C 6C 64 EC 23 68 98 58   l..h.X=..ld.#h.X
+0100- 3D D4 18 35 37 21 6A 02 FF AF 04 FF AA 32 00 00   =..57!j......2..
+0110- 34 4E 53 10 04 00 00 00 53 54 41 52 54 08 4D 4F   4NS.....START.MO
+0120- 56 45 5F 54 4F 03 49 53 5F 42 55 53 59 01 57 41   VE_TO.IS_BUSY.WA
+0130- 49 54 01 4D 41 49 4E 54 41 49 4E 5F 53 45 52 56   IT.MAINTAIN_SERV
+0140- 4F 53 00                                          OS.
+ servo4.spin - manage up to 4 servos
+
+   08/29/2006 - Bob Belleville
+                functional version
+
+   by changing 'ns' and 'start' 1..4 servos can be managed
+   the smaller number uses less var space by 11 bytes/servo
+
+   normal servos are driven from a prop pin through a 4.7k resister
+
+   normal servos have 1500ms as the midpoint and a range of at least
+   1000ms to 2000ms or perhaps more the variable 'ang' is this
+   pulse width
+
+   maintain_servos uses 1 cog to produce the drive signals
+   at least one cog must be available to use this object
+
+   with ns=4 each servo is processed once in 20ms but each
+   unit is handled 5ms apart in a round of 4
+
+   depending on the slew rate of the servo (and its load)
+   wait(unit) many not actually mean the motion is complete
+
+   servos use a lot of current when slewing the move_to command
+   can reduce the current shock but when the system initializes
+   all 4 servos may slew a considerable way all at once and
+   produce a large current spike -- beware
+                   
+   not tested below 80mhz master clock
+   
+
+Object "servo4" Interface:
+
+PUB  start(a0, p0, a1, p1, a2, p2, a3, p3)
+PUB  move_to(unit, ang, cycles)
+PUB  is_busy(unit) : 
+PUB  wait(unit)
+PUB  maintain_servos
+
+Program:  67 Longs
+Variable: 23 Longs
+
+__________________________________________
+PUB  start(a0, p0, a1, p1, a2, p2, a3, p3)
+
+ specify a* in the angular range as an initial position
+ specify a* == 0 to produce no signal
+ p* are the output pins
+
+_______________________________
+PUB  move_to(unit, ang, cycles)
+
+ ramp unit to new ang in cycles number of 20ms periods
+ cycles is 1 to ... (word) 50 is 1 sec etc.
+ set ang to zero to turn off servo, old setting will
+   be used as the base ang if a new non-zero ang is given
+
+_____________________
+PUB  is_busy(unit) : 
+
+ return not zero if a movement ramp is running
+
+_______________
+PUB  wait(unit)
+
+ wait until movement is complete on this unit
+
+____________________
+PUB  maintain_servos
+
+ cog routine to maintain servo pulse and ramp from angle to angle

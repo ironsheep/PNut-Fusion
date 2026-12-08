@@ -1,0 +1,4 @@
+top.spin(3:3) : error : No cases encountered
+Line:
+  x := 1
+Offending Item: x

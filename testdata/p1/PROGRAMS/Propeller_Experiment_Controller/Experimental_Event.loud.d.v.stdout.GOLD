@@ -1,0 +1,506 @@
+Compiling...
+Experimental_Event.spin
+Done.
+Program size is 1704 bytes
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: DECLAREINPUT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: DETECT
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: DETECTINVERTED
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: DETECT_NODEBOUNCE
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: DETECTINVERTED_NODEBOUNCE
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: SETDEBOUNCE
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: DECLAREQUICKSTART
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: DETECTQUICKSTART
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: ADJUSTQUICKSTARTSENSITIVITY
+TYPE: 53   VALUE: 0000020A (00000004)   NAME: DECLAREOUTPUT
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: TURNON
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: TURNOFF
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: DECLAREMANUALEVENT
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: STARTMANUALEVENT
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: STOPMANUALEVENT
+TYPE: 53   VALUE: 00000110 (00000004)   NAME: DECLARERAWDATA
+TYPE: 53   VALUE: 00000011 (00000004)   NAME: STATE
+TYPE: 53   VALUE: 00000012 (00000004)   NAME: ID
+TYPE: 53   VALUE: 00000013 (00000004)   NAME: COUNT
+TYPE: 53   VALUE: 00000114 (00000004)   NAME: SETCOUNT
+TYPE: 53   VALUE: 00000015 (00000004)   NAME: DURATION
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: SETDURATION
+TYPE: 53   VALUE: 00000017 (00000005)   NAME: QUICKSTARTCOG
+TYPE: 53   VALUE: 00000018 (00000005)   NAME: CLOCKTIME
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: EVENTTYPE
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: EVENTCODE
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: EVENTPIN
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: EVENTSTATE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: EVENTCOUNT
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: EVENTDURATION
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: EVENTSTART
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: DEBOUNCE
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: INPUTSTART
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: DEBOUNCEON
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: DEBOUNCEOFF
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: QUICKSTARTSTACK
+TYPE: 49   VALUE: 00000064 (00000000)   NAME: EXPCLOCK
+TYPE: 48   VALUE: 00000066 (00000002)   NAME: IDCODE
+TYPE: 48   VALUE: 00000131 (000000cd)   NAME: INDEX
+TYPE: 48   VALUE: 00000132 (000000ce)   NAME: QUICKCOG
+TYPE: 49   VALUE: 00000134 (000000d0)   NAME: SENSITIVITY
+TYPE: 48   VALUE: 00000136 (000000d2)   NAME: QUICKSTARTPADS
+TYPE: 48   VALUE: 00000137 (000000d3)   NAME: QUICKSTARTSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLOCKID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TIME
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLOCKID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PADSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLOCKID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLOCKID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLOCKID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NEWCOUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NEWDURATION
+
+Distilled longs: 0
+
+OBJ bytes: 1988
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 68 00 98 06 98 06 19 00 38 01 00 00 55 01 00 00   h.......8...U...
+0010- 12 02 00 00 CF 02 00 00 36 03 00 00 9D 03 00 00   ........6.......
+0020- A1 03 00 00 11 04 04 00 6A 05 00 00 6F 05 00 00   ........j...o...
+0030- 8C 05 00 00 A4 05 00 00 BF 05 00 00 D6 05 00 00   ................
+0040- E9 05 00 00 FF 05 00 00 12 06 00 00 16 06 00 00   ................
+0050- 1A 06 00 00 1D 06 00 00 20 06 00 00 5E 06 00 00   ........ ...^...
+0060- 61 06 00 00 90 06 00 00 00 00 21 22 23 24 25 26   a.........!"#$%&
+0070- 27 2A 2B 2D 2F 3A 3B 3C 3D 3E 3F 40 41 42 43 44   '*+-/:;<=>?@ABCD
+0080- 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54   EFGHIJKLMNOPQRST
+0090- 55 56 57 58 59 5A 5B 5C 5D 5E 5F 60 61 62 63 64   UVWXYZ[\]^_`abcd
+00A0- 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74   efghijklmnopqrst
+00B0- 75 76 77 78 79 7A 7B 7C 7D 7E 80 81 82 83 84 85   uvwxyz{|}~......
+00C0- 86 87 88 89 8A 8C 8D 8E 8F 90 91 92 93 94 95 96   ................
+00D0- 97 98 99 9A 9B 9C 9D 9E 9F A0 A1 A2 A3 A4 A5 A6   ................
+00E0- A7 A8 A9 AA AB AC AD AE AF B0 B1 B2 B3 B4 B5 B6   ................
+00F0- B7 B8 B9 BA BB BC BD BE BF C0 C1 C2 C3 C4 C5 C6   ................
+0100- C7 C8 C9 CB CC CD CE CF D0 D1 D2 D3 D4 D5 D6 D7   ................
+0110- D8 D9 DA DB DC DD DE DF E0 E1 E4 E5 E6 E7 E8 E9   ................
+0120- EA EB EC ED EE EF F0 F1 F2 F3 F4 F5 F6 F7 F8 F9   ................
+0130- FA FB FC FD FE 00 00 00 F4 01 00 00 35 89 62 84   ............5.b.
+0140- 81 31 94 66 89 63 86 81 31 2A 64 89 64 35 64 3D   .1.f.c..1*d.d5d=
+0150- B6 38 19 A9 60 68 A5 64 32 88 64 3D 92 36 FC 0A   .8..`h.d2.d=.6..
+0160- 80 56 35 89 67 88 65 37 00 FC 0A 06 88 65 33 04   .V5.g.e7.....e3.
+0170- 80 43 88 65 37 21 FC 0A 08 36 89 65 88 65 33 04   .C.e7!...6.e.e3.
+0180- 34 88 65 35 FC 88 65 36 FC F2 0A 29 88 66 35 FC   4.e5..e6...).f5.
+0190- 0A 0C 00 05 18 4D 36 89 66 88 65 33 04 17 88 66   .....M6.f.e3...f
+01A0- 36 FC 0A 11 00 05 18 4C A8 60 EC FE 0A 04 00 05   6......L.`......
+01B0- 04 33 88 65 33 04 80 5D 88 64 3D 92 35 FC 0A 80   .3.e3..].d=.5...
+01C0- 54 35 89 66 88 65 35 FC 0A 06 88 65 33 04 80 45   T5.f.e5....e3..E
+01D0- 88 65 36 FC 0A 09 37 21 89 65 88 65 33 04 36 88   .e6...7!.e.e3.6.
+01E0- 65 37 00 FC 88 65 37 21 FC F2 0A 29 88 67 35 FC   e7...e7!...).g5.
+01F0- 0A 0C 00 05 18 4D 36 89 67 88 65 33 04 17 88 67   .....M6.g.e3...g
+0200- 36 FC 0A 11 00 05 18 4C A8 60 EC FE 0A 04 00 05   6......L.`......
+0210- 04 33 88 65 33 32 88 64 3D 92 35 FC 0A 80 56 35   .3.e32.d=.5...V5
+0220- 89 67 88 65 37 00 FC 0A 06 88 65 33 04 80 43 88   .g.e7.....e3..C.
+0230- 65 37 21 FC 0A 08 36 89 65 88 65 33 04 34 88 65   e7!...6.e.e3.4.e
+0240- 35 FC 88 65 36 FC F2 0A 29 88 66 35 FC 0A 0C 00   5..e6...).f5....
+0250- 05 18 4D 36 89 66 88 65 33 04 17 88 66 36 FC 0A   ..M6.f.e3...f6..
+0260- 11 00 05 18 4C A8 60 EC FE 0A 04 00 05 05 33 88   ....L.`.......3.
+0270- 65 33 04 80 5D 88 64 3D 92 36 FC 0A 80 54 35 89   e3..].d=.6...T5.
+0280- 66 88 65 35 FC 0A 06 88 65 33 04 80 45 88 65 36   f.e5....e3..E.e6
+0290- FC 0A 09 37 21 89 65 88 65 33 04 36 88 65 37 00   ...7!.e.e3.6.e7.
+02A0- FC 88 65 37 21 FC F2 0A 29 88 67 35 FC 0A 0C 00   ..e7!...).g5....
+02B0- 05 18 4D 36 89 67 88 65 33 04 17 88 67 36 FC 0A   ..M6.g.e3...g6..
+02C0- 11 00 05 18 4C A8 60 EC FE 0A 04 00 05 05 33 88   ....L.`.......3.
+02D0- 65 33 32 88 64 3D 92 36 FC 0A 29 88 65 35 FC 0A   e32.d=.6..).e5..
+02E0- 0B 36 89 65 00 05 18 49 42 2E 04 16 88 65 36 FC   .6.e...IB....e6.
+02F0- 0A 06 37 00 89 65 04 0A 88 65 37 21 FC 0A 03 36   ..7..e...e7!...6
+0300- 89 65 04 32 88 64 3D 92 35 FC 0A 2A 88 65 37 00   .e.2.d=.5..*.e7.
+0310- FC 0A 0D 37 21 89 65 00 05 18 48 ED 46 4C 04 16   ...7!.e...H.FL..
+0320- 88 65 37 21 FC 0A 05 35 89 65 04 0A 88 65 36 FC   .e7!...5.e...e6.
+0330- 0A 04 37 21 89 65 88 65 33 32 88 64 3D 92 35 FC   ..7!.e.e32.d=.5.
+0340- 0A 29 88 65 35 FC 0A 0B 36 89 65 00 05 18 49 42   .).e5...6.e...IB
+0350- 2E 04 16 88 65 36 FC 0A 06 37 00 89 65 04 0A 88   ....e6...7..e...
+0360- 65 37 21 FC 0A 03 36 89 65 04 32 88 64 3D 92 36   e7!...6.e.2.d=.6
+0370- FC 0A 2A 88 65 37 00 FC 0A 0D 37 21 89 65 00 05   ..*.e7....7!.e..
+0380- 18 48 ED 46 4C 04 16 88 65 37 21 FC 0A 05 35 89   .H.FL...e7!...5.
+0390- 65 04 0A 88 65 36 FC 0A 04 37 21 89 65 88 65 33   e...e6...7!.e.e3
+03A0- 32 64 A9 60 32 01 64 68 05 01 39 04 00 64 37 22   2d.`2.dh..9..d7"
+03B0- 0D 1B 38 06 0D 1E 38 05 0D 21 37 01 0D 24 37 21   ..8...8..!7..$7!
+03C0- 0D 27 37 00 0D 2A 36 0D 2E 35 0D 32 0C 37 06 86   .'7..*6..5.2.7..
+03D0- 81 36 4A 0C 37 05 86 81 36 4A 0C 37 04 86 81 36   .6J.7...6J.7...6
+03E0- 4A 0C 37 03 86 81 36 4A 0C 37 02 86 81 36 4A 0C   J.7...6J.7...6J.
+03F0- 37 01 86 81 36 4A 0C 37 00 86 81 36 4A 0C 36 86   7...6J.7...6J.6.
+0400- 81 36 4A 0C 84 81 32 35 FC 0A 09 36 85 81 32 38   .6J...25...6..28
+0410- 17 53 15 2C 32 39 04 74 88 64 37 22 0D 1B 38 06   .S.,29.t.d7"..8.
+0420- 0D 1F 38 05 0D 23 37 01 0D 27 37 21 0D 2B 37 00   ..8..#7..'7!.+7.
+0430- 0D 2F 36 0D 34 35 0D 39 0C 84 81 37 37 06 E8 65   ./6.45.9...77..e
+0440- 0C 84 81 37 37 05 E8 65 0C 84 81 37 37 04 E8 65   ...77..e...77..e
+0450- 0C 84 81 37 37 03 E8 65 0C 84 81 37 37 02 E8 65   ...77..e...77..e
+0460- 0C 84 81 37 37 01 E8 65 0C 84 81 37 37 00 E8 65   ...77..e...77..e
+0470- 0C 84 81 37 36 E8 65 0C 64 35 FA 0A 04 35 65 04   ...76.e.d5...5e.
+0480- 02 36 65 64 36 FC 0A 80 6F 35 89 67 88 65 37 00   .6ed6...o5.g.e7.
+0490- FC 0A 06 88 65 33 04 80 5C 88 65 37 21 FC 0A 09   ....e3..\.e7!...
+04A0- 36 89 65 88 65 33 04 80 4C 88 65 35 FC 88 65 36   6.e.e3..L.e5..e6
+04B0- FC F2 0A 80 40 88 66 35 FC 0A 0C 00 05 18 4D 36   ....@.f5......M6
+04C0- 89 66 88 65 33 04 2E 88 66 36 FC 0A 28 00 05 18   .f.e3...f6..(...
+04D0- 4C A8 60 EC FE 0A 1B 88 65 35 FC 0A 0B 36 89 65   L.`.....e5...6.e
+04E0- 00 05 18 49 42 2E 04 0A 88 65 36 FC 0A 04 37 00   ...IB....e6...7.
+04F0- 89 65 88 65 33 04 80 75 64 35 FC 0A 80 6F 35 89   .e.e3..ud5...o5.
+0500- 66 88 65 35 FC 0A 06 88 65 33 04 80 60 88 65 36   f.e5....e3..`.e6
+0510- FC 0A 11 37 21 89 65 00 05 18 48 ED 46 4C 88 65   ...7!.e...H.FL.e
+0520- 33 04 80 49 88 65 37 00 FC 88 65 37 21 FC F2 0A   3..I.e7...e7!...
+0530- 3C 88 67 35 FC 0A 0C 00 05 18 4D 36 89 67 88 65   <.g5......M6.g.e
+0540- 33 04 2A 88 67 36 FC 0A 24 00 05 18 4C A8 60 EC   3.*.g6..$...L.`.
+0550- FE 0A 17 88 65 37 00 FC 0A 06 37 21 89 65 04 0A   ....e7....7!.e..
+0560- 88 65 37 21 FC 0A 03 35 89 65 88 65 33 32 64 A5   .e7!...5.e.e32d.
+0570- 81 34 32 36 89 62 84 81 31 94 66 89 63 86 81 31   .426.b..1.f.c..1
+0580- 2A 37 21 89 65 64 89 64 36 64 3D B6 68 A5 64 32   *7!.ed.d6d=.h.d2
+0590- 88 65 36 FB 0A 0E 36 89 65 36 88 64 3D B4 00 05   .e6...6.e6.d=...
+05A0- 18 49 42 2E 88 65 33 32 88 65 37 21 FB 0A 10 37   .IB..e32.e7!...7
+05B0- 21 89 65 35 88 64 3D B4 00 05 18 48 ED 46 4C 88   !.e5.d=....H.FL.
+05C0- 65 33 32 37 00 89 62 84 81 31 94 66 89 63 86 81   e327..b..1.f.c..
+05D0- 31 2A 37 21 89 65 64 A5 64 32 88 65 36 FB 0A 09   1*7!.ed.d2.e6...
+05E0- 36 89 65 00 05 18 49 42 2E 88 65 33 32 88 65 37   6.e...IB..e32.e7
+05F0- 21 FB 0A 0B 37 21 89 65 00 05 18 48 ED 46 4C 88   !...7!.e...H.FL.
+0600- 65 33 32 37 21 89 62 84 81 31 94 66 89 63 86 81   e327!.b..1.f.c..
+0610- 31 2A 64 A5 64 32 88 65 33 32 88 63 33 32 40 33   1*d.d2.e32.c32@3
+0620- 32 64 41 32 39 06 5D 88 62 35 0D 0C 36 0D 1C 37   2dA29.].b5..6..7
+0630- 00 0D 18 37 21 0D 27 0C 88 65 35 FC 0A 04 44 33   ...7!.'..e5...D3
+0640- 04 08 44 00 05 18 48 ED EC 33 0C 88 65 36 FC 0A   ..D...H..3..e6..
+0650- 0A 44 00 05 18 48 ED EC 33 04 02 44 33 0C 35 33   .D...H..3..D3.53
+0660- 0C 32 64 45 32 84 81 36 37 22 35 3E B6 84 81 36   .2dE2..67"5>...6
+0670- 37 22 35 3E B4 35 37 22 35 3E B6 35 C0 39 27 10   7"5>.57"5>.5.9'.
+0680- F6 A4 81 34 F4 3F 91 EC 23 37 22 35 3E 92 85 81   ...4.?..#7"5>...
+0690- 37 04 52 32 A4 64 C0 33 32 00 00 00 DE 44 45 43   7.R2.d.32....DEC
+06A0- 4C 41 52 45 49 4E 50 55 54 02 44 45 54 45 43 54   LAREINPUT.DETECT
+06B0- 00 44 45 54 45 43 54 49 4E 56 45 52 54 45 44 00   .DETECTINVERTED.
+06C0- 44 45 54 45 43 54 5F 4E 4F 44 45 42 4F 55 4E 43   DETECT_NODEBOUNC
+06D0- 45 00 44 45 54 45 43 54 49 4E 56 45 52 54 45 44   E.DETECTINVERTED
+06E0- 5F 4E 4F 44 45 42 4F 55 4E 43 45 00 53 45 54 44   _NODEBOUNCE.SETD
+06F0- 45 42 4F 55 4E 43 45 01 44 45 43 4C 41 52 45 51   EBOUNCE.DECLAREQ
+0700- 55 49 43 4B 53 54 41 52 54 02 44 45 54 45 43 54   UICKSTART.DETECT
+0710- 51 55 49 43 4B 53 54 41 52 54 00 41 44 4A 55 53   QUICKSTART.ADJUS
+0720- 54 51 55 49 43 4B 53 54 41 52 54 53 45 4E 53 49   TQUICKSTARTSENSI
+0730- 54 49 56 49 54 59 01 44 45 43 4C 41 52 45 4F 55   TIVITY.DECLAREOU
+0740- 54 50 55 54 02 54 55 52 4E 4F 4E 00 54 55 52 4E   TPUT.TURNON.TURN
+0750- 4F 46 46 00 44 45 43 4C 41 52 45 4D 41 4E 55 41   OFF.DECLAREMANUA
+0760- 4C 45 56 45 4E 54 01 53 54 41 52 54 4D 41 4E 55   LEVENT.STARTMANU
+0770- 41 4C 45 56 45 4E 54 00 53 54 4F 50 4D 41 4E 55   ALEVENT.STOPMANU
+0780- 41 4C 45 56 45 4E 54 00 44 45 43 4C 41 52 45 52   ALEVENT.DECLARER
+0790- 41 57 44 41 54 41 01 53 54 41 54 45 00 49 44 00   AWDATA.STATE.ID.
+07A0- 43 4F 55 4E 54 00 53 45 54 43 4F 55 4E 54 01 44   COUNT.SETCOUNT.D
+07B0- 55 52 41 54 49 4F 4E 00 53 45 54 44 55 52 41 54   URATION.SETDURAT
+07C0- 49 4F 4E 01                                       ION.
+
+Ÿ
+‘ Experimental Event v1.4                    ‘
+‘ Author: Christopher A Varnon               ‘
+‘ Created: December 2011, Updated: 03-12-2013‘
+‘ See end of file for terms of use.          ‘
+œ
+
+  Each Experimental Event is an event to be recorded automatically in conjunction with the Experimental Functions object.
+  The intent is to streamline the data collection portion of writing an experiment program.
+  Experimental Events can be inputs, outputs, manual events, and raw data.
+  Inputs can be used with traditional devices such as levers.
+  Outputs can be used with food hoppers, lights and other devices.
+  Manual events can be used to note other things in the data that are not directly related to an input or output, such as time intervals.
+  Raw data is used to record provided data values. This can be used for a variety of digital input, such as temperature sensors.
+
+
+Object "Experimental_Event" Interface:
+
+PUB  DeclareInput(Pin, ClockID)
+PUB  Detect
+PUB  DetectInverted
+PUB  Detect_NoDebounce
+PUB  DetectInverted_NoDebounce
+PUB  SetDebounce(Time)
+PUB  DeclareQuickStart(Pin, ClockID)
+PUB  DetectQuickStart
+PUB  AdjustQuickStartSensitivity(value)
+PUB  DeclareOutput(Pin, ClockID)
+PUB  TurnOn
+PUB  TurnOff
+PUB  DeclareManualEvent(ClockID)
+PUB  StartManualEvent
+PUB  StopManualEvent
+PUB  DeclareRawData(ClockID)
+PUB  State
+PUB  ID
+PUB  Count
+PUB  SetCount(NewCount)
+PUB  Duration
+PUB  SetDuration(NewDuration)
+
+Program:  422 Longs
+Variable: 26 Longs
+ Each version of the object has its own variable space, so each event has unique variables.
+ States for input events: 0-off, 1-onset, 2-on, 3-offset                    ' These states are used by experimental event AND experimental functions.
+ States for outputs and manual events: 1-on, 3-off                          ' Outputs and manual events have a slightly different naming system to work with experimental functions.
+ In case the contacts on an input device produce rapid switching between on and off states, the debounce methods and the following variables are used to produce clean data.
+
+_______________________________
+PUB  DeclareInput(Pin, ClockID)
+
+ This method declares that activity on a pin should be considered an input.
+ The method sets up the event and gives it an ID code.
+ It also saves the address of the experimental clock for later use.
+ This method should be called before an experiment starts.
+ Example: lever.declareinput(leverpin,exp.clockID)
+
+___________
+PUB  Detect
+
+ This method detects the state of an input event.
+ It then updates the eventstate variable, which can be retrieved in a experiment with the event.state method.
+ These states can be used by contingencies.
+ There are four possible states: 0-off, 1-onset, 2-on, and 3-offset.
+ For example, if the lever.state is an onset, then provide reinforcement.
+ This method needs to be called in the main experiment loop to detect the input on each program cycle.
+ It is intended to be used with the experimental functions record method to save data.
+ Alternate methods are available if debouncing is not needed and for inputs with inverted signals.
+ Example use in a program for detecting an event without recording data:
+    repeat
+      input1.detect
+ Example use in a program for detecting an event and recording data:
+    repeat
+      exp.record(input1.detect, input1.ID, exp.time(start))
+ A debounce feature ensures that a device is active for a minimum amount of time (default 25ms) before recording the input as on.
+ Similarly, the device must be deactivated for the same amount of time before recording the input as off.
+ This is used to prevent electromechanical issues, such as sparks jumping between contacts on a switch, from creating error in the data.
+ The debounce code is not 100% effective. It is still possible to cause errors during deliberate attempts.
+ In other cases ,if the data file reports onsets with no offsets, or offsets with no onsets, bad wiring is likely at fault.
+ The debounce code controls for most errors, but not all.
+
+___________________
+PUB  DetectInverted
+
+ This method is identical to detect except that it works with inputs that are inverted.
+ Use this when the hardware inverts the signal of the input so that 1 = off and 0 = on.
+ For example, the Parallax digital I/O board inverts inputs when using the parallel interface.
+ Current flows when the inputs are off, and stops flowing when the inputs are on.
+
+______________________
+PUB  Detect_NoDebounce
+
+ This method detects the state of an input event.
+ It then updates the eventstate variable, which can be retrieved in a experiment with the event.state method.
+ These states can be used by contingencies.
+ There are four possible states: 0-off, 1-onset, 2-on, and 3-offset.
+ For example, if the lever.state is an onset, then provide reinforcement.
+ This method needs to be called in the main experiment loop to detect the input on each program cycle.
+ It is intended to be used with the experimental functions record method to save data.
+ Alternate methods are available if debouncing is not needed and for inputs with inverted signals.
+ Example use in a program for detecting an event without recording data:
+    repeat
+      input1.detect
+ Example use in a program for detecting an event and recording data:
+    repeat
+      exp.record(input1.detect, input1.ID, exp.time(start))
+ No debouncing is used in this method, use only when the device is well tested and reliable.
+ Note that the detect method uses this method after debouncing is complete.
+
+______________________________
+PUB  DetectInverted_NoDebounce
+
+ This method is identical to detect_nodebounce except that the input is inverted.
+ Use this when the hardware inverts the signal of the input so that 1 = off and 0 = on.
+ For example, the Parallax digital I/O board inverts inputs when using parallel interface.
+ Current flows when the inputs are off, and stops flowing when the inputs are on.
+
+______________________
+PUB  SetDebounce(Time)
+
+ This method allows the user to modify the debounce time.
+ Default value is 25ms, the maximum value is 60,000ms, or 1 minute.
+ The greater the debounce time, the less accurate the data.
+ If no debouncing is required use detect_nodebounce in place of detect.
+
+____________________________________
+PUB  DeclareQuickStart(Pin, ClockID)
+
+ This method declares that activity on a QuickStart touch pad should be considered an input.
+ The method sets up the event, and gives it a ID code.
+ It also saves the address of the experimental clock for later use.
+ It should be called before an experiment starts.
+ Example: lever.declarequickstart(quickstartpin,exp.clockID)
+ QuickStart pads are not true buttons, so some extra computations are required.
+ A new cog is launched to perform these computations. Only one cog is launched for the entire quickstart.
+ Due to the sensitive nature of the touchpads, they are better used for demonstrations, not actual experiments.
+
+_____________________
+PUB  DetectQuickStart
+
+ This method detects the state of a QuickStart touch pad.
+ This method detects the state of an input event.
+ It then updates the eventstate variable, which can be retrieved in a experiment with the event.state method.
+ These states can be used by contingencies.
+ There are four possible states: 0-off, 1-onset, 2-on, and 3-offset.
+ For example, if the lever.state is an onset, then provide reinforcement.
+ This method needs to be called in the main experiment loop to detect the input on each program cycle.
+ It is intended to be used with the experimental functions record method to save data.
+ Alternate methods are available if debouncing is not needed and for inputs with inverted signals.
+ Example use in a program for detecting an event without recording data:
+    repeat
+      input1.detectquickstart
+ Example use in a program for detecting an event and recording data:
+    repeat
+      exp.record(input1.detectquickstart, input1.ID, exp.time(start))
+ Combined debounce and detect method.
+
+_______________________________________
+PUB  AdjustQuickStartSensitivity(value)
+
+ Adjusts the sensitivity of the QuickStart touch pads.
+ Sensitivity is a global value. It effects every touch pad.
+ Sensitivity only needs to be adjusted for one event to effect every touch pad.
+ Variations in humidity and other conditions may require adjustments in sensitivity.
+ Values between 250 and 750 work well in most situations.
+ The default value is 500.
+ This method checks the state of QuickStart touch pads.
+ It only detects the Pads that are declared as inputs.
+
+________________________________
+PUB  DeclareOutput(Pin, ClockID)
+
+ This method declares an output event on a pin that will be recorded during the experiment.
+ This is used to turn on and off outputs during the experiment and automatically record the data.
+ The method sets up the event, and gives it a ID code.
+ It also saves the address of the experimental clock for later use.
+ It should be called before an experiment starts.
+ Example: lever.declareoutput(lightpin,exp.clockID)
+
+___________
+PUB  TurnOn
+
+ Turns on an output.
+ Does nothing if it is already on.
+ Use within an experimental functions.record to save data.
+ Example use in a program, a light is turned on when a lever is pressed
+    repeat
+      exp.record(lever.detect, lever.ID, exp.time(start))
+      if lever.state==1
+        exp.record(light.turnon, light.ID, exp.time(start))
+
+____________
+PUB  TurnOff
+
+ Turns off an output.
+ Does nothing if it is already off.
+ Use within an experimental functions.record to save data.
+ Example use in a program, shock turned off when a lever is pressed
+    repeat
+      exp.record(lever.detect, lever.ID, exp.time(start))
+      if lever.state==1
+        exp.record(shock.turnoff, shock.ID, exp.time(start))
+
+________________________________
+PUB  DeclareManualEvent(ClockID)
+
+ This method declares a manual event that is not related to an input or output.
+ This is used to automatically note occurrences of events.
+ It also saves the address of the experimental clock for later use.
+ It should be called before an experiment starts.
+ This type of event can be started or stopped for any reason.
+ It is not effected by inputs, nor does it control outputs.
+
+_____________________
+PUB  StartManualEvent
+
+ Starts recording a manual event.
+ Does nothing if it is already on.
+ Use within an experimental functions.record to save data.
+
+____________________
+PUB  StopManualEvent
+
+ Stops recording a manual event.
+ Does nothing if it is already off.
+ Use within an experimental functions.record to save data.
+
+____________________________
+PUB  DeclareRawData(ClockID)
+
+ This method declares that the event will be used to save some form of raw data.
+ The raw data can be used to store a variety of information like temperature or light levels.
+ The primary purpose of declaring an experimental event object as raw data is to automatically generate an ID code to save data.
+ The method sets up the event, and gives it a ID code.
+ It also saves the address of the experimental clock for later use.
+ It should be called before an experiment starts.
+ Example: thermometor.declarerawdata(exp.clockID)
+
+__________
+PUB  State
+
+ Returns the event state.
+ It can be used for inputs if a detect method has already been called.
+ It can be used at any time for outputs and manual events.
+ The state can be used for contingencies.
+ For example if a red light is on, then provide reinforcement for each key peck.
+ Example code:
+    repeat
+      exp.record(key.detect, key.ID, exp.time(start))
+      if key.state==1 and redlight.state==1
+        provide reinforcement
+
+_______
+PUB  ID
+
+ Returns the event ID.
+ This is only used for saving data.
+
+__________
+PUB  Count
+
+ Returns the event count.
+ This is can be used in contingencies.
+ For example, in an FR10 program if the lever.count == 10, then provide reinforcement.
+
+_______________________
+PUB  SetCount(NewCount)
+
+ Changes the event count.
+ This can be used for a variety of purposes.
+ For example, setting the count to 0 after each reinforcer in an FR program allows the count method to easily keep track of the number of responses required for a reinforcer.
+
+_____________
+PUB  Duration
+
+ Returns the total duration of an event.
+ This includes any ongoing event such as a button that is currently being pressed.
+ The total duration can be used in contingencies.
+ Individual event duration can be created and used in contingencies by setting the duration to 0 after each instance.
+
+_____________________________
+PUB  SetDuration(NewDuration)
+
+ Changes the event duration.
+ Setting the duration to 0 after each response will allow the duration method to return individual event duration.
+ This method returns the time of the clock in experimental functions.
+ It is used to debounce inputs and record event duration.
+ DAT space is the same among all instances of an object, while variable space is unique.
+ This means that each experimental event shares the information in the DAT space.
+ The ExpClock stores the address of experimental functions's clock. This is used for debouncing inputs.
+ 203 Event ID codes are available. This means that 203 separete events can be recorded.
+ Index for which ID code is to be used by next declared event.
+ This allows all experimental events to know which IDs are taken.
+ QuickCog is set to 1 if a cog is launched to detect input on the QuickStart touchpads.
+ QuickCog is set to 1 if a cog is launched to detect input on the QuickStart touchpads.
+ Used to indicate which QuickStart pads are going to be used as inputs.
+ Used to contain the state of the QuickStart pads.
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+Timer.register
+Timer.unregister
+Timer.set
+Timer.isClr
+Timer.read
+---------------
+    5 methods removed
+    0 objects removed
+   88 bytes saved
+--------------------------

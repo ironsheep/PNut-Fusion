@@ -1,0 +1,12 @@
+CON, _xinfreq, 5000000
+CON, _clkmode, 1032
+PARAM, pins, _start, 0, 0
+PARAM, pins, _end, 0, 1
+PUB, pins, 0, 2
+PUB, wait, 1, 0
+PARAM, waitTimed, milliSeconds, 2, 0
+PUB, waitTimed, 2, 1
+PUB, read, 3, 0
+PUB, location, 4, 0
+PUB, binaryValue, 5, 0
+PUB, pushTime, 6, 0

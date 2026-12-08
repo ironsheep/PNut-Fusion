@@ -1,0 +1,26 @@
+PARAM, start, pin, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PARAM, peek, addrptr, 2, 0
+PUB, peek, 2, 1
+PARAM, hmus_load, songptr, 3, 0
+PUB, hmus_load, 3, 1
+PUB, hmus_play, 4, 0
+PUB, hmus_stop, 5, 0
+PUB, hmus_pause, 6, 0
+PARAM, hmus_tempo, var1, 7, 0
+PUB, hmus_tempo, 7, 1
+PUB, get_hmus_tempo, 8, 0
+PARAM, hmus_vol, var1, 9, 0
+PUB, hmus_vol, 9, 1
+PUB, get_hmus_vol, 10, 0
+PARAM, sfx_play, chan, 11, 0
+PARAM, sfx_play, soundptr, 11, 1
+PUB, sfx_play, 11, 2
+PARAM, sfx_stop, chan, 12, 0
+PUB, sfx_stop, 12, 1
+PARAM, sfx_keyoff, chan, 13, 0
+PUB, sfx_keyoff, 13, 1
+PARAM, dpcm_play, soundptr, 14, 0
+PUB, dpcm_play, 14, 1
+PUB, dpcm_stop, 15, 0

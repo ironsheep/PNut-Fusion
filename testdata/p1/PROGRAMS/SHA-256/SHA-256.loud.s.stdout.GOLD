@@ -1,0 +1,24 @@
+CON, IDLE, 0
+CON, OP_RESET, 1
+CON, OP_PROC_BYTE, 2
+CON, OP_PROC_BVEC, 3
+CON, OP_FINAL, 4
+CON, OP_FINAL_HEX, 5
+CON, OP_LENGTH, 6
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PUB, clearHash, 2, 0
+PARAM, addByte, bb, 3, 0
+PUB, addByte, 3, 1
+PARAM, addByteVec, bv, 4, 0
+PARAM, addByteVec, size, 4, 1
+PUB, addByteVec, 4, 2
+PUB, getByteCount, 5, 0
+PARAM, calcHash, resvec, 6, 0
+PUB, calcHash, 6, 1
+PARAM, calcHashHex, resvec, 7, 0
+PUB, calcHashHex, 7, 1
+PARAM, calcDoubleHash, resvec, 8, 0
+PUB, calcDoubleHash, 8, 1
+PARAM, calcDoubleHashHex, resvec, 9, 0
+PUB, calcDoubleHashHex, 9, 1

@@ -1,0 +1,4 @@
+top.spin(2:5) : error : Object count must be from 1 to 255
+Line:
+  a[0] : "x"
+Offending Item: 0

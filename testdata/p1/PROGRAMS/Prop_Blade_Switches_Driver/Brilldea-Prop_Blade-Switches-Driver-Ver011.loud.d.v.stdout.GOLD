@@ -1,0 +1,189 @@
+Compiling...
+Brilldea-Prop_Blade-Switches-Driver-Ver011.spin
+Done.
+Program size is 676 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _OUTPUT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _INPUT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _HIGH
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _ON
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _LOW
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _OFF
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _ENABLE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _DISABLE
+TYPE: 43   VALUE: 0000FE00 (00000000)   NAME: _DEBOUNCEMASK
+TYPE: 43   VALUE: 0000FF00 (00000000)   NAME: _EDGEMASK
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: _SWEDGEDETC
+TYPE: 43   VALUE: 000000FF (00000000)   NAME: _SWON
+TYPE: 53   VALUE: 00000801 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETDMXADDRESS
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: GETSWITCH
+TYPE: 53   VALUE: 00000805 (00000005)   NAME: SWITCHMULTIPLEX
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: STACK
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: DMXADDRESS
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: OPTIONSW
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: SW1
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: SW2
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: SW3
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: SW4
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: SW5
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: SWSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _B0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _B1
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _B2
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _S1
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _S2
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: _S3
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: _S4
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: _S5
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: T0
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DMXADD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _SW
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SWITCH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _BANK0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _BANK1
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _BANK2
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _SW1
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _SW2
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: _SW3
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: _SW4
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: _SW5
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: T0
+
+Distilled longs: 0
+
+OBJ bytes: 842
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 90 00 94 02 94 02 06 00 18 00 04 00 A8 00 00 00   ................
+0010- B1 00 00 00 B5 00 00 00 FB 00 04 00 01 05 02 36   ...............6
+0020- 38 24 64 37 24 35 13 0F 0A 03 CE 24 2E 36 38 32   8$d7$5.....$.682
+0030- 68 37 24 35 13 0F 0A 03 CE 24 2E 36 38 40 6C 37   h7$5.....$.68@l7
+0040- 24 35 13 0F 0A 03 CE 24 2E 36 38 4E 70 37 24 35   $5.....$.68Np7$5
+0050- 13 0F 0A 03 CE 24 2E 36 38 5C 74 37 24 35 13 0F   .....$.68\t7$5..
+0060- 0A 03 CE 24 2E 36 38 6A 78 37 24 35 13 0F 0A 03   ...$.68jx7$5....
+0070- CE 24 2E 36 38 78 7C 37 24 35 13 0F 0A 03 CE 24   .$.68x|7$5.....$
+0080- 2E 36 38 87 CC 20 37 24 35 13 0F 0A 03 CE 24 2E   .68.. 7$5.....$.
+0090- CC 24 37 02 FC 0A 14 64 68 6C 70 74 78 7C CC 20   .$7....dhlptx|. 
+00A0- 39 08 05 47 15 28 36 EC 42 80 61 32 40 0A 05 42   9..G.(6.B.a2@..B
+00B0- 98 36 ED 21 32 A8 7C 61 32 36 38 BE 64 38 05 35   .6.!2.|a268.d8.5
+00C0- 13 0F 0A 3A 64 35 FC 0A 04 88 80 8A 61 64 36 FC   ...:d5......ad6.
+00D0- 0A 04 88 80 8B 61 64 37 00 FC 0A 04 88 80 8C 61   .....ad7.......a
+00E0- 64 37 21 FC 0A 04 88 80 8D 61 64 37 01 FC 0A 04   d7!......ad7....
+00F0- 88 80 8E 61 64 38 05 FC 0A 04 88 80 8F 61 32 35   ...ad8.......a25
+0100- 64 3D B6 35 68 3D B6 35 6C 3D B6 35 70 3D B6 35   d=.5h=.5l=.5p=.5
+0110- 74 3D B6 35 78 3D B6 35 7C 3D B6 35 CC 20 3D B6   t=.5x=.5|=.5. =.
+0120- 36 64 3D B4 36 68 3D B4 36 6C 3D B4 36 64 3D B6   6d=.6h=.6l=.6d=.
+0130- 35 64 3D B4 CC 20 70 3E 92 CD 24 35 64 3D B6 36   5d=.. p>..$5d=.6
+0140- 68 3D B6 35 68 3D B4 CC 20 70 3E 92 38 05 E3 CC   h=.5h=.. p>.8...
+0150- 24 EA CD 24 CC 24 E7 37 28 E8 A9 7C CC 20 3D 92   $..$.$.7(..|. =.
+0160- 0A 06 35 89 80 8A 04 04 34 89 80 8A 35 68 3D B6   ..5.....4...5h=.
+0170- 36 6C 3D B6 35 6C 3D B4 36 B8 7E 36 E3 70 3D 92   6l=.5l=.6.~6.p=.
+0180- EA 39 FE 00 EA 36 B9 7E 36 B8 7E 39 FF 00 FC 0A   .9...6.~6.~9....
+0190- 07 37 23 89 80 8B 04 14 36 B8 7E 39 FE 00 FC 0A   .7#.....6.~9....
+01A0- 07 37 27 89 80 8B 04 04 35 89 80 8B 37 00 B8 7E   .7'.....5...7..~
+01B0- 36 E3 74 3D 92 EA 39 FE 00 EA 37 00 B9 7E 37 00   6.t=..9...7..~7.
+01C0- B8 7E 39 FF 00 FC 0A 07 37 23 89 80 8C 04 15 37   .~9.....7#.....7
+01D0- 00 B8 7E 39 FE 00 FC 0A 07 37 27 89 80 8C 04 04   ..~9.....7'.....
+01E0- 35 89 80 8C 37 21 B8 7E 36 E3 78 3D 92 EA 39 FE   5...7!.~6.x=..9.
+01F0- 00 EA 37 21 B9 7E 37 21 B8 7E 39 FF 00 FC 0A 07   ..7!.~7!.~9.....
+0200- 37 23 89 80 8D 04 15 37 21 B8 7E 39 FE 00 FC 0A   7#.....7!.~9....
+0210- 07 37 27 89 80 8D 04 04 35 89 80 8D 37 01 B8 7E   .7'.....5...7..~
+0220- 36 E3 7C 3D 92 EA 39 FE 00 EA 37 01 B9 7E 37 01   6.|=..9...7..~7.
+0230- B8 7E 39 FF 00 FC 0A 07 37 23 89 80 8E 04 15 37   .~9.....7#.....7
+0240- 01 B8 7E 39 FE 00 FC 0A 07 37 27 89 80 8E 04 04   ..~9.....7'.....
+0250- 35 89 80 8E 38 05 B8 7E 36 E3 CC 20 3D 92 EA 39   5...8..~6.. =..9
+0260- FE 00 EA 38 05 B9 7E 38 05 B8 7E 39 FF 00 FC 0A   ...8..~8..~9....
+0270- 07 37 23 89 80 8F 04 15 38 05 B8 7E 39 FE 00 FC   .7#.....8..~9...
+0280- 0A 07 37 27 89 80 8F 04 04 35 89 80 8F 35 6C 3D   ..7'.....5...5l=
+0290- B6 04 FE 98 32 00 00 00 DE 5F 4F 55 54 50 55 54   ....2...._OUTPUT
+02A0- 10 01 00 00 00 5F 49 4E 50 55 54 10 00 00 00 00   ....._INPUT.....
+02B0- 5F 48 49 47 48 10 01 00 00 00 5F 4F 4E 10 01 00   _HIGH....._ON...
+02C0- 00 00 5F 4C 4F 57 10 00 00 00 00 5F 4F 46 46 10   .._LOW....._OFF.
+02D0- 00 00 00 00 5F 45 4E 41 42 4C 45 10 01 00 00 00   ...._ENABLE.....
+02E0- 5F 44 49 53 41 42 4C 45 10 00 00 00 00 5F 44 45   _DISABLE....._DE
+02F0- 42 4F 55 4E 43 45 4D 41 53 4B 10 00 FE 00 00 5F   BOUNCEMASK....._
+0300- 45 44 47 45 4D 41 53 4B 10 00 FF 00 00 5F 53 57   EDGEMASK....._SW
+0310- 45 44 47 45 44 45 54 43 10 0F 00 00 00 5F 53 57   EDGEDETC....._SW
+0320- 4F 4E 10 FF 00 00 00 53 54 41 52 54 08 53 54 4F   ON.....START.STO
+0330- 50 00 47 45 54 44 4D 58 41 44 44 52 45 53 53 00   P.GETDMXADDRESS.
+0340- 47 45 54 53 57 49 54 43 48 01                     GETSWITCH.
+**************************************
+
+  Prop Blade Switch Driver Ver. 01.1
+
+  Timothy D. Swieter, E.I.
+  www.brilldea.com
+
+  Copyright (c) 2008 Timothy D. Swieter, E.I.
+  See end of file for terms of use.
+
+  Updated: June 11, 2008
+
+Description:
+      This program reads the multiplexed switches on the Prop Blade.  This
+      code runs in a seperate cog but needs to be started from the "main" routine.
+      Call "start" with the appropriate variables and the new cog will start and
+      begin processing switch input. The switches are not debounced, but performance
+      sound be OK.  Call the "GetDMXAddress" or "GetSwitch" routine to read
+      the inputs. 
+
+Reference:
+      Prop Blade Schematic
+
+Revision Notes:
+ 1.0 Code Release
+ 1.1 Update switch reading routine, it was not working properly to read
+      the same switch on seperate banks (6/11/2008)
+
+**************************************
+
+Object "Brilldea-Prop_Blade-Switches-Driver-Ver011" Interface:
+
+PUB  start(_b0, _b1, _b2, _s1, _s2, _s3, _s4, _s5) : 
+PUB  Stop
+PUB  GetDMXAddress : 
+PUB  GetSwitch(_sw) : 
+
+Program:  165 Longs
+Variable: 36 Longs
+
+_____________________________________________________
+PUB  start(_b0, _b1, _b2, _s1, _s2, _s3, _s4, _s5) : 
+
+ Start the switch driver - starts a cog and then setup I/O and variables (only allows one cog)
+
+_________
+PUB  Stop
+
+ Stops a cog running the switch driver (only allows one cog)
+
+_____________________
+PUB  GetDMXAddress : 
+
+ Returnes the 9-bit DMX address
+
+______________________
+PUB  GetSwitch(_sw) : 
+
+ Returns the information for the switch requested, 0 = option DIP switch, 1-5 = tac switch
+ PRIVATE ROUTINE - this routine goes through the multiplex to gather the data and appropriately place it
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

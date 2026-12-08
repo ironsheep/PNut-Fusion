@@ -1,0 +1,111 @@
+Compiling...
+max31855_simple.spin
+Done.
+Program size is 172 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: READTC
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: GETCJ
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETRAW
+TYPE: 53   VALUE: 00000304 (00000005)   NAME: SHIFTIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: RAW
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: TCF
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CJF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CSPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: VALUE
+
+Distilled longs: 0
+
+OBJ bytes: 181
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 9C 00 9C 00 05 00 14 00 00 00 6D 00 00 00   ............m...
+0010- 70 00 00 00 73 00 04 00 6C 3D D4 1C 6C 3D D6 1C   p...s...l=..l=..
+0020- 6C 3D D4 18 00 64 68 37 04 05 04 41 6C 3D D4 1C   l=...dh7...Al=..
+0030- 35 BA 00 94 49 36 BA 00 94 45 44 36 E8 36 FC 0A   5...I6...ED6.6..
+0040- 07 39 03 E6 E7 45 04 13 44 37 00 EE 45 44 38 09   .9...E..D7..ED8.
+0050- F4 38 05 F6 37 06 EC 37 00 EE 45 48 37 01 EE 49   .8..7..7..EH7..I
+0060- 48 38 09 F4 38 05 F6 37 08 EC 37 01 EE 49 44 33   H8..8..7..7..ID3
+0070- 32 48 33 32 40 33 32 64 3D D6 18 68 3D D4 18 68   2H32@32d=..h=..h
+0080- 3D D6 1C 72 18 6C 08 12 68 3D D4 1C 70 36 E3 64   =..r.l..h=..p6.d
+0090- 3D 92 EA 71 68 3D D4 18 09 6E 70 33 32 00 00 00   =..qh=...np32...
+00A0- 07 52 45 41 44 54 43 03 47 45 54 43 4A 00 47 45   .READTC.GETCJ.GE
+00B0- 54 52 41 57 00                                    TRAW.
+ max31855_simple.spin
+Ÿ———
+‘ MAX31855 Thermocouple drver v1.0    ‘ BR           ‘ (C)2014  ‘ 25Aug2014  ‘
+•–––”
+‘ A simple/lightweight driver object for interfacing with the MAX31855       ‘
+‘ temperature-compensated Thermocouple-to-Digital Converter.  Based on       ‘
+‘ Beau's SPI_spin code, with mods.  Returns temperature in deg Farenheight.  ‘
+‘                                                                            ‘
+‘ For a proper object, see Jon's post here:                                  ‘
+‘ http://forums.parallax.com/showthread.php/157134                           ‘
+‘                                                                            ‘
+‘ See end of file for terms of use.                                          ‘
+œ
+
+  REFERENCE CIRCUIT for connecting MAX31855:    Note: STRONGLY recommend
+                                                use 10nF ceramic cap between 
+                  MAX31855                      pins 2 & 3 for min noise 
+              Ÿ„                       
+   Ÿ”1 GND   DNC  8 •ª No connection               
+        Ÿ”2 TC+   SO   7 •ª dpin to propeller
+       TCš”3 TC-   /CS  6 •ª cspin to propeller
+ +3.3v ©—”4 Vcc   SCK  5 •ª cpin to propeller  
+        0.1µF­œ      
+             
+
+Object "max31855_simple" Interface:
+
+PUB  readTC(dpin, cpin, cspin)
+PUB  getCJ
+PUB  getraw
+
+Program:  39 Longs
+Variable: 3 Longs
+
+______________________________
+PUB  readTC(dpin, cpin, cspin)
+
+Reads MAX31855 chip and returns thermocouple reading in deg F
+returns -999 if MAX31855 error flag set
+Args:   dpin : SPI bus data pin (connect to prop)
+        cpin : SPI bus clock pin (connect to prop)
+        cspin: Chip select pin (connect to prop)
+Usage:  myTC_reading := readTC(dpin, cpin, cspin) 
+
+__________
+PUB  getCJ
+
+get cold junction temperature (degF)
+
+___________
+PUB  getraw
+
+get raw MAX31855 data (1 long)
+Ÿ
+‘                              TERMS OF USE: MIT License                     ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy‘ 
+‘of this software and associated documentation files (the "Software"), to    ‘
+‘deal in the Software without restriction, including without limitation the  ‘
+‘rights to use, copy, modify, merge, publish, distribute, sublicense, and/or ‘
+‘sell copies of the Software, and to permit persons to whom the Software is  ‘
+‘furnished to do so, subject to the following conditions:                    ‘
+‘The above copyright notice and this permission notice shall be included in  ‘
+‘all copies or substantial portions of the Software.                         ‘
+‘                                                                            ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR  ‘
+‘IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,    ‘
+‘FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE ‘
+‘AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER      ‘
+‘LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING     ‘
+‘FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER         ‘
+‘DEALINGS IN THE SOFTWARE.                                                   ‘
+œ

@@ -1,0 +1,40 @@
+CON, InqReplyArrayElements, 10
+CON, InqReplyStringSize, 80
+PARAM, Init, IntMaster, 0, 0
+PARAM, Init, StrPincode, 0, 1
+PUB, Init, 0, 2
+PUB, CommandMode, 1, 0
+PUB, ExitCommandMode, 2, 0
+PUB, RebootDevice, 3, 0
+PARAM, SendCmd, StrPtr, 4, 0
+PUB, SendCmd, 4, 1
+PARAM, SetMasterSlaveRole, EnumMSRole, 5, 0
+PUB, SetMasterSlaveRole, 5, 1
+PARAM, SetAuthenticationMode, EnumAuthMode, 6, 0
+PUB, SetAuthenticationMode, 6, 1
+PARAM, SetPinCode, StrPincode, 7, 0
+PUB, SetPinCode, 7, 1
+PARAM, InquireAllBtDevices, TimeOutSec, 8, 0
+PUB, InquireAllBtDevices, 8, 1
+PUB, HowManyFound, 9, 0
+PARAM, ReadArrayData, ArrayIndex, 10, 0
+PARAM, ReadArrayData, Field, 10, 1
+PUB, ReadArrayData, 10, 2
+PARAM, ConnectDeviceByName, FindNameStrPtr, 11, 0
+PARAM, ConnectDeviceByName, PortBaudRate, 11, 1
+PUB, ConnectDeviceByName, 11, 2
+PUB, rxflush, 12, 0
+PUB, rxcheck, 13, 0
+PUB, rx, 14, 0
+PARAM, tx, txbyte, 15, 0
+PUB, tx, 15, 1
+PARAM, str, stringptr, 16, 0
+PUB, str, 16, 1
+PARAM, dec, value, 17, 0
+PUB, dec, 17, 1
+PARAM, hex, value, 18, 0
+PARAM, hex, digits, 18, 1
+PUB, hex, 18, 2
+PARAM, bin, value, 19, 0
+PARAM, bin, digits, 19, 1
+PUB, bin, 19, 2

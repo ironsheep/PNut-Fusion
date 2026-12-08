@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+MultiUARTFullDuplexSerial.AddressOfRxregn
+MultiUARTFullDuplexSerial.AddressOfTxregn
+MultiUARTFullDuplexSerial.writeStringToUARTn
+MultiUARTFullDuplexSerial.writeLineToUARTn
+MultiUARTFullDuplexSerial.charAvailUARTn
+MultiUARTFullDuplexSerial.getByteFromUARTn
+MultiUARTFullDuplexSerial.writeByteToUARTn
+MultiUARTFullDuplexSerial.readByteFromUARTn
+---------------
+    8 methods removed
+    0 objects removed
+  160 bytes saved
+--------------------------

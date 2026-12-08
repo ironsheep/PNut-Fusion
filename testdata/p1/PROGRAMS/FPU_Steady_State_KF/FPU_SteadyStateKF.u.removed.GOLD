@@ -1,0 +1,47 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialPlus.rxflush
+FullDuplexSerialPlus.rxtime
+FullDuplexSerialPlus.getstr
+FullDuplexSerialPlus.GetDec
+FullDuplexSerialPlus.StrToDec
+FullDuplexSerialPlus.bin
+FullDuplexSerialPlus.GetBin
+FullDuplexSerialPlus.StrToBin
+FullDuplexSerialPlus.hex
+FullDuplexSerialPlus.GetHex
+FullDuplexSerialPlus.StrToHex
+FPU_Matrix_Driver.Matrix_Put
+FPU_Matrix_Driver.Matrix_Get
+FPU_Matrix_Driver.Matrix_LongToFloat
+FPU_Matrix_Driver.Matrix_Identity
+FPU_Matrix_Driver.Matrix_Diagonal
+FPU_Matrix_Driver.Matrix_Max
+FPU_Matrix_Driver.Matrix_Min
+FPU_Matrix_Driver.Matrix_ScalarMultiply
+FPU_Matrix_Driver.Matrix_Invert
+FPU_Matrix_Driver.Matrix_Eigen
+FPU_Matrix_Driver.Matrix_SVD
+FPU_Matrix_Driver.Vector_CrossProduct
+FPU_Matrix_Driver.Vector_Norm
+FPU_Matrix_Driver.Vector_Unitize
+FPU_Matrix_Driver.Rnd_Long_UnifDist
+FPU_Matrix_Driver.Conv_LONG2FLOAT
+FPU_Matrix_Driver.Conv_FLOAT2LONG
+FPU_Matrix_Driver.Float_NEG
+FPU_Matrix_Driver.Float_INV
+FPU_Matrix_Driver.Float_SUB
+FPU_Matrix_Driver.Idle
+FPU_Matrix_Driver.ReadInterVar
+FPU_Matrix_Driver.ReadRaLongAsStr
+FPU_Matrix_Driver.WriteCmd2Bytes
+FPU_Matrix_Driver.WriteCmd4Bytes
+FPU_Matrix_Driver.WriteCmdLong
+FPU_Matrix_Driver.WriteCmdRnLong
+FPU_Matrix_Driver.WriteCmdCntLongs
+FPU_Matrix_Driver.WriteCmdStr
+---------------
+   40 methods removed
+    0 objects removed
+ 4244 bytes saved
+--------------------------

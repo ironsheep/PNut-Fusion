@@ -1,0 +1,92 @@
+Compiling...
+Time.spin
+Done.
+Program size is 128 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: S
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: M
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: H
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: D
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: W
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: MO
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+
+Distilled longs: 0
+
+OBJ bytes: 132
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 70 00 70 00 08 00 20 00 00 00 2C 00 00 00   ..p.p... ...,...
+0010- 37 00 00 00 42 00 00 00 4D 00 00 00 58 00 00 00   7...B...M...X...
+0020- 63 00 00 00 64 08 08 35 C0 3F 91 EC 23 09 78 32   c...d..5.?..#.x2
+0030- 64 08 07 01 38 3C 05 01 09 79 32 64 08 07 01 38   d...8<...y2d...8
+0040- 3C 05 02 09 79 32 64 08 07 01 38 18 05 03 09 79   <...y2d...8....y
+0050- 32 64 08 07 01 37 22 05 04 09 79 32 64 08 07 01   2d...7"...y2d...
+0060- 38 1E 05 04 09 79 32 64 08 08 01 39 01 6D 05 04   8....y2d...9.m..
+0070- 09 78 32 00 53 53 01 4D 01 48 01 44 01 57 01 4D   .x2.SS.M.H.D.W.M
+0080- 4F 01 59 01                                       O.Y.
+ time.spin, v1.0
+   Copyright (c) 2010 Austin Bowen
+   *See end of file for terms of use*
+
+Object "Time" Interface:
+
+PUB  S(DATA)
+PUB  M(DATA)
+PUB  H(DATA)
+PUB  D(DATA)
+PUB  W(DATA)
+PUB  MO(DATA)
+PUB  Y(DATA)
+
+Program:  28 Longs
+Variable: 0 Longs
+
+____________
+PUB  S(DATA)
+
+
+____________
+PUB  M(DATA)
+
+
+____________
+PUB  H(DATA)
+
+
+____________
+PUB  D(DATA)
+
+
+____________
+PUB  W(DATA)
+
+
+_____________
+PUB  MO(DATA)
+
+
+____________
+PUB  Y(DATA)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+  and associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+  and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+  subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+  PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+  FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

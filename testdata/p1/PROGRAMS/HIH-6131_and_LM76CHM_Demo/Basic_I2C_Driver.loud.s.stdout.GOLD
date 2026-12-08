@@ -1,0 +1,103 @@
+CON, ACK, 0
+CON, NAK, 1
+CON, Xmit, 0
+CON, Recv, 1
+CON, BootPin, 28
+CON, EEPROM, 160
+CON, I2CDelay, 100000
+CON, I2CDelayS, 10000
+PARAM, Initialize, SCL, 0, 0
+PUB, Initialize, 0, 1
+PARAM, Start, SCL, 1, 0
+PUB, Start, 1, 1
+PARAM, ReStart, SCL, 2, 0
+PUB, ReStart, 2, 1
+PARAM, Stop, SCL, 3, 0
+PUB, Stop, 3, 1
+PARAM, WriteNS, SCL, 4, 0
+PARAM, WriteNS, data, 4, 1
+PUB, WriteNS, 4, 2
+PARAM, ReadNS, SCL, 5, 0
+PARAM, ReadNS, ackbit, 5, 1
+PUB, ReadNS, 5, 2
+PARAM, Write, SCL, 6, 0
+PARAM, Write, data, 6, 1
+PUB, Write, 6, 2
+PARAM, Read, SCL, 7, 0
+PARAM, Read, ackbit, 7, 1
+PUB, Read, 7, 2
+PARAM, ReadChar, SCL, 8, 0
+PUB, ReadChar, 8, 1
+PARAM, ReadPage, SCL, 9, 0
+PARAM, ReadPage, devSel, 9, 1
+PARAM, ReadPage, addrReg, 9, 2
+PARAM, ReadPage, dataPtr, 9, 3
+PARAM, ReadPage, count, 9, 4
+PUB, ReadPage, 9, 5
+PARAM, ReadByte, SCL, 10, 0
+PARAM, ReadByte, devSel, 10, 1
+PARAM, ReadByte, addrReg, 10, 2
+PUB, ReadByte, 10, 3
+PARAM, ReadWord, SCL, 11, 0
+PARAM, ReadWord, devSel, 11, 1
+PARAM, ReadWord, addrReg, 11, 2
+PUB, ReadWord, 11, 3
+PARAM, ReadLong, SCL, 12, 0
+PARAM, ReadLong, devSel, 12, 1
+PARAM, ReadLong, addrReg, 12, 2
+PUB, ReadLong, 12, 3
+PARAM, WritePage, SCL, 13, 0
+PARAM, WritePage, devSel, 13, 1
+PARAM, WritePage, addrReg, 13, 2
+PARAM, WritePage, dataPtr, 13, 3
+PARAM, WritePage, count, 13, 4
+PUB, WritePage, 13, 5
+PARAM, WriteByte, SCL, 14, 0
+PARAM, WriteByte, devSel, 14, 1
+PARAM, WriteByte, addrReg, 14, 2
+PARAM, WriteByte, data, 14, 3
+PUB, WriteByte, 14, 4
+PARAM, WriteWord, SCL, 15, 0
+PARAM, WriteWord, devSel, 15, 1
+PARAM, WriteWord, addrReg, 15, 2
+PARAM, WriteWord, data, 15, 3
+PUB, WriteWord, 15, 4
+PARAM, WriteLong, SCL, 16, 0
+PARAM, WriteLong, devSel, 16, 1
+PARAM, WriteLong, addrReg, 16, 2
+PARAM, WriteLong, data, 16, 3
+PUB, WriteLong, 16, 4
+PARAM, WriteWait, SCL, 17, 0
+PARAM, WriteWait, devSel, 17, 1
+PARAM, WriteWait, addrReg, 17, 2
+PUB, WriteWait, 17, 3
+PARAM, devicePresent, SCL, 18, 0
+PARAM, devicePresent, deviceAddress, 18, 1
+PUB, devicePresent, 18, 2
+PARAM, writeLocation, SCL, 19, 0
+PARAM, writeLocation, device_address, 19, 1
+PARAM, writeLocation, register, 19, 2
+PARAM, writeLocation, value, 19, 3
+PUB, writeLocation, 19, 4
+PARAM, readLocation, SCL, 20, 0
+PARAM, readLocation, device_address, 20, 1
+PARAM, readLocation, register, 20, 2
+PUB, readLocation, 20, 3
+PARAM, readLocation16, SCL, 21, 0
+PARAM, readLocation16, device_address, 21, 1
+PARAM, readLocation16, register, 21, 2
+PUB, readLocation16, 21, 3
+PARAM, readLocation24, SCL, 22, 0
+PARAM, readLocation24, device_address, 22, 1
+PARAM, readLocation24, register, 22, 2
+PUB, readLocation24, 22, 3
+PARAM, writeValue, SCL, 23, 0
+PARAM, writeValue, device_address, 23, 1
+PARAM, writeValue, value, 23, 2
+PUB, writeValue, 23, 3
+PARAM, readValue16, SCL, 24, 0
+PARAM, readValue16, device_address, 24, 1
+PUB, readValue16, 24, 2
+PARAM, readValue8, SCL, 25, 0
+PARAM, readValue8, device_address, 25, 1
+PUB, readValue8, 25, 2

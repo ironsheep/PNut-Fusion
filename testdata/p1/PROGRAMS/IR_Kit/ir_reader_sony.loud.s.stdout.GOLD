@@ -1,0 +1,19 @@
+CON, _sml, 75
+CON, _esl, 45
+CON, _zth, 27
+CON, _son, 1000
+CON, _rdl, 5000000
+CON, _qsize, 8
+CON, _qsm1, 7
+PARAM, init, pin, 0, 0
+PARAM, init, device, 0, 1
+PARAM, init, repeatdelay, 0, 2
+PARAM, init, markrepeat, 0, 3
+PUB, init, 0, 4
+PUB, get_lastvalid, 1, 0
+PUB, fifo_flush, 2, 0
+PARAM, fifo_put, code, 3, 0
+PUB, fifo_put, 3, 1
+PUB, fifo_get, 4, 0
+PUB, fifo_get_lastvalid, 5, 0
+PUB, fifo_debug, 6, 0

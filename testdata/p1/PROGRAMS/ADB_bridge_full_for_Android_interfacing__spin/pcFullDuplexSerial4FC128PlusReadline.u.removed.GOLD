@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+pcFullDuplexSerial4FC128PlusReadline.AddPort
+pcFullDuplexSerial4FC128PlusReadline.Start
+pcFullDuplexSerial4FC128PlusReadline.getCogID
+pcFullDuplexSerial4FC128PlusReadline.rxflush
+pcFullDuplexSerial4FC128PlusReadline.nukecrlf
+pcFullDuplexSerial4FC128PlusReadline.readline
+pcFullDuplexSerial4FC128PlusReadline.breakCheck
+pcFullDuplexSerial4FC128PlusReadline.rxpeek
+pcFullDuplexSerial4FC128PlusReadline.rxcheck
+pcFullDuplexSerial4FC128PlusReadline.rxtime
+pcFullDuplexSerial4FC128PlusReadline.rx
+pcFullDuplexSerial4FC128PlusReadline.tx
+pcFullDuplexSerial4FC128PlusReadline.txflush
+pcFullDuplexSerial4FC128PlusReadline.str
+pcFullDuplexSerial4FC128PlusReadline.dec
+pcFullDuplexSerial4FC128PlusReadline.decf
+pcFullDuplexSerial4FC128PlusReadline.decx
+pcFullDuplexSerial4FC128PlusReadline.decl
+pcFullDuplexSerial4FC128PlusReadline.hex
+pcFullDuplexSerial4FC128PlusReadline.ihex
+pcFullDuplexSerial4FC128PlusReadline.bin
+---------------
+   21 methods removed
+    0 objects removed
+ 1056 bytes saved
+--------------------------

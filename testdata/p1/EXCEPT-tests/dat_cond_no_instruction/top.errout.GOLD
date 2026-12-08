@@ -1,0 +1,4 @@
+top.spin(5:17) : error : Expected an assembly instruction
+Line:
+        if_z    garbage
+Offending Item: garbage

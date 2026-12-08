@@ -1,0 +1,39 @@
+Unused Method Elimination:
+Unused Methods:
+OLED_AsmFast.WRITEBUFF
+OLED_AsmFast.start
+OLED_AsmFast.stop
+OLED_AsmFast.init
+OLED_AsmFast.invertDisplay
+OLED_AsmFast.startScrollRight
+OLED_AsmFast.startScrollLeft
+OLED_AsmFast.startScrollDiagRight
+OLED_AsmFast.startScrollDiagLeft
+OLED_AsmFast.stopScroll
+OLED_AsmFast.clearDisplay
+OLED_AsmFast.plotPoint
+OLED_AsmFast.updateDisplay
+OLED_AsmFast.line
+OLED_AsmFast.box
+OLED_AsmFast.write1x8String
+OLED_AsmFast.write2x8String
+OLED_AsmFast.write16x32Char
+OLED_AsmFast.write4x16String
+OLED_AsmFast.write5x7Char
+OLED_AsmFast.AutoUpdateOn
+OLED_AsmFast.AutoUpdateOff
+OLED_AsmFast.GetDisplayHeight
+OLED_AsmFast.GetDisplayWidth
+OLED_AsmFast.GetDisplayType
+OLED_AsmFast.HIGH
+OLED_AsmFast.LOW
+OLED_AsmFast.ssd1306_Command
+OLED_AsmFast.ssd1306_Data
+OLED_AsmFast.getBuffer
+OLED_AsmFast.getSplash
+OLED_AsmFast.swap
+---------------
+   32 methods removed
+    0 objects removed
+ 1444 bytes saved
+--------------------------

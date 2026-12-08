@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Demo, 0, 0
+PARAM, Start, pin, 1, 0
+PUB, Start, 1, 1
+PUB, Poll, 2, 0
+PUB, Check_Keypad, 3, 0

@@ -1,0 +1,9 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, RX, 31
+CON, TX, 30
+CON, BPS, 9600
+PUB, StartTest, 0, 0
+PARAM, DistBear, source, 1, 0
+PARAM, DistBear, target, 1, 1
+PUB, DistBear, 1, 2

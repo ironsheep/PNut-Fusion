@@ -1,0 +1,26 @@
+Unused Method Elimination:
+Unused Objects:
+SD-MMC_FATEngine.spin
+Unused Methods:
+WAV-Player_DACEngine.rightChannelOutput
+WAV-Player_DACEngine.fileSampleRateSetup
+WAV-Player_DACEngine.fileSampleRate
+WAV-Player_DACEngine.fileSampleNumber
+WAV-Player_DACEngine.fileSamplePosition
+WAV-Player_DACEngine.leftChannelVolume
+WAV-Player_DACEngine.rightChannelVolume
+WAV-Player_DACEngine.pauseWavePlayer
+WAV-Player_DACEngine.wavePlayerState
+WAV-Player_DACEngine.playWAVFile
+WAV-Player_DACEngine.DACEngineStart
+WAV-Player_DACEngine.DACEngineStop
+WAV-Player_DACEngine.DACDitherEngineStart
+WAV-Player_DACEngine.DACDitherEngineStop
+WAV-Player_DACEngine.FATEngineStart
+WAV-Player_DACEngine.FATEngineStop
+WAV-Player_DACEngine.playWAV
+---------------
+   17 methods removed
+    1 objects removed
+ 8596 bytes saved
+--------------------------

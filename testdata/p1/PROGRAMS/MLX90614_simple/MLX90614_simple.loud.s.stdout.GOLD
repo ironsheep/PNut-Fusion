@@ -1,0 +1,52 @@
+CON, MLX_Adr, 180
+CON, Ambient_Sensor_Data, 3
+CON, IR_Sensor1_Data, 4
+CON, IR_Sensor2_Data, 5
+CON, Ambient, 6
+CON, Object1, 7
+CON, Object2, 8
+CON, Ta1_PKI, 10
+CON, Ta2_PKI, 11
+CON, Scale_Alpha_Ratio, 19
+CON, Scale_Alpha_Slope, 20
+CON, IIR_Filter, 21
+CON, Ta1_PKI_Fraction, 22
+CON, ta2_PKI_Fraction, 23
+CON, FIR_Filter, 27
+CON, TOmax, 32
+CON, TOmin, 33
+CON, PWMctrl, 34
+CON, Ta_Range, 35
+CON, Ke, 36
+CON, ConfigR1, 37
+CON, SMBus_Address, 46
+CON, ID_1, 60
+CON, ID_2, 61
+CON, ID_3, 62
+CON, ID_4, 63
+CON, read_flags, 240
+CON, sleep, 255
+CON, ACK, 0
+CON, NAK, 1
+CON, BOOT_SCL, 28
+CON, BOOT_SDA, 29
+PARAM, readReg, reg, 0, 0
+PUB, readReg, 0, 1
+PARAM, writeReg, regaddr, 1, 0
+PARAM, writeReg, val, 1, 1
+PUB, writeReg, 1, 2
+PARAM, getTempC, register, 2, 0
+PUB, getTempC, 2, 1
+PARAM, getTempF, register, 3, 0
+PUB, getTempF, 3, 1
+PUB, setup, 4, 0
+PARAM, setupx, sclpin, 5, 0
+PARAM, setupx, sdapin, 5, 1
+PUB, setupx, 5, 2
+PUB, kill, 6, 0
+PUB, start, 7, 0
+PARAM, write, i2cbyte, 8, 0
+PUB, write, 8, 1
+PARAM, read, ackbit, 9, 0
+PUB, read, 9, 1
+PUB, stop, 10, 0

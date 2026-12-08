@@ -1,0 +1,14 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, _Stack, 100
+CON, SignFlag, 1
+CON, ZeroFlag, 2
+CON, NaNFlag, 8
+CON, OTMask, 63
+PARAM, Start, AddPassThrough, 0, 0
+PARAM, Start, StepXPin, 0, 1
+PARAM, Start, OverTravelPin, 0, 2
+PARAM, Start, Pulse_Time, 0, 3
+PARAM, Start, PinPolarity, 0, 4
+PUB, Start, 0, 5
+PUB, Stop, 1, 0

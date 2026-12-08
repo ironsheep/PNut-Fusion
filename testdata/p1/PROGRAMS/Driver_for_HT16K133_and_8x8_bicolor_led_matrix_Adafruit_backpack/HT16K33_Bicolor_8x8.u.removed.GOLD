@@ -1,0 +1,22 @@
+Unused Method Elimination:
+Unused Methods:
+Basic_I2C_Driver_1.Read
+Basic_I2C_Driver_1.ReadPage
+Basic_I2C_Driver_1.ReadByte
+Basic_I2C_Driver_1.ReadWord
+Basic_I2C_Driver_1.ReadLong
+Basic_I2C_Driver_1.WritePage
+Basic_I2C_Driver_1.WriteByte
+Basic_I2C_Driver_1.WriteWord
+Basic_I2C_Driver_1.WriteLong
+Basic_I2C_Driver_1.WriteWait
+HT16K33_Bicolor_8x8.writeDisplay
+HT16K33_Bicolor_8x8.clearRaster
+HT16K33_Bicolor_8x8.drawRaster
+HT16K33_Bicolor_8x8.setPixel
+HT16K33_Bicolor_8x8.drawLine
+---------------
+   15 methods removed
+    0 objects removed
+  672 bytes saved
+--------------------------

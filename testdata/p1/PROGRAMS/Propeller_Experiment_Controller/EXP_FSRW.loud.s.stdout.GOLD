@@ -1,0 +1,25 @@
+CON, SECTORSIZE, 512
+CON, SECTORSHIFT, 9
+CON, DIRSIZE, 32
+CON, DIRSHIFT, 5
+PUB, unmount, 0, 0
+PARAM, mount_explicit, DO, 1, 0
+PARAM, mount_explicit, CLK, 1, 1
+PARAM, mount_explicit, DI, 1, 2
+PARAM, mount_explicit, CS, 1, 3
+PUB, mount_explicit, 1, 4
+PARAM, mount, basepin, 2, 0
+PUB, mount, 2, 1
+PUB, pflush, 3, 0
+PUB, pclose, 4, 0
+PARAM, popen, s, 5, 0
+PARAM, popen, mode, 5, 1
+PUB, popen, 5, 2
+PUB, pgetc, 6, 0
+PARAM, pwrite, ubuf, 7, 0
+PARAM, pwrite, count, 7, 1
+PUB, pwrite, 7, 2
+PARAM, pputs, b, 8, 0
+PUB, pputs, 8, 1
+PARAM, pputc, c, 9, 0
+PUB, pputc, 9, 1

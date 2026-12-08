@@ -1,0 +1,8 @@
+CON, SAMPLESIZE, 64
+CON, BUFFERSTART, 2
+CON, TOTALSIZE, 66
+CON, BUFFEREND, 65
+PUB, start, 0, 0
+PARAM, report, pin, 1, 0
+PUB, report, 1, 1
+PUB, stop, 2, 0

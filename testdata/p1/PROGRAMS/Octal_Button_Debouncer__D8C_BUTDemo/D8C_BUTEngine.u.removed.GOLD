@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+D8C_BUTEngine.buttonPressed
+D8C_BUTEngine.buttonReleased
+D8C_BUTEngine.buttonTime
+D8C_BUTEngine.BUTEngineStart
+D8C_BUTEngine.BUTEngineStop
+---------------
+    5 methods removed
+    0 objects removed
+  124 bytes saved
+--------------------------

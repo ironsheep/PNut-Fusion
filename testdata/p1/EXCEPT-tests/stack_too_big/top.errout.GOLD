@@ -1,0 +1,4 @@
+top.spin(1:1) : error : _STACK and _FREE must sum to under 8k
+Line:
+N/A
+Offending Item: N/A

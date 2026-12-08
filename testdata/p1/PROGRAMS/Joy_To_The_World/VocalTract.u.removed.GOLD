@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+VocalTract.set_attenuation
+VocalTract.set_pace
+VocalTract.go
+VocalTract.full
+VocalTract.empty
+VocalTract.sample_ptr
+VocalTract.aural_id
+---------------
+    7 methods removed
+    0 objects removed
+  112 bytes saved
+--------------------------

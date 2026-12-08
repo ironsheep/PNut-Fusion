@@ -1,0 +1,31 @@
+Unused Method Elimination:
+Unused Methods:
+SerialPortBank1A.AddPort
+SerialPortBank1A.Start
+SerialPortBank1A.getCogID
+SerialPortBank1A.rxflush
+SerialPortBank1A.rxcheck
+SerialPortBank1A.rxtime
+SerialPortBank1A.rx
+SerialPortBank1A.tx
+SerialPortBank1A.txflush
+SerialPortBank1A.str
+SerialPortBank1A.strln
+SerialPortBank1A.dec
+SerialPortBank1A.decf
+SerialPortBank1A.decx
+SerialPortBank1A.decl
+SerialPortBank1A.hex
+SerialPortBank1A.ihex
+SerialPortBank1A.bin
+SerialPortBank1A.padchar
+SerialPortBank1A.ibin
+SerialPortBank1A.putc
+SerialPortBank1A.newline
+SerialPortBank1A.cls
+SerialPortBank1A.getc
+---------------
+   24 methods removed
+    0 objects removed
+  932 bytes saved
+--------------------------

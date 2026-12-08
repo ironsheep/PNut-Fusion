@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial6.rxflush
+FullDuplexSerial6.tx_rxbuffer
+FullDuplexSerial6.rx
+FullDuplexSerial6.str
+FullDuplexSerial6.dec
+FullDuplexSerial6.hex
+FullDuplexSerial6.bin
+ChatPad_ObjectV10.rx
+---------------
+    8 methods removed
+    0 objects removed
+  220 bytes saved
+--------------------------

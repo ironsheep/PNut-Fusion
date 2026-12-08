@@ -1,0 +1,8 @@
+CON, adcClock, 350000
+PARAM, start, cs, 0, 0
+PARAM, start, clk, 0, 1
+PARAM, start, d0, 0, 2
+PARAM, start, sampRate, 0, 3
+PARAM, start, outPtr, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0

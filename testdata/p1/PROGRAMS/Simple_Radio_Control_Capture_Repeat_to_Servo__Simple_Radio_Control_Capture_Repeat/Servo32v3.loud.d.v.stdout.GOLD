@@ -1,0 +1,165 @@
+Compiling...
+Servo32v3.spin
+Done.
+Program size is 440 bytes
+TYPE: 43   VALUE: 000F4240 (00000000)   NAME: _1US
+TYPE: 43   VALUE: 00001388 (00000000)   NAME: ZONEPERIOD
+TYPE: 43   VALUE: 000009C4 (00000000)   NAME: NOGLITCHWINDOW
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: SET
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: ZONECLOCKS
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: NOGLITCH
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: SERVOPINDIRECTION
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: SERVODATA
+TYPE: 4A   VALUE: 0000000C (00000000)   NAME: SERVOSTART
+TYPE: 4A   VALUE: 00000048 (0000003c)   NAME: ZONE1
+TYPE: 4A   VALUE: 00000054 (00000048)   NAME: ZONE2
+TYPE: 4A   VALUE: 00000060 (00000054)   NAME: ZONE3
+TYPE: 4A   VALUE: 0000006C (00000060)   NAME: ZONE4
+TYPE: 4A   VALUE: 0000007C (00000070)   NAME: RESETZONE
+TYPE: 4A   VALUE: 0000009C (00000090)   NAME: RESETZONE_RET
+TYPE: 4A   VALUE: 000000A0 (00000094)   NAME: INCREMENTZONE
+TYPE: 4A   VALUE: 000000C0 (000000b4)   NAME: INCREMENTZONE_RET
+TYPE: 4A   VALUE: 000000C4 (000000b8)   NAME: ZONECORE
+TYPE: 4A   VALUE: 000000CC (000000c0)   NAME: ZONESYNC
+TYPE: 4A   VALUE: 000000E8 (000000dc)   NAME: LOADSERVOS
+TYPE: 4A   VALUE: 000000EC (000000e0)   NAME: SERVOSYNC
+TYPE: 4A   VALUE: 00000108 (000000fc)   NAME: ZONELOOP
+TYPE: 4A   VALUE: 00000158 (0000014c)   NAME: ZONECORE_RET
+TYPE: 4A   VALUE: 0000015C (00000150)   NAME: D_FIELD
+TYPE: 4B   VALUE: 00000160 (00000154)   NAME: SERVOWIDTH1
+TYPE: 4B   VALUE: 00000160 (00000158)   NAME: SERVOWIDTH2
+TYPE: 4B   VALUE: 00000160 (0000015c)   NAME: SERVOWIDTH3
+TYPE: 4B   VALUE: 00000160 (00000160)   NAME: SERVOWIDTH4
+TYPE: 4B   VALUE: 00000160 (00000164)   NAME: SERVOWIDTH5
+TYPE: 4B   VALUE: 00000160 (00000168)   NAME: SERVOWIDTH6
+TYPE: 4B   VALUE: 00000160 (0000016c)   NAME: SERVOWIDTH7
+TYPE: 4B   VALUE: 00000160 (00000170)   NAME: SERVOWIDTH8
+TYPE: 4B   VALUE: 00000160 (00000174)   NAME: ZONESHIFT1
+TYPE: 4B   VALUE: 00000160 (00000178)   NAME: ZONESHIFT2
+TYPE: 4B   VALUE: 00000160 (0000017c)   NAME: ZONESHIFT3
+TYPE: 4B   VALUE: 00000160 (00000180)   NAME: ZONESHIFT4
+TYPE: 4B   VALUE: 00000160 (00000184)   NAME: ZONESHIFT5
+TYPE: 4B   VALUE: 00000160 (00000188)   NAME: ZONESHIFT6
+TYPE: 4B   VALUE: 00000160 (0000018c)   NAME: ZONESHIFT7
+TYPE: 4B   VALUE: 00000160 (00000190)   NAME: ZONESHIFT8
+TYPE: 4B   VALUE: 00000160 (00000194)   NAME: TEMP
+TYPE: 4B   VALUE: 00000160 (00000198)   NAME: INDEX
+TYPE: 4B   VALUE: 00000160 (0000019c)   NAME: ZONEINDEX
+TYPE: 4B   VALUE: 00000160 (000001a0)   NAME: ZONE1INDEX
+TYPE: 4B   VALUE: 00000160 (000001a4)   NAME: ZONE2INDEX
+TYPE: 4B   VALUE: 00000160 (000001a8)   NAME: ZONE3INDEX
+TYPE: 4B   VALUE: 00000160 (000001ac)   NAME: ZONE4INDEX
+TYPE: 4B   VALUE: 00000160 (000001b0)   NAME: SYNCPOINT
+TYPE: 4B   VALUE: 00000160 (000001b4)   NAME: SERVOBYTE
+TYPE: 4B   VALUE: 00000160 (000001b8)   NAME: LOOPCOUNTER
+TYPE: 4B   VALUE: 00000160 (000001bc)   NAME: _ZONECLOCKS
+TYPE: 4B   VALUE: 00000160 (000001c0)   NAME: _NOGLITCH
+TYPE: 4B   VALUE: 00000160 (000001c4)   NAME: _SERVOPINDIRECTION
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: WIDTH
+
+Distilled longs: 0
+
+OBJ bytes: 482
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 8C 00 A8 01 A8 01 03 00 60 01 00 00 80 01 00 00   ........`.......
+0010- F0 CD BC A0 66 DE BC 08 04 CC FC 80 66 E0 BC 08   ....f.......f...
+0020- 04 CC FC 80 66 E2 BC 08 20 CC FC 80 66 D0 BC A0   ....f... ...f...
+0030- 20 CC FC 80 66 D2 BC A0 20 CC FC 80 66 D4 BC A0    ...f... ...f...
+0040- 20 CC FC 80 66 D6 BC A0 71 EC BF A0 68 CE BC A0    ...f...q...h...
+0050- 1C 48 FC 5C 2E A6 FC 5C 69 CE BC A0 25 5A FC 5C   .H.\...\i...%Z.\
+0060- 2E A6 FC 5C 6A CE BC A0 25 5A FC 5C 2E A6 FC 5C   ...\j...%Z.\...\
+0070- 6B CE BC A0 25 5A FC 5C 2E A6 FC 5C 0F 00 7C 5C   k...%Z.\...\..|\
+0080- 01 BA FC A0 02 BC FC A0 04 BE FC A0 08 C0 FC A0   ................
+0090- 10 C2 FC A0 20 C4 FC A0 40 C6 FC A0 80 C8 FC A0   .... ...@.......
+00A0- 00 00 7C 5C 08 BA FC 2C 08 BC FC 2C 08 BE FC 2C   ..|\...,...,...,
+00B0- 08 C0 FC 2C 08 C2 FC 2C 08 C4 FC 2C 08 C6 FC 2C   ...,...,...,...,
+00C0- 08 C8 FC 2C 00 00 7C 5C 00 DA FC A0 67 CC BC A0   ...,..|\....g...
+00D0- F1 D9 BC A0 70 CA BC A0 F1 CB BC 85 30 00 70 5C   ....p.......0.p\
+00E0- 08 DC FC A0 5C 6E FC 54 5C 70 FC 54 66 B8 BC 08   ....\n.T\p.Tf...
+00F0- 6C B8 BC 80 04 CC FC 84 54 6E BC 84 54 70 BC 84   l.......Tn..Tp..
+0100- 37 DC FC E4 6F CA BC A0 6C CA BC 80 F1 AB 3C E1   7...o...l.....<.
+0110- 5D DA BC 70 F1 AD 3C E1 5E DA BC 70 F1 AF 3C E1   ]..p..<.^..p..<.
+0120- 5F DA BC 70 F1 B1 3C E1 60 DA BC 70 F1 B3 3C E1   _..p..<.`..p..<.
+0130- 61 DA BC 70 F1 B5 3C E1 62 DA BC 70 F1 B7 3C E1   a..p..<.b..p..<.
+0140- 63 DA BC 70 F1 B9 3C E1 64 DA BC 70 6D E8 BF A0   c..p..<.d..pm...
+0150- F1 CB 3C 85 00 00 00 00 3F 00 4C 5C 00 00 7C 5C   ..<.....?.L\..|\
+0160- 00 02 00 00 35 C0 3A 0F 42 40 F6 39 13 88 F4 41   ....5.:.B@.9...A
+0170- 34 35 C0 3A 0F 42 40 F6 39 09 C4 F4 ED 45 34 C7   45.:.B@.9....E4.
+0180- 0C 43 2C 32 39 03 E8 68 E4 39 07 D0 E5 69 35 64   .C,29..h.9...i5d
+0190- E4 37 24 E5 65 35 C0 3A 0F 42 40 F6 68 F4 64 D9   .7$.e5.:.B@.h.d.
+01A0- 0C 36 64 3D B6 3F 96 49 32 00 00 00 D0 5F 31 55   .6d=.?.I2...._1U
+01B0- 53 10 40 42 0F 00 5A 4F 4E 45 50 45 52 49 4F 44   S.@B..ZONEPERIOD
+01C0- 10 88 13 00 00 4E 4F 47 4C 49 54 43 48 57 49 4E   .....NOGLITCHWIN
+01D0- 44 4F 57 10 C4 09 00 00 53 54 41 52 54 00 53 45   DOW.....START.SE
+01E0- 54 02                                             T.
+*****************************************
+* Servo32v3 Driver v1.3                 *
+* Author: Beau Schwabe                  *
+* Copyright (c) 2007 Parallax           *
+* See end of file for terms of use.     *
+*****************************************
+
+*****************************************************************
+ Control up to 32-Servos      Version3                03-08-2006 
+*****************************************************************
+ Coded by Beau Schwabe (Parallax).                                            
+*****************************************************************
+
+ History:
+                              Version 1 -                initial concept
+                              Version 2 - (03-08-2006)   Beta release 
+                              Version 3 - (11-04-2007)   Improved servo resolution to 1uS
+
+Theory of Operation:
+
+Each servo requires a pulse that varies from 1mS to 2mS with a period of 20mS.
+To prevent a current surge nightmare, I have broken the 20mS period into four
+groups or Zones of 8 servos each with a period of 5mS. What this does, is to
+ensure that at any given moment in time, a maximum of only 8 servos are receiving
+a pulse.
+ Zone1  Zone2  Zone3  Zone4          In Zone1, servo pins  0- 7 are active
+‚‡‰‚‡‰‚‡‰‚‡‰         In Zone2, servo pins  8-15 are active
+‘º5mS»‘º5mS»‘º5mS»‘º5mS»‘        In Zone3, servo pins 16-23 are active
+‘º20mS»‘        In Zone4, servo pins 24-31 are active
+                        
+ … 1-2mS servo pulse ‚
+            
+The preferred circuit of choice is to place a 4.7K resistor on each signal input
+to the servo.  If long leads are used, place a 1000uF cap at the servo power
+connector.  Servo's seem to be happy with a 5V supply receiving a 3.3V signal.
+
+Object "Servo32v3" Interface:
+
+PUB  Start
+PUB  Set(Pin, Width)
+
+Program:  106 Longs
+Variable: 35 Longs
+
+__________
+PUB  Start
+
+
+____________________
+PUB  Set(Pin, Width)
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

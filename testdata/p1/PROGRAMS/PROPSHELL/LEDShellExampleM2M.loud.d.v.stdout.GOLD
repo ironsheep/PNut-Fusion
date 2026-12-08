@@ -1,0 +1,281 @@
+Compiling...
+LEDShellExampleM2M.spin
+|-propshell.spin
+  |-Full-Duplex_COMEngine.spin
+Done.
+Program size is 1784 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0001C200 (00000000)   NAME: BAUD_RATE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: RX_PIN
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: TX_PIN
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: FIRST_LED_PIN
+TYPE: 43   VALUE: 00000017 (00000000)   NAME: LAST_LED_PIN
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 53   VALUE: 00000102 (00000005)   NAME: CMDHANDLER
+TYPE: 53   VALUE: 00000103 (00000005)   NAME: CMDSET
+TYPE: 53   VALUE: 00000104 (00000005)   NAME: CMDGET
+TYPE: 4F   VALUE: 00000005 (00000000)   NAME: PS
+TYPE: 51   VALUE: 0000000D (00000000)   NAME: CR
+TYPE: 51   VALUE: 0000000A (00000000)   NAME: LF
+TYPE: 51   VALUE: 00000100 (00000000)   NAME: MAX_BUF
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: MAX_PROMPT
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: MAX_HELPCMD
+TYPE: 50   VALUE: 00000501 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000302 (00000000)   NAME: COMMANDDEF
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: PROMPT
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: COMMANDHANDLED
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: PUTS
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: PUTD
+TYPE: 50   VALUE: 00000007 (00000000)   NAME: CURRENTPAR
+TYPE: 50   VALUE: 00000008 (00000000)   NAME: CURRENTPARDEC
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: ISEMPTYCMD
+TYPE: 50   VALUE: 0000010A (00000000)   NAME: PARSE
+TYPE: 50   VALUE: 0000030B (00000000)   NAME: PARSEANDCHECK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMDLINE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FORME
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEDNR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LEDSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FORME
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEDNR
+
+Distilled longs: 0
+
+OBJ bytes: 1875
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 2C 04 E8 06 64 01 05 01 18 00 04 00 42 00 00 00   ,...d.......B...
+0010- 63 00 08 00 03 01 04 00 64 01 00 00 37 03 65 36   c.......d...7.e6
+0020- 64 3D B6 35 64 3D B4 37 03 38 17 66 02 71 01 35   d=.5d=.7.8.f.q.5
+0030- 35 3A 01 C2 00 36 35 06 05 01 00 06 05 03 61 03   5:...65.......a.
+0040- 60 05 02 04 75 32 01 00 87 80 5D 35 64 06 05 02   `...u2....]5d...
+0050- 05 03 01 00 87 80 60 35 64 06 05 02 05 04 34 33   ......`5d.....43
+0060- 32 2B 73 00 2B 67 00 64 FF 0A 01 32 01 36 87 80   2+s.+g.d...2.6..
+0070- DD 34 06 05 0B 00 06 05 08 69 68 38 17 37 03 ED   .4.......ih8.7..
+0080- FA 68 35 F9 F2 0A 08 01 87 80 E4 06 05 05 30 01   .h5...........0.
+0090- 37 00 87 80 ED 35 06 05 0B 00 06 05 07 6D 6C 87   7....5.......ml.
+00A0- 80 F4 17 0A 09 36 37 03 68 EC 3D B4 04 2E 6C 87   .....67.h.=...l.
+00B0- 80 F6 17 0A 09 35 37 03 68 EC 3D B4 04 1E 6C 87   .....57.h.=...l.
+00C0- 80 F8 17 0A 0F 37 03 68 EC 3D 94 FF 37 03 68 EC   .....7.h.=..7.h.
+00D0- 3D B4 04 08 01 87 80 FA 06 05 05 30 01 06 05 04   =..........0....
+00E0- 32 21 45 52 52 20 31 00 21 45 52 52 20 32 0D 0A   2!ERR 1.!ERR 2..
+00F0- 00 21 45 52 52 20 33 00 31 00 30 00 74 00 21 45   .!ERR 3.1.0.t.!E
+0100- 52 52 20 34 0D 0A 00 64 FF 0A 01 32 01 36 87 81   RR 4...d...2.6..
+0110- 4A 34 06 05 0B 00 06 05 08 69 68 38 17 37 03 ED   J4.......ih8.7..
+0120- FA 68 35 F9 F2 0A 08 01 87 81 51 06 05 05 30 37   .h5.......Q...07
+0130- 03 68 EC 3D 94 36 FC 0A 09 01 87 81 5A 06 05 05   .h.=.6......Z...
+0140- 04 07 01 87 81 5F 06 05 05 01 06 05 04 32 21 45   ....._.......2!E
+0150- 52 52 20 31 00 21 45 52 52 20 32 0D 0A 00 3D 31   RR 1.!ERR 2...=1
+0160- 0D 0A 00 3D 30 0D 0A 00 34 02 0E 01 3C 00 00 00   ...=0...4...<...
+0170- 66 00 00 00 AB 00 00 00 C9 00 00 00 CB 00 00 00   f...............
+0180- D1 00 04 00 05 01 00 00 0A 01 00 00 12 01 00 00   ................
+0190- 29 01 14 00 8C 01 00 00 C0 01 08 00 F7 01 10 00   )...............
+01A0- 34 02 14 02 64 89 00 68 89 08 01 70 74 6C 06 0E   4...d..h...ptl..
+01B0- 15 68 FF 0A 06 35 89 82 10 04 04 34 89 82 10 64   .h...5.....4...d
+01C0- FF 0A 06 35 89 82 11 04 04 34 89 82 11 32 00 88   ...5.....4...2..
+01D0- 08 6C 05 0C 88 82 10 F0 0A 23 01 87 80 A2 06 0E   .l.......#......
+01E0- 08 01 64 06 0E 08 01 87 80 A5 06 0E 08 01 68 06   ..d...........h.
+01F0- 0E 08 01 87 80 A8 06 0E 08 35 33 04 0A 00 64 6C   .........53...dl
+0200- 05 0C FF 0A 02 35 33 34 33 32 0D 0A 00 3A 20 00   .....53432...: .
+0210- 0D 0A 00 88 82 11 0A 06 01 88 00 06 0E 08 00 8B   ................
+0220- 10 37 07 06 0E 04 61 01 87 80 C7 06 0E 08 32 0D   .7....a.......2.
+0230- 00 30 32 01 64 06 0E 08 32 3B 3B 9A CA 00 69 38   .02.d...2;;...i8
+0240- 0A 08 29 64 68 FE 0A 11 01 64 68 F6 38 30 EC 06   ..)dh....dh.80..
+0250- 0E 05 68 66 57 62 1C 04 0D 60 68 36 FC F2 0A 06   ..hfWb...`h6....
+0260- 01 38 30 06 0E 05 38 0A 6A 56 09 57 32 8B 81 10   .80...8.jV.W2...
+0270- 33 32 00 8B 81 10 05 0D 33 32 64 16 36 FC 00 88   32......32d.6...
+0280- 08 64 05 0C F2 88 82 10 FF F2 0A 02 34 33 35 33   .d..........4353
+0290- 32 8B 10 71 35 75 35 6D 35 79 35 69 8B 81 10 35   2..q5u5m5y5i...5
+02A0- 37 02 18 70 80 35 FC 6C 34 FC F2 0B 80 43 70 80   7..p.5.l4....Cp.
+02B0- 37 04 FC 74 FF F0 0A 0E 7A A6 64 FC 0A 04 34 75   7..t....z.d...4u
+02C0- 04 02 72 2E 04 26 74 0A 23 70 80 37 04 FB 70 80   ..r..&t.#p.7..p.
+02D0- 38 0D FB F0 70 80 38 0A FB F0 70 80 35 FB F0 0A   8...p.8...p.5...
+02E0- 09 70 80 6A AE 99 81 10 04 02 34 6D 72 2E 04 FF   .p.j......4mr...
+02F0- B2 6C 33 32 00 64 05 0A FF 0A 0D 01 68 06 0E 08   .l32.d......h...
+0300- 01 87 81 BA 06 0E 08 30 6C 00 8B 81 10 05 0D 34   .......0l......4
+0310- FC F0 0A 0D 01 68 06 0E 08 01 87 81 BD 06 0E 08   .....h..........
+0320- 30 32 0D 0A 00 0D 0A 00 64 16 71 70 68 16 FA 0A   02......d.qph...
+0330- 02 35 33 35 6D 66 AE 80 6A AE 80 FB 0A 02 35 33   .535mf..j.....53
+0340- 35 70 36 ED 6E 02 6E 68 80 37 04 FB 68 80 38 0D   5p6.n.nh.7..h.8.
+0350- FB F0 68 80 38 0A FB F0 0A 02 35 33 34 33 32 35   ..h.8.....534325
+0360- 69 35 72 80 61 64 72 AE 90 6E 80 35 FC 0B 23 6C   i5r.adr..n.5..#l
+0370- 38 30 FE 6C 38 39 FD F0 0A 0C 60 38 0A F4 6C 38   80.l89....`8..l8
+0380- 30 ED EC 61 34 69 64 80 38 2D FC 0A 03 60 E6 61   0..a4id.8-...`.a
+0390- 04 53 68 FF 0A 02 34 61 32 00 00 00 50 03 19 00   .Sh...4a2...P...
+03A0- 9C 01 00 00 A2 01 00 00 A9 01 00 00 B0 01 00 00   ................
+03B0- DF 01 00 00 E5 01 00 00 EC 01 00 00 F3 01 00 00   ................
+03C0- FA 01 04 00 31 02 04 00 69 02 00 00 73 02 00 00   ....1...i...s...
+03D0- 80 02 00 00 88 02 00 00 8E 02 00 00 94 02 00 00   ................
+03E0- 9C 02 00 00 A1 02 00 00 A8 02 00 00 BA 02 00 00   ................
+03F0- BF 02 00 00 25 03 00 00 3E 03 00 00 48 03 00 00   ....%...>...H...
+0400- 01 F8 FF A4 43 F0 BF A0 45 EC BF A0 48 A6 BC 00   ....C...E...H...
+0410- 4B B2 BC 00 14 AA FC A0 2E B4 FC A0 46 9C BC 08   K...........F...
+0420- 4E A0 BC A0 F1 A1 BC 80 4E A0 BC F8 5A 9E BC 5C   N.......N...Z..\
+0430- 4E A0 BC F8 55 9E BC 5C 4E A0 BC F8 55 9E BC 5C   N...U..\N...U..\
+0440- 4E A0 BC F8 55 9E BC 5C 0A 00 7C 5C 4F AA BC 5C   N...U..\..|\O..\
+0450- F2 89 3C 61 13 88 7C EC 13 00 70 5C 4F AA BC 5C   ..<a..|...p\O..\
+0460- 08 A4 FC A0 4F AA BC 5C 4F AA BC 5C 4F AA BC 5C   ....O..\O..\O..\
+0470- F2 89 3C 61 01 A2 FC 30 19 A4 FC E4 18 A2 FC 28   ..<a...0.......(
+0480- 49 A8 BC 00 01 A8 FC 84 FF A8 FC 60 4F AA BC 5C   I..........`O..\
+0490- 53 A8 3C 86 4C A4 94 A0 53 A4 94 80 52 A2 14 00   S.<.L...S...R...
+04A0- 01 A6 D4 80 FF A6 D4 60 48 A6 14 00 4F AA BC 5C   .......`H...O..\
+04B0- 13 00 7C 5C 4F B4 BC 5C 4A B0 BC 00 59 B0 BC 86   ..|\O..\J...Y...
+04C0- 4F B4 A8 5C F0 B1 3C 08 4D AE BC A0 59 AE BC 80   O..\..<.M...Y...
+04D0- 46 9C BC 08 2D B0 7C EC 4F B4 BC 5C 00 F8 FF A0   F...-.|.O..\....
+04E0- 57 F8 BF 00 47 AE BC 08 01 B2 FC 80 FF B2 FC 60   W...G..........`
+04F0- 4B B2 3C 00 09 AE FC 80 00 F9 FF 68 4F B4 BC 5C   K.<........hO..\
+0500- 01 F8 FF 20 3E AE FC E4 2E 00 7C 5C 00 00 00 00   ... >.....|\....
+0510- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0520- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0530- 00 00 00 00 00 00 00 00 01 63 36 05 09 32 01 63   .........c6..2.c
+0540- 37 00 05 09 32 01 63 37 01 05 09 32 64 68 35 FA   7...2.c7...2dh5.
+0550- F0 0A 27 64 61 66 BE 35 6A BE 18 6A BE 0A 1B 00   ..'daf.5j..j....
+0560- 66 A6 36 05 09 64 80 F0 64 80 38 0A FB F0 64 80   f.6..d..d.8...d.
+0570- 38 0D FB F0 0B 02 04 02 04 61 32 01 67 36 05 0A   8........a2.g6..
+0580- 32 01 67 37 00 05 0A 32 01 67 37 01 05 0A 32 01   2.g7...2.g7...2.
+0590- 64 64 16 05 0A 32 64 61 01 05 17 68 35 FA 0A 25   dd...2da...h5..%
+05A0- 68 37 07 88 15 ED 37 06 E5 E5 6D 6C 00 05 0B FA   h7....7...ml....
+05B0- 0B 79 64 88 15 9B 18 6C 1C 6C 8A 15 4C 6C 66 4C   .yd....l.l..LlfL
+05C0- 6C 6A 4D 04 56 01 05 18 64 60 ED 33 32 64 61 01   ljM.V...d`.32da.
+05D0- 05 17 68 35 FA 0A 26 68 37 07 88 16 ED 37 06 E5   ..h5..&h7....7..
+05E0- E5 6D 6C 00 05 0C FA 0B 79 88 16 9B 81 18 64 6C   .ml.....y.....dl
+05F0- 1C 6C 8A 16 4C 6C 66 4C 6C 6A 4D 04 55 01 05 18   .l..LlfLljM.U...
+0600- 64 60 ED 33 32 88 14 88 15 ED 37 27 E8 33 32 37   d`.32.....7'.327
+0610- 27 88 16 88 17 ED 37 27 E8 ED 33 32 00 05 0B 37   '.....7'..32...7
+0620- 27 FC 33 32 00 05 0C FF 33 32 00 05 0B FF 33 32   '.32....32....32
+0630- 00 05 0C 37 27 FC 33 32 88 14 89 15 32 88 17 36   ...7'.32....2..6
+0640- ED 89 16 32 35 C0 64 35 C0 39 01 80 F6 E5 36 E4   ...25.d5.9....6.
+0650- F6 37 01 F6 49 32 64 35 E4 4D 32 01 05 16 01 6C   .7..I2d5.M2....l
+0660- 05 13 35 4D 37 1B 68 37 24 E8 EC C5 81 70 64 F3   ..5M7.h7$....pd.
+0670- 64 34 FB E8 C5 81 74 68 F3 68 34 FB E8 C5 81 78   d4....th.h4....x
+0680- 4B C5 81 7C 4F C5 81 80 8B 14 C5 81 84 8B 15 C5   K..|O...........
+0690- 81 88 8B 16 C5 81 8C 8B 17 C5 81 90 8B 18 C5 81   ................
+06A0- 94 8B 81 18 C5 81 98 29 45 34 C7 64 53 28 41 46   .......)E4.dS(AF
+06B0- A6 42 A6 F0 34 80 36 FC F0 0A 02 34 33 01 05 16   .B..4.6....43...
+06C0- 32 40 0A 0D 00 05 10 FF 50 F2 0B 78 34 42 98 EC   2@......P..x4B..
+06D0- 21 44 0A 05 34 46 98 EC 22 32 44 0A 06 44 36 ED   !D..4F.."2D..D6.
+06E0- 2A 0B 7A 32 44 0A 04 44 36 ED 2F 32 68 5F 43 4C   *.z2D..D6./2h_CL
+06F0- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+0700- 45 51 10 40 4B 4C 00 42 41 55 44 5F 52 41 54 45   EQ.@KL.BAUD_RATE
+0710- 10 00 C2 01 00 52 58 5F 50 49 4E 10 01 00 00 00   .....RX_PIN.....
+0720- 54 58 5F 50 49 4E 10 00 00 00 00 46 49 52 53 54   TX_PIN.....FIRST
+0730- 5F 4C 45 44 5F 50 49 4E 10 10 00 00 00 4C 41 53   _LED_PIN.....LAS
+0740- 54 5F 4C 45 44 5F 50 49 4E 10 17 00 00 00 4D 41   T_LED_PIN.....MA
+0750- 49 4E 00                                          IN.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// PROPELLER COMMAND SHELL - LED SHELL EXAMPLE "Machine 2 Machine"
+//
+// This example implements a more machine oriented protocol.
+// It does not support the help command, and instead of printing
+// readable error messages, error numbers are used.
+//
+// The protocol implementatin is as follows:
+//
+// set LED state: +s <led-nr:0..7> <led-state:1|0|t>
+// get LED state: +g <led-nr:0..7>
+//
+// On error, an error message of the form:
+//
+// !ERR <err-nr:1..5>
+//
+// is returned.
+//
+// For the set command, on success nothing is returned.
+// For the get command, on success the LED state is returned in the form:
+//
+// =<1|0>
+//
+// Example 1: set LED1 to on:
+//
+// +s 1 1
+// <nothing returned>
+//
+// Example 2: toggel LED 1:
+//
+// +s 1 t
+// <nothing returned>
+//
+// Example 3: invalid LED number given:
+//
+// +s 42 1
+// !ERR 2
+//
+// Example 4: get state of LED 1:
+//
+// +g 1
+// =0
+//
+//
+// Author: Stefan Wendler
+// Updated: 2013-10-14
+// Designed For: P8X32A
+// Version: 1.0
+//
+// Copyright (c) 2013 Stefan Wendler
+// See end of file for terms of use.
+//
+// Update History:
+//
+// v1.0 - Initial release       - 2013-10-14
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Object "LEDShellExampleM2M" Interface:
+
+PUB  main
+
+Program:  442 Longs
+Variable: 267 Longs
+ Clock settings
+ _clkmode = rcfast                                  ' Internal clock at 12MHz
+ Serial port settings for shell
+ BAUD_RATE 	= 8_761                                ' Turns out to be about 9600 with rcfast on my board
+RX_PIN 		= 31
+TX_PIN 		= 30
+ none
+
+_________
+PUB  main
+
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Main routine. Init the shell, prompt for commands, handle commands.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Command handler. All shell commands are defined here.
+ //
+ // @param                    cmdLine                 Input to parse (from promt)
+ // @return                                           ture if cmdLine was NOT handled
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ Each command needs to have a single parameter: the result of ps.commandDef.
+ Each ps.commandDef takes three parameters:
+ - 1  name of command
+ - 2  help/descriptoin for command (or false if no help)
+ - 3  command line to check command against
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Set the state of a given LED to ON or OFF
+ //
+ // @param                    forMe                   Ture if command should be handled, false otherwise
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Get the state of a given LED
+ //
+ // @param                    forMe                   Ture if command should be handled, false otherwise
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//                                                  TERMS OF USE: MIT License
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+// files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+// modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+// Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+// WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+// COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+// ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

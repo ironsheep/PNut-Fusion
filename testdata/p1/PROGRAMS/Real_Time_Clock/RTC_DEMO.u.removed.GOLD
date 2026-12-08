@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+RealTimeClock.Stop
+RealTimeClock.ReadMsTime
+RealTimeClock.WriteMsTime
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+---------------
+    7 methods removed
+    0 objects removed
+  272 bytes saved
+--------------------------

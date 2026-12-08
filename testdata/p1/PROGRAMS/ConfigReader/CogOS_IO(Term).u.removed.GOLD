@@ -1,0 +1,26 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxcheck
+FullDuplexSerial.rxtime
+FullDuplexSerial.rx
+FullDuplexSerial.tx
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+CogOS_IO(Term).getKBret
+CogOS_IO(Term).getTVret
+CogOS_IO(Term).rx
+CogOS_IO(Term).rxtime
+CogOS_IO(Term).out
+CogOS_IO(Term).tx
+CogOS_IO(Term).str
+CogOS_IO(Term).dec
+CogOS_IO(Term).hex
+CogOS_IO(Term).bin
+---------------
+   19 methods removed
+    0 objects removed
+  392 bytes saved
+--------------------------

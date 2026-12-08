@@ -1,0 +1,121 @@
+Compiling...
+Shift input and output.spin
+Done.
+Program size is 172 bytes
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: HIGH
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: LOW
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: SETBIT
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: IN_OUT
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: DATA_IN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: OUT_DATA
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: SR_CLOCK
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: SR_STROBE
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: SR_DATA
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: NUM_INPUTS
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: NUM_OUTPUTS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CLOCK
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _STROBE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _DATA
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _NUM_INPUTS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _NUM_OUTPUTS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BIT_POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BIT_POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BIT_POS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA_OUT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: J
+
+Distilled longs: 0
+
+OBJ bytes: 189
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 1C 00 9C 00 9C 00 06 00 18 00 00 00 2B 00 00 00   ............+...
+0010- 31 00 00 00 38 00 00 00 46 00 08 00 64 49 68 4D   1...8...F...dIhM
+0020- 6C 51 70 55 74 59 4C 3D D6 1C 48 3D D6 1C 32 36   lQpUtYL=..H=..26
+0030- 64 E3 46 4A 32 36 64 E3 E7 46 48 32 68 0A 06 01   d.FJ26d..FH2h...
+0040- 64 05 02 04 04 01 64 05 03 32 35 48 3D B4 35 4C   d.....d..25H=.5L
+0050- 3D B4 36 4C 3D B4 42 18 35 69 50 3D D6 18 40 36   =.6L=.B.5iP=..@6
+0060- E3 50 3D 92 EC 41 36 48 3D B4 35 48 3D B4 35 54   .P=..A6H=.5H=.5T
+0070- 36 ED 6A 02 65 35 69 50 3D D6 1C 64 68 E2 36 E8   6.j.e5iP=..dh.6.
+0080- 6D 6C 50 3D B4 36 48 3D B4 35 48 3D B4 35 58 36   mlP=.6H=.5H=.5X6
+0090- ED 6A 02 63 35 4C 3D B4 36 4C 3D B4 40 33 32 00   .j.c5L=.6L=.@32.
+00A0- 62 49 4E 49 54 05 48 49 47 48 01 4C 4F 57 01 53   bINIT.HIGH.LOW.S
+00B0- 45 54 42 49 54 02 49 4E 5F 4F 55 54 01            ETBIT.IN_OUT.
+Object "Shift input and output" Interface:
+
+PUB  init(_clock, _strobe, _data, _num_inputs, _num_outputs)
+PUB  High(bit_pos)
+PUB  Low(bit_pos)
+PUB  SetBit(bit_pos, state)
+PUB  in_out(data_out)
+
+Program:  39 Longs
+Variable: 7 Longs
+                      Ÿ
+                  QB  ˜1  16™  Vcc                 
+                  QC  ˜2   15™  QA                                
+                  QD  ˜3   14™›   A (Data in from Propeller)‘      
+                  QE  ˜4   13™gnd  Output Enable (Ground each one)          ‘  
+                  QF  ˜5   12™       Latch Clock                                 ‘
+                  QG  ˜6   11™ ‘       Shift Clock                                 ‘
+                  QH  ˜7   10™    RESET                                       ‘
+                 gnd  ˜7    9™ QH' ‘ ‘  ‘                                                 ‘
+                      œ       ‘     ‘ ‘  ‘      Notes:                                     ‘
+                                     ‘     ‘ ‘  ‘                                                 ‘
+                      Ÿ       ‘     ‘ ‘  ‘                                                 ‘
+                  QB  ˜1  16™  Vcc  ‘     ‘ ‘  ‘                                                 ‘
+                  QC  ˜2   15™  QA   ‘     ‘ ‘  ‘                                                 ‘
+                  QD  ˜3   14™œ A   ‘ ‘  ‘                                                 ‘
+                  QE  ˜4   13™gnd‘‘‘  Output Enable (Ground each output enable)  ‘             
+                  QF  ˜5   12™›‘š‘  Latch/Strobe(To StrobePin from Propeller)  ‘               
+                  QG  ˜6   11™‘›š‘  Clock (to ClockPin from Propeller)         ‘
+                  QH  ˜7   10™‘‘š  RESET (to Vcc or to Propeller's Reset pin) ‘
+                 gnd  ˜7    9™‘‘ Qh'                                                        ‘
+                      œ  ‘ ‘  ‘                                                            ‘
+                                ‘ ‘  ‘                                                            ‘
+                    Ÿœ ‘  ‘                                                            ‘
+                    ‘             ‘  ‘                                                            ‘
+                  Ÿ’œ  ‘                                                            ‘
+                  ‘ ‘ Ÿ       ‘                                                            ‘
+ Strobe    SH/LD  ‘ -˜1  16™  Vcc  ‘                                                            ‘
+ Clock     CLK    -˜2   15™  gnd  ‘                                                            ‘
+                  e   ˜3   14™ d     ‘     input D                                                ‘
+                  f   ˜4   13™ c     ‘ input C                                                ‘
+                  g   ˜5   12™ b     ‘ input B                                                ‘
+                  h   ˜6   11™ a     ‘ input a                                                ‘
+                -QH   ˜7   10™œ                                                            ‘
+                 gnd  ˜7    9™ Qh'                                                        ‘
+                      œ       ‘                                                            ‘
+                                to next 74HC165 Ser (pin 10)                                      ‘
+                                or connect to DATA using 10k resistor.                            ‘
+                                     ‘                                                            ‘
+                                     /\/\/\œ
+                                                        10k
+
+____________________________________________________________
+PUB  init(_clock, _strobe, _data, _num_inputs, _num_outputs)
+
+ Launches the shift-out asm routine. 
+__________________
+PUB  High(bit_pos)
+
+  Sets specified bit high.
+
+_________________
+PUB  Low(bit_pos)
+
+  Sets specified bit low.
+
+___________________________
+PUB  SetBit(bit_pos, state)
+
+  Sets specified bit to specified state.
+
+_____________________
+PUB  in_out(data_out)
+

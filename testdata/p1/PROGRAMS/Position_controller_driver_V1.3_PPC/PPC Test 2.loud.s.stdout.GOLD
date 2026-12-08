@@ -1,0 +1,12 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, TXD, 30
+CON, RXD, 31
+CON, Baud, 115200
+CON, CR, 13
+CON, LF, 10
+CON, CS, 16
+CON, CE, 11
+CON, LED1, 23
+CON, MotorData, 16
+PUB, Start, 0, 0

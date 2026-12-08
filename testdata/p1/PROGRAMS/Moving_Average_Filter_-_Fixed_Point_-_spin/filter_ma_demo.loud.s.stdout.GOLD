@@ -1,0 +1,15 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Init, 0, 0
+PUB, Main, 1, 0
+PARAM, sin, degree, 2, 0
+PARAM, sin, mag, 2, 1
+PUB, sin, 2, 2
+PARAM, impulse_fun, i, 3, 0
+PARAM, impulse_fun, trigger, 3, 1
+PARAM, impulse_fun, mag, 3, 2
+PUB, impulse_fun, 3, 3
+PARAM, step_fun, i, 4, 0
+PARAM, step_fun, trigger, 4, 1
+PARAM, step_fun, mag, 4, 2
+PUB, step_fun, 4, 3

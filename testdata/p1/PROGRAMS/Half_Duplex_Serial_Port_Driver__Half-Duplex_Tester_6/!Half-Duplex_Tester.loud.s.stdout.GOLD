@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 6000000
+CON, _baudRate, 19200
+CON, _newLine, 13
+CON, _receiverPin, 31
+CON, _transmitterPin, 30
+PUB, main, 0, 0

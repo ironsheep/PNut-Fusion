@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+I2C Spin driver v1.3.write
+I2C Spin driver v1.3.write_page
+I2C Spin driver v1.3.command
+I2C Spin driver v1.3.read
+I2C Spin driver v1.3.read_next
+I2C Spin driver v1.3.read_page
+I2C Spin driver v1.3.read_word
+I2C Spin driver v1.3.read_words
+I2C Spin driver v1.3.arbitrary
+I2C Spin driver v1.3.I2C_start
+I2C Spin driver v1.3.I2C_stop
+I2C Spin driver v1.3.send_start
+I2C Spin driver v1.3.I2C_write
+I2C Spin driver v1.3.I2C_read
+I2C Spin driver v1.3.I2C_ack
+I2C Spin driver v1.3.I2C_nak
+---------------
+   16 methods removed
+    0 objects removed
+  628 bytes saved
+--------------------------

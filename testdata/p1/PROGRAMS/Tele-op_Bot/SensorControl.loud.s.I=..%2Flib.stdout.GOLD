@@ -1,0 +1,35 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, ultra1SCL, 8
+CON, ultra1SDA, 9
+CON, ultra2SCL, 6
+CON, ultra2SDA, 7
+CON, tof1SCL, 0
+CON, tof1SDA, 1
+CON, tof1RST, 14
+CON, tof2SCL, 2
+CON, tof2SDA, 3
+CON, tof2RST, 15
+CON, tofADD, 41
+CON, Front, 1
+CON, Rear, 2
+CON, Ult, 1
+CON, ToF, 2
+PARAM, Init, F_UltPtr, 0, 0
+PARAM, Init, R_UltPtr, 0, 1
+PARAM, Init, F_ToFPtr, 0, 2
+PARAM, Init, R_ToFPtr, 0, 3
+PARAM, Init, RDYPtr, 0, 4
+PARAM, Init, MsVal, 0, 5
+PUB, Init, 0, 6
+PUB, StopCore, 1, 0
+PARAM, Start, F_UltPtr, 2, 0
+PARAM, Start, R_UltPtr, 2, 1
+PARAM, Start, F_ToFPtr, 2, 2
+PARAM, Start, R_ToFPtr, 2, 3
+PARAM, Start, RDYPtr, 2, 4
+PUB, Start, 2, 5
+PARAM, ReadUltraSonic, Sensor_num, 3, 0
+PUB, ReadUltraSonic, 3, 1
+PARAM, ReadToF, Sensor_num, 4, 0
+PUB, ReadToF, 4, 1

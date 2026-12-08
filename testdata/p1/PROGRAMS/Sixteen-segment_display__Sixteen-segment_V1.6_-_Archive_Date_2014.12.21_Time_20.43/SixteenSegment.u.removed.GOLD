@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+SixteenSegment.Enable
+SixteenSegment.Disable
+SixteenSegment.SetDisplay
+---------------
+    3 methods removed
+    0 objects removed
+   32 bytes saved
+--------------------------

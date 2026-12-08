@@ -1,0 +1,18 @@
+CON, SDA, 29
+CON, SCL, 28
+CON, ACK, 0
+CON, NACK, 1
+PARAM, VarBackup, startAddr, 0, 0
+PARAM, VarBackup, endAddr, 0, 1
+PUB, VarBackup, 0, 2
+PARAM, VarRestore, startAddr, 1, 0
+PARAM, VarRestore, endAddr, 1, 1
+PUB, VarRestore, 1, 2
+PARAM, FromRam, startAddr, 2, 0
+PARAM, FromRam, endAddr, 2, 1
+PARAM, FromRam, eeStart, 2, 2
+PUB, FromRam, 2, 3
+PARAM, ToRam, startAddr, 3, 0
+PARAM, ToRam, endAddr, 3, 1
+PARAM, ToRam, eeStart, 3, 2
+PUB, ToRam, 3, 3

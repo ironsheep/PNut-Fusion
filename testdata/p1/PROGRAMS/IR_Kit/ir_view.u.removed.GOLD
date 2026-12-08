@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+graphics.copy
+graphics.colorwidth
+graphics.plot
+graphics.line
+graphics.arc
+graphics.vec
+graphics.vecarc
+graphics.pix
+graphics.pixarc
+graphics.textarc
+graphics.box
+graphics.quad
+graphics.tri
+graphics.fill
+tv_terminal.stop
+tv_terminal.bin
+---------------
+   16 methods removed
+    0 objects removed
+  492 bytes saved
+--------------------------

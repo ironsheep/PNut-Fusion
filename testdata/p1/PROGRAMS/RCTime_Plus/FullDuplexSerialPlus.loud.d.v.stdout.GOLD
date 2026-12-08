@@ -1,0 +1,380 @@
+Compiling...
+FullDuplexSerialPlus.spin
+Done.
+Program size is 968 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: HOME
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CRSRXY
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: CRSRLF
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: CRSRRT
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: CRSRUP
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: CRSRDN
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: BELL
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: BKSP
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: TAB
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: LF
+TYPE: 43   VALUE: 0000000B (00000000)   NAME: CLREOL
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: CLRDN
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: CR
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: CRSRX
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: CRSRY
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: CLS
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: RX
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: RXFLUSH
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: RXCHECK
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: RXTIME
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: GETSTR
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: DEC
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: GETDEC
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: STRTODEC
+TYPE: 53   VALUE: 0000020D (00000004)   NAME: BIN
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: GETBIN
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: STRTOBIN
+TYPE: 53   VALUE: 00000210 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000011 (00000004)   NAME: GETHEX
+TYPE: 53   VALUE: 00000112 (00000004)   NAME: STRTOHEX
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: RX_HEAD
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: RX_TAIL
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: TX_HEAD
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: TX_TAIL
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: RX_PIN
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: TX_PIN
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: RXTX_MODE
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: BIT_TICKS
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: BUFFER_PTR
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: RX_BUFFER
+TYPE: 45   VALUE: 00000010 (00000000)   NAME: TX_BUFFER
+TYPE: 4A   VALUE: 0000004C (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 000000A4 (00000058)   NAME: RECEIVE
+TYPE: 4A   VALUE: 000000C4 (00000078)   NAME: BIT
+TYPE: 4A   VALUE: 000000C8 (0000007c)   NAME: WAIT
+TYPE: 4A   VALUE: 00000118 (000000cc)   NAME: TRANSMIT
+TYPE: 4A   VALUE: 00000164 (00000118)   NAME: BIT
+TYPE: 4A   VALUE: 00000180 (00000134)   NAME: WAIT
+TYPE: 4B   VALUE: 0000019C (00000150)   NAME: T1
+TYPE: 4B   VALUE: 0000019C (00000154)   NAME: T2
+TYPE: 4B   VALUE: 0000019C (00000158)   NAME: T3
+TYPE: 4B   VALUE: 0000019C (0000015c)   NAME: RXTXMODE
+TYPE: 4B   VALUE: 0000019C (00000160)   NAME: BITTICKS
+TYPE: 4B   VALUE: 0000019C (00000164)   NAME: RXMASK
+TYPE: 4B   VALUE: 0000019C (00000168)   NAME: RXBUFF
+TYPE: 4B   VALUE: 0000019C (0000016c)   NAME: RXDATA
+TYPE: 4B   VALUE: 0000019C (00000170)   NAME: RXBITS
+TYPE: 4B   VALUE: 0000019C (00000174)   NAME: RXCNT
+TYPE: 4B   VALUE: 0000019C (00000178)   NAME: RXCODE
+TYPE: 4B   VALUE: 0000019C (0000017c)   NAME: TXMASK
+TYPE: 4B   VALUE: 0000019C (00000180)   NAME: TXBUFF
+TYPE: 4B   VALUE: 0000019C (00000184)   NAME: TXDATA
+TYPE: 4B   VALUE: 0000019C (00000188)   NAME: TXBITS
+TYPE: 4B   VALUE: 0000019C (0000018c)   NAME: TXCNT
+TYPE: 4B   VALUE: 0000019C (00000190)   NAME: TXCODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BAUDRATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TXBYTE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMPSTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MULTIPLY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMPSTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMPSTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: INDEX
+
+Distilled longs: 0
+
+OBJ bytes: 1221
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 48 00 B8 03 B8 03 13 00 9C 01 00 00 BE 01 00 00   H...............
+0010- CC 01 00 00 ED 01 00 00 F9 01 00 00 03 02 00 00   ................
+0020- 16 02 04 00 33 02 00 00 40 02 04 00 57 02 04 00   ....3...@...W...
+0030- 95 02 2C 00 9F 02 0C 00 CF 02 00 00 E6 02 2C 00   ..,...........,.
+0040- F0 02 08 00 20 03 00 00 48 03 2C 00 52 03 08 00   .... ...H.,.R...
+0050- F0 A9 BC A0 10 A8 FC 80 54 AA BC 08 01 B2 FC A0   ........T.......
+0060- 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08 01 BE FC A0   U..,....T.......
+0070- 55 BE BC 2C 04 A8 FC 80 54 AE BC 08 04 A8 FC 80   U..,....T.......
+0080- 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08 5A C0 BC A0   T.......T...Z...
+0090- 10 C0 FC 80 04 AE 7C 62 02 AE 7C 61 5F E8 9B 68   ......|b..|a_..h
+00A0- 5F EC AB 68 33 C8 FC A0 64 BC BC 5C 01 AE 7C 62   _..h3...d..\..|b
+00B0- F2 B3 3C 61 16 00 64 5C 09 B8 FC A0 58 BA BC A0   ..<a..d\....X...
+00C0- 01 BA FC 28 F1 BB BC 80 58 BA BC 80 64 BC BC 5C   ...(....X...d..\
+00D0- 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1 1F 00 4C 5C   ].........|...L\
+00E0- F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4 17 B6 FC 28   ..<a...0.......(
+00F0- FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C F0 AB BC 08   ...`..|b...l....
+0100- 5A AA BC 80 55 B6 3C 00 5A AA BC 84 01 AA FC 80   Z...U.<.Z.......
+0110- 0F AA FC 60 F0 AB 3C 08 16 00 7C 5C 5E C8 BC 5C   ...`..<...|\^..\
+0120- F0 A9 BC A0 08 A8 FC 80 54 AA BC 08 04 A8 FC 80   ........T.......
+0130- 54 AC BC 08 56 AA 3C 86 33 00 68 5C 60 AC BC 80   T...V.<.3.h\`...
+0140- 56 C2 BC 00 60 AC BC 84 01 AC FC 80 0F AC FC 60   V...`..........`
+0150- 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C 01 C2 FC 68   T.<....h...,...h
+0160- 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62 02 AE 7C 61   ..........|b..|a
+0170- 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70 5F EC 97 74   ...l...)_..p_..t
+0180- 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0 F1 A9 BC 84   X...^..\c.......
+0190- 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4 33 00 7C 5C   ..|.M.L\F...3.|\
+01A0- 01 05 02 47 35 37 01 1A 57 67 37 21 1E 35 C0 70   ...G57..Wg7!.5.p
+01B0- F6 C9 20 8B 28 C9 24 34 C7 4C 47 28 36 EC 42 80   .. .(.$4.LG(6.B.
+01C0- 61 32 40 0A 05 42 98 36 ED 21 47 35 38 09 1A 32   a2@..B.6.!G58..2
+01D0- 50 4C 36 EC 37 23 E8 FB 0B 02 04 74 64 4C 99 38   PL6.7#.....tdL.8
+01E0- 4C 36 EC 37 23 E8 4D 5C 37 02 E8 0A 03 01 05 04   L6.7#.M\7.......
+01F0- 32 00 05 06 62 80 35 F9 0A 02 04 75 32 00 05 06   2...b.5....u2...
+0200- 35 FE 0A 02 04 77 32 62 3E 48 44 FB 0A 0B 48 98   5....w2b>HD...H.
+0210- 28 61 48 36 EC 37 23 E8 49 32 3F 91 69 00 05 06   (aH6.7#.I2?.i...
+0220- 62 80 35 FE 3F 91 68 ED 35 C0 39 03 E8 F6 F6 64   b.5.?.h.5.9....d
+0230- FA F2 0B 02 04 67 32 64 16 08 08 01 66 AE 80 05   .....g2d....f...
+0240- 03 09 78 32 6A 18 00 05 04 64 6A AE 92 80 38 0D   ..x2j....dj...8.
+0250- FC 0B 02 04 71 64 6A B6 92 18 32 64 35 F9 0A 07   ....qdj...2d5...
+0260- 66 46 01 38 2D 05 03 3B 3B 9A CA 00 69 38 0A 08   fF.8-..;;...i8..
+0270- 27 64 68 FE 0A 10 01 64 68 F6 38 30 EC 05 03 68   'dh....dh.80...h
+0280- 66 57 62 1C 04 0C 60 68 36 FC F2 0A 05 01 38 30   fWb...`h6.....80
+0290- 05 03 38 0A 6A 56 09 59 32 01 67 05 09 00 67 05   ..8.jV.Y2.g...g.
+02A0- 0C 61 32 35 6E 80 61 64 6E AE 90 6A 80 35 FC 0B   .a25n.adn..j.5..
+02B0- 17 68 38 30 FE 68 38 39 FD F0 0A 0A 60 38 0A F4   .h80.h89....`8..
+02C0- 68 38 30 ED EC 61 04 5F 64 80 38 2D FC 0A 03 60   h80..a._d.8-...`
+02D0- E6 61 32 37 04 68 ED 66 43 68 08 0D 01 36 66 C1   .a27.h.fCh...6f.
+02E0- 36 E8 38 30 EC 05 03 09 73 32 01 67 05 09 00 67   6.80....s2.g...g
+02F0- 05 0F 61 32 35 6E 80 61 64 6E AE 90 6A 80 35 FC   ..a25n.adn..j.5.
+0300- 0B 17 68 38 30 FE 68 38 31 FD F0 0A 0A 60 37 00   ..h80.h81....`7.
+0310- F4 68 38 30 ED EC 61 04 5F 64 80 38 2D FC 0A 03   .h80..a._d.8-...
+0320- 60 E6 61 32 37 02 68 ED 37 00 E3 66 43 68 08 1B   `.a27.h.7..fCh..
+0330- 01 35 39 03 43 37 01 66 C1 37 23 E8 38 30 38 39   .59.C7.f.7#.8089
+0340- 12 38 41 38 46 12 0F 05 03 09 65 32 01 67 05 09   .8A8F.....e2.g..
+0350- 00 67 05 12 61 32 35 6E 80 61 64 6E AE 90 6A 80   .g..a25n.adn..j.
+0360- 35 FC 0B 80 4C 68 38 30 FE 68 38 39 FD F0 0A 0C   5...Lh80.h89....
+0370- 60 37 03 F4 68 38 30 ED EC 61 04 32 68 38 41 FE   `7..h80..a.2h8A.
+0380- 68 38 46 FD F0 0A 0F 60 37 03 F4 38 0A 68 EC 38   h8F....`7..8.h.8
+0390- 41 ED EC 61 04 18 68 38 61 FE 68 38 66 FD F0 0A   A..a..h8a.h8f...
+03A0- 0D 60 37 03 F4 38 0A 68 EC 38 61 ED EC 61 04 FF   .`7..8.h.8a..a..
+03B0- A9 64 80 38 2D FC 0A 03 60 E6 61 32 AA 48 4F 4D   .d.8-...`.a2.HOM
+03C0- 45 10 01 00 00 00 43 52 53 52 58 59 10 02 00 00   E.....CRSRXY....
+03D0- 00 43 52 53 52 4C 46 10 03 00 00 00 43 52 53 52   .CRSRLF.....CRSR
+03E0- 52 54 10 04 00 00 00 43 52 53 52 55 50 10 05 00   RT.....CRSRUP...
+03F0- 00 00 43 52 53 52 44 4E 10 06 00 00 00 42 45 4C   ..CRSRDN.....BEL
+0400- 4C 10 07 00 00 00 42 4B 53 50 10 08 00 00 00 54   L.....BKSP.....T
+0410- 41 42 10 09 00 00 00 4C 46 10 0A 00 00 00 43 4C   AB.....LF.....CL
+0420- 52 45 4F 4C 10 0B 00 00 00 43 4C 52 44 4E 10 0C   REOL.....CLRDN..
+0430- 00 00 00 43 52 10 0D 00 00 00 43 52 53 52 58 10   ...CR.....CRSRX.
+0440- 0E 00 00 00 43 52 53 52 59 10 0F 00 00 00 43 4C   ....CRSRY.....CL
+0450- 53 10 10 00 00 00 53 54 41 52 54 04 53 54 4F 50   S.....START.STOP
+0460- 00 54 58 01 52 58 00 52 58 46 4C 55 53 48 00 52   .TX.RX.RXFLUSH.R
+0470- 58 43 48 45 43 4B 00 52 58 54 49 4D 45 01 53 54   XCHECK.RXTIME.ST
+0480- 52 01 47 45 54 53 54 52 01 44 45 43 01 47 45 54   R.GETSTR.DEC.GET
+0490- 44 45 43 00 53 54 52 54 4F 44 45 43 01 42 49 4E   DEC.STRTODEC.BIN
+04A0- 02 47 45 54 42 49 4E 00 53 54 52 54 4F 42 49 4E   .GETBIN.STRTOBIN
+04B0- 01 48 45 58 02 47 45 54 48 45 58 00 53 54 52 54   .HEX.GETHEX.STRT
+04C0- 4F 48 45 58 01                                    OHEX.
+ From Parallax Inc. Propeller Education Kit - Objects Lab v1.1
+----------------------------------------------------------------------------------------
+File: FullDuplexSerialPlus.spin
+Version: 1.1
+Copyright (c) 2008 Parallax, Inc.
+See end of file for terms of use.
+
+This is the FullDuplexSerial object v1.1 from the Propeller Tool's Library
+folder with modified documentation and methods for converting text strings
+into numeric values in several bases.
+
+----------------------------------------------------------------------------------------
+
+Object "FullDuplexSerialPlus" Interface:
+
+PUB  start(rxpin, txpin, mode, baudrate) : 
+PUB  stop
+PUB  tx(txbyte)
+PUB  rx : 
+PUB  rxflush
+PUB  rxcheck : 
+PUB  rxtime(ms) : 
+PUB  str(stringptr)
+PUB  getstr(stringptr)
+PUB  dec(value)
+PUB  GetDec : 
+PUB  StrToDec(stringptr) : 
+PUB  bin(value, digits)
+PUB  GetBin : 
+PUB  StrToBin(stringptr) : 
+PUB  hex(value, digits)
+PUB  GetHex : 
+PUB  StrToHex(stringptr) : 
+
+Program:  238 Longs
+Variable: 18 Longs
+
+Parallax Serial Terminal Control Character Constants
+----------------------------------------------------
+HOME     =   1          
+CRSRXY   =   2          
+CRSRLF   =   3          
+CRSRRT   =   4          
+CRSRUP   =   5          
+CRSRDN   =   6          
+BELL     =   7          
+BKSP     =   8          
+TAB      =   9          
+LF       =   10         
+CLREOL   =   11         
+CLRDN    =   12         
+CR       =   13         
+CRSRX    =   14         
+CRSRY    =   15         
+CLS      =   16          
+
+___________________________________________
+PUB  start(rxpin, txpin, mode, baudrate) : 
+
+  Starts serial driver in a new cog
+
+    rxpin - input receives signals from peripheral's TX pin
+    txpin - output sends signals to peripheral's RX pin
+    mode  - bits in this variable configure signaling
+               bit 0 inverts rx
+               bit 1 inverts tx
+               bit 2 open drain/source tx
+               bit 3 ignor tx echo on rx
+    baudrate - bits per second
+            
+    okay - returns false if no cog is available.
+  
+_________
+PUB  stop
+
+ Stops serial driver - frees a cog
+
+_______________
+PUB  tx(txbyte)
+
+ Sends byte (may wait for room in buffer)
+
+__________
+PUB  rx : 
+
+ Receives byte (may wait for byte)
+ rxbyte returns $00..$FF
+
+____________
+PUB  rxflush
+
+ Flush receive buffer
+
+_______________
+PUB  rxcheck : 
+
+ Check if byte received (never waits)
+ rxbyte returns -1 if no byte received, $00..$FF if byte
+
+__________________
+PUB  rxtime(ms) : 
+
+ Wait ms milliseconds for a byte to be received
+ returns -1 if no byte received, $00..$FF if byte
+
+___________________
+PUB  str(stringptr)
+
+ Send zero terminated string that starts at the stringptr memory address
+
+______________________
+PUB  getstr(stringptr)
+
+ Gets zero terminated string and stores it, starting at the stringptr memory address
+
+_______________
+PUB  dec(value)
+
+ Prints a decimal number
+
+______________
+PUB  GetDec : 
+
+ Gets decimal character representation of a number from the terminal
+ Returns the corresponding value
+
+___________________________
+PUB  StrToDec(stringptr) : 
+
+ Converts a zero terminated string representation of a decimal number to a value
+
+_______________________
+PUB  bin(value, digits)
+
+ Sends the character representation of a binary number to the terminal.
+
+______________
+PUB  GetBin : 
+
+ Gets binary character representation of a number from the terminal
+ Returns the corresponding value
+
+___________________________
+PUB  StrToBin(stringptr) : 
+
+ Converts a zero terminated string representaton of a binary number to a value
+
+_______________________
+PUB  hex(value, digits)
+
+ Print a hexadecimal number
+
+______________
+PUB  GetHex : 
+
+ Gets hexadecimal character representation of a number from the terminal
+ Returns the corresponding value
+
+___________________________
+PUB  StrToHex(stringptr) : 
+
+ Converts a zero terminated string representaton of a hexadecimal number to a value
++--------------------------------------------------------------------------------------+
+¦                           TERMS OF USE: MIT License                                  ¦                                                            
++--------------------------------------------------------------------------------------¦
+¦Permission is hereby granted, free of charge, to any person obtaining a copy of this  ¦
+¦software and associated documentation files (the "Software"), to deal in the Software ¦ 
+¦without restriction, including without limitation the rights to use, copy, modify,    ¦
+¦merge, publish, distribute, sublicense, and/or sell copies of the Software, and to    ¦
+¦permit persons to whom the Software is furnished to do so, subject to the following   ¦
+¦conditions:                                                                           ¦                                            ¦
+¦                                                                                      ¦                                               ¦
+¦The above copyright notice and this permission notice shall be included in all copies ¦
+¦or substantial portions of the Software.                                              ¦
+¦                                                                                      ¦                                                ¦
+¦THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,   ¦
+¦INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A         ¦
+¦PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT    ¦
+¦HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION     ¦
+¦OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE        ¦
+¦SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                ¦
++--------------------------------------------------------------------------------------+

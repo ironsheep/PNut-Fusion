@@ -1,0 +1,60 @@
+Unused Method Elimination:
+Unused Methods:
+Parallax Serial Terminal.Chars
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.StrInMax
+Parallax Serial Terminal.DecIn
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+Parallax Serial Terminal.StrToBase
+TMS9918.Reset
+TMS9918.Display
+TMS9918.Blank
+TMS9918.Cls
+TMS9918.Home
+TMS9918.DrawText
+TMS9918.WriteText
+TMS9918.SetColors
+TMS9918.SetMode
+TMS9918.DrawPixel
+TMS9918.DrawLine
+TMS9918.DrawCircle
+TMS9918.FillMem
+TMS9918.ReadMem
+TMS9918.WriteMem
+TMS9918.SetSpriteMode
+TMS9918.SetSpritePattern
+TMS9918.SetSprite
+TMS9918.GenerateSpritePatternFromChar
+TMS9918.TextRowCount
+TMS9918.TextColumnCount
+TMS9918.GraphicsVPixelCount
+TMS9918.GraphicsHPixelCount
+TMS9918.SpriteVPixelCount
+TMS9918.SpriteHPixelCount
+TMS9918.GoodContrastColors
+TMS9918.CurrentDisplayMode
+TMS9918._setCommand
+TMS9918._logSprite
+---------------
+   53 methods removed
+    0 objects removed
+ 1676 bytes saved
+--------------------------

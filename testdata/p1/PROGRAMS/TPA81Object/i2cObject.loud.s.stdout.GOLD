@@ -1,0 +1,43 @@
+CON, _i2cNAK, 1
+CON, _i2cACK, 0
+CON, _PinHigh, 1
+CON, _PinLow, 0
+CON, _i2cByteAddress, 8
+CON, _i2cWordAddress, 16
+CON, _None, 1000
+CON, _ObjNotInit, 1001
+CON, _SCLHold, 1002
+CON, _i2cSDAFault, 1003
+CON, _i2cSCLFault, 1004
+CON, _i2cStopFault, 1005
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PUB, getLastAckBit, 2, 0
+PARAM, init, _i2cSDA, 3, 0
+PARAM, init, _i2cSCL, 3, 1
+PARAM, init, _driveSCLLine, 3, 2
+PUB, init, 3, 3
+PUB, getError, 4, 0
+PUB, clearError, 5, 0
+PUB, isStarted, 6, 0
+PUB, testBus, 7, 0
+PARAM, devicePresent, deviceAddress, 8, 0
+PUB, devicePresent, 8, 1
+PARAM, readLocation, deviceAddress, 9, 0
+PARAM, readLocation, deviceRegister, 9, 1
+PARAM, readLocation, addressbits, 9, 2
+PARAM, readLocation, databits, 9, 3
+PUB, readLocation, 9, 4
+PARAM, writeLocation, deviceAddress, 10, 0
+PARAM, writeLocation, deviceRegister, 10, 1
+PARAM, writeLocation, i2cDataValue, 10, 2
+PARAM, writeLocation, addressbits, 10, 3
+PARAM, writeLocation, databits, 10, 4
+PUB, writeLocation, 10, 5
+PUB, i2cStop, 11, 0
+PUB, i2cStart, 12, 0
+PARAM, i2cWrite, i2cData, 13, 0
+PARAM, i2cWrite, i2cBits, 13, 1
+PUB, i2cWrite, 13, 2
+PARAM, i2cRead, ackbit, 14, 0
+PUB, i2cRead, 14, 1

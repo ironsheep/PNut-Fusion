@@ -1,0 +1,6 @@
+PARAM, Start, tx, 0, 0
+PARAM, Start, pw, 0, 1
+PARAM, Start, method, 0, 2
+PUB, Start, 0, 3
+PUB, stop, 1, 0
+PUB, getDist, 2, 0

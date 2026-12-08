@@ -1,0 +1,8 @@
+SerialSensorParserOld.spin
+|-FullDuplexSerialExt.spin
+|-DynamicMathLib.spin
+|-FtoF.spin
+  |-DynamicMathLib.spin
+|-NavAI_Lib.spin
+|-stack_length_debug.spin
+  |-NavAI_Lib.spin

@@ -1,0 +1,18 @@
+CON, _i2cNAK, 1
+CON, _i2cACK, 0
+PARAM, init, _i2cSDA, 0, 0
+PARAM, init, _i2cSCL, 0, 1
+PUB, init, 0, 2
+PARAM, readLocation, deviceAddress, 1, 0
+PARAM, readLocation, deviceRegister, 1, 1
+PUB, readLocation, 1, 2
+PARAM, writeLocation, deviceAddress, 2, 0
+PARAM, writeLocation, deviceRegister, 2, 1
+PARAM, writeLocation, i2cDataValue, 2, 2
+PUB, writeLocation, 2, 3
+PUB, i2cStop, 3, 0
+PUB, i2cStart, 4, 0
+PARAM, i2cWrite, i2cData, 5, 0
+PUB, i2cWrite, 5, 1
+PARAM, i2cRead, ackbit, 6, 0
+PUB, i2cRead, 6, 1

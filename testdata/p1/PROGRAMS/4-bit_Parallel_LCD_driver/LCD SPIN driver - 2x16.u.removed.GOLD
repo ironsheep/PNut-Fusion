@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+LCD SPIN driver - 2x16.Str
+LCD SPIN driver - 2x16.Dec
+LCD SPIN driver - 2x16.Hex
+LCD SPIN driver - 2x16.Bin
+LCD SPIN driver - 2x16.Scroll
+LCD SPIN driver - 2x16.Scroll_ind
+LCD SPIN driver - 2x16.Blink
+LCD SPIN driver - 2x16.Home
+LCD SPIN driver - 2x16.Move
+LCD SPIN driver - 2x16.Shift_R
+LCD SPIN driver - 2x16.Shift_L
+LCD SPIN driver - 2x16.Shift
+---------------
+   12 methods removed
+    0 objects removed
+  500 bytes saved
+--------------------------

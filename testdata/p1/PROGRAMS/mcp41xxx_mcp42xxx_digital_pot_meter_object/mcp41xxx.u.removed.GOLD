@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+mcp41xxx.shutdown
+mcp41xxx.setpot
+mcp41xxx.write
+---------------
+    3 methods removed
+    0 objects removed
+  124 bytes saved
+--------------------------

@@ -1,0 +1,20 @@
+CON, _SDA, 29
+CON, _SCL, 28
+CON, _EEPROM_CONTROL, 160
+CON, _EEPROM_CHIPSEL, 0
+CON, _EEPROM_READBIT, 1
+CON, _EEPROM_WRITEBIT, 0
+CON, _EEPROM_FRAME, 128
+CON, _EEPROM_READ, 161
+CON, _EEPROM_WRITE, 160
+CON, _ACK, 0
+CON, _NAK, 1
+PUB, Init, 0, 0
+PARAM, Write, startHUBAddr, 1, 0
+PARAM, Write, endHUBAddr, 1, 1
+PARAM, Write, startEEAddr, 1, 2
+PUB, Write, 1, 3
+PARAM, Read, startHUBAddr, 2, 0
+PARAM, Read, endHUBAddr, 2, 1
+PARAM, Read, startEEAddr, 2, 2
+PUB, Read, 2, 3

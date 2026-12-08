@@ -1,0 +1,202 @@
+Compiling...
+ads7822p.spin
+Done.
+Program size is 584 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: FAIN9
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: AIN12
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: SCS
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: SCLK
+TYPE: 46   VALUE: 00000004 (00000000)   NAME: SDAT
+TYPE: 46   VALUE: 00000006 (00000000)   NAME: MYCOG
+TYPE: 4A   VALUE: 00000018 (00000000)   NAME: A2D_COG
+TYPE: 4A   VALUE: 00000028 (00000010)   NAME: MORE
+TYPE: 4A   VALUE: 0000002C (00000014)   NAME: CLKST
+TYPE: 4A   VALUE: 0000006C (00000054)   NAME: GETBIT
+TYPE: 4A   VALUE: 000000B4 (0000009c)   NAME: END
+TYPE: 4A   VALUE: 000000B8 (000000a0)   NAME: LOOPS
+TYPE: 4A   VALUE: 000000BC (000000a4)   NAME: ADCBITS
+TYPE: 4A   VALUE: 000000C0 (000000a8)   NAME: WANTBITS
+TYPE: 4A   VALUE: 000000C4 (000000ac)   NAME: ADCVAL
+TYPE: 4A   VALUE: 000000C8 (000000b0)   NAME: T
+TYPE: 4A   VALUE: 000000CC (000000b4)   NAME: A_DAT
+TYPE: 4A   VALUE: 000000D0 (000000b8)   NAME: A_CLK
+TYPE: 4A   VALUE: 000000D4 (000000bc)   NAME: A_CS
+TYPE: 4A   VALUE: 000000D8 (000000c0)   NAME: A_CS_CLK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: APTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: WBITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OUT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: S
+
+Distilled longs: 0
+
+OBJ bytes: 601
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 38 02 38 02 06 00 DC 00 00 00 FA 00 00 00   ..8.8...........
+0010- C7 01 00 00 FB 01 00 00 FF 01 04 00 2F 58 BC A0   ............/X..
+0020- 2E 58 BC 68 2C 60 BC A0 2C EC BF A0 03 50 FC A0   .X.h,`..,....P..
+0030- 00 E8 FF A0 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0040- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0050- 2E E8 BF A0 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0060- 00 00 00 00 00 56 FC A0 2A 52 BC A0 05 50 FC E4   .....V..*R...P..
+0070- 00 E8 FF A0 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0080- 00 00 00 00 00 00 00 00 00 00 00 00 01 56 FC 2C   .............V.,
+0090- 2E E8 BF A0 00 00 00 00 00 00 00 00 F2 5B 3C 62   .............[<b
+00A0- 01 56 D4 80 00 00 00 00 00 00 00 00 15 52 FC E4   .V...........R..
+00B0- 30 E8 BF A0 F0 57 3C 08 04 00 7C 5C 03 00 00 00   0....W<...|\....
+00C0- 0C 00 00 00 0C 00 00 00 00 00 00 00 00 00 00 00   ................
+00D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+00E0- 64 A9 04 64 36 EC A9 02 64 37 00 EC A9 00 A8 00   d..d6...d7......
+00F0- 3D D6 1C A8 02 3D D6 1C A8 00 3D D4 1C 32 35 61   =....=....=..25a
+0100- A8 00 3D D4 18 A8 02 3D D4 1C A8 02 3D D4 18 A8   ..=....=....=...
+0110- 02 3D D4 1C A8 02 3D D4 18 A8 02 3D D4 1C A8 02   .=....=....=....
+0120- 3D D4 18 A8 02 3D D4 1C 60 A8 04 3D 92 EC 62 4C   =....=..`..=..bL
+0130- A8 02 3D D4 18 A8 02 3D D4 1C 60 A8 04 3D 92 EC   ..=....=..`..=..
+0140- 62 4C A8 02 3D D4 18 A8 02 3D D4 1C 60 A8 04 3D   bL..=....=..`..=
+0150- 92 EC 62 4C A8 02 3D D4 18 A8 02 3D D4 1C 60 A8   ..bL..=....=..`.
+0160- 04 3D 92 EC 62 4C A8 02 3D D4 18 A8 02 3D D4 1C   .=..bL..=....=..
+0170- 60 A8 04 3D 92 EC 62 4C A8 02 3D D4 18 A8 02 3D   `..=..bL..=....=
+0180- D4 1C 60 A8 04 3D 92 EC 62 4C A8 02 3D D4 18 A8   ..`..=..bL..=...
+0190- 02 3D D4 1C 60 A8 04 3D 92 EC 62 4C A8 02 3D D4   .=..`..=..bL..=.
+01A0- 18 A8 02 3D D4 1C 60 A8 04 3D 92 EC 62 4C A8 02   ...=..`..=..bL..
+01B0- 3D D4 18 A8 02 3D D4 1C 60 A8 04 3D 92 EC 62 4C   =....=..`..=..bL
+01C0- A8 02 3D D4 18 A8 00 3D D4 1C 32 36 68 E3 C5 80   ..=....=..26h...
+01D0- CC C4 80 CC 36 E3 C5 80 D0 C4 80 D0 36 E3 C5 80   ....6.......6...
+01E0- D4 6C 38 06 F9 0A 03 38 06 6D 6C 38 0C FA 0A 03   .l8....8.ml8....
+01F0- 38 0C 6D 6C C5 80 C0 34 C7 18 64 28 A9 06 32 A8   8.ml...4..d(..2.
+0200- 06 21 32 35 61 A8 00 3D D4 18 35 65 A8 02 3D D4   .!25a..=..5e..=.
+0210- 1C A8 02 3D D4 18 35 37 00 66 02 70 35 65 A8 02   ...=..57.f.p5e..
+0220- 3D D4 1C 60 A8 04 3D 92 EC 62 4C A8 02 3D D4 18   =..`..=..bL..=..
+0230- 35 38 0B 66 02 68 A8 00 3D D4 1C 32 DD 49 4E 49   58.f.h..=..2.INI
+0240- 54 01 46 41 49 4E 39 00 53 54 41 52 54 03 53 54   T.FAIN9.START.ST
+0250- 4F 50 00 41 49 4E 31 32 00                        OP.AIN12.
+********************************************
+*  ADS7822P object V2.0                    *
+*  (C) 2007 William Henning                *
+*  http://www.mikronauts.com               *
+********************************************
+
+ This object provides an easy interface to the ADS7822P Analog to Digital converter.
+
+ The ADS7822P is a 12 bit ADC capable of 200k samples per second while consuming only
+ 1.6mW, and it is available in a nice friendly DIP-8 package. It will quite happily
+ work with a 3.3V supply so it is very Propeller friendly.  
+
+ The data sheet is available at:
+
+      http://focus.ti.com/docs/prod/folders/print/ads7822.html
+
+ The chip is VERY easy to get working; this version of the object has two operating modes,
+ and provides five methods.
+
+ Spin Mode
+
+      In pure spin mode, A/D conversions are MUCH slower, however you do NOT have to
+      dedicate a cog! Your main spin code can just invoke either ain12 or fain9 to get
+      a result
+
+      Spin mode uses the following three methods:
+
+      init(basepin)           ONLY USE IN SPIN MODE!!!!
+
+              Initialize the indices to the DATA, CLOCK and CHIP_SELECT pins
+
+              basepin         DATA line of the A/D converter
+              basepin+1       CLOCK line
+              basepin+2       CHIP_SELECT for the A/D converter
+
+              IMPORTANT: DO NOT USE init() if you will use .start() !!!!!
+
+      ain12                   ONLY USE IN SPIN MODE!!!!
+
+              starts conversion, and retrieves result; returns 12 bit value
+
+      fain9                   ONLY USE IN SPIN MODE!!!
+
+              'fast' analog in; inlines code and only returns the nine most significant bits
+              in order to do the conversion faster
+
+ Cog Mode
+
+      If you use the .start() method, a cog will be launched with an assembly language
+      version of the A/D polling code that will update a spin variable for you!
+
+      Start(@longvar, basepin, bits)
+
+              @longvar        Address of a 'LONG' spin variable where the conversion
+                              results will be stored         
+
+              basepin         DATA line of the A/D converter
+                              basepin+1       CLOCK line
+                              basepin+2       CHIP_SELECT for the A/D converter
+
+              bits            number of bits you want - ie 9 for 9 bit conversion,
+                              12 for 12 bit conversion. Valid range: 6-12
+
+      Stop
+              Stops the cog that was Start()ed
+
+
+ PLEASE NOTE:
+
+      The ADS7822P A/D converter is specified as having a 75ksps limit, and it is rated
+      for a maximum of 1.25MHz clock. The assembly routines exactly meet the timing
+      requirements as per the data sheet.
+
+      As an experiment, I tried running the converter faster, and I was able to clock it
+      slightly in excess of 2.5MHz, resulting in over 150ksps - however the data appeared
+      to be noisier, and as such I do not suggest running the converter overspec.
+
+      If you want to run somewhat faster, the data sheet suggests that conversions can be
+      cut off early, so if you ask for eight bit conversions, you will actually get 100ksps
+      while still meeting the data sheet timing requirements!
+
+
+ I will be maintaining this object on my mikronauts.com site.
+
+ The next version will support 8 input channels via an external multiplexer
+
+ Everyone, especually Parallax, may use this object as they see fit.
+
+ William Henning
+ http://www.mikronauts.com
+
+
+Object "ads7822p" Interface:
+
+PUB  init(p)
+PUB  fain9 : 
+PUB  Start(aPtr, pin, wbits)
+PUB  Stop
+PUB  ain12 : 
+
+Program:  142 Longs
+Variable: 2 Longs
+
+____________
+PUB  init(p)
+
+
+_____________
+PUB  fain9 : 
+
+
+____________________________
+PUB  Start(aPtr, pin, wbits)
+
+
+_________
+PUB  Stop
+
+
+_____________
+PUB  ain12 : 
+

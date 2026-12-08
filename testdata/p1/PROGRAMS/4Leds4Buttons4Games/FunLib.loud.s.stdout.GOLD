@@ -1,0 +1,6 @@
+PARAM, getRandom, mn, 0, 0
+PARAM, getRandom, mx, 0, 1
+PUB, getRandom, 0, 2
+PARAM, getRandomSeq, mn, 1, 0
+PARAM, getRandomSeq, mx, 1, 1
+PUB, getRandomSeq, 1, 2

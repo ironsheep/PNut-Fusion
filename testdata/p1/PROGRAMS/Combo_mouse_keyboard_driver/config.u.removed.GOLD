@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+config.GetPin
+config.GetI2C
+---------------
+    2 methods removed
+    0 objects removed
+   72 bytes saved
+--------------------------

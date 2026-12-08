@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+I2C SPIN driver v1.4od.writeWordL
+I2C SPIN driver v1.4od.writeWordB
+I2C SPIN driver v1.4od.writeWordsL
+I2C SPIN driver v1.4od.writeWordsB
+I2C SPIN driver v1.4od.writeLongL
+I2C SPIN driver v1.4od.writeLongB
+I2C SPIN driver v1.4od.writeLongsL
+I2C SPIN driver v1.4od.writeLongsB
+I2C SPIN driver v1.4od.readWordL
+I2C SPIN driver v1.4od.readWordB
+I2C SPIN driver v1.4od.readWordsL
+I2C SPIN driver v1.4od.readWordsB
+I2C SPIN driver v1.4od.readLongL
+I2C SPIN driver v1.4od.readLongB
+I2C SPIN driver v1.4od.readLongsL
+I2C SPIN driver v1.4od.readLongsB
+I2C SPIN driver v1.4od.arbitrary
+I2C SPIN driver v1.4od.command
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Dec
+FullDuplexSerial.Bin
+---------------
+   22 methods removed
+    0 objects removed
+  504 bytes saved
+--------------------------

@@ -1,0 +1,4 @@
+top.spin(4:19) : error : Object exceeds 128k (before distilling)
+Line:
+  x := lookup(y: 1)
+Offending Item: )

@@ -1,0 +1,15 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _quiet, 10000
+CON, _sbl, 85
+CON, _sac, 200
+CON, irpin, 0
+CON, _maxbuff, 600
+PUB, start, 0, 0
+PUB, fill_buff, 1, 0
+PUB, dump_buff, 2, 0
+PARAM, decode, s, 3, 0
+PARAM, decode, e, 3, 1
+PUB, decode, 3, 2
+PUB, sp, 4, 0
+PUB, nl, 5, 0

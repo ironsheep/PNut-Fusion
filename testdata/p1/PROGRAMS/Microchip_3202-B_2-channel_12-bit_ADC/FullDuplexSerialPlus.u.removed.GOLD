@@ -1,0 +1,37 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialPlus.Str
+FullDuplexSerialPlus.GetStr
+FullDuplexSerialPlus.WaitStr
+FullDuplexSerialPlus.Dec
+FullDuplexSerialPlus.GetDec
+FullDuplexSerialPlus.Bin
+FullDuplexSerialPlus.GetBin
+FullDuplexSerialPlus.Hex
+FullDuplexSerialPlus.GetHex
+FullDuplexSerialPlus.GetLong
+FullDuplexSerialPlus.PutLong
+FullDuplexSerialPlus.CursorHome
+FullDuplexSerialPlus.CursorXY
+FullDuplexSerialPlus.CursorLeft
+FullDuplexSerialPlus.CursorRight
+FullDuplexSerialPlus.CursorDown
+FullDuplexSerialPlus.RingBell
+FullDuplexSerialPlus.Backspace
+FullDuplexSerialPlus.TabRight
+FullDuplexSerialPlus.LineFeed
+FullDuplexSerialPlus.ClearEndOfLine
+FullDuplexSerialPlus.ClearDown
+FullDuplexSerialPlus.CarriageReturn
+FullDuplexSerialPlus.CursorX
+FullDuplexSerialPlus.CursorY
+FullDuplexSerialPlus.RxFlush
+FullDuplexSerialPlus.RxTime
+FullDuplexSerialPlus.StrToBin
+FullDuplexSerialPlus.StrToDec
+FullDuplexSerialPlus.StrToHex
+---------------
+   30 methods removed
+    0 objects removed
+  740 bytes saved
+--------------------------

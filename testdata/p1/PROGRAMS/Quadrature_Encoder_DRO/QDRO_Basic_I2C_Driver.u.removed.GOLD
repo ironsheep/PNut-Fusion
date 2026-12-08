@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+QDRO_Basic_I2C_Driver.Start
+QDRO_Basic_I2C_Driver.Stop
+QDRO_Basic_I2C_Driver.Write
+QDRO_Basic_I2C_Driver.Read
+QDRO_Basic_I2C_Driver.ReadPage
+QDRO_Basic_I2C_Driver.ReadByte
+QDRO_Basic_I2C_Driver.ReadWord
+QDRO_Basic_I2C_Driver.ReadLong
+QDRO_Basic_I2C_Driver.WritePage
+QDRO_Basic_I2C_Driver.WriteByte
+QDRO_Basic_I2C_Driver.WriteWord
+QDRO_Basic_I2C_Driver.WriteLong
+QDRO_Basic_I2C_Driver.WriteWait
+---------------
+   13 methods removed
+    0 objects removed
+  504 bytes saved
+--------------------------

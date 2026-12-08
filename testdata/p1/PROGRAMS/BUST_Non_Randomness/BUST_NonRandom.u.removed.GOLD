@@ -1,0 +1,51 @@
+Unused Method Elimination:
+Unused Methods:
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.StrInMax
+Parallax Serial Terminal.DecIn
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.Hex
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.NewLine
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.StrToBase
+SPIN_TrigPack.IangleToQval
+SPIN_TrigPack.QvalToIangle
+SPIN_TrigPack.DegToRad
+SPIN_TrigPack.RadToDeg
+SPIN_TrigPack.Q_EQ
+SPIN_TrigPack.Q_GT
+SPIN_TrigPack.Qfrac
+SPIN_TrigPack.Qround
+SPIN_TrigPack.SIN_Deg
+SPIN_TrigPack.COS_Deg
+SPIN_TrigPack.TAN_Deg
+SPIN_TrigPack.Deg_ASIN
+SPIN_TrigPack.Deg_ACOS
+SPIN_TrigPack.Deg_ATAN
+SPIN_TrigPack.Deg_ATAN2
+SPIN_TrigPack.Qradius
+SPIN_TrigPack.Q_PRNG
+SPIN_TrigPack.Add64
+SPIN_TrigPack.SIN_ROM
+SPIN_TrigPack.COS_ROM
+---------------
+   44 methods removed
+    0 objects removed
+ 1708 bytes saved
+--------------------------

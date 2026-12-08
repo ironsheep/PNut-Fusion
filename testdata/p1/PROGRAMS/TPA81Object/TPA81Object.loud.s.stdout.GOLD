@@ -1,0 +1,25 @@
+PARAM, New, sdapin, 0, 0
+PARAM, New, sclpin, 0, 1
+PUB, New, 0, 2
+PARAM, AmbientTemperature, sposi, 1, 0
+PUB, AmbientTemperature, 1, 1
+PUB, Version, 2, 0
+PARAM, GetValue, x, 3, 0
+PARAM, GetValue, y, 3, 1
+PUB, GetValue, 3, 2
+PUB, GetServoPosition, 4, 0
+PARAM, SetLowScan, ls, 5, 0
+PUB, SetLowScan, 5, 1
+PARAM, SetHighScan, hs, 6, 0
+PUB, SetHighScan, 6, 1
+PARAM, SetScanSpeed, ss, 7, 0
+PUB, SetScanSpeed, 7, 1
+PARAM, Init, _i2cSDAPin, 8, 0
+PARAM, Init, _i2cSCLPin, 8, 1
+PUB, Init, 8, 2
+PARAM, ReadValues, vdev, 9, 0
+PARAM, ReadValues, ptr_values, 9, 1
+PUB, ReadValues, 9, 2
+PARAM, SetServo, vdev, 10, 0
+PARAM, SetServo, _spos, 10, 1
+PUB, SetServo, 10, 2

@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+74HC595_MultiPWM.What
+74HC595_MultiPWM.Out
+74HC595_MultiPWM.SetTimes
+74HC595_MultiPWM.GetTimes
+74HC595_MultiPWM.SetPWM
+74HC595_MultiPWM.High
+74HC595_MultiPWM.Low
+74HC595_MultiPWM.SetBit
+---------------
+    8 methods removed
+    0 objects removed
+  184 bytes saved
+--------------------------

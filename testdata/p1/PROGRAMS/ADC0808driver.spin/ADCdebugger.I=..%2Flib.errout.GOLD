@@ -1,0 +1,4 @@
+ADCdebugger.spin(54:20) : error : Expected a constant name
+Line:
+    Debug.tx(Debug#CLS)                'clear output string
+Offending Item: CLS

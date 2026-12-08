@@ -1,0 +1,4 @@
+top.spin(2:14) : error : Unrecognized character
+Line:
+  x := 1 + - `
+Offending Item: `

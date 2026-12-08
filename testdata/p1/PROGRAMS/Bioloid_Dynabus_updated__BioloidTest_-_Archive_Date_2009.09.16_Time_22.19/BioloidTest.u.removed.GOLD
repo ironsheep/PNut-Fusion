@@ -1,0 +1,33 @@
+Unused Method Elimination:
+Unused Objects:
+Numbers
+Unused Methods:
+DynAsmBus.GetTimeout
+DynAsmBus.GetResponsePacketLength
+DynAsmBus.PurgeAxBuffer
+DynAsmBus.GetAxPin
+DynAsmBus.GetBitTicks
+DynAsmBus.GetCurrentBufferPointer
+DynAsmBus.GetBufferPointer
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.int
+FullDuplexSerial.hex
+Timing.Pause10us
+Timing.Pause1s
+Timing.MarkSync10us
+Timing.WaitSync
+BioloidTest.StopMove
+BioloidTest.StopAll
+BioloidTest.Wheel
+BioloidTest.SetPunch
+BioloidTest.ReadTest
+BioloidTest.Torque
+BioloidTest.ShowResponseBuffer
+BioloidTest.Sleepus
+BioloidTest.SleepForReadReady
+---------------
+   24 methods removed
+    1 objects removed
+ 1312 bytes saved
+--------------------------

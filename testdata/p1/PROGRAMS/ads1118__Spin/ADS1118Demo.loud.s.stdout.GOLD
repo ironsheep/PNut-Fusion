@@ -1,0 +1,10 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, propTX, 30
+CON, propRX, 31
+CON, baudrate, 115200
+CON, chipselect, 22
+CON, clock, 23
+CON, mosi, 20
+CON, miso, 21
+PUB, Main, 0, 0

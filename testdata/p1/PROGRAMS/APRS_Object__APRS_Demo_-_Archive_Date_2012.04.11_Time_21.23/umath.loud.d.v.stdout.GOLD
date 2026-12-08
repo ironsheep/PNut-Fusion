@@ -1,0 +1,131 @@
+Compiling...
+umath.spin
+Done.
+Program size is 276 bytes
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: UGT
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: EQ
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: ULT
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: MULTDIV
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: DIV
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: GT
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: GE
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: LE
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: LT
+TYPE: 53   VALUE: 00000207 (00000005)   NAME: MULT
+TYPE: 53   VALUE: 00000408 (00000005)   NAME: DADD
+TYPE: 53   VALUE: 00000209 (00000005)   NAME: CPR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: PRODUCTH
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PRODUCTL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NUM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DENOM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DVNDH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DVNDL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DVSR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CARRY
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: QUOTIENT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MPLR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MPLD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: UMPLR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: UMPLD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ADDL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: AUGH
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: AUGL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+
+Distilled longs: 0
+
+OBJ bytes: 312
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 04 01 04 01 0A 00 28 00 00 00 35 00 08 00   ........(...5...
+0010- 6A 00 00 00 76 00 00 00 82 00 00 00 8E 00 00 00   j...v...........
+0020- 99 00 08 00 D3 00 00 00 E5 00 00 00 01 64 68 05   .............dh.
+0030- 07 00 40 44 6C 05 02 33 32 76 18 00 64 6C 05 04   ..@Dl..32v..dl..
+0040- 0A 02 35 33 37 04 08 23 64 35 F9 71 64 36 E3 68   ..537..#d5.qd6.h
+0050- 37 24 E2 EC 65 36 6A 43 36 76 43 00 64 6C 05 04   7$..e6jC6vC.dl..
+0060- 70 F2 0A 05 76 2E 6C 66 4D 09 5D 74 33 32 00 64   p...v.lfM.]t32.d
+0070- 68 05 09 37 01 E8 35 FB 33 32 00 64 68 05 09 38   h..7..5.32.dh..8
+0080- 06 E8 35 FB 33 32 00 64 68 05 09 37 21 E8 35 FB   ..5.32.dh..7!.5.
+0090- 33 32 00 64 68 05 09 36 E8 35 FB 33 32 64 37 3E   32.dh..6.5.32d7>
+00A0- E8 68 37 3E E8 F5 41 64 37 3E E8 68 37 3E E8 F4   .h7>..Ad7>.h7>..
+00B0- 45 64 35 F9 0A 0C 01 40 44 68 36 E2 68 37 24 E3   Ed5....@Dh6.h7$.
+00C0- 05 08 68 35 F9 0A 0F 01 40 44 64 36 E3 37 00 E2   ..h5....@Dd6.7..
+00D0- 64 37 24 E3 05 08 32 64 6C EC 41 68 70 EC 45 00   d7$...2dl.Ahp.E.
+00E0- 44 68 05 06 0A 02 42 2E 32 64 68 FC 0A 05 37 00   Dh....B.2dh...7.
+00F0- 33 04 12 64 37 1E EB 68 37 1E EB FA 0A 05 37 01   3..d7..h7.....7.
+0100- 33 04 02 36 33 32 00 00 33 55 47 54 10 04 00 00   3..632..3UGT....
+0110- 00 45 51 10 02 00 00 00 55 4C 54 10 01 00 00 00   .EQ.....ULT.....
+0120- 4D 55 4C 54 44 49 56 03 44 49 56 03 47 54 02 47   MULTDIV.DIV.GT.G
+0130- 45 02 4C 45 02 4C 54 02                           E.LE.LT.
+Object "umath" Interface:
+
+PUB  multdiv(x, num, denom)
+PUB  div(dvndh, dvndl, dvsr)
+PUB  gt(x, y)
+PUB  ge(x, y)
+PUB  le(x, y)
+PUB  lt(x, y)
+
+Program:  65 Longs
+Variable: 2 Longs
+
+___________________________
+PUB  multdiv(x, num, denom)
+
+ Multiply x by num, forming a 64-bit unsigned product.
+ Divide this by denom, returning the result.
+ x ** num must be less than (unsigned) denom.
+
+____________________________
+PUB  div(dvndh, dvndl, dvsr)
+
+ Divide the 64-bit dividend, dvdnh:dvndl by the 32-bit divisor, dvsr,
+ returning a 32-bit quotient. Returns 0 on overflow.
+
+_____________
+PUB  gt(x, y)
+
+ Return true if x > y unsigned.
+
+_____________
+PUB  ge(x, y)
+
+ Return true if x => y unsigned.
+
+_____________
+PUB  le(x, y)
+
+ Return true if x =< y unsigned.
+
+_____________
+PUB  lt(x, y)
+
+ Return true if x < y unsigned.
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

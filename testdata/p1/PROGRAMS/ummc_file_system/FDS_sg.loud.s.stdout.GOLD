@@ -1,0 +1,15 @@
+PARAM, start, rxpin, 0, 0
+PARAM, start, txpin, 0, 1
+PARAM, start, mode, 0, 2
+PARAM, start, baudrate, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0
+PARAM, get, addr_cnt, 2, 0
+PARAM, get, max_cnt, 2, 1
+PARAM, get, addr_buff, 2, 2
+PUB, get, 2, 3
+PUB, get_stop, 3, 0
+PARAM, put, n, 4, 0
+PARAM, put, addr_ptr, 4, 1
+PUB, put, 4, 2
+PUB, tx_status, 5, 0

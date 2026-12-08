@@ -1,0 +1,7 @@
+PARAM, Start, Pin, 0, 0
+PUB, Start, 0, 1
+PUB, stop, 1, 0
+PARAM, SetPeriod, counts, 2, 0
+PUB, SetPeriod, 2, 1
+PARAM, SetDuty, counts, 3, 0
+PUB, SetDuty, 3, 1

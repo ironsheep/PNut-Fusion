@@ -1,0 +1,47 @@
+Unused Method Elimination:
+Unused Methods:
+usb-fs-host.SetDebugFlags
+usb-fs-host.UnConfigure
+usb-fs-host.DeviceDescriptor
+usb-fs-host.ConfigDescriptor
+usb-fs-host.VendorID
+usb-fs-host.ProductID
+usb-fs-host.ClearHalt
+bluetooth-hciusb.Cmd32
+bluetooth-hciusb.EvtSize
+bluetooth-hciusb.Evt24
+bluetooth-host.GetLastError
+bluetooth-host.LocalAddress
+bluetooth-host.DiscoverDevices
+bluetooth-host.DiscoveryInProgress
+bluetooth-host.NumDiscoveredDevices
+bluetooth-host.DiscoveredClass
+bluetooth-host.SocketFree
+bluetooth-host.SocketPeer
+bluetooth-host.AddressToString
+bluetooth-ring.Chars
+bluetooth-ring.StrIn
+bluetooth-ring.StrInMax
+bluetooth-ring.Dec
+bluetooth-ring.Bin
+bluetooth-ring.CharCount
+bluetooth-ring.RxDiscard
+bluetooth-serial.Chars
+bluetooth-serial.StrIn
+bluetooth-serial.StrInMax
+bluetooth-serial.Dec
+bluetooth-serial.Bin
+bluetooth-serial.CharCount
+bluetooth-serial.RxDiscard
+bluetooth-serial.RxCheck
+bluetooth-serial.tx
+bluetooth-serial.rx
+bluetooth-serial.rxFlush
+tv_text.stop
+tv_text.hex
+tv_text.bin
+---------------
+   40 methods removed
+    0 objects removed
+  752 bytes saved
+--------------------------

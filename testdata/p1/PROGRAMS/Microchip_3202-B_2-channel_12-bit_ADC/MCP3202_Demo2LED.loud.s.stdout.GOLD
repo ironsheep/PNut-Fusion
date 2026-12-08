@@ -1,0 +1,6 @@
+CON, _CLKMODE, 264
+CON, _XINFREQ, 5000000
+CON, cpin, 24
+CON, dpin, 23
+CON, spin, 25
+PUB, Main, 0, 0

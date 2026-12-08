@@ -1,0 +1,309 @@
+Compiling...
+i2cObject.spin
+Done.
+Program size is 976 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _I2CNAK
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _I2CACK
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _PINHIGH
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _PINLOW
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: _I2CBYTEADDRESS
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: _I2CWORDADDRESS
+TYPE: 43   VALUE: 000003E8 (00000000)   NAME: _NONE
+TYPE: 43   VALUE: 000003E9 (00000000)   NAME: _OBJNOTINIT
+TYPE: 43   VALUE: 000003EA (00000000)   NAME: _SCLHOLD
+TYPE: 43   VALUE: 000003EB (00000000)   NAME: _I2CSDAFAULT
+TYPE: 43   VALUE: 000003EC (00000000)   NAME: _I2CSCLFAULT
+TYPE: 43   VALUE: 000003ED (00000000)   NAME: _I2CSTOPFAULT
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETLASTACKBIT
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: GETERROR
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: CLEARERROR
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: ISSTARTED
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: TESTBUS
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: DEVICEPRESENT
+TYPE: 53   VALUE: 0000040A (00000004)   NAME: READLOCATION
+TYPE: 53   VALUE: 0000050B (00000004)   NAME: WRITELOCATION
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: I2CSTOP
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: I2CSTART
+TYPE: 53   VALUE: 0000020E (00000004)   NAME: I2CWRITE
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: I2CREAD
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: I2CSDA
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: I2CSCL
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: ERRORSTATE
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: I2CSTARTED
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: LASTACKBIT
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: DRIVELINES
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _I2CSDA
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _I2CSCL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _DRIVESCLLINE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ERRORCODE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: I2CSTATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ERRORCODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEADDRESS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEADDRESS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICEREGISTER
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDRESSBITS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DATABITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: I2CDATA
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEADDRESS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICEREGISTER
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I2CDATAVALUE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ADDRESSBITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: DATABITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I2CDATA
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2CBITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ACKBIT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: I2CDATA
+
+Distilled longs: 0
+
+OBJ bytes: 1288
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 14 00 C0 03 C0 03 10 00 40 00 00 00 58 00 00 00   ........@...X...
+0010- 6E 00 00 00 71 00 00 00 C0 00 00 00 C3 00 00 00   n...q...........
+0020- C8 00 00 00 CB 00 00 00 F4 00 00 00 18 01 04 00   ................
+0030- F9 01 00 00 CE 02 00 00 D9 02 00 00 1F 03 00 00   ................
+0040- 76 03 00 00 44 35 FC 0A 12 34 45 A8 0C 3D D6 18   v...D5...4E..=..
+0050- A8 0E 3D D6 18 36 49 39 03 E8 41 32 44 34 FC 0A   ..=..6I9..A2D4..
+0060- 10 35 45 A8 0C 3D D6 18 A8 0E 3D D6 18 39 03 E8   .5E..=....=..9..
+0070- 41 32 48 33 32 36 38 7A 64 35 37 24 13 0F 35 FA   A2H3268zd57$..5.
+0080- 36 38 85 68 35 37 24 13 0F 35 FA F0 0A 2D 64 A9   68.h57$..5...-d.
+0090- 0C 68 A9 0E 6C 89 10 88 10 35 FC 0A 0C A8 0C 3D   .h..l....5.....=
+00A0- D6 18 A8 0E 3D D6 18 04 0A A8 0C 3D D6 1C A8 0E   ....=......=....
+00B0- 3D D6 1C 39 03 E8 41 34 45 04 06 39 03 E9 41 35   =..9..A4E..9..A5
+00C0- 45 44 33 32 40 33 32 39 03 E8 41 32 44 33 32 39   ED32@329..A2D329
+00D0- 03 E8 41 A8 0C 3D D6 18 A8 0E 3D D6 18 A8 0C 3D   ..A..=....=....=
+00E0- 92 36 FB 0A 04 39 03 EB 41 A8 0E 3D 92 36 FB 0A   .6...9..A..=.6..
+00F0- 04 39 03 EC 41 40 33 32 36 61 44 34 FC 0A 1C 01   .9..A@326aD4....
+0100- 05 0D 00 64 35 EA 37 02 05 0E 61 01 05 0C 60 35   ...d5.7...a...`5
+0110- FC 0A 04 34 61 04 02 35 61 60 33 32 35 75 44 34   ...4a..5a`325uD4
+0120- FC 0A 80 D2 01 05 0D 74 36 E3 00 64 35 EA 37 02   .......t6..d5.7.
+0130- 05 0E EA 75 39 01 D8 6C 37 02 0D 1B 37 03 0D 25   ...u9..l7...7..%
+0140- 38 18 0D 3C 37 04 0D 80 5F 74 36 E3 00 68 38 18   8..<7..._t6..h8.
+0150- E3 35 05 0E EA 75 0C 74 36 E3 00 68 38 18 E3 35   .5...u.t6..h8..5
+0160- 05 0E EA 75 0C 74 36 E3 00 68 37 03 E3 35 05 0E   ...u.t6..h7..5..
+0170- EA 75 74 36 E3 00 68 38 18 E3 35 05 0E EA 75 0C   .ut6..h8..5...u.
+0180- 74 36 E3 00 68 37 02 E3 35 05 0E EA 75 74 36 E3   t6..h7..5...ut6.
+0190- 00 68 37 03 E3 35 05 0E EA 75 74 36 E3 00 68 38   .h7..5...ut6..h8
+01A0- 18 E3 35 05 0E EA 75 0C 74 36 E3 00 68 35 E3 35   ..5...u.t6..h5.5
+01B0- 05 0E EA 75 74 36 E3 00 68 37 02 E3 35 05 0E EA   ...ut6..h7..5...
+01C0- 75 74 36 E3 00 68 37 03 E3 35 05 0E EA 75 74 36   ut6..h7..5...ut6
+01D0- E3 00 68 38 18 E3 35 05 0E EA 75 0C 01 05 0D 74   ..h8..5...u....t
+01E0- 36 E3 00 64 36 EA 37 02 05 0E EA 75 00 36 05 0F   6..d6.7....u.6..
+01F0- 61 01 05 0C 04 02 36 75 74 49 60 33 32 35 61 44   a.....6utI`325aD
+0200- 34 FC 0A 80 C8 01 05 0D 60 36 E3 00 64 35 EA 37   4.......`6..d5.7
+0210- 02 05 0E EA 61 39 02 B9 70 37 02 0D 1B 37 03 0D   ....a9..p7...7..
+0220- 25 38 18 0D 3C 37 04 0D 80 5F 60 36 E3 00 68 38   %8..<7..._`6..h8
+0230- 18 E3 35 05 0E EA 61 0C 60 36 E3 00 68 38 18 E3   ..5...a.`6..h8..
+0240- 35 05 0E EA 61 0C 60 36 E3 00 68 37 03 E3 35 05   5...a.`6..h7..5.
+0250- 0E EA 61 60 36 E3 00 68 38 18 E3 35 05 0E EA 61   ..a`6..h8..5...a
+0260- 0C 60 36 E3 00 68 37 02 E3 35 05 0E EA 61 60 36   .`6..h7..5...a`6
+0270- E3 00 68 37 03 E3 35 05 0E EA 61 60 36 E3 00 68   ..h7..5...a`6..h
+0280- 38 18 E3 35 05 0E EA 61 0C 60 36 E3 00 68 35 E3   8..5...a.`6..h5.
+0290- 35 05 0E EA 61 60 36 E3 00 68 37 02 E3 35 05 0E   5...a`6..h7..5..
+02A0- EA 61 60 36 E3 00 68 37 03 E3 35 05 0E EA 61 60   .a`6..h7..5...a`
+02B0- 36 E3 00 68 38 18 E3 35 05 0E EA 61 0C 60 36 E3   6..h8..5...a.`6.
+02C0- 00 6C 37 02 05 0E EA 61 01 05 0C 04 02 36 61 60   .l7....a.....6a`
+02D0- 33 32 A8 0E 3D D6 18 A8 0C 3D D6 18 32 44 34 FC   32..=....=..2D4.
+02E0- 0A 80 3F 88 10 35 FC 0A 20 A8 0C 3D D6 18 A8 0E   ..?..5.. ..=....
+02F0- 3D D6 18 A8 0C 3D D6 1C 35 A8 0C 3D B4 A8 0E 3D   =....=..5..=...=
+0300- 92 36 FC 0B 02 04 76 04 19 A8 0C 3D D6 18 A8 0E   .6....v....=....
+0310- 3D D6 1C 36 A8 0E 3D B4 36 A8 0C 3D B4 35 A8 0C   =..6..=.6..=.5..
+0320- 3D B4 32 36 61 44 34 FC 0A 80 4C A8 0C 3D D6 1C   =.26aD4...L..=..
+0330- A8 0E 3D D6 1C 35 A8 0E 3D B4 37 04 68 ED 66 43   ..=..5..=.7.h.fC
+0340- 37 02 08 15 36 66 C1 36 E8 A8 0C 3D B4 36 A8 0E   7...6f.6...=.6..
+0350- 3D B4 35 A8 0E 3D B4 09 6B A8 0C 3D D6 18 36 A8   =.5..=..k..=..6.
+0360- 0E 3D B4 A8 0C 3D 92 61 35 A8 0E 3D B4 A8 0C 3D   .=...=.a5..=...=
+0370- D6 1C 35 A8 0C 3D B4 60 33 32 44 34 FC 0A 80 40   ..5..=.`32D4...@
+0380- A8 0E 3D D6 1C A8 0C 3D D6 18 35 A8 0E 3D B4 35   ..=....=..5..=.5
+0390- 61 37 02 08 15 36 A8 0E 3D B4 60 36 E3 A8 0C 3D   a7...6..=.`6...=
+03A0- 92 EA 61 35 A8 0E 3D B4 09 6B A8 0C 3D D6 1C 36   ..a5..=..k..=..6
+03B0- A8 0E 3D B4 64 A8 0C 3D B4 35 A8 0E 3D B4 60 33   ..=.d..=.5..=.`3
+03C0- 32 00 00 00 84 5F 49 32 43 4E 41 4B 10 01 00 00   2...._I2CNAK....
+03D0- 00 5F 49 32 43 41 43 4B 10 00 00 00 00 5F 50 49   ._I2CACK....._PI
+03E0- 4E 48 49 47 48 10 01 00 00 00 5F 50 49 4E 4C 4F   NHIGH....._PINLO
+03F0- 57 10 00 00 00 00 5F 49 32 43 42 59 54 45 41 44   W....._I2CBYTEAD
+0400- 44 52 45 53 53 10 08 00 00 00 5F 49 32 43 57 4F   DRESS....._I2CWO
+0410- 52 44 41 44 44 52 45 53 53 10 10 00 00 00 5F 4E   RDADDRESS....._N
+0420- 4F 4E 45 10 E8 03 00 00 5F 4F 42 4A 4E 4F 54 49   ONE....._OBJNOTI
+0430- 4E 49 54 10 E9 03 00 00 5F 53 43 4C 48 4F 4C 44   NIT....._SCLHOLD
+0440- 10 EA 03 00 00 5F 49 32 43 53 44 41 46 41 55 4C   ....._I2CSDAFAUL
+0450- 54 10 EB 03 00 00 5F 49 32 43 53 43 4C 46 41 55   T....._I2CSCLFAU
+0460- 4C 54 10 EC 03 00 00 5F 49 32 43 53 54 4F 50 46   LT....._I2CSTOPF
+0470- 41 55 4C 54 10 ED 03 00 00 53 54 41 52 54 00 53   AULT.....START.S
+0480- 54 4F 50 00 47 45 54 4C 41 53 54 41 43 4B 42 49   TOP.GETLASTACKBI
+0490- 54 00 49 4E 49 54 03 47 45 54 45 52 52 4F 52 00   T.INIT.GETERROR.
+04A0- 43 4C 45 41 52 45 52 52 4F 52 00 49 53 53 54 41   CLEARERROR.ISSTA
+04B0- 52 54 45 44 00 54 45 53 54 42 55 53 00 44 45 56   RTED.TESTBUS.DEV
+04C0- 49 43 45 50 52 45 53 45 4E 54 01 52 45 41 44 4C   ICEPRESENT.READL
+04D0- 4F 43 41 54 49 4F 4E 04 57 52 49 54 45 4C 4F 43   OCATION.WRITELOC
+04E0- 41 54 49 4F 4E 05 49 32 43 53 54 4F 50 00 49 32   ATION.I2CSTOP.I2
+04F0- 43 53 54 41 52 54 00 49 32 43 57 52 49 54 45 02   CSTART.I2CWRITE.
+0500- 49 32 43 52 45 41 44 01                           I2CREAD.
+ ******************************************************************************
+ * I2C SPIN Object                                                            *
+ * James Burrows May 2006                                                     *
+ * Version 1.3                                                                *
+ ******************************************************************************
+
+ Synchronous Serial adapted from the ShiftIO object by Jon Williams @ Parallax
+
+ for reference look at: www.semiconductors.philips.com/ acrobat/literature/9398/39340011.pdf
+
+ this is adapted from the Parallax Javalin i2c library, and the Jon's BS2 bit bang routine.
+
+ this object provides the PUBLIC functions:
+  -> Init  - sets up the address and inits sub-objects such
+  -> Stop - stop the object
+  -> Start - start the object
+  -> getError - gets the error flag
+  -> clearError - clear the error
+  -> isStarted - returns true/false for the object started state
+  -> testBus - allows the pullups to raise the bus to pinHIGH's.  Sets errorlevel
+  -> devicePresent - sents and address byte and looks for the device to ACK
+  -> readLocation - high level READ functions using the four low level functions
+  -> writeLocation - high level WRITE functions using the four low level functions
+  -> i2cStart - performs a bus start
+  -> i2cStop - performs a bus stop
+  -> i2cRead - performs a read
+  -> i2cWrite - performs a write
+
+ this object provides the PRIVATE functions:
+  -> None
+
+ this object uses the following sub OBJECTS:
+  -> None
+
+ Revision History:
+  -> V1 - Release
+      -> V1.1 - Documentation update, slight code tidy-up
+      -> V1.2 - More Documentation update, slight code tidy-up
+                i2cWrite changes - see below.
+      -> V1.3 - additional parameter added to the init to allow for SCL lines that
+                don't have resistor pull-ups. This allows for the Propeller Dev board SCL and SDA pins
+                28/29 if you use them.  Note that if the i2cObject code is set to drive the
+                i2c SCL line - this will not work if more than one cog attempts to run it (obviously)
+                not at the same time!!)  (thanks to Michael Green on the forums)
+                Normally set to FALSE if you have pull-ups, and TRUE if you dont.
+
+                ++ i2cBits parameter removed from the i2cRead function as it was not used!!
+                  
+
+ i2c Address's:
+  -> Specify the full 8 bit address when using the high level object, they will add the R/W 1/0 bit in the LSB
+  -> Low level objects - specify it as you want to come out!
+
+ ACK/NAK bit return:
+  -> Implemented to allow the calling application to see the last 32 ack/naks returned in a multi-write operation.
+     For example, if a call makes three (3) writes and produces no errors (acks) you will get a 0 returned.
+     If the middle write is NAK'd by the device, you'll get (in binary) %010 back.  So if you get a >0 back
+     as a return a NAK as occurred somewhere.  Look at it in binary to see which!
+ 
+ Bus Error handing:
+  -> Partially implemented.  When its completed each method can set error flags appropriate to the condition
+  -> External routines can use getError and clear error to access the error states.  Could be expanded to include
+  -> bus arbiration errors in the future.
+    
+ i2cWrite - changed (v1.2)  :  i2cwrite now always outputs the top 8 bits of a the LONG data, i.e.
+      %xxxxxxxx_00000000_00000000_00000000
+     The i2cbits parameter controlls an shift, so if you pass i2cWrite (10, 8) it will shift the low byte left 24 bits
+      %00000000_00000000_00000000_00001010  is shifted to become...
+      %00001010_00000000_00000000_00000000  then the top 8 bits are output!
+ 
+
+Object "i2cObject" Interface:
+
+PUB  Start : 
+PUB  Stop : 
+PUB  getLastAckBit : 
+PUB  init(_i2cSDA, _i2cSCL, _driveSCLLine) : 
+PUB  getError : 
+PUB  clearError
+PUB  isStarted : 
+PUB  testBus : 
+PUB  devicePresent(deviceAddress) : 
+PUB  readLocation(deviceAddress, deviceRegister, addressbits, databits) : 
+PUB  writeLocation(deviceAddress, deviceRegister, i2cDataValue, addressbits, databits) : 
+PUB  i2cStop
+PUB  i2cStart
+PUB  i2cWrite(i2cData, i2cBits) : 
+PUB  i2cRead(ackbit) : 
+
+Program:  240 Longs
+Variable: 5 Longs
+ ******************************************************************************
+ *  These are the high level routines                                         *
+ ******************************************************************************
+
+_____________
+PUB  Start : 
+
+
+____________
+PUB  Stop : 
+
+
+_____________________
+PUB  getLastAckBit : 
+
+
+_____________________________________________
+PUB  init(_i2cSDA, _i2cSCL, _driveSCLLine) : 
+
+
+________________
+PUB  getError : 
+
+
+_______________
+PUB  clearError
+
+
+_________________
+PUB  isStarted : 
+
+
+_______________
+PUB  testBus : 
+
+
+____________________________________
+PUB  devicePresent(deviceAddress) : 
+
+
+__________________________________________________________________________
+PUB  readLocation(deviceAddress, deviceRegister, addressbits, databits) : 
+
+
+_________________________________________________________________________________________
+PUB  writeLocation(deviceAddress, deviceRegister, i2cDataValue, addressbits, databits) : 
+
+
+____________
+PUB  i2cStop
+
+
+_____________
+PUB  i2cStart
+
+
+__________________________________
+PUB  i2cWrite(i2cData, i2cBits) : 
+
+
+_______________________
+PUB  i2cRead(ackbit) : 
+

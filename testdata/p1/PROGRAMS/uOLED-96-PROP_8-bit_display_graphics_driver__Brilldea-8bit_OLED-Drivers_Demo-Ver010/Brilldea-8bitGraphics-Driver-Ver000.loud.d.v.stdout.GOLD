@@ -1,0 +1,413 @@
+Compiling...
+Brilldea-8bitGraphics-Driver-Ver000.spin
+Done.
+Program size is 2212 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _OUTPUT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _INPUT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _HIGH
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _ON
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _LOW
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _OFF
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _ENABLE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _DISABLE
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: SETUP
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: CLEAR
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: COPY
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: PLOTPIXEL
+TYPE: 53   VALUE: 00000507 (00000004)   NAME: PLOTLINE
+TYPE: 53   VALUE: 00000408 (00000004)   NAME: PLOTCIRCLE
+TYPE: 53   VALUE: 00000309 (00000004)   NAME: PLOTSPRITE
+TYPE: 53   VALUE: 0000050A (00000004)   NAME: PLOTCHAR
+TYPE: 53   VALUE: 0000050B (00000004)   NAME: PLOTTEXT
+TYPE: 53   VALUE: 0000050C (00000005)   NAME: CIRCLEHELPER
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: GRAPHICS_COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: XTILES
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: YTILES
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: BITMAPBASE
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: BITMAPLONGS
+TYPE: 48   VALUE: 00000034 (00000000)   NAME: FONT_8X8
+TYPE: 48   VALUE: 00000334 (00000300)   NAME: FONT_5X7
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _XTILES
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _YTILES
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _BASEPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _DESTPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _X0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _Y0
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _COLOR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: VIDEOOFFSET
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PIXELVALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _X0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _Y0
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _X1
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _Y1
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _COLOR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: DX
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: DY
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: DIFX
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: DIFY
+TYPE: 4E   VALUE: 00000028 (00000000)   NAME: SX
+TYPE: 4E   VALUE: 0000002C (00000000)   NAME: SY
+TYPE: 4E   VALUE: 00000030 (00000000)   NAME: DS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _X0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _Y0
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _RADIUS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _COLOR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: SUM
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _X0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _Y0
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _SPRITEPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: XPIX
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: YPIX
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CHAR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _XC
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _YC
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _FONT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _COLOR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: ROW
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: COL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _XC
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _YC
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _FONT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _COLOR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _STR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _CY
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _Y
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _COLOR
+
+Distilled longs: 0
+
+OBJ bytes: 2372
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 14 00 94 08 94 08 0D 00 34 06 00 00 35 06 00 00   ........4...5...
+0010- 36 06 00 00 44 06 00 00 49 06 00 00 4E 06 08 00   6...D...I...N...
+0020- 70 06 1C 00 CF 06 0C 00 1B 07 10 00 49 07 08 00   p...........I...
+0030- B3 07 04 00 E6 07 00 00 00 00 00 00 00 00 00 00   ................
+0040- 30 30 30 30 30 00 30 00 6C 6C 6C 00 00 00 00 00   00000.0.lll.....
+0050- 6C 6C FE 6C FE 6C 6C 00 30 7C C0 78 0C F8 30 00   ll.l.ll.0|.x..0.
+0060- 00 C6 CC 18 30 66 C6 00 38 6C 38 76 DC CC 76 00   ....0f..8l8v..v.
+0070- 60 60 C0 00 00 00 00 00 18 30 60 60 60 30 18 00   ``.......0```0..
+0080- 60 30 18 18 18 30 60 00 00 66 3C FF 3C 66 00 00   `0...0`..f<.<f..
+0090- 00 30 30 FC 30 30 00 00 00 00 00 00 00 30 30 60   .00.00.......00`
+00A0- 00 00 00 FC 00 00 00 00 00 00 00 00 00 30 30 00   .............00.
+00B0- 04 0C 18 30 60 C0 80 00 7C C6 CE DE F6 E6 7C 00   ...0`...|.....|.
+00C0- 30 70 30 30 30 30 FC 00 78 CC 0C 38 60 CC FC 00   0p0000..x..8`...
+00D0- 78 CC 0C 38 0C CC 78 00 1C 3C 6C CC FE 0C 1E 00   x..8..x..<l.....
+00E0- FC C0 F8 0C 0C CC 78 00 38 60 C0 F8 CC CC 78 00   ......x.8`....x.
+00F0- FC CC 0C 18 30 30 30 00 78 CC CC 78 CC CC 78 00   ....000.x..x..x.
+0100- 78 CC CC 7C 0C 18 70 00 00 30 30 00 00 30 30 00   x..|..p..00..00.
+0110- 00 30 30 00 00 30 30 60 18 30 60 C0 60 30 18 00   .00..00`.0`.`0..
+0120- 00 00 FC 00 00 FC 00 00 60 30 18 0C 18 30 60 00   ........`0...0`.
+0130- 78 CC 0C 18 30 00 30 00 7C C6 DE DE DE C0 78 00   x...0.0.|.....x.
+0140- 30 78 CC CC FC CC CC 00 FC 66 66 7C 66 66 FC 00   0x.......ff|ff..
+0150- 3C 66 C0 C0 C0 66 3C 00 F8 6C 66 66 66 6C F8 00   <f...f<..lfffl..
+0160- 7E 60 60 78 60 60 7E 00 7E 60 60 78 60 60 60 00   ~``x``~.~``x```.
+0170- 3C 66 C0 C0 CE 66 3E 00 CC CC CC FC CC CC CC 00   <f...f>.........
+0180- 78 30 30 30 30 30 78 00 1E 0C 0C 0C CC CC 78 00   x00000x.......x.
+0190- E6 66 6C 78 6C 66 E6 00 60 60 60 60 60 60 7E 00   .flxlf..``````~.
+01A0- C6 EE FE FE D6 C6 C6 00 C6 E6 F6 DE CE C6 C6 00   ................
+01B0- 38 6C C6 C6 C6 6C 38 00 FC 66 66 7C 60 60 F0 00   8l...l8..ff|``..
+01C0- 78 CC CC CC DC 78 1C 00 FC 66 66 7C 6C 66 E6 00   x....x...ff|lf..
+01D0- 78 CC E0 78 1C CC 78 00 FC 30 30 30 30 30 30 00   x..x..x..000000.
+01E0- CC CC CC CC CC CC FC 00 CC CC CC CC CC 78 30 00   .............x0.
+01F0- C6 C6 C6 D6 FE EE C6 00 C6 C6 6C 38 38 6C C6 00   ..........l88l..
+0200- CC CC CC 78 30 30 78 00 FE 06 0C 18 30 60 FE 00   ...x00x.....0`..
+0210- 78 60 60 60 60 60 78 00 C0 60 30 18 0C 06 02 00   x`````x..`0.....
+0220- 78 18 18 18 18 18 78 00 10 38 6C C6 00 00 00 00   x.....x..8l.....
+0230- 00 00 00 00 00 00 00 FF 30 30 18 00 00 00 00 00   ........00......
+0240- 00 00 78 0C 7C CC 76 00 E0 60 60 7C 66 66 DC 00   ..x.|.v..``|ff..
+0250- 00 00 78 CC C0 CC 78 00 1C 0C 0C 7C CC CC 76 00   ..x...x....|..v.
+0260- 00 00 78 CC FC C0 78 00 38 6C 60 F0 60 60 F0 00   ..x...x.8l`.``..
+0270- 00 00 76 CC CC 7C 0C F8 E0 60 6C 76 66 66 E6 00   ..v..|...`lvff..
+0280- 30 00 70 30 30 30 78 00 0C 00 0C 0C 0C CC CC 78   0.p000x........x
+0290- E0 60 66 6C 78 6C E6 00 70 30 30 30 30 30 78 00   .`flxl..p00000x.
+02A0- 00 00 CC FE FE D6 C6 00 00 00 F8 CC CC CC CC 00   ................
+02B0- 00 00 78 CC CC CC 78 00 00 00 DC 66 66 7C 60 F0   ..x...x....ff|`.
+02C0- 00 00 76 CC CC 7C 0C 1E 00 00 DC 76 66 60 F0 00   ..v..|.....vf`..
+02D0- 00 00 7C C0 78 0C F8 00 10 30 7C 30 30 34 18 00   ..|.x....0|004..
+02E0- 00 00 CC CC CC CC 76 00 00 00 CC CC CC 78 30 00   ......v......x0.
+02F0- 00 00 C6 D6 FE FE 6C 00 00 00 C6 6C 38 6C C6 00   ......l....l8l..
+0300- 00 00 CC CC CC 7C 0C F8 00 00 FC 98 30 64 FC 00   .....|......0d..
+0310- 1C 30 30 E0 30 30 1C 00 18 18 18 00 18 18 18 00   .00.00..........
+0320- E0 30 30 1C 30 30 E0 00 76 DC 00 00 00 00 00 00   .00.00..v.......
+0330- 00 66 66 66 66 66 5C 80 00 00 00 00 00 00 00 00   .fffff\.........
+0340- 02 02 02 02 02 00 02 00 36 12 24 00 00 00 00 00   ........6.$.....
+0350- 00 14 3E 14 3E 14 00 00 08 3C 0A 1C 28 1E 08 00   ..>.>....<..(...
+0360- 22 22 10 08 04 22 22 00 04 0A 0A 04 2A 12 2C 00   ""..."".....*.,.
+0370- 18 10 08 00 00 00 00 00 20 10 08 08 08 10 20 00   ........ ..... .
+0380- 02 04 08 08 08 04 02 00 00 08 2A 1C 1C 2A 08 00   ..........*..*..
+0390- 00 08 08 3E 08 08 00 00 00 00 00 00 00 06 04 02   ...>............
+03A0- 00 00 00 3E 00 00 00 00 00 00 00 00 00 06 06 00   ...>............
+03B0- 20 20 10 08 04 02 02 00 1C 22 32 2A 26 22 1C 00     ......."2*&"..
+03C0- 08 0C 08 08 08 08 1C 00 1C 22 20 10 0C 02 3E 00   ........." ...>.
+03D0- 1C 22 20 1C 20 22 1C 00 10 18 14 12 3E 10 10 00   ." . "......>...
+03E0- 3E 02 1E 20 20 22 1C 00 18 04 02 1E 22 22 1C 00   >..  "......""..
+03F0- 3E 20 10 08 04 04 04 00 1C 22 22 1C 22 22 1C 00   > ......."".""..
+0400- 1C 22 22 3C 20 10 0C 00 00 06 06 00 06 06 00 00   .""< ...........
+0410- 00 06 06 00 06 06 04 02 20 10 08 04 08 10 20 00   ........ ..... .
+0420- 00 00 3E 00 3E 00 00 00 02 04 08 10 08 04 02 00   ..>.>...........
+0430- 1C 22 20 10 08 00 08 00 1C 22 2A 2A 1A 02 3C 00   ." ......"**..<.
+0440- 08 14 22 22 3E 22 22 00 1E 22 22 1E 22 22 1E 00   .."">"".."".""..
+0450- 18 24 02 02 02 24 18 00 0E 12 22 22 22 12 0E 00   .$...$...."""...
+0460- 3E 02 02 1E 02 02 3E 00 3E 02 02 1E 02 02 02 00   >.....>.>.......
+0470- 1C 22 02 02 32 22 1C 00 22 22 22 3E 22 22 22 00   ."..2"..""">""".
+0480- 3E 08 08 08 08 08 3E 00 20 20 20 20 20 22 1C 00   >.....>.     "..
+0490- 22 12 0A 06 0A 12 22 00 02 02 02 02 02 02 3E 00   ".....".......>.
+04A0- 22 36 2A 2A 22 22 22 00 22 22 26 2A 32 22 22 00   "6**""".""&*2"".
+04B0- 1C 22 22 22 22 22 1C 00 1E 22 22 1E 02 02 02 00   ."""""..."".....
+04C0- 1C 22 22 22 2A 12 2C 00 1E 22 22 1E 0A 12 22 00   ."""*.,..""...".
+04D0- 1C 22 02 1C 20 22 1C 00 3E 08 08 08 08 08 08 00   .".. "..>.......
+04E0- 22 22 22 22 22 22 1C 00 22 22 22 14 14 08 08 00   """"""..""".....
+04F0- 22 22 22 2A 2A 2A 14 00 22 22 14 08 14 22 22 00   """***..""..."".
+0500- 22 22 14 08 08 08 08 00 3E 20 10 08 04 02 3E 00   ""......> ....>.
+0510- 3E 06 06 06 06 06 3E 00 02 02 04 08 10 20 20 00   >.....>......  .
+0520- 3E 30 30 30 30 30 3E 00 00 00 08 14 22 00 00 00   >00000>....."...
+0530- 00 00 00 00 00 00 00 7F 10 08 18 00 00 00 00 00   ................
+0540- 00 00 1C 20 3C 22 3C 00 02 02 1E 22 22 22 1E 00   ... <"<...."""..
+0550- 00 00 3C 02 02 02 3C 00 20 20 3C 22 22 22 3C 00   ..<...<.  <"""<.
+0560- 00 00 1C 22 3E 02 3C 00 18 24 04 1E 04 04 04 00   ...">.<..$......
+0570- 00 00 1C 22 22 3C 20 1C 02 02 1E 22 22 22 22 00   ...""< ...."""".
+0580- 08 00 0C 08 08 08 1C 00 10 00 18 10 10 10 12 0C   ................
+0590- 02 02 22 12 0C 12 22 00 0C 08 08 08 08 08 1C 00   .."...".........
+05A0- 00 00 36 2A 2A 2A 22 00 00 00 1E 22 22 22 22 00   ..6***"...."""".
+05B0- 00 00 1C 22 22 22 1C 00 00 00 1E 22 22 1E 02 02   ...""".....""...
+05C0- 00 00 3C 22 22 3C 20 20 00 00 3A 06 02 02 02 00   ..<""<  ..:.....
+05D0- 00 00 3C 02 1C 20 1E 00 04 04 1E 04 04 24 18 00   ..<.. .......$..
+05E0- 00 00 22 22 22 32 2C 00 00 00 22 22 22 14 08 00   .."""2,..."""...
+05F0- 00 00 22 22 2A 2A 36 00 00 00 22 14 08 14 22 00   ..""**6..."...".
+0600- 00 00 22 22 22 3C 20 1C 00 00 3E 10 08 04 3E 00   .."""< ...>...>.
+0610- 38 0C 0C 06 0C 0C 38 00 08 08 08 08 08 08 08 08   8.....8.........
+0620- 0E 18 18 30 18 18 0E 00 00 2C 1A 00 00 00 00 00   ...0.....,......
+0630- 7F 7F 7F 7F 7F 7F 7F 7F 32 32 64 45 68 49 6C 4D   ........22dEhIlM
+0640- 64 68 37 00 E3 F4 51 32 4C 35 50 1A 32 64 4C 50   dh7...Q2L5P.2dLP
+0650- 1E 32 4C 64 37 00 E2 48 37 01 E3 F4 EC 64 37 21   .2Ld7..H7....d7!
+0660- E8 EC 68 37 00 E3 EC 71 70 80 75 6C 37 27 E8 75   ..h7...qp.ul7'.u
+0670- 74 70 81 32 64 6C ED E9 CD 20 68 70 ED E9 CD 24   tp.2dl... hp...$
+0680- CC 20 CC 24 E5 CD 30 CC 24 36 E2 CD 28 CC 20 36   . .$..0.$6..(. 6
+0690- E2 CD 2C 6C 64 F9 36 EA 79 70 68 F9 36 EA 7D CC   ..,ld.6.yph.6.}.
+06A0- 20 CC 24 E4 36 EC 08 2A 01 64 68 74 05 06 CC 30    .$.6..*.dht...0
+06B0- CE 28 CD 35 FD 0A 08 CC 24 CE 28 4C 78 66 4C CC   .(.5....$.(LxfL.
+06C0- 30 CE 2C CD 35 FD 0A 08 CC 20 CE 2C 4C 7C 6A 4C   0.,.5.... .,L|jL
+06D0- 09 56 32 35 79 6C 7D 38 05 6C 37 01 F4 ED 37 01   .V25yl}8.l7...7.
+06E0- F6 75 01 64 68 78 7C 70 05 0C 78 7C F9 0A 27 7A   .u.dhx|p..x|..'z
+06F0- 2E 74 35 F9 0A 0A 37 00 78 F4 36 EC 76 4C 04 0C   .t5...7.x.6.vL..
+0700- 7E 3E 37 00 78 7C ED F4 36 EC 76 4C 01 64 68 78   ~>7.x|..6.vL.dhx
+0710- 7C 70 05 0C 04 54 01 64 68 78 7C 70 05 0C 32 6C   |p...T.dhx|p..2l
+0720- 35 90 71 6C 36 90 75 35 7D 35 79 01 64 78 EC 68   5.ql6.u5}5y.dx.h
+0730- 7C EC 6C 37 01 78 EC 70 7C F4 EC 90 05 06 35 70   |.l7.x.p|.....5p
+0740- 36 ED 7A 02 66 35 74 36 ED 7E 02 5D 32 64 37 04   6.z.f5t6.~.]2d7.
+0750- ED 37 21 E3 65 70 0A 30 37 21 6A 43 37 21 6E 43   .7!.ep.07!jC7!nC
+0760- 35 79 35 7D 64 78 EC 94 34 37 06 7C E2 E8 0A 0A   5y5}dx..47.|....
+0770- 01 68 7C EC 6C 78 EC 74 05 06 35 37 22 7E 02 64   .h|.lx.t..57"~.d
+0780- 35 37 22 7A 02 5C 04 2E 38 06 6A 54 37 02 6E 54   57"z.\..8.jT7.nT
+0790- 35 79 36 7D 64 78 EC 94 83 34 36 7C E3 E8 0A 0A   5y6}dx...46|....
+07A0- 01 68 7C EC 6C 78 EC 74 05 06 36 38 06 7E 02 64   .h|.lx.t..68.~.d
+07B0- 35 37 22 7A 02 5C 32 74 16 08 2E 01 76 AE 80 66   57"z.\2t....v..f
+07C0- AE 68 6C 70 05 0A 6C 0A 10 64 38 5F 37 02 F6 FA   .hlp..l..d8_7...
+07D0- 0A 05 35 65 36 6A 4C 04 0E 64 38 5F 38 06 F6 FA   ..5e6jL..d8_8...
+07E0- 0A 05 35 65 36 6A 4C 09 52 32 6C 35 FC 0A 22 01   ..5e6jL.R2l5..".
+07F0- 64 68 70 EC 74 05 06 01 64 68 70 ED 74 05 06 01   dhp.t...dhp.t...
+0800- 64 70 EC 68 74 05 06 01 64 70 ED 68 74 05 06 04   dp.ht...dp.ht...
+0810- 00 6C 70 FC 0A 2A 01 64 6C EC 68 70 EC 74 05 06   .lp..*.dl.hp.t..
+0820- 01 64 6C ED 68 70 EC 74 05 06 01 64 6C EC 68 70   .dl.hp.t...dl.hp
+0830- ED 74 05 06 01 64 6C ED 68 70 ED 74 05 06 04 00   .t...dl.hp.t....
+0840- 6C 70 F9 0A 80 50 01 64 6C EC 68 70 EC 74 05 06   lp...P.dl.hp.t..
+0850- 01 64 6C ED 68 70 EC 74 05 06 01 64 6C EC 68 70   .dl.hp.t...dl.hp
+0860- ED 74 05 06 01 64 6C ED 68 70 ED 74 05 06 01 64   .t...dl.hp.t...d
+0870- 70 EC 68 6C EC 74 05 06 01 64 70 ED 68 6C EC 74   p.hl.t...dp.hl.t
+0880- 05 06 01 64 70 EC 68 6C ED 74 05 06 01 64 70 ED   ...dp.hl.t...dp.
+0890- 68 6C ED 74 05 06 32 00 54 5F 4F 55 54 50 55 54   hl.t..2.T_OUTPUT
+08A0- 10 01 00 00 00 5F 49 4E 50 55 54 10 00 00 00 00   ....._INPUT.....
+08B0- 5F 48 49 47 48 10 01 00 00 00 5F 4F 4E 10 01 00   _HIGH....._ON...
+08C0- 00 00 5F 4C 4F 57 10 00 00 00 00 5F 4F 46 46 10   .._LOW....._OFF.
+08D0- 00 00 00 00 5F 45 4E 41 42 4C 45 10 01 00 00 00   ...._ENABLE.....
+08E0- 5F 44 49 53 41 42 4C 45 10 00 00 00 00 53 54 41   _DISABLE.....STA
+08F0- 52 54 00 53 54 4F 50 00 53 45 54 55 50 03 43 4C   RT.STOP.SETUP.CL
+0900- 45 41 52 00 43 4F 50 59 01 50 4C 4F 54 50 49 58   EAR.COPY.PLOTPIX
+0910- 45 4C 03 50 4C 4F 54 4C 49 4E 45 05 50 4C 4F 54   EL.PLOTLINE.PLOT
+0920- 43 49 52 43 4C 45 04 50 4C 4F 54 53 50 52 49 54   CIRCLE.PLOTSPRIT
+0930- 45 03 50 4C 4F 54 43 48 41 52 05 50 4C 4F 54 54   E.PLOTCHAR.PLOTT
+0940- 45 58 54 05                                       EXT.
+**************************************
+
+  8-Bit graphics driver Ver. 00.0
+
+  Timothy D. Swieter, E.I.
+  www.brilldea.com
+
+  Copyright (c) 2008 Timothy D. Swieter, E.I.
+  See end of file for terms of use. 
+
+  Updated: March 18, 2008
+
+Description:
+      This program is an 8-bit graphics driver. 
+
+Reference:
+      Parallax "Graphics.spin"
+      Game Programming for the Propeller Powered Hydra by Andre LaMothe
+      uOLED-96-PROP_V4.spin
+      Parallax Forum (Paul Sr. Posts and others)
+
+Revision Notes:
+ 0.0 Begin coding SPIN routines
+
+
+TO DO:
+ - Make a fill type of command
+ - Write engine and functions in ASM (NEED MORE SPEED!) (use Parallax Graphics as "template")
+ - Add clipping of image when rendering into the video memory
+
+
+
+Object "Brilldea-8bitGraphics-Driver-Ver000" Interface:
+
+PUB  start : 
+PUB  stop
+PUB  setup(_xtiles, _ytiles, _baseptr)
+PUB  clear
+PUB  copy(_destptr)
+PUB  plotPixel(_x0, _y0, _color)
+PUB  plotLine(_x0, _y0, _x1, _y1, _color)
+PUB  plotCircle(_x0, _y0, _radius, _color)
+PUB  plotSprite(_x0, _y0, _spritePTR)
+PUB  plotChar(_char, _xC, _yC, _font, _color)
+PUB  plotText(_xC, _yC, _font, _color, _str)
+
+Program:  549 Longs
+Variable: 5 Longs
+
+_____________
+PUB  start : 
+
+ Start the ASM display driver for the graphics display
+ returns cog ID (1-8) if good or 0 if no good
+ remember to run setup to initialize the display with the proper data
+
+_________
+PUB  stop
+
+ Stops ASM graphics driver - frees a cog
+
+______________________________________
+PUB  setup(_xtiles, _ytiles, _baseptr)
+
+ Setup the bitmap parameters for the graphics driver, must be run
+
+  _xtiles    - number of x tiles (tiles are 4 x 4 pixels each because 8-bits x 4 pixes = long)
+  _ytiles    - number of y tilesl
+  _baseptr   - base address of bitmap
+
+__________
+PUB  clear
+
+ Clear bitmap (write zeros to all pixels)
+
+___________________
+PUB  copy(_destptr)
+
+ Copy bitmap to new location for use as double-buffered display (flicker-free)
+
+  _destptr   - base address of destination bitmap
+
+________________________________
+PUB  plotPixel(_x0, _y0, _color)
+
+ Plot at pixel at x, y, with the appropriate 8-bit color
+
+  _x         - coordinate of the pixel
+  _y         - coordinate of the pixel
+  _color     - 8-bit color value (RRRGGGBB)
+
+_________________________________________
+PUB  plotLine(_x0, _y0, _x1, _y1, _color)
+
+ Plot a line from _x0,_y0 to _x1,_y1 with the appropriate 8-bit color
+
+  _x0, _y0   - coordinate of the start pixel
+  _x1, _y1   - coordinate of the end pixel
+  _color     - 8-bit color value (RRRGGGBB)
+
+  Based on routine from Phil on Parallax Forum
+
+__________________________________________
+PUB  plotCircle(_x0, _y0, _radius, _color)
+
+ Plot a circle with center _x0,_y0 and radius _radius with the appropriate 8-bit color
+
+  _x0, _y0   - coordinate of the center of the circle
+  _radius    - radius, in pixels, of the circle
+  _color     - 8-bit color value (RRRGGGBB)
+
+  Based on routines from Paul Sr. on Parallax Forum
+
+_____________________________________
+PUB  plotSprite(_x0, _y0, _spritePTR)
+
+ Plot a pixel sprite into the video memory.
+
+  _x0, _y0   - coordinate of the center of the sprite
+  _spritePTR - pointer to pixel sprite memory location
+    
+  long
+  byte xpixels, ypixels, xorigin, yorigin
+  long %RRRGGGBB, %RRRGGGBB, %RRRGGGBB, %RRRGGGBB
+  long %RRRGGGBB, %RRRGGGBB, %RRRGGGBB, %RRRGGGBB
+  long %RRRGGGBB, %RRRGGGBB, %RRRGGGBB, %RRRGGGBB
+  long %RRRGGGBB, %RRRGGGBB, %RRRGGGBB, %RRRGGGBB
+  .... 
+
+_____________________________________________
+PUB  plotChar(_char, _xC, _yC, _font, _color)
+
+ Plot a single character into the video memory.
+
+  _char      - The character
+  _xC        - Text column (0-11 for 8x8 font, 0-15 for 5x7 font)
+  _yC        - Text row (0-7 for 8x8 and 5x7 font)
+  _font      - The font, if 1 then 8x8, else 5x7
+  _color     - 8-bit color value (RRRGGGBB)
+
+  Based on routines from 4D System uOLED driver    
+
+____________________________________________
+PUB  plotText(_xC, _yC, _font, _color, _str)
+
+ Plot a string of characters into the video memory.
+
+  _xC        - Text column (0-11 for 8x8 font, 0-15 for 5x7 font)
+  _yC        - Text row (0-7 for 8x8 and 5x7 font)
+  _font      - The font, if 1 then 8x8, else 5x7
+  _color     - 8-bit color value (RRRGGGBB)
+  _str       - String of characters
+
+  Based on routines from 4D System uOLED driver
+ helps to draw a circle on the screen, used with plotcircle
+ Based on routiness from Paul Sr. on Parallax Forum
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                  ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ë 
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareë
+ëis furnished to do so, subject to the following conditions:                                                                   ë
+ë                                                                                                                              ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.ë
+ë                                                                                                                              ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

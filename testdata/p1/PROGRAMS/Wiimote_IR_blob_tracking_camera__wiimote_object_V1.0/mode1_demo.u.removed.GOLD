@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+wiicamera.getsize
+wiicamera.getxmin
+wiicamera.getymin
+wiicamera.getxmax
+wiicamera.getymax
+wiicamera.getintensity
+TV_Text.stop
+TV_Text.hex
+TV_Text.bin
+---------------
+    9 methods removed
+    0 objects removed
+  252 bytes saved
+--------------------------

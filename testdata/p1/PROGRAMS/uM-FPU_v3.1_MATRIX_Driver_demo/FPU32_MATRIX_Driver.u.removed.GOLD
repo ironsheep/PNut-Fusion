@@ -1,0 +1,55 @@
+Unused Method Elimination:
+Unused Methods:
+FPU32_MATRIX_Driver.Matrix_Put
+FPU32_MATRIX_Driver.Matrix_Get
+FPU32_MATRIX_Driver.Matrix_LongToFloat
+FPU32_MATRIX_Driver.Matrix_Copy
+FPU32_MATRIX_Driver.Matrix_EQ
+FPU32_MATRIX_Driver.Matrix_Identity
+FPU32_MATRIX_Driver.Matrix_Diagonal
+FPU32_MATRIX_Driver.Matrix_Transpose
+FPU32_MATRIX_Driver.Matrix_Max
+FPU32_MATRIX_Driver.Matrix_Min
+FPU32_MATRIX_Driver.Matrix_Add
+FPU32_MATRIX_Driver.Matrix_Subtract
+FPU32_MATRIX_Driver.Matrix_Multiply
+FPU32_MATRIX_Driver.Matrix_ScalarMultiply
+FPU32_MATRIX_Driver.Matrix_InvertSmall
+FPU32_MATRIX_Driver.Matrix_Invert
+FPU32_MATRIX_Driver.Matrix_Eigen
+FPU32_MATRIX_Driver.Matrix_SVD
+FPU32_MATRIX_Driver.Vector_CrossProduct
+FPU32_MATRIX_Driver.Vector_Norm
+FPU32_MATRIX_Driver.Vector_Unitize
+FPU32_MATRIX_Driver.Rnd_Float_UnifDist
+FPU32_MATRIX_Driver.Rnd_Float_NormDist
+FPU32_MATRIX_Driver.Rnd_Long_UnifDist
+FPU32_MATRIX_Driver.F32_EQ
+FPU32_MATRIX_Driver.F32_GT
+FPU32_MATRIX_Driver.F32_INV
+FPU32_MATRIX_Driver.Reset
+FPU32_MATRIX_Driver.CheckReady
+FPU32_MATRIX_Driver.Wait
+FPU32_MATRIX_Driver.ReadSyncChar
+FPU32_MATRIX_Driver.ReadInterVar
+FPU32_MATRIX_Driver.ReadRaFloatAsStr
+FPU32_MATRIX_Driver.ReadRaLongAsStr
+FPU32_MATRIX_Driver.WriteCmd
+FPU32_MATRIX_Driver.WriteCmdByte
+FPU32_MATRIX_Driver.WriteCmd2Bytes
+FPU32_MATRIX_Driver.WriteCmd3Bytes
+FPU32_MATRIX_Driver.WriteCmd4Bytes
+FPU32_MATRIX_Driver.WriteCmdLong
+FPU32_MATRIX_Driver.WriteCmdRnLong
+FPU32_MATRIX_Driver.WriteCmdCntLongs
+FPU32_MATRIX_Driver.WriteCmdStr
+FPU32_MATRIX_Driver.ReadByte
+FPU32_MATRIX_Driver.ReadReg
+FPU32_MATRIX_Driver.ReadRegs
+FPU32_MATRIX_Driver.ReadStr
+FPU32_MATRIX_Driver.DoCommand
+---------------
+   48 methods removed
+    0 objects removed
+ 5492 bytes saved
+--------------------------

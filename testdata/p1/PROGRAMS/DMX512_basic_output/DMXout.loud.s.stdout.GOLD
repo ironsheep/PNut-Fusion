@@ -1,0 +1,7 @@
+CON, PacketSize, 513
+PARAM, start, TransmitPin, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PARAM, write, Channel, 2, 0
+PARAM, write, Value, 2, 1
+PUB, write, 2, 2

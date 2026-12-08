@@ -1,0 +1,15 @@
+PARAM, start, rxpin, 0, 0
+PARAM, start, txpin, 0, 1
+PARAM, start, mode, 0, 2
+PARAM, start, baudrate, 0, 3
+PARAM, start, ctspin, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0
+PUB, rxcheck, 2, 0
+PARAM, rxtime, ms, 3, 0
+PUB, rxtime, 3, 1
+PUB, rx, 4, 0
+PARAM, tx, txbyte, 5, 0
+PUB, tx, 5, 1
+PARAM, str, stringptr, 6, 0
+PUB, str, 6, 1

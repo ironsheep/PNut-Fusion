@@ -1,0 +1,5 @@
+PARAM, start, duty, 0, 0
+PARAM, start, pin_ar, 0, 1
+PARAM, start, freq_ar, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0

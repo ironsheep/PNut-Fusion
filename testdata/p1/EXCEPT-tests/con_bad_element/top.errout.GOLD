@@ -1,0 +1,4 @@
+top.spin(2:3) : error : Expected a unique constant name or "#"
+Line:
+  long x = 1
+Offending Item: long

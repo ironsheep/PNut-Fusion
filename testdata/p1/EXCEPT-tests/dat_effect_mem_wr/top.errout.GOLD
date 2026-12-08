@@ -1,0 +1,4 @@
+top.spin(5:22) : error : Memory instructions cannot use WR/NR
+Line:
+        rdlong  a, b nr
+Offending Item: nr

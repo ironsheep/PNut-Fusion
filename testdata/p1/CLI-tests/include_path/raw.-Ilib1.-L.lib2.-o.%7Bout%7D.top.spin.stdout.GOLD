@@ -1,0 +1,7 @@
+Compiling...
+top.spin
+|-inc_only.spin
+  |-deep.spin
+|-both.spin
+Done.
+Program size is 88 bytes

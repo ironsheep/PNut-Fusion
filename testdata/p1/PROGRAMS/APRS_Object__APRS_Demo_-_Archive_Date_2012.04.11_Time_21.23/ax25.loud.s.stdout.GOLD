@@ -1,0 +1,50 @@
+CON, BUFSIZE, 128
+CON, BUFMAX, 127
+CON, NONE, -2147483648
+CON, LVL0, 7
+CON, LVL1, 8
+CON, LVL2, 9
+CON, LVL3, 10
+CON, LVL4, 11
+CON, LVL5, 12
+CON, LVL6, 13
+CON, LVL7, 14
+CON, LVL8, 15
+CON, AUTOXR, 16
+CON, STSPAR, 8
+CON, STSAUT, 4
+CON, STSXMT, 2
+CON, STSRCV, 1
+CON, INPBIT, 1
+PARAM, start_simple, rcvpin, 0, 0
+PARAM, start_simple, xmtpin, 0, 1
+PARAM, start_simple, pttpin, 0, 2
+PARAM, start_simple, mode, 0, 3
+PUB, start_simple, 0, 4
+PARAM, start_explicit, rcvmask, 1, 0
+PARAM, start_explicit, rfbmask, 1, 1
+PARAM, start_explicit, rhimask, 1, 2
+PARAM, start_explicit, rlomask, 1, 3
+PARAM, start_explicit, xmtmask, 1, 4
+PARAM, start_explicit, xhimask, 1, 5
+PARAM, start_explicit, xlomask, 1, 6
+PARAM, start_explicit, shimask, 1, 7
+PARAM, start_explicit, slomask, 1, 8
+PARAM, start_explicit, mode, 1, 9
+PUB, start_explicit, 1, 10
+PUB, stop, 2, 0
+PARAM, outstr, stringaddr, 3, 0
+PUB, outstr, 3, 1
+PARAM, out, char, 4, 0
+PUB, out, 4, 1
+PUB, outchars, 5, 0
+PUB, transmit, 6, 0
+PUB, standby, 7, 0
+PARAM, createPacketRaw, RawArray, 8, 0
+PARAM, createPacketRaw, length, 8, 1
+PUB, createPacketRaw, 8, 2
+PARAM, createPacket, datafield, 9, 0
+PARAM, createPacket, nopath, 9, 1
+PUB, createPacket, 9, 2
+PUB, sendPacket, 10, 0
+PUB, ComputeCRC, 11, 0

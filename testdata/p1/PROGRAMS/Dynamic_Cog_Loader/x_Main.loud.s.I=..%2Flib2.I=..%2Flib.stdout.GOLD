@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, RxPin, 31
+CON, TxPin, 30
+CON, BaudRate, 19200
+CON, I2C_SDA, 29
+CON, I2C_SCL, 28
+PUB, Init, 0, 0

@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+Max7219_8x8_ColumnWise.WriteMessage
+Max7219_8x8_ColumnWise.writeChar
+Max7219_8x8_ColumnWise.WriteArray
+Max7219_8x8_ColumnWise.SetDelay
+Max7219_8x8_ColumnWise.SetBright
+---------------
+    5 methods removed
+    0 objects removed
+  176 bytes saved
+--------------------------

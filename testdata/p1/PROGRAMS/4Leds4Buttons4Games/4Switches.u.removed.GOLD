@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+4Switches.wait
+4Switches.waitTimed
+4Switches.read
+4Switches.location
+4Switches.binaryValue
+4Switches.pushTime
+---------------
+    6 methods removed
+    0 objects removed
+  204 bytes saved
+--------------------------

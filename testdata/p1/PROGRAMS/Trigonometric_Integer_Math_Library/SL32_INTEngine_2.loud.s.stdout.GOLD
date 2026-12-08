@@ -1,0 +1,31 @@
+PARAM, sin, angle, 0, 0
+PARAM, sin, radius, 0, 1
+PUB, sin, 0, 2
+PARAM, cos, angle, 1, 0
+PARAM, cos, radius, 1, 1
+PUB, cos, 1, 2
+PARAM, tan, angle, 2, 0
+PARAM, tan, radius, 2, 1
+PUB, tan, 2, 2
+PARAM, arcSin, yLength, 3, 0
+PARAM, arcSin, radius, 3, 1
+PUB, arcSin, 3, 2
+PARAM, arcCos, xLength, 4, 0
+PARAM, arcCos, radius, 4, 1
+PUB, arcCos, 4, 2
+PARAM, arcTan, yLength, 5, 0
+PARAM, arcTan, xLength, 5, 1
+PUB, arcTan, 5, 2
+PARAM, polarAngle, yLength, 6, 0
+PARAM, polarAngle, xLength, 6, 1
+PUB, polarAngle, 6, 2
+PARAM, polarRadius, yLength, 7, 0
+PARAM, polarRadius, xLength, 7, 1
+PUB, polarRadius, 7, 2
+PARAM, power, base, 8, 0
+PARAM, power, exponent, 8, 1
+PUB, power, 8, 2
+PARAM, random, seedValue, 9, 0
+PARAM, random, maxValue, 9, 1
+PARAM, random, minValue, 9, 2
+PUB, random, 9, 3

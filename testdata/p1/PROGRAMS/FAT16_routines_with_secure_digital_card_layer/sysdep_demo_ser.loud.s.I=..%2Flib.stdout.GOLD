@@ -1,0 +1,20 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, sd_DO, 0
+CON, sd_CLK, 1
+CON, sd_DI, 2
+CON, sd_CS, 3
+PUB, start, 0, 0
+PUB, rx, 1, 0
+PARAM, rxtime, t, 2, 0
+PUB, rxtime, 2, 1
+PUB, rxcheck, 3, 0
+PARAM, tx, a, 4, 0
+PUB, tx, 4, 1
+PARAM, str, a, 5, 0
+PUB, str, 5, 1
+PARAM, dec, a, 6, 0
+PUB, dec, 6, 1
+PARAM, hex, a, 7, 0
+PARAM, hex, d, 7, 1
+PUB, hex, 7, 2

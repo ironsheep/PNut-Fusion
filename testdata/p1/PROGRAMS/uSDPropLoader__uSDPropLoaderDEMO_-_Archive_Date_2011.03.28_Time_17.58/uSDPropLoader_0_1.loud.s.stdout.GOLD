@@ -1,0 +1,26 @@
+CON, ErrorConnect, 1
+CON, ErrorVersion, 2
+CON, ErrorChecksum, 3
+CON, ErrorProgram, 4
+CON, ErrorVerify, 5
+CON, Shutdown, 0
+CON, LoadRun, 1
+CON, ProgramShutdown, 2
+CON, ProgramRun, 3
+PARAM, Start, DOPin, 0, 0
+PARAM, Start, CLKPin, 0, 1
+PARAM, Start, DIPin, 0, 2
+PARAM, Start, CSPin, 0, 3
+PARAM, Start, WPPin, 0, 4
+PARAM, Start, CDPin, 0, 5
+PARAM, Start, _rtc_DAT, 0, 6
+PARAM, Start, _rtc_CLK, 0, 7
+PUB, Start, 0, 8
+PUB, Stop, 1, 0
+PARAM, Connect, PinRESn, 2, 0
+PARAM, Connect, PinP31, 2, 1
+PARAM, Connect, PinP30, 2, 2
+PARAM, Connect, Version, 2, 3
+PARAM, Connect, Command, 2, 4
+PARAM, Connect, fileNameStrPtr, 2, 5
+PUB, Connect, 2, 6

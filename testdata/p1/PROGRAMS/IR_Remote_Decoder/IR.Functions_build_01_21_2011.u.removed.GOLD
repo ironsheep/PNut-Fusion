@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Objects:
+Synth
+Unused Methods:
+IR.Functions_build_01_21_2011.start
+IR.Functions_build_01_21_2011.initialize
+IR.Functions_build_01_21_2011.GetBitCount
+IR.Functions_build_01_21_2011.IR_Ready
+IR.Functions_build_01_21_2011.ResolveData
+IR.Functions_build_01_21_2011.GetIRCode
+IR.Functions_build_01_21_2011.GetBitPattern
+IR.Functions_build_01_21_2011.Num2HexString
+IR.Functions_build_01_21_2011.HexString2Num
+IR.Functions_build_01_21_2011.BinString2Num
+IR.Functions_build_01_21_2011.PatternCheck
+IR.Functions_build_01_21_2011.SendCode
+---------------
+   12 methods removed
+    1 objects removed
+  904 bytes saved
+--------------------------

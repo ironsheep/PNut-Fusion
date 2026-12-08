@@ -1,0 +1,7 @@
+CON, _1uS, 1000000
+CON, ZonePeriod, 5000
+PUB, Start, 0, 0
+PARAM, Set, Pin, 1, 0
+PARAM, Set, Width, 1, 1
+PUB, Set, 1, 2
+PUB, stop, 2, 0

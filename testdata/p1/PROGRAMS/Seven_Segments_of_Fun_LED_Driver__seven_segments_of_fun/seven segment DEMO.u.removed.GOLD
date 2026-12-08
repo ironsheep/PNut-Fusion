@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+seven_segments_of_fun.printFrom
+seven_segments_of_fun.printAt
+seven_segments_of_fun.reverseScroll
+seven_segments_of_fun.hexWord
+seven_segments_of_fun.poke
+seven_segments_of_fun.getDisplay
+seven_segments_of_fun.getBuffer
+seven_segments_of_fun.smartBright
+seven_segments_of_fun.normalBright
+seven_segments_of_fun.CommonAnode
+seven_segments_of_fun.DigitPolarity
+seven_segments_of_fun.redefine
+seven_segments_of_fun.dimmer
+seven_segments_of_fun.superStart
+seven_segments_of_fun.delay
+seven_segments_of_fun.bufferLength
+---------------
+   16 methods removed
+    0 objects removed
+  356 bytes saved
+--------------------------

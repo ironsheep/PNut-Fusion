@@ -1,0 +1,19 @@
+Compiling...
+top.spin
+Done.
+Program size is 32 bytes
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: C
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: A
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: B
+
+Distilled longs: 0
+
+OBJ bytes: 44
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 10 00 10 00 02 00 08 00 00 00 36 37 02 EC   ............67..
+0010- 33 32 00 00 1B 43 10 07 00 00 00 4D 41 49 4E 00   32...C.....MAIN.
+0020- 41 10 01 00 00 00 42 10 08 00 00 00               A.....B.....

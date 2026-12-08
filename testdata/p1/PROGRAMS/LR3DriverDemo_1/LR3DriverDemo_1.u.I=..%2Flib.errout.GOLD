@@ -1,0 +1,4 @@
+Servo32v7.spin(113:62) : error : Expected a constant name
+Line:
+         ServoData[Pin] := ((clkfreq / _1uS * S_Width)/SERVO#CoreSpeed)*SERVO#CoreSpeed
+Offending Item: CoreSpeed

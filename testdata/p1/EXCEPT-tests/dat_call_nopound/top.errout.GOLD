@@ -1,0 +1,4 @@
+top.spin(5:17) : error : Expected "#"
+Line:
+        call    lab
+Offending Item: lab

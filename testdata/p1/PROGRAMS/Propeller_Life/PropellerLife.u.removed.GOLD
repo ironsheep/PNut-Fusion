@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+mouse.present
+mouse.buttons
+mouse.abs_x
+mouse.abs_y
+mouse.abs_z
+mouse.delta_reset
+mouse.delta_z
+mouse.bound_preset
+mouse.bound_z
+---------------
+    9 methods removed
+    0 objects removed
+  108 bytes saved
+--------------------------

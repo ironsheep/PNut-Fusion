@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+4LEDS.config
+4LEDS.on
+4LEDS.off
+4LEDS.flash
+4LEDS.sweep
+4LEDS.side2side
+4LEDS.join_part
+4LEDS.dance
+4LEDS.playInvert
+4LEDS.show
+4LEDS.showTimed
+4LEDS.showBackward
+---------------
+   12 methods removed
+    0 objects removed
+  284 bytes saved
+--------------------------

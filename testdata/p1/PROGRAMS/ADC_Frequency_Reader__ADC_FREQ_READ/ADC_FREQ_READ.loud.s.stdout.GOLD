@@ -1,0 +1,10 @@
+PARAM, getfreq, DTPin, 0, 0
+PARAM, getfreq, INPin, 0, 1
+PARAM, getfreq, ClkPin, 0, 2
+PARAM, getfreq, RSPin, 0, 3
+PARAM, getfreq, bitcount, 0, 4
+PARAM, getfreq, value, 0, 5
+PUB, getfreq, 0, 6
+PUB, getmax, 1, 0
+PUB, getmin, 2, 0
+PUB, getsamples, 3, 0

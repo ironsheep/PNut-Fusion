@@ -1,0 +1,36 @@
+Unused Method Elimination:
+Unused Objects:
+Paul_StandardLibrary
+Unused Methods:
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+Paul_USBdrive.checkErrorCode
+Paul_USBdrive.getErrorMessage
+Paul_USBdrive.OpenForWrite
+Paul_USBdrive.OpenForRead
+Paul_USBdrive.Close
+Paul_USBdrive.DeleteFile
+Paul_USBdrive.Write
+Paul_USBdrive.WriteLine
+Paul_USBdrive.Read
+Paul_USBdrive.ReadFile
+Paul_USBdrive.Seek
+Paul_USBdrive.MakeDir
+Paul_USBdrive.CD
+Paul_USBdrive.CDup
+Paul_USBdrive.DLD
+Paul_USBdrive.filesize
+Paul_USBdrive.Rename
+Paul_USBdrive.FreeSpace4
+Paul_USBdrive.Sleep
+Paul_USBdrive.Wake
+Paul_USBdrive.powerDown
+Paul_USBdrive.setBaudRate
+Paul_USBdrive.WaitForCR
+Paul_USBdrive.waitForSpace
+---------------
+   27 methods removed
+    1 objects removed
+ 2860 bytes saved
+--------------------------

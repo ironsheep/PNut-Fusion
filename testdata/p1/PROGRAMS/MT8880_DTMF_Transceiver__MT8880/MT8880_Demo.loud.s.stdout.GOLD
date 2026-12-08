@@ -1,0 +1,13 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CS, 22
+CON, RW, 21
+CON, RS, 20
+CON, OE, 15
+CON, D0, 16
+CON, D1, 17
+CON, D2, 18
+CON, D3, 19
+CON, LED, 6
+PUB, Main, 0, 0
+PUB, CheckDTMF, 1, 0

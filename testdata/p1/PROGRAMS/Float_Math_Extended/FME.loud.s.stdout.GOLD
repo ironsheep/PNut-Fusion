@@ -1,0 +1,95 @@
+CON, nan_con_mask, 2139095040
+CON, plus_inf, 2139095040
+CON, minus_inf, -8388608
+CON, nan_con, 2147483647
+CONF, lfsr_scale, 0.000000
+CON, mantissa_one, 536870912
+CONF, log_base2_baseE, 0.693147
+CONF, log_base2_base10, 0.301030
+CONF, exp_base2_baseE, 1.442695
+CONF, exp_base2_base10, 3.321928
+CON, cordic_precision, 23
+CONF, rad_to_subcor, 1335088.375000
+CON, trig_vector_bits, 29
+CON, trig_vector_int, 536870912
+CONF, trig_vector_float, 536870912.000000
+CONF, cordic_to_rad, 0.000000
+CON, Mask29, 536870911
+PARAM, seed, intA, 0, 0
+PARAM, seed, intB, 0, 1
+PUB, seed, 0, 2
+PUB, random, 1, 0
+PARAM, isNaN, singleA, 2, 0
+PUB, isNaN, 2, 1
+PARAM, isInf, singleA, 3, 0
+PUB, isInf, 3, 1
+PARAM, Fcmp, singleA, 4, 0
+PARAM, Fcmp, singleB, 4, 1
+PUB, Fcmp, 4, 2
+PARAM, exp, singleA, 5, 0
+PUB, exp, 5, 1
+PARAM, exp10, singleA, 6, 0
+PUB, exp10, 6, 1
+PARAM, pow, singleA, 7, 0
+PARAM, pow, singleB, 7, 1
+PUB, pow, 7, 2
+PARAM, log, singleA, 8, 0
+PUB, log, 8, 1
+PARAM, log10, singleA, 9, 0
+PUB, log10, 9, 1
+PARAM, logB, singleA, 10, 0
+PARAM, logB, singleB, 10, 1
+PUB, logB, 10, 2
+PARAM, log2, singleA, 11, 0
+PUB, log2, 11, 1
+PARAM, exp2, singleA, 12, 0
+PUB, exp2, 12, 1
+PARAM, sin, singleA, 13, 0
+PUB, sin, 13, 1
+PARAM, cos, singleA, 14, 0
+PUB, cos, 14, 1
+PARAM, tan, singleA, 15, 0
+PUB, tan, 15, 1
+PARAM, atan2, singleA, 16, 0
+PARAM, atan2, singleB, 16, 1
+PUB, atan2, 16, 2
+PARAM, atan, singleA, 17, 0
+PUB, atan, 17, 1
+PARAM, asin, SingleA, 18, 0
+PUB, asin, 18, 1
+PARAM, acos, SingleA, 19, 0
+PUB, acos, 19, 1
+PARAM, cordic, ptr, 20, 0
+PARAM, cordic, mode, 20, 1
+PUB, cordic, 20, 2
+PARAM, FFloat, integer, 21, 0
+PUB, FFloat, 21, 1
+PARAM, FRound, single, 22, 0
+PUB, FRound, 22, 1
+PARAM, FTrunc, single, 23, 0
+PUB, FTrunc, 23, 1
+PARAM, frac, singleA, 24, 0
+PUB, frac, 24, 1
+PARAM, FNeg, singleA, 25, 0
+PUB, FNeg, 25, 1
+PARAM, FAbs, singleA, 26, 0
+PUB, FAbs, 26, 1
+PARAM, FAbsNeg, singleA, 27, 0
+PUB, FAbsNeg, 27, 1
+PARAM, FSqr, singleA, 28, 0
+PUB, FSqr, 28, 1
+PARAM, FAdd, singleA, 29, 0
+PARAM, FAdd, singleB, 29, 1
+PUB, FAdd, 29, 2
+PARAM, FSub, singleA, 30, 0
+PARAM, FSub, singleB, 30, 1
+PUB, FSub, 30, 2
+PARAM, FMul, singleA, 31, 0
+PARAM, FMul, singleB, 31, 1
+PUB, FMul, 31, 2
+PARAM, FDiv, singleA, 32, 0
+PARAM, FDiv, singleB, 32, 1
+PUB, FDiv, 32, 2
+PARAM, FMod, singleA, 33, 0
+PARAM, FMod, singleB, 33, 1
+PUB, FMod, 33, 2

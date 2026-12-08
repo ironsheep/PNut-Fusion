@@ -1,0 +1,53 @@
+CON, _CLKMODE, 2
+PARAM, start, sc, 0, 0
+PUB, start, 0, 1
+PUB, Init, 1, 0
+PARAM, Scroll, ssl, 2, 0
+PARAM, Scroll, ssh, 2, 1
+PUB, Scroll, 2, 2
+PARAM, CharsPerLine, chars, 3, 0
+PUB, CharsPerLine, 3, 1
+PARAM, ColorMode, colormodep, 4, 0
+PUB, ColorMode, 4, 1
+PARAM, SetColors, scb, 5, 0
+PARAM, SetColors, scf, 5, 1
+PUB, SetColors, 5, 2
+PARAM, Interlace, im, 6, 0
+PUB, Interlace, 6, 1
+PARAM, ClearText, ct, 7, 0
+PUB, ClearText, 7, 1
+PARAM, ClearColors, cb, 8, 0
+PARAM, ClearColors, cc, 8, 1
+PUB, ClearColors, 8, 2
+PARAM, SetColorCell, ccx, 9, 0
+PARAM, SetColorCell, ccy, 9, 1
+PARAM, SetColorCell, cb, 9, 2
+PARAM, SetColorCell, cc, 9, 3
+PUB, SetColorCell, 9, 4
+PARAM, SetTextAt, stx, 10, 0
+PARAM, SetTextAt, sty, 10, 1
+PARAM, SetTextAt, stch, 10, 2
+PUB, SetTextAt, 10, 3
+PARAM, Redefine, rchar, 11, 0
+PARAM, Redefine, r1, 11, 1
+PARAM, Redefine, r2, 11, 2
+PARAM, Redefine, r3, 11, 3
+PARAM, Redefine, r4, 11, 4
+PARAM, Redefine, r5, 11, 5
+PARAM, Redefine, r6, 11, 6
+PARAM, Redefine, r7, 11, 7
+PARAM, Redefine, r8, 11, 8
+PUB, Redefine, 11, 9
+PARAM, RedefineDat, rdchar, 12, 0
+PARAM, RedefineDat, rddat, 12, 1
+PUB, RedefineDat, 12, 2
+PARAM, PrintStringAt, psx, 13, 0
+PARAM, PrintStringAt, psy, 13, 1
+PARAM, PrintStringAt, str, 13, 2
+PUB, PrintStringAt, 13, 3
+PARAM, PrintChar, char, 14, 0
+PUB, PrintChar, 14, 1
+PARAM, PrintString, str, 15, 0
+PUB, PrintString, 15, 1
+PARAM, PrintDec, value, 16, 0
+PUB, PrintDec, 16, 1

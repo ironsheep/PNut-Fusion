@@ -1,0 +1,42 @@
+Unused Method Elimination:
+Unused Methods:
+FPU32_ARITH_Driver.L32_To_F32
+FPU32_ARITH_Driver.F32_To_L32
+FPU32_ARITH_Driver.F32_To_STR
+FPU32_ARITH_Driver.L32_To_STR
+FPU32_ARITH_Driver.STR_To_F32
+FPU32_ARITH_Driver.STR_To_L32
+FPU32_ARITH_Driver.F32_EQ
+FPU32_ARITH_Driver.F32_GT
+FPU32_ARITH_Driver.F32_NEG
+FPU32_ARITH_Driver.F32_INV
+FPU32_ARITH_Driver.F32_ADD
+FPU32_ARITH_Driver.F32_SUB
+FPU32_ARITH_Driver.F32_MUL
+FPU32_ARITH_Driver.F32_DIV
+FPU32_ARITH_Driver.Reset
+FPU32_ARITH_Driver.CheckReady
+FPU32_ARITH_Driver.Wait
+FPU32_ARITH_Driver.ReadSyncChar
+FPU32_ARITH_Driver.ReadInterVar
+FPU32_ARITH_Driver.ReadRaFloatAsStr
+FPU32_ARITH_Driver.ReadRaLongAsStr
+FPU32_ARITH_Driver.WriteCmd
+FPU32_ARITH_Driver.WriteCmdByte
+FPU32_ARITH_Driver.WriteCmd2Bytes
+FPU32_ARITH_Driver.WriteCmd3Bytes
+FPU32_ARITH_Driver.WriteCmd4Bytes
+FPU32_ARITH_Driver.WriteCmdLong
+FPU32_ARITH_Driver.WriteCmdRnLong
+FPU32_ARITH_Driver.WriteCmdCntLongs
+FPU32_ARITH_Driver.WriteCmdStr
+FPU32_ARITH_Driver.ReadByte
+FPU32_ARITH_Driver.ReadReg
+FPU32_ARITH_Driver.ReadRegs
+FPU32_ARITH_Driver.ReadStr
+FPU32_ARITH_Driver.DoCommand
+---------------
+   35 methods removed
+    0 objects removed
+  896 bytes saved
+--------------------------

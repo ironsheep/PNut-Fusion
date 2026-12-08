@@ -1,0 +1,30 @@
+CON, RFCOMM_CHANNEL, 3
+PUB, start, 0, 0
+PARAM, Char, bytechr, 1, 0
+PUB, Char, 1, 1
+PARAM, Chars, bytechr, 2, 0
+PARAM, Chars, count, 2, 1
+PUB, Chars, 2, 2
+PUB, CharIn, 3, 0
+PARAM, Str, stringptr, 4, 0
+PUB, Str, 4, 1
+PARAM, StrIn, stringptr, 5, 0
+PUB, StrIn, 5, 1
+PARAM, StrInMax, stringptr, 6, 0
+PARAM, StrInMax, maxcount, 6, 1
+PUB, StrInMax, 6, 2
+PARAM, Dec, value, 7, 0
+PUB, Dec, 7, 1
+PARAM, Bin, value, 8, 0
+PARAM, Bin, digits, 8, 1
+PUB, Bin, 8, 2
+PARAM, Hex, value, 9, 0
+PARAM, Hex, digits, 9, 1
+PUB, Hex, 9, 2
+PUB, CharCount, 10, 0
+PUB, RxDiscard, 11, 0
+PUB, RxCheck, 12, 0
+PARAM, tx, c, 13, 0
+PUB, tx, 13, 1
+PUB, rx, 14, 0
+PUB, rxFlush, 15, 0

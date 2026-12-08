@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+Winbond_Driver_C3.setVideo
+Winbond_Driver_C3.flashSize
+Winbond_Driver_C3.GetADC
+Winbond_Driver_C3.readSRAM
+Winbond_Driver_C3.writeSRAM
+Winbond_Driver_C3.writeData
+Winbond_Driver_C3.eraseData
+Winbond_Driver_C3.initFile
+Winbond_Driver_C3.firstFile
+Winbond_Driver_C3.nextFile
+Winbond_Driver_C3.openFile
+Winbond_Driver_C3.eraseFile
+Winbond_Driver_C3.createFile
+Winbond_Driver_C3.readFile
+Winbond_Driver_C3.writeFile
+Winbond_Driver_C3.str
+Winbond_Driver_C3.dec
+Winbond_Driver_C3.hex
+Winbond_Driver_C3.bin
+Winbond_Driver_C3.bootFile
+Winbond_Driver_C3.findFile
+Winbond_Driver_C3.findFree
+---------------
+   22 methods removed
+    0 objects removed
+ 1556 bytes saved
+--------------------------

@@ -1,0 +1,4 @@
+top.spin(2:4) : error : Undefined symbol
+Line:
+  #nothere, a
+Offending Item: nothere

@@ -1,0 +1,16 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, LCDBasePin, 8
+CON, LEDOnPin, 255
+PUB, main, 0, 0
+PARAM, hex, value, 1, 0
+PARAM, hex, digits, 1, 1
+PUB, hex, 1, 2
+PARAM, bar, x, 2, 0
+PARAM, bar, h, 2, 1
+PUB, bar, 2, 2
+PUB, graph, 3, 0
+PUB, clear, 4, 0
+PARAM, pixel, x, 5, 0
+PARAM, pixel, y, 5, 1
+PUB, pixel, 5, 2

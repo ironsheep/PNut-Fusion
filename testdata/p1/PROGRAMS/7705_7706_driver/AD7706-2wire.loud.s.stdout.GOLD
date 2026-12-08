@@ -1,0 +1,19 @@
+CON, WAIT_MS, 1000
+CON, WAIT_MS_NOLINE, 20
+PARAM, init, _sclk, 0, 0
+PARAM, init, _dout, 0, 1
+PARAM, init, _din, 0, 2
+PARAM, init, _ndrdy, 0, 3
+PUB, init, 0, 4
+PARAM, ConfigureChannel1, _clk_reg, 1, 0
+PARAM, ConfigureChannel1, _setup_reg, 1, 1
+PUB, ConfigureChannel1, 1, 2
+PARAM, ConfigureChannel2, _clk_reg, 2, 0
+PARAM, ConfigureChannel2, _setup_reg, 2, 1
+PUB, ConfigureChannel2, 2, 2
+PARAM, ConfigureChannel3, _clk_reg, 3, 0
+PARAM, ConfigureChannel3, _setup_reg, 3, 1
+PUB, ConfigureChannel3, 3, 2
+PUB, GetChannel1, 4, 0
+PUB, GetChannel2, 5, 0
+PUB, GetChannel3, 6, 0

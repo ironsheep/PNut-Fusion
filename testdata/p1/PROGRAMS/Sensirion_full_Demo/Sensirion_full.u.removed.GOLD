@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+Sensirion_full.config
+Sensirion_full.getTemperatureC
+Sensirion_full.getTemperatureF
+Sensirion_full.getHumidity
+Sensirion_full.readTemperature
+Sensirion_full.readHumidity
+Sensirion_full.readStatus
+Sensirion_full.writeStatus
+Sensirion_full.reset
+Sensirion_full.sendCommand
+Sensirion_full.readWord
+Sensirion_full.readByte
+Sensirion_full.writeByte
+Sensirion_full.wait
+---------------
+   14 methods removed
+    0 objects removed
+  516 bytes saved
+--------------------------

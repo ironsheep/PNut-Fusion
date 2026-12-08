@@ -1,0 +1,4 @@
+aaedit.spin(53:3) : error : Expected an instruction or variable
+Line:
+  pst.start(115_200)
+Offending Item: pst

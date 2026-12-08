@@ -1,0 +1,14 @@
+CON, _clkmode, 72
+CON, _xinfreq, 5000000
+CON, selectpin, 14
+CON, clokpin, 15
+CON, rxpin, 17
+CON, txpin, 17
+CON, rdypin, -1
+CON, MODE_NORM, 0
+CON, MODE_SCAL, 64
+CON, MODE_CALW, 128
+CON, MODE_CALM, 192
+CON, ADCCLOCK_SLOW, 13
+CON, ADCCLOCK_FAST, 5
+PUB, start, 0, 0

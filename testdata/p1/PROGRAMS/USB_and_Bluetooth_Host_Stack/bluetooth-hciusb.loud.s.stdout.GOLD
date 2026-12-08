@@ -1,0 +1,232 @@
+CON, E_SUCCESS, 0
+CON, E_NOT_BLUETOOTH, -100
+CON, E_NO_ENDPOINT, -101
+CON, E_INVALID_EVT, -102
+CON, E_SHORT_EVT, -103
+CON, E_NO_RESPONSE, -105
+CON, E_CMD_MISMATCH, -106
+CON, E_CMD_FAIL, -107
+CON, E_OUT_OF_COGS, -108
+CON, E_NO_CONNECTION, -109
+CON, E_BROADCAST, -110
+CON, E_FRAGMENTED, -111
+CON, E_BAD_CHANNEL, -112
+CON, E_NO_CHANNELS, -113
+CON, E_RFCOMM_PROTO, -114
+CON, E_NO_SOCKET, -115
+CON, E_ACL_LEN, -116
+CON, E_ACL_SYNC, -117
+CON, R_NONE, 0
+CON, R_COMPLETE, 1
+CON, R_FRAGMENTED, 2
+CON, CLASS_WIRELESS, 224
+CON, SUBCLASS_RF, 1
+CON, PROTOCOL_BT, 1
+CON, MAX_CMD_SIZE, 64
+CON, MAX_EVT_SIZE, 64
+CON, MAX_CMD_PARAMS, 61
+CON, MAX_EVT_PARAMS, 62
+CON, EVT_PACKET_SIZE, 16
+CON, REQ_COMMAND, 32
+CON, BDADDR_LEN, 6
+CON, ACL_HANDLE, 0
+CON, ACL_TOTAL_LEN, 2
+CON, ACL_HEADER_LEN, 4
+CON, ACL_PACKET_SIZE, 64
+CON, ACL_DATA_LEN, 60
+CON, ACL_HANDLE_MASK, 4095
+CON, ACL_PB_MASK, 12288
+CON, ACL_PB_CONT, 4096
+CON, ACL_PB_FIRST, 8192
+CON, ACL_BC_MASK, 49152
+CON, ACL_BC_PTP, 0
+CON, ACL_BC_NONPARK, 16384
+CON, ACL_BC_PARK, 32768
+CON, L2CAP_LEN, 4
+CON, L2CAP_HEADER_LEN, 8
+CON, LC, 4
+CON, LP, 8
+CON, CB, 12
+CON, IP, 16
+CON, SP, 20
+CON, LC_Inquiry, 1025
+CON, LC_InquiryCancel, 1026
+CON, LC_PeriodicInquiryMode, 1027
+CON, LC_ExitPeriodicInquiryMode, 1028
+CON, LC_CreateConn, 1029
+CON, LC_Disconnect, 1030
+CON, LC_CreateConnCancel, 1032
+CON, LC_AcceptConnRequest, 1033
+CON, LC_RejectConnRequest, 1034
+CON, LC_LinkKeyRequestReply, 1035
+CON, LC_LinkKeyRequestNegativeReply, 1036
+CON, LC_PINCodeRequestReply, 1037
+CON, LC_PINCodeRequestNegativeReply, 1038
+CON, LC_ChgConnPacketType, 1039
+CON, LC_AuthenticationRequested, 1041
+CON, LC_SetConnEncryption, 1043
+CON, LC_ChgConnLinkKey, 1045
+CON, LC_MasterLinkKey, 1047
+CON, LC_RemNameRequest, 1049
+CON, LC_RemNameRequestCancel, 1050
+CON, LC_ReadRemFeatures, 1051
+CON, LC_ReadRemExtFeatures, 1052
+CON, LC_ReadRemVersion, 1053
+CON, LC_ReadClockOffset, 1055
+CON, LC_ReadLMPHandle, 1056
+CON, LC_SetupSyncConn, 1064
+CON, LC_AcceptSyncConnRequest, 1065
+CON, LC_RejectSyncConnRequest, 1066
+CON, LP_HoldMode, 2049
+CON, LP_SniffMode, 2051
+CON, LP_ExitSniffMode, 2052
+CON, LP_ParkState, 2053
+CON, LP_ExitParkState, 2054
+CON, LP_QoSSetup, 2055
+CON, LP_RoleDiscovery, 2057
+CON, LP_SwitchRole, 2059
+CON, LP_ReadLPSettings, 2060
+CON, LP_WriteLPSettings, 2061
+CON, LP_ReadDefaultLPSettings, 2062
+CON, LP_WriteDefaultLPSettings, 2063
+CON, LP_FlowSpec, 2064
+CON, CB_SetEventMask, 3073
+CON, CB_Reset, 3075
+CON, CB_SetEventFilter, 3077
+CON, CB_Flush, 3080
+CON, CB_ReadPINType, 3081
+CON, CB_WritePINType, 3082
+CON, CB_CreateNewUnitKey, 3083
+CON, CB_ReadStoredLinkKey, 3085
+CON, CB_WriteStoredLinkKey, 3089
+CON, CB_DeleteStoredLinkKey, 3090
+CON, CB_WriteLocalName, 3091
+CON, CB_ReadLocalName, 3092
+CON, CB_ReadConnAcceptTimeout, 3093
+CON, CB_WriteConnAcceptTimeout, 3094
+CON, CB_ReadPageTimeout, 3095
+CON, CB_WritePageTimeout, 3096
+CON, CB_ReadScanEnable, 3097
+CON, CB_WriteScanEnable, 3098
+CON, CB_ReadPageScanActivity, 3099
+CON, CB_WritePageScanActivity, 3100
+CON, CB_ReadInquiryScanActivity, 3101
+CON, CB_WriteInquiryScanActivity, 3102
+CON, CB_ReadAuthenticationEnable, 3103
+CON, CB_WriteAuthenticationEnable, 3104
+CON, CB_ReadEncryptionMode, 3105
+CON, CB_WriteEncryptionMode, 3106
+CON, CB_ReadClassOfDevice, 3107
+CON, CB_WriteClassOfDevice, 3108
+CON, CB_ReadVoiceSetting, 3109
+CON, CB_WriteVoiceSetting, 3110
+CON, CB_ReadAutomaticFlushTimeout, 3111
+CON, CB_WriteAutomaticFlushTimeout, 3112
+CON, CB_ReadNumBroadcastTrans, 3113
+CON, CB_WriteNumBroadcastTrans, 3114
+CON, CB_ReadHoldModeActivity, 3115
+CON, CB_WriteHoldModeActivity, 3116
+CON, CB_ReadTransmitPowerLevel, 3117
+CON, CB_ReadSyncFlowControlEnable, 3118
+CON, CB_WriteSyncFlowControlEnable, 3119
+CON, CB_SetCtrlToHostFlowControl, 3121
+CON, CB_HostBufferSize, 3123
+CON, CB_HostNumCompletedPackets, 3125
+CON, CB_ReadLinkSupervisionTimeout, 3126
+CON, CB_WriteLinkSupervisionTimeout, 3127
+CON, CB_ReadNumSupportedIAC, 3128
+CON, CB_ReadCurrentIACLAP, 3129
+CON, CB_WriteCurrentIACLAP, 3130
+CON, CB_ReadPageScanPeriodMode, 3131
+CON, CB_WritePageScanPeriodMode, 3132
+CON, CB_SetAFHHostChannelClass, 3135
+CON, CB_ReadInquiryScanType, 3138
+CON, CB_WriteInquiryScanType, 3139
+CON, CB_ReadInquiryMode, 3140
+CON, CB_WriteInquiryMode, 3141
+CON, CB_ReadPageScanType, 3142
+CON, CB_WritePageScanType, 3143
+CON, CB_ReadAFHChannelAssignMode, 3144
+CON, CB_WriteAFHChannelAssignMode, 3145
+CON, IP_ReadLocalVersion, 4097
+CON, IP_ReadLocalSupportedCommands, 4098
+CON, IP_ReadLocalFeatures, 4099
+CON, IP_ReadLocalExtFeatures, 4100
+CON, IP_ReadBufferSize, 4101
+CON, IP_ReadBDAddr, 4105
+CON, SP_ReadFailedContactCounter, 5121
+CON, SP_ResetFailedContactCounter, 5122
+CON, SP_ReadLinkQuality, 5123
+CON, SP_ReadRSSI, 5125
+CON, SP_ReadAFHChannelMap, 5126
+CON, SP_ReadClock, 5127
+CON, Test_ReadLoopbackMode, 6145
+CON, Test_WriteLoopbackMode, 6146
+CON, Test_EnableDeviceUnderTestMode, 6147
+CON, EV_InquiryComplete, 1
+CON, EV_InquiryResult, 2
+CON, EV_ConnComplete, 3
+CON, EV_ConnRequest, 4
+CON, EV_DisconnectionComplete, 5
+CON, EV_AuthenticationComplete, 6
+CON, EV_RemNameRequestComplete, 7
+CON, EV_EncryptionChg, 8
+CON, EV_ChgConnLinkKeyComplete, 9
+CON, EV_MasterLinkKeyComplete, 10
+CON, EV_ReadRemFeaturesComplete, 11
+CON, EV_ReadRemVersionComplete, 12
+CON, EV_QoSSetupComplete, 13
+CON, EV_CommandComplete, 14
+CON, EV_CommandStatus, 15
+CON, EV_HardwareError, 16
+CON, EV_FlushOccurred, 17
+CON, EV_RoleChg, 18
+CON, EV_NumberofCompletedPackets, 19
+CON, EV_ModeChg, 20
+CON, EV_ReturnLinkKeys, 21
+CON, EV_PINCodeRequest, 22
+CON, EV_LinkKeyRequest, 23
+CON, EV_LinkKeyNotification, 24
+CON, EV_LoopbackCommand, 25
+CON, EV_DataBufferOverflow, 26
+CON, EV_MaxSlotsChg, 27
+CON, EV_ReadClockOffsetComplete, 28
+CON, EV_ConnPacketTypeChgd, 29
+CON, EV_QoSViolation, 30
+CON, EV_PageScanRepetitionModeChg, 32
+CON, EV_HCIFlowSpecComplete, 33
+CON, EV_InquiryResultWithRSSI, 34
+CON, EV_ReadRemExtFeaturesComplete, 35
+CON, EV_SyncConnComplete, 44
+CON, EV_SyncConnChgd, 45
+PUB, Enumerate, 0, 0
+PUB, Identify, 1, 0
+PUB, Init, 2, 0
+PARAM, ACLWrite, buffer, 3, 0
+PARAM, ACLWrite, len, 3, 1
+PUB, ACLWrite, 3, 2
+PARAM, ACLRead, buffer, 4, 0
+PARAM, ACLRead, continue, 4, 1
+PUB, ACLRead, 4, 2
+PARAM, CmdBegin, opcode, 5, 0
+PUB, CmdBegin, 5, 1
+PARAM, Cmd8, b, 6, 0
+PUB, Cmd8, 6, 1
+PARAM, Cmd16, w, 7, 0
+PUB, Cmd16, 7, 1
+PARAM, Cmd24, t, 8, 0
+PUB, Cmd24, 8, 1
+PARAM, Cmd32, l, 9, 0
+PUB, Cmd32, 9, 1
+PARAM, CmdString, str, 10, 0
+PUB, CmdString, 10, 1
+PARAM, CmdBDADDR, ptr, 11, 0
+PUB, CmdBDADDR, 11, 1
+PUB, CmdSend, 12, 0
+PUB, EvtPoll, 13, 0
+PUB, EvtSize, 14, 0
+PUB, Evt8, 15, 0
+PUB, Evt16, 16, 0
+PUB, Evt24, 17, 0
+PARAM, EvtBuffer, len, 18, 0
+PUB, EvtBuffer, 18, 1

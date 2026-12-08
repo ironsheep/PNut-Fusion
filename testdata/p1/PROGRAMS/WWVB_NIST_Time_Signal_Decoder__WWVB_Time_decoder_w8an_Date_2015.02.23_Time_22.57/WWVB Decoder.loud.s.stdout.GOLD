@@ -1,0 +1,40 @@
+CON, _xinfreq, 5000000
+CON, _clkmode, 1032
+CON, HISTORY_SIZE, 10
+CON, INDEX_MINUTE, 0
+CON, INDEX_HOUR, 1
+CON, INDEX_DOY, 2
+CON, INDEX_YEAR, 3
+CON, INDEX_ITEMS, 4
+CON, EPOCH, 2000
+PARAM, Start, data_pin, 0, 0
+PUB, Start, 0, 1
+PUB, Stop, 1, 0
+PUB, Decode, 2, 0
+PUB, GetClockHour, 3, 0
+PUB, GetClockMinute, 4, 0
+PUB, GetClockSecond, 5, 0
+PUB, GetClockDoY, 6, 0
+PUB, GetClockMonth, 7, 0
+PUB, GetClockDay, 8, 0
+PUB, GetClockYear, 9, 0
+PUB, IsRcvrRunning, 10, 0
+PUB, StartRcvr, 11, 0
+PUB, StopRcvr, 12, 0
+PUB, GetHour, 13, 0
+PUB, GetMinute, 14, 0
+PUB, GetSecond, 15, 0
+PUB, GetYear, 16, 0
+PUB, GetDoY, 17, 0
+PUB, GetDstBit, 18, 0
+PUB, GetStBit, 19, 0
+PUB, IsTopOfMinute, 20, 0
+PUB, GetSync, 21, 0
+PUB, Quality, 22, 0
+PUB, FrameBufferAddr, 23, 0
+PUB, GetFramePtr, 24, 0
+PUB, PulseBufferAddr, 25, 0
+PUB, PulseBufferPtrAddr, 26, 0
+PUB, PulseFrameAddr, 27, 0
+PUB, GetFrameRefBit, 28, 0
+PUB, HistoryDataAddr, 29, 0

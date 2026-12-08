@@ -1,0 +1,4 @@
+top.spin(3:8) : error : Expected a DAT symbol
+Line:
+  a = @b
+Offending Item: b

@@ -1,0 +1,122 @@
+Compiling...
+Sound_Explosions.spin
+|-SN76489_031.spin
+Done.
+Program size is 748 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: EXPLOSION
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: PSGWRITE
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: RANDOM
+TYPE: 4F   VALUE: 00000005 (00000000)   NAME: PSG
+TYPE: 51   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 51   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: START
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: PORT_COMMAND
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: IO_COMMAND
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LENGTH_S
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: FREQ_HZ
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: STEP_LENGTH
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: VOLUME
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MAXVALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MINVALUE
+
+Distilled longs: 0
+
+OBJ bytes: 795
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 48 00 DC 02 A4 00 05 01 18 00 00 00 31 00 0C 00   H...........1...
+0010- 80 00 00 00 93 00 00 00 A4 00 08 00 01 47 06 05   .............G..
+0020- 01 01 00 36 38 14 05 04 00 38 DC 39 09 60 05 04   ...68....8.9.`..
+0030- 05 02 04 6D 32 64 3A 7A 12 00 F4 37 01 E2 6D 35   ...m2d:z...7..m5
+0040- 71 3A 36 9E 99 68 38 05 E3 F6 75 01 38 C0 74 37   q:6..h8...u.8.t7
+0050- 23 E8 EA 05 03 01 35 74 37 01 E2 37 25 E8 EA 05   #.....5t7..7%...
+0060- 03 01 38 DF 05 03 01 38 E7 05 03 01 38 F0 05 03   ..8....8....8...
+0070- 37 03 08 0F 01 38 F0 72 AE EA 05 03 3F 91 6C EC   7....8.r....?.l.
+0080- 23 09 71 32 3B 01 00 7F 00 64 EA 45 44 37 77 E8   #.q2;....d.ED7w.
+0090- 35 FA 0A 02 04 76 32 3F D1 8C E9 64 68 ED E9 F7   5....v2?...dh...
+00A0- 68 64 E5 EC 33 32 00 00 38 02 02 00 2C 02 00 00   hd..32..8...,...
+00B0- 69 EC BF 68 18 F0 FF 50 30 F0 FF 58 F1 CF BC A0   i..h...P0..X....
+00C0- 68 CE BC 80 2C C0 FC 5C 64 C6 BC 08 63 CA BC A0   h...,..\d...c...
+00D0- 18 C6 FC 2A 03 00 68 5C 65 CC BC A0 08 CA FC 28   ...*..h\e......(
+00E0- FF CA FC 60 01 C6 7C 86 03 00 54 5C 7F CA 7C 86   ...`..|...T\..|.
+00F0- 03 00 54 5C FF CC FC 60 80 CC 7C 62 18 44 D4 5C   ..T\...`..|b.D.\
+0100- 23 56 E8 5C 00 C6 FC A0 64 C6 3C 08 03 00 7C 5C   #V.\....d.<...|\
+0110- 66 C4 BC A0 70 C4 FC 60 02 C4 FC 28 0F CC FC 60   f...p..`...(...`
+0120- F0 EF BC A0 62 EE BC 80 77 C2 BC 08 0F C2 FC 64   ....b...w......d
+0130- 66 C2 BC 68 77 C2 3C 08 00 00 7C 5C 3F CC FC 60   f..hw.<...|\?..`
+0140- 04 CC FC 2C F0 EF BC A0 62 EE BC 80 77 C2 BC 08   ...,....b...w...
+0150- 0F C2 FC 60 66 C2 BC 68 77 C2 3C 08 00 00 7C 5C   ...`f..hw.<...|\
+0160- 04 D4 FC A0 F0 EF BC A0 77 F0 BC A0 20 F0 FC 80   ........w... ...
+0170- 75 E8 BC A0 77 DC BC 08 04 EE FC 80 77 DA BC 08   u...w.......w...
+0180- 04 EE FC 80 78 D8 BC 08 04 F0 FC 80 78 D6 BC 08   ....x.......x...
+0190- 79 EC FC A0 6D EC BC 80 76 78 BC 50 04 F0 FC 84   y...m...vx.P....
+01A0- 00 E0 BC A0 01 D4 7C 86 4C 00 68 5C 02 D6 FC 85   ......|.L.h\....
+01B0- 6E D6 B0 A2 01 D8 D0 6C 01 D8 7C 62 70 E0 BC B8   n......l..|bp...
+01C0- 70 E8 BC 80 78 D8 3C 08 04 F0 FC 80 78 D6 3C 08   p...x.<.....x.<.
+01D0- 04 F0 FC 80 02 D4 7C 86 6E DE A8 A0 31 D4 FC E4   ......|.n...1...
+01E0- 6E E6 BC A0 03 DC FC 60 03 DC 7C 85 10 DE F0 A0   n......`..|.....
+01F0- 6E DE B0 2C 6F DC BC A2 01 D6 FC 85 5A 00 4C 5C   n..,o.......Z.L\
+0200- 6E D6 B0 A0 04 E6 70 62 09 E2 50 61 01 E2 60 61   n.....pb..Pa..`a
+0210- 01 E2 FC 28 72 E2 B0 68 01 E2 7C 62 70 E8 A8 80   ...(r..h..|bp...
+0220- 04 F0 FC 80 78 D6 3C 08 74 F4 BF A0 68 CE BC F8   ....x.<.t...h...
+0230- 00 00 7C 5C 00 00 00 00 00 00 00 00 00 00 00 00   ..|\............
+0240- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0250- CC 02 00 00 00 00 00 01 00 00 00 00 00 00 00 00   ................
+0260- 01 00 00 00 0F 00 00 00 00 00 00 00 00 00 00 00   ................
+0270- 00 00 00 00 00 80 00 00 00 80 00 00 00 00 00 00   ................
+0280- 00 00 00 00 00 00 00 80 00 00 00 00 00 00 00 00   ................
+0290- 00 00 00 00 FF FF FF 1F D6 32 6B 19 62 E8 30 14   .........2k.b.0.
+02A0- 14 A0 09 10 7C 59 BD 0C 3E 94 1E 0A 15 D0 09 08   ....|Y..>.......
+02B0- D5 0C 6A 06 26 4A 12 05 10 48 07 04 67 46 33 03   ..j.&J...H..gF3.
+02C0- 16 C5 8A 02 0A C4 04 02 36 83 9A 01 8D 02 46 01   ........6.....F.
+02D0- 00 00 00 00 64 C5 81 98 34 C7 08 35 DB 00 2C 32   ....d...4..5..,2
+02E0- B5 5F 43 4C 4B 4D 4F 44 45 10 08 04 00 00 5F 58   ._CLKMODE....._X
+02F0- 49 4E 46 52 45 51 10 40 4B 4C 00 53 54 41 52 54   INFREQ.@KL.START
+0300- 00 45 58 50 4C 4F 53 49 4F 4E 02 50 53 47 57 52   .EXPLOSION.PSGWR
+0310- 49 54 45 01 52 41 4E 44 4F 4D 02                  ITE.RANDOM.
+Object "Sound_Explosions" Interface:
+
+PUB  start
+PUB  Explosion( length_s, freq_hz )
+PUB  psgwrite( data )
+PUB  random( maxValue, minValue)
+
+Program:  183 Longs
+Variable: 18 Longs
+ ----------------------------------------------- 
+ -----------------------------------------------    
+ -----------------------------------------------
+ -----------------------------------------------          
+
+__________
+PUB  start
+
+ -----------------------------------------------     
+
+___________________________________
+PUB  Explosion( length_s, freq_hz )
+
+ -----------------------------------------------    
+
+_____________________
+PUB  psgwrite( data )
+
+ -----------------------------------------------    
+
+________________________________
+PUB  random( maxValue, minValue)
+
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Returns a pseudo random number between a max value and min value calculated from a seed value.
+ //
+ // MaxValue - The maximum value the pseudo random number can take on.
+ // MinValue - The minimum value the pseudo random number can take on.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ ----------------------------------------------------                                 TERMS OF USE: MIT License                                                  |                                                            

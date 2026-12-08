@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+MLX90614Object.Check
+MLX90614Object.GetTempRAW
+MLX90614Object.GetTempK
+MLX90614Object.GetTempC
+MLX90614Object.WriteEEPROM
+MLX90614Object.ReadFlags
+MLX90614Object.LeaveSleep
+MLX90614Object.CRC8smb
+---------------
+    8 methods removed
+    0 objects removed
+ 1568 bytes saved
+--------------------------

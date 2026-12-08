@@ -1,0 +1,6 @@
+PARAM, acq_init, acq_cog, 0, 0
+PARAM, acq_init, valid_pin, 0, 1
+PARAM, acq_init, dat_pin, 0, 2
+PARAM, acq_init, csel_pin, 0, 3
+PARAM, acq_init, dacout, 0, 4
+PUB, acq_init, 0, 5

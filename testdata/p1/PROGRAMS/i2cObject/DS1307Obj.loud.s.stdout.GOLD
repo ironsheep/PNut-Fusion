@@ -1,0 +1,26 @@
+PARAM, Init, _deviceAddress, 0, 0
+PARAM, Init, _i2cSDA, 0, 1
+PARAM, Init, _i2cSCL, 0, 2
+PARAM, Init, _driveSCLLine, 0, 3
+PUB, Init, 0, 4
+PUB, start, 1, 0
+PUB, stop, 2, 0
+PUB, isStarted, 3, 0
+PUB, geti2cError, 4, 0
+PARAM, setTime, ds_hour, 5, 0
+PARAM, setTime, ds_minute, 5, 1
+PARAM, setTime, ds_seconds, 5, 2
+PUB, setTime, 5, 3
+PARAM, setDate, ds_date, 6, 0
+PARAM, setDate, ds_day, 6, 1
+PARAM, setDate, ds_month, 6, 2
+PARAM, setDate, ds_year, 6, 3
+PUB, setDate, 6, 4
+PUB, getDate, 7, 0
+PUB, getTime, 8, 0
+PUB, getHours, 9, 0
+PUB, getMinutes, 10, 0
+PUB, getSeconds, 11, 0
+PUB, getDays, 12, 0
+PUB, getMonths, 13, 0
+PUB, getYears, 14, 0

@@ -1,0 +1,57 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, LCD_D, 16
+CON, LCD_FLM, 17
+CON, LCD_LP, 18
+CON, LCD_SCP, 19
+CON, WIDTH, 240
+CON, HEIGHT, 64
+CON, WIDTH_BYTES, 30
+CON, HEIGHT_BYTES, 8
+CON, RESOLUTION, 15360
+CON, FB_SIZE, 1920
+CON, CFG_ROTATED, 1
+CON, CMD_PIXEL, 1
+CON, CMD_CHAR, 2
+PARAM, Start, rotated, 0, 0
+PUB, Start, 0, 1
+PARAM, SetPixel, X, 1, 0
+PARAM, SetPixel, Y, 1, 1
+PARAM, SetPixel, V, 1, 2
+PUB, SetPixel, 1, 3
+PARAM, DrawLineTo, X, 2, 0
+PARAM, DrawLineTo, Y, 2, 1
+PARAM, DrawLineTo, V, 2, 2
+PUB, DrawLineTo, 2, 3
+PARAM, DrawLine, x0, 3, 0
+PARAM, DrawLine, y0, 3, 1
+PARAM, DrawLine, x1, 3, 2
+PARAM, DrawLine, y1, 3, 3
+PARAM, DrawLine, _color, 3, 4
+PUB, DrawLine, 3, 5
+PARAM, DrawCircle, _x0, 4, 0
+PARAM, DrawCircle, _y0, 4, 1
+PARAM, DrawCircle, _radius, 4, 2
+PARAM, DrawCircle, _color, 4, 3
+PUB, DrawCircle, 4, 4
+PARAM, Clear, V, 5, 0
+PUB, Clear, 5, 1
+PARAM, DrawChar, line, 6, 0
+PARAM, DrawChar, col, 6, 1
+PARAM, DrawChar, ch, 6, 2
+PUB, DrawChar, 6, 3
+PARAM, GoTo, _line, 7, 0
+PARAM, GoTo, _col, 7, 1
+PUB, GoTo, 7, 2
+PARAM, Char, ch, 8, 0
+PUB, Char, 8, 1
+PARAM, Str, stringptr, 9, 0
+PUB, Str, 9, 1
+PARAM, Dec, value, 10, 0
+PUB, Dec, 10, 1
+PARAM, Bin, value, 11, 0
+PARAM, Bin, digits, 11, 1
+PUB, Bin, 11, 2
+PARAM, Hex, value, 12, 0
+PARAM, Hex, digits, 12, 1
+PUB, Hex, 12, 2

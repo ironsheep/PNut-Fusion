@@ -1,0 +1,79 @@
+CON, HOME, 1
+CON, CRSRXY, 2
+CON, CRSRL, 3
+CON, CRSRR, 4
+CON, CRSRUP, 5
+CON, CRSRDN, 6
+CON, BELL, 7
+CON, BKSP, 8
+CON, TAB, 9
+CON, LF, 10
+CON, CLREOL, 11
+CON, CLRDN, 12
+CON, CR, 13
+CON, CRSRX, 14
+CON, CRSRY, 15
+CON, CLS, 16
+CON, buffer_length, 128
+CON, buffer_mask, 127
+PARAM, StartPST, baudrate, 0, 0
+PUB, StartPST, 0, 1
+PARAM, Start, rxpin, 1, 0
+PARAM, Start, txpin, 1, 1
+PARAM, Start, mode, 1, 2
+PARAM, Start, baudrate, 1, 3
+PUB, Start, 1, 4
+PUB, Stop, 2, 0
+PARAM, Tx, txbyte, 3, 0
+PUB, Tx, 3, 1
+PUB, Rx, 4, 0
+PARAM, Str, stringptr, 5, 0
+PUB, Str, 5, 1
+PARAM, GetStr, stringptr, 6, 0
+PUB, GetStr, 6, 1
+PARAM, WaitStr, stringptr, 7, 0
+PARAM, WaitStr, timeout, 7, 1
+PUB, WaitStr, 7, 2
+PARAM, Dec, value, 8, 0
+PUB, Dec, 8, 1
+PUB, GetDec, 9, 0
+PARAM, Bin, value, 10, 0
+PARAM, Bin, digits, 10, 1
+PUB, Bin, 10, 2
+PUB, GetBin, 11, 0
+PARAM, Hex, value, 12, 0
+PARAM, Hex, digits, 12, 1
+PUB, Hex, 12, 2
+PUB, GetHex, 13, 0
+PUB, GetLong, 14, 0
+PARAM, PutLong, value, 15, 0
+PUB, PutLong, 15, 1
+PUB, CursorHome, 16, 0
+PARAM, CursorXY, x, 17, 0
+PARAM, CursorXY, y, 17, 1
+PUB, CursorXY, 17, 2
+PUB, CursorLeft, 18, 0
+PUB, CursorRight, 19, 0
+PUB, CursorDown, 20, 0
+PUB, RingBell, 21, 0
+PUB, Backspace, 22, 0
+PUB, TabRight, 23, 0
+PUB, LineFeed, 24, 0
+PUB, ClearEndOfLine, 25, 0
+PUB, ClearDown, 26, 0
+PUB, CarriageReturn, 27, 0
+PARAM, CursorX, x, 28, 0
+PUB, CursorX, 28, 1
+PARAM, CursorY, y, 29, 0
+PUB, CursorY, 29, 1
+PUB, ClearScreen, 30, 0
+PUB, RxFlush, 31, 0
+PUB, RxCheck, 32, 0
+PARAM, RxTime, ms, 33, 0
+PUB, RxTime, 33, 1
+PARAM, StrToBin, stringptr, 34, 0
+PUB, StrToBin, 34, 1
+PARAM, StrToDec, stringptr, 35, 0
+PUB, StrToDec, 35, 1
+PARAM, StrToHex, stringptr, 36, 0
+PUB, StrToHex, 36, 1

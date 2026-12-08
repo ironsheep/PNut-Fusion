@@ -1,0 +1,4 @@
+top.spin(1:1) : error : Either _CLKFREQ or _XINFREQ must be specified, but not both
+Line:
+N/A
+Offending Item: N/A

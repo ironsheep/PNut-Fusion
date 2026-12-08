@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Objects:
+BB_definitions
+Unused Methods:
+BB_i2cSpiLdr.readEEPROM
+BB_i2cSpiLdr.writeEEPROM
+BB_i2cSpiLdr.checkPresence
+BB_i2cSpiLdr.writeWait
+BB_i2cSpiLdr.initSDCard
+BB_i2cSpiLdr.stopSDCard
+BB_i2cSpiLdr.readSDCard
+BB_i2cSpiLdr.writeSDCard
+BB_i2cSpiLdr.bootSDCard
+---------------
+    9 methods removed
+    1 objects removed
+  268 bytes saved
+--------------------------

@@ -1,0 +1,11 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, _ON, 1
+CON, _OFF, 0
+CON, _SD_SECTOR_SIZE, 512
+CON, _MAX_SD_SECT_ADDR, 1983999
+PUB, Init, 0, 0
+PUB, Demo_Lena_Standard, 1, 0
+PUB, Shut_Off, 2, 0
+PARAM, Load_Picture_To_SD, sectAddr, 3, 0
+PUB, Load_Picture_To_SD, 3, 1

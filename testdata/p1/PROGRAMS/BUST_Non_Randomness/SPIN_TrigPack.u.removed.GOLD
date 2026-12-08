@@ -1,0 +1,38 @@
+Unused Method Elimination:
+Unused Methods:
+SPIN_TrigPack.StrToQval
+SPIN_TrigPack.QvalToStr
+SPIN_TrigPack.Qval
+SPIN_TrigPack.IangleToQval
+SPIN_TrigPack.QvalToIangle
+SPIN_TrigPack.DegToRad
+SPIN_TrigPack.RadToDeg
+SPIN_TrigPack.Q_EQ
+SPIN_TrigPack.Q_GT
+SPIN_TrigPack.Qmul
+SPIN_TrigPack.Qdiv
+SPIN_TrigPack.Qmuldiv
+SPIN_TrigPack.Qsqr
+SPIN_TrigPack.Qint
+SPIN_TrigPack.Qfrac
+SPIN_TrigPack.Qround
+SPIN_TrigPack.SIN_Deg
+SPIN_TrigPack.COS_Deg
+SPIN_TrigPack.TAN_Deg
+SPIN_TrigPack.Deg_ASIN
+SPIN_TrigPack.Deg_ACOS
+SPIN_TrigPack.Deg_ATAN
+SPIN_TrigPack.Deg_ATAN2
+SPIN_TrigPack.Qradius
+SPIN_TrigPack.Q_TRNG
+SPIN_TrigPack.Q_PRNG
+SPIN_TrigPack.Add64
+SPIN_TrigPack.Div64
+SPIN_TrigPack.SIN_ROM
+SPIN_TrigPack.COS_ROM
+SPIN_TrigPack.SPIN_TrigPack_Error
+---------------
+   31 methods removed
+    0 objects removed
+ 2148 bytes saved
+--------------------------

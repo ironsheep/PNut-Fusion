@@ -1,0 +1,4 @@
+top.spin(2:8) : error : Expected an expression term
+Line:
+  x += zz
+Offending Item: zz

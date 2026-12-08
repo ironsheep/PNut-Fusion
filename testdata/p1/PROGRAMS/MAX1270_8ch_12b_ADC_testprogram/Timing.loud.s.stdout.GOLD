@@ -1,0 +1,12 @@
+CON, _10us, 100000
+CON, _1ms, 1000
+CON, _1s, 1
+PARAM, Pause10us, Period, 0, 0
+PUB, Pause10us, 0, 1
+PARAM, Pause1ms, Period, 1, 0
+PUB, Pause1ms, 1, 1
+PARAM, Pause1s, Period, 2, 0
+PUB, Pause1s, 2, 1
+PARAM, MarkSync10us, Period, 3, 0
+PUB, MarkSync10us, 3, 1
+PUB, WaitSync, 4, 0

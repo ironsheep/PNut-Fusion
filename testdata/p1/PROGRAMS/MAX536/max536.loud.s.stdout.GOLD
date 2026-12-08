@@ -1,0 +1,7 @@
+PARAM, init, _sdi, 0, 0
+PARAM, init, _sclk, 0, 1
+PARAM, init, _csl, 0, 2
+PUB, init, 0, 3
+PARAM, out, value, 1, 0
+PARAM, out, pin, 1, 1
+PUB, out, 1, 2

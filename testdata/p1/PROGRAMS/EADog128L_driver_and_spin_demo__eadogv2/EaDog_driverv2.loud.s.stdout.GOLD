@@ -1,0 +1,24 @@
+CON, SI, 8
+CON, SCK, 9
+CON, A0, 10
+CON, Rst, 11
+CON, CS, 12
+CON, Dled, 13
+PUB, Init, 0, 0
+PARAM, ch_column, value, 1, 0
+PUB, ch_column, 1, 1
+PARAM, ch_page, value, 2, 0
+PUB, ch_page, 2, 1
+PARAM, send_data, value, 3, 0
+PUB, send_data, 3, 1
+PARAM, ctrl_en, value, 4, 0
+PUB, ctrl_en, 4, 1
+PARAM, allpoint_on, value, 5, 0
+PUB, allpoint_on, 5, 1
+PUB, cls, 6, 0
+PARAM, blight, value, 7, 0
+PUB, blight, 7, 1
+PARAM, wrchar, column, 8, 0
+PARAM, wrchar, page, 8, 1
+PARAM, wrchar, str, 8, 2
+PUB, wrchar, 8, 3

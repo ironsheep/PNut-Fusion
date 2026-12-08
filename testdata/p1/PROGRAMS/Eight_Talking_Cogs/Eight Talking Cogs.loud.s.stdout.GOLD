@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Start, 0, 0
+PARAM, Blink, LedPin, 1, 0
+PARAM, Blink, RecPin, 1, 1
+PARAM, Blink, TrnPin, 1, 2
+PARAM, Blink, Object, 1, 3
+PUB, Blink, 1, 4

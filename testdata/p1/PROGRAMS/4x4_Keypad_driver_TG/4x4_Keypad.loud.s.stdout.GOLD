@@ -1,0 +1,4 @@
+CON, Version, 7
+PARAM, ReadKey, Pin1, 0, 0
+PARAM, ReadKey, Pin8, 0, 1
+PUB, ReadKey, 0, 2

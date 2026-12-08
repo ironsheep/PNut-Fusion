@@ -1,0 +1,97 @@
+Compiling...
+jm_adc124s021MRX.spin
+Done.
+Program size is 128 bytes
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: ADC_CS
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: ADC_SCL
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: ADC_DO
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: ADC_DI
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: READ
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: CS
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SCK
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: MOSI
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: MISO
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CSPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SCKPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DOPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CTRLBITS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADCVAL
+
+Distilled longs: 0
+
+OBJ bytes: 173
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 00 70 00 70 00 03 00 0C 00 00 00 2A 00 08 00   ..p.p.......*...
+0010- 43 67 37 01 1E 36 40 3D B4 36 40 3D B6 36 44 3D   Cg7..6@=.6@=.6D=
+0020- B4 36 44 3D B6 35 4C 3D B6 36 48 3D B6 32 64 35   .6D=.5L=.6H=.2d5
+0030- F9 64 37 21 FA F2 0A 02 34 33 64 37 21 E3 38 18   .d7!....43d7!.8.
+0040- E3 64 37 21 E3 37 02 E3 EA 69 35 40 3D B4 37 04   .d7!.7...i5@=.7.
+0050- 08 18 35 44 3D B4 36 6A C1 48 3D B4 6C 36 E3 4C   ..5D=.6j.H=.l6.L
+0060- 3D 92 EA 6D 36 44 3D B4 09 68 36 40 3D B4 6C 37   =..m6D=..h6@=.l7
+0070- 2B E8 33 32 28 41 44 43 5F 43 53 10 15 00 00 00   +.32(ADC_CS.....
+0080- 41 44 43 5F 53 43 4C 10 14 00 00 00 41 44 43 5F   ADC_SCL.....ADC_
+0090- 44 4F 10 13 00 00 00 41 44 43 5F 44 49 10 12 00   DO.....ADC_DI...
+00A0- 00 00 53 54 41 52 54 04 52 45 41 44 01            ..START.READ.
+ =================================================================================================
+
+   File....... jm_adc124s021MRX.spin
+   Purpose.... Interface for ADC124S021 ADC chip (used on Propeller Activity Board)
+   Author..... Jon "JonnyMac" McPhalen
+               Copyright (c) 2013-14 Jon McPhalen
+               -- see below for terms of use
+   E-mail..... jon@jonmcphalen.com
+   Started.... 
+   Updated.... 09 OCT 2014
+   Edited by: Miro Kefurt
+ =================================================================================================     
+
+   Note on object:
+   The ADC returns the channel value set in the _previous_ read cycle, hence this
+   code uses a double read each time to ensure the current channel value is returned.
+   
+
+Object "jm_adc124s021MRX" Interface:
+
+PUB  start(cspin, sckpin, dipin, dopin)
+PUB  read(ch)
+
+Program:  28 Longs
+Variable: 4 Longs
+
+_______________________________________
+PUB  start(cspin, sckpin, dipin, dopin)
+
+ Configure IO pins used by ADC
+ -- pins define connections to ADC124S021
+
+_____________
+PUB  read(ch)
+
+ Reads adc (ADC124S021) channel, 0 - 3
+ -- returns 12-bit value
+
+  Terms of Use: MIT License
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software
+  without restriction, including without limitation the rights to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to miso so, subject to the following
+  conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies
+  or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+  PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+  OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+

@@ -1,0 +1,33 @@
+Unused Method Elimination:
+Unused Methods:
+Clock.PauseUSec
+Clock.PauseMSec
+Clock.PauseSec
+Clock.MarkSync
+Clock.WaitSyncUSec
+Clock.WaitSyncMSec
+Clock.WaitSyncSec
+SerialMirror.rxflush
+SerialMirror.rxtime
+SerialMirror.dec
+SerialMirror.hex
+SerialMirror.bin
+SerialMirror.GetNumber
+SerialMirror.CrLf
+Format.isxdigit
+Format.sscanf
+Format.bscanf
+Format.atoib
+ECC.isinfinite
+ECC.checkcurve
+ECC.checkR
+ECC-tester.sprin
+ECC-tester.prinln
+ECC-tester.prinlzarr
+ECC-tester.prinfarr
+ECC-tester.prinwrd
+---------------
+   26 methods removed
+    0 objects removed
+ 1328 bytes saved
+--------------------------

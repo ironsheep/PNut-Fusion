@@ -1,0 +1,90 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, Led_pin0, 0
+CON, Led_pin1, 1
+CON, RX_PIN, 22
+CON, TX_PIN, 23
+CON, MODE, 0
+CON, BAUD, 115200
+CON, BLACK, 0
+CON, RED, 7
+CON, YELLOW, 63
+CON, GREEN, 56
+CON, BLUE, 192
+CON, NAVY, 128
+CON, PURPLE, 196
+CON, WHITE, 255
+CON, Arc, 47
+CON, Box, 66
+CON, Box_fill, 67
+CON, Circle_r, 41
+CON, Circle_r_fill, 57
+CON, Cls, 33
+CON, H_line, 64
+CON, Light_off, 35
+CON, Light_on, 34
+CON, Line_to_xy, 40
+CON, Picture, 42
+CON, Plot, 38
+CON, Plot_xy, 39
+CON, Print_char, 44
+CON, Print_char_bg, 60
+CON, Print_string, 45
+CON, Print_string_bg, 61
+CON, Put_bitmap, 46
+CON, Put_icon, 87
+CON, Put_sf_icon, 88
+CON, Select_font, 43
+CON, Set_bg_color, 52
+CON, Set_color, 36
+CON, Set_xy, 37
+CON, Text_north, 96
+CON, Text_east, 97
+CON, Text_south, 98
+CON, Text_west, 99
+CON, V_line, 65
+CON, touch_cell_x, 30
+CON, touch_cell_y, 27
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PUB, returntouch, 2, 0
+PARAM, checkTouch, touchfeedback, 3, 0
+PUB, checkTouch, 3, 1
+PARAM, drawBox, x1, 4, 0
+PARAM, drawBox, y1, 4, 1
+PARAM, drawBox, x2, 4, 2
+PARAM, drawBox, y2, 4, 3
+PARAM, drawBox, bt, 4, 4
+PARAM, drawBox, bcolor, 4, 5
+PARAM, drawBox, fcolor, 4, 6
+PUB, drawBox, 4, 7
+PARAM, drawArc, x1, 5, 0
+PARAM, drawArc, y1, 5, 1
+PARAM, drawArc, r, 5, 2
+PARAM, drawArc, begangle, 5, 3
+PARAM, drawArc, endangle, 5, 4
+PARAM, drawArc, thickness, 5, 5
+PARAM, drawArc, color, 5, 6
+PUB, drawArc, 5, 7
+PARAM, writeString, x, 6, 0
+PARAM, writeString, y, 6, 1
+PARAM, writeString, fs, 6, 2
+PARAM, writeString, dir, 6, 3
+PARAM, writeString, color, 6, 4
+PARAM, writeString, strAddr, 6, 5
+PUB, writeString, 6, 6
+PARAM, writeHex, x, 7, 0
+PARAM, writeHex, y, 7, 1
+PARAM, writeHex, fs, 7, 2
+PARAM, writeHex, dir, 7, 3
+PARAM, writeHex, color, 7, 4
+PARAM, writeHex, value, 7, 5
+PARAM, writeHex, size, 7, 6
+PUB, writeHex, 7, 7
+PARAM, writeDec, x, 8, 0
+PARAM, writeDec, y, 8, 1
+PARAM, writeDec, fs, 8, 2
+PARAM, writeDec, dir, 8, 3
+PARAM, writeDec, color, 8, 4
+PARAM, writeDec, value, 8, 5
+PUB, writeDec, 8, 6

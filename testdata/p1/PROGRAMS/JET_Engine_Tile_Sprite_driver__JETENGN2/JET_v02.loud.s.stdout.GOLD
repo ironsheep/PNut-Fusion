@@ -1,0 +1,42 @@
+CON, SCANLINE_BUFFER, 30720
+CON, DISPLAY_LIST, 30556
+CON, request_scanline, 30554
+CON, unused1, 30552
+CON, unused2, 30550
+CON, border_color, 30548
+CON, oam_adr, 30546
+CON, oam_in_use, 30544
+CON, debug_shizzle, 30540
+CON, text_colors_old, 30538
+CON, first_subscreen, 30536
+CON, buffer_attribs, 30528
+CON, aatable, 30496
+CON, aatable8, 30480
+CON, text_colors, 30416
+CON, x_tiles, 16
+CON, y_tiles, 12
+CON, NUM_LINES, 224
+CON, num_sprites, 32
+PARAM, tv_start, NorP, 0, 0
+PUB, tv_start, 0, 1
+PUB, tv_stop, 1, 0
+PARAM, start, video_pins, 2, 0
+PARAM, start, NorP, 2, 1
+PUB, start, 2, 2
+PUB, Wait_Vsync, 3, 0
+PARAM, Set_Border_Color, bcolor, 4, 0
+PUB, Set_Border_Color, 4, 1
+PARAM, Set_Filter, i1, 5, 0
+PARAM, Set_Filter, s1p, 5, 1
+PARAM, Set_Filter, s1e, 5, 2
+PARAM, Set_Filter, s1s, 5, 3
+PARAM, Set_Filter, i2, 5, 4
+PARAM, Set_Filter, s2p, 5, 5
+PARAM, Set_Filter, s2e, 5, 6
+PARAM, Set_Filter, s2s, 5, 7
+PUB, Set_Filter, 5, 8
+PARAM, Set_Scrollborder, pal, 6, 0
+PARAM, Set_Scrollborder, patp, 6, 1
+PARAM, Set_Scrollborder, pate, 6, 2
+PARAM, Set_Scrollborder, pats, 6, 3
+PUB, Set_Scrollborder, 6, 4

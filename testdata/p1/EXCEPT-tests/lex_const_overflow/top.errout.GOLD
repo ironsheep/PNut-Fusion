@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Constant exceeds 32 bits
+Line:
+  x = 4294967300
+Offending Item: 4294967300

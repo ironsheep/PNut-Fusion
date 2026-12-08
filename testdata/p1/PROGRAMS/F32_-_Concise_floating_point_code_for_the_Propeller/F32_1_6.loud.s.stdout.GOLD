@@ -1,0 +1,113 @@
+CON, offGain, 4
+CON, SignFlag, 1
+CON, ZeroFlag, 2
+CON, NaNFlag, 8
+CON, offAdd, 0
+CON, offSub, 4
+CON, offMul, 8
+CON, offDiv, 12
+CON, offFloat, 16
+CON, offTruncRound, 20
+CON, offUintTrunc, 24
+CON, offSqr, 28
+CON, offCmp, 32
+CON, offSin, 36
+CON, offCos, 40
+CON, offTan, 44
+CON, offLog2, 48
+CON, offExp2, 52
+CON, offPow, 56
+CON, offFrac, 60
+CON, offMod, 64
+CON, offASinCos, 68
+CON, offATan2, 72
+CON, offCeil, 76
+CON, offFloor, 80
+PUB, start, 0, 0
+PUB, stop, 1, 0
+PUB, Cmd_ptr, 2, 0
+PUB, Call_ptr, 3, 0
+PARAM, atof, strptr, 4, 0
+PUB, atof, 4, 1
+PARAM, FAdd, a, 5, 0
+PARAM, FAdd, b, 5, 1
+PUB, FAdd, 5, 2
+PARAM, FSub, a, 6, 0
+PARAM, FSub, b, 6, 1
+PUB, FSub, 6, 2
+PARAM, FMul, a, 7, 0
+PARAM, FMul, b, 7, 1
+PUB, FMul, 7, 2
+PARAM, FDiv, a, 8, 0
+PARAM, FDiv, b, 8, 1
+PUB, FDiv, 8, 2
+PARAM, FFloat, n, 9, 0
+PUB, FFloat, 9, 1
+PARAM, UintTrunc, a, 10, 0
+PUB, UintTrunc, 10, 1
+PARAM, FTrunc, a, 11, 0
+PUB, FTrunc, 11, 1
+PARAM, FRound, a, 12, 0
+PUB, FRound, 12, 1
+PARAM, FloatTrunc, a, 13, 0
+PUB, FloatTrunc, 13, 1
+PARAM, FloatRound, a, 14, 0
+PUB, FloatRound, 14, 1
+PARAM, FSqr, a, 15, 0
+PUB, FSqr, 15, 1
+PARAM, FCmp, a, 16, 0
+PARAM, FCmp, b, 16, 1
+PUB, FCmp, 16, 2
+PARAM, Sin, a, 17, 0
+PUB, Sin, 17, 1
+PARAM, Cos, a, 18, 0
+PUB, Cos, 18, 1
+PARAM, Tan, a, 19, 0
+PUB, Tan, 19, 1
+PARAM, Log, a, 20, 0
+PUB, Log, 20, 1
+PARAM, Log2, a, 21, 0
+PUB, Log2, 21, 1
+PARAM, Log10, a, 22, 0
+PUB, Log10, 22, 1
+PARAM, Exp, a, 23, 0
+PUB, Exp, 23, 1
+PARAM, Exp2, a, 24, 0
+PUB, Exp2, 24, 1
+PARAM, Exp10, a, 25, 0
+PUB, Exp10, 25, 1
+PARAM, Pow, a, 26, 0
+PARAM, Pow, b, 26, 1
+PUB, Pow, 26, 2
+PARAM, Frac, a, 27, 0
+PUB, Frac, 27, 1
+PARAM, FNeg, a, 28, 0
+PUB, FNeg, 28, 1
+PARAM, FAbs, a, 29, 0
+PUB, FAbs, 29, 1
+PARAM, Radians, a, 30, 0
+PUB, Radians, 30, 1
+PARAM, Degrees, a, 31, 0
+PUB, Degrees, 31, 1
+PARAM, FMin, a, 32, 0
+PARAM, FMin, b, 32, 1
+PUB, FMin, 32, 2
+PARAM, FMax, a, 33, 0
+PARAM, FMax, b, 33, 1
+PUB, FMax, 33, 2
+PARAM, FMod, a, 34, 0
+PARAM, FMod, b, 34, 1
+PUB, FMod, 34, 2
+PARAM, ASin, a, 35, 0
+PUB, ASin, 35, 1
+PARAM, ACos, a, 36, 0
+PUB, ACos, 36, 1
+PARAM, ATan, a, 37, 0
+PUB, ATan, 37, 1
+PARAM, ATan2, a, 38, 0
+PARAM, ATan2, b, 38, 1
+PUB, ATan2, 38, 2
+PARAM, Floor, a, 39, 0
+PUB, Floor, 39, 1
+PARAM, Ceil, a, 40, 0
+PUB, Ceil, 40, 1

@@ -1,0 +1,4 @@
+top.spin(5:22) : error : Expected an assembly effect or end of line
+Line:
+        mov     a, b garbage
+Offending Item: garbage

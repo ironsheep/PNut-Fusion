@@ -1,0 +1,20 @@
+CON, ACK, 6
+PARAM, Start, rx, 0, 0
+PARAM, Start, tx, 0, 1
+PARAM, Start, rate, 0, 2
+PARAM, Start, cts, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PARAM, bSend, b, 2, 0
+PUB, bSend, 2, 1
+PARAM, wSend, w, 3, 0
+PUB, wSend, 3, 1
+PUB, GetByte, 4, 0
+PUB, GetWord, 5, 0
+PUB, GetAck, 6, 0
+PARAM, SendBytes, pbSource, 7, 0
+PARAM, SendBytes, bSize, 7, 1
+PUB, SendBytes, 7, 2
+PARAM, SendWords, pwSource, 8, 0
+PARAM, SendWords, wSize, 8, 1
+PUB, SendWords, 8, 2

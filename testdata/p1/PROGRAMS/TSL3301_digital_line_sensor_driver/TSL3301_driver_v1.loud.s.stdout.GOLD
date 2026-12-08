@@ -1,0 +1,24 @@
+CON, SDIN, 1
+CON, SDOUT, 0
+CON, SCLK, 2
+CON, Q_sw_sync, 24
+CON, sync_pin, 24
+CON, offset_line_ptr, 28
+PARAM, start, of_set, 0, 0
+PARAM, start, GC, 0, 1
+PUB, start, 0, 2
+PUB, CaptureFrame, 1, 0
+PARAM, GetFrameData, destination_addr, 2, 0
+PUB, GetFrameData, 2, 1
+PARAM, GetFrameDataLong, destination_addr, 3, 0
+PUB, GetFrameDataLong, 3, 1
+PUB, ResetTSL3301, 4, 0
+PARAM, SetTrigDly, dly, 5, 0
+PUB, SetTrigDly, 5, 1
+PARAM, SetIntegration, int, 6, 0
+PUB, SetIntegration, 6, 1
+PARAM, SetGains, off, 7, 0
+PARAM, SetGains, GC, 7, 1
+PUB, SetGains, 7, 2
+PARAM, get, idx, 8, 0
+PUB, get, 8, 1

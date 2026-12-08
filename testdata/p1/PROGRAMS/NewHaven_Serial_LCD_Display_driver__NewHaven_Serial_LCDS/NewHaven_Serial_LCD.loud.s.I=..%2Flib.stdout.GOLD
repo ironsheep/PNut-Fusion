@@ -1,0 +1,61 @@
+CON, LCD_CMD, 254
+CON, LCD_CLS, 81
+CON, LCD_ON, 65
+CON, LCD_OFF, 66
+CON, LCD_NOCURS, 12
+CON, LCD_ULCURS_ON, 71
+CON, LCD_ULCURS_OFF, 72
+CON, LCD_BLKCURS_ON, 75
+CON, LCD_BLKCURS_OFF, 76
+CON, LCD_CURPOS, 69
+CON, LCD_CURHOME, 70
+CON, LCD_SCRLEFT, 85
+CON, LCD_SCRRIGHT, 86
+CON, LCD_LEFT, 73
+CON, LCD_RIGHT, 74
+CON, LCD_BKSPC, 78
+CON, LCD_CONTRAST, 82
+CON, LCD_BACKLIGHT, 83
+CON, LCD_CUSTCHAR, 84
+CON, LCD_SETBAUD, 97
+CON, LCD_SET_I2C, 98
+CON, LCD_VERSION, 112
+CON, LCD_SHOWBAUD, 113
+CON, LCD_SHOW_I2C, 114
+PARAM, init, pin, 0, 0
+PARAM, init, baud, 0, 1
+PARAM, init, lines, 0, 2
+PARAM, init, columns, 0, 3
+PUB, init, 0, 4
+PUB, finalize, 1, 0
+PARAM, putc, txByte, 2, 0
+PUB, putc, 2, 1
+PARAM, str, strAddr, 3, 0
+PUB, str, 3, 1
+PARAM, dec, value, 4, 0
+PUB, dec, 4, 1
+PARAM, hex, value, 5, 0
+PARAM, hex, digits, 5, 1
+PUB, hex, 5, 2
+PARAM, bin, value, 6, 0
+PARAM, bin, digits, 6, 1
+PUB, bin, 6, 2
+PUB, cls, 7, 0
+PUB, home, 8, 0
+PARAM, gotoxy, col, 9, 0
+PARAM, gotoxy, line, 9, 1
+PUB, gotoxy, 9, 2
+PARAM, clrln, line, 10, 0
+PUB, clrln, 10, 1
+PARAM, cursor, cval, 11, 0
+PUB, cursor, 11, 1
+PUB, scrollLeft, 12, 0
+PUB, scrollRight, 13, 0
+PUB, cursorLeft, 14, 0
+PUB, cursorRight, 15, 0
+PUB, displayOff, 16, 0
+PUB, displayOn, 17, 0
+PARAM, contrast, cval, 18, 0
+PUB, contrast, 18, 1
+PARAM, backLight, brightness, 19, 0
+PUB, backLight, 19, 1

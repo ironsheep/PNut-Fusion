@@ -1,0 +1,464 @@
+Compiling...
+vga_Drive.spin
+Done.
+Program size is 2796 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CLRSCR
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: HOME
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: BSP
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: SETCOLOR
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: CR
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: MOVEX
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: MOVEY
+TYPE: 43   VALUE: 00000280 (00000000)   NAME: HP
+TYPE: 43   VALUE: 000001E0 (00000000)   NAME: VP
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: HF
+TYPE: 43   VALUE: 00000028 (00000000)   NAME: HS
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: HB
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: VF
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: VS
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: VB
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: HN
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: VN
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: PR
+TYPE: 43   VALUE: 00000050 (00000000)   NAME: COLS
+TYPE: 43   VALUE: 00000028 (00000000)   NAME: ROWS
+TYPE: 43   VALUE: 00007380 (00000000)   NAME: SCREEN
+TYPE: 43   VALUE: 00007330 (00000000)   NAME: COLORS
+TYPE: 43   VALUE: 0000732A (00000000)   NAME: CURSOR
+TYPE: 43   VALUE: 00007328 (00000000)   NAME: COGUSE
+TYPE: 43   VALUE: 00007324 (00000000)   NAME: SYNC
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: SCANBUFF
+TYPE: 43   VALUE: 00000081 (00000000)   NAME: SCANCODE
+TYPE: 43   VALUE: 00000183 (00000000)   NAME: MAINCODE
+TYPE: 43   VALUE: 0000006D (00000000)   NAME: MAIN_SIZE
+TYPE: 43   VALUE: 00000303 (00000000)   NAME: HV_INACTIVE
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: VIDEOCOG
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000503 (00000004)   NAME: STARTX
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: BIN
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: OUT
+TYPE: 53   VALUE: 0000000A (00000005)   NAME: NEWLINE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COLNO
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: ROWNO
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: ARG
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: ROWCLR
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: BGCLR
+TYPE: 4A   VALUE: 0000002C (00000000)   NAME: D0
+TYPE: 4A   VALUE: 00000030 (00000004)   NAME: MOVE
+TYPE: 4A   VALUE: 0000003C (00000010)   NAME: WAITVID
+TYPE: 4A   VALUE: 00000040 (00000014)   NAME: SHR
+TYPE: 4A   VALUE: 0000008C (00000060)   NAME: D0S0
+TYPE: 4A   VALUE: 00000090 (00000064)   NAME: D1
+TYPE: 4A   VALUE: 00000094 (00000068)   NAME: MAIN_CTR
+TYPE: 4A   VALUE: 00000098 (0000006c)   NAME: SCAN_CTR
+TYPE: 4A   VALUE: 0000009C (00000070)   NAME: I0
+TYPE: 4A   VALUE: 000000A0 (00000074)   NAME: I1
+TYPE: 4A   VALUE: 000000A4 (00000078)   NAME: I2
+TYPE: 4A   VALUE: 000000A8 (0000007c)   NAME: I3
+TYPE: 4A   VALUE: 000000AC (00000080)   NAME: I4
+TYPE: 4A   VALUE: 000000B0 (00000084)   NAME: REG_DIRA
+TYPE: 4A   VALUE: 000000B4 (00000088)   NAME: REG_DIRB
+TYPE: 4A   VALUE: 000000B8 (0000008c)   NAME: REG_VCFG
+TYPE: 4A   VALUE: 000000BC (00000090)   NAME: SYNC_CNT
+TYPE: 4A   VALUE: 000000C0 (00000094)   NAME: MAIN_BEGIN
+TYPE: 4A   VALUE: 000000C0 (0000060c)   NAME: VSYNC
+TYPE: 4A   VALUE: 000000C8 (00000614)   NAME: VB_LINES
+TYPE: 4A   VALUE: 000000E0 (0000062c)   NAME: FOURLINE
+TYPE: 4A   VALUE: 000000FC (00000648)   NAME: HALFROW
+TYPE: 4A   VALUE: 00000104 (00000650)   NAME: COLUMN
+TYPE: 4A   VALUE: 00000120 (0000066c)   NAME: PIXA
+TYPE: 4A   VALUE: 00000124 (00000670)   NAME: PIXB
+TYPE: 4A   VALUE: 00000138 (00000684)   NAME: CURSOR
+TYPE: 4A   VALUE: 00000188 (000006d4)   NAME: XOR
+TYPE: 4A   VALUE: 0000018C (000006d8)   NAME: NOCURSOR
+TYPE: 4A   VALUE: 000001A4 (000006f0)   NAME: SCANLINE
+TYPE: 4A   VALUE: 000001AC (000006f8)   NAME: SCANRET
+TYPE: 4A   VALUE: 000001E0 (0000072c)   NAME: VF_LINES
+TYPE: 4A   VALUE: 000001EC (00000738)   NAME: BLANK_VSYNC
+TYPE: 4A   VALUE: 000001F0 (0000073c)   NAME: BLANK
+TYPE: 4A   VALUE: 00000214 (00000760)   NAME: BLANK_RET
+TYPE: 4A   VALUE: 00000214 (00000760)   NAME: BLANK_VSYNC_RET
+TYPE: 4A   VALUE: 00000218 (00000764)   NAME: SCREEN_BASE
+TYPE: 4A   VALUE: 0000021C (00000768)   NAME: COLOR_BASE
+TYPE: 4A   VALUE: 00000220 (0000076c)   NAME: CURSOR_BASE
+TYPE: 4A   VALUE: 00000224 (00000770)   NAME: FONT_BASE
+TYPE: 4A   VALUE: 00000228 (00000774)   NAME: FONT_THIRD
+TYPE: 4A   VALUE: 0000022C (00000778)   NAME: HX
+TYPE: 4A   VALUE: 00000230 (0000077c)   NAME: VSCL_LINE2X
+TYPE: 4A   VALUE: 00000234 (00000780)   NAME: VSCL_CHR
+TYPE: 4A   VALUE: 00000238 (00000784)   NAME: COLORMASK
+TYPE: 4A   VALUE: 0000023C (00000788)   NAME: LONGMASK
+TYPE: 4A   VALUE: 00000240 (0000078c)   NAME: SLOWBIT
+TYPE: 4A   VALUE: 00000244 (00000790)   NAME: FASTBIT
+TYPE: 4A   VALUE: 00000248 (00000794)   NAME: UNDERSCORE
+TYPE: 4A   VALUE: 0000024C (00000798)   NAME: HV
+TYPE: 4A   VALUE: 00000250 (0000079c)   NAME: HVSYNC
+TYPE: 4B   VALUE: 00000254 (000007a0)   NAME: SCREEN_PTR
+TYPE: 4B   VALUE: 00000254 (000007a4)   NAME: COLOR_PTR
+TYPE: 4B   VALUE: 00000254 (000007a8)   NAME: FONT_PTR
+TYPE: 4B   VALUE: 00000254 (000007ac)   NAME: X
+TYPE: 4B   VALUE: 00000254 (000007b0)   NAME: Y
+TYPE: 4B   VALUE: 00000254 (000007b4)   NAME: Z
+TYPE: 4B   VALUE: 00000254 (000007b8)   NAME: ROW
+TYPE: 4B   VALUE: 00000254 (000007bc)   NAME: FOURS
+TYPE: 4A   VALUE: 00000254 (000007c0)   NAME: FONT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BASEPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BASEPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SCREENPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COLORPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CURSORPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: SYNCPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: J
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: C
+
+Distilled longs: 0
+
+OBJ bytes: 3117
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 00 DC 0A DC 0A 0B 00 54 08 00 00 5D 08 00 00   ........T...]...
+0010- 96 08 08 00 2F 09 04 00 47 09 00 00 54 09 04 00   ..../...G...T...
+0020- 92 09 00 00 BA 09 00 00 D1 09 00 00 A0 0A 00 00   ................
+0030- 00 02 00 00 91 DE BF A0 18 02 BC 84 01 34 FC E4   .............4..
+0040- 1C 02 BD A0 1D 04 BD A0 19 08 BC 80 19 0A BC 80   ................
+0050- 01 38 FC 80 00 3A BC 80 04 36 FC E4 1E 40 BE A0   .8...:...6...@..
+0060- 1F 42 BE A0 20 44 BE A0 21 EC BF A0 22 EE BF A0   .B.. D..!..."...
+0070- 14 F4 FF 58 23 FC BF A0 01 FE FF A0 E1 49 BC F8   ...X#........I..
+0080- 0E F0 FF 58 00 48 FC F8 64 FE FF A0 83 01 7C 5C   ...X.H..d.....|\
+0090- 01 02 00 00 00 04 00 00 6D 00 00 00 50 00 00 00   ........m...P...
+00A0- 01 D6 3F FC 08 02 FC 28 18 FE FF A0 00 CE 7F FC   ..?....(........
+00B0- BE 01 7C 5C 00 00 00 00 00 00 00 00 00 00 00 00   ..|\............
+00C0- 00 00 00 00 03 D6 FF A0 CE B1 FF 5C 1C D6 FF A0   ...........\....
+00D0- CE B1 FF 5C D9 D1 BF A0 DA D3 BF A0 00 DC FF A0   ...\............
+00E0- 3C DE FF A0 DD D5 BF A0 09 D4 FF 2C DC D5 BF 80   <..........,....
+00F0- 00 36 FF 54 00 38 FF 54 02 D8 FF A0 DF FF BF A0   .6.T.8.T........
+0100- 00 CA 7F FC 28 D6 FF A0 E8 DB BF 00 07 DA FF 20   ....(.......... 
+0110- 17 DA FF 29 EA DB BF 80 00 36 BF 80 00 38 BF 80   ...).....6...8..
+0120- 01 D0 FF 80 ED 03 BC 08 E2 03 8C 6C 94 D7 FF E4   ...........l....
+0130- 92 D9 FF E4 50 D0 FF 84 02 DA FF A0 DB D7 BF 00   ....P...........
+0140- 01 B6 FF 80 50 D6 7F 85 DB D9 BF 00 01 B6 FF 80   ....P...........
+0150- EE D9 3F 86 DB D9 BF 00 01 B6 FF 80 B6 01 5C 5C   ..?...........\\
+0160- 01 D6 FF 80 EB 6B BF 54 02 D8 7F 61 01 D8 7F 62   .....k.T...a...b
+0170- B6 01 48 5C F1 C7 23 61 F1 C9 13 61 04 D8 7F 62   ..H\..#a...a...b
+0180- E2 D7 AB A0 E5 D7 97 A0 02 BA 57 86 EB 03 88 6C   ..........W....l
+0190- A1 DB FF E4 06 B6 FF 84 E9 D7 BF 04 E1 D7 BF 60   ...............`
+01A0- E6 D7 BF 68 04 D8 FF A0 E0 FF BF A0 81 00 7C 5C   ...h..........|\
+01B0- 28 FE FF A0 01 CE 7F FC 80 FE FF A0 00 CE 7F FC   (...............
+01C0- 08 A0 FC 28 BC D9 FF E4 02 BA FF 80 03 BA FF E1   ...(............
+01D0- 50 D0 F3 80 02 D2 F3 80 01 DC F3 80 8B DF FF E4   P...............
+01E0- F0 C5 3F 08 09 D6 FF A0 CF B1 FF 5C 83 01 7C 5C   ..?........\..|\
+01F0- 01 CF FF 6C DE FF BF A0 00 CE 7F FC 18 FE FF A0   ...l............
+0200- 00 CE 7F FC 28 FE FF A0 01 CE 7F FC 80 FE FF A0   ....(...........
+0210- 00 CE 7F FC CF D7 FF E4 00 00 7C 5C 00 00 00 00   ..........|\....
+0220- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0230- 80 02 00 00 80 06 00 00 08 10 00 00 FC FC 00 00   ................
+0240- FF FF FF FF 00 00 00 02 00 00 00 01 00 00 FF FF   ................
+0250- 03 03 00 00 03 01 00 00 00 00 08 0C 00 00 10 30   ...............0
+0260- 00 18 3C 7E 00 18 18 18 00 3C 42 81 00 3C 42 99   ..<~.....<B..<B.
+0270- 00 FF 81 81 00 FF C3 E7 02 06 0E 1E 00 00 00 1C   ................
+0280- 00 00 00 00 00 00 00 00 18 18 18 18 18 18 18 18   ................
+0290- 00 00 00 00 18 18 18 18 00 00 00 00 18 18 18 18   ................
+02A0- 18 18 18 18 18 18 18 18 18 18 18 18 00 FF FF 00   ................
+02B0- 66 33 99 CC 66 66 66 66 55 AA 55 AA 0F 0F 0F 0F   f3..ffffU.U.....
+02C0- 0F 0F 0F 0F 0F 0F 0F 0F 0F 0F 0F 0F 00 00 00 00   ................
+02D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 18 3C 3C   ..............<<
+02E0- 00 66 66 77 00 36 36 7F 18 18 7C 66 00 00 00 46   .ffw.66...|f...F
+02F0- 00 0E 1B 1B 00 18 18 1C 00 30 18 0C 00 06 0C 18   .........0......
+0300- 00 00 00 66 00 00 00 18 00 00 00 00 00 00 00 00   ...f............
+0310- 00 00 00 00 00 00 40 60 00 3E 63 73 00 10 18 1E   ......@`.>cs....
+0320- 00 3C 66 66 00 3C 66 60 00 30 38 3C 00 7E 06 06   .<ff.<f`.08<.~..
+0330- 00 38 0C 06 00 7F 63 63 00 3C 66 66 00 3C 66 66   .8....cc.<ff.<ff
+0340- 00 00 00 1C 00 00 00 00 00 60 30 18 00 00 00 00   .........`0.....
+0350- 00 06 0C 18 00 3C 66 60 00 3E 67 63 00 3C 66 66   .....<f`.>gc.<ff
+0360- 00 3F 66 66 00 3C 66 63 00 1F 36 66 00 7F 46 06   .?ff.<fc..6f..F.
+0370- 00 7F 46 06 00 3C 66 63 00 63 63 63 00 3C 18 18   ..F..<fc.ccc.<..
+0380- 00 78 30 30 00 67 66 36 00 0F 06 06 00 63 77 7F   .x00.gf6.....cw.
+0390- 00 63 63 67 00 1C 36 63 00 3F 66 66 00 1C 36 63   .ccg..6c.?ff..6c
+03A0- 00 3F 66 66 00 3C 66 66 00 7E 5A 18 00 66 66 66   .?ff.<ff.~Z..fff
+03B0- 00 66 66 66 00 63 63 63 00 66 66 66 00 66 66 66   .fff.ccc.fff.fff
+03C0- 00 7F 63 31 00 3C 0C 0C 00 00 01 03 00 3C 30 30   ..c1.<.......<00
+03D0- 00 08 1C 36 00 00 00 00 00 00 00 0C 00 00 00 00   ...6............
+03E0- 00 07 06 06 00 00 00 00 00 38 30 30 00 00 00 00   .........800....
+03F0- 00 38 6C 0C 00 00 00 00 00 07 06 06 00 18 18 00   .8l.............
+0400- 00 60 60 00 00 07 06 06 00 1E 18 18 00 00 00 00   .``.............
+0410- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0420- 00 00 00 00 00 00 00 00 00 00 08 0C 00 00 00 00   ................
+0430- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0440- 00 00 00 00 00 70 18 18 00 18 18 18 00 0E 18 18   .....p..........
+0450- 00 CE DB 73 00 00 18 18 7E 7E 0C 08 7E 7E 30 10   ...s....~~..~~0.
+0460- 18 18 18 18 18 18 18 7E 81 81 81 81 BD BD BD 99   .......~........
+0470- 81 81 81 81 BD 99 BD E7 3E 7E 3E 1E 3E 3E 3E 1C   ........>~>.>>>.
+0480- 00 C0 F0 30 00 03 0F 0C 30 F0 C0 00 0C 0F 03 00   ...0....0.......
+0490- 00 FF FF 00 18 18 18 18 00 FF FF 18 18 FF FF 00   ................
+04A0- 18 F8 F8 18 18 1F 1F 18 18 FF FF 18 00 FF FF 00   ................
+04B0- 66 33 99 CC 66 66 66 66 55 AA 55 AA 0F 0F FF FF   f3..ffffU.U.....
+04C0- 0F 0F F0 F0 0F 0F 0F 0F 0F 0F 00 00 00 00 FF FF   ................
+04D0- 00 00 F0 F0 00 00 0F 0F 00 00 00 00 3C 18 18 00   ............<...
+04E0- 33 00 00 00 36 36 36 7F 06 3C 60 66 66 30 18 0C   3...666..<`ff0..
+04F0- 0E 5B 7B 33 0C 00 00 00 06 06 06 0C 30 30 30 18   .[{3........000.
+0500- 3C FF 3C 66 18 7E 18 18 00 00 00 00 00 7E 00 00   <.<f.~.......~..
+0510- 00 00 00 00 30 18 0C 06 7B 6B 6F 67 18 18 18 18   ....0...{kog....
+0520- 60 30 18 0C 60 38 60 60 36 33 7F 30 06 3E 60 60   `0..`8``63.0.>``
+0530- 06 3E 66 66 60 30 18 0C 6E 3C 76 66 66 7C 60 60   .>ff`0..n<vff|``
+0540- 1C 00 00 1C 1C 1C 00 00 0C 06 0C 18 7E 00 7E 00   ............~.~.
+0550- 30 60 30 18 30 18 18 00 7B 7B 3B 03 66 7E 66 66   0`0.0...{{;.f~ff
+0560- 66 3E 66 66 03 03 03 63 66 66 66 66 26 3E 26 06   f>ff...cffff&>&.
+0570- 26 3E 26 06 03 03 73 63 63 7F 63 63 18 18 18 18   &>&...scc.cc....
+0580- 30 30 33 33 36 1E 36 36 06 06 46 66 7F 6B 63 63   00336.66..Ff.kcc
+0590- 6F 7F 7B 73 63 63 63 63 66 3E 06 06 63 63 63 7B   o.{sccccf>..ccc{
+05A0- 66 3E 36 66 06 1C 30 66 18 18 18 18 66 66 66 66   f>6f..0f....ffff
+05B0- 66 66 66 66 63 6B 6B 36 3C 18 3C 66 66 3C 18 18   ffffckk6<.<ff<..
+05C0- 18 0C 06 43 0C 0C 0C 0C 06 0C 18 30 30 30 30 30   ...C.......00000
+05D0- 63 00 00 00 00 00 00 00 1C 38 30 00 1E 30 3E 33   c........80..0>3
+05E0- 3E 66 66 66 3C 66 06 06 3E 33 33 33 3C 66 7E 06   >fff<f..>333<f~.
+05F0- 0C 3E 0C 0C 6E 33 33 33 36 6E 66 66 1C 18 18 18   .>..n3336nff....
+0600- 70 60 60 60 66 36 1E 36 18 18 18 18 3F 6B 6B 6B   p```f6.6....?kkk
+0610- 3E 66 66 66 3C 66 66 66 3B 66 66 66 6E 33 33 33   >fff<fff;fffn333
+0620- 37 76 6E 06 3C 66 0C 30 7E 0C 0C 0C 33 33 33 33   7vn.<f.0~...3333
+0630- 66 66 66 66 63 63 6B 6B 63 36 1C 1C 66 66 66 66   ffffcckkc6..ffff
+0640- 7E 62 30 0C 0C 06 0C 18 18 18 18 18 30 60 30 18   ~b0.........0`0.
+0650- 00 00 00 00 7E 18 18 00 00 00 00 00 00 00 00 00   ....~...........
+0660- 18 18 00 00 3C 18 00 00 42 3C 00 00 42 3C 00 00   ....<...B<..B<..
+0670- 81 FF 00 00 C3 FF 00 00 0E 06 02 00 00 00 00 00   ................
+0680- 18 18 18 18 18 18 18 18 00 00 00 00 00 00 00 00   ................
+0690- 00 00 00 00 18 18 18 18 18 18 18 18 00 00 00 00   ................
+06A0- 18 18 18 18 18 18 18 18 18 18 18 18 00 FF FF 00   ................
+06B0- 66 33 99 CC 66 66 66 66 55 AA 55 AA FF FF FF FF   f3..ffffU.U.....
+06C0- F0 F0 F0 F0 0F 0F 0F 0F 00 00 00 00 FF FF FF FF   ................
+06D0- F0 F0 F0 F0 0F 0F 0F 0F 00 00 00 00 18 18 00 00   ................
+06E0- 00 00 00 00 36 36 00 00 3E 18 18 00 66 62 00 00   ....66..>...fb..
+06F0- 3B 6E 00 00 00 00 00 00 18 30 00 00 0C 06 00 00   ;n.......0......
+0700- 00 00 00 00 00 00 00 00 1C 1C 18 0C 00 00 00 00   ................
+0710- 1C 1C 00 00 03 01 00 00 63 3E 00 00 18 7E 00 00   ........c>...~..
+0720- 66 7E 00 00 66 3C 00 00 30 78 00 00 66 3C 00 00   f~..f<..0x..f<..
+0730- 66 3C 00 00 0C 0C 00 00 66 3C 00 00 30 1C 00 00   f<......f<..0...
+0740- 1C 00 00 00 1C 1C 18 0C 30 60 00 00 00 00 00 00   ........0`......
+0750- 0C 06 00 00 18 18 00 00 07 3E 00 00 66 66 00 00   .........>..ff..
+0760- 66 3F 00 00 66 3C 00 00 36 1F 00 00 46 7F 00 00   f?..f<..6...F...
+0770- 06 0F 00 00 66 7C 00 00 63 63 00 00 18 3C 00 00   ....f|..cc...<..
+0780- 33 1E 00 00 66 67 00 00 66 7F 00 00 63 63 00 00   3...fg..f...cc..
+0790- 63 63 00 00 36 1C 00 00 06 0F 00 00 36 3C 60 00   cc..6.......6<`.
+07A0- 66 67 00 00 66 3C 00 00 18 3C 00 00 66 3C 00 00   fg..f<...<..f<..
+07B0- 3C 18 00 00 36 36 00 00 66 66 00 00 18 3C 00 00   <...66..ff...<..
+07C0- 63 7F 00 00 0C 3C 00 00 60 40 00 00 30 3C 00 00   c....<..`@..0<..
+07D0- 00 00 00 00 00 00 FF FF 00 00 00 00 33 6E 00 00   ............3n..
+07E0- 66 3B 00 00 66 3C 00 00 33 6E 00 00 66 3C 00 00   f;..f<..3n..f<..
+07F0- 0C 1E 00 00 3E 30 33 1E 66 67 00 00 18 7E 00 00   ....>03.fg...~..
+0800- 60 66 66 3C 66 67 00 00 18 7E 00 00 6B 6B 00 00   `ff<fg...~..kk..
+0810- 66 66 00 00 66 3C 00 00 66 3E 06 0F 33 3E 30 78   ff..f<..f>..3>0x
+0820- 06 0F 00 00 66 3C 00 00 6C 38 00 00 33 6E 00 00   ....f<..l8..3n..
+0830- 3C 18 00 00 36 36 00 00 36 63 00 00 7C 60 30 1C   <...66..6c..|`0.
+0840- 46 7E 00 00 18 70 00 00 18 18 00 00 18 0E 00 00   F~...p..........
+0850- 00 00 00 00 7E 00 00 00 39 73 28 64 90 36 ED 33   ....~...9s(d.6.3
+0860- 32 39 73 80 3B 20 20 20 20 38 50 38 28 F4 37 01   29s.;    8P8(.7.
+0870- F6 1A 39 73 30 39 08 F0 38 28 19 39 73 2A 35 38   ..9s09..8(.9s*58
+0880- 06 18 35 46 80 41 35 49 00 64 39 73 80 39 73 30   ..5F.A5I.d9s.9s0
+0890- 39 73 2A 39 73 24 05 03 33 32 01 05 04 3B 20 00   9s*9s$..32...; .
+08A0- 00 FF 64 38 38 E8 38 06 E3 EC C5 80 B8 37 27 64   ..d88.8......7'd
+08B0- 38 18 E8 E3 79 64 37 04 E8 35 FC 7D 78 7C E8 C5   8...yd7..5.}x|..
+08C0- 80 B0 78 7C E7 E8 C5 80 B4 3F 91 37 0F EC C5 80   ..x|.....?.7....
+08D0- BC C7 82 18 6B 37 21 1E C7 82 54 C5 82 24 38 09   ....k7!...T..$8.
+08E0- 85 81 E0 38 1C 85 80 C8 36 C5 82 28 34 C7 2C 74   ...8....6..(4.,t
+08F0- 28 36 EC 39 73 28 36 91 37 0C 3F 91 EC 23 38 09   (6.9s(6.7.?..#8.
+0900- 37 01 EC 85 81 E0 38 1C 37 01 ED 85 80 C8 35 C5   7.....8.7.....5.
+0910- 82 28 34 C7 2C 74 28 36 EC 39 73 28 35 91 39 73   .(4.,t(6.9s(5.9s
+0920- 28 35 90 39 73 28 36 90 F0 0A 04 34 33 04 03 01   (5.9s(6....43...
+0930- 05 04 32 35 65 39 73 28 64 90 0A 09 39 73 28 64   ..25e9s(d...9s(d
+0940- 92 98 36 ED 21 35 36 66 02 6B 32 64 16 08 08 01   ..6.!56f.k2d....
+0950- 66 AE 80 05 09 09 78 32 64 35 F9 0A 07 66 46 01   f.....x2d5...fF.
+0960- 38 2D 05 09 3B 3B 9A CA 00 69 38 0A 08 27 64 68   8-..;;...i8..'dh
+0970- FE 0A 10 01 64 68 F6 38 30 EC 05 09 68 66 57 62   ....dh.80...hfWb
+0980- 1C 04 0C 60 68 36 FC F2 0A 05 01 38 30 05 09 38   ...`h6.....80..8
+0990- 0A 6A 56 09 59 32 37 02 68 ED 37 00 E3 66 43 68   .jV.Y27.h.7..fCh
+09A0- 08 1B 01 35 39 09 B5 37 01 66 C1 37 23 E8 38 30   ...59..7.f.7#.80
+09B0- 38 39 12 38 41 38 46 12 0F 05 09 09 65 32 37 04   89.8A8F.....e27.
+09C0- 68 ED 66 43 68 08 0D 01 36 66 C1 36 E8 38 30 EC   h.fCh...6f.6.80.
+09D0- 05 09 09 73 32 39 0A 9F 48 35 0D 1C 38 0C 0D 80   ...s29..H5..8...
+09E0- 89 39 01 01 0D 80 90 39 01 02 0D 80 92 38 0E 0D   .9.....9.....8..
+09F0- 80 9D 37 23 0D 80 A2 0C 39 0A 65 64 35 0D 34 36   ..7#....9.ed5.46
+0A00- 0D 80 46 37 02 0D 80 46 38 0D 0D 80 55 38 0C 0D   ..F7...F8...U8..
+0A10- 80 54 38 0E 0D 80 4F 37 23 0D 80 4A 64 39 73 80   .T8...O7#..Jd9s.
+0A20- 44 38 50 F4 EC 42 AE EC 81 40 38 50 FC 0A 03 01   D8P..B...@8P....
+0A30- 05 0A 0C 39 73 80 3B 20 20 20 20 38 50 38 28 F4   ...9s.;    8P8(.
+0A40- 37 01 F6 1A 35 46 80 41 0C 35 46 80 41 0C 40 35   7...5F.A.5F.A.@5
+0A50- FA 0A 0E 37 04 39 73 80 44 38 50 F4 EC 42 B6 EC   ...7.9s.D8P..B..
+0A60- 81 0C 01 05 0A 0C 64 49 0C 0C 64 38 28 36 ED E5   ......dI..d8(6..
+0A70- 89 0C 39 01 01 49 0C 64 89 0D 39 01 02 49 0C 88   ..9..I.d..9..I..
+0A80- 0D 37 02 E3 64 EA 39 73 30 88 0C B1 35 49 0C 64   .7..d.9s0...5I.d
+0A90- 38 50 36 ED E5 41 35 49 0C 64 38 28 36 ED E5 45   8P6..A5I.d8(6..E
+0AA0- 35 49 0C 32 35 41 46 A6 38 28 FC 0A 2F 39 73 80   5I.25AF.8(../9s.
+0AB0- 39 73 80 38 50 EC 38 28 36 ED 38 50 F4 37 01 F6   9s.8P.8(6.8P.7..
+0AC0- 1E 39 73 80 38 50 38 28 36 ED F4 EC 3B 20 20 20   .9s.8P8(6...;   
+0AD0- 20 38 50 37 01 F6 1A 38 28 36 ED 45 32 00 00 00    8P7...8(6.E2...
+0AE0- 57 43 4C 52 53 43 52 10 00 00 00 00 48 4F 4D 45   WCLRSCR.....HOME
+0AF0- 10 01 00 00 00 42 53 50 10 08 00 00 00 53 45 54   .....BSP.....SET
+0B00- 43 4F 4C 4F 52 10 0C 00 00 00 43 52 10 0D 00 00   COLOR.....CR....
+0B10- 00 4D 4F 56 45 58 10 0E 00 00 00 4D 4F 56 45 59   .MOVEX.....MOVEY
+0B20- 10 0F 00 00 00 48 50 10 80 02 00 00 56 50 10 E0   .....HP.....VP..
+0B30- 01 00 00 48 46 10 18 00 00 00 48 53 10 28 00 00   ...HF.....HS.(..
+0B40- 00 48 42 10 80 00 00 00 56 46 10 09 00 00 00 56   .HB.....VF.....V
+0B50- 53 10 03 00 00 00 56 42 10 1C 00 00 00 48 4E 10   S.....VB.....HN.
+0B60- 01 00 00 00 56 4E 10 01 00 00 00 50 52 10 1E 00   ....VN.....PR...
+0B70- 00 00 43 4F 4C 53 10 50 00 00 00 52 4F 57 53 10   ..COLS.P...ROWS.
+0B80- 28 00 00 00 53 43 52 45 45 4E 10 80 73 00 00 43   (...SCREEN..s..C
+0B90- 4F 4C 4F 52 53 10 30 73 00 00 43 55 52 53 4F 52   OLORS.0s..CURSOR
+0BA0- 10 2A 73 00 00 43 4F 47 55 53 45 10 28 73 00 00   .*s..COGUSE.(s..
+0BB0- 53 59 4E 43 10 24 73 00 00 53 43 41 4E 42 55 46   SYNC.$s..SCANBUF
+0BC0- 46 10 01 00 00 00 53 43 41 4E 43 4F 44 45 10 81   F.....SCANCODE..
+0BD0- 00 00 00 4D 41 49 4E 43 4F 44 45 10 83 01 00 00   ...MAINCODE.....
+0BE0- 4D 41 49 4E 5F 53 49 5A 45 10 6D 00 00 00 48 56   MAIN_SIZE.m...HV
+0BF0- 5F 49 4E 41 43 54 49 56 45 10 03 03 00 00 56 49   _INACTIVE.....VI
+0C00- 44 45 4F 43 4F 47 01 53 54 41 52 54 01 53 54 41   DEOCOG.START.STA
+0C10- 52 54 58 05 53 54 4F 50 00 53 54 52 01 44 45 43   RTX.STOP.STR.DEC
+0C20- 01 48 45 58 02 42 49 4E 02 4F 55 54 01            .HEX.BIN.OUT.
+Modified Tiny Basic for use with Propeller Demo Board and Hydra.
+Based on High-Res Text Driver written by Parallax, Inc. & copyright (c) 2006.
+
+Portions copyright (c) 2008 Michael Green.  See end of file for terms of use.
+ Modified by Michael Green to include Set FG/BG Color
+ This object generates a 1024x768 VGA signal which contains 128 columns x 64
+ rows of 8x12 characters. Each row can have a unique forground/background
+ color combination and each character can be inversed. There are also two
+ cursors which can be independently controlled (ie. mouse and keyboard). A
+ sync indicator signals each time the screen is refreshed (you may ignore).
+
+ You must provide buffers for the screen, colors, cursors, and sync. Once
+ started, all interfacing is done via memory. To this object, all buffers are
+ read-only, with the exception of the sync indicator which gets written with
+ -1. You may freely write all buffers to affect screen appearance. Have fun!
+
+
+Object "vga_Drive" Interface:
+
+PUB  videoCog(i)
+PUB  start(basePin)
+PUB  startX(BasePin, ScreenPtr, ColorPtr, CursorPtr, SyncPtr) : 
+PUB  stop
+PUB  str(stringptr)
+PUB  dec(value)
+PUB  hex(value, digits)
+PUB  bin(value, digits)
+PUB  out(c)
+
+Program:  695 Longs
+Variable: 4 Longs
+
+________________
+PUB  videoCog(i)
+
+
+___________________
+PUB  start(basePin)
+
+
+________________________________________________________________
+PUB  startX(BasePin, ScreenPtr, ColorPtr, CursorPtr, SyncPtr) : 
+
+ Start VGA driver - starts two COGs
+ returns false if two COGs not available
+
+     BasePin = VGA starting pin (0, 8, 16, 24, etc.)
+
+   ScreenPtr = Pointer to 8,192 bytes containing ASCII codes for each of the
+               128x64 screen characters. Each byte's top bit controls color
+               inversion while the lower seven bits provide the ASCII code.
+               Screen memory is arranged left-to-right, top-to-bottom.
+
+               screen byte example: %1_1000001 = inverse "A"
+
+    ColorPtr = Pointer to 64 words which define the foreground and background
+               colors for each row. The lower byte of each word contains the
+               foreground RGB data for that row, while the upper byte
+               contains the background RGB data. The RGB data in each byte is
+               arranged as %RRGGBB00 (4 levels each).
+
+               color word example: %%0020_3300 = gold on blue
+
+   CursorPtr = Pointer to 6 bytes which control the cursors:
+
+               bytes 0,1,2: X, Y, and MODE of cursor 0
+               bytes 3,4,5: X, Y, and MODE of cursor 1
+
+               X and Y are in terms of screen characters
+               (left-to-right, top-to-bottom)
+
+               MODE uses three bottom bits:
+
+                      %x00 = cursor off
+                      %x01 = cursor on
+                      %x10 = cursor on, blink slow
+                      %x11 = cursor on, blink fast
+                      %0xx = cursor is solid block
+                      %1xx = cursor is underscore
+
+               cursor example: 127, 63, %010 = blinking block in lower-right
+
+     SyncPtr = Pointer to long which gets written with -1 upon each screen
+               refresh. May be used to time writes/scrolls, so that chopiness
+               can be avoided. You must clear it each time if you want to see
+               it re-trigger.
+
+_________
+PUB  stop
+
+ Stop VGA driver - frees two COGs
+
+___________________
+PUB  str(stringptr)
+
+ Print a zero-terminated string
+
+_______________
+PUB  dec(value)
+
+ Print a decimal number
+
+_______________________
+PUB  hex(value, digits)
+
+ Print a hexadecimal number
+
+_______________________
+PUB  bin(value, digits)
+
+ Print a binary number
+
+___________
+PUB  out(c)
+
+                            TERMS OF USE: MIT License
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

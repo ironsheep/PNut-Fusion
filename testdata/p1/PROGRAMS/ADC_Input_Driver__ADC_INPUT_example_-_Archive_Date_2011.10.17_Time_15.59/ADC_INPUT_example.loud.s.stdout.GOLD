@@ -1,0 +1,9 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, Vclk_p, 12
+CON, Vn_p, 13
+CON, Vo_p, 14
+CON, Vcs_p, 15
+PUB, Main, 0, 0
+PUB, Standard_example, 1, 0
+PUB, Pointed_example, 2, 0

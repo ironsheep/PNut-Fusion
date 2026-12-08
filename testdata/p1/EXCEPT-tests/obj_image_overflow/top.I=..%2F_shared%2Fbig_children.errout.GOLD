@@ -1,0 +1,4 @@
+top.spin(10:1) : error : Object exceeds 128k (before distilling)
+Line:
+End Of File
+Offending Item: N/A

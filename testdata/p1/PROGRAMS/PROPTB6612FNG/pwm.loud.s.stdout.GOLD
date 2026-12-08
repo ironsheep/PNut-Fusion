@@ -1,0 +1,6 @@
+PARAM, start, pin, 0, 0
+PARAM, start, freq, 0, 1
+PARAM, start, dc, 0, 2
+PUB, start, 0, 3
+PARAM, setDc, dc, 1, 0
+PUB, setDc, 1, 1

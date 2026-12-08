@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+Ser1Mb.tx
+Ser1Mb.rx
+Ser1Mb.RxBufAddr
+Ser1Mb.RxBufEndAddr
+Ser1Mb.RxBufWritePosAddr
+Ser1Mb.RxBufReadPosAddr
+Ser1Mb.TxRegAddr
+---------------
+    7 methods removed
+    0 objects removed
+   88 bytes saved
+--------------------------

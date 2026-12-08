@@ -1,0 +1,4 @@
+top.spin(2:22) : error : Object exceeds 128k (before distilling)
+Line:
+  repeat x from 1 to 3
+Offending Item: 3

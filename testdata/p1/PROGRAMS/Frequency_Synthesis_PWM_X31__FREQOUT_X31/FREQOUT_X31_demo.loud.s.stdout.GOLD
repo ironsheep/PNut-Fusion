@@ -1,0 +1,5 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+PUB, Main, 0, 0
+PUB, Example1, 1, 0
+PUB, Example2, 2, 0

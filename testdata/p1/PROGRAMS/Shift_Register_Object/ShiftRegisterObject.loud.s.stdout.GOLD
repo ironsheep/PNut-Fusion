@@ -1,0 +1,8 @@
+PARAM, Start, _SHLD, 0, 0
+PARAM, Start, _CLK, 0, 1
+PARAM, Start, _CLKINH, 0, 2
+PARAM, Start, _SER, 0, 3
+PUB, Start, 0, 4
+PUB, Read, 1, 0
+PARAM, ReadExplicit, serial_pin, 2, 0
+PUB, ReadExplicit, 2, 1

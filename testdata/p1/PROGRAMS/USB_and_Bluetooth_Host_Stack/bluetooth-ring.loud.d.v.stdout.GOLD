@@ -1,0 +1,269 @@
+Compiling...
+bluetooth-ring.spin
+Done.
+Program size is 416 bytes
+TYPE: 43   VALUE: 00000200 (00000000)   NAME: RING_SIZE
+TYPE: 43   VALUE: 000001FF (00000000)   NAME: RING_MASK
+TYPE: 43   VALUE: 00000100 (00000000)   NAME: AUTOFLUSH_LEVEL
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: NL
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: RING
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: CHAR
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: CHARS
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: CHARIN
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: STRIN
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: STRINMAX
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: BIN
+TYPE: 53   VALUE: 0000020A (00000004)   NAME: HEX
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: CHARCOUNT
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: RXDISCARD
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: RXCHECK
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: TXFLUSH
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: BASE
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: MASK
+TYPE: 46   VALUE: 00000004 (00000000)   NAME: ENQUEUE
+TYPE: 46   VALUE: 00000006 (00000000)   NAME: DEQUEUE
+TYPE: 46   VALUE: 00000008 (00000000)   NAME: PENDINGENQ
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: BUFFER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BYTECHR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BYTECHR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: BYTECHR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MAXCOUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ENQ
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: BYTECHR
+
+Distilled longs: 0
+
+OBJ bytes: 550
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 02 90 01 90 01 0F 00 3C 00 00 00 56 00 00 00   ........<...V...
+0010- 84 00 00 00 8E 00 00 00 9A 00 00 00 A7 00 00 00   ................
+0020- AD 00 00 00 CD 00 08 00 19 01 00 00 30 01 00 00   ............0...
+0030- 58 01 00 00 62 01 04 00 71 01 00 00 89 01 00 00   X...b...q.......
+0040- A8 02 FF 0A 11 37 28 A9 02 8B 0A A9 00 AA 04 18   .....7(.........
+0050- AA 06 18 AA 08 18 AB 00 33 32 A8 08 A8 06 ED 37   ........32.....7
+0060- 28 E8 37 07 FE 0A 04 A8 08 A9 04 A8 06 A8 08 36   (.7............6
+0070- EC 37 28 E8 FB 0B 02 04 72 64 A8 08 99 0A A8 08   .7(.....rd......
+0080- 36 EC 37 28 E8 A9 08 32 68 08 06 01 64 05 02 09   6.7(...2h...d...
+0090- 7A 32 00 05 0D 62 80 35 F9 0A 02 04 75 32 64 16   z2...b.5....u2d.
+00A0- 08 08 01 66 AE 80 05 02 09 78 32 01 64 34 05 07   ...f.....x2.d4..
+00B0- 32 6A BE 0A 10 00 05 04 66 AE 82 80 38 0D FC 0A   2j......f...8...
+00C0- 02 04 02 04 6C 64 64 36 ED 80 38 0D FC EC 82 18   ....ldd6..8.....
+00D0- 32 64 37 1E FC 6D 64 35 F9 0A 0A 64 6C EC E9 65   2d7..md5...dl..e
+00E0- 01 38 2D 05 02 3B 3B 9A CA 00 69 38 0A 08 2D 64   .8-..;;...i8..-d
+00F0- 68 FE 0A 16 01 64 68 F6 38 30 EC 6C 68 36 FC F4   h....dh.80.lh6..
+0100- EC 05 02 68 66 57 62 1C 04 0C 60 68 36 FC F2 0A   ...hfWb...`h6...
+0110- 05 01 38 30 05 02 38 0A 6A 56 09 53 32 37 04 68   ..80..8.jV.S27.h
+0120- ED 66 43 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05   .fCh...6f.6.80..
+0130- 02 09 73 32 37 02 68 ED 37 00 E3 66 43 68 08 1B   ..s27.h.7..fCh..
+0140- 01 35 39 01 53 37 01 66 C1 37 23 E8 38 30 38 39   .59.S7.f.7#.8089
+0150- 12 38 41 38 46 12 0F 05 02 09 65 32 A8 04 A8 06   .8A8F.....e2....
+0160- ED 37 28 E8 33 32 A8 04 65 64 A8 06 ED 37 28 E8   .7(.32..ed...7(.
+0170- 61 64 A9 06 32 62 1C A8 04 A8 06 FB 0A 0E A8 06   ad..2b..........
+0180- 98 0A 61 A8 06 36 EC 37 28 E8 A9 06 32 A8 08 A9   ..a..6.7(...2...
+0190- 04 32 00 00 DE 52 49 4E 47 5F 53 49 5A 45 10 00   .2...RING_SIZE..
+01A0- 02 00 00 52 49 4E 47 5F 4D 41 53 4B 10 FF 01 00   ...RING_MASK....
+01B0- 00 41 55 54 4F 46 4C 55 53 48 5F 4C 45 56 45 4C   .AUTOFLUSH_LEVEL
+01C0- 10 00 01 00 00 4E 4C 10 0D 00 00 00 52 49 4E 47   .....NL.....RING
+01D0- 00 43 48 41 52 01 43 48 41 52 53 02 43 48 41 52   .CHAR.CHARS.CHAR
+01E0- 49 4E 00 53 54 52 01 53 54 52 49 4E 01 53 54 52   IN.STR.STRIN.STR
+01F0- 49 4E 4D 41 58 02 44 45 43 01 42 49 4E 02 48 45   INMAX.DEC.BIN.HE
+0200- 58 02 43 48 41 52 43 4F 55 4E 54 00 52 58 44 49   X.CHARCOUNT.RXDI
+0210- 53 43 41 52 44 00 52 58 43 48 45 43 4B 00 54 58   SCARD.RXCHECK.TX
+0220- 46 4C 55 53 48 00                                 FLUSH.
+
+ bluetooth-ring  ver 1.0
+
+
+This is a simple utility class for one receive or transmit
+ring buffer, for use with bluetooth-host.
+
+This object is optional: the ring buffer protocol is designed to
+be easy for you to reimplement in your own Spin or Assembly code.
+This object is just a convenience for dealing with common use
+cases. Includes high-level string methods which are based on
+and compatible with Parallax Serial Terminal / FullDuplexSerial.
+
+Ring buffers are hub-memory objects with a specific structure:
+
+  word base         ' Pointer to the first byte of the buffer
+  word mask         ' Bitmask for ring buffer pointers. This is
+                      the buffer's power-of-two length minus 1.
+  word enqueue      ' First empty byte, where new data is written
+  word dequeue      ' Oldest non-empty byte, where data is read
+
+These control words must always be written and read with word
+operations, so that we can support a single concurrent reader
+and writer without any locking. The ring is empty when enqueue
+and dequeue are equal. The maximum usable fill level of the ring
+is 'mask', or size-1. (One byte is not used, since it would then
+be impossible to know the difference between a full and an empty
+ring.)
+
+Note that a single ring is always only used for either transmit
+or receive. A bidirectional socket will have two rings. If you're
+using a ring for transmit, never call its receive functions, and
+vice versa! Each ring must have only one reader and one writer.
+
+The latest version of this file should always be at:
+http://svn.navi.cx/misc/trunk/propeller/usb-host/bluetooth-ring.spin
+
+ Ÿ
+ ‘ Copyright (c) 2010 Micah Dowty <micah@navi.cx> ‘               
+ ‘ Copyright (c) 2006-2009 Parallax, Inc.         ‘
+ ‘ See end of file for terms of use.              ‘
+ œ
+
+
+Object "bluetooth-ring" Interface:
+
+PUB  Ring
+PUB  Char(bytechr)
+PUB  Chars(bytechr, count)
+PUB  CharIn : 
+PUB  Str(stringptr)
+PUB  StrIn(stringptr)
+PUB  StrInMax(stringptr, maxcount)
+PUB  Dec(value)
+PUB  Bin(value, digits)
+PUB  Hex(value, digits)
+PUB  CharCount : 
+PUB  RxDiscard : 
+PUB  RxCheck : 
+PUB  TxFlush
+
+Program:  100 Longs
+Variable: 131 Longs
+
+_________
+PUB  Ring
+
+Return a pointer to the ring buffer data structure. This is what you pass
+  to your Bluetooth sockets.
+__________________
+PUB  Char(bytechr)
+
+Send single-byte character.  Waits for room in transmit buffer if necessary.
+This does not automatically flush data to the transmitter, since that would lead
+to many tiny packets, or a tiny packet followed by a larger one. Instead, we only
+flush when a sufficient amount of data has been queued. The caller should use
+TxFlush to explicitly flush at the end of a transmission, otherwise some data
+may remain in the buffer for an unlimited amount of time.
+
+(Note that some other networking stacks have different solutions to this problem,
+such as the infamous 'Nagle Algorithm' in TCP. Explicit flushing is the only
+algorithm supported by this particular ring implementation, since it avoids adding
+any more latency than is necessary.)
+ 
+  Parameter:
+    bytechr - character (ASCII byte value) to send.
+__________________________
+PUB  Chars(bytechr, count)
+
+Send multiple copies of a single-byte character. Waits for room in transmit buffer if necessary.
+  Parameters:
+    bytechr - character (ASCII byte value) to send.
+    count   - number of bytechrs to send.
+______________
+PUB  CharIn : 
+
+Receive single-byte character.  Waits until character received.
+  Returns: $00..$FF
+___________________
+PUB  Str(stringptr)
+
+Send zero terminated string.
+  Parameter:
+    stringptr - pointer to zero terminated string to send.
+_____________________
+PUB  StrIn(stringptr)
+
+Receive a string (carriage return terminated) and stores it (zero terminated) starting at stringptr.
+Waits until full string received.
+  Parameter:
+    stringptr - pointer to memory in which to store received string characters.
+                Memory reserved must be large enough for all string characters plus a zero terminator.
+__________________________________
+PUB  StrInMax(stringptr, maxcount)
+
+Receive a string of characters (either carriage return terminated or maxcount in length) and stores it (zero terminated)
+starting at stringptr.  Waits until either full string received or maxcount characters received.
+  Parameters:
+    stringptr - pointer to memory in which to store received string characters.
+                Memory reserved must be large enough for all string characters plus a zero terminator (maxcount + 1).
+    maxcount  - maximum length of string to receive, or -1 for unlimited.
+_______________
+PUB  Dec(value)
+
+Send value as decimal characters.
+  Parameter:
+    value - byte, word, or long value to send as decimal characters.
+_______________________
+PUB  Bin(value, digits)
+
+Send value as binary characters up to digits in length.
+  Parameters:
+    value  - byte, word, or long value to send as binary characters.
+    digits - number of binary digits to send.  Will be zero padded if necessary.
+_______________________
+PUB  Hex(value, digits)
+
+Send value as hexadecimal characters up to digits in length.
+  Parameters:
+    value  - byte, word, or long value to send as hexadecimal characters.
+    digits - number of hexadecimal digits to send.  Will be zero padded if necessary.
+_________________
+PUB  CharCount : 
+
+Get count of characters in buffer. 
+_________________
+PUB  RxDiscard : 
+
+Flush receive buffer. Returns the exact number of discarded bytes.
+_______________
+PUB  RxCheck : 
+
+Check if character received; return immediately.
+  Returns: -1 if no byte received, $00..$FF if character received.
+____________
+PUB  TxFlush
+
+ Make all queued TX data available for transmission. We don't automatically
+send every single byte, since this tends to cause a tiny packet to be sent at
+the beginning of every transmission. Instead, the caller should TxFlush as soon
+as at least one packet's worth of data is queued for transmission.
+
+Note that we may also flush the transmit buffer any time it is full, or
+it contains more than a configurable amount of buffered data. 
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

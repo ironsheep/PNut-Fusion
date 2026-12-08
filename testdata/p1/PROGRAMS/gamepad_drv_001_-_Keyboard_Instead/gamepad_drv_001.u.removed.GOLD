@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+Keyboard.present
+Keyboard.key
+Keyboard.getkey
+Keyboard.newkey
+Keyboard.gotkey
+Keyboard.clearkeys
+Keyboard.keystate
+gamepad_drv_001.stop
+gamepad_drv_001.read
+gamepad_drv_001.button
+---------------
+   10 methods removed
+    0 objects removed
+  200 bytes saved
+--------------------------

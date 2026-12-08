@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Methods:
+FDS_sgf.get
+FDS_sgf.get_stop
+FDS_sgf.put
+FDS_sgf.tx_status
+---------------
+    4 methods removed
+    0 objects removed
+   48 bytes saved
+--------------------------

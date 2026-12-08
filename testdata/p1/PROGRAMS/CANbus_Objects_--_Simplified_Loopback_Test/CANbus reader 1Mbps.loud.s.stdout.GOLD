@@ -1,0 +1,26 @@
+CON, C_FLAG, 1
+CON, RTR_FLAG, 2
+CON, TX_FLAG, 4
+CON, LOOPBACK_FLAG, 8
+PARAM, Start, can_rx, 0, 0
+PARAM, Start, can_tx, 0, 1
+PARAM, Start, sync_pin, 0, 2
+PARAM, Start, bit_rate, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PUB, ID, 2, 0
+PUB, NextID, 3, 0
+PUB, DataLength, 4, 0
+PUB, ReadData, 5, 0
+PUB, DataAddress, 6, 0
+PUB, CheckRTR, 7, 0
+PARAM, SetFilters, msk, 8, 0
+PARAM, SetFilters, f1, 8, 1
+PARAM, SetFilters, f2, 8, 2
+PARAM, SetFilters, f3, 8, 3
+PARAM, SetFilters, f4, 8, 4
+PARAM, SetFilters, f5, 8, 5
+PUB, SetFilters, 8, 6
+PARAM, Loopback, state, 9, 0
+PUB, Loopback, 9, 1
+PUB, RecError, 10, 0

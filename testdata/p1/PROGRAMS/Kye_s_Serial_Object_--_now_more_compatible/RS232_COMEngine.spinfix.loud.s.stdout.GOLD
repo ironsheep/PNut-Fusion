@@ -1,0 +1,65 @@
+CON, Null, 0
+CON, Start_Of_Heading, 1
+CON, Start_Of_Text, 2
+CON, End_Of_Text, 3
+CON, End_Of_Transmission, 4
+CON, Enquiry, 5
+CON, Acknowledge, 6
+CON, Bell, 7
+CON, Backspace, 8
+CON, Horizontal_Tab, 9
+CON, Line_Feed, 10
+CON, Vertical_Tab, 11
+CON, Form_Feed, 12
+CON, Carriage_Return, 13
+CON, Shift_Out, 14
+CON, Shift_In, 15
+CON, Data_Link_Escape, 16
+CON, Device_Control_1, 17
+CON, Device_Control_2, 18
+CON, Device_Control_3, 19
+CON, Device_Control_4, 20
+CON, Negative_Aknowledge, 21
+CON, Synchronous_Idle, 22
+CON, End_Of_Transmission_Block, 23
+CON, Cancel, 24
+CON, End_Of_Medium, 25
+CON, Substitute, 26
+CON, Escape, 27
+CON, File_Seperator, 28
+CON, Group_Seperator, 29
+CON, Record_Seperator, 30
+CON, Unit_Seperator, 31
+CON, XON, 17
+CON, XOFF, 19
+CON, Quotation_Marks, 34
+CON, Delete, 127
+PUB, rx, 0, 0
+PUB, available, 1, 0
+PUB, rxfull, 2, 0
+PUB, rxflush, 3, 0
+PARAM, tx, character, 4, 0
+PUB, tx, 4, 1
+PARAM, str, StringAddr, 5, 0
+PUB, str, 5, 1
+PUB, rxcheck, 6, 0
+PARAM, rxtime, ms, 7, 0
+PUB, rxtime, 7, 1
+PARAM, start, rp, 8, 0
+PARAM, start, tp, 8, 1
+PARAM, start, f, 8, 2
+PARAM, start, b, 8, 3
+PUB, start, 8, 4
+PARAM, init, receiverPin, 9, 0
+PARAM, init, transmitterPin, 9, 1
+PARAM, init, baudRate, 9, 2
+PUB, init, 9, 3
+PUB, stop, 10, 0
+PARAM, hex, value, 11, 0
+PARAM, hex, digits, 11, 1
+PUB, hex, 11, 2
+PARAM, bin, value, 12, 0
+PARAM, bin, digits, 12, 1
+PUB, bin, 12, 2
+PARAM, dec, value, 13, 0
+PUB, dec, 13, 1

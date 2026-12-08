@@ -1,0 +1,44 @@
+Unused Method Elimination:
+Unused Methods:
+FME.random
+FME.isNaN
+FME.isInf
+FME.Fcmp
+FME.exp
+FME.exp10
+FME.pow
+FME.log
+FME.log10
+FME.logB
+FME.log2
+FME.exp2
+FME.sin
+FME.cos
+FME.tan
+FME.atan2
+FME.atan
+FME.asin
+FME.acos
+FME.cordic
+FME.FFloat
+FME.FRound
+FME.FTrunc
+FME.frac
+FME.FNeg
+FME.FAbs
+FME.FAbsNeg
+FME.FSqr
+FME.FAdd
+FME.FSub
+FME.FMul
+FME.FDiv
+FME.FMod
+FME.frac_int
+FME.FInteger
+FME.Unpack
+FME.Pack
+---------------
+   37 methods removed
+    0 objects removed
+ 1624 bytes saved
+--------------------------

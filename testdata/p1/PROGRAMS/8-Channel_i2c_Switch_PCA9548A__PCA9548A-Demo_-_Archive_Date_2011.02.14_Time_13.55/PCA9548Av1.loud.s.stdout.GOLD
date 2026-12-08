@@ -1,0 +1,127 @@
+CON, _PCA9548A_SCL, 26
+CON, _PCA9548A_SDA, 27
+CON, _PCA9548A_Rst, 25
+CON, _totI2CDevices, 5
+CON, _addPCA9548A, 112
+CON, ACK, 0
+CON, NAK, 1
+CON, Xmit, 0
+CON, Recv, 1
+CON, BootPin, 28
+CON, EEPROM, 160
+PUB, PInit2, 0, 0
+PUB, PReset, 1, 0
+PUB, PInit, 2, 0
+PARAM, PSelect, I2CDevice, 3, 0
+PARAM, PSelect, RWBit, 3, 1
+PUB, PSelect, 3, 2
+PARAM, PReadByte, I2CDevice, 4, 0
+PARAM, PReadByte, I2CDeviceAdd, 4, 1
+PARAM, PReadByte, ackbit, 4, 2
+PUB, PReadByte, 4, 3
+PARAM, PSelect_SlaveAdd, RWBit, 5, 0
+PUB, PSelect_SlaveAdd, 5, 1
+PARAM, PWriteByte, I2CDevice, 6, 0
+PARAM, PWriteByte, I2CDeviceAdd, 6, 1
+PARAM, PWriteByte, Data, 6, 2
+PUB, PWriteByte, 6, 3
+PARAM, PWriteWord, I2CDevice, 7, 0
+PARAM, PWriteWord, Data, 7, 1
+PUB, PWriteWord, 7, 2
+PARAM, PAddress, ReadWriteBit, 8, 0
+PUB, PAddress, 8, 1
+PARAM, PWriteDeviceSel, I2C_Device, 9, 0
+PUB, PWriteDeviceSel, 9, 1
+PARAM, PWriteAccelReg, I2CDevice, 10, 0
+PARAM, PWriteAccelReg, I2CDeviceAdd, 10, 1
+PARAM, PWriteAccelReg, cmdReg, 10, 2
+PARAM, PWriteAccelReg, data, 10, 3
+PUB, PWriteAccelReg, 10, 4
+PARAM, Debug_PWriteAccelReg, I2CDeviceAdd, 11, 0
+PARAM, Debug_PWriteAccelReg, cmdReg, 11, 1
+PARAM, Debug_PWriteAccelReg, data, 11, 2
+PUB, Debug_PWriteAccelReg, 11, 3
+PARAM, Get3AD_X8, I2CDevice, 12, 0
+PARAM, Get3AD_X8, I2CDeviceAdd, 12, 1
+PUB, Get3AD_X8, 12, 2
+PARAM, Get3AD_1Byte, I2CDevice, 13, 0
+PARAM, Get3AD_1Byte, I2CDeviceAdd, 13, 1
+PARAM, Get3AD_1Byte, cmdReg, 13, 2
+PUB, Get3AD_1Byte, 13, 3
+PARAM, Get3AD, I2CDevice, 14, 0
+PARAM, Get3AD, I2CDeviceAdd, 14, 1
+PARAM, Get3AD, cmdReg, 14, 2
+PUB, Get3AD, 14, 3
+PARAM, PIn, I2CDevice, 15, 0
+PARAM, PIn, I2CDeviceAdd, 15, 1
+PUB, PIn, 15, 2
+PARAM, Read3AD, SCL, 16, 0
+PARAM, Read3AD, ackbit, 16, 1
+PUB, Read3AD, 16, 2
+PARAM, Initialize, SCL, 17, 0
+PUB, Initialize, 17, 1
+PARAM, Start, SCL, 18, 0
+PUB, Start, 18, 1
+PARAM, Stop, SCL, 19, 0
+PUB, Stop, 19, 1
+PARAM, Write, SCL, 20, 0
+PARAM, Write, data, 20, 1
+PUB, Write, 20, 2
+PARAM, Read, SCL, 21, 0
+PARAM, Read, ackbit, 21, 1
+PUB, Read, 21, 2
+PARAM, ReadPage, SCL, 22, 0
+PARAM, ReadPage, devSel, 22, 1
+PARAM, ReadPage, addrReg, 22, 2
+PARAM, ReadPage, dataPtr, 22, 3
+PARAM, ReadPage, count, 22, 4
+PUB, ReadPage, 22, 5
+PARAM, ReadByte, SCL, 23, 0
+PARAM, ReadByte, devSel, 23, 1
+PARAM, ReadByte, addrReg, 23, 2
+PUB, ReadByte, 23, 3
+PARAM, ReadWord, SCL, 24, 0
+PARAM, ReadWord, devSel, 24, 1
+PARAM, ReadWord, addrReg, 24, 2
+PUB, ReadWord, 24, 3
+PARAM, ReadLong, SCL, 25, 0
+PARAM, ReadLong, devSel, 25, 1
+PARAM, ReadLong, addrReg, 25, 2
+PUB, ReadLong, 25, 3
+PARAM, WritePage, SCL, 26, 0
+PARAM, WritePage, devSel, 26, 1
+PARAM, WritePage, addrReg, 26, 2
+PARAM, WritePage, dataPtr, 26, 3
+PARAM, WritePage, count, 26, 4
+PUB, WritePage, 26, 5
+PARAM, WriteByte, SCL, 27, 0
+PARAM, WriteByte, devSel, 27, 1
+PARAM, WriteByte, addrReg, 27, 2
+PARAM, WriteByte, data, 27, 3
+PUB, WriteByte, 27, 4
+PARAM, WriteWord, SCL, 28, 0
+PARAM, WriteWord, devSel, 28, 1
+PARAM, WriteWord, addrReg, 28, 2
+PARAM, WriteWord, data, 28, 3
+PUB, WriteWord, 28, 4
+PARAM, WriteLong, SCL, 29, 0
+PARAM, WriteLong, devSel, 29, 1
+PARAM, WriteLong, addrReg, 29, 2
+PARAM, WriteLong, data, 29, 3
+PUB, WriteLong, 29, 4
+PARAM, WriteWait, SCL, 30, 0
+PARAM, WriteWait, devSel, 30, 1
+PARAM, WriteWait, addrReg, 30, 2
+PUB, WriteWait, 30, 3
+PARAM, devicePresent, SCL, 31, 0
+PARAM, devicePresent, deviceAddress, 31, 1
+PUB, devicePresent, 31, 2
+PARAM, writeLocation, SCL, 32, 0
+PARAM, writeLocation, device_address, 32, 1
+PARAM, writeLocation, register, 32, 2
+PARAM, writeLocation, value, 32, 3
+PUB, writeLocation, 32, 4
+PARAM, readLocation, SCL, 33, 0
+PARAM, readLocation, device_address, 33, 1
+PARAM, readLocation, register, 33, 2
+PUB, readLocation, 33, 3

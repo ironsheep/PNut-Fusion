@@ -1,0 +1,9 @@
+VariableInterval.spin
+|-Experimental_Functions.spin
+  |-EXP_FSRW.spin
+    |-EXP_SafeSPI.spin
+  |-EXP_RealRandom.spin
+  |-EXP_FrequencyGenerator.spin
+  |-EXP_PWMx8.spin
+  |-EXP_Numbers.spin
+|-Experimental_Event.spin

@@ -1,0 +1,120 @@
+CON, MS5607, 0
+CON, MS5611, 128
+CON, BACKGROUND, -1
+CON, FOREGROUND, 0
+CON, DEMO_BOARD, 134153476
+CON, QUICKSTART, 168560132
+CON, SPINNERET, -58339
+CON, BACKPACK, -64507
+CON, MOBO_A, -62451
+CON, MOBO_B, -64507
+CON, DEVICE_ADDR, 236
+CON, DEVICE_READ, 1
+CON, CMD_READ_ADC, 0
+CON, CMD_RESET, 30
+CON, CMD_CONV_ADC, 64
+CON, CMD_READ_PROM, 160
+CON, RSLT_D1, 0
+CON, RSLT_D2, 16
+CON, RES_256, 0
+CON, RES_512, 2
+CON, RES_1024, 4
+CON, RES_2048, 6
+CON, RES_4096, 8
+CON, LOWEST, 0
+CON, LOW, 2
+CON, MEDIUM, 4
+CON, HIGH, 6
+CON, HIGHEST, 8
+CON, ACK, -1
+CON, NAK, 0
+CON, SEA_PRESS_STA, 101325
+CON, N_SAMP, 33
+CON, MAX_LEN, 64
+CON, SEA_P, 0
+CON, CUR_T, 1
+CON, CUR_P, 2
+CON, AVG_T, 3
+CON, AVG_P, 4
+CON, MED_T, 5
+CON, MED_P, 6
+CON, SUM_T, 7
+CON, SUM_P, 8
+CON, SAM_T, 9
+CON, SAM_P, 42
+CON, NONE, 0
+CON, MILLIBARS, 1
+CON, INCHES, 2
+CON, METERS, 3
+CON, FEET, 4
+CON, DEGC, 5
+CON, DEGF, 6
+CON, CONV, 16
+CON, TO_INCHES, 18
+CON, TO_METERS, 19
+CON, TO_FEET, 20
+CON, TO_MILLIBARS, 17
+CON, TO_DEGF, 22
+CON, TO_DEGC, 21
+CON, CR, 32
+CON, LF, 64
+CON, CRLF, 96
+CON, COMMA, 128
+CON, SPACE, 160
+CON, TAB, 192
+CON, CECR, 224
+PARAM, start, module, 0, 0
+PARAM, start, bkgnd, 0, 1
+PUB, start, 0, 2
+PARAM, start_explicit, sc, 1, 0
+PARAM, start_explicit, sd, 1, 1
+PARAM, start_explicit, bkgnd, 1, 2
+PUB, start_explicit, 1, 3
+PUB, stop, 2, 0
+PUB, pause, 3, 0
+PUB, resume, 4, 0
+PARAM, set_resolution, resol, 5, 0
+PUB, set_resolution, 5, 1
+PARAM, set_altitude, cm, 6, 0
+PUB, set_altitude, 6, 1
+PARAM, set_sealevel_press, mb, 7, 0
+PUB, set_sealevel_press, 7, 1
+PARAM, results_addr, index, 8, 0
+PUB, results_addr, 8, 1
+PARAM, results, index, 9, 0
+PUB, results, 9, 1
+PARAM, sealevel_press, mb, 10, 0
+PARAM, sealevel_press, cm, 10, 1
+PUB, sealevel_press, 10, 2
+PARAM, altitude, mb, 11, 0
+PUB, altitude, 11, 1
+PUB, current_temp, 12, 0
+PUB, current_press, 13, 0
+PUB, median_temp, 14, 0
+PUB, median_press, 15, 0
+PUB, average_temp, 16, 0
+PUB, average_press, 17, 0
+PUB, sample, 18, 0
+PUB, samples, 19, 0
+PARAM, formatn, value, 20, 0
+PARAM, formatn, units, 20, 1
+PARAM, formatn, width, 20, 2
+PUB, formatn, 20, 3
+PARAM, format, value, 21, 0
+PARAM, format, units, 21, 1
+PUB, format, 21, 2
+PARAM, convert, value, 22, 0
+PARAM, convert, units, 22, 1
+PUB, convert, 22, 2
+PARAM, mb_from_in, in, 23, 0
+PUB, mb_from_in, 23, 1
+PARAM, in_from_mb, mb, 24, 0
+PUB, in_from_mb, 24, 1
+PARAM, ft_from_m, m, 25, 0
+PUB, ft_from_m, 25, 1
+PARAM, m_from_ft, ft, 26, 0
+PUB, m_from_ft, 26, 1
+PARAM, c_from_f, deg_f, 27, 0
+PUB, c_from_f, 27, 1
+PARAM, f_from_c, deg_c, 28, 0
+PUB, f_from_c, 28, 1

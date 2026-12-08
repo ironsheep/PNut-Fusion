@@ -1,0 +1,738 @@
+Compiling...
+kbm.spin
+Done.
+Program size is 2308 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000602 (00000004)   NAME: STARTX
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: KEYBOARDPRESENT
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: KEY
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: GETKEY
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: NEWKEY
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: GOTKEY
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: CLEARKEYS
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: KEYSTATE
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: MOUSEPRESENT
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: BUTTON
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: BUTTONS
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: ABS_X
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: ABS_Y
+TYPE: 53   VALUE: 00000010 (00000004)   NAME: ABS_Z
+TYPE: 53   VALUE: 00000011 (00000004)   NAME: DELTA_RESET
+TYPE: 53   VALUE: 00000012 (00000004)   NAME: DELTA_X
+TYPE: 53   VALUE: 00000013 (00000004)   NAME: DELTA_Y
+TYPE: 53   VALUE: 00000014 (00000004)   NAME: DELTA_Z
+TYPE: 53   VALUE: 00000615 (00000004)   NAME: BOUND_LIMITS
+TYPE: 53   VALUE: 00000316 (00000004)   NAME: BOUND_SCALES
+TYPE: 53   VALUE: 00000317 (00000004)   NAME: BOUND_PRESET
+TYPE: 53   VALUE: 00000018 (00000004)   NAME: BOUND_X
+TYPE: 53   VALUE: 00000019 (00000004)   NAME: BOUND_Y
+TYPE: 53   VALUE: 0000001A (00000004)   NAME: BOUND_Z
+TYPE: 53   VALUE: 0000021B (00000005)   NAME: BOUND
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PAR_TAIL
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PAR_HEAD
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: PAR_PRESENT
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: PAR_STATES
+TYPE: 47   VALUE: 00000030 (00000000)   NAME: PAR_KEYS
+TYPE: 47   VALUE: 00000050 (00000000)   NAME: OLDX
+TYPE: 47   VALUE: 00000054 (00000000)   NAME: OLDY
+TYPE: 47   VALUE: 00000058 (00000000)   NAME: OLDZ
+TYPE: 47   VALUE: 0000005C (00000000)   NAME: PAR_X
+TYPE: 47   VALUE: 00000060 (00000000)   NAME: PAR_Y
+TYPE: 47   VALUE: 00000064 (00000000)   NAME: PAR_Z
+TYPE: 47   VALUE: 00000068 (00000000)   NAME: PAR_BUTTONS
+TYPE: 47   VALUE: 0000006C (00000000)   NAME: PAR_PRESENTM
+TYPE: 47   VALUE: 00000070 (00000000)   NAME: PAR_DPIN
+TYPE: 47   VALUE: 00000074 (00000000)   NAME: PAR_CPIN
+TYPE: 47   VALUE: 00000078 (00000000)   NAME: BX_MIN
+TYPE: 47   VALUE: 0000007C (00000000)   NAME: BY_MIN
+TYPE: 47   VALUE: 00000080 (00000000)   NAME: BZ_MIN
+TYPE: 47   VALUE: 00000084 (00000000)   NAME: BX_MAX
+TYPE: 47   VALUE: 00000088 (00000000)   NAME: BY_MAX
+TYPE: 47   VALUE: 0000008C (00000000)   NAME: BZ_MAX
+TYPE: 47   VALUE: 00000090 (00000000)   NAME: BX_DIV
+TYPE: 47   VALUE: 00000094 (00000000)   NAME: BY_DIV
+TYPE: 47   VALUE: 00000098 (00000000)   NAME: BZ_DIV
+TYPE: 47   VALUE: 0000009C (00000000)   NAME: BX_ACC
+TYPE: 47   VALUE: 000000A0 (00000000)   NAME: BY_ACC
+TYPE: 47   VALUE: 000000A4 (00000000)   NAME: BZ_ACC
+TYPE: 4A   VALUE: 00000070 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000080 (00000010)   NAME: PAR
+TYPE: 4A   VALUE: 00000108 (00000098)   NAME: MPAR
+TYPE: 4A   VALUE: 00000118 (000000a8)   NAME: RESET
+TYPE: 4A   VALUE: 00000128 (000000b8)   NAME: PAR
+TYPE: 4A   VALUE: 00000138 (000000c8)   NAME: UPDATE
+TYPE: 4A   VALUE: 0000014C (000000dc)   NAME: PAR
+TYPE: 4A   VALUE: 0000016C (000000fc)   NAME: NEWCODE
+TYPE: 4A   VALUE: 00000170 (00000100)   NAME: SAME
+TYPE: 4A   VALUE: 000001D0 (00000160)   NAME: REG
+TYPE: 4A   VALUE: 00000268 (000001f8)   NAME: SHIFT
+TYPE: 4A   VALUE: 00000270 (00000200)   NAME: FLAGS
+TYPE: 4A   VALUE: 00000278 (00000208)   NAME: LOOP
+TYPE: 4A   VALUE: 000002C8 (00000258)   NAME: CONFIGURE
+TYPE: 4A   VALUE: 00000318 (000002a8)   NAME: LOOK
+TYPE: 4A   VALUE: 0000032C (000002bc)   NAME: REG
+TYPE: 4A   VALUE: 00000338 (000002c8)   NAME: TRANSMIT
+TYPE: 4A   VALUE: 00000338 (000002c8)   NAME: _C1
+TYPE: 4A   VALUE: 00000344 (000002d4)   NAME: _D1
+TYPE: 4A   VALUE: 00000350 (000002e0)   NAME: _C2
+TYPE: 4A   VALUE: 00000364 (000002f4)   NAME: TRANSMIT_BIT
+TYPE: 4A   VALUE: 0000036C (000002fc)   NAME: _D2
+TYPE: 4A   VALUE: 00000398 (00000328)   NAME: TRANSMIT_RET
+TYPE: 4A   VALUE: 0000039C (0000032c)   NAME: RECEIVE
+TYPE: 4A   VALUE: 000003A8 (00000338)   NAME: RECEIVE_ACK
+TYPE: 4A   VALUE: 000003AC (0000033c)   NAME: RECEIVE_BIT
+TYPE: 4A   VALUE: 000003B8 (00000348)   NAME: _D3
+TYPE: 4A   VALUE: 000003D8 (00000368)   NAME: RAND
+TYPE: 4A   VALUE: 000003DC (0000036c)   NAME: LOOK_RET
+TYPE: 4A   VALUE: 000003DC (0000036c)   NAME: RECEIVE_ACK_RET
+TYPE: 4A   VALUE: 000003DC (0000036c)   NAME: RECEIVE_RET
+TYPE: 4A   VALUE: 000003E0 (00000370)   NAME: WAIT_C0
+TYPE: 4A   VALUE: 000003E4 (00000374)   NAME: WAIT
+TYPE: 4A   VALUE: 000003E8 (00000378)   NAME: WLOOP
+TYPE: 4A   VALUE: 000003F0 (00000380)   NAME: _C3
+TYPE: 4A   VALUE: 000003F4 (00000384)   NAME: _D4
+TYPE: 4A   VALUE: 000003F8 (00000388)   NAME: WCOND
+TYPE: 4A   VALUE: 00000400 (00000390)   NAME: WAIT_RET
+TYPE: 4A   VALUE: 00000400 (00000390)   NAME: WAIT_C0_RET
+TYPE: 4A   VALUE: 00000404 (00000394)   NAME: C0
+TYPE: 4A   VALUE: 00000408 (00000398)   NAME: C1
+TYPE: 4A   VALUE: 0000040C (0000039c)   NAME: C0D0
+TYPE: 4A   VALUE: 00000410 (000003a0)   NAME: C1D1
+TYPE: 4A   VALUE: 00000414 (000003a4)   NAME: NAP
+TYPE: 4A   VALUE: 00000418 (000003a8)   NAME: NAPSHR
+TYPE: 4A   VALUE: 00000424 (000003b4)   NAME: NAPWAIT
+TYPE: 4A   VALUE: 00000434 (000003c4)   NAME: NAP_RET
+TYPE: 4A   VALUE: 00000438 (000003c8)   NAME: MRESET
+TYPE: 4A   VALUE: 00000444 (000003d4)   NAME: MUPDATE
+TYPE: 4A   VALUE: 00000458 (000003e8)   NAME: MPAR
+TYPE: 4A   VALUE: 000004E0 (00000470)   NAME: MINIT
+TYPE: 4A   VALUE: 00000514 (000004a4)   NAME: MCHECKTYPE
+TYPE: 4A   VALUE: 0000051C (000004ac)   NAME: MCRATE
+TYPE: 4A   VALUE: 00000538 (000004c8)   NAME: MCHECKTYPE_RET
+TYPE: 4A   VALUE: 0000053C (000004cc)   NAME: MSETRATE
+TYPE: 4A   VALUE: 00000544 (000004d4)   NAME: MSRATE
+TYPE: 4A   VALUE: 0000054C (000004dc)   NAME: MSETRATE_RET
+TYPE: 4A   VALUE: 00000550 (000004e0)   NAME: MTRANSMIT
+TYPE: 4A   VALUE: 00000550 (000004e0)   NAME: M_C1
+TYPE: 4A   VALUE: 0000055C (000004ec)   NAME: M_D1
+TYPE: 4A   VALUE: 00000568 (000004f8)   NAME: M_C2
+TYPE: 4A   VALUE: 0000057C (0000050c)   NAME: MTRANSMIT_BIT
+TYPE: 4A   VALUE: 00000584 (00000514)   NAME: M_D2
+TYPE: 4A   VALUE: 000005B0 (00000540)   NAME: MTRANSMIT_RET
+TYPE: 4A   VALUE: 000005B4 (00000544)   NAME: MRECEIVE
+TYPE: 4A   VALUE: 000005C0 (00000550)   NAME: MRECEIVE_ACK
+TYPE: 4A   VALUE: 000005C4 (00000554)   NAME: MRECEIVE_BIT
+TYPE: 4A   VALUE: 000005D0 (00000560)   NAME: M_D3
+TYPE: 4A   VALUE: 000005F4 (00000584)   NAME: MRECEIVE_ACK_RET
+TYPE: 4A   VALUE: 000005F4 (00000584)   NAME: MRECEIVE_RET
+TYPE: 4A   VALUE: 000005F8 (00000588)   NAME: MWAIT_C0
+TYPE: 4A   VALUE: 000005FC (0000058c)   NAME: MWAIT
+TYPE: 4A   VALUE: 00000600 (00000590)   NAME: MWLOOP
+TYPE: 4A   VALUE: 00000608 (00000598)   NAME: M_C3
+TYPE: 4A   VALUE: 0000060C (0000059c)   NAME: M_D4
+TYPE: 4A   VALUE: 00000610 (000005a0)   NAME: MWCOND
+TYPE: 4A   VALUE: 00000618 (000005a8)   NAME: MWAIT_RET
+TYPE: 4A   VALUE: 00000618 (000005a8)   NAME: MWAIT_C0_RET
+TYPE: 4A   VALUE: 0000061C (000005ac)   NAME: MC0
+TYPE: 4A   VALUE: 00000620 (000005b0)   NAME: MC1
+TYPE: 4A   VALUE: 00000624 (000005b4)   NAME: MC0D0
+TYPE: 4A   VALUE: 00000628 (000005b8)   NAME: MC1D1
+TYPE: 4A   VALUE: 0000062C (000005bc)   NAME: MNAP
+TYPE: 4A   VALUE: 00000630 (000005c0)   NAME: MNAPSHR
+TYPE: 4A   VALUE: 0000063C (000005cc)   NAME: MNAPWAIT
+TYPE: 4A   VALUE: 0000064C (000005dc)   NAME: MNAP_RET
+TYPE: 4A   VALUE: 00000650 (000005e0)   NAME: DLSB
+TYPE: 4A   VALUE: 00000654 (000005e4)   NAME: TENMS
+TYPE: 4A   VALUE: 00000658 (000005e8)   NAME: SIGNEXT
+TYPE: 49   VALUE: 0000065C (000005ec)   NAME: TABLE
+TYPE: 48   VALUE: 00000764 (000006f4)   NAME: KEYPAD1
+TYPE: 48   VALUE: 00000774 (00000704)   NAME: KEYPAD2
+TYPE: 48   VALUE: 00000784 (00000714)   NAME: SHIFT1
+TYPE: 48   VALUE: 0000078A (0000071a)   NAME: SHIFT2
+TYPE: 4A   VALUE: 000007A4 (00000734)   NAME: DMASK
+TYPE: 4A   VALUE: 000007A8 (00000738)   NAME: CMASK
+TYPE: 4A   VALUE: 000007AC (0000073c)   NAME: DMASKM
+TYPE: 4A   VALUE: 000007B0 (00000740)   NAME: CMASKM
+TYPE: 4B   VALUE: 000007B4 (00000744)   NAME: STAT
+TYPE: 4B   VALUE: 000007B4 (00000748)   NAME: DATA
+TYPE: 4B   VALUE: 000007B4 (0000074c)   NAME: X
+TYPE: 4B   VALUE: 000007B4 (00000750)   NAME: Y
+TYPE: 4B   VALUE: 000007B4 (00000754)   NAME: T
+TYPE: 4B   VALUE: 000007B4 (00000758)   NAME: TM
+TYPE: 4B   VALUE: 000007B4 (0000075c)   NAME: _LOCKS
+TYPE: 4B   VALUE: 000007B4 (00000760)   NAME: _AUTO
+TYPE: 4B   VALUE: 000007B4 (00000764)   NAME: _HEAD
+TYPE: 4B   VALUE: 000007B4 (00000768)   NAME: _PRESENT
+TYPE: 4B   VALUE: 000007B4 (0000076c)   NAME: _STATES
+TYPE: 4B   VALUE: 000007B4 (0000078c)   NAME: KEYCODE
+TYPE: 4B   VALUE: 000007B4 (00000790)   NAME: STATM
+TYPE: 4B   VALUE: 000007B4 (00000794)   NAME: DATAM
+TYPE: 4B   VALUE: 000007B4 (00000798)   NAME: P
+TYPE: 4B   VALUE: 000007B4 (0000079c)   NAME: Q
+TYPE: 4B   VALUE: 000007B4 (000007a0)   NAME: _X
+TYPE: 4B   VALUE: 000007B4 (000007a4)   NAME: _Y
+TYPE: 4B   VALUE: 000007B4 (000007a8)   NAME: _Z
+TYPE: 4B   VALUE: 000007B4 (000007ac)   NAME: _BUTTONS
+TYPE: 4B   VALUE: 000007B4 (000007b0)   NAME: _PRESENTM
+TYPE: 4B   VALUE: 000007B4 (000007b4)   NAME: MOUSECODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPINM
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPINM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPINM
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPINM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: LOCKS
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: AUTO
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: TRUEFALSE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: TRUEFALSE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: K
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: STATES
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RX
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NEWX
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NEWY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NEWZ
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: XMIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: YMIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ZMIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: XMAX
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: YMAX
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: ZMAX
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X_SCALE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y_SCALE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Z_SCALE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LY
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: D
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RX
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DELTA
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: B
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: D
+
+Distilled longs: 0
+
+OBJ bytes: 2520
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- A8 00 F4 08 F4 08 1C 00 B4 07 00 00 C1 07 00 00   ................
+0010- DB 07 00 00 EF 07 00 00 F3 07 00 00 03 08 00 00   ................
+0020- 0D 08 00 00 14 08 00 00 19 08 00 00 1C 08 00 00   ................
+0030- 29 08 00 00 2D 08 00 00 36 08 00 00 3A 08 00 00   )...-...6...:...
+0040- 3E 08 00 00 42 08 00 00 46 08 00 00 53 08 04 00   >...B...F...S...
+0050- 5F 08 04 00 6B 08 04 00 77 08 04 00 7E 08 00 00   _...k...w...~...
+0060- 86 08 08 00 A6 08 00 00 AF 08 00 00 B8 08 00 00   ................
+0070- C2 08 04 00 D5 09 FC 54 F0 A7 BF A0 2C A6 FF 80   .......T....,...
+0080- 04 A8 FF A0 D3 01 BC 08 78 09 BC 80 04 A6 FF 80   ........x.......
+0090- 04 A8 FF E4 20 AA 7F 61 78 6B BD 70 78 7F BD 70   .... ..axk.px..p
+00A0- 01 A4 FD 70 01 C2 FD 70 20 AC 7F 61 78 65 BD 70   ...p...p ..axe.p
+00B0- 78 71 BD 70 01 C0 FD 70 D5 9B BF 2C D6 9D BF 2C   xq.p...p...,...,
+00C0- F0 A7 BF A0 6C A6 FF 80 D3 AB BF 08 04 A6 FF 80   ....l...........
+00D0- D3 AD BF 08 D5 9F BF 2C D6 A1 BF 2C 20 AA 7F 61   .......,..., ..a
+00E0- 78 77 BE 70 78 8B BE 70 01 B0 FE 70 01 CE FE 70   xw.px..p...p...p
+00F0- 20 AC 7F 61 78 71 BE 70 78 7D BE 70 01 CC FE 70    ..axq.px}.p...p
+0100- 00 B2 FF A0 E8 4D FC 54 05 CC FF A0 00 00 FC A0   .....M.T........
+0110- 78 4D BC 80 26 CC FF E4 F2 DA FF A0 CE ED BF 64   xM..&..........d
+0120- CD ED BF 64 DA 5D FC 54 09 A6 FF A0 00 00 FC A0   ...d.].T........
+0130- 78 5D BC 80 2E A6 FF E4 08 A2 FF A0 ED C7 BF 5C   x].............\
+0140- D9 6F FC 54 F0 A7 BF A0 04 A6 FF 80 0A A8 FF A0   .o.T............
+0150- D3 01 3C 08 78 6F BC 80 04 A6 FF 80 37 A8 FF E4   ..<.xo......7...
+0160- 32 9C 7F EC 08 A2 7F 61 FF A4 F3 A0 B2 94 F1 5C   2......a.......\
+0170- 00 A2 FF A0 CB B6 FD 5C 84 A4 7F 85 AA A4 4F 86   .......\......O.
+0180- 96 00 48 5C E0 A4 4F 86 01 A2 CB 68 40 00 48 5C   ..H\..O....h@.H\
+0190- F0 A4 4F 86 02 A2 CB 68 40 00 48 5C 3F 00 4C 5C   ..O....h@.H\?.L\
+01A0- 01 A2 7F 61 01 A4 FF 34 AA B6 FD 5C 00 A4 7F 86   ...a...4...\....
+01B0- 3F 00 68 5C E1 AB BF A0 D2 A7 BF A0 05 A6 FF 28   ?.h\...........(
+01C0- DB A7 FF 80 D3 B1 BC 54 01 A8 FF A0 D2 A9 BF 2C   .......T.......,
+01D0- 02 A2 7F 61 D4 01 BC 74 F0 A4 CF E1 32 00 70 5C   ...a...t....2.p\
+01E0- E2 A9 BF A0 10 A8 FF 28 E0 A4 FF E1 04 AE 73 62   .......(......sb
+01F0- 08 A5 E3 80 18 A5 D3 80 AA B6 F1 5C 80 00 70 5C   ...........\..p\
+0200- DD A4 FF E1 08 A6 F3 A0 D2 A7 B3 2C D7 A7 B3 64   ...........,...d
+0210- 03 A6 F3 28 1D AA F3 28 D5 A7 B3 66 D3 AF B3 6C   ...(...(...f...l
+0220- DD A4 F3 80 04 A2 D3 68 03 A8 7F 62 61 A4 57 85   .......h...ba.W.
+0230- 5B A4 D3 E1 28 A5 D3 80 AA B6 D1 5C 03 A8 D3 64   [...(......\...d
+0240- 3E A4 57 85 27 A4 D3 E1 2E A5 D3 80 AA B6 D1 5C   >.W.'..........\
+0250- 03 A8 D3 64 02 AE 7F 61 20 FC FC 74 40 AE 7F 61   ...d...a ..t@..a
+0260- 20 FC C4 6C 7B A4 7F 85 61 A4 F3 E1 41 A4 F3 80    ..l{...a...A...
+0270- 03 A8 F3 64 08 A4 FF 20 04 A6 FF A0 03 A8 7F 62   ...d... .......b
+0280- 02 A8 FF 28 01 A4 D7 68 01 A4 FF 20 82 A6 FF E4   ...(...h... ....
+0290- 0C A4 FF 24 F0 A7 BF 08 01 A6 FF 84 0F A6 FF 60   ...$...........`
+02A0- D9 A7 3F 86 FF A4 57 62 F0 A7 97 A0 2C A6 D7 80   ..?...Wb....,...
+02B0- D9 A7 97 80 D9 A7 97 80 D3 A5 17 04 01 B2 D7 80   ................
+02C0- 0F B2 D7 60 04 A2 7F 61 32 00 4C 5C F3 A4 FF A0   ...`...a2.L\....
+02D0- B2 94 FD 5C D8 A5 BF A0 7F A4 FF 60 B2 94 FD 5C   ...\.......`...\
+02E0- ED A4 FF A0 B2 94 FD 5C D7 A5 BF A0 1D A4 FF 3C   .......\.......<
+02F0- 04 A4 7F 61 01 A4 FF 34 07 A4 FF 60 B2 94 FD 5C   ...a...4...`...\
+0300- D7 A7 BF A0 07 A6 FF 60 03 C4 FF 2C D3 C5 BF 68   .......`...,...h
+0310- 03 C4 FF 20 01 B4 FF A0 32 00 7C 5C 02 A4 FF 20   ... ....2.|\... 
+0320- D2 5F BD 50 7B 5F FD 80 1B A4 FF 28 D2 A7 BF A0   ._.P{_.....(....
+0330- 00 A4 BF A0 D3 A5 BF 28 DA 00 7C 5C CE ED BF 68   .......(..|\...h
+0340- 0D D4 FD 50 E9 E2 FD 5C CD ED BF 68 12 D4 FD 50   ...P...\...h...P
+0350- E9 E2 FD 5C CE ED BF 6C FF A4 7F 61 00 A5 FF 74   ...\...l...a...t
+0360- 78 A5 BF 68 0A A6 FF A0 DC C8 FD 5C 01 A4 FF 29   x..h.......\...)
+0370- CD ED BF 74 E6 C4 BD A0 DD C8 FD 5C BD A6 FF E4   ...t.......\....
+0380- E7 C4 BD A0 DD C8 FD 5C E8 C4 BD A0 DD C8 FD 5C   .......\.......\
+0390- CE B6 FD 5C FA A4 7F 86 2A 00 54 5C 00 00 7C 5C   ...\....*.T\..|\
+03A0- ED C7 BF 5C F2 9D 3F 62 CB 00 54 5C 0B A6 FF A0   ...\..?b..T\....
+03B0- DC C8 FD 5C 10 D4 FD 50 E9 E2 FD 5C F2 9B 3F 61   ...\...P...\..?a
+03C0- 01 A4 FF 30 E6 C4 BD A0 DD C8 FD 5C CF A6 FF E4   ...0.......\....
+03D0- 16 A4 FF 28 FF A5 7F 61 2A 00 4C 5C FF A4 FF 60   ...(...a*.L\...`
+03E0- 00 00 7C 5C E5 C4 BD A0 79 A9 BF A0 12 D4 FD 50   ..|\....y......P
+03F0- E9 E2 FD 5C F2 9D 3F 61 F2 9B 3F 62 DE A8 C3 E4   ...\..?a..?b....
+0400- 2A A8 7F EC 00 00 7C 5C DE A8 F3 E4 DE A8 CF E4   *.....|\........
+0410- DE A8 F7 E4 DE A8 EF E4 00 AA FF 08 00 AA FF 28   ...............(
+0420- 03 AA FF 48 F1 AB BF 80 ED C7 BF 5C F1 AB BF 84   ...H.......\....
+0430- 00 AA 7F C1 ED 00 4C 5C 00 00 7C 5C D0 ED BF 64   ......L\..|\...d
+0440- CF ED BF 64 01 C8 FF A0 E3 DB BF 5C E8 F5 FD 54   ...d.......\...T
+0450- F0 CD BF A0 58 CC FF 80 05 CE FF A0 E6 01 3C 08   ....X.........<.
+0460- 78 F5 BD 80 04 CC FF 80 FA CE FF E4 F5 A0 7F EC   x...............
+0470- 01 C8 7F 61 FF CA F3 A0 38 A1 F2 5C 00 C8 FF A0   ...a....8..\....
+0480- 51 C3 FE 5C AA CA 7F 86 1C 01 68 5C E5 D7 BF A0   Q..\......h\....
+0490- 51 C3 FE 5C 10 D6 7F 61 7A CB BF 70 E5 D1 BF 80   Q..\...az..p....
+04A0- 51 C3 FE 5C 20 D6 7F 61 7A CB BF 70 E5 D3 BF 80   Q..\ ..az..p....
+04B0- 07 D6 FF 60 02 D8 7F 85 F5 00 70 5C 51 C3 FE 5C   ...`......p\Q..\
+04C0- 03 D8 7F 86 10 CA 6B 61 08 D6 E3 68 20 CA 6B 61   ......ka...h .ka
+04D0- 10 D6 E3 68 1C CA FF 2C 1C CA FF 38 E5 D5 BF 84   ...h...,...8....
+04E0- F5 00 7C 5C 51 C3 FE 5C 64 56 FE 50 29 65 FE 5C   ..|\Q..\dV.P)e.\
+04F0- C8 56 FE 50 29 65 FE 5C 01 CA FF 28 01 CA FF 80   .V.P)e.\...(....
+0500- E5 D9 BF A0 C8 6A FE 50 33 6F FE 5C F4 CA FF A0   .....j.P3o.\....
+0510- 38 A1 FE 5C F5 00 7C 5C C8 6A FE 50 33 6F FE 5C   8..\..|\.j.P3o.\
+0520- 02 6A FE 50 33 6F FE 5C 50 6A FE 50 33 6F FE 5C   .j.P3o.\Pj.P3o.\
+0530- F2 CA FF A0 38 A1 FE 5C 51 C3 FE 5C 00 00 7C 5C   ....8..\Q..\..|\
+0540- F3 CA FF A0 38 A1 FE 5C 00 CA FF A0 38 A1 FE 5C   ....8..\....8..\
+0550- 00 00 7C 5C D0 ED BF 68 0D E0 FE 50 6F EF FE 5C   ..|\...h...Po..\
+0560- CF ED BF 68 12 E0 FE 50 6F EF FE 5C D0 ED BF 6C   ...h...Po..\...l
+0570- FF CA 7F 61 00 CB FF 74 78 CB BF 68 0A CC FF A0   ...a...tx..h....
+0580- 62 D5 FE 5C 01 CA FF 29 CF ED BF 74 6C D1 BE A0   b..\...)...tl...
+0590- 63 D5 FE 5C 43 CD FF E4 6D D1 BE A0 63 D5 FE 5C   c..\C...m...c..\
+05A0- 6E D1 BE A0 63 D5 FE 5C 54 C3 FE 5C FA CA 7F 86   n...c..\T..\....
+05B0- F2 00 54 5C 00 00 7C 5C E3 DB BF 5C F2 A1 3F 62   ..T\..|\...\..?b
+05C0- 51 01 54 5C 0B CC FF A0 62 D5 FE 5C 10 E0 FE 50   Q.T\....b..\...P
+05D0- 6F EF FE 5C F2 9F 3F 61 01 CA FF 30 6C D1 BE A0   o..\..?a...0l...
+05E0- 63 D5 FE 5C 55 CD FF E4 16 CA FF 28 FF CB 7F 61   c..\U......(...a
+05F0- F2 00 4C 5C FF CA FF 60 00 00 7C 5C 6B D1 BE A0   ..L\...`..|\k...
+0600- 79 CF BF A0 12 E0 FE 50 6F EF FE 5C F2 A1 3F 61   y......Po..\..?a
+0610- F2 9F 3F 62 64 CF C3 E6 F2 CE 7F EC 00 00 7C 5C   ..?bd.........|\
+0620- 64 CF F3 E4 64 CF CF E4 64 CF F7 E4 64 CF EF E4   d...d...d...d...
+0630- 00 AC FF 08 00 AC FF 28 03 AC FF 48 F1 AD BF 80   .......(...H....
+0640- E3 DB BF 5C F1 AD BF 84 00 AC 7F C1 73 01 4C 5C   ...\........s.L\
+0650- 00 00 7C 5C 00 02 00 00 C4 09 00 00 00 FF FF FF   ..|\............
+0660- 00 00 D8 00 00 00 D4 00 D2 00 D0 00 D1 00 DB 00   ................
+0670- 00 00 D9 00 D7 00 D5 00 D3 00 09 00 60 00 00 00   ............`...
+0680- 00 00 F4 F5 F0 00 00 00 F2 F3 71 00 31 00 00 00   ..........q.1...
+0690- 00 00 00 00 7A 00 73 00 61 00 77 00 32 00 00 F6   ....z.s.a.w.2...
+06A0- 00 00 63 00 78 00 64 00 65 00 34 00 33 00 00 F7   ..c.x.d.e.4.3...
+06B0- 00 00 20 00 76 00 66 00 74 00 72 00 35 00 00 CC   .. .v.f.t.r.5...
+06C0- 00 00 6E 00 62 00 68 00 67 00 79 00 36 00 00 CD   ..n.b.h.g.y.6...
+06D0- 00 00 00 00 6D 00 6A 00 75 00 37 00 38 00 00 CE   ....m.j.u.7.8...
+06E0- 00 00 2C 00 6B 00 69 00 6F 00 30 00 39 00 00 00   ..,.k.i.o.0.9...
+06F0- 00 00 2E 00 2F EF 6C 00 3B 00 70 00 2D 00 00 00   ..../.l.;.p.-...
+0700- 00 00 00 00 27 00 00 00 5B 00 3D 00 00 00 00 00   ....'...[.=.....
+0710- DE 00 F1 00 0D EB 5D 00 00 00 5C 00 00 CF 00 00   ......]...\.....
+0720- 00 00 00 00 00 00 00 00 00 00 00 00 C8 00 00 00   ................
+0730- 00 00 E1 C5 00 00 E4 C0 E7 C4 00 00 00 00 00 00   ................
+0740- E0 CA EA C9 E2 C3 E5 00 E6 C1 E8 C2 CB 00 DF 00   ................
+0750- DA 00 EC 00 E3 C7 ED 00 EE DC E9 C6 DD 00 00 00   ................
+0760- 00 00 00 00 00 00 D6 00 CA C5 C3 C7 C0 00 C1 C4   ................
+0770- C2 C6 C9 0D 2B 2D 2A 2F 30 31 32 33 34 35 36 37   ....+-*/01234567
+0780- 38 39 2E 0D 2B 2D 2A 2F 7B 7C 7D 00 00 7E 22 00   89..+-*/{|}..~".
+0790- 00 00 00 3C 5F 3E 3F 29 21 40 23 24 25 5E 26 2A   ...<_>?)!@#$%^&*
+07A0- 28 00 3A 00 2B 00 00 00 01 00 00 00 01 00 00 00   (.:.+...........
+07B0- 01 00 00 00 01 00 00 00 00 64 68 6C 70 37 01 38   .........dhlp7.8
+07C0- 28 05 02 61 32 01 05 03 64 C9 70 68 C9 74 CB 30   (..a2...d.ph.t.0
+07D0- 6F 37 01 1E 34 C7 70 47 28 36 EC 42 80 61 32 40   o7..4.pG(6.B.a2@
+07E0- 0A 05 42 98 36 ED 21 47 35 38 13 1A CB 50 35 38   ..B.6.!G58...P58
+07F0- 0A 1A 32 4C E6 61 32 44 48 FB 0A 0A 44 B8 30 61   ..2L.a2DH...D.0a
+0800- 46 A6 37 23 E8 45 32 00 05 05 62 80 0B 02 04 77   F.7#.E2...b....w
+0810- 32 48 45 00 05 06 61 32 44 48 FB 61 32 48 45 32   2HE...a2DH.a2HE2
+0820- 64 38 05 E2 D8 10 64 E2 36 E8 E6 61 32 C8 6C 61   d8....d.6..a2.la
+0830- 32 C8 68 64 E2 36 E8 E6 61 32 C8 68 61 32 C8 5C   2.hd.6..a2.ha2.\
+0840- 61 32 C8 60 61 32 C8 64 61 32 C8 5C C9 50 C8 60   a2.`a2.da2.\.P.`
+0850- C9 54 C8 64 C9 58 32 C8 5C 65 64 C8 50 ED 61 64   .T.d.X2.\ed.P.ad
+0860- C9 50 32 C8 60 65 64 C8 54 ED 61 64 C9 54 32 C8   .P2.`ed.T.ad.T2.
+0870- 64 65 64 C8 58 ED 61 64 C9 58 32 CB 78 67 38 06   ded.X.ad.X2.xg8.
+0880- 1E 32 CB 80 90 67 37 21 1E 32 35 71 70 D8 80 90   .2...g7!.25qp...
+0890- E9 75 70 DC 04 70 D8 78 ED 74 F4 74 36 E2 EC 70   .up..p.x.t.t6..p
+08A0- D9 80 9C 35 37 00 72 02 63 32 00 35 00 05 12 05   ...57.r.c2.5....
+08B0- 1B 61 32 00 36 00 05 13 05 1B 61 32 00 37 00 00   .a2.6.....a2.7..
+08C0- 05 14 05 1B 61 32 64 D8 80 90 6D 64 D8 78 64 D8   ....a2d...md.xd.
+08D0- 80 9C 68 6C 35 F9 36 EA F4 EC 35 E4 64 D8 80 84   ..hl5.6...5.d...
+08E0- 64 D8 78 ED 36 EC 6C E9 F4 36 ED E5 64 DA 80 9C   d.x.6.l..6..d...
+08F0- 80 6C E9 F6 EC 61 32 00 C7 53 54 41 52 54 04 53   .l...a2..START.S
+0900- 54 41 52 54 58 06 53 54 4F 50 00 4B 45 59 42 4F   TARTX.STOP.KEYBO
+0910- 41 52 44 50 52 45 53 45 4E 54 00 4B 45 59 00 47   ARDPRESENT.KEY.G
+0920- 45 54 4B 45 59 00 4E 45 57 4B 45 59 00 47 4F 54   ETKEY.NEWKEY.GOT
+0930- 4B 45 59 00 43 4C 45 41 52 4B 45 59 53 00 4B 45   KEY.CLEARKEYS.KE
+0940- 59 53 54 41 54 45 01 4D 4F 55 53 45 50 52 45 53   YSTATE.MOUSEPRES
+0950- 45 4E 54 00 42 55 54 54 4F 4E 01 42 55 54 54 4F   ENT.BUTTON.BUTTO
+0960- 4E 53 00 41 42 53 5F 58 00 41 42 53 5F 59 00 41   NS.ABS_X.ABS_Y.A
+0970- 42 53 5F 5A 00 44 45 4C 54 41 5F 52 45 53 45 54   BS_Z.DELTA_RESET
+0980- 00 44 45 4C 54 41 5F 58 00 44 45 4C 54 41 5F 59   .DELTA_X.DELTA_Y
+0990- 00 44 45 4C 54 41 5F 5A 00 42 4F 55 4E 44 5F 4C   .DELTA_Z.BOUND_L
+09A0- 49 4D 49 54 53 06 42 4F 55 4E 44 5F 53 43 41 4C   IMITS.BOUND_SCAL
+09B0- 45 53 03 42 4F 55 4E 44 5F 50 52 45 53 45 54 03   ES.BOUND_PRESET.
+09C0- 42 4F 55 4E 44 5F 58 00 42 4F 55 4E 44 5F 59 00   BOUND_X.BOUND_Y.
+09D0- 42 4F 55 4E 44 5F 5A 00                           BOUND_Z.
+***************************************
+*  PS/2 Keyboard Driver v1.0.1        *
+*  Author: Chip Gracey                *
+*  Copyright (c) 2004 Parallax, Inc.  *
+*  See end of file for terms of use.  *
+*                                     *
+*  PS/2 Mouse Driver v1.1             *
+*  Author: Chip Gracey                *
+*  Copyright (c) 2006 Parallax, Inc.  *
+*  See end of file for terms of use.  *
+*                                     *
+*  Tim Moore 2008                     *
+*    Modified to support mouse and    *
+*  keyboard with a single COG         *
+*                                     *
+***************************************
+
+Object "kbm" Interface:
+
+PUB  start(dpinm, cpinm, dpin, cpin) : 
+PUB  startx(dpinm, cpinm, dpin, cpin, locks, auto) : 
+PUB  stop
+PUB  keyboardpresent : 
+PUB  key : 
+PUB  getkey : 
+PUB  newkey : 
+PUB  gotkey : 
+PUB  clearkeys
+PUB  keystate(k) : 
+PUB  mousepresent : 
+PUB  button(b) : 
+PUB  buttons : 
+PUB  abs_x : 
+PUB  abs_y : 
+PUB  abs_z : 
+PUB  delta_reset
+PUB  delta_x : 
+PUB  delta_y : 
+PUB  delta_z : 
+PUB  bound_limits(xmin, ymin, zmin, xmax, ymax, zmax)
+PUB  bound_scales(x_scale, y_scale, z_scale)
+PUB  bound_preset(lx, ly, z)
+PUB  bound_x : 
+PUB  bound_y : 
+PUB  bound_z : 
+
+Program:  573 Longs
+Variable: 42 Longs
+
+_______________________________________
+PUB  start(dpinm, cpinm, dpin, cpin) : 
+
+ Start keyboard driver - starts a cog
+ returns false if no cog available
+
+   dpinm = data signal on PS/2 jack - mouse
+   cpinm = clock signal on PS/2 jack - mouse
+   dpin  = data signal on PS/2 jack - keyboard
+   cpin  = clock signal on PS/2 jack - keyboard
+
+     use 100-ohm resistors between pins and jack
+     use 10K-ohm resistors to pull jack-side signals to VDD
+     connect jack-power to 5V, jack-gnd to VSS
+
+ all lock-keys will be enabled, NumLock will be initially 'on',
+ and auto-repeat will be set to 15cps with a delay of .5s
+
+_____________________________________________________
+PUB  startx(dpinm, cpinm, dpin, cpin, locks, auto) : 
+
+ Like start, but allows you to specify lock settings and auto-repeat
+
+   locks = lock setup
+           bit 6 disallows shift-alphas (case set soley by CapsLock)
+           bits 5..3 disallow toggle of NumLock/CapsLock/ScrollLock state
+           bits 2..0 specify initial state of NumLock/CapsLock/ScrollLock
+           (eg. %0_001_100 = disallow ScrollLock, NumLock initially 'on')
+
+   auto  = auto-repeat setup
+           bits 6..5 specify delay (0=.25s, 1=.5s, 2=.75s, 3=1s)
+           bits 4..0 specify repeat rate (0=30cps..31=2cps)
+           (eg %01_00000 = .5s delay, 30cps repeat)
+
+_________
+PUB  stop
+
+ Stop keyboard driver - frees a cog
+
+_______________________
+PUB  keyboardpresent : 
+
+ Check if keyboard present - valid ~2s after start
+ returns t|f
+
+___________
+PUB  key : 
+
+ Get key (never waits)
+ returns key (0 if buffer empty)
+
+______________
+PUB  getkey : 
+
+ Get next key (may wait for keypress)
+ returns key
+
+______________
+PUB  newkey : 
+
+ Clear buffer and get new key (always waits for keypress)
+ returns key
+
+______________
+PUB  gotkey : 
+
+ Check if any key in buffer
+ returns t|f
+
+______________
+PUB  clearkeys
+
+ Clear key buffer
+
+___________________
+PUB  keystate(k) : 
+
+ Get the state of a particular key
+ returns t|f
+
+____________________
+PUB  mousepresent : 
+
+ Check if mouse present - valid ~2s after start
+ returns mouse type:
+
+   3 = five-button scrollwheel mouse
+   2 = three-button scrollwheel mouse
+   1 = two-button or three-button mouse
+   0 = no mouse connected
+
+_________________
+PUB  button(b) : 
+
+ Get the state of a particular button
+ returns t|f
+
+_______________
+PUB  buttons : 
+
+ Get the states of all buttons
+ returns buttons:
+
+   bit4 = right-side button
+   bit3 = left-side button
+   bit2 = center/scrollwheel button
+   bit1 = right button
+   bit0 = left button
+
+_____________
+PUB  abs_x : 
+
+ Get absolute-x
+
+_____________
+PUB  abs_y : 
+
+ Get absolute-y
+
+_____________
+PUB  abs_z : 
+
+ Get absolute-z (scrollwheel)
+
+________________
+PUB  delta_reset
+
+ Reset deltas
+
+_______________
+PUB  delta_x : 
+
+ Get delta-x
+
+_______________
+PUB  delta_y : 
+
+ Get delta-y
+
+_______________
+PUB  delta_z : 
+
+ Get delta-z (scrollwheel)
+
+_____________________________________________________
+PUB  bound_limits(xmin, ymin, zmin, xmax, ymax, zmax)
+
+ Set bounding limits
+
+____________________________________________
+PUB  bound_scales(x_scale, y_scale, z_scale)
+
+ Set bounding scales (usually +/-1's, bigger values divide)
+
+____________________________
+PUB  bound_preset(lx, ly, z)
+
+ Preset bound coordinates
+
+_______________
+PUB  bound_x : 
+
+ Get bound-x
+
+_______________
+PUB  bound_y : 
+
+ Get bound-y
+
+_______________
+PUB  bound_z : 
+
+ Get bound-z
+
+      _________
+      Key Codes
+
+      00..DF  = keypress and keystate
+      E0..FF  = keystate only
+
+
+      09      Tab
+      0D      Enter
+      20      Space
+      21      !
+      22      "
+      23      #
+      24      $
+      25      %
+      26      &
+      27      '
+      28      (
+      29      )
+      2A      *
+      2B      +
+      2C      ,
+      2D      -
+      2E      .
+      2F      /
+      30      0..9
+      3A      :
+      3B      ;
+      3C      <
+      3D      =
+      3E      >
+      3F      ?
+      40      @       
+      41..5A  A..Z
+      5B      [
+      5C      \
+      5D      ]
+      5E      ^
+      5F      _
+      60      `
+      61..7A  a..z
+      7B      {
+      7C      |
+      7D      }
+      7E      ~
+
+      80-BF   (future international character support)
+
+      C0      Left Arrow
+      C1      Right Arrow
+      C2      Up Arrow
+      C3      Down Arrow
+      C4      Home
+      C5      End
+      C6      Page Up
+      C7      Page Down
+      C8      Backspace
+      C9      Delete
+      CA      Insert
+      CB      Esc
+      CC      Apps
+      CD      Power
+      CE      Sleep
+      CF      Wakeup
+
+      D0..DB  F1..F12
+      DC      Print Screen
+      DD      Scroll Lock
+      DE      Caps Lock
+      DF      Num Lock
+
+      E0..E9  Keypad 0..9
+      EA      Keypad .
+      EB      Keypad Enter
+      EC      Keypad +
+      ED      Keypad -
+      EE      Keypad *
+      EF      Keypad /
+
+      F0      Left Shift
+      F1      Right Shift
+      F2      Left Ctrl
+      F3      Right Ctrl
+      F4      Left Alt
+      F5      Right Alt
+      F6      Left Win
+      F7      Right Win
+
+      FD      Scroll Lock State
+      FE      Caps Lock State
+      FF      Num Lock State
+
+      +100    if Shift
+      +200    if Ctrl
+      +400    if Alt
+      +800    if Win
+
+      eg. Ctrl-Alt-Delete = $6C9
+
+
+ Note: Driver will buffer up to 15 keystrokes, then ignore overflow.
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

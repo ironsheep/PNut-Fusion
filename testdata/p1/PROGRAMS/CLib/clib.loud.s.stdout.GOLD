@@ -1,0 +1,210 @@
+CON, file_info_string, 1
+CON, file_info_serial, 0
+CON, file_info_size, 8
+CON, file_info_type, 0
+CON, file_info_data, 1
+PUB, start, 0, 0
+PARAM, start1, rxpin, 1, 0
+PARAM, start1, txpin, 1, 1
+PARAM, start1, mode, 1, 2
+PARAM, start1, baudrate, 1, 3
+PARAM, start1, stacksize, 1, 4
+PUB, start1, 1, 5
+PARAM, openserial, rxpin, 2, 0
+PARAM, openserial, txpin, 2, 1
+PARAM, openserial, mode, 2, 2
+PARAM, openserial, baudrate, 2, 3
+PARAM, openserial, rxsize, 2, 4
+PARAM, openserial, txsize, 2, 5
+PUB, openserial, 2, 6
+PARAM, strcmp, str1, 3, 0
+PARAM, strcmp, str2, 3, 1
+PUB, strcmp, 3, 2
+PARAM, strncmp, str1, 4, 0
+PARAM, strncmp, str2, 4, 1
+PARAM, strncmp, n, 4, 2
+PUB, strncmp, 4, 3
+PARAM, memcpy, dest, 5, 0
+PARAM, memcpy, src, 5, 1
+PARAM, memcpy, n, 5, 2
+PUB, memcpy, 5, 3
+PARAM, memset, dest, 6, 0
+PARAM, memset, val, 6, 1
+PARAM, memset, n, 6, 2
+PUB, memset, 6, 3
+PARAM, strcat, dst, 7, 0
+PARAM, strcat, src, 7, 1
+PUB, strcat, 7, 2
+PARAM, strcpy, dst, 8, 0
+PARAM, strcpy, src, 8, 1
+PUB, strcpy, 8, 2
+PARAM, strncpy, dst, 9, 0
+PARAM, strncpy, src, 9, 1
+PARAM, strncpy, num, 9, 2
+PUB, strncpy, 9, 3
+PARAM, isdigit, char, 10, 0
+PUB, isdigit, 10, 1
+PARAM, itoa, number, 11, 0
+PARAM, itoa, str, 11, 1
+PARAM, itoa, base, 11, 2
+PUB, itoa, 11, 3
+PARAM, puts, str, 12, 0
+PUB, puts, 12, 1
+PARAM, putchar, char, 13, 0
+PUB, putchar, 13, 1
+PARAM, fputc, char, 14, 0
+PARAM, fputc, pfileinfo, 14, 1
+PUB, fputc, 14, 2
+PARAM, fputs, str, 15, 0
+PARAM, fputs, pfileinfo, 15, 1
+PUB, fputs, 15, 2
+PARAM, printf0, format, 16, 0
+PUB, printf0, 16, 1
+PARAM, printf1, format, 17, 0
+PARAM, printf1, arg1, 17, 1
+PUB, printf1, 17, 2
+PARAM, printf2, format, 18, 0
+PARAM, printf2, arg1, 18, 1
+PARAM, printf2, arg2, 18, 2
+PUB, printf2, 18, 3
+PARAM, printf3, format, 19, 0
+PARAM, printf3, arg1, 19, 1
+PARAM, printf3, arg2, 19, 2
+PARAM, printf3, arg3, 19, 3
+PUB, printf3, 19, 4
+PARAM, printf4, format, 20, 0
+PARAM, printf4, arg1, 20, 1
+PARAM, printf4, arg2, 20, 2
+PARAM, printf4, arg3, 20, 3
+PARAM, printf4, arg4, 20, 4
+PUB, printf4, 20, 5
+PARAM, printf5, format, 21, 0
+PARAM, printf5, arg1, 21, 1
+PARAM, printf5, arg2, 21, 2
+PARAM, printf5, arg3, 21, 3
+PARAM, printf5, arg4, 21, 4
+PARAM, printf5, arg5, 21, 5
+PUB, printf5, 21, 6
+PARAM, printf6, format, 22, 0
+PARAM, printf6, arg1, 22, 1
+PARAM, printf6, arg2, 22, 2
+PARAM, printf6, arg3, 22, 3
+PARAM, printf6, arg4, 22, 4
+PARAM, printf6, arg5, 22, 5
+PARAM, printf6, arg6, 22, 6
+PUB, printf6, 22, 7
+PARAM, vprintf, format, 23, 0
+PARAM, vprintf, arglist, 23, 1
+PUB, vprintf, 23, 2
+PARAM, sprintf0, str, 24, 0
+PARAM, sprintf0, format, 24, 1
+PUB, sprintf0, 24, 2
+PARAM, sprintf1, str, 25, 0
+PARAM, sprintf1, format, 25, 1
+PARAM, sprintf1, arg1, 25, 2
+PUB, sprintf1, 25, 3
+PARAM, sprintf2, str, 26, 0
+PARAM, sprintf2, format, 26, 1
+PARAM, sprintf2, arg1, 26, 2
+PARAM, sprintf2, arg2, 26, 3
+PUB, sprintf2, 26, 4
+PARAM, sprintf3, str, 27, 0
+PARAM, sprintf3, format, 27, 1
+PARAM, sprintf3, arg1, 27, 2
+PARAM, sprintf3, arg2, 27, 3
+PARAM, sprintf3, arg3, 27, 4
+PUB, sprintf3, 27, 5
+PARAM, sprintf4, str, 28, 0
+PARAM, sprintf4, format, 28, 1
+PARAM, sprintf4, arg1, 28, 2
+PARAM, sprintf4, arg2, 28, 3
+PARAM, sprintf4, arg3, 28, 4
+PARAM, sprintf4, arg4, 28, 5
+PUB, sprintf4, 28, 6
+PARAM, sprintf5, str, 29, 0
+PARAM, sprintf5, format, 29, 1
+PARAM, sprintf5, arg1, 29, 2
+PARAM, sprintf5, arg2, 29, 3
+PARAM, sprintf5, arg3, 29, 4
+PARAM, sprintf5, arg4, 29, 5
+PARAM, sprintf5, arg5, 29, 6
+PUB, sprintf5, 29, 7
+PARAM, sprintf6, str, 30, 0
+PARAM, sprintf6, format, 30, 1
+PARAM, sprintf6, arg1, 30, 2
+PARAM, sprintf6, arg2, 30, 3
+PARAM, sprintf6, arg3, 30, 4
+PARAM, sprintf6, arg4, 30, 5
+PARAM, sprintf6, arg5, 30, 6
+PARAM, sprintf6, arg6, 30, 7
+PUB, sprintf6, 30, 8
+PARAM, vfprintf, pfileinfo, 31, 0
+PARAM, vfprintf, format, 31, 1
+PARAM, vfprintf, arglist, 31, 2
+PUB, vfprintf, 31, 3
+PARAM, vsprintf, str, 32, 0
+PARAM, vsprintf, format, 32, 1
+PARAM, vsprintf, arglist, 32, 2
+PUB, vsprintf, 32, 3
+PUB, getchar, 33, 0
+PARAM, gets, str, 34, 0
+PUB, gets, 34, 1
+PARAM, fgetc, pfileinfo, 35, 0
+PUB, fgetc, 35, 1
+PARAM, fgets, str, 36, 0
+PARAM, fgets, size, 36, 1
+PARAM, fgets, pfileinfo, 36, 2
+PUB, fgets, 36, 3
+PARAM, scanf1, format, 37, 0
+PARAM, scanf1, parg1, 37, 1
+PUB, scanf1, 37, 2
+PARAM, scanf2, format, 38, 0
+PARAM, scanf2, parg1, 38, 1
+PARAM, scanf2, parg2, 38, 2
+PUB, scanf2, 38, 3
+PARAM, scanf3, format, 39, 0
+PARAM, scanf3, parg1, 39, 1
+PARAM, scanf3, parg2, 39, 2
+PARAM, scanf3, parg3, 39, 3
+PUB, scanf3, 39, 4
+PARAM, scanf4, format, 40, 0
+PARAM, scanf4, parg1, 40, 1
+PARAM, scanf4, parg2, 40, 2
+PARAM, scanf4, parg3, 40, 3
+PARAM, scanf4, parg4, 40, 4
+PUB, scanf4, 40, 5
+PARAM, vscanf, format, 41, 0
+PARAM, vscanf, arglist, 41, 1
+PUB, vscanf, 41, 2
+PARAM, sscanf1, str, 42, 0
+PARAM, sscanf1, format, 42, 1
+PARAM, sscanf1, parg1, 42, 2
+PUB, sscanf1, 42, 3
+PARAM, sscanf2, str, 43, 0
+PARAM, sscanf2, format, 43, 1
+PARAM, sscanf2, parg1, 43, 2
+PARAM, sscanf2, parg2, 43, 3
+PUB, sscanf2, 43, 4
+PARAM, sscanf3, str, 44, 0
+PARAM, sscanf3, format, 44, 1
+PARAM, sscanf3, parg1, 44, 2
+PARAM, sscanf3, parg2, 44, 3
+PARAM, sscanf3, parg3, 44, 4
+PUB, sscanf3, 44, 5
+PARAM, sscanf4, str, 45, 0
+PARAM, sscanf4, format, 45, 1
+PARAM, sscanf4, parg1, 45, 2
+PARAM, sscanf4, parg2, 45, 3
+PARAM, sscanf4, parg3, 45, 4
+PARAM, sscanf4, parg4, 45, 5
+PUB, sscanf4, 45, 6
+PARAM, vsscanf, str, 46, 0
+PARAM, vsscanf, format, 46, 1
+PARAM, vsscanf, arglist, 46, 2
+PUB, vsscanf, 46, 3
+PARAM, malloc, size, 47, 0
+PUB, malloc, 47, 1
+PARAM, free, ptr, 48, 0
+PUB, free, 48, 1
+PARAM, calloc, size, 49, 0
+PUB, calloc, 49, 1

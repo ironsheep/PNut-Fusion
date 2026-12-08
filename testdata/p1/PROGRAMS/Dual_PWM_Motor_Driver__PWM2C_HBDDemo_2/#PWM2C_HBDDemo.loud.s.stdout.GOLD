@@ -1,0 +1,9 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _leftFW, 25
+CON, _leftBW, 24
+CON, _rightFW, 26
+CON, _rightBW, 27
+CON, _timeStepInMilliseconds, 20
+CON, _updateFrequencyInHertz, 8000
+PUB, demo, 0, 0

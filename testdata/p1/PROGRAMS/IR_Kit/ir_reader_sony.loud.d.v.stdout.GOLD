@@ -1,0 +1,198 @@
+Compiling...
+ir_reader_sony.spin
+Done.
+Program size is 548 bytes
+TYPE: 43   VALUE: 0000004B (00000000)   NAME: _SML
+TYPE: 43   VALUE: 0000002D (00000000)   NAME: _ESL
+TYPE: 43   VALUE: 0000001B (00000000)   NAME: _ZTH
+TYPE: 43   VALUE: 000003E8 (00000000)   NAME: _SON
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _RDL
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: _QSIZE
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: _QSM1
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: GET_LASTVALID
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: FIFO_FLUSH
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: FIFO_PUT
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: FIFO_GET
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: FIFO_GET_LASTVALID
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: FIFO_DEBUG
+TYPE: 53   VALUE: 00000008 (00000005)   NAME: RECEIVE_IR
+TYPE: 53   VALUE: 00000009 (00000005)   NAME: GET_CODE
+TYPE: 53   VALUE: 0000000A (00000005)   NAME: GET_PAIR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: LASTVALID
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: DEVICEID
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: LASTCNT
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: REPEATLAG
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: REPEATMARK
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: IRPIN
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: LOCK
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: HEAD
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: TAIL
+TYPE: 45   VALUE: 00000006 (00000000)   NAME: FIFO
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: STACK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: REPEATDELAY
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MARKREPEAT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: COG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: HT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REPEATED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NPAIRS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: P
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IRON
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: IROFF
+
+Distilled longs: 0
+
+OBJ bytes: 681
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 68 00 14 02 14 02 0B 00 2C 00 04 00 6C 00 00 00   h.......,...l...
+0010- 6F 00 00 00 80 00 04 00 B0 00 04 00 D2 00 00 00   o...............
+0020- D5 00 04 00 EB 00 08 00 33 01 0C 00 DE 01 08 00   ........3.......
+0030- 64 89 5C 68 A9 58 6C 89 5A 70 0A 06 37 06 89 5B   d.\h.Xl.Zp..7..[
+0040- 04 03 8A 5B 18 3F 91 45 88 5C 3D D6 18 29 89 5D   ...[.?.E.\=..).]
+0050- 88 5D 34 FC 0A 02 34 33 01 05 03 42 18 37 02 4B   .]4...43...B.7.K
+0060- 15 28 75 74 34 FC 0A 05 88 5D 22 34 33 74 33 32   .(ut4....]"43t32
+0070- 40 33 32 88 5D 2A 0A 02 04 79 8A 5E 18 8A 5F 18   @32.]*...y.^.._.
+0080- 88 5D 2F 32 88 5D 2A 0A 02 04 79 88 5E 88 5F ED   .]/2.]*...y.^._.
+0090- 69 68 35 F9 0A 04 37 07 6A 4C 68 37 02 FE 0A 05   ih5...7.jLh7....
+00A0- 88 5D 2F 35 33 64 8A 5E AA 37 22 E8 99 60 88 5D   .]/53d.^.7"..`.]
+00B0- 2F 34 33 32 88 5D 2A 0A 02 04 79 88 5E 88 5F FC   /432.]*...y.^._.
+00C0- 0A 05 88 5D 2F 34 33 8A 5F AA 37 22 E8 98 60 65   ...]/43._.7"..`e
+00D0- 88 5D 2F 64 33 32 40 33 32 88 5D 2A 0A 02 04 79   .]/d32@32.]*...y
+00E0- 88 5E 37 03 E3 88 5F EA 65 88 5D 2F 64 33 32 00   .^7..._.e.]/d32.
+00F0- 05 09 65 64 37 1E FC 40 35 FB F0 0A 17 6A 2E 68   ..ed7..@5....j.h
+0100- 88 5A FA 0A 0D 01 40 37 03 E2 37 27 E8 88 5B EA   .Z....@7..7'..[.
+0110- 05 04 04 1F A8 58 0A 0D A8 58 64 37 2F E8 FB 0A   .....X...Xd7/...
+0120- 04 42 18 04 4A 01 64 37 03 E2 37 27 E8 05 04 6A   .B..J.d7..7'...j
+0130- 18 64 41 04 FF B9 32 66 18 6E 18 35 88 5C F3 35   .dA...2f.n.5.\.5
+0140- 1B 00 05 0A 69 68 37 03 E2 37 2F E8 38 4B F9 0A   ....ih7..7/.8K..
+0150- 02 04 64 00 05 0A 69 66 2E 36 6E 42 68 37 03 E2   ..d...if.6nBh7..
+0160- 37 2F E8 38 1B FA 0A 04 37 1E 6E 4A 68 37 2F E8   7/.8....7.nJh7/.
+0170- 38 2D FA 0A 80 65 39 01 C1 64 38 0C 0D 0F 37 23   8-...e9..d8...7#
+0180- 0D 1E 38 14 0D 2C 37 02 14 04 80 52 0C 6C 37 01   ..8..,7....R.l7.
+0190- E2 3A 7F 00 00 E8 6C 38 1B E2 37 2F E8 EA 6D 0C   .:....l8..7/..m.
+01A0- 6C 36 E2 3A 7F 00 00 E8 6C 38 18 E2 37 2F E8 EA   l6.:....l8..7/..
+01B0- 6D 0C 6C 37 01 E3 3A 7F 00 00 E8 6C 38 13 E2 37   m.l7..:....l8..7
+01C0- 2F E8 EA 6D 0C 3F 91 44 ED 3A 4C 4B 40 F9 0A 06   /..m.?.D.:LK@...
+01D0- 3F 91 45 37 1E 33 3F 91 45 6C 33 04 FF 75 04 FF   ?.E7.3?.El3..u..
+01E0- 56 32 66 18 6A 18 88 5C 3D 92 35 FC 0A 0D 66 2E   V2f.j..\=.5...f.
+01F0- 64 39 03 E8 FA 0A 02 04 02 04 6B 88 5C 3D 92 36   d9........k.\=.6
+0200- FC 0A 0C 6A 2E 68 38 2D FA 0A 02 04 02 04 6C 64   ...j.h8-......ld
+0210- 37 03 E3 68 EA 33 32 00 9B 5F 53 4D 4C 10 4B 00   7..h.32.._SML.K.
+0220- 00 00 5F 45 53 4C 10 2D 00 00 00 5F 5A 54 48 10   .._ESL.-..._ZTH.
+0230- 1B 00 00 00 5F 53 4F 4E 10 E8 03 00 00 5F 52 44   ...._SON....._RD
+0240- 4C 10 40 4B 4C 00 5F 51 53 49 5A 45 10 08 00 00   L.@KL._QSIZE....
+0250- 00 5F 51 53 4D 31 10 07 00 00 00 49 4E 49 54 04   ._QSM1.....INIT.
+0260- 47 45 54 5F 4C 41 53 54 56 41 4C 49 44 00 46 49   GET_LASTVALID.FI
+0270- 46 4F 5F 46 4C 55 53 48 00 46 49 46 4F 5F 50 55   FO_FLUSH.FIFO_PU
+0280- 54 01 46 49 46 4F 5F 47 45 54 00 46 49 46 4F 5F   T.FIFO_GET.FIFO_
+0290- 47 45 54 5F 4C 41 53 54 56 41 4C 49 44 00 46 49   GET_LASTVALID.FI
+02A0- 46 4F 5F 44 45 42 55 47 00                        FO_DEBUG.
+ ir_reader_nec.spin
+
+  Bob Belleville
+
+  This object receives input from an IR remote which
+  uses the Sony 12, 15 or 20 bit formats and places valid
+  keycodes into a FiFo buffer.  Keycodes can then be removed
+  and used in an application.  This buffer is sized below
+  by the _qsize CON.  Unless the application goes off
+  for a very long time without calling fifo_get, 8 or
+  16 bytes is more than enough.
+
+  A single cog is used to watch for input.  A cog, a pin,
+  and a single lock bit must be available for this object
+  to function.
+
+  basic use is to:
+    import this object
+    init(pin, 0 or deviceID, repeatDelay, markRepeat)
+    key := fifo_get
+    if key == -1
+      there isn't any new key
+    else
+      use key to do some thing
+
+  see ir_reader_demo.spin for one example
+
+  to modify for another kind of remote protocol:
+    replace get_code/and perhaps get_pair
+    
+  see readme.pdf for more documentaton
+
+  2007/03/02 - derived ir_reader_nec.spin
+  2007/03/03 - various changes
+
+
+Object "ir_reader_sony" Interface:
+
+PUB  init(pin, device, repeatdelay, markrepeat)
+PUB  get_lastvalid
+PUB  fifo_flush
+PUB  fifo_put(code)
+PUB  fifo_get
+PUB  fifo_get_lastvalid
+PUB  fifo_debug
+
+Program:  133 Longs
+Variable: 26 Longs
+
+_______________________________________________
+PUB  init(pin, device, repeatdelay, markrepeat)
+
+  pin         - port A input pin where IR receiver module is wired
+  device      - 16 bit valid device code or 0 for any NEC device
+  repeatdelay - number of repeated input codes to skip before
+                adding last valid code to queue
+  markrepeat  - true to set high bit of repeated key codes else
+                not modified                
+
+  returns cog number if running or -1 if failed              
+  enqueue all valid keycodes
+
+__________________
+PUB  get_lastvalid
+
+  return lastvalid keycode (may be 0 if not valid)
+  has format KKDDDD (key code & device code)
+
+_______________
+PUB  fifo_flush
+
+  empty or initialize ir remote input
+  first in first out queue
+
+___________________
+PUB  fifo_put(code)
+
+  if space is available insert code at head of
+  fifo and return true
+  else return false
+
+  (left public but be careful this is usually
+   only called by the input cog)
+
+_____________
+PUB  fifo_get
+
+  return next available code
+  or -1 if fifo empty
+
+_______________________
+PUB  fifo_get_lastvalid
+
+  return lastvalid long to see device gode
+
+_______________
+PUB  fifo_debug
+
+  return fifo head and tail indexes in a long

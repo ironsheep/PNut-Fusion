@@ -1,0 +1,62 @@
+CON, _clkmode, 1032
+CON, _clkfreq, 96000000
+CON, NUMCONNS, 4
+CON, E_SUCCESS, 0
+CON, MESSAGE_HEADER_SIZE, 24
+CON, MAX_PAYLOAD, 4096
+CON, A_SYNC, 1129208147
+CON, A_CNXN, 1314410051
+CON, A_OPEN, 1313165391
+CON, A_OKAY, 1497451343
+CON, A_CLSE, 1163086915
+CON, A_WRTE, 1163154007
+CON, ADB_CLASS, 255
+CON, ADB_SUBCLASS, 66
+CON, ADB_MAX_CONNECTIONS, 1
+CON, ADB_UNUSED, 0
+CON, ADB_CLOSED, 1
+CON, ADB_OPEN, 2
+CON, ADB_OPENING, 3
+CON, ADB_RECEIVING, 4
+CON, ADB_WRITING, 5
+CON, ADB_CONNECT, 6
+CON, ADB_DISCONNECT, 7
+CON, ADB_CONNECTION_OPEN, 8
+CON, ADB_CONNECTION_CLOSE, 9
+CON, ADB_CONNECTION_FAILED, 10
+CON, ADB_CONNECTION_RECEIVE, 11
+CON, BUFFERSIZE, 4096
+PUB, PrimaryHandshake, 0, 0
+PUB, closeall, 1, 0
+PUB, rxbuf, 2, 0
+PUB, shellbuf, 3, 0
+PARAM, debug_stat, conn, 4, 0
+PUB, debug_stat, 4, 1
+PARAM, debug_loc, conn, 5, 0
+PUB, debug_loc, 5, 1
+PARAM, debug_rem, conn, 6, 0
+PUB, debug_rem, 6, 1
+PUB, debug_message_command, 7, 0
+PUB, debug_message_arg0, 8, 0
+PUB, debug_message_arg1, 9, 0
+PUB, debug_activeconn, 10, 0
+PUB, rxclr, 11, 0
+PUB, id, 12, 0
+PUB, rx, 13, 0
+PARAM, str, stringptr, 14, 0
+PARAM, str, conn, 14, 1
+PUB, str, 14, 2
+PUB, Enumerate, 15, 0
+PUB, Identify, 16, 0
+PUB, Init, 17, 0
+PARAM, WriteEmptyMessage, cmd, 18, 0
+PARAM, WriteEmptyMessage, arg0, 18, 1
+PARAM, WriteEmptyMessage, arg1, 18, 2
+PUB, WriteEmptyMessage, 18, 3
+PARAM, WriteMessage, cmd, 19, 0
+PARAM, WriteMessage, arg0, 19, 1
+PARAM, WriteMessage, arg1, 19, 2
+PARAM, WriteMessage, MsgAddr, 19, 3
+PARAM, WriteMessage, MsgSize, 19, 4
+PUB, WriteMessage, 19, 5
+PUB, blink, 20, 0

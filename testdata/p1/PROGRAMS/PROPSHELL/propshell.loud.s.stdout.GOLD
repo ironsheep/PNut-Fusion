@@ -1,0 +1,31 @@
+CON, CR, 13
+CON, LF, 10
+CON, MAX_BUF, 256
+CON, MAX_PROMPT, 8
+CON, MAX_HELPCMD, 8
+PARAM, init, aShellPrompt, 0, 0
+PARAM, init, aHelpCmd, 0, 1
+PARAM, init, baudRate, 0, 2
+PARAM, init, rxPin, 0, 3
+PARAM, init, txPin, 0, 4
+PUB, init, 0, 5
+PARAM, commandDef, cmd, 1, 0
+PARAM, commandDef, cmdDesc, 1, 1
+PARAM, commandDef, cmdLine, 1, 2
+PUB, commandDef, 1, 3
+PUB, prompt, 2, 0
+PUB, commandHandled, 3, 0
+PARAM, puts, str, 4, 0
+PUB, puts, 4, 1
+PARAM, putd, value, 5, 0
+PUB, putd, 5, 1
+PUB, currentPar, 6, 0
+PUB, currentParDec, 7, 0
+PARAM, isEmptyCmd, cmdLine, 8, 0
+PUB, isEmptyCmd, 8, 1
+PARAM, parse, pos, 9, 0
+PUB, parse, 9, 1
+PARAM, parseAndCheck, pos, 10, 0
+PARAM, parseAndCheck, errMsg, 10, 1
+PARAM, parseAndCheck, checkDec, 10, 2
+PUB, parseAndCheck, 10, 3

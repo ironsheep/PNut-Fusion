@@ -1,0 +1,4 @@
+top.spin(2:23) : error : Object exceeds 128k (before distilling)
+Line:
+  coginit(1, worker, x)
+Offending Item: )

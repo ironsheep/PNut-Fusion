@@ -1,0 +1,36 @@
+Unused Method Elimination:
+Unused Methods:
+Clock.Init
+Clock.SetClock
+Clock.PauseUSec
+Clock.PauseSec
+Clock.MarkSync
+Clock.WaitSyncUSec
+Clock.WaitSyncMSec
+Clock.WaitSyncSec
+Clock.Valid
+Clock.OneBit
+uOLED-96-Prop_V4.PowerDown_Seq
+uOLED-96-Prop_V4.Write_Start_GRAM
+uOLED-96-Prop_V4.Write_Stop_GRAM
+uOLED-96-Prop_V4.Write_GRAM_Byte
+uOLED-96-Prop_V4.Write_GRAM_Word
+uOLED-96-Prop_V4.Set_Contrast
+uOLED-96-Prop_V4.Set_Contrast_RGB
+uOLED-96-Prop_V4.PutPixel
+uOLED-96-Prop_V4.PutChar
+uOLED-96-Prop_V4.PutText
+uOLED-96-Prop_V4.Line
+uOLED-96-Prop_V4.Rectangle
+uOLED-96-Prop_V4.Copy
+uOLED-96-Prop_V4.DimWindow
+uOLED-96-Prop_V4.ScrollSetup
+uOLED-96-Prop_V4.ScrollStart
+uOLED-96-Prop_V4.ScrollStop
+uOLED-96-Prop_V4.CLS
+uOLED-96-Prop_V4.Circle
+---------------
+   29 methods removed
+    0 objects removed
+ 1040 bytes saved
+--------------------------

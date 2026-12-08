@@ -1,0 +1,65 @@
+Unused Method Elimination:
+Unused Methods:
+W5200_Driver.InitAddresses
+W5200_Driver.PingBlock
+W5200_Driver.ResetHardware
+W5200_Driver.ResetSoftware
+W5200_Driver.SocketTCPconnect
+W5200_Driver.rxUDP
+W5200_Driver.txUDP
+W5200_Driver.mutexInit
+W5200_Driver.mutexLock
+W5200_Driver.mutexRelease
+W5200_Driver.mutexReturn
+Parallax Serial Terminal.Chars
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.StrInMax
+Parallax Serial Terminal.DecIn
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.NewLine
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+Parallax Serial Terminal.StrToBase
+STREngine.putCharacter
+STREngine.getCharacters
+STREngine.alphabeticallyBefore
+STREngine.alphabeticallyAfter
+STREngine.startsWithCharacter
+STREngine.startsWithCharacters
+STREngine.endsWithCharacter
+STREngine.endsWithCharacters
+STREngine.findCharacter
+STREngine.replaceCharacter
+STREngine.replaceAllCharacter
+STREngine.findCharacters
+STREngine.replaceCharacters
+STREngine.replaceAllCharacters
+STREngine.trimCharacters
+STREngine.tokenizeCharacters
+STREngine.charactersToLowerCase
+STREngine.charactersToUpperCase
+STREngine.numberToHexadecimal
+STREngine.numberToBinary
+STREngine.decimalToNumber
+STREngine.hexadecimalToNumber
+STREngine.binaryToNumber
+---------------
+   58 methods removed
+    0 objects removed
+ 1932 bytes saved
+--------------------------

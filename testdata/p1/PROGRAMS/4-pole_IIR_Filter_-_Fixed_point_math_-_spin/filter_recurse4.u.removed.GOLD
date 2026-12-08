@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+filter_recurse4.synth_low_pass
+filter_recurse4.synth_high_pass
+filter_recurse4.synth_band_stop
+filter_recurse4.synth_band_pass
+filter_recurse4.synth_fslp
+filter_recurse4.sin
+filter_recurse4.cos
+---------------
+    7 methods removed
+    0 objects removed
+  564 bytes saved
+--------------------------

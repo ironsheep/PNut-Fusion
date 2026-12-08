@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Methods:
+Servo8Fast_vZ2.AddFastPin
+Servo8Fast_vZ2.AddSlowPin
+Servo8Fast_vZ2.Start
+Servo8Fast_vZ2.Set
+---------------
+    4 methods removed
+    0 objects removed
+   84 bytes saved
+--------------------------

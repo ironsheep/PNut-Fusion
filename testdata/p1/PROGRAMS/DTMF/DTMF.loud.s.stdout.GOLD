@@ -1,0 +1,8 @@
+PARAM, start_up, pin1, 0, 0
+PARAM, start_up, pin2, 0, 1
+PUB, start_up, 0, 2
+PARAM, dial, num_ptr, 1, 0
+PUB, dial, 1, 1
+PUB, tech_support, 2, 0
+PARAM, tone, key, 3, 0
+PUB, tone, 3, 1

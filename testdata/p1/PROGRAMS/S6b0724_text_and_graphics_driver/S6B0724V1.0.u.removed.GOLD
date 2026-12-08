@@ -1,0 +1,22 @@
+Unused Method Elimination:
+Unused Methods:
+S6B0724V1.0.Turn_off_lcd
+S6B0724V1.0.ChangeContrast
+S6B0724V1.0.str
+S6B0724V1.0.strsp
+S6B0724V1.0.filestr
+S6B0724V1.0.filestrRev
+S6B0724V1.0.dec
+S6B0724V1.0.SetPixel
+S6B0724V1.0.ClearPixel
+S6B0724V1.0.bytein
+S6B0724V1.0.hex
+S6B0724V1.0.line
+S6B0724V1.0.Box
+S6B0724V1.0.bin
+S6B0724V1.0.writegraphics
+---------------
+   15 methods removed
+    0 objects removed
+  732 bytes saved
+--------------------------

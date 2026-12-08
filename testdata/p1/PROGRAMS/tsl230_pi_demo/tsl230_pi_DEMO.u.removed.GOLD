@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+SerialMirror.rxflush
+SerialMirror.rxtime
+SerialMirror.hex
+SerialMirror.bin
+SerialMirror.GetNumber
+SerialMirror.CrLf
+tsl230_pi.Stop
+tsl230_pi.getRawSamplePtr
+tsl230_pi.setScale
+---------------
+    9 methods removed
+    0 objects removed
+  352 bytes saved
+--------------------------

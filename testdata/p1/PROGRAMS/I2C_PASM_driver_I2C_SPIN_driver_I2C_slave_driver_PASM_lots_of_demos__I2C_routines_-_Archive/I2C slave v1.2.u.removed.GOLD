@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+I2C slave v1.2.register
+I2C slave v1.2.check
+I2C slave v1.2.check_reg
+I2C slave v1.2.check_flags
+I2C slave v1.2.check_flag
+I2C slave v1.2.clear_flag
+I2C slave v1.2.get
+I2C slave v1.2.put
+I2C slave v1.2.flush
+---------------
+    9 methods removed
+    0 objects removed
+  108 bytes saved
+--------------------------

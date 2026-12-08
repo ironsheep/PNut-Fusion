@@ -1,0 +1,26 @@
+PARAM, init, i2cAddress, 0, 0
+PARAM, init, pinSCL, 0, 1
+PUB, init, 0, 2
+PARAM, setOscillator, on, 1, 0
+PUB, setOscillator, 1, 1
+PARAM, setBlink, power, 2, 0
+PARAM, setBlink, rate, 2, 1
+PUB, setBlink, 2, 2
+PARAM, setBrightness, level, 3, 0
+PUB, setBrightness, 3, 1
+PARAM, writeDisplay, register, 4, 0
+PARAM, writeDisplay, count, 4, 1
+PARAM, writeDisplay, data, 4, 2
+PUB, writeDisplay, 4, 3
+PUB, clearRaster, 5, 0
+PUB, drawRaster, 6, 0
+PARAM, setPixel, x, 7, 0
+PARAM, setPixel, y, 7, 1
+PARAM, setPixel, color, 7, 2
+PUB, setPixel, 7, 3
+PARAM, drawLine, x0, 8, 0
+PARAM, drawLine, y0, 8, 1
+PARAM, drawLine, x1, 8, 2
+PARAM, drawLine, y1, 8, 3
+PARAM, drawLine, color, 8, 4
+PUB, drawLine, 8, 5

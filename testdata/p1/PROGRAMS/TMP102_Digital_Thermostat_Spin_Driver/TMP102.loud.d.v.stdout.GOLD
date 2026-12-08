@@ -1,0 +1,475 @@
+Compiling...
+TMP102.spin
+Done.
+Program size is 976 bytes
+TYPE: 43   VALUE: 00008000 (00000000)   NAME: CONF_REG_OS
+TYPE: 43   VALUE: 00006000 (00000000)   NAME: CONF_REG_RS
+TYPE: 43   VALUE: 00001800 (00000000)   NAME: CONF_REG_FQ
+TYPE: 43   VALUE: 00000400 (00000000)   NAME: CONF_REG_PL
+TYPE: 43   VALUE: 00000200 (00000000)   NAME: CONF_REG_TM
+TYPE: 43   VALUE: 00000100 (00000000)   NAME: CONF_REG_SD
+TYPE: 43   VALUE: 000000C0 (00000000)   NAME: CONF_REG_CR
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: CONF_REG_AL
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: CONF_REG_EM
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: TEMP_REG_ADDR
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CONF_REG_ADDR
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: TLOW_REG_ADDR
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: THGH_REG_ADDR
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CONV_RATE_4S
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CONV_RATE_1HZ
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CONV_RATE_4HZ
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: CONV_RATE_8HZ
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: FAULT_REQ1
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: FAULT_REQ2
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: FAULT_REQ4
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: FAULT_REQ6
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: GETDEVICEADDRESS
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETCONFIGREGISTER
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETCONFIGREGISTER
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SETCONVERSIONFREQ
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: SETFAULTQUEUE
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: SETSHUTDOWNMODE
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: SETALERTHIGHC
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: SETALERTLOWC
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: GETALERTHIGHC
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: GETALERTLOWC
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: GETALERTBIT
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: SETALERTPOLBIT
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: DOONESHOT
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: SETONESHOTBIT
+TYPE: 53   VALUE: 00000010 (00000004)   NAME: GETONESHOTBIT
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: SETTHERMOSTATMODE
+TYPE: 53   VALUE: 00000012 (00000004)   NAME: GETTEMPRAW
+TYPE: 53   VALUE: 00000013 (00000004)   NAME: GETTEMPC
+TYPE: 53   VALUE: 00000014 (00000004)   NAME: GETTEMPF
+TYPE: 53   VALUE: 00000015 (00000004)   NAME: GETTEMPWHOLEC
+TYPE: 53   VALUE: 00000016 (00000004)   NAME: GETTEMPWHOLEF
+TYPE: 53   VALUE: 00000017 (00000004)   NAME: GETTEMPFRACC
+TYPE: 53   VALUE: 00000018 (00000004)   NAME: GETTEMPFRACF
+TYPE: 53   VALUE: 00000019 (00000004)   NAME: DEVICEPRESENT
+TYPE: 53   VALUE: 0000001A (00000004)   NAME: SAMPLETEMP
+TYPE: 53   VALUE: 0000011B (00000005)   NAME: TEMPTOCOUNTC
+TYPE: 53   VALUE: 0000011C (00000005)   NAME: TEMPTOCOUNTF
+TYPE: 53   VALUE: 0000011D (00000005)   NAME: COUNTTOTEMPC
+TYPE: 53   VALUE: 0000011E (00000005)   NAME: COUNTTOTEMPF
+TYPE: 53   VALUE: 0000021F (00000005)   NAME: WRITEREGISTER
+TYPE: 53   VALUE: 00000120 (00000005)   NAME: READREGISTER
+TYPE: 53   VALUE: 00000121 (00000005)   NAME: TRANSMITPACKET
+TYPE: 53   VALUE: 00000122 (00000005)   NAME: RECEIVEPACKET
+TYPE: 53   VALUE: 00000023 (00000005)   NAME: STARTDATATRANSFER
+TYPE: 53   VALUE: 00000024 (00000005)   NAME: STOPDATATRANSFER
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: STARTED
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: I2CADDR
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: SCLPIN
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: SDAPIN
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: TEMPRAW
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: AUTOSAMPLE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CP
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DP
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: AS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MSB
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LSB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MSB
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LSB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TC
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MSB
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: LSB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ALERT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TMS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CNFVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CALCTEMP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ROUNDING
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RETURNTEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CALCTEMP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ROUNDING
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RETURNTEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MSB
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LSB
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: INBUFF
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DELAY
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TD
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TMS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMPC
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ROUNDING
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEMPF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ROUNDING
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: COUNTC
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CALCTEMP
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ROUNDING
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: FINALTEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: COUNTF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CALCTEMP
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ROUNDING
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: FINALTEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PNT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MSB
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: LSB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PNT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MSB
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LSB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: AKNOWLEDGE
+
+Distilled longs: 0
+
+OBJ bytes: 1663
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 18 00 C0 03 C0 03 25 00 94 00 04 00 B3 00 00 00   ......%.........
+0010- B6 00 08 00 C1 00 08 00 CC 00 04 00 EE 00 04 00   ................
+0020- 11 01 04 00 30 01 0C 00 42 01 04 00 54 01 04 00   ....0...B...T...
+0030- 64 01 04 00 74 01 04 00 83 01 04 00 A2 01 0C 00   d...t...........
+0040- C6 01 04 00 D6 01 04 00 E1 01 04 00 FA 01 00 00   ................
+0050- 03 02 0C 00 0F 02 0C 00 1B 02 00 00 23 02 00 00   ............#...
+0060- 2B 02 00 00 33 02 00 00 3B 02 00 00 49 02 18 00   +...3...;...I...
+0070- 83 02 04 00 A1 02 04 00 A2 02 0C 00 C1 02 0C 00   ................
+0080- ED 02 08 00 1A 03 08 00 50 03 00 00 81 03 00 00   ........P.......
+0090- AC 03 00 00 B5 03 00 00 35 41 35 45 37 0B 51 35   ........5A5E7.Q5
+00A0- 55 00 05 19 0A 0C 64 45 68 49 6C 4D 70 55 34 41   U.....dEhIlMpU4A
+00B0- 04 02 35 41 40 33 32 44 33 32 40 E7 0A 01 32 00   ..5A@32D32@...2.
+00C0- 36 05 20 33 32 40 E7 0A 01 32 01 36 64 05 1F 32   6. 32@...2.6d..2
+00D0- 00 05 03 69 64 35 FE 64 37 21 FD F0 0A 11 38 C0   ...id5.d7!....8.
+00E0- E7 6A 48 38 06 66 43 68 64 EA 69 01 68 05 04 68   .jH8.fChd.i.h..h
+00F0- 33 32 00 05 03 69 64 35 FE 64 37 21 FD F0 0A 12   32...id5.d7!....
+0100- 39 18 00 E7 6A 48 38 0B 66 43 68 64 EA 69 01 68   9...jH8.fChd.i.h
+0110- 05 04 68 33 32 00 05 03 69 64 0A 0C 37 07 E7 6A   ..h32...id..7..j
+0120- 48 68 37 07 EA 69 04 05 37 07 E7 6A 48 01 68 05   Hh7..i..7..jH.h.
+0130- 04 68 33 32 00 64 05 1B 69 37 01 6A 43 01 37 21   .h32.d..i7.jC.7!
+0140- 68 05 1F 68 33 32 00 64 05 1B 69 37 01 6A 43 01   h..h32.d..i7.jC.
+0150- 37 00 68 05 1F 68 33 32 00 37 21 05 20 65 37 01   7.h..h32.7!. e7.
+0160- 66 42 00 64 05 1D 61 32 00 37 00 05 20 65 37 01   fB.d..a2.7.. e7.
+0170- 66 42 00 64 05 1D 61 32 00 05 03 65 37 04 66 48   fB.d..a2...e7.fH
+0180- 38 05 66 42 64 33 32 00 05 03 69 64 0A 0C 37 09   8.fBd32...id..7.
+0190- E7 6A 48 68 37 09 EA 69 04 05 37 09 E7 6A 48 01   .jHh7..i..7..jH.
+01A0- 68 05 04 68 33 32 00 05 03 65 64 37 0E EA 65 01   h..h32...ed7..e.
+01B0- 64 05 04 35 C0 39 03 E8 F6 69 68 38 1A F4 6D 6C   d..5.9...ih8..ml
+01C0- 3F 91 EC 23 01 05 1A 64 33 32 00 05 03 65 64 37   ?..#...d32...ed7
+01D0- 0E EA 65 01 64 05 04 64 33 32 00 05 03 65 37 23   ..e.d..d32...e7#
+01E0- 66 42 64 33 32 00 05 03 69 64 0A 06 37 08 6A 4A   fBd32...id..7.jJ
+01F0- 04 05 37 08 E7 6A 48 01 68 05 04 68 33 32 54 0A   ..7..jH.h..h32T.
+0200- 03 01 05 1A 50 33 32 54 0A 03 01 05 1A 00 50 05   ....P32T......P.
+0210- 1D 33 32 54 0A 03 01 05 1A 00 50 05 1E 33 32 00   .32T......P..32.
+0220- 05 13 38 0A F6 33 32 00 05 14 38 0A F6 33 32 00   ..8..32...8..32.
+0230- 05 13 38 0A F7 33 32 00 05 14 38 0A F7 33 32 01   ..8..32...8..32.
+0240- 05 23 00 44 36 E3 05 21 61 01 05 24 32 40 E7 0A   .#.D6..!a..$2@..
+0250- 01 32 01 05 23 01 44 36 E3 05 21 01 35 05 21 01   .2..#.D6..!.5.!.
+0260- 05 24 01 05 23 01 44 36 E3 36 EA 05 21 00 34 05   .$..#.D6.6..!.4.
+0270- 22 65 00 35 05 22 69 01 05 24 37 01 66 43 37 01   "e.5."i..$7.fC7.
+0280- 6A 42 64 68 EA 51 32 39 27 10 66 54 39 02 71 66   jBdh.Q29'.fT9.qf
+0290- 56 64 38 0A F7 69 38 0A 66 56 68 38 05 FE 0A 02   Vd8..i8.fVh8....
+02A0- 66 2E 64 33 32 32 64 69 39 02 71 6A 54 68 39 03   f.d322di9.qjTh9.
+02B0- E8 F7 6D 68 39 03 E8 F6 71 39 01 F4 6E DA 0A 02   ..mh9...q9..n...
+02C0- 72 2E 70 33 32 64 69 39 02 71 6A 54 68 38 09 F4   r.p32di9.qjTh8..
+02D0- 38 05 F6 3A 04 E2 00 EC 69 68 39 03 E8 F7 6D 68   8..:....ih9...mh
+02E0- 39 03 E8 F6 71 39 01 F4 6E DA 0A 02 72 2E 70 33   9...q9..n...r.p3
+02F0- 32 40 E7 0A 01 32 68 37 27 E8 71 68 39 FF 00 E8   2@...2h7'.qh9...
+0300- 6D 37 02 6E 42 01 05 23 01 44 36 E3 05 21 01 64   m7.nB..#.D6..!.d
+0310- 05 21 01 6C 05 21 01 70 05 21 01 05 24 32 40 E7   .!.l.!.p.!..$2@.
+0320- 0A 01 32 01 05 23 01 44 36 E3 05 21 01 64 05 21   ..2..#.D6..!.d.!
+0330- 01 05 24 01 05 23 01 44 36 E3 36 EA 05 21 00 34   ..$..#.D6.6..!.4
+0340- 05 22 69 00 35 05 22 6D 01 05 24 37 02 6A 43 68   ."i.5."m..$7.jCh
+0350- 6C EA 33 32 64 E7 37 02 EF 65 37 02 08 11 64 4C   l.32d.7..e7...dL
+0360- 3D B6 35 48 3D B6 34 48 3D B6 36 66 42 09 6F 35   =.5H=.4H=.6fB.o5
+0370- 4C 3D B6 35 48 3D B6 4C 3D 92 FF 61 34 48 3D B6   L=.5H=.L=..a4H=.
+0380- 34 4C 3D B6 32 35 4C 3D B6 37 02 08 12 36 62 43   4L=.25L=.7...6bC
+0390- 35 48 3D B6 4C 3D 92 62 4A 34 48 3D B6 09 6E 64   5H=.L=.bJ4H=..nd
+03A0- 4C 3D B6 35 48 3D B6 34 48 3D B6 34 4C 3D B6 32   L=.5H=.4H=.4L=.2
+03B0- 34 4C 3D B6 34 48 3D B6 32 35 48 3D B6 35 4C 3D   4L=.4H=.25H=.5L=
+03C0- B6 32 00 00 81 43 4F 4E 46 5F 52 45 47 5F 4F 53   .2...CONF_REG_OS
+03D0- 10 00 80 00 00 43 4F 4E 46 5F 52 45 47 5F 52 53   .....CONF_REG_RS
+03E0- 10 00 60 00 00 43 4F 4E 46 5F 52 45 47 5F 46 51   ..`..CONF_REG_FQ
+03F0- 10 00 18 00 00 43 4F 4E 46 5F 52 45 47 5F 50 4C   .....CONF_REG_PL
+0400- 10 00 04 00 00 43 4F 4E 46 5F 52 45 47 5F 54 4D   .....CONF_REG_TM
+0410- 10 00 02 00 00 43 4F 4E 46 5F 52 45 47 5F 53 44   .....CONF_REG_SD
+0420- 10 00 01 00 00 43 4F 4E 46 5F 52 45 47 5F 43 52   .....CONF_REG_CR
+0430- 10 C0 00 00 00 43 4F 4E 46 5F 52 45 47 5F 41 4C   .....CONF_REG_AL
+0440- 10 20 00 00 00 43 4F 4E 46 5F 52 45 47 5F 45 4D   . ...CONF_REG_EM
+0450- 10 10 00 00 00 54 45 4D 50 5F 52 45 47 5F 41 44   .....TEMP_REG_AD
+0460- 44 52 10 00 00 00 00 43 4F 4E 46 5F 52 45 47 5F   DR.....CONF_REG_
+0470- 41 44 44 52 10 01 00 00 00 54 4C 4F 57 5F 52 45   ADDR.....TLOW_RE
+0480- 47 5F 41 44 44 52 10 02 00 00 00 54 48 47 48 5F   G_ADDR.....THGH_
+0490- 52 45 47 5F 41 44 44 52 10 03 00 00 00 43 4F 4E   REG_ADDR.....CON
+04A0- 56 5F 52 41 54 45 5F 34 53 10 00 00 00 00 43 4F   V_RATE_4S.....CO
+04B0- 4E 56 5F 52 41 54 45 5F 31 48 5A 10 01 00 00 00   NV_RATE_1HZ.....
+04C0- 43 4F 4E 56 5F 52 41 54 45 5F 34 48 5A 10 02 00   CONV_RATE_4HZ...
+04D0- 00 00 43 4F 4E 56 5F 52 41 54 45 5F 38 48 5A 10   ..CONV_RATE_8HZ.
+04E0- 03 00 00 00 46 41 55 4C 54 5F 52 45 51 31 10 00   ....FAULT_REQ1..
+04F0- 00 00 00 46 41 55 4C 54 5F 52 45 51 32 10 01 00   ...FAULT_REQ2...
+0500- 00 00 46 41 55 4C 54 5F 52 45 51 34 10 02 00 00   ..FAULT_REQ4....
+0510- 00 46 41 55 4C 54 5F 52 45 51 36 10 03 00 00 00   .FAULT_REQ6.....
+0520- 49 4E 49 54 04 47 45 54 44 45 56 49 43 45 41 44   INIT.GETDEVICEAD
+0530- 44 52 45 53 53 00 47 45 54 43 4F 4E 46 49 47 52   DRESS.GETCONFIGR
+0540- 45 47 49 53 54 45 52 00 53 45 54 43 4F 4E 46 49   EGISTER.SETCONFI
+0550- 47 52 45 47 49 53 54 45 52 01 53 45 54 43 4F 4E   GREGISTER.SETCON
+0560- 56 45 52 53 49 4F 4E 46 52 45 51 01 53 45 54 46   VERSIONFREQ.SETF
+0570- 41 55 4C 54 51 55 45 55 45 01 53 45 54 53 48 55   AULTQUEUE.SETSHU
+0580- 54 44 4F 57 4E 4D 4F 44 45 01 53 45 54 41 4C 45   TDOWNMODE.SETALE
+0590- 52 54 48 49 47 48 43 01 53 45 54 41 4C 45 52 54   RTHIGHC.SETALERT
+05A0- 4C 4F 57 43 01 47 45 54 41 4C 45 52 54 48 49 47   LOWC.GETALERTHIG
+05B0- 48 43 00 47 45 54 41 4C 45 52 54 4C 4F 57 43 00   HC.GETALERTLOWC.
+05C0- 47 45 54 41 4C 45 52 54 42 49 54 00 53 45 54 41   GETALERTBIT.SETA
+05D0- 4C 45 52 54 50 4F 4C 42 49 54 01 44 4F 4F 4E 45   LERTPOLBIT.DOONE
+05E0- 53 48 4F 54 00 53 45 54 4F 4E 45 53 48 4F 54 42   SHOT.SETONESHOTB
+05F0- 49 54 00 47 45 54 4F 4E 45 53 48 4F 54 42 49 54   IT.GETONESHOTBIT
+0600- 00 53 45 54 54 48 45 52 4D 4F 53 54 41 54 4D 4F   .SETTHERMOSTATMO
+0610- 44 45 01 47 45 54 54 45 4D 50 52 41 57 00 47 45   DE.GETTEMPRAW.GE
+0620- 54 54 45 4D 50 43 00 47 45 54 54 45 4D 50 46 00   TTEMPC.GETTEMPF.
+0630- 47 45 54 54 45 4D 50 57 48 4F 4C 45 43 00 47 45   GETTEMPWHOLEC.GE
+0640- 54 54 45 4D 50 57 48 4F 4C 45 46 00 47 45 54 54   TTEMPWHOLEF.GETT
+0650- 45 4D 50 46 52 41 43 43 00 47 45 54 54 45 4D 50   EMPFRACC.GETTEMP
+0660- 46 52 41 43 46 00 44 45 56 49 43 45 50 52 45 53   FRACF.DEVICEPRES
+0670- 45 4E 54 00 53 41 4D 50 4C 45 54 45 4D 50 00      ENT.SAMPLETEMP.
+  TMP102 Temperature Sensor Driver
+  Version 1.0       Kyle Crane (2011)
+
+  - Access to Temperature in F and C
+  - Access to Configuration Register
+  - Access to THIGH and TLOW registers
+  - All needed I2C communication
+  - Supports low-power one-shot sampling
+  
+  - Does not support extended resolution mode
+  - Does not presently handle negative temperatures, I have no way to test that right now
+
+  Driver for Texas Instruments TMP102 I2C temperature sensor.  This driver runs in the
+  same cog as the spin code that uses it. See datasheet for complete schematic. I2C
+  interface is included in the driver.  Note A0 can be connected in any of 4 ways to
+  allow up to 4 devices on the same I2C bus.  
+
+                               +3.3V                     
+     TMP102 SparkFun Mod.      †                       
+        üêêêêêêêêêêû           ôêêû
+        ë      VDD ïû          ë  ë
+        ë          ïú          º  º 4.7K
+       üîALR   SCL ïû ∫êêêêêêêêöêêíêêêêêêêêêêêêêêêêêê< Prop Pin SCL
+       ùî          ïú             ë
+  üêêêêüîA0    SDA ïû ∫êêêêêêêêêêêöêêêêêêêêêêêêêêêêêêª Prop Pin SDA
+  ë    ùî          ïú                      
+  ë     ë      GND ïû 
+       ë          ïú
+ GND    ùêêêêêêêêêêú
+
+  With access to all the registers and functions the object is a little heavy-weight.  Stripping out what
+  you do not need would allow for a trimmer footprint on a project.  I wanted to allow the widest possible
+  use so leaned towards more access functions and convienince functions over keeping it light-weight.
+
+  Please report any bugs to origin7511@yahoo.com
+
+
+Object "TMP102" Interface:
+
+PUB  init(addr, cp, dp, as)
+PUB  GetDeviceAddress
+PUB  GetConfigRegister
+PUB  SetConfigRegister(val)
+PUB  SetConversionFreq(val)
+PUB  SetFaultQueue(val)
+PUB  SetShutdownMode(val)
+PUB  SetAlertHighC(temp)
+PUB  SetAlertLowC(temp)
+PUB  GetAlertHighC
+PUB  GetAlertLowC
+PUB  GetAlertBit
+PUB  SetAlertPolBit(val)
+PUB  DoOneShot
+PUB  SetOneShotBit
+PUB  GetOneShotBit
+PUB  SetThermostatMode(val)
+PUB  GetTempRaw
+PUB  GetTempC
+PUB  GetTempF
+PUB  GetTempWholeC
+PUB  GetTempWholeF
+PUB  GetTempFracC
+PUB  GetTempFracF
+PUB  DevicePresent
+PUB  SampleTemp
+
+Program:  240 Longs
+Variable: 6 Longs
+
+___________________________
+PUB  init(addr, cp, dp, as)
+
+  Initialize the sensor and internal data.  Confirm that the sensor is attached and
+    answering.
+
+    addr -  I2C address of the sensor
+    cp   -  SCL pin
+    dp   -  SDA pin
+    as   -  Autosample, if true any call to get temperature forces a sample, if false
+            you must manually call SampleTemp to update the readings 
+_____________________
+PUB  GetDeviceAddress
+
+ Returns the I2C address configured in the init statement 
+______________________
+PUB  GetConfigRegister
+
+  Gets the current value of the config register as a full 16 bit value 
+___________________________
+PUB  SetConfigRegister(val)
+
+ Sets the control register directly to the value specified 
+___________________________
+PUB  SetConversionFreq(val)
+
+ Sets the conversion frequency to one of 4 (0-3) possible rates.
+   0 -  0.25Hz
+   1 -  1Hz
+   2 -  4Hz
+   3 -  8Hz 
+_______________________
+PUB  SetFaultQueue(val)
+
+  Sets the number of consecutive faults required to trigger ALERT
+    0 -   1
+    1 -   2
+    2 -   4
+    3 -   6 
+_________________________
+PUB  SetShutdownMode(val)
+
+ Set the shutdown mode. All conversion circuits are disabled unless a one-shot
+   conversion is requested
+     0 - Continuous Conversion
+    !0 - Shutdown Mode Active 
+________________________
+PUB  SetAlertHighC(temp)
+
+  Writes a temperature to the THIGH register on the sensor.  Temp format
+    must be formated as tenths of a degree.
+    Example: 20.4 would be 204  
+_______________________
+PUB  SetAlertLowC(temp)
+
+  Writes a temperature to the TLOW register on the sensor.  Temp format
+    must be formated as tenths of a degree.
+    Example: 23.4 would be 234  
+__________________
+PUB  GetAlertHighC
+
+  Returns the temperature set in the THIGH register as degrees C. Temp
+    is formated as the number of tenths of a degree.  234 = 23.4 
+_________________
+PUB  GetAlertLowC
+
+  Returns the temperature set in the TLOW register as degrees C. Temp
+    is formatted as the number of tenths of a degree. 234 = 23.4 
+________________
+PUB  GetAlertBit
+
+ Returns the state of the ALERT bit from the configuration register. The
+   polarity of that bit depends on the setting for PL in the register. ALERT
+   is read-only 
+________________________
+PUB  SetAlertPolBit(val)
+
+  Sets the oneshot bit to 1 and returns 
+______________
+PUB  DoOneShot
+
+  Performs a one-shot conversion.  This fuction blocks for approx 26ms to allow
+    time for the conversion to take place.  If that is not compatible with timing
+    requirements then you will need to manually set the OS bit and check it later
+    for to see if  
+__________________
+PUB  SetOneShotBit
+
+  Sets the oneshot bit to 1 and returns 
+__________________
+PUB  GetOneShotBit
+
+ Get the status of the One-Shot bit and return it 
+___________________________
+PUB  SetThermostatMode(val)
+
+  Set the function of the ALERT pin to either comparator or interrupt mode. See
+    data sheet for details
+    0   -   Comparator Mode
+   !0   -   Interrupt Mode 
+_______________
+PUB  GetTempRaw
+
+  Returns the basic temperature count from the device
+      Return value is the *count* of 0.0625 celcius units the device
+      is sensing. 
+_____________
+PUB  GetTempC
+
+  Returns the temperature in (rounded) 0.1 degree C units
+      Example: 254 is 25.4 degrees rounded to the nearest tenth 
+_____________
+PUB  GetTempF
+
+ Returns the temperature in (rounded) 0.1 degree F units
+     Example: 704 is 70.4 degrees rounded to the nearest tenth 
+__________________
+PUB  GetTempWholeC
+
+ Gets the whole number portion of the temperature in degrees C - Does not round 
+__________________
+PUB  GetTempWholeF
+
+ Gets the whole number portion of the temperature in degrees F - Does not round 
+_________________
+PUB  GetTempFracC
+
+ Gets the decimal number portion of the temperature in degrees C 
+_________________
+PUB  GetTempFracF
+
+ Gets the decimal number portion of the temperature in degrees C 
+__________________
+PUB  DevicePresent
+
+  Writes the address to the I2C bus and returns the ACK
+      responce seen.  false - No ACK, true - ACK 
+_______________
+PUB  SampleTemp
+
+  Sample the temperature over the I2C bus and store the result into the
+      the rawTemp variable.  Also returns the most recent reading as raw output
+      from the sensor. 
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                 ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation   ë 
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,   ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the        ë
+ëSoftware is furnished to do so, subject to the following conditions:                                                         ë         
+ë                                                                                                                             ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the         ë
+ëSoftware.                                                                                                                    ë
+ë                                                                                                                             ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE         ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR        ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,  ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                        ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú
+

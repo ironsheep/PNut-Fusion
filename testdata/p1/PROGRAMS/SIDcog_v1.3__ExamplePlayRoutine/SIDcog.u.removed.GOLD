@@ -1,0 +1,25 @@
+Unused Method Elimination:
+Unused Methods:
+SIDcog.stop
+SIDcog.setRegister
+SIDcog.updateRegisters
+SIDcog.resetRegisters
+SIDcog.setVolume
+SIDcog.play
+SIDcog.noteOn
+SIDcog.noteOff
+SIDcog.setFreq
+SIDcog.setWaveform
+SIDcog.setPulseWidth
+SIDcog.setADSR
+SIDcog.setResonance
+SIDcog.setCutoff
+SIDcog.setFilterMask
+SIDcog.setFilterType
+SIDcog.enableRingmod
+SIDcog.enableSynchronization
+---------------
+   18 methods removed
+    0 objects removed
+  520 bytes saved
+--------------------------

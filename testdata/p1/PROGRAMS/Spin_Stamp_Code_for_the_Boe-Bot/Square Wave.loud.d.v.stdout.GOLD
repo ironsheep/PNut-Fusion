@@ -1,0 +1,88 @@
+Compiling...
+Square Wave.spin
+Done.
+Program size is 236 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000005)   NAME: UPDATER
+TYPE: 53   VALUE: 00000104 (00000005)   NAME: CALCFRQ
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: STACK
+TYPE: 47   VALUE: 00000078 (00000000)   NAME: COG
+TYPE: 47   VALUE: 0000007C (00000000)   NAME: ADDR
+TYPE: 47   VALUE: 00000080 (00000000)   NAME: PIN
+TYPE: 47   VALUE: 00000084 (00000000)   NAME: FREQ
+TYPE: 47   VALUE: 00000088 (00000000)   NAME: DUR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SWPINADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: F
+
+Distilled longs: 0
+
+OBJ bytes: 236
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 8C 00 DC 00 DC 00 05 00 14 00 00 00 2B 00 00 00   ............+...
+0010- 36 00 00 00 C0 00 00 00 64 C9 7C CB 80 80 C8 7C   6.......d.|....|
+0020- 37 21 1E 37 21 43 15 28 36 EC CA 78 80 61 32 C8   7!.7!C.(6..x.a2.
+0030- 78 0A 06 CA 78 98 36 ED 21 32 CB 80 80 C8 7C 37   x...x.6.!2....|7
+0040- 21 1E C8 80 88 35 FB 0A 80 76 CA 80 88 3E 37 01   !....5...v...>7.
+0050- 38 1E 38 1A 3E B8 38 0E 38 1E 38 1A 3E B9 C8 80   8.8.>.8.8.8.>...
+0060- 80 37 02 35 3E D9 80 37 02 35 3E B8 00 C8 80 84   .7.5>..7.5>.....
+0070- 05 04 3F BA 36 3F BB C8 80 88 37 60 FB 0A 06 35   ..?.6?....7`...5
+0080- 3F DC 80 3F BD C8 80 80 3D D6 1C C8 80 88 37 60   ?..?....=.....7`
+0090- FB 0A 2D 3F 9D C8 80 88 FE 0B 02 04 76 35 C8 80   ..-?........v5..
+00A0- 80 F3 35 1B 35 3F B8 C8 80 80 3D D6 18 35 3F DB   ..5.5?....=..5?.
+00B0- 80 3F DA 80 3F B9 35 C9 80 88 35 C8 7C 37 00 D1   .?..?.5...5.|7..
+00C0- 04 FF 77 32 38 21 08 14 36 62 43 64 35 C0 FE 0A   ..w28!..6bCd5...
+00D0- 06 35 C0 66 4D 62 2E 36 66 43 09 6C 32 00 00 00   .5.fMb.6fC.l2...
+00E0- DB 53 54 41 52 54 01 53 54 4F 50 00               .START.STOP.
+
+   File: "Square Wave Cog.spin" (Under Construction.)  
+
+   Numerically controlled oscillator transmits a square wave frequency
+   for a specified number of cycles.  
+
+   "Test Square Wave Cog.spin" demonstrates the interface steps below.
+
+   Interface - Parent object must do the following:
+
+     1) Declare three longs in this order: pin, frequency, duration
+     2) Declare the object, example: sw : "Square Wave Cog"
+     3) Start the object and pass the address of the pin variable
+        Example: sw.start(@pin) 
+     4) Set the pin and frequency values.
+     5) When you want to start transmitting, set the duration variable.
+        NOTES:
+          duration is in cycles.
+          -1 duration does not terminate, but you can still update frequency.
+        EXAMPLES: 
+          If you want to broadcast for 1/4 s, use duration := frequency / 4.
+          If you want to transmit 38 kHz for 1 ms, use frequency := 38000
+          and duration := frequency / 1000
+     6) Optional, poll duration variable.  When it becomes zero, the
+        object is finished transmitting.  
+   
+   Version: 0.12
+
+   Updated to optional infinite broadcast mode by setting dur to -1.
+     
+
+Object "Square Wave" Interface:
+
+PUB  start(swPinAddr) : 
+PUB  stop
+
+Program:  55 Longs
+Variable: 35 Longs
+
+________________________
+PUB  start(swPinAddr) : 
+
+ Starts the cog.
+
+_________
+PUB  stop
+
+ Frees the cog 

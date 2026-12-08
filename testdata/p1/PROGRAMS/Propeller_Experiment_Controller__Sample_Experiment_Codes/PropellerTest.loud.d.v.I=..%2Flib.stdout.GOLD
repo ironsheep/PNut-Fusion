@@ -1,0 +1,429 @@
+Compiling...
+PropellerTest.spin
+|-EXP_FSRW.spin
+  |-EXP_SafeSPI.spin
+Done.
+Program size is 5048 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DO
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CLK
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: DI
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: CS
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: SD
+TYPE: 51   VALUE: 00000200 (00000000)   NAME: SECTORSIZE
+TYPE: 51   VALUE: 00000009 (00000000)   NAME: SECTORSHIFT
+TYPE: 51   VALUE: 00000020 (00000000)   NAME: DIRSIZE
+TYPE: 51   VALUE: 00000005 (00000000)   NAME: DIRSHIFT
+TYPE: 50   VALUE: 00000001 (00000000)   NAME: UNMOUNT
+TYPE: 50   VALUE: 00000402 (00000000)   NAME: MOUNT_EXPLICIT
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: MOUNT
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: PFLUSH
+TYPE: 50   VALUE: 00000005 (00000000)   NAME: PCLOSE
+TYPE: 50   VALUE: 00000206 (00000000)   NAME: POPEN
+TYPE: 50   VALUE: 00000007 (00000000)   NAME: PGETC
+TYPE: 50   VALUE: 00000208 (00000000)   NAME: PWRITE
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: PPUTS
+TYPE: 50   VALUE: 0000010A (00000000)   NAME: PPUTC
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: RESPONSENAME
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: REINFORCEMENTNAME
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: START
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: REINFORCEMENTSTART
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: READ
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SUCCESS
+
+Distilled longs: 0
+
+OBJ bytes: 5097
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 34 02 A8 13 34 01 02 01 0C 00 08 00 34 01 0C 00   4...4.......4...
+0010- 37 27 37 03 38 17 3E B6 37 01 08 17 37 03 38 17   7'7.8.>.7...7.8.
+0020- 3E D4 47 35 C0 39 03 E8 F6 39 01 F4 F4 3F 91 EC   >.G5.9...9...?..
+0030- 23 09 69 01 35 36 37 00 37 21 06 02 02 01 87 80   #.i.567.7!......
+0040- B3 38 77 06 02 06 01 87 80 C0 06 02 09 01 06 02   .8w.............
+0050- 05 01 87 80 E4 38 72 06 02 06 35 69 38 23 08 0A   .....8r...5i8#..
+0060- 00 06 02 07 65 64 6A 4C 09 76 01 06 02 05 01 87   ....edjL.v......
+0070- 80 F1 38 61 06 02 06 68 39 0C 2C FC 0A 07 01 87   ..8a...h9.,.....
+0080- 80 FE 06 02 09 01 06 02 05 01 06 02 01 35 C0 39   .............5.9
+0090- 03 E8 F6 39 03 E8 F4 3F 91 EC 23 37 01 08 17 37   ...9...?..#7...7
+00A0- 03 38 17 3E D4 47 35 C0 39 03 E8 F6 39 01 F4 F4   .8.>.G5.9...9...
+00B0- 3F 91 EC 23 09 69 32 54 65 73 74 46 69 6C 65 2E   ?..#.i2TestFile.
+00C0- 74 78 74 00 54 68 65 20 53 44 20 63 61 72 64 20   txt.The SD card 
+00D0- 69 73 20 63 6F 6E 6E 65 63 74 65 64 20 70 72 6F   is connected pro
+00E0- 70 65 72 6C 79 21 0D 00 54 65 73 74 46 69 6C 65   perly!..TestFile
+00F0- 2E 74 78 74 00 54 65 73 74 46 69 6C 65 2E 74 78   .txt.TestFile.tx
+0100- 74 00 54 68 65 20 50 72 6F 70 65 6C 6C 65 72 20   t.The Propeller 
+0110- 69 73 20 72 65 61 64 69 6E 67 20 61 6E 64 20 77   is reading and w
+0120- 72 69 74 69 6E 67 20 66 69 6C 65 73 20 70 72 6F   riting files pro
+0130- 70 65 72 6C 79 21 00 00 34 0A 1E 01 BB 02 00 00   perly!..4.......
+0140- C3 02 14 00 55 04 14 00 66 04 00 00 6D 04 00 00   ....U...f...m...
+0150- 8C 04 10 00 D1 06 04 00 E7 06 04 00 28 07 00 00   ............(...
+0160- 30 07 00 00 48 07 00 00 6B 07 00 00 7E 07 00 00   0...H...k...~...
+0170- 95 07 00 00 A0 07 00 00 B1 07 00 00 C4 07 00 00   ................
+0180- D3 07 00 00 E4 07 00 00 F7 07 00 00 2D 08 00 00   ............-...
+0190- 3E 08 00 00 52 08 00 00 5E 08 00 00 72 08 04 00   >...R...^...r...
+01A0- 98 08 00 00 B0 08 00 00 C3 08 10 00 FA 09 00 00   ................
+01B0- 34 0A 28 02 00 00 00 00 00 00 00 00 00 00 00 00   4.(.............
+01C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0200- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0210- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0220- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0230- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0240- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0250- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0260- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0270- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0280- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0290- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+02A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+02B0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+02C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+02D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+02E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+02F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0300- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0310- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0320- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0330- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0340- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0350- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0360- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0370- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0380- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0390- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+03A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+03B0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+03C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+03D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+03E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+03F0- 00 00 00 01 05 05 01 06 1E 06 32 C4 80 A4 35 FC   ..........2...5.
+0400- 0A 08 3B 3A 3B 38 00 C5 80 A4 01 05 01 01 64 68   ..;:;8........dh
+0410- 6C 70 06 1E 04 34 C5 80 A8 35 C5 80 AC 01 35 8B   lp...4...5....5.
+0420- 28 06 1E 02 00 05 14 35 FA 0A 04 35 75 04 11 00   (......5...5u...
+0430- 8B 28 39 01 C6 EC 05 0F 75 01 74 8B 28 06 1E 02   .(9.....u.t.(...
+0440- 00 05 14 C5 7C C4 7C 35 FC 0A 04 38 13 E7 31 00   ....|.|5...8..1.
+0450- 8B 28 38 0B EC 05 0E 37 08 FB 0A 04 38 14 E7 31   .(8....7....8..1
+0460- 38 0D 98 28 79 78 78 36 ED E8 0A 04 38 15 E7 31   8..(yxx6....8..1
+0470- 35 C5 80 8C 78 36 FA 0A 09 C6 80 8C 2E 36 7A 42   5...x6.......6zB
+0480- 04 72 36 C4 80 8C E3 79 37 08 C4 80 8C E3 C5 80   .r6....y7.......
+0490- 90 00 8B 28 38 0E EC 05 0E 7D 37 03 98 28 37 00   ...(8....}7..(7.
+04A0- FB 0A 04 38 16 E7 31 00 8B 28 38 13 EC 05 0E CD   ...8..1..(8.....
+04B0- 24 CC 24 35 FC 0A 0A 00 8B 28 37 04 EC 05 0F CD   $.$5.....(7.....
+04C0- 24 74 7C EC C5 80 94 C4 7C 37 00 FC 0A 80 52 37   $t|.....|7....R7
+04D0- 03 C4 80 8C E3 CD 20 00 8B 28 38 24 EC 05 0F C5   ...... ..(8$....
+04E0- 80 9C C4 80 94 37 00 C4 80 9C F4 EC 37 00 78 F4   .....7......7.x.
+04F0- ED C5 80 88 C4 80 88 00 8B 28 38 2C EC 05 0E C4   .........(8,....
+0500- 80 8C E3 EC 38 09 E3 C5 80 80 C4 80 80 CC 20 38   ....8......... 8
+0510- 05 E3 EC C5 80 84 3B 0F FF FF F0 C5 80 A0 04 80   ......;.........
+0520- 49 00 8B 28 38 11 EC 05 0E CD 20 00 8B 28 38 16   I..(8..... ..(8.
+0530- EC 05 0E C5 80 9C C4 80 94 37 00 C4 80 9C F4 EC   .........7......
+0540- 38 09 E3 C5 80 80 C4 80 80 CC 20 38 05 E3 EC C5   8......... 8....
+0550- 80 84 36 C4 80 84 36 ED 38 09 E2 EC 37 00 78 F4   ..6...6.8...7.x.
+0560- ED C5 80 88 39 FF F0 C5 80 A0 00 8B 28 39 01 FE   ....9.......(9..
+0570- EC 05 0E 39 AA 55 FB 0A 04 38 17 E7 31 CC 24 C4   ...9.U...8..1.$.
+0580- 80 88 ED 74 EC C4 80 8C E2 C5 80 98 32 00 64 64   ...t........2.dd
+0590- 36 EC 64 37 00 EC 64 37 21 EC 05 02 33 32 00 50   6.d7..d7!...32.P
+05A0- 36 05 1C 33 32 58 0A 04 00 05 04 61 35 51 35 55   6..32X.....a5Q5U
+05B0- 35 45 35 49 35 4D 35 5D 35 59 35 41 35 C9 24 01   5E5I5M5]5Y5A5.$.
+05C0- 06 1E 05 32 01 05 05 35 6D 6C 37 02 F9 64 80 F0   ...2...5ml7..d..
+05D0- 64 80 38 2E FB F0 0A 0D 00 66 AE 80 05 1B 6E AE   d.8......f....n.
+05E0- 95 82 B0 04 64 6C 37 02 F9 0A 09 37 04 6E AE 95   ....dl7....7.n..
+05F0- 82 B0 04 71 64 80 64 80 38 2E FB F0 0A 04 66 2E   ...qd.d.8.....f.
+0600- 04 72 64 80 38 2E FC 0A 02 66 2E 6C 38 0B F9 64   .rd.8....f.l8..d
+0610- 80 F0 0A 0D 00 66 AE 80 05 1B 6E AE 95 82 B0 04   .....f....n.....
+0620- 6A 6C 38 0B F9 0A 09 37 04 6E AE 95 82 B0 04 71   jl8....7.n.....q
+0630- 35 71 35 79 C4 80 80 75 00 74 05 15 65 78 35 FC   5q5y...u.t..ex5.
+0640- 64 80 35 FC 64 80 38 E5 FC F2 F0 0A 02 74 79 64   d.5.d.8......tyd
+0650- 80 35 FC 0A 05 74 71 04 81 3F 35 6D 6C 94 82 B0   .5...tq..?5ml...
+0660- 64 6C 90 FB 0A 02 04 06 35 38 0A 6E 02 6E 6C 38   dl......58.n.nl8
+0670- 0B FC 35 64 38 0B 90 38 18 E8 FC F0 0A 81 0B 00   ..5d8..8........
+0680- 64 38 1A EC 05 0E 41 C4 7C 37 00 FC 0A 0C 00 64   d8....A.|7.....d
+0690- 38 14 EC 05 0E 37 03 E3 42 4C 40 C9 24 00 64 38   8....7..BL@.$.d8
+06A0- 1C EC 05 0F 45 68 38 72 FC 0A 08 C4 80 90 44 E5   ....Eh8r......D.
+06B0- 4D 35 33 64 38 0B 90 38 D9 E8 0A 04 38 05 E7 31   M53d8..8....8..1
+06C0- 68 38 64 FC 0A 12 01 64 38 E5 05 11 40 0A 04 01   h8d....d8...@...
+06D0- 40 05 19 01 05 0C 35 33 68 38 77 FC 0A 31 01 64   @.....53h8w..1.d
+06E0- 38 1A EC 35 05 11 01 64 38 14 EC 35 05 11 01 64   8..5...d8..5...d
+06F0- 38 1C EC 35 05 12 35 5D 74 59 40 0A 04 01 40 05   8..5..5]tY@...@.
+0700- 19 37 08 55 35 41 35 45 35 4D 35 33 04 80 7B 68   .7.U5A5E5M53..{h
+0710- 38 61 FC 0A 80 71 44 4D C4 80 90 79 40 C4 80 A0   8a...qDM...y@...
+0720- FE 0A 02 35 41 4C 78 FA 0A 13 40 37 00 F9 0A 04   ...5ALx...@7....
+0730- 38 06 E7 31 00 05 18 41 78 4E 4D 04 68 44 37 68   8..1...AxNM.hD7h
+0740- E8 49 37 08 55 4C 37 28 E8 51 35 5D 74 59 50 0A   .I7.UL7(.Q5]tYP.
+0750- 13 01 00 05 1A 8B 28 06 1E 02 78 48 78 36 ED E8   ......(...xHx6..
+0760- ED 4D 04 16 40 37 00 F9 4C 78 FC F2 0A 04 35 4D   .M..@7..Lx....5M
+0770- 04 08 78 48 78 36 ED E8 ED 4D 40 37 00 FE 0A 03   ..xHx6...M@7....
+0780- 01 05 17 35 33 04 03 37 40 31 37 04 C4 80 80 C4   ...53..7@17.....
+0790- 80 84 37 04 ED 76 06 FE 9F 68 38 77 FB 68 38 61   ..7..v...h8w.h8a
+07A0- FB F0 0A 02 34 33 78 59 58 35 FC 0A 03 37 60 31   ....43xYX5...7`1
+07B0- 00 58 05 15 65 64 35 37 04 18 64 87 82 B0 38 0B   .X..ed57..d...8.
+07C0- 1C 01 64 38 1A EC 35 05 11 01 64 38 14 EC 35 05   ..d8..5...d8..5.
+07D0- 11 C4 80 A4 6D 01 64 38 0E EC 6C 05 12 01 64 38   ....m.d8..l...d8
+07E0- 16 EC 6C 05 12 58 70 FC 58 37 04 EC C4 80 84 F9   ..l..Xp.X7......
+07F0- F0 0A 0B 01 00 58 37 04 EC 05 15 35 05 11 01 05   .....X7....5....
+0800- 0C 35 5D 35 41 37 08 55 32 50 54 FE 0A 0B 00 05   .5]5A7.U2PT.....
+0810- 1D 65 64 35 FD 0A 02 34 33 52 AE 98 28 33 32 68   .ed5...43R..(32h
+0820- 35 FA 0A 3B 50 54 FE 0A 05 01 50 35 05 1C 54 50   5..;PT....P5..TP
+0830- ED 68 E5 6D 6C 64 EA 50 EA 37 21 E8 0A 09 8B 28   .h.mld.P.7!....(
+0840- 50 EC 64 6C 1C 04 0A 8B 28 50 EC 64 6C 37 00 E2   P.dl....(P.dl7..
+0850- 1E 6C 62 4C 6C 52 4C 6C 66 4C 6C 6A 4D 04 40 32   .lbLlRLlfLljM.@2
+0860- 00 64 64 16 05 08 33 32 50 37 08 FC 0A 0C 00 37   .dd...32P7.....7
+0870- 08 35 05 1C 35 F9 0A 02 34 33 64 52 AE 99 28 32   .5..5...43dR..(2
+0880- 01 64 68 06 1E 03 64 C4 80 94 FE 0A 15 64 C4 80   .dh...d......d..
+0890- 94 C4 80 9C EC F9 0A 0A 01 64 C4 80 9C EC 68 06   .........d....h.
+08A0- 1E 03 32 C4 80 AC 0A 0D 01 C4 80 A8 87 80 B0 05   ..2.............
+08B0- 0B 35 C5 80 AC 32 64 C4 80 A8 FB 0A 0F 01 05 0C   .5...2d.........
+08C0- 01 64 87 80 B0 06 1E 02 64 C5 80 A8 32 64 80 64   .d......d...2d.d
+08D0- 36 90 37 02 E3 EC 33 32 00 64 05 0E 00 64 37 00   6.7...32.d...d7.
+08E0- EC 05 0E 37 03 E3 EC 33 32 C4 7C 36 FC 0A 07 00   ...7...32.|6....
+08F0- 64 05 0E 33 04 05 00 64 05 0F 33 32 68 66 AE 81   d..3...d..32hf..
+0900- 68 37 02 E2 64 81 36 C5 80 AC 32 01 64 68 05 11   h7..d.6...2.dh..
+0910- 01 64 37 00 EC 68 37 03 E2 05 11 32 C4 7C 36 FC   .d7..h7....2.|6.
+0920- 0A 07 01 64 68 05 11 04 05 01 64 68 05 12 32 00   ...dh.....dh..2.
+0930- 8B 28 38 36 EC 05 0F 3B 31 54 41 46 FC 38 3A 98   .(86...;1TAF.8:.
+0940- 28 38 36 FC F0 0A 02 36 33 00 8B 28 38 52 EC 05   (86....63..(8R..
+0950- 0F 3B 33 54 41 46 FC 38 56 98 28 38 32 FC F0 0A   .;3TAF.8V.(82...
+0960- 03 37 00 33 32 01 64 38 09 E2 05 0D 87 80 B0 64   .7.32.d8.......d
+0970- 37 28 E8 EC 33 32 C4 80 94 38 09 E3 64 C4 7C E3   7(..32...8..d.|.
+0980- EC C9 20 00 C8 20 05 15 33 32 00 00 40 05 16 05   .. .. ..32..@...
+0990- 10 61 C8 20 5D 32 00 05 17 61 60 37 00 F9 60 C4   .a. ]2...a`7..`.
+09A0- 80 98 FE F2 0A 03 37 42 31 32 64 C4 80 A0 F9 0A   ......7B12d.....
+09B0- 1B 64 37 00 F9 0A 04 38 19 E7 31 00 64 05 16 69   .d7....8..1.d..i
+09C0- 00 68 05 10 65 01 68 35 05 13 04 5E 01 05 0C 32   .h..e.h5...^...2
+09D0- 40 C4 80 8C E3 C4 80 88 EC 48 38 09 E2 36 C4 80   @........H8..6..
+09E0- 8C E3 36 ED E8 EC 33 32 38 61 64 FD 64 38 7A FD   ..6...328ad.d8z.
+09F0- F0 0A 05 64 37 04 ED 33 64 33 32 58 35 FC 0A 04   ...d7..3d32X5...
+0A00- 38 1A E7 31 64 35 FA 0A 80 F9 4C 37 08 F9 0A 80   8..1d5....L7....
+0A10- D3 34 71 40 37 08 C4 7C E2 36 ED E7 E8 6D 37 00   .4q@7..|.6...m7.
+0A20- 75 01 6C 05 16 35 79 78 94 80 B0 35 FC 0A 1E 00   u.l..5yx...5....
+0A30- 87 80 B0 78 EC 05 10 35 FC 0A 12 6C 78 C4 7C E2   ...x...5...lx.|.
+0A40- EC 71 70 C4 80 98 FE 0A 02 34 71 04 0F 36 C4 7C   .qp......4q..6.|
+0A50- E3 35 37 08 36 C4 7C E3 ED 7A 06 4B 70 36 FA 0A   .57.6.|..z.Kp6..
+0A60- 80 63 01 87 80 B0 78 EC C4 80 A0 37 23 EC 05 13   .c....x....7#...
+0A70- 5C 35 FC 0A 39 01 00 58 05 15 38 1A EC 70 05 11   \5..9..X..8..p..
+0A80- 58 37 08 C4 7C ED E8 5D 01 87 80 B0 5C EC 38 1C   X7..|..]....\.8.
+0A90- EC 48 50 EC 05 12 C4 7C 37 00 FC 0A 0F 01 87 80   .HP....|7.......
+0AA0- B0 5C EC 38 14 EC 70 37 03 E2 05 11 04 08 01 00   .\.8..p7........
+0AB0- 5C 05 15 70 05 13 C8 20 78 EC 5D 70 41 C4 80 90   \..p... x.]pA...
+0AC0- 4D 04 21 04 1C 37 08 C4 7C E2 6E 4C 6C C4 80 98   M.!..7..|.nLl...
+0AD0- FE 0A 0E 35 6D 76 3E 64 35 F9 0A 05 37 41 65 04   ...5mv>d5...7Ae.
+0AE0- 03 04 FF 3D 4C 37 08 FE 0A 19 01 00 05 1A 8B 28   ...=L7.........(
+0AF0- 06 1E 03 64 37 08 FC 0A 0A 64 4A 4C 64 4E 4D 35   ...d7....dJLdNM5
+0B00- 51 64 55 64 35 F9 68 F2 0A 1E 01 58 38 09 E2 05   QdUd5.h....X8...
+0B10- 0D 01 87 80 B0 58 37 08 C4 7C ED E8 EC 38 1C EC   .....X7..|...8..
+0B20- 48 50 EC 05 12 01 05 0C 64 35 F9 0A 02 64 31 64   HP......d5...d1d
+0B30- 33 32 48 44 FE 0A 02 34 33 4C 35 FC 0A 0C 00 05   32HD...43L5.....
+0B40- 18 41 C4 80 90 44 48 ED E5 4D 01 00 05 1A 8B 28   .A...DH..M.....(
+0B50- 06 1E 02 37 08 61 48 60 EC 44 FE 0A 04 44 48 ED   ...7.aH`.D...DH.
+0B60- 61 60 4A 4C 60 4E 4D 35 51 60 55 32 40 08 0C 00   a`JL`NM5Q`U2@...
+0B70- 34 05 00 00 45 05 00 00 76 05 00 00 A7 05 08 00   4...E...v.......
+0B80- 5B 07 00 00 6D 07 00 00 7B 07 00 00 85 07 04 00   [...m...{.......
+0B90- DB 07 00 00 F9 07 00 00 09 08 00 00 00 00 00 00   ................
+0BA0- 00 00 00 00 00 00 00 00 00 00 00 00 2F F1 BF A0   ............/...
+0BB0- 31 F3 BF A0 2B ED BF A0 01 80 FE A4 F0 81 3E 08   1...+.........>.
+0BC0- F1 8B BE A0 A4 66 FD 5C F0 81 BE 08 00 80 7E C3   .....f.\......~.
+0BD0- 06 00 78 5C 72 80 7E 86 1D 00 68 5C 77 80 7E 86   ..x\r.~...h\w.~.
+0BE0- 2D 00 68 5C 7A 80 7E 86 16 00 68 5C 74 80 7E 86   -.h\z.~...h\t.~.
+0BF0- 2E 6F 2A 08 2D 71 2A 08 00 80 FE A0 F0 81 3E 08   .o*.-q*.......>.
+0C00- 06 00 7C 5C 7A 82 FE A0 01 76 FE A4 01 84 FE A4   ..|\z....v......
+0C10- 35 96 FC 5C 41 81 BE A0 F0 81 3E 08 06 00 7C 5C   5..\A.....>...|\
+0C20- 2E 85 BE 08 42 7F BE A0 01 7E FE 80 3B 7F 3E 86   ....B....~..;.>.
+0C30- 72 78 6A 86 25 00 68 5C 72 82 FE A0 35 96 FC 5C   rxj.%.h\r...5..\
+0C40- 10 78 FD 58 B4 8A FD 5C 41 81 BE A0 F0 81 3E 08   .x.X...\A.....>.
+0C50- 72 82 FE A0 01 84 FE 80 35 96 FC 5C 06 00 7C 5C   r.......5..\..|\
+0C60- 2E 85 BE 08 11 78 FD 58 B4 8A FD 5C 41 81 BE A0   .....x.X...\A...
+0C70- F0 81 3E 08 77 82 FE A0 35 96 FC 5C 06 00 7C 5C   ..>.w...5..\..|\
+0C80- 42 77 3E 86 3C 83 2A 86 42 00 68 5C 77 78 7E 86   Bw>.<.*.B.h\wx~.
+0C90- 5A C4 E8 5C 72 78 7E 86 53 AC E8 5C 77 82 7E 86   Z..\rx~.S..\w.~.
+0CA0- 57 B2 E8 5C 72 82 7E 86 50 A4 E8 5C 7A 82 7E 86   W..\r.~.P..\z.~.
+0CB0- 4C 9E E8 5C 42 77 BE A0 01 76 FE 80 41 79 BE A0   L..\Bw...v..Ay..
+0CC0- 77 82 7E 86 F0 48 EA 5C 72 82 7E 86 C6 DE E9 5C   w.~..H.\r.~....\
+0CD0- 7A 82 7E 86 00 82 EA A0 00 00 7C 5C 2A E9 BF 68   z.~.......|\*..h
+0CE0- 8D 46 FD 5C 8D 46 FD 5C 00 00 7C 5C A4 86 FE 58   .F.\.F.\..|\...X
+0CF0- 63 F6 FC 5C 00 00 7C 5C 98 86 FE 58 63 F6 FC 5C   c..\..|\...Xc..\
+0D00- 7C 00 FD 5C 00 00 7C 5C B2 86 FE 58 63 F6 FC 5C   |..\..|\...Xc..\
+0D10- 00 00 7C 5C 7C 00 FD 5C 10 7E FE A0 8D 46 FD 5C   ..|\|..\.~...F.\
+0D20- 5C 7E FE E4 FA F9 FF 58 81 18 FD 5C 8D 46 FD 5C   \~.....X...\.F.\
+0D30- 7C 00 FD 5C 00 00 7C 5C 2B ED BF A0 2A E9 BF 68   |..\..|\+...*..h
+0D40- 2A E9 BF 64 8D 46 FD 5C 43 F9 BF A0 81 18 FD 5C   *..d.F.\C......\
+0D50- 42 F9 BF A0 2C F9 BF 2C 81 18 FD 5C 01 F8 FF 24   B...,..,...\...$
+0D60- 81 18 FD 5C 01 F8 FF 24 81 18 FD 5C 01 F8 FF 24   ...\...$...\...$
+0D70- 81 18 FD 5C 8D 46 FD 5C 18 86 FE 28 4C 86 7E 86   ...\.F.\...(L.~.
+0D80- 8D 46 E9 5C 09 7E FE A0 8D 46 FD 5C 80 7C 7E 63   .F.\.~...F.\.|~c
+0D90- 77 7E F2 E4 3E 83 96 A4 00 00 7C 5C 30 7F BE A0   w~..>.....|\0...
+0DA0- 8D 46 FD 5C FF 7C 7E 86 7D 7E D6 E4 00 00 7C 5C   .F.\.|~.}~....|\
+0DB0- 29 E9 BF 64 00 FA FF A0 80 F6 FF 58 01 F8 FF 24   )..d.......X...$
+0DC0- 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+0DD0- 01 F8 FF 24 01 F8 FF 24 00 F6 FF A0 00 00 7C 5C   ...$...$......|\
+0DE0- 01 F8 FF A4 00 7C FE A0 C0 FA FF 58 40 F6 FF 58   .....|.....X@..X
+0DF0- F2 51 3E 61 01 7C FE 34 F2 51 3E 61 01 7C FE 34   .Q>a.|.4.Q>a.|.4
+0E00- F2 51 3E 61 01 7C FE 34 F2 51 3E 61 01 7C FE 34   .Q>a.|.4.Q>a.|.4
+0E10- F2 51 3E 61 01 7C FE 34 F2 51 3E 61 01 7C FE 34   .Q>a.|.4.Q>a.|.4
+0E20- F2 51 3E 61 01 7C FE 34 F2 51 3E 61 00 F6 FF A0   .Q>a.|.4.Q>a....
+0E30- 01 7C FE 34 00 F8 FF A0 00 00 7C 5C F1 7F BE A0   .|.4......|\....
+0E40- 3F 73 BE 80 45 73 BE 84 3F 71 BE 80 45 71 BE 84   ?s..Es..?q..Eq..
+0E50- 3F 8B BE A0 00 7E FE 08 3F 71 BE E1 00 6E FE C8   ?....~..?q...n..
+0E60- 3A 73 3E 87 B3 00 70 5C 7A 82 FE A0 01 76 FE A4   :s>...p\z....v..
+0E70- 01 84 FE A4 35 96 FC 5C 00 00 7C 5C 32 F3 BF A0   ....5..\..|\2...
+0E80- 01 F6 FF A0 2D 89 BE 08 04 7A FE A0 46 79 FD 54   ....-....z..Fy.T
+0E90- 3F 7F BE 08 20 7E FE A0 44 FB BF A0 FD 01 BC 08   ?... ~..D.......
+0EA0- 35 79 BD 80 BC 7E FE E4 36 79 BD 84 04 88 FE 80   5y...~..6y......
+0EB0- B9 7A FE E4 00 F6 FF A0 00 FA FF A0 31 F3 BF A0   .z..........1...
+0EC0- 00 00 7C 5C 46 CD FD 54 80 7A FE A0 30 7F BE A0   ..|\F..T.z..0...
+0ED0- 8D 46 FD 5C FE 7C 7E 86 C9 7E D6 E4 64 82 D6 A4   .F.\.|~..~..d...
+0EE0- EF 00 54 5C 01 F8 FF A4 80 7A FE A0 04 7E FE A0   ..T\.....z...~..
+0EF0- C0 FA FF 58 40 F6 FF 58 F2 51 3E 61 08 7C FE 34   ...X@..X.Q>a.|.4
+0F00- F2 51 3E 61 02 7C FE 70 F2 51 3E 61 04 7C FE 70   .Q>a.|.p.Q>a.|.p
+0F10- F2 51 3E 61 08 7C FE 70 F2 51 3E 61 10 7C FE 70   .Q>a.|.p.Q>a.|.p
+0F20- F2 51 3E 61 20 7C FE 70 F2 51 3E 61 40 7C FE 70   .Q>a |.p.Q>a@|.p
+0F30- F2 51 3E 61 00 F6 FF A0 80 7C FE 70 D2 7E FE E4   .Q>a.....|.p.~..
+0F40- 00 7C FE 3C 3E 01 BC A0 33 CD BD 80 D0 7A FE E4   .|.<>...3....z..
+0F50- 00 F8 FF A0 8D 46 FD 5C 8D 46 FD 5C 8D 46 FD 5C   .....F.\.F.\.F.\
+0F60- 00 72 FE A0 00 82 FE A0 00 00 7C 5C 46 ED FD 50   .r........|\F..P
+0F70- 80 7A FE A0 7C 00 FD 5C F8 F9 FF 58 81 18 FD 5C   .z..|..\...X...\
+0F80- 00 FA FF A0 46 F9 BF A0 01 EC FD 80 18 F8 FF 24   ....F..........$
+0F90- 80 F6 FF 58 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...X...$...$...$
+0FA0- 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+0FB0- 11 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+0FC0- 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+0FD0- 11 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+0FE0- 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+0FF0- 11 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+1000- 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24 01 F8 FF 24   ...$...$...$...$
+1010- 00 F6 FF A0 F6 7A FE E4 8D 46 FD 5C 8D 46 FD 5C   .....z...F.\.F.\
+1020- 8D 46 FD 5C 1F 7C FE 60 05 7C 7E 86 00 82 EA A0   .F.\.|.`.|~.....
+1030- 65 82 D6 A4 8D 46 FD 5C 00 72 FE A0 00 00 7C 5C   e....F.\.r....|\
+1040- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+1050- 00 00 00 00 00 00 00 00 00 00 00 00 09 00 00 00   ................
+1060- 00 00 00 00 00 00 00 00 00 00 00 00 40 42 0F 00   ............@B..
+1070- 00 00 00 00 00 00 00 7C 00 02 00 00 00 04 00 00   .......|........
+1080- 00 08 00 00 00 FE 00 00 00 00 00 00 00 00 00 00   ................
+1090- 00 00 00 00 00 00 00 00 FF FF FF FF 00 00 00 00   ................
+10A0- 00 64 64 36 EC 64 37 00 EC 64 37 21 EC 05 04 33   .dd6.d7..d7!...3
+10B0- 32 C4 30 35 FC 0A 05 39 03 E6 E7 31 68 37 21 E8   2.05...9...1h7!.
+10C0- 0A 03 37 61 31 64 C5 38 68 C5 3C 38 72 C5 34 C4   ..7a1d.8h.<8r.4.
+10D0- 34 38 72 FC 0A 02 04 77 C4 34 35 F9 0A 03 C4 34   48r....w.45....4
+10E0- 31 32 C4 30 35 FC 0A 05 39 03 E6 E7 31 68 37 21   12.05...9...1h7!
+10F0- E8 0A 03 37 61 31 64 C5 38 68 C5 3C 38 77 C5 34   ...7a1d.8h.<8w.4
+1100- C4 34 38 77 FC 0A 02 04 77 C4 34 35 F9 0A 03 C4   .48w....w.45....
+1110- 34 31 32 01 05 06 39 01 F4 35 C0 37 02 E2 EC 3F   412...9..5.7...?
+1120- 91 EC 23 64 C5 84 D4 64 F3 C5 84 E0 68 C5 84 D8   ..#d...d....h...
+1130- 6C C5 84 DC 6C F3 C5 84 E4 70 F3 C5 84 E8 38 09   l...l....p....8.
+1140- C5 84 F0 C4 84 E8 C4 84 D8 F3 EA C4 84 E4 EA C5   ................
+1150- 84 EC C4 84 EC 3F D6 4A C4 84 EC 3F D4 4A 37 0B   .....?.J...?.J7.
+1160- 08 0A 68 3D D4 1C 68 3D D4 18 09 76 3F 91 C5 38   ..h=..h=...v?..8
+1170- 76 18 35 79 74 36 FB 0A 3B 00 37 05 35 38 95 05   v.5yt6..;.7.58..
+1180- 08 75 74 37 01 E8 0A 2C 78 36 E8 0A 1F 37 01 08   .ut7...,x6...7..
+1190- 05 01 05 0A 09 7B 01 38 FD 37 02 05 09 01 05 0A   .....{.8.7......
+11A0- 00 05 0B 37 27 FB 0A 02 04 76 04 08 01 38 4C 35   ...7'....v...8L5
+11B0- 38 61 05 08 35 38 09 7A 02 FF B9 74 36 FB 0A 04   8a..58.z...t6...
+11C0- 01 34 05 07 00 38 48 39 01 AA 38 87 05 08 36 FC   .4...8H9..8...6.
+11D0- 0A 80 4B 00 05 0A 75 74 37 28 E8 39 01 AA FB 0A   ..K...ut7(.9....
+11E0- 05 01 37 60 05 07 00 38 E9 38 1E F3 38 77 05 08   ..7`...8.8..8w..
+11F0- 0A 02 04 72 00 38 7A 35 38 FD 05 08 35 FB 0A 05   ...r.8z58...5...
+1200- 01 37 40 05 07 00 05 0A 75 74 38 1E F3 E8 0A 09   .7@.....ut8.....
+1210- 37 21 61 35 C5 84 F0 04 03 37 00 61 04 35 00 38   7!a5.....7.a.5.8
+1220- E9 35 38 E5 05 08 37 00 F9 0A 11 37 00 61 00 38   .58...7....7.a.8
+1230- E9 35 38 E5 05 08 0A 02 04 74 04 0E 36 61 00 38   .58......t..6a.8
+1240- 41 35 38 F9 05 08 0A 02 04 74 01 38 50 37 08 38   A58......t.8P7.8
+1250- 15 05 08 01 38 7B 35 38 91 05 08 C4 84 E8 3F D4   ....8{58......?.
+1260- 4A 37 01 38 1A E3 6C 35 E3 EA C5 84 FC 37 01 38   J7.8..l5.....7.8
+1270- 1A E3 68 35 E3 EA C5 85 04 35 C0 38 06 E2 C5 85   ..h5.....5.8....
+1280- 00 38 7D C5 85 28 35 C0 39 03 E8 C4 85 28 F6 F6   .8}..(5.9....(..
+1290- C5 85 28 C7 3C C5 84 F4 C7 38 C5 84 F8 35 C5 34   ..(.<....8...5.4
+12A0- 34 C7 40 C7 34 28 36 EC C5 30 C4 30 35 FC 0A 07   4.@.4(6..0.05...
+12B0- 01 39 03 E6 E7 05 07 C4 34 34 FB 0A 02 04 78 C4   .9......44....x.
+12C0- 84 EC E7 3F D6 48 32 C4 30 0A 0D 38 7A C5 34 C4   ...?.H2.0..8z.4.
+12D0- 34 38 7A FC 0A 02 04 77 32 01 05 05 C4 30 0A 06   48z....w2....0..
+12E0- C6 30 98 36 ED 21 32 C4 84 EC E7 3F D6 48 64 31   .0.6.!2....?.Hd1
+12F0- 32 64 37 06 E8 0A 14 37 26 66 48 00 38 77 35 38   2d7....7&fH.8w58
+1300- 65 05 08 61 60 36 FA 0A 02 60 33 C4 84 E8 3F D4   e..a`6...`3...?.
+1310- 4A C4 84 E8 E7 3F D4 48 01 05 0A 01 64 37 02 05   J....?.H....d7..
+1320- 09 01 68 37 04 05 09 01 6C 37 02 05 09 64 38 4C   ..h7....l7...d8L
+1330- FC 0A 03 01 05 0B 38 09 71 00 05 0B 61 60 37 06   ......8.q...a`7.
+1340- E8 72 BE F0 0B 73 32 68 66 4F 68 08 17 C4 84 D8   .r...s2hfOh.....
+1350- 3D D4 18 64 C4 84 DC 3D B4 36 66 42 C4 84 D8 3D   =..d...=.6fB...=
+1360- D4 1C 09 69 32 37 01 08 0B 37 02 62 43 00 05 0B   ...i27...7.bC...
+1370- 62 4A 09 75 32 C4 84 DC 3D D4 1C 37 02 08 17 C4   bJ.u2...=..7....
+1380- 84 D8 3D D4 18 C4 84 D8 3D D4 1C 60 C4 84 D4 3D   ..=.....=..`...=
+1390- 92 EC 62 4C 09 69 3F 91 C4 38 ED 35 C0 37 00 E3   ..bL.i?..8.5.7..
+13A0- FA 0A 07 01 39 03 E7 E7 05 07 32 00 E5 5F 43 4C   ....9.....2.._CL
+13B0- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+13C0- 45 51 10 40 4B 4C 00 44 4F 10 00 00 00 00 43 4C   EQ.@KL.DO.....CL
+13D0- 4B 10 01 00 00 00 44 49 10 02 00 00 00 43 53 10   K.....DI.....CS.
+13E0- 03 00 00 00 4D 41 49 4E 00                        ....MAIN.
+
+Ÿž
+‘ Propeller Test                             ‘
+‘ Author: Christopher A Varnon               ‘
+‘ Created: 12-20-2012                        ‘
+‘ See end of file for terms of use.          ‘
+œ
+
+  This program is designed to test the QuickStart and the connection to the SD card.
+  All the QuickStart's LEDs will flash twice, then a test file will be written to the SD card, then all LEDs will flash twice again.
+  If a QuickStart is not being used, the program can still test the SD card connection.
+  If all connections are correct, a file called "TESTFILE.TXT" will be created containing the text:
+        The SD card is connected properly!
+        The Propeller is reading and writing files properly!
+
+  The user will need to provide the SD card pins.
+
+
+Object "PropellerTest" Interface:
+
+PUB  Main
+
+Program:  1258 Longs
+Variable: 141 Longs
+ This block of code is called the CONSTANT block. Here constants are defined that will never change during the program.
+ The constant block is useful for defining constants that will be used often in the program. It can make the program much more readable.
+ The following two lines set the clock mode.
+ This enables the propeller to run quickly and accurately.
+ Every experiment program will need to set the clock mode like this.
+ The following four constants are the SD card pins.
+ Replace these values with the appropriate pin numbers for your device.
+ The VAR or Variable block is used to define variables that will change during the program.
+ Variables are different from constants because variables can change, while constants cannot.
+ The variables only be named in the variable space. They will be assigned values later.
+ The size of a variable is also assigned in the VAR block.
+ Byte variables can range from 0-255 and are best for values you know will be very small.
+ Word variables are larger. They range from 0-65,535. Word variables can also be used to save the location of string (text) values in memory.
+ Long variables are the largest and range from -2,147,483,648 to +2,147,483,647. Most variables experiments use will be longs.
+ As there is limited space on the propeller chip, it is beneficial to use smaller sized variables when possible.
+ It is unlikely that an experiment will use the entire memory of the propeller chip.
+ The OBJ or Object block is used to declare objects that will be used by the program.
+ These objects allow the current program to use code from other files.
+ This keeps programs organized and makes it easier to share common code between multiple programs.
+ Additionally, using objects written by others saves time and allows access to complicated functions that may be difficult to create.
+ The objects are given short reference names. These abbreviations will be used to refer to code in the objects.
+
+_________
+PUB  Main
+
+ The PUB or Public block is used to define code that can be used in a program or by other programs.
+ The name listed after PUB is the name of the method.
+ The program always starts with the first public method. Commonly this method is named "Main."
+ The program will only run code in the first method unless it is explicitly told to go to another method.
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

@@ -1,0 +1,24 @@
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _ON, 1
+CON, _LOW, 0
+CON, _OFF, 0
+CON, _ENABLE, 1
+CON, _DISABLE, 0
+CON, _test, 381
+PARAM, StartTLC5940, _sclk, 0, 0
+PARAM, StartTLC5940, _sin, 0, 1
+PARAM, StartTLC5940, _xlat, 0, 2
+PARAM, StartTLC5940, _gsclk, 0, 3
+PARAM, StartTLC5940, _blank, 0, 4
+PARAM, StartTLC5940, _vprg, 0, 5
+PARAM, StartTLC5940, _dcprog, 0, 6
+PUB, StartTLC5940, 0, 7
+PUB, StopTLC5940, 1, 0
+PARAM, SetChValue, _ch, 2, 0
+PARAM, SetChValue, _red, 2, 1
+PARAM, SetChValue, _grn, 2, 2
+PARAM, SetChValue, _blu, 2, 3
+PUB, SetChValue, 2, 4
+PUB, UpdateScreen, 3, 0

@@ -1,0 +1,21 @@
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _ON, 1
+CON, _LOW, 0
+CON, _OFF, 0
+CON, _ENABLE, 1
+CON, _DISABLE, 0
+CON, _READ_NET, 51
+CON, _SKIP_NET, 204
+CON, _READ_DATA, 105
+CON, _Voltage_MSB, 12
+CON, _Voltage_LSB, 13
+CON, _Current_MSB, 14
+CON, _Current_LSB, 15
+CON, _Temp_MSB, 24
+CON, _Temp_LSB, 25
+PARAM, start, _TC_data, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PUB, TCtemp, 2, 0

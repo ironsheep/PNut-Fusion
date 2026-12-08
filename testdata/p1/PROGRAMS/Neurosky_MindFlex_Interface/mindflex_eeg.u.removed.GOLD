@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialExt.try
+FullDuplexSerialExt.RXbufferAddress
+FullDuplexSerialExt.TXbufferAddress
+FullDuplexSerialExt.started
+FullDuplexSerialExt.stopnoflush
+FullDuplexSerialExt.rxtime
+FullDuplexSerialExt.txsize
+FullDuplexSerialExt.txwait
+FullDuplexSerialExt.crlf
+FullDuplexSerialExt.bin
+mindflex_eeg.parseBigEndianFloat
+---------------
+   11 methods removed
+    0 objects removed
+  232 bytes saved
+--------------------------

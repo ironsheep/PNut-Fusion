@@ -1,0 +1,4 @@
+PreprocTest.pre.spin(23:3) : error : Expected a unique object name
+Line:
+  term   :       "TV_Text"
+Offending Item: term

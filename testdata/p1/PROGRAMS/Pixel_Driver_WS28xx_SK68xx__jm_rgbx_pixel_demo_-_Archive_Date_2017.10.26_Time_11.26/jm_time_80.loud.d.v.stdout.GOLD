@@ -1,0 +1,218 @@
+Compiling...
+jm_time_80.spin
+Done.
+Program size is 264 bytes
+TYPE: 43   VALUE: 04C4B400 (00000000)   NAME: CLK_FREQ
+TYPE: 43   VALUE: 00000050 (00000000)   NAME: US_001
+TYPE: 43   VALUE: 00013880 (00000000)   NAME: MS_001
+TYPE: 43   VALUE: 000068DB (00000000)   NAME: POSXMS
+TYPE: 43   VALUE: 8000AA80 (00000000)   NAME: DELTATIX
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: NULL
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: STARTX
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SET
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SET_SECS
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: MILLIS
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: SECONDS
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: ADJUST
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: ADJUST_SECS
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: MARK
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: SYNC_POINT
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: HOLD
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: RELEASE
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: ON_HOLD
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: PAUSE
+TYPE: 53   VALUE: 00000110 (00000004)   NAME: PAUSE_US
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: SYNC
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: MSECS
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: RAWTIX
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: HOLDSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NOW
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SECS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SECS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NOW
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DELTA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: US
+
+Distilled longs: 0
+
+OBJ bytes: 429
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 00 F8 00 F8 00 11 00 44 00 00 00 45 00 00 00   ........D...E...
+0010- 4C 00 00 00 56 00 00 00 5E 00 00 00 6A 00 00 00   L...V...^...j...
+0020- 6F 00 00 00 78 00 00 00 7F 00 00 00 8A 00 08 00   o...x...........
+0030- BD 00 00 00 C8 00 00 00 CB 00 00 00 D4 00 00 00   ................
+0040- D7 00 04 00 EB 00 00 00 32 00 3F 91 05 03 33 32   ........2.?...32
+0050- 64 41 47 35 37 00 1A 40 33 32 01 3F 91 05 03 64   dAG57..@32.?...d
+0060- 45 32 01 3F 91 05 03 64 39 03 E8 F4 45 32 00 05   E2.?...d9...E2..
+0070- 0A 33 32 00 05 0A 39 03 E8 F6 33 32 01 05 0A 64   .32...9...32...d
+0080- 46 4C 32 01 05 0A 64 39 03 E8 F4 46 4C 32 3F 91   FL2...d9...FL2?.
+0090- 65 4C 0A 02 44 33 64 40 ED 69 68 35 F9 0A 0C 39   eL..D3d@.ih5...9
+00A0- 68 DB 46 4C 3B 80 00 AA 80 6A 4C 68 4A 4C 48 3A   h.FL;....jLhJLH:
+00B0- 01 38 80 F6 46 4C 3A 01 38 80 4A 57 64 41 44 33   .8..FL:.8.JWdAD3
+00C0- 32 4C 0A 05 3F 91 33 04 02 40 33 32 34 4D 32 3F   2L..?.3..@324M2?
+00D0- 91 41 4B 35 37 00 1A 32 4C 33 32 3F 91 39 04 96   .AK57..2L32?.9..
+00E0- ED 69 64 08 09 3A 01 38 80 6A CC 23 09 77 32 3F   .id..:.8.j.#.w2?
+00F0- 91 64 38 50 F4 EC 39 03 E0 ED 23 32 8D 43 4C 4B   .d8P..9...#2.CLK
+0100- 5F 46 52 45 51 10 00 B4 C4 04 55 53 5F 30 30 31   _FREQ.....US_001
+0110- 10 50 00 00 00 4D 53 5F 30 30 31 10 80 38 01 00   .P...MS_001..8..
+0120- 50 4F 53 58 4D 53 10 DB 68 00 00 44 45 4C 54 41   POSXMS..h..DELTA
+0130- 54 49 58 10 80 AA 00 80 4E 55 4C 4C 00 53 54 41   TIX.....NULL.STA
+0140- 52 54 00 53 54 41 52 54 58 01 53 45 54 01 53 45   RT.STARTX.SET.SE
+0150- 54 5F 53 45 43 53 01 4D 49 4C 4C 49 53 00 53 45   T_SECS.MILLIS.SE
+0160- 43 4F 4E 44 53 00 41 44 4A 55 53 54 01 41 44 4A   CONDS.ADJUST.ADJ
+0170- 55 53 54 5F 53 45 43 53 01 4D 41 52 4B 00 53 59   UST_SECS.MARK.SY
+0180- 4E 43 5F 50 4F 49 4E 54 00 48 4F 4C 44 00 52 45   NC_POINT.HOLD.RE
+0190- 4C 45 41 53 45 00 4F 4E 5F 48 4F 4C 44 00 50 41   LEASE.ON_HOLD.PA
+01A0- 55 53 45 01 50 41 55 53 45 5F 55 53 01            USE.PAUSE_US.
+ =================================================================================================
+
+   File....... jm_time_80.spin
+   Purpose.... Simple timing mothods and asyncrhonous (accumulator) timer
+               -- methods must be called every ~53.686s (@80MHz) or sooner to prevent error
+   Author..... Jon "JonnyMac" McPhalen
+               -- Copyright (C) 2014-2017 Jon McPhalen
+               -- see below for terms of use
+   E-mail..... jon@jonmcphalen.com
+   Started.... 
+   Updated.... 13 JUL 2017 
+
+ =================================================================================================
+
+Object "jm_time_80" Interface:
+
+PUB  null
+PUB  start
+PUB  startx(now)
+PUB  set(ms)
+PUB  set_secs(secs)
+PUB  millis
+PUB  seconds
+PUB  adjust(ms)
+PUB  adjust_secs(secs)
+PUB  mark
+PUB  sync_point
+PUB  hold
+PUB  release
+PUB  on_hold
+PUB  pause(ms)
+PUB  pause_us(us)
+
+Program:  62 Longs
+Variable: 4 Longs
+
+_________
+PUB  null
+
+
+__________
+PUB  start
+
+ Start or restart the timer object
+
+________________
+PUB  startx(now)
+
+ Start the timer object with specific sync point                
+ -- for synchronizing with another timer
+
+____________
+PUB  set(ms)
+
+ Sets the timer with ms milliseconds
+ -- hold state is maintained
+
+___________________
+PUB  set_secs(secs)
+
+ Sets the timer with s seconds
+ -- hold state is maintained
+
+___________
+PUB  millis
+
+ Returns milliseconds accumulator
+
+____________
+PUB  seconds
+
+ Returns seconds (from ms accumulator)                          
+
+_______________
+PUB  adjust(ms)
+
+ Adjust milliseconds register
+
+______________________
+PUB  adjust_secs(secs)
+
+ Adjust ms register by seconds
+
+_________
+PUB  mark
+
+ Marks the current point
+ -- updates ticks and ms accumulators
+ -- returns current milliseconds
+
+_______________
+PUB  sync_point
+
+ Returns sync point
+ -- used to syncronize multiple timers
+
+_________
+PUB  hold
+
+ Puts timer in hold state
+ -- msecs frozen at present time
+
+____________
+PUB  release
+
+ Releases timer to run with mark(ed) methods
+
+____________
+PUB  on_hold
+
+ Returns true when timer is in hold state
+
+______________
+PUB  pause(ms)
+
+ Pause ms milliseconds
+ -- must be positive!
+
+_________________
+PUB  pause_us(us)
+
+ Pause us microseconds
+ -- must be positive, minimum of ~50us (@80MHz)
+ -- if too low, program will hang
+
+  Terms of Use: MIT License
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software
+  without restriction, including without limitation the rights to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following
+  conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies
+  or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+  PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+  OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+

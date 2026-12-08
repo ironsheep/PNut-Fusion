@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+MidiIn.evtCheck
+MidiIn.evtTime
+MidiIn.evt
+---------------
+    3 methods removed
+    0 objects removed
+   72 bytes saved
+--------------------------

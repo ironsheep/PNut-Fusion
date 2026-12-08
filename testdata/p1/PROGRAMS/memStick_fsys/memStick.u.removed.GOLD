@@ -1,0 +1,40 @@
+Unused Method Elimination:
+Unused Objects:
+format_memory
+Unused Methods:
+FDS_sgf.tx_status
+memStick.stop
+memStick.getErrorString
+memStick.open
+memStick.close
+memStick.read
+memStick.write
+memStick.gbyte
+memStick.asciihex2bin
+memStick.gdec
+memStick.ghex
+memStick.gstr
+memStick.gline
+memStick.gbin
+memStick.seek
+memStick.getDirectory
+memStick.getFileLength
+memStick.getFreeSpace
+memStick.sleep
+memStick.cd
+memStick.renameFile
+memStick.deleteFile
+memStick.makeDirectory
+memStick.deleteDirectory
+memStick.readRB2
+memStick.gnum_cc
+memStick.gstr_cc
+memStick.dirmanage
+memStick.buildCMD
+memStick.transact
+memStick.wait
+---------------
+   31 methods removed
+    1 objects removed
+ 1816 bytes saved
+--------------------------

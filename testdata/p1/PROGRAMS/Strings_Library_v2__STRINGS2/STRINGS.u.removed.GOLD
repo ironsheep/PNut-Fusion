@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+STRINGS.StrToUpper
+STRINGS.SubStr
+STRINGS.StrParse
+STRINGS.StrStr
+STRINGS.StrPos
+STRINGS.StrReplace
+STRINGS.Combine
+STRINGS.StrRev
+STRINGS.Trim
+STRINGS.StrPad
+STRINGS.StrRepeat
+STRINGS.Capitalize
+---------------
+   12 methods removed
+    0 objects removed
+  856 bytes saved
+--------------------------

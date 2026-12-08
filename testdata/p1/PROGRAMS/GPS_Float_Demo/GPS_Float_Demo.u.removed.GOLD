@@ -1,0 +1,63 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialPlus.rxflush
+FullDuplexSerialPlus.rxtime
+FullDuplexSerialPlus.getstr
+FullDuplexSerialPlus.GetDec
+FullDuplexSerialPlus.StrToDec
+FullDuplexSerialPlus.bin
+FullDuplexSerialPlus.GetBin
+FullDuplexSerialPlus.StrToBin
+FullDuplexSerialPlus.hex
+FullDuplexSerialPlus.GetHex
+FullDuplexSerialPlus.StrToHex
+FullDuplexSerialExtended.rxflush
+FullDuplexSerialExtended.rxtime
+FullDuplexSerialExtended.tx
+FullDuplexSerialExtended.str
+FullDuplexSerialExtended.dec
+FullDuplexSerialExtended.hex
+FullDuplexSerialExtended.bin
+GPS_Str_NMEA.Str_DGPS_Ref_Station_ID
+GPS_Str_NMEA.Str_Age_Of_GGPS_Data
+GPS_Str_NMEA.Str_Time_Stamp
+Float32Full.FTrunc
+Float32Full.FRound
+Float32Full.Log10
+Float32Full.Exp
+Float32Full.Exp10
+Float32Full.Pow
+Float32Full.Frac
+Float32Full.FAbs
+Float32Full.FMin
+Float32Full.FMax
+Float32Full.FMod
+Float32Full.ACos
+Float32Full.ATan
+Float32Full.Floor
+Float32Full.Ceil
+Float32Full.FFunc
+GPS_Float.Long_GPS_Mode
+GPS_Float.Long_Fix_Quality
+GPS_Float.Long_Pos_Mode_Selection
+GPS_Float.Long_Actual_Pos_Mode
+GPS_Float.Str_Time_Stamp
+GPS_Float.Float_GreatC_AlongTr_Dist
+FloatMath.FFloat
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FAdd
+FloatMath.FSub
+FloatMath.FDiv
+FloatString.FloatToScientific
+FloatString.FloatToMetric
+FloatString.SetPositiveChr
+FloatString.SetDecimalChr
+FloatString.SetSeparatorChrs
+---------------
+   56 methods removed
+    0 objects removed
+ 1644 bytes saved
+--------------------------

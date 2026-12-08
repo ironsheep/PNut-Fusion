@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+Synth.silence_a
+Synth.silence_b
+---------------
+    2 methods removed
+    0 objects removed
+   24 bytes saved
+--------------------------

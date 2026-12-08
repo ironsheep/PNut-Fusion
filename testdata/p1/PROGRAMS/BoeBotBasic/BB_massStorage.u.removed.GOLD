@@ -1,0 +1,68 @@
+Unused Method Elimination:
+Unused Objects:
+BB_definitions
+Unused Methods:
+BB_i2cSpiLdr.bootEEPROM
+BB_i2cSpiLdr.readExpander
+BB_i2cSpiLdr.writeExpander
+BB_i2cSpiLdr.readEEPROM
+BB_i2cSpiLdr.writeEEPROM
+BB_i2cSpiLdr.checkPresence
+BB_i2cSpiLdr.writeWait
+BB_i2cSpiLdr.stopSDCard
+BB_i2cSpiLdr.writeSDCard
+BB_i2cSpiLdr.bootSDCard
+BB_i2cSpiLdr.stopNotRegistered
+BB_massStorage.unmountSDVol
+BB_massStorage.startSDFiles
+BB_massStorage.nextSDFiles
+BB_massStorage.openFile
+BB_massStorage.closeFile
+BB_massStorage.flushBuffer
+BB_massStorage.readFile
+BB_massStorage.getByte
+BB_massStorage.writeFile
+BB_massStorage.eepromPtrValue
+BB_massStorage.bootFile
+BB_massStorage.readExpander
+BB_massStorage.writeExpander
+BB_massStorage.readEEPROM
+BB_massStorage.writeEEPROM
+BB_massStorage.checkPresence
+BB_massStorage.writeWait
+BB_massStorage.bootEEPROM
+BB_massStorage.out
+BB_massStorage.str
+BB_massStorage.dec
+BB_massStorage.hex
+BB_massStorage.bin
+BB_massStorage.lookupName
+BB_massStorage.writeblock2
+BB_massStorage.flushifdirty
+BB_massStorage.readblockc
+BB_massStorage.brwword
+BB_massStorage.brwlong
+BB_massStorage.readbytec
+BB_massStorage.readfat
+BB_massStorage.followchain
+BB_massStorage.nextcluster
+BB_massStorage.freeclusters
+BB_massStorage.datablock
+BB_massStorage.uc
+BB_massStorage.pflushbuf
+BB_massStorage.pflush
+BB_massStorage.pfillbuf
+BB_massStorage.pclose
+BB_massStorage.pdate
+BB_massStorage.popen
+BB_massStorage.pread
+BB_massStorage.pgetc
+BB_massStorage.pwrite
+BB_massStorage.pputc
+BB_massStorage.opendir
+BB_massStorage.nextfile
+---------------
+   59 methods removed
+    1 objects removed
+ 2648 bytes saved
+--------------------------

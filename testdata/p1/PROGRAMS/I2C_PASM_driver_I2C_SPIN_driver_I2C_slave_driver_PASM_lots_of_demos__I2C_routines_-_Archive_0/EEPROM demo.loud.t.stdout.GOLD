@@ -1,0 +1,3 @@
+EEPROM demo.spin
+|-I2C SPIN driver v1.4od.spin
+|-FullDuplexSerial.spin

@@ -1,0 +1,75 @@
+Compiling...
+DayOfTheWeek.spin
+Done.
+Program size is 188 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: DOTW
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: YEAR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MONTH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DAY
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: Y2
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: LY
+
+Distilled longs: 0
+
+OBJ bytes: 182
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 AC 00 AC 00 02 00 08 00 14 00 64 38 64 F7   ............d8d.
+0010- 79 64 37 01 F7 35 FC 78 35 FB F0 78 35 FC 64 39   yd7..5.x5..x5.d9
+0020- 01 90 F7 35 FC F0 F2 CD 20 37 00 37 21 64 38 64   ...5.... 7.7!d8d
+0030- F6 37 01 F7 ED F4 71 78 78 37 01 F6 EC 75 38 A0   .7....qxx7...u8.
+0040- 68 36 0D 2D 37 00 0D 35 37 21 0D 3E 38 0B 0D 3A   h6.-7..57!.>8..:
+0050- 37 01 0D 3A 37 22 0D 36 38 05 0D 36 38 06 0D 35   7..:7".68..68..5
+0060- 37 02 0D 35 38 09 0D 35 38 0C 0D 31 38 0A 0D 31   7..58..58..18..1
+0070- 0C CC 20 0A 05 38 06 7D 04 02 35 7D 0C CC 20 0A   .. ..8.}..5}.. .
+0080- 05 37 00 7D 04 03 37 21 7D 0C 37 21 7D 0C 38 06   .7.}..7!}.7!}.8.
+0090- 7D 0C 36 7D 0C 37 01 7D 0C 37 00 7D 0C 38 05 7D   }.6}.7.}.7.}.8.}
+00A0- 0C 35 7D 0C 70 74 EC 7C EC 6C EC 37 22 F7 33 32   .5}.pt.|.l.7".32
+00B0- 1B 44 4F 54 57 03                                 .DOTW.
+
+Ÿ
+‘ DayOfTheWeek v1.0                        ‘
+‘ Author: Andrew Silverman                 |
+‘ Copyright (c) 2010 Andrew Silverman      ‘               
+‘ See end of file for terms of use.        ‘                
+œ
+
+
+Object "DayOfTheWeek" Interface:
+
+PUB  DOTW(Year, Month, Day)
+
+Program:  43 Longs
+Variable: 0 Longs
+
+___________________________
+PUB  DOTW(Year, Month, Day)
+
+ This function determines the Day of the Week, given a 4-digit modern year, month, and day. Accounts for leap years and
+century-years where no leap year takes place.  Algorithm was taken from the wikipedia article at 
+"http://en.wikipedia.org/wiki/Calculating_the_day_of_the_week".
+
+Input:  Year in 4 digit format, Month from 1-12, Day from 1-31.
+
+Returns an int between 0:6 for Sunday:Saturday. Valid for Gregorian Calendar dates.  Keep in mind that various countries
+adopted the Gregorian calendar on widely differing dates.  Great Britain and its colonies adopted it during 1752.
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

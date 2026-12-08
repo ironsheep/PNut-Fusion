@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SAMPLE_HEIGHT, 4
+CON, DISP_HEIGHT, 64
+CON, DISP_WIDTH, 200
+PUB, main, 0, 0
+PUB, main2, 1, 0

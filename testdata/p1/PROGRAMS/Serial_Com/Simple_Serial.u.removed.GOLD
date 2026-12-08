@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Objects:
+Numbers
+Unused Methods:
+Simple_Serial.rxCheck
+Simple_Serial.rx
+Simple_Serial.tx
+Simple_Serial.str
+Simple_Serial.print
+Simple_Serial.cls
+Simple_Serial.drop
+---------------
+    7 methods removed
+    1 objects removed
+  832 bytes saved
+--------------------------

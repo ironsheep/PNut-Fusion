@@ -1,0 +1,4 @@
+DecimalPlace.spin(78:5) : error : Expected an instruction or variable
+Line:
+    tx("-")                     ' If so, print the negative sign
+Offending Item: tx

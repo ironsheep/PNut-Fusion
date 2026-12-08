@@ -1,0 +1,34 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, DO, 0
+CON, CLK, 1
+CON, DI, 2
+CON, CS, 3
+CON, NumberOfTrials, 15
+CON, MasteryCriterion, 5
+CON, SecondIntensityTrials, 15
+CON, SecondMasteryCriterion, 5
+CON, StimulusDurationMin, 500
+CON, StimulusDurationMax, 1000
+CON, InterTrialIntervalMin, 20000
+CON, InterTrialIntervalMax, 40000
+CON, FirstIntensityMin, 10
+CON, FirstIntensityMax, 30
+CON, SecondIntensityMin, 70
+CON, SecondIntensityMax, 100
+CON, ResponsePin, 6
+CON, StimulusPin, 23
+CON, HouseLightPin, 17
+CON, DiagnosticLEDPin, 16
+CON, EscapePin, 7
+CON, Off, 0
+CON, Onset, 1
+CON, On, 2
+CON, Offset, 3
+CON, OutOn, 1
+CON, OutOff, 3
+PUB, Main, 0, 0
+PUB, SetVariables, 1, 0
+PUB, Contingencies, 2, 0
+PUB, StartStimulus, 3, 0
+PUB, StopStimulus, 4, 0

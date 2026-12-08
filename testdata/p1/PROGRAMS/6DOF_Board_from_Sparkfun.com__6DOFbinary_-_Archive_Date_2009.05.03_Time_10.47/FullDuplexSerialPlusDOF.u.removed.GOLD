@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialPlusDOF.tx
+FullDuplexSerialPlusDOF.rx
+FullDuplexSerialPlusDOF.rxflush
+FullDuplexSerialPlusDOF.rxcheck
+FullDuplexSerialPlusDOF.rxtime
+FullDuplexSerialPlusDOF.str
+FullDuplexSerialPlusDOF.getstr
+FullDuplexSerialPlusDOF.dec
+FullDuplexSerialPlusDOF.GetDec
+FullDuplexSerialPlusDOF.StrToDec
+FullDuplexSerialPlusDOF.bin
+FullDuplexSerialPlusDOF.GetBin
+FullDuplexSerialPlusDOF.StrToBin
+FullDuplexSerialPlusDOF.hex
+FullDuplexSerialPlusDOF.GetHex
+FullDuplexSerialPlusDOF.StrToHex
+---------------
+   16 methods removed
+    0 objects removed
+  556 bytes saved
+--------------------------

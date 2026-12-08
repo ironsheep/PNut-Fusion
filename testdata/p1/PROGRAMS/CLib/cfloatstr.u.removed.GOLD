@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+cfloatstr.putfloatf
+cfloatstr.strtofloat
+cfloatstr.fromfloat10
+---------------
+    3 methods removed
+    0 objects removed
+  660 bytes saved
+--------------------------

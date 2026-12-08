@@ -1,0 +1,4 @@
+top.spin(2:3) : error : This instruction is only allowed within a REPEAT block
+Line:
+  quit
+Offending Item: quit

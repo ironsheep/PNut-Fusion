@@ -1,0 +1,4 @@
+top.spin(2:12) : error : Integer not allowed in floating-point expression
+Line:
+  a = 1 + !2.0
+Offending Item: 2.0

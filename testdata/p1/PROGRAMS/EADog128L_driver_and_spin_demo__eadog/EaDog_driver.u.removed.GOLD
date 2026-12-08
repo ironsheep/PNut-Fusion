@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+EaDog_driver.ch_colum
+EaDog_driver.ch_page
+EaDog_driver.send_data
+EaDog_driver.allpoint_on
+EaDog_driver.cls
+EaDog_driver.blight
+EaDog_driver.data_en
+EaDog_driver.command
+---------------
+    8 methods removed
+    0 objects removed
+  160 bytes saved
+--------------------------

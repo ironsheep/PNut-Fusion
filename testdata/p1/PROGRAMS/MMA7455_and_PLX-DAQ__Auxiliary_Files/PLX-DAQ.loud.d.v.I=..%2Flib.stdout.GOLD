@@ -1,0 +1,641 @@
+Compiling...
+PLX-DAQ.spin
+|-Extended_FDSerial.spin
+  |-FullDuplexSerial.spin
+Done.
+Program size is 2928 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: LABEL
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: DATA
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: DATADIV
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: DATATEXT
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: CLEARDATA
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: RESETTIMER
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: ROWGET
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: ROWSET
+TYPE: 53   VALUE: 0000020A (00000004)   NAME: CELLSET
+TYPE: 53   VALUE: 0000030B (00000004)   NAME: CELLSETDIV
+TYPE: 53   VALUE: 0000020C (00000004)   NAME: CELLSETTEXT
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: CELLGET
+TYPE: 53   VALUE: 0000010E (00000004)   NAME: MSG
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: CR
+TYPE: 53   VALUE: 00000010 (00000004)   NAME: DOWNLOADGET
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: DOWNLOADSET
+TYPE: 53   VALUE: 00000112 (00000004)   NAME: DOWNLOADLABEL
+TYPE: 53   VALUE: 00000113 (00000004)   NAME: STOREDSET
+TYPE: 53   VALUE: 00000014 (00000004)   NAME: STOREDGET
+TYPE: 53   VALUE: 00000115 (00000004)   NAME: STOREDLABEL
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: USER1LABEL
+TYPE: 53   VALUE: 00000117 (00000004)   NAME: USER1SET
+TYPE: 53   VALUE: 00000018 (00000004)   NAME: USER1GET
+TYPE: 53   VALUE: 00000119 (00000004)   NAME: USER2LABEL
+TYPE: 53   VALUE: 0000011A (00000004)   NAME: USER2SET
+TYPE: 53   VALUE: 0000001B (00000004)   NAME: USER2GET
+TYPE: 53   VALUE: 0000011C (00000004)   NAME: PAUSE
+TYPE: 4F   VALUE: 0000001D (00000000)   NAME: SERIAL
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RXCHECK
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: RXTIME
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000020B (00000000)   NAME: BIN
+TYPE: 50   VALUE: 0000010C (00000000)   NAME: SETDELIMITER
+TYPE: 50   VALUE: 0000010D (00000000)   NAME: SETDELIMITER2
+TYPE: 50   VALUE: 0000000E (00000000)   NAME: RXDEC
+TYPE: 50   VALUE: 0000010F (00000000)   NAME: RXDECTIME
+TYPE: 50   VALUE: 00000010 (00000000)   NAME: RXHEX
+TYPE: 50   VALUE: 00000111 (00000000)   NAME: RXHEXTIME
+TYPE: 50   VALUE: 00000112 (00000000)   NAME: RXSTR
+TYPE: 50   VALUE: 00000213 (00000000)   NAME: RXSTRTIME
+TYPE: 50   VALUE: 00000114 (00000000)   NAME: INTOFSTRING
+TYPE: 50   VALUE: 00000115 (00000000)   NAME: FRACOFSTRING
+TYPE: 50   VALUE: 00000216 (00000000)   NAME: DECPT
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: CR_FLAG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIV
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ROW
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CELL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CELL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIV
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CELL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CELL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+
+Distilled longs: 0
+
+OBJ bytes: 3166
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 60 00 60 0B 08 04 1D 01 78 00 00 00 8A 00 00 00   `.`.....x.......
+0010- A1 00 00 00 C0 00 00 00 E0 00 00 00 FF 00 00 00   ................
+0020- 12 01 00 00 26 01 00 00 43 01 00 00 5C 01 00 00   ....&...C...\...
+0030- 83 01 00 00 AB 01 00 00 D2 01 00 00 FA 01 00 00   ................
+0040- 0F 02 00 00 18 02 00 00 43 02 00 00 78 02 00 00   ........C...x...
+0050- 98 02 00 00 C9 02 00 00 F2 02 00 00 10 03 00 00   ................
+0060- 2D 03 00 00 5C 03 00 00 84 03 00 00 A1 03 00 00   -...\...........
+0070- D0 03 00 00 F8 03 00 00 08 04 04 00 01 64 68 6C   .............dhl
+0080- 70 06 1D 01 01 39 01 F4 05 1C 01 05 0F 32 01 87   p....9.......2..
+0090- 80 9A 06 1D 08 01 64 06 1D 08 01 05 0F 32 4C 41   ......d......2LA
+00A0- 42 45 4C 2C 00 40 34 FC 0A 09 01 87 80 BB 06 1D   BEL,.@4.........
+00B0- 08 35 41 01 38 2C 06 1D 05 01 64 06 1D 09 32 44   .5A.8,....d...2D
+00C0- 41 54 41 00 40 34 FC 0A 09 01 87 80 DB 06 1D 08   ATA.@4..........
+00D0- 35 41 01 38 2C 06 1D 05 01 64 68 06 1D 16 32 44   5A.8,....dh...2D
+00E0- 41 54 41 00 40 34 FC 0A 09 01 87 80 FA 06 1D 08   ATA.@4..........
+00F0- 35 41 01 38 2C 06 1D 05 01 64 06 1D 08 32 44 41   5A.8,....d...2DA
+0100- 54 41 00 01 87 81 07 06 1D 08 32 43 4C 45 41 52   TA........2CLEAR
+0110- 44 41 54 41 0D 00 01 87 81 1A 06 1D 08 32 52 45   DATA.........2RE
+0120- 53 45 54 54 49 4D 45 52 0D 00 01 06 1D 04 01 87   SETTIMER........
+0130- 81 3A 06 1D 08 00 39 01 F4 06 1D 0F 61 32 52 4F   .:....9.....a2RO
+0140- 57 2C 47 45 54 0D 00 01 87 81 53 06 1D 08 01 64   W,GET.....S....d
+0150- 06 1D 09 01 05 0F 32 52 4F 57 2C 53 45 54 2C 00   ......2ROW,SET,.
+0160- 01 87 81 79 06 1D 08 01 64 37 00 06 1D 0A 01 38   ...y....d7.....8
+0170- 2C 06 1D 05 01 68 06 1D 09 01 05 0F 32 43 45 4C   ,....h......2CEL
+0180- 4C 2C 53 45 54 2C 00 01 87 81 A1 06 1D 08 01 64   L,SET,.........d
+0190- 37 00 06 1D 0A 01 38 2C 06 1D 05 01 68 6C 06 1D   7.....8,....hl..
+01A0- 16 01 05 0F 32 43 45 4C 4C 2C 53 45 54 2C 00 01   ....2CELL,SET,..
+01B0- 87 81 C8 06 1D 08 01 64 37 00 06 1D 0A 01 38 2C   .......d7.....8,
+01C0- 06 1D 05 01 68 06 1D 08 01 05 0F 32 43 45 4C 4C   ....h......2CELL
+01D0- 2C 53 45 54 2C 00 01 06 1D 04 01 87 81 F0 06 1D   ,SET,...........
+01E0- 08 01 64 37 00 06 1D 0A 01 05 0F 00 39 01 F4 06   ..d7........9...
+01F0- 1D 0F 33 32 43 45 4C 4C 2C 47 45 54 2C 00 01 87   ..32CELL,GET,...
+0200- 82 0A 06 1D 08 01 64 06 1D 08 01 05 0F 32 4D 53   ......d......2MS
+0210- 47 2C 00 01 38 0D 06 1D 05 34 41 32 01 06 1D 04   G,..8....4A2....
+0220- 01 87 82 35 06 1D 08 00 39 01 F4 06 1D 0F 35 FA   ...5....9.....5.
+0230- 0A 04 34 33 04 02 35 33 32 44 4F 57 4E 4C 4F 41   ..43..532DOWNLOA
+0240- 44 2C 47 45 54 0D 00 64 0A 09 01 87 82 5A 06 1D   D,GET..d.....Z..
+0250- 08 04 07 01 87 82 69 06 1D 08 01 05 0F 32 44 4F   ......i......2DO
+0260- 57 4E 4C 4F 41 44 2C 53 45 54 2C 31 00 44 4F 57   WNLOAD,SET,1.DOW
+0270- 4E 4C 4F 41 44 2C 53 45 54 2C 30 00 01 87 82 88   NLOAD,SET,0.....
+0280- 06 1D 08 01 64 06 1D 08 01 05 0F 32 44 4F 57 4E   ....d......2DOWN
+0290- 4C 4F 41 44 2C 4C 41 42 45 4C 2C 00 64 0A 09 01   LOAD,LABEL,.d...
+02A0- 87 82 AF 06 1D 08 04 07 01 87 82 BC 06 1D 08 01   ................
+02B0- 05 0F 32 53 54 4F 52 45 44 2C 53 45 54 2C 31 00   ..2STORED,SET,1.
+02C0- 53 54 4F 52 45 44 2C 53 45 54 2C 30 00 01 06 1D   STORED,SET,0....
+02D0- 04 01 87 82 E6 06 1D 08 00 39 01 F4 06 1D 0F 35   .........9.....5
+02E0- FA 0A 04 34 33 04 02 35 33 32 53 54 4F 52 45 44   ...43..532STORED
+02F0- 2C 47 45 54 0D 00 01 87 83 02 06 1D 08 01 64 06   ,GET..........d.
+0300- 1D 08 01 05 0F 32 53 74 6F 72 65 64 2C 4C 41 42   .....2Stored,LAB
+0310- 45 4C 2C 00 01 87 83 20 06 1D 08 01 64 06 1D 08   EL,.... ....d...
+0320- 01 05 0F 32 55 53 45 52 31 2C 4C 41 42 45 4C 2C   ...2USER1,LABEL,
+0330- 00 64 0A 09 01 87 83 44 06 1D 08 04 07 01 87 83   .d.....D........
+0340- 50 06 1D 08 01 05 0F 32 55 53 45 52 31 2C 53 45   P......2USER1,SE
+0350- 54 2C 31 00 55 53 45 52 31 2C 53 45 54 2C 30 00   T,1.USER1,SET,0.
+0360- 01 06 1D 04 01 87 83 79 06 1D 08 00 39 01 F4 06   .......y....9...
+0370- 1D 0F 35 FA 0A 04 34 33 04 02 35 33 32 55 53 45   ..5...43..532USE
+0380- 52 31 2C 47 45 54 0D 00 01 87 83 94 06 1D 08 01   R1,GET..........
+0390- 64 06 1D 08 01 05 0F 32 55 53 45 52 32 2C 4C 41   d......2USER2,LA
+03A0- 42 45 4C 2C 00 64 0A 09 01 87 83 B8 06 1D 08 04   BEL,.d..........
+03B0- 07 01 87 83 C4 06 1D 08 01 05 0F 32 55 53 45 52   ...........2USER
+03C0- 32 2C 53 45 54 2C 31 00 55 53 45 52 32 2C 53 45   2,SET,1.USER2,SE
+03D0- 54 2C 30 00 01 06 1D 04 01 87 83 ED 06 1D 08 00   T,0.............
+03E0- 39 01 F4 06 1D 0F 35 FA 0A 04 34 33 04 02 35 33   9.....5...43..53
+03F0- 32 55 53 45 52 32 2C 47 45 54 0D 00 35 C0 39 03   2USER2,GET..5.9.
+0400- E8 F6 64 F4 3F 91 EC 23 32 00 00 00 A8 04 17 01   ..d.?..#2.......
+0410- 60 00 00 00 71 00 00 00 76 00 00 00 7C 00 00 00   `...q...v...|...
+0420- 81 00 00 00 87 00 00 00 8D 00 00 00 94 00 00 00   ................
+0430- 9A 00 00 00 A0 00 00 00 A7 00 00 00 AE 00 00 00   ................
+0440- B2 00 00 00 B6 00 0C 00 48 01 10 00 F1 01 10 00   ........H.......
+0450- A3 02 10 00 57 03 04 00 96 03 08 00 EF 03 04 00   ....W...........
+0460- 3C 04 04 00 6B 04 08 00 A8 04 14 00 01 64 68 6C   <...k........dhl
+0470- 70 06 17 01 38 2C 89 10 38 0D 89 11 32 01 06 17   p...8,..8...2...
+0480- 02 32 00 06 17 04 33 32 01 06 17 03 32 01 64 06   .2....32....2.d.
+0490- 17 07 32 00 06 17 06 33 32 00 64 06 17 05 33 32   ..2....32.d...32
+04A0- 01 64 06 17 08 32 01 64 06 17 09 32 01 64 68 06   .d...2.d...2.dh.
+04B0- 17 0A 32 01 64 68 06 17 0B 32 64 89 10 32 64 89   ..2.dh...2d..2d.
+04C0- 11 32 36 65 35 69 35 61 00 05 06 68 99 00 6A 2E   .26e5i5a...h..j.
+04D0- 68 36 ED 98 00 88 11 FB 68 36 ED 98 00 88 10 FB   h6......h6......
+04E0- F0 0A 0A 00 05 06 68 99 00 6A 2E 04 63 68 37 00   ......h..j..ch7.
+04F0- FA 0A 2C 68 37 00 ED 6D 6C 98 00 38 30 FE 6C 98   ..,h7..ml..80.l.
+0500- 00 38 39 FD F0 0A 10 60 6C 98 00 38 30 ED 64 F4   .89....`l..80.d.
+0510- EC 61 64 38 0A F4 65 68 37 00 ED 36 6E 02 59 35   .ad8..eh7..6n.Y5
+0520- 98 00 38 30 FE 35 98 00 38 39 FD F0 0A 0D 60 35   ..80.5..89....`5
+0530- 98 00 38 30 ED 64 F4 EC 61 04 18 35 98 00 38 2D   ..80.d..a..5..8-
+0540- FC 0A 06 60 34 F4 61 04 0A 35 98 00 38 2B FC 0A   ...`4.a..5..8+..
+0550- 02 60 61 32 36 69 35 6D 35 61 00 64 05 07 75 74   .`a26i5m5a.d..ut
+0560- 34 FC 0A 03 34 33 30 74 6C 99 00 6E 2E 6C 36 ED   4...430tl..n.l6.
+0570- 98 00 88 11 FB 6C 36 ED 98 00 88 10 FB F0 0A 16   .....l6.........
+0580- 00 64 05 07 6C 99 00 6C 98 00 37 27 FC 0A 03 34   .d..l..l..7'...4
+0590- 33 30 6E 2E 04 57 6C 37 00 FA 0A 2C 6C 37 00 ED   30n..Wl7...,l7..
+05A0- 71 70 98 00 38 30 FE 70 98 00 38 39 FD F0 0A 10   qp..80.p..89....
+05B0- 60 70 98 00 38 30 ED 68 F4 EC 61 68 38 0A F4 69   `p..80.h..ah8..i
+05C0- 6C 37 00 ED 36 72 02 59 35 98 00 38 30 FE 35 98   l7..6r.Y5..80.5.
+05D0- 00 38 39 FD F0 0A 0D 60 35 98 00 38 30 ED 68 F4   .89....`5..80.h.
+05E0- EC 61 04 18 35 98 00 38 2D FC 0A 06 60 34 F4 61   .a..5..8-...`4.a
+05F0- 04 0A 35 98 00 38 2B FC 0A 02 60 61 32 36 65 35   ..5..8+...`a26e5
+0600- 69 35 61 00 05 06 71 70 34 FC 0A 03 34 33 30 70   i5a...qp4...430p
+0610- 68 99 00 6A 2E 68 36 ED 98 00 88 11 FB 68 36 ED   h..j.h6......h6.
+0620- 98 00 88 10 FB F0 0A 15 00 05 06 68 99 00 68 98   ...........h..h.
+0630- 00 37 27 FC 0A 03 34 33 30 6A 2E 04 58 68 36 FA   .7'...430j..Xh6.
+0640- 0A 80 6B 68 37 00 ED 6D 6C 98 00 38 30 FE 6C 98   ..kh7..ml..80.l.
+0650- 00 38 39 FD F0 0A 0D 60 6C 98 00 38 30 ED 64 F4   .89....`l..80.d.
+0660- EC 61 04 3C 6C 98 00 38 61 FE 6C 98 00 38 66 FD   .a.<l..8a.l..8f.
+0670- F0 0A 10 60 6C 98 00 38 61 ED 38 0A EC 64 F4 EC   ...`l..8a.8..d..
+0680- 61 04 1D 6C 98 00 38 41 FE 6C 98 00 38 46 FD F0   a..l..8A.l..8F..
+0690- 0A 0E 60 6C 98 00 38 41 ED 38 0A EC 64 F4 EC 61   ..`l..8A.8..d..a
+06A0- 64 37 03 F4 65 68 37 00 ED 35 6E 02 FF 9A 32 36   d7..eh7..5n...26
+06B0- 69 35 6D 35 61 00 64 05 07 75 74 34 FC 0A 03 34   i5m5a.d..ut4...4
+06C0- 33 30 74 6C 99 00 6E 2E 6C 36 ED 98 00 88 11 FB   30tl..n.l6......
+06D0- 6C 36 ED 98 00 88 10 FB F0 0A 16 00 64 05 07 6C   l6..........d..l
+06E0- 99 00 6C 98 00 37 27 FC 0A 03 34 33 30 6E 2E 04   ..l..7'...430n..
+06F0- 57 6C 36 FA 0A 80 6B 6C 37 00 ED 71 70 98 00 38   Wl6...kl7..qp..8
+0700- 30 FE 70 98 00 38 39 FD F0 0A 0D 60 70 98 00 38   0.p..89....`p..8
+0710- 30 ED 68 F4 EC 61 04 3C 70 98 00 38 61 FE 70 98   0.h..a.<p..8a.p.
+0720- 00 38 66 FD F0 0A 10 60 70 98 00 38 61 ED 38 0A   .8f....`p..8a.8.
+0730- EC 68 F4 EC 61 04 1D 70 98 00 38 41 FE 70 98 00   .h..a..p..8A.p..
+0740- 38 46 FD F0 0A 0E 60 70 98 00 38 41 ED 38 0A EC   8F....`p..8A.8..
+0750- 68 F4 EC 61 68 37 03 F4 69 6C 37 00 ED 35 72 02   h..ah7..il7..5r.
+0760- FF 9A 32 35 69 8B 00 35 37 23 18 00 05 06 68 99   ..25i..57#....h.
+0770- 00 6A 2E 68 36 ED 98 00 88 11 FB 68 36 ED 98 00   .j.h6......h6...
+0780- 88 10 FB F0 68 37 23 F9 F0 0A 0A 00 05 06 68 99   ....h7#.......h.
+0790- 00 6A 2E 04 5E 35 68 36 ED 99 00 64 8B 00 37 03   .j..^5h6...d..7.
+07A0- 1C 32 35 6D 8B 00 35 37 23 18 68 35 37 23 18 00   .25m..57#.h57#..
+07B0- 64 05 07 71 70 34 FB 0A 80 40 70 6C 99 00 6E 2E   d..qp4...@pl..n.
+07C0- 6C 36 ED 98 00 88 11 FB 6C 36 ED 98 00 88 10 FB   l6......l6......
+07D0- F0 6C 37 23 F9 F0 0A 16 00 64 05 07 71 70 34 FC   .l7#.....d..qp4.
+07E0- 0A 04 6E 2E 04 08 70 6C 99 00 6E 2E 04 52 35 6C   ..n...pl..n..R5l
+07F0- 36 ED 99 00 68 8B 00 37 03 1C 32 64 16 08 3D 64   6...h..7..2d..=d
+0800- 80 38 2D FC 0A 04 34 69 04 2E 64 80 38 30 FE 64   .8-...4i..d.80.d
+0810- 80 38 39 FD F0 0A 0D 60 38 0A F4 64 80 38 30 ED   .89....`8..d.80.
+0820- EC 61 04 14 64 80 38 2E FC 0A 0D 68 34 FC 0A 06   .a..d.8....h4...
+0830- 60 34 F4 61 6A 47 0B 04 66 2E 09 43 68 34 FC 0A   `4.ajG..f..Ch4..
+0840- 06 60 34 F4 61 6A 47 32 64 16 08 2A 64 80 38 2E   .`4.ajG2d..*d.8.
+0850- FC 0A 02 34 69 68 34 FC 0A 18 64 80 38 30 FE 64   ...4ih4...d.80.d
+0860- 80 38 39 FD F0 0A 0B 60 38 0A F4 64 80 38 30 ED   .89....`8..d.80.
+0870- EC 61 66 2E 09 56 32 64 68 F6 6D 64 35 F9 6C 35   .af..V2dh.md5.l5
+0880- FC F0 0A 05 01 38 2D 05 05 01 6C 05 09 01 38 2E   .....8-...l...8.
+0890- 05 05 64 6C 68 F4 ED E9 6D 68 36 FA 0A 14 38 0A   ..dlh...mh6...8.
+08A0- 6A 56 6C 68 F6 71 6C 70 68 F4 ED 6D 01 70 05 09   jVlh.qlph..m.p..
+08B0- 04 67 32 00 B0 02 0C 00 80 01 00 00 A2 01 00 00   .g2.............
+08C0- B0 01 00 00 BA 01 00 00 CD 01 04 00 EA 01 00 00   ................
+08D0- F6 01 00 00 17 02 00 00 24 02 08 00 70 02 00 00   ........$...p...
+08E0- 98 02 00 00 F0 A9 BC A0 10 A8 FC 80 54 AA BC 08   ............T...
+08F0- 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08   ....U..,....T...
+0900- 01 BE FC A0 55 BE BC 2C 04 A8 FC 80 54 AE BC 08   ....U..,....T...
+0910- 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08   ....T.......T...
+0920- 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62 02 AE 7C 61   Z.........|b..|a
+0930- 5F E8 9B 68 5F EC AB 68 33 C8 FC A0 64 BC BC 5C   _..h_..h3...d..\
+0940- 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C 09 B8 FC A0   ..|b..<a..d\....
+0950- 58 BA BC A0 01 BA FC 28 F1 BB BC 80 58 BA BC 80   X......(....X...
+0960- 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1   d..\].........|.
+0970- 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4   ..L\..<a...0....
+0980- 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C   ...(...`..|b...l
+0990- F0 AB BC 08 5A AA BC 80 55 B6 3C 00 5A AA BC 84   ....Z...U.<.Z...
+09A0- 01 AA FC 80 0F AA FC 60 F0 AB 3C 08 16 00 7C 5C   .......`..<...|\
+09B0- 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80 54 AA BC 08   ^..\........T...
+09C0- 04 A8 FC 80 54 AC BC 08 56 AA 3C 86 33 00 68 5C   ....T...V.<.3.h\
+09D0- 60 AC BC 80 56 C2 BC 00 60 AC BC 84 01 AC FC 80   `...V...`.......
+09E0- 0F AC FC 60 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C   ...`T.<....h...,
+09F0- 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62   ...h..........|b
+0A00- 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70   ..|a...l...)_..p
+0A10- 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0   _..tX...^..\c...
+0A20- F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4   ......|.M.L\F...
+0A30- 33 00 7C 5C 01 05 02 47 35 37 01 1A 57 67 37 21   3.|\...G57..Wg7!
+0A40- 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34 C7 30 47 28   .5.p.. .(.$4.0G(
+0A50- 36 EC 42 80 61 32 40 0A 05 42 98 36 ED 21 47 35   6.B.a2@..B.6.!G5
+0A60- 38 09 1A 32 00 05 04 35 FE 0A 02 04 77 32 62 3E   8..2...5....w2b>
+0A70- 48 44 FB 0A 0B 48 98 28 61 48 36 EC 37 23 E8 49   HD...H.(aH6.7#.I
+0A80- 32 3F 91 69 00 05 04 62 80 35 FE 3F 91 68 ED 35   2?.i...b.5.?.h.5
+0A90- C0 39 03 E8 F6 F6 64 FA F2 0B 02 04 67 32 00 05   .9....d.....g2..
+0AA0- 04 62 80 35 F9 0A 02 04 75 32 50 4C 36 EC 37 23   .b.5....u2PL6.7#
+0AB0- E8 FB 0B 02 04 74 64 4C 99 38 4C 36 EC 37 23 E8   .....tdL.8L6.7#.
+0AC0- 4D 5C 37 02 E8 0A 03 01 05 06 32 64 16 08 08 01   M\7.......2d....
+0AD0- 66 AE 80 05 07 09 78 32 64 37 1E FC 6D 64 35 F9   f.....x2d7..md5.
+0AE0- 0A 0A 64 6C EC E9 65 01 38 2D 05 07 3B 3B 9A CA   ..dl..e.8-..;;..
+0AF0- 00 69 38 0A 08 2D 64 68 FE 0A 16 01 64 68 F6 38   .i8..-dh....dh.8
+0B00- 30 EC 6C 68 36 FC F4 EC 05 07 68 66 57 62 1C 04   0.lh6.....hfWb..
+0B10- 0C 60 68 36 FC F2 0A 05 01 38 30 05 07 38 0A 6A   .`h6.....80..8.j
+0B20- 56 09 53 32 37 02 68 ED 37 00 E3 66 43 68 08 1B   V.S27.h.7..fCh..
+0B30- 01 35 39 02 93 37 01 66 C1 37 23 E8 38 30 38 39   .59..7.f.7#.8089
+0B40- 12 38 41 38 46 12 0F 05 07 09 65 32 37 04 68 ED   .8A8F.....e27.h.
+0B50- 66 43 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05 07   fCh...6f.6.80...
+0B60- 09 73 32 00 AE 53 54 41 52 54 04 4C 41 42 45 4C   .s2..START.LABEL
+0B70- 01 44 41 54 41 01 44 41 54 41 44 49 56 02 44 41   .DATA.DATADIV.DA
+0B80- 54 41 54 45 58 54 01 43 4C 45 41 52 44 41 54 41   TATEXT.CLEARDATA
+0B90- 00 52 45 53 45 54 54 49 4D 45 52 00 52 4F 57 47   .RESETTIMER.ROWG
+0BA0- 45 54 00 52 4F 57 53 45 54 01 43 45 4C 4C 53 45   ET.ROWSET.CELLSE
+0BB0- 54 02 43 45 4C 4C 53 45 54 44 49 56 03 43 45 4C   T.CELLSETDIV.CEL
+0BC0- 4C 53 45 54 54 45 58 54 02 43 45 4C 4C 47 45 54   LSETTEXT.CELLGET
+0BD0- 01 4D 53 47 01 43 52 00 44 4F 57 4E 4C 4F 41 44   .MSG.CR.DOWNLOAD
+0BE0- 47 45 54 00 44 4F 57 4E 4C 4F 41 44 53 45 54 01   GET.DOWNLOADSET.
+0BF0- 44 4F 57 4E 4C 4F 41 44 4C 41 42 45 4C 01 53 54   DOWNLOADLABEL.ST
+0C00- 4F 52 45 44 53 45 54 01 53 54 4F 52 45 44 47 45   OREDSET.STOREDGE
+0C10- 54 00 53 54 4F 52 45 44 4C 41 42 45 4C 01 55 53   T.STOREDLABEL.US
+0C20- 45 52 31 4C 41 42 45 4C 01 55 53 45 52 31 53 45   ER1LABEL.USER1SE
+0C30- 54 01 55 53 45 52 31 47 45 54 00 55 53 45 52 32   T.USER1GET.USER2
+0C40- 4C 41 42 45 4C 01 55 53 45 52 32 53 45 54 01 55   LABEL.USER2SET.U
+0C50- 53 45 52 32 47 45 54 00 50 41 55 53 45 01         SER2GET.PAUSE.
+                  *************************************************
+                  *           PLX-DAQ Object Library              *
+                  *                Version 1.0.0                  *
+                  *             Released: 2/8/2007                *
+                  *         Primary Author: Martin Hebel          *
+                  *       Electronic Systems Technologies         *
+                  *   Southern Illinois University Carbondale     *
+                  *            www.siu.edu/~isat/est              *
+                  *                    and                        *
+                  *              www.selmaware.com                *
+                  *                                               *
+                  * Questions? Please post on the Propeller forum *
+                  *       http://forums.parallax.com/forums/      *
+                  *************************************************
+                  *     --- Distribute Freely Unmodified ---      *
+                  *************************************************
+
+This object provides means for interfacing to PLX-DAQ
+The PLX-DAQ Object Library must be created and started.
+Uses Extended_FDSerial available from the Propeller Object Exchange
+and FullDuplexSerial installed with the Propeller tool.
+                   
+CON
+    _clkmode = xtal1 + pll16x
+    _xinfreq = 5_000_000
+
+OBJ                                           
+    PDAQ : "PLX-DAQ"                   
+
+Pub Start
+    PDAQ.start(31,30,0,9600) ' Rx,Tx, Mode, Baud 
+  
+
+Object "PLX-DAQ" Interface:
+
+PUB  Start(RXpin, TXpin, Mode, Baud)
+PUB  Label(stringptr)
+PUB  Data(Value)
+PUB  DataDiv(Value, div)
+PUB  DataText(stringptr)
+PUB  ClearData
+PUB  ResetTimer
+PUB  RowGet
+PUB  RowSet(row)
+PUB  CellSet(Cell, Value)
+PUB  CellSetDiv(Cell, Value, div)
+PUB  CellSetText(Cell, stringPtr)
+PUB  CellGet(Cell)
+PUB  Msg(stringptr)
+PUB  CR
+PUB  DownLoadGet
+PUB  DownLoadSet(value)
+PUB  DownloadLabel(stringptr)
+PUB  StoredSet(value)
+PUB  StoredGet
+PUB  StoredLabel(stringptr)
+PUB  USER1Label(stringptr)
+PUB  USER1Set(value)
+PUB  USER1Get
+PUB  USER2Label(stringptr)
+PUB  USER2Set(value)
+PUB  USER2Get
+PUB  Pause(mS)
+
+Program:  728 Longs
+Variable: 24 Longs
+
+____________________________________
+PUB  Start(RXpin, TXpin, Mode, Baud)
+
+   Start serial driver - starts a cog
+   returns false if no cog available
+  
+   mode bit 0 = invert rx
+   mode bit 1 = invert tx
+   mode bit 2 = open-drain/source tx
+   mode bit 3 = ignore tx echo on rx
+
+   Serial.Start(31,30,0, 9600)
+
+_____________________
+PUB  Label(stringptr)
+
+  Places headings on the columns for rows A-J using up to
+  26 comma-separated labels.
+  PLX-DAQ String: LABEL,label1,label2,...label10
+  Ÿ 
+  ‘ PDAQ.Label(string("label1,label2,etc"))‘
+  œ
+
+________________
+PUB  Data(Value)
+
+  Sends an integer decimal value
+  The Object library allows sending data as values or as text.                      
+  A complete data set must end with a .CR call.                                                                  
+ Ÿ                                 
+ ‘ PDAQ.Data(value1)           ' Value            ‘                                 
+ ‘ PDAQ.DataDiv(Value2,1000)   ' Value/1000       ‘                                 
+ ‘ PDAQ.DataText(string("On"))                    ‘                                 
+ ‘ PDAQ.CR                                        ‘                                 
+ œ                                 
+
+________________________
+PUB  DataDiv(Value, div)
+
+  Sends an integer decimal value divided by a divisor for a decimal point
+  1234,100 will send 12.23
+  
+  The Object library allows sending data as values or as text.                      
+  A complete data set must end with a .CR call.                                                                  
+ Ÿ                                 
+ ‘ PDAQ.Data(value1)           ' Value            ‘                                 
+ ‘ PDAQ.DataDiv(Value2,1000)   ' Value/1000       ‘                                 
+ ‘ PDAQ.DataText(string("On"))                    ‘                                 
+ ‘ PDAQ.CR                                        ‘                                 
+ œ                                 
+
+________________________
+PUB  DataText(stringptr)
+
+  Sends a text string
+  
+  The Object library allows sending data as values or as text.                      
+  A complete data set must end with a .CR call.                                                                  
+ Ÿ                                 
+ ‘ PDAQ.Data(value1)           ' Value            ‘                                 
+ ‘ PDAQ.DataDiv(Value2,1000)   ' Value/1000       ‘                                 
+ ‘ PDAQ.DataText(string("On"))                    ‘                                 
+ ‘ PDAQ.CR                                        ‘                                 
+ œ                                 
+
+______________
+PUB  ClearData
+
+ Clears columns A-J, rows 2 and on. (labels remain). 
+ PLX-DAQ String: CLEARDATA                          
+Ÿ           
+‘ PDAQ.ClearData                         ‘           
+œ           
+
+_______________
+PUB  ResetTimer
+
+ Resets the timer to 0.                        
+ PLX-DAQ String: CLEARDATA                    
+Ÿ     
+‘ PDAQ.ResetTimer                        ‘     
+œ     
+
+___________
+PUB  RowGet
+
+  Requests the last row data went into.            
+  PLX-DAQ String: ROW,GET                         
+ Ÿ        
+ ‘ Row := PDAQ.RowGet                     ‘        
+ œ        
+
+________________
+PUB  RowSet(row)
+
+ Sets the row the next data set will use.  
+ PLX-DAQ String: ROW,SET,2                
+Ÿ 
+‘ PDAQ.RowSet(2)                         ‘ 
+œ 
+
+_________________________
+PUB  CellSet(Cell, Value)
+
+ Sets the specified cell in Excel to the whole value.                                                
+ PLX-DAQ String: CELL,SET,A2,100                               
+ Note that CellSet works only with hex values for columns A to F  
+Ÿ                
+‘ PDAQ.CellSet($B3,100)                          ‘                
+‘ PDAQ.CellSetText($A4,String("Hello"))          ‘                
+‘ PDAQ.CellSetDiv($D4,1234,100)      ' 1234/100  ‘                   Serial.str(string("CELL,SET,"))
+œ                   Serial.hex(Cell,2)
+
+_________________________________
+PUB  CellSetDiv(Cell, Value, div)
+
+ Sets the specified cell in Excel to the decimal point value by defining the divisor.                                                
+ PLX-DAQ String: CELL,SET,A2,12.32                               
+ Note that CellSet works only with hex values for columns A to F  
+Ÿ                
+‘ PDAQ.CellSet($B3,100)                          ‘                
+‘ PDAQ.CellSetText($A4,String("Hello"))          ‘                
+‘ PDAQ.CellSetDiv($D4,1234,100)      ' 1234/100  ‘                   Serial.str(string("CELL,SET,"))
+œ                   Serial.hex(Cell,2)
+
+_________________________________
+PUB  CellSetText(Cell, stringPtr)
+
+ Sets the specified cell in Excel to the text value.                                                
+ PLX-DAQ String: CELL,SET,A2,"Hello"                             
+ Note that CellSet works only with hex values for columns A to F  
+Ÿ                
+‘ PDAQ.CellSet($B3,100)                          ‘                
+‘ PDAQ.CellSetText($A4,String("Hello"))          ‘                
+‘ PDAQ.CellSetDiv($D4,1234,100)      ' 1234/100  ‘                   Serial.str(string("CELL,SET,"))
+œ                   Serial.hex(Cell,2)
+
+__________________
+PUB  CellGet(Cell)
+
+  Gets the specified cell's integer value (no text or decimals) in Excel  
+  to be accepted by the BASIC Stamp                                       
+  PLX-DAQ String: CELLGET,D5                                             
+  Note that CellSet works only with hex values for columns A to F         
+ Ÿ                       
+ ‘ X := PDAQ.CellGet($A3)                         ‘                       
+ œ                       
+
+___________________
+PUB  Msg(stringptr)
+
+  Sets a text message in the PLX-DAQ control          
+  PLX-DAQ String: MSG,hello                           
+ Ÿ    
+ ‘ PDAQ.Msg(string("Hello"))                      ‘    
+ œ    
+
+_______
+PUB  CR
+
+  Sends a carriage return (ASCII 13)
+  PDAQ.CR
+
+________________
+PUB  DownLoadGet
+
+ Returns the value of the DumpData checkbox back to the BASIC Stamp  
+ PLX-DAQ String: DOWNLOAD,GET                                       
+ DumpGet returns a True/False condition                          
+Ÿ                
+‘ IF PDAQ.DownLoadGet == False                   ‘                
+œ                
+
+_______________________
+PUB  DownLoadSet(value)
+
+ Sets the Dump Data check box to checked (true) or unchecked (false) 
+ PLX-DAQ String: DOWNLOAD,SET,0                             
+ DownLoad accepts a true/false                            
+Ÿ        
+‘ PDAQ.DownLoadSet(True)       'sets state       ‘        
+œ        
+
+_____________________________
+PUB  DownloadLabel(stringptr)
+
+ Sets the User1 checkbox in the control to string specified  
+ PLX-DAQ String: DOWNLOAD,LABEL,Check me!                      
+Ÿ           
+‘ PDAQ.DownloadLabel(String("Check me!"))        ‘           
+œ           
+
+_____________________
+PUB  StoredSet(value)
+
+ Sets the Dump Data check box to checked (true) or unchecked (false) 
+ PLX-DAQ String: STORED,SET,0                             
+ Accepts a true/false                            
+Ÿ        
+‘ PDAQ.StoredSet(True)     'sets state           ‘        
+œ        
+
+______________
+PUB  StoredGet
+
+ Returns the value of the DumpData checkbox back to the BASIC Stamp  
+ PLX-DAQ String: STORED,GET                                       
+ Returns a True/False condition                          
+Ÿ                
+‘ IF PDAQ.StoredGet == False                     ‘                
+œ                
+
+___________________________
+PUB  StoredLabel(stringptr)
+
+ Sets the User1 checkbox in the control to string specified  
+ PLX-DAQ String: STORED,LABEL,Check me!                      
+Ÿ           
+‘ PDAQ.StoredLabel(String("Check me!"))          ‘           
+œ           
+
+__________________________
+PUB  USER1Label(stringptr)
+
+ Sets the User1 checkbox in the control to string specified  
+ PLX-DAQ String: USER1,LABEL,Check me!                      
+Ÿ           
+‘ PDAQ.User1Label(String("Check me!"))           ‘           
+œ           
+
+____________________
+PUB  USER1Set(value)
+
+ Sets the USER1 check box to checked  
+ PLX-DAQ String: USER1,SET,0                             
+ User1Set accepts a true/false                            
+Ÿ        
+‘ PDAQ.User1Set(True)      'sets state           ‘        
+œ        
+
+_____________
+PUB  USER1Get
+
+ Returns the value of the USER1 checkbox back 
+ PLX-DAQ String: USER1,GET                                       
+ User1Get returns a True/False condition                          
+Ÿ                
+‘ IF PDAQ.User1Get == False                      ‘                
+œ                
+
+__________________________
+PUB  USER2Label(stringptr)
+
+ Sets the User2 checkbox in the control to string specified  
+ PLX-DAQ String: USER2,LABEL,Check me!                      
+Ÿ           
+‘ PDAQ.User2Label(String("Check me!"))           ‘           
+œ           
+
+____________________
+PUB  USER2Set(value)
+
+ Sets the USER2 check box to checked (1) or unchecked (0) 
+ PLX-DAQ String: USER2,SET,0                             
+ User2Set accepts a true/false                            
+Ÿ        
+‘ PDAQ.User2Set(True)      'sets state           ‘        
+œ        
+
+_____________
+PUB  USER2Get
+
+ Returns the value of the USER2 checkbox back 
+ PLX-DAQ String: USER2,GET                                       
+ User2Get returns a True/False condition                          
+Ÿ                
+‘ IF PDAQ.User2Get == False                      ‘                
+œ                
+
+______________
+PUB  Pause(mS)
+

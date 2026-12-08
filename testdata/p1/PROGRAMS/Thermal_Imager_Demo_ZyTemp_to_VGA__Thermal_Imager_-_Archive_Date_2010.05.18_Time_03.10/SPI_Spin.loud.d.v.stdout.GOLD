@@ -1,0 +1,157 @@
+Compiling...
+SPI_Spin.spin
+Done.
+Program size is 404 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MSBPRE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LSBPRE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: MSBPOST
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: LSBPOST
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: LSBFIRST
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: MSBFIRST
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MASTER
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: SLAVE
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: SETMASTERSLAVE
+TYPE: 53   VALUE: 00000503 (00000004)   NAME: SHIFTOUT
+TYPE: 53   VALUE: 00000404 (00000004)   NAME: SHIFTIN
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: POSTCLOCK
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: PRECLOCK
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: CLOCKDELAY
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CLOCKSTATE
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: MASTERSLAVE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CLOCKDELAY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _CLOCKSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _MASTERSLAVE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLKSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLKSTATE
+
+Distilled longs: 0
+
+OBJ bytes: 543
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 84 01 84 01 07 00 1C 00 00 00 33 00 00 00   ............3...
+0010- 36 00 00 00 85 00 04 00 12 01 04 00 4B 01 04 00   6...........K...
+0020- 68 45 35 C0 3A 01 86 A0 F6 64 F4 39 10 C8 ED 39   hE5.:....d.9...9
+0030- 01 7D E4 41 35 49 32 64 49 32 64 3D D6 1C 48 35   .}.A5I2dI2d=..H5
+0040- FC 0A 0A 44 68 3D B4 68 3D D6 1C 04 3B 68 3D D6   ...Dh=.h=...;h=.
+0050- 18 6C 37 01 FC 0A 14 36 76 41 70 08 0E 36 76 C0   .l7....6vAp..6v.
+0060- 36 E8 64 3D B4 01 68 05 05 09 72 6C 38 05 FC 0A   6.d=..h...rl8...
+0070- 17 37 04 70 ED 76 43 70 08 0E 36 76 C1 36 E8 64   .7.p.vCp..6v.6.d
+0080- 3D B4 01 68 05 05 09 72 32 64 3D D6 18 48 35 FC   =..h...r2d=..H5.
+0090- 0A 0B 44 68 3D B4 68 3D D6 1C 04 80 78 68 3D D6   ..Dh=.h=....xh=.
+00A0- 18 76 18 6C 35 FC 0A 11 70 08 0E 74 36 E3 64 3D   .v.l5...p..t6.d=
+00B0- 92 EA 75 01 68 05 05 09 72 6C 36 FC 0A 1C 70 36   ..u.h...rl6...p6
+00C0- EC 08 11 74 36 E2 64 3D 92 37 24 E3 EA 75 01 68   ...t6.d=.7$..u.h
+00D0- 05 05 09 6F 37 04 70 ED 76 42 6C 37 00 FC 0A 11   ...o7.p.vBl7....
+00E0- 70 08 0E 01 68 05 06 74 36 E3 64 3D 92 EA 75 09   p...h..t6.d=..u.
+00F0- 72 6C 37 21 FC 0A 1C 70 36 EC 08 11 01 68 05 06   rl7!...p6....h..
+0100- 74 36 E2 64 3D 92 37 24 E3 EA 75 09 6F 37 04 70   t6.d=.7$..u.o7.p
+0110- ED 76 42 74 33 32 48 35 FC 0A 14 3F 91 40 EC 23   .vBt32H5...?.@.#
+0120- 64 3D D4 47 3F 91 40 EC 23 64 3D D4 47 04 1F 44   d=.G?.@.#d=.G..D
+0130- 35 FC 0A 0E 64 F3 64 F3 35 1F 64 F3 64 F3 35 1B   5...d.d.5.d.d.5.
+0140- 04 0C 64 F3 64 F3 35 1B 64 F3 64 F3 35 1F 32 48   ..d.d.5.d.d.5.2H
+0150- 35 FC 0A 14 64 3D D4 47 3F 91 40 EC 23 64 3D D4   5...d=.G?.@.#d=.
+0160- 47 3F 91 40 EC 23 04 1F 44 35 FC 0A 0E 64 F3 64   G?.@.#..D5...d.d
+0170- F3 35 1F 64 F3 64 F3 35 1B 04 0C 64 F3 64 F3 35   .5.d.d.5...d.d.5
+0180- 1B 64 F3 64 F3 35 1F 32 AD 4D 53 42 50 52 45 10   .d.d.5.2.MSBPRE.
+0190- 00 00 00 00 4C 53 42 50 52 45 10 01 00 00 00 4D   ....LSBPRE.....M
+01A0- 53 42 50 4F 53 54 10 02 00 00 00 4C 53 42 50 4F   SBPOST.....LSBPO
+01B0- 53 54 10 03 00 00 00 4C 53 42 46 49 52 53 54 10   ST.....LSBFIRST.
+01C0- 04 00 00 00 4D 53 42 46 49 52 53 54 10 05 00 00   ....MSBFIRST....
+01D0- 00 4D 41 53 54 45 52 10 00 00 00 00 53 4C 41 56   .MASTER.....SLAV
+01E0- 45 10 01 00 00 00 53 54 41 52 54 02 53 45 54 4D   E.....START.SETM
+01F0- 41 53 54 45 52 53 4C 41 56 45 01 53 48 49 46 54   ASTERSLAVE.SHIFT
+0200- 4F 55 54 05 53 48 49 46 54 49 4E 04 50 4F 53 54   OUT.SHIFTIN.POST
+0210- 43 4C 4F 43 4B 01 50 52 45 43 4C 4F 43 4B 01      CLOCK.PRECLOCK.
+      
+************************************************
+* Propeller SPI Engine  ... Spin Version  v1.1 *
+* Author: Beau Schwabe                         *
+* Copyright (c) 2009 Parallax                  *
+* See end of file for terms of use.            *
+************************************************
+
+Revision History:
+         V1.0   - original program
+         V1.1   - modified by Pat Daderko (DogP) to allow SPI Master or Slave (not thoroughly tested)
+         
+
+Object "SPI_Spin" Interface:
+
+PUB  start(_ClockDelay, _ClockState)
+PUB  setMasterSlave(_MasterSlave)
+PUB  SHIFTOUT(Dpin, Cpin, Mode, Bits, Value)
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits)
+PUB  PostClock(_Cpin)
+PUB  PreClock(_Cpin)
+
+Program:  97 Longs
+Variable: 3 Longs
+ Used for SHIFTIN routines
+                               
+       =0      =1     =2      =3
+
+ MSBPRE   - Most Significant Bit first ; data is valid before the clock
+ LSBPRE   - Least Significant Bit first ; data is valid before the clock
+ MSBPOST  - Most Significant Bit first ; data is valid after the clock
+ LSBPOST  - Least Significant Bit first ; data is valid after the clock
+ Used for SHIFTOUT routines
+                
+       =4      =5
+
+ LSBFIRST - Least Significant Bit first ; data is valid after the clock
+ MSBFIRST - Most Significant Bit first ; data is valid after the clock
+
+____________________________________
+PUB  start(_ClockDelay, _ClockState)
+
+
+_________________________________
+PUB  setMasterSlave(_MasterSlave)
+
+
+____________________________________________
+PUB  SHIFTOUT(Dpin, Cpin, Mode, Bits, Value)
+
+
+____________________________________
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits)
+
+
+_____________________
+PUB  PostClock(_Cpin)
+
+
+____________________
+PUB  PreClock(_Cpin)
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

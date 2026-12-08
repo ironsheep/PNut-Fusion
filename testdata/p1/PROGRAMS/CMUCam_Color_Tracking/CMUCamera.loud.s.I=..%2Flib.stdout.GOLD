@@ -1,0 +1,19 @@
+PARAM, Start, _rxpin, 0, 0
+PARAM, Start, _txpin, 0, 1
+PARAM, Start, _baudrate, 0, 2
+PUB, Start, 0, 3
+PUB, Stop, 1, 0
+PUB, ProcessCamera, 2, 0
+PUB, SetBinaryMode, 3, 0
+PUB, TrackWindow, 4, 0
+PARAM, TrackColor, rmin, 5, 0
+PARAM, TrackColor, rmax, 5, 1
+PARAM, TrackColor, gmin, 5, 2
+PARAM, TrackColor, gmax, 5, 3
+PARAM, TrackColor, bmin, 5, 4
+PARAM, TrackColor, bmax, 5, 5
+PUB, TrackColor, 5, 6
+PUB, MmxValue, 6, 0
+PUB, MmyValue, 7, 0
+PUB, MconfidenceValue, 8, 0
+PUB, isTracking, 9, 0

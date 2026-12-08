@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+fds1.rxflush
+fds1.rxtime
+fds1.hex
+fds1.bin
+MethodPointer.Dummy
+fds1.rxflush
+fds1.rxtime
+fds1.hex
+fds1.bin
+MethodPointer.Dummy
+test.Func1
+test.Func2
+test.Func3
+---------------
+   13 methods removed
+    0 objects removed
+  216 bytes saved
+--------------------------

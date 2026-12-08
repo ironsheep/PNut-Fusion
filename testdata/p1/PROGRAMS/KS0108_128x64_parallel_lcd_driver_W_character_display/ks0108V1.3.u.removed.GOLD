@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+ks0108V1.3.str
+ks0108V1.3.dec
+ks0108V1.3.hex
+ks0108V1.3.bytein
+ks0108V1.3.byteout
+ks0108V1.3.SetPixel
+ks0108V1.3.ClearPixel
+ks0108V1.3.line
+ks0108V1.3.Box
+ks0108V1.3.Circle
+ks0108V1.3.bin
+ks0108V1.3.writegraphics
+---------------
+   12 methods removed
+    0 objects removed
+  852 bytes saved
+--------------------------

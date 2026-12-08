@@ -1,0 +1,55 @@
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _ON, 1
+CON, _LOW, 0
+CON, _OFF, 0
+CON, _ENABLE, 1
+CON, _DISABLE, 0
+CON, _BufferSetup, 65536
+CON, _EnableChain, 131072
+CON, _UpdateChain, 196608
+CON, _BlankChain, 262144
+CON, _LastByte, 327680
+CON, _Flag_ASMrunning, 2
+CON, Ctr0Shift, 0
+CON, Ctr1Shift, 10
+CON, Ctr2Shift, 20
+CON, Ctr0Mask, 1023
+CON, Ctr1Mask, 1047552
+CON, Ctr2Mask, 1072693248
+CON, DotCor0Mask, 127
+CON, DotCor1Mask, 130048
+CON, DotCor2Mask, 133169152
+CON, ClkModeMask, 384
+CON, AddressMask, 1073741824
+PARAM, start, _CI, 0, 0
+PARAM, start, _SDI, 0, 1
+PARAM, start, _LI, 0, 2
+PARAM, start, _OEI, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0
+PARAM, BufferConfiguration, _a, 2, 0
+PARAM, BufferConfiguration, _b, 2, 1
+PARAM, BufferConfiguration, _c, 2, 2
+PUB, BufferConfiguration, 2, 3
+PARAM, OutputEnable, _a, 3, 0
+PUB, OutputEnable, 3, 1
+PUB, Update, 4, 0
+PUB, Updateandhold, 5, 0
+PUB, Clear, 6, 0
+PARAM, setPixel, _buffer, 7, 0
+PARAM, setPixel, _pixel, 7, 1
+PARAM, setPixel, _Rint, 7, 2
+PARAM, setPixel, _Gint, 7, 3
+PARAM, setPixel, _Bint, 7, 4
+PUB, setPixel, 7, 5
+PARAM, updatePixels, _OnScrnBuffer, 8, 0
+PARAM, updatePixels, _OffScrnBuffer, 8, 1
+PARAM, updatePixels, _size, 8, 2
+PARAM, updatePixels, _clearoffscreen, 8, 3
+PARAM, updatePixels, waitforfinish, 8, 4
+PUB, updatePixels, 8, 5
+PARAM, ClearBuffer, _buffer, 9, 0
+PARAM, ClearBuffer, _size, 9, 1
+PUB, ClearBuffer, 9, 2

@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+PWM1C_PIDEngine.quadratureSpeed
+PWM1C_PIDEngine.PIDEngineStart
+PWM1C_PIDEngine.PIDEngineStop
+---------------
+    3 methods removed
+    0 objects removed
+  160 bytes saved
+--------------------------

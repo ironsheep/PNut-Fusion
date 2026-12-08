@@ -1,0 +1,20 @@
+PARAM, start, clk_pin, 0, 0
+PARAM, start, data_pin, 0, 1
+PARAM, start, slave_address, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PUB, register, 2, 0
+PUB, check, 3, 0
+PARAM, check_reg, index, 4, 0
+PUB, check_reg, 4, 1
+PUB, check_flags, 5, 0
+PARAM, check_flag, index, 6, 0
+PUB, check_flag, 6, 1
+PARAM, clear_flag, index, 7, 0
+PUB, clear_flag, 7, 1
+PARAM, get, index, 8, 0
+PUB, get, 8, 1
+PARAM, put, index, 9, 0
+PARAM, put, data, 9, 1
+PUB, put, 9, 2
+PUB, flush, 10, 0

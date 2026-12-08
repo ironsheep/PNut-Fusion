@@ -1,0 +1,14 @@
+Compiling...
+top.spin
+Done.
+Program size is 16 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+
+Distilled longs: 32768
+
+OBJ bytes: 10
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 00 00 0B 4D 41 49 4E 00                     .....MAIN.

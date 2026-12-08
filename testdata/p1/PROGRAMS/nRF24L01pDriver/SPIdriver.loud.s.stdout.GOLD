@@ -1,0 +1,38 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, clk_freq, 80000000
+CON, mSec, 80000
+CON, uSec, 80
+PARAM, Init, _PINmosi, 0, 0
+PARAM, Init, _PINmiso, 0, 1
+PARAM, Init, _PINclk, 0, 2
+PARAM, Init, _MsbLsb, 0, 3
+PARAM, Init, _Delay, 0, 4
+PARAM, Init, _FrameSize, 0, 5
+PARAM, Init, _Mode, 0, 6
+PUB, Init, 0, 7
+PUB, IsInitialized, 1, 0
+PARAM, ShiftOut, Data, 2, 0
+PARAM, ShiftOut, PINcs, 2, 1
+PUB, ShiftOut, 2, 2
+PARAM, ShiftIn, PINcs, 3, 0
+PUB, ShiftIn, 3, 1
+PARAM, WriteRead, Data, 4, 0
+PARAM, WriteRead, PINcs, 4, 1
+PUB, WriteRead, 4, 2
+PARAM, WriteFrames, Frames, 5, 0
+PARAM, WriteFrames, ptrData, 5, 1
+PARAM, WriteFrames, PINcs, 5, 2
+PUB, WriteFrames, 5, 3
+PARAM, ReadFrames, Frames, 6, 0
+PARAM, ReadFrames, ptrData, 6, 1
+PARAM, ReadFrames, PINcs, 6, 2
+PUB, ReadFrames, 6, 3
+PARAM, SelectChip, PINcs, 7, 0
+PUB, SelectChip, 7, 1
+PARAM, DeselectChip, PINcs, 8, 0
+PUB, DeselectChip, 8, 1
+PARAM, WakeUpChip, PINcs, 9, 0
+PUB, WakeUpChip, 9, 1
+PARAM, Transfer, FRAMEtx, 10, 0
+PUB, Transfer, 10, 1

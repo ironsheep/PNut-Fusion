@@ -1,0 +1,22 @@
+PARAM, Init, pRow, 0, 0
+PARAM, Init, pCol, 0, 1
+PARAM, Init, pWidth, 0, 2
+PARAM, Init, pHeight, 0, 3
+PARAM, Init, pWrap, 0, 4
+PARAM, Init, pTitlePtr, 0, 5
+PARAM, Init, pVgaPtr, 0, 6
+PARAM, Init, pVgaWidth, 0, 7
+PUB, Init, 0, 8
+PARAM, IsIn, pCx, 1, 0
+PARAM, IsIn, pCy, 1, 1
+PUB, IsIn, 1, 2
+PUB, Clear, 2, 0
+PARAM, Print, pTxtPtr, 3, 0
+PARAM, Print, pSize, 3, 1
+PUB, Print, 3, 2
+PUB, Scroll, 4, 0
+PARAM, Title, pTxtPtr, 5, 0
+PUB, Title, 5, 1
+PARAM, set_gzidx, gzidx, 6, 0
+PUB, set_gzidx, 6, 1
+PUB, get_gzidx, 7, 0

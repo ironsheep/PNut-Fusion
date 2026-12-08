@@ -1,0 +1,31 @@
+Unused Method Elimination:
+Unused Methods:
+FourPortSerial.AddPort
+FourPortSerial.Start
+FourPortSerial.getCogID
+FourPortSerial.rxflush
+FourPortSerial.rxcheck
+FourPortSerial.rxtime
+FourPortSerial.rx
+FourPortSerial.tx
+FourPortSerial.txflush
+FourPortSerial.str
+FourPortSerial.strln
+FourPortSerial.dec
+FourPortSerial.decf
+FourPortSerial.decx
+FourPortSerial.decl
+FourPortSerial.hex
+FourPortSerial.ihex
+FourPortSerial.bin
+FourPortSerial.padchar
+FourPortSerial.ibin
+FourPortSerial.putc
+FourPortSerial.newline
+FourPortSerial.cls
+FourPortSerial.getc
+---------------
+   24 methods removed
+    0 objects removed
+  916 bytes saved
+--------------------------

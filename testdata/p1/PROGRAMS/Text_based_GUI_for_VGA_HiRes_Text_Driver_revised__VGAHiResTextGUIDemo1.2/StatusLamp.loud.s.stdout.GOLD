@@ -1,0 +1,17 @@
+PARAM, Init, pRow, 0, 0
+PARAM, Init, pCol, 0, 1
+PARAM, Init, pWidth, 0, 2
+PARAM, Init, pTitlePtr, 0, 3
+PARAM, Init, pVgaPtr, 0, 4
+PARAM, Init, pVgaWidth, 0, 5
+PUB, Init, 0, 6
+PARAM, IsIn, pCx, 1, 0
+PARAM, IsIn, pCy, 1, 1
+PUB, IsIn, 1, 2
+PARAM, Set, pSet, 2, 0
+PARAM, Set, pStr, 2, 1
+PUB, Set, 2, 2
+PUB, GetStatus, 3, 0
+PARAM, set_gzidx, gzidx, 4, 0
+PUB, set_gzidx, 4, 1
+PUB, get_gzidx, 5, 0

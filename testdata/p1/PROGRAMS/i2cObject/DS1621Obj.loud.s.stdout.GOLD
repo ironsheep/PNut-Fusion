@@ -1,0 +1,24 @@
+CON, _ReadTemp, 170
+CON, _AccessTH, 161
+CON, _AccessTL, 162
+CON, _AccessConfig, 172
+CON, _ReadCounter, 168
+CON, _ReadScope, 169
+CON, _StartConvert, 238
+CON, _StopConvert, 34
+CON, _OneShotMode, 1
+PARAM, Init, _deviceAddress, 0, 0
+PARAM, Init, _i2cSDA, 0, 1
+PARAM, Init, _i2cSCL, 0, 2
+PARAM, Init, _driveSCLLine, 0, 3
+PUB, Init, 0, 4
+PUB, start, 1, 0
+PUB, stop, 2, 0
+PUB, isStarted, 3, 0
+PUB, geti2cError, 4, 0
+PARAM, writeConfig, configByte, 5, 0
+PUB, writeConfig, 5, 1
+PUB, startConversion, 6, 0
+PUB, readTempC, 7, 0
+PUB, readConfig, 8, 0
+PUB, readTempF, 9, 0

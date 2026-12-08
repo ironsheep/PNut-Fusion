@@ -1,0 +1,41 @@
+PARAM, Start, scl, 0, 0
+PARAM, Start, clk, 0, 1
+PARAM, Start, reset, 0, 2
+PUB, Start, 0, 3
+PARAM, getblobs, outaddr, 1, 0
+PUB, getblobs, 1, 1
+PARAM, initcam, mode, 2, 0
+PARAM, initcam, settings_addr, 2, 1
+PUB, initcam, 2, 2
+PARAM, getx, data_addr, 3, 0
+PARAM, getx, mode, 3, 1
+PARAM, getx, blob, 3, 2
+PUB, getx, 3, 3
+PARAM, gety, data_addr, 4, 0
+PARAM, gety, mode, 4, 1
+PARAM, gety, blob, 4, 2
+PUB, gety, 4, 3
+PARAM, getsize, data_addr, 5, 0
+PARAM, getsize, mode, 5, 1
+PARAM, getsize, blob, 5, 2
+PUB, getsize, 5, 3
+PARAM, getxmin, data_addr, 6, 0
+PARAM, getxmin, mode, 6, 1
+PARAM, getxmin, blob, 6, 2
+PUB, getxmin, 6, 3
+PARAM, getymin, data_addr, 7, 0
+PARAM, getymin, mode, 7, 1
+PARAM, getymin, blob, 7, 2
+PUB, getymin, 7, 3
+PARAM, getxmax, data_addr, 8, 0
+PARAM, getxmax, mode, 8, 1
+PARAM, getxmax, blob, 8, 2
+PUB, getxmax, 8, 3
+PARAM, getymax, data_addr, 9, 0
+PARAM, getymax, mode, 9, 1
+PARAM, getymax, blob, 9, 2
+PUB, getymax, 9, 3
+PARAM, getintensity, data_addr, 10, 0
+PARAM, getintensity, mode, 10, 1
+PARAM, getintensity, blob, 10, 2
+PUB, getintensity, 10, 3

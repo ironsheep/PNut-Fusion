@@ -1,0 +1,4 @@
+top.spin(5:17) : error : Undefined symbol
+Line:
+        mov     nolabel, #1
+Offending Item: nolabel

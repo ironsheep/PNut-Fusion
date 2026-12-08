@@ -1,0 +1,30 @@
+Unused Method Elimination:
+Unused Methods:
+simple_serial.rx
+simple_serial.tx
+simple_serial.str
+NewHaven_Serial_LCD.finalize
+NewHaven_Serial_LCD.putc
+NewHaven_Serial_LCD.str
+NewHaven_Serial_LCD.dec
+NewHaven_Serial_LCD.hex
+NewHaven_Serial_LCD.bin
+NewHaven_Serial_LCD.cls
+NewHaven_Serial_LCD.home
+NewHaven_Serial_LCD.gotoxy
+NewHaven_Serial_LCD.clrln
+NewHaven_Serial_LCD.cursor
+NewHaven_Serial_LCD.scrollLeft
+NewHaven_Serial_LCD.scrollRight
+NewHaven_Serial_LCD.cursorLeft
+NewHaven_Serial_LCD.cursorRight
+NewHaven_Serial_LCD.displayOff
+NewHaven_Serial_LCD.displayOn
+NewHaven_Serial_LCD.contrast
+NewHaven_Serial_LCD.backLight
+NewHaven_Serial_LCD.Posit
+---------------
+   23 methods removed
+    0 objects removed
+  700 bytes saved
+--------------------------

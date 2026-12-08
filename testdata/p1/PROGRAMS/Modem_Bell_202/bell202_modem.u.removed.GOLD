@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+umath.gt
+umath.le
+bell202_modem.start_bp
+bell202_modem.outstr
+bell202_modem.out
+bell202_modem.waitstr
+bell202_modem.inpstr
+bell202_modem.inp
+bell202_modem.inp0
+bell202_modem.inpchars
+bell202_modem.transmit
+bell202_modem.receive
+bell202_modem.set
+bell202_modem.signal
+---------------
+   14 methods removed
+    0 objects removed
+  588 bytes saved
+--------------------------

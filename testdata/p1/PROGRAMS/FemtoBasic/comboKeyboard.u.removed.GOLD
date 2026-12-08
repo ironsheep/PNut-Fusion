@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+comboKeyboard.present
+comboKeyboard.peekkey
+comboKeyboard.breakTest
+comboKeyboard.breakCode
+comboKeyboard.key
+comboKeyboard.getkey
+comboKeyboard.newkey
+comboKeyboard.gotkey
+comboKeyboard.clearkeys
+comboKeyboard.keystate
+---------------
+   10 methods removed
+    0 objects removed
+  128 bytes saved
+--------------------------

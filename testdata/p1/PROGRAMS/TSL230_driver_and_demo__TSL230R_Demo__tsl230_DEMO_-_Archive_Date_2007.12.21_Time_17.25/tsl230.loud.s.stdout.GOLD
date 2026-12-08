@@ -1,0 +1,12 @@
+CON, _clkmode, 1032
+CON, _XinFREQ, 5000000
+CON, ctrmode, 671088640
+PUB, Stop, 0, 0
+PARAM, Start, inpin, 1, 0
+PARAM, Start, ctrlpinbase, 1, 1
+PARAM, Start, samplefreq, 1, 2
+PARAM, Start, autoscale, 1, 3
+PUB, Start, 1, 4
+PUB, GetSample, 2, 0
+PARAM, SetScale, range, 3, 0
+PUB, SetScale, 3, 1

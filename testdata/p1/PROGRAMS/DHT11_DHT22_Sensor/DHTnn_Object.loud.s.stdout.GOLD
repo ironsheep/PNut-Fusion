@@ -1,0 +1,14 @@
+CON, MAX_SAMPLES, 40
+PARAM, StartDHTnn, devicePin, 0, 0
+PARAM, StartDHTnn, DeviceModel, 0, 1
+PARAM, StartDHTnn, TempPtr, 0, 2
+PARAM, StartDHTnn, HumPtr, 0, 3
+PARAM, StartDHTnn, StatPtr, 0, 4
+PUB, StartDHTnn, 0, 5
+PUB, Stop, 1, 0
+PUB, DHTnn_Read, 2, 0
+PARAM, MeasurementInit, pAPin, 3, 0
+PARAM, MeasurementInit, pMeasuringStatus, 3, 1
+PARAM, MeasurementInit, pMeasurementValues, 3, 2
+PUB, MeasurementInit, 3, 3
+PUB, MeasurementStart, 4, 0

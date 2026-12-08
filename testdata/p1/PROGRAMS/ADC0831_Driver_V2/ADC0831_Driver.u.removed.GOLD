@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+ADC0831_Driver.READ
+ADC0831_Driver.CONVERT
+---------------
+    2 methods removed
+    0 objects removed
+   80 bytes saved
+--------------------------

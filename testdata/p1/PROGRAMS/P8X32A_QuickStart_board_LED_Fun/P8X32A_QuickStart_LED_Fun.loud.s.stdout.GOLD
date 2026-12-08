@@ -1,0 +1,7 @@
+CON, seed, 1
+CON, tap0, 30
+CON, tap1, 31
+CON, leftLED, 16
+CON, rightLED, 23
+CON, delay, 1200000
+PUB, go, 0, 0

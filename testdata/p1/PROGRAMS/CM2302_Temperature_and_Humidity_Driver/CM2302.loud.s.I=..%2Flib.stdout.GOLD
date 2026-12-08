@@ -1,0 +1,6 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PUB, gettempf, 2, 0
+PUB, gettempC, 3, 0

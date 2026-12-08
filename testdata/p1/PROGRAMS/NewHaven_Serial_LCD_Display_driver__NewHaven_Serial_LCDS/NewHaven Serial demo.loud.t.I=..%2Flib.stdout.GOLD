@@ -1,0 +1,5 @@
+NewHaven Serial demo.spin
+|-NewHaven_Serial_LCD.spin
+  |-simple_serial.spin
+|-Extended_FDSerial.spin
+  |-FullDuplexSerial.spin

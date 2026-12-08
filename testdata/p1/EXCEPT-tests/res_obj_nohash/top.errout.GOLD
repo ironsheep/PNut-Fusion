@@ -1,0 +1,4 @@
+top.spin(4:1) : error : Expected "#"
+Line:
+  a = o
+Offending Item: 

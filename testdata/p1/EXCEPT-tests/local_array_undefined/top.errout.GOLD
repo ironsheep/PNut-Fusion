@@ -1,0 +1,4 @@
+top.spin(1:13) : error : Undefined symbol
+Line:
+PUB main | a[nothere]
+Offending Item: nothere

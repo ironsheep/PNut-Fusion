@@ -1,0 +1,184 @@
+Compiling...
+PS2_Controller_Serial_demo.spin
+|-Simple_Numbers.spin
+|-Simple_Serial.spin
+|-PS2_Controller.spin
+Done.
+Program size is 1272 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: DISPLAY
+TYPE: 4F   VALUE: 00000003 (00000000)   NAME: NUM
+TYPE: 4F   VALUE: 00000104 (00000000)   NAME: SERIAL
+TYPE: 4F   VALUE: 00000205 (00000000)   NAME: PS2
+TYPE: 51   VALUE: 00000040 (00000000)   NAME: MAX_LEN
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 00000202 (00000000)   NAME: DECF
+TYPE: 50   VALUE: 00000203 (00000000)   NAME: DECX
+TYPE: 50   VALUE: 00000204 (00000000)   NAME: HEX
+TYPE: 50   VALUE: 00000205 (00000000)   NAME: IHEX
+TYPE: 50   VALUE: 00000206 (00000000)   NAME: BIN
+TYPE: 50   VALUE: 00000207 (00000000)   NAME: IBIN
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: FINALIZE
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: STR
+TYPE: 51   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 51   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 51   VALUE: 00000005 (00000000)   NAME: PULSE_HIGH_US
+TYPE: 51   VALUE: 00000005 (00000000)   NAME: PULSE_LOW_US
+TYPE: 51   VALUE: 00000014 (00000000)   NAME: DELAY_US
+TYPE: 50   VALUE: 00000201 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: GET_DATA1
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: GET_DATA2
+TYPE: 50   VALUE: 00000005 (00000000)   NAME: GET_RIGHTX
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: GET_RIGHTY
+TYPE: 50   VALUE: 00000007 (00000000)   NAME: GET_LEFTX
+TYPE: 50   VALUE: 00000008 (00000000)   NAME: GET_LEFTY
+
+Distilled longs: 0
+
+OBJ bytes: 1300
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 7C 00 E8 04 A4 00 03 03 18 00 00 00 31 00 00 00   |...........1...
+0010- A4 00 00 00 5C 02 44 00 20 03 5C 00 01 37 24 38   ....\.D. .\..7$8
+0020- 1E 39 4B 00 06 04 01 01 35 39 13 88 06 05 01 01   .9K.....59......
+0030- 05 02 04 7B 32 35 C0 37 01 F6 3F 91 EC 23 01 00   ...{25.7..?..#..
+0040- 00 06 05 03 37 02 06 03 05 06 04 05 01 00 00 06   ....7...........
+0050- 05 04 37 02 06 03 05 06 04 05 01 00 00 06 05 05   ..7.............
+0060- 37 01 06 03 02 06 04 05 01 00 00 06 05 06 37 01   7.............7.
+0070- 06 03 02 06 04 05 01 00 00 06 05 07 37 01 06 03   ............7...
+0080- 02 06 04 05 01 00 00 06 05 08 37 01 06 03 02 06   ..........7.....
+0090- 04 05 01 87 80 9C 06 04 05 01 38 0D 06 04 04 32   ..........8....2
+00A0- 20 20 20 20 20 20 20 00 B8 01 0C 00 30 00 00 00          .....0...
+00B0- 3D 00 08 00 7F 00 04 00 D2 00 00 00 E0 00 00 00   =...............
+00C0- F4 00 00 00 02 01 00 00 16 01 00 00 1D 01 08 00   ................
+00D0- 63 01 00 00 96 01 00 00 01 8B 04 37 05 05 08 00   c..........7....
+00E0- 64 05 09 33 32 01 8B 04 37 05 05 08 36 68 E4 37   d..32...7...6h.7
+00F0- 25 E5 69 64 E9 6D 72 18 6C 35 FA 0A 08 72 2E 38   %.id.mr.l5...r.8
+0100- 0A 6E 56 04 73 36 72 44 64 35 F9 0A 02 72 2E 70   .nV.s6rDd5...r.p
+0110- 68 F9 0A 0D 68 70 ED 08 08 37 04 42 AE 99 04 09   h...hp...7.B....
+0120- 78 00 64 05 09 33 32 01 8B 04 37 05 05 08 36 68   x.d..32...7...6h
+0130- E4 38 0A E5 69 64 35 F9 0A 08 66 46 38 2D 42 AE   .8..id5...fF8-B.
+0140- 99 04 3B 3B 9A CA 00 6D 68 38 0A F9 0A 0C 38 0A   ..;;...mh8....8.
+0150- 68 ED 08 06 38 0A 6E 56 09 7A 6C 38 0A F4 66 57   h...8.nV.zl8..fW
+0160- 68 08 13 64 6C F6 38 30 EC 42 AE 99 04 6C 66 57   h..dl.80.B...lfW
+0170- 38 0A 6E 56 09 6D 8B 04 33 32 01 8B 04 37 05 05   8.nV.m..32...7..
+0180- 08 00 64 68 05 0A 33 32 01 8B 04 37 05 05 08 38   ..dh..32...7...8
+0190- 24 42 AE 99 04 00 64 68 05 0A 33 32 01 8B 04 37   $B....dh..32...7
+01A0- 05 05 08 00 64 68 05 0B 33 32 01 8B 04 37 05 05   ....dh..32...7..
+01B0- 08 38 25 42 AE 99 04 00 64 68 05 0B 33 32 64 35   .8%B....dh..32d5
+01C0- 68 18 42 18 32 64 35 F9 0A 08 66 46 38 2D 42 AE   h.B.2d5...fF8-B.
+01D0- 99 04 3B 3B 9A CA 00 69 6E 18 38 0A 08 29 64 68   ..;;...in.8..)dh
+01E0- FE 0A 11 64 68 F6 38 30 EC 42 AE 99 04 68 66 57   ...dh.80.B...hfW
+01F0- 6E 1C 04 0D 6C 68 36 FC F2 0A 06 38 30 42 AE 99   n...lh6....80B..
+0200- 04 38 0A 6A 56 09 57 8B 04 33 32 36 68 E4 37 02   .8.jV.W..326h.7.
+0210- E5 69 37 02 68 ED 37 00 E3 66 43 68 08 1C 35 39   .i7.h.7..fCh..59
+0220- 01 8C 37 01 66 C1 37 23 E8 38 30 38 39 12 38 41   ..7.f.7#.8089.8A
+0230- 38 46 12 0F 42 AE 99 04 09 64 8B 04 33 32 36 68   8F..B....d..326h
+0240- E4 37 04 E5 69 37 04 68 ED 66 43 68 08 0E 36 66   .7..i7.h.fCh..6f
+0250- C1 36 E8 38 30 EC 42 AE 99 04 09 72 8B 04 33 32   .6.80.B....r..32
+0260- C4 00 06 00 18 00 00 00 3C 00 00 00 48 00 04 00   ........<...H...
+0270- 7F 00 04 00 B4 00 00 00 01 05 02 64 34 FA 51 68   ...........d4.Qh
+0280- 34 FA 55 64 37 24 E8 41 68 37 24 E8 45 6C 35 F9   4.Ud7$.Ah7$.El5.
+0290- 49 35 C0 6C E9 F6 4D 50 54 EA 33 32 54 0A 04 44   I5.l..MPT.32T..D
+02A0- 3D D6 18 35 56 80 51 32 50 0A 33 40 3D D6 18 48   =..5V.Q2P.3@=..H
+02B0- 40 F3 E8 40 F3 35 1B 3F 91 4C 36 E2 EC 65 37 02   @..@.5.?.L6..e7.
+02C0- 08 11 4C 66 CC 23 40 3D 92 37 22 E3 60 36 E2 EA   ..Lf.#@=.7".`6..
+02D0- 61 09 6F 64 4C EC 23 60 48 EB 37 27 E8 61 32 54   a.odL.#`H.7'.a2T
+02E0- 0A 31 48 E7 44 3D B4 44 3D D6 1C 64 37 07 EA 37   .1H.D=.D=..d7..7
+02F0- 00 E3 48 EB 65 3F 91 69 38 0A 08 0E 4C 6A CC 23   ..H.e?.i8...Lj.#
+0300- 36 66 C2 36 E8 44 3D B4 09 72 44 40 FC 0A 04 44   6f.6.D=..rD@...D
+0310- 3D D6 18 32 54 0A 0C 64 16 08 08 01 66 AE 80 05   =..2T..d....f...
+0320- 04 09 78 32 C8 01 09 00 5C 01 00 00 97 01 00 00   ..x2....\.......
+0330- A0 01 00 00 A3 01 00 00 A6 01 00 00 AC 01 00 00   ................
+0340- B5 01 00 00 BE 01 00 00 F0 A7 BC A0 53 A8 BC 08   ............S...
+0350- 01 9C FC A0 54 9C BC 2C 4E 9E BC A0 01 9E FC 2C   ....T..,N......,
+0360- 4E A0 BC A0 02 A0 FC 2C 4E A2 BC A0 03 A2 FC 2C   N......,N......,
+0370- F0 A7 BC A0 04 A6 FC 80 53 AC BC 08 F0 A7 BC A0   ........S.......
+0380- 08 A6 FC 80 53 AA BC 08 F0 A7 BC A0 0C A6 FC 80   ....S...........
+0390- 53 AE BC 08 F0 A7 BC A0 10 A6 FC 80 53 B0 BC 08   S...........S...
+03A0- 4F EC BF A0 50 EC BF 68 51 EC BF 68 51 E8 BF 68   O...P..hQ..hQ..h
+03B0- 50 E8 BF 68 F1 A5 BC A0 58 A4 BC 80 56 A4 BC F8   P..h....X...V...
+03C0- 50 E8 BF 6C F1 A5 BC A0 57 A4 BC 80 55 A4 BC F8   P..l....W...U...
+03D0- 01 B4 FC A0 3E 9A FC 5C 42 B4 FC A0 3E 9A FC 5C   ....>..\B...>..\
+03E0- 00 B4 FC A0 3E 9A FC 5C 00 B4 FC A0 3E 9A FC 5C   ....>..\....>..\
+03F0- 00 B4 FC A0 3E 9A FC 5C 5B B8 BC A0 00 B4 FC A0   ....>..\[.......
+0400- 3E 9A FC 5C 00 B4 FC A0 3E 9A FC 5C 00 B4 FC A0   >..\....>..\....
+0410- 3E 9A FC 5C 00 B4 FC A0 3E 9A FC 5C 5B BA BC A0   >..\....>..\[...
+0420- 50 E8 BF 68 F0 A7 BC A0 14 A6 FC 80 53 B8 3C 08   P..h........S.<.
+0430- F0 A7 BC A0 18 A6 FC 80 53 BA 3C 08 1B 00 7C 5C   ........S.<...|\
+0440- 08 A6 FC A0 F1 A5 BC A0 57 A4 BC 80 55 A4 BC F8   ........W...U...
+0450- 01 B4 7C 61 4F E8 BF 70 01 B4 FC 20 51 E8 BF 6C   ..|aO..p... Q..l
+0460- 56 A4 BC F8 51 E8 BF 68 F2 9D 3C 61 F1 B3 BC A0   V...Q..h..<a....
+0470- 01 B6 FC 30 55 A4 BC F8 42 A6 FC E4 00 00 7C 5C   ...0U...B.....|\
+0480- 64 41 38 05 35 C0 3A 0F 42 40 F6 F4 45 38 05 35   dA8.5.:.B@..E8.5
+0490- C0 3A 0F 42 40 F6 F4 49 38 14 35 C0 3A 0F 42 40   .:.B@..I8.5.:.B@
+04A0- F6 F4 4D 68 35 C0 3A 0F 42 40 F6 F4 51 01 05 02   ..Mh5.:.B@..Q...
+04B0- 34 C7 24 43 28 36 EC 5D 5C 61 32 5C 0A 05 5E 98   4.$C(6.]\a2\..^.
+04C0- 36 ED 21 32 54 33 32 58 33 32 58 37 27 E8 33 32   6.!2T32X32X7'.32
+04D0- 58 37 02 E2 37 27 E8 33 32 58 37 03 E2 37 27 E8   X7..7'.32X7..7'.
+04E0- 33 32 58 38 18 E2 37 27 E8 33 32 00 66 5F 43 4C   32X8..7'.32.f_CL
+04F0- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+0500- 45 51 10 40 4B 4C 00 4D 41 49 4E 00 44 49 53 50   EQ.@KL.MAIN.DISP
+0510- 4C 41 59 00                                       LAY.
+  Play Station 2 Controller driver demo v1.1
+
+  Author: Juan Carlos Orozco
+  Copyright 2007 Juan Carlos Orozco ACELAB LLC
+  http://www.acelab.com
+  Industrial Automation
+
+  License: See end of file for terms of use.
+
+  Program to test PS2_Controller object
+  Use a terminal with 19200N1 settings to see live data from Controller.
+
+  Use the Sony Playstation Controller Cable (adapter) from LynxMotion
+  http://www.lynxmotion.com/Product.aspx?productID=73&CategoryID=
+
+  Connect DAT, CMD, SEL, CLK signals to four consecutive pins of the propeller
+  DAT should be the lowest pin. Use this pin when calling Start(first_pin)
+  DAT (Brown), CMD (Orange), SEL (Blue) and CLK (Black or White) 
+  Use a 1K resistor from Propeller output to each controller pin.
+  Use a 10K pullup to 5V for DAT pin. 
+
+  Conect Power 5V (Yellow) and Gnd (Red covered with black)
+
+Object "PS2_Controller_Serial_demo" Interface:
+
+PUB  Main
+PUB  Display
+
+Program:  314 Longs
+Variable: 31 Longs
+
+_________
+PUB  Main
+
+
+____________
+PUB  Display
+
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

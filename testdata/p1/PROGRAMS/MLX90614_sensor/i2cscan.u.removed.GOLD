@@ -1,0 +1,27 @@
+Unused Method Elimination:
+Unused Methods:
+pcFullDuplexSerial4FC.Init
+pcFullDuplexSerial4FC.AddPort
+pcFullDuplexSerial4FC.Start
+pcFullDuplexSerial4FC.Stop
+pcFullDuplexSerial4FC.ReInit
+pcFullDuplexSerial4FC.getCogID
+pcFullDuplexSerial4FC.rxflush
+pcFullDuplexSerial4FC.rxtime
+pcFullDuplexSerial4FC.txflush
+pcFullDuplexSerial4FC.decf
+pcFullDuplexSerial4FC.decx
+pcFullDuplexSerial4FC.hex
+pcFullDuplexSerial4FC.ihex
+pcFullDuplexSerial4FC.padchar
+pcFullDuplexSerial4FC.ibin
+pcFullDuplexSerial4FC.newline
+pcFullDuplexSerial4FC.cls
+pcFullDuplexSerial4FC.getc
+pcFullDuplexSerial4FC.getcodeptr
+pcFullDuplexSerial4FC.getcodesize
+---------------
+   20 methods removed
+    0 objects removed
+  664 bytes saved
+--------------------------

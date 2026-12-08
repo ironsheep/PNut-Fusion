@@ -1,0 +1,4 @@
+top.spin(2:8) : error : Constant exceeds 32 bits
+Line:
+  a = @99999999999
+Offending Item: 99999999999

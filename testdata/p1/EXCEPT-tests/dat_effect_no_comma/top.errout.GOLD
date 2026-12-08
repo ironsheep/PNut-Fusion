@@ -1,0 +1,4 @@
+top.spin(5:25) : error : Expected "," or end of line
+Line:
+        mov     a, b wz wc
+Offending Item: wc

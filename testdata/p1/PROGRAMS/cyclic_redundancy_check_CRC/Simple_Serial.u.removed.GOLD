@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+Simple_Serial.rx
+Simple_Serial.tx
+Simple_Serial.dec
+Simple_Serial.str
+Simple_Serial.str_Delay
+---------------
+    5 methods removed
+    0 objects removed
+  232 bytes saved
+--------------------------

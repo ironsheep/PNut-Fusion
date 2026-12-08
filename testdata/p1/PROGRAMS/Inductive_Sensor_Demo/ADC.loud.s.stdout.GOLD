@@ -1,0 +1,4 @@
+CON, SDF, 6
+CON, SDI, 7
+PARAM, SigmaDelta, sample, 0, 0
+PUB, SigmaDelta, 0, 1

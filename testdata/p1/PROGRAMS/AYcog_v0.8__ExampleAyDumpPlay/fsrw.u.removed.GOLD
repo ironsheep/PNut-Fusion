@@ -1,0 +1,38 @@
+Unused Method Elimination:
+Unused Methods:
+mb_spi.get_log_pointer
+mb_spi.start
+mb_spi.writeblock
+mb_spi.get_seconds
+mb_spi.get_milliseconds
+fsrw.mount
+fsrw.unmount
+fsrw.pflush
+fsrw.pclose
+fsrw.popen
+fsrw.pread
+fsrw.pgetc
+fsrw.opendir
+fsrw.nextfile
+fsrw.writeblock2
+fsrw.flushifdirty
+fsrw.readblockc
+fsrw.brclust
+fsrw.brwword
+fsrw.brwlong
+fsrw.brwclust
+fsrw.readbytec
+fsrw.readfat
+fsrw.followchain
+fsrw.nextcluster
+fsrw.freeclusters
+fsrw.datablock
+fsrw.uc
+fsrw.pflushbuf
+fsrw.pfillbuf
+fsrw.pdate
+---------------
+   31 methods removed
+    0 objects removed
+ 1908 bytes saved
+--------------------------

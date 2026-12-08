@@ -1,0 +1,9 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, GPS_PIN, 1
+CON, BAUD, 4800
+PUB, start, 0, 0
+PARAM, fDecStr, value, 1, 0
+PARAM, fDecStr, divider, 1, 1
+PARAM, fDecStr, places, 1, 2
+PUB, fDecStr, 1, 3

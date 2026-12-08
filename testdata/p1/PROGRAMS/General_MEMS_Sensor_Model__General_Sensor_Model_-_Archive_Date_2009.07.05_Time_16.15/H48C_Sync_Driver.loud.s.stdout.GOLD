@@ -1,0 +1,41 @@
+CON, _INIT, 1
+CON, _READ_ACC, 2
+CON, _READ_AX, 3
+CON, _READ_AY, 4
+CON, _READ_AZ, 5
+CON, _READ_VR, 6
+CON, _DWELL_ON, 7
+CON, _DWELL_OFF, 8
+CON, _NCO_MODE, 268435456
+PARAM, StartCOG, cS_Pin, 0, 0
+PARAM, StartCOG, dIO_Pin, 0, 1
+PARAM, StartCOG, cLK_Pin, 0, 2
+PARAM, StartCOG, dWL_Pin, 0, 3
+PARAM, StartCOG, addrCogID_, 0, 4
+PUB, StartCOG, 0, 5
+PUB, StopCOG, 1, 0
+PARAM, Read_Acceleration, aX_, 2, 0
+PARAM, Read_Acceleration, aY_, 2, 1
+PARAM, Read_Acceleration, aZ_, 2, 2
+PARAM, Read_Acceleration, t_, 2, 3
+PUB, Read_Acceleration, 2, 4
+PARAM, Read_Single_Shot_A_X, aX_, 3, 0
+PUB, Read_Single_Shot_A_X, 3, 1
+PARAM, Read_Single_Shot_A_Y, aY_, 4, 0
+PUB, Read_Single_Shot_A_Y, 4, 1
+PARAM, Read_Single_Shot_A_Z, aZ_, 5, 0
+PUB, Read_Single_Shot_A_Z, 5, 1
+PARAM, Read_Single_Shot_V_Ref, vR_, 6, 0
+PUB, Read_Single_Shot_V_Ref, 6, 1
+PARAM, Dwell_Clock_On, pin, 7, 0
+PARAM, Dwell_Clock_On, freq, 7, 1
+PUB, Dwell_Clock_On, 7, 2
+PARAM, Dwell_Clock_Off, pin, 8, 0
+PUB, Dwell_Clock_Off, 8, 1
+PUB, Dwell_Mode_On, 9, 0
+PUB, Dwell_Mode_Off, 10, 0
+PARAM, Dwell_Acceleration, aX_, 11, 0
+PARAM, Dwell_Acceleration, aY_, 11, 1
+PARAM, Dwell_Acceleration, aZ_, 11, 2
+PARAM, Dwell_Acceleration, t_, 11, 3
+PUB, Dwell_Acceleration, 11, 4

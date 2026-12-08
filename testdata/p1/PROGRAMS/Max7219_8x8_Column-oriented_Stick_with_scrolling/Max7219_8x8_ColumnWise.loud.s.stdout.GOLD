@@ -1,0 +1,24 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, ModBit, 0
+CON, ColBit, 1
+CON, BitBit, 2
+PARAM, start, CS, 0, 0
+PARAM, start, Clk, 0, 1
+PARAM, start, D, 0, 2
+PARAM, start, NMax, 0, 3
+PARAM, start, Cf, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0
+PARAM, WriteMessage, MyPoint, 2, 0
+PARAM, WriteMessage, BAdrs, 2, 1
+PUB, WriteMessage, 2, 2
+PARAM, writeChar, TheChar, 3, 0
+PARAM, writeChar, MyBuff, 3, 1
+PUB, writeChar, 3, 2
+PARAM, WriteArray, whence, 4, 0
+PUB, WriteArray, 4, 1
+PARAM, SetDelay, val, 5, 0
+PUB, SetDelay, 5, 1
+PARAM, SetBright, val, 6, 0
+PUB, SetBright, 6, 1

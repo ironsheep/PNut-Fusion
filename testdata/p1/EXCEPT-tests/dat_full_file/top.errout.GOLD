@@ -1,0 +1,4 @@
+top.spin(6:17) : error : Object exceeds 128k (before distilling)
+Line:
+        file    "twenty.bin"
+Offending Item: "twenty.bin"

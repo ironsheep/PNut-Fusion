@@ -1,0 +1,26 @@
+Unused Method Elimination:
+Unused Methods:
+MCP2515-SPI Engine.GetReceiveStatus
+Queue.DidOverflow
+Queue.DidUnderflow
+Queue.GetQueueState
+Queue.GetAddrOfQueueVars
+MCP2515-Example.GetTxBufferPtr
+MCP2515-Example.ClearCounters
+MCP2515-Example.GetCounters
+MCP2515-Example.OpenChannel
+MCP2515-Example.CloseChannel
+MCP2515-Example.SetCanRate
+MCP2515-Example.WriteRegister
+MCP2515-Example.SendPacket
+MCP2515-Example.IsReceiveQueueEmpty
+MCP2515-Example.ReceivePacket
+MCP2515-Example.Stop
+MCP2515-Example.GetInterruptStatuses
+MCP2515-Example.Fmt2Mcp
+MCP2515-Example.Fmt2intrnl
+---------------
+   19 methods removed
+    0 objects removed
+  768 bytes saved
+--------------------------

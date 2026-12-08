@@ -1,0 +1,128 @@
+CON, CTL_CLKSTOP, 128
+CON, CTL_LCHCNT, 64
+CON, CTL_32KHZ, 0
+CON, CTL_50HZ, 16
+CON, CTL_EVTCNT, 32
+CON, CTL_MASK, 8
+CON, CTL_ALMEN, 4
+CON, REG_CTL, 0
+CON, REG_HSECS, 1
+CON, REG_SECS, 2
+CON, REG_MINS, 3
+CON, REG_HRS, 4
+CON, REG_DATE, 5
+CON, REG_MNTH, 6
+CON, REG_TIMER, 7
+CON, REG_ALCTL, 8
+CON, REG_ALSEC, 10
+CON, REG_ALMIN, 11
+CON, REG_ALHRS, 12
+CON, REG_ALDTE, 13
+CON, REG_ALMTH, 14
+CON, REG_ALTMR, 15
+CON, REG_YR_MSB, 16
+CON, REG_YR_LSB, 17
+CON, REG_FRSTR, 18
+CON, REG_FREND, 255
+CON, MSK_HOURS, 63
+CON, MSK_DATE, 63
+CON, MSK_MONTH, 31
+CON, MSK_YEAR, 192
+CON, MSK_DOW, 224
+CON, Sunday, 1
+CON, Monday, 2
+CON, Tuesday, 3
+CON, Wednesday, 4
+CON, Thursday, 5
+CON, Friday, 6
+CON, Saturday, 7
+CON, January, 1
+CON, February, 2
+CON, March, 3
+CON, April, 4
+CON, May, 5
+CON, June, 6
+CON, July, 7
+CON, August, 8
+CON, September, 9
+CON, October, 10
+CON, November, 11
+CON, December, 12
+PARAM, Init, scl, 0, 0
+PARAM, Init, sda, 0, 1
+PARAM, Init, int, 0, 2
+PARAM, Init, adr, 0, 3
+PUB, Init, 0, 4
+PUB, Finalize, 1, 0
+PARAM, SetControlReg, val, 2, 0
+PUB, SetControlReg, 2, 1
+PUB, GetControlReg, 3, 0
+PUB, StopClock, 4, 0
+PUB, RunClock, 5, 0
+PUB, MaskOutputs, 6, 0
+PUB, NoMaskOutputs, 7, 0
+PUB, LatchCount, 8, 0
+PUB, UnlatchCount, 9, 0
+PARAM, GetAlarmReg, reg, 10, 0
+PUB, GetAlarmReg, 10, 1
+PARAM, SetAlarmReg, reg, 11, 0
+PARAM, SetAlarmReg, val, 11, 1
+PUB, SetAlarmReg, 11, 2
+PUB, GetRunningSecs, 12, 0
+PUB, GetRunningMins, 13, 0
+PUB, GetRunningHrs, 14, 0
+PUB, GetRunningDays, 15, 0
+PARAM, GetFullTime, hsecs, 16, 0
+PARAM, GetFullTime, seconds, 16, 1
+PARAM, GetFullTime, minutes, 16, 2
+PARAM, GetFullTime, hours, 16, 3
+PUB, GetFullTime, 16, 4
+PARAM, GetFullTimeTwelve, hsecs, 17, 0
+PARAM, GetFullTimeTwelve, seconds, 17, 1
+PARAM, GetFullTimeTwelve, minutes, 17, 2
+PARAM, GetFullTimeTwelve, hours, 17, 3
+PARAM, GetFullTimeTwelve, pm, 17, 4
+PUB, GetFullTimeTwelve, 17, 5
+PARAM, GetFullDate, date, 18, 0
+PARAM, GetFullDate, month, 18, 1
+PARAM, GetFullDate, ryear, 18, 2
+PARAM, GetFullDate, dow, 18, 3
+PARAM, GetFullDate, year, 18, 4
+PUB, GetFullDate, 18, 5
+PUB, GetSeconds, 19, 0
+PUB, GetMinutes, 20, 0
+PUB, GetHours, 21, 0
+PUB, GetHoursTwelve, 22, 0
+PUB, GetAMPM, 23, 0
+PUB, GetDOW, 24, 0
+PUB, GetDate, 25, 0
+PUB, GetMonth, 26, 0
+PUB, GetYearRaw, 27, 0
+PUB, GetYear, 28, 0
+PARAM, GetFreeRam, adr, 29, 0
+PUB, GetFreeRam, 29, 1
+PARAM, BurstGetFreeRam, adr, 30, 0
+PARAM, BurstGetFreeRam, count, 30, 1
+PARAM, BurstGetFreeRam, buff, 30, 2
+PUB, BurstGetFreeRam, 30, 3
+PARAM, SetSeconds, seconds, 31, 0
+PUB, SetSeconds, 31, 1
+PARAM, SetMinutes, minutes, 32, 0
+PUB, SetMinutes, 32, 1
+PARAM, SetHours, hours, 33, 0
+PUB, SetHours, 33, 1
+PARAM, SetDOW, day, 34, 0
+PUB, SetDOW, 34, 1
+PARAM, SetDate, date, 35, 0
+PUB, SetDate, 35, 1
+PARAM, SetMonth, month, 36, 0
+PUB, SetMonth, 36, 1
+PARAM, SetYear, year, 37, 0
+PUB, SetYear, 37, 1
+PARAM, SetYearRaw, year, 38, 0
+PUB, SetYearRaw, 38, 1
+PUB, CorrectYear, 39, 0
+PARAM, SetFreeRam, adr, 40, 0
+PARAM, SetFreeRam, value, 40, 1
+PUB, SetFreeRam, 40, 2
+PUB, DevicePresent, 41, 0

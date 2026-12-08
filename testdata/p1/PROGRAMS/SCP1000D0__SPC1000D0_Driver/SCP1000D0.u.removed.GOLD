@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+SCP1000D0.getSample
+SCP1000D0.getChipVersion
+SCP1000D0.getOPStatus
+SCP1000D0.getASICStatus
+SCP1000D0.getDRDY
+SCP1000D0.reciveWord
+SCP1000D0.reciveByte
+---------------
+    7 methods removed
+    0 objects removed
+  196 bytes saved
+--------------------------

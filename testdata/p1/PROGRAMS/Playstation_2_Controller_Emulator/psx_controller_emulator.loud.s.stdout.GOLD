@@ -1,0 +1,49 @@
+CON, PIN_DAT, 0
+CON, PIN_CMD, 1
+CON, PIN_SEL, 2
+CON, PIN_CLK, 3
+CON, PIN_ACK, 4
+CON, STATE_BUFFER_LEN, 18
+CON, NUM_STATE_BUFFERS, 4
+CON, ACTUATOR_BUFFER_LEN, 2
+CON, NUM_ACTUATOR_BUFFERS, 4
+CON, ACK_DELAY_US, 8
+CON, ACK_WIDTH_US, 3
+CON, LED_FADE_RATE, 6
+CON, STARTUP_DELAY_MS, 200
+CON, PADDING_BYTE, 90
+CON, DIGITAL_MODE, 64
+CON, ANALOG_MODE, 112
+CON, ESCAPE_MODE, 240
+CON, MODE_MASK, 240
+CON, REPLY_LEN_ESCAPE, 3
+CON, REPLY_LEN_DIGITAL, 1
+CON, REPLY_LEN_ANALOG, 3
+CON, RESULT_FORMAT_ESCAPE, 63
+CON, RESULT_FORMAT_DIGITAL, 3
+CON, RESULT_FORMAT_ANALOG, 63
+CON, CONTROLLER_ANALOG, 33554945
+CON, CONTROLLER_DUAL_SHOCK, 33554947
+CON, _base_pin, 0
+CON, _ack_delay_ticks, 4
+CON, _ack_width_ticks, 8
+CON, _controller, 12
+CON, _startup_cnt, 16
+CON, _led_pin, 20
+CON, _actuator_ptr_list, 24
+CON, _state_ptr_list, 40
+PARAM, start, basepin, 0, 0
+PARAM, start, ledpin, 0, 1
+PARAM, start, controller_type, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PARAM, set_controller_type, controller_type, 2, 0
+PUB, set_controller_type, 2, 1
+PARAM, add_actuator_buffer, buffer, 3, 0
+PUB, add_actuator_buffer, 3, 1
+PARAM, add_state_buffer, buffer, 4, 0
+PUB, add_state_buffer, 4, 1
+PARAM, remove_actuator_buffer, buffer, 5, 0
+PUB, remove_actuator_buffer, 5, 1
+PARAM, remove_state_buffer, buffer, 6, 0
+PUB, remove_state_buffer, 6, 1

@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+Simple_Numbers.dec
+Simple_Numbers.decx
+Simple_Numbers.hex
+Simple_Numbers.bin
+Simple_Numbers.ibin
+Simple_Numbers.binstr
+Simple_Serial.rx
+---------------
+    7 methods removed
+    0 objects removed
+  256 bytes saved
+--------------------------

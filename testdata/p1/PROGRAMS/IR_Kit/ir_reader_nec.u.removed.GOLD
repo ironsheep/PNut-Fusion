@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+ir_reader_nec.fifo_get
+ir_reader_nec.fifo_get_lastvalid
+ir_reader_nec.fifo_debug
+---------------
+    3 methods removed
+    0 objects removed
+   72 bytes saved
+--------------------------

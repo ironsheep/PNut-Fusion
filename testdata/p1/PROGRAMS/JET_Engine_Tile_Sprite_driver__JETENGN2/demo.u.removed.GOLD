@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+JET_v02_rendering.Return_Address
+Keyboard.present
+Keyboard.getkey
+Keyboard.newkey
+Keyboard.gotkey
+Keyboard.clearkeys
+Retronitus.playSoundEffect
+Retronitus.muteChannel
+---------------
+    8 methods removed
+    0 objects removed
+   76 bytes saved
+--------------------------

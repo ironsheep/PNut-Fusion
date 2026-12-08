@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+Timer_plus_countdown.start_down
+Timer_plus_countdown.set
+Timer_plus_countdown.run
+Timer_plus_countdown.rdReg
+Timer_plus_countdown.wrReg
+Timer_plus_countdown.showTimer
+---------------
+    6 methods removed
+    0 objects removed
+  300 bytes saved
+--------------------------

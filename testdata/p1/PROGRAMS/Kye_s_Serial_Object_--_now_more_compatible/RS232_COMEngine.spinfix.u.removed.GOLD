@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+RS232_COMEngine.rxfull
+RS232_COMEngine.rxflush
+RS232_COMEngine.tx
+RS232_COMEngine.str
+RS232_COMEngine.rxcheck
+RS232_COMEngine.rxtime
+RS232_COMEngine.start
+RS232_COMEngine.init
+RS232_COMEngine.stop
+RS232_COMEngine.hex
+RS232_COMEngine.bin
+RS232_COMEngine.dec
+---------------
+   12 methods removed
+    0 objects removed
+  388 bytes saved
+--------------------------

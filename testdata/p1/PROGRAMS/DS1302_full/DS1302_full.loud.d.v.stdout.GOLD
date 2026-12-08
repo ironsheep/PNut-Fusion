@@ -1,0 +1,285 @@
+Compiling...
+DS1302_full.spin
+Done.
+Program size is 536 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CLOCK
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: RAM
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: SEC
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: MI
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: HR
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: DAY
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: MO
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: DOW
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: YR
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: CTRL
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: TC
+TYPE: 43   VALUE: 0000001F (00000000)   NAME: BURST
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: W
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: R
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: COMMAND
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: CONFIG
+TYPE: 53   VALUE: 00000704 (00000004)   NAME: SETDATETIME
+TYPE: 53   VALUE: 00000405 (00000004)   NAME: READDATE
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: READTIME
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: READ
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: WRITE
+TYPE: 53   VALUE: 00000309 (00000004)   NAME: WRITEN
+TYPE: 53   VALUE: 0000030A (00000004)   NAME: READN
+TYPE: 53   VALUE: 0000000B (00000005)   NAME: READBYTE
+TYPE: 53   VALUE: 0000010C (00000005)   NAME: WRITEBYTE
+TYPE: 53   VALUE: 0000010D (00000005)   NAME: BIN2BCD
+TYPE: 53   VALUE: 0000010E (00000005)   NAME: BCD2BIN
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: CLK
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: IO
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: CE
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: DATAR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLOCK_OR_RAM
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: REGISTER
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: R_OR_W
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INCLK
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: INIO
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: INCE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _MTH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _DAY
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _YEAR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _DOW
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _HR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: _MIN
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: _SEC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _DAY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _MTH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _YEAR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _DOW
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _HR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _MIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _SEC
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: TMP1
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TMP2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATAPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATAPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATAIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATAIN
+
+Distilled longs: 0
+
+OBJ bytes: 707
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 08 02 08 02 0F 00 3C 00 00 00 4D 00 00 00   ........<...M...
+0010- 6B 00 00 00 AE 00 00 00 EB 00 00 00 14 01 08 00   k...............
+0020- 33 01 04 00 4D 01 00 00 60 01 04 00 7C 01 04 00   3...M...`...|...
+0030- 9F 01 04 00 C2 01 04 00 E2 01 04 00 F4 01 00 00   ................
+0040- 36 37 22 E3 64 38 06 E3 EC 68 36 E3 EC 6C EC 33   67".d8...h6..l.3
+0050- 32 64 89 00 68 89 01 6C 89 02 88 02 3D D6 1C 88   2d..h..l....=...
+0060- 02 3D D4 18 88 00 3D D6 1C 88 00 3D D4 18 32 01   .=....=....=..2.
+0070- 00 35 37 22 35 05 01 35 05 08 01 00 35 35 35 05   .57"5..5....555.
+0080- 01 00 00 35 35 36 05 01 05 07 37 26 E8 05 08 01   ...556....7&....
+0090- 00 35 37 00 35 05 01 00 00 35 37 00 36 05 01 05   .57.5....57.6...
+00A0- 07 37 26 E8 05 08 01 00 35 37 02 35 05 01 35 05   .7&.....57.5..5.
+00B0- 08 32 01 38 8C 00 6C 05 0D 05 08 01 38 8A 70 05   .2.8..l.....8.p.
+00C0- 08 01 38 88 00 64 05 0D 05 08 01 38 86 00 68 05   ..8..d.....8..h.
+00D0- 0D 05 08 01 38 84 00 74 05 0D 05 08 01 38 82 00   ....8..t.....8..
+00E0- 78 05 0D 05 08 01 37 06 00 7C 05 0D 05 08 32 00   x.....7..|....2.
+00F0- 00 38 8D 05 07 05 0E 6C 81 00 00 38 89 05 07 05   .8.....l...8....
+0100- 0E 68 81 00 00 38 87 05 07 05 0E 64 81 00 00 38   .h...8.....d...8
+0110- 8B 05 07 05 0E 70 81 32 00 00 38 85 05 07 05 0E   .....p.2..8.....
+0120- 64 81 00 00 38 83 05 07 05 0E 68 81 00 00 38 81   d...8.....h...8.
+0130- 05 07 05 0E 6C 81 32 88 02 3D D4 1C 01 64 05 0C   ....l.2..=...d..
+0140- 88 01 3D D6 18 01 05 0B 88 02 3D D4 18 88 03 33   ..=.......=....3
+0150- 32 88 02 3D D4 1C 01 64 05 0C 01 68 05 0C 88 02   2..=...d...h....
+0160- 3D D4 18 32 88 02 3D D4 1C 01 64 05 0C 35 71 01   =..2..=...d..5q.
+0170- 68 70 90 05 0C 35 6C 72 02 75 88 02 3D D4 18 32   hp...5lr.u..=..2
+0180- 88 02 3D D4 1C 01 64 05 0C 88 01 3D D6 18 35 71   ..=...d....=..5q
+0190- 01 05 0B 88 03 68 70 91 35 6C 72 02 73 88 02 3D   .....hp.5lr.s..=
+01A0- D4 18 32 8A 03 18 35 65 88 01 3D 92 36 FC 0A 05   ..2...5e..=.6...
+01B0- 64 F3 8A 03 4A 88 00 3D D4 1C 88 00 3D D4 18 35   d...J..=....=..5
+01C0- 37 22 66 02 63 32 88 01 3D D6 1C 35 69 64 88 01   7"f.c2..=..5id..
+01D0- 3D B4 88 00 3D D4 1C 36 66 42 88 00 3D D4 18 35   =...=..6fB..=..5
+01E0- 37 22 6A 02 68 32 64 38 0A F6 69 64 68 38 0A F4   7"j.h2d8..idh8..
+01F0- ED 68 37 01 E3 EC 61 32 64 37 23 E8 64 37 01 E2   .h7...a2d7#.d7..
+0200- 37 23 E8 38 0A F4 EC 61 32 00 00 00 75 43 4C 4F   7#.8...a2...uCLO
+0210- 43 4B 10 00 00 00 00 52 41 4D 10 01 00 00 00 53   CK.....RAM.....S
+0220- 45 43 10 00 00 00 00 4D 49 10 01 00 00 00 48 52   EC.....MI.....HR
+0230- 10 02 00 00 00 44 41 59 10 03 00 00 00 4D 4F 10   .....DAY.....MO.
+0240- 04 00 00 00 44 4F 57 10 05 00 00 00 59 52 10 06   ....DOW.....YR..
+0250- 00 00 00 43 54 52 4C 10 07 00 00 00 54 43 10 08   ...CTRL.....TC..
+0260- 00 00 00 42 55 52 53 54 10 1F 00 00 00 57 10 00   ...BURST.....W..
+0270- 00 00 00 52 10 01 00 00 00 43 4F 4D 4D 41 4E 44   ...R.....COMMAND
+0280- 03 49 4E 49 54 03 43 4F 4E 46 49 47 00 53 45 54   .INIT.CONFIG.SET
+0290- 44 41 54 45 54 49 4D 45 07 52 45 41 44 44 41 54   DATETIME.READDAT
+02A0- 45 04 52 45 41 44 54 49 4D 45 03 52 45 41 44 01   E.READTIME.READ.
+02B0- 57 52 49 54 45 02 57 52 49 54 45 4E 03 52 45 41   WRITE.WRITEN.REA
+02C0- 44 4E 03                                          DN.
+ DS1302_full.spin
+Ÿ———
+‘ DS1302 driver v1.3                  ‘ BR             ‘ (C)2010             ‘  8Jul2010     ‘
+•–––”
+‘                                                                                            ‘
+‘ A full-featured DS1302 timekeeping chip driver.  Based on the original object by           ‘
+‘ Daniel Robert.                                                                             ‘
+‘                                                                                            ‘
+‘ Notes:                                                                                     ‘
+‘ Original object here: http://obex.parallax.com/objects/89/                                ‘
+‘ 12 hour mode is not supported in this object.  The reason is that it would add            ‘
+‘  significant complexity to this object for minimal benefit.  A better solution is          ‘
+‘  to handle the 12/24 hour conversion in software outside of this object if needed.         ‘
+‘  Okay.  So it is nearly full-featured.                                                     ‘
+‘ The DS1302 data sheet specs the maximum frequency on the clk pin as:                      ‘
+‘  0.5MHz@2V, 2MHz@5V --> 1.5MHz@3.3V (1.5 uS per clock, 120 ticks@clkfreq=80MHz)            ‘
+‘  Original object had a 2 uS pause between clock pin transitions.  However, it seems to     ‘
+‘  work fine with no wait @ clkfreq=80MHz...apparently spin can't outrun the DS1302.         ‘
+‘  Not tested at clkfreq=100MHz.                                                             ‘
+‘ Experimented with trickle charger using 1 diode+2K resistor setting. 10µF                 ‘
+‘  electrolytic cap kept DS1302 powered up for >10 minutes. Implies a 1000µF should be good  ‘
+‘  for ~16 hrs of backup power...enough to last through a typical brown-out or black-out     ‘
+‘  (if leakage current and wide tolerance band of electrolytics doesn't kill it first)       ‘
+‘ Note that this device needs to have a 32.768KHz crystal with 6pF capacitance in order to  ‘
+‘  keep accurate time: http://forums.parallax.com/forums/default.aspx?f=25&m=467246          ‘
+‘                                                                                            ‘
+‘ See end of file for terms of use.                                                          ‘
+œ
+DEVICE PINOUT & REFERENCE CIRCUIT
+                      Ÿ„               1000µF
+               3.3V ©ª‘      ‘©ª backup_Vin  «ª to gnd
+   xtal          xi ©ª‘DS1302‘©ª clk         ª to prop pin
+   32.768 KHz    xo ©ª‘      ‘©ª io          ½¾ª 1K resistor to prop pin
+                    Ÿª‘      ‘©ª ce          ª to prop pin
+                GND  œ      
+
+
+TRICKLE CHARGER NOTES
+'Trickle charger setup     tc_enable     diodeSel    resistSel
+'                              |            |          |
+' write(command(clock,tc,w),(%1010 << 4) + (2 << 2)+ ( 3 ))
+
+Diode select register bits:  00 = trickle charger disabled
+                             01 = 1 diode enabled
+                             10 = 2 diodes connected in series (more voltage drop when in charging mode)
+                             11 = trickle charger disabled
+
+Resistor select bits:        00 = no resistor   0
+                             01 = R1            2K
+                             10 = R2            4K
+                             11 = R3            8K
+
+'Examples of other useful config and control commands
+'write(command(clock,sec,w),read(command(clock,sec,r))&%1000_0000)      'set clock halt bit
+'write(command(clock,ctrl,w),%1000_0000)                                'set write-protect bit
+'write(command(clock,hr,w),read(command(clock,hr,r))&%1000_0000)        'set 12h mode
+
+V1.1 - 27Oct09 fixed mis-labeled pins in docs (clk and io were swapped in 1.0)
+V1.2 - 28Mar10 fixed bug in config method that caused seconds to be reset (thanks, Doug!)
+v1.3 - 26Jun10 cleanup and additional documentation
+
+
+Object "DS1302_full" Interface:
+
+PUB  command(clock_or_ram, register, r_or_w)
+PUB  init( inClk, inIo, inCe )
+PUB  config
+PUB  setDatetime( _mth, _day, _year, _dow, _hr, _min, _sec )
+PUB  readDate( _day, _mth, _year, _dow )
+PUB  readTime( _hr, _min, _sec )
+PUB  read( cmd )
+PUB  write( cmd, data )
+PUB  writeN(cmd, dataPtr, n)
+PUB  readN(cmd, dataPtr, n)
+
+Program:  130 Longs
+Variable: 1 Longs
+
+____________________________________________
+PUB  command(clock_or_ram, register, r_or_w)
+
+Returns a DS1302 command byte
+clock_or_ram : select clock or ram (allowed values: clock, ram)
+register     : register name (allowed values: 0-30, sec, mi, hr, day, mo, dow, yr, ctrl, tc, burst)
+r_or_w       : read or write (allowed values: w, r)
+Usage        : cmd:=command(rtc#ram, 21, rtc#w)        --> write to RAM byte 21
+               cmd:=command(rtc#clock, rtc#min, rtc#r) --> read minute register
+
+______________________________
+PUB  init( inClk, inIo, inCe )
+
+Initialize propeller serial com channel with DS1302.  Call once after prop power-up.
+Usage: rtc.init(clk_pin, io_pin, chipEnable_pin)
+
+___________
+PUB  config
+
+Config DS1302.  Call once after DS1302 power-up.
+Usage: rtc.config
+
+____________________________________________________________
+PUB  setDatetime( _mth, _day, _year, _dow, _hr, _min, _sec )
+
+Set date and time
+
+________________________________________
+PUB  readDate( _day, _mth, _year, _dow )
+
+Read current date (day, month, year, day-of-week)
+Usage: rtc.readDate( @day, @month, @year, @dow )
+
+________________________________
+PUB  readTime( _hr, _min, _sec )
+
+Read current hour, minute, second
+Usage: rtc.readTime( @hour, @minute, @second )
+
+________________
+PUB  read( cmd )
+
+Read a byte of data per command byte
+
+_______________________
+PUB  write( cmd, data )
+
+Write a byte of data per cmd byte
+
+____________________________
+PUB  writeN(cmd, dataPtr, n)
+
+Write a stream of n bytes from byte array pointed to by dataPtr
+
+___________________________
+PUB  readN(cmd, dataPtr, n)
+
+Read a stream of n bytes of data and put in byte array pointed
+to by dataPtr
+
+Ÿ
+‘                                     TERMS OF USE: MIT License                                       ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and    ‘
+‘associated documentation files (the "Software"), to deal in the Software without restriction,        ‘
+‘including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,‘
+‘and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,‘
+‘subject to the following conditions:                                                                 ‘
+‘                                                                                                     ‘                        ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial ‘
+‘portions of the Software.                                                                            ‘
+‘                                                                                                     ‘                        ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT‘
+‘LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  ‘
+‘IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER         ‘
+‘LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION‘
+‘WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                      ‘
+œ

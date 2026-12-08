@@ -1,0 +1,18 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, DO, 0
+CON, CLK, 1
+CON, DI, 2
+CON, CS, 3
+CON, SessionLength, 60000
+CON, ResponsePin, 6
+CON, HouseLightPin, 17
+CON, DiagnosticLEDPin, 16
+CON, Off, 0
+CON, Onset, 1
+CON, On, 2
+CON, Offset, 3
+CON, OutOn, 1
+CON, OutOff, 3
+PUB, Main, 0, 0
+PUB, SetVariables, 1, 0

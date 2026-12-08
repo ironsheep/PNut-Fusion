@@ -1,0 +1,11 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _baudRateSpeed, 250000
+CON, _newLineCharacter, 13
+CON, _clearScreenCharacter, 16
+CON, _homeCursorCharacter, 1
+CON, _receiverPin, 31
+CON, _transmitterPin, 30
+CON, _clockDataPin, 29
+CON, _clockClockPin, 28
+PUB, shell, 0, 0

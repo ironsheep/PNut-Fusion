@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+AES.Stop
+AES.SetKey
+AES.ECBEncrypt
+AES.ECBDecrypt
+AES.CBCEncrypt
+AES.CBCDecrypt
+AES.ScrubState
+---------------
+    7 methods removed
+    0 objects removed
+  192 bytes saved
+--------------------------

@@ -1,0 +1,91 @@
+Compiling...
+Demo SUBS test-aac.spin
+Done.
+Program size is 76 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: ZEQ0
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: ZEQ1
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CEQ0
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CEQ1
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: GEARTEST
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: BEGINANSTAG
+TYPE: 4A   VALUE: 0000000C (00000004)   NAME: ENDANSTAG
+TYPE: 4A   VALUE: 00000010 (00000008)   NAME: CON000
+TYPE: 4A   VALUE: 00000014 (0000000c)   NAME: CON001
+TYPE: 4A   VALUE: 00000018 (00000010)   NAME: CON002
+TYPE: 4A   VALUE: 0000001C (00000014)   NAME: CON7FF
+TYPE: 4A   VALUE: 00000020 (00000018)   NAME: CON7FE
+TYPE: 4A   VALUE: 00000024 (0000001c)   NAME: CON800
+TYPE: 4A   VALUE: 00000028 (00000020)   NAME: CON801
+TYPE: 4A   VALUE: 0000002C (00000024)   NAME: CONFFF
+TYPE: 4A   VALUE: 00000030 (00000028)   NAME: CONFFE
+
+Distilled longs: 0
+
+OBJ bytes: 110
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 3C 00 3C 00 02 00 34 00 00 00 AA AA AA AA   ..<.<...4.......
+0010- BB BB BB BB 00 00 00 00 01 00 00 00 02 00 00 00   ................
+0020- FF FF FF 7F FE FF FF 7F 00 00 00 80 01 00 00 80   ................
+0030- FF FF FF FF FE FF FF FF 34 C7 08 35 2C 32 00 00   ........4..5,2..
+0040- 71 5A 45 51 30 10 00 00 00 00 5A 45 51 31 10 01   qZEQ0.....ZEQ1..
+0050- 00 00 00 43 45 51 30 10 00 00 00 00 43 45 51 31   ...CEQ0.....CEQ1
+0060- 10 01 00 00 00 47 45 41 52 54 45 53 54 00         .....GEARTEST.
+Object "Demo SUBS test-aac" Interface:
+
+PUB  GearTest
+
+Program:  15 Longs
+Variable: 0 Longs
+
+_____________
+PUB  GearTest
+
+        This sample is included to show how the subroutine feature of AAC
+        was used to provide a test set to be used to exercise simulators
+        like Gear.
+      declareSub TI( dest, source, Zin, Cin, destExp, Zexp, Cexp)
+      array ans[10]
+      symbolicConstants Zeq0  Zeq1  Ceq0  Ceq1
+      ans[0] = beginAnsTag    ' Visually mark the beginning of the ans array
+      ans[1] = TI( con001, con001, Zeq0, Ceq0, con000, Zeq1, Ceq0)
+      ans[2] = TI( con001, con002, Zeq0, Ceq0, conFFF, Zeq0, Ceq0)
+      ans[3] = TI( conFFF, conFFF, Zeq0, Ceq0, con000, Zeq1, Ceq0)
+      ans[4] = TI( conFFF, conFFE, Zeq0, Ceq0, con001, Zeq0, Ceq0)
+      ans[5] = TI( con801, con001, Zeq0, Ceq0, con800, Zeq0, Ceq0)
+      ans[6] = TI( con801, con002, Zeq0, Ceq0, con7FF, Zeq0, Ceq1)
+      ans[7] = TI( con7FE, conFFF, Zeq0, Ceq0, con7FF, Zeq0, Ceq0)
+      ans[8] = TI( con7FE, conFFE, Zeq0, Ceq0, con800, Zeq0, Ceq1)
+      ans[9] = endAnsTag      ' Visually mark the end of the ans array
+      loop
+      endLoop
+ beginsub TI {dest, source, Zin, Cin, destExp, Zexp, Cexp } 
+            
+            sub       TI_Zin,#1            wz,nr   ' Set Z flag = Zin
+            add       conFFF,TI_Cin        wc,nr   ' Set C flag = Cin
+
+            {Execute the instruction under test and write Z and C flags}
+            subs      TI_dest, TI_source   wz,wc
+            
+      if_z  sub  TI_Zexp,#1  
+      if_c  sub  TI_Cexp,#1
+
+            TI_result = 0
+
+            if TI_Zexp <> 0           {Check for expected Z}
+              TI_result |= %010
+            endif
+
+            if TI_Cexp <> 0           {Check for expected C}
+              TI_result |= %001
+            endif
+
+            if TI_dest <> TI_destExp
+              TI_result |= %100
+            endif
+             
+ endSub   TI
+            finishCodeSection

@@ -1,0 +1,27 @@
+CON, _setup, 1
+CON, _single, 2
+CON, _average, 3
+CON, _delay, 4
+CON, _div, 5
+CON, _adcready, 6
+PARAM, start, dpin1, 0, 0
+PARAM, start, cpin1, 0, 1
+PARAM, start, spin1, 0, 2
+PARAM, start, dpin2, 0, 3
+PARAM, start, cpin2, 0, 4
+PARAM, start, spin2, 0, 5
+PARAM, start, dpin3, 0, 6
+PARAM, start, cpin3, 0, 7
+PARAM, start, spin3, 0, 8
+PUB, start, 0, 9
+PUB, stop, 1, 0
+PARAM, in, channel, 2, 0
+PARAM, in, chip, 2, 1
+PUB, in, 2, 2
+PARAM, average, channel, 3, 0
+PARAM, average, chip, 3, 1
+PARAM, average, n, 3, 2
+PUB, average, 3, 3
+PARAM, div, divisor, 4, 0
+PARAM, div, dividend, 4, 1
+PUB, div, 4, 2

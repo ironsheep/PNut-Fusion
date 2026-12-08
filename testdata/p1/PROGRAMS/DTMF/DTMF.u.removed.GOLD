@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Objects:
+Synth
+Unused Methods:
+DTMF.dial
+DTMF.tech_support
+DTMF.tone
+---------------
+    3 methods removed
+    1 objects removed
+  680 bytes saved
+--------------------------

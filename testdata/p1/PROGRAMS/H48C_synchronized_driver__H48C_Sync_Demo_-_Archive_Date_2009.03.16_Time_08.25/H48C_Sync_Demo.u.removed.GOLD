@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialPlus.rxflush
+FullDuplexSerialPlus.rxtime
+FullDuplexSerialPlus.getstr
+FullDuplexSerialPlus.GetDec
+FullDuplexSerialPlus.StrToDec
+FullDuplexSerialPlus.bin
+FullDuplexSerialPlus.GetBin
+FullDuplexSerialPlus.StrToBin
+FullDuplexSerialPlus.hex
+FullDuplexSerialPlus.GetHex
+FullDuplexSerialPlus.StrToHex
+H48C_Sync_Driver.Dwell_Clock_Off
+H48C_Sync_Driver.Read_Single_Shot_A_X
+H48C_Sync_Driver.Read_Single_Shot_A_Y
+H48C_Sync_Driver.Read_Single_Shot_A_Z
+H48C_Sync_Driver.Read_Single_Shot_V_Ref
+---------------
+   16 methods removed
+    0 objects removed
+  476 bytes saved
+--------------------------

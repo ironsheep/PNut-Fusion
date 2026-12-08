@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+statemachine_debug.gcnt
+statemachine_debug.lnow
+statemachine_debug.gnow
+statemachine_debug.lnext
+statemachine_debug.gnext
+statemachine_debug.llast
+statemachine_debug.glast
+statemachine_debug.lset
+statemachine_debug.gset
+statemachine_debug.ltick
+statemachine_debug.gtick
+statemachine_debug.globaltick
+statemachine_debug.debugg
+statemachine_debug.debugl
+---------------
+   14 methods removed
+    0 objects removed
+  204 bytes saved
+--------------------------

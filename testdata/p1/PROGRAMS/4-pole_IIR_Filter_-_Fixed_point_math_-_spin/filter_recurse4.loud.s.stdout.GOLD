@@ -1,0 +1,27 @@
+PARAM, recurse4, x_meas, 0, 0
+PUB, recurse4, 0, 1
+PARAM, synth_low_pass, x, 1, 0
+PARAM, synth_low_pass, iscale, 1, 1
+PUB, synth_low_pass, 1, 2
+PARAM, synth_high_pass, x, 2, 0
+PARAM, synth_high_pass, iscale, 2, 1
+PUB, synth_high_pass, 2, 2
+PARAM, synth_band_stop, x, 3, 0
+PARAM, synth_band_stop, iscale, 3, 1
+PARAM, synth_band_stop, f, 3, 2
+PARAM, synth_band_stop, bw, 3, 3
+PUB, synth_band_stop, 3, 4
+PARAM, synth_band_pass, x, 4, 0
+PARAM, synth_band_pass, iscale, 4, 1
+PARAM, synth_band_pass, f, 4, 2
+PARAM, synth_band_pass, bw, 4, 3
+PUB, synth_band_pass, 4, 4
+PARAM, synth_fslp, x, 5, 0
+PARAM, synth_fslp, iscale, 5, 1
+PUB, synth_fslp, 5, 2
+PARAM, sin, degree, 6, 0
+PARAM, sin, mag, 6, 1
+PUB, sin, 6, 2
+PARAM, cos, degree, 7, 0
+PARAM, cos, mag, 7, 1
+PUB, cos, 7, 2

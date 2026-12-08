@@ -1,0 +1,6 @@
+PARAM, speakerFrequency, newFrequency, 0, 0
+PARAM, speakerFrequency, speakerPinNumber, 0, 1
+PUB, speakerFrequency, 0, 2
+PARAM, speakerVolume, newVolume, 1, 0
+PARAM, speakerVolume, speakerPinNumber, 1, 1
+PUB, speakerVolume, 1, 2

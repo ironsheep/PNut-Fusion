@@ -1,0 +1,23 @@
+PARAM, start, dpin, 0, 0
+PARAM, start, cpin, 0, 1
+PUB, start, 0, 2
+PARAM, startx, dpin, 1, 0
+PARAM, startx, cpin, 1, 1
+PARAM, startx, locks, 1, 2
+PARAM, startx, auto, 1, 3
+PUB, startx, 1, 4
+PUB, stop, 2, 0
+PUB, present, 3, 0
+PUB, key, 4, 0
+PUB, getkey, 5, 0
+PUB, newkey, 6, 0
+PUB, gotkey, 7, 0
+PUB, clearkeys, 8, 0
+PARAM, keystate, k, 9, 0
+PUB, keystate, 9, 1
+PUB, location, 10, 0
+PUB, tail_ptr, 11, 0
+PUB, head_ptr, 12, 0
+PUB, keys_ptr, 13, 0
+PUB, states_ptr, 14, 0
+PUB, change_ptr, 15, 0

@@ -1,0 +1,4 @@
+top.spin(2:8) : error : Invalid filename character
+Line:
+  FILE 5
+Offending Item: 5

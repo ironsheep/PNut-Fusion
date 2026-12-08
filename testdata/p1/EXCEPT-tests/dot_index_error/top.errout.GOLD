@@ -1,0 +1,4 @@
+top.spin(2:10) : error : Expected an expression term
+Line:
+  x.byte[zz] := 1
+Offending Item: zz

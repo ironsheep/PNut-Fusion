@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rx
+FullDuplexSerial.tx
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+CMUCamera.SetBinaryMode
+CMUCamera.TrackWindow
+CMUCamera.TrackColor
+CMUCamera.MmxValue
+CMUCamera.MmyValue
+CMUCamera.MconfidenceValue
+CMUCamera.isTracking
+---------------
+   14 methods removed
+    0 objects removed
+  468 bytes saved
+--------------------------

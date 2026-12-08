@@ -1,0 +1,104 @@
+PARAM, Start, RXpin, 0, 0
+PARAM, Start, TXPin, 0, 1
+PARAM, Start, Mode, 0, 2
+PARAM, Start, Baud, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PARAM, Tx, data, 2, 0
+PUB, Tx, 2, 1
+PUB, CR, 3, 0
+PARAM, str, stringptr, 4, 0
+PUB, str, 4, 1
+PARAM, dec, value, 5, 0
+PUB, dec, 5, 1
+PARAM, hex, value, 6, 0
+PARAM, hex, digits, 6, 1
+PUB, hex, 6, 2
+PARAM, bin, value, 7, 0
+PARAM, bin, digits, 7, 1
+PUB, bin, 7, 2
+PUB, RxCheck, 8, 0
+PUB, RxFlush, 9, 0
+PUB, Rx, 10, 0
+PARAM, RxTime, ms, 11, 0
+PUB, RxTime, 11, 1
+PUB, rxDec, 12, 0
+PARAM, rxDecTime, ms, 13, 0
+PUB, rxDecTime, 13, 1
+PUB, rxHex, 14, 0
+PARAM, RxHexTime, ms, 15, 0
+PUB, RxHexTime, 15, 1
+PARAM, RxStr, stringptr, 16, 0
+PUB, RxStr, 16, 1
+PARAM, RxStrTime, ms, 17, 0
+PARAM, RxStrTime, stringptr, 17, 1
+PUB, RxStrTime, 17, 2
+PUB, AT_Init, 18, 0
+PARAM, AT_Config, stringptr, 19, 0
+PUB, AT_Config, 19, 1
+PARAM, AT_ConfigVal, stringptr, 20, 0
+PARAM, AT_ConfigVal, val, 20, 1
+PUB, AT_ConfigVal, 20, 2
+PARAM, API_Tx, addy16, 21, 0
+PARAM, API_Tx, char, 21, 1
+PUB, API_Tx, 21, 2
+PARAM, API_Str, addy16, 22, 0
+PARAM, API_Str, stringptr, 22, 1
+PUB, API_Str, 22, 2
+PUB, API_Rx, 23, 0
+PARAM, API_RxTime, ms, 24, 0
+PUB, API_RxTime, 24, 1
+PARAM, API_Config, stringptr, 25, 0
+PARAM, API_Config, val, 25, 1
+PUB, API_Config, 25, 2
+PARAM, API_Query, stringptr, 26, 0
+PUB, API_Query, 26, 1
+PARAM, API_Queue, stringptr, 27, 0
+PARAM, API_Queue, val, 27, 1
+PUB, API_Queue, 27, 2
+PARAM, API_RemConfig, addy16, 28, 0
+PARAM, API_RemConfig, stringptr, 28, 1
+PARAM, API_RemConfig, val, 28, 2
+PUB, API_RemConfig, 28, 3
+PARAM, API_RemQuery, addy16, 29, 0
+PARAM, API_RemQuery, stringptr, 29, 1
+PUB, API_RemQuery, 29, 2
+PUB, API_NewPacket, 30, 0
+PARAM, API_AddStr, stringPtr, 31, 0
+PUB, API_AddStr, 31, 1
+PARAM, API_AddByte, byteVal, 32, 0
+PUB, API_AddByte, 32, 1
+PARAM, API_txPacket, addy16, 33, 0
+PARAM, API_txPacket, stringptr, 33, 1
+PARAM, API_txPacket, size, 33, 2
+PUB, API_txPacket, 33, 3
+PARAM, API_Array, addy16, 34, 0
+PARAM, API_Array, stringptr, 34, 1
+PARAM, API_Array, size, 34, 2
+PUB, API_Array, 34, 3
+PARAM, SetFrameID, val, 35, 0
+PUB, SetFrameID, 35, 1
+PARAM, ParseDEC, strPtr, 36, 0
+PARAM, ParseDEC, position, 36, 1
+PUB, ParseDEC, 36, 2
+PARAM, ParseHEX, strPtr, 37, 0
+PARAM, ParseHEX, position, 37, 1
+PUB, ParseHEX, 37, 2
+PUB, FrameID, 38, 0
+PARAM, RxADC, channel, 39, 0
+PUB, RxADC, 39, 1
+PUB, RxDig, 40, 0
+PARAM, RxBit, bit, 41, 0
+PUB, RxBit, 41, 1
+PUB, RxData, 42, 0
+PUB, RxValue, 43, 0
+PUB, RxLen, 44, 0
+PUB, RxOpt, 45, 0
+PUB, RxRSSI, 46, 0
+PUB, srcAddr, 47, 0
+PUB, RxIdent, 48, 0
+PUB, RxCmd, 49, 0
+PUB, Status, 50, 0
+PUB, API_Packet, 51, 0
+PARAM, Delay, mS, 52, 0
+PUB, Delay, 52, 1

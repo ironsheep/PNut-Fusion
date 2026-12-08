@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+txxdemo.Stop
+txxdemo.GetResetCmd
+txxdemo.DecByte
+txxdemo.DecWord
+txxdemo.SignedDec
+txxdemo.SignedDecByte
+txxdemo.SignedDecWord
+txxdemo.SignedDecLong
+txxdemo.HexByte
+txxdemo.HexWord
+txxdemo.Bin
+txxdemo.BinByte
+txxdemo.BinWord
+txxdemo.BinLong
+---------------
+   14 methods removed
+    0 objects removed
+  184 bytes saved
+--------------------------

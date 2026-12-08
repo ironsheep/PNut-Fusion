@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+PROP_COMM_RX.waitrx
+PROP_COMM_TX.transmit
+PROP_COMM_TX.transmitwait
+---------------
+    8 methods removed
+    0 objects removed
+  240 bytes saved
+--------------------------

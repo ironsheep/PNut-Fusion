@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+PWM2C_SIGEngine.rightPulseLength
+PWM2C_SIGEngine.SIGEngineStart
+PWM2C_SIGEngine.SIGEngineStop
+---------------
+    3 methods removed
+    0 objects removed
+   72 bytes saved
+--------------------------

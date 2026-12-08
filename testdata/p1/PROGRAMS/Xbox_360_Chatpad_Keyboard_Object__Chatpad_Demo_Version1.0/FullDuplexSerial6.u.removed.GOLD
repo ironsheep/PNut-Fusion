@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial6.rxflush
+FullDuplexSerial6.tx_rxbuffer
+FullDuplexSerial6.rxcheck
+FullDuplexSerial6.rxtime
+FullDuplexSerial6.rx
+FullDuplexSerial6.tx
+FullDuplexSerial6.str
+FullDuplexSerial6.dec
+FullDuplexSerial6.hex
+FullDuplexSerial6.bin
+---------------
+   10 methods removed
+    0 objects removed
+  300 bytes saved
+--------------------------

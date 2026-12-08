@@ -1,0 +1,36 @@
+PUB, Initialize, 0, 0
+PUB, Dummy, 1, 0
+PARAM, SetMethodPtr, methodptr, 2, 0
+PARAM, SetMethodPtr, objnum, 2, 1
+PARAM, SetMethodPtr, methnum, 2, 2
+PUB, SetMethodPtr, 2, 3
+PARAM, SetMethodPtrEx, methodptr, 3, 0
+PUB, SetMethodPtrEx, 3, 1
+PARAM, CallMethod0, methodptr, 4, 0
+PUB, CallMethod0, 4, 1
+PARAM, CallMethod1, arg1, 5, 0
+PARAM, CallMethod1, methodptr, 5, 1
+PUB, CallMethod1, 5, 2
+PARAM, CallMethod2, arg1, 6, 0
+PARAM, CallMethod2, arg2, 6, 1
+PARAM, CallMethod2, methodptr, 6, 2
+PUB, CallMethod2, 6, 3
+PARAM, CallMethod3, arg1, 7, 0
+PARAM, CallMethod3, arg2, 7, 1
+PARAM, CallMethod3, arg3, 7, 2
+PARAM, CallMethod3, methodptr, 7, 3
+PUB, CallMethod3, 7, 4
+PARAM, CallMethod4, arg1, 8, 0
+PARAM, CallMethod4, arg2, 8, 1
+PARAM, CallMethod4, arg3, 8, 2
+PARAM, CallMethod4, arg4, 8, 3
+PARAM, CallMethod4, methodptr, 8, 4
+PUB, CallMethod4, 8, 5
+PARAM, CallMethod5, arg1, 9, 0
+PARAM, CallMethod5, arg2, 9, 1
+PARAM, CallMethod5, arg3, 9, 2
+PARAM, CallMethod5, arg4, 9, 3
+PARAM, CallMethod5, arg5, 9, 4
+PARAM, CallMethod5, methodptr, 9, 5
+PUB, CallMethod5, 9, 6
+PUB, WriteOps, 10, 0

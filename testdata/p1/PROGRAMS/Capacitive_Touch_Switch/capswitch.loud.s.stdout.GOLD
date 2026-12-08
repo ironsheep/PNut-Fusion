@@ -1,0 +1,7 @@
+CON, read_freq, 50
+PARAM, start, pin, 0, 0
+PARAM, start, a_ptr, 0, 1
+PARAM, start, c_ptr, 0, 2
+PARAM, start, threshold, 0, 3
+PUB, start, 0, 4
+PUB, state, 1, 0

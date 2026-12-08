@@ -1,0 +1,39 @@
+Unused Method Elimination:
+Unused Methods:
+pasm_i2c_driver.Start
+pasm_i2c_driver.Stop
+pasm_i2c_driver.Read
+pasm_i2c_driver.Write
+pasm_i2c_driver.ReadPage
+pasm_i2c_driver.WritePage
+pasm_i2c_driver.ReadByte
+pasm_i2c_driver.ReadWord
+pasm_i2c_driver.ReadLong
+pasm_i2c_driver.WriteByte
+pasm_i2c_driver.WriteWord
+pasm_i2c_driver.WriteLong
+pasm_i2c_driver.WriteWait
+HDC00x0.WaitMS
+HDC00x0.ReadTempHumid
+HDC00x0.WriteConfig
+HDC00x0.ReadConfig
+HDC00x0.Reset
+HDC00x0.SetHeat
+HDC00x0.SetMode
+HDC00x0.ReadMode
+HDC00x0.BatteryStatus
+HDC00x0.ReadTempResolution
+HDC00x0.ReadHumidityResolution
+HDC00x0.WriteTempResolution
+HDC00x0.WriteHumidityResolution
+HDC00x0.ReadRegister
+HDC00x0.ReadSN
+HDC00x0.ReadTemp
+HDC00x0.ReadHumid
+HDC00x0.ReadDeviceID
+HDC00x0.ReadManufacturer
+---------------
+   32 methods removed
+    0 objects removed
+ 1184 bytes saved
+--------------------------

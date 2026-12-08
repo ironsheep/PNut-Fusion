@@ -1,0 +1,3 @@
+a.spin:5: error: Unterminated #if starting at line 2
+a.spin:5: error: Unterminated #if starting at line 2
+b.spin:4: error: Unterminated #if starting at line 2

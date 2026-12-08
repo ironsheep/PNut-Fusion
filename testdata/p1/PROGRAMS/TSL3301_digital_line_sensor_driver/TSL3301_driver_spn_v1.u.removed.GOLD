@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+TSL3301_driver_spn_v1.reset
+TSL3301_driver_spn_v1.set_gains
+TSL3301_driver_spn_v1.start_int
+TSL3301_driver_spn_v1.stop_int
+TSL3301_driver_spn_v1.start_read
+TSL3301_driver_spn_v1.read_pix
+TSL3301_driver_spn_v1.recieve
+TSL3301_driver_spn_v1.send
+TSL3301_driver_spn_v1.pulse_sclk
+---------------
+    9 methods removed
+    0 objects removed
+  308 bytes saved
+--------------------------

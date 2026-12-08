@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+EXP_FrequencyGenerator.SetFrequency
+EXP_FrequencyGenerator.GetCounter
+EXP_FrequencyGenerator.StopCounter
+---------------
+    3 methods removed
+    0 objects removed
+  104 bytes saved
+--------------------------

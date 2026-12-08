@@ -1,0 +1,135 @@
+Compiling...
+SPI_Spin.spin
+Done.
+Program size is 296 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MSBPRE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LSBPRE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: MSBPOST
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: LSBPOST
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: LSBFIRST
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: MSBFIRST
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000502 (00000004)   NAME: SHIFTOUT
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: SHIFTIN
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: POSTCLOCK
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: PRECLOCK
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: CLOCKDELAY
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CLOCKSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CLOCKDELAY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _CLOCKSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CPIN
+
+Distilled longs: 0
+
+OBJ bytes: 399
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 18 01 18 01 06 00 18 00 00 00 2D 00 00 00   ............-...
+0010- 71 00 04 00 F2 00 00 00 05 01 00 00 68 45 35 C0   q...........hE5.
+0020- 3A 01 86 A0 F6 64 F4 39 10 C8 ED 39 01 7D E4 41   :....d.9...9.}.A
+0030- 32 64 3D D6 1C 44 68 3D B4 68 3D D6 1C 6C 37 01   2d=..Dh=.h=..l7.
+0040- FC 0A 14 36 76 41 70 08 0E 36 76 C0 36 E8 64 3D   ...6vAp..6v.6.d=
+0050- B4 01 68 05 04 09 72 6C 38 05 FC 0A 17 37 04 70   ..h...rl8....7.p
+0060- ED 76 43 70 08 0E 36 76 C1 36 E8 64 3D B4 01 68   .vCp..6v.6.d=..h
+0070- 05 04 09 72 32 64 3D D6 18 44 68 3D B4 68 3D D6   ...r2d=..Dh=.h=.
+0080- 1C 76 18 6C 35 FC 0A 11 70 08 0E 74 36 E3 64 3D   .v.l5...p..t6.d=
+0090- 92 EA 75 01 68 05 04 09 72 6C 36 FC 0A 1C 70 36   ..u.h...rl6...p6
+00A0- EC 08 11 74 36 E2 64 3D 92 37 24 E3 EA 75 01 68   ...t6.d=.7$..u.h
+00B0- 05 04 09 6F 37 04 70 ED 76 42 6C 37 00 FC 0A 11   ...o7.p.vBl7....
+00C0- 70 08 0E 01 68 05 05 74 36 E3 64 3D 92 EA 75 09   p...h..t6.d=..u.
+00D0- 72 6C 37 21 FC 0A 1C 70 36 EC 08 11 01 68 05 05   rl7!...p6....h..
+00E0- 74 36 E2 64 3D 92 37 24 E3 EA 75 09 6F 37 04 70   t6.d=.7$..u.o7.p
+00F0- ED 76 42 74 33 32 3F 91 40 EC 23 64 3D D4 47 3F   .vBt32?.@.#d=.G?
+0100- 91 40 EC 23 64 3D D4 47 32 64 3D D4 47 3F 91 40   .@.#d=.G2d=.G?.@
+0110- EC 23 64 3D D4 47 3F 91 40 EC 23 32 76 4D 53 42   .#d=.G?.@.#2vMSB
+0120- 50 52 45 10 00 00 00 00 4C 53 42 50 52 45 10 01   PRE.....LSBPRE..
+0130- 00 00 00 4D 53 42 50 4F 53 54 10 02 00 00 00 4C   ...MSBPOST.....L
+0140- 53 42 50 4F 53 54 10 03 00 00 00 4C 53 42 46 49   SBPOST.....LSBFI
+0150- 52 53 54 10 04 00 00 00 4D 53 42 46 49 52 53 54   RST.....MSBFIRST
+0160- 10 05 00 00 00 53 54 41 52 54 02 53 48 49 46 54   .....START.SHIFT
+0170- 4F 55 54 05 53 48 49 46 54 49 4E 04 50 4F 53 54   OUT.SHIFTIN.POST
+0180- 43 4C 4F 43 4B 01 50 52 45 43 4C 4F 43 4B 01      CLOCK.PRECLOCK.
+      
+************************************************
+* Propeller SPI Engine  ... Spin Version  v1.0 *
+* Author: Beau Schwabe                         *
+* Copyright (c) 2009 Parallax                  *
+* See end of file for terms of use.            *
+************************************************
+
+Revision History:
+         V1.0   - original program
+         
+
+Object "SPI_Spin" Interface:
+
+PUB  start(_ClockDelay, _ClockState)
+PUB  SHIFTOUT(Dpin, Cpin, Mode, Bits, Value)
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits)
+PUB  PostClock(_Cpin)
+PUB  PreClock(_Cpin)
+
+Program:  70 Longs
+Variable: 2 Longs
+ Used for SHIFTIN routines
+                               
+       =0      =1     =2      =3
+
+ MSBPRE   - Most Significant Bit first ; data is valid before the clock
+ LSBPRE   - Least Significant Bit first ; data is valid before the clock
+ MSBPOST  - Most Significant Bit first ; data is valid after the clock
+ LSBPOST  - Least Significant Bit first ; data is valid after the clock
+ Used for SHIFTOUT routines
+                
+       =4      =5
+
+ LSBFIRST - Least Significant Bit first ; data is valid after the clock
+ MSBFIRST - Most Significant Bit first ; data is valid after the clock
+
+____________________________________
+PUB  start(_ClockDelay, _ClockState)
+
+
+____________________________________________
+PUB  SHIFTOUT(Dpin, Cpin, Mode, Bits, Value)
+
+
+____________________________________
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits)
+
+
+_____________________
+PUB  PostClock(_Cpin)
+
+
+____________________
+PUB  PreClock(_Cpin)
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

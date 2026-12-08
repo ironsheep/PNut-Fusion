@@ -1,0 +1,41 @@
+CON, Resolution, 8150
+CON, UpdateTonToff, 1
+CON, IO_State, 2
+CON, DutyOverRide, 3
+CON, SyncPhase, 4
+CON, Duty_default, 0
+CON, Duty_100, 1
+CON, Duty_0, 2
+CON, DisablePin, 0
+CON, EnablePin, 1
+CON, LowRange, 500
+CON, HighRange, 2500
+PUB, Stop, 0, 0
+PUB, Start, 1, 0
+PARAM, PhaseSync, Pin1, 2, 0
+PARAM, PhaseSync, Pin2, 2, 1
+PARAM, PhaseSync, Phase, 2, 2
+PUB, PhaseSync, 2, 3
+PARAM, Duty, Pin, 3, 0
+PARAM, Duty, DutyCycle, 3, 1
+PARAM, Duty, Period, 3, 2
+PUB, Duty, 3, 3
+PARAM, Servo, Pin, 4, 0
+PARAM, Servo, PulseWidth, 4, 1
+PUB, Servo, 4, 2
+PARAM, ServoFast, Pin, 5, 0
+PARAM, ServoFast, PulseWidth, 5, 1
+PARAM, ServoFast, MaxWidth, 5, 2
+PUB, ServoFast, 5, 3
+PARAM, PWM, Pin, 6, 0
+PARAM, PWM, OnTime, 6, 1
+PARAM, PWM, OffTime, 6, 2
+PUB, PWM, 6, 3
+PARAM, StateMode, Pin, 7, 0
+PARAM, StateMode, State, 7, 1
+PUB, StateMode, 7, 2
+PARAM, DutyMode, Pin, 8, 0
+PARAM, DutyMode, Mode, 8, 1
+PUB, DutyMode, 8, 2
+PUB, getcodeptr, 9, 0
+PUB, getcodesize, 10, 0

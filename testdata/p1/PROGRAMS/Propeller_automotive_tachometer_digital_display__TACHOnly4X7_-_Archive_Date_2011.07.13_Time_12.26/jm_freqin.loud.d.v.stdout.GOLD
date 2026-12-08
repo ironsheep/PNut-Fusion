@@ -1,0 +1,128 @@
+Compiling...
+jm_freqin.spin
+Done.
+Program size is 200 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: CLEANUP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: PERIOD
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: FREQ
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: FCPIN
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: FCCYCLES
+TYPE: 4A   VALUE: 00000014 (00000000)   NAME: FRCNTR
+TYPE: 4A   VALUE: 00000048 (00000034)   NAME: RESTART
+TYPE: 4A   VALUE: 00000050 (0000003c)   NAME: HIGHPHASE
+TYPE: 4A   VALUE: 00000058 (00000044)   NAME: LOWPHASE
+TYPE: 4A   VALUE: 00000060 (0000004c)   NAME: ENDCYCLE
+TYPE: 4A   VALUE: 00000070 (0000005c)   NAME: POS_DETECT
+TYPE: 4A   VALUE: 00000074 (00000060)   NAME: NEG_DETECT
+TYPE: 4B   VALUE: 00000078 (00000064)   NAME: TMP1
+TYPE: 4B   VALUE: 00000078 (00000068)   NAME: TMP2
+TYPE: 4B   VALUE: 00000078 (0000006c)   NAME: MASK
+TYPE: 4B   VALUE: 00000078 (00000070)   NAME: CYCLEPNTR
+TYPE: 4B   VALUE: 00000078 (00000074)   NAME: CYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: F
+
+Distilled longs: 0
+
+OBJ bytes: 214
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 B8 00 B8 00 05 00 78 00 00 00 91 00 00 00   ........x.......
+0010- 9A 00 00 00 9D 00 08 00 F0 33 BC A0 19 34 BC 08   .........3...4..
+0020- 17 F0 BF A0 1A F0 BF 80 01 F4 FF A0 18 F2 BF A0   ................
+0030- 1A F2 BF 80 01 F6 FF A0 01 36 FC A0 1A 36 BC 2C   .........6...6.,
+0040- 1B EC BF 64 04 32 FC 80 19 38 BC A0 1B 36 3C F4   ...d.2...8...6<.
+0050- 00 F8 FF A0 1B 36 3C F0 00 FA FF A0 1B 36 3C F4   .....6<......6<.
+0060- FC 3B BC A0 1B 36 3C F0 FD 3B BC 80 1C 3A 3C 08   .;...6<..;...:<.
+0070- 0D 00 7C 5C 00 00 00 20 00 00 00 30 64 38 1C F9   ..|\... ...0d8..
+0080- 0A 10 64 45 35 49 34 C7 14 47 28 36 EC 42 80 61   ..dE5I4..G(6.B.a
+0090- 04 02 35 61 32 40 0A 05 42 98 36 ED 21 32 48 33   ..5a2@..B.6.!2H3
+00A0- 32 00 05 03 65 64 0A 0C 35 C0 38 0A F4 64 F6 69   2...ed..5.8..d.i
+00B0- 35 49 04 02 35 69 68 33 32 00 00 00 F3 49 4E 49   5I..5ih32....INI
+00C0- 54 01 43 4C 45 41 4E 55 50 00 50 45 52 49 4F 44   T.CLEANUP.PERIOD
+00D0- 00 46 52 45 51 00                                 .FREQ.
+ =================================================================================================
+
+   File....... jm_freqin.spin
+   Purpose.... 
+   Author..... Jon "JonnyMac" McPhalen (aka Jon Williams)
+               Copyright (c) 2009 Jon McPhalen
+               -- see below for terms of use
+   E-mail..... jon@jonmcphalen.com
+   Started.... 09 JUL 2009 
+   Updated.... 10 JUL 2009
+
+ =================================================================================================
+
+  This object uses ctra and ctrb of its own cog to measure the period of an intput waveform.
+  The period is measured in clock ticks; this value can be divided into the Propeller clock
+  frequecy to determine the frequency of the input waveform.  In application the period is
+  divided into 10x the clock frequency to increase the resolution to 0.1Hz; this is espeically
+  helpful for low frequencies.  Estimated range is 0.5Hz to ~40MHz (using 80MHz clkfreq).
+
+  The counters are setup such that ctra measures the high phase of the input and ctrb measures
+  low phase.  Measuring each phase independently allows the input waveform to be asymmetric.
+
+  In order to prevent a loss of signal from causing an eroneous value from the .freq() method
+  the fcCyles value is cleared after a valid frequency is calculated; this means that you
+  should not call this method at a rate faster than the expected input frequency.  
+
+
+Object "jm_freqin" Interface:
+
+PUB  init(p) : 
+PUB  cleanup
+PUB  period
+PUB  freq
+
+Program:  46 Longs
+Variable: 3 Longs
+
+_______________
+PUB  init(p) : 
+
+ Start frequency counter on pin p
+ -- valid input pins are 0..27
+
+____________
+PUB  cleanup
+
+ Stop frequency counter cog if running
+
+___________
+PUB  period
+
+ Returns period of input waveform
+
+_________
+PUB  freq
+
+ Converts input period to frequency
+ -- returns frequency in 0.1Hz units (1Hz = 10 units)
+ -- should not be called faster than expected minimum input frequency
+
+  Copyright (c) 2009 Jon McPhalen (aka Jon Williams)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software
+  without restriction, including without limitation the rights to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following
+  conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies
+  or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+  PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+  OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. 
+

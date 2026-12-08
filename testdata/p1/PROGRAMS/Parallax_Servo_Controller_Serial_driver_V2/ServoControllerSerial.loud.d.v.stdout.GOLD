@@ -1,0 +1,183 @@
+Compiling...
+ServoControllerSerial.spin
+Done.
+Program size is 528 bytes
+TYPE: 43   VALUE: 000F4240 (00000000)   NAME: US
+TYPE: 43   VALUE: 0000018C (00000000)   NAME: CNT_MIN
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: SETPOS
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: GETPOS
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETBAUD
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: GETVER
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: TX_STR
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: RX
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: RX_STR
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: DATAIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COMPIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _COMPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _BAUD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHANNEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RAMP
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: POSITION
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHANNEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _BAUD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _BAUD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _BAUD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TIMER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: X
+
+Distilled longs: 0
+
+OBJ bytes: 591
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 00 02 00 02 0A 00 28 00 00 00 52 00 00 00   ........(...R...
+0010- 76 00 04 00 AF 00 00 00 FD 00 04 00 24 01 08 00   v...........$...
+0020- 65 01 00 00 72 01 08 00 DE 01 04 00 35 C0 3B 04   e...r.......5.;.
+0030- C4 B4 00 FB 0A 01 32 64 35 E4 37 24 E5 41 68 35   ......2d5.7$.Ah5
+0040- E4 36 E5 69 00 34 05 04 68 FB 0A 04 01 68 05 04   .6.i.4..h....h..
+0050- 00 35 05 05 33 32 01 87 80 72 05 07 01 64 05 06   .5..32...r...d..
+0060- 01 68 05 06 01 35 9C 0C 05 06 01 36 9C 0C 05 06   .h...5.....6....
+0070- 01 38 0D 05 06 32 21 53 43 00 44 6A 80 0A 04 01   .8...2!SC.Dj....
+0080- 35 05 04 01 87 80 A8 05 07 01 64 05 06 01 38 0D   5.........d...8.
+0090- 05 06 01 35 05 09 44 68 FB 0A 04 01 68 05 04 36   ...5..Dh....h..6
+00A0- 98 08 37 02 E3 37 00 98 08 EC 33 32 21 53 43 52   ..7..7....32!SCR
+00B0- 53 50 00 64 34 FC 0A 1E 46 98 61 01 87 80 ED 05   SP.d4...F.a.....
+00C0- 07 00 05 08 65 64 38 30 F9 64 38 39 FA F2 0A 04   ....ed80.d89....
+00D0- 36 46 80 61 04 11 01 87 80 F6 05 07 01 64 05 06   6F.a.........d..
+00E0- 01 38 0D 05 06 64 45 35 C0 37 23 F6 3F 91 EC 23   .8...dE5.7#.?..#
+00F0- 32 21 53 43 56 45 52 3F 0D 00 21 53 43 53 42 52   2!SCVER?..!SCSBR
+0100- 00 44 6A 80 0A 04 01 35 05 04 01 87 81 1B 05 07   .Dj....5........
+0110- 00 64 05 09 61 44 68 FB 0A 04 01 68 05 04 32 21   .d..aDh....h..2!
+0120- 53 43 56 45 52 3F 0D 00 35 C0 39 09 60 F6 39 06   SCVER?..5.9.`.9.
+0130- A4 ED 39 01 8C E4 69 44 0A 0F 35 C0 39 96 00 F6   ..9...iD..5.9...
+0140- 39 06 A4 ED 39 01 8C E4 69 36 37 02 E3 64 EC 37   9...9...i67..d.7
+0150- 00 E3 65 40 3D D6 1C 38 0A 08 0D 68 3F 91 EC 23   ..e@=..8...h?..#
+0160- 36 66 C2 40 3D B4 09 73 32 64 16 08 08 01 66 AE   6f.@=..s2d....f.
+0170- 80 05 06 09 78 32 40 3D D6 18 3F 91 69 40 3D 92   ....x2@=..?.i@=.
+0180- 3F 91 68 ED 35 C0 38 0A F6 F6 36 FE F2 0B 02 04   ?.h.5.8...6.....
+0190- 6C 3F 91 69 40 3D 92 FF 3F 91 68 ED 35 C0 38 0A   l?.i@=..?.h.5.8.
+01A0- F6 F6 36 FE F2 0B 02 04 6B 35 C0 3A 0F 42 40 F6   ..6.....k5.:.B@.
+01B0- 39 01 A1 F4 38 64 F4 38 5A F6 3F 91 EC 23 40 3D   9...8d.8Z.?..#@=
+01C0- 92 61 36 65 35 C0 3A 0F 42 40 F6 39 01 5B F4 3F   .a6e5.:.B@.9.[.?
+01D0- 91 EC 23 60 40 3D 92 64 E3 EA 61 36 37 22 66 02   ..#`@=.d..a67"f.
+01E0- 63 32 8B 08 62 80 35 37 01 18 35 69 00 05 08 68   c2..b.57..5i...h
+01F0- 99 08 35 37 00 6A 02 74 64 0A 06 64 8B 08 37 21   ..57.j.td..d..7!
+0200- 1C 32 00 00 5D 55 53 10 40 42 0F 00 43 4E 54 5F   .2..]US.@B..CNT_
+0210- 4D 49 4E 10 8C 01 00 00 53 54 41 52 54 02 53 45   MIN.....START.SE
+0220- 54 50 4F 53 03 47 45 54 50 4F 53 01 53 45 54 42   TPOS.GETPOS.SETB
+0230- 41 55 44 01 47 45 54 56 45 52 01 54 58 01 54 58   AUD.GETVER.TX.TX
+0240- 5F 53 54 52 01 52 58 00 52 58 5F 53 54 52 01      _STR.RX.RX_STR.
+ ServoControllerSerial.spin, v2.0
+   Copyright (c) 2009 Austin Bowen
+   *See end of file for terms of use*
+
+   Allows the control of up to 2 Parallax Servo Controllers (serial)
+   See the subroutines below for info on how to use them.
+   
+   It's easy to include the object:
+
+   OBJ
+     PSC : "ServoControllerSerial"
+   
+   CON
+     _CLKMODE = XTAL1 + PLL16X
+     _XINFREQ = 5_000_000
+    
+     COMPIN   = 0               'Pin used for communication with the PSC
+     PSC_BAUD = 0               'Baud rate (0 - 2400, 1 - 38400)
+                
+   PUB MAIN
+     PSC.START(COMPIN, PSC_BAUD)
+
+Object "ServoControllerSerial" Interface:
+
+PUB  START(_COMPIN, _BAUD)
+PUB  SETPOS(CHANNEL, RAMP, POSITION)
+PUB  GETPOS(CHANNEL)
+PUB  SETBAUD(_BAUD)
+PUB  GETVER(STRPTR)
+PUB  TX(CHAR)
+PUB  TX_STR(STRINGPTR)
+PUB  RX
+PUB  RX_STR(STRPTR)
+
+Program:  128 Longs
+Variable: 3 Longs
+
+__________________________
+PUB  START(_COMPIN, _BAUD)
+
+ Saves the Communication Pin and sets the baud rate
+    *NOTE* The RX subroutine can only receive at 2400 baud. Subroutines that receive
+      information from the PSC (GETPOS and GETVER) will temporarilly switch to 2400 baud
+      if the PSC is set to 38400, and switch back when it's done. Since this process is slow,
+      I would only recommend 38400 baud if you plan on setting positions rapidly.
+
+____________________________________
+PUB  SETPOS(CHANNEL, RAMP, POSITION)
+
+ Set the ramp rate and position of a servo channel 
+____________________
+PUB  GETPOS(CHANNEL)
+
+ Returns the positional value of the specified servo channel in decimal form 
+___________________
+PUB  SETBAUD(_BAUD)
+
+ Sets the baud rate to either 2400 or 38400, or returns the current baud rate
+   _BAUD: 1 sets baud to 38400, 0 sets baud to 2400, -1 returns the current baud rate
+   *NOTE* The RX subroutine can only receive at 2400 baud. Subroutines that receive
+     information from the PSC (GETPOS and GETVER) will temporarilly switch to 2400 baud
+     if it's already set to 38400, and switch back when it's done. I would only recommend
+     38400 baud if you plan on setting positions rapidly.
+
+___________________
+PUB  GETVER(STRPTR)
+
+ Returns the current firmware version number of the PSC as a 3-byte string,
+   and if given, saves the version number in your own string, ex: GETVER(@MYSTR) 
+_____________
+PUB  TX(CHAR)
+
+ Transmit a single byte to the PSC 
+______________________
+PUB  TX_STR(STRINGPTR)
+
+ Transmit a string of characters to the PSC 
+_______
+PUB  RX
+
+ Receives a single byte from the PSC, does not lock up 
+___________________
+PUB  RX_STR(STRPTR)
+
+ Receives a string of characters from the PSC and returns the address of the buffer used in this object
+    PSC.RX_STR(@DATAIN)
+    PRINT_STR(@DATAIN)
+      -or-
+    PRINT_STR(PSC.RX_STR(0))
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+  and associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+  and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+  subject to the following conditions: 
+   
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. 
+   
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+  PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+  FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

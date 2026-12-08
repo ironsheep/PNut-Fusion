@@ -1,0 +1,4 @@
+top.spin(2:9) : error : Expected ")"
+Line:
+  foo(1 2)
+Offending Item: 2

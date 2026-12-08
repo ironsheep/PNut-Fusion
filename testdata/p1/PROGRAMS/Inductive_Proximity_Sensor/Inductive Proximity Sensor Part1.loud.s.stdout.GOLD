@@ -1,0 +1,12 @@
+CON, _XINFREQ, 5000000
+CON, _CLKMODE, 1032
+CON, SensePin, 0
+CON, DrivePin, 1
+CON, FPin, 7
+CON, StartFrequency, 800000
+CON, StopFrequency, 10000000
+CON, SweepStep, 25000
+PUB, Proximity_Sensor_Demo, 0, 0
+PARAM, Synth, _Pin, 1, 0
+PARAM, Synth, Freq, 1, 1
+PUB, Synth, 1, 2

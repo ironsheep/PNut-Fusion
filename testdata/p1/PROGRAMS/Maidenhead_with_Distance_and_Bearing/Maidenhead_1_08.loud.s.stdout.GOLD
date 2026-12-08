@@ -1,0 +1,17 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, LATITUDE, 1
+CON, LONGITUDE, 0
+PARAM, ValidGrid, stringptr, 0, 0
+PUB, ValidGrid, 0, 1
+PARAM, Distance, src, 1, 0
+PARAM, Distance, tar, 1, 1
+PUB, Distance, 1, 2
+PARAM, Bearing, src, 2, 0
+PARAM, Bearing, tar, 2, 1
+PUB, Bearing, 2, 2
+PARAM, NMEACS, nmeastr, 3, 0
+PUB, NMEACS, 3, 1
+PARAM, NMEA2MH, nmeastr, 4, 0
+PARAM, NMEA2MH, mstr, 4, 1
+PUB, NMEA2MH, 4, 2

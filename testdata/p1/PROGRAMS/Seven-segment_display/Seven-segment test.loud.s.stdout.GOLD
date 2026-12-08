@@ -1,0 +1,6 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, lowDigit, 3
+CON, digits, 5
+CON, Segment0, 9
+PUB, Start, 0, 0

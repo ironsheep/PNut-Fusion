@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+VocalTract.full
+VocalTract.sample_ptr
+VocalTractDemo_mama.set
+---------------
+    3 methods removed
+    0 objects removed
+   88 bytes saved
+--------------------------

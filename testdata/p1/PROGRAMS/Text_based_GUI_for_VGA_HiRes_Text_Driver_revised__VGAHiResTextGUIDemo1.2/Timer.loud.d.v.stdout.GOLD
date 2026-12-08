@@ -1,0 +1,152 @@
+Compiling...
+Timer.spin
+Done.
+Program size is 260 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: REGISTER
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: UNREGISTER
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: SET
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: ISCLR
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: READ
+TYPE: 53   VALUE: 00000207 (00000005)   NAME: EXECUTE
+TYPE: 4A   VALUE: 00000020 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 00000024 (00000004)   NAME: STACK
+TYPE: 48   VALUE: 00000054 (00000034)   NAME: TMRS_USED
+TYPE: 49   VALUE: 0000005C (0000003c)   NAME: TIMERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY1
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: NEW_TMR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IDX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TMRID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TMRID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TMRID
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CLR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TMRID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PTR_TMRS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: IDX
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: INTERVAL_CNT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TIME_BASE
+
+Distilled longs: 0
+
+OBJ bytes: 290
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 F4 00 F4 00 08 00 6C 00 00 00 8A 00 04 00   ........l.......
+0010- A3 00 00 00 B3 00 00 00 BF 00 00 00 CB 00 00 00   ................
+0020- D0 00 0C 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0030- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0040- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0050- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0060- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0070- A7 5C 35 37 02 19 87 54 35 37 02 18 64 A7 5C 39   .\57...T57..d.\9
+0080- 02 07 C7 24 15 28 36 EC C5 20 C4 20 61 32 35 65   ...$.(6.. . a25e
+0090- 64 94 54 35 FC 0A 07 36 64 95 54 64 61 32 35 37   d.T5...6d.Tda257
+00A0- 22 66 02 6C 34 61 32 64 94 54 36 FC 0A 08 35 64   "f.l4a2d.T6...5d
+00B0- B5 5C 35 64 95 54 32 64 94 54 36 FC 0A 04 68 64   .\5d.T2d.T6...hd
+00C0- B5 5C 32 35 61 64 B4 5C 35 FC 0A 02 36 61 32 64   .\25ad.\5...6a2d
+00D0- B4 5C 33 32 35 C0 64 F6 71 3F 91 75 70 76 CC 23   .\325.d.q?.upv.#
+00E0- 35 6D 68 6C B0 35 FB 0A 05 36 68 6C B2 4D 35 37   5mhl.5...6hl.M57
+00F0- 22 6E 02 6E 04 66 32 00 3D 53 54 41 52 54 01 52   "n.n.f2.=START.R
+0100- 45 47 49 53 54 45 52 00 55 4E 52 45 47 49 53 54   EGISTER.UNREGIST
+0110- 45 52 01 53 45 54 02 49 53 43 4C 52 01 52 45 41   ER.SET.ISCLR.REA
+0120- 44 01                                             D.
+ ===========================================================================
+  VGA High-Res Text UI Elements Base UI Support Functions  v1.2
+
+  FILE: Timer.spin
+  Author: Allen Marincak
+  Copyright (c) 2009 Allen MArincak
+  See end of file for terms of use
+ ===========================================================================
+
+ ============================================================================
+  Timer function
+ ============================================================================
+
+ Starts a new cog to provide timing functionality.
+
+ There are 8 timers available, the code running on the new cog simply
+ decrements each timer value at the rate specified  in the start() call.
+
+ Only the first object to create this needs to call the START method. That
+ will launch it on a new COG, other objects can reference it in the OBJ
+ section but do not need to start it, just call the public methods.
+ ============================================================================
+
+Object "Timer" Interface:
+
+PUB  start( period ) : 
+PUB  register : 
+PUB  unregister( tmrid )
+PUB  set( tmrid, val )
+PUB  isClr( tmrid ) : 
+PUB  read( tmrid )
+
+Program:  61 Longs
+Variable: 0 Longs
+
+_______________________
+PUB  start( period ) : 
+
+
+ Launches TIMER TASK on new cog, returns 0 on error, else the cog that was
+ started up.
+    - period is the fractional part of a second to operate at
+      example:  10 = 1/10th of a second
+                30 = 1/30th of a second
+               100 = 1/100th of a second
+
+________________
+PUB  register : 
+
+ Register a timer. Returns the first free timer (8 timers numbered 0 to 7)
+ or returns -1 if none are available.
+
+________________________
+PUB  unregister( tmrid )
+
+ Unregisters a timer, frees it up for reuse.
+
+______________________
+PUB  set( tmrid, val )
+
+ Sets a registered timer with a 16 bit value. 
+
+______________________
+PUB  isClr( tmrid ) : 
+
+ Checks the status of the registered timer.
+ returns 1 if it has expired (zeroed)
+         0 if is still running
+
+__________________
+PUB  read( tmrid )
+
+ returns the current count of a registered timer.
+ new cog executes this, it just decrements the timers
+Ÿ
+‘                     TERMS OF USE: MIT License                              ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy‘
+‘of this software and associated documentation files (the "Software"), to    ‘
+‘deal in the Software without restriction, including without limitation the  ‘
+‘rights to use, copy, modify, merge, publish, distribute, sublicense, and/or ‘
+‘sell copies of the Software, and to permit persons to whom the Software is  ‘
+‘furnished to do so, subject to the following conditions:                    ‘
+‘                                                                            ‘
+‘The above copyright notice and this permission notice shall be included in  ‘
+‘all copies or substantial portions of the Software.                         ‘
+‘                                                                            ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR  ‘
+‘IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,    ‘
+‘FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE ‘
+‘AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER      ‘
+‘LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING     ‘
+‘FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS‘
+‘IN THE SOFTWARE.                                                            ‘
+œ

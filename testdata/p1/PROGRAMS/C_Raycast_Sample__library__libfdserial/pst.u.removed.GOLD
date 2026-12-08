@@ -1,0 +1,35 @@
+Unused Method Elimination:
+Unused Methods:
+pst.Chars
+pst.Str
+pst.StrIn
+pst.StrInMax
+pst.Dec
+pst.DecIn
+pst.Bin
+pst.BinIn
+pst.Hex
+pst.HexIn
+pst.ClearEnd
+pst.ClearBelow
+pst.Home
+pst.Position
+pst.PositionX
+pst.PositionY
+pst.NewLine
+pst.LineFeed
+pst.MoveLeft
+pst.MoveRight
+pst.MoveUp
+pst.MoveDown
+pst.Tab
+pst.Backspace
+pst.Beep
+pst.RxCount
+pst.RxFlush
+pst.StrToBase
+---------------
+   28 methods removed
+    0 objects removed
+  580 bytes saved
+--------------------------

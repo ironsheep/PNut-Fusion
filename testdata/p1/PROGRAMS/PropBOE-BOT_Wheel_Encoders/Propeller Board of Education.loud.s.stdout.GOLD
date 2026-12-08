@@ -1,0 +1,6 @@
+PARAM, Clock, clockfreq, 0, 0
+PUB, Clock, 0, 1
+PARAM, OscFreq, XINFrequency, 1, 0
+PUB, OscFreq, 1, 1
+PARAM, ClockSet, Mode, 2, 0
+PUB, ClockSet, 2, 1

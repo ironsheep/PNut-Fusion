@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+74c92Xbuffer.Stop
+74c92Xbuffer.ReadBuffer
+74c92Xbuffer.Read
+74c92Xbuffer.ReadSize
+74c92Xbuffer.Search
+---------------
+    5 methods removed
+    0 objects removed
+  168 bytes saved
+--------------------------

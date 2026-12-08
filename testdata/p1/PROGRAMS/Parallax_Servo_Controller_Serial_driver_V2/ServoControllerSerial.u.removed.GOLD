@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+ServoControllerSerial.SETPOS
+ServoControllerSerial.GETPOS
+---------------
+    2 methods removed
+    0 objects removed
+  100 bytes saved
+--------------------------

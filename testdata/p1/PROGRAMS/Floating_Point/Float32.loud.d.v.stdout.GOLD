@@ -1,0 +1,653 @@
+Compiling...
+Float32.spin
+Done.
+Program size is 2404 bytes
+TYPE: 43   VALUE: 00010000 (00000000)   NAME: FADDCMD
+TYPE: 43   VALUE: 00020000 (00000000)   NAME: FSUBCMD
+TYPE: 43   VALUE: 00030000 (00000000)   NAME: FMULCMD
+TYPE: 43   VALUE: 00040000 (00000000)   NAME: FDIVCMD
+TYPE: 43   VALUE: 00050000 (00000000)   NAME: FFLOATCMD
+TYPE: 43   VALUE: 00060000 (00000000)   NAME: FTRUNCCMD
+TYPE: 43   VALUE: 00070000 (00000000)   NAME: FROUNDCMD
+TYPE: 43   VALUE: 00080000 (00000000)   NAME: FSQRCMD
+TYPE: 43   VALUE: 00090000 (00000000)   NAME: FCMPCMD
+TYPE: 43   VALUE: 000A0000 (00000000)   NAME: SINCMD
+TYPE: 43   VALUE: 000B0000 (00000000)   NAME: COSCMD
+TYPE: 43   VALUE: 000C0000 (00000000)   NAME: TANCMD
+TYPE: 43   VALUE: 000D0000 (00000000)   NAME: LOGCMD
+TYPE: 43   VALUE: 000E0000 (00000000)   NAME: LOG10CMD
+TYPE: 43   VALUE: 000F0000 (00000000)   NAME: EXPCMD
+TYPE: 43   VALUE: 00100000 (00000000)   NAME: EXP10CMD
+TYPE: 43   VALUE: 00110000 (00000000)   NAME: POWCMD
+TYPE: 43   VALUE: 00120000 (00000000)   NAME: FRACCMD
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: SIGNFLAG
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: ZEROFLAG
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: NANFLAG
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: FADD
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: FSUB
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: FMUL
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: FDIV
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: FFLOAT
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: FTRUNC
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: FROUND
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: FSQR
+TYPE: 53   VALUE: 0000020B (00000004)   NAME: FCMP
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: SIN
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: COS
+TYPE: 53   VALUE: 0000010E (00000004)   NAME: TAN
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: LOG
+TYPE: 53   VALUE: 00000110 (00000004)   NAME: LOG10
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: EXP
+TYPE: 53   VALUE: 00000112 (00000004)   NAME: EXP10
+TYPE: 53   VALUE: 00000213 (00000004)   NAME: POW
+TYPE: 53   VALUE: 00000114 (00000004)   NAME: FRAC
+TYPE: 53   VALUE: 00000115 (00000004)   NAME: FNEG
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: FABS
+TYPE: 53   VALUE: 00000117 (00000004)   NAME: RADIANS
+TYPE: 53   VALUE: 00000118 (00000004)   NAME: DEGREES
+TYPE: 53   VALUE: 00000219 (00000004)   NAME: FMIN
+TYPE: 53   VALUE: 0000021A (00000004)   NAME: FMAX
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: COMMAND
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CMDRETURN
+TYPE: 4A   VALUE: 0000006C (00000000)   NAME: GETCOMMAND
+TYPE: 4A   VALUE: 0000009C (00000030)   NAME: CMDTABLE
+TYPE: 4A   VALUE: 0000012C (000000c0)   NAME: CMDTABLEEND
+TYPE: 4A   VALUE: 0000012C (000000c0)   NAME: EXITNAN
+TYPE: 4A   VALUE: 00000130 (000000c4)   NAME: ENDCOMMAND
+TYPE: 4A   VALUE: 00000144 (000000d8)   NAME: CMD_FCMP
+TYPE: 4A   VALUE: 0000014C (000000e0)   NAME: CMD_FCMP_RET
+TYPE: 4A   VALUE: 00000150 (000000e4)   NAME: _FSUBI
+TYPE: 4A   VALUE: 00000158 (000000ec)   NAME: GETB
+TYPE: 4A   VALUE: 0000015C (000000f0)   NAME: _FSUB
+TYPE: 4A   VALUE: 00000164 (000000f8)   NAME: _FADDI
+TYPE: 4A   VALUE: 0000016C (00000100)   NAME: GETB
+TYPE: 4A   VALUE: 00000170 (00000104)   NAME: _FADD
+TYPE: 4A   VALUE: 000001C0 (00000154)   NAME: _FSUBI_RET
+TYPE: 4A   VALUE: 000001C0 (00000154)   NAME: _FSUB_RET
+TYPE: 4A   VALUE: 000001C0 (00000154)   NAME: _FADDI_RET
+TYPE: 4A   VALUE: 000001C0 (00000154)   NAME: _FADD_RET
+TYPE: 4A   VALUE: 000001C4 (00000158)   NAME: _FMULI
+TYPE: 4A   VALUE: 000001CC (00000160)   NAME: GETB
+TYPE: 4A   VALUE: 000001D0 (00000164)   NAME: _FMUL
+TYPE: 4A   VALUE: 000001EC (00000180)   NAME: MULTIPLY
+TYPE: 4A   VALUE: 00000208 (0000019c)   NAME: _FMULI_RET
+TYPE: 4A   VALUE: 00000208 (0000019c)   NAME: _FMUL_RET
+TYPE: 4A   VALUE: 0000020C (000001a0)   NAME: _FDIVI
+TYPE: 4A   VALUE: 00000214 (000001a8)   NAME: GETB
+TYPE: 4A   VALUE: 00000218 (000001ac)   NAME: _FDIV
+TYPE: 4A   VALUE: 00000234 (000001c8)   NAME: DIVIDE
+TYPE: 4A   VALUE: 00000254 (000001e8)   NAME: _FDIVI_RET
+TYPE: 4A   VALUE: 00000254 (000001e8)   NAME: _FDIV_RET
+TYPE: 4A   VALUE: 00000258 (000001ec)   NAME: _FFLOAT
+TYPE: 4A   VALUE: 00000270 (00000204)   NAME: NORMALIZE
+TYPE: 4A   VALUE: 00000288 (0000021c)   NAME: _FFLOAT_RET
+TYPE: 4A   VALUE: 0000028C (00000220)   NAME: _FTRUNC
+TYPE: 4A   VALUE: 00000294 (00000228)   NAME: _FROUND
+TYPE: 4A   VALUE: 00000298 (0000022c)   NAME: FIX
+TYPE: 4A   VALUE: 000002CC (00000260)   NAME: _FTRUNC_RET
+TYPE: 4A   VALUE: 000002CC (00000260)   NAME: _FROUND_RET
+TYPE: 4A   VALUE: 000002D0 (00000264)   NAME: _FSQR
+TYPE: 4A   VALUE: 000002FC (00000290)   NAME: SQRT
+TYPE: 4A   VALUE: 00000310 (000002a4)   NAME: MULTIPLY
+TYPE: 4A   VALUE: 0000033C (000002d0)   NAME: _FSQR_RET
+TYPE: 4A   VALUE: 00000340 (000002d4)   NAME: _FCMPI
+TYPE: 4A   VALUE: 00000348 (000002dc)   NAME: GETB
+TYPE: 4A   VALUE: 0000034C (000002e0)   NAME: _FCMP
+TYPE: 4A   VALUE: 00000374 (00000308)   NAME: CMP1 
+TYPE: 4A   VALUE: 00000384 (00000318)   NAME: CMP2 
+TYPE: 4A   VALUE: 00000388 (0000031c)   NAME: EXIT 
+TYPE: 4A   VALUE: 00000394 (00000328)   NAME: _FCMPI_RET
+TYPE: 4A   VALUE: 00000394 (00000328)   NAME: _FCMP_RET
+TYPE: 4A   VALUE: 00000398 (0000032c)   NAME: _COS
+TYPE: 4A   VALUE: 000003A0 (00000334)   NAME: _SIN
+TYPE: 4A   VALUE: 000003E0 (00000374)   NAME: SIN1
+TYPE: 4A   VALUE: 00000454 (000003e8)   NAME: SIN2
+TYPE: 4A   VALUE: 0000045C (000003f0)   NAME: _COS_RET
+TYPE: 4A   VALUE: 0000045C (000003f0)   NAME: _SIN_RET
+TYPE: 4A   VALUE: 00000460 (000003f4)   NAME: _TAN
+TYPE: 4A   VALUE: 0000047C (00000410)   NAME: _TAN_RET
+TYPE: 4A   VALUE: 00000480 (00000414)   NAME: _LOG
+TYPE: 4A   VALUE: 0000048C (00000420)   NAME: _LOG_RET
+TYPE: 4A   VALUE: 00000490 (00000424)   NAME: _LOG10
+TYPE: 4A   VALUE: 0000049C (00000430)   NAME: _LOG10_RET
+TYPE: 4A   VALUE: 000004A0 (00000434)   NAME: _LOG2
+TYPE: 4A   VALUE: 000004E4 (00000478)   NAME: EXITNAN
+
+TYPE: 4A   VALUE: 000004E8 (0000047c)   NAME: _LOG2_RET
+TYPE: 4A   VALUE: 000004EC (00000480)   NAME: _EXP
+TYPE: 4A   VALUE: 000004F8 (0000048c)   NAME: _EXP10
+TYPE: 4A   VALUE: 00000500 (00000494)   NAME: _EXP2
+TYPE: 4A   VALUE: 00000574 (00000508)   NAME: _EXP_RET
+TYPE: 4A   VALUE: 00000574 (00000508)   NAME: _EXP10_RET
+TYPE: 4A   VALUE: 00000574 (00000508)   NAME: _EXP2_RET
+TYPE: 4A   VALUE: 00000578 (0000050c)   NAME: _POW
+TYPE: 4A   VALUE: 000005B0 (00000544)   NAME: POW1
+TYPE: 4A   VALUE: 000005B8 (0000054c)   NAME: POW2
+TYPE: 4A   VALUE: 000005C0 (00000554)   NAME: POW3
+TYPE: 4A   VALUE: 000005EC (00000580)   NAME: _POW_RET
+TYPE: 4A   VALUE: 000005F0 (00000584)   NAME: _FRAC
+TYPE: 4A   VALUE: 0000060C (000005a0)   NAME: EXIT
+TYPE: 4A   VALUE: 00000614 (000005a8)   NAME: _FRAC_RET
+TYPE: 4A   VALUE: 00000618 (000005ac)   NAME: LOADTABLE
+TYPE: 4A   VALUE: 0000063C (000005d0)   NAME: LOAD2
+TYPE: 4A   VALUE: 00000660 (000005f4)   NAME: LOADTABLE_RET
+TYPE: 4A   VALUE: 00000664 (000005f8)   NAME: FLOAT18BITS
+TYPE: 4A   VALUE: 0000066C (00000600)   NAME: FLOAT16BITS
+TYPE: 4A   VALUE: 00000670 (00000604)   NAME: FLOATBITS
+TYPE: 4A   VALUE: 00000680 (00000614)   NAME: FLOAT18BITS_RET
+TYPE: 4A   VALUE: 00000680 (00000614)   NAME: FLOAT16BITS_RET
+TYPE: 4A   VALUE: 00000680 (00000614)   NAME: FLOATBITS_RET
+TYPE: 4A   VALUE: 00000684 (00000618)   NAME: _UNPACK2
+TYPE: 4A   VALUE: 000006B0 (00000644)   NAME: _UNPACK2_RET
+TYPE: 4A   VALUE: 000006B4 (00000648)   NAME: _UNPACK
+TYPE: 4A   VALUE: 000006E8 (0000067c)   NAME: ZEROSUBNORMAL
+TYPE: 4A   VALUE: 000006FC (00000690)   NAME: SUBNORM
+TYPE: 4A   VALUE: 00000700 (00000694)   NAME: SUBNORM2
+TYPE: 4A   VALUE: 00000714 (000006a8)   NAME: FINITE
+TYPE: 4A   VALUE: 0000071C (000006b0)   NAME: EXIT1
+TYPE: 4A   VALUE: 00000720 (000006b4)   NAME: EXIT2
+TYPE: 4A   VALUE: 00000728 (000006bc)   NAME: _UNPACK_RET
+TYPE: 4A   VALUE: 0000072C (000006c0)   NAME: _PACK
+TYPE: 4A   VALUE: 00000738 (000006cc)   NAME: NORMALIZE
+TYPE: 4A   VALUE: 00000764 (000006f8)   NAME: SUBNORMAL
+TYPE: 4A   VALUE: 00000778 (0000070c)   NAME: EXIT1
+TYPE: 4A   VALUE: 0000078C (00000720)   NAME: _PACK_RET
+TYPE: 4A   VALUE: 00000790 (00000724)   NAME: ZERO
+TYPE: 4A   VALUE: 00000794 (00000728)   NAME: ONE
+TYPE: 4A   VALUE: 00000798 (0000072c)   NAME: NAN
+TYPE: 4A   VALUE: 0000079C (00000730)   NAME: MINUS23
+TYPE: 4A   VALUE: 000007A0 (00000734)   NAME: MASK23
+TYPE: 4A   VALUE: 000007A4 (00000738)   NAME: MASK29
+TYPE: 4A   VALUE: 000007A8 (0000073c)   NAME: BIT16
+TYPE: 4A   VALUE: 000007AC (00000740)   NAME: BIT29
+TYPE: 4A   VALUE: 000007B0 (00000744)   NAME: BIT30
+TYPE: 4A   VALUE: 000007B4 (00000748)   NAME: BIT31
+TYPE: 4A   VALUE: 000007B8 (0000074c)   NAME: LOGTABLE
+TYPE: 4A   VALUE: 000007BC (00000750)   NAME: ALOGTABLE
+TYPE: 4A   VALUE: 000007C0 (00000754)   NAME: TABLEMASK
+TYPE: 4A   VALUE: 000007C4 (00000758)   NAME: SINETABLE
+TYPE: 4A   VALUE: 000007C8 (0000075c)   NAME: SIN_90
+TYPE: 4A   VALUE: 000007CC (00000760)   NAME: SIN_180
+TYPE: 4B   VALUE: 000007D0 (00000764)   NAME: T1
+TYPE: 4B   VALUE: 000007D0 (00000768)   NAME: T2
+TYPE: 4B   VALUE: 000007D0 (0000076c)   NAME: T3
+TYPE: 4B   VALUE: 000007D0 (00000770)   NAME: T4
+TYPE: 4B   VALUE: 000007D0 (00000774)   NAME: T5
+TYPE: 4B   VALUE: 000007D0 (00000778)   NAME: T6
+TYPE: 4B   VALUE: 000007D0 (0000077c)   NAME: T7
+TYPE: 4B   VALUE: 000007D0 (00000780)   NAME: T8
+TYPE: 4B   VALUE: 000007D0 (00000784)   NAME: STATUS
+TYPE: 4B   VALUE: 000007D0 (00000788)   NAME: FNUMA
+TYPE: 4B   VALUE: 000007D0 (0000078c)   NAME: FLAGA
+TYPE: 4B   VALUE: 000007D0 (00000790)   NAME: EXPA
+TYPE: 4B   VALUE: 000007D0 (00000794)   NAME: MANA
+TYPE: 4B   VALUE: 000007D0 (00000798)   NAME: FNUMB
+TYPE: 4B   VALUE: 000007D0 (0000079c)   NAME: FLAGB
+TYPE: 4B   VALUE: 000007D0 (000007a0)   NAME: EXPB
+TYPE: 4B   VALUE: 000007D0 (000007a4)   NAME: MANB
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+
+Distilled longs: 0
+
+OBJ bytes: 2788
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 54 09 54 09 1B 00 D0 07 00 00 DE 07 00 00   ..T.T...........
+0010- E9 07 00 00 F6 07 00 00 03 08 00 00 12 08 00 00   ................
+0020- 1F 08 00 00 2E 08 00 00 3D 08 00 00 4C 08 00 00   ........=...L...
+0030- 59 08 00 00 68 08 00 00 77 08 00 00 86 08 00 00   Y...h...w.......
+0040- 95 08 00 00 A4 08 00 00 B3 08 00 00 C2 08 00 00   ................
+0050- CF 08 00 00 DE 08 00 00 ED 08 00 00 F3 08 00 00   ................
+0060- F9 08 08 00 10 09 08 00 27 09 00 00 3D 09 00 00   ........'...=...
+0070- F0 B3 BF 0A 00 00 68 5C D9 B5 BF A0 DA C5 BF 08   ......h\........
+0080- 04 B4 FF 80 DA CD BF 08 10 B2 FF 2A 13 B2 7F 85   ...........*....
+0090- 30 00 6C 5C 01 B2 FF 2C 0A B2 FF 80 D9 01 3C 5C   0.l\...,......<\
+00A0- 41 AA FC 5C 31 00 7C 5C 3C AA FC 5C 31 00 7C 5C   A..\1.|\<..\1.|\
+00B0- 59 CE FC 5C 31 00 7C 5C 6B F4 FC 5C 31 00 7C 5C   Y..\1.|\k..\1.|\
+00C0- 7B 0E FD 5C 31 00 7C 5C 88 30 FD 5C 31 00 7C 5C   {..\1.|\.0.\1.|\
+00D0- 8A 30 FD 5C 31 00 7C 5C 99 68 FD 5C 31 00 7C 5C   .0.\1.|\.h.\1.|\
+00E0- 36 70 FC 5C 31 00 7C 5C CD F8 FD 5C 31 00 7C 5C   6p.\1.|\...\1.|\
+00F0- CB F8 FD 5C 31 00 7C 5C FD 08 FE 5C 31 00 7C 5C   ...\1.|\...\1.|\
+0100- 05 11 FE 5C 31 00 7C 5C 09 19 FE 5C 31 00 7C 5C   ...\1.|\...\1.|\
+0110- 20 85 FE 5C 31 00 7C 5C 23 85 FE 5C 31 00 7C 5C    ..\1.|\#..\1.|\
+0120- 43 C1 FE 5C 31 00 7C 5C 61 D5 FE 5C 31 00 7C 5C   C..\1.|\a..\1.|\
+0130- CB C5 BF A0 F0 B3 BF A0 04 B2 FF 80 D9 C5 3F 08   ..............?.
+0140- F0 93 3F 08 00 00 7C 5C B8 94 FD 5C E1 C5 BF A0   ..?...|\...\....
+0150- 00 00 7C 5C 55 76 BC 50 01 AA FC 80 00 CC BF A0   ..|\Uv.P........
+0160- D2 CD BF 6C 41 00 7C 5C 55 80 BC 50 01 AA FC 80   ...lA.|\U..P....
+0170- 00 CC BF A0 86 23 FF 5C 55 00 78 5C 01 C6 7F 62   .....#.\U.x\...b
+0180- E5 CB 97 A4 01 CE 7F 62 E9 D3 97 A4 E4 B3 BF A0   .......b........
+0190- E8 B3 BF 84 D9 B3 BF A8 1F B2 FF 4C E8 C9 3F C3   ...........L..?.
+01A0- D9 D3 87 38 D9 CB 93 38 E8 C9 93 A0 E9 CB BF 80   ...8...8........
+01B0- 00 CA 7F C1 01 C6 F3 68 01 C6 CF 64 E5 CB BF A8   .......h...d....
+01C0- B0 91 FF 5C 00 00 7C 5C 67 B0 BC 50 01 CE FC 80   ...\..|\g..P....
+01D0- 00 CC BF A0 86 23 FF 5C 67 00 70 5C E7 C7 BF 6C   .....#.\g.p\...l
+01E0- E8 C9 BF 80 00 B2 FF A0 20 B4 FF A0 01 D2 FF 29   ........ ......)
+01F0- E5 B3 B3 81 01 B2 FF 31 01 D2 FF 31 60 B4 FF E4   .......1...1`...
+0200- 03 B2 FF 2C D9 CB BF A0 B0 91 FF 5C 00 00 7C 5C   ...,.......\..|\
+0210- 7A D4 BC 50 01 F4 FC 80 00 CC BF A0 86 23 FF 5C   z..P.........#.\
+0220- CB C5 BB A0 7A 00 78 5C E7 C7 BF 6C E8 C9 BF 84   ....z.x\...l....
+0230- 00 B2 FF A0 1E B4 FF A0 01 B2 FF 2C E9 CB 3F C3   ...........,..?.
+0240- E9 CB AF 84 01 B2 EF 80 01 CA FF 2C 72 B4 FF E4   ...........,r...
+0250- D9 CB BF A0 B0 91 FF 5C 00 00 7C 5C E2 C7 BF A0   .......\..|\....
+0260- 00 C4 FF A0 E3 CB BF AA 87 00 68 5C 1F C6 FF 28   ..........h\...(
+0270- 1F C8 FF A0 01 CA FF 2D 01 C8 CF 84 81 00 4C 5C   .......-......L\
+0280- 01 CA FF 30 02 CA FF 28 B0 91 FF 5C 00 00 7C 5C   ...0...(...\..|\
+0290- 00 B2 FF A0 8B 00 7C 5C 01 B2 FF A0 92 5F FF 5C   ......|\....._.\
+02A0- 98 00 70 5C 02 CA FF 2C 00 C4 FF A0 E4 C9 BF A4   ..p\...,........
+02B0- 1E C8 FF 82 20 C8 7F C1 98 00 6C 5C E4 CB BF 28   .... .....l\...(
+02C0- D9 CB BF 80 01 CA FF 28 01 C6 7F 62 E5 C5 BF 9C   .......(...b....
+02D0- 00 00 7C 5C 92 5F FF 5C 00 C4 CF A0 B4 00 78 5C   ..|\._.\......x\
+02E0- 01 C6 7F 62 CB C5 97 A0 B4 00 54 5C 01 C8 7F 62   ...b......T\...b
+02F0- 01 CA EB 28 01 C8 FF 38 D1 B3 BF A0 1F B4 FF A0   ...(...8........
+0300- D9 C5 BF 68 20 B6 FF A0 00 B8 FF A0 E2 BB BF A0   ...h ...........
+0310- 01 BA FF 29 E2 B9 B3 81 01 B8 FF 31 01 BA FF 31   ...).......1...1
+0320- A9 B6 FF E4 DC CB 3F C1 D9 C5 B3 6C 01 B2 FF 28   ......?....l...(
+0330- A4 B4 FF E4 E2 CB BF A0 01 CA FF 28 B0 91 FF 5C   ...........(...\
+0340- 00 00 7C 5C CA 6E BD 50 01 94 FD 80 00 CC BF A0   ..|\.n.P........
+0350- E2 B3 BF A0 E6 B3 BF 6C D2 B3 BF 62 C2 00 68 5C   .......l...b..h\
+0360- E2 B3 BF A0 E6 B3 BF 68 D2 B3 BF 67 C7 00 68 5C   .......h...g..h\
+0370- D2 C5 3F 61 C7 00 7C 5C D2 C5 3F 62 C6 00 54 5C   ..?a..|\..?b..T\
+0380- E6 C5 3F 87 C7 00 7C 5C E2 CD 3F 87 01 C2 FF A0   ..?...|\..?.....
+0390- E1 C3 B3 A4 00 C2 EB A0 00 00 7C 5C 3E AA FC 5C   ..........|\>..\
+03A0- DB 0F C9 3F E2 BD BF A0 68 F4 FC 5C DB 0F C9 40   ...?....h..\...@
+03B0- 88 30 FD 5C CB C5 3F 86 FC 00 68 5C 7B 0E FD 5C   .0.\..?...h\{..\
+03C0- 56 CE FC 5C DB 0F C9 40 E2 CD BF A0 DE C5 BF A0   V..\...@........
+03D0- 3C AA FC 5C D2 C5 3F 62 DD 00 68 5C 3E AA FC 5C   <..\..?b..h\>..\
+03E0- DB 0F C9 40 56 CE FC 5C 83 F9 A2 44 E2 BB BF A0   ...@V..\...D....
+03F0- 61 D5 FE 5C E2 B9 BF A0 DD C5 BF A0 88 30 FD 5C   a..\.........0.\
+0400- D7 C5 3F 61 D8 C5 3F 62 E2 C5 BF B0 D6 C5 BF 68   ..?a..?b.......h
+0410- 01 C4 FF 2C E2 B5 BF 04 DA B5 BF BC 02 C4 CF 80   ...,............
+0420- 02 C4 F3 84 E2 B7 BF 04 DB B7 BF BC DA C5 BF A0   ................
+0430- 7B 0E FD 5C DC CD BF A2 FA 00 68 5C E2 BB BF A0   {..\......h\....
+0440- DB C5 BF A0 DA C5 BF 84 7B 0E FD 5C 59 CE FC 5C   ........{..\Y..\
+0450- DD CD BF A0 41 AA FC 5C 68 F4 FC 5C 00 FF 7F 47   ....A..\h..\...G
+0460- 00 00 7C 5C E2 BF BF A0 CB F8 FD 5C E2 C1 BF A0   ..|\.......\....
+0470- DF C5 BF A0 CD F8 FD 5C E0 CD BF A0 6B F4 FC 5C   .......\....k..\
+0480- 00 00 7C 5C 0D 3F FE 5C 68 F4 FC 5C 3B AA B8 3F   ..|\.?.\h..\;..?
+0490- 00 00 7C 5C 0D 3F FE 5C 68 F4 FC 5C 78 9A 54 40   ..|\.?.\h..\x.T@
+04A0- 00 00 7C 5C 92 5F FF 5C 1E 01 78 5C 01 C6 7F 62   ..|\._.\..x\...b
+04B0- 1E 01 54 5C E4 BB BF A0 E5 B3 BF A0 11 B2 FF 28   ..T\...........(
+04C0- D5 B3 BF 60 D3 B3 BF 80 7E 0B FF 5C E2 B5 BF A0   ...`....~..\....
+04D0- 6B FB FE 5C E2 CD BF A0 DD C5 BF A0 7B 0E FD 5C   k..\........{..\
+04E0- 41 AA FC 5C 1F 01 7C 5C CB C5 BF A0 00 00 7C 5C   A..\..|\......|\
+04F0- 56 CE FC 5C 3B AA B8 3F 25 01 7C 5C 56 CE FC 5C   V..\;..?%.|\V..\
+0500- 78 9A 54 40 92 5F FF 5C 42 01 70 5C CA C5 AB A0   x.T@._.\B.p\....
+0510- 42 01 68 5C E2 BB BF A0 88 30 FD 5C E2 B9 BF A8   B.h\.....0.\....
+0520- DD C5 BF A0 61 D5 FE 5C 92 5F FF 5C E4 C9 BF A4   ....a..\._.\....
+0530- E4 CB BF 28 E5 B3 BF A0 11 B2 FF 28 D5 B3 BF 60   ...(.......(...`
+0540- D4 B3 BF 80 7E 0B FF 5C E2 B5 BF A0 6B FB FE 5C   ....~..\....k..\
+0550- 3E AA FC 5C 00 00 80 3F 92 5F FF 5C DC C9 BF 80   >..\...?._.\....
+0560- B0 91 FF 5C D2 BB 3F 62 42 01 68 5C E2 CD BF A0   ...\..?bB.h\....
+0570- CA C5 BF A0 6B F4 FC 5C 00 00 7C 5C CB CD 3F 62   ....k..\..|\..?b
+0580- CA C5 AB A0 E2 BF BF A1 55 01 4C 5C E6 C5 BF A0   ........U.L\....
+0590- 92 5F FF 5C DF C5 BF A0 53 01 68 5C D2 C9 3F 62   ._.\....S.h\..?b
+05A0- 51 01 54 5C 17 C8 FF 4C E4 CB BF 2C CE CB 3F 62   Q.T\...L...,..?b
+05B0- 53 01 68 5C CB C5 BF A0 60 01 7C 5C D0 CB 3F 62   S.h\....`.|\..?b
+05C0- D2 BF AB 64 D2 CD 3F 61 D2 C5 BF 66 51 01 60 5C   ...d..?a...fQ.`\
+05D0- 60 01 68 5C E6 BD BF A0 0D 3F FE 5C DE CD BF A0   `.h\.....?.\....
+05E0- 59 CE FC 5C 25 85 FE 5C D2 BF 3F 62 D2 C5 97 6C   Y..\%..\..?b...l
+05F0- 00 00 7C 5C 92 5F FF 5C D2 C9 3F 62 68 01 74 5C   ..|\._.\..?bh.t\
+0600- 17 C8 FF 4C E4 CB BF 2C CE CB BF 60 00 C8 FF A0   ...L...,...`....
+0610- B0 91 FF 5C D2 C5 BF 64 00 00 7C 5C D9 B7 BF 04   ...\...d..|\....
+0620- 00 B4 7F 86 00 B2 EB A0 74 01 68 5C 02 B2 FF 80   ........t.h\....
+0630- D5 B3 3F 62 CF B3 AB A0 D9 B3 97 04 DB B3 BF 84   ..?b............
+0640- DB CB BF A0 80 0B FF 5C E2 B7 BF A0 D9 CB BF A0   .......\........
+0650- 80 0B FF 5C DA CD BF A0 59 CE FC 5C DB CD BF A0   ...\....Y..\....
+0660- 41 AA FC 5C 00 00 7C 5C 0E CA FF 2C 81 01 7C 5C   A..\..|\...,..|\
+0670- 10 CA FF 2C 03 CA FF 28 00 C6 FF A0 00 C8 FF A0   ...,...(........
+0680- B0 91 FF 5C 00 00 7C 5C E2 B3 BF A0 E6 C5 BF A0   ...\..|\........
+0690- 92 5F FF 5C 91 01 70 5C E2 CD BF A0 E3 CF BF A0   ._.\..p\........
+06A0- E4 D1 BF A0 E5 D3 BF A0 D9 C5 BF A0 92 5F FF 5C   ............._.\
+06B0- 00 D2 7F 86 00 00 7C 5C E2 C7 BF A0 1F C6 FF 28   ......|\.......(
+06C0- E2 CB BF A0 CD CB BF 60 E2 C9 BF A0 01 C8 FF 2C   .......`.......,
+06D0- 18 C8 FF 2A 9F 01 68 5C FF C8 7F 86 AA 01 54 5C   ...*..h\......T\
+06E0- CB C5 BF A0 08 C6 FF A0 AD 01 7C 5C E4 CB 3F 6A   ..........|\..?j
+06F0- A4 01 54 5C 02 C6 FF 68 96 C8 FF A4 AD 01 7C 5C   ..T\...h......|\
+0700- 07 CA FF 2C D0 CB 3F 62 AC 01 54 5C 01 CA FF 2C   ...,..?b..T\...,
+0710- 01 C8 FF 84 A5 01 7C 5C 06 CA FF 2C D0 CB BF 68   ......|\...,...h
+0720- 7F C8 FF 84 08 C6 7F 61 00 CA 7F 86 00 00 7C 5C   .......a......|\
+0730- 00 CA 7F 86 00 C8 EB A0 C3 01 68 5C 01 CA FF 2D   ..........h\...-
+0740- 01 C8 CF 84 B3 01 4C 5C 02 C8 FF 80 00 CB FF 81   ......L\........
+0750- 01 C8 F3 80 7F C8 FF 80 CC C9 BF 40 FF C8 FF 44   ...........@...D
+0760- 01 C8 7F C1 C3 01 4C 5C 01 CA FF 68 01 CA FF 20   ......L\...h... 
+0770- E4 C9 BF A4 E4 CB BF 28 00 C8 FF A0 E5 C5 BF A0   .......(........
+0780- 09 C4 FF 28 E4 C5 BF 58 1F C6 FF 2C E3 C5 BF 68   ...(...X...,...h
+0790- 00 00 7C 5C 00 00 00 00 00 00 80 3F FF FF FF 7F   ..|\.......?....
+07A0- E9 FF FF FF FF FF 7F 00 FF FF FF 1F 00 00 01 00   ................
+07B0- 00 00 00 20 00 00 00 40 00 00 00 80 00 C0 00 00   ... ...@........
+07C0- 00 D0 00 00 FE 0F 00 00 00 70 00 00 00 08 00 00   .........p......
+07D0- 00 10 00 00 01 05 02 34 C7 6C 47 28 36 EC 42 80   .......4.lG(6.B.
+07E0- 61 32 40 0A 05 42 98 36 ED 21 46 18 32 37 0F 67   a2@..B.6.!F.27.g
+07F0- EC 45 44 0A 02 04 7B 48 33 32 37 10 67 EC 45 44   .ED...{H327.g.ED
+0800- 0A 02 04 7B 48 33 32 3A 03 00 00 67 EC 45 44 0A   ...{H32:...g.ED.
+0810- 02 04 7B 48 33 32 37 11 67 EC 45 44 0A 02 04 7B   ..{H327.g.ED...{
+0820- 48 33 32 3A 05 00 00 67 EC 45 44 0A 02 04 7B 48   H32:...g.ED...{H
+0830- 33 32 3A 06 00 00 67 EC 45 44 0A 02 04 7B 48 33   32:...g.ED...{H3
+0840- 32 3A 07 00 00 67 EC 45 44 0A 02 04 7B 48 33 32   2:...g.ED...{H32
+0850- 37 12 67 EC 45 44 0A 02 04 7B 48 33 32 3A 09 00   7.g.ED...{H32:..
+0860- 00 67 EC 45 44 0A 02 04 7B 48 33 32 3A 0A 00 00   .g.ED...{H32:...
+0870- 67 EC 45 44 0A 02 04 7B 48 33 32 3A 0B 00 00 67   g.ED...{H32:...g
+0880- EC 45 44 0A 02 04 7B 48 33 32 3A 0C 00 00 67 EC   .ED...{H32:...g.
+0890- 45 44 0A 02 04 7B 48 33 32 3A 0D 00 00 67 EC 45   ED...{H32:...g.E
+08A0- 44 0A 02 04 7B 48 33 32 3A 0E 00 00 67 EC 45 44   D...{H32:...g.ED
+08B0- 0A 02 04 7B 48 33 32 3A 0F 00 00 67 EC 45 44 0A   ...{H32:...g.ED.
+08C0- 02 04 7B 48 33 32 37 13 67 EC 45 44 0A 02 04 7B   ..{H327.g.ED...{
+08D0- 48 33 32 3A 11 00 00 67 EC 45 44 0A 02 04 7B 48   H32:...g.ED...{H
+08E0- 33 32 3A 12 00 00 67 EC 45 44 0A 02 04 7B 48 33   32:...g.ED...{H3
+08F0- 32 64 37 1E EB 33 32 64 37 3E E8 33 32 64 69 3B   2d7..32d7>.32di;
+0900- 3C 8E FA 35 6D 3A 03 00 00 6B EC 45 44 0A 02 04   <..5m:...k.ED...
+0910- 7B 48 33 32 64 69 3B 42 65 2E E0 6D 3A 03 00 00   {H32di;Be..m:...
+0920- 6B EC 45 44 0A 02 04 7B 48 33 32 3A 09 00 00 67   k.ED...{H32:...g
+0930- EC 45 44 0A 02 04 7B 48 35 F9 0A 02 64 33 68 33   .ED...{H5...d3h3
+0940- 32 3A 09 00 00 67 EC 45 44 0A 02 04 7B 48 35 F9   2:...g.ED...{H5.
+0950- 0A 02 68 33 64 33 32 00 B2 46 41 44 44 43 4D 44   ..h3d32..FADDCMD
+0960- 10 00 00 01 00 46 53 55 42 43 4D 44 10 00 00 02   .....FSUBCMD....
+0970- 00 46 4D 55 4C 43 4D 44 10 00 00 03 00 46 44 49   .FMULCMD.....FDI
+0980- 56 43 4D 44 10 00 00 04 00 46 46 4C 4F 41 54 43   VCMD.....FFLOATC
+0990- 4D 44 10 00 00 05 00 46 54 52 55 4E 43 43 4D 44   MD.....FTRUNCCMD
+09A0- 10 00 00 06 00 46 52 4F 55 4E 44 43 4D 44 10 00   .....FROUNDCMD..
+09B0- 00 07 00 46 53 51 52 43 4D 44 10 00 00 08 00 46   ...FSQRCMD.....F
+09C0- 43 4D 50 43 4D 44 10 00 00 09 00 53 49 4E 43 4D   CMPCMD.....SINCM
+09D0- 44 10 00 00 0A 00 43 4F 53 43 4D 44 10 00 00 0B   D.....COSCMD....
+09E0- 00 54 41 4E 43 4D 44 10 00 00 0C 00 4C 4F 47 43   .TANCMD.....LOGC
+09F0- 4D 44 10 00 00 0D 00 4C 4F 47 31 30 43 4D 44 10   MD.....LOG10CMD.
+0A00- 00 00 0E 00 45 58 50 43 4D 44 10 00 00 0F 00 45   ....EXPCMD.....E
+0A10- 58 50 31 30 43 4D 44 10 00 00 10 00 50 4F 57 43   XP10CMD.....POWC
+0A20- 4D 44 10 00 00 11 00 46 52 41 43 43 4D 44 10 00   MD.....FRACCMD..
+0A30- 00 12 00 53 49 47 4E 46 4C 41 47 10 01 00 00 00   ...SIGNFLAG.....
+0A40- 5A 45 52 4F 46 4C 41 47 10 02 00 00 00 4E 41 4E   ZEROFLAG.....NAN
+0A50- 46 4C 41 47 10 08 00 00 00 53 54 41 52 54 00 53   FLAG.....START.S
+0A60- 54 4F 50 00 46 41 44 44 02 46 53 55 42 02 46 4D   TOP.FADD.FSUB.FM
+0A70- 55 4C 02 46 44 49 56 02 46 46 4C 4F 41 54 01 46   UL.FDIV.FFLOAT.F
+0A80- 54 52 55 4E 43 01 46 52 4F 55 4E 44 01 46 53 51   TRUNC.FROUND.FSQ
+0A90- 52 01 46 43 4D 50 02 53 49 4E 01 43 4F 53 01 54   R.FCMP.SIN.COS.T
+0AA0- 41 4E 01 4C 4F 47 01 4C 4F 47 31 30 01 45 58 50   AN.LOG.LOG10.EXP
+0AB0- 01 45 58 50 31 30 01 50 4F 57 02 46 52 41 43 01   .EXP10.POW.FRAC.
+0AC0- 46 4E 45 47 01 46 41 42 53 01 52 41 44 49 41 4E   FNEG.FABS.RADIAN
+0AD0- 53 01 44 45 47 52 45 45 53 01 46 4D 49 4E 02 46   S.DEGREES.FMIN.F
+0AE0- 4D 41 58 02                                       MAX.
+êêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêê
+File: Float32.spin
+Version: 1.6
+Copyright (c) 2009 Parallax, Inc.
+See end of file for terms of use.
+
+Author: Cam Thompson                                      
+êêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêê
+
+Object "Float32" Interface:
+
+PUB  start : 
+PUB  stop
+PUB  FAdd(a, b)
+PUB  FSub(a, b)
+PUB  FMul(a, b)
+PUB  FDiv(a, b)
+PUB  FFloat(n)
+PUB  FTrunc(a)
+PUB  FRound(a)
+PUB  FSqr(a)
+PUB  FCmp(a, b)
+PUB  Sin(a)
+PUB  Cos(a)
+PUB  Tan(a)
+PUB  Log(a)
+PUB  Log10(a)
+PUB  Exp(a)
+PUB  Exp10(a)
+PUB  Pow(a, b)
+PUB  Frac(a)
+PUB  FNeg(a)
+PUB  FAbs(a)
+PUB  Radians(a)
+PUB  Degrees(a)
+PUB  FMin(a, b)
+PUB  FMax(a, b)
+
+Program:  597 Longs
+Variable: 3 Longs
+
+_____________
+PUB  start : 
+
+Start start floating point engine in a new cog.
+  Returns:     True (non-zero) if cog started, or False (0) if no cog is available.
+_________
+PUB  stop
+
+Stop floating point engine and release the cog.
+_______________
+PUB  FAdd(a, b)
+
+Addition: result = a + b
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value
+  Returns:   32-bit floating point value
+_______________
+PUB  FSub(a, b)
+
+Subtraction: result = a - b
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value
+  Returns:   32-bit floating point value
+_______________
+PUB  FMul(a, b)
+
+Multiplication: result = a * b
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value
+  Returns:   32-bit floating point value
+_______________
+PUB  FDiv(a, b)
+
+Division: result = a / b
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value
+  Returns:   32-bit floating point value
+______________
+PUB  FFloat(n)
+
+Convert integer to floating point.
+  Parameters:
+    n        32-bit integer value
+  Returns:   32-bit floating point value
+______________
+PUB  FTrunc(a)
+
+Convert floating point to integer (with truncation).
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit integer value 
+______________
+PUB  FRound(a)
+
+Convert floating point to integer (with rounding).
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit integer value 
+____________
+PUB  FSqr(a)
+
+Square root.
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value 
+_______________
+PUB  FCmp(a, b)
+
+Floating point comparison.
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value
+  Returns:   32-bit integer value
+             -1 if a < b
+              0 if a == b
+              1 if a > b
+___________
+PUB  Sin(a)
+
+Sine of an angle. 
+  Parameters:
+    a        32-bit floating point value (angle in radians)
+  Returns:   32-bit floating point value
+___________
+PUB  Cos(a)
+
+Cosine of an angle.
+  Parameters:
+    a        32-bit floating point value (angle in radians)
+  Returns:   32-bit floating point value
+___________
+PUB  Tan(a)
+
+Tangent of an angle.
+  Parameters:
+    a        32-bit floating point value (angle in radians)
+  Returns:   32-bit floating point value
+___________
+PUB  Log(a)
+
+Logarithm (base e).
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value
+_____________
+PUB  Log10(a)
+
+Logarithm (base 10).
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value
+___________
+PUB  Exp(a)
+
+Exponential (e raised to the power a).
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value
+_____________
+PUB  Exp10(a)
+
+Exponential (10 raised to the power a).
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value
+______________
+PUB  Pow(a, b)
+
+Power (a to the power b).
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value  
+  Returns:   32-bit floating point value
+____________
+PUB  Frac(a)
+
+Fraction (returns fractional part of a).
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value
+____________
+PUB  FNeg(a)
+
+Negate: result = -a.
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value
+____________
+PUB  FAbs(a)
+
+Absolute Value: result = |a|.
+  Parameters:
+    a        32-bit floating point value
+  Returns:   32-bit floating point value
+_______________
+PUB  Radians(a)
+
+Convert to radians
+  Parameters:
+    a        32-bit floating point value (angle in degrees)
+  Returns:   32-bit floating point value (angle in radians)
+_______________
+PUB  Degrees(a)
+
+Convert to degrees
+  Parameters:
+    a        32-bit floating point value (angle in radians)
+  Returns:   32-bit floating point value (angle in degrees)
+_______________
+PUB  FMin(a, b)
+
+Minimum: result = the minimum value a or b.
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value  
+  Returns:   32-bit floating point value
+_______________
+PUB  FMax(a, b)
+
+Maximum: result = the maximum value a or b.
+  Parameters:
+    a        32-bit floating point value
+    b        32-bit floating point value  
+  Returns:   32-bit floating point valueüêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                  ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ë 
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareë
+ëis furnished to do so, subject to the following conditions:                                                                   ë
+ë                                                                                                                              ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.ë
+ë                                                                                                                              ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

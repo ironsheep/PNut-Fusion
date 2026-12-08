@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+74HC595_Regular.What
+74HC595_Regular.Out
+74HC595_Regular.High
+74HC595_Regular.Low
+74HC595_Regular.SetBit
+---------------
+    5 methods removed
+    0 objects removed
+   80 bytes saved
+--------------------------

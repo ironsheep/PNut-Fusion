@@ -1,0 +1,6 @@
+PUB, stop, 0, 0
+PARAM, start, pin, 1, 0
+PARAM, start, repeats, 1, 1
+PARAM, start, volt0_addr, 1, 2
+PARAM, start, volt1_addr, 1, 3
+PUB, start, 1, 4

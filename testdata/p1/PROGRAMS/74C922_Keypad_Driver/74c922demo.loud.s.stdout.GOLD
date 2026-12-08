@@ -1,0 +1,5 @@
+CON, DApin, 0
+CON, OEpin, 5
+CON, Keypin0, 1
+CON, Keypin3, 4
+PUB, Start, 0, 0

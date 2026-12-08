@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+graphics_drv_010.vec
+graphics_drv_010.vecarc
+graphics_drv_010.pix
+graphics_drv_010.pixarc
+graphics_drv_010.text
+graphics_drv_010.textarc
+graphics_drv_010.textmode
+graphics_drv_010.box
+graphics_drv_010.quad
+graphics_drv_010.tri
+graphics_drv_010.finish
+graphics_drv_010.fill
+graphics_drv_010.justify
+---------------
+   13 methods removed
+    0 objects removed
+  516 bytes saved
+--------------------------

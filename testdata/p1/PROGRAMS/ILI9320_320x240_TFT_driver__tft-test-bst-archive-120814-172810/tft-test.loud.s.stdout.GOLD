@@ -1,0 +1,10 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, nWR, 8
+CON, nRD, 9
+CON, nCS, 10
+CON, RS, 11
+CON, nRES, 12
+CON, backLight, 13
+CON, VIDGP, 2
+PUB, Main, 0, 0

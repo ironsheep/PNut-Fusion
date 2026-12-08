@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+HM55B Compass Module Asm.stop
+HM55B Compass Module Asm.x
+HM55B Compass Module Asm.y
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+---------------
+    7 methods removed
+    0 objects removed
+  148 bytes saved
+--------------------------

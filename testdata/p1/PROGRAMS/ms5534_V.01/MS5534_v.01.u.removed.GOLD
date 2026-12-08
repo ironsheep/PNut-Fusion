@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+MS5534_v.01.getCoef
+MS5534_v.01.getD1
+MS5534_v.01.getD2
+MS5534_v.01.getCelsius
+MS5534_v.01.getMilliBar
+MS5534_v.01.getUT1
+MS5534_v.01.getDt
+MS5534_v.01.getTemp
+MS5534_v.01.getOFF
+MS5534_v.01.getSENS
+MS5534_v.01.getX
+MS5534_v.01.getPress
+MS5534_v.01.getTemp2
+MS5534_v.01.getPress2
+---------------
+   14 methods removed
+    0 objects removed
+  512 bytes saved
+--------------------------

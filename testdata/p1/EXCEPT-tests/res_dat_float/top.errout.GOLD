@@ -1,0 +1,4 @@
+top.spin(4:23) : error : Floating-point not allowed in integer expression
+Line:
+        long    1.5 + lbl
+Offending Item: lbl

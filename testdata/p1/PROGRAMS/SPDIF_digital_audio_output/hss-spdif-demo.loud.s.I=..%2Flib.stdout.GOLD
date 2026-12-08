@@ -1,0 +1,4 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SPDIF_PIN, 25
+PUB, start, 0, 0

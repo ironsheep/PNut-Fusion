@@ -1,0 +1,11 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, Pin_TX, 23
+PUB, Start, 0, 0
+PARAM, setBrightness, n, 1, 0
+PUB, setBrightness, 1, 1
+PARAM, printNumber, n, 2, 0
+PUB, printNumber, 2, 1
+PUB, testLED, 3, 0
+PUB, sendComma, 4, 0
+PUB, sendCR, 5, 0

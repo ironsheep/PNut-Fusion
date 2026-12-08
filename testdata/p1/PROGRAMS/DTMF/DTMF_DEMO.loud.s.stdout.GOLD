@@ -1,0 +1,6 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 6250000
+CON, laudio, 1
+CON, raudio, 0
+PUB, start_up, 0, 0
+PUB, program_code, 1, 0

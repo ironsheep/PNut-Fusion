@@ -1,0 +1,28 @@
+CON, maxtries, 2
+CON, inittimeout, 50
+CON, intertimeout, 5
+PARAM, AddPort, _port, 0, 0
+PARAM, AddPort, rxpin, 0, 1
+PARAM, AddPort, _txpin, 0, 2
+PARAM, AddPort, ctspin, 0, 3
+PARAM, AddPort, rtspin, 0, 4
+PARAM, AddPort, rtsthreshold, 0, 5
+PARAM, AddPort, mode, 0, 6
+PARAM, AddPort, baudrate, 0, 7
+PUB, AddPort, 0, 8
+PARAM, setport, _port, 1, 0
+PUB, setport, 1, 1
+PARAM, readmhr, station, 2, 0
+PARAM, readmhr, start, 2, 1
+PARAM, readmhr, len, 2, 2
+PARAM, readmhr, ptr, 2, 3
+PUB, readmhr, 2, 4
+PARAM, readmir, station, 3, 0
+PARAM, readmir, start, 3, 1
+PARAM, readmir, len, 3, 2
+PARAM, readmir, ptr, 3, 3
+PUB, readmir, 3, 4
+PARAM, writeshr, station, 4, 0
+PARAM, writeshr, addr, 4, 1
+PARAM, writeshr, data, 4, 2
+PUB, writeshr, 4, 3

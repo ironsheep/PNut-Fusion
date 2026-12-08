@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+Sensirion_integer.ReadTemperature
+Sensirion_integer.ReadHumidity
+Sensirion_integer.ReadStatus
+Sensirion_integer.WriteStatus
+Sensirion_integer.Reset
+Sensirion_integer.SendCommand
+Sensirion_integer.ReadWord
+Sensirion_integer.ReadByte
+Sensirion_integer.WriteByte
+Sensirion_integer.Wait
+---------------
+   10 methods removed
+    0 objects removed
+  456 bytes saved
+--------------------------

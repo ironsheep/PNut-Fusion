@@ -1,0 +1,119 @@
+CON, baud, 9600
+CON, CharWidth, 7
+CON, CharHeight, 8
+CON, LCDwidth, 160
+CON, LCDheight, 80
+CON, LHS, 1
+CON, RHS, 153
+CON, Tab0, 1
+CON, Tab1, 36
+CON, Tab2, 71
+CON, Tab3, 106
+CON, Tab4, 141
+CON, Tab5, 176
+CON, Line0, 1
+CON, Line1, 9
+CON, Line2, 17
+CON, Line3, 25
+CON, Line4, 33
+CON, Line5, 41
+CON, Line6, 49
+CON, Line7, 57
+CON, Line8, 65
+CON, Line9, 73
+PARAM, start, rxPin, 0, 0
+PARAM, start, txPin, 0, 1
+PUB, start, 0, 2
+PUB, stop, 1, 0
+PARAM, custom, char, 2, 0
+PARAM, custom, byte0, 2, 1
+PARAM, custom, byte1, 2, 2
+PARAM, custom, byte2, 2, 3
+PARAM, custom, byte3, 2, 4
+PARAM, custom, byte4, 2, 5
+PARAM, custom, byte5, 2, 6
+PARAM, custom, byte6, 2, 7
+PARAM, custom, byte7, 2, 8
+PUB, custom, 2, 9
+PUB, backlightOff, 3, 0
+PUB, backlightOn, 4, 0
+PARAM, backlight, OnOff, 5, 0
+PUB, backlight, 5, 1
+PARAM, putc, txByte, 6, 0
+PUB, putc, 6, 1
+PUB, cls, 7, 0
+PARAM, Erase, X1, 8, 0
+PARAM, Erase, Y1, 8, 1
+PARAM, Erase, X2, 8, 2
+PARAM, Erase, Y2, 8, 3
+PUB, Erase, 8, 4
+PUB, CursorOff, 9, 0
+PARAM, Cursor, Char, 10, 0
+PARAM, Cursor, X, 10, 1
+PARAM, Cursor, Y, 10, 2
+PUB, Cursor, 10, 3
+PARAM, AutoCursor, Char, 11, 0
+PUB, AutoCursor, 11, 1
+PUB, GetTouchX, 12, 0
+PUB, GetTouchY, 13, 0
+PUB, waitTouchX, 14, 0
+PUB, touched, 15, 0
+PUB, debounce, 16, 0
+PARAM, Line, X1, 17, 0
+PARAM, Line, Y1, 17, 1
+PARAM, Line, X2, 17, 2
+PARAM, Line, Y2, 17, 3
+PUB, Line, 17, 4
+PARAM, Pixel, X, 18, 0
+PARAM, Pixel, Y, 18, 1
+PUB, Pixel, 18, 2
+PARAM, Screen, screenNum, 19, 0
+PUB, Screen, 19, 1
+PARAM, Save, Mode, 20, 0
+PUB, Save, 20, 1
+PUB, Calibrate, 21, 0
+PARAM, Goto, X, 22, 0
+PARAM, Goto, Y, 22, 1
+PUB, Goto, 22, 2
+PARAM, CRLF, X, 23, 0
+PUB, CRLF, 23, 1
+PARAM, whiteSpace, n, 24, 0
+PUB, whiteSpace, 24, 1
+PARAM, bksp, n, 25, 0
+PUB, bksp, 25, 1
+PARAM, debug, strAddr, 26, 0
+PUB, debug, 26, 1
+PARAM, TF, value, 27, 0
+PUB, TF, 27, 1
+PARAM, putXY, char, 28, 0
+PARAM, putXY, x, 28, 1
+PARAM, putXY, y, 28, 2
+PUB, putXY, 28, 3
+PARAM, putB, char, 29, 0
+PUB, putB, 29, 1
+PUB, inverseOFF, 30, 0
+PUB, inverseON, 31, 0
+PARAM, dec, value, 32, 0
+PUB, dec, 32, 1
+PARAM, decf, value, 33, 0
+PARAM, decf, width, 33, 1
+PUB, decf, 33, 2
+PARAM, decx, value, 34, 0
+PARAM, decx, digits, 34, 1
+PUB, decx, 34, 2
+PARAM, decXY, x, 35, 0
+PARAM, decXY, y, 35, 1
+PUB, decXY, 35, 2
+PARAM, str, strAddr, 36, 0
+PUB, str, 36, 1
+PARAM, rectangle, x1, 37, 0
+PARAM, rectangle, y1, 37, 1
+PARAM, rectangle, x2, 37, 2
+PARAM, rectangle, y2, 37, 3
+PARAM, rectangle, thickness, 37, 4
+PUB, rectangle, 37, 5
+PARAM, fill, x1, 38, 0
+PARAM, fill, y1, 38, 1
+PARAM, fill, x2, 38, 2
+PARAM, fill, y2, 38, 3
+PUB, fill, 38, 4

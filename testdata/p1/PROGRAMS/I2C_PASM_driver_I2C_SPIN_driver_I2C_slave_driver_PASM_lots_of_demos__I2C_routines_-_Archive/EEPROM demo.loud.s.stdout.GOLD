@@ -1,0 +1,6 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SCL, 28
+CON, SDA, 29
+CON, EEPROM, 80
+PUB, Main, 0, 0

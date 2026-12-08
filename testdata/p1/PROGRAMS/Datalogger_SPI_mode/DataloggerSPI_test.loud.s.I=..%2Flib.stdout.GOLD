@@ -1,0 +1,17 @@
+CON, _clkmode, 520
+CON, _xinfreq, 10000000
+CON, debugPort, 2
+CON, stampSOUT, 16
+CON, stampSIN, 17
+CON, stampATN, 18
+CON, propSCL, 28
+CON, propSDA, 29
+CON, propTX, 30
+CON, propRX, 31
+CON, SPI_CLK, 13
+CON, SPI_CS, 11
+CON, SPI_SDO, 14
+CON, SPI_SDI, 10
+CON, CR, 13
+PUB, start, 0, 0
+PUB, atnReset, 1, 0

@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+vga_Drive.start
+vga_Drive.startX
+vga_Drive.stop
+vga_Drive.str
+vga_Drive.dec
+vga_Drive.hex
+vga_Drive.bin
+vga_Drive.out
+vga_Drive.newline
+---------------
+    9 methods removed
+    0 objects removed
+  672 bytes saved
+--------------------------

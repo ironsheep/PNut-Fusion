@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+spdifOut.getCount
+yma_hss_v1.2_spdif.peek
+yma_hss_v1.2_spdif.hmus_load
+yma_hss_v1.2_spdif.hmus_play
+yma_hss_v1.2_spdif.hmus_pause
+yma_hss_v1.2_spdif.hmus_tempo
+yma_hss_v1.2_spdif.get_hmus_tempo
+yma_hss_v1.2_spdif.hmus_vol
+yma_hss_v1.2_spdif.get_hmus_vol
+yma_hss_v1.2_spdif.sfx_play
+yma_hss_v1.2_spdif.sfx_stop
+yma_hss_v1.2_spdif.sfx_keyoff
+yma_hss_v1.2_spdif.dpcm_play
+yma_hss_v1.2_spdif.dpcm_stop
+---------------
+   14 methods removed
+    0 objects removed
+  228 bytes saved
+--------------------------

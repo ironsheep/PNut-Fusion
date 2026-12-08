@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+Bitwise Manipulators.SetBitLong
+Bitwise Manipulators.ClrBitLong
+Bitwise Manipulators.ToggleBitLong
+Bitwise Manipulators.GetBitByte
+Bitwise Manipulators.SetBitByte
+Bitwise Manipulators.ClrBitByte
+Bitwise Manipulators.ToggleBitByte
+---------------
+    7 methods removed
+    0 objects removed
+  128 bytes saved
+--------------------------

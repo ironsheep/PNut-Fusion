@@ -1,0 +1,7 @@
+CON, _CLKMODE, 1032
+CON, _CLKFREQ, 80000000
+CON, Clock, 80000000
+CON, ms1, 80000
+CON, ButtonsOn, 255
+CON, ButtonsOff, -256
+PUB, State, 0, 0

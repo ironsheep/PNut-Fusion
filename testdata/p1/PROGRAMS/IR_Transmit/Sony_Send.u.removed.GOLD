@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+Timing.pause1s
+Timing.marksync10us
+Timing.waitsync
+---------------
+    3 methods removed
+    0 objects removed
+   56 bytes saved
+--------------------------

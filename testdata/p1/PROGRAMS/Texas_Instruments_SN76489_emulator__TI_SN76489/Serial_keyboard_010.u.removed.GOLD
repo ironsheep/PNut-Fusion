@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+Serial_keyboard_010.CharIn
+Serial_keyboard_010.CharRx
+Serial_keyboard_010.RxCount
+Serial_keyboard_010.RxFlush
+Serial_keyboard_010.RxCheck
+---------------
+    5 methods removed
+    0 objects removed
+   76 bytes saved
+--------------------------

@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+x_Loader.LoadCOG
+x_Loader.SetEEAddress
+x_Loader.Stop
+x_Loader.Start
+x_Loader.Write
+x_Loader.Read
+x_Loader.GetAck
+---------------
+    7 methods removed
+    0 objects removed
+  308 bytes saved
+--------------------------

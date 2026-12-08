@@ -1,0 +1,147 @@
+Compiling...
+74c922buffer.spin
+Done.
+Program size is 324 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: READBUFFER
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: READ
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: READSIZE
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: CLEARBUFFER
+TYPE: 53   VALUE: 00000506 (00000005)   NAME: KEYPAD_SCAN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: KEYSTACK
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: BUFFER
+TYPE: 45   VALUE: 00000009 (00000000)   NAME: SEMID
+TYPE: 45   VALUE: 0000000A (00000000)   NAME: BUFFER_NUM
+TYPE: 45   VALUE: 0000000B (00000000)   NAME: BUFFER_NUM2
+TYPE: 45   VALUE: 0000000C (00000000)   NAME: CURRENTKEY
+TYPE: 45   VALUE: 0000000D (00000000)   NAME: BUFKEY
+TYPE: 45   VALUE: 0000000E (00000000)   NAME: BUFKEY2
+TYPE: 45   VALUE: 0000000F (00000000)   NAME: BUFKEY3
+TYPE: 45   VALUE: 00000010 (00000000)   NAME: BUFKEY4
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: OEPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DAPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: KEYPIN0
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: KEYPIN3
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CURRENTKEY2
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CURRENTKEY2
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: BUFFER_NUM3
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LOCKNUM
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OEPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DAPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: KEYPIN0
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: KEYPIN3
+
+Distilled longs: 0
+
+OBJ bytes: 355
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 64 00 34 01 34 01 07 00 1C 00 00 00 2F 00 00 00   d.4.4......./...
+0010- 77 00 00 00 7E 00 00 00 82 00 00 00 A3 00 00 00   w...~...........
+0020- 29 89 59 01 05 05 88 59 64 68 6C 70 39 05 06 43   ).Y....Ydhlp9..C
+0030- 15 2C 32 88 5A 35 FC 0A 07 37 27 89 5C 88 5C 33   .,2.Z5...7'.\.\3
+0040- 8B 50 36 90 89 5C 88 5A 36 FC 0A 06 35 89 5A 88   .P6..\.Z6...5.Z.
+0050- 5C 33 88 59 2A FF 0B 02 04 78 36 89 5B 8B 50 88   \3.Y*....x6.[.P.
+0060- 5B 36 EC 90 8B 50 88 5B 91 36 88 5A 8A 5B 02 6D   [6...P.[.6.Z.[.m
+0070- 36 8A 5A 4D 88 59 2F 88 5C 33 32 8B 50 88 5A 90   6.ZM.Y/.\32.P.Z.
+0080- 33 32 88 5A 33 32 88 59 2A FF 0B 02 04 78 36 89   32.Z32.Y*....x6.
+0090- 5B 37 27 8B 50 88 5B 91 36 37 02 8A 5B 02 72 35   [7'.P.[.67..[.r5
+00A0- 89 5A 88 59 2F 32 32 35 70 74 3E B6 6C 3D D6 18   .Z.Y/225pt>.l=..
+00B0- 68 3D D6 1C 68 3D D4 1C 6C 3D 92 89 5D 88 5D 35   h=..h=..l=..].]5
+00C0- FC 0A 02 04 73 88 5A 37 02 FC 0A 02 04 77 68 3D   ....s.Z7.....wh=
+00D0- D4 18 35 C0 37 21 F6 3F 91 EC 23 70 74 3E 92 89   ..5.7!.?..#pt>..
+00E0- 5E 68 3D D4 1C 35 39 01 16 88 5E 36 10 37 00 10   ^h=..59...^6.7..
+00F0- 37 21 10 38 0A 10 37 01 10 38 05 10 38 06 10 38   7!.8..7..8..8..8
+0100- 0B 10 37 22 10 37 02 10 38 09 10 38 0C 10 37 23   ..7".7..8..8..7#
+0110- 10 35 10 38 0E 10 38 0D 10 0F 89 60 88 5E 89 5F   .5.8..8....`.^._
+0120- 64 2A FF 0B 02 04 79 36 8A 5A 4C 88 60 8B 50 88   d*....y6.ZL.`.P.
+0130- 5A 91 64 2F 04 FF 81 32 BF 49 4E 49 54 04 52 45   Z.d/...2.INIT.RE
+0140- 41 44 42 55 46 46 45 52 00 52 45 41 44 00 52 45   ADBUFFER.READ.RE
+0150- 41 44 53 49 5A 45 00 43 4C 45 41 52 42 55 46 46   ADSIZE.CLEARBUFF
+0160- 45 52 00                                          ER.
+74C922 Keypad Driver and Buffer
+by Clive Wakeham
+Version 1.5 -- 16th March 2011
+
+This consists of two objects;
+An object that takes the output of a 74C922 Keypad IC and stores the results in a 8 key buffer
+and another object that interfaces with the user program and has four functions;
+ReadBuffer -- reading and clearing the next available key and then reducing the rest of the keys in the buffer
+Read -- reading the last key pressed without any changes
+ReadSize -- getting the current number of keys in buffer
+ClearBuffer -- clearing the whole buffer with the hex value of $FF and resetting count
+If no keys are available (buffer empty) then the $FF value is the error code.
+
+                                    74C922
+                                 +----\/----+
+                          Row Y1 |1       18| VCC
+                          Row Y2 |2       17| Data Out A     
+                          Row Y3 |3       16| Data Out B      
+                          Row Y4 |4       15| Data Out C      
+                      Oscillator |5       14| Date Out D      
+                  Keybounce Mask |6       13| Output Enable
+                          COL X4 |7       12| Data Available
+                          COL X3 |8       11| COL X1
+                             GND |9       10| COL X2
+                                 +----------+
+                        See datasheet for more information.
+                        
+Version History
+0.5 03/03/2011 Initial Object
+0.7 11/03/2011 Minor Bug fixes
+1.0 15/03/2011 Changed Buffer handling routine
+1.5 16/03/2011 Changed from fixed pins to variable pins in object call
+
+Object "74c922buffer" Interface:
+
+PUB  init(OEpin, DApin, Keypin0, Keypin3)
+PUB  ReadBuffer : 
+PUB  Read : 
+PUB  ReadSize : 
+PUB  ClearBuffer
+
+Program:  77 Longs
+Variable: 25 Longs
+
+_________________________________________
+PUB  init(OEpin, DApin, Keypin0, Keypin3)
+
+
+__________________
+PUB  ReadBuffer : 
+
+Routine that pulls the buffer location 1 if data is available otherwise the value is $FF
+and then moves all the remaining key strokes down one location
+
+____________
+PUB  Read : 
+
+Pulls the last key entered without any change to the buffer
+
+________________
+PUB  ReadSize : 
+
+Pulls the current number of keys in the buffer
+
+________________
+PUB  ClearBuffer
+
+Clears all the buffer to $FF values and resets the counter
+Keypad scanning routine and storing the resultant keys in buffer
+********************************************************************************************************************************
+*                                                   TERMS OF USE: MIT License                                                  *                                                            
+********************************************************************************************************************************
+*Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    * 
+*files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    *
+*modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software*
+*is furnished to do so, subject to the following conditions:                                                                   *
+*                                                                                                                              *
+*The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.*
+*                                                                                                                              *
+*THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          *
+*WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         *
+*COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   *
+*ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         *
+********************************************************************************************************************************

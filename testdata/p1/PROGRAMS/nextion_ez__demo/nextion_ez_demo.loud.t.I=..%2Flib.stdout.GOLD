@@ -1,0 +1,4 @@
+nextion_ez_demo.spin
+|-nextion_ez.spin
+  |-FullDuplexSerialAvail.spin
+|-FullDuplexSerial.spin

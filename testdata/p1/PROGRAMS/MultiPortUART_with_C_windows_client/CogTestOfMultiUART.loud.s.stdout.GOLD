@@ -1,0 +1,7 @@
+CON, CR, 13
+CON, NULL, 0
+CON, DQ, 34
+PARAM, start, addressOfTxreg, 0, 0
+PARAM, start, addressOfRxreg, 0, 1
+PUB, start, 0, 2
+PUB, stop, 1, 0

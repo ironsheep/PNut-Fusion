@@ -1,0 +1,8 @@
+PARAM, start, _sPin, 0, 0
+PARAM, start, _ePin, 0, 1
+PARAM, start, _address, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PUB, GetPulseCnt, 2, 0
+PARAM, WaitPulseCnt, target, 3, 0
+PUB, WaitPulseCnt, 3, 1

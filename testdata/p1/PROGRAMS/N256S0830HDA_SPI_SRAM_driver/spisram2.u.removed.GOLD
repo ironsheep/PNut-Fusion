@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+spisram2.Status
+spisram2.Write
+spisram2.Read
+spisram2.Load
+spisram2.ReadLocation
+spisram2.WriteLocation
+spisram2.Update
+---------------
+    7 methods removed
+    0 objects removed
+  244 bytes saved
+--------------------------

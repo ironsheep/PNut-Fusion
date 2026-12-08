@@ -1,0 +1,35 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, offGain, 4
+CON, StepPinX, 1
+CON, DirPinX, 2
+CON, StepPinY, 4
+CON, DirPinY, 8
+CON, StepPinZ, 16
+CON, DirPinZ, 32
+CON, offAdd, 0
+CON, offSub, 4
+CON, offMul, 8
+CON, offDiv, 12
+CON, offFloat, 16
+CON, offTruncRound, 20
+CON, offUintTrunc, 24
+CON, offSqr, 28
+CON, offCmp, 32
+CON, offSin, 36
+CON, offCos, 40
+CON, offTan, 44
+CON, offLog2, 48
+CON, offExp2, 52
+CON, offPow, 56
+CON, offFrac, 60
+CON, offMod, 64
+CON, offASinCos, 68
+CON, offATan2, 72
+CON, offCeil, 76
+CON, offFloor, 80
+PARAM, Start, TableAt, 0, 0
+PARAM, Start, OutputBuffer, 0, 1
+PARAM, Start, StepsPerInch, 0, 2
+PUB, Start, 0, 3
+PUB, Stop, 1, 0

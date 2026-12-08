@@ -1,0 +1,48 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialExtended.rxflush
+FullDuplexSerialExtended.rxtime
+FullDuplexSerialExtended.tx
+FullDuplexSerialExtended.str
+FullDuplexSerialExtended.dec
+FullDuplexSerialExtended.hex
+FullDuplexSerialExtended.bin
+GPS_Str_NMEA.StopCOGs
+GPS_Str_NMEA.Reset
+GPS_Str_NMEA.Long_NMEA_Counters
+GPS_Str_NMEA.Str_Last_Decoded_Type
+GPS_Str_NMEA.Str_Data_Strings
+GPS_Str_NMEA.Str_UTC_Time
+GPS_Str_NMEA.Str_UTC_Date
+GPS_Str_NMEA.Str_GPS_Status
+GPS_Str_NMEA.Str_GPS_Mode
+GPS_Str_NMEA.Str_Latitude
+GPS_Str_NMEA.Str_Lat_N_S
+GPS_Str_NMEA.Str_Longitude
+GPS_Str_NMEA.Str_Lon_E_W
+GPS_Str_NMEA.Str_Speed_Over_Ground
+GPS_Str_NMEA.Str_Course_Over_Ground
+GPS_Str_NMEA.Str_Mag_Variation
+GPS_Str_NMEA.Str_MagVar_E_W
+GPS_Str_NMEA.Str_Fix_Quality
+GPS_Str_NMEA.Str_Altitude_Above_MSL
+GPS_Str_NMEA.Str_Altitude_Unit
+GPS_Str_NMEA.Str_Geoid_Height
+GPS_Str_NMEA.Str_Geoid_Height_U
+GPS_Str_NMEA.Str_DGPS_Ref_Station_ID
+GPS_Str_NMEA.Str_Age_Of_GGPS_Data
+GPS_Str_NMEA.Str_Pos_Mode_Selection
+GPS_Str_NMEA.Str_Actual_Pos_Mode
+GPS_Str_NMEA.Str_Sat_ID_In_Fix
+GPS_Str_NMEA.Str_Sat_ID_In_View
+GPS_Str_NMEA.Str_Sat_Elevation
+GPS_Str_NMEA.Str_Sat_Azimuth
+GPS_Str_NMEA.Str_Sat_SNR
+GPS_Str_NMEA.Str_DOP
+GPS_Str_NMEA.Str_Time_Stamp
+GPS_Str_NMEA.Wait_For_New_Data_Decoded
+---------------
+   41 methods removed
+    0 objects removed
+  988 bytes saved
+--------------------------

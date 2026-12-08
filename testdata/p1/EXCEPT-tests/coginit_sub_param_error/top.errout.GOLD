@@ -1,0 +1,4 @@
+top.spin(2:21) : error : Expected an expression term
+Line:
+  coginit(1, worker(zz), x)
+Offending Item: zz

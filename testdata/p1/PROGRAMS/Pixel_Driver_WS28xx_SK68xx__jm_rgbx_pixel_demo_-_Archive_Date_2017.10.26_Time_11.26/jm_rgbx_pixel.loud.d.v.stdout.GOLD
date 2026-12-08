@@ -1,0 +1,580 @@
+Compiling...
+jm_rgbx_pixel.spin
+Done.
+Program size is 1452 bytes
+TYPE: 43   VALUE: 0000001F (00000000)   NAME: RX1
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: TX1
+TYPE: 43   VALUE: 0000001D (00000000)   NAME: SDA1
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: SCL1
+TYPE: 43   VALUE: 00000400 (00000000)   NAME: MAX_PIXELS
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: BLACK
+TYPE: 43   VALUE: FF000000 (00000000)   NAME: RED
+TYPE: 43   VALUE: 00FF0000 (00000000)   NAME: GREEN
+TYPE: 43   VALUE: 0000FF00 (00000000)   NAME: BLUE
+TYPE: 43   VALUE: FFFFFF00 (00000000)   NAME: WHITE
+TYPE: 43   VALUE: 000000FF (00000000)   NAME: WHITE2
+TYPE: 43   VALUE: 00FFFF00 (00000000)   NAME: CYAN
+TYPE: 43   VALUE: FF00FF00 (00000000)   NAME: MAGENTA
+TYPE: 43   VALUE: FFFF0000 (00000000)   NAME: YELLOW
+TYPE: 43   VALUE: 7FFF0000 (00000000)   NAME: CHARTREUSE
+TYPE: 43   VALUE: FF600000 (00000000)   NAME: ORANGE
+TYPE: 43   VALUE: 7FFFD400 (00000000)   NAME: AQUAMARINE
+TYPE: 43   VALUE: FF5F5F00 (00000000)   NAME: PINK
+TYPE: 43   VALUE: 3FE0C000 (00000000)   NAME: TURQUOISE
+TYPE: 43   VALUE: C8FFFF00 (00000000)   NAME: REALWHITE
+TYPE: 43   VALUE: 3F007F00 (00000000)   NAME: INDIGO
+TYPE: 43   VALUE: BF7FBF00 (00000000)   NAME: VIOLET
+TYPE: 43   VALUE: 32001000 (00000000)   NAME: MAROON
+TYPE: 43   VALUE: 0E060000 (00000000)   NAME: BROWN
+TYPE: 43   VALUE: DC283C00 (00000000)   NAME: CRIMSON
+TYPE: 43   VALUE: 8C00FF00 (00000000)   NAME: PURPLE
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: NULL
+TYPE: 53   VALUE: 00000402 (00000004)   NAME: START_2811
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: START_2812
+TYPE: 53   VALUE: 00000404 (00000004)   NAME: START_2812B
+TYPE: 53   VALUE: 00000505 (00000004)   NAME: START_6812X
+TYPE: 53   VALUE: 00000806 (00000004)   NAME: STARTX
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000408 (00000004)   NAME: USE
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: CONNECTED
+TYPE: 53   VALUE: 0000040A (00000004)   NAME: COLOR
+TYPE: 53   VALUE: 0000050B (00000004)   NAME: COLORX
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: WHEEL
+TYPE: 53   VALUE: 0000020D (00000004)   NAME: WHEELX
+TYPE: 53   VALUE: 0000020E (00000004)   NAME: SET
+TYPE: 53   VALUE: 0000030F (00000004)   NAME: SETX
+TYPE: 53   VALUE: 00000210 (00000004)   NAME: SCALE_RGBW
+TYPE: 53   VALUE: 00000511 (00000004)   NAME: SET_RGBW
+TYPE: 53   VALUE: 00000212 (00000004)   NAME: SET_RED
+TYPE: 53   VALUE: 00000213 (00000004)   NAME: SET_GREEN
+TYPE: 53   VALUE: 00000214 (00000004)   NAME: SET_BLUE
+TYPE: 53   VALUE: 00000215 (00000004)   NAME: SET_WHITE
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: SET_ALL
+TYPE: 53   VALUE: 00000317 (00000004)   NAME: FILL
+TYPE: 53   VALUE: 00000018 (00000004)   NAME: CLEAR
+TYPE: 53   VALUE: 00000119 (00000004)   NAME: READ
+TYPE: 53   VALUE: 0000011A (00000004)   NAME: GAMMA8
+TYPE: 53   VALUE: 0000011B (00000004)   NAME: GAMMA32
+TYPE: 53   VALUE: 0000001C (00000004)   NAME: RUNNING
+TYPE: 53   VALUE: 0000001D (00000004)   NAME: ADDRESS
+TYPE: 53   VALUE: 0000001E (00000004)   NAME: NUM_PIXELS
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: P_PIXELS
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: NPIXELS
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: TPIN
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: CONNECTION
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: RESETTICKS
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: RGFIX
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: T0H
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: T1H
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: CYCLETICKS
+TYPE: 48   VALUE: 0000007C (00000000)   NAME: GAMMATABLE
+TYPE: 4A   VALUE: 0000017C (00000000)   NAME: PIXDRIVER
+TYPE: 4A   VALUE: 00000188 (0000000c)   NAME: READ
+TYPE: 4A   VALUE: 00000198 (0000001c)   NAME: SETUP
+TYPE: 4A   VALUE: 000001E4 (00000068)   NAME: RGBX_MAIN
+TYPE: 4A   VALUE: 000001F4 (00000078)   NAME: FRAME_LOOP
+TYPE: 4A   VALUE: 00000200 (00000084)   NAME: SWAP_RG
+TYPE: 4A   VALUE: 00000224 (000000a8)   NAME: SHIFT_OUT
+TYPE: 4A   VALUE: 00000230 (000000b4)   NAME: LOOP
+TYPE: 4A   VALUE: 00000254 (000000d8)   NAME: NEXT_PIXEL
+TYPE: 4A   VALUE: 00000258 (000000dc)   NAME: RESET_DELAY
+TYPE: 4A   VALUE: 00000268 (000000ec)   NAME: INC_DEST
+TYPE: 4A   VALUE: 0000026C (000000f0)   NAME: HX_0000FFFF
+TYPE: 4A   VALUE: 00000270 (000000f4)   NAME: HX_00FF0000
+TYPE: 4A   VALUE: 00000274 (000000f8)   NAME: HX_FF000000
+TYPE: 4B   VALUE: 00000278 (000000fc)   NAME: CONNECT
+TYPE: 4B   VALUE: 00000278 (00000100)   NAME: RESETTIX
+TYPE: 4B   VALUE: 00000278 (00000104)   NAME: SWAPFLAG
+TYPE: 4B   VALUE: 00000278 (00000108)   NAME: BIT0HI
+TYPE: 4B   VALUE: 00000278 (0000010c)   NAME: BIT1HI
+TYPE: 4B   VALUE: 00000278 (00000110)   NAME: CYCLETIX
+TYPE: 4B   VALUE: 00000278 (00000114)   NAME: P_HUB
+TYPE: 4B   VALUE: 00000278 (00000118)   NAME: PIXCOUNT
+TYPE: 4B   VALUE: 00000278 (0000011c)   NAME: TXMASK
+TYPE: 4B   VALUE: 00000278 (00000120)   NAME: PIXELBITS
+TYPE: 4B   VALUE: 00000278 (00000124)   NAME: BITTIMER
+TYPE: 4B   VALUE: 00000278 (00000128)   NAME: ADDR
+TYPE: 4B   VALUE: 00000278 (0000012c)   NAME: NPIX
+TYPE: 4B   VALUE: 00000278 (00000130)   NAME: COLORBITS
+TYPE: 4B   VALUE: 00000278 (00000134)   NAME: NBITS
+TYPE: 4B   VALUE: 00000278 (00000138)   NAME: T1
+TYPE: 4B   VALUE: 00000278 (0000013c)   NAME: T2
+TYPE: 4B   VALUE: 00000278 (00000140)   NAME: T3
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P_BUF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HOLDOFF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P_BUF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HOLDOFF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P_BUF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PIXELS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HOLDOFF
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P_BUF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PIXELS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HOLDOFF
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P_BUF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HOLDOFF
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: RGSWAP
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: NS0H
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: NS1H
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: USTIX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P_BUF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: R
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: G
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: W
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: R
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: G
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: W
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: POS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RGBW
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RGBW
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RGBW
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: R
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: G
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: W
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEVEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RGBW
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FIRST
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LAST
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RGBW
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SWAP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IDX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RGBW
+
+Distilled longs: 0
+
+OBJ bytes: 1959
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 28 00 9C 05 9C 05 1F 00 78 02 00 00 79 02 00 00   (.......x...y...
+0010- 8B 02 00 00 9D 02 00 00 AF 02 00 00 C0 02 04 00   ................
+0020- 2E 03 00 00 38 03 04 00 60 03 00 00 65 03 00 00   ....8...`...e...
+0030- 78 03 00 00 B6 03 00 00 06 04 00 00 59 04 00 00   x...........Y...
+0040- 67 04 00 00 79 04 00 00 BD 04 00 00 C9 04 00 00   g...y...........
+0050- DE 04 00 00 F3 04 00 00 07 05 00 00 1B 05 00 00   ................
+0060- 20 05 04 00 49 05 00 00 4E 05 00 00 60 05 00 00    ...I...N...`...
+0070- 6A 05 00 00 8F 05 00 00 94 05 00 00 97 05 00 00   j...............
+0080- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0090- 00 00 00 00 00 00 00 00 01 01 01 01 01 01 01 01   ................
+00A0- 01 01 01 01 02 02 02 02 02 02 02 02 03 03 03 03   ................
+00B0- 03 03 04 04 04 04 05 05 05 05 05 06 06 06 06 07   ................
+00C0- 07 07 08 08 08 09 09 09 0A 0A 0A 0B 0B 0B 0C 0C   ................
+00D0- 0D 0D 0D 0E 0E 0F 0F 10 10 11 11 12 12 13 13 14   ................
+00E0- 14 15 15 16 16 17 18 18 19 19 1A 1B 1B 1C 1D 1D   ................
+00F0- 1E 1F 1F 20 21 22 22 23 24 25 26 26 27 28 29 2A   ... !""#$%&&'()*
+0100- 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39   *+,-./0123456789
+0110- 3A 3B 3C 3D 3E 3F 40 41 42 44 45 46 47 48 49 4B   :;<=>?@ABDEFGHIK
+0120- 4C 4D 4E 50 51 52 54 55 56 58 59 5A 5C 5D 5E 60   LMNPQRTUVXYZ\]^`
+0130- 61 63 64 66 67 69 6A 6C 6D 6F 70 72 73 75 77 78   acdfgijlmoprsuwx
+0140- 7A 7C 7D 7F 81 82 84 86 88 89 8B 8D 8F 91 92 94   z|}.............
+0150- 96 98 9A 9C 9E A0 A2 A4 A6 A8 AA AC AE B0 B2 B4   ................
+0160- B6 B8 BA BC BF C1 C3 C5 C7 CA CC CE D1 D3 D5 D7   ................
+0170- DA DC DF E1 E3 E6 E8 EB ED F0 F2 F5 F7 FA FC FF   ................
+0180- F0 9D BC A0 3F 06 FC 54 06 9E FC A0 4E 00 BC 08   ....?..T....N...
+0190- 04 9C FC 80 3B 06 BC 80 03 9E FC E4 3F 8A BC A0   ....;.......?...
+01A0- 10 8A FC 2C 10 8A FC 28 3F 8C BC A0 06 8C FC 2C   ...,...(?......,
+01B0- 16 8C FC 28 01 8C FC 80 3F 9C BC A0 01 9C FC 2C   ...(....?......,
+01C0- 1B 9C FC 28 01 8E FC A0 4E 8E BC 2C 47 E8 BF 64   ...(....N..,G..d
+01D0- 47 EC BF 68 18 90 FC A0 01 7E 7C 35 08 90 F0 80   G..h.....~|5....
+01E0- 00 9C FC A0 F0 9D 3C 08 F0 7F BC 0A 07 00 54 5C   ......<.......T\
+01F0- 45 94 BC A0 46 96 BC A0 4A 98 BC 08 04 94 FC 80   E...F...J.......
+0200- 2A 82 7C EC 4C 9C BC A0 4C 9E BC A0 3C 98 BC 60   *.|.L...L...<..`
+0210- 3E 9C BC 60 08 9C FC 28 4E 98 BC 68 3D 9E BC 60   >..`...(N..h=..`
+0220- 08 9E FC 2C 4F 98 BC 68 48 9A BC A0 44 92 BC A0   ...,O..hH...D...
+0230- F1 93 BC 80 01 98 FC 35 42 9C 8C A0 43 9C B0 A0   .......5B...C...
+0240- 47 E8 BF 68 F1 9D BC 80 00 9C FC F8 47 E8 BF 64   G..h........G..d
+0250- 44 92 BC F8 2D 9A FC E4 1E 96 FC E4 40 92 BC A0   D...-.......@...
+0260- F1 93 BC 80 00 92 FC F8 1A 00 7C 5C 00 02 00 00   ..........|\....
+0270- FF FF 00 00 00 00 FF 00 00 00 00 FF 32 00 64 68   ............2.dh
+0280- 6C 70 35 38 18 39 01 5E 39 02 BC 05 06 33 32 00   lp58.9.^9....32.
+0290- 64 68 6C 70 34 38 18 39 01 5E 39 02 BC 05 06 33   dhlp48.9.^9....3
+02A0- 32 00 64 68 6C 70 34 38 18 39 01 90 39 03 20 05   2.dhlp48.9..9. .
+02B0- 06 33 32 00 64 68 6C 70 34 74 39 01 2C 39 02 58   .32.dhlp4t9.,9.X
+02C0- 05 06 33 32 01 05 07 35 6C 3D B6 35 C0 3B 04 C4   ..32...5l=.5.;..
+02D0- B4 00 F9 0A 02 35 33 35 C0 3A 0F 42 40 F6 CD 24   .....535.:.B@..$
+02E0- 01 64 68 6C 78 05 08 CC 24 38 64 F4 36 70 E4 38   .dhlx...$8d.6p.8
+02F0- C8 E5 F4 55 74 35 FB 59 CC 24 7C F4 39 03 E8 F6   ...Ut5.Y.$|.9...
+0300- 38 09 ED 5D CC 24 CC 20 F4 39 03 E8 F6 38 09 ED   8..].$. .9...8..
+0310- C9 20 CC 24 38 7D F4 38 64 F6 C9 24 34 C7 81 7C   . .$8}.8d..$4..|
+0320- 53 28 36 EC 41 40 0A 07 50 35 FC 0B 02 04 79 40   S(6.A@..P5....y@
+0330- 33 32 40 0A 06 40 36 ED 21 35 41 32 47 67 37 21   32@..@6.!5A2Gg7!
+0340- 1E 36 48 E4 37 09 E5 49 44 48 36 ED 37 03 E3 EA   .6H.7..IDH6.7...
+0350- 6C 38 1A E3 EA 75 70 37 04 FC 0A 05 37 24 F3 76   l8...up7....7$.v
+0360- 4A 74 51 32 50 35 FC 33 32 64 37 21 9D 00 68 37   JtQ2P5.32d7!..h7
+0370- 00 9D 00 6C 36 9D 00 70 35 9D 00 32 74 35 FD 0A   ...l6..p5..2t5..
+0380- 04 35 33 04 34 74 37 27 FE 0A 0A 00 64 68 6C 70   .53.4t7'....dhlp
+0390- 05 0A 33 04 24 64 74 F4 37 27 F6 65 68 74 F4 37   ..3.$dt.7'.eht.7
+03A0- 27 F6 69 6C 74 F4 37 27 F6 6D 70 74 F4 37 27 F6   '.ilt.7'.mpt.7'.
+03B0- 71 00 64 68 6C 70 05 0A 33 32 37 27 66 48 64 38   q.dhlp..327'fHd8
+03C0- 55 F9 0A 13 00 37 27 64 37 21 F4 ED 64 37 21 F4   U....7'd7!..d7!.
+03D0- 35 35 05 0A 33 04 32 64 38 AA F9 0A 17 38 55 66   55..3.2d8....8Uf
+03E0- 4D 00 35 37 27 64 37 21 F4 ED 64 37 21 F4 35 05   M.57'd7!..d7!.5.
+03F0- 0A 33 04 15 38 AA 66 4D 00 64 37 21 F4 35 37 27   .3..8.fM.d7!.57'
+0400- 64 37 21 F4 ED 35 05 0A 33 32 37 27 66 48 64 38   d7!..5..327'fHd8
+0410- 55 F9 0A 14 00 37 27 64 37 21 F4 ED 64 37 21 F4   U....7'd7!..d7!.
+0420- 35 35 68 05 0B 33 04 34 64 38 AA F9 0A 18 38 55   55h..3.4d8....8U
+0430- 66 4D 00 35 37 27 64 37 21 F4 ED 64 37 21 F4 35   fM.57'd7!..d7!.5
+0440- 68 05 0B 33 04 16 38 AA 66 4D 00 64 37 21 F4 35   h..3..8.fM.d7!.5
+0450- 37 27 64 37 21 F4 ED 35 68 05 0B 33 32 64 35 FE   7'd7!..5h..32d5.
+0460- 64 48 F9 F0 0A 04 68 44 64 D1 32 64 35 FE 64 48   dH....hDd.2d5.dH
+0470- F9 F0 0A 08 00 68 6C 05 10 44 64 D1 32 68 35 FD   .....hl..Dd.2h5.
+0480- 0A 04 35 61 04 3A 68 37 27 FE 0A 04 64 61 04 30   ..5a.:h7'...da.0
+0490- 37 21 9C 04 68 F4 37 27 F6 37 21 9D 00 37 00 9C   7!..h.7'.7!..7..
+04A0- 04 68 F4 37 27 F6 37 00 9D 00 36 9C 04 68 F4 37   .h.7'.7...6..h.7
+04B0- 27 F6 36 9D 00 35 9C 04 68 F4 37 27 F6 35 9D 00   '.6..5..h.7'.5..
+04C0- 32 01 64 00 68 6C 70 74 05 0A 05 0E 32 64 35 FE   2.d.hlpt....2d5.
+04D0- 64 48 F9 F0 0A 0B 68 44 64 37 00 E3 EC 37 21 EC   dH....hDd7...7!.
+04E0- 81 32 64 35 FE 64 48 F9 F0 0A 0B 68 44 64 37 00   .2d5.dH....hDd7.
+04F0- E3 EC 37 00 EC 81 32 64 35 FE 64 48 F9 F0 0A 0A   ..7...2d5.dH....
+0500- 68 44 64 37 00 E3 EC 36 EC 81 32 64 35 FE 64 48   hDd7...6..2d5.dH
+0510- F9 F0 0A 0A 68 44 64 37 00 E3 EC 35 EC 81 32 44   ....hDd7...5..2D
+0520- 64 48 1A 32 35 64 E4 48 36 ED E5 65 35 68 E4 48   dH.25d.H6..e5h.H
+0530- 36 ED E5 69 64 68 FA 0A 06 64 71 68 65 70 69 44   6..idh...dqhepiD
+0540- 64 37 00 E3 EC 6C 68 64 ED 36 EC 1A 32 44 35 48   d7...lhd.6..2D5H
+0550- 1A 32 64 35 FE 64 48 F9 F0 0A 06 44 64 D0 33 04   .2d5.dH....Dd.3.
+0560- 02 35 33 32 35 64 E4 37 27 E5 94 7C 33 32 37 21   .5325d.7'..|327!
+0570- 9C 04 94 7C 37 21 9D 00 37 00 9C 04 94 7C 37 00   ...|7!..7....|7.
+0580- 9D 00 36 9C 04 94 7C 36 9D 00 35 9C 04 94 7C 35   ..6...|6..5...|5
+0590- 9D 00 32 40 35 FB 33 32 44 33 32 48 33 32 00 00   ..2@5.32D32H32..
+05A0- 7B 52 58 31 10 1F 00 00 00 54 58 31 10 1E 00 00   {RX1.....TX1....
+05B0- 00 53 44 41 31 10 1D 00 00 00 53 43 4C 31 10 1C   .SDA1.....SCL1..
+05C0- 00 00 00 4D 41 58 5F 50 49 58 45 4C 53 10 00 04   ...MAX_PIXELS...
+05D0- 00 00 42 4C 41 43 4B 10 00 00 00 00 52 45 44 10   ..BLACK.....RED.
+05E0- 00 00 00 FF 47 52 45 45 4E 10 00 00 FF 00 42 4C   ....GREEN.....BL
+05F0- 55 45 10 00 FF 00 00 57 48 49 54 45 10 00 FF FF   UE.....WHITE....
+0600- FF 57 48 49 54 45 32 10 FF 00 00 00 43 59 41 4E   .WHITE2.....CYAN
+0610- 10 00 FF FF 00 4D 41 47 45 4E 54 41 10 00 FF 00   .....MAGENTA....
+0620- FF 59 45 4C 4C 4F 57 10 00 00 FF FF 43 48 41 52   .YELLOW.....CHAR
+0630- 54 52 45 55 53 45 10 00 00 FF 7F 4F 52 41 4E 47   TREUSE.....ORANG
+0640- 45 10 00 00 60 FF 41 51 55 41 4D 41 52 49 4E 45   E...`.AQUAMARINE
+0650- 10 00 D4 FF 7F 50 49 4E 4B 10 00 5F 5F FF 54 55   .....PINK..__.TU
+0660- 52 51 55 4F 49 53 45 10 00 C0 E0 3F 52 45 41 4C   RQUOISE....?REAL
+0670- 57 48 49 54 45 10 00 FF FF C8 49 4E 44 49 47 4F   WHITE.....INDIGO
+0680- 10 00 7F 00 3F 56 49 4F 4C 45 54 10 00 BF 7F BF   ....?VIOLET.....
+0690- 4D 41 52 4F 4F 4E 10 00 10 00 32 42 52 4F 57 4E   MAROON....2BROWN
+06A0- 10 00 00 06 0E 43 52 49 4D 53 4F 4E 10 00 3C 28   .....CRIMSON..<(
+06B0- DC 50 55 52 50 4C 45 10 00 FF 00 8C 4E 55 4C 4C   .PURPLE.....NULL
+06C0- 00 53 54 41 52 54 5F 32 38 31 31 04 53 54 41 52   .START_2811.STAR
+06D0- 54 5F 32 38 31 32 04 53 54 41 52 54 5F 32 38 31   T_2812.START_281
+06E0- 32 42 04 53 54 41 52 54 5F 36 38 31 32 58 05 53   2B.START_6812X.S
+06F0- 54 41 52 54 58 08 53 54 4F 50 00 55 53 45 04 43   TARTX.STOP.USE.C
+0700- 4F 4E 4E 45 43 54 45 44 00 43 4F 4C 4F 52 04 43   ONNECTED.COLOR.C
+0710- 4F 4C 4F 52 58 05 57 48 45 45 4C 01 57 48 45 45   OLORX.WHEEL.WHEE
+0720- 4C 58 02 53 45 54 02 53 45 54 58 03 53 43 41 4C   LX.SET.SETX.SCAL
+0730- 45 5F 52 47 42 57 02 53 45 54 5F 52 47 42 57 05   E_RGBW.SET_RGBW.
+0740- 53 45 54 5F 52 45 44 02 53 45 54 5F 47 52 45 45   SET_RED.SET_GREE
+0750- 4E 02 53 45 54 5F 42 4C 55 45 02 53 45 54 5F 57   N.SET_BLUE.SET_W
+0760- 48 49 54 45 02 53 45 54 5F 41 4C 4C 01 46 49 4C   HITE.SET_ALL.FIL
+0770- 4C 03 43 4C 45 41 52 00 52 45 41 44 01 47 41 4D   L.CLEAR.READ.GAM
+0780- 4D 41 38 01 47 41 4D 4D 41 33 32 01 52 55 4E 4E   MA8.GAMMA32.RUNN
+0790- 49 4E 47 00 41 44 44 52 45 53 53 00 4E 55 4D 5F   ING.ADDRESS.NUM_
+07A0- 50 49 58 45 4C 53 00                              PIXELS.
+ =================================================================================================
+
+   File....... jm_rgbx_pixel.spin
+   Purpose.... 800kHz driver for WS2812 & SK6812RGBW LEDs
+   Author..... Jon "JonnyMac" McPhalen
+               Copyright (C) 2016-17 Jon McPhalen
+               -- see below for terms of use
+   E-mail..... jon@jonmcphalen.com
+   Started.... 
+   Updated.... 26 OCT 2017
+               -- refined shift_out
+               -- modified PASM shift_out for better precision  
+               -- modified startx() interface
+               -- consolodated for 24- and 32-bit pixels
+               -- updated WS2812b timing and removed swap flag from standard start methods
+
+ =================================================================================================
+
+Object "jm_rgbx_pixel" Interface:
+
+PUB  null
+PUB  start_2811(p_buf, count, pin, holdoff)
+PUB  start_2812(p_buf, count, pin, holdoff)
+PUB  start_2812b(p_buf, pixels, pin, holdoff)
+PUB  start_6812x(p_buf, pixels, pin, holdoff, bits)
+PUB  startx(p_buf, count, pin, holdoff, rgswap, bits, ns0h, ns1h)
+PUB  stop
+PUB  use(p_buf, count, pin, bits)
+PUB  connected
+PUB  color(r, g, b, w)
+PUB  colorx(r, g, b, w, level)
+PUB  wheel(pos)
+PUB  wheelx(pos, level)
+PUB  set(ch, rgbw)
+PUB  setx(ch, rgbw, level)
+PUB  scale_rgbw(rgbw, level)
+PUB  set_rgbw(ch, r, g, b, w)
+PUB  set_red(ch, level)
+PUB  set_green(ch, level)
+PUB  set_blue(ch, level)
+PUB  set_white(ch, level)
+PUB  set_all(rgbw)
+PUB  fill(first, last, rgbw)
+PUB  clear
+PUB  read(ch)
+PUB  gamma8(idx)
+PUB  gamma32(rgbw)
+PUB  running
+PUB  address
+PUB  num_pixels
+
+Program:  359 Longs
+Variable: 10 Longs
+
+_________
+PUB  null
+
+
+___________________________________________
+PUB  start_2811(p_buf, count, pin, holdoff)
+
+ Start pixel driver for WS2811 ICs 
+ -- p_buf is pointer to [long] array holding pixel data
+ -- count is # of pixels supported by array at p_buf
+ -- pin is serial output to pixels
+ -- holdoff is the delay between data bursts
+    * units are 100us (0.1ms) 10 units = 1ms
+
+___________________________________________
+PUB  start_2812(p_buf, count, pin, holdoff)
+
+ Start pixel driver for WS2812 LEDs 
+ -- p_buf is pointer to [long] array holding pixel data
+ -- count is # of pixels supported by array at p_buf
+ -- pin is serial output to pixels
+ -- holdoff is the delay between data bursts
+    * units are 100us (0.1ms) 10 units = 1ms
+
+_____________________________________________
+PUB  start_2812b(p_buf, pixels, pin, holdoff)
+
+ Start pixel driver for WS2812bLEDs  
+ -- p_buf is pointer to [long] array holding pixel data
+ -- count is # of pixels supported by array at p_buf
+ -- pin is serial output to pixels
+ -- holdoff is the delay between data bursts
+    * units are 100us (0.1ms) 10 units = 1ms
+
+___________________________________________________
+PUB  start_6812x(p_buf, pixels, pin, holdoff, bits)
+
+ Start pixel driver for SK6812RBGW LEDs  
+ -- p_buf is pointer to [long] array holding pixel data
+ -- count is # of pixels supported by array at p_buf
+ -- pin is serial output to pixels
+ -- holdoff is the delay between data bursts
+    * units are 100us (0.1ms) 10 units = 1ms
+ -- bits is 24 for SK6812, or 32 for SK6812RGBW
+
+_________________________________________________________________
+PUB  startx(p_buf, count, pin, holdoff, rgswap, bits, ns0h, ns1h)
+
+ Start smart pixel driver driver
+ -- p_buf is pointer to [long] array holding pixel data
+ -- count is # of pixels supported by array at p_buf
+ -- pin is serial output to pixels
+ -- holdoff is the delay between data bursts
+    * units are 100us (0.1ms) 10 units = 1ms
+    * long pixel strings tend to require long hold-off delays (e.g. 10 for 1ms)
+ -- rgswap is red/green swap flag
+ -- bits is 24 for RGB (WS2812x, SK6812), 32 for RBGW (SK6812RGBW)
+ -- ns0h is 0-bit high timing (ns)
+ -- ns1h is 1-bit high timing (ns)
+
+_________
+PUB  stop
+
+ Stops pixel driver cog (if running)
+
+_________________________________
+PUB  use(p_buf, count, pin, bits)
+
+ Assigns buffer at p_buf to pixel driver
+ -- p_buf is pointer to long array
+ -- count is # of elements in the array 
+ -- pin is serial output to pixels
+ -- bits is bit count for pixel type (24 or 32)
+
+______________
+PUB  connected
+
+ Returns true when latest connection details picked up by driver
+
+______________________
+PUB  color(r, g, b, w)
+
+ Packs r-g-b-w bytes into long
+
+______________________________
+PUB  colorx(r, g, b, w, level)
+
+ Packs r-g-b-w bytes into long
+ -- r, g, b, and w are element levels, 0..255
+ -- level is brightness, 0..255 (0..100%)
+
+_______________
+PUB  wheel(pos)
+
+ Creates color from 0 to 255 position input
+ -- colors transition r->g->b back to r
+ -- does not use white channel
+
+_______________________
+PUB  wheelx(pos, level)
+
+ Creates color from 0 to 255 position input
+ -- colors transition r-g-b back to r
+ -- level is brightness, 0..255 (0..100%)
+ -- does not use white channel
+
+__________________
+PUB  set(ch, rgbw)
+
+ Writes rgbw value to channel ch in buffer
+ -- rgbw is packed long in form $RR_GG_BB_WW
+
+__________________________
+PUB  setx(ch, rgbw, level)
+
+ Writes scaled rgbw value to channel ch in buffer
+ -- rgbw is packed long in form $RR_GG_BB_WW
+ -- level is brightness, 0..255 (0..100%)
+
+____________________________
+PUB  scale_rgbw(rgbw, level)
+
+ Scales rgbw value to level
+ -- level is brightness, 0..255 (0..100%)
+
+_____________________________
+PUB  set_rgbw(ch, r, g, b, w)
+
+ Writes rgbw elements to channel ch in buffer
+ -- r, g, b, and w are byte values, 0 to 255
+
+_______________________
+PUB  set_red(ch, level)
+
+ Sets red led level of selected channel
+ -- level is brightness, 0..255 (0..100%)
+
+_________________________
+PUB  set_green(ch, level)
+
+ Sets green led level of selected channel
+ -- level is brightness, 0..255 (0..100%)
+
+________________________
+PUB  set_blue(ch, level)
+
+ Sets blue led level of selected channel
+ -- level is brightness, 0..255 (0..100%)
+
+_________________________
+PUB  set_white(ch, level)
+
+ Sets white led level of selected channel
+ -- level is brightness, 0..255 (0..100%)
+
+__________________
+PUB  set_all(rgbw)
+
+ Sets all channels to rgb
+ -- rgbw is packed long in form $RR_GG_BB_WW
+
+____________________________
+PUB  fill(first, last, rgbw)
+
+ Fills first through last channels with rgb
+ -- rgbw is packed long in form $RR_GG_BB_WW
+
+__________
+PUB  clear
+
+ Turns off all LEDs
+
+_____________
+PUB  read(ch)
+
+ Returns color of channel
+
+________________
+PUB  gamma8(idx)
+
+ Adjusts gamma for better midrange colors
+
+__________________
+PUB  gamma32(rgbw)
+
+ Converts standard 32-bit color to gamma-corrected color
+
+____________
+PUB  running
+
+ Returns true if running
+
+____________
+PUB  address
+
+ Returns address of assigned pixel array
+
+_______________
+PUB  num_pixels
+
+ Returns number of pixels in assiged pixel array                      
+
+  Terms of Use: MIT License
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software
+  without restriction, including without limitation the rights to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following
+  conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies
+  or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+  PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+  OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+

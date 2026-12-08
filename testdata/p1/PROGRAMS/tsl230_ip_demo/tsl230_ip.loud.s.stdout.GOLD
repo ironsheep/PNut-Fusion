@@ -1,0 +1,15 @@
+CON, ctrmode, 805306368
+CON, tickMax, 2000
+CON, tickMin, 200
+PARAM, Start, inpin, 0, 0
+PARAM, Start, ctrlpinbase, 0, 1
+PARAM, Start, dum, 0, 2
+PARAM, Start, autoscale, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PUB, getSample, 2, 0
+PUB, getRawSample, 3, 0
+PUB, getRawSamplePtr, 4, 0
+PUB, getScale, 5, 0
+PARAM, setScale, range, 6, 0
+PUB, setScale, 6, 1

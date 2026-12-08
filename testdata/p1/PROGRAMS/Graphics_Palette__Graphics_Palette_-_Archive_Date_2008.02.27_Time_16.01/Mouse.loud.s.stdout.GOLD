@@ -1,0 +1,33 @@
+PARAM, start, dpin, 0, 0
+PARAM, start, cpin, 0, 1
+PUB, start, 0, 2
+PUB, stop, 1, 0
+PUB, present, 2, 0
+PARAM, button, b, 3, 0
+PUB, button, 3, 1
+PUB, buttons, 4, 0
+PUB, abs_x, 5, 0
+PUB, abs_y, 6, 0
+PUB, abs_z, 7, 0
+PUB, delta_reset, 8, 0
+PUB, delta_x, 9, 0
+PUB, delta_y, 10, 0
+PUB, delta_z, 11, 0
+PARAM, bound_limits, xmin, 12, 0
+PARAM, bound_limits, ymin, 12, 1
+PARAM, bound_limits, zmin, 12, 2
+PARAM, bound_limits, xmax, 12, 3
+PARAM, bound_limits, ymax, 12, 4
+PARAM, bound_limits, zmax, 12, 5
+PUB, bound_limits, 12, 6
+PARAM, bound_scales, x_scale, 13, 0
+PARAM, bound_scales, y_scale, 13, 1
+PARAM, bound_scales, z_scale, 13, 2
+PUB, bound_scales, 13, 3
+PARAM, bound_preset, x, 14, 0
+PARAM, bound_preset, y, 14, 1
+PARAM, bound_preset, z, 14, 2
+PUB, bound_preset, 14, 3
+PUB, bound_x, 15, 0
+PUB, bound_y, 16, 0
+PUB, bound_z, 17, 0

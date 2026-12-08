@@ -1,0 +1,43 @@
+Unused Method Elimination:
+Unused Methods:
+I2C_Driver.ReadByteFrom
+I2C_Driver.Read2BytesFrom
+I2C_Driver.ReadRegFrom
+I2C_Driver.ReadStrFrom
+I2C_Driver.WriteByteTo
+I2C_Driver.Write2BytesTo
+I2C_Driver.Write3BytesTo
+I2C_Driver.Write4BytesTo
+I2C_Driver.Write5BytesTo
+I2C_Driver.Write6BytesTo
+I2C_Driver.Write2BytesRegsTo
+I2C_Driver.WriteByteStrTo
+I2C_Driver.Read
+I2C_Driver.ReadChar
+FPU_I2C_Driver.Reset
+FPU_I2C_Driver.Wait
+FPU_I2C_Driver.ReadSyncChar
+FPU_I2C_Driver.ReadInterVar
+FPU_I2C_Driver.ReadRaFloatAsStr
+FPU_I2C_Driver.ReadRaLongAsStr
+FPU_I2C_Driver.WriteCmd
+FPU_I2C_Driver.WriteCmdByte
+FPU_I2C_Driver.WriteCmd2Bytes
+FPU_I2C_Driver.WriteCmd3Bytes
+FPU_I2C_Driver.WriteCmd4Bytes
+FPU_I2C_Driver.WriteCmdLong
+FPU_I2C_Driver.WriteCmdFloat
+FPU_I2C_Driver.WriteCmdRnLong
+FPU_I2C_Driver.WriteCmdRnFloat
+FPU_I2C_Driver.WriteCmdCntLongs
+FPU_I2C_Driver.WriteCmdCntFloats
+FPU_I2C_Driver.WriteCmdStr
+FPU_I2C_Driver.ReadByte
+FPU_I2C_Driver.ReadReg
+FPU_I2C_Driver.ReadRegs
+FPU_I2C_Driver.ReadStr
+---------------
+   36 methods removed
+    0 objects removed
+ 1652 bytes saved
+--------------------------

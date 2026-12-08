@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerialExt.try
+FullDuplexSerialExt.RXbufferAddress
+FullDuplexSerialExt.TXbufferAddress
+FullDuplexSerialExt.started
+FullDuplexSerialExt.stopnoflush
+FullDuplexSerialExt.rxcheck
+FullDuplexSerialExt.rxtime
+FullDuplexSerialExt.rx
+FullDuplexSerialExt.tx
+FullDuplexSerialExt.txsize
+FullDuplexSerialExt.txwait
+FullDuplexSerialExt.str
+FullDuplexSerialExt.crlf
+FullDuplexSerialExt.hex
+FullDuplexSerialExt.bin
+FullDuplexSerialExt.dec
+---------------
+   16 methods removed
+    0 objects removed
+  404 bytes saved
+--------------------------

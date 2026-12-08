@@ -1,0 +1,12 @@
+CON, offset, 5000000
+CON, ms_dly, 200
+PARAM, GetFreq, Freq_Pin, 0, 0
+PARAM, GetFreq, Ctrl_Pin, 0, 1
+PUB, GetFreq, 0, 2
+PARAM, SetParam, A, 1, 0
+PARAM, SetParam, B, 1, 1
+PARAM, SetParam, C, 1, 2
+PARAM, SetParam, k, 1, 3
+PUB, SetParam, 1, 4
+PUB, SetTare, 2, 0
+PUB, GetLoad, 3, 0

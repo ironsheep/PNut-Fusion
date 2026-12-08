@@ -1,0 +1,11 @@
+CON, changekey, 10
+CON, keyreset, 17
+PARAM, init, tm, 0, 0
+PARAM, init, fm, 0, 1
+PARAM, init, baud, 0, 2
+PUB, init, 0, 3
+PUB, read, 1, 0
+PARAM, program, key, 2, 0
+PARAM, program, value, 2, 1
+PUB, program, 2, 2
+PUB, reset, 3, 0

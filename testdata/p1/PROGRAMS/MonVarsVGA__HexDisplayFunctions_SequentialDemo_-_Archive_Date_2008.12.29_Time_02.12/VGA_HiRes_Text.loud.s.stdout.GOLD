@@ -1,0 +1,25 @@
+CON, hp, 1024
+CON, vp, 768
+CON, hf, 16
+CON, hs, 96
+CON, hb, 176
+CON, vf, 1
+CON, vs, 3
+CON, vb, 28
+CON, hn, 1
+CON, vn, 1
+CON, pr, 60
+CON, cols, 128
+CON, rows, 64
+CON, scanbuff, 1
+CON, scancode, 129
+CON, maincode, 387
+CON, main_size, 109
+CON, hv_inactive, 771
+PARAM, start, BasePin, 0, 0
+PARAM, start, ScreenPtr, 0, 1
+PARAM, start, ColorPtr, 0, 2
+PARAM, start, CursorPtr, 0, 3
+PARAM, start, SyncPtr, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0

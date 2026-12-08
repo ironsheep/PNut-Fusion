@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Objects:
+x_Config
+Unused Methods:
+x_Loader.Init
+x_JDCogSerial.rxflush
+x_JDCogSerial.rxcheck
+x_JDCogSerial.rxtime
+x_JDCogSerial.rx
+x_JDCogSerial.tx
+x_JDCogSerial.str
+x_JDCogSerial.dec
+x_JDCogSerial.CrLf
+---------------
+    9 methods removed
+    1 objects removed
+  220 bytes saved
+--------------------------

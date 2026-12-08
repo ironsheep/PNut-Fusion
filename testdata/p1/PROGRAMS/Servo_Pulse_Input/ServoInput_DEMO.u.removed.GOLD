@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+ServoInput.Active
+vga_text.stop
+vga_text.dec
+vga_text.hex
+vga_text.bin
+Numbers.FromStr
+Numbers.InBaseRange
+---------------
+    7 methods removed
+    0 objects removed
+  380 bytes saved
+--------------------------

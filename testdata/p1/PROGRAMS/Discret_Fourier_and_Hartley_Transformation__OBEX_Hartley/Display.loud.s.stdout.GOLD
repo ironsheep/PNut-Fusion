@@ -1,0 +1,93 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 6144000
+CON, TVpin, 23
+CON, Ny, 128
+CON, Sy, 2
+CON, Nx, 256
+CON, Sx, 14
+CON, Positiv, 32
+CON, Komma, 46
+CON, Exponent, 1
+CON, Vmode, 64
+CON, Vgroup, 2
+CON, Vpins, 112
+CON, Vdir, 15728640
+CON, Gy, 287
+CON, Gx, 264
+CON, NyO, 15
+CON, NyU, 0
+CON, NxL, 4
+CON, NxR, 4
+CON, SxD, 7
+CON, SxL, 3
+CON, SxR, 4
+CON, BitMapN, 8192
+CON, Ex0, 0
+CON, NaN, 63
+CON, Inf, 255
+CON, Num, 215
+CON, DnN, 247
+CON, Zer, 215
+CON, Idx, 0
+CON, uInt, 1073741824
+CON, sInt, 1610612736
+CON, wInt, 1879048192
+CON, bInt, 2013265920
+CON, uFix, -2147483648
+CON, sFix, -1610612736
+CON, wFix, -1342177280
+CON, bFix, -1207959552
+CON, Flt, -535035904
+CON, Sci, -535034356
+CON, sByte, 0
+CON, sWord, 1
+CON, sLong, 2
+CON, iByte, 1
+CON, iWord, 2
+CON, iLong, 4
+PUB, Demo, 0, 0
+PUB, Init, 1, 0
+PARAM, Wait, Sekunden, 2, 0
+PUB, Wait, 2, 1
+PUB, Ff, 3, 0
+PUB, Lf, 4, 0
+PUB, Cr, 5, 0
+PUB, Bs, 6, 0
+PARAM, Rdy, Nil, 7, 0
+PUB, Rdy, 7, 1
+PARAM, Chr, Zeichen, 8, 0
+PUB, Chr, 8, 1
+PARAM, Str, adr_String, 9, 0
+PUB, Str, 9, 1
+PARAM, Pen, Farbe, 10, 0
+PUB, Pen, 10, 1
+PARAM, Pix, x, 11, 0
+PARAM, Pix, y, 11, 1
+PUB, Pix, 11, 2
+PARAM, Lin, dx, 12, 0
+PARAM, Lin, dy, 12, 1
+PUB, Lin, 12, 2
+PARAM, Sig, Zahl, 13, 0
+PUB, Sig, 13, 1
+PARAM, Dec, Zahl, 14, 0
+PARAM, Dec, Format, 14, 1
+PUB, Dec, 14, 2
+PARAM, Bin, Zahl, 15, 0
+PARAM, Bin, Stellen, 15, 1
+PUB, Bin, 15, 2
+PARAM, Hex, Zahl, 16, 0
+PARAM, Hex, Stellen, 16, 1
+PUB, Hex, 16, 2
+PARAM, LfChr, Zeichen, 17, 0
+PUB, LfChr, 17, 1
+PARAM, LfStr, adr_String, 18, 0
+PUB, LfStr, 18, 1
+PARAM, LfDec, Zahl, 19, 0
+PARAM, LfDec, Format, 19, 1
+PUB, LfDec, 19, 2
+PARAM, LfHex, Zahl, 20, 0
+PARAM, LfHex, Stellen, 20, 1
+PUB, LfHex, 20, 2
+PARAM, DecToStr, Zahl, 21, 0
+PARAM, DecToStr, Format, 21, 1
+PUB, DecToStr, 21, 2

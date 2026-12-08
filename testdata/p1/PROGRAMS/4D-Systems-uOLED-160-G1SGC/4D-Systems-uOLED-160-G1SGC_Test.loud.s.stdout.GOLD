@@ -1,0 +1,6 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, TestJoystick, -1
+CON, TestSound, -1
+CON, TestSD, -1
+PUB, DisplayTests, 0, 0

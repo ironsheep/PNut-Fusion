@@ -1,0 +1,7 @@
+CON, CLK_PIN, 1
+CON, CS_BAR_PIN, 2
+CON, DO_PIN, 0
+PUB, Initialize, 0, 0
+PARAM, PeriodicAcquireValue, dataPtr, 1, 0
+PUB, PeriodicAcquireValue, 1, 1
+PUB, AcquireValue, 2, 0

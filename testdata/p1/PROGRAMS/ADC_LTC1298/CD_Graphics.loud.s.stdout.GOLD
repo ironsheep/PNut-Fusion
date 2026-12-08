@@ -1,0 +1,132 @@
+CON, _setup, 1
+CON, _color, 2
+CON, _width, 3
+CON, _plot, 4
+CON, _line, 5
+CON, _arc, 6
+CON, _vec, 7
+CON, _vecarc, 8
+CON, _pix, 9
+CON, _pixarc, 10
+CON, _text, 11
+CON, _textarc, 12
+CON, _textmode, 13
+CON, _fill, 14
+CON, _loop, 15
+CON, xa0, 0
+CON, xa1, 1
+CON, xa2, 2
+CON, xa3, 3
+CON, xa4, 4
+CON, xa5, 5
+CON, xa6, 6
+CON, xa7, 7
+CON, ya0, 0
+CON, ya1, 8
+CON, ya2, 16
+CON, ya3, 24
+CON, ya4, 32
+CON, ya5, 40
+CON, ya6, 48
+CON, ya7, 56
+CON, ya8, 64
+CON, ya9, 72
+CON, yaA, 80
+CON, yaB, 88
+CON, yaC, 96
+CON, yaD, 104
+CON, yaE, 112
+CON, yaF, 120
+CON, xb0, 0
+CON, xb1, 128
+CON, xb2, 256
+CON, xb3, 384
+CON, xb4, 512
+CON, xb5, 640
+CON, xb6, 768
+CON, xb7, 896
+CON, yb0, 0
+CON, yb1, 1024
+CON, yb2, 2048
+CON, yb3, 3072
+CON, yb4, 4096
+CON, yb5, 5120
+CON, yb6, 6144
+CON, yb7, 7168
+CON, yb8, 8192
+CON, yb9, 9216
+CON, ybA, 10240
+CON, ybB, 11264
+CON, ybC, 12288
+CON, ybD, 13312
+CON, ybE, 14336
+CON, ybF, 15360
+CON, ax1, 0
+CON, ax2, 128
+CON, ay1, 0
+CON, ay2, 256
+CON, ay3, 512
+CON, ay4, 768
+CON, a0, 0
+CON, a1, 1024
+CON, a2, 2048
+CON, a3, 3072
+CON, a4, 4096
+CON, a5, 5120
+CON, a6, 6144
+CON, a7, 7168
+CON, a8, 8192
+CON, a9, 9216
+CON, aA, 10240
+CON, aB, 11264
+CON, aC, 12288
+CON, aD, 13312
+CON, aE, 14336
+CON, aF, 15360
+CON, fline, 0
+CON, farc, 16384
+CON, more, 32768
+CON, fx, 3
+PUB, start, 0, 0
+PUB, stop, 1, 0
+PARAM, setup, x_tiles, 2, 0
+PARAM, setup, y_tiles, 2, 1
+PARAM, setup, x_origin, 2, 2
+PARAM, setup, y_origin, 2, 3
+PARAM, setup, base_ptr, 2, 4
+PUB, setup, 2, 5
+PUB, clear, 3, 0
+PARAM, copy, dest_ptr, 4, 0
+PUB, copy, 4, 1
+PARAM, color, c, 5, 0
+PUB, color, 5, 1
+PARAM, width, w, 6, 0
+PUB, width, 6, 1
+PARAM, colorwidth, c, 7, 0
+PARAM, colorwidth, w, 7, 1
+PUB, colorwidth, 7, 2
+PARAM, plot, x, 8, 0
+PARAM, plot, y, 8, 1
+PUB, plot, 8, 2
+PARAM, line, x, 9, 0
+PARAM, line, y, 9, 1
+PUB, line, 9, 2
+PARAM, arc, x, 10, 0
+PARAM, arc, y, 10, 1
+PARAM, arc, xr, 10, 2
+PARAM, arc, yr, 10, 3
+PARAM, arc, angle, 10, 4
+PARAM, arc, anglestep, 10, 5
+PARAM, arc, steps, 10, 6
+PARAM, arc, arcmode, 10, 7
+PUB, arc, 10, 8
+PARAM, text, x, 11, 0
+PARAM, text, y, 11, 1
+PARAM, text, string_ptr, 11, 2
+PUB, text, 11, 3
+PARAM, textmode, x_scale, 12, 0
+PARAM, textmode, y_scale, 12, 1
+PARAM, textmode, spacing, 12, 2
+PARAM, textmode, justification, 12, 3
+PUB, textmode, 12, 4
+PUB, finish, 13, 0

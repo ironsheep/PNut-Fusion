@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+mb_spi.start
+mb_spi.readblock
+mb_spi.writeblock
+mb_spi.get_seconds
+mb_spi.get_milliseconds
+mb_spi.start_explicit
+mb_spi.stop
+mb_spi.crash
+mb_spi.send_cmd_slow
+mb_spi.send_slow
+mb_spi.read_32_slow
+mb_spi.read_slow
+---------------
+   12 methods removed
+    0 objects removed
+ 1036 bytes saved
+--------------------------

@@ -1,0 +1,123 @@
+Compiling...
+DEMO_LCD_16x2_4Bit-VMA203H.spin
+|-LCD_16x2_4Bit-VMA203H.spin
+Done.
+Program size is 940 bytes
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: DEMO
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: LCD
+TYPE: 51   VALUE: 0000000E (00000000)   NAME: RS
+TYPE: 51   VALUE: 00000011 (00000000)   NAME: RW
+TYPE: 51   VALUE: 0000000F (00000000)   NAME: E
+TYPE: 51   VALUE: 0000000B (00000000)   NAME: DB4
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: DB7
+TYPE: 50   VALUE: 00000001 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: CHAR
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: CLEAR
+TYPE: 50   VALUE: 00000204 (00000000)   NAME: MOVE
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 00000207 (00000000)   NAME: HEX
+TYPE: 50   VALUE: 00000208 (00000000)   NAME: BIN
+TYPE: 50   VALUE: 00000009 (00000000)   NAME: END
+TYPE: 50   VALUE: 0000000A (00000000)   NAME: DOFF
+TYPE: 50   VALUE: 0000000B (00000000)   NAME: DON
+TYPE: 50   VALUE: 0000010C (00000000)   NAME: BLINK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+
+Distilled longs: 0
+
+OBJ bytes: 960
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 00 00 9C 03 90 01 02 01 0C 00 04 00 90 01 00 00   ................
+0010- 01 06 02 01 01 06 02 03 01 37 21 36 06 02 04 01   .........7!6....
+0020- 87 81 42 06 02 05 01 37 02 06 02 0C 35 C0 37 00   ..B....7....5.7.
+0030- F4 3F 91 EC 23 01 37 21 37 00 06 02 04 01 87 81   .?..#.7!7.......
+0040- 4F 06 02 05 01 36 38 05 ED 06 02 06 35 C0 37 01   O....68.....5.7.
+0050- F4 3F 91 EC 23 01 06 02 03 01 87 81 59 06 02 05   .?..#.......Y...
+0060- 01 37 27 37 00 06 02 07 35 C0 37 01 F4 3F 91 EC   .7'7....5.7..?..
+0070- 23 01 06 02 03 01 87 81 67 06 02 05 01 36 37 00   #.......g....67.
+0080- 06 02 04 01 38 AA 37 02 06 02 08 35 C0 37 01 F4   ....8.7....5.7..
+0090- 3F 91 EC 23 01 06 02 03 38 30 65 64 38 3A F9 0A   ?..#....80ed8:..
+00A0- 11 01 64 06 02 02 64 36 EC 65 35 C0 3F 91 EC 23   ..d...d6.e5.?..#
+00B0- 04 69 01 36 37 00 06 02 04 38 41 65 37 03 08 11   .i.67....8Ae7...
+00C0- 01 64 06 02 02 64 36 EC 65 35 C0 3F 91 EC 23 09   .d...d6.e5.?..#.
+00D0- 6F 35 C0 37 01 F4 3F 91 EC 23 01 06 02 03 01 36   o5.7..?..#.....6
+00E0- 36 06 02 04 01 87 81 73 06 02 05 01 37 01 37 00   6......s....7.7.
+00F0- 06 02 04 01 87 81 84 06 02 05 35 C0 37 02 F4 3F   ..........5.7..?
+0100- 91 EC 23 01 06 02 0A 38 06 08 16 35 C0 3F 91 EC   ..#....8...5.?..
+0110- 23 01 06 02 0B 35 C0 3F 91 EC 23 01 06 02 0A 09   #....5.?..#.....
+0120- 6A 35 C0 37 00 F6 3F 91 EC 23 01 06 02 0B 35 C0   j5.7..?..#....5.
+0130- 37 01 F4 3F 91 EC 23 01 06 02 03 35 C0 3F 91 EC   7..?..#....5.?..
+0140- 23 01 06 02 09 32 48 65 6C 6C 6F 20 57 6F 72 6C   #....2Hello Worl
+0150- 64 21 00 20 31 20 2D 20 35 20 3D 20 00 48 45 58   d!. 1 - 5 = .HEX
+0160- 28 32 35 35 29 20 3D 20 30 78 00 44 45 43 28 31   (255) = 0x.DEC(1
+0170- 37 30 29 20 3D 20 00 56 4D 41 32 30 33 20 44 45   70) = .VMA203 DE
+0180- 4D 4F 20 45 4E 44 2E 00 48 41 56 45 20 46 55 4E   MO END..HAVE FUN
+0190- 20 21 00 00 0C 02 10 00 40 00 00 00 5B 00 00 00    !......@...[...
+01A0- 91 00 00 00 96 00 04 00 AA 00 00 00 B7 00 04 00   ................
+01B0- F5 00 00 00 1D 01 00 00 34 01 00 00 50 01 00 00   ........4...P...
+01C0- 56 01 00 00 5C 01 00 00 83 01 00 00 C6 01 04 00   V...\...........
+01D0- D4 01 00 00 37 23 37 02 38 0B 3E B6 36 38 0E 3D   ....7#7.8.>.68.=
+01E0- B6 36 38 11 3D B6 36 37 23 3D B6 01 05 0D 32 01   .68.=.67#=....2.
+01F0- 05 0E 35 38 11 3D B4 36 38 0E 3D B4 36 37 23 3D   ..58.=.68.=.67#=
+0200- B4 64 37 01 E2 37 02 38 0B 3E B4 35 37 23 3D B4   .d7..7.8.>.57#=.
+0210- 01 05 0E 36 37 23 3D B4 64 37 02 38 0B 3E B4 35   ...67#=.d7.8.>.5
+0220- 37 23 3D B4 32 01 36 05 0F 32 68 36 ED 37 05 F4   7#=.2.6..2h6.7..
+0230- 6D 64 36 ED 37 06 EC 6E 4C 01 6C 05 0F 32 64 16   md6.7..nL.l..2d.
+0240- 08 08 01 66 AE 80 05 02 09 78 32 64 35 F9 0A 07   ...f.....x2d5...
+0250- 66 46 01 38 2D 05 02 3B 3B 9A CA 00 69 38 0A 08   fF.8-..;;...i8..
+0260- 27 64 68 FE 0A 10 01 64 68 F6 38 30 EC 05 02 68   'dh....dh.80...h
+0270- 66 57 62 1C 04 0C 60 68 36 FC F2 0A 05 01 38 30   fWb...`h6.....80
+0280- 05 02 38 0A 6A 56 09 59 32 37 02 68 ED 37 00 E3   ..8.jV.Y27.h.7..
+0290- 66 43 68 08 1B 01 35 39 01 18 37 01 66 C1 37 23   fCh...59..7.f.7#
+02A0- E8 38 30 38 39 12 38 41 38 46 12 0F 05 02 09 65   .8089.8A8F.....e
+02B0- 32 37 04 68 ED 66 43 68 08 0D 01 36 66 C1 36 E8   27.h.fCh...6f.6.
+02C0- 38 30 EC 05 02 09 73 32 01 37 02 05 0F 35 37 02   80....s2.7...57.
+02D0- 38 0B 3E B6 35 38 0E 3D B6 35 38 11 3D B6 35 37   8.>.58.=.58.=.57
+02E0- 23 3D B6 32 01 37 02 05 0F 32 01 38 0C 05 0F 32   #=.2.7...2.8...2
+02F0- 66 B6 34 E4 66 80 0A 1E 35 C0 37 00 F6 3F 91 EC   f.4.f...5.7..?..
+0300- 23 01 37 02 05 0F 35 C0 37 00 F6 3F 91 EC 23 01   #.7...5.7..?..#.
+0310- 38 0C 05 0F 04 5A 32 35 C0 39 03 E8 F6 37 23 F4   8....Z25.9...7#.
+0320- 3F 91 EC 23 35 37 02 38 0B 3E B4 35 38 0E 3D B4   ?..#57.8.>.58.=.
+0330- 35 38 11 3D B4 36 37 23 3D B4 37 00 37 02 38 0B   58.=.67#=.7.7.8.
+0340- 3E B4 35 37 23 3D B4 01 38 28 05 0F 01 05 03 01   >.57#=..8(......
+0350- 38 0C 05 0F 01 38 06 05 0F 32 35 C0 39 03 E8 F6   8....8...25.9...
+0360- 38 05 F4 3F 91 EC 23 32 01 05 0E 35 38 11 3D B4   8..?..#2...58.=.
+0370- 35 38 0E 3D B4 36 37 23 3D B4 64 37 01 E2 37 02   58.=.67#=.d7..7.
+0380- 38 0B 3E B4 35 37 23 3D B4 01 05 0E 36 37 23 3D   8.>.57#=....67#=
+0390- B4 64 37 02 38 0B 3E B4 35 37 23 3D B4 32 00 00   .d7.8.>.57#=.2..
+03A0- 84 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 5F 43   ._XINFREQ.@KL._C
+03B0- 4C 4B 4D 4F 44 45 10 08 04 00 00 44 45 4D 4F 00   LKMODE.....DEMO.
+File: VMA203-LCD_16x2_4Bit-DEMOH.spin
+See Chapter 7 PARALLAX PROPELLER          e-Book  by Miro Kefurt 
+
+Object "DEMO_LCD_16x2_4Bit-VMA203H" Interface:
+
+PUB  DEMO
+
+Program:  231 Longs
+Variable: 0 Longs
+
+_________
+PUB  DEMO
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

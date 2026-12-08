@@ -1,0 +1,442 @@
+Compiling...
+TV.spin
+Done.
+Program size is 1160 bytes
+TYPE: 43   VALUE: 00369E99 (00000000)   NAME: FNTSC
+TYPE: 43   VALUE: 00000E38 (00000000)   NAME: LNTSC
+TYPE: 43   VALUE: 00000270 (00000000)   NAME: SNTSC
+TYPE: 43   VALUE: 0043A6D2 (00000000)   NAME: FPAL
+TYPE: 43   VALUE: 000011BC (00000000)   NAME: LPAL
+TYPE: 43   VALUE: 00000350 (00000000)   NAME: SPAL
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: PARAMCOUNT
+TYPE: 43   VALUE: 00000180 (00000000)   NAME: COLORTABLE
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 0000000C (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000014 (00000008)   NAME: INIT
+TYPE: 4A   VALUE: 0000001C (00000010)   NAME: SUPERFIELD
+TYPE: 4A   VALUE: 0000002C (00000020)   NAME: FIELD
+TYPE: 4A   VALUE: 00000030 (00000024)   NAME: BLACK
+TYPE: 4A   VALUE: 00000054 (00000048)   NAME: LINE
+TYPE: 4A   VALUE: 00000058 (0000004c)   NAME: VERT
+TYPE: 4A   VALUE: 00000078 (0000006c)   NAME: TILE
+TYPE: 4A   VALUE: 00000098 (0000008c)   NAME: COLOR
+TYPE: 4A   VALUE: 000000B8 (000000ac)   NAME: SKIP
+TYPE: 4A   VALUE: 00000120 (00000114)   NAME: BLANK_LINES
+TYPE: 4A   VALUE: 00000130 (00000124)   NAME: BLANK_LINES_RET
+TYPE: 4A   VALUE: 00000134 (00000128)   NAME: HSYNC
+TYPE: 4A   VALUE: 00000154 (00000148)   NAME: HSYNC_RET
+TYPE: 4A   VALUE: 00000158 (0000014c)   NAME: VSYNC_HIGH
+TYPE: 4A   VALUE: 00000160 (00000154)   NAME: VSYNC_LOW
+TYPE: 4A   VALUE: 00000164 (00000158)   NAME: VSYNCX
+TYPE: 4A   VALUE: 00000168 (0000015c)   NAME: VSYNC1
+TYPE: 4A   VALUE: 00000170 (00000164)   NAME: VSYNC2
+TYPE: 4A   VALUE: 00000178 (0000016c)   NAME: VSYNC_LOW_RET
+TYPE: 4A   VALUE: 00000178 (0000016c)   NAME: VSYNC_HIGH_RET
+TYPE: 4A   VALUE: 0000017C (00000170)   NAME: TASKS
+TYPE: 4A   VALUE: 00000188 (0000017c)   NAME: LOAD
+TYPE: 4A   VALUE: 0000018C (00000180)   NAME: PAR
+TYPE: 4A   VALUE: 000001F8 (000001ec)   NAME: RD
+TYPE: 4A   VALUE: 00000208 (000001fc)   NAME: WR
+TYPE: 4A   VALUE: 00000224 (00000218)   NAME: LTAB
+TYPE: 4A   VALUE: 00000288 (0000027c)   NAME: SCALE
+TYPE: 4A   VALUE: 00000298 (0000028c)   NAME: OFF
+TYPE: 4A   VALUE: 00000350 (00000344)   NAME: COLORS
+TYPE: 4A   VALUE: 00000358 (0000034c)   NAME: COLORLOOP
+TYPE: 4A   VALUE: 00000368 (0000035c)   NAME: COLORREG
+TYPE: 4A   VALUE: 0000037C (00000370)   NAME: DIVIDE
+TYPE: 4A   VALUE: 00000384 (00000378)   NAME: LOOP
+TYPE: 4A   VALUE: 00000394 (00000388)   NAME: DIVIDE_RET
+TYPE: 4A   VALUE: 00000398 (0000038c)   NAME: MULTIPLY
+TYPE: 4A   VALUE: 000003A0 (00000394)   NAME: LOOP
+TYPE: 4A   VALUE: 000003AC (000003a0)   NAME: MULTIPLY_RET
+TYPE: 4A   VALUE: 000003B0 (000003a4)   NAME: DISABLED
+TYPE: 4A   VALUE: 000003D8 (000003cc)   NAME: M8
+TYPE: 4A   VALUE: 000003DC (000003d0)   NAME: M128
+TYPE: 4A   VALUE: 000003E0 (000003d4)   NAME: D0
+TYPE: 4A   VALUE: 000003E4 (000003d8)   NAME: D6
+TYPE: 4A   VALUE: 000003E8 (000003dc)   NAME: D0S1
+TYPE: 4A   VALUE: 000003EC (000003e0)   NAME: INTERLACE
+TYPE: 4A   VALUE: 000003F0 (000003e4)   NAME: INVISIBLE
+TYPE: 4A   VALUE: 000003F4 (000003e8)   NAME: VISIBLE
+TYPE: 4A   VALUE: 000003F8 (000003ec)   NAME: PHASEFLIP
+TYPE: 4A   VALUE: 000003FC (000003f0)   NAME: PHASEMASK
+TYPE: 4A   VALUE: 00000400 (000003f4)   NAME: LINE
+TYPE: 4A   VALUE: 00000404 (000003f8)   NAME: LINEINC
+TYPE: 4A   VALUE: 00000408 (000003fc)   NAME: LINEROT
+TYPE: 4A   VALUE: 0000040C (00000400)   NAME: PINS0
+TYPE: 4A   VALUE: 00000410 (00000404)   NAME: PINS1
+TYPE: 4A   VALUE: 00000414 (00000408)   NAME: SYNC_HIGH1
+TYPE: 4A   VALUE: 00000418 (0000040c)   NAME: SYNC_HIGH2
+TYPE: 4A   VALUE: 0000041C (00000410)   NAME: SYNC_LOW1
+TYPE: 4A   VALUE: 00000420 (00000414)   NAME: SYNC_LOW2
+TYPE: 49   VALUE: 00000424 (00000418)   NAME: WTAB
+TYPE: 49   VALUE: 00000440 (00000434)   NAME: WTABX
+TYPE: 4A   VALUE: 00000440 (00000434)   NAME: LTAB
+TYPE: 4A   VALUE: 00000460 (00000454)   NAME: LTABX
+TYPE: 4B   VALUE: 00000460 (00000454)   NAME: TASKPTR
+TYPE: 4B   VALUE: 00000460 (00000458)   NAME: TASKRET
+TYPE: 4B   VALUE: 00000460 (0000045c)   NAME: T1
+TYPE: 4B   VALUE: 00000460 (00000460)   NAME: T2
+TYPE: 4B   VALUE: 00000460 (00000464)   NAME: M1
+TYPE: 4B   VALUE: 00000460 (00000468)   NAME: M2
+TYPE: 4B   VALUE: 00000460 (0000046c)   NAME: X
+TYPE: 4B   VALUE: 00000460 (00000470)   NAME: Y
+TYPE: 4B   VALUE: 00000460 (00000474)   NAME: HF
+TYPE: 4B   VALUE: 00000460 (00000478)   NAME: HB
+TYPE: 4B   VALUE: 00000460 (0000047c)   NAME: VF
+TYPE: 4B   VALUE: 00000460 (00000480)   NAME: VB
+TYPE: 4B   VALUE: 00000460 (00000484)   NAME: HX
+TYPE: 4B   VALUE: 00000460 (00000488)   NAME: VX
+TYPE: 4B   VALUE: 00000460 (0000048c)   NAME: HC2X
+TYPE: 4B   VALUE: 00000460 (00000490)   NAME: SCREEN
+TYPE: 4B   VALUE: 00000460 (00000494)   NAME: TILE
+TYPE: 4B   VALUE: 00000460 (00000498)   NAME: PIXELS
+TYPE: 4B   VALUE: 00000460 (0000049c)   NAME: LINEADD
+TYPE: 4B   VALUE: 00000460 (000004a0)   NAME: HVIS
+TYPE: 4B   VALUE: 00000460 (000004a4)   NAME: HREST
+TYPE: 4B   VALUE: 00000460 (000004a8)   NAME: HHALF
+TYPE: 4B   VALUE: 00000460 (000004ac)   NAME: VVIS
+TYPE: 4B   VALUE: 00000460 (000004b0)   NAME: VINV
+TYPE: 4B   VALUE: 00000460 (000004b4)   NAME: VREP
+TYPE: 4B   VALUE: 00000460 (000004b8)   NAME: BURST
+TYPE: 4B   VALUE: 00000460 (000004bc)   NAME: FCOLOR
+TYPE: 4B   VALUE: 00000460 (000004c0)   NAME: SYNC_SCALE1
+TYPE: 4B   VALUE: 00000460 (000004c4)   NAME: SYNC_SCALE2
+TYPE: 4B   VALUE: 00000460 (000004c8)   NAME: SYNC_NORMAL
+TYPE: 4B   VALUE: 00000460 (000004cc)   NAME: _ENABLE
+TYPE: 4B   VALUE: 00000460 (000004d0)   NAME: _PINS
+TYPE: 4B   VALUE: 00000460 (000004d4)   NAME: _MODE
+TYPE: 4B   VALUE: 00000460 (000004d8)   NAME: _SCREEN
+TYPE: 4B   VALUE: 00000460 (000004dc)   NAME: _COLORS
+TYPE: 4B   VALUE: 00000460 (000004e0)   NAME: _HT
+TYPE: 4B   VALUE: 00000460 (000004e4)   NAME: _VT
+TYPE: 4B   VALUE: 00000460 (000004e8)   NAME: _HX
+TYPE: 4B   VALUE: 00000460 (000004ec)   NAME: _VX
+TYPE: 4B   VALUE: 00000460 (000004f0)   NAME: _HO
+TYPE: 4B   VALUE: 00000460 (000004f4)   NAME: _VO
+TYPE: 4B   VALUE: 00000460 (000004f8)   NAME: _BROADCAST
+TYPE: 4B   VALUE: 00000460 (000004fc)   NAME: _AURALCOG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TVPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+
+Distilled longs: 0
+
+OBJ bytes: 1247
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 78 04 78 04 03 00 60 04 00 00 6E 04 00 00   ..x.x...`...n...
+0010- 5C 2A FE A0 0A 36 FE A0 15 2D BE 5C 02 36 FE E4   \*...6...-.\.6..
+0020- 5C 2A FE A0 01 6A 7E 61 FC F6 8D A0 02 6A 7E 62   \*...j~a.....j~b
+0030- 2C 37 BE A0 4A A4 FC 5C 03 5D 3E FC 15 2D BE 5C   ,7..J..\.]>..-.\
+0040- 09 36 FE E4 F0 F5 3D 08 20 37 BE A0 45 92 FC 5C   .6....=. 7..E..\
+0050- 36 49 BE A0 39 39 BE A0 3B 45 BE A0 01 F0 E9 6C   6I..99..;E.....l
+0060- 2B F0 69 EC 4A A4 FC 5C 1E FF BF A0 80 4B BE 6C   +.i.J..\.....K.l
+0070- 00 4A 7E FC 38 37 BE A0 21 FF BF A0 24 4B BE 04   .J~.87..!...$K..
+0080- FD 4A BE 68 06 4A FE 24 25 4D BE 08 10 4A FE 28   .J.h.J.$%M...J.(
+0090- 25 47 BC 50 02 48 FE 80 FB 4A BE A0 80 4B BE 6C   %G.P.H...J...K.l
+00A0- 26 4B 3E FC 1B 36 FE E4 23 49 BE 84 1D FF BF A0   &K>..6..#I......
+00B0- FB 4A BE A0 80 4B BE 6C 00 4A 7E FC 13 44 FE E4   .J...K.l.J~..D..
+00C0- FF FA BD 20 27 FB BD 81 FF FA BD 24 12 00 4C 5C   ... '......$..L\
+00D0- 23 49 BE 80 12 38 FE E4 01 F0 E9 6E 01 6A 7E 61   #I...8.....n.j~a
+00E0- 1F 37 BE A0 01 36 D2 80 45 92 FC 5C F0 F3 15 08   .7...6..E..\....
+00F0- 4A A4 E4 5C 29 FF A7 A0 03 5D 26 FC FC F6 A5 6C   J..\)....]&....l
+0100- 53 B6 FC 5C 04 AF FC 50 05 B3 FC 50 55 B6 FC 5C   S..\...P...PU..\
+0110- 53 B6 FC 5C 2A FF 97 A0 03 5D 16 FC 08 00 68 5C   S..\*....]....h\
+0120- 04 00 7C 5C 4A A4 FC 5C 80 4B BE 6C 00 4A 7E FC   ..|\J..\.K.l.J~.
+0130- 45 36 FE E4 00 00 7C 5C 01 6A 7E 61 FC F6 B1 6C   E6....|\.j~a...l
+0140- 30 FF BF A0 FB 4A BE A0 2E 4B BE 6C 32 4B 3E FC   0....J...K.l2K>.
+0150- 28 FF BF A0 FB 4A BE A0 00 00 7C 5C 02 AF FC 50   (....J....|\...P
+0160- 03 B3 FC 50 2D 37 BE A0 30 FF BF A0 02 5D 3E FC   ...P-7..0....]>.
+0170- 31 FF BF A0 03 5D 3E FC 56 36 FE E4 00 00 7C 5C   1....]>.V6....|\
+0180- F0 2F BE A0 33 C1 FC 54 0D 30 FE A0 04 2E FE 80   ./..3..T.0......
+0190- 17 01 BC 08 F5 C0 BC 80 5F 30 FE E4 34 2F BE A0   ........_0..4/..
+01A0- 08 2E 7E 61 00 31 8E A0 01 31 B2 A0 40 2E 7E 61   ..~a.1...1..@.~a
+01B0- 01 2E FE 28 03 2E FE 2C 17 31 BE 28 18 FD BF 50   ...(...,.1.(...P
+01C0- 06 2E FE 28 17 FD BF 54 03 2E FE 2C FF 30 FE 60   ...(...T...,.0.`
+01D0- 17 31 BE 2C 18 ED 8F A0 00 EE CF A0 00 EC F3 A0   .1.,............
+01E0- 18 EF B3 A0 E9 66 7E EC 16 2B BE 5C 06 F7 FC 50   .....f~..+.\...P
+01F0- 28 FF FC 54 07 2E FE A0 01 6A 7E 61 00 30 BE A0   (..T.....j~a.0..
+0200- 01 F6 FC 80 10 30 CE 2C 10 30 FE 28 18 01 BC A0   .....0.,.0.(....
+0210- F5 FE BC 80 7B 2E FE E4 0D 0D CD 50 0E 0D F1 50   ....{......P...P
+0220- 2F 0D FD 54 04 2E FE A0 00 00 BC A0 F7 0C BD 80   /..T............
+0230- 86 2E FE E4 00 2E FE 08 01 2E FE 28 F3 2E 3E 85   ...........(..>.
+0240- 00 7C F2 A0 01 2E FE 28 2F 2F 3E 85 E9 00 70 5C   .|.....(//>...p\
+0250- 16 2B BE 5C 2F 2F BE A0 DC C4 FD 5C 01 6A 7E 61   .+.\//.....\.j~a
+0260- 0F F0 F3 58 0E F0 CF 58 01 30 CE 2C 18 F5 BF A0   ...X...X.0.,....
+0270- 16 2B BE 5C 3E 2F BE A0 00 30 FE A0 A3 2E 7E EC   .+.\>/...0....~.
+0280- F3 2E BE 48 F4 2E BE 4C 0C 30 FE A0 01 2E FE 28   ...H...L.0.....(
+0290- 17 E7 3D 85 01 30 F2 80 9F 00 70 5C 18 F3 BF 58   ..=..0....p\...X
+02A0- DC C4 FD 5C 18 F7 BF A0 16 2B BE 5C A0 2E FE A0   ...\.....+.\....
+02B0- 01 68 7E 61 40 2E F2 68 08 6A 7E 61 10 2E CE 68   .h~a@..h.j~a...h
+02C0- 04 6A 7E 61 08 2E CE 68 07 7E FE 60 3F 2F BE 68   .j~a...h.~.`?/.h
+02D0- 17 FD BF 58 3A 43 BE A0 08 42 FE 2C 3A 43 BE 68   ...X:C...B.,:C.h
+02E0- 04 42 FE 2C 38 47 BE A0 01 46 FE 2C 38 2F BE A0   .B.,8G...F.,8/..
+02F0- 3A 31 BE A0 E3 D0 FD 5C 28 3B BE A0 17 3B BE 84   :1.....\(;...;..
+0300- 01 3A FE 29 3C 3D BE A0 1D 3D BE C8 3C 3B BE 84   .:.)<=...=..<;..
+0310- 39 2F BE A0 3B 31 BE A0 E3 D0 FD 5C 10 6A 7E 61   9/..;1.....\.j~a
+0320- 01 FE FD 70 FE 4E BE A0 01 4E F2 28 01 2E F2 2C   ...p.N...N.(...,
+0330- 02 6A 7E 61 01 2E F2 28 2B 3F BE A0 17 3F BE 84   .j~a...(+?...?..
+0340- 01 3E FE 29 3D 41 BE A4 1F 41 BE C8 3D 3F BE 80   .>.)=A...A..=?..
+0350- 02 6A FE 6C 16 2B BE 5C 0D 2E FE A0 D7 30 BE A0   .j.l.+.\.....0..
+0360- 07 30 FE 28 FC 30 FE 60 37 31 BE 80 18 01 BF 08   .0.(.0.`71......
+0370- F5 AE BD 80 F6 AE BD 64 D3 2E FE E4 D1 00 7C 5C   .......d......|\
+0380- 00 32 FE 08 21 34 FE A0 19 2F BE E1 01 30 FE 34   .2..!4.../...0.4
+0390- 01 2E FE 2C DE 34 FE E4 00 00 7C 5C 0B 30 FE 2C   ...,.4....|\.0.,
+03A0- 08 32 FE A0 01 2E FE 29 18 2F B2 80 E5 32 FE E4   .2.....)./...2..
+03B0- 00 00 7C 5C 00 F0 FF A0 00 F2 FF A0 00 FC FF A0   ..|\............
+03C0- F0 E9 3F 08 00 2E FE 08 08 2E FE 28 03 2E FE 48   ..?........(...H
+03D0- F1 2F BE 80 00 2E FE F8 00 00 7C 5C 00 12 7A 00   ./........|\..z.
+03E0- 00 20 A1 07 00 02 00 00 00 80 00 00 02 02 00 00   . ..............
+03F0- 00 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00   ................
+0400- F0 F0 F0 F0 00 00 06 00 00 00 00 10 00 00 00 00   ................
+0410- 07 0F 70 F0 77 7F F7 FF A5 56 55 55 55 55 55 55   ..p.w....VUUUUUU
+0420- A5 AA AA AA AA AA AA 6A C8 0B 6C 0E AC 04 8E 05   .......j..l.....
+0430- 1C 07 DE 08 F3 00 1E 01 0A 00 12 00 06 00 05 00   ................
+0440- 8A 02 AA 02 99 9E 36 00 D2 A6 43 00 70 72 02 00   ......6...C.pr..
+0450- 50 53 03 00 AC 34 04 00 8E F5 04 00 A5 AA 06 50   PS...4.........P
+0460- A5 AA 01 54 01 05 02 34 C7 0C 64 28 36 EC 42 80   ...T...4..d(6.B.
+0470- 61 32 40 0A 05 42 98 36 ED 21 32 00 75 46 4E 54   a2@..B.6.!2.uFNT
+0480- 53 43 10 99 9E 36 00 4C 4E 54 53 43 10 38 0E 00   SC...6.LNTSC.8..
+0490- 00 53 4E 54 53 43 10 70 02 00 00 46 50 41 4C 10   .SNTSC.p...FPAL.
+04A0- D2 A6 43 00 4C 50 41 4C 10 BC 11 00 00 53 50 41   ..C.LPAL.....SPA
+04B0- 4C 10 50 03 00 00 50 41 52 41 4D 43 4F 55 4E 54   L.P...PARAMCOUNT
+04C0- 10 0E 00 00 00 43 4F 4C 4F 52 54 41 42 4C 45 10   .....COLORTABLE.
+04D0- 80 01 00 00 53 54 41 52 54 01 53 54 4F 50 00      ....START.STOP.
+***************************************
+*  TV Driver v1.1                     *
+*  Author: Chip Gracey                *
+*  Copyright (c) 2004 Parallax, Inc.  *               
+*  See end of file for terms of use.  *               
+***************************************
+
+Object "TV" Interface:
+
+PUB  start(tvptr) : 
+PUB  stop
+
+Program:  286 Longs
+Variable: 1 Longs
+
+____________________
+PUB  start(tvptr) : 
+
+ Start TV driver - starts a cog
+ returns false if no cog available
+
+   tvptr = pointer to TV parameters
+
+_________
+PUB  stop
+
+ Stop TV driver - frees a cog
+
+___
+VAR                   'TV parameters - 14 contiguous longs
+
+  long  tv_status     '0/1/2 = off/invisible/visible              read-only
+  long  tv_enable     '0/non-0 = off/on                           write-only
+  long  tv_pins       '%pppmmmm = pin group, pin group mode       write-only
+  long  tv_mode       '%tccip = tile,chroma,interlace,ntsc/pal    write-only
+  long  tv_screen     'pointer to screen (words)                  write-only      
+  long  tv_colors     'pointer to colors (longs)                  write-only                            
+  long  tv_ht         'horizontal tiles                           write-only                            
+  long  tv_vt         'vertical tiles                             write-only                            
+  long  tv_hx         'horizontal tile expansion                  write-only                            
+  long  tv_vx         'vertical tile expansion                    write-only                            
+  long  tv_ho         'horizontal offset                          write-only                            
+  long  tv_vo         'vertical offset                            write-only                            
+  long  tv_broadcast  'broadcast frequency (Hz)                   write-only                            
+  long  tv_auralcog   'aural fm cog                               write-only                            
+                                                                                              
+The preceding VAR section may be copied into your code.        
+After setting variables, do start(@tv_status) to start driver. 
+                                                               
+All parameters are reloaded each superframe, allowing you to make live
+changes. To minimize flicker, correlate changes with tv_status.
+
+Experimentation may be required to optimize some parameters.
+
+Parameter descriptions:
+  _________
+  tv_status
+
+    driver sets this to indicate status:
+      0: driver disabled (tv_enable = 0 or CLKFREQ < requirement)
+      1: currently outputting invisible sync data
+      2: currently outputting visible screen data
+  _________
+  tv_enable
+
+        0: disable (pins will be driven low, reduces power)
+    non-0: enable
+  _______
+  tv_pins
+
+    bits 6..4 select pin group:
+      %000: pins 7..0
+      %001: pins 15..8
+      %010: pins 23..16
+      %011: pins 31..24
+      %100: pins 39..32
+      %101: pins 47..40
+      %110: pins 55..48
+      %111: pins 63..56
+
+    bits 3..0 select pin group mode:
+      %0000: %0000_0111    -                    baseband
+      %0001: %0000_0111    -                    broadcast
+      %0010: %0000_1111    -                    baseband + chroma
+      %0011: %0000_1111    -                    broadcast + aural
+      %0100: %0111_0000    broadcast            -
+      %0101: %0111_0000    baseband             -
+      %0110: %1111_0000    broadcast + aural    -
+      %0111: %1111_0000    baseband + chroma    -
+      %1000: %0111_0111    broadcast            baseband
+      %1001: %0111_0111    baseband             broadcast
+      %1010: %0111_1111    broadcast            baseband + chroma
+      %1011: %0111_1111    baseband             broadcast + aural
+      %1100: %1111_0111    broadcast + aural    baseband
+      %1101: %1111_0111    baseband + chroma    broadcast
+      %1110: %1111_1111    broadcast + aural    baseband + chroma
+      %1111: %1111_1111    baseband + chroma    broadcast + aural
+      -----------------------------------------------------------
+            active pins    top nibble           bottom nibble
+
+      the baseband signal nibble is arranged as:
+        bit 3: chroma signal for s-video (attach via 560-ohm resistor)
+        bits 2..0: baseband video (sum 270/560/1100-ohm resistors to form 75-ohm 1V signal)
+
+      the broadcast signal nibble is arranged as:
+        bit 3: aural subcarrier (sum 560-ohm resistor into network below)
+        bits 2..0: visual carrier (sum 270/560/1100-ohm resistors to form 75-ohm 1V signal)
+  _______
+  tv_mode
+
+    bit 4 selects between 16x16 and 16x32 pixel tiles:
+      0: 16x16 pixel tiles (tileheight = 16)
+      1: 16x32 pixel tiles (tileheight = 32)
+
+    bit 3 controls chroma mixing into broadcast:
+      0: mix chroma into broadcast (color)
+      1: strip chroma from broadcast (black/white)
+
+    bit 2 controls chroma mixing into baseband:
+      0: mix chroma into baseband (composite color)
+      1: strip chroma from baseband (black/white or s-video)
+
+    bit 1 controls interlace:
+      0: progressive scan (243 display lines for NTSC, 286 for PAL)
+           less flicker, good for motion
+      1: interlaced scan (486 display lines for NTSC, 572 for PAL)
+           doubles the vertical display lines, good for text
+
+    bit 0 selects NTSC or PAL format
+      0: NTSC
+           3016 horizontal display ticks
+           243 or 486 (interlaced) vertical display lines
+           CLKFREQ must be at least 14_318_180 (4 * 3_579_545 Hz)*
+      1: PAL
+           3692 horizontal display ticks
+           286 or 572 (interlaced) vertical display lines
+           CLKFREQ must be at least 17_734_472 (4 * 4_433_618 Hz)*
+
+      * driver will disable itself while CLKFREQ is below requirement
+  _________
+  tv_screen
+
+    pointer to words which define screen contents (left-to-right, top-to-bottom)
+      number of words must be tv_ht * tv_vt
+      each word has two bitfields: a 6-bit colorset ptr and a 10-bit pixelgroup ptr
+        bits 15..10: select the colorset* for the associated pixel tile
+        bits 9..0: select the pixelgroup** address %ppppppppppcccc00 (p=address, c=0..15)
+
+       * colorsets are longs which each define four 8-bit colors
+
+      ** pixelgroups are <tileheight> longs which define (left-to-right, top-to-bottom) the 2-bit
+         (four color) pixels that make up a 16x16 or a 32x32 pixel tile
+  _________
+  tv_colors
+
+    pointer to longs which define colorsets
+      number of longs must be 1..64
+      each long has four 8-bit fields which define colors for 2-bit (four color) pixels
+      first long's bottom color is also used as the screen background color
+      8-bit color fields are as follows:
+        bits 7..4: chroma data (0..15 = blue..green..red..)*
+        bit 3: controls chroma modulation (0=off, 1=on)
+        bits 2..0: 3-bit luminance level:
+          values 0..1: reserved for sync - don't use
+          values 2..7: valid luminance range, modulation adds/subtracts 1 (beware of 7)
+          value 0 may be modulated to produce a saturated color toggling between levels 1 and 7
+
+      * because of TV's limitations, it doesn't look good when chroma changes abruptly -
+        rather, use luminance - change chroma only against a black or white background for
+        best appearance
+  _____
+  tv_ht
+
+    horizontal number pixel tiles - must be at least 1
+    practical limit is 40 for NTSC, 50 for PAL
+  _____
+  tv_vt
+
+    vertical number of pixel tiles - must be at least 1
+    practical limit is 13 for NTSC, 15 for PAL (26/30 max for interlaced NTSC/PAL)
+  _____
+  tv_hx
+
+    horizontal tile expansion factor - must be at least 3 for NTSC, 4 for PAL
+
+    make sure 16 * tv_ht * tv_hx + ||tv_ho + 32 is less than the horizontal display ticks
+  _____
+  tv_vx
+
+    vertical tile expansion factor - must be at least 1
+
+    make sure <tileheight> * tv_vt * tv_vx + ||tv_vo + 1 is less than the display lines
+  _____
+  tv_ho
+
+    horizontal offset in ticks - pos/neg value (0 for centered image)
+    shifts the display right/left
+  _____
+  tv_vo
+
+    vertical offset in lines - pos/neg value (0 for centered image)
+    shifts the display up/down
+  ____________
+  tv_broadcast
+
+    broadcast frequency expressed in Hz (ie channel 2 is 55_250_000)
+    if 0, modulator is turned off - saves power
+
+    broadcasting requires CLKFREQ to be at least 16_000_000
+    while CLKFREQ is below 16_000_000, modulator will be turned off
+  ___________
+  tv_auralcog
+
+    selects cog to supply aural fm signal - 0..7
+    uses ctra pll output from selected cog
+
+    in NTSC, the offset frequency must be 4.5MHz and the max bandwidth +-25KHz
+    in PAL, the offset frequency and max bandwidth vary by PAL type
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

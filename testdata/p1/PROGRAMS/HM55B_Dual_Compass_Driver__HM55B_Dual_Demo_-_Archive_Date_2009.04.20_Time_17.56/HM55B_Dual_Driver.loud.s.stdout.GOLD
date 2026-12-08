@@ -1,0 +1,35 @@
+CON, _INIT, 1
+CON, _RESET_1, 2
+CON, _READ_1, 3
+CON, _START_1, 4
+CON, _RESET_2, 5
+CON, _READ_2, 6
+CON, _START_12, 7
+PARAM, StartCOG, mod, 0, 0
+PARAM, StartCOG, en1, 0, 1
+PARAM, StartCOG, clk1, 0, 2
+PARAM, StartCOG, dio1, 0, 3
+PARAM, StartCOG, en2, 0, 4
+PARAM, StartCOG, clk2, 0, 5
+PARAM, StartCOG, dio2, 0, 6
+PARAM, StartCOG, cogID_, 0, 7
+PUB, StartCOG, 0, 8
+PUB, StopCOG, 1, 0
+PUB, Reset_1, 2, 0
+PARAM, Read_1, bx_, 3, 0
+PARAM, Read_1, by_, 3, 1
+PUB, Read_1, 3, 2
+PUB, Start_1, 4, 0
+PARAM, Get_1, bx_, 5, 0
+PARAM, Get_1, by_, 5, 1
+PUB, Get_1, 5, 2
+PUB, Reset_2, 6, 0
+PARAM, Read_2, bx_, 7, 0
+PARAM, Read_2, by_, 7, 1
+PUB, Read_2, 7, 2
+PUB, Start_12, 8, 0
+PARAM, Get_12, bx1_, 9, 0
+PARAM, Get_12, by1_, 9, 1
+PARAM, Get_12, bx2_, 9, 2
+PARAM, Get_12, by2_, 9, 3
+PUB, Get_12, 9, 4

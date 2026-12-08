@@ -1,0 +1,40 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+FloatMath.FTrunc
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FMul
+MPU-9150_Spin_Basic.Start
+MPU-9150_Spin_Basic.StartA
+MPU-9150_Spin_Basic.Stop
+MPU-9150_Spin_Basic.GetAccelXZero
+MPU-9150_Spin_Basic.GetAccelYZero
+MPU-9150_Spin_Basic.GetAccelZZero
+MPU-9150_Spin_Basic.GetGyroXZero
+MPU-9150_Spin_Basic.GetGyroYZero
+MPU-9150_Spin_Basic.GetGyroZZero
+MPU-9150_Spin_Basic.GetMagXZero
+MPU-9150_Spin_Basic.GetMagYZero
+MPU-9150_Spin_Basic.GetMagZZero
+MPU-9150_Spin_Basic.GetaX
+MPU-9150_Spin_Basic.GetaY
+MPU-9150_Spin_Basic.GetaZ
+MPU-9150_Spin_Basic.GetgX
+MPU-9150_Spin_Basic.GetgY
+MPU-9150_Spin_Basic.GetgZ
+MPU-9150_Spin_Basic.GetmX
+MPU-9150_Spin_Basic.GetmY
+MPU-9150_Spin_Basic.GetmZ
+MPU-9150_Spin_Basic.GetTemp
+MPU-9150_Spin_Basic.Read_Register
+MPU-9150_Spin_Basic.i2creadpage
+MPU-9150_Spin_Basic.i2cwritepage
+---------------
+   33 methods removed
+    0 objects removed
+ 1248 bytes saved
+--------------------------

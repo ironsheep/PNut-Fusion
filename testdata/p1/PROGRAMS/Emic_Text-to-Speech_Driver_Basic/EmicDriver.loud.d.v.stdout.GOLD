@@ -1,0 +1,405 @@
+Compiling...
+EmicDriver.spin
+Done.
+Program size is 884 bytes
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: MAX_V
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: MAX_S
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: MAX_P
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: DEF_V
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: DEF_S
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: DEF_P
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: SAY
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: SAY_VALUE
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: VOLUME
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SPEED
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: PITCH
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: ADDABBR
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: DELABBR
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: SOFTRESET
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: RESET
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: SET_SAVE
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: SET_LOAD
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: BUSY_RESET
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: IS_INITD
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000010 (00000004)   NAME: WAITNOTBUSY
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000112 (00000004)   NAME: TX_STR
+TYPE: 53   VALUE: 00000013 (00000005)   NAME: CLEAR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: E_RX
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: E_BUSY
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: E_RESET
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: SET_V
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: SET_S
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: SET_P
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: SET_BACK
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: INITD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _E_RX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _E_BUSY
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _E_RESET
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TEXT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: WAITMODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: WAITMODE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CNTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SETTING
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SETTING
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SETTING
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ABBR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TEXT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ABBR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRPTR
+
+Distilled longs: 0
+
+OBJ bytes: 1069
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 28 00 64 03 64 03 14 00 50 00 04 00 81 00 00 00   (.d.d...P.......
+0010- D5 00 04 00 48 01 00 00 76 01 00 00 A5 01 00 00   ....H...v.......
+0020- D4 01 00 00 11 02 00 00 45 02 00 00 67 02 00 00   ........E...g...
+0030- A4 02 00 00 AA 02 00 00 BC 02 00 00 CD 02 00 00   ................
+0040- D1 02 00 00 09 03 00 00 0F 03 04 00 48 03 00 00   ............H...
+0050- 55 03 00 00 35 71 70 DC 04 34 F9 70 DC 04 37 24   U...5qp..4.p..7$
+0060- FA F2 0A 01 32 35 37 00 72 02 6B 34 CA 24 80 61   ....257.r.k4.$.a
+0070- 43 67 37 21 1E 00 05 0A FF 0A 06 01 05 13 01 05   Cg7!............
+0080- 09 01 05 0B 32 44 3D 92 C8 24 FF F2 0A 01 32 62   ....2D=..$....2b
+0090- 1C 67 16 37 06 FE 0A 06 87 80 C7 65 62 18 01 35   .g.7.......eb..5
+00A0- 05 11 01 64 05 12 01 38 AA 05 11 38 C6 68 36 0D   ...d...8...8.h6.
+00B0- 05 37 00 0D 05 0C 01 05 10 0C 01 05 10 35 C0 37   .7...........5.7
+00C0- 01 F6 3F 91 EC 23 01 05 10 0C 32 54 65 78 74 20   ..?..#....2Text 
+00D0- 74 6F 6F 20 6C 6F 6E 67 00 44 3D 92 C8 24 FF F2   too long.D=..$..
+00E0- 0A 01 32 01 35 05 11 3B 3B 9A CA 00 6D 64 35 F9   ..2.5..;;...md5.
+00F0- 0A 07 66 46 01 38 2D 05 11 38 0A 08 27 64 6C FE   ..fF.8-..8..'dl.
+0100- 0A 10 01 64 6C F6 38 30 EC 05 11 6C 66 57 62 1C   ...dl.80...lfWb.
+0110- 04 0C 60 6C 36 FC F2 0A 05 01 38 30 05 11 38 0A   ..`l6.....80..8.
+0120- 6E 56 09 59 01 38 AA 05 11 39 01 45 68 36 0D 05   nV.Y.8...9.Eh6..
+0130- 37 00 0D 05 0C 01 05 10 0C 01 05 10 35 C0 37 01   7...........5.7.
+0140- F6 3F 91 EC 23 01 05 10 0C 34 33 32 64 37 22 E5   .?..#....432d7".
+0150- 34 E4 65 64 34 FC 44 3D 92 F2 C8 24 FF F2 0A 02   4.ed4.D=...$....
+0160- 4C 33 01 36 05 11 01 64 38 30 EC 05 11 01 38 AA   L3.6...d80....8.
+0170- 05 11 01 05 10 64 4E 80 33 32 64 37 01 E5 34 E4   .....dN.32d7..4.
+0180- 65 64 34 FC 44 3D 92 F2 C8 24 FF F2 0A 02 50 33   ed4.D=...$....P3
+0190- 01 37 00 05 11 01 64 38 30 EC 05 11 01 38 AA 05   .7....d80....8..
+01A0- 11 01 05 10 64 52 80 33 32 64 38 06 E5 34 E4 65   ....dR.32d8..4.e
+01B0- 64 34 FC 44 3D 92 F2 C8 24 FF F2 0A 02 54 33 01   d4.D=...$....T3.
+01C0- 37 21 05 11 01 64 38 30 EC 05 11 01 38 AA 05 11   7!...d80....8...
+01D0- 01 05 10 64 56 80 33 32 44 3D 92 C8 24 FF F2 0A   ...dV.32D=..$...
+01E0- 01 32 01 05 0B 01 37 01 05 11 01 64 05 12 01 38   .2....7....d...8
+01F0- 2C 05 11 01 68 05 12 01 38 AA 05 11 35 C0 38 05   ,...h...8...5.8.
+0200- F6 3F 91 EC 23 01 05 10 01 05 0C 35 C0 37 00 F6   .?..#......5.7..
+0210- 3F 91 EC 23 32 44 3D 92 C8 24 FF F2 0A 01 32 01   ?..#2D=..$....2.
+0220- 05 0B 01 38 05 05 11 01 64 05 12 01 38 AA 05 11   ...8....d...8...
+0230- 35 C0 38 05 F6 3F 91 EC 23 01 05 10 01 05 0C 35   5.8..?..#......5
+0240- C0 37 00 F6 3F 91 EC 23 32 44 3D 92 C8 24 FF F2   .7..?..#2D=..$..
+0250- 0A 01 32 01 37 02 05 11 01 38 AA 05 11 37 01 4D   ..2.7....8...7.M
+0260- 37 00 51 36 55 01 05 10 34 33 32 C8 24 FF 48 34   7.Q6U...432.$.H4
+0270- FC F2 0A 01 32 48 3D D6 1C 48 3D D4 18 35 C0 38   ....2H=..H=..5.8
+0280- 05 F6 3F 91 EC 23 48 3D D4 1C 48 3D D6 18 37 01   ..?..#H=..H=..7.
+0290- 4D 37 00 51 36 55 35 C0 37 00 F6 3F 91 EC 23 01   M7.Q6U5.7..?..#.
+02A0- 05 10 01 05 13 34 33 32 5B 4F 37 21 1E 32 4F 5B   .....432[O7!.2O[
+02B0- 37 21 1E 01 4C 05 04 01 50 05 05 01 54 05 06 32   7!..L...P...T..2
+02C0- 44 3D 92 0A 0B 01 05 0B 01 05 0A 01 05 0C 34 33   D=............43
+02D0- 32 C8 24 33 32 C8 24 0A 33 00 05 0A FF 0A 06 01   2.$32.$.3.......
+02E0- 05 10 01 05 09 40 3D D6 18 44 3D D6 18 48 36 EC   .....@=..D=..H6.
+02F0- 0A 04 48 3D D6 18 40 3D D4 18 48 36 EC 0A 04 44   ..H=..@=..H6...D
+0300- 3D D4 18 48 3D D4 18 CA 24 18 34 33 32 35 44 F3   =..H=...$.4325D.
+0310- 35 1B 32 35 C0 39 09 60 F6 39 06 A4 ED 39 01 7D   5.25.9.`.9...9.}
+0320- E4 69 36 37 02 E3 64 EC 37 00 E3 65 40 3D D6 1C   .i67..d.7..e@=..
+0330- 38 0A 08 0D 36 66 C2 40 3D B4 68 3F 91 EC 23 09   8...6f.@=.h?..#.
+0340- 73 35 C0 39 03 B6 F6 3F 91 EC 23 32 64 16 08 08   s5.9...?..#2d...
+0350- 01 66 AE 80 05 11 09 78 32 37 00 08 0A 01 38 AA   .f.....x27....8.
+0360- 05 11 01 05 10 09 76 32 F3 4D 41 58 5F 56 10 07   ......v2.MAX_V..
+0370- 00 00 00 4D 41 58 5F 53 10 04 00 00 00 4D 41 58   ...MAX_S.....MAX
+0380- 5F 50 10 06 00 00 00 44 45 46 5F 56 10 04 00 00   _P.....DEF_V....
+0390- 00 44 45 46 5F 53 10 02 00 00 00 44 45 46 5F 50   .DEF_S.....DEF_P
+03A0- 10 01 00 00 00 53 54 41 52 54 03 53 41 59 02 53   .....START.SAY.S
+03B0- 41 59 5F 56 41 4C 55 45 02 56 4F 4C 55 4D 45 01   AY_VALUE.VOLUME.
+03C0- 53 50 45 45 44 01 50 49 54 43 48 01 41 44 44 41   SPEED.PITCH.ADDA
+03D0- 42 42 52 02 44 45 4C 41 42 42 52 01 53 4F 46 54   BBR.DELABBR.SOFT
+03E0- 52 45 53 45 54 00 52 45 53 45 54 00 53 45 54 5F   RESET.RESET.SET_
+03F0- 53 41 56 45 00 53 45 54 5F 4C 4F 41 44 00 42 55   SAVE.SET_LOAD.BU
+0400- 53 59 5F 52 45 53 45 54 00 49 53 5F 49 4E 49 54   SY_RESET.IS_INIT
+0410- 44 00 53 54 4F 50 00 57 41 49 54 4E 4F 54 42 55   D.STOP.WAITNOTBU
+0420- 53 59 00 54 58 01 54 58 5F 53 54 52 01            SY.TX.TX_STR.
+ EmicDriver.spin, v1.0
+   Copyright (c) 2010 Austin Bowen
+   *See end of file for terms of use*
+
+   This is a driver for the Emic Text-to-Speech module.
+     This program is completely self-contained, not requiring
+     imported objects for communication. It also does not use
+     an additional COG for operation. :) Check each subroutine
+     below for the documentation on how to use it.
+
+   This program assumes that both switches on the module are
+     in the OFF position, for hexadecimal communication (faster)
+     and no received echo on the Emic's TX pin. The system clock
+     must be => 20MHz (If my calculations are correct.)
+
+
+   The Emic is a +5V device, so proper protection for the Propeller
+     is required:
+
+     Direct connection for Sin:
+     Sin <-- Prop
+
+     10k resistor in series for Sout:
+     Sout --> [10k] --> Prop
+
+     10k resistor in series for Busy:
+     Busy --> [10k] --> Prop
+
+     Reset pulled high with 1k resistor,
+     and connected to prop with diode:
+              [1k] <-- +5V
+               |
+     Reset --> o --> [>Diode>] --> Prop
+
+
+   For inclusion in a parent program:
+   OBJ:
+     EMIC : "EmicDriver"
+
+   CON
+     _CLKMODE   = XTAL1 + PLL16X
+     _XINFREQ   = 5_000_000
+
+     E_RX       = 0
+     E_BUSY     = 1
+     E_RESET    = 2             '(Optional)
+
+   PUB MAIN
+     EMIC.START(E_RX, E_BUSY, E_RESET)                  'Start Emic
+
+     EMIC.SAY(STRING("Hello, world!"), 2)               'Speak
+     EMIC.STOP                                          'Done, stop Emic
+
+
+   You'll probably use these subroutines the most:
+     SAY
+     SAY_VALUE
+     VOLUME
+     SPEED
+     PITCH
+
+Object "EmicDriver" Interface:
+
+PUB  START(_E_RX, _E_BUSY, _E_RESET)
+PUB  SAY(TEXT, WAITMODE)
+PUB  SAY_VALUE(VALUE, WAITMODE)
+PUB  VOLUME(SETTING)
+PUB  SPEED(SETTING)
+PUB  PITCH(SETTING)
+PUB  ADDABBR(ABBR, TEXT)
+PUB  DELABBR(ABBR)
+PUB  SOFTRESET
+PUB  RESET
+PUB  SET_SAVE
+PUB  SET_LOAD
+PUB  BUSY_RESET
+PUB  IS_INITD
+PUB  STOP
+PUB  WAITNOTBUSY
+PUB  TX(CHAR)
+PUB  TX_STR(STRPTR)
+
+Program:  217 Longs
+Variable: 10 Longs
+
+____________________________________
+PUB  START(_E_RX, _E_BUSY, _E_RESET)
+
+ Initiates the Emic driver. Returns TRUE if successful.
+
+   The arguements represent the propeller pins connected to the
+     respective Emic pins. If one is not used, give it a -1.
+
+   Example:
+     EMIC.START(0, 1, -1)       'Not using the Emic's Reset pin
+
+________________________
+PUB  SAY(TEXT, WAITMODE)
+
+ Gives the Emic the text string and optionally waits for completions.
+   Returns TRUE if successful.
+
+   "WAITMODE" modes:
+     0 - Don't wait to complete converting text or speaking
+     1 - Wait to complete converting text
+     2 - Wait to complete converting text AND speaking
+
+   Note: If the Emic is busy or the text string is too long,
+           the subroutine will return.
+
+   Example:
+     EMIC.SAY(STRING("Hello, world!"), 2)
+
+_______________________________
+PUB  SAY_VALUE(VALUE, WAITMODE)
+
+ Converts the VALUE to text then gives the Emic the string.
+     Optionally waits for completions. Returns TRUE if successful.
+
+   "WAITMODE" modes:
+     0 - Don't wait to complete converting text or speaking
+     1 - Wait to complete converting text
+     2 - Wait to complete converting text AND speaking
+
+   Note: If the Emic is busy the subroutine will return.
+
+   Example:
+     EMIC.SAY_VALUE(1234, 2)
+
+____________________
+PUB  VOLUME(SETTING)
+
+ Adjusts the Emic's volume level.
+
+   "SETTING" possibilities:
+     0 through 7, EMIC#DEF_V, EMIC#MAX_V
+     -1 returns the current volume level
+
+   Note: If the Emic is busy, it will return without communicating
+         and return the current volume level.
+
+   Example:
+     EMIC.VOLUME(5)             'Set volume to 5
+     EMIC.VOLUME(EMIC#MAX_V)    'Set volume to maximum (7)
+     EMIC.VOLUME(EMIC#DEF_V)    'Set volume back to default (4)
+     X := EMIC.VOLUME(-1)       'Grab the current volume level
+
+___________________
+PUB  SPEED(SETTING)
+
+ Adjusts the Emic's speech speed level.
+
+   "SETTING" possibilities:
+     0 through 4, EMIC#DEF_, EMIC#MAX_
+     -1 returns the current speed level
+
+   Example:
+     EMIC.SPEED(1)              'Set speed to 1
+     EMIC.SPEED(EMIC#MAX_S)     'Set speed to maximum (4)
+     EMIC.SPEED(EMIC#DEF_S)     'Set speed back to default (2)
+     X := EMIC.SPEED(-1)        'Grab the current speed
+
+___________________
+PUB  PITCH(SETTING)
+
+ Adjusts the Emic's speech pitch level.
+
+   "SETTING" possibilities:
+     0 through 6, EMIC#DEF_P, EMIC#MAX_P
+     -1 returns the current volume level
+
+   Example:
+     EMIC.PITCH(4)              'Set pitch to 4
+     EMIC.PITCH(EMIC#MAX_P)     'Set pitch to maximum (6)
+     EMIC.PITCH(EMIC#DEF_P)     'Set pitch back to default (1)
+     X := EMIC.PITCH(-1)        'Grab the current pitch level
+
+________________________
+PUB  ADDABBR(ABBR, TEXT)
+
+ Adds an abbreviation to the Emic's abbreviation table.
+
+   "ABBR": The abbreviation string.
+   "TEXT": The string of text to be abbreviated. (Cannot contain numerals)
+
+   Example:
+     EMIC.ADDABBR(STRING("BS2"), STRING("Basic stamp two"))
+     EMIC.SAY(STRING("The BS2 is cool!"), 2)  'The Emic says "The Basic
+                                              '  stamp two is cool!"
+
+__________________
+PUB  DELABBR(ABBR)
+
+ Removes an abbreviation from the Emic's abbreviation table.
+
+   "ABBR": The string of the abbreviation to be removed.
+
+   Example:
+     EMIC.DELABBR(STRING("BS2"))
+     EMIC.SAY(STRING("The BS2 is cool!"), 2)  'The Emic says
+                                              '  "The BS2 is cool!"
+
+______________
+PUB  SOFTRESET
+
+ Issues the soft reset command, which clears the volume, speed,
+     and pitch settings to their default values. It leaves everything
+     else (such as the abbreviation table) in tact.
+
+__________
+PUB  RESET
+
+ Issues a hard reset by pulling the reset pin low, which
+     completely restarts the Emic and reinitializes the firmware.
+
+_____________
+PUB  SET_SAVE
+
+ Backs up the current volume/speed/pitch settings in extra variables. 
+_____________
+PUB  SET_LOAD
+
+ Restores the backed up volume/speed/pitch settings. 
+_______________
+PUB  BUSY_RESET
+
+ Resets and restores the Emic module if Busy pin is high.
+     If you find that the Emic has become unresponsive because it's
+     stuck in a busy state, you can use this to reset the Emic
+     and restore your previously set vol/speed/pitch settings.
+
+_____________
+PUB  IS_INITD
+
+ Returns the state of initiation. 
+_________
+PUB  STOP
+
+ Clears the Propeller's Emic pin directions and states,
+     and calls for a reset. Returns TRUE if successful.
+
+________________
+PUB  WAITNOTBUSY
+
+ Waits until the busy pin goes low. Be careful not to use this
+     if the Emic has been told to let the AIN signal through, because
+     the Emic is then in a constant state of busy, and you're stuck
+     until the system clock counter resets...
+
+   Example:
+     EMIC.SAY(STRING("Hello!"), 0)  'Give the Emic text without waiting
+     EMIC.WAITNOTBUSY               'Using this to wait for Emic to finish
+
+_____________
+PUB  TX(CHAR)
+
+
+___________________
+PUB  TX_STR(STRPTR)
+
+ Required on startup for some reason I don't yet know.
+   Buffer clear maybe?
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+  and associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+  and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+  subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+  PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+  FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

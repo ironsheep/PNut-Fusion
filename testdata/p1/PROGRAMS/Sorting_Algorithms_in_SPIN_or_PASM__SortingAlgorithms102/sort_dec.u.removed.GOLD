@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+RealRandom.random_ptr
+---------------
+    5 methods removed
+    0 objects removed
+  120 bytes saved
+--------------------------

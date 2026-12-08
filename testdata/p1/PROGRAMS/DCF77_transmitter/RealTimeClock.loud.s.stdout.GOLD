@@ -1,0 +1,22 @@
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PARAM, ReadTimeReg, Index, 2, 0
+PUB, ReadTimeReg, 2, 1
+PARAM, WriteTimeReg, Index, 3, 0
+PARAM, WriteTimeReg, Value, 3, 1
+PUB, WriteTimeReg, 3, 2
+PARAM, SetTime, Hours, 4, 0
+PARAM, SetTime, Minutes, 4, 1
+PARAM, SetTime, Seconds, 4, 2
+PUB, SetTime, 4, 3
+PARAM, SetDate, Day, 5, 0
+PARAM, SetDate, Month, 5, 1
+PARAM, SetDate, Year, 5, 2
+PUB, SetDate, 5, 3
+PARAM, ReadStrDate, UsaDateFormat, 6, 0
+PUB, ReadStrDate, 6, 1
+PUB, ReadStrTime, 7, 0
+PUB, ReadStrWeekday, 8, 0
+PUB, ReadMsTime, 9, 0
+PARAM, WriteMsTime, MsTime, 10, 0
+PUB, WriteMsTime, 10, 1

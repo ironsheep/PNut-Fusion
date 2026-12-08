@@ -1,0 +1,22 @@
+Unused Method Elimination:
+Unused Methods:
+fullduplexserial.rxflush
+fullduplexserial.rxcheck
+fullduplexserial.rxtime
+fullduplexserial.rx
+fullduplexserial.tx
+fullduplexserial.str
+fullduplexserial.dec
+fullduplexserial.hex
+fullduplexserial.bin
+DX160Bobject.Clear
+DX160Bobject.SplashToggle
+DX160Bobject.toggleBackLight
+DX160Bobject.Position
+DX160Bobject.tx
+DX160Bobject.str
+---------------
+   15 methods removed
+    0 objects removed
+  388 bytes saved
+--------------------------

@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+Basic_I2C_Driver.Start
+Basic_I2C_Driver.Stop
+Basic_I2C_Driver.Write
+Basic_I2C_Driver.Read
+Basic_I2C_Driver.ReadPage
+Basic_I2C_Driver.ReadByte
+Basic_I2C_Driver.ReadWord
+Basic_I2C_Driver.ReadLong
+Basic_I2C_Driver.WritePage
+Basic_I2C_Driver.WriteByte
+Basic_I2C_Driver.WriteWord
+Basic_I2C_Driver.WriteLong
+Basic_I2C_Driver.WriteWait
+---------------
+   13 methods removed
+    0 objects removed
+  504 bytes saved
+--------------------------

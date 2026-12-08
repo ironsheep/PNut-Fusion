@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+stringoutput_external_buffer.tx
+stringoutput_external_buffer.remaining
+stringoutput_external_buffer.buf
+stringoutput_external_buffer.last
+stringoutput_external_buffer.str
+stringoutput_external_buffer.dec
+stringoutput_external_buffer.hex
+stringoutput_external_buffer.bin
+---------------
+    8 methods removed
+    0 objects removed
+  256 bytes saved
+--------------------------

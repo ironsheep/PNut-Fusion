@@ -1,0 +1,40 @@
+CON, WAVESTEP_CW, -2109636031
+CON, WAVESTEP_CCW, 338170920
+CON, FULLSTEP_CW, -1504074151
+CON, FULLSTEP_CCW, -1788177046
+CON, HALFSTEP_CW, -1977203431
+CON, HALFSTEP_CCW, -1856740696
+CON, SET_PULSE_DURATION, 0
+CON, SET_STEP_AND_DIRECTION, 1
+CON, SINGLE_STEP_AND_HOLD, 2
+CON, RUN_UNTIL_INTERRUPT, 3
+CON, FREEWHEEL, 4
+CON, BRAKE, 5
+CON, NSTEPS_AND_HOLD, 6
+CON, REVERSE, 7
+CON, CEASE, 8
+CON, QSIZE, 128
+CON, QSIZEMODULUS, 127
+CON, QUEUE_EMPTY, -1
+PARAM, Start, Apin, 0, 0
+PARAM, Start, Bpin, 0, 1
+PUB, Start, 0, 2
+PUB, Stop, 1, 0
+PARAM, EnqueueCmd, cmd, 2, 0
+PUB, EnqueueCmd, 2, 1
+PARAM, EnqueueCmdArg, cmd, 3, 0
+PARAM, EnqueueCmdArg, arg, 3, 1
+PUB, EnqueueCmdArg, 3, 2
+PARAM, SetInterrupt, bool, 4, 0
+PUB, SetInterrupt, 4, 1
+PUB, GetInterrupt, 5, 0
+PUB, QueueEmpty, 6, 0
+PUB, PurgeQueue, 7, 0
+PARAM, StartWatchLSws, Apin, 8, 0
+PARAM, StartWatchLSws, Bpin, 8, 1
+PUB, StartWatchLSws, 8, 2
+PUB, StopWatchLSws, 9, 0
+PUB, LSwStates, 10, 0
+PUB, LSwLon, 11, 0
+PUB, LSwRon, 12, 0
+PUB, ResetLSwStates, 13, 0

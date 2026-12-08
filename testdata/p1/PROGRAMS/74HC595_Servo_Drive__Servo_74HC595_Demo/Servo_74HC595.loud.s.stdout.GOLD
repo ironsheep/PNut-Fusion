@@ -1,0 +1,17 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PARAM, start, CLKPin, 0, 0
+PARAM, start, DataPin, 0, 1
+PARAM, start, SCLRPin, 0, 2
+PARAM, start, RCKPin, 0, 3
+PARAM, start, GPin, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0
+PARAM, ServoOut, ServoLong, 2, 0
+PARAM, ServoOut, Channel, 2, 1
+PARAM, ServoOut, mSec, 2, 2
+PUB, ServoOut, 2, 3
+PARAM, ServoRep, Channel, 3, 0
+PARAM, ServoRep, mSec, 3, 1
+PUB, ServoRep, 3, 2
+PUB, CogOut, 4, 0

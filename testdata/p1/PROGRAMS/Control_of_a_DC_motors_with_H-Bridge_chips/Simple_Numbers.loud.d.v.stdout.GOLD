@@ -1,0 +1,122 @@
+Compiling...
+Simple_Numbers.spin
+Done.
+Program size is 420 bytes
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: STR_MAX
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: DECF
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: IHEX
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: BIN
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: IBIN
+TYPE: 53   VALUE: 00000107 (00000005)   NAME: DECSTR
+TYPE: 53   VALUE: 00000208 (00000005)   NAME: CLRSTR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: IDX
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: NSTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIV
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ZPAD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: WIDTH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TVAL
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: FIELD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIV
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ZPAD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STR_ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SIZE
+
+Distilled longs: 0
+
+OBJ bytes: 448
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 44 00 94 01 94 01 09 00 24 00 08 00 31 00 08 00   D.......$...1...
+0010- 76 00 00 00 AF 00 00 00 EE 00 00 00 17 01 00 00   v...............
+0020- 46 01 08 00 8C 01 00 00 01 8B 04 37 05 05 08 00   F..........7....
+0030- 64 05 07 33 32 01 8B 04 37 05 05 08 36 68 E4 37   d..32...7...6h.7
+0040- 25 E5 69 36 6A 44 64 E9 6D 72 18 6C 35 FA 0A 08   %.i6jDd.mr.l5...
+0050- 72 2E 38 0A 6E 56 04 73 36 72 44 64 35 F9 0A 02   r.8.nV.s6rDd5...
+0060- 72 2E 70 68 F9 0A 0D 68 70 ED 08 08 37 04 42 AE   r.ph...hp...7.B.
+0070- 99 04 09 78 00 64 05 07 33 32 01 8B 04 37 05 05   ...x.d..32...7..
+0080- 08 36 68 E4 37 02 E5 69 37 02 68 ED 37 00 E3 66   .6h.7..i7.h.7..f
+0090- 43 68 08 1B 35 38 A5 37 01 66 C1 37 23 E8 38 30   Ch..58.7.f.7#.80
+00A0- 38 39 12 38 41 38 46 12 0F 42 AE 99 04 09 65 8B   89.8A8F..B....e.
+00B0- 04 33 32 01 8B 04 37 05 05 08 38 24 42 AE 99 04   .32...7...8$B...
+00C0- 36 68 E4 37 02 E5 69 37 02 68 ED 37 00 E3 66 43   6h.7..i7.h.7..fC
+00D0- 68 08 1B 35 38 E4 37 01 66 C1 37 23 E8 38 30 38   h..58.7.f.7#.808
+00E0- 39 12 38 41 38 46 12 0F 42 AE 99 04 09 65 8B 04   9.8A8F..B....e..
+00F0- 33 32 01 8B 04 37 05 05 08 36 68 E4 37 04 E5 69   32...7...6h.7..i
+0100- 37 04 68 ED 66 43 68 08 0E 36 66 C1 36 E8 38 30   7.h.fCh..6f.6.80
+0110- EC 42 AE 99 04 09 72 8B 04 33 32 01 8B 04 37 05   .B....r..32...7.
+0120- 05 08 38 25 42 AE 99 04 36 68 E4 37 04 E5 69 37   ..8%B...6h.7..i7
+0130- 04 68 ED 66 43 68 08 0E 36 66 C1 36 E8 38 30 EC   .h.fCh..6f.6.80.
+0140- 42 AE 99 04 09 72 8B 04 33 32 64 35 F9 0A 08 66   B....r..32d5...f
+0150- 46 38 2D 42 AE 99 04 3B 3B 9A CA 00 69 6E 18 38   F8-B...;;...in.8
+0160- 0A 08 29 64 68 FE 0A 11 64 68 F6 38 30 EC 42 AE   ..)dh...dh.80.B.
+0170- 99 04 68 66 57 6E 1C 04 0D 6C 68 36 FC F2 0A 06   ..hfWn...lh6....
+0180- 38 30 42 AE 99 04 38 0A 6A 56 09 57 8B 04 33 32   80B...8.jV.W..32
+0190- 64 35 68 18 42 18 32 00 BC 53 54 52 5F 4D 41 58   d5h.B.2..STR_MAX
+01A0- 10 40 00 00 00 44 45 43 01 44 45 43 46 02 48 45   .@...DEC.DECF.HE
+01B0- 58 02 49 48 45 58 02 42 49 4E 02 49 42 49 4E 02   X.IHEX.BIN.IBIN.
+ *****************************
+ *  Simple_Numbers           *
+ *  (c) 2006 Parallax, Inc.  *
+ *****************************
+
+ Provides simple numeric conversion methods; all methods return a pointer to
+ a string.
+
+Object "Simple_Numbers" Interface:
+
+PUB  dec(value)
+PUB  decf(value, width)
+PUB  hex(value, digits)
+PUB  ihex(value, digits)
+PUB  bin(value, digits)
+PUB  ibin(value, digits)
+
+Program:  101 Longs
+Variable: 17 Longs
+
+_______________
+PUB  dec(value)
+
+ Convert signed decimal to string
+
+_______________________
+PUB  decf(value, width)
+
+ Put signed decimal value in fixed-width (space padded) string
+ Converts value to to signed decimal string
+ -- does not clear output string; caller must do that  
+
+_______________________
+PUB  hex(value, digits)
+
+ Print a hexadecimal number
+
+________________________
+PUB  ihex(value, digits)
+
+ Print and indicated hexadecimal number
+
+_______________________
+PUB  bin(value, digits)
+
+ Print a binary number
+
+________________________
+PUB  ibin(value, digits)
+
+ Print an indicated binary number

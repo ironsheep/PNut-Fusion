@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+fsrw.pgetc
+fsrw.pwrite
+fsrw.pputc
+fsrw.opendir
+fsrw.nextfile
+spdifOut.stop
+spdifOut.setChannelStatus
+spdifOut.getCountAddr
+---------------
+    8 methods removed
+    0 objects removed
+  320 bytes saved
+--------------------------

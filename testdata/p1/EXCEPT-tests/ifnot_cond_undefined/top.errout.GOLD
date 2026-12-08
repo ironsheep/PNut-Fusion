@@ -1,0 +1,4 @@
+top.spin(2:9) : error : Expected an expression term
+Line:
+  ifnot zz
+Offending Item: zz

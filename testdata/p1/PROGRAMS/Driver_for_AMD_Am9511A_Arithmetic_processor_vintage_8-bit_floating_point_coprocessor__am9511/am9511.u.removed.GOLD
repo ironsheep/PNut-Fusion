@@ -1,0 +1,47 @@
+Unused Method Elimination:
+Unused Methods:
+Parallax Serial Terminal.Chars
+Parallax Serial Terminal.StrIn
+Parallax Serial Terminal.StrInMax
+Parallax Serial Terminal.Dec
+Parallax Serial Terminal.DecIn
+Parallax Serial Terminal.Bin
+Parallax Serial Terminal.BinIn
+Parallax Serial Terminal.HexIn
+Parallax Serial Terminal.ClearEnd
+Parallax Serial Terminal.ClearBelow
+Parallax Serial Terminal.Home
+Parallax Serial Terminal.Position
+Parallax Serial Terminal.PositionX
+Parallax Serial Terminal.PositionY
+Parallax Serial Terminal.LineFeed
+Parallax Serial Terminal.MoveLeft
+Parallax Serial Terminal.MoveRight
+Parallax Serial Terminal.MoveUp
+Parallax Serial Terminal.MoveDown
+Parallax Serial Terminal.Tab
+Parallax Serial Terminal.Backspace
+Parallax Serial Terminal.Beep
+Parallax Serial Terminal.RxCount
+Parallax Serial Terminal.RxFlush
+Parallax Serial Terminal.StrToBase
+am9511.Stop
+am9511.TraceOn
+am9511.TraceOff
+am9511.GetStatusMessage
+am9511.StartEval
+am9511.AwaitEvalStatus
+am9511.GetFailedOperationIndex
+am9511.IsOperationError
+am9511.ToIEEE
+am9511.From9511
+am9511.FromIEEE
+am9511.To9511
+am9511.WaitForKey
+am9511.DisplayValue
+am9511.trace2
+---------------
+   40 methods removed
+    0 objects removed
+ 1416 bytes saved
+--------------------------

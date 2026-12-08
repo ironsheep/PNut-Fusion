@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+8bit_Graphics-Driver-v02.selectBackSurface
+8bit_Graphics-Driver-v02.busyWait
+8bit_Graphics-Driver-v02.plotPixelC
+8bit_Graphics-Driver-v02.plotLine
+8bit_Graphics-Driver-v02.MoveTo
+8bit_Graphics-Driver-v02.LineTo
+8bit_Graphics-Driver-v02.plotCircle
+8bit_Graphics-Driver-v02.plotChar
+Numbers.Init
+Numbers.Config
+Numbers.FromStr
+Numbers.InBaseRange
+---------------
+   12 methods removed
+    0 objects removed
+  380 bytes saved
+--------------------------

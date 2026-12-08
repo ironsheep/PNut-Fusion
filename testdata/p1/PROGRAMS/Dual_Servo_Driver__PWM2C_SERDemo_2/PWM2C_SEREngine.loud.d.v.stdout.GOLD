@@ -1,0 +1,159 @@
+Compiling...
+PWM2C_SEREngine.spin
+Done.
+Program size is 192 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: LEFTPULSELENGTH
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: RIGHTPULSELENGTH
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: SERENGINESTART
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: SERENGINESTOP
+TYPE: 53   VALUE: 00000005 (00000005)   NAME: SERDRIVER
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: LEFTSERVOPULSE
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: RIGHTSERVOPULSE
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PINMASKS
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: STACK
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: COGNUMBER
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: LEFTPINMASK
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: RIGHTPINMASK
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: FREQUENCYNUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MICROSECONDS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MICROSECONDS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LEFTSERVOPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RIGHTSERVOPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CYCLEFREQUENCY
+
+Distilled longs: 0
+
+OBJ bytes: 243
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 28 00 B0 00 B0 00 06 00 18 00 00 00 22 00 00 00   (..........."...
+0010- 2C 00 00 00 6A 00 00 00 75 00 00 00 64 3A 0F 42   ,...j...u...d:.B
+0020- 40 E5 35 E4 41 32 64 3A 0F 42 40 E5 35 E4 45 32   @.5.A2d:.B@.5.E2
+0030- 01 05 04 34 80 36 FC 0A 34 64 37 24 E5 35 E4 89   ...4.6..4d7$.5..
+0040- 25 68 37 24 E5 35 E4 89 26 88 25 F3 64 34 FB E8   %h7$.5..&.%.d4..
+0050- 88 26 F3 68 34 FB E8 EA 49 6C 38 3C E5 36 E4 89   .&.h4...Il8<.6..
+0060- 27 38 05 4F 15 28 89 24 8A 24 A2 62 52 32 88 24   '8.O.(.$.$.bR2.$
+0070- 0A 06 34 8A 24 98 EC 21 32 48 3F B6 37 1B 88 25   ..4.$..!2H?.7..%
+0080- EC 3F B8 37 1B 88 26 EC 3F B9 36 3F BA 36 3F BB   .?.7..&.?.6?.6?.
+0090- 35 C0 3A 0F 42 40 F6 49 3F 91 61 35 C0 8A 27 90   5.:.B@.I?.a5..'.
+00A0- F6 62 4C 60 23 40 48 F4 E6 3F BC 44 48 F4 E6 3F   .bL`#@H..?.DH..?
+00B0- BD 04 68 32 4E 4C 45 46 54 50 55 4C 53 45 4C 45   ..h2NLEFTPULSELE
+00C0- 4E 47 54 48 01 52 49 47 48 54 50 55 4C 53 45 4C   NGTH.RIGHTPULSEL
+00D0- 45 4E 47 54 48 01 53 45 52 45 4E 47 49 4E 45 53   ENGTH.SERENGINES
+00E0- 54 41 52 54 03 53 45 52 45 4E 47 49 4E 45 53 54   TART.SERENGINEST
+00F0- 4F 50 00                                          OP.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// PWM2C Servo Engine
+//
+// Author: Kwabena W. Agyeman
+// Updated: 8/22/2010
+// Designed For: P8X32A
+// Version: 1.1
+//
+// Copyright (c) 2010 Kwabena W. Agyeman
+// See end of file for terms of use.
+//
+// Update History:
+//
+// v1.0 - Original release - 4/8/2009.
+// v1.1 - Added support for variable pin assignments and improved code - 8/22/2010.
+//
+// For each included copy of this object only one spin interpreter should access it at a time.
+//
+// Nyamekye,
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Servo Circuit:
+//
+//                 5V
+//                 |
+//                 --- Servo 5V Power
+//
+// Left Servo Pin  --- Servo Pulse Width Pin
+//
+//                 --- Servo Ground
+//                 |
+//                GND
+//
+//                 5V
+//                 |
+//                 --- Servo 5V Power
+//
+// Right Servo Pin --- Servo Pulse Width Pin
+//
+//                 --- Servo Ground
+//                 |
+//                GND
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Object "PWM2C_SEREngine" Interface:
+
+PUB  leftPulseLength(microseconds)
+PUB  rightPulseLength(microseconds)
+PUB  SEREngineStart(leftServoPin, rightServoPin, cycleFrequency)
+PUB  SEREngineStop
+
+Program:  44 Longs
+Variable: 10 Longs
+
+__________________________________
+PUB  leftPulseLength(microseconds)
+
+ 4 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Sets the standard servo to go to the position assigned to the pulse length in microseconds.
+ //
+ // Microseconds - Number of microseconds to send the pulse for.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+___________________________________
+PUB  rightPulseLength(microseconds)
+
+ 4 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Sets the standard servo to go to the position assigned to the pulse length in microseconds.
+ //
+ // Microseconds - Number of microseconds to send the pulse for.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+________________________________________________________________
+PUB  SEREngineStart(leftServoPin, rightServoPin, cycleFrequency)
+
+ 9 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Starts up the SER driver running on a cog.
+ //
+ // Returns true on success and false on failure.
+ //
+ // LeftServoPin - Pin for left channel servo pulse width output. Between (0 - 31). -1 to disable.
+ // RightServoPin - Pin for right channel servo pulse width output. Between (0 - 31). -1 to disable.
+ // CycleFrequency - The PWM frequency to drive the servos at. Between 1 Hz and 60 Hz. (Try 50 Hz).
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+__________________
+PUB  SEREngineStop
+
+ 3 Stack Longs
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // Shuts down the SER driver running on a cog.
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//                                                  TERMS OF USE: MIT License
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+// files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+// modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+// Software is furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+// Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+// WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+// COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+// ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

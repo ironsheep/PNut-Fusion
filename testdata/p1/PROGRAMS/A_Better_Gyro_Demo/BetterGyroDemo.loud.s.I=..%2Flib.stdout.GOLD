@@ -1,0 +1,13 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, DOUT, 0
+CON, SCLK, 2
+CON, nCS, 1
+CON, Vid, 12
+PUB, Initialization, 0, 0
+PUB, Main, 1, 0
+PUB, Calibrate, 2, 0
+PUB, Measure, 3, 0
+PUB, Compute, 4, 0
+PUB, DisplayUpdate, 5, 0
+PUB, DisplayBase0, 6, 0

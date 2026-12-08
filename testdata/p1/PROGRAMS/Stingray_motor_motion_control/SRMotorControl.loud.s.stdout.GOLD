@@ -1,0 +1,19 @@
+CON, _xinfreq, 5000000
+CON, _clkmode, 1032
+PUB, Start, 0, 0
+PUB, Stop, 1, 0
+PARAM, SetRamp, Delay, 2, 0
+PUB, SetRamp, 2, 1
+PARAM, MoveForward, Speed, 3, 0
+PUB, MoveForward, 3, 1
+PARAM, MoveBackward, Speed, 4, 0
+PUB, MoveBackward, 4, 1
+PUB, Break, 5, 0
+PARAM, TurnCCW, Speed, 6, 0
+PUB, TurnCCW, 6, 1
+PARAM, RotateCCW, Speed, 7, 0
+PUB, RotateCCW, 7, 1
+PARAM, TurnCW, Speed, 8, 0
+PUB, TurnCW, 8, 1
+PARAM, RotateCW, Speed, 9, 0
+PUB, RotateCW, 9, 1

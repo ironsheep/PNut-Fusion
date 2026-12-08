@@ -1,0 +1,135 @@
+Compiling...
+L298SetMotor.spin
+|-L298MotorPwm.spin
+Done.
+Program size is 556 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _LCDPIN
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _ESCFORWARD
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _ESCREVERSE
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: SETMOTOR
+TYPE: 53   VALUE: 00000503 (00000005)   NAME: CSETMOTOR
+TYPE: 4F   VALUE: 00000004 (00000000)   NAME: PWM
+TYPE: 51   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 51   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: FORWARD
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: REVERSE
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: UPDATE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: STACK
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: DUTYCYCLEOLD
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: DIRECTIONOLD
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: MOTORCOG
+TYPE: 46   VALUE: 00000004 (00000000)   NAME: ESCFREQ
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: PWMINDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ENPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: IN1
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: IN2
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: FREQ
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PINDEX
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: PULSESPERCYCLE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DUTY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIRECTION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DELAYPERSTEP
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SUCCESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DUTY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIRECTION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DELAYPERSTEP
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: ADRDCOLD
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ADRDIROLD
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TEMPFREQ
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: TEMPDUTY
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: LDUTYCYCLEOLD
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: LDIRECTIONOLD
+
+Distilled longs: 0
+
+OBJ bytes: 629
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 08 01 1C 02 08 01 04 02 18 00 04 00 46 00 00 00   ............F...
+0010- 64 00 10 00 08 01 D0 00 08 01 EC 00 70 A9 80 CC   d...........p...
+0020- 74 89 80 CF 35 A9 80 C8 36 A9 80 CA 35 C0 A8 80   t...5...6...5...
+0030- CC F6 79 01 64 68 6C 78 88 80 CF 07 04 01 01 88   ..y.dhlx........
+0040- 80 CF 07 04 04 35 89 80 CE 32 88 80 CE 35 FA 0B   .....5...2...5..
+0050- 79 64 68 6C AB 80 C8 AB 80 CA 39 05 03 43 15 28   ydhl......9..C.(
+0060- 36 EC 8A 80 CE 80 61 32 70 A0 CD 20 74 A0 CD 24   6.....a2p.. t..$
+0070- 68 CC 24 FB CC 20 35 FA F0 0A 27 CC 20 36 ED CD   h.$.. 5...'. 6..
+0080- 20 A8 80 CC 79 CC 20 7D 01 7C 88 80 CF 07 04 05    ...y. }.|......
+0090- 35 C0 39 03 E8 F6 6C F4 3F 91 EC 23 CC 20 35 FA   5.9...l.?..#. 5.
+00A0- 0B 59 68 36 FC 0A 07 01 88 80 CF 07 04 03 68 35   .Yh6..........h5
+00B0- FC 0A 07 01 88 80 CF 07 04 04 68 CD 24 39 03 E8   ..........h.$9..
+00C0- 79 CC 20 64 F9 0A 06 CC 20 36 EC CD 20 CC 20 64   y. d.... 6.. . d
+00D0- FA 0A 06 CC 20 36 ED CD 20 CC 20 7D 01 7C 88 80   .... 6.. . }.|..
+00E0- CF 07 04 05 35 C0 39 03 E8 F6 6C F4 3F 91 EC 23   ....5.9...l.?..#
+00F0- CC 20 64 FB 0B 47 64 CD 20 CC 20 70 A1 CC 24 74   . d..Gd. . p..$t
+0100- A1 8A 80 CE 98 36 ED 21 32 00 00 00 14 01 06 00   .....6.!2.......
+0110- D8 00 00 00 EF 00 00 00 02 01 00 00 06 01 00 00   ................
+0120- 09 01 00 00 20 F0 FF 58 00 F0 FF 54 F0 71 BC A0   .... ..X...T.q..
+0130- 08 70 FC 80 38 6E BC 04 37 F0 BF 50 01 72 FC A0   .p..8n..7..P.r..
+0140- 37 72 BC 2C 39 EC BF 68 F0 71 BC A0 10 70 FC 80   7r.,9..h.q...p..
+0150- 38 62 BC 08 01 72 FC A0 31 72 BC 2C 39 EC BF 68   8b...r..1r.,9..h
+0160- F0 71 BC A0 14 70 FC 80 38 64 BC 08 01 72 FC A0   .q...p..8d...r..
+0170- 32 72 BC 2C 39 EC BF 68 01 F4 FF A0 F0 71 BC A0   2r.,9..h.....q..
+0180- 04 70 FC 80 38 6C BC 08 F1 69 BC A0 36 68 BC 80   .p..8l...i..6h..
+0190- 36 68 BC F8 F4 67 BC A0 F0 71 BC A0 0C 70 FC 80   6h...g...q...p..
+01A0- 38 60 BC 08 F4 67 BC A0 01 72 FC A0 31 72 BC 2C   8`...g...r..1r.,
+01B0- 01 60 3C 62 39 66 BC 78 01 72 FC A0 32 72 BC 2C   .`<b9f.x.r..2r.,
+01C0- 01 60 3C 62 39 66 BC 7C 33 E8 BF A0 F0 6B BC 08   .`<b9f.|3....k..
+01D0- F0 73 BC A0 01 72 FC 80 39 6A BC 08 35 F8 BF A4   .s...r..9j..5...
+01E0- 1B 00 7C 5C 64 49 68 51 6C 55 35 41 70 45 01 05   ..|\dIhQlU5ApE..
+01F0- 04 34 C7 18 43 28 8A 18 80 61 32 35 48 F3 35 1B   .4..C(...a25H.5.
+0200- 35 48 3D B6 88 18 35 FA 0A 03 88 18 21 32 35 E7   5H=...5.....!25.
+0210- 4D 32 35 4D 32 44 64 F4 38 64 F6 41 32 00 00 00   M25M2Dd.8d.A2...
+0220- 92 5F 43 4C 4B 4D 4F 44 45 10 08 04 00 00 5F 58   ._CLKMODE....._X
+0230- 49 4E 46 52 45 51 10 40 4B 4C 00 5F 4C 43 44 50   INFREQ.@KL._LCDP
+0240- 49 4E 10 00 00 00 00 5F 45 53 43 46 4F 52 57 41   IN....._ESCFORWA
+0250- 52 44 10 01 00 00 00 5F 45 53 43 52 45 56 45 52   RD....._ESCREVER
+0260- 53 45 10 00 00 00 00 49 4E 49 54 05 53 45 54 4D   SE.....INIT.SETM
+0270- 4F 54 4F 52 03                                    OTOR.
+     L298SetMotor.spin
+     Tom Doyle
+     25 Feb 2007
+
+     Control of a DC motor with the L298 motor control chip.
+     The L298 chip does not use the traditional PWM, Direction and Brake control lines.
+     It uses what it refers to as the Enable line for PWM input and two lines refered to
+     as InX and InY for direction, coast and brake functions. The chip contains two controllers
+     and is readily available in a kit (L298 Compact Motor Driver) for less
+     than $20. The only deal better than this I have found is the Propeller Proto Board.
+     
+     The init procedure initializes local varibles and starts a PWM loop in a new cog
+     
+     The setMotor procedure sets the duty cycle (0%-100%), direction and delay per % change in
+     duty cycle. The delay per % change in duty cycle allows the motor speed to ramp up and down in
+     a smooth manner. The amount of delay to use will depend on the characteristics of the motor
+     and the load on the motor. This procedure is operating open loop which means that if the delay
+     per % change in duty cycle is not long enough you can over run the motor. The procedure keeps
+     track of the direction of the motor and will ramp the speed to 0 before changing direction.
+     The setMotor procedure is run in a new cog which waits for any previous operation to quit before
+     starting the new one. The setMotor cog is released after the new motor setting has been reached.
+     The pwm loop will run constantly in its own cog to keep the motor running at the set duty cycle.    
+     
+
+Object "L298SetMotor" Interface:
+
+PUB  init(EnPin, In1, In2, Freq, pIndex)
+PUB  setMotor(duty, Direction, delayPerStep) : 
+
+Program:  135 Longs
+Variable: 66 Longs
+
+________________________________________
+PUB  init(EnPin, In1, In2, Freq, pIndex)
+
+    initialize electronic speed control
+    start pwm object in a new cog
+
+_______________________________________________
+PUB  setMotor(duty, Direction, delayPerStep) : 
+

@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+JDCogSerial.rxflush
+JDCogSerial.rxcheck
+JDCogSerial.rx
+JDCogSerial.tx
+JDCogSerial.str
+JDCogSerial.dec
+JDCogSerial.hex
+---------------
+    7 methods removed
+    0 objects removed
+  200 bytes saved
+--------------------------

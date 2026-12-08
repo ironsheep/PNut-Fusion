@@ -1,0 +1,235 @@
+Compiling...
+LCD_DisplayDriver.spin
+Done.
+Program size is 564 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: INIT_OK
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: INIT_ALREADY_RUN
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: INIT_NOT_RUN
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: INVALID_CONTROL_PIN
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: INVALID_BAUD_RATE
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: INVALID_BACKLIGHT
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: INVALID_DISPLAY_LINES
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: NO_BACKLIGHT
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: INVALID_ROW
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: INVALID_COL
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: BACKLIGHT_ON
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: BACKLIGHT_OFF
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: CURSOR_ON
+TYPE: 43   VALUE: 00000016 (00000000)   NAME: CURSOR_OFF
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: CARRIAGE_RETURN
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: FORM_FEED
+TYPE: 43   VALUE: 00000030 (00000000)   NAME: ASCII_ZERO
+TYPE: 43   VALUE: 00000061 (00000000)   NAME: ASCII_A
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: GOTO_ROW_COL
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: OUTCHAR
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: OUTTEXT
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: OUTSTR
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: OUTBIN
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: OUTHEX
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: OUTNUM
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: CLEARDISPLAY
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: GOTOROWCOL
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: BACKLIGHTON
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: BACKLIGHTOFF
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: CURSOROFF
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: CURSORON
+TYPE: 53   VALUE: 0000020E (00000005)   NAME: VALTOSTR
+TYPE: 53   VALUE: 0000010F (00000005)   NAME: TXCHAR
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: INITWASRUN
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: CPIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: BAUD
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: BLCAPABLE
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: NUMLINES
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: BLISLIT
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: CRSRISON
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CONTROLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BAUDRATE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: HASBACKLIGHT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NUMBERDISPLAYLINES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ACHAR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ASTRING
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ASTRING
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ANUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ANUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ANUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ROW
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ANUM
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BASE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BITTIME
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: T
+
+Distilled longs: 0
+
+OBJ bytes: 1005
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 24 02 24 02 10 00 40 00 00 00 B6 00 00 00   ..$.$...@.......
+0010- C3 00 04 00 DA 00 04 00 F6 00 00 00 FD 00 00 00   ................
+0020- 04 01 00 00 0B 01 00 00 22 01 04 00 56 01 00 00   ........"...V...
+0030- 74 01 00 00 91 01 00 00 A6 01 00 00 BC 01 08 00   t...............
+0040- FF 01 08 00 88 04 0A 02 36 33 36 38 4F 64 35 38   ........6368Od58
+0050- 1B 13 0F FF 0A 03 37 21 33 36 38 66 68 39 09 60   ......7!368fh9.`
+0060- 11 39 25 80 11 39 4B 00 11 0F FF 0A 03 37 01 33   .9%..9K......7.3
+0070- 36 38 75 6C 35 11 34 11 0F FF 0A 03 38 05 33 36   68ul5.4.....8.36
+0080- 38 86 70 37 00 11 37 01 11 0F FF 0A 03 38 06 33   8.p7..7......8.3
+0090- 64 89 05 68 41 6C 89 06 70 89 07 35 89 08 34 89   d..hAl..p..5..4.
+00A0- 09 36 88 05 3D B6 36 88 05 3D B4 35 C0 38 0A F6   .6..=.6..=.5.8..
+00B0- 3F 91 EC 23 34 89 04 35 33 32 88 04 FF 0A 03 37   ?..#4..532.....7
+00C0- 00 33 01 64 05 0F 32 88 04 FF 0A 03 37 00 33 64   .3.d..2.....7.3d
+00D0- 16 69 68 08 08 01 66 AE 80 05 0F 09 78 32 88 04   .ih...f.....x2..
+00E0- FF 0A 03 37 00 33 64 16 69 68 08 08 01 66 AE 80   ...7.3d.ih...f..
+00F0- 05 0F 09 78 01 38 0D 05 0F 32 01 64 37 00 05 0E   ...x.8...2.d7...
+0100- 32 01 64 37 03 05 0E 32 01 64 38 0A 05 0E 32 88   2.d7...2.d8...2.
+0110- 04 FF 0A 03 37 00 33 01 38 0C 05 0F 35 C0 38 C8   ....7.3.8...5.8.
+0120- F6 3F 91 EC 23 32 88 04 FF 0A 03 37 00 33 64 88   .?..#2.....7.3d.
+0130- 07 FE 0A 03 37 02 33 68 37 03 FE 88 07 37 00 FC   ....7.3h7....7..
+0140- F0 68 38 14 FE F2 0A 03 38 09 33 64 38 14 F4 68   .h8.....8.3d8..h
+0150- EC 37 06 EC 6D 01 6C 05 0F 32 88 04 FF 0A 03 37   .7..m.l..2.....7
+0160- 00 33 88 06 FF 0A 03 37 22 33 88 08 FF 0A 08 34   .3.....7"3.....4
+0170- 89 08 01 38 11 05 0F 32 88 04 FF 0A 03 37 00 33   ...8...2.....7.3
+0180- 88 06 FF 0A 03 37 22 33 88 08 0A 08 35 89 08 01   .....7"3....5...
+0190- 38 12 05 0F 32 88 04 FF 0A 03 37 00 33 88 09 0A   8...2.....7.3...
+01A0- 08 35 89 09 01 38 16 05 0F 32 88 04 FF 0A 03 37   .5...8...2.....7
+01B0- 00 33 88 09 FF 0A 08 34 89 09 01 38 18 05 0F 32   .3.....4...8...2
+01C0- 88 04 FF 0A 03 37 00 33 36 71 70 68 F4 64 FA 0B   .....7.36qph.d..
+01D0- 05 68 72 54 04 74 64 70 F6 6D 6C 38 0A F9 0A 09   .hrT.tdp.ml8....
+01E0- 01 6C 38 30 EC 05 0F 04 0A 01 6C 38 61 EC 38 0A   .l80......l8a.8.
+01F0- ED 05 0F 70 36 FC 0A 01 32 64 70 F7 65 68 72 56   ...p6...2dp.ehrV
+0200- 04 54 32 35 C0 40 F6 69 64 37 07 EA 37 00 E3 65   .T25.@.id7..7..e
+0210- 3F 91 6D 38 0A 08 0F 68 6E CC 23 36 66 C2 36 E8   ?.m8...hn.#6f.6.
+0220- 88 05 3D B4 09 71 32 00 6E 49 4E 49 54 5F 4F 4B   ..=..q2.nINIT_OK
+0230- 10 00 00 00 00 49 4E 49 54 5F 41 4C 52 45 41 44   .....INIT_ALREAD
+0240- 59 5F 52 55 4E 10 01 00 00 00 49 4E 49 54 5F 4E   Y_RUN.....INIT_N
+0250- 4F 54 5F 52 55 4E 10 02 00 00 00 49 4E 56 41 4C   OT_RUN.....INVAL
+0260- 49 44 5F 43 4F 4E 54 52 4F 4C 5F 50 49 4E 10 03   ID_CONTROL_PIN..
+0270- 00 00 00 49 4E 56 41 4C 49 44 5F 42 41 55 44 5F   ...INVALID_BAUD_
+0280- 52 41 54 45 10 04 00 00 00 49 4E 56 41 4C 49 44   RATE.....INVALID
+0290- 5F 42 41 43 4B 4C 49 47 48 54 10 05 00 00 00 49   _BACKLIGHT.....I
+02A0- 4E 56 41 4C 49 44 5F 44 49 53 50 4C 41 59 5F 4C   NVALID_DISPLAY_L
+02B0- 49 4E 45 53 10 06 00 00 00 4E 4F 5F 42 41 43 4B   INES.....NO_BACK
+02C0- 4C 49 47 48 54 10 07 00 00 00 49 4E 56 41 4C 49   LIGHT.....INVALI
+02D0- 44 5F 52 4F 57 10 08 00 00 00 49 4E 56 41 4C 49   D_ROW.....INVALI
+02E0- 44 5F 43 4F 4C 10 09 00 00 00 42 41 43 4B 4C 49   D_COL.....BACKLI
+02F0- 47 48 54 5F 4F 4E 10 11 00 00 00 42 41 43 4B 4C   GHT_ON.....BACKL
+0300- 49 47 48 54 5F 4F 46 46 10 12 00 00 00 43 55 52   IGHT_OFF.....CUR
+0310- 53 4F 52 5F 4F 4E 10 18 00 00 00 43 55 52 53 4F   SOR_ON.....CURSO
+0320- 52 5F 4F 46 46 10 16 00 00 00 43 41 52 52 49 41   R_OFF.....CARRIA
+0330- 47 45 5F 52 45 54 55 52 4E 10 0D 00 00 00 46 4F   GE_RETURN.....FO
+0340- 52 4D 5F 46 45 45 44 10 0C 00 00 00 41 53 43 49   RM_FEED.....ASCI
+0350- 49 5F 5A 45 52 4F 10 30 00 00 00 41 53 43 49 49   I_ZERO.0...ASCII
+0360- 5F 41 10 61 00 00 00 47 4F 54 4F 5F 52 4F 57 5F   _A.a...GOTO_ROW_
+0370- 43 4F 4C 10 80 00 00 00 49 4E 49 54 04 4F 55 54   COL.....INIT.OUT
+0380- 43 48 41 52 01 4F 55 54 54 45 58 54 01 4F 55 54   CHAR.OUTTEXT.OUT
+0390- 53 54 52 01 4F 55 54 42 49 4E 01 4F 55 54 48 45   STR.OUTBIN.OUTHE
+03A0- 58 01 4F 55 54 4E 55 4D 01 43 4C 45 41 52 44 49   X.OUTNUM.CLEARDI
+03B0- 53 50 4C 41 59 00 47 4F 54 4F 52 4F 57 43 4F 4C   SPLAY.GOTOROWCOL
+03C0- 02 42 41 43 4B 4C 49 47 48 54 4F 4E 00 42 41 43   .BACKLIGHTON.BAC
+03D0- 4B 4C 49 47 48 54 4F 46 46 00 43 55 52 53 4F 52   KLIGHTOFF.CURSOR
+03E0- 4F 46 46 00 43 55 52 53 4F 52 4F 4E 00            OFF.CURSORON.
+LCD_DisplayDriver.spin
+ Simple LCD Display Driver for Parallax LCD Displays: #27976, #27977, #27979
+   by David Hamilton (David@Holeinthenet.Net). Version 1.0, 12/01/2009 - Initial Release
+                                               Version 1.1, 01/22/2010 - Added OutHex and OutBin methods
+   Copyright(c) 2009, 2010 by David Hamilton, See end of file for terms of use...
+
+Object "LCD_DisplayDriver" Interface:
+
+PUB  Init(ControlPin, BaudRate, HasBacklight, NumberDisplayLines)
+PUB  OutChar(aChar)
+PUB  OutText(aString)
+PUB  OutStr(aString)
+PUB  OutBin(aNum)
+PUB  OutHex(aNum)
+PUB  OutNum(aNum)
+PUB  ClearDisplay
+PUB  GotoRowCol(row, col)
+PUB  BacklightOn
+PUB  BacklightOff
+PUB  CursorOff
+PUB  CursorOn
+
+Program:  137 Longs
+Variable: 3 Longs
+ Init method (call only once) required values:
+  ControlPin - Propeller I/O Pin attached to the device (0 to 27)
+  BaudRate - Desired BaudRate for communicating to device (2400, 9600, 19200)
+             **Value must match DIP switch settings on back of device
+  HasBacklight - If device has Backlight capability (true, false)
+  NumberDisplayLines - Number of lines for displaying characters (2, 4)
+
+_________________________________________________________________
+PUB  Init(ControlPin, BaudRate, HasBacklight, NumberDisplayLines)
+
+
+___________________
+PUB  OutChar(aChar)
+
+ Transmit code in aChar; blocks caller until transmitted. 
+_____________________
+PUB  OutText(aString)
+
+ Transmit z-string at aString; blocks caller until string transmitted. 
+____________________
+PUB  OutStr(aString)
+
+ Transmit z-string at aString, then transmit a CR; blocks caller until CR is transmitted. 
+_________________
+PUB  OutBin(aNum)
+
+ Transmit value in aNum after converting to an ASCII bin string, blocks caller until transmitted. 
+_________________
+PUB  OutHex(aNum)
+
+ Transmit value in aNum after converting to an ASCII hex string, blocks caller until transmitted. 
+_________________
+PUB  OutNum(aNum)
+
+ Transmit value in aNum after converting to an ASCII numeric string, blocks caller until transmitted.  Convert aNum to string values using base, transmit each when done, blocks caller until all transmitted. 
+_________________
+PUB  ClearDisplay
+
+
+_________________________
+PUB  GotoRowCol(row, col)
+
+
+________________
+PUB  BacklightOn
+
+
+_________________
+PUB  BacklightOff
+
+
+______________
+PUB  CursorOff
+
+
+_____________
+PUB  CursorOn
+
+ Transmit a char code; blocks caller until byte transmitted.                                     MIT/X11 License - Terms of Use
+                                     --------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.

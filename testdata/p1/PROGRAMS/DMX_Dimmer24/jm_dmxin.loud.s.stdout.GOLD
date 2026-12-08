@@ -1,0 +1,17 @@
+CON, LOS, 100
+PARAM, init, rx, 0, 0
+PARAM, init, led, 0, 1
+PARAM, init, start, 0, 2
+PARAM, init, level, 0, 3
+PUB, init, 0, 4
+PUB, finalize, 1, 0
+PARAM, read, ch, 2, 0
+PUB, read, 2, 1
+PARAM, write, ch, 3, 0
+PARAM, write, level, 3, 1
+PUB, write, 3, 2
+PUB, flushbuf, 4, 0
+PARAM, fillbuf, start, 5, 0
+PARAM, fillbuf, level, 5, 1
+PUB, fillbuf, 5, 2
+PUB, address, 6, 0

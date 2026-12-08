@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+Ping.Inches
+Ping.Centimeters
+Ping.Millimeters
+---------------
+    3 methods removed
+    0 objects removed
+   56 bytes saved
+--------------------------

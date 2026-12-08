@@ -1,0 +1,47 @@
+Unused Method Elimination:
+Unused Methods:
+usb-fs-host.FrameWait
+usb-fs-host.SetDebugFlags
+usb-fs-host.GetPortConnection
+usb-fs-host.Enumerate
+usb-fs-host.Configure
+usb-fs-host.UnConfigure
+usb-fs-host.ReadConfiguration
+usb-fs-host.DeviceDescriptor
+usb-fs-host.ConfigDescriptor
+usb-fs-host.VendorID
+usb-fs-host.ProductID
+usb-fs-host.ClearHalt
+usb-fs-host.NextDescriptor
+usb-fs-host.NextHeaderMatch
+usb-fs-host.FirstInterface
+usb-fs-host.NextInterface
+usb-fs-host.NextEndpoint
+usb-fs-host.FindInterface
+usb-fs-host.EndpointDirection
+usb-fs-host.EndpointType
+usb-fs-host.UWORD
+usb-fs-host.DeviceReset
+usb-fs-host.DeviceAddress
+usb-fs-host.Control
+usb-fs-host.ControlRead
+usb-fs-host.ControlWrite
+usb-fs-host.InterruptRead
+usb-fs-host.BulkWrite
+usb-fs-host.BulkRead
+usb-fs-host.EndpointTableAddr
+usb-fs-host.EndpointMaxPacketSize
+usb-fs-host.WriteData
+usb-fs-host.ControlRaw
+usb-fs-host.ResetEndpointToggle
+usb-fs-host.DataIN
+usb-fs-host.RequestDataIN
+usb-fs-host.ReadDataIN
+usb-fs-host.SendToken
+usb-fs-host.Sync
+usb-fs-host.Command
+---------------
+   40 methods removed
+    0 objects removed
+ 1580 bytes saved
+--------------------------

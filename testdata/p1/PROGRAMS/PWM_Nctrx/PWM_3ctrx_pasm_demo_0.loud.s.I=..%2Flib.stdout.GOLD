@@ -1,0 +1,8 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, MAX_PHASE_OFFSET, 256
+PUB, PwmDemo, 0, 0
+PARAM, Start, _pin, 1, 0
+PARAM, Start, _frequency, 1, 1
+PARAM, Start, _width, 1, 2
+PUB, Start, 1, 3

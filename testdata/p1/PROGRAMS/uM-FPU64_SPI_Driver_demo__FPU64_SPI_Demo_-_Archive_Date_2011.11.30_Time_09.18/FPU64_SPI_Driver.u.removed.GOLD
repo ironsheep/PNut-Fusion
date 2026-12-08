@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+FPU64_SPI_Driver.Reset
+FPU64_SPI_Driver.CheckReady
+FPU64_SPI_Driver.Wait
+FPU64_SPI_Driver.ReadSyncChar
+FPU64_SPI_Driver.ReadInterVar
+FPU64_SPI_Driver.ReadRaFloatAsStr
+FPU64_SPI_Driver.ReadRaLongAsStr
+FPU64_SPI_Driver.WriteCmd
+FPU64_SPI_Driver.WriteCmdByte
+FPU64_SPI_Driver.WriteCmd2Bytes
+FPU64_SPI_Driver.WriteCmd3Bytes
+FPU64_SPI_Driver.WriteCmd4Bytes
+FPU64_SPI_Driver.WriteCmdLong
+FPU64_SPI_Driver.WriteCmdDLong
+FPU64_SPI_Driver.WriteCmdRnLong
+FPU64_SPI_Driver.WriteCmdRnDLong
+FPU64_SPI_Driver.WriteCmdStr
+FPU64_SPI_Driver.WriteRegs
+FPU64_SPI_Driver.ReadByte
+FPU64_SPI_Driver.ReadReg
+FPU64_SPI_Driver.ReadStr
+FPU64_SPI_Driver.ReadRegs
+---------------
+   22 methods removed
+    0 objects removed
+  360 bytes saved
+--------------------------

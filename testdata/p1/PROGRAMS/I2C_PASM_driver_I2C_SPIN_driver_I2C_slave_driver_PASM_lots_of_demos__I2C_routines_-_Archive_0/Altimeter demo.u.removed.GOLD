@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+I2C Spin driver v1.3.write
+I2C Spin driver v1.3.write_page
+I2C Spin driver v1.3.read
+I2C Spin driver v1.3.read_next
+I2C Spin driver v1.3.read_words
+I2C Spin driver v1.3.arbitrary
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Dec
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+---------------
+   11 methods removed
+    0 objects removed
+  420 bytes saved
+--------------------------

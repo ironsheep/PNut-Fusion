@@ -1,0 +1,4 @@
+top.spin(5:17) : error : Expected end of line
+Line:
+        nop     1
+Offending Item: 1

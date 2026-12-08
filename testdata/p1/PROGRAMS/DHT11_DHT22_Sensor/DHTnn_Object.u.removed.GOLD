@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Objects:
+FloatMath
+Unused Methods:
+DHTnn_Object.Stop
+DHTnn_Object.DHTnn_Read
+DHTnn_Object.MeasurementStart
+---------------
+    3 methods removed
+    1 objects removed
+  912 bytes saved
+--------------------------

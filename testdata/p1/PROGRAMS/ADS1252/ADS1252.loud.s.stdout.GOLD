@@ -1,0 +1,6 @@
+PARAM, Start, cPinx, 0, 0
+PARAM, Start, dPinx, 0, 1
+PARAM, Start, sPinx, 0, 2
+PUB, Start, 0, 3
+PUB, Stop, 1, 0
+PUB, sample, 2, 0

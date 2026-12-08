@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+sdspiasm.start
+sdspiasm.readblock
+sdspiasm.writeblock
+sdspiasm.send
+sdspiasm.checktime
+sdspiasm.read
+sdspiasm.readresp
+sdspiasm.busy
+sdspiasm.cmd
+sdspiasm.endcmd
+---------------
+   10 methods removed
+    0 objects removed
+  360 bytes saved
+--------------------------

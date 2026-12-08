@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+ADC_INPUT_DRIVER.start_pointed
+ADC_INPUT_DRIVER.resetmax
+ADC_INPUT_DRIVER.resetmin
+ADC_INPUT_DRIVER.average
+ADC_INPUT_example.Pointed_example
+---------------
+    9 methods removed
+    0 objects removed
+  848 bytes saved
+--------------------------

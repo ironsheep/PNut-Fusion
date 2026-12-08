@@ -1,0 +1,23 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, isEnabled, 1
+PARAM, Start, numPins, 0, 0
+PARAM, Start, startPin, 0, 1
+PARAM, Start, enabled, 0, 2
+PUB, Start, 0, 3
+PUB, GetNumLeds, 1, 0
+PUB, Stop, 2, 0
+PUB, Enable, 3, 0
+PUB, Disable, 4, 0
+PARAM, LedOn, theLed, 5, 0
+PUB, LedOn, 5, 1
+PARAM, LedOff, theLed, 6, 0
+PUB, LedOff, 6, 1
+PARAM, BlinkLed, theLed, 7, 0
+PUB, BlinkLed, 7, 1
+PARAM, StopBlinking, theLed, 8, 0
+PUB, StopBlinking, 8, 1
+PUB, BlinkAll, 9, 0
+PUB, StopBlinkingAll, 10, 0
+PARAM, SetBlinkCycles, numCycles, 11, 0
+PUB, SetBlinkCycles, 11, 1

@@ -1,0 +1,10 @@
+PARAM, init, rxPin, 0, 0
+PARAM, init, txPin, 0, 1
+PARAM, init, baud, 0, 2
+PUB, init, 0, 3
+PUB, finalize, 1, 0
+PUB, rx, 2, 0
+PARAM, tx, txByte, 3, 0
+PUB, tx, 3, 1
+PARAM, str, strAddr, 4, 0
+PUB, str, 4, 1

@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+fullDuplexSerial4port.AddPort
+fullDuplexSerial4port.Start
+fullDuplexSerial4port.getCogID
+fullDuplexSerial4port.rxflush
+fullDuplexSerial4port.rxHowFull
+fullDuplexSerial4port.rxcheck
+fullDuplexSerial4port.rxtime
+fullDuplexSerial4port.rx
+fullDuplexSerial4port.tx
+fullDuplexSerial4port.txflush
+fullDuplexSerial4port.str
+fullDuplexSerial4port.strn
+---------------
+   12 methods removed
+    0 objects removed
+  640 bytes saved
+--------------------------

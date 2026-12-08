@@ -1,0 +1,11 @@
+CON, FREQ_IR, 2066953
+CON, CTRMODE, 26
+CON, SENSOR_A, 65280
+CON, SENSOR_B, 255
+PARAM, Init, a, 0, 0
+PARAM, Init, b, 0, 1
+PARAM, Init, c, 0, 2
+PARAM, Init, d, 0, 3
+PUB, Init, 0, 4
+PUB, Stop, 1, 0
+PUB, Detect, 2, 0

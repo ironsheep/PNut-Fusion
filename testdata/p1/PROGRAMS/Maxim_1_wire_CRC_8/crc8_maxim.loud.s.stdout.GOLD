@@ -1,0 +1,3 @@
+PARAM, crc8_maxim, array, 0, 0
+PARAM, crc8_maxim, numchar, 0, 1
+PUB, crc8_maxim, 0, 2

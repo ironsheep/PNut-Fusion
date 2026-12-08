@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Cannot compute square root of negative floating-point number
+Line:
+  a = ^^ -1.0
+Offending Item: ^^

@@ -1,0 +1,4 @@
+top.spin(1:7) : error : Expected "=" "[" "," or end of line
+Line:
+ utf16 test
+Offending Item: test

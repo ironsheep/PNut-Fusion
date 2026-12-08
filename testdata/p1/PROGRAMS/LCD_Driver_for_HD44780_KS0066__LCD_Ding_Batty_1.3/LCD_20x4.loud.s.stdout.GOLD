@@ -1,0 +1,55 @@
+CON, NumLines, 4
+CON, NumCols, 20
+CON, Line0Col0Addr, 0
+CON, Line1Col0Addr, 64
+CON, Line2Col0Addr, 20
+CON, Line3Col0Addr, 84
+CON, CharsInOneLine, 40
+CON, LF, 10
+PARAM, Init, Epin, 0, 0
+PARAM, Init, RSpin, 0, 1
+PARAM, Init, RWpin, 0, 2
+PARAM, Init, DBHighPin, 0, 3
+PARAM, Init, DBLowPin, 0, 4
+PUB, Init, 0, 5
+PARAM, RawSetPos, addr, 1, 0
+PUB, RawSetPos, 1, 1
+PARAM, RawWriteChr, chr, 2, 0
+PUB, RawWriteChr, 2, 1
+PARAM, RawWriteStr, str, 3, 0
+PUB, RawWriteStr, 3, 1
+PUB, RawReadData, 4, 0
+PUB, Clear, 5, 0
+PARAM, GetPos, adr, 6, 0
+PUB, GetPos, 6, 1
+PARAM, SetPos, pos, 7, 0
+PUB, SetPos, 7, 1
+PARAM, SetRowCol, line, 8, 0
+PARAM, SetRowCol, col, 8, 1
+PUB, SetRowCol, 8, 2
+PARAM, PrintChr, chr, 9, 0
+PUB, PrintChr, 9, 1
+PARAM, PrintStr, str, 10, 0
+PUB, PrintStr, 10, 1
+PUB, Newline, 11, 0
+PUB, Home, 12, 0
+PUB, GetDisplayAddr, 13, 0
+PARAM, usDelay, us, 14, 0
+PUB, usDelay, 14, 1
+PUB, CursorOff, 15, 0
+PUB, CursorBlink, 16, 0
+PUB, CursorSteady, 17, 0
+PUB, DisplayOff, 18, 0
+PUB, DisplayOn, 19, 0
+PUB, ShiftCursorLeft, 20, 0
+PUB, ShiftCursorRight, 21, 0
+PUB, ShiftDisplayLeft, 22, 0
+PUB, ShiftDisplayRight, 23, 0
+PARAM, WriteCharGen, index, 24, 0
+PARAM, WriteCharGen, pRows, 24, 1
+PUB, WriteCharGen, 24, 2
+PARAM, WriteCharGenCnt, index, 25, 0
+PARAM, WriteCharGenCnt, line, 25, 1
+PARAM, WriteCharGenCnt, pRows, 25, 2
+PARAM, WriteCharGenCnt, len, 25, 3
+PUB, WriteCharGenCnt, 25, 4

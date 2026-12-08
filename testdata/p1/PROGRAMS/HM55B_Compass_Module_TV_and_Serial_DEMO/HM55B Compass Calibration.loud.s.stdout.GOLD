@@ -1,0 +1,4 @@
+PARAM, Correct, RawHeading, 0, 0
+PUB, Correct, 0, 1
+PARAM, DetectRange, RAW_Deg, 1, 0
+PUB, DetectRange, 1, 1

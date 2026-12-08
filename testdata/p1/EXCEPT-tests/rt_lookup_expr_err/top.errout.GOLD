@@ -1,0 +1,4 @@
+top.spin(4:15) : error : Expected an expression term
+Line:
+  x := lookup()
+Offending Item: )

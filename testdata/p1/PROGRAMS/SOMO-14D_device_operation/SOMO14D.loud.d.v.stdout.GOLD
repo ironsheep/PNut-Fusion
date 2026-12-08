@@ -1,0 +1,189 @@
+Compiling...
+SOMO14D.spin
+Done.
+Program size is 288 bytes
+TYPE: 43   VALUE: 0000FFFE (00000000)   NAME: CMD_PLAY_PAUSE
+TYPE: 43   VALUE: 0000FFFF (00000000)   NAME: CMD_STOP
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: RESET_WRITE_DELAY_MS
+TYPE: 43   VALUE: 0000012C (00000000)   NAME: RESET_IDLE_DELAY_MS
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: START_BIT_DELAY_MS
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: STOP_BIT_DELAY_MS
+TYPE: 43   VALUE: 00000064 (00000000)   NAME: BIT_CLK_HIGH_DELAY_US
+TYPE: 43   VALUE: 00000064 (00000000)   NAME: BIT_CLK_LOW_DELAY_US
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: GETBUSY
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: RESETDEVICE
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETVOLUME
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: PLAYAUDIOFILE
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: PLAYPAUSETOGGLE
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000108 (00000005)   NAME: WRITE
+TYPE: 53   VALUE: 00000009 (00000005)   NAME: STARTBIT
+TYPE: 53   VALUE: 0000010A (00000005)   NAME: DATABIT
+TYPE: 53   VALUE: 0000000B (00000005)   NAME: STOPBIT
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: BUSY
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: DATA
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: CLK
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: RESET
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUSYPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATAPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CLKPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: RESETPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUSYSTATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LEVEL0TO7
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NUMBER0TO511
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD16BITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BITVALUE
+
+Distilled longs: 0
+
+OBJ bytes: 524
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 10 01 10 01 0C 00 30 00 00 00 60 00 04 00   ........0...`...
+0010- 66 00 00 00 8C 00 00 00 95 00 00 00 9A 00 00 00   f...............
+0020- A1 00 00 00 A7 00 00 00 D6 00 00 00 E9 00 00 00   ................
+0030- 02 01 00 00 64 89 00 68 89 01 6C 89 02 70 89 03   ....d..h..l..p..
+0040- 88 00 3D D6 18 88 01 3D D6 1C 36 88 03 3D B4 88   ..=....=..6..=..
+0050- 02 3D D6 1C 36 88 02 3D B4 88 03 3D D6 1C 01 37   .=..6..=...=...7
+0060- 22 05 04 32 88 00 3D 92 61 32 35 88 03 3D B4 35   "..2..=.a25..=.5
+0070- C0 39 03 E8 F6 38 05 F4 3F 91 EC 23 36 88 03 3D   .9...8..?..#6..=
+0080- B4 35 C0 39 03 E8 F6 39 01 2C F4 3F 91 EC 23 32   .5.9...9.,.?..#2
+0090- 01 39 FF F0 64 EC 05 08 32 01 64 05 08 32 01 39   .9..d...2.d..2.9
+00A0- FF FE 05 08 32 01 37 2F 05 08 32 37 03 66 4F 01   ....2.7/..27.fO.
+00B0- 05 09 37 23 08 1C 01 64 05 0A 35 88 02 3D B4 35   ..7#...d..5..=.5
+00C0- C0 3A 0F 42 40 F6 38 64 F4 3F 91 EC 23 36 66 42   .:.B@.8d.?..#6fB
+00D0- 09 64 01 64 05 0A 01 05 0B 32 35 88 02 3D B4 35   .d.d.....25..=.5
+00E0- C0 39 03 E8 F6 37 00 F4 3F 91 EC 23 32 64 88 01   .9...7..?..#2d..
+00F0- 3D B4 36 88 02 3D B4 35 C0 3A 0F 42 40 F6 38 64   =.6..=.5.:.B@.8d
+0100- F4 3F 91 EC 23 32 35 C0 39 03 E8 F6 37 00 F4 3F   .?..#25.9...7..?
+0110- 91 EC 23 32 9B 43 4D 44 5F 50 4C 41 59 5F 50 41   ..#2.CMD_PLAY_PA
+0120- 55 53 45 10 FE FF 00 00 43 4D 44 5F 53 54 4F 50   USE.....CMD_STOP
+0130- 10 FF FF 00 00 52 45 53 45 54 5F 57 52 49 54 45   .....RESET_WRITE
+0140- 5F 44 45 4C 41 59 5F 4D 53 10 05 00 00 00 52 45   _DELAY_MS.....RE
+0150- 53 45 54 5F 49 44 4C 45 5F 44 45 4C 41 59 5F 4D   SET_IDLE_DELAY_M
+0160- 53 10 2C 01 00 00 53 54 41 52 54 5F 42 49 54 5F   S.,...START_BIT_
+0170- 44 45 4C 41 59 5F 4D 53 10 02 00 00 00 53 54 4F   DELAY_MS.....STO
+0180- 50 5F 42 49 54 5F 44 45 4C 41 59 5F 4D 53 10 02   P_BIT_DELAY_MS..
+0190- 00 00 00 42 49 54 5F 43 4C 4B 5F 48 49 47 48 5F   ...BIT_CLK_HIGH_
+01A0- 44 45 4C 41 59 5F 55 53 10 64 00 00 00 42 49 54   DELAY_US.d...BIT
+01B0- 5F 43 4C 4B 5F 4C 4F 57 5F 44 45 4C 41 59 5F 55   _CLK_LOW_DELAY_U
+01C0- 53 10 64 00 00 00 49 4E 49 54 04 47 45 54 42 55   S.d...INIT.GETBU
+01D0- 53 59 00 52 45 53 45 54 44 45 56 49 43 45 00 53   SY.RESETDEVICE.S
+01E0- 45 54 56 4F 4C 55 4D 45 01 50 4C 41 59 41 55 44   ETVOLUME.PLAYAUD
+01F0- 49 4F 46 49 4C 45 01 50 4C 41 59 50 41 55 53 45   IOFILE.PLAYPAUSE
+0200- 54 4F 47 47 4C 45 00 53 54 4F 50 00               TOGGLE.STOP.
+***************************************
+*        SOMO14D Object V1.0          *
+* Author:  Gary Campbell              *
+* Copyright (c) 2012 Gary Campbell    *
+* See end of file for terms of use.   *    
+* Started: 06-26-2012                 *
+***************************************
+
+Interface to 4dsystems SOMO-14D Embedded Audio Module.
+See www.4dsystems.com.au for details.
+The SOMO-14D is a tiny Audio-Sound module that
+can play back pre-stored audio files such as voice
+and music from a micro-SD memory card. The
+module supports 4-bit ADPCM audio files with
+sample rates from 6Khz up to 32Khz. By using the
+freely available software tool, any WAVE(.wav) or
+MP3(.mp3) file can be easily converted to the
+ADPCM(.ad4) format which can then be can be
+saved to a micro-SD memory card.
+
+Propeller operates SOMO-14D in SERIAL MODE.
+The SERIAL-MODE provides a simple 2-wire
+interface to any micro-controller. The host micro
+communicates with the module via the DATA and
+CLK lines.
+All commands are composed of single word (16
+bit) data that must be clocked into the module in
+a serial fashion (most significant bit first). The
+clock rate is approximately 5Khz
+
+Connection To Propeller is 4 pins...
+          
+        Ÿ
+        ‘ Propeller‘
+   Ÿ”P0(BUSY)  ‘      
+   ‘Ÿ”P1(DATA)  ‘       2GB microSD card
+   ‘‘Ÿ”P2(CLK)   ‘       formatted FAT16
+   ‘‘‘Ÿ”P3(RESET) ‘    
+   ‘‘‘‘ œ  
+   ‘‘‘
+   ‘‘‘  Ÿ  ‘
+   ‘‘‘  ”Ÿ •’»Optional AUDIO Out
+   ‘‘‘  ”‘     ‘•  ‘
+   ‘‘”‘     ‘•’»Speaker 8/16/32 Ohm 
+   ‘”‘     ‘•’œ        0.25W
+   ™”œ•œ
+   ‘    ” SOMO  •
+   ‘    ”  14D  •  VCC (3.3v nominal)
+   ‘    œ ‘   
+   ¦¨½¾  Ÿ«šœ
+       470      + 220uF/16V
+        
+--------------------------REVISION HISTORY--------------------------
+ v1.1 - Updated mm/dd/yyyy to change ...bla, bla, bla
+ 
+
+Object "SOMO14D" Interface:
+
+PUB  Init(BUSYPin, DATAPin, CLKPin, RESETPin)
+PUB  GetBusy
+PUB  ResetDevice
+PUB  SetVolume(LEVEL0TO7)
+PUB  PlayAudioFile(NUMBER0TO511)
+PUB  PlayPauseToggle
+PUB  Stop
+
+Program:  68 Longs
+Variable: 1 Longs
+
+_____________________________________________
+PUB  Init(BUSYPin, DATAPin, CLKPin, RESETPin)
+
+
+____________
+PUB  GetBusy
+
+
+________________
+PUB  ResetDevice
+
+  RESET  †††…‚†††††††† 5 mSec LOW / 300 mSec HIGH  
+_________________________
+PUB  SetVolume(LEVEL0TO7)
+
+
+________________________________
+PUB  PlayAudioFile(NUMBER0TO511)
+
+
+____________________
+PUB  PlayPauseToggle
+
+
+_________
+PUB  Stop
+
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

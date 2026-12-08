@@ -1,0 +1,27 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+Serial.Stop
+Serial.RxCheck
+Serial.RxFlush
+Serial.Rx
+Serial.RxTime
+Serial.hex
+Serial.bin
+Serial.SetDelimiter
+Serial.rxDec
+Serial.rxDecTime
+Serial.rxHex
+Serial.rxHexTime
+Serial.RxStr
+Serial.RxStrTime
+Serial.IntOfString
+Serial.FracOfString
+---------------
+   20 methods removed
+    0 objects removed
+ 1164 bytes saved
+--------------------------

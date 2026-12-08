@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, button, 1
+CON, peizo, 0
+CON, lcd_base_pin, 8
+CON, increment_menu, 80000000
+CON, timeout, 1000000
+PUB, main, 0, 0

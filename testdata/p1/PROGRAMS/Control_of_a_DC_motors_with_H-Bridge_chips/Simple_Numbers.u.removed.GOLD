@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+Simple_Numbers.decf
+Simple_Numbers.hex
+Simple_Numbers.ihex
+Simple_Numbers.bin
+Simple_Numbers.ibin
+---------------
+    5 methods removed
+    0 objects removed
+  296 bytes saved
+--------------------------

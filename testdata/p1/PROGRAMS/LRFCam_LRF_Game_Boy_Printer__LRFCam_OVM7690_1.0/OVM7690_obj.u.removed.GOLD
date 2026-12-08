@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Objects:
+LRF_con
+OVM7690_fg
+Unused Methods:
+pasm_i2c_driver.Read
+pasm_i2c_driver.ReadPage
+OVM7690_obj.getFrame
+OVM7690_obj.getID
+OVM7690_obj.setRes
+OVM7690_obj.calibrate
+OVM7690_obj.readByte
+---------------
+    7 methods removed
+    2 objects removed
+  908 bytes saved
+--------------------------

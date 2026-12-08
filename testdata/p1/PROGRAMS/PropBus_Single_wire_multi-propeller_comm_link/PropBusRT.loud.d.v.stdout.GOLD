@@ -1,0 +1,275 @@
+Compiling...
+PropBusRT.spin
+Done.
+Program size is 844 bytes
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: MAX_BUFFER_COUNT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: RECEIVE_BUFFER
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: TRANSMIT_BUFFER
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: TRAN_INCR_BUFFER
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: ADDBUFFER
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETBITRATE
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: BDCOUNT
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: COMMAND
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: BDBUFFER
+TYPE: 4A   VALUE: 00000014 (00000000)   NAME: RT_LOOP
+TYPE: 4A   VALUE: 00000028 (00000014)   NAME: L1
+TYPE: 4A   VALUE: 00000054 (00000040)   NAME: L8
+TYPE: 4A   VALUE: 00000058 (00000044)   NAME: L9
+TYPE: 4A   VALUE: 00000058 (00000044)   NAME: L5
+TYPE: 4A   VALUE: 00000068 (00000054)   NAME: RT_LOOP_RET
+TYPE: 4A   VALUE: 0000006C (00000058)   NAME: PROCESS
+TYPE: 4A   VALUE: 00000078 (00000064)   NAME: L10
+TYPE: 4A   VALUE: 000000B0 (0000009c)   NAME: L18
+TYPE: 4A   VALUE: 000000DC (000000c8)   NAME: L21
+TYPE: 4A   VALUE: 000000EC (000000d8)   NAME: L16
+TYPE: 4A   VALUE: 000000F0 (000000dc)   NAME: L23
+TYPE: 4A   VALUE: 00000114 (00000100)   NAME: L13
+TYPE: 4A   VALUE: 00000118 (00000104)   NAME: L11
+TYPE: 4A   VALUE: 00000118 (00000104)   NAME: PROCESS_RET
+TYPE: 4A   VALUE: 0000011C (00000108)   NAME: WAIT_FOR_IDLE
+TYPE: 4A   VALUE: 00000120 (0000010c)   NAME: L28
+TYPE: 4A   VALUE: 0000012C (00000118)   NAME: L31
+TYPE: 4A   VALUE: 0000013C (00000128)   NAME: WAIT_FOR_IDLE_RET
+TYPE: 4A   VALUE: 00000140 (0000012c)   NAME: TRANSMIT
+TYPE: 4A   VALUE: 00000178 (00000164)   NAME: TX01
+TYPE: 4A   VALUE: 00000194 (00000180)   NAME: TX02
+TYPE: 4A   VALUE: 000001A4 (00000190)   NAME: TX03
+TYPE: 4A   VALUE: 000001BC (000001a8)   NAME: TRANSMIT_RET
+TYPE: 4A   VALUE: 000001C0 (000001ac)   NAME: RECEIVE
+TYPE: 4A   VALUE: 000001CC (000001b8)   NAME: RX01
+
+TYPE: 4A   VALUE: 000001E8 (000001d4)   NAME: RX02
+
+TYPE: 4A   VALUE: 000001FC (000001e8)   NAME: RX03
+
+TYPE: 4A   VALUE: 00000214 (00000200)   NAME: RX04
+
+TYPE: 4A   VALUE: 00000220 (0000020c)   NAME: RX05
+
+TYPE: 4A   VALUE: 00000234 (00000220)   NAME: RECEIVE_RET
+TYPE: 4A   VALUE: 00000238 (00000224)   NAME: TRU
+TYPE: 4A   VALUE: 0000023C (00000228)   NAME: FLS
+TYPE: 4A   VALUE: 00000240 (0000022c)   NAME: MATH_ONES
+TYPE: 4A   VALUE: 00000244 (00000230)   NAME: MATH_REAL_MASK
+TYPE: 4A   VALUE: 00000248 (00000234)   NAME: MATH_HALF
+TYPE: 4A   VALUE: 0000024C (00000238)   NAME: MATH_90
+TYPE: 4A   VALUE: 00000250 (0000023c)   NAME: MATH_180
+TYPE: 4A   VALUE: 00000254 (00000240)   NAME: ZERO
+TYPE: 4A   VALUE: 00000258 (00000244)   NAME: BUFFER_PTR
+TYPE: 4A   VALUE: 0000025C (00000248)   NAME: COUNT_PTR
+TYPE: 4A   VALUE: 00000260 (0000024c)   NAME: BIT_TIME
+TYPE: 4A   VALUE: 00000264 (00000250)   NAME: TX_PIN
+TYPE: 4A   VALUE: 00000268 (00000254)   NAME: RX_PIN
+TYPE: 4A   VALUE: 0000026C (00000258)   NAME: OE_PIN
+TYPE: 4A   VALUE: 00000270 (0000025c)   NAME: COMMAND_PTR
+TYPE: 4A   VALUE: 00000274 (00000260)   NAME: BIT_RATE
+TYPE: 4A   VALUE: 00000278 (00000264)   NAME: SEND_FLAG_MASK
+TYPE: 4A   VALUE: 0000027C (00000268)   NAME: TAG_WORD_MASK
+TYPE: 4A   VALUE: 00000280 (0000026c)   NAME: ADDRESS_MASK
+TYPE: 4A   VALUE: 00000284 (00000270)   NAME: WORD_COUNT_MASK
+TYPE: 4A   VALUE: 00000288 (00000274)   NAME: BUFFER_NO_MASK
+TYPE: 4A   VALUE: 0000028C (00000278)   NAME: CONST_1
+TYPE: 4A   VALUE: 00000290 (0000027c)   NAME: CONST_2
+TYPE: 4A   VALUE: 00000294 (00000280)   NAME: CONST_0
+TYPE: 4A   VALUE: 00000298 (00000284)   NAME: CONST_0X007F
+TYPE: 4A   VALUE: 0000029C (00000288)   NAME: CONST_4
+TYPE: 4A   VALUE: 000002A0 (0000028c)   NAME: CONST_24
+TYPE: 4A   VALUE: 000002A4 (00000290)   NAME: CONST_16
+TYPE: 4A   VALUE: 000002A8 (00000294)   NAME: CONST_3
+TYPE: 4B   VALUE: 000002AC (00000298)   NAME: MATH_P1
+TYPE: 4B   VALUE: 000002AC (0000029c)   NAME: MATH_P2
+TYPE: 4B   VALUE: 000002AC (000002a0)   NAME: MATH_R1
+TYPE: 4B   VALUE: 000002AC (000002a4)   NAME: MATH_R2
+TYPE: 4B   VALUE: 000002AC (000002a8)   NAME: MATH_T
+TYPE: 4B   VALUE: 000002AC (000002ac)   NAME: MATH_S
+TYPE: 4B   VALUE: 000002AC (000002b0)   NAME: WAIT_CNTR
+TYPE: 4B   VALUE: 000002AC (000002b4)   NAME: PB_DATA
+TYPE: 4B   VALUE: 000002AC (000002b8)   NAME: HALF_BIT_TIME
+TYPE: 4B   VALUE: 000002AC (000002bc)   NAME: RCVR_BIT_TIME
+TYPE: 4B   VALUE: 000002AC (000002c0)   NAME: RECEIVE_STATUS
+TYPE: 4B   VALUE: 000002AC (000002c4)   NAME: BIT_COUNTER
+TYPE: 4B   VALUE: 000002AC (000002c8)   NAME: T0
+TYPE: 4B   VALUE: 000002AC (000002cc)   NAME: T1
+TYPE: 4B   VALUE: 000002AC (000002d0)   NAME: WAIT_FOR_IDLE_CLOCKS
+TYPE: 4B   VALUE: 000002AC (000002d4)   NAME: RECEIVE_TIMEOUT
+TYPE: 4B   VALUE: 000002AC (000002d8)   NAME: RT_LOOP_T0
+TYPE: 4B   VALUE: 000002AC (000002dc)   NAME: RT_LOOP_T1
+TYPE: 4B   VALUE: 000002AC (000002e0)   NAME: RT_LOOP__0
+TYPE: 4B   VALUE: 000002AC (000002e4)   NAME: PROCESS_I
+TYPE: 4B   VALUE: 000002AC (000002e8)   NAME: PROCESS_J
+TYPE: 4B   VALUE: 000002AC (000002ec)   NAME: PROCESS_P
+TYPE: 4B   VALUE: 000002AC (000002f0)   NAME: PROCESS_ADDRESS
+TYPE: 4B   VALUE: 000002AC (000002f4)   NAME: PROCESS_WORD_COUNT
+TYPE: 4B   VALUE: 000002AC (000002f8)   NAME: PROCESS_BUFFER_ENTRY
+TYPE: 4B   VALUE: 000002AC (000002fc)   NAME: PROCESS__0
+TYPE: 4B   VALUE: 000002AC (00000300)   NAME: PROCESS__1
+TYPE: 4B   VALUE: 000002AC (00000304)   NAME: WAIT_FOR_IDLE__0
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: OEPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CMDADRS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: NUMBER
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ADRS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SEND
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BITRATE
+
+Distilled longs: 0
+
+OBJ bytes: 946
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 2C 00 3C 03 3C 03 05 00 AC 02 00 00 F3 02 00 00   ,.<.<...........
+0010- 02 03 04 00 37 03 00 00 93 5C BD A0 01 5C FD 28   ....7....\...\.(
+0020- AE 5E BD A0 02 5E FD 28 AE 5E BD 80 00 6A FD A0   .^...^.(.^...j..
+0030- 6B 10 FD 5C 00 60 7D 86 11 00 54 5C 00 2E 7D 86   k..\.`}...T\..}.
+0040- 10 00 68 5C AD 70 BD A0 7F 70 FD 66 10 00 68 5C   ..h\.p...p.f..h\
+0050- 97 5A 3D 04 11 00 7C 5C 16 82 FC 5C 93 68 BD A0   .Z=...|\...\.h..
+0060- 04 68 FD 2C 42 94 FC 5C 05 00 7C 5C 00 00 7C 5C   .h.,B..\..|\..|\
+0070- 18 5A FD 2C 91 76 BD A0 92 72 BD 00 BB 7C BD 08   .Z.,.v...r...|..
+0080- 04 76 FD 80 BE 7E BD A0 AD 7E BD 6C 9D 7E BD 62   .v...~...~.l.~.b
+0090- 40 00 54 5C BE 78 BD A0 9B 78 BD 60 BE 7A BD A0   @.T\.x...x.`.z..
+00A0- 9C 7A BD 60 10 7A FD 28 99 7C 3D 62 36 00 68 5C   .z.`.z.(.|=b6.h\
+00B0- BD 74 BD A0 93 58 BD A0 03 58 FD 2C F1 59 BD 80   .t...X...X.,.Y..
+00C0- 00 58 FD F8 BC 5A BD 04 9A 7C 3D 62 32 00 68 5C   .X...Z...|=b2.h\
+00D0- 01 74 7D 86 32 00 54 5C 01 5A FD 80 BC 5A 3D 04   .t}.2.T\.Z...Z=.
+00E0- 02 78 FD 80 4B D4 FC 5C 27 74 FD E4 41 00 7C 5C   .x..K..\'t..A.|\
+00F0- BD 74 BD A0 93 6A BD A0 04 6A FD 2C 6B 10 FD 5C   .t...j...j.,k..\
+0100- 00 60 7D 86 41 00 54 5C BC 5A 3D 04 02 78 FD 80   .`}.A.T\.Z=..x..
+0110- 37 74 FD E4 41 00 7C 5C 19 72 FD E4 00 00 7C 5C   7t..A.|\.r....|\
+0120- F1 65 BD A0 F2 2B 3D 62 46 00 54 5C F1 65 BD A0   .e...+=bF.T\.e..
+0130- F1 67 BD A0 B2 66 BD 84 B4 66 3D 87 43 00 70 5C   .g...f...f=.C.p\
+0140- 00 00 7C 5C 01 5A FD 2C 00 5A 7D 65 01 5A CD 68   ..|\.Z.,.Z}e.Z.h
+0150- 0F 5A FD 2C 94 E8 BF 68 94 EC BF 68 96 EC BF 68   .Z.,...h...h...h
+0160- 96 E8 BF 68 F1 59 BD A0 94 E8 BF 64 93 58 BD 80   ...h.Y.....d.X..
+0170- 93 58 BD F8 94 E8 BF 68 11 62 FD A0 01 5A FD 25   .X.....h.b...Z.%
+0180- 60 00 70 5C AE 58 BD F8 94 E8 BF 64 AE 58 BD F8   `.p\.X.....d.X..
+0190- 94 E8 BF 68 64 00 7C 5C AE 58 BD F8 94 E8 BF 68   ...hd.|\.X.....h
+01A0- AE 58 BD F8 94 E8 BF 64 59 62 FD E4 AE 58 BD F8   .X.....dYb...X..
+01B0- 01 5A FD 28 94 E8 BF 68 94 EC BF 64 96 E8 BF 64   .Z.(...h...d...d
+01C0- 00 00 7C 5C 01 60 FD A0 00 5A FD A0 11 62 FD A0   ..|\.`...Z...b..
+01D0- F2 2B 3D 61 6E 6A F1 E4 88 00 70 5C 95 2A 3D F0   .+=anj....p\.*=.
+01E0- F1 59 BD A0 AF 58 BD 80 AE 58 BD 80 01 5A FD 2C   .Y...X...X...Z.,
+01F0- 00 58 FD F8 F2 2B 3D 62 80 00 68 5C 01 5A FD 68   .X...+=b..h\.Z.h
+0200- F2 2B 3D 61 7A 6A F1 E4 F1 59 BD A0 88 00 70 5C   .+=azj...Y....p\
+0210- AF 58 BD 80 83 00 7C 5C 95 2A 3D F0 F1 59 BD A0   .X....|\.*=..Y..
+0220- AF 58 BD 80 75 62 FD E4 00 58 FD F8 00 5A 7D 65   .X..ub...X...Z}e
+0230- 00 60 F1 A0 01 5A FD 28 00 00 7C 5C 01 00 00 00   .`...Z.(..|\....
+0240- 00 00 00 00 FF FF FF FF FF FF 00 00 00 80 00 00   ................
+0250- 00 00 80 00 00 00 00 01 00 00 00 00 00 00 00 00   ................
+0260- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0270- 00 00 00 00 00 00 00 00 40 42 0F 00 00 00 00 80   ........@B......
+0280- 00 00 80 00 FE 7F 00 00 00 00 7F 00 00 00 00 7F   ................
+0290- 01 00 00 00 02 00 00 00 00 00 00 00 7F 00 00 00   ................
+02A0- 04 00 00 00 18 00 00 00 10 00 00 00 03 00 00 00   ................
+02B0- 01 05 02 36 64 E3 C5 82 64 36 68 E3 C5 82 68 6C   ...6d...d6h...hl
+02C0- 35 FE 0A 06 36 6C E3 C5 82 6C 43 C5 82 58 8B 2B   5...6l...lC..X.+
+02D0- C5 82 5C 70 C5 82 70 C4 82 74 35 FA 0A 0B 35 C0   ..\p..p..t5...5.
+02E0- C4 82 74 F6 C5 82 60 04 04 35 C5 82 60 34 C7 14   ..t...`..5..`4..
+02F0- 35 28 36 EC 89 2A 32 88 2A 35 FA 0A 05 88 2A 36   5(6..*2.*5....*6
+0300- ED 21 35 89 2A 32 88 2B 38 0A FC 0A 02 36 33 68   .!5.*2.+8....63h
+0310- 6C 37 03 E3 EA 64 38 18 E3 EA 75 70 35 FB 0A 05   l7...d8...up5...
+0320- 74 37 1E EA 75 70 37 00 FC 0A 05 74 37 16 EA 75   t7..up7....t7..u
+0330- 74 88 2B D9 00 8A 2B 2A 35 33 32 64 C5 82 74 32   t.+...+*532d..t2
+0340- A7 4D 41 58 5F 42 55 46 46 45 52 5F 43 4F 55 4E   .MAX_BUFFER_COUN
+0350- 54 10 0A 00 00 00 52 45 43 45 49 56 45 5F 42 55   T.....RECEIVE_BU
+0360- 46 46 45 52 10 00 00 00 00 54 52 41 4E 53 4D 49   FFER.....TRANSMI
+0370- 54 5F 42 55 46 46 45 52 10 01 00 00 00 54 52 41   T_BUFFER.....TRA
+0380- 4E 5F 49 4E 43 52 5F 42 55 46 46 45 52 10 02 00   N_INCR_BUFFER...
+0390- 00 00 53 54 41 52 54 04 53 54 4F 50 00 41 44 44   ..START.STOP.ADD
+03A0- 42 55 46 46 45 52 04 53 45 54 42 49 54 52 41 54   BUFFER.SETBITRAT
+03B0- 45 01                                             E.
+  Prop Bus, Remote Terminal
+  File: PropBusRT.spin
+  Version: 3.0
+  Copyright (c) 2014 Mike Christle
+
+  See PropBusBC file for complete documentation.
+
+Object "PropBusRT" Interface:
+
+PUB  Start(TXPin, RXPin, OEPin, CmdAdrs)
+PUB  Stop
+PUB  AddBuffer(Number, Adrs, Count, Send)
+PUB  SetBitRate(BitRate)
+
+Program:  207 Longs
+Variable: 11 Longs
+
+________________________________________
+PUB  Start(TXPin, RXPin, OEPin, CmdAdrs)
+
+  Starts the RT.
+
+  TXPin:  The port number of the Transmit pin.
+
+  RXPin:  The port number of the Receive pin.
+
+  OEPin:  The port number of the Output Enable pin.
+          Set to -1 if not used.
+
+  CmdAdrs:  The local address of a word to receive asyncronous 
+            commands. Set to zero if asyncronous commands are 
+            needed.
+
+_________
+PUB  Stop
+
+  Will stop and reset the RT.
+
+_________________________________________
+PUB  AddBuffer(Number, Adrs, Count, Send)
+
+  Defines the buffers that this chip is sending or recieving.
+  This should be called before the BC starts cycling.
+
+  Number: The buffer number. Each buffer in the system must have
+          a unique buffer number from 1 to 255. Buffer numbers
+          should be consecutive starting at 1. If they are not the
+          bus will still work, but you are wasting bandwidth.
+
+  Adrs:   The local address of the start of the buffer.
+
+  Count:  The number of 16 bit words in the buffer. Range 1 to 63.
+
+  Send:   RECEIVE_BUFFER   = This chip receives this buffer.
+          TRANSMIT_BUFFER  = This chip own and sends this buffer.
+          TRAN_INCR_BUFFER = This chip own and sends this buffer, 
+                             and the last word inthe buffer is 
+                             incremented every time the buffer is 
+                             transmitted.
+
+________________________
+PUB  SetBitRate(BitRate)
+
+  Sets the bit rate for the bus. Must be called before
+  calling Start. All devices on the bus must have the
+  same bit rate. Default is 1 MBit.
+
+  BitRate:  Bit Rate in bits per second
+Ÿž
+‘                           TERMS OF USE: MIT License                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this  ‘
+‘software and associated documentation files (the "Software"), to deal in the Software ‘ 
+‘without restriction, including without limitation the rights to use, copy, modify,    ‘
+‘merge, publish, distribute, sublicense, and/or sell copies of the Software, and to    ‘
+‘permit persons to whom the Software is furnished to do so, subject to the following   ‘
+‘conditions:                                                                           ‘                                            ‘
+‘                                                                                      ‘                                               ‘
+‘The above copyright notice and this permission notice shall be included in all copies ‘
+‘or substantial portions of the Software.                                              ‘
+‘                                                                                      ‘                                                ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,   ‘
+‘INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A         ‘
+‘PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT    ‘
+‘HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION     ‘
+‘OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE        ‘
+‘SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                ‘
+œ

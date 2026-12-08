@@ -1,0 +1,111 @@
+Compiling...
+stringoutput_external_buffer.spin
+Done.
+Program size is 300 bytes
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: ZAP
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: REMAINING
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: BUF
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: BIN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: BUFPTR
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: BUFADDR
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: BUFSIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUFFERADDRESS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BUFFERSIZE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: HOW
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+
+Distilled longs: 0
+
+OBJ bytes: 331
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 1C 01 1C 01 0A 00 28 00 00 00 3D 00 00 00   ........(...=...
+0010- 4D 00 00 00 56 00 00 00 5B 00 00 00 5E 00 00 00   M...V...[...^...
+0020- 7A 00 08 00 D0 00 00 00 FD 00 00 00 42 18 64 45   z...........B.dE
+0030- 68 35 F9 0A 05 64 16 49 04 02 68 49 01 35 05 03   h5...d.I..hI.5..
+0040- 32 40 48 FE 0A 02 34 33 64 44 42 AE EC 81 35 33   2@H...43dDB...53
+0050- 32 44 64 48 18 42 18 35 33 32 48 40 ED 33 32 44   2DdH.B.532H@.32D
+0060- 33 32 64 16 61 64 80 35 FC 0A 01 32 60 08 0C 00   32d.ad.5...2`...
+0070- 66 AE 80 05 02 0A 02 34 33 09 74 35 33 32 64 37   f......43.t532d7
+0080- 1E FC 6D 64 35 F9 0A 0A 64 6C EC E9 65 01 38 2D   ..md5...dl..e.8-
+0090- 05 02 3B 3B 9A CA 00 69 38 0A 08 35 64 68 FE 0A   ..;;...i8..5dh..
+00A0- 1A 00 64 68 F6 38 30 EC 6C 68 36 FC F4 EC 05 02   ..dh.80.lh6.....
+00B0- 0A 02 34 33 68 66 57 62 1C 04 10 60 68 36 FC F2   ..43hfWb...`h6..
+00C0- 0A 09 00 38 30 05 02 0A 02 34 33 38 0A 6A 56 09   ...80....438.jV.
+00D0- 4B 35 33 32 37 02 68 ED 37 00 E3 66 43 68 08 1E   K5327.h.7..fCh..
+00E0- 00 35 38 F2 37 01 66 C1 37 23 E8 38 30 38 39 12   .58.7.f.7#.8089.
+00F0- 38 41 38 46 12 0F 05 02 0A 02 34 33 09 62 35 33   8A8F......43.b53
+0100- 32 37 04 68 ED 66 43 68 08 11 00 36 66 C1 36 E8   27.h.fCh...6f.6.
+0110- 38 30 EC 05 02 0A 02 34 33 09 6F 35 33 32 00 00   80.....43.o532..
+0120- 2F 49 4E 49 54 02 54 58 01 5A 41 50 01 52 45 4D   /INIT.TX.ZAP.REM
+0130- 41 49 4E 49 4E 47 00 42 55 46 00 53 54 52 01 44   AINING.BUF.STR.D
+0140- 45 43 01 48 45 58 02 42 49 4E 02                  EC.HEX.BIN.
+Object "stringoutput_external_buffer" Interface:
+
+PUB  init(BufferAddress, BufferSize)
+PUB  tx(txbyte)
+PUB  zap(how)
+PUB  remaining
+PUB  buf
+PUB  str(stringptr)
+PUB  dec(value)
+PUB  hex(value, digits)
+PUB  bin(value, digits)
+
+Program:  71 Longs
+Variable: 3 Longs
+
+____________________________________
+PUB  init(BufferAddress, BufferSize)
+
+
+_______________
+PUB  tx(txbyte)
+
+
+_____________
+PUB  zap(how)
+
+
+______________
+PUB  remaining
+
+
+________
+PUB  buf
+
+
+___________________
+PUB  str(stringptr)
+
+ Send string
+
+_______________
+PUB  dec(value)
+
+ Print a decimal number
+
+_______________________
+PUB  hex(value, digits)
+
+ Print a hexadecimal number
+
+_______________________
+PUB  bin(value, digits)
+
+ Print a binary number

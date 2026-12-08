@@ -1,0 +1,4 @@
+top.spin(2:21) : error : Expected end of line
+Line:
+  PRECOMPILE "pre1" `
+Offending Item: `

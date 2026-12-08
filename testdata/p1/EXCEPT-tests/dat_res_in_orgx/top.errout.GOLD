@@ -1,0 +1,4 @@
+top.spin(6:9) : error : RES is not allowed in ORGX mode
+Line:
+a       res     1
+Offending Item: res

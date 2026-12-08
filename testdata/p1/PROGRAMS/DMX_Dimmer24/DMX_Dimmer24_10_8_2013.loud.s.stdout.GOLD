@@ -1,0 +1,28 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, CLK_FREQ, 80000000
+CON, MS_001, 80000
+CON, UNIT_ADDR, 1
+CON, nbr_chans, 24
+CON, NumOfDimmers, 224
+CON, DMXrx, 0
+CON, DMXrxLED, 27
+CON, CHANNELS, 24
+CON, LAST_CH, 24
+CON, zerocrosspin, 26
+CON, firstchanpin, 1
+PUB, Main, 0, 0
+PARAM, start, ch0, 1, 0
+PUB, start, 1, 1
+PARAM, startx, ch0, 2, 0
+PUB, startx, 2, 1
+PUB, stop, 3, 0
+PARAM, set, ch, 4, 0
+PARAM, set, level, 4, 1
+PUB, set, 4, 2
+PARAM, set_all, level, 5, 0
+PUB, set_all, 5, 1
+PARAM, high, ch, 6, 0
+PUB, high, 6, 1
+PUB, address, 7, 0
+PUB, hc_ticks, 8, 0

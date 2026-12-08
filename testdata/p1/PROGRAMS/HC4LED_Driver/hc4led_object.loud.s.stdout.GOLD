@@ -1,0 +1,30 @@
+CON, ascii, 1
+CON, binary, 2
+PARAM, scroll, m1, 0, 0
+PARAM, scroll, m2, 0, 1
+PARAM, scroll, clkpin, 0, 2
+PARAM, scroll, datpin, 0, 3
+PARAM, scroll, textaddr, 0, 4
+PARAM, scroll, repeatnum, 0, 5
+PARAM, scroll, len, 0, 6
+PARAM, scroll, delay, 0, 7
+PUB, scroll, 0, 8
+PARAM, disptext, clkpin, 1, 0
+PARAM, disptext, datpin, 1, 1
+PARAM, disptext, textaddr, 1, 2
+PUB, disptext, 1, 3
+PARAM, dispnum, clkpin, 2, 0
+PARAM, dispnum, datpin, 2, 1
+PARAM, dispnum, num, 2, 2
+PARAM, dispnum, zeros, 2, 3
+PUB, dispnum, 2, 4
+PARAM, dispsegments, clkpin, 3, 0
+PARAM, dispsegments, datpin, 3, 1
+PARAM, dispsegments, d1, 3, 2
+PARAM, dispsegments, d2, 3, 3
+PARAM, dispsegments, d3, 3, 4
+PARAM, dispsegments, d4, 3, 5
+PUB, dispsegments, 3, 6
+PARAM, isDone, id, 4, 0
+PUB, isDone, 4, 1
+PUB, stop, 5, 0

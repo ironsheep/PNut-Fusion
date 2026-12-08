@@ -1,0 +1,103 @@
+CON, bootAddr, 7340032
+CON, vBase, 8
+PARAM, start, ioControl, 0, 0
+PUB, start, 0, 1
+PARAM, winSetVideo, cog1, 1, 0
+PARAM, winSetVideo, cog2, 1, 1
+PUB, winSetVideo, 1, 2
+PARAM, winStart, CS, 2, 0
+PARAM, winStart, Clk, 2, 1
+PARAM, winStart, DIO, 2, 2
+PARAM, winStart, DO, 2, 3
+PARAM, winStart, CS0, 2, 4
+PARAM, winStart, CS1, 2, 5
+PUB, winStart, 2, 6
+PUB, winStop, 3, 0
+PUB, stop, 4, 0
+PARAM, initEEPROM, address, 5, 0
+PUB, initEEPROM, 5, 1
+PARAM, bootEEPROM, address, 6, 0
+PUB, bootEEPROM, 6, 1
+PARAM, readEEPROM, address, 7, 0
+PARAM, readEEPROM, bufAdr, 7, 1
+PARAM, readEEPROM, size, 7, 2
+PUB, readEEPROM, 7, 3
+PARAM, writeEEPROM, address, 8, 0
+PARAM, writeEEPROM, bufAdr, 8, 1
+PARAM, writeEEPROM, size, 8, 2
+PUB, writeEEPROM, 8, 3
+PARAM, checkPresence, address, 9, 0
+PUB, checkPresence, 9, 1
+PARAM, writeWait, address, 10, 0
+PUB, writeWait, 10, 1
+PARAM, initSDCard, DO, 11, 0
+PARAM, initSDCard, Clk, 11, 1
+PARAM, initSDCard, DI, 11, 2
+PARAM, initSDCard, CS, 11, 3
+PUB, initSDCard, 11, 4
+PUB, stopSDCard, 12, 0
+PARAM, bootSDCard, address, 13, 0
+PARAM, bootSDCard, size, 13, 1
+PUB, bootSDCard, 13, 2
+PARAM, readSDCard, address, 14, 0
+PARAM, readSDCard, bufAdr, 14, 1
+PARAM, readSDCard, size, 14, 2
+PUB, readSDCard, 14, 3
+PARAM, writeSDCard, address, 15, 0
+PARAM, writeSDCard, bufAdr, 15, 1
+PARAM, writeSDCard, size, 15, 2
+PUB, writeSDCard, 15, 3
+PARAM, out, c, 16, 0
+PUB, out, 16, 1
+PARAM, str, stringptr, 17, 0
+PUB, str, 17, 1
+PARAM, dec, value, 18, 0
+PUB, dec, 18, 1
+PARAM, hex, value, 19, 0
+PARAM, hex, digits, 19, 1
+PUB, hex, 19, 2
+PARAM, bin, value, 20, 0
+PARAM, bin, digits, 20, 1
+PUB, bin, 20, 2
+PUB, flashSize, 21, 0
+PARAM, readData, a, 22, 0
+PARAM, readData, d, 22, 1
+PARAM, readData, c, 22, 2
+PUB, readData, 22, 3
+PARAM, writeData, a, 23, 0
+PARAM, writeData, d, 23, 1
+PARAM, writeData, c, 23, 2
+PUB, writeData, 23, 3
+PARAM, eraseData, a, 24, 0
+PUB, eraseData, 24, 1
+PARAM, readSRAM, a, 25, 0
+PARAM, readSRAM, d, 25, 1
+PARAM, readSRAM, c, 25, 2
+PUB, readSRAM, 25, 3
+PARAM, writeSRAM, a, 26, 0
+PARAM, writeSRAM, d, 26, 1
+PARAM, writeSRAM, c, 26, 2
+PUB, writeSRAM, 26, 3
+PARAM, initFile, p, 27, 0
+PARAM, initFile, s, 27, 1
+PUB, initFile, 27, 2
+PARAM, openFile, p, 28, 0
+PUB, openFile, 28, 1
+PARAM, createFile, p, 29, 0
+PUB, createFile, 29, 1
+PARAM, eraseFile, p, 30, 0
+PUB, eraseFile, 30, 1
+PARAM, readFile, p, 31, 0
+PARAM, readFile, a, 31, 1
+PARAM, readFile, c, 31, 2
+PUB, readFile, 31, 3
+PARAM, writeFile, p, 32, 0
+PARAM, writeFile, a, 32, 1
+PARAM, writeFile, c, 32, 2
+PUB, writeFile, 32, 3
+PARAM, firstFile, p, 33, 0
+PUB, firstFile, 33, 1
+PARAM, nextFile, p, 34, 0
+PUB, nextFile, 34, 1
+PARAM, bootFile, p, 35, 0
+PUB, bootFile, 35, 1

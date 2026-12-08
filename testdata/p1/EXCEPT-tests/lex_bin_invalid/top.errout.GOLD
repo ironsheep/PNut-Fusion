@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Invalid double-binary number
+Line:
+  x = %2
+Offending Item: %2

@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Objects:
+fds1
+MethodPointer
+Unused Methods:
+test1.Func1
+test1.Func2
+test1.Func3
+test1.Func4
+---------------
+    4 methods removed
+    2 objects removed
+ 1596 bytes saved
+--------------------------

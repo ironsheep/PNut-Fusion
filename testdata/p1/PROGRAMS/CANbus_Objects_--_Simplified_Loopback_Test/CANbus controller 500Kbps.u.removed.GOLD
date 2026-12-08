@@ -1,0 +1,23 @@
+Unused Method Elimination:
+Unused Methods:
+CANbus controller 500Kbps.Send
+CANbus controller 500Kbps.SendStr
+CANbus controller 500Kbps.SendRTR
+CANbus controller 500Kbps.CheckReady
+CANbus controller 500Kbps.CheckError
+CANbus controller 500Kbps.RecError
+CANbus controller 500Kbps.AckError
+CANbus controller 500Kbps.ArbError
+CANbus controller 500Kbps.ID
+CANbus controller 500Kbps.NextID
+CANbus controller 500Kbps.DataLength
+CANbus controller 500Kbps.ReadData
+CANbus controller 500Kbps.DataAddress
+CANbus controller 500Kbps.CheckRTR
+CANbus controller 500Kbps.SetFilters
+CANbus controller 500Kbps.Loopback
+---------------
+   16 methods removed
+    0 objects removed
+  376 bytes saved
+--------------------------

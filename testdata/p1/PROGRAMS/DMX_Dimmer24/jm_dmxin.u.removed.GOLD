@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Methods:
+jm_dmxin.read
+jm_dmxin.write
+jm_dmxin.flushbuf
+jm_dmxin.address
+---------------
+    4 methods removed
+    0 objects removed
+   64 bytes saved
+--------------------------

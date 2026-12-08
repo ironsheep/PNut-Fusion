@@ -1,0 +1,211 @@
+Compiling...
+ir_capture.spin
+|-serial_terminal.spin
+  |-FullDuplexSerial.spin
+Done.
+Program size is 1372 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _IRPIN
+TYPE: 43   VALUE: 00003E80 (00000000)   NAME: _ICS
+TYPE: 43   VALUE: 00030D40 (00000000)   NAME: _QUIET
+TYPE: 43   VALUE: 00001B58 (00000000)   NAME: _NMAX
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: SAMPLE
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: SP
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: COMMA
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: NL
+TYPE: 4F   VALUE: 00000006 (00000000)   NAME: TERM
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: STARTBD
+TYPE: 50   VALUE: 00000303 (00000000)   NAME: STARTX
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: OUT
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: PUTC
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 00000209 (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: BIN
+TYPE: 50   VALUE: 0000000B (00000000)   NAME: GETC
+TYPE: 50   VALUE: 0000000C (00000000)   NAME: GETCNB
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: IBUFF
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: BUFF
+TYPE: 47   VALUE: 00006D64 (00000000)   NAME: STACK
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 48   VALUE: 0000001C (00000000)   NAME: TITLE
+TYPE: 48   VALUE: 00000029 (0000000d)   NAME: MSG0
+TYPE: 48   VALUE: 0000003C (00000020)   NAME: MSG1
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: KBD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: N
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MARK
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: SPACE
+
+Distilled longs: 0
+
+OBJ bytes: 1453
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 28 6E 4C 05 90 01 06 01 67 00 14 00 4D 01 00 00   (nL.....g...M...
+0010- 72 01 00 00 79 01 00 00 80 01 00 00 90 01 E0 6D   r...y..........m
+0020- 69 72 5F 63 61 70 74 75 72 65 0D 0A 00 61 6E 79   ir_capture...any
+0030- 20 6B 65 79 20 74 6F 20 62 65 67 69 6E 0D 0A 00    key to begin...
+0040- 74 79 70 65 20 61 6E 79 20 6E 6F 74 65 20 61 6E   type any note an
+0050- 64 20 70 72 65 73 73 20 72 65 74 75 72 6E 20 74   d press return t
+0060- 6F 20 73 61 6D 70 6C 65 0D 0A 00 01 38 0C 06 06   o sample....8...
+0070- 01 00 06 06 0C 34 FC 0A 11 01 87 29 06 06 07 3B   .....4.....)...;
+0080- 02 62 5A 00 3F 91 EC 23 04 67 01 87 1C 06 06 07   .bZ.?..#.g......
+0090- 01 87 3C 06 06 07 00 06 06 0C 34 FB 0A 02 04 76   ..<.......4....v
+00A0- 01 38 3E 06 06 05 00 06 06 0B 65 64 38 0D FC 0A   .8>.......ed8...
+00B0- 05 01 05 05 04 07 01 64 06 06 05 04 69 42 18 6A   .......d....iB.j
+00C0- 18 6E 18 37 00 CB ED 64 15 28 89 ED DC 68 40 FC   .n.7...d.(...h@.
+00D0- 0A 12 6E 2E 6C 3A 03 0D 40 FA 0A 06 88 ED DC 21   ..n.l:..@......!
+00E0- 04 08 04 04 40 69 6E 18 04 63 01 38 31 06 06 05   ....@in..c.81...
+00F0- 01 05 04 01 68 06 06 08 01 05 05 37 00 6D 01 38   ....h......7.m.8
+0100- 32 06 06 05 01 05 04 01 6C 36 ED D8 04 6C 37 00   2.......l6...l7.
+0110- ED D8 04 ED 38 50 F6 72 80 06 06 08 01 05 04 01   ....8P.r........
+0120- 6C D8 04 6C 36 ED D8 04 ED 38 50 F6 76 80 06 06   l..l6....8P.v...
+0130- 08 01 05 05 74 39 3E 80 FA 0A 09 01 38 33 06 06   ....t9>.....83..
+0140- 05 01 05 05 37 00 37 00 40 6E 06 FF B1 04 FF 46   ....7.7.@n.....F
+0150- 32 35 35 F3 35 1B 3F 91 42 AE D9 04 35 F3 35 F3   255.5.?.B...5.5.
+0160- 35 1B 3F 91 42 AE D9 04 40 39 1B 58 FE 0A 04 37   5.?.B...@9.X...7
+0170- 00 42 4D 04 5C 32 01 37 04 06 06 05 32 01 38 2C   .BM.\2.7....2.8,
+0180- 06 06 05 32 01 38 0D 06 06 05 01 38 0A 06 06 05   ...2.8.....8....
+0190- 32 00 00 00 0C 01 0D 01 38 00 00 00 47 00 00 00   2.......8...G...
+01A0- 53 00 00 00 5D 00 00 00 62 00 00 00 68 00 00 00   S...]...b...h...
+01B0- 6E 00 04 00 7F 00 08 00 BF 00 00 00 E6 00 00 00   n...............
+01C0- FD 00 00 00 03 01 00 00 0C 01 00 00 00 37 24 38   .............7$8
+01D0- 1E 35 3A 01 C2 00 06 0D 01 61 32 00 37 24 38 1E   .5:......a2.7$8.
+01E0- 35 64 06 0D 01 61 32 00 64 68 35 6C 06 0D 01 61   5d...a2.dh5l...a
+01F0- 32 01 06 0D 02 32 01 64 06 0D 07 32 01 64 06 0D   2....2.d...2.d..
+0200- 07 32 35 69 01 64 68 90 05 06 35 64 16 36 ED 6A   .25i.dh...5d.6.j
+0210- 02 72 32 64 35 F9 0A 07 66 46 01 38 2D 05 06 3B   .r2d5...fF.8-..;
+0220- 3B 9A CA 00 69 6E 18 38 0A 08 27 64 68 FE 0A 10   ;...in.8..'dh...
+0230- 01 64 68 F6 38 30 EC 05 06 68 66 57 6E 1C 04 0C   .dh.80...hfWn...
+0240- 6C 68 36 FC F2 0A 05 01 38 30 05 06 38 0A 6A 56   lh6.....80..8.jV
+0250- 09 59 32 37 02 68 ED 37 00 E3 66 43 68 08 1A 01   .Y27.h.7..fCh...
+0260- 35 38 E1 37 01 66 C1 37 23 E8 38 30 38 39 12 38   58.7.f.7#.8089.8
+0270- 41 38 46 12 0F 05 06 09 66 32 37 04 68 ED 66 43   A8F.....f27.h.fC
+0280- 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05 06 09 73   h...6f.6.80....s
+0290- 32 00 06 0D 06 61 32 00 06 0D 04 61 32 00 00 00   2....a2....a2...
+02A0- B0 02 0C 00 80 01 00 00 A2 01 00 00 B0 01 00 00   ................
+02B0- BA 01 00 00 CD 01 04 00 EA 01 00 00 F6 01 00 00   ................
+02C0- 17 02 00 00 24 02 08 00 70 02 00 00 98 02 00 00   ....$...p.......
+02D0- F0 A9 BC A0 10 A8 FC 80 54 AA BC 08 01 B2 FC A0   ........T.......
+02E0- 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08 01 BE FC A0   U..,....T.......
+02F0- 55 BE BC 2C 04 A8 FC 80 54 AE BC 08 04 A8 FC 80   U..,....T.......
+0300- 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08 5A C0 BC A0   T.......T...Z...
+0310- 10 C0 FC 80 04 AE 7C 62 02 AE 7C 61 5F E8 9B 68   ......|b..|a_..h
+0320- 5F EC AB 68 33 C8 FC A0 64 BC BC 5C 01 AE 7C 62   _..h3...d..\..|b
+0330- F2 B3 3C 61 16 00 64 5C 09 B8 FC A0 58 BA BC A0   ..<a..d\....X...
+0340- 01 BA FC 28 F1 BB BC 80 58 BA BC 80 64 BC BC 5C   ...(....X...d..\
+0350- 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1 1F 00 4C 5C   ].........|...L\
+0360- F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4 17 B6 FC 28   ..<a...0.......(
+0370- FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C F0 AB BC 08   ...`..|b...l....
+0380- 5A AA BC 80 55 B6 3C 00 5A AA BC 84 01 AA FC 80   Z...U.<.Z.......
+0390- 0F AA FC 60 F0 AB 3C 08 16 00 7C 5C 5E C8 BC 5C   ...`..<...|\^..\
+03A0- F0 A9 BC A0 08 A8 FC 80 54 AA BC 08 04 A8 FC 80   ........T.......
+03B0- 54 AC BC 08 56 AA 3C 86 33 00 68 5C 60 AC BC 80   T...V.<.3.h\`...
+03C0- 56 C2 BC 00 60 AC BC 84 01 AC FC 80 0F AC FC 60   V...`..........`
+03D0- 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C 01 C2 FC 68   T.<....h...,...h
+03E0- 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62 02 AE 7C 61   ..........|b..|a
+03F0- 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70 5F EC 97 74   ...l...)_..p_..t
+0400- 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0 F1 A9 BC 84   X...^..\c.......
+0410- 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4 33 00 7C 5C   ..|.M.L\F...3.|\
+0420- 01 05 02 47 35 37 01 1A 57 67 37 21 1E 35 C0 70   ...G57..Wg7!.5.p
+0430- F6 C9 20 8B 28 C9 24 34 C7 30 47 28 36 EC 42 80   .. .(.$4.0G(6.B.
+0440- 61 32 40 0A 05 42 98 36 ED 21 47 35 38 09 1A 32   a2@..B.6.!G58..2
+0450- 00 05 04 35 FE 0A 02 04 77 32 62 3E 48 44 FB 0A   ...5....w2b>HD..
+0460- 0B 48 98 28 61 48 36 EC 37 23 E8 49 32 3F 91 69   .H.(aH6.7#.I2?.i
+0470- 00 05 04 62 80 35 FE 3F 91 68 ED 35 C0 39 03 E8   ...b.5.?.h.5.9..
+0480- F6 F6 64 FA F2 0B 02 04 67 32 00 05 04 62 80 35   ..d.....g2...b.5
+0490- F9 0A 02 04 75 32 50 4C 36 EC 37 23 E8 FB 0B 02   ....u2PL6.7#....
+04A0- 04 74 64 4C 99 38 4C 36 EC 37 23 E8 4D 5C 37 02   .tdL.8L6.7#.M\7.
+04B0- E8 0A 03 01 05 06 32 64 16 08 08 01 66 AE 80 05   ......2d....f...
+04C0- 07 09 78 32 64 37 1E FC 6D 64 35 F9 0A 0A 64 6C   ..x2d7..md5...dl
+04D0- EC E9 65 01 38 2D 05 07 3B 3B 9A CA 00 69 38 0A   ..e.8-..;;...i8.
+04E0- 08 2D 64 68 FE 0A 16 01 64 68 F6 38 30 EC 6C 68   .-dh....dh.80.lh
+04F0- 36 FC F4 EC 05 07 68 66 57 62 1C 04 0C 60 68 36   6.....hfWb...`h6
+0500- FC F2 0A 05 01 38 30 05 07 38 0A 6A 56 09 53 32   .....80..8.jV.S2
+0510- 37 02 68 ED 37 00 E3 66 43 68 08 1B 01 35 39 02   7.h.7..fCh...59.
+0520- 93 37 01 66 C1 37 23 E8 38 30 38 39 12 38 41 38   .7.f.7#.8089.8A8
+0530- 46 12 0F 05 07 09 65 32 37 04 68 ED 66 43 68 08   F.....e27.h.fCh.
+0540- 0D 01 36 66 C1 36 E8 38 30 EC 05 07 09 73 32 00   ..6f.6.80....s2.
+0550- BC 5F 43 4C 4B 4D 4F 44 45 10 08 04 00 00 5F 58   ._CLKMODE....._X
+0560- 49 4E 46 52 45 51 10 40 4B 4C 00 5F 49 52 50 49   INFREQ.@KL._IRPI
+0570- 4E 10 00 00 00 00 5F 49 43 53 10 80 3E 00 00 5F   N....._ICS..>.._
+0580- 51 55 49 45 54 10 40 0D 03 00 5F 4E 4D 41 58 10   QUIET.@..._NMAX.
+0590- 58 1B 00 00 53 54 41 52 54 00 53 41 4D 50 4C 45   X...START.SAMPLE
+05A0- 00 53 50 00 43 4F 4D 4D 41 00 4E 4C 00            .SP.COMMA.NL.
+ ir_capture.spin
+
+  Bob Belleville
+
+  This object receives input from an IR remote(s).
+
+  serial_terminal is to to capture input for a period
+  of time and then dump the raw timing data to the
+  pc.  mark space timing is given in microseconds.
+
+  Connect an IR receiver module to a pin and set
+    _irpin below.
+  To use this run it with the Prop tool.
+  Start a terminal emulator on the com port used by
+    the Prop tool.  (115200 baud 8n1)
+  Hit a key to start sampling.
+  Use a capture file to accumulate data.
+  Remember to stop the terminal when you want to
+    use the Prop tool again.
+  (realterm on sourceforge works as to others)
+  
+  capture format (data to terminal):
+  >any text     - any note typed (cr(enter) to sample)
+  1,n           - number of samples detected
+  2,mark,space  - mark,space pair in usec
+  3             - likely end of individual code
+
+  This is a good tool to see what an advanced
+  universal remote is sending when it send mulitple
+  code to various devices.
+
+  see readme.pdf for more documentaton
+
+  2007/03/04 - essentially from scratch
+  2007/03/10 - automatic sample stop on remotes quiet
+               
+
+
+Object "ir_capture" Interface:
+
+PUB  start
+PUB  sample
+PUB  sp
+PUB  comma
+PUB  nl
+
+Program:  339 Longs
+Variable: 7050 Longs
+
+__________
+PUB  start
+
+
+___________
+PUB  sample
+
+ sample ir
+ has to be stopped by main loop !      
+
+_______
+PUB  sp
+
+
+__________
+PUB  comma
+
+
+_______
+PUB  nl
+

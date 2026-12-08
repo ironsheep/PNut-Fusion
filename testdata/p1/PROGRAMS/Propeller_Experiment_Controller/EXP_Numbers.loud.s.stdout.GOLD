@@ -1,0 +1,5 @@
+CON, DEC, 10
+PARAM, ToStr, value, 0, 0
+PUB, ToStr, 0, 1
+PARAM, ToDec, StrAddr, 1, 0
+PUB, ToDec, 1, 1

@@ -1,0 +1,380 @@
+Compiling...
+filter_rc4_asm_demo.spin
+|-Parallax Serial Terminal.spin
+|-filter_rc4_asm.spin
+Done.
+Program size is 2768 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: MAIN
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: SIN
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: COS
+TYPE: 53   VALUE: 00000305 (00000004)   NAME: IMPULSE_FUN
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: STEP_FUN
+TYPE: 4F   VALUE: 00000007 (00000000)   NAME: PST
+TYPE: 4F   VALUE: 00000108 (00000000)   NAME: FILTER
+TYPE: 51   VALUE: 00000010 (00000000)   NAME: CS
+TYPE: 51   VALUE: 0000000B (00000000)   NAME: CE
+TYPE: 51   VALUE: 0000000C (00000000)   NAME: CB
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: HM
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: PC
+TYPE: 51   VALUE: 0000000E (00000000)   NAME: PX
+TYPE: 51   VALUE: 0000000F (00000000)   NAME: PY
+TYPE: 51   VALUE: 0000000D (00000000)   NAME: NL
+TYPE: 51   VALUE: 0000000A (00000000)   NAME: LF
+TYPE: 51   VALUE: 00000003 (00000000)   NAME: ML
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: MR
+TYPE: 51   VALUE: 00000005 (00000000)   NAME: MU
+TYPE: 51   VALUE: 00000006 (00000000)   NAME: MD
+TYPE: 51   VALUE: 00000009 (00000000)   NAME: TB
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: BS
+TYPE: 51   VALUE: 00000007 (00000000)   NAME: BP
+TYPE: 51   VALUE: 00000040 (00000000)   NAME: BUFFER_LENGTH
+TYPE: 51   VALUE: 0000003F (00000000)   NAME: BUFFER_MASK
+TYPE: 51   VALUE: 00000031 (00000000)   NAME: MAXSTR_LENGTH
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000402 (00000000)   NAME: STARTRXTX
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: CHAR
+TYPE: 50   VALUE: 00000205 (00000000)   NAME: CHARS
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: CHARIN
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STRIN
+TYPE: 50   VALUE: 00000209 (00000000)   NAME: STRINMAX
+TYPE: 50   VALUE: 0000010A (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000000B (00000000)   NAME: DECIN
+TYPE: 50   VALUE: 0000020C (00000000)   NAME: BIN
+TYPE: 50   VALUE: 0000000D (00000000)   NAME: BININ
+TYPE: 50   VALUE: 0000020E (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000000F (00000000)   NAME: HEXIN
+TYPE: 50   VALUE: 00000010 (00000000)   NAME: CLEAR
+TYPE: 50   VALUE: 00000011 (00000000)   NAME: CLEAREND
+TYPE: 50   VALUE: 00000012 (00000000)   NAME: CLEARBELOW
+TYPE: 50   VALUE: 00000013 (00000000)   NAME: HOME
+TYPE: 50   VALUE: 00000214 (00000000)   NAME: POSITION
+TYPE: 50   VALUE: 00000115 (00000000)   NAME: POSITIONX
+TYPE: 50   VALUE: 00000116 (00000000)   NAME: POSITIONY
+TYPE: 50   VALUE: 00000017 (00000000)   NAME: NEWLINE
+TYPE: 50   VALUE: 00000018 (00000000)   NAME: LINEFEED
+TYPE: 50   VALUE: 00000119 (00000000)   NAME: MOVELEFT
+TYPE: 50   VALUE: 0000011A (00000000)   NAME: MOVERIGHT
+TYPE: 50   VALUE: 0000011B (00000000)   NAME: MOVEUP
+TYPE: 50   VALUE: 0000011C (00000000)   NAME: MOVEDOWN
+TYPE: 50   VALUE: 0000001D (00000000)   NAME: TAB
+TYPE: 50   VALUE: 0000001E (00000000)   NAME: BACKSPACE
+TYPE: 50   VALUE: 0000001F (00000000)   NAME: BEEP
+TYPE: 50   VALUE: 00000020 (00000000)   NAME: RXCOUNT
+TYPE: 50   VALUE: 00000021 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000203 (00000000)   NAME: SYNTH_LOW_PASS
+TYPE: 50   VALUE: 00000204 (00000000)   NAME: SYNTH_HIGH_PASS
+TYPE: 50   VALUE: 00000405 (00000000)   NAME: SYNTH_BAND_STOP
+TYPE: 50   VALUE: 00000406 (00000000)   NAME: SYNTH_BAND_PASS
+TYPE: 50   VALUE: 00000207 (00000000)   NAME: SYNTH_FSLP
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: SET_KERNEL
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: SET_NORMEXP
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: SIN
+TYPE: 50   VALUE: 0000020B (00000000)   NAME: COS
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: IN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: OUT
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: TICKS
+TYPE: 4A   VALUE: 00000024 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000030 (0000000c)   NAME: LOOP1
+TYPE: 4A   VALUE: 00000040 (0000001c)   NAME: LOOP2
+TYPE: 4A   VALUE: 0000005C (00000038)   NAME: NUL
+TYPE: 4B   VALUE: 00000060 (0000003c)   NAME: INPTR
+TYPE: 4B   VALUE: 00000060 (00000040)   NAME: OUTPTR
+TYPE: 4B   VALUE: 00000060 (00000044)   NAME: T1
+TYPE: 4B   VALUE: 00000060 (00000048)   NAME: T2
+TYPE: 4B   VALUE: 00000060 (0000004c)   NAME: T3
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: COEFFPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ITER
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MARK
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: XMEAS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: XFILT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: RANDOM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEGREE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MAG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: S
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ANGLE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEGREE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MAG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: S
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TRIGGER
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MAG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X_RTN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TRIGGER
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MAG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X_RTN
+
+Distilled longs: 0
+
+OBJ bytes: 2822
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- EC 00 C0 0A 1C 02 07 02 60 00 04 00 D7 00 18 00   ........`.......
+0010- BF 01 0C 00 F7 01 00 00 01 02 00 00 0D 02 00 00   ................
+0020- 1C 02 0C 00 5C 06 E8 00 F0 1F BC A0 F0 21 BC A0   ....\........!..
+0030- 08 20 FC 80 0F 22 BC 08 0E 22 3C C2 03 00 68 5C   . ..."..."<...h\
+0040- F1 25 BC A0 0F 22 BC 08 0E 22 3C C2 07 00 54 5C   .%..."..."<...T\
+0050- F1 27 BC A0 13 24 BC 84 10 24 3C 08 03 00 7C 5C   .'...$...$<...|\
+0060- 00 00 00 80 35 C0 38 05 F4 3F 91 EC 23 01 39 E1   ....5.8..?..#.9.
+0070- 00 06 07 01 01 87 80 9C 06 07 07 01 87 80 B1 06   ................
+0080- 07 07 01 87 80 CC 06 07 07 34 C7 24 43 2C 00 38   .........4.$C,.8
+0090- C8 37 02 06 08 03 65 01 43 06 08 01 01 05 02 32   .7....e.C......2
+00A0- 4D 53 47 2C 49 6E 69 74 69 61 6C 69 7A 69 6E 67   MSG,Initializing
+00B0- 2E 2E 2E 0D 00 4C 41 42 45 4C 2C 78 5F 6D 65 61   .....LABEL,x_mea
+00C0- 73 2C 78 5F 66 69 6C 74 2C 74 69 63 6B 73 0D 00   s,x_filt,ticks..
+00D0- 43 4C 45 41 52 44 41 54 41 0D 00 3F 91 7A 80 69   CLEARDATA..?.z.i
+00E0- 36 65 35 75 35 C0 38 32 F6 6A 4C 01 87 81 A1 06   6e5u5.82.jL.....
+00F0- 07 07 00 74 64 F4 38 C8 05 03 6D 6C 41 44 71 01   ...td.8...mlADq.
+0100- 6C 06 07 0A 01 87 81 A8 06 07 07 01 70 06 07 0A   l...........p...
+0110- 01 87 81 AB 06 07 07 01 48 06 07 0A 01 87 81 AE   ........H.......
+0120- 06 07 07 68 23 37 01 35 39 01 67 76 06 FF B5 37   ...h#7.59.gv...7
+0130- 00 36 38 28 66 06 FF AA 3F 91 7A 80 69 36 65 35   .68(f...?.z.i6e5
+0140- C0 38 32 F6 6A 4C 01 87 81 B0 06 07 07 64 38 32   .82.jL.......d82
+0150- F9 0A 04 36 6D 04 1C 64 38 64 F9 0A 0D 36 00 64   ...6m..d8d...6.d
+0160- 38 33 38 C8 05 05 EC 6D 04 09 00 64 38 65 38 C8   838....m...d8e8.
+0170- 05 06 6D 6C 41 44 71 01 6C 06 07 0A 01 87 81 B7   ..mlADq.l.......
+0180- 06 07 07 01 70 06 07 0A 01 87 81 BA 06 07 07 01   ....p...........
+0190- 48 06 07 0A 01 87 81 BD 06 07 07 68 23 36 38 96   H..........h#68.
+01A0- 66 02 FF 9B 32 44 41 54 41 2C 20 00 2C 20 00 2C   f...2DATA, ., .,
+01B0- 20 00 0D 00 44 41 54 41 2C 20 00 2C 20 00 2C 20    ...DATA, ., ., 
+01C0- 00 0D 00 39 01 68 76 57 64 38 5B F4 37 00 EE 75   ...9.hvWd8[.7..u
+01D0- 74 37 0A E8 6D 74 37 0B E8 71 6C 0A 03 74 E6 75   t7..mt7..ql..t.u
+01E0- 39 E0 00 36 E2 76 4A 36 76 43 74 A0 61 70 0A 03   9..6.vJ6vCt.ap..
+01F0- 60 E6 61 60 68 F4 37 03 EE 33 32 00 64 38 5A EC   `.a`h.7..32.d8Z.
+0200- 68 05 03 33 32 64 68 FC 0A 04 6C 33 04 02 35 33   h..32dh...l3..53
+0210- 32 64 68 F9 0A 04 35 33 04 02 6C 33 32 00 00 00   2dh...53..l32...
+0220- 40 04 24 00 E0 01 00 00 F4 01 00 00 17 02 00 00   @.$.............
+0230- 25 02 00 00 46 02 00 00 50 02 00 00 5C 02 00 00   %...F...P...\...
+0240- 69 02 00 00 6F 02 00 00 8F 02 08 00 DB 02 00 00   i...o...........
+0250- ED 02 00 00 04 03 00 00 16 03 00 00 3E 03 00 00   ............>...
+0260- 50 03 00 00 56 03 00 00 5C 03 00 00 62 03 00 00   P...V...\...b...
+0270- 67 03 00 00 75 03 00 00 7F 03 00 00 89 03 00 00   g...u...........
+0280- 8F 03 00 00 95 03 00 00 A0 03 00 00 AB 03 00 00   ................
+0290- B6 03 00 00 C1 03 00 00 C7 03 00 00 CD 03 00 00   ................
+02A0- D3 03 00 00 E0 03 00 00 EA 03 00 00 FD 03 08 00   ................
+02B0- F0 A9 BC A0 10 A8 FC 80 54 AA BC 08 01 B2 FC A0   ........T.......
+02C0- 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08 01 BE FC A0   U..,....T.......
+02D0- 55 BE BC 2C 04 A8 FC 80 54 AE BC 08 04 A8 FC 80   U..,....T.......
+02E0- 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08 5A C0 BC A0   T.......T...Z...
+02F0- 40 C0 FC 80 04 AE 7C 62 02 AE 7C 61 5F E8 9B 68   @.....|b..|a_..h
+0300- 5F EC AB 68 33 C8 FC A0 64 BC BC 5C 01 AE 7C 62   _..h3...d..\..|b
+0310- F2 B3 3C 61 16 00 64 5C 09 B8 FC A0 58 BA BC A0   ..<a..d\....X...
+0320- 01 BA FC 28 F1 BB BC 80 58 BA BC 80 64 BC BC 5C   ...(....X...d..\
+0330- 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1 1F 00 4C 5C   ].........|...L\
+0340- F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4 17 B6 FC 28   ..<a...0.......(
+0350- FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C F0 AB BC 08   ...`..|b...l....
+0360- 5A AA BC 80 55 B6 3C 00 5A AA BC 84 01 AA FC 80   Z...U.<.Z.......
+0370- 3F AA FC 60 F0 AB 3C 08 16 00 7C 5C 5E C8 BC 5C   ?..`..<...|\^..\
+0380- F0 A9 BC A0 08 A8 FC 80 54 AA BC 08 04 A8 FC 80   ........T.......
+0390- 54 AC BC 08 56 AA 3C 86 33 00 68 5C 60 AC BC 80   T...V.<.3.h\`...
+03A0- 56 C2 BC 00 60 AC BC 84 01 AC FC 80 3F AC FC 60   V...`.......?..`
+03B0- 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C 01 C2 FC 68   T.<....h...,...h
+03C0- 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62 02 AE 7C 61   ..........|b..|a
+03D0- 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70 5F EC 97 74   ...l...)_..p_..t
+03E0- 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0 F1 A9 BC 84   X...^..\c.......
+03F0- 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4 33 00 7C 5C   ..|.M.L\F...3.|\
+0400- 00 37 24 38 1E 35 64 05 02 61 35 C0 3F 91 EC 23   .7$8.5d..a5.?..#
+0410- 01 05 10 32 01 05 03 47 35 37 01 1A 57 67 37 21   ...2...G57..Wg7!
+0420- 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34 C7 80 90 47   .5.p.. .(.$4...G
+0430- 28 36 EC 42 80 61 32 40 0A 05 42 98 36 ED 21 47   (6.B.a2@..B.6.!G
+0440- 35 38 09 1A 32 50 4C 36 EC 37 25 E8 FB 0B 02 04   58..2PL6.7%.....
+0450- 74 64 4C 99 68 4C 36 EC 37 25 E8 4D 5C 37 02 E8   tdL.hL6.7%.M\7..
+0460- 0A 03 01 05 06 32 68 08 06 01 64 05 04 09 7A 32   .....2h...d...z2
+0470- 00 05 22 62 80 35 F9 0A 02 04 75 32 64 16 08 08   .."b.5....u2d...
+0480- 01 66 AE 80 05 04 09 78 32 01 64 34 05 09 32 6A   .f.....x2.d4..2j
+0490- BE 0A 10 00 05 06 66 AE 82 80 38 0D FC 0A 02 04   ......f...8.....
+04A0- 02 04 6C 64 64 36 ED 80 38 0D FC EC 82 18 32 64   ..ldd6..8.....2d
+04B0- 37 1E FC 6D 64 35 F9 0A 0A 64 6C EC E9 65 01 38   7..md5...dl..e.8
+04C0- 2D 05 04 3B 3B 9A CA 00 69 38 0A 08 2D 64 68 FE   -..;;...i8..-dh.
+04D0- 0A 16 01 64 68 F6 38 30 EC 6C 68 36 FC F4 EC 05   ...dh.80.lh6....
+04E0- 04 68 66 57 62 1C 04 0C 60 68 36 FC F2 0A 05 01   .hfWb...`h6.....
+04F0- 38 30 05 04 38 0A 6A 56 09 53 32 01 8B 80 A8 38   80..8.jV.S2....8
+0500- 31 05 09 00 8B 80 A8 38 0A 05 23 61 32 37 04 68   1......8..#a27.h
+0510- ED 66 43 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05   .fCh...6f.6.80..
+0520- 04 09 73 32 01 8B 80 A8 38 31 05 09 00 8B 80 A8   ..s2....81......
+0530- 37 00 05 23 61 32 37 02 68 ED 37 00 E3 66 43 68   7..#a27.h.7..fCh
+0540- 08 1B 01 35 39 03 39 37 01 66 C1 37 23 E8 38 30   ...59.97.f.7#.80
+0550- 38 39 12 38 41 38 46 12 0F 05 04 09 65 32 01 8B   89.8A8F.....e2..
+0560- 80 A8 38 31 05 09 00 8B 80 A8 37 03 05 23 61 32   ..81......7..#a2
+0570- 01 37 03 05 04 32 01 38 0B 05 04 32 01 38 0C 05   .7...2.8...2.8..
+0580- 04 32 01 36 05 04 32 01 37 00 05 04 01 64 05 04   .2.6..2.7....d..
+0590- 01 68 05 04 32 01 38 0E 05 04 01 64 05 04 32 01   .h..2.8....d..2.
+05A0- 37 23 05 04 01 64 05 04 32 01 38 0D 05 04 32 01   7#...d..2.8...2.
+05B0- 38 0A 05 04 32 64 08 07 01 37 21 05 04 09 79 32   8...2d...7!...y2
+05C0- 64 08 07 01 37 01 05 04 09 79 32 64 08 07 01 38   d...7....y2d...8
+05D0- 05 05 04 09 79 32 64 08 07 01 38 06 05 04 09 79   ....y2d...8....y
+05E0- 32 01 38 09 05 04 32 01 37 02 05 04 32 01 37 22   2.8...2.7...2.7"
+05F0- 05 04 32 44 48 ED 61 37 05 60 35 F9 F4 62 4D 32   ..2DH.a7.`5..bM2
+0600- 00 05 22 35 FE 0A 02 04 77 32 62 1C 48 44 FB 0A   .."5....w2b.HD..
+0610- 0B 48 98 28 61 48 36 EC 37 25 E8 49 32 35 72 80   .H.(aH6.7%.I25r.
+0620- 61 64 72 AE 90 6E 80 35 FC 0B 23 38 0E E7 6E B6   adr..n.5..#8..n.
+0630- 38 DF E8 EC 38 27 6C 38 38 FA F4 EC 6D 6C 34 FA   8...8'l88...ml4.
+0640- 6C 68 F9 F0 0A 06 60 68 F4 6C EC 61 04 53 68 38   lh....`h.l.a.Sh8
+0650- 0A FC 64 80 38 2D FC F0 0A 03 60 E6 61 32 00 00   ..d.8-....`.a2..
+0660- 64 04 0C 00 A4 01 00 00 B4 01 00 00 BF 01 04 00   d...............
+0670- 03 02 04 00 4E 02 0C 00 F0 02 0C 00 9A 03 04 00   ....N...........
+0680- 13 04 00 00 1B 04 00 00 20 04 0C 00 58 04 00 00   ........ ...X...
+0690- F0 C5 BC A0 F0 C7 BC A0 04 C6 FC 80 36 92 FC 5C   ............6..\
+06A0- 00 C0 FC A0 4B BA BC A0 54 BC BC A0 2B 6A FC 5C   ....K...T...+j.\
+06B0- 4C BA BC A0 55 BC BC A0 2B 6A FC 5C 4D BA BC A0   L...U...+j.\M...
+06C0- 56 BC BC A0 2B 6A FC 5C 4E BA BC A0 57 BC BC A0   V...+j.\N...W...
+06D0- 2B 6A FC 5C 4F BA BC A0 58 BC BC A0 2B 6A FC 5C   +j.\O...X...+j.\
+06E0- 50 BA BC A0 59 BC BC A0 2B 6A FC 5C 51 BA BC A0   P...Y...+j.\Q...
+06F0- 5A BC BC A0 2B 6A FC 5C 59 B4 BC A0 58 B2 BC A0   Z...+j.\Y...X...
+0700- 57 B0 BC A0 55 AC BC A0 54 AA BC A0 53 A8 BC A0   W...U...T...S...
+0710- 62 B8 3C 08 62 A6 BC 08 5C A6 3C C2 21 00 68 5C   b.<.b...\.<.!.h\
+0720- 4A BA BC A0 53 BC BC A0 2B 6A FC 5C 52 C0 BC 38   J...S...+j.\R..8
+0730- 63 C0 3C 08 60 AE BC A0 04 00 7C 5C 5E BA 3C 85   c.<.`.....|\^.<.
+0740- 5E BA B0 6C 5D BC B0 6C 5E BA B0 6C 00 BE FC A0   ^..l]..l^..l....
+0750- 01 BC FC 2B 5D BE B0 80 01 BA FC 2C 30 00 54 5C   ...+]......,0.T\
+0760- 5F C0 BC D0 00 00 7C 5C 5D 70 FC 54 04 C2 FC A0   _.....|\]p.T....
+0770- 00 00 FC A0 5B 70 BC 80 38 C2 FC E4 00 96 7C 86   ....[p..8.....|.
+0780- 00 0E E8 A0 00 98 7C 86 00 14 E8 A0 00 9A 7C 86   ......|.......|.
+0790- 00 1A E8 A0 00 9C 7C 86 00 20 E8 A0 00 9E 7C 86   ......|.. ....|.
+07A0- 00 26 E8 A0 00 A0 7C 86 00 2C E8 A0 00 A2 7C 86   .&....|..,....|.
+07B0- 00 32 E8 A0 00 00 7C 5C 00 00 00 00 00 00 00 00   .2....|\........
+07C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 02 00 00   ................
+0800- 00 00 00 80 01 05 02 34 C7 30 64 28 36 EC 89 00   .......4.0d(6...
+0810- 88 00 33 32 88 00 0A 06 8A 00 98 36 ED 21 32 38   ..32.......6.!28
+0820- 06 68 E4 37 03 E5 C5 81 78 C4 81 78 F3 36 ED 6D   .h.7....x..x.6.m
+0830- 64 35 D5 81 68 6C 64 ED 35 D5 81 58 35 37 21 D6   d5..hld.5..X57!.
+0840- 81 68 80 37 00 D6 81 68 80 36 D5 81 68 35 37 21   .h.7...h.6..h57!
+0850- D6 81 58 80 37 00 D6 81 58 80 36 D5 81 58 C7 81   ..X.7...X.6..X..
+0860- 58 33 32 38 06 68 E4 37 03 E5 C5 81 78 C4 81 78   X328.h.7....x..x
+0870- F3 36 ED 6D 64 35 D5 81 68 6C 64 EC 37 00 F6 35   .6.md5..hld.7..5
+0880- D5 81 58 35 D4 81 58 E6 36 D5 81 58 35 37 21 D6   ..X5..X.6..X57!.
+0890- 81 68 80 37 00 D6 81 68 80 36 D5 81 68 35 37 21   .h.7...h.6..h57!
+08A0- D6 81 58 80 37 00 D5 81 58 C7 81 58 33 32 38 06   ..X.7...X..X328.
+08B0- 68 E4 37 03 E5 C5 81 78 C4 81 78 F3 36 ED 7D 7C   h.7....x..x.6.}|
+08C0- 37 21 70 F4 ED 75 7C 7C F4 37 00 74 F4 00 39 01   7!p..u||.7.t..9.
+08D0- 68 6C F4 7C F6 7C 05 0B F4 ED 74 74 F4 EC 79 37   hl.|.|....tt..y7
+08E0- 00 7C F4 37 00 00 39 01 68 6C F4 7C F6 7C 05 0B   .|.7..9.hl.|.|..
+08F0- F4 ED 7A 56 78 7C F4 35 D5 81 58 37 60 78 F4 00   ..zVx|.5..X7`x..
+0900- 39 01 68 6C F4 7C F6 7C 05 0B F4 36 D5 81 58 78   9.hl.|.|...6..Xx
+0910- 7C F4 37 00 D5 81 58 35 37 21 D5 81 58 37 00 74   |.7...X57!..X7.t
+0920- F4 00 39 01 68 6C F4 7C F6 7C 05 0B F4 35 D5 81   ..9.hl.|.|...5..
+0930- 68 74 E6 74 F4 36 D5 81 68 35 37 21 D6 81 68 80   ht.t.6..h57!..h.
+0940- 37 00 D5 81 68 37 00 C6 81 78 54 C7 81 58 33 32   7...h7...xT..X32
+0950- 38 06 68 E4 37 03 E5 C5 81 78 C4 81 78 F3 36 ED   8.h.7....x..x.6.
+0960- 7D 7C 37 21 70 F4 ED 75 7C 7C F4 37 00 74 F4 00   }|7!p..u||.7.t..
+0970- 39 01 68 6C F4 7C F6 7C 05 0B F4 ED 74 74 F4 EC   9.hl.|.|....tt..
+0980- 79 37 00 7C F4 37 00 00 39 01 68 6C F4 7C F6 7C   y7.|.7..9.hl.|.|
+0990- 05 0B F4 ED 7A 56 7C 78 ED 7C F4 35 D5 81 58 37   ....zV|x.|.5..X7
+09A0- 00 78 74 ED F4 00 39 01 68 6C F4 7C F6 7C 05 0B   .xt...9.hl.|.|..
+09B0- F4 36 D5 81 58 74 74 F4 78 7C F4 ED 37 00 D5 81   .6..Xtt.x|..7...
+09C0- 58 35 37 21 D5 81 58 37 00 74 F4 00 39 01 68 6C   X57!..X7.t..9.hl
+09D0- F4 7C F6 7C 05 0B F4 35 D5 81 68 74 E6 74 F4 36   .|.|...5..ht.t.6
+09E0- D5 81 68 35 37 21 D6 81 68 80 37 00 D5 81 68 37   ..h57!..h.7...h7
+09F0- 00 C6 81 78 54 C7 81 58 33 32 38 06 68 E4 37 03   ...xT..X328.h.7.
+0A00- E5 C5 81 78 C4 81 78 F3 36 ED 6D 37 01 64 F4 6C   ...x..x.6.m7.d.l
+0A10- F4 6C F4 6C F4 35 D5 81 68 38 05 E7 64 F4 64 F4   .l.l.5..h8..d.d.
+0A20- 6C F4 6C F4 36 D5 81 68 37 01 64 F4 64 F4 64 F4   l.l.6..h7.d.d.d.
+0A30- 6C F4 37 00 D5 81 68 64 E6 64 F4 64 F4 64 F4 37   l.7...hd.d.d.d.7
+0A40- 21 D5 81 68 6C 64 ED 6C 64 ED F4 6C 64 ED F4 6C   !..hld.ld..ld..l
+0A50- 64 ED F4 35 D5 81 58 35 37 21 D6 81 58 80 37 00   d..5..X57!..X.7.
+0A60- D6 81 58 80 36 D5 81 58 37 01 C6 81 78 54 C7 81   ..X.6..X7...xT..
+0A70- 58 33 32 C7 81 58 64 37 03 1E 32 64 C5 81 78 32   X32..Xd7..2d..x2
+0A80- 39 01 68 76 57 64 38 5B F4 37 00 EE 75 74 37 0A   9.hvWd8[.7..ut7.
+0A90- E8 6D 74 37 0B E8 71 6C 0A 03 74 E6 75 39 E0 00   .mt7..ql..t.u9..
+0AA0- 36 E2 76 4A 36 76 43 74 A0 61 70 0A 03 60 E6 61   6.vJ6vCt.ap..`.a
+0AB0- 60 68 F4 37 03 EE 33 32 00 64 38 5A EC 68 05 0A   `h.7..32.d8Z.h..
+0AC0- 33 32 00 00 6C 5F 43 4C 4B 4D 4F 44 45 10 08 04   32..l_CLKMODE...
+0AD0- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 49   .._XINFREQ.@KL.I
+0AE0- 4E 49 54 00 4D 41 49 4E 00 53 49 4E 02 43 4F 53   NIT.MAIN.SIN.COS
+0AF0- 02 49 4D 50 55 4C 53 45 5F 46 55 4E 03 53 54 45   .IMPULSE_FUN.STE
+0B00- 50 5F 46 55 4E 03                                 P_FUN.
+ filter_rc4_asm_demo.spin
+Ÿ———ž
+‘ IIR Integer Filter Demo (asm) v0.1  ‘ BR             ‘ (C)2009             ‘  5Dec2009     ‘
+•–––”
+‘                                                                                            ‘
+‘ Demo of a 4-element recursive Infinite Impulse Response (IIR) filter, implemented in PASM  ‘
+‘ using integer math.                                                                        ‘
+‘                                                                                            ‘
+‘ Demo calculates filter frequency response via direct simulation with the help of the       ‘
+‘ prop's built-in math tables and a handy sin function courtesy of Ariba.  It also simulates ‘
+‘ filter impulse response and step response.                                                 ‘
+‘                                                                                            ‘
+‘ pst setup to use PLX-DAQ (enables easy plot of raw data vs filtered output).    Works      ‘
+‘ fine with pst, also...just not as easy to plot the data.                                   ‘
+‘                                                                                            ‘
+‘ See end of file for terms of use.                                                          ‘
+œ
+
+Object "filter_rc4_asm_demo" Interface:
+
+PUB  Init
+PUB  Main
+PUB  sin(degree, mag) : 
+PUB  cos(degree, mag) : 
+PUB  impulse_fun(i, trigger, mag) : 
+PUB  step_fun(i, trigger, mag) : 
+
+Program:  688 Longs
+Variable: 59 Longs
+
+_________
+PUB  Init
+
+
+_________
+PUB  Main
+
+
+________________________
+PUB  sin(degree, mag) : 
+
+Returns scaled sine of an angle: rtn = mag * sin(degree)
+
+________________________
+PUB  cos(degree, mag) : 
+
+Returns scaled cosine of an angle: rtn = mag * cos(degree)
+
+____________________________________
+PUB  impulse_fun(i, trigger, mag) : 
+
+Returns impulse function. i = current sample index
+                          trigger = sample index on which impulse is triggered
+                          mag = magnitude of impulse
+
+_________________________________
+PUB  step_fun(i, trigger, mag) : 
+
+Returns step function. i = current sample index
+                       trigger = sample index on which step is triggered
+                       mag = magnitude of impulse
+
+Ÿž
+‘                                     TERMS OF USE: MIT License                                       ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and    ‘
+‘associated documentation files (the "Software"), to deal in the Software without restriction,        ‘
+‘including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,‘
+‘and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,‘
+‘subject to the following conditions:                                                                 ‘
+‘                                                                                                     ‘                        ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial ‘
+‘portions of the Software.                                                                            ‘
+‘                                                                                                     ‘                        ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT‘
+‘LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  ‘
+‘IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER         ‘
+‘LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION‘
+‘WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                      ‘
+œ

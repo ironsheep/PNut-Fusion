@@ -1,0 +1,41 @@
+CON, CLS, 1
+CON, Hm, 2
+CON, CL, 16
+CON, CR, 20
+CON, DL, 24
+CON, DR, 28
+PARAM, start, E_pin, 0, 0
+PARAM, start, RW_pin, 0, 1
+PARAM, start, RS_pin, 0, 2
+PARAM, start, D4_pin, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0
+PARAM, Send, _LCD_byte, 2, 0
+PUB, Send, 2, 1
+PARAM, Str, stringPtr, 3, 0
+PUB, Str, 3, 1
+PARAM, Dec, value, 4, 0
+PUB, Dec, 4, 1
+PARAM, Hex, value, 5, 0
+PARAM, Hex, digits, 5, 1
+PUB, Hex, 5, 2
+PARAM, Bin, value, 6, 0
+PARAM, Bin, digits, 6, 1
+PUB, Bin, 6, 2
+PARAM, Scroll, Topline, 7, 0
+PARAM, Scroll, Bottomline, 7, 1
+PUB, Scroll, 7, 2
+PARAM, Scroll_ind, stringPtr, 8, 0
+PARAM, Scroll_ind, line, 8, 1
+PUB, Scroll_ind, 8, 2
+PARAM, Blink, count, 9, 0
+PUB, Blink, 9, 1
+PUB, Clear, 10, 0
+PUB, Home, 11, 0
+PARAM, Move, Line, 12, 0
+PARAM, Move, Column, 12, 1
+PUB, Move, 12, 2
+PUB, Shift_R, 13, 0
+PUB, Shift_L, 14, 0
+PARAM, Shift, X, 15, 0
+PUB, Shift, 15, 1

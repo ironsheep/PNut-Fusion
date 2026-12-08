@@ -1,0 +1,11 @@
+PARAM, buttonState, buttonNumber, 0, 0
+PUB, buttonState, 0, 1
+PARAM, buttonPressed, buttonNumber, 1, 0
+PUB, buttonPressed, 1, 1
+PARAM, buttonReleased, buttonNumber, 2, 0
+PUB, buttonReleased, 2, 1
+PARAM, buttonTime, buttonNumber, 3, 0
+PUB, buttonTime, 3, 1
+PARAM, BUTEngineStart, pinGroup, 4, 0
+PUB, BUTEngineStart, 4, 1
+PUB, BUTEngineStop, 5, 0

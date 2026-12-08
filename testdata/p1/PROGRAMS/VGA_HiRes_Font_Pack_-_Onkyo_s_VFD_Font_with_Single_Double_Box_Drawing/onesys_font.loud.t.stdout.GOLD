@@ -1,0 +1,5 @@
+onesys_font.spin
+onesys_font.spin(82:3) : error : Expected an instruction or variable
+Line:
+  stop                                     {{VGA High-Res Text Driver begins with a  }}
+Offending Item: stop

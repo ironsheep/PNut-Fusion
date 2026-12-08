@@ -1,0 +1,248 @@
+Unused Method Elimination:
+Unused Methods:
+Timing.Mark
+Timing.SinceMark
+Timing.Wait
+Timing.Out
+Timing.Increment
+PropBOE Servos.Setup
+PropBOE Servos.Update
+PropBOE Servos.StepSize
+PropBOE Servos.Disable
+PropBOE Servos.Enable
+PropBOE Servos.Remove
+PropBOE Servos.SetupList
+PropBOE Servos.UpdateStepSizeList
+PropBOE Servos.DisableList
+PropBOE Servos.RemoveList
+PropBOE Servos.StartSequence
+PropBOE Servos.StopSequence
+PropBOE Servos.Stop
+PropBOE Servos.Status
+PropBOE Servos.RemoveBtwn
+Parallax Serial Terminal Plus.Box
+Parallax Serial Terminal Plus.NoBox
+Parallax Serial Terminal Plus.Border
+Parallax Serial Terminal Plus.ChangeTab
+Parallax Serial Terminal Plus.Chars
+Parallax Serial Terminal Plus.StrIn
+Parallax Serial Terminal Plus.StrInMax
+Parallax Serial Terminal Plus.DecIn
+Parallax Serial Terminal Plus.Bin
+Parallax Serial Terminal Plus.BinIn
+Parallax Serial Terminal Plus.Hex
+Parallax Serial Terminal Plus.HexIn
+Parallax Serial Terminal Plus.ClearEnd
+Parallax Serial Terminal Plus.ClearBelow
+Parallax Serial Terminal Plus.Home
+Parallax Serial Terminal Plus.Position
+Parallax Serial Terminal Plus.PositionX
+Parallax Serial Terminal Plus.PositionY
+Parallax Serial Terminal Plus.LineFeed
+Parallax Serial Terminal Plus.MoveLeft
+Parallax Serial Terminal Plus.MoveRight
+Parallax Serial Terminal Plus.MoveUp
+Parallax Serial Terminal Plus.MoveDown
+Parallax Serial Terminal Plus.Backspace
+Parallax Serial Terminal Plus.Beep
+Parallax Serial Terminal Plus.RxCount
+Parallax Serial Terminal Plus.RxFlush
+Parallax Serial Terminal Plus.LockTransmit
+Parallax Serial Terminal Plus.UnlockTransmit
+Parallax Serial Terminal Plus.LockReceive
+Parallax Serial Terminal Plus.UnlockReceive
+Parallax Serial Terminal Plus.StrToBase
+Timing.Mark
+Timing.SinceMark
+Timing.Wait
+Timing.Out
+Timing.Increment
+Input Output Pins.Out
+Input Output Pins.Dir
+Input Output Pins.GetDir
+Input Output Pins.Toggle
+Input Output Pins.Reverse
+Input Output Pins.Highs
+Input Output Pins.Lows
+Input Output Pins.Ins
+Input Output Pins.Outs
+Input Output Pins.Dirs
+Input Output Pins.GetDirs
+Input Output Pins.Toggles
+Input Output Pins.Reverses
+Input Output Pins.Out
+Input Output Pins.Dir
+Input Output Pins.GetDir
+Input Output Pins.Toggle
+Input Output Pins.Reverse
+Input Output Pins.Highs
+Input Output Pins.Lows
+Input Output Pins.Ins
+Input Output Pins.Outs
+Input Output Pins.Dirs
+Input Output Pins.GetDirs
+Input Output Pins.Toggles
+Input Output Pins.Reverses
+SD-MMC_FATEngine.readByte
+SD-MMC_FATEngine.readShort
+SD-MMC_FATEngine.readLong
+SD-MMC_FATEngine.readString
+SD-MMC_FATEngine.writeShort
+SD-MMC_FATEngine.writeLong
+SD-MMC_FATEngine.readData
+SD-MMC_FATEngine.fileSize
+SD-MMC_FATEngine.fileTell
+SD-MMC_FATEngine.fileSeek
+SD-MMC_FATEngine.changeDirectory
+SD-MMC_FATEngine.deleteEntry
+SD-MMC_FATEngine.changeAttributes
+SD-MMC_FATEngine.moveEntry
+SD-MMC_FATEngine.newDirectory
+SD-MMC_FATEngine.listEntries
+SD-MMC_FATEngine.listEntry
+SD-MMC_FATEngine.listName
+SD-MMC_FATEngine.listSize
+SD-MMC_FATEngine.listCreationDay
+SD-MMC_FATEngine.listCreationMonth
+SD-MMC_FATEngine.listCreationYear
+SD-MMC_FATEngine.listCreationSeconds
+SD-MMC_FATEngine.listCreationMinutes
+SD-MMC_FATEngine.listCreationHours
+SD-MMC_FATEngine.listAccessDay
+SD-MMC_FATEngine.listAccessMonth
+SD-MMC_FATEngine.listAccessYear
+SD-MMC_FATEngine.listModificationDay
+SD-MMC_FATEngine.listModificationMonth
+SD-MMC_FATEngine.listModificationYear
+SD-MMC_FATEngine.listModificationSeconds
+SD-MMC_FATEngine.listModificationMinutes
+SD-MMC_FATEngine.listModificationHours
+SD-MMC_FATEngine.listIsReadOnly
+SD-MMC_FATEngine.listIsHidden
+SD-MMC_FATEngine.listIsSystem
+SD-MMC_FATEngine.listIsDirectory
+SD-MMC_FATEngine.listIsArchive
+SD-MMC_FATEngine.partitionDiskSignature
+SD-MMC_FATEngine.partitionVolumeIdentification
+SD-MMC_FATEngine.partitionVolumeLabel
+SD-MMC_FATEngine.partitionFileSystemType
+SD-MMC_FATEngine.partitionBytesPerSector
+SD-MMC_FATEngine.partitionSectorsPerCluster
+SD-MMC_FATEngine.partitionDataSectors
+SD-MMC_FATEngine.partitionCountOfClusters
+SD-MMC_FATEngine.partitionUsedSectorCount
+SD-MMC_FATEngine.partitionFreeSectorCount
+SD-MMC_FATEngine.partitionWriteProtected
+SD-MMC_FATEngine.partitionCardNotDetected
+SD-MMC_FATEngine.bootPartition
+SD-MMC_FATEngine.formatPartition
+SD-MMC_FATEngine.rootWithSpace
+SD-MMC_FATEngine.findByte
+SD-MMC_FATEngine.listCache
+SD-MMC_FATEngine.listUncache
+SD-MMC_FATEngine.freeDIREntry
+SD-MMC_FATEngine.isDIRLink
+SD-MMC_FATEngine.storeSectorChain
+SD-MMC_FATEngine.destroyClusterChain
+Parallax Serial Terminal Plus.Box
+Parallax Serial Terminal Plus.NoBox
+Parallax Serial Terminal Plus.Border
+Parallax Serial Terminal Plus.ChangeTab
+Parallax Serial Terminal Plus.Chars
+Parallax Serial Terminal Plus.StrIn
+Parallax Serial Terminal Plus.StrInMax
+Parallax Serial Terminal Plus.DecIn
+Parallax Serial Terminal Plus.Bin
+Parallax Serial Terminal Plus.BinIn
+Parallax Serial Terminal Plus.Hex
+Parallax Serial Terminal Plus.HexIn
+Parallax Serial Terminal Plus.ClearEnd
+Parallax Serial Terminal Plus.ClearBelow
+Parallax Serial Terminal Plus.Home
+Parallax Serial Terminal Plus.Position
+Parallax Serial Terminal Plus.PositionX
+Parallax Serial Terminal Plus.PositionY
+Parallax Serial Terminal Plus.LineFeed
+Parallax Serial Terminal Plus.MoveLeft
+Parallax Serial Terminal Plus.MoveRight
+Parallax Serial Terminal Plus.MoveUp
+Parallax Serial Terminal Plus.MoveDown
+Parallax Serial Terminal Plus.Backspace
+Parallax Serial Terminal Plus.Beep
+Parallax Serial Terminal Plus.RxCount
+Parallax Serial Terminal Plus.RxFlush
+Parallax Serial Terminal Plus.LockTransmit
+Parallax Serial Terminal Plus.UnlockTransmit
+Parallax Serial Terminal Plus.LockReceive
+Parallax Serial Terminal Plus.UnlockReceive
+Parallax Serial Terminal Plus.StrToBase
+Timing.Mark
+Timing.SinceMark
+Timing.Wait
+Timing.Out
+Timing.Increment
+PropBOE MicroSD.Stop
+PropBOE MicroSD.Run
+PropBOE MicroSD.FileDelete
+PropBOE MicroSD.ReadByte
+PropBOE MicroSD.ReadWord
+PropBOE MicroSD.ReadLong
+PropBOE MicroSD.ReadString
+PropBOE MicroSD.ReadData
+PropBOE MicroSD.WriteWord
+PropBOE MicroSD.WriteLong
+PropBOE MicroSD.WriteData
+PropBOE MicroSD.FlushBuffer
+PropBOE MicroSD.WriteHex
+PropBOE MicroSD.Display
+PropBOE MicroSD.NoDisplay
+PropBOE MicroSD.DisplayText
+PropBOE MicroSD.FileSize
+PropBOE MicroSD.FindCursor
+PropBOE MicroSD.PlaceCursor
+PropBOE MicroSD.Format
+PropBOE MicroSD.SetFolder
+PropBOE MicroSD.DeleteFolder
+PropBOE MicroSD.Attributes
+PropBOE MicroSD.Move
+PropBOE MicroSD.FolderNew
+PropBOE MicroSD.ListFiles
+PropBOE MicroSD.LoadFileInfo
+PropBOE MicroSD.NextFileInfo
+PropBOE MicroSD.ListName
+PropBOE MicroSD.Size
+PropBOE MicroSD.IsReadOnly
+PropBOE MicroSD.IsHidden
+PropBOE MicroSD.IsSystem
+PropBOE MicroSD.IsFolder
+PropBOE MicroSD.IsArchive
+PropBOE MicroSD.DiskSignature
+PropBOE MicroSD.VolumeId
+PropBOE MicroSD.VolumeLabel
+PropBOE MicroSD.SectorBytes
+PropBOE MicroSD.ClustorSectors
+PropBOE MicroSD.PartitionSectors
+PropBOE MicroSD.PartitionClustors
+PropBOE MicroSD.SectorsUsed
+PropBOE MicroSD.SectorsFree
+PropBOE MicroSD.IsMounted
+PropBOE MicroSD.IsWriteProtected
+PropBOE MicroSD.CardNotDetected
+PropBOE MicroSD.SecondCreated
+PropBOE MicroSD.MinuteCreated
+PropBOE MicroSD.DayCreated
+PropBOE MicroSD.MonthCreated
+PropBOE MicroSD.YearCreated
+PropBOE MicroSD.DayAccessed
+PropBOE MicroSD.MonthAccessed
+PropBOE MicroSD.YearAccesssed
+PropBOE MicroSD.SecondModified
+PropBOE MicroSD.MinuteModified
+PropBOE MicroSD.DayModified
+PropBOE MicroSD.MonthModified
+PropBOE MicroSD.YearModified
+---------------
+  241 methods removed
+    0 objects removed
+ 5460 bytes saved
+--------------------------

@@ -1,0 +1,143 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, _RX_FM_GPS, 7
+CON, _TX_TO_GPS, 8
+CON, _GPS_SER_MODE, 0
+CON, _GPS_SER_BAUD, 4800
+CON, _RAD, 0
+CON, _DEG, 1
+CON, _KM, 2
+CON, _MI, 3
+CON, _NM, 4
+CON, _M, 5
+CON, _MPS, 6
+CON, _KPH, 7
+CON, _KNOT, 8
+CON, _MPH, 9
+CON, _MIN, 10
+CON, _HOUR, 11
+CONF, _R_KM, 6371.009766
+CONF, _R_NM, 3440.070068
+CONF, _R_MI, 3958.760010
+CONF, _PI_4, 0.785398
+PUB, Init, 0, 0
+PUB, Stop, 1, 0
+PUB, Communication, 2, 0
+PUB, Reset_NMEA_Parser, 3, 0
+PARAM, Long_NMEA_Counters, index, 4, 0
+PUB, Long_NMEA_Counters, 4, 1
+PARAM, Str_Last_Decoded_Type, index, 5, 0
+PUB, Str_Last_Decoded_Type, 5, 1
+PUB, Str_Data_Strings, 6, 0
+PUB, Long_Data_Status, 7, 0
+PUB, Str_Data_Status, 8, 0
+PUB, Long_GPS_Mode, 9, 0
+PUB, Str_GPS_Mode, 10, 0
+PUB, Long_Fix_Quality, 11, 0
+PUB, Str_Fix_Quality, 12, 0
+PUB, Long_Pos_Mode_Selection, 13, 0
+PUB, Str_Pos_Mode_Selection, 14, 0
+PUB, Long_Actual_Pos_Mode, 15, 0
+PUB, Str_Actual_Pos_Mode, 16, 0
+PARAM, Long_SatID_In_Fix, index, 17, 0
+PUB, Long_SatID_In_Fix, 17, 1
+PARAM, Long_SatID_In_View, index, 18, 0
+PUB, Long_SatID_In_View, 18, 1
+PARAM, Long_Sat_Elevation, index, 19, 0
+PUB, Long_Sat_Elevation, 19, 1
+PARAM, Long_Sat_Azimuth, index, 20, 0
+PUB, Long_Sat_Azimuth, 20, 1
+PARAM, Long_Sat_SNR, index, 21, 0
+PUB, Long_Sat_SNR, 21, 1
+PARAM, Str_DOP, index, 22, 0
+PUB, Str_DOP, 22, 1
+PUB, Long_Year, 23, 0
+PUB, Long_Month, 24, 0
+PUB, Long_Day, 25, 0
+PUB, Long_Hour, 26, 0
+PUB, Long_Minute, 27, 0
+PUB, Long_Second, 28, 0
+PUB, Float_Latitude_Deg, 29, 0
+PUB, Float_Longitude_Deg, 30, 0
+PUB, Float_Course_Over_Ground, 31, 0
+PUB, Float_Speed_Over_Ground, 32, 0
+PUB, Float_Altitude_Above_MSL, 33, 0
+PUB, Str_Altitude_Unit, 34, 0
+PUB, Float_Geoid_Height, 35, 0
+PUB, Str_Geoid_Height_U, 36, 0
+PARAM, Str_Time_Stamp, index, 37, 0
+PUB, Str_Time_Stamp, 37, 1
+PUB, Float_Mag_Var_Deg, 38, 0
+PARAM, Float_GreatC_Dist, in, 39, 0
+PARAM, Float_GreatC_Dist, la1, 39, 1
+PARAM, Float_GreatC_Dist, lo1, 39, 2
+PARAM, Float_GreatC_Dist, la2, 39, 3
+PARAM, Float_GreatC_Dist, lo2, 39, 4
+PARAM, Float_GreatC_Dist, out, 39, 5
+PUB, Float_GreatC_Dist, 39, 6
+PARAM, Float_GreatC_Init_Brg, in, 40, 0
+PARAM, Float_GreatC_Init_Brg, la1, 40, 1
+PARAM, Float_GreatC_Init_Brg, lo1, 40, 2
+PARAM, Float_GreatC_Init_Brg, la2, 40, 3
+PARAM, Float_GreatC_Init_Brg, lo2, 40, 4
+PARAM, Float_GreatC_Init_Brg, out, 40, 5
+PUB, Float_GreatC_Init_Brg, 40, 6
+PARAM, Float_GreatC_CrossTr_Dist, in, 41, 0
+PARAM, Float_GreatC_CrossTr_Dist, la1, 41, 1
+PARAM, Float_GreatC_CrossTr_Dist, lo1, 41, 2
+PARAM, Float_GreatC_CrossTr_Dist, la2, 41, 3
+PARAM, Float_GreatC_CrossTr_Dist, lo2, 41, 4
+PARAM, Float_GreatC_CrossTr_Dist, la3, 41, 5
+PARAM, Float_GreatC_CrossTr_Dist, lo3, 41, 6
+PARAM, Float_GreatC_CrossTr_Dist, out, 41, 7
+PUB, Float_GreatC_CrossTr_Dist, 41, 8
+PARAM, Float_GreatC_AlongTr_Dist, in, 42, 0
+PARAM, Float_GreatC_AlongTr_Dist, la1, 42, 1
+PARAM, Float_GreatC_AlongTr_Dist, lo1, 42, 2
+PARAM, Float_GreatC_AlongTr_Dist, la2, 42, 3
+PARAM, Float_GreatC_AlongTr_Dist, lo2, 42, 4
+PARAM, Float_GreatC_AlongTr_Dist, la3, 42, 5
+PARAM, Float_GreatC_AlongTr_Dist, lo3, 42, 6
+PARAM, Float_GreatC_AlongTr_Dist, out, 42, 7
+PUB, Float_GreatC_AlongTr_Dist, 42, 8
+PARAM, Float_RhumbL_Dist, in, 43, 0
+PARAM, Float_RhumbL_Dist, la1, 43, 1
+PARAM, Float_RhumbL_Dist, lo1, 43, 2
+PARAM, Float_RhumbL_Dist, la2, 43, 3
+PARAM, Float_RhumbL_Dist, lo2, 43, 4
+PARAM, Float_RhumbL_Dist, out, 43, 5
+PUB, Float_RhumbL_Dist, 43, 6
+PARAM, Float_RhumbL_Const_Brg, in, 44, 0
+PARAM, Float_RhumbL_Const_Brg, la1, 44, 1
+PARAM, Float_RhumbL_Const_Brg, lo1, 44, 2
+PARAM, Float_RhumbL_Const_Brg, la2, 44, 3
+PARAM, Float_RhumbL_Const_Brg, lo2, 44, 4
+PARAM, Float_RhumbL_Const_Brg, out, 44, 5
+PUB, Float_RhumbL_Const_Brg, 44, 6
+PARAM, RhumbL_Dead_Recon, in1, 45, 0
+PARAM, RhumbL_Dead_Recon, la1, 45, 1
+PARAM, RhumbL_Dead_Recon, lo1, 45, 2
+PARAM, RhumbL_Dead_Recon, in2, 45, 3
+PARAM, RhumbL_Dead_Recon, d, 45, 4
+PARAM, RhumbL_Dead_Recon, in3, 45, 5
+PARAM, RhumbL_Dead_Recon, b, 45, 6
+PARAM, RhumbL_Dead_Recon, pla2_, 45, 7
+PARAM, RhumbL_Dead_Recon, plo2_, 45, 8
+PARAM, RhumbL_Dead_Recon, out, 45, 9
+PUB, RhumbL_Dead_Recon, 45, 10
+PARAM, RhumbL_CPA, i1, 46, 0
+PARAM, RhumbL_CPA, la, 46, 1
+PARAM, RhumbL_CPA, lo, 46, 2
+PARAM, RhumbL_CPA, i2, 46, 3
+PARAM, RhumbL_CPA, cr, 46, 4
+PARAM, RhumbL_CPA, i3, 46, 5
+PARAM, RhumbL_CPA, sp, 46, 6
+PARAM, RhumbL_CPA, tLa, 46, 7
+PARAM, RhumbL_CPA, tLo, 46, 8
+PARAM, RhumbL_CPA, tCr, 46, 9
+PARAM, RhumbL_CPA, tSp, 46, 10
+PARAM, RhumbL_CPA, pd_, 46, 11
+PARAM, RhumbL_CPA, o1, 46, 12
+PARAM, RhumbL_CPA, pt_, 46, 13
+PARAM, RhumbL_CPA, o2, 46, 14
+PUB, RhumbL_CPA, 46, 15

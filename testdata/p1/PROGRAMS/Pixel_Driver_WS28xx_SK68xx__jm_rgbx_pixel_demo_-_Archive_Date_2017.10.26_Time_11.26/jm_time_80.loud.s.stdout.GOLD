@@ -1,0 +1,28 @@
+CON, CLK_FREQ, 80000000
+CON, US_001, 80
+CON, MS_001, 80000
+CON, POSXMS, 26843
+CON, DELTATIX, -2147440000
+PUB, null, 0, 0
+PUB, start, 1, 0
+PARAM, startx, now, 2, 0
+PUB, startx, 2, 1
+PARAM, set, ms, 3, 0
+PUB, set, 3, 1
+PARAM, set_secs, secs, 4, 0
+PUB, set_secs, 4, 1
+PUB, millis, 5, 0
+PUB, seconds, 6, 0
+PARAM, adjust, ms, 7, 0
+PUB, adjust, 7, 1
+PARAM, adjust_secs, secs, 8, 0
+PUB, adjust_secs, 8, 1
+PUB, mark, 9, 0
+PUB, sync_point, 10, 0
+PUB, hold, 11, 0
+PUB, release, 12, 0
+PUB, on_hold, 13, 0
+PARAM, pause, ms, 14, 0
+PUB, pause, 14, 1
+PARAM, pause_us, us, 15, 0
+PUB, pause_us, 15, 1

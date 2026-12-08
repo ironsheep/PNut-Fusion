@@ -1,0 +1,25 @@
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _ON, 1
+CON, _LOW, 0
+CON, _OFF, 0
+CON, _ENABLE, 1
+CON, _DISABLE, 0
+CON, _debounceMask, 65024
+CON, _edgeMask, 65280
+CON, _swEdgeDetc, 15
+CON, _swOn, 255
+PARAM, start, _b0, 0, 0
+PARAM, start, _b1, 0, 1
+PARAM, start, _b2, 0, 2
+PARAM, start, _s1, 0, 3
+PARAM, start, _s2, 0, 4
+PARAM, start, _s3, 0, 5
+PARAM, start, _s4, 0, 6
+PARAM, start, _s5, 0, 7
+PUB, start, 0, 8
+PUB, Stop, 1, 0
+PUB, GetDMXAddress, 2, 0
+PARAM, GetSwitch, _sw, 3, 0
+PUB, GetSwitch, 3, 1

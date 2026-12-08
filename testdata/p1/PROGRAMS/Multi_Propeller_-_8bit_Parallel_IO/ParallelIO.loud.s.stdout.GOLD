@@ -1,0 +1,27 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, AS_TRANSMITTER, -1
+CON, AS_RECEIVER, 0
+CON, CMD_HUBtoCOG, 1
+CON, CMD_COGtoHUB, 2
+CON, CMD_Transmit, 3
+CON, CMD_Receive, 4
+CON, MSIZE, 256
+PARAM, Start, InOut, 0, 0
+PARAM, Start, DATpin, 0, 1
+PARAM, Start, RTSpin, 0, 2
+PARAM, Start, CTSpin, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PUB, GetResult, 2, 0
+PUB, GetValue, 3, 0
+PARAM, LoadBuffer, aData, 4, 0
+PARAM, LoadBuffer, nlongs, 4, 1
+PUB, LoadBuffer, 4, 2
+PARAM, TransmitBuffer, nBytes, 5, 0
+PUB, TransmitBuffer, 5, 1
+PARAM, ReceiveBuffer, nBytes, 6, 0
+PUB, ReceiveBuffer, 6, 1
+PARAM, UnloadBuffer, aData, 7, 0
+PARAM, UnloadBuffer, nLongs, 7, 1
+PUB, UnloadBuffer, 7, 2

@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _pinGroup, 2
+CON, _linePoints, 4
+CON, _horizontalResolution, 160
+CON, _verticalResolution, 120
+PUB, demo, 0, 0

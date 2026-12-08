@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+PC_Text.str
+PC_Text.dec
+PC_Text.hex
+PC_Text.bin
+PC_Text.out
+PC_Text.setcolors
+PC_Text.print
+---------------
+    7 methods removed
+    0 objects removed
+  196 bytes saved
+--------------------------

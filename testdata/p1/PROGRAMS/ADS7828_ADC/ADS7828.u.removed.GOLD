@@ -1,0 +1,50 @@
+Unused Method Elimination:
+Unused Methods:
+PC_Interface.present
+PC_Interface.button
+PC_Interface.buttons
+PC_Interface.abs_x
+PC_Interface.abs_y
+PC_Interface.abs_z
+PC_Interface.delta_reset
+PC_Interface.delta_x
+PC_Interface.delta_y
+PC_Interface.delta_z
+PC_Interface.key
+PC_Interface.getkey
+PC_Interface.newkey
+PC_Interface.gotkey
+PC_Interface.clearkeys
+PC_Interface.hex
+PC_Interface.bin
+PC_Interface.cls
+PC_Interface.plot
+PC_Interface.drawto
+PC_Interface.box
+PC_Interface.clrbox
+PC_Interface.invbox
+PC_Interface.rbox
+PC_Interface.circle
+PC_Interface.showpointer
+PC_Interface.hidepointer
+PC_Interface.locate
+PC_Interface.setcol
+PC_Interface.rxcheck
+PC_Interface.graf
+Basic_I2C_Driver.ReadPage
+Basic_I2C_Driver.ReadByte
+Basic_I2C_Driver.ReadWord
+Basic_I2C_Driver.ReadLong
+Basic_I2C_Driver.WritePage
+Basic_I2C_Driver.WriteByte
+Basic_I2C_Driver.WriteWord
+Basic_I2C_Driver.WriteLong
+Basic_I2C_Driver.WriteWait
+Basic_I2C_Driver.devicePresent
+Basic_I2C_Driver.writeLocation
+Basic_I2C_Driver.readLocation
+---------------
+   43 methods removed
+    0 objects removed
+ 1092 bytes saved
+--------------------------

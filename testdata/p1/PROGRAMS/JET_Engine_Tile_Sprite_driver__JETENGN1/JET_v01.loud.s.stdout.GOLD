@@ -1,0 +1,45 @@
+CON, X_Length, 32
+CON, Y_Length, 24
+CON, SCANLINE_BUFFER, 30720
+CON, x_tiles, 16
+CON, y_tiles, 12
+CON, NUM_LINES, 224
+CON, SPR_BUCKETS, 28928
+CON, request_scanline, 28926
+CON, tilemap_adr, 28924
+CON, tile_adr, 28922
+CON, border_color, 28920
+CON, oam_adr, 28918
+CON, oam_in_use, 28916
+CON, debug_shizzle, 28912
+CON, text_colors, 28910
+CON, first_subscreen, 28908
+CON, buffer_attribs, 28900
+CON, aatable, 28868
+CON, aatable8, 28852
+CON, num_sprites, 32
+PARAM, tv_start, NorP, 0, 0
+PUB, tv_start, 0, 1
+PUB, tv_stop, 1, 0
+PARAM, start, video_pins, 2, 0
+PARAM, start, NorP, 2, 1
+PARAM, start, cog_num, 2, 2
+PUB, start, 2, 3
+PUB, Wait_Vsync, 3, 0
+PUB, Wait_frickVsync, 4, 0
+PARAM, Set_Border_Color, bcolor, 5, 0
+PUB, Set_Border_Color, 5, 1
+PARAM, Set_Filter, i1, 6, 0
+PARAM, Set_Filter, s1p, 6, 1
+PARAM, Set_Filter, s1e, 6, 2
+PARAM, Set_Filter, s1s, 6, 3
+PARAM, Set_Filter, i2, 6, 4
+PARAM, Set_Filter, s2p, 6, 5
+PARAM, Set_Filter, s2e, 6, 6
+PARAM, Set_Filter, s2s, 6, 7
+PUB, Set_Filter, 6, 8
+PARAM, Set_Scrollborder, pal, 7, 0
+PARAM, Set_Scrollborder, patp, 7, 1
+PARAM, Set_Scrollborder, pate, 7, 2
+PARAM, Set_Scrollborder, pats, 7, 3
+PUB, Set_Scrollborder, 7, 4

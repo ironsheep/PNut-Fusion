@@ -1,0 +1,9 @@
+Unused Method Elimination:
+Unused Methods:
+BitManipulator.CHANGE
+BitManipulator.FILL
+---------------
+    2 methods removed
+    0 objects removed
+   80 bytes saved
+--------------------------

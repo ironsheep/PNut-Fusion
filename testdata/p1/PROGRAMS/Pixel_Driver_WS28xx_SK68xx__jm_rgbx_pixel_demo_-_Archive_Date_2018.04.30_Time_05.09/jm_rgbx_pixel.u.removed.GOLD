@@ -1,0 +1,37 @@
+Unused Method Elimination:
+Unused Methods:
+jm_rgbx_pixel.start_2811
+jm_rgbx_pixel.start_2812
+jm_rgbx_pixel.start_2812b
+jm_rgbx_pixel.start_2813
+jm_rgbx_pixel.start_6812x
+jm_rgbx_pixel.startx
+jm_rgbx_pixel.stop
+jm_rgbx_pixel.use
+jm_rgbx_pixel.connected
+jm_rgbx_pixel.color
+jm_rgbx_pixel.colorx
+jm_rgbx_pixel.wheel
+jm_rgbx_pixel.wheelx
+jm_rgbx_pixel.set
+jm_rgbx_pixel.setx
+jm_rgbx_pixel.scale_rgbw
+jm_rgbx_pixel.set_rgbw
+jm_rgbx_pixel.set_red
+jm_rgbx_pixel.set_green
+jm_rgbx_pixel.set_blue
+jm_rgbx_pixel.set_white
+jm_rgbx_pixel.set_all
+jm_rgbx_pixel.fill
+jm_rgbx_pixel.morph
+jm_rgbx_pixel.clear
+jm_rgbx_pixel.read
+jm_rgbx_pixel.gamma
+jm_rgbx_pixel.running
+jm_rgbx_pixel.address
+jm_rgbx_pixel.num_pixels
+---------------
+   30 methods removed
+    0 objects removed
+  944 bytes saved
+--------------------------

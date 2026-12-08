@@ -1,0 +1,4 @@
+top.spin(4:15) : error : Undefined symbol
+Line:
+  x := string(foo1)
+Offending Item: foo1

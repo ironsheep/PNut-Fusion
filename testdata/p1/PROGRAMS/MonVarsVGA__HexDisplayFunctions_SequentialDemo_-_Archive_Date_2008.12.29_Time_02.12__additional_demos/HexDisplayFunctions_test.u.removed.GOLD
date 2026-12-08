@@ -1,0 +1,20 @@
+Unused Method Elimination:
+Unused Methods:
+Numbers.FromStr
+Numbers.InBaseRange
+MonVarsVGA.Start
+MonVarsVGA.SHexStart
+MonVarsVGA.LiveBlankScreen
+MonVarsVGA.RedLine
+MonVarsVGA.RowForegroundColor
+MonVarsVGA.RowBackgroundColor
+MonVarsVGA.GetStack
+MonVarsVGA.SafePutFrontierByte
+MonVarsVGA.BlankNumber
+MonVarsVGA.NeutralizeIfLeftByte
+HexDisplayFunctions_test.LockHog
+---------------
+   13 methods removed
+    0 objects removed
+  492 bytes saved
+--------------------------

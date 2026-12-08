@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PUB, start, 0, 0
+PARAM, dumpMapStrings, mapStructure, 1, 0
+PUB, dumpMapStrings, 1, 1
+PARAM, dumpMapBinary, mapStructure, 2, 0
+PUB, dumpMapBinary, 2, 1

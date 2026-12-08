@@ -1,0 +1,9 @@
+PARAM, initialize, data, 0, 0
+PARAM, initialize, clock, 0, 1
+PARAM, initialize, chipselect, 0, 2
+PUB, initialize, 0, 3
+PARAM, tx, info, 1, 0
+PUB, tx, 1, 1
+PUB, stop, 2, 0
+PUB, checkstart, 3, 0
+PUB, rx, 4, 0

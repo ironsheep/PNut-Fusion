@@ -1,0 +1,44 @@
+Compiling...
+Clock_Simulator.spin
+Done.
+Program size is 92 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: GO
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: PARAMETER
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 0000001C (00000014)   NAME: LOOP
+TYPE: 4A   VALUE: 0000002C (00000024)   NAME: DIRAVAL
+TYPE: 4A   VALUE: 00000030 (00000028)   NAME: CTRAVAL
+TYPE: 4A   VALUE: 00000034 (0000002c)   NAME: PERIOD
+TYPE: 4B   VALUE: 00000038 (00000030)   NAME: TIME
+TYPE: 4B   VALUE: 00000038 (00000034)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLOCKPIN
+
+Distilled longs: 0
+
+OBJ bytes: 110
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 04 00 4C 00 4C 00 02 00 38 00 00 00 09 EC BF A0   ..L.L...8.......
+0010- 0A F0 BF A0 01 F4 FF A0 F1 19 BC A0 0B 18 BC 80   ................
+0020- F0 1B BC 08 0B 18 BC F8 0D F8 BF A4 05 00 7C 5C   ..............|\
+0030- 00 00 00 00 00 00 00 10 2B 2C 0A 00 64 F3 C5 2C   ........+,..d..,
+0040- C4 30 64 EC C5 30 34 C7 08 43 2C 39 1F 40 41 32   .0d..04..C,9.@A2
+0050- 86 5F 43 4C 4B 4D 4F 44 45 10 08 04 00 00 5F 58   ._CLKMODE....._X
+0060- 49 4E 46 52 45 51 10 40 4B 4C 00 47 4F 01         INFREQ.@KL.GO.
+120Hz 'Zero-Crossing" pulse generated with PWM version of NCO/PWM counter mode
+
+Object "Clock_Simulator" Interface:
+
+PUB  go(ClockPin)
+
+Program:  19 Longs
+Variable: 1 Longs
+
+_________________
+PUB  go(ClockPin)
+
+assembly cog fetches the value in parameter for PWM perecentage

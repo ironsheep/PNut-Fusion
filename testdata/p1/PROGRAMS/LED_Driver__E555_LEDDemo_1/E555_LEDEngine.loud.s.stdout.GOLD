@@ -1,0 +1,6 @@
+PARAM, LEDFrequency, newFrequency, 0, 0
+PARAM, LEDFrequency, LEDPinNumber, 0, 1
+PUB, LEDFrequency, 0, 2
+PARAM, LEDBrightness, newBrightness, 1, 0
+PARAM, LEDBrightness, LEDPinNumber, 1, 1
+PUB, LEDBrightness, 1, 2

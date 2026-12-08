@@ -1,0 +1,426 @@
+Compiling...
+FFDS1.spin
+Done.
+Program size is 980 bytes
+TYPE: 43   VALUE: 00000800 (00000000)   NAME: BUF_LEN
+TYPE: 43   VALUE: 00000052 (00000000)   NAME: MIN_HALF_PERIOD
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: XON
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: XOFF
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000402 (00000004)   NAME: STARTCLOCK
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETBAUD
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: SETBAUDCLOCK
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: TXCHECK
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: TXBUF
+TYPE: 53   VALUE: 0000020A (00000004)   NAME: TXBUFNOWAIT
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: WAITFORTX
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: RXFLUSH
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: RXCHECK
+TYPE: 53   VALUE: 0000010E (00000004)   NAME: RXTIME
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: RX
+TYPE: 53   VALUE: 00000210 (00000004)   NAME: RXBUF
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 00000212 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000213 (00000004)   NAME: BIN
+TYPE: 53   VALUE: 00000114 (00000004)   NAME: ATOI
+TYPE: 53   VALUE: 00000115 (00000004)   NAME: HTOI
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: WRITE_BUF_PTR
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SEND_TEMP
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: HALF_BIT_PERIOD
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: RX_HEAD
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: RX_TAIL
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: RX_BUFFER
+TYPE: 45   VALUE: 00000800 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 00000058 (00000000)   NAME: FDS_ENTRY
+TYPE: 4A   VALUE: 0000007C (00000024)   NAME: RESET_PHSB
+TYPE: 4A   VALUE: 00000080 (00000028)   NAME: RX_MAIN
+TYPE: 4A   VALUE: 0000009C (00000044)   NAME: GET_BIT
+TYPE: 4A   VALUE: 000000DC (00000084)   NAME: TX_JUMP
+TYPE: 4A   VALUE: 000000E0 (00000088)   NAME: LOCKSTEP
+TYPE: 4A   VALUE: 000000E8 (00000090)   NAME: LOCKSTEP_RET
+TYPE: 4A   VALUE: 000000EC (00000094)   NAME: TX_MAIN
+TYPE: 4A   VALUE: 00000110 (000000b8)   NAME: TX_BYTE
+TYPE: 4A   VALUE: 00000130 (000000d8)   NAME: TX_BIT
+TYPE: 4A   VALUE: 00000150 (000000f8)   NAME: PERIOD_PTR
+TYPE: 4A   VALUE: 00000154 (000000fc)   NAME: MASKRX
+TYPE: 4A   VALUE: 00000158 (00000100)   NAME: MASKTX
+TYPE: 4A   VALUE: 0000015C (00000104)   NAME: RX_BEGIN_PTR
+TYPE: 4A   VALUE: 00000160 (00000108)   NAME: RX_BEGIN_PTR_SUB_1
+TYPE: 4A   VALUE: 00000164 (0000010c)   NAME: RX_END_PTR
+TYPE: 4A   VALUE: 00000168 (00000110)   NAME: RX_HEAD_IDX
+TYPE: 4A   VALUE: 0000016C (00000114)   NAME: CTRA_VAL
+TYPE: 4A   VALUE: 00000170 (00000118)   NAME: CTRB_VAL
+TYPE: 4A   VALUE: 00000174 (0000011c)   NAME: WRITE_BIT
+TYPE: 4A   VALUE: 00000178 (00000120)   NAME: UPDATE_HEAD_PTR
+TYPE: 4A   VALUE: 0000017C (00000124)   NAME: RX_BUFFER_BYTES
+TYPE: 4B   VALUE: 00000180 (00000128)   NAME: TMP
+TYPE: 4B   VALUE: 00000180 (0000012c)   NAME: STEP_CLOCKS
+TYPE: 4B   VALUE: 00000180 (00000130)   NAME: BITS_IN
+TYPE: 4B   VALUE: 00000180 (00000134)   NAME: HALF_BITS_OUT
+TYPE: 4B   VALUE: 00000180 (00000138)   NAME: BYTES_OUT
+TYPE: 4B   VALUE: 00000180 (0000013c)   NAME: DATA_IN
+TYPE: 4B   VALUE: 00000180 (00000140)   NAME: TIMESTAMP
+TYPE: 4B   VALUE: 00000180 (00000144)   NAME: WRITE_PTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RX_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TX_PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RX_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TX_PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RATE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SYSCLOCK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: GOT_RATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RATE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SYSCLOCK
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: GOT_RATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRING_PTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR_VAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUF_PTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BUFFER_BYTES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUF_PTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BUFFER_BYTES
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TOUT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUF_PTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BUFFER_BYTES
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SPLIT_BYTES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: INT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SIGN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: INT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: C
+
+Distilled longs: 0
+
+OBJ bytes: 1158
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 14 08 C4 03 C4 03 16 00 80 01 00 00 8A 01 00 00   ................
+0010- 08 02 00 00 15 02 00 00 1D 02 00 00 31 02 00 00   ............1...
+0020- 43 02 00 00 4B 02 00 00 4E 02 00 00 60 02 00 00   C...K...N...`...
+0030- 6F 02 00 00 73 02 00 00 78 02 00 00 90 02 04 00   o...s...x.......
+0040- AB 02 00 00 B5 02 04 00 EB 02 04 00 29 03 00 00   ............)...
+0050- 51 03 00 00 68 03 04 00 96 03 04 00 01 F8 FF A4   Q...h...........
+0060- 45 F0 BF A0 40 EC BF A0 46 F2 BF A0 02 F6 FF A0   E...@...F.......
+0070- 3E 96 BC 08 F0 EB 3F 08 4B A0 BC A0 F1 A1 BC 80   >.....?.K.......
+0080- 00 FA FF A0 21 48 BC 5C FD 99 BC A2 0A 00 68 5C   ....!H.\......h\
+0090- 21 48 BC 5C 4B 98 3C 87 21 48 B0 5C 08 98 FC A0   !H.\K.<.!H.\....
+00A0- 21 48 BC 5C F2 7F 3C 61 01 9E FC 30 21 48 BC 5C   !H.\..<a...0!H.\
+00B0- 11 98 FC E4 18 9E FC 28 21 48 BC 5C F2 7F 3C 61   .......(!H.\..<a
+00C0- 09 00 4C 5C 41 88 BC 80 44 9E 3C 00 21 48 BC 5C   ..L\A...D.<.!H.\
+00D0- 42 88 BC 84 49 88 BC E0 48 88 3C 04 0A FA FF EC   B...I...H.<.....
+00E0- 25 00 7C 5C 4B A0 BC F8 47 F8 BF 20 00 00 7C 5C   %.|\K...G.. ..|\
+00F0- F0 9D BC 08 22 42 FC 5C 3E 96 BC 08 22 42 FC 5C   ...."B.\>..."B.\
+0100- 25 9C 7C EC 4E A2 BC A0 10 9C FC 28 01 9C FC 80   %.|.N......(....
+0110- 22 42 FC 5C 51 94 BC 00 01 A2 FC 80 00 95 FC 68   "B.\Q..........h
+0120- 22 42 FC 5C 17 94 FC 2C 16 94 FC 38 4A F8 BF A0   "B.\...,...8J...
+0130- 14 9A FC A0 22 42 FC 5C 01 8E FC 6C 36 9A FC E4   ...."B.\...l6...
+0140- 22 42 FC 5C 2E 9C FC E4 F0 9D 3C 08 22 42 FC 5C   "B.\......<."B.\
+0150- 26 00 7C 5C 00 00 00 00 00 00 00 00 00 00 00 00   &.|\............
+0160- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0170- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0180- 00 08 00 00 00 64 68 6C 35 C0 05 02 33 32 01 05   .....dhl5...32..
+0190- 03 35 C6 81 6C 80 C5 81 58 68 35 FE 0A 0C 68 F3   .5..l...Xh5...h.
+01A0- C5 81 58 37 1B 68 EA C5 81 6C 35 C6 81 70 80 C5   ..X7.h...l5..p..
+01B0- 81 54 64 35 FE 0A 0F 64 F3 C5 81 54 3B 54 00 00   .Td5...d...T;T..
+01C0- 00 64 EA C5 81 70 01 6C 70 05 05 4B C5 81 50 8B   .d...p.lp..K..P.
+01D0- 10 35 37 0A 18 8B 10 C5 81 5C C4 81 5C 36 ED C5   .57......\..\6..
+01E0- 81 60 8B 10 37 0A EC C5 81 64 35 AA 0E 80 A9 0C   .`..7....d5.....
+01F0- AB 0C C5 81 78 36 41 36 34 C7 58 43 28 EC 89 88   ....x6A64.XC(...
+0200- 10 88 88 10 0A 05 40 0B 7D 34 33 32 88 88 10 0A   ......@.}432....
+0210- 07 8A 88 10 98 36 ED 21 32 00 64 35 C0 05 05 61   .....6.!2.d5...a
+0220- 32 68 36 E2 64 36 E2 EC 64 F6 61 60 38 52 E4 49   2h6.d6..d.a`8R.I
+0230- 38 52 62 5E 32 64 80 0A 0D 64 64 16 36 ED 37 03   8Rb^2d...dd.6.7.
+0240- E3 EA 41 40 0B 7D 32 64 45 47 41 40 0B 7D 32 34   ..A@.}2dEGA@.}24
+0250- 33 32 68 35 FA 0A 0C 64 68 36 ED 37 03 E3 EA 41   32h5...dh6.7...A
+0260- 40 0B 7D 32 68 35 FA 0A 09 64 68 36 ED 37 03 E3   @.}2h5...dh6.7..
+0270- EA 41 32 40 0B 7D 32 A8 0C A9 0E 32 34 61 A8 0E   .A2@.}2....24a..
+0280- A8 0C FB 0A 0E A8 0E 98 10 61 A8 0E 36 EC 37 0A   .........a..6.7.
+0290- F7 A9 0E 32 35 C0 39 03 E8 F6 64 F4 3F 91 EC 69   ...25.9...d.?..i
+02A0- 00 05 0D 61 60 3F 91 68 ED F0 35 F9 0B 72 32 00   ...a`?.h..5..r2.
+02B0- 05 0D 62 80 35 F9 0B 77 32 A8 0E 68 EC 37 0A ED   ..b.5..w2..h.7..
+02C0- 35 E4 6D 37 0A A8 0C EC A8 0E ED 37 0A F7 68 F9   5.m7.......7..h.
+02D0- 0B 71 64 8B 10 A8 0E EC 68 6C ED 1C 64 68 EC 6C   .qd.....hl..dh.l
+02E0- ED 8B 10 6C 1C A8 0E 68 EC 37 0A F7 A9 0E 32 64   ...l...h.7....2d
+02F0- 35 F9 0A 07 66 46 01 38 2D 05 07 3B 3B 9A CA 00   5...fF.8-..;;...
+0300- 69 38 0A 08 27 64 68 FE 0A 10 01 64 68 F6 38 30   i8..'dh....dh.80
+0310- EC 05 07 68 66 57 62 1C 04 0C 60 68 36 FC F2 0A   ...hfWb...`h6...
+0320- 05 01 38 30 05 07 38 0A 6A 56 09 59 32 37 02 68   ..80..8.jV.Y27.h
+0330- ED 37 00 E3 66 43 68 08 1B 01 35 39 03 4C 37 01   .7..fCh...59.L7.
+0340- 66 C1 37 23 E8 38 30 38 39 12 38 41 38 46 12 0F   f.7#.8089.8A8F..
+0350- 05 07 09 65 32 37 04 68 ED 66 43 68 08 0D 01 36   ...e27.h.fCh...6
+0360- 66 C1 36 E8 38 30 EC 05 07 09 73 32 36 69 39 03   f.6.80....s26i9.
+0370- 8E 64 80 38 2D 0D 0C 38 30 38 39 0E 09 37 02 14   .d.8-..8089..7..
+0380- 04 14 0C 34 69 0C 60 38 0A F4 64 80 EC 38 30 ED   ...4i.`8..d..80.
+0390- 61 0C 66 2E 04 58 68 62 54 32 36 39 03 AD 66 AE   a.f..XhbT269..f.
+03A0- 80 38 61 38 66 13 38 30 38 39 13 38 41 38 46 13   .8a8f.8089.8A8F.
+03B0- 0F 6A 80 0A 0F 37 01 62 43 68 38 09 EC 37 23 E8   .j...7.bCh8..7#.
+03C0- 62 4A 04 56 32 00 00 00 97 42 55 46 5F 4C 45 4E   bJ.V2....BUF_LEN
+03D0- 10 00 08 00 00 4D 49 4E 5F 48 41 4C 46 5F 50 45   .....MIN_HALF_PE
+03E0- 52 49 4F 44 10 52 00 00 00 58 4F 4E 10 11 00 00   RIOD.R...XON....
+03F0- 00 58 4F 46 46 10 13 00 00 00 53 54 41 52 54 03   .XOFF.....START.
+0400- 53 54 41 52 54 43 4C 4F 43 4B 04 53 54 4F 50 00   STARTCLOCK.STOP.
+0410- 53 45 54 42 41 55 44 01 53 45 54 42 41 55 44 43   SETBAUD.SETBAUDC
+0420- 4C 4F 43 4B 02 53 54 52 01 54 58 01 54 58 43 48   LOCK.STR.TX.TXCH
+0430- 45 43 4B 00 54 58 42 55 46 02 54 58 42 55 46 4E   ECK.TXBUF.TXBUFN
+0440- 4F 57 41 49 54 02 57 41 49 54 46 4F 52 54 58 00   OWAIT.WAITFORTX.
+0450- 52 58 46 4C 55 53 48 00 52 58 43 48 45 43 4B 00   RXFLUSH.RXCHECK.
+0460- 52 58 54 49 4D 45 01 52 58 00 52 58 42 55 46 02   RXTIME.RX.RXBUF.
+0470- 44 45 43 01 48 45 58 02 42 49 4E 02 41 54 4F 49   DEC.HEX.BIN.ATOI
+0480- 01 48 54 4F 49 01                                 .HTOI.
+             FFDS1        
+  (Fast Full-Duplex Serial, 1 cog)
+
+  version 1.0
+
+  Jonathan Dummer (lonesock)
+
+  FFDS1 provides a fast and stable serial interface
+  using a single cog.
+
+  Max baudrate = clkfreq / (86 * 2)
+
+  Clock  | MaxBaud | Standard
+  -------+---------+---------
+  96 MHz | 558_139 | 500_000    <- 6MHz XTAL at 16x PLL
+  80 MHz | 465_116 | 460_800    <- 5MHz XTAL at 16x PLL (most common)
+  12 MHz |  69_767 |  57_600    <- approx RCFAST
+  20 kHz |     116 | hah hah    <- approx RCSLOW
+
+  Bit period is calculated to the nearest 2 clocks.
+  So, the bit period should be within 1 clock, or
+  12.5 ns at 80 MHz.
+
+  *** Special thanks to kuroneko for the "tjz phsb, #rx_main wr" trick!
+
+Object "FFDS1" Interface:
+
+PUB  Start( rx_pin, tx_pin, rate )
+PUB  StartClock( rx_pin, tx_pin, rate, sysclock )
+PUB  Stop
+PUB  SetBaud( rate ) : 
+PUB  SetBaudClock( rate, sysclock ) : 
+PUB  Str( string_ptr )
+PUB  Tx( char_val )
+PUB  TxCheck
+PUB  TxBuf( buf_ptr, buffer_bytes )
+PUB  TxBufNoWait( buf_ptr, buffer_bytes )
+PUB  WaitForTx
+PUB  RxFlush
+PUB  RxCheck : 
+PUB  RxTime( ms ) : 
+PUB  Rx : 
+PUB  RxBuf( buf_ptr, buffer_bytes )
+PUB  Dec(value)
+PUB  Hex(value, digits)
+PUB  Bin(value, digits)
+PUB  AToI( strptr ) : 
+PUB  HToI( strptr ) : 
+
+Program:  241 Longs
+Variable: 517 Longs
+
+__________________________________
+PUB  Start( rx_pin, tx_pin, rate )
+
+
+_________________________________________________
+PUB  StartClock( rx_pin, tx_pin, rate, sysclock )
+
+  * Starts the FFDS1 PASM engine running in a new cog.
+  > rx_pin : the pin [0..31] for incoming data.
+  > tx_pin : the pin [0..31] for outgoing data.
+             Must not equal rx_pin.  Use -1 to disable TX.
+  > rate   : the initial baud rate
+  < Returns TRUE (-1) if the cog started OK
+  
+  e.g. Start( 31, 30, 460_800 ) ' communicate with the PC over the programming link.
+
+_________
+PUB  Stop
+
+  * Stops the FFDS1 PASM engine, if it is running.
+
+_______________________
+PUB  SetBaud( rate ) : 
+
+  * Does a live update of the baud rate in the FFDS1 engine.
+  > rate     : desired baud rate of the FFDS1 engine.
+  < Returns TRUE if the baud rate was achieved
+
+  e.g. got_desired_rate := SetBaud( 9600 )
+
+______________________________________
+PUB  SetBaudClock( rate, sysclock ) : 
+
+  * Does a live update of the baud rate in the FFDS1 engine.
+  > rate     : desired baud rate of the FFDS1 engine.
+  > sysclock : the system clock, use CLKFREQ, or provide your own (useful when using RCFAST)
+  < Returns TRUE if the baud rate was achieved
+
+  e.g. got_desired_rate := SetBaudClock( 9600, clkfreq )
+  e.g. got_desired_rate := SetBaudClock( 9600, actual_sys_clock_freq )
+
+______________________
+PUB  Str( string_ptr )
+
+  * Sends a string over the serial line.
+  > string_ptr : a pointer to a 0-terminated string in Hub RAM
+
+  e.g. Str( string( "I don't like Spin's string() command" ) )
+
+___________________
+PUB  Tx( char_val )
+
+  * Sends down a single character
+
+  e.g. Tx( 13 ) ' send a CR
+
+____________
+PUB  TxCheck
+
+  * FFDS1 does not buffer outgoing data, so return true
+
+___________________________________
+PUB  TxBuf( buf_ptr, buffer_bytes )
+
+  * Sends a raw buffer over the serial line.
+  > buf_ptr      : a pointer to a byte array in Hub RAM.
+  > buffer_bytes : the number of bytes to send.
+
+  e.g. TxBuf( @some_buffer, buffer_size_in_bytes )
+  e.g. TxBuf( @some_string, strsize( @some_string ) )  
+
+_________________________________________
+PUB  TxBufNoWait( buf_ptr, buffer_bytes )
+
+  * Sends a raw buffer over the serial line, but returns immediately (non-blocking).
+  > buf_ptr      : a pointer to a byte array in Hub RAM.
+  > buffer_bytes : the number of bytes to send.
+
+  e.g. TxBufNoWait( @some_buffer, buffer_size_in_bytes )
+  e.g. TxBufNoWait( @some_string, strsize( @some_string ) )  
+
+______________
+PUB  WaitForTx
+
+  * Blocking wait until the transmit cog is finished with the Hub RAM.
+  * Only useful after TxBufNoWait.
+
+____________
+PUB  RxFlush
+
+  * Flushes receive buffer
+
+_______________
+PUB  RxCheck : 
+
+  * Checks if byte is waiting in the buffer, but doesn't wait.
+  < returns -1 if no byte received, $00..$FF if byte
+
+  e.g. if (c := RxCheck) < 0
+
+____________________
+PUB  RxTime( ms ) : 
+
+  * Waits for a byte to be received or a timeout to occur.
+  > ms : the number of milliseconds to wait for an incoming byte
+  < returns -1 if no byte received, $00..$FF if byte
+
+  e.g. if (c := RxTime( 10 )) < 0
+
+__________
+PUB  Rx : 
+
+  * Receives a byte, and will wait forever to get one.
+  < returns $00..$FF
+
+  e.g. c := Rx
+
+___________________________________
+PUB  RxBuf( buf_ptr, buffer_bytes )
+
+  * Receives N bytes
+  * will wait forever to get them.
+  * not long aligned
+  * must be < bufsize
+
+_______________
+PUB  Dec(value)
+
+  * Sends a decimal number over the serial link.
+  > value : the number to send.
+
+  e.g. Dec( 10 ) ' sends "10"
+
+_______________________
+PUB  Hex(value, digits)
+
+  * Sends a hexadecimal number over the serial link.
+  > value  : the number to send.
+  > digits : how many hex digits to send (typically 2 per byte)
+
+  e.g. Hex( 10, 2 ) ' sends "0A"
+
+_______________________
+PUB  Bin(value, digits)
+
+  * Sends a binary number over the serial link.
+  > value  : the number to send.
+  > digits : how many binary digits to send (typically 8 per byte)
+
+  e.g. Bin( 10, 4 ) ' sends "1010"
+
+______________________
+PUB  AToI( strptr ) : 
+
+  * Converts a string to an integer
+  > strptr : pointer to a string with a base-10 integer in it
+  < Returns the integer, or 0 if no base-10 digits were found.
+
+  e.g. i := AToI( string( "-42" ) ) ' returns -42 
+
+______________________
+PUB  HToI( strptr ) : 
+
+  * Converts a hexadecimal string to an integer
+  > strptr : pointer to a string with a hexadecimal number in it
+  < Returns the integer, or 0 if no base-16 digits were found.
+
+  e.g. i := HToI( string( "2A" ) )  ' returns 42 
+
++---------------------------------------------------------------------------------------+
+|                               TERMS OF USE: MIT License                               |
+|                                                                                       |
+| Permission is hereby granted, free of charge, to any person obtaining a copy of this  |
+| software and associated documentation files (the "Software"), to deal in the Software |
+| without restriction, including without limitation the rights to use, copy, modify,    |
+| merge, publish, distribute, sublicense, and/or sell copies of the Software, and to    |
+| permit persons to whom the Software is furnished to do so, subject to the following   |
+| conditions:                                                                           |
+|                                                                                       |
+| The above copyright notice and this permission notice shall be included in all copies |
+| or substantial portions of the Software.                                              |
+|                                                                                       |
+| THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,   |
+| INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A         |
+| PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT    |
+| HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF  |
+| CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE  |
+| OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                         |
++---------------------------------------------------------------------------------------+

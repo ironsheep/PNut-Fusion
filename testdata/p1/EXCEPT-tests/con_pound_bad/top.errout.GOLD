@@ -1,0 +1,4 @@
+top.spin(2:5) : error : Expected "," or end of line
+Line:
+  #,a
+Offending Item: a

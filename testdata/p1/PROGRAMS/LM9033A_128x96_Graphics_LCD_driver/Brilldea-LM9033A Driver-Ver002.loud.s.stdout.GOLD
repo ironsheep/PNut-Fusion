@@ -1,0 +1,49 @@
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _ON, 1
+CON, _LOW, 0
+CON, _OFF, 0
+CON, _ENABLE, 1
+CON, _DISABLE, 0
+CON, _reset, 65536
+CON, _initLCD, 131072
+CON, _screenUpdate, 196608
+CON, _setGrayLevel, 262144
+CON, _powerSave, 327680
+CON, _dispForce, 393216
+CON, _disp, 458752
+CON, _dispInv, 524288
+CON, _Contrast, 589824
+CON, _backLight, 655360
+CON, _LEDscale, 16777216
+PARAM, start, _cs, 0, 0
+PARAM, start, _rst, 0, 1
+PARAM, start, _rs, 0, 2
+PARAM, start, _sc, 0, 3
+PARAM, start, _sd, 0, 4
+PARAM, start, _bl, 0, 5
+PUB, start, 0, 6
+PUB, stop, 1, 0
+PUB, reset, 2, 0
+PARAM, initialize, a, 3, 0
+PARAM, initialize, b, 3, 1
+PUB, initialize, 3, 2
+PARAM, screenUpdate, a, 4, 0
+PARAM, screenUpdate, b, 4, 1
+PUB, screenUpdate, 4, 2
+PARAM, setGrayLevel, a, 5, 0
+PARAM, setGrayLevel, b, 5, 1
+PUB, setGrayLevel, 5, 2
+PARAM, powerSave, a, 6, 0
+PUB, powerSave, 6, 1
+PARAM, displayForce, a, 7, 0
+PUB, displayForce, 7, 1
+PARAM, display, a, 8, 0
+PUB, display, 8, 1
+PARAM, displayInv, a, 9, 0
+PUB, displayInv, 9, 1
+PARAM, contrast, a, 10, 0
+PUB, contrast, 10, 1
+PARAM, backlight, a, 11, 0
+PUB, backlight, 11, 1

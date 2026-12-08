@@ -1,0 +1,20 @@
+CON, MAX_BUFFER_COUNT, 10
+CON, RECEIVE_BUFFER, 0
+CON, TRANSMIT_BUFFER, 1
+CON, TRAN_INCR_BUFFER, 2
+PARAM, Start, TXPin, 0, 0
+PARAM, Start, RXPin, 0, 1
+PARAM, Start, OEPin, 0, 2
+PARAM, Start, Freq, 0, 3
+PARAM, Start, BCount, 0, 4
+PUB, Start, 0, 5
+PUB, Stop, 1, 0
+PARAM, SetBitRate, BitRate, 2, 0
+PUB, SetBitRate, 2, 1
+PARAM, AddBuffer, Number, 3, 0
+PARAM, AddBuffer, Adrs, 3, 1
+PARAM, AddBuffer, Count, 3, 2
+PARAM, AddBuffer, Send, 3, 3
+PUB, AddBuffer, 3, 4
+PARAM, SendCommand, C, 4, 0
+PUB, SendCommand, 4, 1

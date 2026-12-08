@@ -1,0 +1,143 @@
+Compiling...
+MyLed.spin
+Done.
+Program size is 200 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 04C4B400 (00000000)   NAME: CLOCK
+TYPE: 43   VALUE: 00000320 (00000000)   NAME: US10
+TYPE: 43   VALUE: 00000190 (00000000)   NAME: US5
+TYPE: 43   VALUE: 00000050 (00000000)   NAME: US1
+TYPE: 43   VALUE: 00000190 (00000000)   NAME: DELAY
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: DATAPIN
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: CLKPIN
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: ENAPIN
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: LEFT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: RIGHT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: LED0
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LED1
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: LED2
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: LED3
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: LED4
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: LED5
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: LED6
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: LED7
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DRED
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: DBLUE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: BLUE
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: GREEN
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: YELLOW
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: RED
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: WHITE
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: PURPLE
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: SHOWBYTE
+TYPE: 53   VALUE: 00000203 (00000005)   NAME: LSHIFTOUT
+TYPE: 53   VALUE: 00000204 (00000005)   NAME: RSHIFTOUT
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: DPIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CPIN
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: EPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _DATAPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: WIDTH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LSB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NBITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NBITS
+
+Distilled longs: 0
+
+OBJ bytes: 477
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 0C 00 B8 00 B8 00 05 00 14 00 00 00 2C 00 00 00   ............,...
+0010- 43 00 00 00 80 00 00 00 64 41 64 36 EC 45 64 37   C.......dAd6.Ed7
+0020- 00 EC 49 40 F3 48 F3 EC 44 F3 EC 3F D6 4A 32 32   ..I@.H..D..?.J22
+0030- 38 42 6C 35 0D 04 36 0D 07 0C 01 64 68 05 03 0C   8Bl5..6....dh...
+0040- 01 64 68 05 04 0C 32 37 04 68 ED 66 41 44 3D D4   .dh...27.h.fAD=.
+0050- 18 48 3D D4 18 68 08 27 36 66 C1 36 E8 40 3D B4   .H=..h.'6f.6.@=.
+0060- 39 01 90 3F 91 EC 23 44 3D D4 1C 39 01 90 3F 91   9..?..#D=..9..?.
+0070- EC 23 44 3D D4 18 39 01 90 3F 91 EC 23 09 59 48   .#D=..9..?..#.YH
+0080- 3D D4 1C 32 44 3D D4 18 48 3D D4 18 68 08 28 64   =..2D=..H=..h.(d
+0090- 36 E8 40 3D B4 39 01 90 3F 91 EC 23 44 3D D4 1C   6.@=.9..?..#D=..
+00A0- 39 01 90 3F 91 EC 23 44 3D D4 18 39 01 90 3F 91   9..?..#D=..9..?.
+00B0- EC 23 36 66 40 09 58 48 3D D4 1C 32 D7 5F 43 4C   .#6f@.XH=..2._CL
+00C0- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+00D0- 45 51 10 40 4B 4C 00 43 4C 4F 43 4B 10 00 B4 C4   EQ.@KL.CLOCK....
+00E0- 04 55 53 31 30 10 20 03 00 00 55 53 35 10 90 01   .US10. ...US5...
+00F0- 00 00 55 53 31 10 50 00 00 00 44 45 4C 41 59 10   ..US1.P...DELAY.
+0100- 90 01 00 00 44 41 54 41 50 49 4E 10 05 00 00 00   ....DATAPIN.....
+0110- 43 4C 4B 50 49 4E 10 06 00 00 00 45 4E 41 50 49   CLKPIN.....ENAPI
+0120- 4E 10 07 00 00 00 4C 45 46 54 10 00 00 00 00 52   N.....LEFT.....R
+0130- 49 47 48 54 10 01 00 00 00 4C 45 44 30 10 00 00   IGHT.....LED0...
+0140- 00 00 4C 45 44 31 10 01 00 00 00 4C 45 44 32 10   ..LED1.....LED2.
+0150- 02 00 00 00 4C 45 44 33 10 03 00 00 00 4C 45 44   ....LED3.....LED
+0160- 34 10 04 00 00 00 4C 45 44 35 10 05 00 00 00 4C   4.....LED5.....L
+0170- 45 44 36 10 06 00 00 00 4C 45 44 37 10 07 00 00   ED6.....LED7....
+0180- 00 44 52 45 44 10 00 00 00 00 44 42 4C 55 45 10   .DRED.....DBLUE.
+0190- 01 00 00 00 42 4C 55 45 10 02 00 00 00 47 52 45   ....BLUE.....GRE
+01A0- 45 4E 10 03 00 00 00 59 45 4C 4C 4F 57 10 04 00   EN.....YELLOW...
+01B0- 00 00 52 45 44 10 05 00 00 00 57 48 49 54 45 10   ..RED.....WHITE.
+01C0- 06 00 00 00 50 55 52 50 4C 45 10 07 00 00 00 49   ....PURPLE.....I
+01D0- 4E 49 54 01 53 48 4F 57 42 59 54 45 03            NIT.SHOWBYTE.
+       ====================<< MY LED >>====================
+       LED's are connected to the output of a 74HC595N serial to
+       Parallel shift register and the propeller controls the shift
+       and enable inputs to the 74HC595 directly. Thus three Propeller
+       I/O pins control 8 (or more) output pins. By cascading  more
+       74HC595 chips 8 additional I/O Pins are added for each 74HC595.
+
+                Shift Register Board Physical Layout
+                Ÿž           
+                ‘  J1    J2   J3     J4   Ÿž ‘                                 
+                ‘  --nc-  -» Data -»  ‘74HC595‘ ‘
+                ‘  -Gnd-    -Clk--    œ ‘    Note Gnd & +5 is reversed                             
+                ‘  -+5--    -Ena--              ‘    from std 3 pin servo cable                            
+                ‘                                   ‘    My mistake, sorry                             
+                ‘  L8  L7  L6  L5  L4  L3  L2  L1   ‘                                 
+                œ
+             
+
+   VCC +5   ›› VCC +5
+      Gnd   ’››’ Gnd
+      Ena   ‹‹Œ›’’’’‹‹Œ Ena
+      Clk   ‹‹Œ›’’’’’‹‹Œ Clk
+      Din   ‹‹Œž  ‘  ‘     ‘  ‘     ‘  ‘     Ÿ‹‹Œ Dout                                 
+               J3        Ÿ––––––––ž        J4
+                         ‘     14 11 12    10  13    8 16    9   ‘         
+                         ‘                                       ‘          
+                         ‘               74HC595N                ‘         
+                         ‘           Serial to Parallel          ‘           
+                         ‘              Shift Register           ‘         
+                         ‘                                       ‘          
+                         ‘    15  1   2   3   4   5   6   7      ‘  
+                         ————————œ
+                              ‘   ‘   ‘   ‘   ‘   ‘   ‘   ½¾¦¨ž
+                              ‘   ‘   ‘   ‘   ‘   ‘   ½¾¦¨ž    
+                              ‘   ‘   ‘   ‘   ‘   ½¾¦¨ž   
+                              ‘   ‘   ‘   ‘   ½¾¦¨ž   
+                              ‘   ‘   ‘   ½¾¦¨ž   
+                              ‘   ‘   ½¾¦¨ž   
+                              ‘   ½¾¦¨ž   
+                              ½¾¦¨ž   
+                                   
+                                                                                                                    
+
+Object "MyLed" Interface:
+
+PUB  Init(_DataPin)
+PUB  ShowByte(Data, Width, LSB)
+
+Program:  46 Longs
+Variable: 3 Longs
+
+___________________
+PUB  Init(_DataPin)
+
+
+_______________________________
+PUB  ShowByte(Data, Width, LSB)
+

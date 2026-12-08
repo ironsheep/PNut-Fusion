@@ -1,0 +1,4 @@
+top.spin(2:17) : error : STRING not allowed here
+Line:
+  repeat x from string("a") to 5
+Offending Item: string

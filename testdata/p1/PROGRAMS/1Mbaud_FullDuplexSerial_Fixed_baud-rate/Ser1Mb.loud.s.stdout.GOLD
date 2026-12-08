@@ -1,0 +1,14 @@
+CON, RX_RDY, 1073741824
+CON, TX_RTS, -2147483648
+CON, RxBufferSize, 64
+PARAM, start, rxpin, 0, 0
+PARAM, start, txpin, 0, 1
+PUB, start, 0, 2
+PARAM, tx, value, 1, 0
+PUB, tx, 1, 1
+PUB, rx, 2, 0
+PUB, RxBufAddr, 3, 0
+PUB, RxBufEndAddr, 4, 0
+PUB, RxBufWritePosAddr, 5, 0
+PUB, RxBufReadPosAddr, 6, 0
+PUB, TxRegAddr, 7, 0

@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+OLED_Driver.PowerDown_Seq
+OLED_Driver.Write_Start_GRAM
+OLED_Driver.Write_GRAM_Byte
+OLED_Driver.Write_GRAM_Word
+OLED_Driver.Write_Stop_GRAM
+OLED_Driver.Set_Contrast
+OLED_Driver.Set_Contrast_RGB
+OLED_Driver.PutPixel
+OLED_Driver.Line
+OLED_Driver.Rectangle
+OLED_Driver.Rectangle2
+OLED_Driver.Copy
+OLED_Driver.DimWindow
+OLED_Driver.ScrollSetup
+OLED_Driver.ScrollStart
+OLED_Driver.ScrollStop
+OLED_Driver.CLS
+OLED_Driver.putChar
+OLED_Driver.Circle
+OLED_Driver.Arc
+OLED_Driver.CirclePlot
+---------------
+   21 methods removed
+    0 objects removed
+ 1680 bytes saved
+--------------------------

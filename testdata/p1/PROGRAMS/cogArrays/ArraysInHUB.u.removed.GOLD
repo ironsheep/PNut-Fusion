@@ -1,0 +1,35 @@
+Unused Method Elimination:
+Unused Methods:
+fullduplexserial.getCogID
+fullduplexserial.rxflush
+fullduplexserial.rxtime
+fullduplexserial.dec
+fullduplexserial.hex
+fullduplexserial.bin
+simple_numbers.decf
+simple_numbers.decx
+simple_numbers.hex
+simple_numbers.ihex
+simple_numbers.bin
+simple_numbers.ibin
+simple_numbers.hexstr
+simple_numbers.binstr
+Debug_PC.padchar
+Debug_PC.start
+Debug_PC.getCogID
+Debug_PC.stop
+Debug_PC.strln
+Debug_PC.decf
+Debug_PC.decx
+Debug_PC.hex
+Debug_PC.ihex
+Debug_PC.bin
+Debug_PC.ibin
+Debug_PC.newline
+Debug_PC.cls
+Debug_PC.getc
+---------------
+   28 methods removed
+    0 objects removed
+  712 bytes saved
+--------------------------

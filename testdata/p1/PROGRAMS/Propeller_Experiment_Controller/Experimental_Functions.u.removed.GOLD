@@ -1,0 +1,63 @@
+Unused Method Elimination:
+Unused Objects:
+EXP_RealRandom
+EXP_PWMx8
+EXP_Numbers
+Unused Methods:
+EXP_SafeSPI.start
+EXP_FSRW.mount
+EXP_FSRW.pgetc
+EXP_FSRW.pwrite
+EXP_FSRW.pputs
+EXP_FSRW.pputc
+EXP_FSRW.pfillbuf
+Experimental_Functions.StartExperiment_NoData
+Experimental_Functions.SetClock
+Experimental_Functions.ClockID
+Experimental_Functions.Time
+Experimental_Functions.Pause
+Experimental_Functions.StartSync
+Experimental_Functions.SyncPause
+Experimental_Functions.PulseOutput
+Experimental_Functions.StartRealRandom
+Experimental_Functions.StopRealRandom
+Experimental_Functions.Random
+Experimental_Functions.PseudoRandom
+Experimental_Functions.RandomRange
+Experimental_Functions.PseudoRandomRange
+Experimental_Functions.Probability
+Experimental_Functions.StartFrequencyGenerator
+Experimental_Functions.SetFrequency
+Experimental_Functions.PlayNote
+Experimental_Functions.StopFrequencyGenerator
+Experimental_Functions.StartPWM
+Experimental_Functions.SetPWM
+Experimental_Functions.StopPWM
+Experimental_Functions.ToStr
+Experimental_Functions.ToDec
+Experimental_Functions.Record
+Experimental_Functions.RecordRawData
+Experimental_Functions.QuickSaveMemory
+Experimental_Functions.QuickSaveCustomMemory
+Experimental_Functions.NewMemoryFile
+Experimental_Functions.StopExperiment
+Experimental_Functions.PrepareDataOutput
+Experimental_Functions.PrepareCustomDataOutput
+Experimental_Functions.PrepareDataOutputForRawData
+Experimental_Functions.PrepareSeparateRawDataOutput
+Experimental_Functions.PrepareCustomOutputForRawData
+Experimental_Functions.PrepareSeparateCustomRawOutput
+Experimental_Functions.SaveData
+Experimental_Functions.SaveCustomData
+Experimental_Functions.SaveRawData
+Experimental_Functions.SaveCustomRawData
+Experimental_Functions.Shutdown
+Experimental_Functions.ReadMemory
+Experimental_Functions.PrintData
+Experimental_Functions.PrintRawData
+Experimental_Functions.WriteSeconds
+---------------
+   52 methods removed
+    3 objects removed
+ 4192 bytes saved
+--------------------------

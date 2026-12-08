@@ -1,0 +1,29 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, PinHF, 3
+CON, PinHF2, 4
+CON, PinMod, 1
+CON, Damplevel, 2
+CON, One, 1
+CON, Zero, 0
+CON, Nothing, 2
+CON, BitAntenna, 15
+CON, BitNearChange, 16
+CON, BitTimeZone, 17
+CON, BitLeap, 19
+CON, BitStart, 20
+CON, BitMinute, 21
+CON, BitMinuteParity, 28
+CON, BitHour, 29
+CON, BitHourParity, 35
+CON, BitDayMonth, 36
+CON, BitDayWeek, 42
+CON, BitMonth, 45
+CON, BitYear, 50
+CON, BitParity, 58
+CON, Bit59, 59
+PUB, Main, 0, 0
+PUB, SendOne, 1, 0
+PUB, SendZero, 2, 0
+PUB, SendNothing, 3, 0
+PUB, displaydate, 4, 0

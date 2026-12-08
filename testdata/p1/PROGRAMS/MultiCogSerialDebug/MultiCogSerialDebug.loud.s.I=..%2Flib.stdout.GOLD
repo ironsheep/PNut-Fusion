@@ -1,0 +1,19 @@
+CON, buffer_length, 64
+CON, buffer_mask, 63
+PARAM, start, rxpin, 0, 0
+PARAM, start, txpin, 0, 1
+PARAM, start, mode, 0, 2
+PARAM, start, baudrate, 0, 3
+PARAM, start, semaphore, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0
+PUB, rxflush, 2, 0
+PUB, rxcheck, 3, 0
+PARAM, rxtime, ms, 4, 0
+PUB, rxtime, 4, 1
+PUB, rx, 5, 0
+PARAM, cprintf, format, 6, 0
+PARAM, cprintf, arg, 6, 1
+PARAM, cprintf, more, 6, 2
+PUB, cprintf, 6, 3
+PUB, GetNumber, 7, 0

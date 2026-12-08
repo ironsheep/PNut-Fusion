@@ -1,0 +1,4 @@
+top.spin(2:9) : error : "}" must be preceeded by "{" to form a comment
+Line:
+  x = 1 }
+Offending Item: }

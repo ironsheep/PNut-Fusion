@@ -1,0 +1,35 @@
+CON, _CLKMODE, 520
+CON, _XINFREQ, 10000000
+CON, Resolution, 8150
+CON, UpdateTonToff, 1
+CON, IO_State, 2
+CON, DutyOverRide, 3
+CON, SyncPhase, 4
+CON, Duty_default, 0
+CON, Duty_100, 1
+CON, Duty_0, 2
+CON, DisablePin, 0
+CON, EnablePin, 1
+PUB, Stop, 0, 0
+PUB, Start, 1, 0
+PARAM, PhaseSync, Pin1, 2, 0
+PARAM, PhaseSync, Pin2, 2, 1
+PARAM, PhaseSync, Phase, 2, 2
+PUB, PhaseSync, 2, 3
+PARAM, Duty, Pin, 3, 0
+PARAM, Duty, DutyCycle, 3, 1
+PARAM, Duty, Period, 3, 2
+PUB, Duty, 3, 3
+PARAM, Servo, Pin, 4, 0
+PARAM, Servo, PulseWidth, 4, 1
+PUB, Servo, 4, 2
+PARAM, PWM, Pin, 5, 0
+PARAM, PWM, OnTime, 5, 1
+PARAM, PWM, OffTime, 5, 2
+PUB, PWM, 5, 3
+PARAM, StateMode, Pin, 6, 0
+PARAM, StateMode, State, 6, 1
+PUB, StateMode, 6, 2
+PARAM, DutyMode, Pin, 7, 0
+PARAM, DutyMode, Mode, 7, 1
+PUB, DutyMode, 7, 2

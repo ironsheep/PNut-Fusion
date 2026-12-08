@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+Numbers.FromStr
+Numbers.InBaseRange
+MonVarsVGA.PreBlankVariables
+MonVarsVGA.LiveBlankScreen
+MonVarsVGA.LiveString
+MonVarsVGA.RedLine
+MonVarsVGA.RowForegroundColor
+MonVarsVGA.RowBackgroundColor
+MonVarsVGA.GetStack
+MonVarsVGA.PutByte
+MonVarsVGA.SafePutByte
+MonVarsVGA.SafePutLong
+MonVarsVGA.SafePutFrontierByte
+MonVarsVGA.SafePutMeasuredString
+MonVarsVGA.SafePutMeasuredFrontierString
+MonVarsVGA.BlankNumber
+MonVarsVGA.NeutralizeIfLeftByte
+MonVarsVGA.NeutralizeIfNotRightByte
+MonVarsVGA.PutMeasuredString
+MonVarsVGA.LimitByteIndex
+MonVarsVGA.LimitStringIndicies
+---------------
+   21 methods removed
+    0 objects removed
+  812 bytes saved
+--------------------------

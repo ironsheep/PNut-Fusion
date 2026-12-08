@@ -1,0 +1,31 @@
+Unused Method Elimination:
+Unused Methods:
+LCDBase_4bit_direct_HD44780.ReadBusy
+LCDBase_4bit_direct_HD44780.ReadData
+LCDBase_4bit_direct_HD44780.IsBusy
+LCDBase_4bit_direct_HD44780.ResendFunctionSetCmd
+LCD_20x4.RawWriteChr
+LCD_20x4.RawReadData
+LCD_20x4.SetPos
+LCD_20x4.GetDisplayAddr
+LCD_20x4.DisplayOff
+LCD_20x4.DisplayOn
+LCD_20x4.MapAdrToCol
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+SimpleDebug.startx
+SimpleDebug.stop
+SimpleDebug.dec
+SimpleDebug.hex
+SimpleDebug.bin
+SimpleDebug.getc
+LCD_20x4_Test.dbgDisplayAddr
+---------------
+   24 methods removed
+    0 objects removed
+  728 bytes saved
+--------------------------

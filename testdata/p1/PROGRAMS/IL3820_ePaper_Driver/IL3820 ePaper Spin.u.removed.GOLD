@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+IL3820 ePaper Spin.init
+IL3820 ePaper Spin.clearBitmap
+IL3820 ePaper Spin.Move
+IL3820 ePaper Spin.setColor
+IL3820 ePaper Spin.Dec
+IL3820 ePaper Spin.Str
+IL3820 ePaper Spin.Tx
+IL3820 ePaper Spin.updateDisplay
+IL3820 ePaper Spin.resetDisplay
+IL3820 ePaper Spin.sleep
+IL3820 ePaper Spin.writeCommand
+IL3820 ePaper Spin.writeByte
+---------------
+   12 methods removed
+    0 objects removed
+  684 bytes saved
+--------------------------

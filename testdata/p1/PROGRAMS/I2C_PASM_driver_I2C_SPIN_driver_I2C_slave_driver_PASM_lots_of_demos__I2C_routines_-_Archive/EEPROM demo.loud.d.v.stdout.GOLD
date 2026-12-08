@@ -1,0 +1,298 @@
+Compiling...
+EEPROM demo.spin
+|-I2C SPIN driver v1.5od.spin
+|-FullDuplexSerial.spin
+Done.
+Program size is 2820 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: SCL
+TYPE: 43   VALUE: 0000001D (00000000)   NAME: SDA
+TYPE: 43   VALUE: 00000050 (00000000)   NAME: EEPROM
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 53   VALUE: 00000002 (00000005)   NAME: EEPROM_DEMO
+TYPE: 4F   VALUE: 00000003 (00000000)   NAME: I2C
+TYPE: 4F   VALUE: 00000104 (00000000)   NAME: FDS
+TYPE: 51   VALUE: 00000050 (00000000)   NAME: EEPROM
+TYPE: 51   VALUE: 00000068 (00000000)   NAME: RTC
+TYPE: 51   VALUE: 0000001D (00000000)   NAME: ACC
+TYPE: 51   VALUE: 00000069 (00000000)   NAME: GYRO
+TYPE: 51   VALUE: 00000076 (00000000)   NAME: ALT
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: _LITTLE
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _BIG
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _BYTE
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: _WORD
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: _LONG
+TYPE: 50   VALUE: 00000201 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000602 (00000000)   NAME: WRITE
+TYPE: 50   VALUE: 00000303 (00000000)   NAME: WRITEBYTE
+TYPE: 50   VALUE: 00000404 (00000000)   NAME: WRITEBYTES
+TYPE: 50   VALUE: 00000305 (00000000)   NAME: WRITEWORDL
+TYPE: 50   VALUE: 00000306 (00000000)   NAME: WRITEWORDB
+TYPE: 50   VALUE: 00000407 (00000000)   NAME: WRITEWORDSL
+TYPE: 50   VALUE: 00000408 (00000000)   NAME: WRITEWORDSB
+TYPE: 50   VALUE: 00000309 (00000000)   NAME: WRITELONGL
+TYPE: 50   VALUE: 0000030A (00000000)   NAME: WRITELONGB
+TYPE: 50   VALUE: 0000040B (00000000)   NAME: WRITELONGSL
+TYPE: 50   VALUE: 0000040C (00000000)   NAME: WRITELONGSB
+TYPE: 50   VALUE: 0000060D (00000000)   NAME: READ
+TYPE: 50   VALUE: 0000020E (00000000)   NAME: READBYTE
+TYPE: 50   VALUE: 0000040F (00000000)   NAME: READBYTES
+TYPE: 50   VALUE: 00000210 (00000000)   NAME: READWORDL
+TYPE: 50   VALUE: 00000211 (00000000)   NAME: READWORDB
+TYPE: 50   VALUE: 00000412 (00000000)   NAME: READWORDSL
+TYPE: 50   VALUE: 00000413 (00000000)   NAME: READWORDSB
+TYPE: 50   VALUE: 00000214 (00000000)   NAME: READLONGL
+TYPE: 50   VALUE: 00000215 (00000000)   NAME: READLONGB
+TYPE: 50   VALUE: 00000416 (00000000)   NAME: READLONGSL
+TYPE: 50   VALUE: 00000417 (00000000)   NAME: READLONGSB
+TYPE: 50   VALUE: 00000418 (00000000)   NAME: ARBITRARY
+TYPE: 50   VALUE: 00000219 (00000000)   NAME: COMMAND
+TYPE: 50   VALUE: 0000011A (00000000)   NAME: READNEXT
+TYPE: 50   VALUE: 0000001B (00000000)   NAME: I2C_STOP
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: RXCHECK
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: RXTIME
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000020B (00000000)   NAME: BIN
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: BUFFER
+TYPE: 48   VALUE: 00000014 (00000000)   NAME: TEST_DATA
+TYPE: 48   VALUE: 00000019 (00000005)   NAME: COUNTER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IDX
+
+Distilled longs: 0
+
+OBJ bytes: 2867
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 4C 02 F4 0A 24 04 03 02 1C 00 00 00 F3 00 04 00   L...$...........
+0010- 24 04 00 02 44 08 04 02 67 89 AB CD EF 00 00 00   $...D...g.......
+0020- 01 37 24 38 1E 35 3A 01 C2 00 06 04 01 3F 91 35   .7$8.5:......?.5
+0030- C0 37 00 F4 EC 23 01 35 06 04 07 38 1C 3D 92 FF   .7...#.5...8.=..
+0040- 0A 07 01 87 80 7F 06 04 08 38 1D 3D 92 FF 0A 07   .........8.=....
+0050- 01 87 80 9A 06 04 08 38 1D 3D 92 FF 38 1C 3D 92   .......8.=..8.=.
+0060- FF F2 0A 09 01 87 80 B5 06 04 08 04 7E 01 38 1C   ............~.8.
+0070- 38 1D 06 03 01 02 05 02 FF 0A 07 01 87 80 DC 06   8...............
+0080- 04 08 32 4E 6F 20 70 75 6C 6C 75 70 20 64 65 74   ..2No pullup det
+0090- 65 63 74 65 64 20 6F 6E 20 53 43 4C 0D 00 4E 6F   ected on SCL..No
+00A0- 20 70 75 6C 6C 75 70 20 64 65 74 65 63 74 65 64    pullup detected
+00B0- 20 6F 6E 20 53 44 41 0D 00 20 55 73 65 20 49 32    on SDA.. Use I2
+00C0- 43 20 53 70 69 6E 20 70 75 73 68 5F 70 75 6C 6C   C Spin push_pull
+00D0- 20 64 72 69 76 65 72 0D 48 61 6C 74 69 6E 67 00    driver.Halting.
+00E0- 0D 45 45 50 52 4F 4D 20 6E 6F 74 20 72 65 73 70   .EEPROM not resp
+00F0- 6F 6E 64 69 6E 67 00 01 87 82 3C 06 04 08 01 38   onding....<....8
+0100- 50 37 0B 36 06 03 03 01 38 50 39 10 01 38 23 06   P7.6....8P9..8#.
+0110- 03 03 01 38 50 39 10 02 38 45 06 03 03 01 38 50   ...8P9..8E....8P
+0120- 39 10 03 87 14 38 05 06 03 04 01 87 82 B9 06 04   9....8..........
+0130- 08 01 00 38 50 37 0B 06 03 0E 37 00 06 04 0A 39   ...8P7....7....9
+0140- 10 01 65 37 22 08 24 01 87 83 07 06 04 08 01 66   ..e7".$........f
+0150- AE 37 01 06 04 0A 01 87 83 14 06 04 08 01 00 38   .7.............8
+0160- 50 06 03 1A 37 00 06 04 0A 09 5C 01 87 83 17 06   P...7.....\.....
+0170- 04 08 01 38 50 35 8B 00 37 08 06 03 0F 35 65 37   ...8P5..7....5e7
+0180- 08 37 03 F6 08 31 01 64 37 01 06 04 0A 01 37 04   .7...1.d7.....7.
+0190- 06 04 07 01 37 04 06 04 07 37 03 08 12 01 66 AE   ....7....7....f.
+01A0- 98 00 37 00 06 04 0A 01 37 04 06 04 07 09 6E 01   ..7.....7.....n.
+01B0- 38 0D 06 04 07 09 4F 01 87 83 AA 06 04 08 35 65   8.....O.......5e
+01C0- 64 64 99 00 35 37 27 66 02 76 01 38 50 39 1F F0   dd..57'f.v.8P9..
+01D0- 8B 00 37 07 06 03 04 01 38 50 39 1F F0 8B 00 37   ..7.....8P9....7
+01E0- 07 06 03 0F 35 65 37 07 37 03 F6 08 35 01 39 1F   ....5e7.7...5.9.
+01F0- F0 64 EC 37 01 06 04 0A 01 37 04 06 04 07 01 37   .d.7.....7.....7
+0200- 04 06 04 07 37 03 08 12 01 66 AE 98 00 37 00 06   ....7....f...7..
+0210- 04 0A 01 37 04 06 04 07 09 6E 01 38 0D 06 04 07   ...7.....n.8....
+0220- 09 4B 01 87 83 CD 06 04 08 01 84 19 37 00 06 04   .K..........7...
+0230- 0A 01 38 50 87 19 84 19 36 EC 06 03 03 34 33 32   ..8P....6....432
+0240- 54 68 69 73 20 64 65 6D 6F 6E 73 74 72 61 74 69   This demonstrati
+0250- 6F 6E 20 75 73 65 73 20 73 69 6E 67 6C 65 20 61   on uses single a
+0260- 6E 64 20 70 61 67 65 20 77 72 69 74 65 73 20 74   nd page writes t
+0270- 6F 20 73 74 6F 72 65 20 61 20 73 65 72 69 65 73   o store a series
+0280- 20 6F 66 20 62 79 74 65 73 20 69 6E 74 6F 20 72    of bytes into r
+0290- 65 67 69 73 74 65 72 73 20 24 31 30 30 30 20 74   egisters $1000 t
+02A0- 68 72 6F 75 67 68 20 24 31 30 30 37 20 6F 66 20   hrough $1007 of 
+02B0- 74 68 65 20 45 45 50 52 4F 4D 2C 0D 00 20 74 68   the EEPROM,.. th
+02C0- 65 6E 20 75 73 65 73 20 73 69 6E 67 6C 65 20 72   en uses single r
+02D0- 65 61 64 20 61 6E 64 20 72 65 70 65 61 74 65 64   ead and repeated
+02E0- 20 72 65 61 64 73 20 74 6F 20 72 65 74 72 69 65    reads to retrie
+02F0- 76 65 20 74 68 65 6D 2E 0D 20 52 65 67 69 73 74   ve them.. Regist
+0300- 65 72 20 24 31 30 30 30 20 24 00 0D 20 20 20 20   er $1000 $..    
+0310- 20 20 20 20 20 20 24 00 20 24 00 0D 0D 55 73 69         $. $...Usi
+0320- 6E 67 20 61 20 70 61 67 65 20 72 65 61 64 20 74   ng a page read t
+0330- 6F 20 72 65 61 64 20 74 68 65 20 66 69 72 73 74   o read the first
+0340- 20 35 31 32 20 62 79 74 65 73 20 6F 66 20 74 68    512 bytes of th
+0350- 65 20 45 45 50 52 4F 4D 2E 0D 20 49 66 20 6C 6F   e EEPROM.. If lo
+0360- 61 64 65 64 20 69 6E 74 6F 20 45 45 50 52 4F 4D   aded into EEPROM
+0370- 2C 20 70 72 65 73 73 69 6E 67 20 46 38 20 74 6F   , pressing F8 to
+0380- 20 76 69 65 77 20 74 68 65 20 68 65 78 20 63 6F    view the hex co
+0390- 64 65 20 77 69 6C 6C 20 73 68 6F 77 20 74 68 65   de will show the
+03A0- 20 73 61 6D 65 20 74 68 69 6E 67 2E 0D 00 0D 57    same thing....W
+03B0- 72 69 74 69 6E 67 20 61 63 72 6F 73 73 20 70 61   riting across pa
+03C0- 67 65 20 62 6F 75 6E 64 61 72 69 65 73 3A 20 0D   ge boundaries: .
+03D0- 00 0D 55 70 64 61 74 65 20 61 20 63 6F 75 6E 74   ..Update a count
+03E0- 65 72 20 73 74 6F 72 65 64 20 69 6E 20 45 45 50   er stored in EEP
+03F0- 52 4F 4D 2E 20 20 45 61 63 68 20 72 65 73 65 74   ROM.  Each reset
+0400- 20 63 61 75 73 65 73 20 74 68 65 20 74 68 65 20    causes the the 
+0410- 6E 75 6D 62 65 72 20 74 6F 20 69 6E 63 72 65 6D   number to increm
+0420- 65 6E 74 2E 0D 20 00 00 20 04 22 00 88 00 00 00   ent.. .. .".....
+0430- 8F 00 08 00 1E 01 00 00 29 01 00 00 34 01 00 00   ........)...4...
+0440- 40 01 00 00 4C 01 00 00 58 01 00 00 64 01 00 00   @...L...X...d...
+0450- 70 01 00 00 7C 01 00 00 88 01 00 00 94 01 08 00   p...|...........
+0460- 2E 02 00 00 39 02 00 00 43 02 00 00 4F 02 00 00   ....9...C...O...
+0470- 5B 02 00 00 66 02 00 00 71 02 00 00 7D 02 00 00   [...f...q...}...
+0480- 89 02 00 00 94 02 00 00 9F 02 08 00 F3 02 00 00   ................
+0490- 00 03 00 00 16 03 00 00 2E 03 08 00 67 03 00 00   ............g...
+04A0- 84 03 00 00 C8 03 00 00 EF 03 00 00 07 04 00 00   ................
+04B0- 64 89 00 68 89 01 32 70 78 F4 CD 20 02 64 68 05   d..h..2px.. .dh.
+04C0- 1C 0A 80 81 78 36 FC 0A 02 35 75 70 08 80 71 70   ....x6...5up..qp
+04D0- 36 FC 0A 04 6C 7D 04 1E 38 CB 78 37 01 0D 08 37   6...l}..8.x7...7
+04E0- 00 0D 08 36 0D 09 0C 6C C0 7D 0C 6C A0 7D 0C 6C   ...6...l.}.l.}.l
+04F0- 80 7D 0C 78 6E 4C 78 37 00 FC 74 36 FC F0 0A 04   .}.xnLx7..t6....
+0500- 37 03 7E 43 78 08 36 74 35 FC 0A 0A 01 7C 05 1E   7.~Cx.6t5....|..
+0510- 37 02 7E 42 04 08 37 02 7E 41 01 7C 05 1E 36 6A   7.~B..7.~A.|..6j
+0520- 4C 36 CE 20 4D 68 37 25 E8 35 FC 0A 0E CC 20 35   L6. Mh7%.5.... 5
+0530- FA 0A 08 01 05 1B 01 64 68 05 1C 09 4A 09 FF 8F   .......dh...J...
+0540- 01 05 1B 34 33 32 00 64 68 6C 36 35 36 05 02 33   ...432.dhl656..3
+0550- 32 00 64 68 6C 70 35 36 05 02 33 32 00 64 68 6C   2.dhlp56..32.dhl
+0560- 36 35 37 00 05 02 33 32 00 64 68 6C 36 36 37 00   657...32.dhl667.
+0570- 05 02 33 32 00 64 68 6C 70 35 37 00 05 02 33 32   ..32.dhlp57...32
+0580- 00 64 68 6C 70 36 37 00 05 02 33 32 00 64 68 6C   .dhlp67...32.dhl
+0590- 36 35 37 01 05 02 33 32 00 64 68 6C 36 36 37 01   657...32.dhl667.
+05A0- 05 02 33 32 00 64 68 6C 70 35 37 01 05 02 33 32   ..32.dhlp57...32
+05B0- 00 64 68 6C 70 36 37 01 05 02 33 32 70 78 F4 CD   .dhlp67...32px..
+05C0- 20 02 64 68 05 1C 0A 80 8A 01 05 1D 01 64 36 E3    .dh.........d6.
+05D0- 36 EA 05 1E 70 08 80 76 35 7D 78 08 28 74 36 FC   6...p..v5}x.(t6.
+05E0- 0A 0B 7C 37 02 E3 00 05 1F EA 7D 04 09 00 05 1F   ..|7......}.....
+05F0- 7C 37 02 E0 EA 7D CE 20 B6 0A 05 01 05 20 04 03   |7...}. ..... ..
+0600- 01 05 21 09 58 74 35 FC 78 37 01 FC F0 0A 06 37   ..!.Xt5.x7.....7
+0610- 02 7E 40 04 0E 74 35 FC 78 37 00 FC F0 0A 04 37   .~@..t5.x7.....7
+0620- 02 7E 41 70 36 FC 0A 04 7C 61 04 1F 39 02 20 78   .~Ap6...|a..9. x
+0630- 37 01 0D 08 37 00 0D 08 36 0D 09 0C 7C 6C C1 0C   7...7...6...|l..
+0640- 7C 6C A1 0C 7C 6C 81 0C 78 6E 4C 09 FF 8A 01 05   |l..|l..xnL.....
+0650- 1B 04 02 35 33 32 00 64 68 35 36 35 36 05 0D 33   ...532.dh5656..3
+0660- 32 01 64 68 6C 70 35 36 05 0D 32 00 64 68 35 36   2.dhlp56..2.dh56
+0670- 35 37 00 05 0D 33 32 00 64 68 35 36 36 37 00 05   57...32.dh5667..
+0680- 0D 33 32 01 64 68 6C 70 35 37 00 05 0D 32 01 64   .32.dhlp57...2.d
+0690- 68 6C 70 36 37 00 05 0D 32 00 64 68 35 36 35 37   hlp67...2.dh5657
+06A0- 01 05 0D 33 32 00 64 68 35 36 36 37 01 05 0D 33   ...32.dh5667...3
+06B0- 32 01 64 68 6C 70 35 37 01 05 0D 32 01 64 68 6C   2.dhlp57...2.dhl
+06C0- 70 36 37 01 05 0D 32 68 0A 23 36 75 3F 91 35 C0   p67...2h.#6u?.5.
+06D0- 38 64 F6 EC 79 74 0A 15 3F 91 78 ED 35 FA 0A 02   8d..yt..?.x.5...
+06E0- 35 33 01 05 1D 00 64 80 05 1E 75 04 68 68 36 ED   53....d...u.hh6.
+06F0- 35 E4 08 08 01 66 A6 80 05 1E 09 78 70 08 16 00   5....f.....xp...
+0700- 05 1F 6E AE 81 72 BE 36 FA 0A 05 01 05 20 04 03   ..n..r.6..... ..
+0710- 01 05 21 09 6A 01 05 1B 34 33 32 02 64 68 05 1C   ..!.j...432.dh..
+0720- 0A 05 01 05 1B 34 33 32 01 05 1D 01 64 36 E3 36   .....432....d6.6
+0730- EA 05 1E 00 05 1F 61 01 05 21 01 05 1B 32 36 88   ......a..!...26.
+0740- 01 3D B6 35 88 00 3D B6 88 00 F3 88 00 F3 35 1B   .=.5..=.......5.
+0750- 35 88 01 3D B6 32 36 6D 3F 91 71 6C 0A 1A 3F 91   5..=.26m?.ql..?.
+0760- 70 ED 35 C0 38 64 F6 FA 0A 02 35 31 01 05 1D 00   p.5.8d....51....
+0770- 64 36 E3 05 1E 6D 04 63 64 38 78 E8 38 50 FC 0A   d6...m.cd8x.8P..
+0780- 07 01 68 37 02 E2 05 1E 01 68 05 1E 34 33 32 35   ..h7.....h..4325
+0790- 88 00 3D B6 88 00 F3 88 00 F3 35 1B 35 88 01 3D   ..=.......5.5..=
+07A0- B6 36 88 01 3D B6 36 88 00 3D B6 32 64 37 27 EB   .6..=.6..=.2d7'.
+07B0- 38 18 E3 65 37 02 08 1B 36 66 C1 88 01 3D B6 35   8..e7...6f...=.5
+07C0- 88 00 3D B6 88 00 F3 88 00 F3 35 1B 36 88 00 3D   ..=.......5.6..=
+07D0- B6 09 65 35 88 01 3D B6 35 88 00 3D B6 88 00 F3   ..e5..=.5..=....
+07E0- 88 00 F3 35 1B 88 01 3D 92 61 36 88 00 3D B6 32   ...5...=.a6..=.2
+07F0- 35 88 01 3D B6 37 02 08 1D 35 88 00 3D B6 88 00   5..=.7...5..=...
+0800- F3 88 00 F3 35 1B 60 36 E3 88 01 3D 92 EA 61 36   ....5.`6...=..a6
+0810- 88 00 3D B6 09 63 32 36 88 01 3D B6 35 88 00 3D   ..=..c26..=.5..=
+0820- B6 88 00 F3 88 00 F3 35 1B 36 88 00 3D B6 32 35   .......5.6..=.25
+0830- 88 01 3D B6 35 88 00 3D B6 88 00 F3 88 00 F3 35   ..=.5..=.......5
+0840- 1B 36 88 00 3D B6 32 00 B0 02 0C 00 80 01 00 00   .6..=.2.........
+0850- A2 01 00 00 B0 01 00 00 BA 01 00 00 CD 01 04 00   ................
+0860- EA 01 00 00 F6 01 00 00 17 02 00 00 24 02 08 00   ............$...
+0870- 70 02 00 00 98 02 00 00 F0 A9 BC A0 10 A8 FC 80   p...............
+0880- 54 AA BC 08 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80   T.......U..,....
+0890- 54 AA BC 08 01 BE FC A0 55 BE BC 2C 04 A8 FC 80   T.......U..,....
+08A0- 54 AE BC 08 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80   T.......T.......
+08B0- 54 B4 BC 08 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62   T...Z.........|b
+08C0- 02 AE 7C 61 5F E8 9B 68 5F EC AB 68 33 C8 FC A0   ..|a_..h_..h3...
+08D0- 64 BC BC 5C 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C   d..\..|b..<a..d\
+08E0- 09 B8 FC A0 58 BA BC A0 01 BA FC 28 F1 BB BC 80   ....X......(....
+08F0- 58 BA BC 80 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84   X...d..\].......
+0900- 00 A8 7C C1 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30   ..|...L\..<a...0
+0910- 1E B8 FC E4 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62   .......(...`..|b
+0920- FF B6 D4 6C F0 AB BC 08 5A AA BC 80 55 B6 3C 00   ...l....Z...U.<.
+0930- 5A AA BC 84 01 AA FC 80 0F AA FC 60 F0 AB 3C 08   Z..........`..<.
+0940- 16 00 7C 5C 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80   ..|\^..\........
+0950- 54 AA BC 08 04 A8 FC 80 54 AC BC 08 56 AA 3C 86   T.......T...V.<.
+0960- 33 00 68 5C 60 AC BC 80 56 C2 BC 00 60 AC BC 84   3.h\`...V...`...
+0970- 01 AC FC 80 0F AC FC 60 54 AC 3C 08 00 C3 FC 68   .......`T.<....h
+0980- 02 C2 FC 2C 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0   ...,...h........
+0990- 04 AE 7C 62 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29   ..|b..|a...l...)
+09A0- 5F E8 AB 70 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C   _..p_..tX...^..\
+09B0- 63 A8 BC A0 F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C   c.........|.M.L\
+09C0- 46 C4 FC E4 33 00 7C 5C 01 05 02 47 35 37 01 1A   F...3.|\...G57..
+09D0- 57 67 37 21 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34   Wg7!.5.p.. .(.$4
+09E0- C7 30 47 28 36 EC 42 80 61 32 40 0A 05 42 98 36   .0G(6.B.a2@..B.6
+09F0- ED 21 47 35 38 09 1A 32 00 05 04 35 FE 0A 02 04   .!G58..2...5....
+0A00- 77 32 62 3E 48 44 FB 0A 0B 48 98 28 61 48 36 EC   w2b>HD...H.(aH6.
+0A10- 37 23 E8 49 32 3F 91 69 00 05 04 62 80 35 FE 3F   7#.I2?.i...b.5.?
+0A20- 91 68 ED 35 C0 39 03 E8 F6 F6 64 FA F2 0B 02 04   .h.5.9....d.....
+0A30- 67 32 00 05 04 62 80 35 F9 0A 02 04 75 32 50 4C   g2...b.5....u2PL
+0A40- 36 EC 37 23 E8 FB 0B 02 04 74 64 4C 99 38 4C 36   6.7#.....tdL.8L6
+0A50- EC 37 23 E8 4D 5C 37 02 E8 0A 03 01 05 06 32 64   .7#.M\7.......2d
+0A60- 16 08 08 01 66 AE 80 05 07 09 78 32 64 37 1E FC   ....f.....x2d7..
+0A70- 6D 64 35 F9 0A 0A 64 6C EC E9 65 01 38 2D 05 07   md5...dl..e.8-..
+0A80- 3B 3B 9A CA 00 69 38 0A 08 2D 64 68 FE 0A 16 01   ;;...i8..-dh....
+0A90- 64 68 F6 38 30 EC 6C 68 36 FC F4 EC 05 07 68 66   dh.80.lh6.....hf
+0AA0- 57 62 1C 04 0C 60 68 36 FC F2 0A 05 01 38 30 05   Wb...`h6.....80.
+0AB0- 07 38 0A 6A 56 09 53 32 37 02 68 ED 37 00 E3 66   .8.jV.S27.h.7..f
+0AC0- 43 68 08 1B 01 35 39 02 93 37 01 66 C1 37 23 E8   Ch...59..7.f.7#.
+0AD0- 38 30 38 39 12 38 41 38 46 12 0F 05 07 09 65 32   8089.8A8F.....e2
+0AE0- 37 04 68 ED 66 43 68 08 0D 01 36 66 C1 36 E8 38   7.h.fCh...6f.6.8
+0AF0- 30 EC 05 07 09 73 32 00 B8 5F 43 4C 4B 4D 4F 44   0....s2.._CLKMOD
+0B00- 45 10 08 04 00 00 5F 58 49 4E 46 52 45 51 10 40   E....._XINFREQ.@
+0B10- 4B 4C 00 53 43 4C 10 1C 00 00 00 53 44 41 10 1D   KL.SCL.....SDA..
+0B20- 00 00 00 45 45 50 52 4F 4D 10 50 00 00 00 4D 41   ...EEPROM.P...MA
+0B30- 49 4E 00                                          IN.
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+  ë EEPROM demo                              ë
+  ë Author: Chris Gadd                       ë
+  ë Copyright (c) 2015 Chris Gadd            ë
+  ë See end of file for terms of use.        ë
+  ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú
+
+  Demonstrates how to write a byte, write a string of bytes, read a byte, read consecutive bytes, and read a page of bytes using I2C 
+
+     24LC256   3V3          Sequential writes must be confined to 128-byte pages
+    üêêêêêêêû             may write from $0000 to $007F, $0080 to $00FF...
+  üêîA0  Vccïêú º º 10K     may not write from $007E to $0081 <- will loop around and write $007E, $007F, $0000, and $0001
+  ôêîA1   WPïêû ë ë                                                                                                                                         
+  ôêîA2  SCLïêíêíêöê™ 
+  ôêîVss SDAïêíêöêêê™ 
+   ùêêêêêêêú                                                                                                                                              
+                                                                                                                                                            
+
+Object "EEPROM demo" Interface:
+
+PUB  Main
+
+Program:  701 Longs
+Variable: 147 Longs
+
+_________
+PUB  Main
+
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                  ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ë 
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareë
+ëis furnished to do so, subject to the following conditions:                                                                   ë
+ë                                                                                                                              ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.ë
+ë                                                                                                                              ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+SevenSegment.DisplayDigit
+SevenSegment.LoudnessUp
+SevenSegment.LoudnessDown
+SevenSegment.ChannelUp
+SevenSegment.ChannelDown
+SevenSegment.Power
+SevenSegment.AroundTheBlock
+---------------
+    7 methods removed
+    0 objects removed
+  788 bytes saved
+--------------------------

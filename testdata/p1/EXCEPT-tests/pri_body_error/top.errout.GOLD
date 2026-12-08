@@ -1,0 +1,4 @@
+top.spin(6:10) : error : Expected an expression term
+Line:
+  return nothere
+Offending Item: nothere

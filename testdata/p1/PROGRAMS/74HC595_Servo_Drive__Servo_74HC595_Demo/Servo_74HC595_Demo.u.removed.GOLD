@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+Servo_74HC595.stop
+Servo_74HC595.ServoRep
+Servo_74HC595.CogOut
+Numbers.ToStr
+Numbers.FromStr
+Numbers.BinToBCX
+Numbers.BCXToText
+Numbers.InBaseRange
+---------------
+    8 methods removed
+    0 objects removed
+  640 bytes saved
+--------------------------

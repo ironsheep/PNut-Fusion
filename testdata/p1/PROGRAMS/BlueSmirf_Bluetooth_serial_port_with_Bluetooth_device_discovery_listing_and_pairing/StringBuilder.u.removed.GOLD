@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+StringBuilder.AddChar
+StringBuilder.AddStr
+StringBuilder.AddDec
+---------------
+    3 methods removed
+    0 objects removed
+  108 bytes saved
+--------------------------

@@ -1,0 +1,11 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, term_rx, 27
+CON, term_tx, 26
+CON, rn_xv_rx, 9
+CON, rn_xv_tx, 8
+CON, LF, 10
+CON, CR, 13
+PUB, Main, 0, 0
+PUB, Wifly_to_Term, 1, 0
+PUB, Term_to_Wifly, 2, 0

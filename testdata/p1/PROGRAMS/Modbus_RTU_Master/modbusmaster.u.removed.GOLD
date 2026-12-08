@@ -1,0 +1,47 @@
+Unused Method Elimination:
+Unused Methods:
+pcFullDuplexSerial4FC512.Init
+pcFullDuplexSerial4FC512.Start
+pcFullDuplexSerial4FC512.getCogID
+pcFullDuplexSerial4FC512.rxflush
+pcFullDuplexSerial4FC512.rxcheck
+pcFullDuplexSerial4FC512.rxtime
+pcFullDuplexSerial4FC512.rx
+pcFullDuplexSerial4FC512.tx
+pcFullDuplexSerial4FC512.txflush
+pcFullDuplexSerial4FC512.str
+pcFullDuplexSerial4FC512.strln
+pcFullDuplexSerial4FC512.dec
+pcFullDuplexSerial4FC512.decf
+pcFullDuplexSerial4FC512.decx
+pcFullDuplexSerial4FC512.decl
+pcFullDuplexSerial4FC512.hex
+pcFullDuplexSerial4FC512.ihex
+pcFullDuplexSerial4FC512.bin
+pcFullDuplexSerial4FC512.padchar
+pcFullDuplexSerial4FC512.ibin
+pcFullDuplexSerial4FC512.putc
+pcFullDuplexSerial4FC512.newline
+pcFullDuplexSerial4FC512.cls
+pcFullDuplexSerial4FC512.getc
+modbusmaster.setport
+modbusmaster.readmhr
+modbusmaster.readmir
+modbusmaster.writeshr
+modbusmaster.readrecv
+modbusmaster.writerecv
+modbusmaster.putc
+modbusmaster.putw
+modbusmaster.putl
+modbusmaster.getc
+modbusmaster.getw
+modbusmaster.getl
+modbusmaster.sendcrc
+modbusmaster.recvcrc
+modbusmaster.docrc
+modbusmaster.newpkt
+---------------
+   40 methods removed
+    0 objects removed
+ 1316 bytes saved
+--------------------------

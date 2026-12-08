@@ -1,0 +1,26 @@
+Unused Method Elimination:
+Unused Methods:
+HugeLcdDriver1.10_nodb.SetPixel
+HugeLcdDriver1.10_nodb.TogglePixel
+HugeLcdDriver1.10_nodb.ClearPixel
+HugeLcdDriver1.10_nodb.CLS_inverted
+HugeLcdDriver1.10_nodb.CLS_Graphics_inverted
+HugeLcdDriver1.10_nodb.Goto
+HugeLcdDriver1.10_nodb.PUTC
+HugeLcdDriver1.10_nodb.STR
+HugeLcdDriver1.10_nodb.BLON
+HugeLcdDriver1.10_nodb.BLOFF
+HugeLcdDriver1.10_nodb.WriteByte
+HugeLcdDriver1.10_nodb.ReadByte
+HugeLcdDriver1.10_nodb.Smalldot
+HugeLcdDriver1.10_nodb.bigfont
+HugeLcdDriver1.10_nodb.bigstring
+HugeLcdDriver1.10_nodb.commit
+HugeLcdDriver1.10_nodb.GetData
+HugeLcdDriver1.10_nodb.ReadData
+HugeLcdDriver1.10_nodb.SendCommand1
+---------------
+   19 methods removed
+    0 objects removed
+  604 bytes saved
+--------------------------

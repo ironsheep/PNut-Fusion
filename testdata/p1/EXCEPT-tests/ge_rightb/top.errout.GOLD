@@ -1,0 +1,4 @@
+top.spin(2:1) : error : Expected "]"
+Line:
+  long v[3
+Offending Item: 

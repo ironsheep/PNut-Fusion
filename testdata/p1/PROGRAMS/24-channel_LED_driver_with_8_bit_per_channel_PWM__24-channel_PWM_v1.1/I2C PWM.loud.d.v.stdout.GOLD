@@ -1,0 +1,249 @@
+Compiling...
+I2C PWM.spin
+|-I2C slave v1.0a.spin
+|-24-channel PWM.spin
+Done.
+Program size is 836 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000001B (00000000)   NAME: SDA_PIN
+TYPE: 43   VALUE: 0000001A (00000000)   NAME: SCL_PIN
+TYPE: 43   VALUE: 00061A80 (00000000)   NAME: BITRATE
+TYPE: 43   VALUE: 00000042 (00000000)   NAME: I2C_ADDRESS
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: I2C
+TYPE: 4F   VALUE: 00000103 (00000000)   NAME: PWM
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: ADDRESS
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: CHECK
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: CHECK_REG
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: GET
+TYPE: 50   VALUE: 00000207 (00000000)   NAME: PUT
+TYPE: 50   VALUE: 00000008 (00000000)   NAME: FLUSH
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I2C_REGISTER_BASE
+
+Distilled longs: 0
+
+OBJ bytes: 908
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 2C 00 34 03 38 00 02 02 10 00 08 00 38 00 00 00   ,.4.8.......8...
+0010- 40 02 28 00 01 38 1A 38 1B 38 42 06 02 01 35 65   @.(..8.8.8B...5e
+0020- 01 64 35 06 02 07 35 37 24 66 02 74 00 06 02 03   .d5...57$f.t....
+0030- 69 01 68 06 03 01 35 21 32 00 00 00 08 02 09 00   i.h...5!2.......
+0040- A8 01 00 00 C0 01 00 00 CB 01 00 00 CF 01 00 00   ................
+0050- DB 01 00 00 EE 01 00 00 F3 01 00 00 F8 01 04 00   ................
+0060- F0 D5 BC A0 6A CE BC A0 04 D4 FC 80 6A C8 BC 00   ....j.......j...
+0070- 01 C8 FC 2C 01 D4 FC 80 6A D6 BC 00 01 C2 FC A0   ...,....j.......
+0080- 6B C2 BC 2C 01 D4 FC 80 6A D6 BC 00 01 C4 FC A0   k..,....j.......
+0090- 6B C4 BC 2C 01 D4 FC 80 6A CA BC A0 61 C6 BC A0   k..,....j...a...
+00A0- 62 C6 BC 68 2D 62 FC 5C 32 74 FC 5C 68 D4 BC A0   b..h-b.\2t.\h...
+00B0- FE D4 FC 60 64 D4 3C 86 11 00 54 5C 4A 9E FC 5C   ...`d.<...T\J..\
+00C0- 01 D0 7C 61 1E 00 4C 5C 3B 92 FC 5C 01 CC FC 80   ..|a..L\;..\....
+00D0- 1A 00 4C 5C 11 00 7C 5C 67 D4 BC 08 01 D6 FC A0   ..L\..|\g.......
+00E0- 65 CC BC A0 32 74 FC 5C 68 CC BC 80 68 D6 BC 2C   e...2t.\h...h..,
+00F0- 4A 9E FC 5C 32 74 FC 5C 66 D0 3C 00 01 CC FC 80   J..\2t.\f.<.....
+0100- 6B D4 BC 68 67 D4 3C 08 01 D6 FC 2C 4A 9E FC 5C   k..hg.<....,J..\
+0110- 25 00 7C 5C 63 C6 3C F0 62 C4 3C F4 F2 C3 3C 61   %.|\c.<.b.<...<a
+0120- 2D 00 4C 5C 00 00 7C 5C 08 D2 FC A0 00 D0 FC A0   -.L\..|\........
+0130- 61 C2 3C F4 61 C2 3C F0 F2 C5 3C 61 01 D0 FC 34   a.<.a.<...<a...4
+0140- 55 C0 FC 5C 34 D2 FC E4 00 00 7C 5C 08 D2 FC A0   U..\4.....|\....
+0150- 66 D0 BC 00 18 D0 FC 2C 61 C2 3C F4 01 D0 FC 2D   f......,a.<....-
+0160- 62 EC BF 74 61 C2 3C F0 61 C2 3C F4 3E D2 FC E4   b..ta.<.a.<.>...
+0170- 62 EC BF 64 61 C2 3C F4 61 C2 3C F0 F2 C5 3C 61   b..da.<.a.<...<a
+0180- 55 C0 FC 5C 00 00 7C 5C 61 C2 3C F4 62 EC BF 68   U..\..|\a.<.b..h
+0190- 61 C2 3C F0 61 C2 3C F4 62 EC BF 64 00 00 7C 5C   a.<.a.<.b..d..|\
+01A0- 61 C2 3C F4 61 C2 3C F0 55 C0 FC 5C 61 C2 3C F4   a.<.a.<.U..\a.<.
+01B0- 00 00 7C 5C 5B 00 70 5C F2 C3 3C 62 60 00 68 5C   ..|\[.p\..<b`.h\
+01C0- F2 C5 3C 62 11 00 54 5C 56 00 7C 5C F2 C3 3C 62   ..<b..T\V.|\..<b
+01D0- 60 00 68 5C F2 C5 3C 62 12 00 68 5C 5B 00 7C 5C   `.h\..<b..h\[.|\
+01E0- 00 00 7C 5C 01 05 02 6C 89 04 64 89 05 68 89 06   ..|\...l..d..h..
+01F0- 34 C7 24 43 28 36 EC 8A 27 80 61 32 88 27 0A 06   4.$C(6..'.a2.'..
+0200- 8A 27 98 36 ED 21 32 8B 07 33 32 40 F1 36 ED 61   .'.6.!2..32@.6.a
+0210- 40 60 F3 E7 E8 41 32 64 F3 40 E8 0A 0A 40 64 F3   @`...A2d.@...@d.
+0220- E7 E8 41 64 98 07 33 34 33 32 64 98 07 33 32 68   ..Ad..3432d..32h
+0230- 64 99 07 32 42 18 35 65 64 9A 07 18 35 37 24 66   d..2B.5ed...57$f
+0240- 02 76 32 00 F4 00 03 00 D4 00 00 00 E8 00 00 00   .v2.............
+0250- F0 65 BC A0 32 66 BC A0 32 64 BC 08 33 58 3C 08   .e..2f..2d..3X<.
+0260- 30 EC BF 60 2F EC BF 68 34 12 FC 54 32 66 BC A0   0..`/..h4..T2f..
+0270- 18 FA FC A0 33 00 BC 00 2E 12 BC 80 01 66 FC 80   ....3........f..
+0280- 09 FA FC E4 4D 20 FC 54 65 22 FC 54 18 FA FC A0   ....M .Te".T....
+0290- 2C 00 BC A0 2C 00 BC A0 2E 20 BC 80 2E 22 BC 80   ,...,.... ..."..
+02A0- 10 FA FC E4 00 FD FC A0 2C 98 BC A0 34 3A FC 50   ........,...4:.P
+02B0- 4D 3A FC 54 65 40 FC 54 65 3E FC 54 4D 3E FC 50   M:.Te@.Te>.TM>.P
+02C0- 18 FE FC A0 00 00 BC 80 01 98 FC 28 00 00 3C 85   ...........(..<.
+02D0- FF 00 F0 80 31 98 B0 68 2D 3E BC 80 2D 3A BC 80   ....1..h->..-:..
+02E0- 2E 40 BC 80 1D FE FC E4 4C E8 BF A0 16 FC FC E4   .@......L.......
+02F0- DE FA FC A0 29 FA FC E4 30 E8 BF 60 06 00 7C 5C   ....)...0..`..|\
+0300- 00 00 00 00 01 02 00 00 00 02 00 00 FF FF FF 00   ................
+0310- 00 00 00 FF 00 00 80 00 01 05 02 34 C7 0C 67 28   ...........4..g(
+0320- 36 EC 8A 00 80 61 64 0A 02 04 7B 32 88 00 0A 06   6....ad...{2....
+0330- 8A 00 98 36 ED 21 32 00 B1 5F 43 4C 4B 4D 4F 44   ...6.!2.._CLKMOD
+0340- 45 10 08 04 00 00 5F 58 49 4E 46 52 45 51 10 40   E....._XINFREQ.@
+0350- 4B 4C 00 53 44 41 5F 50 49 4E 10 1B 00 00 00 53   KL.SDA_PIN.....S
+0360- 43 4C 5F 50 49 4E 10 1A 00 00 00 42 49 54 52 41   CL_PIN.....BITRA
+0370- 54 45 10 80 1A 06 00 49 32 43 5F 41 44 44 52 45   TE.....I2C_ADDRE
+0380- 53 53 10 42 00 00 00 4D 41 49 4E 00               SS.B...MAIN.
+Pulse width modulated LED driver
+24-channels, 8 bits per channel
+Intended for use with 8 RBG LED modules
+Runs as an IВІC slave
+
+Version 1.1  2014-03-30
+Copyright (c) 2014 Alexander Hajnal
+See end of file for terms of use
+
+Driver uses successive approximation to provide
+256 brightness levels for each channel
+
+вяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂ
+
+Sample circuit using common-anode RBG modules:
+
+                                              вяЊвяЂвяЂвяівяЂвяівяЂвяівяЂвяя
+                                              вя‚ вяЊвяґвяЂвяґвяЂвяґвяЂвяґвяя
+                                              пЂя вя‚      вЂўвя‚
+      2x ULN2803A:                              вя‚23LC256вя‚
+ вяЊвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя                             вя‚       вя‚
+ вя‚  10kО©  вяЊвяЂвяЂвяЂвяЂвяЂвяя вя‚        Propeller            вяявя¬вяЂвя¬вяЂвя¬вяЂвя¬вяя
+ вяЈвяЂп‚ґп‚‹п‚‹п‚‹п‚‹п‚ЇвяЂвяя     вяявяЂвяя         вяЊвяЂвяЂвяЂвяЂвяЂвяя              вя‚ вя‚ пЂя вяявяЂвяЂвяЂвяЂвяЂвяЂвяівяЂвяЂвяЂвяЂ 3.3V
+ пЂя    R0 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяявЂў    вяявяЂ Serial Rx   вя‚ вя‚          вя‚
+      B0 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ Serial Tx   вя‚ вя‚  10kО©    вя‚    10kО©
+      G0 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвя»вяЂвяјвяЂп‚ґп‚‹п‚‹п‚‹п‚‹п‚ЇвяЂвяЂвяЂвя»вяЂвяЂвяЂп‚ґп‚‹п‚‹п‚‹п‚‹п‚ЇвяЂвяЂвяя
+      R1 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя         330О©         вя‚
+      B1 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяівяЂп‚ґп‚‹п‚‹п‚‹п‚‹п‚ЇвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвя»вяЂвяЂвяЂвяЂ IВІC SDA    вяя
+      G1 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяівяЂвяјвяЂп‚ґп‚‹п‚‹п‚‹п‚‹п‚ЇвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂ IВІC SCL    вяявяЂ To IВІC master
+      R2 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ              вяЊвяЂвяЂп‚¦п‚§вяЂвяя вя‚  330О©            вяЊвяЂ IВІC Ground вяя
+      B2 вяЂвяя    вЂўвяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ              вяЈвяЂвяЂп‚¦п‚§вяЂвяЂвяЂвяя                  пЂя
+          вяявяЂвяЂвяЂвяЂвяЂвяя   Ground вяЂвяя     вяявяЂ 3.3V         пЂя  2x 3.3V Zener diode
+ вяЊвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя Ground вяЂвяя     вяявяЂвяЂпЃївяЂвяя5MHz
+ вя‚  10kО©  вяЊвяЂвяЂвяЂвяЂвяЂвяя вя‚  Reset вяЂвяя     вяявяЂвяЂвяЂвяЂвяяcrystal  ULN2803A:
+ вяЈвяЂп‚ґп‚‹п‚‹п‚‹п‚‹п‚ЇвяЂвяя     вяявяЂвяя   3.3V вяЂвяя     вяявяЂ Ground      вяЊвяЂвяЂвяЂвяЂвяЂвяя
+ пЂя    G2 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяявЂў    вяявяЂ G7
+      R3 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ B7
+      B3 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ R7
+      G3 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ G6
+      R4 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ B6
+      B4 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ R6
+      G4 вяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ G5
+      R5 вяЂвяя    вЂўвяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя     вяявяЂ B5
+          вяявяЂвяЂвяЂвяЂвяЂвяя           вяявяЂвяЂвяЂвяЂвяЂвяя            вяЊвяЂвяя     вяяп‚ґп‚‹п‚‹п‚‹п‚‹п‚Ївяя
+                                               вя‚ вяявяЂвяЂвяЂвяЂвяЂвяя 10kО© вя‚
+                                               вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвя«
+                                                              пЂя
+          12V
+           вя‚             Propeller IВІC     LED
+ Common 0 вяЂвя‹вяЂ Common 4   Ground    Ground  Ground         3.3V
+ Common 1 вяЂвя‹вяЂ Common 5     вя‚         вя‚       вя‚     0.1ВµF   вя‚
+ Common 2 вяЂвя‹вяЂ Common 6     вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвя‹вяЂвяЂвяЂвяЂвяЂвяЂвяЂвя»вяЂвяЂвяЂвяЂвяЂвяЂвяЂп‚«вяЂвяЂвяЂвяЂвяЂвяя
+ Common 3 вяЂвя»вяЂ Common 7               пЂя
+                                   System
+                                   ground
+
+Ground lines for Propeller, IВІC, and LEDs should all be tied together
+
+Propeller and IВІC run at 3.3V
+LEDs can run at any voltage that the ULN2803A's can handle (12V in this example)
+
+Note that you may need to use multiple 12V power supplies depending on how much
+current the LEDs need.  For example you might tie Common 0..3 to one supply's
+12V rail and Common 4..7 to a second supply's 12V rail (both supplies' ground
+rails need to be tied to the system ground).
+
+The circuit was tested using Ikea Dioder lights which run at 12V and have
+resistors built-in.  If you're using discrete LEDs you will probably want to add
+a current-limiting resistor in series with each LED.  The lights that I have
+draw about 504mA at 12V when all 24 channels are on (plus 24mA for the Propeller
+and the rest of the circuitry).  The Ikea power supplies can only supply 430mA
+each so using a split supply (1x 12V power supply for every 4 light strips) is
+recommended.
+
+Cabling for Ikea Dioder RBG lights:
+
+пЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌпЂЌ Common (12V)
+пЃїпЃїпЃїпЃїпЃїпЃїпЃїпЃїпЂЌпЃїпЃїпЃїпЃїпЃїпЃїпЃїпЃїпЂЌ Red
+XпЂЌпЂЌXпЂЌпЂЌXпЂЌпЂЌXпЂЌпЂЌXпЂЌпЂЌXпЂЌпЂЌ Blue
+пЃїпЂЌпЃїпЂЌпЃїпЂЌпЃїпЂЌпЃїпЂЌпЃїпЂЌпЃїпЂЌпЃїпЂЌпЃїпЂЌ Green
+
+вяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂ
+
+Release notes and errata:
+
+вЂў I am not an electrical engineer.
+  Use this circuit at your own risk!
+
+вЂў Do NOT connect the 12V rail to any of the Propeller's pins.
+  If you do so you will immediately and permanently destroy the Propeller chip.
+  The only connections should be through the ULN2803A's.
+
+вЂў You can use different Darlington arrays in place of the ULN2803As as long as
+  they meet the electrical specifications for both the LEDs and the Propeller.
+
+вЂў The IВІC interface consists of 24 read/write 8-bit registers at (by default for
+  this demo) IВІC address $42.  To set an RBG channel's brightness simply write a
+  value between 0 (fully off) and 255 (fully on) to the appropriate register
+  using standard IВІC read and write commands.  The registers are as follows:
+
+  0 вяЂвяЂп‚» Channel 0 red
+  1 вяЂвяЂп‚» Channel 0 blue
+  2 вяЂвяЂп‚» Channel 0 green
+  ...
+  21 вяЂп‚» Channel 7 red
+  22 вяЂп‚» Channel 7 blue
+  23 вяЂп‚» Channel 7 green
+
+вЂў IВІC driver probably won't work with a clock above 400kHz
+
+вЂў The Propeller may fail to boot if data is being written by an external master
+  to the IВІC bus on pins 28 and 29 at boot time.  To avoid this it is probably
+  best to have separate IВІC buses for the EEPROM and for external control.
+  (The example circuit shown above uses separate IВІC buses)
+
+вЂў See "raspberry_pi_i2c_pwm.pl" for a demo of controlling this system from a
+  Raspberry Pi's IВІC pins.
+
+вЂў See "PWM demo.spin" for a standalone demo.
+
+вЂў See "24-channel PWM.spin" for additional notes
+
+вяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂ
+
+Release history:
+
+2014-03-28  v1.0  вЂў Initial release
+
+2014-03-30  v1.1  вЂў Various bug fixes and other updates to low-level driver
+                    ("24-channel PWM.spin")
+                  вЂў Documentation clean-up and corrections
+
+Object "I2C PWM" Interface:
+
+PUB  main
+
+Program:  205 Longs
+Variable: 11 Longs
+
+_________
+PUB  main
+
+вяЊвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя
+вя‚                                                   TERMS OF USE: MIT License                                                  вя‚
+вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя
+вя‚Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    вя‚
+вя‚files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    вя‚
+вя‚modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareвя‚
+вя‚is furnished to do so, subject to the following conditions:                                                                   вя‚
+вя‚                                                                                                                              вя‚
+вя‚The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.вя‚
+вя‚                                                                                                                              вя‚
+вя‚THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          вя‚
+вя‚WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         вя‚
+вя‚COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   вя‚
+вя‚ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         вя‚
+вяявяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяЂвяя

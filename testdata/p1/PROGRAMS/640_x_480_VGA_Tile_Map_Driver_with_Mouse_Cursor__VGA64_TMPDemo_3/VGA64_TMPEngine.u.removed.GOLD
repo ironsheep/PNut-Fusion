@@ -1,0 +1,35 @@
+Unused Method Elimination:
+Unused Methods:
+VGA64_TMPEngine.printBoxColor
+VGA64_TMPEngine.printBoxSize
+VGA64_TMPEngine.printCursorColor
+VGA64_TMPEngine.printCursorRate
+VGA64_TMPEngine.printCursorRow
+VGA64_TMPEngine.printCursotColumn
+VGA64_TMPEngine.display3DTextBox
+VGA64_TMPEngine.display2DTextBox
+VGA64_TMPEngine.display3DBox
+VGA64_TMPEngine.display3DFrame
+VGA64_TMPEngine.display2DFrame
+VGA64_TMPEngine.displayBackup
+VGA64_TMPEngine.displayRestore
+VGA64_TMPEngine.scrollString
+VGA64_TMPEngine.scrollCharacter
+VGA64_TMPEngine.displayString
+VGA64_TMPEngine.displayTile
+VGA64_TMPEngine.displayCursor
+VGA64_TMPEngine.mouseCursorTile
+VGA64_TMPEngine.mouseCursorColor
+VGA64_TMPEngine.mouseTileRowOffset
+VGA64_TMPEngine.mouseTileColumnOffset
+VGA64_TMPEngine.displayState
+VGA64_TMPEngine.displayRate
+VGA64_TMPEngine.displayColor
+VGA64_TMPEngine.TMPEngineStart
+VGA64_TMPEngine.TMPEngineStop
+VGA64_TMPEngine.computeTileColor
+---------------
+   28 methods removed
+    0 objects removed
+ 1188 bytes saved
+--------------------------

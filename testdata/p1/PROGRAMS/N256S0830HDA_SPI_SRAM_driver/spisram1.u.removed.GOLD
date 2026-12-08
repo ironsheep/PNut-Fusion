@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+spisram1.Status
+spisram1.Write
+spisram1.Read
+spisram1.Load
+spisram1.ReadLocation
+spisram1.WriteLocation
+spisram1.Update
+---------------
+    7 methods removed
+    0 objects removed
+  244 bytes saved
+--------------------------

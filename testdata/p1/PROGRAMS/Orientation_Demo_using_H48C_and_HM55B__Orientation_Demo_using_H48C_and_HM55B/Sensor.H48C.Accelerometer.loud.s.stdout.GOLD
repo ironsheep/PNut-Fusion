@@ -1,0 +1,22 @@
+CON, xRegister, 0
+CON, yRegister, 1
+CON, zRegister, 2
+CON, vRegister, 3
+CON, High, 1
+CON, Low, 0
+CON, Out, 1
+CON, MSBPRE, 0
+CON, LSBPRE, 1
+CON, MSBPOST, 2
+CON, LSBPOST, 3
+CON, LSBFIRST, 4
+CON, MSBFIRST, 5
+PARAM, Start, clkPin, 0, 0
+PARAM, Start, dioPin, 0, 1
+PARAM, Start, csPin, 0, 2
+PARAM, Start, variance, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0
+PUB, X, 2, 0
+PUB, Y, 3, 0
+PUB, Z, 4, 0

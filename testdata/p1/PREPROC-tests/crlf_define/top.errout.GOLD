@@ -1,0 +1,4 @@
+top.spin(6:7) : error : Undefined symbol
+Line:
+  w = undefined_symbol
+Offending Item: undefined_symbol

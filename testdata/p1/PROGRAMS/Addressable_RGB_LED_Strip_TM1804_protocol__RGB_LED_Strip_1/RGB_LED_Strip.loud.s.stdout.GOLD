@@ -1,0 +1,39 @@
+CON, off, 0
+CON, red, 16711680
+CON, green, 65280
+CON, blue, 255
+CON, white, 16777215
+CON, cyan, 65535
+CON, magenta, 16711935
+CON, yellow, 16776960
+CON, chartreuse, 8388352
+CON, orange, 16753920
+CON, aquamarine, 8388564
+CON, pink, 16744576
+CON, turquoise, 4186304
+CON, realwhite, 13172735
+CON, indigo, 4128895
+CON, violet, 12550079
+PARAM, start, OutputPin, 0, 0
+PARAM, start, NumberOfLEDs, 0, 1
+PUB, start, 0, 2
+PUB, stop, 1, 0
+PARAM, LED, LEDaddress, 2, 0
+PARAM, LED, color, 2, 1
+PUB, LED, 2, 2
+PARAM, LEDRGB, LEDaddress, 3, 0
+PARAM, LEDRGB, _red, 3, 1
+PARAM, LEDRGB, _green, 3, 2
+PARAM, LEDRGB, _blue, 3, 3
+PUB, LEDRGB, 3, 4
+PARAM, SetAllColors, setcolor, 4, 0
+PUB, SetAllColors, 4, 1
+PUB, AllOff, 5, 0
+PARAM, SetSection, AddressStart, 6, 0
+PARAM, SetSection, AddressEnd, 6, 1
+PARAM, SetSection, setcolor, 6, 2
+PUB, SetSection, 6, 3
+PARAM, GetColor, address, 7, 0
+PUB, GetColor, 7, 1
+PARAM, Random, address, 8, 0
+PUB, Random, 8, 1

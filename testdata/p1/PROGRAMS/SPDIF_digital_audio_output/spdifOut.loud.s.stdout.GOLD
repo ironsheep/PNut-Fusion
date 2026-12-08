@@ -1,0 +1,20 @@
+CON, PROFESSIONAL_MODE, 1
+CON, NON_AUDIO, 2
+CON, ALLOW_COPIES, 4
+CON, PRE_EMPHASIS, 8
+CON, PRE_RECORDED_DATA, 32768
+CON, HZ_44100, 0
+CON, HZ_OTHER, 16777216
+CON, HZ_48000, 33554432
+CON, HZ_32000, 50331648
+CON, DEFAULT_STATUS, 4
+PARAM, start, pin, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PARAM, setChannelStatus, status, 2, 0
+PUB, setChannelStatus, 2, 1
+PARAM, setBuffer, addr, 3, 0
+PARAM, setBuffer, size, 3, 1
+PUB, setBuffer, 3, 2
+PUB, getCountAddr, 4, 0
+PUB, getCount, 5, 0

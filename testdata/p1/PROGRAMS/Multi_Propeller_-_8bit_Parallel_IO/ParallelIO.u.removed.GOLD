@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+ParallelIO.GetResult
+ParallelIO.GetValue
+ParallelIO.LoadBuffer
+ParallelIO.TransmitBuffer
+ParallelIO.ReceiveBuffer
+ParallelIO.UnloadBuffer
+---------------
+    6 methods removed
+    0 objects removed
+  168 bytes saved
+--------------------------

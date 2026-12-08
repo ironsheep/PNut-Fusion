@@ -1,0 +1,25 @@
+Unused Method Elimination:
+Unused Methods:
+Wheel_Controller.start
+Wheel_Controller.get_Status
+Wheel_Controller.Clear
+Wheel_Controller.Stop
+Wheel_Controller.go_Distance
+Wheel_Controller.spin_turn
+Wheel_Controller.turn
+Wheel_Controller.throttle
+Wheel_Controller.JoyStick
+Wheel_Controller.arrival_wait
+Wheel_Controller.arrival_check
+Wheel_Controller.set_WheelSpeed
+Wheel_Controller.set_WheelSpeedUnits
+Wheel_Controller.get_Speed
+Wheel_Controller.get_Wheel_Position
+Wheel_Controller.set_RampSpeed
+Wheel_Controller.travel_units
+Wheel_Controller.SpdChkWait
+---------------
+   18 methods removed
+    0 objects removed
+ 1260 bytes saved
+--------------------------

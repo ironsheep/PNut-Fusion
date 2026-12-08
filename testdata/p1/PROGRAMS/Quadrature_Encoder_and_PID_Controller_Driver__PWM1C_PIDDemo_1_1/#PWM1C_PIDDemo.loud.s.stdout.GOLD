@@ -1,0 +1,17 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _homeCursorCharacter, 1
+CON, _newLineCharacter, 13
+CON, _clearToEndOfLineCharacter, 11
+CON, _clearScreenCharacter, 16
+CON, _baudRate, 250000
+CON, _PGain, 15
+CON, _IGain, 14
+CON, _Dgain, 15
+CON, _encoderRightInput, 22
+CON, _encoderLeftInput, 23
+CON, _motorLeftOutput, 26
+CON, _motorRightOutput, 27
+CON, _transmitterPin, 30
+CON, _receiverPin, 31
+PUB, shell, 0, 0

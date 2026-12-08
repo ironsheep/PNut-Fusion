@@ -1,0 +1,4 @@
+top.spin(130:1) : error : PUB/CON list overflow
+Line:
+PUB a
+Offending Item: 

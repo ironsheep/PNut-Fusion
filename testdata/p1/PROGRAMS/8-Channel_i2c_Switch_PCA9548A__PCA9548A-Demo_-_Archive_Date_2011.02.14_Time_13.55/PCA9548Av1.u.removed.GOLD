@@ -1,0 +1,39 @@
+Unused Method Elimination:
+Unused Methods:
+PCA9548Av1.PReset
+PCA9548Av1.PInit
+PCA9548Av1.PSelect
+PCA9548Av1.PReadByte
+PCA9548Av1.PSelect_SlaveAdd
+PCA9548Av1.PWriteByte
+PCA9548Av1.PWriteWord
+PCA9548Av1.PAddress
+PCA9548Av1.PWriteDeviceSel
+PCA9548Av1.PWriteAccelReg
+PCA9548Av1.Debug_PWriteAccelReg
+PCA9548Av1.Get3AD_X8
+PCA9548Av1.Get3AD_1Byte
+PCA9548Av1.Get3AD
+PCA9548Av1.PIn
+PCA9548Av1.Read3AD
+PCA9548Av1.Start
+PCA9548Av1.Stop
+PCA9548Av1.Write
+PCA9548Av1.Read
+PCA9548Av1.ReadPage
+PCA9548Av1.ReadByte
+PCA9548Av1.ReadWord
+PCA9548Av1.ReadLong
+PCA9548Av1.WritePage
+PCA9548Av1.WriteByte
+PCA9548Av1.WriteWord
+PCA9548Av1.WriteLong
+PCA9548Av1.WriteWait
+PCA9548Av1.devicePresent
+PCA9548Av1.writeLocation
+PCA9548Av1.readLocation
+---------------
+   32 methods removed
+    0 objects removed
+ 1232 bytes saved
+--------------------------

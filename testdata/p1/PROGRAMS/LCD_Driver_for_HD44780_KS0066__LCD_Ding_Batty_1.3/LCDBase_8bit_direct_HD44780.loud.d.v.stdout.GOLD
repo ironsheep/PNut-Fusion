@@ -1,0 +1,559 @@
+Compiling...
+LCDBase_8bit_direct_HD44780.spin
+Done.
+Program size is 576 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CLEARDISPLAYCMD
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CURSORHOMECMD
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: ENTRYMODESET_INCR
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: ENTRYMODESET_DECR
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: ENTRYMODESET_DISPSHIFT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: ENTRYMODESET_NODISPSHIFT
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: ENTRYMODESETCMD
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: ENTRYMODESETCMD_INCR_SHIFT
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: ENTRYMODESETCMD_INCR_NOSHIFT
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: ENTRYMODESETCMD_DECR_SHIFT
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: ENTRYMODESETCMD_DECR_NOSHIFT
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: DISPCTL_DISPLAYON
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DISPCTL_DISPLAYOFF
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: DISPCTL_CURSORON
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DISPCTL_CURSOROFF
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: DISPCTL_BLINKING
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DISPCTL_NOBLINKING
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: DISPCTLCMD
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: DISPCTLCMD_ON_CRSRON_BLINK
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: DISPCTLCMD_ON_CRSRON_NOBLINK
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: DISPCTLCMD_ON_CRSROFF_BLINK
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: DISPCTLCMD_ON_CRSROFF_NOBLINK
+TYPE: 43   VALUE: 0000000B (00000000)   NAME: DISPCTLCMD_OFF_CRSRON_BLINK
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: DISPCTLCMD_OFF_CRSRON_NOBLINK
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: DISPCTLCMD_OFF_CRSROFF_BLINK
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: DISPCTLCMD_OFF_CRSROFF_NOBLINK
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: CURSORSHIFT_RIGHT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CURSORSHIFT_LEFT
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: CURSORSHIFTCMD
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: CURSORSHIFTCMD_RIGHT
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: CURSORSHIFTCMD_LEFT
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: DISPLAYSHIFT_RIGHT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DISPLAYSHIFT_LEFT
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: DISPLAYSHIFTCMD
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: DISPLAYSHIFTCMD_RIGHT
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: DISPLAYSHIFTCMD_LEFT
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: FUNCTIONSET_8BITMODE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: FUNCTIONSET_4BITMODE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: FUNCTIONSET_1LINE
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: FUNCTIONSET_2LINES
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: FUNCTIONSET_5X7FONT
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: FUNCTIONSET_5X10FONT
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: FUNCTIONSETCMD
+TYPE: 43   VALUE: 00000030 (00000000)   NAME: FUNCTIONSETCMD_8BIT_1LINE_5X7
+TYPE: 43   VALUE: 00000034 (00000000)   NAME: FUNCTIONSETCMD_8BIT_1LINE_5X10
+TYPE: 43   VALUE: 00000038 (00000000)   NAME: FUNCTIONSETCMD_8BIT_2LINE_5X7
+TYPE: 43   VALUE: 0000003C (00000000)   NAME: FUNCTIONSETCMD_8BIT_2LINE_5X10
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: FUNCTIONSETCMD_4BIT_1LINE_5X7
+TYPE: 43   VALUE: 00000024 (00000000)   NAME: FUNCTIONSETCMD_4BIT_1LINE_5X10
+TYPE: 43   VALUE: 00000028 (00000000)   NAME: FUNCTIONSETCMD_4BIT_2LINE_5X7
+TYPE: 43   VALUE: 0000002C (00000000)   NAME: FUNCTIONSETCMD_84IT_2LINE_5X10
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: SETCGRAMADDRCMD
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: SETDISPLAYRAMADDRCMD
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: BUSYFLAG
+TYPE: 43   VALUE: 0000007F (00000000)   NAME: DISPLAYRAMADDRMASK
+TYPE: 43   VALUE: 0000003F (00000000)   NAME: CGRAMADDRMASK
+TYPE: 53   VALUE: 00000601 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: READBUSY
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: READDATA
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: ISBUSY
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: WAITUNTILREADY
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: WRITECOMMAND
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: WRITEBYTE
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: WRITEDATA
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: RESENDFUNCTIONSETCMD
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: USDELAY
+TYPE: 53   VALUE: 0000010B (00000005)   NAME: WRITEBYTENOWAIT
+TYPE: 53   VALUE: 0000000C (00000005)   NAME: PULSEE
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: E
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: RW
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: RS
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: DBLOW
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: DBHIGH
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: INDDRAMMODE
+TYPE: 45   VALUE: 00000006 (00000000)   NAME: CURRENTFUNCTIONSETCMD
+TYPE: 45   VALUE: 00000007 (00000000)   NAME: LASTCMDWASCLEAR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: USE2LINEMODE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: EPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RSPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: RWPIN
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: DBHIGHPIN
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: DBLOWPIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: BUSY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CURADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CURADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: D
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CURADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LEN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: CURADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DELAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: D
+
+Distilled longs: 0
+
+OBJ bytes: 2134
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 30 02 30 02 0D 00 34 00 00 00 C6 00 00 00   ..0.0...4.......
+0010- FA 00 00 00 2A 01 00 00 34 01 04 00 88 01 00 00   ....*...4.......
+0020- D3 01 00 00 DF 01 00 00 02 02 00 00 08 02 00 00   ................
+0030- 1A 02 00 00 25 02 00 00 68 37 24 E8 89 00 70 37   ....%...h7$...p7
+0040- 24 E8 89 01 6C 37 24 E8 89 02 74 37 24 E8 89 04   $...l7$...t7$...
+0050- 78 37 24 E8 89 03 88 00 3D D4 18 88 02 3D D4 18   x7$.....=....=..
+0060- 88 01 3D D4 18 88 04 88 03 3E D4 18 88 04 88 03   ..=......>......
+0070- 3E D6 1C 88 02 3D D6 1C 88 01 3D D6 1C 88 00 3D   >....=....=....=
+0080- D6 1C 38 30 88 04 88 03 3E B4 01 05 0C 01 39 10   ..80....>.....9.
+0090- 04 05 0A 01 05 0C 01 38 64 05 0A 01 05 0C 01 38   .......8d......8
+00A0- 25 05 0A 35 89 07 64 0A 06 38 38 89 06 04 04 38   %..5..d..88....8
+00B0- 30 89 06 01 88 06 05 06 01 36 05 06 01 38 0C 05   0........6...8..
+00C0- 06 01 38 06 05 06 8A 05 1C 32 88 04 88 03 3E D6   ..8......2....>.
+00D0- 18 88 02 3D D4 18 88 01 3D D4 1C 88 00 3D D4 1C   ...=....=....=..
+00E0- 88 04 88 03 3E 92 61 88 00 3D D4 18 88 01 3D D4   ....>.a..=....=.
+00F0- 18 88 02 3D D4 1C 88 04 88 03 3E D6 1C 32 01 05   ...=......>..2..
+0100- 05 35 89 07 88 04 88 03 3E D6 18 88 01 3D D4 1C   .5......>....=..
+0110- 88 00 3D D4 1C 88 04 88 03 3E 92 61 88 00 3D D4   ..=......>.a..=.
+0120- 18 88 01 3D D4 18 88 04 88 03 3E D6 1C 32 00 05   ...=......>..2..
+0130- 02 37 06 E8 35 FB 33 32 36 65 88 07 0A 06 37 01   .7..5.326e....7.
+0140- 65 35 89 07 64 08 80 43 88 04 88 03 3E D6 18 88   e5..d..C....>...
+0150- 02 3D D4 18 88 01 3D D4 1C 37 06 61 60 37 06 E8   .=....=..7.a`7..
+0160- 35 FB 0A 13 88 00 3D D4 1C 88 04 88 03 3E 92 61   5.....=......>.a
+0170- 88 00 3D D4 18 04 65 88 01 3D D4 18 88 02 3D D4   ..=...e..=....=.
+0180- 1C 88 04 88 03 3E D6 1C 09 FF BD 32 00 05 05 61   .....>.....2...a
+0190- 64 37 06 E8 35 FB 0A 12 88 05 64 60 37 06 EA FC   d7..5.....d`7...
+01A0- F0 0A 02 60 33 8A 05 1C 04 19 64 37 05 E8 35 FB   ...`3.....d7..5.
+01B0- 0A 11 88 05 FF 64 60 37 05 EA FC F0 0A 02 60 33   .....d`7......`3
+01C0- 8A 05 18 88 02 3D D4 18 01 64 05 0B 88 02 3D D4   .....=...d....=.
+01D0- 1C 64 36 FC 89 07 32 00 05 05 61 35 89 07 01 64   .d6...2...a5...d
+01E0- 05 0B 32 00 05 05 61 35 89 07 68 35 FA 0A 16 01   ..2...a5..h5....
+01F0- 66 AE 80 05 0B 68 36 ED 08 0B 01 05 05 01 66 AE   f....h6.......f.
+0200- 80 05 0B 09 75 32 01 88 06 05 06 32 35 C0 3A 0F   ....u2.....25.:.
+0210- 42 40 F6 64 F4 39 01 7E E4 3F 91 EC 23 32 64 88   B@.d.9.~.?..#2d.
+0220- 04 88 03 3E B4 01 05 0C 32 88 00 3D D4 1C 88 00   ...>....2..=....
+0230- 3D D4 18 32 45 43 4C 45 41 52 44 49 53 50 4C 41   =..2ECLEARDISPLA
+0240- 59 43 4D 44 10 01 00 00 00 43 55 52 53 4F 52 48   YCMD.....CURSORH
+0250- 4F 4D 45 43 4D 44 10 02 00 00 00 45 4E 54 52 59   OMECMD.....ENTRY
+0260- 4D 4F 44 45 53 45 54 5F 49 4E 43 52 10 02 00 00   MODESET_INCR....
+0270- 00 45 4E 54 52 59 4D 4F 44 45 53 45 54 5F 44 45   .ENTRYMODESET_DE
+0280- 43 52 10 00 00 00 00 45 4E 54 52 59 4D 4F 44 45   CR.....ENTRYMODE
+0290- 53 45 54 5F 44 49 53 50 53 48 49 46 54 10 01 00   SET_DISPSHIFT...
+02A0- 00 00 45 4E 54 52 59 4D 4F 44 45 53 45 54 5F 4E   ..ENTRYMODESET_N
+02B0- 4F 44 49 53 50 53 48 49 46 54 10 00 00 00 00 45   ODISPSHIFT.....E
+02C0- 4E 54 52 59 4D 4F 44 45 53 45 54 43 4D 44 10 04   NTRYMODESETCMD..
+02D0- 00 00 00 45 4E 54 52 59 4D 4F 44 45 53 45 54 43   ...ENTRYMODESETC
+02E0- 4D 44 5F 49 4E 43 52 5F 53 48 49 46 54 10 07 00   MD_INCR_SHIFT...
+02F0- 00 00 45 4E 54 52 59 4D 4F 44 45 53 45 54 43 4D   ..ENTRYMODESETCM
+0300- 44 5F 49 4E 43 52 5F 4E 4F 53 48 49 46 54 10 06   D_INCR_NOSHIFT..
+0310- 00 00 00 45 4E 54 52 59 4D 4F 44 45 53 45 54 43   ...ENTRYMODESETC
+0320- 4D 44 5F 44 45 43 52 5F 53 48 49 46 54 10 05 00   MD_DECR_SHIFT...
+0330- 00 00 45 4E 54 52 59 4D 4F 44 45 53 45 54 43 4D   ..ENTRYMODESETCM
+0340- 44 5F 44 45 43 52 5F 4E 4F 53 48 49 46 54 10 04   D_DECR_NOSHIFT..
+0350- 00 00 00 44 49 53 50 43 54 4C 5F 44 49 53 50 4C   ...DISPCTL_DISPL
+0360- 41 59 4F 4E 10 04 00 00 00 44 49 53 50 43 54 4C   AYON.....DISPCTL
+0370- 5F 44 49 53 50 4C 41 59 4F 46 46 10 00 00 00 00   _DISPLAYOFF.....
+0380- 44 49 53 50 43 54 4C 5F 43 55 52 53 4F 52 4F 4E   DISPCTL_CURSORON
+0390- 10 02 00 00 00 44 49 53 50 43 54 4C 5F 43 55 52   .....DISPCTL_CUR
+03A0- 53 4F 52 4F 46 46 10 00 00 00 00 44 49 53 50 43   SOROFF.....DISPC
+03B0- 54 4C 5F 42 4C 49 4E 4B 49 4E 47 10 01 00 00 00   TL_BLINKING.....
+03C0- 44 49 53 50 43 54 4C 5F 4E 4F 42 4C 49 4E 4B 49   DISPCTL_NOBLINKI
+03D0- 4E 47 10 00 00 00 00 44 49 53 50 43 54 4C 43 4D   NG.....DISPCTLCM
+03E0- 44 10 08 00 00 00 44 49 53 50 43 54 4C 43 4D 44   D.....DISPCTLCMD
+03F0- 5F 4F 4E 5F 43 52 53 52 4F 4E 5F 42 4C 49 4E 4B   _ON_CRSRON_BLINK
+0400- 10 0F 00 00 00 44 49 53 50 43 54 4C 43 4D 44 5F   .....DISPCTLCMD_
+0410- 4F 4E 5F 43 52 53 52 4F 4E 5F 4E 4F 42 4C 49 4E   ON_CRSRON_NOBLIN
+0420- 4B 10 0E 00 00 00 44 49 53 50 43 54 4C 43 4D 44   K.....DISPCTLCMD
+0430- 5F 4F 4E 5F 43 52 53 52 4F 46 46 5F 42 4C 49 4E   _ON_CRSROFF_BLIN
+0440- 4B 10 0D 00 00 00 44 49 53 50 43 54 4C 43 4D 44   K.....DISPCTLCMD
+0450- 5F 4F 4E 5F 43 52 53 52 4F 46 46 5F 4E 4F 42 4C   _ON_CRSROFF_NOBL
+0460- 49 4E 4B 10 0C 00 00 00 44 49 53 50 43 54 4C 43   INK.....DISPCTLC
+0470- 4D 44 5F 4F 46 46 5F 43 52 53 52 4F 4E 5F 42 4C   MD_OFF_CRSRON_BL
+0480- 49 4E 4B 10 0B 00 00 00 44 49 53 50 43 54 4C 43   INK.....DISPCTLC
+0490- 4D 44 5F 4F 46 46 5F 43 52 53 52 4F 4E 5F 4E 4F   MD_OFF_CRSRON_NO
+04A0- 42 4C 49 4E 4B 10 0A 00 00 00 44 49 53 50 43 54   BLINK.....DISPCT
+04B0- 4C 43 4D 44 5F 4F 46 46 5F 43 52 53 52 4F 46 46   LCMD_OFF_CRSROFF
+04C0- 5F 42 4C 49 4E 4B 10 09 00 00 00 44 49 53 50 43   _BLINK.....DISPC
+04D0- 54 4C 43 4D 44 5F 4F 46 46 5F 43 52 53 52 4F 46   TLCMD_OFF_CRSROF
+04E0- 46 5F 4E 4F 42 4C 49 4E 4B 10 08 00 00 00 43 55   F_NOBLINK.....CU
+04F0- 52 53 4F 52 53 48 49 46 54 5F 52 49 47 48 54 10   RSORSHIFT_RIGHT.
+0500- 04 00 00 00 43 55 52 53 4F 52 53 48 49 46 54 5F   ....CURSORSHIFT_
+0510- 4C 45 46 54 10 00 00 00 00 43 55 52 53 4F 52 53   LEFT.....CURSORS
+0520- 48 49 46 54 43 4D 44 10 10 00 00 00 43 55 52 53   HIFTCMD.....CURS
+0530- 4F 52 53 48 49 46 54 43 4D 44 5F 52 49 47 48 54   ORSHIFTCMD_RIGHT
+0540- 10 14 00 00 00 43 55 52 53 4F 52 53 48 49 46 54   .....CURSORSHIFT
+0550- 43 4D 44 5F 4C 45 46 54 10 10 00 00 00 44 49 53   CMD_LEFT.....DIS
+0560- 50 4C 41 59 53 48 49 46 54 5F 52 49 47 48 54 10   PLAYSHIFT_RIGHT.
+0570- 04 00 00 00 44 49 53 50 4C 41 59 53 48 49 46 54   ....DISPLAYSHIFT
+0580- 5F 4C 45 46 54 10 00 00 00 00 44 49 53 50 4C 41   _LEFT.....DISPLA
+0590- 59 53 48 49 46 54 43 4D 44 10 18 00 00 00 44 49   YSHIFTCMD.....DI
+05A0- 53 50 4C 41 59 53 48 49 46 54 43 4D 44 5F 52 49   SPLAYSHIFTCMD_RI
+05B0- 47 48 54 10 1C 00 00 00 44 49 53 50 4C 41 59 53   GHT.....DISPLAYS
+05C0- 48 49 46 54 43 4D 44 5F 4C 45 46 54 10 18 00 00   HIFTCMD_LEFT....
+05D0- 00 46 55 4E 43 54 49 4F 4E 53 45 54 5F 38 42 49   .FUNCTIONSET_8BI
+05E0- 54 4D 4F 44 45 10 10 00 00 00 46 55 4E 43 54 49   TMODE.....FUNCTI
+05F0- 4F 4E 53 45 54 5F 34 42 49 54 4D 4F 44 45 10 00   ONSET_4BITMODE..
+0600- 00 00 00 46 55 4E 43 54 49 4F 4E 53 45 54 5F 31   ...FUNCTIONSET_1
+0610- 4C 49 4E 45 10 00 00 00 00 46 55 4E 43 54 49 4F   LINE.....FUNCTIO
+0620- 4E 53 45 54 5F 32 4C 49 4E 45 53 10 08 00 00 00   NSET_2LINES.....
+0630- 46 55 4E 43 54 49 4F 4E 53 45 54 5F 35 58 37 46   FUNCTIONSET_5X7F
+0640- 4F 4E 54 10 00 00 00 00 46 55 4E 43 54 49 4F 4E   ONT.....FUNCTION
+0650- 53 45 54 5F 35 58 31 30 46 4F 4E 54 10 04 00 00   SET_5X10FONT....
+0660- 00 46 55 4E 43 54 49 4F 4E 53 45 54 43 4D 44 10   .FUNCTIONSETCMD.
+0670- 20 00 00 00 46 55 4E 43 54 49 4F 4E 53 45 54 43    ...FUNCTIONSETC
+0680- 4D 44 5F 38 42 49 54 5F 31 4C 49 4E 45 5F 35 58   MD_8BIT_1LINE_5X
+0690- 37 10 30 00 00 00 46 55 4E 43 54 49 4F 4E 53 45   7.0...FUNCTIONSE
+06A0- 54 43 4D 44 5F 38 42 49 54 5F 31 4C 49 4E 45 5F   TCMD_8BIT_1LINE_
+06B0- 35 58 31 30 10 34 00 00 00 46 55 4E 43 54 49 4F   5X10.4...FUNCTIO
+06C0- 4E 53 45 54 43 4D 44 5F 38 42 49 54 5F 32 4C 49   NSETCMD_8BIT_2LI
+06D0- 4E 45 5F 35 58 37 10 38 00 00 00 46 55 4E 43 54   NE_5X7.8...FUNCT
+06E0- 49 4F 4E 53 45 54 43 4D 44 5F 38 42 49 54 5F 32   IONSETCMD_8BIT_2
+06F0- 4C 49 4E 45 5F 35 58 31 30 10 3C 00 00 00 46 55   LINE_5X10.<...FU
+0700- 4E 43 54 49 4F 4E 53 45 54 43 4D 44 5F 34 42 49   NCTIONSETCMD_4BI
+0710- 54 5F 31 4C 49 4E 45 5F 35 58 37 10 20 00 00 00   T_1LINE_5X7. ...
+0720- 46 55 4E 43 54 49 4F 4E 53 45 54 43 4D 44 5F 34   FUNCTIONSETCMD_4
+0730- 42 49 54 5F 31 4C 49 4E 45 5F 35 58 31 30 10 24   BIT_1LINE_5X10.$
+0740- 00 00 00 46 55 4E 43 54 49 4F 4E 53 45 54 43 4D   ...FUNCTIONSETCM
+0750- 44 5F 34 42 49 54 5F 32 4C 49 4E 45 5F 35 58 37   D_4BIT_2LINE_5X7
+0760- 10 28 00 00 00 46 55 4E 43 54 49 4F 4E 53 45 54   .(...FUNCTIONSET
+0770- 43 4D 44 5F 38 34 49 54 5F 32 4C 49 4E 45 5F 35   CMD_84IT_2LINE_5
+0780- 58 31 30 10 2C 00 00 00 53 45 54 43 47 52 41 4D   X10.,...SETCGRAM
+0790- 41 44 44 52 43 4D 44 10 40 00 00 00 53 45 54 44   ADDRCMD.@...SETD
+07A0- 49 53 50 4C 41 59 52 41 4D 41 44 44 52 43 4D 44   ISPLAYRAMADDRCMD
+07B0- 10 80 00 00 00 42 55 53 59 46 4C 41 47 10 80 00   .....BUSYFLAG...
+07C0- 00 00 44 49 53 50 4C 41 59 52 41 4D 41 44 44 52   ..DISPLAYRAMADDR
+07D0- 4D 41 53 4B 10 7F 00 00 00 43 47 52 41 4D 41 44   MASK.....CGRAMAD
+07E0- 44 52 4D 41 53 4B 10 3F 00 00 00 49 4E 49 54 06   DRMASK.?...INIT.
+07F0- 52 45 41 44 42 55 53 59 00 52 45 41 44 44 41 54   READBUSY.READDAT
+0800- 41 00 49 53 42 55 53 59 00 57 41 49 54 55 4E 54   A.ISBUSY.WAITUNT
+0810- 49 4C 52 45 41 44 59 00 57 52 49 54 45 43 4F 4D   ILREADY.WRITECOM
+0820- 4D 41 4E 44 01 57 52 49 54 45 42 59 54 45 01 57   MAND.WRITEBYTE.W
+0830- 52 49 54 45 44 41 54 41 02 52 45 53 45 4E 44 46   RITEDATA.RESENDF
+0840- 55 4E 43 54 49 4F 4E 53 45 54 43 4D 44 00 55 53   UNCTIONSETCMD.US
+0850- 44 45 4C 41 59 01                                 DELAY.
+Ÿž
+‘ Parallel Low-level LCD Driver  ‘
+•–ž
+‘  Version : 1.3                                      ‘
+‘  By      : Tom Dinger                               ‘   
+‘            propeller@tomdinger.net                  ‘
+‘  Date    : 2010-11-14                               ‘
+‘  (c) Copyright 2010 Tom Dinger.                     ‘
+‘  See end of file for terms of use.                  ‘
+•”
+‘  Width      : 8 - 80 Characters                     ‘
+‘  Height     : 1 -  4 Lines                          ‘
+‘  Interface  :  8 Bit                                ‘
+‘  Controller :  HD44780-based                        ‘
+‘                (KS0066 and similar)                 ‘
+•”
+‘  Including comments adapted from an ObEx            ‘
+‘  object (object 106) written by:                    ‘ 
+‘            Simon Ampleman                           ‘
+‘            sa@infodev.ca                            ‘
+œ
+
+This is a low-level, basic interface to a class of LCD display boards
+that use display controllers compatible with the Hitachi HD44780 Dot Matrix
+Liquid Crystal Display Controller/Driver chip, with or without extension
+drivers. This driver handles all signal-level communication with the
+display controller: timing requirements, 4-bit/8-bit data bus width,
+and initialization.
+
+By itself, the HD44780 (and compatible chips) typically can address up to
+16 individual characters in the dislpay, and with extension driver chips on
+the display board, can address up to 80 characters.
+
+This layered design permits isolation of the details of communication from
+the higher-level logic that may handle details of the display layout
+(1, 2 or 4 line; 8, 16, 20 or 40 characters per line; etc.).
+
+This particular version of the driver implements:
+- 8-bit data interface: transfer of 8-bit commands and data requires a single
+  transfer;
+- Direct connection of the display pins to the Propeller; the pin assignments
+  are passed into the Init() routine as arguments.
+- 5x7 pixel character set use, which is typical for most displays.
+
+Other versions of this driver uses a 4-bit data transfers, or connect
+the dislpay to the Propeller indirectly, such as through an I/O
+expander chip.
+
+The signal pin assignments, and the 1-line or 2-line operating mode selection
+are controlled with arguments to the Init() routine. The selection of the
+"font" (5x7) is fixed in this version.
+
+For the most part, this object is "stateless", which is to say that very
+little of the state of the display is stored within this object. Most operations
+use the RAM address returned by the Read Busy Flag/Address operation to
+determine the location of the cursor. The only exception is that the "mode"
+for data writes is tracked (data writes go either to the display RAM or to the
+Character Generator RAM, depending on the last Set RAM Address cmomand issued)
+so that unneeded address set commands can be skipped. This permits the clients
+of this object to be less careful about avoiding unnecessary cursor positioning
+commands.
+
+This object makes no assumptions about the mapping between display RAM
+address and the position of the corresponding character on the actual
+display. Management of that is up to the higher-level clients of this object
+that would have the information about how the display is connected, and
+the other properties of the actual display.
+
+Resources:
+---------
+Hitachi HC44780U datasheet:
+  http://www.sparkfun.com/datasheets/LCD/HD44780.pdf
+Samsung KS0066U datasheet:
+  http://www.datasheetcatalog.org/datasheet/SamsungElectronic/mXuuzvr.pdf
+Samsung S6A0069 datasheet (successor to KS0066U):
+  http://www.datasheetcatalog.org/datasheet/SamsungElectronic/mXruzuq.pdf
+  
+
+Interface Pins to the Display Module:
+------------------------------------
+Note that the actual assignments of functions to pins is done by
+the code that uses this object -- the pin numbers are passed into
+the Init() method.
+
+   R/S  [Output] Indicates if the operation is a command or data:
+                   0 - Command (write) or Busy Flag + Address (read)
+                   1 - Data
+   R/W  [Output] I/O Direction:
+                   0 - Write to Module
+                   1 - Read From Module
+   E    [Output] Enable -- triggers the I/O operation 
+   DB0  [In/Out] Data Bus Pin 0 -- bidirectional, tristate 
+   DB1  [In/Out] Data Bus Pin 1 -- bidirectional, tristate
+   DB2  [In/Out] Data Bus Pin 2 -- bidirectional, tristate
+   DB3  [In/Out] Data Bus Pin 3 -- bidirectional, tristate
+   DB4  [In/Out] Data Bus Pin 4 -- bidirectional, tristate 
+   DB5  [In/Out] Data Bus Pin 5 -- bidirectional, tristate
+   DB6  [In/Out] Data Bus Pin 6 -- bidirectional, tristate
+   DB7  [In/Out] Data Bus Pin 7 -- bidirectional, tristate
+
+
+LCD Controller Instruction Set:
+------------------------------
+   Ÿ—————————————ž
+   ‘  INSTRUCTION         ‘R/S‘R/W‘     ‘DB7‘DB6‘DB5‘DB4‘DB3‘DB2‘DB1‘DB0‘     ‘ Description                                                         ‘
+   •’’’’’’’’’’’’’”
+   ‘ Clear Display        ‘ 0 ‘ 0 ‘     ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 1 ‘     ‘ Clears display and returns cursor to the home position (address 0). ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ Returns display to unshifted state; resets to increment.            ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Return Home          ‘ 0 ‘ 0 ‘     ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 1 ‘ * ‘     ‘ Returns cursor to home position (address 0). Also returns display   ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ to unshifted state.                                                 ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Entry Mode Set       ‘ 0 ‘ 0 ‘     ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 1 ‘I/D‘ S ‘     ‘ Sets cursor/address autoincrement/autodecrement (I/D); specifies    ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ whether the display shifts at the same time (S)                     ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ These operations are performed during data read/write.              ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Display On/Off       ‘ 0 ‘ 0 ‘     ‘ 0 ‘ 0 ‘ 0 ‘ 0 ‘ 1 ‘ D ‘ C ‘ B ‘     ‘ Sets On/Off of all display (D), cursor On/Off (C) and blink of      ‘
+   ‘ Control              ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ cursor position character                                           ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Cursor/Display       ‘ 0 ‘ 0 ‘     ‘ 0 ‘ 0 ‘ 0 ‘ 1 ‘S/C‘R/L‘ * ‘ * ‘     ‘ Selects cursor-move or display-shift (S/C), shift direction (R/L).  ‘
+   ‘ Shift                ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Function Set         ‘ 0 ‘ 0 ‘     ‘ 0 ‘ 0 ‘ 1 ‘ DL‘ N ‘ F ‘ * ‘ * ‘     ‘ Sets interface data length (DL), number of display lines (N) and    ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ character font (F).                                                 ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Set CGRAM Address    ‘ 0 ‘ 0 ‘     ‘ 0 ‘ 1 ‘      CGRAM ADDRESS    ‘     ‘ Sets the CGRAM address. CGRAM data is sent and received after       ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ this setting.                                                       ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Set DDRAM Address    ‘ 0 ‘ 0 ‘     ‘ 1 ‘       DDRAM ADDRESS       ‘     ‘ Sets the DDRAM address. DDRAM data is sent and received after       ‘                                                             
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ this setting.                                                       ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Read Busy Flag and   ‘ 0 ‘ 1 ‘     ‘ BF‘    CGRAM/DDRAM ADDRESS    ‘     ‘ Reads Busy-flag (BF) indicating internal operation is being         ‘
+   ‘ Address              ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘ performed and reads CGRAM or DDRAM address counter contents.        ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Write to CGRAM or    ‘ 1 ‘ 0 ‘     ‘         WRITE DATA            ‘     ‘ Writes data to CGRAM or DDRAM.                                      ‘
+   ‘ DDRAM                ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘ Read from CGRAM or   ‘ 1 ‘ 1 ‘     ‘          READ DATA            ‘     ‘ Reads data from CGRAM or DDRAM.                                     ‘
+   ‘ DDRAM                ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   ‘                      ‘   ‘   ‘     ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘   ‘     ‘                                                                     ‘
+   –––––––––––––œ
+   Remarks :
+            * = 0 OR 1 (don't care)
+        DDRAM = Display Data RAM
+                Corresponds to cursor position                  
+        CGRAM = Character Generator RAM        
+
+   Ÿ—ž
+   ‘ BIT NAME ‘                          SETTING STATUS                              ‘                                                              
+   •’—”
+   ‘  I/D     ‘ 0 = Decrement address           ‘ 1 = Increment address              ‘
+   ‘  S       ‘ 0 = No display shift            ‘ 1 = Display shift                  ‘
+   ‘  D       ‘ 0 = Display off                 ‘ 1 = Display on                     ‘
+   ‘  C       ‘ 0 = Cursor off                  ‘ 1 = Cursor on                      ‘
+   ‘  B       ‘ 0 = Cursor blink off            ‘ 1 = Cursor blink on                ‘
+   ‘  S/C     ‘ 0 = Move cursor                 ‘ 1 = Shift display                  ‘
+   ‘  R/L     ‘ 0 = Shift left                  ‘ 1 = Shift right                    ‘
+   ‘  DL      ‘ 0 = 4-bit interface             ‘ 1 = 8-bit interface                ‘
+   ‘  N       ‘ 0 = 1/8 or 1/11 Duty (1 line)   ‘ 1 = 1/16 Duty (2 lines)            ‘
+   ‘  F       ‘ 0 = 5x7 dots                    ‘ 1 = 5x10 dots                      ‘
+   ‘  BF      ‘ 0 = Can accept instruction      ‘ 1 = Internal operation in progress ‘
+   ––œ
+
+   DDRAM ADDRESS USAGE FOR A 1-LINE DISPLAY, 16x1, split memory for the line
+   So the display is actually using the 2-line mode of the controller.
+   
+    00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15   <- CHARACTER POSITION
+   Ÿ———————————————ž
+   ‘00‘01‘02‘03‘04‘05‘06‘07‘40‘41‘42‘43‘44‘45‘46‘47‘  <- DDRAM ADDRESS (unshifted)
+   –––––––––––––––œ
+
+   DDRAM ADDRESS USAGE FOR A 1-LINE DISPLAY (may be up to 80 columns)
+   When using the 1-line mode of the controller.
+   
+    00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39   <- CHARACTER POSITION
+   Ÿ———————————————————————————————————————ž
+   ‘00‘01‘02‘03‘04‘05‘06‘07‘08‘09‘0A‘0B‘0C‘0D‘0E‘0F‘10‘11‘12‘13‘14‘15‘16‘17‘18‘19‘1A‘1B‘1C‘1D‘1E‘1F‘20‘21‘22‘23‘24‘25‘26‘27‘  <- DDRAM ADDRESS
+   –––––––––––––––––––––––––––––––––––––––œ
+
+   DDRAM ADDRESS USAGE FOR A 2-LINE DISPLAY (up to 40 columns)
+
+    00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39   <- CHARACTER POSITION
+   Ÿ———————————————————————————————————————ž
+   ‘00‘01‘02‘03‘04‘05‘06‘07‘08‘09‘0A‘0B‘0C‘0D‘0E‘0F‘10‘11‘12‘13‘14‘15‘16‘17‘18‘19‘1A‘1B‘1C‘1D‘1E‘1F‘20‘21‘22‘23‘24‘25‘26‘27‘  <- ROW0 DDRAM ADDRESS
+   ‘40‘41‘42‘43‘44‘45‘46‘47‘48‘49‘4A‘4B‘4C‘4D‘4E‘4F‘50‘51‘52‘53‘54‘55‘56‘57‘58‘59‘5A‘5B‘5C‘5D‘5E‘5F‘60‘61‘62‘63‘64‘65‘66‘67‘  <- ROW1 DDRAM ADDRESS
+   –––––––––––––––––––––––––––––––––––––––œ
+
+   DDRAM ADDRESS USAGE FOR A 4-LINE DISPLAY (up to 20 columns)
+   Note that the first and third lines of the display are really part
+   of the first "line" in the controller, and the second and fourth
+   display lines are part of the second "line" in the controller.
+
+    00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19   <- CHARACTER POSITION
+   Ÿ———————————————————ž
+   ‘00‘01‘02‘03‘04‘05‘06‘07‘08‘09‘0A‘0B‘0C‘0D‘0E‘0F‘10‘11‘12‘13‘  <- ROW0 DDRAM ADDRESS
+   ‘40‘41‘42‘43‘44‘45‘46‘47‘48‘49‘4A‘4B‘4C‘4D‘4E‘4F‘50‘51‘52‘53‘  <- ROW1 DDRAM ADDRESS
+   ‘14‘15‘16‘17‘18‘19‘1A‘1B‘1C‘1D‘1E‘1F‘20‘21‘22‘23‘24‘25‘26‘27‘  <- ROW2 DDRAM ADDRESS
+   ‘54‘55‘56‘57‘58‘59‘5A‘5B‘5C‘5D‘5E‘5F‘60‘61‘62‘63‘64‘65‘66‘67‘  <- ROW3 DDRAM ADDRESS
+   –––––––––––––––––––œ
+  
+
+Object "LCDBase_8bit_direct_HD44780" Interface:
+
+PUB  Init( Use2LineMode, Epin, RSpin, RWpin, DBHighPin, DBLowPin )
+PUB  ReadBusy : 
+PUB  ReadData : 
+PUB  IsBusy
+PUB  WaitUntilReady : 
+PUB  WriteCommand( cmd ) : 
+PUB  WriteByte( d ) : 
+PUB  WriteData( adr, len ) : 
+PUB  ResendFunctionSetCmd
+PUB  usDelay( Delay )
+
+Program:  140 Longs
+Variable: 2 Longs
+
+__________________________________________________________________
+PUB  Init( Use2LineMode, Epin, RSpin, RWpin, DBHighPin, DBLowPin )
+
+ Record the I/O pin numbers, and initialize the display
+ controller for 4-bit mode; the display is turned on and
+ cleared, and the cursor is turned off.
+
+________________
+PUB  ReadBusy : 
+
+ Read the Busy Flag and the address register from the display
+ controller. The Busy Flag is $80 in the returned value -- if
+ 1, the display controller is processing a command, if 0, the
+ controller is idle.
+
+________________
+PUB  ReadData : 
+
+
+___________
+PUB  IsBusy
+
+ Returns true (-1) if the display controller is processing
+ the previous command, and returns false (0) if the display
+ controller is ready to accept commands/data.
+
+______________________
+PUB  WaitUntilReady : 
+
+ Check the Busy Flag repeatedly until it is not set, so that
+ the display controller is ready for the next operation.
+ Returns the current address for DDRAM or CGRAM.
+
+___________________________
+PUB  WriteCommand( cmd ) : 
+
+ Sends a command to the display controller.
+ Will wait for the Busy Flag to be clear before sending the
+ command. Contains some optimizations to eliminate redundant
+ cursor positioning commands.
+ Returns the current RAM address returned from the controller
+ just before sending the command. So, if the command changes
+ the RAM address (DDRAM or CGRAM) the returned value will be
+ the address _before_ the command changes it.
+
+______________________
+PUB  WriteByte( d ) : 
+
+ Write the data byte to the display controller
+ Can be used to write display data, or Character Generator data
+ Returns the Display RAM address (or CGRAM address) at which the
+ data was written.
+
+_____________________________
+PUB  WriteData( adr, len ) : 
+
+ Writes a series of data bytes to the display controller starting
+ at the current RAM address.
+ Returns the display RAM Address (or CGRAM address) into which
+ the first character of the list of bytes was written.
+ 'len' may be zero, in which case it simply returns the
+ current RAM address.
+
+_________________________
+PUB  ResendFunctionSetCmd
+
+ Resend the Function Set command that was sent during initialization.
+ This is used by some VFDs to signal that the next data byte will set
+ the display brightness.
+
+_____________________
+PUB  usDelay( Delay )
+
+ Delay at least the specified number of microseconds
+ The smallest time interval we can use here is about 4.5 us for
+ an 80MHz clock, due to Spin overhead.
+
+  (c) Copyright 2010 Tom Dinger
+
+Ÿž
+‘                        TERMS OF USE: MIT License                           ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a     ‘
+‘copy of this software and associated documentation files (the               ‘
+‘"Software"), to deal in the Software without restriction, including         ‘
+‘without limitation the rights to use, copy, modify, merge, publish,         ‘
+‘distribute, sublicense, and/or sell copies of the Software, and to          ‘
+‘permit persons to whom the Software is furnished to do so, subject to       ‘
+‘the following conditions:                                                   ‘
+‘                                                                            ‘
+‘The above copyright notice and this permission notice shall be included     ‘
+‘in all copies or substantial portions of the Software.                      ‘
+‘                                                                            ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS     ‘
+‘OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF                  ‘
+‘MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.      ‘
+‘IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, ‘
+‘DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR       ‘
+‘OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE   ‘
+‘USE OR OTHER DEALINGS IN THE SOFTWARE.                                      ‘
+œ

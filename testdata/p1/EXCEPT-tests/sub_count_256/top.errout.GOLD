@@ -1,0 +1,4 @@
+top.spin(256:5) : error : Limit of 256 subroutines + objects exceeded
+Line:
+PUB m255
+Offending Item: m255

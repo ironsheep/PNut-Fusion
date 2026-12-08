@@ -1,0 +1,4 @@
+top.spin(6:17) : error : Address is out of range
+Line:
+        mov     lbl, lbl
+Offending Item: lbl

@@ -1,0 +1,7 @@
+PARAM, start, screen, 0, 0
+PARAM, start, pixelbuf, 0, 1
+PARAM, start, lineptr, 0, 2
+PARAM, start, userfontptr, 0, 3
+PUB, start, 0, 4
+PUB, stop, 1, 0
+PUB, pasm_image, 2, 0

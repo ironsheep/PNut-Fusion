@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+RadioShack_2760249.start
+RadioShack_2760249.start_b
+RadioShack_2760249.num_pixels
+RadioShack_2760249.wheel
+RadioShack_2760249.setx
+RadioShack_2760249.scale_rgb
+RadioShack_2760249.set_rgb
+RadioShack_2760249.set_red
+RadioShack_2760249.set_green
+RadioShack_2760249.set_blue
+RadioShack_2760249.fill
+RadioShack_2760249.read
+RadioShack_2760249.address
+RadioShack_2760249.transfer
+RadioShack_2760249.running
+RadioShack_2760249_demo.color_wipe
+RadioShack_2760249_demo.rainbow
+RadioShack_2760249_demo.rainbow_cycle
+RadioShack_2760249_demo.high
+RadioShack_2760249_demo.low
+RadioShack_2760249_demo.toggle
+RadioShack_2760249_demo.input
+---------------
+   22 methods removed
+    0 objects removed
+  584 bytes saved
+--------------------------

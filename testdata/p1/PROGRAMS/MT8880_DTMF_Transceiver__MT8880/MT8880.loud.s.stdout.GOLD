@@ -1,0 +1,13 @@
+PARAM, Init, CSi, 0, 0
+PARAM, Init, RWi, 0, 1
+PARAM, Init, RSi, 0, 2
+PARAM, Init, OEi, 0, 3
+PARAM, Init, D3i, 0, 4
+PARAM, Init, D2i, 0, 5
+PARAM, Init, D1i, 0, 6
+PARAM, Init, D0i, 0, 7
+PUB, Init, 0, 8
+PUB, Status, 1, 0
+PUB, Read, 2, 0
+PARAM, Send, digit, 3, 0
+PUB, Send, 3, 1

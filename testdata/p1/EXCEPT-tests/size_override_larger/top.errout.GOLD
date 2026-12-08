@@ -1,0 +1,4 @@
+top.spin(5:5) : error : Size override must be smaller
+Line:
+  b.word := 1
+Offending Item: word

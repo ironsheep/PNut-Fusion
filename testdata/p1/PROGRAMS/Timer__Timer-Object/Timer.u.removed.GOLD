@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+Timer.set
+Timer.run
+Timer.rdReg
+Timer.wrReg
+Timer.showTimer
+---------------
+    5 methods removed
+    0 objects removed
+  276 bytes saved
+--------------------------

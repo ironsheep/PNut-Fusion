@@ -1,0 +1,4 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+PARAM, go, ClockPin, 0, 0
+PUB, go, 0, 1

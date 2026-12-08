@@ -1,0 +1,19 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, _RNG, 0
+CON, _RTS, 1
+CON, _RX, 2
+CON, _TX, 3
+CON, _CTS, 4
+CON, _RES, 5
+CON, _DATABUF_SIZE, 512
+PUB, DoIt, 0, 0
+PUB, Demo, 1, 0
+PUB, Disp_Status_And_Quit, 2, 0
+PUB, List_IDD_Data, 3, 0
+PUB, List_Dirs, 4, 0
+PUB, List_Files, 5, 0
+PARAM, Dump_File, ptrFilename_, 6, 0
+PUB, Dump_File, 6, 1
+PARAM, Dump_Sector, sectNumber, 7, 0
+PUB, Dump_Sector, 7, 1

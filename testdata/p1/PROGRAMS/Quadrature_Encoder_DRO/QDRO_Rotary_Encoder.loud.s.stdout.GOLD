@@ -1,0 +1,6 @@
+PARAM, Start, StartPin, 0, 0
+PARAM, Start, NumEnc, 0, 1
+PARAM, Start, NumDelta, 0, 2
+PARAM, Start, PosAddr, 0, 3
+PUB, Start, 0, 4
+PUB, Stop, 1, 0

@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+sdspifasm.start
+sdspifasm.readblock
+sdspifasm.writeblock
+sdspifasm.send
+sdspifasm.checktime
+sdspifasm.read
+sdspifasm.readresp
+sdspifasm.busy
+sdspifasm.cmd
+sdspifasm.endcmd
+---------------
+   10 methods removed
+    0 objects removed
+  340 bytes saved
+--------------------------

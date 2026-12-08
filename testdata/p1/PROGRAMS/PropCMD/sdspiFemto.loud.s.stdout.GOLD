@@ -1,0 +1,57 @@
+CON, ioReadCmd, 1
+CON, ioWriteCmd, 2
+CON, ioRead1Cmd, 3
+CON, ioWrite1Cmd, 4
+CON, ioRead0Cmd, 5
+CON, ioWrite0Cmd, 6
+CON, ioBootCmd, 8
+CON, ioSpiInit, 16
+CON, ioSpiStop, 17
+CON, ioSpiRead, 18
+CON, ioSpiWrite, 19
+CON, ioSpiBoot, 24
+CON, ioCmdMask, 31
+CON, ioSpiMask, 16
+CON, ioNoStore, 32
+CON, ioLowSpeed, 64
+CON, ioStopLdr, 128
+CON, ioWriteErr, 128
+CON, ioTestRdy, 520093696
+CON, ioTestErr, -2147483648
+CON, i2cBootSCL, 28
+CON, bootAddr, 7340032
+CON, clkfreqVal, 0
+CON, clksetVal, 4
+CON, chksumVal, 5
+CON, vbase, 8
+CON, dbase, 10
+PARAM, checkPresence, addr, 0, 0
+PUB, checkPresence, 0, 1
+PARAM, writeWait, addr, 1, 0
+PUB, writeWait, 1, 1
+PUB, computeTimes, 2, 0
+PARAM, initSDCard, DO, 3, 0
+PARAM, initSDCard, Clk, 3, 1
+PARAM, initSDCard, DI, 3, 2
+PARAM, initSDCard, CS, 3, 3
+PUB, initSDCard, 3, 4
+PUB, stopSDCard, 4, 0
+PARAM, readSDCard, addr, 5, 0
+PARAM, readSDCard, buffer, 5, 1
+PARAM, readSDCard, count, 5, 2
+PUB, readSDCard, 5, 3
+PARAM, writeSDCard, addr, 6, 0
+PARAM, writeSDCard, buffer, 6, 1
+PARAM, writeSDCard, count, 6, 2
+PUB, writeSDCard, 6, 3
+PARAM, bootSDCard, addr, 7, 0
+PARAM, bootSDCard, count, 7, 1
+PUB, bootSDCard, 7, 2
+PARAM, start, ctrlBlk, 8, 0
+PUB, start, 8, 1
+PUB, stop, 9, 0
+PARAM, getControl, i, 10, 0
+PUB, getControl, 10, 1
+PARAM, setControl, i, 11, 0
+PARAM, setControl, value, 11, 1
+PUB, setControl, 11, 2

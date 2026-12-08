@@ -1,0 +1,64 @@
+Unused Method Elimination:
+Unused Methods:
+i2cObject.Start
+i2cObject.Stop
+i2cObject.getLastAckBit
+i2cObject.getError
+i2cObject.clearError
+i2cObject.isStarted
+i2cObject.testBus
+i2cObject.devicePresent
+i2cObject.readLocation
+i2cObject.writeLocation
+i2cObject.i2cStop
+i2cObject.i2cStart
+i2cObject.i2cWrite
+i2cObject.i2cRead
+Float32Full.FAdd
+Float32Full.FSub
+Float32Full.FMul
+Float32Full.FDiv
+Float32Full.FFloat
+Float32Full.FTrunc
+Float32Full.FRound
+Float32Full.FSqr
+Float32Full.FCmp
+Float32Full.Sin
+Float32Full.Cos
+Float32Full.Tan
+Float32Full.Log
+Float32Full.Log10
+Float32Full.Exp
+Float32Full.Exp10
+Float32Full.Pow
+Float32Full.Frac
+Float32Full.FNeg
+Float32Full.FAbs
+Float32Full.Radians
+Float32Full.Degrees
+Float32Full.FMin
+Float32Full.FMax
+Float32Full.FMod
+Float32Full.ASin
+Float32Full.ACos
+Float32Full.ATan
+Float32Full.ATan2
+Float32Full.Floor
+Float32Full.Ceil
+Float32Full.FFunc
+Nunchuck.readNunchuck
+Nunchuck.joyX
+Nunchuck.joyY
+Nunchuck.accelX
+Nunchuck.accelY
+Nunchuck.accelZ
+Nunchuck.radius
+Nunchuck.pitch
+Nunchuck.roll
+Nunchuck.buttonC
+Nunchuck.buttonZ
+---------------
+   57 methods removed
+    0 objects removed
+ 1872 bytes saved
+--------------------------

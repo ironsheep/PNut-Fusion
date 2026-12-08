@@ -1,0 +1,41 @@
+Unused Method Elimination:
+Unused Methods:
+pcFullDuplexSerial4FC128PlusReadline.Init
+pcFullDuplexSerial4FC128PlusReadline.getCogID
+pcFullDuplexSerial4FC128PlusReadline.rxflush
+pcFullDuplexSerial4FC128PlusReadline.nukecrlf
+pcFullDuplexSerial4FC128PlusReadline.readline
+pcFullDuplexSerial4FC128PlusReadline.breakCheck
+pcFullDuplexSerial4FC128PlusReadline.rxtime
+pcFullDuplexSerial4FC128PlusReadline.txflush
+pcFullDuplexSerial4FC128PlusReadline.decf
+pcFullDuplexSerial4FC128PlusReadline.decx
+pcFullDuplexSerial4FC128PlusReadline.hex
+pcFullDuplexSerial4FC128PlusReadline.ihex
+pcFullDuplexSerial4FC128PlusReadline.bin
+usb-fs-host.SetDebugFlags
+usb-fs-host.UnConfigure
+usb-fs-host.DeviceDescriptor
+usb-fs-host.ConfigDescriptor
+usb-fs-host.VendorID
+usb-fs-host.ProductID
+usb-fs-host.ClearHalt
+usb-fs-host.FindInterface
+usb-fs-host.EndpointDirection
+usb-fs-host.EndpointType
+usb-fs-host.ControlWrite
+usb-fs-host.InterruptRead
+adb-shell-module-autoenum.closeall
+adb-shell-module-autoenum.shellbuf
+adb-shell-module-autoenum.blink
+stringoutput_external_buffer.buf
+stringoutput_external_buffer.dec
+stringoutput_external_buffer.hex
+stringoutput_external_buffer.bin
+StupidStringUtil.startswith
+StupidStringUtil.upcase
+---------------
+   34 methods removed
+    0 objects removed
+  964 bytes saved
+--------------------------

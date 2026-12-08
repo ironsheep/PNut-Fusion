@@ -1,0 +1,627 @@
+Compiling...
+txx.spin
+Done.
+Program size is 1256 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: SH_ADDR0
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: SH_ADDR1
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: SH_ADDR2
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: SH_ADDR3
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: SH_ADDR4
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: SH_ADDR5
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: SH_ADDR6
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: SH_ADDR7
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: SH_ADDR8
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: SH_ADDR9
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: SH_ADDR10
+TYPE: 43   VALUE: 0000000B (00000000)   NAME: SH_ADDR11
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: SH_ADDR12
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: SH_ADDR13
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: SH_ADDR14
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: SH_ADDRH
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: SH_LEN0
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: SH_LEN1
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: SH_LEN2
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: SH_LEN3
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: SH_LEN4
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: SH_LEN5
+TYPE: 43   VALUE: 00000016 (00000000)   NAME: SH_LEN6
+TYPE: 43   VALUE: 00000017 (00000000)   NAME: SH_LEN7
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: SH_LEN8
+TYPE: 43   VALUE: 00000019 (00000000)   NAME: SH_LEN9
+TYPE: 43   VALUE: 0000001A (00000000)   NAME: SH_LEN10
+TYPE: 43   VALUE: 0000001B (00000000)   NAME: SH_LENH
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: SH_OUT0
+TYPE: 43   VALUE: 0000001D (00000000)   NAME: SH_OUTH
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: SH_IN0
+TYPE: 43   VALUE: 0000001F (00000000)   NAME: SH_INH
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: SH_BITTIME0
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: SH_BITTIME1
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: SH_BITTIME2
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: SH_BITTIME3
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: SH_BITTIME4
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: SH_BITTIME5
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: SH_BITTIME6
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: SH_BITTIME7
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: SH_BITTIME8
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: SH_BITTIME9
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: SH_BITTIME10
+TYPE: 43   VALUE: 0000000B (00000000)   NAME: SH_BITTIME11
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: SH_BITTIME12
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: SH_BITTIME13
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: SH_BITTIME14
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: SH_BITTIME15
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: SH_BITTIME16
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: SH_BITTIME17
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: SH_BITTIME18
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: SH_BITTIMEH
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: SH_RESERVED20
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: SH_RESERVED21
+TYPE: 43   VALUE: 00000016 (00000000)   NAME: SH_RESERVED22
+TYPE: 43   VALUE: 00000017 (00000000)   NAME: SH_PIN0
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: SH_PIN1
+TYPE: 43   VALUE: 00000019 (00000000)   NAME: SH_PIN2
+TYPE: 43   VALUE: 0000001A (00000000)   NAME: SH_PIN3
+TYPE: 43   VALUE: 0000001B (00000000)   NAME: SH_PINH
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: SH_RESET28
+TYPE: 43   VALUE: 0000001D (00000000)   NAME: SH_RESET29
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: SH_RESET30
+TYPE: 43   VALUE: 0000001F (00000000)   NAME: SH_RESET31
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: IN_SPEC
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: IN_BYTE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: IN_WORD
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: IN_LONG
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: OUT_DEC
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: OUT_SGD
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: OUT_HEX
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: OUT_BIN
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: OUT_CHAR
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: OUT_FILT
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: OUT_DUMP
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: OUT_RSET
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MASK_ZEROTERM
+TYPE: 43   VALUE: 00010000 (00000000)   NAME: MASK_SINGLE
+TYPE: 43   VALUE: 40000000 (00000000)   NAME: MASK_BYTE_DEC
+TYPE: 43   VALUE: 50000000 (00000000)   NAME: MASK_BYTE_SGD
+TYPE: 43   VALUE: 60000000 (00000000)   NAME: MASK_BYTE_HEX
+TYPE: 43   VALUE: 70000000 (00000000)   NAME: MASK_BYTE_BIN
+TYPE: 43   VALUE: 80000000 (00000000)   NAME: MASK_WORD_DEC
+TYPE: 43   VALUE: 90000000 (00000000)   NAME: MASK_WORD_SGD
+TYPE: 43   VALUE: A0000000 (00000000)   NAME: MASK_WORD_HEX
+TYPE: 43   VALUE: B0000000 (00000000)   NAME: MASK_WORD_BIN
+TYPE: 43   VALUE: C0000000 (00000000)   NAME: MASK_LONG_DEC
+TYPE: 43   VALUE: D0000000 (00000000)   NAME: MASK_LONG_SGD
+TYPE: 43   VALUE: E0000000 (00000000)   NAME: MASK_LONG_HEX
+TYPE: 43   VALUE: F0000000 (00000000)   NAME: MASK_LONG_BIN
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MASK_CHAR
+TYPE: 43   VALUE: 10000000 (00000000)   NAME: MASK_FILT
+TYPE: 43   VALUE: 20000000 (00000000)   NAME: MASK_DUMP
+TYPE: 43   VALUE: 30000000 (00000000)   NAME: MASK_RSET
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: WAIT
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: STR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: BENCHMARK
+TYPE: 4A   VALUE: 00000014 (00000000)   NAME: MAIN
+TYPE: 4A   VALUE: 00000020 (0000000c)   NAME: ITEM_LOOP_SEPARATOR
+TYPE: 4A   VALUE: 00000028 (00000014)   NAME: MAIN_END_OUTMODE_INIT
+TYPE: 4A   VALUE: 00000028 (00000014)   NAME: ITEM_LOOP_NO_SEPARATOR
+TYPE: 4A   VALUE: 00000028 (00000014)   NAME: ITEM_INS_LOAD
+TYPE: 4A   VALUE: 0000002C (00000018)   NAME: ITEM_INS_BAIL
+TYPE: 4A   VALUE: 00000030 (0000001c)   NAME: ITEM_INS_PROCESS
+TYPE: 4A   VALUE: 00000038 (00000024)   NAME: ITEM_INS_NEXTITEM
+TYPE: 4A   VALUE: 0000003C (00000028)   NAME: MAIN_ENDCMD
+TYPE: 4A   VALUE: 0000004C (00000038)   NAME: MAIN_LOOP_START
+TYPE: 4A   VALUE: 0000004C (00000038)   NAME: MAIN_READCMD
+TYPE: 4A   VALUE: 000000A8 (00000094)   NAME: MAIN_END_INMODE_INIT
+TYPE: 4A   VALUE: 000000AC (00000098)   NAME: MAIN_INS_OUTMODE_TAB
+TYPE: 4A   VALUE: 000000B4 (000000a0)   NAME: INIT_INMODE_SPEC
+TYPE: 4A   VALUE: 000000BC (000000a8)   NAME: INIT_INMODE_BYTE
+TYPE: 4A   VALUE: 000000CC (000000b8)   NAME: INIT_INMODE_SPEC_RET
+TYPE: 4A   VALUE: 000000CC (000000b8)   NAME: INIT_INMODE_BYTE_RET
+TYPE: 4A   VALUE: 000000D0 (000000bc)   NAME: INIT_INMODE_WORD
+TYPE: 4A   VALUE: 000000E0 (000000cc)   NAME: INIT_INMODE_WORD_RET
+TYPE: 4A   VALUE: 000000E4 (000000d0)   NAME: INIT_INMODE_LONG
+TYPE: 4A   VALUE: 000000F4 (000000e0)   NAME: INIT_INMODE_LONG_RET
+TYPE: 4A   VALUE: 000000F8 (000000e4)   NAME: INIT_SPEC_STRING
+TYPE: 4A   VALUE: 00000104 (000000f0)   NAME: INIT_SPEC_STRING_RET
+TYPE: 4A   VALUE: 00000108 (000000f4)   NAME: INIT_SPEC_FILTER
+TYPE: 4A   VALUE: 00000110 (000000fc)   NAME: INIT_SPEC_FILTER_RET
+TYPE: 4A   VALUE: 00000114 (00000100)   NAME: INIT_SPEC_HEXDUMP
+TYPE: 4A   VALUE: 00000130 (0000011c)   NAME: HEXDUMP_LINELOOP
+TYPE: 4A   VALUE: 00000134 (00000120)   NAME: HEXDUMP_LINELOOP_START
+TYPE: 4A   VALUE: 00000168 (00000154)   NAME: HEXDUMP_HEXLOOP
+TYPE: 4A   VALUE: 000001B0 (0000019c)   NAME: HEXDUMP_CHARLOOP
+TYPE: 4A   VALUE: 000001E4 (000001d0)   NAME: INIT_SPEC_RESET
+TYPE: 4A   VALUE: 0000021C (00000208)   NAME: INIT_SPEC_RESET_RET
+TYPE: 4A   VALUE: 00000220 (0000020c)   NAME: INIT_OUTMODE_DEC
+TYPE: 4A   VALUE: 00000234 (00000220)   NAME: INIT_OUTMODE_DEC_RET
+TYPE: 4A   VALUE: 00000238 (00000224)   NAME: INIT_OUTMODE_SGD
+TYPE: 4A   VALUE: 0000024C (00000238)   NAME: INIT_OUTMODE_SGD_RET
+TYPE: 4A   VALUE: 00000250 (0000023c)   NAME: INIT_OUTMODE_HEX
+TYPE: 4A   VALUE: 00000264 (00000250)   NAME: INIT_OUTMODE_HEX_RET
+TYPE: 4A   VALUE: 00000268 (00000254)   NAME: INIT_OUTMODE_BIN
+TYPE: 4A   VALUE: 0000027C (00000268)   NAME: INIT_OUTMODE_BIN_RET
+TYPE: 4A   VALUE: 00000280 (0000026c)   NAME: CHR_FILTER
+TYPE: 4A   VALUE: 0000028C (00000278)   NAME: CHR_SEND
+TYPE: 4A   VALUE: 000002EC (000002d8)   NAME: CHR_SEND_RET
+TYPE: 4A   VALUE: 000002EC (000002d8)   NAME: CHR_FILTER_RET
+TYPE: 4A   VALUE: 000002F0 (000002dc)   NAME: DEC_SEND_SIGNED
+TYPE: 4A   VALUE: 00000308 (000002f4)   NAME: DEC_SEND
+TYPE: 4A   VALUE: 0000030C (000002f8)   NAME: DEC_SEND_NO_UNUSED
+TYPE: 4A   VALUE: 00000314 (00000300)   NAME: DEC_CLEARLOOP
+TYPE: 4A   VALUE: 00000314 (00000300)   NAME: DEC_INS_CLEARDEC
+TYPE: 4A   VALUE: 00000324 (00000310)   NAME: DEC_SHIFTLOOP
+TYPE: 4A   VALUE: 00000330 (0000031c)   NAME: DEC_ADD3LOOP
+TYPE: 4A   VALUE: 00000330 (0000031c)   NAME: DEC_INS_CMP
+TYPE: 4A   VALUE: 00000334 (00000320)   NAME: DEC_INS_ADD
+TYPE: 4A   VALUE: 00000354 (00000340)   NAME: DEC_ROTATELOOP
+TYPE: 4A   VALUE: 00000354 (00000340)   NAME: DEC_INS_RCL
+TYPE: 4A   VALUE: 00000358 (00000344)   NAME: DEC_INS_CMPSUB
+TYPE: 4A   VALUE: 00000388 (00000374)   NAME: DEC_TRIMLOOP
+TYPE: 4A   VALUE: 00000388 (00000374)   NAME: DEC_INS_TEST
+TYPE: 4A   VALUE: 0000039C (00000388)   NAME: DEC_PRINTLOOP
+TYPE: 4A   VALUE: 0000039C (00000388)   NAME: DEC_INS_MOV
+TYPE: 4A   VALUE: 000003B0 (0000039c)   NAME: DEC_SEND_SIGNED_RET
+TYPE: 4A   VALUE: 000003B0 (0000039c)   NAME: DEC_SEND_RET
+TYPE: 4A   VALUE: 000003B4 (000003a0)   NAME: HEX_SEND
+TYPE: 4A   VALUE: 000003BC (000003a8)   NAME: HEX_LOOP
+TYPE: 4A   VALUE: 000003DC (000003c8)   NAME: HEX_SEND_RET
+TYPE: 4A   VALUE: 000003E0 (000003cc)   NAME: BIN_SEND
+TYPE: 4A   VALUE: 000003E8 (000003d4)   NAME: BIN_LOOP
+TYPE: 4A   VALUE: 00000400 (000003ec)   NAME: BIN_SEND_RET
+TYPE: 4A   VALUE: 00000404 (000003f0)   NAME: ZERO
+TYPE: 4A   VALUE: 00000408 (000003f4)   NAME: D1
+TYPE: 4A   VALUE: 0000040C (000003f8)   NAME: V126
+TYPE: 4A   VALUE: 00000410 (000003fc)   NAME: VFFF0H
+TYPE: 4A   VALUE: 00000414 (00000400)   NAME: V8000_0000H
+TYPE: 4A   VALUE: 00000418 (00000404)   NAME: CTRA_NCO
+TYPE: 4A   VALUE: 0000041C (00000408)   NAME: MASK_ADDRESS
+TYPE: 4A   VALUE: 00000420 (0000040c)   NAME: MASK_COUNT
+TYPE: 4A   VALUE: 00000424 (00000410)   NAME: MASK_BITTIME
+TYPE: 4A   VALUE: 00000428 (00000414)   NAME: MASK_PINNUM
+TYPE: 4A   VALUE: 0000042C (00000418)   NAME: MASK_INMODE
+TYPE: 4A   VALUE: 00000430 (0000041c)   NAME: MASK_OUTMODE
+TYPE: 4A   VALUE: 00000434 (00000420)   NAME: INS_RDBYTE
+TYPE: 4A   VALUE: 00000438 (00000424)   NAME: INS_RDWORD
+TYPE: 4A   VALUE: 0000043C (00000428)   NAME: INS_RDLONG
+TYPE: 4A   VALUE: 00000440 (0000042c)   NAME: INS_NOP
+TYPE: 4A   VALUE: 00000444 (00000430)   NAME: INS_IFJMPEND
+TYPE: 4A   VALUE: 00000448 (00000434)   NAME: INS_DJNZITEMLOOP
+TYPE: 4A   VALUE: 0000044C (00000438)   NAME: INS_JMPITEMLOOP
+TYPE: 4A   VALUE: 00000450 (0000043c)   NAME: INS_CALL_CHAR
+TYPE: 4A   VALUE: 00000454 (00000440)   NAME: INS_CALL_FILTER
+TYPE: 4A   VALUE: 00000458 (00000444)   NAME: INS_CALL_DEC
+TYPE: 4A   VALUE: 0000045C (00000448)   NAME: INS_CALL_SGD
+TYPE: 4A   VALUE: 00000460 (0000044c)   NAME: INS_CALL_HEX
+TYPE: 4A   VALUE: 00000464 (00000450)   NAME: INS_CALL_BIN
+TYPE: 4A   VALUE: 00000468 (00000454)   NAME: JMPTAB_INMODE
+TYPE: 4A   VALUE: 00000478 (00000464)   NAME: JMPTAB_OUTMODE_SPEC
+TYPE: 4A   VALUE: 00000488 (00000474)   NAME: JMPTAB_OUTMODE_B_W_L
+TYPE: 4B   VALUE: 00000498 (00000484)   NAME: X
+TYPE: 4B   VALUE: 00000498 (00000488)   NAME: MAIN_STARTTIMESTAMP
+TYPE: 4B   VALUE: 00000498 (0000048c)   NAME: MAIN_PBENCHMARK
+TYPE: 4B   VALUE: 00000498 (00000490)   NAME: MAIN_COMMAND
+TYPE: 4B   VALUE: 00000498 (00000494)   NAME: MAIN_INMODE
+TYPE: 4B   VALUE: 00000498 (00000498)   NAME: MAIN_OUTMODE
+TYPE: 4B   VALUE: 00000498 (0000049c)   NAME: ITEM_COUNT
+TYPE: 4B   VALUE: 00000498 (000004a0)   NAME: ITEM_NUMBYTES
+TYPE: 4B   VALUE: 00000498 (000004a4)   NAME: ITEM_UNUSEDBITS
+TYPE: 4B   VALUE: 00000498 (000004a8)   NAME: ITEM_ADDRESS
+TYPE: 4B   VALUE: 00000498 (000004ac)   NAME: CHR_CHAR
+TYPE: 4B   VALUE: 00000498 (000004b0)   NAME: CHR_BITTIME
+TYPE: 4B   VALUE: 00000498 (000004b4)   NAME: CHR_TIME
+TYPE: 4B   VALUE: 00000498 (000004b8)   NAME: DEC_VALUE
+TYPE: 4B   VALUE: 00000498 (000004bc)   NAME: DEC_UNUSEDBITS
+TYPE: 4B   VALUE: 00000498 (000004c0)   NAME: DEC_NUMBITS
+TYPE: 4B   VALUE: 00000498 (000004c4)   NAME: DEC_NUMDIGITS
+TYPE: 4B   VALUE: 00000498 (000004c8)   NAME: DEC_BITCOUNT
+TYPE: 4B   VALUE: 00000498 (000004cc)   NAME: DEC_DIGITCOUNT
+TYPE: 4B   VALUE: 00000498 (000004d0)   NAME: DEC_DIGITARRAY
+TYPE: 4B   VALUE: 00000498 (000004f8)   NAME: HEX_VALUE
+TYPE: 4B   VALUE: 00000498 (000004fc)   NAME: HEX_UNUSEDBITS
+TYPE: 4B   VALUE: 00000498 (00000500)   NAME: HEX_NUMDIGITS
+TYPE: 4B   VALUE: 00000498 (00000504)   NAME: HEX_COUNT
+TYPE: 4B   VALUE: 00000498 (00000508)   NAME: BIN_VALUE
+TYPE: 4B   VALUE: 00000498 (0000050c)   NAME: BIN_UNUSEDBITS
+TYPE: 4B   VALUE: 00000498 (00000510)   NAME: BIN_NUMDIGITS
+TYPE: 4B   VALUE: 00000498 (00000514)   NAME: BIN_COUNT
+TYPE: 4B   VALUE: 00000498 (00000518)   NAME: HEXDUMP_LINEADDR
+TYPE: 4B   VALUE: 00000498 (0000051c)   NAME: HEXDUMP_ENDADDR
+TYPE: 4B   VALUE: 00000498 (00000520)   NAME: HEXDUMP_ADDR
+TYPE: 4B   VALUE: 00000498 (00000524)   NAME: HEXDUMP_COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PAR_TXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PAR_BAUDRATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PAR_CMD
+
+Distilled longs: 0
+
+OBJ bytes: 2652
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 0C 00 D8 04 D8 04 05 00 98 04 00 00 BB 04 00 00   ................
+0010- C3 04 00 00 CD 04 00 00 F0 47 BE A0 04 46 FE 80   .........G...F..
+0020- 0E 00 7C 5C 20 56 FE A0 9E 6C FD 5C 2A 43 BE 02   ..|\ V...l.\*C..
+0030- 0A 00 68 5C 00 00 FC 5C 28 55 BE 80 03 4E FE E4   ..h\...\(U...N..
+0040- F0 F9 3D 08 F1 43 BE A0 22 43 BE 84 23 43 3E 08   ..=..C.."C..#C>.
+0050- F0 49 BE 0A 0E 00 68 5C F1 45 BE A0 24 55 BE A0   .I....h\.E..$U..
+0060- 02 55 BE 60 24 4F BE A0 10 4E FE 28 03 4F BE 62   .U.`$O...N.(.O.b
+0070- 0B 0D 94 A0 0D 13 94 A0 0C 0D A8 A0 0E 13 A8 A0   ................
+0080- 24 4D BE A0 1C 4C FE 28 07 4D BE 60 24 4B BE A0   $M...L.(.M.`$K..
+0090- 1E 4A FE 28 06 4B BE 62 19 4D E8 50 1D 4D D4 50   .J.(.K.b.M.P.M.P
+00A0- 25 43 BE A0 15 43 FE 80 21 01 3C 5C 26 43 BE A0   %C...C..!.<\&C..
+00B0- 00 42 FE 80 21 01 3C 5C 03 4C 7E 86 2E 00 28 5C   .B..!.<\.L~...(\
+00C0- 01 50 FE A0 03 62 FE A0 18 52 FE A0 08 0B BC A0   .P...b...R......
+00D0- 25 00 7C 5C 02 50 FE A0 05 62 FE A0 10 52 FE A0   %.|\.P...b...R..
+00E0- 09 0B BC A0 25 00 7C 5C 04 50 FE A0 0A 62 FE A0   ....%.|\.P...b..
+00F0- 00 52 FE A0 0A 0B BC A0 25 00 7C 5C 2B 0B FC 54   .R......%.|\+..T
+0100- 0F 0F BC A0 05 12 FC 50 05 00 7C 5C 2B 0B FC 54   .......P..|\+..T
+0110- 10 0F BC A0 05 00 7C 5C 2A 8D BE A0 FF 8C BE 60   ......|\*......`
+0120- 2A 8F BE A0 27 8F BE 80 01 8E FE 84 2A 7D BE A0   *...'.......*}..
+0130- 48 00 7C 5C 46 7D BE A0 2F 66 FC 5C 25 66 FC 50   H.|\F}../f.\%f.P
+0140- 8F 28 FD 5C 05 28 FD 50 E8 E4 FD 5C 20 56 FE A0   .(.\.(.P...\ V..
+0150- 9E 6C FD 5C 2A 5C FC 5C 25 5C FC 50 8F 28 FD 5C   .l.\*\.\%\.P.(.\
+0160- 05 28 FD 50 46 91 BE A0 10 92 FE A0 48 8F 3E 85   .(.PF.......H.>.
+0170- 2A 91 0E 85 20 56 F2 A0 9E 6C F1 5C 20 56 F2 A0   *... V...l.\ V..
+0180- 9E 6C F1 5C 48 7D 8E 00 E8 E4 CD 5C 08 92 7E 86   .l.\H}.....\..~.
+0190- 2D 56 EA A0 20 56 D6 A0 9E 6C FD 5C 01 90 FE 80   -V.. V...l.\....
+01A0- 55 92 FE E4 20 56 FE A0 9E 6C FD 5C 46 91 BE A0   U... V...l.\F...
+01B0- 10 92 FE A0 48 8F 3E 85 2A 91 0E 85 20 56 F2 A0   ....H.>.*... V..
+01C0- 48 57 8E 00 9B 6C FD 5C 01 90 FE 80 67 92 FE E4   HW...l.\....g...
+01D0- 0D 56 FE A0 9E 6C FD 5C 48 8F 3E 85 10 8C CE 80   .V...l.\H.>.....
+01E0- 47 00 4C 5C 0A 00 7C 5C 24 43 BE A0 00 42 FE 28   G.L\..|\$C...B.(
+01F0- 04 43 BE 60 21 59 BE A0 24 43 BE A0 17 42 FE 28   .C.`!Y..$C...B.(
+0200- 05 43 BE 60 21 F1 BF A0 00 F4 FF A0 00 F9 BF A0   .C.`!...........
+0210- 01 42 FE A0 F8 43 BE 2C 01 F1 BF 68 21 ED BF A0   .B...C.,...h!...
+0220- 0A 00 7C 5C 2E 0B FC 54 11 0F BC A0 28 61 BE A0   ..|\...T....(a..
+0230- 03 60 FE 2C 29 5F BE A0 05 00 7C 5C 2E 0B FC 54   .`.,)_....|\...T
+0240- 12 0F BC A0 28 61 BE A0 03 60 FE 2C 29 5F BE A0   ....(a...`.,)_..
+0250- 05 00 7C 5C 3E 0B FC 54 13 0F BC A0 28 81 BE A0   ..|\>..T....(...
+0260- 01 80 FE 2C 29 7F BE A0 05 00 7C 5C 42 0B FC 54   ...,).....|\B..T
+0270- 14 0F BC A0 28 89 BE A0 03 88 FE 2C 29 87 BE A0   ....(......,)...
+0280- 05 00 7C 5C 20 56 7E 85 2B FD 0D 85 2E 56 F2 A0   ..|\ V~.+....V..
+0290- 00 57 FE 68 F1 5B BE A0 09 5A FE 80 2C 5B BE F8   .W.h.[...Z..,[..
+02A0- 2B F9 BF A0 2C 5B BE F8 01 F8 FF 20 2C 5B BE F8   +...,[..... ,[..
+02B0- 01 F8 FF 20 2C 5B BE F8 01 F8 FF 20 2C 5B BE F8   ... ,[..... ,[..
+02C0- 01 F8 FF 20 2C 5B BE F8 01 F8 FF 20 2C 5B BE F8   ... ,[..... ,[..
+02D0- 01 F8 FF 20 2C 5B BE F8 01 F8 FF 20 2C 5B BE F8   ... ,[..... ,[..
+02E0- 01 F8 FF 20 2C 5B BE F8 01 F8 FF 20 2C 5B BE F8   ... ,[..... ,[..
+02F0- 00 00 7C 5C 2F 5D BE 2C 00 5D 3E 62 2D 56 D6 A0   ..|\/].,.]>b-V..
+0300- 9E 6C D5 5C 2E 5D 96 A4 BE 00 7C 5C 2F 5D BE 2C   .l.\.]....|\/].,
+0310- 34 81 FD 54 31 67 BE A0 00 68 FE A0 FD 80 BD 80   4..T1g...h......
+0320- C0 66 FE E4 30 65 BE A0 34 8F FD 54 34 91 FD 54   .f..0e..4..T4..T
+0330- 31 67 BE A0 05 68 7E 85 03 68 CE 80 FD 8E BD 80   1g...h~..h......
+0340- FD 90 BD 80 C7 66 FE E4 00 5D 3E 61 34 A1 FD 54   .....f...]>a4..T
+0350- 34 A3 FD 54 31 67 BE A0 01 68 FE 34 10 68 FE E1   4..T1g...h.4.h..
+0360- FD A0 BD 80 FD A2 BD 80 D0 66 FE E4 01 5C FE 2C   .........f...\.,
+0370- C4 64 FE E4 33 43 FE A0 31 43 BE 80 21 BB BD 54   .d..3C..1C..!..T
+0380- 21 C5 BD 50 31 67 BE A0 01 66 FE 84 0F 68 7E 62   !..P1g...f...h~b
+0390- FD BA A9 84 01 C4 E9 84 DD 66 EA E4 01 66 FE 80   .........f...f..
+03A0- 34 57 BE A0 30 56 FE 80 9E 6C FD 5C 01 C4 FD 84   4W..0V...l.\....
+03B0- E2 66 FE E4 00 00 7C 5C 3F 7D BE 2C 40 83 BE A0   .f....|\?}.,@...
+03C0- 3E 57 BE A0 1C 56 FE 28 0A 56 FE E1 30 56 CE 80   >W...V.(.V..0V..
+03D0- 41 56 F2 80 9E 6C FD 5C 04 7C FE 2C EA 82 FE E4   AV...l.\.|.,....
+03E0- 00 00 7C 5C 43 85 BE 2C 44 8B BE A0 00 85 3E 61   ..|\C..,D.....>a
+03F0- 30 56 CE A0 31 56 F2 A0 9E 6C FD 5C 01 84 FE 2C   0V..1V...l.\...,
+0400- F5 8A FE E4 00 00 7C 5C 00 00 00 00 00 02 00 00   ......|\........
+0410- 7E 00 00 00 F0 FF 00 00 00 00 00 80 00 00 00 10   ~...............
+0420- FF FF 00 00 FF 0F 00 00 FF FF 0F 00 1F 00 00 00   ................
+0430- 03 00 00 00 03 00 00 00 2A 43 BE 02 2A 43 BE 06   ........*C..*C..
+0440- 2A 43 BE 0A 00 00 00 00 0A 00 68 5C 03 4E FE E4   *C........h\.N..
+0450- 03 00 7C 5C 9E 6C FD 5C 9B 6C FD 5C BD CE FD 5C   ..|\.l.\.l.\...\
+0460- B7 CE FD 5C E8 E4 FD 5C F3 F6 FD 5C 28 00 7C 5C   ...\...\...\(.|\
+0470- 2A 00 7C 5C 2F 00 7C 5C 34 00 7C 5C 39 00 7C 5C   *.|\/.|\4.|\9.|\
+0480- 3D 00 7C 5C 40 00 7C 5C 74 00 7C 5C 83 00 7C 5C   =.|\@.|\t.|\..|\
+0490- 89 00 7C 5C 8F 00 7C 5C 95 00 7C 5C 01 05 02 3B   ..|\..|\..|\...;
+04A0- 30 00 00 00 64 38 17 E3 EA 35 C0 68 F6 35 E3 EA   0...d8...5.h.5..
+04B0- 45 34 C7 14 47 28 36 EC 42 80 0A 02 47 61 32 40   E4..G(6.B...Ga2@
+04C0- 0A 04 40 36 ED 21 32 44 35 FC 0B 02 04 79 48 61   ..@6.!2D5....yHa
+04D0- 32 44 35 FC 0B 02 04 79 64 45 32 00 E6 5F 43 4C   2D5....ydE2.._CL
+04E0- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+04F0- 45 51 10 40 4B 4C 00 53 48 5F 41 44 44 52 30 10   EQ.@KL.SH_ADDR0.
+0500- 00 00 00 00 53 48 5F 41 44 44 52 31 10 01 00 00   ....SH_ADDR1....
+0510- 00 53 48 5F 41 44 44 52 32 10 02 00 00 00 53 48   .SH_ADDR2.....SH
+0520- 5F 41 44 44 52 33 10 03 00 00 00 53 48 5F 41 44   _ADDR3.....SH_AD
+0530- 44 52 34 10 04 00 00 00 53 48 5F 41 44 44 52 35   DR4.....SH_ADDR5
+0540- 10 05 00 00 00 53 48 5F 41 44 44 52 36 10 06 00   .....SH_ADDR6...
+0550- 00 00 53 48 5F 41 44 44 52 37 10 07 00 00 00 53   ..SH_ADDR7.....S
+0560- 48 5F 41 44 44 52 38 10 08 00 00 00 53 48 5F 41   H_ADDR8.....SH_A
+0570- 44 44 52 39 10 09 00 00 00 53 48 5F 41 44 44 52   DDR9.....SH_ADDR
+0580- 31 30 10 0A 00 00 00 53 48 5F 41 44 44 52 31 31   10.....SH_ADDR11
+0590- 10 0B 00 00 00 53 48 5F 41 44 44 52 31 32 10 0C   .....SH_ADDR12..
+05A0- 00 00 00 53 48 5F 41 44 44 52 31 33 10 0D 00 00   ...SH_ADDR13....
+05B0- 00 53 48 5F 41 44 44 52 31 34 10 0E 00 00 00 53   .SH_ADDR14.....S
+05C0- 48 5F 41 44 44 52 48 10 0F 00 00 00 53 48 5F 4C   H_ADDRH.....SH_L
+05D0- 45 4E 30 10 10 00 00 00 53 48 5F 4C 45 4E 31 10   EN0.....SH_LEN1.
+05E0- 11 00 00 00 53 48 5F 4C 45 4E 32 10 12 00 00 00   ....SH_LEN2.....
+05F0- 53 48 5F 4C 45 4E 33 10 13 00 00 00 53 48 5F 4C   SH_LEN3.....SH_L
+0600- 45 4E 34 10 14 00 00 00 53 48 5F 4C 45 4E 35 10   EN4.....SH_LEN5.
+0610- 15 00 00 00 53 48 5F 4C 45 4E 36 10 16 00 00 00   ....SH_LEN6.....
+0620- 53 48 5F 4C 45 4E 37 10 17 00 00 00 53 48 5F 4C   SH_LEN7.....SH_L
+0630- 45 4E 38 10 18 00 00 00 53 48 5F 4C 45 4E 39 10   EN8.....SH_LEN9.
+0640- 19 00 00 00 53 48 5F 4C 45 4E 31 30 10 1A 00 00   ....SH_LEN10....
+0650- 00 53 48 5F 4C 45 4E 48 10 1B 00 00 00 53 48 5F   .SH_LENH.....SH_
+0660- 4F 55 54 30 10 1C 00 00 00 53 48 5F 4F 55 54 48   OUT0.....SH_OUTH
+0670- 10 1D 00 00 00 53 48 5F 49 4E 30 10 1E 00 00 00   .....SH_IN0.....
+0680- 53 48 5F 49 4E 48 10 1F 00 00 00 53 48 5F 42 49   SH_INH.....SH_BI
+0690- 54 54 49 4D 45 30 10 00 00 00 00 53 48 5F 42 49   TTIME0.....SH_BI
+06A0- 54 54 49 4D 45 31 10 01 00 00 00 53 48 5F 42 49   TTIME1.....SH_BI
+06B0- 54 54 49 4D 45 32 10 02 00 00 00 53 48 5F 42 49   TTIME2.....SH_BI
+06C0- 54 54 49 4D 45 33 10 03 00 00 00 53 48 5F 42 49   TTIME3.....SH_BI
+06D0- 54 54 49 4D 45 34 10 04 00 00 00 53 48 5F 42 49   TTIME4.....SH_BI
+06E0- 54 54 49 4D 45 35 10 05 00 00 00 53 48 5F 42 49   TTIME5.....SH_BI
+06F0- 54 54 49 4D 45 36 10 06 00 00 00 53 48 5F 42 49   TTIME6.....SH_BI
+0700- 54 54 49 4D 45 37 10 07 00 00 00 53 48 5F 42 49   TTIME7.....SH_BI
+0710- 54 54 49 4D 45 38 10 08 00 00 00 53 48 5F 42 49   TTIME8.....SH_BI
+0720- 54 54 49 4D 45 39 10 09 00 00 00 53 48 5F 42 49   TTIME9.....SH_BI
+0730- 54 54 49 4D 45 31 30 10 0A 00 00 00 53 48 5F 42   TTIME10.....SH_B
+0740- 49 54 54 49 4D 45 31 31 10 0B 00 00 00 53 48 5F   ITTIME11.....SH_
+0750- 42 49 54 54 49 4D 45 31 32 10 0C 00 00 00 53 48   BITTIME12.....SH
+0760- 5F 42 49 54 54 49 4D 45 31 33 10 0D 00 00 00 53   _BITTIME13.....S
+0770- 48 5F 42 49 54 54 49 4D 45 31 34 10 0E 00 00 00   H_BITTIME14.....
+0780- 53 48 5F 42 49 54 54 49 4D 45 31 35 10 0F 00 00   SH_BITTIME15....
+0790- 00 53 48 5F 42 49 54 54 49 4D 45 31 36 10 10 00   .SH_BITTIME16...
+07A0- 00 00 53 48 5F 42 49 54 54 49 4D 45 31 37 10 11   ..SH_BITTIME17..
+07B0- 00 00 00 53 48 5F 42 49 54 54 49 4D 45 31 38 10   ...SH_BITTIME18.
+07C0- 12 00 00 00 53 48 5F 42 49 54 54 49 4D 45 48 10   ....SH_BITTIMEH.
+07D0- 13 00 00 00 53 48 5F 52 45 53 45 52 56 45 44 32   ....SH_RESERVED2
+07E0- 30 10 14 00 00 00 53 48 5F 52 45 53 45 52 56 45   0.....SH_RESERVE
+07F0- 44 32 31 10 15 00 00 00 53 48 5F 52 45 53 45 52   D21.....SH_RESER
+0800- 56 45 44 32 32 10 16 00 00 00 53 48 5F 50 49 4E   VED22.....SH_PIN
+0810- 30 10 17 00 00 00 53 48 5F 50 49 4E 31 10 18 00   0.....SH_PIN1...
+0820- 00 00 53 48 5F 50 49 4E 32 10 19 00 00 00 53 48   ..SH_PIN2.....SH
+0830- 5F 50 49 4E 33 10 1A 00 00 00 53 48 5F 50 49 4E   _PIN3.....SH_PIN
+0840- 48 10 1B 00 00 00 53 48 5F 52 45 53 45 54 32 38   H.....SH_RESET28
+0850- 10 1C 00 00 00 53 48 5F 52 45 53 45 54 32 39 10   .....SH_RESET29.
+0860- 1D 00 00 00 53 48 5F 52 45 53 45 54 33 30 10 1E   ....SH_RESET30..
+0870- 00 00 00 53 48 5F 52 45 53 45 54 33 31 10 1F 00   ...SH_RESET31...
+0880- 00 00 49 4E 5F 53 50 45 43 10 00 00 00 00 49 4E   ..IN_SPEC.....IN
+0890- 5F 42 59 54 45 10 01 00 00 00 49 4E 5F 57 4F 52   _BYTE.....IN_WOR
+08A0- 44 10 02 00 00 00 49 4E 5F 4C 4F 4E 47 10 03 00   D.....IN_LONG...
+08B0- 00 00 4F 55 54 5F 44 45 43 10 00 00 00 00 4F 55   ..OUT_DEC.....OU
+08C0- 54 5F 53 47 44 10 01 00 00 00 4F 55 54 5F 48 45   T_SGD.....OUT_HE
+08D0- 58 10 02 00 00 00 4F 55 54 5F 42 49 4E 10 03 00   X.....OUT_BIN...
+08E0- 00 00 4F 55 54 5F 43 48 41 52 10 00 00 00 00 4F   ..OUT_CHAR.....O
+08F0- 55 54 5F 46 49 4C 54 10 01 00 00 00 4F 55 54 5F   UT_FILT.....OUT_
+0900- 44 55 4D 50 10 02 00 00 00 4F 55 54 5F 52 53 45   DUMP.....OUT_RSE
+0910- 54 10 03 00 00 00 4D 41 53 4B 5F 5A 45 52 4F 54   T.....MASK_ZEROT
+0920- 45 52 4D 10 00 00 00 00 4D 41 53 4B 5F 53 49 4E   ERM.....MASK_SIN
+0930- 47 4C 45 10 00 00 01 00 4D 41 53 4B 5F 42 59 54   GLE.....MASK_BYT
+0940- 45 5F 44 45 43 10 00 00 00 40 4D 41 53 4B 5F 42   E_DEC....@MASK_B
+0950- 59 54 45 5F 53 47 44 10 00 00 00 50 4D 41 53 4B   YTE_SGD....PMASK
+0960- 5F 42 59 54 45 5F 48 45 58 10 00 00 00 60 4D 41   _BYTE_HEX....`MA
+0970- 53 4B 5F 42 59 54 45 5F 42 49 4E 10 00 00 00 70   SK_BYTE_BIN....p
+0980- 4D 41 53 4B 5F 57 4F 52 44 5F 44 45 43 10 00 00   MASK_WORD_DEC...
+0990- 00 80 4D 41 53 4B 5F 57 4F 52 44 5F 53 47 44 10   ..MASK_WORD_SGD.
+09A0- 00 00 00 90 4D 41 53 4B 5F 57 4F 52 44 5F 48 45   ....MASK_WORD_HE
+09B0- 58 10 00 00 00 A0 4D 41 53 4B 5F 57 4F 52 44 5F   X.....MASK_WORD_
+09C0- 42 49 4E 10 00 00 00 B0 4D 41 53 4B 5F 4C 4F 4E   BIN.....MASK_LON
+09D0- 47 5F 44 45 43 10 00 00 00 C0 4D 41 53 4B 5F 4C   G_DEC.....MASK_L
+09E0- 4F 4E 47 5F 53 47 44 10 00 00 00 D0 4D 41 53 4B   ONG_SGD.....MASK
+09F0- 5F 4C 4F 4E 47 5F 48 45 58 10 00 00 00 E0 4D 41   _LONG_HEX.....MA
+0A00- 53 4B 5F 4C 4F 4E 47 5F 42 49 4E 10 00 00 00 F0   SK_LONG_BIN.....
+0A10- 4D 41 53 4B 5F 43 48 41 52 10 00 00 00 00 4D 41   MASK_CHAR.....MA
+0A20- 53 4B 5F 46 49 4C 54 10 00 00 00 10 4D 41 53 4B   SK_FILT.....MASK
+0A30- 5F 44 55 4D 50 10 00 00 00 20 4D 41 53 4B 5F 52   _DUMP.... MASK_R
+0A40- 53 45 54 10 00 00 00 30 53 54 41 52 54 02 53 54   SET....0START.ST
+0A50- 4F 50 00 57 41 49 54 00 53 54 52 01               OP.WAIT.STR.
+***************************************************************************
+* TXX.SPIN
+*
+* Fast Serial Data Transmitter with Extended functionality
+* Copyright (C) 2018 Jac Goudsmit
+*
+* Based on tx.spin, (C) 2011 Barry Meaker
+* (See https://obex.parallax.com/object/619)
+*
+* TERMS OF USE: MIT License. See bottom of file.                                                            
+***************************************************************************
+
+ This module implements a fast serial transmitter (up to 8 megabits per
+ second when running at 80MHz). It cannot receive, and it doesn't implement
+ flow control.
+
+ All the formatting routines (e.g. for printing strings, decimal values,
+ hexadecimal values and binary values) were written in PASM, so this module
+ makes it easy to generate formatted output from another PASM cog.
+ Unfortunately this make the module rather big; however, if you're short
+ on space, it should be easy to prune away things you don't need, or
+ create your own module by extracting the code that you need.
+
+ A cog is dedicated to transmitting data on a single pin, based on commands
+ that are passed through a single longword. That way, the module can
+ easily be used from Spin as well as PASM. Please note: the code does not
+ protect against conflicts between multiple other cogs sending commands.
+ This race condition is easyis easy to mitigate by adding code that uses a
+ lock. 
+
+ The supported commands consist of an input mode, an output mode and some
+ parameters to the mode.
+
+ Input modes:
+ - in_BYTE: The cog reads values from the hub, one byte at a time.
+ - in_WORD: The cog reads values from the hub, one word at a time.
+ - in_LONG: The cog reads values from the hub, one long at a time.   
+ - in_SPEC: Special input mode: print strings / buffers or perform a reset. 
+
+ Output modes for BYTE, WORD and LONG input modes:
+ - out_DEC: The values are printed as unsigned decimal numbers.
+ - out_SGD: The values are printed as signed decimal numbers. 
+ - out_HEX: The values are printed as hexadecimal numbers.
+ - out_BIN: The values are printed as binary numbers.
+
+ Output modes for SPEC input mode:
+ - out_CHAR: Bytes from the hub are sent to the serial port directly.
+ - out_FILT: Same as CHAR but unprintable characters are replaced by "."
+ - out_DUMP: Generate a printable hex dump of hub memory.
+ - out_RSET: Reset the baud rate and pin number.     
+
+ Length parameter for DEC, SGD, HEX, BIN, CHAR, FILT and DUMP modes:
+ - 0=Read and send items to the output until an item with value 0 is
+   encountered. The item with value 0 is not printed.
+ - nonzero=Read and print the given number of items, regardless of
+   the values of the items.
+
+ Address parameter for DEC, SGD, HEX, BIN, CHAR, FILT and DUMP modes:
+ - Hub address of the (first) item to print.
+
+ Pin parameter for RSET mode:
+ - Output pin to use for serial data
+
+ Bittime parameter for RSET mode:
+ - Number of clock cycles per bit, i.e. (clkfreq / baudrate), min value=10  
+
+ This module only contains the "bare necessities" for Spin functions to use
+ the PASM code:
+ - Start and stop the cog
+ - Wait for the cog to finish sending data
+ - Wait for previous command to finish, and send the next command
+ The demo module contains further Spin functions that you might want to use
+ to make it easier to control the cog. 
+   
+ See the DAT section further down for more information.
+
+-----------------REVISION HISTORY-----------------
+ v1.0 - 2011-04-27 Original "tx.spin" by Barry Meaker
+ v2.0 - 2018-01-06 Various enhancements by Jac Goudsmit
+
+Object "txx" Interface:
+
+PUB  Start(par_txpin, par_baudrate)
+PUB  Stop
+PUB  Wait
+PUB  Str(par_cmd)
+
+Program:  310 Longs
+Variable: 3 Longs
+
+___________________________________
+PUB  Start(par_txpin, par_baudrate)
+
+ Starts serial transmitter in a new cog.
+
+ par_txpin      (long): Pin number (0..31)
+ par_baudrate   (long): Number of bits per second (clkfreq/10 .. clkfreq/$F_FFFF)
+
+ Returns (ptr to long): Address of command, or 0 on failure                  
+
+_________
+PUB  Stop
+
+ Stop the txx cog, if any.
+
+_________
+PUB  Wait
+
+ Wait until previous command is done.
+
+ Returns (long) number of clock cycles that were needed to execute the
+ last command.
+
+ This can be used to ensure that buffers that are used in commands are not
+ overwritten while the cog is processing them.
+
+ The result value is the number of cycles that the command took to finish.
+
+_________________
+PUB  Str(par_cmd)
+
+ Send string or command
+
+ par_cmd (long)               : Command
+ 
+ The parameter can either be a 16-bit address of a nul-terminated string, or
+ a command composed in spin, as described in the documentation at the top of
+ this source file.                      
+ Each command to the PASM code is a single longword that has the following
+ format:
+
+ %II_QQ_LLLL_LLLL_LLLL_AAAA_AAAA_AAAA_AAAA
+  --                                       Input mode (see below)
+     --                                    Output mode (see below)
+        -------------                      Length (0=stop at value 0)
+                      -------------------  Hub addr for data (0=nop)
+
+ When resetting, the command is formatted as follows:
+ %0011_PPPPP_RRR_TTTT_TTTT_TTTT_TTTT_TTTT
+  ----                                     Always %0011 for reset
+       -----                               Pin number for TXD
+             ---                           Reserved
+                 ------------------------  Bit time in cycles
+
+ The input mode bits determine how the cog reads data from the hub.
+ It can read values in bytes, words or longs, or it can read bytes as
+ characters that are sent directly to the serial output.
+
+ II=%00 read chars (length is in bytes) or perform special function
+    %01 read bytes (length is in bytes)
+    %10 read words (length is in words)
+    %11 read longs (length is in longs)
+
+ The output mode bits determine how the cog formats the output. The meaning
+ of the bits depends on whether the input mode is set to %00 or to another
+ value. For non-character output, when printing multiple values,
+ values are separated by spaces.
+
+ For inmode==0:
+ QQ=%00 send characters directly to output
+    %01 send printable characters directly to output, replace others by '.'
+    %10 send hexdump of memory area
+    %11 reset cog
+          
+ For inmode<>0:
+ QQ=%00 send unsigned decimal 
+    %01 send signed decimal ('-' prefix for negative, no prefix otherwise)
+    %10 send hexadecimal padded with 0
+    %11 send binary padded with 0 
+
+ Examples:
+ - To print a nul-terminated string at address ABCD, use code $0000ABCD
+ - To print a $123 byte buffer at address ABCD, use code $0123ABCD
+ - To print a single character at address ABCD, use $0001ABCD
+ - To print a hexdump of a nul-terminated string at address ABCD: $6000ABCD
+ - To print a hexdump of a $3EF byte buffer at ABCD: $63EFABCD
+ - To print the unsigned decimal value of the longword at ABCD: $C001ABCD
+
+ All combinations of bits are valid in the command longword, but value
+ $0000_0000 is reserved to indicate that the cog has finished a command
+ and/or has nothing to do. That value corresponds to a command that would 
+ print a nul-terminated string starting at address $0000, and it's unlikely
+ that any application would be in a situation where it would need to do
+ that. If you application does need to do it, it can work around it as
+ follows:
+ 1. Test if the byte at location $0000 is zero. If it is, you're done.
+ 2. Otherwise: use command $0001_0000 to print the single character at
+    location $0000, then wait until the cog resets the command to 0.
+ 3. Then used the command $0000_0001 to print the zero-terminated string at
+    location $0001.
+
+ The Demo module generates some benchmarks using the built-in benchmarking
+ facility.
+***************************************************************************
+* MIT LICENSE
+*
+* Permission is hereby granted, free of charge, to any person obtaining a
+* copy of this software and associated documentation files (the
+* "Software"), to deal in the Software without restriction, including
+* without limitation the rights to use, copy, modify, merge, publish,
+* distribute, sublicense, and/or sell copies of the Software, and to permit
+* persons to whom the Software is furnished to do so, subject to the
+* following conditions:
+*
+* The above copyright notice and this permission notice shall be included
+* in all copies or substantial portions of the Software.
+*
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+* OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+* OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+* THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+***************************************************************************

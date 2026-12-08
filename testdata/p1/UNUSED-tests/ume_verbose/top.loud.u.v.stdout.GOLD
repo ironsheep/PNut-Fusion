@@ -1,0 +1,31 @@
+Compiling...
+top.spin
+|-used.spin
+Done.
+Unused Method Elimination:
+Unused Objects:
+unusedobj
+Unused Methods:
+used.spare
+top.helper
+---------------
+    2 methods removed
+    1 objects removed
+   32 bytes saved
+--------------------------
+Program size is 48 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4F   VALUE: 00000002 (00000000)   NAME: A
+TYPE: 4F   VALUE: 00004000 (00000000)   NAME: B
+TYPE: 50   VALUE: 00000001 (00000000)   NAME: GO
+
+Distilled longs: 0
+
+OBJ bytes: 42
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 20 00 14 00 02 01 0C 00 00 00 14 00 00 00   .. .............
+0010- 01 06 02 01 32 00 00 00 0C 00 02 00 08 00 00 00   ....2...........
+0020- 36 41 32 00 B5 4D 41 49 4E 00                     6A2..MAIN.

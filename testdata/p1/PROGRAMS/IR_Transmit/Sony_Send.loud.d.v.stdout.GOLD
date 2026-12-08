@@ -1,0 +1,99 @@
+Compiling...
+Sony_Send.spin
+|-Timing.spin
+Done.
+Program size is 320 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00009470 (00000000)   NAME: PNA4602M
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: SENDSONYCODE
+TYPE: 53   VALUE: 00000202 (00000005)   NAME: SENDSONYBIT
+TYPE: 53   VALUE: 00000203 (00000005)   NAME: SYNTHFREQ
+TYPE: 4F   VALUE: 00000004 (00000000)   NAME: TIME
+TYPE: 51   VALUE: 000186A0 (00000000)   NAME: _10US
+TYPE: 51   VALUE: 000003E8 (00000000)   NAME: _1MS
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _1S
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: PAUSE10US
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: PAUSE1MS
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: PAUSE1S
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: MARKSYNC10US
+TYPE: 50   VALUE: 00000005 (00000000)   NAME: WAITSYNC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CODE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: FREQ
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: F
+
+Distilled longs: 0
+
+OBJ bytes: 361
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 0C 00 30 01 BC 00 04 01 14 00 04 00 53 00 00 00   ..0.........S...
+0010- 85 00 0C 00 BC 00 00 00 01 64 39 94 70 05 03 35   .........d9.p..5
+0020- 3F B8 01 38 19 06 04 02 37 01 38 1A E3 64 EA 3F   ?..8....7.8..d.?
+0030- B8 01 38 F0 06 04 01 35 6D 68 6C E2 36 E8 36 FC   ..8....5mhl.6.6.
+0040- 0A 07 01 64 36 05 02 04 05 01 64 35 05 02 6E 2E   ...d6.....d5..n.
+0050- 6C 38 0C F9 0B 63 32 35 3F B8 01 38 3C 06 04 01   l8...c25?..8<...
+0060- 68 36 FC 0A 11 37 01 38 1A E3 64 EA 3F B8 01 38   h6...7.8..d.?..8
+0070- 78 06 04 01 04 0F 37 01 38 1A E3 64 EA 3F B8 01   x.....7.8..d.?..
+0080- 38 3C 06 04 01 35 3F B8 32 64 3D D6 1C 35 3F B8   8<...5?.2d=..5?.
+0090- 36 6A C3 6D 35 C0 71 37 04 08 12 36 76 43 6C 70   6j.m5.q7...6vClp
+00A0- FE 0A 05 70 6E 4D 76 2E 36 6E 43 09 6E 37 01 38   ...pnMv.6nC.n7.8
+00B0- 1A E3 64 EA 3F B8 74 3F BA 64 3D D6 1C 32 00 00   ..d.?.t?.d=..2..
+00C0- 74 00 06 00 18 00 00 00 30 00 00 00 47 00 00 00   t.......0...G...
+00D0- 5C 00 00 00 6E 00 00 00 35 C0 3A 01 86 A0 F6 64   \...n...5.:....d
+00E0- F4 39 10 C8 ED 39 01 7D E4 49 48 3F 91 EC 23 32   .9...9.}.IH?..#2
+00F0- 35 C0 39 03 E8 F6 64 F4 39 10 C8 ED 39 01 7D E4   5.9...d.9...9.}.
+0100- 49 48 3F 91 EC 23 32 35 C0 36 F6 64 F4 39 10 C8   IH?..#25.6.d.9..
+0110- ED 39 01 7D E4 49 48 3F 91 EC 23 32 35 C0 3A 01   .9.}.IH?..#25.:.
+0120- 86 A0 F6 64 F4 39 01 7D E4 41 3F 91 45 32 40 46   ...d.9.}.A?.E2@F
+0130- CC 23 32 00 E2 5F 43 4C 4B 4D 4F 44 45 10 08 04   .#2.._CLKMODE...
+0140- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 50   .._XINFREQ.@KL.P
+0150- 4E 41 34 36 30 32 4D 10 70 94 00 00 53 45 4E 44   NA4602M.p...SEND
+0160- 53 4F 4E 59 43 4F 44 45 02                        SONYCODE.
+
+      Sony_Send.spin
+      Tom Doyle
+      9 March 2007
+
+      Use counter A to send a Sony remote keycode to an IR led.
+      The counter is used in NCO mode and is turned on and off
+      by changing ctra. 
+
+      The Sony standard is used
+      
+         12 data bits
+         25 mS gap between messages
+         2.4 mS start bit
+         1.2 mS data bit 1
+         0.6 mS data bit 0
+         0.6 mS gap between bits
+     
+
+Object "Sony_Send" Interface:
+
+PUB  SendSonyCode(Pin, Code)
+
+Program:  76 Longs
+Variable: 3 Longs
+
+____________________________
+PUB  SendSonyCode(Pin, Code)
+
+   send Sony TV remote code
+   Pin - pin connected to IR LED
+   Code - decimal code for Sony tv remote
+   send a single bit to the IR led
+   Pin - pin connected to IR led
+   Bit - 1 or 0
+   use counter A to generate a square wave
+   Pin - pin connected to IR led
+   Freq - frequency for counter (Freq < 500 kHz)

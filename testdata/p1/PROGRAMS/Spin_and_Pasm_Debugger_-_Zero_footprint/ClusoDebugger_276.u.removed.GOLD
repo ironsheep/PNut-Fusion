@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.bin
+---------------
+    3 methods removed
+    0 objects removed
+   76 bytes saved
+--------------------------

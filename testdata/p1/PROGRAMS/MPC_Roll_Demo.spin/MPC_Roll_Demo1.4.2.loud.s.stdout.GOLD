@@ -1,0 +1,17 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, QPOS, 8
+CON, QSPD, 16
+CON, CHFA, 24
+CON, TRVL, 32
+CON, CLRP, 40
+CON, SREV, 48
+CON, STXD, 56
+CON, SMAX, 64
+CON, SSRR, 72
+CON, AllWheels, 0
+CON, RightWheel, 2
+CON, LeftWheel, 1
+CON, MPC_Pin, 0
+CON, Button_Pin, 8
+PUB, main, 0, 0

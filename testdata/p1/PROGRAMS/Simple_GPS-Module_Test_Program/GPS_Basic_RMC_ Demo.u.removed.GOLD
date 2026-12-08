@@ -1,0 +1,30 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxtime
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+Extended_FDSerial.Stop
+Extended_FDSerial.RxCheck
+Extended_FDSerial.RxTime
+Extended_FDSerial.dec
+Extended_FDSerial.hex
+Extended_FDSerial.bin
+Extended_FDSerial.SetDelimiter
+Extended_FDSerial.rxDec
+Extended_FDSerial.rxDecTime
+Extended_FDSerial.rxHex
+Extended_FDSerial.rxHexTime
+Extended_FDSerial.RxStr
+Extended_FDSerial.RxStrTime
+Extended_FDSerial.IntOfString
+Extended_FDSerial.FracOfString
+Timing.pause10us
+Timing.pause1ms
+Timing.marksync10us
+Timing.waitsync
+---------------
+   23 methods removed
+    0 objects removed
+ 1308 bytes saved
+--------------------------

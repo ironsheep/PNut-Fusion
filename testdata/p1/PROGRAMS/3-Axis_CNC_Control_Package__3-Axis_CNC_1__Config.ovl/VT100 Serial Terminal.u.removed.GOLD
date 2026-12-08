@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+VT100 Serial Terminal.Chars
+VT100 Serial Terminal.StrIn
+VT100 Serial Terminal.StrInMax
+VT100 Serial Terminal.DecPad
+VT100 Serial Terminal.Dec
+VT100 Serial Terminal.Bin
+VT100 Serial Terminal.Hex
+VT100 Serial Terminal.ClearEnd
+VT100 Serial Terminal.ClearBelow
+VT100 Serial Terminal.Home
+VT100 Serial Terminal.Tab
+VT100 Serial Terminal.Beep
+VT100 Serial Terminal.Position
+VT100 Serial Terminal.SaveCurPos
+VT100 Serial Terminal.RestoreCurPos
+VT100 Serial Terminal.HideCursor
+VT100 Serial Terminal.ShowCursor
+VT100 Serial Terminal.NewLine
+VT100 Serial Terminal.Backspace
+VT100 Serial Terminal.RxCount
+VT100 Serial Terminal.RxFlush
+---------------
+   21 methods removed
+    0 objects removed
+  560 bytes saved
+--------------------------

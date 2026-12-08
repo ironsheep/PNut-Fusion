@@ -1,0 +1,53 @@
+Unused Method Elimination:
+Unused Methods:
+FPU64_FFT_Driver.L32_To_F32
+FPU64_FFT_Driver.F32_To_L32
+FPU64_FFT_Driver.F32_To_STR
+FPU64_FFT_Driver.L32_To_STR
+FPU64_FFT_Driver.STR_To_F32
+FPU64_FFT_Driver.STR_To_L32
+FPU64_FFT_Driver.F32_NEG
+FPU64_FFT_Driver.F32_INV
+FPU64_FFT_Driver.F32_ADD
+FPU64_FFT_Driver.F32_SUB
+FPU64_FFT_Driver.F32_MUL
+FPU64_FFT_Driver.F32_DIV
+FPU64_FFT_Driver.Longs_To_Complexes
+FPU64_FFT_Driver.Remove_DC
+FPU64_FFT_Driver.Window
+FPU64_FFT_Driver.ReIm_To_MagnPhase
+FPU64_FFT_Driver.ReIm_To_PwrdB
+FPU64_FFT_Driver.FFT
+FPU64_FFT_Driver.Spectrum_Analyzer
+FPU64_FFT_Driver.Reset
+FPU64_FFT_Driver.CheckReady
+FPU64_FFT_Driver.Wait
+FPU64_FFT_Driver.ReadSyncChar
+FPU64_FFT_Driver.ReadInterVar
+FPU64_FFT_Driver.ReadRaFloatAsStr
+FPU64_FFT_Driver.ReadRaLongAsStr
+FPU64_FFT_Driver.WriteCmd
+FPU64_FFT_Driver.WriteCmdByte
+FPU64_FFT_Driver.WriteCmd2Bytes
+FPU64_FFT_Driver.WriteCmd3Bytes
+FPU64_FFT_Driver.WriteCmd4Bytes
+FPU64_FFT_Driver.WriteCmdLong
+FPU64_FFT_Driver.WriteCmdDLong
+FPU64_FFT_Driver.WriteCmdRnLong
+FPU64_FFT_Driver.WriteCmdRnDLong
+FPU64_FFT_Driver.WriteCmdStr
+FPU64_FFT_Driver.WriteRegs
+FPU64_FFT_Driver.ReadByte
+FPU64_FFT_Driver.ReadReg
+FPU64_FFT_Driver.ReadStr
+FPU64_FFT_Driver.ReadRegs
+FPU64_FFT_Driver.SetupParameters
+FPU64_FFT_Driver.ZeroFill
+FPU64_FFT_Driver.OneStepFFT
+FPU64_FFT_Driver.MultiStepFFT
+FPU64_FFT_Driver.FFT_Error
+---------------
+   46 methods removed
+    0 objects removed
+ 3248 bytes saved
+--------------------------

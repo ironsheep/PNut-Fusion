@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+SSD1306_Driver_Plus.Init
+SSD1306_Driver_Plus.Clear
+SSD1306_Driver_Plus.Page
+SSD1306_Driver_Plus.Start_Scroll
+SSD1306_Driver_Plus.Scroll
+SSD1306_Driver_Plus.Stop_Scroll
+SSD1306_Driver_Plus.WakeUp
+SSD1306_Driver_Plus.Pause
+SSD1306_Driver_Plus.Str
+SSD1306_Driver_Plus.Dec
+SSD1306_Driver_Plus.Bin
+SSD1306_Driver_Plus.Tx
+SSD1306_Driver_Plus.GetVal
+SSD1306_Driver_Plus.Horizontal_Addressing
+SSD1306_Driver_Plus.Page_Addressing
+SSD1306_Driver_Plus.txt
+SSD1306_Driver_Plus.SendByte
+SSD1306_Driver_Plus.buildString
+SSD1306_Driver_Plus.builtString
+SSD1306_Driver_Plus.Start
+SSD1306_Driver_Plus.Stop
+SSD1306_Driver_Plus.Write
+---------------
+   22 methods removed
+    0 objects removed
+ 1820 bytes saved
+--------------------------

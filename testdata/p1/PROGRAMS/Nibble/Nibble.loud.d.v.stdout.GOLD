@@ -1,0 +1,543 @@
+Compiling...
+Nibble.spin
+Done.
+Program size is 672 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: PACK
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: UNPACK
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: TOGGLE
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SHIFTRIGHTLONG
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SHIFTRIGHTWORD
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: SHIFTRIGHTBYTE
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: SHIFTLEFTLONG
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: SHIFTLEFTWORD
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: SHIFTLEFTBYTE
+TYPE: 53   VALUE: 0000030A (00000004)   NAME: SHIFTSE
+TYPE: 53   VALUE: 0000030B (00000004)   NAME: ROTATESE
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: ROTATERIGHTLONG
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: ROTATERIGHTWORD
+TYPE: 53   VALUE: 0000010E (00000004)   NAME: ROTATERIGHTBYTE
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: ROTATELEFTLONG
+TYPE: 53   VALUE: 00000110 (00000004)   NAME: ROTATELEFTWORD
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: ROTATELEFTBYTE
+TYPE: 53   VALUE: 00000312 (00000004)   NAME: SHIFTRIGHTSE
+TYPE: 53   VALUE: 00000313 (00000004)   NAME: SHIFTLEFTSE
+TYPE: 53   VALUE: 00000314 (00000004)   NAME: ROTATERIGHTSE
+TYPE: 53   VALUE: 00000315 (00000004)   NAME: ROTATELEFTSE
+TYPE: 53   VALUE: 00000216 (00000004)   NAME: FILLLONG
+TYPE: 53   VALUE: 00000217 (00000004)   NAME: FILLWORD
+TYPE: 53   VALUE: 00000218 (00000004)   NAME: FILLBYTE
+TYPE: 53   VALUE: 00000419 (00000004)   NAME: FILLSE
+TYPE: 4A   VALUE: 00000068 (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NIB
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: NIBBLE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NIB
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NIB
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: END
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: END
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: END
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: END
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: END
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: END
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NIBBLE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NIBBLE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NIBBLE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: START
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: END
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: NIBBLE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: I
+
+Distilled longs: 0
+
+OBJ bytes: 963
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 90 02 90 02 1A 00 88 00 00 00 97 00 04 00   ................
+0010- A3 00 04 00 B9 00 00 00 BF 00 00 00 C8 00 00 00   ................
+0020- D0 00 00 00 D6 00 00 00 DF 00 00 00 E7 00 04 00   ................
+0030- 36 01 08 00 8B 01 00 00 91 01 00 00 9A 01 00 00   6...............
+0040- A2 01 00 00 A8 01 00 00 B1 01 00 00 B9 01 04 00   ................
+0050- D9 01 04 00 FB 01 08 00 21 02 08 00 49 02 04 00   ........!...I...
+0060- 5B 02 04 00 6D 02 04 00 7E 02 04 00 0F 00 00 00   [...m...~.......
+0070- F0 00 00 00 00 0F 00 00 00 F0 00 00 00 00 0F 00   ................
+0080- 00 00 F0 00 00 00 00 0F 00 00 00 F0 64 68 D4 68   ............dh.h
+0090- E7 E8 6C 68 37 01 F4 E3 EC 33 32 68 D4 68 66 C8   ..lh7....32h.hf.
+00A0- 68 37 01 F4 E2 33 32 00 64 68 05 02 6D 6C E7 6D   h7...32.dh..ml.m
+00B0- 35 D4 68 6E 48 00 64 68 6C 05 01 33 32 37 01 66   5.hnH.dhl..327.f
+00C0- C2 33 32 00 64 35 37 21 05 12 33 32 00 64 35 36   .32.d57!..32.d56
+00D0- 05 12 33 32 37 01 66 C3 33 32 00 64 35 37 21 05   ..327.f.32.d57!.
+00E0- 13 33 32 00 64 35 36 05 13 33 32 68 6C F9 0A 21   .32.d56..32hl..!
+00F0- 68 71 00 64 70 00 64 70 36 EC 05 02 05 01 65 68   hq.dp.dp6.....eh
+0100- 6C 36 ED 72 02 6C 00 64 6C 35 05 01 66 80 33 04   l6.r.l.dl5..f.3.
+0110- 28 68 6C FA 0A 21 68 71 00 64 70 00 64 70 36 ED   (hl..!hq.dp.dp6.
+0120- 05 02 05 01 65 68 6C 36 EC 72 02 6C 00 64 6C 35   ....ehl6.r.l.dl5
+0130- 05 01 66 80 33 04 02 64 33 32 00 64 68 05 02 71   ..f.3..d32.dh..q
+0140- 68 6C F9 0A 21 68 75 00 64 74 00 64 74 36 EC 05   hl..!hu.dt.dt6..
+0150- 02 05 01 65 68 6C 36 ED 76 02 6C 00 64 6C 70 05   ...ehl6.v.l.dlp.
+0160- 01 66 80 33 04 28 68 6C FA 0A 21 68 75 00 64 74   .f.3.(hl..!hu.dt
+0170- 00 64 74 36 ED 05 02 05 01 65 68 6C 36 EC 76 02   .dt6.....ehl6.v.
+0180- 6C 00 64 6C 70 05 01 66 80 33 04 02 64 33 32 37   l.dlp..f.3..d327
+0190- 01 66 C0 33 32 00 64 35 37 21 05 14 33 32 00 64   .f.32.d57!..32.d
+01A0- 35 36 05 14 33 32 37 01 66 C1 33 32 00 64 35 37   56..327.f.32.d57
+01B0- 21 05 15 33 32 00 64 35 36 05 15 33 32 68 71 00   !..32.d56..32hq.
+01C0- 64 70 00 64 70 36 EC 05 02 05 01 65 68 6C 36 ED   dp.dp6.....ehl6.
+01D0- 72 02 6C 00 64 6C 35 05 01 66 80 33 32 6C 36 ED   r.l.dl5..f.32l6.
+01E0- 71 00 64 70 36 EC 00 64 70 05 02 05 01 65 6C 36   q.dp6..dp....el6
+01F0- ED 68 72 02 6C 00 64 68 35 05 01 66 80 33 32 00   .hr.l.dh5..f.32.
+0200- 64 68 05 02 71 68 75 00 64 74 00 64 74 36 EC 05   dh..qhu.dt.dt6..
+0210- 02 05 01 65 68 6C 36 ED 76 02 6C 00 64 6C 70 05   ...ehl6.v.l.dlp.
+0220- 01 66 80 33 32 00 64 6C 05 02 71 6C 36 ED 75 00   .f.32.dl..ql6.u.
+0230- 64 74 36 EC 00 64 74 05 02 05 01 65 6C 36 ED 68   dt6..dt....el6.h
+0240- 76 02 6C 00 64 68 70 05 01 66 80 33 32 35 6D 00   v.l.dhp..f.325m.
+0250- 64 6C 68 05 01 65 35 37 22 6E 02 73 64 33 32 35   dlh..e57"n.sd325
+0260- 6D 00 64 6C 68 05 01 65 35 37 21 6E 02 73 64 33   m.dlh..e57!n.sd3
+0270- 32 35 6D 00 64 6C 68 05 01 65 35 36 6E 02 74 64   25m.dlh..e56n.td
+0280- 33 32 68 75 00 64 74 70 05 01 65 68 6C 76 02 74   32hu.dtp..ehlv.t
+0290- 64 33 32 00 0C 50 41 43 4B 03 55 4E 50 41 43 4B   d32..PACK.UNPACK
+02A0- 02 54 4F 47 47 4C 45 02 53 48 49 46 54 52 49 47   .TOGGLE.SHIFTRIG
+02B0- 48 54 4C 4F 4E 47 01 53 48 49 46 54 52 49 47 48   HTLONG.SHIFTRIGH
+02C0- 54 57 4F 52 44 01 53 48 49 46 54 52 49 47 48 54   TWORD.SHIFTRIGHT
+02D0- 42 59 54 45 01 53 48 49 46 54 4C 45 46 54 4C 4F   BYTE.SHIFTLEFTLO
+02E0- 4E 47 01 53 48 49 46 54 4C 45 46 54 57 4F 52 44   NG.SHIFTLEFTWORD
+02F0- 01 53 48 49 46 54 4C 45 46 54 42 59 54 45 01 53   .SHIFTLEFTBYTE.S
+0300- 48 49 46 54 53 45 03 52 4F 54 41 54 45 53 45 03   HIFTSE.ROTATESE.
+0310- 52 4F 54 41 54 45 52 49 47 48 54 4C 4F 4E 47 01   ROTATERIGHTLONG.
+0320- 52 4F 54 41 54 45 52 49 47 48 54 57 4F 52 44 01   ROTATERIGHTWORD.
+0330- 52 4F 54 41 54 45 52 49 47 48 54 42 59 54 45 01   ROTATERIGHTBYTE.
+0340- 52 4F 54 41 54 45 4C 45 46 54 4C 4F 4E 47 01 52   ROTATELEFTLONG.R
+0350- 4F 54 41 54 45 4C 45 46 54 57 4F 52 44 01 52 4F   OTATELEFTWORD.RO
+0360- 54 41 54 45 4C 45 46 54 42 59 54 45 01 53 48 49   TATELEFTBYTE.SHI
+0370- 46 54 52 49 47 48 54 53 45 03 53 48 49 46 54 4C   FTRIGHTSE.SHIFTL
+0380- 45 46 54 53 45 03 52 4F 54 41 54 45 52 49 47 48   EFTSE.ROTATERIGH
+0390- 54 53 45 03 52 4F 54 41 54 45 4C 45 46 54 53 45   TSE.ROTATELEFTSE
+03A0- 03 46 49 4C 4C 4C 4F 4E 47 02 46 49 4C 4C 57 4F   .FILLLONG.FILLWO
+03B0- 52 44 02 46 49 4C 4C 42 59 54 45 02 46 49 4C 4C   RD.FILLBYTE.FILL
+03C0- 53 45 04                                          SE.
+  üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+  ë Nibble                                                ë
+  ë Version 1.0                                           ë
+  ë Copyright (c) 2012 Dennis B. Page                     ë     
+  ë See end of file for terms of use                      ë
+  ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+  ë Simple methods to manipulate base 16 data structures  ë
+  ë   by Dennis B. Page, Page Radio Company               ë
+  ë                                                       ë
+  ë Questions? Please post on the Propeller forum         ë
+  ë     http://forums.parallax.com/forums/                ë
+  ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú
+
+  Version 1.0 January 27, 2012 Initial Release
+
+  Manipulate individual nibbles in a byte, word or long
+
+  One nibble has 4 bits
+  One byte   has 2 nibbles
+  One word   has 4 nibbles
+  One long   has 8 nibbles
+  
+  Can be used to pack, unpack and manipulate various base 16 data structures, including:
+    - Binary Coded Decimal (BCD)
+    - EBCDIC
+    - Fixed point decimal
+    - Hexadecimal 
+    - Other positional numeral systems
+
+  "8421" symbolizes the decimal values of the 4 bits from most to least significant bits
+
+  Packed data structure (most significant nibble on the left, least significant nibble on the right):
+  Nibble |  7 |  6 |  5 |  4 |  3 |  2 |  1 |  0 |       
+  long    8421 8421 8421 8421 8421 8421 8421 8421 
+  word                        8421 8421 8421 8421
+  byte                                  8421 8421
+  nibble                                     8421
+
+  To include object:
+    OBJ
+      Nib : "Nibble"
+
+  Usage: (See examples in method descriptions below)
+  x := Pack(Value,Nib,Nibble)    
+  x := UnPack(Value,Nib)         
+  x := Toggle(Value,Nib)         
+  x := ShiftRightLong(Value)     
+  x := ShiftLeftLong(Value)      
+  x := RotateRightLong(Value)    
+  x := RotateLeftLong(Value)     
+  x := ShiftRightWord(Value)     
+  x := ShiftLeftWord(Value)       
+  x := RotateRightWord(Value)    
+  x := RotateLeftWord(Value)     
+  x := ShiftRightByte(Value)     
+  x := ShiftLeftByte(Value)      
+  x := RotateRightByte(Value)    
+  x := RotateLeftByte(Value)     
+  x := ShiftSE(Value,Start,End)  
+  x := RotateSE(Value,Start,End) 
+  x := FillLong(Value,Nibble)    
+  x := FillWord(Value,Nibble)    
+  x := FillByte(Value,Nibble)    
+  x := FillSE(Value,Start,End,Nibble)
+
+Object "Nibble" Interface:
+
+PUB  Pack(Value, Nib, Nibble)
+PUB  UnPack(Value, Nib)
+PUB  Toggle(Value, Nib)
+PUB  ShiftRightLong(Value)
+PUB  ShiftRightWord(Value)
+PUB  ShiftRightByte(Value)
+PUB  ShiftLeftLong(Value)
+PUB  ShiftLeftWord(Value)
+PUB  ShiftLeftByte(Value)
+PUB  ShiftSE(Value, Start, End)
+PUB  RotateSE(Value, Start, End)
+PUB  RotateRightLong(Value)
+PUB  RotateRightWord(Value)
+PUB  RotateRightByte(Value)
+PUB  RotateLeftLong(Value)
+PUB  RotateLeftWord(Value)
+PUB  RotateLeftByte(Value)
+PUB  ShiftRightSE(Value, Start, End)
+PUB  ShiftLeftSE(Value, Start, End)
+PUB  RotateRightSE(Value, Start, End)
+PUB  RotateLeftSE(Value, Start, End)
+PUB  FillLong(Value, Nibble)
+PUB  FillWord(Value, Nibble)
+PUB  FillByte(Value, Nibble)
+PUB  FillSE(Value, Start, End, Nibble)
+
+Program:  164 Longs
+Variable: 0 Longs
+
+_____________________________
+PUB  Pack(Value, Nib, Nibble)
+
+  Returns Value after packing the 4-bit Nibble at the specified Nib position (0 - 7)
+
+  MyLong   := $76543210                                    
+  MyData   := Nib.Pack(Value,5,$B)                      ' Returns "76B43210"
+
+  MyWord   := $A210                                    
+  MyData   := Nib.Pack(Value,3,$B)                      ' Returns "B210"
+
+  MyByte   := $21                                    
+  MyData   := Nib.Pack(Value,1,$B)                      ' Returns "B1"
+
+_______________________
+PUB  UnPack(Value, Nib)
+
+  Returns the nibble at position Nib (0 - 7)
+
+  MyLong   := $76543210                                    
+  MyData   := Nib.UnPack(MyLong,5)                      ' Returns "5"
+
+  MyWord   := $A210                                    
+  MyData   := Nib.UnPack(MyWord,3)                      ' Returns "A"
+  
+  MyByte   := $21                                    
+  MyData   := Nib.UnPack(MyByte,1)                      ' Returns "2"
+
+_______________________
+PUB  Toggle(Value, Nib)
+
+  Returns Value after toggling the bits in the specified Nib position (0 - 7)
+
+  MyLong   := $76543210                                
+  MyData   := Nib.Toggle(Value,7)                      ' Returns "86543210"
+
+  MyWord   := $A210                                    
+  MyData   := Nib.Toggle(Value,3)                      ' Returns "5210"
+
+  MyByte   := $21                                    
+  MyData   := Nib.Toggle(Value,1)                      ' Returns "D1"
+
+__________________________
+PUB  ShiftRightLong(Value)
+
+  Returns Value after shifting long Value right one nibble
+  Shift zero into least significant nibble
+
+  MyLong   := $76543210                                
+  MyData   := Nib.ShiftRight(Value)                    ' Returns "07654321"  
+
+__________________________
+PUB  ShiftRightWord(Value)
+
+  Returns Value after shifting word Value right one nibble
+  Shift zero into most significant nibble
+
+  MyWord   := $A210                                    
+  MyData   := Nib.ShiftRightWord(Value)                ' Returns "0A21"  
+
+__________________________
+PUB  ShiftRightByte(Value)
+
+  Returns Value after shifting byte Value right one nibble
+  Shift zero into most significant nibble
+  
+  MyByte   := $21                                    
+  MyData   := Nib.ShiftRightByte(Value)                ' Returns "02"
+
+_________________________
+PUB  ShiftLeftLong(Value)
+
+  Returns Value after shifting long Value left one nibble
+  Shift most significant nibble into least significant nibble
+  
+  MyLong   := $76543210                                
+  MyData   := Nib.ShiftLeft(Value)                     ' Returns "65432100"
+
+_________________________
+PUB  ShiftLeftWord(Value)
+
+  Returns Value after shifting word Value left one nibble
+  Shift zero into least significant nibble
+  
+  MyWord   := $A210                                    
+  MyData   := Nib.ShiftLeftWord(Value)                 ' Returns "2100"
+
+_________________________
+PUB  ShiftLeftByte(Value)
+
+  Returns Value after shifting byte Value left one nibble
+  Shift zero into least significant nibble
+  
+  MyByte   := $21                                    
+  MyData   := Nib.ShiftLeftByte(Value)                 ' Returns "10"
+
+_______________________________
+PUB  ShiftSE(Value, Start, End)
+
+  Returns Value after rotating long Value left one nibble
+  Shift most significant nibble into least significant nibble
+  If Start < End, shift right
+  If Start > End, shift left
+  
+  MyLong   := $76543210                                
+  MyData   := Nib.ShiftSE(Value,3,5)                   ' Returns "76054210"
+
+  MyLong   := $76543210                                
+  MyData   := Nib.ShiftSE(Value,5,3)                   ' Returns "76430210"
+
+
+
+________________________________
+PUB  RotateSE(Value, Start, End)
+
+  Returns Value after rotating word Value left one nibble
+  Shift most significant nibble into least significant nibble
+  If Start < End, rotate right
+  If Start > End, rotate left
+  
+  MyWord   := $A210                                    
+  MyData   := Nib.RotateLeftWord(Value)                ' Returns "210A"
+
+___________________________
+PUB  RotateRightLong(Value)
+
+  Returns Value after rotating long Value right one nibble
+  Shift least significant nibble into most significant nibble
+  
+  MyLong   := $76543210                                
+  MyData   := Nib.RotateRight(Value)                   ' Returns "07654321"
+
+___________________________
+PUB  RotateRightWord(Value)
+
+  Returns Value after shifting word Value right one nibble
+  Shift least significant nibble into most significant nibble
+  
+  MyWord   := $A210                                    
+  MyData   := Nib.RotateRightWord(Value)               ' Returns "0A21"
+
+___________________________
+PUB  RotateRightByte(Value)
+
+  Returns Value after rotating byte Value right one nibble
+  Shift least significant nibble into most significant nibble
+  
+  MyByte   := $21                                    
+  MyData   := Nib.RotateRightByte(Value)               ' Returns "12"
+
+__________________________
+PUB  RotateLeftLong(Value)
+
+  Returns Value after rotating long Value left one nibble
+  Shift most significant nibble into least significant nibble
+  
+  MyLong   := $76543210                                
+  MyData   := Nib.RotateLeft(Value)                    ' Returns "65432107"
+
+__________________________
+PUB  RotateLeftWord(Value)
+
+  Returns Value after rotating word Value left one nibble
+  Shift most significant nibble into least significant nibble
+  
+  MyWord   := $A210                                    
+  MyData   := Nib.RotateLeftWord(Value)                ' Returns "210A"
+
+__________________________
+PUB  RotateLeftByte(Value)
+
+  Returns Value after rotating byte Value left one nibble
+  Shift most significant nibble into least significant nibble
+  
+  MyByte   := $21                                    
+  MyData   := Nib.RotateLeftByte(Value)                ' Returns "12"
+
+____________________________________
+PUB  ShiftRightSE(Value, Start, End)
+
+  Returns Value shifting right one nibble from positions Start (0 - 7) to End (0 - 7)
+  Shift zero into the End nibble position
+  Caution: No range checking! Start and End range must be appropriate for the long, word or byte Value
+
+  MyLong   := $76543210                                
+  MyData   := Nib.ShiftRightSE(Value,3,5)              ' Returns "76054210"
+
+  MyWord   := $A210                                    
+  MyData   := Nib.ShiftRightSE(Value,2,3)              ' Returns "0A10"
+
+  MyByte   := $21                                    
+  MyData   := Nib.ShiftRightSE(Value,0,1)              ' Returns "02"
+
+___________________________________
+PUB  ShiftLeftSE(Value, Start, End)
+
+  Returns Value after shifting left one nibble from positions Start (0 - 7) to End (0 - 7) 
+  Shift zero into the Start nibble position
+  Caution: No range checking! Start and End range must be appropriate for the long, word or byte Value
+
+  MyLong   := $76543210                                
+  MyData   := Nib.ShiftLeftSE(Value,3,5)               ' Returns "76430210"
+
+  MyWord   := $A210                                    
+  MyData   := Nib.ShiftLeftSE(Value,2,3)               ' Returns "2010"
+
+  MyByte   := $21                                     
+  MyData   := Nib.ShiftLeftSE(Value,0,1)               ' Returns "10"
+
+_____________________________________
+PUB  RotateRightSE(Value, Start, End)
+
+  Returns Value after rotating right one nibble from positions Start (0 - 7) to End (0 - 7)
+  Caution: No range checking! Start and End range must be appropriate for the long, word or byte Value
+                                                    
+  MyLong   := $76543210                               
+  MyData   := Nib.RotateRightSE(Value,3,5)             ' Returns "76354210"
+                                                    
+  MyWord   := $A210                                   
+  MyData   := Nib.RotateRightSE(Value,2,3)             ' Returns "2A10"
+ 
+  MyByte   := $21                                     
+  MyData   := Nib.RotateRightSE(Value,0,1)             ' Returns "12"
+
+____________________________________
+PUB  RotateLeftSE(Value, Start, End)
+
+  Returns Value after rotating left one nibble from positions Start (0 - 7) to End (0 - 7) 
+  Caution: No range checking! Start and End range must be appropriate for the long, word or byte Value
+
+  MyLong   := $76543210                               
+  MyData   := Nib.RotateLeftSE(Value,3,5)              ' Returns "76435210"
+
+  MyWord   := $A210                                   
+  MyData   := Nib.RotateLeftSE(Value,2,3)              ' Returns "2A10"
+
+  MyByte   := $21                                    
+  MyData   := Nib.RotateLeftSE(Value,0,1)              ' Returns "12" [Same result as RotateRightSE(Value,0,1)]
+
+____________________________
+PUB  FillLong(Value, Nibble)
+
+  Returns Value after filling long Value with Nibble
+
+  MyLong   := $76543210                               
+  MyData   := Nib.Fill(Value,5)                        ' Returns "55555555"
+
+____________________________
+PUB  FillWord(Value, Nibble)
+
+  Returns Value after filling word Value with Nibble
+
+  MyWord   := $A210                               
+  MyData   := Nib.Fill(Value,5)                        ' Returns "5555"
+
+____________________________
+PUB  FillByte(Value, Nibble)
+
+  Returns Value after filling byte Value with Nibble
+
+  MyByte   := $21                               
+  MyData   := Nib.Fill(Value,5)                        ' Returns "55"
+
+______________________________________
+PUB  FillSE(Value, Start, End, Nibble)
+
+  Returns Value after filling byte Value with Nibble
+  Caution: No range checking! Start and End range must be appropriate for the long, word or byte Value
+
+  MyByte   := $21                               
+  MyData   := Nib.Fill(Value,5)                        ' Returns "55"
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                  ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ë 
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareë
+ëis furnished to do so, subject to the following conditions:                                                                   ë
+ë                                                                                                                              ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.ë
+ë                                                                                                                              ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

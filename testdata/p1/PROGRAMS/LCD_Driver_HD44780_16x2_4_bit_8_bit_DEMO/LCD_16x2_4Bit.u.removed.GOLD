@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+Timing.Pause10us
+Timing.Pause1s
+Timing.MarkSync10us
+Timing.WaitSync
+LCD_16x2_4Bit.MOVE
+LCD_16x2_4Bit.STR
+LCD_16x2_4Bit.DEC
+LCD_16x2_4Bit.HEX
+LCD_16x2_4Bit.BIN
+LCD_16x2_4Bit.CHAR
+---------------
+   10 methods removed
+    0 objects removed
+  316 bytes saved
+--------------------------

@@ -1,0 +1,8 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, output_pin, 0
+PUB, Setup, 0, 0
+PARAM, Set_LED, Pin, 1, 0
+PUB, Set_LED, 1, 1
+PARAM, str_to_dec, str, 2, 0
+PUB, str_to_dec, 2, 1

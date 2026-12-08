@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Register is not allowed here
+Line:
+  a = par
+Offending Item: par

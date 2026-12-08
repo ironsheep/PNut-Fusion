@@ -1,0 +1,53 @@
+Unused Method Elimination:
+Unused Methods:
+PCF8583.Finalize
+PCF8583.SetControlReg
+PCF8583.GetControlReg
+PCF8583.StopClock
+PCF8583.RunClock
+PCF8583.MaskOutputs
+PCF8583.NoMaskOutputs
+PCF8583.LatchCount
+PCF8583.UnlatchCount
+PCF8583.GetAlarmReg
+PCF8583.SetAlarmReg
+PCF8583.GetRunningSecs
+PCF8583.GetRunningMins
+PCF8583.GetRunningHrs
+PCF8583.GetRunningDays
+PCF8583.GetFullTime
+PCF8583.GetFullTimeTwelve
+PCF8583.GetFullDate
+PCF8583.GetSeconds
+PCF8583.GetMinutes
+PCF8583.GetHours
+PCF8583.GetHoursTwelve
+PCF8583.GetAMPM
+PCF8583.GetDOW
+PCF8583.GetDate
+PCF8583.GetMonth
+PCF8583.GetYearRaw
+PCF8583.GetYear
+PCF8583.GetFreeRam
+PCF8583.BurstGetFreeRam
+PCF8583.SetSeconds
+PCF8583.SetMinutes
+PCF8583.SetHours
+PCF8583.SetDOW
+PCF8583.SetDate
+PCF8583.SetMonth
+PCF8583.SetYear
+PCF8583.SetYearRaw
+PCF8583.CorrectYear
+PCF8583.SetFreeRam
+PCF8583.BCDToNumber
+PCF8583.NumberToBCD
+PCF8583.BurstRead
+PCF8583.SetRAM
+PCF8583.GetRAM
+PCF8583.ReceivePacket
+---------------
+   46 methods removed
+    0 objects removed
+ 1620 bytes saved
+--------------------------

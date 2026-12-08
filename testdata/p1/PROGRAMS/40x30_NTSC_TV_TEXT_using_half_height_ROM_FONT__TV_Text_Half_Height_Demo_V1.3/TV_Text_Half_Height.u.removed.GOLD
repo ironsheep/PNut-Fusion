@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+TV_Text_Half_Height.stop
+TV_Text_Half_Height.str
+TV_Text_Half_Height.dec
+TV_Text_Half_Height.hex
+TV_Text_Half_Height.bin
+TV_Text_Half_Height.ink
+TV_Text_Half_Height.inkblock
+TV_Text_Half_Height.setcolour
+TV_Text_Half_Height.VSync
+---------------
+    9 methods removed
+    0 objects removed
+  268 bytes saved
+--------------------------

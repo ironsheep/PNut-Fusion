@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+74HC595_MultiPWM.SetTimes
+74HC595_MultiPWM.GetTimes
+Simple_Serial.rx
+Simple_Numbers.dec
+Simple_Numbers.decf
+Simple_Numbers.decx
+Simple_Numbers.hex
+Simple_Numbers.ihex
+Simple_Numbers.ibin
+Simple_Numbers.decstr
+Simple_Numbers.hexstr
+---------------
+   11 methods removed
+    0 objects removed
+  464 bytes saved
+--------------------------

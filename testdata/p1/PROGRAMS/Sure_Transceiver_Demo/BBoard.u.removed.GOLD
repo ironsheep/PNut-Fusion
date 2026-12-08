@@ -1,0 +1,35 @@
+Unused Method Elimination:
+Unused Methods:
+FourPortSerial.getCogID
+FourPortSerial.rxflush
+FourPortSerial.txflush
+FourPortSerial.str
+FourPortSerial.strln
+FourPortSerial.dec
+FourPortSerial.decf
+FourPortSerial.decx
+FourPortSerial.decl
+FourPortSerial.hex
+FourPortSerial.ihex
+FourPortSerial.bin
+FourPortSerial.padchar
+FourPortSerial.ibin
+FourPortSerial.putc
+FourPortSerial.newline
+FourPortSerial.cls
+FourPortSerial.getc
+MyLed1.AllOn
+MyLed1.FlashAll
+MyLed1.OneOn
+MyLed1.OneOff
+MyLed1.ToggleOne
+MyLed1.FlashOne
+MyLed1.ShiftR
+MyLed1.ShiftL
+MyLed1.Alt1001
+MyLed1.Alt1100
+---------------
+   28 methods removed
+    0 objects removed
+ 1076 bytes saved
+--------------------------

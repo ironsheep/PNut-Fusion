@@ -1,0 +1,37 @@
+Unused Method Elimination:
+Unused Methods:
+SDM_graphics_XOR_025.setup
+SDM_graphics_XOR_025.clear
+SDM_graphics_XOR_025.copy
+SDM_graphics_XOR_025.color
+SDM_graphics_XOR_025.width
+SDM_graphics_XOR_025.colorwidth
+SDM_graphics_XOR_025.plot
+SDM_graphics_XOR_025.line
+SDM_graphics_XOR_025.arc
+SDM_graphics_XOR_025.vec
+SDM_graphics_XOR_025.vecarc
+SDM_graphics_XOR_025.pix
+SDM_graphics_XOR_025.pixarc
+SDM_graphics_XOR_025.text
+SDM_graphics_XOR_025.textarc
+SDM_graphics_XOR_025.textmode
+SDM_graphics_XOR_025.setFont
+SDM_graphics_XOR_025.box
+SDM_graphics_XOR_025.boxXOR
+SDM_graphics_XOR_025.quad
+SDM_graphics_XOR_025.tri
+SDM_graphics_XOR_025.finish
+SDM_graphics_XOR_025.setXOR
+SDM_graphics_XOR_025.setOverWrite
+SDM_graphics_XOR_025.setFontPtr
+SDM_graphics_XOR_025.drawGlyph
+SDM_graphics_XOR_025.pixelColor
+SDM_graphics_XOR_025.fill
+SDM_graphics_XOR_025.justify
+SDM_graphics_XOR_025.setcommand
+---------------
+   30 methods removed
+    0 objects removed
+ 1152 bytes saved
+--------------------------

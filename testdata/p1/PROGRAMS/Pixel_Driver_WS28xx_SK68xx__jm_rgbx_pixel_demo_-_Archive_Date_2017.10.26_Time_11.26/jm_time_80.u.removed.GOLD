@@ -1,0 +1,22 @@
+Unused Method Elimination:
+Unused Methods:
+jm_time_80.start
+jm_time_80.startx
+jm_time_80.set
+jm_time_80.set_secs
+jm_time_80.millis
+jm_time_80.seconds
+jm_time_80.adjust
+jm_time_80.adjust_secs
+jm_time_80.mark
+jm_time_80.sync_point
+jm_time_80.hold
+jm_time_80.release
+jm_time_80.on_hold
+jm_time_80.pause
+jm_time_80.pause_us
+---------------
+   15 methods removed
+    0 objects removed
+  236 bytes saved
+--------------------------

@@ -1,0 +1,4 @@
+top.spin(4:5) : error : OTHER must be last case
+Line:
+    1: x := 2
+Offending Item: 1

@@ -1,0 +1,28 @@
+CON, MSBPRE, 0
+CON, LSBPRE, 1
+CON, MSBPOST, 2
+CON, LSBPOST, 3
+CON, LSBFIRST, 4
+CON, MSBFIRST, 5
+CON, MASTER, 0
+CON, SLAVE, 1
+PARAM, start, _ClockDelay, 0, 0
+PARAM, start, _ClockState, 0, 1
+PUB, start, 0, 2
+PARAM, setMasterSlave, _MasterSlave, 1, 0
+PUB, setMasterSlave, 1, 1
+PARAM, SHIFTOUT, Dpin, 2, 0
+PARAM, SHIFTOUT, Cpin, 2, 1
+PARAM, SHIFTOUT, Mode, 2, 2
+PARAM, SHIFTOUT, Bits, 2, 3
+PARAM, SHIFTOUT, Value, 2, 4
+PUB, SHIFTOUT, 2, 5
+PARAM, SHIFTIN, Dpin, 3, 0
+PARAM, SHIFTIN, Cpin, 3, 1
+PARAM, SHIFTIN, Mode, 3, 2
+PARAM, SHIFTIN, Bits, 3, 3
+PUB, SHIFTIN, 3, 4
+PARAM, PostClock, _Cpin, 4, 0
+PUB, PostClock, 4, 1
+PARAM, PreClock, _Cpin, 5, 0
+PUB, PreClock, 5, 1

@@ -1,0 +1,52 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, RFID_Read, 1
+CON, RFID_Write, 2
+CON, RFID_Login, 3
+CON, RFID_SetPass, 4
+CON, RFID_Protect, 5
+CON, RFID_Reset, 6
+CON, RFID_ReadLegacy, 15
+CON, ADDR_Password, 0
+CON, ADDR_Protect, 1
+CON, ADDR_Control, 2
+CON, ADDR_Serial, 32
+CON, ADDR_DeviceID, 33
+CON, ERR_OK, 1
+CON, ERR_LIW, 2
+CON, ERR_NAK, 3
+CON, ERR_NAK_OLDPW, 4
+CON, ERR_NAK_NEWPW, 5
+CON, ERR_LIW_NEWPW, 6
+CON, ERR_PARITY, 7
+PARAM, Start, RxPin, 0, 0
+PARAM, Start, TxPin, 0, 1
+PUB, Start, 0, 2
+PARAM, TryGetCardSerialNumber, StringBuffer, 1, 0
+PARAM, TryGetCardSerialNumber, TryCount, 1, 1
+PUB, TryGetCardSerialNumber, 1, 2
+PARAM, TryGetLegacyCardNumber, StringBuffer, 2, 0
+PARAM, TryGetLegacyCardNumber, TryCount, 2, 1
+PUB, TryGetLegacyCardNumber, 2, 2
+PARAM, TryCardLogin, PwdPtr, 3, 0
+PARAM, TryCardLogin, TryCount, 3, 1
+PUB, TryCardLogin, 3, 2
+PARAM, TryToReadCardData, StringBuffer, 4, 0
+PARAM, TryToReadCardData, BaseAddress, 4, 1
+PARAM, TryToReadCardData, CountToGet, 4, 2
+PARAM, TryToReadCardData, TryCount, 4, 3
+PUB, TryToReadCardData, 4, 4
+PARAM, TryToWriteDataToCard, AtAddress, 5, 0
+PARAM, TryToWriteDataToCard, DataToWrite, 5, 1
+PARAM, TryToWriteDataToCard, TryCount, 5, 2
+PUB, TryToWriteDataToCard, 5, 3
+PARAM, TrySetCardPassword, OldPwd, 6, 0
+PARAM, TrySetCardPassword, NewPwd, 6, 1
+PARAM, TrySetCardPassword, TryCount, 6, 2
+PUB, TrySetCardPassword, 6, 3
+PARAM, TryCardReset, TryCount, 7, 0
+PUB, TryCardReset, 7, 1
+PARAM, TryCardUnlock, TryCount, 8, 0
+PUB, TryCardUnlock, 8, 1
+PARAM, TryCardLock, TryCount, 9, 0
+PUB, TryCardLock, 9, 1

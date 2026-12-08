@@ -1,0 +1,19 @@
+CON, CMD_NONE1, 0
+CON, CMD_WRITE, 16
+CON, CMD_SHUTD, 32
+CON, CMD_NONE2, 48
+CON, POT_NONE, 0
+CON, POT_0, 1
+CON, POT_1, 2
+CON, POT_BOTH, 3
+CON, POT_MIN, 0
+CON, POT_MAX, 255
+PARAM, init, _CS, 0, 0
+PARAM, init, _SCK, 0, 1
+PARAM, init, _SI, 0, 2
+PUB, init, 0, 3
+PARAM, shutdown, pot, 1, 0
+PUB, shutdown, 1, 1
+PARAM, setpot, pot, 2, 0
+PARAM, setpot, value, 2, 1
+PUB, setpot, 2, 2

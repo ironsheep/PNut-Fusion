@@ -1,0 +1,139 @@
+Compiling...
+unistep_simple.spin
+Done.
+Program size is 220 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: COAST
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETSPEED
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SETMODE
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: UNISTEP
+TYPE: 4A   VALUE: 0000001C (00000000)   NAME: FULL
+TYPE: 4A   VALUE: 00000020 (00000004)   NAME: HALF
+TYPE: 4A   VALUE: 00000024 (00000008)   NAME: WAVE
+TYPE: 4A   VALUE: 00000028 (0000000c)   NAME: BASEPIN
+TYPE: 4A   VALUE: 0000002C (00000010)   NAME: MODE
+TYPE: 4A   VALUE: 00000030 (00000014)   NAME: TICKS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _BASEPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _MODE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _SPEED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STEPSPERSEC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STEPPATTERN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STEPS
+
+Distilled longs: 0
+
+OBJ bytes: 250
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 CC 00 CC 00 07 00 34 00 00 00 5C 00 00 00   ........4...\...
+0010- 74 00 00 00 7F 00 00 00 8C 00 04 00 9A 00 00 00   t...............
+0020- C9 36 C9 36 89 4C 26 13 48 12 48 12 00 00 00 00   .6.6.L&.H.H.....
+0030- 00 00 00 00 00 00 00 00 64 C5 28 C7 1C 68 D0 C5   ........d.(..h..
+0040- 2C 35 C0 6C F6 C5 30 C4 2C 37 23 E8 C4 28 C4 28   ,5.l..0.,7#..(.(
+0050- 37 21 EC 3E B4 C4 28 C4 28 37 21 EC 3E D6 1C 32   7!.>..(.(7!.>..2
+0060- C4 28 C4 28 37 21 EC 3E D4 18 C4 28 C4 28 37 21   .(.(7!.>...(.(7!
+0070- EC 3E D6 1C 35 C5 2C 32 C4 28 C4 28 37 21 EC 3E   .>..5.,2.(.(7!.>
+0080- D4 18 32 64 36 F9 0A 01 32 35 C0 64 F6 C5 30 32   ..2d6...25.d..02
+0090- 35 64 E4 37 00 E5 69 C7 1C 68 D0 C5 2C 32 64 E9   5d.7..i..h..,2d.
+00A0- 08 2C 64 35 FA 0A 07 37 01 C6 2C 40 04 0A 64 35   .,d5...7..,@..d5
+00B0- F9 0A 05 37 01 C6 2C 41 C4 2C 37 23 E8 C4 28 C4   ...7..,A.,7#..(.
+00C0- 28 37 21 EC 3E B4 C4 30 3F 91 EC 23 09 54 32 00   (7!.>..0?..#.T2.
+00D0- FA 49 4E 49 54 03 53 54 4F 50 00 43 4F 41 53 54   .INIT.STOP.COAST
+00E0- 00 53 45 54 53 50 45 45 44 01 53 45 54 4D 4F 44   .SETSPEED.SETMOD
+00F0- 45 01 55 4E 49 53 54 45 50 01                     E.UNISTEP.
+ unistep_simple.spin
+Ÿ———
+‘ Unipolar 5-wire stepper motor driver v1.0‘ BR          ‘ (C)2018           ‘  14 Oct 2018  ‘
+•–––”
+‘                                                                                            ‘
+‘ A simple 5-wire 4-pole unipolar stepper motor driver.                                      ‘
+‘                                                                                            ‘
+‘ Notes:                                                                                     ‘
+‘ This object is set up to drive these cheap $3 Erco ebay steppers (28BYJ48 5V):            ‘
+‘    https://forums.parallax.com/discussion/141149/3-stepper-motor-board                     ‘
+‘ Only supports constant speed moves.                                                       ‘
+‘                                                                                            ‘
+‘ See end of file for terms of use.                                                          ‘
+œ
+DEVICE PINOUT & REFERENCE CIRCUIT
+
+cheap ebay 5V 28BYJ48 stepper motors with ULN2003 driver board
+                      Ÿ               
+          basepin   ©ª‘IN1     Ÿ   ¦¨ ‘©ª to motor  
+          basepin+1 ©ª‘IN2     ‘U‘      ‘©ª to motor        
+          basepin+2 ©ª‘IN3     ‘L‘   ¦¨ ‘©ª to motor        
+          basepin+3 ©ª‘IN4     ‘N‘      ‘©ª to motor        
+      no connection ©ª‘IN5     œ   ¦¨ ‘©ª to motor        
+      no connection ©ª‘IN6       j1     ‘©ª     
+      no connection ©ª‘IN7    -  ¦¨ ‘©ª         
+                      œ      
+                             
+                          GND 5V        j1 = jumper across pins for flyback diode
+
+Object "unistep_simple" Interface:
+
+PUB  init(_basePin, _mode, _speed)
+PUB  stop
+PUB  coast
+PUB  SetSpeed(stepsPerSec)
+PUB  SetMode(stepPattern)
+PUB  UniStep(steps)
+
+Program:  51 Longs
+Variable: 0 Longs
+
+__________________________________
+PUB  init(_basePin, _mode, _speed)
+
+initialize unipolar stepper motor driver
+basePin = block of 4 contiguous pins, lowest pin # is base
+mode = stepper waveform to use (full=0, half=1, wave=2)
+speed = step speed, steps/sec
+
+_________
+PUB  stop
+
+release stepper motor pins
+
+__________
+PUB  coast
+
+de-energize stepper motor coils
+
+__________________________
+PUB  SetSpeed(stepsPerSec)
+
+set stepper motor speed, StepsPerSec; 0 or negative numbers are ignored
+
+_________________________
+PUB  SetMode(stepPattern)
+
+set step mode (full=0, half=1, wave=2)
+
+___________________
+PUB  UniStep(steps)
+
+move stepper at a uniform speed for the specified number of steps
+steps = number of steps to take (use steps < 0 for reverse)
+Ÿ
+‘                                     TERMS OF USE: MIT License                                       ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and    ‘
+‘associated documentation files (the "Software"), to deal in the Software without restriction,        ‘
+‘including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,‘
+‘and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,‘
+‘subject to the following conditions:                                                                 ‘
+‘                                                                                                     ‘                        ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial ‘
+‘portions of the Software.                                                                            ‘
+‘                                                                                                     ‘                        ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT‘
+‘LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  ‘
+‘IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER         ‘
+‘LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION‘
+‘WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                      ‘
+œ

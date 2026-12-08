@@ -1,0 +1,38 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, DO, 0
+CON, CLK, 1
+CON, DI, 2
+CON, CLS, 3
+CON, TrialLength, 10000
+CON, CS_Start, 1000
+CON, CS_Stop, 3000
+CON, US_Start, 2000
+CON, US_Stop, 3000
+CON, Trials, 10
+CON, ConsecutiveLimit, 5
+CON, ResponsePin, 6
+CON, USPin, 23
+CON, CSPlusPin, 22
+CON, CSMinusPin, 21
+CON, HouseLightPin, 16
+CON, DiagnosticLEDPin, 17
+CON, Off, 0
+CON, Onset, 1
+CON, On, 2
+CON, Offset, 3
+CON, OutOn, 1
+CON, OutOff, 3
+PUB, Main, 0, 0
+PUB, SetVariables, 1, 0
+PUB, Contingencies, 2, 0
+PUB, SelectTrialType, 3, 0
+PUB, CSPlusPresentation, 4, 0
+PUB, CSMinusPresentation, 5, 0
+PUB, USPresentation, 6, 0
+PUB, StartCSPlus, 7, 0
+PUB, StopCSPlus, 8, 0
+PUB, StartCSMinus, 9, 0
+PUB, StopCSMinus, 10, 0
+PUB, StartUS, 11, 0
+PUB, StopUS, 12, 0

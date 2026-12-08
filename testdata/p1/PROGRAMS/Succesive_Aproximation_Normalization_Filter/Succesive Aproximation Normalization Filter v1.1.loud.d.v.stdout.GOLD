@@ -1,0 +1,77 @@
+Compiling...
+Succesive Aproximation Normalization Filter v1.1.spin
+Done.
+Program size is 188 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: ASM
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: SPIN
+TYPE: 4A   VALUE: 00000010 (00000000)   NAME: PASM
+TYPE: 4A   VALUE: 00000038 (00000028)   NAME: LOOP
+TYPE: 4A   VALUE: 00000064 (00000054)   NAME: PDATA
+TYPE: 4A   VALUE: 00000068 (00000058)   NAME: PRESOLUTION
+TYPE: 4A   VALUE: 0000006C (0000005c)   NAME: PREFLOW
+TYPE: 4A   VALUE: 00000070 (00000060)   NAME: PREFHIGH
+TYPE: 4A   VALUE: 00000074 (00000064)   NAME: PREFMID
+TYPE: 4A   VALUE: 00000078 (00000068)   NAME: PTEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATAADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _DATA
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _BITRESOLUTION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _REFLOW
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _REFHIGH
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: REFMID
+
+Distilled longs: 0
+
+OBJ bytes: 191
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 AC 00 AC 00 04 00 7C 00 00 00 7D 00 00 00   ........|...}...
+0010- 83 00 08 00 F0 35 BC A0 1A 2A BC 08 04 34 FC 80   .....5...*...4..
+0020- 1A 2C BC 08 04 34 FC 80 1A 2E BC 08 04 34 FC 80   .,...4.......4..
+0030- 1A 30 BC 08 04 34 FC 80 00 34 FC A0 18 32 BC A0   .0...4...4...2..
+0040- 17 32 BC 80 01 32 FC 28 15 32 3C 85 19 2E B0 A0   .2...2.(.2<.....
+0050- 19 30 8C A0 01 34 FC 34 0A 2C FC E4 F0 35 3C 08   .0...4.4.,...5<.
+0060- 01 34 FC 0C 03 34 7C 0C 00 00 00 00 00 00 00 00   .4...4|.........
+0070- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0080- 32 34 C7 10 64 2C 32 35 75 68 08 1F 70 79 6C 7A   24..d,25uh..pylz
+0090- 4C 36 7A 42 64 78 FA 0A 0A 78 6D 74 36 E3 36 EC   L6zBdx...xmt6.6.
+00A0- 75 04 06 78 71 74 36 E3 75 09 61 74 61 32 00 00   u..xqt6.u.ata2..
+00B0- 89 53 54 4F 50 00 41 53 4D 01 53 50 49 4E 04      .STOP.ASM.SPIN.
+Object "Succesive Aproximation Normalization Filter v1.1" Interface:
+
+PUB  STOP
+PUB  Asm(DataAddress)
+PUB  Spin(_Data, _BitResolution, _RefLOW, _RefHIGH)
+
+Program:  43 Longs
+Variable: 0 Longs
+
+_________
+PUB  STOP
+
+
+_____________________
+PUB  Asm(DataAddress)
+
+
+___________________________________________________
+PUB  Spin(_Data, _BitResolution, _RefLOW, _RefHIGH)
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

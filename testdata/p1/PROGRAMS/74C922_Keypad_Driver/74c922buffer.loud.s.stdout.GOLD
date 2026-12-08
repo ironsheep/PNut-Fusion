@@ -1,0 +1,9 @@
+PARAM, init, OEpin, 0, 0
+PARAM, init, DApin, 0, 1
+PARAM, init, Keypin0, 0, 2
+PARAM, init, Keypin3, 0, 3
+PUB, init, 0, 4
+PUB, ReadBuffer, 1, 0
+PUB, Read, 2, 0
+PUB, ReadSize, 3, 0
+PUB, ClearBuffer, 4, 0

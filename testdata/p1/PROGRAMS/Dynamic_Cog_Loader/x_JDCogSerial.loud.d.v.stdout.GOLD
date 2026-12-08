@@ -1,0 +1,197 @@
+Compiling...
+x_JDCogSerial.spin
+|-x_Loader.spin
+|-x_Config.spin
+Done.
+Program size is 620 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: RXFLUSH
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: RXCHECK
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: RXTIME
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: RX
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: CRLF
+TYPE: 4F   VALUE: 0000000B (00000000)   NAME: EE
+TYPE: 4F   VALUE: 0000010C (00000000)   NAME: CFG
+TYPE: 51   VALUE: 000000A0 (00000000)   NAME: EEPROM
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000202 (00000000)   NAME: LOADCOG
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: SETEEADDRESS
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000205 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: WRITE
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: READ
+TYPE: 50   VALUE: 00000008 (00000000)   NAME: GETACK
+TYPE: 51   VALUE: 00008800 (00000000)   NAME: JDCOGSERIAL
+TYPE: 50   VALUE: 00000001 (00000000)   NAME: INIT
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: RX1_BUF
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: TX1_BUF
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: RX1_MASK
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: TX1_MASK
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: BAUD1_TICKS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BAUDRATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+
+Distilled longs: 0
+
+OBJ bytes: 662
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 18 00 5C 02 FC 00 0B 02 34 00 00 00 55 00 00 00   ..\.....4...U...
+0010- 5E 00 00 00 68 00 00 00 72 00 04 00 8F 00 00 00   ^...h...r.......
+0020- 9B 00 00 00 A5 00 00 00 B2 00 04 00 F0 00 00 00   ................
+0030- FC 00 18 00 50 02 18 00 01 05 02 34 45 34 49 64   ....P......4E4Id
+0040- 4D 68 51 35 C0 6C F6 55 00 39 88 00 47 06 0B 02   MhQ5.l.U.9..G...
+0050- 36 EC 41 40 0A 02 47 61 32 40 0A 05 42 98 36 ED   6.A@..Ga2@..B.6.
+0060- 21 32 00 05 04 35 F9 0B 02 04 77 32 44 62 80 35   !2...5....w2Db.5
+0070- FE 0A 02 34 45 32 3F 91 69 00 05 04 62 80 35 FE   ...4E2?.i...b.5.
+0080- 3F 91 68 ED 35 C0 39 03 E8 F6 F6 64 FA F2 0B 02   ?.h.5.9....d....
+0090- 04 67 32 44 62 80 35 F9 0A 02 04 77 34 45 32 48   .g2Db.5....w4E2H
+00A0- 35 FE 0A 02 04 79 64 49 32 64 16 08 08 01 66 AE   5....ydI2d....f.
+00B0- 80 05 07 09 78 32 64 35 F9 0A 07 66 46 01 38 2D   ....x2d5...fF.8-
+00C0- 05 07 3B 3B 9A CA 00 69 38 0A 08 27 64 68 FE 0A   ..;;...i8..'dh..
+00D0- 10 01 64 68 F6 38 30 EC 05 07 68 66 57 62 1C 04   ..dh.80...hfWb..
+00E0- 0C 60 68 36 FC F2 0A 05 01 38 30 05 07 38 0A 6A   .`h6.....80..8.j
+00F0- 56 09 59 32 01 38 0D 05 07 01 38 0A 05 07 32 00   V.Y2.8....8...2.
+0100- 54 01 09 00 30 00 00 00 3A 00 04 00 74 00 04 00   T...0...:...t...
+0110- 92 00 00 00 A7 00 04 00 CD 00 04 00 F1 00 00 00   ................
+0120- 30 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00   0...............
+0130- 64 C5 28 68 C5 24 6C C5 2C 32 34 61 C4 2C 00 64   d.(h.$l.,24a.,.d
+0140- 05 03 F0 FF 0A 01 32 00 38 A0 36 05 05 FF 0A 01   ......2.8.6.....
+0150- 32 C4 2C 6D 39 07 BF 08 0A 00 36 05 07 6E AE 35   2.,m9.....6..n.5
+0160- 91 09 76 00 35 05 07 6C 35 91 01 05 04 34 C4 2C   ..v.5..l5....4.,
+0170- 68 28 61 32 00 38 A0 35 05 05 FF 0A 01 32 01 64   h(a2.8.5.....2.d
+0180- 37 02 E2 37 27 E8 05 06 01 64 37 27 E8 05 06 36   7..7'....d7'...6
+0190- 61 32 C4 28 3D D4 1C C4 24 3D D4 1C C4 24 3D D6   a2.(=...$=...$=.
+01A0- 18 C4 28 3D D6 18 32 C4 28 3D D4 1C C4 24 3D D4   ..(=..2.(=...$=.
+01B0- 1C C4 28 3D D6 1C C4 24 3D D6 1C C4 24 3D D4 18   ..(=...$=...$=..
+01C0- C4 28 3D D4 18 00 64 68 EC 05 06 61 32 64 37 02   .(=...dh...a2d7.
+01D0- EF 69 37 02 08 16 68 36 E8 C4 24 3D B4 C4 28 3D   .i7...h6..$=..(=
+01E0- D4 1C C4 28 3D D4 18 36 6A 42 09 6A 00 05 08 61   ...(=..6jB.j...a
+01F0- 32 C4 24 3D D6 18 35 61 37 02 08 15 C4 28 3D D4   2.$=..5a7....(=.
+0200- 1C 60 36 E3 C4 24 3D 92 EA 61 C4 28 3D D4 18 09   .`6..$=..a.(=...
+0210- 6B C4 24 3D D6 1C 64 0A 07 C4 24 3D D4 18 04 05   k.$=..d...$=....
+0220- C4 24 3D D4 1C C4 28 3D D4 1C C4 28 3D D4 18 32   .$=...(=...(=..2
+0230- C4 24 3D D6 18 C4 28 3D D4 1C C4 24 3D 92 61 C4   .$=...(=...$=.a.
+0240- 28 3D D4 18 C4 24 3D D6 1C C4 24 3D D4 18 62 5F   (=...$=...$=..b_
+0250- 32 00 00 00 0C 00 02 00 08 00 00 00 32 00 00 00   2...........2...
+0260- F8 53 54 41 52 54 03 53 54 4F 50 00 52 58 46 4C   .START.STOP.RXFL
+0270- 55 53 48 00 52 58 43 48 45 43 4B 00 52 58 54 49   USH.RXCHECK.RXTI
+0280- 4D 45 01 52 58 00 54 58 01 53 54 52 01 44 45 43   ME.RX.TX.STR.DEC
+0290- 01 43 52 4C 46 00                                 .CRLF.
+JDCogSerial.spin :
+Ÿ
+‘   Copyright (c) 2009 Carl Jacobs   ‘
+‘ (See end of file for terms of use) ‘
+œ
+
+Object "x_JDCogSerial" Interface:
+
+PUB  Start(rxpin, txpin, baudrate) : 
+PUB  Stop
+PUB  rxflush
+PUB  rxcheck : 
+PUB  rxtime(ms) : 
+PUB  rx : 
+PUB  tx(txbyte)
+PUB  str(stringptr)
+PUB  dec(value)
+PUB  CrLf
+
+Program:  151 Longs
+Variable: 6 Longs
+
+_____________________________________
+PUB  Start(rxpin, txpin, baudrate) : 
+
+  Ÿ
+  ‘Purpose:                                                             ‘
+  ‘  Start a single port serial driver - uses a single cog.             ‘
+  •”           
+  ‘Inputs:                                                              ‘
+  ‘  rxpin and txpin are passed in as pin masks. The transmitter        ‘
+  ‘    may be disabled by passing in a mask of 0. The receiver may be   ‘
+  ‘    disabled by simply ignoring it.                                  ‘
+  ‘  baudrate etc Is passed in as the desired baudrate. The transmit    ‘
+  ‘    / receive pair operate at the same baudrate.                     ‘
+  •”           
+  ‘Output:                                                              ‘
+  ‘  Returns the address of the shared memory space if a cog was        ‘
+  ‘  successfully started, or 0 if no cog available.                    ‘
+  œ
+
+_________
+PUB  Stop
+
+ Stop serial driver - frees the cog that was used 
+____________
+PUB  rxflush
+
+
+_______________
+PUB  rxcheck : 
+
+
+__________________
+PUB  rxtime(ms) : 
+
+
+__________
+PUB  rx : 
+
+
+_______________
+PUB  tx(txbyte)
+
+
+___________________
+PUB  str(stringptr)
+
+
+_______________
+PUB  dec(value)
+
+  Print a decimal number
+
+_________
+PUB  CrLf
+
+  Send a carriage return linefeed combination.
+ 
+                Terms of use: MIT License                                   
+  
+   Permission is hereby granted, free of charge, to any person obtaining a  
+  copy of this software and associated documentation files (the "Software"),
+  to deal in the Software without restriction, including without limitation 
+  the rights to use, copy, modify, merge, publish, distribute, sublicense,  
+    and/or sell copies of the Software, and to permit persons to whom the   
+    Software is furnished to do so, subject to the following conditions:    
+                                                                            
+   The above copyright notice and this permission notice shall be included  
+           in all copies or substantial portions of the Software.           
+                                                                            
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,  
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER   
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING   
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER     
+                       DEALINGS IN THE SOFTWARE.                            
+  

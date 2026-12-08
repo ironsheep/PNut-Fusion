@@ -1,0 +1,4 @@
+top.spin(5:7) : error : Undefined symbol
+Line:
+  v = _X
+Offending Item: _X

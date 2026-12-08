@@ -1,0 +1,11 @@
+Unused Method Elimination:
+Unused Methods:
+Ser1Mb.RxBufAddr
+Ser1Mb.RxBufEndAddr
+Ser1Mb.RxBufWritePosAddr
+Ser1Mb.RxBufReadPosAddr
+---------------
+    4 methods removed
+    0 objects removed
+   32 bytes saved
+--------------------------

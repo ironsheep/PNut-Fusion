@@ -1,0 +1,3 @@
+PARAM, initialize, input, 0, 0
+PUB, initialize, 0, 1
+PUB, read, 1, 0

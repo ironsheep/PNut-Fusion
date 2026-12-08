@@ -1,0 +1,4 @@
+top.spin(5:9) : error : Expected a unique name, BYTE, WORD, LONG, or assembly instruction
+Line:
+x       * 2
+Offending Item: *

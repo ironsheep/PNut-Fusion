@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+PushButton.DrawText
+PushButton.IsIn
+PushButton.SetText
+PushButton.set_gzidx
+PushButton.get_gzidx
+---------------
+    5 methods removed
+    0 objects removed
+  136 bytes saved
+--------------------------

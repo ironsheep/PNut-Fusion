@@ -1,0 +1,7 @@
+CON, esc, 27
+CON, cr, 13
+CON, lf, 10
+CON, eos, 255
+CON, eog, 255
+CON, space, 32
+PUB, main, 0, 0

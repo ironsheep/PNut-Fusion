@@ -1,0 +1,338 @@
+Compiling...
+PS2Controller.spin
+Done.
+Program size is 524 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: SETCONTROL
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETCONTROL
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETLENGTH
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: GETLENGTH
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: SETCOMMANDBYTES
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: SETCOMMANDBYTE
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: GETRESPONSEBYTE
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: GETPARAMPOINTER
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: EXECUTEANDWAIT
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: STARTPOLLING
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: STOPPOLLING
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: CONTROL
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: LENGTH
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: INBUFFER
+TYPE: 45   VALUE: 00000020 (00000000)   NAME: OUTBUFFER
+TYPE: 4A   VALUE: 00000034 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000048 (00000014)   NAME: MAIN
+TYPE: 4A   VALUE: 00000060 (0000002c)   NAME: DOHALT
+TYPE: 4A   VALUE: 0000006C (00000038)   NAME: DOREADWRITE
+TYPE: 4A   VALUE: 00000074 (00000040)   NAME: DOLOOP
+TYPE: 4A   VALUE: 00000088 (00000054)   NAME: READWRITEBYTES
+TYPE: 4A   VALUE: 000000A4 (00000070)   NAME: ALLBYTES
+TYPE: 4A   VALUE: 000000CC (00000098)   NAME: READWRITEBYTES_RET
+TYPE: 4A   VALUE: 000000D0 (0000009c)   NAME: READWRITEBYTE
+TYPE: 4A   VALUE: 000000D4 (000000a0)   NAME: ALLBITS	
+TYPE: 4A   VALUE: 00000110 (000000dc)   NAME: READWRITEBYTE_RET
+TYPE: 4A   VALUE: 00000114 (000000e0)   NAME: T1
+TYPE: 4A   VALUE: 00000118 (000000e4)   NAME: T2
+TYPE: 4A   VALUE: 0000011C (000000e8)   NAME: T3
+TYPE: 4A   VALUE: 00000120 (000000ec)   NAME: TX_DATA
+TYPE: 4A   VALUE: 00000124 (000000f0)   NAME: RX_DATA
+TYPE: 4A   VALUE: 00000128 (000000f4)   NAME: PTRIN
+TYPE: 4A   VALUE: 0000012C (000000f8)   NAME: PTROUT
+TYPE: 4A   VALUE: 00000130 (000000fc)   NAME: HALFCYCLETIME
+TYPE: 4A   VALUE: 00000134 (00000100)   NAME: TIMEBETWEENBYTES
+TYPE: 4A   VALUE: 00000138 (00000104)   NAME: TIMEBETWEENLOOPS
+TYPE: 4A   VALUE: 0000013C (00000108)   NAME: CMD_PTR
+TYPE: 4A   VALUE: 00000140 (0000010c)   NAME: LEN_PTR
+TYPE: 4A   VALUE: 00000144 (00000110)   NAME: IN_PTR
+TYPE: 4A   VALUE: 00000148 (00000114)   NAME: OUT_PTR
+TYPE: 4A   VALUE: 0000014C (00000118)   NAME: DAT_PIN
+TYPE: 4A   VALUE: 00000150 (0000011c)   NAME: CMD_PIN
+TYPE: 4A   VALUE: 00000154 (00000120)   NAME: SEL_PIN
+TYPE: 4A   VALUE: 00000158 (00000124)   NAME: CLK_PIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FIRSTPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLOCKFREQ
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: POLLFREQ
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CONTROLVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LENGTHVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INDEX
+
+Distilled longs: 0
+
+OBJ bytes: 664
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 48 00 FC 01 FC 01 0D 00 5C 01 00 00 B4 01 00 00   H.......\.......
+0010- B7 01 00 00 BA 01 00 00 BD 01 00 00 C0 01 04 00   ................
+0020- D4 01 00 00 D9 01 00 00 DE 01 00 00 E1 01 00 00   ................
+0030- EC 01 00 00 F0 01 00 00 49 E8 BF 68 48 E8 BF 68   ........I..hH..h
+0040- 47 EC BF A0 48 EC BF 68 49 EC BF 68 42 70 BC 0A   G...H..hI..hBp..
+0050- 05 00 68 5C 02 70 7C 86 0E 00 68 5C 03 70 7C 86   ..h\.p|...h\.p|.
+0060- 10 00 68 5C 00 70 FC A0 42 70 3C 08 05 00 7C 5C   ..h\.p..Bp<...|\
+0070- 15 4C FC 5C 0B 00 7C 5C 15 4C FC 5C 41 70 BC A0   .L.\..|\.L.\Ap..
+0080- F1 71 BC 80 00 70 FC F8 05 00 7C 5C 48 E8 BF 64   .q...p....|\H..d
+0090- 43 74 BC 08 44 7A BC A0 45 7C BC A0 40 70 BC A0   Ct..Dz..E|..@p..
+00A0- F1 71 BC 80 00 70 FC F8 3E 76 BC 00 27 6E FC 5C   .q...p..>v..'n.\
+00B0- 3D 78 3C 00 01 7C FC 80 01 7A FC 80 40 70 BC A0   =x<..|...z..@p..
+00C0- F1 71 BC 80 00 70 FC F8 1C 74 FC E4 48 E8 BF 68   .q...p...t..H..h
+00D0- 00 00 7C 5C 08 70 FC A0 01 76 7C 61 47 E8 BF 70   ..|\.p...v|aG..p
+00E0- 01 76 FC 20 49 E8 BF 64 F1 73 BC A0 3F 72 BC 80   .v. I..d.s..?r..
+00F0- 00 72 FC F8 49 E8 BF 68 F1 73 BC A0 3F 72 BC 80   .r..I..h.s..?r..
+0100- 00 72 FC F8 F2 8D 3C 61 01 78 FC 30 28 70 FC E4   .r....<a.x.0(p..
+0110- 18 78 FC 28 00 00 7C 5C 00 00 00 00 00 00 00 00   .x.(..|\........
+0120- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0130- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0140- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0150- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0160- 36 64 E3 C5 81 4C 36 64 36 EC E3 C5 81 50 36 64   6d...L6d6....P6d
+0170- 37 00 EC E3 C5 81 54 36 64 37 21 EC E3 C5 81 58   7.....T6d7!....X
+0180- 43 C5 81 3C 47 C5 81 40 8B 08 C5 81 44 8B 28 C5   C..<G..@....D.(.
+0190- 81 48 35 C0 68 F6 37 00 F6 C5 81 30 C4 81 30 37   .H5.h.7....0..07
+01A0- 00 F4 37 01 F4 C5 81 34 35 C0 6C F6 C5 81 38 35   ..7....45.l...85
+01B0- 41 34 C7 34 35 28 33 32 64 41 32 40 33 32 64 45   A4.45(32dA2@32dE
+01C0- 32 44 33 32 66 AE 80 45 35 69 66 AE 80 68 99 28   2D32f..E5if..h.(
+01D0- 35 44 36 ED 6A 02 73 32 64 68 99 28 32 64 98 08   5D6.j.s2dh.(2d..
+01E0- 33 32 43 33 32 37 00 41 40 35 FB 0A 02 04 79 32   32C327.A@5....y2
+01F0- 37 21 41 32 36 41 40 35 FB 0A 02 04 79 32 00 00   7!A26A@5....y2..
+0200- 1B 53 54 41 52 54 03 53 45 54 43 4F 4E 54 52 4F   .START.SETCONTRO
+0210- 4C 01 47 45 54 43 4F 4E 54 52 4F 4C 00 53 45 54   L.GETCONTROL.SET
+0220- 4C 45 4E 47 54 48 01 47 45 54 4C 45 4E 47 54 48   LENGTH.GETLENGTH
+0230- 00 53 45 54 43 4F 4D 4D 41 4E 44 42 59 54 45 53   .SETCOMMANDBYTES
+0240- 01 53 45 54 43 4F 4D 4D 41 4E 44 42 59 54 45 02   .SETCOMMANDBYTE.
+0250- 47 45 54 52 45 53 50 4F 4E 53 45 42 59 54 45 01   GETRESPONSEBYTE.
+0260- 47 45 54 50 41 52 41 4D 50 4F 49 4E 54 45 52 00   GETPARAMPOINTER.
+0270- 45 58 45 43 55 54 45 41 4E 44 57 41 49 54 00 53   EXECUTEANDWAIT.S
+0280- 54 41 52 54 50 4F 4C 4C 49 4E 47 00 53 54 4F 50   TARTPOLLING.STOP
+0290- 50 4F 4C 4C 49 4E 47 00                           POLLING.
+ PS2Controller 
+ by Chris Cantrell
+ Version 1.0 3/24/2011
+ Copyright (c) 2011 Chris Cantrell
+ See end of file for terms of use.
+  
+  ##### HARDWARE CONNECTION #####
+
+  Looking into controller's plug (the pins are visible).
+  The curved edge is at the bottom. Pins are numbered
+  left to right as shown here:
+      
+  Ÿž
+  ‘ 123 456 789 ‘
+   \___________/
+
+    
+            3.3V
+            
+           ¼ 10K  1K
+  1 DAT  š½¾ PN
+  2 CMD  ½¾ PN+1
+  3 VIB    1K
+  4 Ground
+  5 3.3V   1K
+  6 SEL  ½¾ PN+2
+  7 CLK  ½¾ PN+3
+  8 ---    1K
+  9 ACK
+
+  The controller is connected to the propeller port pins in order as shown above.
+  The driver assumes the signals are connected to consecutive pins in order.
+  Each pin uses a 1K in series, and the DAT line is pulled up to 3.3V through
+  a 10K resistor.
+
+  You can connect the VIB pin to a 9V source (down to 4V even). The vibration motors
+  draw a lot of current.
+
+  Lynxmotion sells a $5 breakout cable for the PS2 controller:
+  http://www.lynxmotion.com/p-73-ps2-controller-cable.aspx
+  
+  If this deep link has changed start at the lynxmotion top page and search in cables.
+
+  ##### SOFTWARE DRIVER #####
+
+  Most of the time you will want to run the driver in "polling" mode where it will automatically
+  read the controller values and write them to shared memory. But at startup you might want
+  to configure the controller (for instance, turn on analog mode) with a sequence of commands.
+
+  The driver allows you to write arbitrary multi-byte commands to the controller. Once configured
+  you can setup the polling command and have the driver continually send it. You may stop/start
+  polling mode as needed.
+
+  To setup a command you write the bytes of the command to the "outBuf". You also write the number
+  of bytes to "length". Then write the value 2 to the control parameter. The driver will handle
+  the write/read and set the control value to 0. You may then read the response bytes from "inBuf".
+
+  To start the polling you write the command bytes for the polling command to the "outBuf" along
+  with the "length". Then write the value 3 to the control parameter. The driver will continually
+  refresh the "inBuf" with the values from the controller.
+
+  To stop polling write the value 1 to the control parameter. When the driver has halted it will
+  change the control value to 0.
+  
+  Driver parameters:
+    long control        Controls the driver's actions
+    long length         Number of bytes to read/write                                       
+    byte inBuf[32]      Buffer to store incoming bytes   
+    byte outBuf[32]     Buffer containing command bytes
+
+  Control/status values:
+    0: Halted
+    1: Halt. Goes to 0 when halted.
+    2: Read/Write bytes. Goes to 0 when done.
+    3: Read/Write bytes in a loop. Remains 3
+
+  ##### FREQUENCIES AND COMMANDS #####
+
+  The official playstation 2 controllers can be clocked at 500KHz. The guitar-hero controller
+  will requires a much slower clock. 250KHz works fine.
+
+  There are lots of hobbyist pages on the web discussing the PS2 controller protocol. Most of
+  the information in this driver comes from:
+
+  http://store.curiousinventor.com/guides/ps2/
+
+  The above link also explains how to control the vibration motors in the Dual Shock controller.
+
+  ##### INPUT MAPPINGS #####
+
+  The 4th and 5th bytes returned by the $42 command contain the digital button bits, one per button.
+  The 6th and 7th bytes are the right stick horizontal and vertical analog values respectively.
+  The 8th and 9th bytes are the left stick horizontal and vertical analog values respectively.
+
+  On the GuitarHero controller the 9th byte is the whammy-bar analog value.
+
+  Some controllers can return pressure values (how hard the button is pressed) for the digital
+  inputs. See the web link above for details.
+
+  The digital inputs return 0 when pressed and 1 when NOT pressed.
+
+  In this table bit 0 is the least-significant and bit 7 is the most-significant.
+  The table shows the digital bit mappings for bytes 4 and 5 of the $42 response data.
+  The GuitarHero mappings are show in upper-case.
+  
+    4.0 Select    SELECT
+    4.1 L3
+    4.2 R3
+    4.3 Start     START
+    4.4 Up        STRUM_UP
+    4.5 Right
+    4.6 Down      STRUM_DOWN
+    4.7 Left      *ALWAYS PRESSED*
+    5.0 L2        STAR_POWER
+    5.1 R2        GREEN
+    5.2 L1
+    5.3 R1
+    5.4 Triangle  YELLOW
+    5.5 Circle    RED
+    5.6 X         BLUE
+    5.7 Square    ORANGE 
+  
+
+Object "PS2Controller" Interface:
+
+PUB  start(firstPin, clockFreq, pollFreq)
+PUB  setControl(controlVal)
+PUB  getControl
+PUB  setLength(lengthVal)
+PUB  getLength
+PUB  setCommandBytes(ptr)
+PUB  setCommandByte(value, index)
+PUB  getResponseByte(index)
+PUB  getParamPointer
+PUB  executeAndWait
+PUB  startPolling
+PUB  stopPolling
+
+Program:  127 Longs
+Variable: 18 Longs
+
+_________________________________________
+PUB  start(firstPin, clockFreq, pollFreq)
+
+ Start the driver cog.
+ @param firstPin the DAT pin (followed in order by CMD, SEL, and CLK pins)
+ @param clockFreq the data clock frequence to use
+
+___________________________
+PUB  setControl(controlVal)
+
+ Set the driver loop control value.
+ @param controlVal
+
+_______________
+PUB  getControl
+
+ Get the driver loop control value.
+ @return the control value
+
+_________________________
+PUB  setLength(lengthVal)
+
+ Set the send/receive byte length.
+ @param lengthVal
+
+______________
+PUB  getLength
+
+ Get the send/receive byte length.
+ @return the length
+
+_________________________
+PUB  setCommandBytes(ptr)
+
+ Set the command bytes (outgoing) from a given buffer.
+ The first byte of the buffer is the length of the data
+ @param ptr pointer to the data buffer to copy
+
+_________________________________
+PUB  setCommandByte(value, index)
+
+ Set a byte in the command (outgoing) buffer.
+ @param value
+ @param index
+
+___________________________
+PUB  getResponseByte(index)
+
+ Get a byte from the response (incoming) buffer.
+ @param index
+ @return the value from the buffer
+
+____________________
+PUB  getParamPointer
+
+ Get a pointer to the parameter block for full control.
+ @return pointer to the parameters
+
+___________________
+PUB  executeAndWait
+
+ Send the command buffer to the controller and wait for the driver to finish the I/O.
+
+_________________
+PUB  startPolling
+
+ Start the driver's polling loop.
+
+________________
+PUB  stopPolling
+
+ Stop the driver's polling loop and wait for it to go idle.
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

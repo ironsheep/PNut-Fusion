@@ -1,0 +1,7 @@
+CON, _CLKMODE, 264
+CON, _XINFREQ, 5000000
+CON, Vclk_p, 20
+CON, Vn_p, 19
+CON, Vo_p, 19
+CON, Vcs_p, 18
+PUB, Main, 0, 0

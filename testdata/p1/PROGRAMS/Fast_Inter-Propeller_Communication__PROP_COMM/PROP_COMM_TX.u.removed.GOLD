@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+PROP_COMM_TX.transmit
+PROP_COMM_TX.transmitwait
+PROP_COMM_TX.transmitwait_wd
+---------------
+    3 methods removed
+    0 objects removed
+   76 bytes saved
+--------------------------

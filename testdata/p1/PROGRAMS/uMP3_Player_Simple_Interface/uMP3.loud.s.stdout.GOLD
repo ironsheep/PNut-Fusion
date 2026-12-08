@@ -1,0 +1,13 @@
+PARAM, start, rxpin, 0, 0
+PARAM, start, txpin, 0, 1
+PARAM, start, baud, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PARAM, play, songptr, 2, 0
+PUB, play, 2, 1
+PARAM, status, statusptr, 3, 0
+PUB, status, 3, 1
+PARAM, setVol, volume, 4, 0
+PUB, setVol, 4, 1
+PUB, idle, 5, 0
+PUB, wait, 6, 0

@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+VocalTract.set_attenuation
+VocalTract.full
+VocalTract.empty
+VocalTract.aural_id
+StereoSpatializer.sample_ptr
+---------------
+    5 methods removed
+    0 objects removed
+   60 bytes saved
+--------------------------

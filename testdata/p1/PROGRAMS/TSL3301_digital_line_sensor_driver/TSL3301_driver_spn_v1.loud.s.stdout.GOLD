@@ -1,0 +1,13 @@
+CON, SDIN, 1
+CON, SDOUT, 0
+CON, SCLK, 2
+PUB, init, 0, 0
+PUB, reset, 1, 0
+PARAM, set_gains, offset, 2, 0
+PARAM, set_gains, GC, 2, 1
+PUB, set_gains, 2, 2
+PUB, start_int, 3, 0
+PUB, stop_int, 4, 0
+PUB, start_read, 5, 0
+PARAM, read_pix, data_ptr, 6, 0
+PUB, read_pix, 6, 1

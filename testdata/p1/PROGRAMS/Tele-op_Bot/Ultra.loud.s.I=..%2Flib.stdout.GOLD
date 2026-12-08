@@ -1,0 +1,7 @@
+CON, ACK, 0
+CON, NAK, 1
+CON, UltraAdd, 87
+PARAM, Init, sclPin, 0, 0
+PARAM, Init, sdaPin, 0, 1
+PUB, Init, 0, 2
+PUB, readSensor, 1, 0

@@ -1,0 +1,207 @@
+Compiling...
+PID1_1.spin
+Done.
+Program size is 252 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: PID_GETSP
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: PID_SETSP
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: PID_SETP
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: PID_SETI
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: PID_GETP
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: PID_GETI
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: PID_SETTUNINGS
+TYPE: 53   VALUE: 00000308 (00000004)   NAME: PID_SETOUTLIMITS
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: PID_GETSTATE
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: PID_SETSTATE
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: PID_GETINPUT
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: PID_GETOUTPUT
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: PID_GETERROR
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: PID_INIT
+TYPE: 53   VALUE: 0000010F (00000004)   NAME: PID_COMPUTE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: PID_AUTO
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PID_OUTMIN
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PID_OUTMAX
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: PID_OUTPUT
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: PID_INPUT
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: PID_LASTINPUT
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: PID_ITERM
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: PID_KI
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: PID_KP
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: PID_KD
+TYPE: 47   VALUE: 00000028 (00000000)   NAME: PID_ERROR
+TYPE: 47   VALUE: 0000002C (00000000)   NAME: PID_SP
+TYPE: 47   VALUE: 00000030 (00000000)   NAME: PID_DINPUT
+TYPE: 47   VALUE: 00000034 (00000000)   NAME: PID_OUTSCALE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VSP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VI
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VI
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: VD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VMIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VMAX
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: VSCALE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VINPUT
+
+Distilled longs: 0
+
+OBJ bytes: 416
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 38 00 EC 00 EC 00 10 00 40 00 00 00 44 00 00 00   8.......@...D...
+0010- 4D 00 00 00 51 00 00 00 54 00 00 00 58 00 00 00   M...Q...T...X...
+0020- 5B 00 00 00 72 00 00 00 85 00 00 00 88 00 00 00   [...r...........
+0030- 99 00 00 00 9C 00 00 00 9F 00 00 00 A3 00 00 00   ................
+0040- AE 00 00 00 C8 2C 33 32 64 35 FA 0A 03 64 C9 2C   .....,32d5...d.,
+0050- 32 64 C9 20 32 64 5D 32 C8 20 33 32 5C 33 32 64   2d. 2d]2. 32\32d
+0060- 35 F9 68 35 F9 F2 6C 35 F9 F2 FF 0A 08 64 C9 20   5.h5..l5.....d. 
+0070- 68 5D 6C C9 24 32 64 68 F9 0A 0A 64 45 68 49 48   h]l.$2dh...dEhIH
+0080- 4E 45 44 4E 44 6C C9 34 32 40 33 32 64 0A 0B 40   NEDNDl.42@32d..@
+0090- FF 0A 05 34 41 01 05 0E 04 02 35 41 32 50 33 32   ...4A.....5A2P32
+00A0- 4C 33 32 C8 28 33 32 50 55 4C 59 48 5A 45 44 5A   L32.(32PULYHZEDZ
+00B0- 44 32 64 51 40 0A 34 C8 2C 50 ED C9 28 5C C8 28   D2dQ@.4.,P..(\.(
+00C0- F4 5A 4C 48 5A 45 44 5A 44 50 54 ED C9 30 C8 20   .ZLHZEDZDPT..0. 
+00D0- C8 28 F4 58 EC C8 24 C8 30 F4 ED 4D 48 4E 45 44   .(.X..$.0..MHNED
+00E0- 4E 44 50 55 4C C8 34 F6 33 04 02 35 33 32 00 00   NDPUL.4.3..532..
+00F0- B3 50 49 44 5F 47 45 54 53 50 00 50 49 44 5F 53   .PID_GETSP.PID_S
+0100- 45 54 53 50 01 50 49 44 5F 53 45 54 50 01 50 49   ETSP.PID_SETP.PI
+0110- 44 5F 53 45 54 49 01 50 49 44 5F 47 45 54 50 00   D_SETI.PID_GETP.
+0120- 50 49 44 5F 47 45 54 49 00 50 49 44 5F 53 45 54   PID_GETI.PID_SET
+0130- 54 55 4E 49 4E 47 53 03 50 49 44 5F 53 45 54 4F   TUNINGS.PID_SETO
+0140- 55 54 4C 49 4D 49 54 53 03 50 49 44 5F 47 45 54   UTLIMITS.PID_GET
+0150- 53 54 41 54 45 00 50 49 44 5F 53 45 54 53 54 41   STATE.PID_SETSTA
+0160- 54 45 01 50 49 44 5F 47 45 54 49 4E 50 55 54 00   TE.PID_GETINPUT.
+0170- 50 49 44 5F 47 45 54 4F 55 54 50 55 54 00 50 49   PID_GETOUTPUT.PI
+0180- 44 5F 47 45 54 45 52 52 4F 52 00 50 49 44 5F 49   D_GETERROR.PID_I
+0190- 4E 49 54 00 50 49 44 5F 43 4F 4D 50 55 54 45 01   NIT.PID_COMPUTE.
+Ÿ
+‘ <PID v1.1>                               ‘
+‘ Author: <Lee McLaren>                    ‘               
+‘ Copyright (c) <2011> <copyright holders> ‘               
+‘ See end of file for terms of use.        ‘                
+œ
+ 
+  A very basic SPIN PID implementation based nearly completely on
+
+  http://brettbeauregard.com/blog/2011/04/improving-the-beginners-pid-introduction/
+
+  
+
+  I am multiplying the inputs by 100 before feeding into the PID, and then scale back to the correct value to avoid FP.
+  
+  For it to work correctly, the PID_Compute needs to be called on a regular basis, eg every 1/4 sec etc. It is important that it
+  is regular or it will affect the I
+
+
+  To use:
+
+To start the PID:
+  PUB PID_Init
+  PID.PID_SetSP(25)                                       'PID setpoint is before scaling eg, 25c
+  PID.PID_SetOutLimits(0,200000,1000)                     'Output limits are before scaling, this will give a 0 - 200 output
+  PID.PID_SetTunings(100,2,1)                             'Pick some good numbers for the P, I, D,
+  PID.PID_SetState(true)                                  'Enable it.
+
+The input to the PID is 100x eg, 2500 is 25c
+
+Use the PID_SetState to change the mode
+  
+
+
+Object "PID1_1" Interface:
+
+PUB  PID_GetSP
+PUB  PID_SetSP(vSP)
+PUB  PID_SETP(vP)
+PUB  PID_SETI(vI)
+PUB  PID_GETP
+PUB  PID_GETI
+PUB  PID_SetTunings(vP, vI, vD )
+PUB  PID_SetOutLimits(vMin, vMax, vScale)
+PUB  PID_GetState
+PUB  PID_SetState(Mode)
+PUB  PID_GetInput
+PUB  PID_GetOutput
+PUB  PID_GetError
+PUB  PID_Init
+PUB  PID_Compute(vInput)
+
+Program:  59 Longs
+Variable: 14 Longs
+
+______________
+PUB  PID_GetSP
+
+
+___________________
+PUB  PID_SetSP(vSP)
+
+
+_________________
+PUB  PID_SETP(vP)
+
+
+_________________
+PUB  PID_SETI(vI)
+
+
+_____________
+PUB  PID_GETP
+
+
+_____________
+PUB  PID_GETI
+
+
+________________________________
+PUB  PID_SetTunings(vP, vI, vD )
+
+
+_________________________________________
+PUB  PID_SetOutLimits(vMin, vMax, vScale)
+
+
+_________________
+PUB  PID_GetState
+
+
+_______________________
+PUB  PID_SetState(Mode)
+
+
+_________________
+PUB  PID_GetInput
+
+
+__________________
+PUB  PID_GetOutput
+
+
+_________________
+PUB  PID_GetError
+
+
+_____________
+PUB  PID_Init
+
+
+________________________
+PUB  PID_Compute(vInput)
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

@@ -1,0 +1,5 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _pinGroup, 2
+CON, _switchRate, 5
+PUB, demo, 0, 0

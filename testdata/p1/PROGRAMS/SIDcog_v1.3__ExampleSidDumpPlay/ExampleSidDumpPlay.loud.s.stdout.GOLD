@@ -1,0 +1,7 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SD_PINS, 0
+CON, playRate, 50
+CON, rightPin, 10
+CON, leftPin, 11
+PUB, Main, 0, 0

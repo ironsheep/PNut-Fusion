@@ -1,0 +1,4 @@
+top.spin(5:8) : error : Invalid filename, use "FilenameInQuotes"
+Line:
+  file foo
+Offending Item: foo

@@ -1,0 +1,19 @@
+CON, fntsc, 3579545
+CON, lntsc, 3640
+CON, sntsc, 624
+CON, wntsc, 5
+CON, fpal, 4433618
+CON, lpal, 4508
+CON, spal, 773
+CON, wpal, 6
+CON, paramcount, 20
+CON, SCANLINE_BUFFER, 30720
+CON, NUM_LINES, 224
+CON, DISPLAY_LIST, 30556
+CON, request_scanline, 30554
+CON, border_color, 30548
+CON, debug_shizzle, 30540
+CON, buffer_attribs, 30528
+PARAM, start, tvptr, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0

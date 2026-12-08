@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Methods:
+FloatMath.FRound
+FloatMath.FTrunc
+FloatMath.FNeg
+FloatMath.FAbs
+FloatMath.FSqr
+FloatMath.FSub
+FloatMath.FInteger
+RCTIME Plus.startRC
+RCTIME Plus.stopRC
+---------------
+    9 methods removed
+    0 objects removed
+  204 bytes saved
+--------------------------

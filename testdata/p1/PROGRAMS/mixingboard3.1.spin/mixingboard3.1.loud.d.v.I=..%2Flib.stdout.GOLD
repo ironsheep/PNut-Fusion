@@ -1,0 +1,289 @@
+Compiling...
+mixingboard3.1.spin
+|-FullDuplexSerial.spin
+Done.
+Program size is 1604 bytes
+TYPE: 43   VALUE: 00000088 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: POWER
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CIRCUIT0
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: CIRCUIT1
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: CIRCUIT2
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: CIRCUIT3
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: CIRCUIT4
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: CIRCUIT5
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: CIRCUIT6
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: CIRCUIT7
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: TX_PIN2
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: OUTPUT_PIN0
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: OUTPUT_PIN1
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: OUTPUT_PIN2
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: OUTPUT_PIN3
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: OUTPUT_PIN4
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: OUTPUT_PIN5
+TYPE: 43   VALUE: 00000016 (00000000)   NAME: OUTPUT_PIN6
+TYPE: 43   VALUE: 00000017 (00000000)   NAME: OUTPUT_PIN7
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: TX_PIN
+TYPE: 43   VALUE: 00004B00 (00000000)   NAME: BAUD1
+TYPE: 43   VALUE: 00007EF4 (00000000)   NAME: BAUD2
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: SEND_DISPLAY_DATA
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: MIDI_TX
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: RUN_DISPLAY
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: RUN_DISPLAY2
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: RUN_DISPLAY3
+TYPE: 4F   VALUE: 00000007 (00000000)   NAME: LCD
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: RXCHECK
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: RXTIME
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000020B (00000000)   NAME: BIN
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: DELAY
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: VELOCITY
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: STATUS
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: ACTION
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: CHANNEL
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: CONTROL_NUMBER
+
+Distilled longs: 0
+
+OBJ bytes: 1973
+
+_CLKMODE: 6C
+_CLKFREQ: 00989680
+
+0000- 50 00 34 06 84 03 07 01 20 00 00 00 22 02 00 00   P.4..... ..."...
+0010- 7B 02 00 00 B2 02 00 00 FD 02 00 00 47 03 00 00   {...........G...
+0020- 84 03 08 00 36 3D D6 1C 37 03 3D D6 1C 38 11 3D   ....6=..7.=..8.=
+0030- D6 1C 38 12 3D D6 1C 38 13 3D D6 1C 38 14 3D D6   ..8.=..8.=..8.=.
+0040- 1C 38 15 3D D6 1C 38 16 3D D6 1C 38 17 3D D6 1C   .8.=..8.=..8.=..
+0050- 37 00 3D D6 18 37 21 3D D6 18 37 01 3D D6 18 38   7.=..7!=..7.=..8
+0060- 05 3D D6 18 38 06 3D D6 18 37 22 3D D6 18 37 02   .=..8.=..7"=..7.
+0070- 3D D6 18 38 09 3D D6 18 35 C0 39 27 10 F6 89 00   =..8.=..5.9'....
+0080- 35 C0 39 27 10 F6 3F 91 EC 23 36 3D D4 47 37 00   5.9'..?..#6=.G7.
+0090- 3D 92 36 FC 0A 07 36 37 03 3D B4 04 05 35 37 03   =.6...67.=...57.
+00A0- 3D B4 37 21 3D 92 36 FC 0A 07 36 38 11 3D B4 04   =.7!=.6...68.=..
+00B0- 05 35 38 11 3D B4 37 01 3D 92 36 FC 0A 07 36 38   .58.=.7.=.6...68
+00C0- 12 3D B4 04 05 35 38 12 3D B4 38 05 3D 92 36 FC   .=...58.=.8.=.6.
+00D0- 0A 07 36 38 13 3D B4 04 05 35 38 13 3D B4 38 06   ..68.=...58.=.8.
+00E0- 3D 92 36 FC 0A 07 36 38 14 3D B4 04 05 35 38 14   =.6...68.=...58.
+00F0- 3D B4 37 22 3D 92 36 FC 0A 07 36 38 15 3D B4 04   =.7"=.6...68.=..
+0100- 05 35 38 15 3D B4 37 02 3D 92 36 FC 0A 07 36 38   .58.=.7.=.6...68
+0110- 16 3D B4 04 05 35 38 16 3D B4 38 09 3D 92 36 FC   .=...58.=.8.=.6.
+0120- 0A 07 36 38 17 3D B4 04 05 35 38 17 3D B4 38 09   ..68.=...58.=.8.
+0130- 37 00 3E 92 37 27 FC 38 09 37 00 3E 92 35 36 3D   7.>.7'.8.7.>.56=
+0140- D4 9C E8 FC F2 0A 09 37 26 8A 01 45 35 8A 01 44   .......7&..E5..D
+0150- 38 17 37 03 3E 94 35 FC 0A 0C 35 89 01 01 05 04   8.7.>.5...5.....
+0160- 01 05 02 01 05 03 38 17 37 03 3E 94 36 FC 0A 0D   ......8.7.>.6...
+0170- 37 00 89 01 01 05 04 01 05 02 01 05 03 38 17 37   7............8.7
+0180- 03 3E 94 37 21 FC 0A 0D 37 02 89 01 01 05 04 01   .>.7!...7.......
+0190- 05 02 01 05 03 38 17 37 03 3E 94 37 22 FC 0A 0D   .....8.7.>.7"...
+01A0- 37 03 89 01 01 05 05 01 05 02 01 05 03 38 17 37   7............8.7
+01B0- 03 3E 94 37 23 FC 0A 0D 37 04 89 01 01 05 05 01   .>.7#...7.......
+01C0- 05 02 01 05 03 38 17 37 03 3E 94 37 24 FC 0A 0D   .....8.7.>.7$...
+01D0- 37 05 89 01 01 05 05 01 05 02 01 05 03 38 17 37   7............8.7
+01E0- 03 3E 94 37 25 FC 0A 0A 38 59 89 01 01 05 05 01   .>.7%...8Y......
+01F0- 05 02 38 17 37 03 3E 94 37 26 FC 0A 0D 38 68 89   ..8.7.>.7&...8h.
+0200- 01 01 05 06 01 05 02 01 05 03 38 17 37 03 3E 94   ..........8.7.>.
+0210- 37 27 FC 0A 0D 37 26 89 01 01 05 06 01 05 02 01   7'...7&.........
+0220- 05 03 04 FE 5B 32 38 0A 3D D6 1C 38 0B 89 03 36   ....[28.=..8...6
+0230- 89 04 88 03 88 04 F2 89 02 37 22 89 05 01 35 35   .........7"...55
+0240- 37 02 39 4B 00 06 07 01 01 38 11 06 07 07 01 38   7.9K.....8.....8
+0250- 16 06 07 07 01 38 94 06 07 07 01 88 02 37 01 06   .....8.......7..
+0260- 07 0B 01 38 98 06 07 07 01 88 05 37 01 06 07 0B   ...8.......7....
+0270- 01 38 9C 06 07 07 01 88 01 37 02 06 07 0B 32 38   .8.......7....28
+0280- 0A 3D D6 1C 38 B0 89 03 88 03 89 02 38 14 89 05   .=..8.......8...
+0290- 01 38 0A 38 0A 37 02 39 7E F4 06 07 01 01 88 02   .8.8.7.9~.......
+02A0- 37 02 06 07 0B 01 88 05 37 02 06 07 0B 01 88 01   7.......7.......
+02B0- 37 02 06 07 0B 32 01 35 35 37 02 39 4B 00 06 07   7....2.557.9K...
+02C0- 01 01 38 11 06 07 07 01 38 16 06 07 07 01 37 06   ..8.....8.....7.
+02D0- 06 07 07 01 87 82 F0 06 07 08 01 38 8A 06 07 07   ...........8....
+02E0- 01 87 82 FA 06 07 08 01 38 8C 06 07 07 01 88 01   ........8.......
+02F0- 06 07 09 32 56 65 6C 6F 63 69 74 79 3D 00 20 20   ...2Velocity=.  
+0300- 00 01 35 35 37 02 39 4B 00 06 07 01 01 38 11 06   ..557.9K.....8..
+0310- 07 07 01 38 16 06 07 07 01 37 06 06 07 07 01 87   ...8.....7......
+0320- 83 3B 06 07 08 01 38 8A 06 07 07 01 87 83 45 06   .;....8.......E.
+0330- 07 08 01 38 8B 06 07 07 01 88 01 06 07 09 32 56   ...8..........2V
+0340- 65 6C 6F 63 69 74 79 3D 00 20 00 01 35 35 37 02   elocity=. ..557.
+0350- 39 4B 00 06 07 01 01 38 11 06 07 07 01 38 16 06   9K.....8.....8..
+0360- 07 07 01 37 06 06 07 07 01 87 83 78 06 07 08 01   ...7.......x....
+0370- 38 8A 06 07 07 01 88 01 06 07 09 32 56 65 6C 6F   8..........2Velo
+0380- 63 69 74 79 3D 00 00 00 B0 02 0C 00 80 01 00 00   city=...........
+0390- A2 01 00 00 B0 01 00 00 BA 01 00 00 CD 01 04 00   ................
+03A0- EA 01 00 00 F6 01 00 00 17 02 00 00 24 02 08 00   ............$...
+03B0- 70 02 00 00 98 02 00 00 F0 A9 BC A0 10 A8 FC 80   p...............
+03C0- 54 AA BC 08 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80   T.......U..,....
+03D0- 54 AA BC 08 01 BE FC A0 55 BE BC 2C 04 A8 FC 80   T.......U..,....
+03E0- 54 AE BC 08 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80   T.......T.......
+03F0- 54 B4 BC 08 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62   T...Z.........|b
+0400- 02 AE 7C 61 5F E8 9B 68 5F EC AB 68 33 C8 FC A0   ..|a_..h_..h3...
+0410- 64 BC BC 5C 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C   d..\..|b..<a..d\
+0420- 09 B8 FC A0 58 BA BC A0 01 BA FC 28 F1 BB BC 80   ....X......(....
+0430- 58 BA BC 80 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84   X...d..\].......
+0440- 00 A8 7C C1 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30   ..|...L\..<a...0
+0450- 1E B8 FC E4 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62   .......(...`..|b
+0460- FF B6 D4 6C F0 AB BC 08 5A AA BC 80 55 B6 3C 00   ...l....Z...U.<.
+0470- 5A AA BC 84 01 AA FC 80 0F AA FC 60 F0 AB 3C 08   Z..........`..<.
+0480- 16 00 7C 5C 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80   ..|\^..\........
+0490- 54 AA BC 08 04 A8 FC 80 54 AC BC 08 56 AA 3C 86   T.......T...V.<.
+04A0- 33 00 68 5C 60 AC BC 80 56 C2 BC 00 60 AC BC 84   3.h\`...V...`...
+04B0- 01 AC FC 80 0F AC FC 60 54 AC 3C 08 00 C3 FC 68   .......`T.<....h
+04C0- 02 C2 FC 2C 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0   ...,...h........
+04D0- 04 AE 7C 62 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29   ..|b..|a...l...)
+04E0- 5F E8 AB 70 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C   _..p_..tX...^..\
+04F0- 63 A8 BC A0 F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C   c.........|.M.L\
+0500- 46 C4 FC E4 33 00 7C 5C 01 05 02 47 35 37 01 1A   F...3.|\...G57..
+0510- 57 67 37 21 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34   Wg7!.5.p.. .(.$4
+0520- C7 30 47 28 36 EC 42 80 61 32 40 0A 05 42 98 36   .0G(6.B.a2@..B.6
+0530- ED 21 47 35 38 09 1A 32 00 05 04 35 FE 0A 02 04   .!G58..2...5....
+0540- 77 32 62 3E 48 44 FB 0A 0B 48 98 28 61 48 36 EC   w2b>HD...H.(aH6.
+0550- 37 23 E8 49 32 3F 91 69 00 05 04 62 80 35 FE 3F   7#.I2?.i...b.5.?
+0560- 91 68 ED 35 C0 39 03 E8 F6 F6 64 FA F2 0B 02 04   .h.5.9....d.....
+0570- 67 32 00 05 04 62 80 35 F9 0A 02 04 75 32 50 4C   g2...b.5....u2PL
+0580- 36 EC 37 23 E8 FB 0B 02 04 74 64 4C 99 38 4C 36   6.7#.....tdL.8L6
+0590- EC 37 23 E8 4D 5C 37 02 E8 0A 03 01 05 06 32 64   .7#.M\7.......2d
+05A0- 16 08 08 01 66 AE 80 05 07 09 78 32 64 37 1E FC   ....f.....x2d7..
+05B0- 6D 64 35 F9 0A 0A 64 6C EC E9 65 01 38 2D 05 07   md5...dl..e.8-..
+05C0- 3B 3B 9A CA 00 69 38 0A 08 2D 64 68 FE 0A 16 01   ;;...i8..-dh....
+05D0- 64 68 F6 38 30 EC 6C 68 36 FC F4 EC 05 07 68 66   dh.80.lh6.....hf
+05E0- 57 62 1C 04 0C 60 68 36 FC F2 0A 05 01 38 30 05   Wb...`h6.....80.
+05F0- 07 38 0A 6A 56 09 53 32 37 02 68 ED 37 00 E3 66   .8.jV.S27.h.7..f
+0600- 43 68 08 1B 01 35 39 02 93 37 01 66 C1 37 23 E8   Ch...59..7.f.7#.
+0610- 38 30 38 39 12 38 41 38 46 12 0F 05 07 09 65 32   8089.8A8F.....e2
+0620- 37 04 68 ED 66 43 68 08 0D 01 36 66 C1 36 E8 38   7.h.fCh...6f.6.8
+0630- 30 EC 05 07 09 73 32 00 2E 5F 43 4C 4B 4D 4F 44   0....s2.._CLKMOD
+0640- 45 10 88 00 00 00 5F 58 49 4E 46 52 45 51 10 40   E....._XINFREQ.@
+0650- 4B 4C 00 50 4F 57 45 52 10 01 00 00 00 43 49 52   KL.POWER.....CIR
+0660- 43 55 49 54 30 10 02 00 00 00 43 49 52 43 55 49   CUIT0.....CIRCUI
+0670- 54 31 10 03 00 00 00 43 49 52 43 55 49 54 32 10   T1.....CIRCUIT2.
+0680- 04 00 00 00 43 49 52 43 55 49 54 33 10 05 00 00   ....CIRCUIT3....
+0690- 00 43 49 52 43 55 49 54 34 10 06 00 00 00 43 49   .CIRCUIT4.....CI
+06A0- 52 43 55 49 54 35 10 07 00 00 00 43 49 52 43 55   RCUIT5.....CIRCU
+06B0- 49 54 36 10 08 00 00 00 43 49 52 43 55 49 54 37   IT6.....CIRCUIT7
+06C0- 10 09 00 00 00 54 58 5F 50 49 4E 32 10 0A 00 00   .....TX_PIN2....
+06D0- 00 4F 55 54 50 55 54 5F 50 49 4E 30 10 10 00 00   .OUTPUT_PIN0....
+06E0- 00 4F 55 54 50 55 54 5F 50 49 4E 31 10 11 00 00   .OUTPUT_PIN1....
+06F0- 00 4F 55 54 50 55 54 5F 50 49 4E 32 10 12 00 00   .OUTPUT_PIN2....
+0700- 00 4F 55 54 50 55 54 5F 50 49 4E 33 10 13 00 00   .OUTPUT_PIN3....
+0710- 00 4F 55 54 50 55 54 5F 50 49 4E 34 10 14 00 00   .OUTPUT_PIN4....
+0720- 00 4F 55 54 50 55 54 5F 50 49 4E 35 10 15 00 00   .OUTPUT_PIN5....
+0730- 00 4F 55 54 50 55 54 5F 50 49 4E 36 10 16 00 00   .OUTPUT_PIN6....
+0740- 00 4F 55 54 50 55 54 5F 50 49 4E 37 10 17 00 00   .OUTPUT_PIN7....
+0750- 00 54 58 5F 50 49 4E 10 00 00 00 00 42 41 55 44   .TX_PIN.....BAUD
+0760- 31 10 00 4B 00 00 42 41 55 44 32 10 F4 7E 00 00   1..K..BAUD2..~..
+0770- 4D 41 49 4E 00 53 45 4E 44 5F 44 49 53 50 4C 41   MAIN.SEND_DISPLA
+0780- 59 5F 44 41 54 41 00 4D 49 44 49 5F 54 58 00 52   Y_DATA.MIDI_TX.R
+0790- 55 4E 5F 44 49 53 50 4C 41 59 00 52 55 4E 5F 44   UN_DISPLAY.RUN_D
+07A0- 49 53 50 4C 41 59 32 00 52 55 4E 5F 44 49 53 50   ISPLAY2.RUN_DISP
+07B0- 4C 41 59 33 00                                    LAY3.
+*******************************************************
+* - MixingBoard3.1.spin                               *
+* - Program to Read a Potientiometer utilizing        *
+*   an RC time circuit & FullDuplexSerial.spin object *
+* - Author: Larry W. Schoolcraft                      *
+*                                                     *
+*******************************************************
+ * You will need the components to build the circuit below as well as the-->
+   Parallax 2x16 Serial LCD Display.
+ * You will also need eight extra LEDs unless you are using the P8X32A QuickStart-->
+   Development Board.
+ * As of this point the Propeller is unable to Send or recieve MIDI Data, 
+   do to I have not figured out how to send or recieve MIDI Data on the device.
+ * It does however give an incrementing/decrementing digital Value to a potientiometer.
+ * The follwing circuit is the RC Time circuit where 8 branches of RC circuits are-->
+   designed to increase/decrease the RC time constant as you turn VR1(potientiometer). 
+ * Leave one pin of VR1 Disconnected so that you get the Full range of resistance(0 to -->
+   50K ohms).
+ * The resistances in the eight I/O pin branches are a combination of series & parallel-->
+   resistors; the capacitor C2 is two 0.1uF capacitors in parallel with each other.
+ * To the right of the branches, I have listed the the combinations needed to achieve-->
+   the resistances shown on each branch of the schematic diagram.
+ * "+" means the resistors are in series; "||" means the resistors are in parallel with-->
+   each other; connect them exactly as listed. 
+                            R1
+ 3.3V Toggled ©›½¾ž
+      I/O pin1      ‘       10     ‘
+                    ‘ LED1         ‘
+                    ¦¨ž        ‘
+                          ‘        ¢ VR1
+                      R10 ¼ 1K   ½¾ž   R2    
+                          ‘        50K    ™½¾» I/O pin 2    [1 (220K) || 1 (22K)] 
+                    Pin38                ‘   11k
+                                          ‘
+                                          ‘   R3     C2
+                                          ™½¾«» I/O pin 3  [1 (220K) || 1 (22K)] 
+                                          ‘   11K   0.2uF              *** 2  0.1uF capacitors in Parallel
+                                          ‘
+                                          ‘   R4     C3
+                                          ™½¾«» I/O pin 4  [1 (10K) + 1 (470)]
+                                          ‘ 10.47K  0.22uF
+                                          ‘
+                                          ‘   R5     C4
+                                          ™½¾«» I/O pin 5  [1 (10K) + 1 (270)]
+                                          ‘ 10.27K   1uF
+                                          ‘
+                                          ‘   R6     C5
+                                          ™½¾«» I/O pin 6  [1 (10K) || 1 (1M)]
+                                          ‘   9.9K   2.2uF
+                                          ‘
+                                          ‘   R7     C6
+                                          ™½¾«» I/O pin 7  [1 (10K) || 2 (1M)]
+                                          ‘   9.8K   4.7uF
+                                          ‘
+                                          ‘   R8     C7
+                                          ™½¾«» I/O pin 8  [1 (10K) || 3 (1M)] 
+                                          ‘   9.71K   6.8uF
+                                          ‘
+                                          ‘   R9     C8
+                                          ™½¾«» I/O pin 9  [1 (2.2K) + 1 (2.2K)]
+                                          ‘   4.4K   68uf
+                                          ‘
+                                       C1 ­®0.1uF
+                                          ‘
+                                          ‘
+                                    Pin   
+                                     38
+
+
+Object "mixingboard3.1" Interface:
+
+PUB  Main
+PUB  Send_Display_Data
+PUB  MIDI_TX
+PUB  Run_Display
+PUB  Run_Display2
+PUB  Run_Display3
+
+Program:  397 Longs
+Variable: 20 Longs
+Variable which is the MIDI data expression for Volume(Value of the potientiometer)The following Variables are MIDI expressions to communicate - - Bytes of Data that are sent before the Velocity Value
+_________
+PUB  Main
+
+ Sets I/O Pin 1 to input Sets LED Pin 16 to output Sets LED Pin 17 to output Sets LED Pin 18 to output Sets LED Pin 19 to output Sets LED Pin 20 to output Sets LED Pin 21 to output Sets LED Pin 22 to output Sets LED Pin 23 to output Sets I/O Pin 2 to input Sets I/O Pin 3 to input Sets I/O Pin 4 to input Sets I/O Pin 5 to input Sets I/O Pin 6 to input Sets I/O Pin 7 to input Sets I/O Pin 8 to input Sets I/O Pin 9 to input The following 8 statements are basically saying that if--> --> the 8 different RC time branches of the above--> --> circuit are on or off, then the corresponding LEDs--> --> are on/off along with the branches. Before the next statement the all output pins are toggling in phase, on all the time,--> --> or out of phase with I/O pin 1 (power pin). The next statement says that if the RC time branches of the circuit are all on or --> --> off at the same time the Velocity(Potientiomer Value) has a value from 0 to 127.  The "& outa[power]~~" portion of the statement below sets the power pin to always -->  --> be on and supply constant power the circuit. --> I stumbled onto this by accident and it actually is what makes the circuit work.--> --> If you delete all sections below and just run the above portion of the object--> --> you will find that with the potientiometer turned all the way down, all of the--> --> LEDs blink at the same time and are blinking in phase with the power pin...--> --> As you gradually turn the potientiometer up, each LED will go from blinking in--> --> phase, to being on all the time, then to blinking out of phase with the power--> --> pin. this continues until all LEDs are blinking out of phase with the power--> --> pin. I thought that this could give me an eight bit digital representation of--> --> the pot value. When I added the statement below, I was trying to create sixteen--> --> statements to tell the processor that if certain branches were on or off, and they-->  --> were in phase or out of phase, then the LEDs would represent a binary number.--> I could then assign a variable expression to repersent that number. What would actually happen is that the number on the serial LCD display would blink--> --> between 0 and the numerical weight of whatever LED was blinking out of phase at--> --> that time. I decided to try one statement at a time and after the follwing statement, I noticed--> --> that all of the LEDs would light up one after another as I turned the potientiometer. However, becuase each LED stays lit when you reach a higher value, you can only get--> --> eight values, but it does work. The following 8 statements assign a binary Velocity value to each of the--> -->8 LEDs. They then run the different objects that control the serial LCD display --> --> utilizing the FullDuplexSerial.spin object that operates the LCD display--> --> and at some point will send the MIDI Data from the Potientiometer to my--> --> Cakewalk recording software, once I figure out how to do so.
+______________________
+PUB  Send_Display_Data
+
+ Sends the combined MIDI data (in binary) to the display.
+____________
+PUB  MIDI_TX
+
+Sends MIDI data using I/O pin 10 to computer over USB port.Ignore for now...
+________________
+PUB  Run_Display
+
+Sends Velocity Value(in decimal) from 0 to 9.
+_________________
+PUB  Run_Display2
+
+Sends Velocity Value(in decimal) from 10 to 99.
+_________________
+PUB  Run_Display3
+
+Sends Velocity Value(in decimal) from 100 to 127.

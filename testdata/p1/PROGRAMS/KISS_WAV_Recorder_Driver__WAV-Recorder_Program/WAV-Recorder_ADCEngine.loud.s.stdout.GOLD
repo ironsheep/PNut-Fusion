@@ -1,0 +1,23 @@
+CON, WAVFileHeaderSize, 44
+PUB, channelInput, 0, 0
+PUB, fileSampleRate, 1, 0
+PUB, fileSampleNumber, 2, 0
+PUB, stopRecordingWAVFile, 3, 0
+PARAM, startRecordingWAVFile, filePathName, 4, 0
+PUB, startRecordingWAVFile, 4, 1
+PARAM, ADCEngineStart, pinInNumber, 5, 0
+PARAM, ADCEngineStart, pinOutNumber, 5, 1
+PARAM, ADCEngineStart, sampleRate, 5, 2
+PUB, ADCEngineStart, 5, 3
+PUB, ADCEngineStop, 6, 0
+PARAM, FATEngineStart, DOPin, 7, 0
+PARAM, FATEngineStart, CLKPin, 7, 1
+PARAM, FATEngineStart, DIPin, 7, 2
+PARAM, FATEngineStart, CSPin, 7, 3
+PARAM, FATEngineStart, WPPin, 7, 4
+PARAM, FATEngineStart, CDPin, 7, 5
+PARAM, FATEngineStart, RTCReserved1, 7, 6
+PARAM, FATEngineStart, RTCReserved2, 7, 7
+PARAM, FATEngineStart, RTCReserved3, 7, 8
+PUB, FATEngineStart, 7, 9
+PUB, FATEngineStop, 8, 0

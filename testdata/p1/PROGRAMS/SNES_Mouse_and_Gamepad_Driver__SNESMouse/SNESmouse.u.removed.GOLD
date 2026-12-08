@@ -1,0 +1,24 @@
+Unused Method Elimination:
+Unused Methods:
+SNESmouse.poll
+SNESmouse.padstate
+SNESmouse.present
+SNESmouse.mouseport
+SNESmouse.devices
+SNESmouse.button
+SNESmouse.buttons
+SNESmouse.abs_x
+SNESmouse.abs_y
+SNESmouse.abs_z
+SNESmouse.delta_reset
+SNESmouse.delta_x
+SNESmouse.delta_y
+SNESmouse.delta_z
+SNESmouse.get_speed
+SNESmouse.set_speed
+SNESmouse.oreooreo
+---------------
+   17 methods removed
+    0 objects removed
+  168 bytes saved
+--------------------------

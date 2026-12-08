@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+MPU-9150 PASM driver.get_address
+MPU-9150 PASM driver.get_gyro
+MPU-9150 PASM driver.get_acc
+MPU-9150 PASM driver.get_mag
+MPU-9150 PASM driver.get_roll
+MPU-9150 PASM driver.get_pitch
+MPU-9150 PASM driver.get_temp
+---------------
+    7 methods removed
+    0 objects removed
+   56 bytes saved
+--------------------------

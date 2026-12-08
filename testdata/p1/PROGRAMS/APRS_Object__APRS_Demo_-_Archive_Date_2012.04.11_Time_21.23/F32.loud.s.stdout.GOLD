@@ -1,0 +1,111 @@
+CON, offGain, 4
+CON, SignFlag, 1
+CON, ZeroFlag, 2
+CON, NaNFlag, 8
+CON, offAdd, 0
+CON, offSub, 4
+CON, offMul, 8
+CON, offDiv, 12
+CON, offFloat, 16
+CON, offTruncRound, 20
+CON, offUintTrunc, 24
+CON, offSqr, 28
+CON, offCmp, 32
+CON, offSin, 36
+CON, offCos, 44
+CON, offTan, 48
+CON, offLog2, 52
+CON, offExp2, 56
+CON, offPow, 60
+CON, offFrac, 64
+CON, offMod, 68
+CON, offASinCos, 72
+CON, offATan2, 76
+CON, offCeil, 80
+CON, offFloor, 84
+PUB, start, 0, 0
+PUB, stop, 1, 0
+PUB, Cmd_ptr, 2, 0
+PUB, Call_ptr, 3, 0
+PARAM, FAdd, a, 4, 0
+PARAM, FAdd, b, 4, 1
+PUB, FAdd, 4, 2
+PARAM, FSub, a, 5, 0
+PARAM, FSub, b, 5, 1
+PUB, FSub, 5, 2
+PARAM, FMul, a, 6, 0
+PARAM, FMul, b, 6, 1
+PUB, FMul, 6, 2
+PARAM, FDiv, a, 7, 0
+PARAM, FDiv, b, 7, 1
+PUB, FDiv, 7, 2
+PARAM, FFloat, n, 8, 0
+PUB, FFloat, 8, 1
+PARAM, UintTrunc, a, 9, 0
+PUB, UintTrunc, 9, 1
+PARAM, FTrunc, a, 10, 0
+PUB, FTrunc, 10, 1
+PARAM, FRound, a, 11, 0
+PUB, FRound, 11, 1
+PARAM, FloatTrunc, a, 12, 0
+PUB, FloatTrunc, 12, 1
+PARAM, FloatRound, a, 13, 0
+PUB, FloatRound, 13, 1
+PARAM, FSqr, a, 14, 0
+PUB, FSqr, 14, 1
+PARAM, FCmp, a, 15, 0
+PARAM, FCmp, b, 15, 1
+PUB, FCmp, 15, 2
+PARAM, Sin, a, 16, 0
+PUB, Sin, 16, 1
+PARAM, Cos, a, 17, 0
+PUB, Cos, 17, 1
+PARAM, Tan, a, 18, 0
+PUB, Tan, 18, 1
+PARAM, Log, a, 19, 0
+PUB, Log, 19, 1
+PARAM, Log2, a, 20, 0
+PUB, Log2, 20, 1
+PARAM, Log10, a, 21, 0
+PUB, Log10, 21, 1
+PARAM, Exp, a, 22, 0
+PUB, Exp, 22, 1
+PARAM, Exp2, a, 23, 0
+PUB, Exp2, 23, 1
+PARAM, Exp10, a, 24, 0
+PUB, Exp10, 24, 1
+PARAM, Pow, a, 25, 0
+PARAM, Pow, b, 25, 1
+PUB, Pow, 25, 2
+PARAM, Frac, a, 26, 0
+PUB, Frac, 26, 1
+PARAM, FNeg, a, 27, 0
+PUB, FNeg, 27, 1
+PARAM, FAbs, a, 28, 0
+PUB, FAbs, 28, 1
+PARAM, Radians, a, 29, 0
+PUB, Radians, 29, 1
+PARAM, Degrees, a, 30, 0
+PUB, Degrees, 30, 1
+PARAM, FMin, a, 31, 0
+PARAM, FMin, b, 31, 1
+PUB, FMin, 31, 2
+PARAM, FMax, a, 32, 0
+PARAM, FMax, b, 32, 1
+PUB, FMax, 32, 2
+PARAM, FMod, a, 33, 0
+PARAM, FMod, b, 33, 1
+PUB, FMod, 33, 2
+PARAM, ASin, a, 34, 0
+PUB, ASin, 34, 1
+PARAM, ACos, a, 35, 0
+PUB, ACos, 35, 1
+PARAM, ATan, a, 36, 0
+PUB, ATan, 36, 1
+PARAM, ATan2, a, 37, 0
+PARAM, ATan2, b, 37, 1
+PUB, ATan2, 37, 2
+PARAM, Floor, a, 38, 0
+PUB, Floor, 38, 1
+PARAM, Ceil, a, 39, 0
+PUB, Ceil, 39, 1

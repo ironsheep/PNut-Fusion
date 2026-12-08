@@ -1,0 +1,158 @@
+Compiling...
+ColorPAL.spin
+|-Simple_Serial.spin
+Done.
+Program size is 864 bytes
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: LEDCOLOR
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETRED
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: GETGREEN
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: GETBLUE
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: HEXCHARTODEC
+TYPE: 4F   VALUE: 00000007 (00000000)   NAME: SERIAL
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: FINALIZE
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: STR
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: INPUT
+TYPE: 45   VALUE: 00000009 (00000000)   NAME: REDBUF
+TYPE: 45   VALUE: 00000011 (00000000)   NAME: TBYTE
+TYPE: 48   VALUE: 00000020 (00000000)   NAME: HEXCHAR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PAL_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LOOP
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: R
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: G
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LOOP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: AMBIENT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LOOP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: AMBIENT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: GREEN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LOOP
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: AMBIENT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BLUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LOOP
+
+Distilled longs: 0
+
+OBJ bytes: 904
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 2C 00 50 03 8C 02 07 01 30 00 08 00 7C 00 00 00   ,.P.....0...|...
+0010- E3 00 0C 00 6D 01 0C 00 F1 01 0C 00 75 02 04 00   ....m.......u...
+0020- 8C 02 14 00 30 31 32 33 34 35 36 37 38 39 41 42   ....0123456789AB
+0030- 43 44 45 46 35 64 3D B4 35 64 3D B6 35 69 39 12   CDEF5d=.5d=.5i9.
+0040- C0 6D 68 35 FC 0A 31 64 3D 92 35 FB 0A 28 36 64   .mh5..1d=.5..(6d
+0050- 3D B6 35 64 3D B4 3F 91 38 50 35 C0 F4 39 03 E8   =.5d=.?.8P5..9..
+0060- F6 EC 23 36 64 3D B6 3F 91 38 0A 35 C0 F4 39 03   ..#6d=.?.8.5..9.
+0070- E8 F6 EC 23 36 69 04 4A 01 64 64 6C 06 07 01 32   ...#6i.J.ddl...2
+0080- 35 64 E4 37 27 E5 65 35 68 E4 37 27 E5 69 35 6C   5d.7'.e5h.7'.i5l
+0090- E4 37 27 E5 6D 01 87 80 DC 06 07 05 01 64 37 03   .7'.m........d7.
+00A0- F6 94 20 06 07 04 01 64 37 03 F7 94 20 06 07 04   .. ....d7... ...
+00B0- 01 68 37 03 F6 94 20 06 07 04 01 68 37 03 F7 94   .h7... ....h7...
+00C0- 20 06 07 04 01 6C 37 03 F6 94 20 06 07 04 01 6C    ....l7... ....l
+00D0- 37 03 F7 94 20 06 07 04 01 87 80 E0 06 07 05 32   7... ..........2
+00E0- 3D 20 72 00 20 21 00 01 87 81 5D 06 07 05 35 65   = r. !....]...5e
+00F0- 00 06 07 03 64 99 00 35 37 00 66 02 73 00 35 98   ....d..57.f.s.5.
+0100- 00 05 06 37 27 F4 00 36 98 00 05 06 37 23 F4 EC   ...7'..6....7#..
+0110- 00 37 00 98 00 05 06 EC 69 01 87 81 65 06 07 05   .7......i...e...
+0120- 35 65 00 06 07 03 64 99 00 64 98 00 64 99 09 35   5e....d..d..d..5
+0130- 37 00 66 02 6D 00 35 98 00 05 06 37 27 F4 00 36   7.f.m.5....7'..6
+0140- 98 00 05 06 37 23 F4 EC 00 37 00 98 00 05 06 EC   ....7#...7......
+0150- 6D 6C 68 ED 35 FA 0A 06 6C 68 ED 33 04 02 35 33   mlh.5...lh.3..53
+0160- 32 3D 20 58 20 73 20 21 00 3D 20 52 20 73 20 21   2= X s !.= R s !
+0170- 00 01 87 81 E1 06 07 05 35 65 00 06 07 03 64 99   ........5e....d.
+0180- 00 35 37 00 66 02 73 00 35 98 00 05 06 37 27 F4   .57.f.s.5....7'.
+0190- 00 36 98 00 05 06 37 23 F4 EC 00 37 00 98 00 05   .6....7#...7....
+01A0- 06 EC 69 01 87 81 E9 06 07 05 35 65 00 06 07 03   ..i.......5e....
+01B0- 64 99 00 35 37 00 66 02 73 00 35 98 00 05 06 37   d..57.f.s.5....7
+01C0- 27 F4 00 36 98 00 05 06 37 23 F4 EC 00 37 00 98   '..6....7#...7..
+01D0- 00 05 06 EC 6D 6C 68 ED 35 FA 0A 06 6C 68 ED 33   ....mlh.5...lh.3
+01E0- 04 02 35 33 32 3D 20 58 20 73 20 21 00 3D 20 47   ..532= X s !.= G
+01F0- 20 73 20 21 00 01 87 82 65 06 07 05 35 65 00 06    s !....e...5e..
+0200- 07 03 64 99 00 35 37 00 66 02 73 00 35 98 00 05   ..d..57.f.s.5...
+0210- 06 37 27 F4 00 36 98 00 05 06 37 23 F4 EC 00 37   .7'..6....7#...7
+0220- 00 98 00 05 06 EC 69 01 87 82 6D 06 07 05 35 65   ......i...m...5e
+0230- 00 06 07 03 64 99 00 35 37 00 66 02 73 00 35 98   ....d..57.f.s.5.
+0240- 00 05 06 37 27 F4 00 36 98 00 05 06 37 23 F4 EC   ...7'..6....7#..
+0250- 00 37 00 98 00 05 06 EC 6D 6C 68 ED 35 FA 0A 06   .7......mlh.5...
+0260- 6C 68 ED 33 04 02 35 33 32 3D 20 58 20 73 20 21   lh.3..532= X s !
+0270- 00 3D 20 42 20 73 20 21 00 35 69 68 94 20 64 FC   .= B s !.5ih. d.
+0280- 0A 02 68 33 35 37 23 6A 02 71 35 33 32 00 00 00   ..h357#j.q532...
+0290- C4 00 06 00 18 00 00 00 3C 00 00 00 48 00 08 00   ........<...H...
+02A0- 7F 00 04 00 B4 00 00 00 01 05 02 64 34 FA 51 68   ...........d4.Qh
+02B0- 34 FA 55 64 37 24 E8 41 68 37 24 E8 45 6C 35 F9   4.Ud7$.Ah7$.El5.
+02C0- 49 35 C0 6C E9 F6 4D 50 54 EA 33 32 54 0A 04 44   I5.l..MPT.32T..D
+02D0- 3D D6 18 35 56 80 51 32 50 0A 33 40 3D D6 18 48   =..5V.Q2P.3@=..H
+02E0- 40 F3 E8 40 F3 35 1B 3F 91 4C 36 E2 EC 65 37 02   @..@.5.?.L6..e7.
+02F0- 08 11 4C 66 CC 23 40 3D 92 37 22 E3 68 36 E2 EA   ..Lf.#@=.7".h6..
+0300- 69 09 6F 64 4C EC 23 68 48 EB 37 27 E8 33 32 54   i.odL.#hH.7'.32T
+0310- 0A 31 48 E7 44 3D B4 44 3D D6 1C 64 37 07 EA 37   .1H.D=.D=..d7..7
+0320- 00 E3 48 EB 65 3F 91 69 38 0A 08 0E 4C 6A CC 23   ..H.e?.i8...Lj.#
+0330- 36 66 C2 36 E8 44 3D B4 09 72 44 40 FC 0A 04 44   6f.6.D=..rD@...D
+0340- 3D D6 18 32 54 0A 0C 64 16 08 08 01 66 AE 80 05   =..2T..d....f...
+0350- 04 09 78 32 E3 49 4E 49 54 01 4C 45 44 43 4F 4C   ..x2.INIT.LEDCOL
+0360- 4F 52 03 47 45 54 52 45 44 00 47 45 54 47 52 45   OR.GETRED.GETGRE
+0370- 45 4E 00 47 45 54 42 4C 55 45 00 48 45 58 43 48   EN.GETBLUE.HEXCH
+0380- 41 52 54 4F 44 45 43 01                           ARTODEC.
+Object "ColorPAL" Interface:
+
+PUB  Init(pal_pin)
+PUB  LEDColor(r, g, b)
+PUB  GetRed
+PUB  GetGreen
+PUB  GetBlue
+PUB  HexCharToDec(c)
+
+Program:  212 Longs
+Variable: 11 Longs
+
+__________________
+PUB  Init(pal_pin)
+
+
+______________________
+PUB  LEDColor(r, g, b)
+
+
+___________
+PUB  GetRed
+
+
+_____________
+PUB  GetGreen
+
+
+____________
+PUB  GetBlue
+
+
+____________________
+PUB  HexCharToDec(c)
+
+Ÿž
+‘                           TERMS OF USE: MIT License                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this  ‘
+‘software and associated documentation files (the "Software"), to deal in the Software ‘ 
+‘without restriction, including without limitation the rights to use, copy, modify,    ‘
+‘merge, publish, distribute, sublicense, and/or sell copies of the Software, and to    ‘
+‘permit persons to whom the Software is furnished to do so, subject to the following   ‘
+‘conditions:                                                                           ‘                                            ‘
+‘                                                                                      ‘                                               ‘
+‘The above copyright notice and this permission notice shall be included in all copies ‘
+‘or substantial portions of the Software.                                              ‘
+‘                                                                                      ‘                                                ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,   ‘
+‘INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A         ‘
+‘PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT    ‘
+‘HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION     ‘
+‘OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE        ‘
+‘SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                ‘
+œ

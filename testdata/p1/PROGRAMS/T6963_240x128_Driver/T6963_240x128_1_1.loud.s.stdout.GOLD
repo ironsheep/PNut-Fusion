@@ -1,0 +1,65 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, mask, 1
+CON, pixelwidth, 240
+CON, pixelheight, 128
+CON, totalsize, 3840
+CON, byteswide, 30
+PARAM, Start, WRpin, 0, 0
+PARAM, Start, RDpin, 0, 1
+PARAM, Start, CEpin, 0, 2
+PARAM, Start, CDpin, 0, 3
+PARAM, Start, RSTpin, 0, 4
+PARAM, Start, DB0p, 0, 5
+PARAM, Start, DB7p, 0, 6
+PARAM, Start, loopset, 0, 7
+PUB, Start, 0, 8
+PUB, Turn_off_lcd, 1, 0
+PUB, getit, 2, 0
+PUB, UpdateLCD, 3, 0
+PARAM, str, stringptr, 4, 0
+PUB, str, 4, 1
+PARAM, strsp, spaces, 5, 0
+PARAM, strsp, stringptr, 5, 1
+PUB, strsp, 5, 2
+PARAM, filestr, stringptr, 6, 0
+PUB, filestr, 6, 1
+PARAM, filestrRev, stringptr, 7, 0
+PUB, filestrRev, 7, 1
+PARAM, dec, value, 8, 0
+PARAM, dec, dpoint, 8, 1
+PARAM, dec, clearpoint, 8, 2
+PUB, dec, 8, 3
+PARAM, SetPixel, x, 9, 0
+PARAM, SetPixel, y, 9, 1
+PUB, SetPixel, 9, 2
+PARAM, ClearPixel, x, 10, 0
+PARAM, ClearPixel, y, 10, 1
+PUB, ClearPixel, 10, 2
+PARAM, bytein, bn, 11, 0
+PARAM, bytein, byt, 11, 1
+PUB, bytein, 11, 2
+PARAM, hex, value, 12, 0
+PARAM, hex, digits, 12, 1
+PUB, hex, 12, 2
+PARAM, line, xi, 13, 0
+PARAM, line, yi, 13, 1
+PARAM, line, xf, 13, 2
+PARAM, line, yf, 13, 3
+PARAM, line, state, 13, 4
+PUB, line, 13, 5
+PARAM, Box, x1, 14, 0
+PARAM, Box, y1, 14, 1
+PARAM, Box, x2, 14, 2
+PARAM, Box, y2, 14, 3
+PARAM, Box, fill, 14, 4
+PARAM, Box, state, 14, 5
+PUB, Box, 14, 6
+PARAM, bin, value, 15, 0
+PARAM, bin, digits, 15, 1
+PUB, bin, 15, 2
+PARAM, out, c, 16, 0
+PUB, out, 16, 1
+PARAM, Print, chr, 17, 0
+PUB, Print, 17, 1
+PUB, writegraphics, 18, 0

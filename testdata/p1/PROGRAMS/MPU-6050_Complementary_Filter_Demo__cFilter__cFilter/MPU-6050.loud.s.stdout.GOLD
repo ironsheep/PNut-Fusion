@@ -1,0 +1,20 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SDA_PIN, 8
+CON, SCL_PIN, 9
+CON, SERIAL_TX_PIN, 30
+CON, SERIAL_RX_PIN, 31
+PUB, TestMPU, 0, 0
+PARAM, Start, SCL, 1, 0
+PARAM, Start, SDA, 1, 1
+PUB, Start, 1, 2
+PUB, Stop, 2, 0
+PUB, GetTemp, 3, 0
+PUB, GetRX, 4, 0
+PUB, GetRY, 5, 0
+PUB, GetRZ, 6, 0
+PUB, GetAX, 7, 0
+PUB, GetAY, 8, 0
+PUB, GetAZ, 9, 0
+PUB, GetARX, 10, 0
+PUB, GetARY, 11, 0

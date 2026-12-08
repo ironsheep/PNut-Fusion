@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Objects:
+Simple_Serial
+Unused Methods:
+memkey.read
+memkey.program
+memkey.reset
+---------------
+    3 methods removed
+    1 objects removed
+  316 bytes saved
+--------------------------

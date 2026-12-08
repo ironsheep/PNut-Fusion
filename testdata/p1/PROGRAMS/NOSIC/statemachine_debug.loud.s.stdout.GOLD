@@ -1,0 +1,18 @@
+PUB, lcnt, 0, 0
+PUB, gcnt, 1, 0
+PUB, lnow, 2, 0
+PUB, gnow, 3, 0
+PUB, lnext, 4, 0
+PUB, gnext, 5, 0
+PUB, llast, 6, 0
+PUB, glast, 7, 0
+PARAM, lset, state, 8, 0
+PUB, lset, 8, 1
+PARAM, gset, state, 9, 0
+PUB, gset, 9, 1
+PUB, ltick, 10, 0
+PUB, gtick, 11, 0
+PARAM, globaltick, wait, 12, 0
+PUB, globaltick, 12, 1
+PUB, debugg, 13, 0
+PUB, debugl, 14, 0

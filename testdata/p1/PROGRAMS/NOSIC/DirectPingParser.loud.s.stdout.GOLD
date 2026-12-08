@@ -1,0 +1,21 @@
+CON, TO_IN, 73746
+CON, TO_CM, 29034
+CONF, TO_CM_FLOAT, 0.034442
+CONF, TO_IN_FLOAT, 0.013560
+CONF, TO_M_FLOAT, 0.000344
+CONF, floatcm, 0.034442
+CON, tc, 1200
+CONF, PingNotConnected, 999.000000
+CONF, PingTooFar, 900.000000
+CONF, PingBroken, -1.000000
+CON, PIN_RF, 19
+CON, PIN_LF, 20
+CON, PIN_RB, 18
+CON, PIN_LB, 17
+PARAM, start, staddr, 0, 0
+PUB, start, 0, 1
+PUB, stop, 1, 0
+PARAM, setscale, sc, 2, 0
+PUB, setscale, 2, 1
+PARAM, TicksF, Pin, 3, 0
+PUB, TicksF, 3, 1

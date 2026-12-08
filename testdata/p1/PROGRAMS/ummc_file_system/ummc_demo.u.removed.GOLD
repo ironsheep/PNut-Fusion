@@ -1,0 +1,31 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.str
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+serial_terminal.startbd
+serial_terminal.startx
+serial_terminal.stop
+serial_terminal.bin
+FDS_sg.get_stop
+FDS_sg.tx_status
+format_memory.pbyte
+format_memory.pbin
+format_memory.pstrn
+format_memory.pspace
+format_memory.null
+ummc.make_path
+format_memory.pbyte
+format_memory.pbin
+format_memory.pstrn
+format_memory.pspace
+format_memory.null
+ummc_demo.comma
+---------------
+   24 methods removed
+    0 objects removed
+  424 bytes saved
+--------------------------

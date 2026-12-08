@@ -1,0 +1,4 @@
+top.spin(4:15) : error : Expected "("
+Line:
+  x := string "a"
+Offending Item: "a"

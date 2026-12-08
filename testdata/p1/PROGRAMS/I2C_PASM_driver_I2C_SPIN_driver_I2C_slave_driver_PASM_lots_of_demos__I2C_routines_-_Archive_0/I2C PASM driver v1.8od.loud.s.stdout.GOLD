@@ -1,0 +1,127 @@
+CON, EEPROM, 80
+CON, RTC, 104
+CON, ACC, 29
+CON, GYRO, 105
+CON, ALT, 118
+CON, _WRITE, 1
+CON, _READ, 2
+CON, _ARBITRARY, 3
+CON, _LITTLE, 0
+CON, _BIG, 1
+CON, _BYTE, 1
+CON, _WORD, 2
+CON, _LONG, 4
+PARAM, start, clk_pin, 0, 0
+PARAM, start, data_pin, 0, 1
+PARAM, start, bitrate, 0, 2
+PUB, start, 0, 3
+PUB, stop, 1, 0
+PARAM, write, deviceID, 2, 0
+PARAM, write, registerAddress, 2, 1
+PARAM, write, dataAddress, 2, 2
+PARAM, write, number, 2, 3
+PARAM, write, endian, 2, 4
+PARAM, write, type, 2, 5
+PUB, write, 2, 6
+PARAM, writeByte, deviceID, 3, 0
+PARAM, writeByte, registerAddress, 3, 1
+PARAM, writeByte, data, 3, 2
+PUB, writeByte, 3, 3
+PARAM, writeBytes, deviceID, 4, 0
+PARAM, writeBytes, registerAddress, 4, 1
+PARAM, writeBytes, dataAddress, 4, 2
+PARAM, writeBytes, number, 4, 3
+PUB, writeBytes, 4, 4
+PARAM, writeWordL, deviceID, 5, 0
+PARAM, writeWordL, registerAddress, 5, 1
+PARAM, writeWordL, data, 5, 2
+PUB, writeWordL, 5, 3
+PARAM, writeWordB, deviceID, 6, 0
+PARAM, writeWordB, registerAddress, 6, 1
+PARAM, writeWordB, data, 6, 2
+PUB, writeWordB, 6, 3
+PARAM, writeWordsL, deviceID, 7, 0
+PARAM, writeWordsL, registerAddress, 7, 1
+PARAM, writeWordsL, dataAddress, 7, 2
+PARAM, writeWordsL, number, 7, 3
+PUB, writeWordsL, 7, 4
+PARAM, writeWordsB, deviceID, 8, 0
+PARAM, writeWordsB, registerAddress, 8, 1
+PARAM, writeWordsB, dataAddress, 8, 2
+PARAM, writeWordsB, number, 8, 3
+PUB, writeWordsB, 8, 4
+PARAM, writeLongL, deviceID, 9, 0
+PARAM, writeLongL, registerAddress, 9, 1
+PARAM, writeLongL, data, 9, 2
+PUB, writeLongL, 9, 3
+PARAM, writeLongB, deviceID, 10, 0
+PARAM, writeLongB, registerAddress, 10, 1
+PARAM, writeLongB, data, 10, 2
+PUB, writeLongB, 10, 3
+PARAM, writeLongsL, deviceID, 11, 0
+PARAM, writeLongsL, registerAddress, 11, 1
+PARAM, writeLongsL, dataAddress, 11, 2
+PARAM, writeLongsL, number, 11, 3
+PUB, writeLongsL, 11, 4
+PARAM, writeLongsB, deviceID, 12, 0
+PARAM, writeLongsB, registerAddress, 12, 1
+PARAM, writeLongsB, dataAddress, 12, 2
+PARAM, writeLongsB, number, 12, 3
+PUB, writeLongsB, 12, 4
+PARAM, read, deviceID, 13, 0
+PARAM, read, registerAddress, 13, 1
+PARAM, read, dataAddress, 13, 2
+PARAM, read, number, 13, 3
+PARAM, read, endian, 13, 4
+PARAM, read, type, 13, 5
+PUB, read, 13, 6
+PARAM, readByte, deviceID, 14, 0
+PARAM, readByte, registerAddress, 14, 1
+PUB, readByte, 14, 2
+PARAM, readBytes, deviceID, 15, 0
+PARAM, readBytes, registerAddress, 15, 1
+PARAM, readBytes, dataAddress, 15, 2
+PARAM, readBytes, number, 15, 3
+PUB, readBytes, 15, 4
+PARAM, readWordL, deviceID, 16, 0
+PARAM, readWordL, registerAddress, 16, 1
+PUB, readWordL, 16, 2
+PARAM, readWordB, deviceID, 17, 0
+PARAM, readWordB, registerAddress, 17, 1
+PUB, readWordB, 17, 2
+PARAM, readWordsL, deviceID, 18, 0
+PARAM, readWordsL, registerAddress, 18, 1
+PARAM, readWordsL, dataAddress, 18, 2
+PARAM, readWordsL, number, 18, 3
+PUB, readWordsL, 18, 4
+PARAM, readWordsB, deviceID, 19, 0
+PARAM, readWordsB, registerAddress, 19, 1
+PARAM, readWordsB, dataAddress, 19, 2
+PARAM, readWordsB, number, 19, 3
+PUB, readWordsB, 19, 4
+PARAM, readLongL, deviceID, 20, 0
+PARAM, readLongL, registerAddress, 20, 1
+PUB, readLongL, 20, 2
+PARAM, readLongB, deviceID, 21, 0
+PARAM, readLongB, registerAddress, 21, 1
+PUB, readLongB, 21, 2
+PARAM, readLongsL, deviceID, 22, 0
+PARAM, readLongsL, registerAddress, 22, 1
+PARAM, readLongsL, dataAddress, 22, 2
+PARAM, readLongsL, number, 22, 3
+PUB, readLongsL, 22, 4
+PARAM, readLongsB, deviceID, 23, 0
+PARAM, readLongsB, registerAddress, 23, 1
+PARAM, readLongsB, dataAddress, 23, 2
+PARAM, readLongsB, number, 23, 3
+PUB, readLongsB, 23, 4
+PARAM, arbitrary, Out_address, 24, 0
+PARAM, arbitrary, Out_count, 24, 1
+PARAM, arbitrary, In_address, 24, 2
+PARAM, arbitrary, In_count, 24, 3
+PUB, arbitrary, 24, 4
+PARAM, command, deviceID, 25, 0
+PARAM, command, comm, 25, 1
+PUB, command, 25, 2
+PARAM, readNext, deviceID, 26, 0
+PUB, readNext, 26, 1

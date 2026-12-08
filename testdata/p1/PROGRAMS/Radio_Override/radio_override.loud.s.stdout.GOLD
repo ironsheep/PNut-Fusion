@@ -1,0 +1,20 @@
+CON, RADIO, 1
+CON, PROG, 2
+CON, OVERRIDE, 3
+CON, MIX, 4
+CON, NEEDEDVALIDS, 3
+PARAM, Start, np, 0, 0
+PARAM, Start, inputpins_array_address, 0, 1
+PARAM, Start, output_array_address, 0, 2
+PARAM, Start, outputpins_array_address, 0, 3
+PARAM, Start, input_array_address, 0, 4
+PARAM, Start, upperbound, 0, 5
+PARAM, Start, lowerbound, 0, 6
+PUB, Start, 0, 7
+PUB, Stop, 1, 0
+PARAM, mode, type, 2, 0
+PUB, mode, 2, 1
+PARAM, set, p, 3, 0
+PARAM, set, v, 3, 1
+PUB, set, 3, 2
+PUB, valid, 4, 0

@@ -1,0 +1,4 @@
+top.spin(6:10) : error : Expected a subroutine name
+Line:
+  x := o.nosuch
+Offending Item: nosuch

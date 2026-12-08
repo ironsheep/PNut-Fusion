@@ -1,0 +1,33 @@
+Unused Method Elimination:
+Unused Methods:
+sdspiFemto.readEEPROM
+sdspiFemto.stopSDCard
+sdspiFemto.getControl
+sdspiFemto.setControl
+fsrwFemto.stop
+fsrwFemto.bootEEPROM
+fsrwFemto.readEEPROM
+fsrwFemto.checkPresence
+fsrwFemto.stopSDCard
+fsrwFemto.readSDCard
+fsrwFemto.writeSDCard
+fsrwFemto.unmount
+fsrwFemto.out
+fsrwFemto.str
+fsrwFemto.dec
+fsrwFemto.hex
+fsrwFemto.bin
+fsrwFemto.pgetc
+fsrwFemto.pwrite
+fsrwFemto.pputc
+fsrwFemto.opendir
+fsrwFemto.nextfile
+sdspiFemto.readEEPROM
+sdspiFemto.stopSDCard
+sdspiFemto.getControl
+sdspiFemto.setControl
+---------------
+   26 methods removed
+    0 objects removed
+  676 bytes saved
+--------------------------

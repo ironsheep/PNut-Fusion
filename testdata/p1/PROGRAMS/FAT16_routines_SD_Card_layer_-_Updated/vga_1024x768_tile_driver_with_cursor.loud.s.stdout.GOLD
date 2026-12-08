@@ -1,0 +1,20 @@
+CON, hp, 1024
+CON, vp, 768
+CON, hf, 24
+CON, hs, 136
+CON, hb, 160
+CON, vf, 3
+CON, vs, 6
+CON, vb, 29
+CON, pr, 65
+CON, ht, 1344
+CON, xtiles, 64
+CON, ytiles, 48
+PARAM, start, base_pin, 0, 0
+PARAM, start, array_ptr, 0, 1
+PARAM, start, color_ptr, 0, 2
+PARAM, start, cursor_ptr, 0, 3
+PARAM, start, sync_ptr, 0, 4
+PARAM, start, mode, 0, 5
+PUB, start, 0, 6
+PUB, stop, 1, 0

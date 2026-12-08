@@ -1,0 +1,34 @@
+Unused Method Elimination:
+Unused Objects:
+pcFullDuplexSerial4FC
+Unused Methods:
+Basic_I2C_Driver.Start
+Basic_I2C_Driver.ReStart
+Basic_I2C_Driver.Stop
+Basic_I2C_Driver.WriteNS
+Basic_I2C_Driver.ReadNS
+Basic_I2C_Driver.Write
+Basic_I2C_Driver.Read
+Basic_I2C_Driver.ReadChar
+Basic_I2C_Driver.ReadPage
+Basic_I2C_Driver.ReadByte
+Basic_I2C_Driver.ReadWord
+Basic_I2C_Driver.ReadLong
+Basic_I2C_Driver.WritePage
+Basic_I2C_Driver.WriteByte
+Basic_I2C_Driver.WriteWord
+Basic_I2C_Driver.WriteLong
+Basic_I2C_Driver.WriteWait
+Basic_I2C_Driver.devicePresent
+Basic_I2C_Driver.writeLocation
+Basic_I2C_Driver.readLocation
+Basic_I2C_Driver.readLocation16
+Basic_I2C_Driver.readLocation24
+Basic_I2C_Driver.writeValue
+Basic_I2C_Driver.readValue16
+Basic_I2C_Driver.readValue8
+---------------
+   25 methods removed
+    1 objects removed
+ 4272 bytes saved
+--------------------------

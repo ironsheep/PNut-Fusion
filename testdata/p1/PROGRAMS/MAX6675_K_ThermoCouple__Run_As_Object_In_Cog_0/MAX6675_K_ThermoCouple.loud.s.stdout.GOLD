@@ -1,0 +1,6 @@
+PARAM, ReadTemp, SD, 0, 0
+PARAM, ReadTemp, CS, 0, 1
+PARAM, ReadTemp, SCK, 0, 2
+PARAM, ReadTemp, TempScale, 0, 3
+PARAM, ReadTemp, TempertureIn_Addr, 0, 4
+PUB, ReadTemp, 0, 5

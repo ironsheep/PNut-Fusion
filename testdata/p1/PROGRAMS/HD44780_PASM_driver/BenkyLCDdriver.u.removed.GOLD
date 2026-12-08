@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+BenkyLCDdriver.init
+BenkyLCDdriver.getMax
+BenkyLCDdriver.start
+BenkyLCDdriver.stop
+BenkyLCDdriver.exec
+---------------
+    5 methods removed
+    0 objects removed
+  116 bytes saved
+--------------------------

@@ -1,0 +1,8 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, Baud115k, 115200
+CON, XbandEnPin, 9
+CON, XbandOutPin, 8
+CON, HalfSecond, 500
+CON, MoveThreshld, 2
+PUB, go, 0, 0

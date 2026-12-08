@@ -1,0 +1,209 @@
+CON, C0, 16
+CON, Cs0, 17
+CON, D0, 18
+CON, Ds0, 19
+CON, E0, 21
+CON, F0, 22
+CON, Fs0, 23
+CON, G0, 25
+CON, Gs0, 26
+CON, A0, 28
+CON, As0, 29
+CON, B0, 31
+CON, C1, 32
+CON, Cs1, 35
+CON, D1, 37
+CON, Ds1, 39
+CON, E1, 41
+CON, F1, 44
+CON, Fs1, 46
+CON, G1, 49
+CON, Gs1, 52
+CON, A1, 55
+CON, As1, 58
+CON, B1, 62
+CON, C2, 65
+CON, Cs2, 69
+CON, D2, 73
+CON, Ds2, 78
+CON, E2, 82
+CON, F2, 87
+CON, Fs2, 93
+CON, G2, 98
+CON, Gs2, 104
+CON, A2, 110
+CON, As2, 117
+CON, B2, 123
+CON, C3, 131
+CON, Cs3, 139
+CON, D3, 147
+CON, Ds3, 156
+CON, E3, 165
+CON, F3, 175
+CON, Fs3, 185
+CON, G3, 196
+CON, Gs3, 208
+CON, A3, 220
+CON, As3, 233
+CON, B3, 247
+CON, C4, 262
+CON, Cs4, 277
+CON, D4, 294
+CON, Ds4, 311
+CON, E4, 330
+CON, F4, 349
+CON, Fs4, 370
+CON, G4, 392
+CON, Gs4, 415
+CON, A4, 440
+CON, As4, 466
+CON, B4, 494
+CON, C5, 523
+CON, Cs5, 554
+CON, D5, 587
+CON, Ds5, 622
+CON, E5, 659
+CON, F5, 698
+CON, Fs5, 740
+CON, G5, 784
+CON, Gs5, 831
+CON, A5, 880
+CON, As5, 932
+CON, B5, 988
+CON, C6, 1047
+CON, Cs6, 1109
+CON, D6, 1175
+CON, Ds6, 1245
+CON, E6, 1319
+CON, F6, 1397
+CON, Fs6, 1480
+CON, G6, 1568
+CON, Gs6, 1661
+CON, A6, 1760
+CON, As6, 1865
+CON, B6, 1976
+CON, C7, 2093
+CON, Cs7, 2217
+CON, D7, 2349
+CON, Ds7, 2489
+CON, E7, 2637
+CON, F7, 2794
+CON, Fs7, 2960
+CON, G7, 3136
+CON, Gs7, 3322
+CON, A7, 3520
+CON, As7, 3729
+CON, B7, 3951
+CON, C8, 4186
+CON, Cs8, 4435
+CON, D8, 4699
+CON, Ds8, 4978
+CON, E8, 5274
+CON, F8, 5588
+CON, Fs8, 5920
+CON, G8, 6272
+CON, Gs8, 6645
+CON, A8, 7040
+CON, As8, 7459
+CON, B8, 7902
+PARAM, StartExperiment, DO, 0, 0
+PARAM, StartExperiment, CLK, 0, 1
+PARAM, StartExperiment, DI, 0, 2
+PARAM, StartExperiment, CS, 0, 3
+PUB, StartExperiment, 0, 4
+PARAM, StartExperimentCustomMemory, DO, 1, 0
+PARAM, StartExperimentCustomMemory, CLK, 1, 1
+PARAM, StartExperimentCustomMemory, DI, 1, 2
+PARAM, StartExperimentCustomMemory, CS, 1, 3
+PARAM, StartExperimentCustomMemory, Memoryfile, 1, 4
+PUB, StartExperimentCustomMemory, 1, 5
+PUB, StartExperiment_NoData, 2, 0
+PARAM, SetClock, NewValue, 3, 0
+PUB, SetClock, 3, 1
+PUB, ClockID, 4, 0
+PARAM, Time, Event, 5, 0
+PUB, Time, 5, 1
+PARAM, Pause, Duration, 6, 0
+PUB, Pause, 6, 1
+PUB, StartSync, 7, 0
+PARAM, SyncPause, Duration, 8, 0
+PUB, SyncPause, 8, 1
+PARAM, PulseOutput, Pin, 9, 0
+PARAM, PulseOutput, Duration, 9, 1
+PUB, PulseOutput, 9, 2
+PUB, StartRealRandom, 10, 0
+PUB, StopRealRandom, 11, 0
+PUB, Random, 12, 0
+PARAM, PseudoRandom, Limit, 13, 0
+PUB, PseudoRandom, 13, 1
+PARAM, RandomRange, Minimum, 14, 0
+PARAM, RandomRange, Maximum, 14, 1
+PUB, RandomRange, 14, 2
+PARAM, PseudoRandomRange, Minimum, 15, 0
+PARAM, PseudoRandomRange, Maximum, 15, 1
+PARAM, PseudoRandomRange, Limit, 15, 2
+PUB, PseudoRandomRange, 15, 3
+PARAM, Probability, Chance, 16, 0
+PUB, Probability, 16, 1
+PARAM, StartFrequencyGenerator, Pin, 17, 0
+PARAM, StartFrequencyGenerator, InvertedPin, 17, 1
+PUB, StartFrequencyGenerator, 17, 2
+PARAM, SetFrequency, Pin, 18, 0
+PARAM, SetFrequency, Frequency, 18, 1
+PUB, SetFrequency, 18, 2
+PARAM, PlayNote, pin, 19, 0
+PARAM, PlayNote, note, 19, 1
+PARAM, PlayNote, duration, 19, 2
+PUB, PlayNote, 19, 3
+PARAM, StopFrequencyGenerator, Pin, 20, 0
+PUB, StopFrequencyGenerator, 20, 1
+PARAM, StartPWM, Pin, 21, 0
+PUB, StartPWM, 21, 1
+PARAM, SetPWM, Pin, 22, 0
+PARAM, SetPWM, Percent, 22, 1
+PUB, SetPWM, 22, 2
+PUB, StopPWM, 23, 0
+PARAM, ToStr, Number, 24, 0
+PUB, ToStr, 24, 1
+PARAM, ToDec, StringAddress, 25, 0
+PUB, ToDec, 25, 1
+PARAM, Record, State, 26, 0
+PARAM, Record, ID, 26, 1
+PARAM, Record, EventTime, 26, 2
+PUB, Record, 26, 3
+PARAM, RecordRawData, RawData, 27, 0
+PARAM, RecordRawData, ID, 27, 1
+PARAM, RecordRawData, EventTime, 27, 2
+PUB, RecordRawData, 27, 3
+PUB, QuickSaveMemory, 28, 0
+PARAM, QuickSaveCustomMemory, MemoryFile, 29, 0
+PUB, QuickSaveCustomMemory, 29, 1
+PARAM, NewMemoryFile, MemoryFile, 30, 0
+PUB, NewMemoryFile, 30, 1
+PUB, StopExperiment, 31, 0
+PUB, PrepareDataOutput, 32, 0
+PARAM, PrepareCustomDataOutput, DataFile, 33, 0
+PUB, PrepareCustomDataOutput, 33, 1
+PUB, PrepareDataOutputForRawData, 34, 0
+PUB, PrepareSeparateRawDataOutput, 35, 0
+PARAM, PrepareCustomOutputForRawData, DataFile, 36, 0
+PUB, PrepareCustomOutputForRawData, 36, 1
+PARAM, PrepareSeparateCustomRawOutput, DataFile, 37, 0
+PUB, PrepareSeparateCustomRawOutput, 37, 1
+PARAM, SaveData, ID, 38, 0
+PARAM, SaveData, Name, 38, 1
+PUB, SaveData, 38, 2
+PARAM, SaveCustomData, ID, 39, 0
+PARAM, SaveCustomData, Name, 39, 1
+PARAM, SaveCustomData, Memoryfile, 39, 2
+PARAM, SaveCustomData, Datafile, 39, 3
+PUB, SaveCustomData, 39, 4
+PARAM, SaveRawData, ID, 40, 0
+PARAM, SaveRawData, Name, 40, 1
+PUB, SaveRawData, 40, 2
+PARAM, SaveCustomRawData, ID, 41, 0
+PARAM, SaveCustomRawData, Name, 41, 1
+PARAM, SaveCustomRawData, Memoryfile, 41, 2
+PARAM, SaveCustomRawData, Datafile, 41, 3
+PUB, SaveCustomRawData, 41, 4
+PUB, Shutdown, 42, 0

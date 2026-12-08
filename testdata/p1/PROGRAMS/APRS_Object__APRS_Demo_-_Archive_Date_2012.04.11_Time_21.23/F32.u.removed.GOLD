@@ -1,0 +1,46 @@
+Unused Method Elimination:
+Unused Methods:
+F32.Cmd_ptr
+F32.Call_ptr
+F32.FAdd
+F32.FSub
+F32.FMul
+F32.FDiv
+F32.FFloat
+F32.UintTrunc
+F32.FTrunc
+F32.FRound
+F32.FloatTrunc
+F32.FloatRound
+F32.FSqr
+F32.FCmp
+F32.Sin
+F32.Cos
+F32.Tan
+F32.Log
+F32.Log2
+F32.Log10
+F32.Exp
+F32.Exp2
+F32.Exp10
+F32.Pow
+F32.Frac
+F32.FNeg
+F32.FAbs
+F32.Radians
+F32.Degrees
+F32.FMin
+F32.FMax
+F32.FMod
+F32.ASin
+F32.ACos
+F32.ATan
+F32.ATan2
+F32.Floor
+F32.Ceil
+F32.wait
+---------------
+   39 methods removed
+    0 objects removed
+  604 bytes saved
+--------------------------

@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+VGA64_TMPEngine.printCursorRow
+VGA64_TMPEngine.printCursotColumn
+VGA64_TMPEngine.displayBackup
+VGA64_TMPEngine.displayRestore
+VGA64_TMPEngine.displayTile
+VGA64_TMPEngine.mouseTileRowOffset
+VGA64_TMPEngine.mouseTileColumnOffset
+VGA64_TMPEngine.displayState
+VGA64_TMPEngine.displayRate
+VGA64_TMPEngine.displayColor
+---------------
+   10 methods removed
+    0 objects removed
+  332 bytes saved
+--------------------------

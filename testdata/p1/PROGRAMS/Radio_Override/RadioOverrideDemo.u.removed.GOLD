@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.rxflush
+FullDuplexSerial.rxtime
+FullDuplexSerial.str
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+radio_override.set
+---------------
+    6 methods removed
+    0 objects removed
+  148 bytes saved
+--------------------------

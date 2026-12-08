@@ -1,0 +1,17 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, clk_freq, 80000000
+CON, mSec, 80000
+CON, uSec, 80
+CON, PINmosi, 5
+CON, PINmiso, 6
+CON, PINclk, 7
+CON, PINcs, 0
+CON, PINce, 1
+CON, channel, 113
+PUB, Main, 0, 0
+PUB, ScanAir, 1, 0
+PUB, ScanR, 2, 0
+PUB, Transmitter, 3, 0
+PUB, Receiver, 4, 0
+PUB, Beacon, 5, 0

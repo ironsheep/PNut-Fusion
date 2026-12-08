@@ -1,0 +1,10 @@
+Unused Method Elimination:
+Unused Methods:
+Victor_Speed_Controller.stop
+Victor_Speed_Controller.GetPulseCnt
+Victor_Speed_Controller.WaitPulseCnt
+---------------
+    3 methods removed
+    0 objects removed
+   36 bytes saved
+--------------------------

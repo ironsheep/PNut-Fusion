@@ -1,0 +1,7 @@
+memtest.spin
+|-spisram1.spin
+|-spisram2.spin
+|-spisram4.spin
+|-spisram8.spin
+|-pcFullDuplexSerial4FC.spin
+|-config.spin

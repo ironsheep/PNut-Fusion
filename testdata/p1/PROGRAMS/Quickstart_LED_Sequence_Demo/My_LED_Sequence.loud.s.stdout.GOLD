@@ -1,0 +1,10 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, left, 23
+CON, right, 16
+PUB, main, 0, 0
+PUB, Alternating, 1, 0
+PUB, Out_In, 2, 0
+PUB, On_Off, 3, 0
+PUB, LtoR, 4, 0
+PUB, RtoL, 5, 0

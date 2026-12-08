@@ -1,0 +1,4 @@
+TwelveSerialPorts32.spin
+|-SerialPortBank0.spin
+|-SerialPortBank1.spin
+|-SerialPortBank2.spin

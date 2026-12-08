@@ -1,0 +1,21 @@
+CON, sync, 85
+CON, stop, 0
+CON, reverse, 1
+CON, setdc, 3
+CON, thestatus, 5
+CON, count, 6
+CON, readcounter, 11
+CON, readfirm, 14
+PARAM, start, txPin, 0, 0
+PARAM, start, rxPin, 0, 1
+PARAM, start, baud, 0, 2
+PUB, start, 0, 3
+PARAM, set, power, 1, 0
+PUB, set, 1, 1
+PUB, motorstop, 2, 0
+PUB, motorrev, 3, 0
+PUB, getstatus, 4, 0
+PUB, getspeed, 5, 0
+PUB, checkdir, 6, 0
+PARAM, setdir, state, 7, 0
+PUB, setdir, 7, 1

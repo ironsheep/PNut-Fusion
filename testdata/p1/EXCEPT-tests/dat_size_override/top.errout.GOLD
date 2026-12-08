@@ -1,0 +1,4 @@
+top.spin(5:17) : error : Size override must be larger
+Line:
+        long    byte 1
+Offending Item: byte

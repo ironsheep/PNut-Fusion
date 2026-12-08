@@ -1,0 +1,4 @@
+top.spin(1:1) : error : Limit of 4096 local variables exceeded
+Line:
+PUB main | a[8192], b
+Offending Item: 

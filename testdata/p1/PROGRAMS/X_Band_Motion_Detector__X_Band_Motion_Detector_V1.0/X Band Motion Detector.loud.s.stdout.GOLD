@@ -1,0 +1,7 @@
+PARAM, Enable, pin, 0, 0
+PUB, Enable, 0, 1
+PUB, Disable, 1, 0
+PARAM, Out, pin, 2, 0
+PUB, Out, 2, 1
+PARAM, GetCycles, msCount, 3, 0
+PUB, GetCycles, 3, 1

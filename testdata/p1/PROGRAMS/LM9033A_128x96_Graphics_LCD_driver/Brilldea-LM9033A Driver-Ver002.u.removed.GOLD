@@ -1,0 +1,17 @@
+Unused Method Elimination:
+Unused Methods:
+Brilldea-LM9033A Driver-Ver002.reset
+Brilldea-LM9033A Driver-Ver002.initialize
+Brilldea-LM9033A Driver-Ver002.screenUpdate
+Brilldea-LM9033A Driver-Ver002.setGrayLevel
+Brilldea-LM9033A Driver-Ver002.powerSave
+Brilldea-LM9033A Driver-Ver002.displayForce
+Brilldea-LM9033A Driver-Ver002.display
+Brilldea-LM9033A Driver-Ver002.displayInv
+Brilldea-LM9033A Driver-Ver002.contrast
+Brilldea-LM9033A Driver-Ver002.backlight
+---------------
+   10 methods removed
+    0 objects removed
+  216 bytes saved
+--------------------------

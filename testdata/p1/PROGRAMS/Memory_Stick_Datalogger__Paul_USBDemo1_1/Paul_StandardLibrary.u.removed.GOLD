@@ -1,0 +1,56 @@
+Unused Method Elimination:
+Unused Methods:
+Paul_StandardLibrary.pausems
+Paul_StandardLibrary.pause
+Paul_StandardLibrary.pauseus
+Paul_StandardLibrary.blink
+Paul_StandardLibrary.freqout
+Paul_StandardLibrary.incrementHundredsB
+Paul_StandardLibrary.decrementHundredsB
+Paul_StandardLibrary.incrementTensB
+Paul_StandardLibrary.decrementTensB
+Paul_StandardLibrary.incrementUnitsB
+Paul_StandardLibrary.decrementUnitsB
+Paul_StandardLibrary.incrementB
+Paul_StandardLibrary.decrementB
+Paul_StandardLibrary.incrementByteByDigit
+Paul_StandardLibrary.decrementByteByDigit
+Paul_StandardLibrary.incrementHundredsL
+Paul_StandardLibrary.decrementHundredsL
+Paul_StandardLibrary.incrementTensL
+Paul_StandardLibrary.decrementTensL
+Paul_StandardLibrary.incrementUnitsL
+Paul_StandardLibrary.decrementUnitsL
+Paul_StandardLibrary.incrementL
+Paul_StandardLibrary.decrementL
+Paul_StandardLibrary.range
+Paul_StandardLibrary.putByteLong
+Paul_StandardLibrary.getByteLong
+Paul_StandardLibrary.longswap
+Paul_StandardLibrary.byteswap
+Paul_StandardLibrary.getBit
+Paul_StandardLibrary.setBit
+Paul_StandardLibrary.clrBit
+Paul_StandardLibrary.toggleBit
+Paul_StandardLibrary.findInString
+Paul_StandardLibrary.strcat
+Paul_StandardLibrary.strcatchar
+Paul_StandardLibrary.insertchar
+Paul_StandardLibrary.strcopy
+Paul_StandardLibrary.strclr
+Paul_StandardLibrary.strcompn
+Paul_StandardLibrary.toupper
+Paul_StandardLibrary.strupper
+Paul_StandardLibrary.chartostr
+Paul_StandardLibrary.atoi
+Paul_StandardLibrary.hextochar
+Paul_StandardLibrary.isNum
+Paul_StandardLibrary.isPrintable
+Paul_StandardLibrary.buildString
+Paul_StandardLibrary.PaulDeffenbaugh
+Paul_StandardLibrary.dayOfTheWeek
+---------------
+   49 methods removed
+    0 objects removed
+ 1396 bytes saved
+--------------------------

@@ -1,0 +1,18 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.RxFlush
+FullDuplexSerial.RxTime
+FullDuplexSerial.Str
+FullDuplexSerial.Dec
+FullDuplexSerial.Hex
+FullDuplexSerial.Bin
+SimpleDebug.startx
+SimpleDebug.stop
+SimpleDebug.dec
+SimpleDebug.bin
+SimpleDebug.getc
+---------------
+   11 methods removed
+    0 objects removed
+  344 bytes saved
+--------------------------

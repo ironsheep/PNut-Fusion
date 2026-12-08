@@ -1,0 +1,34 @@
+CON, _OUTPUT, 1
+CON, _INPUT, 0
+CON, _HIGH, 1
+CON, _LOW, 0
+CON, _GS_FLAG, 1
+CON, _DC_FLAG, 2
+CON, _NUM_TLCS, 3
+CON, _NUM_TLC_CHANNELS, 48
+CON, _NUM_RGB_LEDS, 16
+PARAM, Start, _sclk, 0, 0
+PARAM, Start, _sin, 0, 1
+PARAM, Start, _xlat, 0, 2
+PARAM, Start, _gsclk, 0, 3
+PARAM, Start, _blank, 0, 4
+PARAM, Start, _vprg, 0, 5
+PARAM, Start, _baseOffset, 0, 6
+PUB, Start, 0, 7
+PUB, Stop, 1, 0
+PARAM, SetChannel, _channel, 2, 0
+PARAM, SetChannel, _value, 2, 1
+PUB, SetChannel, 2, 2
+PARAM, SetAllChannels, _value, 3, 0
+PUB, SetAllChannels, 3, 1
+PARAM, SetLED, _ledNum, 4, 0
+PARAM, SetLED, _red, 4, 1
+PARAM, SetLED, _grn, 4, 2
+PARAM, SetLED, _blu, 4, 3
+PUB, SetLED, 4, 4
+PUB, Update, 5, 0
+PARAM, SetDC, _channel, 6, 0
+PARAM, SetDC, _value, 6, 1
+PUB, SetDC, 6, 2
+PARAM, SetAllDC, _value, 7, 0
+PUB, SetAllDC, 7, 1

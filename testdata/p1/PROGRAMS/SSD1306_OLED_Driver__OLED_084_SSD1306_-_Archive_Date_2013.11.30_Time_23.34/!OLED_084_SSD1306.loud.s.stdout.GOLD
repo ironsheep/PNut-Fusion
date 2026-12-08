@@ -1,0 +1,14 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _ConClkFreq, 80000000
+CON, _Ms_001, 80000
+CON, SCL, 9
+CON, SDA, 10
+CON, RST, 8
+CON, OLED_WriteAdd, 120
+CON, OLED_ReadAdd, 121
+CON, Contrast_level, 127
+CON, Start_column, 0
+CON, Start_page, 0
+CON, StartLine_set, 0
+PUB, Main, 0, 0

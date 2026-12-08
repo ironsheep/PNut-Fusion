@@ -1,0 +1,14 @@
+Unused Method Elimination:
+Unused Methods:
+AD7705.ConfigureChannel1
+AD7705.ConfigureChannel2
+AD7705.GetChannel1
+AD7705.GetChannel2
+AD7705.WriteToReg
+AD7705.ReadResult
+AD7705.WaitForDRDY
+---------------
+    7 methods removed
+    0 objects removed
+  228 bytes saved
+--------------------------

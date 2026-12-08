@@ -1,0 +1,22 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, _stack, 128
+CON, NUM_LINES, 224
+CON, _free, 588
+CON, SCANLINE_BUFFER, 30720
+CON, request_scanline, 30554
+CON, border_color, 30548
+CON, oam_adr, 30546
+CON, oam_in_use, 30544
+CON, debug_shizzle, 30540
+CON, text_colors, 30416
+CON, first_subscreen, 30536
+CON, buffer_attribs, 30528
+CON, aatable, 30496
+CON, aatable8, 30480
+CON, num_sprites, 32
+PUB, main, 0, 0
+PARAM, setmode, m, 1, 0
+PUB, setmode, 1, 1
+PARAM, tiletest, init, 2, 0
+PUB, tiletest, 2, 1

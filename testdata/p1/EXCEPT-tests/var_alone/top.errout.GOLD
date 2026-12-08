@@ -1,0 +1,4 @@
+top.spin(2:3) : error : Variable needs an operator
+Line:
+  x
+Offending Item: x

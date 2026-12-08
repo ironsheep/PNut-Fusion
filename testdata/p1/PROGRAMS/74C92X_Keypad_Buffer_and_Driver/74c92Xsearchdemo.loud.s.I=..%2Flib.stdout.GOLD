@@ -1,0 +1,4 @@
+CON, BasePin, 0
+CON, KeyChip922, -1
+CON, Feedback, 7
+PUB, Start, 0, 0

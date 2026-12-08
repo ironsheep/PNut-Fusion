@@ -1,0 +1,33 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.bin
+FullDuplexSerial.bin
+uOLED128GMD1.Ack_Message
+uOLED128GMD1.Pen_Size
+uOLED128GMD1.Put_Pixel
+uOLED128GMD1.Read_Pixel
+uOLED128GMD1.Line
+uOLED128GMD1.Triangle
+uOLED128GMD1.Rectangle
+uOLED128GMD1.Poligon
+uOLED128GMD1.Circle
+uOLED128GMD1.Transparent_Text
+uOLED128GMD1.Char_Formatted
+uOLED128GMD1.Chat_Unformatted
+uOLED128GMD1.Copy_Image_To_SD
+uOLED128GMD1.Disp_Image_From_SD
+uOLED128GMD1.Set_SD_ByteAddress
+uOLED128GMD1.Read_SD_Byte
+uOLED128GMD1.Write_SD_Byte
+uOLED128GMD1.Read_SD_Sector
+uOLED128GMD1.Write_Verify_SD_Sector
+uOLED128GMD1.Collect_Image_From_Picture
+uOLED128GMD1.AddressesOfImageLine
+uOLED128GMD1.Collect1stHalfOfSector
+uOLED128GMD1.Collect2ndHalfOfSector
+uOLED_Demo.Demo_Lena_Standard
+---------------
+   26 methods removed
+    0 objects removed
+ 1640 bytes saved
+--------------------------

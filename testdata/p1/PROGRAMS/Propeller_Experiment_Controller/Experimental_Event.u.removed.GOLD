@@ -1,0 +1,29 @@
+Unused Method Elimination:
+Unused Methods:
+Experimental_Event.Detect
+Experimental_Event.DetectInverted
+Experimental_Event.Detect_NoDebounce
+Experimental_Event.DetectInverted_NoDebounce
+Experimental_Event.SetDebounce
+Experimental_Event.DeclareQuickStart
+Experimental_Event.DetectQuickStart
+Experimental_Event.AdjustQuickStartSensitivity
+Experimental_Event.DeclareOutput
+Experimental_Event.TurnOn
+Experimental_Event.TurnOff
+Experimental_Event.DeclareManualEvent
+Experimental_Event.StartManualEvent
+Experimental_Event.StopManualEvent
+Experimental_Event.DeclareRawData
+Experimental_Event.State
+Experimental_Event.ID
+Experimental_Event.Count
+Experimental_Event.SetCount
+Experimental_Event.Duration
+Experimental_Event.SetDuration
+Experimental_Event.ClockTime
+---------------
+   22 methods removed
+    0 objects removed
+ 1388 bytes saved
+--------------------------

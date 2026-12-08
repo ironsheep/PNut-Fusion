@@ -1,0 +1,398 @@
+Compiling...
+VGA_CSYNC_I.spin
+Done.
+Program size is 924 bytes
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: PARAMCOUNT
+TYPE: 43   VALUE: 00000180 (00000000)   NAME: COLORTABLE
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 0000000C (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000014 (00000008)   NAME: INIT
+TYPE: 4A   VALUE: 0000001C (00000010)   NAME: SUPERFIELD
+TYPE: 4A   VALUE: 00000028 (0000001c)   NAME: FIELD
+TYPE: 4A   VALUE: 0000003C (00000030)   NAME: NOBL
+TYPE: 4A   VALUE: 00000044 (00000038)   NAME: LINE
+TYPE: 4A   VALUE: 00000048 (0000003c)   NAME: VERT
+TYPE: 4A   VALUE: 0000005C (00000050)   NAME: NOBP
+TYPE: 4A   VALUE: 00000064 (00000058)   NAME: TILE
+TYPE: 4A   VALUE: 00000080 (00000074)   NAME: COLOR
+TYPE: 4A   VALUE: 00000098 (0000008c)   NAME: NOFP
+TYPE: 4A   VALUE: 000000A0 (00000094)   NAME: SKIP
+TYPE: 4A   VALUE: 000000CC (000000c0)   NAME: NOFL
+TYPE: 4A   VALUE: 000000F8 (000000ec)   NAME: BLANK_VSYNC
+TYPE: 4A   VALUE: 000000FC (000000f0)   NAME: BLANK_LINE
+TYPE: 4A   VALUE: 0000011C (00000110)   NAME: BCOLOR
+TYPE: 4A   VALUE: 00000124 (00000118)   NAME: BLANK_HSYNC
+TYPE: 4A   VALUE: 0000014C (00000140)   NAME: BLANK_HSYNC_RET
+TYPE: 4A   VALUE: 0000014C (00000140)   NAME: BLANK_LINE_RET
+TYPE: 4A   VALUE: 0000014C (00000140)   NAME: BLANK_VSYNC_RET
+TYPE: 4A   VALUE: 00000150 (00000144)   NAME: TASKS
+TYPE: 4A   VALUE: 0000015C (00000150)   NAME: LOAD
+TYPE: 4A   VALUE: 00000160 (00000154)   NAME: PAR
+TYPE: 4A   VALUE: 00000198 (0000018c)   NAME: ALLPINS
+TYPE: 4A   VALUE: 000001D8 (000001cc)   NAME: MAX
+TYPE: 4A   VALUE: 000001E8 (000001dc)   NAME: MIN
+TYPE: 4A   VALUE: 00000204 (000001f8)   NAME: DIV
+TYPE: 4A   VALUE: 000002C8 (000002bc)   NAME: COLORS
+TYPE: 4A   VALUE: 000002D0 (000002c4)   NAME: LOOP
+TYPE: 4A   VALUE: 000002EC (000002e0)   NAME: COLOR
+TYPE: 4A   VALUE: 00000300 (000002f4)   NAME: MULTIPLY
+TYPE: 4A   VALUE: 00000308 (000002fc)   NAME: LOOP
+
+TYPE: 4A   VALUE: 00000314 (00000308)   NAME: MULTIPLY_RET
+TYPE: 4A   VALUE: 00000318 (0000030c)   NAME: DISABLED
+TYPE: 4A   VALUE: 0000033C (00000330)   NAME: PLLMIN
+TYPE: 4A   VALUE: 00000340 (00000334)   NAME: PLLMAX
+TYPE: 4A   VALUE: 00000344 (00000338)   NAME: M8
+TYPE: 4A   VALUE: 00000348 (0000033c)   NAME: M4
+TYPE: 4A   VALUE: 0000034C (00000340)   NAME: D0
+TYPE: 4A   VALUE: 00000350 (00000344)   NAME: D6
+TYPE: 4A   VALUE: 00000354 (00000348)   NAME: INVISIBLE
+TYPE: 4A   VALUE: 00000358 (0000034c)   NAME: VISIBLE
+TYPE: 4A   VALUE: 0000035C (00000350)   NAME: LINE
+TYPE: 4A   VALUE: 00000360 (00000354)   NAME: LINEINC
+TYPE: 4A   VALUE: 00000364 (00000358)   NAME: LINEROT
+TYPE: 4A   VALUE: 00000368 (0000035c)   NAME: VMASK
+TYPE: 4A   VALUE: 0000036C (00000360)   NAME: HMASK
+TYPE: 4A   VALUE: 00000370 (00000364)   NAME: COLORMASK
+TYPE: 4B   VALUE: 00000374 (00000368)   NAME: TASKPTR
+TYPE: 4B   VALUE: 00000374 (0000036c)   NAME: TASKRET
+TYPE: 4B   VALUE: 00000374 (00000370)   NAME: T1
+TYPE: 4B   VALUE: 00000374 (00000374)   NAME: T2
+TYPE: 4B   VALUE: 00000374 (00000378)   NAME: X
+TYPE: 4B   VALUE: 00000374 (0000037c)   NAME: Y
+TYPE: 4B   VALUE: 00000374 (00000380)   NAME: HF
+TYPE: 4B   VALUE: 00000374 (00000384)   NAME: HB
+TYPE: 4B   VALUE: 00000374 (00000388)   NAME: VF
+TYPE: 4B   VALUE: 00000374 (0000038c)   NAME: VB
+TYPE: 4B   VALUE: 00000374 (00000390)   NAME: HX
+TYPE: 4B   VALUE: 00000374 (00000394)   NAME: VX
+TYPE: 4B   VALUE: 00000374 (00000398)   NAME: HC2X
+TYPE: 4B   VALUE: 00000374 (0000039c)   NAME: SCREEN
+TYPE: 4B   VALUE: 00000374 (000003a0)   NAME: TILE
+TYPE: 4B   VALUE: 00000374 (000003a4)   NAME: PIXELS
+TYPE: 4B   VALUE: 00000374 (000003a8)   NAME: LINEADD
+TYPE: 4B   VALUE: 00000374 (000003ac)   NAME: INTERLACE
+TYPE: 4B   VALUE: 00000374 (000003b0)   NAME: HV
+TYPE: 4B   VALUE: 00000374 (000003b4)   NAME: HVBASE
+TYPE: 4B   VALUE: 00000374 (000003b8)   NAME: H1
+TYPE: 4B   VALUE: 00000374 (000003bc)   NAME: H2
+TYPE: 4B   VALUE: 00000374 (000003c0)   NAME: CSYNC
+TYPE: 4B   VALUE: 00000374 (000003c4)   NAME: _ENABLE
+TYPE: 4B   VALUE: 00000374 (000003c8)   NAME: _PINS
+TYPE: 4B   VALUE: 00000374 (000003cc)   NAME: _MODE
+TYPE: 4B   VALUE: 00000374 (000003d0)   NAME: _SCREEN
+TYPE: 4B   VALUE: 00000374 (000003d4)   NAME: _COLORS
+TYPE: 4B   VALUE: 00000374 (000003d8)   NAME: _HT
+TYPE: 4B   VALUE: 00000374 (000003dc)   NAME: _VT
+TYPE: 4B   VALUE: 00000374 (000003e0)   NAME: _HX
+TYPE: 4B   VALUE: 00000374 (000003e4)   NAME: _VX
+TYPE: 4B   VALUE: 00000374 (000003e8)   NAME: _HO
+TYPE: 4B   VALUE: 00000374 (000003ec)   NAME: _VO
+TYPE: 4B   VALUE: 00000374 (000003f0)   NAME: _HD
+TYPE: 4B   VALUE: 00000374 (000003f4)   NAME: _HF
+TYPE: 4B   VALUE: 00000374 (000003f8)   NAME: _HS
+TYPE: 4B   VALUE: 00000374 (000003fc)   NAME: _HB
+TYPE: 4B   VALUE: 00000374 (00000400)   NAME: _VD
+TYPE: 4B   VALUE: 00000374 (00000404)   NAME: _VF
+TYPE: 4B   VALUE: 00000374 (00000408)   NAME: _VS
+TYPE: 4B   VALUE: 00000374 (0000040c)   NAME: _VB
+TYPE: 4B   VALUE: 00000374 (00000410)   NAME: _RATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VGAPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+
+Distilled longs: 0
+
+OBJ bytes: 954
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 8C 03 8C 03 03 00 74 03 00 00 82 03 00 00   ........t.......
+0010- 51 B4 FD A0 08 BC FD A0 DA B6 BD 5C 02 BC FD E4   Q..........\....
+0020- ED D8 BD A0 00 D6 FD A0 04 E6 7D 62 F0 A7 3D 08   ..........}b..=.
+0030- 0C C6 7D EC E3 BC BD A0 80 89 FC 54 3C A0 FC 5C   ..}........T<..\
+0040- F4 CE BD A0 F7 BE BD A0 F9 CA BD A0 01 D6 D5 6E   ...............n
+0050- 25 D6 55 EC 14 C2 7D EC E1 FE BF A0 00 00 7F FC   %.U...}.........
+0060- F6 BC BD A0 E4 FE BF A0 E7 D0 BD 04 D4 D0 BD 80   ................
+0070- 06 D0 FD 24 E8 D2 BD 08 10 D0 FD 28 E8 3A BC 54   ...$.......(.:.T
+0080- 02 CE FD 80 E9 00 3F FC 16 BC FD E4 E6 CE BD 84   ......?.........
+0090- 23 C0 7D EC E0 FE BF A0 00 00 7F FC 01 BC FD A0   #.}.............
+00A0- 46 A0 FC 5C 0F CA FD E4 D6 A8 BD 20 EA A8 BD 81   F..\....... ....
+00B0- D6 A8 BD 24 0E 00 4C 5C E6 CE BD 80 0E BE FD E5   ...$..L\........
+00C0- 30 C4 7D EC E2 BC BD A0 80 89 FC 54 3C A0 FC 5C   0.}........T<..\
+00D0- 01 D6 D5 6F F0 A5 29 08 51 B4 FD A0 01 BD BD C9   ...o..).Q.......
+00E0- 3C A0 FC 5C 02 BD BD A0 3B A0 FC 5C 03 BD BD A0   <..\....;..\....
+00F0- 3B A0 FC 5C 07 00 54 5C 04 00 7C 5C 02 D6 7D 85   ;..\..T\..|\..}.
+0100- EE FE BF A0 EF FE 8F 80 01 D8 D1 6C F0 D8 B1 6C   ...........l...l
+0110- 00 D8 71 FC EF FE B3 A0 01 D8 E1 6C F0 D8 B1 6C   ..q........l...l
+0120- 00 D8 7D FC DA B6 8D 5C FD FE BF A0 00 D8 7D FC   ..}....\......}.
+0130- FE FE BF A0 02 D8 FD 6C 00 D8 7D FC FF FE BF A0   .......l..}.....
+0140- 02 D8 FD 6C 00 D8 7D FC 3C BC FD E5 EC 88 FC 54   ...l..}.<......T
+0150- 00 00 7C 5C F0 B9 BD A0 F1 AA FC 54 14 BA FD A0   ..|\.......T....
+0160- 04 B8 FD 80 DC 00 BC 08 D0 AA BC 80 54 BA FD E4   ............T...
+0170- 02 B8 FD A0 F2 B8 BD 2C 01 B8 FD 84 20 E4 7D 61   .......,.... .}a
+0180- 38 E4 FD 60 F2 B8 BD 28 DC FC BF 50 F3 E0 BD A0   8..`...(...P....
+0190- 10 E0 FD 60 03 E0 FD 28 63 E0 7D EC F2 B8 BD 2C   ...`...(c.}....,
+01A0- 03 E4 FD 28 F2 FC BF 54 DC EC 8F A0 00 EE CF A0   ...(...T........
+01B0- 00 EC F3 A0 DC EE B3 A0 C3 E2 7D EC DB B4 BD 5C   ..........}....\
+01C0- 00 B8 FD 08 01 B8 FD 28 CE B8 3D 85 C3 00 70 5C   .......(..=...p\
+01D0- CC 08 BE 48 CD 08 BE 4C 0B B8 FD A0 04 9D 3D 85   ...H...L......=.
+01E0- 01 08 F2 28 01 B8 F1 80 73 00 70 5C CF 08 3E 85   ...(....s.p\..>.
+01F0- 01 08 F2 2C 01 BC F1 84 77 00 70 5C DC F0 BF 58   ...,....w.p\...X
+0200- 00 B8 FD 08 21 DA FD A0 DC 08 BE E1 01 BA FD 34   ....!..........4
+0210- 01 08 FE 2C 7E DA FD E4 DD F4 BF A0 01 E6 7D 61   ...,~.........}a
+0220- D7 DA BD 74 02 E6 7D 61 D8 DA BD 74 DB B4 BD 5C   ...t..}a...t...\
+0230- F8 C8 BD A0 08 C8 FD 2C F8 C8 BD 68 04 C8 FD 2C   .......,...h...,
+0240- F6 CC BD A0 01 CC FD 2C FC DC BD A0 FD DE BD A4   .......,........
+0250- FE DE BD 84 FF DE BD 84 EF DC BD 84 01 DC FD 29   ...............)
+0260- EE DE BD C8 F6 B8 BD A0 F8 BA BD A0 BD 84 FD 5C   ...............\
+0270- FC C0 BD A0 DC C0 BD 84 01 C0 FD 29 FA C2 BD A0   ...........)....
+0280- E0 C2 BD C8 FA C0 BD 84 F7 B8 BD A0 F9 BA BD A0   ................
+0290- BD 84 FD 5C 08 E6 7D 61 01 AC FD 70 D5 D4 BD A0   ...\..}a...p....
+02A0- 01 D4 F1 28 01 B8 F1 2C 04 E6 7D 61 01 D4 F1 2C   ...(...,..}a...,
+02B0- 00 C5 BD A0 DC C4 BD 84 01 C4 FD 29 FB C6 BD A4   ...........)....
+02C0- E2 C6 BD C8 FB C4 BD 80 60 FC FF 58 DB B4 BD 5C   ........`..X...\
+02D0- 0D B8 FD A0 B8 BA BD A0 07 BA FD 28 FC BA FD 60   ...........(...`
+02E0- F5 BA BD 80 DD BA BD 08 D9 BA BD 60 ED BA BD 68   ...........`...h
+02F0- DD 00 BF A0 D0 70 BD 80 D1 70 BD 64 B1 B8 FD E4   .....p...p.d....
+0300- AF 00 7C 5C 0B BA FD 2C 08 D0 FD A0 01 B8 FD 29   ..|\...,.......)
+0310- DD B8 B1 80 BF D0 FD E4 00 00 7C 5C 00 F0 FF A0   ..........|\....
+0320- 00 FC FF A0 F0 E9 3F 08 00 B8 FD 08 08 B8 FD 28   ......?........(
+0330- 03 B8 FD 48 F1 B9 BD 80 00 B8 FD F8 00 00 7C 5C   ...H..........|\
+0340- 20 A1 07 00 00 20 A1 07 00 12 7A 00 00 09 3D 00    .... ....z...=.
+0350- 00 02 00 00 00 80 00 00 01 00 00 00 02 00 00 00   ................
+0360- 00 00 06 00 00 00 00 10 00 00 00 00 01 01 01 01   ................
+0370- 02 02 02 02 FC FC FC FC 01 05 02 34 C7 0C 64 28   ...........4..d(
+0380- 36 EC 42 80 61 32 40 0A 05 42 98 36 ED 21 32 00   6.B.a2@..B.6.!2.
+0390- A1 50 41 52 41 4D 43 4F 55 4E 54 10 15 00 00 00   .PARAMCOUNT.....
+03A0- 43 4F 4C 4F 52 54 41 42 4C 45 10 80 01 00 00 53   COLORTABLE.....S
+03B0- 54 41 52 54 01 53 54 4F 50 00                     TART.STOP.
+***************************************
+*  VGA Driver v1.1                    *
+*  Author: Chip Gracey                *
+*  Copyright (c) 2006 Parallax, Inc.  *
+*  See end of file for terms of use.  *
+*                                     *
+*   Tim Moore July 08                 *
+*  Modified to add mode bit for       *
+*  composite Sync                     *
+*  Modified to support interlaced     *
+*  with PSOne                         *
+*                                     *
+***************************************
+
+Object "VGA_CSYNC_I" Interface:
+
+PUB  start(vgaptr) : 
+PUB  stop
+
+Program:  227 Longs
+Variable: 1 Longs
+
+_____________________
+PUB  start(vgaptr) : 
+
+ Start VGA driver - starts a cog
+ returns false if no cog available
+
+   vgaptr = pointer to VGA parameters
+
+_________
+PUB  stop
+
+ Stop VGA driver - frees a cog
+
+___
+VAR                   'VGA parameters - 21 contiguous longs
+
+  long  vga_status    '0/1/2 = off/visible/invisible      read-only
+  long  vga_enable    '0/non-0 = off/on                   write-only
+  long  vga_pins      '%pppttt = pins                     write-only
+  long  vga_mode      '%tihv = tile,interlace,hpol,vpol   write-only
+  long  vga_screen    'pointer to screen (words)          write-only
+  long  vga_colors    'pointer to colors (longs)          write-only            
+  long  vga_ht        'horizontal tiles                   write-only
+  long  vga_vt        'vertical tiles                     write-only
+  long  vga_hx        'horizontal tile expansion          write-only
+  long  vga_vx        'vertical tile expansion            write-only
+  long  vga_ho        'horizontal offset                  write-only
+  long  vga_vo        'vertical offset                    write-only
+  long  vga_hd        'horizontal display ticks           write-only
+  long  vga_hf        'horizontal front porch ticks       write-only
+  long  vga_hs        'horizontal sync ticks              write-only
+  long  vga_hb        'horizontal back porch ticks        write-only
+  long  vga_vd        'vertical display lines             write-only
+  long  vga_vf        'vertical front porch lines         write-only
+  long  vga_vs        'vertical sync lines                write-only
+  long  vga_vb        'vertical back porch lines          write-only
+  long  vga_rate      'tick rate (Hz)                     write-only
+
+The preceding VAR section may be copied into your code.
+After setting variables, do start(@vga_status) to start driver.
+
+All parameters are reloaded each superframe, allowing you to make live
+changes. To minimize flicker, correlate changes with vga_status.
+
+Experimentation may be required to optimize some parameters.
+
+Parameter descriptions:
+  __________
+  vga_status
+
+    driver sets this to indicate status:
+      0: driver disabled (vga_enable = 0 or CLKFREQ < 16MHz)
+      1: currently outputting invisible sync data
+      2: currently outputting visible screen data
+  __________
+  vga_enable
+
+        0: disable (pins will be driven low, reduces power)
+    non-0: enable
+  ________
+  vga_pins
+
+    bits 5..3 select pin group:
+      %000: pins 7..0
+      %001: pins 15..8
+      %010: pins 23..16
+      %011: pins 31..24
+      %100: pins 39..32
+      %101: pins 47..40
+      %110: pins 55..48
+      %111: pins 63..56
+
+    bits 2..0 select top pin within group
+    for example: %01111 (15) will use pins %01000-%01111 (8-15)
+  ________
+  vga_mode
+
+    bit 3 selects between 16x16 and 16x32 pixel tiles:
+      0: 16x16 pixel tiles (tileheight = 16)
+      1: 16x32 pixel tiles (tileheight = 32)
+
+    bit 2 controls interlace:
+      0: progressive scan (less flicker, good for motion, required for LCD monitors)
+      1: interlaced scan (allows you to double vga_vt, good for text)
+
+    bits 1 and 0 select horizontal and vertical sync polarity, respectively
+      0: active low
+      1: active high
+  __________
+  vga_screen
+
+    pointer to words which define screen contents (left-to-right, top-to-bottom)
+      number of words must be vga_ht * vga_vt
+      each word has two bitfields: a 6-bit colorset ptr and a 10-bit pixelgroup ptr
+        bits 15..10: select the colorset* for the associated pixel tile
+        bits 9..0: select the pixelgroup** address %ppppppppppcccc00 (p=address, c=0..15)
+
+       * colorsets are longs which each define four 8-bit colors
+
+      ** pixelgroups are <tileheight> longs which define (left-to-right, top-to-bottom) the 2-bit
+         (four color) pixels that make up a 16x16 or a 16x32 pixel tile
+  __________
+  vga_colors
+
+    pointer to longs which define colorsets
+      number of longs must be 1..64
+      each long has four 8-bit fields which define colors for 2-bit (four color) pixels
+      first long's bottom color is also used as the screen background color
+      8-bit color fields are as follows:
+        bits 7..2: actual state of pins 7..2 within pin group*
+        bits 1..0: don't care (used within driver for hsync and vsync)
+
+    * it is suggested that:
+        bits/pins 7..6 are used for red
+        bits/pins 5..4 are used for green
+        bits/pins 3..2 are used for blue
+      for each bit/pin set, sum 240 and 470-ohm resistors to form 75-ohm 1V signals
+      connect signal sets to RED, GREEN, and BLUE on VGA connector
+      always connect group pin 1 to HSYNC on VGA connector via 240-ohm resistor
+      always connect group pin 0 to VSYNC on VGA connector via 240-ohm resistor
+  ______
+  vga_ht
+
+    horizontal number of pixel tiles - must be at least 1
+  ______
+  vga_vt
+
+    vertical number of pixel tiles - must be at least 1
+  ______
+  vga_hx
+
+    horizontal tile expansion factor - must be at least 1
+
+    make sure 16 * vga_ht * vga_hx + ||vga_ho is equal to or at least 16 less than vga_hd
+  ______
+  vga_vx
+
+    vertical tile expansion factor - must be at least 1
+
+    make sure <tileheight> * vga_vt * vga_vx + ||vga_vo does not exceed vga_vd
+      (for interlace, use <tileheight> / 2 * vga_vt * vga_vx + ||vga_vo)
+  ______
+  vga_ho
+
+    horizontal offset in ticks - pos/neg value (0 recommended)
+    shifts the display right/left
+  ______
+  vga_vo
+
+    vertical offset in lines - pos/neg value (0 recommended)
+    shifts the display up/down
+  ______
+  vga_hd
+
+    horizontal display ticks
+  ______
+  vga_hf
+
+    horizontal front porch ticks
+  ______
+  vga_hs
+
+    horizontal sync ticks
+  ______
+  vga_hb
+
+    horizontal back porch ticks
+  ______
+  vga_vd
+
+    vertical display lines
+  ______
+  vga_vf
+
+    vertical front porch lines
+  ______
+  vga_vs
+
+    vertical sync lines
+  ______
+  vga_vb
+
+    vertical back porch lines
+  ________
+  vga_rate
+
+    tick rate in Hz
+
+    driver will limit value to be within 500KHz and 128MHz
+    pixel rate (vga_rate / vga_hx) should be no more than CLKFREQ / 4
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                  ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ë 
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareë
+ëis furnished to do so, subject to the following conditions:                                                                   ë
+ë                                                                                                                              ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.ë
+ë                                                                                                                              ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

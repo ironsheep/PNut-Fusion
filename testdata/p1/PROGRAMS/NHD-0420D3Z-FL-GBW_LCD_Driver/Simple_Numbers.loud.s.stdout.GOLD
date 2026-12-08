@@ -1,0 +1,18 @@
+CON, MAX_LEN, 64
+PARAM, dec, value, 0, 0
+PUB, dec, 0, 1
+PARAM, decf, value, 1, 0
+PARAM, decf, width, 1, 1
+PUB, decf, 1, 2
+PARAM, decx, value, 2, 0
+PARAM, decx, digits, 2, 1
+PUB, decx, 2, 2
+PARAM, hex, value, 3, 0
+PARAM, hex, digits, 3, 1
+PUB, hex, 3, 2
+PARAM, ihex, value, 4, 0
+PARAM, ihex, digits, 4, 1
+PUB, ihex, 4, 2
+PARAM, bin, value, 5, 0
+PARAM, bin, digits, 5, 1
+PUB, bin, 5, 2

@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Objects:
+FloatString
+FloatMath
+Unused Methods:
+vga_text.stop
+vga_text.bin
+OneWire.reset
+OneWire.writeAddress
+OneWire.readAddress
+OneWire.writeByte
+OneWire.writeBits
+OneWire.readByte
+OneWire.readBits
+---------------
+    9 methods removed
+    2 objects removed
+ 1932 bytes saved
+--------------------------

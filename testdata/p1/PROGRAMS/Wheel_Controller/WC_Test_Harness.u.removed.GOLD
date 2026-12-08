@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Methods:
+Wheel_Controller.Clear
+Wheel_Controller.throttle
+Wheel_Controller.JoyStick
+Wheel_Controller.arrival_wait
+Wheel_Controller.get_Speed
+Wheel_Controller.get_Wheel_Position
+Wheel_Controller.set_RampSpeed
+Wheel_Controller.travel_units
+---------------
+    8 methods removed
+    0 objects removed
+  660 bytes saved
+--------------------------

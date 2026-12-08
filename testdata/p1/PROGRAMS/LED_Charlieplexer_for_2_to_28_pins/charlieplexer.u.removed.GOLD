@@ -1,0 +1,19 @@
+Unused Method Elimination:
+Unused Methods:
+charlieplexer.GetNumLeds
+charlieplexer.Enable
+charlieplexer.Disable
+charlieplexer.LedOn
+charlieplexer.LedOff
+charlieplexer.BlinkLed
+charlieplexer.StopBlinking
+charlieplexer.BlinkAll
+charlieplexer.StopBlinkingAll
+charlieplexer.SetBlinkCycles
+charlieplexer.CalcLedNum
+charlieplexer.CalcLedRowCol
+---------------
+   12 methods removed
+    0 objects removed
+  232 bytes saved
+--------------------------

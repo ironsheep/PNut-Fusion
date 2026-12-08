@@ -1,0 +1,98 @@
+CON, WrStat, 256
+CON, WrData, 33554432
+CON, WrSRAM, 131072
+CON, RdData, 50331648
+CON, RdSRAM, 196608
+CON, Status, 5
+CON, WrtEna, 6
+CON, SecEra, 536870912
+CON, JEDEC, 159
+CON, JEDEC1M, 83231
+CON, JEDEC2M, 1388783
+CON, JEDEC4M, 1454319
+CON, JEDEC8M, 1519855
+CON, invDev, 0
+CON, SRAM0, 1
+CON, SRAM1, 2
+CON, FLASH, 3
+CON, ADC, 4
+CON, microSD, 5
+CON, SPI6, 6
+CON, SPI7, 7
+CON, Busy, 1
+CON, AllOnes, -1
+CON, maxSeg, 254
+CON, secSize, 4096
+CON, secHdr, 16
+CON, secMask, 4095
+CON, dataSize, 4080
+CON, initCkSm, 2028
+PARAM, start, Clr, 0, 0
+PARAM, start, Inc, 0, 1
+PARAM, start, DIO, 0, 2
+PARAM, start, DO, 0, 3
+PARAM, start, Clk, 0, 4
+PUB, start, 0, 5
+PUB, stop, 1, 0
+PARAM, setVideo, cogNo1, 2, 0
+PARAM, setVideo, cogNo2, 2, 1
+PUB, setVideo, 2, 2
+PUB, flashSize, 3, 0
+PARAM, GetADC, sglDiff, 4, 0
+PARAM, GetADC, oddSign, 4, 1
+PUB, GetADC, 4, 2
+PARAM, readSRAM, addr, 5, 0
+PARAM, readSRAM, data, 5, 1
+PARAM, readSRAM, count, 5, 2
+PUB, readSRAM, 5, 3
+PARAM, writeSRAM, addr, 6, 0
+PARAM, writeSRAM, data, 6, 1
+PARAM, writeSRAM, count, 6, 2
+PUB, writeSRAM, 6, 3
+PARAM, readData, addr, 7, 0
+PARAM, readData, data, 7, 1
+PARAM, readData, count, 7, 2
+PUB, readData, 7, 3
+PARAM, writeData, addr, 8, 0
+PARAM, writeData, data, 8, 1
+PARAM, writeData, count, 8, 2
+PUB, writeData, 8, 3
+PARAM, eraseData, addr, 9, 0
+PUB, eraseData, 9, 1
+PARAM, initFile, p, 10, 0
+PARAM, initFile, s, 10, 1
+PUB, initFile, 10, 2
+PARAM, firstFile, p, 11, 0
+PUB, firstFile, 11, 1
+PARAM, nextFile, p, 12, 0
+PUB, nextFile, 12, 1
+PARAM, openFile, p, 13, 0
+PUB, openFile, 13, 1
+PARAM, eraseFile, p, 14, 0
+PUB, eraseFile, 14, 1
+PARAM, createFile, p, 15, 0
+PUB, createFile, 15, 1
+PARAM, readFile, p, 16, 0
+PARAM, readFile, a, 16, 1
+PARAM, readFile, c, 16, 2
+PUB, readFile, 16, 3
+PARAM, writeFile, p, 17, 0
+PARAM, writeFile, a, 17, 1
+PARAM, writeFile, c, 17, 2
+PUB, writeFile, 17, 3
+PARAM, str, p, 18, 0
+PARAM, str, s, 18, 1
+PUB, str, 18, 2
+PARAM, dec, p, 19, 0
+PARAM, dec, value, 19, 1
+PUB, dec, 19, 2
+PARAM, hex, p, 20, 0
+PARAM, hex, value, 20, 1
+PARAM, hex, digits, 20, 2
+PUB, hex, 20, 3
+PARAM, bin, p, 21, 0
+PARAM, bin, value, 21, 1
+PARAM, bin, digits, 21, 2
+PUB, bin, 21, 3
+PARAM, bootFile, p, 22, 0
+PUB, bootFile, 22, 1

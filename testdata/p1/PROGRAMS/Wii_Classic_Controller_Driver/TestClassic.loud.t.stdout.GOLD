@@ -1,0 +1,5 @@
+TestClassic.spin
+|-ClassicCtrl.spin
+  |-i2cObject.spin
+|-Extended_FDSerial.spin
+  |-FullDuplexSerial.spin

@@ -1,0 +1,28 @@
+Unused Method Elimination:
+Unused Methods:
+simple_serial.rx
+simple_serial.tx
+simple_serial.str
+SparkFun_Serial_LCD.finalize
+SparkFun_Serial_LCD.putc
+SparkFun_Serial_LCD.str
+SparkFun_Serial_LCD.dec
+SparkFun_Serial_LCD.hex
+SparkFun_Serial_LCD.cls
+SparkFun_Serial_LCD.home
+SparkFun_Serial_LCD.gotoxy
+SparkFun_Serial_LCD.clrln
+SparkFun_Serial_LCD.cursor
+SparkFun_Serial_LCD.scrollLeft
+SparkFun_Serial_LCD.scrollRight
+SparkFun_Serial_LCD.cursorLeft
+SparkFun_Serial_LCD.cursorRight
+SparkFun_Serial_LCD.displayOff
+SparkFun_Serial_LCD.displayOn
+SparkFun_Serial_LCD.backLight
+SparkFun_Serial_LCD.Posit
+---------------
+   21 methods removed
+    0 objects removed
+  616 bytes saved
+--------------------------

@@ -1,0 +1,63 @@
+PARAM, buildString, character, 0, 0
+PUB, buildString, 0, 1
+PARAM, builtString, resetString, 1, 0
+PUB, builtString, 1, 1
+PUB, builderNumber, 2, 0
+PUB, builderFull, 3, 0
+PARAM, stringCompareCS, characters, 4, 0
+PARAM, stringCompareCS, otherCharacters, 4, 1
+PUB, stringCompareCS, 4, 2
+PARAM, stringCompareCI, characters, 5, 0
+PARAM, stringCompareCI, otherCharacters, 5, 1
+PUB, stringCompareCI, 5, 2
+PARAM, stringCopy, whereToPut, 6, 0
+PARAM, stringCopy, whereToGet, 6, 1
+PUB, stringCopy, 6, 2
+PARAM, stringConcatenate, whereToPut, 7, 0
+PARAM, stringConcatenate, whereToGet, 7, 1
+PUB, stringConcatenate, 7, 2
+PARAM, stringToLowerCase, characters, 8, 0
+PUB, stringToLowerCase, 8, 1
+PARAM, stringToUpperCase, characters, 9, 0
+PUB, stringToUpperCase, 9, 1
+PARAM, trimString, characters, 10, 0
+PUB, trimString, 10, 1
+PARAM, tokenizeString, characters, 11, 0
+PUB, tokenizeString, 11, 1
+PARAM, findCharacter, stringToSearch, 12, 0
+PARAM, findCharacter, characterToFind, 12, 1
+PUB, findCharacter, 12, 2
+PARAM, replaceCharacter, stringToSearch, 13, 0
+PARAM, replaceCharacter, characterToReplace, 13, 1
+PARAM, replaceCharacter, characterToReplaceWith, 13, 2
+PUB, replaceCharacter, 13, 3
+PARAM, replaceAllCharacters, stringToSearch, 14, 0
+PARAM, replaceAllCharacters, characterToReplace, 14, 1
+PARAM, replaceAllCharacters, characterToReplaceWith, 14, 2
+PUB, replaceAllCharacters, 14, 3
+PARAM, findString, stringToSearch, 15, 0
+PARAM, findString, stringToFind, 15, 1
+PUB, findString, 15, 2
+PARAM, replaceString, stringToSearch, 16, 0
+PARAM, replaceString, stringToReplace, 16, 1
+PARAM, replaceString, stringToReplaceWith, 16, 2
+PUB, replaceString, 16, 3
+PARAM, replaceAllStrings, stringToSearch, 17, 0
+PARAM, replaceAllStrings, stringToReplace, 17, 1
+PARAM, replaceAllStrings, stringToReplaceWith, 17, 2
+PUB, replaceAllStrings, 17, 3
+PARAM, integerToDecimal, number, 18, 0
+PARAM, integerToDecimal, length, 18, 1
+PUB, integerToDecimal, 18, 2
+PARAM, integerToHexadecimal, number, 19, 0
+PARAM, integerToHexadecimal, length, 19, 1
+PUB, integerToHexadecimal, 19, 2
+PARAM, integerToBinary, number, 20, 0
+PARAM, integerToBinary, length, 20, 1
+PUB, integerToBinary, 20, 2
+PARAM, decimalToInteger, characters, 21, 0
+PUB, decimalToInteger, 21, 1
+PARAM, hexadecimalToInteger, characters, 22, 0
+PUB, hexadecimalToInteger, 22, 1
+PARAM, binaryToInteger, characters, 23, 0
+PUB, binaryToInteger, 23, 1

@@ -1,0 +1,27 @@
+CON, Sp, 0
+CON, Fo, 1
+CON, Ha, 2
+CON, Ge, 16
+CON, sWord, 1
+CON, sLong, 2
+CON, iWord, 2
+CON, iLong, 4
+PARAM, Init, ard_H, 0, 0
+PARAM, Init, ard_Q, 0, 1
+PARAM, Init, adr_s, 0, 2
+PARAM, Init, val_cfg, 0, 3
+PUB, Init, 0, 4
+PUB, Stop, 1, 0
+PUB, Trig, 2, 0
+PUB, Wait, 3, 0
+PUB, Sync, 4, 0
+PARAM, We, i, 5, 0
+PUB, We, 5, 1
+PARAM, Be, i, 6, 0
+PUB, Be, 6, 1
+PARAM, Ph, i, 7, 0
+PUB, Ph, 7, 1
+PARAM, Re, i, 8, 0
+PUB, Re, 8, 1
+PARAM, Im, i, 9, 0
+PUB, Im, 9, 1

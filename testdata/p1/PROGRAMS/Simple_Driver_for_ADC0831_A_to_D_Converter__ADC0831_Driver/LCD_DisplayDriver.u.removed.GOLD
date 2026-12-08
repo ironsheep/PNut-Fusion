@@ -1,0 +1,21 @@
+Unused Method Elimination:
+Unused Methods:
+LCD_DisplayDriver.OutChar
+LCD_DisplayDriver.OutText
+LCD_DisplayDriver.OutStr
+LCD_DisplayDriver.OutBin
+LCD_DisplayDriver.OutHex
+LCD_DisplayDriver.OutNum
+LCD_DisplayDriver.ClearDisplay
+LCD_DisplayDriver.GotoRowCol
+LCD_DisplayDriver.BacklightOn
+LCD_DisplayDriver.BacklightOff
+LCD_DisplayDriver.CursorOff
+LCD_DisplayDriver.CursorOn
+LCD_DisplayDriver.valToStr
+LCD_DisplayDriver.txChar
+---------------
+   14 methods removed
+    0 objects removed
+  420 bytes saved
+--------------------------

@@ -1,0 +1,50 @@
+PARAM, start, dpinm, 0, 0
+PARAM, start, cpinm, 0, 1
+PARAM, start, dpin, 0, 2
+PARAM, start, cpin, 0, 3
+PUB, start, 0, 4
+PARAM, startx, dpinm, 1, 0
+PARAM, startx, cpinm, 1, 1
+PARAM, startx, dpin, 1, 2
+PARAM, startx, cpin, 1, 3
+PARAM, startx, locks, 1, 4
+PARAM, startx, auto, 1, 5
+PUB, startx, 1, 6
+PUB, stop, 2, 0
+PUB, keyboardpresent, 3, 0
+PUB, key, 4, 0
+PUB, getkey, 5, 0
+PUB, newkey, 6, 0
+PUB, gotkey, 7, 0
+PUB, clearkeys, 8, 0
+PARAM, keystate, k, 9, 0
+PUB, keystate, 9, 1
+PUB, mousepresent, 10, 0
+PARAM, button, b, 11, 0
+PUB, button, 11, 1
+PUB, buttons, 12, 0
+PUB, abs_x, 13, 0
+PUB, abs_y, 14, 0
+PUB, abs_z, 15, 0
+PUB, delta_reset, 16, 0
+PUB, delta_x, 17, 0
+PUB, delta_y, 18, 0
+PUB, delta_z, 19, 0
+PARAM, bound_limits, xmin, 20, 0
+PARAM, bound_limits, ymin, 20, 1
+PARAM, bound_limits, zmin, 20, 2
+PARAM, bound_limits, xmax, 20, 3
+PARAM, bound_limits, ymax, 20, 4
+PARAM, bound_limits, zmax, 20, 5
+PUB, bound_limits, 20, 6
+PARAM, bound_scales, x_scale, 21, 0
+PARAM, bound_scales, y_scale, 21, 1
+PARAM, bound_scales, z_scale, 21, 2
+PUB, bound_scales, 21, 3
+PARAM, bound_preset, lx, 22, 0
+PARAM, bound_preset, ly, 22, 1
+PARAM, bound_preset, z, 22, 2
+PUB, bound_preset, 22, 3
+PUB, bound_x, 23, 0
+PUB, bound_y, 24, 0
+PUB, bound_z, 25, 0

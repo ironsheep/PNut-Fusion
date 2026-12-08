@@ -1,0 +1,4 @@
+top.spin(19:7) : error : Undefined symbol
+Line:
+  e = FOO
+Offending Item: FOO

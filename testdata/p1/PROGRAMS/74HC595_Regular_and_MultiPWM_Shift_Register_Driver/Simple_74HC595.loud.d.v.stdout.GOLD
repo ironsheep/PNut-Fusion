@@ -1,0 +1,205 @@
+Compiling...
+Simple_74HC595.spin
+Done.
+Program size is 212 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: OUT
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: WHAT
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: DATAPTR
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: HIGH
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: LOW
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: SETBIT
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: SHIFTDATA
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CLOCKPIN
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: LATCHPIN
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: DATAPIN
+TYPE: 4A   VALUE: 00000020 (00000000)   NAME: INIT_ASM
+TYPE: 4A   VALUE: 00000068 (00000048)   NAME: DO_LOOP
+TYPE: 4A   VALUE: 00000074 (00000054)   NAME: SHIFT_BIT
+TYPE: 4B   VALUE: 00000094 (00000074)   NAME: VAL
+TYPE: 4B   VALUE: 00000094 (00000078)   NAME: SRCLK
+TYPE: 4B   VALUE: 00000094 (0000007c)   NAME: SRLATCH
+TYPE: 4B   VALUE: 00000094 (00000080)   NAME: SRDATA
+TYPE: 4B   VALUE: 00000094 (00000084)   NAME: BIT
+TYPE: 4B   VALUE: 00000094 (00000088)   NAME: T1
+TYPE: 4B   VALUE: 00000094 (0000008c)   NAME: T2
+TYPE: 4B   VALUE: 00000094 (00000090)   NAME: COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLOCK_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LATCH_PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA_PIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BIT_POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BIT_POS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BIT_POS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+
+Distilled longs: 0
+
+OBJ bytes: 239
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 00 C4 00 C4 00 08 00 94 00 00 00 A0 00 00 00   ................
+0010- A3 00 00 00 A6 00 00 00 A9 00 00 00 AF 00 00 00   ................
+0020- B6 00 00 00 F0 45 BC A0 04 44 FC 80 22 46 BC 08   .....E...D.."F..
+0030- 01 3C FC A0 23 3C BC 2C 04 44 FC 80 22 46 BC 08   .<..#<.,.D.."F..
+0040- 01 3E FC A0 23 3E BC 2C 04 44 FC 80 22 46 BC 08   .>..#>.,.D.."F..
+0050- 01 40 FC A0 23 40 BC 2C 1E EC BF 68 1F EC BF 68   .@..#@.,...h...h
+0060- 20 EC BF 68 00 44 FC A2 1E E8 BF 7C F0 3B BC 08    ..h.D.....|.;..
+0070- 1F E8 BF 7C 20 48 FC A0 01 3A FC 2D 1E E8 BF 7C   ...| H...:.-...|
+0080- 20 E8 BF 70 00 00 00 00 1E E8 BF 78 15 48 FC E4    ..p.......x.H..
+0090- 1F E8 BF 78 12 00 7C 5C 64 45 68 49 6C 4D 34 C7   ...x..|\dEhIlM4.
+00A0- 20 43 2C 32 64 41 32 40 33 32 43 33 32 36 64 E3    C,2dA2@32C326d.
+00B0- 42 4A 32 36 64 E3 E7 42 48 32 68 0A 06 01 64 05   BJ26d..BH2h...d.
+00C0- 05 04 04 01 64 05 06 32 98 49 4E 49 54 03 4F 55   ....d..2.INIT.OU
+00D0- 54 01 57 48 41 54 00 44 41 54 41 50 54 52 00 48   T.WHAT.DATAPTR.H
+00E0- 49 47 48 01 4C 4F 57 01 53 45 54 42 49 54 02      IGH.LOW.SETBIT.
+Object "Simple_74HC595" Interface:
+
+PUB  init(clock_pin, latch_pin, data_pin)
+PUB  Out(data)
+PUB  What
+PUB  DataPtr
+PUB  High(bit_pos)
+PUB  Low(bit_pos)
+PUB  SetBit(bit_pos, state)
+
+Program:  49 Longs
+Variable: 4 Longs
+        74HC595 Driver v1.0 March 2009
+        Data output to up to 4 74HC595's in series
+        
+        Copyright Dennis Ferron 
+        Contact:  dennis.ferron@gmail.com
+        See end of file for terms of use
+
+Summary:
+        Easily control up to four 74HC595 shift registers in series (gives up to 32 outputs).
+        An assembly language cog free-runs, continuously updating the shift registers.
+        The handshake-free operation of this code is easy to understand and use.
+
+Operation:        
+        This driver works as simply as possible:  it reads the value in the ShiftData
+        variable continuously (thousands of times a second) and shifts the 32 bits of
+        data in the variable out to up to four 74HC595's.  There is no handshaking,
+        no commands to pass to the assembly routine or waiting for output to finish.
+        Just whatever bits you set in ShiftData will be set in the 74HC595 outputs.
+
+        If you have less than four shift registers, don't worry; the driver will
+        simply use however many you have.  The most significant bits will end up
+        in the shift registers furthest out, while the least significant bits stay
+        in the closest shift register.  For instance, if you have only two shift
+        registers, bits 0 - 7 will be in the first stage, bits 8 - 15 will be
+        output to the second stage, and bits 16 - 31 will just drop into nothingness.
+
+        The order in which bits end up in the shift registers is the LSB of
+        each byte will be in QA and the MSB will be in QH. 
+
+Wiring:
+        Different vendors name the pins of the '595 differently, making things very
+        confusing.  Motorola's names are the most descriptive; the rest
+        are ridiculous gobbledygook.  Here's a table of equivalent pin names:
+
+                  Pins
+        Vendor    14    13   12     11     10     9
+
+        Phillips  Ds    /OE  STcp   SHcp   /MR    Q7'
+
+        ST        SI    /G   RCK    SCK    /SCLR  QH'
+        
+        Motorola  A     Out. Latch  Shift  RESET  SQH
+                        En.  Clock  Clock
+        
+        Propeller Data       Latch  Shift
+        Pin name  Pin        Pin    Pin
+
+        I've used Motorola's pin names in the following diagram:
+                
+                      Ÿ
+                  QB  ˜1  16™  Vcc                 
+                  QC  ˜2   15™  QA                                
+                  QD  ˜3   14™  A (Data in from Propeller)              
+                  QE  ˜4   13™ Output Enable (Ground each one)            
+                  QF  ˜5   12™      Latch Clock         
+                  QG  ˜6   11™ ‘      Shift Clock 
+                  QH  ˜7   10™   RESET 
+                 gnd  ˜7    9™ QH' ‘ ‘  ‘
+                      œ       ‘     ‘ ‘  ‘    Notes:
+                                     ‘     ‘ ‘  ‘     Propeller feeds data into "A" input of first stage.
+                      Ÿ       ‘     ‘ ‘  ‘     QH' from first stage feeds into A of next stage
+                  QB  ˜1  16™  Vcc  ‘     ‘ ‘  ‘     Tie all RESET, Latch Clock and Shift Clock pins together    
+                  QC  ˜2   15™  QA   ‘     ‘ ‘  ‘     QA - QH are data outputs: Vcc = 1, gnd = 0                  
+                  QD  ˜3   14™œ A   ‘ ‘  ‘             
+                  QE  ˜4   13™‘‘‘  Output Enable (Ground each output enable)               
+                  QF  ˜5   12™‘š‘  Latch Clock (to LatchPin from Propeller)                 
+                  QG  ˜6   11™š‘  Shift Clock (to ClockPin from Propeller)
+                  QH  ˜7   10™š  RESET (to Vcc or to Propeller's Reset pin)
+                 gnd  ˜7    9™ Qh'
+                      œ       ‘
+                                    to next 74HC595 Data in (pin 14)
+                                     or leave disconnected if last one
+
+        Note 1: This object doesn't use the output enables, so I have you ground them to leave
+                them always on.  If you need output enable control, tie all the output enables
+                together and then set the output enable in your own code as you need it.
+                
+        Note 2: When you program the Propeller, whatever outputs were 1 at the time the Propeller
+                halted to accept its new program, will remain on for the duration of the download
+                of the new program.  This can have bad consequences on a robot if, for instance,
+                that 1 that was set is controlling a motor, and the motor continues to run.
+                I haven't tried it, but it should be possible to connect the reset lines from
+                all the 74HC595's to the reset line of the Propeller, so that when the Propeller
+                programming tool (i.e. Prop Plug) resets the Propeller, it will also clear
+                the shift registers and set their outputs to 0.
+
+
+_________________________________________
+PUB  init(clock_pin, latch_pin, data_pin)
+
+ Launches the shift-out asm routine. 
+______________
+PUB  Out(data)
+
+ Outputs value of data directly.
+  Use this to set all the outputs to a known state at once. 
+_________
+PUB  What
+
+  Returns the last data shifted out.
+
+____________
+PUB  DataPtr
+
+  Returns a pointer to the shiftdata variable, so it can be passed to an asm routine.
+
+__________________
+PUB  High(bit_pos)
+
+  Sets specified bit high.
+
+_________________
+PUB  Low(bit_pos)
+
+  Sets specified bit low.
+
+___________________________
+PUB  SetBit(bit_pos, state)
+
+  Sets specified bit to specified state.
+  Assembly language 74HC595 driver.  Runs continously.  
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

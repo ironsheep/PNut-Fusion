@@ -1,0 +1,4 @@
+top.spin(2:5) : error : Expected an expression term
+Line:
+  x[zz] := 1
+Offending Item: zz

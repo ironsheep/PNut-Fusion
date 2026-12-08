@@ -1,0 +1,18 @@
+CON, CTR, 8
+CON, FRQ, 10
+CON, PHS, 12
+CON, MaxServos, 14
+CON, MinPulses, 10
+CON, ExtraPulses, 2
+CONF, pidiv2, 1.570796
+CONF, pimul2, 6.283185
+PARAM, start, pinAddrLV, 0, 0
+PARAM, start, CurrPosAddrLV, 0, 1
+PARAM, start, NewPosAddrLV, 0, 2
+PARAM, start, NumPulsesAddrLV, 0, 3
+PARAM, start, GradMoveAddrLV, 0, 4
+PARAM, start, AccDecMoveAddrLV, 0, 5
+PARAM, start, HoldPulseAddrLV, 0, 6
+PARAM, start, NumServosLV, 0, 7
+PUB, start, 0, 8
+PUB, stop, 1, 0

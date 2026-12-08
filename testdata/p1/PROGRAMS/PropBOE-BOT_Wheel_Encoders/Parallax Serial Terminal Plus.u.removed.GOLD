@@ -1,0 +1,42 @@
+Unused Method Elimination:
+Unused Methods:
+Parallax Serial Terminal Plus.Box
+Parallax Serial Terminal Plus.NoBox
+Parallax Serial Terminal Plus.Border
+Parallax Serial Terminal Plus.ChangeTab
+Parallax Serial Terminal Plus.Chars
+Parallax Serial Terminal Plus.Str
+Parallax Serial Terminal Plus.StrIn
+Parallax Serial Terminal Plus.StrInMax
+Parallax Serial Terminal Plus.Dec
+Parallax Serial Terminal Plus.DecIn
+Parallax Serial Terminal Plus.Bin
+Parallax Serial Terminal Plus.BinIn
+Parallax Serial Terminal Plus.Hex
+Parallax Serial Terminal Plus.HexIn
+Parallax Serial Terminal Plus.ClearEnd
+Parallax Serial Terminal Plus.ClearBelow
+Parallax Serial Terminal Plus.Home
+Parallax Serial Terminal Plus.Position
+Parallax Serial Terminal Plus.PositionX
+Parallax Serial Terminal Plus.PositionY
+Parallax Serial Terminal Plus.NewLine
+Parallax Serial Terminal Plus.LineFeed
+Parallax Serial Terminal Plus.MoveLeft
+Parallax Serial Terminal Plus.MoveRight
+Parallax Serial Terminal Plus.MoveUp
+Parallax Serial Terminal Plus.MoveDown
+Parallax Serial Terminal Plus.Backspace
+Parallax Serial Terminal Plus.Beep
+Parallax Serial Terminal Plus.RxCount
+Parallax Serial Terminal Plus.RxFlush
+Parallax Serial Terminal Plus.LockTransmit
+Parallax Serial Terminal Plus.UnlockTransmit
+Parallax Serial Terminal Plus.LockReceive
+Parallax Serial Terminal Plus.UnlockReceive
+Parallax Serial Terminal Plus.StrToBase
+---------------
+   35 methods removed
+    0 objects removed
+ 1500 bytes saved
+--------------------------

@@ -1,0 +1,6 @@
+CON, _CLKMODE, 8
+CON, _XINFREQ, 5000000
+CON, samples, 64
+CON, shifts, 6
+CON, threshold, 2
+PUB, Main, 0, 0

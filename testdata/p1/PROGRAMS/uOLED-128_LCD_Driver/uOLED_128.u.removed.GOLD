@@ -1,0 +1,42 @@
+Unused Method Elimination:
+Unused Methods:
+FullDuplexSerial.str
+FullDuplexSerial.strdl
+FullDuplexSerial.dec
+FullDuplexSerial.hex
+FullDuplexSerial.bin
+Clock.Init
+Clock.SetClock
+Clock.PauseUSec
+Clock.PauseSec
+Clock.MarkSync
+Clock.WaitSyncUSec
+Clock.WaitSyncMSec
+Clock.WaitSyncSec
+Clock.Valid
+Clock.OneBit
+uOLED_128.SHUTDOWN
+uOLED_128.BACKGROUND
+uOLED_128.PUT_PIXEL
+uOLED_128.READ_PIXEL
+uOLED_128.CIRCLE
+uOLED_128.LINE
+uOLED_128.RECTANGLE
+uOLED_128.PAINT
+uOLED_128.BUTTON
+uOLED_128.BLOCK_COPY
+uOLED_128.FONT_SIZE
+uOLED_128.TEXT_MODE
+uOLED_128.FCHAR
+uOLED_128.UCHAR
+uOLED_128.TEXT
+uOLED_128.DISPLAY
+uOLED_128.CONTRAST
+uOLED_128.FADE_OUT
+uOLED_128.POWER
+uOLED_128.IMAGE
+---------------
+   35 methods removed
+    0 objects removed
+ 1636 bytes saved
+--------------------------

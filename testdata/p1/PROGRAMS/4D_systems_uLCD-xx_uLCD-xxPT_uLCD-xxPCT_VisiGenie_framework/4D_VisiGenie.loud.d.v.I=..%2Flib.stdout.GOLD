@@ -1,0 +1,272 @@
+Compiling...
+4D_VisiGenie.spin
+|-FullDuplexSerial.spin
+Done.
+Program size is 964 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CMDREADVALUE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CMDWRITEVALUE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CMDWRITESTRING
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: CMDSETCONTRAST
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: CMDOBJEVENT
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: CMDRAISEDEVENT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: OBJDIPSWITCH
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: OBJKNOB
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: OBJROCKERSWITCH
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: OBJROTARYSWITCH
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: OBJSLIDER
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: OBJTRACKBAR
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: OBJWINBUTTON
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: OBJANGULARMETER
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: OBJCOOLGAUGE
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: OBJCUSTOMDIGITS
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: OBJFORM
+TYPE: 43   VALUE: 0000000B (00000000)   NAME: OBJGAUGE
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: OBJIMAGE
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: OBJKEYBOARD
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: OBJLED
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: OBJLEDDIGITS
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: OBJMETER
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: OBJSTRINGS
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: OBJTHERMOMETER
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: OBJUSERLED
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: OBJVIDEO
+TYPE: 43   VALUE: 00000016 (00000000)   NAME: OBJSOUND
+TYPE: 43   VALUE: 00000017 (00000000)   NAME: OBJTIMER
+TYPE: 43   VALUE: 00000018 (00000000)   NAME: OBJSPECTRUM
+TYPE: 43   VALUE: 00000019 (00000000)   NAME: OBJSCOPE
+TYPE: 43   VALUE: 0000001B (00000000)   NAME: OBJUSERIMAGE
+TYPE: 43   VALUE: 00000021 (00000000)   NAME: OBJUSERBUTTON
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: ACKRESP
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: NAKRESP
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: READOBJVALUE
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: PACKSPECTRUMVALUE
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: WRITEOBJVALUE
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: WRITESTRING
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: SETCONTRAST
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: POLLREPORTOBJ
+TYPE: 53   VALUE: 00000108 (00000005)   NAME: SENDBYTE
+TYPE: 53   VALUE: 00000009 (00000005)   NAME: SENDCHKSUM
+TYPE: 53   VALUE: 0000000A (00000005)   NAME: RTNBLNACK
+TYPE: 4F   VALUE: 0000000B (00000000)   NAME: LCDSERIAL
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: RXCHECK
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: RXTIME
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000020B (00000000)   NAME: BIN
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: RXSTRBUFF
+TYPE: 45   VALUE: 00000021 (00000000)   NAME: CHKSUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: OBJECTID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OBJECTINDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BARINDEX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BARVALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: OBJECTID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: OBJECTINDEX
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: OBJECTINDEX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WAIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATABYTE
+
+Distilled longs: 0
+
+OBJ bytes: 1593
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 6C 00 B4 03 04 01 0B 01 30 00 04 00 43 00 00 00   l.......0...C...
+0010- 5C 00 00 00 64 00 00 00 86 00 00 00 A8 00 00 00   \...d...........
+0020- BC 00 00 00 E4 00 00 00 EE 00 00 00 F8 00 00 00   ................
+0030- 04 01 24 00 01 64 68 35 3A 01 C2 00 06 0B 01 01   ..$..dh5:.......
+0040- 38 0A 35 35 05 04 32 01 35 05 08 01 64 05 08 01   8.55..2.5...d...
+0050- 68 05 08 01 05 09 00 34 05 07 61 37 2F 62 48 32   h......4..a7/bH2
+0060- 64 37 02 E3 68 EA 33 32 01 36 05 08 01 64 05 08   d7..h.32.6...d..
+0070- 01 68 05 08 01 6C 37 02 E2 05 08 01 6C 37 27 E8   .h...l7.....l7'.
+0080- 05 08 01 05 09 00 05 0A 33 32 01 37 00 05 08 01   ........32.7....
+0090- 64 05 08 01 68 16 05 08 68 80 0A 08 01 6A AE 80   d...h...h....j..
+00A0- 05 08 04 74 01 05 09 00 05 0A 33 32 01 37 01 05   ...t......32.7..
+00B0- 08 01 64 37 23 E8 05 08 01 05 09 00 05 0A 33 32   ..d7#.........32
+00C0- 64 0A 06 01 06 0B 06 04 0A 00 06 0B 04 35 F9 0A   d............5..
+00D0- 02 34 33 37 01 08 0C 37 02 62 43 00 06 0B 06 62   .437...7.bC....b
+00E0- 4A 09 74 01 06 0B 06 32 01 64 06 0B 07 64 8A 21   J.t....2.d...d.!
+00F0- 4B 32 01 88 21 06 0B 07 35 89 21 32 00 06 0B 06   K2..!...5.!2....
+0100- 38 15 FB 33 32 00 00 00 B0 02 0C 00 80 01 00 00   8..32...........
+0110- A2 01 00 00 B0 01 00 00 BA 01 00 00 CD 01 04 00   ................
+0120- EA 01 00 00 F6 01 00 00 17 02 00 00 24 02 08 00   ............$...
+0130- 70 02 00 00 98 02 00 00 F0 A9 BC A0 10 A8 FC 80   p...............
+0140- 54 AA BC 08 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80   T.......U..,....
+0150- 54 AA BC 08 01 BE FC A0 55 BE BC 2C 04 A8 FC 80   T.......U..,....
+0160- 54 AE BC 08 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80   T.......T.......
+0170- 54 B4 BC 08 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62   T...Z.........|b
+0180- 02 AE 7C 61 5F E8 9B 68 5F EC AB 68 33 C8 FC A0   ..|a_..h_..h3...
+0190- 64 BC BC 5C 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C   d..\..|b..<a..d\
+01A0- 09 B8 FC A0 58 BA BC A0 01 BA FC 28 F1 BB BC 80   ....X......(....
+01B0- 58 BA BC 80 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84   X...d..\].......
+01C0- 00 A8 7C C1 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30   ..|...L\..<a...0
+01D0- 1E B8 FC E4 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62   .......(...`..|b
+01E0- FF B6 D4 6C F0 AB BC 08 5A AA BC 80 55 B6 3C 00   ...l....Z...U.<.
+01F0- 5A AA BC 84 01 AA FC 80 0F AA FC 60 F0 AB 3C 08   Z..........`..<.
+0200- 16 00 7C 5C 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80   ..|\^..\........
+0210- 54 AA BC 08 04 A8 FC 80 54 AC BC 08 56 AA 3C 86   T.......T...V.<.
+0220- 33 00 68 5C 60 AC BC 80 56 C2 BC 00 60 AC BC 84   3.h\`...V...`...
+0230- 01 AC FC 80 0F AC FC 60 54 AC 3C 08 00 C3 FC 68   .......`T.<....h
+0240- 02 C2 FC 2C 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0   ...,...h........
+0250- 04 AE 7C 62 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29   ..|b..|a...l...)
+0260- 5F E8 AB 70 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C   _..p_..tX...^..\
+0270- 63 A8 BC A0 F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C   c.........|.M.L\
+0280- 46 C4 FC E4 33 00 7C 5C 01 05 02 47 35 37 01 1A   F...3.|\...G57..
+0290- 57 67 37 21 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34   Wg7!.5.p.. .(.$4
+02A0- C7 30 47 28 36 EC 42 80 61 32 40 0A 05 42 98 36   .0G(6.B.a2@..B.6
+02B0- ED 21 47 35 38 09 1A 32 00 05 04 35 FE 0A 02 04   .!G58..2...5....
+02C0- 77 32 62 3E 48 44 FB 0A 0B 48 98 28 61 48 36 EC   w2b>HD...H.(aH6.
+02D0- 37 23 E8 49 32 3F 91 69 00 05 04 62 80 35 FE 3F   7#.I2?.i...b.5.?
+02E0- 91 68 ED 35 C0 39 03 E8 F6 F6 64 FA F2 0B 02 04   .h.5.9....d.....
+02F0- 67 32 00 05 04 62 80 35 F9 0A 02 04 75 32 50 4C   g2...b.5....u2PL
+0300- 36 EC 37 23 E8 FB 0B 02 04 74 64 4C 99 38 4C 36   6.7#.....tdL.8L6
+0310- EC 37 23 E8 4D 5C 37 02 E8 0A 03 01 05 06 32 64   .7#.M\7.......2d
+0320- 16 08 08 01 66 AE 80 05 07 09 78 32 64 37 1E FC   ....f.....x2d7..
+0330- 6D 64 35 F9 0A 0A 64 6C EC E9 65 01 38 2D 05 07   md5...dl..e.8-..
+0340- 3B 3B 9A CA 00 69 38 0A 08 2D 64 68 FE 0A 16 01   ;;...i8..-dh....
+0350- 64 68 F6 38 30 EC 6C 68 36 FC F4 EC 05 07 68 66   dh.80.lh6.....hf
+0360- 57 62 1C 04 0C 60 68 36 FC F2 0A 05 01 38 30 05   Wb...`h6.....80.
+0370- 07 38 0A 6A 56 09 53 32 37 02 68 ED 37 00 E3 66   .8.jV.S27.h.7..f
+0380- 43 68 08 1B 01 35 39 02 93 37 01 66 C1 37 23 E8   Ch...59..7.f.7#.
+0390- 38 30 38 39 12 38 41 38 46 12 0F 05 07 09 65 32   8089.8A8F.....e2
+03A0- 37 04 68 ED 66 43 68 08 0D 01 36 66 C1 36 E8 38   7.h.fCh...6f.6.8
+03B0- 30 EC 05 07 09 73 32 00 7F 43 4D 44 52 45 41 44   0....s2..CMDREAD
+03C0- 56 41 4C 55 45 10 00 00 00 00 43 4D 44 57 52 49   VALUE.....CMDWRI
+03D0- 54 45 56 41 4C 55 45 10 01 00 00 00 43 4D 44 57   TEVALUE.....CMDW
+03E0- 52 49 54 45 53 54 52 49 4E 47 10 02 00 00 00 43   RITESTRING.....C
+03F0- 4D 44 53 45 54 43 4F 4E 54 52 41 53 54 10 04 00   MDSETCONTRAST...
+0400- 00 00 43 4D 44 4F 42 4A 45 56 45 4E 54 10 05 00   ..CMDOBJEVENT...
+0410- 00 00 43 4D 44 52 41 49 53 45 44 45 56 45 4E 54   ..CMDRAISEDEVENT
+0420- 10 07 00 00 00 4F 42 4A 44 49 50 53 57 49 54 43   .....OBJDIPSWITC
+0430- 48 10 00 00 00 00 4F 42 4A 4B 4E 4F 42 10 01 00   H.....OBJKNOB...
+0440- 00 00 4F 42 4A 52 4F 43 4B 45 52 53 57 49 54 43   ..OBJROCKERSWITC
+0450- 48 10 02 00 00 00 4F 42 4A 52 4F 54 41 52 59 53   H.....OBJROTARYS
+0460- 57 49 54 43 48 10 03 00 00 00 4F 42 4A 53 4C 49   WITCH.....OBJSLI
+0470- 44 45 52 10 04 00 00 00 4F 42 4A 54 52 41 43 4B   DER.....OBJTRACK
+0480- 42 41 52 10 05 00 00 00 4F 42 4A 57 49 4E 42 55   BAR.....OBJWINBU
+0490- 54 54 4F 4E 10 06 00 00 00 4F 42 4A 41 4E 47 55   TTON.....OBJANGU
+04A0- 4C 41 52 4D 45 54 45 52 10 07 00 00 00 4F 42 4A   LARMETER.....OBJ
+04B0- 43 4F 4F 4C 47 41 55 47 45 10 08 00 00 00 4F 42   COOLGAUGE.....OB
+04C0- 4A 43 55 53 54 4F 4D 44 49 47 49 54 53 10 09 00   JCUSTOMDIGITS...
+04D0- 00 00 4F 42 4A 46 4F 52 4D 10 0A 00 00 00 4F 42   ..OBJFORM.....OB
+04E0- 4A 47 41 55 47 45 10 0B 00 00 00 4F 42 4A 49 4D   JGAUGE.....OBJIM
+04F0- 41 47 45 10 0C 00 00 00 4F 42 4A 4B 45 59 42 4F   AGE.....OBJKEYBO
+0500- 41 52 44 10 0D 00 00 00 4F 42 4A 4C 45 44 10 0E   ARD.....OBJLED..
+0510- 00 00 00 4F 42 4A 4C 45 44 44 49 47 49 54 53 10   ...OBJLEDDIGITS.
+0520- 0F 00 00 00 4F 42 4A 4D 45 54 45 52 10 10 00 00   ....OBJMETER....
+0530- 00 4F 42 4A 53 54 52 49 4E 47 53 10 11 00 00 00   .OBJSTRINGS.....
+0540- 4F 42 4A 54 48 45 52 4D 4F 4D 45 54 45 52 10 12   OBJTHERMOMETER..
+0550- 00 00 00 4F 42 4A 55 53 45 52 4C 45 44 10 13 00   ...OBJUSERLED...
+0560- 00 00 4F 42 4A 56 49 44 45 4F 10 14 00 00 00 4F   ..OBJVIDEO.....O
+0570- 42 4A 53 4F 55 4E 44 10 16 00 00 00 4F 42 4A 54   BJSOUND.....OBJT
+0580- 49 4D 45 52 10 17 00 00 00 4F 42 4A 53 50 45 43   IMER.....OBJSPEC
+0590- 54 52 55 4D 10 18 00 00 00 4F 42 4A 53 43 4F 50   TRUM.....OBJSCOP
+05A0- 45 10 19 00 00 00 4F 42 4A 55 53 45 52 49 4D 41   E.....OBJUSERIMA
+05B0- 47 45 10 1B 00 00 00 4F 42 4A 55 53 45 52 42 55   GE.....OBJUSERBU
+05C0- 54 54 4F 4E 10 21 00 00 00 41 43 4B 52 45 53 50   TTON.!...ACKRESP
+05D0- 10 06 00 00 00 4E 41 4B 52 45 53 50 10 15 00 00   .....NAKRESP....
+05E0- 00 49 4E 49 54 02 52 45 41 44 4F 42 4A 56 41 4C   .INIT.READOBJVAL
+05F0- 55 45 02 50 41 43 4B 53 50 45 43 54 52 55 4D 56   UE.PACKSPECTRUMV
+0600- 41 4C 55 45 02 57 52 49 54 45 4F 42 4A 56 41 4C   ALUE.WRITEOBJVAL
+0610- 55 45 03 57 52 49 54 45 53 54 52 49 4E 47 02 53   UE.WRITESTRING.S
+0620- 45 54 43 4F 4E 54 52 41 53 54 01 50 4F 4C 4C 52   ETCONTRAST.POLLR
+0630- 45 50 4F 52 54 4F 42 4A 01                        EPORTOBJ.
+*****************************************
+* 4D_VisiGenie.spin                     *
+* Author: Mathew Brown                  *
+***************************************** 
+* Simple client framework for using     *
+* 4D systems uLCD-xx 'non touchscreen'  *
+* & uLCD-xxPT, uLCD-xxPCT 'touchscreen' *
+* Intelegent LCD modules in VisiGenie   *
+* mode.                                 *
+*****************************************   
+* Has method dependencies & calls to    *
+* FullDuplexSerial, for host comms to   *
+* LCD. Requires 1 cog for serial driver *
+*                                       *
+* All method calls for display access   *
+* are blocking routines, pending reply  *
+* from LCD module. Non blocking version *
+* (using message queues + 1 helper cog) *
+* which also handles animating user     *
+* images, and handling async 'thrown'   *
+* events to be shortly released on OBEX *
+*                                       * 
+* See end of file for terms of use.     *
+*****************************************
+
+Object "4D_VisiGenie" Interface:
+
+PUB  Init(rxpin, txpin)
+PUB  ReadObjValue(ObjectId, ObjectIndex)
+PUB  PackSpectrumValue(BarIndex, BarValue)
+PUB  WriteObjValue(ObjectId, ObjectIndex, Value)
+PUB  WriteString(ObjectIndex, StrPtr)
+PUB  SetContrast(Value)
+PUB  PollReportObj(Wait)
+
+Program:  237 Longs
+Variable: 27 Longs
+ObjStatictext = $15
+
+_______________________
+PUB  Init(rxpin, txpin)
+
+
+________________________________________
+PUB  ReadObjValue(ObjectId, ObjectIndex)
+
+
+__________________________________________
+PUB  PackSpectrumValue(BarIndex, BarValue)
+
+
+________________________________________________
+PUB  WriteObjValue(ObjectId, ObjectIndex, Value)
+
+
+_____________________________________
+PUB  WriteString(ObjectIndex, StrPtr)
+
+
+_______________________
+PUB  SetContrast(Value)
+
+
+________________________
+PUB  PollReportObj(Wait)
+
+Wait parameter = false, is used for polling async (event raised generated) codes..
+Doesnt wait, because an event may not have happen generating a comm event
+
+Wait parameter = true, is used for polling replies when requested.. needs to wait for LCD to reply
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                                                   TERMS OF USE: MIT License                                                  ë
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ë
+ëfiles (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ë
+ëmodify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareë
+ëis furnished to do so, subject to the following conditions:                                                                   ë
+ë                                                                                                                              ë
+ëThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.ë
+ë                                                                                                                              ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ë
+ëWARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ë
+ëCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ë
+ëARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

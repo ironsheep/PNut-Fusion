@@ -1,0 +1,15 @@
+PARAM, init, rxPin, 0, 0
+PARAM, init, txPin, 0, 1
+PARAM, init, baud, 0, 2
+PUB, init, 0, 3
+PUB, finalize, 1, 0
+PUB, rx, 2, 0
+PARAM, tx, txByte, 3, 0
+PUB, tx, 3, 1
+PARAM, dec, value, 4, 0
+PUB, dec, 4, 1
+PARAM, str, strAddr, 5, 0
+PUB, str, 5, 1
+PARAM, str_Delay, strAddr, 6, 0
+PARAM, str_Delay, WaitTime, 6, 1
+PUB, str_Delay, 6, 2

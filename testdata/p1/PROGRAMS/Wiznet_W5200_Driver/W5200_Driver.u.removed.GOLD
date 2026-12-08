@@ -1,0 +1,35 @@
+Unused Method Elimination:
+Unused Methods:
+W5200_Driver.InitAddresses
+W5200_Driver.WriteMACaddress
+W5200_Driver.WriteGatewayAddress
+W5200_Driver.WriteSubnetMask
+W5200_Driver.WriteIPaddress
+W5200_Driver.ReadMACaddress
+W5200_Driver.ReadGatewayAddress
+W5200_Driver.ReadSubnetMask
+W5200_Driver.ReadIPaddress
+W5200_Driver.PingBlock
+W5200_Driver.ResetHardware
+W5200_Driver.ResetSoftware
+W5200_Driver.SocketOpen
+W5200_Driver.SocketClose
+W5200_Driver.SocketTCPlisten
+W5200_Driver.SocketTCPconnect
+W5200_Driver.SocketTCPestablished
+W5200_Driver.SocketTCPdisconnect
+W5200_Driver.rxTCP
+W5200_Driver.txTCP
+W5200_Driver.rxUDP
+W5200_Driver.txUDP
+W5200_Driver.mutexInit
+W5200_Driver.mutexLock
+W5200_Driver.mutexRelease
+W5200_Driver.mutexReturn
+W5200_Driver.readSPI
+W5200_Driver.writeSPI
+---------------
+   28 methods removed
+    0 objects removed
+ 1484 bytes saved
+--------------------------

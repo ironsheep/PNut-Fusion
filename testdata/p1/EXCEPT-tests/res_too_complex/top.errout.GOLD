@@ -1,0 +1,4 @@
+top.spin(2:45) : error : Expression is too complex
+Line:
+  a = 1+(1+(1+(1+(1+(1+(1+(1+(1+(1+1))))))))))
+Offending Item: )

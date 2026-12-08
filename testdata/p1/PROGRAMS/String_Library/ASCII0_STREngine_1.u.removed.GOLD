@@ -1,0 +1,34 @@
+Unused Method Elimination:
+Unused Methods:
+ASCII0_STREngine_1.builtString
+ASCII0_STREngine_1.builderNumber
+ASCII0_STREngine_1.builderFull
+ASCII0_STREngine_1.stringCompareCS
+ASCII0_STREngine_1.stringCompareCI
+ASCII0_STREngine_1.stringCopy
+ASCII0_STREngine_1.stringConcatenate
+ASCII0_STREngine_1.stringToLowerCase
+ASCII0_STREngine_1.stringToUpperCase
+ASCII0_STREngine_1.trimString
+ASCII0_STREngine_1.tokenizeString
+ASCII0_STREngine_1.findCharacter
+ASCII0_STREngine_1.replaceCharacter
+ASCII0_STREngine_1.replaceAllCharacters
+ASCII0_STREngine_1.findString
+ASCII0_STREngine_1.replaceString
+ASCII0_STREngine_1.replaceAllStrings
+ASCII0_STREngine_1.integerToDecimal
+ASCII0_STREngine_1.integerToHexadecimal
+ASCII0_STREngine_1.integerToBinary
+ASCII0_STREngine_1.decimalToInteger
+ASCII0_STREngine_1.hexadecimalToInteger
+ASCII0_STREngine_1.binaryToInteger
+ASCII0_STREngine_1.ignoreCase
+ASCII0_STREngine_1.ignoreSpace
+ASCII0_STREngine_1.checkSign
+ASCII0_STREngine_1.checkDigit
+---------------
+   27 methods removed
+    0 objects removed
+  908 bytes saved
+--------------------------

@@ -1,0 +1,34 @@
+CON, _CLKMODE, 1032
+CON, _XINFREQ, 5000000
+CON, Clock, 80000000
+CON, us10, 800
+CON, us5, 400
+CON, us1, 80
+CON, Delay, 400
+CON, DataPin, 5
+CON, ClkPin, 6
+CON, EnaPin, 7
+CON, Left, 0
+CON, Right, 1
+CON, Led0, 0
+CON, Led1, 1
+CON, Led2, 2
+CON, Led3, 3
+CON, Led4, 4
+CON, Led5, 5
+CON, Led6, 6
+CON, Led7, 7
+CON, DRed, 0
+CON, DBlue, 1
+CON, Blue, 2
+CON, Green, 3
+CON, Yellow, 4
+CON, Red, 5
+CON, White, 6
+CON, Purple, 7
+PARAM, Init, _DataPin, 0, 0
+PUB, Init, 0, 1
+PARAM, ShowByte, Data, 1, 0
+PARAM, ShowByte, Width, 1, 1
+PARAM, ShowByte, LSB, 1, 2
+PUB, ShowByte, 1, 3

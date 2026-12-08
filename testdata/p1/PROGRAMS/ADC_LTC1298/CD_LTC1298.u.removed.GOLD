@@ -1,0 +1,12 @@
+Unused Method Elimination:
+Unused Methods:
+CD_LTC1298.GetADC
+CD_LTC1298.convert
+CD_LTC1298.write
+CD_LTC1298.writeByte
+CD_LTC1298.delay_us
+---------------
+    5 methods removed
+    0 objects removed
+  188 bytes saved
+--------------------------

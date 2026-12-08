@@ -1,0 +1,11 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SerialComBaud, 19200
+CON, CR, 13
+CON, LF, 10
+CON, SCP_DRDY, 2
+CON, SCP_CSB, 3
+CON, SCP_MISO, 4
+CON, SCP_MOSI, 5
+CON, SCP_SCK, 6
+PUB, main, 0, 0

@@ -1,0 +1,95 @@
+Compiling...
+PASM 10b - Serial transmitter using waitcnt.spin
+Done.
+Program size is 96 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: TX_PIN
+TYPE: 43   VALUE: 00002580 (00000000)   NAME: BAUD
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: MAIN
+TYPE: 4A   VALUE: 00000008 (00000000)   NAME: UART_TRANSMIT
+TYPE: 4A   VALUE: 00000010 (00000008)   NAME: RESET
+TYPE: 4A   VALUE: 00000028 (00000020)   NAME: LOOP
+TYPE: 4A   VALUE: 00000040 (00000038)   NAME: TX_MASK
+TYPE: 4A   VALUE: 00000044 (0000003c)   NAME: BIT_DELAY
+TYPE: 4B   VALUE: 00000048 (00000040)   NAME: UART_BYTE
+TYPE: 4B   VALUE: 00000048 (00000044)   NAME: BIT_COUNTER
+
+Distilled longs: 0
+
+OBJ bytes: 136
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 00 00 50 00 50 00 02 00 48 00 00 00 0E EC BF 68   ..P.P...H......h
+0010- 0E E8 BF 68 41 20 FC A0 00 21 FC 68 01 20 FC 2C   ...hA ...!.h. .,
+0020- 0A 22 FC A0 0F E2 BF A0 F1 E3 BF 80 01 20 FC 29   ."........... .)
+0030- 0E E8 BF 70 0F E2 BF F8 08 22 FC E4 0F E2 BF F8   ...p....."......
+0040- 02 00 7C 5C 00 00 00 40 8D 20 00 00 34 C7 08 35   ..|\...@. ..4..5
+0050- 2C 32 00 00 FD 5F 43 4C 4B 4D 4F 44 45 10 08 04   ,2..._CLKMODE...
+0060- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 54   .._XINFREQ.@KL.T
+0070- 58 5F 50 49 4E 10 1E 00 00 00 42 41 55 44 10 80   X_PIN.....BAUD..
+0080- 25 00 00 4D 41 49 4E 00                           %..MAIN.
+Ÿ      
+  ‘ PASM 10b - Serial communication transmitter, using waitcnt for timing ‘      
+  ‘ Author: Chris Gadd                                                    ‘      
+  ‘ Copyright (c) 2012 Chris Gadd                                         ‘      
+  ‘ See end of file for terms of use.                                     ‘      
+  œ      
+
+ This is the same program as in PASM 10a, only rewritten to use waitcnt for the delays instead of djnz loops,
+
+  Waitcnt is useful when you want synchronous delays, added resolution, and according to the datasheet, reduced current draw compared to a djnz loop
+   Waitcnt halts program execution until the value in the system counter 'cnt' is equal to the value contained in the instruction's destination field
+   When the system counter equals the target count, the value in the instruction's source field is automatically added to the value in the destination field to prepare it for the next waitcnt.
+    
+   The instruction does have to be primed before use by adding the current system counter value to the target count, plus an offset of at least 9. More if additional instructions are between the
+    setup instruction and the waitcnt instruction.
+    Otherwise, the system counter could tick past the target count before the instruction is executed, and the program would then halt for approximately 54 seconds until cnt rolled around again.
+     12.5ns * 2^32 = 53.687 seconds
+
+   The added resolution of waitcnt comes from the fact that it checks cnt every 12.5ns, whereas djnz can only check at most once every 50ns (4 clocks per assembly instruction)
+     9600 baud = 1 bit every 1.04166µs
+     Using djnz: 1.04166µs / 50ns = 2083.333    | Using waitcnt: 1.04166µs / 12.5ns = 8333.333
+      2083 * 50ns = 0.00010415 = 9601.536       |  8333 * 12.5ns = 0.0001041625 = 9600.384
+   Becomes more significant at higher bit rates
+
+   Also note that cnt used in the source field always refers to the current system counter
+    But cnt used in the destination field refers to a shadow register, that is only able to be used in the destination field
+    This works well with waitcnt instructions as the destination field specifies the count to wait for, and the source field contains the next target count.
+     Ÿ— 
+     ‘  mov      cnt,Interval ‘   mov     Target_count,Interval‘ º Load the interval into the target count
+     ‘  add      cnt,cnt      ‘   add     Target_count,cnt     ‘ º Add the current count as an offset
+     ‘:Loop                   ‘ :Loop                          ‘        
+     ‘  waitcnt  cnt,Interval ‘   waitcnt Target_count,Interval‘ º Wait until the current count equals the target count, and add the interval to prepare the next target count
+     ‘  [code]                ‘   [code]                       ‘ º Code to execute at regular intervals
+     ‘  jmp      #:Loop       ‘   jmp     #:Loop               ‘
+     –œ
+              
+
+Object "PASM 10b - Serial transmitter using waitcnt" Interface:
+
+PUB  Main
+
+Program:  20 Longs
+Variable: 0 Longs
+
+_________
+PUB  Main
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

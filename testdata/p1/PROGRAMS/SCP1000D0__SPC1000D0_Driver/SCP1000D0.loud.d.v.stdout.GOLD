@@ -1,0 +1,183 @@
+Compiling...
+SCP1000D0.spin
+Done.
+Program size is 444 bytes
+TYPE: 43   VALUE: 00000320 (00000000)   NAME: DEL
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CMD_RESET
+TYPE: 43   VALUE: FFFFFFFF (00000000)   NAME: CMD_WRITE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CMD_READ
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: CMD_17BIT
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: CMD_DATAWR
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: CMD_LPM
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: REG_DATAWR
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: REG_ADDPTR
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: REG_OPERATION
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: REG_OPSATUS
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: REG_RESET
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: REG_STATUS
+TYPE: 43   VALUE: 0000001F (00000000)   NAME: REG_P8
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: REG_P16
+TYPE: 43   VALUE: 00000021 (00000000)   NAME: REG_T
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: REG_REV
+TYPE: 43   VALUE: 00000081 (00000000)   NAME: REG_TEMP
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: GETSAMPLE
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETCHIPVERSION
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: GETOPSTATUS
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: GETASICSTATUS
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: GETDRDY
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: SENDRESET
+TYPE: 53   VALUE: 00000208 (00000005)   NAME: SENDCOMMAND
+TYPE: 53   VALUE: 00000109 (00000005)   NAME: RECIVEWORD
+TYPE: 53   VALUE: 0000010A (00000005)   NAME: RECIVEBYTE
+TYPE: 53   VALUE: 0000020B (00000005)   NAME: SPICOMM
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: DRDY
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: CSB
+TYPE: 46   VALUE: 00000004 (00000000)   NAME: MISO
+TYPE: 46   VALUE: 00000006 (00000000)   NAME: MOSI
+TYPE: 46   VALUE: 00000008 (00000000)   NAME: SCK
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DRDY_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CSB_PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MISO_PIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MOSI_PIN
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: SCK_PIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OK
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: PRESURE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: REGISTER
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: COMMAND
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: REGISTER
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: IN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: REGISTER
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: IN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: OUT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: IN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SHIFT
+
+Distilled longs: 0
+
+OBJ bytes: 749
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 00 AC 01 AC 01 0C 00 30 00 00 00 7B 00 00 00   ........0...{...
+0010- B0 00 00 00 B6 00 00 00 BD 00 00 00 C4 00 00 00   ................
+0020- CA 00 00 00 E1 00 00 00 0E 01 00 00 3B 01 00 00   ............;...
+0030- 68 01 04 00 64 A9 04 68 A9 06 6C A9 08 70 A9 0A   h...d..h..l..p..
+0040- 74 A9 0C 3A 49 3E 00 3F 91 EC 23 3A 6D DD 00 3F   t..:I>.?..#:m..?
+0050- 91 EC 23 A8 04 3D D6 18 A8 06 3D D4 1C A8 06 3D   ..#..=....=....=
+0060- D6 1C A8 08 3D D6 18 A8 0A 3D D4 18 A8 0A 3D D6   ....=....=....=.
+0070- 1C A8 0C 3D D4 18 A8 0C 3D D6 1C 01 05 07 32 A8   ...=....=.....2.
+0080- 04 3D 92 0A 04 34 61 04 2A 01 37 21 38 0C 05 08   .=...4a.*.7!8...
+0090- A8 04 3D 92 0B 02 04 78 00 38 81 05 09 41 00 37   ..=....x.8...A.7
+00A0- 24 05 0A 61 37 22 62 48 37 03 62 43 00 37 04 05   $..a7"bH7.bC.7..
+00B0- 09 62 4A 32 00 35 05 0A 61 32 00 37 01 05 0A 61   .bJ2.5..a2.7...a
+00C0- 32 00 37 22 05 0A 61 32 A8 04 3D 92 61 32 01 38   2.7"..a2..=.a2.8
+00D0- 06 36 05 08 3A 49 3E 00 3F 91 EC 23 3A 6D DD 00   .6..:I>.?..#:m..
+00E0- 3F 91 EC 23 32 37 00 66 43 38 0A 66 4A A8 06 3D   ?..#27.fC8.fJ..=
+00F0- D4 18 39 03 20 3F 91 EC 23 01 64 37 02 05 0B 01   ..9. ?..#.d7....
+0100- 68 37 02 05 0B A8 06 3D D4 1C 39 03 20 3F 91 EC   h7.....=..9. ?..
+0110- 23 32 37 00 66 43 35 66 4A A8 06 3D D4 18 39 03   #27.fC5fJ..=..9.
+0120- 20 3F 91 EC 23 01 64 37 02 05 0B 00 35 37 03 05    ?..#.d7....57..
+0130- 0B 61 A8 06 3D D4 1C 39 03 20 3F 91 EC 23 32 37   .a..=..9. ?..#27
+0140- 00 66 43 35 66 4A A8 06 3D D4 18 39 03 20 3F 91   .fC5fJ..=..9. ?.
+0150- EC 23 01 64 37 02 05 0B 00 35 37 02 05 0B 61 A8   .#.d7....57...a.
+0160- 06 3D D4 1C 39 03 20 3F 91 EC 23 32 68 36 ED 6D   .=..9. ?..#2h6.m
+0170- 68 08 3B A8 0C 3D D4 18 39 03 20 3F 91 EC 23 64   h.;..=..9. ?..#d
+0180- 6C E2 A8 0A 3D B4 36 66 43 39 03 20 3F 91 EC 23   l...=.6fC9. ?..#
+0190- 34 A8 0C 3D B4 39 03 20 3F 91 EC 23 36 62 43 A8   4..=.9. ?..#6bC.
+01A0- 08 3D 92 62 4A 39 03 20 3F 91 EC 23 09 45 32 00   .=.bJ9. ?..#.E2.
+01B0- EA 44 45 4C 10 20 03 00 00 43 4D 44 5F 52 45 53   .DEL. ...CMD_RES
+01C0- 45 54 10 01 00 00 00 43 4D 44 5F 57 52 49 54 45   ET.....CMD_WRITE
+01D0- 10 FF FF FF FF 43 4D 44 5F 52 45 41 44 10 00 00   .....CMD_READ...
+01E0- 00 00 43 4D 44 5F 31 37 42 49 54 10 05 00 00 00   ..CMD_17BIT.....
+01F0- 43 4D 44 5F 44 41 54 41 57 52 10 06 00 00 00 43   CMD_DATAWR.....C
+0200- 4D 44 5F 4C 50 4D 10 0C 00 00 00 52 45 47 5F 44   MD_LPM.....REG_D
+0210- 41 54 41 57 52 10 01 00 00 00 52 45 47 5F 41 44   ATAWR.....REG_AD
+0220- 44 50 54 52 10 02 00 00 00 52 45 47 5F 4F 50 45   DPTR.....REG_OPE
+0230- 52 41 54 49 4F 4E 10 03 00 00 00 52 45 47 5F 4F   RATION.....REG_O
+0240- 50 53 41 54 55 53 10 04 00 00 00 52 45 47 5F 52   PSATUS.....REG_R
+0250- 45 53 45 54 10 06 00 00 00 52 45 47 5F 53 54 41   ESET.....REG_STA
+0260- 54 55 53 10 07 00 00 00 52 45 47 5F 50 38 10 1F   TUS.....REG_P8..
+0270- 00 00 00 52 45 47 5F 50 31 36 10 20 00 00 00 52   ...REG_P16. ...R
+0280- 45 47 5F 54 10 21 00 00 00 52 45 47 5F 52 45 56   EG_T.!...REG_REV
+0290- 10 00 00 00 00 52 45 47 5F 54 45 4D 50 10 81 00   .....REG_TEMP...
+02A0- 00 00 53 54 41 52 54 05 47 45 54 53 41 4D 50 4C   ..START.GETSAMPL
+02B0- 45 00 47 45 54 43 48 49 50 56 45 52 53 49 4F 4E   E.GETCHIPVERSION
+02C0- 00 47 45 54 4F 50 53 54 41 54 55 53 00 47 45 54   .GETOPSTATUS.GET
+02D0- 41 53 49 43 53 54 41 54 55 53 00 47 45 54 44 52   ASICSTATUS.GETDR
+02E0- 44 59 00 53 45 4E 44 52 45 53 45 54 00            DY.SENDRESET.
+=============================================================================
+ @file     SCP1000D0.spin
+ @target   Propeller
+
+ SCP1000D0 routines
+
+ @author   B Mathias Johansson 
+
+ Copyright (c) 2009
+ See end of file for terms of use.
+       
+ @version  V0.1 - Jan, 2009
+ @changes
+  - original version
+=============================================================================
+
+Object "SCP1000D0" Interface:
+
+PUB  start(drdy_pin, csb_pin, miso_pin, mosi_pin, sck_pin) : 
+PUB  getSample : 
+PUB  getChipVersion : 
+PUB  getOPStatus
+PUB  getASICStatus
+PUB  getDRDY
+PUB  sendReset
+
+Program:  107 Longs
+Variable: 4 Longs
+
+_____________________________________________________________
+PUB  start(drdy_pin, csb_pin, miso_pin, mosi_pin, sck_pin) : 
+
+
+_________________
+PUB  getSample : 
+
+
+______________________
+PUB  getChipVersion : 
+
+
+________________
+PUB  getOPStatus
+
+
+__________________
+PUB  getASICStatus
+
+
+____________
+PUB  getDRDY
+
+
+______________
+PUB  sendReset
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

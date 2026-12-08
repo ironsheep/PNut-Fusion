@@ -1,0 +1,142 @@
+CON, D0, 0
+CON, D1, 1
+CON, D2, 2
+CON, D3, 3
+CON, D4, 4
+CON, D5, 5
+CON, D6, 6
+CON, D7, 7
+CON, CnD, 8
+CON, nRD, 9
+CON, nWR, 10
+CON, nCS, 11
+CON, nPAUSE, 12
+CON, SVREQ, 13
+CON, nSVACK, 14
+CON, RESET, 15
+CON, CLK, 16
+CON, minFreq, 200000
+CON, maxFreq, 4200000
+CON, ST_BUSY, 128
+CON, ST_SIGN, 64
+CON, ST_ZERO, 32
+CON, ST_ERROR_ANY, 30
+CON, ST_ERROR_DIV0, 16
+CON, ST_ERROR_ARGNEG, 8
+CON, ST_ERROR_ARGBIG, 24
+CON, ST_ERROR_UFLOW, 4
+CON, ST_ERROR_OFLOW, 2
+CON, ST_CARRY, 1
+CON, ACOS, 6
+CON, ASIN, 5
+CON, ATAN, 7
+CON, CHSF, 21
+CON, COS, 3
+CON, EXP, 10
+CON, FADD, 16
+CON, FDIV, 19
+CON, FLTD, 28
+CON, FLTS, 29
+CON, FMUL, 18
+CON, FSUB, 17
+CON, LOG, 8
+CON, LN, 9
+CON, POPF, 24
+CON, PTOF, 23
+CON, PUPI, 26
+CON, PWR, 11
+CON, SIN, 2
+CON, SQRT, 1
+CON, TAN, 4
+CON, XCHF, 25
+CON, CHSD, 52
+CON, DADD, 44
+CON, DDIV, 47
+CON, DMUL, 46
+CON, DMUU, 54
+CON, DSUB, 45
+CON, FIXD, 30
+CON, POPD, 56
+CON, PTOD, 55
+CON, XCHD, 57
+CON, CHSS, 116
+CON, FIXS, 31
+CON, POPS, 120
+CON, PTOS, 119
+CON, SADD, 108
+CON, SDIV, 111
+CON, SMUL, 110
+CON, SMUU, 118
+CON, SSUB, 109
+CON, XCHS, 121
+CON, NOOP, 0
+CON, PUSHD1, 64
+CON, PUSHD2, 65
+CON, PUSHD3, 66
+CON, PUSHD4, 67
+CON, PUSHZERO, 68
+CON, PUSHONE, 69
+CON, PUSHMINUSONE, 70
+CON, INITIALIZE, 71
+CON, POPD1, 72
+CON, POPD2, 73
+CON, POPD3, 74
+CON, POPD4, 75
+CON, POPI1, 88
+CON, POPI2, 89
+CON, POPI3, 90
+CON, POPI4, 91
+CON, POPS1, 76
+CON, POPS2, 77
+CON, POPS3, 78
+CON, POPS4, 79
+CON, AM9511_PI, 46731226
+CON, AM9511_ONE, 25165824
+CON, AM9511_ZERO, 0
+CON, AM9511_MONE, -2122317824
+CON, CMD_ERROR, -1
+CON, CMD_FREE, 0
+PARAM, Start, desiredFreq, 0, 0
+PARAM, Start, pdShared, 0, 1
+PUB, Start, 0, 2
+PUB, Stop, 1, 0
+PUB, TraceOn, 2, 0
+PUB, TraceOff, 3, 0
+PARAM, GetStatusMessage, pMessage, 4, 0
+PARAM, GetStatusMessage, st, 4, 1
+PUB, GetStatusMessage, 4, 2
+PARAM, StartEval, c0, 5, 0
+PARAM, StartEval, c1, 5, 1
+PARAM, StartEval, c2, 5, 2
+PARAM, StartEval, c3, 5, 3
+PARAM, StartEval, v1, 5, 4
+PARAM, StartEval, v2, 5, 5
+PARAM, StartEval, v3, 5, 6
+PARAM, StartEval, v4, 5, 7
+PUB, StartEval, 5, 8
+PUB, AwaitEvalStatus, 6, 0
+PARAM, GetFailedOperationIndex, status, 7, 0
+PARAM, GetFailedOperationIndex, errorMask, 7, 1
+PUB, GetFailedOperationIndex, 7, 2
+PARAM, IsOperationError, status, 8, 0
+PARAM, IsOperationError, errorMask, 8, 1
+PUB, IsOperationError, 8, 2
+PARAM, ToIEEE, am9511Float, 9, 0
+PARAM, ToIEEE, pbStatus, 9, 1
+PUB, ToIEEE, 9, 2
+PARAM, From9511, am9511Float, 10, 0
+PARAM, From9511, pbStatus, 10, 1
+PUB, From9511, 10, 2
+PARAM, FromIEEE, ieeeFloat, 11, 0
+PARAM, FromIEEE, pbStatus, 11, 1
+PUB, FromIEEE, 11, 2
+PARAM, To9511, ieeeFloat, 12, 0
+PARAM, To9511, pbStatus, 12, 1
+PUB, To9511, 12, 2
+PARAM, WaitForKey, prompt, 13, 0
+PARAM, WaitForKey, value, 13, 1
+PUB, WaitForKey, 13, 2
+PARAM, DisplayValue, prompt, 14, 0
+PARAM, DisplayValue, value, 14, 1
+PARAM, DisplayValue, pstrValue, 14, 2
+PUB, DisplayValue, 14, 3

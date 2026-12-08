@@ -1,0 +1,22 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, PIN_SCE, 29
+CON, PIN_RST, 28
+CON, PIN_DC, 27
+CON, PIN_SDIN, 26
+CON, PIN_SCLK, 25
+CON, PIN_LED, 24
+CON, LCD_C, 0
+CON, LCD_D, 1
+PUB, Init, 0, 0
+PUB, Clear, 1, 0
+PARAM, WriteString, address, 2, 0
+PUB, WriteString, 2, 1
+PARAM, WriteChar, Ch, 3, 0
+PUB, WriteChar, 3, 1
+PARAM, Goto, x, 4, 0
+PARAM, Goto, y, 4, 1
+PUB, Goto, 4, 2
+PARAM, Write, DC, 5, 0
+PARAM, Write, Data, 5, 1
+PUB, Write, 5, 2

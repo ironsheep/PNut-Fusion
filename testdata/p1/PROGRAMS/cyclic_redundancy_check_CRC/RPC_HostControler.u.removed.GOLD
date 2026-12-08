@@ -1,0 +1,16 @@
+Unused Method Elimination:
+Unused Objects:
+BS2_Functions
+Unused Methods:
+Simple_Serial.rx
+Simple_Serial.dec
+Simple_Serial.str
+Simple_Serial.str_Delay
+CRC.CRC8_str
+RPC_HostControler.rxcheck
+RPC_HostControler.PAUSE
+---------------
+    7 methods removed
+    1 objects removed
+ 2208 bytes saved
+--------------------------

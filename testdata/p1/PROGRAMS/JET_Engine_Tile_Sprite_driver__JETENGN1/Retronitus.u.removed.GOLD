@@ -1,0 +1,13 @@
+Unused Method Elimination:
+Unused Methods:
+Retronitus.playMusic
+Retronitus.pauseMusic
+Retronitus.playSoundEffect
+Retronitus.muteChannel
+Retronitus.muteAll
+Retronitus.initMusic
+---------------
+    6 methods removed
+    0 objects removed
+  180 bytes saved
+--------------------------

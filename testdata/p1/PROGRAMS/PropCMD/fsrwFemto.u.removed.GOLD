@@ -1,0 +1,61 @@
+Unused Method Elimination:
+Unused Methods:
+sdspiFemto.checkPresence
+sdspiFemto.writeWait
+sdspiFemto.initSDCard
+sdspiFemto.stopSDCard
+sdspiFemto.readSDCard
+sdspiFemto.writeSDCard
+sdspiFemto.bootSDCard
+sdspiFemto.getControl
+sdspiFemto.setControl
+fsrwFemto.stop
+fsrwFemto.checkPresence
+fsrwFemto.writeWait
+fsrwFemto.initSDCard
+fsrwFemto.stopSDCard
+fsrwFemto.bootSDCard
+fsrwFemto.readSDCard
+fsrwFemto.writeSDCard
+fsrwFemto.unmount
+fsrwFemto.out
+fsrwFemto.str
+fsrwFemto.dec
+fsrwFemto.hex
+fsrwFemto.bin
+fsrwFemto.brword
+fsrwFemto.brlong
+fsrwFemto.mount
+fsrwFemto.pflush
+fsrwFemto.pclose
+fsrwFemto.popen
+fsrwFemto.pread
+fsrwFemto.pgetc
+fsrwFemto.pwrite
+fsrwFemto.pputc
+fsrwFemto.opendir
+fsrwFemto.nextfile
+fsrwFemto.dos_RootDir
+fsrwFemto.dos_fat
+fsrwFemto.dos_clust2sd
+fsrwFemto.dos_fclust
+fsrwFemto.writeblock2
+fsrwFemto.flushifdirty
+fsrwFemto.readblockc
+fsrwFemto.brwword
+fsrwFemto.brwlong
+fsrwFemto.readbytec
+fsrwFemto.readfat
+fsrwFemto.followchain
+fsrwFemto.nextcluster
+fsrwFemto.freeclusters
+fsrwFemto.datablock
+fsrwFemto.uc
+fsrwFemto.pflushbuf
+fsrwFemto.pfillbuf
+fsrwFemto.pdate
+---------------
+   54 methods removed
+    0 objects removed
+ 2680 bytes saved
+--------------------------

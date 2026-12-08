@@ -1,0 +1,139 @@
+CON, FRAMEBUF_SIZE, 2000
+CON, fps50, 0
+CON, fps26, 1
+CON, fps17, 2
+CON, fps13, 3
+CON, fps11, 4
+CON, fps9, 5
+CON, fps8, 6
+CON, fps7, 7
+CON, fps6, 8
+CON, fps5, 10
+CON, hc28Bins, 0
+CON, hc14Bins, 1
+CON, hc7Bins, 2
+PARAM, Start, _rxpin, 0, 0
+PARAM, Start, _txpin, 0, 1
+PARAM, Start, _baudrate, 0, 2
+PUB, Start, 0, 3
+PUB, Stop, 1, 0
+PUB, SetIdle, 2, 0
+PARAM, SetBufferMode, isActive, 3, 0
+PUB, SetBufferMode, 3, 1
+PARAM, SetRegister, reg, 4, 0
+PARAM, SetRegister, val, 4, 1
+PUB, SetRegister, 4, 2
+PARAM, SetFrameRate, val, 5, 0
+PUB, SetFrameRate, 5, 1
+PARAM, CameraPower, isOn, 6, 0
+PUB, CameraPower, 6, 1
+PARAM, SetDelayMode, dVal, 7, 0
+PUB, SetDelayMode, 7, 1
+PARAM, SetDownSampleFactors, x_factor, 8, 0
+PARAM, SetDownSampleFactors, y_factor, 8, 1
+PUB, SetDownSampleFactors, 8, 2
+PARAM, SetFrameStreaming, isEnabled, 9, 0
+PUB, SetFrameStreaming, 9, 1
+PUB, GetButtonPress, 10, 0
+PARAM, GetHistogram, channel, 11, 0
+PUB, GetHistogram, 11, 1
+PUB, GetInputs, 12, 0
+PUB, GetMean, 13, 0
+PARAM, GetServoPos, servo, 14, 0
+PUB, GetServoPos, 14, 1
+PUB, GetTrackedColors, 15, 0
+PUB, GetVersion, 16, 0
+PUB, GetWindowSise, 17, 0
+PARAM, SetHistogramBins, bins, 18, 0
+PARAM, SetHistogramBins, scale, 18, 1
+PUB, SetHistogramBins, 18, 2
+PARAM, setHiResMode, isHiRes, 19, 0
+PUB, setHiResMode, 19, 1
+PARAM, SetHistogramTracking, isEnabled, 20, 0
+PUB, SetHistogramTracking, 20, 1
+PARAM, SetLED0Mode, mode, 21, 0
+PUB, SetLED0Mode, 21, 1
+PARAM, SetLED1Mode, mode, 22, 0
+PUB, SetLED1Mode, 22, 1
+PARAM, SetFrameDifferencingChannel, chRGB, 23, 0
+PUB, SetFrameDifferencingChannel, 23, 1
+PARAM, SetHiResFrameDifferencing, isEnabled, 24, 0
+PUB, SetHiResFrameDifferencing, 24, 1
+PUB, LoadFrameForDifferencing, 25, 0
+PARAM, GetMaskedFrameDifference, threshold, 26, 0
+PUB, GetMaskedFrameDifference, 26, 1
+PARAM, GetFrameDifference, threshold, 27, 0
+PUB, GetFrameDifference, 27, 1
+PARAM, SetLineMode, type, 28, 0
+PARAM, SetLineMode, mode, 28, 1
+PUB, SetLineMode, 28, 2
+PARAM, SetNoiseFilter, threshold, 29, 0
+PUB, SetNoiseFilter, 29, 1
+PARAM, SetOutputMask, packet, 30, 0
+PARAM, SetOutputMask, mask, 30, 1
+PUB, SetOutputMask, 30, 2
+PUB, EnableStatisticsPackets, 31, 0
+PARAM, SetPixelDifferenceMode, isOn, 32, 0
+PUB, SetPixelDifferenceMode, 32, 1
+PARAM, SetPacketFilteringMode, isOn, 33, 0
+PUB, SetPacketFilteringMode, 33, 1
+PARAM, SetPollMode, mode, 34, 0
+PUB, SetPollMode, 34, 1
+PARAM, SetPacketSkipping, number, 35, 0
+PUB, SetPacketSkipping, 35, 1
+PUB, ReadFrame, 36, 0
+PARAM, SetRawMode, mode, 37, 0
+PUB, SetRawMode, 37, 1
+PUB, ResetCamera, 38, 0
+PUB, DeepSleep, 39, 0
+PARAM, DumpFrame, channel, 40, 0
+PUB, DumpFrame, 40, 1
+PARAM, Sleep, isActive, 41, 0
+PUB, Sleep, 41, 1
+PARAM, SetServoMask, flags, 42, 0
+PUB, SetServoMask, 42, 1
+PARAM, SetServoLevel, servo, 43, 0
+PARAM, SetServoLevel, level, 43, 1
+PUB, SetServoLevel, 43, 2
+PARAM, SetServoParameters, panRangeFar, 44, 0
+PARAM, SetServoParameters, panRangeNear, 44, 1
+PARAM, SetServoParameters, panStep, 44, 2
+PARAM, SetServoParameters, tiltRangeFar, 44, 3
+PARAM, SetServoParameters, tiltRangeNear, 44, 4
+PARAM, SetServoParameters, tiltStep, 44, 5
+PUB, SetServoParameters, 44, 6
+PARAM, SetTrackingColors, rmin, 45, 0
+PARAM, SetTrackingColors, rmax, 45, 1
+PARAM, SetTrackingColors, gmin, 45, 2
+PARAM, SetTrackingColors, gmax, 45, 3
+PARAM, SetTrackingColors, bmin, 45, 4
+PARAM, SetTrackingColors, bmax, 45, 5
+PUB, SetTrackingColors, 45, 6
+PARAM, SetServoPosition, servo, 46, 0
+PARAM, SetServoPosition, position, 46, 1
+PUB, SetServoPosition, 46, 2
+PARAM, TrackColor, rmin, 47, 0
+PARAM, TrackColor, rmax, 47, 1
+PARAM, TrackColor, gmin, 47, 2
+PARAM, TrackColor, gmax, 47, 3
+PARAM, TrackColor, bmin, 47, 4
+PARAM, TrackColor, bmax, 47, 5
+PUB, TrackColor, 47, 6
+PARAM, SetTrackInverted, isOn, 48, 0
+PUB, SetTrackInverted, 48, 1
+PUB, TrackWindow, 49, 0
+PARAM, SetWindow, x1, 50, 0
+PARAM, SetWindow, y1, 50, 1
+PARAM, SetWindow, x2, 50, 2
+PARAM, SetWindow, y2, 50, 3
+PUB, SetWindow, 50, 4
+PUB, FrameDumpBuf_get, 51, 0
+PUB, PanValue, 52, 0
+PUB, TiltValue, 53, 0
+PUB, MmxValue, 54, 0
+PUB, MmyValue, 55, 0
+PUB, MconfidenceValue, 56, 0
+PUB, isTracking, 57, 0
+PUB, isDataAvailable, 58, 0
+PARAM, GetMmBox, bytearray_ptr, 59, 0
+PUB, GetMmBox, 59, 1
