@@ -568,7 +568,7 @@ func Merge(manifests ...[]File) []File {
         for _, f := range byPath </span>{
                 <span class="cov8" title="3254">out = append(out, f)
 </span>        }
-        <span class="cov7" title="1855">slices.SortFunc(out, func(a, b File) int </span>{ <span class="cov7" title="1848">return strings.Compare(a.Path, b.Path) }</span>)
+        <span class="cov7" title="1855">slices.SortFunc(out, func(a, b File) int </span>{ <span class="cov7" title="1820">return strings.Compare(a.Path, b.Path) }</span>)
         <span class="cov7" title="1855">return out</span>
 }
 
@@ -19658,7 +19658,7 @@ func (b *builder) number() ([]*Image, error) {
         for _, img := range b.images </span>{
                 <span class="cov7" title="4583">ordered = append(ordered, img)
 </span>        }
-        <span class="cov6" title="1193">slices.SortFunc(ordered, func(x, y *Image) int </span>{ <span class="cov8" title="7313">return x.Base - y.Base }</span>)
+        <span class="cov6" title="1193">slices.SortFunc(ordered, func(x, y *Image) int </span>{ <span class="cov8" title="7373">return x.Base - y.Base }</span>)
         <span class="cov6" title="1193">next := 0
         for i, img := range ordered </span>{
                 <span class="cov7" title="4583">img.Number = i + 1
