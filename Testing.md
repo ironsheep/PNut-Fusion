@@ -14,7 +14,7 @@ A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-Testing consists of locating projects that compile with PNut on Windows, compiling that code on Windows, and then compiling the same code with PNut-Fusion. We then compare the two sets of output. This page covers that outside testing first, then the check the maintainers run before a release is tagged.
+Testing consists of locating projects that compile with PNut on Windows, compiling that code on Windows, and then compiling the same code with PNut-Fusion. We then compare the two sets of output. This page covers that outside testing first, then the P1 regression corpus and its harness, then the check the maintainers run before a release is tagged.
 
 ## Table of Contents
 
@@ -25,6 +25,7 @@ On this Page:
 - [Verifying that files are the same](#verifying-that-files-are-the-same) - how to compare .bin, .obj and .lst files, and the lines that may differ
 - [If you use the object cache](#if-you-use-the-object-cache) - one more check for `--cache` builds
 - [Send us your project](#send-us-your-project) - what to send us when you find a difference
+- [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, and the three targets that run it
 - [Before a release is tagged](#before-a-release-is-tagged) - `make release-gate`
 - [Thank You!](#thank-you)
 
@@ -92,6 +93,66 @@ You've compiled your project and found differences that are more than the allowe
 
 We perform the same steps you did and inspect everything ourselves. If you found a compiler issue, we make a smaller version of your code that causes the same failure, add it to the regression corpus, fix the problem, and record the fix and the release that carries it.
 
+## The P1 corpus
+
+PNut-Fusion does not compile Propeller 1 (Spin1/PASM1) yet. What exists is the P1 regression corpus in `testdata/p1` and the harness that runs it, so the P1 compiler is judged from its first build against a fixed reference, the same way the P2 compiler is. Nothing here changes what the compiler produces; it is for contributors and maintainers.
+
+### What the corpus holds
+
+The corpus has 1379 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
+
+| Folder | What it holds |
+| --- | --- |
+| `CON-tests`, `VAR-tests`, `SPIN-tests`, `DAT-PASM-tests` | focused cases for each part of the language, one folder per case |
+| `OBJ-tests`, `PREPROC-tests`, `UNUSED-tests` | object trees, the preprocessor, and unused-method removal |
+| `EXCEPT-tests`, `CLI-tests` | the error paths, and OpenSpin's own option parsing |
+| `PROGRAMS` | whole programs from the Parallax Object Exchange, one folder per program, run through the default and unused-method compiles, the removal report and the four report modes |
+
+There are 663 focused case folders and 751 program folders, and the programs come from 1,901 top-level files. The programs are other authors' work, each under its own licence, and [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names the source, the licence decisions and the exclusions.
+
+### Where the goldens come from
+
+Every golden is the output of OpenSpin 1.00.81, the P1 compiler we follow. `testdata/p1/REFERENCE` names that level, and the harness refuses a compiler that does not report it.
+
+- **Captured once.** `internal/tools/p1gold` runs every run of the corpus through OpenSpin and writes what it made beside the case's top, as `<top>.<mode>.<artifact>.GOLD`. It never overwrites a golden, and a golden is never edited or regenerated to make a test pass.
+- **Checked while capturing.** Each capture also runs through a sanitizer build of OpenSpin (address and undefined-behaviour checks). A run whose behaviour varies from one host to another gets no golden. Signed wraparound that comes out the same on every host is accepted.
+- **No eeprom golden.** An eeprom image is the program image padded to the eeprom size, so the harness derives it from the binary golden and compares that.
+
+### The manifest
+
+Each area folder has a `MANIFEST` that is the one place its cases and runs are written down. The harness, the capture tool, the generator and the coverage run all read it, and none keeps a list of its own. The manifest is an allow-list: every file in the folder must be named by it.
+
+```text
+case top_in_subdir
+	file sub/top.spin
+	file sub/child.spin
+	run sub/top.spin quiet
+	run dir=sub top.spin quiet tree
+```
+
+- **Runs and their options.** A `run` names a top and its options in neutral terms (`quiet`, `listing`, `unused`, `include=<folder>` and so on), never OpenSpin's letters. The options are passed to the compiler in the order written, and the order matters: `eeprom` before `binary` is a different run from `binary` before `eeprom`. Several `include=` options are an ordered include list, handed to OpenSpin as `-I` options in the order written.
+- **Generated inputs.** A large input the repository can make is not committed. A `gen` line names the file, the sha256 it must have, and the generator (`internal/tools/p1gen`), and the harness makes it in its staging folder before the case's first compile.
+- **Raw runs.** A run written as `raw:` passes its arguments to OpenSpin as they are, for a case that tests OpenSpin's own option parsing. It runs against the reference only.
+- **Runs with no golden.** A run marked `no-golden=<n>` has a result that rests on undefined behaviour in OpenSpin, and `<n>` names its entry in the maintainers' ledger of OpenSpin defects. It never gets a golden and is never compared. The harness reports each such run by name.
+
+Every run is staged in a folder of its own, so one run never sees another's output. A test also keeps every committed path usable on case-insensitive and Windows file systems.
+
+### Running it
+
+| Target | What it does | Measured |
+| --- | --- | --- |
+| `make regress-p1-ref` | judges the whole corpus against the pinned OpenSpin | 463 seconds (7.7 minutes) |
+| `make regress-p1-spinc` | compiles the default and unused-method run of every case with Spin Tools' `spinc` and compares it with the goldens | 1,002 to 1,082 seconds (17 to 18 minutes) |
+| `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 9 minutes 47 seconds |
+
+These were measured one job at a time on the dev container, which is the default: each target uses one job so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make regress-p1-spinc` takes the longest of the three. All three build their tools first with `make p1-tools`, which [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
+
+**`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr.
+
+**`regress-p1-spinc`** uses a second, independent compiler as a disagreement detector. It does not decide what is right: the goldens do. Where `spinc` and OpenSpin disagree, the leg has to be listed in the committed baseline `testdata/p1/spinc-classes.txt`, under a named class of disagreement that admits the kind of difference the leg shows (one compiler rejects what the other compiles, or both compile and the images differ). The run writes its own list to `dist/p1-spinc/p1-spinc-disagreements.txt` and requires it to equal the baseline. A new disagreement, a leg that moved to another class, or a `spinc` that does not behave as a compiler fails the run.
+
+**`p1-refcover`** and its check, `make p1-coverage-check`, measure how much of OpenSpin the corpus reaches and require every line it does not to be reviewed. They belong with the Go coverage, so [Coverage.md](Coverage.md#openspins-coverage) describes them, kept apart from PNut-Fusion's own figure.
+
 ## Before a release is tagged
 
 The maintainers run one command on the tree to be tagged, and tag only when it passes:
@@ -101,20 +162,23 @@ The maintainers run one command on the tree to be tagged, and tag only when it p
 make release-gate VERSION=0.1.0
 ```
 
-It runs, in order:
+It runs thirteen steps, in order:
 
 1. `make lint`
 1. `make test`
 1. `make regress`, the golden corpus against the Go compiler
 1. `make regress-ref` and `make regress-diff`, which need `pnut-ts`: the same harness against the reference compiler, and the diagnostic cases through both, line for line
+1. `make regress-p1-ref`, the P1 corpus against OpenSpin
+1. `make regress-p1-spinc`, the P1 corpus's disagreements with `spinc`, which must equal the committed baseline
 1. `make coverage`, one merged coverage profile
 1. `make coverage-check`, which requires every unexecuted block to be reviewed
+1. `make p1-refcover` and `make p1-coverage-check`, which require every line of OpenSpin the P1 corpus does not run to be reviewed
 1. `make coverage-report`, then a check that the report files are not ignored by git
 1. `tools/coverage-row.sh`, which requires [Coverage.md](Coverage.md) to carry a row for the version with the figures just measured
 1. `tools/changelog-section.sh`, which requires [CHANGELOG.md](CHANGELOG.md) to carry a section for the version
 1. `make doc-audit` with `-strict`, which requires the tracked documents to agree with the built binary
 
-A missing reference compiler fails the gate; it is never skipped. Any edit after a run means running it again.
+A missing reference compiler, OpenSpin, `spinc` or OpenSpin coverage build fails the gate; none is ever skipped. Any edit after a run means running it again.
 
 ## Thank You!
 

@@ -22,6 +22,7 @@ On this Page:
 - [The review of unexecuted blocks](#the-review-of-unexecuted-blocks) - the three classes
 - [Coverage history](#coverage-history) - one row per release
 - [The next gap](#the-next-gap) - where the needs-test blocks are
+- [OpenSpin's coverage](#openspins-coverage) - how much of the P1 reference the P1 corpus reaches, kept apart from the figure above
 
 Additional pages:
 
@@ -73,11 +74,51 @@ One row for each release, newest first. A row is written from the `make coverage
 
 | Release | Coverage | needs-test | defensive | host-failure | Detail |
 | --- | --- | --- | --- | --- | --- |
-| 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | [gap report](docs/coverage/0.1.0/gaps.html) |
+| 0.2.0 | 92.6% (was 92.6%) | 330 (was 330) | 34 | 16 | [gap report](docs/coverage/0.2.0/gaps.html) |
+| 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | [gap report](https://github.com/ironsheep/PNut-Fusion/blob/v0.1.0/docs/coverage/0.1.0/gaps.html) (at the tag) |
+
+The tree keeps the detail of the current release only; an older release's detail is at its tag.
 
 ## The next gap
 
-The needs-test blocks are not spread evenly. In 0.1.0, `internal/p2/compile` holds 230 of the 330, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (15) and `internal/preproc` (14). The gap report lists each block with its reason.
+The needs-test blocks are not spread evenly. In 0.2.0, as in 0.1.0 (the release changed no compiler code), `internal/p2/compile` holds 230 of the 330, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (15) and `internal/preproc` (14). The gap report lists each block with its reason.
+
+## OpenSpin's coverage
+
+The figures above are PNut-Fusion's own Go code. The P1 compiler is not built yet, so there is no Go P1 code to measure. What we can measure is how much of **OpenSpin**, the compiler the P1 goldens come from, the P1 corpus reaches, which tells us which of its behaviour the goldens pin and which they do not. This measure is kept apart: it is never a row of the history table and never part of the Go percentage.
+
+Two commands measure and check, the same shape as the Go pair:
+
+```bash
+# run every P1 corpus run through the coverage build of OpenSpin (builds the tools first)
+make p1-refcover
+
+# compare every OpenSpin line not run with the committed review
+make p1-coverage-check
+```
+
+`make p1-refcover` runs every run the corpus's manifests name, the focused cases and the programs, the runs with no golden and the raw runs included, and the eeprom compile derived from each default compile. The counters of all the runs are added into one set, `gcov` reports each object of the coverage build, and the reports are merged by source line into `dist/p1-refcover/lines.tsv`, with the totals by file in `summary.txt`. It measures the lines of OpenSpin's `PropellerCompiler/` and `SpinSource/` that hold code. On the corpus as it stands, 5,742 of 5,893 lines are executed (97.4%) across 25 files, 151 are unexecuted and 16 are partial. Measured one job at a time, the run takes 9 minutes 47 seconds. [Testing](Testing.md#the-p1-corpus) has the other P1 timings.
+
+**The partial-line rule.** A line is *partial* when a run executed it but every object that counted it reports a block on it that never ran. A partial line is held to the review exactly as an unexecuted one is, so a branch hidden inside an executed line cannot go unlooked-at.
+
+`coverage/openspin-reviewed.json` records every unexecuted or partial line, keyed by file, enclosing function and normalized text (the source at the pinned commit, with comments dropped and white space made single spaces; a text the function holds more than once is followed by its place among them), with a one-line reason. The classes are the Go review's:
+
+| Class | Meaning |
+| --- | --- |
+| `needs-test` | A case that does not exist yet could reach it. These are the gap. |
+| `defensive` | A guard that no source can fire. |
+| `host-failure` | Reached only by an operating-system or I/O failure. |
+
+The review holds 167 entries, the 151 unexecuted and the 16 partial lines: none is `needs-test`, 153 are `defensive` and 14 are `host-failure`. `make p1-coverage-check` exits as `make coverage-check` does:
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Clean. Every unexecuted or partial line is in the review. |
+| 1 | At least one such line is not in the review. |
+| 2 | Not evaluable. The report is of a selection of the corpus (for example one area or one case), not the whole of it. |
+| 3 | A reviewed entry has no real reason. |
+
+There is no percentage threshold here either. `make release-gate` runs both commands as one step.
 
 ## How to Contribute
 

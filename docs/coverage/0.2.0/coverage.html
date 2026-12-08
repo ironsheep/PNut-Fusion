@@ -568,7 +568,7 @@ func Merge(manifests ...[]File) []File {
         for _, f := range byPath </span>{
                 <span class="cov8" title="3254">out = append(out, f)
 </span>        }
-        <span class="cov7" title="1855">slices.SortFunc(out, func(a, b File) int </span>{ <span class="cov7" title="1815">return strings.Compare(a.Path, b.Path) }</span>)
+        <span class="cov7" title="1855">slices.SortFunc(out, func(a, b File) int </span>{ <span class="cov7" title="1818">return strings.Compare(a.Path, b.Path) }</span>)
         <span class="cov7" title="1855">return out</span>
 }
 
@@ -1547,29 +1547,29 @@ func (opt *option) takesValue() bool {
 // flags is the option's term as help and error messages show it:
 // "-o, --output &lt;name&gt;", "--cache-dir &lt;dir&gt;", "-D, --Define &lt;symbol...&gt;".
 func (opt *option) flags() string {
-        <span class="cov6" title="863">var b strings.Builder
+        <span class="cov6" title="929">var b strings.Builder
         if opt.short != "" </span>{
-                <span class="cov6" title="624">b.WriteString(opt.short)
+                <span class="cov6" title="672">b.WriteString(opt.short)
                 b.WriteString(", ")
 </span>        }
-        <span class="cov6" title="863">b.WriteString(opt.long)
+        <span class="cov6" title="929">b.WriteString(opt.long)
         switch opt.kind </span>{
         case valueKind:
-                <span class="cov4" title="77">b.WriteString(" &lt;" + opt.arg + "&gt;")</span>
+                <span class="cov4" title="83">b.WriteString(" &lt;" + opt.arg + "&gt;")</span>
         case listKind:
-                <span class="cov5" title="242">b.WriteString(" &lt;" + opt.arg + "...&gt;")</span>
+                <span class="cov5" title="260">b.WriteString(" &lt;" + opt.arg + "...&gt;")</span>
         }
-        <span class="cov6" title="863">return b.String()</span>
+        <span class="cov6" title="929">return b.String()</span>
 }
 
 // Terms returns every option's term as help shows it ("-o, --output &lt;name&gt;",
 // "--cache-dir &lt;dir&gt;"), in table order. Its length is the number of options.
 func Terms() []string {
-        <span class="cov3" title="19">terms := make([]string, len(table))
+        <span class="cov3" title="22">terms := make([]string, len(table))
         for i := range table </span>{
-                <span class="cov5" title="418">terms[i] = table[i].flags()
+                <span class="cov5" title="484">terms[i] = table[i].flags()
 </span>        }
-        <span class="cov3" title="19">return terms</span>
+        <span class="cov3" title="22">return terms</span>
 }
 
 // is reports whether arg names the option exactly, by its short or its
@@ -3636,12 +3636,12 @@ const DotClass = `[^\n\r\x{2028}\x{2029}]`
 // sets: the characters \s matches and trim() removes. Unlike Go's
 // unicode.IsSpace it includes U+FEFF (BOM) and excludes U+0085 (NEL).
 func IsSpace(r rune) bool {
-        <span class="cov10" title="67831433">switch r </span>{
+        <span class="cov10" title="67831854">switch r </span>{
         case '\t', '\n', '\v', '\f', '\r', ' ',
                 0x00A0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF:
                 <span class="cov9" title="52762834">return true</span>
         }
-        <span class="cov9" title="15068599">return r &gt;= 0x2000 &amp;&amp; r &lt;= 0x200A</span>
+        <span class="cov9" title="15069020">return r &gt;= 0x2000 &amp;&amp; r &lt;= 0x200A</span>
 }
 
 // Trim is String.prototype.trim: it removes leading and trailing IsSpace
@@ -3708,9 +3708,9 @@ func splitAtSpaceRuns(s string, matchEnd func(run string) int) []string {
         pieceStart := 0
         i := 0
         for i &lt; len(s) </span>{
-                <span class="cov6" title="119605">r, size := utf8.DecodeRuneInString(s[i:])
+                <span class="cov6" title="120026">r, size := utf8.DecodeRuneInString(s[i:])
                 if !IsSpace(r) </span>{
-                        <span class="cov6" title="114474">i += size
+                        <span class="cov6" title="114895">i += size
                         continue</span>
                 }
                 <span class="cov5" title="5131">j := i
@@ -19658,7 +19658,7 @@ func (b *builder) number() ([]*Image, error) {
         for _, img := range b.images </span>{
                 <span class="cov7" title="4583">ordered = append(ordered, img)
 </span>        }
-        <span class="cov6" title="1193">slices.SortFunc(ordered, func(x, y *Image) int </span>{ <span class="cov8" title="7381">return x.Base - y.Base }</span>)
+        <span class="cov6" title="1193">slices.SortFunc(ordered, func(x, y *Image) int </span>{ <span class="cov8" title="7537">return x.Base - y.Base }</span>)
         <span class="cov6" title="1193">next := 0
         for i, img := range ordered </span>{
                 <span class="cov7" title="4583">img.Number = i + 1

@@ -14,7 +14,7 @@ A Parallax Propeller 2 (P2 or P2X8C4M64P) Spin2/PASM2 compiler written in Go, bu
 
 PNut-Fusion compiles Spin2 and PASM2 for the P2 as one native executable for Windows, macOS and Linux. It reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. There is nothing to install beside it: no Node, no runtime.
 
-**This is the first release (0.1.0), and it is a P2 compiler only.** Propeller 1 (Spin1/PASM1) support is planned and is not part of this release; the same goes for removing unused code from the output. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
+**This release (0.2.0) is a P2 compiler only.** It adds the Propeller 1 regression corpus that the P1 compiler will be certified against, for contributors; it changes nothing in the compiler or its output. Propeller 1 (Spin1/PASM1) compilation is planned and is not part of this release; the same goes for removing unused code from the output. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
 
 ## Table of Contents
 
@@ -128,6 +128,8 @@ PNut-Fusion is jointly owned by Iron Sheep Productions and Parallax Inc., as the
 
 - the four runtime images every P2 program is built with (the Spin2 interpreter, the debugger, the flash loader and the clock setter), in `internal/p2/ext`
 - the extract of PNut's `p2com.asm` that the floating-point audits read, `internal/p2/pfloat/testdata/p2com_extract.txt`
+
+**Other authors' code committed in this repository.** The P1 programs under `testdata/p1/PROGRAMS/` are third-party code from the Parallax Object Exchange, kept only as inputs to the regression tests. Each file is under its author's own licence (MIT for most, and also CC BY, Apache, BSD, "unmodified only" terms and the `Basic_I2C_Driver` grant), and PNut-Fusion's licence does not cover them. [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names where each came from and under what terms.
 
 ## Disclaimer and Legal
 

@@ -314,7 +314,7 @@ func TestFindingsDoNotChangeTheExitStatus(t *testing.T) {
 }
 
 // TestStrictExitsOneOnAnyFinding runs the same seeded finding with and
-// without -strict, and a clean tree under -strict.
+// without -strict, and the unmodified tracked documents under -strict.
 func TestStrictExitsOneOnAnyFinding(t *testing.T) {
 	cfg := seeded(t, map[string]func(string) string{"README.md": appendTo("```\npnut-fusion --frobnicate\n```")})
 	cfg.Strict = true
@@ -322,13 +322,7 @@ func TestStrictExitsOneOnAnyFinding(t *testing.T) {
 	if code != 1 || len(findingsOf(out, classOrphan, "--frobnicate")) != 1 || !strings.Contains(errw, "findings under -strict") {
 		t.Errorf("strict with a finding: exit %d, stderr %q, want 1 naming the findings:\n%s", code, errw, out)
 	}
-	cleanRoot := t.TempDir()
-	if err := os.WriteFile(filepath.Join(cleanRoot, "README.md"), []byte("# Title\n\nNothing here is checked.\n"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	clean := realConfig()
-	clean.Root = cleanRoot
-	clean.List = func(string) ([]string, error) { return []string{"README.md"}, nil }
+	clean := seeded(t, nil)
 	clean.Strict = true
 	if code, out, errw := runAudit(clean); code != 0 {
 		t.Errorf("strict on unmodified documents: exit %d (%s):\n%s", code, errw, out)

@@ -20,6 +20,7 @@ On this Page:
 
 - [Starting with this Repository](#starting-with-this-repository) - clone, build, run
 - [Reference: make targets](#reference-make-targets) - every target, and what it needs
+- [The P1 reference tools](#the-p1-reference-tools) - what `make p1-tools` builds, and where to get its inputs
 - [Reminder: getting latest from repository](#reminder-getting-latest-from-repository) - before you resume work
 - [Preparing a pull request](#preparing-a-pull-request) - how to get your changes back to us
 
@@ -32,7 +33,7 @@ Additional pages:
 
 ## Starting with this Repository
 
-You need Go 1.27 (the version `go.mod` names) and `make`. The dev container in `.devcontainer/` has both, plus `golangci-lint` v2.14.0 for `make lint` and the reference compiler `pnut-ts` at `/usr/local/bin/pnut-ts`. You only need `pnut-ts` for the targets marked below; the compiler itself is Go from end to end.
+You need Go 1.27 (the version `go.mod` names) and `make`. The dev container in `.devcontainer/` has both, plus `golangci-lint` v2.14.0 for `make lint`, `g++`, and the reference compiler `pnut-ts` at `/usr/local/bin/pnut-ts`. You only need a reference compiler for the targets marked below; the compiler itself is Go from end to end. The P1 reference tools, OpenSpin and `spinc`, are not in the image: `make p1-tools` builds them into `dist/ref/` when a P1 target needs them (see [The P1 reference tools](#the-p1-reference-tools)).
 
 ### Step 1
 
@@ -82,24 +83,50 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 
 ## Reference: make targets
 
-| Target | What it does | Needs `pnut-ts` |
+| Target | What it does | Needs a reference compiler |
 | --- | --- | --- |
 | `make build` | builds `dist/pnut-fusion` | no |
 | `make test` | unit tests, race detector on | no |
 | `make lint` | `golangci-lint run ./...`, the same version CI uses | no |
 | `make regress` | the P2 golden corpus against the Go compiler | no |
-| `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes |
-| `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes |
-| `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes |
+| `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes, `pnut-ts` |
+| `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |
+| `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes, `pnut-ts` |
 | `make coverage-check` | every unexecuted block must be reviewed in `coverage/reviewed.json`. Exit 0 reviewed, 1 a new block, 2 not evaluable, 3 an entry with no reason | no |
 | `make coverage-report VERSION=x.y.z` | the HTML report into `docs/coverage/`: history index, `go tool cover -html`, and a gap report by compiler region | no |
+| `make p1-tools` | builds the P1 reference tools into `dist/ref/` from files you place in `REF-NO-COMMIT/`; a second run rebuilds nothing | no, it builds them |
+| `make regress-p1-ref` | the P1 golden corpus (`testdata/p1`) against the pinned OpenSpin, which must report the level `testdata/p1/REFERENCE` names. `P1_PARALLEL=<n>` sets how many OpenSpin processes run at once, one by default | yes, OpenSpin |
+| `make regress-p1-spinc` | the P1 corpus's default and unused-method compiles with `spinc`, set against the goldens; its list of disagreements must equal `testdata/p1/spinc-classes.txt` | yes, `spinc` |
+| `make p1-refcover` | OpenSpin's line coverage over every run of the P1 corpus, into `dist/p1-refcover/` | yes, OpenSpin's coverage build |
+| `make p1-coverage-check` | every OpenSpin line the corpus does not run must be reviewed in `coverage/openspin-reviewed.json`. Exit codes as `make coverage-check` | no, it reads the `make p1-refcover` report |
 | `make doc-audit` | reports where the tracked documents have drifted from the built binary: ORPHAN, DUPLICATE and COUNT findings. `DOC_AUDIT_FLAGS=-strict` makes any finding exit 1 | no |
-| `make release-gate VERSION=x.y.z` | every check that must pass on the tree before it is tagged (see [PACKAGING](PACKAGING.md)) | yes |
+| `make release-gate VERSION=x.y.z` | every check that must pass on the tree before it is tagged (see [PACKAGING](PACKAGING.md)) | yes, `pnut-ts`, OpenSpin and `spinc` |
 | `make ref-extract` | regenerates the committed extract of PNut's `p2com.asm` that the `pfloat` audits read; set `REF_ASM` to a new PNut's file | no, but needs the PNut source |
 | `make cross` | CGO-off builds for the six release platforms into `dist/` | no |
 | `make clean` | removes `dist/` | no |
 
 The version in the binary comes from `VERSION`, which defaults to `git describe`. A release build gets it from the tag. `make build VERSION=0.1.0` shows what a release binary prints.
+
+## The P1 reference tools
+
+The P1 targets compare against two tools that are not part of PNut-Fusion and are not in the dev container: **OpenSpin**, the compiler the P1 goldens come from, and **spinc**, the command-line compiler of Spin Tools, which only detects disagreements. `make p1-tools` builds them, and the coverage and sanitizer builds of OpenSpin, into `dist/ref/` (ignored by git). It needs `g++` and `make`, and it fetches nothing: you put each input in `REF-NO-COMMIT/` first, and that folder is never committed.
+
+| Input | Where to get it | Where it goes |
+| --- | --- | --- |
+| OpenSpin source, at commit `d1991aa821179209cbd21396dfd1d88f226eb99d` | `https://github.com/parallaxinc/OpenSpin` | `REF-NO-COMMIT/OpenSpin-master/` |
+| Spin Tools 0.58.1 for your machine: `spin-tools-0.58.1-linux-aarch64.tar.gz` or `spin-tools-0.58.1-linux-x86_64.tar.gz` | `https://github.com/maccasoft/spin-tools/releases/tag/0.58.1` | `REF-NO-COMMIT/`, with the archive's own name |
+
+The OpenSpin folder is checked against the checksum list `tools/p1ref/openspin-d1991aa.sha256`, and `make p1-tools` stops at the first file that is missing, extra or changed, so use exactly that commit. It copies the source to `dist/ref/openspin-src` and builds there, so your folder is never written to. A tool that is already built and newer than its inputs is left alone.
+
+```bash
+# builds OpenSpin, its coverage and sanitizer builds, and spinc into dist/ref/
+make p1-tools
+
+# judge the P1 corpus against OpenSpin
+make regress-p1-ref
+```
+
+[Testing](Testing.md#the-p1-corpus) says what the corpus holds and how long each P1 target takes.
 
 ## Reminder: getting latest from repository
 
