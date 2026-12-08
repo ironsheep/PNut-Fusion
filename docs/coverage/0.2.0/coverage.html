@@ -568,7 +568,7 @@ func Merge(manifests ...[]File) []File {
         for _, f := range byPath </span>{
                 <span class="cov8" title="3254">out = append(out, f)
 </span>        }
-        <span class="cov7" title="1855">slices.SortFunc(out, func(a, b File) int </span>{ <span class="cov7" title="1844">return strings.Compare(a.Path, b.Path) }</span>)
+        <span class="cov7" title="1855">slices.SortFunc(out, func(a, b File) int </span>{ <span class="cov7" title="1848">return strings.Compare(a.Path, b.Path) }</span>)
         <span class="cov7" title="1855">return out</span>
 }
 
@@ -3636,12 +3636,12 @@ const DotClass = `[^\n\r\x{2028}\x{2029}]`
 // sets: the characters \s matches and trim() removes. Unlike Go's
 // unicode.IsSpace it includes U+FEFF (BOM) and excludes U+0085 (NEL).
 func IsSpace(r rune) bool {
-        <span class="cov10" title="67831458">switch r </span>{
+        <span class="cov10" title="67831860">switch r </span>{
         case '\t', '\n', '\v', '\f', '\r', ' ',
                 0x00A0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF:
                 <span class="cov9" title="52762834">return true</span>
         }
-        <span class="cov9" title="15068624">return r &gt;= 0x2000 &amp;&amp; r &lt;= 0x200A</span>
+        <span class="cov9" title="15069026">return r &gt;= 0x2000 &amp;&amp; r &lt;= 0x200A</span>
 }
 
 // Trim is String.prototype.trim: it removes leading and trailing IsSpace
@@ -3708,9 +3708,9 @@ func splitAtSpaceRuns(s string, matchEnd func(run string) int) []string {
         pieceStart := 0
         i := 0
         for i &lt; len(s) </span>{
-                <span class="cov6" title="119630">r, size := utf8.DecodeRuneInString(s[i:])
+                <span class="cov6" title="120032">r, size := utf8.DecodeRuneInString(s[i:])
                 if !IsSpace(r) </span>{
-                        <span class="cov6" title="114499">i += size
+                        <span class="cov6" title="114901">i += size
                         continue</span>
                 }
                 <span class="cov5" title="5131">j := i
@@ -19658,7 +19658,7 @@ func (b *builder) number() ([]*Image, error) {
         for _, img := range b.images </span>{
                 <span class="cov7" title="4583">ordered = append(ordered, img)
 </span>        }
-        <span class="cov6" title="1193">slices.SortFunc(ordered, func(x, y *Image) int </span>{ <span class="cov8" title="7417">return x.Base - y.Base }</span>)
+        <span class="cov6" title="1193">slices.SortFunc(ordered, func(x, y *Image) int </span>{ <span class="cov8" title="7313">return x.Base - y.Base }</span>)
         <span class="cov6" title="1193">next := 0
         for i, img := range ordered </span>{
                 <span class="cov7" title="4583">img.Number = i + 1
