@@ -328,6 +328,16 @@ func TestSelfIncludeEndsAtTheFileLimit(t *testing.T) {
 	}
 }
 
+// A run given no open log still stops a file that includes itself, at the
+// same limit.
+func TestSelfIncludeEndsWithoutALog(t *testing.T) {
+	files := memFS{"top.spin": "\n#include \"top.spin\"\n"}
+	_, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files})
+	if !errors.Is(err, source.ErrTooManyFiles) {
+		t.Fatalf("err %v, want ErrTooManyFiles", err)
+	}
+}
+
 func TestNestedBracesAcrossLines(t *testing.T) {
 	st := preproc.State{}.Define("X", "1")
 	src := "\n{ X\n{ X\n} X\n} X\nX\n"

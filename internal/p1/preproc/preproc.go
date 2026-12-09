@@ -110,8 +110,10 @@ type Env struct {
 	// Roots are the folders an #include is searched in. The search is always
 	// OpenSpin's.
 	Roots source.Roots
-	// Opens, when set, notes every file an #include opens, found or not, and
-	// refuses the open past its limit.
+	// Opens notes every file an #include opens, found or not, and refuses the
+	// open past its limit. When it is nil, the run keeps its own log with
+	// the limit source.MaxOpens, so an #include that reaches itself always
+	// ends.
 	Opens   *source.OpenLog
 	Options Options
 }
@@ -170,6 +172,9 @@ type run struct {
 // done up to there.
 func Run(name string, src []byte, st State, env Env) (Result, error) {
 	env.Roots.Order = source.OpenSpin
+	if env.Opens == nil {
+		env.Opens = &source.OpenLog{Max: source.MaxOpens}
+	}
 	r := &run{env: env, defs: st.Defs, inComment: st.carriedComment()}
 	r.push(name, src)
 	var err error
@@ -435,10 +440,8 @@ func (r *run) openInclude(name string) ([]byte, error) {
 	} else if !errors.Is(err, source.ErrNotFound) {
 		return nil, err
 	}
-	if r.env.Opens != nil {
-		if err := r.env.Opens.Record(spec); err != nil {
-			return nil, err
-		}
+	if err := r.env.Opens.Record(spec); err != nil {
+		return nil, err
 	}
 	if err != nil {
 		return nil, nil

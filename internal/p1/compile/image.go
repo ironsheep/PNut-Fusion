@@ -51,6 +51,26 @@ func (m *Image) put(c byte) error {
 	return nil
 }
 
+// putLong writes the long v after the last byte, low byte first.
+func (m *Image) putLong(v uint32) error {
+	for i := range 4 {
+		if err := m.put(byte(v >> (8 * i))); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// setWord writes the word v over the two bytes written at offset at, low
+// byte first.
+func (m *Image) setWord(at int, v uint16) {
+	m.b[at] = byte(v)
+	m.b[at+1] = byte(v >> 8)
+}
+
+// set writes the byte c over the byte written at offset at.
+func (m *Image) set(at int, c byte) { m.b[at] = c }
+
 // rewind sets the image back to its first at bytes, which are written again
 // from there: the line table drops what it holds from at on.
 func (m *Image) rewind(at int) {

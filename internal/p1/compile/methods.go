@@ -1,0 +1,323 @@
+package compile
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// Limits of a method's declaration.
+const (
+	// maxParams is the most parameters a method may have.
+	maxParams = 15
+	// localLimit is the most bytes a method's locals may take, as its
+	// declaration counts them: the locals after its parameters.
+	localLimit = 0x8000
+	// tableLimit is the offset in the image the method table may not reach:
+	// an object holds at most 255 methods.
+	tableLimit = 256 * 4
+)
+
+// Method is one PUB or PRI method of an object.
+type Method struct {
+	// Name is the method's name as the declaration spells it.
+	Name string
+	// Pub is set for a PUB, and clear for a PRI.
+	Pub bool
+	// Params is the number of the method's parameters.
+	Params int
+	// Locals is the bytes the locals after the parameters take, as the
+	// declaration counts them: the high word of the method's table entry.
+	Locals int32
+	// Index is the method's entry in the object's method table, from 1, by
+	// which a call names it; 0 for a method the object does not keep.
+	Index int
+	// Start and End are where the method's bytes are in the image: its code,
+	// its return and its strings. Both are 0 for a method not compiled.
+	Start, End int
+
+	// decl is the place of the method's designator among the tokens.
+	decl int
+}
+
+// Key is the method's name in upper case: its name among the object's
+// symbols and in the object's edges.
+func (m *Method) Key() string { return symbols.Fold(m.Name) }
+
+// DeclareMethods reads the declaration of every method, PUBs first, then
+// PRIs, each in the order of the text, and sets Methods. Each method the
+// object keeps is defined as a symbol whose value is its parameter count
+// and its index, and, unless the compile is of DAT blocks alone, enters the
+// method table after what the image holds: a long whose high word is the
+// bytes its locals take, and whose low word CompileMethods fills with where
+// its code starts (OpenSpin d1991aa PropellerCompiler.cpp:464-708).
+//
+// It runs after the CON blocks' first reading, so the names it defines are
+// taken in their second, and before the object table is entered. The image
+// holds the object's first long.
+func (o *Object) DeclareMethods() *token.Error {
+	r := newReader(o.Text, o.Symbols)
+	o.Methods = o.Methods[:0]
+	first := false
+	for _, kind := range []int32{symbols.BlockPub, symbols.BlockPri} {
+		r.cur.Seek(0)
+		for {
+			found, err := nextBlockOf(r, kind)
+			if err != nil {
+				return err
+			}
+			if !found {
+				break
+			}
+			decl := r.cur.Mark() - 1
+			m, err := o.declareMethod(r, kind == symbols.BlockPub)
+			if err != nil {
+				return err
+			}
+			m.decl = decl
+			if o.keeps(m.Key()) {
+				// The index is the long the entry takes in the image, after
+				// the object's first; without a table every method has the
+				// first entry's.
+				m.Index = o.Image.Len() >> 2 & 0xFF
+				o.Symbols.Add(m.Key(), symbols.Sub, int32(m.Params)<<8|int32(m.Index), kind)
+				if !o.Options.DatOnly {
+					if err := o.Image.putLong(uint32(m.Locals) << 16); err != nil {
+						return r.fail(errtext.ObjectTooBig)
+					}
+				}
+				if m.Pub && !first {
+					o.FirstPubParams, first = m.Params, true
+				}
+			}
+			o.Methods = append(o.Methods, m)
+		}
+		if kind == symbols.BlockPub && !first {
+			r.start = r.end
+			return r.fail(errtext.NoPubMethods)
+		}
+	}
+	return nil
+}
+
+// declareMethod reads the declaration of a method after its designator: its
+// name, its parameters, its result and its locals, and counts them. The
+// names of the parameters, the result and the locals are only required to be
+// names no symbol has yet; CompileMethods defines them.
+func (o *Object) declareMethod(r *reader, pub bool) (Method, *token.Error) {
+	tok, err := r.next()
+	if err != nil {
+		return Method{}, err
+	}
+	if tok.Type != symbols.Undefined {
+		return Method{}, r.fail(errtext.ExpectedUniqueSubroutineName)
+	}
+	m := Method{Name: string(o.Text.Src[tok.Start:tok.End]), Pub: pub}
+	if o.Image.Len() >= tableLimit {
+		return m, r.fail(errtext.TooManySubroutines)
+	}
+	if r.check(symbols.Left) {
+		for {
+			tok, err := r.next()
+			if err != nil {
+				return m, err
+			}
+			if tok.Type != symbols.Undefined {
+				return m, r.fail(errtext.ExpectedUniqueParameterName)
+			}
+			if m.Params == maxParams {
+				return m, r.fail(errtext.TooManyParameters)
+			}
+			m.Params++
+			more, err := commaOrRight(r)
+			if err != nil {
+				return m, err
+			}
+			if !more {
+				break
+			}
+		}
+	}
+	if r.check(symbols.Colon) {
+		tok, err := r.next()
+		if err != nil {
+			return m, err
+		}
+		if tok.Type != symbols.Undefined && tok.Type != symbols.LocLong {
+			return m, r.fail(errtext.ExpectedUniqueResultName)
+		}
+	}
+	pipe, err := pipeOrEnd(r)
+	if err != nil || !pipe {
+		return m, err
+	}
+	for {
+		tok, err := r.next()
+		if err != nil {
+			return m, err
+		}
+		if tok.Type != symbols.Undefined {
+			return m, r.fail(errtext.ExpectedUniqueVariableName)
+		}
+		if r.check(symbols.LeftB) {
+			n, err := r.value(expr.Options{MustResolve: true, Integer: true})
+			if err != nil {
+				return m, err
+			}
+			size := n.Value << 2
+			if size > localLimit {
+				return m, r.fail(errtext.TooManyLocals)
+			}
+			m.Locals += size
+			if m.Locals <= localLimit {
+				if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {
+					return m, err
+				}
+			}
+		} else {
+			m.Locals += 4
+		}
+		if m.Locals > localLimit {
+			return m, r.fail(errtext.TooManyLocals)
+		}
+		more, err := r.commaOrEnd()
+		if err != nil || !more {
+			return m, err
+		}
+	}
+}
+
+// commaOrRight reads the element after an item of a list in parentheses: a
+// comma, which reports that another item follows, or ")".
+func commaOrRight(r *reader) (bool, *token.Error) {
+	tok, err := r.next()
+	switch {
+	case err != nil:
+	case tok.Type == symbols.Comma:
+		return true, nil
+	case tok.Type == symbols.Right:
+		return false, nil
+	}
+	return false, r.fail(errtext.ExpectedCommaOrRightParen)
+}
+
+// pipeOrEnd reads the element after a method's parameters and result: "|",
+// which reports that locals follow, or the end of the line.
+func pipeOrEnd(r *reader) (bool, *token.Error) {
+	tok, err := r.next()
+	switch {
+	case err != nil:
+	case tok.Type == symbols.Binary && tok.Op == symbols.OpOr:
+		return true, nil
+	case tok.Type == symbols.End:
+		return false, nil
+	}
+	return false, r.fail(errtext.ExpectedPipeOrEnd)
+}
+
+// CompileMethods compiles the body of every method the object keeps, PUBs
+// first, then PRIs, each in the order of the text, after what the image
+// holds, and fills each one's entry of the method table with where its code
+// starts (OpenSpin d1991aa PropellerCompiler.cpp:1185-1447). It records the
+// object's edges and the methods' lines. A compile of DAT blocks alone
+// compiles no method.
+func (o *Object) CompileMethods() *token.Error {
+	if o.Options.DatOnly {
+		return nil
+	}
+	r := newReader(o.Text, o.Symbols)
+	entry := 0
+	for i := range o.Methods {
+		m := &o.Methods[i]
+		r.cur.Seek(m.decl + 1)
+		if err := o.defineLocals(r); err != nil {
+			return err
+		}
+		if m.Index != 0 {
+			start := o.Image.Len()
+			o.Image.setWord(4+4*entry, uint16(start))
+			if err := o.compileBody(r, m); err != nil {
+				return err
+			}
+			m.Start, m.End = start, o.Image.Len()
+			entry++
+		}
+		o.Symbols.ResetLocals()
+	}
+	return nil
+}
+
+// defineLocals reads a method's declaration again, after its designator,
+// and defines its parameters, its result and its locals as locals: the
+// result at 0, then the parameters, then the locals, a long each, or a long
+// for each element of an array.
+func (o *Object) defineLocals(r *reader) *token.Error {
+	if _, err := r.next(); err != nil {
+		return err
+	}
+	at := int32(4)
+	if r.check(symbols.Left) {
+		for {
+			tok, err := r.next()
+			if err != nil {
+				return err
+			}
+			if tok.Type != symbols.Undefined {
+				return r.fail(errtext.ExpectedUniqueParameterName)
+			}
+			o.Symbols.AddLocal(tok.Name, symbols.LocLong, at, 0)
+			at += 4
+			more, err := commaOrRight(r)
+			if err != nil {
+				return err
+			}
+			if !more {
+				break
+			}
+		}
+	}
+	if r.check(symbols.Colon) {
+		tok, err := r.next()
+		if err != nil {
+			return err
+		}
+		// RESULT names the result already; a local of another offset does not.
+		if tok.Type != symbols.Undefined && tok.Type != symbols.LocLong || tok.Type == symbols.LocLong && tok.Value != 0 {
+			return r.fail(errtext.ExpectedUniqueResultName)
+		}
+		if tok.Type != symbols.LocLong {
+			o.Symbols.AddLocal(tok.Name, symbols.LocLong, 0, 0)
+		}
+	}
+	pipe, err := pipeOrEnd(r)
+	if err != nil || !pipe {
+		return err
+	}
+	for {
+		tok, err := r.next()
+		if err != nil {
+			return err
+		}
+		if tok.Type != symbols.Undefined {
+			return r.fail(errtext.ExpectedUniqueVariableName)
+		}
+		size := int32(4)
+		if r.check(symbols.LeftB) {
+			n, err := r.value(expr.Options{MustResolve: true, Integer: true})
+			if err != nil {
+				return err
+			}
+			size = n.Value * 4
+			if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {
+				return err
+			}
+		}
+		o.Symbols.AddLocal(tok.Name, symbols.LocLong, at, 0)
+		at += size
+		more, err := r.commaOrEnd()
+		if err != nil || !more {
+			return err
+		}
+	}
+}

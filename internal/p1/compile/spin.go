@@ -1,0 +1,336 @@
+package compile
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// methodPass is the compile of one method's body into Spin bytecode: where
+// it reads, its open blocks and its strings. A block the body holds is
+// compiled more than once (relax), from the same methodPass.
+type methodPass struct {
+	*reader
+	o *Object
+	// caller is the name, in upper case, of the method being compiled: the
+	// caller of every edge it records.
+	caller string
+	blocks blockStack
+	strs   stringPool
+	// hasPost reports that a plain REPEAT has ended in a WHILE or UNTIL
+	// line since the last plain REPEAT was entered (repeatPlain).
+	hasPost bool
+}
+
+// compileBody compiles the body of the method m, whose declaration r has
+// read: its statements, the return it ends with, and its strings
+// (OpenSpin d1991aa InstructionBlockCompiler.cpp:38-56).
+func (o *Object) compileBody(r *reader, m *Method) *token.Error {
+	p := &methodPass{reader: r, o: o, caller: m.Key(), strs: newStringPool()}
+	if err := p.block(0); err != nil {
+		return err
+	}
+	p.beginReturn()
+	if err := p.put(0x32); err != nil {
+		return err
+	}
+	p.endLine()
+	return p.strs.place(p)
+}
+
+// put writes the byte c after the last.
+func (p *methodPass) put(c byte) *token.Error {
+	if err := p.o.Image.put(c); err != nil {
+		return p.fail(errtext.ObjectTooBig)
+	}
+	return nil
+}
+
+// emit writes the bytes bs after the last.
+func (p *methodPass) emit(bs ...byte) *token.Error {
+	for _, c := range bs {
+		if err := p.put(c); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// address writes the jump to the offset target, relative to the byte after
+// the jump's first: one byte for -64 to 63, else two, big-endian with the
+// high bit set, of which the offset keeps 15 bits (OpenSpin d1991aa
+// CompileUtilities.cpp:643-665).
+func (p *methodPass) address(target int32) *token.Error {
+	rel := target - int32(p.o.Image.Len()) - 1
+	if -64 <= rel && rel < 64 {
+		return p.put(byte(rel & 0x7F))
+	}
+	rel--
+	return p.emit(byte(rel>>8)|0x80, byte(rel))
+}
+
+// constant writes the bytecode that pushes v, in the shortest of OpenSpin's
+// forms, tried in its order (OpenSpin d1991aa CompileUtilities.cpp:475-592):
+// -1, 0 and 1 in one byte; a mask, by its number; a value whose high three or
+// two bytes are all ones, as the complement of its low ones; and otherwise
+// its low bytes up to the highest that is not zero, big-endian.
+func (p *methodPass) constant(v int32) *token.Error {
+	if -1 <= v && v <= 1 {
+		return p.put(byte(v+1) | 0x34)
+	}
+	for i := range 128 {
+		mask := int32(2) << (i & 0x1F)
+		if i&0x20 != 0 {
+			mask--
+		}
+		if i&0x40 != 0 {
+			mask = ^mask
+		}
+		if mask == v {
+			return p.emit(0x37, byte(i))
+		}
+	}
+	u := uint32(v)
+	switch {
+	case u&0xFFFFFF00 == 0xFFFFFF00:
+		return p.emit(0x38, ^byte(u), 0xE7)
+	case u&0xFFFF0000 == 0xFFFF0000:
+		return p.emit(0x39, ^byte(u>>8), ^byte(u), 0xE7)
+	}
+	size := 1
+	switch {
+	case u&0xFF000000 != 0:
+		size = 4
+	case u&0x00FF0000 != 0:
+		size = 3
+	case u&0x0000FF00 != 0:
+		size = 2
+	}
+	if err := p.put(0x37 + byte(size)); err != nil {
+		return err
+	}
+	for i := size - 1; i >= 0; i-- {
+		if err := p.put(byte(u >> (8 * i))); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// block compiles the statements of a block whose lines are indented past
+// column, up to the first line that is not, the next block designator or
+// the end of the text, which it leaves unread (OpenSpin d1991aa
+// InstructionBlockCompiler.cpp:58-125). Column 0 takes every line.
+func (p *methodPass) block(column int) *token.Error {
+	for {
+		tok, err := p.next()
+		if err != nil {
+			return err
+		}
+		if tok.EOF || tok.Type == symbols.Block {
+			break
+		}
+		if tok.Type == symbols.End {
+			continue
+		}
+		col := tok.Pos.Col
+		if col <= column {
+			break
+		}
+		switch tok.Type {
+		case symbols.If, symbols.IfNot:
+			err = p.ifBlock(tok, col)
+		case symbols.Case:
+			err = p.caseBlock(tok, col)
+		case symbols.Repeat:
+			err = p.repeatBlock(tok, col)
+		default:
+			p.beginLine(tok)
+			if err = p.statement(tok); err == nil {
+				err = p.expect(symbols.End, errtext.ExpectedEnd)
+			}
+			p.endLine()
+		}
+		if err != nil {
+			return err
+		}
+	}
+	p.backup()
+	return nil
+}
+
+// statement compiles the statement that starts with tok, which is not a
+// block (OpenSpin d1991aa CompileInstruction.cpp:269-383). A call's result
+// and an instruction's are not pushed.
+func (p *methodPass) statement(tok token.Token) *token.Error {
+	switch tok.Type {
+	case symbols.Back:
+		return p.try(0x03)
+	case symbols.Sub:
+		return p.call(0x01, tok)
+	case symbols.Obj:
+		return p.objCall(0x01, tok)
+	case symbols.NextQuit:
+		return p.nextQuit(tok.Value)
+	case symbols.AbortReturn:
+		return p.abortReturn(tok.Value)
+	case symbols.Reboot:
+		// CLKSET(0x80, 0).
+		return p.emit(0x37, 0x06, 0x35, 0x20)
+	case symbols.CogNew:
+		return p.cogNew(tok.Value ^ 0x04)
+	case symbols.CogInit:
+		return p.cogInit(tok.Value)
+	case symbols.MayReturn:
+		return p.instruction(tok.Value ^ 0x04)
+	case symbols.NoReturn:
+		return p.instruction(tok.Value)
+	case symbols.Inc:
+		return p.preIncDec(0x20)
+	case symbols.Dec:
+		return p.preIncDec(0x30)
+	case symbols.Til:
+		return p.preAssign(0x10)
+	case symbols.TilTil:
+		return p.preAssign(0x14)
+	case symbols.Rnd:
+		return p.preAssign(0x08)
+	}
+	if tok.Type == symbols.Binary && tok.Op == symbols.OpSub {
+		tok.Type, tok.Op = symbols.Unary, symbols.OpNeg
+	}
+	if tok.Type == symbols.Unary {
+		return p.preAssign(0x40 | byte(tok.Op))
+	}
+	v, ok, err := p.variable(tok)
+	if err != nil {
+		return err
+	}
+	if !ok {
+		return p.fail(errtext.ExpectedInstructionOrVariable)
+	}
+	post, err := p.next()
+	if err != nil {
+		return err
+	}
+	switch post.Type {
+	case symbols.Inc:
+		return p.incDec(0x28, v)
+	case symbols.Dec:
+		return p.incDec(0x38, v)
+	case symbols.Rnd:
+		return p.compileVariable(opAssign, 0x0C, v)
+	case symbols.Til:
+		return p.compileVariable(opAssign, 0x18, v)
+	case symbols.TilTil:
+		return p.compileVariable(opAssign, 0x1C, v)
+	case symbols.Assign:
+		if err := p.expression(); err != nil {
+			return err
+		}
+		return p.compileVariable(opWrite, 0, v)
+	case symbols.Binary:
+		if p.check(symbols.Equal) {
+			if err := p.expression(); err != nil {
+				return err
+			}
+			return p.compileVariable(opAssign, 0x40|byte(post.Op), v)
+		}
+	}
+	// The variable alone, which the error blames.
+	p.backup()
+	p.backup()
+	if _, err := p.next(); err != nil {
+		return err
+	}
+	return p.fail(errtext.VariableNeedsOperator)
+}
+
+// abortReturn compiles ABORT or RETURN, whose bytecode is value, with the
+// value an expression after it gives, if one does.
+func (p *methodPass) abortReturn(value int32) *token.Error {
+	tok, err := p.next()
+	if err != nil {
+		return err
+	}
+	p.backup()
+	if tok.Type != symbols.End {
+		if err := p.expression(); err != nil {
+			return err
+		}
+		value |= 0x01
+	}
+	return p.put(byte(value))
+}
+
+// instruction compiles an instruction whose value is value: its parameters,
+// as many as the value's top two bits say, then its bytecode, the value's
+// low six bits (OpenSpin d1991aa CompileExpression.cpp:530-537).
+func (p *methodPass) instruction(value int32) *token.Error {
+	if err := p.parameters(int(value&0xFF) >> 6); err != nil {
+		return err
+	}
+	return p.put(byte(value & 0x3F))
+}
+
+// parameters compiles n parameters in parentheses, none and no parentheses
+// for 0 (OpenSpin d1991aa CompileUtilities.cpp:445-473).
+func (p *methodPass) parameters(n int) *token.Error {
+	if n == 0 {
+		return nil
+	}
+	if err := p.expect(symbols.Left, errtext.ExpectedLeftParen); err != nil {
+		return err
+	}
+	for i := range n {
+		if err := p.expression(); err != nil {
+			return err
+		}
+		if i < n-1 {
+			if err := p.expect(symbols.Comma, errtext.ExpectedComma); err != nil {
+				return err
+			}
+		}
+	}
+	return p.expect(symbols.Right, errtext.ExpectedRightParen)
+}
+
+// skip compiles what compile compiles and throws the bytes away, to read
+// past it and find its errors: its strings take their places in the pool,
+// but their uses are not patched (OpenSpin d1991aa
+// CompileUtilities.cpp:24-65).
+func (p *methodPass) skip(compile func() *token.Error) *token.Error {
+	at := p.o.Image.Len()
+	patching := p.strs.patching
+	p.strs.patching = false
+	if err := compile(); err != nil {
+		return err
+	}
+	p.strs.patching = patching
+	p.o.Image.rewind(at)
+	return nil
+}
+
+// outOfSequence compiles the expression at the token mark at, then reads on
+// from where the cursor was (OpenSpin d1991aa CompileUtilities.cpp:594-616).
+func (p *methodPass) outOfSequence(at int, compile func() *token.Error) *token.Error {
+	back := p.cur.Mark()
+	p.cur.Seek(at)
+	if err := compile(); err != nil {
+		return err
+	}
+	p.cur.Seek(back)
+	return nil
+}
+
+// rangeOf compiles a value, or a range of two, low..high, and reports which
+// (OpenSpin d1991aa CompileUtilities.cpp:619-640).
+func (p *methodPass) rangeOf() (bool, *token.Error) {
+	if err := p.expression(); err != nil {
+		return false, err
+	}
+	if !p.check(symbols.DotDot) {
+		return false, nil
+	}
+	return true, p.expression()
+}

@@ -5,6 +5,10 @@ import "errors"
 // ErrTooManyFiles is an open past the most files a run may open.
 var ErrTooManyFiles = errors.New("too many files")
 
+// MaxOpens is the most files an OpenSpin compile opens (OpenSpin d1991aa
+// SpinSource/openspin.cpp:20, MAX_FILES).
+const MaxOpens = 2048
+
 // OpenLog is the files a run opens, in the order it opens them, kept against
 // the most it may open. Every open counts, whether or not the file is there,
 // and a file opened again counts again: OpenSpin counts its opens so, and

@@ -20,6 +20,9 @@ type reader struct {
 
 	// start and end are the bytes an error blames.
 	start, end int
+	// pending is an error left set by a step that did not fail, which the
+	// next constant expression fails with (methodPass.terminateString).
+	pending errtext.Error
 }
 
 func newReader(f *token.File, syms *symbols.Table) *reader {
@@ -89,8 +92,11 @@ func (r *reader) commaOrEnd() (bool, *token.Error) {
 }
 
 // value resolves the expression that starts at the next element. An error
-// found in its value blames the whole expression.
+// found in its value blames the whole expression. An error left pending is
+// the error the expression starts with (expr.Options.Pending), so the
+// expression fails.
 func (r *reader) value(o expr.Options) (expr.Result, *token.Error) {
+	o.Pending = r.pending
 	res, err := r.res.Resolve(o)
 	if err != nil {
 		return res, err

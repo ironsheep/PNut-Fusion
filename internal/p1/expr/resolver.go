@@ -50,6 +50,17 @@ type Options struct {
 	// Operand, when not nil, resolves the operand of a DAT instruction or
 	// directive, where a register, "$", a DAT label and "@" are allowed.
 	Operand *Operand
+	// Pending is an error a step before the expression set without failing,
+	// which the expression starts with, as OpenSpin's resolver reads its
+	// error from a flag that nothing clears (OpenSpin d1991aa
+	// ExpressionResolver.cpp:52-75). Each level of the expression tests the
+	// flag only once its first term is read, and then stops reading, so the
+	// expression fails with Pending, blaming the last element read: its first
+	// constant, past any unary operators before it. A "(" before it is closed
+	// by an element the resolver requires, which, when it is not a ")",
+	// replaces Pending with its own error (ExpressionResolver.cpp:97-111,
+	// 154-219).
+	Pending errtext.Error
 }
 
 // Operand is what a DAT operand knows that a constant expression does not.
@@ -133,7 +144,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	r.undefined = false
 	r.depth = 0
 	r.pending = r.pending[:0]
-	r.err = ""
+	r.err = o.Pending
 
 	if _, ok := r.next(); !ok {
 		return Result{}, false

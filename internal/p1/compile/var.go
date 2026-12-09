@@ -1,0 +1,120 @@
+package compile
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// varLimit is the most bytes the variables of one size may take, and the
+// largest count a variable may have.
+const varLimit = 0x8000
+
+// Vars is the size, in bytes, of each part of an object's variables. They
+// are laid out longs first, then words, then bytes, each part in the order
+// of the text. A count of 0 or less takes no room, and a negative one gives
+// the room back, as OpenSpin's sums do.
+type Vars struct {
+	Long, Word, Byte int32
+}
+
+// Size is the room the variables take, before it is rounded up to a long.
+func (v Vars) Size() int32 { return v.Long + v.Word + v.Byte }
+
+// offset returns where the variable of size size, at offset at among the
+// variables of its size, is among all the object's variables.
+func (v Vars) offset(size, at int32) int32 {
+	if size < symbols.SizeLong {
+		at += v.Long
+	}
+	if size == symbols.SizeByte {
+		at += v.Word
+	}
+	return at
+}
+
+// DeclareVars reads the object's VAR blocks, defines each variable at its
+// offset among the variables of its size, and sets Vars (OpenSpin d1991aa
+// PropellerCompiler.cpp:1053-1183). A variable's value is that offset; the
+// method compiler adds the sizes of the larger parts before it.
+func (o *Object) DeclareVars() *token.Error {
+	r := newReader(o.Text, o.Symbols)
+	o.Vars = Vars{}
+	for {
+		found, err := nextBlockOf(r, symbols.BlockVar)
+		if err != nil || !found {
+			return err
+		}
+		if err := o.varBlock(r); err != nil {
+			return err
+		}
+	}
+}
+
+// varBlock reads the lines of one VAR block, up to the next block.
+func (o *Object) varBlock(r *reader) *token.Error {
+	for {
+		tok, err := r.next()
+		switch {
+		case err != nil:
+			return err
+		case tok.EOF:
+			return nil
+		case tok.Type == symbols.End:
+			continue
+		case tok.Type == symbols.Block:
+			r.backup()
+			return nil
+		case tok.Type != symbols.Size:
+			return r.fail(errtext.ExpectedSize)
+		}
+		if err := o.varLine(r, tok.Value&0xFF); err != nil {
+			return err
+		}
+	}
+}
+
+// varLine reads the names of a line of variables of the size size, each with
+// an optional count in brackets.
+func (o *Object) varLine(r *reader, size int32) *token.Error {
+	for {
+		tok, err := r.next()
+		if err != nil {
+			return err
+		}
+		if tok.Type != symbols.Undefined {
+			return r.fail(errtext.ExpectedUniqueVariableName)
+		}
+		count := int32(1)
+		if r.check(symbols.LeftB) {
+			n, err := r.value(expr.Options{MustResolve: true, Integer: true})
+			if err != nil {
+				return err
+			}
+			if count = n.Value; count > varLimit {
+				return r.fail(errtext.TooMuchVariableSpace)
+			}
+			if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {
+				return err
+			}
+		}
+		part := &o.Vars.Long
+		switch size {
+		case symbols.SizeByte:
+			part = &o.Vars.Byte
+		case symbols.SizeWord:
+			part = &o.Vars.Word
+		}
+		at := *part
+		*part += count << size
+		if at+count<<size > varLimit {
+			return r.fail(errtext.TooMuchVariableSpace)
+		}
+		o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
+		more, err := r.commaOrEnd()
+		if err != nil || !more {
+			return err
+		}
+	}
+}
