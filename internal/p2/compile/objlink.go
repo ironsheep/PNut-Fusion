@@ -5,6 +5,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
@@ -34,6 +35,9 @@ type built struct {
 	// brk is the object's break sites, at their places in file. A PASM
 	// object's are at their places in its image.
 	brk []BrkSite
+	// lines is the object's line table, at its places in file as brk is; nil
+	// when the compile records none.
+	lines []linetable.Record
 	// variant is what the object's compile recorded for the memory map, and
 	// kids the records of the children the object declares.
 	variant layout.Variant
@@ -115,6 +119,9 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	}
 	o.overrides = d.overrides
 	o.source = src.Source
+	if s.opts.Lines {
+		s.lineSources = append(s.lineSources, src.Source)
+	}
 	if o.name = src.Name; o.name == "" && src.Source != nil {
 		o.name = src.Source.Base
 	}
@@ -153,8 +160,9 @@ type objUnit struct {
 	// children are the object files of the declared children, read.
 	children []objfile.File
 	// sites are the break sites of each of the children, at their places in
-	// the child's file.
+	// the child's file, and lines their line tables, placed likewise.
 	sites [][]BrkSite
+	lines [][]linetable.Record
 	// kids are the memory-map records of the children, with the declarations
 	// that made them.
 	kids []*layout.Node
@@ -179,10 +187,12 @@ func (u *objUnit) Adopt(children []*built) error {
 	o.s.parserAt = o.eofPos()
 	files := make([][]byte, len(children))
 	u.sites = make([][]BrkSite, len(children))
+	u.lines = make([][]linetable.Record, len(children))
 	offset := 0
 	for i, c := range children {
 		files[i] = c.file
 		u.sites[i] = c.brk
+		u.lines[i] = c.lines
 		if err := o.s.copies.ensureFits("GlbObjData", offset, len(c.file)); err != nil {
 			return o.atEOF(err)
 		}
@@ -225,12 +235,12 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if tr := o.s.opts.Trace; tr.On(trace.Distiller) {
 			tr.Printf(trace.Distiller, "%s: PASM-only object, nothing to distill", o.name)
 		}
-		return &built{o: o, name: o.name, brk: o.image.sites, variant: o.variant()}, 0, nil
+		return &built{o: o, name: o.name, brk: o.image.sites, lines: o.image.lineRecords(), variant: o.variant()}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
 		return nil, 0, o.cur.at(err)
 	}
-	b, removed, err := o.compileSpin(u.children, u.sites, u.top)
+	b, removed, err := o.compileSpin(u.children, u.sites, u.lines, u.top)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -269,7 +279,7 @@ func (o *object) atEOF(err error) error {
 // blocks after it, the methods, the children's programs after them, and the
 // image's header and interface.
 // It also returns the bytes its distilling removed from the image.
-func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, top bool) (*built, int, error) {
+func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [][]linetable.Record, top bool) (*built, int, error) {
 	o.memo.clear()
 	if err := o.methodTable(); err != nil {
 		return nil, 0, o.cur.at(err)
@@ -280,7 +290,7 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, top boo
 	if err := o.compileMethods(); err != nil {
 		return nil, 0, o.cur.at(err)
 	}
-	if err := o.linkChildren(children, sites); err != nil {
+	if err := o.linkChildren(children, sites, lines); err != nil {
 		return nil, 0, err
 	}
 	removed, err := o.distill()
@@ -294,7 +304,7 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, top boo
 	if err != nil {
 		return nil, 0, o.atEOF(err)
 	}
-	return &built{o: o, file: file, program: program, brk: o.image.sites}, removed, nil
+	return &built{o: o, file: file, program: program, brk: o.image.sites, lines: o.image.lineRecords()}, removed, nil
 }
 
 // importChildren reads the object files of the declared children, enters
@@ -366,11 +376,13 @@ func (o *object) atLineOne(err error) error {
 //
 // A child's break sites go with its program: a site that lies in the program,
 // which the file's 8-byte header comes before, is listed at its place in the
-// object's image.
-func (o *object) linkChildren(children []objfile.File, sites [][]BrkSite) error {
+// object's image. So do the records of its line table, by the same move.
+func (o *object) linkChildren(children []objfile.File, sites [][]BrkSite, lines [][]linetable.Record) error {
+	o.image.beginOther(linetable.Fill)
 	for o.image.offset()&3 != 0 {
 		o.image.put(0)
 	}
+	o.image.endLine()
 	at := make([]int, len(children))
 	for i, f := range children {
 		at[i] = o.image.offset()
@@ -383,6 +395,9 @@ func (o *object) linkChildren(children []objfile.File, sites [][]BrkSite) error 
 				s.Offset = at[i] + rel
 				o.image.addBrk(s)
 			}
+		}
+		if o.image.lines != nil {
+			o.image.lines.Place(lines[i], []distill.Move{{From: objfile.HeaderSize, To: at[i], Size: len(f.Program)}})
 		}
 	}
 	for k := range o.instances {
@@ -398,8 +413,8 @@ func (o *object) linkChildren(children []objfile.File, sites [][]BrkSite) error 
 }
 
 // distill removes the duplicate objects from the object's image, and
-// returns the bytes that took out. The break sites move with the bytes they
-// are in; those of an object removed go with it.
+// returns the bytes that took out. The break sites and the line records move
+// with the bytes they are in; those of an object removed go with it.
 func (o *object) distill() (int, error) {
 	before := o.image.bytes()
 	img, moves, err := distill.Distill(objlayout.Layout{}, before, distill.Options{})
@@ -416,7 +431,11 @@ func (o *object) distill() (int, error) {
 			}
 		}
 	}
-	o.image = objImage{}
+	lines := o.image.lines
+	if lines != nil {
+		lines.Move(moves)
+	}
+	o.image = objImage{lines: lines}
 	o.image.putAll(img)
 	o.image.sites = sites
 	if tr := o.s.opts.Trace; tr.On(trace.Distiller) {
@@ -431,9 +450,11 @@ func (o *object) distill() (int, error) {
 // put before it. It returns the object file and the size of the program,
 // which the listing shows.
 func (o *object) compileFinal() ([]byte, int, error) {
+	o.image.beginOther(linetable.Fill)
 	for o.image.offset()&3 != 0 {
 		o.image.put(0)
 	}
+	o.image.endLine()
 	f := objfile.File{
 		VarSize:   uint32(o.varSize),
 		Program:   o.image.bytes(),
@@ -443,11 +464,14 @@ func (o *object) compileFinal() ([]byte, int, error) {
 	if err := imageFull(len(file)); err != nil {
 		return nil, 0, err
 	}
-	sites := o.image.sites
-	o.image = objImage{}
+	sites, lines := o.image.sites, o.image.lines
+	o.image = objImage{lines: lines}
 	o.image.putAll(file)
 	o.image.sites = sites
 	o.image.shiftBrk(objfile.HeaderSize)
+	if lines != nil {
+		lines.Shift(objfile.HeaderSize)
+	}
 	return file, len(f.Program), nil
 }
 

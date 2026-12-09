@@ -43,6 +43,11 @@ type Env struct {
 	// block compiles against real compiles, and count them there. Tests set
 	// it; the command does not.
 	VerifyReplays *compile.ReplayCheck
+	// Inspect, when set, makes every compile record its line tables, and is
+	// given the result of each P2 build that compiles, before its outputs are
+	// written. Tests set it to read what no output shows; the command does
+	// not.
+	Inspect func(*compile.Result)
 }
 
 // Run executes one invocation with args (excluding the program name) and

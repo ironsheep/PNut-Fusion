@@ -73,7 +73,9 @@ func (o *object) objBlocksID() ([]objDecl, error) {
 			if t.Type != spin2.TypeUndefined {
 				return nil, errtext.ExpectedUniqueObjectName
 			}
+			o.image.beginLine(t.Pos)
 			d, err := o.objLine(t.Name, decls)
+			o.image.endLine()
 			if err != nil {
 				return nil, err
 			}

@@ -3,6 +3,7 @@ package compile
 import (
 	"encoding/binary"
 
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -37,7 +38,9 @@ func (o *object) methodTable() error {
 	if _, err := o.methodIDs(spin2.BlockPri, start); err != nil {
 		return err
 	}
+	o.image.beginOther(linetable.MethodTableEnd)
 	o.putLong(0)
+	o.image.endLine()
 	return nil
 }
 
@@ -71,7 +74,9 @@ func (o *object) methodIDs(kind spin2.Block, start int) (bool, error) {
 			Type:  spin2.TypeMethod,
 			Value: uint32(params)<<24 | uint32(results)<<20 | uint32(index),
 		})
+		o.image.beginLine(t.Pos)
 		o.putLong(0x80000000 | uint32(params)<<24 | uint32(results)<<20)
+		o.image.endLine()
 		if kind == spin2.BlockPub {
 			if err := o.reserveInterface(1 + len(name) + 2); err != nil {
 				return found, err
@@ -271,6 +276,7 @@ func (o *object) compileMethodBlocks(kind spin2.Block) (uint32, error) {
 // follows the count of its local longs.
 func (o *object) compileMethod(method uint32) error {
 	c := o.cur
+	name := c.cur.Pos
 	o.local = symbols.NewTable[symbol](&o.s.seq)
 	defer func() { o.local = symbols.NewTable[symbol](&o.s.seq) }()
 	offset := uint32(0)
@@ -316,7 +322,9 @@ func (o *object) compileMethod(method uint32) error {
 	}
 	at := int(method&0xFFFFF) << 2
 	o.image.replaceLong(at, o.image.readLong(at)|uint32(o.image.offset()))
+	o.image.beginLine(name)
 	o.emitRfvar((offset - localsStart + 3) >> 2)
+	o.image.endLine()
 	o.results = int(method>>20) & 0xF
 	return o.compileTopBlock()
 }
@@ -456,7 +464,9 @@ func (o *object) compileTopBlock() error {
 	if err := o.compileBlock(0); err != nil {
 		return err
 	}
+	o.image.beginOther(linetable.MethodReturn)
 	o.emit(spin2.BcReturnResults)
+	o.image.endLine()
 	return nil
 }
 

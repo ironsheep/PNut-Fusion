@@ -89,6 +89,9 @@ type Session struct {
 	// kept, when set, is given each block compile as it is kept, which a
 	// test of the verification alters.
 	kept func(*memoEntry)
+	// lineSources are the documents of the objects compiled, whose lines the
+	// line tables name, when the compile records them.
+	lineSources []*source.Document
 }
 
 // ReplayCheck makes a compile check its replays of kept block compiles: the
@@ -131,6 +134,12 @@ type Options struct {
 	// VerifyReplays, when set, makes the compile check each replay of a kept
 	// block compile against a real compile, and count the replays it checked.
 	VerifyReplays *ReplayCheck
+	// Lines makes the compile record the source line each byte of an object's
+	// image came from, which Result.Lines reports. A compile without it
+	// records nothing. A compile with it compiles every object, and keeps it
+	// in the cache, but is served none from the cache, whose entries hold no
+	// line table.
+	Lines bool
 }
 
 // CacheOptions are what a compile is given to use the object cache.

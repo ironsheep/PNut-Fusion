@@ -14,8 +14,10 @@ package objlayout
 import (
 	"encoding/binary"
 	"errors"
+	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 )
 
 // ErrTruncated is an image that ends inside an object's tables.
@@ -63,6 +65,47 @@ func Read(img []byte, offset int) (Object, error) {
 // child instance i.
 func (o Object) SubOffset(img []byte, i int) (uint32, bool) {
 	return long(img, o.Offset+i*8)
+}
+
+// Structure returns the parts of a linked image's objects that no source line
+// writes, as its own tables give them: the long that ends each object's
+// method table, and the return each method's code ends with, which is the
+// byte before the next method's code, or before the end of the object's own
+// bytes. The objects are the one at offset 0 and those its child tables
+// reach, each read once however many instances name it.
+func Structure(img []byte) ([]linetable.Record, error) {
+	var out []linetable.Record
+	seen := map[int]bool{}
+	queue := []int{0}
+	for len(queue) > 0 {
+		at := queue[0]
+		queue = queue[1:]
+		if seen[at] {
+			continue
+		}
+		seen[at] = true
+		o, err := Read(img, at)
+		if err != nil {
+			return nil, err
+		}
+		table := at + o.Subs*8
+		out = append(out, linetable.Record{Kind: linetable.MethodTableEnd, Offset: table + o.Methods*4, Size: 4, Cog: linetable.NoCog})
+		starts := make([]int, 0, o.Methods+1)
+		for i := range o.Methods {
+			l, _ := long(img, table+i*4)
+			starts = append(starts, int(l&0xFFFFF))
+		}
+		slices.Sort(starts)
+		starts = append(starts, o.Size)
+		for _, end := range starts[1:] {
+			out = append(out, linetable.Record{Kind: linetable.MethodReturn, Offset: at + end - 1, Size: 1, Cog: linetable.NoCog})
+		}
+		for i := range o.Subs {
+			rel, _ := o.SubOffset(img, i)
+			queue = append(queue, at+int(rel))
+		}
+	}
+	return out, nil
 }
 
 func long(img []byte, at int) (uint32, bool) {

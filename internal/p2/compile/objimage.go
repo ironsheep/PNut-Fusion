@@ -3,6 +3,9 @@ package compile
 import (
 	"encoding/binary"
 	"slices"
+
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
 // BrkKind is what a break site holds the number of a DEBUG record in.
@@ -33,12 +36,15 @@ type BrkSite struct {
 // bytes written past it are lost to the image but stay in the buffer, as
 // bytes written over by the next write.
 //
-// The image also lists its break sites. Setting the offset back drops the
-// sites at and past it, whose bytes are written again.
+// The image also lists its break sites, and, when the compile records them,
+// the source lines its bytes came from. Setting the offset back drops the
+// sites and the lines' bytes at and past it, which are written again.
 type objImage struct {
 	buf   []byte
 	off   int
 	sites []BrkSite
+	// lines is the image's line table, nil when the compile records none.
+	lines *linetable.Table
 }
 
 // offset is where the next byte is written, which is the image's length.
@@ -49,8 +55,61 @@ func (m *objImage) setOffset(n int) {
 	m.grow(n)
 	if n < m.off {
 		m.sites = slices.DeleteFunc(m.sites, func(s BrkSite) bool { return s.Offset >= n })
+		if m.lines != nil {
+			m.lines.Truncate(n)
+		}
 	}
 	m.off = n
+}
+
+// beginLine opens the source line of pos in the line table, if the image
+// keeps one: the bytes written until endLine are the line's.
+func (m *objImage) beginLine(pos token.Pos) {
+	if m.lines != nil {
+		m.lines.Begin(pos.File, pos.Line, m.off)
+	}
+}
+
+// beginOther opens bytes of a kind no source line writes in the line table,
+// if the image keeps one, until endLine.
+func (m *objImage) beginOther(k linetable.Kind) {
+	if m.lines != nil {
+		m.lines.BeginOther(k, m.off)
+	}
+}
+
+// endLine closes the line, or other bytes, opened last, whose bytes are hub
+// bytes.
+func (m *objImage) endLine() {
+	if m.lines != nil {
+		m.lines.End(m.off, linetable.NoCog)
+	}
+}
+
+// linesSince is what the line table recorded from offset at on, empty when
+// the image keeps no table.
+func (m *objImage) linesSince(at int) linetable.Span {
+	if m.lines == nil {
+		return linetable.Span{}
+	}
+	return m.lines.Since(at)
+}
+
+// replayLines records s at offset at, where its bytes have been written
+// again.
+func (m *objImage) replayLines(s linetable.Span, at int) {
+	if m.lines != nil {
+		m.lines.Replay(s, at)
+	}
+}
+
+// lineRecords is the records of the line table, nil when the image keeps
+// none.
+func (m *objImage) lineRecords() []linetable.Record {
+	if m.lines == nil {
+		return nil
+	}
+	return m.lines.Records()
 }
 
 // addBrk lists a break site.

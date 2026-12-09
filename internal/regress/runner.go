@@ -15,6 +15,10 @@ type Result struct {
 	ExitCode int
 	Stdout   []byte
 	Stderr   []byte
+	// Built is the result of the build's P2 compile, with its line tables,
+	// when the runner compiled in-process and the compile succeeded; nil
+	// otherwise.
+	Built *compile.Result
 }
 
 // Runner invokes a compiler with a command line, in a working directory.
@@ -35,10 +39,15 @@ type InProcess struct {
 func (InProcess) Name() string { return "in-process pnut-fusion" }
 
 // Run calls cli.Run in dir through testkit, with captured output and
-// testkit's fixed clock.
+// testkit's fixed clock, and keeps the result of the compile.
 func (p InProcess) Run(dir string, args []string) Result {
-	r := testkit.Invocation{Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays}.Run(args...)
-	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr)}
+	var built *compile.Result
+	inv := testkit.Invocation{
+		Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays,
+		Inspect: func(res *compile.Result) { built = res },
+	}
+	r := inv.Run(args...)
+	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr), Built: built}
 }
 
 // ownProgram is how the -V line of PNut-Fusion's binary begins. It is what

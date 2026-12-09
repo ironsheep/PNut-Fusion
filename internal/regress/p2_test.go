@@ -91,7 +91,11 @@ func TestP2(t *testing.T) {
 	declared := declarationsFor(runner)
 	t.Logf("compiler under test: %s", runner.Name())
 	var cases atomic.Int64
-	t.Cleanup(func() { fmt.Printf("%s: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name()) })
+	var lines lineLeg
+	t.Cleanup(func() {
+		fmt.Printf("%s: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name())
+		fmt.Print(lines.report(TargetP2.Name))
+	})
 	for _, suite := range P2Suites {
 		t.Run(suite.Name, func(t *testing.T) {
 			t.Parallel()
@@ -102,6 +106,7 @@ func TestP2(t *testing.T) {
 					t.Parallel()
 					c := newCaseRun(t, runner, suite, file)
 					c.run()
+					c.checkLines(&lines)
 					casesRun.Add(1)
 					cases.Add(1)
 					declared.settle(t, os.Stdout, suite.Name+"/"+name, c.problems)

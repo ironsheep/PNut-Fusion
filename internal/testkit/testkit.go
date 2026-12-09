@@ -151,6 +151,8 @@ type Invocation struct {
 	Now     time.Time // instant the clock reports; zero means FixedTime
 	// VerifyReplays, when set, is the cli.Env.VerifyReplays of the run.
 	VerifyReplays *compile.ReplayCheck
+	// Inspect, when set, is the cli.Env.Inspect of the run.
+	Inspect func(*compile.Result)
 }
 
 // Run calls cli.Run with args (excluding the program name) and returns its
@@ -173,6 +175,7 @@ func (inv Invocation) Run(args ...string) Result {
 		Clock:   func() time.Time { return now },
 
 		VerifyReplays: inv.VerifyReplays,
+		Inspect:       inv.Inspect,
 	})
 	return Result{Code: code, Stdout: stdout.String(), Stderr: stderr.String()}
 }

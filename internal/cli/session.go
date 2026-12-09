@@ -463,6 +463,9 @@ func (s *session) compile() int {
 		s.report.diagnostic(s.diagnostic(err))
 		return 1
 	}
+	if s.env.Inspect != nil {
+		s.env.Inspect(res)
+	}
 	if code := s.writeBuild(res); code != 0 {
 		return code
 	}
@@ -528,6 +531,7 @@ func (s *session) compiler() *compile.Session {
 		Trace:    s.trace,
 
 		VerifyReplays: s.env.VerifyReplays,
+		Lines:         s.env.Inspect != nil,
 	})
 	return cs
 }

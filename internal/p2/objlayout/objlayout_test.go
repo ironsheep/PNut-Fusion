@@ -4,9 +4,11 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objlayout"
 )
 
@@ -36,6 +38,35 @@ func TestReadCountsTheTables(t *testing.T) {
 	}
 	if rel, ok := o.SubOffset(img, 0); !ok || rel != 99 {
 		t.Errorf("first child at %d, %v; want 99", rel, ok)
+	}
+}
+
+// The structure of an image is each object's method table end and its
+// methods' last bytes, the objects reached through the child tables, each
+// once however many instances name it.
+func TestStructure(t *testing.T) {
+	// Two instances of one child, whose program is at $18; one method, from
+	// $14 to the end of the object's own bytes at $16. The child has two
+	// methods, at $10 and $12 of it, and ends at $14 of it.
+	img := image(
+		0x18, 0, 0x18, 0,
+		0x80000014, 0x16,
+		0x80000010, 0x80000012, 0x14,
+		0, 0,
+	)
+	got, err := objlayout.Structure(img)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := func(k linetable.Kind, at, size int) linetable.Record {
+		return linetable.Record{Kind: k, Offset: at, Size: size, Cog: linetable.NoCog}
+	}
+	want := []linetable.Record{
+		rec(linetable.MethodTableEnd, 0x14, 4), rec(linetable.MethodReturn, 0x15, 1),
+		rec(linetable.MethodTableEnd, 0x20, 4), rec(linetable.MethodReturn, 0x18+0x11, 1), rec(linetable.MethodReturn, 0x18+0x13, 1),
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("structure\n%v\nwant\n%v", got, want)
 	}
 }
 

@@ -119,7 +119,13 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 		m.own = append(m.own, f)
 	}
 
-	hit, err := c.Store.Lookup(m.key)
+	// A compile that records line tables is served nothing: an entry holds no
+	// table. It still compiles into the cache.
+	var hit *cache.Hit
+	var err error
+	if !s.opts.Lines {
+		hit, err = c.Store.Lookup(m.key)
+	}
 	if corrupt, ok := errors.AsType[*cache.CorruptError](err); ok {
 		return nil, nil, s.sidecarError(corrupt.File+" sidecar does not match its manifest", m.name, m.key)
 	} else if err != nil {

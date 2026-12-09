@@ -3,6 +3,7 @@ package compile
 import (
 	"strconv"
 
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/isa"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -69,6 +70,10 @@ func isDatStorage(t spin2.ElementType) bool {
 // datLine assembles one line, which starts with a label, a size, a
 // directive, an instruction, FILE, or a block designator, which ends the
 // block. It reports that the lines of the block are done.
+//
+// The last pass enters the line in the image's line table, when it has one:
+// the bytes it put in the image, and, for a line that ends in cog code, the
+// cog address it started at.
 func (o *object) datLine(d *datAssembler) (done bool, err error) {
 	c := o.cur
 	if _, err := o.getObj(); err != nil {
@@ -83,7 +88,24 @@ func (o *object) datLine(d *datAssembler) (done bool, err error) {
 		}
 		return true, nil
 	}
+	lines := o.image.lines
+	if lines == nil || d.pass == 0 {
+		return o.datStatement(d)
+	}
+	start := int(d.loc.cogOrg)
+	lines.Begin(c.cur.Pos.File, c.cur.Pos.Line, o.image.offset())
+	done, err = o.datStatement(d)
+	cog := linetable.NoCog
+	if !d.loc.hubMode {
+		cog = start
+	}
+	lines.End(o.image.offset(), cog)
+	return done, err
+}
 
+// datStatement assembles the line whose first token is the current one.
+func (o *object) datStatement(d *datAssembler) (done bool, err error) {
+	c := o.cur
 	local, err := o.localSymbol(d)
 	if err != nil {
 		return false, err

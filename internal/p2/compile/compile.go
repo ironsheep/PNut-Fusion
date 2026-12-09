@@ -4,12 +4,16 @@ import (
 	"cmp"
 	"slices"
 
+	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/flash"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // Result is what a compile makes of a program: the program to compose the
@@ -32,6 +36,24 @@ type Result struct {
 	// Record is what the compile kept for the memory map: the final image and
 	// the tree of objects with their symbols and overrides.
 	Record layout.Input
+	// Lines is the line table of the program's code, for a compile asked to
+	// record one (Options.Lines); nil otherwise.
+	Lines *Lines
+}
+
+// Lines is the line table of a program's code, Record.Image: the source line,
+// or other kind, each run of the code came from, at its offset in the code,
+// which the downloaded image holds from hub address Record.HubBase on. The
+// code of a PASM-only program is its object; that of a program with methods
+// is the program part of its object file, its children's programs linked
+// after it.
+type Lines struct {
+	Records []linetable.Record
+	// Sources are the preprocessed documents the records' lines are in.
+	Sources []*source.Document
+	// Spin is set for a program with methods, whose code holds the tables
+	// objlayout reads.
+	Spin bool
 }
 
 // Object is the object file of the program as the compiler writes it.
@@ -114,7 +136,12 @@ func (o *object) spinResult(b *built, removed int) (*Result, error) {
 		l.DebugData = prog.Debug.Data
 	}
 	code := b.file[8 : 8+b.program]
-	return &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, code, img, o.varSize, false)}, nil
+	res := &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, code, img, o.varSize, false)}
+	if o.image.lines != nil {
+		program := []distill.Move{{From: objfile.HeaderSize, To: 0, Size: b.program}}
+		res.Lines = &Lines{Records: linetable.Moved(b.lines, program), Sources: o.s.lineSources, Spin: true}
+	}
+	return res, nil
 }
 
 // debugImage is what a DEBUG build is composed with, from the top object's
@@ -195,7 +222,11 @@ func (o *object) result(b *built) (*Result, error) {
 	if prog.Debug != nil {
 		l.DebugData = prog.Debug.Data
 	}
-	return &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, prog.Object, img, 0, true)}, nil
+	res := &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, prog.Object, img, 0, true)}
+	if o.image.lines != nil {
+		res.Lines = &Lines{Records: o.image.lines.Records(), Sources: o.s.lineSources}
+	}
+	return res, nil
 }
 
 // compileCon runs the CON passes. The child objects and the clock setting,

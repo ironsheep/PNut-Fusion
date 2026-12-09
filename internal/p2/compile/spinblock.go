@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
@@ -157,6 +158,7 @@ type memoEntry struct {
 	labels     []memoLabel
 	bytes      []byte
 	brk        []BrkSite
+	lines      linetable.Span
 	next       int
 	cur        token.Token
 	scope      int
@@ -259,6 +261,7 @@ func (o *object) optimizeBlock(body blockBody, sub int) error {
 		labels:     frame.labels,
 		bytes:      bytes.Clone(o.image.bytes()[start:]),
 		brk:        o.image.brkFrom(start),
+		lines:      o.image.linesSince(start),
 		next:       c.mark(),
 		cur:        c.cur,
 		scope:      o.scopeColumn,
@@ -295,11 +298,14 @@ func (o *object) memoLabelsMatch(e *memoEntry) bool {
 	return true
 }
 
-// replayMemo puts a kept compile in place of compiling the block again.
+// replayMemo puts a kept compile in place of compiling the block again. Its
+// line records are kept relative to the block's start, and are recorded
+// again at the offset it is replayed at.
 func (o *object) replayMemo(e *memoEntry) {
 	for _, l := range e.labels {
 		o.noteLabel(l.level, l.index, l.value)
 	}
+	o.image.replayLines(e.lines, o.image.offset())
 	o.image.putAll(e.bytes)
 	for _, s := range e.brk {
 		o.image.addBrk(s)
@@ -326,7 +332,8 @@ func sameCompile(a, b *memoEntry) bool {
 			return false
 		}
 	}
-	return bytes.Equal(a.bytes, b.bytes) && slices.Equal(a.brk, b.brk) && a.next == b.next && a.cur == b.cur &&
+	return bytes.Equal(a.bytes, b.bytes) && slices.Equal(a.brk, b.brk) && a.lines.Equal(b.lines) &&
+		a.next == b.next && a.cur == b.cur &&
 		a.scope == b.scope && a.line == b.line && a.math == b.math &&
 		a.debugFirst == b.debugFirst && a.debugDepth == b.debugDepth && a.hubMode == b.hubMode
 }
@@ -410,7 +417,8 @@ func (o *object) compileBranch(bc spin2.ByteCode, addr int) {
 func (o *object) here(i int) { o.blocks.writeHere(i, o.image.offset()) }
 
 // compileBlock compiles the statements of a block: the lines indented past
-// column col.
+// column col. Each statement is a line of the line table, which the lines of
+// the block it opens nest in.
 func (o *object) compileBlock(col int) error {
 	c := o.cur
 	o.scopeColumn = col
@@ -437,6 +445,7 @@ func (o *object) compileBlock(col int) error {
 			o.scopeColumn = col
 			return nil
 		}
+		o.image.beginLine(t.Pos)
 		switch t.Type {
 		case spin2.TypeIf, spin2.TypeIfnot:
 			err = o.cbIf()
@@ -451,6 +460,7 @@ func (o *object) compileBlock(col int) error {
 				err = o.cur.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine)
 			}
 		}
+		o.image.endLine()
 		if err != nil {
 			return err
 		}
@@ -487,10 +497,12 @@ func (o *object) cbIf() error {
 
 // blockIfNot is the body of an IF or IFNOT and its ELSEIFs and ELSE: each
 // condition branches past its block with bc, and each block but the last
-// jumps to the end.
+// jumps to the end. The jump and the condition after it are the ELSEIF's or
+// ELSE's line.
 func (o *object) blockIfNot(bc spin2.ByteCode) error {
 	c := o.cur
 	slot := 1
+	elseIfOpen := false
 	for {
 		if err := o.compileExpression(); err != nil {
 			return err
@@ -499,6 +511,9 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 			return err
 		}
 		o.compileBlockBranch(slot, bc)
+		if elseIfOpen {
+			o.image.endLine()
+		}
 		if err := o.compileBlock(o.scopeColumn); err != nil {
 			return err
 		}
@@ -522,6 +537,7 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 				bc = spin2.BcJnz
 			}
 		}
+		o.image.beginLine(t.Pos)
 		o.compileBlockBranch(0, spin2.BcJmp)
 		o.here(slot)
 		slot++
@@ -529,11 +545,13 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 			if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
 				return err
 			}
+			o.image.endLine()
 			if err := o.compileBlock(o.scopeColumn); err != nil {
 				return err
 			}
 			break
 		}
+		elseIfOpen = true
 		if slot == ifLimit+2 {
 			return errtext.ElseIfLimit
 		}
@@ -553,7 +571,8 @@ func (o *object) cbCase() error {
 
 // blockCase is the body of a CASE: the address after it and the target,
 // then the cases' values, each branching to its block, OTHER's block, and
-// the blocks.
+// the blocks. A case's values and the CASE_DONE after its block are its
+// line's; the CASE_DONE after OTHER's block is OTHER's line's.
 func (o *object) blockCase() error {
 	c := o.cur
 	o.compileBlockAddress(0)
@@ -593,6 +612,7 @@ func (o *object) blockCase() error {
 				c.get()
 				return errtext.CaseLimit
 			}
+			o.image.beginLine(t.Pos)
 			for {
 				isRange, err := o.compileRange()
 				if err != nil {
@@ -611,6 +631,9 @@ func (o *object) blockCase() error {
 		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
 			return err
 		}
+		if !isOther {
+			o.image.endLine()
+		}
 		if err := o.skipBlock(); err != nil {
 			return err
 		}
@@ -622,6 +645,7 @@ func (o *object) blockCase() error {
 	if other {
 		c.reset(otherMark)
 		c.get()
+		o.image.beginLine(c.cur.Pos)
 		c.column()
 		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
 			return err
@@ -634,6 +658,9 @@ func (o *object) blockCase() error {
 		o.scopeColumn = saved
 	}
 	o.emit(spin2.BcCaseDone)
+	if other {
+		o.image.endLine()
+	}
 	c.reset(first)
 	count = 0
 	for {
@@ -658,6 +685,7 @@ func (o *object) blockCase() error {
 				return err
 			}
 		} else {
+			o.image.beginLine(t.Pos)
 			for {
 				if err := o.skipRange(); err != nil {
 					return err
@@ -675,6 +703,7 @@ func (o *object) blockCase() error {
 				return err
 			}
 			o.emit(spin2.BcCaseDone)
+			o.image.endLine()
 		}
 		o.scopeColumn = saved
 	}
@@ -692,7 +721,8 @@ func (o *object) cbCaseFast() error {
 
 // blockCaseFast is the body of a CASE_FAST: the address after it and the
 // target, a jump table indexed by the target less the lowest case value,
-// and the cases' blocks.
+// and the cases' blocks. The CASE_FAST_DONE after a case's block, OTHER's
+// included, is the case's line's.
 func (o *object) blockCaseFast() error {
 	c := o.cur
 	b := &o.blocks
@@ -788,6 +818,7 @@ func (o *object) blockCaseFast() error {
 		}
 		saved := o.scopeColumn
 		o.scopeColumn = c.lineColumn
+		o.image.beginLine(t.Pos)
 		if isOther {
 			c.get()
 		} else {
@@ -823,6 +854,7 @@ func (o *object) blockCaseFast() error {
 			return errtext.CaseFastTooBig
 		}
 		o.emit(spin2.BcCaseFastDone)
+		o.image.endLine()
 		o.scopeColumn = saved
 	}
 	o.here(caseFastFinal)
@@ -905,7 +937,8 @@ func (o *object) cbRepeat() error {
 }
 
 // blockRepeat is the body of a plain REPEAT, which may end with a WHILE or
-// UNTIL line. A pass after one that found it keeps NEXT at the condition.
+// UNTIL line. A pass after one that found it keeps NEXT at the condition,
+// which, with its branch back, is that line's.
 func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 	c := o.cur
 	o.here(repeatLoop)
@@ -924,6 +957,7 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 	case t.Type == spin2.TypeWhile || t.Type == spin2.TypeUntil:
 		postWhileUntil = true
 		o.here(repeatNext)
+		o.image.beginLine(t.Pos)
 		if err := o.compileExpression(); err != nil {
 			return postWhileUntil, err
 		}
@@ -935,6 +969,7 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 			bc = spin2.BcJz
 		}
 		o.compileBlockBranch(repeatLoop, bc)
+		o.image.endLine()
 		o.here(repeatQuit)
 		return postWhileUntil, nil
 	default:

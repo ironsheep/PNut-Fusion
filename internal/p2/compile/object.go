@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
@@ -152,6 +153,9 @@ func newObject(s *Session, toks []token.Token) (*object, error) {
 		return nil, err
 	}
 	o.cur = c
+	if s.opts.Lines {
+		o.image.lines = &linetable.Table{}
+	}
 	return o, nil
 }
 
