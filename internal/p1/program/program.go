@@ -63,6 +63,15 @@ type Config struct {
 	// Defines are the names the command line defines, in force when the top
 	// file's preprocess begins.
 	Defines preproc.Defs
+	// Continue, when set, is the preprocessor state the compile begins from,
+	// in place of Defines: the state an earlier compile ended in (Result.State).
+	// OpenSpin's compile for -u carries the defines of its first compile into
+	// its second.
+	Continue *preproc.State
+	// OpensBefore is how many files an earlier compile opened: they count
+	// against the most files a run may open, as OpenSpin's second compile for
+	// -u counts the first's.
+	OpensBefore int
 	// Preprocess are the rules of the preprocessor.
 	Preprocess preproc.Options
 	// EepromSize is the size of the EEPROM, which is also the most memory an
@@ -84,12 +93,20 @@ type Config struct {
 	// (Error.File). A file named by two objects is reached for each. OpenSpin
 	// prints its object tree from these.
 	Reached func(level int, file string)
+	// Compiled, when set, is given each object as its compile ends, in the order
+	// the compiles end, children before their parent. A file the walk compiles
+	// for each parent that names it is given for each, though the heap keeps the
+	// first compile: here is each compile's own object.
+	Compiled func(*Object)
 	// SkipSizeCheck leaves out the check that each object fits the runtime
 	// memory, as OpenSpin's first compile for its -u does.
 	SkipSizeCheck bool
-	// Keep returns the methods to keep of the object with the given key; nil,
-	// or a nil set, keeps every method.
-	Keep func(Key) compile.MethodSet
+	// Keep returns the methods to keep of the object with the given key, whose
+	// file is named file (Object.Name); nil, or a nil set, keeps every method.
+	// The file is given because a compile that continues another (Continue)
+	// may start an object from other defines than the first compile did, which
+	// makes its key another, though it is the same object.
+	Keep func(key Key, file string) compile.MethodSet
 	// Drop decides, for the file an OBJ line of the object with key parent
 	// names, as written, whether the object takes the child as its interface
 	// only, and returns the interface. Nil drops no child.
@@ -118,6 +135,9 @@ type Object struct {
 	Methods        []compile.Method
 	FirstPubParams int
 	Edges          []compile.Edge
+	// Dropped are the files the object's OBJ lines name that the compile took
+	// as interfaces only (Config.Drop), as written, one for each such line.
+	Dropped []string
 	// Clock is the clock and stack the object's constants set.
 	Clock clock.Result
 	// Distilled is the bytes distilling removed from the object's own image.
@@ -168,6 +188,9 @@ type Result struct {
 	// Messages are the messages of the preprocessor, in the order it gave
 	// them.
 	Messages []preproc.Message
+	// State is the preprocessor's state when the compile ended, whether or not
+	// it failed.
+	State preproc.State
 }
 
 // Compile compiles the program whose top file cfg names. The error is an
@@ -180,7 +203,7 @@ func Compile(cfg Config) (*Result, error) {
 	t := newTarget(cfg)
 	res := &Result{}
 	defer func() {
-		res.Opened, res.Messages = t.opens.Opened(), t.messages
+		res.Opened, res.Messages, res.State = t.opens.Opened(), t.messages, t.state
 	}()
 	top, err := t.load(cfg.Top, source.Data)
 	if err != nil {

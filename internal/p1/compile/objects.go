@@ -71,7 +71,7 @@ func (o *Object) CompileCon(pass expr.Pass) *token.Error {
 // interface.
 func (o *Object) DeclareObjects() *token.Error {
 	o.objStart, o.objCount = o.Image.Len(), 0
-	o.ObjFiles, o.dropped = o.ObjFiles[:0], nil
+	o.ObjFiles, o.dropped, o.DroppedFiles = o.ObjFiles[:0], nil, nil
 	r := newReader(o.Text, o.Symbols)
 	for {
 		found, err := nextBlockOf(r, symbols.BlockObj)
@@ -143,6 +143,7 @@ func (o *Object) objLine(r *reader, name string) *token.Error {
 		o.ObjFiles = o.ObjFiles[:len(o.ObjFiles)-1]
 		o.Symbols.Add(name, symbols.Obj, int32(droppedFile|len(o.dropped))<<8, 0)
 		o.dropped = append(o.dropped, in)
+		o.DroppedFiles = append(o.DroppedFiles, file)
 	} else {
 		o.Symbols.Add(name, symbols.Obj, int32(index)<<8|int32(o.Image.Len()>>2&0xFF), 0)
 		for range count {

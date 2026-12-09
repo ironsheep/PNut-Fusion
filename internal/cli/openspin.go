@@ -12,6 +12,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cli/openspinargs"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/unused"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -66,9 +67,6 @@ func runOpenSpin(args []string, env Env) int {
 		}
 		defines = p1Defines(names, value)
 	}
-	if cfg.Unused {
-		return p1Unsupported(env.Stderr, "unused method elimination (-u)", "\n")
-	}
 	return compileOpenSpin(cfg, defines, env)
 }
 
@@ -81,6 +79,13 @@ func runOpenSpin(args []string, env Env) int {
 // lists no files. -s prints the top object's symbols after the compile; -v,
 // when the run is not quiet, prints the top object's listing after them, and -d
 // with it the documentation, none of which a compile of DAT blocks alone has.
+//
+// -u compiles the program twice, the second time without the methods and
+// objects the first shows to be unused (package unused), and prints what it
+// left out between "Done." and the program's size. The first compile says
+// nothing of its walk; its preprocessor messages are printed with the
+// second's. -t, -f and -s with -u compile once, for no image, without the
+// size check and without a tree of the walk.
 func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int {
 	out := func(s string) { _, _ = io.WriteString(env.Stdout, s) }
 	workDir := workDirOf(env)
@@ -98,10 +103,24 @@ func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int
 		DatOnly:      cfg.DatOnly,
 		Doc:          cfg.Doc,
 	}
-	if !cfg.Quiet || cfg.Tree {
+	noImage := cfg.Tree || cfg.FileList || cfg.Symbols
+	if (!cfg.Quiet || cfg.Tree) && (!cfg.Unused || !noImage) {
 		pc.Reached = func(level int, file string) { out(treeLine(level, file)) }
 	}
-	res, err := program.Compile(pc)
+	var (
+		res     *program.Result
+		removal *unused.Report
+		err     error
+	)
+	switch {
+	case cfg.Unused && !noImage:
+		res, removal, err = unused.Compile(pc)
+	case cfg.Unused:
+		pc.SkipSizeCheck = true
+		res, err = program.Compile(pc)
+	default:
+		res, err = program.Compile(pc)
+	}
 	for _, m := range res.Messages {
 		_, _ = io.WriteString(env.Stderr, m.String()+"\n")
 	}
@@ -121,13 +140,15 @@ func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int
 	if !cfg.Quiet {
 		out("Done.\n")
 	}
-	noImage := cfg.Tree || cfg.FileList || cfg.Symbols
 	image := res.Image
 	if !noImage && !cfg.DatOnly && !cfg.Binary {
 		if image, err = res.Eeprom(int(cfg.EepromSize)); err != nil {
 			out("ERROR: " + err.Error() + "\n")
 			return 1
 		}
+	}
+	if removal != nil && !cfg.Quiet {
+		out(strings.Join(removal.Lines(cfg.Verbose), "\n") + "\n")
 	}
 	if !noImage && !cfg.Quiet {
 		out("Program size is " + strconv.Itoa(len(image)) + " bytes\n")

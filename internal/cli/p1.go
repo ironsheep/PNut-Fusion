@@ -10,6 +10,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/unused"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -70,7 +71,10 @@ func writeImage(dir, name string, data []byte) {
 // .binary, or the .dat under --dat-only, and the .eeprom under -F, each
 // announced as a P2 build announces its outputs. The preprocessor's messages
 // go to stderr as OpenSpin writes them, and an error as a diagnostic, on
-// stderr. It returns the exit code.
+// stderr. Under -u the program is compiled as OpenSpin's -u compiles it (package
+// unused), and what the second compile left out is told in OpenSpin's lines
+// before the files written are announced; -q leaves them out. It returns the
+// exit code.
 func (s *session) compileP1() int {
 	o := &s.opts
 	switch {
@@ -80,8 +84,6 @@ func (s *session) compileP1() int {
 		return p1Unsupported(s.env.Stderr, "memory map", "\r\n")
 	case o.Intermediate:
 		return p1Unsupported(s.env.Stderr, "preprocessed source", "\r\n")
-	case o.Unused:
-		return p1Unsupported(s.env.Stderr, "unused method removal", "\r\n")
 	}
 	cfg := program.Config{
 		Top:          s.source,
@@ -95,13 +97,29 @@ func (s *session) compileP1() int {
 	if !o.NoPreprocess {
 		cfg.Defines = p1Defines(s.p1Defines, "1")
 	}
-	res, err := program.Compile(cfg)
+	var (
+		res     *program.Result
+		removal *unused.Report
+		err     error
+	)
+	if o.Unused {
+		res, removal, err = unused.Compile(cfg)
+	} else {
+		res, err = program.Compile(cfg)
+	}
 	for _, m := range res.Messages {
 		_, _ = io.WriteString(s.env.Stderr, m.String()+"\r\n")
 	}
 	if err != nil {
 		s.p1Failure(err)
 		return 1
+	}
+	if removal != nil && !o.Quiet {
+		// The removal is told as OpenSpin tells it, in lines of its own, between
+		// the compile's lines and the lines that announce the files written.
+		for _, line := range removal.Lines(o.Verbose) {
+			s.report.raw(line + "\r\n")
+		}
 	}
 	a := artifacts{binary: res.Image}
 	if o.FlashFile && !o.DatOnly {

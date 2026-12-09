@@ -87,11 +87,14 @@ func newTarget(cfg Config) *target {
 	t := &target{
 		cfg:   cfg,
 		roots: source.Roots{Order: source.OpenSpin, Includes: cfg.Includes},
-		opens: &source.OpenLog{Max: source.MaxOpens},
+		opens: &source.OpenLog{Max: source.MaxOpens, Before: cfg.OpensBefore},
 		state: preproc.State{Defs: cfg.Defines},
 	}
 	if cfg.Doc && !cfg.DatOnly {
 		t.docArray = make([]byte, listing.Limit)
+	}
+	if cfg.Continue != nil {
+		t.state = *cfg.Continue
 	}
 	return t
 }
@@ -229,7 +232,7 @@ func (u *unit) begin(src *loaded) error {
 		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top), DocArray: t.docArray},
 	}
 	if t.cfg.Keep != nil {
-		o.Keep = t.cfg.Keep(src.key)
+		o.Keep = t.cfg.Keep(src.key, src.name)
 	}
 	if t.cfg.Drop != nil {
 		o.Drop = func(file string) (objfile.Interface, bool) { return t.cfg.Drop(src.key, file) }
@@ -334,8 +337,12 @@ func (u *unit) Finish() (*Object, int, error) {
 		Methods:        o.Methods,
 		FirstPubParams: o.FirstPubParams,
 		Edges:          o.Edges.All(),
+		Dropped:        o.DroppedFiles,
 		Clock:          o.Clock,
 		Distilled:      o.Distilled,
+	}
+	if t.cfg.Compiled != nil {
+		t.cfg.Compiled(obj)
 	}
 	held, ok := t.heap.store(name, obj)
 	if !ok {

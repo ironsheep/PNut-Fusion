@@ -36,12 +36,12 @@ var P1Classes = []P1Class{P1ClassPlain, P1ClassReport, P1ClassUnused, P1ClassErr
 // PNut-Fusion's compiler. An area is listed when its runs pass on the binary,
 // and a listed area must not regress. A reference compiler is always sent
 // every area.
-var P1EnabledAreas = []string{"PREPROC", "CON", "DAT-PASM", "SPIN", "VAR", "OBJ", "CLI", "PROGRAMS"}
+var P1EnabledAreas = []string{"PREPROC", "CON", "DAT-PASM", "SPIN", "VAR", "OBJ", "CLI", "PROGRAMS", "UNUSED"}
 
 // P1EnabledClasses names the run classes TestP1 executes on PNut-Fusion's
 // compiler. A run executes when its area and its class are both listed; the
 // others are counted as held back.
-var P1EnabledClasses = []P1Class{P1ClassPlain, P1ClassReport}
+var P1EnabledClasses = []P1Class{P1ClassPlain, P1ClassReport, P1ClassUnused}
 
 // p1Gate is the choice of which P1 runs execute: an area and a class both
 // listed. A nil gate executes every run.

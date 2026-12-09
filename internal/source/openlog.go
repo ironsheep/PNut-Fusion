@@ -15,14 +15,17 @@ const MaxOpens = 2048
 // stops the run at the first open past its limit of 2048.
 type OpenLog struct {
 	// Max is the most opens the run may make; 0 means no limit.
-	Max    int
+	Max int
+	// Before is how many opens an earlier run made, which count against Max
+	// but are not in Opened.
+	Before int
 	opened []string
 }
 
 // Record notes an open of path. An open past Max is not noted, and is
 // ErrTooManyFiles.
 func (l *OpenLog) Record(path string) error {
-	if l.Max > 0 && len(l.opened) >= l.Max {
+	if l.Max > 0 && l.Before+len(l.opened) >= l.Max {
 		return ErrTooManyFiles
 	}
 	l.opened = append(l.opened, path)

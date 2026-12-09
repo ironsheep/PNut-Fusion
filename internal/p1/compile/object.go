@@ -96,6 +96,10 @@ type Object struct {
 	// number names is the child at that index. A dropped child is not among
 	// them.
 	ObjFiles []string
+	// DroppedFiles are the files the object's OBJ lines name that Drop took as
+	// interfaces only, as written, one for each such line, in the order of the
+	// lines: the same file named by two lines is in it twice.
+	DroppedFiles []string
 	// VarSize is the bytes the variables of the object and of its child
 	// instances take, a multiple of 4, which LinkChildren lays out.
 	VarSize int

@@ -147,7 +147,7 @@ func TestP1TakesTheSharedOptions(t *testing.T) {
 	}
 	for _, opt := range []struct{ word, what string }{
 		{"-l", "listing"}, {"-m", "memory map"},
-		{"-i", "preprocessed source"}, {"-u", "unused method removal"},
+		{"-i", "preprocessed source"},
 	} {
 		r := testkit.Invocation{Dir: dir}.Run("-q", opt.word, "top.spin")
 		want := "pnut-fusion: ERROR- P1 (Spin/PASM) " + opt.what + " is not in this build yet\r\n"
@@ -201,6 +201,38 @@ func TestP1DatOnly(t *testing.T) {
 	}
 }
 
+// TestP1UnusedRemoval checks that -u on a P1 compile removes the method no
+// call reaches, and tells it in OpenSpin's lines between the compile's lines
+// and the file written: the counts, and with -v the names. -q leaves them out.
+func TestP1UnusedRemoval(t *testing.T) {
+	const removal = "Unused Method Elimination:\r\n    1 methods removed\r\n    0 objects removed\r\n"
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  repeat\n\nPRI spare\n  return 1\n"})
+	plain := testkit.Invocation{Dir: dir}.Run("-q", "top.spin")
+	if plain.Code != 0 {
+		t.Fatalf("without -u: %+v", plain)
+	}
+	plainImage, err := os.ReadFile(filepath.Join(dir, "top.binary"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := testkit.Invocation{Dir: dir}.Run("-u", "top.spin")
+	wrote := strings.Index(r.Stdout, "pnut-fusion: Wrote top.binary")
+	at := strings.Index(r.Stdout, removal)
+	if r.Code != 0 || at < 0 || wrote < at || strings.Contains(r.Stdout, "Unused Methods:") {
+		t.Errorf("-u: exit %d, stdout %q; want the counts before the Wrote line", r.Code, r.Stdout)
+	}
+	image, err := os.ReadFile(filepath.Join(dir, "top.binary"))
+	if err != nil || len(image) >= len(plainImage) {
+		t.Errorf("-u wrote %d bytes (%v), without -u %d", len(image), err, len(plainImage))
+	}
+	if v := (testkit.Invocation{Dir: dir}).Run("-u", "-v", "top.spin"); !strings.Contains(v.Stdout, "Unused Methods:\r\ntop.spare\r\n---------------\r\n"+removal[len("Unused Method Elimination:\r\n"):]) {
+		t.Errorf("-u -v: stdout %q; want the names of the methods left out", v.Stdout)
+	}
+	if q := (testkit.Invocation{Dir: dir}).Run("-q", "-u", "top.spin"); q.Code != 0 || strings.Contains(q.Stdout, "Unused") {
+		t.Errorf("-u -q: exit %d, stdout %q; want no removal lines", q.Code, q.Stdout)
+	}
+}
+
 // TestNoPreprocessOnP2 checks that --no-preprocess compiles a Spin2 source as
 // written: a directive is a line of source, which the compiler rejects.
 func TestNoPreprocessOnP2(t *testing.T) {
@@ -246,8 +278,10 @@ func TestOpenSpin(t *testing.T) {
 		{"a -D with no value found after the banner", []string{"top.spin", "-o", "-D"}, 1,
 			banner + "Compiling...\ntop.spin\n" + banner, usageAt},
 		{"the cache options", []string{"-q", "--cache", "--cache-dir", "c", "top.spin"}, 0, "", ""},
-		{"-u is not in this build", []string{"-q", "-u", "top.spin"}, 1, "",
-			"pnut-fusion: ERROR- P1 (Spin/PASM) unused method elimination (-u) is not in this build yet\n"},
+		{"-u with nothing to remove", []string{"-u", "top.spin"}, 0,
+			banner + "Compiling...\ntop.spin\nDone.\nUnused Method Elimination:\nNothing removed.\n" + strings.Repeat("-", 26) +
+				"\nProgram size is 28 bytes\n", ""},
+		{"-u quiet", []string{"-q", "-u", "top.spin"}, 0, "", ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := testkit.Dir(t, files)
