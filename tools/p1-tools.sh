@@ -14,7 +14,8 @@
 #
 # OpenSpin is copied to dist/ref/openspin-src and built there, so nothing is
 # ever written into OPENSPIN_SRC. A tool that exists and is newer than every
-# input of its recipe is left alone.
+# input of its recipe, and than the objects in its build folder, is left alone:
+# objects rebuilt for another output path force a relink.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -35,7 +36,8 @@ die() { echo "p1-tools: $*" >&2; exit 1; }
 # run echoes the command it runs, so it can be repeated by hand.
 run() { echo "+ $*"; "$@"; }
 
-# fresh TOOL INPUT...: true when TOOL exists and no INPUT is newer.
+# fresh TOOL INPUT...: true when TOOL exists and no INPUT is newer. An INPUT
+# that does not exist is never newer.
 fresh() {
 	local tool=$1 input
 	shift
@@ -98,9 +100,9 @@ smoke_openspin() {
 }
 
 build_openspin() {
-	fresh "$OPENSPIN" "$list" "$0" && { echo "p1-tools: $OPENSPIN is up to date"; return 0; }
-	stage_openspin
 	local build=$root/$ref/build/plain
+	fresh "$OPENSPIN" "$list" "$0" "$build/openspin.o" && { echo "p1-tools: $OPENSPIN is up to date"; return 0; }
+	stage_openspin
 	rm -rf "$build"
 	run make -C "$copy" BUILD="$build"
 	run mkdir -p "$(dirname "$OPENSPIN")"
@@ -109,9 +111,9 @@ build_openspin() {
 }
 
 build_openspin_gcov() {
-	fresh "$OPENSPIN_GCOV" "$list" "$shim" "$0" && { echo "p1-tools: $OPENSPIN_GCOV is up to date"; return 0; }
-	stage_openspin
 	local build=$root/$ref/build/gcov
+	fresh "$OPENSPIN_GCOV" "$list" "$shim" "$0" "$build/openspin.o" && { echo "p1-tools: $OPENSPIN_GCOV is up to date"; return 0; }
+	stage_openspin
 	rm -rf "$build"
 	run mkdir -p "$build"
 	run gcc -c -o "$build/gcov-dump-on-signal.o" "$shim"
@@ -126,9 +128,9 @@ build_openspin_gcov() {
 }
 
 build_openspin_san() {
-	fresh "$OPENSPIN_SAN" "$list" "$0" && { echo "p1-tools: $OPENSPIN_SAN is up to date"; return 0; }
-	stage_openspin
 	local build=$root/$ref/build/san
+	fresh "$OPENSPIN_SAN" "$list" "$0" "$build/openspin.o" && { echo "p1-tools: $OPENSPIN_SAN is up to date"; return 0; }
+	stage_openspin
 	rm -rf "$build"
 	run mkdir -p "$build"
 	run make -C "$copy" BUILD="$build" \
