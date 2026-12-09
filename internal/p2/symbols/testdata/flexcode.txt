@@ -1,5 +1,5 @@
 # Packed value of every row of the built-in method table, in eFlexcode order.
-# Source: p2-pnut-ts 1.55.12 (PNut-TS), src/classes/parseUtils.ts, rows at lines 1612-1709,
+# Source: PNut-TS 1.55.13, src/classes/parseUtils.ts, rows at lines 1612-1709,
 # setFlexcodeValue at 1023-1033; eFlexcode is in src/classes/types.ts, 882-961.
 # Measured once by running the reference's own SpinSymbolTables class under
 # Node 24 and printing its values; the Go tables are held to these rows.

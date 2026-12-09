@@ -35,7 +35,8 @@ func requireSameObject(t *testing.T, what string, a, b files, top string) {
 }
 
 // A child's ORGH limit does not reach its parent's check of its
-// variables. pnut-ts 1.55.12 refuses the parent with m601.
+// variables. Earlier PNut-TS releases refused the parent with m601; PNut-TS
+// 1.55.13 compiles it.
 func TestChildOrghLimitDoesNotLimitItsParentsVariables(t *testing.T) {
 	mustCompile(t, files{
 		"top.spin2": "OBJ\n  c : \"c\"\nVAR\n  long arr[600]\nPUB main()\n  c.go()\n",
@@ -72,8 +73,8 @@ func TestHashSymbolOfTheLastCogRegisterCompiles(t *testing.T) {
 	}, "top.spin2")
 }
 
-// An object has at most 1024 child instances. pnut-ts 1.55.12 takes the
-// 1025th and rejects the 1026th.
+// An object has at most 1024 child instances. pnut-ts 1.55.13 takes the
+// 1024th and rejects the 1025th.
 func TestInstanceLimit(t *testing.T) {
 	declare := func(last int) files {
 		return files{
@@ -87,7 +88,8 @@ func TestInstanceLimit(t *testing.T) {
 }
 
 // An object's id is unsigned, so a member of any of the 255 OBJ files can
-// be referenced. pnut-ts 1.55.12 cannot reference the 129th and later.
+// be referenced. Earlier PNut-TS releases could not reference the 129th and
+// later; PNut-TS 1.55.13 references them all.
 func TestMembersOfTheLastObjectFilesCanBeReferenced(t *testing.T) {
 	const child = "CON\n  V = 7\nPUB p() : r\n  r := 1\n"
 	top := func(body string) files {
@@ -106,8 +108,8 @@ func TestMembersOfTheLastObjectFilesCanBeReferenced(t *testing.T) {
 }
 
 // The id of a child object is part of the name of its members, and is
-// not folded with the name: o96.K is not o64.K. pnut-ts 1.55.12 gives both
-// the constant 64.
+// not folded with the name: o96.K is not o64.K. Earlier PNut-TS releases gave
+// both the constant 64; PNut-TS 1.55.13 gives 96 and 64.
 func TestMembersOfDistinctObjectsAreDistinct(t *testing.T) {
 	fs := func(body string) files {
 		out := files{"top.spin2": "OBJ\n" + numbered("  o%d : \"c%[1]d\"\n", 0, 100) + "PUB main() | x\n" + body}
@@ -163,7 +165,8 @@ func TestMemberKeyThatSpellsAnotherNameFindsThatName(t *testing.T) {
 // offset, so structures 2047, 2048 and 4095 can be used. An object's own
 // definitions reach only some 2300 before its interface is full, so the ids
 // above are the ones its children's structures take: two children of 2048
-// give the parent ids 0 to 4095. pnut-ts 1.55.12 cannot use 2048 and above.
+// give the parent ids 0 to 4095. Earlier PNut-TS releases could not use 2048
+// and above; pnut-ts 1.55.13 compiles this program to the same bytes.
 func TestStructuresAboveTwoThousandAreUsable(t *testing.T) {
 	child := func(prefix string) string {
 		return "{Spin2_v53}\nCON\n" + numbered("  STRUCT "+prefix+"%d(LONG a, LONG b)\n", 0, 2048) + "PUB go()\n  return\n"
@@ -197,8 +200,8 @@ func TestThe4097thStructureIsOverTheLimit(t *testing.T) {
 }
 
 // A child's structure is a structure of its parent's: it has a size, members
-// at their offsets, and can type a variable. Measured on pnut-ts 1.55.12,
-// this parent's object file is the 56 bytes of the same program with 9, the
+// at their offsets, and can type a variable. Measured on pnut-ts 1.55.13,
+// this parent compiles to the same bytes with SIZEOF(c.pt) as with 9, the
 // structure's size, written for SIZEOF.
 func TestChildStructureUsedByItsParent(t *testing.T) {
 	child := "{Spin2_v53}\nCON\n  STRUCT pt(LONG x, WORD y, BYTE z[3])\nPUB go()\n  return\n"
@@ -213,8 +216,8 @@ func TestChildStructureUsedByItsParent(t *testing.T) {
 }
 
 // An object file is the file that is found for its name, not an
-// included file of the same name in another folder. pnut-ts 1.55.12 takes
-// the included a/c.spin2 for the object c.
+// included file of the same name in another folder. pnut-ts 1.55.13 takes
+// the object c.spin2, not the included a/c.spin2.
 func TestObjectIsNotAnIncludedFileOfTheSameName(t *testing.T) {
 	fs := func(use string) files {
 		return files{
@@ -226,7 +229,7 @@ func TestObjectIsNotAnIncludedFileOfTheSameName(t *testing.T) {
 	requireSameObject(t, "o.K is 5", fs("o.K"), fs("5"), "z.spin2")
 }
 
-// Texts of OBJ lines, each measured on pnut-ts 1.55.12 with the same source.
+// Texts of OBJ lines, each measured on pnut-ts 1.55.13 with the same source.
 func TestObjectLineErrors(t *testing.T) {
 	x := "PUB go()\n  return\n"
 	for _, tc := range []struct {
@@ -260,7 +263,7 @@ func TestChildVariablesOverflowTheParents(t *testing.T) {
 // m490: a parent takes a copy of each of its declared children, even those
 // that are the same file, and the copies must fit the 24 MB buffer they are
 // kept in. The error is at the end of the parent's file. Measured on pnut-ts
-// 1.55.12 with this tree: "top.spin2:31:error:Child Object exceeds 24576KB
+// 1.55.13 with this tree: "top.spin2:31:error:Child Object exceeds 24576KB
 // (m490)".
 func TestParentCopiesOfItsChildrenOverflow(t *testing.T) {
 	big := "DAT\n  byte 6\n  byte 0[$F0000]\nPUB go()\n  return\n"
@@ -272,7 +275,7 @@ func TestParentCopiesOfItsChildrenOverflow(t *testing.T) {
 	}
 	wantFailure(t, top(27), errtext.ChildObjectsTooLarge, "top.spin2", 31)
 	// 25 copies are accepted by the linker, and the program then fails the
-	// check of the 512 KB of hub RAM, which pnut-ts 1.55.12 fails the same way.
+	// check of the 512 KB of hub RAM, which pnut-ts 1.55.13 fails the same way.
 	b := compileTree(t, top(25), "top.spin2")
 	if _, ok := errors.AsType[*compile.Error](b.err); !ok || !strings.Contains(b.err.Error(), "exceeds 512KB hub RAM") {
 		t.Errorf("25 copies: %v, want the hub RAM check's error", b.err)

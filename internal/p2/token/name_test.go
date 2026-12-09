@@ -83,7 +83,7 @@ func TestNameLength(t *testing.T) {
 }
 
 // Built-in values are signed 32-bit numbers: those with bit 31 set are
-// negative, as pnut-ts 1.55.12 reports them in its element report:
+// negative, as pnut-ts 1.55.13 reports them in its element report:
 //
 //	(4) -- Ln#2(6) type_con_int, (-1)(0x-1) COL(7-10) [TRUE]
 //	(6) -- Ln#2(13) type_con_int, (-2147483648)(0x-80000000) COL(14-17) [NEGX]
@@ -132,7 +132,7 @@ func TestVersionedNames(t *testing.T) {
 	}
 }
 
-// The string-quote shift, measured on pnut-ts 1.55.12 for the line
+// The string-quote shift, measured on pnut-ts 1.55.13 for the line
 // `  B = "x<TAB>yz"` (--regression element):
 //
 //	(10) -- Ln#3(6) type_con_int, "x" COL(7)
@@ -169,7 +169,7 @@ func TestStringShift(t *testing.T) {
 }
 
 // A one-character string is the one character, with no comma. pnut-ts
-// 1.55.12 on `  x "a"`:
+// 1.55.13 on `  x "a"`:
 //
 //	(25) -- Ln#4(4) type_con_int, "a" COL(5)
 //	(26) -- Ln#4(7) type_end COL(7)
@@ -183,7 +183,7 @@ func TestOneCharacterString(t *testing.T) {
 
 // A {{ right after a { } comment is read inside the { } comment loop, as a
 // { comment that nests, not as a {{ }} comment. Measured on pnut-ts
-// 1.55.12: `  A = 1 {{ a } b }}` compiles, and on the next line
+// 1.55.13: `  A = 1 {{ a } b }}` compiles, and on the next line
 // `  B = 2 {c}{{ a } b }}` gives
 //
 //	q5a.spin2:3:error:"}" must be preceeded by "{" to form a comment
@@ -197,7 +197,7 @@ func TestDocCommentAfterComment(t *testing.T) {
 
 // Reproduces pnut-ts: a {{ }} comment
 // that ends a line leaves its text as the unread tail, which the next scan
-// reads again as a { comment. pnut-ts 1.55.12 on these lines:
+// reads again as a { comment. pnut-ts 1.55.13 on these lines:
 //
 //	:5:error:Expected "}"
 func TestDocCommentTailIsRescanned(t *testing.T) {

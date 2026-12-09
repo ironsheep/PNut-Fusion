@@ -17,7 +17,7 @@ import (
 var everyOutput = cmdline.Options{List: true, Map: true, Obj: true, FlashFile: true}
 
 // TestOutputNames checks the names derived from a source name, including
-// the cases pnut-ts 1.55.12 gets wrong. It replaces the first ".spin2" in
+// the cases pnut-ts 1.55.13 gets wrong. It replaces the first ".spin2" in
 // the path, case-sensitively, so OK2.SPIN2 names its binary OK2.SPIN2 and
 // x.spin2dir/ok.spin2 names it x.bindir/ok.spin2.
 func TestOutputNames(t *testing.T) {
@@ -73,8 +73,9 @@ func TestOutputNames(t *testing.T) {
 
 // TestOutputOverwritingSourceIsFound checks the refusal logic: an output
 // that is the source file, however it is spelled, is found. pnut-ts
-// 1.55.12 run as "pnut-ts -q -o ok.spin2" took -o's value as the source
-// and wrote the binary over it; here -o's value is never the source, and
+// Earlier PNut-TS releases, run as "pnut-ts -q -o ok.spin2", took -o's value
+// as the source and wrote the binary over it. PNut-TS 1.55.13 reports a
+// missing file name instead, so here -o's value is never the source, and
 // -o naming the source explicitly is refused.
 func TestOutputOverwritingSourceIsFound(t *testing.T) {
 	resolve := func(name string) string {
@@ -103,7 +104,7 @@ func TestOutputOverwritingSourceIsFound(t *testing.T) {
 }
 
 // TestOutputsWrittenInOrder checks the order a build writes its outputs
-// and the line that announces each. Measured on pnut-ts 1.55.12 with
+// and the line that announces each. Measured on pnut-ts 1.55.13 with
 // "pnut-ts -l -m -O -F ok.spin2" then "ls --full-time --time-style=+%s.%N":
 // ok.obj and ok.lst .343372003, ok.map .344372003, ok.bin .345372003,
 // ok.flash .349372003; its stdout announced them in the order

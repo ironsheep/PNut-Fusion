@@ -85,26 +85,23 @@ const (
 	op       = spin2.TypeOp
 )
 
-// TestReferenceStream holds the lexer to pnut-ts 1.55.12's element report
+// TestReferenceStream holds the lexer to pnut-ts 1.55.13's element report
 // (--regression element) for the same lines, with the line before them a
-// CON, which leaves the same state as the empty line here. Where the report
-// differs, the difference is a fixed PNut-TS defect, and the report's
-// line is quoted:
+// CON, which leaves the same state as the empty line here. Earlier releases
+// reported the end of line 2 at offset 10 and the tokens after `{c}` on
+// line 5 one column to the left; PNut-TS 1.55.13 reports both at their true
+// offsets, as this lexer does. Where the report still differs from the true
+// offsets, the difference is a PNut-TS defect, and the report's line is
+// quoted:
 //
-//   - line 2, `{{{}}` ends the line, and the stale tail "{}}" is skipped
-//     again as a { comment. Counting the '{' that skip strips, which
-//     PNut-TS does not, moves the end of the line from offset 10 to 11:
-//     (3) -- Ln#2(10) type_end COL(5)
-//   - line 5, the tokens after `{c}` are at their true offsets, where
-//     PNut-TS reports them one to the left:
-//     (8) -- Ln#5(7) type_dotdot COL(8-9) [ .]
-//     (9) -- Ln#5(9) type_dot COL(10) [.]
-//     (10) -- Ln#5(10) type_end COL(12)
+//   - line 6, the string-quote shift: "a" is at offset 4 and "b" at 5,
+//     reported at 3 and 4:
+//     (12) -- Ln#6(3) type_con_int, "a" COL(4)
+//     (14) -- Ln#6(4) type_con_int, "b" COL(5)
 //
 // Line 4 ends in a continuation in mid-line, so its "2" is dropped and the
 // line has no end of its own; line 5's "..." follows a comment, where it is
-// not a continuation but '..' and '.'. Line 6 shows the string-quote shift:
-// "a" is at offset 4 and "b" at 5, reported at 3 and 4.
+// not a continuation but '..' and '.'.
 func TestReferenceStream(t *testing.T) {
 	got := lex(t,
 		"",
@@ -192,7 +189,8 @@ func TestReferenceStream(t *testing.T) {
 }
 
 // A {{ }} comment that ends in mid-line is skipped exactly; the text after
-// it is kept. (PNut-TS 1.55.12 drops the two characters after the }}.)
+// it is kept. (Earlier PNut-TS releases dropped the two characters after the
+// }}; PNut-TS 1.55.13 keeps them.)
 func TestDocCommentMidLine(t *testing.T) {
 	check(t, lex(t, "  1 {{d}}+2+4"), []tok{
 		{1, 2, conInt, 1, 3, 1, false},
@@ -206,8 +204,8 @@ func TestDocCommentMidLine(t *testing.T) {
 }
 
 // Tokens after a { } comment in mid-line are at their true offsets and
-// columns, however the comments are nested or chained. (PNut-TS 1.55.12
-// reports them one to the left for each '{' it skips.)
+// columns, however the comments are nested or chained. (PNut-TS 1.55.13
+// reports them at these offsets.)
 func TestCommentOffsets(t *testing.T) {
 	tests := []struct {
 		line string
@@ -260,7 +258,7 @@ func TestJavaScriptSpace(t *testing.T) {
 }
 
 // A binary or quaternary number ends at '[', as at any other character
-// that is not a digit. (PNut-TS 1.55.12 takes the '[' into the number.)
+// that is not a digit. (Earlier PNut-TS releases took the '[' into the number; PNut-TS 1.55.13 does not.)
 func TestBinaryBeforeBracket(t *testing.T) {
 	check(t, lex(t, "  %0101[4] %%0123[2]")[:8], []tok{
 		{1, 2, conInt, 5, 3, 5, false},
@@ -282,7 +280,8 @@ func TestBinaryBeforeBracket(t *testing.T) {
 }
 
 // A number of any length that exceeds 32 bits gives PNut's message.
-// (PNut-TS 1.55.12 gives a JavaScript BigInt message for a long one.)
+// (Earlier PNut-TS releases gave a JavaScript BigInt message for a long one;
+// PNut-TS 1.55.13 gives PNut's message for it too.)
 func TestConstantExceeds32Bits(t *testing.T) {
 	for _, text := range []string{
 		"4_294_967_296",
@@ -319,7 +318,7 @@ func TestFloatBits(t *testing.T) {
 			t.Errorf("%s: %s %#08x len %d, want float %#08x len %d", text, got.Type, got.Bits(), got.Len, want, n)
 		}
 	}
-	// pnut-ts 1.55.12: lexnum.spin2:10:error:Floating-point constant must be within +/- 3.4e+38
+	// pnut-ts 1.55.13: lexnum.spin2:10:error:Floating-point constant must be within +/- 3.4e+38
 	for _, text := range []string{"1e", "1e39", "9.9e99"} {
 		if e := lexErr(t, "  "+text); e.Msg != "Floating-point constant must be within +/- 3.4e+38" {
 			t.Errorf("%s: %q", text, e.Msg)
@@ -374,7 +373,7 @@ func TestLineEnds(t *testing.T) {
 }
 
 // A '...' at the very end of the file ends it instead of waiting for a
-// line that never comes. (PNut-TS 1.55.12 loops forever on it.)
+// line that never comes. (Earlier PNut-TS releases looped forever on it; PNut-TS 1.55.13 returns.)
 func TestContinuationAtEndOfFile(t *testing.T) {
 	type result struct {
 		toks []Token
@@ -416,7 +415,7 @@ func TestErrors(t *testing.T) {
 		{[]string{"  {{ open", "text", ""}, 3, `Expected "}}"`},
 		{[]string{"  { open { }", "text"}, 2, `Expected "}"`},
 		// The stale tail "{a{{b}}" of a {{ }} comment that ends the line is
-		// read again as an open { comment. pnut-ts 1.55.12 gives the same,
+		// read again as an open { comment. pnut-ts 1.55.13 gives the same,
 		// on the last line of the file:
 		// stale2.spin2:5:error:Expected "}"
 		{[]string{"  1 {{{a{{b}}", "  2", ""}, 3, `Expected "}"`},

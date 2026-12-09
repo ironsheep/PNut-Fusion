@@ -228,7 +228,7 @@ func TestLocalLabelNamedLikeABuiltin(t *testing.T) {
 }
 
 // A local label's name is the text of whatever token follows the dot, a
-// number among them. Measured on pnut-ts 1.55.12 with "pnut-ts -q -O":
+// number among them. Measured on pnut-ts 1.55.13 with "pnut-ts -q -O":
 //
 //	DAT / orgh / .5  long 1 / jmp #.5            -> 01 00 00 00 00 00 80 fd
 //	DAT / orgh / lab / .5  long 1 / long .5      -> 01 00 00 00 00 00 00 00
@@ -391,7 +391,7 @@ func inlineAssemble(t *testing.T, cogOrg, limit uint32, src string) ([]byte, err
 
 // An inline block runs in cog RAM below $120 longs, and its END adds a RET,
 // so a block that starts at $11F has room for the RET alone (measured on
-// pnut-ts 1.55.12: `org $11F` with only END compiles, `org $11F` and one
+// pnut-ts 1.55.13: `org $11F` with only END compiles, `org $11F` and one
 // instruction fails with "Cog address exceeds limit (m113)" at the END, as
 // does `org $120`; `org $121` fails the method compiler's own check with
 // "Inline cog address exceeds $11F limit (m380)").

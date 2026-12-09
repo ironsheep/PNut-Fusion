@@ -10,7 +10,7 @@ import (
 )
 
 // A child object that fails to preprocess has said why, once, in its own
-// file, and the run ends with no more. Measured on pnut-ts 1.55.12: the
+// file, and the run ends with no more. Measured on pnut-ts 1.55.13: the
 // diagnostic is the only line after the echo.
 func TestChildThatFailsToPreprocessIsReportedOnce(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{
@@ -28,7 +28,7 @@ func TestChildThatFailsToPreprocessIsReportedOnce(t *testing.T) {
 
 // A child object's preprocessor reports are written beside the top's, as
 // pnut-ts writes them: -i gives each object's __pre.spin2 and --regression
-// preproc each object's .pre. Measured on pnut-ts 1.55.12, whose files for
+// preproc each object's .pre. Measured on pnut-ts 1.55.13, whose files for
 // this tree are identical to these.
 func TestChildPreprocessorReports(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{

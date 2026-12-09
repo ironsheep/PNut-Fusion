@@ -6,7 +6,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
 
-// TestDebugTickStrings holds DEBUG backtick strings to pnut-ts 1.55.12's
+// TestDebugTickStrings holds DEBUG backtick strings to pnut-ts 1.55.13's
 // element report (--regression element) for the same file, token by token.
 // What each line shows:
 //
@@ -152,7 +152,7 @@ func TestDebugTickStrings(t *testing.T) {
 
 // Inside a backtick string a "'" is a character, not a comment, and no
 // whitespace is skipped after a command; a string that starts at its end
-// is empty and gives no tokens. pnut-ts 1.55.12 gives the same tokens on
+// is empty and gives no tokens. pnut-ts 1.55.13 gives the same tokens on
 // these lines, after a PUB line:
 //
 //	(12) -- Ln#2(11) type_con_int, "'" COL(12)

@@ -61,7 +61,7 @@ func (want outcome) check(t *testing.T, args []string) {
 
 // TestCommandLineRules checks commander's rules row by row: how Parse reads
 // each command line, and what Run then writes. Each row's observed field is
-// what pnut-ts 1.55.12 did with the same arguments (its PNut-TS: and
+// what pnut-ts 1.55.13 did with the same arguments (its PNut-TS: and
 // pnut-ts: prefixes are pnut-fusion: here).
 func TestCommandLineRules(t *testing.T) {
 	tests := []struct {
@@ -77,7 +77,7 @@ func TestCommandLineRules(t *testing.T) {
 		{name: "-hV is one unknown option", args: []string{"-hV"}, usage: "unknown option '-hV'",
 			run: rejected("unknown option '-hV'", ""), observed: "error: unknown option '-hV', exit 1"},
 		{name: "-Vh prints the version", args: []string{"-Vh"}, parseErr: cmdline.ErrVersion,
-			run: versionShown, observed: "PNut-TS: v1.55.12, exit 0"},
+			run: versionShown, observed: "PNut-TS: v1.55.13, exit 0"},
 		{name: "help after the file", args: []string{"ok.spin2", "-h"}, parseErr: cmdline.ErrHelp,
 			run: helpShown, observed: "the help, exit 0"},
 		{name: "help after an unknown option", args: []string{"--bogus", "-h"}, parseErr: cmdline.ErrHelp,
@@ -88,9 +88,9 @@ func TestCommandLineRules(t *testing.T) {
 				stderr: "pnut-fusion: ERROR- File [-h] does not exist or is not a .spin2 file!\r\n"},
 			observed: "the banner, no echo, ERROR- File [-h] does not exist..., no Aborted!, exit 1"},
 		{name: "version after an unknown option", args: []string{"--bogus", "-V"}, parseErr: cmdline.ErrVersion,
-			run: versionShown, observed: "PNut-TS: v1.55.12, exit 0"},
+			run: versionShown, observed: "PNut-TS: v1.55.13, exit 0"},
 		{name: "version before an unknown option", args: []string{"-V", "--bogus"}, parseErr: cmdline.ErrVersion,
-			run: versionShown, observed: "PNut-TS: v1.55.12, exit 0"},
+			run: versionShown, observed: "PNut-TS: v1.55.13, exit 0"},
 		{name: "a dead numeric flag is unknown", args: []string{"-44"}, usage: "unknown option '-44'",
 			run: rejected("unknown option '-44'", ""), observed: "error: unknown option '-44', exit 1"},
 		{name: "a lone dash is an operand", args: []string{"-"},
@@ -109,7 +109,7 @@ func TestCommandLineRules(t *testing.T) {
 		{name: "help inside a cluster", args: []string{"-lh"}, parseErr: cmdline.ErrHelp,
 			run: helpShown, observed: "the help, exit 0"},
 		{name: "version inside a cluster", args: []string{"-lV"}, parseErr: cmdline.ErrVersion,
-			run: versionShown, observed: "PNut-TS: v1.55.12, exit 0"},
+			run: versionShown, observed: "PNut-TS: v1.55.13, exit 0"},
 		{name: "unknown letter inside a cluster", args: []string{"-lx"}, usage: "unknown option '-x'",
 			run: rejected("unknown option '-x'", ""), observed: "error: unknown option '-x', exit 1"},
 		{name: "a cluster ending in a dash leaves the terminator", args: []string{"-l-"},

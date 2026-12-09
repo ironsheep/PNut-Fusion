@@ -1,5 +1,5 @@
 # Every built-in name: the table it is in, requiredVersionForSymbol, its type and value.
-# Source: p2-pnut-ts 1.55.12 (PNut-TS), src/classes/parseUtils.ts, automatic_symbols
+# Source: PNut-TS 1.55.13, src/classes/parseUtils.ts, automatic_symbols
 # rows at lines 1716-2909, requiredVersionForSymbol at 3055-3074. "table" is the
 # version of the versioned table holding the name, 0 for the base table. The
 # "required" column of the version 44 rows is from 1.55.13, where

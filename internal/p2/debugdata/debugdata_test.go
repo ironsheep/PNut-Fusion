@@ -33,7 +33,7 @@ func TestInjectSharesIdenticalRecords(t *testing.T) {
 }
 
 // The table's records and index as the debugger is given them, from the
-// listing pnut-ts 1.55.12 writes with -d -l for
+// listing pnut-ts 1.55.13 writes with -d -l for
 //
 //	debug(udec(x))
 //	debug(udec("a"))

@@ -24,7 +24,7 @@ func TestExportdefReachesAChildIfdef(t *testing.T) {
 }
 
 // Without the export the child does not see the symbol: the same program
-// fails. Measured on pnut-ts 1.55.12 the error is
+// fails. Measured on pnut-ts 1.55.13 the error is
 // "child.spin2:2:error:Expected an instruction or variable".
 func TestWithoutExportdefAChildDoesNotSeeTheSymbol(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{
@@ -38,7 +38,7 @@ func TestWithoutExportdefAChildDoesNotSeeTheSymbol(t *testing.T) {
 }
 
 // A child that uses an exported symbol as the value of an OBJ file name is
-// told the symbol carries presence only. Measured on pnut-ts 1.55.12, the one
+// told the symbol carries presence only. Measured on pnut-ts 1.55.13, the one
 // error line, naming the child.
 func TestAChildUsingAnExportedSymbolAsAFileNameIsRefused(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{

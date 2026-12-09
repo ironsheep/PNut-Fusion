@@ -33,7 +33,7 @@ func TestHashOfAHubLabel(t *testing.T) {
 }
 
 // An inline ORG's start and limit are at most $120 longs. Measured on
-// pnut-ts 1.55.12: "PUB main() / org $121 / end" gives "2:error:Inline cog
+// pnut-ts 1.55.13: "PUB main() / org $121 / end" gives "2:error:Inline cog
 // address exceeds $11F limit (m380)", and "org 0, $121" the same text with
 // (m381).
 func TestInlineOrgLimits(t *testing.T) {
@@ -44,7 +44,7 @@ func TestInlineOrgLimits(t *testing.T) {
 }
 
 // A bitfield after a register or a sized index must open with "[".
-// Measured on pnut-ts 1.55.12: "PUB main() | x / x := reg[1].x" and "x :=
+// Measured on pnut-ts 1.55.13: "PUB main() | x / x := reg[1].x" and "x :=
 // byte[1].x" each give `2:error:Expected "["`.
 func TestBitfieldNeedsABracket(t *testing.T) {
 	for _, src := range []string{"PUB main() | x\n  x := reg[1].x\n", "PUB main() | x\n  x := byte[1].x\n"} {

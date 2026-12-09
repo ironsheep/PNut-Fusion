@@ -13,7 +13,7 @@ import (
 // conSource is a CON block whose constants exercise counts of 32 and above
 // and the float forms; pnut-ts writes a listing only for a program with a
 // DAT block or a method, hence the DAT. The rows marked con:NAME below hold
-// the values of these CON symbol lines of the listing pnut-ts 1.55.12 writes
+// the values of these CON symbol lines of the listing pnut-ts 1.55.13 writes
 // for it (pnut-ts -l):
 //
 //	TYPE: CON_INT           VALUE: C0000000          NAME: SAR33
@@ -238,7 +238,7 @@ func floatBits(t *testing.T, text string) uint32 {
 }
 
 // TestFoldErrors pins the error each failing operation gives. Each case is
-// a CON line pnut-ts 1.55.12 reports with the text given here, the (mNNN)
+// a CON line pnut-ts 1.55.13 reports with the text given here, the (mNNN)
 // suffix included; the cases named gen_err_* are EXCEPT-tests sources.
 // The last is the one operation the folder has no rule for.
 func TestFoldErrors(t *testing.T) {

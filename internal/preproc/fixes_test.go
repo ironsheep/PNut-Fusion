@@ -124,8 +124,8 @@ func TestIncludeInADeadBranchIsNotIncluded(t *testing.T) {
 }
 
 // A second #else, or an #elseifdef or #elseifndef after an #else, is an
-// error: only the #endif can follow an #else. pnut-ts 1.55.12 accepts them
-// without a word; PNut stops at the line with "Expected #ENDIF".
+// error: only the #endif can follow an #else. Earlier PNut-TS releases accepted
+// them without a word; PNut-TS 1.55.13 stops at the line with "Expected #ENDIF".
 func TestSecondElseIsExpectedEndif(t *testing.T) {
 	for _, tc := range []struct {
 		name, text string

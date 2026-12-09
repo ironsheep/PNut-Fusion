@@ -14,7 +14,7 @@ import (
 const usageHint = "\r\n  (See --help for available options)\n\r\n"
 
 // TestValuesAndOperands checks how option values and operands are read.
-// Each row's observed field is what pnut-ts 1.55.12 does with the same
+// Each row's observed field is what pnut-ts 1.55.13 does with the same
 // arguments: its -v line, its options dump or its error. Where pnut-ts
 // goes on to act on the values (symbol validation, choosing the source
 // file), the row checks the values those steps start from.

@@ -111,7 +111,7 @@ func TestFlashImagesBoot(t *testing.T) {
 
 // A child's DOWNLOAD_BAUD is the parent's when the parent defines none, and so
 // is its DEBUG baud: the one DOWNLOAD_BAUD global is not reset between
-// objects. Measured on pnut-ts 1.55.12 with "pnut-ts -q -d parent.spin2", for
+// objects. Measured on pnut-ts 1.55.13 with "pnut-ts -q -d parent.spin2", for
 // the files below: .bin bytes $148 to $14A are 00 C2 01 (115200); with a
 // child that does not define it, 80 84 1E (the default, 2,000,000).
 func TestChildDownloadBaudIsTheParentsDebugBaud(t *testing.T) {
@@ -135,7 +135,7 @@ func TestChildDownloadBaudIsTheParentsDebugBaud(t *testing.T) {
 	}
 }
 
-// The errors of a DEBUG statement, as pnut-ts 1.55.12 reports them (measured
+// The errors of a DEBUG statement, as pnut-ts 1.55.13 reports them (measured
 // with "pnut-ts -q -d x.spin2"), at the line of the statement.
 func TestDebugStatementErrors(t *testing.T) {
 	for _, c := range []struct {
@@ -166,7 +166,7 @@ func TestDebugStatementErrors(t *testing.T) {
 }
 
 // Each DEBUG setting that is defined as something but an integer constant is
-// an error, as pnut-ts 1.55.12 reports it (measured with "pnut-ts -q -d
+// an error, as pnut-ts 1.55.13 reports it (measured with "pnut-ts -q -d
 // x.spin2"). The first seven are found as the CON blocks end, at the line the
 // CON passes ended at; DEBUG_COGS and DEBUG_DELAY are found as the image is
 // composed, and are at the line past the last, as are errors of the image's

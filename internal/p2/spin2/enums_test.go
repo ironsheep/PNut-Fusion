@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// The rows below are PNut-TS 1.55.12's numbering (src/classes/types.ts), one
+// The rows below are PNut-TS 1.55.13's numbering (src/classes/types.ts), one
 // row per member in the order the reference declares them: the constant
 // here, the reference's value and the reference's name. They are the
 // oracle the constants are held to, so a constant that moves, or a member

@@ -7,7 +7,7 @@ import (
 )
 
 // TestSuggestions checks the "Did you mean" suggestions for unknown long
-// options. Each row's observed field is the line pnut-ts 1.55.12 printed
+// options. Each row's observed field is the line pnut-ts 1.55.13 printed
 // for the same argument (the names it suggests are the same here except
 // for --regression's choices, which do not affect them).
 func TestSuggestions(t *testing.T) {

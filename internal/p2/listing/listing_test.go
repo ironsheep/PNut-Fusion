@@ -7,7 +7,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
 
-// pasmListing is the listing pnut-ts 1.55.12 writes (pnut-ts -l) for
+// pasmListing is the listing pnut-ts 1.55.13 writes (pnut-ts -l) for
 //
 //	CON
 //	  #$FFFF_FFFF, A, B, C
@@ -52,7 +52,7 @@ func TestRenderPasm(t *testing.T) {
 	}
 }
 
-// spinListing is the listing pnut-ts 1.55.12 writes (pnut-ts -l -d) for
+// spinListing is the listing pnut-ts 1.55.13 writes (pnut-ts -l -d) for
 //
 //	VAR
 //	  long v[3]

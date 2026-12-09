@@ -139,7 +139,7 @@ func TestCornersPassStopsCleanly(t *testing.T) {
 
 // --pass con-block compiles as far as the CON blocks: an error in them is
 // reported, one in a method is not reached; --pass elementize reaches
-// neither. Measured on pnut-ts 1.55.12 with "-q -l x.spin2 --pass ...":
+// neither. Measured on pnut-ts 1.55.13 with "-q -l x.spin2 --pass ...":
 // "CON / X = 1 / PUB main() / y :=" exits 0 with no output under
 // con-block; "CON / X = Y / PUB main()" gives "x.spin2:2:error:Undefined
 // symbol" under con-block, and exits 0 with no output under elementize.

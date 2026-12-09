@@ -1,6 +1,6 @@
 # Packed value of every row of the PASM2 instruction table, in eAsmcode order.
-# Source: p2-pnut-ts 1.55.12 (PNut-TS), src/classes/parseUtils.ts, rows at lines 1249-1607,
-# setAsmcodeValue at 1014-1021, eAsmcode at 3135-3495.
+# Source: PNut-TS 1.55.13, src/classes/parseUtils.ts, rows at lines 1249-1607,
+# setAsmcodeValue at 1014-1021, eAsmcode at 3138-3498.
 # Measured once by running the reference's own SpinSymbolTables class under
 # Node 24 and printing its values; the Go tables are held to these rows.
 # name value

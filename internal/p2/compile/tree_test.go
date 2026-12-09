@@ -175,8 +175,8 @@ func TestChildLinkedIntoItsParent(t *testing.T) {
 }
 
 // The data a FILE statement names belongs to the object that names it.
-// Two objects naming one data file each get its bytes. pnut-ts 1.55.12 gives
-// the top, which names a.dat first, "AAAA" twice and four bytes of x.dat.
+// Two objects naming one data file each get its bytes. pnut-ts 1.55.13 gives
+// the top, which names a.dat first, "AAAA" and then all of x.dat.
 func TestDataFileIsPerObject(t *testing.T) {
 	res := mustCompile(t, files{
 		"top.spin2":   "OBJ\n  c : \"child\"\nPUB main()\n  c.go()\nDAT\n  ad FILE \"a.dat\"\n  xd2 FILE \"x.dat\"\n",

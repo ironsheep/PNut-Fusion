@@ -127,6 +127,8 @@ func TestNamesLevel(t *testing.T) {
 	if !namesLevel(section, "1.55.13") {
 		t.Error("the level in the text is not found")
 	}
+	// 1.55.12 is a prior release, kept here as a version that must not match
+	// the level named in the section; the shorter strings are prefixes of it.
 	for _, wrong := range []string{"1.55.12", "1.55.1", "1.55"} {
 		if namesLevel(section, wrong) {
 			t.Errorf("%s is found in text that does not name it", wrong)

@@ -15,7 +15,7 @@ import (
 const okSource = "PUB main()\n  repeat\n"
 
 // TestLineEndings checks the line endings of both kinds of message.
-// Measured on pnut-ts 1.55.12 (od -c; here as JavaScript string escapes):
+// Measured on pnut-ts 1.55.13 (od -c; here as JavaScript string escapes):
 //
 //	pnut-ts -v ok.spin2 stdout: "pnut-ts: Verbose output is enabled\r\n
 //	  pnut-ts: * Propeller Spin2/PASM2 Compiler ...\r\n ...
@@ -114,7 +114,7 @@ func TestVerboseFolders(t *testing.T) {
 	}
 
 	// With no source, the working folder is the absolute working directory.
-	// Measured on pnut-ts 1.55.12: "-v -- '' -h" (an empty file name, and
+	// Measured on pnut-ts 1.55.13: "-v -- '' -h" (an empty file name, and
 	// -h as an operand) printed the folder block with "wkg dir [<cwd>]"
 	// and no echo, Done or error, and exited 0.
 	r = testkit.Run(dir, "-v", "--", "", "-h")
@@ -138,7 +138,7 @@ func TestVerboseFolders(t *testing.T) {
 
 // TestQuiet checks what -q suppresses: the banner, the echo of the
 // command line, and Done or Aborted!. Verbose output and the DEBUG notice
-// still appear. Measured on pnut-ts 1.55.12: "-q -v -- ok.spin2" printed
+// still appear. Measured on pnut-ts 1.55.13: "-q -v -- ok.spin2" printed
 // "Verbose output is enabled" and every verbose line but no banner, echo
 // or Done; "-d -q -- nothere.spin2" printed "Compiling with DEBUG".
 func TestQuiet(t *testing.T) {
@@ -167,7 +167,7 @@ func TestQuiet(t *testing.T) {
 }
 
 // TestSymbolChecks checks the -D and -U values. Measured on pnut-ts
-// 1.55.12 with `-v -D A=1 -D 1X -D "" -U b-c -- ok.spin2` (and a stale
+// 1.55.13 with `-v -D A=1 -D 1X -D "" -U b-c -- ok.spin2` (and a stale
 // ok.bin present): stdout "Verbose- * Def [A=1,1X,]", "Verbose- * Undef
 // [b-c]", "Verbose- Working with file [ok.spin2]", "Aborted!", "Verbose- *
 // Build failed, removing ok.bin"; stderr the four errors below; exit 1.
@@ -230,15 +230,16 @@ func TestSourceChoice(t *testing.T) {
 		{"an existing file that is not .spin2", []string{"-q", "settings.json.txt"},
 			"pnut-fusion: ERROR- File [settings.json.txt] does not exist or is not a .spin2 file!\r\n", "",
 			"File [...] does not exist or is not a .spin2 file!"},
-		// pnut-ts 1.55.12 run as "pnut-ts -q -o ok.spin2" took -o's value
-		// as the source and wrote the binary over it. The value of -o is
-		// not searched for the source.
+		// Earlier PNut-TS releases, run as "pnut-ts -q -o ok.spin2", took
+		// -o's value as the source and wrote the binary over it. PNut-TS
+		// 1.55.13 reports a missing file name. The value of -o is not
+		// searched for the source.
 		{"-o's value is not the source", []string{"-q", "-o", "ok.spin2"},
 			"pnut-fusion: ERROR- Missing filename argument\r\n", "",
-			"pnut-ts: Wrote ok.spin2 (6292 bytes), the source overwritten"},
+			"pnut-ts: ERROR- Missing filename argument"},
 		{"-o naming the source is refused", []string{"-q", "-o", "ok.spin2", "ok.spin2"},
 			"pnut-fusion: ERROR- Output file [ok.spin2] would overwrite the source\r\n", "",
-			"pnut-ts wrote the binary over the source"},
+			"pnut-ts: ERROR- Output file [ok.spin2] would overwrite the source"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := testkit.Dir(t, files)
@@ -297,7 +298,7 @@ func TestOutputNamedLikeTheSourceIsRefused(t *testing.T) {
 
 // TestModeLines checks the verbose lines that list the --regression,
 // --log and --pass choices, in their fixed order. Measured on pnut-ts
-// 1.55.12 with "--regression resolver preproc --log all preproc --pass
+// 1.55.13 with "--regression resolver preproc --log all preproc --pass
 // con-block preprocess" (its element report aside).
 func TestModeLines(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource})
@@ -355,9 +356,9 @@ func TestArgumentDump(t *testing.T) {
 }
 
 // TestFailedBuildKeepsUpperCaseSource checks the cleanup after a failed
-// build of an upper-case source: pnut-ts 1.55.12 run as "pnut-ts -q -l
-// Bad.SPIN2" on a source with an error deleted Bad.SPIN2. Here the stale
-// outputs are removed and the source is kept.
+// build of an upper-case source: PNut-TS 1.55.13 run as "pnut-ts -q -l
+// Bad.SPIN2" on a source with an error removes the stale outputs and keeps
+// Bad.SPIN2. Here the same happens.
 func TestFailedBuildKeepsUpperCaseSource(t *testing.T) {
 	const bad = "CON\n  X = \n"
 	dir := testkit.Dir(t, testkit.Files{"Bad.SPIN2": bad, "Bad.bin": "stale", "Bad.lst": "stale"})

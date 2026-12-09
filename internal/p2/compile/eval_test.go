@@ -29,8 +29,8 @@ func atLineEnd(t *testing.T, what string, o *object) {
 	}
 }
 
-// The values and types of the constant expressions the pnut-ts research
-// confirmed with pnut-ts 1.55.12, and the corners of the grammar: CON
+// The values and types of constant expressions, each value confirmed with
+// pnut-ts 1.55.13, and the corners of the grammar: CON
 // constants unless marked Spin2, a method's expression tried as a
 // constant.
 func TestConstantExpressions(t *testing.T) {

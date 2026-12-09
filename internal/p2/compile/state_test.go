@@ -55,7 +55,7 @@ func TestObjectSymbols(t *testing.T) {
 }
 
 // A $ outside DAT reads the location counter the last assembler pass of
-// the compile left, even another object's. pnut-ts 1.55.12 compiles
+// the compile left, even another object's. pnut-ts 1.55.13 compiles
 //
 //	OBJ c : "child"            ' child.spin2: PUB start() / DAT long 0[10]
 //	VAR long x[$+1]

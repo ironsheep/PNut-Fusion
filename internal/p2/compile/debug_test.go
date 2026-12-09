@@ -92,9 +92,9 @@ func TestNoBreakSitesWithoutDebug(t *testing.T) {
 
 // A DEBUG statement in an included file carries the text of that file's line,
 // though the including file has a line of the same number. Measured on
-// pnut-ts 1.55.12 with -d -l for these two files: the DEBUG data holds
-// "04 41 'topvar)' 00 00" and "04 41 'topvar' 00 00", the includer's text for
-// both statements, the first with a ) of the wrong line.
+// pnut-ts 1.55.13 with -d -l for these two files: the DEBUG data holds the
+// text of each statement's own line, "inchelp" and "topvar". Earlier releases
+// held the includer's text, "topvar)" and "topvar", for both statements.
 func TestDebugTextOfAnIncludedFile(t *testing.T) {
 	res := mustCompile(t, files{
 		"top.spin2": "CON\n#include \"inc.spin2\"\nPUB main() | topvar\n  debug(udec(topvar))\n",

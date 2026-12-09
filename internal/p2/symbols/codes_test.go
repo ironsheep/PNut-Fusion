@@ -7,7 +7,7 @@ import (
 )
 
 // opcodePacked is the oracle for the operator table: each row's value as
-// PNut-TS 1.55.12 computes it (setOpcodeValue in src/classes/parseUtils.ts,
+// PNut-TS 1.55.13 computes it (setOpcodeValue in src/classes/parseUtils.ts,
 // evaluated over the reference's own table). pnut-ts --regression element
 // reports the same values for every operator symbol, measured.
 var opcodePacked = [...]struct {

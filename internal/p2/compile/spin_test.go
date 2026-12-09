@@ -70,7 +70,7 @@ func spinCase(base string) corpusCase {
 
 // Deeply nested blocks compile in well under the time a compile without
 // kept block compiles would take, which grows as a power of the depth.
-// Measured on pnut-ts 1.55.12 with "--log resolver": the 16 nested IFs of
+// Measured on pnut-ts 1.55.13 with "--log resolver": the 16 nested IFs of
 // gen_acc_beyond_pnut_block_stack log 136 "* optimizeBlock(OM_If" lines,
 // one per block compiled until stable (16 + 15 + ... + 1), each taking 3
 // passes; the 17 nested REPEATs of gen_acc_beyond_pnut_nested_blocks log

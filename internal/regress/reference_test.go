@@ -20,7 +20,7 @@ var referenceStamp = filepath.Join(corpusRoot, "REFERENCE")
 var stampLine = regexp.MustCompile(`^pnut-ts (\d+\.\d+\.\d+)\r?\n?$`)
 
 // readReference returns the level the stamp at path names, such as
-// "1.55.12".
+// "1.55.13".
 func readReference(path string) (string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {

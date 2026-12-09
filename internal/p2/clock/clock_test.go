@@ -16,7 +16,7 @@ func (d defs) lookup(name string) (Constant, bool) {
 }
 
 // TestDetermineMatchesPNut checks settings against the CLKMODE and CLKFREQ
-// lines of the listings pnut-ts 1.55.12 wrote (-l) for programs defining
+// lines of the listings pnut-ts 1.55.13 writes (-l) for programs defining
 // just these constants. The PLL cases have several settings of equal error,
 // so each fails if the search takes the first rather than the last.
 func TestDetermineMatchesPNut(t *testing.T) {

@@ -107,7 +107,7 @@ DAT
   long 0
 `
 
-// lst1Symbols are the symbol lines of the listing pnut-ts 1.55.12 writes for
+// lst1Symbols are the symbol lines of the listing pnut-ts 1.55.13 writes for
 // lst1Source (pnut-ts -l), up to the two the clock setting adds:
 //
 //	TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
@@ -184,7 +184,7 @@ func TestUnresolvedSuppressesLaterErrors(t *testing.T) {
 }
 
 // The CON lines of the pnut-ts probes of duplicate and re-evaluated
-// constants: each compiles, or fails at the line pnut-ts 1.55.12 reports.
+// constants: each compiles, or fails at the line pnut-ts 1.55.13 reports.
 func TestConRedefinitions(t *testing.T) {
 	for _, c := range []struct {
 		what, src string
@@ -262,7 +262,7 @@ CON
   C4 = B4
 `
 
-// enum2Symbols are the symbol lines of the listing pnut-ts 1.55.12 writes
+// enum2Symbols are the symbol lines of the listing pnut-ts 1.55.13 writes
 // for enum2Source, up to the two the clock setting adds.
 const enum2Symbols = `TYPE: CON_INT           VALUE: FFFFFFFF          NAME: A
 TYPE: CON_INT           VALUE: 00000000          NAME: B

@@ -10,7 +10,7 @@ import (
 )
 
 // TestCompileError checks how a compile error ends the run. Measured on
-// pnut-ts 1.55.12 with "pnut-ts t9.spin2" for the source below: the banner
+// pnut-ts 1.55.13 with "pnut-ts t9.spin2" for the source below: the banner
 // and the echo on stdout, then on stderr
 //
 //	t9.spin2:2:error:Symbol is already defined (m541)
@@ -37,7 +37,7 @@ func TestLexError(t *testing.T) {
 }
 
 // A FILE name written as a symbol that #pragma exportdef defined is refused
-// as one -D defined is. Measured on pnut-ts 1.55.12 with "pnut-ts -q
+// as one -D defined is. Measured on pnut-ts 1.55.13 with "pnut-ts -q
 // x.spin2" for the source below:
 //
 //	x.spin2:4:error:Invalid filename: "XYZ" is a preprocessor symbol (from
@@ -64,10 +64,9 @@ func TestFileNamedByExportdefSymbol(t *testing.T) {
 }
 
 // Two included files of the same name in different folders are two files.
-// pnut-ts 1.55.12 takes them as one: with a/x.spin2 holding "PUB fa()" and
-// b/x.spin2 "PUB fb()", both included, "pnut-ts -q t.spin2" gives
-// "t.spin2:1:error:Expected a unique method name", and compiles when the
-// second is named b/y.spin2. Here both methods are compiled.
+// Earlier PNut-TS releases took them as one: with a/x.spin2 holding "PUB fa()"
+// and b/x.spin2 "PUB fb()", both included, the compile failed with a
+// duplicate method name. PNut-TS 1.55.13 compiles both methods, as here.
 func TestSameNamedIncludesInTwoFolders(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{
 		"a/x.spin2": "PUB fa()\n",
@@ -121,7 +120,7 @@ func TestSameNamedIncludesInTwoFoldersKeepTheirConstants(t *testing.T) {
 
 // --regression resolver writes the resolver report before the source is
 // compiled, so a build that then fails still leaves it. Measured on pnut-ts
-// 1.55.12 with "-q --regression resolver" on this source: the .resolv
+// 1.55.13 with "-q --regression resolver" on this source: the .resolv
 // written, and the error at line 2.
 func TestResolverReportWritten(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"dumpTables.spin2": "CON\n  X = \n"})
