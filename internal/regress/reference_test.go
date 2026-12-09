@@ -61,6 +61,46 @@ func requireReferenceLevel(t *testing.T, runner External) {
 	}
 }
 
+// ownVersionEnv carries the version the build stamped into the binary under
+// test (make's VERSION, handed to the harness by the make invocation that
+// built it). It is never a fresh git describe.
+const ownVersionEnv = "PNUT_FUSION_STAMPED_VERSION"
+
+// checkOwnVersion requires versionOutput, what a binary printed for -V, to
+// report stamped, the version it was built with.
+func checkOwnVersion(stamped string, versionOutput []byte) error {
+	got := strings.TrimSpace(string(versionOutput))
+	want := ownProgram + stamped
+	if got != want && !strings.HasPrefix(got, want+" ") {
+		return fmt.Errorf("-V reports %q; the build stamped version %q, so -V must begin %q",
+			got, stamped, want)
+	}
+	return nil
+}
+
+// checkOwnBinary asks runner for -V and holds the answer to the stamped
+// version.
+func checkOwnBinary(runner Runner, stamped string) error {
+	if stamped == "" {
+		return fmt.Errorf("%s is not set: it names the version the build stamped into the binary under test (make regress sets it)", ownVersionEnv)
+	}
+	r := runner.Run("", []string{"-V"})
+	if r.ExitCode != 0 {
+		return fmt.Errorf("-V: exit %d\n%s", r.ExitCode, r.Stderr)
+	}
+	return checkOwnVersion(stamped, r.Stdout)
+}
+
+// requireOwnVersion stops t, before any case, unless the binary runner drives
+// reports the version the build stamped into it. The message names the
+// binary and both strings.
+func requireOwnVersion(t testing.TB, runner Runner) {
+	t.Helper()
+	if err := checkOwnBinary(runner, os.Getenv(ownVersionEnv)); err != nil {
+		t.Fatalf("%s: %v", runner.Name(), err)
+	}
+}
+
 // The P1 level check is shared with the golden capture (package p1run).
 const p1ReferenceProgram = p1run.LevelProgram
 

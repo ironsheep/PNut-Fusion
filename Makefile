@@ -2,7 +2,8 @@
 #
 #   make            build ./dist/pnut-fusion for this machine
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
-#   make regress    P2 golden regression suites against the Go compiler; prints each declared case
+#   make regress    builds dist/pnut-fusion with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary; prints each declared case
+#   make regress-inproc the same suites through the in-process compiler, for development speed
 #   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
 #   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
@@ -27,6 +28,9 @@ DIST    := dist
 # The version is carried in the binary (pnut-fusion -V). Release builds pass
 # VERSION from the tag; local builds take it from the nearest tag.
 VERSION ?= $(or $(patsubst v%,%,$(shell git describe --tags --always --dirty 2>/dev/null)),dev)
+# Fixed once, so the version stamped into the binary and the one the regression
+# harness holds it to are the same string within one make run.
+VERSION := $(VERSION)
 LDFLAGS := -s -w -X main.version=$(VERSION)
 
 PNUT_TS ?= /usr/local/bin/pnut-ts
@@ -85,7 +89,7 @@ export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # One by default, so a run leaves the machine's other work its share.
 P1_PARALLEL ?= 1
 
-.PHONY: all build test regress regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
+.PHONY: all build test regress regress-inproc regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
 
 all: build
 
@@ -96,8 +100,19 @@ build:
 test:
 	go test -race ./...
 
-regress:
-	$(REGRESS)
+# The certifying run: the golden suites (P2, then the P1 areas that are listed)
+# against dist/pnut-fusion, built just now with the release flags and run as the
+# binary it is. The harness tells it from a reference by its own -V, and holds
+# its -V to VERSION, the string stamped into it by the build above, which it is
+# given in the environment. REGRESS_RUN narrows the run, as go test -run.
+REGRESS_RUN ?= ^(TestP2|TestP2Include|TestP1)$$
+regress: build
+	PNUT_FUSION_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_P1_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_STAMPED_VERSION=$(VERSION) $(REGRESS) -run '$(REGRESS_RUN)'
+
+# The same suites through the in-process compiler, for development speed; no
+# binary is built, so it certifies nothing.
+regress-inproc:
+	$(REGRESS) -run '$(REGRESS_RUN)'
 
 # Only the golden suites run against an external compiler; it must report
 # the level testdata/p2/REFERENCE names.

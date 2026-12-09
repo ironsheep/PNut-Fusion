@@ -52,6 +52,36 @@ var rawLetters = func() map[string]bool {
 	return letters
 }()
 
+// termOfLetter maps an option letter back to the term it stands for.
+var termOfLetter = func() map[string]p1corpus.Term {
+	terms := map[string]p1corpus.Term{}
+	for term, spec := range openSpinOptions {
+		terms[spec.letter] = term
+	}
+	return terms
+}()
+
+// ArgTerms returns the terms OpenSpin's arguments args name, in order. A
+// valued letter's value, a file name, and a letter no term stands for (-L, -o,
+// or one OpenSpin does not read) give none.
+func ArgTerms(args []string) []p1corpus.Term {
+	var terms []p1corpus.Term
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		if len(a) < 2 || a[0] != '-' {
+			continue
+		}
+		letter := a[1:2]
+		if rawLetters[letter] && len(a) == 2 {
+			i++ // the value is the next argument
+		}
+		if term, ok := termOfLetter[letter]; ok {
+			terms = append(terms, term)
+		}
+	}
+	return terms
+}
+
 func spelling(o p1corpus.Option) (openSpinOption, error) {
 	spec, ok := openSpinOptions[o.Term]
 	if !ok {

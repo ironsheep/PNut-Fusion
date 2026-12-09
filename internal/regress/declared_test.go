@@ -133,6 +133,13 @@ func TestDeclaredIgnoredForExternalCompiler(t *testing.T) {
 	if d := declarationsFor(External{Path: "/usr/local/bin/pnut-ts"}); d != nil {
 		t.Errorf("an external compiler gets declarations %v, want none", d)
 	}
+	if d := declarationsFor(Identified{Runner: External{Path: "/usr/local/bin/pnut-ts"}}); d != nil {
+		t.Errorf("a reference compiler gets declarations %v, want none", d)
+	}
+	own := declarationsFor(Identified{Runner: External{Path: "dist/pnut-fusion"}, Own: true})
+	if own == nil || reflect.ValueOf(own).UnsafePointer() != reflect.ValueOf(Declared).UnsafePointer() {
+		t.Errorf("PNut-Fusion's binary does not get the Declared list")
+	}
 	d := declarationsFor(InProcess{})
 	if d == nil || reflect.ValueOf(d).UnsafePointer() != reflect.ValueOf(Declared).UnsafePointer() {
 		t.Errorf("the in-process compiler does not get the Declared list")

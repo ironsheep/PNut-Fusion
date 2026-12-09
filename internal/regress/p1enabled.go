@@ -1,0 +1,144 @@
+package regress
+
+import (
+	"fmt"
+	"path/filepath"
+	"slices"
+	"strings"
+	"sync"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
+	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
+)
+
+// P1Class is a class of P1 run, by what the run asks of the compiler.
+type P1Class string
+
+// The run classes. A run is in the first that fits, in this order: error, -u,
+// report, plain.
+const (
+	// P1ClassError is a run whose golden is an error (an errout golden),
+	// whatever its switches.
+	P1ClassError P1Class = "error"
+	// P1ClassUnused is a -u run that is not in the error class.
+	P1ClassUnused P1Class = "-u"
+	// P1ClassReport is a run of a report mode (-v, -s, -d, -t, -f) that is in
+	// neither of the classes above.
+	P1ClassReport P1Class = "report"
+	// P1ClassPlain is every other run: a plain compile.
+	P1ClassPlain P1Class = "plain"
+)
+
+// P1Classes is every class, in the order the harness reports them.
+var P1Classes = []P1Class{P1ClassPlain, P1ClassReport, P1ClassUnused, P1ClassError}
+
+// P1EnabledAreas names the P1 areas (p1run.Areas) whose runs TestP1 executes on
+// PNut-Fusion's compiler. An area is listed when its runs pass on the binary,
+// and a listed area must not regress. A reference compiler is always sent
+// every area.
+var P1EnabledAreas = []string{}
+
+// P1EnabledClasses names the run classes TestP1 executes on PNut-Fusion's
+// compiler. A run executes when its area and its class are both listed; the
+// others are counted as held back.
+var P1EnabledClasses = []P1Class{}
+
+// p1Gate is the choice of which P1 runs execute: an area and a class both
+// listed. A nil gate executes every run.
+type p1Gate struct {
+	areas   []string
+	classes []P1Class
+}
+
+// enabledP1Gate is the gate PNut-Fusion's compiler runs under.
+func enabledP1Gate() *p1Gate {
+	return &p1Gate{areas: P1EnabledAreas, classes: P1EnabledClasses}
+}
+
+// admits reports whether a run of class in area executes.
+func (g *p1Gate) admits(area string, class P1Class) bool {
+	return g == nil || slices.Contains(g.areas, area) && slices.Contains(g.classes, class)
+}
+
+// class returns the class of the leg's run.
+func (l p1Leg) class() P1Class {
+	if names, err := p1run.NamesOf(l.run, l.kind); err == nil && names.Errout != "" &&
+		fileExists(filepath.Join(l.area, l.c.Name, filepath.FromSlash(names.Errout))) {
+		return P1ClassError
+	}
+	var terms []p1corpus.Term
+	if l.run.Raw {
+		terms = p1run.ArgTerms(l.run.RawArgs)
+	} else {
+		for _, o := range l.run.Options {
+			terms = append(terms, o.Term)
+		}
+	}
+	switch {
+	case slices.Contains(terms, p1corpus.Unused):
+		return P1ClassUnused
+	case slices.ContainsFunc(terms, isReportTerm):
+		return P1ClassReport
+	}
+	return P1ClassPlain
+}
+
+// isReportTerm reports whether term asks for a report: -v, -s, -d, -t or -f.
+func isReportTerm(term p1corpus.Term) bool {
+	switch term {
+	case p1corpus.Listing, p1corpus.Symbols, p1corpus.Doc, p1corpus.Tree, p1corpus.Files:
+		return true
+	}
+	return false
+}
+
+// p1Tally counts, across the suites of one run, the runs a gate executed and
+// those it held back, by class.
+type p1Tally struct {
+	mu       sync.Mutex
+	executed int
+	heldBack map[P1Class]int
+}
+
+// admit returns the legs the gate admits for area, and counts the rest as held
+// back.
+func (t *p1Tally) admit(g *p1Gate, area string, legs []p1Leg) []p1Leg {
+	if g == nil {
+		return legs
+	}
+	var admitted []p1Leg
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if t.heldBack == nil {
+		t.heldBack = map[P1Class]int{}
+	}
+	for _, leg := range legs {
+		class := leg.class()
+		if g.admits(area, class) {
+			admitted = append(admitted, leg)
+			t.executed++
+		} else {
+			t.heldBack[class]++
+		}
+	}
+	return admitted
+}
+
+// report returns the lines that say how many runs executed and how many each
+// unlisted class held back; the count of a class is its runs in any area.
+func (t *p1Tally) report(g *p1Gate) string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	areas := "none"
+	if len(g.areas) > 0 {
+		areas = strings.Join(g.areas, ", ")
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "%s: %d runs executed on the binary; areas listed: %s\n", TargetP1.Name, t.executed, areas)
+	for _, class := range P1Classes {
+		if !slices.Contains(g.classes, class) {
+			fmt.Fprintf(&b, "%s: class %s is not listed: %d runs held back\n", TargetP1.Name, class, t.heldBack[class])
+		}
+	}
+	return b.String()
+}

@@ -30,11 +30,35 @@ const (
 	p1CorpusEnv = "PNUT_FUSION_P1_CORPUS"
 )
 
+// ownOpenSpinSwitch is the first argument of every P1 run sent to
+// PNut-Fusion's compiler: the manifests are written in OpenSpin's letters.
+const ownOpenSpinSwitch = "--openspin"
+
+// p1Argv is the command line that carries out run on runner: OpenSpin's
+// arguments (p1run.OpenSpinArgs), with --openspin first for PNut-Fusion's
+// compiler and never for a reference.
+func p1Argv(runner Runner, run p1corpus.Run) ([]string, error) {
+	args, err := p1run.OpenSpinArgs(run)
+	if err != nil {
+		return nil, err
+	}
+	if isOwn(runner) {
+		return append([]string{ownOpenSpinSwitch}, args...), nil
+	}
+	return args, nil
+}
+
 // TestP1 judges the P1 corpus (P1Suites under TargetP1.Root, or under the
-// folder p1CorpusEnv names) against the external P1 compiler p1CompilerEnv
-// names, which must first report the level the corpus's REFERENCE names.
+// folder p1CorpusEnv names) against the compiler p1CompilerEnv names, told
+// from its own -V. A reference (OpenSpin) must first report the level the
+// corpus's REFERENCE names and is sent every run. PNut-Fusion's binary must
+// report the version the build stamped into it and is sent the runs whose area
+// is in P1EnabledAreas and whose class is in P1EnabledClasses, each with
+// --openspin first; the others are counted as held back. With p1CompilerEnv
+// unset and PNUT_FUSION_REGRESS set, the in-process compiler is judged the
+// same way.
 func TestP1(t *testing.T) {
-	runner, skip, err := p1RunnerFromEnv(os.Getenv)
+	runner, skip, err := p1Compiler(os.Getenv)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -42,8 +66,32 @@ func TestP1(t *testing.T) {
 		t.Skip(skip)
 	}
 	root := p1CorpusRoot(t)
-	requireP1ReferenceLevel(t, runner, filepath.Join(root, "REFERENCE"))
-	runP1(t, runner, root, P1Suites, p1Full, os.Stdout)
+	if !isOwn(runner) {
+		requireP1ReferenceLevel(t, runner, filepath.Join(root, "REFERENCE"))
+		runP1(t, runner, root, P1Suites, p1Full, os.Stdout)
+		return
+	}
+	if _, inProcess := runner.(InProcess); !inProcess {
+		requireOwnVersion(t, runner)
+	}
+	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), os.Stdout)
+}
+
+// p1Compiler returns the compiler TestP1 judges: the one p1CompilerEnv names,
+// identified by its -V, else the in-process compiler when
+// PNUT_FUSION_REGRESS is set, else the reason to skip (or the error
+// p1RunnerFromEnv gives when p1RequireRefsEnv is 1).
+func p1Compiler(getenv func(string) string) (runner Runner, skip string, err error) {
+	external, skip, err := p1RunnerFromEnv(getenv)
+	switch {
+	case err != nil:
+		return nil, "", err
+	case skip == "":
+		return Identify(external), "", nil
+	case getenv("PNUT_FUSION_REGRESS") != "":
+		return InProcess{}, "", nil
+	}
+	return nil, skip, nil
 }
 
 // p1CorpusRoot returns the corpus root the P1 tests read: TargetP1.Root in
@@ -105,6 +153,19 @@ func externalFromEnv(getenv func(string) string, name, what, notSet string) (too
 // and which they are.
 func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, w io.Writer) {
 	t.Helper()
+	runP1Gated(t, runner, root, suites, mode, nil, w)
+}
+
+// runP1Gated is runP1 for the runs gate admits: a leg whose area or class is
+// not listed is not a subtest, and is counted; when all the suites are done,
+// w gets how many runs executed and how many each unlisted class held back. A
+// nil gate admits every run and prints no count.
+func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, gate *p1Gate, w io.Writer) {
+	t.Helper()
+	tally := &p1Tally{}
+	if gate != nil {
+		t.Cleanup(func() { _, _ = io.WriteString(w, tally.report(gate)) })
+	}
 	for _, suite := range suites {
 		t.Run(suite.Name, func(t *testing.T) {
 			t.Parallel()
@@ -115,6 +176,7 @@ func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mo
 			}
 			judged, noGolden, outsideMode := p1Legs(area, m, suite.Kind, mode)
 			reportUnjudged(w, suite.Name, mode, noGolden, outsideMode)
+			judged = tally.admit(gate, suite.Name, judged)
 			byCase := map[string][]p1Leg{}
 			for _, leg := range judged {
 				byCase[leg.c.Name] = append(byCase[leg.c.Name], leg)
@@ -196,7 +258,7 @@ func (l p1Leg) judge(t testing.TB, runner Runner) []string {
 		j.fail("", "%v", err)
 		return j.problems
 	}
-	args, err := p1run.OpenSpinArgs(l.run)
+	args, err := p1Argv(runner, l.run)
 	if err != nil {
 		j.fail("", "%v", err)
 		return j.problems
@@ -425,7 +487,7 @@ func (j *p1Judgement) compareDerivedEeprom(run p1corpus.Run) {
 		j.fail(label, "%v", err)
 		return
 	}
-	args, err := p1run.OpenSpinArgs(run)
+	args, err := p1Argv(j.runner, run)
 	if err != nil {
 		j.fail(label, "%v", err)
 		return

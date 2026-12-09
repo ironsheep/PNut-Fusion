@@ -68,11 +68,11 @@ Run the tests:
 # unit tests, with the race detector
 make test
 
-# the P2 golden corpus against the in-process Go compiler
+# the golden corpus against the built binary, dist/pnut-fusion
 make regress
 ```
 
-`make regress` compiles every case of the corpus in-process, and `make regress-ref` runs the same cases against `pnut-ts`, which takes longer. To run a single case, set `PNUT_FUSION_REGRESS=1` and name it:
+`make regress` builds the binary and compiles every case of the corpus with it, and `make regress-ref` runs the same cases against `pnut-ts`, which takes longer. `make regress-inproc` runs them through the in-process compiler, which is faster while you work. To run a single case in process, set `PNUT_FUSION_REGRESS=1` and name it:
 
 ```bash
 # one case of the golden corpus
@@ -88,7 +88,8 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make build` | builds `dist/pnut-fusion` | no |
 | `make test` | unit tests, race detector on | no |
 | `make lint` | `golangci-lint run ./...`, the same version CI uses | no |
-| `make regress` | the P2 golden corpus against the Go compiler | no |
+| `make regress` | builds `dist/pnut-fusion` and runs the golden corpus against that binary | no |
+| `make regress-inproc` | the same suites through the in-process compiler, for development speed | no |
 | `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes, `pnut-ts` |
 | `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |
 | `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes, `pnut-ts` |

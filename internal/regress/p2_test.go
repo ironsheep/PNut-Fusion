@@ -15,16 +15,19 @@ import (
 )
 
 // The P2 regression suite compiles fixtures, so it is opt-in and the unit
-// tests stay fast (make regress, make regress-ref):
+// tests stay fast (make regress, make regress-inproc, make regress-ref):
 //
 //	PNUT_FUSION_REGRESS=1 go -C internal/regress test     (Go compiler, in-process)
 //	PNUT_FUSION_REGRESS=1 PNUT_FUSION_COMPILER=/usr/local/bin/pnut-ts \
 //	    go -C internal/regress test -run '^(TestP2|TestP2Include)$'   (the reference)
 //
 // Without package arguments go test shows a passing run's output, which
-// holds the declared lines. An external compiler stands for the reference
-// the goldens came from: it must report the level testdata/p2/REFERENCE
-// names, and the declared list does not apply to it.
+// holds the declared lines. The compiler at PNUT_FUSION_COMPILER is told from
+// its own -V. A binary that reports pnut-fusion is PNut-Fusion's own,
+// as make regress runs it: it must report the version in
+// PNUT_FUSION_STAMPED_VERSION, which the declared list applies to. Any other
+// stands for the reference the goldens came from: it must report the level
+// testdata/p2/REFERENCE names, and the declared list does not apply to it.
 //
 // PNUT_FUSION_VERIFY_MEMO=1 on a Go-compiler run checks, in every compile,
 // each replay of a kept block compile against a real compile, and prints how
@@ -42,14 +45,27 @@ func runnerFromEnv(t *testing.T) Runner {
 		t.Skip("regression suite is opt-in: set PNUT_FUSION_REGRESS=1 (see make regress)")
 	}
 	if path := os.Getenv("PNUT_FUSION_COMPILER"); path != "" {
-		runner := External{Path: path}
-		requireReferenceLevel(t, runner)
-		return runner
+		return holdCompiler(t, External{Path: path})
 	}
 	if os.Getenv("PNUT_FUSION_VERIFY_MEMO") != "" {
 		return InProcess{VerifyReplays: verifyMemoForTest(t)}
 	}
 	return InProcess{}
+}
+
+// holdCompiler identifies the binary by its own -V and holds it to what it
+// claims to be: PNut-Fusion's binary to the version the build stamped into it,
+// a reference to the level the corpus stamp names. Either failure stops the
+// run before any case.
+func holdCompiler(t *testing.T, binary External) Runner {
+	t.Helper()
+	runner := Identify(binary)
+	if isOwn(runner) {
+		requireOwnVersion(t, runner)
+	} else {
+		requireReferenceLevel(t, binary)
+	}
+	return runner
 }
 
 // casesRun counts the cases the golden tests have compiled in-process.
@@ -74,6 +90,8 @@ func TestP2(t *testing.T) {
 	runner := runnerFromEnv(t)
 	declared := declarationsFor(runner)
 	t.Logf("compiler under test: %s", runner.Name())
+	var cases atomic.Int64
+	t.Cleanup(func() { fmt.Printf("%s: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name()) })
 	for _, suite := range P2Suites {
 		t.Run(suite.Name, func(t *testing.T) {
 			t.Parallel()
@@ -85,6 +103,7 @@ func TestP2(t *testing.T) {
 					c := newCaseRun(t, runner, suite, file)
 					c.run()
 					casesRun.Add(1)
+					cases.Add(1)
 					declared.settle(t, os.Stdout, suite.Name+"/"+name, c.problems)
 				})
 			}
@@ -359,6 +378,10 @@ func (c *caseRun) flowPreproc() {
 func TestP2Include(t *testing.T) {
 	runner := runnerFromEnv(t)
 	declared := declarationsFor(runner)
+	var cases atomic.Int64
+	t.Cleanup(func() {
+		fmt.Printf("%s INCLUDE: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name())
+	})
 	dir := stageCorpus(t, "INCLUDE-tests")
 	for _, want := range []string{"lib", "inc", "flattened"} {
 		if fi, err := os.Stat(filepath.Join(dir, want)); err != nil || !fi.IsDir() {
@@ -369,6 +392,7 @@ func TestP2Include(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			declared.settle(t, os.Stdout, "INCLUDE/"+c.name, c.check(runner, dir, c.name))
 			casesRun.Add(1)
+			cases.Add(1)
 		})
 	}
 }

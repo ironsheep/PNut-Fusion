@@ -25,6 +25,7 @@ On this Page:
 - [Verifying that files are the same](#verifying-that-files-are-the-same) - how to compare .bin, .obj and .lst files, and the lines that may differ
 - [If you use the object cache](#if-you-use-the-object-cache) - one more check for `--cache` builds
 - [Send us your project](#send-us-your-project) - what to send us when you find a difference
+- [How the golden suites run](#how-the-golden-suites-run) - what `make regress` certifies, how our binary is told from a reference, and the suites that stay in process
 - [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, and the three targets that run it
 - [Before a release is tagged](#before-a-release-is-tagged) - `make release-gate`
 - [Thank You!](#thank-you)
@@ -93,6 +94,34 @@ You've compiled your project and found differences that are more than the allowe
 
 We perform the same steps you did and inspect everything ourselves. If you found a compiler issue, we make a smaller version of your code that causes the same failure, add it to the regression corpus, fix the problem, and record the fix and the release that carries it.
 
+## How the golden suites run
+
+`make regress` is the run that certifies a build. It builds `dist/pnut-fusion` with the release flags, then runs the P2 suites (893 cases), the three include cases and the P1 suite against that binary as it stands, not in process. `make regress-inproc` runs the same suites through the in-process compiler, which is faster and builds nothing, so it certifies nothing. `REGRESS_RUN` narrows either one, as `go test -run` does.
+
+The harness tells our binary from a reference compiler by asking it for `-V`, never by how it is run:
+
+- **A binary that reports `pnut-fusion` is ours.** It must report the version the build stamped into it. `make` hands that version to the harness (`PNUT_FUSION_STAMPED_VERSION`) in the same invocation that built the binary: a local build is held to the version `git describe` gave it, and `make release-gate VERSION=x.y.z` to `x.y.z`. The list of declared differences applies to our binary, in process or not.
+- **Any other binary is a reference.** It must report the level the corpus `REFERENCE` names, and no declared difference applies to it. `make regress-ref` runs the P2 suites against `pnut-ts` this way, and `make regress-p1-ref` runs the P1 corpus against OpenSpin.
+
+A binary that fails its check stops the run before any case, and the message names the binary and both strings.
+
+The P1 runs that reach our binary are chosen by two committed lists in `internal/regress/p1enabled.go`: the areas, and the run classes (plain compile, report modes, `-u`, and error runs). A run goes to our binary only when its area and its class are both listed, and it goes with `--openspin` first, since the manifests are written in OpenSpin's letters. A reference is sent every run and never gets `--openspin`. Both lists are empty while the P1 compiler is not built, so `make regress` runs no P1 case yet. It prints how many runs each unlisted class held back.
+
+### Suites that call cli.Run directly
+
+These suites do not use the built binary. Each calls `cli.Run` in process through `internal/testkit`, which captures stdout and stderr and injects the working folder, the version (`test`) and a fixed clock (2026-03-04 05:06:07 UTC). `make test` runs them.
+
+| Suite | Where | How it runs |
+| --- | --- | --- |
+| CLI | the rest of `internal/cli/*_test.go`: options, help, diagnostics, output names, symbols | in process, through `testkit` |
+| MAP | `internal/cli/memory_map_internal_test.go` | in process, through `testkit` |
+| CACHE | `internal/cli/cache_*_test.go` | in process, through `testkit` |
+| CACHE (store) | `internal/cache/cache_test.go` | calls the cache package, not `cli.Run` |
+| CLEANUP | `internal/cli/cleanup_test.go`, `internal/cli/failed_build_output_test.go` | in process, through `testkit` |
+| logging | `internal/cli/log_identity_test.go` | in process, through `testkit` |
+
+`internal/cli/preprocess_test.go` reads the injected clock for `__DATE__` and `__TIME__`, and `internal/cli/outputs_internal_test.go` builds the `cli.Env` itself. A suite that needs an injected `Env` stays in process, because the binary reads the real clock and takes its folder and version from the host.
+
 ## The P1 corpus
 
 PNut-Fusion does not compile Propeller 1 (Spin1/PASM1) yet. What exists is the P1 regression corpus in `testdata/p1` and the harness that runs it, so the P1 compiler is judged from its first build against a fixed reference, the same way the P2 compiler is. Nothing here changes what the compiler produces; it is for contributors and maintainers.
@@ -132,7 +161,7 @@ case top_in_subdir
 
 - **Runs and their options.** A `run` names a top and its options in neutral terms (`quiet`, `listing`, `unused`, `include=<folder>` and so on), never OpenSpin's letters. The options are passed to the compiler in the order written, and the order matters: `eeprom` before `binary` is a different run from `binary` before `eeprom`. Several `include=` options are an ordered include list, handed to OpenSpin as `-I` options in the order written.
 - **Generated inputs.** A large input the repository can make is not committed. A `gen` line names the file, the sha256 it must have, and the generator (`internal/tools/p1gen`), and the harness makes it in its staging folder before the case's first compile.
-- **Raw runs.** A run written as `raw:` passes its arguments to OpenSpin as they are, for a case that tests OpenSpin's own option parsing. It runs against the reference only.
+- **Raw runs.** A run written as `raw:` passes its arguments to OpenSpin as they are, for a case that tests OpenSpin's own option parsing. OpenSpin gets the arguments as written, and PNut-Fusion's binary gets them behind `--openspin`.
 - **Runs with no golden.** A run marked `no-golden=<n>` has a result that rests on undefined behaviour in OpenSpin, and `<n>` is its entry in the committed ledger of OpenSpin's defects, [testdata/p1/OPENSPIN-DEFECTS.md](testdata/p1/OPENSPIN-DEFECTS.md). The manifest check requires that entry to exist and its "Legs with no golden" column to name a case. The run never gets a golden and is never compared. The harness reports each such run by name.
 
 Every run is staged in a folder of its own, so one run never sees another's output. A test also keeps every committed path usable on case-insensitive and Windows file systems.
@@ -166,7 +195,7 @@ It runs thirteen steps, in order:
 
 1. `make lint`
 1. `make test`
-1. `make regress`, the golden corpus against the Go compiler
+1. `make regress`, the golden corpus against the built binary
 1. `make regress-ref` and `make regress-diff`, which need `pnut-ts`: the same harness against the reference compiler, and the diagnostic cases through both, line for line
 1. `make regress-p1-ref`, the P1 corpus against OpenSpin
 1. `make regress-p1-spinc`, the P1 corpus's disagreements with `spinc`, which must equal the committed baseline

@@ -71,13 +71,14 @@ func (d Declarations) Unknown(cases []string) []string {
 	return unknown
 }
 
-// declarationsFor is the list a run against runner applies. An external
-// compiler gets none: the reference pnut-ts must match every golden.
+// declarationsFor is the list a run against runner applies. PNut-Fusion's
+// compiler gets it, in-process or as a binary; a reference compiler gets none,
+// since the reference pnut-ts must match every golden.
 func declarationsFor(runner Runner) Declarations {
-	if _, ok := runner.(External); ok {
-		return nil
+	if isOwn(runner) {
+		return Declared
 	}
-	return Declared
+	return nil
 }
 
 // reporter is the part of testing.TB a case's verdict is reported through.

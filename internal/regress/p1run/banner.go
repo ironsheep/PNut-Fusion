@@ -24,15 +24,24 @@ func BannerVersion(stdout []byte) (string, bool) {
 	return "", false
 }
 
-// StripBanner returns stdout less OpenSpin's two banner lines. They are found
-// by their text wherever they stand, never by position, and every other byte
-// is kept. The second line carries the tool's build time, so a golden that
-// kept it would change with every build of the reference.
+// ownBannerTitle starts the first line of PNut-Fusion's P1 banner, which has
+// OpenSpin's two-line shape under PNut-Fusion's name.
+const ownBannerTitle = "Propeller Spin/PASM Compiler 'pnut-fusion' "
+
+// ownBannerVersion matches the second line of PNut-Fusion's P1 banner: the
+// version it was built as, then the build date, as OpenSpin's line has them.
+var ownBannerVersion = regexp.MustCompile(`^Version \S+ Compiled on .*$`)
+
+// StripBanner returns stdout less the two banner lines, OpenSpin's or
+// PNut-Fusion's. They are found by their text wherever they stand, never by
+// position, and every other byte is kept. The second line carries the tool's
+// build time, so a golden that kept it would change with every build.
 func StripBanner(stdout []byte) []byte {
 	var kept []byte
 	for _, line := range bytes.SplitAfter(stdout, []byte("\n")) {
 		text := bytes.TrimSuffix(bytes.TrimSuffix(line, []byte("\n")), []byte("\r"))
-		if string(text) == bannerTitle || bannerVersion.Match(text) {
+		if string(text) == bannerTitle || bannerVersion.Match(text) ||
+			bytes.HasPrefix(text, []byte(ownBannerTitle)) || ownBannerVersion.Match(text) {
 			continue
 		}
 		kept = append(kept, line...)

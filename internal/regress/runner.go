@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"os/exec"
+	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
@@ -38,6 +39,49 @@ func (InProcess) Name() string { return "in-process pnut-fusion" }
 func (p InProcess) Run(dir string, args []string) Result {
 	r := testkit.Invocation{Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays}.Run(args...)
 	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr)}
+}
+
+// ownProgram is how the -V line of PNut-Fusion's binary begins. It is what
+// tells our binary from a reference compiler, whatever kind of Runner drives
+// it.
+const ownProgram = "pnut-fusion v"
+
+// ownership is implemented by a Runner that knows whether it drives
+// PNut-Fusion's own compiler or a reference.
+type ownership interface{ IsOwn() bool }
+
+// isOwn reports whether runner drives PNut-Fusion's compiler: the declared
+// differences apply to it, the P1 area and class lists enable its runs, and its
+// P1 runs are sent with --openspin first. A runner that does not say is a
+// reference.
+func isOwn(runner Runner) bool {
+	o, ok := runner.(ownership)
+	return ok && o.IsOwn()
+}
+
+// IsOwn reports true: the in-process runner is PNut-Fusion's compiler.
+func (InProcess) IsOwn() bool { return true }
+
+// Identified is a Runner whose compiler has been asked for -V.
+type Identified struct {
+	Runner
+	// Own is true when the compiler reported itself as PNut-Fusion.
+	Own bool
+}
+
+// IsOwn reports whether the compiler printed a PNut-Fusion version line.
+func (i Identified) IsOwn() bool { return i.Own }
+
+// Identify asks runner's compiler for -V and returns it marked as ours or as a
+// reference by what it printed. A runner that already says which it is is
+// returned as it is.
+func Identify(runner Runner) Runner {
+	if _, ok := runner.(ownership); ok {
+		return runner
+	}
+	r := runner.Run("", []string{"-V"})
+	line := strings.TrimSpace(string(r.Stdout))
+	return Identified{Runner: runner, Own: r.ExitCode == 0 && strings.HasPrefix(line, ownProgram)}
 }
 
 // External runs a compiler executable. Pointed at the reference pnut-ts it
