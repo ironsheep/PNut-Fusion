@@ -4,7 +4,7 @@
 //	docaudit [-root dir] [-bin path] [-corpus dir] [-p1corpus dir] [-makefile file] [-strict]
 //
 // It finds the documents itself (the '*.md' files git tracks, or would track
-// once added, less planning/, .claude/ and testdata/), prints that scope, then reports three classes of
+// once added, less planning/, .claude/ and testdata/), prints that scope, then reports four classes of
 // finding, each with a verdict:
 //
 //	ORPHAN     CLI output or a command a document quotes that the binary does
@@ -14,6 +14,11 @@
 //	           case counts of the P2 and P1 regression runs, the option
 //	           table's length, the Spin2 range of -V, the step count of the
 //	           release gate (in a paragraph that names the gate)
+//	POINTER    a path into a git-ignored tree (planning/, .claude/, or
+//	           REF-NO-COMMIT/ with no URL or BUILD-RUN.md beside it), or the
+//	           name of a working record, question, task or sprint, in any
+//	           tracked text file but the goldens, the corpus case sources and
+//	           the audit's own sources
 //
 // The audit is advisory: findings never change the exit status. It exits
 // non-zero only when it could not run (no binary, no corpus, no git, an
@@ -53,7 +58,7 @@ func main() {
 		os.Exit(2)
 	}
 	cfg := Config{Root: *root, Binary: under(*root, *bin), Corpus: under(*root, *corpus), P1Corpus: under(*root, *p1corpus),
-		Makefile: under(*root, *makefile), List: gitList, Strict: *strict}
+		Makefile: under(*root, *makefile), List: gitList, ListFiles: gitListAll, Strict: *strict}
 	os.Exit(run(cfg, os.Stdout, os.Stderr))
 }
 
@@ -75,24 +80,35 @@ type Config struct {
 	Makefile string
 	// List returns every tracked markdown file under root, slash-separated.
 	List func(root string) ([]string, error)
+	// ListFiles returns every tracked file of any kind under root, slash-
+	// separated; the POINTER scan reads them. Nil leaves that scan out.
+	ListFiles func(root string) ([]string, error)
 	// Strict makes any finding exit non-zero; otherwise findings are advisory.
 	Strict bool
 }
 
-// gitArgs list the markdown files git tracks or would track: committed ones,
-// and new ones not yet added that no .gitignore rule hides, so a page is
-// audited before its first commit.
-var gitArgs = []string{"ls-files", "--cached", "--others", "--exclude-standard", "*.md"}
-
-// gitList returns the markdown files gitArgs lists in root, sorted, each once.
+// gitList returns the markdown files git tracks or would track in root:
+// committed ones, and new ones not yet added that no .gitignore rule hides, so
+// a page is audited before its first commit.
 func gitList(root string) ([]string, error) {
-	cmd := exec.Command("git", gitArgs...)
+	return gitLsFiles(root, "--cached", "--others", "--exclude-standard", "*.md")
+}
+
+// gitLsFiles runs git ls-files with args in root and returns the paths it
+// lists, slash-separated, sorted, each once.
+func gitLsFiles(root string, args ...string) ([]string, error) {
+	cmd := exec.Command("git", append([]string{"ls-files", "-z"}, args...)...)
 	cmd.Dir = root
 	out, err := cmd.Output()
 	if err != nil {
 		return nil, fmt.Errorf("git ls-files: %w", err)
 	}
-	files := strings.Fields(string(out))
+	var files []string
+	for _, p := range strings.Split(string(out), "\x00") {
+		if p != "" {
+			files = append(files, p)
+		}
+	}
 	slices.Sort(files)
 	return slices.Compact(files), nil
 }
@@ -172,6 +188,22 @@ func run(cfg Config, out, errw io.Writer) int {
 	say("  %d fenced blocks: %d help, %d version, %d quoted command lines, %d option-help lines\n",
 		seen.FencedBlocks, seen.HelpBlocks, seen.VersionBlocks, seen.CommandLines, seen.OptionLines)
 	say("  %d quoted message spans, %d count claims\n", seen.MessageSpans, seen.CountClaims)
+	if cfg.ListFiles != nil {
+		listed, err := cfg.ListFiles(cfg.Root)
+		if err != nil {
+			return fail("%v", err)
+		}
+		pointers, read, err := scanPointers(cfg.Root, listed)
+		if err != nil {
+			return fail("%v", err)
+		}
+		if read == 0 {
+			return fail("the pointer scan read no text file: nothing was audited")
+		}
+		say("  %d text files scanned for pointers (every tracked file less goldens, corpus case sources, binary files, %s)\n",
+			read, strings.Join(pointerOwn, " and "))
+		findings = append(findings, pointers...)
+	}
 
 	tally := map[string]int{}
 	say("findings\n")
@@ -186,8 +218,9 @@ func run(cfg Config, out, errw io.Writer) int {
 	if cfg.Strict {
 		status = "strict; any finding exits 1"
 	}
-	say("summary: %d %s, %d %s, %d %s over %d documents (%s)\n",
-		tally[classOrphan], classOrphan, tally[classDuplicate], classDuplicate, tally[classCount], classCount, len(audited), status)
+	say("summary: %d %s, %d %s, %d %s, %d %s over %d documents (%s)\n",
+		tally[classOrphan], classOrphan, tally[classDuplicate], classDuplicate, tally[classCount], classCount,
+		tally[classPointer], classPointer, len(audited), status)
 	if cfg.Strict && len(findings) > 0 {
 		return fail("%d findings under -strict", len(findings))
 	}

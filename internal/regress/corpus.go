@@ -130,8 +130,8 @@ type p1Leg struct {
 
 // p1Legs returns the runs of m, the manifest of the area directory area, in
 // manifest order, split into the legs judged against their goldens under
-// mode, those whose run names a no-golden ledger entry, and those the mode
-// does not compare.
+// mode, those whose run names a no-golden marker (an entry of the committed
+// ledger), and those the mode does not compare.
 func p1Legs(area string, m *p1corpus.Manifest, kind p1run.Kind, mode p1Mode) (judged, noGolden, outsideMode []p1Leg) {
 	for _, c := range m.Cases {
 		for _, run := range c.Runs {

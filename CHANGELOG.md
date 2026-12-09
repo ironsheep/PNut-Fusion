@@ -11,7 +11,7 @@ Propeller 1 compilation is still planned and is not part of this release. Nothin
 - `make regress-p1-ref`: judges the P1 corpus in `testdata/p1` against OpenSpin 1.00.81, which the goldens were captured from
 - `make regress-p1-spinc`: compares Spin Tools' `spinc` with those goldens, and requires its disagreements to match `testdata/p1/spinc-classes.txt`
 - `make p1-refcover` and `make p1-coverage-check`: measure OpenSpin's line coverage over the corpus and require every line not run to be reviewed
-- `make p1-tools`: builds OpenSpin, its coverage and sanitizer builds, and `spinc` into `dist/ref/` from files placed in `REF-NO-COMMIT/`
+- `make p1-tools`: builds OpenSpin, its coverage and sanitizer builds, and `spinc` into `dist/ref/` from the reference sources listed in BUILD-RUN.md
 - `make release-gate` runs thirteen steps, the P1 targets above among them
 
 [Testing](Testing.md#the-p1-corpus) describes the corpus, and [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) says where to get the tools.

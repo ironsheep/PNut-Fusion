@@ -25,7 +25,7 @@ func TestCaseCountIsTheCasesTestP2Compiles(t *testing.T) {
 }
 
 // TestP1CaseCountIsTheCasesTestP1Judges pins P1CaseCount to the cases that
-// hold a run with no ledger entry, read from each area's manifest.
+// hold a run without a no-golden marker, read from each area's manifest.
 func TestP1CaseCountIsTheCasesTestP1Judges(t *testing.T) {
 	root := filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root))
 	want := 0

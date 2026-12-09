@@ -1,0 +1,6 @@
+62|./Poker Probability/SPIN_TrigPack.spin
+63|./Poker Probability/Poker_Probability_Demo.spin
+380|./Fixed-point math with trig functions in SPIN/SPIN_TrigPack.spin
+381|./Fixed-point math with trig functions in SPIN/SPIN_TrigPack_Demo.spin
+672|./BUST Non Randomness/SPIN_TrigPack.spin
+673|./BUST Non Randomness/BUST_NonRandom.spin

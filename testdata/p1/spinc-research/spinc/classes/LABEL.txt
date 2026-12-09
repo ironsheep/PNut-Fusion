@@ -1,0 +1,68 @@
+66|./SDM_graphics_XOR/SDM_graphics_XOR_025.spin
+67|./SDM_graphics_XOR/MPE_XORGRA_114_SDM_mods6.spin
+146|./vs1002 MP3 decoder Driver/vs1002 mp3.spin
+148|./vs1002 MP3 decoder Driver/vs1002 example.spin
+160|./ADB Double Bridger/adb-demo-io-double.spin
+161|./ADB Double Bridger/usb-fs-host-01.spin
+163|./ADB Double Bridger/usb-fs-host-23.spin
+165|./ADB Double Bridger/adb-shell-module-01.spin
+166|./ADB Double Bridger/adb-shell-module-23.spin
+391|./Serial Router/SerialPortBank1A.spin
+394|./Serial Router/TwelveSerialPorts128.spin
+398|./Serial Router/SerialPortBank0A.spin
+406|./Serial Router/SerialPortBank2A.spin
+539|./Hydra Morse Code Sender/LEJ_KeyboardMorseSender.spin
+614|./N256S0830HDA SPI SRAM driver/memtest.spin
+627|./Seven segment display driver, and Charlieplex driver/SevenSegment_driver.spin
+628|./Seven segment display driver, and Charlieplex driver/SevenSegment_Charlieplex_driver.spin
+631|./IL3820 ePaper Driver/IL3820 e-paper Demo.spin
+632|./IL3820 ePaper Driver/IL3820 ePaper PASM.spin
+709|./Software-only RFID reader/access-list-sample.spin
+735|./1Mbaud FullDuplexSerial (Fixed baud-rate)/Ser1Mb.spin
+736|./1Mbaud FullDuplexSerial (Fixed baud-rate)/asm_write_ex.spin
+857|./Hx711 Weight Sensor driver/fullDuplexSerial4port.spin
+989|./IRPlay_Record/IR_Demo.spin
+990|./IRPlay_Record/IRPlayRecord.spin
+1085|./IRPlayRecord/IRPlayRecord.spin
+1096|./USB and Bluetooth Host Stack/usb-storage.spin
+1097|./USB and Bluetooth Host Stack/usb-modem.spin
+1098|./USB and Bluetooth Host Stack/usb-ft232.spin
+1099|./USB and Bluetooth Host Stack/fsrw-usb.spin
+1100|./USB and Bluetooth Host Stack/bluetooth-hciusb.spin
+1101|./USB and Bluetooth Host Stack/usb-fs-host.spin
+1102|./USB and Bluetooth Host Stack/bluetooth-serial.spin
+1103|./USB and Bluetooth Host Stack/bluetooth-host.spin
+1532|./JET Engine Tile & Sprite driver/JETENGN2/JET_v02.spin
+1557|./Commodore 64 Four Color VGA Display/C64_4C_VGADemo_V1.5.0/C64_4C_VGA.spin
+1558|./Commodore 64 Four Color VGA Display/C64_4C_VGADemo_V1.5.0/C64_4C_VGADemo.spin
+1560|./Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/C64_4CF_VGA.spin
+1561|./Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/C64_4CF_VGADemo.spin
+1617|./MCP3201 Modular ADC system/adc_master.spin
+1618|./MCP3201 Modular ADC system/acq_module.spin
+1619|./MCP3201 Modular ADC system/clockgen.spin
+1722|./Sixteen-segment display/Sixteen-segment_V1.6_-_Archive__[Date_2014.12.21__Time_20.43]/SixteenSegment.spin
+1731|./KISS WAV Player Driver/V2-WAV/V2-WAV_DACEngine.spin
+1852|./Declarative Finite State Machine Runner/SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]/FSMRunner.spin
+1908|./ADB bridge beta (Also contains android and source)/spin/adb-shell-module.spin
+1911|./ADB bridge beta (Also contains android and source)/spin/adb-demo-io.spin
+1912|./ADB bridge beta (Also contains android and source)/spin/usb-fs-host.spin
+1956|./fullDuplexSerial4port/fullDuplexSerial4port_1v01/fullDuplexSerial4port.spin
+2015|./Commodore 64 Two Color VGA Display/C64_2C_VGADemo_V1.5.0/C64_2C_VGADemo.spin
+2016|./Commodore 64 Two Color VGA Display/C64_2C_VGADemo_V1.5.0/C64_2C_VGA.spin
+2018|./Commodore 64 Two Color VGA Display/C64_2CF_VGADemo_V2.0.0/C64_2CF_VGADemo.spin
+2019|./Commodore 64 Two Color VGA Display/C64_2CF_VGADemo_V2.0.0/C64_2CF_VGA.spin
+2081|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley.spin
+2096|./80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Potato_Text_Start_01.spin
+2097|./80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/DEMO_Potato_Text_01.spin
+2101|./80 Column Color 8x8 NTSC Text Driver/potatotext012/Potato_Text_Start_012.spin
+2102|./80 Column Color 8x8 NTSC Text Driver/potatotext012/DEMO_Potato_Text_012.spin
+2195|./ADB bridge full (for Android interfacing)/spin/adb-shell-module-autoenum.spin
+2198|./ADB bridge full (for Android interfacing)/spin/Propbridge Serial x4 + term.spin
+2199|./ADB bridge full (for Android interfacing)/spin/pcFullDuplexSerial4FC128PlusReadline.spin
+2200|./ADB bridge full (for Android interfacing)/spin/usb-fs-host.spin
+2203|./MT8880 DTMF Transceiver/MT8880/MT8880_Demo.spin
+2289|./ADB bridge full (for Android interfacing)/spin/spin/adb-shell-module-autoenum.spin
+2292|./ADB bridge full (for Android interfacing)/spin/spin/Propbridge Serial x4 + term.spin
+2293|./ADB bridge full (for Android interfacing)/spin/spin/pcFullDuplexSerial4FC128PlusReadline.spin
+2294|./ADB bridge full (for Android interfacing)/spin/spin/usb-fs-host.spin
+118|./NOSIC/antbot_sebels.spin

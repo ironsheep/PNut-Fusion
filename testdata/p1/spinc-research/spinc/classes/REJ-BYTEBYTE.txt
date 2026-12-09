@@ -1,0 +1,2 @@
+2069|./KISS WAV Recorder Driver/WAV-Recorder_Program/!WAV-Recorder_Program.spin
+2071|./KISS WAV Recorder Driver/WAV-Recorder_Program/WAV-Recorder_ADCEngine.spin

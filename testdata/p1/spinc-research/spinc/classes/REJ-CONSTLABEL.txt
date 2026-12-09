@@ -1,0 +1,2 @@
+2145|./LRFCam (LRF + Game Boy Printer)/LRFCam_OVM7690_1.0/OVM7690_obj.spin
+2152|./LRFCam (LRF + Game Boy Printer)/LRFCam_OVM7690_1.0/LRFCam_OVM7690.spin

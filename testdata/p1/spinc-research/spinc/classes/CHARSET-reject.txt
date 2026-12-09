@@ -1,0 +1,13 @@
+2080|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#ewg.spin
+2082|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#3.spin
+2083|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#4.spin
+2084|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#saw.spin
+2085|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#cos.spin
+2086|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#5.spin
+2087|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#1.spin
+2088|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#sin.spin
+2089|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#rec.spin
+2090|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#zwg.spin
+2091|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#2.spin
+2092|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#tri.spin
+2093|./Discret Fourier and Hartley Transformation/OBEX_Hartley/Display.spin

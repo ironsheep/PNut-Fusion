@@ -1,0 +1,2 @@
+PROGRAMS/Quad_quadrature_encoder_object/encoder-test.spin|default|both reject: the case holds no copy of SerialMirror.spin or Format.spin, since OpenSpin stops at the object name enc (line 28) before it opens a child, so the import gave the case no lib/ include; spinc then rejects on the missing objects. OpenSpin's golden still records the enc rejection
+PROGRAMS/Quad_quadrature_encoder_object/encoder-test.spin|unused|both reject, as the default leg

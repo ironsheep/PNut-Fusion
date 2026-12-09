@@ -54,9 +54,12 @@
 //   - dir=<folder> is the working folder of the run, relative to the case
 //     folder. Without it the run starts in the case folder.
 //   - no-golden=<entry> marks a leg whose reference output rests on undefined
-//     behaviour in the reference compiler. <entry> is the number, 1 to
-//     LedgerEntries, of its entry in the P1 defect ledger. Such a run never
-//     gets a golden and is never compared with the reference.
+//     behaviour in the reference compiler. <entry> is the number of its entry
+//     in the defect ledger, testdata/p1/OPENSPIN-DEFECTS.md (LedgerName). Load
+//     requires the ledger to hold that entry and the entry's column "Legs with
+//     no golden" to name at least one case (ReadLedger, Manifest.Check); the
+//     set of such entries is the ledger's, and no code carries it. Such a run
+//     never gets a golden and is never compared with the reference.
 //   - <top> is the file the compiler is given, relative to the working
 //     folder. Joined to dir= it must name a file or gen of the case.
 //   - each <option> is a neutral term (Term), passed in the order written.

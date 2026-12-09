@@ -94,13 +94,13 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes, `pnut-ts` |
 | `make coverage-check` | every unexecuted block must be reviewed in `coverage/reviewed.json`. Exit 0 reviewed, 1 a new block, 2 not evaluable, 3 an entry with no reason | no |
 | `make coverage-report VERSION=x.y.z` | the HTML report into `docs/coverage/`: history index, `go tool cover -html`, and a gap report by compiler region | no |
-| `make p1-tools` | builds the P1 reference tools into `dist/ref/` from files you place in `REF-NO-COMMIT/`; a second run rebuilds nothing | no, it builds them |
+| `make p1-tools` | builds the P1 reference tools into `dist/ref/` from the sources listed in [The P1 reference tools](#the-p1-reference-tools); a second run rebuilds nothing | no, it builds them |
 | `make p1-openspin`, `make p1-spinc`, `make p1-openspin-gcov` | build only OpenSpin, only `spinc`, or only OpenSpin's coverage build; each P1 target below builds the one it uses | no, each builds its tool |
 | `make regress-p1-ref` | the P1 golden corpus (`testdata/p1`) against the pinned OpenSpin, which must report the level `testdata/p1/REFERENCE` names. `P1_PARALLEL=<n>` sets how many OpenSpin processes run at once, one by default | yes, OpenSpin |
 | `make regress-p1-spinc` | the P1 corpus's default and unused-method compiles with `spinc`, set against the goldens; its list of disagreements must equal `testdata/p1/spinc-classes.txt` | yes, `spinc` |
 | `make p1-refcover` | OpenSpin's line coverage over every run of the P1 corpus, into `dist/p1-refcover/` | yes, OpenSpin's coverage build |
 | `make p1-coverage-check` | every OpenSpin line the corpus does not run must be reviewed in `coverage/openspin-reviewed.json`. Exit codes as `make coverage-check` | no, it reads the `make p1-refcover` report |
-| `make doc-audit` | reports where the tracked documents have drifted from the built binary: ORPHAN, DUPLICATE and COUNT findings. `DOC_AUDIT_FLAGS=-strict` makes any finding exit 1 | no |
+| `make doc-audit` | reports where the tracked documents have drifted from the built binary: ORPHAN, DUPLICATE and COUNT findings, and POINTER findings for a tracked file that names a git-ignored folder or a working record. `DOC_AUDIT_FLAGS=-strict` makes any finding exit 1 | no |
 | `make release-gate VERSION=x.y.z` | every check that must pass on the tree before it is tagged (see [PACKAGING](PACKAGING.md)) | yes, `pnut-ts`, OpenSpin and `spinc` |
 | `make ref-extract` | regenerates the committed extract of PNut's `p2com.asm` that the `pfloat` audits read; set `REF_ASM` to a new PNut's file | no, but needs the PNut source |
 | `make cross` | CGO-off builds for the six release platforms into `dist/` | no |

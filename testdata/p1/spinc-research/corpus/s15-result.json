@@ -1,0 +1,1919 @@
+[
+ [
+  "1-wire Routines/OW-Demo1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "1-wire Routines/OW-SearchDemo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "2114 4K Static RAM Read-Write spin file/2114_RAM_Write_01.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "4 x 4 keypad reader using a single IO pin/4_x_4_keypad_1-pin_0.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "4D systems uLCD-xx,uLCD-xxPT & uLCD-xxPCT VisiGenie framework/4D_VisiGenie.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "4Leds4Buttons4Games/GlowMe.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "4Leds4Buttons4Games/debug.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "4Leds4Buttons4Games/readme.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "74C92X Keypad Buffer and Driver/74c92Xdemo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "74C92X Keypad Buffer and Driver/74c92Xsearchdemo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "74HC595 Regular and MultiPWM Shift Register Driver/Demo_74HC595_MultiPWM.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "A Better Gyro Demo/BetterGyroDemo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "AD7822/AD7822.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "ADC0808driver.spin/ADCdebugger.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "ADC0831 LM34/ADC0831_LM34.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "ADC0834 Interface/CD_Test_ADC0834.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "ADC0838 Channel Debug/ADC0838_Channel_Debug.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "ADC_0831_DEMO/ADC0831_DEMO.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "ADS1220 ADC from Texas Instruments/ADS1220.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "ADS7828 ADC/ADS7828.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Augmented Assembly Code (PreSpin ver)/MacroDemo1.pre.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Augmented Assembly Code (PreSpin ver)/MacroDemo2.pre.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Augmented Assembly Code (PreSpin ver)/PreprocTest.pre.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Automated Home Security/kd_SensorArray.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Automated Home Security/s-35390A_GBSbuild_01_23_2011.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "BS2 commands (simplified)/BS2_Commands.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "BlueSmirf Bluetooth serial port, with Bluetooth device discovery, listing and pairing/BlueSmirf_Bluetooth_Modem.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "BuildYourOwnServo/Bugs.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "BuildYourOwnServo/SerialDisplay.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "CM2302 Temperature and Humidity Driver/CM2302.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "CMUCAM Serial Data Check/CMUCAM_Serial_Check.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "CMUCam Color Tracking/CMUCamera.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "CMUCamera2 Spin Object/CMUCamera2.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "CRC Model/test_crc.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Color Organ/Color_Organ/colorOrgan.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "DCC Driver/DCC/DCC_Demo_Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "DS1822 demo/DS1822_Temperature_sensor_demo.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "DX160B/DX160Bobject.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Datalogger SPI mode/DataloggerSPI_test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Date & Time/date_time_epoch_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Date & Time/date_time_ts_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Date & Time/serial_terminal.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "DecimalPlace/DecimalPlace.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Driver for AMD Am9511A Arithmetic processor (vintage 8-bit floating point coprocessor)/am9511/am9511.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Dynamic Cog Loader/x_Main.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "ESC Motor Control Demo/ESC_Motor_Control_Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Extended Full Duplex Serial/Extended_FDSerial.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "FAT16 routines SD Card layer - Updated/README.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "FAT16 routines with secure digital card layer/sysdep_demo_ser.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Fake TV (drop-in TV.spin to VGA.spin replacement)/FakeTV.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "FemtoBasic/tv_wtext.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Float String/FloatString.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "FloatString/FloatString.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Format/Format_test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "GPS_SD_Card_TV_Demo.spin/GPS_SD_Card_TV_Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Generalized WAV player/WaveExample.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Generating 5Mhz clock for slave propeller chips/HowToSlavePropellerClocksAt5Mhz.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "HIH-6131 and LM76CHM Demo/lmm_tim.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Heap/heap_test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Humidity & Temperature Sensor TI HDC10x0/Float32Full.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "Humidity & Temperature Sensor TI HDC10x0/FloatString.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Humidity & Temperature Sensor TI HDC10x0/HDC1000Demo.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "I2C LMM drivers/SpinLMM.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "I2C LMM drivers/i2clmm.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "IR Kit/ir_capture.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "IR Kit/ir_oscope.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "IR Kit/ir_reader_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "IR Kit/ir_tx_nec_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "IR Kit/ir_view.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "IR Kit/ir_view_serial.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "IR Kit/serial_terminal.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "J-ADC383/rdADC383TV.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "JET Engine Tile & Sprite driver/JETENGN1/aaedit.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "JET Engine Tile & Sprite driver/JETENGN1/demo.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "JET Engine Tile & Sprite driver/JETENGN1/teststuff.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "JET Engine Tile & Sprite driver/JETENGN2/aaedit.spin",
+  "B",
+  {
+   "d": "spinc-fails",
+   "d_msg": [
+    "Keyboard.spin: 112:4 : warning : method \"clearkeys\" is not used"
+   ],
+   "u": "spinc-fails",
+   "u_msg": [
+    "Keyboard.spin: 40:30 : warning : method \"startx\" parameter \"auto\" is not used"
+   ]
+  }
+ ],
+ [
+  "JET Engine Tile & Sprite driver/JETENGN2/demo.spin",
+  "B",
+  {
+   "d": "spinc-fails",
+   "d_msg": [
+    "Retronitus.spin: 64:36 : warning : method \"initMusic\" local variable \"addVal\" is not used"
+   ],
+   "u": "spinc-fails",
+   "u_msg": [
+    "Retronitus.spin: 64:36 : warning : method \"initMusic\" local variable \"addVal\" is not used"
+   ]
+  }
+ ],
+ [
+  "KISS WAV Player Driver/V2-WAV/gun.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "KISS WAV Player Driver/V2-WAV/top.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "Kermit EEPROM Console/CommandParser_Kdemo-bst/CommandParser.spin",
+  "C0",
+  {
+   "d": "os-fails",
+   "u": "os-fails"
+  }
+ ],
+ [
+  "L3G4200D 3 Axis Gyro IC/L3G4200D_Example_code-mod_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD Driver HD44780 16x2 4 bit 8 bit DEMO/LCD_16x2_4Bit.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD Driver HD44780 16x2 4 bit 8 bit DEMO/LCD_16x2_8Bit.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCDBase_4bit_direct_Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_16x1_SxS_Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_20x4_Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_Nx2_Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/VFD_20x4_Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD-Wintek-wd-c2401p/DEMO-LCD-wintek-wd-c2401p-complete.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD-Wintek-wd-c2401p/DEMO-LCD-wintek-wd-c2401p.SPIN",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LCD-Wintek-wd-c2401p/LCD-wintek-wd-c2401p-complete.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "LCD-Wintek-wd-c2401p/LCD-wintek-wd-c2401p.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LED Painter Driver/Brilldea-LED_Painter-Driver-Ver008.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "LR3DriverDemo (1)/LR3DriverDemo_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "os-fails"
+  }
+ ],
+ [
+  "LR3_DriverDemo (1)/LR3DriverDemo_1_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "os-fails"
+  }
+ ],
+ [
+  "Lock-Bit Demo/simple_multicore_demo3d.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MCP2515 CANbus controller driver/MCP2515_driver.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MCP41HV51 proof of concept spin program/mcp41HV51_poc_0.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MD5 Hash (Spin)/MD5.spin",
+  "C0",
+  {
+   "d": "os-fails",
+   "u": "os-fails"
+  }
+ ],
+ [
+  "MMA7455 and PLX-DAQ/Auxiliary_Files/Extended_FDSerial.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MMA7455 and PLX-DAQ/Auxiliary_Files/PLX-DAQ.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MMBE/MMBE.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MPL115A1 SPI Interface/MPL115A1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Memkey Driver/memkey.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Memory Stick Datalogger/Paul_USBDemo1_1/Paul_USBDemo1_1/Paul_USBDemo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Memory Stick Datalogger/Paul_USBDemo1_1/Paul_USBDemo1_1/Paul_USBdrive.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Memory Stick Datalogger/USBDataLogger/LCD_ezDisplay.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/additional demos/HexDisplayFunctions_test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/additional demos/MonVarsVGA_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Morse Code Demo SOS/morse_code_demo_SOS.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "MultiCogSerialDebug/MultiCogSerialDebug.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "MultiCogSerialDebug/MultiCogSerialDebug_test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Multiple serial port driver/sertest.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Music Maker/MusicMaker.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "NOSIC/antbot_nosic_networking.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "NOSIC/pinout_indoor.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "NewHaven Serial LCD Display driver/NewHaven_Serial_LCDS/NewHaven Serial demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "NewHaven Serial LCD Display driver/NewHaven_Serial_LCDS/NewHaven_Serial_LCD.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "PID Routines/PID-_Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "PPC Driver/PPC_DriverV1.2.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "PWM_Nctrx/PWM_3ctrx_pasm_demo_0.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "PWM_Nctrx/PWM_3ctrx_spin_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Parallax Digital IO Board 4pin Serial Driver/Test_Digital_IO_Driver.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Ping PASM/Ping_Fast.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "PinkV2/PinkV2.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "PinkV2/PinkV2_test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "PropBus, Single wire multi-propeller comm link/PropBus BC Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "PropBus, Single wire multi-propeller comm link/PropBus RT Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/Chaining.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/ClassicalConditioning.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/ClassicalConditioningDiscrimination.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/ClassicalConditioningTone.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/ContinuousReinforcement.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/DifferentialReinforcementOfHighRate.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/DifferentialReinforcementOfLowRate.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/Extinction.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/FixedDuration.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/FixedInterval.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/FixedRatio.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/FixedTime.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/Habituation.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/OperantDiscrimination.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/OperantDiscriminationAlternate.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/PropellerTest.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/Shaping.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/VariableDuration.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/VariableHabituation.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/VariableIntensityHabituation.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/VariableInterval.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/VariableRatio.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Experiment Controller/Sample Experiment Codes/VariableTime.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Propeller Life/PropellerLife.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Propeller_GPS/Propeller_GPS/FloatString-v1_2.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Propeller_GPS/Propeller_GPS/Propeller_GPS.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "Pulsadis detector/Pulsadis controller.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Pulsadis detector/Pulsadis doc.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Pulse Duration Monitor/PulseTimeTapA.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Quad quadrature encoder object/encoder-test.spin",
+  "C0",
+  {
+   "d": "os-fails",
+   "u": "os-fails"
+  }
+ ],
+ [
+  "RFID_Demo/RFID_Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SCA100T/Demo SCA100T.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SCP1000D0/SPC1000D0_Driver/Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SN754410MotorDriver/L293DMotorDriver/Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SPDIF (digital audio) output/hss-spdif-demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SSD1306_Driver_Plus/SSD1306_Driver_Plus/SSD1306_Driver_Plus_Test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Servo Pulse Input/ServoInput_DEMO.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Sony Playstation 2 Controller/PS2_Controller_Serial_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Sorting Algorithms in SPIN or PASM/SortingAlgorithms102/sort_dec.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Sorting Algorithms in SPIN or PASM/SortingAlgorithms102/sort_string.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SparkFun Serial LCD driver/SparkFun_Serial_LCD_3/SparkFun_Serial_LCD.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SparkFun Serial LCD driver/SparkFun_Serial_LCD_3/demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Spin object to drive TMS9918A (or compatible) Video Display Processor/TMS9918_spin/TMS9918.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Spin object to drive TMS9918A (or compatible) Video Display Processor/TMS9918_spin/TMS9918_test.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "SpinLMM/SpinLMM10/HalfDuplexSerial.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "SpinLMM/SpinLMM10/demo.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "SpinLMM/SpinLMM10/float_lmm.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "Spinneret & Micro SD Card Web Page/Auxiliary_Files/fsrw.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Stack Length 2/Stack_Length_2.spin",
+  "B",
+  {
+   "d": "spinc-fails",
+   "d_msg": [
+    "Stack_Length_2.spin: 0:0 : error : No PUB routines found"
+   ],
+   "u": "spinc-fails",
+   "u_msg": [
+    "Stack_Length_2.spin: 0:0 : error : No PUB routines found"
+   ]
+  }
+ ],
+ [
+  "TCS3200-DB Driver/Serial.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "TCS3200-DB Driver/TAOSExample.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "TLC1543 11 channel 5V 38k SPS serial ADC driver/BBTestsADC1543.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Tele-op Bot/CommControl.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Tele-op Bot/MyLiteKit.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Tele-op Bot/SensorControl.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Tele-op Bot/ToF_edited.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Tele-op Bot/Ultra.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "Tele-op Bot/i2cDriver.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/bluetooth-keyring-test.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/serial-demo.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-bluetooth.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-enumerate.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-fsrw-usb.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-ft232-loopback.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-ft232.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-hid.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-modem.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/test-storage.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/usb-fs-host-debug-bluetooth.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "USB and Bluetooth Host Stack/usb-fs-host-debug.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "identical"
+  }
+ ],
+ [
+  "Ultrasonic_VGA_Demo/Ultrasonic_VGA_Demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "VC0706 serial JPEG camera driver/vc0706_driver.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "VGA HiRes Font Pack - Onkyo's VFD Font with Single & Double Box Drawing/onesys_font.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "VGA_1024/VGA_1024.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Vinculum SPI Driver/Vinculum_1_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "WALTR - S2 - Logo - Bluetooth - Pen Lifter/Servo32v7.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "WALTR - S2 - Logo - Bluetooth - Pen Lifter/WALTR_r01.spin",
+  "B",
+  {
+   "d": "spinc-fails",
+   "d_msg": [
+    "Servo32v7.spin: 88:4 : warning : method \"SetRamp\" is not used"
+   ],
+   "u": "both-fail"
+  }
+ ],
+ [
+  "WX ESP8266 SPIN Get Started/Page_Controls_Light_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "WX ESP8266 SPIN Get Started/Text_Page_To_Micro_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "WX ESP8266 SPIN Get Started/Val_From_Micro_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "WX ESP8266 SPIN Get Started/WXstart_1.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Wav Players/WavPlayers/PlayWav_16bitStereo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Wav Players/WavPlayers/Play_16bitMono.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Wiimote IR blob tracking camera/wiimote_object_V1.0/3droom_demo.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "identical"
+  }
+ ],
+ [
+  "Wiimote IR blob tracking camera/wiimote_object_V1.0/flying_wiimotes_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Wiimote IR blob tracking camera/wiimote_object_V1.0/mode1_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Wiimote IR blob tracking camera/wiimote_object_V1.0/mode3_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Wiimote IR blob tracking camera/wiimote_object_V1.0/mode5_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "X10 Powerline Interface/X10.spin",
+  "C1",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "XBee Transceiver AT-API Object/XBee_Object_2.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "c3088 (cmucam) ASCII camera driver/propcamera_module_preproc_antbotlayout_pcb.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "cogArrays/ArraysInCOG.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "cogArrays/ArraysInHUB.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "cogArrays/Debug_PC.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "ezLCD-002/ezLCD-002.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "max 1270/Copy_of_Max_1270.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "memStick_fsys/manageWB.spin",
+  "C0",
+  {
+   "d": "both-fail",
+   "u": "both-fail"
+  }
+ ],
+ [
+  "memStick_fsys/memStick_check.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "memStick_fsys/memStick_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "memStick_fsys/memStick_dev.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "mixingboard3.1.spin/mixingboard3.1.spin",
+  "B",
+  {
+   "d": "same-size-differs",
+   "u": "same-size-differs"
+  }
+ ],
+ [
+  "nextion_ez/demo/nextion_ez_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "uOLED-128 LCD Driver/FullDuplexSerial.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "uOLED-128 LCD Driver/uOLED_128.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "uOLED-128 LCD Driver/uOLED_128_DEMO.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "size-differs"
+  }
+ ],
+ [
+  "ummc file system/ummc_demo.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "ummc file system/ummc_term.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "xTach - Tachometer - Frequency Counter - Pure spin/xTachTest.spin",
+  "B",
+  {
+   "d": "identical",
+   "u": "identical"
+  }
+ ],
+ [
+  "Sensirion Demo/SensirionDemo.spin",
+  "B",
+  {
+   "d": "size-differs",
+   "u": "size-differs"
+  }
+ ]
+]

@@ -160,6 +160,7 @@ func fixtureAudit(t *testing.T, doc string) string {
 	cfg.Root = root
 	cfg.Makefile = makefile
 	cfg.List = func(string) ([]string, error) { return []string{"Testing.md"}, nil }
+	cfg.ListFiles = cfg.List
 	return mustRun(t, cfg)
 }
 

@@ -185,12 +185,12 @@ func (w *lockedWriter) String() string {
 // unusedNoGoldenReport is what the fixture's UNUSED suite reports of its
 // no-golden leg.
 const unusedNoGoldenReport = "P1 UNUSED: 1 leg has no golden and is not compared with the reference:\n" +
-	"  um_string_call [top.spin unused listing]: ledger entry 4\n"
+	"  um_string_call [top.spin unused listing]: entry 4 of OPENSPIN-DEFECTS.md\n"
 
 // TestP1FixtureCorpusPasses runs the fixture corpus through runP1: every
 // judged run passes, each default compile is compiled again for its eeprom,
 // the no-golden leg is never compiled, and its suite reports it with its
-// ledger entry.
+// entry of the committed ledger.
 func TestP1FixtureCorpusPasses(t *testing.T) {
 	runner := &cannedRunner{answers: fixtureAnswers()}
 	var out lockedWriter
@@ -288,19 +288,27 @@ func TestP1LegsSplitsTheNoGoldenLegs(t *testing.T) {
 		t.Errorf("judged %q, want %q", got, want)
 	}
 	if len(noGolden) != 1 || noGolden[0].c.Name != "um_string_call" || noGolden[0].run.NoGolden != 4 {
-		t.Errorf("no-golden legs %+v, want the um_string_call leg of ledger entry 4", noGolden)
+		t.Errorf("no-golden legs %+v, want the um_string_call leg of entry 4 of the committed ledger", noGolden)
 	}
 	if len(outside) != 0 {
 		t.Errorf("the full mode leaves %d legs out", len(outside))
 	}
 }
 
-// stageFixtureArea copies the fixture area dir into a folder of t's and
-// returns the copy, which a leg may alter.
+// stageFixtureArea copies the fixture area dir into a folder of t's, with the
+// committed defect ledger beside it, and returns the copy, which a leg may
+// alter.
 func stageFixtureArea(t *testing.T, dir string) string {
 	t.Helper()
 	area := filepath.Join(t.TempDir(), dir)
 	if err := os.CopyFS(area, os.DirFS(filepath.Join(p1FixtureRoot, dir))); err != nil {
+		t.Fatal(err)
+	}
+	ledger, err := os.ReadFile(filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root), p1corpus.LedgerName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(filepath.Dir(area), p1corpus.LedgerName), ledger, 0o644); err != nil {
 		t.Fatal(err)
 	}
 	return area

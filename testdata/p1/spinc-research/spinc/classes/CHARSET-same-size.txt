@@ -1,0 +1,6 @@
+610|./SPI Spin - Serial Peripheral Interface/SPI Spin DEMO.spin
+860|./SPI Assembly - Serial Peripheral Interface/SPI Asm DEMO.spin
+1268|./Trending Barometer/29124_altimeter.spin
+1779|./I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/Altimeter demo.spin
+2095|./All-Sun Infrared Thermometer Driver/AllSun_Demo_-_Archive__Date_2010.05.18__Time_03.10/AllSun_Demo.spin
+2166|./General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/General_Sensor_Model.spin

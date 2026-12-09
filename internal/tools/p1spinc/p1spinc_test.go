@@ -12,17 +12,14 @@ import (
 
 const (
 	repoRoot    = "../../.."
-	researchRel = "planning/studies/p1-research/scratch"
+	researchRel = "testdata/p1/spinc-research"
 )
 
 // TestCommittedBaselineIsWhatTheToolGenerates regenerates the baseline from
-// the research and the corpus and requires it to be the committed file. The
-// research is never committed, so the test skips where it is absent, as in CI.
+// the committed research and the corpus and requires it to be the committed
+// file.
 func TestCommittedBaselineIsWhatTheToolGenerates(t *testing.T) {
 	research := filepath.Join(repoRoot, filepath.FromSlash(researchRel))
-	if _, err := os.Stat(research); err != nil {
-		t.Skipf("the research folder %s is absent (it is never committed), so the baseline is not regenerated", research)
-	}
 	corpus := filepath.Join(repoRoot, "testdata", "p1")
 	b, err := generate(research, corpus)
 	if err != nil {
@@ -263,7 +260,7 @@ func TestGenerateAddsTheAdjudication(t *testing.T) {
 	text := b.text()
 	for _, want := range []string{
 		"# PI: 1 research case, 1 committed top, 1 focused top; 2 lines: image-differs-same-size 2",
-		"#   PROGRAMS/Pkg/Pi.spin [unused]: research class PI; the case lacks a child spinc needs",
+		"#   PROGRAMS/Pkg/Pi.spin [unused]: class PI; the case lacks a child spinc needs",
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("the baseline lacks %q", want)
@@ -334,13 +331,10 @@ func TestGenerateStopsOnWhatItCannotAccountFor(t *testing.T) {
 }
 
 // TestEveryReviewedTopIsInTheResearch requires each key of the reviewed table
-// to be the top of a research group when the research is present, so a
-// misspelt path cannot leave a top unreviewed.
+// to be the top of a research group of the committed research, so a misspelt
+// path cannot leave a top unreviewed.
 func TestEveryReviewedTopIsInTheResearch(t *testing.T) {
 	research := filepath.Join(repoRoot, filepath.FromSlash(researchRel))
-	if _, err := os.Stat(research); err != nil {
-		t.Skipf("the research folder %s is absent", research)
-	}
 	r, err := loadResearch(research)
 	if err != nil {
 		t.Fatal(err)

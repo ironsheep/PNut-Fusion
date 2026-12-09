@@ -1,0 +1,77 @@
+10|./F32 - Concise floating point code for the Propeller/Float32A.spin
+11|./F32 - Concise floating point code for the Propeller/F32_test.spin
+13|./F32 - Concise floating point code for the Propeller/Float32Full.spin
+14|./F32 - Concise floating point code for the Propeller/F32_1_6.spin
+70|./CreateOI for the iRobot Create/Float32ADML.spin
+117|./NOSIC/DynamicMathLib.spin
+119|./NOSIC/equationparser_RPN.spin
+125|./NOSIC/FtoF.spin
+128|./NOSIC/DirectPingParser.spin
+194|./GPS Float Demo/Float32A.spin
+196|./GPS Float Demo/GPS_Float.spin
+199|./GPS Float Demo/Float32Full.spin
+234|./Maidenhead with Distance and Bearing/Float32A.spin
+237|./Maidenhead with Distance and Bearing/Test_Maidenhead.spin
+238|./Maidenhead with Distance and Bearing/Float32Full.spin
+239|./Maidenhead with Distance and Bearing/Maidenhead_1_08.spin
+371|./Convert Sensirion/Float32.spin
+372|./Convert Sensirion/Conv_Sensirion.spin
+410|./Dynamic Math Lib/Float32ADML.spin
+426|./Wii MotionPlus Driver/Float32A.spin
+428|./Wii MotionPlus Driver/MotionPlus.spin
+430|./Wii MotionPlus Driver/TestMotionPlus.spin
+431|./Wii MotionPlus Driver/Float32Full.spin
+440|./Quadrature Encoder DRO/QDRO_Float32.spin
+495|./SMD500 Temp Module/Float32A.spin
+498|./SMD500 Temp Module/Float32Full.spin
+620|./Wii Nunchuck Driver/Float32A.spin
+621|./Wii Nunchuck Driver/TestNunchuck.spin
+624|./Wii Nunchuck Driver/Nunchuck.spin
+625|./Wii Nunchuck Driver/Float32Full.spin
+745|./Enhanced Servo Controller with Acceleration/dServo_use_1_Servo_Example.spin
+746|./Enhanced Servo Controller with Acceleration/Float32.spin
+747|./Enhanced Servo Controller with Acceleration/dServo.spin
+748|./Enhanced Servo Controller with Acceleration/dServo_use_6_Servos_Example.spin
+792|./VGA_MX2125_DISPLAY/Float32A.spin
+793|./VGA_MX2125_DISPLAY/Float32Full.spin
+821|./Sensirion_full Demo/Float32.spin
+1013|./Dynamic Math Lib - Nav Optimized/DynamicMathLib.spin
+1040|./Float Math Extended/FME.spin
+1182|./MPU-9150 Driver (Spin)/MPU-9150_Spin.spin
+1186|./MPU-9150 Driver (Spin)/FME.spin
+1235|./HIH-6131 and LM76CHM Demo/Float32.spin
+1411|./3-Axis CNC Control Package/3-Axis_CNC_1/F32_PASM.spin
+1413|./3-Axis CNC Control Package/3-Axis_CNC_1/Hybrid_Circle8.spin
+1496|./NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin
+1497|./NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin
+1501|./NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin
+1502|./NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin
+1504|./NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/FtoF.spin
+1545|./3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin
+1550|./3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32Full.spin
+1552|./3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Maidenhead_1_08.spin
+1607|./Floating Point/Float32A.spin
+1608|./Floating Point/Float32.spin
+1609|./Floating Point/Float32Full.spin
+1735|./APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/F32.spin
+1741|./APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/FloatString.spin
+1813|./Kalman Filtered IMU via 5DOF Accelerometer & Gyro/IMU_-_Archive__Date_20081.03.09__Time_21.22/Float32A.spin
+1816|./Kalman Filtered IMU via 5DOF Accelerometer & Gyro/IMU_-_Archive__Date_20081.03.09__Time_21.22/IMU.spin
+1817|./Kalman Filtered IMU via 5DOF Accelerometer & Gyro/IMU_-_Archive__Date_20081.03.09__Time_21.22/Float32Full.spin
+1978|./NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin
+1979|./NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin
+1983|./NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin
+1984|./NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin
+1986|./NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/FtoF.spin
+2039|./Solar Position Calculator & Almanac/solarobject_1/Solar_Tracker_Demo.spin
+2040|./Solar Position Calculator & Almanac/solarobject_1/Float32A.spin
+2045|./Solar Position Calculator & Almanac/solarobject_1/Analemma_Trace_Demo.spin
+2046|./Solar Position Calculator & Almanac/solarobject_1/Solar2.4.spin
+2047|./Solar Position Calculator & Almanac/solarobject_1/Helio_Stat_Demo.spin
+2048|./Solar Position Calculator & Almanac/solarobject_1/Solar_Path_Demo.spin
+2049|./Solar Position Calculator & Almanac/solarobject_1/Solar_Almanac.spin
+2051|./Solar Position Calculator & Almanac/solarobject_1/Float32Full.spin
+2052|./Solar Position Calculator & Almanac/solarobject_1/Solar_Servo_Calibration.spin
+2191|./3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/F32_PASM.spin
+2239|./Propeller_GPS/Propeller_GPS/F32_1_6.spin
+118|./NOSIC/antbot_sebels.spin

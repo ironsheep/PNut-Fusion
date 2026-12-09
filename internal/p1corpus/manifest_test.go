@@ -139,9 +139,9 @@ func TestParseRejects(t *testing.T) {
 		{"empty value", top + "\trun top.spin include=\n", "include takes a value"},
 		{"eeprom size not decimal", top + "\trun top.spin eeprom-size=64k\n", "decimal"},
 		{"include host path", top + "\trun top.spin include=/usr/lib\n", "a host path"},
-		{"ledger entry 0", top + "\trun no-golden=0 top.spin\n", "not a ledger entry 1-40"},
-		{"ledger entry 41", top + "\trun no-golden=41 top.spin\n", "not a ledger entry 1-40"},
-		{"ledger entry not a number", top + "\trun no-golden=six top.spin\n", "not a ledger entry 1-40"},
+		{"ledger entry 0", top + "\trun no-golden=0 top.spin\n", "not a ledger entry number"},
+		{"ledger entry negative", top + "\trun no-golden=-3 top.spin\n", "not a ledger entry number"},
+		{"ledger entry not a number", top + "\trun no-golden=six top.spin\n", "not a ledger entry number"},
 		{"no top", top + "\trun no-golden=4\n", "names no top and no raw:"},
 		{"run twice", top + "\trun top.spin quiet\n\trun top.spin quiet\n", "repeats the run of line 3"},
 		{"raw absolute output", top + "\trun raw: -q -o /tmp/claude-1000/out.bin top.spin\n", "a host path"},
@@ -168,7 +168,7 @@ func TestParseRejects(t *testing.T) {
 }
 
 func TestParseReportsEveryProblemWithItsLine(t *testing.T) {
-	text := "case a\n\tfile top.spin\n\trun top.spin verbose\n\trun no-golden=99 top.spin\n"
+	text := "case a\n\tfile top.spin\n\trun top.spin verbose\n\trun no-golden=0 top.spin\n"
 	_, err := Parse("UNUSED-tests/MANIFEST", strings.NewReader(text))
 	if err == nil {
 		t.Fatal("Parse accepted two bad runs")

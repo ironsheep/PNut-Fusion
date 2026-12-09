@@ -11,11 +11,27 @@ import (
 )
 
 // Load reads the manifest of the area directory dir and checks the directory
-// against it (Verify). It returns the manifest only when both pass.
+// against it (Verify). When the manifest carries a no-golden marker it also
+// reads the defect ledger (FindLedger) and checks every marker against it
+// (Manifest.Check); a missing or unreadable ledger fails the load. It returns
+// the manifest only when every check passes.
 func Load(dir string) (*Manifest, error) {
 	m, err := ReadFile(filepath.Join(dir, ManifestName))
 	if err != nil {
 		return nil, err
+	}
+	if m.hasNoGolden() {
+		name, err := FindLedger(dir)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", m.Name, err)
+		}
+		l, err := ReadLedger(name)
+		if err != nil {
+			return nil, err
+		}
+		if err := m.Check(l); err != nil {
+			return nil, err
+		}
 	}
 	if err := m.Verify(dir); err != nil {
 		return nil, err

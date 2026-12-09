@@ -1,0 +1,13 @@
+354|./Spare COGs/sparecogs.spin
+436|./Quadrature Encoder DRO/QDRO_Sparecogs.spin
+758|./nRF24L01pDriver/DemoRadio.spin
+1485|./ZyTemp Infrared Thermometer Driver/ZyTemp_Demo.spin
+1774|./I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/BMP085 demo.spin
+1786|./I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/BMP085 demo.spin
+2008|./MPU-9150 drivers/Shared_I2C_MPU-9150_demo_-_Archive/MPU-9150 demo.spin
+2012|./MPU-9150 drivers/MPU-9150_PASM_demo_-_Archive/MPU-9150 PASM demo.spin
+2111|./Strings Library/STRINGS/STRINGS_demo.spin
+2244|./Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/GPS demo.spin
+2246|./Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/GPS parser 1.03.spin
+2247|./Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/GPS demo lite.spin
+2248|./Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/GPS parser lite 1.03.spin

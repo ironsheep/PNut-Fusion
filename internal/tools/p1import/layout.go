@@ -71,13 +71,13 @@ type layout struct {
 	cases  []*caseFolder
 	byName map[string]*caseFolder
 	shared []*sharedFolder
-	marks  map[string]map[int]int // case top -> run index -> ledger entry of a no-golden leg
+	marks  map[string]map[int]int // case top -> run index -> ledger entry of a no-golden leg (testdata/p1/OPENSPIN-DEFECTS.md)
 }
 
 // The tops whose OpenSpin result rests on undefined behaviour: every
 // run of a top in the case of one of these, or only its unused runs, names the
-// ledger entry instead of getting a golden. These are the runs the sanitizer
-// build of OpenSpin flags.
+// entry of the committed ledger (testdata/p1/OPENSPIN-DEFECTS.md) instead of
+// getting a golden. These are the runs the sanitizer build of OpenSpin flags.
 var noGoldenTops = []struct {
 	top        string
 	entry      int

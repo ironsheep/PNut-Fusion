@@ -4,11 +4,10 @@
 // it.
 //
 // The classes were adjudicated in the P1 corpus research, whose member lists
-// and results are in its scratch folder; the research is not committed, so the
-// baseline is, and this tool joins the two. It is run from the repository
-// root:
+// and results are committed in testdata/p1/spinc-research; this tool joins
+// them to the corpus. It is run from the repository root:
 //
-//	go run ./internal/tools/p1spinc [-research planning/studies/p1-research/scratch] [-corpus testdata/p1]
+//	go run ./internal/tools/p1spinc [-research testdata/p1/spinc-research] [-corpus testdata/p1]
 //
 // Every research case is either a committed top of PROGRAMS, whose default
 // and unused legs give the baseline's lines, or is listed in the baseline's
@@ -28,7 +27,7 @@ import (
 )
 
 func main() {
-	researchDir := flag.String("research", "planning/studies/p1-research/scratch", "the P1 research's scratch folder")
+	researchDir := flag.String("research", "testdata/p1/spinc-research", "the folder of the P1 research's member lists and results")
 	corpusDir := flag.String("corpus", "testdata/p1", "the P1 corpus")
 	out := flag.String("out", "", "write the baseline to this file (default: print the counts only)")
 	flag.Parse()

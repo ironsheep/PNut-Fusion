@@ -1,0 +1,20 @@
+1377|./SIDcog v1.3/SIDcog_V1.4/SIDcog.spin
+1378|./SIDcog v1.3/ExamplePlayRoutine/ExamplePlayroutine.spin
+1379|./SIDcog v1.3/ExamplePlayRoutine/SIDcog.spin
+1380|./SIDcog v1.3/SIDcog_V1.3/SIDcog.spin
+1383|./SIDcog v1.3/ExampleSidDumpPlay/SIDcog.spin
+1384|./SIDcog v1.3/ExampleSidDumpPlay/ExampleSidDumpPlay.spin
+1531|./JET Engine Tile & Sprite driver/JETENGN2/demo_music.spin
+1537|./JET Engine Tile & Sprite driver/JETENGN2/Retronitus.spin
+1538|./JET Engine Tile & Sprite driver/JETENGN1/demo_music.spin
+1542|./JET Engine Tile & Sprite driver/JETENGN1/Retronitus.spin
+1938|./AYcog v0.8/ExamplePlayRoutine/ExamplePlayroutine.spin
+1939|./AYcog v0.8/ExamplePlayRoutine/AYcog.spin
+1942|./AYcog v0.8/ExampleAyDumpPlay/AYcog.spin
+1943|./AYcog v0.8/ExampleAyDumpPlay/ExampleAyDumpPlay.spin
+1944|./AYcog v0.8/AYcog_V08/AYcog.spin
+2055|./SNEcog v0.6/ExamplePlayRoutine/ExamplePlayroutine.spin
+2056|./SNEcog v0.6/ExamplePlayRoutine/SNEcog.spin
+2057|./SNEcog v0.6/SNEcog_V06/SNEcog.spin
+2058|./SNEcog v0.6/ExampleSnDumpPlay/ExampleSnDumpPlay.spin
+2061|./SNEcog v0.6/ExampleSnDumpPlay/SNEcog.spin

@@ -1,5 +1,7 @@
 // Command p1import makes the P1 program corpus, testdata/p1/PROGRAMS, from
-// the P1 OBEX (parallaxinc/propeller libraries/community/p1), and writes its
+// the P1 OBEX (https://github.com/parallaxinc/propeller, folder
+// libraries/community/p1, at the commit testdata/p1/SOURCES.md names, placed in
+// the git-ignored REF-NO-COMMIT/P1-Obex/p1), and writes its
 // third-party notice, testdata/p1/SOURCES.md, and its register of programs
 // that do not compile for a missing file, testdata/p1/NONCOMPILING.md.
 //
@@ -32,7 +34,7 @@ import (
 
 func main() {
 	var cfg config
-	flag.StringVar(&cfg.src, "src", "REF-NO-COMMIT/P1-Obex/p1", "the source: parallaxinc/propeller libraries/community/p1")
+	flag.StringVar(&cfg.src, "src", "REF-NO-COMMIT/P1-Obex/p1", "the source: libraries/community/p1 of https://github.com/parallaxinc/propeller at commit dc21f6a11fe5a16dc8cc8c9751b622f48a68ce05")
 	flag.StringVar(&cfg.work, "work", "", "an empty folder on a case-sensitive file system (required)")
 	flag.StringVar(&cfg.out, "out", "testdata/p1", "the corpus folder that receives PROGRAMS/, SOURCES.md and NONCOMPILING.md")
 	flag.StringVar(&cfg.openspin, "openspin", "dist/ref/openspin", "the pinned OpenSpin (make p1-tools)")

@@ -9,8 +9,8 @@
 #   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
 #   make coverage-report VERSION=x.y.z  the HTML report (history index, go tool cover -html, gap report by compiler region) -> docs/coverage/
 #   make release-gate VERSION=x.y.z  every check that must pass on the tree before it is tagged; run locally, stops at the first failure
-#   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs REF-NO-COMMIT)
-#   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT (advisory; prints its scope; fails only if it cannot run or its scope is empty)
+#   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs PNut v55's p2com.asm, see REF_ASM)
+#   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT, POINTER (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make p1-openspin, p1-spinc, p1-openspin-gcov  build only that one tool; each P1 target below builds the one it uses
 #   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
@@ -59,7 +59,9 @@ COVER_ARGS  := -count=1 -timeout 60m -covermode=atomic -coverpkg=$(COVPKGS) -cov
 
 # The PNut release whose p2com.asm the pfloat transcription audits compare
 # against, and the committed extract of it. A new release is a new REF_ASM
-# (and a deliberate update of the audits' expected version).
+# (and a deliberate update of the audits' expected version). PNut v55's source
+# is in https://github.com/parallaxinc/P2_PNut_Public, and its p2com.asm is
+# placed at REF_ASM.
 REF_ASM     ?= REF-NO-COMMIT/PNut-v55/p2com.asm
 REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 
@@ -70,6 +72,8 @@ REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 # OPENSPIN_SAN is the address and undefined-behaviour sanitizer build that
 # p1gold runs every capture through.
 # SPIN_TOOLS_TGZ is the release archive for this machine type.
+# Where to get each input, and the commit or release it is pinned to, is in
+# BUILD-RUN.md, section "The P1 reference tools".
 OPENSPIN       ?= dist/ref/openspin
 OPENSPIN_GCOV  ?= dist/ref/openspin-gcov
 OPENSPIN_SAN   ?= dist/ref/openspin-san

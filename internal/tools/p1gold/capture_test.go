@@ -11,6 +11,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
 )
 
@@ -71,9 +72,15 @@ func answer(name string, content []byte, res result) func(string) result {
 	}
 }
 
-// corpus writes a corpus under a new folder: its REFERENCE, and the manifest
-// and files of the area directory areaName. files are by slash path under the
-// area directory.
+// fixtureLedger is the defect ledger of the fixture corpus: entry 3, which
+// names a case, is the one the fixture manifests mark runs with.
+const fixtureLedger = "| # | Defect | Class | `-u`-only | Legs with no golden |\n" +
+	"|---|---|---|---|---|\n" +
+	"| 3 | a defect of the fixture | UB | | `UNUSED/alpha` |\n"
+
+// corpus writes a corpus under a new folder: its REFERENCE, its defect ledger,
+// and the manifest and files of the area directory areaName. files are by
+// slash path under the area directory.
 func corpus(t *testing.T, areaName, manifest string, files map[string]string) string {
 	t.Helper()
 	root := t.TempDir()
@@ -87,6 +94,7 @@ func corpus(t *testing.T, areaName, manifest string, files map[string]string) st
 		}
 	}
 	write("REFERENCE", "openspin 1.00.81\n")
+	write(p1corpus.LedgerName, fixtureLedger)
 	write(areaName+"/MANIFEST", manifest)
 	for rel, content := range files {
 		write(areaName+"/"+rel, content)
@@ -469,7 +477,7 @@ func TestCaptureRefusesALedgerLeg(t *testing.T) {
 		t.Fatalf("the fixture's last run is %+v", ledger)
 	}
 	r := &fakeRunner{answers: focusedAnswers(t)}
-	if _, err := newCapturer(r, t).captureRun(a, c, ledger); err == nil || !strings.Contains(err.Error(), "ledger entry 3") {
+	if _, err := newCapturer(r, t).captureRun(a, c, ledger); err == nil || !strings.Contains(err.Error(), "entry 3 of the committed ledger") {
 		t.Errorf("a forced capture of a ledger leg: %v", err)
 	}
 	if len(r.calls) != 0 {

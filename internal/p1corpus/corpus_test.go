@@ -32,7 +32,8 @@ func areaDirs(t *testing.T) []string {
 // TestAreaManifests holds every area directory of the corpus to its
 // manifest: the manifest parses, every case folder has an entry and every
 // entry a folder, every named input is present, nothing unnamed is, and every
-// no-golden marker names a ledger entry.
+// no-golden marker names an entry of the committed ledger whose column names a
+// case.
 func TestAreaManifests(t *testing.T) {
 	for _, dir := range areaDirs(t) {
 		t.Run(filepath.Base(dir), func(t *testing.T) {
@@ -54,11 +55,19 @@ func TestAreaManifests(t *testing.T) {
 }
 
 // stageArea copies the committed area directory name into a fresh temporary
-// folder of the same name and returns the copy.
+// folder of the same name, with the committed ledger beside it, and returns
+// the copy.
 func stageArea(t *testing.T, name string) string {
 	t.Helper()
 	dst := filepath.Join(t.TempDir(), name)
 	if err := os.CopyFS(dst, os.DirFS(filepath.Join(corpusRoot, name))); err != nil {
+		t.Fatal(err)
+	}
+	ledger, err := os.ReadFile(filepath.Join(corpusRoot, LedgerName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(filepath.Dir(dst), LedgerName), ledger, 0o644); err != nil {
 		t.Fatal(err)
 	}
 	return dst
@@ -88,9 +97,18 @@ func TestCommittedAreaMutations(t *testing.T) {
 		{"named input missing", func(t *testing.T, dir string) {
 			removeAll(t, filepath.Join(dir, "cognew_order_fail", "jobj.spin"))
 		}, "UNUSED-tests/cognew_order_fail/jobj.spin: named file is missing"},
-		{"ledger entry out of range", func(t *testing.T, dir string) {
+		{"ledger entry whose column names no case: exempt entry", func(t *testing.T, dir string) {
 			rewriteManifest(t, dir, "no-golden=6 ", "no-golden=41 ")
-		}, "not a ledger entry 1-40"},
+		}, "entry 41 of OPENSPIN-DEFECTS.md names no case with no golden"},
+		{"ledger entry whose column names no case: no corpus case", func(t *testing.T, dir string) {
+			rewriteManifest(t, dir, "no-golden=6 ", "no-golden=37 ")
+		}, "entry 37 of OPENSPIN-DEFECTS.md names no case with no golden"},
+		{"ledger entry the ledger lacks", func(t *testing.T, dir string) {
+			rewriteManifest(t, dir, "no-golden=6 ", "no-golden=47 ")
+		}, "entry 47 is not in OPENSPIN-DEFECTS.md"},
+		{"ledger removed", func(t *testing.T, dir string) {
+			removeAll(t, filepath.Join(filepath.Dir(dir), LedgerName))
+		}, LedgerName},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := stageArea(t, area)

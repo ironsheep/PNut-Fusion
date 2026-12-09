@@ -9,19 +9,20 @@
 //
 //	go run ./internal/tools/p1gold -work <case-sensitive folder> [-corpus testdata/p1] [-out dir]
 //
-// The runs are the manifest's and nothing else, less each leg that names a
-// no-golden ledger entry. Every run, those legs included, is also put through
-// the sanitizer build of OpenSpin ($OPENSPIN_SAN, -sanitizer), and the
-// findings are classified (sanitizer.go). The tool refuses to:
+// The runs are the manifest's and nothing else, less each leg that carries a
+// no-golden marker, an entry of the committed ledger
+// (testdata/p1/OPENSPIN-DEFECTS.md). Every run, those legs included, is also
+// put through the sanitizer build of OpenSpin ($OPENSPIN_SAN, -sanitizer), and
+// the findings are classified (sanitizer.go). The tool refuses to:
 //
 //   - run when the OpenSpin it is given, or the sanitizer build, does not
 //     report the level the corpus's REFERENCE names, when the sanitizer build
 //     is missing, or when -work resolves names without regard to case;
 //   - write a golden for a run whose sanitizer report holds host-varying
-//     undefined behaviour and which names no ledger entry, naming the case, the
-//     run and the location;
+//     undefined behaviour and which carries no no-golden marker, naming the
+//     case, the run and the location;
 //   - write a golden where one already exists (nothing is ever overwritten),
-//     or for a leg that names a ledger entry;
+//     or for a leg that carries a no-golden marker;
 //   - write a case whose outcome the capture rules cannot hold: a removal block
 //     that does not parse, an exit code other than 0 and 1, or an eeprom image
 //     that is not the one the eeprom rule derives from the binary. It writes

@@ -1,0 +1,5 @@
+1201|./PASM demo routines/PASM 13c - Message table - using VAR.spin
+1204|./PASM demo routines/PASM 13b - Message table - using @@0.spin
+1522|./Xbox 360 Chatpad 'Keyboard' Object/Chatpad_Demo_Version1.0/Chatpad_Serial_Demo V10.spin
+1524|./Xbox 360 Chatpad 'Keyboard' Object/Chatpad_Demo_Version1.0/ChatPad_ObjectV10.spin
+1854|./Declarative Finite State Machine Runner/SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]/SodaMachine.spin

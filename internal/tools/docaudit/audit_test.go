@@ -48,7 +48,7 @@ func TestMain(m *testing.M) {
 
 func realConfig() Config {
 	return Config{Root: repo, Binary: testBinary, Corpus: filepath.Join(repo, "testdata", "p2"),
-		P1Corpus: filepath.Join(repo, "testdata", "p1"), Makefile: filepath.Join(repo, "Makefile"), List: gitList}
+		P1Corpus: filepath.Join(repo, "testdata", "p1"), Makefile: filepath.Join(repo, "Makefile"), List: gitList, ListFiles: gitListAll}
 }
 
 func runAudit(cfg Config) (code int, stdout, stderr string) {
@@ -136,6 +136,7 @@ func seeded(t *testing.T, edit map[string]func(string) string) Config {
 	cfg := realConfig()
 	cfg.Root = root
 	cfg.List = func(string) ([]string, error) { return tracked, nil }
+	cfg.ListFiles = func(string) ([]string, error) { return audited, nil }
 	return cfg
 }
 

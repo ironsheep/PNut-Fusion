@@ -20,10 +20,6 @@ const ManifestName = "MANIFEST"
 // shared include data its cases reach.
 const SharedDir = "_shared"
 
-// LedgerEntries is the number of entries in the P1 defect ledger, so the
-// highest entry a no-golden marker may name.
-const LedgerEntries = 40
-
 // OutPlaceholder stands for an output path in a raw run's arguments. The
 // harness replaces it with a path in its staging copy (Run.Argv).
 const OutPlaceholder = "{out}"
@@ -106,7 +102,7 @@ type Run struct {
 	Options  []Option // neutral options in the order they are passed; none in a raw run
 	Raw      bool     // the run passes RawArgs to the reference compiler verbatim
 	RawArgs  []string // a raw run's arguments, which may hold OutPlaceholder
-	NoGolden int      // the ledger entry of a leg with no golden; 0 for a leg with one
+	NoGolden int      // the entry of the defect ledger (LedgerName) that a leg with no golden names; 0 for a leg with one
 }
 
 // Shared is a folder of include data in an area directory.
@@ -202,9 +198,10 @@ func ReadFile(name string) (*Manifest, error) {
 
 // Parse reads a manifest from r. name labels its messages. Parse checks
 // everything that needs no file system: the syntax, the terms and their
-// values, the paths, the order of the entries, the ledger range and the
-// absence of host paths. It reports every problem it finds, each prefixed
-// with name and line.
+// values, the paths, the order of the entries, that a no-golden marker is an
+// entry number, and the absence of host paths. Whether that entry is in the
+// ledger is a question for the ledger file (Manifest.Check). It reports every
+// problem it finds, each prefixed with name and line.
 func Parse(name string, r io.Reader) (*Manifest, error) {
 	p := &parser{m: &Manifest{Name: name}}
 	sc := bufio.NewScanner(r)
@@ -466,8 +463,8 @@ func (p *parser) parseRun(args []string) {
 			case r.NoGolden != 0:
 				p.errorf("run names no-golden= twice")
 				ok = false
-			case err != nil || n < 1 || n > LedgerEntries:
-				p.errorf("run no-golden=%s: not a ledger entry 1-%d", val, LedgerEntries)
+			case err != nil || n < 1:
+				p.errorf("run no-golden=%s: not a ledger entry number", val)
 				ok = false
 			default:
 				r.NoGolden = n

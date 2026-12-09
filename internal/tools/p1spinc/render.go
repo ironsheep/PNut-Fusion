@@ -58,7 +58,7 @@ func (b *baseline) text() string {
 	}
 	if len(b.noGolden) > 0 {
 		comment("")
-		comment("Legs that have no golden, so no line (a ledger entry of the corpus names why):")
+		comment("Legs that have no golden, so no line (an entry of testdata/p1/OPENSPIN-DEFECTS.md names why):")
 		sort.Slice(b.noGolden, func(i, j int) bool {
 			if b.noGolden[i].top != b.noGolden[j].top {
 				return b.noGolden[i].top < b.noGolden[j].top
@@ -66,7 +66,7 @@ func (b *baseline) text() string {
 			return b.noGolden[i].leg < b.noGolden[j].leg
 		})
 		for _, n := range b.noGolden {
-			comment("  %s [%s]: ledger entry %d; research class %s", n.top, n.leg, n.entry, strings.Join(n.res.classes, ", "))
+			comment("  %s [%s]: entry %d; class %s", n.top, n.leg, n.entry, strings.Join(n.res.classes, ", "))
 		}
 	}
 	if len(b.agreesNow) > 0 {
@@ -79,7 +79,7 @@ func (b *baseline) text() string {
 			return b.agreesNow[i].leg < b.agreesNow[j].leg
 		})
 		for _, g := range b.agreesNow {
-			comment("  %s [%s]: research class %s; %s", g.top, g.leg, strings.Join(g.res.classes, ", "), g.why)
+			comment("  %s [%s]: class %s; %s", g.top, g.leg, strings.Join(g.res.classes, ", "), g.why)
 		}
 	}
 	comment("")

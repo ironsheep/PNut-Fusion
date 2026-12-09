@@ -78,7 +78,7 @@ The workflow checks a few things, and it cannot check what only the reference co
 make release-gate VERSION=0.1.0
 ```
 
-It runs lint, the unit tests, the golden corpus, the corpus against `pnut-ts`, the P1 corpus against OpenSpin and against `spinc`, the coverage run and its review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit; [Testing](Testing.md#before-a-release-is-tagged) lists the thirteen steps. The P1 steps need OpenSpin and `spinc`, which `make p1-tools` builds from files you place in `REF-NO-COMMIT/`; [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) says where to get each. A release is a tag on a tree where it passed. Any edit after a run means running it again.
+It runs lint, the unit tests, the golden corpus, the corpus against `pnut-ts`, the P1 corpus against OpenSpin and against `spinc`, the coverage run and its review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit; [Testing](Testing.md#before-a-release-is-tagged) lists the thirteen steps. The P1 steps need OpenSpin and `spinc`, which `make p1-tools` builds from sources you fetch first; [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) says where to get each. A release is a tag on a tree where it passed. Any edit after a run means running it again.
 
 ## Version numbering
 

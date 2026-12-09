@@ -47,7 +47,7 @@ func (c Class) Admits(k Kind) bool { return slices.Contains(c.Kinds, k) }
 
 // Classes are the adjudicated classes, in the order a baseline lists them.
 // Each class's text is the adjudication of the P1 corpus work, kept here so
-// the committed baseline explains itself without the working records.
+// the committed baseline explains itself.
 var Classes = []Class{
 	{
 		Name:         "PI",
@@ -66,8 +66,8 @@ var Classes = []Class{
 	{
 		Name:         "LABEL",
 		Symptom:      "the size of a DAT label alone on its line",
-		Adjudication: "Spin Tools behaviour, provisional on U1",
-		Authority:    "CompileDatBlocks.cpp:740, 808, 843; README :4",
+		Adjudication: "Spin Tools behaviour, unsettled until checked against a Parallax compiler",
+		Authority:    "CompileDatBlocks.cpp:740, 808, 843; OpenSpin d1991aa README.md line 4: the output differs from the original compiler's only in floating point",
 		Kinds:        imageKinds,
 	},
 	{
@@ -102,55 +102,55 @@ var Classes = []Class{
 		Name:         "REJ-ASSIGNSPACE",
 		Symptom:      "a space inside a compound assignment, as in t / =b",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "p1-spinc-disagreements.md section 2",
+		Authority:    "OpenSpin d1991aa CompileInstruction.cpp:355-368 reads the = after the operator whatever lies between",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "REJ-ATAT",
 		Symptom:      "the @@ operator on a constant",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "p1-spinc-disagreements.md section 2",
+		Authority:    "OpenSpin accepts the program, and the intent of the source is plain",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "REJ-BOM",
 		Symptom:      "a UTF-8 byte-order mark",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "p1-spinc-disagreements.md section 2",
+		Authority:    "OpenSpin d1991aa textconvert.cpp:198-202 recognises the byte-order mark",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "REJ-BYTEBYTE",
 		Symptom:      "byte byte \"...\" on one DAT line",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "p1-spinc-disagreements.md section 2",
+		Authority:    "OpenSpin d1991aa CompileDatBlocks.cpp:141-148 takes the second byte as a size override",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "REJ-CONSTLABEL",
 		Symptom:      "constant(labelB - labelA)",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "p1-spinc-disagreements.md section 2",
+		Authority:    "OpenSpin accepts the program, and the intent of the source is plain",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "REJ-DOTSPACE",
 		Symptom:      "a space after the dot of obj. method",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "p1-spinc-disagreements.md section 2",
+		Authority:    "OpenSpin accepts the program, and the intent of the source is plain",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "REJ-BRACEDOT",
 		Symptom:      "x{0}.byte[2]",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "p1-spinc-disagreements.md section 2",
+		Authority:    "OpenSpin accepts the program, and the intent of the source is plain",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "REJ-DUPCONST",
 		Symptom:      "a constant defined twice with the same value (JETENGN2 aaedit and demo: text_colors)",
-		Adjudication: "Spin Tools behaviour; OpenSpin's acceptance is quirk Q2 of openspin-R4-compile-passes.md, kept",
+		Adjudication: "Spin Tools behaviour; OpenSpin accepts a constant defined twice when the first definition was unresolved in pass 0 and both resolve to the same value in pass 1 (CON-tests/dup_same_value_accepted), and that is kept",
 		Authority:    "OpenSpin pass-0/pass-1 resolution",
 		Kinds:        []Kind{SpincRejects},
 	},
@@ -164,14 +164,14 @@ var Classes = []Class{
 	{
 		Name:         "OS-ENC",
 		Symptom:      "OpenSpin rejects the object name enc, an entry in its instruction table (encoder-test)",
-		Adjudication: "unexplained: the OpenSpin baseline stands; the Propeller Tool settles it (U1, U8)",
+		Adjudication: "unexplained: the OpenSpin baseline stands; unsettled until checked against a Parallax compiler",
 		Authority:    "SymbolEngine.cpp:195; none independent yet",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
 	{
 		Name:         "U-SUFFIX",
 		Symptom:      "-u rejects obj#CONST of a removed child whose OBJ line ends in .spin (unused leg only)",
-		Adjudication: "OpenSpin defect, ledger entry 3",
+		Adjudication: "OpenSpin defect, entry 3 of testdata/p1/OPENSPIN-DEFECTS.md",
 		Authority:    "the plain compile and spinc -u accept the program",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
@@ -193,7 +193,7 @@ var Classes = []Class{
 		Name:         "U-SPINC-MORE",
 		Symptom:      "spinc -u removes methods OpenSpin keeps, and no call dangles",
 		Adjudication: "legitimate difference",
-		Authority:    "no dangling call; OpenSpin keeps cognew targets per object (F23)",
+		Authority:    "no dangling call; OpenSpin marks cognew targets once per object, in OBJ order (entry 1 of testdata/p1/OPENSPIN-DEFECTS.md)",
 		Kinds:        sizeKinds,
 	},
 	{
@@ -209,7 +209,7 @@ var Classes = []Class{
 	{
 		Name:         "OS-FLOAT-INT-MIX",
 		Symptom:      "an expression that mixes integer and floating-point terms or operators",
-		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the check (OpenSpin's two messages are crossed, ledger entry 23, but the rejection stands)",
+		Adjudication: "OpenSpin behaviour, the P1 specification: spinc lacks the check (OpenSpin's two messages are crossed, entry 23 of testdata/p1/OPENSPIN-DEFECTS.md, but the rejection stands)",
 		Authority:    "ExpressionResolver.cpp:293, 308, 323, 353, 384, 454, 490, 533, 585",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
@@ -222,7 +222,7 @@ var Classes = []Class{
 	},
 	{
 		Name:         "OS-LIMIT-LANG",
-		Symptom:      "a language limit: cases (the message says 64, the limit is 256, ledger entry 17), 16 ELSEIFs, 256 methods and objects, 15 parameters, a 256-character symbol, local-variable space (ledger entry 12)",
+		Symptom:      "a language limit: cases (the message says 64, the limit is 256, entry 17 of testdata/p1/OPENSPIN-DEFECTS.md), 16 ELSEIFs, 256 methods and objects, 15 parameters, a 256-character symbol, local-variable space (entry 12 of the same ledger)",
 		Adjudication: "OpenSpin behaviour, the P1 specification: spinc has no such limit",
 		Authority:    "InstructionBlockCompiler.cpp:179, 337; PropellerCompiler.cpp:527, 590, 611, 673, 809; Elementizer.cpp:456",
 		Kinds:        []Kind{OpenSpinRejects},
@@ -307,7 +307,7 @@ var Classes = []Class{
 	{
 		Name:         "OS-BLOCK-COL-LINE1",
 		Symptom:      "an indented block designator on line 1",
-		Adjudication: "OpenSpin behaviour, the P1 specification (its line-1 column rule, ledger entry 32): spinc ignores the indent",
+		Adjudication: "OpenSpin behaviour, the P1 specification (its line-1 column rule, entry 32 of testdata/p1/OPENSPIN-DEFECTS.md): spinc ignores the indent",
 		Authority:    "Elementizer.cpp:620-623",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
@@ -330,35 +330,35 @@ var Classes = []Class{
 	{
 		Name:         "OS-NEGATIVE",
 		Symptom:      "a negative value where none is meaningful: _STACK = -1000, a[-1], a DAT operand #-1, ORG, RES or FIT -1",
-		Adjudication: "OpenSpin defect, ledger entries 11, 13, 21 and 22: the golden is the specification, spinc's reading the sound one",
+		Adjudication: "OpenSpin defect, entries 11, 13, 21 and 22 of testdata/p1/OPENSPIN-DEFECTS.md: the golden is the specification, spinc's reading the sound one",
 		Authority:    "the goldens: a stack shortfall of 1073732639 longs, an image that reads b at a[-1], jmp source fields wrapped below 0",
 		Kinds:        []Kind{SpincRejects, OpenSpinRejects, ImageSameSize},
 	},
 	{
 		Name:         "OS-IMAGE-64K",
 		Symptom:      "a program of 64 KiB or more: OpenSpin writes a truncated image, spinc rejects it",
-		Adjudication: "OpenSpin defect, ledger entry 8",
+		Adjudication: "OpenSpin defect, entry 8 of testdata/p1/OPENSPIN-DEFECTS.md",
 		Authority:    "the binary golden is 4480 bytes for 69991 declared DAT bytes",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "OS-PP-INCOMMENT",
 		Symptom:      "a { inside a string or a line comment starts a comment in OpenSpin's macro expander, which then stops expanding",
-		Adjudication: "OpenSpin defect, ledger entry 39",
+		Adjudication: "OpenSpin defect, entry 39 of testdata/p1/OPENSPIN-DEFECTS.md",
 		Authority:    "preprocess.cpp:626-638, 655-658",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
 	{
 		Name:         "OS-PP-MACRO",
 		Symptom:      "a macro whose body names a later macro is not expanded again; a macro name that starts with _ is never expanded",
-		Adjudication: "OpenSpin behaviour, the P1 specification (its preprocessor defects are ledger entry 39): spinc expands both",
+		Adjudication: "OpenSpin behaviour, the P1 specification (its preprocessor defects are entry 39 of testdata/p1/OPENSPIN-DEFECTS.md): spinc expands both",
 		Authority:    "preprocess.cpp:641, 643-647, 832",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
 	{
 		Name:         "OS-U-OBJORDER",
 		Symptom:      "-u rejects a valid program that depends on the order of its OBJ lines (unused leg only)",
-		Adjudication: "OpenSpin defect, ledger entry 1",
+		Adjudication: "OpenSpin defect, entry 1 of testdata/p1/OPENSPIN-DEFECTS.md",
 		Authority:    "the plain compile of the same sources is a binary golden, and spinc -u compiles it",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
@@ -381,7 +381,7 @@ var Classes = []Class{
 	{
 		Name:         "SCL-HIGH",
 		Symptom:      "a constant ** (the upper 32 bits of the product) folds to a different value: $12345678 ** $9abcdef0, $80000000 ** 2, $0000ffff ** $0001ffff",
-		Adjudication: "OpenSpin behaviour, the P1 specification: its values there are the upper 32 bits of the unsigned product, spinc's are neither the unsigned nor the signed ones (where OpenSpin loses the carry, ledger entry 26, the two agree)",
+		Adjudication: "OpenSpin behaviour, the P1 specification: its values there are the upper 32 bits of the unsigned product, spinc's are neither the unsigned nor the signed ones (where OpenSpin loses the carry, entry 26 of testdata/p1/OPENSPIN-DEFECTS.md, the two agree)",
 		Authority:    "ExpressionResolver.cpp:824-836, and the arithmetic of each product",
 		Kinds:        []Kind{ImageSameSize},
 	},

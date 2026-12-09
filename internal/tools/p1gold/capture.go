@@ -177,7 +177,7 @@ func (p *capturer) scanRun(a area, c p1corpus.Case, run p1corpus.Run, tally *sca
 // of the run it concerns.
 func (p *capturer) captureRun(a area, c p1corpus.Case, run p1corpus.Run) (leg, error) {
 	if run.NoGolden != 0 {
-		return leg{}, fmt.Errorf("the run names ledger entry %d, so it has no golden and none is made", run.NoGolden)
+		return leg{}, fmt.Errorf("the run names entry %d of the committed ledger, so it has no golden and none is made", run.NoGolden)
 	}
 	names, err := p1run.NamesOf(run, a.kind)
 	if err != nil {

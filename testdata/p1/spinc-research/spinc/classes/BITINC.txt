@@ -1,0 +1,1 @@
+1229|./Quickstart_LEDs_Counting_in_Binary_Sequence/Counter_Sequences.spin

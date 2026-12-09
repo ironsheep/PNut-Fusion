@@ -149,6 +149,8 @@ func classRank(class string) int {
 		return 0
 	case classDuplicate:
 		return 1
+	case classPointer:
+		return 3
 	}
 	return 2
 }

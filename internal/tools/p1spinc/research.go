@@ -67,7 +67,7 @@ var classFiles = map[string]tag{
 	"REJ-CONSTLABEL.txt":                   {"REJ-CONSTLABEL", false},
 	"REJ-DOTSPACE.txt":                     {"REJ-DOTSPACE", false},
 	"REJ-BRACEDOT.txt":                     {"REJ-BRACEDOT", false},
-	"U-F21b-suffix.txt":                    {"U-SUFFIX", true},
+	"U-suffix.txt":                         {"U-SUFFIX", true},
 	"U-stub.txt":                           {"U-STUB", true},
 	"U-dangling.txt":                       {"U-DANGLING", true},
 	"U-spinc-removes-more-nondangling.txt": {"U-SPINC-MORE", true},

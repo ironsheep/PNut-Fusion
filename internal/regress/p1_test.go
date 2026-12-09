@@ -100,8 +100,9 @@ func externalFromEnv(getenv func(string) string, name, what, notSet string) (too
 // compares: a subtest per suite, per case and per run, named by the run as
 // the manifest writes it (Run.ID). Each run is staged on its own, so the
 // runs of one case never see each other's output. A leg whose run names a
-// no-golden ledger entry, or that mode does not compare, is not a subtest;
-// each suite writes to w how many such legs it has, and which they are.
+// no-golden marker (an entry of the committed ledger), or that mode does not
+// compare, is not a subtest; each suite writes to w how many such legs it has,
+// and which they are.
 func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, w io.Writer) {
 	t.Helper()
 	for _, suite := range suites {
@@ -139,16 +140,16 @@ func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mo
 }
 
 // reportUnjudged writes, in one write, how many legs of the suite have no
-// golden, with each one's case, run and ledger entry, and how many mode does
-// not compare, with each one's case and run. A suite with neither writes
-// nothing.
+// golden, with each one's case, run and entry of the committed ledger, and how
+// many mode does not compare, with each one's case and run. A suite with
+// neither writes nothing.
 func reportUnjudged(w io.Writer, suite string, mode p1Mode, noGolden, outsideMode []p1Leg) {
 	var b strings.Builder
 	if len(noGolden) > 0 {
 		fmt.Fprintf(&b, "%s %s: %s no golden and %s not compared with the reference:\n",
 			TargetP1.Name, suite, legsHave(len(noGolden)), isAre(len(noGolden)))
 		for _, leg := range noGolden {
-			fmt.Fprintf(&b, "  %s [%s]: ledger entry %d\n", leg.c.Name, leg.run.ID(), leg.run.NoGolden)
+			fmt.Fprintf(&b, "  %s [%s]: entry %d of "+p1corpus.LedgerName+"\n", leg.c.Name, leg.run.ID(), leg.run.NoGolden)
 		}
 	}
 	if len(outsideMode) > 0 {

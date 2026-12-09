@@ -2,7 +2,9 @@
 // transcription audits compare against into a small committed file, so the
 // audits run in every checkout without the reference tree.
 //
-// It is run by `make ref-extract`:
+// It is run by `make ref-extract`, on the p2com.asm of PNut v55
+// (https://github.com/parallaxinc/P2_PNut_Public) placed in the git-ignored
+// REF-NO-COMMIT folder:
 //
 //	refextract -asm REF-NO-COMMIT/PNut-v55/p2com.asm -out internal/p2/pfloat/testdata/p2com_extract.txt
 //
