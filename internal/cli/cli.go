@@ -48,13 +48,25 @@ type Env struct {
 // Run executes one invocation with args (excluding the program name) and
 // returns the process exit code: 0 for success, 1 for any failure.
 //
-// A request for the version or for help is answered at once, and a
-// command line the option table rejects is reported. Otherwise the
-// arguments are acted on in the order pnut-ts acts on them (see session),
-// and when the build fails every output it may have left is removed.
+// The words that choose the target are taken out first (takeTargetWords).
+// Under --openspin the rest is OpenSpin's command line (runOpenSpin).
+// Otherwise a request for the version or for help is answered at once, and
+// a command line the option table rejects is reported. Then the target is
+// chosen (chooseTarget), and an option that target cannot honour is refused.
+// The arguments are acted on in the order pnut-ts acts on them (see
+// session), and when the build fails every output it may have left is
+// removed.
 func Run(args []string, env Env) int {
 	report := &reporter{stdout: env.Stdout, stderr: env.Stderr}
-	opts, err := cmdline.Parse(args)
+	words, rest, conflict := takeTargetWords(args)
+	if conflict != nil {
+		report.usageError(conflict)
+		return 1
+	}
+	if words.openSpin {
+		return runOpenSpin(rest, env)
+	}
+	opts, err := cmdline.Parse(rest)
 	var usage *cmdline.UsageError
 	switch {
 	case errors.Is(err, cmdline.ErrVersion):
@@ -74,11 +86,20 @@ func Run(args []string, env Env) int {
 
 	// A version flag anywhere in the arguments, even where it was read as
 	// an option's value or an operand, ends the run quietly.
-	if slices.Contains(args, "-V") || slices.Contains(args, "--version") {
+	if slices.Contains(rest, "-V") || slices.Contains(rest, "--version") {
 		return 0
 	}
 
 	s := newSession(args, opts, env, report)
+	target, refused := s.chooseTarget(words)
+	if refused == nil {
+		refused = opts.CheckFor(target)
+	}
+	if refused != nil {
+		report.usageError(refused)
+		return 1
+	}
+	s.target, s.forced = target, words.forced
 	code := s.run()
 	if code != 0 {
 		s.removeOutputs()

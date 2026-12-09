@@ -60,12 +60,35 @@ func TestOutputNames(t *testing.T) {
 			outputFiles{`x.spin2dir\ok.lst`, `x.spin2dir\ok.map`, `x.spin2dir\ok.flash`, `x.spin2dir\ok.obj`, `x.spin2dir\ok.bin`}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got := nameOutputs(tc.paths, tc.source, &tc.opts)
+			got := nameOutputs(tc.paths, tc.source, &tc.opts, cmdline.P2)
 			if got != tc.want {
 				t.Errorf("nameOutputs(%q) =\n %+v\nwant\n %+v", tc.source, got, tc.want)
 			}
 			if slices.Contains(got.removalOrder(), tc.source) {
 				t.Errorf("an output of %q is the source itself: %+v", tc.source, got)
+			}
+		})
+	}
+}
+
+// TestP1OutputNames checks the names of a P1 build: the image is .binary
+// whether or not -a is given, or .dat with --dat-only, and -F's image is the
+// EEPROM image, .eeprom. -o names the image as it does on P2.
+func TestP1OutputNames(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		source string
+		opts   cmdline.Options
+		want   outputFiles
+	}{
+		{"plain", "top.spin", cmdline.Options{}, outputFiles{"top.lst", "top.map", "top.eeprom", "top.obj", "top.binary"}},
+		{"-a changes nothing", "top.spin", cmdline.Options{AltBin: true}, outputFiles{"top.lst", "top.map", "top.eeprom", "top.obj", "top.binary"}},
+		{"--dat-only", "sub/Top.SPIN", cmdline.Options{DatOnly: true}, outputFiles{"sub/Top.lst", "sub/Top.map", "sub/Top.eeprom", "sub/Top.obj", "sub/Top.dat"}},
+		{"-o relative, beside the source", "sub/top.spin", cmdline.Options{Output: "out.bin"}, outputFiles{"sub/top.lst", "sub/top.map", "sub/top.eeprom", "sub/top.obj", "sub/out.bin"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := nameOutputs(jsstr.Posix, tc.source, &tc.opts, cmdline.P1); got != tc.want {
+				t.Errorf("nameOutputs(%q) =\n %+v\nwant\n %+v", tc.source, got, tc.want)
 			}
 		})
 	}
@@ -95,7 +118,7 @@ func TestOutputOverwritingSourceIsFound(t *testing.T) {
 		{"ok.spin2", "ok.bin", ""},
 		{"OK2.SPIN2", "", ""},
 	} {
-		names := nameOutputs(jsstr.Posix, tc.source, &cmdline.Options{Output: tc.output})
+		names := nameOutputs(jsstr.Posix, tc.source, &cmdline.Options{Output: tc.output}, cmdline.P2)
 		clash, found := names.overwrites(tc.source, resolve)
 		if found != (tc.clash != "") || clash != tc.clash {
 			t.Errorf("source %q, -o %q: overwrites = %q, %v; want %q", tc.source, tc.output, clash, found, tc.clash)
@@ -115,7 +138,7 @@ func TestOutputsWrittenInOrder(t *testing.T) {
 	var stdout bytes.Buffer
 	s := newSession(nil, everyOutput, Env{Stdout: &stdout, Stderr: &stdout, WorkDir: dir},
 		&reporter{stdout: &stdout, stderr: &stdout})
-	names := nameOutputs(jsstr.Posix, "ok.spin2", &everyOutput)
+	names := nameOutputs(jsstr.Posix, "ok.spin2", &everyOutput, cmdline.P2)
 	a := artifacts{
 		object:  []byte("o"),
 		listing: []byte("listing"),
@@ -159,7 +182,7 @@ func TestRemoveOutputsKeepsTheSource(t *testing.T) {
 	opts := cmdline.Options{Output: "app.spin2"}
 	s := newSession(nil, opts, Env{WorkDir: dir}, &reporter{stdout: &stdout, stderr: &stdout, verbose: true})
 	s.source = "app.spin2"
-	s.outputs = nameOutputs(jsstr.Posix, s.source, &opts)
+	s.outputs = nameOutputs(jsstr.Posix, s.source, &opts, cmdline.P2)
 	s.removeOutputs()
 
 	want := "pnut-fusion: Verbose- * Build failed, removing app.lst\r\n" +

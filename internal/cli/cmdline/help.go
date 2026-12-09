@@ -18,21 +18,35 @@ const (
 	minColumn     = 40
 )
 
+// targetHelp describes the words that choose the target, in the order of
+// TargetWords. They are listed apart from the options because no option
+// reads them.
+var targetHelp = map[string]string{
+	P1Word:       "Compile for P1 (Spin/PASM), whatever the file's extension",
+	P2Word:       "Compile for P2 (Spin2/PASM2), whatever the file's extension",
+	OpenSpinWord: "Compile for P1, reading every other argument as OpenSpin does (--openspin -h lists them)",
+}
+
 // Help returns everything --help writes for the command named program at
 // the given version: a blank line, the usage block prefixed by
-// "program: ", and the examples. Lines end with LF.
+// "program: ", the options, the words that choose the target, and the
+// examples. Lines end with LF.
 func Help(program, version string) string {
 	termWidth := 0
 	for i := range table {
 		termWidth = max(termWidth, utf8.RuneCountInString(table[i].flags()))
 	}
+	item := func(term, desc string) string {
+		full := term + strings.Repeat(" ", termWidth+itemSeparator-utf8.RuneCountInString(term)) + desc
+		return indentLines(wrap(full, helpWidth-itemIndent, termWidth+itemSeparator), itemIndent)
+	}
 	items := make([]string, len(table))
 	for i := range table {
-		opt := &table[i]
-		term := opt.flags()
-		full := term + strings.Repeat(" ", termWidth+itemSeparator-utf8.RuneCountInString(term)) + opt.helpDescription()
-		item := wrap(full, helpWidth-itemIndent, termWidth+itemSeparator)
-		items[i] = indentLines(item, itemIndent)
+		items[i] = item(table[i].flags(), table[i].helpDescription())
+	}
+	var targets []string
+	for _, word := range TargetWords() {
+		targets = append(targets, item(word, targetHelp[word]))
 	}
 
 	var b strings.Builder
@@ -40,14 +54,18 @@ func Help(program, version string) string {
 	b.WriteString(program + ": ")
 	b.WriteString("Usage: " + program + " [options] filename\n")
 	b.WriteString("\n")
-	b.WriteString(wrap("Propeller Spin2 compiler - v"+version, helpWidth, 0) + "\n")
+	b.WriteString(wrap("Propeller Spin/PASM and Spin2/PASM2 compiler - v"+version, helpWidth, 0) + "\n")
 	b.WriteString("\n")
 	b.WriteString("Options:\n")
 	b.WriteString(strings.Join(items, "\n") + "\n")
 	b.WriteString("\n")
+	b.WriteString(wrap("Target (a .spin file is compiled for P1, a .spin2 file for P2; these words, anywhere in the command line, choose instead):", helpWidth, 0) + "\n")
+	b.WriteString(strings.Join(targets, "\n") + "\n")
+	b.WriteString("\n")
 	b.WriteString("      Example:\n")
 	b.WriteString("         $ " + program + " my-top-level.spin2         # compile leaving .bin file\n")
 	b.WriteString("         $ " + program + " -l my-top-level.spin2      # compile file leaving .bin and .lst files\n")
+	b.WriteString("         $ " + program + " my-top-level.spin          # compile for P1 leaving .binary file\n")
 	b.WriteString("         \n")
 	return b.String()
 }

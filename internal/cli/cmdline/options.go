@@ -4,30 +4,85 @@
 // The parser follows the rules of the commander library (version 12.1.0)
 // that the pnut-ts command line is built on, so the same arguments are
 // accepted, rejected and interpreted the same way. The table is the single
-// description of every option: parsing, the --help text and the
-// suggestions offered for a mistyped option are all derived from it.
+// description of every option: parsing, the --help text, the suggestions
+// offered for a mistyped option and the chip each option is refused on are
+// all derived from it.
+//
+// One table serves both chips. An option means the same thing whichever
+// chip a compile is for; an option one chip cannot honour is refused on that
+// chip (Options.CheckFor). The words that choose the chip (TargetWords) are
+// not options: the command takes them out before the table is read.
 package cmdline
 
-import "strings"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+// Target is the chip a compile is for. The zero value is P2, the chip a
+// command line that names no Spin file compiles for.
+type Target uint8
+
+// The targets.
+const (
+	P2 Target = iota // the Propeller 2: Spin2 and PASM2
+	P1               // the Propeller 1: Spin and PASM
+)
+
+func (t Target) String() string {
+	if t == P1 {
+		return "P1"
+	}
+	return "P2"
+}
+
+// The words that choose the target. They are taken out of the arguments
+// before any option is read, wherever they stand, so none is ever the value
+// of an option.
+const (
+	P1Word       = "-p1"        // compile for P1, whatever the file's extension
+	P2Word       = "-p2"        // compile for P2, whatever the file's extension
+	OpenSpinWord = "--openspin" // compile for P1, reading the rest as OpenSpin does
+)
+
+// TargetWords are the words that choose the target, in the order help lists
+// them.
+func TargetWords() []string { return []string{P1Word, P2Word, OpenSpinWord} }
+
+// The EEPROM sizes -M accepts, in bytes.
+const (
+	DefaultEepromSize = 32768
+	MaxEepromSize     = 16777216
+)
 
 // Options is a parsed command line: one field per option in the table,
 // holding its zero value when the option was not given.
 type Options struct {
 	Debug        bool   // -d, --debug
 	List         bool   // -l, --list
+	ListVerbose  bool   // --list-verbose
 	Map          bool   // -m, --map
+	Tree         bool   // -t, --tree
 	Verbose      bool   // -v, --verbose
 	AltBin       bool   // -a, --altbin
 	Output       string // -o, --output; the last one given
 	Intermediate bool   // -i, --intermediate
 	Quiet        bool   // -q, --quiet
 	FlashFile    bool   // -F, --flashfile
+	EepromSize   string // -M, --eeprom-size; the last one given
+	DatOnly      bool   // --dat-only
 	Obj          bool   // -O, --obj
+	Doc          bool   // --doc
+	Archive      bool   // --archive
 
 	// The list options keep every value given, across repeats, in order.
 	Define   []string // -D, --Define
 	Undefine []string // -U, --Undefine
 	Include  []string // -I, --Include
+
+	NoPreprocess bool // --no-preprocess
+	Unused       bool // -u, --unused
 
 	Cache       bool   // -C, --cache
 	CacheDir    string // --cache-dir; the last one given
@@ -70,38 +125,78 @@ type option struct {
 	// get returns the option's field: a bool, string or []string; nil for
 	// version and help.
 	get func(o *Options) any
+
+	// refused names the chip the option is refused on, and why; nil when
+	// both chips take it.
+	refused *refusal
+}
+
+// refusal is an option one chip cannot honour: the chip, and the reason a
+// refusal gives after naming the chip the option belongs to.
+type refusal struct {
+	on  Target
+	why string
+}
+
+// refusedOn marks opt as refused on chip t, for the reason why.
+func refusedOn(t Target, why string, opt option) option {
+	opt.refused = &refusal{on: t, why: why}
+	return opt
 }
 
 // table lists every option in the order --help shows them. It is read,
 // never written.
 var table = []option{
 	{short: "-V", long: "--version", kind: versionKind, desc: "Output the version number"},
-	flagOpt("-d", "--debug", "Compile with DEBUG",
-		func(o *Options) *bool { return &o.Debug }),
+	refusedOn(P1, "P1 has no DEBUG",
+		flagOpt("-d", "--debug", "Compile with DEBUG (P2 only)",
+			func(o *Options) *bool { return &o.Debug })),
 	flagOpt("-l", "--list", "Generate listing files (.lst) from compilation",
 		func(o *Options) *bool { return &o.List }),
+	flagOpt("", "--list-verbose", "Generate annotated listing files (.lst) from compilation (implies --list)",
+		func(o *Options) *bool { return &o.ListVerbose }),
 	flagOpt("-m", "--map", "Generate memory map file (.map) from compilation",
 		func(o *Options) *bool { return &o.Map }),
+	flagOpt("-t", "--tree", "Output the object tree of the compilation",
+		func(o *Options) *bool { return &o.Tree }),
 	flagOpt("-v", "--verbose", "Output verbose messages",
 		func(o *Options) *bool { return &o.Verbose }),
-	flagOpt("-a", "--altbin", "Use alternate .binary name vs. .bin",
+	flagOpt("-a", "--altbin", "Use alternate .binary name vs. .bin (P1 always writes .binary)",
 		func(o *Options) *bool { return &o.AltBin }),
 	valueOpt("-o", "--output", "name", "Specify output file basename",
 		func(o *Options) *string { return &o.Output }),
-	flagOpt("-i", "--intermediate", "Generate *__pre.spin2 after preprocessing",
+	flagOpt("-i", "--intermediate", "Generate *__pre.spin2 (P1: *__pre.spin) after preprocessing",
 		func(o *Options) *bool { return &o.Intermediate }),
 	flagOpt("-q", "--quiet", "Quiet mode (suppress banner and non-error text)",
 		func(o *Options) *bool { return &o.Quiet }),
-	flagOpt("-F", "--flashfile", "Generate FLASH image file (.flash) suitable for writing to flash chip",
+	flagOpt("-F", "--flashfile", "Generate FLASH image file (.flash) suitable for writing to flash chip (P1: EEPROM image file (.eeprom))",
 		func(o *Options) *bool { return &o.FlashFile }),
-	flagOpt("-O", "--obj", "Generate object files (.obj) from compilation",
-		func(o *Options) *bool { return &o.Obj }),
+	refusedOn(P2, "a P2 image has no EEPROM size",
+		valueOpt("-M", "--eeprom-size", "bytes",
+			"EEPROM image size for --flashfile (P1 only; default "+strconv.Itoa(DefaultEepromSize)+", up to "+strconv.Itoa(MaxEepromSize)+")",
+			func(o *Options) *string { return &o.EepromSize })),
+	refusedOn(P2, "a P2 image has no DAT-only form",
+		flagOpt("", "--dat-only", "Generate the DAT sections only (.dat) in place of the binary (P1 only)",
+			func(o *Options) *bool { return &o.DatOnly })),
+	refusedOn(P1, "no P1 object file format is defined",
+		flagOpt("-O", "--obj", "Generate object files (.obj) from compilation (P2 only)",
+			func(o *Options) *bool { return &o.Obj })),
+	flagOpt("", "--doc", "Generate the documentation of the top object",
+		func(o *Options) *bool { return &o.Doc }),
+	flagOpt("", "--archive", "Generate a zip archive (.zip) of every file the compilation read",
+		func(o *Options) *bool { return &o.Archive }),
 	listOpt("-D", "--Define", "symbol", "Define (add) preprocessor symbol(s)", nil,
 		func(o *Options) *[]string { return &o.Define }),
-	listOpt("-U", "--Undefine", "symbol", "Undefine (remove) preprocessor symbol(s)", nil,
-		func(o *Options) *[]string { return &o.Undefine }),
+	refusedOn(P1, "P1 has no #pragma exportdef for it to block",
+		listOpt("-U", "--Undefine", "symbol", "Undefine (remove) preprocessor symbol(s) (P2 only)", nil,
+			func(o *Options) *[]string { return &o.Undefine })),
 	listOpt("-I", "--Include", "dir", "Add preprocessor include directories", nil,
 		func(o *Options) *[]string { return &o.Include }),
+	flagOpt("", "--no-preprocess", "Compile the source as written, without preprocessing",
+		func(o *Options) *bool { return &o.NoPreprocess }),
+	refusedOn(P2, "on P2 it arrives with dead-code removal",
+		flagOpt("-u", "--unused", "Remove unused methods (P1 only)",
+			func(o *Options) *bool { return &o.Unused })),
 	flagOpt("-C", "--cache", "Enable object compilation cache",
 		func(o *Options) *bool { return &o.Cache }),
 	valueOpt("", "--cache-dir", "dir", "Set object cache directory (default: .pnut-fusion-cache in current directory)",
@@ -110,16 +205,83 @@ var table = []option{
 		func(o *Options) *bool { return &o.CacheClear }),
 	flagOpt("", "--cache-verify", "Prove the cache is honest: also compile without it and fail if the results differ (implies --cache)",
 		func(o *Options) *bool { return &o.CacheVerify }),
-	listOpt("", "--log", "objectName", "objectName",
-		[]string{"all", "outline", "compiler", "elementizer", "parser", "distiller", "preproc", "resolver"},
-		func(o *Options) *[]string { return &o.Log }),
-	listOpt("", "--regression", "testName", "testName",
-		[]string{"resolver", "preproc"},
-		func(o *Options) *[]string { return &o.Regression }),
-	listOpt("", "--pass", "passName", "Stop after passName",
-		[]string{"preprocess", "elementize", "con-block"},
-		func(o *Options) *[]string { return &o.Pass }),
+	refusedOn(P1, "it traces the P2 compiler",
+		listOpt("", "--log", "objectName", "objectName",
+			[]string{"all", "outline", "compiler", "elementizer", "parser", "distiller", "preproc", "resolver"},
+			func(o *Options) *[]string { return &o.Log })),
+	refusedOn(P1, "it reports on the P2 compiler",
+		listOpt("", "--regression", "testName", "testName",
+			[]string{"resolver", "preproc"},
+			func(o *Options) *[]string { return &o.Regression })),
+	refusedOn(P1, "it stops the P2 compiler",
+		listOpt("", "--pass", "passName", "Stop after passName",
+			[]string{"preprocess", "elementize", "con-block"},
+			func(o *Options) *[]string { return &o.Pass })),
 	{short: "-h", long: "--help", kind: helpKind, desc: "display help for command"},
+}
+
+// given reports whether the option holds something other than its zero
+// value in o.
+func (opt *option) given(o *Options) bool {
+	if opt.get == nil {
+		return false
+	}
+	switch v := opt.get(o).(type) {
+	case bool:
+		return v
+	case string:
+		return v != ""
+	case []string:
+		return len(v) > 0
+	}
+	return false
+}
+
+// CheckFor returns the first option given in o, in table order, that a
+// compile for t cannot honour, as the error that refuses it: it names the
+// chip the option belongs to and why. It also refuses an EEPROM size that is
+// not a decimal number of bytes up to MaxEepromSize. It returns nil when t
+// takes every option given.
+func (o *Options) CheckFor(t Target) *UsageError {
+	for i := range table {
+		opt := &table[i]
+		if r := opt.refused; r != nil && r.on == t && opt.given(o) {
+			other := P1
+			if t == P1 {
+				other = P2
+			}
+			return &UsageError{Msg: fmt.Sprintf("option '%s' is for %s only: %s", opt.flags(), other, r.why)}
+		}
+	}
+	if t == P1 && o.EepromSize != "" {
+		if _, ok := ParseEepromSize(o.EepromSize); !ok {
+			return &UsageError{Msg: fmt.Sprintf("option '%s' argument '%s' is invalid. Allowed sizes are 0 to %d bytes.",
+				lookup("-M").flags(), o.EepromSize, MaxEepromSize)}
+		}
+	}
+	return nil
+}
+
+// ParseEepromSize reads an -M value: decimal digits only, at most
+// MaxEepromSize.
+func ParseEepromSize(s string) (int, bool) {
+	if s == "" || len(s) > len(strconv.Itoa(MaxEepromSize)) || strings.Trim(s, "0123456789") != "" {
+		return 0, false
+	}
+	n, err := strconv.Atoi(s)
+	if err != nil || n > MaxEepromSize {
+		return 0, false
+	}
+	return n, true
+}
+
+// EepromBytes is the EEPROM image size the options ask for:
+// DefaultEepromSize when no -M is given. The size must have passed CheckFor.
+func (o *Options) EepromBytes() int {
+	if n, ok := ParseEepromSize(o.EepromSize); ok {
+		return n
+	}
+	return DefaultEepromSize
 }
 
 func flagOpt(short, long, desc string, field func(*Options) *bool) option {
@@ -155,25 +317,9 @@ func (o *Options) Fields() []Field {
 	var fields []Field
 	for i := range table {
 		opt := &table[i]
-		if opt.get == nil {
-			continue
+		if opt.given(o) {
+			fields = append(fields, Field{Key: opt.key(), Value: opt.get(o)})
 		}
-		v := opt.get(o)
-		switch v := v.(type) {
-		case bool:
-			if !v {
-				continue
-			}
-		case string:
-			if v == "" {
-				continue
-			}
-		case []string:
-			if len(v) == 0 {
-				continue
-			}
-		}
-		fields = append(fields, Field{Key: opt.key(), Value: v})
 	}
 	return fields
 }

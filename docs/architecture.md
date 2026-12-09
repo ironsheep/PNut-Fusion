@@ -54,10 +54,15 @@ Status: **the design as built for release 0.1.0, which ships the P2 compiler; th
 ```
 cmd/pnut-fusion/            main: carries the version, calls cli.Run
 internal/
-  cli/                      pnut-ts-compatible command line; dispatches the compile, writes outputs,
-                            removes outputs after a failed build, reports in pnut-ts's channels
-    cmdline/                the option table, argument parsing (commander semantics), help and
-                            version text, suggestions for a mistyped option
+  cli/                      pnut-ts-compatible command line for both chips: takes out the target
+                            words (-p1, -p2, --openspin), chooses the target, dispatches the
+                            compile, writes outputs, removes outputs after a failed build,
+                            reports in pnut-ts's channels
+    cmdline/                the option table both chips read, argument parsing (commander
+                            semantics), the chip each option is refused on, help and version
+                            text, suggestions for a mistyped option
+    openspinargs/           OpenSpin's command line, for --openspin: its first-letter options,
+                            its second pass for -D, its usage text
   diag/                     the messages the compiler writes about a line of a file
   source/                   finds, reads and decodes the files of a compile; a Document keeps
                             the lines and the map back to file and line
@@ -71,7 +76,8 @@ internal/
   trace/                    the --log trace: lines per area, written as the compile goes
   regress/                  the golden-file regression harness for both targets, and the comparison with pnut-ts
     p1run/                  the rules a P1 run shares between harness and capture: golden names,
-                            OpenSpin arguments, per-run staging, the derived eeprom, the banner
+                            OpenSpin arguments and their unified translation, per-run staging,
+                            the derived eeprom, the banner
   p1corpus/                 the P1 corpus under testdata/p1: each area's MANIFEST (cases, inputs,
                             runs), the checks that hold an area to it, and path portability
   testkit/                  scaffolding shared by tests that drive the command
@@ -121,7 +127,7 @@ tools/
                             linked into OpenSpin's coverage build
 ```
 
-*Planned, not built:* `internal/p1/` (the P1 compiler, from OpenSpin, on the same seams: [§5](#5-the-p1-compiler)), `internal/dce/` (call graph, mark from the roots, the used set), and a top-level driver that picks the target from the file extension.
+*Planned, not built:* `internal/p1/` (the P1 compiler, from OpenSpin, on the same seams: [§5](#5-the-p1-compiler)), `internal/dce/` (call graph, mark from the roots, the used set). `internal/cli` already picks the target from the file extension or a target word; a P1 compile stops, after its command line is read and checked, until `internal/p1/` exists.
 
 ### The resolver package (`internal/p2/compile`)
 

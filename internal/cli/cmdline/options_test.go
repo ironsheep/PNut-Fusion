@@ -23,6 +23,55 @@ func TestFields(t *testing.T) {
 	}
 }
 
+// TestOneTableForBothChips checks the table both chips read: thirty options,
+// none of them a target word, and each refused on at most one chip, for a
+// reason.
+func TestOneTableForBothChips(t *testing.T) {
+	if n := len(Terms()); n != 30 {
+		t.Errorf("the table has %d options, want 30", n)
+	}
+	for _, word := range TargetWords() {
+		if lookup(word) != nil {
+			t.Errorf("the target word %s is an option of the table", word)
+		}
+	}
+	refused := map[Target][]string{}
+	for _, opt := range table {
+		if r := opt.refused; r != nil {
+			if r.why == "" {
+				t.Errorf("option %q is refused on %s with no reason", opt.flags(), r.on)
+			}
+			refused[r.on] = append(refused[r.on], opt.long)
+		}
+	}
+	want := map[Target][]string{
+		P1: {"--debug", "--obj", "--Undefine", "--log", "--regression", "--pass"},
+		P2: {"--eeprom-size", "--dat-only", "--unused"},
+	}
+	if !reflect.DeepEqual(refused, want) {
+		t.Errorf("refused options %v, want %v", refused, want)
+	}
+}
+
+// TestEepromSize checks the -M values a P1 compile takes.
+func TestEepromSize(t *testing.T) {
+	for _, tc := range []struct {
+		value string
+		size  int
+		ok    bool
+	}{
+		{"65536", 65536, true}, {"0", 0, true}, {"16777216", 16777216, true},
+		{"16777217", 0, false}, {"", 0, false}, {"-1", 0, false}, {"64k", 0, false}, {"000000000065536", 0, false},
+	} {
+		if size, ok := ParseEepromSize(tc.value); size != tc.size || ok != tc.ok {
+			t.Errorf("ParseEepromSize(%q) = %d, %v; want %d, %v", tc.value, size, ok, tc.size, tc.ok)
+		}
+	}
+	if got := (&Options{}).EepromBytes(); got != DefaultEepromSize {
+		t.Errorf("no -M gives %d, want %d", got, DefaultEepromSize)
+	}
+}
+
 // TestTableIsWellFormed checks the invariants the parser and help rely on:
 // no flag names two options, every option that takes a value names it, and
 // there is exactly one version row and one help row.

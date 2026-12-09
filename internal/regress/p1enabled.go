@@ -66,14 +66,7 @@ func (l p1Leg) class() P1Class {
 		fileExists(filepath.Join(l.area, l.c.Name, filepath.FromSlash(names.Errout))) {
 		return P1ClassError
 	}
-	var terms []p1corpus.Term
-	if l.run.Raw {
-		terms = p1run.ArgTerms(l.run.RawArgs)
-	} else {
-		for _, o := range l.run.Options {
-			terms = append(terms, o.Term)
-		}
-	}
+	terms := l.terms()
 	switch {
 	case slices.Contains(terms, p1corpus.Unused):
 		return P1ClassUnused

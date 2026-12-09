@@ -14,7 +14,7 @@ A Parallax Propeller 2 (P2 or P2X8C4M64P) Spin2/PASM2 compiler written in Go, bu
 
 PNut-Fusion compiles Spin2 and PASM2 for the P2 as one native executable for Windows, macOS and Linux. It reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. There is nothing to install beside it: no Node, no runtime.
 
-**This is the first release (0.1.0), and it is a P2 compiler only.** Propeller 1 (Spin1/PASM1) compilation is planned and is not part of this release; the repository already holds the P1 regression corpus it will be certified against, for contributors. The same goes for removing unused code from the output: planned, not part of this release. the same goes for removing unused code from the output. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
+**This is the first release (0.1.0), and it is a P2 compiler only.** Propeller 1 (Spin1/PASM1) compilation is planned and is not part of this release; the repository already holds the P1 regression corpus it will be certified against, for contributors. The same goes for removing unused code from the output: planned, not part of this release. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
 
 ## Table of Contents
 
@@ -46,7 +46,7 @@ The features of this implementation are:
 
 - A full P2 compiler (equivalent to PNut on Windows) for all platforms, as one executable written in Go
 - Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against the PNut-TS 1.55.13 regression corpus of 893 golden cases
-- A command line tool with the same options as `pnut-ts`
+- A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). The P1 compiler itself is not in this build yet
 - A full featured light-weight [preprocessor](Preprocessor.md)
 - A persistent object cache that skips recompiling child objects whose inputs have not changed, including inputs further down the tree, such as an object your object uses, a file kept with `#include`, or a file embedded with `DAT ... FILE`. A warm cached build always equals a cold one
 - `--cache-verify` proves a cached build is honest: it compiles the project a second time without the cache, in a separate process, and fails the build if the two results differ

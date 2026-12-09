@@ -54,7 +54,8 @@ func p1Argv(runner Runner, run p1corpus.Run) ([]string, error) {
 // corpus's REFERENCE names and is sent every run. PNut-Fusion's binary must
 // report the version the build stamped into it and is sent the runs whose area
 // is in P1EnabledAreas and whose class is in P1EnabledClasses, each with
-// --openspin first; the others are counted as held back. With p1CompilerEnv
+// --openspin first; the others are counted as held back. The same runs are
+// then sent again on the unified command line (runP1Unified). With p1CompilerEnv
 // unset and PNUT_FUSION_REGRESS set, the in-process compiler is judged the
 // same way.
 func TestP1(t *testing.T) {
@@ -75,6 +76,7 @@ func TestP1(t *testing.T) {
 		requireOwnVersion(t, runner)
 	}
 	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), os.Stdout)
+	runP1Unified(t, runner, root, P1Suites, enabledP1Gate(), os.Stdout)
 }
 
 // p1Compiler returns the compiler TestP1 judges: the one p1CompilerEnv names,
@@ -269,6 +271,9 @@ func (l p1Leg) judge(t testing.TB, runner Runner) []string {
 		return j.problems
 	}
 	j.names, j.work, j.result = names, work, runner.Run(work, args)
+	if isOwn(runner) {
+		j.result.Stderr = p1run.OwnStderr(j.result.Stderr)
+	}
 	if l.mode == p1OutcomeAndBinary {
 		j.compareOutcome()
 		return j.problems

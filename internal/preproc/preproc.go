@@ -53,6 +53,10 @@ type Env struct {
 	Defines, Exported, Undefines []string
 	// IncludeDirs are the -I folders, absolute and existing.
 	IncludeDirs []string
+	// AsWritten turns the directives off: a line that begins with "#" is
+	// source like any other, and no symbol is substituted. Comments are read
+	// as always, and a header comment still selects the Spin2 version.
+	AsWritten bool
 
 	// Trace, when set, is told which files are preprocessed and where each
 	// #include is found. It only reports: the result does not depend on it.

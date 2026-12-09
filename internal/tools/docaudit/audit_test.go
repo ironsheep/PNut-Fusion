@@ -368,6 +368,10 @@ func TestUnknownOptionsReadsWordsAsCommanderDoes(t *testing.T) {
 		{"-lq x.spin2", 1},
 		{"--output=a --nope x", 1},
 		{"-d # -x is only a comment", 0},
+		{"-p1 -d x -p2", 0},
+		{"--openspin -e -M65536 x.spin", 0},
+		{"-x --openspin -e", 1},
+		{"-p12 x", 1},
 	}
 	for _, tt := range tests {
 		if got := unknownOptions(tt.args, known); len(got) != tt.want {

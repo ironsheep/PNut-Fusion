@@ -17,9 +17,13 @@ A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
 On this Page:
 
 - [Usage](#usage) - every option, as `--help` shows it
+- [Choosing the chip](#choosing-the-chip) - `.spin` is P1, `.spin2` is P2, and `-p1`, `-p2`, `--openspin`
+- [Options on each chip](#options-on-each-chip) - what each option does on P1 and on P2, and which are refused
+- [OpenSpin's command line](#openspins-command-line) - `--openspin`, and where it differs from OpenSpin
 - [Version](#version) - what `-V` prints
 - [Where PNut-Fusion differs from pnut-ts](#where-pnut-fusion-differs-from-pnut-ts) - every deliberate difference, measured on both compilers
   - [How it presents itself](#how-it-presents-itself) - the program name, help, cache folder, verbose lines
+  - [Options pnut-ts does not have](#options-pnut-ts-does-not-have) - the P1 options, the reports and the target words
   - [Options that differ](#options-that-differ) - `--regression` and `--log`
   - [Failed builds](#failed-builds) - what a build that fails prints, and leaves
   - [Where pnut-ts 1.55.13 has a defect](#where-pnut-ts-15513-has-a-defect) - four places we behave correctly instead
@@ -34,30 +38,48 @@ Additional pages:
 
 ## Usage
 
-PNut-Fusion takes the same 22 options as PNut-TS 1.55.13, and reads them the same way, apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts). `-h` or `--help` shows them all (this is the help of v0.1.0):
+PNut-Fusion reads one command line for both chips. It takes 30 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), and eight more for the P1 images and the new reports. `-h` or `--help` shows them all (this is the help of v0.2.0):
 
 ```text
 
 pnut-fusion: Usage: pnut-fusion [options] filename
 
-Propeller Spin2 compiler - v0.1.0
+Propeller Spin/PASM and Spin2/PASM2 compiler - v0.2.0
 
 Options:
   -V, --version               Output the version number
-  -d, --debug                 Compile with DEBUG
+  -d, --debug                 Compile with DEBUG (P2 only)
   -l, --list                  Generate listing files (.lst) from compilation
+  --list-verbose              Generate annotated listing files (.lst) from
+                              compilation (implies --list)
   -m, --map                   Generate memory map file (.map) from compilation
+  -t, --tree                  Output the object tree of the compilation
   -v, --verbose               Output verbose messages
-  -a, --altbin                Use alternate .binary name vs. .bin
+  -a, --altbin                Use alternate .binary name vs. .bin (P1 always
+                              writes .binary)
   -o, --output <name>         Specify output file basename
-  -i, --intermediate          Generate *__pre.spin2 after preprocessing
+  -i, --intermediate          Generate *__pre.spin2 (P1: *__pre.spin) after
+                              preprocessing
   -q, --quiet                 Quiet mode (suppress banner and non-error text)
   -F, --flashfile             Generate FLASH image file (.flash) suitable for
-                              writing to flash chip
-  -O, --obj                   Generate object files (.obj) from compilation
+                              writing to flash chip (P1: EEPROM image file
+                              (.eeprom))
+  -M, --eeprom-size <bytes>   EEPROM image size for --flashfile (P1 only;
+                              default 32768, up to 16777216)
+  --dat-only                  Generate the DAT sections only (.dat) in place of
+                              the binary (P1 only)
+  -O, --obj                   Generate object files (.obj) from compilation (P2
+                              only)
+  --doc                       Generate the documentation of the top object
+  --archive                   Generate a zip archive (.zip) of every file the
+                              compilation read
   -D, --Define <symbol...>    Define (add) preprocessor symbol(s)
-  -U, --Undefine <symbol...>  Undefine (remove) preprocessor symbol(s)
+  -U, --Undefine <symbol...>  Undefine (remove) preprocessor symbol(s) (P2
+                              only)
   -I, --Include <dir...>      Add preprocessor include directories
+  --no-preprocess             Compile the source as written, without
+                              preprocessing
+  -u, --unused                Remove unused methods (P1 only)
   -C, --cache                 Enable object compilation cache
   --cache-dir <dir>           Set object cache directory (default:
                               .pnut-fusion-cache in current directory)
@@ -73,13 +95,99 @@ Options:
                               "elementize", "con-block")
   -h, --help                  display help for command
 
+Target (a .spin file is compiled for P1, a .spin2 file for P2; these words,
+anywhere in the command line, choose instead):
+  -p1                         Compile for P1 (Spin/PASM), whatever the file's
+                              extension
+  -p2                         Compile for P2 (Spin2/PASM2), whatever the file's
+                              extension
+  --openspin                  Compile for P1, reading every other argument as
+                              OpenSpin does (--openspin -h lists them)
+
       Example:
          $ pnut-fusion my-top-level.spin2         # compile leaving .bin file
          $ pnut-fusion -l my-top-level.spin2      # compile file leaving .bin and .lst files
+         $ pnut-fusion my-top-level.spin          # compile for P1 leaving .binary file
          
 ```
 
 The help is always laid out for 80 columns, whatever the width of your terminal, so it reads the same on screen, in a pipe and in a log.
+
+**NOTE:** *This build reads and checks the whole command line for P1, but it does not compile P1 yet: a P1 compile stops with* `ERROR- P1 (Spin/PASM) compilation is not in this build yet` *and exit code 1. `--list-verbose`, `-t`, `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
+
+## Choosing the chip
+
+A file ending in `.spin` is compiled for the P1 and a file ending in `.spin2` for the P2, whatever the case of the extension. Three words choose instead:
+
+| Word | What it does |
+| --- | --- |
+| `-p1` | compile for P1, whatever the file's extension |
+| `-p2` | compile for P2, whatever the file's extension: `-p2 x.spin` compiles **x.spin** as Spin2 |
+| `--openspin` | compile for P1, and read every other word as OpenSpin does ([below](#openspins-command-line)) |
+
+The three words are taken out of the command line before any option is read, wherever they stand, so none of them is ever taken as an option's value: `-D X -p1 top.spin2` defines `X` and compiles **top.spin2** for P1. `-p1` with `-p2`, and `--openspin` with `-p2`, are refused.
+
+A name with no extension is looked for as `name.spin` and as `name.spin2`. When only one of them exists, that file is compiled, for its chip. When both exist, the command is refused and the message names both files and the word that picks each:
+
+```text
+pnut-fusion: error: [top] could be [top.spin] or [top.spin2]; give -p1 to compile [top.spin] or -p2 to compile [top.spin2]
+```
+
+With `-p1` or `-p2` the name takes that chip's extension. When no file decides, because none is named or its extension is another one (`top.txt`), the target is P2, exactly as in v0.1.0.
+
+## Options on each chip
+
+Each option means the same thing on both chips. An option that one chip cannot honour is refused on that chip, before anything is printed, with a message that names the chip the option belongs to, and exit code 1:
+
+```text
+pnut-fusion: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
+```
+
+| Option | P2 | P1 |
+| --- | --- | --- |
+| `-h`, `-V`, `-q`, `-v`, `-o`, `-I`, `-C` and the other cache options | as in pnut-ts | the same |
+| `-D` | a presence-only symbol; `NAME=value` is refused | the same; the symbol is defined with the value 1, as OpenSpin defines it |
+| `-U` | blocks a `#pragma exportdef` | refused: P1 has no `#pragma exportdef` |
+| `-i` | writes the preprocessed source as `name__pre.spin2` | writes it as `name__pre.spin` |
+| `-l`, `-m` | the listing and the memory map | the same files, for the P1 program |
+| `--list-verbose`, `-t, --tree`, `--doc`, `--archive` | the annotated listing, the object tree, the documentation, the project zip | the same |
+| `-F` | the `.flash` file beside the `.bin` | the `.eeprom` file beside the `.binary`, `-M` bytes long |
+| `-M, --eeprom-size` | refused | the size of the EEPROM image: 32768 bytes unless you give it, at most 16777216 |
+| `--dat-only` | refused | writes `name.dat`, holding only the DAT sections, in place of the `.binary` |
+| `--no-preprocess` | compiles the source as written: a `#` line is a line of source | the preprocessor is off, as with OpenSpin's `-p` |
+| `-u, --unused` | refused: on P2 it arrives with dead-code removal | removes unused methods, as OpenSpin's `-u` does |
+| `-d` | compiles with DEBUG | refused |
+| `-a` | names the binary `.binary` | accepted, with no effect: the P1 image is always `.binary` |
+| `-O` | writes the `.obj` files | refused: no P1 object file format is defined |
+| `--log`, `--pass`, `--regression` | [as described below](#options-that-differ) | refused: they look inside the P2 compiler |
+
+A P1 compile prints what a P2 compile prints: the same banner, the same `Wrote` and verbose lines, the same exit codes, on the same streams. Its output files are named by the same rules (`-o` is described [below](#how-it-presents-itself)). A P1 error is reported in the form of a P2 error, on standard error, followed by what OpenSpin tells about it, so a tool that reads P2 errors reads P1 errors too:
+
+```text
+top.spin:12:error:Expected "," or ")"
+    Column: 13
+    Line: x := foo(1 2
+    Offending Item: 2
+```
+
+An error at the end of the file shows `Line: End Of File` and no offending item. An error that has no place in the file is its first line alone, at line 1.
+
+## OpenSpin's command line
+
+`--openspin` compiles for P1 and reads every other word exactly as OpenSpin 1.00.81 reads its command line: an option is named by its first letter, `-I`, `-L`, `-M`, `-o` and `-D` take their value attached or as the next word, `-t`, `-f` and `-s` imply `-q`, a `-D` after `-p` is refused, and any mistake prints the usage text and exits with 1. The messages, the files written and the exit codes are OpenSpin's. `pnut-fusion --openspin -h` prints the usage text.
+
+It differs from OpenSpin in these ways:
+
+- The program is named pnut-fusion, in the banner and in the usage text:
+
+  ```text
+  Propeller Spin/PASM Compiler 'pnut-fusion' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
+  Version 0.2.0 Compiled on 2026-12-09
+  ```
+
+- `-p1` and `-p2` are taken out first, so they are not OpenSpin's `-p`. A bare `-p`, and every other word that starts with `-p`, is still OpenSpin's `-p`, which turns the preprocessor off.
+- The object cache options `-C`, `--cache`, `--cache-dir`, `--cache-clear` and `--cache-verify` are accepted, as whole words.
+- A name with no extension that does not exist is its `.spin` file when there is one, so `pnut-fusion --openspin top` compiles **top.spin**.
 
 ## Version
 
@@ -91,9 +199,9 @@ pnut-fusion v0.1.0 (Spin2 v41–v55)
 
 A local build reports what `git describe` says instead of a release number. A release build carries the number of its tag.
 
-If your source names a Spin2 version with `{Spin2_vNN}`, the compiler accepts the versions in that range.
+If your source names a Spin2 version with `{Spin2_vNN}`, the compiler accepts the versions in that range. The line names no Spin range: Spin, the P1 language, has no version numbers to select.
 
-**NOTE:** *A variadic option (`-D`, `-U`, `-I`, `--log`, `--regression` and `--pass`) takes every word after it as a value, your source file's name included. Write the source file first, or put `--` before it. Both compilers read it this way.*
+**NOTE:** *A variadic option (`-D`, `-U`, `-I`, `--log`, `--regression` and `--pass`) takes every word after it as a value, your source file's name included. Write the source file first, or put `--` before it. Both compilers read it this way. `-p1`, `-p2` and `--openspin` are the exception: they are never taken as a value.*
 
 ## Where PNut-Fusion differs from pnut-ts
 
@@ -105,6 +213,7 @@ PNut-Fusion is built to give the same output as `pnut-ts`. These are the places 
 | --- | --- | --- |
 | Program name | `PNut-TS` and `pnut-ts` | `pnut-fusion`, on every line the command writes about itself |
 | Help layout | the usage line is `PNut-TS: Usage: pnut-ts [options] filename` | the usage line is `pnut-fusion: Usage: pnut-fusion [options] filename`, after a blank line, and the text is always laid out for 80 columns, whatever your terminal's width |
+| Help text | `Propeller Spin2 compiler`, the pnut-ts options, two examples | `Propeller Spin/PASM and Spin2/PASM2 compiler`, the 30 options, the chip that `-d`, `-a`, `-i`, `-F`, `-O` and `-U` belong to or what they do on P1, the target words, and a P1 example |
 | `-o, --output` help text | `Specify output filename` | `Specify output file basename` (the option itself behaves the same) |
 | Cache folder | `.pnut-cache` in the current directory | `.pnut-fusion-cache` in the current directory, so the two compilers do not share a cache |
 | Banner | `(c) 2024-2026 Iron Sheep Productions, LLC., Parallax Inc.` | `(c) 2026 Iron Sheep Productions, LLC, Parallax Inc.` |
@@ -139,6 +248,15 @@ pnut-fusion: ERROR- Output file [Ok.SPIN2] would overwrite the source
 ```
 
 `pnut-ts` refuses the same builds with the same message, behind its own program name.
+
+### Options pnut-ts does not have
+
+`pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds eight options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess` and `-u, --unused`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Given any of them, `pnut-ts` stops with `error: unknown option`.
+
+`-M`, `--dat-only` and `-u` are refused on P2, and `--no-preprocess` on P2 compiles the source as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
+
+- a file ending in `.spin`, which `pnut-ts` refuses as not a `.spin2` file, is compiled for P1;
+- a name with no extension is compiled for P1 when only `name.spin` exists, which `pnut-ts` reports as a file that does not exist, and is refused when `name.spin` and `name.spin2` both exist, where `pnut-ts` compiles `name.spin2`.
 
 ### Options that differ
 

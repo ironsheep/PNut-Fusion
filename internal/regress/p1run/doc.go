@@ -4,7 +4,10 @@
 //
 //   - which golden files hold a manifest run's expected output (NamesOf),
 //     and which image a raw run's arguments make OpenSpin write;
-//   - how a run is written on OpenSpin's command line (OpenSpinArgs);
+//   - how a run is written on OpenSpin's command line (OpenSpinArgs), and on
+//     PNut-Fusion's unified command line (UnifiedArgs, UnifiedOutputs);
+//   - how PNut-Fusion's stderr under --openspin, whose usage text names
+//     PNut-Fusion, is read against OpenSpin's (OwnStderr);
 //   - how a run's inputs are staged outside the corpus, generated inputs and
 //     the other spellings an ALIASES file names included (Stage);
 //   - how OpenSpin's banner, which carries its build time, is kept out of

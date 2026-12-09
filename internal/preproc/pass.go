@@ -208,7 +208,7 @@ func (p *pass) preprocess() error {
 			ls.cur = blankOpen(ls.cur, u, ls.scan)
 		case startsTick(ls.cur):
 			p.recordComment(ls.cur, idx)
-		case startsHash(ls.cur):
+		case startsHash(ls.cur) && !p.r.env.AsWritten:
 			p.gathering = false
 			if err := p.directive(&ls, idx); err != nil {
 				return err
@@ -287,7 +287,7 @@ func blankOpen(cur string, u []uint16, scan lineScan) string {
 // a directive or a comment. A line that changes is written twice: as a comment
 // holding what the author wrote, then as it became.
 func (p *pass) emitLine(ls *lineState, idx int) {
-	skipSubst := p.replace != "" || isDirective(ls.cur) || startsTick(ls.cur)
+	skipSubst := p.replace != "" || isDirective(ls.cur) || startsTick(ls.cur) || p.r.env.AsWritten
 	line := ls.cur
 	if p.replace != "" {
 		line = p.replace

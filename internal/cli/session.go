@@ -39,8 +39,10 @@ type session struct {
 	args    []string // as given, for the echo line
 	opts    cmdline.Options
 	report  *reporter
-	paths   jsstr.Flavor // how output names are formed
-	workDir string       // absolute
+	paths   jsstr.Flavor   // how output names are formed
+	workDir string         // absolute
+	target  cmdline.Target // the chip the build is for
+	forced  bool           // a target word chose it
 
 	// The source as typed, and the names of its outputs, once the source
 	// has resolved to an existing .spin2 file; empty until then.
@@ -153,7 +155,7 @@ func (s *session) run() int {
 		}
 	}
 
-	chosen, named, ok := s.chooseSource()
+	chosen, named, ok := chooseSource(o)
 	if !ok {
 		s.report.error(errMoreThanOne)
 		return 1
@@ -173,34 +175,42 @@ func (s *session) run() int {
 	s.undefines = s.symbols("-U", "* Undef", o.Undefine, chosen, named)
 
 	// A .json file is never a source; a name with no extension is the
-	// .spin2 file of that name when there is one.
+	// source file of that name, for the target, when there is one.
 	haveFile := named && filename != "" && !strings.HasSuffix(filename, ".json")
-	if haveFile && s.paths.Ext(filename) == "" && s.exists(filename+".spin2") {
-		s.report.verboseLine("Resolved [" + filename + "] to [" + filename + ".spin2]")
-		filename += ".spin2"
+	ext := sourceExtension(s.target)
+	if haveFile && s.paths.Ext(filename) == "" && s.exists(filename+ext) {
+		s.report.verboseLine("Resolved [" + filename + "] to [" + filename + ext + "]")
+		filename += ext
 	}
 
 	valid := false
 	switch {
 	case haveFile:
 		s.report.verboseLine("Working with file [" + filename + "]")
-		valid = s.exists(filename) && isSpin2(filename)
+		valid = s.exists(filename) && s.isSource(filename)
 		if !valid {
-			s.report.error("File [" + filename + "] does not exist or is not a .spin2 file!")
+			s.report.error("File [" + filename + "] does not exist or is not a " + ext + " file!")
 			s.abort = true
 			break
 		}
 		s.source = filename
-		s.outputs = nameOutputs(s.paths, filename, o)
-		if clash, found := s.outputs.overwrites(filename, s.resolve); found {
+		outputs := nameOutputs(s.paths, filename, o, s.target)
+		if clash, found := outputs.overwrites(filename, s.resolve); found {
 			// A name given with -o is shown as it was typed.
-			if clash == s.outputs.binary && o.Output != "" {
+			if clash == outputs.binary && o.Output != "" {
 				clash = o.Output
 			}
 			s.report.error("Output file [" + clash + "] would overwrite the source")
 			s.abort = true
 			break
 		}
+		if s.target == cmdline.P1 {
+			if s.abort {
+				break
+			}
+			return p1Unavailable(s.env.Stderr, "\r\n")
+		}
+		s.outputs = outputs
 		// A source that fails to preprocess has told its author why, so the
 		// run ends with nothing more said.
 		if !s.preprocess() {
@@ -252,17 +262,16 @@ func (s *session) run() int {
 	return 0
 }
 
-// chooseSource picks the source file from the arguments. named reports
-// whether there is one at all (it may be the empty string); ok is false
-// when more than one was given.
+// chooseSource picks the source file from the parsed arguments o. named
+// reports whether there is one at all (it may be the empty string); ok is
+// false when more than one was given.
 //
 // The first operand is the source, unless a later one names a Spin file.
 // With no operand, the source may have been taken as one more value of a
 // list option (-D SYM file.spin2), so the -D, -U and -I values are
-// searched for a name ending in .spin2. No other option's value is
+// searched for a name ending in .spin2 or .spin. No other option's value is
 // searched: the value of -o is never taken for the source.
-func (s *session) chooseSource() (filename string, named, ok bool) {
-	o := &s.opts
+func chooseSource(o *cmdline.Options) (filename string, named, ok bool) {
 	nonEmpty := 0
 	for _, a := range o.Operands {
 		if a != "" {
@@ -285,7 +294,7 @@ func (s *session) chooseSource() (filename string, named, ok bool) {
 	}
 	for _, values := range [][]string{o.Define, o.Undefine, o.Include} {
 		for _, v := range values {
-			if !isSpin2(v) {
+			if _, spin := spinTarget(v); !spin {
 				continue
 			}
 			if named {
@@ -613,10 +622,19 @@ func (s *session) diagnostic(err error) diag.Diagnostic {
 // exists reports whether name, relative to the working directory, is an
 // existing file or folder.
 func (s *session) exists(name string) bool {
+	return existsIn(s.workDir, name)
+}
+
+// existsIn reports whether name, relative to the folder dir when it is not
+// absolute, is an existing file or folder.
+func existsIn(dir, name string) bool {
 	if name == "" {
 		return false
 	}
-	_, err := os.Stat(s.resolve(name))
+	if !filepath.IsAbs(name) {
+		name = filepath.Join(dir, name)
+	}
+	_, err := os.Stat(name)
 	return err == nil
 }
 
@@ -632,9 +650,12 @@ func isSymbolName(s string) bool {
 	return s != ""
 }
 
-// isSpin2 reports whether name ends in .spin2, in any case.
-func isSpin2(name string) bool {
-	return strings.HasSuffix(strings.ToLower(name), ".spin2")
+// isSource reports whether name is a source file of the session's target by
+// its extension, in any case. A target a target word chose also takes the
+// other chip's extension: -p2 compiles x.spin as Spin2.
+func (s *session) isSource(name string) bool {
+	t, spin := spinTarget(name)
+	return spin && (t == s.target || s.forced)
 }
 
 // buildDate is the banner's build date: the day, in UTC, the source was

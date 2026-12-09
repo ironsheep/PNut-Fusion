@@ -18,22 +18,27 @@ import (
 type outputFiles struct {
 	listing string // .lst; every other name derives from it
 	mapFile string // .map
-	flash   string // .flash
+	flash   string // .flash; for P1 the EEPROM image, .eeprom
 	object  string // .obj
-	binary  string // .bin, .binary with -a, or the -o name
+	binary  string // .bin, .binary with -a, or the -o name; for P1 .binary, or .dat with --dat-only
 }
 
-// nameOutputs names the outputs of building source. Each name is the
-// listing name with its extension replaced; -o names the binary instead,
+// nameOutputs names the outputs of building source for target. Each name is
+// the listing name with its extension replaced; -o names the binary instead,
 // relative to the listing's folder unless it is absolute.
 //
 // Only the extension of the last path element is replaced, whatever its
 // case, so an upper-case "OK.SPIN2" gives "OK.lst" rather than itself, and
 // a folder named "x.spin2dir" is left alone.
-func nameOutputs(paths jsstr.Flavor, source string, opts *cmdline.Options) outputFiles {
+func nameOutputs(paths jsstr.Flavor, source string, opts *cmdline.Options, target cmdline.Target) outputFiles {
 	listing := withExtension(paths, source, ".lst")
-	suffix := ".bin"
-	if opts.AltBin {
+	suffix, flash := ".bin", ".flash"
+	switch {
+	case target == cmdline.P1 && opts.DatOnly:
+		suffix, flash = ".dat", ".eeprom"
+	case target == cmdline.P1:
+		suffix, flash = ".binary", ".eeprom"
+	case opts.AltBin:
 		suffix = ".binary"
 	}
 	binary := withExtension(paths, listing, suffix)
@@ -46,7 +51,7 @@ func nameOutputs(paths jsstr.Flavor, source string, opts *cmdline.Options) outpu
 	return outputFiles{
 		listing: listing,
 		mapFile: withExtension(paths, listing, ".map"),
-		flash:   withExtension(paths, listing, ".flash"),
+		flash:   withExtension(paths, listing, flash),
 		object:  withExtension(paths, listing, ".obj"),
 		binary:  binary,
 	}

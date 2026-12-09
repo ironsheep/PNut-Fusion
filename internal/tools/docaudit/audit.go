@@ -7,6 +7,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 )
 
 // Finding classes.
@@ -338,7 +340,9 @@ func optionSet(terms []string) options {
 // unknownOptions returns the option words of a quoted command's arguments
 // that no row of the table has. A word after "--" is a file, a "-abc" word is
 // read as commander reads it (flags, then a value-taking option takes the
-// rest), and "#" starts a comment.
+// rest), and "#" starts a comment. The words that choose the target are not
+// options but are known, and the words after --openspin are OpenSpin's
+// command line, which the table does not describe.
 func unknownOptions(args string, o options) []string {
 	if i := strings.Index(args, " #"); i >= 0 {
 		args = args[:i]
@@ -346,8 +350,9 @@ func unknownOptions(args string, o options) []string {
 	var bad []string
 	for _, w := range strings.Fields(args) {
 		switch {
-		case w == "--":
+		case w == "--" || w == cmdline.OpenSpinWord:
 			return bad
+		case w == cmdline.P1Word || w == cmdline.P2Word:
 		case strings.HasPrefix(w, "--"):
 			name, _, _ := strings.Cut(w, "=")
 			if !o.long[name] {
