@@ -1,0 +1,49 @@
+package token_test
+
+import (
+	"bytes"
+	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// The inputs are written as UTF-8 bytes; the comments name the characters.
+func TestFromUTF8(t *testing.T) {
+	for _, tc := range []struct {
+		name, in string
+		want     []byte
+	}{
+		{"line ends", "a\nb\r\nc\rd\n\n", []byte("a\rb\rc\rd\r\r")},
+		// U+FEFF, the byte order mark, anywhere.
+		{"byte order marks", "\xEF\xBB\xBFa\n\xEF\xBB\xBF\nb", []byte("a\r\rb")},
+		{"mark before a line feed", "\r\xEF\xBB\xBF\n", []byte("\r\r")},
+		// U+00E9, U+00FF, U+00A4.
+		{"Latin-1 letters", "caf\xC3\xA9 \xC3\xBF \xC2\xA4", []byte("caf\xE9 \xFF \xFF")},
+		// U+2022, U+2023, U+2190, U+2192, U+2191, U+2193, U+20AC, U+221A,
+		// U+2248, U+0394, U+03A3, U+03A9, U+03C0, U+25B6, U+25C0, U+221E.
+		{"font symbols", "\xE2\x80\xA2\xE2\x80\xA3\xE2\x86\x90\xE2\x86\x92\xE2\x86\x91\xE2\x86\x93\xE2\x82\xAC\xE2\x88\x9A" +
+			"\xE2\x89\x88\xCE\x94\xCE\xA3\xCE\xA9\xCF\x80\xE2\x96\xB6\xE2\x97\x80\xE2\x88\x9E",
+			[]byte{0x0F, 0x0E, 0x02, 0x03, 0x04, 0x05, 0xA4, 0x15, 0x14, 0x10, 0x12, 0x13, 0x11, 0x07, 0x06, 0xFF}},
+		// U+2500, U+2502, U+253C, U+254B, U+2524, U+251C, U+2534, U+252C,
+		// U+252B, U+2523, U+253B, U+2533, U+2518, U+2514, U+2510, U+250C.
+		{"box drawing", "\xE2\x94\x80\xE2\x94\x82\xE2\x94\xBC\xE2\x95\x8B\xE2\x94\xA4\xE2\x94\x9C\xE2\x94\xB4\xE2\x94\xAC" +
+			"\xE2\x94\xAB\xE2\x94\xA3\xE2\x94\xBB\xE2\x94\xB3\xE2\x94\x98\xE2\x94\x94\xE2\x94\x90\xE2\x94\x8C",
+			[]byte{0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F}},
+		{"control characters", "\x00\x01\x08\t\x0B\x0C\x0E\x15\x16\x1F\x7F",
+			[]byte{0xFF, 0xFF, 0xFF, '\t', 0xFF, 0xFF, 0xFF, 0xFF, 0x16, 0x1F, 0x7F}},
+		// U+F016, U+F01F, U+F07F, U+F08F, U+F0A0.
+		{"private-use characters", "\xEF\x80\x96\xEF\x80\x9F\xEF\x81\xBF\xEF\x82\x8F\xEF\x82\xA0",
+			[]byte{0x16, 0x1F, 0x7F, 0x8F, 0xA0}},
+		// U+4E00, U+0100.
+		{"not in the font", "\xE4\xB8\x80\xC4\x80", []byte{0xFF, 0xFF}},
+		// U+1FEFF keeps its low 16 bits, a mark; U+10041 keeps "A".
+		{"long sequences", "\xF0\x9F\xBB\xBFx\xF0\x90\x81\x81", []byte{'x', 'A'}},
+		// A byte that cannot start a sequence is a character of two bytes.
+		{"stray continuation byte", "\x80xy", []byte{0x80, 'y'}},
+		{"cut short", "x\xE2\x80", []byte{'x', 0xFF}},
+	} {
+		if got := token.FromUTF8(tc.in); !bytes.Equal(got, tc.want) {
+			t.Errorf("%s: FromUTF8(%q) = % X, want % X", tc.name, tc.in, got, tc.want)
+		}
+	}
+}

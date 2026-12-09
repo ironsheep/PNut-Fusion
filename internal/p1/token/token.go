@@ -1,0 +1,151 @@
+// Package token turns the text of a Spin1 object into its elements, the
+// tokens every later stage of the compiler reads.
+//
+// The whole text is lexed at once, before any stage reads it, and the lexer
+// stops at the first lexical error. The element the error was found in is the
+// last token, and a stage that reads that far meets the error there. The first
+// stage reads the whole text, so a lexical error is reported before any error a
+// later stage would find, wherever that error is in the text; only an error the
+// first stage itself finds earlier in the text comes first.
+//
+// A stage that requires one particular element next, such as "(", ")", "]",
+// ",", "#", ":", ".", a method name or the end of a line, and meets the
+// lexical error there, reports its own text for that element (Expected end of
+// line, Expected ")", ...) in place of the lexical one, at the span of the
+// element the lexical error was found in (OpenSpin d1991aa
+// Elementizer.cpp:563-588).
+package token
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+)
+
+// Token is one element of the text: a name, a number, an operator, a
+// character of a string, the comma between two characters of a string, or the
+// end of a line or of the file.
+//
+// The embedded Entry says what the element is. A built-in name or operator
+// carries its built-in symbol. A name no built-in has is Undefined, with Name
+// its upper-cased text; the compiler looks it up among its own symbols. A
+// number is Con with its value, or ConFloat with its float32 bits; a character
+// of a string is Con with the character's byte; "$" alone is AsmOrg; the end of
+// a line or of the file is End. Name is empty for numbers, strings, "$" and
+// ends.
+type Token struct {
+	symbols.Entry
+
+	// Start and End are the element's bytes in the text, End exclusive: from
+	// its first byte after any blanks and comments before it, to the byte
+	// after its last. The comma between two characters of a string is empty,
+	// at the second character. The end of a line is its "\r"; the end of the
+	// file is empty, at the end of the text, unless a ' comment runs into it,
+	// when it is the comment.
+	Start, End int
+	// Pos is where Start is.
+	Pos Pos
+	// EOF marks the end of the file.
+	EOF bool
+}
+
+// Pos is a place in the text: its line, counted from 1, and its column,
+// counted from 1 with a tab moving to the next multiple of 8. The first byte
+// of the text is never counted, so every column on line 1 after its first is
+// one less than the column on any other line would be. The end of a line is
+// column 1.
+type Pos struct {
+	Line, Col int
+}
+
+// Error is the lexical error that stopped the lexer, and the bytes it blames.
+type Error struct {
+	Msg        errtext.Error
+	Start, End int
+	Pos        Pos
+}
+
+func (e *Error) Error() string { return string(e.Msg) }
+
+// File is a lexed text.
+type File struct {
+	// Name is the name of the object's file, which the compiler's messages
+	// show.
+	Name string
+	// Src is the text: Parallax's character set, one byte a character, with a
+	// "\r" ending each line. The text ends at its end or at its first NUL.
+	Src []byte
+	// Tokens are the elements in the order of the text. The last is the end of
+	// the file, or, when Err is set, the element the error was found in.
+	Tokens []Token
+	// Err is the lexical error that stopped the lexer, or nil.
+	Err *Error
+	// DocComments reports that a '' or {{ comment was read.
+	DocComments bool
+
+	// docs is the text of the '' and {{ comments read with each token, by
+	// token index.
+	docs map[int]string
+}
+
+// Doc returns the text of the doc comments read with token i, in the order
+// they were read: for a comment that starts with two apostrophes, every byte
+// after them up to and including the "\r" that ends it; for a {{ comment, every
+// byte between {{ and }} except a "\r" right after the {{ and a lone } inside.
+func (f *File) Doc(i int) string { return f.docs[i] }
+
+// Position returns where offset off of the text is.
+func (f *File) Position(off int) Pos { return newTracker(f.Src).at(off) }
+
+// LineBounds returns the bytes of the line offset off is in: from the byte
+// after the "\r" before it, or the start of the text, to the next "\r" or the
+// end of the text, exclusive.
+func (f *File) LineBounds(off int) (start, end int) {
+	for i := off - 1; i >= 0; i-- {
+		if f.Src[i] == '\r' {
+			start = i + 1
+			break
+		}
+	}
+	end = off
+	for end < len(f.Src) && f.Src[end] != '\r' && f.Src[end] != 0 {
+		end++
+	}
+	return start, end
+}
+
+// Cursor returns a cursor at the first token of f.
+func (f *File) Cursor() *Cursor { return &Cursor{f: f} }
+
+// Cursor reads the tokens of a File in order, and can step back.
+type Cursor struct {
+	f *File
+	i int // the number of tokens read
+}
+
+// Next returns the next token. At the end of the file it returns the end of
+// the file again each time it is called. At the element a lexical error was
+// found in it returns that element and the error, each time.
+func (c *Cursor) Next() (Token, error) {
+	last := len(c.f.Tokens) - 1
+	i := min(c.i, last)
+	c.i++
+	if i == last && c.f.Err != nil {
+		return c.f.Tokens[i], c.f.Err
+	}
+	return c.f.Tokens[i], nil
+}
+
+// Backup steps back over the token Next returned last, so Next returns it
+// again.
+func (c *Cursor) Backup() {
+	if c.i > 0 {
+		c.i--
+	}
+}
+
+// Mark returns the cursor's place, for Seek.
+func (c *Cursor) Mark() int { return c.i }
+
+// Seek puts the cursor back at a place Mark returned; Seek(0) is the start of
+// the file.
+func (c *Cursor) Seek(mark int) { c.i = mark }

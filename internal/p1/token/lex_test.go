@@ -1,0 +1,548 @@
+package token_test
+
+import (
+	"math"
+	"strings"
+	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// lex lexes s, written with "\n" line ends, as the compiler lexes it.
+func lex(s string) *token.File {
+	return token.Lex("top.spin", token.FromUTF8(s))
+}
+
+// elem is what a test checks of a token.
+type elem struct {
+	typ        symbols.Type
+	value      int32
+	name       string
+	start, end int
+}
+
+func elems(f *token.File) []elem {
+	var out []elem
+	for _, t := range f.Tokens {
+		out = append(out, elem{t.Type, t.Value, t.Name, t.Start, t.End})
+	}
+	return out
+}
+
+func checkElems(t *testing.T, src string, want []elem) {
+	t.Helper()
+	f := lex(src)
+	if f.Err != nil {
+		t.Fatalf("%q: error %v", src, f.Err)
+	}
+	got := elems(f)
+	if len(got) != len(want) {
+		t.Fatalf("%q: %d tokens %+v, want %d %+v", src, len(got), got, len(want), want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("%q token %d = %+v, want %+v", src, i, got[i], want[i])
+		}
+	}
+	if last := f.Tokens[len(f.Tokens)-1]; !last.EOF {
+		t.Errorf("%q: last token %+v is not the end of the file", src, last)
+	}
+}
+
+const (
+	und = symbols.Undefined
+	con = symbols.Con
+	end = symbols.End
+)
+
+func TestNames(t *testing.T) {
+	checkElems(t, "foo Bar_1 _x", []elem{
+		{und, 0, "FOO", 0, 3},
+		{und, 0, "BAR_1", 4, 9},
+		{und, 0, "_X", 10, 12},
+		{end, 0, "", 12, 12},
+	})
+	checkElems(t, "pub Waitcnt and", []elem{
+		{symbols.Block, symbols.BlockPub, "PUB", 0, 3},
+		{symbols.NoReturn, 0x63, "WAITCNT", 4, 11},
+		{symbols.Binary, 9, "AND", 12, 15},
+		{end, 0, "", 15, 15},
+	})
+	f := lex("waitcnt AND x")
+	if w := f.Tokens[0]; !w.Dual || !w.HasAsm() || w.Asm != 0x7E {
+		t.Errorf("WAITCNT = %+v, want a dual instruction with PASM 0x7E", w)
+	}
+	if a := f.Tokens[1]; !a.HasAsm() || a.Asm != 0x58 || a.Op != symbols.OpLogAnd {
+		t.Errorf("AND = %+v, want OpLogAnd with PASM 0x58", a)
+	}
+}
+
+func TestOperators(t *testing.T) {
+	checkElems(t, "a:=b<<2", []elem{
+		{und, 0, "A", 0, 1},
+		{symbols.Assign, 0, ":=", 1, 3},
+		{und, 0, "B", 3, 4},
+		{symbols.Binary, 1, "<<", 4, 6},
+		{con, 2, "", 6, 7},
+		{end, 0, "", 7, 7},
+	})
+	// The longest of two and one characters that is an operator, and a
+	// second character that is a blank is never part of one.
+	checkElems(t, "||x|<y< =", []elem{
+		{symbols.Unary, 0, "||", 0, 2},
+		{und, 0, "X", 2, 3},
+		{symbols.Unary, 0, "|<", 3, 5},
+		{und, 0, "Y", 5, 6},
+		{symbols.Binary, 7, "<", 6, 7},
+		{symbols.Equal, 0, "=", 8, 9},
+		{end, 0, "", 9, 9},
+	})
+	checkElems(t, "1..5 @@x ~~", []elem{
+		{con, 1, "", 0, 1},
+		{symbols.DotDot, 0, "..", 1, 3},
+		{con, 5, "", 3, 4},
+		{symbols.AtAt, 0, "@@", 5, 7},
+		{und, 0, "X", 7, 8},
+		{symbols.TilTil, 0, "~~", 9, 11},
+		{end, 0, "", 11, 11},
+	})
+	if f := lex("-"); f.Tokens[0].Op != symbols.OpSub || f.Tokens[0].Type != symbols.Binary {
+		t.Errorf("- = %+v, want the binary OpSub", f.Tokens[0])
+	}
+}
+
+func TestDollar(t *testing.T) {
+	// "$" with no hex digit after it is the PASM origin; "_" is not a digit.
+	checkElems(t, "$ $_1 $1F", []elem{
+		{symbols.AsmOrg, 0, "", 0, 1},
+		{symbols.AsmOrg, 0, "", 2, 3},
+		{und, 0, "_1", 3, 5},
+		{con, 0x1F, "", 6, 9},
+		{end, 0, "", 9, 9},
+	})
+}
+
+func TestStrings(t *testing.T) {
+	// A string is its characters with a comma between each two; the comma is
+	// empty, at the next character, and the last character's element takes
+	// the closing quote.
+	checkElems(t, `x "abc" "d"`, []elem{
+		{und, 0, "X", 0, 1},
+		{con, 'a', "", 2, 4},
+		{symbols.Comma, 0, "", 4, 4},
+		{con, 'b', "", 4, 5},
+		{symbols.Comma, 0, "", 5, 5},
+		{con, 'c', "", 5, 7},
+		{con, 'd', "", 8, 11},
+		{end, 0, "", 11, 11},
+	})
+	// There are no escapes, and a character above 127 is its byte.
+	checkElems(t, "\"\\\xC3\xA9\"", []elem{
+		{con, '\\', "", 0, 2},
+		{symbols.Comma, 0, "", 2, 2},
+		{con, 0xE9, "", 2, 4},
+		{end, 0, "", 4, 4},
+	})
+}
+
+func TestEnds(t *testing.T) {
+	checkElems(t, "a\n\nb", []elem{
+		{und, 0, "A", 0, 1},
+		{end, 0, "", 1, 2},
+		{end, 0, "", 2, 3},
+		{und, 0, "B", 3, 4},
+		{end, 0, "", 4, 4},
+	})
+	f := lex("a\nb")
+	if f.Tokens[1].EOF || !f.Tokens[3].EOF {
+		t.Errorf("EOF flags %v %v, want false true", f.Tokens[1].EOF, f.Tokens[3].EOF)
+	}
+	// A NUL ends the text.
+	f = token.Lex("top.spin", []byte("a\x00b"))
+	if len(f.Tokens) != 2 || !f.Tokens[1].EOF || f.Tokens[1].Start != 1 {
+		t.Errorf("text with a NUL: %+v", elems(f))
+	}
+}
+
+func TestComments(t *testing.T) {
+	checkElems(t, "a ' note\nb { x { y } z } c {{ } }} d", []elem{
+		{und, 0, "A", 0, 1},
+		{end, 0, "", 2, 9},
+		{und, 0, "B", 9, 10},
+		{und, 0, "C", 25, 26},
+		{und, 0, "D", 35, 36},
+		{end, 0, "", 36, 36},
+	})
+	// A ' comment that runs into the end of the file is the end of the file.
+	checkElems(t, "a 'x", []elem{
+		{und, 0, "A", 0, 1},
+		{end, 0, "", 2, 4},
+	})
+	// A brace comment that spans lines makes no end of line.
+	checkElems(t, "a{\n\n}b", []elem{
+		{und, 0, "A", 0, 1},
+		{und, 0, "B", 5, 6},
+		{end, 0, "", 6, 6},
+	})
+}
+
+func TestDocComments(t *testing.T) {
+	f := lex("a '' one\nb {{\ntwo } {x}\n}} c ' plain\nd {plain}")
+	if !f.DocComments {
+		t.Error("DocComments not set")
+	}
+	if got, want := f.Doc(1), " one\r"; got != want {
+		t.Errorf("Doc(1) = %q, want %q", got, want)
+	}
+	// The "\r" after {{ and the lone } are not kept; a { is.
+	if got, want := f.Doc(3), "two  {x\r"; got != want {
+		t.Errorf("Doc(3) = %q, want %q", got, want)
+	}
+	for _, i := range []int{0, 2, 4, 5} {
+		if got := f.Doc(i); got != "" {
+			t.Errorf("Doc(%d) = %q, want none", i, got)
+		}
+	}
+	if lex("a ' plain {x}").DocComments {
+		t.Error("DocComments set with no doc comment")
+	}
+}
+
+func TestSymbolLength(t *testing.T) {
+	for _, n := range []int{255, 256} {
+		name := strings.Repeat("a", n)
+		f := lex(name + " x")
+		if f.Err != nil || len(f.Tokens[0].Name) != n {
+			t.Errorf("name of %d characters: %+v, error %v", n, elems(f)[0], f.Err)
+		}
+	}
+	// The 257th character is an error, which blames the 257 characters and
+	// the byte after them.
+	f := lex(" " + strings.Repeat("b", 257) + " x")
+	if f.Err == nil || f.Err.Msg != errtext.SymbolTooLong {
+		t.Fatalf("name of 257 characters: error %v, want %q", f.Err, errtext.SymbolTooLong)
+	}
+	if f.Err.Start != 1 || f.Err.End != 1+258 {
+		t.Errorf("span %d..%d, want 1..259", f.Err.Start, f.Err.End)
+	}
+	// At the end of the text the span stops at the end.
+	f = lex(strings.Repeat("c", 257))
+	if f.Err == nil || f.Err.End != 257 {
+		t.Errorf("name of 257 characters at the end: %+v", f.Err)
+	}
+}
+
+func TestColumns(t *testing.T) {
+	f := lex("x\n  y\n\tz\n\t\tw\n \t v\nab\t\tq")
+	want := map[string]token.Pos{
+		"X": {Line: 1, Col: 1},
+		"Y": {Line: 2, Col: 3},
+		"Z": {Line: 3, Col: 9},
+		"W": {Line: 4, Col: 17},
+		"V": {Line: 5, Col: 10},
+		"Q": {Line: 6, Col: 17},
+	}
+	for _, tok := range f.Tokens {
+		if p, ok := want[tok.Name]; ok && tok.Pos != p {
+			t.Errorf("%s at %+v, want %+v", tok.Name, tok.Pos, p)
+		}
+		if tok.Type == end && !tok.EOF && tok.Pos.Col != 1 {
+			t.Errorf("end of line %d at column %d, want 1", tok.Pos.Line, tok.Pos.Col)
+		}
+	}
+}
+
+// On line 1 the first byte of the text is not counted, so every column after
+// it is one low, and a tab in that first byte moves nothing.
+func TestColumnsLine1(t *testing.T) {
+	for _, tc := range []struct {
+		src  string
+		want int
+	}{
+		{"x", 1},
+		{" x", 1},
+		{"  CON", 2},
+		{"\tx", 1},
+		{"\t\tx", 9},
+		{" \tx", 9},
+		{"ab x", 3},
+		{"\nx", 1},
+		{"\n  x", 3},
+	} {
+		f := lex(tc.src)
+		var got token.Pos
+		for _, tok := range f.Tokens {
+			if tok.Name == "X" || tok.Name == "CON" {
+				got = tok.Pos
+			}
+		}
+		if got.Col != tc.want {
+			t.Errorf("%q: column %d, want %d", tc.src, got.Col, tc.want)
+		}
+	}
+}
+
+func TestPositionAgreesWithTokens(t *testing.T) {
+	f := lex(" a\tb\n\t c  'x\n{\n}d \"ef\"\n\n  g {{\n}}h")
+	for i, tok := range f.Tokens {
+		if p := f.Position(tok.Start); p != tok.Pos {
+			t.Errorf("token %d: Position(%d) = %+v, token says %+v", i, tok.Start, p, tok.Pos)
+		}
+	}
+}
+
+func TestLineBounds(t *testing.T) {
+	f := lex("ab\ncd ef\n")
+	for _, tc := range []struct{ off, start, end int }{
+		{0, 0, 2}, {1, 0, 2}, {2, 0, 2}, {3, 3, 8}, {6, 3, 8}, {8, 3, 8}, {9, 9, 9},
+	} {
+		s, e := f.LineBounds(tc.off)
+		if s != tc.start || e != tc.end {
+			t.Errorf("LineBounds(%d) = %d, %d; want %d, %d", tc.off, s, e, tc.start, tc.end)
+		}
+	}
+}
+
+func TestLexicalErrors(t *testing.T) {
+	for _, tc := range []struct {
+		src        string
+		msg        errtext.Error
+		start, end int
+		typ        symbols.Type
+	}{
+		{"x `", errtext.UnrecognizedChar, 2, 3, und},
+		{"x \xC3\xA9", errtext.UnrecognizedChar, 2, 3, und},
+		{"x }", errtext.StrayClosingBrace, 2, 3, und},
+		{"x { {}", errtext.NoClosingBrace, 6, 6, und},
+		{"x {{ }", errtext.NoClosingDocBrace, 6, 6, und},
+		{`x ""`, errtext.EmptyString, 2, 4, und},
+		{"x \"\nab", errtext.NoClosingQuote, 2, 4, und},
+		{"x \"a\nb", errtext.NoClosingQuote, 4, 5, und},
+		{`x "`, errtext.NoClosingQuote, 2, 3, und},
+		{`x "ab`, errtext.NoClosingQuote, 5, 5, und},
+		{"x %2", errtext.BadDoubleBinary, 2, 4, und},
+		{"x %%4", errtext.BadDoubleBinary, 2, 5, und},
+		{"x 4294967300", errtext.ConstantTooBig, 2, 12, con},
+		{"x $1_0000_0000", errtext.ConstantTooBig, 2, 14, con},
+		{"x 1e999", errtext.FloatOutOfRange, 2, 7, und},
+		{"x 1e-310", errtext.FloatOutOfRange, 2, 8, und},
+		{"x 1e-400 y", errtext.FloatOutOfRange, 2, 9, und},
+		{"x %101e", errtext.FloatOutOfRange, 2, 3, und},
+	} {
+		f := lex(tc.src)
+		if f.Err == nil {
+			t.Errorf("%q: no error, tokens %+v", tc.src, elems(f))
+			continue
+		}
+		last := f.Tokens[len(f.Tokens)-1]
+		if f.Err.Msg != tc.msg || f.Err.Start != tc.start || f.Err.End != tc.end || last.Type != tc.typ {
+			t.Errorf("%q: %q at %d..%d type %d, want %q at %d..%d type %d",
+				tc.src, f.Err.Msg, f.Err.Start, f.Err.End, last.Type, tc.msg, tc.start, tc.end, tc.typ)
+		}
+		if last.Start != f.Err.Start || last.End != f.Err.End || last.Pos != f.Err.Pos {
+			t.Errorf("%q: the last token %+v is not the element in error %+v", tc.src, last, f.Err)
+		}
+	}
+}
+
+// A float literal of 127 characters, not counting "_", is out of range; one of
+// 126 is read.
+func TestFloatLength(t *testing.T) {
+	digits126 := "1." + strings.Repeat("0", 124)
+	if f := lex(digits126); f.Err != nil || uint32(f.Tokens[0].Value) != 0x3F800000 {
+		t.Errorf("126 characters: %+v, %v", elems(f), f.Err)
+	}
+	if f := lex(digits126 + "0"); f.Err == nil || f.Err.Msg != errtext.FloatOutOfRange {
+		t.Errorf("127 characters: error %v", f.Err)
+	}
+	if f := lex(strings.ReplaceAll(digits126, "0", "0_")); f.Err != nil {
+		t.Errorf("126 characters with underscores: error %v", f.Err)
+	}
+}
+
+func TestNumbers(t *testing.T) {
+	// Each value was printed by OpenSpin's listing for the same literal.
+	for _, tc := range []struct {
+		src  string
+		typ  symbols.Type
+		bits uint32
+		next string // the text of the element after the literal, if any
+	}{
+		{"16777217.0", symbols.ConFloat, 0x4B800000, ""}, // rounded to a float64, then to a float32
+		{"1e39", symbols.ConFloat, 0x7F800000, ""},
+		{"3.4e38", symbols.ConFloat, 0x7F7FC99E, ""},
+		{"1e-46", symbols.ConFloat, 0, ""},
+		{"3.0e-45", symbols.ConFloat, 2, ""},
+		{"1e-40", symbols.ConFloat, 0x000116C2, ""},
+		{"1e-307", symbols.ConFloat, 0, ""},
+		{"0e-400", symbols.ConFloat, 0, ""},
+		{"4294967295", con, 0xFFFFFFFF, ""},
+		{"4294967296", con, 0, ""},
+		{"4294967299", con, 3, ""},
+		{"1e", symbols.ConFloat, 0x3F800000, ""},
+		{"1.5e+", symbols.ConFloat, 0x3FC00000, ""},
+		{"1e5-3", symbols.ConFloat, 0x47C35000, ""},
+		{"1e5.3", symbols.ConFloat, 0x47C35000, ""},
+		{"$FFFF_FFFF", con, 0xFFFFFFFF, ""},
+		{"$ffff_ffff", con, 0xFFFFFFFF, ""},
+		{"%%3210", con, 0xE4, ""},
+		{"%1010_1", con, 0x15, ""},
+		{"1_000_", con, 1000, ""},
+		{"0.1", symbols.ConFloat, 0x3DCCCCCD, ""},
+		{"1_2.5_0e1_0", symbols.ConFloat, 0x51E8D4A5, ""},
+		{"1.x", con, 1, "."},
+		{"1..2", con, 1, ".."},
+		{"$1e", con, 0x1E, ""},
+	} {
+		f := lex(tc.src)
+		if f.Err != nil {
+			t.Errorf("%q: error %v", tc.src, f.Err)
+			continue
+		}
+		got := f.Tokens[0]
+		if got.Type != tc.typ || uint32(got.Value) != tc.bits {
+			t.Errorf("%q = type %d %08X, want type %d %08X", tc.src, got.Type, uint32(got.Value), tc.typ, tc.bits)
+		}
+		if tc.next == "" && len(f.Tokens) != 2 {
+			t.Errorf("%q: %d tokens %+v, want the literal and the end", tc.src, len(f.Tokens), elems(f))
+		}
+		if tc.next != "" && f.Tokens[1].Name != tc.next {
+			t.Errorf("%q: next element %+v, want %q", tc.src, f.Tokens[1], tc.next)
+		}
+	}
+	if math.Float32frombits(0x7F800000) != float32(math.Inf(1)) {
+		t.Fatal("0x7F800000 is not infinity")
+	}
+}
+
+func TestCursor(t *testing.T) {
+	f := lex("a b")
+	c := f.Cursor()
+	read := func() string {
+		tok, err := c.Next()
+		if err != nil {
+			t.Fatalf("Next: %v", err)
+		}
+		if tok.EOF {
+			return "EOF"
+		}
+		return tok.Name
+	}
+	if got := read() + read() + read() + read(); got != "ABEOFEOF" {
+		t.Errorf("reads = %s", got)
+	}
+	c.Backup()
+	c.Backup()
+	if got := read(); got != "EOF" {
+		t.Errorf("after two backups at the end: %s, want EOF", got)
+	}
+	c.Backup()
+	c.Backup()
+	if got := read(); got != "B" {
+		t.Errorf("after backing up over the end: %s, want B", got)
+	}
+	m := c.Mark()
+	read()
+	c.Seek(m)
+	if got := read(); got != "EOF" {
+		t.Errorf("after Seek: %s, want EOF", got)
+	}
+	c.Seek(0)
+	if got := read(); got != "A" {
+		t.Errorf("after Seek(0): %s, want A", got)
+	}
+}
+
+func TestCursorMeetsError(t *testing.T) {
+	f := lex("a ` b")
+	c := f.Cursor()
+	if _, err := c.Next(); err != nil {
+		t.Fatalf("first token: %v", err)
+	}
+	for range 2 {
+		tok, err := c.Next()
+		if err == nil || err.Error() != string(errtext.UnrecognizedChar) || tok.Start != 2 {
+			t.Errorf("Next = %+v, %v; want the element at 2 and %q", tok, err, errtext.UnrecognizedChar)
+		}
+	}
+	// Each read of the error counts, so three steps back reach the first
+	// token.
+	c.Backup()
+	c.Backup()
+	c.Backup()
+	if tok, err := c.Next(); err != nil || tok.Name != "A" {
+		t.Errorf("after backing up: %+v, %v", tok, err)
+	}
+}
+
+// A lexical error later in the text than a parse error is the error reported.
+// The second "a = 2" is an error only a later stage finds; the lexer reads the
+// whole text, whatever its grammar, and the first stage, which reads every
+// token, meets the lexical error on the last token before any later stage
+// runs. OpenSpin reports this text's backtick (EXCEPT/lex_error_wins).
+func TestLexicalErrorAfterParseError(t *testing.T) {
+	f := lex("CON\n  a = 1\n  a = 2\n\nPUB main\n  return `\n")
+	if f.Err == nil || f.Err.Msg != errtext.UnrecognizedChar || f.Err.Pos != (token.Pos{Line: 6, Col: 10}) {
+		t.Fatalf("error %+v, want %q at 6:10", f.Err, errtext.UnrecognizedChar)
+	}
+	c := f.Cursor()
+	n := 0
+	for {
+		_, err := c.Next()
+		if err != nil {
+			break
+		}
+		n++
+	}
+	if n != len(f.Tokens)-1 {
+		t.Errorf("a walk read %d tokens before the error, want %d", n, len(f.Tokens)-1)
+	}
+}
+
+// The one exception: an error the first stage finds itself, earlier in the
+// text than the lexical error, comes first. Here the first stage meets the
+// indented DEV on line 3, and reports "Block designator must be in first
+// column" there, as OpenSpin does, before it reads as far as the backtick on
+// line 6. Every token up to the last reads without the error.
+func TestFirstStageErrorBeforeLexicalError(t *testing.T) {
+	f := lex("CON\n  x = 1\n  DEV\n\nPUB main\n  return `\n")
+	if f.Err == nil || f.Err.Msg != errtext.UnrecognizedChar || f.Err.Pos != (token.Pos{Line: 6, Col: 10}) {
+		t.Fatalf("error %+v, want %q at 6:10", f.Err, errtext.UnrecognizedChar)
+	}
+	c := f.Cursor()
+	for {
+		tok, err := c.Next()
+		if err != nil {
+			t.Fatalf("met the lexical error before DEV: %v", err)
+		}
+		if tok.Type == symbols.Block && tok.Value == symbols.BlockDev {
+			if tok.Pos != (token.Pos{Line: 3, Col: 3}) {
+				t.Errorf("DEV at %+v, want 3:3", tok.Pos)
+			}
+			if tok.Start >= f.Err.Start {
+				t.Errorf("DEV at %d is not before the lexical error at %d", tok.Start, f.Err.Start)
+			}
+			return
+		}
+	}
+}
+
+// A stage that requires the end of a line and meets the lexical error reports
+// "Expected end of line" at the span of the element the error was found in
+// (EXCEPT/dev_lex_error_overwritten: 2:21, the backtick). The span and place
+// the stage needs are the lexical error's.
+func TestLexicalErrorSpanForExpect(t *testing.T) {
+	f := lex("DEV\n  PRECOMPILE \"pre1\" `\n\nPUB main\n  return 0\n")
+	if f.Err == nil || f.Err.Msg != errtext.UnrecognizedChar {
+		t.Fatalf("error %+v, want %q", f.Err, errtext.UnrecognizedChar)
+	}
+	if f.Err.Pos != (token.Pos{Line: 2, Col: 21}) || string(f.Src[f.Err.Start:f.Err.End]) != "`" {
+		t.Errorf("error at %+v, item %q; want 2:21 and the backtick", f.Err.Pos, f.Src[f.Err.Start:f.Err.End])
+	}
+	last := f.Tokens[len(f.Tokens)-1]
+	if last.Start != f.Err.Start || last.End != f.Err.End || last.Type == symbols.End {
+		t.Errorf("last token %+v; want the backtick's element, not an end of line", last)
+	}
+}

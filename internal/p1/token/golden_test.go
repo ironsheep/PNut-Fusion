@@ -1,0 +1,126 @@
+package token_test
+
+import (
+	"os"
+	"path/filepath"
+	"strconv"
+	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// exceptDir is the P1 corpus's error area.
+const exceptDir = "../../../testdata/p1/EXCEPT-tests"
+
+// lexicalCases are the cases of the error area whose golden is a lexical
+// error, in a top.spin compiled with no options but -q.
+var lexicalCases = []string{
+	"col_tab",
+	"dev_lex_error_inside",
+	"lex_bin_e",
+	"lex_bin_invalid",
+	"lex_brace_eof",
+	"lex_const_overflow",
+	"lex_dblbin_invalid",
+	"lex_docbrace_eof",
+	"lex_error_wins",
+	"lex_float_double_denormal",
+	"lex_float_range",
+	"lex_float_toolong",
+	"lex_negcon_err",
+	"lex_stray_brace",
+	"lex_string_cr_cont",
+	"lex_string_cr_first",
+	"lex_string_empty",
+	"lex_string_eof_cont",
+	"lex_string_eof_first",
+	"lex_sym_toolong",
+	"lex_unrecognized",
+}
+
+// lexCase preprocesses and lexes a case's top.spin as a default compile
+// does.
+func lexCase(t *testing.T, dir string) *token.File {
+	t.Helper()
+	src, err := os.ReadFile(filepath.Join(dir, "top.spin"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := preproc.Run("top.spin", src, preproc.State{}, preproc.Env{Options: preproc.OpenSpin(false)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return token.Lex("top.spin", token.FromUTF8(res.Text))
+}
+
+// report is the lexical error of f in the four lines OpenSpin prints.
+func report(f *token.File) string {
+	e := f.Err
+	s := f.Name + "(" + strconv.Itoa(e.Pos.Line) + ":" + strconv.Itoa(e.Pos.Col) + ") : error : " + string(e.Msg) + "\n"
+	if e.Start == e.End && e.Start >= len(f.Src) {
+		return s + "Line:\nEnd Of File\nOffending Item: N/A\n"
+	}
+	line, item := "N/A", "N/A"
+	if e.End > e.Start {
+		ls, le := f.LineBounds(e.Start)
+		line, item = string(f.Src[ls:le]), string(f.Src[e.Start:e.End])
+	}
+	return s + "Line:\n" + line + "\nOffending Item: " + item + "\n"
+}
+
+// Each lexical error of the error area is found with the message, place, line
+// and item its golden shows.
+func TestLexicalGoldens(t *testing.T) {
+	for _, name := range lexicalCases {
+		t.Run(name, func(t *testing.T) {
+			dir := filepath.Join(exceptDir, name)
+			want, err := os.ReadFile(filepath.Join(dir, "top.errout.GOLD"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			f := lexCase(t, dir)
+			if f.Err == nil {
+				t.Fatalf("no lexical error; golden:\n%s", want)
+			}
+			if got := report(f); got != string(want) {
+				t.Errorf("got:\n%s\nwant:\n%s", got, want)
+			}
+		})
+	}
+}
+
+// CON/sym_256_ok compiles with a name of 256 characters.
+func TestLongestNameCase(t *testing.T) {
+	f := lexCase(t, "../../../testdata/p1/CON-tests/sym_256_ok")
+	if f.Err != nil {
+		t.Fatal(f.Err)
+	}
+	longest := 0
+	for _, tok := range f.Tokens {
+		longest = max(longest, len(tok.Name))
+	}
+	if longest != 256 {
+		t.Errorf("longest name %d characters, want 256", longest)
+	}
+}
+
+// An indented block designator on line 1 has a column one low, so one
+// leading space reads as column 1 and two as column 2.
+func TestBlockColumnCases(t *testing.T) {
+	for _, tc := range []struct {
+		dir  string
+		want token.Pos
+	}{
+		{"EXCEPT-tests/block_line1_two_spaces", token.Pos{Line: 1, Col: 2}},
+		{"CON-tests/block_line1_space", token.Pos{Line: 1, Col: 1}},
+	} {
+		f := lexCase(t, filepath.Join("../../../testdata/p1", tc.dir))
+		if f.Err != nil {
+			t.Fatalf("%s: %v", tc.dir, f.Err)
+		}
+		if got := f.Tokens[0]; got.Name != "CON" || got.Pos != tc.want {
+			t.Errorf("%s: first token %s at %+v, want CON at %+v", tc.dir, got.Name, got.Pos, tc.want)
+		}
+	}
+}
