@@ -1,0 +1,110 @@
+package compile
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// reader reads an object's tokens for a stage. It finds each name among the
+// object's symbols as it reads it, and keeps the bytes an error blames: those
+// of the element read last, which a step back does not change, as OpenSpin's
+// do not (OpenSpin d1991aa Elementizer.cpp:715-720), or those a step that
+// reads several elements leaves there.
+type reader struct {
+	f    *token.File
+	cur  *token.Cursor
+	syms *symbols.Table
+	res  *expr.Resolver
+
+	// start and end are the bytes an error blames.
+	start, end int
+}
+
+func newReader(f *token.File, syms *symbols.Table) *reader {
+	cur := f.Cursor()
+	return &reader{f: f, cur: cur, syms: syms, res: expr.NewResolver(f, cur, syms)}
+}
+
+// next reads the next element, with a name the lexer did not know replaced by
+// the object's symbol of that name, if it has one. At the element a lexical
+// error was found in it returns the element and the error.
+func (r *reader) next() (token.Token, *token.Error) {
+	tok, err := r.cur.Next()
+	r.start, r.end = tok.Start, tok.End
+	if err != nil {
+		return tok, r.f.Err
+	}
+	if tok.Type == symbols.Undefined && tok.Name != "" {
+		if e, ok := r.syms.Find(tok.Name); ok {
+			tok.Entry = e
+		}
+	}
+	return tok, nil
+}
+
+// backup steps back over the element read last, so next reads it again. The
+// bytes an error blames stay those of the element.
+func (r *reader) backup() { r.cur.Backup() }
+
+// fail returns the error msg, blaming the bytes the reader holds.
+func (r *reader) fail(msg errtext.Error) *token.Error {
+	return &token.Error{Msg: msg, Start: r.start, End: r.end, Pos: r.f.Position(r.start)}
+}
+
+// expect reads the next element and requires it to be a typ, or returns msg,
+// the text for the element missing, blaming the element read. An element in
+// lexical error is not a typ, and msg replaces the lexical error (OpenSpin
+// d1991aa Elementizer.cpp:563-593).
+func (r *reader) expect(typ symbols.Type, msg errtext.Error) *token.Error {
+	if tok, err := r.next(); err != nil || tok.Type != typ {
+		return r.fail(msg)
+	}
+	return nil
+}
+
+// check reads the next element, and steps back over it unless it is a typ.
+func (r *reader) check(typ symbols.Type) bool {
+	tok, err := r.next()
+	if err == nil && tok.Type == typ {
+		return true
+	}
+	r.backup()
+	return false
+}
+
+// commaOrEnd reads the element after an item of a list: a comma, which
+// reports that another item follows, or the end of the line.
+func (r *reader) commaOrEnd() (bool, *token.Error) {
+	tok, err := r.next()
+	switch {
+	case err != nil:
+	case tok.Type == symbols.Comma:
+		return true, nil
+	case tok.Type == symbols.End:
+		return false, nil
+	}
+	return false, r.fail(errtext.ExpectedCommaOrEnd)
+}
+
+// value resolves the expression that starts at the next element. An error
+// found in its value blames the whole expression.
+func (r *reader) value(o expr.Options) (expr.Result, *token.Error) {
+	res, err := r.res.Resolve(o)
+	if err != nil {
+		return res, err
+	}
+	r.start, r.end = res.Start, res.End
+	return res, nil
+}
+
+// isName reports whether tok is a name: the bytes of a symbol, starting with a
+// character a name can start with.
+func isName(tok token.Token) bool {
+	if tok.Name == "" {
+		return false
+	}
+	c := tok.Name[0]
+	return '0' <= c && c <= '9' || 'A' <= c && c <= 'Z' || c == '_'
+}

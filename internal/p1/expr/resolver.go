@@ -70,6 +70,10 @@ type Result struct {
 	// Undefined is set when a name in the expression was undefined. The value
 	// of such an expression is not meaningful.
 	Undefined bool
+	// Start and End are the bytes of the expression, from its first element to
+	// the end of its last, which an error a stage finds in the value blames
+	// (OpenSpin d1991aa ExpressionResolver.cpp:66-82).
+	Start, End int
 }
 
 // span is a run of bytes of the text.
@@ -145,7 +149,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 		return Result{}, false
 	}
 	r.at.start = start
-	return Result{Value: r.slot(r.depth - 1), Float: r.mode == float, Undefined: r.undefined}, true
+	return Result{Value: r.slot(r.depth - 1), Float: r.mode == float, Undefined: r.undefined, Start: r.at.start, End: r.at.end}, true
 }
 
 // fail returns the error that has been set, blaming the bytes at.
