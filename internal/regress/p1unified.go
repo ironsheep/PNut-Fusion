@@ -62,12 +62,13 @@ const (
 	skipAltRules     = "-a: OpenSpin's alternate preprocessor rules exist only under --openspin"
 	skipSymbols      = "-s: no unified form"
 	skipFiles        = "-f: no unified form; --archive is proved on its own"
+	skipListing      = "-v: the unified listing (-l) is not in this build yet"
 	skipUnplanned    = "no unified expectation is defined for the run's outcome"
 )
 
 // unifiedSkips is every reason, in the order the leg tests and reports them:
 // a run with two reasons is skipped for the first.
-var unifiedSkips = []string{skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipUnplanned}
+var unifiedSkips = []string{skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipListing, skipUnplanned}
 
 // unifiedPlan is how the unified leg treats one run: skipped for a reason,
 // or compared by its class on what the goldens say.
@@ -117,6 +118,8 @@ func (l p1Leg) unifiedPlan() unifiedPlan {
 		return skip(skipSymbols)
 	case slices.Contains(terms, p1corpus.Files):
 		return skip(skipFiles)
+	case slices.Contains(terms, p1corpus.Listing):
+		return skip(skipListing)
 	}
 	names, err := p1run.NamesOf(l.run, l.kind)
 	if err != nil {

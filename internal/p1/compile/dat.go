@@ -3,6 +3,7 @@ package compile
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
@@ -34,8 +35,25 @@ func (o *Object) CompileDat() *token.Error {
 		if err := p.blocks(); err != nil {
 			return err
 		}
+		if !final {
+			p.enterBlockInfo()
+		}
 	}
 	return nil
+}
+
+// enterBlockInfo enters the records of the DAT blocks the first pass has read:
+// one for each block that a block designator ended, and one more when the pass
+// read any element after a DAT designator (OpenSpin d1991aa
+// CompileDatBlocks.cpp:882-908). The records are not shown by the symbol dump;
+// they hold places in the log.
+func (p *datPass) enterBlockInfo() {
+	for range p.blockEnds {
+		p.o.Info.Add(listing.Info{Kind: listing.Dat})
+	}
+	if p.read {
+		p.o.Info.Add(listing.Info{Kind: listing.Dat})
+	}
 }
 
 // datPass is one pass of the assembler over an object's DAT blocks.
@@ -63,6 +81,11 @@ type datPass struct {
 	// lineCog is the cog address the line being entered in the line table
 	// started at.
 	lineCog int
+
+	// blockEnds is the number of DAT blocks a block designator ended, and read
+	// is set once an element has been read after a DAT designator.
+	blockEnds int
+	read      bool
 }
 
 // blocks assembles the lines of every DAT block, in the order of the text.
@@ -79,7 +102,9 @@ func (p *datPass) blocks() *token.Error {
 				return err
 			case tok.EOF:
 				return nil
-			case tok.Type == symbols.End:
+			}
+			p.read = true
+			if tok.Type == symbols.End {
 				continue
 			}
 			blockEnd, err := p.line(tok)
@@ -87,6 +112,7 @@ func (p *datPass) blocks() *token.Error {
 				return err
 			}
 			if blockEnd {
+				p.blockEnds++
 				break
 			}
 		}
@@ -263,6 +289,9 @@ func (p *datPass) defineLabel(name string, res bool, size int32) {
 		typ = symbols.DatByte
 	case size == symbols.SizeWord:
 		typ = symbols.DatWord
+	}
+	if !p.final {
+		p.o.Info.Add(listing.Info{Kind: listing.DatSymbol})
 	}
 	p.syms.Add(name, typ, int32(p.o.Image.Len()), p.cog)
 }

@@ -18,7 +18,7 @@ func Lex(name string, src []byte) *File {
 	for {
 		tok, err := l.next()
 		tok.Pos = pos.at(tok.Start)
-		if len(l.doc) > 0 {
+		if l.docSeen {
 			if f.docs == nil {
 				f.docs = make(map[int]string)
 			}
@@ -43,9 +43,20 @@ type lexer struct {
 	off int // the next byte to read
 	// str is where the lexer is in a string: 0 outside one, 1 when the comma
 	// before the next character comes next, 2 when the next character does.
-	str    uint8
-	doc    []byte // the doc comment text read with the element being read
-	sawDoc bool   // a '' or {{ comment has been read
+	str uint8
+	// doc is the doc comment text read with the element being read.
+	doc []byte
+	// docSeen is set when a doc comment has been read with the element being
+	// read, whether or not it has any text.
+	docSeen bool
+	// docMode is set once a doc comment has begun in the element being read, and
+	// stays set to its end: a comment after it in the same element is read as
+	// the doc comment kind of its own, as OpenSpin's flag for it is not cleared
+	// until the element is over (OpenSpin d1991aa Elementizer.cpp:89,284-382).
+	// A ' comment then keeps its text, and a { comment ends at "}}" alone.
+	docMode bool
+	// sawDoc is set when a '' or {{ comment has been read.
+	sawDoc bool
 }
 
 // at returns the byte at offset i, or 0 past the end of the text.
@@ -78,7 +89,7 @@ func (l *lexer) next() (Token, errtext.Error) {
 		entry symbols.Entry
 		found bool
 	)
-	l.doc = l.doc[:0]
+	l.doc, l.docSeen, l.docMode = l.doc[:0], false, false
 scan:
 	for {
 		c := l.read()
@@ -160,10 +171,9 @@ scan:
 			start = l.off
 
 		case c == '\'':
-			doc := l.at(l.off) == '\''
-			if doc {
+			if l.at(l.off) == '\'' {
 				l.off++
-				l.sawDoc = true
+				l.sawDoc, l.docSeen, l.docMode = true, true, true
 			}
 			for {
 				c = l.read()
@@ -172,7 +182,7 @@ scan:
 					tok.Type, tok.EOF = symbols.End, true
 					break scan
 				}
-				if doc {
+				if l.docMode {
 					l.doc = append(l.doc, c)
 				}
 				if c == '\r' {
@@ -276,12 +286,12 @@ func (l *lexer) endOrContinueString() {
 
 // braceComment reads a { or {{ comment whose first { has been read, and keeps
 // the text of a {{ comment. A { comment nests; a {{ comment ends at the first
-// }}.
+// }}, as does a { comment read after a doc comment of the same element
+// (docMode).
 func (l *lexer) braceComment() errtext.Error {
-	doc := l.at(l.off) == '{'
-	if doc {
+	if l.at(l.off) == '{' {
 		l.off++
-		l.sawDoc = true
+		l.sawDoc, l.docSeen, l.docMode = true, true, true
 		if l.at(l.off) == '\r' {
 			l.off++
 		}
@@ -292,13 +302,13 @@ func (l *lexer) braceComment() errtext.Error {
 		switch {
 		case c == 0:
 			l.off--
-			if doc {
+			if l.docMode {
 				return errtext.NoClosingDocBrace
 			}
 			return errtext.NoClosingBrace
-		case c == '{' && !doc:
+		case c == '{' && !l.docMode:
 			level++
-		case c == '}' && doc:
+		case c == '}' && l.docMode:
 			if l.at(l.off) == '}' {
 				l.off++
 				return ""
@@ -308,7 +318,7 @@ func (l *lexer) braceComment() errtext.Error {
 			if level < 1 {
 				return ""
 			}
-		case doc:
+		case l.docMode:
 			l.doc = append(l.doc, c)
 		}
 	}

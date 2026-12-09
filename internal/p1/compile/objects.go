@@ -9,6 +9,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objlayout"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -46,6 +47,13 @@ func (o *Object) CompileCon(pass expr.Pass) *token.Error {
 		return err
 	}
 	o.constants[pass] = defined
+	for _, c := range defined {
+		kind := listing.Con
+		if c.Float {
+			kind = listing.ConFloat
+		}
+		o.Info.Add(listing.Info{Kind: kind, Name: string(o.Text.Src[c.Start:c.End]), Value: c.Value})
+	}
 	return nil
 }
 
@@ -272,7 +280,9 @@ func (o *Object) LinkChildren() *token.Error {
 }
 
 // Distill removes the duplicate child objects from the object's image and
-// sets Distilled (OpenSpin d1991aa PropellerCompiler.cpp:1544-1555). The
+// sets Distilled (OpenSpin d1991aa PropellerCompiler.cpp:1544-1555), and
+// writes the count of longs it removed to the object's listing, where a full
+// listing is an error (OpenSpin d1991aa DistillObjects.cpp:308-316). The
 // offsets the distiller reads and writes keep 16 bits, as OpenSpin's do, so an
 // image of 64 KiB or more comes out cut short (ledger entry 8). An image over
 // 128 KiB is not distilled, nor the image of a compile of DAT blocks alone.
@@ -291,6 +301,10 @@ func (o *Object) Distill() *token.Error {
 	}
 	o.Image.replace(img, moves)
 	o.Distilled = before - len(img)
+	// The count enters the listing, whose lines of symbols may have filled it.
+	if !o.Symbols.List().Distilled(o.Distilled >> 2) {
+		return o.atEnd(errtext.ListTooLarge)
+	}
 	return nil
 }
 

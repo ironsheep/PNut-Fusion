@@ -1,0 +1,111 @@
+package program
+
+import (
+	"bytes"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
+	"github.com/ironsheep/PNut-Fusion/internal/tools/p1gen"
+)
+
+// goldenText returns the text of the golden file name of the corpus folder dir.
+func goldenText(t *testing.T, dir, name string) string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join(dir, name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
+// The top object's listing and documentation are what OpenSpin prints for -d
+// and -v after the program's size (CLI/basic): the lines of its symbols, the
+// distiller's count, the object's bytes, and the interface of its methods,
+// among them one with a result.
+func TestReportMatchesGolden(t *testing.T) {
+	dir := filepath.Join(corpus, "CLI-tests", "basic")
+	golden := goldenText(t, dir, "top.loud.d.v.stdout.GOLD")
+	_, want, ok := strings.Cut(golden, "Program size is 76 bytes\n")
+	if !ok {
+		t.Fatal("golden has no program size line")
+	}
+	res, err := compileIn(dir, "top.spin", Config{Preprocess: preproc.OpenSpin(false), Doc: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := res.Top.Report
+	got := string(r.Listing.Lines()) + string(r.Documentation.Lines())
+	if got != want {
+		t.Errorf("listing and documentation\n got %q\nwant %q", got, want)
+	}
+	if got, want := string(r.Info.Symbols()), goldenText(t, dir, "top.loud.s.stdout.GOLD"); got != want {
+		t.Errorf("symbols\n got %q\nwant %q", got, want)
+	}
+}
+
+// A listing over the 2,000,000 bytes of its buffer fails the compile where the
+// listing is written, with no -v needed: OBJ/dis_list_full adds a symbol for
+// each of 140 chunks of methods, and the distiller finds the listing full after
+// the last method, at the end of the text.
+func TestListingTooLarge(t *testing.T) {
+	dir := filepath.Join(corpus, "OBJ-tests", "dis_list_full")
+	want := goldenText(t, dir, "top.errout.GOLD")
+	_, err := compileIn(dir, "top.spin", Config{Preprocess: preproc.OpenSpin(false)})
+	if err == nil {
+		t.Fatalf("no error; golden:\n%s", want)
+	}
+	if got := err.Error(); got != want {
+		t.Errorf("error\n%s\nwant\n%s", got, want)
+	}
+	if !strings.HasPrefix(want, "top.spin(564:1) : error : List is too large\n") {
+		t.Errorf("golden is not the listing's error:\n%s", want)
+	}
+}
+
+// The documentation of an object that does not fit its own 2,000,000 bytes
+// fails the compile at the element the documentation was reading when it
+// found the buffer full, in each of the CLI cases whose text fills the
+// documentation to a different place.
+func TestDocumentationTooLarge(t *testing.T) {
+	if testing.Short() {
+		t.Skip("generated texts of 2,000 lines of doc comments")
+	}
+	m, err := p1corpus.ReadFile(filepath.Join(corpus, "CLI-tests", "MANIFEST"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := 0
+	for _, c := range m.Cases {
+		if !strings.HasPrefix(c.Name, "doc_full_") {
+			continue
+		}
+		cases++
+		t.Run(c.Name, func(t *testing.T) {
+			want := goldenText(t, filepath.Join(corpus, "CLI-tests", c.Name), "top.d.errout.GOLD")
+			dir := t.TempDir()
+			for _, g := range c.Generated {
+				var b bytes.Buffer
+				if err := p1gen.Generate(&b, g); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(filepath.Join(dir, g.Path), b.Bytes(), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			_, err := compileIn(dir, "top.spin", Config{Preprocess: preproc.OpenSpin(false), Doc: true})
+			if err == nil {
+				t.Fatalf("no error; golden:\n%s", want)
+			}
+			if got := err.Error(); got != want {
+				t.Errorf("error\n%s\nwant\n%s", got, want)
+			}
+		})
+	}
+	if cases != 14 {
+		t.Errorf("%d doc_full cases in the CLI manifest, want 14", cases)
+	}
+}

@@ -3,6 +3,7 @@ package compile
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -15,6 +16,18 @@ type Options struct {
 	// their methods are declared, so that their names are taken, but enter no
 	// method table and are not compiled.
 	DatOnly bool
+	// Doc builds each object's documentation (Document), as OpenSpin's -d does.
+	// A compile of DAT blocks alone builds none.
+	Doc bool
+	// Title is the name the documentation gives the object it is for: the top
+	// file's name, as the command line gives it, up to its first ".spin". It is
+	// the same for every object of the compile.
+	Title string
+	// DocArray is the array the documentation of each object is written into,
+	// listing.Limit bytes long, which every object of the compile shares: the
+	// documentation of an object is written from the array's start, over what
+	// the objects before it wrote. Nil gives each object an array of its own.
+	DocArray []byte
 }
 
 // Object is one object being compiled. Its stages run in OpenSpin's order
@@ -32,7 +45,8 @@ type Options struct {
 //     which assembles the DAT blocks after the tables, CompileMethods, which
 //     compiles the methods after the DAT blocks, LinkChildren, which writes
 //     the object's first long and appends the children's programs, Distill,
-//     Final, which makes the object's file, and DetermineClock.
+//     Final, which makes the object's file, DetermineClock, PrintObject, which
+//     ends the object's listing, and Document, which builds its documentation.
 //
 // The fields after Drop are what the stages leave for the stages after them
 // and for the object's compile result.
@@ -91,6 +105,12 @@ type Object struct {
 	File objfile.File
 	// Clock is what the rules of DetermineClock settled.
 	Clock clock.Result
+	// Info is the records of the object's constants, DAT labels and methods,
+	// which the symbol dump shows.
+	Info listing.InfoLog
+	// Documentation is the object's documentation, which Document builds when
+	// Options.Doc is set.
+	Documentation *listing.Buffer
 
 	// passes are the passes each flow-control block took to settle, in the
 	// order the blocks settled. A block in another block settles on each of

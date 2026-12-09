@@ -8,6 +8,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -75,17 +76,24 @@ type target struct {
 	// the walk is compiling: 0 for the top's.
 	level int
 	heap  heap
+	// docArray is the array every object's documentation is written into, when
+	// the compile builds any.
+	docArray []byte
 }
 
 var _ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
 
 func newTarget(cfg Config) *target {
-	return &target{
+	t := &target{
 		cfg:   cfg,
 		roots: source.Roots{Order: source.OpenSpin, Includes: cfg.Includes},
 		opens: &source.OpenLog{Max: source.MaxOpens},
 		state: preproc.State{Defs: cfg.Defines},
 	}
+	if cfg.Doc && !cfg.DatOnly {
+		t.docArray = make([]byte, listing.Limit)
+	}
+	return t
 }
 
 // Load loads the child file d names.
@@ -218,7 +226,7 @@ func (u *unit) begin(src *loaded) error {
 		Text:    src.text,
 		Symbols: symbols.NewTable(),
 		Image:   compile.NewImage(max(t.cfg.EepromSize, objLimit), nil),
-		Options: compile.Options{DatOnly: t.cfg.DatOnly},
+		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top), DocArray: t.docArray},
 	}
 	if t.cfg.Keep != nil {
 		o.Keep = t.cfg.Keep(src.key)
@@ -335,6 +343,7 @@ func (u *unit) Finish() (*Object, int, error) {
 	}
 	t.level = u.depth - 1
 	if u.depth == 0 {
+		obj.Report = report(o)
 		return obj, o.Distilled, nil
 	}
 	return held, o.Distilled, nil
@@ -367,7 +376,7 @@ func (u *unit) secondPass(files [][]byte) *token.Error {
 		o.DeclareVars, o.CompileDat, o.CompileMethods, o.LinkChildren, o.Distill, o.Final,
 	}
 	if !o.Options.DatOnly {
-		stages = append(stages, o.DetermineClock)
+		stages = append(stages, o.DetermineClock, o.PrintObject, o.Document)
 	}
 	for _, stage := range stages {
 		if err := stage(); err != nil {

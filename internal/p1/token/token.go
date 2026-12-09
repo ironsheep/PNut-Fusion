@@ -93,6 +93,13 @@ type File struct {
 // byte between {{ and }} except a "\r" right after the {{ and a lone } inside.
 func (f *File) Doc(i int) string { return f.docs[i] }
 
+// HasDoc reports whether a doc comment was read with token i, though it may
+// have no text: "{{}}" is one.
+func (f *File) HasDoc(i int) bool {
+	_, ok := f.docs[i]
+	return ok
+}
+
 // Position returns where offset off of the text is.
 func (f *File) Position(off int) Pos { return newTracker(f.Src).at(off) }
 

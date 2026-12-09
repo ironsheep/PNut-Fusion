@@ -24,10 +24,13 @@
 package program
 
 import (
+	"strings"
+
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compose"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -68,6 +71,9 @@ type Config struct {
 	EepromSize int
 	// DatOnly compiles the objects' DAT blocks alone.
 	DatOnly bool
+	// Doc builds the documentation of each object, which can fail an object as
+	// its listing can. It has no effect on a compile of DAT blocks alone.
+	Doc bool
 	// NoPreprocess compiles each file's text as written, with no
 	// preprocessor, read as OpenSpin reads a file under its -p
 	// (token.FromFile).
@@ -116,6 +122,35 @@ type Object struct {
 	Clock clock.Result
 	// Distilled is the bytes distilling removed from the object's own image.
 	Distilled int
+	// Report is the text OpenSpin prints of the object on request. Only the top
+	// object of a compile has one.
+	Report *Report
+}
+
+// Report is the text OpenSpin prints of an object on request, each as the
+// compile built it: the listing, the documentation and the records of the
+// symbol dump.
+type Report struct {
+	// Listing is the listing, and Documentation the documentation, which is nil
+	// unless Config.Doc was set. Their Lines are what OpenSpin prints.
+	Listing, Documentation *listing.Buffer
+	// Info is the records the symbol dump is read from.
+	Info *listing.InfoLog
+}
+
+// report returns the report of the object o, which has compiled.
+func report(o *compile.Object) *Report {
+	return &Report{Listing: o.Symbols.List(), Documentation: o.Documentation, Info: &o.Info}
+}
+
+// title is the name the documentation of a compile of the top file top gives
+// each object: the file's name up to its first ".spin" (OpenSpin d1991aa
+// CompileSpin.cpp:644-649).
+func title(top string) string {
+	if i := strings.Index(top, ".spin"); i >= 0 {
+		return top[:i]
+	}
+	return top
 }
 
 // Result is a compiled program.
@@ -176,6 +211,7 @@ func (r *Result) program() compose.Program {
 	top := r.Top
 	return compose.Program{
 		Code:           top.File.Program,
+		Tail:           top.Bytes[objfile.HeaderSize+len(top.File.Program):],
 		VarSize:        top.File.VarSize,
 		FirstPubParams: top.FirstPubParams,
 		ClkFreq:        top.Clock.ClkFreq,

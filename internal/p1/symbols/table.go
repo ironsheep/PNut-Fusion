@@ -1,6 +1,10 @@
 package symbols
 
-import "slices"
+import (
+	"slices"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
+)
 
 // Bucket counts of the two scopes a Table holds (OpenSpin d1991aa
 // SymbolEngine.cpp:317-318). A name is found or missed by its bucket's
@@ -26,6 +30,7 @@ const (
 type Table struct {
 	object, locals scope
 	added          []Entry
+	list           *listing.Buffer
 }
 
 // NewTable returns a table with only the built-ins.
@@ -33,8 +38,16 @@ func NewTable() *Table {
 	return &Table{
 		object: scope{size: objectBuckets},
 		locals: scope{size: localBuckets},
+		list:   listing.NewBuffer(listing.Limit),
 	}
 }
+
+// List returns the object's listing, which has a line for every symbol added
+// to the table, in the order they were added, and the lines the stages after
+// the symbols add to it (OpenSpin d1991aa SymbolEngine.cpp:390). A symbol added
+// once the listing is full is added all the same: the listing refuses its
+// line, and says so (listing.Buffer.Refused).
+func (t *Table) List() *listing.Buffer { return t.list }
 
 // Find returns the symbol named name, in any letter case, and false when no
 // scope has it.
@@ -64,6 +77,7 @@ func (t *Table) AddLocal(name string, typ Type, value, value2 int32) {
 
 func (t *Table) add(s *scope, name string, typ Type, value, value2 int32) {
 	e := Entry{Name: name, Type: typ, Value: value, Value2: value2}
+	t.list.Symbol(name, uint8(typ), value, value2)
 	s.add(e)
 	t.added = append(t.added, e)
 }

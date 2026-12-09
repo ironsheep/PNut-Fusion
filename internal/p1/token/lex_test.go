@@ -210,6 +210,27 @@ func TestDocComments(t *testing.T) {
 	}
 }
 
+// A comment after a doc comment in the same element is read as a doc comment
+// of its own kind: a ' comment keeps its text, and a { comment ends at "}}"
+// alone. A doc comment with no text is still one.
+func TestDocModeLastsToTheEndOfTheElement(t *testing.T) {
+	f := lex("{{a}} 'b\nx")
+	if got, want := f.Doc(0), "ab\r"; got != want {
+		t.Errorf("Doc(0) = %q, want %q", got, want)
+	}
+	if got := f.Doc(1); got != "" || f.HasDoc(1) {
+		t.Errorf("the element after has a doc comment %q", got)
+	}
+	g := lex("{{a}} {b} c}} d")
+	if got, want := g.Doc(0), "ab c"; got != want {
+		t.Errorf("Doc(0) = %q, want %q", got, want)
+	}
+	h := lex("{{}} x")
+	if !h.HasDoc(0) || h.Doc(0) != "" || !h.DocComments {
+		t.Errorf("an empty doc comment: HasDoc=%v Doc=%q DocComments=%v", h.HasDoc(0), h.Doc(0), h.DocComments)
+	}
+}
+
 func TestSymbolLength(t *testing.T) {
 	for _, n := range []int{255, 256} {
 		name := strings.Repeat("a", n)

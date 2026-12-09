@@ -145,6 +145,11 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	r.depth = 0
 	r.pending = r.pending[:0]
 	r.err = o.Pending
+	if r.syms.List().Refused() {
+		// The listing the symbols print into is full, which OpenSpin notes in
+		// the same flag, and with the same message.
+		r.err = errtext.ListTooLarge
+	}
 
 	if _, ok := r.next(); !ok {
 		return Result{}, false

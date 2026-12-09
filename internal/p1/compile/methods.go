@@ -3,6 +3,7 @@ package compile
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
@@ -231,7 +232,7 @@ func (o *Object) CompileMethods() *token.Error {
 	for i := range o.Methods {
 		m := &o.Methods[i]
 		r.cur.Seek(m.decl + 1)
-		if err := o.defineLocals(r); err != nil {
+		if err := o.defineLocals(r, m, entry); err != nil {
 			return err
 		}
 		if m.Index != 0 {
@@ -241,6 +242,11 @@ func (o *Object) CompileMethods() *token.Error {
 				return err
 			}
 			m.Start, m.End = start, o.Image.Len()
+			kind := listing.Pri
+			if m.Pub {
+				kind = listing.Pub
+			}
+			o.Info.Add(listing.Info{Kind: kind, Name: m.Name, Index: entry, Params: m.Params})
 			entry++
 		}
 		o.Symbols.ResetLocals()
@@ -251,14 +257,16 @@ func (o *Object) CompileMethods() *token.Error {
 // defineLocals reads a method's declaration again, after its designator,
 // and defines its parameters, its result and its locals as locals: the
 // result at 0, then the parameters, then the locals, a long each, or a long
-// for each element of an array.
-func (o *Object) defineLocals(r *reader) *token.Error {
+// for each element of an array. Each parameter also enters a record in Info,
+// where m is the method and sub the place it has among the methods the object
+// keeps.
+func (o *Object) defineLocals(r *reader, m *Method, sub int) *token.Error {
 	if _, err := r.next(); err != nil {
 		return err
 	}
 	at := int32(4)
 	if r.check(symbols.Left) {
-		for {
+		for param := 0; ; param++ {
 			tok, err := r.next()
 			if err != nil {
 				return err
@@ -267,6 +275,11 @@ func (o *Object) defineLocals(r *reader) *token.Error {
 				return r.fail(errtext.ExpectedUniqueParameterName)
 			}
 			o.Symbols.AddLocal(tok.Name, symbols.LocLong, at, 0)
+			kind := listing.PriParam
+			if m.Pub {
+				kind = listing.PubParam
+			}
+			o.Info.Add(listing.Info{Kind: kind, Name: string(o.Text.Src[tok.Start:tok.End]), Method: m.Name, Index: sub, Param: param})
 			at += 4
 			more, err := commaOrRight(r)
 			if err != nil {

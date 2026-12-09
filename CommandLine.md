@@ -113,7 +113,7 @@ anywhere in the command line, choose instead):
 
 The help is always laid out for 80 columns, whatever the width of your terminal, so it reads the same on screen, in a pipe and in a log.
 
-**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It does not yet write the P1 listing, memory map or preprocessed source, or remove unused methods: `-l`, `-m`, `-i` and `-u` on a P1 compile stop with* `ERROR- P1 (Spin/PASM) listing is not in this build yet` *(naming the option's output) and exit code 1. Under `--openspin`, `-u`, `-s`, and `-v` without `-q` or `-c`, stop the same way. `--list-verbose`, `-t`, `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
+**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It does not yet write the P1 listing, memory map or preprocessed source, or remove unused methods: `-l`, `-m`, `-i` and `-u` on a P1 compile stop with* `ERROR- P1 (Spin/PASM) listing is not in this build yet` *(naming the option's output) and exit code 1. Under `--openspin`, `-u` stops the same way. `--list-verbose`, `-t`, `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
 
 ## Choosing the chip
 
@@ -175,6 +175,8 @@ An error at the end of the file shows `Line: End Of File` and no offending item.
 ## OpenSpin's command line
 
 `--openspin` compiles for P1 and reads every other word exactly as OpenSpin 1.00.81 reads its command line: an option is named by its first letter, `-I`, `-L`, `-M`, `-o` and `-D` take their value attached or as the next word, `-t`, `-f` and `-s` imply `-q`, a `-D` after `-p` is refused, and any mistake prints the usage text and exits with 1. The messages, the files written and the exit codes are OpenSpin's. `pnut-fusion --openspin -h` prints the usage text.
+
+Its reports are OpenSpin's, text for text. `-v` without `-q` or `-c` prints the top object's listing after the program's size: a line for every symbol it defines, the count of longs distilled, and the object's bytes. `-d` with it adds the object's documentation. `-s` prints the top object's constants and PUB methods. `-t` prints the object tree and `-f` lists no files. Like `-s`, they write no image and exit with 1. The listing, and with `-d` the documentation, each have a buffer of 2,000,000 bytes, and an object whose text does not fit its buffer fails with `List is too large`, with or without `-v`.
 
 It differs from OpenSpin in these ways:
 

@@ -22,6 +22,12 @@ type Program struct {
 	// Code is the top object's program: its own bytes and its children's
 	// programs after them.
 	Code []byte
+	// Tail is the rest of the top object's file after Code: its checksum and its
+	// interface. OpenSpin reads the first method's address and locals from the
+	// file's bytes 8 to 11, which are Code's bytes 4 to 7 unless Code is shorter
+	// than 8 bytes, and then are Tail's (a program the 16-bit size of the file
+	// cuts short is one). Bytes past the end of the file read as 0.
+	Tail []byte
 	// VarSize is the bytes the variables of the top object and of every child
 	// instance take.
 	VarSize int
@@ -118,7 +124,14 @@ func Dat(program []byte) []byte {
 // checksum byte is left 0.
 func header(img []byte, p Program) {
 	var first [4]byte
-	copy(first[:], p.Code[min(4, len(p.Code)):])
+	for i := range first {
+		switch k := 4 + i; {
+		case k < len(p.Code):
+			first[i] = p.Code[k]
+		case k-len(p.Code) < len(p.Tail):
+			first[i] = p.Tail[k-len(p.Code)]
+		}
+	}
 	pubaddr := int(binary.LittleEndian.Uint16(first[0:]))
 	publocs := int(binary.LittleEndian.Uint16(first[2:]))
 	vbase := pbase + len(p.Code)
