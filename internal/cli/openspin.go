@@ -3,9 +3,16 @@ package cli
 import (
 	"errors"
 	"io"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/cli/openspinargs"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // The texts of a run under --openspin, which speaks as OpenSpin's driver
@@ -46,10 +53,101 @@ func runOpenSpin(args []string, env Env) int {
 		banner()
 		out("Compiling...\n" + cfg.Input + "\n")
 	}
+	var defines preproc.Defs
 	if cfg.Preprocess {
-		if _, err := openspinargs.Defines(args, cfg.AltPreprocess); err != nil {
+		given, err := openspinargs.Defines(args, cfg.AltPreprocess)
+		if err != nil {
 			return usage()
 		}
+		var names []string
+		value := "1"
+		for _, d := range given {
+			names, value = append(names, d.Name), d.Value
+		}
+		defines = p1Defines(names, value)
 	}
-	return p1Unavailable(env.Stderr, "\n")
+	switch {
+	case cfg.Unused:
+		return p1Unsupported(env.Stderr, "unused method elimination (-u)", "\n")
+	case cfg.Symbols:
+		return p1Unsupported(env.Stderr, "symbol dump (-s)", "\n")
+	case cfg.Verbose && !cfg.Quiet && !cfg.DatOnly:
+		return p1Unsupported(env.Stderr, "listing (-v)", "\n")
+	}
+	return compileOpenSpin(cfg, defines, env)
+}
+
+// compileOpenSpin compiles the program cfg names, as OpenSpin's driver does
+// once its command line is read (OpenSpin d1991aa openspin.cpp:426-473,
+// CompileSpin.cpp:599-741): every line on stdout but the preprocessor's
+// messages, which go to stderr. It returns the exit code: 0 for an image
+// written or not, 1 for an error, and OpenSpin's own code for too many files.
+// -t and -f compile the program and write no image, so they exit 1.
+func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int {
+	out := func(s string) { _, _ = io.WriteString(env.Stdout, s) }
+	workDir := workDirOf(env)
+	if cfg.Tree {
+		out(cfg.Input + "\n")
+	}
+	pc := program.Config{
+		Top:          cfg.Input,
+		Files:        source.Tree{Root: workDir},
+		Includes:     append(append([]string{}, cfg.Includes...), topFolder(cfg.Input)...),
+		Defines:      defines,
+		Preprocess:   preproc.OpenSpin(cfg.AltPreprocess),
+		NoPreprocess: !cfg.Preprocess,
+		EepromSize:   int(cfg.EepromSize),
+		DatOnly:      cfg.DatOnly,
+	}
+	if !cfg.Quiet || cfg.Tree {
+		pc.Reached = func(level int, file string) { out(treeLine(level, file)) }
+	}
+	res, err := program.Compile(pc)
+	for _, m := range res.Messages {
+		_, _ = io.WriteString(env.Stderr, m.String()+"\n")
+	}
+	switch {
+	case errors.Is(err, program.ErrStopped):
+		return 1
+	case errors.Is(err, source.ErrTooManyFiles):
+		out(msgTooManyFiles + "\n")
+		return exitTooManyFiles
+	case err != nil:
+		out(err.Error())
+		if !strings.HasSuffix(err.Error(), "\n") {
+			out("\n")
+		}
+		return 1
+	}
+	if !cfg.Quiet {
+		out("Done.\n")
+	}
+	if cfg.Tree || cfg.FileList {
+		return 1
+	}
+	image := res.Image
+	if !cfg.DatOnly && !cfg.Binary {
+		if image, err = res.Eeprom(int(cfg.EepromSize)); err != nil {
+			out("ERROR: " + err.Error() + "\n")
+			return 1
+		}
+	}
+	if !cfg.Quiet {
+		out("Program size is " + strconv.Itoa(len(image)) + " bytes\n")
+	}
+	writeImage(workDir, cfg.Output, image)
+	return 0
+}
+
+// workDirOf is the folder env's relative paths are resolved against, made
+// absolute.
+func workDirOf(env Env) string {
+	dir := env.WorkDir
+	if dir == "" {
+		dir, _ = os.Getwd()
+	}
+	if abs, err := filepath.Abs(dir); err == nil {
+		dir = abs
+	}
+	return dir
 }

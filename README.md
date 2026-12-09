@@ -46,7 +46,7 @@ The features of this implementation are:
 
 - A full P2 compiler (equivalent to PNut on Windows) for all platforms, as one executable written in Go
 - Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against the PNut-TS 1.55.13 regression corpus of 893 golden cases
-- A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). The P1 compiler itself is not in this build yet
+- A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). This build compiles P1 to the `.binary`, `.eeprom` and `.dat` images; the P1 listing, memory map, preprocessed source and unused-method removal are not in it yet
 - A full featured light-weight [preprocessor](Preprocessor.md)
 - A persistent object cache that skips recompiling child objects whose inputs have not changed, including inputs further down the tree, such as an object your object uses, a file kept with `#include`, or a file embedded with `DAT ... FILE`. A warm cached build always equals a cold one
 - `--cache-verify` proves a cached build is honest: it compiles the project a second time without the cache, in a separate process, and fails the build if the two results differ
@@ -122,7 +122,7 @@ PNut-Fusion is jointly owned by Iron Sheep Productions and Parallax Inc., as the
 - **PNut-TS**, by Stephen M Moraco and Chip Gracey (MIT, Iron Sheep Productions and Parallax Inc.), the TypeScript port of PNut. Its regression corpus and `.GOLD` files are what PNut-Fusion is checked against.
 - **PNut**, by Chip Gracey, the Windows compiler that PNut-TS ports. Thank you Chip!
 
-**The P1 compiler**, planned and not yet shipped, will follow **OpenSpin**, by Roy Eltham, from Chip Gracey's x86 code (MIT, 2012-2016 Parallax Inc.). Its preprocessor is by Eric R. Smith (2012 Total Spectrum Software Inc., MIT).
+**The P1 compiler**, not yet in a release, follows **OpenSpin**, by Roy Eltham, from Chip Gracey's x86 code (MIT, 2012-2016 Parallax Inc.). Its preprocessor is by Eric R. Smith (2012 Total Spectrum Software Inc., MIT).
 
 **Parallax material committed in this repository.** Two things in the source tree are Parallax's, not ours:
 

@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
@@ -33,6 +34,16 @@ import (
 // entered as the method's return, and the characters of each STRING, which
 // follow it, as the STRING's line. Method code is hub code, with no cog
 // address.
+
+// replace sets the image's bytes to img, the bytes the distiller made of
+// them, and moves the records of the line table with the bytes they are in;
+// the records of bytes the distiller removed go with them.
+func (m *Image) replace(img []byte, moves []distill.Move) {
+	m.b = img
+	if m.lines != nil {
+		m.lines.Move(moves)
+	}
+}
 
 // beginLine opens the line that starts with tok in the line table, on the
 // last pass.

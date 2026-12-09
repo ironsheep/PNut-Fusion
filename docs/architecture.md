@@ -72,6 +72,7 @@ internal/
   objtree/                  target-agnostic walk of the object tree (see below)
   distill/                  removal of duplicate child objects from a linked image, over
                             distill.Layout
+  linetable/                which source line put which bytes in an object's image (both chips)
   cache/                    the on-disk object cache: key, manifest, sidecars
   trace/                    the --log trace: lines per area, written as the compile goes
   regress/                  the golden-file regression harness for both targets, and the comparison with pnut-ts
@@ -117,6 +118,20 @@ internal/
     listing/                the .lst writer
     mapfile/                the .map writer
     regression/             the reports the regression suite compares (.pre, .resolv)
+  p1/                       the P1 compiler, from OpenSpin (§5)
+    preproc/                OpenSpin's preprocessor dialect
+    token/                  the lexer: the whole file at once, and OpenSpin's text decoding
+    symbols/                the built-in table and the object and method scopes
+    errtext/                the texts of the compiler's error messages
+    expr/                   the constant resolver and the CON blocks
+    clock/                  the _clkmode, _xinfreq, _clkfreq, _stack and _free rules
+    isa/                    the PASM1 encoder
+    compile/                the object compiler: blocks, DAT and PASM1, methods and Spin bytecode
+    objfile/                the codec of a compiled object, as the object heap keeps it
+    objlayout/              reads the tables of a linked object image (implements distill.Layout)
+    program/                the program: the object tree walked by objtree, the object heap,
+                            the link of the children, distilling; the P1 objtree.Target
+    compose/                the RAM image, the eeprom image and the DAT-only image
 tools/
   covercheck/               make coverage-check, coverage-report and the release summary; with -gcov,
                             make p1-coverage-check over OpenSpin's line coverage, same review rules
@@ -127,7 +142,7 @@ tools/
                             linked into OpenSpin's coverage build
 ```
 
-*Planned, not built:* `internal/p1/` (the P1 compiler, from OpenSpin, on the same seams: [§5](#5-the-p1-compiler)), `internal/dce/` (call graph, mark from the roots, the used set). `internal/cli` already picks the target from the file extension or a target word; a P1 compile stops, after its command line is read and checked, until `internal/p1/` exists.
+*Planned, not built:* `internal/p1/listing/` and `internal/p1/doc/` (the P1 listing, symbol report and documentation: [§5](#5-the-p1-compiler)), `internal/dce/` (call graph, mark from the roots, the used set). `internal/cli` picks the target from the file extension or a target word, and compiles P1 through `internal/p1/program`; it refuses, with a message, the P1 outputs whose packages are not built.
 
 ### The resolver package (`internal/p2/compile`)
 
@@ -235,7 +250,7 @@ No reference compiler produces this output, so it is certified by legs:
 
 ## 5. The P1 compiler
 
-*Planned, not built.* The P1 compiler implements OpenSpin 1.00.81 in Go. OpenSpin's C++ specifies behaviour only: the output bytes, which error is reported and in what order, the error text and position, and the text of the listing, documentation and reports. Its structure does not carry over. OpenSpin is unmaintained, so where it is proven wrong PNut-Fusion is correct, and each difference is published to P1 users.
+*Built, except the listing, the symbol report, the documentation and unused-method removal.* The P1 compiler implements OpenSpin 1.00.81 in Go. OpenSpin's C++ specifies behaviour only: the output bytes, which error is reported and in what order, the error text and position, and the text of the listing, documentation and reports. Its structure does not carry over. OpenSpin is unmaintained, so where it is proven wrong PNut-Fusion is correct, and each difference is published to P1 users.
 
 ### Stages
 
@@ -270,9 +285,12 @@ internal/p1/
                 size-relaxation loop, the string pool, DAT and the assembler
   isa/          the PASM1 encoder
   clock/        the _clkmode, _xinfreq, _clkfreq, _stack and _free rules and their error order
-  listing/      the -v listing and the -s symbol report
-  doc/          the -d documentation
+  listing/      the -v listing and the -s symbol report (planned)
+  doc/          the -d documentation (planned)
+  objfile/      the codec of a compiled object, as the object heap keeps it
   objlayout/    the P1 distill.Layout over the object header and its 16-bit offset words
+  program/      the program as a whole: the P1 objtree.Target, the object heap, the link and
+                distilling, the runtime memory check
   compose/      the RAM image, the eeprom image and DAT-only output
 ```
 
@@ -293,7 +311,7 @@ OpenSpin keeps nearly everything in globals. Here each piece has an owner, under
 
 ### The seams
 
-- **`objtree.Target`** fits P1 as it stands. `Load` returns the source and the recorded path, which is also the key for the circular-reference check. `Begin` runs pass 1. `Adopt` takes the children. `Finish` loads the DAT files, runs pass 2, checks the size and returns the bytes. OpenSpin's `-u` second compile is a second whole walk with a used set, driven around the walk, not inside it.
+- **`objtree.Target`** fits P1 as it stands. `Load` returns the source and the recorded path, which is also the key for the circular-reference check. `Begin` runs pass 1. `Adopt` takes the children, after loading the file again and running pass 1 again with the defines it started with, as OpenSpin does after compiling the children. `Finish` loads the DAT files, runs pass 2, checks the size and returns the bytes. OpenSpin's `-u` second compile is a second whole walk with a used set, driven around the walk, not inside it.
 - **`distill`** gains three things for P1: a record limit (`Options{MaxWords}`, reporting overflow as an error), skipping images over 0x20000 bytes (the caller's decision), and the 16-bit offset words of P1 object headers.
 - **Errors.** P1 reports `file(line:col) : error : message`, followed by the `Line:` and `Offending Item:` lines, on stdout, with exit code 1. The position is the last token read. This text is P1-specific; it uses the shared position data but not the P2 diagnostic format. Preprocessor messages go to stderr.
 

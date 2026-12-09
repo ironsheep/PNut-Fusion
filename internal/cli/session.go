@@ -57,6 +57,7 @@ type session struct {
 	// What the build is given besides the source.
 	includes  []string // -I folders that exist, absolute
 	defines   []string // -D symbols, upper case
+	p1Defines []string // -D symbols of a P1 compile, as given
 	undefines []string // -U symbols, upper case
 	exports   []string // #pragma exportdef symbols, upper case, once preprocessed
 
@@ -73,20 +74,13 @@ type session struct {
 }
 
 func newSession(args []string, opts cmdline.Options, env Env, report *reporter) *session {
-	workDir := env.WorkDir
-	if workDir == "" {
-		workDir, _ = os.Getwd()
-	}
-	if abs, err := filepath.Abs(workDir); err == nil {
-		workDir = abs
-	}
 	s := &session{
 		env:     env,
 		args:    args,
 		opts:    opts,
 		report:  report,
 		paths:   jsstr.Native(),
-		workDir: workDir,
+		workDir: workDirOf(env),
 	}
 	if areas := loggedAreas(opts.Log); len(areas) > 0 {
 		s.trace = trace.New(env.Stdout, areas...)
@@ -173,6 +167,9 @@ func (s *session) run() int {
 	s.includes = s.includeFolders()
 	s.defines = s.symbols("-D", "* Def", o.Define, chosen, named)
 	s.undefines = s.symbols("-U", "* Undef", o.Undefine, chosen, named)
+	if s.target == cmdline.P1 {
+		s.p1Defines = definedAsGiven(o.Define, chosen, named)
+	}
 
 	// A .json file is never a source; a name with no extension is the
 	// source file of that name, for the target, when there is one.
@@ -204,13 +201,11 @@ func (s *session) run() int {
 			s.abort = true
 			break
 		}
-		if s.target == cmdline.P1 {
-			if s.abort {
-				break
-			}
-			return p1Unavailable(s.env.Stderr, "\r\n")
-		}
 		s.outputs = outputs
+		if s.target == cmdline.P1 {
+			// The P1 compile preprocesses each file as it reaches it.
+			break
+		}
 		// A source that fails to preprocess has told its author why, so the
 		// run ends with nothing more said.
 		if !s.preprocess() {
@@ -243,7 +238,11 @@ func (s *session) run() int {
 	}
 	if !s.abort && valid && !showingHelp {
 		s.report.verboseLine("Compiling file [" + filename + "]")
-		if !slices.Contains(o.Pass, "preprocess") {
+		if s.target == cmdline.P1 {
+			if code := s.compileP1(); code != 0 {
+				return code
+			}
+		} else if !slices.Contains(o.Pass, "preprocess") {
 			if code := s.compile(); code != 0 {
 				return code
 			}

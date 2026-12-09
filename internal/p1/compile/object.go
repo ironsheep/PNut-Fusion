@@ -1,6 +1,9 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
@@ -15,19 +18,23 @@ type Options struct {
 }
 
 // Object is one object being compiled. Its stages run in OpenSpin's order
-// (OpenSpin d1991aa PropellerCompiler.cpp:111-197), each one a method that
+// (OpenSpin d1991aa PropellerCompiler.cpp:111-249), each one a method that
 // reads the object's tokens from the start and writes Image on from where the
 // stage before left it:
 //
 //   - the first pass, before the object's children are compiled: the CON
-//     blocks' first reading (expr.Constants), DeclareMethods, which enters the
-//     method table after the object's first long, the object table, and
+//     blocks' first reading (CompileCon), DeclareMethods, which enters the
+//     method table after the object's first long, DeclareObjects, which
+//     enters the object table and names the children in ObjFiles, and
 //     DatFileNames, which names the files Files must hold;
-//   - the second pass: the CON blocks' second reading, DeclareVars,
-//     CompileDat, which assembles the DAT blocks after the tables, and
-//     CompileMethods, which compiles the methods after the DAT blocks.
+//   - the second pass: AdoptChildren, which enters the children's
+//     interfaces, the CON blocks' second reading, DeclareVars, CompileDat,
+//     which assembles the DAT blocks after the tables, CompileMethods, which
+//     compiles the methods after the DAT blocks, LinkChildren, which writes
+//     the object's first long and appends the children's programs, Distill,
+//     Final, which makes the object's file, and DetermineClock.
 //
-// The fields after Doc are what the stages leave for the stages after them
+// The fields after Drop are what the stages leave for the stages after them
 // and for the object's compile result.
 type Object struct {
 	// Text is the object's lexed text.
@@ -51,6 +58,11 @@ type Object struct {
 	// code, and the methods after it take its place in the table. A compile
 	// that removes methods compiles the object again with the set it keeps.
 	Keep MethodSet
+	// Drop decides, for the file an OBJ line names, as written, whether the
+	// object takes the child as its interface only, and returns the
+	// interface: the child is then not compiled, and its OBJ symbol names its
+	// constants alone. Nil drops no child.
+	Drop func(file string) (objfile.Interface, bool)
 
 	// Vars is the size of the object's variables, which DeclareVars lays out.
 	Vars Vars
@@ -64,11 +76,38 @@ type Object struct {
 	// Edges are the calls the object's methods make, which CompileMethods
 	// records.
 	Edges Edges
+	// ObjFiles are the files of the children the object's OBJ lines name,
+	// each once, as written, in the order first named, which DeclareObjects
+	// reads: the children the compile walks. A child an OBJ line's file
+	// number names is the child at that index. A dropped child is not among
+	// them.
+	ObjFiles []string
+	// VarSize is the bytes the variables of the object and of its child
+	// instances take, a multiple of 4, which LinkChildren lays out.
+	VarSize int
+	// Distilled is the bytes Distill removed from the object's image.
+	Distilled int
+	// File is the object's file, as its parents link it, which Final makes.
+	File objfile.File
+	// Clock is what the rules of DetermineClock settled.
+	Clock clock.Result
 
 	// passes are the passes each flow-control block took to settle, in the
 	// order the blocks settled. A block in another block settles on each of
 	// the other's passes.
 	passes []int
+	// constants are the constants each reading of the CON blocks defined,
+	// in the order it defined them, which the object's interface lists.
+	constants [2][]expr.Constant
+	// objStart is where the object table starts in the image, and objCount
+	// the entries it has, one for each child instance.
+	objStart, objCount int
+	// dropped are the interfaces of the children the object takes as their
+	// interface only, in the order of their OBJ lines.
+	dropped []objfile.Interface
+	// children are the files of the children AdoptChildren read, in the order
+	// of ObjFiles.
+	children []objfile.File
 }
 
 // MethodSet is a set of an object's methods, by name in upper case, as

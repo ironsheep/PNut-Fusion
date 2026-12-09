@@ -1,5 +1,10 @@
 package preproc
 
+import (
+	"slices"
+	"strings"
+)
+
 // Defs is the set of names a preprocess has defined. It is an immutable list,
 // newest first: Define and Undef return a new Defs and leave the receiver
 // alone, so keeping a Defs is a save point and going back to it is a restore.
@@ -38,6 +43,31 @@ func (d Defs) Lookup(name string) (value string, ok bool) {
 		}
 	}
 	return "", false
+}
+
+// Define is a name a preprocess has defined, and its value.
+type Define struct {
+	Name, Value string
+}
+
+// All returns every name d defines, with the value its newest entry gives,
+// sorted by name. A name whose newest entry is an #undef is not among them.
+// Two Defs that define the same names to the same values return the same
+// list, however their entries came to be.
+func (d Defs) All() []Define {
+	seen := make(map[string]bool)
+	var out []Define
+	for e := d.head; e != nil; e = e.next {
+		if seen[e.name] {
+			continue
+		}
+		seen[e.name] = true
+		if !e.undefined {
+			out = append(out, Define{Name: e.name, Value: e.value})
+		}
+	}
+	slices.SortFunc(out, func(a, b Define) int { return strings.Compare(a.Name, b.Name) })
+	return out
 }
 
 // Defined reports whether name is defined, to any value, the empty one

@@ -1,0 +1,184 @@
+// Package program compiles a P1 program: the tree of objects its top file
+// declares, each object compiled by internal/p1/compile and walked by
+// internal/objtree, and the image the program is loaded as, which
+// internal/p1/compose makes.
+//
+// The walk is OpenSpin's (OpenSpin d1991aa CompileSpin.cpp:207-386). Each
+// object is loaded and preprocessed, checked against the objects it is
+// declared under for a circular reference, and compiled to the end of its
+// first pass; then each child it names is compiled the same way, depth
+// first, in the order the object first names it; then an object with
+// children is loaded, preprocessed and taken through its first pass again,
+// and only then through its second pass, which links the children's files. A child named by two
+// parents is compiled for each, but the heap of compiled objects keeps the
+// first compile of each file name, which every parent links. The objects a
+// run opens, the top file, the children, the files their #includes and FILE
+// lines name, and the file of each object with children again, after them,
+// are counted against OpenSpin's limit of 2048.
+//
+// An object can be taken as its interface only: its parent names it, and
+// its OBJ symbol gives the constants an interface supplied for it, but it is
+// not loaded or compiled, and it has no file number, no entry in the object
+// table, no variables and no bytes in the image. A compile that removes
+// unused code takes its dropped objects so (Config.Drop).
+package program
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/objtree"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/compose"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
+)
+
+// Files is the file system a compile reads. source.Tree is one.
+type Files interface {
+	preproc.FS
+	// Resolve returns the absolute path of a name.
+	Resolve(name string) string
+}
+
+// DefaultEepromSize is the EEPROM size of a compile that gives none.
+const DefaultEepromSize = 32768
+
+// objLimit is the least the image of an object may hold, whatever the EEPROM
+// size (OpenSpin d1991aa CompileSpin.cpp:640).
+const objLimit = 0x20000
+
+// Config is what a compile of a program reads and the settings it follows.
+type Config struct {
+	// Top is the name of the top file, as the command line gives it.
+	Top string
+	// Files is the file system the compile reads.
+	Files Files
+	// Includes are the folders the files of the compile are searched in after
+	// the working folder, in OpenSpin's order: each -I and -L folder as given,
+	// then the folder of the top file's name, when it has one.
+	Includes []string
+	// Defines are the names the command line defines, in force when the top
+	// file's preprocess begins.
+	Defines preproc.Defs
+	// Preprocess are the rules of the preprocessor.
+	Preprocess preproc.Options
+	// EepromSize is the size of the EEPROM, which is also the most memory an
+	// object and its stack may take at run time: DefaultEepromSize unless the
+	// command line gives another. It is taken as given, 0 included.
+	EepromSize int
+	// DatOnly compiles the objects' DAT blocks alone.
+	DatOnly bool
+	// NoPreprocess compiles each file's text as written, with no
+	// preprocessor, read as OpenSpin reads a file under its -p
+	// (token.FromFile).
+	NoPreprocess bool
+	// Reached, when set, is told of each child file as the walk reaches it,
+	// before its depth is checked or its file loaded: its level below the top
+	// object, 1 for the top's own children, and its name as OpenSpin names it
+	// (Error.File). A file named by two objects is reached for each. OpenSpin
+	// prints its object tree from these.
+	Reached func(level int, file string)
+	// SkipSizeCheck leaves out the check that each object fits the runtime
+	// memory, as OpenSpin's first compile for its -u does.
+	SkipSizeCheck bool
+	// Keep returns the methods to keep of the object with the given key; nil,
+	// or a nil set, keeps every method.
+	Keep func(Key) compile.MethodSet
+	// Drop decides, for the file an OBJ line of the object with key parent
+	// names, as written, whether the object takes the child as its interface
+	// only, and returns the interface. Nil drops no child.
+	Drop func(parent Key, file string) (objfile.Interface, bool)
+}
+
+// Object is a compiled object: what a parent links of it, and what the
+// stages after the compile read.
+type Object struct {
+	// Name is the name of the object's file, as OpenSpin names it (Error.File).
+	Name string
+	// Path is the path of the file the walk recorded, which tells two objects
+	// apart for the circular reference check.
+	Path string
+	// Key is the object's compile key.
+	Key Key
+	// File is the object's file, and Bytes its encoding, which is what the
+	// object's parents link.
+	File  objfile.File
+	Bytes []byte
+	// Children are the objects the object links, in the order of its file
+	// numbers: each the heap's object of the file named.
+	Children []*Object
+	// Methods, FirstPubParams and Edges are the object's methods, the
+	// parameter count of its first PUB, and the calls its methods make.
+	Methods        []compile.Method
+	FirstPubParams int
+	Edges          []compile.Edge
+	// Clock is the clock and stack the object's constants set.
+	Clock clock.Result
+	// Distilled is the bytes distilling removed from the object's own image.
+	Distilled int
+}
+
+// Result is a compiled program.
+type Result struct {
+	// Top is the compile of the top object.
+	Top *Object
+	// Distilled is the bytes distilling removed from the images of every
+	// object compiled.
+	Distilled int
+	// Image is the program's RAM image, or, for a compile of DAT blocks
+	// alone, the bytes of the top object's DAT blocks (compose.Dat).
+	Image []byte
+	// Opened is every file the compile opened, in order, found or not.
+	Opened []string
+	// Messages are the messages of the preprocessor, in the order it gave
+	// them.
+	Messages []preproc.Message
+}
+
+// Compile compiles the program whose top file cfg names. The error is an
+// *Error, source.ErrTooManyFiles for the open past OpenSpin's limit, which
+// OpenSpin reports as "Too many files!", or ErrStopped.
+//
+// What the compile opened and the preprocessor's messages are in the Result
+// whether or not it fails.
+func Compile(cfg Config) (*Result, error) {
+	t := newTarget(cfg)
+	res := &Result{}
+	defer func() {
+		res.Opened, res.Messages = t.opens.Opened(), t.messages
+	}()
+	top, err := t.load(cfg.Top, source.Data)
+	if err != nil {
+		return res, err
+	}
+	obj, distilled, err := objtree.Compile[*loaded, decl, *Object](t, top, objtree.Limits{Levels: nestLimit, DepthBeforeLoad: true})
+	if err != nil {
+		return res, err
+	}
+	res.Top, res.Distilled = obj, distilled
+	if cfg.DatOnly {
+		res.Image = compose.Dat(obj.File.Program)
+	} else {
+		res.Image = compose.RAM(res.program())
+	}
+	return res, nil
+}
+
+// Eeprom returns the program's EEPROM image of size bytes, or the
+// *compose.SizeError of an EEPROM too small for it. A compile of DAT blocks
+// alone has none.
+func (r *Result) Eeprom(size int) ([]byte, error) {
+	return compose.Eeprom(r.program(), size)
+}
+
+// program is what the program's images are made from.
+func (r *Result) program() compose.Program {
+	top := r.Top
+	return compose.Program{
+		Code:           top.File.Program,
+		VarSize:        top.File.VarSize,
+		FirstPubParams: top.FirstPubParams,
+		ClkFreq:        top.Clock.ClkFreq,
+		ClkMode:        top.Clock.ClkMode,
+	}
+}

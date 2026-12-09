@@ -1,8 +1,10 @@
 package cli_test
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -16,12 +18,18 @@ const (
 	spinSource  = "PUB main\n  repeat\n"
 )
 
-// p1Stub is what a P1 compile under the unified switches writes on stderr in
-// a build with no P1 compiler.
-const p1Stub = "pnut-fusion: ERROR- P1 (Spin/PASM) compilation is not in this build yet\r\n"
+// spinImageSize is the size of the image spinSource compiles to.
+const spinImageSize = 28
 
 // echo is the banner and the command line a run without -q prints first.
 func echo(args string) string { return bannerOut + "pnut-fusion: * pnut-fusion " + args + "\r\n" }
+
+// p1Compiled is a run without -q, args, that compiles spinSource for P1 to
+// the image bin.
+func p1Compiled(args, bin string) outcome {
+	return outcome{code: 0, stdout: echo(args) + "pnut-fusion: Wrote " + bin + " (" + strconv.Itoa(spinImageSize) + " bytes)\r\n" +
+		"pnut-fusion: Done\r\n"}
+}
 
 // TestTargetChoice checks which chip a command line compiles for and which
 // file it compiles: the target words, then the extension, then the files a
@@ -30,7 +38,6 @@ func TestTargetChoice(t *testing.T) {
 	p2Compiled := func(bin string) outcome {
 		return outcome{code: 0, stdout: "pnut-fusion: Wrote " + bin + " (", prefix: true}
 	}
-	p1Reached := func(args string) outcome { return outcome{code: 1, stdout: echo(args), stderr: p1Stub} }
 	both := testkit.Files{"t.spin": spinSource, "t.spin2": spin2Source}
 	for _, tc := range []struct {
 		name  string
@@ -40,26 +47,27 @@ func TestTargetChoice(t *testing.T) {
 		wrote string // a file the run must leave, "" for none
 	}{
 		{name: "a .spin file is P1", files: testkit.Files{"top.spin": spinSource},
-			args: []string{"top.spin"}, want: p1Reached("top.spin")},
+			args: []string{"top.spin"}, want: p1Compiled("top.spin", "top.binary"), wrote: "top.binary"},
 		{name: "a .SPIN file is P1", files: testkit.Files{"TOP.SPIN": spinSource},
-			args: []string{"TOP.SPIN"}, want: p1Reached("TOP.SPIN")},
+			args: []string{"TOP.SPIN"}, want: p1Compiled("TOP.SPIN", "TOP.binary"), wrote: "TOP.binary"},
 		{name: "a .spin2 file is P2", files: testkit.Files{"t.spin2": spin2Source},
 			args: []string{"-q", "t.spin2"}, want: p2Compiled("t.bin"), wrote: "t.bin"},
 		{name: "a name with only its .spin2 file is P2", files: testkit.Files{"t.spin2": spin2Source},
 			args: []string{"-q", "t"}, want: p2Compiled("t.bin"), wrote: "t.bin"},
 		{name: "a name with only its .spin file is P1", files: testkit.Files{"u.spin": spinSource},
-			args: []string{"u"}, want: p1Reached("u")},
+			args: []string{"u"}, want: p1Compiled("u", "u.binary"), wrote: "u.binary"},
 		{name: "a name with both files is refused", files: both, args: []string{"t"},
 			want: rejected("[t] could be [t.spin] or [t.spin2]; give -p1 to compile [t.spin] or -p2 to compile [t.spin2]", "")},
-		{name: "-p1 picks the .spin file", files: both, args: []string{"-p1", "t"}, want: p1Reached("-p1 t")},
+		{name: "-p1 picks the .spin file", files: both, args: []string{"-p1", "t"},
+			want: p1Compiled("-p1 t", "t.binary"), wrote: "t.binary"},
 		{name: "-p2 picks the .spin2 file", files: both, args: []string{"-q", "t", "-p2"},
 			want: p2Compiled("t.bin"), wrote: "t.bin"},
 		{name: "-p2 compiles a .spin file as Spin2", files: testkit.Files{"x.spin": spin2Source},
 			args: []string{"-p2", "-q", "x.spin"}, want: p2Compiled("x.bin"), wrote: "x.bin"},
-		{name: "-p1 is never a define's value", files: testkit.Files{"t.spin2": spin2Source},
-			args: []string{"-D", "X", "-p1", "t.spin2"}, want: p1Reached("-D X -p1 t.spin2")},
+		{name: "-p1 is never a define's value", files: testkit.Files{"t.spin2": spinSource},
+			args: []string{"-D", "X", "-p1", "t.spin2"}, want: p1Compiled("-D X -p1 t.spin2", "t.binary"), wrote: "t.binary"},
 		{name: "a P1 file taken as a define's value is still the source", files: testkit.Files{"top.spin": spinSource},
-			args: []string{"-D", "X", "top.spin"}, want: p1Reached("-D X top.spin")},
+			args: []string{"-D", "X", "top.spin"}, want: p1Compiled("-D X top.spin", "top.binary"), wrote: "top.binary"},
 		{name: "-p1 -p2 is an error", files: both, args: []string{"-p1", "-p2", "t"},
 			want: rejected("option '-p1' cannot be used with option '-p2'", "")},
 		{name: "--openspin -p2 is an error", files: both, args: []string{"--openspin", "t", "-p2"},
@@ -123,19 +131,73 @@ func TestRefusalsNameTheChip(t *testing.T) {
 }
 
 // TestP1TakesTheSharedOptions checks that the options both chips take reach
-// a P1 compile: -a, -F with -M, -l, -m, -t, --no-preprocess and the cache
-// options are accepted, and -D NAME=value is refused as on P2.
+// a P1 compile: -a, -F with -M, -t, --no-preprocess, -D, -I and the cache
+// options are accepted, and -F -M writes an EEPROM image of -M bytes beside
+// the binary. A P1 report this build does not make yet is refused, and -D
+// NAME=value is refused as on P2.
 func TestP1TakesTheSharedOptions(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"top.spin": spinSource})
-	args := []string{"-q", "-a", "-F", "-M", "65536", "-l", "-m", "-t", "--no-preprocess", "-u", "--dat-only", "-C", "-I", ".", "-D", "X", "--", "top.spin"}
-	if r := (testkit.Invocation{Dir: dir}).Run(args...); r.Code != 1 || r.Stdout != "" || r.Stderr != p1Stub {
-		t.Errorf("Run(%q): exit %d, stdout %q, stderr %q; want the P1 compile reached", args, r.Code, r.Stdout, r.Stderr)
+	args := []string{"-q", "-a", "-F", "-M", "65536", "-t", "--no-preprocess", "-C", "-I", ".", "-D", "X", "--", "top.spin"}
+	want := "pnut-fusion: Wrote top.binary (28 bytes)\r\npnut-fusion: Wrote top.eeprom (65536 bytes)\r\n"
+	if r := (testkit.Invocation{Dir: dir}).Run(args...); r.Code != 0 || r.Stdout != want || r.Stderr != "" {
+		t.Errorf("Run(%q): exit %d, stdout %q, stderr %q; want exit 0 and %q", args, r.Code, r.Stdout, r.Stderr, want)
+	}
+	if info, err := os.Stat(filepath.Join(dir, "top.eeprom")); err != nil || info.Size() != 65536 {
+		t.Errorf("top.eeprom: %v; want 65536 bytes", err)
+	}
+	for _, opt := range []struct{ word, what string }{
+		{"-l", "listing"}, {"-m", "memory map"},
+		{"-i", "preprocessed source"}, {"-u", "unused method removal"},
+	} {
+		r := testkit.Invocation{Dir: dir}.Run("-q", opt.word, "top.spin")
+		want := "pnut-fusion: ERROR- P1 (Spin/PASM) " + opt.what + " is not in this build yet\r\n"
+		if r.Code != 1 || r.Stdout != "" || r.Stderr != want {
+			t.Errorf("%s: exit %d, stdout %q, stderr %q; want exit 1 and %q", opt.word, r.Code, r.Stdout, r.Stderr, want)
+		}
 	}
 	r := testkit.Invocation{Dir: dir, Version: "1.2.3"}.Run("-D", "FOO=1", "--", "top.spin")
-	want := outcome{code: 1, stdout: echo("-D FOO=1 -- top.spin") + "pnut-fusion: Aborted!\r\n",
+	refused := outcome{code: 1, stdout: echo("-D FOO=1 -- top.spin") + "pnut-fusion: Aborted!\r\n",
 		stderr: "pnut-fusion: ERROR- -D FOO=1 is not supported; -D takes a presence-only symbol name (use -D FOO)\r\n"}
-	if r.Code != want.code || r.Stdout != want.stdout || r.Stderr != want.stderr {
-		t.Errorf("-D FOO=1 on P1: exit %d\nstdout %q\nstderr %q\nwant %+v", r.Code, r.Stdout, r.Stderr, want)
+	if r.Code != refused.code || r.Stdout != refused.stdout || r.Stderr != refused.stderr {
+		t.Errorf("-D FOO=1 on P1: exit %d\nstdout %q\nstderr %q\nwant %+v", r.Code, r.Stdout, r.Stderr, refused)
+	}
+}
+
+// TestP1AltBinChangesNothing checks that -a, which names a P2 binary
+// .binary, changes nothing a P1 compile prints or writes: the P1 image is
+// always .binary.
+func TestP1AltBinChangesNothing(t *testing.T) {
+	run := func(args ...string) (testkit.Result, []byte) {
+		t.Helper()
+		dir := testkit.Dir(t, testkit.Files{"top.spin": spinSource})
+		r := testkit.Invocation{Dir: dir, Version: "1.2.3"}.Run(args...)
+		image, err := os.ReadFile(filepath.Join(dir, "top.binary"))
+		if err != nil {
+			t.Fatalf("Run(%q): %v", args, err)
+		}
+		return r, image
+	}
+	plain, plainImage := run("-q", "top.spin")
+	alt, altImage := run("-q", "-a", "top.spin")
+	if plain.Code != 0 || alt != plain || !bytes.Equal(altImage, plainImage) {
+		t.Errorf("with -a: %+v and % X\nwithout: %+v and % X", alt, altImage, plain, plainImage)
+	}
+}
+
+// TestP1DatOnly checks that --dat-only writes the DAT blocks alone, as
+// name.dat, in place of the binary.
+func TestP1DatOnly(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\nDAT\n  long 5, 6\n"})
+	r := testkit.Invocation{Dir: dir}.Run("-q", "--dat-only", "top.spin")
+	if want := "pnut-fusion: Wrote top.dat (8 bytes)\r\n"; r.Code != 0 || r.Stdout != want {
+		t.Fatalf("exit %d, stdout %q, stderr %q; want %q", r.Code, r.Stdout, r.Stderr, want)
+	}
+	got, err := os.ReadFile(filepath.Join(dir, "top.dat"))
+	if want := []byte{5, 0, 0, 0, 6, 0, 0, 0}; err != nil || !bytes.Equal(got, want) {
+		t.Errorf("top.dat: % X, %v; want % X", got, err, want)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "top.binary")); err == nil {
+		t.Errorf("--dat-only wrote top.binary")
 	}
 }
 
@@ -159,7 +221,6 @@ func TestOpenSpin(t *testing.T) {
 	const (
 		title   = "Propeller Spin/PASM Compiler 'pnut-fusion' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.\n"
 		banner  = title + "Version 1.2.3 Compiled on unknown\n"
-		stub    = "pnut-fusion: ERROR- P1 (Spin/PASM) compilation is not in this build yet\n"
 		usageAt = "usage: pnut-fusion --openspin\n"
 	)
 	files := testkit.Files{"top.spin": spinSource, "t.spin": spinSource, "t.spin2": spin2Source, "top.txt": ""}
@@ -170,11 +231,13 @@ func TestOpenSpin(t *testing.T) {
 		stdout         string
 		stderrStarting string
 	}{
-		{"a compile", []string{"top.spin"}, 1, banner + "Compiling...\ntop.spin\n", stub},
-		{"a quiet compile", []string{"-q", "top.spin"}, 1, "", stub},
-		{"-t implies quiet", []string{"-t", "top.spin"}, 1, "", stub},
-		{"an extension-less name is its .spin file", []string{"-q", "t"}, 1, "", stub},
-		{"-p1 is taken out first", []string{"-p", "-p1", "-q", "top.spin"}, 1, "", stub},
+		{"a compile", []string{"top.spin"}, 0, banner + "Compiling...\ntop.spin\nDone.\nProgram size is 28 bytes\n", ""},
+		{"a quiet compile", []string{"-q", "top.spin"}, 0, "", ""},
+		{"an eeprom image", []string{"-e", "-M", "65536", "top.spin"}, 0,
+			banner + "Compiling...\ntop.spin\nDone.\nProgram size is 65536 bytes\n", ""},
+		{"-t implies quiet, and writes no image", []string{"-t", "top.spin"}, 1, "top.spin\n", ""},
+		{"an extension-less name is its .spin file", []string{"-q", "t"}, 0, "", ""},
+		{"-p1 is taken out first", []string{"-p", "-p1", "-q", "top.spin"}, 0, "", ""},
 		{"-h is the usage text", []string{"-h"}, 1, banner, usageAt},
 		{"-p still disables the preprocessor", []string{"-p", "-DX", "top.spin"}, 1, banner, usageAt},
 		{"a unified option is not OpenSpin's", []string{"-l", "top.spin"}, 1, banner, usageAt},
@@ -182,7 +245,9 @@ func TestOpenSpin(t *testing.T) {
 			"ERROR: spinfile must have .spin extension. You passed in: top.txt\n" + banner, usageAt},
 		{"a -D with no value found after the banner", []string{"top.spin", "-o", "-D"}, 1,
 			banner + "Compiling...\ntop.spin\n" + banner, usageAt},
-		{"the cache options", []string{"-q", "--cache", "--cache-dir", "c", "top.spin"}, 1, "", stub},
+		{"the cache options", []string{"-q", "--cache", "--cache-dir", "c", "top.spin"}, 0, "", ""},
+		{"-u is not in this build", []string{"-q", "-u", "top.spin"}, 1, "",
+			"pnut-fusion: ERROR- P1 (Spin/PASM) unused method elimination (-u) is not in this build yet\n"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := testkit.Dir(t, files)

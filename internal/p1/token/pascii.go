@@ -30,6 +30,73 @@ func FromUTF8(text string) []byte {
 	return out
 }
 
+// FromFile returns the text the lexer reads for data, the bytes of a source
+// file compiled without the preprocessor, read as OpenSpin reads such a file
+// (OpenSpin d1991aa textconvert.cpp:172-262). It returns false for a file
+// that starts with the UTF-16 big-endian byte order mark, an encoding
+// OpenSpin does not read.
+//
+// A file that starts with the UTF-16 little-endian byte order mark, or of
+// more than two bytes whose second byte is 0, is read as UTF-16
+// little-endian, a last odd byte as a unit whose high byte is 0. A file of
+// more than two bytes that starts with the UTF-8 byte order mark is read as
+// FromUTF8 reads text. Both are mapped to Parallax's character set. Any other
+// file is taken byte for byte, in no character set, up to its first NUL. In
+// every form a "\n" becomes "\r" unless it follows a "\r", where it is
+// dropped.
+func FromFile(data []byte) ([]byte, bool) {
+	var first uint16
+	if len(data) > 0 {
+		first = uint16(data[0])
+	}
+	if len(data) > 1 {
+		first |= uint16(data[1]) << 8
+	}
+	switch {
+	case first == 0xFFFE:
+		return nil, false
+	case first == 0xFEFF || len(data) > 2 && data[1] == 0:
+		return fromUTF16(data), true
+	case len(data) > 2 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF:
+		return FromUTF8(string(data)), true
+	}
+	out := make([]byte, 0, len(data))
+	for i, c := range data {
+		switch {
+		case c == 0:
+			return out, true
+		case c != '\n':
+			out = append(out, c)
+		case i == 0 || data[i-1] != '\r':
+			out = append(out, '\r')
+		}
+	}
+	return out, true
+}
+
+// fromUTF16 is FromFile for a file in UTF-16 little-endian.
+func fromUTF16(data []byte) []byte {
+	out := make([]byte, 0, len(data)/2+1)
+	var prev uint16
+	for i := 0; i < len(data); i += 2 {
+		c := uint16(data[i])
+		if i+1 < len(data) {
+			c |= uint16(data[i+1]) << 8
+		}
+		switch c {
+		case '\n':
+			if prev != '\r' {
+				out = append(out, '\r')
+			}
+		case 0xFEFF:
+		default:
+			out = append(out, pasciiOf(c))
+		}
+		prev = c
+	}
+	return out
+}
+
 // decodeUnit decodes the character at text[i] and returns it, cut to 16 bits,
 // and the number of bytes it takes.
 func decodeUnit(text string, i int) (uint16, int) {

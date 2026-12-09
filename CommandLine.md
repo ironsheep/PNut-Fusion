@@ -113,7 +113,7 @@ anywhere in the command line, choose instead):
 
 The help is always laid out for 80 columns, whatever the width of your terminal, so it reads the same on screen, in a pipe and in a log.
 
-**NOTE:** *This build reads and checks the whole command line for P1, but it does not compile P1 yet: a P1 compile stops with* `ERROR- P1 (Spin/PASM) compilation is not in this build yet` *and exit code 1. `--list-verbose`, `-t`, `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
+**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It does not yet write the P1 listing, memory map or preprocessed source, or remove unused methods: `-l`, `-m`, `-i` and `-u` on a P1 compile stop with* `ERROR- P1 (Spin/PASM) listing is not in this build yet` *(naming the option's output) and exit code 1. Under `--openspin`, `-u`, `-s`, and `-v` without `-q` or `-c`, stop the same way. `--list-verbose`, `-t`, `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
 
 ## Choosing the chip
 
@@ -146,7 +146,7 @@ pnut-fusion: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | Option | P2 | P1 |
 | --- | --- | --- |
 | `-h`, `-V`, `-q`, `-v`, `-o`, `-I`, `-C` and the other cache options | as in pnut-ts | the same |
-| `-D` | a presence-only symbol; `NAME=value` is refused | the same; the symbol is defined with the value 1, as OpenSpin defines it |
+| `-D` | a presence-only symbol; `NAME=value` is refused | the same; the symbol is defined with the value 1, as OpenSpin defines it, and keeps the case you give, since OpenSpin's preprocessor tells names apart by case |
 | `-U` | blocks a `#pragma exportdef` | refused: P1 has no `#pragma exportdef` |
 | `-i` | writes the preprocessed source as `name__pre.spin2` | writes it as `name__pre.spin` |
 | `-l`, `-m` | the listing and the memory map | the same files, for the P1 program |

@@ -1,11 +1,164 @@
 package cli
 
-import "io"
+import (
+	"errors"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
 
-// p1Unavailable ends a compile for P1 once its command line has been read
-// and checked: this build has no P1 compiler. It writes one line to w,
-// ending with newline, and returns the exit code 1.
-func p1Unavailable(w io.Writer, newline string) int {
-	_, _ = io.WriteString(w, programName+": ERROR- P1 (Spin/PASM) compilation is not in this build yet"+newline)
+	"github.com/ironsheep/PNut-Fusion/internal/diag"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
+)
+
+// msgTooManyFiles is what OpenSpin prints when a compile opens more files
+// than it records (OpenSpin d1991aa openspin.cpp:107).
+const msgTooManyFiles = "Too many files!"
+
+// exitTooManyFiles is the code OpenSpin exits with after msgTooManyFiles: its
+// exit(-2), as a process reports it.
+const exitTooManyFiles = 254
+
+// p1Unsupported ends a P1 run that asks for what this build cannot do yet:
+// what names it. It writes one line to w, ending with newline, and returns
+// the exit code 1.
+func p1Unsupported(w io.Writer, what, newline string) int {
+	_, _ = io.WriteString(w, programName+": ERROR- P1 (Spin/PASM) "+what+" is not in this build yet"+newline)
 	return 1
+}
+
+// p1Defines are the defines a P1 compile starts from: each name defines as
+// value, in order, and then OpenSpin's own two, __SPIN__ and __TARGET__
+// (OpenSpin d1991aa openspin.cpp:387-424).
+func p1Defines(names []string, value string) preproc.Defs {
+	var defs preproc.Defs
+	for _, name := range names {
+		defs = defs.Define(name, value)
+	}
+	return defs.Define("__SPIN__", "1").Define("__TARGET__", "P1")
+}
+
+// topFolder is the folder OpenSpin adds to the end of its search for the top
+// file top: the text before its last "/", or none when it has no "/"
+// (OpenSpin d1991aa pathentry.cpp:54-74).
+func topFolder(top string) []string {
+	if i := strings.LastIndexByte(top, '/'); i >= 0 {
+		return []string{top[:i]}
+	}
+	return nil
+}
+
+// treeLine is the line OpenSpin prints for a child file it reaches at level
+// levels below the top object (OpenSpin d1991aa CompileSpin.cpp:210-218).
+func treeLine(level int, file string) string {
+	return strings.Repeat("  ", max(level-1, 0)) + "|-" + file + "\n"
+}
+
+// writeImage writes data to the file name, relative to dir, as OpenSpin
+// writes its output: a file that cannot be written is not written, and no
+// one is told.
+func writeImage(dir, name string, data []byte) {
+	if !filepath.IsAbs(name) {
+		name = filepath.Join(dir, name)
+	}
+	_ = os.WriteFile(name, data, 0o644)
+}
+
+// compileP1 compiles the session's source for P1 and writes its images: the
+// .binary, or the .dat under --dat-only, and the .eeprom under -F, each
+// announced as a P2 build announces its outputs. The preprocessor's messages
+// go to stderr as OpenSpin writes them, and an error as a diagnostic, on
+// stderr. It returns the exit code.
+func (s *session) compileP1() int {
+	o := &s.opts
+	switch {
+	case o.List:
+		return p1Unsupported(s.env.Stderr, "listing", "\r\n")
+	case o.Map:
+		return p1Unsupported(s.env.Stderr, "memory map", "\r\n")
+	case o.Intermediate:
+		return p1Unsupported(s.env.Stderr, "preprocessed source", "\r\n")
+	case o.Unused:
+		return p1Unsupported(s.env.Stderr, "unused method removal", "\r\n")
+	}
+	cfg := program.Config{
+		Top:          s.source,
+		Files:        source.Tree{Root: s.workDir},
+		Includes:     append(append([]string{}, s.includes...), topFolder(s.source)...),
+		Preprocess:   preproc.Unified(),
+		NoPreprocess: o.NoPreprocess,
+		EepromSize:   o.EepromBytes(),
+		DatOnly:      o.DatOnly,
+	}
+	if !o.NoPreprocess {
+		cfg.Defines = p1Defines(s.p1Defines, "1")
+	}
+	res, err := program.Compile(cfg)
+	for _, m := range res.Messages {
+		_, _ = io.WriteString(s.env.Stderr, m.String()+"\r\n")
+	}
+	if err != nil {
+		s.p1Failure(err)
+		return 1
+	}
+	a := artifacts{binary: res.Image}
+	if o.FlashFile && !o.DatOnly {
+		eeprom, err := res.Eeprom(o.EepromBytes())
+		if err != nil {
+			s.report.error(err.Error())
+			return 1
+		}
+		a.flash = eeprom
+	}
+	if err := s.writeOutputs(s.outputs, a); err != nil {
+		s.report.error(err.Error())
+		return 1
+	}
+	return 0
+}
+
+// p1Failure reports the error a P1 compile ended with. A compile an #error
+// ended has said why in the preprocessor's messages.
+func (s *session) p1Failure(err error) {
+	var pe *program.Error
+	switch {
+	case errors.Is(err, program.ErrStopped):
+	case errors.Is(err, source.ErrTooManyFiles):
+		s.report.error(msgTooManyFiles)
+	case errors.As(err, &pe):
+		s.report.diagnostic(p1Diagnostic(pe))
+	default:
+		s.report.error(err.Error())
+	}
+}
+
+// p1Diagnostic is a P1 compile error as a diagnostic: at its place, or at
+// line 1 of its file when it has none, with what OpenSpin tells of it.
+func p1Diagnostic(e *program.Error) diag.Diagnostic {
+	d := e.Detail()
+	out := diag.Diagnostic{File: e.File, Line: max(d.Line, 1), Column: d.Column, Msg: strings.TrimSpace(e.Msg)}
+	switch {
+	case d.EndOfFile:
+		out.Context = &diag.Context{EndOfFile: true}
+	case d.Item != "":
+		out.Context = &diag.Context{Source: d.Source, Item: d.Item}
+	}
+	return out
+}
+
+// definedAsGiven returns the -D values of a P1 compile as they were given,
+// for OpenSpin's preprocessor tells names apart by case: each value the
+// symbol check passed (session.symbols), less the one that is the source
+// file's name.
+func definedAsGiven(values []string, filename string, named bool) []string {
+	var names []string
+	for _, v := range values {
+		if (named && v == filename) || !isSymbolName(v) {
+			continue
+		}
+		names = append(names, v)
+	}
+	return names
 }

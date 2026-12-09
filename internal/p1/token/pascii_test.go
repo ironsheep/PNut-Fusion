@@ -47,3 +47,27 @@ func TestFromUTF8(t *testing.T) {
 		}
 	}
 }
+
+// A file read without the preprocessor is taken by its first bytes: UTF-16
+// big-endian is refused, UTF-16 little-endian and UTF-8 with its mark are
+// mapped to the font, and anything else is its bytes to the first NUL.
+func TestFromFile(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		in   []byte
+		want []byte
+		ok   bool
+	}{
+		{"UTF-16 big-endian", []byte{0xFE, 0xFF, 0x00, 'a'}, nil, false},
+		{"UTF-16 little-endian, marked", []byte{0xFF, 0xFE, 'a', 0, '\n', 0, 0xE9, 0}, []byte{'a', '\r', 0xE9}, true},
+		{"UTF-16 little-endian, unmarked", []byte{'a', 0, '\r', 0, '\n', 0, 'b'}, []byte{'a', '\r', 'b'}, true},
+		{"UTF-8, marked", []byte("\xEF\xBB\xBFcaf\xC3\xA9\n"), []byte("caf\xE9\r"), true},
+		{"bytes", []byte("a\nb\r\n\xC3\xA9\x00c"), []byte("a\rb\r\xC3\xA9"), true},
+		{"two bytes", []byte{'a', 0}, []byte{'a'}, true},
+	} {
+		got, ok := token.FromFile(tc.in)
+		if ok != tc.ok || !bytes.Equal(got, tc.want) {
+			t.Errorf("%s: FromFile(% X) = % X, %v; want % X, %v", tc.name, tc.in, got, ok, tc.want, tc.ok)
+		}
+	}
+}
