@@ -1,0 +1,4 @@
+line2_space.spin(2:2) : error : Block designator must be in first column
+Line:
+ CON
+Offending Item: CON

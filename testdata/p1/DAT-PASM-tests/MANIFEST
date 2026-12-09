@@ -57,6 +57,12 @@ case high_bytes_in_string
 	file top.spin
 	run no-golden=29 top.spin listing
 
+case ina_dest
+	file ctl_range.spin
+	file top.spin
+	run ctl_range.spin quiet
+	run top.spin quiet
+
 case label_size_carry
 	file top.spin
 	run top.spin quiet
@@ -100,3 +106,9 @@ case neg_origin
 case obj_gt64k_wrap
 	file top.spin
 	run top.spin listing
+
+case res_dat
+	file ctl_long.spin
+	file top.spin
+	run ctl_long.spin listing quiet
+	run top.spin listing quiet

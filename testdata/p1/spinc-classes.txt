@@ -198,9 +198,9 @@
 #   adjudication: OpenSpin behaviour, the P1 specification: spinc is more permissive
 #   authority:    PropellerCompiler.cpp:698, 1165; InstructionBlockCompiler.cpp:318, 374, 650, 674
 #
-# OS-BLOCK-COL-LINE1: 0 research cases, 0 committed tops, 1 focused top; 1 line: openspin-rejects 1
-#   what differs: an indented block designator on line 1
-#   adjudication: OpenSpin behaviour, the P1 specification (its line-1 column rule, entry 32 of testdata/p1/OPENSPIN-DEFECTS.md): spinc ignores the indent
+# OS-BLOCK-COL-LINE1: 0 research cases, 0 committed tops, 2 focused tops; 2 lines: openspin-rejects 2
+#   what differs: an indented block designator: two spaces on line 1, or any indent on a later line
+#   adjudication: OpenSpin behaviour, the P1 specification (its first-column rule for a block designator; the line-1 column defect is entry 32 of testdata/p1/OPENSPIN-DEFECTS.md): spinc ignores the indent
 #   authority:    Elementizer.cpp:620-623
 #
 # OS-LOCAL-SHADOW: 0 research cases, 0 committed tops, 5 focused tops; 5 lines: openspin-rejects 5
@@ -298,10 +298,10 @@
 #   adjudication: Spin Tools behaviour: spinc does not implement it
 #   authority:    preprocess.cpp:933-935
 #
-# REJ-PP-MISPLACED: 0 research cases, 0 committed tops, 2 focused tops; 2 lines: spinc-rejects 2
-#   what differs: a stray #else or #endif, or #error: OpenSpin reports it and still compiles, spinc fails
+# REJ-PP-MISPLACED: 0 research cases, 0 committed tops, 3 focused tops; 3 lines: spinc-rejects 3
+#   what differs: a stray #else or #endif, an unterminated #if, or #error: OpenSpin reports it and still compiles, spinc fails
 #   adjudication: Spin Tools behaviour
-#   authority:    preprocess.cpp:722-729, 783-786, 909-916; the goldens are binaries
+#   authority:    preprocess.cpp:339-350, 722-729, 783-786, 909-916; the goldens are binaries
 #
 # REJ-SPECIAL-SILENT: 0 research cases, 0 committed tops, 2 focused tops; 2 lines: spinc-fails 2
 #   what differs: _FREE as a method or _STACK as a VAR: OpenSpin rejects it with a message, spinc exits 1 after only a warning
@@ -336,6 +336,7 @@ CON-tests/con_int_fold/top.spin	default	REJ-NOTDAT
 CON-tests/con_int_fold_e26/top.spin	default	SCL-HIGH
 CON-tests/dev_block_ok/top.spin	default	REJ-DEVBLOCK
 CON-tests/dup_same_value_accepted/top.spin	default	REJ-DUPCONST
+CON-tests/line1col/line2_space.spin	default	OS-BLOCK-COL-LINE1
 CON-tests/stack_negative/top.spin	default	OS-NEGATIVE
 DAT-PASM-tests/dat_label_limit_minus1/top.spin	default	OS-LIMIT-TABLE
 DAT-PASM-tests/data_label_refs/top.spin	default	DATA-DOLLAR
@@ -463,6 +464,7 @@ PREPROC-tests/linecomment_brace/top.spin	default	OS-PP-INCOMMENT
 PREPROC-tests/macro_nonrecursive/top.spin	default	OS-PP-MACRO
 PREPROC-tests/stray_endif/top.spin	default	REJ-PP-MISPLACED
 PREPROC-tests/underscore_macro/top.spin	default	OS-PP-MACRO
+PREPROC-tests/unterm_ctl/top.spin	default	REJ-PP-MISPLACED
 PROGRAMS/1-wire_Routines/OW-SearchDemo.spin	unused	U-OPENSPIN-MORE
 PROGRAMS/1Mbaud_FullDuplexSerial_Fixed_baud-rate/Ser1Mb.spin	default	LABEL
 PROGRAMS/1Mbaud_FullDuplexSerial_Fixed_baud-rate/Ser1Mb.spin	unused	LABEL

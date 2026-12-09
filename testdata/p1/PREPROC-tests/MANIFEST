@@ -82,6 +82,14 @@ case linecomment_brace
 	file top.spin
 	run top.spin quiet
 
+case linecomment_ctl
+	file top.spin
+	run top.spin quiet
+
+case lineno_ctl
+	file top.spin
+	run top.spin quiet
+
 case macro_nonrecursive
 	file top.spin
 	run top.spin quiet
@@ -95,6 +103,10 @@ case stray_endif
 	run top.spin quiet
 
 case underscore_macro
+	file top.spin
+	run top.spin quiet
+
+case unterm_ctl
 	file top.spin
 	run top.spin quiet
 

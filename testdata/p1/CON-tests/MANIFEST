@@ -23,6 +23,10 @@ case clk_xtal_pll_encodings
 	file top.spin
 	run top.spin quiet
 
+case con_ctl
+	file top.spin
+	run top.spin listing quiet
+
 case con_float_fold
 	file top.spin
 	run top.spin quiet
@@ -110,6 +114,10 @@ case info_overflow
 case leading_text_as_con
 	file top.spin
 	run top.spin quiet
+
+case line1col
+	file line2_space.spin
+	run line2_space.spin quiet
 
 case numbers_lists
 	file top.spin

@@ -1,0 +1,4 @@
+ctl_range.spin(6:17) : error : Destination register cannot exceed $1FF
+Line:
+start   test    $200, #1 wz
+Offending Item: $200

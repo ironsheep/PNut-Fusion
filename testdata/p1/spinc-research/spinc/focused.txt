@@ -5,6 +5,7 @@ CON-tests/con_float_fold/top.spin|default|spinc-rejects|REJ-FLOATDIV0
 CON-tests/con_int_fold/top.spin|default|spinc-rejects|REJ-NOTDAT
 CON-tests/dev_block_ok/top.spin|default|spinc-rejects|REJ-DEVBLOCK
 CON-tests/dup_same_value_accepted/top.spin|default|spinc-rejects|REJ-DUPCONST
+CON-tests/line1col/line2_space.spin|default|openspin-rejects|OS-BLOCK-COL-LINE1
 CON-tests/stack_negative/top.spin|default|openspin-rejects|OS-NEGATIVE
 DAT-PASM-tests/dat_label_limit_minus1/top.spin|default|openspin-rejects|OS-LIMIT-TABLE
 DAT-PASM-tests/data_label_refs/top.spin|default|image-differs-same-size|DATA-DOLLAR
@@ -129,6 +130,7 @@ PREPROC-tests/linecomment_brace/top.spin|default|openspin-rejects|OS-PP-INCOMMEN
 PREPROC-tests/macro_nonrecursive/top.spin|default|openspin-rejects|OS-PP-MACRO
 PREPROC-tests/stray_endif/top.spin|default|spinc-rejects|REJ-PP-MISPLACED
 PREPROC-tests/underscore_macro/top.spin|default|openspin-rejects|OS-PP-MACRO
+PREPROC-tests/unterm_ctl/top.spin|default|spinc-rejects|REJ-PP-MISPLACED
 SPIN-tests/bit_range_increment/top.spin|default|image-differs-same-size|BITINC
 SPIN-tests/coginit_sub_ok/top.spin|default|image-differs-spinc-smaller|COGINIT-SUB
 UNUSED-tests/coginit_sub_unused/top.spin|unused|image-differs-spinc-smaller|COGINIT-SUB

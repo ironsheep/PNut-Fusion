@@ -11,7 +11,12 @@ URL.
 **Bar for an entry.** Reproduced on the pinned binary `dist/ref/openspin` (built by `make p1-tools`) from a committed
 corpus case (`testdata/p1/<AREA>-tests/<case>`), with a control that shows the check can tell right from wrong. An
 entry that rests on undefined behaviour (UB) is also shown on the sanitizer build of the same source
-(`dist/ref/openspin-san`, the build `p1gold` scans with), with a sanitizer control that is clean. Where a sentence
+(`dist/ref/openspin-san`, the build `p1gold` scans with), with a sanitizer control that is clean. A sanitizer run is
+*clean* when it has no finding `p1gold` classes as host-varying (`internal/tools/p1gold/sanitizer.go`). Every compile
+also reports the uniform-wrap findings of the symbol hash, signed overflow and left shifts at `Utilities.h:211-217`, and a
+control may report other uniform-wrap findings (`CON/con_ctl` reports the multiply at `ExpressionResolver.cpp:835`
+and a literal's at `Elementizer.cpp:152`): every two's-complement host defines those the same way, and they are not
+counted. Where a sentence
 below is a reading of the source and not a measurement, it says so. A control that is not a corpus case is a
 program run by hand on the pinned binary and is described in the entry.
 
@@ -484,10 +489,9 @@ error.
 **Reproduced** (`CON/con_int_fold_e25`): the words `7 / 0` = 0, `7 // 0` = 7, `$80000000 / -1` = `$80000000`,
 `$80000000 // -1` = 0 on this host (aarch64; an x86 host traps, which was not measured here). `CON/div_zero` (`1 / 0`
 in a CON): accepted, a 28-byte image. Sanitizer build: `ExpressionResolver.cpp:847:33` and `:852:29` `division by zero`.
-**Control** (a program run by hand, not a corpus case): `7 / 2`, `7 // 2`, `-7 / 2`, `-7 // 2` fold to 3, 1, -3, -1;
-sanitizer clean.
+**Control** (`CON/con_ctl`): `7 / 2`, `7 // 2`, `-7 / 2`, `-7 // 2` fold to 3, 1, -3, -1; sanitizer clean.
 **Goldens.** Defect: none (`no-golden=25`: `con_int_fold_e25`, `div_zero`). Control: `CON/con_int_fold/top.binary.GOLD`
-holds the ordinary folds.
+holds the ordinary folds, `con_ctl/top.v.binary.GOLD` those four with the controls of entries 26 to 28.
 **Corrected behaviour (decided).** Constant `/` or `//` by zero is the compile error "Divide by zero"; `INT_MIN / -1`
 is `INT_MIN` and `INT_MIN // -1` is 0. **Authority.** OpenSpin's own, unused `error_dbz`.
 **Difference for users.** OpenSpin's constant `/` and `//` by zero are undefined; PNut-Fusion reports "Divide by zero".
@@ -501,9 +505,10 @@ The unsigned high word of that product is `$FFFFFFFE`, the signed one is 0; neit
 other five products in the same run are right (`$ffff0000 ** $ffff0000` = `$FFFE0001`, `$12345678 ** $9abcdef0` =
 `$0B00EA4E`, `$80000000 ** 2` = 1, `$0000ffff ** $0001ffff` = 1, `$7fffffff ** $7fffffff` = `$3FFFFFFF`). Sanitizer
 build: signed overflow of `65535 * 65535` at `ExpressionResolver.cpp:832` and `:835`.
-**Controls.** The five correct products above (same leg), and a run by hand of `$ffff0000 ** $ffff0000` (=
+**Controls.** The five correct products above (same leg), and `CON/con_ctl` (`$ffff0000 ** $ffff0000` =
 `$FFFE0001`).
-**Goldens.** Defect: `con_int_fold_e26/top.binary.GOLD`. Control: `con_int_fold/top.binary.GOLD`. Spin Tools agrees
+**Goldens.** Defect: `con_int_fold_e26/top.binary.GOLD`. Control: `con_int_fold/top.binary.GOLD`,
+`con_ctl/top.v.binary.GOLD`. Spin Tools agrees
 with OpenSpin on the carry-losing lines and differs on three correct ones (`spinc-classes.txt`, class SCL-HIGH).
 **Why it carries no marker.** The wrong value comes from the mask at line 834, which is deterministic on every host.
 The only undefined operation is signed overflow in the partial products, which `p1gold`'s scan classes as uniform
@@ -525,10 +530,10 @@ follows the P1 definition.
 1, `1 <- 33` = 2, `$F0 -> 256` = `$F0`, `$F0 -> 36` = `$0F`. Sanitizer build: `shift exponent 32 is too large` at
 `ExpressionResolver.cpp:648:29`, `:644:43`, `:738:29`, `Utilities.cpp:828:39`. Twenty-eight `PROGRAMS` runs carry the
 marker for the same reason: a program of the four tops listed in the table folds such a shift in its constants.
-**Controls.** `CON/rotate_ops` (in-range rotates: `$C0000000`, `$23456781`), and a run by hand of `1 << 31`,
-`1 << 1`, `$80000000 ~> 8`, `$12345678 -> 4`; sanitizer clean on `rotate_ops`.
+**Controls.** `CON/rotate_ops` (in-range rotates: `$C0000000`, `$23456781`), and `CON/con_ctl` (`1 << 31`,
+`1 << 1`, `$80000000 ~> 8`, `$12345678 -> 4`); sanitizer clean on `rotate_ops`.
 **Goldens.** Defect: none (`no-golden=27`: `con_int_fold_e27`, `rotate_ops_e27`, and the 28 `PROGRAMS` runs named in
-the table). Control: `rotate_ops/top.loud.v.{binary,exit,stdout}.GOLD`.
+the table). Control: `rotate_ops/top.loud.v.{binary,exit,stdout}.GOLD`, `con_ctl/top.v.binary.GOLD`.
 **Corrected behaviour (decided).** Counts are taken mod 32, the P1 hardware's. The values above are those, so the
 pinned build agrees with the corrected behaviour on this host; other hosts need not.
 **Difference for users.** OpenSpin's constant shifts and rotates by 32 or more depend on the host compiler;
@@ -542,8 +547,9 @@ yields the host's NaN.
 `$80000000`, `trunc(1.0e20)` = `$7FFFFFFF`, `0.0 / 0.0` = `$7FC00000` on this host (aarch64; an x86-64 host differs,
 which was not measured here). Sanitizer build: `3e+09 is outside the range of representable values of type 'int'` at
 `ExpressionResolver.cpp:376:60` and `:407:53`.
-**Control** (a run by hand): `round(3.0e3)` = 3000, `trunc(-3.0e3)` = -3000; sanitizer clean.
-**Goldens.** Defect: none (`no-golden=28`: `con_float_fold_e28`). Control: `con_float_fold/top.binary.GOLD`.
+**Control** (`CON/con_ctl`): `round(3.0e3)` = 3000, `trunc(-3.0e3)` = -3000; sanitizer clean.
+**Goldens.** Defect: none (`no-golden=28`: `con_float_fold_e28`). Control: `con_float_fold/top.binary.GOLD`,
+`con_ctl/top.v.binary.GOLD`.
 **Corrected behaviour (decided).** Out-of-range `round`/`trunc` saturate to `$7FFFFFFF` or `$80000000`, NaN gives 0;
 `0.0 / 0.0` is `$7FC00000`.
 **Difference for users.** OpenSpin's constant float-to-integer conversions out of range depend on the host;
@@ -601,10 +607,11 @@ the error is raised at `:539`).
 small and a block designator with one leading space is accepted.
 **Reproduced.** `EXCEPT/local_array_too_big` (the error on line 1): `(1:13)`; `CON/block_line1_space` (` CON` on
 line 1): accepted; `EXCEPT/block_line1_two_spaces` (`  CON`): `(1:2) Block designator must be in first column`.
-**Controls.** `EXCEPT/first_line_column` (the same text on line 2): `(2:14)`; a run by hand of ` CON` on line 2: refused
-at `(2:2)`.
+**Controls.** `EXCEPT/first_line_column` (the same text on line 2): `(2:14)`; `CON/line1col` (` CON` on line 2):
+refused at `(2:2)`.
 **Goldens.** Defect: `local_array_too_big/top.errout.GOLD`, `block_line1_space/top.v.binary.GOLD`,
-`block_line1_two_spaces/top.errout.GOLD`. Control: `first_line_column/top.errout.GOLD`.
+`block_line1_two_spaces/top.errout.GOLD`. Control: `first_line_column/top.errout.GOLD`,
+`line1col/line2_space.errout.GOLD`.
 **Corrected behaviour.** Line 1 is counted like every other line: the first error above is `(1:14)`, and an indented
 block designator on line 1 is refused. **Authority.** The line-2 control (class OS-BLOCK-COL-LINE1).
 **Difference for users.** OpenSpin's columns on line 1 are one too small and an indented block designator on line 1 is
@@ -694,14 +701,14 @@ leg. (D7 is entered under 29.)
 | D | Defect | Reproduced | Control | Corrected behaviour |
 |---|---|---|---|---|
 | D2 | `{` inside a string disables macros | `PREPROC/brace_string` `(8:10) Expected an expression term` | `brace_string_control` rc 0 | a string never starts a comment |
-| D3 | `{` in a `'` comment disables macros | `linecomment_brace` same error | a run by hand of the same program with a `'` comment that holds no brace, rc 0 | a `'` comment never starts a brace comment |
+| D3 | `{` in a `'` comment disables macros | `linecomment_brace` same error | `linecomment_ctl`: the same program with a `'` comment that holds no brace, rc 0 | a `'` comment never starts a brace comment |
 | D4 | comment depth leaks across files and passes | `OBJ/incomment_leak` `(2:9) Expected "," ...` | `incomment_leak_control` rc 0 | state reset per file and pass |
 | D5 | CRLF shifts line numbers once a macro is used | `crlf_define` `(6:7)` | `crlf_control` `(5:7)` | the true line |
 | D6 | UTF-16 without BOM loses the first character | `utf16_nobom` `(1:7) Expected "=" ...` | `utf16_control` rc 0 | the character kept |
 | D8 | `mungetc` underflow | `include_2byte` doubles the first byte; `include_1byte` loses the newline | `include_3byte_control` reads `5` whole | no underflow |
-| D9 | an error in an include carries the includer's name and line | `EXCEPT/include_lineno` `top.spin(7:7)` for line 4 | a run by hand of the same top with the `#include` line replaced by a comment: the error is at `(4:7)` | origin tracking |
+| D9 | an error in an include carries the includer's name and line | `EXCEPT/include_lineno` `top.spin(7:7)` for line 4 | `lineno_ctl`: the same top with the `#include` line replaced by a comment: the error is at `(4:7)` | origin tracking |
 | D10 | `-u` repeats messages and warns "redefining" | `UNUSED/define_second_pass` | the same without `-u`: once, no warning | no repeat, no warning |
-| D11 | one unterminated `#if` reported three times | `EXCEPT/unterminated_cross` | a run by hand of one file with a single unterminated `#ifndef`: reported once | frames matched by frame |
+| D11 | one unterminated `#if` reported three times | `EXCEPT/unterminated_cross` | `unterm_ctl`: one file with a single unterminated `#ifndef`: reported once | frames matched by frame |
 | D12 | an include of a missing file is silent | `include_basic` (includes `missing.spin`) rc 0, no output | `EXCEPT/include_badquote` does speak | "Unable to open file" |
 | D13 | names starting with `_` never substitute | `underscore_macro` `Undefined symbol` `_X` | `dir_cond` (plain name works) | `_X` and `__SPIN__` substitute |
 | D14 | `#else` text printed for `#elseifdef`/`#elseifndef` | `EXCEPT/dir_errors` lines 3 and 4 | line 2 (`#else`), line 5 (`#endif`) | the right keyword |
@@ -717,7 +724,8 @@ control `include_3byte_control` is clean.
 `top.exit.GOLD`); `define_second_pass/top.u.binary.GOLD`, `top.u.stderr.GOLD` (`-u`-only);
 `unterminated_cross/top.{binary,stderr}.GOLD`; `include_basic/top.binary.GOLD`; `dir_errors/top.{binary,stderr}.GOLD`.
 No golden: `include_1byte`, `only_newline` (`no-golden=39`). Control goldens: the controls' `top.binary.GOLD` or
-`top.errout.GOLD`, `include_badquote` and `dir_cond/top.{binary,stderr}.GOLD`. A control run by hand has none.
+`top.errout.GOLD`, `include_badquote` and `dir_cond/top.{binary,stderr}.GOLD`; `linecomment_ctl/top.binary.GOLD`,
+`lineno_ctl/top.errout.GOLD`, `unterm_ctl/top.{binary,stderr}.GOLD`.
 **Authority.** Readings of the source: D2 the word parser keeps a quoted string as one word so it is not expanded, then
 the comment tracker reads the string (`preprocess.cpp:484-499`); D3 `pp_setcomments(..., "'", "{", "}")` passes a
 line-comment string that is never used (`:996-1001`); D4 comment depth is never reset (`pp_init` only); D10 define
@@ -737,8 +745,9 @@ not.
 **Reproduced** (`CON/con_int_fold_e40`: forty `!` and forty `-` before `5`): rc 0, a 36-byte image with the correct
 values 5 and 5 on this build. Sanitizer build: `ExpressionResolver.cpp:197:60` `index 32 out of bounds for type 'int
 [32]'` and `:633:65` `index 39 out of bounds for type 'int [32]'`.
-**Controls.** A run by hand of short expressions: sanitizer clean; `CON/con_int_fold`: compiles.
-**Goldens.** Defect: none (`no-golden=40`: `con_int_fold_e40`). Control: `con_int_fold/top.binary.GOLD`.
+**Controls.** `CON/con_ctl` (short expressions): sanitizer clean; `CON/con_int_fold`: compiles.
+**Goldens.** Defect: none (`no-golden=40`: `con_int_fold_e40`). Control: `con_int_fold/top.binary.GOLD`,
+`con_ctl/top.v.binary.GOLD`.
 **Corrected behaviour.** No write outside the array; PNut-Fusion either evaluates any number of pending operators or
 refuses an over-complex expression with "Expression is too complex" (its choice); for this case 5 and 5.
 **Difference for users.** OpenSpin overruns an internal array on a constant expression with more than 32 pending
@@ -771,11 +780,12 @@ and #44 are feature requests and have no entry.
 **Issue:** `https://github.com/parallaxinc/OpenSpin/issues/42`. **Maintainer:** original behaviour, documented.
 **Reproduced.** `DAT-PASM/dat_directives` (`-v`): `b res 1`, `c res`, `d res 3` and `e` (after `org`) all share image
 offset `$2C`, and the image holds `a`=1, `e`=2, `f`=3, the `nop` word, `g`=4 with no gap for the five `res` longs. A
-run by hand of `a long`, `b res 2`, `c long`: `C`'s cog address is `$0C` (3 longs in) but its data is the second long of
-the image (`$11111111 $22222222`).
-**Control.** The same program with `long 0[2]` in place of `res 2`: the same cog address for `C`, and its data is the
-fourth long, after two zero longs.
-**Goldens.** `dat_directives/top.binary.GOLD` (equal to the pinned output; entry 22's control leg). No no-golden leg.
+`DAT-PASM/res_dat` `top.spin` (`a long`, `b res 2`, `c long`): `C`'s cog address is `$0C` (3 longs in) but its data is
+the second long of the image (`$11111111 $22222222`).
+**Control.** `res_dat` `ctl_long.spin`, the same program with `long 0[2]` in place of `res 2`: the same cog address for
+`C`, and its data is the fourth long, after two zero longs.
+**Goldens.** `dat_directives/top.binary.GOLD` (equal to the pinned output; entry 22's control leg),
+`res_dat/top.v.binary.GOLD`; control `res_dat/ctl_long.v.binary.GOLD`. No no-golden leg.
 **Behaviour.** `res` reserves cog space and adds no image bytes, so data after it sits in the image where it would be if
 the space were absent; this is the documented `res` and is kept byte for byte. **Improvement (opt-in):** a warning when
 data follows a `res` inside the loaded image.
@@ -806,11 +816,12 @@ preprocessor reports this line` appears twice. **Control** (`openspin top.spin`)
 
 ## 45. `ina` as a destination (`test ina, x`) is accepted silently (upstream #43) - ORIGINAL
 
-**Issue:** `https://github.com/parallaxinc/OpenSpin/issues/43`. No corpus case shows it yet.
-**Reproduced** (a program run by hand, `test ina, #1 wz`): rc 0, no message and no warning, the word `$627FE401`
-(destination field `$1F2`, `ina`). **Control** (`test $200, #1 wz`): `Destination register cannot exceed $1FF`, so the
-assembler does report range errors.
-**Goldens.** None. **Behaviour.** The P1 hardware reads the shadow register for a destination operand, not the pins;
+**Issue:** `https://github.com/parallaxinc/OpenSpin/issues/43`.
+**Reproduced** (`DAT-PASM/ina_dest` `top.spin`, `test ina, #1 wz`): rc 0, no message and no warning, the word
+`$627FE401` (destination field `$1F2`, `ina`). **Control** (`ina_dest` `ctl_range.spin`, `test $200, #1 wz`):
+`Destination register cannot exceed $1FF`, so the assembler does report range errors.
+**Goldens.** `ina_dest/top.binary.GOLD`; control `ina_dest/ctl_range.errout.GOLD`.
+**Behaviour.** The P1 hardware reads the shadow register for a destination operand, not the pins;
 OpenSpin assembles the instruction as written and says nothing, as the original compiler does. Kept byte for byte.
 **Improvement (opt-in):** a warning when `ina` or `inb` is a destination that is read.
 **Difference for users.** None by default.

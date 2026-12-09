@@ -306,8 +306,8 @@ var Classes = []Class{
 	},
 	{
 		Name:         "OS-BLOCK-COL-LINE1",
-		Symptom:      "an indented block designator on line 1",
-		Adjudication: "OpenSpin behaviour, the P1 specification (its line-1 column rule, entry 32 of testdata/p1/OPENSPIN-DEFECTS.md): spinc ignores the indent",
+		Symptom:      "an indented block designator: two spaces on line 1, or any indent on a later line",
+		Adjudication: "OpenSpin behaviour, the P1 specification (its first-column rule for a block designator; the line-1 column defect is entry 32 of testdata/p1/OPENSPIN-DEFECTS.md): spinc ignores the indent",
 		Authority:    "Elementizer.cpp:620-623",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
@@ -452,9 +452,9 @@ var Classes = []Class{
 	},
 	{
 		Name:         "REJ-PP-MISPLACED",
-		Symptom:      "a stray #else or #endif, or #error: OpenSpin reports it and still compiles, spinc fails",
+		Symptom:      "a stray #else or #endif, an unterminated #if, or #error: OpenSpin reports it and still compiles, spinc fails",
 		Adjudication: "Spin Tools behaviour",
-		Authority:    "preprocess.cpp:722-729, 783-786, 909-916; the goldens are binaries",
+		Authority:    "preprocess.cpp:339-350, 722-729, 783-786, 909-916; the goldens are binaries",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
