@@ -15,7 +15,9 @@ const floatLimit = 127
 const minNormal = 0x1p-1022
 
 // float32Overflow is the smallest float64 that rounds to infinity as a
-// float32: halfway between the largest float32 and 2**128.
+// float32: halfway between the largest float32 and 2**128. A literal at or
+// above it is out of range, where OpenSpin accepts it as infinity (ledger entry
+// 24).
 const float32Overflow = 0x1.ffffffp127
 
 // float reads a float literal from the lexer's offset: its digits, one ".",
@@ -54,8 +56,8 @@ read:
 // floatBits converts the longest prefix of s that is a decimal number, with
 // an exponent only when a digit follows its "e" and sign, to a float64 and then
 // to a float32, and returns the float32's bits. It is false when no prefix is a
-// number, or the float64 is out of range: too large, or too small and not zero.
-// A float64 too large for a float32 is infinity.
+// number, or the float64 is out of range: too large for a float64 or for a
+// float32, or too small and not zero.
 func floatBits(s []byte) (uint32, bool) {
 	i, digits := 0, 0
 	nonZero := false
@@ -86,11 +88,8 @@ func floatBits(s []byte) (uint32, bool) {
 		}
 	}
 	f, err := strconv.ParseFloat(string(s[:i]), 64)
-	if err != nil || (f == 0 && nonZero) || (f != 0 && f < minNormal) {
+	if err != nil || (f == 0 && nonZero) || (f != 0 && f < minNormal) || f >= float32Overflow {
 		return 0, false
-	}
-	if f >= float32Overflow {
-		return math.Float32bits(float32(math.Inf(1))), true
 	}
 	return math.Float32bits(float32(f)), true
 }

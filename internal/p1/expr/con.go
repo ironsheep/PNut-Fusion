@@ -1,0 +1,246 @@
+package expr
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// Pass is one of the two readings of an object's CON blocks.
+type Pass uint8
+
+const (
+	// FirstPass defines the constants whose expressions can be resolved with
+	// what is defined so far. A name that is not yet defined makes its
+	// expression undefined, and the constant it is for is left to the second
+	// pass. A name that is defined is an error, for no constant is defined
+	// twice.
+	FirstPass Pass = iota
+	// SecondPass resolves every expression, and defines the constants the first
+	// pass left. A name defined by the first pass is read again, and must come
+	// to the value it has.
+	SecondPass
+)
+
+// Constant is a constant a CON block defines.
+type Constant struct {
+	// Name is the constant's name, in upper case.
+	Name string
+	// Float is set for a float constant.
+	Float bool
+	// Value is the constant's value, or the bits of its value when Float is set.
+	Value int32
+	// Start and End are the bytes of the name where the constant is defined.
+	Start, End int
+}
+
+// Constants reads the CON blocks of f in one pass, defining each constant in
+// syms as it is met, and returns the constants it defined, in the order it
+// defined them. A constant the pass reads again, because the first pass has
+// defined it, is not among them.
+//
+// Text before the first block is read as a CON block, as OpenSpin does
+// (OpenSpin d1991aa PropellerCompiler.cpp:350-462). A block designator of
+// another kind ends the block, and the next CON designator starts the next.
+// Each block starts its enumeration at 0.
+//
+// The error is the first one the pass meets, with the bytes it blames.
+func Constants(f *token.File, syms *symbols.Table, pass Pass) ([]Constant, *token.Error) {
+	c := &conPass{r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass}
+	if !c.blocks() {
+		return nil, c.r.fail()
+	}
+	return c.defined, nil
+}
+
+// conPass is one reading of the CON blocks.
+type conPass struct {
+	r       *Resolver
+	syms    *symbols.Table
+	second  bool
+	defined []Constant
+
+	// The enumeration a block is in: the value its next name takes, and whether
+	// the value is known. It is not when an expression of the enumeration
+	// could not be resolved yet.
+	enumValid bool
+	enumValue int32
+
+	// verify is set while the item being read starts with a constant that is
+	// already defined, whose type and value are those verified.
+	verify      bool
+	verifyType  symbols.Type
+	verifyValue int32
+}
+
+// blocks reads every CON block of the text.
+func (c *conPass) blocks() bool {
+	r := c.r
+	var eof, ok bool
+	for !eof {
+		c.enumValid, c.enumValue = true, 0
+		blockEnded := false
+		for !eof && !blockEnded {
+			if eof, ok = r.next(); !ok {
+				return false
+			}
+			if r.tok.Type == symbols.End {
+				continue
+			}
+			for !eof {
+				c.verify = false
+				switch r.tok.Type {
+				case symbols.Con, symbols.ConFloat:
+					if !c.second {
+						r.err = errtext.ExpectedUniqueConstantName
+						return false
+					}
+					c.verify, c.verifyType, c.verifyValue = true, r.tok.Type, r.tok.Value
+					if !c.item() {
+						return false
+					}
+				case symbols.Undefined:
+					if !c.item() {
+						return false
+					}
+				case symbols.Pound:
+					res, ok := r.resolve(Options{MustResolve: c.second, Integer: true})
+					if !ok {
+						return false
+					}
+					c.enumValid = !res.Undefined
+					if c.enumValid {
+						c.enumValue = res.Value
+					}
+				case symbols.Block:
+					r.cur.Backup()
+					blockEnded = true
+				default:
+					r.err = errtext.ExpectedUniqueConstantName
+					return false
+				}
+				if blockEnded {
+					break
+				}
+				comma, ok := c.commaOrEnd()
+				if !ok {
+					return false
+				}
+				if !comma {
+					break
+				}
+				if eof, ok = r.next(); !ok {
+					return false
+				}
+			}
+		}
+		if !eof {
+			if eof, ok = c.nextBlock(); !ok {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// nextBlock reads on to the next CON designator, which must start its line, and
+// stops after it. At the end of the text it stops with eof set. ok is false for
+// a designator not in the first column and for a lexical error.
+func (c *conPass) nextBlock() (eof, ok bool) {
+	r := c.r
+	for {
+		var lexOK bool
+		eof, lexOK = r.next()
+		if !lexOK {
+			return false, false
+		}
+		if eof {
+			return true, true
+		}
+		if r.tok.Type == symbols.Block && r.tok.Value == symbols.BlockCon {
+			if r.tok.Pos.Col != 1 {
+				r.err = errtext.BlockNotInFirstColumn
+				return false, false
+			}
+			return false, true
+		}
+	}
+}
+
+// commaOrEnd reads the element that follows an item: a comma, or the end of
+// the line.
+func (c *conPass) commaOrEnd() (comma, ok bool) {
+	r := c.r
+	r.next()
+	switch r.tok.Type {
+	case symbols.Comma:
+		return true, true
+	case symbols.End:
+		return false, true
+	}
+	r.err = errtext.ExpectedCommaOrEnd
+	return false, false
+}
+
+// item reads the rest of an item that starts with a name: "name = expression",
+// "name[expression]", or the name alone, the last two being names of an
+// enumeration.
+func (c *conPass) item() bool {
+	r := c.r
+	name, at := r.tok.Name, r.at
+	r.next()
+	switch r.tok.Type {
+	case symbols.Equal:
+		res, ok := r.resolve(Options{MustResolve: c.second})
+		if !ok {
+			return false
+		}
+		if !res.Undefined {
+			return c.assign(name, at, res.Float, res.Value)
+		}
+	case symbols.LeftB:
+		res, ok := r.resolve(Options{MustResolve: c.second, Integer: true})
+		if !ok || !r.expect(symbols.RightB) {
+			return false
+		}
+		if res.Undefined {
+			c.enumValid = false
+		} else if c.enumValid {
+			value := c.enumValue
+			c.enumValue = res.Value + value
+			return c.assign(name, at, false, value)
+		}
+	case symbols.Comma, symbols.End:
+		r.cur.Backup()
+		if c.enumValid {
+			value := c.enumValue
+			c.enumValue = 1 + value
+			return c.assign(name, at, false, value)
+		}
+	default:
+		r.err = errtext.ExpectedConItemEnd
+		return false
+	}
+	return true
+}
+
+// assign defines the constant name, whose name is the bytes at, as value: or,
+// for a constant that is already defined, checks that it has that type and
+// value.
+func (c *conPass) assign(name string, at span, float bool, value int32) bool {
+	typ := symbols.Con
+	if float {
+		typ = symbols.ConFloat
+	}
+	if c.verify {
+		c.r.at = at
+		if c.verifyType != typ || c.verifyValue != value {
+			c.r.err = errtext.SymbolDefined
+			return false
+		}
+		return true
+	}
+	c.syms.Add(name, typ, value, 0)
+	c.defined = append(c.defined, Constant{Name: name, Float: float, Value: value, Start: at.start, End: at.end})
+	return true
+}

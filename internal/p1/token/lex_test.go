@@ -327,6 +327,9 @@ func TestLexicalErrors(t *testing.T) {
 		{"x 4294967300", errtext.ConstantTooBig, 2, 12, con},
 		{"x $1_0000_0000", errtext.ConstantTooBig, 2, 14, con},
 		{"x 1e999", errtext.FloatOutOfRange, 2, 7, und},
+		{"x 1e39", errtext.FloatOutOfRange, 2, 6, und},
+		{"x 3.5e38", errtext.FloatOutOfRange, 2, 8, und},
+		{"x 3.4028236e38", errtext.FloatOutOfRange, 2, 14, und},
 		{"x 1e-310", errtext.FloatOutOfRange, 2, 8, und},
 		{"x 1e-400 y", errtext.FloatOutOfRange, 2, 9, und},
 		{"x %101e", errtext.FloatOutOfRange, 2, 3, und},
@@ -371,8 +374,8 @@ func TestNumbers(t *testing.T) {
 		next string // the text of the element after the literal, if any
 	}{
 		{"16777217.0", symbols.ConFloat, 0x4B800000, ""}, // rounded to a float64, then to a float32
-		{"1e39", symbols.ConFloat, 0x7F800000, ""},
 		{"3.4e38", symbols.ConFloat, 0x7F7FC99E, ""},
+		{"3.4028235e38", symbols.ConFloat, 0x7F7FFFFF, ""},
 		{"1e-46", symbols.ConFloat, 0, ""},
 		{"3.0e-45", symbols.ConFloat, 2, ""},
 		{"1e-40", symbols.ConFloat, 0x000116C2, ""},

@@ -1,0 +1,649 @@
+// Package expr resolves the constant expressions of a Spin1 object, and
+// compiles its CON blocks.
+//
+// A constant is an integer, an int32, or a float, the bits of a float32, and an
+// expression is one or the other: the first constant in it decides, and a
+// constant of the other kind is an error (OpenSpin d1991aa
+// ExpressionResolver.cpp:284-317). The resolver is the one place the compiler
+// evaluates such an expression: CON values, the operands of DAT, the sizes of
+// arrays, enumeration steps and the arguments of directives all come from it.
+// Only a few results depend on more than the rules of the language, and each
+// has one definition: see the functions of fold.go.
+//
+// The resolver reads its tokens from a token.Cursor, and finds the names among
+// the symbols of a symbols.Table as it reads them, so a name defined while the
+// resolver runs, as a constant is, is found by the next expression. A name no
+// table has is undefined: an error when the expression must resolve, and
+// otherwise a value of 0 that the caller does not keep, so that a constant may
+// be used before its definition on the first of a CON block's two passes.
+package expr
+
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+)
+
+// maxPending is the most values an expression holds at once, while the
+// operands of its operators are read. An eleventh is an error. Operators wait
+// on a list that has no limit (OpenSpin d1991aa PropellerCompilerInternal.h:80
+// keeps 32, and writes past the end of them: ledger entry 40).
+const maxPending = 10
+
+// mode is the kind of the expression being resolved.
+type mode uint8
+
+const (
+	uncommitted mode = iota // no constant has been read
+	integer
+	float
+)
+
+// Options say how one expression is resolved.
+type Options struct {
+	// MustResolve makes an undefined name an error. Without it the name is
+	// accepted, and Result.Undefined says one was seen.
+	MustResolve bool
+	// Integer starts the expression in integer mode. Otherwise its first
+	// constant decides.
+	Integer bool
+	// Operand, when not nil, resolves the operand of a DAT instruction or
+	// directive, where a register, "$", a DAT label and "@" are allowed.
+	Operand *Operand
+}
+
+// Operand is what a DAT operand knows that a constant expression does not.
+type Operand struct {
+	// Org is the address in the cog "$" stands for, in bytes.
+	Org int32
+	// LocalCounter is the number of the DAT symbol the local labels, those
+	// that start with ":", belong to.
+	LocalCounter uint32
+}
+
+// Result is a resolved expression.
+type Result struct {
+	// Value is the value: an integer, or the bits of a float32 when Float is set.
+	Value int32
+	// Float is set for a float expression.
+	Float bool
+	// Undefined is set when a name in the expression was undefined. The value
+	// of such an expression is not meaningful.
+	Undefined bool
+}
+
+// span is a run of bytes of the text.
+type span struct{ start, end int }
+
+// Resolver resolves expressions read from one cursor. A Resolver is not safe
+// for concurrent use. After it returns an error the cursor is where the error
+// was found, and the Resolver is not used further.
+type Resolver struct {
+	f    *token.File
+	cur  *token.Cursor
+	syms *symbols.Table
+
+	// tok is the element read last, with its name looked up. at is the bytes
+	// an error blames: those of tok, until a stage that restores them. err is
+	// the text of the error, when there is one.
+	tok token.Token
+	at  span
+	err errtext.Error
+
+	// The expression being resolved.
+	mode        mode
+	mustResolve bool
+	operand     *Operand
+	undefined   bool
+	stack       [16]int32 // values, of which at most maxPending are in use
+	depth       int       // values in use
+	pending     []symbols.Operator
+	term        int32 // the constant just read
+}
+
+// NewResolver returns a Resolver that reads f's tokens from cur and looks
+// names up in syms.
+func NewResolver(f *token.File, cur *token.Cursor, syms *symbols.Table) *Resolver {
+	return &Resolver{f: f, cur: cur, syms: syms}
+}
+
+// Resolve reads one expression from the cursor, and leaves the cursor after
+// it, at the element that ended it. On an error it returns the text, and the
+// element it blames.
+func (r *Resolver) Resolve(o Options) (Result, *token.Error) {
+	res, ok := r.resolve(o)
+	if !ok {
+		return Result{}, r.fail()
+	}
+	return res, nil
+}
+
+// resolve is Resolve, with the error left in the Resolver.
+func (r *Resolver) resolve(o Options) (Result, bool) {
+	r.mode = uncommitted
+	if o.Integer {
+		r.mode = integer
+	}
+	r.mustResolve = o.MustResolve
+	r.operand = o.Operand
+	r.undefined = false
+	r.depth = 0
+	r.pending = r.pending[:0]
+	r.err = ""
+
+	if _, ok := r.next(); !ok {
+		return Result{}, false
+	}
+	start := r.at.start
+	r.cur.Backup()
+	r.expression()
+	if r.err != "" {
+		return Result{}, false
+	}
+	r.cur.Backup()
+	if _, ok := r.next(); !ok {
+		return Result{}, false
+	}
+	r.at.start = start
+	return Result{Value: r.slot(r.depth - 1), Float: r.mode == float, Undefined: r.undefined}, true
+}
+
+// fail returns the error that has been set, blaming the bytes at.
+func (r *Resolver) fail() *token.Error {
+	return &token.Error{Msg: r.err, Start: r.at.start, End: r.at.end, Pos: r.f.Position(r.at.start)}
+}
+
+// next reads the next element, with a name looked up among the symbols. It
+// reports whether it is the end of the file, and false when it is in lexical
+// error, which is then the error.
+func (r *Resolver) next() (eof, ok bool) {
+	tok, lexErr := r.cur.Next()
+	if lexErr == nil && tok.Type == symbols.Undefined && tok.Name != "" {
+		if e, found := r.syms.Find(tok.Name); found {
+			tok.Entry = e
+		}
+	}
+	r.tok = tok
+	r.at = span{tok.Start, tok.End}
+	if lexErr != nil {
+		r.err = r.f.Err.Msg
+		return tok.EOF, false
+	}
+	return tok.EOF, true
+}
+
+// expect reads the next element, and sets the error unless it is a typ: one of
+// "(", ")", "]" and "#", the elements the resolver asks for. The error replaces
+// any set before, lexical or not (OpenSpin d1991aa Elementizer.cpp:563-593).
+func (r *Resolver) expect(typ symbols.Type) bool {
+	value := r.tok.Value
+	if _, ok := r.next(); !ok || r.tok.Type != typ {
+		switch typ {
+		case symbols.Left:
+			r.err = errtext.ExpectedLeftParen
+		case symbols.Right:
+			r.err = errtext.ExpectedRightParen
+		case symbols.RightB:
+			r.err = errtext.ExpectedRightBracket
+		case symbols.Pound:
+			r.err = errtext.ExpectedPound
+		default:
+			// OpenSpin's text for an element it has none for.
+			r.err = errtext.AddressNotLong
+		}
+		return false
+	}
+	r.tok.Value = value
+	return true
+}
+
+// peekPound reads the next element, and steps back over it unless it is a "#".
+// The bytes an error blames are the element's either way.
+func (r *Resolver) peekPound() bool {
+	r.next()
+	if r.tok.Type == symbols.Pound {
+		return true
+	}
+	r.cur.Backup()
+	return false
+}
+
+// slot returns value i of the stack, and 0 for a place outside it: the stack
+// of OpenSpin is read below its start when no value has been read (ledger
+// entry 41), and what it finds there is 0.
+func (r *Resolver) slot(i int) int32 {
+	if i < 0 || i >= len(r.stack) {
+		return 0
+	}
+	return r.stack[i]
+}
+
+func (r *Resolver) setSlot(i int, v int32) {
+	if i >= 0 && i < len(r.stack) {
+		r.stack[i] = v
+	}
+}
+
+// expression resolves an expression of any precedence: the loosest operators
+// are those of precedence 10.
+func (r *Resolver) expression() { r.level(10) }
+
+// level resolves the operators of precedence prec and tighter, which are
+// those of precedences prec down to 0, then the terms. A binary operator of
+// another precedence than prec ends the level, with the operator not read.
+func (r *Resolver) level(prec int) {
+	if prec < 0 {
+		r.readTerm()
+	} else {
+		r.level(prec - 1)
+	}
+	if r.err != "" {
+		return
+	}
+	for {
+		if _, ok := r.next(); !ok {
+			return
+		}
+		if r.tok.Type != symbols.Binary {
+			r.cur.Backup()
+			return
+		}
+		if !r.previewOp() {
+			return
+		}
+		if prec != int(r.tok.Value) {
+			r.cur.Backup()
+			return
+		}
+		r.pending = append(r.pending, r.tok.Op)
+		op := r.at
+		r.level(prec - 1)
+		if r.err != "" {
+			return
+		}
+		r.at = op
+		r.depth--
+		if !r.perform() {
+			return
+		}
+		r.pending = r.pending[:len(r.pending)-1]
+	}
+}
+
+// readTerm reads a term: a constant, a unary operator and its operand, or an
+// expression in parentheses. A name that is none of these is an error only
+// when the expression must resolve.
+func (r *Resolver) readTerm() {
+	for {
+		r.next()
+		if r.tok.Type == symbols.Binary && r.tok.Op == symbols.OpAdd {
+			continue
+		}
+		break
+	}
+
+	constant, ok := r.constant()
+	if !ok && r.err != "" {
+		return
+	}
+	if constant {
+		r.push()
+		return
+	}
+
+	if r.tok.Type == symbols.Binary && r.tok.Op == symbols.OpSub {
+		r.tok.Type, r.tok.Op, r.tok.Value = symbols.Unary, symbols.OpNeg, 0
+	}
+
+	switch {
+	case r.tok.Type == symbols.Unary:
+		if !r.previewOp() {
+			return
+		}
+		prec := int(r.tok.Value)
+		op := r.at
+		r.pending = append(r.pending, r.tok.Op)
+		r.level(prec - 1)
+		if r.err != "" {
+			return
+		}
+		r.at = op
+		if !r.perform() {
+			return
+		}
+		r.pending = r.pending[:len(r.pending)-1]
+	case r.tok.Type == symbols.Left:
+		r.expression()
+		r.expect(symbols.Right)
+	case r.mustResolve:
+		r.err = errtext.ExpectedTerm
+	}
+}
+
+// constant reads a constant into term, if the element is one: a number, a
+// constant's name, FLOAT, ROUND or TRUNC with its argument, an object's
+// constant, and, in a DAT operand, a register, "$" and the address of a DAT
+// symbol. constant is false when it is not one; ok is false when it is one in
+// error.
+func (r *Resolver) constant() (constant, ok bool) {
+	switch r.tok.Type {
+	case symbols.Con:
+		if r.mode == float {
+			r.err = errtext.FloatInInteger
+			return true, false
+		}
+		r.mode = integer
+		r.term = r.tok.Value
+		return true, true
+
+	case symbols.ConFloat:
+		if r.mode == integer {
+			r.err = errtext.IntegerInFloat
+			return true, false
+		}
+		r.mode = float
+		r.term = r.tok.Value
+		return true, true
+
+	case symbols.Float:
+		if r.mode == integer {
+			r.err = errtext.IntegerInFloat
+			return true, false
+		}
+		r.mode = float
+		if !r.expect(symbols.Left) {
+			return true, false
+		}
+		r.mode = integer
+		r.expression()
+		r.mode = float
+		if !r.expect(symbols.Right) {
+			return true, false
+		}
+		v := r.slot(r.depth - 1)
+		r.depth--
+		r.term = int32(floatBits(float32(v)))
+		return true, true
+
+	case symbols.Round, symbols.Trunc:
+		convert := floatToInt
+		if r.tok.Type == symbols.Round {
+			convert = roundHalfUp
+		}
+		if r.mode == float {
+			r.err = errtext.FloatInInteger
+			return true, false
+		}
+		r.mode = integer
+		if !r.expect(symbols.Left) {
+			return true, false
+		}
+		r.mode = float
+		r.expression()
+		r.mode = integer
+		if !r.expect(symbols.Right) {
+			return true, false
+		}
+		v := r.slot(r.depth - 1)
+		r.depth--
+		r.term = convert(bitsToFloat(v))
+		return true, true
+	}
+
+	if r.operand != nil && !r.local() {
+		return true, false
+	}
+
+	undefined, ok := r.checkUndefined()
+	if !ok {
+		return true, false
+	}
+	if undefined {
+		if !r.mustResolve {
+			r.term = 0
+		}
+		return true, true
+	}
+
+	switch r.tok.Type {
+	case symbols.AsmOrg:
+		if r.operand == nil {
+			r.err = errtext.DollarNotAllowed
+			return true, false
+		}
+		r.term = r.operand.Org >> 2
+		return true, true
+
+	case symbols.Reg:
+		if r.operand == nil {
+			r.err = errtext.RegisterNotAllowed
+			return true, false
+		}
+		if r.mode == float {
+			r.err = errtext.FloatInInteger
+			return true, false
+		}
+		r.mode = integer
+		r.term = r.tok.Value | 0x1E0
+		return true, true
+
+	case symbols.Obj:
+		file := int(r.tok.Value&0xFF00) >> 8
+		if !r.expect(symbols.Pound) || !r.objConstant(file) {
+			return true, false
+		}
+		return r.constant()
+
+	case symbols.At:
+		if r.mode == float {
+			r.err = errtext.FloatInInteger
+			return true, false
+		}
+		r.mode = integer
+		if _, ok := r.next(); !ok {
+			return true, false
+		}
+		if r.datSymbol() {
+			r.term = r.tok.Value
+			return true, true
+		}
+		undefined, ok := r.checkUndefined()
+		if !ok {
+			return true, false
+		}
+		if undefined {
+			if !r.mustResolve {
+				r.term = 0
+			}
+			return false, true
+		}
+		r.err = errtext.ExpectedDatSymbol
+		return true, false
+	}
+
+	if r.datSymbol() {
+		if r.mode == float {
+			r.err = errtext.FloatInInteger
+			return true, false
+		}
+		r.mode = integer
+		if r.operand == nil {
+			r.term = r.tok.Value
+			return true, true
+		}
+		// The address in the cog, as a long's number.
+		r.term = r.tok.Value2
+		if r.term&3 != 0 {
+			r.err = errtext.AddressNotLong
+			return true, false
+		}
+		r.term >>= 2
+		if r.term >= 0x1F0 {
+			r.err = errtext.AddressOutOfRange
+			return true, false
+		}
+		return true, true
+	}
+
+	return false, true
+}
+
+// datSymbol reports whether the element is a DAT symbol. In a DAT operand a
+// symbol on a RES is one as a long.
+func (r *Resolver) datSymbol() bool {
+	if r.operand != nil && r.tok.Type == symbols.DatLongRes {
+		r.tok.Type = symbols.DatLong
+	}
+	switch r.tok.Type {
+	case symbols.DatByte, symbols.DatWord, symbols.DatLong:
+		return true
+	}
+	return false
+}
+
+// local reads the name after a ":" in a DAT operand, and makes the element the
+// DAT symbol it is the local label of, if the table has one.
+func (r *Resolver) local() bool {
+	if r.tok.Type != symbols.Colon {
+		return true
+	}
+	start := r.at.start
+	length, ok := r.symbolName()
+	if !ok {
+		return false
+	}
+	r.at.start = start
+	if length == 0 {
+		r.err = errtext.ExpectedLocalSymbol
+		return false
+	}
+	if e, found := r.syms.Find(symbols.LocalLabel(r.tok.Name, r.operand.LocalCounter)); found {
+		r.tok.Entry = e
+	}
+	return true
+}
+
+// objConstant reads the name after the "#" of a constant of the object whose
+// file number is file, and makes the element the constant. A constant of an
+// object is stored under its name followed by the file number.
+func (r *Resolver) objConstant(file int) bool {
+	length, ok := r.symbolName()
+	if !ok {
+		return false
+	}
+	if length > 0 {
+		if e, found := r.syms.Find(symbols.ObjectName(r.tok.Name, file)); found {
+			switch e.Type {
+			case symbols.ObjCon:
+				e.Type = symbols.Con
+				r.tok.Entry = e
+				return true
+			case symbols.ObjConFloat:
+				e.Type = symbols.ConFloat
+				r.tok.Entry = e
+				return true
+			}
+		}
+	}
+	r.err = errtext.ExpectedConstantName
+	return false
+}
+
+// symbolName reads the next element, and returns the length of its name: 0 when
+// it is not a name.
+func (r *Resolver) symbolName() (length int, ok bool) {
+	if _, ok := r.next(); !ok {
+		return 0, false
+	}
+	if n := r.tok.Name; n != "" && isWordChar(n[0]) {
+		return len(n), true
+	}
+	return 0, true
+}
+
+// isWordChar reports whether c, in upper case, can start a name.
+func isWordChar(c byte) bool {
+	return '0' <= c && c <= '9' || 'A' <= c && c <= 'Z' || c == '_'
+}
+
+// checkUndefined handles an element that is a name no table has: it notes the
+// expression is undefined, steps over the name a "#" brings, which is a
+// constant of an object not yet known, and is an error when the expression
+// must resolve.
+func (r *Resolver) checkUndefined() (undefined, ok bool) {
+	if r.tok.Type != symbols.Undefined {
+		return false, true
+	}
+	r.undefined = true
+	name := r.at
+	if r.peekPound() {
+		length, ok := r.symbolName()
+		if !ok {
+			return true, false
+		}
+		if length == 0 {
+			r.err = errtext.ExpectedConstantName
+			return true, false
+		}
+	}
+	r.at = name
+	if r.mustResolve {
+		r.err = errtext.UndefinedSymbol
+		return true, false
+	}
+	return true, true
+}
+
+// previewOp is made of the operator just read, before its precedence is
+// compared: an operator of integers makes the expression an integer one, or is
+// an error in a float one.
+func (r *Resolver) previewOp() bool {
+	if !intOnly(r.tok.Op) {
+		return true
+	}
+	if r.mode == float {
+		r.err = errtext.IntegerOperatorInFloat
+		return false
+	}
+	r.mode = integer
+	return true
+}
+
+// push puts the constant just read on the stack.
+func (r *Resolver) push() {
+	if r.depth >= maxPending {
+		r.err = errtext.ExpressionTooComplex
+		return
+	}
+	r.setSlot(r.depth, r.term)
+	r.depth++
+}
+
+// perform applies the operator last read to the top of the stack: to the value
+// at depth-1 and, for a binary operator, the one above it. The result is put
+// where the first value was.
+func (r *Resolver) perform() bool {
+	if r.undefined {
+		r.setSlot(r.depth-1, 0)
+		return true
+	}
+	op := r.pending[len(r.pending)-1]
+	a, b := r.slot(r.depth-1), r.slot(r.depth)
+	var (
+		v   int32
+		err errtext.Error
+	)
+	if r.mode == float {
+		var bits uint32
+		bits, err = foldFloat(op, uint32(a), uint32(b))
+		v = int32(bits)
+	} else {
+		v, err = foldInt(op, a, b)
+	}
+	if err != "" {
+		r.err = err
+		return false
+	}
+	r.setSlot(r.depth-1, v)
+	return true
+}
