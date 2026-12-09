@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
@@ -95,6 +96,9 @@ func Run(args []string, env Env) int {
 		return 0
 	}
 
+	if opts.Diagnostics == cmdline.DiagnosticsGCC {
+		report.format = diag.GCC
+	}
 	s := newSession(args, opts, env, report)
 	target, refused := s.chooseTarget(words)
 	if refused == nil {

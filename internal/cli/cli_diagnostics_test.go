@@ -54,3 +54,37 @@ func TestExistingNonSpin2FileIsReportedTheSameWay(t *testing.T) {
 		t.Errorf("exit %d, output:\n%s", r.Code, output(r))
 	}
 }
+
+// TestDiagnosticsFormat checks --diagnostics on both chips: the default and
+// pnut write the first line as file:line:error:message, gcc writes
+// file:line:column: error: message (with no column on P2, which reports
+// none, and with the column fact line gone on P1), and a value outside the
+// choices is refused with the choices listed.
+func TestDiagnosticsFormat(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"bad.spin2": "PUB go() | x\n  x := ,\n",
+		"bad.spin":  "PUB go | x\n  x := ,\n",
+	})
+	for _, tc := range []struct {
+		args       []string
+		first      string
+		withColumn bool // the indented Column: fact follows
+	}{
+		{[]string{"bad.spin2"}, "bad.spin2:2:error:", false},
+		{[]string{"--diagnostics", "pnut", "bad.spin2"}, "bad.spin2:2:error:", false},
+		{[]string{"--diagnostics", "gcc", "bad.spin2"}, "bad.spin2:2: error: ", false},
+		{[]string{"bad.spin"}, "bad.spin:2:error:", true},
+		{[]string{"--diagnostics", "pnut", "bad.spin"}, "bad.spin:2:error:", true},
+		{[]string{"--diagnostics", "gcc", "bad.spin"}, "bad.spin:2:8: error: ", false},
+	} {
+		r := testkit.Run(dir, append([]string{"-q"}, tc.args...)...)
+		if r.Code != 1 || !strings.HasPrefix(r.Stderr, tc.first) || strings.Contains(r.Stderr, "Column:") != tc.withColumn {
+			t.Errorf("%q: exit %d, stderr %q; want exit 1, stderr starting %q, Column fact %v",
+				tc.args, r.Code, r.Stderr, tc.first, tc.withColumn)
+		}
+	}
+	r := testkit.Run(dir, "-q", "--diagnostics", "clang", "bad.spin2")
+	if want := "option '--diagnostics <format>' argument 'clang' is invalid. Allowed choices are pnut, gcc."; r.Code != 1 || !strings.Contains(r.Stderr, want) {
+		t.Errorf("--diagnostics clang: exit %d, stderr %q", r.Code, r.Stderr)
+	}
+}

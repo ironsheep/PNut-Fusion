@@ -19,6 +19,7 @@ On this Page:
 - [Usage](#usage) - every option, as `--help` shows it
 - [Choosing the chip](#choosing-the-chip) - `.spin` is P1, `.spin2` is P2, and `-p1`, `-p2`, `--openspin`
 - [Options on each chip](#options-on-each-chip) - what each option does on P1 and on P2, and which are refused
+  - [Error and warning format](#error-and-warning-format) - `--diagnostics`, and the line an editor reads
 - [OpenSpin's command line](#openspins-command-line) - `--openspin`, and where it differs from OpenSpin
 - [Version](#version) - what `-V` prints
 - [Where PNut-Fusion differs from pnut-ts](#where-pnut-fusion-differs-from-pnut-ts) - every deliberate difference, measured on both compilers
@@ -38,7 +39,7 @@ Additional pages:
 
 ## Usage
 
-PNut-Fusion reads one command line for both chips. It takes 30 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), and eight more for the P1 images and the new reports. `-h` or `--help` shows them all (this is the help of v0.2.0):
+PNut-Fusion reads one command line for both chips. It takes 31 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, and `--diagnostics`, which chooses how errors are written. `-h` or `--help` shows them all (this is the help of v0.2.0):
 
 ```text
 
@@ -61,6 +62,9 @@ Options:
   -i, --intermediate          Generate *__pre.spin2 (P1: *__pre.spin) after
                               preprocessing
   -q, --quiet                 Quiet mode (suppress banner and non-error text)
+  --diagnostics <format>      Error and warning format; gcc puts the column in
+                              the first line (default: pnut) (choices: "pnut",
+                              "gcc")
   -F, --flashfile             Generate FLASH image file (.flash) suitable for
                               writing to flash chip (P1: EEPROM image file
                               (.eeprom))
@@ -160,6 +164,7 @@ pnut-fusion: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `-a` | names the binary `.binary` | accepted, with no effect: the P1 image is always `.binary` |
 | `-O` | writes the `.obj` files | refused: no P1 object file format is defined |
 | `--log`, `--pass`, `--regression` | [as described below](#options-that-differ) | refused: they look inside the P2 compiler |
+| `--diagnostics` | the form of each error's first line, [below](#error-and-warning-format) | the same |
 
 A P1 compile prints what a P2 compile prints: the same banner, the same `Wrote` and verbose lines, the same exit codes, on the same streams. Its output files are named by the same rules (`-o` is described [below](#how-it-presents-itself)). A P1 error is reported in the form of a P2 error, on standard error, followed by what OpenSpin tells about it, so a tool that reads P2 errors reads P1 errors too:
 
@@ -171,6 +176,21 @@ top.spin:12:error:Expected "," or ")"
 ```
 
 An error at the end of the file shows `Line: End Of File` and no offending item. An error that has no place in the file is its first line alone, at line 1.
+
+### Error and warning format
+
+The first line of every error and warning, on both chips, is `file:line:error:message` (or `warning`), with no spaces around the colons. That is the line an editor reads: the Spin2 extension's build tasks match it with `^(.*):(\d+):\s*(warning|error):\s*(.*)$`. `--diagnostics gcc` writes the first line the way gcc and clang do instead, with the column when the compiler knows it, so an editor that reads that form can jump to the place in the line:
+
+```text
+$ pnut-fusion -q --diagnostics gcc top.spin
+top.spin:2:14: error: Expected ","
+    Line:   x := foo(1 2)
+    Offending Item: 2
+```
+
+The column moves into the first line, so there is no `Column:` line; the other indented lines are unchanged. A P2 error carries no column, so it is `top.spin2:2: error: Expected an expression term (m172)`. `--diagnostics pnut` is the default. Under `--openspin` errors keep OpenSpin's own form, `top.spin(2:14) : error : ...`, and `--diagnostics` is not one of OpenSpin's options.
+
+**NOTE:** *Keep the default when a tool reads the line with a pattern like the one above. A `file:line:column:` line still matches it, but the file is read as `top.spin:2` and the line as `14`.*
 
 ## OpenSpin's command line
 
@@ -215,7 +235,7 @@ PNut-Fusion is built to give the same output as `pnut-ts`. These are the places 
 | --- | --- | --- |
 | Program name | `PNut-TS` and `pnut-ts` | `pnut-fusion`, on every line the command writes about itself |
 | Help layout | the usage line is `PNut-TS: Usage: pnut-ts [options] filename` | the usage line is `pnut-fusion: Usage: pnut-fusion [options] filename`, after a blank line, and the text is always laid out for 80 columns, whatever your terminal's width |
-| Help text | `Propeller Spin2 compiler`, the pnut-ts options, two examples | `Propeller Spin/PASM and Spin2/PASM2 compiler`, the 30 options, the chip that `-d`, `-a`, `-i`, `-F`, `-O` and `-U` belong to or what they do on P1, the target words, and a P1 example |
+| Help text | `Propeller Spin2 compiler`, the pnut-ts options, two examples | `Propeller Spin/PASM and Spin2/PASM2 compiler`, the 31 options, the chip that `-d`, `-a`, `-i`, `-F`, `-O` and `-U` belong to or what they do on P1, the target words, and a P1 example |
 | `-o, --output` help text | `Specify output filename` | `Specify output file basename` (the option itself behaves the same) |
 | Cache folder | `.pnut-cache` in the current directory | `.pnut-fusion-cache` in the current directory, so the two compilers do not share a cache |
 | Banner | `(c) 2024-2026 Iron Sheep Productions, LLC., Parallax Inc.` | `(c) 2026 Iron Sheep Productions, LLC, Parallax Inc.` |
@@ -253,7 +273,7 @@ pnut-fusion: ERROR- Output file [Ok.SPIN2] would overwrite the source
 
 ### Options pnut-ts does not have
 
-`pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds eight options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess` and `-u, --unused`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Given any of them, `pnut-ts` stops with `error: unknown option`.
+`pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds nine options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess`, `-u, --unused` and `--diagnostics`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Without `--diagnostics gcc`, an error is written exactly as `pnut-ts` writes it. Given any of them, `pnut-ts` stops with `error: unknown option`.
 
 `-M`, `--dat-only` and `-u` are refused on P2, and `--no-preprocess` on P2 compiles the source as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
 

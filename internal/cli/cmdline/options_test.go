@@ -23,12 +23,12 @@ func TestFields(t *testing.T) {
 	}
 }
 
-// TestOneTableForBothChips checks the table both chips read: thirty options,
-// none of them a target word, and each refused on at most one chip, for a
-// reason.
+// TestOneTableForBothChips checks the table both chips read: thirty-one
+// options, none of them a target word, and each refused on at most one chip,
+// for a reason.
 func TestOneTableForBothChips(t *testing.T) {
-	if n := len(Terms()); n != 30 {
-		t.Errorf("the table has %d options, want 30", n)
+	if n := len(Terms()); n != 31 {
+		t.Errorf("the table has %d options, want 31", n)
 	}
 	for _, word := range TargetWords() {
 		if lookup(word) != nil {

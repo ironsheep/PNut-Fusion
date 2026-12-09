@@ -22,6 +22,7 @@ import (
 type reporter struct {
 	stdout, stderr io.Writer
 	verbose        bool
+	format         diag.Format // how diagnostic writes; PNut unless --diagnostics says gcc
 }
 
 // line writes "pnut-fusion: msg" and CRLF to w.
@@ -54,11 +55,11 @@ func (r *reporter) enableVerbose() {
 // error writes msg to stderr as an error.
 func (r *reporter) error(msg string) { r.line(r.stderr, "ERROR- "+msg) }
 
-// diagnostic writes a message about a source line to stderr: its first line,
-// file:line:error:text, then any facts it carries, each line ending with
-// CRLF and carrying no program name.
+// diagnostic writes a message about a source line to stderr in the format
+// --diagnostics chose: its first line, then any facts it carries, each line
+// ending with CRLF and carrying no program name.
 func (r *reporter) diagnostic(d diag.Diagnostic) {
-	_, _ = io.WriteString(r.stderr, strings.Join(d.Lines(), "\r\n")+"\r\n")
+	_, _ = io.WriteString(r.stderr, strings.Join(d.Lines(r.format), "\r\n")+"\r\n")
 }
 
 // usageError reports a command line the option table rejected.

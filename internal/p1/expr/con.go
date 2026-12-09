@@ -46,7 +46,17 @@ type Constant struct {
 //
 // The error is the first one the pass meets, with the bytes it blames.
 func Constants(f *token.File, syms *symbols.Table, pass Pass) ([]Constant, *token.Error) {
-	c := &conPass{r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass}
+	return ConstantsListed(f, syms, pass, nil)
+}
+
+// ConstantsListed is Constants for an object whose interface lists each
+// constant it defines: room is asked, before a constant is defined, whether
+// the list has room for the bytes the constant takes there, its name's length
+// and five more. When it says no, the pass fails with "PUB/CON list overflow"
+// (OpenSpin d1991aa Utilities.cpp:650-722), blaming the bytes the pass read
+// last. A nil room has room for every constant.
+func ConstantsListed(f *token.File, syms *symbols.Table, pass Pass, room func(n int) bool) ([]Constant, *token.Error) {
+	c := &conPass{r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass, room: room}
 	if !c.blocks() {
 		return nil, c.r.fail()
 	}
@@ -59,6 +69,9 @@ type conPass struct {
 	syms    *symbols.Table
 	second  bool
 	defined []Constant
+	// room tells whether the object's list has room for a constant's bytes; nil
+	// when the pass keeps no list.
+	room func(n int) bool
 
 	// The enumeration a block is in: the value its next name takes, and whether
 	// the value is known. It is not when an expression of the enumeration
@@ -239,6 +252,11 @@ func (c *conPass) assign(name string, at span, float bool, value int32) bool {
 			return false
 		}
 		return true
+	}
+	// The list takes the name, a type byte and the four bytes of the value.
+	if c.room != nil && !c.room(len(name)+5) {
+		c.r.err = errtext.PubConListOverflow
+		return false
 	}
 	c.syms.Add(name, typ, value, 0)
 	c.defined = append(c.defined, Constant{Name: name, Float: float, Value: value, Start: at.start, End: at.end})

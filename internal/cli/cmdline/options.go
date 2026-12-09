@@ -50,6 +50,12 @@ const (
 // them.
 func TargetWords() []string { return []string{P1Word, P2Word, OpenSpinWord} }
 
+// The formats --diagnostics accepts.
+const (
+	DiagnosticsPNut = "pnut" // file:line:error:message, the default
+	DiagnosticsGCC  = "gcc"  // file:line:column: error: message
+)
+
 // The EEPROM sizes -M accepts, in bytes.
 const (
 	DefaultEepromSize = 32768
@@ -69,6 +75,7 @@ type Options struct {
 	Output       string // -o, --output; the last one given
 	Intermediate bool   // -i, --intermediate
 	Quiet        bool   // -q, --quiet
+	Diagnostics  string // --diagnostics; the last one given, "" for the default
 	FlashFile    bool   // -F, --flashfile
 	EepromSize   string // -M, --eeprom-size; the last one given
 	DatOnly      bool   // --dat-only
@@ -169,6 +176,10 @@ var table = []option{
 		func(o *Options) *bool { return &o.Intermediate }),
 	flagOpt("-q", "--quiet", "Quiet mode (suppress banner and non-error text)",
 		func(o *Options) *bool { return &o.Quiet }),
+	choiceOpt("--diagnostics", "format",
+		"Error and warning format; gcc puts the column in the first line (default: pnut)",
+		[]string{DiagnosticsPNut, DiagnosticsGCC},
+		func(o *Options) *string { return &o.Diagnostics }),
 	flagOpt("-F", "--flashfile", "Generate FLASH image file (.flash) suitable for writing to flash chip (P1: EEPROM image file (.eeprom))",
 		func(o *Options) *bool { return &o.FlashFile }),
 	refusedOn(P2, "a P2 image has no EEPROM size",
@@ -294,6 +305,14 @@ func valueOpt(short, long, arg, desc string, field func(*Options) *string) optio
 	return option{short: short, long: long, arg: arg, kind: valueKind, desc: desc,
 		set: func(o *Options, v string) { *field(o) = v },
 		get: func(o *Options) any { return *field(o) }}
+}
+
+// choiceOpt is a long-only option that takes one value from choices; a
+// repeat replaces it.
+func choiceOpt(long, arg, desc string, choices []string, field func(*Options) *string) option {
+	opt := valueOpt("", long, arg, desc, field)
+	opt.choices = choices
+	return opt
 }
 
 func listOpt(short, long, arg, desc string, choices []string, field func(*Options) *[]string) option {

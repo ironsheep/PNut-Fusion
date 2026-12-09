@@ -105,7 +105,7 @@ The harness tells our binary from a reference compiler by asking it for `-V`, ne
 
 A binary that fails its check stops the run before any case, and the message names the binary and both strings.
 
-The P1 runs that reach our binary are chosen by two committed lists in `internal/regress/p1enabled.go`: the areas, and the run classes (plain compile, report modes, `-u`, and error runs). A run goes to our binary only when its area and its class are both listed, and it goes with `--openspin` first, since the manifests are written in OpenSpin's letters. A reference is sent every run and never gets `--openspin`. Both lists are empty while the P1 compiler is not built, so `make regress` runs no P1 case yet. It prints how many runs each unlisted class held back.
+The P1 runs that reach our binary are chosen by two committed lists in `internal/regress/p1enabled.go`: the areas, and the run classes (plain compile, report modes, `-u`, and error runs). A run goes to our binary only when its area and its class are both listed, and it goes with `--openspin` first, since the manifests are written in OpenSpin's letters. A reference is sent every run and never gets `--openspin`. Every P1 area and every class is listed, so `make regress` sends every P1 run that has a golden to the binary. A class taken off the list is reported with the number of runs it held back.
 
 ### Suites that call cli.Run directly
 
@@ -124,7 +124,7 @@ These suites do not use the built binary. Each calls `cli.Run` in process throug
 
 ## The P1 corpus
 
-PNut-Fusion does not compile Propeller 1 (Spin1/PASM1) yet. What exists is the P1 regression corpus in `testdata/p1` and the harness that runs it, so the P1 compiler is judged from its first build against a fixed reference, the same way the P2 compiler is. Nothing here changes what the compiler produces; it is for contributors and maintainers.
+PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regression corpus in `testdata/p1` and the harness that runs it judge the P1 compiler against a fixed reference, the same way the P2 compiler is judged. Nothing here changes what the compiler produces; it is for contributors and maintainers.
 
 ### What the corpus holds
 

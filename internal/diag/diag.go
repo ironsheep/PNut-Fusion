@@ -41,31 +41,67 @@ type Context struct {
 	Item      string // the item at fault; "" when there is none to show
 }
 
-// String is the diagnostic's first line as the compiler prints it:
+// Format is a way of writing a diagnostic.
+type Format uint8
+
+// Formats.
+const (
+	// PNut is the compiler's own form, pnut-ts's on P2: the first line is
+	// file:line:error:msg, and the column, when it is known, is the first
+	// of the indented facts below it.
+	PNut Format = iota
+	// GCC is the form gcc and clang write, which editors and build tools
+	// read with the column: file:line:column: error: msg, the column left
+	// out when it is not known. The other facts follow as in PNut.
+	GCC
+)
+
+// String is the diagnostic's first line in the PNut format:
 // file:line:error:msg, or warning in place of error.
 func (d Diagnostic) String() string {
 	return d.File + ":" + strconv.Itoa(d.Line) + ":" + d.Severity.String() + ":" + d.Msg
 }
 
+// gccString is the diagnostic's first line in the GCC format:
+// file:line:column: error: msg, or file:line: error: msg with no column.
+func (d Diagnostic) gccString() string {
+	place := d.File + ":" + strconv.Itoa(d.Line)
+	if d.Column > 0 {
+		place += ":" + strconv.Itoa(d.Column)
+	}
+	return place + ": " + d.Severity.String() + ": " + d.Msg
+}
+
 // factIndent starts each line of a diagnostic after its first.
 const factIndent = "    "
 
-// Lines is the diagnostic as the compiler prints it, one entry per line: the
-// first line (String), then, each indented, the column when it is known and
-// what Context tells:
+// Lines is the diagnostic as the compiler prints it in format f, one entry
+// per line. In the PNut format that is the first line (String), then, each
+// indented, the column when it is known and what Context tells:
 //
 //	top.spin:12:error:Expected "," or ")"
 //	    Column: 13
 //	    Line: x := foo(1 2
 //	    Offending Item: 2
 //
+// In the GCC format the column moves into the first line:
+//
+//	top.spin:12:13: error: Expected "," or ")"
+//	    Line: x := foo(1 2
+//	    Offending Item: 2
+//
 // A fault at the end of the file shows "Line: End Of File" and no item. A
 // diagnostic with no column and no context is its first line alone, so the
 // first line reads the same whatever follows it.
-func (d Diagnostic) Lines() []string {
-	lines := []string{d.String()}
-	if d.Column > 0 {
-		lines = append(lines, factIndent+"Column: "+strconv.Itoa(d.Column))
+func (d Diagnostic) Lines(f Format) []string {
+	var lines []string
+	switch {
+	case f == GCC:
+		lines = []string{d.gccString()}
+	case d.Column > 0:
+		lines = []string{d.String(), factIndent + "Column: " + strconv.Itoa(d.Column)}
+	default:
+		lines = []string{d.String()}
 	}
 	switch c := d.Context; {
 	case c == nil:

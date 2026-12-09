@@ -88,6 +88,9 @@ func (o *Object) DeclareMethods() *token.Error {
 						return r.fail(errtext.ObjectTooBig)
 					}
 				}
+				if m.Pub && !o.listRoom(len(m.Name)+1) {
+					return r.fail(errtext.PubConListOverflow)
+				}
 				if m.Pub && !first {
 					o.FirstPubParams, first = m.Params, true
 				}

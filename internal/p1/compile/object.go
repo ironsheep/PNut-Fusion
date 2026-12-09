@@ -120,6 +120,10 @@ type Object struct {
 	// order the blocks settled. A block in another block settles on each of
 	// the other's passes.
 	passes []int
+	// listed is the bytes of the list of PUB methods and constants the stages
+	// have entered so far: a method's name and parameter count, a constant's
+	// name, type and value.
+	listed int
 	// constants are the constants each reading of the CON blocks defined,
 	// in the order it defined them, which the object's interface lists.
 	constants [2][]expr.Constant

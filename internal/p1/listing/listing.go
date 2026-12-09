@@ -26,23 +26,41 @@ import (
 // documentation buffer (OpenSpin d1991aa CompileSpin.cpp:24-25).
 const Limit = 2_000_000
 
+// Flag is the error flag a refused write raises. OpenSpin keeps one flag for a
+// whole compile, which nothing lowers, so a refusal in one object is still
+// there for the objects compiled after it: the buffers of a compile share one
+// Flag.
+type Flag struct{ raised bool }
+
 // Buffer is a text of at most a fixed number of bytes. A write that would pass
 // the limit writes the bytes that fit, and is refused.
 type Buffer struct {
-	b       []byte
-	limit   int
-	refused bool
+	b     []byte
+	limit int
+	flag  *Flag
 }
 
-// NewBuffer returns an empty Buffer that holds at most limit bytes.
-func NewBuffer(limit int) *Buffer { return &Buffer{limit: limit} }
+// NewBuffer returns an empty Buffer that holds at most limit bytes, with a
+// flag of its own.
+func NewBuffer(limit int) *Buffer { return NewSharedBuffer(limit, nil) }
+
+// NewSharedBuffer returns an empty Buffer that holds at most limit bytes, and
+// raises flag when a write is refused. A nil flag gives it one of its own.
+func NewSharedBuffer(limit int, flag *Flag) *Buffer {
+	if flag == nil {
+		flag = new(Flag)
+	}
+	return &Buffer{limit: limit, flag: flag}
+}
 
 // NewBufferOn returns an empty Buffer that writes into the array backing from
 // its start, and holds at most len(backing) bytes. The bytes of the array
 // after those written are not changed, so a text written over a longer one
 // leaves the rest of it in the array, as OpenSpin's buffers do when it makes
 // each object's text in the same one.
-func NewBufferOn(backing []byte) *Buffer { return &Buffer{b: backing[:0], limit: len(backing)} }
+func NewBufferOn(backing []byte) *Buffer {
+	return &Buffer{b: backing[:0], limit: len(backing), flag: new(Flag)}
+}
 
 // Len returns the number of bytes written.
 func (b *Buffer) Len() int { return len(b.b) }
@@ -51,14 +69,15 @@ func (b *Buffer) Len() int { return len(b.b) }
 func (b *Buffer) Bytes() []byte { return b.b }
 
 // Refused reports whether a write has been refused, which is whether a write
-// has been made to a buffer that was full or has run it full. A buffer that
-// holds exactly its limit has refused nothing.
-func (b *Buffer) Refused() bool { return b.refused }
+// has been made to a buffer that was full or has run it full, to this buffer
+// or to another that shares its flag. A buffer that holds exactly its limit
+// has refused nothing.
+func (b *Buffer) Refused() bool { return b.flag.raised }
 
 // Put writes one byte, and reports whether it fit.
 func (b *Buffer) Put(c byte) bool {
 	if len(b.b) >= b.limit {
-		b.refused = true
+		b.flag.raised = true
 		return false
 	}
 	b.b = append(b.b, c)
@@ -71,7 +90,7 @@ func (b *Buffer) PutBytes(p []byte) bool {
 	room := b.limit - len(b.b)
 	if len(p) > room {
 		b.b = append(b.b, p[:max(room, 0)]...)
-		b.refused = true
+		b.flag.raised = true
 		return false
 	}
 	b.b = append(b.b, p...)
@@ -83,7 +102,7 @@ func (b *Buffer) PutString(s string) bool {
 	room := b.limit - len(b.b)
 	if len(s) > room {
 		b.b = append(b.b, s[:max(room, 0)]...)
-		b.refused = true
+		b.flag.raised = true
 		return false
 	}
 	b.b = append(b.b, s...)
@@ -96,7 +115,7 @@ func (b *Buffer) PutString(s string) bool {
 // with a CR. It reports whether the line fit.
 func (b *Buffer) Symbol(name string, typ uint8, value, value2 int32) bool {
 	if len(b.b) >= b.limit {
-		b.refused = true
+		b.flag.raised = true
 		return false
 	}
 	if i := strings.IndexByte(name, 0); i >= 0 {

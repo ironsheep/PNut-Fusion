@@ -66,6 +66,44 @@ func TestListingTooLarge(t *testing.T) {
 	}
 }
 
+// A child whose listing overflows in a compile of DAT blocks alone, which has
+// nothing that looks at the listing, leaves the error flag raised, and the next
+// object that resolves an expression fails with it: the parent, at its first
+// expression, and a second child, at its own.
+func TestListingOverflowCarriesIntoTheNextObject(t *testing.T) {
+	if testing.Short() {
+		t.Skip("a child of 6,700 declarations of 256 characters")
+	}
+	var child bytes.Buffer
+	if err := p1gen.Generate(&child, p1corpus.Generated{Generator: "var-list", Args: []string{"6700"}}); err != nil {
+		t.Fatal(err)
+	}
+	dir := writeFiles(t, map[string]string{
+		"child.spin":  child.String(),
+		"child2.spin": "DAT\n  long 1 + 2\nPUB x\n  return 1\n",
+		"one.spin":    "CON\n  a = 1\n\nOBJ\n  c : \"child\"\n\nPUB main\n  return a\n",
+		"two.spin":    "OBJ\n  c : \"child\"\n  d : \"child2\"\n\nPUB main\n  return 0\n",
+		"none.spin":   "OBJ\n  c : \"child\"\n\nPUB main\n  return 0\n",
+	})
+	for _, tc := range []struct {
+		top, want string
+	}{
+		{"one.spin", "one.spin(2:7) : error : List is too large\nLine:\n  a = 1\nOffending Item: 1\n"},
+		{"two.spin", "child2.spin(2:8) : error : List is too large\nLine:\n  long 1 + 2\nOffending Item: 1\n"},
+		{"none.spin", ""},
+	} {
+		_, err := compileIn(dir, tc.top, Config{Preprocess: preproc.OpenSpin(false), DatOnly: true})
+		switch {
+		case tc.want == "" && err != nil:
+			t.Errorf("%s: error %v, want none: nothing in it looks at the listing", tc.top, err)
+		case tc.want != "" && err == nil:
+			t.Errorf("%s: no error; want\n%s", tc.top, tc.want)
+		case tc.want != "" && err.Error() != tc.want:
+			t.Errorf("%s: error\n%s\nwant\n%s", tc.top, err, tc.want)
+		}
+	}
+}
+
 // The documentation of an object that does not fit its own 2,000,000 bytes
 // fails the compile at the element the documentation was reading when it
 // found the buffer full, in each of the CLI cases whose text fills the

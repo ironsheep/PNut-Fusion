@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -63,12 +64,13 @@ const (
 	skipSymbols      = "-s: no unified form"
 	skipFiles        = "-f: no unified form; --archive is proved on its own"
 	skipListing      = "-v: the unified listing (-l) is not in this build yet"
+	skipDocError     = "-d: the unified command line builds no documentation, so the error is the documentation's"
 	skipUnplanned    = "no unified expectation is defined for the run's outcome"
 )
 
 // unifiedSkips is every reason, in the order the leg tests and reports them:
 // a run with two reasons is skipped for the first.
-var unifiedSkips = []string{skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipListing, skipUnplanned}
+var unifiedSkips = []string{skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipListing, skipDocError, skipUnplanned}
 
 // unifiedPlan is how the unified leg treats one run: skipped for a reason,
 // or compared by its class on what the goldens say.
@@ -154,6 +156,12 @@ func (l p1Leg) unifiedPlan() unifiedPlan {
 		text, _ = l.goldText(names.Stdout)
 	}
 	switch m := openSpinError.FindSubmatch(text); {
+	case exit == 1 && m != nil && slices.Contains(terms, p1corpus.Doc) && !l.failsWithoutDoc():
+		return skip(skipDocError)
+	case exit == 1 && m != nil && l.topIsMissing():
+		// The unified command line looks for the top file before it compiles,
+		// and refuses one it does not find in the words of every other target.
+		return unifiedPlan{class: unifiedError}
 	case exit == 1 && m != nil:
 		line, _ := strconv.Atoi(string(m[1]))
 		return unifiedPlan{class: unifiedError, errLine: line, errMsg: string(m[2])}
@@ -232,14 +240,32 @@ func openSpinDefines(run p1corpus.Run) (values []string, afterP bool) {
 	return values, afterP
 }
 
-// treeSibling returns the run of the leg's case that compiles the same top
-// in the same folder with the same other options, and has a golden. -q is
-// not one of them, since -t implies it.
-func (l p1Leg) treeSibling() (p1corpus.Run, bool) {
+// treeSibling returns the plain run of the leg's -t run: the run of its case
+// without -t (siblingWithout).
+func (l p1Leg) treeSibling() (p1corpus.Run, bool) { return l.siblingWithout(p1corpus.Tree) }
+
+// failsWithoutDoc reports whether the run's plain sibling, the run without -d,
+// is a run whose compile fails: an error of the run is then one the unified
+// compile finds without documentation.
+func (l p1Leg) failsWithoutDoc() bool {
+	sibling, ok := l.siblingWithout(p1corpus.Doc)
+	if !ok {
+		return false
+	}
+	leg := l
+	leg.run = sibling
+	plan := leg.unifiedPlan()
+	return plan.skip == "" && plan.class == unifiedError
+}
+
+// siblingWithout returns the run of the leg's case that compiles the same top
+// in the same folder with the same other options less term, and has a golden.
+// -q is not one of them, since -t implies it.
+func (l p1Leg) siblingWithout(term p1corpus.Term) (p1corpus.Run, bool) {
 	others := func(run p1corpus.Run) []p1corpus.Option {
 		var kept []p1corpus.Option
 		for _, o := range run.Options {
-			if o.Term != p1corpus.Tree && o.Term != p1corpus.Quiet {
+			if o.Term != term && o.Term != p1corpus.Quiet {
 				kept = append(kept, o)
 			}
 		}
@@ -248,12 +274,25 @@ func (l p1Leg) treeSibling() (p1corpus.Run, bool) {
 	want := others(l.run)
 	for _, r := range l.c.Runs {
 		if r.Raw || r.NoGolden != 0 || r.Dir != l.run.Dir || r.Top != l.run.Top ||
-			r.Has(p1corpus.Tree) || !slices.Equal(others(r), want) {
+			r.Has(term) || !slices.Equal(others(r), want) {
 			continue
 		}
 		return r, true
 	}
 	return p1corpus.Run{}, false
+}
+
+// topIsMissing reports whether the run's top file is not one of the case's
+// files.
+func (l p1Leg) topIsMissing() bool {
+	args, err := p1run.UnifiedArgs(l.run)
+	if err != nil || len(args) == 0 {
+		return false
+	}
+	top := path.Join(l.run.Dir, args[0])
+	own := func(name string) bool { return path.Clean(name) == top }
+	return !slices.ContainsFunc(l.c.Files, own) &&
+		!slices.ContainsFunc(l.c.Generated, func(g p1corpus.Generated) bool { return own(g.Path) })
 }
 
 // goldenExit is the exit code the run's goldens record: its Exit golden, or

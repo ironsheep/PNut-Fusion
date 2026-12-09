@@ -34,11 +34,18 @@ type Table struct {
 }
 
 // NewTable returns a table with only the built-ins.
-func NewTable() *Table {
+func NewTable() *Table { return NewTableSharing(nil) }
+
+// NewTableSharing returns a table with only the built-ins whose listing raises
+// flag when it refuses a line, and finds the listing refused when the flag is
+// raised, whoever raised it: the tables of one compile share a flag, as the
+// objects of a compile share OpenSpin's. A nil flag gives the table one of its
+// own.
+func NewTableSharing(flag *listing.Flag) *Table {
 	return &Table{
 		object: scope{size: objectBuckets},
 		locals: scope{size: localBuckets},
-		list:   listing.NewBuffer(listing.Limit),
+		list:   listing.NewSharedBuffer(listing.Limit, flag),
 	}
 }
 

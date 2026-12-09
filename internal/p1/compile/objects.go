@@ -35,6 +35,9 @@ const (
 	// offsetWrap is the modulus of the offsets of an object image, whose
 	// header and tables keep 16 bits of each (ledger entry 8).
 	offsetWrap = 0x10000
+	// pubConLimit is the most bytes the list of an object's PUB methods and
+	// constants may take (OpenSpin d1991aa PropellerCompiler.h:51).
+	pubConLimit = 0x8000
 )
 
 // CompileCon reads the object's CON blocks once, defining each constant as it
@@ -42,7 +45,7 @@ const (
 // interface (OpenSpin d1991aa PropellerCompiler.cpp:350-462,
 // Utilities.cpp:679-722).
 func (o *Object) CompileCon(pass expr.Pass) *token.Error {
-	defined, err := expr.Constants(o.Text, o.Symbols, pass)
+	defined, err := expr.ConstantsListed(o.Text, o.Symbols, pass, o.listRoom)
 	if err != nil {
 		return err
 	}
@@ -55,6 +58,17 @@ func (o *Object) CompileCon(pass expr.Pass) *token.Error {
 		o.Info.Add(listing.Info{Kind: kind, Name: string(o.Text.Src[c.Start:c.End]), Value: c.Value})
 	}
 	return nil
+}
+
+// listRoom takes n bytes of the object's list of PUB methods and constants,
+// which the object's file holds after its program, and reports whether the
+// list had room for them (OpenSpin d1991aa Utilities.cpp:650-665).
+func (o *Object) listRoom(n int) bool {
+	if o.listed+n > pubConLimit {
+		return false
+	}
+	o.listed += n
+	return true
 }
 
 // DeclareObjects reads the object's OBJ lines, after the method table, and

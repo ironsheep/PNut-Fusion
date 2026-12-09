@@ -79,6 +79,9 @@ type target struct {
 	// docArray is the array every object's documentation is written into, when
 	// the compile builds any.
 	docArray []byte
+	// listFlag is the error flag the objects' listings share, which stays raised
+	// once a listing refuses a line.
+	listFlag listing.Flag
 }
 
 var _ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
@@ -222,12 +225,9 @@ type unit struct {
 // begin makes the object of the text src and runs its first pass.
 func (u *unit) begin(src *loaded) error {
 	t := u.t
-	if src.text.Err != nil {
-		return compileError(src.name, src.text, src.text.Err)
-	}
 	o := &compile.Object{
 		Text:    src.text,
-		Symbols: symbols.NewTable(),
+		Symbols: symbols.NewTableSharing(&t.listFlag),
 		Image:   compile.NewImage(max(t.cfg.EepromSize, objLimit), nil),
 		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top), DocArray: t.docArray},
 	}
@@ -250,6 +250,9 @@ func (u *unit) begin(src *loaded) error {
 // firstPass runs the object's stages before its children are compiled.
 func (u *unit) firstPass() *token.Error {
 	o := u.o
+	if err := o.DevBlocks(); err != nil {
+		return err
+	}
 	if err := o.CompileCon(expr.FirstPass); err != nil {
 		return err
 	}
