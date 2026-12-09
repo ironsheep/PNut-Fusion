@@ -73,10 +73,13 @@ func CompileCached(t testing.TB, dir, top string, debug bool, cacheDir string) *
 		Source:  res.Doc,
 		Cache:   objectCache,
 		Objects: &objects{tree: tree, reg: reg},
-		DataFile: func(name string) (compile.DataFile, bool) {
+		DataFile: func(name string) (compile.DataFile, error) {
 			path := filepath.Join(dir, name)
 			data, err := os.ReadFile(path)
-			return compile.DataFile{Path: path, Data: data, Readable: err == nil}, err == nil
+			if err != nil {
+				return compile.DataFile{}, source.ErrNotFound
+			}
+			return compile.DataFile{Path: path, Data: data, Readable: true}, nil
 		},
 	})
 	out, err := s.Compile(toks)
@@ -93,7 +96,12 @@ type objects struct {
 	reg  *source.Registry
 }
 
-func (o *objects) Find(name string) (string, bool) { return name, o.tree.Exists(name) }
+func (o *objects) Find(name string) (string, error) {
+	if !o.tree.Exists(name) {
+		return "", source.ErrNotFound
+	}
+	return name, nil
+}
 
 func (o *objects) Load(spec string) (compile.ObjectSource, error) {
 	doc, ok := o.reg.Lookup(o.tree.Resolve(spec))

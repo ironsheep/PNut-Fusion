@@ -63,7 +63,7 @@ func leaf(body string) *node { return &node{body: body} }
 func join(parts ...[]byte) []byte { return bytes.Join(parts, nil) }
 
 func distillP2(img []byte) ([]byte, int, error) {
-	return distill.Image(objlayout.Layout{}, img)
+	return distill.Image(objlayout.Layout{}, img, distill.Options{})
 }
 
 func TestDistillKeepsTheLaterOfTwoIdenticalChildren(t *testing.T) {

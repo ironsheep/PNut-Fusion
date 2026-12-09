@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // compileCorpusCase compiles the case as a build of it does, in a session of
@@ -27,14 +28,14 @@ func compileCorpusCase(c corpusCase, verify *compile.ReplayCheck) (*compile.Resu
 		Defined: upper(c.option("-D")),
 
 		VerifyReplays: verify,
-		DataFile: func(name string) (compile.DataFile, bool) {
+		DataFile: func(name string) (compile.DataFile, error) {
 			for _, dir := range append([]string{c.dir}, c.option("-I")...) {
 				path := filepath.Join(dir, name)
 				if data, err := os.ReadFile(path); err == nil {
-					return compile.DataFile{Path: path, Data: data, Readable: true}, true
+					return compile.DataFile{Path: path, Data: data, Readable: true}, nil
 				}
 			}
-			return compile.DataFile{}, false
+			return compile.DataFile{}, source.ErrNotFound
 		},
 	})
 	res, err := s.Compile(toks)

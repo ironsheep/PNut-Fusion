@@ -14,10 +14,13 @@ import (
 type objectFiles struct {
 	s      *session
 	tokens map[string][]token.Token // by the document's path
+	// opened is where each file found is read from, by the spec Find gave,
+	// when the folders spell its name in another letter case.
+	opened map[string]string
 }
 
 func newObjectFiles(s *session) *objectFiles {
-	return &objectFiles{s: s, tokens: make(map[string][]token.Token)}
+	return &objectFiles{s: s, tokens: make(map[string][]token.Token), opened: make(map[string]string)}
 }
 
 // Replay adds the symbols a cached object's subtree exported to those the
@@ -26,27 +29,42 @@ func newObjectFiles(s *session) *objectFiles {
 func (f *objectFiles) Replay(symbols []string) { f.s.exports = append(f.s.exports, symbols...) }
 
 // Find returns where the object file called name is: in the folder of the
-// source, then the library folder, then the include folders.
-func (f *objectFiles) Find(name string) (string, bool) {
+// source, then the library folder, then the include folders, without regard
+// to letter case. The spec is the folder joined to the name as written, which
+// is how the file is named; Load reads it as the folder spells it.
+func (f *objectFiles) Find(name string) (string, error) {
 	s := f.s
 	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
-	return source.Locate(source.Object, roots, name, s.exists)
+	found, err := source.Locate(source.Object, roots, name, source.Tree{Root: s.workDir})
+	if err != nil {
+		return "", err
+	}
+	if found.Path != found.Spec {
+		f.opened[found.Spec] = found.Path
+	}
+	return found.Spec, nil
 }
 
 // Load returns the object file at spec, preprocessed. A file the build has
-// read already as an object is that document and is not read again; one it
-// only included is text in its includer, not an object, and is read afresh. A
-// file that fails to preprocess has said why, and ends the build.
+// read already as an object is that document and is not read again, whatever
+// spelling found it; one it only included is text in its includer, not an
+// object, and is read afresh. A file that fails to preprocess has said why,
+// and ends the build.
 func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 	s := f.s
 	tree := source.Tree{Root: s.workDir}
-	path := tree.Resolve(spec)
+	open := spec
+	if p, ok := f.opened[spec]; ok {
+		open = p
+	}
+	path := tree.Resolve(open)
 	s.noteDuplicate(path)
 	doc, known := s.registry.Lookup(path)
 	var exports []string
 	if !known {
 		res := preproc.Run(nil, preproc.Env{
 			File:        spec,
+			Path:        open,
 			Tree:        tree,
 			Registry:    s.registry,
 			Version:     s.env.Version,

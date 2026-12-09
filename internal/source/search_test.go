@@ -1,0 +1,265 @@
+package source_test
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/source"
+)
+
+// caseSensitiveDir returns a new empty folder whose file system tells names
+// apart by letter case, and skips the test when the host's temporary folder
+// does not: there, every spelling of a name is one file, and a lookup that
+// ignores case cannot be told from one that does not.
+func caseSensitiveDir(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	probe := filepath.Join(dir, "case-probe")
+	if err := os.WriteFile(probe, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "CASE-PROBE")); err == nil {
+		t.Skipf("the temporary folder %s ignores letter case, so it cannot hold names that differ only in case", dir)
+	}
+	if err := os.Remove(probe); err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
+
+// makeFiles writes an empty file at each slash-separated name under dir.
+func makeFiles(t *testing.T, dir string, names ...string) {
+	t.Helper()
+	for _, name := range names {
+		path := filepath.Join(dir, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, nil, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+// foldSearch is one search a program's file names go through: its kind, the
+// roots that make it look in a folder, the extension its names carry, and
+// how it joins the folder to a name.
+type foldSearch struct {
+	name  string
+	kind  source.Kind
+	roots func(dir string) source.Roots
+	ext   string
+	join  func(dir, name string) string
+}
+
+func pnutRoots(dir string) source.Roots { return source.Roots{Folder: dir, Includes: []string{dir}} }
+
+func openSpinRoots(dir string) source.Roots {
+	return source.Roots{Order: source.OpenSpin, Includes: []string{dir}}
+}
+
+func rawJoin(dir, name string) string { return dir + "/" + name }
+
+func pnutJoin(dir, name string) string { return filepath.Join(dir, name) }
+
+var foldSearches = []foldSearch{
+	{"P2 OBJ", source.Object, pnutRoots, ".spin2", pnutJoin},
+	{"P2 #include", source.Include, pnutRoots, ".spin2", pnutJoin},
+	{"P2 DAT FILE", source.Data, pnutRoots, ".bin", pnutJoin},
+	{"P1 OBJ", source.Object, openSpinRoots, ".spin", rawJoin},
+	{"P1 #include", source.Include, openSpinRoots, ".spin", rawJoin},
+	{"P1 DAT FILE", source.Data, openSpinRoots, ".bin", rawJoin},
+}
+
+func TestLocateFindsANameSpeltInAnotherCase(t *testing.T) {
+	for _, s := range foldSearches {
+		t.Run(s.name, func(t *testing.T) {
+			dir := caseSensitiveDir(t)
+			makeFiles(t, dir, "tv_text"+s.ext)
+			got, err := source.Locate(s.kind, s.roots(dir), "TV_Text"+s.ext, source.Tree{})
+			// Named as the program wrote it, opened as the folder spells it.
+			want := source.Found{Spec: s.join(dir, "TV_Text"+s.ext), Path: s.join(dir, "tv_text"+s.ext)}
+			if err != nil || got != want {
+				t.Errorf("Locate(TV_Text%s) = %+v, %v; want %+v", s.ext, got, err, want)
+			}
+		})
+	}
+}
+
+func TestLocatePrefersTheExactSpelling(t *testing.T) {
+	for _, s := range foldSearches {
+		t.Run(s.name, func(t *testing.T) {
+			dir := caseSensitiveDir(t)
+			makeFiles(t, dir, "TV"+s.ext, "tv"+s.ext)
+			got, err := source.Locate(s.kind, s.roots(dir), "TV"+s.ext, source.Tree{})
+			if want := exact(s.join(dir, "TV"+s.ext)); err != nil || got != want {
+				t.Errorf("Locate(TV%s) = %+v, %v; want %+v", s.ext, got, err, want)
+			}
+		})
+	}
+}
+
+func TestLocateRefusesToChooseAmongSpellings(t *testing.T) {
+	for _, s := range foldSearches {
+		t.Run(s.name, func(t *testing.T) {
+			dir := caseSensitiveDir(t)
+			makeFiles(t, dir, "tV"+s.ext, "Tv"+s.ext)
+			got, err := source.Locate(s.kind, s.roots(dir), "TV"+s.ext, source.Tree{})
+			amb, ok := errors.AsType[*source.AmbiguousError](err)
+			if !ok {
+				t.Fatalf("Locate(TV%s) = %+v, %v; want an *AmbiguousError", s.ext, got, err)
+			}
+			if amb.Name != "TV"+s.ext {
+				t.Errorf("the error names %q; want %q", amb.Name, "TV"+s.ext)
+			}
+			// Sorted by byte, so the same on every host whatever order the
+			// folder lists them in.
+			if want := []string{"Tv" + s.ext, "tV" + s.ext}; !slices.Equal(amb.Matches, want) {
+				t.Errorf("the error names %q; want %q", amb.Matches, want)
+			}
+			// The candidates are named as the folder spells them: they are
+			// what the author must rename.
+			want := "File [TV" + s.ext + "] is ambiguous: " + filepath.Join(dir, "Tv"+s.ext) + " and " +
+				filepath.Join(dir, "tV"+s.ext) + " differ from it only in letter case"
+			if err.Error() != want {
+				t.Errorf("message %q\nwant    %q", err.Error(), want)
+			}
+		})
+	}
+}
+
+func TestLocateFoldsEachPlaceInTurn(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "first/tv.spin2", "second/TV.spin2", "third/Tv.spin2", "third/tV.spin2", "fourth/TV.spin2")
+	at := func(name string) string { return filepath.Join(dir, filepath.FromSlash(name)) }
+	// A spelling in another case in an earlier place is found before the
+	// exact spelling in a later one, as a file system that ignores case
+	// would find it.
+	roots := source.Roots{Includes: []string{at("first"), at("second")}}
+	got, err := source.Locate(source.Include, roots, "TV.spin2", source.Tree{})
+	if err != nil || got.Path != at("first/tv.spin2") {
+		t.Errorf("Locate = %+v, %v; want first/tv.spin2", got, err)
+	}
+	// Two spellings in a place end the search there, with no guess and no
+	// look at a later place.
+	roots = source.Roots{Includes: []string{at("third"), at("fourth")}}
+	if _, err := source.Locate(source.Include, roots, "TV.spin2", source.Tree{}); !isAmbiguous(err) {
+		t.Errorf("Locate = %v; want an *AmbiguousError from the third folder", err)
+	}
+	// A place with no spelling of the name passes the search on.
+	roots = source.Roots{Includes: []string{at("first"), at("fourth")}}
+	got, err = source.Locate(source.Include, roots, "Tv.SPIN2", source.Tree{})
+	if err != nil || got.Path != at("first/tv.spin2") {
+		t.Errorf("Locate = %+v, %v; want first/tv.spin2", got, err)
+	}
+	if _, err := source.Locate(source.Include, roots, "other.spin2", source.Tree{}); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("Locate(other.spin2) = %v; want ErrNotFound", err)
+	}
+}
+
+func TestLocateFoldsEveryElementOfAName(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "lib/Sub/data.bin", "lib/x/aB/a.bin", "lib/x/Ab/b.bin")
+	at := func(name string) string { return filepath.Join(dir, filepath.FromSlash(name)) }
+	roots := source.Roots{Folder: at("lib")}
+	// The folder element is spelt as its parent spells it.
+	got, err := source.Locate(source.Data, roots, "SUB/DATA.BIN", source.Tree{})
+	if want := (source.Found{Spec: at("lib/SUB/DATA.BIN"), Path: at("lib/Sub/data.bin")}); err != nil || got != want {
+		t.Errorf("Locate(SUB/DATA.BIN) = %+v, %v; want %+v", got, err, want)
+	}
+	// ".." keeps its meaning and is not looked up.
+	got, err = source.Locate(source.Data, roots, "sub/../SUB/Data.bin", source.Tree{})
+	if err != nil || got.Path != at("lib/Sub/data.bin") || got.Spec != at("lib/SUB/Data.bin") {
+		t.Errorf("Locate(sub/../SUB/Data.bin) = %+v, %v; want lib/Sub/data.bin", got, err)
+	}
+	// Two spellings of a folder are as ambiguous as two of a file, and the
+	// error names the whole name and the folders.
+	_, err = source.Locate(source.Data, roots, "x/AB/c.bin", source.Tree{})
+	amb, ok := errors.AsType[*source.AmbiguousError](err)
+	if !ok || amb.Name != "x/AB/c.bin" || amb.Dir != at("lib/x") || !slices.Equal(amb.Matches, []string{"Ab", "aB"}) {
+		t.Errorf("Locate(x/AB/c.bin) = %v; want an *AmbiguousError naming Ab and aB in lib/x", err)
+	}
+}
+
+func TestLocateLeavesAnExactNameAsItIs(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "here/n.spin2")
+	files := source.Tree{Root: dir}
+	want := filepath.FromSlash("here/n.spin2")
+	// The spec is the folder joined to the name as given, with the
+	// normalising of the join, as it was before case was ignored.
+	roots := source.Roots{Folder: "here/./"}
+	if got, err := source.Locate(source.Object, roots, ".//n.spin2", files); err != nil || got != exact(want) {
+		t.Errorf("Locate = %+v, %v; want %q", got, err, want)
+	}
+	// An element that ".." takes back is not looked for, so it need not be
+	// there, as the join never asked for it.
+	if got, err := source.Locate(source.Object, roots, "nothing/../n.spin2", files); err != nil || got != exact(want) {
+		t.Errorf("Locate(nothing/../n.spin2) = %+v, %v; want %q", got, err, want)
+	}
+	got, err := source.Locate(source.Object, roots, "nothing/../N.spin2", files)
+	if err != nil || got.Path != want || got.Spec != filepath.FromSlash("here/N.spin2") {
+		t.Errorf("Locate(nothing/../N.spin2) = %+v, %v; want %q", got, err, want)
+	}
+}
+
+// An OpenSpin search tries the name as it is in the working folder, then each
+// folder of its list in turn, joined with a "/" and nothing resolved, and never
+// the folder of the file that names it.
+func TestLocateOpenSpinOrder(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "x.spin", "lib1/x.spin", "lib1/y.spin", "lib2/y.spin", "lib2/z.spin", "sub/w.spin", "note.txt")
+	files := source.Tree{Root: dir}
+	roots := source.Roots{Order: source.OpenSpin, Includes: []string{"lib1", "lib2"}}
+	for _, tc := range []struct {
+		kind             source.Kind
+		name, spec, path string
+	}{
+		{source.Object, "x.spin", "x.spin", "x.spin"},                // the working folder first
+		{source.Object, "y.spin", "lib1/y.spin", "lib1/y.spin"},      // then the folders in the order given
+		{source.Object, "z.spin", "lib2/z.spin", "lib2/z.spin"},      // the later folder
+		{source.Include, "note.txt", "note.txt", "note.txt"},         // an #include names any file
+		{source.Data, "note.txt", "note.txt", "note.txt"},            // and so does a FILE
+		{source.Object, "LIB2/Z.spin", "LIB2/Z.spin", "lib2/z.spin"}, // a folder in the name is folded too
+		{source.Object, "Y.spin", "lib1/Y.spin", "lib1/y.spin"},      // in each folder of the list
+	} {
+		got, err := source.Locate(tc.kind, roots, tc.name, files)
+		if want := (source.Found{Spec: tc.spec, Path: tc.path}); err != nil || got != want {
+			t.Errorf("Locate(%q) = %+v, %v; want %+v", tc.name, got, err, want)
+		}
+	}
+	// ".spin" is looked for as OpenSpin looks for it, in that case: the
+	// compiler adds it to a name that has none.
+	if _, err := source.Locate(source.Object, roots, "Z.SPIN", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("an OpenSpin OBJ of Z.SPIN was searched for (%v)", err)
+	}
+	// A folder is joined as written, with nothing resolved.
+	slash := source.Roots{Order: source.OpenSpin, Includes: []string{"lib1/"}}
+	if got, err := source.Locate(source.Object, slash, "y.spin", files); err != nil || got != exact("lib1//y.spin") {
+		t.Errorf("Locate through lib1/ = %+v, %v; want lib1//y.spin", got, err)
+	}
+	// The folder of the compile's file is not looked in unless it is in the
+	// list, and an OBJ names only a file with ".spin" in its name.
+	if _, err := source.Locate(source.Object, source.Roots{Order: source.OpenSpin, Folder: "sub"}, "w.spin", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("an OpenSpin search looked in Folder (%v)", err)
+	}
+	if _, err := source.Locate(source.Object, roots, "note.txt", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("an OpenSpin OBJ of note.txt was searched for (%v)", err)
+	}
+	// ".." is a folder the file system climbs out of, so the folder before it
+	// must be there, as it must for OpenSpin.
+	if _, err := source.Locate(source.Object, roots, "nothing/../x.spin", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("found nothing/../x.spin through a folder that is not there (%v)", err)
+	}
+	if got, err := source.Locate(source.Object, roots, "lib1/../X.spin", files); err != nil || got.Path != "lib1/../x.spin" {
+		t.Errorf("Locate(lib1/../X.spin) = %+v, %v; want it opened as lib1/../x.spin", got, err)
+	}
+}
+
+func isAmbiguous(err error) bool {
+	_, ok := errors.AsType[*source.AmbiguousError](err)
+	return ok
+}

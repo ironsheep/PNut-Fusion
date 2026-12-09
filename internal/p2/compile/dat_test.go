@@ -8,6 +8,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // assembleWith compiles a PASM-only source, as a build with the options
@@ -461,10 +462,13 @@ func TestOrghBoundaries(t *testing.T) {
 }
 
 // fileOf is the data file finder of a test, giving the files named bytes.
-func fileOf(files map[string][]byte) func(string) (DataFile, bool) {
-	return func(name string) (DataFile, bool) {
+func fileOf(files map[string][]byte) func(string) (DataFile, error) {
+	return func(name string) (DataFile, error) {
 		data, ok := files[name]
-		return DataFile{Path: "/data/" + name, Data: data, Readable: true}, ok
+		if !ok {
+			return DataFile{}, source.ErrNotFound
+		}
+		return DataFile{Path: "/data/" + name, Data: data, Readable: true}, nil
 	}
 }
 

@@ -45,7 +45,12 @@ type diskObjects struct {
 	reg  *source.Registry
 }
 
-func (d *diskObjects) Find(name string) (string, bool) { return name, d.tree.Exists(name) }
+func (d *diskObjects) Find(name string) (string, error) {
+	if !d.tree.Exists(name) {
+		return "", source.ErrNotFound
+	}
+	return name, nil
+}
 
 func (d *diskObjects) Load(spec string) (compile.ObjectSource, error) {
 	path := d.tree.Resolve(spec)
@@ -100,9 +105,12 @@ func compileTree(t testing.TB, fs files, top string, set ...func(*compile.Option
 	opts := compile.Options{
 		Source:  res.Doc,
 		Objects: &diskObjects{tree: tree, reg: reg},
-		DataFile: func(name string) (compile.DataFile, bool) {
+		DataFile: func(name string) (compile.DataFile, error) {
 			data, err := os.ReadFile(filepath.Join(dir, name))
-			return compile.DataFile{Path: filepath.Join(dir, name), Data: data, Readable: err == nil}, err == nil
+			if err != nil {
+				return compile.DataFile{}, source.ErrNotFound
+			}
+			return compile.DataFile{Path: filepath.Join(dir, name), Data: data, Readable: true}, nil
 		},
 	}
 	for _, f := range set {

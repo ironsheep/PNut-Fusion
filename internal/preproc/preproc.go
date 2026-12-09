@@ -32,6 +32,10 @@ type Env struct {
 	// #include searches last are taken from, and what the file is read as
 	// by Tree.
 	File string
+	// Path, when not empty, is where the file is read from in place of File:
+	// the spelling the folders give a name that was found in another letter
+	// case. The file is still named File.
+	Path string
 	// Tree reads the files an #include names.
 	Tree source.Tree
 	// Registry holds the documents of the compile. A file already in it is
@@ -148,7 +152,11 @@ func Run(lines []string, env Env) Result {
 	if r.reg == nil {
 		r.reg = &source.Registry{}
 	}
-	doc, err := r.document(env.File, lines, "", "")
+	path := env.Path
+	if path == "" {
+		path = env.File
+	}
+	doc, err := r.document(source.Found{Spec: env.File, Path: path}, lines, "", "")
 	res := Result{Docs: r.completed, Diagnostics: r.diags, Exports: r.exports, Err: err}
 	if err == nil {
 		res.Doc = doc
@@ -168,16 +176,17 @@ func (r *run) unreadable(d *source.Document, err error) error {
 	return &Error{Msg: "Preprocessing failed for [" + d.Base + "]"}
 }
 
-// document preprocesses one file, given as spec, with the lines it holds, or
-// reads them when lines is nil. A file that is included is given the name its
-// #include line wrote and where that line is; the top file has neither.
-func (r *run) document(spec string, lines []string, name, includedAt string) (*source.Document, error) {
-	clean := source.SpecFromURI(spec)
+// document preprocesses one file, named as f.Spec and read from f.Path, with
+// the lines it holds, or reads them when lines is nil. A file that is
+// included is given the name its #include line wrote and where that line is;
+// the top file has neither.
+func (r *run) document(f source.Found, lines []string, name, includedAt string) (*source.Document, error) {
+	clean := source.SpecFromURI(f.Spec)
 	d := &source.Document{
 		ID:   r.reg.NewID(),
 		Dir:  jsstr.Dir(clean),
 		Base: jsstr.Base(clean, ""),
-		Path: r.env.Tree.Resolve(spec),
+		Path: r.env.Tree.Resolve(f.Path),
 	}
 	if name == "" {
 		name = d.Base
@@ -188,7 +197,7 @@ func (r *run) document(spec string, lines []string, name, includedAt string) (*s
 
 	if lines == nil {
 		var err error
-		if lines, err = r.env.Tree.Load(spec); err != nil {
+		if lines, err = r.env.Tree.Load(f.Path); err != nil {
 			return nil, r.unreadable(d, err)
 		}
 	}

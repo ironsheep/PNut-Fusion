@@ -1,12 +1,14 @@
 package compile
 
 import (
+	"errors"
 	"path"
 	"path/filepath"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // datData assembles a line of data: a size (BYTE, WORD, LONG, or one of
@@ -210,8 +212,8 @@ func (d *datAssembler) advance(n uint32) error {
 // datFile is a data file a FILE statement names.
 type datFile struct {
 	name   string // the name the statement gave, without a folder
-	stored string // the name of the file found, which its data is kept under
-	path   string // where the file was found
+	stored string // the name of the file found, as written, which its data is kept under
+	path   string // where the file was found, as the folders spell it
 	data   []byte
 	found  bool
 	loaded bool
@@ -256,17 +258,37 @@ func (o *object) findFile(name string) (*datFile, bool) {
 }
 
 // addFile looks for the data file name and, if it is there, reads it, and
-// adds it to the object's data files. It reports whether the file is there.
-func (o *object) addFile(name string) bool {
+// adds it to the object's data files. It returns nil when the file is there,
+// and otherwise the error the search ended with, which wraps
+// source.ErrNotFound when no folder holds the file.
+func (o *object) addFile(name string) error {
 	f := datFile{name: path.Base(name)}
+	err := source.ErrNotFound
 	if find := o.s.opts.DataFile; find != nil {
-		if df, ok := find(name); ok {
+		var df DataFile
+		if df, err = find(name); err == nil {
 			f.found, f.loaded, f.data = true, df.Readable, df.Data
-			f.stored, f.path = filepath.Base(df.Path), df.Path
+			f.stored, f.path = df.Name, df.Path
+			if f.stored == "" {
+				f.stored = filepath.Base(df.Path)
+			}
 		}
 	}
 	o.files = append(o.files, f)
-	return f.found
+	return err
+}
+
+// needFile makes sure the object's data files hold the file name, looking
+// for it if they do not. A file no folder holds is the error notFound gives.
+func (o *object) needFile(name string, notFound error) error {
+	if _, ok := o.findFile(name); ok {
+		return nil
+	}
+	err := o.addFile(name)
+	if errors.Is(err, source.ErrNotFound) {
+		return notFound
+	}
+	return err
 }
 
 // loadFiles takes the object's data files into the buffer PNut loads them
@@ -317,8 +339,8 @@ func (o *object) preloadFiles() error {
 			if err != nil {
 				return c.at(err)
 			}
-			if _, ok := o.findFile(name); !ok && !o.addFile(name) {
-				return c.at(errtext.DatFileNotFound(name, true))
+			if err := o.needFile(name, errtext.DatFileNotFound(name, true)); err != nil {
+				return c.at(err)
 			}
 		}
 	}
@@ -340,8 +362,8 @@ func (o *object) datFile(d *datAssembler) error {
 	if err != nil {
 		return err
 	}
-	if _, ok := o.findFile(name); !ok && !o.addFile(name) {
-		return errtext.DatFileNotFound(name, false)
+	if err := o.needFile(name, errtext.DatFileNotFound(name, false)); err != nil {
+		return err
 	}
 	f, ok := o.findFile(name)
 	if !ok {

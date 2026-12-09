@@ -533,16 +533,23 @@ func (s *session) compiler() *compile.Session {
 }
 
 // dataFile finds and reads the data file of a DAT FILE statement: in the
-// folder of the source, then the library folder, then the include folders.
-func (s *session) dataFile(name string) (compile.DataFile, bool) {
+// folder of the source, then the library folder, then the include folders,
+// without regard to letter case. It is read as the folders spell its name,
+// and named as the statement wrote it.
+func (s *session) dataFile(name string) (compile.DataFile, error) {
 	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
-	spec, ok := source.Locate(source.Data, roots, name, s.exists)
-	if !ok {
-		return compile.DataFile{}, false
-	}
 	tree := source.Tree{Root: s.workDir}
-	data, err := tree.LoadBinary(spec)
-	return compile.DataFile{Path: tree.Resolve(spec), Data: data, Readable: err == nil}, true
+	found, err := source.Locate(source.Data, roots, name, tree)
+	if err != nil {
+		return compile.DataFile{}, err
+	}
+	data, err := tree.LoadBinary(found.Path)
+	return compile.DataFile{
+		Path:     tree.Resolve(found.Path),
+		Data:     data,
+		Readable: err == nil,
+		Name:     filepath.Base(tree.Resolve(found.Spec)),
+	}, nil
 }
 
 // now is the time the host's clock reports, or the zero time when it has none.

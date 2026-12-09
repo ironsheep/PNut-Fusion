@@ -1,6 +1,7 @@
 package source_test
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -206,10 +207,8 @@ func TestLocateSearchOrders(t *testing.T) {
 	write("inc2/only2.spin2")
 	write("here/data.bin")
 	write("inc2/data2.bin")
-	exists := func(p string) bool {
-		_, err := os.Stat(p)
-		return err == nil
-	}
+	write("upper/N.SPIN2")
+	files := source.Tree{Root: root}
 	at := func(name string) string { return filepath.Join(root, name) }
 	roots := source.Roots{Folder: at("here"), Library: at("lib"), Includes: []string{at("inc1"), at("inc2")}}
 
@@ -229,55 +228,62 @@ func TestLocateSearchOrders(t *testing.T) {
 		{"data file in the compile's folder", source.Data, "data.bin", "here/data.bin"},
 		{"data file in an -I folder", source.Data, "data2.bin", "inc2/data2.bin"},
 	} {
-		got, ok := source.Locate(tc.kind, roots, tc.file, exists)
-		if !ok || got != at(tc.want) {
-			t.Errorf("%s: Locate(%q) = %q, %v; want %q", tc.name, tc.file, got, ok, at(tc.want))
+		got, err := source.Locate(tc.kind, roots, tc.file, files)
+		if err != nil || got != exact(at(tc.want)) {
+			t.Errorf("%s: Locate(%q) = %+v, %v; want %q", tc.name, tc.file, got, err, at(tc.want))
 		}
 	}
 
 	// The library is searched before an -I folder.
 	lib := source.Roots{Folder: at("none"), Library: at("lib"), Includes: []string{at("inc1")}}
-	if got, ok := source.Locate(source.Object, lib, "n.spin2", exists); !ok || got != at("lib/n.spin2") {
-		t.Errorf("object: Locate = %q, %v; want lib/n.spin2", got, ok)
+	if got, err := source.Locate(source.Object, lib, "n.spin2", files); err != nil || got != exact(at("lib/n.spin2")) {
+		t.Errorf("object: Locate = %+v, %v; want lib/n.spin2", got, err)
 	}
 	// An #include does not look in the library.
-	if got, ok := source.Locate(source.Include, lib, "n.spin2", exists); !ok || got != at("inc1/n.spin2") {
-		t.Errorf("include: Locate = %q, %v; want inc1/n.spin2", got, ok)
+	if got, err := source.Locate(source.Include, lib, "n.spin2", files); err != nil || got != exact(at("inc1/n.spin2")) {
+		t.Errorf("include: Locate = %+v, %v; want inc1/n.spin2", got, err)
 	}
 	// A relative -I folder is relative to the compile's folder for an object.
 	rel := source.Roots{Folder: root, Includes: []string{"inc2"}}
-	if got, ok := source.Locate(source.Object, rel, "only2.spin2", exists); !ok || got != at("inc2/only2.spin2") {
-		t.Errorf("object, relative -I: Locate = %q, %v; want inc2/only2.spin2", got, ok)
+	if got, err := source.Locate(source.Object, rel, "only2.spin2", files); err != nil || got != exact(at("inc2/only2.spin2")) {
+		t.Errorf("object, relative -I: Locate = %+v, %v; want inc2/only2.spin2", got, err)
 	}
 	noInc := source.Roots{Folder: at("none"), Library: at("lib")}
-	if _, ok := source.Locate(source.Include, noInc, "n.spin2", exists); ok {
-		t.Error("an #include found a file in the library")
+	if _, err := source.Locate(source.Include, noInc, "n.spin2", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("an #include found a file in the library (%v)", err)
 	}
 	// Only a .spin2 name is searched for as an include or an object, in any
 	// case; a data file may be any name.
-	if _, ok := source.Locate(source.Include, roots, "n.txt", exists); ok {
-		t.Error("an #include of a name that does not end in .spin2 was searched for")
+	if _, err := source.Locate(source.Include, roots, "n.txt", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("an #include of a name that does not end in .spin2 was searched for (%v)", err)
 	}
-	if _, ok := source.Locate(source.Object, roots, "data.bin", exists); ok {
-		t.Error("an object named data.bin was searched for")
+	if _, err := source.Locate(source.Object, roots, "data.bin", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("an object named data.bin was searched for (%v)", err)
 	}
-	upper := func(p string) bool { return p == root || filepath.Base(p) == "N.SPIN2" }
-	if got, ok := source.Locate(source.Include, source.Roots{Includes: []string{root}}, "N.SPIN2", upper); !ok {
-		t.Errorf("an upper-case .SPIN2 name was refused (found %q)", got)
+	upper := source.Roots{Includes: []string{at("upper")}}
+	if got, err := source.Locate(source.Include, upper, "N.SPIN2", files); err != nil || got != exact(at("upper/N.SPIN2")) {
+		t.Errorf("an upper-case .SPIN2 name: Locate = %+v, %v", got, err)
 	}
 }
 
+// exact is a file found by the spelling the program gave it.
+func exact(spec string) source.Found { return source.Found{Spec: spec, Path: spec} }
+
 func TestLocateSkipsAnIncludeFolderThatDoesNotExist(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "x.spin2"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	files := source.Tree{Root: root}
 	// The folder must exist for a search to join a name onto it, so a name
 	// that climbs out of a missing folder is not found by way of it.
-	exists := func(p string) bool { return p == "x.spin2" }
 	roots := source.Roots{Includes: []string{"missing"}}
-	if got, ok := source.Locate(source.Include, roots, "../x.spin2", exists); ok {
-		t.Errorf("found %q through a folder that does not exist", got)
+	if got, err := source.Locate(source.Include, roots, "../x.spin2", files); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("found %+v through a folder that does not exist (%v)", got, err)
 	}
 	// An object's compile folder need not exist as a folder to be tried.
 	obj := source.Roots{Folder: "missing"}
-	if got, ok := source.Locate(source.Object, obj, "../x.spin2", exists); !ok || got != "x.spin2" {
-		t.Errorf("object: Locate = %q, %v; want x.spin2", got, ok)
+	if got, err := source.Locate(source.Object, obj, "../x.spin2", files); err != nil || got != exact("x.spin2") {
+		t.Errorf("object: Locate = %+v, %v; want x.spin2", got, err)
 	}
 }

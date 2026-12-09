@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"errors"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
@@ -8,6 +9,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // Limits of an object's OBJ blocks.
@@ -180,8 +182,12 @@ func (o *object) findObject(file string, decls []objDecl) (string, error) {
 		}
 	}
 	if finder := o.s.opts.Objects; finder != nil {
-		if spec, ok := finder.Find(file); ok {
+		spec, err := finder.Find(file)
+		if err == nil {
 			return spec, nil
+		}
+		if !errors.Is(err, source.ErrNotFound) {
+			return "", err
 		}
 	}
 	return "", errtext.CannotFind(file)

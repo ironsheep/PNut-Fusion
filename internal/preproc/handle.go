@@ -243,27 +243,34 @@ func (p *pass) include(ls *lineState, idx int) error {
 	}
 	env := &p.r.env
 	roots := source.Roots{Folder: p.d.Dir, Includes: p.incDirs}
-	spec, found := source.Locate(source.Include, roots, name, env.Tree.Exists)
+	found, err := source.Locate(source.Include, roots, name, env.Tree)
 	p.replace = commentOut(line)
 	if tr := env.Trace; tr.On(trace.PreProcessor) {
-		if found {
-			tr.Printf(trace.PreProcessor, "%s:%d: #include [%s] found at %s", p.d.Base, idx+1, name, spec)
-		} else {
+		switch {
+		case err == nil:
+			tr.Printf(trace.PreProcessor, "%s:%d: #include [%s] found at %s", p.d.Base, idx+1, name, found.Spec)
+		case errors.Is(err, source.ErrNotFound):
 			tr.Printf(trace.PreProcessor, "%s:%d: #include [%s] not found", p.d.Base, idx+1, name)
+		default:
+			tr.Printf(trace.PreProcessor, "%s:%d: #include [%s] %v", p.d.Base, idx+1, name, err)
 		}
 	}
-	if !found {
+	if errors.Is(err, source.ErrNotFound) {
 		p.report(idx+1, "File ["+name+"] not found in #include (m630)", false)
 		return nil
 	}
+	if err != nil {
+		p.report(idx+1, err.Error(), false)
+		return nil
+	}
 	ls.cur = ""
-	path := env.Tree.Resolve(spec)
+	path := env.Tree.Resolve(found.Path)
 	if start := slices.IndexFunc(p.r.frames, func(f frame) bool { return f.path == path }); start >= 0 {
 		p.report(idx+1, p.r.cycleMessage(start, name, idx+1), false)
 		return nil
 	}
 	includer := p.r.frames[len(p.r.frames)-1]
-	inc, err := p.r.document(spec, nil, name, fmt.Sprintf("%s:%d", includer.name, idx+1))
+	inc, err := p.r.document(found, nil, name, fmt.Sprintf("%s:%d", includer.name, idx+1))
 	if err != nil {
 		if e, ok := errors.AsType[*Error](err); ok && e.Stopped {
 			return err

@@ -20,9 +20,9 @@ type Target[S, D, R any] interface {
 	// Load finds and loads the file a declaration names. The target is
 	// where the loaded files are registered, so a file is loaded once.
 	Load(d D) (S, error)
-	// TooDeep is the error for a declaration found where the objects nest
-	// no more.
-	TooDeep() error
+	// TooDeep is the error for the declaration d, found where the objects
+	// nest no more.
+	TooDeep(d D) error
 	// Begin starts the compile of the object in src, at depth objects below
 	// the top, and does what the object needs before its children are
 	// compiled: its first pass, which finds the declarations. d is the
@@ -44,23 +44,33 @@ type Unit[D, R any] interface {
 	Finish() (R, int, error)
 }
 
+// Limits are how deep a walk lets objects nest, and when it checks.
+type Limits struct {
+	// Levels is the most objects a program may nest, the top object's among
+	// them.
+	Levels int
+	// DepthBeforeLoad checks a declaration's depth before its file is
+	// loaded, as OpenSpin does; otherwise the file is loaded first, as PNut
+	// does, so a file that cannot be loaded is reported before the depth.
+	DepthBeforeLoad bool
+}
+
 // Compile compiles the object src and, first, the objects it declares, down
-// to the objects that declare none. levels is the most objects a program may
-// nest, the top object's among them; a declaration that would be the next
-// beyond ends the compile with the target's TooDeep, once its file is loaded
-// and before it is compiled.
+// to the objects that declare none. A declaration that would nest beyond
+// limits.Levels ends the compile with the target's TooDeep, before its object
+// is compiled, and before or after its file is loaded as limits say.
 //
 // It returns what the top object compiled to and the bytes the distillers
 // removed from it and from every object compiled for it.
-func Compile[S, D, R any](t Target[S, D, R], src S, levels int) (R, int, error) {
+func Compile[S, D, R any](t Target[S, D, R], src S, limits Limits) (R, int, error) {
 	var none D
-	w := walk[S, D, R]{target: t, levels: levels}
+	w := walk[S, D, R]{target: t, limits: limits}
 	return w.object(src, none, 0)
 }
 
 type walk[S, D, R any] struct {
 	target Target[S, D, R]
-	levels int
+	limits Limits
 }
 
 // object compiles one object, and the objects below it first. The bytes it
@@ -74,13 +84,17 @@ func (w *walk[S, D, R]) object(src S, d D, depth int) (R, int, error) {
 	decls := u.Children()
 	children := make([]R, len(decls))
 	removed := 0
+	tooDeep := depth+1 >= w.limits.Levels
 	for i, decl := range decls {
+		if tooDeep && w.limits.DepthBeforeLoad {
+			return zero, 0, w.target.TooDeep(decl)
+		}
 		child, err := w.target.Load(decl)
 		if err != nil {
 			return zero, 0, err
 		}
-		if depth+1 >= w.levels {
-			return zero, 0, w.target.TooDeep()
+		if tooDeep {
+			return zero, 0, w.target.TooDeep(decl)
 		}
 		r, n, err := w.object(child, decl, depth+1)
 		if err != nil {

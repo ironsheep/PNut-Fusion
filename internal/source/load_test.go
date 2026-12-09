@@ -70,6 +70,60 @@ func TestDecodeDropsTheByteOrderMarks(t *testing.T) {
 	}
 }
 
+// OpenSpin decides a file's encoding from its first bytes: a UTF-16 mark or a
+// NUL second byte is UTF-16, a UTF-8 mark is UTF-8, and anything else is read
+// a byte at a time.
+func TestSniffOpenSpin(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		in   []byte
+		want source.Encoding
+	}{
+		{"UTF-16 with its mark", []byte{0xFF, 0xFE, '\'', 0, 'x', 0}, source.UTF16},
+		{"UTF-16 with no mark", []byte{'\'', 0, 'x', 0}, source.UTF16NoMark},
+		{"any NUL second byte", []byte{0xFF, 0x00, 'a', 'b'}, source.UTF16NoMark},
+		{"the mark alone", []byte{0xFF, 0xFE}, source.UTF16},
+		{"UTF-8 with its mark", []byte("\xEF\xBB\xBFPUB main"), source.UTF8},
+		{"UTF-8 with no mark", []byte("\xC3\xA9 x"), source.Latin1},
+		{"the UTF-16BE mark is not one OpenSpin knows", []byte{0xFE, 0xFF, 0, 'A'}, source.Latin1},
+		{"an 8-bit file", []byte("PUB main\n"), source.Latin1},
+		{"a NUL past the second byte", []byte("PU\x00B"), source.Latin1},
+		{"a 2-byte file", []byte("5\n"), source.Latin1},
+		{"a 2-byte file ending in NUL", []byte{'5', 0}, source.UTF16NoMark},
+		{"a 1-byte file", []byte("5"), source.Latin1},
+		{"a 1-byte NUL", []byte{0}, source.Latin1},
+		{"nothing", nil, source.Latin1},
+	} {
+		if got := source.SniffOpenSpin(tc.in); got != tc.want {
+			t.Errorf("%s: SniffOpenSpin(% x) = %d, want %d", tc.name, tc.in, got, tc.want)
+		}
+	}
+}
+
+// Every open counts toward the limit, the same file again included, and the
+// open past it is refused and not noted.
+func TestOpenLogLimit(t *testing.T) {
+	const limit = 2048
+	log := &source.OpenLog{Max: limit}
+	for i := 1; i <= limit; i++ {
+		if err := log.Record("same.spin"); err != nil {
+			t.Fatalf("open %d of %d: %v", i, limit, err)
+		}
+	}
+	if err := log.Record("same.spin"); !errors.Is(err, source.ErrTooManyFiles) {
+		t.Errorf("open %d: %v, want ErrTooManyFiles", limit+1, err)
+	}
+	if n := len(log.Opened()); n != limit {
+		t.Errorf("%d opens noted, want %d", n, limit)
+	}
+	unlimited := &source.OpenLog{}
+	for range limit + 1 {
+		if err := unlimited.Record("x.spin"); err != nil {
+			t.Fatalf("an OpenLog with no Max refused an open: %v", err)
+		}
+	}
+}
+
 // A NUL that no mark or UTF-16 text explains is not source: Load names the
 // line it is on, and still returns the lines.
 func TestLoadReportsAStrayNUL(t *testing.T) {

@@ -46,7 +46,7 @@ type built struct {
 // removed, which the listing reports.
 func (s *Session) compileTree(toks []token.Token) (*built, int, error) {
 	top := ObjectSource{Source: s.opts.Source, Lex: func() ([]token.Token, error) { return toks, nil }}
-	b, removed, err := objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, objStackLimit)
+	b, removed, err := objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, objtree.Limits{Levels: objStackLimit})
 	s.treeDone = err == nil
 	return b, removed, err
 }
@@ -84,8 +84,8 @@ func (t treeTarget) Load(d objDecl) (ObjectSource, error) {
 }
 
 // TooDeep is the error of a declaration past the levels objects nest to, at
-// the end of the last object compiled.
-func (t treeTarget) TooDeep() error {
+// the end of the last object compiled, whichever declaration it is.
+func (t treeTarget) TooDeep(objDecl) error {
 	return &Error{Msg: string(errtext.ObjectNesting), Pos: t.s.parserAt}
 }
 
@@ -402,7 +402,7 @@ func (o *object) linkChildren(children []objfile.File, sites [][]BrkSite) error 
 // are in; those of an object removed go with it.
 func (o *object) distill() (int, error) {
 	before := o.image.bytes()
-	img, moves, err := distill.Distill(objlayout.Layout{}, before)
+	img, moves, err := distill.Distill(objlayout.Layout{}, before, distill.Options{})
 	if err != nil {
 		return 0, err
 	}

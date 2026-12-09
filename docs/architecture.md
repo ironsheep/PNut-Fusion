@@ -149,7 +149,7 @@ Regions are files: `con.go` (CON blocks and structs), `eval.go` (the constant ev
 ```go
 type Target[S, D, R any] interface {
     Load(d D) (S, error)                              // find and load the file a declaration names
-    TooDeep() error                                   // the error for a declaration past the depth limit
+    TooDeep(d D) error                                // the error for a declaration past the depth limit
     Begin(src S, d D, depth int) (Unit[D, R], error)  // start an object: its first pass
 }
 

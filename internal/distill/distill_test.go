@@ -81,7 +81,7 @@ func leaf(payload string) *node { return &node{payload: payload} }
 func TestImageKeepsTheLaterOfTwoIdenticalChildren(t *testing.T) {
 	a, b := leaf("aa"), leaf("bb")
 	root := &node{payload: "rr", subs: []*node{a, b, a}}
-	got, saved, err := distill.Image(wordLayout{}, root.image())
+	got, saved, err := distill.Image(wordLayout{}, root.image(), distill.Options{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -103,7 +103,7 @@ func TestDistillMovesTileTheImageReturned(t *testing.T) {
 	a, b := leaf("aa"), leaf("bb")
 	root := &node{payload: "rr", subs: []*node{a, b, a}}
 	img := root.image()
-	got, moves, err := distill.Distill(wordLayout{}, img)
+	got, moves, err := distill.Distill(wordLayout{}, img, distill.Options{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +142,7 @@ func TestDistillMovesTileTheImageReturned(t *testing.T) {
 func TestImageRemovesEqualParentsOfEqualChildren(t *testing.T) {
 	p := &node{payload: "pp", subs: []*node{leaf("ll")}}
 	root := &node{payload: "rr", subs: []*node{p, p}}
-	got, saved, err := distill.Image(wordLayout{}, root.image())
+	got, saved, err := distill.Image(wordLayout{}, root.image(), distill.Options{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -161,7 +161,7 @@ func TestImageKeepsDistinctObjects(t *testing.T) {
 		leaf("aaaa"), // the payload of the first, and more
 	}}
 	img := root.image()
-	got, saved, err := distill.Image(wordLayout{}, img)
+	got, saved, err := distill.Image(wordLayout{}, img, distill.Options{})
 	if err != nil || saved != 0 || !bytes.Equal(got, img) {
 		t.Errorf("saved %d, err %v, image kept: %v", saved, err, bytes.Equal(got, img))
 	}
@@ -172,7 +172,7 @@ func TestImageLeavesItsInputAlone(t *testing.T) {
 	root := &node{payload: "rr", subs: []*node{leaf("aa"), leaf("aa")}}
 	img := root.image()
 	before := bytes.Clone(img)
-	if _, _, err := distill.Image(wordLayout{}, img); err != nil {
+	if _, _, err := distill.Image(wordLayout{}, img, distill.Options{}); err != nil {
 		t.Fatal(err)
 	}
 	if !bytes.Equal(img, before) {
@@ -183,10 +183,81 @@ func TestImageLeavesItsInputAlone(t *testing.T) {
 func TestImageRefusesAnObjectPastTheImage(t *testing.T) {
 	root := &node{payload: "rr", subs: []*node{leaf("aa")}}
 	img := root.image()
-	if _, _, err := distill.Image(wordLayout{}, img[:len(img)-1]); !errors.Is(err, distill.ErrTruncated) {
+	if _, _, err := distill.Image(wordLayout{}, img[:len(img)-1], distill.Options{}); !errors.Is(err, distill.ErrTruncated) {
 		t.Errorf("an image missing the end of its child: error %v, want ErrTruncated", err)
 	}
-	if _, _, err := distill.Image(wordLayout{}, img[:3]); !errors.Is(err, errTables) {
+	if _, _, err := distill.Image(wordLayout{}, img[:3], distill.Options{}); !errors.Is(err, errTables) {
 		t.Errorf("an image cut inside its tables: error %v, want the layout's", err)
+	}
+}
+
+// The list takes three words for each object and one for each child instance.
+// A list of exactly MaxWords words is distilled; one word more is
+// ErrOverflow. A tree of n objects takes 4n-1 words, so the image of 7 words
+// is both: within a MaxWords of 7, and one word over a MaxWords of 6.
+func TestImageAtTheWordLimit(t *testing.T) {
+	one := (&node{payload: "rr", subs: []*node{leaf("aa")}}).image()             // 2 objects: 7 words
+	two := (&node{payload: "rr", subs: []*node{leaf("aa"), leaf("aa")}}).image() // 3 objects: 11 words
+	for _, tc := range []struct {
+		name     string
+		img      []byte
+		maxWords int
+		over     bool
+	}{
+		{"7 words in 7", one, 7, false},
+		{"7 words in 6", one, 6, true},
+		{"11 words in 11", two, 11, false},
+		{"11 words in 10", two, 10, true},
+		{"no limit", two, 0, false},
+	} {
+		_, _, err := distill.Image(wordLayout{}, tc.img, distill.Options{MaxWords: tc.maxWords})
+		if over := errors.Is(err, distill.ErrOverflow); over != tc.over || (!over && err != nil) {
+			t.Errorf("%s: error %v, want overflow %v", tc.name, err, tc.over)
+		}
+	}
+}
+
+// With offsets kept to a modulus, as OpenSpin keeps them to 16 bits, an
+// object laid out past the modulus wraps, and the image is cut at the wrapped
+// end of the last object.
+func TestImageWrapsItsOffsets(t *testing.T) {
+	a := leaf("aa")
+	root := &node{payload: "rrrrrr", subs: []*node{a}} // own part 12 bytes, a 6
+	img := root.image()
+	if len(img) != 18 {
+		t.Fatalf("the image is %d bytes; the test wants 18", len(img))
+	}
+	// Whole offsets: nothing to remove, and the image is kept.
+	got, saved, err := distill.Image(wordLayout{}, img, distill.Options{OffsetWrap: 0x10000})
+	if err != nil || saved != 0 || !bytes.Equal(got, img) {
+		t.Errorf("under a modulus the image reaches no offset of: % x, saved %d, %v", got, saved, err)
+	}
+	// Kept to 16: a is laid out at 12, and ends at 18, which is 2. The image
+	// is the first 2 bytes of what was laid out, the root's length word.
+	got, saved, err = distill.Image(wordLayout{}, img, distill.Options{OffsetWrap: 16})
+	if want := img[:2]; err != nil || !bytes.Equal(got, want) || saved != 16 {
+		t.Errorf("wrapped at 16: % x, saved %d, %v; want % x, saved 16", got, saved, err, want)
+	}
+	// Kept to 14: a ends at 18, which is 4.
+	got, _, err = distill.Image(wordLayout{}, img, distill.Options{OffsetWrap: 14})
+	if want := img[:4]; err != nil || !bytes.Equal(got, want) {
+		t.Errorf("wrapped at 14: % x, %v; want % x", got, err, want)
+	}
+}
+
+// With offsets kept to a modulus, a child whose offset reaches past it is
+// read from the wrapped offset, as OpenSpin reads it: here, from the root
+// itself, whose table then names a child at the wrapped offset again, without
+// end, until the list is longer than MaxWords.
+func TestImageReadsAChildAtItsWrappedOffset(t *testing.T) {
+	root := &node{payload: "rr", subs: []*node{leaf("aaaaaaaaaa"), leaf("bb")}} // own part 10, a 14, b 6
+	img := root.image()
+	// b is at 24, which kept to 24 is 0: the root again.
+	_, _, err := distill.Image(wordLayout{}, img, distill.Options{OffsetWrap: 24, MaxWords: 0x4000})
+	if !errors.Is(err, distill.ErrOverflow) {
+		t.Errorf("error %v, want ErrOverflow", err)
+	}
+	if _, _, err := distill.Image(wordLayout{}, img, distill.Options{MaxWords: 0x4000}); err != nil {
+		t.Errorf("with whole offsets: %v", err)
 	}
 }

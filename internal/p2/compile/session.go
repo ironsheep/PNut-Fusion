@@ -116,8 +116,10 @@ type Options struct {
 	// which a FILE name written as a name is told to be.
 	Defined []string
 	// DataFile finds and reads the file a FILE statement names, in the
-	// folders a data file is searched for in.
-	DataFile func(name string) (DataFile, bool)
+	// folders a data file is searched for in. The error is one that wraps
+	// source.ErrNotFound when no folder holds the file; any other error is
+	// reported at the statement as it is.
+	DataFile func(name string) (DataFile, error)
 	// Objects finds and loads the files of the OBJ blocks.
 	Objects ObjectFiles
 	// Cache, when set, keeps the objects the compile finishes, and serves them
@@ -157,8 +159,10 @@ type ExportReplayer interface {
 // ObjectFiles is where the object files of OBJ blocks come from.
 type ObjectFiles interface {
 	// Find returns where the file called name is, searching the folders an
-	// object file is searched for in.
-	Find(name string) (spec string, ok bool)
+	// object file is searched for in. The error is one that wraps
+	// source.ErrNotFound when no folder holds the file; any other error is
+	// reported at the declaration as it is.
+	Find(name string) (spec string, err error)
 	// Load reads and preprocesses the file found at spec. A file already
 	// loaded, by spec, is not preprocessed again. A failure the caller has
 	// reported is ErrReported; any other error ends the compile, reported at
@@ -183,9 +187,12 @@ type ObjectSource struct {
 
 // DataFile is a data file found.
 type DataFile struct {
-	Path     string // where it was found
+	Path     string // where it was found, as the folders spell it
 	Data     []byte // its bytes, if they could be read
 	Readable bool
+	// Name is the file's name as the statement wrote it, which messages give;
+	// empty means the last element of Path.
+	Name string
 }
 
 // NewSession returns the state of a new compile.

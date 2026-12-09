@@ -37,7 +37,11 @@ func (f *fake) step(s string) error {
 }
 
 func (f *fake) Load(d *tree) (*tree, error) { return d, f.step("Load " + d.name) }
-func (f *fake) TooDeep() error              { return errTooDeep }
+
+func (f *fake) TooDeep(d *tree) error {
+	f.log = append(f.log, "TooDeep "+d.name)
+	return errTooDeep
+}
 
 func (f *fake) Begin(src, _ *tree, _ int) (objtree.Unit[*tree, string], error) {
 	return &unit{f: f, t: src}, f.step("Begin " + src.name)
@@ -65,11 +69,12 @@ func (u *unit) Finish() (string, int, error) {
 }
 
 func compile(f *fake, top *tree, levels int) (string, int, error) {
-	return objtree.Compile[*tree, *tree, string](f, top, levels)
+	return objtree.Compile[*tree, *tree, string](f, top, objtree.Limits{Levels: levels})
 }
 
+// chain is n objects, each declaring the next; the last is named "last".
 func chain(n int) *tree {
-	t := &tree{name: "x"}
+	t := &tree{name: "last"}
 	for range n - 1 {
 		t = &tree{name: "x", subs: []*tree{t}}
 	}
@@ -130,15 +135,49 @@ func TestCompileStopsAtTheLimit(t *testing.T) {
 	if !errors.Is(err, errTooDeep) {
 		t.Fatalf("5 levels in a limit of 4: error %v, want TooDeep", err)
 	}
-	// The declaration is loaded and then refused: the fifth object is not begun.
-	begun := 0
+	// The declaration is loaded and then refused, by name: the fifth object is
+	// not begun.
+	if got, want := f.log[len(f.log)-2:], []string{"Load last", "TooDeep last"}; !slices.Equal(got, want) || begun(f) != 4 {
+		t.Errorf("steps %q: the fifth object must be loaded, refused, and not begun", f.log)
+	}
+}
+
+// begun counts the objects the walk began.
+func begun(f *fake) int {
+	n := 0
 	for _, s := range f.log {
-		if s == "Begin x" {
-			begun++
+		if strings.HasPrefix(s, "Begin ") {
+			n++
 		}
 	}
-	if f.log[len(f.log)-1] != "Load x" || begun != 4 {
-		t.Errorf("steps %q: the fifth object must be loaded, and not begun", f.log)
+	return n
+}
+
+// With DepthBeforeLoad, a declaration past the limit is refused before its
+// file is loaded, as OpenSpin refuses it; the depth is still the same.
+func TestCompileChecksTheDepthBeforeLoading(t *testing.T) {
+	limits := objtree.Limits{Levels: 4, DepthBeforeLoad: true}
+	if _, _, err := objtree.Compile[*tree, *tree, string](&fake{}, chain(4), limits); err != nil {
+		t.Errorf("4 levels in a limit of 4: %v", err)
+	}
+	f := &fake{}
+	_, _, err := objtree.Compile[*tree, *tree, string](f, chain(5), limits)
+	if !errors.Is(err, errTooDeep) {
+		t.Fatalf("5 levels in a limit of 4: error %v, want TooDeep", err)
+	}
+	if got, want := f.log[len(f.log)-2:], []string{"Begin x", "TooDeep last"}; !slices.Equal(got, want) || begun(f) != 4 {
+		t.Errorf("steps %q: the fifth object must be refused before it is loaded", f.log)
+	}
+	// So a file that cannot be loaded, past the limit, is reported as too
+	// deep, where the other order reports the load.
+	boom := errors.New("boom")
+	f = &fake{failAt: "Load last", err: boom}
+	if _, _, err := objtree.Compile[*tree, *tree, string](f, chain(5), limits); !errors.Is(err, errTooDeep) {
+		t.Errorf("depth first: error %v, want TooDeep", err)
+	}
+	f = &fake{failAt: "Load last", err: boom}
+	if _, _, err := compile(f, chain(5), 4); !errors.Is(err, boom) {
+		t.Errorf("load first: error %v, want the load's", err)
 	}
 }
 

@@ -53,6 +53,39 @@ func Decode(data []byte) string {
 	return decodeLatin1(data)
 }
 
+// Encoding is how OpenSpin's reader takes the bytes of a source file.
+type Encoding uint8
+
+const (
+	// Latin1 is a file read a byte at a time, each byte a character.
+	Latin1 Encoding = iota
+	// UTF8 is a file that starts with the UTF-8 mark EF BB BF.
+	UTF8
+	// UTF16 is UTF-16 little-endian after the mark FF FE.
+	UTF16
+	// UTF16NoMark is UTF-16 little-endian with no mark, known by a NUL as the
+	// second byte.
+	UTF16NoMark
+)
+
+// SniffOpenSpin returns the encoding OpenSpin's reader takes data to be,
+// from its first bytes alone: FF FE, or a NUL second byte, is UTF-16; EF BB
+// BF is UTF-8; anything else is read a byte at a time. FE FF, the mark of
+// UTF-16 big-endian, is not one OpenSpin knows, so such a file is read a byte
+// at a time. It only classifies: what the reader does with the bytes of each
+// encoding is the reader's.
+func SniffOpenSpin(data []byte) Encoding {
+	switch {
+	case len(data) >= 2 && data[0] == 0xFF && data[1] == 0xFE:
+		return UTF16
+	case len(data) >= 2 && data[1] == 0:
+		return UTF16NoMark
+	case len(data) >= 3 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF:
+		return UTF8
+	}
+	return Latin1
+}
+
 func decodeLatin1(data []byte) string {
 	runes := make([]rune, len(data))
 	for i, b := range data {
@@ -199,6 +232,19 @@ func (t Tree) Exists(name string) bool {
 	}
 	_, err := os.Stat(t.Resolve(name))
 	return err == nil
+}
+
+// Names returns the names of the entries of the folder dir, sorted.
+func (t Tree) Names(dir string) ([]string, error) {
+	entries, err := os.ReadDir(t.Resolve(dir))
+	if err != nil {
+		return nil, err
+	}
+	names := make([]string, len(entries))
+	for i, e := range entries {
+		names[i] = e.Name()
+	}
+	return names, nil
 }
 
 // Load is Load of the file name.
