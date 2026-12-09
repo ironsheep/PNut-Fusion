@@ -267,14 +267,20 @@ func runReport(o options, out, errw io.Writer) int {
 	if statsOf(ev) != recorded {
 		return fail(errw, notEvaluable("%s is not this run's record; run make coverage-check again", o.stats))
 	}
-	if err := writeReport(o.report, o.version, ev); err != nil {
+	// The annotated source comes first: a profile go tool cover cannot read
+	// leaves the report directory as it was.
+	source, err := coverHTML(o.in.root, o.in.profile)
+	if err != nil {
+		return fail(errw, notEvaluable("%v", err))
+	}
+	if err := writeReport(o.report, o.version, ev, source); err != nil {
 		return fail(errw, notEvaluable("%v", err))
 	}
 	_, _ = fmt.Fprintf(out, "report for %s written under %s: coverage %s%%, %d needs-test\n", o.version, o.report, ev.coverage, ev.count(classNeedsTest))
 	return exitReviewed
 }
 
-func writeReport(dir, version string, ev *evaluation) error {
+func writeReport(dir, version string, ev *evaluation, source []byte) error {
 	detail := filepath.Join(dir, version)
 	if err := os.MkdirAll(detail, 0o755); err != nil {
 		return err
@@ -290,6 +296,9 @@ func writeReport(dir, version string, ev *evaluation) error {
 				return err
 			}
 		}
+	}
+	if err := os.WriteFile(filepath.Join(detail, "coverage.html"), source, 0o644); err != nil {
+		return err
 	}
 	var gaps bytes.Buffer
 	err = gapsTemplate.Execute(&gaps, map[string]any{"Version": version, "Coverage": ev.coverage, "Regions": regionReports(ev)})

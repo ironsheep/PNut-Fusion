@@ -56,7 +56,7 @@ make coverage-check
 
 There is no percentage threshold: the check asks whether we have looked at every block, and not how many we executed.
 
-`make coverage-report VERSION=x.y.z` writes the HTML report to `docs/coverage/`: a history index, the `go tool cover -html` view and a gap report that groups the unexecuted blocks by compiler region. Only the current release's detail is kept in the tree; the detail of an older release is at its tag.
+`make coverage-report VERSION=x.y.z` writes the HTML report to `docs/coverage/`: a history index, the `go tool cover -html` view and a gap report that groups the unexecuted blocks by compiler region. The annotated source marks each block as covered or not covered and shows no execution counts: some counts change from one run to the next, and leaving them out means two runs that cover the same code write the same report. Only the current release's detail is kept in the tree; the detail of an older release is at its tag.
 
 ## The review of unexecuted blocks
 

@@ -176,13 +176,14 @@ coverage:
 coverage-check:
 	go run ./tools/covercheck -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -stats $(COVSTATS)
 
-# The report for one release: go tool cover -html, the gap report by compiler
-# region and the history index, in docs/coverage/<version>/. Detail for older
-# releases lives at their tags, so only the current one is kept in the tree.
+# The report for one release: the annotated source (go tool cover -html, with
+# the execution counts left out), the gap report by compiler region and the
+# history index, in docs/coverage/<version>/. covercheck writes all of it, so two
+# runs that cover the same blocks give the same bytes. Detail for older releases lives at their
+# tags, so only the current one is kept in the tree.
 coverage-report:
 	@[ "$(origin VERSION)" = "command line" ] || { echo "coverage-report: pass the release, VERSION=x.y.z" >&2; exit 2; }
 	go run ./tools/covercheck -report $(COVREPORT) -version $(VERSION) -profile $(COVPROFILE) -reviewed $(COVREVIEW) -stats $(COVSTATS)
-	go tool cover -html=$(COVPROFILE) -o $(COVREPORT)/$(VERSION)/coverage.html
 
 # Run locally on the tree to be tagged; GitHub runs none of it. Any later edit
 # means running it again. It stops at the first failure and never tags or
