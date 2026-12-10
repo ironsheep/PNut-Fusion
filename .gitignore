@@ -58,6 +58,11 @@ CLAUDE.md
 # Claude Code working files (never committed)
 .claude/
 
+# Codex agent files (never committed)
+AGENTS.md
+.agents/
+.codex/
+
 # MCP config (host-specific paths)
 .mcp.json
 
