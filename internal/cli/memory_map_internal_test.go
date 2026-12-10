@@ -15,7 +15,7 @@ import (
 // that the map beside the new binary always describes it.
 //
 // A compile record that disagrees with its image is the only thing that stops a
-// map, and no program makes one, so the test gives memoryMap a result whose
+// map, and no program makes one, so the test gives layoutReports a result whose
 // record has no top object.
 
 func TestAMapThatCannotBeMadeIsAWarning(t *testing.T) {
@@ -40,8 +40,9 @@ func TestAMapThatCannotBeMadeIsAWarning(t *testing.T) {
 				source:  tc.source,
 				outputs: outputFiles{mapFile: "g.map"},
 			}
-			if got := s.memoryMap(&compile.Result{}); got != nil {
-				t.Errorf("a map was made: %q", got)
+			s.opts.Map = true
+			if got, tree := s.layoutReports((&compile.Result{}).Layout, "Spin2_v55"); got != nil || tree != nil {
+				t.Errorf("a map was made: %q, a tree %q", got, tree)
 			}
 			const warning = "pnut-fusion: WARNING: memory map not written: Internal error: ObjectLayout: (top): no compiled variant recorded for the top object\r\n"
 			if stdout.String() != warning {
@@ -55,5 +56,19 @@ func TestAMapThatCannotBeMadeIsAWarning(t *testing.T) {
 				t.Errorf("stale map removed: %v, want %v (%v)", removed, tc.staleRemoved, strings.TrimSpace(tc.name))
 			}
 		})
+	}
+}
+
+// A tree that cannot be made is a warning too.
+func TestATreeThatCannotBeMadeIsAWarning(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	s := &session{report: &reporter{stdout: &stdout, stderr: &stderr}}
+	s.opts.Tree = true
+	if got, tree := s.layoutReports((&compile.Result{}).Layout, "Spin2_v55"); got != nil || tree != nil {
+		t.Errorf("a map was made: %q, a tree %q", got, tree)
+	}
+	const warning = "pnut-fusion: WARNING: object tree not printed: Internal error: ObjectLayout: (top): no compiled variant recorded for the top object\r\n"
+	if stdout.String() != warning || stderr.Len() != 0 {
+		t.Errorf("stdout %q, stderr %q, want %q", stdout.String(), stderr.String(), warning)
 	}
 }

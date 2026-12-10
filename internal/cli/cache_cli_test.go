@@ -162,6 +162,39 @@ func TestMapOverridesColumn(t *testing.T) {
 	})
 }
 
+// The object cache serves -t as it serves -m: the tree a cold build, a warm
+// build and an uncached build print is the OBJECT TREE section of the map the
+// same build writes, whose overrides below a cached object are the declared
+// ones.
+func TestTreeFromTheCache(t *testing.T) {
+	deep := []string{"ovr_deep_top.spin2", "ovr_deep_mid.spin2", "ovr_deep_leaf.spin2"}
+	section := func(mapText []byte) string {
+		text := string(mapText)
+		start := strings.Index(text, "=== OBJECT TREE ===")
+		end := strings.Index(text, "=== MEMORY LAYOUT ===")
+		if start < 0 || end < start {
+			t.Fatalf("no OBJECT TREE section in\n%s", text)
+		}
+		return text[start:end]
+	}
+	tree := testkit.StageCache(t, deep...)
+	var printed []string
+	for _, kind := range []testkit.Kind{testkit.Uncached, testkit.Cold, testkit.Warm} {
+		b := built(t, tree.Build(kind, "ovr_deep_top.spin2", "-t"))
+		want := section(b.Map)
+		if !strings.Contains(b.Stdout, want) {
+			t.Errorf("build %d: stdout lacks the map's tree\n%s\nstdout:\n%s", kind, want, b.Stdout)
+		}
+		printed = append(printed, want)
+	}
+	if !strings.Contains(printed[2], "LSEED=77") {
+		t.Errorf("the warm tree lacks the override below a cached object:\n%s", printed[2])
+	}
+	if printed[0] != printed[1] || printed[0] != printed[2] {
+		t.Errorf("the trees differ between uncached, cold and warm builds:\n%s\n%s\n%s", printed[0], printed[1], printed[2])
+	}
+}
+
 // A build that reaches byte-identical source at two paths is correct, so this
 // stays a warning and never fails a build, and it stays quiet about ordinary
 // reuse: one object declared several times is the commonest shape in Spin2.

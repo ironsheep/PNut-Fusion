@@ -131,11 +131,20 @@ type Object struct {
 	// Children are the objects the object links, in the order of its file
 	// numbers: each the heap's object of the file named.
 	Children []*Object
+	// ChildFiles are the names of the files its OBJ lines name, in the order of
+	// its file numbers, as OpenSpin prints them in its tree: as written, with
+	// ".spin" added when the name has none. A file named in another letter case
+	// than the heap's first object of it has the name its line gave here, and
+	// the first's in Children.
+	ChildFiles []string
 	// Methods, FirstPubParams and Edges are the object's methods, the
 	// parameter count of its first PUB, and the calls its methods make.
 	Methods        []compile.Method
 	FirstPubParams int
 	Edges          []compile.Edge
+	// Names are the declarations, labels and variables of the object, by the
+	// names its source gives them.
+	Names compile.Names
 	// Dropped are the files the object's OBJ lines name that the compile took
 	// as interfaces only (Config.Drop), as written, one for each such line.
 	Dropped []string

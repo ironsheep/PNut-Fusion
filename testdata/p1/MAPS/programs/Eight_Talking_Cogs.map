@@ -1,0 +1,461 @@
+================================================================================
+PNut-Fusion Memory Map: Eight Talking Cogs.spin
+Spin1
+Generated: 2026-12-10T00:56:28.892Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object and 1 OBJ declaration became 9 instances, built from 2 images; 1 image is shared by more than one instance.
+
+  Code/DAT bytes   5228
+  VAR bytes        9252
+  Total bytes     14480
+  Hub base        $00010
+  Stack base      $03898
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance  Image  Source
+  --------  -----  ---------------------------
+  (top)     #1     Eight%20Talking%20Cogs.spin
+    BS2[0]  #2     BS2_Functions_1_3_5.spin
+    BS2[1]  #2     BS2_Functions_1_3_5.spin
+    BS2[2]  #2     BS2_Functions_1_3_5.spin
+    BS2[3]  #2     BS2_Functions_1_3_5.spin
+    BS2[4]  #2     BS2_Functions_1_3_5.spin
+    BS2[5]  #2     BS2_Functions_1_3_5.spin
+    BS2[6]  #2     BS2_Functions_1_3_5.spin
+    BS2[7]  #2     BS2_Functions_1_3_5.spin
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source                       Instances
+  -------------  ----  -----  ---------------------------  ---------
+  $00000-$00C87  3208  #1     Eight%20Talking%20Cogs.spin  (top)
+  $00C88-$0146B  2020  #2     BS2_Functions_1_3_5.spin     BS2[0..7]
+
+  VAR blocks
+  Range          Size  Image  Instance
+  -------------  ----  -----  --------
+  $0146C-$0366F  8708  #1     (top)
+  $03670-$036B3    68  #2     BS2[0]
+  $036B4-$036F7    68  #2     BS2[1]
+  $036F8-$0373B    68  #2     BS2[2]
+  $0373C-$0377F    68  #2     BS2[3]
+  $03780-$037C3    68  #2     BS2[4]
+  $037C4-$03807    68  #2     BS2[5]
+  $03808-$0384B    68  #2     BS2[6]
+  $0384C-$0388F    68  #2     BS2[7]
+
+  Stack
+  Range          Size  Name
+  -------------  ----  -----
+  $03898-$038D7    64  STACK
+
+=== OBJECT DETAILS ===
+
+--- #1 Eight%20Talking%20Cogs.spin ---
+
+  Methods
+  Name   Offset   Address
+  -----  -------  -------
+  START  +$0002C  $0002C
+  BLINK  +$002E2  $002E2
+
+  Child slots
+  Slot  Name    Image  VAR
+  ----  ------  -----  -------
+  0     BS2[0]  #2     +$02204
+  1     BS2[1]  #2     +$02248
+  2     BS2[2]  #2     +$0228C
+  3     BS2[3]  #2     +$022D0
+  4     BS2[4]  #2     +$02314
+  5     BS2[5]  #2     +$02358
+  6     BS2[6]  #2     +$0239C
+  7     BS2[7]  #2     +$023E0
+
+  VAR
+  Instance  Type  Name      Size  Offset   Address
+  --------  ----  --------  ----  -------  -------
+  (top)     LONG  STACK1    1200  +$00000  $0146C
+  (top)     LONG  STACK2    1200  +$004B0  $0191C
+  (top)     LONG  STACK3    1200  +$00960  $01DCC
+  (top)     LONG  STACK4    1200  +$00E10  $0227C
+  (top)     LONG  STACK5    1200  +$012C0  $0272C
+  (top)     LONG  STACK6    1200  +$01770  $02BDC
+  (top)     LONG  STACK7    1200  +$01C20  $0308C
+  (top)     BYTE  SEMID0       1  +$020D0  $0353C
+  (top)     BYTE  SEMID1       1  +$020D1  $0353D
+  (top)     BYTE  SEMID2       1  +$020D2  $0353E
+  (top)     BYTE  SEMID3       1  +$020D3  $0353F
+  (top)     BYTE  RANDOM16     1  +$020D4  $03540
+  (top)     BYTE  COGWAIT1    50  +$020D5  $03541
+  (top)     BYTE  COGWAIT2    50  +$02107  $03573
+  (top)     BYTE  COGWAIT3    50  +$02139  $035A5
+  (top)     BYTE  COGWAIT4    50  +$0216B  $035D7
+  (top)     BYTE  COGWAIT5    50  +$0219D  $03609
+  (top)     BYTE  COGWAIT6    50  +$021CF  $0363B
+
+--- #2 BS2_Functions_1_3_5.spin ---
+
+  Methods
+  Name          Offset   Address
+  ------------  -------  -------
+  START         +$0009C  $00D24
+  COUNT         +$000C6  $00D4E
+  DEBUG_CHAR    +$000EE  $00D76
+  DEBUG_BIN     +$000FB  $00D83
+  DEBUG_DEC     +$00112  $00D9A
+  DEBUG_HEX     +$0011F  $00DA7
+  DEBUG_STR     +$00147  $00DCF
+  DEBUG_IBIN    +$00154  $00DDC
+  DEBUG_IHEX    +$0015F  $00DE7
+  DEBUGIN_CHAR  +$0016A  $00DF2
+  DEBUGIN_DEC   +$00177  $00DFF
+  DEBUGIN_STR   +$00184  $00E0C
+  FREQOUT       +$00191  $00E19
+  FREQOUT_SET   +$001A2  $00E2A
+  FREQIN        +$001B0  $00E38
+  PAUSE         +$001DC  $00E64
+  PAUSE_US      +$001EE  $00E76
+  PULSOUT       +$001FC  $00E84
+  PULSOUT_US    +$0021D  $00EA5
+  PULSIN        +$0023B  $00EC3
+  PULSIN_US     +$00249  $00ED1
+  PULSIN_CLK    +$00254  $00EDC
+  PWM           +$002AA  $00F32
+  PWM_100       +$00308  $00F90
+  RCTIME        +$00360  $00FE8
+  SERIN_CHAR    +$00378  $01000
+  SERIN_DEC     +$003B8  $01040
+  SERIN_STR     +$00464  $010EC
+  SERIN_WAIT    +$0049F  $01127
+  SEROUT_CHAR   +$004ED  $01175
+  SEROUT_DEC    +$0052B  $011B3
+  SEROUT_STR    +$00575  $011FD
+  SHIFTIN       +$00586  $0120E
+  SHIFTIN_SLV   +$00639  $012C1
+  SHIFTOUT      +$006E8  $01370
+  SHIFTOUT_SLV  +$00745  $013CD
+  UPDATE        +$0079C  $01424
+  CALCFRQ       +$007CA  $01452
+
+  VAR
+  Instance  Type  Name         Size  Offset   Address
+  --------  ----  -----------  ----  -------  -------
+  BS2[0]    LONG  S               4  +$00000  $03670
+  BS2[0]    LONG  MS              4  +$00004  $03674
+  BS2[0]    LONG  US              4  +$00008  $03678
+  BS2[0]    LONG  LAST_FREQ       4  +$0000C  $0367C
+  BS2[0]    BYTE  DATAIN         50  +$00010  $03680
+  BS2[0]    BYTE  DEBUG_PIN       1  +$00042  $036B2
+  BS2[0]    BYTE  DEBUGIN_PIN     1  +$00043  $036B3
+  BS2[1]    LONG  S               4  +$00000  $036B4
+  BS2[1]    LONG  MS              4  +$00004  $036B8
+  BS2[1]    LONG  US              4  +$00008  $036BC
+  BS2[1]    LONG  LAST_FREQ       4  +$0000C  $036C0
+  BS2[1]    BYTE  DATAIN         50  +$00010  $036C4
+  BS2[1]    BYTE  DEBUG_PIN       1  +$00042  $036F6
+  BS2[1]    BYTE  DEBUGIN_PIN     1  +$00043  $036F7
+  BS2[2]    LONG  S               4  +$00000  $036F8
+  BS2[2]    LONG  MS              4  +$00004  $036FC
+  BS2[2]    LONG  US              4  +$00008  $03700
+  BS2[2]    LONG  LAST_FREQ       4  +$0000C  $03704
+  BS2[2]    BYTE  DATAIN         50  +$00010  $03708
+  BS2[2]    BYTE  DEBUG_PIN       1  +$00042  $0373A
+  BS2[2]    BYTE  DEBUGIN_PIN     1  +$00043  $0373B
+  BS2[3]    LONG  S               4  +$00000  $0373C
+  BS2[3]    LONG  MS              4  +$00004  $03740
+  BS2[3]    LONG  US              4  +$00008  $03744
+  BS2[3]    LONG  LAST_FREQ       4  +$0000C  $03748
+  BS2[3]    BYTE  DATAIN         50  +$00010  $0374C
+  BS2[3]    BYTE  DEBUG_PIN       1  +$00042  $0377E
+  BS2[3]    BYTE  DEBUGIN_PIN     1  +$00043  $0377F
+  BS2[4]    LONG  S               4  +$00000  $03780
+  BS2[4]    LONG  MS              4  +$00004  $03784
+  BS2[4]    LONG  US              4  +$00008  $03788
+  BS2[4]    LONG  LAST_FREQ       4  +$0000C  $0378C
+  BS2[4]    BYTE  DATAIN         50  +$00010  $03790
+  BS2[4]    BYTE  DEBUG_PIN       1  +$00042  $037C2
+  BS2[4]    BYTE  DEBUGIN_PIN     1  +$00043  $037C3
+  BS2[5]    LONG  S               4  +$00000  $037C4
+  BS2[5]    LONG  MS              4  +$00004  $037C8
+  BS2[5]    LONG  US              4  +$00008  $037CC
+  BS2[5]    LONG  LAST_FREQ       4  +$0000C  $037D0
+  BS2[5]    BYTE  DATAIN         50  +$00010  $037D4
+  BS2[5]    BYTE  DEBUG_PIN       1  +$00042  $03806
+  BS2[5]    BYTE  DEBUGIN_PIN     1  +$00043  $03807
+  BS2[6]    LONG  S               4  +$00000  $03808
+  BS2[6]    LONG  MS              4  +$00004  $0380C
+  BS2[6]    LONG  US              4  +$00008  $03810
+  BS2[6]    LONG  LAST_FREQ       4  +$0000C  $03814
+  BS2[6]    BYTE  DATAIN         50  +$00010  $03818
+  BS2[6]    BYTE  DEBUG_PIN       1  +$00042  $0384A
+  BS2[6]    BYTE  DEBUGIN_PIN     1  +$00043  $0384B
+  BS2[7]    LONG  S               4  +$00000  $0384C
+  BS2[7]    LONG  MS              4  +$00004  $03850
+  BS2[7]    LONG  US              4  +$00008  $03854
+  BS2[7]    LONG  LAST_FREQ       4  +$0000C  $03858
+  BS2[7]    BYTE  DATAIN         50  +$00010  $0385C
+  BS2[7]    BYTE  DEBUG_PIN       1  +$00042  $0388E
+  BS2[7]    BYTE  DEBUGIN_PIN     1  +$00043  $0388F
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner   Name
+  -------  ------  ------  ------------
+  $00000   IMAGE   #1      (start)
+  $0002C   METHOD  #1      START
+  $002E2   METHOD  #1      BLINK
+  $00C88   IMAGE   #2      (start)
+  $00D24   METHOD  #2      START
+  $00D4E   METHOD  #2      COUNT
+  $00D76   METHOD  #2      DEBUG_CHAR
+  $00D83   METHOD  #2      DEBUG_BIN
+  $00D9A   METHOD  #2      DEBUG_DEC
+  $00DA7   METHOD  #2      DEBUG_HEX
+  $00DCF   METHOD  #2      DEBUG_STR
+  $00DDC   METHOD  #2      DEBUG_IBIN
+  $00DE7   METHOD  #2      DEBUG_IHEX
+  $00DF2   METHOD  #2      DEBUGIN_CHAR
+  $00DFF   METHOD  #2      DEBUGIN_DEC
+  $00E0C   METHOD  #2      DEBUGIN_STR
+  $00E19   METHOD  #2      FREQOUT
+  $00E2A   METHOD  #2      FREQOUT_SET
+  $00E38   METHOD  #2      FREQIN
+  $00E64   METHOD  #2      PAUSE
+  $00E76   METHOD  #2      PAUSE_US
+  $00E84   METHOD  #2      PULSOUT
+  $00EA5   METHOD  #2      PULSOUT_US
+  $00EC3   METHOD  #2      PULSIN
+  $00ED1   METHOD  #2      PULSIN_US
+  $00EDC   METHOD  #2      PULSIN_CLK
+  $00F32   METHOD  #2      PWM
+  $00F90   METHOD  #2      PWM_100
+  $00FE8   METHOD  #2      RCTIME
+  $01000   METHOD  #2      SERIN_CHAR
+  $01040   METHOD  #2      SERIN_DEC
+  $010EC   METHOD  #2      SERIN_STR
+  $01127   METHOD  #2      SERIN_WAIT
+  $01175   METHOD  #2      SEROUT_CHAR
+  $011B3   METHOD  #2      SEROUT_DEC
+  $011FD   METHOD  #2      SEROUT_STR
+  $0120E   METHOD  #2      SHIFTIN
+  $012C1   METHOD  #2      SHIFTIN_SLV
+  $01370   METHOD  #2      SHIFTOUT
+  $013CD   METHOD  #2      SHIFTOUT_SLV
+  $01424   METHOD  #2      UPDATE
+  $01452   METHOD  #2      CALCFRQ
+  $0146C   VAR     (top)   (start)
+  $0146C   VAR     (top)   STACK1
+  $0191C   VAR     (top)   STACK2
+  $01DCC   VAR     (top)   STACK3
+  $0227C   VAR     (top)   STACK4
+  $0272C   VAR     (top)   STACK5
+  $02BDC   VAR     (top)   STACK6
+  $0308C   VAR     (top)   STACK7
+  $0353C   VAR     (top)   SEMID0
+  $0353D   VAR     (top)   SEMID1
+  $0353E   VAR     (top)   SEMID2
+  $0353F   VAR     (top)   SEMID3
+  $03540   VAR     (top)   RANDOM16
+  $03541   VAR     (top)   COGWAIT1
+  $03573   VAR     (top)   COGWAIT2
+  $035A5   VAR     (top)   COGWAIT3
+  $035D7   VAR     (top)   COGWAIT4
+  $03609   VAR     (top)   COGWAIT5
+  $0363B   VAR     (top)   COGWAIT6
+  $03670   VAR     BS2[0]  (start)
+  $03670   VAR     BS2[0]  S
+  $03674   VAR     BS2[0]  MS
+  $03678   VAR     BS2[0]  US
+  $0367C   VAR     BS2[0]  LAST_FREQ
+  $03680   VAR     BS2[0]  DATAIN
+  $036B2   VAR     BS2[0]  DEBUG_PIN
+  $036B3   VAR     BS2[0]  DEBUGIN_PIN
+  $036B4   VAR     BS2[1]  (start)
+  $036B4   VAR     BS2[1]  S
+  $036B8   VAR     BS2[1]  MS
+  $036BC   VAR     BS2[1]  US
+  $036C0   VAR     BS2[1]  LAST_FREQ
+  $036C4   VAR     BS2[1]  DATAIN
+  $036F6   VAR     BS2[1]  DEBUG_PIN
+  $036F7   VAR     BS2[1]  DEBUGIN_PIN
+  $036F8   VAR     BS2[2]  (start)
+  $036F8   VAR     BS2[2]  S
+  $036FC   VAR     BS2[2]  MS
+  $03700   VAR     BS2[2]  US
+  $03704   VAR     BS2[2]  LAST_FREQ
+  $03708   VAR     BS2[2]  DATAIN
+  $0373A   VAR     BS2[2]  DEBUG_PIN
+  $0373B   VAR     BS2[2]  DEBUGIN_PIN
+  $0373C   VAR     BS2[3]  (start)
+  $0373C   VAR     BS2[3]  S
+  $03740   VAR     BS2[3]  MS
+  $03744   VAR     BS2[3]  US
+  $03748   VAR     BS2[3]  LAST_FREQ
+  $0374C   VAR     BS2[3]  DATAIN
+  $0377E   VAR     BS2[3]  DEBUG_PIN
+  $0377F   VAR     BS2[3]  DEBUGIN_PIN
+  $03780   VAR     BS2[4]  (start)
+  $03780   VAR     BS2[4]  S
+  $03784   VAR     BS2[4]  MS
+  $03788   VAR     BS2[4]  US
+  $0378C   VAR     BS2[4]  LAST_FREQ
+  $03790   VAR     BS2[4]  DATAIN
+  $037C2   VAR     BS2[4]  DEBUG_PIN
+  $037C3   VAR     BS2[4]  DEBUGIN_PIN
+  $037C4   VAR     BS2[5]  (start)
+  $037C4   VAR     BS2[5]  S
+  $037C8   VAR     BS2[5]  MS
+  $037CC   VAR     BS2[5]  US
+  $037D0   VAR     BS2[5]  LAST_FREQ
+  $037D4   VAR     BS2[5]  DATAIN
+  $03806   VAR     BS2[5]  DEBUG_PIN
+  $03807   VAR     BS2[5]  DEBUGIN_PIN
+  $03808   VAR     BS2[6]  (start)
+  $03808   VAR     BS2[6]  S
+  $0380C   VAR     BS2[6]  MS
+  $03810   VAR     BS2[6]  US
+  $03814   VAR     BS2[6]  LAST_FREQ
+  $03818   VAR     BS2[6]  DATAIN
+  $0384A   VAR     BS2[6]  DEBUG_PIN
+  $0384B   VAR     BS2[6]  DEBUGIN_PIN
+  $0384C   VAR     BS2[7]  (start)
+  $0384C   VAR     BS2[7]  S
+  $03850   VAR     BS2[7]  MS
+  $03854   VAR     BS2[7]  US
+  $03858   VAR     BS2[7]  LAST_FREQ
+  $0385C   VAR     BS2[7]  DATAIN
+  $0388E   VAR     BS2[7]  DEBUG_PIN
+  $0388F   VAR     BS2[7]  DEBUGIN_PIN
+
+=== SYMBOL INDEX ===
+
+  Symbol        Type    Owner   Address
+  ------------  ------  ------  -------
+  BLINK         METHOD  #1      $002E2
+  CALCFRQ       METHOD  #2      $01452
+  COGWAIT1      VAR     (top)   $03541
+  COGWAIT2      VAR     (top)   $03573
+  COGWAIT3      VAR     (top)   $035A5
+  COGWAIT4      VAR     (top)   $035D7
+  COGWAIT5      VAR     (top)   $03609
+  COGWAIT6      VAR     (top)   $0363B
+  COUNT         METHOD  #2      $00D4E
+  DATAIN        VAR     BS2[0]  $03680
+  DATAIN        VAR     BS2[1]  $036C4
+  DATAIN        VAR     BS2[2]  $03708
+  DATAIN        VAR     BS2[3]  $0374C
+  DATAIN        VAR     BS2[4]  $03790
+  DATAIN        VAR     BS2[5]  $037D4
+  DATAIN        VAR     BS2[6]  $03818
+  DATAIN        VAR     BS2[7]  $0385C
+  DEBUGIN_CHAR  METHOD  #2      $00DF2
+  DEBUGIN_DEC   METHOD  #2      $00DFF
+  DEBUGIN_PIN   VAR     BS2[0]  $036B3
+  DEBUGIN_PIN   VAR     BS2[1]  $036F7
+  DEBUGIN_PIN   VAR     BS2[2]  $0373B
+  DEBUGIN_PIN   VAR     BS2[3]  $0377F
+  DEBUGIN_PIN   VAR     BS2[4]  $037C3
+  DEBUGIN_PIN   VAR     BS2[5]  $03807
+  DEBUGIN_PIN   VAR     BS2[6]  $0384B
+  DEBUGIN_PIN   VAR     BS2[7]  $0388F
+  DEBUGIN_STR   METHOD  #2      $00E0C
+  DEBUG_BIN     METHOD  #2      $00D83
+  DEBUG_CHAR    METHOD  #2      $00D76
+  DEBUG_DEC     METHOD  #2      $00D9A
+  DEBUG_HEX     METHOD  #2      $00DA7
+  DEBUG_IBIN    METHOD  #2      $00DDC
+  DEBUG_IHEX    METHOD  #2      $00DE7
+  DEBUG_PIN     VAR     BS2[0]  $036B2
+  DEBUG_PIN     VAR     BS2[1]  $036F6
+  DEBUG_PIN     VAR     BS2[2]  $0373A
+  DEBUG_PIN     VAR     BS2[3]  $0377E
+  DEBUG_PIN     VAR     BS2[4]  $037C2
+  DEBUG_PIN     VAR     BS2[5]  $03806
+  DEBUG_PIN     VAR     BS2[6]  $0384A
+  DEBUG_PIN     VAR     BS2[7]  $0388E
+  DEBUG_STR     METHOD  #2      $00DCF
+  FREQIN        METHOD  #2      $00E38
+  FREQOUT       METHOD  #2      $00E19
+  FREQOUT_SET   METHOD  #2      $00E2A
+  LAST_FREQ     VAR     BS2[0]  $0367C
+  LAST_FREQ     VAR     BS2[1]  $036C0
+  LAST_FREQ     VAR     BS2[2]  $03704
+  LAST_FREQ     VAR     BS2[3]  $03748
+  LAST_FREQ     VAR     BS2[4]  $0378C
+  LAST_FREQ     VAR     BS2[5]  $037D0
+  LAST_FREQ     VAR     BS2[6]  $03814
+  LAST_FREQ     VAR     BS2[7]  $03858
+  MS            VAR     BS2[0]  $03674
+  MS            VAR     BS2[1]  $036B8
+  MS            VAR     BS2[2]  $036FC
+  MS            VAR     BS2[3]  $03740
+  MS            VAR     BS2[4]  $03784
+  MS            VAR     BS2[5]  $037C8
+  MS            VAR     BS2[6]  $0380C
+  MS            VAR     BS2[7]  $03850
+  PAUSE         METHOD  #2      $00E64
+  PAUSE_US      METHOD  #2      $00E76
+  PULSIN        METHOD  #2      $00EC3
+  PULSIN_CLK    METHOD  #2      $00EDC
+  PULSIN_US     METHOD  #2      $00ED1
+  PULSOUT       METHOD  #2      $00E84
+  PULSOUT_US    METHOD  #2      $00EA5
+  PWM           METHOD  #2      $00F32
+  PWM_100       METHOD  #2      $00F90
+  RANDOM16      VAR     (top)   $03540
+  RCTIME        METHOD  #2      $00FE8
+  S             VAR     BS2[0]  $03670
+  S             VAR     BS2[1]  $036B4
+  S             VAR     BS2[2]  $036F8
+  S             VAR     BS2[3]  $0373C
+  S             VAR     BS2[4]  $03780
+  S             VAR     BS2[5]  $037C4
+  S             VAR     BS2[6]  $03808
+  S             VAR     BS2[7]  $0384C
+  SEMID0        VAR     (top)   $0353C
+  SEMID1        VAR     (top)   $0353D
+  SEMID2        VAR     (top)   $0353E
+  SEMID3        VAR     (top)   $0353F
+  SERIN_CHAR    METHOD  #2      $01000
+  SERIN_DEC     METHOD  #2      $01040
+  SERIN_STR     METHOD  #2      $010EC
+  SERIN_WAIT    METHOD  #2      $01127
+  SEROUT_CHAR   METHOD  #2      $01175
+  SEROUT_DEC    METHOD  #2      $011B3
+  SEROUT_STR    METHOD  #2      $011FD
+  SHIFTIN       METHOD  #2      $0120E
+  SHIFTIN_SLV   METHOD  #2      $012C1
+  SHIFTOUT      METHOD  #2      $01370
+  SHIFTOUT_SLV  METHOD  #2      $013CD
+  STACK1        VAR     (top)   $0146C
+  STACK2        VAR     (top)   $0191C
+  STACK3        VAR     (top)   $01DCC
+  STACK4        VAR     (top)   $0227C
+  STACK5        VAR     (top)   $0272C
+  STACK6        VAR     (top)   $02BDC
+  STACK7        VAR     (top)   $0308C
+  START         METHOD  #1      $0002C
+  START         METHOD  #2      $00D24
+  UPDATE        METHOD  #2      $01424
+  US            VAR     BS2[0]  $03678
+  US            VAR     BS2[1]  $036BC
+  US            VAR     BS2[2]  $03700
+  US            VAR     BS2[3]  $03744
+  US            VAR     BS2[4]  $03788
+  US            VAR     BS2[5]  $037CC
+  US            VAR     BS2[6]  $03810
+  US            VAR     BS2[7]  $03854
+

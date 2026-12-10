@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
+	"github.com/ironsheep/PNut-Fusion/internal/layout"
 )
 
 func TestFloatText(t *testing.T) {
@@ -135,7 +135,7 @@ func TestTable(t *testing.T) {
 func TestGeneratedLine(t *testing.T) {
 	l := &layout.Layout{Pasm: true, TopSource: "p.spin2", Images: []*layout.Image{{Number: 1, Size: 4, Sources: []string{"p.spin2"}}}}
 	zone := time.FixedZone("elsewhere", -5*3600)
-	text := string(Render(l, 41, time.Date(2026, 3, 4, 5, 6, 7, 89_000_000, zone)))
+	text := string(Render(l, "Spin2_v41", time.Date(2026, 3, 4, 5, 6, 7, 89_000_000, zone)))
 	if !strings.Contains(text, "\nGenerated: 2026-03-04T10:06:07.089Z\n") {
 		t.Errorf("no UTC Generated line in:\n%s", text)
 	}

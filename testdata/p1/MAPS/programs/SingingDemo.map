@@ -1,0 +1,790 @@
+================================================================================
+PNut-Fusion Memory Map: SingingDemo.spin
+Spin1
+Generated: 2026-12-10T00:56:30.036Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object and 2 OBJ declarations became 6 instances, built from 3 images; 1 image is shared by more than one instance.
+
+  Code/DAT bytes   3208
+  VAR bytes       17228
+  Total bytes     20436
+  Hub base        $00010
+  Stack base      $04FDC
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance  Image  Source
+  --------  -----  ----------------------
+  (top)     #1     SingingDemo.spin
+    V[0]    #2     VocalTract.spin
+    V[1]    #2     VocalTract.spin
+    V[2]    #2     VocalTract.spin
+    V[3]    #2     VocalTract.spin
+    STEREO  #3     StereoSpatializer.spin
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source                  Instances
+  -------------  ----  -----  ----------------------  ---------
+  $00000-$002BB   700  #1     SingingDemo.spin        (top)
+  $002BC-$007F3  1336  #2     VocalTract.spin         V[0..3]
+  $007F4-$00C87  1172  #3     StereoSpatializer.spin  STEREO
+
+  VAR blocks
+  Range           Size  Image  Instance
+  -------------  -----  -----  --------
+  $00C88-$04CEB  16484  #1     (top)
+  $04CEC-$04D9B    176  #2     V[0]
+  $04D9C-$04E4B    176  #2     V[1]
+  $04E4C-$04EFB    176  #2     V[2]
+  $04EFC-$04FAB    176  #2     V[3]
+  $04FAC-$04FD3     40  #3     STEREO
+
+  Stack
+  Range          Size  Name
+  -------------  ----  -----
+  $04FDC-$0501B    64  STACK
+
+=== OBJECT DETAILS ===
+
+--- #1 SingingDemo.spin ---
+
+  Methods
+  Name          Offset   Address
+  ------------  -------  -------
+  START         +$000C4  $000C4
+  SET_FORMANTS  +$0019C  $0019C
+  SET           +$001D5  $001D5
+  GET           +$001E0  $001E0
+  GO            +$001EB  $001EB
+  ADVANCE       +$001F2  $001F2
+
+  DAT
+  Type  Name     Offset   Address
+  ----  -------  -------  -------
+  BYTE  SOPRANO  +$00030  $00030
+  BYTE  ALTO     +$00051  $00051
+  BYTE  TENOR    +$00072  $00072
+  BYTE  BASSO    +$00094  $00094
+  WORD  PARTS    +$000B8  $000B8
+  BYTE  VOLUME   +$000C0  $000C0
+
+  Child slots
+  Slot  Name    Image  VAR
+  ----  ------  -----  -------
+  0     V[0]    #2     +$04064
+  1     V[1]    #2     +$04114
+  2     V[2]    #2     +$041C4
+  3     V[3]    #2     +$04274
+  4     STEREO  #3     +$04324
+
+  VAR
+  Instance  Type  Name     Size  Offset   Address
+  --------  ----  ------  -----  -------  -------
+  (top)     LONG  STATE      16  +$00000  $00C88
+  (top)     LONG  RND         4  +$00010  $00C98
+  (top)     LONG  BUFFER  16384  +$00014  $00C9C
+  (top)     WORD  INPUT       8  +$04014  $04C9C
+  (top)     WORD  ANGLE       8  +$0401C  $04CA4
+  (top)     WORD  DEPTH       8  +$04024  $04CAC
+  (top)     WORD  KNOBS       2  +$0402C  $04CB4
+  (top)     BYTE  VT         52  +$0402E  $04CB6
+
+--- #2 VocalTract.spin ---
+
+  Methods
+  Name             Offset   Address
+  ---------------  -------  -------
+  START            +$0045C  $00718
+  STOP             +$004D6  $00792
+  SET_ATTENUATION  +$004E4  $007A0
+  SET_PACE         +$004E7  $007A3
+  GO               +$004EA  $007A6
+  FULL             +$00514  $007D0
+  EMPTY            +$00519  $007D5
+  SAMPLE_PTR       +$0052D  $007E9
+  AURAL_ID         +$00530  $007EC
+
+  DAT
+  Type  Name   Offset   Address
+  ----  -----  -------  -------
+  LONG  ENTRY  +$00028  $002E4
+
+  PASM labels
+  Name          Cog   Offset   Address
+  ------------  ----  -------  -------
+  LOOP          $021  +$000AC  $00368
+  ANTILOG       $0BE  +$00320  $005DC
+  ANTILOG_RET   $0C6  +$00340  $005FC
+  SINE          $0C7  +$00344  $00600
+  MULT          $0D0  +$00368  $00624
+  MULT_STEP     $0D4  +$00378  $00634
+  CORDIC        $0D6  +$00380  $0063C
+  CORDIC_STEP   $0E9  +$003CC  $00688
+  CORDIC_DX     $0EB  +$003D4  $00690
+  CORDIC_DY     $0ED  +$003DC  $00698
+  CORDIC_A      $0F0  +$003E8  $006A4
+  TUNE          $0F1  +$003EC  $006A8
+  LFSR          $0F2  +$003F0  $006AC
+  LFSR_TAPS     $0F3  +$003F4  $006B0
+  CORDIC_DELTA  $0F4  +$003F8  $006B4
+  H80000000     $100  +$00428  $006E4
+  H40000000     $101  +$0042C  $006E8
+  H01000000     $102  +$00430  $006EC
+  H00FFFFFF     $103  +$00434  $006F0
+  H00010000     $104  +$00438  $006F4
+  H0000D000     $105  +$0043C  $006F8
+  H00007000     $106  +$00440  $006FC
+  H00001000     $107  +$00444  $00700
+  H00000FFE     $108  +$00448  $00704
+  H00000800     $109  +$0044C  $00708
+  D0            $10A  +$00450  $0070C
+  D0S0          $10B  +$00454  $00710
+  CLEAR_CNT     $10C  +$00458  $00714
+  A             $121  +$0045C  $00718
+  AA            $126  +$0045C  $00718
+  CNT_TICKS     $10E  +$0045C  $00718
+  CNT_VALUE     $10F  +$0045C  $00718
+  CORDIC_RET    $1D3  +$0045C  $00718
+  CORDIC_STEPS  $16C  +$0045C  $00718
+  F1            $12B  +$0045C  $00718
+  F1X           $118  +$0045C  $00718
+  F1Y           $119  +$0045C  $00718
+  F2            $12C  +$0045C  $00718
+  F2X           $11A  +$0045C  $00718
+  F2Y           $11B  +$0045C  $00718
+  F3            $12D  +$0045C  $00718
+  F3X           $11C  +$0045C  $00718
+  F3Y           $11D  +$0045C  $00718
+  F4            $12E  +$0045C  $00718
+  F4X           $11E  +$0045C  $00718
+  F4Y           $11F  +$0045C  $00718
+  FA            $131  +$0045C  $00718
+  FF            $132  +$0045C  $00718
+  FPHASE        $117  +$0045C  $00718
+  FRAME_CNT     $112  +$0045C  $00718
+  FRAME_INDEX   $110  +$0045C  $00718
+  FRAME_PTR     $111  +$0045C  $00718
+  FRQA_CENTER   $10D  +$0045C  $00718
+  GA            $127  +$0045C  $00718
+  GP            $128  +$0045C  $00718
+  GPHASE        $116  +$0045C  $00718
+  MULT_RET      $16B  +$0045C  $00718
+  MULT_STEPS    $14D  +$0045C  $00718
+  NA            $12F  +$0045C  $00718
+  NF            $130  +$0045C  $00718
+  NX            $120  +$0045C  $00718
+  PAR_CURR      $126  +$0045C  $00718
+  PAR_NEXT      $133  +$0045C  $00718
+  PAR_STEP      $140  +$0045C  $00718
+  RESERVES      $10D  +$0045C  $00718
+  SINE_RET      $16B  +$0045C  $00718
+  STEP_ACC      $114  +$0045C  $00718
+  STEP_SIZE     $113  +$0045C  $00718
+  T1            $124  +$0045C  $00718
+  T2            $125  +$0045C  $00718
+  VP            $129  +$0045C  $00718
+  VPHASE        $115  +$0045C  $00718
+  VR            $12A  +$0045C  $00718
+  X             $122  +$0045C  $00718
+  Y             $123  +$0045C  $00718
+
+  VAR
+  Instance  Type  Name         Size  Offset   Address
+  --------  ----  -----------  ----  -------  -------
+  V[0]      LONG  COG             4  +$00000  $04CEC
+  V[0]      LONG  TRACT           4  +$00004  $04CF0
+  V[0]      LONG  PACE            4  +$00008  $04CF4
+  V[0]      LONG  INDEX           4  +$0000C  $04CF8
+  V[0]      LONG  ATTENUATION     4  +$00010  $04CFC
+  V[0]      LONG  SAMPLE          4  +$00014  $04D00
+  V[0]      LONG  DIRA_           4  +$00018  $04D04
+  V[0]      LONG  DIRB_           4  +$0001C  $04D08
+  V[0]      LONG  CTRA_           4  +$00020  $04D0C
+  V[0]      LONG  CTRB_           4  +$00024  $04D10
+  V[0]      LONG  FRQA_           4  +$00028  $04D14
+  V[0]      LONG  CNT_            4  +$0002C  $04D18
+  V[0]      LONG  FRAMES        128  +$00030  $04D1C
+  V[1]      LONG  COG             4  +$00000  $04D9C
+  V[1]      LONG  TRACT           4  +$00004  $04DA0
+  V[1]      LONG  PACE            4  +$00008  $04DA4
+  V[1]      LONG  INDEX           4  +$0000C  $04DA8
+  V[1]      LONG  ATTENUATION     4  +$00010  $04DAC
+  V[1]      LONG  SAMPLE          4  +$00014  $04DB0
+  V[1]      LONG  DIRA_           4  +$00018  $04DB4
+  V[1]      LONG  DIRB_           4  +$0001C  $04DB8
+  V[1]      LONG  CTRA_           4  +$00020  $04DBC
+  V[1]      LONG  CTRB_           4  +$00024  $04DC0
+  V[1]      LONG  FRQA_           4  +$00028  $04DC4
+  V[1]      LONG  CNT_            4  +$0002C  $04DC8
+  V[1]      LONG  FRAMES        128  +$00030  $04DCC
+  V[2]      LONG  COG             4  +$00000  $04E4C
+  V[2]      LONG  TRACT           4  +$00004  $04E50
+  V[2]      LONG  PACE            4  +$00008  $04E54
+  V[2]      LONG  INDEX           4  +$0000C  $04E58
+  V[2]      LONG  ATTENUATION     4  +$00010  $04E5C
+  V[2]      LONG  SAMPLE          4  +$00014  $04E60
+  V[2]      LONG  DIRA_           4  +$00018  $04E64
+  V[2]      LONG  DIRB_           4  +$0001C  $04E68
+  V[2]      LONG  CTRA_           4  +$00020  $04E6C
+  V[2]      LONG  CTRB_           4  +$00024  $04E70
+  V[2]      LONG  FRQA_           4  +$00028  $04E74
+  V[2]      LONG  CNT_            4  +$0002C  $04E78
+  V[2]      LONG  FRAMES        128  +$00030  $04E7C
+  V[3]      LONG  COG             4  +$00000  $04EFC
+  V[3]      LONG  TRACT           4  +$00004  $04F00
+  V[3]      LONG  PACE            4  +$00008  $04F04
+  V[3]      LONG  INDEX           4  +$0000C  $04F08
+  V[3]      LONG  ATTENUATION     4  +$00010  $04F0C
+  V[3]      LONG  SAMPLE          4  +$00014  $04F10
+  V[3]      LONG  DIRA_           4  +$00018  $04F14
+  V[3]      LONG  DIRB_           4  +$0001C  $04F18
+  V[3]      LONG  CTRA_           4  +$00020  $04F1C
+  V[3]      LONG  CTRB_           4  +$00024  $04F20
+  V[3]      LONG  FRQA_           4  +$00028  $04F24
+  V[3]      LONG  CNT_            4  +$0002C  $04F28
+  V[3]      LONG  FRAMES        128  +$00030  $04F2C
+
+--- #3 StereoSpatializer.spin ---
+
+  Methods
+  Name        Offset   Address
+  ----------  -------  -------
+  START       +$00400  $00BF4
+  STOP        +$00482  $00C76
+  SAMPLE_PTR  +$00490  $00C84
+
+  DAT
+  Type  Name   Offset   Address
+  ----  -----  -------  -------
+  LONG  ENTRY  +$00010  $00804
+
+  PASM labels
+  Name        Cog   Offset   Address
+  ----------  ----  -------  -------
+  LOOP        $01F  +$0008C  $00880
+  HFFFF0000   $0ED  +$003C4  $00BB8
+  HFF000000   $0EE  +$003C8  $00BBC
+  HF0000000   $0EF  +$003CC  $00BC0
+  HC0000000   $0F0  +$003D0  $00BC4
+  H80000000   $0F1  +$003D4  $00BC8
+  H10000000   $0F2  +$003D8  $00BCC
+  H04000000   $0F3  +$003DC  $00BD0
+  H00007000   $0F4  +$003E0  $00BD4
+  H00000800   $0F5  +$003E4  $00BD8
+  H00000200   $0F6  +$003E8  $00BDC
+  LFSR0       $0F7  +$003EC  $00BE0
+  TAPS0       $0F8  +$003F0  $00BE4
+  LFSR1       $0F9  +$003F4  $00BE8
+  TAPS1       $0FA  +$003F8  $00BEC
+  CLEAR_CNT   $0FB  +$003FC  $00BF0
+  ANGLE       $10E  +$00400  $00BF4
+  ANGLES      $111  +$00400  $00BF4
+  ANGLE_PTR   $104  +$00400  $00BF4
+  BUFF_BASE   $0FE  +$00400  $00BF4
+  BUFF_CLAMP  $101  +$00400  $00BF4
+  BUFF_LIMIT  $100  +$00400  $00BF4
+  BUFF_PTR    $102  +$00400  $00BF4
+  BUFF_SIZE   $0FF  +$00400  $00BF4
+  CHANNELS    $10D  +$00400  $00BF4
+  CNT_TICKS   $0FD  +$00400  $00BF4
+  CNT_VALUE   $0FC  +$00400  $00BF4
+  DECAY       $107  +$00400  $00BF4
+  DEPTH       $10F  +$00400  $00BF4
+  DEPTHS      $115  +$00400  $00BF4
+  DEPTH_PTR   $105  +$00400  $00BF4
+  DITHER      $10A  +$00400  $00BF4
+  INPUTS      $10C  +$00400  $00BF4
+  INPUT_PTR   $103  +$00400  $00BF4
+  KNOBS_PTR   $106  +$00400  $00BF4
+  LEFT        $122  +$00400  $00BF4
+  LX          $120  +$00400  $00BF4
+  PECHO       $108  +$00400  $00BF4
+  RESERVES    $0FC  +$00400  $00BF4
+  RIGHT       $123  +$00400  $00BF4
+  RX          $121  +$00400  $00BF4
+  SIGN        $10B  +$00400  $00BF4
+  T1          $11D  +$00400  $00BF4
+  T2          $11E  +$00400  $00BF4
+  T3          $11F  +$00400  $00BF4
+  VELOC       $110  +$00400  $00BF4
+  VELOCS      $119  +$00400  $00BF4
+  XECHO       $109  +$00400  $00BF4
+
+  VAR
+  Instance  Type  Name     Size  Offset   Address
+  --------  ----  -------  ----  -------  -------
+  STEREO    LONG  COG         4  +$00000  $04FAC
+  STEREO    LONG  ARGS       12  +$00004  $04FB0
+  STEREO    LONG  SAMPLES     4  +$00010  $04FBC
+  STEREO    LONG  DIRA_       4  +$00014  $04FC0
+  STEREO    LONG  DIRB_       4  +$00018  $04FC4
+  STEREO    LONG  CTRA_       4  +$0001C  $04FC8
+  STEREO    LONG  CTRB_       4  +$00020  $04FCC
+  STEREO    LONG  CNT_        4  +$00024  $04FD0
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner   Name
+  -------  ------  ------  ---------------
+  $00000   IMAGE   #1      (start)
+  $00030   DAT     #1      SOPRANO
+  $00051   DAT     #1      ALTO
+  $00072   DAT     #1      TENOR
+  $00094   DAT     #1      BASSO
+  $000B8   DAT     #1      PARTS
+  $000C0   DAT     #1      VOLUME
+  $000C4   METHOD  #1      START
+  $0019C   METHOD  #1      SET_FORMANTS
+  $001D5   METHOD  #1      SET
+  $001E0   METHOD  #1      GET
+  $001EB   METHOD  #1      GO
+  $001F2   METHOD  #1      ADVANCE
+  $002BC   IMAGE   #2      (start)
+  $002E4   DAT     #2      ENTRY
+  $00368   PASM    #2      LOOP
+  $005DC   PASM    #2      ANTILOG
+  $005FC   PASM    #2      ANTILOG_RET
+  $00600   PASM    #2      SINE
+  $00624   PASM    #2      MULT
+  $00634   PASM    #2      MULT_STEP
+  $0063C   PASM    #2      CORDIC
+  $00688   PASM    #2      CORDIC_STEP
+  $00690   PASM    #2      CORDIC_DX
+  $00698   PASM    #2      CORDIC_DY
+  $006A4   PASM    #2      CORDIC_A
+  $006A8   PASM    #2      TUNE
+  $006AC   PASM    #2      LFSR
+  $006B0   PASM    #2      LFSR_TAPS
+  $006B4   PASM    #2      CORDIC_DELTA
+  $006E4   PASM    #2      H80000000
+  $006E8   PASM    #2      H40000000
+  $006EC   PASM    #2      H01000000
+  $006F0   PASM    #2      H00FFFFFF
+  $006F4   PASM    #2      H00010000
+  $006F8   PASM    #2      H0000D000
+  $006FC   PASM    #2      H00007000
+  $00700   PASM    #2      H00001000
+  $00704   PASM    #2      H00000FFE
+  $00708   PASM    #2      H00000800
+  $0070C   PASM    #2      D0
+  $00710   PASM    #2      D0S0
+  $00714   PASM    #2      CLEAR_CNT
+  $00718   METHOD  #2      START
+  $00718   PASM    #2      A
+  $00718   PASM    #2      AA
+  $00718   PASM    #2      CNT_TICKS
+  $00718   PASM    #2      CNT_VALUE
+  $00718   PASM    #2      CORDIC_RET
+  $00718   PASM    #2      CORDIC_STEPS
+  $00718   PASM    #2      F1
+  $00718   PASM    #2      F1X
+  $00718   PASM    #2      F1Y
+  $00718   PASM    #2      F2
+  $00718   PASM    #2      F2X
+  $00718   PASM    #2      F2Y
+  $00718   PASM    #2      F3
+  $00718   PASM    #2      F3X
+  $00718   PASM    #2      F3Y
+  $00718   PASM    #2      F4
+  $00718   PASM    #2      F4X
+  $00718   PASM    #2      F4Y
+  $00718   PASM    #2      FA
+  $00718   PASM    #2      FF
+  $00718   PASM    #2      FPHASE
+  $00718   PASM    #2      FRAME_CNT
+  $00718   PASM    #2      FRAME_INDEX
+  $00718   PASM    #2      FRAME_PTR
+  $00718   PASM    #2      FRQA_CENTER
+  $00718   PASM    #2      GA
+  $00718   PASM    #2      GP
+  $00718   PASM    #2      GPHASE
+  $00718   PASM    #2      MULT_RET
+  $00718   PASM    #2      MULT_STEPS
+  $00718   PASM    #2      NA
+  $00718   PASM    #2      NF
+  $00718   PASM    #2      NX
+  $00718   PASM    #2      PAR_CURR
+  $00718   PASM    #2      PAR_NEXT
+  $00718   PASM    #2      PAR_STEP
+  $00718   PASM    #2      RESERVES
+  $00718   PASM    #2      SINE_RET
+  $00718   PASM    #2      STEP_ACC
+  $00718   PASM    #2      STEP_SIZE
+  $00718   PASM    #2      T1
+  $00718   PASM    #2      T2
+  $00718   PASM    #2      VP
+  $00718   PASM    #2      VPHASE
+  $00718   PASM    #2      VR
+  $00718   PASM    #2      X
+  $00718   PASM    #2      Y
+  $00792   METHOD  #2      STOP
+  $007A0   METHOD  #2      SET_ATTENUATION
+  $007A3   METHOD  #2      SET_PACE
+  $007A6   METHOD  #2      GO
+  $007D0   METHOD  #2      FULL
+  $007D5   METHOD  #2      EMPTY
+  $007E9   METHOD  #2      SAMPLE_PTR
+  $007EC   METHOD  #2      AURAL_ID
+  $007F4   IMAGE   #3      (start)
+  $00804   DAT     #3      ENTRY
+  $00880   PASM    #3      LOOP
+  $00BB8   PASM    #3      HFFFF0000
+  $00BBC   PASM    #3      HFF000000
+  $00BC0   PASM    #3      HF0000000
+  $00BC4   PASM    #3      HC0000000
+  $00BC8   PASM    #3      H80000000
+  $00BCC   PASM    #3      H10000000
+  $00BD0   PASM    #3      H04000000
+  $00BD4   PASM    #3      H00007000
+  $00BD8   PASM    #3      H00000800
+  $00BDC   PASM    #3      H00000200
+  $00BE0   PASM    #3      LFSR0
+  $00BE4   PASM    #3      TAPS0
+  $00BE8   PASM    #3      LFSR1
+  $00BEC   PASM    #3      TAPS1
+  $00BF0   PASM    #3      CLEAR_CNT
+  $00BF4   METHOD  #3      START
+  $00BF4   PASM    #3      ANGLE
+  $00BF4   PASM    #3      ANGLES
+  $00BF4   PASM    #3      ANGLE_PTR
+  $00BF4   PASM    #3      BUFF_BASE
+  $00BF4   PASM    #3      BUFF_CLAMP
+  $00BF4   PASM    #3      BUFF_LIMIT
+  $00BF4   PASM    #3      BUFF_PTR
+  $00BF4   PASM    #3      BUFF_SIZE
+  $00BF4   PASM    #3      CHANNELS
+  $00BF4   PASM    #3      CNT_TICKS
+  $00BF4   PASM    #3      CNT_VALUE
+  $00BF4   PASM    #3      DECAY
+  $00BF4   PASM    #3      DEPTH
+  $00BF4   PASM    #3      DEPTHS
+  $00BF4   PASM    #3      DEPTH_PTR
+  $00BF4   PASM    #3      DITHER
+  $00BF4   PASM    #3      INPUTS
+  $00BF4   PASM    #3      INPUT_PTR
+  $00BF4   PASM    #3      KNOBS_PTR
+  $00BF4   PASM    #3      LEFT
+  $00BF4   PASM    #3      LX
+  $00BF4   PASM    #3      PECHO
+  $00BF4   PASM    #3      RESERVES
+  $00BF4   PASM    #3      RIGHT
+  $00BF4   PASM    #3      RX
+  $00BF4   PASM    #3      SIGN
+  $00BF4   PASM    #3      T1
+  $00BF4   PASM    #3      T2
+  $00BF4   PASM    #3      T3
+  $00BF4   PASM    #3      VELOC
+  $00BF4   PASM    #3      VELOCS
+  $00BF4   PASM    #3      XECHO
+  $00C76   METHOD  #3      STOP
+  $00C84   METHOD  #3      SAMPLE_PTR
+  $00C88   VAR     (top)   (start)
+  $00C88   VAR     (top)   STATE
+  $00C98   VAR     (top)   RND
+  $00C9C   VAR     (top)   BUFFER
+  $04C9C   VAR     (top)   INPUT
+  $04CA4   VAR     (top)   ANGLE
+  $04CAC   VAR     (top)   DEPTH
+  $04CB4   VAR     (top)   KNOBS
+  $04CB6   VAR     (top)   VT
+  $04CEC   VAR     V[0]    (start)
+  $04CEC   VAR     V[0]    COG
+  $04CF0   VAR     V[0]    TRACT
+  $04CF4   VAR     V[0]    PACE
+  $04CF8   VAR     V[0]    INDEX
+  $04CFC   VAR     V[0]    ATTENUATION
+  $04D00   VAR     V[0]    SAMPLE
+  $04D04   VAR     V[0]    DIRA_
+  $04D08   VAR     V[0]    DIRB_
+  $04D0C   VAR     V[0]    CTRA_
+  $04D10   VAR     V[0]    CTRB_
+  $04D14   VAR     V[0]    FRQA_
+  $04D18   VAR     V[0]    CNT_
+  $04D1C   VAR     V[0]    FRAMES
+  $04D9C   VAR     V[1]    (start)
+  $04D9C   VAR     V[1]    COG
+  $04DA0   VAR     V[1]    TRACT
+  $04DA4   VAR     V[1]    PACE
+  $04DA8   VAR     V[1]    INDEX
+  $04DAC   VAR     V[1]    ATTENUATION
+  $04DB0   VAR     V[1]    SAMPLE
+  $04DB4   VAR     V[1]    DIRA_
+  $04DB8   VAR     V[1]    DIRB_
+  $04DBC   VAR     V[1]    CTRA_
+  $04DC0   VAR     V[1]    CTRB_
+  $04DC4   VAR     V[1]    FRQA_
+  $04DC8   VAR     V[1]    CNT_
+  $04DCC   VAR     V[1]    FRAMES
+  $04E4C   VAR     V[2]    (start)
+  $04E4C   VAR     V[2]    COG
+  $04E50   VAR     V[2]    TRACT
+  $04E54   VAR     V[2]    PACE
+  $04E58   VAR     V[2]    INDEX
+  $04E5C   VAR     V[2]    ATTENUATION
+  $04E60   VAR     V[2]    SAMPLE
+  $04E64   VAR     V[2]    DIRA_
+  $04E68   VAR     V[2]    DIRB_
+  $04E6C   VAR     V[2]    CTRA_
+  $04E70   VAR     V[2]    CTRB_
+  $04E74   VAR     V[2]    FRQA_
+  $04E78   VAR     V[2]    CNT_
+  $04E7C   VAR     V[2]    FRAMES
+  $04EFC   VAR     V[3]    (start)
+  $04EFC   VAR     V[3]    COG
+  $04F00   VAR     V[3]    TRACT
+  $04F04   VAR     V[3]    PACE
+  $04F08   VAR     V[3]    INDEX
+  $04F0C   VAR     V[3]    ATTENUATION
+  $04F10   VAR     V[3]    SAMPLE
+  $04F14   VAR     V[3]    DIRA_
+  $04F18   VAR     V[3]    DIRB_
+  $04F1C   VAR     V[3]    CTRA_
+  $04F20   VAR     V[3]    CTRB_
+  $04F24   VAR     V[3]    FRQA_
+  $04F28   VAR     V[3]    CNT_
+  $04F2C   VAR     V[3]    FRAMES
+  $04FAC   VAR     STEREO  (start)
+  $04FAC   VAR     STEREO  COG
+  $04FB0   VAR     STEREO  ARGS
+  $04FBC   VAR     STEREO  SAMPLES
+  $04FC0   VAR     STEREO  DIRA_
+  $04FC4   VAR     STEREO  DIRB_
+  $04FC8   VAR     STEREO  CTRA_
+  $04FCC   VAR     STEREO  CTRB_
+  $04FD0   VAR     STEREO  CNT_
+
+=== SYMBOL INDEX ===
+
+  Symbol           Type    Owner   Address
+  ---------------  ------  ------  -------
+  A                PASM    #2      $00718
+  AA               PASM    #2      $00718
+  ADVANCE          METHOD  #1      $001F2
+  ALTO             DAT     #1      $00051
+  ANGLE            PASM    #3      $00BF4
+  ANGLE            VAR     (top)   $04CA4
+  ANGLES           PASM    #3      $00BF4
+  ANGLE_PTR        PASM    #3      $00BF4
+  ANTILOG          PASM    #2      $005DC
+  ANTILOG_RET      PASM    #2      $005FC
+  ARGS             VAR     STEREO  $04FB0
+  ATTENUATION      VAR     V[0]    $04CFC
+  ATTENUATION      VAR     V[1]    $04DAC
+  ATTENUATION      VAR     V[2]    $04E5C
+  ATTENUATION      VAR     V[3]    $04F0C
+  AURAL_ID         METHOD  #2      $007EC
+  BASSO            DAT     #1      $00094
+  BUFFER           VAR     (top)   $00C9C
+  BUFF_BASE        PASM    #3      $00BF4
+  BUFF_CLAMP       PASM    #3      $00BF4
+  BUFF_LIMIT       PASM    #3      $00BF4
+  BUFF_PTR         PASM    #3      $00BF4
+  BUFF_SIZE        PASM    #3      $00BF4
+  CHANNELS         PASM    #3      $00BF4
+  CLEAR_CNT        PASM    #2      $00714
+  CLEAR_CNT        PASM    #3      $00BF0
+  CNT_             VAR     V[0]    $04D18
+  CNT_             VAR     V[1]    $04DC8
+  CNT_             VAR     V[2]    $04E78
+  CNT_             VAR     V[3]    $04F28
+  CNT_             VAR     STEREO  $04FD0
+  CNT_TICKS        PASM    #2      $00718
+  CNT_TICKS        PASM    #3      $00BF4
+  CNT_VALUE        PASM    #2      $00718
+  CNT_VALUE        PASM    #3      $00BF4
+  COG              VAR     V[0]    $04CEC
+  COG              VAR     V[1]    $04D9C
+  COG              VAR     V[2]    $04E4C
+  COG              VAR     V[3]    $04EFC
+  COG              VAR     STEREO  $04FAC
+  CORDIC           PASM    #2      $0063C
+  CORDIC_A         PASM    #2      $006A4
+  CORDIC_DELTA     PASM    #2      $006B4
+  CORDIC_DX        PASM    #2      $00690
+  CORDIC_DY        PASM    #2      $00698
+  CORDIC_RET       PASM    #2      $00718
+  CORDIC_STEP      PASM    #2      $00688
+  CORDIC_STEPS     PASM    #2      $00718
+  CTRA_            VAR     V[0]    $04D0C
+  CTRA_            VAR     V[1]    $04DBC
+  CTRA_            VAR     V[2]    $04E6C
+  CTRA_            VAR     V[3]    $04F1C
+  CTRA_            VAR     STEREO  $04FC8
+  CTRB_            VAR     V[0]    $04D10
+  CTRB_            VAR     V[1]    $04DC0
+  CTRB_            VAR     V[2]    $04E70
+  CTRB_            VAR     V[3]    $04F20
+  CTRB_            VAR     STEREO  $04FCC
+  D0               PASM    #2      $0070C
+  D0S0             PASM    #2      $00710
+  DECAY            PASM    #3      $00BF4
+  DEPTH            PASM    #3      $00BF4
+  DEPTH            VAR     (top)   $04CAC
+  DEPTHS           PASM    #3      $00BF4
+  DEPTH_PTR        PASM    #3      $00BF4
+  DIRA_            VAR     V[0]    $04D04
+  DIRA_            VAR     V[1]    $04DB4
+  DIRA_            VAR     V[2]    $04E64
+  DIRA_            VAR     V[3]    $04F14
+  DIRA_            VAR     STEREO  $04FC0
+  DIRB_            VAR     V[0]    $04D08
+  DIRB_            VAR     V[1]    $04DB8
+  DIRB_            VAR     V[2]    $04E68
+  DIRB_            VAR     V[3]    $04F18
+  DIRB_            VAR     STEREO  $04FC4
+  DITHER           PASM    #3      $00BF4
+  EMPTY            METHOD  #2      $007D5
+  ENTRY            DAT     #2      $002E4
+  ENTRY            DAT     #3      $00804
+  F1               PASM    #2      $00718
+  F1X              PASM    #2      $00718
+  F1Y              PASM    #2      $00718
+  F2               PASM    #2      $00718
+  F2X              PASM    #2      $00718
+  F2Y              PASM    #2      $00718
+  F3               PASM    #2      $00718
+  F3X              PASM    #2      $00718
+  F3Y              PASM    #2      $00718
+  F4               PASM    #2      $00718
+  F4X              PASM    #2      $00718
+  F4Y              PASM    #2      $00718
+  FA               PASM    #2      $00718
+  FF               PASM    #2      $00718
+  FPHASE           PASM    #2      $00718
+  FRAMES           VAR     V[0]    $04D1C
+  FRAMES           VAR     V[1]    $04DCC
+  FRAMES           VAR     V[2]    $04E7C
+  FRAMES           VAR     V[3]    $04F2C
+  FRAME_CNT        PASM    #2      $00718
+  FRAME_INDEX      PASM    #2      $00718
+  FRAME_PTR        PASM    #2      $00718
+  FRQA_            VAR     V[0]    $04D14
+  FRQA_            VAR     V[1]    $04DC4
+  FRQA_            VAR     V[2]    $04E74
+  FRQA_            VAR     V[3]    $04F24
+  FRQA_CENTER      PASM    #2      $00718
+  FULL             METHOD  #2      $007D0
+  GA               PASM    #2      $00718
+  GET              METHOD  #1      $001E0
+  GO               METHOD  #1      $001EB
+  GO               METHOD  #2      $007A6
+  GP               PASM    #2      $00718
+  GPHASE           PASM    #2      $00718
+  H00000200        PASM    #3      $00BDC
+  H00000800        PASM    #2      $00708
+  H00000800        PASM    #3      $00BD8
+  H00000FFE        PASM    #2      $00704
+  H00001000        PASM    #2      $00700
+  H00007000        PASM    #2      $006FC
+  H00007000        PASM    #3      $00BD4
+  H0000D000        PASM    #2      $006F8
+  H00010000        PASM    #2      $006F4
+  H00FFFFFF        PASM    #2      $006F0
+  H01000000        PASM    #2      $006EC
+  H04000000        PASM    #3      $00BD0
+  H10000000        PASM    #3      $00BCC
+  H40000000        PASM    #2      $006E8
+  H80000000        PASM    #2      $006E4
+  H80000000        PASM    #3      $00BC8
+  HC0000000        PASM    #3      $00BC4
+  HF0000000        PASM    #3      $00BC0
+  HFF000000        PASM    #3      $00BBC
+  HFFFF0000        PASM    #3      $00BB8
+  INDEX            VAR     V[0]    $04CF8
+  INDEX            VAR     V[1]    $04DA8
+  INDEX            VAR     V[2]    $04E58
+  INDEX            VAR     V[3]    $04F08
+  INPUT            VAR     (top)   $04C9C
+  INPUTS           PASM    #3      $00BF4
+  INPUT_PTR        PASM    #3      $00BF4
+  KNOBS            VAR     (top)   $04CB4
+  KNOBS_PTR        PASM    #3      $00BF4
+  LEFT             PASM    #3      $00BF4
+  LFSR             PASM    #2      $006AC
+  LFSR0            PASM    #3      $00BE0
+  LFSR1            PASM    #3      $00BE8
+  LFSR_TAPS        PASM    #2      $006B0
+  LOOP             PASM    #2      $00368
+  LOOP             PASM    #3      $00880
+  LX               PASM    #3      $00BF4
+  MULT             PASM    #2      $00624
+  MULT_RET         PASM    #2      $00718
+  MULT_STEP        PASM    #2      $00634
+  MULT_STEPS       PASM    #2      $00718
+  NA               PASM    #2      $00718
+  NF               PASM    #2      $00718
+  NX               PASM    #2      $00718
+  PACE             VAR     V[0]    $04CF4
+  PACE             VAR     V[1]    $04DA4
+  PACE             VAR     V[2]    $04E54
+  PACE             VAR     V[3]    $04F04
+  PARTS            DAT     #1      $000B8
+  PAR_CURR         PASM    #2      $00718
+  PAR_NEXT         PASM    #2      $00718
+  PAR_STEP         PASM    #2      $00718
+  PECHO            PASM    #3      $00BF4
+  RESERVES         PASM    #2      $00718
+  RESERVES         PASM    #3      $00BF4
+  RIGHT            PASM    #3      $00BF4
+  RND              VAR     (top)   $00C98
+  RX               PASM    #3      $00BF4
+  SAMPLE           VAR     V[0]    $04D00
+  SAMPLE           VAR     V[1]    $04DB0
+  SAMPLE           VAR     V[2]    $04E60
+  SAMPLE           VAR     V[3]    $04F10
+  SAMPLES          VAR     STEREO  $04FBC
+  SAMPLE_PTR       METHOD  #2      $007E9
+  SAMPLE_PTR       METHOD  #3      $00C84
+  SET              METHOD  #1      $001D5
+  SET_ATTENUATION  METHOD  #2      $007A0
+  SET_FORMANTS     METHOD  #1      $0019C
+  SET_PACE         METHOD  #2      $007A3
+  SIGN             PASM    #3      $00BF4
+  SINE             PASM    #2      $00600
+  SINE_RET         PASM    #2      $00718
+  SOPRANO          DAT     #1      $00030
+  START            METHOD  #1      $000C4
+  START            METHOD  #2      $00718
+  START            METHOD  #3      $00BF4
+  STATE            VAR     (top)   $00C88
+  STEP_ACC         PASM    #2      $00718
+  STEP_SIZE        PASM    #2      $00718
+  STOP             METHOD  #2      $00792
+  STOP             METHOD  #3      $00C76
+  T1               PASM    #2      $00718
+  T1               PASM    #3      $00BF4
+  T2               PASM    #2      $00718
+  T2               PASM    #3      $00BF4
+  T3               PASM    #3      $00BF4
+  TAPS0            PASM    #3      $00BE4
+  TAPS1            PASM    #3      $00BEC
+  TENOR            DAT     #1      $00072
+  TRACT            VAR     V[0]    $04CF0
+  TRACT            VAR     V[1]    $04DA0
+  TRACT            VAR     V[2]    $04E50
+  TRACT            VAR     V[3]    $04F00
+  TUNE             PASM    #2      $006A8
+  VELOC            PASM    #3      $00BF4
+  VELOCS           PASM    #3      $00BF4
+  VOLUME           DAT     #1      $000C0
+  VP               PASM    #2      $00718
+  VPHASE           PASM    #2      $00718
+  VR               PASM    #2      $00718
+  VT               VAR     (top)   $04CB6
+  X                PASM    #2      $00718
+  XECHO            PASM    #3      $00BF4
+  Y                PASM    #2      $00718
+

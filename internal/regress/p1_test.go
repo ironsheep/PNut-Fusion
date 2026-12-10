@@ -290,6 +290,9 @@ type p1Judgement struct {
 	work     string // the run's working folder in its staging copy
 	result   Result
 	problems []string
+	// trees counts the object trees the unified leg held to a map, and the
+	// runs it found to have no layout, as the run is declared to.
+	trees treeCount
 }
 
 // fail records a difference. golden names the golden it concerns, "" for the

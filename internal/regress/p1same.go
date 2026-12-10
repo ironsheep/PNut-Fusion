@@ -23,7 +23,8 @@ import (
 //     unified run's stdout.
 //
 // -d has no unified form, and -s is not carried out on the unified command
-// line. -t is checked against --tree by the check of the tree.
+// line. -t is checked against --tree by the tree leg (tree.go): each file name
+// of OpenSpin's tree is a file of a row of the tree --tree prints.
 
 // openSpinTypes are OpenSpin's symbol type codes as the unified listing names
 // them (OpenSpin d1991aa SymbolEngine.h:18-105: the codes count from 0 in the

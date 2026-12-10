@@ -84,6 +84,9 @@ type Object struct {
 	// the text, kept or not: DeclareMethods declares them and CompileMethods
 	// places their code.
 	Methods []Method
+	// Names are the declarations, labels and variables the stages found, by the
+	// names the source gives them.
+	Names Names
 	// FirstPubParams is the number of parameters of the object's first PUB,
 	// which a program's top object starts in.
 	FirstPubParams int

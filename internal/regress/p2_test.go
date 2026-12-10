@@ -92,9 +92,11 @@ func TestP2(t *testing.T) {
 	t.Logf("compiler under test: %s", runner.Name())
 	var cases atomic.Int64
 	var lines lineLeg
+	var trees treeLeg
 	t.Cleanup(func() {
 		fmt.Printf("%s: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name())
 		fmt.Print(lines.report(TargetP2.Name))
+		fmt.Print(trees.report(TargetP2.Name))
 	})
 	for _, suite := range P2Suites {
 		t.Run(suite.Name, func(t *testing.T) {
@@ -107,6 +109,7 @@ func TestP2(t *testing.T) {
 					c := newCaseRun(t, runner, suite, file)
 					c.run()
 					c.checkLines(&lines)
+					c.checkTree(&trees)
 					casesRun.Add(1)
 					cases.Add(1)
 					declared.settle(t, os.Stdout, suite.Name+"/"+name, c.problems)
@@ -196,9 +199,7 @@ func (c *caseRun) fail(format string, args ...any) {
 	c.problems = append(c.problems, fmt.Sprintf(format, args...))
 }
 
-func (c *caseRun) diagnostics() string {
-	return fmt.Sprintf("exit %d\n--- stdout ---\n%s--- stderr ---\n%s", c.result.ExitCode, c.result.Stdout, c.result.Stderr)
-}
+func (c *caseRun) diagnostics() string { return c.diagnosticsOf(c.result) }
 
 // compareArtifact compares one output with its GOLD, choosing the listing
 // rule for .lst and the byte rule for everything else.

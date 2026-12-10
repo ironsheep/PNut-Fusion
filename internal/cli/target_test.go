@@ -131,13 +131,13 @@ func TestRefusalsNameTheChip(t *testing.T) {
 }
 
 // TestP1TakesTheSharedOptions checks that the options both chips take reach
-// a P1 compile: -a, -F with -M, -t, --no-preprocess, -D, -I and the cache
-// options are accepted, and -F -M writes an EEPROM image of -M bytes beside
-// the binary. A P1 report this build does not make yet is refused, and -D
-// NAME=value is refused as on P2.
+// a P1 compile: -a, -F with -M, --no-preprocess, -D, -I and the cache options
+// are accepted, and -F -M writes an EEPROM image of -M bytes beside the binary.
+// A P1 output this build does not make yet is refused, and -D NAME=value is
+// refused as on P2.
 func TestP1TakesTheSharedOptions(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"top.spin": spinSource})
-	args := []string{"-q", "-a", "-F", "-M", "65536", "-t", "--no-preprocess", "-C", "-I", ".", "-D", "X", "--", "top.spin"}
+	args := []string{"-q", "-a", "-F", "-M", "65536", "--no-preprocess", "-C", "-I", ".", "-D", "X", "--", "top.spin"}
 	want := "pnut-fusion: Wrote top.binary (28 bytes)\r\npnut-fusion: Wrote top.eeprom (65536 bytes)\r\n"
 	if r := (testkit.Invocation{Dir: dir}).Run(args...); r.Code != 0 || r.Stdout != want || r.Stderr != "" {
 		t.Errorf("Run(%q): exit %d, stdout %q, stderr %q; want exit 0 and %q", args, r.Code, r.Stdout, r.Stderr, want)
@@ -146,7 +146,6 @@ func TestP1TakesTheSharedOptions(t *testing.T) {
 		t.Errorf("top.eeprom: %v; want 65536 bytes", err)
 	}
 	for _, opt := range []struct{ word, what string }{
-		{"-m", "memory map"},
 		{"-i", "preprocessed source"},
 	} {
 		r := testkit.Invocation{Dir: dir}.Run("-q", opt.word, "top.spin")

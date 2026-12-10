@@ -4,6 +4,8 @@ import (
 	"encoding/binary"
 	"strings"
 	"testing"
+
+	shared "github.com/ironsheep/PNut-Fusion/internal/layout"
 )
 
 // longs is the little-endian bytes of the longs.
@@ -34,7 +36,7 @@ func TestReadHeader(t *testing.T) {
 		{"a child past the image", longs(0x400, 4, method|0x10, 0x14, 0), "slot 0 code offset $00400"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			_, err := readHeader(tc.img, 0, "(top)")
+			_, err := reader{image: tc.img}.Tables(0, "(top)")
 			switch {
 			case tc.want == "" && err != nil:
 				t.Errorf("unexpected error %v", err)
@@ -50,19 +52,19 @@ func TestReadHeader(t *testing.T) {
 func TestReadHeaderTables(t *testing.T) {
 	// One child, two methods, a size of 0x20.
 	img := longs(0x20, 0x04, method|1<<24|2<<20|0x14, method|0x18, 0x20, 0, 0, 0, 0, 0)
-	h, err := readHeader(img, 0, "(top)")
+	h, err := reader{image: img}.Tables(0, "(top)")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(h.slots) != 1 || h.slots[0] != (slotPair{code: 0x20, vars: 4}) {
-		t.Errorf("slots %+v", h.slots)
+	if len(h.Slots) != 1 || h.Slots[0] != (shared.SlotPair{Code: 0x20, Vars: 4}) {
+		t.Errorf("slots %+v", h.Slots)
 	}
-	want := []Method{{Index: 0, Offset: 0x14, Params: 1, Results: 2}, {Index: 1, Offset: 0x18}}
-	if len(h.methods) != 2 || h.methods[0] != want[0] || h.methods[1] != want[1] {
-		t.Errorf("methods %+v, want %+v", h.methods, want)
+	want := []shared.Method{{Index: 0, Offset: 0x14, Params: 1, Results: 2}, {Index: 1, Offset: 0x18}}
+	if len(h.Image.Methods) != 2 || h.Image.Methods[0] != want[0] || h.Image.Methods[1] != want[1] {
+		t.Errorf("methods %+v, want %+v", h.Image.Methods, want)
 	}
-	if h.size != 0x20 || h.bytes != 20 {
-		t.Errorf("size %d, header bytes %d", h.size, h.bytes)
+	if h.Image.Size != 0x20 || h.Image.HeaderBytes != 20 {
+		t.Errorf("size %d, header bytes %d", h.Image.Size, h.Image.HeaderBytes)
 	}
 }
 
@@ -88,7 +90,7 @@ func TestBuildRejectsWhatItCannotRead(t *testing.T) {
 
 func TestSymbolsOfAMethodOutsideTheTable(t *testing.T) {
 	v := &Variant{Symbols: []Symbol{{Name: "GO", Kind: KindMethod, Value: 9}}}
-	h := &header{methods: []Method{{Index: 0, Offset: 8}}}
+	h := &shared.Tables{Image: &shared.Image{Methods: []shared.Method{{Index: 0, Offset: 8}}}}
 	if _, err := decodeSymbols(v, h, "image #1"); err == nil || !strings.Contains(err.Error(), "method GO indexes header long 9") {
 		t.Errorf("error %v", err)
 	}
@@ -98,28 +100,5 @@ func TestVarWithNoRecordedSize(t *testing.T) {
 	v := &Variant{Symbols: []Symbol{{Name: "X", Kind: KindVar, Type: "LONG", Value: 4}}}
 	if _, err := decodeVars(v, "A"); err == nil || !strings.Contains(err.Error(), "VAR X has no recorded size") {
 		t.Errorf("error %v", err)
-	}
-}
-
-// A row is one row whatever list it came from, and the same row twice is kept
-// once.
-func TestSymbolsAreDistinctAndOrdered(t *testing.T) {
-	s := Symbols{
-		Dat: []DatSymbol{
-			{Name: "B", Type: "BYTE", Offset: 8}, {Name: "A", Type: "LONG", Offset: 8}, {Name: "A", Type: "LONG", Offset: 8},
-			{Name: "A", Type: "BYTE", Offset: 8}, {Name: "C", Type: "BYTE", Offset: 2},
-		},
-		Inline: []CogLabel{{Name: "L", Hub: true, Offset: 4}, {Name: "L", Cog: 0, Offset: 4}},
-	}.normalized()
-	var names []string
-	for _, d := range s.Dat {
-		names = append(names, d.Name+d.Type)
-	}
-	if got := strings.Join(names, ","); got != "CBYTE,ABYTE,ALONG,BBYTE" {
-		t.Errorf("DAT order %s", got)
-	}
-	// A row with a cog sorts before a hub row of the same name and offset.
-	if len(s.Inline) != 2 || s.Inline[0].Hub || !s.Inline[1].Hub {
-		t.Errorf("inline rows %+v", s.Inline)
 	}
 }

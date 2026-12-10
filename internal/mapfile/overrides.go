@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
+	"github.com/ironsheep/PNut-Fusion/internal/layout"
 )
 
 // overrides is the Overrides cell of an instance: NAME=VALUE for each constant

@@ -29,6 +29,7 @@ const cogLimit = 0x1F0
 // block to the next.
 func (o *Object) CompileDat() *token.Error {
 	start := o.Image.Len()
+	o.Names.Labels = nil
 	for _, final := range []bool{false, true} {
 		o.Image.rewind(start)
 		p := &datPass{reader: newReader(o.Text, o.Symbols), o: o, final: final}
@@ -69,6 +70,8 @@ type datPass struct {
 	// in ORGX mode, where it stays 0.
 	cog  int32
 	orgx bool
+	// orged is set once an ORG or ORGX line has been assembled.
+	orged bool
 	// scope is the scope of the local labels: the count of the labels that
 	// are not local, in four base-32 digits, one to a byte, low digit first.
 	scope uint32
@@ -292,6 +295,9 @@ func (p *datPass) defineLabel(name string, res bool, size int32) {
 	}
 	if !p.final {
 		p.o.Info.Add(listing.Info{Kind: listing.DatSymbol})
+		p.o.Names.Labels = append(p.o.Names.Labels, DatLabel{
+			Name: name, Type: typ, Offset: p.o.Image.Len(), Cog: int(p.cog >> 2), Org: p.orged, Orgx: p.orgx,
+		})
 	}
 	p.syms.Add(name, typ, int32(p.o.Image.Len()), p.cog)
 }

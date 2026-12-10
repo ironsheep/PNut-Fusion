@@ -1,7 +1,7 @@
-// Package mapfile writes the .map file: the memory map of a compiled P2
-// program, which says which objects the image holds, where each lies and
-// where every instance keeps its variables. The format is specified in
-// docs/internals/MAP-File-Format.md; a map is written from the layout of the
+// Package mapfile writes the .map file: the memory map of a compiled program,
+// for either Propeller, which says which objects the image holds, where each
+// lies and where every instance keeps its variables. The format is specified
+// in docs/internals/MAP-File-Format.md; a map is written from the layout of the
 // program (package layout) and nothing else.
 package mapfile
 
@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
+	"github.com/ironsheep/PNut-Fusion/internal/layout"
 )
 
 // rule is the line of = signs that opens and closes the header.
@@ -23,23 +23,30 @@ const rule = "==================================================================
 // milliseconds.
 const timestamp = "2006-01-02T15:04:05.000Z"
 
-// legend is the fixed text that ends the summary.
-var legend = [...]string{
-	"  image       compiled code and DAT, shared by every instance that uses it",
-	"  instance    the top object, or one OBJ declaration or array element below it",
-	"  shared DAT  an image holds its DAT once; all of its instances use the same bytes",
-	"  own VAR     each instance has its own VAR block; the first long of it is reserved",
-	"  #n          image number: #1 is the top object, the rest ascend in address order",
-	"  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]",
-	"  address     offset from the first byte of the top object image; hub address = address + hub base",
+// legend is the fixed text that ends the summary. The line for a VAR block says
+// of its first long only what the program's target says of it.
+func legend(l *layout.Layout) []string {
+	ownVar := "  own VAR     each instance has its own VAR block"
+	if l.ReservedVar {
+		ownVar += "; the first long of it is reserved"
+	}
+	return []string{
+		"  image       compiled code and DAT, shared by every instance that uses it",
+		"  instance    the top object, or one OBJ declaration or array element below it",
+		"  shared DAT  an image holds its DAT once; all of its instances use the same bytes",
+		ownVar,
+		"  #n          image number: #1 is the top object, the rest ascend in address order",
+		"  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]",
+		"  address     offset from the first byte of the top object image; hub address = address + hub base",
+	}
 }
 
-// Render writes the map of the program l describes. version is the Spin2
-// language version of the top file and at the time the map is made, which its
-// header gives.
-func Render(l *layout.Layout, version int, at time.Time) []byte {
+// Render writes the map of the program l describes. language is the second line
+// of the header, which names the language and, for Spin2, the version of the
+// top file; at is the time the map is made, which the header gives.
+func Render(l *layout.Layout, language string, at time.Time) []byte {
 	w := &writer{}
-	w.header(l, version, at)
+	w.header(l, language, at)
 	w.summary(l)
 	w.objectTree(l)
 	w.memoryLayout(l)
@@ -47,6 +54,15 @@ func Render(l *layout.Layout, version int, at time.Time) []byte {
 	facts := collect(l)
 	w.addressIndex(facts)
 	w.symbolIndex(facts)
+	return []byte(w.b.String())
+}
+
+// ObjectTree writes the OBJECT TREE section of the map of the program l
+// describes, as the map has it: the section's heading, a blank line, the rows,
+// and a blank line.
+func ObjectTree(l *layout.Layout) []byte {
+	w := &writer{}
+	w.objectTree(l)
 	return []byte(w.b.String())
 }
 
@@ -63,9 +79,8 @@ func (w *writer) lines(ls []string) {
 	}
 }
 
-// Token forms: an address, an offset, and a cog address.
+// Token forms: an offset and a cog address; an address is layout.Hex.
 
-func hex5(v int) string    { return fmt.Sprintf("$%05X", uint32(v)) }
 func offset5(v int) string { return fmt.Sprintf("+$%05X", uint32(v)) }
 func cog3(v int) string    { return fmt.Sprintf("$%03X", uint32(v)) }
 
@@ -197,10 +212,10 @@ func (w *writer) table(headers []string, rows [][]string) {
 	w.line("")
 }
 
-func (w *writer) header(l *layout.Layout, version int, at time.Time) {
+func (w *writer) header(l *layout.Layout, language string, at time.Time) {
 	w.line(rule)
 	w.line("PNut-Fusion Memory Map: " + l.TopSource)
-	w.line(fmt.Sprintf("Spin2_v%d", version))
+	w.line(language)
 	w.line("Generated: " + at.UTC().Format(timestamp))
 	w.line(rule)
 	w.line("")
@@ -219,9 +234,12 @@ func (w *writer) summary(l *layout.Layout) {
 	count("Code/DAT bytes", l.ImageBytes)
 	count("VAR bytes", l.VarBytes)
 	count("Total bytes", total)
-	w.line(fmt.Sprintf("  %-16s%s", "Hub base", hex5(l.HubBase)))
+	w.line(fmt.Sprintf("  %-16s%s", "Hub base", layout.Hex(l.HubBase)))
+	if l.Stack != nil {
+		w.line(fmt.Sprintf("  %-16s%s", "Stack base", layout.Hex(l.Stack.Base)))
+	}
 	w.line("")
-	w.lines(legend[:])
+	w.lines(legend(l))
 	w.line("")
 }
 
@@ -269,16 +287,22 @@ func (w *writer) objectTree(l *layout.Layout) {
 		w.line("")
 		return
 	}
+	headers := []string{"Instance", "Image", "Source"}
+	if l.Overrides {
+		headers = append(headers, "Overrides")
+	}
 	rows := make([][]string, len(l.Instances))
 	for i, in := range l.Instances {
 		rows[i] = []string{
 			strings.Repeat("  ", in.Depth) + in.Path,
 			fmt.Sprintf("#%d", in.Image.Number),
 			escape(in.Source),
-			overrides(in.Overrides),
+		}
+		if l.Overrides {
+			rows[i] = append(rows[i], overrides(in.Overrides))
 		}
 	}
-	w.table([]string{"Instance", "Image", "Source", "Overrides"}, rows)
+	w.table(headers, rows)
 }
 
 func (w *writer) memoryLayout(l *layout.Layout) {
@@ -296,7 +320,7 @@ func (w *writer) memoryLayout(l *layout.Layout) {
 			users = runs(paths)
 		}
 		rows[i] = []string{
-			hex5(img.Base) + "-" + hex5(img.Base+img.Size-1),
+			layout.Hex(img.Base) + "-" + layout.Hex(img.Base+img.Size-1),
 			strconv.Itoa(img.Size),
 			fmt.Sprintf("#%d", img.Number),
 			join(escapeAll(img.Sources)),
@@ -311,13 +335,25 @@ func (w *writer) memoryLayout(l *layout.Layout) {
 	rows = make([][]string, len(l.Instances))
 	for i, in := range l.Instances {
 		rows[i] = []string{
-			hex5(in.VarBase) + "-" + hex5(in.VarBase+in.VarBytes-1),
+			span(in.VarBase, in.VarBytes),
 			strconv.Itoa(in.VarBytes),
 			fmt.Sprintf("#%d", in.Image.Number),
 			in.Path,
 		}
 	}
 	w.table([]string{"Range", "Size", "Image", "Instance"}, rows)
+	if l.Stack != nil {
+		w.line("  Stack")
+		w.table([]string{"Range", "Size", "Name"}, [][]string{{span(l.Stack.Base, l.Stack.Bytes), strconv.Itoa(l.Stack.Bytes), "STACK"}})
+	}
+}
+
+// span is the range of the n bytes from base, or - for no bytes.
+func span(base, n int) string {
+	if n <= 0 {
+		return "-"
+	}
+	return layout.Hex(base) + "-" + layout.Hex(base+n-1)
 }
 
 func (w *writer) objectDetails(l *layout.Layout) {
@@ -330,13 +366,13 @@ func (w *writer) objectDetails(l *layout.Layout) {
 		if len(s.Methods) > 0 {
 			w.line("  Methods")
 			w.table([]string{"Name", "Offset", "Address"}, rowsOf(s.Methods, func(m layout.MethodSymbol) []string {
-				return []string{m.Name, offset5(m.Offset), hex5(img.Base + m.Offset)}
+				return []string{m.Name, offset5(m.Offset), layout.Hex(img.Base + m.Offset)}
 			}))
 		}
 		if len(s.Dat) > 0 {
 			w.line("  DAT")
 			w.table([]string{"Type", "Name", "Offset", "Address"}, rowsOf(s.Dat, func(d layout.DatSymbol) []string {
-				return []string{d.Type, d.Name, offset5(d.Offset), hex5(img.Base + d.Offset)}
+				return []string{d.Type, d.Name, offset5(d.Offset), layout.Hex(img.Base + d.Offset)}
 			}))
 		}
 		cogRow := func(c layout.CogLabel) []string {
@@ -344,7 +380,7 @@ func (w *writer) objectDetails(l *layout.Layout) {
 			if !c.Hub {
 				cog = cog3(c.Cog)
 			}
-			return []string{c.Name, cog, offset5(c.Offset), hex5(img.Base + c.Offset)}
+			return []string{c.Name, cog, offset5(c.Offset), layout.Hex(img.Base + c.Offset)}
 		}
 		if len(s.Pasm) > 0 {
 			w.line("  PASM labels")
@@ -363,7 +399,7 @@ func (w *writer) objectDetails(l *layout.Layout) {
 		var vars [][]string
 		for _, u := range img.Users {
 			for _, v := range u.VarSymbols {
-				vars = append(vars, []string{u.Path, v.Type, v.Name, strconv.Itoa(v.Size), offset5(v.Offset), hex5(u.VarBase + v.Offset)})
+				vars = append(vars, []string{u.Path, v.Type, v.Name, strconv.Itoa(v.Size), offset5(v.Offset), layout.Hex(u.VarBase + v.Offset)})
 			}
 		}
 		if len(vars) > 0 {
@@ -427,7 +463,9 @@ func collect(l *layout.Layout) []fact {
 		}
 	}
 	for i, in := range l.Instances {
-		facts = append(facts, fact{address: in.VarBase, typ: typeVar, name: start, instance: in.Path, tree: i})
+		if in.VarBytes > 0 {
+			facts = append(facts, fact{address: in.VarBase, typ: typeVar, name: start, instance: in.Path, tree: i})
+		}
 		for _, v := range in.VarSymbols {
 			facts = append(facts, fact{address: in.VarBase + v.Offset, typ: typeVar, name: v.Name, instance: in.Path, tree: i})
 		}
@@ -473,7 +511,7 @@ func (w *writer) addressIndex(facts []fact) {
 		return
 	}
 	w.table([]string{"Address", "Type", "Owner", "Name"}, rowsOf(sorted, func(f fact) []string {
-		return []string{hex5(f.address), typeNames[f.typ], f.owner(), f.name}
+		return []string{layout.Hex(f.address), typeNames[f.typ], f.owner(), f.name}
 	}))
 }
 
@@ -500,7 +538,7 @@ func (w *writer) symbolIndex(facts []fact) {
 		return
 	}
 	w.table([]string{"Symbol", "Type", "Owner", "Address"}, rowsOf(named, func(f fact) []string {
-		return []string{f.name, typeNames[f.typ], f.owner(), hex5(f.address)}
+		return []string{f.name, typeNames[f.typ], f.owner(), layout.Hex(f.address)}
 	}))
 }
 

@@ -330,6 +330,10 @@ func (u *unit) Finish() (*Object, int, error) {
 			return nil, 0, &Error{File: name, Msg: msgRuntimeLimit((need - size) >> 2)}
 		}
 	}
+	childFiles := make([]string, len(o.ObjFiles))
+	for i, f := range o.ObjFiles {
+		childFiles[i] = decl(f).file()
+	}
 	obj := &Object{
 		Name:           name,
 		Path:           u.src.path,
@@ -337,7 +341,9 @@ func (u *unit) Finish() (*Object, int, error) {
 		File:           o.File,
 		Bytes:          o.File.Encode(),
 		Children:       u.children,
+		ChildFiles:     childFiles,
 		Methods:        o.Methods,
+		Names:          o.Names,
 		FirstPubParams: o.FirstPubParams,
 		Edges:          o.Edges.All(),
 		Dropped:        o.DroppedFiles,

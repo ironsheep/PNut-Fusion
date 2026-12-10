@@ -37,7 +37,7 @@ func (p *datPass) directive(tok token.Token, label string) *token.Error {
 	if err := p.expect(symbols.End, errtext.ExpectedEnd); err != nil {
 		return err
 	}
-	p.cog, p.orgx = 0, true
+	p.cog, p.orgx, p.orged = 0, true, true
 	return nil
 }
 
@@ -108,7 +108,7 @@ func (p *datPass) org(label string) *token.Error {
 	if n > cogLimit {
 		return p.fail(errtext.OriginTooBig)
 	}
-	p.cog, p.orgx = n<<2, false
+	p.cog, p.orgx, p.orged = n<<2, false, true
 	return nil
 }
 

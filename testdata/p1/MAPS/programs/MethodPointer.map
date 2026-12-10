@@ -1,0 +1,340 @@
+================================================================================
+PNut-Fusion Memory Map: test.spin
+Spin1
+Generated: 2026-12-10T00:56:29.348Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object and 5 OBJ declarations became 12 instances, built from 4 images; 3 images are shared by more than one instance.
+
+  Code/DAT bytes  1956
+  VAR bytes         12
+  Total bytes     1968
+  Hub base        $00010
+  Stack base      $007B8
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance          Image  Source
+  ----------------  -----  ------------------
+  (top)             #1     test.spin
+    SER             #3     fds1.spin
+    MP              #4     MethodPointer.spin
+    TEST1[0]        #2     test1.spin
+      TEST1[0].SER  #3     fds1.spin
+      TEST1[0].MP   #4     MethodPointer.spin
+    TEST1[1]        #2     test1.spin
+      TEST1[1].SER  #3     fds1.spin
+      TEST1[1].MP   #4     MethodPointer.spin
+    TEST1[2]        #2     test1.spin
+      TEST1[2].SER  #3     fds1.spin
+      TEST1[2].MP   #4     MethodPointer.spin
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source              Instances
+  -------------  ----  -----  ------------------  ------------------------------------------
+  $00000-$0015B   348  #1     test.spin           (top)
+  $0015C-$00223   200  #2     test1.spin          TEST1[0..2]
+  $00224-$0052F   780  #3     fds1.spin           SER,TEST1[0].SER,TEST1[1].SER,TEST1[2].SER
+  $00530-$007A3   628  #4     MethodPointer.spin  MP,TEST1[0].MP,TEST1[1].MP,TEST1[2].MP
+
+  VAR blocks
+  Range          Size  Image  Instance
+  -------------  ----  -----  ------------
+  -                 0  #1     (top)
+  -                 0  #3     SER
+  -                 0  #4     MP
+  $007A4-$007A7     4  #2     TEST1[0]
+  -                 0  #3     TEST1[0].SER
+  -                 0  #4     TEST1[0].MP
+  $007A8-$007AB     4  #2     TEST1[1]
+  -                 0  #3     TEST1[1].SER
+  -                 0  #4     TEST1[1].MP
+  $007AC-$007AF     4  #2     TEST1[2]
+  -                 0  #3     TEST1[2].SER
+  -                 0  #4     TEST1[2].MP
+
+  Stack
+  Range          Size  Name
+  -------------  ----  -----
+  $007B8-$007F7    64  STACK
+
+=== OBJECT DETAILS ===
+
+--- #1 test.spin ---
+
+  Methods
+  Name   Offset   Address
+  -----  -------  -------
+  MAIN   +$00028  $00028
+  FUNC1  +$0010B  $0010B
+  FUNC2  +$00125  $00125
+  FUNC3  +$0013F  $0013F
+
+  Child slots
+  Slot  Name      Image  VAR
+  ----  --------  -----  -------
+  0     SER       #3     +$00000
+  1     MP        #4     +$00000
+  2     TEST1[0]  #2     +$00000
+  3     TEST1[1]  #2     +$00004
+  4     TEST1[2]  #2     +$00008
+
+--- #2 test1.spin ---
+
+  Methods
+  Name         Offset   Address
+  -----------  -------  -------
+  SETINSTANCE  +$00020  $0017C
+  FUNC1        +$00023  $0017F
+  FUNC2        +$00052  $001AE
+  FUNC3        +$00081  $001DD
+  FUNC4        +$000B0  $0020C
+
+  Child slots
+  Slot  Name  Image  VAR
+  ----  ----  -----  -------
+  0     SER   #3     +$00004
+  1     MP    #4     +$00004
+
+  VAR
+  Instance  Type  Name      Size  Offset   Address
+  --------  ----  --------  ----  -------  -------
+  TEST1[0]  LONG  INSTANCE     4  +$00000  $007A4
+  TEST1[1]  LONG  INSTANCE     4  +$00000  $007A8
+  TEST1[2]  LONG  INSTANCE     4  +$00000  $007AC
+
+--- #3 fds1.spin ---
+
+  Methods
+  Name     Offset   Address
+  -------  -------  -------
+  START    +$001C8  $003EC
+  STOP     +$001EE  $00412
+  RXFLUSH  +$001FF  $00423
+  RXCHECK  +$00209  $0042D
+  RXTIME   +$00221  $00445
+  RX       +$0023E  $00462
+  TX       +$0024A  $0046E
+  STR      +$00271  $00495
+  DEC      +$0027E  $004A2
+  HEX      +$002CA  $004EE
+  BIN      +$002F2  $00516
+
+  DAT
+  Type  Name        Offset   Address
+  ----  ----------  -------  -------
+  LONG  COG         +$00030  $00254
+  LONG  RX_HEAD     +$00034  $00258
+  LONG  RX_TAIL     +$00038  $0025C
+  LONG  TX_HEAD     +$0003C  $00260
+  LONG  TX_TAIL     +$00040  $00264
+  LONG  RX_PIN      +$00044  $00268
+  LONG  TX_PIN      +$00048  $0026C
+  LONG  RXTX_MODE   +$0004C  $00270
+  LONG  BIT_TICKS   +$00050  $00274
+  LONG  BUFFER_PTR  +$00054  $00278
+  BYTE  RX_BUFFER   +$00058  $0027C
+  BYTE  TX_BUFFER   +$00068  $0028C
+
+  PASM labels
+  Name      Cog   Offset   Address
+  --------  ----  -------  -------
+  ENTRY     $000  +$00078  $0029C
+  RECEIVE   $016  +$000D0  $002F4
+  TRANSMIT  $033  +$00144  $00368
+  BITTICKS  $058  +$001C8  $003EC
+  RXBITS    $05C  +$001C8  $003EC
+  RXBUFF    $05A  +$001C8  $003EC
+  RXCNT     $05D  +$001C8  $003EC
+  RXCODE    $05E  +$001C8  $003EC
+  RXDATA    $05B  +$001C8  $003EC
+  RXMASK    $059  +$001C8  $003EC
+  RXTXMODE  $057  +$001C8  $003EC
+  T1        $054  +$001C8  $003EC
+  T2        $055  +$001C8  $003EC
+  T3        $056  +$001C8  $003EC
+  TXBITS    $062  +$001C8  $003EC
+  TXBUFF    $060  +$001C8  $003EC
+  TXCNT     $063  +$001C8  $003EC
+  TXCODE    $064  +$001C8  $003EC
+  TXDATA    $061  +$001C8  $003EC
+  TXMASK    $05F  +$001C8  $003EC
+
+--- #4 MethodPointer.spin ---
+
+  Methods
+  Name            Offset   Address
+  --------------  -------  -------
+  INITIALIZE      +$00030  $00560
+  DUMMY           +$0005F  $0058F
+  SETMETHODPTR    +$00060  $00590
+  SETMETHODPTREX  +$000AE  $005DE
+  CALLMETHOD0     +$00192  $006C2
+  CALLMETHOD1     +$001B2  $006E2
+  CALLMETHOD2     +$001D2  $00702
+  CALLMETHOD3     +$001F2  $00722
+  CALLMETHOD4     +$00212  $00742
+  CALLMETHOD5     +$00232  $00762
+  WRITEOPS        +$00252  $00782
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner     Name
+  -------  ------  --------  --------------
+  $00000   IMAGE   #1        (start)
+  $00028   METHOD  #1        MAIN
+  $0010B   METHOD  #1        FUNC1
+  $00125   METHOD  #1        FUNC2
+  $0013F   METHOD  #1        FUNC3
+  $0015C   IMAGE   #2        (start)
+  $0017C   METHOD  #2        SETINSTANCE
+  $0017F   METHOD  #2        FUNC1
+  $001AE   METHOD  #2        FUNC2
+  $001DD   METHOD  #2        FUNC3
+  $0020C   METHOD  #2        FUNC4
+  $00224   IMAGE   #3        (start)
+  $00254   DAT     #3        COG
+  $00258   DAT     #3        RX_HEAD
+  $0025C   DAT     #3        RX_TAIL
+  $00260   DAT     #3        TX_HEAD
+  $00264   DAT     #3        TX_TAIL
+  $00268   DAT     #3        RX_PIN
+  $0026C   DAT     #3        TX_PIN
+  $00270   DAT     #3        RXTX_MODE
+  $00274   DAT     #3        BIT_TICKS
+  $00278   DAT     #3        BUFFER_PTR
+  $0027C   DAT     #3        RX_BUFFER
+  $0028C   DAT     #3        TX_BUFFER
+  $0029C   PASM    #3        ENTRY
+  $002F4   PASM    #3        RECEIVE
+  $00368   PASM    #3        TRANSMIT
+  $003EC   METHOD  #3        START
+  $003EC   PASM    #3        BITTICKS
+  $003EC   PASM    #3        RXBITS
+  $003EC   PASM    #3        RXBUFF
+  $003EC   PASM    #3        RXCNT
+  $003EC   PASM    #3        RXCODE
+  $003EC   PASM    #3        RXDATA
+  $003EC   PASM    #3        RXMASK
+  $003EC   PASM    #3        RXTXMODE
+  $003EC   PASM    #3        T1
+  $003EC   PASM    #3        T2
+  $003EC   PASM    #3        T3
+  $003EC   PASM    #3        TXBITS
+  $003EC   PASM    #3        TXBUFF
+  $003EC   PASM    #3        TXCNT
+  $003EC   PASM    #3        TXCODE
+  $003EC   PASM    #3        TXDATA
+  $003EC   PASM    #3        TXMASK
+  $00412   METHOD  #3        STOP
+  $00423   METHOD  #3        RXFLUSH
+  $0042D   METHOD  #3        RXCHECK
+  $00445   METHOD  #3        RXTIME
+  $00462   METHOD  #3        RX
+  $0046E   METHOD  #3        TX
+  $00495   METHOD  #3        STR
+  $004A2   METHOD  #3        DEC
+  $004EE   METHOD  #3        HEX
+  $00516   METHOD  #3        BIN
+  $00530   IMAGE   #4        (start)
+  $00560   METHOD  #4        INITIALIZE
+  $0058F   METHOD  #4        DUMMY
+  $00590   METHOD  #4        SETMETHODPTR
+  $005DE   METHOD  #4        SETMETHODPTREX
+  $006C2   METHOD  #4        CALLMETHOD0
+  $006E2   METHOD  #4        CALLMETHOD1
+  $00702   METHOD  #4        CALLMETHOD2
+  $00722   METHOD  #4        CALLMETHOD3
+  $00742   METHOD  #4        CALLMETHOD4
+  $00762   METHOD  #4        CALLMETHOD5
+  $00782   METHOD  #4        WRITEOPS
+  $007A4   VAR     TEST1[0]  (start)
+  $007A4   VAR     TEST1[0]  INSTANCE
+  $007A8   VAR     TEST1[1]  (start)
+  $007A8   VAR     TEST1[1]  INSTANCE
+  $007AC   VAR     TEST1[2]  (start)
+  $007AC   VAR     TEST1[2]  INSTANCE
+
+=== SYMBOL INDEX ===
+
+  Symbol          Type    Owner     Address
+  --------------  ------  --------  -------
+  BIN             METHOD  #3        $00516
+  BITTICKS        PASM    #3        $003EC
+  BIT_TICKS       DAT     #3        $00274
+  BUFFER_PTR      DAT     #3        $00278
+  CALLMETHOD0     METHOD  #4        $006C2
+  CALLMETHOD1     METHOD  #4        $006E2
+  CALLMETHOD2     METHOD  #4        $00702
+  CALLMETHOD3     METHOD  #4        $00722
+  CALLMETHOD4     METHOD  #4        $00742
+  CALLMETHOD5     METHOD  #4        $00762
+  COG             DAT     #3        $00254
+  DEC             METHOD  #3        $004A2
+  DUMMY           METHOD  #4        $0058F
+  ENTRY           PASM    #3        $0029C
+  FUNC1           METHOD  #1        $0010B
+  FUNC1           METHOD  #2        $0017F
+  FUNC2           METHOD  #1        $00125
+  FUNC2           METHOD  #2        $001AE
+  FUNC3           METHOD  #1        $0013F
+  FUNC3           METHOD  #2        $001DD
+  FUNC4           METHOD  #2        $0020C
+  HEX             METHOD  #3        $004EE
+  INITIALIZE      METHOD  #4        $00560
+  INSTANCE        VAR     TEST1[0]  $007A4
+  INSTANCE        VAR     TEST1[1]  $007A8
+  INSTANCE        VAR     TEST1[2]  $007AC
+  MAIN            METHOD  #1        $00028
+  RECEIVE         PASM    #3        $002F4
+  RX              METHOD  #3        $00462
+  RXBITS          PASM    #3        $003EC
+  RXBUFF          PASM    #3        $003EC
+  RXCHECK         METHOD  #3        $0042D
+  RXCNT           PASM    #3        $003EC
+  RXCODE          PASM    #3        $003EC
+  RXDATA          PASM    #3        $003EC
+  RXFLUSH         METHOD  #3        $00423
+  RXMASK          PASM    #3        $003EC
+  RXTIME          METHOD  #3        $00445
+  RXTXMODE        PASM    #3        $003EC
+  RXTX_MODE       DAT     #3        $00270
+  RX_BUFFER       DAT     #3        $0027C
+  RX_HEAD         DAT     #3        $00258
+  RX_PIN          DAT     #3        $00268
+  RX_TAIL         DAT     #3        $0025C
+  SETINSTANCE     METHOD  #2        $0017C
+  SETMETHODPTR    METHOD  #4        $00590
+  SETMETHODPTREX  METHOD  #4        $005DE
+  START           METHOD  #3        $003EC
+  STOP            METHOD  #3        $00412
+  STR             METHOD  #3        $00495
+  T1              PASM    #3        $003EC
+  T2              PASM    #3        $003EC
+  T3              PASM    #3        $003EC
+  TRANSMIT        PASM    #3        $00368
+  TX              METHOD  #3        $0046E
+  TXBITS          PASM    #3        $003EC
+  TXBUFF          PASM    #3        $003EC
+  TXCNT           PASM    #3        $003EC
+  TXCODE          PASM    #3        $003EC
+  TXDATA          PASM    #3        $003EC
+  TXMASK          PASM    #3        $003EC
+  TX_BUFFER       DAT     #3        $0028C
+  TX_HEAD         DAT     #3        $00260
+  TX_PIN          DAT     #3        $0026C
+  TX_TAIL         DAT     #3        $00264
+  WRITEOPS        METHOD  #4        $00782
+

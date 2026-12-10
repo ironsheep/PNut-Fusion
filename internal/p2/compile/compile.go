@@ -5,6 +5,7 @@ import (
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
@@ -62,7 +63,7 @@ func (r *Result) Object() []byte { return r.Program.Object }
 // Layout reads the memory layout of the program from its final image and the
 // record of its compile. An error is a record that disagrees with the image,
 // not a fault in the program.
-func (r *Result) Layout() (*layout.Layout, error) { return layout.Build(r.Record) }
+func (r *Result) Layout() (*model.Layout, error) { return layout.Build(r.Record) }
 
 // mapRecord is the compile's record for the memory map. The program's image is
 // the last of the downloaded image, which the runtime comes before.

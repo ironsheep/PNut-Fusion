@@ -11,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit/mapcheck"
@@ -33,7 +34,7 @@ var specFiles = []string{"map_demo.spin2", "demo_led.spin2", "demo_motor.spin2",
 type run struct {
 	c      *testkit.Compiled
 	input  layout.Input
-	layout *layout.Layout
+	layout *model.Layout
 	raw    mapcheck.RawImage
 }
 
@@ -88,7 +89,7 @@ func compileSpec(t testing.TB) run {
 
 // compare is every disagreement between a layout and the decoder's reading of
 // the same image.
-func compare(l *layout.Layout, p *mapcheck.Program) []string {
+func compare(l *model.Layout, p *mapcheck.Program) []string {
 	var problems []string
 	same := func(what string, ours, theirs any) {
 		if !reflect.DeepEqual(ours, theirs) {
@@ -157,7 +158,7 @@ func readLongAt(img []byte, at int) uint32 { return binary.LittleEndian.Uint32(i
 
 // datOf is the DAT symbols of the compile this instance ran, not the image's
 // union.
-func datOf(in *layout.Instance) []layout.DatSymbol {
+func datOf(in *model.Instance) []model.DatSymbol {
 	for _, v := range in.Image.Variants {
 		if slices.Contains(v.Users, in) {
 			return v.Symbols.Dat
@@ -168,7 +169,7 @@ func datOf(in *layout.Instance) []layout.DatSymbol {
 
 // compareShape is every disagreement between a layout and a shape's
 // constructed tree.
-func compareShape(l *layout.Layout, input layout.Input, s *mapcheck.Shape) []string {
+func compareShape(l *model.Layout, input layout.Input, s *mapcheck.Shape) []string {
 	expected := s.Instances()
 	if len(expected) != len(l.Instances) {
 		return []string{fmt.Sprintf("instance count: layout %d expected %d", len(l.Instances), len(expected))}
@@ -206,7 +207,7 @@ func compareShape(l *layout.Layout, input layout.Input, s *mapcheck.Shape) []str
 		}
 		check("VAR symbols", ourVars, wantVars)
 		for _, m := range want.Node.Dat {
-			j := slices.IndexFunc(datOf(got), func(d layout.DatSymbol) bool { return d.Name == m.Name })
+			j := slices.IndexFunc(datOf(got), func(d model.DatSymbol) bool { return d.Name == m.Name })
 			if j < 0 {
 				problems = append(problems, fmt.Sprintf("%s DAT %s: not in this instance's symbols", label, m.Name))
 				continue
@@ -278,7 +279,7 @@ func TestPasmShapesAreOneImageWithTheirDatAtTheExpectedOffsets(t *testing.T) {
 				t.Fatalf("layout: pasm %v, %d instances, %d images, %d bytes, %d VAR", l.Pasm, len(l.Instances), len(l.Images), l.ImageBytes, l.VarBytes)
 			}
 			for _, m := range s.Dat {
-				i := slices.IndexFunc(l.Images[0].Symbols.Dat, func(d layout.DatSymbol) bool { return d.Name == m.Name })
+				i := slices.IndexFunc(l.Images[0].Symbols.Dat, func(d model.DatSymbol) bool { return d.Name == m.Name })
 				if i < 0 {
 					t.Fatalf("no DAT symbol %s", m.Name)
 				}
@@ -353,27 +354,27 @@ func TestSpecExample(t *testing.T) {
 	if !slices.Equal(slots, wantSlots) {
 		t.Errorf("top slots %v, want %v", slots, wantSlots)
 	}
-	want := layout.Symbols{
-		Methods: []layout.MethodSymbol{{Name: "MAIN", Index: 0, Offset: 0x4a}},
-		Dat:     []layout.DatSymbol{{Name: "VERSION", Type: "BYTE", Offset: 0x38}},
-		Pasm:    []layout.CogLabel{{Name: "BLINK", Cog: 0, Offset: 0x3a}},
+	want := model.Symbols{
+		Methods: []model.MethodSymbol{{Name: "MAIN", Index: 0, Offset: 0x4a}},
+		Dat:     []model.DatSymbol{{Name: "VERSION", Type: "BYTE", Offset: 0x38}},
+		Pasm:    []model.CogLabel{{Name: "BLINK", Cog: 0, Offset: 0x3a}},
 	}
 	if !reflect.DeepEqual(top.Symbols, want) {
 		t.Errorf("top symbols %+v, want %+v", top.Symbols, want)
 	}
-	if want := []layout.CogLabel{{Name: "FLIP", Cog: 0, Offset: 0x16}}; !reflect.DeepEqual(led.Symbols.Inline, want) {
+	if want := []model.CogLabel{{Name: "FLIP", Cog: 0, Offset: 0x16}}; !reflect.DeepEqual(led.Symbols.Inline, want) {
 		t.Errorf("led inline %+v, want %+v", led.Symbols.Inline, want)
 	}
-	if want := []layout.DatSymbol{{Name: "BUFFER", Type: "BYTE", Offset: 0x08}, {Name: "TAIL", Type: "LONG", Offset: 0x0c}}; !slices.Equal(bufSmall.Symbols.Dat, want) {
+	if want := []model.DatSymbol{{Name: "BUFFER", Type: "BYTE", Offset: 0x08}, {Name: "TAIL", Type: "LONG", Offset: 0x0c}}; !slices.Equal(bufSmall.Symbols.Dat, want) {
 		t.Errorf("small buffer %+v, want %+v", bufSmall.Symbols.Dat, want)
 	}
-	if want := []layout.DatSymbol{{Name: "BUFFER", Type: "BYTE", Offset: 0x08}, {Name: "TAIL", Type: "LONG", Offset: 0x28}}; !slices.Equal(bufLarge.Symbols.Dat, want) {
+	if want := []model.DatSymbol{{Name: "BUFFER", Type: "BYTE", Offset: 0x08}, {Name: "TAIL", Type: "LONG", Offset: 0x28}}; !slices.Equal(bufLarge.Symbols.Dat, want) {
 		t.Errorf("large buffer %+v, want %+v", bufLarge.Symbols.Dat, want)
 	}
-	if want := []layout.VarSymbol{{Name: "SPEED", Type: "LONG", Offset: 4, Size: 4}, {Name: "LIMIT", Type: "WORD", Offset: 8, Size: 2}}; !slices.Equal(l.Instances[4].VarSymbols, want) {
+	if want := []model.VarSymbol{{Name: "SPEED", Type: "LONG", Offset: 4, Size: 4}, {Name: "LIMIT", Type: "WORD", Offset: 8, Size: 2}}; !slices.Equal(l.Instances[4].VarSymbols, want) {
 		t.Errorf("LEFT's variables %+v, want %+v", l.Instances[4].VarSymbols, want)
 	}
-	if want := []layout.Override{{Name: "SIZE", Bits: 32}}; !slices.Equal(l.Instances[8].Overrides, want) {
+	if want := []model.Override{{Name: "SIZE", Bits: 32}}; !slices.Equal(l.Instances[8].Overrides, want) {
 		t.Errorf("TRACE's overrides %+v, want %+v", l.Instances[8].Overrides, want)
 	}
 }
@@ -383,7 +384,7 @@ func TestSpecExample(t *testing.T) {
 func TestSymbolsBelongToTheCompileThatProducedThem(t *testing.T) {
 	t.Run("S19 SIZE fork: each TAG is read inside its own image", func(t *testing.T) {
 		r := compileShape(t, shape(t, "S19_dat_layout_fork"))
-		find := func(path string) *layout.Instance {
+		find := func(path string) *model.Instance {
 			for _, in := range r.layout.Instances {
 				if in.Path == path {
 					return in
@@ -396,14 +397,14 @@ func TestSymbolsBelongToTheCompileThatProducedThem(t *testing.T) {
 		if a.Image == b.Image {
 			t.Fatal("A and B run one image")
 		}
-		tag := func(in *layout.Instance) layout.DatSymbol {
+		tag := func(in *model.Instance) model.DatSymbol {
 			for _, d := range datOf(in) {
 				if d.Name == "TAG" {
 					return d
 				}
 			}
 			t.Fatalf("no TAG in %s", in.Path)
-			return layout.DatSymbol{}
+			return model.DatSymbol{}
 		}
 		tagA, tagB := tag(a), tag(b)
 		if tagA.Offset == tagB.Offset {
@@ -444,21 +445,21 @@ func TestSymbolsBelongToTheCompileThatProducedThem(t *testing.T) {
 		if len(shared.Variants) != 3 {
 			t.Errorf("%d symbol variants, want 3", len(shared.Variants))
 		}
-		want := []layout.DatSymbol{
+		want := []model.DatSymbol{
 			{Name: "FIRST", Type: "BYTE", Offset: 8}, {Name: "L1", Type: "BYTE", Offset: 8}, {Name: "L2", Type: "BYTE", Offset: 9},
 			{Name: "REST", Type: "BYTE", Offset: 9}, {Name: "L2", Type: "BYTE", Offset: 11},
 		}
 		if !slices.Equal(shared.Symbols.Dat, want) {
 			t.Errorf("DAT rows %+v, want %+v", shared.Symbols.Dat, want)
 		}
-		if want := []layout.MethodSymbol{{Name: "GET", Index: 0, Offset: shared.Methods[0].Offset}}; !slices.Equal(shared.Symbols.Methods, want) {
+		if want := []model.MethodSymbol{{Name: "GET", Index: 0, Offset: shared.Methods[0].Offset}}; !slices.Equal(shared.Symbols.Methods, want) {
 			t.Errorf("method rows %+v, want %+v", shared.Symbols.Methods, want)
 		}
 		for _, in := range r.layout.Instances {
 			if in.Path != "B" {
 				continue
 			}
-			i := slices.IndexFunc(datOf(in), func(d layout.DatSymbol) bool { return d.Name == "L2" })
+			i := slices.IndexFunc(datOf(in), func(d model.DatSymbol) bool { return d.Name == "L2" })
 			if i < 0 || datOf(in)[i].Offset != 11 {
 				t.Errorf("B's L2: %+v", datOf(in))
 			}
@@ -530,10 +531,10 @@ func TestACogLabelPast256KKeepsItsOffset(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"big.spin2": source})
 	r := compileIn(t, dir, "big.spin2", false)
 	img := r.layout.Images[0]
-	if want := []layout.CogLabel{{Name: "COG1", Cog: 0x000, Offset: 0x00000}, {Name: "COG2", Cog: 0x010, Offset: 0x40004}}; !slices.Equal(img.Symbols.Pasm, want) {
+	if want := []model.CogLabel{{Name: "COG1", Cog: 0x000, Offset: 0x00000}, {Name: "COG2", Cog: 0x010, Offset: 0x40004}}; !slices.Equal(img.Symbols.Pasm, want) {
 		t.Errorf("PASM labels %+v, want %+v", img.Symbols.Pasm, want)
 	}
-	if want := []layout.DatSymbol{{Name: "HUB1", Type: "BYTE", Offset: 0x00004}, {Name: "HUB2", Type: "LONG", Offset: 0x40008}}; !slices.Equal(img.Symbols.Dat, want) {
+	if want := []model.DatSymbol{{Name: "HUB1", Type: "BYTE", Offset: 0x00004}, {Name: "HUB2", Type: "LONG", Offset: 0x40008}}; !slices.Equal(img.Symbols.Dat, want) {
 		t.Errorf("DAT rows %+v, want %+v", img.Symbols.Dat, want)
 	}
 
@@ -570,7 +571,7 @@ func TestAHubDatStructIsDatData(t *testing.T) {
 		t.Errorf("PASM labels %+v, want none", s.Pasm)
 	}
 	// PNut emits no data for "p pt": P and B share an offset.
-	want := []layout.DatSymbol{{Name: "A", Type: "LONG", Offset: 0x08}, {Name: "B", Type: "LONG", Offset: 0x0c}, {Name: "P", Type: "STRUCT", Offset: 0x0c}}
+	want := []model.DatSymbol{{Name: "A", Type: "LONG", Offset: 0x08}, {Name: "B", Type: "LONG", Offset: 0x0c}, {Name: "P", Type: "STRUCT", Offset: 0x0c}}
 	if !slices.Equal(s.Dat, want) {
 		t.Errorf("DAT rows %+v, want %+v", s.Dat, want)
 	}

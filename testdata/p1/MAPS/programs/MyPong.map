@@ -1,0 +1,548 @@
+================================================================================
+PNut-Fusion Memory Map: MyPong.spin
+Spin1
+Generated: 2026-12-10T00:56:28.346Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object and 2 OBJ declarations became 3 instances, built from 3 images; no image is shared.
+
+  Code/DAT bytes  2644
+  VAR bytes       2564
+  Total bytes     5208
+  Hub base        $00010
+  Stack base      $01460
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance     Image  Source
+  -----------  -----  ------------------------
+  (top)        #1     MyPong.spin
+    TEXT       #2     TV_Text_Half_Height.spin
+      TEXT.TV  #3     TV_Half_Height.spin
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source                    Instances
+  -------------  ----  -----  ------------------------  ---------
+  $00000-$002BB   700  #1     MyPong.spin               (top)
+  $002BC-$005CB   784  #2     TV_Text_Half_Height.spin  TEXT
+  $005CC-$00A53  1160  #3     TV_Half_Height.spin       TEXT.TV
+
+  VAR blocks
+  Range          Size  Image  Instance
+  -------------  ----  -----  --------
+  $00A54-$00A63    16  #1     (top)
+  $00A64-$01453  2544  #2     TEXT
+  $01454-$01457     4  #3     TEXT.TV
+
+  Stack
+  Range          Size  Name
+  -------------  ----  -----
+  $01460-$0149F    64  STACK
+
+=== OBJECT DETAILS ===
+
+--- #1 MyPong.spin ---
+
+  Methods
+  Name       Offset   Address
+  ---------  -------  -------
+  START      +$0001C  $0001C
+  DRAWSTICK  +$001D3  $001D3
+  DRAWBALL   +$001F0  $001F0
+  CLEAR      +$0020D  $0020D
+  DRAWFIELD  +$00249  $00249
+
+  Child slots
+  Slot  Name  Image  VAR
+  ----  ----  -----  -------
+  0     TEXT  #2     +$00010
+
+  VAR
+  Instance  Type  Name     Size  Offset   Address
+  --------  ----  -------  ----  -------  -------
+  (top)     LONG  DELTA_X     4  +$00000  $00A54
+  (top)     LONG  DELTA_Y     4  +$00004  $00A58
+  (top)     BYTE  SP_X        1  +$00008  $00A5C
+  (top)     BYTE  SP_Y        1  +$00009  $00A5D
+  (top)     BYTE  BP_X        1  +$0000A  $00A5E
+  (top)     BYTE  BP_Y        1  +$0000B  $00A5F
+  (top)     BYTE  BP_DIR      1  +$0000C  $00A60
+  (top)     BYTE  HITCTR      1  +$0000D  $00A61
+
+--- #2 TV_Text_Half_Height.spin ---
+
+  Methods
+  Name       Offset   Address
+  ---------  -------  -------
+  START      +$00088  $00344
+  STOP       +$00117  $003D3
+  STR        +$0011C  $003D8
+  DEC        +$00129  $003E5
+  HEX        +$00167  $00423
+  BIN        +$0018F  $0044B
+  OUT        +$001A6  $00462
+  INK        +$00224  $004E0
+  INKBLOCK   +$0022A  $004E6
+  SETCOLORS  +$00260  $0051C
+  SETCOLOUR  +$002A3  $0055F
+  PRINT      +$002B0  $0056C
+  VSYNC      +$002D8  $00594
+  NEWLINE    +$002E9  $005A5
+
+  DAT
+  Type  Name       Offset   Address
+  ----  ---------  -------  -------
+  LONG  TV_PARAMS  +$00040  $002FC
+  BYTE  PALETTE    +$00078  $00334
+
+  Child slots
+  Slot  Name  Image  VAR
+  ----  ----  -----  -------
+  0     TV    #3     +$009F0
+
+  VAR
+  Instance  Type  Name          Size  Offset   Address
+  --------  ----  ------------  ----  -------  -------
+  TEXT      LONG  COL              4  +$00000  $00A64
+  TEXT      LONG  ROW              4  +$00004  $00A68
+  TEXT      LONG  COLOR            4  +$00008  $00A6C
+  TEXT      LONG  FLAG             4  +$0000C  $00A70
+  TEXT      LONG  COLORS          64  +$00010  $00A74
+  TEXT      LONG  TV_STATUS        4  +$00050  $00AB4
+  TEXT      LONG  TV_ENABLE        4  +$00054  $00AB8
+  TEXT      LONG  TV_PINS          4  +$00058  $00ABC
+  TEXT      LONG  TV_MODE          4  +$0005C  $00AC0
+  TEXT      LONG  TV_SCREEN        4  +$00060  $00AC4
+  TEXT      LONG  TV_COLORS        4  +$00064  $00AC8
+  TEXT      LONG  TV_HT            4  +$00068  $00ACC
+  TEXT      LONG  TV_VT            4  +$0006C  $00AD0
+  TEXT      LONG  TV_HX            4  +$00070  $00AD4
+  TEXT      LONG  TV_VX            4  +$00074  $00AD8
+  TEXT      LONG  TV_HO            4  +$00078  $00ADC
+  TEXT      LONG  TV_VO            4  +$0007C  $00AE0
+  TEXT      LONG  TV_BROADCAST     4  +$00080  $00AE4
+  TEXT      LONG  TV_AURALCOG      4  +$00084  $00AE8
+  TEXT      WORD  SCREEN        2400  +$00088  $00AEC
+  TEXT      WORD  COLS             2  +$009E8  $0144C
+  TEXT      WORD  ROWS             2  +$009EA  $0144E
+  TEXT      WORD  SCREENSIZE       2  +$009EC  $01450
+  TEXT      WORD  LASTROW          2  +$009EE  $01452
+
+--- #3 TV_Half_Height.spin ---
+
+  Methods
+  Name   Offset   Address
+  -----  -------  -------
+  START  +$00470  $00A3C
+  STOP   +$0047E  $00A4A
+
+  PASM labels
+  Name             Cog   Offset   Address
+  ---------------  ----  -------  -------
+  ENTRY            $000  +$0000C  $005D8
+  SUPERFIELD       $004  +$0001C  $005E8
+  FIELD            $008  +$0002C  $005F8
+  BLANK_LINES      $048  +$0012C  $006F8
+  BLANK_LINES_RET  $04C  +$0013C  $00708
+  HSYNC            $04D  +$00140  $0070C
+  HSYNC_RET        $055  +$00160  $0072C
+  VSYNC_HIGH       $056  +$00164  $00730
+  VSYNC_LOW        $058  +$0016C  $00738
+  VSYNCX           $059  +$00170  $0073C
+  VSYNC1           $05A  +$00174  $00740
+  VSYNC2           $05C  +$0017C  $00748
+  VSYNC_HIGH_RET   $05E  +$00184  $00750
+  VSYNC_LOW_RET    $05E  +$00184  $00750
+  TASKS            $05F  +$00188  $00754
+  DIVIDE           $0E0  +$0038C  $00958
+  DIVIDE_RET       $0E6  +$003A4  $00970
+  MULTIPLY         $0E7  +$003A8  $00974
+  MULTIPLY_RET     $0EC  +$003BC  $00988
+  DISABLED         $0ED  +$003C0  $0098C
+  M8               $0F7  +$003E8  $009B4
+  M128             $0F8  +$003EC  $009B8
+  D0               $0F9  +$003F0  $009BC
+  D6               $0FA  +$003F4  $009C0
+  D0S1             $0FB  +$003F8  $009C4
+  INTERLACE        $0FC  +$003FC  $009C8
+  INVISIBLE        $0FD  +$00400  $009CC
+  VISIBLE          $0FE  +$00404  $009D0
+  PHASEFLIP        $0FF  +$00408  $009D4
+  PHASEMASK        $100  +$0040C  $009D8
+  LINE             $101  +$00410  $009DC
+  LINEINC          $102  +$00414  $009E0
+  LINEROT          $103  +$00418  $009E4
+  PINS0            $104  +$0041C  $009E8
+  PINS1            $105  +$00420  $009EC
+  SYNC_HIGH1       $106  +$00424  $009F0
+  SYNC_HIGH2       $107  +$00428  $009F4
+  SYNC_LOW1        $108  +$0042C  $009F8
+  SYNC_LOW2        $109  +$00430  $009FC
+  WTAB             $10A  +$00434  $00A00
+  LTAB             $111  +$00450  $00A1C
+  WTABX            $111  +$00450  $00A1C
+  BURST            $133  +$00470  $00A3C
+  FCOLOR           $134  +$00470  $00A3C
+  HB               $122  +$00470  $00A3C
+  HC2X             $127  +$00470  $00A3C
+  HF               $121  +$00470  $00A3C
+  HHALF            $12F  +$00470  $00A3C
+  HREST            $12E  +$00470  $00A3C
+  HVIS             $12D  +$00470  $00A3C
+  HX               $125  +$00470  $00A3C
+  LINEADD          $12B  +$00470  $00A3C
+  LTABX            $119  +$00470  $00A3C
+  M1               $11D  +$00470  $00A3C
+  M2               $11E  +$00470  $00A3C
+  PIXELS           $12A  +$00470  $00A3C
+  PIXELS2          $12C  +$00470  $00A3C
+  SCREEN           $128  +$00470  $00A3C
+  SYNC_NORMAL      $137  +$00470  $00A3C
+  SYNC_SCALE1      $135  +$00470  $00A3C
+  SYNC_SCALE2      $136  +$00470  $00A3C
+  T1               $11B  +$00470  $00A3C
+  T2               $11C  +$00470  $00A3C
+  TASKPTR          $119  +$00470  $00A3C
+  TASKRET          $11A  +$00470  $00A3C
+  TILE             $129  +$00470  $00A3C
+  VB               $124  +$00470  $00A3C
+  VF               $123  +$00470  $00A3C
+  VINV             $131  +$00470  $00A3C
+  VREP             $132  +$00470  $00A3C
+  VVIS             $130  +$00470  $00A3C
+  VX               $126  +$00470  $00A3C
+  X                $11F  +$00470  $00A3C
+  Y                $120  +$00470  $00A3C
+  _AURALCOG        $144  +$00470  $00A3C
+  _BROADCAST       $143  +$00470  $00A3C
+  _COLORS          $13C  +$00470  $00A3C
+  _ENABLE          $138  +$00470  $00A3C
+  _HO              $141  +$00470  $00A3C
+  _HT              $13D  +$00470  $00A3C
+  _HX              $13F  +$00470  $00A3C
+  _MODE            $13A  +$00470  $00A3C
+  _PINS            $139  +$00470  $00A3C
+  _SCREEN          $13B  +$00470  $00A3C
+  _VO              $142  +$00470  $00A3C
+  _VT              $13E  +$00470  $00A3C
+  _VX              $140  +$00470  $00A3C
+
+  VAR
+  Instance  Type  Name  Size  Offset   Address
+  --------  ----  ----  ----  -------  -------
+  TEXT.TV   LONG  COG      4  +$00000  $01454
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner    Name
+  -------  ------  -------  ---------------
+  $00000   IMAGE   #1       (start)
+  $0001C   METHOD  #1       START
+  $001D3   METHOD  #1       DRAWSTICK
+  $001F0   METHOD  #1       DRAWBALL
+  $0020D   METHOD  #1       CLEAR
+  $00249   METHOD  #1       DRAWFIELD
+  $002BC   IMAGE   #2       (start)
+  $002FC   DAT     #2       TV_PARAMS
+  $00334   DAT     #2       PALETTE
+  $00344   METHOD  #2       START
+  $003D3   METHOD  #2       STOP
+  $003D8   METHOD  #2       STR
+  $003E5   METHOD  #2       DEC
+  $00423   METHOD  #2       HEX
+  $0044B   METHOD  #2       BIN
+  $00462   METHOD  #2       OUT
+  $004E0   METHOD  #2       INK
+  $004E6   METHOD  #2       INKBLOCK
+  $0051C   METHOD  #2       SETCOLORS
+  $0055F   METHOD  #2       SETCOLOUR
+  $0056C   METHOD  #2       PRINT
+  $00594   METHOD  #2       VSYNC
+  $005A5   METHOD  #2       NEWLINE
+  $005CC   IMAGE   #3       (start)
+  $005D8   PASM    #3       ENTRY
+  $005E8   PASM    #3       SUPERFIELD
+  $005F8   PASM    #3       FIELD
+  $006F8   PASM    #3       BLANK_LINES
+  $00708   PASM    #3       BLANK_LINES_RET
+  $0070C   PASM    #3       HSYNC
+  $0072C   PASM    #3       HSYNC_RET
+  $00730   PASM    #3       VSYNC_HIGH
+  $00738   PASM    #3       VSYNC_LOW
+  $0073C   PASM    #3       VSYNCX
+  $00740   PASM    #3       VSYNC1
+  $00748   PASM    #3       VSYNC2
+  $00750   PASM    #3       VSYNC_HIGH_RET
+  $00750   PASM    #3       VSYNC_LOW_RET
+  $00754   PASM    #3       TASKS
+  $00958   PASM    #3       DIVIDE
+  $00970   PASM    #3       DIVIDE_RET
+  $00974   PASM    #3       MULTIPLY
+  $00988   PASM    #3       MULTIPLY_RET
+  $0098C   PASM    #3       DISABLED
+  $009B4   PASM    #3       M8
+  $009B8   PASM    #3       M128
+  $009BC   PASM    #3       D0
+  $009C0   PASM    #3       D6
+  $009C4   PASM    #3       D0S1
+  $009C8   PASM    #3       INTERLACE
+  $009CC   PASM    #3       INVISIBLE
+  $009D0   PASM    #3       VISIBLE
+  $009D4   PASM    #3       PHASEFLIP
+  $009D8   PASM    #3       PHASEMASK
+  $009DC   PASM    #3       LINE
+  $009E0   PASM    #3       LINEINC
+  $009E4   PASM    #3       LINEROT
+  $009E8   PASM    #3       PINS0
+  $009EC   PASM    #3       PINS1
+  $009F0   PASM    #3       SYNC_HIGH1
+  $009F4   PASM    #3       SYNC_HIGH2
+  $009F8   PASM    #3       SYNC_LOW1
+  $009FC   PASM    #3       SYNC_LOW2
+  $00A00   PASM    #3       WTAB
+  $00A1C   PASM    #3       LTAB
+  $00A1C   PASM    #3       WTABX
+  $00A3C   METHOD  #3       START
+  $00A3C   PASM    #3       BURST
+  $00A3C   PASM    #3       FCOLOR
+  $00A3C   PASM    #3       HB
+  $00A3C   PASM    #3       HC2X
+  $00A3C   PASM    #3       HF
+  $00A3C   PASM    #3       HHALF
+  $00A3C   PASM    #3       HREST
+  $00A3C   PASM    #3       HVIS
+  $00A3C   PASM    #3       HX
+  $00A3C   PASM    #3       LINEADD
+  $00A3C   PASM    #3       LTABX
+  $00A3C   PASM    #3       M1
+  $00A3C   PASM    #3       M2
+  $00A3C   PASM    #3       PIXELS
+  $00A3C   PASM    #3       PIXELS2
+  $00A3C   PASM    #3       SCREEN
+  $00A3C   PASM    #3       SYNC_NORMAL
+  $00A3C   PASM    #3       SYNC_SCALE1
+  $00A3C   PASM    #3       SYNC_SCALE2
+  $00A3C   PASM    #3       T1
+  $00A3C   PASM    #3       T2
+  $00A3C   PASM    #3       TASKPTR
+  $00A3C   PASM    #3       TASKRET
+  $00A3C   PASM    #3       TILE
+  $00A3C   PASM    #3       VB
+  $00A3C   PASM    #3       VF
+  $00A3C   PASM    #3       VINV
+  $00A3C   PASM    #3       VREP
+  $00A3C   PASM    #3       VVIS
+  $00A3C   PASM    #3       VX
+  $00A3C   PASM    #3       X
+  $00A3C   PASM    #3       Y
+  $00A3C   PASM    #3       _AURALCOG
+  $00A3C   PASM    #3       _BROADCAST
+  $00A3C   PASM    #3       _COLORS
+  $00A3C   PASM    #3       _ENABLE
+  $00A3C   PASM    #3       _HO
+  $00A3C   PASM    #3       _HT
+  $00A3C   PASM    #3       _HX
+  $00A3C   PASM    #3       _MODE
+  $00A3C   PASM    #3       _PINS
+  $00A3C   PASM    #3       _SCREEN
+  $00A3C   PASM    #3       _VO
+  $00A3C   PASM    #3       _VT
+  $00A3C   PASM    #3       _VX
+  $00A4A   METHOD  #3       STOP
+  $00A54   VAR     (top)    (start)
+  $00A54   VAR     (top)    DELTA_X
+  $00A58   VAR     (top)    DELTA_Y
+  $00A5C   VAR     (top)    SP_X
+  $00A5D   VAR     (top)    SP_Y
+  $00A5E   VAR     (top)    BP_X
+  $00A5F   VAR     (top)    BP_Y
+  $00A60   VAR     (top)    BP_DIR
+  $00A61   VAR     (top)    HITCTR
+  $00A64   VAR     TEXT     (start)
+  $00A64   VAR     TEXT     COL
+  $00A68   VAR     TEXT     ROW
+  $00A6C   VAR     TEXT     COLOR
+  $00A70   VAR     TEXT     FLAG
+  $00A74   VAR     TEXT     COLORS
+  $00AB4   VAR     TEXT     TV_STATUS
+  $00AB8   VAR     TEXT     TV_ENABLE
+  $00ABC   VAR     TEXT     TV_PINS
+  $00AC0   VAR     TEXT     TV_MODE
+  $00AC4   VAR     TEXT     TV_SCREEN
+  $00AC8   VAR     TEXT     TV_COLORS
+  $00ACC   VAR     TEXT     TV_HT
+  $00AD0   VAR     TEXT     TV_VT
+  $00AD4   VAR     TEXT     TV_HX
+  $00AD8   VAR     TEXT     TV_VX
+  $00ADC   VAR     TEXT     TV_HO
+  $00AE0   VAR     TEXT     TV_VO
+  $00AE4   VAR     TEXT     TV_BROADCAST
+  $00AE8   VAR     TEXT     TV_AURALCOG
+  $00AEC   VAR     TEXT     SCREEN
+  $0144C   VAR     TEXT     COLS
+  $0144E   VAR     TEXT     ROWS
+  $01450   VAR     TEXT     SCREENSIZE
+  $01452   VAR     TEXT     LASTROW
+  $01454   VAR     TEXT.TV  (start)
+  $01454   VAR     TEXT.TV  COG
+
+=== SYMBOL INDEX ===
+
+  Symbol           Type    Owner    Address
+  ---------------  ------  -------  -------
+  BIN              METHOD  #2       $0044B
+  BLANK_LINES      PASM    #3       $006F8
+  BLANK_LINES_RET  PASM    #3       $00708
+  BP_DIR           VAR     (top)    $00A60
+  BP_X             VAR     (top)    $00A5E
+  BP_Y             VAR     (top)    $00A5F
+  BURST            PASM    #3       $00A3C
+  CLEAR            METHOD  #1       $0020D
+  COG              VAR     TEXT.TV  $01454
+  COL              VAR     TEXT     $00A64
+  COLOR            VAR     TEXT     $00A6C
+  COLORS           VAR     TEXT     $00A74
+  COLS             VAR     TEXT     $0144C
+  D0               PASM    #3       $009BC
+  D0S1             PASM    #3       $009C4
+  D6               PASM    #3       $009C0
+  DEC              METHOD  #2       $003E5
+  DELTA_X          VAR     (top)    $00A54
+  DELTA_Y          VAR     (top)    $00A58
+  DISABLED         PASM    #3       $0098C
+  DIVIDE           PASM    #3       $00958
+  DIVIDE_RET       PASM    #3       $00970
+  DRAWBALL         METHOD  #1       $001F0
+  DRAWFIELD        METHOD  #1       $00249
+  DRAWSTICK        METHOD  #1       $001D3
+  ENTRY            PASM    #3       $005D8
+  FCOLOR           PASM    #3       $00A3C
+  FIELD            PASM    #3       $005F8
+  FLAG             VAR     TEXT     $00A70
+  HB               PASM    #3       $00A3C
+  HC2X             PASM    #3       $00A3C
+  HEX              METHOD  #2       $00423
+  HF               PASM    #3       $00A3C
+  HHALF            PASM    #3       $00A3C
+  HITCTR           VAR     (top)    $00A61
+  HREST            PASM    #3       $00A3C
+  HSYNC            PASM    #3       $0070C
+  HSYNC_RET        PASM    #3       $0072C
+  HVIS             PASM    #3       $00A3C
+  HX               PASM    #3       $00A3C
+  INK              METHOD  #2       $004E0
+  INKBLOCK         METHOD  #2       $004E6
+  INTERLACE        PASM    #3       $009C8
+  INVISIBLE        PASM    #3       $009CC
+  LASTROW          VAR     TEXT     $01452
+  LINE             PASM    #3       $009DC
+  LINEADD          PASM    #3       $00A3C
+  LINEINC          PASM    #3       $009E0
+  LINEROT          PASM    #3       $009E4
+  LTAB             PASM    #3       $00A1C
+  LTABX            PASM    #3       $00A3C
+  M1               PASM    #3       $00A3C
+  M128             PASM    #3       $009B8
+  M2               PASM    #3       $00A3C
+  M8               PASM    #3       $009B4
+  MULTIPLY         PASM    #3       $00974
+  MULTIPLY_RET     PASM    #3       $00988
+  NEWLINE          METHOD  #2       $005A5
+  OUT              METHOD  #2       $00462
+  PALETTE          DAT     #2       $00334
+  PHASEFLIP        PASM    #3       $009D4
+  PHASEMASK        PASM    #3       $009D8
+  PINS0            PASM    #3       $009E8
+  PINS1            PASM    #3       $009EC
+  PIXELS           PASM    #3       $00A3C
+  PIXELS2          PASM    #3       $00A3C
+  PRINT            METHOD  #2       $0056C
+  ROW              VAR     TEXT     $00A68
+  ROWS             VAR     TEXT     $0144E
+  SCREEN           PASM    #3       $00A3C
+  SCREEN           VAR     TEXT     $00AEC
+  SCREENSIZE       VAR     TEXT     $01450
+  SETCOLORS        METHOD  #2       $0051C
+  SETCOLOUR        METHOD  #2       $0055F
+  SP_X             VAR     (top)    $00A5C
+  SP_Y             VAR     (top)    $00A5D
+  START            METHOD  #1       $0001C
+  START            METHOD  #2       $00344
+  START            METHOD  #3       $00A3C
+  STOP             METHOD  #2       $003D3
+  STOP             METHOD  #3       $00A4A
+  STR              METHOD  #2       $003D8
+  SUPERFIELD       PASM    #3       $005E8
+  SYNC_HIGH1       PASM    #3       $009F0
+  SYNC_HIGH2       PASM    #3       $009F4
+  SYNC_LOW1        PASM    #3       $009F8
+  SYNC_LOW2        PASM    #3       $009FC
+  SYNC_NORMAL      PASM    #3       $00A3C
+  SYNC_SCALE1      PASM    #3       $00A3C
+  SYNC_SCALE2      PASM    #3       $00A3C
+  T1               PASM    #3       $00A3C
+  T2               PASM    #3       $00A3C
+  TASKPTR          PASM    #3       $00A3C
+  TASKRET          PASM    #3       $00A3C
+  TASKS            PASM    #3       $00754
+  TILE             PASM    #3       $00A3C
+  TV_AURALCOG      VAR     TEXT     $00AE8
+  TV_BROADCAST     VAR     TEXT     $00AE4
+  TV_COLORS        VAR     TEXT     $00AC8
+  TV_ENABLE        VAR     TEXT     $00AB8
+  TV_HO            VAR     TEXT     $00ADC
+  TV_HT            VAR     TEXT     $00ACC
+  TV_HX            VAR     TEXT     $00AD4
+  TV_MODE          VAR     TEXT     $00AC0
+  TV_PARAMS        DAT     #2       $002FC
+  TV_PINS          VAR     TEXT     $00ABC
+  TV_SCREEN        VAR     TEXT     $00AC4
+  TV_STATUS        VAR     TEXT     $00AB4
+  TV_VO            VAR     TEXT     $00AE0
+  TV_VT            VAR     TEXT     $00AD0
+  TV_VX            VAR     TEXT     $00AD8
+  VB               PASM    #3       $00A3C
+  VF               PASM    #3       $00A3C
+  VINV             PASM    #3       $00A3C
+  VISIBLE          PASM    #3       $009D0
+  VREP             PASM    #3       $00A3C
+  VSYNC            METHOD  #2       $00594
+  VSYNC1           PASM    #3       $00740
+  VSYNC2           PASM    #3       $00748
+  VSYNCX           PASM    #3       $0073C
+  VSYNC_HIGH       PASM    #3       $00730
+  VSYNC_HIGH_RET   PASM    #3       $00750
+  VSYNC_LOW        PASM    #3       $00738
+  VSYNC_LOW_RET    PASM    #3       $00750
+  VVIS             PASM    #3       $00A3C
+  VX               PASM    #3       $00A3C
+  WTAB             PASM    #3       $00A00
+  WTABX            PASM    #3       $00A1C
+  X                PASM    #3       $00A3C
+  Y                PASM    #3       $00A3C
+  _AURALCOG        PASM    #3       $00A3C
+  _BROADCAST       PASM    #3       $00A3C
+  _COLORS          PASM    #3       $00A3C
+  _ENABLE          PASM    #3       $00A3C
+  _HO              PASM    #3       $00A3C
+  _HT              PASM    #3       $00A3C
+  _HX              PASM    #3       $00A3C
+  _MODE            PASM    #3       $00A3C
+  _PINS            PASM    #3       $00A3C
+  _SCREEN          PASM    #3       $00A3C
+  _VO              PASM    #3       $00A3C
+  _VT              PASM    #3       $00A3C
+  _VX              PASM    #3       $00A3C
+

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
+	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
@@ -70,8 +71,9 @@ func writeImage(dir, name string, data []byte) {
 
 // compileP1 compiles the session's source for P1 and writes its images: the
 // .binary, or the .dat under --dat-only, and the .eeprom under -F, each
-// announced as a P2 build announces its outputs, and under -l the listing, in
-// the shape of a P2 listing. The preprocessor's messages
+// announced as a P2 build announces its outputs, under -l the listing, in the
+// shape of a P2 listing, and under -m the memory map; -t prints the map's object
+// tree once the files are written. The preprocessor's messages
 // go to stderr as OpenSpin writes them, and an error as a diagnostic, on
 // stderr. Under -u the program is compiled as OpenSpin's -u compiles it (package
 // unused), and what the second compile left out is told in OpenSpin's lines
@@ -79,10 +81,7 @@ func writeImage(dir, name string, data []byte) {
 // exit code.
 func (s *session) compileP1() int {
 	o := &s.opts
-	switch {
-	case o.Map:
-		return p1Unsupported(s.env.Stderr, "memory map", "\r\n")
-	case o.Intermediate:
+	if o.Intermediate {
 		return p1Unsupported(s.env.Stderr, "preprocessed source", "\r\n")
 	}
 	cfg := program.Config{
@@ -139,12 +138,24 @@ func (s *session) compileP1() int {
 		}
 		a.flash = eeprom
 	}
+	var tree []byte
+	a.mapFile, tree = s.layoutReports(func() (*model.Layout, error) {
+		if o.DatOnly {
+			return nil, errDatOnlyLayout
+		}
+		return res.Layout()
+	}, "Spin1")
 	if err := s.writeOutputs(s.outputs, a); err != nil {
 		s.report.error(err.Error())
 		return 1
 	}
+	s.report.raw(string(tree))
 	return 0
 }
+
+// errDatOnlyLayout is why a compile of DAT blocks alone has no memory map or
+// object tree: it makes no program.
+var errDatOnlyLayout = errors.New("--dat-only compiles the DAT blocks alone, which are not a program to lay out; leave out --dat-only")
 
 // p1Failure reports the error a P1 compile ended with. A compile an #error
 // ended has said why in the preprocessor's messages.

@@ -72,6 +72,9 @@ internal/
   objtree/                  target-agnostic walk of the object tree (see below)
   distill/                  removal of duplicate child objects from a linked image, over
                             distill.Layout
+  layout/                   the memory layout of a compiled program, for either chip: images,
+                            instances, VAR blocks and the names of their symbols
+  mapfile/                  the .map writer, from a layout, and the OBJECT TREE section that -t prints
   linetable/                which source line put which bytes in an object's image (both chips)
   cache/                    the on-disk object cache: key, manifest, sidecars
   trace/                    the --log trace: lines per area, written as the compile goes
@@ -110,13 +113,12 @@ internal/
     compile/                the resolver: one package, one file per region (below)
     objfile/                the codec of a compiled object file (.obj)
     objlayout/              reads the tables of a linked object image (implements distill.Layout)
-    layout/                 reads the memory layout of a compiled program from its final image
+    layout/                 reads the shared layout of a compiled program from its final image
     compose/                places the object in hub RAM with the interpreter, debugger and
                             clock setter; produces the .bin
     ext/                    the four Parallax runtime images, embedded with go:embed
     flash/                  the flash image (.flash)
     listing/                the .lst writer
-    mapfile/                the .map writer
     regression/             the reports the regression suite compares (.pre, .resolv)
   p1/                       the P1 compiler, from OpenSpin (§5)
     preproc/                OpenSpin's preprocessor dialect
@@ -130,7 +132,8 @@ internal/
     objfile/                the codec of a compiled object, as the object heap keeps it
     objlayout/              reads the tables of a linked object image (implements distill.Layout)
     program/                the program: the object tree walked by objtree, the object heap,
-                            the link of the children, distilling; the P1 objtree.Target
+                            the link of the children, distilling; the P1 objtree.Target; the
+                            shared layout read from the program's final image
     compose/                the RAM image, the eeprom image and the DAT-only image
 tools/
   covercheck/               make coverage-check, coverage-report and the release summary; with -gcov,

@@ -1,0 +1,80 @@
+================================================================================
+PNut-Fusion Memory Map: Pause.spin
+Spin1
+Generated: 2026-12-10T00:56:27.835Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object became 1 instance, built from 1 image; no image is shared.
+
+  Code/DAT bytes  40
+  VAR bytes        4
+  Total bytes     44
+  Hub base        $00010
+  Stack base      $00034
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance  Image  Source
+  --------  -----  ----------
+  (top)     #1     Pause.spin
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source      Instances
+  -------------  ----  -----  ----------  ---------
+  $00000-$00027    40  #1     Pause.spin  (top)
+
+  VAR blocks
+  Range          Size  Image  Instance
+  -------------  ----  -----  --------
+  $00028-$0002B     4  #1     (top)
+
+  Stack
+  Range          Size  Name
+  -------------  ----  -----
+  $00034-$00073    64  STACK
+
+=== OBJECT DETAILS ===
+
+--- #1 Pause.spin ---
+
+  Methods
+  Name   Offset   Address
+  -----  -------  -------
+  START  +$0000C  $0000C
+  PAUSE  +$00014  $00014
+
+  VAR
+  Instance  Type  Name  Size  Offset   Address
+  --------  ----  ----  ----  -------  -------
+  (top)     LONG  MS       4  +$00000  $00028
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner  Name
+  -------  ------  -----  -------
+  $00000   IMAGE   #1     (start)
+  $0000C   METHOD  #1     START
+  $00014   METHOD  #1     PAUSE
+  $00028   VAR     (top)  (start)
+  $00028   VAR     (top)  MS
+
+=== SYMBOL INDEX ===
+
+  Symbol  Type    Owner  Address
+  ------  ------  -----  -------
+  MS      VAR     (top)  $00028
+  PAUSE   METHOD  #1     $00014
+  START   METHOD  #1     $0000C
+

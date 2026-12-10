@@ -18,6 +18,7 @@ On this Page:
 
 - [Overview](#overview) - the two ideas the map is built around
 - [Requesting a map, and what it is called](#requesting-a-map-and-what-it-is-called) - `-m` and the file name
+- [Printing the tree](#printing-the-tree) - `-t`, the map's `OBJECT TREE` section on standard output
 - [Concepts](#concepts) - images, instances, paths and addresses
 - [Lexical conventions](#lexical-conventions) - lines, tables and tokens
 - [File skeleton](#file-skeleton) - the sections, in order
@@ -26,6 +27,7 @@ On this Page:
 - [PASM-only programs](#pasm-only-programs) - a program with no `PUB`
 - [Cache parity](#cache-parity) - the map a cached build writes
 - [Worked example](#worked-example) - four sources and the map they make
+- [The P1 map](#the-p1-map) - what a `.spin` program's map says differently, and five sources and the map they make
 - [Notes for parser authors](#notes-for-parser-authors) - reading a map back
 
 Additional pages:
@@ -33,7 +35,7 @@ Additional pages:
 - [README](../../README.md) - what PNut-Fusion is and how to install it
 - [PNut-Fusion Command-line](../../CommandLine.md) - every option, `-m` included
 
-**Status:** the format PNut-TS 1.55.8 introduced, written by PNut-Fusion byte for byte as PNut-TS 1.55.13 writes it, apart from the program name in the header. Maps written before 1.55.8 use different sections and columns.
+**Status:** the format PNut-TS 1.55.8 introduced, written by PNut-Fusion byte for byte as PNut-TS 1.55.13 writes it, apart from the program name in the header. Maps written before 1.55.8 use different sections and columns. A P1 program gets the same map with the differences [listed below](#the-p1-map).
 
 ## Overview
 
@@ -76,6 +78,40 @@ The map explains a build and is not part of it. A build that fails writes no
 map cannot be made, the compiler prints `WARNING: memory map not written:`
 followed by the reason, removes any `.map` an earlier build left, and goes on to
 write its other outputs, so a map beside a binary always describes that binary.
+
+## Printing the tree
+
+`-t` / `--tree` prints the map's `OBJECT TREE` section to standard output, on
+both chips, and leaves the build as it is: the image is written, and so is the
+`.map` when `-m` is given. What is printed is the text the map holds for the
+section, from its heading to its closing blank line, so the tree and the map of
+one build agree byte for byte. The image numbers in it mean what they mean in
+the map: two instances with the same number share one image.
+
+```text
+$ pnut-fusion -q -t map_demo.spin
+pnut-fusion: Wrote map_demo.binary (172 bytes)
+=== OBJECT TREE ===
+
+  Instance       Image  Source
+  -------------  -----  ---------------
+  (top)          #1     map_demo.spin
+    LED[0]       #2     demo_led.spin
+    LED[1]       #2     demo_led.spin
+    LED[2]       #2     demo_led.spin
+    LEFT         #3     demo_motor.spin
+      LEFT.LOG   #4     demo_buf.spin
+    RIGHT        #3     demo_motor.spin
+      RIGHT.LOG  #4     demo_buf.spin
+    TRACE        #4     demo_twin.spin
+```
+
+The tree comes after the files are written, so a build that fails prints no
+tree. It is read from the same layout as the map, so a build that uses the
+object cache prints the tree an uncached build prints. When the layout cannot be
+read, the compiler prints `WARNING: object tree not printed:` followed by the
+reason, and the build goes on. Under `--openspin`, `-t` is OpenSpin's: it prints
+the files it reaches, writes no image and exits with 1.
 
 ---
 
@@ -1169,6 +1205,448 @@ Generated: 2026-09-16T20:00:00.000Z
 
 ---
 
+## The P1 map
+
+A `.spin` program gets the same map: the same header, the same six sections in
+the same order, the same tables with the same columns and sort orders, and the
+same rules for lines, cells, tokens and paths. Everything above holds unless
+this section says otherwise. A P1 map is written by `-m` and its tree printed by
+`-t`, exactly as a P2 one is. The facts differ because the P1 image differs:
+
+| | P2 map | P1 map |
+|---|---|---|
+| Second header line | `Spin2_v<NN>`, the top file's language version | `Spin1` |
+| Hub base | where the interpreter, the debugger or the clock code ends | always `$00010`, the 16-byte header every P1 image starts with |
+| Stack | none | a `Stack base` line in `SUMMARY` and a `Stack` table in `MEMORY LAYOUT` |
+| First long of a VAR block | reserved: the first symbol is at `+$00004` | not reserved: the first symbol is at `+$00000` |
+| Size of a VAR block | at least 4 bytes | a multiple of 4, and 0 for an object with no VAR |
+| Order of VAR symbols in a block | the order declared | longs, then words, then bytes, each in the order declared |
+| `OBJECT TREE` columns | `Instance`, `Image`, `Source`, `Overrides` | `Instance`, `Image`, `Source`: an `OBJ` line has no overrides |
+| `Inline PASM` tables, `STRUCT` and `^` types | present | none: P1 has neither |
+| `Type` of a `DAT` or `VAR` row | `BYTE`, `WORD`, `LONG`, `STRUCT`, with `^` for a pointer | `BYTE`, `WORD` or `LONG` |
+| PASM-only program | a top file with no `PUB` | none: a P1 top file needs a `PUB` |
+
+The `own VAR` line of the legend is one clause shorter, since no first long is
+reserved: `each instance has its own VAR block`. The other six legend lines are
+the same.
+
+### Addresses and the stack
+
+A P1 image is a header, the program, the variables and the stack. The map's
+addresses are, as for P2, offsets from the first byte of the top object, which
+starts at hub `$00010`:
+
+| Hub address | Map address | What is there |
+|---|---|---|
+| `$00000` | | the 16-byte header: the clock frequency and mode, a checksum, and five words the interpreter starts from |
+| `$00010` | `$00000` | the images, `Code/DAT bytes` in all |
+| after the images | `Code/DAT bytes` | the VAR blocks, `VAR bytes` in all |
+| the 8 bytes after them | | two stack frames: an `.eeprom` image holds `FF FF F9 FF` twice there, and a `.binary` image has no such bytes |
+| after the frames | `Stack base` | the stack |
+
+`Stack base` is `Code/DAT bytes` + `VAR bytes` + 8. It is where OpenSpin puts the
+stack (OpenSpin d1991aa CompileSpin.cpp:396-398): the compiler's `dbase`, which
+the interpreter starts its stack at, is the end of the VAR blocks plus those 8
+bytes. The room kept there is the stack requirement: 16 longs, or `_STACK` plus
+`_FREE` when the program sets them, and at most `$2000` longs. The `Stack` table
+shows it as a range of that many bytes, named `STACK`; a requirement of 0 or less
+shows `-` for the range. The stack is not part of the image, so `Total bytes`
+does not count it.
+
+### Variables
+
+Each instance has a VAR block of its own, as in P2, but the first symbol of a
+block is at `+$00000`: there is no reserved long. The block holds the
+object's own variables, longs first, then words, then bytes, padded to a multiple
+of 4. The blocks of an instance's children follow its own, so the `VAR` offset of
+a child slot is at least the size of its parent's own block.
+
+An object with no VAR has a block of 0 bytes. Its row in `VAR blocks` shows `-`
+for the range and `0` for the size, it has no `VAR` rows, and its `(start)` row is
+not in `ADDRESS INDEX`, since a block of no bytes has no address of its own.
+
+### Images and the distiller
+
+The images are what the final image holds, as in P2: an image is one object whose
+code the tables of the instances point at. The compiler's distiller has already
+removed the duplicate objects from that image before the map is made, and it
+compares bytes. Two files that compile to the same bytes are one image, shared
+by their instances, and the image's `Source` cell lists both file names, in
+ordinal order. The same file named by two parents is also one image.
+
+The `Source` of an instance is the file name its `OBJ` line gives, with `.spin`
+added when the name holds no `.spin`, which is how OpenSpin prints the file in
+its own object tree. `-t` prints the same names, so a file OpenSpin's `-t` shows is a file
+the tree shows.
+
+### Labels
+
+A DAT label has a place in the image and, when the DAT is assembled for a cog, an
+address in the cog. The labels are listed as P2's are:
+
+| Where the label is | Table | `Cog` |
+|---|---|---|
+| in DAT before any `ORG` or `ORGX` line, and not a `RES` | `DAT`, with the type of its line | |
+| after an `ORG` line, or on a `RES` line | `PASM labels` | the label's long address in the cog |
+| after an `ORGX` line | `PASM labels` | `-`: the code runs from the hub |
+
+A local label, the kind written `:name`, has no name of its own once the compiler
+has made it unique, and is not listed.
+
+### Worked example
+
+Five source files in one directory. The same files are kept in the repository
+under `testdata/p1/MAPS/spec-example/`, where a test compiles them and
+compares the map with the text below, which it reads from this page. The program
+has an `OBJ` array of three elements, two identical copies of an object that
+declares a child of its own, and a second file that compiles to the same bytes as
+that child, so that the two are one image. The top object has a hub DAT label and
+a cog PASM label, and the child has no VAR at all.
+
+`map_demo.spin`:
+
+```spin
+{ map_demo: an OBJ array, two identical copies, and two files that compile to one image }
+CON
+  _clkmode = xtal1 + pll16x
+  _xinfreq = 5_000_000
+
+VAR
+  byte  flag
+  long  ticks
+  word  count
+
+OBJ
+  led[3] : "demo_led"
+  left   : "demo_motor"
+  right  : "demo_motor"
+  trace  : "demo_twin"
+
+PUB main | i
+  cognew(@blink, 0)
+  repeat
+    repeat i from 0 to 2
+      led[i].toggle
+    left.go(1)
+    right.go(-1)
+    trace.put(ticks++)
+
+DAT
+version byte    1, 0
+        org     0
+blink   mov     dira, #1
+        xor     outa, #1
+        jmp     #blink
+```
+
+`demo_led.spin`:
+
+```spin
+{ demo_led: every element of an OBJ array shares this image }
+VAR
+  byte  state
+
+PUB toggle
+  state := !state
+```
+
+`demo_motor.spin`:
+
+```spin
+{ demo_motor: declared twice, so both copies share one image }
+VAR
+  long  speed
+  word  limit
+
+OBJ
+  log : "demo_buf"
+
+PUB go(delta)
+  speed += delta
+  log.put(speed)
+```
+
+`demo_buf.spin`:
+
+```spin
+{ demo_buf: no VAR at all, so each instance's VAR block is empty }
+DAT
+buffer  byte    0[8]
+tail    long    0
+
+PUB put(value)
+  tail := value
+  buffer[0] := value
+```
+
+`demo_twin.spin`:
+
+```spin
+{ demo_twin: the same bytes as demo_buf under other names, so the two make one image }
+DAT
+store   byte    0[8]
+last    long    0
+
+PUB put(value)
+  last := value
+  store[0] := value
+```
+
+Compiled with:
+
+```
+pnut-fusion -m map_demo.spin
+```
+
+`map_demo.map` as the P1 compile writes it (the `Generated:` value varies; the
+hub base is always `$00010`):
+
+```
+================================================================================
+PNut-Fusion Memory Map: map_demo.spin
+Spin1
+Generated: 2026-12-09T20:00:00.000Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object and 5 OBJ declarations became 9 instances, built from 4 images; 3 images are shared by more than one instance.
+
+  Code/DAT bytes  156
+  VAR bytes        36
+  Total bytes     192
+  Hub base        $00010
+  Stack base      $000C8
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance       Image  Source
+  -------------  -----  ---------------
+  (top)          #1     map_demo.spin
+    LED[0]       #2     demo_led.spin
+    LED[1]       #2     demo_led.spin
+    LED[2]       #2     demo_led.spin
+    LEFT         #3     demo_motor.spin
+      LEFT.LOG   #4     demo_buf.spin
+    RIGHT        #3     demo_motor.spin
+      RIGHT.LOG  #4     demo_buf.spin
+    TRACE        #4     demo_twin.spin
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source                        Instances
+  -------------  ----  -----  ----------------------------  ------------------------
+  $00000-$00057    88  #1     map_demo.spin                 (top)
+  $00058-$00067    16  #2     demo_led.spin                 LED[0..2]
+  $00068-$0007F    24  #3     demo_motor.spin               LEFT,RIGHT
+  $00080-$0009B    28  #4     demo_buf.spin,demo_twin.spin  LEFT.LOG,RIGHT.LOG,TRACE
+
+  VAR blocks
+  Range          Size  Image  Instance
+  -------------  ----  -----  ---------
+  $0009C-$000A3     8  #1     (top)
+  $000A4-$000A7     4  #2     LED[0]
+  $000A8-$000AB     4  #2     LED[1]
+  $000AC-$000AF     4  #2     LED[2]
+  $000B0-$000B7     8  #3     LEFT
+  -                 0  #4     LEFT.LOG
+  $000B8-$000BF     8  #3     RIGHT
+  -                 0  #4     RIGHT.LOG
+  -                 0  #4     TRACE
+
+  Stack
+  Range          Size  Name
+  -------------  ----  -----
+  $000C8-$00107    64  STACK
+
+=== OBJECT DETAILS ===
+
+--- #1 map_demo.spin ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  MAIN  +$00030  $00030
+
+  DAT
+  Type  Name     Offset   Address
+  ----  -------  -------  -------
+  BYTE  VERSION  +$00020  $00020
+
+  PASM labels
+  Name   Cog   Offset   Address
+  -----  ----  -------  -------
+  BLINK  $000  +$00024  $00024
+
+  Child slots
+  Slot  Name    Image  VAR
+  ----  ------  -----  -------
+  0     LED[0]  #2     +$00008
+  1     LED[1]  #2     +$0000C
+  2     LED[2]  #2     +$00010
+  3     LEFT    #3     +$00014
+  4     RIGHT   #3     +$0001C
+  5     TRACE   #4     +$00024
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  (top)     LONG  TICKS     4  +$00000  $0009C
+  (top)     WORD  COUNT     2  +$00004  $000A0
+  (top)     BYTE  FLAG      1  +$00006  $000A2
+
+--- #2 demo_led.spin ---
+
+  Methods
+  Name    Offset   Address
+  ------  -------  -------
+  TOGGLE  +$00008  $00060
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  LED[0]    BYTE  STATE     1  +$00000  $000A4
+  LED[1]    BYTE  STATE     1  +$00000  $000A8
+  LED[2]    BYTE  STATE     1  +$00000  $000AC
+
+--- #3 demo_motor.spin ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  GO    +$0000C  $00074
+
+  Child slots
+  Slot  Name  Image  VAR
+  ----  ----  -----  -------
+  0     LOG   #4     +$00008
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  LEFT      LONG  SPEED     4  +$00000  $000B0
+  LEFT      WORD  LIMIT     2  +$00004  $000B4
+  RIGHT     LONG  SPEED     4  +$00000  $000B8
+  RIGHT     WORD  LIMIT     2  +$00004  $000BC
+
+--- #4 demo_buf.spin,demo_twin.spin ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  PUT   +$00014  $00094
+
+  DAT
+  Type  Name    Offset   Address
+  ----  ------  -------  -------
+  BYTE  BUFFER  +$00008  $00088
+  BYTE  STORE   +$00008  $00088
+  LONG  LAST    +$00010  $00090
+  LONG  TAIL    +$00010  $00090
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner   Name
+  -------  ------  ------  -------
+  $00000   IMAGE   #1      (start)
+  $00020   DAT     #1      VERSION
+  $00024   PASM    #1      BLINK
+  $00030   METHOD  #1      MAIN
+  $00058   IMAGE   #2      (start)
+  $00060   METHOD  #2      TOGGLE
+  $00068   IMAGE   #3      (start)
+  $00074   METHOD  #3      GO
+  $00080   IMAGE   #4      (start)
+  $00088   DAT     #4      BUFFER
+  $00088   DAT     #4      STORE
+  $00090   DAT     #4      LAST
+  $00090   DAT     #4      TAIL
+  $00094   METHOD  #4      PUT
+  $0009C   VAR     (top)   (start)
+  $0009C   VAR     (top)   TICKS
+  $000A0   VAR     (top)   COUNT
+  $000A2   VAR     (top)   FLAG
+  $000A4   VAR     LED[0]  (start)
+  $000A4   VAR     LED[0]  STATE
+  $000A8   VAR     LED[1]  (start)
+  $000A8   VAR     LED[1]  STATE
+  $000AC   VAR     LED[2]  (start)
+  $000AC   VAR     LED[2]  STATE
+  $000B0   VAR     LEFT    (start)
+  $000B0   VAR     LEFT    SPEED
+  $000B4   VAR     LEFT    LIMIT
+  $000B8   VAR     RIGHT   (start)
+  $000B8   VAR     RIGHT   SPEED
+  $000BC   VAR     RIGHT   LIMIT
+
+=== SYMBOL INDEX ===
+
+  Symbol   Type    Owner   Address
+  -------  ------  ------  -------
+  BLINK    PASM    #1      $00024
+  BUFFER   DAT     #4      $00088
+  COUNT    VAR     (top)   $000A0
+  FLAG     VAR     (top)   $000A2
+  GO       METHOD  #3      $00074
+  LAST     DAT     #4      $00090
+  LIMIT    VAR     LEFT    $000B4
+  LIMIT    VAR     RIGHT   $000BC
+  MAIN     METHOD  #1      $00030
+  PUT      METHOD  #4      $00094
+  SPEED    VAR     LEFT    $000B0
+  SPEED    VAR     RIGHT   $000B8
+  STATE    VAR     LED[0]  $000A4
+  STATE    VAR     LED[1]  $000A8
+  STATE    VAR     LED[2]  $000AC
+  STORE    DAT     #4      $00088
+  TAIL     DAT     #4      $00090
+  TICKS    VAR     (top)   $0009C
+  TOGGLE   METHOD  #2      $00060
+  VERSION  DAT     #1      $00020
+
+```
+
+#### Reading the example
+
+- **Declarations to instances.** `map_demo.spin` declares four objects and
+  `demo_motor.spin` one: 5 declarations. `led[3]` gives three instances, and
+  `log` gives one under each of `LEFT` and `RIGHT`; with the top, 9 instances.
+- **Hub base and stack.** The image starts `$00010` bytes into
+  `map_demo.binary`. The images and padding end at `$0009B` and the VAR blocks
+  at `$000BF`, so `Code/DAT bytes` is 156 and `VAR bytes` 36. The 8 bytes of
+  stack frames are `$000C0` to `$000C7`, and the stack starts at `$000C8`: 156
+  + 36 + 8 = 200. Its 64 bytes are the 16 longs a program that sets no `_STACK`
+  gets, and `MAIN` runs at hub `$00030` + `$00010` = `$00040`.
+- **The variables.** The top object declares a byte, a long and a word, in that
+  order. They are laid out longs first, words next and bytes last: `TICKS` at
+  `+$00000`, `COUNT` at `+$00004` and `FLAG` at `+$00006`, 7 bytes padded to 8.
+  The first child slot's `VAR` offset is `+$00008`, so `LED[0]` starts right
+  after the top object's own block.
+- **One image from two files.** `demo_buf.spin` and `demo_twin.spin` compile to
+  the same 28 bytes under other names, so the distiller keeps one copy: image
+  `#4` runs under `LEFT.LOG`, `RIGHT.LOG` and `TRACE`, its `Source` lists both
+  files, and its `DAT` and `Methods` tables list the names of both. `TRACE` is
+  slot 5 of the top object and points at the code `LEFT`'s slot 0 points at.
+- **No VAR.** `demo_buf.spin` has no `VAR` block, so `LEFT.LOG`, `RIGHT.LOG` and
+  `TRACE` have blocks of 0 bytes: `-` for the range, `0` for the size, and no row
+  in `ADDRESS INDEX`.
+- **Labels.** `VERSION` is a hub DAT label, 2 bytes at `$00020`. `BLINK` follows
+  an `org 0`, so it is a `PASM labels` row, at cog long `$000` and image offset
+  `+$00024`: the instruction is padded to a long after the 2 bytes of `VERSION`.
+- **Source names.** The `Source` cells are the names the `OBJ` lines give, with
+  `.spin` added: `"demo_led"` is `demo_led.spin`, the name OpenSpin's tree prints.
+
+---
+
 ## Notes for parser authors
 
 - Split table rows on runs of whitespace. Every row of a table has the same
@@ -1188,6 +1666,10 @@ Generated: 2026-09-16T20:00:00.000Z
 - Decode `%XX` in `Source` cells and `OBJECT DETAILS` headings.
 - `OBJECT TREE` and the VAR blocks table list the same instances in the same
   order.
+- Read the second header line before assuming a shape. A `Spin1` map has no
+  `Overrides` column, can have VAR blocks of 0 bytes (`-` for the range, `0` for
+  the size), and has a `Stack base` line and a `Stack` table. The checks below
+  hold for both.
 - Checks a parser can make on any map:
   - every `Offset` plus its base equals its `Address` (image base for image
     rows, the instance's VAR block start for `VAR` rows);

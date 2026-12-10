@@ -28,10 +28,13 @@ func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, ga
 		mu       sync.Mutex
 		count    unifiedCount
 		executed int
+		trees    treeCount
 	)
 	t.Cleanup(func() {
 		_, _ = io.WriteString(w, count.report()+
-			fmt.Sprintf("%s unified leg: %d runs carried out on the binary\n", TargetP1.Name, executed))
+			fmt.Sprintf("%s unified leg: %d runs carried out on the binary\n", TargetP1.Name, executed)+
+			fmt.Sprintf("%s object trees: %d runs compiled again with -m and --tree, each tree printed equal to the map's; "+
+				"%d more are of the cases declared to have no layout, and made no map and no tree\n", TargetP1.Name, trees.held, trees.noLayout))
 	})
 	t.Run("unified", func(t *testing.T) {
 		for _, suite := range suites {
@@ -58,9 +61,13 @@ func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, ga
 						}
 						t.Run(c.Name+"/"+run.ID(), func(t *testing.T) {
 							t.Parallel()
-							for _, problem := range leg.judgeUnified(t, runner, plan) {
+							problems, held := leg.judgeUnifiedCounting(t, runner, plan)
+							for _, problem := range problems {
 								t.Error(problem)
 							}
+							mu.Lock()
+							trees.add(held)
+							mu.Unlock()
 						})
 					}
 				}
@@ -73,25 +80,34 @@ func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, ga
 // line and returns its differences from what plan expects.
 func (l p1Leg) judgeUnified(t testing.TB, runner Runner, plan unifiedPlan) []string {
 	t.Helper()
+	problems, _ := l.judgeUnifiedCounting(t, runner, plan)
+	return problems
+}
+
+// judgeUnifiedCounting is judgeUnified, and says how many object trees it held
+// to a map: one, for a run that compiles, and none for any other. A run of a
+// case declared to have no layout is counted as that.
+func (l p1Leg) judgeUnifiedCounting(t testing.TB, runner Runner, plan unifiedPlan) (problems []string, trees treeCount) {
+	t.Helper()
 	j := &p1Judgement{leg: l, runner: runner}
 	args, err := p1run.UnifiedArgs(l.run)
 	if err != nil {
 		j.fail("", "%v", err)
-		return j.problems
+		return j.problems, treeCount{}
 	}
 	names, err := p1run.NamesOf(l.run, l.kind)
 	if err != nil {
 		j.fail("", "%v", err)
-		return j.problems
+		return j.problems, treeCount{}
 	}
 	work, err := p1run.Stage(l.area, l.m, l.c, l.run, t.TempDir())
 	if err != nil {
 		j.fail("", "%v", err)
-		return j.problems
+		return j.problems, treeCount{}
 	}
 	j.names, j.work, j.result = names, work, runner.Run(work, args)
 	j.compareUnified(args, plan)
-	return j.problems
+	return j.problems, j.trees
 }
 
 // compareUnified holds a unified run, carried out with args, to plan.
@@ -107,6 +123,7 @@ func (j *p1Judgement) compareUnified(args []string, plan unifiedPlan) {
 		exit(0)
 		j.compareUnifiedImage(args, j.names)
 		j.compareUnifiedReports(args)
+		j.compareTreeToMap(args)
 	case unifiedError:
 		exit(1)
 		j.requireNoListing(args)
@@ -135,11 +152,65 @@ func (j *p1Judgement) compareUnified(args []string, plan unifiedPlan) {
 		}
 		j.compareUnifiedImage(args, sibling)
 		j.compareUnifiedReports(args)
+		j.compareTreeFiles()
+		j.compareTreeToMap(args)
 	case unifiedTreeAlone:
 		exit(0)
+		j.compareTreeFiles()
+		j.compareTreeToMap(args)
 	case unifiedUsage:
 		exit(1)
 	}
+}
+
+// compareTreeFiles holds the object tree the unified run of a -t run printed to
+// the file names of OpenSpin's tree, which its golden stdout records: each is a
+// file of a row of the tree. A run with no such golden asks nothing.
+func (j *p1Judgement) compareTreeFiles() {
+	golden, ok := j.gold(j.names.Stdout)
+	if !ok {
+		return
+	}
+	for _, problem := range treeFilesProblems(golden, j.result.Stdout) {
+		j.fail(j.names.Stdout, "%s\n%s", problem, j.diagnostics())
+	}
+}
+
+// compareTreeToMap carries the unified run out again with -m and --tree, as
+// the run asks, and holds the tree it prints to the OBJECT TREE section of the
+// map it writes. A compile of DAT blocks alone has no program to lay out.
+func (j *p1Judgement) compareTreeToMap(args []string) {
+	if slices.Contains(args, "--dat-only") {
+		return
+	}
+	again := append(slices.Clone(args), "-m")
+	if !slices.Contains(args, "--tree") {
+		again = append(again, "--tree")
+	}
+	r := j.runner.Run(j.work, again)
+	if r.ExitCode != 0 {
+		j.fail("", "the unified run %q must exit 0; it exited %d\n%s", strings.Join(again, " "), r.ExitCode,
+			fmt.Sprintf("--- stdout ---\n%s--- stderr ---\n%s", r.Stdout, r.Stderr))
+		return
+	}
+	top, _, _, _ := unifiedReading(again)
+	name := strings.TrimSuffix(top, path.Ext(top)) + ".map"
+	mapText, err := os.ReadFile(filepath.Join(j.work, filepath.FromSlash(name)))
+	if _, declared := noLayout[j.leg.c.Name]; declared {
+		for _, problem := range noLayoutProblems(r.Stdout, err == nil) {
+			j.fail("", "%q: %s", strings.Join(again, " "), problem)
+		}
+		j.trees.noLayout++
+		return
+	}
+	if err != nil {
+		j.fail("", "the unified run with -m wrote no map [%s]: %v", name, err)
+		return
+	}
+	for _, problem := range treeProblems(r.Stdout, mapText) {
+		j.fail("", "object tree of %q: %s", strings.Join(again, " "), problem)
+	}
+	j.trees.held++
 }
 
 // compareUnifiedImage compares the image the unified run wrote with the image
@@ -253,6 +324,19 @@ func unifiedReading(args []string) (top string, datOnly bool, output string, eep
 	return path.Clean(top), datOnly, output, eeprom
 }
 
+// fixtureTree is the OBJECT TREE section of the fixture's program, and
+// fixtureMap a map that holds it. fixtureMapRun is the answer of a unified run
+// with -m and --tree that writes the map and prints the tree.
+const (
+	fixtureTree = "=== OBJECT TREE ===\n\n  Instance  Image  Source\n  --------  -----  --------\n  (top)     #1     top.spin\n\n"
+	fixtureMap  = "header\n=== SUMMARY ===\n\n" + fixtureTree + "=== MEMORY LAYOUT ===\n\n"
+)
+
+var fixtureMapRun = cannedAnswer{
+	files:  map[string]string{"top.map": fixtureMap},
+	result: Result{Stdout: []byte("pnut-fusion: Wrote top.map\r\n" + fixtureTree)},
+}
+
 // unifiedFixture is an area with one case per compared class, and its
 // goldens, as OpenSpin's capture writes them.
 const unifiedFixture = `case dir_error
@@ -320,11 +404,15 @@ func TestP1UnifiedLegJudges(t *testing.T) {
 			Stderr: []byte("top.spin:1:error:#error: stop here\r\n")}},
 		"eeprom: top.spin -q -F -M 65536": {files: map[string]string{
 			"top.binary": fixtureImage, "top.eeprom": fixtureEeprom(eepromSize)}},
+		"eeprom: top.spin -q -F -M 65536 -m --tree": fixtureMapRun,
 		"fails: top.spin -q": {result: Result{ExitCode: 1,
 			Stderr: []byte("top.spin:2:error:Expected \",\" or \")\"\r\n    Column: 14\r\n")}},
-		"image: top.spin -q":     {files: map[string]string{"top.binary": fixtureImage}},
-		"image: top.spin --tree": {files: map[string]string{"top.binary": fixtureImage}},
-		"usage: top.spin -M":     {result: Result{ExitCode: 1}},
+		"image: top.spin -q":           {files: map[string]string{"top.binary": fixtureImage}},
+		"image: top.spin -q -m --tree": fixtureMapRun,
+		"image: top.spin --tree": {files: map[string]string{"top.binary": fixtureImage},
+			result: Result{Stdout: []byte(fixtureTree)}},
+		"image: top.spin --tree -m": fixtureMapRun,
+		"usage: top.spin -M":        {result: Result{ExitCode: 1}},
 		"no_image: top.spin -q -o nodir/x.binary": {result: Result{ExitCode: 1,
 			Stderr: []byte("pnut-fusion: ERROR: cannot write nodir/x.binary\r\n")}},
 		"too_many: top.spin -q": {result: Result{ExitCode: 1, Stderr: []byte("top.spin:error:too many files\r\n")}},
@@ -370,6 +458,65 @@ func TestP1UnifiedLegJudges(t *testing.T) {
 			if problems := leg.judgeUnified(t, &cannedRunner{answers: wrong}, plan); len(problems) == 0 {
 				t.Errorf("%s [%s], a wrong answer passed", c.Name, run.ID())
 			}
+		}
+	}
+}
+
+// The unified leg holds the tree a run prints to the map the run writes, and to
+// the file names of OpenSpin's tree: a tree that is not the map's, and a tree
+// without a file OpenSpin's has, each fail the run.
+func TestP1UnifiedLegHoldsTheTree(t *testing.T) {
+	answers := func(edit func(map[string]cannedAnswer)) map[string]cannedAnswer {
+		a := map[string]cannedAnswer{
+			"image: top.spin --tree": {files: map[string]string{"top.binary": fixtureImage},
+				result: Result{Stdout: []byte(fixtureTree)}},
+			"image: top.spin --tree -m": fixtureMapRun,
+		}
+		edit(a)
+		return a
+	}
+	area := writeArea(t, unifiedFixture, unifiedFixtureFiles())
+	m := mustLoad(t, area)
+	var leg p1Leg
+	for _, c := range m.Cases {
+		for _, run := range c.Runs {
+			if c.Name == "image" && run.Has(p1corpus.Tree) {
+				leg = p1Leg{area: area, kind: p1run.Focused, m: m, c: c, run: run, mode: p1Full}
+			}
+		}
+	}
+	plan := leg.unifiedPlan()
+	if plan.class != unifiedTree {
+		t.Fatalf("plan %+v", plan)
+	}
+	judge := func(a map[string]cannedAnswer) ([]string, treeCount) {
+		return leg.judgeUnifiedCounting(t, &cannedRunner{answers: a}, plan)
+	}
+	if problems, trees := judge(answers(func(map[string]cannedAnswer) {})); len(problems) != 0 || trees != (treeCount{held: 1}) {
+		t.Fatalf("the right answers: %q, %d trees held to a map", problems, trees)
+	}
+	for name, tc := range map[string]struct {
+		edit func(map[string]cannedAnswer)
+		want string
+	}{
+		"a tree that is not the map's": {func(a map[string]cannedAnswer) {
+			a["image: top.spin --tree -m"] = cannedAnswer{files: fixtureMapRun.files,
+				result: Result{Stdout: []byte(strings.Replace(fixtureTree, "#1", "#2", 1))}}
+		}, "the printed tree is not the map's"},
+		"no tree printed": {func(a map[string]cannedAnswer) {
+			a["image: top.spin --tree -m"] = cannedAnswer{files: fixtureMapRun.files}
+		}, "the run printed no object tree"},
+		"no map written": {func(a map[string]cannedAnswer) {
+			a["image: top.spin --tree -m"] = cannedAnswer{result: fixtureMapRun.result}
+		}, "wrote no map"},
+		"a file of OpenSpin's tree missing": {func(a map[string]cannedAnswer) {
+			a["image: top.spin --tree"] = cannedAnswer{files: map[string]string{"top.binary": fixtureImage},
+				result: Result{Stdout: []byte(strings.ReplaceAll(fixtureTree, "top.spin", "other.spin"))}}
+		}, `has the file "top.spin"`},
+	} {
+		problems, _ := judge(answers(tc.edit))
+		if !strings.Contains(strings.Join(problems, "\n"), tc.want) {
+			t.Errorf("%s: problems %q, want one with %q", name, problems, tc.want)
 		}
 	}
 }

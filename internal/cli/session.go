@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -14,10 +15,11 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	model "github.com/ironsheep/PNut-Fusion/internal/layout"
+	"github.com/ironsheep/PNut-Fusion/internal/mapfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/ext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
-	"github.com/ironsheep/PNut-Fusion/internal/p2/mapfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -575,27 +577,45 @@ func (s *session) writeBuild(res *compile.Result) int {
 		l.Version = s.document.Version
 		a.listing = listing.Render(l)
 	}
-	if s.opts.Map {
-		a.mapFile = s.memoryMap(res)
-	}
+	var tree []byte
+	a.mapFile, tree = s.layoutReports(res.Layout, "Spin2_v"+strconv.Itoa(s.document.Version))
 	if err := s.writeOutputs(s.outputs, a); err != nil {
 		s.report.diagnostic(s.diagnostic(&compile.Error{Msg: err.Error(), Pos: res.End}))
 		return 1
 	}
+	s.report.raw(string(tree))
 	return 0
 }
 
-// memoryMap is the memory map of the program, or nil when it cannot be made.
-// The map is explanation, not part of the build: one that cannot be made is
-// reported as a warning and the build goes on, and a map an earlier build left
-// is removed, so a map beside the new binary always describes it.
-func (s *session) memoryMap(res *compile.Result) []byte {
-	l, err := res.Layout()
-	if err != nil {
-		s.mapNotWritten(err.Error())
-		return nil
+// layoutReports are the reports of the layout of a built program that the
+// options ask for: the memory map (-m), whose second header line is language,
+// and the object tree (-t), which is the map's OBJECT TREE section, to be
+// printed. layoutOf reads the layout. A report is nil when it is not asked for
+// or cannot be made. Both are explanation, not part of the build: a layout
+// that cannot be read is reported as a warning and the build goes on, and a
+// map an earlier build left is removed, so a map beside the new binary always
+// describes it.
+func (s *session) layoutReports(layoutOf func() (*model.Layout, error), language string) (mapFile, tree []byte) {
+	if !s.opts.Map && !s.opts.Tree {
+		return nil, nil
 	}
-	return mapfile.Render(l, s.document.Version, s.now())
+	l, err := layoutOf()
+	if err != nil {
+		if s.opts.Map {
+			s.mapNotWritten(err.Error())
+		}
+		if s.opts.Tree {
+			s.report.info("WARNING: object tree not printed: " + err.Error())
+		}
+		return nil, nil
+	}
+	if s.opts.Map {
+		mapFile = mapfile.Render(l, language, s.now())
+	}
+	if s.opts.Tree {
+		tree = mapfile.ObjectTree(l)
+	}
+	return mapFile, tree
 }
 
 // mapNotWritten says why no memory map is written and removes the stale one.

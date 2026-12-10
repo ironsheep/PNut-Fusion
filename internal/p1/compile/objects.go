@@ -86,6 +86,7 @@ func (o *Object) listRoom(n int) bool {
 func (o *Object) DeclareObjects() *token.Error {
 	o.objStart, o.objCount = o.Image.Len(), 0
 	o.ObjFiles, o.dropped, o.DroppedFiles = o.ObjFiles[:0], nil, nil
+	o.Names.Objects = nil
 	r := newReader(o.Text, o.Symbols)
 	for {
 		found, err := nextBlockOf(r, symbols.BlockObj)
@@ -124,7 +125,8 @@ func (o *Object) objBlock(r *reader) *token.Error {
 // objLine reads the rest of the OBJ line that declares the child name.
 func (o *Object) objLine(r *reader, name string) *token.Error {
 	count := 1
-	if r.check(symbols.LeftB) {
+	array := r.check(symbols.LeftB)
+	if array {
 		n, err := r.value(expr.Options{MustResolve: true, Integer: true})
 		if err != nil {
 			return err
@@ -160,6 +162,7 @@ func (o *Object) objLine(r *reader, name string) *token.Error {
 		o.DroppedFiles = append(o.DroppedFiles, file)
 	} else {
 		o.Symbols.Add(name, symbols.Obj, int32(index)<<8|int32(o.Image.Len()>>2&0xFF), 0)
+		o.Names.Objects = append(o.Names.Objects, ObjDecl{Name: name, File: index, First: o.objCount, Count: count, Array: array})
 		for range count {
 			if o.Image.Len() >= tableLimit {
 				return r.fail(errtext.TooManySubroutines)

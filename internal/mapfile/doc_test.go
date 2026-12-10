@@ -13,22 +13,29 @@ import (
 // docPath is the page that specifies the map.
 const docPath = "docs/internals/MAP-File-Format.md"
 
-// exampleMarker introduces the map the page prints for its worked example.
-const exampleMarker = "`map_demo.map` (the `Generated:` value varies"
+// exampleMarker introduces the map the page prints for its worked example, and
+// p1ExampleMarker the map it prints for the P1 worked example.
+const (
+	exampleMarker   = "`map_demo.map` (the `Generated:` value varies"
+	p1ExampleMarker = "`map_demo.map` as the P1 compile writes it (the `Generated:` value varies"
+)
 
 // specExample is the map the page prints for its worked example. The example
 // lives in the page alone: the test reads it there, so the page and the test
 // cannot drift apart.
-func specExample(t testing.TB) string {
+func specExample(t testing.TB) string { return pageExample(t, exampleMarker) }
+
+// pageExample is the fenced block that follows marker on the page.
+func pageExample(t testing.TB, marker string) string {
 	t.Helper()
 	data, err := os.ReadFile(filepath.Join(testkit.Root(t), docPath))
 	if err != nil {
 		t.Fatal(err)
 	}
 	doc := string(data)
-	at := strings.Index(doc, exampleMarker)
+	at := strings.Index(doc, marker)
 	if at < 0 {
-		t.Fatalf("%s: worked-example marker not found", docPath)
+		t.Fatalf("%s: worked-example marker %q not found", docPath, marker)
 	}
 	rest := doc[at:]
 	open := strings.Index(rest, "```\n")

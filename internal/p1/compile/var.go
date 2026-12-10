@@ -41,14 +41,25 @@ func (v Vars) offset(size, at int32) int32 {
 func (o *Object) DeclareVars() *token.Error {
 	r := newReader(o.Text, o.Symbols)
 	o.Vars = Vars{}
+	o.Names.Vars = nil
 	for {
 		found, err := nextBlockOf(r, symbols.BlockVar)
 		if err != nil || !found {
+			o.placeVars()
 			return err
 		}
 		if err := o.varBlock(r); err != nil {
 			return err
 		}
+	}
+}
+
+// placeVars gives each variable the object's blocks declared its place among
+// all of the object's variables, now that the size of each part is known.
+func (o *Object) placeVars() {
+	for i := range o.Names.Vars {
+		v := &o.Names.Vars[i]
+		v.Offset = int(o.Vars.offset(v.Size, int32(v.Offset)))
 	}
 }
 
@@ -112,6 +123,7 @@ func (o *Object) varLine(r *reader, size int32) *token.Error {
 			return r.fail(errtext.TooMuchVariableSpace)
 		}
 		o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
+		o.Names.Vars = append(o.Names.Vars, VarDecl{Name: tok.Name, Size: size, Count: count, Offset: int(at)})
 		more, err := r.commaOrEnd()
 		if err != nil || !more {
 			return err

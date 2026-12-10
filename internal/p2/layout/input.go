@@ -10,7 +10,11 @@
 // Spin2 interpreter reads them when it calls an object: a child's code starts
 // at its parent's code plus the slot's code offset, and its variables at its
 // parent's variables plus the slot's variable offset, at every depth.
+//
+// What Build makes is the target-neutral layout of package internal/layout.
 package layout
+
+import shared "github.com/ironsheep/PNut-Fusion/internal/layout"
 
 // Kind is the kind of a recorded symbol.
 type Kind uint8
@@ -45,12 +49,7 @@ type Symbol struct {
 }
 
 // Override is a constant an OBJ line sets in the object it declares.
-type Override struct {
-	Name string
-	// Bits is the constant as stored. A float is its single-precision bits.
-	Bits  uint32
-	Float bool
-}
+type Override = shared.Override
 
 // Variant is what one compile of one object produced. It belongs to the
 // declaration that caused the compile: two declarations of one file with
