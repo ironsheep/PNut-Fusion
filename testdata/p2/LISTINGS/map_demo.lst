@@ -1,0 +1,100 @@
+Spin2_v55   CLKMODE $00000000   CLKFREQ 20_000_000   XINFREQ 0   Redundant OBJ bytes removed 68   OBJ bytes 284   VAR bytes 80
+
+==== map_demo.spin2  (image #1, hub $01888-$018F9) ====
+ line  hub    cog   bytes                     source
+    7  01888        74 00 00 00 08 00 00 00     led[3] : "demo_led"
+       01890        74 00 00 00 10 00 00 00
+       01898        74 00 00 00 18 00 00 00
+    8  018A0        94 00 00 00 20 00 00 00     left   : "demo_motor"
+    9  018A8        94 00 00 00 34 00 00 00     right  : "demo_motor"
+   10  018B0        D8 00 00 00 48 00 00 00     trace  : "demo_buf" | SIZE = 32
+   12  018B8        4A 00 00 80               PUB main() | i
+       018BC        72 00 00 00               (method table end)
+   22  018C0        01 00                     version BYTE    1, 0
+   24  018C2  000   5F 70 64 FD               blink   drvnot  #56
+   25  018C6  001   4B 4C 80 FF 1F 00 65 FD           waitx   ##10_000_000
+   26  018CE  003   F0 FF 9F FD                       jmp     #blink
+   12  018D2        01                        PUB main() | i
+   13  018D3        42 10 5B 3A 1B A1 25        coginit(NEWCOG, @blink, 0)
+   15  018DA        42 58 A3 A1 D0 17             repeat i from 0 to 2
+   16  018E0        00 E0 09 00 00                  led[i].toggle()
+   15  018E5        D0 19                         repeat i from 0 to 2
+   17  018E7        00 A2 08 03 02                left.go(1)
+   18  018EC        00 A0 08 04 02                right.go(-1)
+   19  018F1        00 C1 23 08 05 00             trace.put(ticks++)
+   14  018F7        12 62                       repeat
+       018F9        04                        (method return)
+       018FA        00 00                     (fill)
+
+==== demo_led.spin2  (image #2, hub $018FC-$0191A) ====
+ line  hub    cog   bytes                     source
+    6  018FC        08 00 00 80               PUB toggle()
+       01900        1F 00 00 00               (method table end)
+    6  01904        00                        PUB toggle()
+    7  01905        50 04 1C 78 50 04 1D        state := !state
+    8  0190C        19 5C 00 00 01 00           org
+    9  01912  000   5F 70 64 FD               flip    drvnot  #PIN
+   10  01916  001   2D 00 64 FD                 end
+       0191A        04                        (method return)
+       0191B        00                        (fill)
+
+==== demo_motor.spin2  (image #3, hub $0191C-$01938) ====
+ line  hub    cog   bytes                     source
+    7  0191C        20 00 00 00 0C 00 00 00   OBJ log : "demo_buf" | SIZE = 4
+    9  01924        10 00 00 81               PUB go(delta)
+       01928        1D 00 00 00               (method table end)
+    9  0192C        00                        PUB go(delta)
+   10  0192D        E0 A2 96 C1 3F              speed += delta * GAIN
+   11  01932        00 C1 1C 08 00 00           log.put(speed)
+       01938        04                        (method return)
+       01939        00 00 00                  (fill)
+
+==== demo_buf.spin2  (image #4, hub $0193C-$0195F) ====
+ line  hub    cog   bytes                     source
+   10  0193C        10 00 00 81               PUB put(value)
+       01940        24 00 00 00               (method table end)
+    7  01944        00 00 00 00               buffer  BYTE    0[SIZE]
+    8  01948        00 00 00 00               tail    LONG    0
+   10  0194C        00                        PUB put(value)
+   11  0194D        E0 5B 0C 1D                 tail := value
+   12  01951        E0 C1 1C 52 08 1D           buffer[count] := value
+   13  01957        C1 1C A2 8A A5 99 C1 1D     count := (count + 1) // SIZE
+       0195F        04                        (method return)
+
+==== demo_buf.spin2  (image #5, hub $01960-$019A0) ====
+ line  hub    cog   bytes                     source
+   10  01960        2C 00 00 81               PUB put(value)
+       01964        41 00 00 00               (method table end)
+    7  01968        00 00 00 00 00 00 00 00   buffer  BYTE    0[SIZE]
+       01970        00 00 00 00 00 00 00 00
+       01978        00 00 00 00 00 00 00 00
+       01980        00 00 00 00 00 00 00 00
+    8  01988        00 00 00 00               tail    LONG    0
+   10  0198C        00                        PUB put(value)
+   11  0198D        E0 5B 28 1D                 tail := value
+   12  01991        E0 C1 1C 52 08 1D           buffer[count] := value
+   13  01997        C1 1C A2 8A 42 20 99 C1     count := (count + 1) // SIZE
+       0199F        1D
+       019A0        04                        (method return)
+       019A1        00 00 00                  (fill)
+
+---- symbols ----
+TYPE: OBJ               VALUE: 00000000          NAME: LED
+TYPE: OBJ               VALUE: 01000003          NAME: LEFT
+TYPE: OBJ               VALUE: 02000004          NAME: RIGHT
+TYPE: OBJ               VALUE: 03000005          NAME: TRACE
+TYPE: OBJ_CON_INT       VALUE: 00000038          NAME: PIN,01
+TYPE: OBJ_PUB           VALUE: 00000000          NAME: TOGGLE,01
+TYPE: OBJ_CON_INT       VALUE: 00000001          NAME: GAIN,02
+TYPE: OBJ_PUB           VALUE: 01000002          NAME: GO,02
+TYPE: OBJ_CON_INT       VALUE: 00000001          NAME: GAIN,03
+TYPE: OBJ_PUB           VALUE: 01000002          NAME: GO,03
+TYPE: OBJ_CON_INT       VALUE: 00000020          NAME: SIZE,04
+TYPE: OBJ_PUB           VALUE: 01000000          NAME: PUT,04
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: VAR_LONG          VALUE: 00000004          NAME: TICKS
+TYPE: METHOD            VALUE: 0000000C          NAME: MAIN
+TYPE: DAT_BYTE          VALUE: FFF00038          NAME: VERSION
+TYPE: DAT_LONG          VALUE: 0000003A          NAME: BLINK
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I

@@ -2,12 +2,15 @@ package preproc_test
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -33,10 +36,11 @@ func predefined() preproc.State {
 	return preproc.State{}.Define("__SPIN__", "1").Define("__TARGET__", "P1")
 }
 
-// runMem preprocesses the file top of files with OpenSpin's plain rules.
+// runMem preprocesses the file top of files with OpenSpin's plain rules,
+// asking for the files read and the lines' origins.
 func runMem(t *testing.T, files memFS, top string, st preproc.State, opts preproc.Options) preproc.Result {
 	t.Helper()
-	res, err := preproc.Run(top, []byte(files[top]), st, preproc.Env{Files: files, Options: opts})
+	res, err := preproc.Run(top, []byte(files[top]), st, preproc.Env{Files: files, Options: opts, Lines: true})
 	if err != nil {
 		t.Fatalf("Run: %v", err)
 	}
@@ -73,10 +77,11 @@ func readFile(t *testing.T, path string) []byte {
 	return data
 }
 
-// runCase preprocesses top.spin of a corpus case.
+// runCase preprocesses top.spin of a corpus case, asking for the files read
+// and the lines' origins.
 func runCase(t *testing.T, dir string, st preproc.State, opts preproc.Options) preproc.Result {
 	t.Helper()
-	env := preproc.Env{Files: source.Tree{Root: dir}, Options: opts}
+	env := preproc.Env{Files: source.Tree{Root: dir}, Options: opts, Lines: true}
 	res, err := preproc.Run("top.spin", readFile(t, filepath.Join(dir, "top.spin")), st, env)
 	if err != nil {
 		t.Fatalf("Run: %v", err)
@@ -232,6 +237,110 @@ func TestIncludeMergesLines(t *testing.T) {
 	want := mark + "A\n" + "\n" + mark + "x\ny\n" + "B\n"
 	if res.Text != want {
 		t.Errorf("text %q, want %q", res.Text, want)
+	}
+}
+
+// Each line of the merged text names the line of the file it came from: the
+// lines of an #include follow the #include line, which names its own line,
+// and the includer's lines after them name theirs, whatever the includes
+// added (PREPROC-tests/include_basic). Every file read is listed, with its
+// own lines, one that adds no text among them. There is a line of the map for
+// each line the lexer counts.
+func TestLineMapOfAnIncludeCase(t *testing.T) {
+	dir := corpus("PREPROC-tests", "include_basic")
+	res := runCase(t, dir, predefined(), preproc.OpenSpin(false))
+	top, inc := func(n int) preproc.Origin { return preproc.Origin{File: 0, Line: n} }, func(n int) preproc.Origin { return preproc.Origin{File: 1, Line: n} }
+	want := []preproc.Origin{
+		top(1), top(2), // the #include of inc.spin
+		inc(1), inc(2), inc(3), inc(4),
+		top(3), top(4), // the #includes of empty.spin and missing.spin
+		top(5), top(6), top(7), top(8), top(9),
+		top(10), // the line the text's last line end starts
+	}
+	if !slices.Equal(res.Lines, want) {
+		t.Errorf("lines\n got %v\nwant %v", res.Lines, want)
+	}
+	if n := len(token.LineStarts(res.Text)); n != len(res.Lines) {
+		t.Errorf("%d lines of the map, %d of the lexer", len(res.Lines), n)
+	}
+	var names []string
+	for _, f := range res.Files {
+		names = append(names, fmt.Sprintf("%s:%d", f.Name, len(f.Lines)))
+	}
+	if got := strings.Join(names, " "); got != "top.spin:9 inc.spin:4 empty.spin:0 missing.spin:0" {
+		t.Errorf("files %s", got)
+	}
+	if f := res.Files[1]; f.Path == "" || f.Lines[2] != "CON" || res.Files[3].Path != "" {
+		t.Errorf("inc.spin read from %q, line 3 %q; missing.spin from %q", f.Path, f.Lines[2], res.Files[3].Path)
+	}
+	if got := res.Files[0].Lines[8]; got != "  return total" {
+		t.Errorf("top.spin line 9 %q", got)
+	}
+}
+
+// A file whose first character is "\n" has an empty first line, whether the
+// reading passes that line end on, as it does for a file of bytes, or takes it
+// with the first read, which is then the mark alone, as it does for UTF-16
+// with no mark. Either way the file's lines are its own, and each line of the
+// merged text names the file line its text is on.
+func TestLineMapOfAFileThatStartsWithALineEnd(t *testing.T) {
+	line := func(n int) preproc.Origin { return preproc.Origin{File: 0, Line: n} }
+	for _, tc := range []struct {
+		name, src string
+		want      []preproc.Origin
+	}{
+		{"bytes", "\nPUB main\n", []preproc.Origin{line(1), line(2), line(3)}},
+		{"UTF-16 with no mark", "\n\x00P\x00U\x00B\x00 \x00m\x00a\x00i\x00n\x00\n\x00", []preproc.Origin{line(2), line(3)}},
+	} {
+		res := runMem(t, memFS{"top.spin": tc.src}, "top.spin", preproc.State{}, preproc.OpenSpin(false))
+		if got := res.Files[0].Lines; !slices.Equal(got, []string{"", "PUB main"}) {
+			t.Errorf("%s: the file's lines %q", tc.name, got)
+		}
+		if !slices.Equal(res.Lines, tc.want) {
+			t.Errorf("%s: lines of %q\n got %v\nwant %v", tc.name, res.Text, res.Lines, tc.want)
+		}
+		if n := len(token.LineStarts(res.Text)); n != len(res.Lines) {
+			t.Errorf("%s: %d lines of the map, %d of the lexer", tc.name, len(res.Lines), n)
+		}
+	}
+}
+
+// A run that does not ask for lines has neither the files read nor the
+// lines' origins, and merges the same text.
+func TestLineMapOnlyWhenAsked(t *testing.T) {
+	dir := corpus("PREPROC-tests", "include_basic")
+	asked := runCase(t, dir, predefined(), preproc.OpenSpin(false))
+	env := preproc.Env{Files: source.Tree{Root: dir}, Options: preproc.OpenSpin(false)}
+	res, err := preproc.Run("top.spin", readFile(t, filepath.Join(dir, "top.spin")), predefined(), env)
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if res.Files != nil || res.Lines != nil {
+		t.Errorf("not asked for lines, the run has %d files and %d origins", len(res.Files), len(res.Lines))
+	}
+	if res.Text != asked.Text {
+		t.Errorf("the merged text differs when lines are asked for")
+	}
+}
+
+// A lone "\r" ends a line for the lexer, and the map counts a file's lines as
+// the lexer does: a read of the file that holds two lines names each. A "\r"
+// a define puts in a line, as the value of a define on a CRLF line ends with
+// one, ends a line of the merged text that is still the one line of the
+// file.
+func TestLineMapCountsLinesAsTheLexer(t *testing.T) {
+	files := memFS{"top.spin": "'\r\n#define V 5\r\nX V Y\r\nA\rB\r\n"}
+	res := runMem(t, files, "top.spin", preproc.State{}, preproc.OpenSpin(false))
+	line := func(n int) preproc.Origin { return preproc.Origin{File: 0, Line: n} }
+	want := []preproc.Origin{line(1), line(2), line(3), line(3), line(4), line(5), line(6)}
+	if !slices.Equal(res.Lines, want) {
+		t.Errorf("lines of %q\n got %v\nwant %v", res.Text, res.Lines, want)
+	}
+	if n := len(token.LineStarts(res.Text)); n != len(res.Lines) {
+		t.Errorf("%d lines of the map, %d of the lexer", len(res.Lines), n)
+	}
+	if got := res.Files[0].Lines; !slices.Equal(got, []string{"'", "#define V 5", "X V Y", "A", "B"}) {
+		t.Errorf("the file's lines %q", got)
 	}
 }
 

@@ -1,17 +1,41 @@
 package cli_test
 
 import (
+	"bytes"
 	"regexp"
 	"slices"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
 // servedFrom matches the line of a build the object cache served an object.
 var servedFrom = regexp.MustCompile(`Object cache: [1-9]\d* hit`)
+
+// A P1 build through the ordinary command line, with the inspection hook set,
+// gives the hook the compile's result with its line table, and the image the
+// result holds is the .binary written.
+func TestP1InspectHookIsGivenTheResultWithItsLines(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"hook.spin": "PUB main\n  return 1\n"})
+	var res *program.Result
+	calls := 0
+	inv := testkit.Invocation{Dir: dir, InspectP1: func(r *program.Result) { res, calls = r, calls+1 }}
+	if r := inv.Run("-q", "hook.spin"); r.Code != 0 {
+		t.Fatalf("exit %d\n%s", r.Code, r.Stderr)
+	}
+	if calls != 1 {
+		t.Fatalf("the hook was called %d times, want once", calls)
+	}
+	if res.Lines == nil {
+		t.Fatal("the result has no line table")
+	}
+	if written := readFile(t, dir, "hook.binary"); !bytes.Equal(res.Image, written) {
+		t.Errorf("the result's image is % X, the .binary written % X", res.Image, written)
+	}
+}
 
 // A build that records line tables is served nothing from the object cache,
 // whose entries hold no table, so every object of it has its lines; it still

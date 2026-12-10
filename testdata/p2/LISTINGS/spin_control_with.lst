@@ -1,0 +1,64 @@
+Spin2_v41   CLKMODE $00000000   CLKFREQ 20_000_000   XINFREQ 0   OBJ bytes 176   VAR bytes 52
+
+==== spin_control_with.spin2  (image #1, hub $01888-$01934) ====
+ line  hub    cog   bytes                     source
+   12  01888        08 00 00 80               PUB go() | i, j, temp
+       0188C        AD 00 00 00               (method table end)
+   12  01890        03                        PUB go() | i, j, temp
+   15  01891        A1 CB 1D                    sum := 0
+   16  01894        42 11 AB D0 16              REPEAT 10 WITH i
+   17  01899        E0 CB 3F                      sum += i
+   16  0189C        D0 19                       REPEAT 10 WITH i
+   20  0189E        42 1B AB D0 16              REPEAT ARRAY_SIZE WITH i
+   21  018A3        E0 A3 96 E0 5F 04 1D          results[i] := i * 2
+   20  018AA        D0 19                       REPEAT ARRAY_SIZE WITH i
+   24  018AC        A1 CB 1D                    sum := 0
+   25  018AF        42 2C A6 D0 16              REPEAT 5 WITH i
+   26  018B4        42 31 A5 D1 16                REPEAT 4 WITH j
+   27  018B9        E0 E1 96 CB 3F                  sum += i * j
+   26  018BE        D1 19                         REPEAT 4 WITH j
+   25  018C0        D0 19                       REPEAT 5 WITH i
+   30  018C2        A2 CC 1D                    product := 1
+   31  018C5        42 42 A7 D0 16              REPEAT 6 WITH i
+   32  018CA        E0 A1 74 13 04                IF i > 0
+   33  018CF        E0 CC 4B                        product *= i
+   31  018D2        D0 19                       REPEAT 6 WITH i
+   36  018D4        42 51 AB D0 16              REPEAT ARRAY_SIZE WITH i
+   37  018D9        E0 E0 96 E0 5F 04 1D          results[i] := i * i
+   36  018E0        D0 19                       REPEAT ARRAY_SIZE WITH i
+   40  018E2        42 64 F2                    temp := 100
+   41  018E5        42 62 A9 D0 16              REPEAT 8 WITH i
+   42  018EA        E0 D2 40                      temp -= i
+   43  018ED        E2 E0 5F 04 1D                results[i] := temp
+   41  018F2        D0 19                       REPEAT 8 WITH i
+   46  018F4        44 E7 03 CB 1D              sum := 999
+   47  018F9        42 76 A1 D0 16              REPEAT 0 WITH i
+   48  018FE        A1 CB 1D                      sum := 0  ' Should not execute
+   47  01901        D0 19                       REPEAT 0 WITH i
+   51  01903        A1 CB 1D                    sum := 0
+   52  01906        42 83 A2 D0 16              REPEAT 1 WITH i
+   53  0190B        E0 42 64 8A CB 1D             sum := i + 100
+   52  01911        D0 19                       REPEAT 1 WITH i
+   56  01913        42 90 A6 D0 16              REPEAT 5 WITH i
+   57  01918        E0 A3 83 E0 A4 8F 91 E0       results[i] := (i << 2) | (i & 3)
+       01920        5F 04 1D
+   56  01923        D0 19                       REPEAT 5 WITH i
+   60  01925        42 A2 A4 D0 16              REPEAT 3 WITH i
+   61  0192A        A3                            REPEAT 2
+   62  0192B        A2 E0 5F 04 3F                  results[i] += 1
+   61  01930        16 7A                         REPEAT 2
+   60  01932        D0 19                       REPEAT 3 WITH i
+       01934        04                        (method return)
+       01935        00 00 00                  (fill)
+
+---- symbols ----
+TYPE: CON_INT           VALUE: 0000000A          NAME: ARRAY_SIZE
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: VAR_LONG          VALUE: 00000004          NAME: RESULTS
+TYPE: VAR_LONG          VALUE: 0000002C          NAME: SUM
+TYPE: VAR_LONG          VALUE: 00000030          NAME: PRODUCT
+TYPE: METHOD            VALUE: 00000000          NAME: GO
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I
+TYPE: LOC_LONG          VALUE: 00000004          NAME: J
+TYPE: LOC_LONG          VALUE: 00000008          NAME: TEMP

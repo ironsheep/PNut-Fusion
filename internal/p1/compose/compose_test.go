@@ -54,3 +54,13 @@ func TestDat(t *testing.T) {
 		t.Errorf("Dat = % X, want % X", got, want)
 	}
 }
+
+// A program of fewer than 4 bytes has no first long to read the end from, so
+// the span of its DAT bytes is empty.
+func TestDatSpanOfAProgramTooShortForAFirstLong(t *testing.T) {
+	for _, program := range [][]byte{nil, {0x0C, 0x00, 0x01}} {
+		if start, end := compose.DatSpan(program); start != 0 || end != 0 {
+			t.Errorf("DatSpan of %d bytes = %d, %d, want 0, 0", len(program), start, end)
+		}
+	}
+}

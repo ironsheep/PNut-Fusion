@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
@@ -242,6 +243,20 @@ func TestImageWrapsItsOffsets(t *testing.T) {
 	got, _, err = distill.Image(wordLayout{}, img, distill.Options{OffsetWrap: 14})
 	if want := img[:4]; err != nil || !bytes.Equal(got, want) {
 		t.Errorf("wrapped at 14: % x, %v; want % x", got, err, want)
+	}
+}
+
+// With offsets kept to a modulus, the moves hold only the bytes of the image
+// returned: the part of an object past its end is in no move.
+func TestDistillMovesOfAWrappedImage(t *testing.T) {
+	root := &node{payload: "rrrrrr", subs: []*node{leaf("aa")}} // own part 12 bytes, a 6
+	got, moves, err := distill.Distill(wordLayout{}, root.image(), distill.Options{OffsetWrap: 14})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// a ends at 18, which is 4: the image is the root's first 4 bytes.
+	if want := []distill.Move{{From: 0, To: 0, Size: 4}}; len(got) != 4 || !slices.Equal(moves, want) {
+		t.Errorf("%d bytes, moves %v; want 4 bytes, moves %v", len(got), moves, want)
 	}
 }
 

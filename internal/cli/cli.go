@@ -15,6 +15,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
@@ -49,6 +50,10 @@ type Env struct {
 	// written. Tests set it to read what no output shows; the command does
 	// not.
 	Inspect func(*compile.Result)
+	// InspectP1, when set, makes every P1 compile record its line tables, and
+	// is given the result of each P1 compile that succeeds, before its
+	// outputs are written. Tests set it; the command does not.
+	InspectP1 func(*program.Result)
 }
 
 // Run executes one invocation with args (excluding the program name) and

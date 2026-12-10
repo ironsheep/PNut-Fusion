@@ -107,7 +107,18 @@ func typeName(t spin2.ElementType) string {
 // Render returns the listing file's bytes. Each character of a name is one
 // byte: a child object's instance above 32 is written as the byte of that
 // value.
-func Render(l Listing) []byte {
+func Render(l Listing) []byte { return shared.Render(l.toShared()) }
+
+// RenderAnnotated returns the bytes of the annotated listing (--list-verbose),
+// which shows the facts and symbols of l and, as a tells it, what each line of
+// the source became (shared.RenderAnnotated).
+func RenderAnnotated(l Listing, a shared.Annotation) []byte {
+	return shared.RenderAnnotated(l.toShared(), a)
+}
+
+// toShared is the listing as the shared renderer takes it: the P2 names and
+// settings.
+func (l Listing) toShared() shared.Listing {
 	out := shared.Listing{
 		Symbols:      make([]shared.Symbol, len(l.Symbols)),
 		Heading:      fmt.Sprintf("Spin2_v%d", l.Version),
@@ -130,7 +141,7 @@ func Render(l Listing) []byte {
 	if d := l.Debug; d != nil {
 		out.Debug = &shared.DebugUse{Records: d.Records, MaxRecords: d.MaxRecords, Bytes: d.Bytes, MaxBytes: d.MaxBytes}
 	}
-	return shared.Render(out)
+	return out
 }
 
 // symbolName is a symbol's name with its instance: ",XX" in hex for

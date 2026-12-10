@@ -8,7 +8,8 @@
 // lines, and a line inside a brace comment is left alone. Text is merged, not
 // kept as lines of files: the lines of an #include follow the #include line,
 // and every line a directive or a skipped branch removes becomes an empty one,
-// so a position in the result is a position in the merged text.
+// so a position in the result is a position in the merged text. The result
+// also says which line of which file each line of the merged text came from.
 //
 // A preprocess takes a State, the defines in force, and returns the next. It
 // returns its messages instead of printing them. They never fail a compile,
@@ -19,7 +20,9 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -116,6 +119,9 @@ type Env struct {
 	// ends.
 	Opens   *source.OpenLog
 	Options Options
+	// Lines asks for the files read and where each line of the merged text
+	// came from (Result.Files and Result.Lines); without it both are nil.
+	Lines bool
 }
 
 // Result is a preprocess's output.
@@ -130,6 +136,36 @@ type Result struct {
 	// Stop says an #error ended the compile where it stood: Text is what was
 	// merged before it.
 	Stop bool
+	// Files are the files the merged text was read from: the file
+	// preprocessed first, then the file of each #include, in the order the
+	// #includes were done, a file included twice once for each time. Only a
+	// run whose Env asks for Lines has them.
+	Files []File
+	// Lines says where each line of Text came from: Lines[n-1] is line n, the
+	// lines counted as the lexer counts them (token.LineStarts). Messages and
+	// errors name the lines of Text; a listing names the line each came from.
+	// Only a run whose Env asks for Lines has them.
+	Lines []Origin
+}
+
+// File is a file a preprocess read.
+type File struct {
+	// Name is the file's name as messages give it, and Path the path an
+	// #include found it at: "" for the file preprocessed first, whose path is
+	// the caller's, and for an #include of a file not found, which adds no
+	// text.
+	Name, Path string
+	// Lines are the file's own lines, as it was read, decoded to UTF-8: the
+	// lines counted as the lexer counts them, each without its line end and
+	// the byte order mark.
+	Lines []string
+}
+
+// Origin is the line of a file that a line of the merged text came from.
+type Origin struct {
+	// File is the index of the file in Result.Files, and Line the line's
+	// number in it, from 1.
+	File, Line int
 }
 
 const (
@@ -162,6 +198,35 @@ type run struct {
 	out       []byte
 	msgs      []Message
 	stop      bool
+	// read are the files read, in the order they were opened, and chunks
+	// what each line read put in out, in order.
+	read   []readFile
+	chunks []chunk
+}
+
+// readFile is a file a preprocess has read: the lines of the text read so
+// far, as the lexer counts them, each with its line end and any byte order
+// mark, and how many lines the text has ended.
+type readFile struct {
+	name, path string
+	lines      []string
+	ended      int
+	// markAt, when held, is where the mark of a first read that was the mark
+	// alone went in the merged text: the next read's text is merged after it,
+	// and its line starts there.
+	markAt int
+	held   bool
+}
+
+// chunk is the merged text of one line a file read: where it starts in the
+// merged text, the file, the number in the file of the first line the
+// read's text is on, and how many lines that text ends, the last at its end
+// or not.
+type chunk struct {
+	at, file, first, ends int
+	// inner is how many of the ends are before the text's end: the text is on
+	// inner+1 lines of the file.
+	inner int
 }
 
 // Run preprocesses the file name, whose bytes are src, starting from st.
@@ -176,7 +241,7 @@ func Run(name string, src []byte, st State, env Env) (Result, error) {
 		env.Opens = &source.OpenLog{Max: source.MaxOpens}
 	}
 	r := &run{env: env, defs: st.Defs, inComment: st.carriedComment()}
-	r.push(name, src)
+	r.push(name, "", src)
 	var err error
 	for len(r.files) > 0 && !r.stop && err == nil {
 		f := r.files[len(r.files)-1]
@@ -185,14 +250,114 @@ func Run(name string, src []byte, st State, env Env) (Result, error) {
 			r.pop()
 			continue
 		}
+		if env.Lines {
+			r.note(f, line[:len(line)-1])
+		}
 		err = r.doLine(cstring(line))
 	}
-	return Result{
+	res := Result{
 		Text:     string(r.out),
 		Messages: r.msgs,
 		State:    State{Defs: r.defs, InComment: r.inComment},
 		Stop:     r.stop,
-	}, err
+	}
+	if env.Lines {
+		res.Files, res.Lines = r.filesRead(), r.origins()
+	}
+	return res, err
+}
+
+// note records the line raw that the file f read, without the NUL that ends
+// it, before it is merged: where its merged text starts, and the lines of
+// the file it is on.
+func (r *run) note(f *fileFrame, raw []byte) {
+	rf := &r.read[f.index]
+	if f.swallowed {
+		// The read is the mark alone: the file's first line, which ended at
+		// the "\n" the reading took, is empty, and the mark is the first
+		// character of the next read's line in the merged text.
+		f.swallowed = false
+		rf.lines = append(rf.lines, "")
+		rf.ended++
+		rf.markAt, rf.held = len(r.out), true
+		return
+	}
+	at := len(r.out)
+	if rf.held {
+		at, rf.held = rf.markAt, false
+	}
+	text := string(raw)
+	starts := token.LineStarts(text)
+	ends := len(starts) - 1
+	inner := ends
+	if ends > 0 && starts[ends] == len(raw) {
+		inner--
+	}
+	r.chunks = append(r.chunks, chunk{at: at, file: f.index, first: rf.ended + 1, ends: ends, inner: inner})
+	rf.ended += ends
+	rf.add(text, starts)
+}
+
+// add appends the lines of the text of a read, whose line starts are starts,
+// to the file's lines. Every read but a file's last ends with its line end, so
+// a read starts a line of its own.
+func (rf *readFile) add(text string, starts []int) {
+	if starts[len(starts)-1] == len(text) {
+		starts = starts[:len(starts)-1]
+	}
+	for i, at := range starts {
+		end := len(text)
+		if i+1 < len(starts) {
+			end = starts[i+1]
+		}
+		rf.lines = append(rf.lines, text[at:end])
+	}
+}
+
+// filesRead returns the files the run read, each with its lines as the lexer
+// counts them, each without its line end and the byte order mark.
+func (r *run) filesRead() []File {
+	out := make([]File, len(r.read))
+	for i, rf := range r.read {
+		var lines []string
+		if len(rf.lines) > 0 {
+			lines = make([]string, len(rf.lines))
+		}
+		for k, line := range rf.lines {
+			lines[k] = strings.TrimRight(strings.ReplaceAll(line, mark, ""), "\r\n")
+		}
+		out[i] = File{Name: rf.name, Path: rf.path, Lines: lines}
+	}
+	return out
+}
+
+// origins returns where each line of the merged text came from. A line is
+// the line of the file its first character came from: the first line of
+// that file's read, and, of a read whose text the lexer takes as more than
+// one line, as a file in which a lone "\r" ends a line is, the line of the
+// file that many lines on, as far as the read's own text has lines. A line
+// that starts at the end of the merged text is the line after the last read.
+func (r *run) origins() []Origin {
+	starts := token.LineStarts(string(r.out))
+	out := make([]Origin, len(starts))
+	c, k := -1, 0
+	for i, at := range starts {
+		for c+1 < len(r.chunks) && r.chunks[c+1].at <= at && at < len(r.out) {
+			c, k = c+1, 0
+		}
+		switch {
+		case c < 0:
+			out[i] = Origin{File: 0, Line: 1}
+		case at == len(r.out):
+			last := r.chunks[len(r.chunks)-1]
+			out[i] = Origin{File: last.file, Line: last.first + last.ends}
+		default:
+			ch := r.chunks[c]
+			out[i] = Origin{File: ch.file, Line: ch.first + min(k, ch.inner)}
+			k++
+		}
+	}
+	return out
 }
 
 // cstring is the text of a line: its bytes up to the first NUL.
@@ -203,8 +368,10 @@ func cstring(line []byte) string {
 	return string(line)
 }
 
-func (r *run) push(name string, data []byte) {
-	r.files = append(r.files, &fileFrame{name: name, mem: memFile{buf: data}})
+// push starts reading the file name, read from path, whose bytes are data.
+func (r *run) push(name, path string, data []byte) {
+	r.files = append(r.files, &fileFrame{name: name, mem: memFile{buf: data}, index: len(r.read)})
+	r.read = append(r.read, readFile{name: name, path: path})
 }
 
 // pop ends the file being read. A conditional that began in a file of the same
@@ -422,33 +589,34 @@ func (r *run) include(c *cursor) error {
 		r.report(LevelError, msgIncludeNoName)
 		return nil
 	}
-	data, err := r.openInclude(name)
+	data, path, err := r.openInclude(name)
 	if err != nil {
 		return err
 	}
-	r.push(name, data)
+	r.push(name, path, data)
 	return nil
 }
 
 // openInclude returns the bytes of the file an #include names, searched as
-// OpenSpin searches. A file that is not there reads as an empty one.
-func (r *run) openInclude(name string) ([]byte, error) {
+// OpenSpin searches, and the path it was found at. A file that is not there
+// reads as an empty one, found at no path.
+func (r *run) openInclude(name string) (data []byte, path string, err error) {
 	found, err := source.Locate(source.Include, r.env.Roots, name, r.env.Files)
 	spec := name
 	if err == nil {
 		spec = found.Spec
 	} else if !errors.Is(err, source.ErrNotFound) {
-		return nil, err
+		return nil, "", err
 	}
 	if err := r.env.Opens.Record(spec); err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	if err != nil {
-		return nil, nil
+		return nil, "", nil
 	}
 	data, loadErr := r.env.Files.LoadBinary(found.Path)
 	if loadErr != nil {
-		return nil, nil
+		return nil, "", nil
 	}
-	return data, nil
+	return data, found.Path, nil
 }

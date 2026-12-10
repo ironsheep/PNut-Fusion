@@ -59,7 +59,10 @@ COVPKGS    := $(shell go list -deps -f '{{if not .Standard}}{{.ImportPath}}{{"\n
 # Extra go test flags for a one-off experiment. A run that uses them is
 # recorded as filtered, and make coverage-check refuses it (exit 2).
 COVER_EXTRA ?=
-COVER_ARGS  := -count=1 -timeout 60m -covermode=atomic -coverpkg=$(COVPKGS) -coverprofile=$(CURDIR)/$(COVPROFILE)
+# Under coverage the regression package compiles the whole P1 and P2 corpora
+# in-process with every counter atomic, which takes about an hour on a busy
+# machine; the timeout leaves room for that, and still ends a run that hangs.
+COVER_ARGS  := -count=1 -timeout 120m -covermode=atomic -coverpkg=$(COVPKGS) -coverprofile=$(CURDIR)/$(COVPROFILE)
 
 # The PNut release whose p2com.asm the pfloat transcription audits compare
 # against, and the committed extract of it. A new release is a new REF_ASM

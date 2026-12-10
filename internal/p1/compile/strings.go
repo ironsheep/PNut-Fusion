@@ -110,7 +110,7 @@ func (s *stringPool) place(p *methodPass) *token.Error {
 		if site.offset >= end {
 			continue
 		}
-		p.beginLineNumber(site.line)
+		p.o.beginLine(site.line)
 		for _, c := range s.buf[site.offset:end] {
 			if err := p.put(c); err != nil {
 				return err

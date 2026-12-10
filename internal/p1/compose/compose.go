@@ -108,16 +108,25 @@ func Dat(program []byte) []byte {
 	if len(program) < 4 {
 		return nil
 	}
-	size := int(binary.LittleEndian.Uint16(program))
-	if len(program) > 0xFFFF {
-		size = len(program)
-	}
-	start := 4 + 4*int(program[3])
-	end := min(size, len(program))
+	start, end := DatSpan(program)
 	if end <= start {
 		return []byte{}
 	}
 	return slices.Clone(program[start:end])
+}
+
+// DatSpan returns where the bytes Dat takes of program start and end in it.
+// An end at or before the start takes none, and so does a program of fewer
+// than 4 bytes.
+func DatSpan(program []byte) (start, end int) {
+	if len(program) < 4 {
+		return 0, 0
+	}
+	size := int(binary.LittleEndian.Uint16(program))
+	if len(program) > 0xFFFF {
+		size = len(program)
+	}
+	return 4 + 4*int(program[3]), min(size, len(program))
 }
 
 // header writes the image's header and copies the program after it. The

@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 )
 
@@ -153,6 +154,8 @@ type Invocation struct {
 	VerifyReplays *compile.ReplayCheck
 	// Inspect, when set, is the cli.Env.Inspect of the run.
 	Inspect func(*compile.Result)
+	// InspectP1, when set, is the cli.Env.InspectP1 of the run.
+	InspectP1 func(*program.Result)
 }
 
 // Run calls cli.Run with args (excluding the program name) and returns its
@@ -176,6 +179,7 @@ func (inv Invocation) Run(args ...string) Result {
 
 		VerifyReplays: inv.VerifyReplays,
 		Inspect:       inv.Inspect,
+		InspectP1:     inv.InspectP1,
 	})
 	return Result{Code: code, Stdout: stdout.String(), Stderr: stderr.String()}
 }

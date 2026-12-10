@@ -1,0 +1,668 @@
+Spin1   CLKMODE $0000006F   CLKFREQ 80_000_000   XINFREQ 5_000_000   OBJ bytes 2_266   VAR bytes 20
+
+==== txxdemo.spin  (image #1, hub $00010-$0033B) ====
+ line  hub    cog   bytes                     source
+       00010        2C 03 19 01               (first long)
+   17  00014        68 00 18 00               PUB Demo | n, i, j, k, d, zero
+   81  00018        45 02 00 00               PUB Start(par_txpin, par_baudrate)
+   87  0001C        4F 02 00 00               PUB Stop
+   92  00020        54 02 00 00               PUB Wait
+   97  00024        5A 02 00 00               PUB GetCmd(par_inmode, par_outmode, par_len, par_address)
+  107  00028        6C 02 00 00               PUB GetResetCmd(par_txpin, par_baudrate)
+  117  0002C        82 02 00 00               PUB Str(parm_cmd)
+  126  00030        88 02 00 00               PUB Tx(par_char)
+  137  00034        98 02 00 00               PUB Dec(par_value, par_inmode)
+  148  00038        A8 02 00 00               PUB DecByte(par_value)
+  152  0003C        AE 02 00 00               PUB DecWord(par_value)
+  156  00040        B5 02 00 00               PUB DecLong(par_value)
+  160  00044        BC 02 00 00               PUB SignedDec(par_value, par_inmode)
+  171  00048        CC 02 00 00               PUB SignedDecByte(par_value)
+  175  0004C        D2 02 00 00               PUB SignedDecWord(par_value)
+  179  00050        D9 02 00 00               PUB SignedDecLong(par_value)
+  183  00054        E0 02 00 00               PUB Hex(par_value, par_inmode)
+  194  00058        F1 02 00 00               PUB HexByte(par_value)
+  198  0005C        F7 02 00 00               PUB HexWord(par_value)
+  202  00060        FE 02 00 00               PUB HexLong(par_value)
+  206  00064        05 03 00 00               PUB Bin(par_value, par_inmode)
+  217  00068        16 03 00 00               PUB BinByte(par_value)
+  221  0006C        1C 03 00 00               PUB BinWord(par_value)
+  225  00070        23 03 00 00               PUB BinLong(par_value)
+   10  00074        2C 03 08 00                 txx:          "txx"           ' Serial port transmitter
+   20  00078        3F 91 37 21 35 C0 F4 EC     waitcnt(cnt + (3 * clkfreq))
+       00080        23
+   23  00081        01 38 1E 3A 2D C6 C0 05     Start(30, 3_000_000)
+       00089        02
+   24  0008A        00 06 19 03 65              n := txx.Wait
+   26  0008F        01 87 81 9D 06 19 04        txx.Str(string(13, "TXX demo.", 13, "Init cycles="))
+   27  00096        01 64 05 0C                 DecLong(n)
+   28  0009A        01 38 0D 05 08              Tx(13)
+   31  0009F        35 79                       zero := 0
+   32  000A1        01 7B 05 07                 Str(@zero)
+   33  000A5        00 05 04 65                 n := Wait
+   34  000A9        01 87 81 B5 05 07           Str(string("Empty string="))
+   35  000AF        01 64 05 0C                 DecLong(n)
+   36  000B3        01 38 0D 05 08              Tx(13)
+   38  000B8        64 75                       d := n
+   41  000BA        36 69                       repeat i from 1 to 10
+   42  000BC        01 87 81 C3 05 07             Str(string("String of "))
+   43  000C2        01 68 05 0C                   DecLong(i)
+   44  000C6        01 87 81 CE 05 07             Str(string(" characters: "))
+   45  000CC        01 00 35 35 68 87 81 DC       Str(GetCmd(txx#in_SPEC, txx#out_CHAR, i, string("1234567890")))
+       000D4        05 05 05 07
+   46  000D8        00 05 04 65                   n := Wait
+   47  000DC        01 87 81 E7 05 07             Str(string(": "))
+   48  000E2        01 64 05 0C                   DecLong(n)
+   49  000E6        01 87 81 EA 05 07             Str(string(" (difference "))
+   50  000EC        01 64 74 ED 05 0C             DecLong(n - d)
+   51  000F2        64 75                         d := n
+   52  000F4        01 87 81 F8 05 07             Str(string(")",13))
+   41  000FA        36 38 0A 6A 02 FF BB        repeat i from 1 to 10
+   55  00101        36 69                       repeat i from 1 to 4 ' output modes: decimal, signed, hex, binary
+   56  00103        36 6D                         repeat j from 1 to 3 ' input modes: byte, word, long
+   57  00105        36 71                           repeat k from 1 to 4 ' values to print: 0, $FFFF_FFFF, $7FFF_FFFF, $8000_0000
+   58  00107        01 87 81 FB 05 07                 Str(string("Printing "))
+   59  0010D        01 36 39 01 14 68 87 82           Str(lookup(i: string("decimal "), string("signed "), string("hex "), string("binary ")))
+       00115        05 10 87 82 0E 10 87 82
+       0011D        16 10 87 82 1B 10 0F 05
+       00125        07
+   60  00126        01 36 39 01 29 6C 87 82           Str(lookup(j: string("byte"), string("word"), string("long")))
+       0012E        23 10 87 82 28 10 87 82
+       00136        2D 10 0F 05 07
+   61  0013B        01 87 82 32 05 07                 Str(string(" for value $"))
+   62  00141        36 39 01 41 70 35 10 34           n := lookup(k: 0, $FFFF_FFFF, $7FFF_FFFF, $8000_0000)
+       00149        10 37 3E 10 37 1E 10 0F
+       00151        65
+   63  00152        01 64 05 14                       HexLong(n)
+   64  00156        01 87 82 3F 05 07                 Str(string(": "))
+   65  0015C        01 00 36 39 01 5C 6C 36           Str(GetCmd(lookup(j: txx#in_BYTE, txx#in_WORD, txx#in_lONG), lookup(i: txx#out_DEC, txx#out_SGD, txx#out_HEX, txx#out_BIN), 1, @n))
+       00164        10 37 00 10 37 21 10 0F
+       0016C        36 39 01 6C 68 35 10 36
+       00174        10 37 00 10 37 21 10 0F
+       0017C        36 67 05 05 05 07
+   66  00182        00 05 04 65                       n := Wait
+   67  00186        01 87 82 42 05 07                 Str(string(": "))
+   68  0018C        01 64 05 0C                       DecLong(n)
+   69  00190        01 38 0D 05 08                    Tx(13)
+   57  00195        36 37 01 72 02 FF 6B            repeat k from 1 to 4 ' values to print: 0, $FFFF_FFFF, $7FFF_FFFF, $8000_0000
+   56  0019C        36 37 21 6E 02 FF 62          repeat j from 1 to 3 ' input modes: byte, word, long
+   55  001A3        36 37 01 6A 02 FF 59        repeat i from 1 to 4 ' output modes: decimal, signed, hex, binary
+   78  001AA        04 7E                       repeat
+       001AC        32                        (method return)
+   26  001AD        0D 54 58 58 20 64 65 6D     txx.Str(string(13, "TXX demo.", 13, "Init cycles="))
+       001B5        6F 2E 0D 49 6E 69 74 20
+       001BD        63 79 63 6C 65 73 3D 00
+   34  001C5        45 6D 70 74 79 20 73 74     Str(string("Empty string="))
+       001CD        72 69 6E 67 3D 00
+   42  001D3        53 74 72 69 6E 67 20 6F       Str(string("String of "))
+       001DB        66 20 00
+   44  001DE        20 63 68 61 72 61 63 74       Str(string(" characters: "))
+       001E6        65 72 73 3A 20 00
+   45  001EC        31 32 33 34 35 36 37 38       Str(GetCmd(txx#in_SPEC, txx#out_CHAR, i, string("1234567890")))
+       001F4        39 30 00
+   47  001F7        3A 20 00                      Str(string(": "))
+   49  001FA        20 28 64 69 66 66 65 72       Str(string(" (difference "))
+       00202        65 6E 63 65 20 00
+   52  00208        29 0D 00                      Str(string(")",13))
+   58  0020B        50 72 69 6E 74 69 6E 67           Str(string("Printing "))
+       00213        20 00
+   59  00215        64 65 63 69 6D 61 6C 20           Str(lookup(i: string("decimal "), string("signed "), string("hex "), string("binary ")))
+       0021D        00
+   59  0021E        73 69 67 6E 65 64 20 00           Str(lookup(i: string("decimal "), string("signed "), string("hex "), string("binary ")))
+   59  00226        68 65 78 20 00                    Str(lookup(i: string("decimal "), string("signed "), string("hex "), string("binary ")))
+   59  0022B        62 69 6E 61 72 79 20 00           Str(lookup(i: string("decimal "), string("signed "), string("hex "), string("binary ")))
+   60  00233        62 79 74 65 00                    Str(lookup(j: string("byte"), string("word"), string("long")))
+   60  00238        77 6F 72 64 00                    Str(lookup(j: string("byte"), string("word"), string("long")))
+   60  0023D        6C 6F 6E 67 00                    Str(lookup(j: string("byte"), string("word"), string("long")))
+   61  00242        20 66 6F 72 20 76 61 6C           Str(string(" for value $"))
+       0024A        75 65 20 24 00
+   64  0024F        3A 20 00                          Str(string(": "))
+   67  00252        3A 20 00                          Str(string(": "))
+   84  00255        00 64 68 06 19 01 46 80     return (pcmd := txx.Start(par_txpin, par_baudrate))
+       0025D        33
+       0025E        32                        (method return)
+   90  0025F        01 06 19 02                 txx.Stop
+       00263        32                        (method return)
+   95  00264        00 06 19 03 33              return txx.Wait
+       00269        32                        (method return)
+  105  0026A        64 38 1E E3 68 38 1C E3     result := (par_inmode << txx#sh_IN0) | (par_outmode << txx#sh_OUT0) | (par_len << txx#sh_LEN0) | (par_address { << txx#sh_ADDR0 })
+       00272        EA 6C 37 03 E3 EA 70 EA
+       0027A        61
+       0027B        32                        (method return)
+  115  0027C        35 38 1E E3 37 21 38 1C     result := (txx#in_SPEC << txx#sh_IN0) | (txx#out_RSET << txx#sh_OUT0) | (par_txpin << txx#sh_PIN0) | ((clkfreq / par_baudrate) { << txx#sh_BITTIME0 })
+       00284        E3 EA 64 38 17 E3 EA 35
+       0028C        C0 68 F6 EA 61
+       00291        32                        (method return)
+  123  00292        01 64 06 19 04              txx.Str(parm_cmd)
+       00297        32                        (method return)
+  130  00298        01 06 19 03                 txx.Wait
+  132  0029C        64 41                       value := par_char
+  135  0029E        00 35 35 36 43 05 05 44     long[pcmd] := GetCmd(txx#in_SPEC, txx#out_CHAR, 1, @value)
+       002A6        C1
+       002A7        32                        (method return)
+  141  002A8        01 06 19 03                 txx.Wait
+  143  002AC        64 41                       value := par_value
+  146  002AE        00 68 35 36 43 05 05 44     long[pcmd] := GetCmd(par_inmode, txx#out_DEC, 1, @value)
+       002B6        C1
+       002B7        32                        (method return)
+  150  002B8        01 64 36 05 09              Dec(par_value, txx#in_BYTE)
+       002BD        32                        (method return)
+  154  002BE        01 64 37 00 05 09           Dec(par_value, txx#in_WORD)
+       002C4        32                        (method return)
+  158  002C5        01 64 37 21 05 09           Dec(par_value, txx#in_LONG)
+       002CB        32                        (method return)
+  164  002CC        01 06 19 03                 txx.Wait
+  166  002D0        64 41                       value := par_value
+  169  002D2        00 68 36 36 43 05 05 44     long[pcmd] := GetCmd(par_inmode, txx#out_SGD, 1, @value)
+       002DA        C1
+       002DB        32                        (method return)
+  173  002DC        01 64 36 05 0D              SignedDec(par_value, txx#in_BYTE)
+       002E1        32                        (method return)
+  177  002E2        01 64 37 00 05 0D           SignedDec(par_value, txx#in_WORD)
+       002E8        32                        (method return)
+  181  002E9        01 64 37 21 05 0D           SignedDec(par_value, txx#in_LONG)
+       002EF        32                        (method return)
+  187  002F0        01 06 19 03                 txx.Wait
+  189  002F4        64 41                       value := par_value
+  192  002F6        00 68 37 00 36 43 05 05     long[pcmd] := GetCmd(par_inmode, txx#out_HEX, 1, @value)
+       002FE        44 C1
+       00300        32                        (method return)
+  196  00301        01 64 36 05 11              Hex(par_value, txx#in_BYTE)
+       00306        32                        (method return)
+  200  00307        01 64 37 00 05 11           Hex(par_value, txx#in_WORD)
+       0030D        32                        (method return)
+  204  0030E        01 64 37 21 05 11           Hex(par_value, txx#in_LONG)
+       00314        32                        (method return)
+  210  00315        01 06 19 03                 txx.Wait
+  212  00319        64 41                       value := par_value
+  215  0031B        00 68 37 21 36 43 05 05     long[pcmd] := GetCmd(par_inmode, txx#out_BIN, 1, @value)
+       00323        44 C1
+       00325        32                        (method return)
+  219  00326        01 64 36 05 15              Bin(par_value, txx#in_BYTE)
+       0032B        32                        (method return)
+  223  0032C        01 64 37 00 05 15           Bin(par_value, txx#in_WORD)
+       00332        32                        (method return)
+  227  00333        01 64 37 21 05 15           Bin(par_value, txx#in_LONG)
+       00339        32                        (method return)
+       0033A        00 00                     (fill)
+
+==== txx.spin  (image #2, hub $0033C-$00813) ====
+ line  hub    cog   bytes                     source
+       0033C        D8 04 05 00               (first long)
+  238  00340        98 04 00 00               PUB Start(par_txpin, par_baudrate)
+  255  00344        BB 04 00 00               PUB Stop
+  261  00348        C3 04 00 00               PUB Wait
+  276  0034C        CD 04 00 00               PUB Str(par_cmd)
+  368  00350  000   F0 47 BE A0                                       mov     main_pbenchmark, PAR
+  369  00354  001   04 46 FE 80                                       add     main_pbenchmark, #4
+  371  00358  002   0E 00 7C 5C                                       jmp     #main_loop_start
+  385  0035C  003   20 56 FE A0                                       mov     chr_char, #" "
+  386  00360  004   9E 6C FD 5C                                       call    #chr_send
+  395  00364  005   2A 43 BE 02               item_ins_load           rdbyte  (x), (item_address) wz
+  399  00368  006   0A 00 68 5C               item_ins_bail if_z      jmp     #(main_endcmd)
+  403  0036C  007   00 00 FC 5C               item_ins_process        jmpret  (0), #(0)
+  406  00370  008   28 55 BE 80                                       add     item_address, item_numbytes
+  410  00374  009   03 4E FE E4               item_ins_nextitem       djnz    (item_count), #(item_loop_separator)
+  421  00378  00A   F0 F9 3D 08                                       wrlong  zero, PAR               ' Clear command code
+  424  0037C  00B   F1 43 BE A0                                       mov     x, CNT
+  425  00380  00C   22 43 BE 84                                       sub     x, main_starttimestamp
+  426  00384  00D   23 43 3E 08                                       wrlong  x, main_pbenchmark
+  438  00388  00E   F0 49 BE 0A                                       rdlong  main_command, PAR wz
+  439  0038C  00F   0E 00 68 5C                             if_z      jmp     #main_readcmd
+  442  00390  010   F1 45 BE A0                                       mov     main_starttimestamp, CNT
+  445  00394  011   24 55 BE A0                                       mov     item_address, main_command
+  447  00398  012   02 55 BE 60                                       and     item_address, mask_address
+  450  0039C  013   24 4F BE A0                                       mov     item_count, main_command
+  451  003A0  014   10 4E FE 28                                       shr     item_count, #sh_LEN0
+  452  003A4  015   03 4F BE 62                                       and     item_count, mask_count wz ' Z=1 to stop at a 0-item
+  456  003A8  016   0B 0D 94 A0                             if_nz     mov     item_ins_bail, ins_nop
+  457  003AC  017   0D 13 94 A0                             if_nz     mov     item_ins_nextitem, ins_djnzitemloop
+  458  003B0  018   0C 0D A8 A0                             if_z      mov     item_ins_bail, ins_ifjmpend
+  459  003B4  019   0E 13 A8 A0                             if_z      mov     item_ins_nextitem, ins_jmpitemloop
+  462  003B8  01A   24 4D BE A0                                       mov     main_outmode, main_command
+  463  003BC  01B   1C 4C FE 28                                       shr     main_outmode, #sh_OUT0
+  464  003C0  01C   07 4D BE 60                                       and     main_outmode, mask_outmode
+  467  003C4  01D   24 4B BE A0                                       mov     main_inmode, main_command
+  468  003C8  01E   1E 4A FE 28                                       shr     main_inmode, #sh_IN0
+  469  003CC  01F   06 4B BE 62                                       and     main_inmode, mask_inmode wz ' Z=1 for character/reset mode
+  473  003D0  020   19 4D E8 50                             if_z      movs    main_ins_outmode_tab, #jmptab_outmode_spec ' Use special table
+  474  003D4  021   1D 4D D4 50                             if_nz     movs    main_ins_outmode_tab, #jmptab_outmode_b_w_l ' Byte/Word/Long
+  477  003D8  022   25 43 BE A0                                       mov     x, main_inmode
+  478  003DC  023   15 43 FE 80                                       add     x, #jmptab_inmode
+  479  003E0  024   21 01 3C 5C                                       jmp     x
+  494  003E4  025   26 43 BE A0                                       mov     x, main_outmode
+  495  003E8  026   00 42 FE 80               main_ins_outmode_tab    add     x, #(0)                 ' Modified depending on inmode
+  496  003EC  027   21 01 3C 5C                                       jmp     x
+  513  003F0  028   03 4C 7E 86                                       cmp     main_outmode, #out_RSET wz ' Z=1 when resetting
+  514  003F4  029   2E 00 28 5C                             if_z      jmp     init_inmode_spec_ret    ' NOTE: intentional indirect jump
+  521  003F8  02A   01 50 FE A0                                       mov     item_numbytes, #1       ' Each iteration goes to next byte
+  522  003FC  02B   03 62 FE A0                                       mov     dec_numdigits, #3       ' "255" is worst case dec value
+  523  00400  02C   18 52 FE A0                                       mov     item_unusedbits, #24    ' Each item starts with 24 unused bits
+  524  00404  02D   08 0B BC A0                                       mov     item_ins_load, ins_rdbyte ' Load data as byte
+  526  00408  02E   25 00 7C 5C               init_inmode_byte_ret    jmp     #main_end_inmode_init
+  531  0040C  02F   02 50 FE A0                                       mov     item_numbytes, #2       ' Each iteration goes to next word
+  532  00410  030   05 62 FE A0                                       mov     dec_numdigits, #5       ' "65535" is worst case dec value
+  533  00414  031   10 52 FE A0                                       mov     item_unusedbits, #16    ' Each item starts with 16 unused bits
+  534  00418  032   09 0B BC A0                                       mov     item_ins_load, ins_rdword ' Load data as word
+  536  0041C  033   25 00 7C 5C               init_inmode_word_ret    jmp     #main_end_inmode_init
+  541  00420  034   04 50 FE A0                                       mov     item_numbytes, #4       ' Each iteration goes to next long
+  542  00424  035   0A 62 FE A0                                       mov     dec_numdigits, #10      ' "4294967295" is worst case dec value
+  543  00428  036   00 52 FE A0                                       mov     item_unusedbits, #0     ' Each item starts with 0 unused bits
+  544  0042C  037   0A 0B BC A0                                       mov     item_ins_load, ins_rdlong ' Load data as long
+  546  00430  038   25 00 7C 5C               init_inmode_long_ret    jmp     #main_end_inmode_init
+  555  00434  039   2B 0B FC 54                                       movd    item_ins_load, #chr_char
+  556  00438  03A   0F 0F BC A0                                       mov     item_ins_process, ins_call_char
+  557  0043C  03B   05 12 FC 50                                       movs    item_ins_nextitem, #item_loop_no_separator ' Disable separators
+  559  00440  03C   05 00 7C 5C               init_spec_string_ret    jmp     #main_end_outmode_init
+  565  00444  03D   2B 0B FC 54                                       movd    item_ins_load, #chr_char
+  566  00448  03E   10 0F BC A0                                       mov     item_ins_process, ins_call_filter ' Filter byte, send to output
+  568  0044C  03F   05 00 7C 5C               init_spec_filter_ret    jmp     #main_end_outmode_init
+  578  00450  040   2A 8D BE A0                                       mov     hexdump_lineaddr, item_address
+  579  00454  041   FF 8C BE 60                                       and     hexdump_lineaddr, vFFF0h
+  582  00458  042   2A 8F BE A0                                       mov     hexdump_endaddr, item_address
+  583  0045C  043   27 8F BE 80                                       add     hexdump_endaddr, item_count
+  584  00460  044   01 8E FE 84                                       sub     hexdump_endaddr, #1
+  587  00464  045   2A 7D BE A0                                       mov     hex_value, item_address
+  588  00468  046   48 00 7C 5C                                       jmp     #hexdump_lineloop_start
+  594  0046C  047   46 7D BE A0                                       mov     hex_value, hexdump_lineaddr
+  601  00470  048   2F 66 FC 5C                                       call    #init_inmode_word       ' Destroys return instruction
+  602  00474  049   25 66 FC 50                                       movs    init_inmode_word_ret, #main_end_inmode_init ' Recover
+  603  00478  04A   8F 28 FD 5C                                       call    #init_outmode_hex       ' Destroys return instruction
+  604  0047C  04B   05 28 FD 50                                       movs    init_outmode_hex_ret, #main_end_outmode_init ' Recover
+  605  00480  04C   E8 E4 FD 5C                                       call    #hex_send
+  608  00484  04D   20 56 FE A0                                       mov     chr_char, #" "
+  609  00488  04E   9E 6C FD 5C                                       call    #chr_send
+  612  0048C  04F   2A 5C FC 5C                                       call    #init_inmode_byte       ' Destroys return instruction
+  613  00490  050   25 5C FC 50                                       movs    init_inmode_byte_ret, #main_end_inmode_init ' Recover
+  614  00494  051   8F 28 FD 5C                                       call    #init_outmode_hex       ' Destroys return instruction
+  615  00498  052   05 28 FD 50                                       movs    init_outmode_hex_ret, #main_end_outmode_init ' Recover
+  618  0049C  053   46 91 BE A0                                       mov     hexdump_addr, hexdump_lineaddr
+  619  004A0  054   10 92 FE A0                                       mov     hexdump_count, #16
+  624  004A4  055   48 8F 3E 85                                       cmp     hexdump_endaddr, hexdump_addr wc ' C=0 if current < end
+  625  004A8  056   2A 91 0E 85                             if_nc     cmp     hexdump_addr, item_address wc ' C=0 if start =< current =< end
+  628  004AC  057   20 56 F2 A0                             if_c      mov     chr_char, #" "
+  629  004B0  058   9E 6C F1 5C                             if_c      call    #chr_send
+  630  004B4  059   20 56 F2 A0                             if_c      mov     chr_char, #" "
+  631  004B8  05A   9E 6C F1 5C                             if_c      call    #chr_send
+  634  004BC  05B   48 7D 8E 00                             if_nc     rdbyte  hex_value, hexdump_addr
+  635  004C0  05C   E8 E4 CD 5C                             if_nc     call    #hex_send
+  638  004C4  05D   08 92 7E 86                                       cmp     hexdump_count, #8 wz    ' Z=1 if halfway across line
+  639  004C8  05E   2D 56 EA A0                             if_z      mov     chr_char, #"-"
+  640  004CC  05F   20 56 D6 A0                             if_nz     mov     chr_char, #" "
+  641  004D0  060   9E 6C FD 5C                                       call    #chr_send
+  644  004D4  061   01 90 FE 80                                       add     hexdump_addr, #1
+  647  004D8  062   55 92 FE E4                                       djnz    hexdump_count, #hexdump_hexloop
+  650  004DC  063   20 56 FE A0                                       mov     chr_char, #" "
+  651  004E0  064   9E 6C FD 5C                                       call    #chr_send
+  654  004E4  065   46 91 BE A0                                       mov     hexdump_addr, hexdump_lineaddr
+  655  004E8  066   10 92 FE A0                                       mov     hexdump_count, #16
+  660  004EC  067   48 8F 3E 85                                       cmp     hexdump_endaddr, hexdump_addr wc ' C=0 if current < end
+  661  004F0  068   2A 91 0E 85                             if_nc     cmp     hexdump_addr, item_address wc ' C=0 if start =< current =< end
+  664  004F4  069   20 56 F2 A0                             if_c      mov     chr_char, #" "
+  665  004F8  06A   48 57 8E 00                             if_nc     rdbyte  chr_char, hexdump_addr
+  666  004FC  06B   9B 6C FD 5C                                       call    #chr_filter
+  669  00500  06C   01 90 FE 80                                       add     hexdump_addr, #1
+  672  00504  06D   67 92 FE E4                                       djnz    hexdump_count, #hexdump_charloop
+  675  00508  06E   0D 56 FE A0                                       mov     chr_char, #13
+  676  0050C  06F   9E 6C FD 5C                                       call    #chr_send
+  680  00510  070   48 8F 3E 85                                       cmp     hexdump_endaddr, hexdump_addr wc ' C=0 if current < end
+  681  00514  071   10 8C CE 80                             if_nc     add     hexdump_lineaddr, #16
+  682  00518  072   47 00 4C 5C                             if_nc     jmp     #hexdump_lineloop
+  685  0051C  073   0A 00 7C 5C                                       jmp     #main_endcmd
+  697  00520  074   24 43 BE A0                                       mov     x, main_command
+  698  00524  075   00 42 FE 28                                       shr     x, #sh_BITTIME0
+  699  00528  076   04 43 BE 60                                       and     x, mask_bittime
+  700  0052C  077   21 59 BE A0                                       mov     chr_bittime, x
+  703  00530  078   24 43 BE A0                                       mov     x, main_command
+  704  00534  079   17 42 FE 28                                       shr     x, #sh_PIN0
+  705  00538  07A   05 43 BE 60                                       and     x, mask_pinnum
+  713  0053C  07B   21 F1 BF A0                                       mov     CTRA, x
+  716  00540  07C   00 F4 FF A0                                       mov     FRQA, #0
+  720  00544  07D   00 F9 BF A0                                       mov     PHSA, v8000_0000h
+  723  00548  07E   01 42 FE A0                                       mov     x, #1
+  724  0054C  07F   F8 43 BE 2C                                       shl     x, CTRA
+  727  00550  080   01 F1 BF 68                                       or      CTRA, ctra_NCO
+  734  00554  081   21 ED BF A0                                       mov     DIRA, x
+  737  00558  082   0A 00 7C 5C               init_spec_reset_ret     jmp     #main_endcmd
+  749  0055C  083   2E 0B FC 54                                       movd    item_ins_load, #dec_value
+  750  00560  084   11 0F BC A0                                       mov     item_ins_process, ins_call_dec ' Generate decimal number
+  751  00564  085   28 61 BE A0                                       mov     dec_numbits, item_numbytes
+  752  00568  086   03 60 FE 2C                                       shl     dec_numbits, #3         ' Dec loop counts bits: 8 per byte
+  753  0056C  087   29 5F BE A0                                       mov     dec_unusedbits, item_unusedbits
+  755  00570  088   05 00 7C 5C               init_outmode_dec_ret    jmp     #main_end_outmode_init
+  761  00574  089   2E 0B FC 54                                       movd    item_ins_load, #dec_value
+  762  00578  08A   12 0F BC A0                                       mov     item_ins_process, ins_call_sgd ' Generate decimal number
+  763  0057C  08B   28 61 BE A0                                       mov     dec_numbits, item_numbytes
+  764  00580  08C   03 60 FE 2C                                       shl     dec_numbits, #3         ' Dec loop counts bits: 8 per byte
+  765  00584  08D   29 5F BE A0                                       mov     dec_unusedbits, item_unusedbits
+  767  00588  08E   05 00 7C 5C               init_outmode_sgd_ret    jmp     #main_end_outmode_init
+  773  0058C  08F   3E 0B FC 54                                       movd    item_ins_load, #hex_value
+  774  00590  090   13 0F BC A0                                       mov     item_ins_process, ins_call_hex ' Generate hexadecimal
+  775  00594  091   28 81 BE A0                                       mov     hex_numdigits, item_numbytes
+  776  00598  092   01 80 FE 2C                                       shl     hex_numdigits, #1       ' 2 digits per byte
+  777  0059C  093   29 7F BE A0                                       mov     hex_unusedbits, item_unusedbits
+  779  005A0  094   05 00 7C 5C               init_outmode_hex_ret    jmp     #main_end_outmode_init
+  785  005A4  095   42 0B FC 54                                       movd    item_ins_load, #bin_value
+  786  005A8  096   14 0F BC A0                                       mov     item_ins_process, ins_call_bin ' Generate binary
+  787  005AC  097   28 89 BE A0                                       mov     bin_numdigits, item_numbytes
+  788  005B0  098   03 88 FE 2C                                       shl     bin_numdigits, #3       ' 8 digits per byte
+  789  005B4  099   29 87 BE A0                                       mov     bin_unusedbits, item_unusedbits
+  791  005B8  09A   05 00 7C 5C               init_outmode_bin_ret    jmp     #main_end_outmode_init
+  813  005BC  09B   20 56 7E 85                                       cmp     chr_char, #$20 wc       ' If value is below space
+  814  005C0  09C   2B FD 0D 85                             if_nc     cmp     v126, chr_char wc       ' ... or value is above 126
+  815  005C4  09D   2E 56 F2 A0                             if_c      mov     chr_char, #"."          ' ... Change value to period '.'
+  843  005C8  09E   00 57 FE 68                                       or      chr_char, #$100         ' Add in a stop bit
+  845  005CC  09F   F1 5B BE A0                                       mov     chr_time, CNT           ' Read the current count
+  846  005D0  0A0   09 5A FE 80                                       add     chr_time, #9            ' Value 9 ends next waitcnt immediately
+  848  005D4  0A1   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Never waits
+  849  005D8  0A2   2B F9 BF A0                                       mov     PHSA, chr_char          ' Bit 31 is 0: start bit
+  850  005DC  0A3   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  851  005E0  0A4   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 0
+  852  005E4  0A5   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  853  005E8  0A6   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 1
+  854  005EC  0A7   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  855  005F0  0A8   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 2
+  856  005F4  0A9   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  857  005F8  0AA   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 3
+  858  005FC  0AB   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  859  00600  0AC   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 4
+  860  00604  0AD   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  861  00608  0AE   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 5
+  862  0060C  0AF   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  863  00610  0B0   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 6
+  864  00614  0B1   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  865  00618  0B2   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 7
+  866  0061C  0B3   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Wait for next bit
+  867  00620  0B4   01 F8 FF 20                                       ror     PHSA, #1                ' Output original bit 8: stop bit
+  868  00624  0B5   2C 5B BE F8                                       waitcnt chr_time, chr_bittime   ' Ensure stop bit at least 1 bit time
+  872  00628  0B6   00 00 7C 5C                                       ret
+  904  0062C  0B7   2F 5D BE 2C                                       shl     dec_value, dec_unusedbits
+  908  00630  0B8   00 5D 3E 62                                       test    dec_value, v8000_0000h wz ' Z=1 if positive
+  909  00634  0B9   2D 56 D6 A0                             if_nz     mov     chr_char, #"-"          ' If negative, print "-"
+  910  00638  0BA   9E 6C D5 5C                             if_nz     call    #chr_send
+  911  0063C  0BB   2E 5D 96 A4                             if_nz     neg     dec_value, dec_value    ' Negate value
+  914  00640  0BC   BE 00 7C 5C                                       jmp     #dec_send_no_unused
+  950  00644  0BD   2F 5D BE 2C                                       shl     dec_value, dec_unusedbits
+  956  00648  0BE   34 81 FD 54                                       movd    dec_ins_cleardec, #dec_digitarray
+  958  0064C  0BF   31 67 BE A0                                       mov     dec_digitcount, dec_numdigits
+  961  00650  0C0   00 68 FE A0               dec_ins_cleardec        mov     dec_digitarray, #0
+  962  00654  0C1   FD 80 BD 80                                       add     dec_ins_cleardec, d1
+  963  00658  0C2   C0 66 FE E4                                       djnz    dec_digitcount, #dec_clearloop
+  966  0065C  0C3   30 65 BE A0                                       mov     dec_bitcount, dec_numbits
+  972  00660  0C4   34 8F FD 54                                       movd    dec_ins_cmp, #dec_digitarray
+  973  00664  0C5   34 91 FD 54                                       movd    dec_ins_add, #dec_digitarray
+  975  00668  0C6   31 67 BE A0                                       mov     dec_digitcount, dec_numdigits
+  978  0066C  0C7   05 68 7E 85               dec_ins_cmp             cmp     dec_digitarray, #5 wc
+  979  00670  0C8   03 68 CE 80               dec_ins_add   if_nc     add     dec_digitarray, #3
+  981  00674  0C9   FD 8E BD 80                                       add     dec_ins_cmp, d1
+  982  00678  0CA   FD 90 BD 80                                       add     dec_ins_add, d1
+  984  0067C  0CB   C7 66 FE E4                                       djnz    dec_digitcount, #dec_add3loop
+  986  00680  0CC   00 5D 3E 61                                       test    dec_value, v8000_0000h wc ' C=1 if bit=1
+  991  00684  0CD   34 A1 FD 54                                       movd    dec_ins_rcl, #dec_digitarray
+  992  00688  0CE   34 A3 FD 54                                       movd    dec_ins_cmpsub, #dec_digitarray
+  994  0068C  0CF   31 67 BE A0                                       mov     dec_digitcount, dec_numdigits
+  997  00690  0D0   01 68 FE 34               dec_ins_rcl             rcl     dec_digitarray, #1      ' Rotate C into digit
+  998  00694  0D1   10 68 FE E1               dec_ins_cmpsub          cmpsub  dec_digitarray, #$10 wc ' C = bit 4 (old bit 3), bit 4 cleared
+  999  00698  0D2   FD A0 BD 80                                       add     dec_ins_rcl, d1         ' Bump pointer for rcl instruction
+ 1000  0069C  0D3   FD A2 BD 80                                       add     dec_ins_cmpsub, d1      ' Bump pointer for cmpsub instruction
+ 1002  006A0  0D4   D0 66 FE E4                                       djnz    dec_digitcount, #dec_rotateloop
+ 1005  006A4  0D5   01 5C FE 2C                                       shl     dec_value, #1
+ 1006  006A8  0D6   C4 64 FE E4                                       djnz    dec_bitcount, #dec_shiftloop
+ 1013  006AC  0D7   33 43 FE A0                                       mov     x, #(dec_digitarray - 1)
+ 1014  006B0  0D8   31 43 BE 80                                       add     x, dec_numdigits
+ 1015  006B4  0D9   21 BB BD 54                                       movd    dec_ins_test, x
+ 1016  006B8  0DA   21 C5 BD 50                                       movs    dec_ins_mov, x
+ 1019  006BC  0DB   31 67 BE A0                                       mov     dec_digitcount, dec_numdigits
+ 1020  006C0  0DC   01 66 FE 84                                       sub     dec_digitcount, #1      ' Keep at least one digit
+ 1024  006C4  0DD   0F 68 7E 62               dec_ins_test            test    dec_digitarray, #$F wz  ' Z=1 if digit is zero
+ 1025  006C8  0DE   FD BA A9 84                             if_z      sub     dec_ins_test, d1        ' Trim one digit
+ 1026  006CC  0DF   01 C4 E9 84                             if_z      sub     dec_ins_mov, #1         ' Skip printing it
+ 1027  006D0  0E0   DD 66 EA E4                             if_z      djnz    dec_digitcount, #dec_trimloop
+ 1029  006D4  0E1   01 66 FE 80                                       add     dec_digitcount, #1      ' Get remaining digits to print
+ 1033  006D8  0E2   34 57 BE A0               dec_ins_mov             mov     chr_char, dec_digitarray ' Get digit
+ 1034  006DC  0E3   30 56 FE 80                                       add     chr_char, #"0"          ' Make ASCII
+ 1035  006E0  0E4   9E 6C FD 5C                                       call    #chr_send               ' Print it
+ 1037  006E4  0E5   01 C4 FD 84                                       sub     dec_ins_mov, #1         ' Next digit
+ 1038  006E8  0E6   E2 66 FE E4                                       djnz    dec_digitcount, #dec_printloop
+ 1042  006EC  0E7   00 00 7C 5C               dec_send_ret            ret
+ 1065  006F0  0E8   3F 7D BE 2C                                       shl     hex_value, hex_unusedbits
+ 1068  006F4  0E9   40 83 BE A0                                       mov     hex_count, hex_numdigits
+ 1072  006F8  0EA   3E 57 BE A0                                       mov     chr_char, hex_value
+ 1073  006FC  0EB   1C 56 FE 28                                       shr     chr_char, #28           ' Reduce to last 4 bits
+ 1074  00700  0EC   0A 56 FE E1                                       cmpsub  chr_char, #10 wc        ' C=0 for "0-9", 1 for "A-F"
+ 1075  00704  0ED   30 56 CE 80                             if_nc     add     chr_char, #"0"
+ 1076  00708  0EE   41 56 F2 80                             if_c      add     chr_char, #"A"
+ 1079  0070C  0EF   9E 6C FD 5C                                       call    #chr_send
+ 1082  00710  0F0   04 7C FE 2C                                       shl     hex_value, #4
+ 1083  00714  0F1   EA 82 FE E4                                       djnz    hex_count, #hex_loop
+ 1085  00718  0F2   00 00 7C 5C               hex_send_ret            ret
+ 1110  0071C  0F3   43 85 BE 2C                                       shl     bin_value, bin_unusedbits
+ 1113  00720  0F4   44 8B BE A0                                       mov     bin_count, bin_numdigits
+ 1117  00724  0F5   00 85 3E 61                                       test    bin_value, v8000_0000h wc ' C=1 if bit is 1
+ 1118  00728  0F6   30 56 CE A0                             if_nc     mov     chr_char, #"0"
+ 1119  0072C  0F7   31 56 F2 A0                             if_c      mov     chr_char, #"1"
+ 1122  00730  0F8   9E 6C FD 5C                                       call    #chr_send
+ 1125  00734  0F9   01 84 FE 2C                                       shl     bin_value, #1
+ 1126  00738  0FA   F5 8A FE E4                                       djnz    bin_count, #bin_loop
+ 1128  0073C  0FB   00 00 7C 5C               bin_send_ret            ret
+ 1135  00740  0FC   00 00 00 00               zero                    long    0
+ 1136  00744  0FD   00 02 00 00               d1                      long    (|< 9)
+ 1137  00748  0FE   7E 00 00 00               v126                    long    126
+ 1138  0074C  0FF   F0 FF 00 00               vFFF0h                  long    $FFF0
+ 1139  00750  100   00 00 00 80               v8000_0000h             long    $8000_0000
+ 1140  00754  101   00 00 00 10               ctra_NCO                long    (%00100 << 26)
+ 1144  00758  102   FF FF 00 00               mask_address            long    (|< (1 + sh_ADDRH    - sh_ADDR0))    - 1
+ 1145  0075C  103   FF 0F 00 00               mask_count              long    (|< (1 + sh_LENH     - sh_LEN0))     - 1
+ 1146  00760  104   FF FF 0F 00               mask_bittime            long    (|< (1 + sh_BITTIMEH - sh_BITTIME0)) - 1
+ 1147  00764  105   1F 00 00 00               mask_pinnum             long    (|< (1 + sh_PINH     - sh_PIN0))     - 1
+ 1148  00768  106   03 00 00 00               mask_inmode             long    (|< (1 + sh_INH      - sh_IN0))      - 1
+ 1149  0076C  107   03 00 00 00               mask_outmode            long    (|< (1 + sh_OUTH     - sh_OUT0))     - 1
+ 1152  00770  108   2A 43 BE 02               ins_rdbyte              rdbyte  x, item_address wz
+ 1153  00774  109   2A 43 BE 06               ins_rdword              rdword  x, item_address wz
+ 1154  00778  10A   2A 43 BE 0A               ins_rdlong              rdlong  x, item_address wz
+ 1155  0077C  10B   00 00 00 00               ins_nop                 nop
+ 1156  00780  10C   0A 00 68 5C               ins_ifjmpend  if_z      jmp     #main_endcmd
+ 1157  00784  10D   03 4E FE E4               ins_djnzitemloop        djnz    item_count, #item_loop_separator
+ 1158  00788  10E   03 00 7C 5C               ins_jmpitemloop         jmp     #item_loop_separator
+ 1159  0078C  10F   9E 6C FD 5C               ins_call_char           call    #chr_send
+ 1160  00790  110   9B 6C FD 5C               ins_call_filter         call    #chr_filter
+ 1161  00794  111   BD CE FD 5C               ins_call_dec            call    #dec_send
+ 1162  00798  112   B7 CE FD 5C               ins_call_sgd            call    #dec_send_signed
+ 1163  0079C  113   E8 E4 FD 5C               ins_call_hex            call    #hex_send
+ 1164  007A0  114   F3 F6 FD 5C               ins_call_bin            call    #bin_send
+ 1167  007A4  115   28 00 7C 5C               jmptab_inmode           jmp     #init_inmode_spec       ' in_SPEC: Chars, hexdump or reset
+ 1168  007A8  116   2A 00 7C 5C                                       jmp     #init_inmode_byte       ' in_BYTE: Byte values
+ 1169  007AC  117   2F 00 7C 5C                                       jmp     #init_inmode_word       ' in_WORD: Word values
+ 1170  007B0  118   34 00 7C 5C                                       jmp     #init_inmode_long       ' in_LONG: Long values
+ 1173  007B4  119   39 00 7C 5C               jmptab_outmode_spec     jmp     #init_spec_string       ' out_CHAR: Send data directly
+ 1174  007B8  11A   3D 00 7C 5C                                       jmp     #init_spec_filter       ' out_FILT: Send printable chars
+ 1175  007BC  11B   40 00 7C 5C                                       jmp     #init_spec_hexdump      ' out_DUMP: Hexdump
+ 1176  007C0  11C   74 00 7C 5C                                       jmp     #init_spec_reset        ' out_RSET: Reset tx pin, baud rate
+ 1179  007C4  11D   83 00 7C 5C               jmptab_outmode_b_w_l    jmp     #init_outmode_dec       ' out_DEC: Decimal
+ 1180  007C8  11E   89 00 7C 5C                                       jmp     #init_outmode_sgd       ' out_SGD: Signed decimal
+ 1181  007CC  11F   8F 00 7C 5C                                       jmp     #init_outmode_hex       ' out_HEX: Hexadecimal
+ 1182  007D0  120   95 00 7C 5C                                       jmp     #init_outmode_bin       ' out_BIN: Binary
+  247  007D4        01 05 02                    Stop
+  250  007D7        3B 30 00 00 00 64 38 17     cmd := mask_RSET | (par_txpin << sh_PIN0) | ((clkfreq / par_baudrate) << sh_BITTIME0)
+       007DF        E3 EA 35 C0 68 F6 35 E3
+       007E7        EA 45
+  252  007E9        34 C7 14 47 28 36 EC 42     if (cog := cognew(@main, @cmd) + 1)
+       007F1        80 0A 02
+  253  007F4        47 61                         result := @cmd
+       007F6        32                        (method return)
+  258  007F7        40 0A 04                    if cog
+  259  007FA        40 36 ED 21                   cogstop(cog - 1)
+       007FE        32                        (method return)
+  272  007FF        44 35 FC 0B 02 04 79        repeat until cmd == 0
+  274  00806        48 61                       result := benchmark
+       00808        32                        (method return)
+  286  00809        44 35 FC 0B 02 04 79        repeat until cmd == 0
+  289  00810        64 45                       cmd := par_cmd {implicit: constant((in_CHAR << sh_I0) | (out_CHAR << sh_Q0) | (0 << sh_LEN0)) | parm_cmd }
+       00812        32                        (method return)
+       00813        00                        (fill)
+
+---- symbols ----
+TYPE: CON_INT           VALUE: 00000408          NAME: _CLKMODE
+TYPE: CON_INT           VALUE: 004C4B40          NAME: _XINFREQ
+TYPE: METHOD            VALUE: 00000001          NAME: DEMO
+TYPE: METHOD            VALUE: 00000202          NAME: START
+TYPE: METHOD            VALUE: 00000003          NAME: STOP
+TYPE: METHOD            VALUE: 00000004          NAME: WAIT
+TYPE: METHOD            VALUE: 00000405          NAME: GETCMD
+TYPE: METHOD            VALUE: 00000206          NAME: GETRESETCMD
+TYPE: METHOD            VALUE: 00000107          NAME: STR
+TYPE: METHOD            VALUE: 00000108          NAME: TX
+TYPE: METHOD            VALUE: 00000209          NAME: DEC
+TYPE: METHOD            VALUE: 0000010A          NAME: DECBYTE
+TYPE: METHOD            VALUE: 0000010B          NAME: DECWORD
+TYPE: METHOD            VALUE: 0000010C          NAME: DECLONG
+TYPE: METHOD            VALUE: 0000020D          NAME: SIGNEDDEC
+TYPE: METHOD            VALUE: 0000010E          NAME: SIGNEDDECBYTE
+TYPE: METHOD            VALUE: 0000010F          NAME: SIGNEDDECWORD
+TYPE: METHOD            VALUE: 00000110          NAME: SIGNEDDECLONG
+TYPE: METHOD            VALUE: 00000211          NAME: HEX
+TYPE: METHOD            VALUE: 00000112          NAME: HEXBYTE
+TYPE: METHOD            VALUE: 00000113          NAME: HEXWORD
+TYPE: METHOD            VALUE: 00000114          NAME: HEXLONG
+TYPE: METHOD            VALUE: 00000215          NAME: BIN
+TYPE: METHOD            VALUE: 00000116          NAME: BINBYTE
+TYPE: METHOD            VALUE: 00000117          NAME: BINWORD
+TYPE: METHOD            VALUE: 00000118          NAME: BINLONG
+TYPE: OBJ               VALUE: 00000019          NAME: TXX
+TYPE: OBJ_CON_INT       VALUE: 00000408          NAME: _CLKMODE
+TYPE: OBJ_CON_INT       VALUE: 004C4B40          NAME: _XINFREQ
+TYPE: OBJ_CON_INT       VALUE: 00000000          NAME: SH_ADDR0
+TYPE: OBJ_CON_INT       VALUE: 00000001          NAME: SH_ADDR1
+TYPE: OBJ_CON_INT       VALUE: 00000002          NAME: SH_ADDR2
+TYPE: OBJ_CON_INT       VALUE: 00000003          NAME: SH_ADDR3
+TYPE: OBJ_CON_INT       VALUE: 00000004          NAME: SH_ADDR4
+TYPE: OBJ_CON_INT       VALUE: 00000005          NAME: SH_ADDR5
+TYPE: OBJ_CON_INT       VALUE: 00000006          NAME: SH_ADDR6
+TYPE: OBJ_CON_INT       VALUE: 00000007          NAME: SH_ADDR7
+TYPE: OBJ_CON_INT       VALUE: 00000008          NAME: SH_ADDR8
+TYPE: OBJ_CON_INT       VALUE: 00000009          NAME: SH_ADDR9
+TYPE: OBJ_CON_INT       VALUE: 0000000A          NAME: SH_ADDR10
+TYPE: OBJ_CON_INT       VALUE: 0000000B          NAME: SH_ADDR11
+TYPE: OBJ_CON_INT       VALUE: 0000000C          NAME: SH_ADDR12
+TYPE: OBJ_CON_INT       VALUE: 0000000D          NAME: SH_ADDR13
+TYPE: OBJ_CON_INT       VALUE: 0000000E          NAME: SH_ADDR14
+TYPE: OBJ_CON_INT       VALUE: 0000000F          NAME: SH_ADDRH
+TYPE: OBJ_CON_INT       VALUE: 00000010          NAME: SH_LEN0
+TYPE: OBJ_CON_INT       VALUE: 00000011          NAME: SH_LEN1
+TYPE: OBJ_CON_INT       VALUE: 00000012          NAME: SH_LEN2
+TYPE: OBJ_CON_INT       VALUE: 00000013          NAME: SH_LEN3
+TYPE: OBJ_CON_INT       VALUE: 00000014          NAME: SH_LEN4
+TYPE: OBJ_CON_INT       VALUE: 00000015          NAME: SH_LEN5
+TYPE: OBJ_CON_INT       VALUE: 00000016          NAME: SH_LEN6
+TYPE: OBJ_CON_INT       VALUE: 00000017          NAME: SH_LEN7
+TYPE: OBJ_CON_INT       VALUE: 00000018          NAME: SH_LEN8
+TYPE: OBJ_CON_INT       VALUE: 00000019          NAME: SH_LEN9
+TYPE: OBJ_CON_INT       VALUE: 0000001A          NAME: SH_LEN10
+TYPE: OBJ_CON_INT       VALUE: 0000001B          NAME: SH_LENH
+TYPE: OBJ_CON_INT       VALUE: 0000001C          NAME: SH_OUT0
+TYPE: OBJ_CON_INT       VALUE: 0000001D          NAME: SH_OUTH
+TYPE: OBJ_CON_INT       VALUE: 0000001E          NAME: SH_IN0
+TYPE: OBJ_CON_INT       VALUE: 0000001F          NAME: SH_INH
+TYPE: OBJ_CON_INT       VALUE: 00000000          NAME: SH_BITTIME0
+TYPE: OBJ_CON_INT       VALUE: 00000001          NAME: SH_BITTIME1
+TYPE: OBJ_CON_INT       VALUE: 00000002          NAME: SH_BITTIME2
+TYPE: OBJ_CON_INT       VALUE: 00000003          NAME: SH_BITTIME3
+TYPE: OBJ_CON_INT       VALUE: 00000004          NAME: SH_BITTIME4
+TYPE: OBJ_CON_INT       VALUE: 00000005          NAME: SH_BITTIME5
+TYPE: OBJ_CON_INT       VALUE: 00000006          NAME: SH_BITTIME6
+TYPE: OBJ_CON_INT       VALUE: 00000007          NAME: SH_BITTIME7
+TYPE: OBJ_CON_INT       VALUE: 00000008          NAME: SH_BITTIME8
+TYPE: OBJ_CON_INT       VALUE: 00000009          NAME: SH_BITTIME9
+TYPE: OBJ_CON_INT       VALUE: 0000000A          NAME: SH_BITTIME10
+TYPE: OBJ_CON_INT       VALUE: 0000000B          NAME: SH_BITTIME11
+TYPE: OBJ_CON_INT       VALUE: 0000000C          NAME: SH_BITTIME12
+TYPE: OBJ_CON_INT       VALUE: 0000000D          NAME: SH_BITTIME13
+TYPE: OBJ_CON_INT       VALUE: 0000000E          NAME: SH_BITTIME14
+TYPE: OBJ_CON_INT       VALUE: 0000000F          NAME: SH_BITTIME15
+TYPE: OBJ_CON_INT       VALUE: 00000010          NAME: SH_BITTIME16
+TYPE: OBJ_CON_INT       VALUE: 00000011          NAME: SH_BITTIME17
+TYPE: OBJ_CON_INT       VALUE: 00000012          NAME: SH_BITTIME18
+TYPE: OBJ_CON_INT       VALUE: 00000013          NAME: SH_BITTIMEH
+TYPE: OBJ_CON_INT       VALUE: 00000014          NAME: SH_RESERVED20
+TYPE: OBJ_CON_INT       VALUE: 00000015          NAME: SH_RESERVED21
+TYPE: OBJ_CON_INT       VALUE: 00000016          NAME: SH_RESERVED22
+TYPE: OBJ_CON_INT       VALUE: 00000017          NAME: SH_PIN0
+TYPE: OBJ_CON_INT       VALUE: 00000018          NAME: SH_PIN1
+TYPE: OBJ_CON_INT       VALUE: 00000019          NAME: SH_PIN2
+TYPE: OBJ_CON_INT       VALUE: 0000001A          NAME: SH_PIN3
+TYPE: OBJ_CON_INT       VALUE: 0000001B          NAME: SH_PINH
+TYPE: OBJ_CON_INT       VALUE: 0000001C          NAME: SH_RESET28
+TYPE: OBJ_CON_INT       VALUE: 0000001D          NAME: SH_RESET29
+TYPE: OBJ_CON_INT       VALUE: 0000001E          NAME: SH_RESET30
+TYPE: OBJ_CON_INT       VALUE: 0000001F          NAME: SH_RESET31
+TYPE: OBJ_CON_INT       VALUE: 00000000          NAME: IN_SPEC
+TYPE: OBJ_CON_INT       VALUE: 00000001          NAME: IN_BYTE
+TYPE: OBJ_CON_INT       VALUE: 00000002          NAME: IN_WORD
+TYPE: OBJ_CON_INT       VALUE: 00000003          NAME: IN_LONG
+TYPE: OBJ_CON_INT       VALUE: 00000000          NAME: OUT_DEC
+TYPE: OBJ_CON_INT       VALUE: 00000001          NAME: OUT_SGD
+TYPE: OBJ_CON_INT       VALUE: 00000002          NAME: OUT_HEX
+TYPE: OBJ_CON_INT       VALUE: 00000003          NAME: OUT_BIN
+TYPE: OBJ_CON_INT       VALUE: 00000000          NAME: OUT_CHAR
+TYPE: OBJ_CON_INT       VALUE: 00000001          NAME: OUT_FILT
+TYPE: OBJ_CON_INT       VALUE: 00000002          NAME: OUT_DUMP
+TYPE: OBJ_CON_INT       VALUE: 00000003          NAME: OUT_RSET
+TYPE: OBJ_CON_INT       VALUE: 00000000          NAME: MASK_ZEROTERM
+TYPE: OBJ_CON_INT       VALUE: 00010000          NAME: MASK_SINGLE
+TYPE: OBJ_CON_INT       VALUE: 40000000          NAME: MASK_BYTE_DEC
+TYPE: OBJ_CON_INT       VALUE: 50000000          NAME: MASK_BYTE_SGD
+TYPE: OBJ_CON_INT       VALUE: 60000000          NAME: MASK_BYTE_HEX
+TYPE: OBJ_CON_INT       VALUE: 70000000          NAME: MASK_BYTE_BIN
+TYPE: OBJ_CON_INT       VALUE: 80000000          NAME: MASK_WORD_DEC
+TYPE: OBJ_CON_INT       VALUE: 90000000          NAME: MASK_WORD_SGD
+TYPE: OBJ_CON_INT       VALUE: A0000000          NAME: MASK_WORD_HEX
+TYPE: OBJ_CON_INT       VALUE: B0000000          NAME: MASK_WORD_BIN
+TYPE: OBJ_CON_INT       VALUE: C0000000          NAME: MASK_LONG_DEC
+TYPE: OBJ_CON_INT       VALUE: D0000000          NAME: MASK_LONG_SGD
+TYPE: OBJ_CON_INT       VALUE: E0000000          NAME: MASK_LONG_HEX
+TYPE: OBJ_CON_INT       VALUE: F0000000          NAME: MASK_LONG_BIN
+TYPE: OBJ_CON_INT       VALUE: 00000000          NAME: MASK_CHAR
+TYPE: OBJ_CON_INT       VALUE: 10000000          NAME: MASK_FILT
+TYPE: OBJ_CON_INT       VALUE: 20000000          NAME: MASK_DUMP
+TYPE: OBJ_CON_INT       VALUE: 30000000          NAME: MASK_RSET
+TYPE: OBJ_PUB           VALUE: 00000201          NAME: START
+TYPE: OBJ_PUB           VALUE: 00000002          NAME: STOP
+TYPE: OBJ_PUB           VALUE: 00000003          NAME: WAIT
+TYPE: OBJ_PUB           VALUE: 00000104          NAME: STR
+TYPE: VAR_LONG          VALUE: 00000000          NAME: VALUE
+TYPE: VAR_LONG          VALUE: 00000004          NAME: PCMD
+TYPE: LOC_LONG          VALUE: 00000004          NAME: N
+TYPE: LOC_LONG          VALUE: 00000008          NAME: I
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: J
+TYPE: LOC_LONG          VALUE: 00000010          NAME: K
+TYPE: LOC_LONG          VALUE: 00000014          NAME: D
+TYPE: LOC_LONG          VALUE: 00000018          NAME: ZERO
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_TXPIN
+TYPE: LOC_LONG          VALUE: 00000008          NAME: PAR_BAUDRATE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_INMODE
+TYPE: LOC_LONG          VALUE: 00000008          NAME: PAR_OUTMODE
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: PAR_LEN
+TYPE: LOC_LONG          VALUE: 00000010          NAME: PAR_ADDRESS
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_TXPIN
+TYPE: LOC_LONG          VALUE: 00000008          NAME: PAR_BAUDRATE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PARM_CMD
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_CHAR
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000008          NAME: PAR_INMODE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000008          NAME: PAR_INMODE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000008          NAME: PAR_INMODE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000008          NAME: PAR_INMODE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE
+TYPE: LOC_LONG          VALUE: 00000004          NAME: PAR_VALUE

@@ -15,7 +15,8 @@
 //
 // Layout is how the distiller reads and rewrites those tables. Its words are
 // 16 bits, as OpenSpin's are: an offset written into one keeps only its low
-// 16 bits.
+// 16 bits. Objects reads the tables of every object of an image, and
+// Structure the parts of them a line table holds as no line's.
 package objlayout
 
 import (
@@ -23,6 +24,7 @@ import (
 	"errors"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 )
 
 // ErrTruncated is an image that ends inside an object's tables.
@@ -70,4 +72,72 @@ func (Layout) SetSubOffset(img []byte, offset, i, rel int) {
 // entry is where the entry of child instance i of the object at offset starts.
 func entry(img []byte, offset, i int) int {
 	return offset + (int(img[offset+2])+i)*4
+}
+
+// Object is the tables of one object of a linked image.
+type Object struct {
+	// Offset is where the object starts in the image, and Size the length of
+	// its own bytes, which its first word gives.
+	Offset, Size int
+	// Methods are where the code of each of its methods starts, relative to
+	// the object, in the order of its method table.
+	Methods []int
+}
+
+// Objects reads the tables of the object at offset 0 of a linked image and of
+// every object its tables of child instances reach, each read once however
+// many instances name it, in the order they are reached.
+func Objects(img []byte) ([]Object, error) {
+	var l Layout
+	var out []Object
+	seen := map[int]bool{}
+	queue := []int{0}
+	for len(queue) > 0 {
+		at := queue[0]
+		queue = queue[1:]
+		if seen[at] {
+			continue
+		}
+		seen[at] = true
+		o, err := l.Object(img, at)
+		if err != nil {
+			return nil, err
+		}
+		obj := Object{Offset: at, Size: o.Span}
+		for i := 1; i < int(img[at+2]); i++ {
+			if at+4*i+4 > len(img) {
+				return nil, ErrTruncated
+			}
+			obj.Methods = append(obj.Methods, int(binary.LittleEndian.Uint16(img[at+4*i:])))
+		}
+		out = append(out, obj)
+		for i := range o.Subs {
+			rel, err := l.SubOffset(img, at, i)
+			if err != nil {
+				return nil, err
+			}
+			queue = append(queue, at+rel)
+		}
+	}
+	return out, nil
+}
+
+// Structure returns the parts of a linked image's objects that no source line
+// writes and the image's own tables place: the first long of each object
+// Objects reads.
+func Structure(img []byte) ([]linetable.Record, error) {
+	objs, err := Objects(img)
+	if err != nil {
+		return nil, err
+	}
+	return FirstLongs(objs), nil
+}
+
+// FirstLongs returns the first long of each of objs, as a record of no line.
+func FirstLongs(objs []Object) []linetable.Record {
+	out := make([]linetable.Record, len(objs))
+	for i, o := range objs {
+		out[i] = linetable.Record{Kind: linetable.FirstLong, Offset: o.Offset, Size: 4, Cog: linetable.NoCog}
+	}
+	return out
 }

@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objlayout"
@@ -261,6 +262,33 @@ func TestFileDataOfTheParentLoadsAfterTheChildren(t *testing.T) {
 	}
 	if file, _ := b.where(); file != "child.spin2" {
 		t.Errorf("error %v in %s, want the child's, in child.spin2", b.err, file)
+	}
+}
+
+// A line of an #include file that the preprocessor changed reads, through an
+// annotation given no document finder, as it was written in its file, and not
+// as the preprocessor passed it on or as the comment it keeps of the original.
+func TestAnnotationTextOfAChangedIncludeLine(t *testing.T) {
+	res := mustCompile(t, files{
+		"top.spin2": "#include \"inc.spin2\"\nPUB main()\n  go()\n",
+		"inc.spin2": "#define K 7\nPUB go() | a\n  a := K\n",
+	}, "top.spin2", func(o *compile.Options) { o.Lines = true })
+	if res.Lines == nil {
+		t.Fatal("no line table")
+	}
+	top := res.Lines.Sources[0].ID
+	inc := -1
+	for _, r := range res.Lines.Records {
+		if r.Kind == linetable.Source && r.File != top && r.Line == 3 {
+			inc = r.File
+		}
+	}
+	if inc < 0 {
+		t.Fatalf("no record of line 3 of the include:\n%v", res.Lines.Records)
+	}
+	a := res.Annotation(nil)
+	if got, ok := a.Text(inc, 3); !ok || got != "  a := K" {
+		t.Errorf("Text(%d, 3) = %q, %v; want %q", inc, got, ok, "  a := K")
 	}
 }
 

@@ -1,0 +1,26 @@
+Spin2_v41   CLKMODE $01000BFB   CLKFREQ 240_000_000   XINFREQ 20_000_000   Hub bytes 44
+
+==== blink_pasm.spin2  (image #1, hub $00040-$0006B) ====
+ line  hub    cog   bytes                     source
+   19  00040  000   05 80 80 FF 00 F0 67 FD           asmclk
+       00048  002   86 01 80 FF 1F 80 66 FD
+       00050  004   05 80 80 FF 00 F6 67 FD
+   20  00058  006   59 F0 64 FD                       drvh    #LED_PINS
+   22  0005C  007   4E F0 64 FD                       outrnd  #LED_PINS
+   23  00060  008   1F 14 60 FD                       waitx   timeVal
+   24  00064  009   F4 FF 9F FD                       jmp     #entry
+   26  00068  00A   00 36 6E 01               timeVal      LONG    MS_001 * 100
+
+---- symbols ----
+TYPE: CON_INT           VALUE: 0E4E1C00          NAME: CLK_FREQ
+TYPE: CON_INT           VALUE: 0E4E1C00          NAME: _CLKFREQ
+TYPE: CON_INT           VALUE: 0003A980          NAME: MS_001
+TYPE: CON_INT           VALUE: 000000F0          NAME: US_001
+TYPE: CON_INT           VALUE: 0001C200          NAME: BR_TERM
+TYPE: CON_INT           VALUE: 00000078          NAME: LED_PINS
+TYPE: CON_INT           VALUE: 00000038          NAME: LED_PIN0
+TYPE: CON_INT           VALUE: 00000039          NAME: LED_PIN1
+TYPE: CON_INT           VALUE: 01000BFB          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 0E4E1C00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 0070001C          NAME: ENTRY
+TYPE: DAT_LONG          VALUE: 00A00028          NAME: TIMEVAL

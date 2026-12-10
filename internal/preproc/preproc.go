@@ -201,6 +201,7 @@ func (r *run) document(f source.Found, lines []string, name, includedAt string) 
 			return nil, r.unreadable(d, err)
 		}
 	}
+	d.Written = lines
 	p := newPass(r, d, lines, top)
 	if err := p.preprocess(); err != nil {
 		return nil, err

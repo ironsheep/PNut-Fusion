@@ -102,6 +102,7 @@ func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int
 		EepromSize:   int(cfg.EepromSize),
 		DatOnly:      cfg.DatOnly,
 		Doc:          cfg.Doc,
+		Lines:        env.InspectP1 != nil,
 	}
 	noImage := cfg.Tree || cfg.FileList || cfg.Symbols
 	if (!cfg.Quiet || cfg.Tree) && (!cfg.Unused || !noImage) {
@@ -136,6 +137,9 @@ func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int
 			out("\n")
 		}
 		return 1
+	}
+	if env.InspectP1 != nil {
+		env.InspectP1(res)
 	}
 	if !cfg.Quiet {
 		out("Done.\n")

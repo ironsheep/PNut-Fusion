@@ -54,8 +54,10 @@ func p1Argv(runner Runner, run p1corpus.Run) ([]string, error) {
 // corpus's REFERENCE names and is sent every run. PNut-Fusion's binary must
 // report the version the build stamped into it and is sent the runs whose area
 // is in P1EnabledAreas and whose class is in P1EnabledClasses, each with
-// --openspin first; the others are counted as held back. The same runs are
-// then sent again on the unified command line (runP1Unified). With p1CompilerEnv
+// --openspin first; the others are counted as held back. Each run it is sent
+// has its line-table leg (checkLines), whose summary is printed at the end.
+// The same runs are then sent again on the unified command line
+// (runP1Unified). With p1CompilerEnv
 // unset and PNUT_FUSION_REGRESS set, the in-process compiler is judged the
 // same way.
 func TestP1(t *testing.T) {
@@ -72,11 +74,19 @@ func TestP1(t *testing.T) {
 		runP1(t, runner, root, P1Suites, p1Full, os.Stdout)
 		return
 	}
-	if _, inProcess := runner.(InProcess); !inProcess {
+	// The unified leg reads no line table, so the in-process compiler runs it
+	// as the command runs.
+	unified := runner
+	if p, inProcess := runner.(InProcess); inProcess {
+		p.Bare = true
+		unified = p
+	} else {
 		requireOwnVersion(t, runner)
 	}
-	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), os.Stdout)
-	runP1Unified(t, runner, root, P1Suites, enabledP1Gate(), os.Stdout)
+	var lines lineLeg
+	t.Cleanup(func() { fmt.Print(lines.report(TargetP1.Name, "runs")) })
+	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), &lines, os.Stdout)
+	runP1Unified(t, unified, root, P1Suites, enabledP1Gate(), os.Stdout)
 }
 
 // p1Compiler returns the compiler TestP1 judges: the one p1CompilerEnv names,
@@ -155,14 +165,15 @@ func externalFromEnv(getenv func(string) string, name, what, notSet string) (too
 // and which they are.
 func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, w io.Writer) {
 	t.Helper()
-	runP1Gated(t, runner, root, suites, mode, nil, w)
+	runP1Gated(t, runner, root, suites, mode, nil, nil, w)
 }
 
 // runP1Gated is runP1 for the runs gate admits: a leg whose area or class is
 // not listed is not a subtest, and is counted; when all the suites are done,
 // w gets how many runs executed and how many each unlisted class held back. A
-// nil gate admits every run and prints no count.
-func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, gate *p1Gate, w io.Writer) {
+// nil gate admits every run and prints no count. Each run it judges also has
+// its line-table leg (checkLines), counted in lines; a nil lines runs no leg.
+func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, gate *p1Gate, lines *lineLeg, w io.Writer) {
 	t.Helper()
 	tally := &p1Tally{}
 	if gate != nil {
@@ -192,7 +203,7 @@ func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode
 					for _, leg := range legs {
 						t.Run(leg.run.ID(), func(t *testing.T) {
 							t.Parallel()
-							for _, problem := range leg.judge(t, runner) {
+							for _, problem := range leg.judge(t, runner, lines) {
 								t.Error(problem)
 							}
 						})
@@ -251,8 +262,10 @@ func isAre(n int) string {
 }
 
 // judge stages the leg in a folder of t's, runs it with runner and returns
-// its differences from its goldens, each naming the case and the golden.
-func (l p1Leg) judge(t testing.TB, runner Runner) []string {
+// its differences from its goldens, each naming the case and the golden. When
+// lines is not nil, it then runs the run's line-table leg (checkLines),
+// counted in lines.
+func (l p1Leg) judge(t testing.TB, runner Runner, lines *lineLeg) []string {
 	t.Helper()
 	j := &p1Judgement{leg: l, runner: runner}
 	names, err := p1run.NamesOf(l.run, l.kind)
@@ -276,9 +289,12 @@ func (l p1Leg) judge(t testing.TB, runner Runner) []string {
 	}
 	if l.mode == p1OutcomeAndBinary {
 		j.compareOutcome()
-		return j.problems
+	} else {
+		j.compare()
 	}
-	j.compare()
+	if lines != nil {
+		j.checkLines(lines)
+	}
 	return j.problems
 }
 

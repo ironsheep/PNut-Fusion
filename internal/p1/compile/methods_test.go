@@ -107,8 +107,9 @@ func unhex(t *testing.T, s string) []byte {
 // checkObject checks c's image after the object's first long against the
 // object golden holds, after its 16-byte header, which ends at the size its
 // first word gives, and checks that the line table accounts for every byte
-// after the method table: the records' bytes, read from the golden, are the
-// image's, and each method's return is the one byte 0x32.
+// after the first long, which this compile leaves unwritten: the records'
+// bytes, read from the golden, are the image's, and each method's return is
+// the one byte 0x32.
 func checkObject(t *testing.T, c *compiled, golden []byte) {
 	t.Helper()
 	img := c.o.Image.Bytes()
@@ -124,19 +125,19 @@ func checkObject(t *testing.T, c *compiled, golden []byte) {
 		}
 		t.Fatalf("image differs from offset $%X\n got % X\nwant % X", i, img[i:min(i+24, len(img))], object[i:min(i+24, len(img))])
 	}
-	tables := 4 + 4*len(c.o.Methods)
+	const first = 4
 	recs := c.lines.Records()
 	var structure []linetable.Record
 	for i := range recs {
-		recs[i].Offset -= tables
+		recs[i].Offset -= first
 		if recs[i].Kind == linetable.MethodReturn {
 			structure = append(structure, recs[i])
-			if recs[i].Size != 1 || img[tables+recs[i].Offset] != 0x32 {
+			if recs[i].Size != 1 || img[first+recs[i].Offset] != 0x32 {
 				t.Errorf("%s is not a return", recs[i])
 			}
 		}
 	}
-	if err := linetable.Check(recs, img[tables:], golden, goldenObject+tables, lineExists(c.f), structure); err != nil {
+	if err := linetable.Check(recs, img[first:], golden, goldenObject+first, lineExists(c.f), structure); err != nil {
 		t.Errorf("line table: %v", err)
 	}
 }
@@ -332,7 +333,9 @@ var thirdPass = "PUB main | x\n  if x\n    x := 1\n  else\n" + strings.Repeat(" 
 
 // The bytes of thirdPass are OpenSpin 1.00.81's: the IF block took four
 // passes, and its final jumps are each one byte. The line table holds the
-// IF's line, its body's, the ELSE's and each line of the ELSE's body.
+// method's entry in the method table, as the PUB's line, then the IF's line,
+// its body's, the ELSE's and each line of the ELSE's body, each from the pass
+// the image keeps.
 func TestThirdPass(t *testing.T) {
 	c := mustCompileSpin(t, thirdPass, nil)
 	// OpenSpin 1.00.81 (dist/ref/openspin) compiles thirdPass to a 96-byte
@@ -351,7 +354,7 @@ func TestThirdPass(t *testing.T) {
 	rec := func(line, at, size int) linetable.Record {
 		return linetable.Record{File: 1, Line: line, Offset: at, Size: size, Cog: linetable.NoCog}
 	}
-	wantRecs := []linetable.Record{rec(2, 8, 3), rec(3, 11, 2), rec(4, 13, 2)}
+	wantRecs := []linetable.Record{rec(1, 4, 4), rec(2, 8, 3), rec(3, 11, 2), rec(4, 13, 2)}
 	for i := range 31 {
 		wantRecs = append(wantRecs, rec(5+i, 15+2*i, 2))
 	}

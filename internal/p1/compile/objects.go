@@ -6,6 +6,7 @@ import (
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
@@ -116,7 +117,10 @@ func (o *Object) objBlock(r *reader) *token.Error {
 		case tok.Type != symbols.Undefined:
 			return r.fail(errtext.ExpectedUniqueObjectName)
 		}
-		if err := o.objLine(r, tok.Name); err != nil {
+		o.beginLine(tok.Pos.Line)
+		err = o.objLine(r, tok.Name)
+		o.Image.endOther()
+		if err != nil {
 			return err
 		}
 	}
@@ -254,6 +258,7 @@ func (o *Object) badObject(i int) *token.Error {
 // offset of the instance's variables, which follow the object's own, each
 // instance after the one before (OpenSpin d1991aa
 // PropellerCompiler.cpp:1449-1542). Every word keeps 16 bits. It sets VarSize.
+// The records of each child's line table (ChildLines) go with its program.
 //
 // The object's first long is the word of its own length, the index, in longs,
 // of its object table, and the count of its entries.
@@ -266,11 +271,13 @@ func (o *Object) LinkChildren() *token.Error {
 		return o.atEnd(errtext.TooMuchVariableSpace)
 	}
 	if !o.Options.DatOnly {
+		o.Image.beginOther(linetable.Fill)
 		for o.Image.Len()&3 != 0 {
 			if err := o.Image.put(0); err != nil {
 				return o.atEnd(errtext.ObjectTooBig)
 			}
 		}
+		o.Image.endOther()
 	}
 	o.Image.setWord(0, uint16(o.Image.Len()))
 	o.Image.set(2, byte(o.objStart>>2))
@@ -282,6 +289,9 @@ func (o *Object) LinkChildren() *token.Error {
 			if err := o.Image.put(b); err != nil {
 				return o.atEnd(errtext.ObjectTooBig)
 			}
+		}
+		if i < len(o.ChildLines) {
+			o.Image.place(o.ChildLines[i], at[i], len(c.Program))
 		}
 	}
 	for k := range o.objCount {

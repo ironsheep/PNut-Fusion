@@ -96,6 +96,28 @@ func TestMoved(t *testing.T) {
 	}
 }
 
+// A cog address of -1, which a P1 ORG with a negative operand gives a line, is
+// a cog address and not NoCog: a part of its record that a move splits off,
+// and a span taken from inside it, advance it as they advance any other.
+func TestCogAddressMinusOneIsACogAddress(t *testing.T) {
+	var tab Table
+	tab.Begin(1, 1, 0)
+	tab.End(4, -1)
+	rec := Record{File: 1, Line: 1, Offset: 0, Size: 4, Cog: -1}
+	if got := tab.Records(); !slices.Equal(got, []Record{rec}) {
+		t.Fatalf("records %v, want %v", got, rec)
+	}
+	moves := []distill.Move{{From: 0, To: 0, Size: 2}, {From: 2, To: 8, Size: 2}}
+	want := []Record{{File: 1, Line: 1, Offset: 0, Size: 2, Cog: -1}, {File: 1, Line: 1, Offset: 8, Size: 2, Cog: 1}}
+	if got := Moved([]Record{rec}, moves); !slices.Equal(got, want) {
+		t.Errorf("moved\n%v\nwant\n%v", got, want)
+	}
+	span := tab.Since(1)
+	if len(span.Records) != 1 || span.Records[0].Cog != 0 {
+		t.Errorf("span from the second byte %+v, want its cog address 0", span.Records)
+	}
+}
+
 func TestCheck(t *testing.T) {
 	object := []byte{1, 2, 3, 4, 5, 0, 0, 0, 9, 8, 7, 6}
 	loaded := append([]byte{0xEE, 0xEE}, object...)
@@ -117,6 +139,7 @@ func TestCheck(t *testing.T) {
 		{"the last record omitted", full[:3], loaded, anyLine, structure, "bytes $00008-$0000B are in no record"},
 		{"records that overlap", append(slices.Clone(full), src(4, 3, 2)), loaded, anyLine, structure, "overlaps"},
 		{"a record past the end", append(slices.Clone(full), src(4, 12, 1)), loaded, anyLine, structure, "past the end"},
+		{"a record before the image", append([]Record{src(4, -1, 1)}, full...), loaded, anyLine, structure, "starts before the image"},
 		{"fill that is not zero", []Record{full[0], {Kind: Fill, Offset: 4, Size: 4}, end}, loaded, anyLine, structure, "not alignment fill"},
 		{"a line no document has", full, loaded, func(_, line int) bool { return line != 2 }, structure, "names a line no document has"},
 		{"bytes not where the hub address is", full, object, anyLine, structure, "does not hold the image's bytes"},

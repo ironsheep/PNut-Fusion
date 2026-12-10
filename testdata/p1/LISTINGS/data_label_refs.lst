@@ -1,0 +1,26 @@
+Spin1   CLKMODE $00000000   CLKFREQ 12_000_000   OBJ bytes 74   VAR bytes 0
+
+==== top.spin  (image #1, hub $00010-$0004F) ====
+ line  hub    cog   bytes                     source
+       00010        40 00 02 00               (first long)
+    1  00014        3C 00 00 00               PUB main
+    6  00018  000   00 00 00 00               a       long    0
+    7  0001C  001   0C 00 00 00 38 00 00 00   b       long    lab, @lab, lab + 1, $
+       00024  003   0D 00 00 00 04 00 00 00
+    8  0002C  005   00 00 C0 3F 00 00 80 40   c       long    1.5, 2.0 * 2.0
+    9  00034  007   0C 00 0C 00                       word    lab[2]
+   10  00038  008   61 62 00 00 00 01 02              byte    "ab", 0[3], 1, 2
+   11  0003F  009   00 0B 00 00 00                    long    fwd
+   12  00044  00B   00 00 00 00               fwd     long    0
+   13  00048  00C   05 00 00 00               lab     long    5
+    2  0004C        32                          return
+       0004D        32                        (method return)
+       0004E        00 00                     (fill)
+
+---- symbols ----
+TYPE: METHOD            VALUE: 00000001          NAME: MAIN
+TYPE: DAT_LONG          VALUE: 00000008          NAME: A
+TYPE: DAT_LONG          VALUE: 0000000C          NAME: B
+TYPE: DAT_LONG          VALUE: 0000001C          NAME: C
+TYPE: DAT_LONG          VALUE: 00000034          NAME: FWD
+TYPE: DAT_LONG          VALUE: 00000038          NAME: LAB

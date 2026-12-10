@@ -105,7 +105,8 @@ func Image(layout Layout, img []byte, opts Options) ([]byte, int, error) {
 
 // Distill is Image, and returns, in place of the bytes saved, where each of
 // the objects it kept moved to; the bytes of an object it removed are in no
-// move.
+// move. When offsets wrap, the bytes of an object that a later one was laid
+// over, or that lie past the end of the image it returns, are in no move.
 func Distill(layout Layout, img []byte, opts Options) ([]byte, []Move, error) {
 	d := &distiller{layout: layout, opts: opts, work: append([]byte(nil), img...)}
 	if _, err := d.build(0, 0, 1); err != nil {
@@ -125,7 +126,41 @@ func Distill(layout Layout, img []byte, opts Options) ([]byte, []Move, error) {
 	if err := d.reconnect(buf, 0, seen); err != nil {
 		return nil, nil, err
 	}
-	return buf[:end], d.moves, nil
+	moves := d.moves
+	if opts.OffsetWrap != 0 {
+		moves = kept(moves, end)
+	}
+	return buf[:end], moves, nil
+}
+
+// kept returns the parts of moves whose bytes the image of end bytes holds,
+// when offsets wrap: a move laid later over an earlier one's bytes takes them,
+// and the image ends at end, so the part of a move that a later move covers,
+// or that lies at or past end, is not kept.
+func kept(moves []Move, end int) []Move {
+	var out []Move
+	for i, m := range moves {
+		parts := cut([]Move{m}, end, max(end, m.To+m.Size))
+		for _, later := range moves[i+1:] {
+			parts = cut(parts, later.To, later.To+later.Size)
+		}
+		out = append(out, parts...)
+	}
+	return out
+}
+
+// cut returns the parts of moves whose destination lies outside [lo, hi).
+func cut(moves []Move, lo, hi int) []Move {
+	var out []Move
+	for _, m := range moves {
+		if before := min(m.To+m.Size, lo) - m.To; before > 0 {
+			out = append(out, Move{From: m.From, To: m.To, Size: before})
+		}
+		if start := max(m.To, hi); start < m.To+m.Size {
+			out = append(out, Move{From: m.From + start - m.To, To: start, Size: m.To + m.Size - start})
+		}
+	}
+	return out
 }
 
 type distiller struct {

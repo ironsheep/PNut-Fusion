@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
@@ -63,8 +64,18 @@ type Object struct {
 	// written, and false for a name it has none for. Nil holds no file.
 	Files func(name string) ([]byte, bool)
 	// Doc is the ID of the source document Text was read from, which the line
-	// table names as each line's file.
+	// table names as each line's file when LineOf is nil.
 	Doc int
+	// LineOf names line n of Text, for the line table, by the ID of the
+	// document of the file it came from and its number there: a preprocess
+	// merges the files an #include reads into the object's text. Nil names
+	// it line n of Doc.
+	LineOf func(n int) (file, line int)
+	// ChildLines are the line tables of the children's programs, in the
+	// order of the files AdoptChildren reads, each at its offsets in its
+	// program, for LinkChildren to place in the object's table. A child it
+	// holds no table for has no lines in it.
+	ChildLines [][]linetable.Record
 	// Options are the settings of the compile the object is part of.
 	Options Options
 	// Keep is the set of methods the object keeps; nil keeps every method. A

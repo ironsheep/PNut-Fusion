@@ -1,0 +1,73 @@
+Spin1   CLKMODE $0000006F   CLKFREQ 80_000_000   XINFREQ 5_000_000   Redundant OBJ bytes removed 28   OBJ bytes 192   VAR bytes 36
+
+==== map_demo.spin  (image #1, hub $00010-$00067) ====
+ line  hub    cog   bytes                     source
+       00010        58 00 02 06               (first long)
+   17  00014        30 00 04 00               PUB main | i
+   12  00018        58 00 08 00 58 00 0C 00     led[3] : "demo_led"
+       00020        58 00 10 00
+   13  00024        68 00 14 00                 left   : "demo_motor"
+   14  00028        68 00 1C 00                 right  : "demo_motor"
+   15  0002C        80 00 24 00                 trace  : "demo_twin"
+   27  00030  000   01 00                     version byte    1, 0
+   28  00032  000   00 00                             org     0
+   29  00034  000   01 EC FF A0               blink   mov     dira, #1
+   30  00038  001   01 E8 FF 6C                       xor     outa, #1
+   31  0003C  002   00 00 7C 5C                       jmp     #blink
+   18  00040        34 C7 24 35 2C              cognew(@blink, 0)
+   20  00045        35 65                         repeat i from 0 to 2
+   21  00047        01 64 07 02 01                  led[i].toggle
+   20  0004C        35 37 00 66 02 75             repeat i from 0 to 2
+   22  00052        01 36 06 05 01                left.go(1)
+   23  00057        01 34 06 06 01                right.go(-1)
+   24  0005C        01 42 AE 06 07 01             trace.put(ticks++)
+   19  00062        04 61                       repeat
+       00064        32                        (method return)
+       00065        00 00 00                  (fill)
+
+==== demo_led.spin  (image #2, hub $00068-$00077) ====
+ line  hub    cog   bytes                     source
+       00068        10 00 02 00               (first long)
+    5  0006C        08 00 00 00               PUB toggle
+    6  00070        88 00 E7 89 00              state := !state
+       00075        32                        (method return)
+       00076        00 00                     (fill)
+
+==== demo_motor.spin  (image #3, hub $00078-$0008F) ====
+ line  hub    cog   bytes                     source
+       00078        18 00 02 01               (first long)
+    9  0007C        0C 00 00 00               PUB go(delta)
+    7  00080        18 00 08 00                 log : "demo_buf"
+   10  00084        64 42 4C                    speed += delta
+   11  00087        01 40 06 02 01              log.put(speed)
+       0008C        32                        (method return)
+       0008D        00 00 00                  (fill)
+
+==== demo_buf.spin,demo_twin.spin  (image #4, hub $00090-$000AB) ====
+ line  hub    cog   bytes                     source
+       00090        1C 00 02 00               (first long)
+---- file demo_twin.spin ----
+    6  00094        14 00 00 00               PUB put(value)
+    3  00098  000   00 00 00 00 00 00 00 00   store   byte    0[8]
+    4  000A0  002   00 00 00 00               last    long    0
+    7  000A4        64 C5 10                    last := value
+    8  000A7        64 35 95 08                 store[0] := value
+       000AB        32                        (method return)
+
+---- symbols ----
+TYPE: CON_INT           VALUE: 00000408          NAME: _CLKMODE
+TYPE: CON_INT           VALUE: 004C4B40          NAME: _XINFREQ
+TYPE: METHOD            VALUE: 00000001          NAME: MAIN
+TYPE: OBJ               VALUE: 00000002          NAME: LED
+TYPE: OBJ               VALUE: 00000105          NAME: LEFT
+TYPE: OBJ               VALUE: 00000106          NAME: RIGHT
+TYPE: OBJ               VALUE: 00000207          NAME: TRACE
+TYPE: OBJ_PUB           VALUE: 00000001          NAME: TOGGLE
+TYPE: OBJ_PUB           VALUE: 00000101          NAME: GO
+TYPE: OBJ_PUB           VALUE: 00000101          NAME: PUT
+TYPE: VAR_BYTE          VALUE: 00000000          NAME: FLAG
+TYPE: VAR_LONG          VALUE: 00000000          NAME: TICKS
+TYPE: VAR_WORD          VALUE: 00000000          NAME: COUNT
+TYPE: DAT_BYTE          VALUE: 00000020          NAME: VERSION
+TYPE: DAT_LONG          VALUE: 00000024          NAME: BLINK
+TYPE: LOC_LONG          VALUE: 00000004          NAME: I

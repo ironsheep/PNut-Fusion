@@ -1,0 +1,36 @@
+Spin1   CLKMODE $00000000   CLKFREQ 12_000_000   OBJ bytes 74   VAR bytes 0
+
+==== top.spin  (image #1, hub $00010-$0004F) ====
+ line  hub    cog   bytes                     source
+       00010        40 00 02 00               (first long)
+    1  00014        3C 00 00 00               PUB main
+    6  00018  010   01 30 FC A0               start   mov     a, #1
+    7  0001C  011   15 2C FC 5C                       call    #subr
+    8  00020  012   10 00 7C 5C                       jmp     #start
+    9  00024  013   10 00 3C 5C                       jmp     start
+   10  00028  014   14 30 FC E4               :loop   djnz    a, #:loop
+   11  0002C  015   19 30 BC 80               subr    add     a, b
+   12  00030  016   00 00 7C 5C               subr_ret ret
+   13  00034  017   00 00 00 00                       nop
+   14  00038  018   01 00 00 00               a       long    1
+   21  0003C  000   02 00 00 00               e       long    2
+   23  00040        03 00 00 00               f       long    3
+   24  00044        00 00 00 00                       nop
+   26  00048  020   04 00 00 00               g       long    4
+    2  0004C        32                          return
+       0004D        32                        (method return)
+       0004E        00 00                     (fill)
+
+---- symbols ----
+TYPE: METHOD            VALUE: 00000001          NAME: MAIN
+TYPE: DAT_LONG          VALUE: 00000008          NAME: START
+TYPE: DAT_LONG          VALUE: 00000018          NAME: LOOP
+TYPE: DAT_LONG          VALUE: 0000001C          NAME: SUBR
+TYPE: DAT_LONG          VALUE: 00000020          NAME: SUBR_RET
+TYPE: DAT_LONG          VALUE: 00000028          NAME: A
+TYPE: DAT_LONG_RES      VALUE: 0000002C          NAME: B
+TYPE: DAT_LONG_RES      VALUE: 0000002C          NAME: C
+TYPE: DAT_LONG_RES      VALUE: 0000002C          NAME: D
+TYPE: DAT_LONG          VALUE: 0000002C          NAME: E
+TYPE: DAT_LONG          VALUE: 00000030          NAME: F
+TYPE: DAT_LONG          VALUE: 00000038          NAME: G

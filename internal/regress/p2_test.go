@@ -95,7 +95,7 @@ func TestP2(t *testing.T) {
 	var trees treeLeg
 	t.Cleanup(func() {
 		fmt.Printf("%s: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name())
-		fmt.Print(lines.report(TargetP2.Name))
+		fmt.Print(lines.report(TargetP2.Name, "cases"))
 		fmt.Print(trees.report(TargetP2.Name))
 	})
 	for _, suite := range P2Suites {

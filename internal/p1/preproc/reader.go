@@ -60,6 +60,11 @@ type fileFrame struct {
 	// sniffed is set once the first line has chosen the encoding.
 	sniffed bool
 	enc     source.Encoding
+	// index is the file's place among the files the run has read.
+	index int
+	// swallowed says the first line read was the mark alone: the file's first
+	// line ended at a "\n" that the reading took and did not pass on.
+	swallowed bool
 }
 
 // nextLine reads a line, ending at and including a "\n". The first line of a
@@ -86,6 +91,7 @@ func (f *fileFrame) nextLine() (line []byte, count int) {
 			line = append(line, byte(c0))
 		}
 		if c0 == '\n' {
+			f.swallowed = f.enc != source.Latin1
 			return append(line, 0), 1
 		}
 	}

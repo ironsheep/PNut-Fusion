@@ -328,7 +328,7 @@ func judgeCase(t *testing.T, area string, kind p1run.Kind, name string, mode p1M
 	var problems []string
 	for _, leg := range judged {
 		if leg.c.Name == name {
-			problems = append(problems, leg.judge(t, runner)...)
+			problems = append(problems, leg.judge(t, runner, nil)...)
 		}
 	}
 	return problems

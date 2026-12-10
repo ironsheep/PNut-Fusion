@@ -6,6 +6,7 @@ import (
 	"os/exec"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
@@ -17,8 +18,9 @@ type Result struct {
 	Stderr   []byte
 	// Built is the result of the build's P2 compile, with its line tables,
 	// when the runner compiled in-process and the compile succeeded; nil
-	// otherwise.
-	Built *compile.Result
+	// otherwise. BuiltP1 is the same of a P1 compile.
+	Built   *compile.Result
+	BuiltP1 *program.Result
 }
 
 // Runner invokes a compiler with a command line, in a working directory.
@@ -33,6 +35,9 @@ type InProcess struct {
 	// VerifyReplays, when set, makes every compile check its replays of kept
 	// block compiles against real compiles, and count them there.
 	VerifyReplays *compile.ReplayCheck
+	// Bare, when set, compiles as the command does: no line tables are
+	// recorded, and Result.Built and Result.BuiltP1 stay nil.
+	Bare bool
 }
 
 // Name identifies the runner in test output.
@@ -42,12 +47,14 @@ func (InProcess) Name() string { return "in-process pnut-fusion" }
 // testkit's fixed clock, and keeps the result of the compile.
 func (p InProcess) Run(dir string, args []string) Result {
 	var built *compile.Result
-	inv := testkit.Invocation{
-		Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays,
-		Inspect: func(res *compile.Result) { built = res },
+	var builtP1 *program.Result
+	inv := testkit.Invocation{Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays}
+	if !p.Bare {
+		inv.Inspect = func(res *compile.Result) { built = res }
+		inv.InspectP1 = func(res *program.Result) { builtP1 = res }
 	}
 	r := inv.Run(args...)
-	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr), Built: built}
+	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr), Built: built, BuiltP1: builtP1}
 }
 
 // ownProgram is how the -V line of PNut-Fusion's binary begins. It is what

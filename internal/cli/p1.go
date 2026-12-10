@@ -72,7 +72,8 @@ func writeImage(dir, name string, data []byte) {
 // compileP1 compiles the session's source for P1 and writes its images: the
 // .binary, or the .dat under --dat-only, and the .eeprom under -F, each
 // announced as a P2 build announces its outputs, under -l the listing, in the
-// shape of a P2 listing, and under -m the memory map; -t prints the map's object
+// shape of a P2 listing, under --list-verbose the annotated listing in its
+// place, and under -m the memory map; -t prints the map's object
 // tree once the files are written. The preprocessor's messages
 // go to stderr as OpenSpin writes them, and an error as a diagnostic, on
 // stderr. Under -u the program is compiled as OpenSpin's -u compiles it (package
@@ -92,6 +93,7 @@ func (s *session) compileP1() int {
 		NoPreprocess: o.NoPreprocess,
 		EepromSize:   o.EepromBytes(),
 		DatOnly:      o.DatOnly,
+		Lines:        o.ListVerbose || s.env.InspectP1 != nil,
 	}
 	if !o.NoPreprocess {
 		cfg.Defines = p1Defines(s.p1Defines, "1")
@@ -113,20 +115,25 @@ func (s *session) compileP1() int {
 		s.p1Failure(err)
 		return 1
 	}
+	if s.env.InspectP1 != nil {
+		s.env.InspectP1(res)
+	}
 	if removal != nil && !o.Quiet {
 		// The removal is told as OpenSpin tells it, in lines of its own, between
 		// the compile's lines and the lines that announce the files written.
 		// The lists of what was left out are the listing's: -l names them as -v does,
 		// since the listing it writes is of the program that is left.
-		for _, line := range removal.Lines(o.Verbose || o.List) {
+		for _, line := range removal.Lines(o.Verbose || s.writesListing()) {
 			s.report.raw(line + "\r\n")
 		}
 	}
 	a := artifacts{binary: res.Image}
 	switch {
-	case o.List && o.DatOnly:
+	case s.writesListing() && o.DatOnly:
 		// A compile of DAT blocks alone has no clock and no object file to list.
 		s.report.info("WARNING: no listing written: --dat-only compiles the DAT blocks alone; leave out --dat-only to get the listing")
+	case o.ListVerbose:
+		a.listing = listing.RenderAnnotated(res.Listing(), res.Annotation())
 	case o.List:
 		a.listing = listing.Render(res.Listing())
 	}

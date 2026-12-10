@@ -213,7 +213,7 @@ func (s *session) run() int {
 		if !s.preprocess() {
 			return 1
 		}
-		if o.List {
+		if s.writesListing() {
 			s.report.verboseLine("* Write listing file: " + s.outputs.listing)
 		}
 		if o.Map {
@@ -532,10 +532,14 @@ func (s *session) compiler() *compile.Session {
 		Trace:    s.trace,
 
 		VerifyReplays: s.env.VerifyReplays,
-		Lines:         s.env.Inspect != nil,
+		Lines:         s.opts.ListVerbose || s.env.Inspect != nil,
 	})
 	return cs
 }
+
+// writesListing reports whether the build writes a listing: -l asks for the
+// plain one, and --list-verbose for the annotated one in its place.
+func (s *session) writesListing() bool { return s.opts.List || s.opts.ListVerbose }
 
 // dataFile finds and reads the data file of a DAT FILE statement: in the
 // folder of the source, then the library folder, then the include folders,
@@ -572,10 +576,14 @@ func (s *session) writeBuild(res *compile.Result) int {
 	if s.opts.Obj {
 		a.object = append([]byte{}, res.Object()...)
 	}
-	if s.opts.List {
+	if s.writesListing() {
 		l := res.Listing
 		l.Version = s.document.Version
-		a.listing = listing.Render(l)
+		if s.opts.ListVerbose {
+			a.listing = listing.RenderAnnotated(l, res.Annotation(s.registry.ByID))
+		} else {
+			a.listing = listing.Render(l)
+		}
 	}
 	var tree []byte
 	a.mapFile, tree = s.layoutReports(res.Layout, "Spin2_v"+strconv.Itoa(s.document.Version))

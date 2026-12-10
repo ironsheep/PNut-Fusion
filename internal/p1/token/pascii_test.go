@@ -2,6 +2,7 @@ package token_test
 
 import (
 	"bytes"
+	"slices"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -45,6 +46,53 @@ func TestFromUTF8(t *testing.T) {
 		if got := token.FromUTF8(tc.in); !bytes.Equal(got, tc.want) {
 			t.Errorf("%s: FromUTF8(%q) = % X, want % X", tc.name, tc.in, got, tc.want)
 		}
+	}
+}
+
+// Each line of FromUTF8's text starts where LineStarts says, after the line
+// end of the one before: a "\r", a "\n", or the two together, and a character
+// the font takes as "\r". There are as many starts as the lexer counts lines,
+// one more than the "\r"s of FromUTF8's text, a last line that starts at the
+// end of the text among them.
+func TestLineStarts(t *testing.T) {
+	for _, tc := range []struct {
+		name, in string
+		want     []int
+	}{
+		{"no line end", "ab", []int{0}},
+		{"line ends", "a\nb\r\nc\rd\n\n", []int{0, 2, 5, 7, 9, 10}},
+		{"a mark before a line feed", "\r\xEF\xBB\xBF\n", []int{0, 1, 5}},
+		// U+080D, which the font takes as "\r".
+		{"a character the font takes as a line end", "a\xE0\xA0\x8Db", []int{0, 4}},
+		// A byte that cannot start a sequence takes the line feed after it.
+		{"a line feed in a stray byte's two", "a\x80\nb\nc", []int{0, 5}},
+	} {
+		got := token.LineStarts(tc.in)
+		if !slices.Equal(got, tc.want) {
+			t.Errorf("%s: LineStarts(%q) = %v, want %v", tc.name, tc.in, got, tc.want)
+		}
+		if n := bytes.Count(token.FromUTF8(tc.in), []byte{'\r'}) + 1; n != len(got) {
+			t.Errorf("%s: %d starts, and %d lines in FromUTF8's text", tc.name, len(got), n)
+		}
+	}
+}
+
+// LineStarts finds the lines of text that is ASCII and byte order marks
+// without decoding it, and finds them where decoding every character does:
+// every text of up to six of "a", "\r", "\n" and the mark is tried.
+func TestLineStartsOfASCIIAreTheDecodedOnes(t *testing.T) {
+	texts := []string{""}
+	for range 6 {
+		var longer []string
+		for _, s := range texts {
+			longer = append(longer, s+"a", s+"\r", s+"\n", s+"\xEF\xBB\xBF")
+		}
+		for _, s := range longer {
+			if got, want := token.LineStarts(s), token.DecodedLineStarts(s); !slices.Equal(got, want) {
+				t.Fatalf("LineStarts(%q) = %v, want %v", s, got, want)
+			}
+		}
+		texts = longer
 	}
 }
 

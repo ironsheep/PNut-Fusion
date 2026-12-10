@@ -84,7 +84,10 @@ func (o *Object) DeclareMethods() *token.Error {
 				m.Index = o.Image.Len() >> 2 & 0xFF
 				o.Symbols.Add(m.Key(), symbols.Sub, int32(m.Params)<<8|int32(m.Index), kind)
 				if !o.Options.DatOnly {
-					if err := o.Image.putLong(uint32(m.Locals) << 16); err != nil {
+					o.beginLine(o.Text.Tokens[decl].Pos.Line)
+					err := o.Image.putLong(uint32(m.Locals) << 16)
+					o.Image.endOther()
+					if err != nil {
 						return r.fail(errtext.ObjectTooBig)
 					}
 				}

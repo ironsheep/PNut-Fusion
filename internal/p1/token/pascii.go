@@ -1,5 +1,10 @@
 package token
 
+import (
+	"strings"
+	"unicode/utf8"
+)
+
 // FromUTF8 returns the text the lexer reads for text, the UTF-8 a preprocess
 // produces. The text is Parallax's character set, one byte a character: a
 // character of the Parallax font is its byte, and any other character is 0xFF.
@@ -11,19 +16,93 @@ package token
 // sequence is a character of its own value read as two bytes, and a sequence
 // cut short by the end of the text reads 0 for its missing bytes.
 func FromUTF8(text string) []byte {
+	return fromUTF8(text, nil)
+}
+
+// LineStarts returns where each line of FromUTF8(text) starts in text, as the
+// lexer numbers the lines: line n starts at LineStarts(text)[n-1]. The first
+// starts at 0, and each other just after the line end of the line before it:
+// a character FromUTF8 makes a "\r", and the "\n" after a "\r", which it
+// drops. A text that ends with a line end has a last line that starts at its
+// end.
+func LineStarts(text string) []int {
+	if asciiAndMarks(text) {
+		return asciiLineStarts(text)
+	}
+	return decodedLineStarts(text)
+}
+
+// byteOrderMark is U+FEFF in UTF-8, which a preprocess puts before the first
+// line of each file it reads.
+const byteOrderMark = "\xEF\xBB\xBF"
+
+// asciiAndMarks reports whether text is valid UTF-8 whose every character is
+// a byte below 0x80 or the byte order mark: each mark is one character of
+// three bytes, and any other character of more than one byte makes the count
+// of characters smaller still.
+func asciiAndMarks(text string) bool {
+	return utf8.ValidString(text) &&
+		utf8.RuneCountInString(text) == len(text)-2*strings.Count(text, byteOrderMark)
+}
+
+// asciiLineStarts is LineStarts for text of bytes below 0x80 and byte order
+// marks. Each such byte is its own character, of which only "\r" is a line
+// end in the font, and no byte of a mark is "\r" or "\n", so it looks only at
+// the line ends: a "\n" ends the line the "\r" just before it ended, and a
+// "\n" after a mark ends a line of its own, as it does when decoded.
+func asciiLineStarts(text string) []int {
+	starts := []int{0}
+	for i := 0; ; i++ {
+		k := strings.IndexAny(text[i:], "\r\n")
+		if k < 0 {
+			return starts
+		}
+		i += k
+		if text[i] == '\n' && i > 0 && text[i-1] == '\r' {
+			starts[len(starts)-1] = i + 1
+		} else {
+			starts = append(starts, i+1)
+		}
+	}
+}
+
+// decodedLineStarts is LineStarts for any text: it decodes every character.
+func decodedLineStarts(text string) []int {
+	starts := []int{0}
+	fromUTF8(text, func(next int, again bool) {
+		if again {
+			starts[len(starts)-1] = next
+			return
+		}
+		starts = append(starts, next)
+	})
+	return starts
+}
+
+// fromUTF8 is FromUTF8, and tells ended, when it is not nil, where each line
+// after the first starts in text: next is the offset after the character it
+// made a "\r" of, and, again, after the "\n" it then drops, which ends the
+// same line.
+func fromUTF8(text string, ended func(next int, again bool)) []byte {
 	out := make([]byte, 0, len(text))
 	var prev uint16
 	for i := 0; i < len(text); {
 		c, size := decodeUnit(text, i)
 		i += size
+		n := len(out)
 		switch c {
 		case '\n':
 			if prev != '\r' {
 				out = append(out, '\r')
+			} else if ended != nil {
+				ended(min(i, len(text)), true)
 			}
 		case 0xFEFF:
 		default:
 			out = append(out, pasciiOf(c))
+		}
+		if ended != nil && len(out) > n && out[n] == '\r' {
+			ended(min(i, len(text)), false)
 		}
 		prev = c
 	}

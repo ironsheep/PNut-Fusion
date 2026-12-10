@@ -1,0 +1,38 @@
+Spin1   CLKMODE $00000000   CLKFREQ 12_000_000   OBJ bytes 110   VAR bytes 0
+
+==== top.spin  (image #1, hub $00010-$00073) ====
+ line  hub    cog   bytes                     source
+       00010        64 00 02 00               (first long)
+    1  00014        60 00 00 00               PUB main
+    6  00018  000   15 28 BC A0                       mov     a, b                    ' 1
+    7  0001C  001   05 28 E8 A3                       if_z    mov a, #5 wz,wc         ' 2
+    8  00020  002   15 28 BC 60                       and     a, b                    ' 3
+    9  00024  003   15 28 3C 68                       or      a, b nr                 ' 4
+   10  00028  004   01 28 FC F8                       waitcnt a, #1                   ' 5
+   11  0002C  005   01 28 FC 0C                       cogid   a                       ' 6
+   12  00030  006   03 28 7C 0D                       cogstop a wc                    ' 7
+   13  00034  007   00 28 7C 0C                       clkset  a                       ' 8
+   14  00038  008   14 00 3C 5C                       jmp     a                       ' 9
+   15  0003C  009   0B 00 7C 5C                       jmp     #subr                   ' 10
+   16  00040  00A   0B 18 FC 5C                       call    #subr                   ' 11
+   17  00044  00B   15 28 3C 80               subr    add     a, b wr,nr              ' 12
+   18  00048  00C   00 00 7C 5E               subr_ret ret wz                         ' 13
+   19  0004C  00D   15 28 BC 08                       rdlong  a, b                    ' 14
+   20  00050  00E   03 28 7C 00                       wrbyte  a, #3                   ' 15
+   21  00054  00F   04 28 7C 0C                       hubop   a, #4                   ' 16
+   22  00058  010   F0 29 BC A0                       mov     a, par                  ' 17
+   23  0005C  011   11 28 FC A0                       mov     a, #$                   ' 18
+   24  00060  012   12 28 BC A0                       mov     a, $                    ' 19
+   25  00064  013   15 28 80 A0                       if_never mov a, b               ' 20
+   26  00068  014   00 00 00 00               a       long    0
+   27  0006C  015   01 00 00 00               b       long    1
+    2  00070        32                          return
+       00071        32                        (method return)
+       00072        00 00                     (fill)
+
+---- symbols ----
+TYPE: METHOD            VALUE: 00000001          NAME: MAIN
+TYPE: DAT_LONG          VALUE: 00000034          NAME: SUBR
+TYPE: DAT_LONG          VALUE: 00000038          NAME: SUBR_RET
+TYPE: DAT_LONG          VALUE: 00000058          NAME: A
+TYPE: DAT_LONG          VALUE: 0000005C          NAME: B

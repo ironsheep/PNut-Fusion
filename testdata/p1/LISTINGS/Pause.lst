@@ -1,0 +1,22 @@
+Spin1   CLKMODE $00000000   CLKFREQ 12_000_000   OBJ bytes 68   VAR bytes 4
+
+==== Pause.spin  (image #1, hub $00010-$00037) ====
+ line  hub    cog   bytes                     source
+       00010        28 00 03 00               (first long)
+    5  00014        0C 00 00 00               PUB Start
+    7  00018        14 00 04 00               PUB Pause(dur) | clkCycles
+    6  0001C        35 C0 39 03 E8 F6 41        ms    :=       clkfreq / 1_000
+       00023        32                        (method return)
+    8  00024        64 40 F4 39 08 FC ED 39     clkCycles := dur * ms-2300 #> cntMin
+       0002C        01 90 E4 69
+    9  00030        68 3F 91 EC 23              waitcnt( clkCycles + cnt )
+       00035        32                        (method return)
+       00036        00 00                     (fill)
+
+---- symbols ----
+TYPE: CON_INT           VALUE: 00000190          NAME: CNTMIN
+TYPE: METHOD            VALUE: 00000001          NAME: START
+TYPE: METHOD            VALUE: 00000102          NAME: PAUSE
+TYPE: VAR_LONG          VALUE: 00000000          NAME: MS
+TYPE: LOC_LONG          VALUE: 00000004          NAME: DUR
+TYPE: LOC_LONG          VALUE: 00000008          NAME: CLKCYCLES

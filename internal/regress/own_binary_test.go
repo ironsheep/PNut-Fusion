@@ -151,7 +151,7 @@ func TestP1JudgeSendsOpenSpinFirst(t *testing.T) {
 		for _, leg := range judged {
 			if leg.c.Name == "basic" {
 				legs++
-				leg.judge(t, runner)
+				leg.judge(t, runner, nil)
 			}
 		}
 		if legs < 4 {
@@ -208,7 +208,7 @@ func TestP1CasesFailAgainstABinaryThatPrintsNothing(t *testing.T) {
 			t.Fatalf("%s: own = %v, want %v", tc.name, isOwn(runner), tc.own)
 		}
 		for _, leg := range judged {
-			if problems := leg.judge(t, runner); len(problems) == 0 {
+			if problems := leg.judge(t, runner, nil); len(problems) == 0 {
 				t.Errorf("%s: %s [%s] passed against a binary that prints nothing", tc.name, leg.c.Name, leg.run.ID())
 			}
 		}
@@ -314,7 +314,7 @@ func TestP1GateRunsListedAreasAndClasses(t *testing.T) {
 			runner := &cannedRunner{answers: fixtureAnswers()}
 			var out lockedWriter
 			t.Run("fixture", func(t *testing.T) {
-				runP1Gated(t, runner, p1FixtureRoot, p1FixtureSuites, p1Full, tc.gate, &out)
+				runP1Gated(t, runner, p1FixtureRoot, p1FixtureSuites, p1Full, tc.gate, nil, &out)
 			})
 			slices.Sort(runner.calls)
 			if !slices.Equal(runner.calls, tc.calls) {

@@ -27,13 +27,16 @@ import (
 	"cmp"
 	"errors"
 	"fmt"
+	"math"
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 )
 
-// NoCog is the cog address of a record of hub code or data.
-const NoCog = -1
+// NoCog is the cog address of a record of hub code or data. It is a value no
+// cog address takes: a P1 ORG with a negative operand puts the lines after it
+// at negative cog addresses, -1 among them.
+const NoCog = math.MinInt
 
 // Kind is what put a record's bytes in the image: a source line, or one of a
 // closed list of things that are no line.
@@ -51,9 +54,13 @@ const (
 	// MethodReturn is the return a method's code ends with, which none of
 	// its lines writes.
 	MethodReturn
+	// FirstLong is the long a P1 object starts with: the length of the
+	// object's own bytes, and where its table of child instances is and how
+	// many entries it has.
+	FirstLong
 )
 
-var kindNames = [...]string{Source: "source", Fill: "fill", MethodTableEnd: "method table end", MethodReturn: "method return"}
+var kindNames = [...]string{Source: "source", Fill: "fill", MethodTableEnd: "method table end", MethodReturn: "method return", FirstLong: "first long"}
 
 func (k Kind) String() string {
 	if int(k) < len(kindNames) {
@@ -290,6 +297,10 @@ func Check(records []Record, object, loaded []byte, base int, exists func(file, 
 		switch {
 		case r.Size < 1:
 			errs = append(errs, fmt.Errorf("%s holds no byte", r))
+			continue
+		case r.Offset < 0:
+			errs = append(errs, fmt.Errorf("%s starts before the image", r))
+			next = max(next, r.End())
 			continue
 		case r.Offset < next:
 			errs = append(errs, fmt.Errorf("%s overlaps the record before it, which ends at $%05X", r, next))

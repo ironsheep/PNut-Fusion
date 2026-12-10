@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
@@ -43,6 +44,25 @@ type loaded struct {
 	key Key
 	// in is the preprocessor's state the load began from.
 	in preproc.State
+	// doc is the ID of the document of the file, and origins where each line
+	// of text came from, for a compile that records line tables: origins[n-1]
+	// is line n's.
+	doc     int
+	origins []origin
+}
+
+// origin is a line of a file: the ID of the file's document, and the line's
+// number in it.
+type origin struct{ file, line int }
+
+// lineOf names line n of the text by the file it came from and its number
+// there; a line past the last the load knows of is line n of the file.
+func (l *loaded) lineOf(n int) (file, line int) {
+	if n >= 1 && n <= len(l.origins) {
+		o := l.origins[n-1]
+		return o.file, o.line
+	}
+	return l.doc, n
 }
 
 // decl is a child file an object's OBJ lines name, as written.
@@ -82,6 +102,9 @@ type target struct {
 	// listFlag is the error flag the objects' listings share, which stays raised
 	// once a listing refuses a line.
 	listFlag listing.Flag
+	// docs are the documents of the files the loads have read, for a compile
+	// that records line tables, each ID its index.
+	docs []*source.Document
 }
 
 var _ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
@@ -156,13 +179,19 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 	}
 	in := t.state
 	var text []byte
+	doc, origins := len(t.docs), []origin(nil)
+	// origins stays nil for a file compiled as written: its text's lines are
+	// the file's, which lineOf gives.
 	if t.cfg.NoPreprocess {
 		var ok bool
 		if text, ok = token.FromFile(data); !ok {
 			return nil, &Error{File: name, Msg: msgCannotOpen, Encoding: true}
 		}
+		if t.cfg.Lines {
+			t.addFile(name, file.Path, text)
+		}
 	} else {
-		res, err := preproc.Run(name, data, in, preproc.Env{Files: t.cfg.Files, Roots: t.roots, Opens: t.opens, Options: t.cfg.Preprocess})
+		res, err := preproc.Run(name, data, in, preproc.Env{Files: t.cfg.Files, Roots: t.roots, Opens: t.opens, Options: t.cfg.Preprocess, Lines: t.cfg.Lines})
 		t.messages = append(t.messages, res.Messages...)
 		var ambiguous *source.AmbiguousError
 		switch {
@@ -175,16 +204,60 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		}
 		t.state = res.State
 		text = token.FromUTF8(res.Text)
+		if t.cfg.Lines {
+			origins = t.addPreprocessed(file.Path, res)
+		}
 	}
 	lexed := token.Lex(name, text)
 	return &loaded{
-		name: name,
-		path: recorded,
-		kind: kind,
-		text: lexed,
-		key:  newKey(lexed.Src, in, t.cfg.DatOnly),
-		in:   in,
+		name:    name,
+		path:    recorded,
+		kind:    kind,
+		text:    lexed,
+		key:     newKey(lexed.Src, in, t.cfg.DatOnly),
+		in:      in,
+		doc:     doc,
+		origins: origins,
 	}, nil
+}
+
+// addPreprocessed adds the documents of the files a preprocess read, the
+// first of which was read from path, and returns where each line of its
+// merged text came from.
+func (t *target) addPreprocessed(path string, res preproc.Result) []origin {
+	base := len(t.docs)
+	for i, f := range res.Files {
+		if i == 0 {
+			f.Path = path
+		}
+		t.addDocument(f.Name, f.Path, f.Lines)
+	}
+	origins := make([]origin, len(res.Lines))
+	for i, o := range res.Lines {
+		origins[i] = origin{file: base + o.File, line: o.Line}
+	}
+	return origins
+}
+
+// addFile adds the document of a file compiled as written, read from path,
+// whose text is the text the lexer reads. Each line of the text is the same
+// line of the file, which (*loaded).lineOf gives for a load with no origins.
+func (t *target) addFile(name, path string, text []byte) {
+	lines := strings.Split(string(text), "\r")
+	if len(lines) > 1 && lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+	t.addDocument(name, path, lines)
+}
+
+// addDocument adds the document of the file name, read from path, whose
+// lines are lines.
+func (t *target) addDocument(name, path string, lines []string) {
+	doc := &source.Document{ID: len(t.docs), Base: name, Path: path, Lines: make([]source.Line, len(lines))}
+	for i, text := range lines {
+		doc.Lines[i] = source.Line{Text: text, Num: i + 1, File: doc.ID}
+	}
+	t.docs = append(t.docs, doc)
 }
 
 // TooDeep is the error of the child file d names, past the levels objects
@@ -225,10 +298,16 @@ type unit struct {
 // begin makes the object of the text src and runs its first pass.
 func (u *unit) begin(src *loaded) error {
 	t := u.t
+	var lines *linetable.Table
+	if t.cfg.Lines {
+		lines = &linetable.Table{}
+	}
 	o := &compile.Object{
 		Text:    src.text,
 		Symbols: symbols.NewTableSharing(&t.listFlag),
-		Image:   compile.NewImage(max(t.cfg.EepromSize, objLimit), nil),
+		Image:   compile.NewImage(max(t.cfg.EepromSize, objLimit), lines),
+		Doc:     src.doc,
+		LineOf:  src.lineOf,
 		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top), DocArray: t.docArray},
 	}
 	if t.cfg.Keep != nil {
@@ -239,7 +318,7 @@ func (u *unit) begin(src *loaded) error {
 	}
 	// The object's first long, which LinkChildren fills; an image holds at
 	// least 128 KiB, so it has room for it.
-	_ = o.Image.Reserve(4)
+	_ = o.Image.ReserveFirstLong()
 	u.src, u.o = src, o
 	if err := u.firstPass(); err != nil {
 		return compileError(src.name, src.text, err)
@@ -321,6 +400,10 @@ func (u *unit) Finish() (*Object, int, error) {
 		b, ok := data[file]
 		return b, ok
 	}
+	o.ChildLines = make([][]linetable.Record, len(u.children))
+	for i, c := range u.children {
+		o.ChildLines[i] = c.Lines
+	}
 	if err := u.secondPass(u.childFiles()); err != nil {
 		return nil, 0, compileError(name, o.Text, err)
 	}
@@ -349,6 +432,7 @@ func (u *unit) Finish() (*Object, int, error) {
 		Dropped:        o.DroppedFiles,
 		Clock:          o.Clock,
 		Distilled:      o.Distilled,
+		Lines:          o.Image.Lines(),
 	}
 	if t.cfg.Compiled != nil {
 		t.cfg.Compiled(obj)

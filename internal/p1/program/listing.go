@@ -4,8 +4,10 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/layout"
 	shared "github.com/ironsheep/PNut-Fusion/internal/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // typeNames are the listing's names of the symbol types an object adds to its
@@ -68,6 +70,48 @@ func (r *Result) Listing() shared.Listing {
 		l.Settings = append(l.Settings, *xinFreq)
 	}
 	return l
+}
+
+// Annotation is what the annotated listing shows of the program's code: its
+// line table (Result.Lines), the images of its memory layout, in the map's
+// order, and the lines and names of the files the compile read. A compile
+// that recorded no line table shows no rows. A program whose layout cannot be
+// read, and a compile of DAT blocks alone, are one section, named after the
+// top file.
+func (r *Result) Annotation() shared.Annotation {
+	l := r.Lines
+	if l == nil {
+		l = &Lines{}
+	}
+	a := shared.Annotation{Records: l.Records, Code: l.Code, HubBase: l.HubBase}
+	var lay *layout.Layout
+	if l.Tables {
+		if got, err := r.Layout(); err == nil {
+			lay = got
+		}
+	}
+	a.Sections = shared.SectionsOf(lay, r.Top.Name, len(l.Code))
+	docs := l.Sources
+	doc := func(file int) *source.Document {
+		if file < 0 || file >= len(docs) {
+			return nil
+		}
+		return docs[file]
+	}
+	a.Text = func(file, line int) (string, bool) {
+		d := doc(file)
+		if d == nil || line < 1 || line > len(d.Lines) {
+			return "", false
+		}
+		return d.Lines[line-1].Text, true
+	}
+	a.FileName = func(file int) string {
+		if d := doc(file); d != nil {
+			return d.Base
+		}
+		return fmt.Sprintf("file %d", file)
+	}
+	return a
 }
 
 // symbolName is the name of a symbol as the listing shows it, with each byte of

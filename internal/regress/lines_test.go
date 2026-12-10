@@ -16,12 +16,23 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
-// lineLeg is what the line-table leg of TestP2 saw: the cases whose line
-// table it checked, and, for each reason, the cases that did not compile.
+// lineLeg is what the line-table leg of TestP2, or of TestP1, saw: the cases,
+// or runs, whose line table it checked, and, for each reason, those that did
+// not compile. Of those checked, wrapped names the P1 runs whose image's
+// tables are not the reference for the records of no line (p1TablesWrapped).
 type lineLeg struct {
 	mu          sync.Mutex
 	checked     int
 	notCompiled map[string]int
+	wrapped     []string
+}
+
+// wrap names a run, already counted as checked, that was checked on its bytes
+// and lines only.
+func (l *lineLeg) wrap(name string) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.wrapped = append(l.wrapped, name)
 }
 
 func (l *lineLeg) count(reason string) {
@@ -37,9 +48,11 @@ func (l *lineLeg) count(reason string) {
 	l.notCompiled[reason]++
 }
 
-// report is the leg's summary: the cases checked, and the cases that did not
-// compile, by reason. It is empty when the leg did not run.
-func (l *lineLeg) report(target string) string {
+// report is the leg's summary: what noun names, the cases or runs, checked, and
+// those that did not compile, by reason. It is empty when the leg did not run.
+// When some were checked on their bytes and lines only, the summary counts
+// them, and a list after it names each.
+func (l *lineLeg) report(target, noun string) string {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	total := l.checked
@@ -52,11 +65,28 @@ func (l *lineLeg) report(target string) string {
 		return ""
 	}
 	slices.Sort(reasons)
+	wrapped := ""
+	if n := len(l.wrapped); n > 0 {
+		have := "have"
+		if n == 1 {
+			have = "has"
+		}
+		wrapped = fmt.Sprintf("; %d of them %s wrapped 16-bit tables (ledger entry %d), checked on bytes and lines only",
+			n, have, wrappedTablesEntry)
+	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s line tables: %d of %d cases compiled, and each reassembled from its line records; %d did not compile:\n",
-		target, l.checked, total, total-l.checked)
+	fmt.Fprintf(&b, "%s line tables: %d of %d %s compiled, and each reassembled from its line records and again from its annotated listing%s; %d did not compile:\n",
+		target, l.checked, total, noun, wrapped, total-l.checked)
 	for _, r := range reasons {
 		fmt.Fprintf(&b, "  %4d %s\n", l.notCompiled[r], r)
+	}
+	if len(l.wrapped) > 0 {
+		fmt.Fprintf(&b, "%s line tables, checked on bytes and lines only, their tables wrapped (ledger entry %d):\n",
+			target, wrappedTablesEntry)
+		names := slices.Sorted(slices.Values(l.wrapped))
+		for _, name := range names {
+			fmt.Fprintf(&b, "  %s\n", name)
+		}
 	}
 	return b.String()
 }
@@ -66,8 +96,9 @@ func (l *lineLeg) report(target string) string {
 // done; for the binary, it is compiled again in-process for its line table,
 // and the image of that compile must be the one the binary wrote. The table
 // of a compile that succeeds must then account for the program's code
-// (checkLineTable). A failure fails the case whatever the declared list says
-// of it. A reference compiler's run has no leg.
+// (checkLineTable), and so must the annotated listing rendered from it, read
+// back from its text (checkP2Annotated). A failure fails the case whatever
+// the declared list says of it. A reference compiler's run has no leg.
 func (c *caseRun) checkLines(leg *lineLeg) {
 	if !isOwn(c.runner) {
 		return
@@ -95,6 +126,9 @@ func (c *caseRun) checkLines(leg *lineLeg) {
 	leg.count("")
 	if err := checkLineTable(r.Built); err != nil {
 		c.t.Errorf("line table does not account for the code:\n%v", err)
+	}
+	if err := checkP2Annotated(r.Built); err != nil {
+		c.t.Errorf("annotated listing does not account for the code:\n%v", err)
 	}
 }
 
@@ -164,13 +198,31 @@ func TestLineCheckFindsAnOmittedRecord(t *testing.T) {
 		if len(recs) < 2 {
 			t.Fatalf("%s/%s: %d line records", c.suite, c.base, len(recs))
 		}
-		for k := range recs {
-			res.Lines.Records = slices.Delete(slices.Clone(recs), k, k+1)
-			if err := checkLineTable(res); err == nil || !strings.Contains(err.Error(), "in no record") {
-				t.Errorf("%s/%s: with %v left out: %v, want bytes in no record", c.suite, c.base, recs[k], err)
-			}
+		requireRecordsMatter(t, c.suite+"/"+c.base, &res.Lines.Records, false, func() error { return checkLineTable(res) })
+	}
+}
+
+// requireRecordsMatter requires check, which reads the records at records, to
+// fail with any one of them left out, for bytes in no record, and, when shift
+// is set, with any one of them one byte on. The records are restored after.
+func requireRecordsMatter(t *testing.T, name string, records *[]linetable.Record, shift bool, check func() error) {
+	t.Helper()
+	recs := *records
+	defer func() { *records = recs }()
+	for k := range recs {
+		*records = slices.Delete(slices.Clone(recs), k, k+1)
+		if err := check(); err == nil || !strings.Contains(err.Error(), "in no record") {
+			t.Errorf("%s: with %v left out: %v, want bytes in no record", name, recs[k], err)
 		}
-		res.Lines.Records = recs
+		if !shift {
+			continue
+		}
+		moved := slices.Clone(recs)
+		moved[k].Offset++
+		*records = moved
+		if err := check(); err == nil {
+			t.Errorf("%s: with %v one byte on, the check passes", name, recs[k])
+		}
 	}
 }
 

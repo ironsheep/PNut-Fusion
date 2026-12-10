@@ -24,8 +24,11 @@
 package program
 
 import (
+	"slices"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
@@ -112,6 +115,9 @@ type Config struct {
 	// names, as written, whether the object takes the child as its interface
 	// only, and returns the interface. Nil drops no child.
 	Drop func(parent Key, file string) (objfile.Interface, bool)
+	// Lines records the line table of each object's image, and of the
+	// program's (Result.Lines). It changes no byte of what the compile makes.
+	Lines bool
 }
 
 // Object is a compiled object: what a parent links of it, and what the
@@ -155,6 +161,10 @@ type Object struct {
 	// Report is the text OpenSpin prints of the object on request. Only the top
 	// object of a compile has one.
 	Report *Report
+	// Lines is the line table of the object's program, File.Program, at its
+	// offsets there, the programs of its children among them; nil unless the
+	// compile records line tables (Config.Lines).
+	Lines []linetable.Record
 }
 
 // Report is the text OpenSpin prints of an object on request, each as the
@@ -204,6 +214,31 @@ type Result struct {
 	// State is the preprocessor's state when the compile ended, whether or not
 	// it failed.
 	State preproc.State
+	// Lines is the line table of Image, for a compile that records one
+	// (Config.Lines); nil otherwise.
+	Lines *Lines
+}
+
+// Lines is the line table of a program's image: the source line, or other
+// kind, each run of the image's code came from, at its offset in the code.
+type Lines struct {
+	Records []linetable.Record
+	// Code is the bytes the records' offsets are in, and HubBase the hub
+	// address the image holds Code's first byte at: the top object's program,
+	// after the image's header, or, for a compile of DAT blocks alone, the
+	// image itself, from 0.
+	Code    []byte
+	HubBase int
+	// Tables is set when Code is the top object's program, which starts with
+	// the tables objlayout reads; it is clear for a compile of DAT blocks
+	// alone.
+	Tables bool
+	// Sources are the files the compile read, the objects' and their
+	// #includes', each a document whose lines are the file's own, as read,
+	// numbered from 1. The records' files are their IDs. An object compiled
+	// twice, as one with children is, was read twice: the records name the
+	// documents of the reads its program was compiled from.
+	Sources []*source.Document
 }
 
 // Compile compiles the program whose top file cfg names. The error is an
@@ -232,7 +267,25 @@ func Compile(cfg Config) (*Result, error) {
 	} else {
 		res.Image = compose.RAM(res.program())
 	}
+	if cfg.Lines {
+		res.Lines = res.lines(t.docs, cfg.DatOnly)
+	}
 	return res, nil
+}
+
+// lines is the line table of the compiled program's image, whose lines are
+// in docs. The top object's table is at its offsets in its program, which
+// the image holds after its header; the image of a compile of DAT blocks
+// alone (datOnly) is the part of the program its DAT bytes are, and the
+// records are moved with those bytes, the others dropped.
+func (r *Result) lines(docs []*source.Document, datOnly bool) *Lines {
+	program := r.Top.File.Program
+	if !datOnly {
+		return &Lines{Records: slices.Clone(r.Top.Lines), Code: program, HubBase: pbase, Tables: true, Sources: docs}
+	}
+	start, end := compose.DatSpan(program)
+	moves := []distill.Move{{From: start, To: 0, Size: max(end-start, 0)}}
+	return &Lines{Records: linetable.Moved(r.Top.Lines, moves), Code: r.Image, Sources: docs}
 }
 
 // Eeprom returns the program's EEPROM image of size bytes, or the

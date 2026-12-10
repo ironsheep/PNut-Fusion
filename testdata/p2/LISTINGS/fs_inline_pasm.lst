@@ -1,0 +1,47 @@
+Spin2_v41   CLKMODE $00000000   CLKFREQ 20_000_000   XINFREQ 0   OBJ bytes 84   VAR bytes 4
+
+==== fs_inline_pasm.spin2  (image #1, hub $01888-$018D9) ====
+ line  hub    cog   bytes                     source
+   14  01888        0C 00 00 80               PUB main()
+   16  0188C        0E 00 00 82               PRI flash_send(p_buffer, count) | tx_byte
+       01890        52 00 00 00               (method table end)
+   14  01894        00                        PUB main()
+       01895        04                        (method return)
+   16  01896        01                        PRI flash_send(p_buffer, count) | tx_byte
+   26  01897        19 5C 00 00 0E 00                       org
+   28  0189D  000   E0 01 78 FC                             rdfast    #0,p_buffer                     'start fast read
+   30  018A1  001   10 C4 63 FD               .byte         rfbyte    tx_byte                         '2  read byte to send
+   31  018A5  002   19 C4 77 F0                             shl       tx_byte,#24 + 1         wc      '2  msb-justify bits and get D7 into c
+   33  018A9  003   01 10 DC FC                             rep       @.r,#1                          '2  protect from interrupts
+   34  018AD  004   50 78 64 FD                             fltl      #SF_SCLK                        '2! reset smart pin CK
+   35  018B1  005   58 78 64 FD                             drvl      #SF_SCLK                        '2! start smart pin CK, starts base period
+   36  018B5  006   5A 76 64 FD                             drvc      #SF_MOSI                        '2! output D7
+   37  018B9  007   3C 20 2C FC                             wypin     #16,#SF_SCLK                    '2* begin 16 clock transitions
+   38  018BD  008   07 06 DC FC                             rep       @.r,#7                          '2  repeat to output D6..D0
+   39  018C1  009   01 C4 77 F0                             shl       tx_byte,#1              wc      '2    get data bit
+   40  018C5  00A   5A 76 64 FD                             drvc      #SF_MOSI                        '2!   output data bit
+   41  018C9  00B   1F 04 64 FD                             waitx     #2                              '2+2  delay makes 8 clocks/bit
+   43  018CD  00C   F4 C3 6F FB                             djnz      count,#.byte                    '4|2 loop if another byte to send
+   45  018D1  00D   58 76 64 FD                             drvl      #SF_MOSI                        '2! DI low
+   46  018D5  00E   2D 00 64 FD                             end
+       018D9        04                        (method return)
+       018DA        00 00                     (fill)
+
+---- symbols ----
+TYPE: CON_INT           VALUE: 0000003F          NAME: PGM_RX
+TYPE: CON_INT           VALUE: 0000003E          NAME: PGM_TX
+TYPE: CON_INT           VALUE: 0000003D          NAME: SF_CS
+TYPE: CON_INT           VALUE: 0000003C          NAME: SF_SCLK
+TYPE: CON_INT           VALUE: 0000003B          NAME: SF_MOSI
+TYPE: CON_INT           VALUE: 0000003A          NAME: SF_MISO
+TYPE: CON_INT           VALUE: 00000039          NAME: LED2
+TYPE: CON_INT           VALUE: 00000038          NAME: LED1
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: METHOD            VALUE: 00000000          NAME: MAIN
+TYPE: METHOD            VALUE: 02000001          NAME: FLASH_SEND
+TYPE: LOC_LONG          VALUE: 00000000          NAME: P_BUFFER
+TYPE: LOC_LONG          VALUE: 00000004          NAME: COUNT
+TYPE: LOC_LONG          VALUE: 00000008          NAME: TX_BYTE
+TYPE: DAT_LONG          VALUE: 00100019          NAME: BYTE'0000
+TYPE: DAT_LONG          VALUE: 00C00045          NAME: R'0000

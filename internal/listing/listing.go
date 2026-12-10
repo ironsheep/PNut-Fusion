@@ -1,6 +1,8 @@
 // Package listing writes the listing of a compiled program, for either
 // Propeller: its symbols, a heading and its clock settings, its sizes and a
-// dump of its bytes, as the -l option asks.
+// dump of its bytes, as the -l option asks; and the annotated listing that
+// --list-verbose asks for, which shows each source line beside the bytes it
+// put in the image.
 //
 // The package knows the shape of the listing and nothing of a language. A
 // target gives the text it shows in each place: the name of each symbol's type,
@@ -68,9 +70,7 @@ type DebugUse struct {
 // byte.
 func Render(l Listing) []byte {
 	var b strings.Builder
-	for _, s := range l.Symbols {
-		fmt.Fprintf(&b, "TYPE: %-17s VALUE: %08X          NAME: %s\n", s.Type, s.Value, s.Name)
-	}
+	writeSymbols(&b, l.Symbols)
 	fmt.Fprintf(&b, "\n%s\n\n", l.Heading)
 	for _, s := range l.Settings {
 		fmt.Fprintf(&b, "%s: %s\n", s.Label, s.Value)
@@ -96,6 +96,13 @@ func Render(l Listing) []byte {
 		dump(&b, l.DebugData)
 	}
 	return latin1(b.String())
+}
+
+// writeSymbols writes the line of each symbol, in order.
+func writeSymbols(b *strings.Builder, syms []Symbol) {
+	for _, s := range syms {
+		fmt.Fprintf(b, "TYPE: %-17s VALUE: %08X          NAME: %s\n", s.Type, s.Value, s.Name)
+	}
 }
 
 // Decimal is n in groups of three digits joined by underscores, right

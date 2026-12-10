@@ -1,0 +1,37 @@
+Spin2_v41   CLKMODE $00000000   CLKFREQ 20_000_000   XINFREQ 0   Hub bytes 70
+
+==== fvar_fvars_encoding.spin2  (image #1, hub $00000-$00045) ====
+ line  hub    cog   bytes                     source
+   12  00000        00                        fvars_vals      byte    FVARS 0                 ' 1 byte
+   13  00001        3F                                        byte    FVARS 63                ' 1 byte, largest positive
+   14  00002        C0 00                                     byte    FVARS 64                ' 2 bytes, smallest positive
+   15  00004        40                                        byte    FVARS -64               ' 1 byte, most negative
+   16  00005        BF 7F                                     byte    FVARS -65               ' 2 bytes
+   17  00007        E4 00                                     byte    FVARS 100               ' 2 bytes (the reported case)
+   18  00009        FF 3F                                     byte    FVARS 8191              ' 2 bytes, largest positive
+   19  0000B        80 C0 00                                  byte    FVARS 8192              ' 3 bytes
+   20  0000E        80 40                                     byte    FVARS -8192             ' 2 bytes, most negative
+   21  00010        FF BF 7F                                  byte    FVARS -8193             ' 3 bytes
+   22  00013        FF FF 3F                                  byte    FVARS $F_FFFF           ' 3 bytes, largest positive
+   23  00016        80 80 C0 00                               byte    FVARS $10_0000          ' 4 bytes
+   24  0001A        80 80 40                                  byte    FVARS -$10_0000         ' 3 bytes, most negative
+   25  0001D        FF FF BF FF                               byte    FVARS -$10_0001         ' 4 bytes
+   26  00021        FF FF FF 7F                               byte    FVARS $0FFF_FFFF        ' 4 bytes, largest legal
+   27  00025        80 80 80 80                               byte    FVARS -$1000_0000       ' 4 bytes, smallest legal
+   29  00029        00                        fvar_vals       byte    FVAR 0                  ' 1 byte
+   30  0002A        7F                                        byte    FVAR 127                ' 1 byte, largest
+   31  0002B        80 01                                     byte    FVAR 128                ' 2 bytes
+   32  0002D        FF 7F                                     byte    FVAR $3FFF              ' 2 bytes, largest
+   33  0002F        80 80 01                                  byte    FVAR $4000              ' 3 bytes
+   34  00032        FF FF 7F                                  byte    FVAR $1F_FFFF           ' 3 bytes, largest
+   35  00035        80 80 80 01                               byte    FVAR $20_0000           ' 4 bytes
+   36  00039        FF FF FF FF                               byte    FVAR $1FFF_FFFF         ' 4 bytes, largest legal
+   38  0003D        01 AC 02 02 D4 7D 03      mixed           byte    1, FVAR 300, 2, FVARS -300, 3
+   39  00044        EE EE                                     word    $EEEE
+
+---- symbols ----
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_BYTE          VALUE: FFF00000          NAME: FVARS_VALS
+TYPE: DAT_BYTE          VALUE: FFF00029          NAME: FVAR_VALS
+TYPE: DAT_BYTE          VALUE: FFF0003D          NAME: MIXED

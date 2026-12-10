@@ -4,9 +4,11 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objlayout"
 )
 
@@ -83,6 +85,68 @@ func TestSetSubOffsetWritesOneWord(t *testing.T) {
 	at := 4 + 4 // the entry of instance 1, after the header and instance 0
 	if !bytes.Equal(img[:at], before[:at]) || !bytes.Equal(img[at+2:], before[at+2:]) {
 		t.Errorf("bytes other than the offset word changed:\n got % x\nwas  % x", img, before)
+	}
+}
+
+// Objects reads the object at 0 and each object its instances reach, with
+// where its methods start, in the order reached, an object two instances
+// name once; Structure is the first long of each.
+func TestObjectsAndStructure(t *testing.T) {
+	a, b := &object{methods: 1, code: "aaaa"}, &object{code: "bbbbbb"}
+	root := &object{methods: 2, code: "rr", subs: []*object{a, b, a}}
+	// The distiller keeps one copy of a, after b, which both instances of a
+	// name.
+	img, _, err := distill.Image(objlayout.Layout{}, root.image(), distill.Options{MaxWords: 0x4000})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ownLen := len(root.own([]int{0, 0, 0}))
+	bAt, aAt := ownLen, ownLen+len(b.image())
+	objs, err := objlayout.Objects(img)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []objlayout.Object{
+		{Offset: 0, Size: ownLen, Methods: []int{0, 1}},
+		{Offset: aAt, Size: len(a.image()), Methods: []int{0}},
+		{Offset: bAt, Size: len(b.image())},
+	}
+	if len(objs) != len(want) {
+		t.Fatalf("objects %+v, want %+v", objs, want)
+	}
+	for i := range want {
+		if objs[i].Offset != want[i].Offset || objs[i].Size != want[i].Size || !slices.Equal(objs[i].Methods, want[i].Methods) {
+			t.Errorf("object %d: %+v, want %+v", i, objs[i], want[i])
+		}
+	}
+	recs, err := objlayout.Structure(img)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := func(at int) linetable.Record {
+		return linetable.Record{Kind: linetable.FirstLong, Offset: at, Size: 4, Cog: linetable.NoCog}
+	}
+	if w := []linetable.Record{first(0), first(aAt), first(bAt)}; !slices.Equal(recs, w) {
+		t.Errorf("structure %v, want %v", recs, w)
+	}
+	if _, err := objlayout.Objects(img[:8]); !errors.Is(err, objlayout.ErrTruncated) {
+		t.Errorf("an image cut short in its tables: %v", err)
+	}
+}
+
+// An instance whose offset names an object past the end of the image is the
+// error of reading that object, for Objects and for Structure, which gives no
+// records.
+func TestObjectsAndStructureRefuseAChildPastTheImage(t *testing.T) {
+	root := &object{code: "rr", subs: []*object{{code: "a"}}}
+	img := root.image()
+	var l objlayout.Layout
+	l.SetSubOffset(img, 0, 0, len(img)+8)
+	if objs, err := objlayout.Objects(img); !errors.Is(err, objlayout.ErrTruncated) || objs != nil {
+		t.Errorf("Objects = %v, %v; want no objects and ErrTruncated", objs, err)
+	}
+	if recs, err := objlayout.Structure(img); !errors.Is(err, objlayout.ErrTruncated) || recs != nil {
+		t.Errorf("Structure = %v, %v; want no records and ErrTruncated", recs, err)
 	}
 }
 

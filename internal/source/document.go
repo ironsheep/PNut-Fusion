@@ -23,6 +23,10 @@ type Document struct {
 	// Lines is the text that goes on to the lexer. Lines of files the
 	// document included are among them, each carrying its own file.
 	Lines []Line
+	// Written is the file as it was read, before preprocessing: the line
+	// numbered n is Written[n-1]. It is empty for a document that was not
+	// read from a file.
+	Written []string
 	// Includes are the absolute paths, with links followed, of the files the
 	// document kept with #include, nested ones included, in the order they
 	// were reached. A file
