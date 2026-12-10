@@ -1,17 +1,27 @@
-' calld_far_hub_raw.spin2 - how does the P2 read the 20-bit field of a
-' relative CALLD PA,#addr executed from hub? Bytes or longs?
-'
-' The CALLD under test is written as a raw long, so no assembler encodes it.
-' Its relative field is 1024. The two possible landing addresses each hold a
-' marker that reports which reading the chip used. Every gap between markers
-' is filled with jumps to TRAP, so a landing anywhere else cannot slide into a
-' marker (zero-filled hub would execute as NOPs and slide).
-'
-' Expected listing addresses (check them before running; README.md probe 1):
-'   probe        $00400   raw long $FE10_0400 (CALLD PA, R=1, field 1024)
-'   land_bytes   $00804   = $400 + 4 + 1024        (field read as bytes)
-'   land_longs   $01404   = $400 + 4 + 1024 * 4    (field read as longs)
-'   trap         $01800   any other landing
+'' =========================================================================================
+''
+''   File....... calld_far_hub_raw.spin2
+''   Purpose.... How does the P2 read the 20-bit field of a relative CALLD PA,#addr from hub?
+''   Authors.... Stephen M Moraco
+''   E-mail..... stephen@ironsheep.biz
+''   Started.... 02 Dec 2026
+''   Updated.... 10 Dec 2026
+''
+'' =========================================================================================
+
+{
+  Bytes or longs? The CALLD under test is written as a raw long, so no assembler
+  encodes it. Its relative field is 1024. The two possible landing addresses each
+  hold a marker that reports which reading the chip used. Every gap between markers
+  is filled with jumps to TRAP, so a landing anywhere else cannot slide into a
+  marker (zero-filled hub would execute as NOPs and slide).
+
+  Expected listing addresses (check them before running; README.md probe 1):
+    probe        $00400   raw long $FE10_0400 (CALLD PA, R=1, field 1024)
+    land_bytes   $00804   = $400 + 4 + 1024        (field read as bytes)
+    land_longs   $01404   = $400 + 4 + 1024 * 4    (field read as longs)
+    trap         $01800   any other landing
+}
 
 CON
   _clkfreq = 180_000_000
@@ -49,3 +59,31 @@ land_longs      debug("LONGS: hub CALLD relative field is a long offset")
 trap            debug("TRAP: CALLD landed at an unexpected address")
                 debug("END_SESSION")
                 jmp     #$
+
+CON ' ---- License ----
+
+{{
+ -----------------------------------------------------------------------------------------------
+  MIT License
+
+  Copyright (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+ -----------------------------------------------------------------------------------------------
+}}

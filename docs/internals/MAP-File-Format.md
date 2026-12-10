@@ -762,8 +762,8 @@ CON K = 1
 DAT
 l1  BYTE  0[K]
 l2  BYTE  0[4-K]
-PUB get() : r
-  r := l1
+PUB get() : head
+  head := l1
 ```
 
 ```spin2
@@ -771,8 +771,8 @@ PUB get() : r
 DAT
 first   BYTE  0[1]
 rest    BYTE  0[3]
-PUB get() : r
-  r := first
+PUB get() : head
+  head := first
 ```
 
 Declared as `a : "lab" | K = 1`, `b : "lab" | K = 3` and `c : "other"`, all three

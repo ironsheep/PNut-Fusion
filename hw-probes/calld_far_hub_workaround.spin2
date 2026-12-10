@@ -1,19 +1,30 @@
-' Probe 2: do the documented workarounds for far relative CALLD from hub land on their labels?
-'
-' Erratum: PNut v55 encodes a far, long-aligned relative CALLD PA|PB|PTRA|PTRB,#label in hub
-' code as a count of longs; the chip reads bytes (probe 1b). Two workarounds are tested here,
-' forward and backward, and the compiler's own form is run beside them as a negative leg.
-'
-'   absolute:  calld pa,#\label                          (code runs at its assembled hub address)
-'   raw long:  long CALLD_PA | ((label - ($ + 4)) & $F_FFFF)   (position-independent)
-'
-' Each leg jumps to a site; wherever control lands, a marker reports an id. Every other long in
-' the area jumps to TRAP (id 0). Markers: BACK at $404 (id 1), FWD at $1824 (id 2).
-' Expected listing addresses (check with pnut-ts -d -l): BACK $404, sites $800..$814, site E $820,
-' site F $830, FWD $1824, TRAP $2000.
-'
-' Run: pnut-ts -d calld_far_hub_workaround.spin2
-'      pnut-term-ts --headless -r calld_far_hub_workaround.bin --end-marker --timeout 10
+'' =========================================================================================
+''
+''   File....... calld_far_hub_workaround.spin2
+''   Purpose.... Do the workarounds for far relative CALLD from hub land on their labels?
+''   Authors.... Stephen M Moraco
+''   E-mail..... stephen@ironsheep.biz
+''   Started.... 02 Dec 2026
+''   Updated.... 10 Dec 2026
+''
+'' =========================================================================================
+
+{
+  Probe 2. Erratum: PNut v55 encodes a far, long-aligned relative CALLD PA|PB|PTRA|PTRB,#label
+  in hub code as a count of longs; the chip reads bytes (probe 1b). Two workarounds are tested
+  here, forward and backward, and the compiler's own form is run beside them as a negative leg.
+
+    absolute:  calld pa,#\label                          (code runs at its assembled hub address)
+    raw long:  long CALLD_PA | ((label - ($ + 4)) & $F_FFFF)   (position-independent)
+
+  Each leg jumps to a site; wherever control lands, a marker reports an id. Every other long in
+  the area jumps to TRAP (id 0). Markers: BACK at $404 (id 1), FWD at $1824 (id 2).
+  Expected listing addresses (check with pnut-ts -d -l): BACK $404, sites $800..$814, site E $820,
+  site F $830, FWD $1824, TRAP $2000.
+
+  Run: pnut-ts -d calld_far_hub_workaround.spin2
+       pnut-term-ts --headless -r calld_far_hub_workaround.bin --end-marker --timeout 10
+}
 
 CON
   TRAP_ADDR  = $2000
@@ -110,3 +121,31 @@ legtable
                 long    site_e, 0               ' 11 compiler relative, forward
                 long    site_f, 0               ' 12 compiler relative, backward
                 long    0                       ' end of table
+
+CON ' ---- License ----
+
+{{
+ -----------------------------------------------------------------------------------------------
+  MIT License
+
+  Copyright (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+ -----------------------------------------------------------------------------------------------
+}}

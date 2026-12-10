@@ -32,7 +32,7 @@ shows a wrong landing is caught rather than misread. A probe's answer counts
 only when all its control legs pass in the same run.
 
 Before running, compare the probe's listing (`pnut-ts -d -l <probe>.spin2`)
-with the addresses stated in its header comment. The probes rely on code
+with the addresses stated in the notes at the top of the file. The probes rely on code
 being placed at exact hub addresses, and the listing is how that is checked
 without trusting the instruction under test.
 
@@ -197,7 +197,7 @@ the erratum affects backward calls too. **Both workarounds are proven and may be
 
 Some questions are about what PNut.exe itself compiles, not about the chip: a constant it folds,
 a message it prints. These files are compiled with PNut.exe on Windows (no P2 needed), and the
-listing is read against the controls in each file's header. As with the probes, the answer counts
+listing is read against the controls in the notes at the top of each file. As with the probes, the answer counts
 only when every control reads as stated.
 
 ### Check 1 - `pnut-exe/exp_tiny.spin2`: `EXP2`/`EXP10`/`EXP` of a tiny constant
@@ -219,8 +219,8 @@ wrong**, and pnut-ts matches it (the `.obj` is byte-identical to PNut.exe's).
 **Question.** Does the guard `FABS(x) <. 1e-9 ? 1.0 : EXP2(x)` (and the `EXP10`, `EXP` forms) fold
 to 1.0 on PNut.exe, while leaving normal arguments alone? Where exactly does the defect start?
 
-**Reading the result.** Controls `C0`–`C2` and the defect lines `D1`, `D2` must read as the header
-states (`D1`/`D2` show the compiler still has the defect, so the workaround legs test something).
+**Reading the result.** Controls `C0`–`C2` and the defect lines `D1`, `D2` must read as the file's
+notes state (`D1`/`D2` show the compiler still has the defect, so the workaround legs test something).
 Then `W1`–`W5` must read as stated.
 
 **Result (PNut.exe v55, 2026-12-02, `pnut-exe/exp_tiny_workaround.lst.GOLD`):** every line reads as stated:

@@ -423,8 +423,8 @@ func TestSymbolsBelongToTheCompileThatProducedThem(t *testing.T) {
 
 	t.Run("one image, three symbol sets: every distinct row is kept", func(t *testing.T) {
 		dir := testkit.Dir(t, testkit.Files{
-			"lab.spin2":      "CON K = 1\nDAT\nl1  BYTE  0[K]\nl2  BYTE  0[4-K]\nPUB get() : r\n  r := l1\n",
-			"other.spin2":    "DAT\nfirst   BYTE  0[1]\nrest    BYTE  0[3]\nPUB get() : r\n  r := first\n",
+			"lab.spin2":      "CON K = 1\nDAT\nl1  BYTE  0[K]\nl2  BYTE  0[4-K]\nPUB get() : head\n  head := l1\n",
+			"other.spin2":    "DAT\nfirst   BYTE  0[1]\nrest    BYTE  0[3]\nPUB get() : head\n  head := first\n",
 			"variants.spin2": "{Spin2_v55}\nOBJ\n  a : \"lab\" | K = 1\n  b : \"lab\" | K = 3\n  c : \"other\"\nPUB main()\n  a.get()\n",
 		})
 		r := compileIn(t, dir, "variants.spin2", false)

@@ -1,23 +1,34 @@
-' calld_far_hub_legs.spin2 - probe 1 with its control legs, in one run.
-'
-' One launch slot at hub $400. For each leg the runner writes an instruction
-' word into the slot and jumps to it; the instruction transfers control
-' somewhere, and whatever runs there reports where it landed. Every landing
-' site is a marker with an id; every other long in the area jumps to TRAP
-' (id 0), so nothing can slide into a marker.
-'
-'   id 1  $0404  fell through (the slot did not transfer)
-'   id 2  $0724  rel9 control target
-'   id 3  $0804  = $404 + 1024
-'   id 4  $1404  = $404 + 4096          (= $404 + 1024 * 4)
-'   id 5  $4404  = $404 + 4096 * 4
-'   id 0  TRAP   anything else
-'
-' Each leg lists the id predicted if the chip reads the 20-bit CALLD field as
-' BYTES and the id predicted if it reads LONGS. Control legs predict the same
-' id both ways; a control that lands anywhere else invalidates the run.
-'
-' Build and run: README.md, probe 1.
+'' =========================================================================================
+''
+''   File....... calld_far_hub_legs.spin2
+''   Purpose.... Probe 1 with its control legs, in one run: far hub CALLD, bytes or longs?
+''   Authors.... Stephen M Moraco
+''   E-mail..... stephen@ironsheep.biz
+''   Started.... 02 Dec 2026
+''   Updated.... 10 Dec 2026
+''
+'' =========================================================================================
+
+{
+  One launch slot at hub $400. For each leg the runner writes an instruction
+  word into the slot and jumps to it; the instruction transfers control
+  somewhere, and whatever runs there reports where it landed. Every landing
+  site is a marker with an id; every other long in the area jumps to TRAP
+  (id 0), so nothing can slide into a marker.
+
+    id 1  $0404  fell through (the slot did not transfer)
+    id 2  $0724  rel9 control target
+    id 3  $0804  = $404 + 1024
+    id 4  $1404  = $404 + 4096          (= $404 + 1024 * 4)
+    id 5  $4404  = $404 + 4096 * 4
+    id 0  TRAP   anything else
+
+  Each leg lists the id predicted if the chip reads the 20-bit CALLD field as
+  BYTES and the id predicted if it reads LONGS. Control legs predict the same
+  id both ways; a control that lands anywhere else invalidates the run.
+
+  Build and run: README.md, probe 1.
+}
 
 CON
   _clkfreq  = 180_000_000
@@ -144,3 +155,31 @@ legtable
 ' the compiler's own encoding (field 256): bytes -> $504 (TRAP), longs -> $804
 leg14_ins       long    0, 0, 3                        ' 14 word copied from the slot at start
                 long    0                              ' end of table
+
+CON ' ---- License ----
+
+{{
+ -----------------------------------------------------------------------------------------------
+  MIT License
+
+  Copyright (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+ -----------------------------------------------------------------------------------------------
+}}

@@ -1,16 +1,29 @@
-' Check: does PNut fold EXP2/EXP10/EXP of a tiny constant correctly?
-' Compile with PNut.exe and read the CON values in its listing (or with -l).
-'
-' Controls (must read exactly as shown, or the check is invalid):
-'   C0 = EXP2(0.0)    -> $3F80_0000 (1.0)
-'   C1 = EXP2(1.0)    -> $4000_0000 (2.0)
-'   C2 = EXP2(1e-9)   -> $3F80_0000 (1.0, input small but shift count < 32)
-' Tests (every one should be $3F80_0000; a different value proves the defect):
-'   T1 = EXP2(1e-20)  pnut-ts 1.55.12 gives $3F91_7578
-'   T2 = EXP10(1e-20) pnut-ts 1.55.12 gives $3FC3_BD30
-'   T3 = EXP(1e-20)   pnut-ts 1.55.12 gives $3F99_EE12
-' pnut-ts 1.55.12 reads every control as shown (checked 2026-12-02).
 {Spin2_v51}
+'' =========================================================================================
+''
+''   File....... exp_tiny.spin2
+''   Purpose.... Does PNut fold EXP2/EXP10/EXP of a tiny constant correctly?
+''   Authors.... Stephen M Moraco
+''   E-mail..... stephen@ironsheep.biz
+''   Started.... 02 Dec 2026
+''   Updated.... 10 Dec 2026
+''
+'' =========================================================================================
+
+{
+  Compile with PNut.exe and read the CON values in its listing (or with -l).
+
+  Controls (must read exactly as shown, or the check is invalid):
+    C0 = EXP2(0.0)    -> $3F80_0000 (1.0)
+    C1 = EXP2(1.0)    -> $4000_0000 (2.0)
+    C2 = EXP2(1e-9)   -> $3F80_0000 (1.0, input small but shift count < 32)
+  Tests (every one should be $3F80_0000; a different value proves the defect):
+    T1 = EXP2(1e-20)  pnut-ts 1.55.12 gives $3F91_7578
+    T2 = EXP10(1e-20) pnut-ts 1.55.12 gives $3FC3_BD30
+    T3 = EXP(1e-20)   pnut-ts 1.55.12 gives $3F99_EE12
+  pnut-ts 1.55.12 reads every control as shown.
+}
+
 CON
   C0 = EXP2(0.0)
   C1 = EXP2(1.0)
@@ -20,3 +33,31 @@ CON
   T3 = EXP(1e-20)
 
 PUB main()
+
+CON ' ---- License ----
+
+{{
+ -----------------------------------------------------------------------------------------------
+  MIT License
+
+  Copyright (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+ -----------------------------------------------------------------------------------------------
+}}

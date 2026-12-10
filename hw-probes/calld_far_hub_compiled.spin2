@@ -1,17 +1,27 @@
-' calld_far_hub_compiled.spin2 - where does the COMPILER's own encoding of a
-' far relative CALLD PA,#label from hub actually land?
-'
-' The CALLD is written as an instruction aimed at land_target, 1024 bytes past
-' the next instruction. PNut v55 (p2com.asm @@op_calld_irh) and pnut-ts store
-' that distance in longs: field = 1024/4 = 256. Read by the chip as longs it
-' lands on land_target; read as bytes it lands 256 bytes ahead, on land_short.
-' Every gap is filled with jumps to TRAP so nothing can slide into a marker.
-'
-' Expected listing addresses (check them before running; README.md probe 1):
-'   probe        $00400   CALLD PA,#land_target (pnut-ts 1.55.12: long $FE10_0100)
-'   land_short   $00504   = $400 + 4 + 256         (field 256 read as bytes)
-'   land_target  $00804   = $400 + 4 + 256 * 4     (field 256 read as longs = the label)
-'   trap         $01000   any other landing
+'' =========================================================================================
+''
+''   File....... calld_far_hub_compiled.spin2
+''   Purpose.... Where does the compiler's own far relative CALLD PA,#label from hub land?
+''   Authors.... Stephen M Moraco
+''   E-mail..... stephen@ironsheep.biz
+''   Started.... 02 Dec 2026
+''   Updated.... 10 Dec 2026
+''
+'' =========================================================================================
+
+{
+  The CALLD is written as an instruction aimed at land_target, 1024 bytes past
+  the next instruction. PNut v55 (p2com.asm @@op_calld_irh) and pnut-ts store
+  that distance in longs: field = 1024/4 = 256. Read by the chip as longs it
+  lands on land_target; read as bytes it lands 256 bytes ahead, on land_short.
+  Every gap is filled with jumps to TRAP so nothing can slide into a marker.
+
+  Expected listing addresses (check them before running; README.md probe 1):
+    probe        $00400   CALLD PA,#land_target (pnut-ts 1.55.12: long $FE10_0100)
+    land_short   $00504   = $400 + 4 + 256         (field 256 read as bytes)
+    land_target  $00804   = $400 + 4 + 256 * 4     (field 256 read as longs = the label)
+    trap         $01000   any other landing
+}
 
 CON
   _clkfreq = 180_000_000
@@ -46,3 +56,31 @@ land_target     debug("TARGET: compiled CALLD landed on its label")
 trap            debug("TRAP: CALLD landed at an unexpected address")
                 debug("END_SESSION")
                 jmp     #$
+
+CON ' ---- License ----
+
+{{
+ -----------------------------------------------------------------------------------------------
+  MIT License
+
+  Copyright (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+ -----------------------------------------------------------------------------------------------
+}}
