@@ -1,11 +1,13 @@
 package regress
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -104,8 +106,10 @@ func (j *p1Judgement) compareUnified(args []string, plan unifiedPlan) {
 	case unifiedImage:
 		exit(0)
 		j.compareUnifiedImage(args, j.names)
+		j.compareUnifiedReports(args)
 	case unifiedError:
 		exit(1)
+		j.requireNoListing(args)
 		if plan.errMsg == "" {
 			return
 		}
@@ -118,6 +122,7 @@ func (j *p1Judgement) compareUnified(args []string, plan unifiedPlan) {
 		}
 	case unifiedErrorDirective:
 		exit(1)
+		j.requireNoListing(args)
 		if !strings.Contains(string(r.Stderr), plan.directive) {
 			j.fail(j.names.Stderr, "the unified stderr must hold the #error text %q\n%s", plan.directive, j.diagnostics())
 		}
@@ -129,6 +134,7 @@ func (j *p1Judgement) compareUnified(args []string, plan unifiedPlan) {
 			return
 		}
 		j.compareUnifiedImage(args, sibling)
+		j.compareUnifiedReports(args)
 	case unifiedTreeAlone:
 		exit(0)
 	case unifiedUsage:
@@ -166,6 +172,61 @@ func (j *p1Judgement) compareUnifiedImage(args []string, names p1run.Names) {
 	}
 	if err := CompareBinary(filepath.Join(j.work, filepath.FromSlash(image)), j.goldPath(names.Image)); err != nil {
 		j.fail(names.Image, "%v", err)
+	}
+}
+
+// unifiedListing is the file a unified run writes its listing to, a slash path
+// relative to the run's working folder: beside the top, as the image is.
+func unifiedListing(args []string) string {
+	top, _, _, _ := unifiedReading(args)
+	return strings.TrimSuffix(top, path.Ext(top)) + ".lst"
+}
+
+// requireNoListing holds a unified run that fails to write no listing, as a
+// failing P2 build writes none.
+func (j *p1Judgement) requireNoListing(args []string) {
+	if !slices.Contains(j.leg.terms(), p1corpus.Listing) {
+		return
+	}
+	if name := unifiedListing(args); fileExists(filepath.Join(j.work, filepath.FromSlash(name))) {
+		j.fail(j.names.Stdout, "a failing unified compile must write no listing, but %s exists", name)
+	}
+}
+
+// compareUnifiedReports holds the reports of a unified run that compiled to the
+// information in the reports of its OpenSpin run (p1same.go): the symbols,
+// clock and sizes of -v in the listing the run wrote, and the methods and
+// objects of -u in its stdout. A golden with no such report asks nothing.
+func (j *p1Judgement) compareUnifiedReports(args []string) {
+	stdout, hasStdout := j.gold(j.names.Stdout)
+	if hasStdout && slices.Contains(j.leg.terms(), p1corpus.Listing) {
+		if _, found := readOpenSpinListing(stdout); found {
+			name := unifiedListing(args)
+			lst, err := os.ReadFile(filepath.Join(j.work, filepath.FromSlash(name)))
+			if err != nil {
+				j.fail(j.names.Stdout, "the unified run wrote no listing [%s]: %v", name, err)
+			}
+			for _, problem := range sameListing(stdout, lst) {
+				j.fail(j.names.Stdout, "[%s] lacks what OpenSpin's -v listing tells: %s", name, problem)
+			}
+		}
+	}
+	block, hasBlock := []byte(nil), false
+	if removed, ok := j.gold(j.names.Removed); ok {
+		block, hasBlock = removed, true
+	} else if hasStdout {
+		b, err := p1run.RemovalBlock(stdout)
+		switch {
+		case err == nil:
+			block, hasBlock = b, true
+		case !errors.Is(err, p1run.ErrNoRemovalBlock):
+			j.fail(j.names.Stdout, "%v", err)
+		}
+	}
+	if hasBlock {
+		for _, problem := range sameRemoval(block, j.result.Stdout) {
+			j.fail(j.names.Stdout, "%s\n%s", problem, j.diagnostics())
+		}
 	}
 }
 

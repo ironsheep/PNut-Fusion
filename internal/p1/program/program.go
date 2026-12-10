@@ -33,6 +33,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -156,11 +157,14 @@ type Report struct {
 	Listing, Documentation *listing.Buffer
 	// Info is the records the symbol dump is read from.
 	Info *listing.InfoLog
+	// Symbols are the symbols the object added, to either scope, in the order
+	// it added them: the symbols of Listing's lines, as records.
+	Symbols []symbols.Entry
 }
 
 // report returns the report of the object o, which has compiled.
 func report(o *compile.Object) *Report {
-	return &Report{Listing: o.Symbols.List(), Documentation: o.Documentation, Info: &o.Info}
+	return &Report{Listing: o.Symbols.List(), Documentation: o.Documentation, Info: &o.Info, Symbols: o.Symbols.Added()}
 }
 
 // title is the name the documentation of a compile of the top file top gives

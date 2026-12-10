@@ -146,7 +146,7 @@ func TestP1TakesTheSharedOptions(t *testing.T) {
 		t.Errorf("top.eeprom: %v; want 65536 bytes", err)
 	}
 	for _, opt := range []struct{ word, what string }{
-		{"-l", "listing"}, {"-m", "memory map"},
+		{"-m", "memory map"},
 		{"-i", "preprocessed source"},
 	} {
 		r := testkit.Invocation{Dir: dir}.Run("-q", opt.word, "top.spin")
@@ -160,6 +160,53 @@ func TestP1TakesTheSharedOptions(t *testing.T) {
 		stderr: "pnut-fusion: ERROR- -D FOO=1 is not supported; -D takes a presence-only symbol name (use -D FOO)\r\n"}
 	if r.Code != refused.code || r.Stdout != refused.stdout || r.Stderr != refused.stderr {
 		t.Errorf("-D FOO=1 on P1: exit %d\nstdout %q\nstderr %q\nwant %+v", r.Code, r.Stdout, r.Stderr, refused)
+	}
+}
+
+// TestP1Listing checks that -l writes the listing of a P1 program in the shape
+// of a P2 listing, that --dat-only writes none, and that a compile that fails
+// leaves none, not even one an earlier compile wrote.
+func TestP1Listing(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": spinSource})
+	if r := (testkit.Invocation{Dir: dir}).Run("-q", "-l", "top.spin"); r.Code != 0 || r.Stderr != "" {
+		t.Fatalf("-l: exit %d, stderr %q; want exit 0", r.Code, r.Stderr)
+	}
+	lst, err := os.ReadFile(filepath.Join(dir, "top.lst"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		"TYPE: METHOD            VALUE: ",
+		"\nSpin1\n\nCLKMODE:   $00000000\nCLKFREQ:  12_000_000\n\n\nOBJ bytes: ",
+		"VAR bytes:           0\n\n0000",
+	} {
+		if !strings.Contains(string(lst), want) {
+			t.Errorf("top.lst lacks %q:\n%s", want, lst)
+		}
+	}
+
+	if err := os.Remove(filepath.Join(dir, "top.lst")); err != nil {
+		t.Fatal(err)
+	}
+	r := (testkit.Invocation{Dir: dir}).Run("-q", "-l", "--dat-only", "top.spin")
+	if want := "WARNING: no listing written: --dat-only compiles the DAT blocks alone"; r.Code != 0 || !strings.Contains(r.Stdout, want) {
+		t.Errorf("-l --dat-only: exit %d, stdout %q, stderr %q; want exit 0 and %q", r.Code, r.Stdout, r.Stderr, want)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "top.lst")); !os.IsNotExist(err) {
+		t.Errorf("top.lst after -l --dat-only: %v; want none", err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "top.lst"), []byte("old"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := os.WriteFile(filepath.Join(dir, "top.spin"), []byte("PUB main\n  x := foo(1 2\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if r := (testkit.Invocation{Dir: dir}).Run("-q", "-l", "top.spin"); r.Code != 1 {
+		t.Errorf("-l of a source that fails: exit %d; want exit 1", r.Code)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "top.lst")); !os.IsNotExist(err) {
+		t.Errorf("top.lst after a compile that fails: %v; want it removed", err)
 	}
 }
 

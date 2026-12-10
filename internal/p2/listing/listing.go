@@ -1,14 +1,15 @@
-// Package listing writes the listing of a compiled program: its symbols,
+// Package listing writes the listing of a compiled P2 program: its symbols,
 // its clock setting, its size and a dump of its bytes, as the -l option
-// asks.
+// asks. It gives the shared renderer (internal/listing) the P2 names and
+// settings.
 package listing
 
 import (
 	"fmt"
-	"math/big"
 	"strconv"
 	"strings"
 
+	shared "github.com/ironsheep/PNut-Fusion/internal/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
 
@@ -107,39 +108,29 @@ func typeName(t spin2.ElementType) string {
 // byte: a child object's instance above 32 is written as the byte of that
 // value.
 func Render(l Listing) []byte {
-	var b strings.Builder
-	for _, s := range l.Symbols {
-		fmt.Fprintf(&b, "TYPE: %-17s VALUE: %08X          NAME: %s\n", typeName(s.Type), s.Value, symbolName(s))
+	out := shared.Listing{
+		Symbols:      make([]shared.Symbol, len(l.Symbols)),
+		Heading:      fmt.Sprintf("Spin2_v%d", l.Version),
+		PasmMode:     l.PasmMode,
+		Image:        l.Image,
+		RemovedBytes: l.RemovedBytes,
+		VarBytes:     l.VarBytes,
+		DebugData:    l.DebugData,
 	}
-	fmt.Fprintf(&b, "\nSpin2_v%d\n\n", l.Version)
+	for i, s := range l.Symbols {
+		out.Symbols[i] = shared.Symbol{Type: typeName(s.Type), Value: s.Value, Name: symbolName(s)}
+	}
 	if v, ok := ownValue(l.Symbols, "CLKMODE_"); ok {
-		fmt.Fprintf(&b, "CLKMODE: %11s\n", fmt.Sprintf("$%08X", v))
+		out.Settings = append(out.Settings, shared.Setting{Label: "CLKMODE", Value: shared.Hex(v)})
 	}
 	if v, ok := ownValue(l.Symbols, "CLKFREQ_"); ok {
-		fmt.Fprintf(&b, "CLKFREQ: %s\n", decimal(int(v)))
+		out.Settings = append(out.Settings, shared.Setting{Label: "CLKFREQ", Value: shared.Decimal(int(v))})
 	}
-	fmt.Fprintf(&b, "XINFREQ: %s\n", decimal(int(l.XinFreq)))
-	if l.PasmMode {
-		fmt.Fprintf(&b, "\n\nHub bytes: %s\n\n", decimal(len(l.Image)))
-	} else {
-		b.WriteString("\n")
-		if l.RemovedBytes > 0 {
-			fmt.Fprintf(&b, "\nRedundant OBJ bytes removed: %s\n", decimal(l.RemovedBytes))
-		}
-		fmt.Fprintf(&b, "\nOBJ bytes: %s\n", decimal(len(l.Image)))
-		fmt.Fprintf(&b, "VAR bytes: %s\n", decimal(l.VarBytes))
-		if d := l.Debug; d != nil {
-			fmt.Fprintf(&b, "\nDEBUG records: %s of %d (%s%%)\n", decimal(d.Records), d.MaxRecords, percent(d.Records, d.MaxRecords))
-			fmt.Fprintf(&b, "DEBUG data:    %s of %d bytes (%s%%)\n", decimal(d.Bytes), d.MaxBytes, percent(d.Bytes, d.MaxBytes))
-		}
-		b.WriteString("\n")
+	out.Settings = append(out.Settings, shared.Setting{Label: "XINFREQ", Value: shared.Decimal(int(l.XinFreq))})
+	if d := l.Debug; d != nil {
+		out.Debug = &shared.DebugUse{Records: d.Records, MaxRecords: d.MaxRecords, Bytes: d.Bytes, MaxBytes: d.MaxBytes}
 	}
-	dump(&b, l.Image)
-	if len(l.DebugData) > 0 {
-		b.WriteString("\n\nDEBUG data\n\n")
-		dump(&b, l.DebugData)
-	}
-	return latin1(b.String())
+	return shared.Render(out)
 }
 
 // symbolName is a symbol's name with its instance: ",XX" in hex for
@@ -162,62 +153,4 @@ func ownValue(syms []Symbol, name string) (uint32, bool) {
 		}
 	}
 	return 0, false
-}
-
-// decimal is n in groups of three digits joined by underscores, right
-// aligned in 11 columns.
-func decimal(n int) string {
-	digits := strconv.Itoa(n)
-	var g strings.Builder
-	for i, c := range digits {
-		if i > 0 && (len(digits)-i)%3 == 0 {
-			g.WriteByte('_')
-		}
-		g.WriteRune(c)
-	}
-	return fmt.Sprintf("%11s", g.String())
-}
-
-// percent is 100*n/limit to one decimal place, a half rounded up, from the
-// exact value of the 64-bit float quotient.
-func percent(n, limit int) string {
-	x := float64(n) / float64(limit) * 100
-	exact := new(big.Float).SetFloat64(x).Text('f', 1100)
-	whole, frac, _ := strings.Cut(exact, ".")
-	units, _ := new(big.Int).SetString(whole+frac[:1], 10)
-	if frac[1] >= '5' {
-		units.Add(units, big.NewInt(1))
-	}
-	s := units.String()
-	if len(s) < 2 {
-		s = "0" + s
-	}
-	return s[:len(s)-1] + "." + s[len(s)-1:]
-}
-
-// dump writes data as lines of 16 bytes: the offset, the bytes in hex,
-// and the bytes as ASCII, a dot for each byte that is not printable.
-func dump(b *strings.Builder, data []byte) {
-	for off := 0; off < len(data); off += 16 {
-		line := data[off:min(off+16, len(data))]
-		var hex, ascii strings.Builder
-		for _, c := range line {
-			fmt.Fprintf(&hex, "%02X ", c)
-			if c >= 0x20 && c <= 0x7E {
-				ascii.WriteByte(c)
-			} else {
-				ascii.WriteByte('.')
-			}
-		}
-		fmt.Fprintf(b, "%05X- %-48s  '%s'\n", off, hex.String(), ascii.String())
-	}
-}
-
-// latin1 is s with each character as one byte.
-func latin1(s string) []byte {
-	out := make([]byte, 0, len(s))
-	for _, r := range s {
-		out = append(out, byte(r))
-	}
-	return out
 }

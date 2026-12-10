@@ -18,10 +18,11 @@ import (
 // The unified leg carries out each P1 run a second time, on the unified
 // command line (p1run.UnifiedArgs), and holds it to the run's goldens by
 // what the run's class can be compared on. The goldens are OpenSpin's, so
-// the leg compares what both command lines must agree on: the image, and
-// for a failing run the exit code and the error. A run with no unified form,
-// or whose outcome the unified command line rightly changes, is skipped by
-// name, with its reason.
+// the leg compares what both command lines must agree on: the image, for a
+// failing run the exit code and the error, and for a run that reports (-v,
+// -u) the information of OpenSpin's report in the unified one (p1same.go). A
+// run with no unified form, or whose outcome the unified command line rightly
+// changes, is skipped by name, with its reason.
 
 // unifiedClass is how the unified leg compares a run.
 type unifiedClass string
@@ -63,14 +64,13 @@ const (
 	skipAltRules     = "-a: OpenSpin's alternate preprocessor rules exist only under --openspin"
 	skipSymbols      = "-s: no unified form"
 	skipFiles        = "-f: no unified form; --archive is proved on its own"
-	skipListing      = "-v: the unified listing (-l) is not in this build yet"
 	skipDocError     = "-d: the unified command line builds no documentation, so the error is the documentation's"
 	skipUnplanned    = "no unified expectation is defined for the run's outcome"
 )
 
 // unifiedSkips is every reason, in the order the leg tests and reports them:
 // a run with two reasons is skipped for the first.
-var unifiedSkips = []string{skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipListing, skipDocError, skipUnplanned}
+var unifiedSkips = []string{skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipDocError, skipUnplanned}
 
 // unifiedPlan is how the unified leg treats one run: skipped for a reason,
 // or compared by its class on what the goldens say.
@@ -120,8 +120,6 @@ func (l p1Leg) unifiedPlan() unifiedPlan {
 		return skip(skipSymbols)
 	case slices.Contains(terms, p1corpus.Files):
 		return skip(skipFiles)
-	case slices.Contains(terms, p1corpus.Listing):
-		return skip(skipListing)
 	}
 	names, err := p1run.NamesOf(l.run, l.kind)
 	if err != nil {

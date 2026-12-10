@@ -117,7 +117,7 @@ anywhere in the command line, choose instead):
 
 The help is always laid out for 80 columns, whatever the width of your terminal, so it reads the same on screen, in a pipe and in a log.
 
-**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It removes unused methods and objects with `-u`, as OpenSpin does (see below). It does not yet write the P1 listing, memory map or preprocessed source: `-l`, `-m` and `-i` on a P1 compile stop with* `ERROR- P1 (Spin/PASM) listing is not in this build yet` *(naming the option's output) and exit code 1. `--list-verbose`, `-t`, `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
+**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It removes unused methods and objects with `-u`, as OpenSpin does (see below). With `-l` it writes the P1 listing, in the shape of the P2 listing, and with `-u` the lists of what was removed are printed as with `-v`; with `--dat-only` no listing is written and a warning says so. It does not yet write the P1 memory map or preprocessed source: `-m` and `-i` on a P1 compile stop with* `ERROR- P1 (Spin/PASM) memory map is not in this build yet` *(naming the option's output) and exit code 1. `--list-verbose`, `-t`, `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
 
 ## Choosing the chip
 
@@ -159,7 +159,7 @@ pnut-fusion: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `-M, --eeprom-size` | refused | the size of the EEPROM image: 32768 bytes unless you give it, at most 16777216 |
 | `--dat-only` | refused | writes `name.dat`, holding only the DAT sections, in place of the `.binary` |
 | `--no-preprocess` | compiles the source as written: a `#` line is a line of source | the preprocessor is off, as with OpenSpin's `-p` |
-| `-u, --unused` | refused: on P2 it arrives with dead-code removal | removes unused methods and objects, as OpenSpin's `-u` does: it compiles twice, the second time without what the first shows no call reaches, and prints `Unused Method Elimination:` with what it removed (the names too, with `-v`) before the lines that announce the files written; `-q` leaves them out. OpenSpin's own mistakes in it are kept for now, and it removes no more than OpenSpin's does |
+| `-u, --unused` | refused: on P2 it arrives with dead-code removal | removes unused methods and objects, as OpenSpin's `-u` does: it compiles twice, the second time without what the first shows no call reaches, and prints `Unused Method Elimination:` with what it removed (the names too, with `-v` or `-l`) before the lines that announce the files written; `-q` leaves them out. OpenSpin's own mistakes in it are kept for now, and it removes no more than OpenSpin's does |
 | `-d` | compiles with DEBUG | refused |
 | `-a` | names the binary `.binary` | accepted, with no effect: the P1 image is always `.binary` |
 | `-O` | writes the `.obj` files | refused: no P1 object file format is defined |

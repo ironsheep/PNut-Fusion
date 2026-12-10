@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
+	"github.com/ironsheep/PNut-Fusion/internal/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/unused"
@@ -69,7 +70,8 @@ func writeImage(dir, name string, data []byte) {
 
 // compileP1 compiles the session's source for P1 and writes its images: the
 // .binary, or the .dat under --dat-only, and the .eeprom under -F, each
-// announced as a P2 build announces its outputs. The preprocessor's messages
+// announced as a P2 build announces its outputs, and under -l the listing, in
+// the shape of a P2 listing. The preprocessor's messages
 // go to stderr as OpenSpin writes them, and an error as a diagnostic, on
 // stderr. Under -u the program is compiled as OpenSpin's -u compiles it (package
 // unused), and what the second compile left out is told in OpenSpin's lines
@@ -78,8 +80,6 @@ func writeImage(dir, name string, data []byte) {
 func (s *session) compileP1() int {
 	o := &s.opts
 	switch {
-	case o.List:
-		return p1Unsupported(s.env.Stderr, "listing", "\r\n")
 	case o.Map:
 		return p1Unsupported(s.env.Stderr, "memory map", "\r\n")
 	case o.Intermediate:
@@ -117,11 +117,20 @@ func (s *session) compileP1() int {
 	if removal != nil && !o.Quiet {
 		// The removal is told as OpenSpin tells it, in lines of its own, between
 		// the compile's lines and the lines that announce the files written.
-		for _, line := range removal.Lines(o.Verbose) {
+		// The lists of what was left out are the listing's: -l names them as -v does,
+		// since the listing it writes is of the program that is left.
+		for _, line := range removal.Lines(o.Verbose || o.List) {
 			s.report.raw(line + "\r\n")
 		}
 	}
 	a := artifacts{binary: res.Image}
+	switch {
+	case o.List && o.DatOnly:
+		// A compile of DAT blocks alone has no clock and no object file to list.
+		s.report.info("WARNING: no listing written: --dat-only compiles the DAT blocks alone; leave out --dat-only to get the listing")
+	case o.List:
+		a.listing = listing.Render(res.Listing())
+	}
 	if o.FlashFile && !o.DatOnly {
 		eeprom, err := res.Eeprom(o.EepromBytes())
 		if err != nil {

@@ -131,32 +131,3 @@ func TestSymbolLines(t *testing.T) {
 		t.Errorf("symbol lines %q, want %q", g, want)
 	}
 }
-
-// percent rounds as JavaScript's toFixed(1): from the float quotient's
-// exact value, a half up. The figures are node's.
-func TestPercent(t *testing.T) {
-	for _, c := range []struct {
-		n, limit int
-		want     string
-	}{
-		{1, 255, "0.4"}, {6, 10748, "0.1"}, {1, 400, "0.3"}, {1, 8, "12.5"}, {5, 16, "31.3"},
-		{255, 255, "100.0"}, {0, 255, "0.0"}, {1, 40, "2.5"}, {3, 40, "7.5"}, {100, 255, "39.2"},
-	} {
-		if got := percent(c.n, c.limit); got != c.want {
-			t.Errorf("percent(%d, %d) = %q, want %q", c.n, c.limit, got, c.want)
-		}
-	}
-}
-
-// decimal groups as en-US toLocaleString, with underscores, right-aligned
-// in 11 columns and never cut. The figures are node's.
-func TestDecimal(t *testing.T) {
-	for n, want := range map[int]string{
-		0: "          0", 7: "          7", 999: "        999", 1000: "      1_000",
-		20_000_000: " 20_000_000", 4_294_967_295: "4_294_967_295",
-	} {
-		if got := decimal(n); got != want {
-			t.Errorf("decimal(%d) = %q, want %q", n, got, want)
-		}
-	}
-}
