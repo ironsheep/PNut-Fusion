@@ -68,22 +68,92 @@ func (s *session) cacheOptions() *compile.CacheOptions {
 		Includes:  s.includes,
 		Undefines: s.undefines,
 		Now:       s.now(),
-		// An archive lists the data files the compile reads, which an object
-		// served from the cache does not read.
-		NoServe: s.opts.Archive,
+		Files:     s.tree(),
 	}
+}
+
+// cacheMode is how a build of the options asked for uses the object cache,
+// when it uses it less than a plain build does: the option that decides it,
+// why, and whether the build still keeps the objects it compiles. The zero
+// cacheMode reads the cache and writes it.
+type cacheMode struct {
+	option, why string
+	writes      bool
+}
+
+// reads reports whether the build may be served objects from the cache.
+func (m cacheMode) reads() bool { return m.option == "" }
+
+// used reports whether the build reads the cache or writes it.
+func (m cacheMode) used() bool { return m.reads() || m.writes }
+
+// Why a build does not read the object cache, or write it, as cacheLine says.
+const (
+	whyNoLineTable    = "since an entry holds no line table"
+	whyCompilesTwice  = "which compiles the program twice"
+	whyLinksNothing   = "whose objects no program links"
+	whyAsksForObjects = "which asks for the objects compiled"
+)
+
+// p2CacheMode is how a P2 build uses the cache. A build that writes the
+// annotated listing records each object's line table, which no entry holds:
+// it is served nothing, and keeps what it compiles (the compile's own rule,
+// in cacheLookup).
+func (s *session) p2CacheMode() cacheMode {
+	if s.opts.ListVerbose {
+		return cacheMode{option: "--list-verbose", why: whyNoLineTable, writes: true}
+	}
+	return cacheMode{}
+}
+
+// p1CacheMode is how a P1 build uses the cache. The annotated listing needs
+// each object's line table, which no entry holds, so that build reads nothing
+// and keeps what it compiles. A removal of unused code compiles the program
+// twice, the second time without what the first shows unused, and a compile of
+// the DAT blocks alone makes no object a program links: neither reads the
+// cache or writes it.
+func (s *session) p1CacheMode() cacheMode {
+	switch o := &s.opts; {
+	case o.Unused:
+		return cacheMode{option: "-u", why: whyCompilesTwice}
+	case o.DatOnly:
+		return cacheMode{option: "--dat-only", why: whyLinksNothing}
+	case o.ListVerbose:
+		return cacheMode{option: "--list-verbose", why: whyNoLineTable, writes: true}
+	}
+	return cacheMode{}
+}
+
+// cacheLine is the line that says how a build used the cache store, whose mode
+// is m, or "" for a build that has nothing to say: how many objects it served
+// and how many it did not, or, for a build the mode kept from reading the
+// cache, how many objects it kept, or that it did not use the cache.
+func cacheLine(store *cache.Store, m cacheMode) string {
+	switch {
+	case !m.used():
+		return fmt.Sprintf("Object cache: not used under [%s], %s", m.option, m.why)
+	case store == nil:
+		return ""
+	}
+	hits, misses := store.Stats()
+	switch {
+	case hits+misses > 0:
+		return fmt.Sprintf("Object cache: %d hit(s), %d miss(es) (%s)", hits, misses, store.Dir())
+	case !m.reads():
+		return fmt.Sprintf("Object cache: not read under [%s], %s; %d object(s) written (%s)", m.option, m.why, store.Written(), store.Dir())
+	}
+	return ""
 }
 
 // reportCache says how the cache did, once the objects of the program have
 // compiled and before anything is written: how many objects it served and how
-// many it did not.
+// many it did not, or why it read none.
 func (s *session) reportCache(cs *compile.Session) {
 	if s.store == nil || cs == nil || !cs.TreeCompiled() {
 		return
 	}
-	hits, misses := s.store.Stats()
-	if hits+misses > 0 {
-		s.report.info(fmt.Sprintf("Object cache: %d hit(s), %d miss(es) (%s)", hits, misses, s.store.Dir()))
+	if line := cacheLine(s.store, s.p2CacheMode()); line != "" {
+		s.report.info(line)
 	}
 }
 
@@ -167,44 +237,75 @@ func (s *session) readMap() *string {
 // sizes, because a cache that serves wrong output is only actionable when it
 // says which output disagreed. It reports whether the two agree.
 func (s *session) verifyAgainst(ref *reference) bool {
-	var problems []string
+	var v verdict
 	if ref.binary != nil {
-		cached, err := os.ReadFile(s.resolve(s.outputs.binary))
-		switch {
-		case err != nil:
-			problems = append(problems, fmt.Sprintf("the cached build produced no binary, the uncached one produced %d bytes", len(ref.binary)))
-		case !bytes.Equal(cached, ref.binary):
-			// The same size is the nastier case, and one number printed twice
-			// would read like a broken checker, so it says where instead.
-			if len(cached) == len(ref.binary) {
-				problems = append(problems, fmt.Sprintf("binary differs — same size (%d bytes), first difference at byte %d",
-					len(cached), firstDifference(cached, ref.binary)))
-			} else {
-				problems = append(problems, fmt.Sprintf("binary differs — cached %d bytes, uncached %d bytes", len(cached), len(ref.binary)))
-			}
-		}
+		v.compareBinary(readIfPresent(s.resolve(s.outputs.binary)), ref.binary)
 	}
 	if ref.mapped != nil {
 		switch cachedMap := s.readMap(); {
 		case cachedMap == nil:
-			problems = append(problems, "the cached build produced no map, the uncached one did")
+			v.add("the cached build produced no map, the uncached one did")
 		case *cachedMap != *ref.mapped:
-			problems = append(problems, "map differs from the uncached build")
+			v.add("map differs from the uncached build")
 		}
 	}
-	if len(problems) == 0 {
-		s.report.info("Object cache verified: output matches an uncached build")
+	if v.agrees() {
+		s.report.info(verifiedLine)
 		return true
 	}
-	lines := make([]string, len(problems))
-	for i, p := range problems {
+	s.report.error(v.failure())
+	return false
+}
+
+// verifiedLine says that a cached build reproduced the uncached one.
+const verifiedLine = "Object cache verified: output matches an uncached build"
+
+// verdict is how a cached build differs from the uncached one, as --cache-verify
+// finds it, on either command line: one problem for each difference.
+type verdict struct{ problems []string }
+
+// add notes a difference.
+func (v *verdict) add(problem string) { v.problems = append(v.problems, problem) }
+
+// agrees reports whether no difference was found.
+func (v *verdict) agrees() bool { return len(v.problems) == 0 }
+
+// compareBinary notes a difference between the binary the cached build wrote,
+// nil when it wrote none, and the uncached build's.
+func (v *verdict) compareBinary(cached, uncached []byte) {
+	switch {
+	case cached == nil && uncached != nil:
+		v.add(fmt.Sprintf("the cached build produced no binary, the uncached one produced %d bytes", len(uncached)))
+	case bytes.Equal(cached, uncached):
+	case len(cached) == len(uncached):
+		// The same size is the nastier case, and one number printed twice would
+		// read like a broken checker, so it says where instead.
+		v.add(fmt.Sprintf("binary differs — same size (%d bytes), first difference at byte %d",
+			len(cached), firstDifference(cached, uncached)))
+	default:
+		v.add(fmt.Sprintf("binary differs — cached %d bytes, uncached %d bytes", len(cached), len(uncached)))
+	}
+}
+
+// failure is the message of a verification that found differences, naming each.
+func (v *verdict) failure() string {
+	lines := make([]string, len(v.problems))
+	for i, p := range v.problems {
 		lines[i] = "  - " + p
 	}
-	s.report.error("Object cache VERIFICATION FAILED — a cached build did not reproduce the uncached result:\n" +
+	return "Object cache VERIFICATION FAILED — a cached build did not reproduce the uncached result:\n" +
 		strings.Join(lines, "\n") +
 		"\n  Rebuild with --cache-clear to recover, and please report this: a cache hit served content " +
-		"a fresh compile would not have produced.")
-	return false
+		"a fresh compile would not have produced."
+}
+
+// readIfPresent is the content of the file name, or nil when it cannot be read.
+func readIfPresent(name string) []byte {
+	data, err := os.ReadFile(name)
+	if err != nil {
+		return nil
+	}
+	return data
 }
 
 // firstDifference is the 1-based place of the first byte at which a and b
@@ -224,4 +325,10 @@ func firstDifference(a, b []byte) int {
 // that has no source line to be reported at.
 func cacheDirFailure(err error) (*cache.DirError, bool) {
 	return errors.AsType[*cache.DirError](err)
+}
+
+// isCacheDirFailure reports whether err is a failure of the cache folder.
+func isCacheDirFailure(err error) bool {
+	_, ok := cacheDirFailure(err)
+	return ok
 }

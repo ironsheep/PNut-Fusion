@@ -74,7 +74,13 @@ type Session struct {
 	// subtree. manifests are the files the finished objects of the level being
 	// compiled were made of. removedTotal is the bytes the distillers have
 	// removed from every object finished. baudSets counts the settings of
-	// DOWNLOAD_BAUD. deepest is the deepest level of an object begun.
+	// DOWNLOAD_BAUD. deepest is the deepest level of an object begun. reads
+	// are the reads of the objects begun below the top, each object's file and
+	// includes as it begins and its data files as it finds them, and the reads
+	// an object served from the cache stands for, in that order: the part from
+	// where an object began is what its subtree read, a file the build had read
+	// before among them.
+	reads        []source.Reading
 	injects      []injection
 	manifests    [][]cache.File
 	removedTotal int
@@ -153,9 +159,10 @@ type CacheOptions struct {
 	Includes, Undefines []string
 	// Now is the time the entries are stamped with in their notes.
 	Now time.Time
-	// NoServe makes the compile serve no object from the cache. Every object
-	// compiles, and is kept.
-	NoServe bool
+	// Files is the build's file system, whose record of the files the build
+	// reads, if it keeps one, is told of the reads an object served from the
+	// cache stands for. The zero Tree keeps no record.
+	Files source.Tree
 }
 
 // ExportReplayer is what an ObjectFiles implements to be told the preprocessor
@@ -195,6 +202,10 @@ type ObjectSource struct {
 	// Exports are the preprocessor symbols the file's preprocessing
 	// exported, in the order it did.
 	Exports []string
+	// Read is how the search found the file, and so how a read of it is
+	// recorded, whether or not the build reads it again; the zero Reading when
+	// the loader does not say.
+	Read source.Reading
 }
 
 // DataFile is a data file found.
@@ -205,6 +216,9 @@ type DataFile struct {
 	// Name is the file's name as the statement wrote it, which messages give;
 	// empty means the last element of Path.
 	Name string
+	// Rel is the name the search found the file by, below the folder it found
+	// it in (source.Located.Rel).
+	Rel string
 }
 
 // NewSession returns the state of a new compile.

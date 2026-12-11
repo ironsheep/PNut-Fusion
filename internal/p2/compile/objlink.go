@@ -100,6 +100,7 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	s := t.s
 	var mark *cacheMark
 	if depth > 0 && s.opts.Cache != nil {
+		s.noteReads(src)
 		hit, m, err := s.cacheLookup(src, d, depth)
 		if err != nil {
 			return nil, err

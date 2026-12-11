@@ -10,6 +10,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
@@ -26,7 +27,9 @@ import (
 //   - the bytes the distillers removed from it, and the DOWNLOAD_BAUD its CON
 //     blocks set, which later objects and the listing read;
 //   - its names and its tree of children, which the memory map is written from;
-//   - its manifest, which the parent's entry folds into its own.
+//   - its manifest, which the parent's entry folds into its own;
+//   - the reads of the files it stands for, its data files and the files of the
+//     objects below it, which a record of the files the build read is told of.
 //
 // A payload that is not what a compile stored is a damaged cache, and stops
 // the build: it is never compiled over in silence.
@@ -49,7 +52,7 @@ type cacheMark struct {
 	// were when the object was read.
 	own []cache.File
 	// The lengths of the compile's records, and its settings, at the lookup.
-	exports, injects, manifests, removed, bauds int
+	exports, injects, manifests, removed, bauds, reads int
 	// deepest is the deepest level begun, before this object.
 	deepest int
 }
@@ -73,6 +76,18 @@ func objectName(src ObjectSource) string {
 	return src.Name
 }
 
+// noteReads adds the reads of an object's file and its includes to those of
+// the compile, as the object begins: read now, or, for a file the build read
+// before, when it was first read.
+func (s *Session) noteReads(src ObjectSource) {
+	if src.Read.Path != "" {
+		s.reads = append(s.reads, src.Read)
+	}
+	if src.Source != nil {
+		s.reads = append(s.reads, src.Source.IncludeReads...)
+	}
+}
+
 // cacheLookup looks the object up in the cache. It returns the unit that
 // stands in for the object's compile when the entry is found current, and
 // otherwise the mark the compile of the object stores its entry with.
@@ -90,6 +105,7 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 		manifests: len(s.manifests),
 		removed:   s.removedTotal,
 		bauds:     s.baudSets,
+		reads:     len(s.reads),
 	}
 	if d.overrides != nil {
 		for sym := range d.overrides.All() {
@@ -101,6 +117,7 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 		lines[i] = l.Text
 	}
 	m.key = c.Store.Key(cache.KeyInputs{
+		Target:    cache.P2,
 		Name:      m.name,
 		Lines:     lines,
 		Overrides: m.overrides,
@@ -120,11 +137,10 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 	}
 
 	// A compile that records line tables is served nothing: an entry holds no
-	// table. Nor is a compile that asks for none (CacheOptions.NoServe). Each
-	// still compiles into the cache.
+	// table. It still compiles into the cache.
 	var hit *cache.Hit
 	var err error
-	if !s.opts.Lines && !c.NoServe {
+	if !s.opts.Lines {
 		hit, err = c.Store.Lookup(m.key)
 	}
 	if corrupt, ok := errors.AsType[*cache.CorruptError](err); ok {
@@ -217,6 +233,11 @@ func (s *Session) replay(m *cacheMark, hit *cache.Hit, depth int) (objtree.Unit[
 		undo()
 		return nil, false, nil
 	}
+	reads := source.MapPaths(dbg.Reads, s.opts.Cache.Store.Unscope)
+	if err := s.opts.Cache.Files.ReplayAll(reads); err != nil {
+		return nil, false, s.cacheError("%s", err)
+	}
+	s.reads = append(s.reads, reads...)
 
 	s.exported = append(s.exported, dbg.SubtreeExports...)
 	if r, ok := s.opts.Objects.(ExportReplayer); ok {
@@ -277,6 +298,7 @@ func (u *objUnit) store(b *built) error {
 	s.manifests = append(s.manifests[:m.manifests], manifest)
 
 	dbg := dbgPayload{
+		Reads:          source.MapPaths(s.reads[m.reads:], c.Store.Scope),
 		SubtreeExports: slices.Clone(s.exported[m.exports:]),
 		Levels:         s.deepest - m.depth,
 		RemovedBytes:   s.removedTotal - m.removed,

@@ -562,7 +562,7 @@ func (s *session) tree() source.Tree { return source.Tree{Root: s.workDir, Recor
 func (s *session) dataFile(name string) (compile.DataFile, error) {
 	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
 	tree := s.tree()
-	found, err := source.Locate(source.Data, roots, name, tree)
+	found, err := source.LocateAs(source.Data, roots, name, tree)
 	if err != nil {
 		return compile.DataFile{}, err
 	}
@@ -572,6 +572,7 @@ func (s *session) dataFile(name string) (compile.DataFile, error) {
 		Data:     data,
 		Readable: err == nil,
 		Name:     filepath.Base(tree.Resolve(found.Spec)),
+		Rel:      found.Rel,
 	}, nil
 }
 

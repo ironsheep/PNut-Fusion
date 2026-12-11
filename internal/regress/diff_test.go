@@ -7,6 +7,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
 
 // TestP2Diff compiles the diagnostic cases with the Go compiler and with the
@@ -38,6 +39,7 @@ func TestP2Diff(t *testing.T) {
 	ref := External{Path: refPath}
 	requireReferenceLevel(t, ref)
 	var own Runner = InProcess{}
+	started := time.Now()
 
 	tallies := make(map[string]*diffTally)
 	for _, suite := range P2Suites {
@@ -56,8 +58,8 @@ func TestP2Diff(t *testing.T) {
 				all.declared.Add(tl.declared.Load())
 			}
 		}
-		fmt.Printf("diff total: compared %d of %d cases, %d declared, %d declared in the list\n",
-			all.selected.Load(), all.ran.Load(), all.declared.Load(), len(Declared))
+		fmt.Printf("diff total: compared %d of %d cases, %d declared, %d declared in the list, in %s\n",
+			all.selected.Load(), all.ran.Load(), all.declared.Load(), len(Declared), seconds(time.Since(started)))
 	})
 
 	for _, suite := range P2Suites {

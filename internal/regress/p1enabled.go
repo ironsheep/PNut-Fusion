@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
@@ -91,6 +92,19 @@ type p1Tally struct {
 	mu       sync.Mutex
 	executed int
 	heldBack map[P1Class]int
+	// started is when the first admitted run began, for the report's elapsed
+	// time; it is zero until one has.
+	started time.Time
+}
+
+// begin notes that a run has started; the first call sets the clock the report
+// reads.
+func (t *p1Tally) begin() {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if t.started.IsZero() {
+		t.started = time.Now()
+	}
 }
 
 // admit returns the legs the gate admits for area, and counts the rest as held
@@ -126,12 +140,25 @@ func (t *p1Tally) report(g *p1Gate) string {
 	if len(g.areas) > 0 {
 		areas = strings.Join(g.areas, ", ")
 	}
+	var elapsed time.Duration
+	if !t.started.IsZero() {
+		elapsed = time.Since(t.started)
+	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s: %d runs executed on the binary; areas listed: %s\n", TargetP1.Name, t.executed, areas)
+	fmt.Fprintf(&b, "%s: %d runs executed on the binary in %s; areas listed: %s\n", TargetP1.Name, t.executed, seconds(elapsed), areas)
 	for _, class := range P1Classes {
 		if !slices.Contains(g.classes, class) {
 			fmt.Fprintf(&b, "%s: class %s is not listed: %d runs held back\n", TargetP1.Name, class, t.heldBack[class])
 		}
 	}
 	return b.String()
+}
+
+// seconds is d in seconds to one decimal, as the summary lines give a time.
+func seconds(d time.Duration) string { return fmt.Sprintf("%.1fs", d.Seconds()) }
+
+// workSeconds is the time a leg took, summed over its parallel runs, so that
+// it can exceed the wall time of the suite it ran inside.
+func workSeconds(d time.Duration) string {
+	return "the leg took " + seconds(d) + ", summed over its parallel runs"
 }

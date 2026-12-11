@@ -3,6 +3,7 @@ package regress
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strings"
@@ -276,6 +277,10 @@ func TestP1ClassOfRuns(t *testing.T) {
 	}
 }
 
+// elapsedTime matches the time a summary line gives, in seconds to one decimal,
+// with the space before it.
+var elapsedTime = regexp.MustCompile(` in [0-9]+\.[0-9]s`)
+
 // TestP1GateRunsListedAreasAndClasses runs the fixture corpus under gates and
 // holds which compiles happen and what is reported as held back.
 func TestP1GateRunsListedAreasAndClasses(t *testing.T) {
@@ -320,8 +325,13 @@ func TestP1GateRunsListedAreasAndClasses(t *testing.T) {
 			if !slices.Equal(runner.calls, tc.calls) {
 				t.Errorf("compiled %q, want %q", runner.calls, tc.calls)
 			}
-			if !strings.HasSuffix(out.String(), tc.out) {
+			// The report says how long the runs took; the test holds the
+			// form of that time and not its value.
+			if report := elapsedTime.ReplaceAllString(out.String(), ""); !strings.HasSuffix(report, tc.out) {
 				t.Errorf("report %q does not end with %q", out.String(), tc.out)
+			}
+			if !elapsedTime.MatchString(out.String()) {
+				t.Errorf("report %q gives no time in seconds", out.String())
 			}
 		})
 	}

@@ -40,6 +40,7 @@ import (
 type Store struct {
 	dir          string
 	hits, misses int
+	written      int
 }
 
 // Open opens the cache folder dir, which must be absolute, creating it and any
@@ -59,6 +60,16 @@ func (s *Store) Dir() string { return s.dir }
 // Stats returns how many lookups were hits and how many were misses. A lookup
 // that found a damaged entry is neither.
 func (s *Store) Stats() (hits, misses int) { return s.hits, s.misses }
+
+// Served counts a lookup whose entry the compile used, as a hit.
+func (s *Store) Served() { s.hits++ }
+
+// Missed counts a lookup whose entry the compile did not use, because there was
+// none or because it could not stand for the object here, as a miss.
+func (s *Store) Missed() { s.misses++ }
+
+// Written returns how many entries were stored through the Store.
+func (s *Store) Written() int { return s.written }
 
 // ensureDir creates the cache folder, one level at a time, so that a folder
 // where creating a level fails (under /proc, say, where mkdir of a missing
@@ -165,6 +176,7 @@ func (s *Store) Put(key string, e Entry) error {
 			return &DirError{Action: "write", Dir: s.dir, Err: err}
 		}
 	}
+	s.written++
 	return nil
 }
 
@@ -200,24 +212,37 @@ type Hit struct {
 	Manifest []File
 }
 
-// Lookup finds the entry stored under key.
+// Lookup finds the entry stored under key, as Find does, and counts what it
+// found: a hit for an entry, a miss for none. A compile that may find the entry
+// cannot stand for its object counts the lookup itself, with Find.
+func (s *Store) Lookup(key string) (*Hit, error) {
+	hit, err := s.Find(key)
+	switch {
+	case err != nil:
+	case hit == nil:
+		s.Missed()
+	default:
+		s.Served()
+	}
+	return hit, err
+}
+
+// Find finds the entry stored under key, and counts nothing.
 //
-// The entry is a hit, and Lookup returns it, when every file in its manifest
+// The entry is a hit, and Find returns it, when every file in its manifest
 // still holds what it held and its files match what the manifest declares. A
 // changed input, a manifest of another format, or a missing .bin, is a miss,
-// and Lookup returns nil with no error. A file that does not match the
+// and Find returns nil with no error. A file that does not match the
 // manifest is a *CorruptError: the entry's inputs are current, so the compile
 // is about to trust it, and a damaged cache is never served and never
 // recompiled over in silence.
-func (s *Store) Lookup(key string) (*Hit, error) {
+func (s *Store) Find(key string) (*Hit, error) {
 	dep, ok := s.readDep(key)
 	if !ok || !current(dep.Entries) {
-		s.misses++
 		return nil, nil
 	}
 	bin, err := os.ReadFile(s.path(key, ".bin"))
 	if err != nil {
-		s.misses++
 		return nil, nil
 	}
 	decl := dep.Sidecars
@@ -235,7 +260,6 @@ func (s *Store) Lookup(key string) (*Hit, error) {
 	if err != nil {
 		return nil, err
 	}
-	s.hits++
 	return &Hit{Bin: bin, Sym: sym, Dbg: dbg, Manifest: dep.Entries}, nil
 }
 

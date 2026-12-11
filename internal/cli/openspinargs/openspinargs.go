@@ -86,6 +86,35 @@ type Config struct {
 	outputGiven bool // -o named the output
 }
 
+// CacheUse is how a compile uses the object cache when the cache is on.
+type CacheUse uint8
+
+const (
+	// CacheServes is a compile that reads the cache and writes each object it
+	// compiles.
+	CacheServes CacheUse = iota
+	// CacheWritesThrough is a compile under -v, -s or -d: it asks for a report
+	// of the objects it compiles, so it reads none from the cache, and writes
+	// each one it compiles.
+	CacheWritesThrough
+	// CacheUnused is a compile under -u, which compiles the program twice, or
+	// -c, whose objects no program links: it neither reads the cache nor
+	// writes it.
+	CacheUnused
+)
+
+// CacheUse reports how a compile under cfg uses the object cache: -u and -c
+// use none, -v, -s and -d write through, and every other compile is served.
+func (cfg *Config) CacheUse() CacheUse {
+	switch {
+	case cfg.Unused, cfg.DatOnly:
+		return CacheUnused
+	case cfg.Verbose, cfg.Symbols, cfg.Doc:
+		return CacheWritesThrough
+	}
+	return CacheServes
+}
+
 // Parse reads args, which exclude the program name and --openspin, as the
 // driver's first pass does. It returns ErrUsage for a command line the driver
 // rejects. The files are settled by Resolve.

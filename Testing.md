@@ -107,6 +107,35 @@ A binary that fails its check stops the run before any case, and the message nam
 
 The P1 runs that reach our binary are chosen by two committed lists in `internal/regress/p1enabled.go`: the areas, and the run classes (plain compile, report modes, `-u`, and error runs). A run goes to our binary only when its area and its class are both listed, and it goes with `--openspin` first, since the manifests are written in OpenSpin's letters. A reference is sent every run and never gets `--openspin`. Every P1 area and every class is listed, so `make regress` sends every P1 run that has a golden to the binary. A class taken off the list is reported with the number of runs it held back.
 
+### The legs of a run
+
+Besides comparing each run with its goldens, a run of our binary has legs, extra checks made on the same runs. Each prints a summary line when its suite is done. The P2 suite has a line-table leg, an object-tree leg and an archive leg. The P1 suite has those three too, a unified-command-line leg that sends every run again on the `pnut-fusion` command line, and the object cache leg.
+
+**The object cache leg** (P1 only) covers the whole P1 corpus. Each run our binary is sent is compiled twice more, with `-C` and a `--cache-dir` of its own that starts empty, and each compile is judged against the run's goldens as the run itself was, with the line that says how the build used the cache cut from stdout. The first compile fills the cache and the second reads it, and both must equal the goldens. What each compile does to the cache folder is held to how the run uses the cache. A run that reads the cache, whose first compile filled it, must leave the folder exactly as the first compile left it (same files, sizes and write times), which shows the second compile was served. A run under `-v`, `-s` or `-d` asks for a report of the compile itself, so it compiles its objects and writes them, even ones the cache holds: its second compile must rewrite the folder and lose nothing from it. A run under `-u` or `-c` (`--dat-only`) neither reads the cache nor writes it, and its folder must stay empty. The harness takes each run's class from the compiler's own rule, applied to the run's command line, so the two cannot classify a run differently. The summary line counts each class: the runs that read the cache, how many filled it and how many of those the second compile left unchanged; the runs that write only, how many filled it and how many the second compile changed; and the runs that use no cache, how many left it empty. A reference compiler never gets this leg: it has no cache, and the leg runs only for a binary that reports `pnut-fusion`.
+
+#### How long a run takes
+
+Every summary line ends with, or contains, its elapsed time in seconds. A suite's time is the wall time from its first case to its last. A leg that runs inside the cases (line tables, object trees, the cache leg) reports the time its runs took added together, which can exceed the wall time of the suite because the runs go in parallel. The harness measures these times and no test depends on their values.
+
+These are the normal times of `make regress` on the dev container: `aarch64`, 24 CPUs (`nproc`), nothing else running, one heavy job at a time. The excessive bound is twice the normal time.
+
+| Summary line | Normal | Excessive |
+| --- | --- | --- |
+| P2: cases compiled | 4.3 s | 8.6 s |
+| P2 line tables, summed over the runs | 19.8 s | 39.6 s |
+| P2 object trees, summed over the runs | 17.9 s | 35.8 s |
+| P2 archives | 0.1 s | 0.2 s |
+| P2 INCLUDE | under 0.1 s | 0.2 s |
+| P1 unified leg | 89.5 s | 179 s |
+| P1 object trees, summed over the runs | 820 s | 1,640 s |
+| P1: runs executed on the binary (the whole parallel phase, legs inside it) | 172.4 s | 345 s |
+| P1 line tables, summed over the runs | 331 s | 662 s |
+| P1 object cache, summed over the runs | 1,166 s | 2,332 s |
+| P1 archives | 0.1 s | 0.2 s |
+| `TestP1` as `go test` reports it | 262 s | 524 s |
+
+A run past the excessive bound is a finding to explain, such as a hang, or two heavy jobs on the machine at once. It is never a reason to shorten the suite.
+
 ### Suites that call cli.Run directly
 
 These suites do not use the built binary. Each calls `cli.Run` in process through `internal/testkit`, which captures stdout and stderr and injects the working folder, the version (`test`) and a fixed clock (2026-03-04 05:06:07 UTC). `make test` runs them.

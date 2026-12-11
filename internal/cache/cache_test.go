@@ -186,9 +186,11 @@ func TestKeyFieldsAreFramed(t *testing.T) {
 	}
 }
 
-// The format is ours, and starts at 1: it is not the reference compiler's.
-func TestFormatVersionIsOne(t *testing.T) {
-	if cache.FormatVersion != 1 {
+// The format is ours, not the reference compiler's. It started at 1, and is 2
+// since the cache keeps P1 objects too: every key names its chip, and an entry
+// of format 1 is never read.
+func TestFormatVersionIsTwo(t *testing.T) {
+	if cache.FormatVersion != 2 {
 		t.Errorf("format %d", cache.FormatVersion)
 	}
 }
@@ -416,7 +418,7 @@ func TestDeclaredSidecarsAreCheckedAgainstTheManifest(t *testing.T) {
 	})
 	t.Run("a .dep that declares nothing is corruption", func(t *testing.T) {
 		s, key := put(t, entry(1))
-		dep := `{"cacheFormatVersion":` + `1` + `,"entries":[]}`
+		dep := `{"cacheFormatVersion":` + `2` + `,"entries":[]}`
 		if err := os.WriteFile(path(s, key, ".dep"), []byte(dep), 0o644); err != nil {
 			t.Fatal(err)
 		}

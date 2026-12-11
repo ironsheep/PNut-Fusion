@@ -822,10 +822,10 @@ is written as it is for a small image.
 A build with the object cache (`-C`), cold or warm, writes the same map as a
 build without it, byte for byte apart from `Generated:`. The layout is read from
 the final image, which is identical either way. `--cache-verify` compiles both
-ways and fails when the maps differ.
-
-**NOTE:** *PNut-Fusion does not have its object cache yet. This section is the
-contract the cache has to meet, and the test that checks it comes with the cache.*
+ways and fails when the maps differ. This holds on both chips: a P1 entry keeps
+what the map reads of each object (its methods, names, variables and clock), and
+the warm map of a P1 program is compared with the cold one in
+`internal/cli/p1cache_test.go` and `internal/p1/program/cache_test.go`.
 
 ---
 

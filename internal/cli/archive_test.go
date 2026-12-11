@@ -385,34 +385,147 @@ func TestArchiveWritesNothingForAFailedBuild(t *testing.T) {
 	}
 }
 
-// An archive lists the files the compile read, which an object served from the
-// object cache is not compiled to read: --archive compiles every object, and
-// the archive holds each file whether or not a cache has the objects. Here the
-// data file belongs to a child, whose object the cache holds.
-func TestArchiveHoldsTheDataFilesOfObjectsTheCacheHolds(t *testing.T) {
-	dir := testkit.Dir(t, testkit.Files{
-		"top.spin2": "CON\n  _clkfreq = 10_000_000\nOBJ\n  kid : \"kid\"\nPUB main()\n  kid.go()\n",
-		"kid.spin2": "PUB go() : r\n  return BYTE[@blob][0]\nDAT\nblob  file \"blob.dat\"\n",
-		"blob.dat":  "blobbytes\n",
-	})
-	cacheDir := filepath.Join(t.TempDir(), "cache")
-	args := []string{"-q", "--cache", "--cache-dir", cacheDir, "--", "top.spin2"}
-	if r := testkit.Run(dir, args...); r.Code != 0 {
-		t.Fatalf("warming the cache: exit %d\n%s", r.Code, output(r))
+// archiveCacheCases are programs whose child, which the object cache holds,
+// includes a file found in an include folder, reads a data file and has a child
+// of its own.
+var archiveCacheCases = []struct {
+	name, source string
+	files        testkit.Files
+	entries      []string
+}{
+	{
+		name: "P2", source: "top.spin2",
+		files: testkit.Files{
+			"top.spin2":       "CON\n  _clkfreq = 10_000_000\nOBJ\n  kid : \"kid\"\nPUB main()\n  kid.go()\n",
+			"kid.spin2":       "#include \"kdefs.spin2\"\nOBJ\n  g : \"grand\"\nPUB go() : r\n  g.go()\n  return BYTE[@blob][0] + KW\nDAT\nblob  file \"blob.dat\"\n",
+			"grand.spin2":     "#include \"gdefs.spin2\"\nPUB go() : r\n  return GW\n",
+			"inc/kdefs.spin2": "CON\n  KW = 3\n",
+			"inc/gdefs.spin2": "CON\n  GW = 1\n#include \"sub/more.spin2\"\n",
+			// A file an include includes is searched for beside it, so it is
+			// stored beside it in the archive.
+			"inc/sub/more.spin2": "CON\n  MORE = 1\n#include \"last.spin2\"\n",
+			"inc/sub/last.spin2": "CON\n  LAST = 2\n",
+			"blob.dat":           "blobbytes\n",
+		},
+		entries: []string{"_README_.txt", "top.spin2", "kid.spin2", "kdefs.spin2", "grand.spin2", "gdefs.spin2", "sub/more.spin2", "sub/last.spin2", "blob.dat"},
+	},
+	{
+		name: "P1", source: "top.spin",
+		files: testkit.Files{
+			"top.spin":       "CON\n  _clkmode = xtal1 + pll16x\n  _xinfreq = 5_000_000\nOBJ\n  kid : \"kid\"\nPUB main\n  kid.go\n",
+			"kid.spin":       "' OpenSpin does not take a directive on the first line\n#include \"kdefs.spin\"\nOBJ\n  g : \"grand\"\nPUB go\n  g.go\n  result := byte[@blob][0] + KW\nDAT\nblob  file \"blob.dat\"\n",
+			"grand.spin":     "PUB go\n  return\n",
+			"inc/kdefs.spin": "CON\n  KW = 3\n",
+			"blob.dat":       "blobbytes\n",
+		},
+		entries: []string{"_README_.txt", "top.spin", "kid.spin", "kdefs.spin", "grand.spin", "blob.dat"},
+	},
+}
+
+// An archive lists the files the compile read. An object served from the
+// object cache is not compiled, so the files it stands for are not read by a
+// search; the entry tells the archive of each, found as the compile that
+// stored it found it. A warm build's archive is the cold build's, entry for
+// entry. Here a child, whose object the cache holds, includes a file found in
+// an include folder, reads a data file and has a child of its own.
+func TestArchiveOfAWarmBuildIsTheColdBuilds(t *testing.T) {
+	for _, c := range archiveCacheCases {
+		t.Run(c.name, func(t *testing.T) {
+			dir := testkit.Dir(t, c.files)
+			cacheDir := filepath.Join(t.TempDir(), "cache")
+			args := []string{"-q", "--archive", "--cache", "--cache-dir", cacheDir, "-I", "inc", "--", c.source}
+			build := func(want string) (names []string, content map[string][]byte) {
+				t.Helper()
+				r := testkit.Run(dir, args...)
+				if r.Code != 0 {
+					t.Fatalf("exit %d\n%s", r.Code, output(r))
+				}
+				if !strings.Contains(r.Stdout, want) {
+					t.Fatalf("the build does not say %q:\n%s", want, r.Stdout)
+				}
+				path := filepath.Join(dir, zipName)
+				files, content := zipAt(t, path)
+				names = entryNames(files)
+				if err := os.Remove(path); err != nil {
+					t.Fatal(err)
+				}
+				return names, content
+			}
+			coldNames, cold := build("Object cache: 0 hit(s), 2 miss(es)")
+			warmNames, warm := build("Object cache: 1 hit(s), 0 miss(es)")
+			if !slices.Equal(coldNames, c.entries) {
+				t.Errorf("cold entries %q, want %q", coldNames, c.entries)
+			}
+			if !slices.Equal(warmNames, coldNames) {
+				t.Errorf("warm entries %q, cold %q", warmNames, coldNames)
+			}
+			for _, name := range coldNames {
+				if !bytes.Equal(warm[name], cold[name]) {
+					t.Errorf("%s: the warm entry holds %q, the cold %q", name, warm[name], cold[name])
+				}
+			}
+		})
 	}
-	if r := testkit.Run(dir, args...); !strings.Contains(r.Stdout, "Object cache: 1 hit(s)") {
-		t.Fatalf("the cache does not serve the second build, so the test proves nothing:\n%s", r.Stdout)
-	}
-	r := testkit.Run(dir, append([]string{"--archive"}, args...)...)
-	if r.Code != 0 {
-		t.Fatalf("exit %d\n%s", r.Code, output(r))
-	}
-	if strings.Contains(r.Stdout, "Object cache:") {
-		t.Errorf("--archive was served from the cache:\n%s", r.Stdout)
-	}
-	files, _ := zipAt(t, filepath.Join(dir, zipName))
-	if got, want := entryNames(files), []string{"_README_.txt", "top.spin2", "kid.spin2", "blob.dat"}; !slices.Equal(got, want) {
-		t.Errorf("entries %q, want %q", got, want)
+}
+
+// An entry is the same whichever copy of a project stored it: the cache folder
+// goes with the project, and the paths the entry keeps are relative to the
+// folder that holds it. A copy of a project, with its cache, built under
+// --archive is served the entries the first copy stored, and its archive is
+// the archive a cold build of the copy makes: the files the entries stand for
+// are the copy's own, found as the copy's own compile finds them.
+func TestArchiveOfACopyServedFromTheCachesOfItsOriginalIsTheColdBuilds(t *testing.T) {
+	for _, c := range archiveCacheCases {
+		t.Run(c.name, func(t *testing.T) {
+			original := testkit.Dir(t, c.files)
+			home := t.TempDir()
+			plain, moved := filepath.Join(home, "plain"), filepath.Join(home, "moved")
+			if err := os.CopyFS(plain, os.DirFS(original)); err != nil {
+				t.Fatal(err)
+			}
+			cached := []string{"-q", "--archive", "--cache", "--cache-dir", ".cache", "-I", "inc", "--", c.source}
+			if r := testkit.Run(original, cached...); r.Code != 0 || !strings.Contains(r.Stdout, "Object cache: 0 hit(s), 2 miss(es)") {
+				t.Fatalf("filling the cache: exit %d\n%s", r.Code, output(r))
+			}
+			if err := os.Remove(filepath.Join(original, zipName)); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.CopyFS(moved, os.DirFS(original)); err != nil {
+				t.Fatal(err)
+			}
+			// The two copies' files are not told apart by their bytes, so their
+			// times tell which a build read.
+			for _, at := range []struct {
+				dir  string
+				hour int
+			}{{original, 1}, {moved, 2}, {plain, 2}} {
+				when := time.Date(2009, time.August, 7, at.hour, 0, 0, 0, time.UTC)
+				for name := range c.files {
+					if err := os.Chtimes(filepath.Join(at.dir, filepath.FromSlash(name)), when, when); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
+			build := func(dir, want string, args ...string) ([]*zip.File, map[string][]byte) {
+				t.Helper()
+				r := testkit.Run(dir, args...)
+				if r.Code != 0 || !strings.Contains(r.Stdout, want) {
+					t.Fatalf("exit %d, no %q\n%s", r.Code, want, output(r))
+				}
+				return zipAt(t, filepath.Join(dir, zipName))
+			}
+			warmFiles, warm := build(moved, "Object cache: 1 hit(s), 0 miss(es)", cached...)
+			coldFiles, cold := build(plain, "", "-q", "--archive", "-I", "inc", "--", c.source)
+			if !slices.Equal(entryNames(warmFiles), c.entries) || !slices.Equal(entryNames(coldFiles), c.entries) {
+				t.Errorf("warm entries %q, cold %q, want %q", entryNames(warmFiles), entryNames(coldFiles), c.entries)
+			}
+			for i, f := range warmFiles {
+				if !bytes.Equal(warm[f.Name], cold[f.Name]) || !f.Modified.Equal(coldFiles[i].Modified) {
+					t.Errorf("%s: the warm entry has %q at %v, the cold %q at %v",
+						f.Name, warm[f.Name], f.Modified, cold[f.Name], coldFiles[i].Modified)
+				}
+			}
+		})
 	}
 }
 

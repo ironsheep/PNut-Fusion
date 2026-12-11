@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 )
@@ -19,6 +20,14 @@ type treeLeg struct {
 	mu      sync.Mutex
 	checked int
 	left    map[string]int
+	spent   time.Duration
+}
+
+// spend adds the time since start to the leg's.
+func (l *treeLeg) spend(start time.Time) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.spent += time.Since(start)
 }
 
 func (l *treeLeg) count(reason string) {
@@ -50,8 +59,8 @@ func (l *treeLeg) report(target string) string {
 	}
 	sort.Strings(reasons)
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s object trees: %d of %d cases compiled again with -m and --tree, each tree printed equal to the map's; %d left out:\n",
-		target, l.checked, total, total-l.checked)
+	fmt.Fprintf(&b, "%s object trees: %d of %d cases compiled again with -m and --tree, each tree printed equal to the map's; %d left out; %s:\n",
+		target, l.checked, total, total-l.checked, workSeconds(l.spent))
 	for _, r := range reasons {
 		fmt.Fprintf(&b, "  %4d %s\n", l.left[r], r)
 	}
@@ -77,6 +86,7 @@ func (c *caseRun) checkTree(leg *treeLeg) {
 	if !isOwn(c.runner) {
 		return
 	}
+	defer leg.spend(time.Now())
 	args := c.suite.CommandLine(c.file)
 	switch {
 	case slices.Contains(args, "--pass"):

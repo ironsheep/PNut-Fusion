@@ -269,6 +269,9 @@ func (o *object) addFile(name string) error {
 		if df, err = find(name); err == nil {
 			f.found, f.loaded, f.data = true, df.Readable, df.Data
 			f.stored, f.path = df.Name, df.Path
+			if o.s.opts.Cache != nil {
+				o.s.reads = append(o.s.reads, source.Reading{Kind: source.Data, Path: df.Path, Rel: df.Rel})
+			}
 			if f.stored == "" {
 				f.stored = filepath.Base(df.Path)
 			}

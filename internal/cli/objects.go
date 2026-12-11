@@ -17,10 +17,14 @@ type objectFiles struct {
 	// opened is where each file found is read from, by the spec Find gave,
 	// when the folders spell its name in another letter case.
 	opened map[string]string
+	// found is how the search found each file, by the spec Find gave.
+	found map[string]source.Reading
 }
 
 func newObjectFiles(s *session) *objectFiles {
-	return &objectFiles{s: s, tokens: make(map[string][]token.Token), opened: make(map[string]string)}
+	return &objectFiles{
+		s: s, tokens: make(map[string][]token.Token), opened: make(map[string]string), found: make(map[string]source.Reading),
+	}
 }
 
 // Replay adds the symbols a cached object's subtree exported to those the
@@ -35,12 +39,17 @@ func (f *objectFiles) Replay(symbols []string) { f.s.exports = append(f.s.export
 func (f *objectFiles) Find(name string) (string, error) {
 	s := f.s
 	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
-	found, err := source.Locate(source.Object, roots, name, s.tree())
+	tree := s.tree()
+	found, err := source.LocateAs(source.Object, roots, name, tree)
 	if err != nil {
 		return "", err
 	}
 	if found.Path != found.Spec {
 		f.opened[found.Spec] = found.Path
+	}
+	if s.store != nil {
+		// Only an entry of the object cache keeps how the file was found.
+		f.found[found.Spec] = source.Reading{Kind: source.Object, Path: tree.Resolve(found.Path), Rel: found.Rel, Beside: roots.Beside}
 	}
 	return found.Spec, nil
 }
@@ -93,6 +102,7 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 		Name:    doc.Base,
 		Source:  doc,
 		Exports: exports,
+		Read:    f.found[spec],
 		Lex: func() ([]token.Token, error) {
 			if toks, ok := f.tokens[path]; ok {
 				return toks, nil

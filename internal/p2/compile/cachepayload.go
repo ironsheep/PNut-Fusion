@@ -13,6 +13,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // What a cached object keeps, besides its object file, is two JSON payloads
@@ -44,6 +45,14 @@ type dbgPayload struct {
 	// Loc is the DAT location counter as the object's compile left it. A
 	// later object's $ outside DAT reads it, so a hit restores it.
 	Loc dbgLoc `json:"loc"`
+	// Reads are the reads of the files the object stands for, after its own
+	// file and includes, in the order its compile reads them: the data files
+	// of its FILE statements, and the file, includes and data files of each
+	// object below it.
+	// An object file the build had read before, which the compile did not read
+	// again, is among them: the entry may serve a build that has not read it,
+	// and a record of the files a build read keeps each file once.
+	Reads []source.Reading `json:"reads"`
 	// RemovedBytes is the bytes the object distiller removed from this object
 	// and those below it: its share of the listing's total. It stays the last
 	// field, a number, as upstream's manifest-integrity checks expect.
@@ -330,6 +339,9 @@ func encodeDbg(p dbgPayload) ([]byte, error) {
 	if p.SubtreeExports == nil {
 		p.SubtreeExports = []string{}
 	}
+	if p.Reads == nil {
+		p.Reads = []source.Reading{}
+	}
 	return json.Marshal(p)
 }
 
@@ -343,7 +355,7 @@ func decodeDbg(data []byte) (*dbgPayload, [][]byte, error) {
 	if err := json.Unmarshal(data, &p); err != nil {
 		return nil, nil, err
 	}
-	if p.Version != cache.FormatVersion || p.Records == nil || p.BrkSites == nil || p.SubtreeExports == nil {
+	if p.Version != cache.FormatVersion || p.Records == nil || p.BrkSites == nil || p.SubtreeExports == nil || p.Reads == nil {
 		return nil, nil, errors.New("not a payload of this format")
 	}
 	records := make([][]byte, len(p.Records))

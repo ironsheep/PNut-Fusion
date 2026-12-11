@@ -124,6 +124,9 @@ type Env struct {
 	// Lines asks for the files read and where each line of the merged text
 	// came from (Result.Files and Result.Lines); without it both are nil.
 	Lines bool
+	// Read, when set, is told of each file an #include reads: how the search
+	// found it, and the bytes read.
+	Read func(found source.Located, data []byte)
 }
 
 // Result is a preprocess's output.
@@ -644,7 +647,7 @@ func (r *run) include(c *cursor) error {
 // OpenSpin searches, and the path it was found at. A file that is not there
 // reads as an empty one, found at no path.
 func (r *run) openInclude(name string) (data []byte, path string, err error) {
-	found, err := source.Locate(source.Include, r.env.Roots, name, r.env.Files)
+	found, err := source.LocateAs(source.Include, r.env.Roots, name, r.env.Files)
 	spec := name
 	if err == nil {
 		spec = found.Spec
@@ -660,6 +663,9 @@ func (r *run) openInclude(name string) (data []byte, path string, err error) {
 	data, loadErr := r.env.Files.LoadBinary(found.Path)
 	if loadErr != nil {
 		return nil, "", nil
+	}
+	if r.env.Read != nil {
+		r.env.Read(found, data)
 	}
 	return data, found.Path, nil
 }

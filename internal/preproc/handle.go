@@ -248,7 +248,8 @@ func (p *pass) include(ls *lineState, idx int) error {
 	}
 	env := &p.r.env
 	roots := source.Roots{Folder: p.d.Dir, Beside: p.d.Path, Includes: p.incDirs}
-	found, err := source.Locate(source.Include, roots, name, env.Tree)
+	located, err := source.LocateAs(source.Include, roots, name, env.Tree)
+	found := located.Found
 	p.replace = commentOut(line)
 	if tr := env.Trace; tr.On(trace.PreProcessor) {
 		switch {
@@ -286,6 +287,8 @@ func (p *pass) include(ls *lineState, idx int) error {
 	p.r.reg.AddInclude(inc)
 	p.d.Includes = append(p.d.Includes, source.RealPath(inc.Path))
 	p.d.Includes = append(p.d.Includes, inc.Includes...)
+	p.d.IncludeReads = append(p.d.IncludeReads, source.Reading{Kind: source.Include, Path: path, Rel: located.Rel, Beside: roots.Beside})
+	p.d.IncludeReads = append(p.d.IncludeReads, inc.IncludeReads...)
 	ls.insert = inc.Lines
 	return nil
 }

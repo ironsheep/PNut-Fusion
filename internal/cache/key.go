@@ -15,7 +15,23 @@ import (
 // version are unreachable, and --cache-clear removes them. Raise it when the
 // layout changes, when a file's shape changes, or when a new input to a
 // compile is added to the key.
-const FormatVersion = 1
+const FormatVersion = 2
+
+// Target names the chip an object is compiled for. It is part of every key, so
+// an entry of one chip is never served to a compile for the other.
+type Target string
+
+// The targets.
+const (
+	P1 Target = "P1"
+	P2 Target = "P2"
+)
+
+// Define is a preprocessor name in force when a P1 object's preprocess began,
+// and the text it stands for.
+type Define struct {
+	Name, Value string
+}
 
 // Override is a constant an OBJ line sets in the object it declares.
 type Override struct {
@@ -30,6 +46,8 @@ type Override struct {
 // the files it and its children are made of, which an entry's manifest
 // vouches for. An input that can change an object's bytes belongs here.
 type KeyInputs struct {
+	// Target is the chip the object is compiled for.
+	Target Target
 	// Name is the object's file name, which the memory map names the object by.
 	Name string
 	// Lines are the object's text after preprocessing, one string a line. The
@@ -55,6 +73,21 @@ type KeyInputs struct {
 	// found, so it is hashed as given.
 	Root     string
 	Includes []string
+
+	// The inputs of a P1 object that the fields above do not hold. Defs are
+	// the names in force when the object's preprocess began, each with its
+	// text, in the order given: OpenSpin's preprocessor tells names apart by
+	// case, and substitutes their text. InComment is how many brace comments
+	// were open where the text before the object ended, which the object's text
+	// is read inside. Rules names the preprocessor's rules (OpenSpin's
+	// alternate rules, and when #error ends a compile), and NoPreprocess says
+	// the object is compiled as written. MemorySize is the memory an object
+	// and its stack must fit, which decides whether a compile succeeds.
+	Defs         []Define
+	InComment    int
+	Rules        string
+	NoPreprocess bool
+	MemorySize   int
 }
 
 // Key returns the key of an object, 64 lower-case hexadecimal characters.
@@ -73,6 +106,7 @@ func (s *Store) Key(in KeyInputs) string {
 		h.Write([]byte(text))
 	}
 	field('f', strconv.Itoa(FormatVersion))
+	field('t', string(in.Target))
 	field('v', in.Version)
 	field('n', in.Name)
 	field('d', strconv.FormatBool(in.Debug))
@@ -94,6 +128,14 @@ func (s *Store) Key(in KeyInputs) string {
 	for _, dir := range in.Includes {
 		field('I', s.scoped(dir))
 	}
+	for _, d := range in.Defs {
+		field('N', d.Name)
+		field('=', d.Value)
+	}
+	field('c', strconv.Itoa(in.InComment))
+	field('R', in.Rules)
+	field('p', strconv.FormatBool(in.NoPreprocess))
+	field('M', strconv.Itoa(in.MemorySize))
 	return hex.EncodeToString(h.Sum(nil))
 }
 
@@ -116,4 +158,45 @@ func (s *Store) scoped(p string) string {
 		rel = p
 	}
 	return filepath.ToSlash(rel)
+}
+
+// A path a payload keeps is told by its first bytes. A NUL cannot be in the
+// name of a file, so a path that begins with one has been through Scope: a
+// scoped path is scopeMark and the path relative to the scope, and a path Scope
+// leaves as it is, but for one that happens to begin with a NUL, which is
+// kept behind plainMark, is the path itself.
+const (
+	scopeMark = "\x00s"
+	plainMark = "\x00u"
+)
+
+// Scope is the path p as a payload keeps it. An absolute path is kept relative
+// to the folder that holds the cache folder, as a key holds a folder, so that
+// an entry's payloads are the same whichever copy of a project stored it; any
+// other path is kept as it is. Unscope gives p back, whatever p is.
+func (s *Store) Scope(p string) string {
+	switch {
+	case filepath.IsAbs(p):
+		return scopeMark + s.scoped(p)
+	case strings.HasPrefix(p, "\x00"):
+		return plainMark + p
+	}
+	return p
+}
+
+// Unscope is the path that p, a path Scope gave, stands for: the absolute path
+// of a scoped one, in the folder it is scoped to, and the path as it was kept
+// for any other.
+func (s *Store) Unscope(p string) string {
+	switch {
+	case strings.HasPrefix(p, scopeMark):
+		p = filepath.FromSlash(p[len(scopeMark):])
+		if filepath.IsAbs(p) {
+			return p
+		}
+		return filepath.Join(filepath.Dir(s.dir), p)
+	case strings.HasPrefix(p, plainMark):
+		return p[len(plainMark):]
+	}
+	return p
 }

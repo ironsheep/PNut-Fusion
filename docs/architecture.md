@@ -300,7 +300,13 @@ internal/p1/
   compose/      the RAM image, the eeprom image and DAT-only output
 ```
 
-These packages are shared and unchanged: `objtree`, `distill` (with the additions below), `source` (with P1's search order), `diag` (the position data) and `cli` (output writing and channels). The object cache is P2 only.
+These packages are shared and unchanged: `objtree`, `distill` (with the additions below), `source` (with P1's search order), `diag` (the position data) and `cli` (output writing and channels).
+
+### The object cache on P1
+
+The object cache (`internal/cache`) keeps P1 objects too, from cache format 2. Every key names its chip, so an entry is never served to the other chip, and a format 1 cache (v0.1.0) is not read. A P1 key holds, beside the P2 inputs it shares (the object's name and preprocessed text, the compiler's version, the working folder and the search folders), the defines in force when the object's preprocess began, with their text and in OpenSpin's case, the brace comments open where the text before it ended, the preprocessor's rules, whether the object is compiled with no preprocessor, and the memory size.
+
+The P1 side is `internal/p1/program/cache.go` and `cachepayload.go`. The object below the top is looked up after its own file and `#include`s are read, in `Begin`. A hit replays what the compile of the object and the objects below it left: the objects themselves, every one of them that the compile stored in the object heap, with what the stages after the compile read of each (file, methods, edges, names, clock, distilled bytes); the files read, which a record of the reads (`--archive`) is told of; the opens, which count toward OpenSpin's 2048-file limit in their order; the preprocessor's messages and the state it handed on; the child files reached, for OpenSpin's `-t` tree; and how deep the subtree nests and the paths of its objects, for the circular reference check. An entry is not served where the compile it stands for would not have done what it holds here: where it would nest too deep, reach an object it is declared under, pass the file limit, or meet an object the heap already holds. The object then compiles, and fails as it would without a cache. An object whose subtree linked an object stored in the heap before the subtree began is not kept.
 
 ### Where OpenSpin's global state goes
 

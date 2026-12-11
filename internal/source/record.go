@@ -30,6 +30,39 @@ type Read struct {
 	Modified time.Time
 }
 
+// Reading is how a compile came to read a file, without the bytes: what a
+// Recorder is told by the search that found the file and by the read. A compile
+// that stands for reads it does not make, as an object served from the object
+// cache stands for the files its compile read, keeps them as Readings and
+// replays them (Tree.Replay).
+type Reading struct {
+	// Kind is the kind of file the search was for.
+	Kind Kind `json:"kind"`
+	// Path is the absolute path the file was read from.
+	Path string `json:"path"`
+	// Rel is the name the search found the file by, below the folder it found it
+	// in (Located.Rel).
+	Rel string `json:"rel"`
+	// Beside is the absolute path of the file whose folder the search began in
+	// (Roots.Beside), "" for none.
+	Beside string `json:"beside,omitempty"`
+}
+
+// MapPaths returns the readings with each path, Path and Beside, replaced by
+// what fn makes of it: an object cache keeps the paths relative to a folder
+// (cache.Store.Scope), and makes them absolute again to replay them.
+func MapPaths(readings []Reading, fn func(string) string) []Reading {
+	out := make([]Reading, len(readings))
+	for i, r := range readings {
+		r.Path = fn(r.Path)
+		if r.Beside != "" {
+			r.Beside = fn(r.Beside)
+		}
+		out[i] = r
+	}
+	return out
+}
+
 // A Recorder is told, by a Tree that holds it, of every search that finds a
 // file and every read of a file through the Tree, and keeps the reads in the
 // order they happened. A read is joined to the search that found its file: the
@@ -83,6 +116,14 @@ func (r *Recorder) found(kind Kind, path, rel, beside string) {
 	// A name is read below the folder it was found in, whatever that folder
 	// was: a leading "/" does not make it absolute.
 	r.pending[path] = search{kind: kind, rel: strings.TrimLeft(rel, "/"), beside: at}
+}
+
+// replay records the read r describes as the search and the read would have:
+// the file is read again, so the record holds what the file holds now.
+func (r *Recorder) replay(rd Reading) error {
+	r.found(rd.Kind, rd.Path, rd.Rel, rd.Beside)
+	_, err := r.read(rd.Path)
+	return err
 }
 
 // read reads the file at path, which a search found just before unless it is

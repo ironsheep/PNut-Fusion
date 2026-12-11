@@ -302,6 +302,27 @@ func (t Tree) found(kind Kind, roots Roots, file Located) {
 	}
 }
 
+// Replay tells the Recorder, if there is one, of the read r describes, as the
+// search that found the file and the read of it would have told it. The file is
+// read again. With no Recorder it does nothing.
+func (t Tree) Replay(r Reading) error {
+	if t.Record == nil {
+		return nil
+	}
+	return t.Record.replay(r)
+}
+
+// ReplayAll tells the Recorder, if there is one, of each of the reads, in
+// order, as Replay does, and stops at the first that fails.
+func (t Tree) ReplayAll(reads []Reading) error {
+	for _, r := range reads {
+		if err := t.Replay(r); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // read returns the bytes of the file at the absolute path.
 func (t Tree) read(path string) ([]byte, error) {
 	if t.Record != nil {

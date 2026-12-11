@@ -151,7 +151,7 @@ pnut-fusion: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 
 | Option | P2 | P1 |
 | --- | --- | --- |
-| `-h`, `-V`, `-q`, `-v`, `-o`, `-I`, `-C` and the other cache options | as in pnut-ts | the same |
+| `-h`, `-V`, `-q`, `-v`, `-o`, `-I`, `-C` and the other cache options | as in pnut-ts | the same; `-u` and `--dat-only` neither read the cache nor write it, and say so in the cache line |
 | `-D` | a presence-only symbol; `NAME=value` is refused | the same; the symbol is defined with the value 1, as OpenSpin defines it, and keeps the case you give, since OpenSpin's preprocessor tells names apart by case |
 | `-U` | blocks a `#pragma exportdef` | refused: P1 has no `#pragma exportdef` |
 | `-i` | writes the preprocessed source as `name__pre.spin2` | writes it as `name__pre.spin` |
@@ -298,7 +298,7 @@ So an archive that is written is one that rebuilds the image it was made from. T
 
 A build that fails writes no archive.
 
-`--archive` compiles every object itself and serves none from the object cache, since an object served from it is not read, and so would not list its files; with `--cache` the objects it compiles are kept as usual. With `--cache-verify` the uncached reference build writes no archive.
+With `--cache`, `--archive` is served from the object cache as any build is. An entry lists the files its object and the objects below it read, each found as the build that stored it found it, so the archive of a warm build holds the files of a cold one. With `--cache-verify` the uncached reference build writes no archive.
 
 ## OpenSpin's command line
 
@@ -316,7 +316,7 @@ It differs from OpenSpin in these ways:
   ```
 
 - `-p1` and `-p2` are taken out first, so they are not OpenSpin's `-p`. A bare `-p`, and every other word that starts with `-p`, is still OpenSpin's `-p`, which turns the preprocessor off.
-- The object cache options `-C`, `--cache`, `--cache-dir`, `--cache-clear` and `--cache-verify` are accepted, as whole words.
+- The object cache options `-C`, `--cache`, `--cache-dir`, `--cache-clear` and `--cache-verify` are accepted, as whole words, and work as on the unified command line. `-t` and `-f` are served from the cache. `-v`, `-s` and `-d` ask for the compile itself, so they compile every object and keep each in the cache. `-u` and `-c` neither read the cache nor write it. With `-v`, and without `-q`, a line before `Done.` says how the build used the cache. `--cache-verify` compiles the program with no cache first, and fails if the printed output, the image or the exit code differ.
 - A name with no extension that does not exist is its `.spin` file when there is one, so `pnut-fusion --openspin top` compiles **top.spin**.
 
 ## Version
@@ -443,6 +443,12 @@ r.spin2:3:error:EISDIR: illegal operation on a directory, open '/proj/r.bin'
 - With a `$` outside DAT after a cached child object that has DAT data. The warm `.bin` from `pnut-ts` differs from its uncached build at byte 57. The warm one from `pnut-fusion` is identical to its uncached build.
 
 If you want proof on your own project, `--cache-verify` compiles it both ways and fails if the results differ.
+
+**The cache keeps P1 objects too.** The cache format is 2: every entry names its chip, and a cache a v0.1.0 compiler filled (format 1) is not read but filled again. A P1 entry is keyed by everything that changes the object's bytes: its preprocessed text, the defines in force where it begins, the search folders, the preprocessor's rules, `--no-preprocess` and the memory size. `-l`, `-m` and `-t` come out of a warm build as out of a cold one. `--list-verbose` needs each object's line table, which no entry holds, so it reads nothing from the cache, keeps what it compiles, and says so:
+
+```text
+pnut-fusion: Object cache: not read under [--list-verbose], since an entry holds no line table; 3 object(s) written (/proj/.pnut-fusion-cache)
+```
 
 ---
 

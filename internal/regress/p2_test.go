@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
@@ -94,13 +95,15 @@ func TestP2(t *testing.T) {
 	var lines lineLeg
 	var trees treeLeg
 	var archives archiveLeg
+	var started time.Time
 	t.Cleanup(func() {
-		fmt.Printf("%s: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name())
+		fmt.Printf("%s: %d cases compiled by %s in %s\n", TargetP2.Name, cases.Load(), runner.Name(), seconds(time.Since(started)))
 		fmt.Print(lines.report(TargetP2.Name, "cases"))
 		fmt.Print(trees.report(TargetP2.Name))
 		fmt.Print(archives.report(TargetP2.Name))
 	})
 	runArchiveLeg(t, runner, archivePrograms["P2"], &archives)
+	started = time.Now()
 	for _, suite := range P2Suites {
 		t.Run(suite.Name, func(t *testing.T) {
 			t.Parallel()
@@ -388,8 +391,9 @@ func TestP2Include(t *testing.T) {
 	runner := runnerFromEnv(t)
 	declared := declarationsFor(runner)
 	var cases atomic.Int64
+	started := time.Now()
 	t.Cleanup(func() {
-		fmt.Printf("%s INCLUDE: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name())
+		fmt.Printf("%s INCLUDE: %d cases compiled by %s in %s\n", TargetP2.Name, cases.Load(), runner.Name(), seconds(time.Since(started)))
 	})
 	dir := stageCorpus(t, "INCLUDE-tests")
 	for _, want := range []string{"lib", "inc", "flattened"} {

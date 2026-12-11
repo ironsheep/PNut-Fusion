@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
@@ -29,13 +30,17 @@ func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, ga
 		count    unifiedCount
 		executed int
 		trees    treeCount
+		elapsed  time.Duration
 	)
 	t.Cleanup(func() {
 		_, _ = io.WriteString(w, count.report()+
-			fmt.Sprintf("%s unified leg: %d runs carried out on the binary\n", TargetP1.Name, executed)+
+			fmt.Sprintf("%s unified leg: %d runs carried out on the binary in %s\n", TargetP1.Name, executed, seconds(elapsed))+
 			fmt.Sprintf("%s object trees: %d runs compiled again with -m and --tree, each tree printed equal to the map's; "+
-				"%d more are of the cases declared to have no layout, and made no map and no tree\n", TargetP1.Name, trees.held, trees.noLayout))
+				"%d more are of the cases declared to have no layout, and made no map and no tree; %s\n",
+				TargetP1.Name, trees.held, trees.noLayout, workSeconds(trees.spent)))
 	})
+	start := time.Now()
+	defer func() { elapsed = time.Since(start) }()
 	t.Run("unified", func(t *testing.T) {
 		for _, suite := range suites {
 			t.Run(suite.Name, func(t *testing.T) {
@@ -183,6 +188,7 @@ func (j *p1Judgement) compareTreeToMap(args []string) {
 	if slices.Contains(args, "--dat-only") {
 		return
 	}
+	defer func(start time.Time) { j.trees.spent += time.Since(start) }(time.Now())
 	again := append(slices.Clone(args), "-m")
 	if !slices.Contains(args, "--tree") {
 		again = append(again, "--tree")
@@ -490,7 +496,9 @@ func TestP1UnifiedLegHoldsTheTree(t *testing.T) {
 		t.Fatalf("plan %+v", plan)
 	}
 	judge := func(a map[string]cannedAnswer) ([]string, treeCount) {
-		return leg.judgeUnifiedCounting(t, &cannedRunner{answers: a}, plan)
+		problems, trees := leg.judgeUnifiedCounting(t, &cannedRunner{answers: a}, plan)
+		trees.spent = 0 // the time the checks took is not what is held
+		return problems, trees
 	}
 	if problems, trees := judge(answers(func(map[string]cannedAnswer) {})); len(problems) != 0 || trees != (treeCount{held: 1}) {
 		t.Fatalf("the right answers: %q, %d trees held to a map", problems, trees)

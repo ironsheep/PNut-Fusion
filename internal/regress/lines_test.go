@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
@@ -25,6 +26,14 @@ type lineLeg struct {
 	checked     int
 	notCompiled map[string]int
 	wrapped     []string
+	spent       time.Duration
+}
+
+// spend adds the time since start to the leg's.
+func (l *lineLeg) spend(start time.Time) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.spent += time.Since(start)
 }
 
 // wrap names a run, already counted as checked, that was checked on its bytes
@@ -75,8 +84,8 @@ func (l *lineLeg) report(target, noun string) string {
 			n, have, wrappedTablesEntry)
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s line tables: %d of %d %s compiled, and each reassembled from its line records and again from its annotated listing%s; %d did not compile:\n",
-		target, l.checked, total, noun, wrapped, total-l.checked)
+	fmt.Fprintf(&b, "%s line tables: %d of %d %s compiled, and each reassembled from its line records and again from its annotated listing%s; %d did not compile; %s:\n",
+		target, l.checked, total, noun, wrapped, total-l.checked, workSeconds(l.spent))
 	for _, r := range reasons {
 		fmt.Fprintf(&b, "  %4d %s\n", l.notCompiled[r], r)
 	}
@@ -103,6 +112,7 @@ func (c *caseRun) checkLines(leg *lineLeg) {
 	if !isOwn(c.runner) {
 		return
 	}
+	defer leg.spend(time.Now())
 	r := c.result
 	if _, inProcess := c.runner.(InProcess); !inProcess {
 		written, err := os.ReadFile(c.out(".bin"))

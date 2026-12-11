@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
@@ -34,6 +35,7 @@ func (j *p1Judgement) checkLines(leg *lineLeg) {
 	if !isOwn(j.runner) {
 		return
 	}
+	defer leg.spend(time.Now())
 	r := j.result
 	if _, inProcess := j.runner.(InProcess); !inProcess {
 		r = j.compileInProcess()

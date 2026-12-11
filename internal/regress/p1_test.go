@@ -84,12 +84,14 @@ func TestP1(t *testing.T) {
 		requireOwnVersion(t, runner)
 	}
 	var lines lineLeg
+	var cache cacheLeg
 	var archives archiveLeg
 	t.Cleanup(func() {
 		fmt.Print(lines.report(TargetP1.Name, "runs"))
+		fmt.Print(cache.report(TargetP1.Name))
 		fmt.Print(archives.report(TargetP1.Name))
 	})
-	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), &lines, os.Stdout)
+	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), &ownLegs{lines: &lines, cache: &cache}, os.Stdout)
 	runP1Unified(t, unified, root, P1Suites, enabledP1Gate(), os.Stdout)
 	runArchiveLeg(t, unified, archivePrograms["P1"], &archives)
 }
@@ -177,8 +179,8 @@ func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mo
 // not listed is not a subtest, and is counted; when all the suites are done,
 // w gets how many runs executed and how many each unlisted class held back. A
 // nil gate admits every run and prints no count. Each run it judges also has
-// its line-table leg (checkLines), counted in lines; a nil lines runs no leg.
-func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, gate *p1Gate, lines *lineLeg, w io.Writer) {
+// the legs own names (see ownLegs); a nil own runs none.
+func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, gate *p1Gate, own *ownLegs, w io.Writer) {
 	t.Helper()
 	tally := &p1Tally{}
 	if gate != nil {
@@ -187,6 +189,7 @@ func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode
 	for _, suite := range suites {
 		t.Run(suite.Name, func(t *testing.T) {
 			t.Parallel()
+			tally.begin()
 			area := filepath.Join(root, suite.Dir)
 			m, err := p1corpus.Load(area)
 			if err != nil {
@@ -208,7 +211,7 @@ func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode
 					for _, leg := range legs {
 						t.Run(leg.run.ID(), func(t *testing.T) {
 							t.Parallel()
-							for _, problem := range leg.judge(t, runner, lines) {
+							for _, problem := range leg.judge(t, runner, own) {
 								t.Error(problem)
 							}
 						})
@@ -268,9 +271,9 @@ func isAre(n int) string {
 
 // judge stages the leg in a folder of t's, runs it with runner and returns
 // its differences from its goldens, each naming the case and the golden. When
-// lines is not nil, it then runs the run's line-table leg (checkLines),
-// counted in lines.
-func (l p1Leg) judge(t testing.TB, runner Runner, lines *lineLeg) []string {
+// legs is not nil, it then runs the run's line-table leg (checkLines) and its
+// object cache leg (checkCache), each counted in legs.
+func (l p1Leg) judge(t testing.TB, runner Runner, legs *ownLegs) []string {
 	t.Helper()
 	j := &p1Judgement{leg: l, runner: runner}
 	names, err := p1run.NamesOf(l.run, l.kind)
@@ -297,10 +300,18 @@ func (l p1Leg) judge(t testing.TB, runner Runner, lines *lineLeg) []string {
 	} else {
 		j.compare()
 	}
-	if lines != nil {
-		j.checkLines(lines)
+	if legs != nil {
+		j.checkLines(legs.lines)
+		j.checkCache(t, legs.cache)
 	}
 	return j.problems
+}
+
+// ownLegs are the legs a run of PNut-Fusion's compiler has besides its
+// comparison with the goldens.
+type ownLegs struct {
+	lines *lineLeg
+	cache *cacheLeg
 }
 
 // p1Judgement is one leg's run and its comparison with its goldens.

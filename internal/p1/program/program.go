@@ -26,7 +26,9 @@ package program
 import (
 	"slices"
 	"strings"
+	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
@@ -45,6 +47,9 @@ type Files interface {
 	preproc.FS
 	// Resolve returns the absolute path of a name.
 	Resolve(name string) string
+	// ReplayAll tells the compile's record of the files it reads, if it has
+	// one, of the reads an object served from the object cache stands for.
+	ReplayAll(reads []source.Reading) error
 }
 
 // DefaultEepromSize is the EEPROM size of a compile that gives none.
@@ -117,7 +122,33 @@ type Config struct {
 	Drop func(parent Key, file string) (objfile.Interface, bool)
 	// Lines records the line table of each object's image, and of the
 	// program's (Result.Lines). It changes no byte of what the compile makes.
+	// An object served from the object cache has no line table, and the files
+	// of the objects below it are not among the documents of the compile.
 	Lines bool
+	// Cache, when set, keeps each object the compile finishes below the top in
+	// the object cache, and serves an object from it, with the objects below
+	// it, where it finds the object unchanged (cache.go). A compile of DAT
+	// blocks alone, and the compiles of a removal of unused code (Continue,
+	// OpensBefore, SkipSizeCheck, Keep and Drop), use no cache.
+	Cache *CacheOptions
+}
+
+// CacheOptions are what a compile is given to use the object cache.
+type CacheOptions struct {
+	Store *cache.Store
+	// Version is the compiler's version, which is part of every key.
+	Version string
+	// Now is the time the entries are stamped with in their notes.
+	Now time.Time
+	// NoServe makes the compile serve no object from the cache. Every object
+	// compiles, and is kept.
+	NoServe bool
+}
+
+// caches reports whether the compile uses the object cache.
+func (cfg *Config) caches() bool {
+	return cfg.Cache != nil && !cfg.DatOnly && cfg.Continue == nil && cfg.OpensBefore == 0 &&
+		!cfg.SkipSizeCheck && cfg.Keep == nil && cfg.Drop == nil
 }
 
 // Object is a compiled object: what a parent links of it, and what the

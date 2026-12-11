@@ -101,6 +101,20 @@ func (s *session) compileP1() int {
 	if !o.NoPreprocess {
 		cfg.Defines = p1Defines(s.p1Defines, "1")
 	}
+	if o.CacheVerify {
+		ref, ok := s.captureReference()
+		if !ok {
+			return 1
+		}
+		s.reference = ref
+	}
+	mode := s.p1CacheMode()
+	if s.cacheOn() && mode.used() {
+		if !s.openCache() {
+			return 1
+		}
+		cfg.Cache = &program.CacheOptions{Store: s.store, Version: s.env.Version, Now: s.now(), NoServe: !mode.reads()}
+	}
 	var (
 		res     *program.Result
 		removal *unused.Report
@@ -117,6 +131,11 @@ func (s *session) compileP1() int {
 	if err != nil {
 		s.p1Failure(err)
 		return 1
+	}
+	if s.cacheOn() {
+		if line := cacheLine(s.store, mode); line != "" {
+			s.report.info(line)
+		}
 	}
 	if s.env.InspectP1 != nil {
 		s.env.InspectP1(res)
@@ -170,6 +189,9 @@ func (s *session) compileP1() int {
 		}
 	}
 	s.report.raw(string(tree))
+	if s.reference != nil && !s.verifyAgainst(s.reference) {
+		return 1
+	}
 	return 0
 }
 
@@ -185,6 +207,8 @@ func (s *session) p1Failure(err error) {
 	case errors.Is(err, program.ErrStopped):
 	case errors.Is(err, source.ErrTooManyFiles):
 		s.report.error(msgTooManyFiles)
+	case isCacheDirFailure(err):
+		s.report.error(err.Error())
 	case errors.As(err, &pe):
 		s.report.diagnostic(p1Diagnostic(pe))
 	default:

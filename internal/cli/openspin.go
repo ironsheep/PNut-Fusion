@@ -1,13 +1,18 @@
 package cli
 
 import (
+	"bytes"
+	"cmp"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/cli/openspinargs"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
@@ -28,7 +33,7 @@ const (
 // reads them (package openspinargs). Its messages, their streams and its exit
 // codes are the driver's. Every line ends with LF.
 func runOpenSpin(args []string, env Env) int {
-	out := func(s string) { _, _ = io.WriteString(env.Stdout, s) }
+	out := printer(env.Stdout)
 	banner := func() {
 		out(openSpinTitle + "\n")
 		out("Version " + env.Version + " Compiled on " + buildDate(env.Built) + "\n")
@@ -86,9 +91,81 @@ func runOpenSpin(args []string, env Env) int {
 // nothing of its walk; its preprocessor messages are printed with the
 // second's. -t, -f and -s with -u compile once, for no image, without the
 // size check and without a tree of the walk.
+//
+// The object cache options work as on the unified command line, but for the
+// modes that ask for another compile than a plain one (openSpinCacheMode); -v
+// without -q says how the build used the cache, in a line of its own before
+// "Done.".
 func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int {
-	out := func(s string) { _, _ = io.WriteString(env.Stdout, s) }
 	workDir := workDirOf(env)
+	c := cfg.Cache
+	dir := absoluteIn(workDir, cmp.Or(c.Dir, defaultCacheDir))
+	if c.Clear {
+		if _, err := cache.Clear(dir); err != nil {
+			printer(env.Stdout)("ERROR: " + err.Error() + "\n")
+			return 1
+		}
+	}
+	if c.Verify {
+		return verifyOpenSpin(cfg, defines, env, workDir, dir)
+	}
+	return buildOpenSpin(cfg, defines, env, workDir, dir)
+}
+
+// printer returns a function that writes its text to w, unchecked, as the
+// driver prints.
+func printer(w io.Writer) func(string) {
+	return func(s string) { _, _ = io.WriteString(w, s) }
+}
+
+// absoluteIn is the name made absolute against dir, unless it is absolute.
+func absoluteIn(dir, name string) string {
+	if filepath.IsAbs(name) {
+		return name
+	}
+	return filepath.Join(dir, name)
+}
+
+// openSpinCacheMode is how a build of cfg uses the object cache. -v, -s and
+// -d ask for a report of the compile itself, so the objects are compiled, and
+// kept; -u compiles the program twice, and -c makes objects no program links,
+// so neither uses the cache.
+func openSpinCacheMode(cfg openspinargs.Config) cacheMode {
+	switch cfg.CacheUse() {
+	case openspinargs.CacheUnused:
+		if cfg.Unused {
+			return cacheMode{option: "-u", why: whyCompilesTwice}
+		}
+		return cacheMode{option: "-c", why: whyLinksNothing}
+	case openspinargs.CacheWritesThrough:
+		option := "-d"
+		if cfg.Verbose {
+			option = "-v"
+		} else if cfg.Symbols {
+			option = "-s"
+		}
+		return cacheMode{option: option, why: whyAsksForObjects, writes: true}
+	}
+	return cacheMode{}
+}
+
+// buildOpenSpin is compileOpenSpin once the cache folder, dir, is cleared if
+// asked: the build itself, in the folder workDir.
+func buildOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workDir, dir string) int {
+	out := printer(env.Stdout)
+	var (
+		store *cache.Store
+		mode  cacheMode
+	)
+	if cfg.Cache.On || cfg.Cache.Verify {
+		if mode = openSpinCacheMode(cfg); mode.used() {
+			var err error
+			if store, err = cache.Open(dir); err != nil {
+				out("ERROR: " + err.Error() + "\n")
+				return 1
+			}
+		}
+	}
 	if cfg.Tree {
 		out(cfg.Input + "\n")
 	}
@@ -103,6 +180,9 @@ func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int
 		DatOnly:      cfg.DatOnly,
 		Doc:          cfg.Doc,
 		Lines:        env.InspectP1 != nil,
+	}
+	if store != nil {
+		pc.Cache = &program.CacheOptions{Store: store, Version: env.Version, Now: nowOf(env), NoServe: !mode.reads()}
 	}
 	noImage := cfg.Tree || cfg.FileList || cfg.Symbols
 	if (!cfg.Quiet || cfg.Tree) && (!cfg.Unused || !noImage) {
@@ -141,6 +221,11 @@ func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int
 	if env.InspectP1 != nil {
 		env.InspectP1(res)
 	}
+	if cfg.Verbose && !cfg.Quiet && (cfg.Cache.On || cfg.Cache.Verify) {
+		if line := cacheLine(store, mode); line != "" {
+			out(line + "\n")
+		}
+	}
 	if !cfg.Quiet {
 		out("Done.\n")
 	}
@@ -172,6 +257,67 @@ func compileOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env) int
 	}
 	writeImage(workDir, cfg.Output, image)
 	return 0
+}
+
+// nowOf is the time env's clock reports, or the zero time when it has none.
+func nowOf(env Env) time.Time {
+	if env.Clock == nil {
+		return time.Time{}
+	}
+	return env.Clock()
+}
+
+// verifyOpenSpin is --cache-verify under --openspin: the build is made first
+// with no cache, then with it, and the two must print the same and write the
+// same image. The build with the cache is the one whose lines are printed and
+// whose image is kept, and its exit code is the run's; a disagreement, in the
+// lines printed, the image or the exit code, says which differs and exits
+// with 1.
+func verifyOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workDir, dir string) int {
+	out := printer(env.Stdout)
+	image := func() []byte { return readIfPresent(absoluteIn(workDir, cfg.Output)) }
+	refCfg := cfg
+	refCfg.Cache = openspinargs.Cache{}
+	var refOut, refErr bytes.Buffer
+	refEnv := env
+	refEnv.Stdout, refEnv.Stderr, refEnv.InspectP1 = &refOut, &refErr, nil
+	refCode := buildOpenSpin(refCfg, defines, refEnv, workDir, dir)
+	refImage := image()
+
+	var got bytes.Buffer
+	cachedEnv := env
+	cachedEnv.Stdout = io.MultiWriter(env.Stdout, &got)
+	code := buildOpenSpin(cfg, defines, cachedEnv, workDir, dir)
+	var v verdict
+	if code != refCode {
+		v.add(fmt.Sprintf("exit code differs: cached %d, uncached %d", code, refCode))
+	}
+	if !bytes.Equal(withoutCacheLines(got.Bytes()), refOut.Bytes()) {
+		v.add("printed output differs from the uncached build")
+	}
+	if code == 0 {
+		v.compareBinary(image(), refImage)
+	}
+	if !v.agrees() {
+		out("ERROR: " + v.failure() + "\n")
+		return 1
+	}
+	if cfg.Verbose && !cfg.Quiet {
+		out(verifiedLine + "\n")
+	}
+	return code
+}
+
+// withoutCacheLines is the printed output out less the lines that say how the
+// build used the cache, which a build with no cache does not print.
+func withoutCacheLines(out []byte) []byte {
+	var kept []byte
+	for line := range bytes.Lines(out) {
+		if !bytes.HasPrefix(line, []byte("Object cache:")) {
+			kept = append(kept, line...)
+		}
+	}
+	return kept
 }
 
 // workDirOf is the folder env's relative paths are resolved against, made

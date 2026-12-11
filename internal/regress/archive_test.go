@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/archive"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
@@ -118,12 +119,17 @@ var archivePrograms = map[string][]archiveProgram{
 	},
 }
 
-// archiveLeg counts the programs the leg rebuilt.
-type archiveLeg struct{ rebuilt atomic.Int64 }
+// archiveLeg counts the programs the leg rebuilt, and holds the wall time the
+// leg took, in nanoseconds: its programs run in parallel and alone.
+type archiveLeg struct {
+	rebuilt atomic.Int64
+	elapsed atomic.Int64
+}
 
 func (l *archiveLeg) report(target string) string {
 	if n := l.rebuilt.Load(); n > 0 {
-		return fmt.Sprintf("%s archives: %d programs compiled from the files of their archive, each to the image of the original\n", target, n)
+		return fmt.Sprintf("%s archives: %d programs compiled from the files of their archive, each to the image of the original, in %s\n",
+			target, n, seconds(time.Duration(l.elapsed.Load())))
 	}
 	return ""
 }
@@ -135,6 +141,8 @@ func runArchiveLeg(t *testing.T, runner Runner, programs []archiveProgram, leg *
 	if !isOwn(runner) {
 		return
 	}
+	start := time.Now()
+	defer func() { leg.elapsed.Store(int64(time.Since(start))) }()
 	t.Run("ARCHIVE", func(t *testing.T) {
 		for _, p := range programs {
 			t.Run(p.name, func(t *testing.T) {

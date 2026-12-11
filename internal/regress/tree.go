@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"slices"
 	"strings"
+	"time"
 )
 
 // The tree legs hold the object tree the compiler prints under -t (--tree) to
@@ -19,12 +20,17 @@ import (
 const treeHeading = "=== OBJECT TREE ===\n\n"
 
 // treeCount is what a run's tree check found: whether it held the run's tree
-// to its map, or found a run declared to have no layout to be one.
-type treeCount struct{ held, noLayout int }
+// to its map, or found a run declared to have no layout to be one, and how long
+// the checks took.
+type treeCount struct {
+	held, noLayout int
+	spent          time.Duration
+}
 
 func (c *treeCount) add(o treeCount) {
 	c.held += o.held
 	c.noLayout += o.noLayout
+	c.spent += o.spent
 }
 
 // noLayout are the P1 cases whose compile writes an image that no layout can be

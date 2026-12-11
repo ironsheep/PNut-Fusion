@@ -49,6 +49,9 @@ type loaded struct {
 	// is line n's.
 	doc     int
 	origins []origin
+	// own are the files the load read, the file and its #includes, for a
+	// compile that keeps objects in the cache.
+	own []fileRead
 }
 
 // origin is a line of a file: the ID of the file's document, and the line's
@@ -105,6 +108,9 @@ type target struct {
 	// docs are the documents of the files the loads have read, for a compile
 	// that records line tables, each ID its index.
 	docs []*source.Document
+	// trail is what the object cache needs of the compile as it goes, for a
+	// compile that uses the cache; nil otherwise.
+	trail *trail
 }
 
 var _ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
@@ -122,6 +128,9 @@ func newTarget(cfg Config) *target {
 	if cfg.Continue != nil {
 		t.state = *cfg.Continue
 	}
+	if cfg.caches() {
+		t.trail = &trail{}
+	}
 	return t
 }
 
@@ -132,9 +141,16 @@ func (t *target) Load(d decl) (*loaded, error) {
 }
 
 // reached tells Config.Reached of the child file d names.
-func (t *target) reached(d decl) {
+func (t *target) reached(d decl) { t.reach(t.level+1, d.file()) }
+
+// reach tells Config.Reached of the child file reached at the level, and
+// keeps it for the object cache.
+func (t *target) reach(level int, file string) {
 	if t.cfg.Reached != nil {
-		t.cfg.Reached(t.level+1, d.file())
+		t.cfg.Reached(level, file)
+	}
+	if t.trail != nil {
+		t.trail.reached = append(t.trail.reached, reachedFile{Level: level, File: text(file)})
 	}
 }
 
@@ -144,8 +160,8 @@ func (t *target) reached(d decl) {
 // its name as given, the folder and the name joined of one found in a folder
 // of the search, and the name of one not found. found is false for a file
 // not found.
-func (t *target) open(kind source.Kind, name string) (file source.Found, recorded string, found bool, err error) {
-	file, err = source.Locate(kind, t.roots, name, t.cfg.Files)
+func (t *target) open(kind source.Kind, name string) (file source.Located, recorded string, found bool, err error) {
+	file, err = source.LocateAs(kind, t.roots, name, t.cfg.Files)
 	recorded = name
 	switch {
 	case err == nil && file.Spec == name:
@@ -177,6 +193,7 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 	if err != nil || len(data) == 0 {
 		return nil, &Error{File: name, Msg: msgCannotOpen}
 	}
+	firstRead := t.noteRead(kind, file, data)
 	in := t.state
 	var text []byte
 	doc, origins := len(t.docs), []origin(nil)
@@ -191,7 +208,11 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 			t.addFile(name, file.Path, text)
 		}
 	} else {
-		res, err := preproc.Run(name, data, in, preproc.Env{Files: t.cfg.Files, Roots: t.roots, Opens: t.opens, Options: t.cfg.Preprocess, Lines: t.cfg.Lines})
+		env := preproc.Env{Files: t.cfg.Files, Roots: t.roots, Opens: t.opens, Options: t.cfg.Preprocess, Lines: t.cfg.Lines}
+		if t.trail != nil {
+			env.Read = func(found source.Located, data []byte) { t.noteRead(source.Include, found, data) }
+		}
+		res, err := preproc.Run(name, data, in, env)
 		t.messages = append(t.messages, res.Messages...)
 		var ambiguous *source.AmbiguousError
 		switch {
@@ -218,6 +239,9 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		in:      in,
 		doc:     doc,
 		origins: origins,
+	}
+	if t.trail != nil {
+		l.own = slices.Clone(t.trail.reads[firstRead:])
 	}
 	if t.cfg.Lines {
 		t.recordComments(l)
@@ -305,6 +329,14 @@ func (t *target) Begin(src *loaded, _ decl, depth int) (objtree.Unit[decl, *Obje
 	}
 	t.level = depth
 	u := &unit{t: t, depth: depth}
+	if depth > 0 && t.trail != nil {
+		served, mark, err := t.cacheLookup(src, depth)
+		if err != nil || served != nil {
+			return served, err
+		}
+		u.mark = mark
+	}
+	t.trail.begin(src.path, depth)
 	if err := u.begin(src); err != nil {
 		return nil, err
 	}
@@ -322,6 +354,9 @@ type unit struct {
 	// objects it links, in the order of its file numbers.
 	datFiles []string
 	children []*Object
+	// mark is where the compile stood when the object began, for an object
+	// the cache keeps; nil for one it does not.
+	mark *cacheMark
 }
 
 // begin makes the object of the text src and runs its first pass.
@@ -469,11 +504,20 @@ func (u *unit) Finish() (*Object, int, error) {
 	if t.cfg.Compiled != nil {
 		t.cfg.Compiled(obj)
 	}
+	heapAt := t.heap.mark()
 	held, ok := t.heap.store(name, obj)
 	if !ok {
 		return nil, 0, &Error{File: name, Msg: msgHeapOverflow}
 	}
 	t.level = u.depth - 1
+	if t.trail != nil {
+		t.trail.distilled += o.Distilled
+	}
+	if u.mark != nil {
+		if err := t.store(u.mark, obj, heapAt); err != nil {
+			return nil, 0, err
+		}
+	}
 	if u.depth == 0 {
 		obj.Report = report(o)
 		return obj, o.Distilled, nil
@@ -537,6 +581,7 @@ func (u *unit) loadDatFiles() (map[string][]byte, error) {
 		if !found || err != nil {
 			return nil, &Error{File: u.src.name, Msg: "Cannot find/open dat file: " + name + " ", Bare: true}
 		}
+		t.noteRead(source.Data, file, b)
 		if total += len(b); total > dataLimit {
 			return nil, &Error{File: u.src.name, Msg: msgDatFilesBig}
 		}

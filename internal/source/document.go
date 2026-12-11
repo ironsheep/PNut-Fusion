@@ -32,6 +32,10 @@ type Document struct {
 	// were reached. A file
 	// reached more than once is listed each time.
 	Includes []string
+	// IncludeReads are the reads of those files, in the order they were read,
+	// as the searches that found them named them: what a Recorder was told of
+	// them.
+	IncludeReads []Reading
 	// Version is the Spin2 language version the file selects, or the lowest
 	// version when it selects none.
 	Version int
