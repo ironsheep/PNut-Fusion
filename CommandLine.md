@@ -21,6 +21,7 @@ On this Page:
 - [Options on each chip](#options-on-each-chip) - what each option does on P1 and on P2, and which are refused
   - [Error and warning format](#error-and-warning-format) - `--diagnostics`, and the line an editor reads
   - [The interface document](#the-interface-document) - what `--doc` writes, and where
+  - [The project archive](#the-project-archive) - what `--archive` writes, and when it refuses
 - [OpenSpin's command line](#openspins-command-line) - `--openspin`, and where it differs from OpenSpin
 - [Version](#version) - what `-V` prints
 - [Where PNut-Fusion differs from pnut-ts](#where-pnut-fusion-differs-from-pnut-ts) - every deliberate difference, measured on both compilers
@@ -118,7 +119,7 @@ anywhere in the command line, choose instead):
 
 The help is always laid out for 80 columns, whatever the width of your terminal, so it reads the same on screen, in a pipe and in a log.
 
-**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It removes unused methods and objects with `-u`, as OpenSpin does (see below). With `-l` it writes the P1 listing, in the shape of the P2 listing, and with `-u` the lists of what was removed are printed as with `-v`; with `--dat-only` no listing is written and a warning says so. With `-m` it writes the P1 memory map, and with `-t` it prints the object tree, which is the map's OBJECT TREE section, on both chips; with `--dat-only` neither can be made and a warning says so. It does not yet write the P1 preprocessed source: `-i` on a P1 compile stops with* `ERROR- P1 (Spin/PASM) preprocessed source is not in this build yet` *and exit code 1. With `--list-verbose` it writes the annotated listing on both chips: each source line beside the hub address, the cog address and the bytes it produced, image by image in the map's order; with `--dat-only` no listing is written and a warning says so. With `--doc` it writes the top object's interface document on both chips ([below](#the-interface-document)). `--archive` is accepted on both chips and does not write its report yet.*
+**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It removes unused methods and objects with `-u`, as OpenSpin does (see below). With `-l` it writes the P1 listing, in the shape of the P2 listing, and with `-u` the lists of what was removed are printed as with `-v`; with `--dat-only` no listing is written and a warning says so. With `-m` it writes the P1 memory map, and with `-t` it prints the object tree, which is the map's OBJECT TREE section, on both chips; with `--dat-only` neither can be made and a warning says so. It does not yet write the P1 preprocessed source: `-i` on a P1 compile stops with* `ERROR- P1 (Spin/PASM) preprocessed source is not in this build yet` *and exit code 1. With `--list-verbose` it writes the annotated listing on both chips: each source line beside the hub address, the cog address and the bytes it produced, image by image in the map's order; with `--dat-only` no listing is written and a warning says so. With `--doc` it writes the top object's interface document on both chips ([below](#the-interface-document)). With `--archive` it writes the project zip on both chips ([below](#the-project-archive)).*
 
 ## Choosing the chip
 
@@ -195,7 +196,7 @@ The column moves into the first line, so there is no `Column:` line; the other i
 
 ### The interface document
 
-`--doc` writes the top object's interface document as `name.txt` beside the source, wherever `-o` puts the binary. It is the last file written, and its `Wrote` line is the last:
+`--doc` writes the top object's interface document as `name.txt` beside the source, wherever `-o` puts the binary. It is the last file written but for the [project archive](#the-project-archive), and its `Wrote` line is the last but for the archive's:
 
 ```text
 $ pnut-fusion -q --doc docgen_sensors.spin2
@@ -222,6 +223,82 @@ How it is written:
 - A source named with an upper-case extension, such as `Top.SPIN2`, gets `Top.txt`.
 
 A build that fails writes no document, and removes the `name.txt` an earlier `--doc` build left. Without `--doc` a build never touches `name.txt`.
+
+### The project archive
+
+`--archive` writes a zip of the project beside the source, after the build's other files, on both chips. Its name is the source's name without its extension, the day and the minute, by the clock of the machine the compiler runs on:
+
+```text
+$ pnut-fusion -q --archive top.spin2
+pnut-fusion: Wrote top.bin (6372 bytes)
+pnut-fusion: Wrote top-Archive-Date-2026.03.04-Time-05.06.zip
+```
+
+The zip holds `_README_.txt`, and then every file the compile read, each once, at the path where a build from the unpacked folder looks for it, spelt as its folder spells it (the [rule is below](#where-the-files-are-stored)): the source, the files it brought in with `#include`, the object file of each `OBJ` line, and the data file of each `FILE` statement. A file the compile did not read is not in it, such as an `#include` on a side of an `#ifdef` that was left out. The files come in the order the compile reached them: the source and what it included, then the objects as the tree reaches them, and the data files last. Each entry has its file's own time, to the second in UTC, and the same permission bits on every system; the README's time is the time of the archive.
+
+The README is text with CRLF line ends, whatever system the compiler runs on. It names the project, the day and time it was archived, and the tool that made the archive, and draws the object tree of the program that was compiled, one line for each `OBJ` declaration (an array of objects is one), a file shared by two parents once under each:
+
+```text
+───────────────────────────────────────
+Parallax Propeller Chip Project Archive
+───────────────────────────────────────
+
+ Project :  "top"
+
+Archived :  Wednesday, March 4, 2026 at 5:06:07 AM
+
+    Tool :  pnut-fusion v0.2.0
+
+
+            top.spin2
+              │
+              ├──a.spin2
+              │    │
+              │    └──shared.spin2
+              │
+              └──b.spin2
+                   │
+                   └──shared.spin2
+
+
+────────────────────
+Iron Sheep Productions, LLC
+```
+
+#### Where the files are stored
+
+Each file is stored where a build of the unpacked archive looks for it. That build runs in the root of the unpacked folder, on the source, with the same options and no `-I`, so the place follows from how the compile found the file, not from where the file lies on disk. The compile notes, for every file it reads, the name it found it by below the folder it searched, and the file it was searching beside. Entry names have `/` between the elements and are spelt as the folder spells them:
+
+- **P2.** A file named by an `#include` is stored in the folder of the file that includes it, at the name it was found by; any other file, an object or a `FILE` data file, in the folder of the source. This holds whether the compile found the file beside its includer, in an `-I` folder or in the library folder **lib**: a build of the archive has neither, and looks beside the includer. With `#include "inc/l"` in the source, and `#include "common"` in **inc/l.spin2**, which finds **inc/common.spin2** in the folder of the file that includes it, the entries are `inc/l.spin2` and `inc/common.spin2`. With `-I inc` and `#include "inc/x"`, the include folder holds no **inc/x.spin2** and the compile finds the name from the folder of the source, so the entry is `inc/x.spin2`. A file found in an include folder under the name `deep/d` is stored at `deep/d.spin2`; found by the base name from an include folder, it is at the root of the archive.
+- **P1.** A name is searched as it was given, from the working folder, then in each `-I` folder, then in the folder of the source. A file is stored at that name, relative to the root of the archive, whichever of these found it: with the source run as `sub/top.spin` and `#include "sub/defs.spin"` found from the working folder, the entries are `top.spin` and `sub/defs.spin`.
+- A file whose place is not below the root of the archive cannot be stored where a rebuild would look for it, such as one a P1 `#include "../shared/x.spin"` reaches. `--archive` refuses it: no archive is written, the message names the file, the build's own outputs stay as they were written, and the exit code is 1.
+
+```text
+pnut-fusion: ERROR- --archive refused, no archive written: /work/shared/x.spin is not under the source's folder or an include folder, so the archive could not keep it where a rebuild would find it
+```
+
+An entry never has `..` in its path, begins with `/`, or carries a drive. Two files stored at one path, compared without regard to letter case over the whole path, folders included, would collide when the archive is unpacked on a system that ignores case, or into one folder. If their contents are the same they are stored once. If they differ, `--archive` refuses in the same way, and the message names both files. A file and a folder of one name collide the same way.
+
+```text
+pnut-fusion: ERROR- --archive refused, no archive written: two files would be stored as "x.spin2" with different contents: /work/x.spin2 and /work/inc/x.spin2
+```
+
+A program whose files are all in the folder of the source, or directly in include folders, has a flat archive.
+
+#### The archive is rebuilt before it is written
+
+Before the zip is written, `--archive` unpacks it into a new temporary folder and compiles the source there, in the compiler's own process, with the options of the build less `-I` and every report and output but the image. The image of that build is compared with the image the real build wrote, byte for byte; the `.flash` or `.eeprom` file too when the build wrote one. The folder is removed afterwards, whatever the outcome, and nothing of the rebuild is shown or kept: no output of it reaches the folders of the project, the object cache or the two streams. A rebuild that fails, or that makes another image, refuses the archive as the refusals above do (no archive is written, the build's own outputs stay, the exit code is 1), and the message gives the reason, the first error of the rebuild or that it builds a different image:
+
+```text
+pnut-fusion: ERROR- --archive refused, no archive written: a build from the files archived fails: top.spin2:2:error:File [inc/x.spin2] not found in #include (m630)
+pnut-fusion: ERROR- --archive refused, no archive written: a build from the files archived builds a different image (top.binary)
+```
+
+So an archive that is written is one that rebuilds the image it was made from. The check always runs with `--archive`, and it takes about as long again as the compile.
+
+A build that fails writes no archive.
+
+`--archive` compiles every object itself and serves none from the object cache, since an object served from it is not read, and so would not list its files; with `--cache` the objects it compiles are kept as usual. With `--cache-verify` the uncached reference build writes no archive.
 
 ## OpenSpin's command line
 

@@ -35,7 +35,7 @@ func (f *objectFiles) Replay(symbols []string) { f.s.exports = append(f.s.export
 func (f *objectFiles) Find(name string) (string, error) {
 	s := f.s
 	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
-	found, err := source.Locate(source.Object, roots, name, source.Tree{Root: s.workDir})
+	found, err := source.Locate(source.Object, roots, name, s.tree())
 	if err != nil {
 		return "", err
 	}
@@ -52,7 +52,7 @@ func (f *objectFiles) Find(name string) (string, error) {
 // and ends the build.
 func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 	s := f.s
-	tree := source.Tree{Root: s.workDir}
+	tree := s.tree()
 	open := spec
 	if p, ok := f.opened[spec]; ok {
 		open = p

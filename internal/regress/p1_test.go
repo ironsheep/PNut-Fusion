@@ -84,9 +84,14 @@ func TestP1(t *testing.T) {
 		requireOwnVersion(t, runner)
 	}
 	var lines lineLeg
-	t.Cleanup(func() { fmt.Print(lines.report(TargetP1.Name, "runs")) })
+	var archives archiveLeg
+	t.Cleanup(func() {
+		fmt.Print(lines.report(TargetP1.Name, "runs"))
+		fmt.Print(archives.report(TargetP1.Name))
+	})
 	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), &lines, os.Stdout)
 	runP1Unified(t, unified, root, P1Suites, enabledP1Gate(), os.Stdout)
+	runArchiveLeg(t, unified, archivePrograms["P1"], &archives)
 }
 
 // p1Compiler returns the compiler TestP1 judges: the one p1CompilerEnv names,

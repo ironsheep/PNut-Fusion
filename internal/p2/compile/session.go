@@ -153,6 +153,9 @@ type CacheOptions struct {
 	Includes, Undefines []string
 	// Now is the time the entries are stamped with in their notes.
 	Now time.Time
+	// NoServe makes the compile serve no object from the cache. Every object
+	// compiles, and is kept.
+	NoServe bool
 }
 
 // ExportReplayer is what an ObjectFiles implements to be told the preprocessor

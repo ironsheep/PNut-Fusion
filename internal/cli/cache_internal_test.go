@@ -22,6 +22,8 @@ func TestReferenceArgs(t *testing.T) {
 			[]string{"--cache-verify", "-C", "--cache-clear", "--cache-dir", "/tmp/x", "-m", "top.spin2"}, []string{"-m", "top.spin2"}},
 		{"strips the --cache-dir=VALUE spelling too",
 			[]string{"--cache-dir=/tmp/x", "--cache", "top.spin2"}, []string{"top.spin2"}},
+		{"leaves the archive to the build that is verified",
+			[]string{"--cache-verify", "--archive", "top.spin2"}, []string{"top.spin2"}},
 		// A reference built under other options would differ for reasons that are
 		// not the cache's fault.
 		{"keeps everything that is not a cache option",

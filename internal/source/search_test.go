@@ -259,6 +259,32 @@ func TestLocateOpenSpinOrder(t *testing.T) {
 	}
 }
 
+// LocateAs says the name a file was found by, below the folder it was found in,
+// spelt as that folder spells it: a PNut search leaves out "." and ".." where
+// it has to respell the name, and an OpenSpin search keeps the name as written.
+func TestLocateAsNamesTheFileBelowThePlaceItWasFoundIn(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "inc/Deep/Thing.spin2", "lib/Other.spin2")
+	files := source.Tree{Root: dir}
+	pnut := source.Roots{Folder: dir, Library: filepath.Join(dir, "lib"), Includes: []string{filepath.Join(dir, "inc")}}
+	for _, tc := range []struct {
+		kind  source.Kind
+		roots source.Roots
+		name  string
+		rel   string
+	}{
+		{source.Include, pnut, "deep/THING.spin2", "Deep/Thing.spin2"},
+		{source.Include, pnut, "inc/Deep/../deep/THING.spin2", "inc/Deep/Thing.spin2"},
+		{source.Object, pnut, "other.spin2", "Other.spin2"},
+		{source.Include, source.Roots{Order: source.OpenSpin, Includes: []string{filepath.Join(dir, "inc")}}, "deep/./THING.spin2", "Deep/./Thing.spin2"},
+	} {
+		got, err := source.LocateAs(tc.kind, tc.roots, tc.name, files)
+		if err != nil || got.Rel != tc.rel {
+			t.Errorf("LocateAs(%q) = %q, %v; want the name %q", tc.name, got.Rel, err, tc.rel)
+		}
+	}
+}
+
 func isAmbiguous(err error) bool {
 	_, ok := errors.AsType[*source.AmbiguousError](err)
 	return ok

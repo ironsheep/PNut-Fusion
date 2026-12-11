@@ -93,11 +93,14 @@ func TestP2(t *testing.T) {
 	var cases atomic.Int64
 	var lines lineLeg
 	var trees treeLeg
+	var archives archiveLeg
 	t.Cleanup(func() {
 		fmt.Printf("%s: %d cases compiled by %s\n", TargetP2.Name, cases.Load(), runner.Name())
 		fmt.Print(lines.report(TargetP2.Name, "cases"))
 		fmt.Print(trees.report(TargetP2.Name))
+		fmt.Print(archives.report(TargetP2.Name))
 	})
+	runArchiveLeg(t, runner, archivePrograms["P2"], &archives)
 	for _, suite := range P2Suites {
 		t.Run(suite.Name, func(t *testing.T) {
 			t.Parallel()

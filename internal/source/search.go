@@ -52,6 +52,10 @@ type Roots struct {
 	// given, and then, when the name of the file being compiled has a folder in
 	// it, that folder, written as the text before its last "/".
 	Includes []string
+	// Beside is the absolute path of the file whose folder Folder is, for the
+	// Recorder of the search's Tree to say which file a name was searched beside.
+	// It is empty when Folder is the folder of the top source, or there is none.
+	Beside string
 }
 
 // Place is one folder a search looks in.
@@ -189,6 +193,17 @@ type Found struct {
 	Path string
 }
 
+// Located is a file a search found, and the name it was found by.
+type Located struct {
+	Found
+	// Rel is the name below the folder the search found the file in, with each
+	// element spelt as the folder spells it. A name every folder spells exactly
+	// is Rel as it was written; where a spelling differs, a PNut search leaves
+	// out the "." and ".." elements and an OpenSpin search keeps them. Path is
+	// the folder joined to Rel.
+	Rel string
+}
+
 // Locate returns the first file, under the places of roots for kind, that
 // has the given name.
 //
@@ -204,8 +219,14 @@ type Found struct {
 // So the file found on a host whose file system ignores case is the file
 // found on one whose file system does not, and it is named the same on both.
 func Locate(kind Kind, roots Roots, name string, files Files) (Found, error) {
+	l, err := LocateAs(kind, roots, name, files)
+	return l.Found, err
+}
+
+// LocateAs is Locate that also returns the name the file was found by.
+func LocateAs(kind Kind, roots Roots, name string, files Files) (Located, error) {
 	if !kind.accepts(roots.Order, name) {
-		return Found{}, ErrNotFound
+		return Located{}, ErrNotFound
 	}
 	for _, place := range roots.Places(kind) {
 		if place.MustExist && !files.Exists(place.Dir) {
@@ -222,13 +243,17 @@ func Locate(kind Kind, roots Roots, name string, files Files) (Found, error) {
 			continue
 		}
 		if err != nil {
-			return Found{}, err
+			return Located{}, err
 		}
 		if path := place.join(roots.Order, spelt); files.Exists(path) {
-			return Found{Spec: place.join(roots.Order, name), Path: path}, nil
+			found := Located{Found: Found{Spec: place.join(roots.Order, name), Path: path}, Rel: spelt}
+			if t, ok := files.(Tree); ok {
+				t.found(kind, roots, found)
+			}
+			return found, nil
 		}
 	}
-	return Found{}, ErrNotFound
+	return Located{}, ErrNotFound
 }
 
 // matchCase returns name, relative to dir, with each of its elements spelt as

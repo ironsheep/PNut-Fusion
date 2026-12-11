@@ -247,7 +247,7 @@ func (p *pass) include(ls *lineState, idx int) error {
 		return nil
 	}
 	env := &p.r.env
-	roots := source.Roots{Folder: p.d.Dir, Includes: p.incDirs}
+	roots := source.Roots{Folder: p.d.Dir, Beside: p.d.Path, Includes: p.incDirs}
 	found, err := source.Locate(source.Include, roots, name, env.Tree)
 	p.replace = commentOut(line)
 	if tr := env.Trace; tr.On(trace.PreProcessor) {

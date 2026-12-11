@@ -68,6 +68,9 @@ func (s *session) cacheOptions() *compile.CacheOptions {
 		Includes:  s.includes,
 		Undefines: s.undefines,
 		Now:       s.now(),
+		// An archive lists the data files the compile reads, which an object
+		// served from the cache does not read.
+		NoServe: s.opts.Archive,
 	}
 }
 
@@ -92,8 +95,8 @@ type reference struct {
 }
 
 // cacheFlags are the options of the cache, which the reference build does not
-// take.
-var cacheFlags = map[string]bool{"-C": true, "--cache": true, "--cache-clear": true, "--cache-verify": true}
+// take, and --archive, which it leaves to the build that is verified.
+var cacheFlags = map[string]bool{"-C": true, "--cache": true, "--cache-clear": true, "--cache-verify": true, "--archive": true}
 
 // referenceArgs are the arguments with the cache's options taken out, so that
 // a build made from them uses no cache. Everything else the run was given is

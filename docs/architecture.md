@@ -77,6 +77,9 @@ internal/
   mapfile/                  the .map writer, from a layout, and the OBJECT TREE section that -t prints
   linetable/                which source line put which bytes in an object's image (both chips)
   cache/                    the on-disk object cache: key, manifest, sidecars
+  archive/                  the project zip --archive writes: the README and its object tree, one
+                            entry for each file the compile read, and the refusal of two files
+                            that would share a name
   trace/                    the --log trace: lines per area, written as the compile goes
   regress/                  the golden-file regression harness for both targets, and the comparison with pnut-ts
     p1run/                  the rules a P1 run shares between harness and capture: golden names,

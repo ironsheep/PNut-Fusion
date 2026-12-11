@@ -73,6 +73,11 @@ type session struct {
 	duplicates source.DuplicateWatch
 	// trace writes the log of the areas --log switches on; nil when none is.
 	trace *trace.Tracer
+	// recorder keeps every file the compile reads, for --archive; nil without it.
+	recorder *source.Recorder
+	// keepOutputs is set when the run fails after the build wrote its outputs
+	// and they are good: a refused archive does not take them away.
+	keepOutputs bool
 
 	abort bool // a step failed; the run ends with "Aborted!" and exit 1
 }
@@ -195,6 +200,9 @@ func (s *session) run() int {
 			break
 		}
 		s.source = filename
+		if o.Archive {
+			s.recorder = source.NewRecorder(s.tree().Resolve(filename))
+		}
 		outputs := nameOutputs(s.paths, filename, o, s.target)
 		if clash, found := outputs.overwrites(filename, s.resolve); found {
 			// A name given with -o is shown as it was typed.
@@ -543,13 +551,17 @@ func (s *session) compiler() *compile.Session {
 // plain one, and --list-verbose for the annotated one in its place.
 func (s *session) writesListing() bool { return s.opts.List || s.opts.ListVerbose }
 
+// tree is the file system the compile reads: the working folder, and under
+// --archive a record of what is read.
+func (s *session) tree() source.Tree { return source.Tree{Root: s.workDir, Record: s.recorder} }
+
 // dataFile finds and reads the data file of a DAT FILE statement: in the
 // folder of the source, then the library folder, then the include folders,
 // without regard to letter case. It is read as the folders spell its name,
 // and named as the statement wrote it.
 func (s *session) dataFile(name string) (compile.DataFile, error) {
 	roots := source.Roots{Folder: s.document.Dir, Library: s.resolve("lib"), Includes: s.includes}
-	tree := source.Tree{Root: s.workDir}
+	tree := s.tree()
 	found, err := source.Locate(source.Data, roots, name, tree)
 	if err != nil {
 		return compile.DataFile{}, err
@@ -602,6 +614,11 @@ func (s *session) writeBuild(res *compile.Result) int {
 	if err := s.writeOutputs(s.outputs, a); err != nil {
 		s.report.diagnostic(s.diagnostic(&compile.Error{Msg: err.Error(), Pos: res.End}))
 		return 1
+	}
+	if s.opts.Archive {
+		if code := s.writeArchive(s.p2ArchiveTree(res.Record.Top), archiveFiles(s.recorder.Reads()), a); code != 0 {
+			return code
+		}
 	}
 	s.report.raw(string(tree))
 	return 0

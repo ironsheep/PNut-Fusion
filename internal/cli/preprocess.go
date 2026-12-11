@@ -22,7 +22,7 @@ func (s *session) preprocess() bool {
 	s.registry = &source.Registry{}
 	res := preproc.Run(nil, preproc.Env{
 		File:        s.source,
-		Tree:        source.Tree{Root: s.workDir},
+		Tree:        s.tree(),
 		Registry:    s.registry,
 		Version:     s.env.Version,
 		Debug:       s.opts.Debug,

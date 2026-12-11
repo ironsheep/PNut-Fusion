@@ -248,6 +248,12 @@ func (e *ReadError) Unwrap() error { return e.Err }
 // returned with a *NulError.
 func Load(path string) ([]string, error) {
 	data, err := os.ReadFile(path)
+	return linesOf(path, data, err)
+}
+
+// linesOf returns the lines of the file at path, whose bytes are data, or the
+// error that reading them gave.
+func linesOf(path string, data []byte, err error) ([]string, error) {
 	if err != nil {
 		return nil, &ReadError{Path: path, Err: err}
 	}
@@ -283,6 +289,25 @@ func SpecFromURI(spec string) string {
 // run side by side.
 type Tree struct {
 	Root string
+	// Record, when set, is told of every search that finds a file and every
+	// file read through the Tree. The zero value records nothing.
+	Record *Recorder
+}
+
+// found tells the Recorder, if there is one, of a search that found file, made
+// with roots.
+func (t Tree) found(kind Kind, roots Roots, file Located) {
+	if t.Record != nil {
+		t.Record.found(kind, t.Resolve(file.Path), file.Rel, roots.Beside)
+	}
+}
+
+// read returns the bytes of the file at the absolute path.
+func (t Tree) read(path string) ([]byte, error) {
+	if t.Record != nil {
+		return t.Record.read(path)
+	}
+	return os.ReadFile(path)
 }
 
 // Resolve returns the absolute path of name.
@@ -321,7 +346,11 @@ func (t Tree) Names(dir string) ([]string, error) {
 }
 
 // Load is Load of the file name.
-func (t Tree) Load(name string) ([]string, error) { return Load(t.Resolve(name)) }
+func (t Tree) Load(name string) ([]string, error) {
+	path := t.Resolve(name)
+	data, err := t.read(path)
+	return linesOf(path, data, err)
+}
 
 // LoadBinary is LoadBinary of the file name.
-func (t Tree) LoadBinary(name string) ([]byte, error) { return LoadBinary(t.Resolve(name)) }
+func (t Tree) LoadBinary(name string) ([]byte, error) { return t.read(t.Resolve(name)) }

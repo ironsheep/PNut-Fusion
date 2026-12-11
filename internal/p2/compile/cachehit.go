@@ -120,10 +120,11 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 	}
 
 	// A compile that records line tables is served nothing: an entry holds no
-	// table. It still compiles into the cache.
+	// table. Nor is a compile that asks for none (CacheOptions.NoServe). Each
+	// still compiles into the cache.
 	var hit *cache.Hit
 	var err error
-	if !s.opts.Lines {
+	if !s.opts.Lines && !c.NoServe {
 		hit, err = c.Store.Lookup(m.key)
 	}
 	if corrupt, ok := errors.AsType[*cache.CorruptError](err); ok {

@@ -66,7 +66,7 @@ type Env struct {
 // chosen (chooseTarget), and an option that target cannot honour is refused.
 // The arguments are acted on in the order pnut-ts acts on them (see
 // session), and when the build fails every output it may have left is
-// removed.
+// removed, unless the build only failed to archive what it wrote.
 func Run(args []string, env Env) int {
 	report := &reporter{stdout: env.Stdout, stderr: env.Stderr}
 	words, rest, conflict := takeTargetWords(args)
@@ -115,7 +115,7 @@ func Run(args []string, env Env) int {
 	}
 	s.target, s.forced = target, words.forced
 	code := s.run()
-	if code != 0 {
+	if code != 0 && !s.keepOutputs {
 		s.removeOutputs()
 	}
 	return code

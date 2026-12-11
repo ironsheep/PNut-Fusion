@@ -88,7 +88,7 @@ func (s *session) compileP1() int {
 	}
 	cfg := program.Config{
 		Top:          s.source,
-		Files:        source.Tree{Root: s.workDir},
+		Files:        s.tree(),
 		Includes:     append(append([]string{}, s.includes...), topFolder(s.source)...),
 		Preprocess:   preproc.Unified(),
 		NoPreprocess: o.NoPreprocess,
@@ -163,6 +163,11 @@ func (s *session) compileP1() int {
 	if err := s.writeOutputs(s.outputs, a); err != nil {
 		s.report.error(err.Error())
 		return 1
+	}
+	if o.Archive {
+		if code := s.writeArchive(p1ArchiveTree(res.Top), archiveFiles(s.recorder.Reads()), a); code != 0 {
+			return code
+		}
 	}
 	s.report.raw(string(tree))
 	return 0
