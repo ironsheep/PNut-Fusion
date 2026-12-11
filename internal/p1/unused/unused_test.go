@@ -26,7 +26,7 @@ func compileCase(t *testing.T, name string) (*program.Result, *Report, error) {
 		Top:        "top.spin",
 		Files:      source.Tree{Root: filepath.Join(corpus, name)},
 		Preprocess: preproc.OpenSpin(false),
-		Defines:    preproc.Defs{}.Define("__SPIN__", "1").Define("__TARGET__", "P1"),
+		Defines:    preproc.Defs{}.WithBuiltins(),
 		EepromSize: program.DefaultEepromSize,
 	})
 }
@@ -159,7 +159,7 @@ func writeProgram(t *testing.T, files map[string]string) program.Config {
 		Top:        "top.spin",
 		Files:      source.Tree{Root: dir},
 		Preprocess: preproc.OpenSpin(false),
-		Defines:    preproc.Defs{}.Define("__SPIN__", "1").Define("__TARGET__", "P1"),
+		Defines:    preproc.Defs{}.WithBuiltins(),
 		EepromSize: program.DefaultEepromSize,
 	}
 }

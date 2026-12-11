@@ -9,7 +9,9 @@
 // kept as lines of files: the lines of an #include follow the #include line,
 // and every line a directive or a skipped branch removes becomes an empty one,
 // so a position in the result is a position in the merged text. The result
-// also says which line of which file each line of the merged text came from.
+// also says which line of which file each line of the merged text came from,
+// and, of each file's lines, which are active and which symbols its
+// conditionals tested.
 //
 // A preprocess takes a State, the defines in force, and returns the next. It
 // returns its messages instead of printing them. They never fail a compile,
@@ -159,6 +161,10 @@ type File struct {
 	// lines counted as the lexer counts them, each without its line end and
 	// the byte order mark.
 	Lines []string
+	// Activity is what the preprocess decided about those lines. A line is
+	// read with the lines up to its "\n", so a file whose lines end with "\r"
+	// alone is read as one line, whose lines are all active or none is.
+	Activity source.Activity
 }
 
 // Origin is the line of a file that a line of the merged text came from.
@@ -216,6 +222,18 @@ type readFile struct {
 	// and its line starts there.
 	markAt int
 	held   bool
+	// active says of each of lines whether it is active, and tests are the
+	// symbol tests of the file's conditionals.
+	active []bool
+	tests  []source.SymbolTest
+}
+
+// mark records that the lines of the file's last read, those its lines have
+// gained since the last mark, are active or not.
+func (rf *readFile) mark(active bool) {
+	for len(rf.active) < len(rf.lines) {
+		rf.active = append(rf.active, active)
+	}
 }
 
 // chunk is the merged text of one line a file read: where it starts in the
@@ -253,7 +271,11 @@ func Run(name string, src []byte, st State, env Env) (Result, error) {
 		if env.Lines {
 			r.note(f, line[:len(line)-1])
 		}
-		err = r.doLine(cstring(line))
+		var active bool
+		active, err = r.doLine(cstring(line))
+		if env.Lines {
+			r.read[f.index].mark(active)
+		}
 	}
 	res := Result{
 		Text:     string(r.out),
@@ -326,7 +348,7 @@ func (r *run) filesRead() []File {
 		for k, line := range rf.lines {
 			lines[k] = strings.TrimRight(strings.ReplaceAll(line, mark, ""), "\r\n")
 		}
-		out[i] = File{Name: rf.name, Path: rf.path, Lines: lines}
+		out[i] = File{Name: rf.name, Path: rf.path, Lines: lines, Activity: source.Activity{Active: rf.active, Tests: rf.tests}}
 	}
 	return out
 }
@@ -413,24 +435,24 @@ func leadingMarkLen(string) int { return 0 }
 
 // doLine merges one line of the current file: a directive is done, and the
 // line becomes an empty one; any other line is substituted, or becomes empty if
-// it is skipped or comes to nothing.
-func (r *run) doLine(line string) error {
+// it is skipped or comes to nothing. It reports whether the line is active:
+// text on a branch that is not skipped.
+func (r *run) doLine(line string) (active bool, err error) {
 	var merged string
 	skip := leadingMarkLen(line)
 	if len(line) <= skip || line[skip] != '#' || r.inComment > 0 {
-		merged = r.text(line)
+		active, merged = r.active(), r.text(line)
 	} else {
-		var err error
-		merged, err = r.directive(line, skip)
+		merged, active, err = r.directive(line, skip)
 		if err != nil {
-			return err
+			return false, err
 		}
 	}
 	if merged == "" {
 		merged = "\n"
 	}
 	r.out = append(r.out, merged...)
-	return nil
+	return active, nil
 }
 
 // text substitutes a line that is not a directive. A line in a skipped branch
@@ -444,11 +466,14 @@ func (r *run) text(line string) string {
 
 // directive does the directive on line, whose "#" is at line[at]. It returns the
 // text the line leaves behind, which is none unless the word after the "#" is
-// not a directive, and then the line is text.
-func (r *run) directive(line string, at int) (string, error) {
+// not a directive, and then the line is text, active when its branch is.
+func (r *run) directive(line string, at int) (text string, active bool, err error) {
 	c := &cursor{s: line, pos: at + 1}
 	c.skipSpaces()
 	word := c.word()
+	if !isDirectiveWord(word) {
+		return r.text(line), r.active(), nil
+	}
 	switch word {
 	case "ifdef":
 		r.ifdef(c, false)
@@ -477,11 +502,20 @@ func (r *run) directive(line string, at int) (string, error) {
 	case "undef":
 		r.define(c, false)
 	case "include":
-		return "", r.include(c)
-	default:
-		return r.text(line), nil
+		return "", false, r.include(c)
 	}
-	return "", nil
+	return "", false, nil
+}
+
+// isDirectiveWord reports whether word, the word after a line's '#', names a
+// directive: one of those directive does.
+func isDirectiveWord(word string) bool {
+	switch word {
+	case "ifdef", "ifndef", "else", "elseifdef", "elseifndef", "endif",
+		"error", "warning", "warn", "info", "define", "undef", "include":
+		return true
+	}
+	return false
 }
 
 func (r *run) ifdef(c *cursor, invert bool) {
@@ -492,10 +526,19 @@ func (r *run) ifdef(c *cursor, invert bool) {
 		r.ifs = append(r.ifs, frame)
 		return
 	}
-	taken := r.defs.Defined(c.wordAfterSpaces()) != invert
+	taken := r.test(c.wordAfterSpaces()) != invert
 	frame.skip = !taken
 	frame.skipRest = taken
 	r.ifs = append(r.ifs, frame)
+}
+
+// test reports whether name is defined, for a conditional that chooses its
+// branch by it, and records the test against the file being read.
+func (r *run) test(name string) bool {
+	defined := r.defs.Defined(name)
+	rf := &r.read[r.files[len(r.files)-1].index]
+	rf.tests = append(rf.tests, source.SymbolTest{Name: name, Defined: defined})
+	return defined
 }
 
 func (r *run) elseBranch() {
@@ -528,7 +571,7 @@ func (r *run) elseifdef(c *cursor, invert bool, keyword string) {
 		top.skip = true
 		return
 	}
-	if r.defs.Defined(c.wordAfterSpaces()) != invert {
+	if r.test(c.wordAfterSpaces()) != invert {
 		top.skip, top.skipRest = false, true
 	} else {
 		top.skip = true

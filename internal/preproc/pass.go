@@ -164,15 +164,26 @@ type lineState struct {
 	skip   bool          // the line is not emitted
 	force  bool          // the line is emitted even on a side that does not emit
 	insert []source.Line // lines emitted after it, skipped or not
+	// passed says a line that starts with "#" is passed on to the compiler as
+	// source, the start of an enumeration, and is not a directive.
+	passed bool
 }
 
 // preprocess reads the file's lines in order and produces the document's
 // lines. It returns an *Error when a directive stops the pass, or when the
 // pass ends having reported an error.
 func (p *pass) preprocess() error {
+	record := p.r.env.Record
+	if record {
+		p.d.Activity = source.Activity{Active: make([]bool, len(p.raw)), Comments: make([]source.BlockComment, len(p.raw))}
+	}
 	for idx := 0; idx < len(p.raw); idx++ {
 		ls := lineState{cur: p.raw[idx]}
+		directive := false
 		u := toUnits(ls.cur)
+		if record {
+			p.d.Activity.Comments[idx] = p.comment.block()
+		}
 		ls.scan = p.comment.scan(u)
 		carried := ls.scan.carriedIn
 		kind := spanTick
@@ -213,6 +224,7 @@ func (p *pass) preprocess() error {
 			if err := p.directive(&ls, idx); err != nil {
 				return err
 			}
+			directive = !ls.passed
 		case strings.HasPrefix(ls.cur, "{{"):
 			p.recordComment(ls.cur, idx)
 			ls.cur = blankOpen(ls.cur, u, ls.scan)
@@ -223,7 +235,12 @@ func (p *pass) preprocess() error {
 			ls.cur = jsstr.TrimEnd(fromUnits(blanked(u, ls.scan, true)))
 			if jsstr.Trim(ls.cur) == "" {
 				if p.comment.braceDepth == 0 {
-					continue // a line of comment alone is dropped
+					// A line of comment alone is dropped, and is active when its
+					// side of any conditional is.
+					if record {
+						p.d.Activity.Active[idx] = p.live()
+					}
+					continue
 				}
 				ls.skip = true
 			}
@@ -236,6 +253,11 @@ func (p *pass) preprocess() error {
 			p.passCarried = p.comment.braceDepth > 0
 		}
 
+		// A directive is never active; any other line is when its side of any
+		// conditional emits, the test below.
+		if record {
+			p.d.Activity.Active[idx] = !directive && p.live()
+		}
 		if !ls.skip && p.open() {
 			ls.skip = !p.keeps()
 			if ls.force {

@@ -1,0 +1,107 @@
+Packet codec: frames, checks and unframes fixed-layout packets.
+
+Every packet starts with a header and ends with a CRC-16.
+
+Object "docgen_packets" Interface:
+  (Requires Spin2 Language v47)
+
+── Public Constants ────────────────────────────────────────────
+
+  SYNC_CHAR, ESCAPE_CHAR, QUOTE_TEXT, BRACE_VALUE, EMPTY_NOTE, FLAG_SET, FLAG_QUAD
+
+── Public Structures ───────────────────────────────────────────
+
+  STRUCT header(BYTE kind, BYTE flags, WORD length)
+  STRUCT body(BYTE data[32], WORD crc)
+  STRUCT packet(header hdr, wire_hdr wire, body payload)
+  struct trailer(word crc, byte pad[2])
+  STRUCT ring(packet slots[4], LONG head, LONG tail)
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB null()
+PUB transmit(p_data, len) : ok
+PUB received() : n
+PUB crcOf(p_data, len) : crc
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Framing Characters
+__________________
+  SYNC_CHAR   =        $7E    starts every frame
+  ESCAPE_CHAR =        $7D    escapes SYNC_CHAR and ESCAPE_CHAR in the body
+  QUOTE_TEXT  =        "'"    a quote is not a comment
+  BRACE_VALUE =          3    a brace comment is not in the value
+  EMPTY_NOTE  =          7
+  FLAG_SET    = %1010_0000    binary value, as written
+  FLAG_QUAD   =     %%3210    quaternary value, as written
+
+
+
+── Structure Details ───────────────────────────────────────────
+
+STRUCT header (4 bytes)
+_______________________
+  A header as the application sees it
+
+  STRUCT header Members:
+    BYTE  kind
+    BYTE  flags
+    WORD  length
+
+STRUCT body (34 bytes)
+______________________
+  STRUCT body Members:
+    BYTE  data[32]
+    WORD  crc
+
+STRUCT packet (46 bytes)
+________________________
+  A whole packet: header, wire header and body
+
+  STRUCT packet Members:
+    headerhdr
+    wire_hdrwire
+    body  payload
+
+STRUCT trailer (4 bytes)
+________________________
+  STRUCT trailer Members:
+    WORD  crc
+    BYTE  pad[2]
+
+STRUCT ring (192 bytes)
+_______________________
+  STRUCT ring Members:
+    packetslots[4]
+    LONG  head
+    LONG  tail
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB null()
+
+ This is not a top-level object
+
+______________________________
+PUB transmit(p_data, len) : ok
+
+Frame and queue one packet
+ The data is copied; the caller may reuse its buffer at once.
+
+__________________
+PUB received() : n
+
+Count of packets received
+
+____________________________
+PUB crcOf(p_data, len) : crc
+
+ CRC-16 of a buffer.
+   Polynomial $1021, initial value $FFFF,
+   as the CCITT form specifies.

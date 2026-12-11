@@ -8,10 +8,12 @@ import (
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
+	"github.com/ironsheep/PNut-Fusion/internal/docgen"
 	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/unused"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
@@ -33,14 +35,13 @@ func p1Unsupported(w io.Writer, what, newline string) int {
 }
 
 // p1Defines are the defines a P1 compile starts from: each name defines as
-// value, in order, and then OpenSpin's own two, __SPIN__ and __TARGET__
-// (OpenSpin d1991aa openspin.cpp:387-424).
+// value, in order, and then OpenSpin's own.
 func p1Defines(names []string, value string) preproc.Defs {
 	var defs preproc.Defs
 	for _, name := range names {
 		defs = defs.Define(name, value)
 	}
-	return defs.Define("__SPIN__", "1").Define("__TARGET__", "P1")
+	return defs.WithBuiltins()
 }
 
 // topFolder is the folder OpenSpin adds to the end of its search for the top
@@ -73,10 +74,10 @@ func writeImage(dir, name string, data []byte) {
 // .binary, or the .dat under --dat-only, and the .eeprom under -F, each
 // announced as a P2 build announces its outputs, under -l the listing, in the
 // shape of a P2 listing, under --list-verbose the annotated listing in its
-// place, and under -m the memory map; -t prints the map's object
-// tree once the files are written. The preprocessor's messages
-// go to stderr as OpenSpin writes them, and an error as a diagnostic, on
-// stderr. Under -u the program is compiled as OpenSpin's -u compiles it (package
+// place, under -m the memory map, and under --doc the interface document;
+// -t prints the map's object tree once the files are written. The
+// preprocessor's messages go to stderr as OpenSpin writes them, and an error
+// as a diagnostic, on stderr. Under -u the program is compiled as OpenSpin's -u compiles it (package
 // unused), and what the second compile left out is told in OpenSpin's lines
 // before the files written are announced; -q leaves them out. It returns the
 // exit code.
@@ -93,7 +94,9 @@ func (s *session) compileP1() int {
 		NoPreprocess: o.NoPreprocess,
 		EepromSize:   o.EepromBytes(),
 		DatOnly:      o.DatOnly,
-		Lines:        o.ListVerbose || s.env.InspectP1 != nil,
+		// The interface document reads which lines are active from the
+		// documents a compile with line tables keeps.
+		Lines: o.ListVerbose || o.Doc || s.env.InspectP1 != nil,
 	}
 	if !o.NoPreprocess {
 		cfg.Defines = p1Defines(s.p1Defines, "1")
@@ -152,6 +155,11 @@ func (s *session) compileP1() int {
 		}
 		return res.Layout()
 	}, "Spin1")
+	facts := docgen.Facts{Constant: res.Constant, Lines: res.Top.Activity, Code: token.Code, After: token.AfterComment}
+	if a.doc, err = s.interfaceDocument(facts); err != nil {
+		s.report.error(err.Error())
+		return 1
+	}
 	if err := s.writeOutputs(s.outputs, a); err != nil {
 		s.report.error(err.Error())
 		return 1

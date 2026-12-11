@@ -2,6 +2,8 @@ package preproc_test
 
 import (
 	"path/filepath"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/preproc"
@@ -285,4 +287,198 @@ func TestSameNamedFilesInDifferentFoldersAreTwoFiles(t *testing.T) {
 			t.Errorf("the included file is not found by its ID: %v %v", got, ok)
 		}
 	})
+}
+
+// The document records, of each line of its file, whether the line is
+// active: a directive and a line on a side that is left out are not, a "#"
+// line that starts an enumeration is, and so is a line of comment alone that
+// the pass drops, unless its side is left out. It records each test of a
+// conditional that chooses a side, and none of a conditional inside a side
+// that is left out. Every line the document holds as it was written is
+// active.
+func TestActivityIsThePass(t *testing.T) {
+	lines := []struct {
+		text   string
+		active bool
+	}{
+		{"CON", true},
+		{"  #0, IDLE, BUSY", true},
+		{"#FIRST, NEXT", true},
+		{"  #%100, BITS", true},
+		{"#define FIRST 3", false},
+		{"{ a comment alone }", true},
+		{"  #ifdef FIRST", false},
+		{"  INSIDE", true},
+		{"#else", false},
+		{"  LEFT_OUT", false},
+		{"{ a comment alone, left out }", false},
+		{"#endif", false},
+		{"#ifndef FIRST", false},
+		{"  NOT_HERE", false},
+		{"#elseifdef FIRST", false},
+		{"  HERE", true},
+		{"#endif", false},
+		{"#ifdef NOWHERE", false},
+		{"#ifdef FIRST", false},
+		{"#endif", false},
+		{"#endif", false},
+		{"#warn note", false},
+		{"#undef FIRST", false},
+		{"{ a comment that stays open", true},
+		{"#define NEVER", true},
+		{"}", true},
+		{"PUB go()", true},
+	}
+	var text strings.Builder
+	for _, l := range lines {
+		text.WriteString(l.text + "\n")
+	}
+	o := runText(t, text.String(), record)
+	if o.Doc == nil {
+		t.Fatalf("the run failed: %v", o.Err)
+	}
+	// The text ends with a line end, so the file's last line is empty.
+	a := o.Doc.Activity
+	if len(a.Active) != len(lines)+1 || !a.Active[len(lines)] {
+		t.Fatalf("%d lines recorded, want %d, the last active", len(a.Active), len(lines)+1)
+	}
+	for i, l := range lines {
+		if a.Active[i] != l.active || a.LineActive(i+1) != l.active {
+			t.Errorf("line %d %q: active %v, want %v", i+1, l.text, a.Active[i], l.active)
+		}
+	}
+	for _, l := range o.Doc.Lines {
+		if l.File == o.Doc.ID && l.Num <= len(lines) && l.Text == lines[l.Num-1].text && !a.Active[l.Num-1] {
+			t.Errorf("line %d %q is in the document as written, but not active", l.Num, l.Text)
+		}
+	}
+	want := []source.SymbolTest{{Name: "FIRST", Defined: true}, {Name: "FIRST", Defined: true},
+		{Name: "FIRST", Defined: true}, {Name: "NOWHERE", Defined: false}}
+	if !slices.Equal(a.Tests, want) {
+		t.Errorf("tests %+v, want %+v", a.Tests, want)
+	}
+}
+
+// The lines of an #include are recorded in the document of the include, and
+// the #include line in its includer is a directive.
+func TestActivityOfAnInclude(t *testing.T) {
+	o := run(t, testkit.Files{
+		"t.spin2":   "#include \"inc.spin2\"\nPUB go()",
+		"inc.spin2": "#ifdef __P2__\nCON A = 1\n#else\nCON B = 2\n#endif",
+	}, "t.spin2", record)
+	if o.Doc == nil {
+		t.Fatalf("the run failed: %v", o.Err)
+	}
+	if got := o.Doc.Activity.Active; !slices.Equal(got, []bool{false, true}) {
+		t.Errorf("t.spin2 active %v, want [false true]", got)
+	}
+	var inc *source.Document
+	for _, d := range o.Docs {
+		if d.Base == "inc.spin2" {
+			inc = d
+		}
+	}
+	if inc == nil {
+		t.Fatal("no document of the include")
+	}
+	if got := inc.Activity.Active; !slices.Equal(got, []bool{false, true, false, false, false}) {
+		t.Errorf("inc.spin2 active %v, want [false true false false false]", got)
+	}
+	if got := inc.Activity.Tests; !slices.Equal(got, []source.SymbolTest{{Name: "__P2__", Defined: true}}) {
+		t.Errorf("inc.spin2 tests %+v", got)
+	}
+}
+
+// The document records the block comment each line begins inside, by the
+// comment scan: a { } comment with how deep it nests, a {{ }} comment, in
+// which a lone brace is text, or none. The scan reads every line, those on a
+// side of a conditional that is left out among them.
+func TestCommentsAreTheScan(t *testing.T) {
+	o := runText(t, "{ a { b\nc } d\ne }\nx\n{{ doc { }\ny }}\n#ifdef NOWHERE\n{ left out\n}\n#endif\nPUB go()", record)
+	if o.Doc == nil {
+		t.Fatalf("the run failed: %v", o.Err)
+	}
+	plain := func(d int) source.BlockComment { return source.BlockComment{Kind: source.PlainComment, Depth: d} }
+	want := []source.BlockComment{{}, plain(2), plain(1), {}, {}, {Kind: source.DocComment, Depth: 1}, {}, {}, plain(1), {}, {}}
+	if got := o.Doc.Activity.Comments; !slices.Equal(got, want) {
+		t.Errorf("comments %+v, want %+v", got, want)
+	}
+}
+
+// Code is a line by the lexer's comment rules, its comments left out: a tick
+// inside a string is not a comment, and a brace comment, with the blanks
+// around it, leaves one space between code on both sides.
+func TestCode(t *testing.T) {
+	for _, c := range []struct{ line, want string }{
+		{`  QUOTE_CHAR = "'"   ' the quote`, `  QUOTE_CHAR = "'"`},
+		{"WIDTH = 4 { pixels }", "WIDTH = 4"},
+		{"HEIGHT = 2 { rows } + 1  ' note", "HEIGHT = 2 + 1"},
+		{"A = 1{{ doc }}+2", "A = 1 +2"},
+		{`B = "{" ' a brace in a string`, `B = "{"`},
+		{"' all comment", ""},
+	} {
+		if got := preproc.Code(c.line); got != c.want {
+			t.Errorf("Code(%q) = %q, want %q", c.line, got, c.want)
+		}
+	}
+}
+
+// The text after a block comment closes on a line that begins inside it is
+// the text after the brace that closes it, by the scan's rules: { } comments
+// nest, a {{ }} comment ends at the first "}}", and a comment that runs past
+// the line leaves nothing after it.
+func TestAfterComment(t *testing.T) {
+	plain := func(depth int) source.BlockComment {
+		return source.BlockComment{Kind: source.PlainComment, Depth: depth}
+	}
+	doc := source.BlockComment{Kind: source.DocComment, Depth: 1}
+	for _, c := range []struct {
+		line   string
+		in     source.BlockComment
+		rest   string
+		closes bool
+	}{
+		{"  that ends here } AFTER_CLOSE = 9   ' note", plain(1), " AFTER_CLOSE = 9   ' note", true},
+		{"ends { here } } X = 1", plain(1), " X = 1", true},
+		{"ends here } } X = 1", plain(2), " X = 1", true},
+		{"still open } more", plain(2), "", false},
+		{"a { inside }} Y = 2", doc, " Y = 2", true},
+		{"a } inside", doc, "", false},
+		{"ends here }", plain(1), "", true},
+		{"PUB go()", source.BlockComment{}, "PUB go()", true},
+	} {
+		rest, closes := preproc.AfterComment(c.line, c.in)
+		if rest != c.rest || closes != c.closes {
+			t.Errorf("AfterComment(%q, %+v) = %q, %v, want %q, %v", c.line, c.in, rest, closes, c.rest, c.closes)
+		}
+	}
+}
+
+// Without Env.Record the documents carry no activity, and the lines the run
+// produces are the same as with it.
+func TestActivityIsRecordedOnRequest(t *testing.T) {
+	text := "{ note\n}\n#ifdef __P2__\nCON A = 1\n#else\nCON B = 2\n#endif\nPUB go()"
+	plain := runText(t, text)
+	recorded := runText(t, text, record)
+	if plain.Doc == nil || recorded.Doc == nil {
+		t.Fatalf("a run failed: %v, %v", plain.Err, recorded.Err)
+	}
+	if a := plain.Doc.Activity; len(a.Active) != 0 || len(a.Tests) != 0 || len(a.Comments) != 0 {
+		t.Errorf("activity without Record: %+v", a)
+	}
+	if a := recorded.Doc.Activity; len(a.Active) == 0 || len(a.Tests) == 0 || len(a.Comments) == 0 {
+		t.Errorf("activity with Record: %+v", a)
+	}
+	wantLines(t, "lines without Record", body(t, plain.Doc), body(t, recorded.Doc))
+}
+
+// Compiled as written, every line is active, and nothing is tested.
+func TestActivityAsWritten(t *testing.T) {
+	o := runText(t, "#define X\n#ifdef X\nPUB go()\n#endif", func(e *preproc.Env) { e.AsWritten = true }, record)
+	if o.Doc == nil {
+		t.Fatalf("the run failed: %v", o.Err)
+	}
+	if got := o.Doc.Activity; !slices.Equal(got.Active, []bool{true, true, true, true}) || len(got.Tests) != 0 {
+		t.Errorf("activity as written %+v", got)
+	}
 }

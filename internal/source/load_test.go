@@ -47,6 +47,31 @@ func TestDecode(t *testing.T) {
 	}
 }
 
+func TestDecodeUnicode(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		in   []byte
+		want string
+	}{
+		{"UTF-8 is read as UTF-8", []byte("a\xe2\x95\x90b"), "a═b"},
+		{"the UTF-8 mark is dropped", []byte("\xEF\xBB\xBFa\xC3\xA9"), "aé"},
+		{"the UTF-16LE mark is dropped", []byte{0xFF, 0xFE, 'A', 0, 0x50, 0x25}, "A═"},
+		{"the UTF-16BE mark is dropped", []byte{0xFE, 0xFF, 0, 'A', 0x25, 0x50}, "A═"},
+		{"UTF-16LE with no mark", []byte{'A', 0, 'B', 0}, "AB"},
+		{"a Latin-1 byte is one U+FFFD", []byte("a\xA9b"), "a�b"},
+		{"a cut-off sequence is one U+FFFD", []byte("a\xE2\x95b"), "a�b"},
+		{"a cut-off sequence at the end is one U+FFFD", []byte("a\xF0\x9F\x98"), "a�"},
+		{"a surrogate's encoding is one U+FFFD per byte", []byte("\xED\xA0\x80"), "���"},
+		{"an overlong form is one U+FFFD per byte", []byte("\xE0\x80\x80"), "���"},
+		{"U+FFFD itself is kept", []byte("\xEF\xBF\xBD"), "�"},
+		{"nothing is nothing", nil, ""},
+	} {
+		if got := source.DecodeUnicode(tc.in); got != tc.want {
+			t.Errorf("%s: DecodeUnicode(% x) = %q, want %q", tc.name, tc.in, got, tc.want)
+		}
+	}
+}
+
 // The byte order marks of UTF-8 and of UTF-16 in both orders are dropped, and
 // the text under them is the source, as pnut-ts 1.55.13 reads it. PNut itself
 // reads neither the UTF-8 mark nor big-endian UTF-16.

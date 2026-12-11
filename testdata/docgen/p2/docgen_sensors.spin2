@@ -1,0 +1,84 @@
+{Spin2_v50}
+'' Sensor hub: reads up to four sensors over I2C or SPI.
+'' The bus is chosen at build time; see the active features in the interface below.
+
+#define USE_I2C
+#define HAS_TEMPERATURE
+
+#ifndef USE_SPI
+#define BUS_NAME_I2C
+#endif
+
+CON ' bus selection
+  {Spin2_Doc_CON}
+#ifdef USE_I2C
+  BUS_KHZ           = 400           ' I2C clock, kHz
+  BUS_ADDR          = $48           ' default device address
+#else
+  BUS_KHZ           = 10_000        ' SPI clock, kHz
+#endif
+#ifdef USE_SPI
+  SPI_MODE          = 0
+#endif
+
+CON ' sensor kinds
+  {Spin2_Doc_CON}
+  #1[2], KIND_TEMP, KIND_HUMIDITY, KIND_PRESSURE
+  KIND_NONE         = 0             ' no sensor in the slot
+
+#ifdef HAS_TEMPERATURE
+CON ' temperature
+  {Spin2_Doc_CON}
+  ' Temperatures are in hundredths of a degree
+  TEMP_MIN          = -40_00        ' lowest reading
+  TEMP_MAX          = 125_00        ' highest reading
+#ifdef FAST_MODE
+#define NEVER_DEFINED
+  TEMP_SAMPLES      = 1
+#else
+  TEMP_SAMPLES      = 8             ' readings averaged per result
+#endif
+#endif
+
+#ifdef NEVER_DEFINED
+CON ' hidden
+  {Spin2_Doc_CON}
+  HIDDEN            = 1
+#endif
+
+CON ' sensor record
+  {Spin2_Doc_CON}
+  STRUCT reading(WORD kind, WORD flags, LONG value, LONG stamp)
+
+VAR
+  reading last[4]
+
+PUB null()
+'' This is not a top-level object
+
+PUB read(slot) : value
+'' Read one sensor slot.
+''
+'' @param slot - 0 to 3
+'' @returns value - the reading, scaled per kind
+
+  value := last[slot & 3].value
+
+#ifdef USE_I2C
+PUB setAddress(addr)
+'' Set the I2C device address (I2C builds only).
+
+  last[0].flags := addr
+#else
+PUB setChipSelect(pin)
+'' Set the SPI chip-select pin (SPI builds only).
+
+  last[0].flags := pin
+#endif
+
+#ifndef USE_SPI
+PUB busName() : p_name
+'' Return the bus name as a string.
+
+  p_name := @"I2C"
+#endif

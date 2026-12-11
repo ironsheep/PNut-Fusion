@@ -2,12 +2,14 @@ package token_test
 
 import (
 	"math"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // lex lexes s, written with "\n" line ends, as the compiler lexes it.
@@ -568,5 +570,73 @@ func TestLexicalErrorSpanForExpect(t *testing.T) {
 	last := f.Tokens[len(f.Tokens)-1]
 	if last.Start != f.Err.Start || last.End != f.Err.End || last.Type == symbols.End {
 		t.Errorf("last token %+v; want the backtick's element, not an end of line", last)
+	}
+}
+
+// The lexer records each line that begins inside a brace comment: a { }
+// comment with how deep it nests there, or a {{ }} comment, in which a lone
+// brace is text, including the line after a {{ that ends its line.
+func TestCommentLines(t *testing.T) {
+	f := lex("{ a { b\nc } d\ne }\nx\n{{ doc { }\ny }}\n{{\nz }}\nw\n")
+	if f.Err != nil {
+		t.Fatalf("lex error %+v", f.Err)
+	}
+	want := []token.CommentLine{
+		{Line: 2, Depth: 2}, {Line: 3, Depth: 1}, {Line: 6, Doc: true, Depth: 1}, {Line: 8, Doc: true, Depth: 1},
+	}
+	if !slices.Equal(f.Comments, want) {
+		t.Errorf("comment lines %+v, want %+v", f.Comments, want)
+	}
+}
+
+// Code is a line as the lexer reads it, from its first element to its last,
+// its comments left out: a quote inside a string is not a comment, a brace
+// comment between two elements leaves one space, and blanks between elements
+// stay as written.
+func TestCode(t *testing.T) {
+	for _, c := range []struct{ line, want string }{
+		{`  QUOTE_CHAR = "'"   ' the quote`, `QUOTE_CHAR = "'"`},
+		{"WIDTH = 4 { pixels }", "WIDTH = 4"},
+		{"HEIGHT = 2 { rows } + 1  ' note", "HEIGHT = 2 + 1"},
+		{"A = 1{{ doc }}+2", "A = 1 +2"},
+		{string(rune(0xFEFF)) + "B = 3 ' first line", "B = 3"},
+		{"' all comment", ""},
+	} {
+		if got := token.Code(c.line); got != c.want {
+			t.Errorf("Code(%q) = %q, want %q", c.line, got, c.want)
+		}
+	}
+}
+
+// The text after a brace comment closes on a line that begins inside it is
+// the text after the brace that closes it, as the lexer reads it: { } comments
+// nest, a {{ }} comment ends at the first "}}", and a comment that runs past
+// the line leaves nothing after it.
+func TestAfterComment(t *testing.T) {
+	plain := func(depth int) source.BlockComment {
+		return source.BlockComment{Kind: source.PlainComment, Depth: depth}
+	}
+	doc := source.BlockComment{Kind: source.DocComment, Depth: 1}
+	mark := string(rune(0xFEFF))
+	for _, c := range []struct {
+		line   string
+		in     source.BlockComment
+		rest   string
+		closes bool
+	}{
+		{"  that ends here } AFTER_CLOSE = 9   ' note", plain(1), " AFTER_CLOSE = 9   ' note", true},
+		{"ends { here } } X = 1", plain(1), " X = 1", true},
+		{"ends here } } X = 1", plain(2), " X = 1", true},
+		{"still open } more", plain(2), "", false},
+		{"a { inside }} Y = 2", doc, " Y = 2", true},
+		{"a } inside", doc, "", false},
+		{"ends here }", plain(1), "", true},
+		{"é" + mark + "} Z = 3", plain(1), " Z = 3", true},
+		{"PUB go", source.BlockComment{}, "PUB go", true},
+	} {
+		rest, closes := token.AfterComment(c.line, c.in)
+		if rest != c.rest || closes != c.closes {
+			t.Errorf("AfterComment(%q, %+v) = %q, %v, want %q, %v", c.line, c.in, rest, closes, c.rest, c.closes)
+		}
 	}
 }

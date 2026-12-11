@@ -1,0 +1,26 @@
+{Spin2_v45}
+'' Constants without the {Spin2_Doc_CON} marker are not part of the document.
+
+  {Spin2_Doc_CON}
+  IMPLICIT_CON      = 1             ' before any CON line: the marker has no block to mark
+
+CON ' timing
+  ' Not marked, so not documented
+  BAUD              = 115_200       ' serial rate
+  TIMEOUT_MS        = 500
+
+CON { units } ' marked by name only, not by the directive
+  STRUCT span(LONG lo, LONG hi)
+  SPIN2_DOC_CON_LIKE = 2
+
+DAT
+  {Spin2_Doc_CON}
+  table   LONG    1, 2, 3
+
+PUB null()
+'' This is not a top-level object
+
+PUB serialRate() : rate
+'' Return the serial rate.
+
+  rate := BAUD + IMPLICIT_CON - 1

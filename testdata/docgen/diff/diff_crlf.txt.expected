@@ -1,0 +1,35 @@
+ A source saved with CRLF line endings: the document is written with LF.
+
+Object "diff_crlf" Interface:
+  (Requires Spin2 Language v46)
+
+── Public Constants ────────────────────────────────────────────
+
+  BUFFER_SIZE
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB null()
+PUB size() : bytes
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Sizes
+_____
+  BUFFER_SIZE = 64    bytes per buffer
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB null()
+
+ This is not a top-level object
+
+__________________
+PUB size() : bytes
+
+ Return the buffer size.

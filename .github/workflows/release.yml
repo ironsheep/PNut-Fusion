@@ -138,7 +138,7 @@ jobs:
 
             # This list is the authority for what ships in a release. A missing
             # file is a hard failure: a release must not publish without its docs.
-            for doc in README.md CHANGELOG.md AUTHORS CommandLine.md Preprocessor.md Porting.md ERRATA.md copyright; do
+            for doc in README.md CHANGELOG.md AUTHORS CommandLine.md Preprocessor.md Porting.md ERRATA.md THIRD-PARTY-NOTICES.md copyright; do
               if [ ! -f "${doc}" ]; then
                 echo "ERROR: required package document '${doc}' not found" >&2
                 exit 1

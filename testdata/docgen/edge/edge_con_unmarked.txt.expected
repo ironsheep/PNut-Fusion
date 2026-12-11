@@ -1,0 +1,23 @@
+ Constants without the {Spin2_Doc_CON} marker are not part of the document.
+
+Object "edge_con_unmarked" Interface:
+  (Requires Spin2 Language v45)
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB null()
+PUB serialRate() : rate
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB null()
+
+ This is not a top-level object
+
+_______________________
+PUB serialRate() : rate
+
+ Return the serial rate.

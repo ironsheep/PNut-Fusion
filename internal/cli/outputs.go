@@ -9,7 +9,9 @@ import (
 	"syscall"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/docgen"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // outputFiles names every file a build of one source can write, as the
@@ -21,11 +23,13 @@ type outputFiles struct {
 	flash   string // .flash; for P1 the EEPROM image, .eeprom
 	object  string // .obj
 	binary  string // .bin, .binary with -a, or the -o name; for P1 .binary, or .dat with --dat-only
+	doc     string // .txt, the interface document; empty without --doc
 }
 
 // nameOutputs names the outputs of building source for target. Each name is
 // the listing name with its extension replaced; -o names the binary instead,
-// relative to the listing's folder unless it is absolute.
+// relative to the listing's folder unless it is absolute. The document is
+// named only under --doc, so a build without it never removes a .txt file.
 //
 // Only the extension of the last path element is replaced, whatever its
 // case, so an upper-case "OK.SPIN2" gives "OK.lst" rather than itself, and
@@ -48,13 +52,17 @@ func nameOutputs(paths jsstr.Flavor, source string, opts *cmdline.Options, targe
 			binary = paths.Join(paths.Dir(listing), binary)
 		}
 	}
-	return outputFiles{
+	names := outputFiles{
 		listing: listing,
 		mapFile: withExtension(paths, listing, ".map"),
 		flash:   withExtension(paths, listing, flash),
 		object:  withExtension(paths, listing, ".obj"),
 		binary:  binary,
 	}
+	if opts.Doc {
+		names.doc = withExtension(paths, listing, ".txt")
+	}
+	return names
 }
 
 // withExtension is p with the extension of its last element, as Ext finds
@@ -65,7 +73,11 @@ func withExtension(paths jsstr.Flavor, p, ext string) string {
 
 // removalOrder lists the outputs in the order a failed build removes them.
 func (o outputFiles) removalOrder() []string {
-	return []string{o.listing, o.mapFile, o.flash, o.object, o.binary}
+	names := []string{o.listing, o.mapFile, o.flash, o.object, o.binary}
+	if o.doc != "" {
+		names = append(names, o.doc)
+	}
+	return names
 }
 
 // overwrites returns the first output, in removal order, that is the same
@@ -93,7 +105,24 @@ func (o outputFiles) overwrites(source string, resolve func(string) string) (str
 // artifacts are the bytes a build produced, one per output kind; nil for
 // an output the build did not produce.
 type artifacts struct {
-	object, listing, mapFile, binary, flash []byte
+	object, listing, mapFile, binary, flash, doc []byte
+}
+
+// interfaceDocument is the --doc document of the source the build compiled,
+// or nil without --doc. The source is read again, as an editor reads it.
+// What it states of the compile, which lines are active and which features
+// the conditionals tested among them, is facts.
+func (s *session) interfaceDocument(facts docgen.Facts) ([]byte, error) {
+	if s.outputs.doc == "" {
+		return nil, nil
+	}
+	path := s.resolve(s.source)
+	data, err := source.LoadBinary(path)
+	if err != nil {
+		return nil, &source.ReadError{Path: path, Err: err}
+	}
+	name := s.paths.Base(s.source, s.paths.Ext(s.source))
+	return docgen.Generate(name, source.DecodeUnicode(data), facts), nil
 }
 
 // writeError is an output file that could not be written. Its text is the
@@ -137,9 +166,10 @@ var nodeReasons = []struct {
 }
 
 // writeOutputs writes the build's artifacts to their files, in the order
-// pnut-ts writes them: object, listing, map, binary, flash. Each write is
-// announced with its name and, for the object, binary and flash images,
-// its size. The first write that fails stops the rest.
+// pnut-ts writes them: object, listing, map, binary, flash; then the
+// document, which pnut-ts does not write. Each write is announced with its
+// name and, for the object, binary and flash images, its size. The first
+// write that fails stops the rest.
 func (s *session) writeOutputs(names outputFiles, a artifacts) error {
 	for _, out := range []struct {
 		name     string
@@ -151,6 +181,7 @@ func (s *session) writeOutputs(names outputFiles, a artifacts) error {
 		{names.mapFile, a.mapFile, false},
 		{names.binary, a.binary, true},
 		{names.flash, a.flash, true},
+		{names.doc, a.doc, false},
 	} {
 		if out.data == nil {
 			continue

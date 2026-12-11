@@ -40,7 +40,7 @@ A release is six archives, one for each platform and architecture:
 | `pnut-fusion-linux-x64-{MMmmpp}.zip`, `pnut-fusion-linux-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnut-fusion` and the documents | no |
 | `pnut-fusion-macos-x64-{MMmmpp}.zip`, `pnut-fusion-macos-arm64-{MMmmpp}.zip` | a DMG holding the `pnut_fusion/` folder | **yes**: signed and notarized |
 
-`{MMmmpp}` is the packed version: 0.1.0 is 000100. The macOS binary and DMG are signed with a Developer ID certificate and the DMG is notarized and stapled, so Gatekeeper accepts it. **The Windows and Linux archives are unsigned.** Each folder holds the executable and README.md, CHANGELOG.md, AUTHORS, CommandLine.md, Preprocessor.md, Porting.md, ERRATA.md, copyright and LICENSE.txt. A `checksums.txt` of SHA-256 sums goes beside the archives in the release.
+`{MMmmpp}` is the packed version: 0.1.0 is 000100. The macOS binary and DMG are signed with a Developer ID certificate and the DMG is notarized and stapled, so Gatekeeper accepts it. **The Windows and Linux archives are unsigned.** Each folder holds the executable and README.md, CHANGELOG.md, AUTHORS, CommandLine.md, Preprocessor.md, Porting.md, ERRATA.md, THIRD-PARTY-NOTICES.md, copyright and LICENSE.txt. A `checksums.txt` of SHA-256 sums goes beside the archives in the release.
 
 The executables are pure Go (CGO off), so all six cross-compile from one Linux runner. There is no runtime to bundle.
 

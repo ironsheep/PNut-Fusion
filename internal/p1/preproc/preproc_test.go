@@ -33,7 +33,21 @@ func (m memFS) LoadBinary(name string) ([]byte, error) {
 
 // predefined is the state OpenSpin starts every compile from.
 func predefined() preproc.State {
-	return preproc.State{}.Define("__SPIN__", "1").Define("__TARGET__", "P1")
+	return preproc.State{Defs: preproc.Defs{}.WithBuiltins()}
+}
+
+// OpenSpin defines __SPIN__ as 1 and then __TARGET__ as P1 before any file is
+// read, after the command line's defines.
+func TestBuiltins(t *testing.T) {
+	defs := preproc.Defs{}.Define("X", "1").WithBuiltins()
+	want := []preproc.Define{{Name: "X", Value: "1"}, {Name: "__SPIN__", Value: "1"}, {Name: "__TARGET__", Value: "P1"}}
+	if got := defs.All(); !slices.Equal(got, want) {
+		t.Errorf("WithBuiltins defines %q, want %q", got, want)
+	}
+	given := preproc.Defs{}.Define("__TARGET__", "X")
+	if v, _ := given.WithBuiltins().Lookup("__TARGET__"); v != "P1" {
+		t.Errorf("a command-line __TARGET__ is %q after the built-ins, want P1", v)
+	}
 }
 
 // runMem preprocesses the file top of files with OpenSpin's plain rules,
@@ -596,5 +610,81 @@ func TestDefsAreImmutable(t *testing.T) {
 	}
 	if !d2.Defined("B") || d.Defined("A") {
 		t.Error("an empty value is a definition, and the zero Defs defines nothing")
+	}
+}
+
+// The run records, of each line of each file, whether the line is active:
+// text on a branch that is not skipped. A directive is not, the first line of
+// a file never is one, and a "#" line whose word is no directive's is text. It
+// records each test of a conditional that chooses a branch: none of one
+// inside a skipped branch, nor of an #elseifdef after a branch was taken.
+func TestActivityIsTheRun(t *testing.T) {
+	lines := []struct {
+		text   string
+		active bool
+	}{
+		{"#define LINE_ONE 1", true},
+		{"CON", true},
+		{"#0, IDLE, BUSY", true},
+		{"  #ifdef Y", true},
+		{"#DEFINE Q 1", true},
+		{"#define Y 2", false},
+		{"#ifdef Y", false},
+		{"  INSIDE", true},
+		{"#else", false},
+		{"  LEFT_OUT", false},
+		{"#ifdef Y", false},
+		{"#endif", false},
+		{"#endif", false},
+		{"#ifndef Y", false},
+		{"  NOT_HERE", false},
+		{"#elseifdef NOWHERE", false},
+		{"#elseifndef NOWHERE", false},
+		{"  HERE", true},
+		{"#elseifdef Y", false},
+		{"#endif", false},
+		{"#info note", false},
+		{"PUB go", true},
+	}
+	var text strings.Builder
+	for _, l := range lines {
+		text.WriteString(l.text + "\n")
+	}
+	res := runMem(t, memFS{"top.spin": text.String()}, "top.spin", preproc.State{}, preproc.OpenSpin(false))
+	a := res.Files[0].Activity
+	if len(a.Active) != len(lines) {
+		t.Fatalf("%d lines recorded, want %d", len(a.Active), len(lines))
+	}
+	for i, l := range lines {
+		if a.Active[i] != l.active {
+			t.Errorf("line %d %q: active %v, want %v", i+1, l.text, a.Active[i], l.active)
+		}
+	}
+	want := []source.SymbolTest{{Name: "Y", Defined: true}, {Name: "Y", Defined: true},
+		{Name: "NOWHERE", Defined: false}, {Name: "NOWHERE", Defined: false}}
+	if !slices.Equal(a.Tests, want) {
+		t.Errorf("tests %+v, want %+v", a.Tests, want)
+	}
+}
+
+// The lines of an #include are recorded with the included file, and the
+// #include line is a directive of its includer.
+func TestActivityOfAnInclude(t *testing.T) {
+	files := memFS{
+		"top.spin": "' top\n#include \"inc.spin\"\nPUB go\n",
+		"inc.spin": "' inc\n#ifdef __SPIN__\nCON A = 1\n#else\nCON B = 2\n#endif\n",
+	}
+	res := runMem(t, files, "top.spin", predefined(), preproc.OpenSpin(false))
+	if len(res.Files) != 2 {
+		t.Fatalf("%d files read, want 2", len(res.Files))
+	}
+	if got := res.Files[0].Activity.Active; !slices.Equal(got, []bool{true, false, true}) {
+		t.Errorf("top.spin active %v, want [true false true]", got)
+	}
+	if got := res.Files[1].Activity.Active; !slices.Equal(got, []bool{true, false, true, false, false, false}) {
+		t.Errorf("inc.spin active %v, want [true false true false false false]", got)
+	}
+	if got := res.Files[1].Activity.Tests; !slices.Equal(got, []source.SymbolTest{{Name: "__SPIN__", Defined: true}}) {
+		t.Errorf("inc.spin tests %+v", got)
 	}
 }

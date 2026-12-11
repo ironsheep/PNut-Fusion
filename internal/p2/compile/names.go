@@ -74,11 +74,7 @@ func (o *object) objMember(obj token.Token) (spin2.ElementType, uint32, error) {
 // lookup fails.
 func (o *object) keyTaken(name string, id int) bool {
 	key := jsstr.ToUpper(name) + string(rune(id+1))
-	version := spin2.MinVersion
-	if o.source != nil {
-		version = o.source.Version
-	}
-	if _, ok := symbols.Lookup(key, version); ok {
+	if _, ok := symbols.Lookup(key, o.sourceVersion()); ok {
 		return true
 	}
 	// A name is compared as written but a key is not upper-cased, so a key

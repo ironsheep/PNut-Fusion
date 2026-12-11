@@ -2,6 +2,8 @@ package preproc
 
 import (
 	"unicode/utf16"
+
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // A line is scanned as UTF-16 code units, because the columns it keeps and the
@@ -51,6 +53,17 @@ type commentState struct {
 	// doc says the next line begins inside a {{ }} comment, which the first
 	// "}}" closes. It is never set together with braceDepth.
 	doc bool
+}
+
+// block is the block comment the next line begins inside.
+func (st *commentState) block() source.BlockComment {
+	switch {
+	case st.doc:
+		return source.BlockComment{Kind: source.DocComment, Depth: 1}
+	case st.braceDepth > 0:
+		return source.BlockComment{Kind: source.PlainComment, Depth: st.braceDepth}
+	}
+	return source.BlockComment{}
 }
 
 // scan finds the comments and strings of a line and advances the state past
@@ -140,6 +153,80 @@ func (st *commentState) scan(line []uint16) lineScan {
 		}
 	}
 	return lineScan{carriedIn: carried, spans: spans}
+}
+
+// Code returns the code of line, one line read from outside any comment, by
+// the rules scan applies, which are the lexer's: a tick comment and the rest
+// of the line are left out, and so is each { } and {{ }} comment, with the
+// blanks around it, one space left where code is on both sides of it. A
+// string, a tick or a brace in it included, is code.
+func Code(line string) string {
+	u := toUnits(line)
+	var st commentState
+	var parts [][]uint16
+	from := 0
+	for _, s := range st.scan(u).spans {
+		if s.kind == spanString {
+			continue
+		}
+		parts = append(parts, u[from:s.start])
+		from = s.end
+	}
+	parts = append(parts, u[from:])
+	var out []uint16
+	for i, part := range parts {
+		if i > 0 {
+			part = trimBlanks(part, true)
+		}
+		if i < len(parts)-1 {
+			part = trimBlanks(part, false)
+		}
+		if len(part) == 0 {
+			continue
+		}
+		if len(out) > 0 {
+			out = append(out, ' ')
+		}
+		out = append(out, part...)
+	}
+	return fromUnits(out)
+}
+
+// AfterComment returns the text of line after the block comment in, which the
+// line begins inside, closes on it, by the rules scan applies, and whether it
+// closes there. A line that begins outside any comment is all after it.
+func AfterComment(line string, in source.BlockComment) (rest string, closes bool) {
+	var st commentState
+	switch in.Kind {
+	case source.DocComment:
+		st.doc = true
+	case source.PlainComment:
+		st.braceDepth = max(in.Depth, 1)
+	default:
+		return line, true
+	}
+	u := toUnits(line)
+	first := st.scan(u).spans[0]
+	if !first.closes {
+		return "", false
+	}
+	return fromUnits(u[first.end:]), true
+}
+
+// trimBlanks returns text without the spaces and tabs at its start, with
+// left, or at its end.
+func trimBlanks(text []uint16, left bool) []uint16 {
+	isBlank := func(c uint16) bool { return c == ' ' || c == '\t' }
+	if left {
+		for len(text) > 0 && isBlank(text[0]) {
+			text = text[1:]
+		}
+		return text
+	}
+	for len(text) > 0 && isBlank(text[len(text)-1]) {
+		text = text[:len(text)-1]
+	}
+	return text
 }
 
 // indexOfPair returns the index of the first two consecutive units c at or

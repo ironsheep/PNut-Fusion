@@ -20,6 +20,7 @@ On this Page:
 - [Choosing the chip](#choosing-the-chip) - `.spin` is P1, `.spin2` is P2, and `-p1`, `-p2`, `--openspin`
 - [Options on each chip](#options-on-each-chip) - what each option does on P1 and on P2, and which are refused
   - [Error and warning format](#error-and-warning-format) - `--diagnostics`, and the line an editor reads
+  - [The interface document](#the-interface-document) - what `--doc` writes, and where
 - [OpenSpin's command line](#openspins-command-line) - `--openspin`, and where it differs from OpenSpin
 - [Version](#version) - what `-V` prints
 - [Where PNut-Fusion differs from pnut-ts](#where-pnut-fusion-differs-from-pnut-ts) - every deliberate difference, measured on both compilers
@@ -117,7 +118,7 @@ anywhere in the command line, choose instead):
 
 The help is always laid out for 80 columns, whatever the width of your terminal, so it reads the same on screen, in a pipe and in a log.
 
-**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It removes unused methods and objects with `-u`, as OpenSpin does (see below). With `-l` it writes the P1 listing, in the shape of the P2 listing, and with `-u` the lists of what was removed are printed as with `-v`; with `--dat-only` no listing is written and a warning says so. With `-m` it writes the P1 memory map, and with `-t` it prints the object tree, which is the map's OBJECT TREE section, on both chips; with `--dat-only` neither can be made and a warning says so. It does not yet write the P1 preprocessed source: `-i` on a P1 compile stops with* `ERROR- P1 (Spin/PASM) preprocessed source is not in this build yet` *and exit code 1. With `--list-verbose` it writes the annotated listing on both chips: each source line beside the hub address, the cog address and the bytes it produced, image by image in the map's order; with `--dat-only` no listing is written and a warning says so. `--doc` and `--archive` are accepted on both chips and do not write their reports yet.*
+**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`). It removes unused methods and objects with `-u`, as OpenSpin does (see below). With `-l` it writes the P1 listing, in the shape of the P2 listing, and with `-u` the lists of what was removed are printed as with `-v`; with `--dat-only` no listing is written and a warning says so. With `-m` it writes the P1 memory map, and with `-t` it prints the object tree, which is the map's OBJECT TREE section, on both chips; with `--dat-only` neither can be made and a warning says so. It does not yet write the P1 preprocessed source: `-i` on a P1 compile stops with* `ERROR- P1 (Spin/PASM) preprocessed source is not in this build yet` *and exit code 1. With `--list-verbose` it writes the annotated listing on both chips: each source line beside the hub address, the cog address and the bytes it produced, image by image in the map's order; with `--dat-only` no listing is written and a warning says so. With `--doc` it writes the top object's interface document on both chips ([below](#the-interface-document)). `--archive` is accepted on both chips and does not write its report yet.*
 
 ## Choosing the chip
 
@@ -179,7 +180,7 @@ An error at the end of the file shows `Line: End Of File` and no offending item.
 
 ### Error and warning format
 
-The first line of every error and warning, on both chips, is `file:line:error:message` (or `warning`), with no spaces around the colons. That is the line an editor reads: the Spin2 extension's build tasks match it with `^(.*):(\d+):\s*(warning|error):\s*(.*)$`. `--diagnostics gcc` writes the first line the way gcc and clang do instead, with the column when the compiler knows it, so an editor that reads that form can jump to the place in the line:
+The first line of every error and warning, on both chips, is `file:line:error:message` (or `warning`), with no spaces around the colons. That is the line an editor reads, with a pattern such as `^(.*):(\d+):\s*(warning|error):\s*(.*)$`. `--diagnostics gcc` writes the first line the way gcc and clang do instead, with the column when the compiler knows it, so an editor that reads that form can jump to the place in the line:
 
 ```text
 $ pnut-fusion -q --diagnostics gcc top.spin
@@ -191,6 +192,36 @@ top.spin:2:14: error: Expected ","
 The column moves into the first line, so there is no `Column:` line; the other indented lines are unchanged. A P2 error carries no column, so it is `top.spin2:2: error: Expected an expression term (m172)`. `--diagnostics pnut` is the default. Under `--openspin` errors keep OpenSpin's own form, `top.spin(2:14) : error : ...`, and `--diagnostics` is not one of OpenSpin's options.
 
 **NOTE:** *Keep the default when a tool reads the line with a pattern like the one above. A `file:line:column:` line still matches it, but the file is read as `top.spin:2` and the line as `14`.*
+
+### The interface document
+
+`--doc` writes the top object's interface document as `name.txt` beside the source, wherever `-o` puts the binary. It is the last file written, and its `Wrote` line is the last:
+
+```text
+$ pnut-fusion -q --doc docgen_sensors.spin2
+pnut-fusion: Wrote docgen_sensors.bin (6328 bytes)
+pnut-fusion: Wrote docgen_sensors.txt
+```
+
+It holds the `''` and `{{ }}` comments above the first `PUB`, the object's name, the Spin2 version the file asks for, the `#ifdef` features in force, the constants, enumerations and structures of each CON block marked `{Spin2_Doc_CON}`, and each `PUB` method's signature and doc comments. Every value, size and version it states is the compiler's, from the compile that wrote the binary. The marker is a documentation convention, not part of the language: the compiler reads it as a comment, and a parent object can use every constant of its child, `child.NAME` in Spin2 and `child#NAME` in Spin1, whether or not its block is marked. The document's "Public Constants" are the ones the author chose to publish. The conditionals are the compile's, on both chips: the document reads the lines the compiler's preprocessor passed on to the compile, and no others. So `--doc -D MOTOR_DEBUG` documents the methods under `#ifdef MOTOR_DEBUG`, a P2 document has the methods under `#ifdef __P2__`, one of the compiler's [predefined symbols](Preprocessor.md#predefined-symbols), and a P1 document follows OpenSpin's `__SPIN__` and `__TARGET__`. As in the compile, `-U` removes none of the predefined symbols. With `--no-preprocess` every line is source, as it is to the compile.
+
+What the document states:
+
+- Enumerations are listed with the constants, each name as written with the value the compiler gave it, in signed decimal. Every form the compiler reads is listed: names before any start, a start at a number, at a constant's name or at an expression, and a new start in the middle of a line, as in `#0, F_A, F_B, #20, F_C`.
+- A `NAME = value` constant's value is the expression the compiler reads, with its comments cut by the compiler's own rules: a quote inside a string is not a comment, and a `{ }` comment inside the value is not part of it. So `QUOTE_CHAR = "'"   ' the quote` shows `"'"`, and `WIDTH = 4 { pixels }` shows `4`.
+- A structure's size is the one the compiler gave it.
+- The "Requires Spin2 Language" line names the version the compiler reads from the file's `{Spin2_vNN}` tag, and is left out for v41, the language without a tag.
+- The lines the document reads are the ones the compile reads. A line that starts with `#` is a directive where the compiler's preprocessor takes it as one, and otherwise source: so a `#` line that starts an enumeration is source, and on P1, whose directives start in column 1, so is an indented `#ifdef`, and so is any first line, which OpenSpin never reads as a directive. A line inside a block comment is comment, as it is to the compiler: `{ }` comments nest, and a brace inside a `{{ }}` comment, a string or a `'` comment opens nothing. On the line where a block comment closes, the text after the closing brace is read like any other line, so a constant there is documented.
+- The "Active features" line names the symbols the compile's `#ifdef`, `#ifndef`, `#elseifdef` and `#elseifndef` lines tested and found defined, in sorted order, or says that no optional feature is active when they found none. A test the compile did not make, inside a part it left out or after an earlier side was taken, is not counted. With no test, the line is left out.
+
+How it is written:
+
+- Every line ends with LF, on every system, whatever the source's line endings.
+- A `PUB` method's doc comments end at the next `PUB` or `PRI`.
+- A CON block whose names and values are so wide that a constant's comment would start past column 100 is written with each constant whole on its line.
+- A source named with an upper-case extension, such as `Top.SPIN2`, gets `Top.txt`.
+
+A build that fails writes no document, and removes the `name.txt` an earlier `--doc` build left. Without `--doc` a build never touches `name.txt`.
 
 ## OpenSpin's command line
 

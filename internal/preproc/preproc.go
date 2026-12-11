@@ -61,6 +61,10 @@ type Env struct {
 	// source like any other, and no symbol is substituted. Comments are read
 	// as always, and a header comment still selects the Spin2 version.
 	AsWritten bool
+	// Record keeps, on each document, which of its lines are active, which
+	// symbols its conditionals tested and where block comments lie
+	// (source.Activity). Without it the documents carry none of that.
+	Record bool
 
 	// Trace, when set, is told which files are preprocessed and where each
 	// #include is found. It only reports: the result does not depend on it.

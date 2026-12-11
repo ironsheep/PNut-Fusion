@@ -209,7 +209,7 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		}
 	}
 	lexed := token.Lex(name, text)
-	return &loaded{
+	l := &loaded{
 		name:    name,
 		path:    recorded,
 		kind:    kind,
@@ -218,7 +218,32 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		in:      in,
 		doc:     doc,
 		origins: origins,
-	}, nil
+	}
+	if t.cfg.Lines {
+		t.recordComments(l)
+	}
+	return l, nil
+}
+
+// recordComments records, in the documents of the files the load read, the
+// block comment each of their lines begins inside, as the lexer found it in
+// the load's text.
+func (t *target) recordComments(l *loaded) {
+	for _, c := range l.text.Comments {
+		file, line := l.lineOf(c.Line)
+		if file < 0 || file >= len(t.docs) || line < 1 {
+			continue
+		}
+		a := &t.docs[file].Activity
+		if line > len(a.Comments) {
+			continue
+		}
+		kind := source.PlainComment
+		if c.Doc {
+			kind = source.DocComment
+		}
+		a.Comments[line-1] = source.BlockComment{Kind: kind, Depth: c.Depth}
+	}
 }
 
 // addPreprocessed adds the documents of the files a preprocess read, the
@@ -230,7 +255,8 @@ func (t *target) addPreprocessed(path string, res preproc.Result) []origin {
 		if i == 0 {
 			f.Path = path
 		}
-		t.addDocument(f.Name, f.Path, f.Lines)
+		doc := t.addDocument(f.Name, f.Path, f.Lines)
+		doc.Activity.Active, doc.Activity.Tests = f.Activity.Active, f.Activity.Tests
 	}
 	origins := make([]origin, len(res.Lines))
 	for i, o := range res.Lines {
@@ -250,14 +276,17 @@ func (t *target) addFile(name, path string, text []byte) {
 	t.addDocument(name, path, lines)
 }
 
-// addDocument adds the document of the file name, read from path, whose
-// lines are lines.
-func (t *target) addDocument(name, path string, lines []string) {
+// addDocument adds and returns the document of the file name, read from
+// path, whose lines are lines. The document has room to record the block
+// comment each line begins inside.
+func (t *target) addDocument(name, path string, lines []string) *source.Document {
 	doc := &source.Document{ID: len(t.docs), Base: name, Path: path, Lines: make([]source.Line, len(lines))}
+	doc.Activity.Comments = make([]source.BlockComment, len(lines))
 	for i, text := range lines {
 		doc.Lines[i] = source.Line{Text: text, Num: i + 1, File: doc.ID}
 	}
 	t.docs = append(t.docs, doc)
+	return doc
 }
 
 // TooDeep is the error of the child file d names, past the levels objects
@@ -433,6 +462,9 @@ func (u *unit) Finish() (*Object, int, error) {
 		Clock:          o.Clock,
 		Distilled:      o.Distilled,
 		Lines:          o.Image.Lines(),
+	}
+	if u.src.doc < len(t.docs) {
+		obj.Activity = t.docs[u.src.doc].Activity
 	}
 	if t.cfg.Compiled != nil {
 		t.cfg.Compiled(obj)

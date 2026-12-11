@@ -1,0 +1,66 @@
+ {Spin2_vX} {Spin2_v45}
+ Enumerations in each form the compiler reads.
+
+Object "docgen_starts" Interface:
+  (Requires Spin2 Language v45)
+
+── Public Constants ────────────────────────────────────────────
+
+  BARE_A, BARE_B, BARE_C, FIRST_START, NAMED_A, NAMED_B, NAMED_C, EXPR_A, EXPR_B, EXPR_C, BIN_A,
+  BIN_B, QUAT_A, QUAT_B, F_A, F_B, F_C, DEC_A, AFTER_A, AFTER_B, LIMIT, PAST_LIMIT, SPARE[2], LAST
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB go()
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Before Any Start
+________________
+  BARE_A = 0
+  BARE_B = 1    numbered from 0
+  BARE_C = 2
+
+Named Start
+___________
+  FIRST_START = 7
+  NAMED_A     = 7
+  NAMED_B     = 8
+  NAMED_C     = 9
+
+Expression Start
+________________
+  EXPR_A = 5
+  EXPR_B = 6
+  EXPR_C = 7
+
+Binary And Quaternary Starts
+____________________________
+  BIN_A  = 5
+  BIN_B  = 6
+  QUAT_A = 6
+  QUAT_B = 7
+
+Restarts
+________
+  F_A        =  0
+  F_B        =  1
+  F_C        = 20
+  DEC_A      =  0
+  AFTER_A    =  4
+  AFTER_B    =  5
+  LIMIT      =  9
+  PAST_LIMIT =  6
+  SPARE[2]   =  7
+  LAST       =  9    an assignment among the names
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+________
+PUB go()
+
+ Does nothing.

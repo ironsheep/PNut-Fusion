@@ -1,0 +1,41 @@
+ abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefghi
+ abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh
+  abcdefghij
+ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Object "edge_wrap_101" Interface:
+
+── Public Constants ────────────────────────────────────────────
+
+  WIDTH
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB null()
+PUB measure() : cols
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Limits
+______
+  WIDTH = 100    the widest line that is not wrapped
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB null()
+
+ This is not a top-level object
+
+____________________
+PUB measure() : cols
+
+ abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefghi
+ abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh
+ abcdefghij
+abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh
+ ab

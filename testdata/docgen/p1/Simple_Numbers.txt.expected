@@ -1,0 +1,61 @@
+****************************************
+*  Simple_Numbers                      *
+*  Authors: Chip Gracey, Jon Williams  *
+*  Copyright (c) 2006 Parallax, Inc.   *
+*  See end of file for terms of use.   *
+****************************************
+ Provides simple numeric conversion methods; all methods return a pointer to
+ a string.
+ Updated... 29 APR 2006
+
+Object "Simple_Numbers" Interface:
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB dec(value)
+PUB decf(value, width)
+PUB decx(value, digits)
+PUB hex(value, digits)
+PUB ihex(value, digits)
+PUB bin(value, digits)
+PUB ibin(value, digits)
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+______________
+PUB dec(value)
+
+ Returns pointer to signed-decimal string
+
+______________________
+PUB decf(value, width)
+
+ Returns pointer to signed-decimal, fixed-width (space padded) string
+
+_______________________
+PUB decx(value, digits)
+
+ Returns pointer to zero-padded, signed-decimal string
+ -- if value is negative, field width is digits+1
+
+______________________
+PUB hex(value, digits)
+
+ Returns pointer to a digits-wide hexadecimal string
+
+_______________________
+PUB ihex(value, digits)
+
+ Returns pointer to a digits-wide, indicated (with $) hexadecimal string
+
+______________________
+PUB bin(value, digits)
+
+ Returns pointer to a digits-wide binary string
+
+_______________________
+PUB ibin(value, digits)
+
+ Returns pointer to a digits-wide, indicated (with %) binary string

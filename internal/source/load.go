@@ -17,6 +17,7 @@ import (
 	"strings"
 	"syscall"
 	"unicode/utf16"
+	"unicode/utf8"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 )
@@ -39,10 +40,25 @@ const utf16ProbeBytes = 512
 // (Latin-1), and so is every ASCII byte, which is nearly all of any source.
 // A byte of a string must reach the object image unchanged, which is why a
 // UTF-8 file is not decoded as UTF-8.
-func Decode(data []byte) string {
+func Decode(data []byte) string { return decodeMarked(data, decodeLatin1) }
+
+// DecodeUnicode returns the text of a file's bytes as a Unicode text editor
+// reads them, for output that quotes the source to a reader rather than
+// compiling it. The byte order mark decides, and is dropped, as for Decode,
+// but the bytes after EF BB BF, and those of a file with no mark that does
+// not look like UTF-16, are UTF-8: each ill-formed sequence is read as one
+// U+FFFD, as the WHATWG decoder of a browser or Node.js reads it.
+func DecodeUnicode(data []byte) string { return decodeMarked(data, decodeUTF8) }
+
+// decodeMarked returns the text of data, decided by its byte order mark,
+// which is dropped: FF FE is UTF-16 little-endian and FE FF UTF-16
+// big-endian. With no mark, a start that looks like UTF-16 little-endian is
+// read as that. The rest, after the UTF-8 mark EF BB BF or with no mark at
+// all, is read by eightBit.
+func decodeMarked(data []byte, eightBit func([]byte) string) string {
 	switch {
 	case len(data) >= 3 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF:
-		return decodeLatin1(data[3:])
+		return eightBit(data[3:])
 	case len(data) >= 2 && data[0] == 0xFF && data[1] == 0xFE:
 		return decodeUTF16(data[2:], false)
 	case len(data) >= 2 && data[0] == 0xFE && data[1] == 0xFF:
@@ -50,7 +66,64 @@ func Decode(data []byte) string {
 	case looksLikeUTF16LE(data):
 		return decodeUTF16(data, false)
 	}
-	return decodeLatin1(data)
+	return eightBit(data)
+}
+
+// decodeUTF8 is the WHATWG UTF-8 decoder with replacement: a sequence that
+// stops being well formed gives one U+FFFD for the bytes read so far, and the
+// byte that broke it starts afresh.
+func decodeUTF8(data []byte) string {
+	if utf8.Valid(data) {
+		return string(data)
+	}
+	var out strings.Builder
+	for len(data) > 0 {
+		r, size := utf8.DecodeRune(data)
+		if r != utf8.RuneError || size > 1 {
+			out.WriteRune(r)
+			data = data[size:]
+			continue
+		}
+		out.WriteRune(utf8.RuneError)
+		data = data[maximalSubpart(data):]
+	}
+	return out.String()
+}
+
+// maximalSubpart is how many bytes at the start of data, which does not
+// start with a well-formed sequence, the decoder replaces with one U+FFFD:
+// a lead byte and the continuation bytes that may follow it, up to the first
+// byte that may not.
+func maximalSubpart(data []byte) int {
+	lead := data[0]
+	var need int
+	lo, hi := byte(0x80), byte(0xBF)
+	switch {
+	case lead >= 0xC2 && lead <= 0xDF:
+		need = 1
+	case lead == 0xE0:
+		need, lo = 2, 0xA0
+	case lead == 0xED:
+		need, hi = 2, 0x9F
+	case lead >= 0xE1 && lead <= 0xEF:
+		need = 2
+	case lead == 0xF0:
+		need, lo = 3, 0x90
+	case lead == 0xF4:
+		need, hi = 3, 0x8F
+	case lead >= 0xF1 && lead <= 0xF3:
+		need = 3
+	default:
+		return 1
+	}
+	n := 1
+	for ; n <= need && n < len(data); n++ {
+		if data[n] < lo || data[n] > hi {
+			break
+		}
+		lo, hi = 0x80, 0xBF
+	}
+	return n
 }
 
 // Encoding is how OpenSpin's reader takes the bytes of a source file.

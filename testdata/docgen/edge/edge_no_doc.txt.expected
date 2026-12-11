@@ -1,0 +1,19 @@
+
+Object "edge_no_doc" Interface:
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB main()
+PUB blinks() : n
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB main()
+
+
+________________
+PUB blinks() : n
+

@@ -1,0 +1,59 @@
+ Palette and register helper: enumerations in each form the document reads.
+   Author..... Test Suite
+
+Object "docgen_palette" Interface:
+
+── Public Constants ────────────────────────────────────────────
+
+  RED, GREEN, BLUE, CYAN, MAGENTA, YELLOW, REG_CTRL, REG_STATUS, REG_DATA, LEVEL_LOW2, LEVEL_LOW1,
+  LEVEL_ZERO, SLOT_A[2], SLOT_B, SLOT_C, REG_END, REG_SPARE
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB setColour(newColour)
+PUB readReg(offset) : value
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Colours
+_______
+  The colours setColour() takes
+  primary colours first
+  RED     = 0
+  GREEN   = 1    the primaries
+  BLUE    = 2
+  then the mixes
+  CYAN    = 3
+  MAGENTA = 4
+  YELLOW  = 5    mixed colours
+
+Registers
+_________
+  register offsets, four bytes apart
+  REG_CTRL   =           16
+  REG_STATUS =           20
+  REG_DATA   =           24
+  LEVEL_LOW2 =           -2
+  LEVEL_LOW1 =           -1
+  LEVEL_ZERO =            0    signed levels
+  SLOT_A[2]  =            0
+  SLOT_B     =            2
+  SLOT_C     =            3
+  REG_END    = REG_DATA + 4    just past the registers
+  REG_SPARE  =            4    after an assignment
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+________________________
+PUB setColour(newColour)
+
+ Select the colour for the next draw: RED to YELLOW.
+
+___________________________
+PUB readReg(offset) : value
+
+ Returns the register at offset, REG_CTRL to REG_DATA.

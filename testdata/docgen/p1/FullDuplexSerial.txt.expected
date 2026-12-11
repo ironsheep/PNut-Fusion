@@ -1,0 +1,117 @@
+********************************************
+*  Full-Duplex Serial Driver v1.2          *
+*  Author: Chip Gracey, Jeff Martin        *
+*  Copyright (c) 2006-2009 Parallax, Inc.  *
+*  See end of file for terms of use.       *
+********************************************
+
+Object "FullDuplexSerial" Interface:
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB start(rxpin, txpin, mode, baudrate) : okay
+PUB stop
+PUB rxflush
+PUB rxcheck : rxbyte
+PUB rxtime(ms) : rxbyte
+PUB rx : rxbyte
+PUB tx(txbyte)
+PUB str(stringptr)
+PUB dec(value)
+PUB hex(value, digits)
+PUB bin(value, digits)
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+______________________________________________
+PUB start(rxpin, txpin, mode, baudrate) : okay
+
+ Start serial driver - starts a cog
+ returns false if no cog available
+ mode bit 0 = invert rx
+ mode bit 1 = invert tx
+ mode bit 2 = open-drain/source tx
+ mode bit 3 = ignore tx echo on rx
+
+________
+PUB stop
+
+ Stop serial driver - frees a cog
+
+___________
+PUB rxflush
+
+ Flush receive buffer
+
+____________________
+PUB rxcheck : rxbyte
+
+ Check if byte received (never waits)
+ returns -1 if no byte received, $00..$FF if byte
+
+_______________________
+PUB rxtime(ms) : rxbyte
+
+ Wait ms milliseconds for a byte to be received
+ returns -1 if no byte received, $00..$FF if byte
+
+_______________
+PUB rx : rxbyte
+
+ Receive byte (may wait for byte)
+ returns $00..$FF
+
+______________
+PUB tx(txbyte)
+
+ Send byte (may wait for room in buffer)
+
+__________________
+PUB str(stringptr)
+
+ Send string
+
+______________
+PUB dec(value)
+
+ Print a decimal number
+
+______________________
+PUB hex(value, digits)
+
+ Print a hexadecimal number
+
+______________________
+PUB bin(value, digits)
+
+ Print a binary number
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                   TERMS OF USE: MIT License                       
+                           │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+ associated documentation    │
+│files (the "Software"), to deal in the Software without restriction, including without limitation
+ the rights to use, copy,    │
+│modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+ persons to whom the Software│
+│is furnished to do so, subject to the following conditions:                                        
+                           │
+│                                                                                                   
+                           │
+│The above copyright notice and this permission notice shall be included in all copies or
+ substantial portions of the Software.│
+│                                                                                                   
+                           │
+│THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+ NOT LIMITED TO THE          │
+│WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+ SHALL THE AUTHORS OR         │
+│COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+ CONTRACT, TORT OR OTHERWISE,   │
+│ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.                         │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

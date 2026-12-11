@@ -60,6 +60,9 @@ func undefines(names ...string) func(*preproc.Env) {
 	return func(e *preproc.Env) { e.Undefines = names }
 }
 
+// record asks the run to keep the activity of each document.
+func record(e *preproc.Env) { e.Record = true }
+
 // body is the lines of the document as the preprocessor report shows them,
 // "[index] number: text", without the report's header and footer.
 func body(t *testing.T, doc *source.Document) []string {

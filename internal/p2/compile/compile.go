@@ -13,6 +13,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
@@ -40,6 +41,14 @@ type Result struct {
 	// Lines is the line table of the program's code, for a compile asked to
 	// record one (Options.Lines); nil otherwise.
 	Lines *Lines
+	// structSizes are the sizes in bytes of the top object's structures, by
+	// the ids its symbols give them.
+	structSizes []uint32
+	// version is the Spin2 language version the top object was compiled at.
+	version int
+	// activity is what the preprocessor decided about the lines of the top
+	// object's file.
+	activity source.Activity
 }
 
 // Lines is the line table of a program's code, Record.Image: the source line,
@@ -64,6 +73,74 @@ func (r *Result) Object() []byte { return r.Program.Object }
 // record of its compile. An error is a record that disagrees with the image,
 // not a fault in the program.
 func (r *Result) Layout() (*model.Layout, error) { return layout.Build(r.Record) }
+
+// Constant returns the value the compile gave the top object's own integer
+// constant name, written in any case, and false when the top object has no
+// integer constant of that name.
+func (r *Result) Constant(name string) (int32, bool) {
+	if s, ok := r.ownSymbol(name, spin2.TypeConInt); ok {
+		return int32(s.Value), true
+	}
+	return 0, false
+}
+
+// StructSize returns the size in bytes the compile gave the top object's own
+// structure name, written in any case, and false when the top object has no
+// structure of that name.
+func (r *Result) StructSize(name string) (int, bool) {
+	s, ok := r.ownSymbol(name, spin2.TypeConStruct)
+	if !ok || int(s.Value) >= len(r.structSizes) {
+		return 0, false
+	}
+	return int(r.structSizes[s.Value]), true
+}
+
+// ownSymbol returns the top object's own symbol name, written in any case, of
+// type typ.
+func (r *Result) ownSymbol(name string, typ spin2.ElementType) (listing.Symbol, bool) {
+	s, ok := listing.OwnSymbol(r.Listing.Symbols, name)
+	return s, ok && s.Type == typ
+}
+
+// RequiredVersion returns the Spin2 language version the top object asks for
+// beyond the base language, spin2.MinVersion: the version its {Spin2_vNN}
+// tag selected, which the compile read it at, or 0 when it selected none or
+// the base version.
+func (r *Result) RequiredVersion() int {
+	if r.version > spin2.MinVersion {
+		return r.version
+	}
+	return 0
+}
+
+// Activity returns what the preprocessor decided about the lines of the top
+// object's file: which are active, and which symbols its conditionals tested.
+func (r *Result) Activity() source.Activity { return r.activity }
+
+// sourceActivity is what the preprocessor decided about the object's lines.
+func (o *object) sourceActivity() source.Activity {
+	if o.source != nil {
+		return o.source.Activity
+	}
+	return source.Activity{}
+}
+
+// sourceVersion is the language version the object is compiled at.
+func (o *object) sourceVersion() int {
+	if o.source != nil {
+		return o.source.Version
+	}
+	return spin2.MinVersion
+}
+
+// structSizes are the sizes in bytes of the object's structures, by id.
+func (o *object) structSizes() []uint32 {
+	sizes := make([]uint32, len(o.structRecords))
+	for id, rec := range o.structRecords {
+		sizes[id] = rec.size
+	}
+	return sizes
+}
 
 // mapRecord is the compile's record for the memory map. The program's image is
 // the last of the downloaded image, which the runtime comes before.
@@ -137,7 +214,8 @@ func (o *object) spinResult(b *built, removed int) (*Result, error) {
 		l.DebugData = prog.Debug.Data
 	}
 	code := b.file[8 : 8+b.program]
-	res := &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, code, img, o.varSize, false)}
+	res := &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, code, img, o.varSize, false),
+		structSizes: o.structSizes(), version: o.sourceVersion(), activity: o.sourceActivity()}
 	if o.image.lines != nil {
 		program := []distill.Move{{From: objfile.HeaderSize, To: 0, Size: b.program}}
 		res.Lines = &Lines{Records: linetable.Moved(b.lines, program), Sources: o.s.lineSources, Spin: true}
@@ -223,7 +301,8 @@ func (o *object) result(b *built) (*Result, error) {
 	if prog.Debug != nil {
 		l.DebugData = prog.Debug.Data
 	}
-	res := &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, prog.Object, img, 0, true)}
+	res := &Result{Program: prog, Image: img, Listing: l, Record: o.mapRecord(b, prog.Object, img, 0, true),
+		structSizes: o.structSizes(), version: o.sourceVersion(), activity: o.sourceActivity()}
 	if o.image.lines != nil {
 		res.Lines = &Lines{Records: o.image.lines.Records(), Sources: o.s.lineSources}
 	}

@@ -1,0 +1,31 @@
+ The value of a constant is the code the compiler reads.
+
+Object "docgen_values" Interface:
+
+── Public Constants ────────────────────────────────────────────
+
+  QUOTE_CHAR, WIDTH, HEIGHT, AREA
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB go()
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Values
+______
+  QUOTE_CHAR =            "'"    the quote character
+  WIDTH      =              4
+  HEIGHT     =          2 + 1    a comment inside the value
+  AREA       = WIDTH * HEIGHT    the "area", in pixels
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+________
+PUB go()
+
+ Does nothing.

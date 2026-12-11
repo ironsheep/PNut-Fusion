@@ -1,0 +1,14 @@
+{Spin2_v46}
+'' A source saved with CRLF line endings: the document is written with LF.
+
+CON ' sizes
+  {Spin2_Doc_CON}
+  BUFFER_SIZE       = 64            ' bytes per buffer
+
+PUB null()
+'' This is not a top-level object
+
+PUB size() : bytes
+'' Return the buffer size.
+
+  bytes := BUFFER_SIZE

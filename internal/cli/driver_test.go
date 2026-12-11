@@ -222,7 +222,7 @@ func TestSourceChoice(t *testing.T) {
 		{"two operands", []string{"-q", "x.spin2", "y"}, moreThanOne, "",
 			"ERROR- Compiling more than one .spin2 files at a time, not supported!"},
 		{"an empty first operand gives way to a Spin file", []string{"-v", "", "ok.spin2"}, "",
-			"Verbose- Working with file [ok.spin2]", "the VS Code extension's ['', file.spin2] form compiles"},
+			"Verbose- Working with file [ok.spin2]", "the ['', file.spin2] form an editor may pass compiles"},
 		{"a name without extension", []string{"-v", "--", "bare"}, "",
 			"Verbose- Resolved [bare] to [bare.spin2]", "Resolved [bare] to [bare.spin2]"},
 		{"a .json file is not a source", []string{"-q", "settings.json"},

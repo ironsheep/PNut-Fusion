@@ -1,0 +1,37 @@
+ LED helper whose methods depend on the chip the compiler targets.
+   Author..... Test Suite
+
+Object "docgen_target" Interface:
+  (Active features: __P2__)
+
+── Public Constants ────────────────────────────────────────────
+
+  LED_PIN
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB blink(count)
+PUB status() : state
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Pins
+____
+  The LED on a P2 Edge board.
+  LED_PIN = 56    P2 Edge LED
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+________________
+PUB blink(count)
+
+ Toggle the LED count times, a quarter second apart.
+
+____________________
+PUB status() : state
+
+ Returns 1 while the LED pin reads high.

@@ -1,12 +1,83 @@
 package token
 
 import (
+	"bytes"
+	"strings"
+
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // symbolLimit is the most characters a name may have.
 const symbolLimit = 256
+
+// Code returns the code of line, one line read from outside any comment, as
+// the lexer reads it: its elements from the first to the last before the
+// line's end, with what lies between two of them as written when it is blank,
+// and one space where it holds a comment. A ' comment and the rest of the line
+// are left out, and a string, a quote or a brace in it included, is code. An
+// element in error, and what follows it, are left out. FromUTF8 makes one
+// byte of each character but the byte order mark, so a line holding the mark
+// is taken from after its last.
+func Code(line string) string {
+	if i := strings.LastIndex(line, byteOrderMark); i >= 0 {
+		line = line[i+len(byteOrderMark):]
+	}
+	chars := []rune(line)
+	f := Lex("", FromUTF8(line))
+	var out []rune
+	end := -1
+	for i, tok := range f.Tokens {
+		if tok.Type == symbols.End || (f.Err != nil && i == len(f.Tokens)-1) {
+			break
+		}
+		if end >= 0 {
+			if gap := chars[end:tok.Start]; blank(gap) {
+				out = append(out, gap...)
+			} else {
+				out = append(out, ' ')
+			}
+		}
+		out = append(out, chars[tok.Start:tok.End]...)
+		end = tok.End
+	}
+	return string(out)
+}
+
+// AfterComment returns the text of line after the brace comment in, which the
+// line begins inside, closes on it, as the lexer reads it, and whether it
+// closes there. A line that begins outside any comment is all after it.
+func AfterComment(line string, in source.BlockComment) (rest string, closes bool) {
+	if in.Kind == source.NoComment {
+		return line, true
+	}
+	l := &lexer{src: FromUTF8(line), docMode: in.Kind == source.DocComment}
+	if l.commentBody(max(in.Depth, 1)) != "" {
+		return "", false
+	}
+	// FromUTF8 makes one byte of each character but the byte order mark.
+	n := 0
+	for i, r := range line {
+		if n == l.off {
+			return line[i:], true
+		}
+		if string(r) != byteOrderMark {
+			n++
+		}
+	}
+	return "", true
+}
+
+// blank reports whether text is spaces and tabs alone.
+func blank(text []rune) bool {
+	for _, c := range text {
+		if c != ' ' && c != '\t' {
+			return false
+		}
+	}
+	return true
+}
 
 // Lex lexes the text src of the object in the file name. It stops at the end
 // of the text, or at its first NUL, or at the first lexical error, which it
@@ -34,6 +105,12 @@ func Lex(name string, src []byte) *File {
 		}
 	}
 	f.DocComments = l.sawDoc
+	line, from := 1, 0
+	for _, s := range l.inComment {
+		line += bytes.Count(src[from:s.off], []byte{'\r'})
+		from = s.off
+		f.Comments = append(f.Comments, CommentLine{Line: line, Doc: s.doc, Depth: s.depth})
+	}
 	return f
 }
 
@@ -57,6 +134,27 @@ type lexer struct {
 	docMode bool
 	// sawDoc is set when a '' or {{ comment has been read.
 	sawDoc bool
+	// inComment are the lines that begin inside a brace comment, each by the
+	// offset of its first byte.
+	inComment []commentStart
+}
+
+// commentStart is a line that begins inside a brace comment: the offset of
+// its first byte, and the comment there.
+type commentStart struct {
+	off   int
+	doc   bool
+	depth int
+}
+
+// lineEnd notes, after the "\r" ending a line inside a brace comment has been
+// read, that the next line begins inside it.
+func (l *lexer) lineEnd(level int) {
+	depth := level
+	if l.docMode {
+		depth = 1
+	}
+	l.inComment = append(l.inComment, commentStart{off: l.off, doc: l.docMode, depth: depth})
 }
 
 // at returns the byte at offset i, or 0 past the end of the text.
@@ -294,11 +392,20 @@ func (l *lexer) braceComment() errtext.Error {
 		l.sawDoc, l.docSeen, l.docMode = true, true, true
 		if l.at(l.off) == '\r' {
 			l.off++
+			l.lineEnd(1)
 		}
 	}
-	level := 1
+	return l.commentBody(1)
+}
+
+// commentBody reads the rest of a brace comment, level deep in { } comments,
+// or a doc comment with docMode, up to its end.
+func (l *lexer) commentBody(level int) errtext.Error {
 	for {
 		c := l.read()
+		if c == '\r' {
+			l.lineEnd(level)
+		}
 		switch {
 		case c == 0:
 			l.off--

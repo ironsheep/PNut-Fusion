@@ -2,6 +2,7 @@ package preproc_test
 
 import (
 	"errors"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -71,6 +72,35 @@ func TestRedefinitionUsesTheNewValueFromItsLine(t *testing.T) {
 			t.Errorf("X became %q, want 1", got[len(got)-2])
 		}
 	})
+}
+
+// Every predefined symbol is defined at the top file's first line, with
+// __VERSION__ when the compile reports a version and __DEBUG__ under DEBUG,
+// and -U removes none of them. The record of the file's tests says so too.
+func TestBuiltinsAreDefinedAtTheFirstLine(t *testing.T) {
+	names := []string{"__propeller__", "__P2__", "__propeller2__", "__PNUT_TS__", "__PNUT_FUSION__",
+		"__DATE__", "__FILE__", "__TIME__", "__VERSION__", "__DEBUG__"}
+	var text strings.Builder
+	for i, name := range names {
+		text.WriteString("#ifdef " + name + "\nyes" + strconv.Itoa(i) + "\n#endif\n")
+	}
+	debug := func(e *preproc.Env) { e.Debug = true }
+	o := runText(t, text.String(), debug, undefines(names...), record)
+	report := strings.Join(body(t, o.Doc), "\n")
+	for i, name := range names {
+		if !strings.Contains(report, ": yes"+strconv.Itoa(i)+"\n") {
+			t.Errorf("%s is not defined at the first line", name)
+		}
+	}
+	tests := o.Doc.Activity.Tests
+	if len(tests) != len(names) {
+		t.Fatalf("%d tests recorded, want %d: %v", len(tests), len(names), tests)
+	}
+	for i, test := range tests {
+		if test.Name != strings.ToUpper(names[i]) || !test.Defined {
+			t.Errorf("test %d = %+v, want %s defined", i, test, names[i])
+		}
+	}
 }
 
 // An #include is text in its includer: the includer's defines are seen inside

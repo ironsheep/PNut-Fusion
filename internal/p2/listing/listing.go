@@ -7,8 +7,8 @@ package listing
 import (
 	"fmt"
 	"strconv"
-	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	shared "github.com/ironsheep/PNut-Fusion/internal/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
@@ -156,12 +156,20 @@ func symbolName(s Symbol) string {
 	return s.Name + string(rune(s.Instance))
 }
 
-// ownValue returns the value of the object's own symbol name.
-func ownValue(syms []Symbol, name string) (uint32, bool) {
+// OwnSymbol returns the object's own symbol name, written in any case: the one
+// of instance 0, which is not a member of an object it holds.
+func OwnSymbol(syms []Symbol, name string) (Symbol, bool) {
+	name = jsstr.ToUpper(name)
 	for _, s := range syms {
-		if s.Instance == 0 && strings.ToUpper(s.Name) == name {
-			return s.Value, true
+		if s.Instance == 0 && jsstr.ToUpper(s.Name) == name {
+			return s, true
 		}
 	}
-	return 0, false
+	return Symbol{}, false
+}
+
+// ownValue returns the value of the object's own symbol name.
+func ownValue(syms []Symbol, name string) (uint32, bool) {
+	s, ok := OwnSymbol(syms, name)
+	return s.Value, ok
 }

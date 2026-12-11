@@ -1,0 +1,26 @@
+'' A method's doc comments end at the next PUB or PRI.
+
+PUB first()
+'' First public method.
+
+PRI helper()
+'' Helper: private, so not part of the document.
+
+PUB last() : value
+'' Last public method.
+'' Its comments end where the private method below begins.
+
+  value := 1
+
+PRI tail()
+'' Tail helper: private.
+''
+'' These lines are not part of last()'s details.
+
+DAT
+'' Data notes after the last method.
+  word_table  WORD 1, 2, 3
+
+{{
+  Closing notes at the end of the file.
+}}

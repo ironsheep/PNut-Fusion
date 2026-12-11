@@ -165,6 +165,10 @@ type Object struct {
 	// offsets there, the programs of its children among them; nil unless the
 	// compile records line tables (Config.Lines).
 	Lines []linetable.Record
+	// Activity is what the preprocessor decided about the lines of the
+	// object's own file, for a compile that records line tables; without them
+	// every line is taken as active.
+	Activity source.Activity
 }
 
 // Report is the text OpenSpin prints of an object on request, each as the
@@ -293,6 +297,22 @@ func (r *Result) lines(docs []*source.Document, datOnly bool) *Lines {
 // alone has none.
 func (r *Result) Eeprom(size int) ([]byte, error) {
 	return compose.Eeprom(r.program(), size)
+}
+
+// Constant returns the value the compile gave the top object's own integer
+// constant name, written in any case, and false when the top object has no
+// integer constant of that name.
+func (r *Result) Constant(name string) (int32, bool) {
+	if r.Top == nil || r.Top.Report == nil {
+		return 0, false
+	}
+	name = symbols.Fold(name)
+	for _, s := range r.Top.Report.Symbols {
+		if s.Type == symbols.Con && s.Name == name {
+			return s.Value, true
+		}
+	}
+	return 0, false
 }
 
 // program is what the program's images are made from.

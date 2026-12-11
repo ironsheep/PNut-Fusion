@@ -34,6 +34,22 @@ func (d Defs) Undef(name string) Defs {
 	return Defs{&entry{next: d.head, name: name, undefined: true}}
 }
 
+// builtins are OpenSpin's own defines, which every compile has, in the order
+// OpenSpin defines them, after the command line's (OpenSpin d1991aa
+// openspin.cpp:387-424).
+var builtins = []Define{
+	{Name: "__SPIN__", Value: "1"},
+	{Name: "__TARGET__", Value: "P1"},
+}
+
+// WithBuiltins returns d with OpenSpin's own defines added after its own.
+func (d Defs) WithBuiltins() Defs {
+	for _, b := range builtins {
+		d = d.Define(b.Name, b.Value)
+	}
+	return d
+}
+
 // Lookup returns the value of name, and false when name is not defined. The
 // newest entry of the name decides.
 func (d Defs) Lookup(name string) (value string, ok bool) {

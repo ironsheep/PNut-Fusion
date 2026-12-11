@@ -1,0 +1,40 @@
+
+Object "docgen_modes" Interface:
+
+── Public Constants ────────────────────────────────────────────
+
+  MODE_IDLE, MODE_RX[2], MODE_TX, MODE_LAST, MODE_SPARE, PORT_A, PORT_B
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB start(newMode)
+PUB current : value
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Modes
+_____
+  the serial modes
+  MODE_IDLE  =       0
+  MODE_RX[2] =       1
+  MODE_TX    =       3    after the receive pair
+  MODE_LAST  = MODE_TX    the last mode
+  MODE_SPARE =       4    after an assignment
+  PORT_A     =      16
+  PORT_B     =      17
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________________
+PUB start(newMode)
+
+ Starts in newMode.
+
+___________________
+PUB current : value
+
+ Returns the mode.

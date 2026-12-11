@@ -32,6 +32,7 @@ Additional pages:
 - [PNut-Fusion Preprocessor](Preprocessor.md) - conditional compilation support
 - [PNut-Fusion Porting Guide](Porting.md) - what PNut-Fusion accepts that PNut does not
 - [PNut-Fusion Errata](ERRATA.md) - errors carried from PNut v55, with workarounds
+- [PNut-Fusion Third-Party Notices](THIRD-PARTY-NOTICES.md) - the work of others the compiler contains, and its licences
 - [PNut-Fusion Repository notes](BUILD-RUN.md) - how to build, run tests, etc.
 - [PNut-Fusion Testing](Testing.md) - how to compare a release against PNut
 - [PNut-Fusion Coverage notes](Coverage.md) - how we measure what the regression suite exercises
@@ -53,6 +54,7 @@ The features of this implementation are:
 - A warning when one build reaches byte-identical source through two different paths, naming both files
 - Memory map files (`-m`) naming each compiled *image* and each *instance* that runs it, with the address range, size and VAR block of every instance. The `.map` format is described in [MAP-File-Format](docs/internals/MAP-File-Format.md)
 - A failed build prints its diagnostic and nothing else: no `Wrote` line for a file it then removes
+- `--doc` writes the top object's interface document, on both chips: its documented constants, enumerations, structures and public methods, with every value the compiler's ([CommandLine](CommandLine.md#the-interface-document))
 
 ## Using PNut-Fusion
 
@@ -80,7 +82,7 @@ Install .zip files available for each release:
 
 **NOTE:** *where {MMmmpp} is the packed release version. (E.g., 000100 means v0.1.0, 010003 means v1.0.3)*
 
-The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **Preprocessor.md**, **Porting.md**, **ERRATA.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
+The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **Preprocessor.md**, **Porting.md**, **ERRATA.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
 
 The general steps:
 

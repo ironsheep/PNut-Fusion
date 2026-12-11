@@ -1,0 +1,32 @@
+ code after a comment's close
+{{ a doc comment
+that ends here }}
+
+Object "docgen_after_close" Interface:
+
+── Public Constants ────────────────────────────────────────────
+
+  AFTER_CLOSE, AFTER_DOC, AFTER_NESTED
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB shown()
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Constants
+_________
+  AFTER_CLOSE  =  9    a constant after the close
+  AFTER_DOC    = 10    a constant after a doc comment
+  AFTER_NESTED = 11    a constant after a nested comment
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+___________
+PUB shown()
+
+ a method

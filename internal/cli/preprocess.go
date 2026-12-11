@@ -31,6 +31,7 @@ func (s *session) preprocess() bool {
 		Undefines:   s.undefines,
 		IncludeDirs: s.includes,
 		AsWritten:   s.opts.NoPreprocess,
+		Record:      s.opts.Doc,
 		Trace:       s.trace,
 	})
 	for _, d := range res.Diagnostics {

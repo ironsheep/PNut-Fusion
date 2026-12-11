@@ -1,0 +1,20 @@
+' A blinker with no doc comments: single-tick comments only.
+
+CON
+  LED_PIN = 56                      ' P2 Edge LED
+
+VAR
+  LONG count
+
+PUB main()
+' blink for ever
+  repeat
+    pintoggle(LED_PIN)
+    count++
+    waitms(250)
+
+PUB blinks() : n
+  n := count
+
+PRI unused()
+  count := 0

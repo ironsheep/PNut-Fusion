@@ -1,0 +1,23 @@
+ A method's doc comments end at the next PUB or PRI.
+
+Object "diff_pri_stop" Interface:
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB first()
+PUB last() : value
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+___________
+PUB first()
+
+ First public method.
+
+__________________
+PUB last() : value
+
+ Last public method.
+ Its comments end where the private method below begins.

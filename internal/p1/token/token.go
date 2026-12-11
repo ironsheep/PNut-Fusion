@@ -81,10 +81,22 @@ type File struct {
 	Err *Error
 	// DocComments reports that a '' or {{ comment was read.
 	DocComments bool
+	// Comments are the lines of the text that begin inside a brace comment, in
+	// order, as far as the text was read. Every other line begins outside one.
+	Comments []CommentLine
 
 	// docs is the text of the '' and {{ comments read with each token, by
 	// token index.
 	docs map[int]string
+}
+
+// CommentLine is a line of the text, numbered from 1, that begins inside a
+// brace comment: one read as a doc comment, which ends at "}}", or a { }
+// comment nested Depth deep. A doc comment's depth is 1.
+type CommentLine struct {
+	Line  int
+	Doc   bool
+	Depth int
 }
 
 // Doc returns the text of the doc comments read with token i, in the order

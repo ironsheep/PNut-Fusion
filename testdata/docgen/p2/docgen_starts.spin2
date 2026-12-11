@@ -1,0 +1,30 @@
+'' {Spin2_vX} {Spin2_v45}
+'' Enumerations in each form the compiler reads.
+
+CON ' before any start {Spin2_Doc_CON}
+  BARE_A, BARE_B ' numbered from 0
+  BARE_C
+
+CON ' named start {Spin2_Doc_CON}
+  FIRST_START = 7
+  #FIRST_START, NAMED_A, NAMED_B
+  NAMED_C
+
+CON ' expression start {Spin2_Doc_CON}
+  #2+3, EXPR_A, EXPR_B
+  EXPR_C
+
+CON ' binary and quaternary starts {Spin2_Doc_CON}
+  #%101, BIN_A, BIN_B
+  #%%12, QUAT_A
+  QUAT_B
+
+CON ' restarts {Spin2_Doc_CON}
+  #0, F_A, F_B, #20, F_C
+  #0, DEC_A
+  #%100, AFTER_A
+  AFTER_B
+  LIMIT = 9, PAST_LIMIT, SPARE[2], LAST ' an assignment among the names
+
+PUB go()
+'' Does nothing.

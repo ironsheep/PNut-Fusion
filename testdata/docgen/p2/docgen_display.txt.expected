@@ -1,0 +1,95 @@
+ RGB565 display driver for small SPI panels: geometry, colours and the drawing primitives every
+  panel shares, documented for the generator.
+ Wrapping case: the summary of constants, a constant's trailing comment and a method's doc comment
+  are each longer than one line.
+
+Object "docgen_display" Interface:
+  (Requires Spin2 Language v51)
+  (Active features: DISPLAY_HAS_BACKLIGHT_CONTROL, DISPLAY_SUPPORTS_HARDWARE_SCROLL,
+    DISPLAY_SUPPORTS_PARTIAL_UPDATES, DISPLAY_USES_DOUBLE_BUFFERED_FRAME)
+
+── Public Constants ────────────────────────────────────────────
+
+  DISPLAY_WIDTH_PIXELS, DISPLAY_HEIGHT_PIXELS, DISPLAY_BYTES_PER_PIXEL, DISPLAY_FRAME_BUFFER_BYTES,
+  COLOR_BLACK, COLOR_WHITE, COLOR_RED, COLOR_GREEN, COLOR_BLUE, BACKLIGHT_LEVELS, SCROLL_MAX_LINES
+
+── Public Structures ───────────────────────────────────────────
+
+  STRUCT point(WORD x, WORD y)
+  STRUCT rect(point origin, point extent)
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB null()
+PUB fill(color)
+PUB plot(x, y, color)
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Display Geometry
+________________
+  DISPLAY_WIDTH_PIXELS       =                        320
+  DISPLAY_HEIGHT_PIXELS      =                        240
+  DISPLAY_BYTES_PER_PIXEL    =                          2
+  DISPLAY_FRAME_BUFFER_BYTES = DISPLAY_WIDTH_PIXELS * 480    the frame buffer lives in hub RAM, so
+                                                             check that it fits beside the rest of
+                                                             the application
+
+Rgb565_colors And Named Shades
+______________________________
+  Colours are RGB565: five bits of red, six of green, five of blue.
+  COLOR_BLACK = $0000    all off
+  COLOR_WHITE = $FFFF    all on
+  COLOR_RED   = $F800
+  COLOR_GREEN = $07E0
+  COLOR_BLUE  = $001F    this trailing comment is long enough that the line it is on has to wrap at
+                         the limit
+
+Backlight
+_________
+  BACKLIGHT_LEVELS = 16
+
+Scroll
+______
+  SCROLL_MAX_LINES = 320
+
+
+
+── Structure Details ───────────────────────────────────────────
+
+STRUCT point (4 bytes)
+______________________
+  STRUCT point Members:
+    WORD  x
+    WORD  y
+
+STRUCT rect (8 bytes)
+_____________________
+  STRUCT rect Members:
+    point origin
+    point extent
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB null()
+
+ This is not a top-level object
+
+_______________
+PUB fill(color)
+
+ Fill the whole frame with one colour. The frame is only written to the panel by the next call of
+ show(), so a fill is cheap.
+ @param color - RGB565 colour
+
+_____________________
+PUB plot(x, y, color)
+
+ Set one pixel.
+{{ The pixel is clipped: a point outside the frame is ignored.
+ Coordinates start at the top-left corner. }}

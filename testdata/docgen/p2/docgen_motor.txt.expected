@@ -1,0 +1,108 @@
+ =================================================================================================
+   File....... docgen_motor.spin2
+   Purpose.... Stepper motor control object: a document-generation case with structures,
+               enumerations and an optional debug feature
+   Started.... DEC 2026
+ =================================================================================================
+ This header line is deliberately long so that the document generator has to wrap it at the hundred
+  column limit.
+Drive model: one cog steps one motor. Speeds are in steps per second.
+Positions are signed step counts from the home switch.
+
+Object "docgen_motor" Interface:
+  (Requires Spin2 Language v46)
+  (No optional features active)
+
+── Public Constants ────────────────────────────────────────────
+
+  STOPPED, RUNNING, HOMING, FAULTED, STATE_COUNT, PIN_STEP, PIN_DIR, PIN_ENABLE, PIN_HOME,
+  MAX_SPEED, MIN_SPEED, ACCEL_DEFAULT
+
+── Public Structures ───────────────────────────────────────────
+
+  STRUCT motor_cfg(WORD steps_per_rev, BYTE microstep, BYTE flags, LONG max_speed[2])
+  STRUCT motor_state(motor_cfg cfg, LONG position, LONG speed)
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB null()
+PUB start(step_pin, dir_pin) : ok
+PUB stop()
+PUB getState() : state_now
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Motor States
+____________
+  The value getState() returns
+  STOPPED     = 0
+  RUNNING     = 1
+  HOMING      = 2
+  FAULTED     = 3
+  STATE_COUNT = 4    number of states above
+
+Pin Assignments
+_______________
+  Default pins of the P2 Edge breakout header
+  PIN_STEP   = 16    step output
+  PIN_DIR    = 17    direction output
+  PIN_ENABLE = 18    active-low driver enable
+  PIN_HOME   = 19    home switch input
+
+Limits
+______
+  MAX_SPEED     =         20_000    steps per second
+  MIN_SPEED     =             50
+  ACCEL_DEFAULT = MAX_SPEED / 10    steps per second per second
+
+
+
+── Structure Details ───────────────────────────────────────────
+
+STRUCT motor_cfg (12 bytes)
+___________________________
+  Static configuration of one motor
+
+  STRUCT motor_cfg Members:
+    WORD  steps_per_rev
+    BYTE  microstep
+    BYTE  flags
+    LONG  max_speed[2]
+
+STRUCT motor_state (20 bytes)
+_____________________________
+  Live state of one motor, configuration included
+
+  STRUCT motor_state Members:
+    motor_cfgcfg
+    LONG  position
+    LONG  speed
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB null()
+
+ This is not a top-level object
+
+_________________________________
+PUB start(step_pin, dir_pin) : ok
+
+ Start the motor cog on the given pins.
+ @param step_pin - step output pin
+ @param dir_pin - direction output pin
+ @returns ok - TRUE when a cog was started
+
+__________
+PUB stop()
+
+ Stop the motor cog, if running.
+
+__________________________
+PUB getState() : state_now
+
+ Return the current motor state (one of the STOPPED..FAULTED constants).

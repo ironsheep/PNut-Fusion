@@ -1,0 +1,28 @@
+
+Object "docgen_line_one" Interface:
+
+── Public Constants ────────────────────────────────────────────
+
+  ifdef, SHOWN
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB go
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Modes
+_____
+  ifdef = 3    the start of the enumeration on line 1
+  SHOWN = 1
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+______
+PUB go
+
+ Does nothing.

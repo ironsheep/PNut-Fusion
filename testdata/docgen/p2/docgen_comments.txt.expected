@@ -1,0 +1,37 @@
+ block comment probe
+{{ doc block { with a brace } still doc
+PUB doc_hidden()
+
+Object "docgen_comments" Interface:
+
+── Public Constants ────────────────────────────────────────────
+
+  BRACE_CHAR, AFTER_BRACE
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB shown_one()
+PUB shown_two()
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Constants
+_________
+  BRACE_CHAR  = "{"    a brace in a string
+  AFTER_BRACE =   5    must be listed
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+_______________
+PUB shown_one()
+
+ first real method
+
+_______________
+PUB shown_two()
+
+ second real method

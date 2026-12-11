@@ -1,0 +1,83 @@
+ Sensor hub: reads up to four sensors over I2C or SPI.
+ The bus is chosen at build time; see the active features in the interface below.
+
+Object "docgen_sensors" Interface:
+  (Requires Spin2 Language v50)
+  (Active features: HAS_TEMPERATURE, USE_I2C)
+
+── Public Constants ────────────────────────────────────────────
+
+  BUS_KHZ, BUS_ADDR, KIND_TEMP, KIND_HUMIDITY, KIND_PRESSURE, KIND_NONE, TEMP_MIN, TEMP_MAX,
+  TEMP_SAMPLES
+
+── Public Structures ───────────────────────────────────────────
+
+  STRUCT reading(WORD kind, WORD flags, LONG value, LONG stamp)
+
+── Public Methods ──────────────────────────────────────────────
+
+PUB null()
+PUB read(slot) : value
+PUB setAddress(addr)
+PUB busName() : p_name
+
+
+
+── Constant Details ────────────────────────────────────────────
+
+Bus Selection
+_____________
+  BUS_KHZ  = 400    I2C clock, kHz
+  BUS_ADDR = $48    default device address
+
+Sensor Kinds
+____________
+  KIND_TEMP     = 1
+  KIND_HUMIDITY = 3
+  KIND_PRESSURE = 5
+  KIND_NONE     = 0    no sensor in the slot
+
+Temperature
+___________
+  Temperatures are in hundredths of a degree
+  TEMP_MIN     = -40_00    lowest reading
+  TEMP_MAX     = 125_00    highest reading
+  TEMP_SAMPLES =      8    readings averaged per result
+
+
+
+── Structure Details ───────────────────────────────────────────
+
+STRUCT reading (12 bytes)
+_________________________
+  STRUCT reading Members:
+    WORD  kind
+    WORD  flags
+    LONG  value
+    LONG  stamp
+
+
+
+── Method Details ──────────────────────────────────────────────
+
+__________
+PUB null()
+
+ This is not a top-level object
+
+______________________
+PUB read(slot) : value
+
+ Read one sensor slot.
+ @param slot - 0 to 3
+ @returns value - the reading, scaled per kind
+
+____________________
+PUB setAddress(addr)
+
+ Set the I2C device address (I2C builds only).
+
+______________________
+PUB busName() : p_name
+
+ Return the bus name as a string.

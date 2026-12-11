@@ -48,7 +48,7 @@ The compiler prints an error or a warning in this form, on both chips:
 <file>:<line>:warning:<message>
 ```
 
-- There are no spaces around the colons. This first line is what editors read: the Spin2 extension's build tasks match `^(.*):(\d+):\s*(warning|error):\s*(.*)$`, which takes the file, line, severity and message from it.
+- There are no spaces around the colons. This first line is what editors read, with a pattern such as `^(.*):(\d+):\s*(warning|error):\s*(.*)$`, which takes the file, line, severity and message from it.
 - Where the compiler knows more about the place, it adds indented lines below the first line. A P1 compile adds the column, the source line and the offending item:
 
 ```text

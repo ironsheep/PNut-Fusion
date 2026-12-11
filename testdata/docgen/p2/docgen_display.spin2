@@ -1,0 +1,71 @@
+{Spin2_v51}
+'' RGB565 display driver for small SPI panels: geometry, colours and the drawing primitives every panel shares, documented for the generator.
+''
+'' Wrapping case: the summary of constants, a constant's trailing comment and a method's doc comment are each longer than one line.
+
+#define DISPLAY_HAS_BACKLIGHT_CONTROL
+#define DISPLAY_SUPPORTS_HARDWARE_SCROLL
+#define DISPLAY_SUPPORTS_PARTIAL_UPDATES
+#define DISPLAY_USES_DOUBLE_BUFFERED_FRAME
+
+CON { display geometry }
+  {Spin2_Doc_CON}
+  DISPLAY_WIDTH_PIXELS        = 320
+  DISPLAY_HEIGHT_PIXELS       = 240
+  DISPLAY_BYTES_PER_PIXEL     = 2
+  DISPLAY_FRAME_BUFFER_BYTES  = DISPLAY_WIDTH_PIXELS * 480 ' the frame buffer lives in hub RAM, so check that it fits beside the rest of the application
+
+CON ' rgb565_colors and named shades
+  {Spin2_Doc_CON}
+  ' Colours are RGB565: five bits of red, six of green, five of blue.
+  COLOR_BLACK                 = $0000         ' all off
+  COLOR_WHITE                 = $FFFF         ' all on
+  COLOR_RED                   = $F800
+  COLOR_GREEN                 = $07E0
+  COLOR_BLUE                  = $001F         ' this trailing comment is long enough that the line it is on has to wrap at the limit
+
+#ifdef DISPLAY_HAS_BACKLIGHT_CONTROL
+CON ' backlight
+  {Spin2_Doc_CON}
+  BACKLIGHT_LEVELS            = 16
+#endif
+
+#ifdef DISPLAY_SUPPORTS_HARDWARE_SCROLL
+CON ' scroll
+  {Spin2_Doc_CON}
+  SCROLL_MAX_LINES            = 320
+#endif
+
+#ifdef DISPLAY_SUPPORTS_PARTIAL_UPDATES
+#endif
+#ifdef DISPLAY_USES_DOUBLE_BUFFERED_FRAME
+#endif
+#ifdef DISPLAY_ROTATION_IS_FIXED_AT_BUILD_TIME
+#endif
+
+CON ' drawing structures
+  {Spin2_Doc_CON}
+  STRUCT point(WORD x, WORD y)
+  STRUCT rect(point origin, point extent)
+
+VAR
+  WORD frame[DISPLAY_WIDTH_PIXELS * DISPLAY_HEIGHT_PIXELS]
+
+PUB null()
+'' This is not a top-level object
+
+PUB fill(color) | idx
+'' Fill the whole frame with one colour. The frame is only written to the panel by the next call of show(), so a fill is cheap.
+''
+'' @param color - RGB565 colour
+
+  repeat idx from 0 to DISPLAY_WIDTH_PIXELS * DISPLAY_HEIGHT_PIXELS - 1
+    frame[idx] := color
+
+PUB plot(x, y, color)
+'' Set one pixel.
+{{ The pixel is clipped: a point outside the frame is ignored.
+   Coordinates start at the top-left corner. }}
+
+  if x >= 0 and x < DISPLAY_WIDTH_PIXELS and y >= 0 and y < DISPLAY_HEIGHT_PIXELS
+    frame[y * DISPLAY_WIDTH_PIXELS + x] := color

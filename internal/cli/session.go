@@ -14,6 +14,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
+	"github.com/ironsheep/PNut-Fusion/internal/docgen"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/mapfile"
@@ -22,6 +23,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
@@ -569,8 +571,9 @@ func (s *session) now() time.Time {
 	return s.env.Clock()
 }
 
-// writeBuild writes the outputs of a build that compiled: the object, listing
-// and memory map the options ask for, and the program's image.
+// writeBuild writes the outputs of a build that compiled: the object, listing,
+// memory map and interface document the options ask for, and the program's
+// image.
 func (s *session) writeBuild(res *compile.Result) int {
 	a := artifacts{binary: append([]byte{}, res.Image...), flash: res.Flash}
 	if s.opts.Obj {
@@ -587,6 +590,15 @@ func (s *session) writeBuild(res *compile.Result) int {
 	}
 	var tree []byte
 	a.mapFile, tree = s.layoutReports(res.Layout, "Spin2_v"+strconv.Itoa(s.document.Version))
+	doc, err := s.interfaceDocument(docgen.Facts{
+		Version: res.RequiredVersion(), Constant: res.Constant, StructSize: res.StructSize,
+		Lines: res.Activity(), Code: preproc.Code, After: preproc.AfterComment,
+	})
+	if err != nil {
+		s.report.error(err.Error())
+		return 1
+	}
+	a.doc = doc
 	if err := s.writeOutputs(s.outputs, a); err != nil {
 		s.report.diagnostic(s.diagnostic(&compile.Error{Msg: err.Error(), Pos: res.End}))
 		return 1

@@ -1,0 +1,27 @@
+'' LED helper whose methods depend on the chip the compiler targets.
+''   Author..... Test Suite
+
+CON ' pins {Spin2_Doc_CON}
+  ' The LED on a P2 Edge board.
+  LED_PIN = 56                      ' P2 Edge LED
+
+#ifdef __P2__
+PUB blink(count) | i
+'' Toggle the LED count times, a quarter second apart.
+  repeat i from 1 to count
+    pintoggle(LED_PIN)
+    waitms(250)
+#endif
+
+#ifndef __P2__
+PUB legacy(count)
+'' Only for a compiler that does not define __P2__.
+  count := 0
+#endif
+
+PUB status() : state
+'' Returns 1 while the LED pin reads high.
+  state := pinread(LED_PIN)
+
+PRI settle()
+  waitms(1)

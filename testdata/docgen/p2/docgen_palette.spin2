@@ -1,0 +1,31 @@
+'' Palette and register helper: enumerations in each form the document reads.
+''   Author..... Test Suite
+
+CON ' colours {Spin2_Doc_CON}
+  ' The colours setColour() takes
+  #0
+  ' primary colours first
+  RED, GREEN                        ' the primaries
+  BLUE
+
+  ' then the mixes
+  CYAN, MAGENTA, YELLOW             ' mixed colours
+
+CON ' registers {Spin2_Doc_CON}
+  ' register offsets, four bytes apart
+  #$10[4], REG_CTRL, REG_STATUS, REG_DATA
+  #-2, LEVEL_LOW2, LEVEL_LOW1, LEVEL_ZERO     ' signed levels
+  #0, SLOT_A[2], SLOT_B, SLOT_C
+  REG_END           = REG_DATA + 4  ' just past the registers
+  REG_SPARE                         ' after an assignment
+
+VAR
+  LONG colour
+
+PUB setColour(newColour)
+'' Select the colour for the next draw: RED to YELLOW.
+  colour := newColour
+
+PUB readReg(offset) : value
+'' Returns the register at offset, REG_CTRL to REG_DATA.
+  value := offset + colour

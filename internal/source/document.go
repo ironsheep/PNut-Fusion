@@ -35,6 +35,73 @@ type Document struct {
 	// Version is the Spin2 language version the file selects, or the lowest
 	// version when it selects none.
 	Version int
+	// Activity is what the compile decided about the file's own lines.
+	Activity Activity
+}
+
+// Activity is what the compile decided about the lines of one file, as the
+// file was read: which lines its preprocessor passed on, which symbols its
+// conditionals tested, and which lines begin inside a block comment.
+type Activity struct {
+	// Active says, for the line numbered n, at Active[n-1], whether the line
+	// takes effect: it is source the preprocessor passes on to the compiler,
+	// or a comment outside any side of a conditional that is left out. A
+	// directive, and a line on a side that is left out, are not active. A line
+	// it does not cover, and every line of a file compiled as written, is
+	// active.
+	Active []bool
+	// Tests are the symbols the file's conditionals tested to choose a side,
+	// in the order of their lines: a test of a conditional with no side to
+	// choose, because it is inside a side that is left out or follows a side
+	// that was taken, is not among them.
+	Tests []SymbolTest
+	// Comments says, for the line numbered n, at Comments[n-1], the block
+	// comment the line begins inside, as the part of the compile that decides
+	// comments found it: the P2 preprocessor's comment scan, or the P1 lexer.
+	// A line it does not cover begins outside any. The comment a line ends
+	// inside is the one the next line begins inside.
+	Comments []BlockComment
+}
+
+// BlockComment is the block comment a line begins inside: its kind, and how
+// deep the { } comments nest there. A doc comment does not nest; its depth is
+// 1. Outside any comment, the kind is NoComment and the depth 0.
+type BlockComment struct {
+	Kind  CommentKind
+	Depth int
+}
+
+// CommentKind is the kind of a block comment.
+type CommentKind uint8
+
+// The kinds of block comment a line can begin inside.
+const (
+	NoComment    CommentKind = iota // code, outside any block comment
+	PlainComment                    // { }, which nests
+	DocComment                      // {{ }}
+)
+
+// CommentAt returns the block comment the line numbered n, from 1, begins
+// inside.
+func (a *Activity) CommentAt(n int) BlockComment {
+	if n < 1 || n > len(a.Comments) {
+		return BlockComment{}
+	}
+	return a.Comments[n-1]
+}
+
+// SymbolTest is one test of a symbol by a conditional: the symbol as the
+// preprocessor names it, which is in upper case on P2, whose symbols are the
+// same in any case, and whether it was defined there.
+type SymbolTest struct {
+	Name    string
+	Defined bool
+}
+
+// LineActive reports whether the line numbered n, from 1, was passed on to the
+// compiler.
+func (a *Activity) LineActive(n int) bool {
+	return n < 1 || n > len(a.Active) || a.Active[n-1]
 }
 
 // Spec is the file's name as diagnostics show it.

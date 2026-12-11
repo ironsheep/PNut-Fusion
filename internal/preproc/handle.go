@@ -92,6 +92,7 @@ func (p *pass) other(ls *lineState, idx int) {
 	if isEnumStart(line) {
 		// "#alpha, beta" is for the lexer, and so is a comment it leaves open.
 		p.passCarried = p.comment.braceDepth > 0
+		ls.passed = true
 		return
 	}
 	p.report(idx+1, "Undefined symbol", false)
@@ -195,7 +196,11 @@ func (p *pass) conditional(ls *lineState, idx int, elseForm, negate bool) {
 	case p.defs.fromExport(symbol):
 		ls.insert = []source.Line{p.note("NOTE: "+symbol+" provided by #pragma exportdef "+symbol, idx)}
 	}
-	c.setCondition(p.defs.exists(symbol) != negate)
+	defined := p.defs.exists(symbol)
+	c.setCondition(defined != negate)
+	if p.r.env.Record && !c.dead {
+		p.d.Activity.Tests = append(p.d.Activity.Tests, source.SymbolTest{Name: symbol, Defined: defined})
+	}
 	if !negate {
 		ls.force = true
 	}
