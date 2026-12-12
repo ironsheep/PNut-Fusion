@@ -60,10 +60,11 @@ COVPKGS    := $(shell go list -deps -f '{{if not .Standard}}{{.ImportPath}}{{"\n
 # recorded as filtered, and make coverage-check refuses it (exit 2).
 COVER_EXTRA ?=
 # Under coverage the regression package compiles the whole P1 and P2 corpora
-# in-process with every counter atomic, which takes about 13 minutes with
-# nothing else running; the timeout leaves room for a busy machine, and still
-# ends a run that hangs.
-COVER_ARGS  := -count=1 -timeout 120m -covermode=atomic -coverpkg=$(COVPKGS) -coverprofile=$(CURDIR)/$(COVPROFILE)
+# in-process, which takes about 4 minutes with nothing else running; the
+# timeout leaves room for a busy machine, and still ends a run that hangs. The
+# mode is set: the review asks only whether a block ran, and atomic counters
+# make the same run three times as long for the same answer.
+COVER_ARGS  := -count=1 -timeout 120m -covermode=set -coverpkg=$(COVPKGS) -coverprofile=$(CURDIR)/$(COVPROFILE)
 
 # The PNut release whose p2com.asm the pfloat transcription audits compare
 # against, and the committed extract of it. A new release is a new REF_ASM
@@ -183,7 +184,7 @@ p1-coverage-check:
 coverage:
 	@mkdir -p $(COVDIR)
 	@rm -f $(COVPROFILE) $(COVFUNC) $(COVSTAMP) $(COVSTATS)
-	@echo "go test -covermode=atomic -coverpkg=<the $(words $(subst $(comma), ,$(COVPKGS))) packages the binary links> $(COVER_EXTRA) ./... (log: $(COVLOG))"
+	@echo "go test -covermode=set -coverpkg=<the $(words $(subst $(comma), ,$(COVPKGS))) packages the binary links> $(COVER_EXTRA) ./... (log: $(COVLOG))"
 	@PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=$(PNUT_TS) go test $(COVER_ARGS) $(COVER_EXTRA) ./... > $(COVLOG) 2>&1 || { cat $(COVLOG); exit 1; }
 	go tool cover -func=$(COVPROFILE) > $(COVFUNC)
 	@printf 'cmd: PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=%s GOFLAGS=%s go test %s %s ./...\n' '$(PNUT_TS)' '$(GOFLAGS)' '$(COVER_ARGS)' '$(COVER_EXTRA)' > $(COVSTAMP)
