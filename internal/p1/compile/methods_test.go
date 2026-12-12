@@ -154,10 +154,10 @@ func TestSpinGoldens(t *testing.T) {
 		}
 		goldens = append(goldens, g...)
 	}
-	// 13 of the 14 SPIN cases have a binary golden (nest_9_if_next_wrong has
+	// 18 of the 19 SPIN cases have a binary golden (nest_9_if_next_wrong has
 	// none, ledger entry 18), and both VAR cases do.
-	if len(goldens) != 15 {
-		t.Fatalf("%d binary goldens, want 15", len(goldens))
+	if len(goldens) != 20 {
+		t.Fatalf("%d binary goldens, want 20", len(goldens))
 	}
 	for _, path := range goldens {
 		dir := filepath.Dir(path)

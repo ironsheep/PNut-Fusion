@@ -157,7 +157,7 @@ PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regressi
 
 ### What the corpus holds
 
-The corpus has 1388 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
+The corpus has 1400 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
 
 | Folder | What it holds |
 | --- | --- |
@@ -166,7 +166,7 @@ The corpus has 1388 P1 golden cases. A case counts when at least one of its runs
 | `EXCEPT-tests`, `CLI-tests` | the error paths, and OpenSpin's own option parsing |
 | `PROGRAMS` | whole programs from the Parallax Object Exchange, one folder per program, run through the default and unused-method compiles, the removal report and the four report modes |
 
-There are 663 focused case folders and 751 program folders, and the programs come from 1,901 top-level files. The programs are other authors' work, each under its own licence, and [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names the source, the licence decisions and the exclusions.
+There are 675 focused case folders and 751 program folders, and the programs come from 1,901 top-level files. The programs are other authors' work, each under its own licence, and [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names the source, the licence decisions and the exclusions.
 
 ### Where the goldens come from
 
@@ -210,7 +210,7 @@ Every run is staged in a folder of its own, so one run never sees another's outp
 | --- | --- | --- |
 | `make regress-p1-ref` | judges the whole corpus against the pinned OpenSpin | 463 seconds (7.7 minutes) |
 | `make regress-p1-spinc` | compiles the default and unused-method run of every case with Spin Tools' `spinc` and compares it with the goldens | 1,002 to 1,082 seconds (17 to 18 minutes) |
-| `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 9 minutes 47 seconds |
+| `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 10 minutes 24 seconds |
 
 These were measured one job at a time on the dev container, which is the default: each target uses one job so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make regress-p1-spinc` takes the longest of the three. Each first builds the one tool it uses, if it is not built yet; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
 

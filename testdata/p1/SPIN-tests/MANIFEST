@@ -18,6 +18,26 @@ case elseif_16_else_ok
 	file top.spin
 	run top.spin quiet
 
+case lang_methods
+	file top.spin
+	run top.spin quiet
+
+case lang_operators_binary
+	file top.spin
+	run top.spin quiet
+
+case lang_operators_unary
+	file top.spin
+	run top.spin quiet
+
+case lang_result_spr
+	file top.spin
+	run top.spin quiet
+
+case lang_statements
+	file top.spin
+	run top.spin quiet
+
 case local_array_8192_accepted
 	file top.spin
 	run top.spin quiet

@@ -119,6 +119,14 @@ case info_overflow
 	file top.spin
 	run top.spin quiet
 
+case lang_constants
+	file top.spin
+	run top.spin quiet
+
+case lang_operators_const
+	file top.spin
+	run top.spin quiet
+
 case leading_text_as_con
 	file top.spin
 	run top.spin quiet

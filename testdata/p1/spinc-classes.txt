@@ -258,7 +258,7 @@
 #   adjudication: OpenSpin behaviour, the P1 specification; whether spinc's sequence runs the same is not established
 #   authority:    CompileInstruction.cpp:187-199
 #
-# REJ-NOTDAT: 0 research cases, 0 committed tops, 2 focused tops; 2 lines: spinc-rejects 2
+# REJ-NOTDAT: 0 research cases, 0 committed tops, 3 focused tops; 3 lines: spinc-rejects 3
 #   what differs: NOT as an operator in a DAT data item (long NOT x)
 #   adjudication: Spin Tools behaviour
 #   authority:    OpenSpin's goldens compile the lines (CON-tests/con_int_fold, con_float_fold)
@@ -268,7 +268,7 @@
 #   adjudication: Spin Tools behaviour: OpenSpin folds it to an infinity or NaN
 #   authority:    ExpressionResolver.cpp:816-843; OpenSpin's error_dbz has no raise site
 #
-# REJ-DEVBLOCK: 0 research cases, 0 committed tops, 1 focused top; 1 line: spinc-rejects 1
+# REJ-DEVBLOCK: 0 research cases, 0 committed tops, 2 focused tops; 2 lines: spinc-rejects 2
 #   what differs: a DEV block with PRECOMPILE and ARCHIVE lines
 #   adjudication: Spin Tools behaviour: spinc does not know the block
 #   authority:    PropellerCompiler.cpp:280-330
@@ -336,6 +336,7 @@ CON-tests/con_int_fold/top.spin	default	REJ-NOTDAT
 CON-tests/con_int_fold_e26/top.spin	default	SCL-HIGH
 CON-tests/dev_block_ok/top.spin	default	REJ-DEVBLOCK
 CON-tests/dup_same_value_accepted/top.spin	default	REJ-DUPCONST
+CON-tests/lang_operators_const/top.spin	default	REJ-NOTDAT
 CON-tests/line1col/line2_space.spin	default	OS-BLOCK-COL-LINE1
 CON-tests/stack_negative/top.spin	default	OS-NEGATIVE
 DAT-PASM-tests/dat_label_limit_minus1/top.spin	default	OS-LIMIT-TABLE
@@ -1139,6 +1140,7 @@ PROGRAMS/vs1002_MP3_decoder_Driver/vs1002 mp3.spin	default	LABEL
 PROGRAMS/vs1002_MP3_decoder_Driver/vs1002 mp3.spin	unused	LABEL
 SPIN-tests/bit_range_increment/top.spin	default	BITINC
 SPIN-tests/coginit_sub_ok/top.spin	default	COGINIT-SUB
+SPIN-tests/lang_statements/top.spin	default	REJ-DEVBLOCK
 UNUSED-tests/coginit_sub_unused/top.spin	unused	COGINIT-SUB
 UNUSED-tests/cognew_order_fail/top.spin	unused	OS-U-OBJORDER
 UNUSED-tests/define_second_pass/top.spin	unused	REJ-PP-INFO

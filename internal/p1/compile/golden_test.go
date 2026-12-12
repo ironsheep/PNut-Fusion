@@ -181,7 +181,7 @@ func TestDatPasmGoldens(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const want = 20
+	const want = 25
 	if len(goldens) != want {
 		t.Fatalf("%d binary goldens in DAT-PASM, want %d", len(goldens), want)
 	}

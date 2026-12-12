@@ -71,6 +71,27 @@ case label_size_ctl
 	file top.spin
 	run top.spin quiet
 
+case lang_pasm_conditions
+	file top.spin
+	run top.spin quiet
+
+case lang_pasm_effects_directives
+	file top.spin
+	file data.bin
+	run top.spin quiet
+
+case lang_pasm_instructions_a
+	file top.spin
+	run top.spin quiet
+
+case lang_pasm_instructions_b
+	file top.spin
+	run top.spin quiet
+
+case lang_registers
+	file top.spin
+	run top.spin quiet
+
 case local_label_100
 	file top.spin
 	run top.spin listing
