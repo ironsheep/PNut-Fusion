@@ -1,10 +1,9 @@
 name: CI
 
+# Started by hand only. Nothing runs on a push or a pull request: the gates run
+# locally (make release-gate), and release.yml runs on a version tag.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 # Go and golangci-lint match the dev container (.devcontainer/Dockerfile), so a
 # lint or test result here is the one you get locally. Bump them together.
