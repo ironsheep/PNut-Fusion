@@ -808,7 +808,11 @@ else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`), each `[quiet]` `top
 **PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`Resolver.constant`) refuses a float term, a float literal
 or a `FLOAT`, in an integer expression with `errtext.FloatInInteger`, as it refuses an integer term in a float one. The
 unit tests `TestKindMixing` (`1 + 2.0`, `1 + float(2)`, `1 + !2.0`, `float(1.5)`, `1 + 1.5` and `1.5 + 2`) and
-`TestErrorGoldens` (`internal/p1/expr`) hold it.
+`TestErrorGoldens` (`internal/p1/expr`) hold it. An integer operator in a float expression is not a mix of terms and
+keeps OpenSpin's own "Integer operator not allowed in floating-point expression" at the operator
+(`ExpressionResolver.cpp:574-593`, `Resolver.previewOp`), since no Parallax run asks it: `EXCEPT/res_intop_in_float`
+(`1.5 << 2`) and `res_unary_intop_in_float` (`1.5 + !2.0`) keep their goldens, and `TestKindMixing` holds `1.5 << 2`,
+`1.5 + !2.0` and `1.5 // 2.0`.
 **Difference for users.** OpenSpin's two "not allowed in ... expression" messages depend on which kind came first;
 PNut-Fusion reports every mix as Parallax's compiler does.
 
@@ -1346,17 +1350,35 @@ values 5 and 5 on this build. Sanitizer build: `ExpressionResolver.cpp:197:60` `
 **Controls.** `CON/con_ctl` (short expressions): sanitizer clean; `CON/con_int_fold`: compiles.
 **Goldens.** Defect: none (`no-golden=40`: `con_int_fold_e40`). Control: `con_int_fold/top.binary.GOLD`,
 `con_ctl/top.v.binary.GOLD`.
-**Corrected behaviour.** No write outside the array; PNut-Fusion either evaluates any number of pending operators or
-refuses an over-complex expression with "Expression is too complex" (its choice); for this case 5 and 5.
+**Corrected behaviour.** No write outside the array: an expression that would hold more than 32 pending operators is
+refused at the thirty-third, with OpenSpin's own "Expression is too complex" (`error_eitc`, `ErrorStrings.cpp:60`). An
+operator is pending from when it is read until its operation is performed: a unary operator from
+`ExpressionResolver.cpp:197` to `:210`, and a binary one, once its left operand is read, from `:135` to `:150`. The
+count belongs to the whole expression and is reset only when one begins (`:59`), so the operators inside parentheses
+(`:212-219`) and inside the argument of `float`, `round` or `trunc` (`:335`, `:365`, `:396`) add to those around them.
+Each pending binary operator also holds its left operand among the ten values an expression may hold (`:597`), so 33
+are reached only with a run of unary operators. An expression that stays within the array compiles as OpenSpin
+compiles it. The limit applies wherever the resolver runs, since it alone uses the array: CON, DAT, and `constant`,
+`string`, `float`, `round` and `trunc` in a method (`CompileExpression.cpp:203`, `:235`, `:284`).
 **Parallax's answer.** Propeller Tool v2.9.3 refuses the program (`dist/WIndows-Runs-batch-002`,
 `03-e40-many-operators`) with "Floating point not allowed in integer expression" and no line, though the program holds
-no float. Its operator stack is likely the same 32 entries, and the message the symptom of overrunning it; the
-threshold at which it refuses is not yet known.
-**PNut-Fusion's behaviour, as built.** Held: the pending operators are a list with no bound, so the case gives 5 and
-5, and the run keeps `no-golden=40` with no expected file. The refusal, with "Expression is too complex", waits on a
-further run of Parallax's compiler that fixes the threshold.
-**Difference for users.** OpenSpin overruns an internal array on a constant expression with more than 32 pending
-operators; PNut-Fusion does not.
+no float. Its operator stack is likely the same 32 entries, and the message the symptom of overrunning it. No Parallax
+run fixes the threshold at which it refuses, so the threshold is taken from the array both compilers share: 32
+pending operators compile, and the thirty-third is refused. Its message is not taken, since it names a float the
+program does not hold.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`maxOperators`, `Resolver.pushOperator`) refuses the
+thirty-third pending operator with "Expression is too complex", blaming that operator, and reads nothing after it.
+OpenSpin's resolver reads the closing parenthesis of each level it leaves after an error (`:215`), which moves the
+error onto that parenthesis or replaces it with `Expected ")"`; the refusal is kept clear of that, so it always names
+the operator. The ten-value limit, which has the same text, is unchanged. `con_int_fold_e40` `[quiet]` carries
+`corrects=40` beside `no-golden=40`, held to an errout written by hand (class H, `CON-tests/EXPECT-PROVENANCE.md`):
+`top.errout.EXPECT`, `top.spin(6:40) : error : Expression is too complex`, the source line 6, Offending Item `!`.
+Column 40 is the thirty-third `!` of line 6, whose first is at column 8; the compile stops there, before line 7. The
+unit test `TestPendingOperators` (`internal/p1/expr`) holds 32 and 33 pending operators for unary, binary,
+parenthesised and `round` forms, and 41 operators that are never pending together.
+**Difference for users.** A constant expression with more than 32 pending operators, which OpenSpin compiles by
+writing past an internal array, is refused by PNut-Fusion with "Expression is too complex", as Parallax's compiler
+also refuses it. Write the expression with fewer operators stacked on one term.
 
 ## 41. `mathStack[-1]` (out of bounds, exempt, goldens kept)
 

@@ -381,7 +381,7 @@ var Classes = []Class{
 	{
 		Name:         "SCL-HIGH",
 		Symptom:      "a constant ** (the upper 32 bits of the product) folds to a different value: $12345678 ** $9abcdef0, $80000000 ** 2, $0000ffff ** $0001ffff",
-		Adjudication: "OpenSpin behaviour, the P1 specification: its values there are the upper 32 bits of the unsigned product, spinc's are neither the unsigned nor the signed ones (where OpenSpin loses the carry, entry 26 of testdata/p1/OPENSPIN-DEFECTS.md, the two agree)",
+		Adjudication: "OpenSpin behaviour: its values there are the upper 32 bits of the unsigned product, which entry 26 of testdata/p1/OPENSPIN-DEFECTS.md corrects to the signed one where an operand has its top bit set; spinc's are neither the unsigned nor the signed ones (where OpenSpin loses the carry, the same entry, the two agree)",
 		Authority:    "ExpressionResolver.cpp:824-836, and the arithmetic of each product",
 		Kinds:        []Kind{ImageSameSize},
 	},

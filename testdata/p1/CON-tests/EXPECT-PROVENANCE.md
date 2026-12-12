@@ -35,6 +35,7 @@ A file is derived by one of these methods, named by its letter below:
 | `numbers_lists_e24/top.loud.v.{stdout,exit}.EXPECT` | 24 | H | OpenSpin's own range error |
 | `con_int_fold_e25/top.errout.EXPECT` | 25 | H | OpenSpin's own, unused `error_dbz` |
 | `div_zero/top.v.errout.EXPECT` | 25 | H | OpenSpin's own, unused `error_dbz` |
+| `con_int_fold_e40/top.errout.EXPECT` | 40 | H | OpenSpin's own `error_eitc`, at the size of its `savedOp[32]` |
 | `numbers_lists/top.loud.v.{stdout,exit}.EXPECT`, `top.loud.v.binary.EXPECT-ABSENT` | 31 | H | OpenSpin's own range error |
 | `stack_negative/top.errout.EXPECT` | 13 | H | the entry; the text is PNut-Fusion's own |
 | `block_line1_space/top.v.errout.EXPECT`, `top.v.binary.EXPECT-ABSENT` | 32 | H | the control `line1col/line2_space.errout.GOLD`, the same line refused on line 2 at `(2:2)` |
@@ -164,10 +165,13 @@ and `top.spin`.
 | `numbers_lists_e24/top.loud.v.stdout.EXPECT` | `Compiling...`, `top.spin`, then `top.spin(3:7) : error : Floating-point constant must be within +/- 3.4e+38` | `  h = 1e39` | `1e39` CR |
 | `con_int_fold_e25/top.errout.EXPECT` | `top.spin(6:10) : error : Divide by zero` | `  long 7 / 0` | `/` |
 | `div_zero/top.v.errout.EXPECT` | `top.spin(2:9) : error : Divide by zero` | `  a = 1 / 0` | `/` |
+| `con_int_fold_e40/top.errout.EXPECT` | `top.spin(6:40) : error : Expression is too complex` | `  long` then forty `!` then `5` | `!` |
 
 `numbers_lists_e24/top.loud.v.exit.EXPECT` holds `1`. Each run is the first error of its file: `con_float_fold_e28`
 stops at line 6, the first `round` out of range, as Parallax's compiler does; `con_int_fold_e25` at line 6, the first
-division by zero. The failed runs write no image, so no image file is expected.
+division by zero; `con_int_fold_e40` at line 6, the thirty-third `!` of a run of forty that starts at column 8, so
+column 40, before line 7's run of thirty-six `-` is reached. The failed runs write no image, so no image file is
+expected.
 
 ### `numbers_lists/top.loud.v.{stdout,exit}.EXPECT`
 

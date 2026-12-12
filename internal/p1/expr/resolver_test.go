@@ -351,16 +351,67 @@ func TestPendingValues(t *testing.T) {
 	if got := conValue(t, long); got.Value != 200 {
 		t.Errorf("a chain of 200 terms: %d", got.Value)
 	}
-	// So does a run of operators on one term, which OpenSpin holds on a list of
-	// 32 and writes past (ledger entry 40).
-	if got := conValue(t, strings.Repeat("! ", 40)+"5"); got.Value != 5 {
-		t.Errorf("forty NOTs of 5: %d", got.Value)
+	// So does a run of operators on one term.
+	if got := conValue(t, strings.Repeat("- ", 31)+"5"); got.Value != -5 {
+		t.Errorf("thirty-one negations of 5: %d", got.Value)
 	}
-	if got := conValue(t, strings.Repeat("- ", 40)+"5"); got.Value != 5 {
-		t.Errorf("forty negations of 5: %d", got.Value)
+}
+
+// An expression holds 32 operators at most while their operands are read; the
+// thirty-third is an error that blames it, wherever it is: OpenSpin keeps them
+// in an array of 32, and Parallax's compiler refuses more (ledger entry 40).
+func TestPendingOperators(t *testing.T) {
+	neg := func(k int) string { return strings.Repeat("- ", k) }
+	not := func(k int) string { return strings.Repeat("!", k) }
+	// nots(k) is k NOTs of 5, each with its own parentheses.
+	nots := func(k int) string { return strings.Repeat("!(", k) + "5" + strings.Repeat(")", k) }
+
+	for _, tc := range []struct {
+		name string
+		expr string
+		want int32
+	}{
+		{"32 NOTs", not(32) + "5", 5},
+		{"32 negations", neg(32) + "5", 5},
+		{"a binary operator and 31 negations", "1 + " + neg(31) + "5", -4},
+		{"31 negations of a sum", neg(31) + "(1 + 2)", -3},
+		{"32 NOTs in parentheses", nots(32), 5},
+		{"32 negations, 12 in ROUND", neg(20) + "round(" + neg(12) + "5.0)", 5},
+		// Operators that do not wait together are not counted together: 41
+		// operators, of which 21 wait at most.
+		{"two runs of 20 negations", neg(20) + "5 + " + neg(20) + "5", 10},
+	} {
+		if got := conValue(t, tc.expr); got.Value != tc.want {
+			t.Errorf("%s: %d, want %d", tc.name, got.Value, tc.want)
+		}
 	}
-	if got := conValue(t, strings.Repeat("- ", 41)+"5"); got.Value != -5 {
-		t.Errorf("forty-one negations of 5: %d", got.Value)
+
+	for _, tc := range []struct {
+		name string
+		expr string
+		at   int // the byte of the expression the error blames
+		col  int // its column in the source line, from 1
+	}{
+		{"33 NOTs", not(33) + "5", 32, 39},
+		{"33 negations", neg(33) + "5", 64, 71},
+		{"a binary operator and 32 negations", "1 + " + neg(32) + "5", 66, 73},
+		{"32 negations, then a binary operator", neg(32) + "(1 + 2)", 67, 74},
+		{"33 NOTs in parentheses", nots(33), 64, 71},
+		{"33 negations, 13 in ROUND", neg(20) + "round(" + neg(13) + "5.0)", 70, 77},
+	} {
+		src := "CON\n  a = " + tc.expr + "\n"
+		_, err := Constants(lexSrc(src), symbols.NewTable(), FirstPass)
+		if err == nil || err.Msg != errtext.ExpressionTooComplex {
+			t.Errorf("%s: error %v, want %q", tc.name, err, errtext.ExpressionTooComplex)
+			continue
+		}
+		at := len("CON\n  a = ") + tc.at
+		if err.Start != at || err.End != at+1 {
+			t.Errorf("%s: blames %q at %d, want %q at %d", tc.name, src[err.Start:err.End], err.Start, src[at:at+1], at)
+		}
+		if err.Pos.Line != 2 || err.Pos.Col != tc.col {
+			t.Errorf("%s: at %d:%d, want 2:%d", tc.name, err.Pos.Line, err.Pos.Col, tc.col)
+		}
 	}
 }
 

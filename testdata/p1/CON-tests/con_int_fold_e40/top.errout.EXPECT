@@ -1,0 +1,4 @@
+top.spin(6:40) : error : Expression is too complex
+Line:
+  long !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!5
+Offending Item: !

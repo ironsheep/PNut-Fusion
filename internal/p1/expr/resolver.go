@@ -24,11 +24,19 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
 
-// maxPending is the most values an expression holds at once, while the
-// operands of its operators are read. An eleventh is an error. Operators wait
-// on a list that has no limit (OpenSpin d1991aa PropellerCompilerInternal.h:80
-// keeps 32, and writes past the end of them: ledger entry 40).
-const maxPending = 10
+// maxValues is the most values an expression holds at once, while the
+// operands of its operators are read. An eleventh is an error.
+const maxValues = 10
+
+// maxOperators is the most operators an expression holds at once, each waiting
+// for its operand to be read: a unary operator, and a binary one once its left
+// operand is read. Parentheses and the arguments of FLOAT, ROUND and TRUNC add
+// to the operators of the expression around them. The thirty-third is an error.
+// OpenSpin keeps them in an array of 32 (OpenSpin d1991aa
+// PropellerCompilerInternal.h:80, ExpressionResolver.cpp:135, 197) and writes
+// past its end for more, where Parallax's compiler refuses the expression; the
+// limit is that array's size.
+const maxOperators = 32
 
 // mode is the kind of the expression being resolved.
 type mode uint8
@@ -110,10 +118,14 @@ type Resolver struct {
 	mustResolve bool
 	operand     *Operand
 	undefined   bool
-	stack       [16]int32 // values, of which at most maxPending are in use
+	stack       [16]int32 // values, of which at most maxValues are in use
 	depth       int       // values in use
 	pending     []symbols.Operator
 	term        int32 // the constant just read
+	// tooComplex is set when an operator found maxOperators waiting. The
+	// error then stands at that operator: no element read after it replaces
+	// it or moves it.
+	tooComplex bool
 }
 
 // NewResolver returns a Resolver that reads f's tokens from cur and looks
@@ -144,6 +156,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	r.undefined = false
 	r.depth = 0
 	r.pending = r.pending[:0]
+	r.tooComplex = false
 	r.err = o.Pending
 	if r.syms.List().Refused() {
 		// The listing the symbols print into is full, which OpenSpin notes in
@@ -194,8 +207,13 @@ func (r *Resolver) next() (eof, ok bool) {
 
 // expect reads the next element, and sets the error unless it is a typ: one of
 // "(", ")", "]" and "#", the elements the resolver asks for. The error replaces
-// any set before, lexical or not (OpenSpin d1991aa Elementizer.cpp:563-593).
+// any set before, lexical or not (OpenSpin d1991aa Elementizer.cpp:563-593),
+// but for an expression refused for too many operators, which reads nothing
+// more.
 func (r *Resolver) expect(typ symbols.Type) bool {
+	if r.tooComplex {
+		return false
+	}
 	value := r.tok.Value
 	if _, ok := r.next(); !ok || r.tok.Type != typ {
 		switch typ {
@@ -275,7 +293,9 @@ func (r *Resolver) level(prec int) {
 			r.cur.Backup()
 			return
 		}
-		r.pending = append(r.pending, r.tok.Op)
+		if !r.pushOperator() {
+			return
+		}
 		op := r.at
 		r.level(prec - 1)
 		if r.err != "" {
@@ -322,7 +342,9 @@ func (r *Resolver) readTerm() {
 		}
 		prec := int(r.tok.Value)
 		op := r.at
-		r.pending = append(r.pending, r.tok.Op)
+		if !r.pushOperator() {
+			return
+		}
 		r.level(prec - 1)
 		if r.err != "" {
 			return
@@ -644,9 +666,24 @@ func (r *Resolver) previewOp() bool {
 	return true
 }
 
+// pushOperator puts the operator just read on the operators waiting for their
+// operands. When maxOperators already wait, the expression is too complex, and
+// the error blames the operator. An error the expression starts with
+// (Options.Pending) is kept instead, and still blames the expression's first
+// constant.
+func (r *Resolver) pushOperator() bool {
+	if len(r.pending) >= maxOperators && r.err == "" {
+		r.err = errtext.ExpressionTooComplex
+		r.tooComplex = true
+		return false
+	}
+	r.pending = append(r.pending, r.tok.Op)
+	return true
+}
+
 // push puts the constant just read on the stack.
 func (r *Resolver) push() {
-	if r.depth >= maxPending {
+	if r.depth >= maxValues {
 		r.err = errtext.ExpressionTooComplex
 		return
 	}
