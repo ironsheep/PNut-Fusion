@@ -1,9 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-CON, OneBit, 4640
-CON, ZeroBit, 8000
-PARAM, Start, Buff_Addr, 0, 0
-PARAM, Start, DCC_Pin, 0, 1
-PARAM, Start, Strobe_Pin, 0, 2
-PUB, Start, 0, 3
-PUB, Stop, 1, 0

@@ -1,5 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _CLKFREQ, 80000000
-CON, ReleaseDecay, 500
-PUB, Start, 0, 0
-PUB, State, 1, 0

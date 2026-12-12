@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"path"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -89,7 +90,9 @@ func (p *pipeline) sourcesDoc(l *layout, files []committed, counts map[string]in
 	w("- Reference: the goldens are captured from OpenSpin %s, `parallaxinc/OpenSpin` commit `%s`, built from\n", openSpinLevel, openSpinCommit)
 	w("  the sources whose digests `%s` pins.\n", openSpinPin)
 	w("- Every judgement below was made in a copy of the source on a case-sensitive file system, with the pinned\n")
-	w("  OpenSpin run from each top's own folder, and each top's read set traced with `strace -f -e trace=openat`.\n\n")
+	w("  OpenSpin run from each top's own folder, and each top's read set traced with `strace -f -e trace=openat`.\n")
+	w("- The tree holds the case folders `internal/tools/p1import/keep.txt` lists, each with the reason it is kept;\n")
+	w("  every other top of `All/` that would be a case, or a duplicate of one, is under \"Tops not kept\" below.\n\n")
 
 	okD, failD, okU, failU := p.caseCounts()
 	bytes := 0
@@ -106,7 +109,7 @@ func (p *pipeline) sourcesDoc(l *layout, files []committed, counts map[string]in
 	}
 	w("\n")
 
-	if err := p.writeLicenceDecisions(&b); err != nil {
+	if err := p.writeLicenceDecisions(&b, files); err != nil {
 		return "", err
 	}
 	p.writeShared(&b, l)
@@ -133,6 +136,23 @@ func (p *pipeline) sourcesDoc(l *layout, files []committed, counts map[string]in
 	}
 	w("\n")
 
+	w("## Tops not kept\n\n")
+	w("The import makes a case of every top it proves and folds the rest into them; the corpus keeps the case\n")
+	w("folders `keep.txt` lists. These tops are the cases of the other folders, and the duplicates folded into them.\n")
+	w("Their sources are not in the tree. A program comes back by adding its case folder to `keep.txt` and importing\n")
+	w("again.\n\n")
+	w("| Top | Case folder | Folded into |\n|---|---|---|\n")
+	for _, top := range p.t.tops {
+		if d := p.disp[top]; d.kind == dispNotKept {
+			into := ""
+			if d.detail != "" {
+				into = code(d.detail)
+			}
+			w("| %s | %s | %s |\n", code(top), code(d.class), into)
+		}
+	}
+	w("\n")
+
 	var refusedTops []string
 	for _, top := range p.t.tops {
 		if p.disp[top].kind == dispRefused {
@@ -154,7 +174,7 @@ func (p *pipeline) sourcesDoc(l *layout, files []committed, counts map[string]in
 
 // writeLicenceDecisions writes the excluded packages, the grant-less files,
 // the MCP2515 relicensing and the findings.
-func (p *pipeline) writeLicenceDecisions(b *strings.Builder) error {
+func (p *pipeline) writeLicenceDecisions(b *strings.Builder, files []committed) error {
 	w := func(format string, args ...any) { fmt.Fprintf(b, format, args...) }
 	w("## Licence decisions\n\n")
 	w("A file is committed only verbatim, with its author's licence. Packages whose terms forbid redistribution\n")
@@ -219,15 +239,82 @@ func (p *pipeline) writeLicenceDecisions(b *strings.Builder) error {
 		w(" The modes that print the header's documentation comment show the new text: %s.", strings.Join(changed, "; "))
 	}
 	w("\n\n")
-	w("### Findings about licence texts that stay in place\n\n")
+	var findings []string
 	for _, n := range licenceNotes {
-		w("- %s: %s\n", code(n.subject), n.note)
+		if holds(files, n.subject) {
+			findings = append(findings, fmt.Sprintf("- %s: %s\n", code(n.subject), n.note))
+		}
 	}
-	w("- Files under \"Distribute Freely Unmodified\", the 4D Systems \"Redistribution of unmodified code is permitted\",\n")
-	w("  and the `Basic_I2C_Driver` family's \"Permission is given to use this in any program for the Parallax\n")
-	w("  Propeller processor as long as this copyright notice is included\" are committed unmodified, with every notice\n")
-	w("  in place.\n\n")
+	if s := unmodifiedFinding(files); s != "" {
+		findings = append(findings, s)
+	}
+	if len(findings) > 0 {
+		w("### Findings about licence texts that stay in place\n\n")
+		for _, f := range findings {
+			w("%s", f)
+		}
+		w("\n")
+	}
 	return nil
+}
+
+// holds reports whether the tree holds subject: the file of that source path,
+// or a file of the package of that name.
+func holds(files []committed, subject string) bool {
+	for _, f := range files {
+		if f.src == subject || strings.HasPrefix(f.src, subject+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+// unmodifiedLicences are the licence texts that allow use or redistribution of
+// unmodified code; each is a class of licenceClasses and the phrase
+// SOURCES.md uses for it.
+var unmodifiedLicences = []struct {
+	class, phrase string
+	plural        bool
+}{
+	{`"Distribute Freely Unmodified"`, `files under "Distribute Freely Unmodified"`, true},
+	{"redistribution of unmodified code only (4D Systems)", `the 4D Systems "Redistribution of unmodified code is permitted"`, false},
+	{"Propeller-only permission", "the `Basic_I2C_Driver` family's \"Permission is given to use this in any program for the Parallax Propeller processor as long as this copyright notice is included\"", false},
+}
+
+// unmodifiedFinding returns the bullet that says which of the unmodified
+// licences the tree's files carry, or "" when it holds none.
+func unmodifiedFinding(files []committed) string {
+	present := map[string]bool{}
+	for _, f := range files {
+		if f.src == "" {
+			continue
+		}
+		for _, c := range licenceOf(f.src, f.data).classes {
+			present[c] = true
+		}
+	}
+	var phrases []string
+	plural := false
+	for _, u := range unmodifiedLicences {
+		if present[u.class] {
+			phrases = append(phrases, u.phrase)
+			plural = plural || u.plural
+		}
+	}
+	if len(phrases) == 0 {
+		return ""
+	}
+	list := phrases[0]
+	if last := len(phrases) - 1; last == 1 {
+		list += " and " + phrases[1]
+	} else if last > 1 {
+		list = strings.Join(phrases[:last], ", ") + ", and " + phrases[last]
+	}
+	verb := "is"
+	if plural || len(phrases) > 1 {
+		verb = "are"
+	}
+	return fmt.Sprintf("- %s%s %s committed unmodified, with every notice in place.\n", strings.ToUpper(list[:1]), list[1:], verb)
 }
 
 func quoteAll(names []string) []string {
@@ -260,8 +347,12 @@ func (p *pipeline) writeShared(b *strings.Builder, l *layout) {
 	w("`lib/` holds one copy of each file a program names that its own folder lacks and another package of the\n")
 	w("source has: the version most common in the source (by sha256 of every copy), ties broken by path order. When\n")
 	w("a top then failed for a reason the file's interface causes, the next version in frequency order was tried, and\n")
-	w("kept when no other top stopped compiling. A version that makes a top compile but would stop others goes to\n")
-	w("`lib2/`, which that top's runs search ahead of `lib/`. A version that reserves all rights is never chosen.\n")
+	w("kept when no other top stopped compiling.")
+	if slices.ContainsFunc(l.shared, func(sf *sharedFolder) bool { return sf.name == lib2Dir }) {
+		w(" A version that makes a top compile but would stop others goes to\n")
+		w("`lib2/`, which that top's runs search ahead of `lib/`.")
+	}
+	w(" A version that reserves all rights is never chosen.\n")
 	w("Each file is committed once, under its name in the package it was taken from; `lib/ALIASES` lists the other\n")
 	w("spellings programs ask for, which staging creates.\n\n")
 	for _, sf := range l.shared {

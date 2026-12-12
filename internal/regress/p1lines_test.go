@@ -214,7 +214,7 @@ func (lc p1LineCase) compile(t *testing.T) *program.Result {
 var p1LineCases = []p1LineCase{
 	{"DAT-PASM-tests", "dat_directives", "top.spin"},
 	{"PROGRAMS", "Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin", "txxdemo.spin"},
-	{"PROGRAMS", "GPS_Float_Lite_Demo", "GPS_Float_Lite_Demo.spin"},
+	{"PROGRAMS", "MethodPointer", "test.spin"},
 }
 
 // A child's lines are placed in its parent's table where its program is

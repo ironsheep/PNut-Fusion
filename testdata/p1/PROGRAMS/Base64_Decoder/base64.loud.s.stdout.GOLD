@@ -1,2 +1,0 @@
-PARAM, inplaceDecode, in_ptr, 0, 0
-PUB, inplaceDecode, 0, 1

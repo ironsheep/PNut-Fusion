@@ -1,9 +1,0 @@
-GPS_Float_Demo.spin
-|-FullDuplexSerialPlus.spin
-|-GPS_Float.spin
-  |-GPS_Str_NMEA.spin
-    |-FullDuplexSerialExtended.spin
-  |-Float32Full.spin
-    |-Float32A.spin
-|-FloatString.spin
-  |-FloatMath.spin

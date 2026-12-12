@@ -1,5 +1,0 @@
-PARAM, init, p, 0, 0
-PUB, init, 0, 1
-PUB, cleanup, 1, 0
-PUB, period, 2, 0
-PUB, freq, 3, 0

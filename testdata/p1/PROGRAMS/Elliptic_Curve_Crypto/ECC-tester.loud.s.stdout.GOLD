@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, propTX, 30
-CON, propRX, 31
-CON, baudrate, 115200
-CON, MAX_SIZE, 17
-PUB, Main, 0, 0

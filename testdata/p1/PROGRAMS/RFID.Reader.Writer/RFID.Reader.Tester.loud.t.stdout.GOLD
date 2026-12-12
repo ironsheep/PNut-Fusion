@@ -1,4 +1,0 @@
-RFID.Reader.Tester.spin
-|-FullDuplexSerial.spin
-|-RFID.Reader.Writer.Driver.spin
-  |-FullDuplexSerial.spin

@@ -1,4 +1,0 @@
-date_time_ts_demo.spin
-|-serial_terminal.spin
-  |-FullDuplexSerial.spin
-|-date_time_ts.spin

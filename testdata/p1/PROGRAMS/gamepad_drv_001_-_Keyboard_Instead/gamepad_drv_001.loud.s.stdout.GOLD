@@ -1,5 +1,0 @@
-PUB, start, 0, 0
-PUB, stop, 1, 0
-PUB, read, 2, 0
-PARAM, button, WhichOne, 3, 0
-PUB, button, 3, 1

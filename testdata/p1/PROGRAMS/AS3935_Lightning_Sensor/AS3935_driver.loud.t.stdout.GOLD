@@ -1,4 +1,0 @@
-AS3935_driver.spin
-|-Parallax Serial Terminal.spin
-|-AS3935.spin
-  |-SPI_Spin.spin

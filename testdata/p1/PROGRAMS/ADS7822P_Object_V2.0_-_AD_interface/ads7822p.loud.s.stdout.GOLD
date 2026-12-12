@@ -1,9 +1,0 @@
-PARAM, init, p, 0, 0
-PUB, init, 0, 1
-PUB, fain9, 1, 0
-PARAM, Start, aPtr, 2, 0
-PARAM, Start, pin, 2, 1
-PARAM, Start, wbits, 2, 2
-PUB, Start, 2, 3
-PUB, Stop, 3, 0
-PUB, ain12, 4, 0

@@ -1,6 +1,0 @@
-beau1button-demo_v1.2.spin
-|-soft_lcd4_ez.spin
-  |-Parallax Serial Terminal.spin
-|-Simple_Numbers.spin
-|-PropellerRTC_Emulator.spin
-|-beep.spin

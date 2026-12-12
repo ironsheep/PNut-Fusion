@@ -1,4 +1,0 @@
-PARAM, SubCipher, char, 0, 0
-PUB, SubCipher, 0, 1
-PARAM, Decode_Sub, char, 1, 0
-PUB, Decode_Sub, 1, 1

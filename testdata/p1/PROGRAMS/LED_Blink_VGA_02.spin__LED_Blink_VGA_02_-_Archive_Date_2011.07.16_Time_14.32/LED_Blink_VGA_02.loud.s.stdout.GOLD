@@ -1,9 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-CON, high, 1
-CON, low, 0
-CON, waitPeriod, 100000000
-CON, Cr, 13
-CON, output_pin, 0
-CON, dspPins, 16
-PUB, Go, 0, 0

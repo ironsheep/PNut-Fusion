@@ -20,6 +20,7 @@ type committed struct {
 	m        *p1corpus.Manifest
 	caseOf   map[string]string // folder in All/ -> case folder
 	dups     map[string]string // duplicate top -> the top it is folded into
+	notKept  map[string]string // top of a case folder the corpus does not keep -> that case folder
 	excluded map[string]string // top -> licence class
 	refused  map[string]bool
 	register map[string]string // top -> category
@@ -32,8 +33,8 @@ func loadCommitted(corpus string) (*committed, error) {
 	if err != nil {
 		return nil, err
 	}
-	c := &committed{m: m, caseOf: map[string]string{}, dups: map[string]string{}, excluded: map[string]string{},
-		refused: map[string]bool{}, register: map[string]string{}}
+	c := &committed{m: m, caseOf: map[string]string{}, dups: map[string]string{}, notKept: map[string]string{},
+		excluded: map[string]string{}, refused: map[string]bool{}, register: map[string]string{}}
 	sourcesFile := filepath.Join(corpus, "SOURCES.md")
 	sourcesBytes, err := os.ReadFile(sourcesFile)
 	if err != nil {
@@ -45,6 +46,9 @@ func loadCommitted(corpus string) (*committed, error) {
 	}
 	for _, row := range tableRows(sources, "## Duplicate tops") {
 		c.dups[codeText(row[0])] = codeText(row[1])
+	}
+	for _, row := range tableRows(sources, "## Tops not kept") {
+		c.notKept[codeText(row[0])] = codeText(row[1])
 	}
 	for _, row := range tableRows(sources, "### Tops left out by the licence rule") {
 		c.excluded[codeText(row[0])] = strings.TrimSpace(row[1])
@@ -66,9 +70,9 @@ func loadCommitted(corpus string) (*committed, error) {
 	for _, row := range tableRows(string(registerBytes), "| Top |") {
 		c.register[codeText(row[0])] = strings.TrimSpace(row[1])
 	}
-	if len(c.caseOf) == 0 || len(c.dups) == 0 || len(c.excluded) == 0 || len(c.refused) == 0 || len(c.register) == 0 {
-		return nil, fmt.Errorf("%s or NONCOMPILING.md lacks a table the generation reads: %d case folders, %d duplicates, %d exclusions, %d refused, %d register rows",
-			sourcesFile, len(c.caseOf), len(c.dups), len(c.excluded), len(c.refused), len(c.register))
+	if len(c.caseOf) == 0 || len(c.dups) == 0 || len(c.notKept) == 0 || len(c.excluded) == 0 || len(c.refused) == 0 || len(c.register) == 0 {
+		return nil, fmt.Errorf("%s or NONCOMPILING.md lacks a table the generation reads: %d case folders, %d duplicates, %d not kept, %d exclusions, %d refused, %d register rows",
+			sourcesFile, len(c.caseOf), len(c.dups), len(c.notKept), len(c.excluded), len(c.refused), len(c.register))
 	}
 	return c, nil
 }
@@ -118,6 +122,8 @@ func (c *committed) whyGone(rep string) string {
 	switch into, dup := c.dups[rep]; {
 	case dup:
 		return "a duplicate top, folded into " + into
+	case c.notKept[rep] != "":
+		return "not kept: a top of the case folder " + c.notKept[rep] + ", which the corpus does not keep"
 	case c.excluded[rep] != "":
 		return "left out by the licence rule (" + c.excluded[rep] + ")"
 	case c.refused[rep]:

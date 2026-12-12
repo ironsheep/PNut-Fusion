@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, pingA, 9
-CON, pingB, 8
-CON, updaterate, 8
-CON, a, 0
-CON, b, 1
-PUB, Init, 0, 0
-PUB, Main, 1, 0

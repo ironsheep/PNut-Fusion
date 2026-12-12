@@ -1,8 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, playRate, 21
-CON, rightPin, 10
-CON, leftPin, 11
-PUB, Main, 0, 0
-PARAM, note2freq, note, 1, 0
-PUB, note2freq, 1, 1

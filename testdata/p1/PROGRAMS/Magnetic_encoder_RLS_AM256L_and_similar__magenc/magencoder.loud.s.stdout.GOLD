@@ -1,4 +1,0 @@
-PARAM, Start, clock_pin, 0, 0
-PARAM, Start, data_pin, 0, 1
-PUB, Start, 0, 2
-PUB, readpos, 1, 0

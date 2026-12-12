@@ -1,8 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-CON, IRTX_pin, 1
-CON, IRRX_pin, 7
-CON, IRmodulation, 37500
-CON, Threshold1, 5000
-CON, Threshold2, 10000
-PUB, CodeTest, 0, 0

@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, RFID_TX, 9
-CON, RFID_RX, 10
-PUB, TEST_THIS, 0, 0
-PARAM, GetHostDecimal, Delimiter, 1, 0
-PUB, GetHostDecimal, 1, 1
-PARAM, GetHostHex, Delimiter, 2, 0
-PUB, GetHostHex, 2, 1

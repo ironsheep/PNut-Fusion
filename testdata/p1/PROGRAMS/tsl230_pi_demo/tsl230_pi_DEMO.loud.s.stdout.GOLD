@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _XinFREQ, 5000000
-CON, inpin, 2
-CON, ctrlpinbase, 0
-CON, samplefreq, 40
-CON, autoscale, -1
-PUB, Go, 0, 0

@@ -1,5 +1,0 @@
-CON, _clkmode, 520
-CON, _xinfreq, 10000000
-CON, CR, 13
-CON, CLS, 0
-PUB, StartResetIndicator, 0, 0

@@ -1,7 +1,0 @@
-OW-SearchDemo.spin
-|-vga_text.spin
-  |-vga.spin
-|-OneWire.spin
-|-FloatString.spin
-  |-FloatMath.spin
-|-FloatMath.spin

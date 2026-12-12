@@ -1,5 +1,0 @@
-PARAM, start, dutyAddr, 0, 0
-PARAM, start, pinAddr, 0, 1
-PARAM, start, freqAddr, 0, 2
-PUB, start, 0, 3
-PUB, stop, 1, 0

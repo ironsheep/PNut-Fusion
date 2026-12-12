@@ -61,7 +61,7 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 1 | `-u` rejects a valid program that depends only on OBJ order | DEFECT | yes | |
 | 2 | `-t` `-s` `-f` exit 1, `-f` never lists | DEFECT | | |
 | 3 | `-u` rejects `obj#CONST` of a removed child | DEFECT | yes | |
-| 4 | `-u` string scan reads string bytes as calls | DEFECT, UB | yes | `UNUSED/um_string_call`, `UNUSED/u_string_callbytes_ctl_6`, `PROGRAMS/RFID.Reader.Writer` (RFID.Reader.Tester.spin, `quiet unused` and `unused listing`), `PROGRAMS/USB_and_Bluetooth_Host_Stack` (test-ft232-loopback.spin, `quiet unused` and `unused listing`) |
+| 4 | `-u` string scan reads string bytes as calls | DEFECT, UB | yes | `UNUSED/um_string_call`, `UNUSED/u_string_callbytes_ctl_6` |
 | 5 | `-u` merges two files with identical images | DEFECT | yes | |
 | 6 | `-u` object-name index drift | DEFECT, UB | yes | `UNUSED/um_name_lead` |
 | 7 | `-u` crash for a child 32 KiB or more away | DEFECT, UB | yes | `UNUSED/um_short_offset` (top.spin) |
@@ -84,7 +84,7 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 24 | a float literal beyond 3.4e38 is accepted | DEFECT, UB (formal) | | `CON/con_float_fold_e24`, `CON/float_double_normal_e24`, `CON/numbers_lists_e24` |
 | 25 | constant divide by zero | DEFECT, UB | | `CON/con_int_fold_e25`, `CON/div_zero` |
 | 26 | constant `**` loses its carry | DEFECT | | |
-| 27 | constant shift and rotate counts of 32 or more | DEFECT, UB | | `CON/con_int_fold_e27`, `CON/rotate_ops_e27`; in `PROGRAMS`, every run (`quiet`, `quiet unused`, `unused listing`, `listing`, `doc listing`, `tree`, `symbols`) of antbot_nosic_networking.spin, antbot_sebels.spin and propcamera_module_preproc_antbotlayout_pcb.spin in `PROGRAMS/NOSIC`, and of propcamera_module_preproc_antbotlayout_pcb.spin in `PROGRAMS/c3088_cmucam_ASCII_camera_driver` (28 runs) |
+| 27 | constant shift and rotate counts of 32 or more | DEFECT, UB | | `CON/con_int_fold_e27`, `CON/rotate_ops_e27` |
 | 28 | float-to-integer out of range, sign of NaN | DEFECT, UB | | `CON/con_float_fold_e28` |
 | 29 | plain `char` signedness | DEFECT (implementation-defined) | | `PREPROC/directive_line1` (top.spin `symbols`), `PREPROC/first_line_directive`, `PREPROC/latin1_first_byte`, `PREPROC/utf16_odd`, `CLI/enc_utf16_be`, `CLI/enc_utf8_bom`, `CLI/enc_utf8_long`, `CLI/enc_utf8_trunc` (control.spin), `DAT-PASM/high_bytes_in_string` (`listing`), `EXCEPT/high_byte_in_code` |
 | 30 | the `%2` message | DEFECT | | |
@@ -111,8 +111,9 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 51 | `round` of a negative value adds a half and truncates toward zero | NEW | | |
 | 52 | a literal below the smallest normal float rounds to nearest | NEW | | |
 
-The 71 `no-golden` markers of the focused areas and `PROGRAMS` use entries 4, 6, 7, 9, 18, 19, 20, 24, 25, 27, 28, 29,
-33, 35, 39 and 40: 6, 1, 1, 1, 5, 3, 3, 3, 2, 30, 1, 10, 1, 1, 2 and 1 of them, in that order.
+The 39 `no-golden` markers of the corpus use entries 4, 6, 7, 9, 18, 19, 20, 24, 25, 27, 28, 29,
+33, 35, 39 and 40: 2, 1, 1, 1, 5, 3, 3, 3, 2, 2, 1, 10, 1, 1, 2 and 1 of them, in that order. All are in the focused
+areas: no run of `PROGRAMS` carries one.
 
 ---
 
@@ -171,13 +172,12 @@ path under the working folder relative to it, with `/` between its parts, so the
 every folder the program is compiled in.
 **Authority.** OpenSpin's own code (the loop exists and is unreachable only because of the early return) and its usage
 text. Whether the Propeller Tool exits 0 here is unsettled until checked against a Parallax compiler.
-**Runs and expected files.** 3,756 runs carry `corrects=2`, each held to an exit file holding `0`:
+**Runs and expected files.** 161 runs carry `corrects=2`, each held to an exit file holding `0`:
 - in `PROGRAMS`, the `tree` and `symbols` runs of each top whose default compile writes an image (its binary golden,
-  or its binary expected file, exists): 3,746 runs of 1,873 tops and include sets, made by rule (class R) from the
-  goldens alone; the 28 tops whose default compile fails keep exit 1. Six of the runs are the `tree` and `symbols`
-  runs of the camera tops of entry 27 (`corrects=2,27`), whose exit files held entry 27's pinned exit 1 and now hold
-  0. The rule and the method are in `PROGRAMS/EXPECT-PROVENANCE.md`; `internal/tools/p1import` marks the same runs by
-  the same rule from the compiles it runs.
+  or its binary expected file, exists): 150 runs of 75 tops and include sets, made by rule (class R) from the
+  goldens alone; the 2 tops whose default compile fails keep exit 1. The rule and the method are in
+  `PROGRAMS/EXPECT-PROVENANCE.md`; `internal/tools/p1import` marks the same runs by the same rule from the compiles it
+  runs.
 - in the focused areas, written by hand (class H) where a golden shows the compile succeeds: `CLI/basic` `[tree]`,
   `[files]`, `[symbols]`; `CLI/defines` `[raw: -DFOO -D BAR -s top.spin]` and `[raw: -DFOO=5 -s top.spin]` (the other
   two raw runs end in an error, and keep exit 1); `CLI/top_in_subdir` `[sub/top.spin tree]`; `OBJ/nest_ok` `[tree]`;
@@ -198,19 +198,16 @@ working folder.
 **Defect.** When a child's OBJ line names it with `.spin` (`l : "leaf.spin"`) and `-u` removes the child (no live
 method), a parent that still reads `l#K` fails with `Expected a constant name`.
 **Reproduced** (`UNUSED/u_const_suffix_fail`): `openspin -u -q top.spin` rc 1, `mid.spin(8:16) : error : Expected a
-constant name`, Offending Item `K`. Two corpus programs fail the same way: `PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN1`
-(`JET_v01.spin quiet unused`, `JET_v01.spin(16:18)`) and `PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2`
-(`JET_v02.spin(14:18)`).
+constant name`, Offending Item `K`. Two corpus programs fail the same way: `PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2`
+(`JET_v02.spin quiet unused`, `JET_v02.spin(14:18)`) and `PROGRAMS/LR3_DriverDemo_1` (`LR3DriverDemo_1_1.spin quiet
+unused`, `Servo32v7.spin(113:62)`, the shared `lib/Servo32v7.spin`, whose UTF-16 text names `Servo32_Ramp_v2.spin`).
+The import of 2026-12-08, which held every program of the OBEX, showed the defect in four more.
 **Controls.** The same sources without `-u` (a run by hand over the case files): rc 0, 76-byte image;
 `UNUSED/u_const_suffix_ctl_kept` (`setit` also calls `l.run`, so the child stays) rc 0;
-`UNUSED/u_const_suffix_ctl_nosuffix` (`l : "leaf"`) rc 0; `PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN1`
-`JET_v01.spin quiet` rc 0.
+`UNUSED/u_const_suffix_ctl_nosuffix` (`l : "leaf"`) rc 0.
 **Goldens** (all `-u`-only): `u_const_suffix_fail/top.u.errout.GOLD`; the `PROGRAMS` tops' `.u.errout.GOLD` files
-(`JET_v01.u.errout.GOLD`, `JET_v02.u.errout.GOLD`, `Continuous Rotation Servo Position Reader v1.0.u.errout.GOLD`,
-`LR3DriverDemo_1.u.I=..%2Flib.errout.GOLD`, `LR3DriverDemo_1_1.u.I=..%2Flib.errout.GOLD`), and
-`WALTR_r01.u.I=..%2Flib.errout.GOLD` in `PROGRAMS/WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` (`Servo32v7.spin(113:62)`,
-whose UTF-16 text names `Servo32_Ramp_v2.spin`, as the shared `lib/Servo32v7.spin` of the two LR3 tops does): 7 corpus
-cases. Control goldens: `u_const_suffix_ctl_kept/top.u.binary.GOLD`, `u_const_suffix_ctl_nosuffix/top.u.binary.GOLD`.
+(`JET_v02.u.errout.GOLD`, `LR3DriverDemo_1_1.u.I=..%2Flib.errout.GOLD`): 3 corpus cases. Control goldens:
+`u_const_suffix_ctl_kept/top.u.binary.GOLD`, `u_const_suffix_ctl_nosuffix/top.u.binary.GOLD`.
 **Corrected behaviour.** `-u` accepts the program; a constant reference never needs the child's code. A child is found
 by its file's name with or without the `.spin` its OBJ line gives, so the program compiles under `-u` to what it
 compiles to when the OBJ line leaves `.spin` off; the removal block names the child as its OBJ line spells it.
@@ -218,25 +215,21 @@ compiles to when the OBJ line leaves `.spin` off; the removal block names the ch
 of the OBJ lines does not matter. The pinned binary compiles each program under `-u` once the OBJ line leaves `.spin`
 off, which changes no byte of the image: the plain image of each variant below is its case's binary golden, byte for
 byte.
-**Runs and expected files.** 13 runs carry `corrects=3`: `u_const_suffix_fail` `[top.spin unused quiet]`, and the
-`quiet unused` and `unused listing` runs of the six `PROGRAMS` tops above (JET_v01.spin, JET_v02.spin, Continuous
-Rotation Servo Position Reader v1.0.spin, LR3DriverDemo_1.spin, LR3DriverDemo_1_1.spin, WALTR_r01.spin). The error
-golden of each quiet run has an `.EXPECT-ABSENT` file. `u_const_suffix_fail/top.u.binary.EXPECT` is
+**Runs and expected files.** 5 runs carry `corrects=3`: `u_const_suffix_fail` `[top.spin unused quiet]`, and the
+`quiet unused` and `unused listing` runs of the two `PROGRAMS` tops above (JET_v02.spin, LR3DriverDemo_1_1.spin). The
+error golden of each quiet run has an `.EXPECT-ABSENT` file. `u_const_suffix_fail/top.u.binary.EXPECT` is
 `u_const_suffix_ctl_nosuffix/top.u.binary.GOLD`, whole: the two cases differ only in `mid.spin`'s OBJ line,
 `l : "leaf.spin"` against `l : "leaf"` (class V, the control being the variant). The `PROGRAMS` files (class V) are the
 pinned binary's output for the case with these OBJ lines written without `.spin`, each in its file's own encoding:
 
 ```
-JET_v01.spin        tv    : "JET_v01_composite"   gfx   : "JET_v01_rendering"
 JET_v02.spin        tv    : "JET_v02_composite"   gfx   : "JET_v02_rendering"
-Servo32v9.spin      SERVO : "Servo32_Ramp_v2"     (Continuous Rotation Servo Position Reader v1.0)
-lib/Servo32v7.spin  SERVO : "Servo32_Ramp_v2"     (LR3DriverDemo_1, LR3DriverDemo_1_1)
-Servo32v7.spin      SERVO : "Servo32_Ramp_v2"     (WALTR_r01, its case's own copy)
+lib/Servo32v7.spin  SERVO : "Servo32_Ramp_v2"     (LR3DriverDemo_1_1)
 ```
 
 The binary and exit files are the variant's, and the removal block (`<top>.u.removed.EXPECT`) is the variant's with
-the one removed object that the case's OBJ line spells with `.spin` written back with it: `JET_v01_rendering.spin`,
-`JET_v02_rendering.spin`. The derivation is in `UNUSED-tests/EXPECT-PROVENANCE.md` and
+the one removed object that the case's OBJ line spells with `.spin` written back with it: `JET_v02_rendering.spin`.
+The derivation is in `UNUSED-tests/EXPECT-PROVENANCE.md` and
 `PROGRAMS/EXPECT-PROVENANCE.md`; `internal/tools/p1import` marks the `PROGRAMS` runs (`markedTops`).
 **PNut-Fusion's behaviour, as built.** `internal/p1/unused` (`removal.drop`) looks a removed child's interface up by
 its file's name with `.spin` taken off, as it is recorded. The unit tests `TestCorrectedPrograms`
@@ -251,15 +244,14 @@ pubnum=1`; the range guard passes, entry 0 is a method slot, `GetObject` returns
 (`UnusedMethodUtils.cpp:631`, `:919`, `:934`).
 **Reproduced** (`UNUSED/um_string_call`, `openspin -u -v top.spin`): rc 139 on the pinned binary. Sanitizer build: SEGV
 in `MarkCalls`. `UNUSED/u_string_callbytes_ctl_6` (`-u -q`): rc 0, a 56-byte image on the pinned binary, but the
-sanitizer build reports `heap-buffer-overflow`, READ of 4 bytes, `UnusedMethodUtils.cpp:919`. Four `PROGRAMS` runs
-(the `quiet unused` and `unused listing` runs of RFID.Reader.Tester.spin in `PROGRAMS/RFID.Reader.Writer` and of
-test-ft232-loopback.spin in `PROGRAMS/USB_and_Bluetooth_Host_Stack`) have the same host-varying finding.
+sanitizer build reports `heap-buffer-overflow`, READ of 4 bytes, `UnusedMethodUtils.cpp:919`. The import of
+2026-12-08, which held every program of the OBEX, showed the same host-varying finding in four runs of two programs
+(the `quiet unused` and `unused listing` run of each top); the corpus keeps neither.
 **Controls.** `um_string_call` `ctl.spin` (`string(1, 1, 1)`): `-u -v` completes, removes `ctl.spare`;
 `UNUSED/u_string_callbytes_ctl_123` (`-u -q`): rc 0, 56-byte image, sanitizer clean.
 **Goldens.** Defect legs: none (`no-golden=4`: `um_string_call` top.spin `unused listing`,
-`u_string_callbytes_ctl_6` top.spin `unused quiet`, and the four `PROGRAMS` runs above); `p1gold` captures no golden
-for a no-golden leg. Control goldens: `um_string_call/ctl.loud.u.v.{binary,exit,stdout}.GOLD`,
-`u_string_callbytes_ctl_123/top.u.binary.GOLD`.
+`u_string_callbytes_ctl_6` top.spin `unused quiet`); `p1gold` captures no golden for a no-golden leg. Control goldens:
+`um_string_call/ctl.loud.u.v.{binary,exit,stdout}.GOLD`, `u_string_callbytes_ctl_123/top.u.binary.GOLD`.
 **Corrected behaviour.** No crash and no out-of-bounds read: the scan of a method stops where its code ends and its
 strings begin, so a string constant never marks a call. The result is what the pinned binary gives for the same
 program with string bytes that read as no call.
@@ -287,9 +279,7 @@ PUB main | s
   repeat
 ```
 
-The four `PROGRAMS` runs keep `no-golden=4` with no expected file and are not compared: their strings hold no byte
-that reads as a call by itself (OpenSpin's scan reads them out of step), and no variant whose strings read as no call
-has been made for them yet. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
+Both are recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
 **PNut-Fusion's behaviour, as built.** `internal/p1/compile` records where each method's code ends (`Method.CodeEnd`),
 and `internal/p1/unused` (`usage.scanMethods`) scans each method only up to it. The unit test `TestCorrectedPrograms`
 (`um_string_call`, `u_string_callbytes_ctl_6`) holds it to the expected files.
@@ -608,13 +598,14 @@ character, so the name is intended).
 blanks and tabs after the colon skipped, then its letters, digits and `_`; the second section's underline is as wide as
 the line, name included.
 **Authority.** The code obviously intends to print the name.
-**Runs and expected files.** 705 legs carry `corrects=15`, each documentation run's stdout, or errout, held to an
+**Runs and expected files.** 49 legs carry `corrects=15`, each documentation run's stdout, or errout, held to an
 expected file made by rule (class R): `CLI/basic`, `doc_comments`, `doc_mode_nodoc`, `doc_mode_full` `[doc listing]`;
-the 698 PROGRAMS `doc listing` runs whose documentation lists a PUB method with a named result, three of them also correcting entry 46
-and the two camera tops entry 27 (`corrects=15,27`, beside `no-golden=27`); and `CLI/doc_full_1993`, `doc_full_2004`
-and `doc_full_2091` `[quiet doc]`, whose 2,000,000-byte documentation the names fill at a different write, each held to
-another doc_full case's golden. The rule, the method and the derivations are in `CLI-tests/` and
-`PROGRAMS/EXPECT-PROVENANCE.md`; the PROGRAMS tops are listed in `internal/tools/p1import/doc_corrections.txt`.
+the 42 PROGRAMS `doc listing` runs whose documentation lists a PUB method with a named result, one of them also
+correcting entry 46; and `CLI/doc_full_1993`, `doc_full_2004` and `doc_full_2091` `[quiet doc]`, whose 2,000,000-byte
+documentation the names fill at a different write, each held to another doc_full case's golden. The rule, the method and
+the derivations are in `CLI-tests/` and `PROGRAMS/EXPECT-PROVENANCE.md`; `internal/tools/p1import/doc_corrections.txt`
+lists the tops of the whole import, and the corpus keeps these. The import of 2026-12-08 showed the defect in 656 more
+`doc listing` runs.
 **PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`docPass.declaration`) writes the result's name and counts
 it in the underline's width. The unit tests `TestDocumentationWritesResultNames`, `TestReportMatchesGolden` and
 `TestDocumentationTooLarge` (`internal/p1/program`) hold it, the last two to the expected files of `CLI/basic` and the
@@ -919,24 +910,22 @@ PNut-Fusion gives the high word of the signed product, as Parallax's compiler do
 **Reproduced** (`CON/con_int_fold_e27`): `1 << 32` = 1, `1 << 33` = 2, `1 << 255` = `$80000000`, `$80000000 >> 32` =
 `$80000000`, `$80000000 ~> 40` = `$FF800000` on this host (the count taken mod 32). `CON/rotate_ops_e27`: `1 <- 32` =
 1, `1 <- 33` = 2, `$F0 -> 256` = `$F0`, `$F0 -> 36` = `$0F`. Sanitizer build: `shift exponent 32 is too large` at
-`ExpressionResolver.cpp:648:29`, `:644:43`, `:738:29`, `Utilities.cpp:828:39`. Twenty-eight `PROGRAMS` runs carry the
-marker for the same reason: a program of the four tops listed in the table folds such a shift in its constants.
+`ExpressionResolver.cpp:648:29`, `:644:43`, `:738:29`, `Utilities.cpp:828:39`. The import of 2026-12-08, which held
+every program of the OBEX, showed it in 28 runs of four programs, whose constants fold such a shift; the corpus keeps
+none of them.
 **Controls.** `CON/rotate_ops` (in-range rotates: `$C0000000`, `$23456781`), and `CON/con_ctl` (`1 << 31`,
 `1 << 1`, `$80000000 ~> 8`, `$12345678 -> 4`); sanitizer clean on `rotate_ops`.
-**Goldens.** Defect: none (`no-golden=27`: `con_int_fold_e27`, `rotate_ops_e27`, and the 28 `PROGRAMS` runs named in
-the table). Control: `rotate_ops/top.loud.v.{binary,exit,stdout}.GOLD`, `con_ctl/top.v.binary.GOLD`.
+**Goldens.** Defect: none (`no-golden=27`: `con_int_fold_e27`, `rotate_ops_e27`). Control:
+`rotate_ops/top.loud.v.{binary,exit,stdout}.GOLD`, `con_ctl/top.v.binary.GOLD`.
 **Corrected behaviour (decided).** Counts are taken mod 32, the P1 hardware's. The values above are those, so the
 pinned build agrees with the corrected behaviour on this host; other hosts need not.
 **Authority.** Parallax's Propeller Tool v2.9.3 on the source of `con_int_fold_e27` (`dist/WIndows-Runs-batch-002`,
 `01-e27-shift-counts`): its image is byte for byte the pinned binary's for the same source, so mod 32 is also
 Parallax's.
-**Runs and expected files.** All 30 legs carry `corrects=27` beside `no-golden=27`. `con_int_fold_e27` `[quiet]`:
-`top.binary.EXPECT`, Parallax's image whole (class P). `rotate_ops_e27` `[listing]` and the 28 `PROGRAMS` runs: the
-pinned binary's own output (class C), captured by `p1gold` as for any golden, with the sanitizer scan given the
-pinned build itself, so the host-varying finding this entry names does not stop the capture. They are recorded in
-`CON-tests/EXPECT-PROVENANCE.md` and `PROGRAMS/EXPECT-PROVENANCE.md`. The `tree` and `symbols` runs of the three
-camera tops that compile also correct entry 2 (`corrects=2,27`): their exit files hold `0`, not the pinned exit 1.
-antbot_nosic_networking.spin does not compile, so its two keep exit 1.
+**Runs and expected files.** Both legs carry `corrects=27` beside `no-golden=27`. `con_int_fold_e27` `[quiet]`:
+`top.binary.EXPECT`, Parallax's image whole (class P). `rotate_ops_e27` `[listing]`: the pinned binary's own output
+(class C), captured by `p1gold` as for any golden, with the sanitizer scan given the pinned build itself, so the
+host-varying finding this entry names does not stop the capture. They are recorded in `CON-tests/EXPECT-PROVENANCE.md`.
 **PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`shiftCount`) takes every shift, rotate and `|<` count mod
 32; the unit tests `TestShiftCount` and `TestShiftsBeyondWord` hold the values above on any host.
 **Difference for users.** OpenSpin's constant shifts and rotates by 32 or more depend on the host compiler;
@@ -1459,15 +1448,17 @@ Addressng application to see the last 32 ack/naks returned in a multi-write oper
 tail of the child's. **Control** (`i2cObject.spin doc listing`): the child alone prints the whole line (`-> Implemented
 to allow the calling application to see the last 32 ack/naks returned in a multi-write operation.`).
 **Goldens.** `TPA81Object.loud.d.v.{binary,exit,stdout}.GOLD` (defect, line 298); `i2cObject.loud.d.v.stdout.GOLD`
-(control, line 210). A scan finds 65 doc runs in the corpus whose last doc character is not a CR.
+(control, line 210). A scan of the import of 2026-12-08, which held every program of the OBEX, found 65 doc runs whose
+last doc character is not a CR.
 **Corrected behaviour.** Print exactly `doc_length` bytes.
 **Authority.** `doc_length` is the length OpenSpin records for the object's text; the control prints the child's text in
 its own place.
-**Runs and expected files.** Twelve PROGRAMS `doc listing` legs carry `corrects=46`, three of them `corrects=15,46`
-(`TPA81Object`, `TMS9918`, `gamepad_drv_001`); the rest of the scan's 65 runs print no foreign tail, as the whole
-corpus run on the corrected compiler shows. Each stdout is held to an expected file made by rule (class R,
-`PROGRAMS/EXPECT-PROVENANCE.md`): where the top's last doc comment ends without a line end, the stdout's last line is cut
-just after that comment's last line of text. The tops are listed in `internal/tools/p1import/doc_corrections.txt`.
+**Runs and expected files.** One PROGRAMS `doc listing` leg carries `corrects=15,46` (`TPA81Object`); the import
+showed the defect in 11 more `doc listing` runs, which the corpus does not keep, and the rest of the scan's 65 runs print
+no foreign tail, as the whole import run on the corrected compiler showed. The stdout is held to an expected file made by
+rule (class R, `PROGRAMS/EXPECT-PROVENANCE.md`): where the top's last doc comment ends without a line end, the stdout's
+last line is cut just after that comment's last line of text. `internal/tools/p1import/doc_corrections.txt` lists the
+tops of the whole import.
 **PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`Object.Document`) gives each object a documentation
 buffer of its own, and `internal/p1/listing` (`Buffer.Lines`) reads only the bytes written. The unit tests
 `TestDocumentationHoldsOnlyItsObject` (`internal/p1/program`) and `TestLines` (`internal/p1/listing`) hold it.

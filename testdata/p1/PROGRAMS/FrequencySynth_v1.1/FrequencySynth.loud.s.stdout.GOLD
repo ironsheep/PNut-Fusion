@@ -1,5 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-CON, Pin, 0
-CON, Frequency, 40000
-PUB, CTR_Demo, 0, 0

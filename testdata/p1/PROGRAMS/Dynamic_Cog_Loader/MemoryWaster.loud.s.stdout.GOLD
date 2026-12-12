@@ -1,6 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, RxPin, -2147483648
-CON, TxPin, 1073741824
-CON, BaudRate, 19200
-PUB, Init, 0, 0

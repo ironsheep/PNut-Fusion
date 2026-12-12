@@ -1,6 +1,0 @@
-Compiling...
-HowToSlavePropellerClocksAt5Mhz.spin
-HowToSlavePropellerClocksAt5Mhz.spin(47:3) : error : Expected a unique constant name or "#"
-Line:
-  _clkmode      = XINPUT + PLL16x
-Offending Item: _clkmode

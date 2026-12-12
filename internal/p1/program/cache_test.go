@@ -147,7 +147,7 @@ func coldAndWarm(t *testing.T, dir, top string, cfg Config) (hits int) {
 
 // cachedPrograms are programs of the corpus whose top object has children:
 // programs of PROGRAMS, the focused cases of the object tree, a child that
-// reads FILE data (eadog128l_demov2), objects that share a child, a define
+// reads FILE data (ExampleSidDumpPlay), objects that share a child, a define
 // handed from one object to the next, a brace comment that is not, and objects nested
 // as deep as a program may.
 var cachedPrograms = []struct {
@@ -156,11 +156,10 @@ var cachedPrograms = []struct {
 	golden   string
 }{
 	{dir: "PROGRAMS/FemtoBasic", top: "FemtoBasic.spin", golden: "FemtoBasic.binary.GOLD"},
-	{dir: "PROGRAMS/HM55B_Compass_Module_TV_and_Serial_DEMO", top: "HM55B Compass Module_Serial Demo_V1.1.spin",
-		golden: "HM55B Compass Module_Serial Demo_V1.1.binary.GOLD"},
+	{dir: "PROGRAMS/Eight_Talking_Cogs", top: "Eight Talking Cogs.spin", golden: "Eight Talking Cogs.binary.GOLD"},
 	{dir: "PROGRAMS/Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin", top: "txxdemo.spin", golden: "txxdemo.binary.GOLD"},
-	{dir: "PROGRAMS/EADog128L_driver_and_spin_demo__eadogv2", top: "eadog128l_demov2.spin",
-		golden: "eadog128l_demov2.binary.GOLD"},
+	{dir: "PROGRAMS/SIDcog_v1.3__ExampleSidDumpPlay", top: "ExampleSidDumpPlay.spin",
+		golden: "ExampleSidDumpPlay.binary.GOLD"},
 	{dir: "PROGRAMS/GPS_SD_Card_TV_Demo.spin", top: "GPS_SD_Card_TV_Demo.spin", includes: []string{"../lib"},
 		golden: "GPS_SD_Card_TV_Demo.I=..%2Flib.binary.GOLD"},
 	{dir: "OBJ-tests/define_scope"},

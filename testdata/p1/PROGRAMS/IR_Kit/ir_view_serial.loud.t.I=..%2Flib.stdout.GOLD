@@ -1,3 +1,0 @@
-ir_view_serial.spin
-|-serial_terminal.spin
-  |-FullDuplexSerial.spin

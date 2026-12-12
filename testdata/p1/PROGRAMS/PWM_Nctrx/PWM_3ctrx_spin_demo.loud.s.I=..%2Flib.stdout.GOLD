@@ -1,7 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-PUB, PwmDemo, 0, 0
-PARAM, PWMctrx3, pin, 1, 0
-PARAM, PWMctrx3, frequency, 1, 1
-PARAM, PWMctrx3, percent, 1, 2
-PUB, PWMctrx3, 1, 3

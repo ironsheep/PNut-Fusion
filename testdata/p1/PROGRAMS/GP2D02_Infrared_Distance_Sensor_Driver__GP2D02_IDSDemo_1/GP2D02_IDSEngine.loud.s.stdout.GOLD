@@ -1,6 +1,0 @@
-PARAM, readDistanceLinear, VINPinNumber, 0, 0
-PARAM, readDistanceLinear, VOUTPinNumber, 0, 1
-PUB, readDistanceLinear, 0, 2
-PARAM, readDistanceRaw, VINPinNumber, 1, 0
-PARAM, readDistanceRaw, VOUTPinNumber, 1, 1
-PUB, readDistanceRaw, 1, 2

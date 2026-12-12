@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, SCL, 28
-CON, SDA, 29
-CON, ACC_SENS, 0
-CON, GYRO_SENS, 0
-PUB, demo, 0, 0

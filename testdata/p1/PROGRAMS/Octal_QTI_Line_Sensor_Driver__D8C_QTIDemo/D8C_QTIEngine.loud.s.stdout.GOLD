@@ -1,7 +1,0 @@
-PARAM, readSensorScaled, number, 0, 0
-PUB, readSensorScaled, 0, 1
-PARAM, readSensorRaw, number, 1, 0
-PUB, readSensorRaw, 1, 1
-PARAM, QTIEngineStart, pinGroup, 2, 0
-PUB, QTIEngineStart, 2, 1
-PUB, QTIEngineStop, 3, 0

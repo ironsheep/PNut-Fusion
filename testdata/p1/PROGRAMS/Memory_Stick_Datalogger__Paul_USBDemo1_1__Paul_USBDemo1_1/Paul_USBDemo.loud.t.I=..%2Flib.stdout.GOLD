@@ -1,4 +1,0 @@
-Paul_USBDemo.spin
-|-Paul_USBdrive.spin
-  |-FullDuplexSerial.spin
-  |-Paul_StandardLibrary.spin

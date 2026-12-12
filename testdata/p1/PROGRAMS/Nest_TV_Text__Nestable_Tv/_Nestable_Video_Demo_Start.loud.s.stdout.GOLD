@@ -1,6 +1,0 @@
-CON, _xinfreq, 5000000
-CON, _clkmode, 1032
-CON, DisPin, 12
-PUB, Main, 0, 0
-PUB, FirstLeval, 1, 0
-PUB, Initalize, 2, 0

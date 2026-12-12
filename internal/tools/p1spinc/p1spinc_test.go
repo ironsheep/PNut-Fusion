@@ -149,6 +149,7 @@ func fixture(t *testing.T, mutate func(files map[string]string)) (research, corp
 			"| `Pkg` | `Pkg` | `Pi.spin`, `Rej.spin` |\n| `Lib_Label` | `Lib` | `Label.spin` |\n\n" +
 			"### Tops left out by the licence rule\n\n| Top | Class | Why |\n|---|---|---|\n| `X/Y.spin` | terms | no |\n\n" +
 			"## Duplicate tops\n\n| Top | Folded into |\n|---|---|\n| `Copy/Pi.spin` | `Pkg/Pi.spin` |\n\n" +
+			"## Tops not kept\n\n| Top | Case folder | Folded into |\n|---|---|---|\n| `Far/Away.spin` | `Far` |  |\n\n" +
 			"## Tops the command line refuses\n\n- `Gone/Demo.SPIN`\n",
 		"corpus/NONCOMPILING.md": "# Register\n\n| Top | Category |\n|---|---|\n| `Z/Z.spin` | dependency absent |\n",
 	}
@@ -356,6 +357,26 @@ func TestCountPlurals(t *testing.T) {
 	}
 	if got := count(0, "line"); got != "0 lines" {
 		t.Errorf("%q", got)
+	}
+}
+
+func TestWhyGoneNamesWhereEachTopWent(t *testing.T) {
+	_, corpus := fixture(t, nil)
+	c, err := loadCommitted(corpus)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ rep, want string }{
+		{"Copy/Pi.spin", "a duplicate top, folded into Pkg/Pi.spin"},
+		{"Far/Away.spin", "not kept: a top of the case folder Far, which the corpus does not keep"},
+		{"X/Y.spin", "left out by the licence rule (terms)"},
+		{"Gone/Demo.SPIN", "refused by the command line"},
+		{"Z/Z.spin", "in the register of tops that do not compile (dependency absent)"},
+		{"Nowhere/Top.spin", "not a top of the PROGRAMS manifest, and in none of SOURCES.md's lists"},
+	} {
+		if got := c.whyGone(tc.rep); !strings.HasPrefix(got, tc.want) {
+			t.Errorf("%s: %q, want one starting %q", tc.rep, got, tc.want)
+		}
 	}
 }
 

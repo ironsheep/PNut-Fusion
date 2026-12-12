@@ -1,8 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, CR, 13
-CON, CLS, 0
-CON, BELL, 7
-CON, SPACE, 32
-CON, BKSP, 8
-PUB, SimplePropAsmDebugger_MainDemo, 0, 0

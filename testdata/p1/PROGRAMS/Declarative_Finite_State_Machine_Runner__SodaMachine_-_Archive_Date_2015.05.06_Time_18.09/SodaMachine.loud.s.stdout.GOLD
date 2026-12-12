@@ -1,8 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, FN_refundNickel, 256
-CON, FN_refundDime, 257
-CON, FN_refundQuarter, 258
-CON, FN_dispenseSoda, 259
-CON, FN_showDeposit, 260
-PUB, Main, 0, 0

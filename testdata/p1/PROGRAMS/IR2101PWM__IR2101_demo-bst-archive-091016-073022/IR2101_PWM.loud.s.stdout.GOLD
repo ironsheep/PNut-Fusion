@@ -1,7 +1,0 @@
-CON, NumDiag, 15
-PARAM, Start, pDuty, 0, 0
-PARAM, Start, pRestraint, 0, 1
-PARAM, Start, pPeriod, 0, 2
-PARAM, Start, LowLeftPin, 0, 3
-PARAM, Start, LowRightPin, 0, 4
-PUB, Start, 0, 5

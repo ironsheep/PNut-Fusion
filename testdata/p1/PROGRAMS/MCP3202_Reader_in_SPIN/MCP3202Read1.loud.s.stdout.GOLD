@@ -1,8 +1,0 @@
-CON, _CLKMODE, 136
-CON, _XINFREQ, 5000000
-CON, chipDin, 19
-CON, chipClk, 20
-CON, chipSel, 21
-CON, chipDout, 22
-CON, BitsRead, 12
-PUB, Go, 0, 0

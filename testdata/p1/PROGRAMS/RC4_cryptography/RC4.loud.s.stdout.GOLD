@@ -1,3 +1,0 @@
-PARAM, Cryptography, Expression, 0, 0
-PARAM, Cryptography, Password, 0, 1
-PUB, Cryptography, 0, 2

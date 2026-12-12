@@ -504,6 +504,22 @@ func programGoldens(t *testing.T) []programGolden {
 	return out
 }
 
+// programLibs returns the shared folders of the PROGRAMS area, as its manifest
+// declares them, in its order.
+func programLibs(t *testing.T) []string {
+	t.Helper()
+	root := filepath.Join(corpus, "PROGRAMS")
+	m, err := p1corpus.ReadFile(filepath.Join(root, "MANIFEST"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var dirs []string
+	for _, s := range m.Shared {
+		dirs = append(dirs, filepath.Join(root, filepath.FromSlash(s.Dir)))
+	}
+	return dirs
+}
+
 // Every program of the PROGRAMS area whose golden is a binary, compiled as
 // far as the DAT blocks of its top object: the DAT bytes are the golden's,
 // where the top object's own tables in the golden say they are, and the line
@@ -513,6 +529,7 @@ func programGoldens(t *testing.T) []programGolden {
 // blocks name a child's constant; each is counted, by the error that stops it.
 func TestProgramDatGoldens(t *testing.T) {
 	progs := programGoldens(t)
+	libs := programLibs(t)
 	var checked, withDat, datBytes int
 	skipped := map[string]int{}
 	for _, p := range progs {
@@ -531,7 +548,7 @@ func TestProgramDatGoldens(t *testing.T) {
 		}
 		start := goldenDatStart(golden)
 		dir := filepath.Dir(p.top)
-		c := compileThroughDat(f, start, defaultLimit, folderFiles(dir, filepath.Join(corpus, "PROGRAMS", "lib"), filepath.Join(corpus, "PROGRAMS", "lib2")))
+		c := compileThroughDat(f, start, defaultLimit, folderFiles(append([]string{dir}, libs...)...))
 		if c.err != nil {
 			if reason, ok := needsChild(c); ok {
 				skipped[reason]++

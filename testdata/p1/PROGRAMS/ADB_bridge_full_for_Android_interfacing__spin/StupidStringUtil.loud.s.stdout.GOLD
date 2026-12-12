@@ -1,9 +1,0 @@
-PARAM, IsDigit, char, 0, 0
-PUB, IsDigit, 0, 1
-PARAM, startswith, StringAddr1, 1, 0
-PARAM, startswith, StringAddr2, 1, 1
-PUB, startswith, 1, 2
-PARAM, upcase, ByteVal, 2, 0
-PUB, upcase, 2, 1
-PARAM, StupidNumberParser, StringAddr, 3, 0
-PUB, StupidNumberParser, 3, 1

@@ -1,4 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, ServoCh1, 0
-PUB, Servo32_DEMO, 0, 0

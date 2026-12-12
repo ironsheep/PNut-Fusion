@@ -1,5 +1,0 @@
-Orientation Demo using H48C and HM55B.spin
-|-Sensor.H48C.Accelerometer.spin
-  |-Library.SPI.spin
-|-Sensor.HM55B.Compass.spin
-|-FullDuplexSerial.spin

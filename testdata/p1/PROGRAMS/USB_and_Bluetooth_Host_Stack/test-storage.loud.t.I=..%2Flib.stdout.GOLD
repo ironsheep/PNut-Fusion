@@ -1,4 +1,0 @@
-test-storage.spin
-|-usb-storage.spin
-  |-usb-fs-host.spin
-|-Parallax Serial Terminal.spin

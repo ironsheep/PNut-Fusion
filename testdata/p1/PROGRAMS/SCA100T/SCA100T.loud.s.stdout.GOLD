@@ -1,9 +1,0 @@
-CON, ch_X, 16
-CON, ch_Y, 17
-PARAM, Init, cs, 0, 0
-PARAM, Init, clk, 0, 1
-PARAM, Init, sdi, 0, 2
-PARAM, Init, sdo, 0, 3
-PUB, Init, 0, 4
-PARAM, GetValue, chan, 1, 0
-PUB, GetValue, 1, 1

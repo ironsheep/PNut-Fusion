@@ -1,4 +1,0 @@
-CON, _clkmode, 520
-CON, _xinfreq, 10000000
-CON, CR, 13
-PUB, VariablesAndSimpleMath, 0, 0

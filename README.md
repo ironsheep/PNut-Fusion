@@ -131,7 +131,7 @@ PNut-Fusion is jointly owned by Iron Sheep Productions and Parallax Inc., as the
 - the four runtime images every P2 program is built with (the Spin2 interpreter, the debugger, the flash loader and the clock setter), in `internal/p2/ext`
 - the extract of PNut's `p2com.asm` that the floating-point audits read, `internal/p2/pfloat/testdata/p2com_extract.txt`
 
-**Other authors' code committed in this repository.** The P1 programs under `testdata/p1/PROGRAMS/` are third-party code from the Parallax Object Exchange, kept only as inputs to the regression tests. Each file is under its author's own licence (MIT for most, and also CC BY, Apache, BSD, "unmodified only" terms and the `Basic_I2C_Driver` grant), and PNut-Fusion's licence does not cover them. [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names where each came from and under what terms.
+**Other authors' code committed in this repository.** The P1 programs under `testdata/p1/PROGRAMS/` are third-party code from the Parallax Object Exchange, kept only as inputs to the regression tests. Each file is under its author's own licence (MIT for most, and also CC BY, "unmodified only" terms and the `Basic_I2C_Driver` grant), and PNut-Fusion's licence does not cover them. [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names where each came from and under what terms.
 
 ## Disclaimer and Legal
 

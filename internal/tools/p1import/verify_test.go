@@ -57,8 +57,9 @@ func needOpenSpin(t *testing.T) string {
 type corpus struct {
 	m        *p1corpus.Manifest
 	folderOf map[string]string // case folder -> folder in All/
-	libFrom  map[string]string // lib/ or lib2/ file -> path in All/
+	libFrom  map[string]string // lib/ file -> path in All/
 	dups     map[string]string // duplicate top -> its case top
+	notKept  map[string]string // top of a case folder the keep list leaves out -> that folder
 	excluded map[string]string // top -> class
 	refused  []string
 	register map[string]string // top -> category
@@ -73,17 +74,18 @@ func loadCorpus(t *testing.T) *corpus {
 	}
 	sources := readText(t, sourcesMD)
 	c := &corpus{m: m, folderOf: map[string]string{}, libFrom: map[string]string{}, dups: map[string]string{},
-		excluded: map[string]string{}, register: map[string]string{}, aliases: map[string]string{}}
+		notKept: map[string]string{}, excluded: map[string]string{}, register: map[string]string{}, aliases: map[string]string{}}
 	for _, row := range tableRows(sources, "## Case folders") {
 		c.folderOf[codeText(row[0])] = codeText(row[1])
 	}
-	for _, area := range []string{libDir, lib2Dir} {
-		for _, row := range tableRows(sources, "### "+area+"/") {
-			c.libFrom[area+"/"+codeText(row[0])] = codeText(row[3])
-		}
+	for _, row := range tableRows(sources, "### "+libDir+"/") {
+		c.libFrom[libDir+"/"+codeText(row[0])] = codeText(row[3])
 	}
 	for _, row := range tableRows(sources, "## Duplicate tops") {
 		c.dups[codeText(row[0])] = codeText(row[1])
+	}
+	for _, row := range tableRows(sources, "## Tops not kept") {
+		c.notKept[codeText(row[0])] = codeText(row[1])
 	}
 	for _, row := range tableRows(sources, "### Tops left out by the licence rule") {
 		c.excluded[codeText(row[0])] = strings.TrimSpace(row[1])
@@ -394,7 +396,8 @@ func TestNoExcludedOrGrantlessContent(t *testing.T) {
 
 // TestEveryTopIsAccountedForOnce requires every .spin file of the source's
 // All/ to be exactly one of: a case top, a duplicate folded into one, a licence
-// exclusion, a top the command line refuses, or a register row.
+// exclusion, a top of a case folder the keep list leaves out, a top the command
+// line refuses, or a register row.
 func TestEveryTopIsAccountedForOnce(t *testing.T) {
 	needSource(t)
 	c := loadCorpus(t)
@@ -411,6 +414,9 @@ func TestEveryTopIsAccountedForOnce(t *testing.T) {
 	}
 	for top := range c.dups {
 		place[top] = append(place[top], "duplicate")
+	}
+	for top := range c.notKept {
+		place[top] = append(place[top], "not kept")
 	}
 	for top := range c.excluded {
 		place[top] = append(place[top], "excluded")
@@ -532,77 +538,6 @@ func TestDatFileInputsAreNeeded(t *testing.T) {
 	}
 }
 
-// TestLib2IsSearchedFirst requires every run that searches lib2/ ahead of
-// lib/ to compile, and to fail with the folders the other way round.
-func TestLib2IsSearchedFirst(t *testing.T) {
-	openspin := needOpenSpin(t)
-	c := loadCorpus(t)
-	found := 0
-	for _, mc := range c.m.Cases {
-		for _, run := range defaultRuns(mc) {
-			inc := run.Values(p1corpus.Include)
-			if !slices.Contains(inc, "../"+lib2Dir) {
-				continue
-			}
-			found++
-			if exit, out := staged(t, openspin, programsDir, c.m, mc, run); exit != 0 {
-				t.Errorf("%s/%s does not compile with lib2/ first: %s", mc.Name, run.Top, out)
-			}
-			rev := run
-			rev.Options = nil
-			for _, o := range run.Options {
-				if o.Term != p1corpus.Include {
-					rev.Options = append(rev.Options, o)
-				}
-			}
-			slices.Reverse(inc)
-			for _, d := range inc {
-				rev.Options = append(rev.Options, p1corpus.Option{Term: p1corpus.Include, Value: d})
-			}
-			if exit, out := staged(t, openspin, programsDir, c.m, mc, rev); exit == 0 || !strings.Contains(out, "Expected a subroutine name") {
-				t.Errorf("%s/%s with lib/ first: exit %d, %q; want a failure, Expected a subroutine name", mc.Name, run.Top, exit, out)
-			}
-		}
-	}
-	t.Logf("%d tops search lib2/ first", found)
-	if found == 0 {
-		t.Error("no run searches lib2/")
-	}
-}
-
-// TestSensirionDemoUsesTheMITFloat32 requires lib/Float32.spin to be the MIT
-// copy from Enhanced Servo Controller with Acceleration, and SensirionDemo to
-// compile against it.
-func TestSensirionDemoUsesTheMITFloat32(t *testing.T) {
-	openspin := needOpenSpin(t)
-	c := loadCorpus(t)
-	const mit = "Enhanced Servo Controller with Acceleration/Float32.spin"
-	if got := c.libFrom["lib/Float32.spin"]; got != mit {
-		t.Fatalf("lib/Float32.spin is taken from %q, want %q", got, mit)
-	}
-	data, err := os.ReadFile(filepath.Join(sourceAll, filepath.FromSlash(mit)))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if grantless(data) || !strings.Contains(decodeText(data), "Permission is hereby granted, free of charge") {
-		t.Fatalf("%s does not carry the MIT grant", mit)
-	}
-	for _, mc := range c.m.Cases {
-		if c.folderOf[mc.Name] != "Sensirion Demo" {
-			continue
-		}
-		for _, run := range defaultRuns(mc) {
-			if run.Top == "SensirionDemo.spin" {
-				if exit, out := staged(t, openspin, programsDir, c.m, mc, run); exit != 0 {
-					t.Fatalf("SensirionDemo does not compile: %s", out)
-				}
-				return
-			}
-		}
-	}
-	t.Fatal("no case top Sensirion Demo/SensirionDemo.spin")
-}
-
 // TestAliasSpellingsAreNeeded requires the tops that ask for a lib/ file under
 // another spelling to compile through ALIASES and to fail with it emptied. The
 // emptied leg first probes whether its folder folds case; there every spelling
@@ -611,10 +546,8 @@ func TestAliasSpellingsAreNeeded(t *testing.T) {
 	openspin := needOpenSpin(t)
 	c := loadCorpus(t)
 	area := filepath.Join(t.TempDir(), "PROGRAMS")
-	for _, d := range []string{libDir, lib2Dir} {
-		if err := os.CopyFS(filepath.Join(area, d), os.DirFS(filepath.Join(programsDir, d))); err != nil {
-			t.Fatal(err)
-		}
+	if err := os.CopyFS(filepath.Join(area, libDir), os.DirFS(filepath.Join(programsDir, libDir))); err != nil {
+		t.Fatal(err)
 	}
 	folds, err := foldsCase(area)
 	if err != nil {

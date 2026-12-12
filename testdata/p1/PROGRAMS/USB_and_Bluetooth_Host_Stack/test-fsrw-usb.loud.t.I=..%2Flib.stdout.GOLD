@@ -1,7 +1,0 @@
-test-fsrw-usb.spin
-|-Parallax Serial Terminal.spin
-|-usb-storage.spin
-  |-usb-fs-host.spin
-|-fsrw-usb.spin
-  |-usb-storage.spin
-    |-usb-fs-host.spin

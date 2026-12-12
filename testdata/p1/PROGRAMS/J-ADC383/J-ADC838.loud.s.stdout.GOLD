@@ -1,8 +1,0 @@
-CON, del, 4000
-CON, adrLen, 5
-PARAM, init, CS, 0, 0
-PARAM, init, clk, 0, 1
-PARAM, init, dida, 0, 2
-PUB, init, 0, 3
-PARAM, read, chan, 1, 0
-PUB, read, 1, 1

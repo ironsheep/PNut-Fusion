@@ -93,7 +93,7 @@ var Classes = []Class{
 	},
 	{
 		Name:         "REJ-DOCCOMMENT",
-		Symptom:      "doc-comment brackets: spinc rejects 32 programs OpenSpin compiles; OpenSpin rejects two (MD5.spin, CommandParser.spin) with two {{ and one }}",
+		Symptom:      "doc-comment brackets: spinc rejects programs OpenSpin compiles; OpenSpin rejects a program with two {{ and one }}",
 		Adjudication: "Spin Tools behaviour: OpenSpin nests {{",
 		Authority:    "Elementizer.cpp:316-372",
 		Kinds:        []Kind{SpincRejects, OpenSpinRejects},
@@ -156,14 +156,14 @@ var Classes = []Class{
 	},
 	{
 		Name:         "REJ-OBJNAME",
-		Symptom:      "spinc cannot resolve s2.start although s2.spin defines it (WALTR_r01)",
+		Symptom:      "spinc cannot resolve s2.start although s2.spin defines it",
 		Adjudication: "Spin Tools behaviour",
 		Authority:    "the program's own source",
 		Kinds:        []Kind{SpincRejects},
 	},
 	{
 		Name:         "OS-ENC",
-		Symptom:      "OpenSpin rejects the object name enc, an entry in its instruction table (encoder-test)",
+		Symptom:      "OpenSpin rejects the object name enc, an entry in its instruction table",
 		Adjudication: "unexplained: the OpenSpin baseline stands; unsettled until checked against a Parallax compiler",
 		Authority:    "SymbolEngine.cpp:195; none independent yet",
 		Kinds:        []Kind{OpenSpinRejects},

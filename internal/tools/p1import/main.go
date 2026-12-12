@@ -16,8 +16,12 @@
 // top opens are traced with strace and proven sufficient by a fresh copy of
 // only those files reproducing every program run byte for byte; tops with
 // identical read sets fold into one case; the licence rule leaves out every
-// package and file whose terms forbid redistribution. The written tree is
-// then staged run by run as the harness stages it and compiled again, every
+// package and file whose terms forbid redistribution. Of the cases that
+// remain, only the case folders keep.txt lists are written; every other top is
+// recorded in SOURCES.md as not kept, and the shared folders hold only the
+// files the kept cases read. The written tree is
+// then staged run by run as the harness stages it, with the defect ledger
+// (-ledger) beside it as the corpus has it, and compiled again, every
 // file is checked against its source by sha256, and no file may hold
 // excluded content. Nothing is written to -out unless every check passes, and
 // nothing there is overwritten.
@@ -30,6 +34,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"time"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 )
 
 func main() {
@@ -38,14 +44,15 @@ func main() {
 	flag.StringVar(&cfg.work, "work", "", "an empty folder on a case-sensitive file system (required)")
 	flag.StringVar(&cfg.out, "out", "testdata/p1", "the corpus folder that receives PROGRAMS/, SOURCES.md and NONCOMPILING.md")
 	flag.StringVar(&cfg.openspin, "openspin", "dist/ref/openspin", "the pinned OpenSpin (make p1-tools)")
+	flag.StringVar(&cfg.ledger, "ledger", "testdata/p1/"+p1corpus.LedgerName, "the defect ledger, whose entries the manifest's run lines name")
 	flag.StringVar(&cfg.strace, "strace", "/usr/bin/strace", "strace")
 	flag.IntVar(&cfg.jobs, "jobs", runtime.NumCPU(), "compiles run at once")
 	flag.Parse()
 	if cfg.work == "" || flag.NArg() != 0 {
-		fmt.Fprintln(os.Stderr, "usage: p1import -work <empty case-sensitive folder> [-src dir] [-out dir] [-openspin path] [-strace path] [-jobs n]")
+		fmt.Fprintln(os.Stderr, "usage: p1import -work <empty case-sensitive folder> [-src dir] [-out dir] [-openspin path] [-ledger file] [-strace path] [-jobs n]")
 		os.Exit(2)
 	}
-	for _, p := range []*string{&cfg.src, &cfg.work, &cfg.out, &cfg.openspin} {
+	for _, p := range []*string{&cfg.src, &cfg.work, &cfg.out, &cfg.openspin, &cfg.ledger} {
 		abs, err := filepath.Abs(*p)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "p1import: %v\n", err)
@@ -77,14 +84,14 @@ func importPrograms(cfg config, logf func(string, ...any)) error {
 	if err := p.buildRegister(); err != nil {
 		return err
 	}
+	l, err := p.plan()
+	if err != nil {
+		return err
+	}
 	if err := p.writeDispositions(); err != nil {
 		return err
 	}
 	counts, err := p.accounting()
-	if err != nil {
-		return err
-	}
-	l, err := p.plan()
 	if err != nil {
 		return err
 	}
@@ -98,6 +105,11 @@ func importPrograms(cfg config, logf func(string, ...any)) error {
 	stage := filepath.Join(cfg.work, "out")
 	programs := filepath.Join(stage, "PROGRAMS")
 	if err := writeTree(programs, files, l.manifest(sourceName())); err != nil {
+		return err
+	}
+	// The corpus is loaded with its ledger beside the area folder, so the
+	// ledger is staged there for the verification. It is not published.
+	if err := copyFile(cfg.ledger, filepath.Join(stage, p1corpus.LedgerName)); err != nil {
 		return err
 	}
 	runs, err := p.verifyStaged(programs, l)

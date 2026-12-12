@@ -1,4 +1,0 @@
-DemoRadio.spin
-|-NRF24L01pDriver.spin
-  |-SPIdriver.spin
-|-Parallax Serial Terminal.spin

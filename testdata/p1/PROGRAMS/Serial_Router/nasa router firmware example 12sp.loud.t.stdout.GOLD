@@ -1,9 +1,0 @@
-nasa router firmware example 12sp.spin
-|-TwelveSerialPorts32.spin
-  |-SerialPortBank0.spin
-  |-SerialPortBank1.spin
-  |-SerialPortBank2.spin
-|-FullDuplexSerialExt.spin
-|-serial_output_thingy.spin
-  |-Simple_Serial.spin
-|-stringoutput_external_buffer.spin

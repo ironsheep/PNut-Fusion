@@ -1,6 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, OUT_PIN, 24
-CON, IN_PIN, 26
-PUB, start, 0, 0
-PUB, printHelp, 1, 0

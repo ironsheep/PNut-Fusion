@@ -1,5 +1,0 @@
-psone.spin
-|-kbm.spin
-|-VGA_512x128_Bitmap_PSOne.spin
-|-pcFullDuplexSerial4FC.spin
-|-config.spin

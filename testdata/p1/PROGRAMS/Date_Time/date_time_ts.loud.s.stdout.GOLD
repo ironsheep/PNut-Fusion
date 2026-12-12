@@ -1,8 +1,0 @@
-PARAM, ts_bump, ats, 0, 0
-PARAM, ts_bump, slot, 0, 1
-PARAM, ts_bump, dir, 0, 2
-PARAM, ts_bump, cb, 0, 3
-PUB, ts_bump, 0, 4
-PARAM, ts_compare, ats1, 1, 0
-PARAM, ts_compare, ats2, 1, 1
-PUB, ts_compare, 1, 2

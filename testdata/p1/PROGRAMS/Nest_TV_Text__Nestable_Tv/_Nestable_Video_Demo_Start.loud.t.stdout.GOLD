@@ -1,6 +1,0 @@
-_Nestable_Video_Demo_Start.spin
-|-Mirror_TV_Text.spin
-  |-Mirror_TV.spin
-|-_Nested_Video_Test.spin
-  |-Mirror_TV_Text.spin
-    |-Mirror_TV.spin

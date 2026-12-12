@@ -1,4 +1,0 @@
-SayIt_test.spin
-|-SayItDriver_VR.spin
-  |-FullDuplexSerial.spin
-  |-BS2_Functions.spin

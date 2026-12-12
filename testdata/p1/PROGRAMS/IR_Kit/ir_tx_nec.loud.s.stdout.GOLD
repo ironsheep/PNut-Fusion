@@ -1,4 +1,0 @@
-PARAM, start, pin, 0, 0
-PUB, start, 0, 1
-PARAM, send, code, 1, 0
-PUB, send, 1, 1

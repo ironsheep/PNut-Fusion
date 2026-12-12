@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 6000000
-CON, _stack, 50
-CON, GBPInPin, 27
-CON, GBPOutPin, 26
-CON, GBPClkPin, 22
-PUB, main, 0, 0

@@ -1,8 +1,0 @@
-PARAM, start, _midiPin, 0, 0
-PARAM, start, _eventEnable, 0, 1
-PUB, start, 0, 2
-PUB, evtCheck, 1, 0
-PARAM, evtTime, ms, 2, 0
-PUB, evtTime, 2, 1
-PUB, evt, 3, 0
-PUB, stop, 4, 0

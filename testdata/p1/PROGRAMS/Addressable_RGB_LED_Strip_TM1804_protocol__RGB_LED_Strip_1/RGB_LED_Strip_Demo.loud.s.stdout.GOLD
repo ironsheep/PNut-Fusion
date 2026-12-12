@@ -1,4 +1,0 @@
-CON, _xinfreq, 6250000
-CON, _clkmode, 1032
-CON, TotalLEDs, 60
-PUB, Demo, 0, 0

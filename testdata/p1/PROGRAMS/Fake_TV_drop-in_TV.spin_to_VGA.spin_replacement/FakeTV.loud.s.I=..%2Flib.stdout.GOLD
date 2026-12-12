@@ -1,3 +1,0 @@
-PARAM, start, tvptr, 0, 0
-PUB, start, 0, 1
-PUB, stop, 1, 0

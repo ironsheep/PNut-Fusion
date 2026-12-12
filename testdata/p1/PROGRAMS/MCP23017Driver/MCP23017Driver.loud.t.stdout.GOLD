@@ -1,4 +1,0 @@
-MCP23017Driver.spin
-|-i2cDriver.spin
-  |-Parallax Serial Terminal.spin
-|-Parallax Serial Terminal.spin

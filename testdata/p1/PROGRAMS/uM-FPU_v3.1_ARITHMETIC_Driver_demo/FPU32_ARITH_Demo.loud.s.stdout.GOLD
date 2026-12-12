@@ -1,6 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-CON, _MCLR, 3
-CON, _FCLK, 4
-CON, _FDIO, 5
-PUB, StartApplication, 0, 0

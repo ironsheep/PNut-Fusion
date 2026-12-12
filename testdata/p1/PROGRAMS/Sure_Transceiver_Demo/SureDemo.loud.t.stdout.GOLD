@@ -1,7 +1,0 @@
-SureDemo.spin
-|-ABoard.spin
-  |-FourPortSerial.spin
-  |-MyLed1.spin
-|-BBoard.spin
-  |-FourPortSerial.spin
-  |-MyLed1.spin

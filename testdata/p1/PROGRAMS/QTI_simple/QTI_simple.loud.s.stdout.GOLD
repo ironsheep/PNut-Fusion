@@ -1,5 +1,0 @@
-PARAM, readQTI, _pin, 0, 0
-PUB, readQTI, 0, 1
-PARAM, startRC, Pin, 1, 0
-PUB, startRC, 1, 1
-PUB, readRC, 2, 0

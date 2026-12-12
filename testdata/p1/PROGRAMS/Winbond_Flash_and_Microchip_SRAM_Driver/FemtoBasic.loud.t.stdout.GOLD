@@ -1,6 +1,0 @@
-FemtoBasic.spin
-|-massStorage.spin
-  |-sdspiFemto.spin
-  |-Winbond_Driver.spin
-|-vga_Driver.spin
-|-comboKeyboard.spin

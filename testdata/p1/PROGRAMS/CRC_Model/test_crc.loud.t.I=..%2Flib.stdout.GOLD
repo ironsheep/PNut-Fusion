@@ -1,5 +1,0 @@
-test_crc.spin
-|-tv_terminal.spin
-  |-tv.spin
-  |-graphics.spin
-|-crcmodel.spin

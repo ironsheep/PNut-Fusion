@@ -1,6 +1,0 @@
-PARAM, readTC, dpin, 0, 0
-PARAM, readTC, cpin, 0, 1
-PARAM, readTC, cspin, 0, 2
-PUB, readTC, 0, 3
-PUB, getCJ, 1, 0
-PUB, getraw, 2, 0

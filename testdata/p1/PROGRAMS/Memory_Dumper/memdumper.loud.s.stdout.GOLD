@@ -1,3 +1,0 @@
-PARAM, dump, baudrate, 0, 0
-PUB, dump, 0, 1
-PUB, stop, 1, 0

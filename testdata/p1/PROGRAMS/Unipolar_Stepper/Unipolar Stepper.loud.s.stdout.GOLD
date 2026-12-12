@@ -1,6 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-PUB, main, 0, 0
-PUB, FullStep, 1, 0
-PUB, Wave, 2, 0
-PUB, HalfStep, 3, 0

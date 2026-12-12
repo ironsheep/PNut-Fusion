@@ -1,9 +1,0 @@
-Unused Method Elimination:
-Unused Methods:
-ADC_Driver.GetConvertedVal
-ADC_Driver.readChip
----------------
-    2 methods removed
-    0 objects removed
-   76 bytes saved
---------------------------

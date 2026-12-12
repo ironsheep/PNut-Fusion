@@ -1,9 +1,0 @@
-Unused Method Elimination:
-Unused Methods:
-ADC0831.PeriodicAcquireValue
-ADC0831.AcquireValue
----------------
-    2 methods removed
-    0 objects removed
-   80 bytes saved
---------------------------

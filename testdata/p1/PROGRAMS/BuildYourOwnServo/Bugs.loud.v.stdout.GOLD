@@ -1,6 +1,0 @@
-Compiling...
-Bugs.spin
-Bugs.spin(10:1) : error : "}" must be preceeded by "{" to form a comment
-Line:
-}}         
-Offending Item: }

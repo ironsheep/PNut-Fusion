@@ -1,5 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, maxDirections, 128
-CON, CR, 13
-PUB, TestShellSort, 0, 0

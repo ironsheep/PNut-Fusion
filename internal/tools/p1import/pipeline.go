@@ -17,6 +17,7 @@ type config struct {
 	work     string // an empty folder on a case-sensitive file system
 	out      string // the corpus folder that receives PROGRAMS/, SOURCES.md and NONCOMPILING.md
 	openspin string // the pinned OpenSpin
+	ledger   string // the defect ledger, whose entries the manifest's run lines name
 	strace   string
 	jobs     int
 }
@@ -25,6 +26,7 @@ type config struct {
 const (
 	dispCase      = "case"
 	dispDuplicate = "duplicate"
+	dispNotKept   = "not kept"
 	dispExcluded  = "licence exclusion"
 	dispProof     = "failed read-set proof"
 	dispRegister  = "register row"
@@ -484,7 +486,7 @@ func (p *pipeline) accounting() (map[string]int, error) {
 		counts[d.kind]++
 		counts[d.kind+"/"+d.class]++
 	}
-	sum := counts[dispCase] + counts[dispDuplicate] + counts[dispExcluded] + counts[dispProof] + counts[dispRegister] + counts[dispRefused]
+	sum := counts[dispCase] + counts[dispDuplicate] + counts[dispNotKept] + counts[dispExcluded] + counts[dispProof] + counts[dispRegister] + counts[dispRefused]
 	if sum != len(p.t.tops) {
 		return nil, fmt.Errorf("the accounting adds up to %d, All/ holds %d tops", sum, len(p.t.tops))
 	}
@@ -509,8 +511,8 @@ func (p *pipeline) accountingLine(n map[string]int) string {
 			lateOther++
 		}
 	}
-	line := fmt.Sprintf("%d tops in All/: %d cases + %d duplicates + %d licence exclusions (%d GPL + %d other terms) + %d failed proofs + %d register rows (%d case mismatch, %d file-not-found after lib/: %d dependency absent, %d case mismatch",
-		len(p.t.tops), n[dispCase], n[dispDuplicate], n[dispExcluded], n[dispExcluded+"/GPL"],
+	line := fmt.Sprintf("%d tops in All/: %d cases + %d duplicates + %d not kept + %d licence exclusions (%d GPL + %d other terms) + %d failed proofs + %d register rows (%d case mismatch, %d file-not-found after lib/: %d dependency absent, %d case mismatch",
+		len(p.t.tops), n[dispCase], n[dispDuplicate], n[dispNotKept], n[dispExcluded], n[dispExcluded+"/GPL"],
 		n[dispExcluded]-n[dispExcluded+"/GPL"], n[dispProof], n[dispRegister], firstCase, lateAbsent+lateCase+lateOther, lateAbsent, lateCase)
 	if lateOther > 0 || firstOther > 0 {
 		line += fmt.Sprintf(", %d empty file after lib/, %d empty file in the plain tree", lateOther, firstOther)
@@ -519,7 +521,7 @@ func (p *pipeline) accountingLine(n map[string]int) string {
 	if n[dispRefused] > 0 {
 		line += fmt.Sprintf(" + %d refused by the command line", n[dispRefused])
 	}
-	sum := n[dispCase] + n[dispDuplicate] + n[dispExcluded] + n[dispProof] + n[dispRegister] + n[dispRefused]
+	sum := n[dispCase] + n[dispDuplicate] + n[dispNotKept] + n[dispExcluded] + n[dispProof] + n[dispRegister] + n[dispRefused]
 	return line + fmt.Sprintf(" = %d", sum)
 }
 

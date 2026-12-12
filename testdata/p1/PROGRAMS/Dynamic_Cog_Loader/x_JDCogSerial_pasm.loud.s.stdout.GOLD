@@ -1,4 +1,0 @@
-CON, RX1FIFO_SIZE, 167
-CON, TX1FIFO_SIZE, 168
-PUB, Write, 0, 0
-PUB, Verify, 1, 0

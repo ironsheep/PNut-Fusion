@@ -1,4 +1,0 @@
-VL6180Driver.spin
-|-i2cDriver.spin
-  |-Parallax Serial Terminal.spin
-|-Parallax Serial Terminal.spin

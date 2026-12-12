@@ -1,9 +1,0 @@
-PARAM, Start, wwvb_pin, 0, 0
-PARAM, Start, pulse_buffer, 0, 1
-PARAM, Start, buffer_pointer, 0, 2
-PUB, Start, 0, 3
-PUB, Stop, 1, 0
-PARAM, PulseReceiver, data_pin, 2, 0
-PARAM, PulseReceiver, buffer, 2, 1
-PARAM, PulseReceiver, pointer, 2, 2
-PUB, PulseReceiver, 2, 3

@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, SPDIF_PIN, 25
-CON, SD_CARD_PIN, 16
-CON, BUFFER_SIZE, 128
-PUB, main, 0, 0
-PUB, panic, 1, 0

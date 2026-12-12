@@ -1,6 +1,0 @@
-PARAM, start, herp, 0, 0
-PARAM, start, bd, 0, 1
-PUB, start, 0, 2
-PUB, stop, 1, 0
-PARAM, dec, value, 2, 0
-PUB, dec, 2, 1

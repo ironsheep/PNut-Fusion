@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, MISO, 0
-CON, MOSI, 1
-CON, SCS, 2
-CON, SCLK, 3
-CON, RST, 4
-CON, _bytebuffersize, 2048
-PUB, main, 0, 0

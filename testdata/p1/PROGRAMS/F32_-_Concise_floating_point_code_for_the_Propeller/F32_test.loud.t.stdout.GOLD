@@ -1,7 +1,0 @@
-F32_test.spin
-|-FFDS1.spin
-|-F32_1_6.spin
-|-Float32Full.spin
-  |-Float32A.spin
-|-FloatString.spin
-  |-FloatMath.spin

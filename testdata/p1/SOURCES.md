@@ -22,15 +22,17 @@ This file is the single record of where the files came from.
   the sources whose digests `tools/p1ref/openspin-d1991aa.sha256` pins.
 - Every judgement below was made in a copy of the source on a case-sensitive file system, with the pinned
   OpenSpin run from each top's own folder, and each top's read set traced with `strace -f -e trace=openat`.
+- The tree holds the case folders `internal/tools/p1import/keep.txt` lists, each with the reason it is kept;
+  every other top of `All/` that would be a case, or a duplicate of one, is under "Tops not kept" below.
 
 ## Counts
 
-- 2924 tops in All/: 1901 cases + 576 duplicates + 64 licence exclusions (45 GPL + 19 other terms) + 0 failed proofs + 378 register rows (337 case mismatch, 35 file-not-found after lib/: 30 dependency absent, 5 case mismatch, 0 empty file after lib/, 6 empty file in the plain tree) + 5 refused by the command line = 2924.
-- Cases: 1873 compile and 28 fail for a language reason (error goldens) by default; 1868 and 33 with unused
+- 2924 tops in All/: 77 cases + 13 duplicates + 2387 not kept + 64 licence exclusions (45 GPL + 19 other terms) + 0 failed proofs + 378 register rows (337 case mismatch, 35 file-not-found after lib/: 30 dependency absent, 5 case mismatch, 0 empty file after lib/, 6 empty file in the plain tree) + 5 refused by the command line = 2924.
+- Cases: 75 compile and 2 fail for a language reason (error goldens) by default; 73 and 4 with unused
   method elimination.
-- `PROGRAMS/` holds 751 case folders, 2293 files, 69950701 bytes, besides its `MANIFEST`.
+- `PROGRAMS/` holds 25 case folders, 105 files, 3904228 bytes, besides its `MANIFEST`.
 - Read sets: 2541 candidate tops traced, 2541 proven (a copy of only the files a top opens reproduces all seven of its runs).
-- The written tree, staged as the harness stages it, reproduces the outcome of each of its 13307 runs.
+- The written tree, staged as the harness stages it, reproduces the outcome of each of its 539 runs.
 
 ## Licence decisions
 
@@ -150,25 +152,15 @@ before and after the change. The modes that print the header's documentation com
 
 ### Findings about licence texts that stay in place
 
-- `ADB bridge full (for Android interfacing)/spin/adb-shell-module-autoenum.spin`: says "license: NAVCOM license", which names no terms; the package ships no licence file, so the repository's MIT grant covers it.
-- `Adafruit OLED Driver and Demo/OLED_AsmFast.spin`: says "BSD license, check license.txt", and the package ships no license.txt; the notice in the file is kept as it is.
-- `OLED96 Spin Driver Parallax Product ID 28087`: `OLED96_AsmFast.spin` says "BSD license, check license.txt", and the package ships no license.txt; the notice in the file is kept as it is.
-- `ADB Double Bridger`: Apache License, Version 2.0, http://www.apache.org/licenses/LICENSE-2.0 (the URL the headers give). No licence file or NOTICE is shipped; the headers stay in place.
-- `ADB bridge beta (Also contains android and source)`: Apache License, Version 2.0, http://www.apache.org/licenses/LICENSE-2.0 (the URL the headers give). No licence file or NOTICE is shipped; the headers stay in place.
-- `Nintendo Game Boy Printer interface`: Creative Commons Attribution 3.0 United States, http://creativecommons.org/licenses/by/3.0/us/ (Joe Grand, Grand Idea Studio). The attribution is the header, kept in place.
 - `LRFCam (LRF + Game Boy Printer)`: Creative Commons Attribution 3.0 United States, http://creativecommons.org/licenses/by/3.0/us/ (Joe Grand, Grand Idea Studio). The attribution is the header, kept in place.
-- Files under "Distribute Freely Unmodified", the 4D Systems "Redistribution of unmodified code is permitted",
-  and the `Basic_I2C_Driver` family's "Permission is given to use this in any program for the Parallax
-  Propeller processor as long as this copyright notice is included" are committed unmodified, with every notice
-  in place.
+- Files under "Distribute Freely Unmodified" and the `Basic_I2C_Driver` family's "Permission is given to use this in any program for the Parallax Propeller processor as long as this copyright notice is included" are committed unmodified, with every notice in place.
 
 ## Shared folders
 
 `lib/` holds one copy of each file a program names that its own folder lacks and another package of the
 source has: the version most common in the source (by sha256 of every copy), ties broken by path order. When
 a top then failed for a reason the file's interface causes, the next version in frequency order was tried, and
-kept when no other top stopped compiling. A version that makes a top compile but would stop others goes to
-`lib2/`, which that top's runs search ahead of `lib/`. A version that reserves all rights is never chosen.
+kept when no other top stopped compiling. A version that reserves all rights is never chosen.
 Each file is committed once, under its name in the package it was taken from; `lib/ALIASES` lists the other
 spellings programs ask for, which staging creates.
 
@@ -176,73 +168,20 @@ spellings programs ask for, which staging creates.
 
 | File | Version chosen | Copies in the source (versions) | Taken from | Why | Licence |
 |---|---|---|---|---|---|
-| `BS2_Functions.spin` | v2 of 6, `0761763da78b` | 7 (6) | `BS2 Functions/BS2_Functions.spin` | version 1 failed SCA100T/Demo SCA100T.spin for a language reason; this is the next version, in frequency order, with which it compiles | MIT |
 | `Basic_I2C_Driver.spin` | v1 of 8, `2ce2f35c94c8` | 17 (8) | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` | the most common version | Propeller-only permission |
-| `Brilldea-GSCLK-Driver-Ver001.spin` | v1 of 2, `df61f20d4c3e` | 2 (2) | `Prop Blade DMX & LED Painter Demo/Brilldea-GSCLK-Driver-Ver001.spin` | the most common version | MIT |
-| `Button.spin` | v1 of 2, `ff03f8801d50` | 2 (2) | `Button/Button.spin` | the most common version | MIT |
-| `Debug_Lcd.spin` | v1 of 4, `4453f07f0dbd` | 6 (4) | `4x4 Jameco Keypad Driver/Debug_Lcd.spin` | the most common version | MIT |
-| `EXP_FSRW.spin` | v1 of 1, `cccfc5807a1d` | 1 (1) | `Propeller Experiment Controller/EXP_FSRW.spin` | the most common version | MIT |
-| `EXP_FrequencyGenerator.spin` | v1 of 1, `3941ac0ceaa3` | 1 (1) | `Propeller Experiment Controller/EXP_FrequencyGenerator.spin` | the most common version | MIT |
-| `EXP_Numbers.spin` | v1 of 1, `0d3f22907760` | 1 (1) | `Propeller Experiment Controller/EXP_Numbers.spin` | the most common version | MIT |
-| `EXP_PWMx8.spin` | v1 of 1, `872e46400e83` | 1 (1) | `Propeller Experiment Controller/EXP_PWMx8.spin` | the most common version | MIT |
-| `EXP_RealRandom.spin` | v1 of 1, `ef79ee8d4606` | 1 (1) | `Propeller Experiment Controller/EXP_RealRandom.spin` | the most common version | MIT |
-| `EXP_SafeSPI.spin` | v1 of 1, `06853a4f5cdb` | 1 (1) | `Propeller Experiment Controller/EXP_SafeSPI.spin` | the most common version | MIT |
-| `Experimental_Event.spin` | v1 of 1, `6a69489ca411` | 1 (1) | `Propeller Experiment Controller/Experimental_Event.spin` | the most common version | MIT |
-| `Experimental_Functions.spin` | v1 of 1, `adf456b91e8d` | 1 (1) | `Propeller Experiment Controller/Experimental_Functions.spin` | the most common version | MIT |
-| `Extended_FDSerial.spin` | v1 of 4, `c4c9ea4a70b6` | 8 (4) | `Wii Classic Controller Driver/Extended_FDSerial.spin` | the most common version | MIT |
-| `Float32.spin` | v3 of 4, `2ce6391bf610` | 5 (4) | `Enhanced Servo Controller with Acceleration/Float32.spin` | the most common version that grants use: the 2 ranked above it reserve all rights | MIT |
-| `Float32A.spin` | v1 of 5, `5690ac9bffbb` | 11 (5) | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` | the most common version | MIT |
-| `FloatMath.spin` | v1 of 4, `7bf62005cd06` | 23 (4) | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` | the most common version | MIT |
-| `FloatString.spin` | v2 of 12, `20d29c4234df` | 25 (12) | `Float String/FloatString.spin` | version 1 failed 1-wire Routines/OW-Demo1.spin for a language reason; this is the next version, in frequency order, with which it compiles | MIT |
-| `Format.spin` | v1 of 2, `63e072d2849d` | 8 (2) | `4D-Systems-uOLED-160-G1SGC/Format.spin` | the most common version | MIT (the repository's grant) |
-| `FullDuplex.spin` | v1 of 1, `0536f4ec2c85` | 1 (1) | `PC Debug Test & Blink LED Demo/PCDebugBlinkLED/PCDebugTest/FullDuplex.spin` | the most common version | MIT (the repository's grant) |
 | `FullDuplexSerial.spin` | v1 of 17, `31325ce13a2c` | 107 (17) | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` | the most common version | MIT |
-| `FullDuplexSerialAvail.spin` | v1 of 1, `2c4acccc76ed` | 1 (1) | `nextion_ez/FullDuplexSerialAvail.spin` | the most common version | MIT |
-| `FullDuplexSerialPlus.spin` | v1 of 14, `28e21ba81161` | 26 (14) | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` | the most common version | MIT |
 | `Graphics.spin` | v1 of 4, `bc81553634a3` | 25 (4) | `Ciphers/Graphics.spin` | the most common version | MIT |
 | `Keyboard.spin` | v1 of 4, `f5541fadebfc` | 10 (4) | `Ciphers/Keyboard.spin` | the most common version | MIT |
-| `MCP3208.spin` | v1 of 2, `d503980164a3` | 6 (2) | `Automobile ignition system simulator/MCP3208.spin` | the most common version | MIT |
-| `MonVarsVGA.spin` | v1 of 2, `c4d794c6bb1d` | 2 (2) | `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/MonVarsVGA.spin` | the most common version | MIT |
-| `Mouse.spin` | v1 of 2, `544102d33e74` | 10 (2) | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` | the most common version | MIT |
-| `MultiCogSerialDebug.spin` | v1 of 1, `c4a68c327e76` | 1 (1) | `MultiCogSerialDebug/MultiCogSerialDebug.spin` | the most common version | MIT (the repository's grant) |
-| `Numbers.spin` | v1 of 8, `7f891ce9b083` | 24 (8) | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` | the most common version | MIT |
-| `PC_Debug.spin` | v1 of 1, `45096c7043d6` | 1 (1) | `PC Debug Test & Blink LED Demo/PCDebugBlinkLED/PCDebugTest/PC_Debug.spin` | the most common version | MIT (the repository's grant) |
-| `PC_Interface.spin` | v1 of 1, `67bdaaf97f62` | 1 (1) | `Augmented Assembly Code (PreSpin ver)/PC_Interface.spin` | the most common version | MIT (the repository's grant) |
 | `Parallax Serial Terminal.spin` | v1 of 11, `193bd86a6585` | 96 (11) | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` | the most common version | MIT |
-| `Paul_StandardLibrary.spin` | v1 of 2, `5007552b5f98` | 2 (2) | `Memory Stick Datalogger/Paul_USBDemo1_1/Paul_StandardLibrary.spin` | the most common version | MIT (the repository's grant) |
-| `Pause.spin` | v1 of 1, `9b5c2ec06541` | 1 (1) | `Pause/Pause.spin` | the most common version | MIT (the repository's grant) |
-| `RealRandom.spin` | v1 of 2, `d7407e8c7aee` | 4 (2) | `HD44780 PASM driver/RealRandom.spin` | the most common version | MIT |
-| `RealTimeClock.spin` | v1 of 1, `0437f574e801` | 2 (1) | `DCF77 transmitter/RealTimeClock.spin` | the most common version | MIT |
-| `SerialMirror.spin` | v1 of 3, `f8375c7dab7f` | 9 (3) | `AES/SerialMirror.spin` | the most common version | MIT |
-| `Serial_Lcd.spin` | v2 of 5, `5c05300fefa8` | 13 (5) | `4x4 Jameco Keypad Driver/Serial_Lcd.spin` | version 1 failed RFID_Demo/RFID_Demo.spin for a language reason; this is the next version, in frequency order, with which it compiles | MIT |
 | `Servo32_Ramp_v2.spin` | v1 of 1, `3aef01358e56` | 2 (1) | `Continuous Rotation Servo Position Reader v1.0/Servo32_Ramp_v2.spin` | the most common version | MIT |
 | `Servo32v7.spin` | v1 of 1, `880f4e61e9f1` | 1 (1) | `WALTR - S2 - Logo - Bluetooth - Pen Lifter/Servo32v7.spin` | the most common version | MIT |
-| `SimpleDebug.spin` | v1 of 2, `385c3a1e5f38` | 3 (2) | `Nibble/SimpleDebug.spin` | the most common version | MIT |
 | `Simple_Numbers.spin` | v1 of 7, `2da9e37cc21d` | 30 (7) | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` | the most common version | MIT |
-| `Simple_Serial.spin` | v1 of 10, `4314016a83fc` | 22 (10) | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` | the most common version | MIT |
-| `Synth.spin` | v1 of 5, `d937701180c1` | 19 (5) | `Automotive sensors system simulator/Synth.spin` | the most common version | MIT |
 | `TV.spin` | v1 of 6, `21de3e25a218` | 50 (6) | `1-wire Routines in Spin/TV.spin` | the most common version | MIT |
 | `TV_Terminal.spin` | v1 of 2, `1220414d78a0` | 7 (2) | `Ciphers/TV_Terminal.spin` | the most common version | MIT |
-| `TV_Text.spin` | v1 of 11, `1679c93e4fe1` | 25 (11) | `1-wire Routines in Spin/TV_Text.spin` | the most common version | MIT |
-| `Timing.spin` | v1 of 10, `8eec63e5d6d6` | 17 (10) | `MAX1270 8ch 12b ADC testprogram/Timing.spin` | the most common version | MIT (the repository's grant) |
-| `VGA.spin` | v1 of 4, `03ee64eecdbf` | 9 (4) | `4x4 Keypad Reader DEMO/VGA.spin` | the most common version | MIT |
-| `VGA_512x384_Bitmap.spin` | v1 of 2, `094c1282788b` | 5 (2) | `DrawLines/VGA_512x384_Bitmap.spin` | the most common version | MIT |
-| `VGA_HiRes_Text.spin` | v1 of 4, `62e7f5e11473` | 5 (4) | `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/VGA_HiRes_Text.spin` | the most common version | MIT |
-| `VGA_Text.spin` | v1 of 3, `4be923e86efc` | 7 (3) | `4x4 Keypad Reader DEMO/VGA_Text.spin` | the most common version | MIT |
 | `fsrw.spin` | v3 of 9, `1b4debd13456` | 15 (9) | `Micro_SD_Card/fsrw.spin` | version 1 failed GPS_SD_Card_TV_Demo.spin/GPS_SD_Card_TV_Demo.spin for a language reason; this is the next version, in frequency order, with which it compiles | MIT |
-| `morse_code.spin` | v1 of 2, `c364f89f62d1` | 3 (2) | `Morse Code V1.2/morse_code.spin` | the most common version | MIT |
-| `nextion_ez.spin` | v1 of 1, `b06a739b76ec` | 1 (1) | `nextion_ez/nextion_ez.spin` | the most common version | MIT |
-| `pcFullDuplexSerial.spin` | v1 of 1, `1366597193ae` | 2 (1) | `MG1101 gyroscope Object/MG1101Object1_0a/pcFullDuplexSerial.spin` | the most common version | MIT (the repository's grant) |
-| `pinout.spin` | v1 of 1, `dea77a6e509b` | 1 (1) | `NOSIC/pinout.spin` | the most common version | MIT (the repository's grant) |
 | `safe_spi.spin` | v1 of 2, `ae49dfeae5a5` | 4 (2) | `Micro_SD_Card/safe_spi.spin` | the most common version | MIT |
 
-Other spellings (`lib/ALIASES`): `FSRW.spin` for `fsrw.spin`; `Parallax serial Terminal.spin` for `Parallax Serial Terminal.spin`; `TV_text.spin` for `TV_Text.spin`; `VGA_Hires_Text.spin` for `VGA_HiRes_Text.spin`; `basic_i2c_driver.spin` for `Basic_I2C_Driver.spin`; `bs2_functions.spin` for `BS2_Functions.spin`; `fullduplex.spin` for `FullDuplex.spin`; `fullduplexserial.spin` for `FullDuplexSerial.spin`; `graphics.spin` for `Graphics.spin`; `mcp3208.spin` for `MCP3208.spin`; `mouse.spin` for `Mouse.spin`; `numbers.spin` for `Numbers.spin`; `parallax serial terminal.spin` for `Parallax Serial Terminal.spin`; `pause.spin` for `Pause.spin`; `pc_debug.spin` for `PC_Debug.spin`; `serial_lcd.spin` for `Serial_Lcd.spin`; `simple_numbers.spin` for `Simple_Numbers.spin`; `simple_serial.spin` for `Simple_Serial.spin`; `timing.spin` for `Timing.spin`; `tv.spin` for `TV.spin`; `tv_terminal.spin` for `TV_Terminal.spin`; `tv_text.spin` for `TV_Text.spin`; `vga.spin` for `VGA.spin`; `vga_512x384_bitmap.spin` for `VGA_512x384_Bitmap.spin`; `vga_Hires_Text.spin` for `VGA_HiRes_Text.spin`; `vga_hires_text.spin` for `VGA_HiRes_Text.spin`; `vga_text.spin` for `VGA_Text.spin`.
-
-### lib2/
-
-| File | Version chosen | Copies in the source (versions) | Taken from | Why | Licence |
-|---|---|---|---|---|---|
-| `Simple_Serial.spin` | v5 of 10, `beeb52cf8121` | 22 (10) | `i2cObject/Simple_Serial.spin` | makes Dynamic Cog Loader/x_Main.spin, Memkey Driver/memkey.spin, PPC Driver/PPC_DriverV1.2.spin compile, searched ahead of lib/, whose version the other tops need | MIT (the repository's grant) |
+Other spellings (`lib/ALIASES`): `basic_i2c_driver.spin` for `Basic_I2C_Driver.spin`; `graphics.spin` for `Graphics.spin`; `tv.spin` for `TV.spin`.
 
 ## Packages
 
@@ -252,712 +191,31 @@ is covered by the repository's MIT grant.
 
 | Package | Case folders | Author | Licence | Quoted |
 |---|---|---|---|---|
-| `1-wire Routines` | `1-wire_Routines` | Cam Thompson | MIT: `OW-Demo1.spin`, `OneWire.spin`<br>MIT (the repository's grant): `OW-SearchDemo.spin` | `OW-Demo1.spin` line 89: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `1-wire Routines in Spin` | `1-wire_Routines_in_Spin` | Micah Dowty | MIT | `FloatMath.spin` line 207: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `1.8 MHz SPI Slave` | `1.8_MHz_SPI_Slave` | Tom Crawford | MIT: `Parallax Serial Terminal.spin`<br>MIT (the repository's grant): `SPI Slave.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `160 x 120 6 Bits Per Pixel VGA Driver` | `160_x_120_6_Bits_Per_Pixel_VGA_Driver__VGA64_PIXDemo` | Kwabena W. Agyeman | MIT | `VGA64_PIXDemo/#VGA64_PIXDemo.spin` line 57: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `1Mbaud FullDuplexSerial (Fixed baud-rate)` | `1Mbaud_FullDuplexSerial_Fixed_baud-rate` | David Sloan | MIT | `Ser1Mb.spin` line 515: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `2114 4K Static RAM Read-Write spin file` | `2114_4K_Static_RAM_Read-Write_spin_file` | Greg Denson | MIT | `2114_RAM_Write_01.spin` line 316: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software")," |
-| `24-channel LED driver with 8 bit per channel PWM` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0`<br>`24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.1` | Alex Hajnal | MIT | `24-channel_PWM_v1.0/24-channel PWM.spin` line 264: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `3 IO Pin Hitatchi compatible LCD driver` | `3_IO_Pin_Hitatchi_compatible_LCD_driver` | frank freedman | MIT | `HI_LCD_CNT_2.spin` line 152: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `3-Axis CNC Control Package` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1`<br>`3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | DDS | MIT: `3-Axis_CNC_1/Config.ovl/F32_PASM.spin`, `3-Axis_CNC_1/Config.ovl/FloatMath.spin`, `3-Axis_CNC_1/Config.ovl/FloatString.spin`, `3-Axis_CNC_1/Config.ovl/SD-MMC_FATEngine.spin`, `3-Axis_CNC_1/Config.ovl/VT100 Serial Terminal.spin`<br>MIT (the repository's grant): `3-Axis_CNC_1/Hybrid_Circle8.spin`, `3-Axis_CNC_1/Int_Line8.spin`, `3-Axis_CNC_1/OutputBuffer.spin`, `3-Axis_CNC_1/OutputDriver6.spin` | `3-Axis_CNC_1/Config.ovl/F32_PASM.spin` line 938: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `3DfixOLED` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | W1AUV | MIT: `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/3Dfix_OLED_1_04.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/CharHelp.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Clock.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32Full.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FloatMath.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Maidenhead_1_08.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Numbers.spin`<br>MIT (the repository's grant): `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FloatString.spin`, `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FullDuplexSerial.spin`<br>redistribution of unmodified code only (4D Systems): `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/uOLED-96-Prop_V4.spin` | `3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/3Dfix_OLED_1_04.spin` line 329: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/uOLED-96-Prop_V4.spin` line 6: "Redistribution of unmodified code is permitted," |
-| `4 x 4 keypad reader using a single IO pin` | `4_x_4_keypad_reader_using_a_single_IO_pin` | Chris Gadd | MIT | `4_x_4_keypad_1-pin_0.spin` line 118: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4-bit Parallel LCD driver` | `4-bit_Parallel_LCD_driver` | Chris Gadd | MIT | `LCD 2x16 demo.spin` line 53: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4-pole IIR Filter - Fixed point math - pasm` | `4-pole_IIR_Filter_-_Fixed_point_math_-_pasm` | BR | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `4-pole IIR Filter - Fixed point math - spin` | `4-pole_IIR_Filter_-_Fixed_point_math_-_spin` | BR | MIT: `Parallax Serial Terminal.spin`, `filter_recurse4.spin`<br>MIT (the repository's grant): `filter_recurse4_demo.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `40x30 NTSC TV_TEXT using half height ROM FONT` | `40x30_NTSC_TV_TEXT_using_half_height_ROM_FONT__TV_Text_Half_Height_Demo_V1.3` | Baggers | MIT | `TV_Text_Half_Height_Demo_V1.3/TV_Half_Height.spin` line 713: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `433Mhz_WirelessTX` | `433Mhz_WirelessTX` | Larry McGrew | MIT | `TX 433 A.spin` line 54: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4D Systems GOLDELOX uLCD display support code` | `4D_Systems_GOLDELOX_uLCD_display_support_code` | Mark Owen | MIT | `FullDuplexSerial-wCTS.spin` line 495: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4D systems uLCD-xx,uLCD-xxPT & uLCD-xxPCT VisiGenie framework` | `4D_systems_uLCD-xx_uLCD-xxPT_uLCD-xxPCT_VisiGenie_framework` | Mathew Brown | MIT | `4D_VisiGenie.spin` line 194: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC` | Jim Edwards | MIT: `4D-Systems-uOLED-160-G1SGC.spin`, `4D-Systems-uOLED-160-G1SGC_Demo.spin`, `4D-Systems-uOLED-160-G1SGC_Test.spin`, `Clock.spin`, `FullDuplexSerial.spin`<br>MIT (the repository's grant): `Format.spin` | `4D-Systems-uOLED-160-G1SGC.spin` line 1806: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4Leds4Buttons4Games` | `4Leds4Buttons4Games` | lyassa | MIT (the repository's grant) |  |
-| `4x4 Jameco Keypad Driver` | `4x4_Jameco_Keypad_Driver` | TheGrue | MIT | `4x4_Jameco_Keypad.spin` line 197: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4x4 Keypad Reader DEMO` | `4x4_Keypad_Reader_DEMO` | Parallax Inc | MIT | `4x4 Keypad Reader.spin` line 85: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `4x4 Keypad driver TG` | `4x4_Keypad_driver_TG` | TheGrue | MIT | `4x4_Keypad.spin` line 196: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `6-pole IIR Filter - Floatmath - pasm` | `6-pole_IIR_Filter_-_Floatmath_-_pasm` | BR | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `640 x 480 2-4 Color VGA Bitmap Driver` | `640_x_480_2-4_Color_VGA_Bitmap_Driver__VGA64_BMPDemo` | Kwabena W. Agyeman | MIT | `VGA64_BMPDemo/#VGA64_BMPDemo.spin` line 127: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `640 x 480 VGA Tile Map Driver with Mouse Cursor` | `640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3` | Kwabena W. Agyeman | MIT | `VGA64_TMPDemo_3/#VGA64_TMPDemo.spin` line 127: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `6DOF Board from Sparkfun.com` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03`<br>`6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` | Earl | MIT: `6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin`, `6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/FullDuplexSerialPlusDOF.spin`<br>MIT (the repository's grant): `6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/Clock.spin`, `6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin`, `6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/Clock.spin`, `6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` | `6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` line 396: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `7-Segment LED display driver for SLED-C4` | `7-Segment_LED_display_driver_for_SLED-C4` | Lev | MIT | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `7-Segment_01.spin` | `7-Segment_01.spin` | Greg Denson | MIT | `7-Segment_01.spin` line 283: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software")," |
-| `74C922 Keypad Driver` | `74C922_Keypad_Driver` | Clive Wakeham | MIT | `74c922buffer.spin` line 121: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `74C92X Keypad Buffer and Driver` | `74C92X_Keypad_Buffer_and_Driver` | Clive Wakeham | MIT | `74c92Xbuffer.spin` line 173: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `74HC595 Regular and MultiPWM Shift Register Driver` | `74HC595_Regular_and_MultiPWM_Shift_Register_Driver` | Dennis Ferron | MIT | `74HC595_MultiPWM.spin` line 561: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `74HC595 Servo Drive` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | Cannibal Robot | MIT | `Servo_74HC595_Demo/Numbers.spin` line 803: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `74hc597 driver` | `74hc597_driver` | Cannibal Robot | MIT | `74HC597.spin` line 104: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `7705&7706 driver` | `7705_7706_driver` | m.k. borri | MIT: `AD7706-2wire.spin`, `FullDuplexSerial.spin`<br>MIT (the repository's grant): `adc_test.spin` | `AD7706-2wire.spin` line 201: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `8-Channel i2c Switch PCA9548A` | `8-Channel_i2c_Switch_PCA9548A__PCA9548A-Demo_-_Archive_Date_2011.02.14_Time_13.55` | MacTuxLin | MIT | `PCA9548A-Demo_-_Archive__Date_2011.02.14__Time_13.55/#PCA9548A-Demo.spin` line 91: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `80 Column Color 8x8 NTSC Text Driver` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01`<br>`80_Column_Color_8x8_NTSC_Text_Driver__potatotext012` | Doug Dingus | MIT: `DEMO_Potato_Text_01/DEMO_Potato_Text_01.spin`, `DEMO_Potato_Text_01/Potato_Text_GR_01.spin`, `DEMO_Potato_Text_01/Potato_Text_Start_01.spin`, `DEMO_Potato_Text_01/Potato_Text_TV_01.spin`, `potatotext012/DEMO_Potato_Text_012.spin`, `potatotext012/Potato_Text_GR_01.spin`, `potatotext012/Potato_Text_Start_012.spin`, `potatotext012/Potato_Text_TV_01.spin`<br>MIT (the repository's grant): `DEMO_Potato_Text_01/Font_ATARI_DEMO.spin`, `potatotext012/Font_ATARI_DEMO.spin` | `DEMO_Potato_Text_01/DEMO_Potato_Text_01.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `8255 Programmable Peripheral Interface Driver` | `8255_Programmable_Peripheral_Interface_Driver` | Dennis Ferron | MIT (the repository's grant) |  |
-| `A Better Gyro Demo` | `A_Better_Gyro_Demo` | Cannibal Robot | MIT | `BetterGyroDemo.spin` line 223: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `AD5220 Digital Potentiometer` | `AD5220_Digital_Potentiometer` | Mark Owen | MIT | `AD5220.spin` line 145: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `AD7705 interface (ADC converter)` | `AD7705_interface_ADC_converter` | Jev Kuznetsov | MIT | `AD7705.spin` line 154: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `AD7822` | `AD7822` | AEN | MIT (the repository's grant) |  |
-| `AD8803 Demo` | `AD8803_Demo` | Parallax Inc | MIT | `AD8803.spin` line 39: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `AD9851 DDS` | `AD9851_DDS` | G3CWI-Richard | MIT: `AD9851.spin`<br>MIT (the repository's grant): `AD9851_Demo.spin` | `AD9851.spin` line 140: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADB Double Bridger` | `ADB_Double_Bridger` | m.k. borri | Apache License 2.0: `adb-shell-module-01.spin`, `adb-shell-module-23.spin`<br>MIT: `FullDuplexSerial.spin`, `usb-fs-host-01.spin`, `usb-fs-host-23.spin`<br>MIT (the repository's grant): `adb-demo-io-double.spin`, `stringoutput_external_buffer.spin` | `adb-shell-module-01.spin` line 11: "Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at"<br>`FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADB bridge beta (Also contains android and source)` | `ADB_bridge_beta_Also_contains_android_and_source__spin` | m.k. borri | Apache License 2.0: `spin/adb-demo-io.spin`, `spin/adb-shell-module.spin`<br>MIT: `spin/FullDuplexSerial.spin`, `spin/usb-fs-host.spin`<br>MIT (the repository's grant): `spin/stringoutput_external_buffer.spin` | `spin/adb-demo-io.spin` line 11: "Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at"<br>`spin/FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADB bridge full (for Android interfacing)` | `ADB_bridge_full_for_Android_interfacing__spin`<br>`ADB_bridge_full_for_Android_interfacing__spin__spin` | m.k. borri | "NAVCOM license" (names no terms): `spin/adb-shell-module-autoenum.spin`<br>MIT: `spin/pcFullDuplexSerial4FC128PlusReadline.spin`, `spin/spin/usb-fs-host.spin`, `spin/usb-fs-host.spin`<br>MIT (the repository's grant): `spin/Propbridge Serial x4 + term.spin`, `spin/StupidStringUtil.spin`, `spin/stringoutput_external_buffer.spin` | `spin/adb-shell-module-autoenum.spin` line 3: "license: NAVCOM license"<br>`spin/pcFullDuplexSerial4FC128PlusReadline.spin` line 1064: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADC Frequency Reader` | `ADC_Frequency_Reader__ADC_FREQ_READ` | Brandon Nimon | MIT: `ADC_FREQ_READ/ADC_FREQ_READ.spin`, `ADC_FREQ_READ/FullDuplexSerial.spin`<br>MIT (the repository's grant): `ADC_FREQ_READ/FREQ_READ_example.spin` | `ADC_FREQ_READ/ADC_FREQ_READ.spin` line 386: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADC Input Driver` | `ADC_Input_Driver__ADC_INPUT_example_-_Archive_Date_2011.10.17_Time_15.59` | Brandon Nimon | MIT: `ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/ADC_INPUT_DRIVER.spin`, `ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/FullDuplexSerial.spin`<br>MIT (the repository's grant): `ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/ADC_INPUT_example.spin` | `ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/ADC_INPUT_DRIVER.spin` line 1199: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADC LTC1298` | `ADC_LTC1298` | Charles Dixon | MIT: `CD_LTC1298.spin`, `CD_Test_LTC1298.spin`<br>MIT (the repository's grant): `CD_Graphics.spin`, `CD_Numbers.spin`, `TV.spin` | `CD_LTC1298.spin` line 134: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADC MCP3204 SPI Driver` | `ADC_MCP3204_SPI_Driver` | zack whitlow | MIT: `ADC_MCP3204_Diff_SPI.spin`, `ADC_MCP3204_SingleEnded_SPI.spin`, `Parallax Serial Terminal.spin`<br>MIT (the repository's grant): `MCP3204_Differential_demo.spin`, `MCP3204_SingleEnded_demo.spin` | `ADC_MCP3204_Diff_SPI.spin` line 155: "Permission is hereby granted, free of charge, to any person obtaining" |
 | `ADC0808driver.spin` | `ADC0808driver.spin` | Scott Lewis | MIT (the repository's grant) |  |
-| `ADC0831 Driver V2` | `ADC0831_Driver_V2` | Austin Bowen | MIT | `ADC0831_Driver.spin` line 42: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `ADC0831 LM34` | `ADC0831_LM34` | iceman | MIT | `ADC0831_LM34.spin` line 114: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADC0834 Interface` | `ADC0834_Interface` | Charles Dixon | MIT: `CD_ADC0834.spin`, `CD_Test_ADC0834.spin`<br>MIT (the repository's grant): `CD_FloatMath.spin`, `CD_Numbers.spin` | `CD_ADC0834.spin` line 196: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADC0838 Channel Debug` | `ADC0838_Channel_Debug` | Bryan Kobe | MIT (the repository's grant) |  |
-| `ADC088S052 Driver` | `ADC088S052_Driver__ADC088S052DACog` | Cannibal Robot | MIT (the repository's grant) |  |
-| `ADC_0831_DEMO` | `ADC_0831_DEMO` | Jean-Marc | MIT | `ADC0831_DEMO.spin` line 166: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADS1220 ADC from Texas Instruments` | `ADS1220_ADC_from_Texas_Instruments` | Daniel Rueppel | MIT | `ADS1220.spin` line 267: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADS1252` | `ADS1252` | SSkalko | MIT | `ADS1252.spin` line 119: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADS7822P Object V2.0 - AD interface` | `ADS7822P_Object_V2.0_-_AD_interface` | William Henning | MIT (the repository's grant) |  |
-| `ADS7828 ADC` | `ADS7828_ADC` | Jonathan Peakall | MIT | `ADS7828.spin` line 90: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ADXL345 accelerometer` | `ADXL345_accelerometer` | Andrew C | MIT | `ADXL345Object.spin` line 239: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `AES` | `AES` | MarkT | MIT: `AES.spin`, `AEStest.spin`, `Clock.spin`, `SerialMirror.spin`<br>MIT (the repository's grant): `Format.spin` | `AES.spin` line 842: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `AES-128 in PASM` | `AES-128_in_PASM` | Eric Ball | MIT | `AES-128.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `APRS Object` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` | G3CWI-Richard | MIT: `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/F32.spin`, `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/FloatString.spin`, `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/FullDuplexSerial.spin`, `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Numbers.spin`, `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin`, `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/ax25.spin`, `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/umath.spin`<br>MIT (the repository's grant): `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/GPS_IO_mini.spin` | `APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/F32.spin` line 1438: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ARC - Arbitrary Row and Column Keypad encoder` | `ARC_-_Arbitrary_Row_and_Column_Keypad_encoder` | Peter Jakacki | MIT | `ARCKEY.spin` line 156: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `AS3935 Lightning Sensor` | `AS3935_Lightning_Sensor` | Randy Kesler | MIT | `AS3935.spin` line 151: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `AX12+ Dynamixel servo driver` | `AX12_Dynamixel_servo_driver__DynacomV4` | David Ratcliff | MIT | `DynacomV4/DynaComV4.spin` line 567: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `AYcog v0.8` | `AYcog_v0.8__AYcog_V08`<br>`AYcog_v0.8__ExampleAyDumpPlay`<br>`AYcog_v0.8__ExamplePlayRoutine` | Johannes Ahlebrand | MIT: `AYcog_V08/AYcog.spin`, `ExampleAyDumpPlay/AYcog.spin`, `ExampleAyDumpPlay/fsrw.spin`, `ExampleAyDumpPlay/mb_spi.spin`, `ExamplePlayRoutine/AYcog.spin`<br>MIT (the repository's grant): `ExampleAyDumpPlay/ExampleAyDumpPlay.spin`, `ExamplePlayRoutine/ExamplePlayroutine.spin` | `AYcog_V08/AYcog.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Adafruit 16 channels Servo Driver (PCA9685)` | `Adafruit_16_channels_Servo_Driver_PCA9685` | Jérôme Decock | MIT | `FullDuplexSerial.spin` line 440: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Adafruit OLED Driver and Demo` | `Adafruit_OLED_Driver_and_Demo` | W1AUV | BSD + MIT: `OLED_AsmFast.spin`<br>MIT: `Numbers.spin`, `OLED_DriverDemo2.spin` | `OLED_AsmFast.spin` line 58: "BSD license, check license.txt for more information"<br>`OLED_AsmFast.spin` line 1865: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`Numbers.spin` line 807: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Addressable_RGB_LED_Strip (TM1804 protocol)` | `Addressable_RGB_LED_Strip_TM1804_protocol__RGB_LED_Strip_1` | Gavin Garner | MIT | `RGB_LED_Strip_1/RGB_LED_Strip.spin` line 185: "MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated" |
-| `AiGeneric Text Driver` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1`<br>`AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1__FontGenerator10`<br>`AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1cf` | Jeff Ledger | MIT: `AiGeneric2.1_Text_Driver/AiGeneric2.1/AiGeneric_Driver.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1cf/AiGeneric_Driver.spin`<br>MIT (the repository's grant): `AiGeneric2.1_Text_Driver/AiGeneric2.1/AiGeneric_Driver_002.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/AiGeneric_Driver_TV.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/FontGenerator10/simple_font.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_AQUA.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_ATARI.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_BURNRUBBER.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_CBM.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_COMMANDO.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_TECH.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1cf/AiGeneric_Driver_002.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1cf/AiGeneric_Driver_TV.spin`, `AiGeneric2.1_Text_Driver/AiGeneric2.1cf/c64_lower.64c` | `AiGeneric2.1_Text_Driver/AiGeneric2.1/AiGeneric_Driver.spin` line 279: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Airoha AR1010 driver & demo` | `Airoha_AR1010_driver_demo` | Nikita Kareev | MIT: `AR1010.spin`, `AR1010_Demo.spin`, `Clock.spin`, `FullDuplexSerialPlus.spin`<br>Propeller-only permission: `Basic_I2C_Driver.spin` | `AR1010.spin` line 193: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`Basic_I2C_Driver.spin` line 3: "Permission is given to use this in any program for the Parallax" |
-| `All-Sun Infrared Thermometer Driver` | `All-Sun_Infrared_Thermometer_Driver__AllSun_Demo_-_Archive_Date_2010.05.18_Time_03.10` | DogP | MIT | `AllSun_Demo_-_Archive__Date_2010.05.18__Time_03.10/AllSun_Demo.spin` line 77: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Allegro MicroSystems A6281 3-channel LED Driver` | `Allegro_MicroSystems_A6281_3-channel_LED_Driver__Brilldea-A6281_Driver-Ver001` | Timothy D. Swieter | MIT | `Brilldea-A6281_Driver-Ver001/Brilldea-A6281 Driver-Ver001.spin` line 544: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Arduino-compatible LIGHT` | `Arduino-compatible_LIGHT` | Perry Harrington | MIT (the repository's grant) |  |
-| `Atari Fishtank` | `Atari_Fishtank__fishtank_010` | Doug Squires | MIT (the repository's grant) |  |
-| `Augmented Assembly Code (PreSpin ver)` | `Augmented_Assembly_Code_PreSpin_ver` | Bob Anderson | MIT (the repository's grant) |  |
-| `Augmented Assembly Code (standalone ver)` | `Augmented_Assembly_Code_standalone_ver` | Bob Anderson | MIT (the repository's grant) |  |
-| `Autodatalogger` | `Autodatalogger` | SRLM | MIT | `Autodatalogger.spin` line 820: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
 | `Automated Home Security` | `Automated_Home_Security` | KPD237 | MIT | `kd_SensorArray.spin` line 78: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `Automobile ignition system simulator` | `Automobile_ignition_system_simulator` | yarisboy | MIT | `Desktach.spin` line 82: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Automotive Fuel Injector Tester` | `Automotive_Fuel_Injector_Tester` | Miro Kefurt | MIT | `InjectorOnOffP4Tester80MHz.spin` line 52: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Automotive sensors system simulator` | `Automotive_sensors_system_simulator` | yarisboy | MIT | `Desktachmulti-cog.spin` line 130: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `BS2 Functions` | `BS2_Functions` | Martin Hebel | MIT | `BS2_Functions.spin` line 1244: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `BS2 commands (simplified)` | `BS2_commands_simplified` | microcontrolled | MIT (the repository's grant) |  |
-| `BUST Non Randomness` | `BUST_Non_Randomness` | I.Kövesdi | MIT | `BUST_NonRandom.spin` line 747: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `Base64 Decoder` | `Base64_Decoder` | darco | MIT | `base64.spin` line 63: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Basic I2C Driver` | `Basic_I2C_Driver` | Michael Green | Propeller-only permission | `Basic_I2C_Driver_1.spin` line 3: "Permission is given to use this in any program for the Parallax" |
-| `Basic PID` | `Basic_PID` | Lee McLaren | MIT | `PID1_1.spin` line 145: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Basic Unipolar Stepper Driver Object with Limit Switches` | `Basic_Unipolar_Stepper_Driver_Object_with_Limit_Switches` | Mark Owen | MIT | `Stepper.spin` line 383: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Bioloid Dynabus updated` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` | Henk Kiela | MIT: `BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/FullDuplexSerial.spin`<br>MIT (the repository's grant): `BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/BioloidTest.spin`, `BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/DynAsmBus.spin`, `BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Numbers.spin`, `BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Timing.spin` | `BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/FullDuplexSerial.spin` line 325: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Bipolar Stepper motor driver` | `Bipolar_Stepper_motor_driver` | Perry Harrington | MIT (the repository's grant) |  |
-| `Bit Manipulator` | `Bit_Manipulator` | Austin Bowen | MIT | `BitManipulator.spin` line 49: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `Bitwise Manipulators` | `Bitwise_Manipulators` | Peter Quello | MIT | `Bitwise Manipulators.spin` line 68: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `BlueSmirf Bluetooth serial port, with Bluetooth device discovery, listing and pairing` | `BlueSmirf_Bluetooth_serial_port_with_Bluetooth_device_discovery_listing_and_pairing` | Mathew Brown | MIT | `BlueSmirf_Bluetooth_Modem.spin` line 423: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `BluetoothBee` | `BluetoothBee` | Timelord | MIT | `BluetoothBee.spin` line 394: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `BoeBotBasic` | `BoeBotBasic` | Michael Green | MIT | `BB_FullDuplexSerial.spin` line 338: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Boot Loader` | `Boot_Loader` | Matthew Cornelisse (propmodule.com) | MIT: `fsrw.spin`, `sdspiFemto.spin`, `sdspiqasm.spin`<br>Propeller-only permission + MIT: `Basic_I2C_Driver.spin` | `fsrw.spin` line 651: "Permission is hereby granted, free of charge, to any person obtaining"<br>`Basic_I2C_Driver.spin` line 3: "Permission is given to use this in any program for the Parallax"<br>`Basic_I2C_Driver.spin` line 244: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Brownout Detector To Save Variables to EEPROM` | `Brownout_Detector_To_Save_Variables_to_EEPROM__Brownout_Demo_-_Archive_Date_2011.10.13_Time_09.56` | DDS | MIT (the repository's grant) |  |
-| `BuildYourOwnServo` | `BuildYourOwnServo` | movellan | MIT: `ADC0831.spin`, `Random.spin`, `SN754410.spin`, `SerialDisplay.spin`<br>MIT (the repository's grant): `Bugs.spin` | `ADC0831.spin` line 141: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Button` | `Button` | photomankc | MIT | `Button.spin` line 140: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `C Raycast Sample` | `C_Raycast_Sample__library__libfdserial` | Andrew Kemp | MIT | `library/libfdserial/pst.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `CANbus Objects -- Simplified Loopback Test` | `CANbus_Objects_--_Simplified_Loopback_Test` | Jon Titus | MIT | `CANbus Writer 1Mbps.spin` line 394: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `CD4067` | `CD4067__CD4067v0_4_-_Archive_Date_2012.06.07_Time_21.41` | MacTuxLin | MIT: `CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41/FullDuplexSerialExt.spin`, `CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41/TI_CD4067_0v4.spin`<br>MIT (the repository's grant): `CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41/!CD4067v0_4.spin` | `CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41/FullDuplexSerialExt.spin` line 318: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0` | `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` | iceman | MIT: `FullDuplexSerial.spin`<br>MIT (the repository's grant): `BASIC_FUNCTIONS.spin`, `SEND_TEXT.spin` | `FullDuplexSerial.spin` line 440: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `CLib` | `CLib` | Dave Hein | MIT | `cfloatstr.spin` line 303: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `CM2302 Temperature and Humidity Driver` | `CM2302_Temperature_and_Humidity_Driver` | not stated | MIT | `CM2302.spin` line 237: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `CMUCAM Serial Data Check` | `CMUCAM_Serial_Data_Check` | Bryan Kobe | MIT (the repository's grant) |  |
-| `CMUCam Color Tracking` | `CMUCam_Color_Tracking` | Joe Lucia | MIT (the repository's grant) |  |
-| `CMUCamera2 Spin Object` | `CMUCamera2_Spin_Object` | Joe Lucia | MIT | `CMUCamera2.spin` line 701: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `CMUcam1 Driver` | `CMUcam1_Driver` | Austin Bowen | MIT | `CMUcamDriver.spin` line 416: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `CRC Model` | `CRC_Model` | Tim Coldenhoff | MIT: `crcmodel.spin`<br>MIT (the repository's grant): `test_crc.spin` | `crcmodel.spin` line 21: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Capacitive Touch Switch` | `Capacitive_Touch_Switch` | Ken Peterson | MIT: `capswitch.spin`<br>MIT (the repository's grant): `PC_Text.spin`, `capswitch_test.spin` | `capswitch.spin` line 125: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Ciphers` | `Ciphers` | Thomas E. McInnes | MIT | `Graphics.spin` line 1657: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Circular Interpolation for CNC or Graphics` | `Circular_Interpolation_for_CNC_or_Graphics__Int_Circle` | DDS | MIT | `Int_Circle/Int_Circle.spin` line 862: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `Clock` | `Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04` | Jeff Martin | MIT | `Clock_(Clock_v1.2)_-_Archive__[Date_2013.05.02__Time_08.04]/Clock.spin` line 474: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Coil Sensor Demo` | `Coil_Sensor_Demo` | Parallax Inc | MIT | `COILREAD.spin` line 84: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Color Organ` | `Color_Organ__Color_Organ` | lyassa | MIT (the repository's grant) |  |
-| `ColorPAL` | `ColorPAL` | George Collins | MIT | `ColorPAL.spin` line 175: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Combo PS2 Keyboard and Mouse Driver` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | Kwabena W. Agyeman | MIT | `PS2_HIDDemo_2/#PS2_HIDDemo.spin` line 207: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Combo mouse & keyboard driver` | `Combo_mouse_keyboard_driver` | Tim Moore | MIT: `config.spin`, `kbm.spin`, `pcFullDuplexSerial4FC.spin`<br>MIT (the repository's grant): `kbmtest.spin` | `config.spin` line 130: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Commodore 64 Four Color VGA Display` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0`<br>`Commodore_64_Four_Color_VGA_Display__C64_4C_VGADemo_V1.5.0` | Mike Christle | MIT | `C64_4CF_VGADemo_V2.0.0/C64_4CF_VGA.spin` line 1008: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `Commodore 64 Two Color VGA Display` | `Commodore_64_Two_Color_VGA_Display__C64_2CF_VGADemo_V2.0.0`<br>`Commodore_64_Two_Color_VGA_Display__C64_2C_VGADemo_V1.5.0` | Mike Christle | MIT | `C64_2CF_VGADemo_V2.0.0/C64_2CF_VGA.spin` line 968: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `Commodore VIC-20 Keyboard Driver` | `Commodore_VIC-20_Keyboard_Driver` | Mike Christle | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `ConfigReader` | `ConfigReader` | Benky aka MagIO2 | MIT: `FullDuplexSerial.spin`, `fsrw.spin`, `mb_rawb_spi.spin`<br>MIT (the repository's grant): `CogOS_IO(Term).spin`, `ConfigReader.spin`, `TestCR.spin` | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Continuous Rotation Servo Position Reader v1.0` | `Continuous_Rotation_Servo_Position_Reader_v1.0` | Parallax Inc | MIT | `Continuous Rotation Servo Position Reader v1.0.spin` line 93: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Control of a DC motors with H-Bridge chips` | `Control_of_a_DC_motors_with_H-Bridge_chips` | Thomas Doyle | MIT (the repository's grant) |  |
-| `Controlerless graphic LCD driver T6A39 & T6A40` | `Controlerless_graphic_LCD_driver_T6A39_T6A40__lcd_graphic_test-bst-archive-101119-112644` | Alex Pirvulescu | MIT: `lcd_graphic_test-bst-archive-101119-112644/lcd_graphic.spin`, `lcd_graphic_test-bst-archive-101119-112644/lcd_graphic_test.spin`<br>MIT (the repository's grant): `lcd_graphic_test-bst-archive-101119-112644/Font_ATARI_DEMO.spin`, `lcd_graphic_test-bst-archive-101119-112644/LCD.spin` | `lcd_graphic_test-bst-archive-101119-112644/lcd_graphic.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `CreateOI for the iRobot Create` | `CreateOI_for_the_iRobot_Create` | Joe Lucia | MIT | `Clock.spin` line 157: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DCC Driver` | `DCC_Driver__DCC` | Chuck Davis | MIT (the repository's grant) |  |
-| `DCF77 transmitter` | `DCF77_transmitter` | Thierry Eggen, ON5TE | MIT | `Dcf77 TX.spin` line 299: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DHT11 & DHT22 Sensor` | `DHT11_DHT22_Sensor` | Walter Mosscrop | MIT | `DHT11_Test.spin` line 99: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DHT21_Object` | `DHT21_Object__DHT21Object` | Prophead100 | MIT | `DHT21Object/DHT21_Demo.spin` line 102: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DMX-512A Receive Driver` | `DMX-512A_Receive_Driver` | Timothy D. Swieter | MIT | `DMX_Rx_Driver_Demo_Ver011.spin` line 75: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DMX512 basic output` | `DMX512_basic_output` | Teva McMillan | MIT (the repository's grant) |  |
 | `DMX_Dimmer24` | `DMX_Dimmer24` | Rick Asche | MIT | `DMX_Dimmer24_10_8_2013.spin` line 695: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `DS1302 timekeeping chip driver` | `DS1302_timekeeping_chip_driver` | Daniel Robert | MIT (the repository's grant) |  |
-| `DS1302_full` | `DS1302_full` | BR | MIT: `DS1302_full.spin`, `SerialMirror.spin`<br>MIT (the repository's grant): `DS1302_full-demo.spin`, `Simple_Numbers.spin` | `DS1302_full.spin` line 225: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `DS1307 RTC Driver` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` | Kwabena W. Agyeman | MIT | `DS1307_RTCDemo_1/#DS1307_RTCDemo.spin` line 287: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DS1620` | `DS1620__DS1620` | Jon Williams | MIT (the repository's grant) |  |
-| `DS1620 Thermometer` | `DS1620_Thermometer` | Greg Denson | MIT (the repository's grant) |  |
-| `DS1822 demo` | `DS1822_demo` | Chris Gadd | MIT | `DS1822_Temperature_sensor_demo.spin` line 373: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DS2760 Thermocouple Kit Driver` | `DS2760_Thermocouple_Kit_Driver` | Timothy D. Swieter | MIT | `Brilldea-DS2760-Ver004.spin` line 472: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DTMF` | `DTMF` | Thomas E. McInnes | MIT | `DTMF.spin` line 113: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DTMF decoder` | `DTMF_decoder` | Thierry Eggen, ON5TE | MIT | `goertzel.spin` line 253: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DX160B` | `DX160B` | James Burrows | MIT | `DX160Bobject.spin` line 80: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DataLoggerX4` | `DataLoggerX4` | Cluso99 | MIT | `DataLoggerX4_066.spin` line 231: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Datalogger SPI mode` | `Datalogger_SPI_mode` | Peter Verkaik | MIT (the repository's grant) |  |
-| `Date & Time` | `Date_Time` | Bob Belleville | MIT (the repository's grant) |  |
-| `Day Of The Week calculator` | `Day_Of_The_Week_calculator` | Andrew Silverman | MIT | `DayOfTheWeek.spin` line 59: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Debug to TV using 1-Pin (now incl 1PinKBD)` | `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_-_Archive_Date_2010.03.18_Time_12.15`<br>`Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_v1.25` | Cluso99 | MIT | `Debug_1pinTV_demo_-_Archive__Date_2010.03.18__Time_12.15/Debug_1pinTV.spin` line 2034: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `DecimalPlace` | `DecimalPlace` | Tom Smuts | MIT (the repository's grant) |  |
-| `Declarative Finite State Machine Runner` | `Declarative_Finite_State_Machine_Runner__SodaMachine_-_Archive_Date_2015.05.06_Time_18.09` | Chris Cantrell | MIT | `SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]/FSMRunner.spin` line 404: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dedicated pwm generator` | `Dedicated_pwm_generator` | Jev Kuznetsov | MIT (the repository's grant) |  |
-| `Discret Fourier and Hartley Transformation` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` | G. Pillmann | MIT: `OBEX_Hartley/Hartley.spin`<br>MIT (the repository's grant): `OBEX_Hartley/Display.spin`, `OBEX_Hartley/Hartley_Demo#1.spin`, `OBEX_Hartley/Hartley_Demo#2.spin`, `OBEX_Hartley/Hartley_Demo#3.spin`, `OBEX_Hartley/Hartley_Demo#4.spin`, `OBEX_Hartley/Hartley_Demo#5.spin`, `OBEX_Hartley/Hartley_Demo#cos.spin`, `OBEX_Hartley/Hartley_Demo#ewg.spin`, `OBEX_Hartley/Hartley_Demo#rec.spin`, `OBEX_Hartley/Hartley_Demo#saw.spin`, `OBEX_Hartley/Hartley_Demo#sin.spin`, `OBEX_Hartley/Hartley_Demo#tri.spin`, `OBEX_Hartley/Hartley_Demo#zwg.spin` | `OBEX_Hartley/Hartley.spin` line 821: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated" |
-| `Display Prop Info (clockfreq, avail cogs)` | `Display_Prop_Info_clockfreq_avail_cogs` | Cluso99 | MIT | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dongle Basic` | `Dongle_Basic` | Michael Green | MIT | `BB_FullDuplexSerial.spin` line 338: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `DrawLines` | `DrawLines` | W1AUV | MIT | `VGA_512x384_Bitmap.spin` line 212: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Driver for AMD Am9511A Arithmetic processor (vintage 8-bit floating point coprocessor)` | `Driver_for_AMD_Am9511A_Arithmetic_processor_vintage_8-bit_floating_point_coprocessor__am9511` | Zoltan Pekic | MIT (the repository's grant) |  |
-| `Driver for HT16K133 and 8x8 bicolor led matrix (Adafruit backpack)` | `Driver_for_HT16K133_and_8x8_bicolor_led_matrix_Adafruit_backpack` | Chris Cantrell | MIT (the repository's grant): `HT16K33_Bicolor_8x8.spin`<br>Propeller-only permission: `Basic_I2C_Driver_1.spin` | `Basic_I2C_Driver_1.spin` line 4: "Permission is given to use this in any program for the Parallax" |
-| `DropDownMenu` | `DropDownMenu__DropDownMenu_1.0_-_Archive_Date_2009.04.28_Time_14.55` | CassLan | MIT | `DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` line 724: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dual PWM Motor Driver` | `Dual_PWM_Motor_Driver__PWM2C_HBDDemo_2` | Kwabena W. Agyeman | MIT | `PWM2C_HBDDemo_2/#PWM2C_HBDDemo.spin` line 77: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dual PWM motor driver in 1 cog` | `Dual_PWM_motor_driver_in_1_cog` | Kyle Love | MIT | `DutyCycle.spin` line 83: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dual Quadrature Encoder Driver` | `Dual_Quadrature_Encoder_Driver` | Kwabena W. Agyeman | MIT | `QEDEngine.spin` line 213: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dual RC Servo Pulse Width Measurement Driver` | `Dual_RC_Servo_Pulse_Width_Measurement_Driver__PWM2C_SIGDemo` | Kwabena W. Agyeman | MIT | `PWM2C_SIGDemo/#PWM2C_SIGDemo.spin` line 67: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dual Servo Driver` | `Dual_Servo_Driver__PWM2C_SERDemo_2` | Kwabena W. Agyeman | MIT | `PWM2C_SERDemo_2/#PWM2C_SERDemo.spin` line 67: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Dynamic Cog Loader` | `Dynamic_Cog_Loader` | Carl Jacobs | MIT | `JDCogSerial.spin` line 381: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `Dynamic Math Lib - Nav Optimized` | `Dynamic_Math_Lib_-_Nav_Optimized` | m.k. borri | MIT (the repository's grant) |  |
-| `EADog128L driver and spin demo` | `EADog128L_driver_and_spin_demo__eadog`<br>`EADog128L_driver_and_spin_demo__eadogv2` | Zoltan Rimoczi | MIT (the repository's grant) |  |
-| `EEPROM Monitor Demo` | `EEPROM_Monitor_Demo` | Chris Savage (Parallax) | MIT | `EEPROM_Monitor.spin` line 157: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ENC28J60 Ethernet PHY&MAC Chip Driver` | `ENC28J60_Ethernet_PHY_MAC_Chip_Driver` | Harrison Pham | MIT | `driver_enc28j60.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `ESC Motor Control Demo` | `ESC_Motor_Control_Demo` | Cluso99 | MIT | `ESC_Motor_Control_Demo.spin` line 147: "MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated" |
 | `Eight Talking Cogs` | `Eight_Talking_Cogs` | Jim Coleman | "Distribute Freely Unmodified": `BS2_Functions_1_3_5.spin`<br>MIT (the repository's grant): `Eight Talking Cogs.spin` | `BS2_Functions_1_3_5.spin` line 16: "--- Distribute Freely Unmodified ---" |
-| `Elliptic Curve Crypto` | `Elliptic_Curve_Crypto` | MarkT | MIT: `Clock.spin`, `SerialMirror.spin`<br>MIT (the repository's grant): `ECC-tester.spin`, `ECC.spin`, `Format.spin`, `NIST-P192.spin`, `NIST-P224.spin`, `NIST-P256.spin`, `NIST-P384.spin`, `NIST-P521.spin` | `Clock.spin` line 272: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Emic Text-to-Speech Driver, Basic` | `Emic_Text-to-Speech_Driver_Basic` | Austin Bowen | MIT | `EmicDriver.spin` line 427: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `Emic Text-to-Speech Driver, Extended` | `Emic_Text-to-Speech_Driver_Extended` | Austin Bowen | MIT | `EmicDriverExtended.spin` line 562: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `Enhanced I2C` | `Enhanced_I2C` | CAPN_DAVE | MIT (the repository's grant) |  |
-| `Enhanced Servo Controller with Acceleration` | `Enhanced_Servo_Controller_with_Acceleration` | Diego Pontones | MIT | `Float32.spin` line 1099: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Event Driven LSA (Logic State Analyzer) ViewPort` | `Event_Driven_LSA_Logic_State_Analyzer_ViewPort` | Bob Anderson | MIT (the repository's grant) |  |
-| `Extended Full Duplex Serial` | `Extended_Full_Duplex_Serial` | Martin Hebel | MIT | `Extended_FDSerial.spin` line 345: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `F32 - Concise floating point code for the Propeller` | `F32_-_Concise_floating_point_code_for_the_Propeller` | lonesock | MIT: `F32_1_6.spin`, `FFDS1.spin`, `Float32A.spin`, `Float32Full.spin`, `FloatMath.spin`, `FloatString.spin`<br>MIT (the repository's grant): `F32_test.spin` | `F32_1_6.spin` line 1501: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `FAT16 routines SD Card layer - Updated` | `FAT16_routines_SD_Card_layer_-_Updated` | John Twomey | MIT: `README.spin`, `fsrw.spin`, `sdrw_VGA_Demo.spin`, `sdspi.spin`, `sdspiasm.spin`, `sdspifasm.spin`, `sdspiqasm.spin`<br>MIT (the repository's grant): `vga_1024x768_tile_driver_with_cursor.spin` | `README.spin` line 127: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `FAT16 routines with secure digital card layer` | `FAT16_routines_with_secure_digital_card_layer` | Tomas Rokicki | MIT | `fsrw.spin` line 666: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `FAT16&32 Full File System Driver` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1302_RTC`<br>`FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1307_RTC`<br>`FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_S35390A_RTC`<br>`FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_without_RTC` | Kwabena W. Agyeman | MIT | `Full_File_System_Driver_3/Full File System Driver with DS1302 RTC/!DS1302_RTC_Setup.spin` line 57: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `FMS Serial Joystick DEMO Driver v1.0a` | `FMS_Serial_Joystick_DEMO_Driver_v1.0a` | Parallax Inc | MIT | `FMS Serial Joystick DEMO Driver v1.0.a.spin` line 236: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `FPU Extended KF` | `FPU_Extended_KF` | I.Kövesdi | MIT | `FPU_ExtendedKF.spin` line 1733: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `FPU Kalman Filter` | `FPU_Kalman_Filter` | I.Kövesdi | MIT | `FPU_KalmanFilter.spin` line 1321: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `FPU Steady State KF` | `FPU_Steady_State_KF` | I.Kövesdi | MIT | `FPU_Matrix_Driver.spin` line 4060: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `FT813 EVE2 Driver` | `FT813_EVE2_Driver` | not stated | MIT: `FT813 driver.spin`<br>MIT (the repository's grant): `FT813 demo.spin` | `FT813 driver.spin` line 886: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Fake TV (drop-in TV.spin to VGA.spin replacement)` | `Fake_TV_drop-in_TV.spin_to_VGA.spin_replacement` | Albert Emanuel Milani | MIT | `FakeTV.spin` line 102: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Fast Inter-Propeller Communication` | `Fast_Inter-Propeller_Communication__PROP_COMM` | Brandon Nimon | MIT: `PROP_COMM/FullDuplexSerial.spin`<br>MIT (the repository's grant): `PROP_COMM/PROP_COMM_RX.spin`, `PROP_COMM/PROP_COMM_TX.spin`, `PROP_COMM/prop_comm_demo.spin` | `PROP_COMM/FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `FemtoBasic` | `FemtoBasic` | Michael Green | MIT | `FemtoBasic.spin` line 1348: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Fixed-point math with trig functions in SPIN` | `Fixed-point_math_with_trig_functions_in_SPIN` | I.Kövesdi | MIT | `FloatMath.spin` line 207: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Float Math Extended` | `Float_Math_Extended` | Marty Lawson | MIT | `FME.spin` line 764: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Float String` | `Float_String` | Michael Park | MIT | `FloatString.spin` line 522: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `FloatString` | `FloatString` | Cam Thompson | MIT | `FloatString.spin` line 449: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Floating Point` | `Floating_Point` | Cam Thompson | MIT | `Float32.spin` line 1107: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Format` | `Format` | Peter Verkaik | MIT (the repository's grant) |  |
-| `Four Character, Seven Segment 0.8'' LED` | `Four_Character_Seven_Segment_0.8_LED` | Hugh | MIT | `Digital tachoDriver.spin` line 68: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Frequency Meter` | `Frequency_Meter` | fletch | MIT (the repository's grant) |  |
-| `Frequency Synthesis & PWM X31` | `Frequency_Synthesis_PWM_X31__FREQOUT_X31` | Brandon Nimon | MIT: `FREQOUT_X31/FREQOUT_X31.spin`<br>MIT (the repository's grant): `FREQOUT_X31/FREQOUT_X31_demo.spin` | `FREQOUT_X31/FREQOUT_X31.spin` line 166: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Frequency Synthesis & PWM X8` | `Frequency_Synthesis_PWM_X8__FREQOUT_X8_Demo_-_Archive_Date_2011.07.01_Time_11.00_1` | Brandon Nimon | MIT: `FREQOUT_X8_Demo_-_Archive__Date_2011.07.01__Time_11.00_1/FREQOUT_X8.spin`<br>MIT (the repository's grant): `FREQOUT_X8_Demo_-_Archive__Date_2011.07.01__Time_11.00_1/FREQOUT_X8_Demo.spin` | `FREQOUT_X8_Demo_-_Archive__Date_2011.07.01__Time_11.00_1/FREQOUT_X8.spin` line 270: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `FrequencySynth v1.1` | `FrequencySynth_v1.1` | Parallax Inc | MIT | `FrequencySynth.spin` line 48: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Full Duplex Serial Port Driver` | `Full_Duplex_Serial_Port_Driver__Full-Duplex_Tester_7` | Kwabena W. Agyeman | MIT | `Full-Duplex_Tester_7/!Full-Duplex_Tester.spin` line 207: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Full Duplex Serial with output flow control` | `Full_Duplex_Serial_with_output_flow_control` | Mark Owen | MIT | `FullDuplexSerial-wCTS.spin` line 497: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `FullDuplexParallel` | `FullDuplexParallel__FullDuplexParallel_1` | Terry E Trapp, KE4PJW | MIT: `FullDuplexParallel_1/FullDuplexParallel.spin`<br>MIT (the repository's grant): `FullDuplexParallel_1/FullDuplexParallelTest.spin` | `FullDuplexParallel_1/FullDuplexParallel.spin` line 396: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `FullDuplexSerial_rr004` | `FullDuplexSerial_rr004` | Cluso99 | MIT | `FullDuplexSerial_rr004.spin` line 329: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `GP2D02 Infrared Distance Sensor Driver` | `GP2D02_Infrared_Distance_Sensor_Driver__GP2D02_IDSDemo_1` | Kwabena W. Agyeman | MIT | `GP2D02_IDSDemo_1/#GP2D02_IDSDemo.spin` line 67: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `GPIB driver` | `GPIB_driver__GPIB_1.00_-_Archive` | Chris Gadd | MIT | `GPIB_1.00_-_Archive/GPIB 1.00.spin` line 229: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `GPS Float Demo` | `GPS_Float_Demo` | I.Kövesdi | MIT | `Float32A.spin` line 791: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `GPS Float Lite Demo` | `GPS_Float_Lite_Demo` | I.Kövesdi | MIT | `FloatMath.spin` line 207: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `GPS NMEA Parser` | `GPS_NMEA_Parser` | Ryan David | MIT: `FullDuplexSerial.spin`, `GPSDriver.spin`<br>MIT (the repository's grant): `GPSDriver_Demo.spin` | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `GPS Scrolling Map` | `GPS_Scrolling_Map` | I.Kövesdi | MIT: `uOLED128GMD1.spin`, `uOLED_Demo.spin`<br>MIT (the repository's grant): `FullDuplexSerial.spin` | `uOLED128GMD1.spin` line 1417: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `GPS to VGA` | `GPS_to_VGA` | Martin | MIT (the repository's grant) |  |
 | `GPS_SD_Card_TV_Demo.spin` | `GPS_SD_Card_TV_Demo.spin` | Greg Denson | MIT | `GPS_SD_Card_TV_Demo.spin` line 248: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `GameCube Controller` | `GameCube_Controller` | Claude Hertel (CJ) | MIT (the repository's grant) |  |
-| `GaugeObject` | `GaugeObject` | Prophead100 | MIT | `Graphics.spin` line 1657: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `General MEMS Sensor Model` | `General_MEMS_Sensor_Model__General_Sensor_Model_-_Archive_Date_2009.07.05_Time_16.15` | I.Kövesdi | MIT | `General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/64K_BootEEPROM_Driver.spin` line 354: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `Generalized WAV player` | `Generalized_WAV_player` | David Sloan | MIT | `WaveExample.spin` line 46: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Generating 5Mhz clock for slave propeller chips` | `Generating_5Mhz_clock_for_slave_propeller_chips` | Mark Owen | MIT (the repository's grant) |  |
-| `Generic I2C EEPROM Driver` | `Generic_I2C_EEPROM_Driver__I2C_ROMDemo_1` | Kwabena W. Agyeman | MIT | `I2C_ROMDemo_1/#I2C_ROMDemo.spin` line 277: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Graphics - Dual Guages & Indicators` | `Graphics_-_Dual_Guages_Indicators__ML_Graphics_demo_v02` | Mike Lord | MIT | `_ML_Graphics_demo_v02/Numbers.spin` line 348: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Graphics Palette` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | Chip Gracey (Parallax) | MIT | `Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` line 480: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `H48C Tri-Axis Accelerometer DEMO` | `H48C_Tri-Axis_Accelerometer_DEMO` | Parallax Inc | MIT | `H48C Tri-Axis Accelerometer.spin` line 334: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `H48C synchronized driver` | `H48C_synchronized_driver__H48C_Sync_Demo_-_Archive_Date_2009.03.16_Time_08.25` | I.Kövesdi | MIT | `H48C_Sync_Demo_-_Archive__Date_2009.03.16__Time_08.25/FullDuplexSerialPlus.spin` line 396: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `HB-25` | `HB-25` | Claude Hertel (CJ) | MIT (the repository's grant) |  |
-| `HC4LED Driver` | `HC4LED_Driver` | Thomas Watson | MIT: `hc4led_object.spin`<br>MIT (the repository's grant): `hc4led_obj_test.spin` | `hc4led_object.spin` line 319: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `HD44780 Driver` | `HD44780_Driver` | Aaron Rudolph | MIT | `HD44780_DRV.spin` line 83: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `HD44780 PASM driver` | `HD44780_PASM_driver` | Benky aka MagIO2 | MIT: `PWM_32_v2.spin`, `RealRandom.spin`<br>MIT (the repository's grant): `BenkyLCDdriver.spin`, `LCD_menu.spin`, `LCD_small_pic.spin`, `LCD_test_2.spin`, `LCD_test_4.spin` | `PWM_32_v2.spin` line 480: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `HIH-6131 and LM76CHM Demo` | `HIH-6131_and_LM76CHM_Demo` | Brian McClure | MIT: `pcFullDuplexSerial4FC.spin`<br>MIT (the repository's grant): `lmm_tim.spin`<br>Propeller-only permission: `Basic_I2C_Driver.spin` | `pcFullDuplexSerial4FC.spin` line 1020: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`Basic_I2C_Driver.spin` line 12: "Permission is given to use this in any program for the Parallax" |
-| `HM55B Compass Module TV and Serial DEMO` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | Parallax Inc | MIT | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `HM55B Dual Compass Driver` | `HM55B_Dual_Compass_Driver__HM55B_Dual_Demo_-_Archive_Date_2009.04.20_Time_17.56` | I.Kövesdi | MIT | `HM55B_Dual_Demo_-_Archive__Date_2009.04.20__Time_17.56/FullDuplexSerialPlus.spin` line 396: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `HMC6343 I2C Driver` | `HMC6343_I2C_Driver` | Tim Moore | MIT: `config.spin`, `pcFullDuplexSerial4FC.spin`<br>Propeller-only permission: `Basic_I2C_Driver.spin` | `config.spin` line 166: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`Basic_I2C_Driver.spin` line 11: "Permission is given to use this in any program for the Parallax" |
-| `Half Duplex Serial Port Driver` | `Half_Duplex_Serial_Port_Driver__Half-Duplex_Tester_6` | Kwabena W. Agyeman | MIT | `Half-Duplex_Tester_6/!Half-Duplex_Tester.spin` line 57: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Hamradio repeater logic` | `Hamradio_repeater_logic` | not stated | MIT | `CW Keyer Sinus.spin` line 169: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software")," |
-| `Hard Disk Drive Motor (BLDC) Driver` | `Hard_Disk_Drive_Motor_BLDC_Driver__BLDC_Project_20090215__BLDC_Controller_v2` | Paul Rowntree | MIT: `BLDC_Project_20090215/BLDC_Controller v2/BLDC_Controller v2.spin`, `BLDC_Project_20090215/BLDC_Controller v2/BLDC_Driver v2.spin`<br>MIT (the repository's grant): `BLDC_Project_20090215/BLDC_Controller v2/Conduit411.spin` | `BLDC_Project_20090215/BLDC_Controller v2/BLDC_Controller v2.spin` line 88: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Heap` | `Heap` | Peter Verkaik | MIT (the repository's grant) |  |
-| `Heartbeat` | `Heartbeat` | Peter Quello | MIT (the repository's grant) |  |
-| `HopeRFTranceiverDemo` | `HopeRFTranceiverDemo__HopeRFTransceiverDemo_-_Archive_Date_2010.04.19_Time_10.59` | Ray Tracy | MIT | `HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59/HopeRFTransceiverDemo.spin` line 65: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Humidity & Temperature Sensor TI HDC10x0` | `Humidity_Temperature_Sensor_TI_HDC10x0` | Mike Forsyth | MIT | `Float32Full.spin` line 1221: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Hx711 Weight Sensor driver` | `Hx711_Weight_Sensor_driver` | Lee McLaren | MIT: `fullDuplexSerial4port.spin`<br>MIT (the repository's grant): `Hx711.spin` | `fullDuplexSerial4port.spin` line 1006: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Hydra Morse Code Sender` | `Hydra_Morse_Code_Sender` | Larry Jennings | MIT (the repository's grant) |  |
-| `I2C Interface to PADS Acoustic Distance Sensor` | `I2C_Interface_to_PADS_Acoustic_Distance_Sensor` | Ed T | Propeller-only permission | `Basic_I2C_DriverTM.spin` line 11: "Permission is given to use this in any program for the Parallax" |
-| `I2C LMM drivers` | `I2C_LMM_drivers` | Tim Moore | MIT: `PWM_32_sv2.spin`, `SpinLMM.spin`, `config.spin`, `i2clmm.spin`, `i2cscan.spin`, `imumathq.spin`, `pcFullDuplexSerial4FC.spin`, `umath.spin`<br>Propeller-only permission: `Basic_I2C_Driver.spin` | `PWM_32_sv2.spin` line 506: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`Basic_I2C_Driver.spin` line 12: "Permission is given to use this in any program for the Parallax" |
-| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive`<br>`I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` | Chris Gadd | MIT | `I2C_routines_-_Archive/BMP085 demo.spin` line 272: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `I2CKeypad` | `I2CKeypad__I2CKeypad` | Ron Czapala | MIT: `I2CKeypad/mcp23008Object.spin`<br>MIT (the repository's grant): `I2CKeypad/i2cObject.spin` | `I2CKeypad/mcp23008Object.spin` line 79: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `ID` | `ID` | Matthew Cornelisse (propmodule.com) | MIT: `RealRandom.spin`, `id.spin`<br>Propeller-only permission + MIT: `Basic_I2C_Driver.spin` | `RealRandom.spin` line 134: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`Basic_I2C_Driver.spin` line 3: "Permission is given to use this in any program for the Parallax"<br>`Basic_I2C_Driver.spin` line 244: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `IL3820 ePaper Driver` | `IL3820_ePaper_Driver` | not stated | MIT: `IL3820 ePaper PASM.spin`, `IL3820 ePaper Spin.spin`<br>MIT (the repository's grant): `IL3820 e-paper Demo.spin` | `IL3820 ePaper PASM.spin` line 365: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ILI9320 320x240 TFT driver` | `ILI9320_320x240_TFT_driver__tft-test-bst-archive-120814-172810` | MarkT | MIT | `tft-test-bst-archive-120814-172810/ILI9320.spin` line 890: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `ILI9325 320x240 TFT driver` | `ILI9325_320x240_TFT_driver` | MarkT | MIT: `ILI9325.spin`, `tft-test-9325.spin`<br>MIT (the repository's grant): `touchSPI.spin` | `ILI9325.spin` line 901: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `ILI9341 SPI driver` | `ILI9341_SPI_driver` | MarkT | MIT | `ILI9341-spi.spin` line 842: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `ILM-216 2x16 Legacy LCD` | `ILM-216_2x16_Legacy_LCD` | Thomas Doyle | MIT (the repository's grant) |  |
-| `INS Math Flat Earth` | `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` | I.Kövesdi | MIT | `INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FPU_SPI_Driver.spin` line 2343: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `INS Math WGS84 Earth` | `INS_Math_WGS84_Earth__INS_WGS84_Earth_-_Archive_Date_2009.05.10_Time_19.05` | I.Kövesdi | MIT | `INS_WGS84_Earth_-_Archive__Date_2009.05.10__Time_19.05/FPU_SPI_Driver.spin` line 2343: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `IR Heartbeat Monitor DEMO v1` | `IR_Heartbeat_Monitor_DEMO_v1` | Parallax Inc | MIT | `IR Heartbeat Monitor DEMO v1.spin` line 126: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `IR Kit` | `IR_Kit` | Bob Belleville | MIT (the repository's grant) |  |
-| `IR Remote` | `IR_Remote` | Thomas Doyle | MIT (the repository's grant) |  |
-| `IR Remote Decoder` | `IR_Remote_Decoder` | Parallax Inc | MIT | `IR.Functions DEMO_build_01_21_2011.spin` line 224: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `IR Transmit` | `IR_Transmit` | Thomas Doyle | MIT (the repository's grant) |  |
-| `IR2101PWM` | `IR2101PWM__IR2101_demo-bst-archive-091016-073022`<br>`IR2101PWM__IR2101d_demo-bst-archive-091016-073833` | Eric R | MIT | `IR2101_demo-bst-archive-091016-073022/IR2101_PWM.spin` line 299: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `IRPlayRecord` | `IRPlayRecord` | Chris Cantrell | MIT | `IRPlayRecord.spin` line 498: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `IRPlay_Record` | `IRPlay_Record` | Chris Cantrell | MIT | `IRPlayRecord.spin` line 314: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ISP Programming ATTiny with the Propeller` | `ISP_Programming_ATTiny_with_the_Propeller` | Cluso99 | MIT | `ATTinyISP_012.spin` line 362: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Inductive Proximity Sensor` | `Inductive_Proximity_Sensor` | Parallax Inc | MIT | `Inductive Proximity Sensor Part1.spin` line 193: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Inductive Sensor Demo` | `Inductive_Sensor_Demo` | Parallax Inc | MIT | `ADC.spin` line 61: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Inline PAsm in Spin Demo` | `Inline_PAsm_in_Spin_Demo` | Parallax Inc | MIT | `Inline PAsm in Spin Demo.spin` line 296: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `J-ADC383` | `J-ADC383` | janb | MIT | `J-ADC838.spin` line 111: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `JDCogSerial` | `JDCogSerial` | Carl Jacobs | MIT | `JDCogSerial.spin` line 381: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `JET Engine Tile & Sprite driver` | `JET_Engine_Tile_Sprite_driver__JETENGN1`<br>`JET_Engine_Tile_Sprite_driver__JETENGN2`<br>`JET_Engine_Tile_Sprite_driver__JETVIEW1` | Ada Gottensträter | MIT: `JETENGN1/JET_v01.spin`, `JETENGN1/JET_v01_composite.spin`, `JETENGN1/JET_v01_rendering.spin`, `JETENGN1/Retronitus.spin`, `JETENGN1/aaedit.spin`, `JETENGN1/demo.spin`, `JETENGN1/teststuff.spin`, `JETENGN2/JET_v02.spin`, `JETENGN2/JET_v02_composite.spin`, `JETENGN2/JET_v02_rendering.spin`, `JETENGN2/JET_v02_uart.spin`, `JETENGN2/JET_v02_uartslow.spin`, `JETENGN2/Retronitus.spin`, `JETENGN2/aaedit.spin`, `JETENGN2/demo.spin`, `JETVIEW1/JET_v01_uart.spin`, `JETVIEW1/JET_v01_uartslow.spin`<br>MIT (the repository's grant): `JETENGN1/demo_music.spin`, `JETENGN2/demo_music.spin` | `JETENGN1/JET_v01.spin` line 155: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Joy To The World` | `Joy_To_The_World` | Thomas E. McInnes | MIT | `Joy_to_The_World.spin` line 419: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `KISS WAV Player Driver` | `KISS_WAV_Player_Driver__V2-WAV`<br>`KISS_WAV_Player_Driver__WAV-Player_Program` | Kwabena W. Agyeman | MIT: `V2-WAV/SD-MMC_FATEngine.spin`, `WAV-Player_Program/!WAV-Player_Program.spin`, `WAV-Player_Program/SD-MMC_FATEngine.spin`, `WAV-Player_Program/WAV-Player_DACEngine.spin`<br>MIT (the repository's grant): `V2-WAV/V2-WAV_DACEngine.spin`, `V2-WAV/gun.spin`, `V2-WAV/top.spin` | `V2-WAV/SD-MMC_FATEngine.spin` line 2947: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `KISS WAV Recorder Driver` | `KISS_WAV_Recorder_Driver__WAV-Recorder_Program` | Kwabena W. Agyeman | MIT | `WAV-Recorder_Program/!WAV-Recorder_Program.spin` line 87: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `KS0108 128x64 parallel lcd driver W character display` | `KS0108_128x64_parallel_lcd_driver_W_character_display` | Erik Friesen | MIT | `ks0108V1.3.spin` line 1367: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Kermit EEPROM Console` | `Kermit_EEPROM_Console__CommandParser_Kdemo-bst`<br>`Kermit_EEPROM_Console__Kermit_EEPROM_Console_demoDB_VGA-bst` | Eric R | MIT: `CommandParser_Kdemo-bst/CommandParser.spin`, `CommandParser_Kdemo-bst/KermitConsoleDefs.spin`, `Kermit_EEPROM_Console_demoDB_VGA-bst/SerialMonitorNarrow.spin`<br>MIT (the repository's grant): `Kermit_EEPROM_Console_demoDB_VGA-bst/VGA_HiRes_Text.spin` | `CommandParser_Kdemo-bst/CommandParser.spin` line 76: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Kye's Serial Object -- now more compatible` | `Kye_s_Serial_Object_--_now_more_compatible` | m.k. borri | MIT | `RS232_COMEngine.spinfix.spin` line 328: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `L298 PWM Motor Control` | `L298_PWM_Motor_Control` | Thomas Doyle | MIT (the repository's grant) |  |
-| `L3G4200D 3 Axis Gyro IC` | `L3G4200D_3_Axis_Gyro_IC` | David Ratcliff | MIT | `L3G4200D_Example_code-mod_1.spin` line 272: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LCD 2x16 Parallel` | `LCD_2x16_Parallel` | W9GFO | MIT | `LCD_16x2_GG.spin` line 381: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LCD Driver HD44780 16x2 4 bit 8 bit DEMO` | `LCD_Driver_HD44780_16x2_4_bit_8_bit_DEMO` | Simon Ampleman | MIT (the repository's grant) |  |
-| `LCD Driver for HD44780 & KS0066` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` | Ding-Batty | MIT | `LCD_Ding_Batty_1.3/LCDBase_4bit_direct_Demo.spin` line 105: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `LCD parallel demo using the Hitachi HD44780 LCD` | `LCD_parallel_demo_using_the_Hitachi_HD44780_LCD` | Steve Almond | MIT (the repository's grant) |  |
-| `LCD-Wintek-wd-c2401p` | `LCD-Wintek-wd-c2401p` | dave logan | MIT: `LCD-wintek-wd-c2401p-complete.spin`, `LCD-wintek-wd-c2401p.spin`<br>MIT (the repository's grant): `DEMO-LCD-wintek-wd-c2401p-complete.spin` | `LCD-wintek-wd-c2401p-complete.spin` line 431: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LED Charlieplexer for 2 to 28 pins` | `LED_Charlieplexer_for_2_to_28_pins` | Drew Walton | MIT | `CharlieplexerDemo.spin` line 118: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LED Driver` | `LED_Driver__E555_LEDDemo_1` | Kwabena W. Agyeman | MIT | `E555_LEDDemo_1/#E555_LEDDemo.spin` line 57: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LED Painter Driver` | `LED_Painter_Driver` | Timothy D. Swieter | MIT | `Brilldea-LED_Painter-Driver-Ver008.spin` line 313: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LED-Counter_V2` | `LED-Counter_V2` | not stated | MIT (the repository's grant) |  |
-| `LED_Blink_VGA_02.spin` | `LED_Blink_VGA_02.spin__LED_Blink_VGA_02_-_Archive_Date_2011.07.16_Time_14.32` | Greg Denson | MIT | `LED_Blink_VGA_02_-_Archive__Date_2011.07.16__Time_14.32/LED_Blink_VGA_02.spin` line 270: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `LM9033A 128x96 Graphics LCD driver` | `LM9033A_128x96_Graphics_LCD_driver` | Timothy D. Swieter | MIT | `Brilldea-LM9033A Driver-Ver002.spin` line 1010: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LPD8806` | `LPD8806__LED_Strip_Demo_01_-_Archive_Date_2012.08.01_Time_17.00` | Alamorobotics | MIT | `LED_Strip_Demo_01_-_Archive__Date_2012.08.01__Time_17.00/LED_Strip_Demo_01.spin` line 147: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `LR3DriverDemo (1)` | `LR3DriverDemo_1` | Thomas J. McLean | MIT | `LR3DriverDemo_1.spin` line 299: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
+| `JET Engine Tile & Sprite driver` | `JET_Engine_Tile_Sprite_driver__JETENGN2` | Ada Gottensträter | MIT: `JETENGN2/JET_v02.spin`, `JETENGN2/JET_v02_composite.spin`, `JETENGN2/JET_v02_rendering.spin`, `JETENGN2/JET_v02_uart.spin`, `JETENGN2/JET_v02_uartslow.spin`, `JETENGN2/Retronitus.spin`, `JETENGN2/aaedit.spin`, `JETENGN2/demo.spin`<br>MIT (the repository's grant): `JETENGN2/demo_music.spin` | `JETENGN2/JET_v02.spin` line 123: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `LR3_DriverDemo (1)` | `LR3_DriverDemo_1` | Thomas J. McLean | MIT | `LR3DriverDemo_1_1.spin` line 295: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `LRFCam (LRF + Game Boy Printer)` | `LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0` | Joe Grand | MIT: `LRFCam_OVM7690_1.0/JDCogSerial.spin`, `LRFCam_OVM7690_1.0/SPI_Spin.spin`, `LRFCam_OVM7690_1.0/Synth.spin`, `LRFCam_OVM7690_1.0/pasm_i2c_driver.spin`<br>MIT (the repository's grant): `LRFCam_OVM7690_1.0/GameBoyPrinter.spin`, `LRFCam_OVM7690_1.0/LRFCam_OVM7690.spin`, `LRFCam_OVM7690_1.0/LRF_con.spin`, `LRFCam_OVM7690_1.0/OVM7690_fg.spin`, `LRFCam_OVM7690_1.0/OVM7690_obj.spin` | `LRFCam_OVM7690_1.0/JDCogSerial.spin` line 414: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `Light Dimmer & Triac Driver` | `Light_Dimmer_Triac_Driver` | DDS | MIT (the repository's grant) |  |
-| `Linear Converter` | `Linear_Converter` | Austin Bowen | MIT | `LinearConverter.spin` line 60: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `Linear Interpolation for CNC or Graphics` | `Linear_Interpolation_for_CNC_or_Graphics__Int_Line` | DDS | MIT | `Int_Line/Int_Line.spin` line 527: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Lis302DL & LIS3LV02DQ I2C driver` | `Lis302DL_LIS3LV02DQ_I2C_driver` | Tim Moore | MIT: `config.spin`<br>Propeller-only permission: `Basic_I2C_Driver.spin` | `config.spin` line 158: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`Basic_I2C_Driver.spin` line 10: "Permission is given to use this in any program for the Parallax" |
-| `Lock-Bit Demo` | `Lock-Bit_Demo` | Jon Titus | MIT (the repository's grant) |  |
-| `Logitech Extreme 3D Pro Driver` | `Logitech_Extreme_3D_Pro_Driver__Logitech_3D_Pro_Demo_2_-_Archive_Date_2013.07.31_Time_00.42` | Keith Young | MIT: `Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/FullDuplexSerial.spin`, `Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/Logitech_3D_Pro_Demo_2.spin`<br>MIT (the repository's grant): `Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/MCP3208_fast_ADC.spin` | `Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Low Cost 2.4GHz Spectrum Analyzer` | `Low_Cost_2.4GHz_Spectrum_Analyzer__CYWM6935_Spec_An_-_Archive_Date_2009.08.04_Time_03.06` | DogP | MIT: `CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/CYWM6935_Spec_An.spin`, `CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/SPI_Asm.spin`, `CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/VGA_512x384_Bitmap.spin`<br>MIT (the repository's grant): `CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/VGA.graphics.spin` | `CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/CYWM6935_Spec_An.spin` line 192: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MA3-P12 Absolute Magnetic Encoder Driver` | `MA3-P12_Absolute_Magnetic_Encoder_Driver` | Aleks | MIT | `MA3P12_Absolute_Encoder.spin` line 53: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `MAX1202` | `MAX1202` | James Long | "Distribute Freely Unmodified": `BS2_Functions.spin`<br>MIT (the repository's grant): `Timing.spin` | `BS2_Functions.spin` line 16: "--- Distribute Freely Unmodified ---" |
-| `MAX1270 8ch 12b ADC testprogram` | `MAX1270_8ch_12b_ADC_testprogram` | Henk Kiela | MIT: `BS2_Functions a.spin`<br>MIT (the repository's grant): `Timing.spin` | `BS2_Functions a.spin` line 1259: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MAX451` | `MAX451` | Pete Goodwin | MIT | `max451.spin` line 66: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `MAX536` | `MAX536` | Peter C Thompson | MIT | `max536.spin` line 72: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `MAX6675 K ThermoCouple` | `MAX6675_K_ThermoCouple__Run_As_Object_In_Cog_0`<br>`MAX6675_K_ThermoCouple__Run_in_sep_Cog` | Mike Lord | MIT | `Run As Object In Cog 0/MAX6675_K_ThermoCouple.spin` line 158: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MAX6956` | `MAX6956` | Robert Jan Wiepkes | MIT (the repository's grant) |  |
-| `MC33926 Demonstration` | `MC33926_Demonstration` | Greg Denson | MIT (the repository's grant) |  |
-| `MCP23017Driver` | `MCP23017Driver` | Erlend Fjosna | MIT | `MCP23017Driver.spin` line 191: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `MCP2515 CANbus controller driver` | `MCP2515_CANbus_controller_driver` | not stated | MIT (the repository's grant) |  |
 | `MCP2515 Engine (custom SPI)` | `MCP2515_Engine_custom_SPI` | Stephen Moraco | MIT (relicensed by the author, above) |  |
-| `MCP3008 Driver` | `MCP3008_Driver` | Martin Hodge | MIT | `MCP3008.spin` line 173: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MCP3201 Modular ADC system` | `MCP3201_Modular_ADC_system` | frank freedman | MIT | `acq_module.spin` line 88: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MCP3202 Reader in SPIN` | `MCP3202_Reader_in_SPIN` | Harprit | MIT (the repository's grant) |  |
-| `MCP3208 Demo` | `MCP3208_Demo__MCP3208_DEMO_-_Archive_Date_2011.03.11_Time_16.58_1` | Mike Rector-KF4IXM | MIT | `MCP3208_DEMO_-_Archive__Date_2011.03.11__Time_16.58_1/MCP3208.spin` line 232: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MCP3208 fast ADC 12 bit 24 chnl Multi-Chip` | `MCP3208_fast_ADC_12_bit_24_chnl_Multi-Chip` | Jim | MIT | `MCP3208_fast_multi.spin` line 393: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the" |
-| `MCP3208 fast ADC 12 bit 8 channel` | `MCP3208_fast_ADC_12_bit_8_channel` | Jim | MIT | `MCP3208_fast.spin` line 318: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the" |
-| `MCP41HV51 proof of concept spin program` | `MCP41HV51_proof_of_concept_spin_program` | Ed Blanckenberg | MIT (the repository's grant) |  |
-| `MCP4922 - 2 channel, 12-bit DAC` | `MCP4922_-_2_channel_12-bit_DAC` | Ryan David | MIT (the repository's grant) |  |
-| `MD5 Hash (Spin)` | `MD5_Hash_Spin` | darco | MIT | `MD5.spin` line 82: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MG1101 gyroscope Object` | `MG1101_gyroscope_Object__MG1101Object1_0a` | Eric R | MIT (the repository's grant) |  |
 | `MIDI in` | `MIDI_in` | Tom Dimock | MIT | `MidiIn.spin` line 584: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MIDI_In` | `MIDI_In__MidiIn_object` | Olaf Schirm | MIT (the repository's grant) |  |
-| `MLX90614 sensor` | `MLX90614_sensor` | Tim Moore | MIT | `MLX90614Object.spin` line 473: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MLX90614_simple` | `MLX90614_simple` | BR | MIT | `MLX90614_simple.spin` line 318: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `MMA7455 and PLX-DAQ` | `MMA7455_and_PLX-DAQ__Auxiliary_Files`<br>`MMA7455_and_PLX-DAQ__MMA7455_GCD_EXP_-_Archive_Date_2012.01.21_Time_18.11` | Greg Denson | "Distribute Freely Unmodified": `Auxiliary_Files/Extended_FDSerial.spin`, `Auxiliary_Files/PLX-DAQ.spin`, `MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/Extended_FDSerial.spin`, `MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/PLX-DAQ.spin`<br>MIT: `MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/MMA7455_GCD_EXP.spin`<br>MIT (the repository's grant): `Auxiliary_Files/MMA7455L_SPI_v2.spin`, `MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/FullDuplexSerial.spin`, `MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/MMA7455L_SPI_v2.spin` | `Auxiliary_Files/Extended_FDSerial.spin` line 18: "--- Distribute Freely Unmodified ---"<br>`MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/MMA7455_GCD_EXP.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MMBE` | `MMBE` | Aleks | MIT | `MMBE.spin` line 116: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `MPC_Roll_Demo.spin` | `MPC_Roll_Demo.spin` | TheGrue | MIT: `FullDuplexSerialPlus.spin`<br>MIT (the repository's grant): `MPC_Roll_Demo1.4.2.spin` | `FullDuplexSerialPlus.spin` line 396: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `MPL115A1 SPI Interface` | `MPL115A1_SPI_Interface` | O.A. Ardali | MIT: `MPL115A1.spin`<br>MIT (the repository's grant): `Timing_1.spin` | `MPL115A1.spin` line 331: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MPU-6050 Complementary Filter Demo` | `MPU-6050_Complementary_Filter_Demo__cFilter__cFilter` | Zack Lantz | MIT: `cFilter/cFilter/Complementary Filter Demo.spin`, `cFilter/cFilter/FloatMath.spin`, `cFilter/cFilter/FloatString.spin`, `cFilter/cFilter/FullDuplexSerial.spin`<br>MIT (the repository's grant): `cFilter/cFilter/MPU-6050.spin` | `cFilter/cFilter/Complementary Filter Demo.spin` line 161: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MPU-9150 Driver` | `MPU-9150_Driver` | not stated | MIT (the repository's grant) |  |
 | `MPU-9150 Driver (Spin)` | `MPU-9150_Driver_Spin` | Zack Lantz | MIT: `FME.spin`, `FloatMath.spin`, `FloatString.spin`, `FullDuplexSerial.spin`<br>MIT (the repository's grant): `MPU-9150_Spin.spin`, `MPU-9150_Spin_Basic.spin`, `MPU-9150_Spin_Demo.spin` | `FME.spin` line 764: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MPU-9150 drivers` | `MPU-9150_drivers__MPU-9150_PASM_demo_-_Archive`<br>`MPU-9150_drivers__Shared_I2C_MPU-9150_demo_-_Archive` | Chris Gadd | MIT | `MPU-9150_PASM_demo_-_Archive/FullDuplexSerial.spin` line 439: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MS5534` | `MS5534` | Yogi | MIT | `MS5534.spin` line 205: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `MT8880 DTMF Transceiver` | `MT8880_DTMF_Transceiver__MT8880` | eod_punk | MIT: `MT8880/FullDuplexSerial.spin`, `MT8880/MT8880.spin`<br>MIT (the repository's grant): `MT8880/MT8880_Demo.spin` | `MT8880/FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Magic IR` | `Magic_IR__magic_ir_010` | Gadget Gangster | MIT: `magic_ir_010/Synth.spin`, `magic_ir_010/magicir_010.spin`<br>MIT (the repository's grant): `magic_ir_010/magic_ir_demo.spin` | `magic_ir_010/Synth.spin` line 66: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Magnetic encoder, RLS AM256L (and similar)` | `Magnetic_encoder_RLS_AM256L_and_similar__magenc` | Graham Stabler | MIT (the repository's grant) |  |
-| `Maidenhead with Distance and Bearing` | `Maidenhead_with_Distance_and_Bearing` | W1AUV | MIT: `CharHelp.spin`, `Float32A.spin`, `Float32Full.spin`, `Maidenhead_1_08.spin`, `Test_Maidenhead.spin`<br>MIT (the repository's grant): `FloatMath.spin`, `FloatString.spin`, `FullDuplexSerial.spin`, `Numbers.spin` | `CharHelp.spin` line 67: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Max7219 8x8 Column-oriented Stick with scrolling` | `Max7219_8x8_Column-oriented_Stick_with_scrolling` | Tom Crawford | MIT (the repository's grant) |  |
-| `MaxSonar` | `MaxSonar__MaxSonar_-_Archive_Date_2008.05.26_Time_00.33` | HarrisonHJones | MIT: `MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/MaxSonar.spin`, `MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/MaxSonar_Demo.spin`<br>MIT (the repository's grant): `MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/FullDuplexSerial.spin` | `MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/MaxSonar.spin` line 145: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Maxim 1 wire CRC 8` | `Maxim_1_wire_CRC_8` | Terry E Trapp, KE4PJW | MIT (the repository's grant) |  |
-| `Medium Frequency R2R Sine Wave Generator 1.25 Mhz` | `Medium_Frequency_R2R_Sine_Wave_Generator_1.25_Mhz` | tubular | MIT | `Medium_Frequency_R2R_Sine_Wave_Generator_1.25_Mhz_v01.spin` line 74: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Memkey Driver` | `Memkey_Driver` | Aleks | MIT | `memkey.spin` line 84: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Memory Dumper` | `Memory_Dumper` | Thomas Watson | MIT: `memdumper.spin`<br>MIT (the repository's grant): `dumptest.spin` | `memdumper.spin` line 151: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Memory Stick Datalogger` | `Memory_Stick_Datalogger__Paul_USBDemo1_1`<br>`Memory_Stick_Datalogger__Paul_USBDemo1_1__Paul_USBDemo1_1`<br>`Memory_Stick_Datalogger__USBDataLogger` | Paul | MIT (the repository's grant) |  |
-| `Memory Storage Management Lightweight` | `Memory_Storage_Management_Lightweight__MemoryStorageManagement1_3_4-lightweight` | Brandon Nimon | MIT | `MemoryStorageManagement1_3_4-lightweight/Basic_I2C_Driver.spin` line 241: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Memsic 2125 Accelerometer DEMO - Serial Version` | `Memsic_2125_Accelerometer_DEMO_-_Serial_Version` | Parallax Inc | MIT: `FullDuplexSerial.spin`, `Memsic2125_v1.2.spin`<br>MIT (the repository's grant): `Serial_Demo.spin` | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Memsic MXD2125 Accelerometer Demo` | `Memsic_MXD2125_Accelerometer_Demo__Accelerometer_Demo_Code__MXD2125_Demo_-_Archive_Date_2007.12.21_Time_10.31`<br>`Memsic_MXD2125_Accelerometer_Demo__Accelerometer_Demo_Code__MXD2125_Simple_Demo_-_Archive_Date_2007.12.21_Time_10.33` | Paul Baker (Parallax) | MIT | `Accelerometer_Demo_Code/MXD2125 Demo - Archive  [Date 2007.12.21  Time 10.31]/MXD2125.spin` line 67: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `MethodPointer` | `MethodPointer` | Dave Hein | MIT | `MethodPointer.spin` line 223: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `Micro_SD_Card` | `Micro_SD_Card` | Greg Denson | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Microchip 3202-B 2-channel 12-bit ADC` | `Microchip_3202-B_2-channel_12-bit_ADC` | Ken Gracey | MIT: `FullDuplexSerialPlus.spin`, `MCP3202.spin`<br>MIT (the repository's grant): `MCP3202_Demo.spin`, `MCP3202_Demo1LED.spin`, `MCP3202_Demo2LED.spin` | `FullDuplexSerialPlus.spin` line 599: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Microphone to Headphones` | `Microphone_to_Headphones` | Chip Gracey (Parallax) | MIT | `microphone_to_headphones.spin` line 89: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Microphone to VGA` | `Microphone_to_VGA__microphone_to_vga_-_Archive_Date_2008.02.27_Time_13.36` | Chip Gracey (Parallax) | MIT | `microphone_to_vga_-_Archive__Date_2008.02.27__Time_13.36/VGA_512x384_Bitmap.spin` line 212: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Modbus RTU` | `Modbus_RTU` | Paul Clyne | MIT | `FullDuplexSerial.spin` line 440: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Modbus RTU Master` | `Modbus_RTU_Master` | Albert Emanuel Milani | MIT | `modbusmaster.spin` line 365: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Modem, Bell 202` | `Modem_Bell_202` | Phil Pilgrim (PhiPi) | MIT: `Simple_Numbers.spin`, `bell202_modem.spin`, `umath.spin`<br>MIT (the repository's grant): `modem_monitor_xmt_side.spin` | `Simple_Numbers.spin` line 185: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MonVarsVGA` | `MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12`<br>`MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12__additional_demos` | Eric R | MIT | `HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/VGA_HiRes_Text.spin` line 509: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Monitor` | `Monitor__Monitor_Demo_-_Archive_Date_2008.02.27_Time_13.40` | Chip Gracey (Parallax) | MIT | `Monitor_Demo_-_Archive__Date_2008.02.27__Time_13.40/Monitor.spin` line 142: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Morse Code Demo SOS` | `Morse_Code_Demo_SOS` | Tamás Tósaki | MIT (the repository's grant) |  |
-| `Morse Code V1.2` | `Morse_Code_V1.2` | Thomas E. McInnes | MIT | `Keyboard.spin` line 724: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Morse code keyer, non blocking` | `Morse_code_keyer_non_blocking` | Thierry Eggen, ON5TE | MIT | `CW Keyer.spin` line 195: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software")," |
 | `Mother of all LED sequencers` | `Mother_of_all_LED_sequencers` | Ray Tracy | MIT: `LEDSequencer_asm.spin`, `Parallax Serial Terminal.spin`<br>MIT (the repository's grant): `DisplaySequencer.spin`, `GetButtons.spin`, `MyLed.spin`, `Package.spin` | `LEDSequencer_asm.spin` line 322: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `Motor Minder` | `Motor_Minder` | Thomas Doyle | MIT (the repository's grant) |  |
-| `Motor_Minder_Reversible` | `Motor_Minder_Reversible` | Prophead100 | MIT (the repository's grant) |  |
-| `Movie player` | `Movie_player__MovieCode_1` | James Moxham | MIT | `MovieCode_1/DS1307_RTCEngine.spin` line 377: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Moving Average Filter - Fixed Point - pasm` | `Moving_Average_Filter_-_Fixed_Point_-_pasm` | BR | MIT: `SerialMirror.spin`, `filter_mavg_asm.spin`<br>MIT (the repository's grant): `filter_gaussian_asm_demo.spin`, `filter_mavg_asm_demo.spin` | `SerialMirror.spin` line 426: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `Moving Average Filter - Fixed Point - spin` | `Moving_Average_Filter_-_Fixed_Point_-_spin` | BR | MIT: `Parallax Serial Terminal.spin`, `filter_ma.spin`<br>MIT (the repository's grant): `filter_ma_demo.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Multi Cog Fifo` | `Multi_Cog_Fifo` | Jacky2k | MIT (the repository's grant) |  |
-| `Multi Propeller - 8bit Parallel IO` | `Multi_Propeller_-_8bit_Parallel_IO` | Mark Owen | MIT | `ParallelIO.spin` line 549: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `MultiCogSerialDebug` | `MultiCogSerialDebug` | Peter Verkaik | MIT (the repository's grant) |  |
-| `MultiPortUART with C# (windows) client` | `MultiPortUART_with_C_windows_client` | Bob Anderson | MIT (the repository's grant) |  |
-| `Multiple Stepper Motor Controller` | `Multiple_Stepper_Motor_Controller` | DDS | MIT (the repository's grant) |  |
-| `Multiple serial port driver` | `Multiple_serial_port_driver` | Tim Moore | MIT: `config.spin`, `pcFullDuplexSerial4FC.spin`<br>MIT (the repository's grant): `sertest.spin` | `config.spin` line 140: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Music Maker` | `Music_Maker` | Austin Bowen | MIT | `MusicMaker.spin` line 137: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
 | `MyPong` | `MyPong` | Jim S | MIT | `MyPong.spin` line 220: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `N256S0830HDA SPI SRAM driver` | `N256S0830HDA_SPI_SRAM_driver` | Tim Moore | MIT | `config.spin` line 140: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `N64 Controller` | `N64_Controller` | Claude Hertel (CJ) | MIT (the repository's grant) |  |
-| `NAVCOM AI Base files` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | m.k. borri | MIT (the repository's grant): `AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin`, `AI_CURRENT_WORKING_STABLE/FtoF.spin`, `AI_CURRENT_WORKING_STABLE/FullDuplexSerialExt.spin`, `AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin`, `AI_CURRENT_WORKING_STABLE/NavAI_Lib.spin`, `AI_CURRENT_WORKING_STABLE/SDCARD_LOGONLY.spin`, `AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin`, `AI_CURRENT_WORKING_STABLE/Servo32.spin`, `AI_CURRENT_WORKING_STABLE/derptest.spin`, `AI_CURRENT_WORKING_STABLE/dyntimerF.spin`, `AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin`, `AI_CURRENT_WORKING_STABLE/stack_length_debug.spin`<br>Propeller-only permission: `AI_CURRENT_WORKING_STABLE/EEPROM_I2C_Driver.spin` | `AI_CURRENT_WORKING_STABLE/EEPROM_I2C_Driver.spin` line 3: "Permission is given to use this in any program for the Parallax" |
-| `NCOburst` | `NCOburst__NCOburst_v1.0_archive` | Tracy Allen | MIT | `NCOburst_v1.0_archive/NCOburst.spin` line 124: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `NES Controller Object` | `NES_Controller_Object` | John Abshier | MIT (the repository's grant) |  |
-| `NHD-0420D3Z-FL-GBW LCD Driver` | `NHD-0420D3Z-FL-GBW_LCD_Driver` | Hugh | MIT (the repository's grant) |  |
-| `NOSIC` | `NOSIC` | m.k. borri | MIT: `Ping.spin`, `Servo32v3.spin`, `Simple_Serial.spin`<br>MIT (the repository's grant): `DirectPingParser.spin`, `DynamicMathLib.spin`, `FtoF.spin`, `FullDuplexSerialExt.spin`, `antbot_nosic_networking.spin`, `antbot_sebels.spin`, `equationparser_RPN.spin`, `pinout.spin`, `pinout_indoor.spin`, `pinout_outdoor.spin`, `propcamera_module_preproc_antbotlayout_pcb.spin`, `statemachine.spin`, `statemachine_debug.spin`, `timer.spin`<br>Propeller-only permission: `NOSIC_eeprom_driver.spin` | `Ping.spin` line 73: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation"<br>`NOSIC_eeprom_driver.spin` line 3: "Permission is given to use this in any program for the Parallax" |
-| `NTSC & PAL driver templates` | `NTSC_PAL_driver_templates` | Eric Ball | MIT | `NTSC_colorbars.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `NTSC 8x8 TV Text Driver` | `NTSC_8x8_TV_Text_Driver__char_mode_10_MIT_2009_12_08` | Doug Dingus | MIT | `char_mode_10_MIT_2009_12_08/char_mode_10.spin` line 1338: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `NeoPixel Driver` | `NeoPixel_Driver__NeoPixelTest_-_Archive_Date_2015.01.12_Time_06.22` | Chris Cantrell | MIT | `NeoPixelTest_-_Archive__[Date_2015.01.12__Time_06.22]/NeoPixel.spin` line 134: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Nest TV Text` | `Nest_TV_Text__Nestable_Tv` | Mike Lord | MIT | `Nestable_Tv/Mirror_TV.spin` line 704: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Neurosky MindFlex Interface` | `Neurosky_MindFlex_Interface` | not stated | MIT: `mindflex_eeg.spin`<br>MIT (the repository's grant): `FullDuplexSerialExt.spin` | `mindflex_eeg.spin` line 13: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:" |
-| `NewHaven Serial LCD Display driver` | `NewHaven_Serial_LCD_Display_driver__NewHaven_Serial_LCDS` | Ron Czapala | MIT: `NewHaven_Serial_LCDS/NewHaven_Serial_LCD.spin`<br>MIT (the repository's grant): `NewHaven_Serial_LCDS/NewHaven Serial demo.spin` | `NewHaven_Serial_LCDS/NewHaven_Serial_LCD.spin` line 254: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Nibble` | `Nibble` | Dennis B. Page | MIT | `FullDuplexSerial.spin` line 440: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Nintendo Game Boy Printer interface` | `Nintendo_Game_Boy_Printer_interface__GameBoyPrinter_1.0` | Joe Grand | MIT: `GameBoyPrinter_1.0/SPI_Spin.spin`<br>MIT (the repository's grant): `GameBoyPrinter_1.0/GameBoyPrinter.spin`, `GameBoyPrinter_1.0/GameBoyPrinter_Demo.spin` | `GameBoyPrinter_1.0/SPI_Spin.spin` line 112: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Nokia 5110 LCD driver` | `Nokia_5110_LCD_driver` | Jason Dorie | MIT | `Nokia5110.spin` line 258: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Nordic nRF2401 Rf Tranceiver Handler` | `Nordic_nRF2401_Rf_Tranceiver_Handler__Nordic_nrf2401_v1.05__SPIN_rf_test` | allen marincak | MIT (the repository's grant) |  |
-| `OLED96 Spin Driver Parallax Product ID 28087` | `OLED96_Spin_Driver_Parallax_Product_ID_28087__OLED96_DriverDemoV.5` | Terry E Trapp, KE4PJW | BSD + MIT: `OLED96_DriverDemoV.5/OLED96_AsmFast.spin`<br>MIT: `OLED96_DriverDemoV.5/Numbers.spin`, `OLED96_DriverDemoV.5/OLED96_DriverDemo.spin` | `OLED96_DriverDemoV.5/OLED96_AsmFast.spin` line 69: "BSD license, check license.txt for more information"<br>`OLED96_DriverDemoV.5/OLED96_AsmFast.spin` line 1829: "â”‚Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    â”‚"<br>`OLED96_DriverDemoV.5/Numbers.spin` line 807: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Octal Button Debouncer` | `Octal_Button_Debouncer__D8C_BUTDemo` | Kwabena W. Agyeman | MIT | `D8C_BUTDemo/#D8C_BUTDemo.spin` line 67: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Octal QTI Line Sensor Driver` | `Octal_QTI_Line_Sensor_Driver__D8C_QTIDemo` | Kwabena W. Agyeman | MIT | `D8C_QTIDemo/#D8C_QTIDemo.spin` line 77: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `One Pin TV Text` | `One_Pin_TV_Text` | Eric Ball | MIT: `OPTTdemo.spin`, `OnePinTVText.spin`, `hexfont.spin`, `hexfont2.spin`<br>MIT (the repository's grant): `AiChip_SmallFont_Atari_lsb_001.spin` | `OPTTdemo.spin` line 60: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Orientation Demo using H48C and HM55B` | `Orientation_Demo_using_H48C_and_HM55B__Orientation_Demo_using_H48C_and_HM55B` | Travis | MIT: `Orientation_Demo_using_H48C_and_HM55B/FullDuplexSerial.spin`, `Orientation_Demo_using_H48C_and_HM55B/Orientation Demo using H48C and HM55B.spin`, `Orientation_Demo_using_H48C_and_HM55B/Sensor.H48C.Accelerometer.spin`, `Orientation_Demo_using_H48C_and_HM55B/Sensor.HM55B.Compass.spin`<br>MIT (the repository's grant): `Orientation_Demo_using_H48C_and_HM55B/Library.SPI.spin` | `Orientation_Demo_using_H48C_and_HM55B/FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Overlay Loader` | `Overlay_Loader` | Cluso99 | MIT | `overlay_035.spin` line 194: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `P8X32A QuickStart board LED Fun` | `P8X32A_QuickStart_board_LED_Fun` | Rick Nungester | MIT (the repository's grant) |  |
-| `PAM-7Q Driver GPS spin` | `PAM-7Q_Driver_GPS_spin` | Tom Crawford | MIT (the repository's grant) |  |
-| `PASM demo routines` | `PASM_demo_routines` | Chris Gadd | MIT | `PASM 1 - 9 - Blinking LEDs.spin` line 200: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PC Debug Test & Blink LED Demo` | `PC_Debug_Test_Blink_LED_Demo__PCDebugBlinkLED`<br>`PC_Debug_Test_Blink_LED_Demo__PCDebugBlinkLED__PCDebugTest` | Jon Williams | MIT (the repository's grant) |  |
-| `PCF8574 Driver` | `PCF8574_Driver` | crgwbr | MIT: `PCF8574 Driver Test.spin`, `PCF8574_Driver.spin`<br>MIT (the repository's grant): `FullDuplexSerial.spin` | `PCF8574 Driver Test.spin` line 40: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PCF8583 Real Time Clock Driver` | `PCF8583_Real_Time_Clock_Driver` | photomankc | MIT: `PCF8583.spin`<br>MIT (the repository's grant): `Button.spin` | `PCF8583.spin` line 857: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PID Routines` | `PID_Routines` | crgwbr | MIT: `PID.spin`<br>MIT (the repository's grant): `PID-_Demo.spin` | `PID.spin` line 57: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `PING))) Demo` | `PING_Demo__Ping_Demo_-_Archive_Date_2011.06.13_Time_14.44` | Chris Savage (Parallax) | MIT | `Ping_Demo_-_Archive__Date_2011.06.13__Time_14.44/Ping.spin` line 71: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PIR Sensor` | `PIR_Sensor__PIR` | Joshua Donleson (parallax) | MIT | `PIR/PIR.spin` line 31: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated" |
-| `PPC Driver` | `PPC_Driver` | Michael Boswell | MIT | `PPC_DriverV1.2.spin` line 251: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PROPSHELL` | `PROPSHELL` | Stefan Wendler | MIT: `Full-Duplex_COMEngine.spin`, `LEDShellExampleH2M.spin`, `LEDShellExampleM2M.spin`, `SimpleExample.spin`, `propshell.spin`<br>the package's licence file: MIT: `LICENSE` | `Full-Duplex_COMEngine.spin` line 537: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PROPTB6612FNG` | `PROPTB6612FNG` | Stefan Wendler | MIT: `SimpleExample.spin`, `pwm.spin`, `tb6612fng.spin`<br>the package's licence file: MIT: `LICENSE` | `SimpleExample.spin` line 165: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PS2Controller` | `PS2Controller` | Chris Cantrell | MIT | `PS2Controller.spin` line 410: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PS2_Wrapper` | `PS2_Wrapper` | Kristian Charboneau | MIT: `PS2_Controller.spin`, `PS2_Wrapper.spin`, `Parallax Serial Terminal.spin`<br>MIT (the repository's grant): `PS2_Wrapper V2 test.spin` | `PS2_Controller.spin` line 248: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PSOne VGA drivers` | `PSOne_VGA_drivers` | Tim Moore | MIT: `VGA_512x128_Bitmap_PSOne.spin`, `VGA_CSYNC_I.spin`, `config.spin`, `kbm.spin`, `pcFullDuplexSerial4FC.spin`<br>MIT (the repository's grant): `psone.spin` | `VGA_512x128_Bitmap_PSOne.spin` line 220: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PWM 32 DEMO` | `PWM_32_DEMO` | Parallax Inc | MIT | `PWM_32_DEMO_v1.1.spin` line 117: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PWM Motor Driver (H Bridge)` | `PWM_Motor_Driver_H_Bridge` | Rick Price | MIT | `PWMMotorDriver.spin` line 150: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PWM_Nctrx` | `PWM_Nctrx` | Tracy Allen | MIT | `PWM_3ctrx_pasm_demo_0.spin` line 134: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PWM_triangle_ctrxbeat` | `PWM_triangle_ctrxbeat` | Tracy Allen | MIT (the repository's grant) |  |
-| `PWMx8` | `PWMx8__PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56` | Phil Pilgrim (PhiPi) | MIT: `PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56/PWMx8.spin`<br>MIT (the repository's grant): `PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56/PWMx8_demo.spin` | `PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56/PWMx8.spin` line 223: "Permission is hereby granted, free of charge, to any person obtaining a copy of" |
-| `Parallax Digital IO Board 4pin Serial Driver` | `Parallax_Digital_IO_Board_4pin_Serial_Driver` | Adrian Schwartzmann | MIT: `DigitalIO4pinDriver.spin`<br>MIT (the repository's grant): `Test_Digital_IO_Driver.spin` | `DigitalIO4pinDriver.spin` line 104: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Parallax Digital IO Board Driver` | `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_-_Archive_Date_2012.12.17_Time_20.12`<br>`Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_CountUp_-_Archive_Date_2012.12.17_Time_20.12` | Michael duPlessis | MIT | `Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Parallax Legacy Infrared Sensor` | `Parallax_Legacy_Infrared_Sensor` | Nick Randal | MIT | `ParallaxInfrared.spin` line 120: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Parallax Serial Terminal` | `Parallax_Serial_Terminal` | Jeff Martin | MIT | `Parallax Serial Terminal Demo.spin` line 128: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Parallax Servo Controller (Serial) driver V2` | `Parallax_Servo_Controller_Serial_driver_V2` | Austin Bowen | MIT | `ServoControllerSerial.spin` line 142: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `Parallel LCD Driver` | `Parallel_LCD_Driver` | Dan Miller | "Distribute Freely Unmodified" | `BS2_Functions.spin` line 16: "--- Distribute Freely Unmodified ---" |
-| `Pasm I2C Driver` | `Pasm_I2C_Driver` | Dave Hein | MIT | `pasm_i2c_driver.spin` line 502: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Paul's Standard Library` | `Paul_s_Standard_Library` | Paul | MIT (the repository's grant) |  |
 | `Pause` | `Pause` | Peter Quello | MIT (the repository's grant) |  |
-| `Ping PASM` | `Ping_PASM` | Pogertt | MIT | `Ping_Fast.spin` line 163: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Ping_Pasm` | `Ping_Pasm_2` | Pogertt | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `PinkV2` | `PinkV2` | Peter Verkaik | MIT (the repository's grant) |  |
-| `Pixel Driver (WS28xx & SK68xx)` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2017.10.26_Time_11.26`<br>`Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2018.04.30_Time_05.09` | Jon McPhalen | MIT | `jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]/jm_io_basic.spin` line 88: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `PlayStation 2 With Analog Buttons` | `PlayStation_2_With_Analog_Buttons` | Duane Degn | MIT | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Playstation 2 Controller Emulator` | `Playstation_2_Controller_Emulator` | Micah Dowty | MIT (the repository's grant) |  |
-| `Poker Probability` | `Poker_Probability` | I.Kövesdi | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Pololu miniIMU9v2_simple` | `Pololu_miniIMU9v2_simple` | BR | MIT | `miniIMU9v2_simple.spin` line 280: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Position controller driver V1.3 (PPC)` | `Position_controller_driver_V1.3_PPC` | Henk Kiela | MIT: `PPC_DriverV1.3.spin`, `Parallax Serial Terminal.spin`, `Simple_Serial.spin`<br>MIT (the repository's grant): `PPC Test 2.spin`, `Timing.spin` | `PPC_DriverV1.3.spin` line 282: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Prop Blade DMX & LED Painter Demo` | `Prop_Blade_DMX_LED_Painter_Demo` | Timothy D. Swieter | MIT | `Brilldea-GSCLK-Driver-Ver001.spin` line 136: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Prop Blade Switches Driver` | `Prop_Blade_Switches_Driver` | Timothy D. Swieter | MIT | `Brilldea-Prop_Blade-Switches-Driver-Ver011.spin` line 269: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `PropBOE-BOT Wheel Encoders` | `PropBOE-BOT_Wheel_Encoders` | Richard Brockmeier | MIT: `PropBOE Servos.spin`, `PropBOE Wheel Encoders.spin`, `Timing.spin`<br>MIT (the repository's grant): `Input Output Pins.spin`, `Parallax Serial Terminal Plus.spin`, `Propeller Board of Education.spin`, `Servos and Encoders Test.spin` | `PropBOE Servos.spin` line 545: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `PropBus, Single wire multi-propeller comm link` | `PropBus_Single_wire_multi-propeller_comm_link` | Mike Christle | MIT | `PropBus BC Test.spin` line 183: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `PropCMD` | `PropCMD` | localroger | MIT (the repository's grant) |  |
-| `Propeller Backpack TV Overlay` | `Propeller_Backpack_TV_Overlay__prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00` | Phil Pilgrim (PhiPi) | MIT | `prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00/PropBP_overlay_demo.spin` line 182: "Permission is hereby granted, free of charge, to any person obtaining a copy of" |
-| `Propeller Experiment Controller` | `Propeller_Experiment_Controller`<br>`Propeller_Experiment_Controller__Sample_Experiment_Codes` | Chris Varnon | MIT | `EXP_FSRW.spin` line 565: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `Propeller Life` | `Propeller_Life` | Ken Pitts | MIT | `PropellerLife.spin` line 486: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Propeller Loader` | `Propeller_Loader` | Chip Gracey (Parallax) | MIT | `PropellerLoader.spin` line 200: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Propeller RTC Emulator` | `Propeller_RTC_Emulator` | Parallax Inc | MIT | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Propeller Signal Generator` | `Propeller_Signal_Generator__PropellerSignalGeneratorV1_2_2` | Johannes Ahlebrand | MIT: `PropellerSignalGeneratorV1_2_2/PropellerSignalGenerator.spin`<br>MIT (the repository's grant): `PropellerSignalGeneratorV1_2_2/TestBench.spin` | `PropellerSignalGeneratorV1_2_2/PropellerSignalGenerator.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Propeller automotive tachometer digital display` | `Propeller_automotive_tachometer_digital_display__TACHOnly4X7_-_Archive_Date_2011.07.13_Time_12.26` | yarisboy | MIT | `TACHOnly4X7_-_Archive__Date_2011.07.13__Time_12.26/Synth.spin` line 66: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Propeller automotive_tachometer digital display` | `Propeller_automotive_tachometer_digital_display__Desktach1_-_Archive_Date_2011.07.05_Time_10.01` | yarisboy | MIT | `Desktach1_-_Archive__Date_2011.07.05__Time_10.01/Desktach.spin` line 79: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Propeller-based OBD-II Terminal using CAN bus` | `Propeller-based_OBD-II_Terminal_using_CAN_bus__OBD-II_Archive` | Chris Gadd | MIT | `OBD-II_Archive/CANbus controller OBD.spin` line 615: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Propeller_GPS` | `Propeller_GPS__Propeller_GPS` | Larry Wendell | MIT | `Propeller_GPS/F32_1_6.spin` line 1501: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Pulsadis detector` | `Pulsadis_detector` | Thierry Eggen, ON5TE | MIT: `Full-Duplex_COMEngine.spin`, `fsrw.spin`, `safe_spi.spin`<br>MIT (the repository's grant): `Pulsadis controller.spin`, `Pulsadis doc.spin`, `Pulsadis head.spin` | `Full-Duplex_COMEngine.spin` line 537: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Pulse Duration Monitor` | `Pulse_Duration_Monitor` | Miro Kefurt | MIT (the repository's grant) |  |
-| `Pulse stretcher` | `Pulse_stretcher` | Thierry Eggen, ON5TE | MIT | `stretcher.spin` line 144: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Pushbutton state reader` | `Pushbutton_state_reader` | microcontrolled | MIT (the repository's grant) |  |
-| `QTI_simple` | `QTI_simple` | BR | MIT | `QTI_simple.spin` line 68: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `QiK object for Pololu drives` | `QiK_object_for_Pololu_drives` | Henk Kiela | MIT: `FullDuplexSerial.spin`, `Parallax Serial Terminal.spin`, `QiK SetParameter1.spin`, `QiKCommands.spin`<br>MIT (the repository's grant): `Timing.spin` | `FullDuplexSerial.spin` line 336: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Quad quadrature encoder object` | `Quad_quadrature_encoder_object` | MarkT | MIT | `encoder-test.spin` line 94: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Quadrature Decoder` | `Quadrature_Decoder` | Luke Haywas | MIT | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Quadrature Encoder` | `Quadrature_Encoder` | Jeff Martin | MIT | `Quadrature_Encoder.spin` line 228: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Quadrature Encoder DRO` | `Quadrature_Encoder_DRO` | RSchultz | MIT: `QDRO_Basic_I2C_Driver.spin`<br>MIT (the repository's grant): `QDRO_Keyboard.spin`, `QDRO_Rotary_Encoder.spin`, `QDRO_Sparecogs.spin`, `QDRO_VGA.spin` | `QDRO_Basic_I2C_Driver.spin` line 241: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Quadrature Encoder and PID Controller Driver` | `Quadrature_Encoder_and_PID_Controller_Driver__PWM1C_PIDDemo_1_1` | Kwabena W. Agyeman | MIT | `PWM1C_PIDDemo_1_1/#PWM1C_PIDDemo.spin` line 197: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Quadrature encoder (16x) ported to C` | `Quadrature_encoder_16x_ported_to_C` | Henk Kiela | MIT (the repository's grant) |  |
-| `Quadrature interface SPI Lsi7366` | `Quadrature_interface_SPI_Lsi7366` | Henk Kiela | MIT | `FullDuplexSerialPlus.spin` line 396: "¦Permission is hereby granted, free of charge, to any person obtaining a copy of this  ¦" |
-| `QuickStart - Push-On, Push-Off - Touch Demo` | `QuickStart_-_Push-On_Push-Off_-_Touch_Demo` | Parallax Inc | MIT: `Touch Buttons LED Demo _ Push On _ Push Off _ v2.0.spin`<br>MIT (the repository's grant): `Touch Buttons 2.spin` | `Touch Buttons LED Demo _ Push On _ Push Off _ v2.0.spin` line 87: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `Quickstart Touch Buttons LED Patterns Demo v1.0` | `Quickstart_Touch_Buttons_LED_Patterns_Demo_v1.0` | Dennis B. Page | MIT: `Touch Buttons LED Patterns Demo v1.0.spin`<br>MIT (the repository's grant): `Touch Buttons.spin` | `Touch Buttons LED Patterns Demo v1.0.spin` line 146: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `Quickstart_LED_Sequence_Demo` | `Quickstart_LED_Sequence_Demo` | Justin McGillivary | MIT (the repository's grant) |  |
-| `RC4 cryptography` | `RC4_cryptography` | Jwood | "Distribute Freely Unmodified": `BS2_Functions.spin`<br>MIT: `RC4.spin`<br>MIT (the repository's grant): `A434.spin` | `BS2_Functions.spin` line 16: "--- Distribute Freely Unmodified ---"<br>`RC4.spin` line 124: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `RCTIME DEMO` | `RCTIME_DEMO` | Parallax Inc | MIT | `RCTIME.spin` line 64: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `RCTime PASM` | `RCTime_PASM__RCTime_PASM` | Brandon Nimon | MIT: `RCTime_PASM/FullDuplexSerial.spin`, `RCTime_PASM/RCTIME3.spin`<br>MIT (the repository's grant): `RCTime_PASM/Touch_Sensor_demo.spin` | `RCTime_PASM/FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `RCTime Plus` | `RCTime_Plus` | keezinator | MIT | `FloatMath.spin` line 207: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `RC_Servo_Control` | `RC_Servo_Control__RC_Servo_Control` | Gavin Garner | MIT | `RC_Servo_Control/Single_Servo_Assembly.spin` line 81: "MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated" |
-| `RFID PASM Reader` | `RFID_PASM_Reader__RFID_PASM_Reader` | Brandon Nimon | MIT: `RFID_PASM_Reader/FullDuplexSerial.spin`<br>MIT (the repository's grant): `RFID_PASM_Reader/RFID.spin`, `RFID_PASM_Reader/rfid_test.spin` | `RFID_PASM_Reader/FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `RFID.Reader.Writer` | `RFID.Reader.Writer` | TinkersALot | MIT | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `RFID_Demo` | `RFID_Demo` | Gavin Garner | MIT | `RFID_Demo.spin` line 111: "MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated" |
-| `RFM22 & RFM23 - (Ported Example)` | `RFM22_RFM23_-_Ported_Example` | Zack Lantz | MIT: `FullDuplexSerial.spin`<br>MIT (the repository's grant): `RFM23BP Ported Example.spin` | `FullDuplexSerial.spin` line 440: "¦Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ¦" |
-| `RN-XV Wifly FTP Client V01` | `RN-XV_Wifly_FTP_Client_V01` | Ben Thacker | MIT | `Parallax Serial Terminal Extended.spin` line 520: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `RN-XV Wifly Web Server V01` | `RN-XV_Wifly_Web_Server_V01` | Ben Thacker | MIT | `Parallax Serial Terminal Extended.spin` line 520: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `RX input & RC Receiver Input` | `RX_input_RC_Receiver_Input` | W9GFO | MIT | `LCD_16x2_GG.spin` line 378: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Radio Override` | `Radio_Override` | m.k. borri | MIT: `FullDuplexSerial.spin`<br>MIT (the repository's grant): `RadioOverrideDemo.spin`, `Servo32Simplified.spin`, `radio_override.spin` | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Real Time Clock` | `Real_Time_Clock` | Mathew Brown | MIT | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `S6b0724 text and graphics driver` | `S6b0724_text_and_graphics_driver` | Erik Friesen | MIT | `S6B0724V1.0.spin` line 1298: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SCA100T` | `SCA100T` | Rob van den Berg | MIT (the repository's grant) |  |
-| `SCP1000D0` | `SCP1000D0__SPC1000D0_Driver` | bmjbmj | MIT | `SPC1000D0_Driver/Demo.spin` line 88: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SD13305 monochrome display driver` | `SD13305_monochrome_display_driver` | Jacky2k | MIT (the repository's grant) |  |
-| `SDLoader` | `SDLoader` | Brian Riley | MIT | `fsrwFemto.spin` line 664: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
 | `SDM_graphics_XOR` | `SDM_graphics_XOR` | Steven Messenger | MIT | `MPE_XORGRA_114_SDM_mods6.spin` line 565: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SD_uAlfat` | `SD_uAlfat` | Jennifer | MIT: `FullDuplexSerial.spin`, `Simple_Numbers.spin`<br>MIT (the repository's grant): `SD_uAlfat.spin`, `SD_uAlfat_demo.spin` | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SEN-10121 demo` | `SEN-10121_demo` | Timelord | MIT | `ADXL345Object.spin` line 239: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `SHA-256` | `SHA-256` | MarkT | MIT: `Clock.spin`, `SHA-256.spin`, `SHA-test.spin`, `SerialMirror.spin`<br>MIT (the repository's grant): `Format.spin` | `Clock.spin` line 272: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SIDcog v1.3` | `SIDcog_v1.3__ExamplePlayRoutine`<br>`SIDcog_v1.3__ExampleSidDumpPlay`<br>`SIDcog_v1.3__SIDcog_V1.4` | Johannes Ahlebrand | MIT: `ExamplePlayRoutine/SIDcog.spin`, `ExampleSidDumpPlay/SIDcog.spin`, `ExampleSidDumpPlay/fsrw.spin`, `ExampleSidDumpPlay/mb_spi.spin`, `SIDcog_V1.4/SIDcog.spin`<br>MIT (the repository's grant): `ExamplePlayRoutine/CombinedWaveforms.bin`, `ExamplePlayRoutine/ExamplePlayroutine.spin`, `ExampleSidDumpPlay/CombinedWaveforms.bin`, `ExampleSidDumpPlay/ExampleSidDumpPlay.spin`, `SIDcog_V1.4/CombinedWaveforms.bin` | `ExamplePlayRoutine/SIDcog.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SMD500 Temp Module` | `SMD500_Temp_Module` | Earl | MIT (the repository's grant) |  |
-| `SN754410MotorDriver` | `SN754410MotorDriver__L293DMotorDriver` | movellan | MIT | `L293DMotorDriver/Demo.spin` line 52: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SNES Mouse and Gamepad Driver` | `SNES_Mouse_and_Gamepad_Driver__SNESMouse` | Ada Gottensträter | MIT | `SNESMouse/SNESmouse.spin` line 320: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SNEcog v0.6` | `SNEcog_v0.6__ExamplePlayRoutine`<br>`SNEcog_v0.6__ExampleSnDumpPlay` | Johannes Ahlebrand | MIT: `ExamplePlayRoutine/SNEcog.spin`, `ExampleSnDumpPlay/SNEcog.spin`, `ExampleSnDumpPlay/fsrw.spin`, `ExampleSnDumpPlay/mb_spi.spin`<br>MIT (the repository's grant): `ExamplePlayRoutine/ExamplePlayroutine.spin`, `ExampleSnDumpPlay/ExampleSnDumpPlay.spin` | `ExamplePlayRoutine/SNEcog.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SOMO-14D device operation` | `SOMO-14D_device_operation` | Gary Campbell | MIT | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SPDIF (digital audio) output` | `SPDIF_digital_audio_output` | Micah Dowty | MIT: `spdifOut.spin`<br>MIT (the repository's grant): `fsrw.spin`, `hss-spdif-demo.spin`, `sdspiqasm.spin`, `spdif-wav-demo.spin`, `yma-hssintro.hmus`, `yma_hss_v1.2_spdif.spin` | `spdifOut.spin` line 471: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SPI Assembly - Serial Peripheral Interface` | `SPI_Assembly_-_Serial_Peripheral_Interface` | Parallax Inc | MIT | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SPI Spin - Serial Peripheral Interface` | `SPI_Spin_-_Serial_Peripheral_Interface` | Parallax Inc | MIT | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SPIDriver` | `SPIDriver` | Erlend Fjosna | MIT | `SPIdriver.spin` line 247: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `SPIN LED blinker` | `SPIN_LED_blinker` | James Burrows | MIT | `timing.spin` line 66: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SSD1306 OLED Driver` | `SSD1306_OLED_Driver__OLED_084_SSD1306_-_Archive_Date_2013.11.30_Time_23.34` | MacTuxLin | MIT: `OLED_084_SSD1306_-_Archive__[Date_2013.11.30__Time_23.34]/Basic_I2C_Driver.spin`<br>MIT (the repository's grant): `OLED_084_SSD1306_-_Archive__[Date_2013.11.30__Time_23.34]/!OLED_084_SSD1306.spin` | `OLED_084_SSD1306_-_Archive__[Date_2013.11.30__Time_23.34]/Basic_I2C_Driver.spin` line 241: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `SSD1306_Driver_Plus` | `SSD1306_Driver_Plus__SSD1306_Driver_Plus` | Larry Wendell | MIT | `SSD1306_Driver_Plus/FloatString-v1_2.spin` line 522: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SSD1351 128x128 OLED parallel driver` | `SSD1351_128x128_OLED_parallel_driver__OLED-SSD1351-test-bst-archive-121109-232027` | MarkT | MIT | `OLED-SSD1351-test-bst-archive-121109-232027/OLED-SSD1351-test.spin` line 117: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `SSD1351 128x128 SPI OLED driver` | `SSD1351_128x128_SPI_OLED_driver__OLED-SSD1351-SPI-test-bst-archive-121112-172156` | MarkT | MIT | `OLED-SSD1351-SPI-test-bst-archive-121112-172156/OLED-SSD1351-SPI-test.spin` line 135: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `SYSLOG - Multicog debug & log to SD & Serial` | `SYSLOG_-_Multicog_debug_log_to_SD_Serial__Demo_SYSLOG_v1.3` | Alex Stanfield | MIT | `Demo_SYSLOG_v1.3/DS1307_RTCEngine.spin` line 357: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sample Palette Graphics Demo` | `Sample_Palette_Graphics_Demo` | Jim Fouch | MIT | `Graphics.spin` line 1860: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Say-It Driver` | `Say-It_Driver` | GENESIS | MIT | `BS2_Functions.spin` line 1259: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sensirion Demo` | `Sensirion_Demo` | Cam Thompson | MIT | `FloatString.spin` line 449: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sensirion_full Demo` | `Sensirion_full_Demo` | BR | MIT | `FloatMath.spin` line 207: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Serial Com` | `Serial_Com` | Aleks | MIT (the repository's grant) |  |
-| `Serial Router` | `Serial_Router` | m.k. borri | MIT: `SerialPortBank0.spin`, `SerialPortBank0A.spin`, `SerialPortBank0B.spin`, `SerialPortBank1.spin`, `SerialPortBank1A.spin`, `SerialPortBank1B.spin`, `SerialPortBank2.spin`, `SerialPortBank2A.spin`, `SerialPortBank2B.spin`, `Simple_Serial.spin`<br>MIT (the repository's grant): `FullDuplexSerialExt.spin`, `TwelveSerialPorts128.spin`, `TwelveSerialPorts32.spin`, `TwelveSerialPorts512.spin`, `nasa router firmware example 12sp.spin`, `serial_output_thingy.spin`, `stringoutput_external_buffer.spin` | `SerialPortBank0.spin` line 922: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SerialMirror` | `SerialMirror` | Carl Jacobs | MIT | `SerialMirror.spin` line 426: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `Servo Pulse Input` | `Servo_Pulse_Input` | DavidG | MIT | `ServoInput.spin` line 83: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Servo-4` | `Servo-4` | Bob Belleville | MIT (the repository's grant) |  |
-| `Servo32 V9` | `Servo32_V9` | Parallax Inc | MIT | `Servo32_Ramp_v2.spin` line 237: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
+| `SIDcog v1.3` | `SIDcog_v1.3__ExampleSidDumpPlay` | Johannes Ahlebrand | MIT: `ExampleSidDumpPlay/SIDcog.spin`, `ExampleSidDumpPlay/fsrw.spin`, `ExampleSidDumpPlay/mb_spi.spin`<br>MIT (the repository's grant): `ExampleSidDumpPlay/CombinedWaveforms.bin`, `ExampleSidDumpPlay/ExampleSidDumpPlay.spin` | `ExampleSidDumpPlay/SIDcog.spin` line 7: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `Servos and Encoders Calibration` | `Servos_and_Encoders_Calibration` | Richard Brockmeier | MIT: `PropBOE Servos.spin`, `PropBOE Wheel Encoders.spin`, `SD-MMC_FATEngine.spin`, `Timing.spin`<br>MIT (the repository's grant): `Input Output Pins.spin`, `Parallax Serial Terminal Plus.spin`, `PropBOE MicroSD.spin`, `Propeller Board of Education.spin`, `Servos and Encoders Calibration.spin` | `PropBOE Servos.spin` line 545: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Seven Segments of Fun LED Driver` | `Seven_Segments_of_Fun_LED_Driver__seven_segments_of_fun` | Tom Talbot | MIT | `seven_segments_of_fun/seven segment DEMO.spin` line 56: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Seven segment display driver, and Charlieplex driver` | `Seven_segment_display_driver_and_Charlieplex_driver` | Chris Gadd | MIT | `SevenSegment_Charlieplex_driver.spin` line 391: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Seven-segment display` | `Seven-segment_display` | Steve Nicholson | MIT (the repository's grant) |  |
-| `Shell Sort` | `Shell_Sort` | Drew Walton | MIT: `ShellSort.spin`, `ShellSortTest.spin`<br>MIT (the repository's grant): `FullDuplexSerialPlus.spin` | `ShellSort.spin` line 45: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Shift Register Object` | `Shift_Register_Object` | microcontrolled | MIT (the repository's grant) |  |
-| `Shift Register in and out` | `Shift_Register_in_and_out` | Karman | MIT: `FullDuplexSerial.spin`, `SimpleDebug.spin`<br>MIT (the repository's grant): `Shift input and output.spin` | `FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Simple Debug` | `Simple_Debug__SimpleDebug_-_Archive_Date_2008.02.27_Time_15.50` | Jon Williams | MIT | `SimpleDebug_-_Archive__Date_2008.02.27__Time_15.50/FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Simple Driver for ADC0831 A to D Converter` | `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` | D. Hamilton | MIT | `ADC0831_Driver/ADC_Driver.spin` line 72: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated" |
-| `Simple GPS-Module Test Program` | `Simple_GPS-Module_Test_Program` | Jon Titus | MIT: `Extended_FDSerial.spin`, `FullDuplexSerial.spin`<br>MIT (the repository's grant): `GPS_Basic_RMC_ Demo.spin`, `Timing.spin` | `Extended_FDSerial.spin` line 345: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Simple Propeller Assembly Debugger (SPAD)` | `Simple_Propeller_Assembly_Debugger_SPAD` | Jim Coleman | MIT (the repository's grant) |  |
-| `Simple Radio Control Capture & Repeat to Servo` | `Simple_Radio_Control_Capture_Repeat_to_Servo__Simple_Radio_Control_Capture_Repeat` | Travis | MIT: `Simple_Radio_Control_Capture__Repeat/FullDuplexSerial.spin`, `Simple_Radio_Control_Capture__Repeat/Servo32v3.spin`<br>MIT (the repository's grant): `Simple_Radio_Control_Capture__Repeat/Simple_Radio_Control_Capture_&_Repeat.spin` | `Simple_Radio_Control_Capture__Repeat/FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Simple SD Boot Loader` | `Simple_SD_Boot_Loader` | Wm Steele | MIT (the repository's grant) |  |
-| `Simple Serial` | `Simple_Serial`<br>`Simple_Serial__Simple_Serial_-_Archive_Date_2014.02.07_Time_10.37` | Chip Gracey (Parallax) | MIT | `Simple_Serial.spin` line 128: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `SimpleSD` | `SimpleSD` | Chris Cantrell | MIT: `Parallax Serial Terminal.spin`<br>MIT (the repository's grant): `SDCard.spin`, `SimpleSD.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
 | `Singing (16th Century, 4-part Harmony)` | `Singing_16th_Century_4-part_Harmony__SingingDemo_-_Archive_Date_2008.02.27_Time_14.47` | Chip Gracey (Parallax) | MIT | `SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/SingingDemo.spin` line 301: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Singing (Seven)` | `Singing_Seven__SingingDemoSeven_-_Archive_Date_2008.02.27_Time_14.49` | Chip Gracey (Parallax) | MIT | `SingingDemoSeven_-_Archive__Date_2008.02.27__Time_14.49/SingingDemoSeven.spin` line 322: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Single Pin Sigma Delta ADC Driver v1` | `Single_Pin_Sigma_Delta_ADC_Driver_v1` | Parallax Inc | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Single cog GPS receiver, parser, & converter` | `Single_cog_GPS_receiver_parser_converter__GPS_demo_-_Archive`<br>`Single_cog_GPS_receiver_parser_converter__GPS_demo_lite_-_Archive` | Chris Gadd | MIT: `GPS_demo_-_Archive/FullDuplexSerial.spin`, `GPS_demo_-_Archive/GPS parser 1.03.spin`, `GPS_demo_lite_-_Archive/FullDuplexSerial.spin`, `GPS_demo_lite_-_Archive/GPS parser lite 1.03.spin`<br>MIT (the repository's grant): `GPS_demo_-_Archive/GPS demo.spin`, `GPS_demo_-_Archive/GPS generator.spin`, `GPS_demo_lite_-_Archive/GPS demo lite.spin`, `GPS_demo_lite_-_Archive/GPS generator.spin` | `GPS_demo_-_Archive/FullDuplexSerial.spin` line 440: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sixteen-segment display` | `Sixteen-segment_display__Sixteen-segment_V1.6_-_Archive_Date_2014.12.21_Time_20.43` | Steve Stuart | MIT | `Sixteen-segment_V1.6_-_Archive__[Date_2014.12.21__Time_20.43]/STRINGS.spin` line 296: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Software-only RFID reader` | `Software-only_RFID_reader` | Micah Dowty | MIT (the repository's grant) |  |
-| `Solar Position Calculator & Almanac` | `Solar_Position_Calculator_Almanac__solarobject_1` | Prophead100 | MIT: `solarobject_1/Analemma_Trace_Demo.spin`, `solarobject_1/Float32A.spin`, `solarobject_1/Float32Full.spin`, `solarobject_1/FloatMath.spin`, `solarobject_1/FloatString.spin`, `solarobject_1/Helio_Stat_Demo.spin`, `solarobject_1/PWM2C_SEREngine.spin`, `solarobject_1/Parallax Serial Terminal.spin`, `solarobject_1/PropellerRTC_Emulator_Modified.spin`, `solarobject_1/Simple_Serial.spin`, `solarobject_1/Solar2.4.spin`, `solarobject_1/Solar_Almanac.spin`, `solarobject_1/Solar_Path_Demo.spin`, `solarobject_1/Solar_Servo_Calibration.spin`, `solarobject_1/Solar_Tracker_Demo.spin`<br>MIT (the repository's grant): `solarobject_1/DoNothing.spin` | `solarobject_1/Analemma_Trace_Demo.spin` line 317: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sonar SRF-04` | `Sonar_SRF-04` | janb | MIT | `J-SonarSFR04-v1.spin` line 68: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sony IR Decoder` | `Sony_IR_Decoder` | John Fisher | "Distribute Freely Unmodified": `BS2_Functions.spin`<br>MIT (the repository's grant): `SevenSegment.spin`, `Sony_IR_Decoder.spin` | `BS2_Functions.spin` line 16: "--- Distribute Freely Unmodified ---" |
-| `Sony Playstation 2 Controller` | `Sony_Playstation_2_Controller` | Juan Carlos Orozco | MIT | `PS2_Controller.spin` line 248: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sorting Algorithms in SPIN or PASM` | `Sorting_Algorithms_in_SPIN_or_PASM__SortingAlgorithms102` | Brandon Nimon | MIT | `SortingAlgorithms102/sort_dec.spin` line 390: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Spare COGs` | `Spare_COGs` | Alex Mackinnon | MIT (the repository's grant) |  |
-| `SparkFun Serial LCD driver` | `SparkFun_Serial_LCD_driver__SparkFun_Serial_LCD_3` | Ron Czapala | MIT: `SparkFun_Serial_LCD_3/SparkFun_Serial_LCD.spin`<br>MIT (the repository's grant): `SparkFun_Serial_LCD_3/demo.spin` | `SparkFun_Serial_LCD_3/SparkFun_Serial_LCD.spin` line 223: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sparkfun's Huge LCD with Bigchars from ROM` | `Sparkfun_s_Huge_LCD_with_Bigchars_from_ROM` | Massimo De Marchi | MIT | `HugeLcdDriver1.10_db.spin` line 474: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Speaker Driver` | `Speaker_Driver__E555_SPKDemo` | Kwabena W. Agyeman | MIT | `E555_SPKDemo/#E555_SPKDemo.spin` line 57: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Speech Recognition (comparison)` | `Speech_Recognition_comparison__speechrecognition` | microcontrolled | MIT (the repository's grant) |  |
-| `Spin Stamp Code for the Boe-Bot` | `Spin_Stamp_Code_for_the_Boe-Bot` | Jim Coleman | MIT (the repository's grant) |  |
-| `Spin and Pasm Debugger - Zero footprint` | `Spin_and_Pasm_Debugger_-_Zero_footprint` | Cluso99 | MIT | `ClusoDebuggerDemoPasm_275.spin` line 165: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Spin object to drive TMS9918A (or compatible) Video Display Processor` | `Spin_object_to_drive_TMS9918A_or_compatible_Video_Display_Processor__TMS9918_spin` | Zoltan Pekic | MIT (the repository's grant) |  |
-| `SpinLMM` | `SpinLMM__SpinLMM10` | Dave Hein | MIT | `SpinLMM10/HalfDuplexSerial.spin` line 197: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Spinneret & Micro SD Card Web Page` | `Spinneret_Micro_SD_Card_Web_Page__Auxiliary_Files`<br>`Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` | Greg Denson | MIT | `Auxiliary_Files/STREngine.spin` line 453: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Stack Length` | `Stack_Length__Stack_Length_Demo_-_Archive_Date_2010.03.19_Time_11.05` | Jeff Martin | MIT | `Stack_Length_Demo_-_Archive__Date_2010.03.19__Time_11.05/Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Stack Length 2` | `Stack_Length_2` | Grant Gysbers | MIT | `Stack_Length_2.spin` line 181: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Stepper Motor Driver (PASM)` | `Stepper_Motor_Driver_PASM` | DDS | MIT: `_StepDriver.spin`<br>MIT (the repository's grant): `LCD_16x2_8Bit.spin` | `_StepDriver.spin` line 380: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Stingray motor & motion control` | `Stingray_motor_motion_control` | NSchoemaker | MIT | `SRMotorControl.spin` line 319: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `String Library` | `String_Library` | Kwabena W. Agyeman | MIT | `ASCII0_STREngine_1.spin` line 477: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `StringKeyMap` | `StringKeyMap` | Chris Cantrell | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Strings Library` | `Strings_Library__STRINGS` | Brandon Nimon | MIT: `STRINGS/FullDuplexSerial.spin`, `STRINGS/STRINGS.spin`<br>MIT (the repository's grant): `STRINGS/STRINGS_demo.spin`, `STRINGS/STRINGS_simple_demo.spin` | `STRINGS/FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Strings Library v2` | `Strings_Library_v2__STRINGS2` | Brandon Nimon | MIT: `STRINGS2/FullDuplexSerial.spin`, `STRINGS2/STRINGS.spin`, `STRINGS2/STRINGS2.spin`<br>MIT (the repository's grant): `STRINGS2/STRINGS_simple_demo.spin`, `STRINGS2/STRINGS_speed_demo.spin` | `STRINGS2/FullDuplexSerial.spin` line 310: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Succesive Aproximation Normalization Filter` | `Succesive_Aproximation_Normalization_Filter` | Parallax Inc | MIT: `Parallax Serial Terminal.spin`, `Succesive Aproximation Normalization Filter v1.1.spin`<br>MIT (the repository's grant): `Succesive Aproximation Normalization Filter v1.1 DEMO.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Sure Electronics 6432 bi-color LED Matrix Driver` | `Sure_Electronics_6432_bi-color_LED_Matrix_Driver` | fsafstrom | MIT | `6432_Demo_10.spin` line 42: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Sure Transceiver Demo` | `Sure_Transceiver_Demo` | Ray Tracy | MIT: `ABoard.spin`, `BBoard.spin`, `FourPortSerial.spin`<br>MIT (the repository's grant): `MyLed1.spin`, `SureDemo.spin` | `ABoard.spin` line 205: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `T6963 240x128 Driver` | `T6963_240x128_Driver` | Erik Friesen | MIT | `T6963_240x128_1_1.spin` line 1298: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TCM Sensor` | `TCM_Sensor__TCMDemo` | Earl Foster | MIT | `TCMDemo/FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TCM75 and HP03D I2C drivers` | `TCM75_and_HP03D_I2C_drivers` | Tim Moore | MIT | `config.spin` line 150: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TCS3200-DB Driver` | `TCS3200-DB_Driver` | John Board | MIT: `Serial.spin`<br>MIT (the repository's grant): `TAOSDriver.spin`, `TAOSExample.spin` | `Serial.spin` line 345: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TCS3471 Color Light-to-Digital Converter` | `TCS3471_Color_Light-to-Digital_Converter` | Randy Kesler | MIT: `Parallax Serial Terminal.spin`, `TCS3471.spin`, `TCS3471_test.spin`<br>Propeller-only permission: `Basic_I2C_Driver_1.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this"<br>`Basic_I2C_Driver_1.spin` line 3: "Permission is given to use this in any program for the Parallax" |
-| `TLC1543 11 channel 5V 38k SPS serial ADC driver` | `TLC1543_11_channel_5V_38k_SPS_serial_ADC_driver` | Mark Owen | MIT | `BBTestsADC1543.spin` line 104: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TLC5940 Driver` | `TLC5940_Driver` | Timothy D. Swieter | MIT | `Brilldea-GSCLK-Driver-Ver001.spin` line 136: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TLC5940_Driver` | `TLC5940_Driver_2` | Heath Paddock | MIT | `Example.spin` line 60: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TLV2543 ADC driver` | `TLV2543_ADC_driver` | Tim Moore | MIT | `adctest.spin` line 81: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TMP102 Digital Thermostat Spin Driver` | `TMP102_Digital_Thermostat_Spin_Driver` | photomankc | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
 | `TPA81Object` | `TPA81Object` | Joe Lucia | MIT (the repository's grant) |  |
-| `TSL1401 Linescan Imaging Sensor Binary Driver` | `TSL1401_Linescan_Imaging_Sensor_Binary_Driver` | John Abshier | MIT | `FullDuplexSerialPlus.spin` line 599: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `TSL230 driver and demo` | `TSL230_driver_and_demo__TSL230R_Demo__tsl230_DEMO_-_Archive_Date_2007.12.21_Time_17.25` | Paul Baker (Parallax) | MIT | `TSL230R_Demo/tsl230 DEMO - Archive  [Date 2007.12.21  Time 17.25]/tsl230.spin` line 113: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `TSL230_clockin_demo` | `TSL230_clockin_demo` | BR | MIT (the repository's grant) |  |
-| `TSL3301 digital line sensor driver` | `TSL3301_digital_line_sensor_driver` | Marty Lawson | MIT | `TSL3301_driver_spn_v1.spin` line 120: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Tele-op Bot` | `Tele-op_Bot` | Muhammad Syamim | MIT: `Servo8Fast_vZ2.spin`, `i2cDriver.spin`<br>MIT (the repository's grant): `CommControl.spin`, `MotorControl.spin`, `MyLiteKit.spin`, `SensorControl.spin`, `ToF_edited.spin`, `Ultra.spin` | `Servo8Fast_vZ2.spin` line 232: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Template for 5.00Mhz crystal` | `Template_for_5.00Mhz_crystal` | Thomas E. McInnes | MIT | `Mouse.spin` line 480: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Texas Instruments SN76489 emulator` | `Texas_Instruments_SN76489_emulator__TI_SN76489` | Francesco de Simone | MIT: `TI_SN76489/Cog_SPI_Driver_014.spin`, `TI_SN76489/SN76489_031.spin`, `TI_SN76489/Serial_keyboard_010.spin`<br>MIT (the repository's grant): `TI_SN76489/JB_tv_02.spin`, `TI_SN76489/JTC_Tile_Drv.spin`, `TI_SN76489/JTC_Tile_Renderer.spin`, `TI_SN76489/Sound_Bounces.spin`, `TI_SN76489/Sound_Explosions.spin`, `TI_SN76489/tile.dat` | `TI_SN76489/Cog_SPI_Driver_014.spin` line 815: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Text based GUI for VGA_HiRes_Text Driver (revised)` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` | allen marincak | MIT | `VGAHiResTextGUIDemo1.2/InputField.spin` line 176: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Thermal Imager Demo (ZyTemp to VGA)` | `Thermal_Imager_Demo_ZyTemp_to_VGA__Thermal_Imager_-_Archive_Date_2010.05.18_Time_03.10` | DogP | MIT | `Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10/SPI_Spin.spin` line 133: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Time` | `Time` | Austin Bowen | MIT | `Time.spin` line 36: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" |
-| `Timer` | `Timer__Timer-Object` | Jon Williams | MIT (the repository's grant) |  |
-| `Timer32` | `Timer32__Timer32_1` | jmspaggi | MIT | `Timer32_1/Timer32.spin` line 222: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Timer_PlusCountdown` | `Timer_PlusCountdown` | jagrifen | MIT | `Timer_plus_countdown.spin` line 175: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Timing.spin` | `Timing.spin` | Jon Titus | MIT (the repository's grant) |  |
-| `Tiny Logo for the S2` | `Tiny_Logo_for_the_S2__tinylogo_2` | Michael D | MIT | `tinylogo_2/FullDuplexSerialPlus.spin` line 396: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Trending Barometer` | `Trending_Barometer` | G3CWI-Richard | MIT | `29124_altimeter.spin` line 1630: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Trigonometric Integer Math Library` | `Trigonometric_Integer_Math_Library` | Kwabena W. Agyeman | MIT | `SL32_INTEngine_2.spin` line 2257: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 | `Txx - Fast Serial Transmitter for PASM and Spin` | `Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin` | Jac Goudsmit | MIT: `txx.spin`<br>MIT (the repository's grant): `txxdemo.spin` | `txx.spin` line 1239: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `UART DataLogger Lite` | `UART_DataLogger_Lite` | I.Kövesdi | MIT | `DataLogger_Lite_CSV.spin` line 1079: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `UART Datalogger` | `UART_Datalogger` | I.Kövesdi | MIT | `DataLogger_UART_Demo.spin` line 1633: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `USB and Bluetooth Host Stack` | `USB_and_Bluetooth_Host_Stack` | Micah Dowty | MIT: `bluetooth-hciusb.spin`, `bluetooth-host.spin`, `bluetooth-keyring-test.spin`, `bluetooth-keyring.spin`, `bluetooth-ring.spin`, `bluetooth-serial.spin`, `fsrw-usb.spin`, `test-fsrw-usb.spin`, `usb-fs-host-debug-bluetooth.spin`, `usb-fs-host-debug.spin`, `usb-fs-host.spin`, `usb-ft232.spin`, `usb-modem.spin`, `usb-storage.spin`<br>MIT (the repository's grant): `serial-demo.spin`, `test-bluetooth.spin`, `test-enumerate.spin`, `test-ft232-loopback.spin`, `test-ft232.spin`, `test-hid.spin`, `test-modem.spin`, `test-storage.spin` | `bluetooth-hciusb.spin` line 597: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Ultrasonic_VGA_Demo` | `Ultrasonic_VGA_Demo` | Richard Jones | MIT (the repository's grant) |  |
-| `Unipolar Stepper` | `Unipolar_Stepper` | Larry McGrew | MIT | `Unipolar Stepper.spin` line 162: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `VB6 and Google` | `VB6_and_Google__hello_07_-_Archive_Date_2011.07.24_Time_22.31` | Greg Denson | MIT | `hello_07_-_Archive__Date_2011.07.24__Time_22.31/Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `VB6 or VB.Net with LED` | `VB6_or_VB.Net_with_LED__hello_05_-_Archive_Date_2011.07.07_Time_08.39` | Greg Denson | MIT | `hello_05_-_Archive__Date_2011.07.07__Time_08.39/Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `VC0706 serial JPEG camera driver` | `VC0706_serial_JPEG_camera_driver` | m.k. borri | MIT (the repository's grant) |  |
-| `VEX RC Receiver De-multiplexer` | `VEX_RC_Receiver_De-multiplexer` | Scott Gray | MIT (the repository's grant) |  |
-| `VGA 1280x1024 Tile Driver with Cursor` | `VGA_1280x1024_Tile_Driver_with_Cursor__VGA_Tile_Driver_Demo2_-_Archive_Date_2008.02.27_Time_15.00` | Chip Gracey (Parallax) | MIT | `VGA_Tile_Driver_Demo2_-_Archive__Date_2008.02.27__Time_15.00/vga_1280x1024_tile_driver_with_cursor.spin` line 527: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `VGA 1600x1200 Tile Driver with Cursor` | `VGA_1600x1200_Tile_Driver_with_Cursor__VGA_Tile_Driver_Demo3_-_Archive_Date_2008.02.27_Time_15.03` | Chip Gracey (Parallax) | MIT | `VGA_Tile_Driver_Demo3_-_Archive__Date_2008.02.27__Time_15.03/vga_1600x1200_tile_driver_with_cursor.spin` line 509: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `VGA 40x18 ROM Font` | `VGA_40x18_ROM_Font` | localroger | MIT: `VGA_40x18_rom_text.spin`, `vga_40x18_rom_rc.spin`<br>MIT (the repository's grant): `vga_40x18_rom_hc.spin` | `VGA_40x18_rom_text.spin` line 251: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `VGA HiRes Font Pack - Onkyo's VFD Font with Single & Double Box Drawing` | `VGA_HiRes_Font_Pack_-_Onkyo_s_VFD_Font_with_Single_Double_Box_Drawing` | Grant Gysbers | MIT (the repository's grant) |  |
-| `VGA HiRes Text` | `VGA_HiRes_Text__VGA_HiRes_Text_Demo_-_Archive_Date_2008.02.27_Time_15.06` | Chip Gracey (Parallax) | MIT | `VGA_HiRes_Text_Demo_-_Archive__Date_2008.02.27__Time_15.06/VGA_HiRes_Text.spin` line 507: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `VGA_1024` | `VGA_1024` | Jim | MIT | `VGA_1024.spin` line 394: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `VGA_640x240_Bitmap` | `VGA_640x240_Bitmap` | William Henning | MIT (the repository's grant) |  |
-| `VGA_MX2125_DISPLAY` | `VGA_MX2125_DISPLAY` | emmanuelp | MIT | `Float32A.spin` line 795: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `VL6180Driver` | `VL6180Driver` | Erlend Fjosna | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Velleman VMA203 KeyPad Input` | `Velleman_VMA203_KeyPad_Input` | Miro Kefurt | MIT | `LCD_16x2_4Bit-VMA203H.spin` line 318: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Velleman VMA203 LCD Driver` | `Velleman_VMA203_LCD_Driver` | Miro Kefurt | MIT | `DEMO_LCD_16x2_4Bit-VMA203H.spin` line 106: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Victor 88x Speed Controller Driver` | `Victor_88x_Speed_Controller_Driver__Victor_Speed_Controller` | Bryan Kobe | MIT (the repository's grant) |  |
-| `Vinculum SPI Driver` | `Vinculum_SPI_Driver` | tekochip | MIT | `Vinculum_1_1.spin` line 819: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Vizic SmartGPU2 LCD Family` | `Vizic_SmartGPU2_LCD_Family` | Jim Edwards | MIT: `Clock.spin`, `FullDuplexSerial.spin`, `VizicSmartGPU2LCD.spin`, `VizicSmartGPU2LCDTest.spin`<br>MIT (the repository's grant): `Format.spin` | `Clock.spin` line 272: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Vocal Tract` | `Vocal_Tract__VocalTractDemo_mama_-_Archive_Date_2008.02.27_Time_14.40`<br>`Vocal_Tract__VocalTractDemo_mixer_-_Archive_Date_2008.02.27_Time_14.45` | Chip Gracey (Parallax) | MIT | `VocalTractDemo_mama_-_Archive__Date_2008.02.27__Time_14.40/VocalTract.spin` line 725: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `WALTR - S2 - Logo - Bluetooth - Pen Lifter` | `WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` | lukazi | MIT: `FullDuplexSerial_rr004.spin`, `Servo32v7.spin`, `s2.spin`<br>MIT (the repository's grant): `WALTR_JustLogo_r01.spin`, `WALTR_r01.spin` | `FullDuplexSerial_rr004.spin` line 329: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760249 Tri-LED strip` | `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760249_Tri-LED_strip` | Doug Hilton | MIT | `RadioShack_2760249.spin` line 446: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760339 Tri-LED strip` | `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760339_Tri-LED_strip` | Doug Hilton | MIT | `jm_ws2812.spin` line 447: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `WWVB NIST Time Signal Decoder` | `WWVB_NIST_Time_Signal_Decoder__WWVB_Time_decoder_w8an_Date_2015.02.23_Time_22.57` | Steve Stuart | MIT | `WWVB_Time_decoder_(w8an)_[Date_2015.02.23__Time_22.57]/Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `WX ESP8266 SPIN Get Started` | `WX_ESP8266_SPIN_Get_Started` | Ed Blanckenberg | MIT: `Page_Controls_Light_1.spin`, `Text_Page_To_Micro_1.spin`, `Val_From_Micro_1.spin`<br>MIT (the repository's grant): `WXstart_1.spin` | `Page_Controls_Light_1.spin` line 266: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Walking Ring Sine Generators` | `Walking_Ring_Sine_Generators` | tubular | MIT | `Walking_Ring_Sine_Generator_v01_16Step.spin` line 46: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Wav Players` | `Wav_Players__WavPlayers` | Raymond Allen | MIT: `WavPlayers/PlayWav_16bitStereo.spin`, `WavPlayers/PlayWav_8bit.spin`, `WavPlayers/Play_16bitMono.spin`<br>MIT (the repository's grant): `WavPlayers/test8c.wav` | `WavPlayers/PlayWav_16bitStereo.spin` line 200: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `WebTV Keyboard Object` | `WebTV_Keyboard_Object__WebTV_Keyboard_Demo_-_Archive_Date_2011.06.03_Time_18.29` | Jeff Ledger | MIT: `WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/Parallax Serial Terminal.spin`, `WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/WebTV_Keyboard_Demo.spin`<br>MIT (the repository's grant): `WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/webtv_keyboard.spin` | `WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `Wheel_Controller` | `Wheel_Controller` | Don Ternyila | MIT (the repository's grant) |  |
-| `Wii Classic Controller Driver` | `Wii_Classic_Controller_Driver` | DogP | MIT: `ClassicCtrl.spin`, `Extended_FDSerial.spin`, `FullDuplexSerial.spin`<br>MIT (the repository's grant): `TestClassic.spin`, `i2cObject.spin` | `ClassicCtrl.spin` line 144: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Wii MotionPlus Driver` | `Wii_MotionPlus_Driver` | DogP | MIT: `Extended_FDSerial.spin`, `Float32A.spin`, `Float32Full.spin`, `FullDuplexSerial.spin`, `MotionPlus.spin`<br>MIT (the repository's grant): `TestMotionPlus.spin`, `i2cObject.spin` | `Extended_FDSerial.spin` line 345: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Wii Nunchuck Driver` | `Wii_Nunchuck_Driver` | DogP | MIT: `Extended_FDSerial.spin`, `Float32A.spin`, `Float32Full.spin`, `FullDuplexSerial.spin`, `Nunchuck.spin`<br>MIT (the repository's grant): `TestNunchuck.spin`, `i2cObject.spin` | `Extended_FDSerial.spin` line 345: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Wiimote IR blob tracking camera` | `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` | Graham Stabler | MIT (the repository's grant) |  |
-| `Winbond Flash and Microchip SRAM Driver` | `Winbond_Flash_and_Microchip_SRAM_Driver`<br>`Winbond_Flash_and_Microchip_SRAM_Driver__C3_Files` | Michael Green | MIT | `FemtoBasic.spin` line 1423: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `Wiznet W5100 Indirect Parallel Driver` | `Wiznet_W5100_Indirect_Parallel_Driver` | Timothy D. Swieter | MIT | `W5100_Indirect_Driver.spin` line 1858: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Wiznet W5100 SPI Driver` | `Wiznet_W5100_SPI_Driver` | Timothy D. Swieter | MIT | `W5100_SPI_Driver.spin` line 1894: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Wiznet W5200 Driver` | `Wiznet_W5200_Driver`<br>`Wiznet_W5200_Driver__W5200_Driver_Demo_1_3_1` | Benjamin Yaroch | MIT | `W5200_Driver.spin` line 1546: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Wiznet W5500 Driver` | `Wiznet_W5500_Driver`<br>`Wiznet_W5500_Driver__W5500_Driver_Demo_1_0_2` | Benjamin Yaroch | MIT | `W5500_Driver_0.spin` line 1558: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `X Band Motion Detector` | `X_Band_Motion_Detector__X_Band_Motion_Detector_V1.0` | Joshua Donleson (parallax) | MIT: `X_Band_Motion_Detector_V1.0/Parallax Serial Terminal.spin`, `X_Band_Motion_Detector_V1.0/X Band Motion Detector.spin`<br>MIT (the repository's grant): `X_Band_Motion_Detector_V1.0/Test X Band Motion Detector.spin` | `X_Band_Motion_Detector_V1.0/Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `X10 Interface TW523` | `X10_Interface_TW523` | Sal Mustafa | MIT (the repository's grant) |  |
-| `X10 Powerline Interface` | `X10_Powerline_Interface` | darco | MIT (the repository's grant) |  |
-| `XBee Tranceiver Object - FullDuplexSerial4 version` | `XBee_Tranceiver_Object_-_FullDuplexSerial4_version` | Albert Emanuel Milani | MIT | `XBee_Object_FDS4.spin` line 1029: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `XBee Transceiver AT-API Object` | `XBee_Transceiver_AT-API_Object` | Martin Hebel | MIT | `XBee_Object_2.spin` line 951: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `XOR Cipher` | `XOR_Cipher` | Michael King | MIT | `XorEncrypt.spin` line 53: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `Xbox 360 Chatpad 'Keyboard' Object` | `Xbox_360_Chatpad_Keyboard_Object__Chatpad_Demo_Version1.0` | Greg Porter | MIT | `Chatpad_Demo_Version1.0/ChatPad_ObjectV10.spin` line 1145: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ZyTemp Infrared Thermometer Driver` | `ZyTemp_Infrared_Thermometer_Driver` | DogP | MIT | `FullDuplexSerial.spin` line 304: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `adc0831_block` | `adc0831_block` | BR | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `adc0831_fast` | `adc0831_fast` | BR | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `adc0831_slow` | `adc0831_slow` | BR | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `ads1118` | `ads1118__Spin` | not stated | MIT: `Spin/ADS1118.spin`, `Spin/FullDuplexSerial.spin`<br>MIT (the repository's grant): `Spin/ADS1118Demo.spin` | `Spin/ADS1118.spin` line 244: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `beau1button` | `beau1button` | BR | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `c3088 (cmucam) ASCII camera driver` | `c3088_cmucam_ASCII_camera_driver` | m.k. borri | MIT (the repository's grant) |  |
-| `cogArrays` | `cogArrays` | James Burrows | MIT: `ArraysInCOG.spin`, `ArraysInHUB.spin`<br>MIT (the repository's grant): `Debug_PC.spin`, `fullduplexserial.spin` | `ArraysInCOG.spin` line 130: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `cyclic redundancy check (CRC)` | `cyclic_redundancy_check_CRC` | Jwood | "Distribute Freely Unmodified": `BS2_Functions.spin`<br>MIT: `CRC.spin`, `Simple_Serial.spin`<br>MIT (the repository's grant): `RPC_HostControler.spin` | `BS2_Functions.spin` line 16: "--- Distribute Freely Unmodified ---"<br>`CRC.spin` line 99: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `dualPing` | `dualPing` | BR | MIT | `Ping_demo.spin` line 151: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `ezLCD-002` | `ezLCD-002` | Stephen Holland | MIT | `ezLCD-002.spin` line 246: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `gamepad_drv_001 - Keyboard Instead` | `gamepad_drv_001_-_Keyboard_Instead` | Jeff Ledger | MIT (the repository's grant) |  |
-| `gamepad_drv_001 - N64` | `gamepad_drv_001_-_N64` | Jeff Ledger | MIT (the repository's grant) |  |
-| `i2cDriver` | `i2cDriver` | Erlend Fjosna | MIT | `DemoI2Cdriver.spin` line 292: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `i2cObject` | `i2cObject` | James Burrows | MIT (the repository's grant) |  |
-| `i2cObjectv2` | `i2cObjectv2` | James Burrows | MIT (the repository's grant): `mcp23016Object.spin`<br>Propeller-only permission: `Basic_I2C_Driver.spin` | `Basic_I2C_Driver.spin` line 3: "Permission is given to use this in any program for the Parallax" |
-| `iLoad Mini Demo` | `iLoad_Mini_Demo__iLoadMiniDemoV1.0` | Oliver Theile | MIT (the repository's grant) |  |
-| `iPod` | `iPod` | jagrifen | MIT | `pcFullDuplexSerial4FC_JG.spin` line 969: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `idxQuadDecoder` | `idxQuadDecoder` | Glenn | MIT | `IdxQuadDecoder.spin` line 123: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `invert_pwm_1cog_6pin` | `invert_pwm_1cog_6pin` | not stated | MIT | `invert_pwm_1cog_6pin.spin` line 629: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `inverter_pwm` | `inverter_pwm` | MarkT | MIT | `inverter_pwm.spin` line 210: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `jtn_i2c` | `jtn_i2c` | JimInCA | MIT | `I2C.spin` line 385: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `l298 driver` | `l298_driver` | m.k. borri | MIT (the repository's grant) |  |
-| `led_pwm` | `led_pwm` | Colin Fox | MIT | `led_pwm.spin` line 172: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `max 1270` | `max_1270` | Dan Miller | MIT (the repository's grant) |  |
-| `max31855_simple` | `max31855_simple` | BR | MIT | `max31855_simple.spin` line 87: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `mcp41xxx & mcp42xxx digital pot meter object` | `mcp41xxx_mcp42xxx_digital_pot_meter_object` | Xander Soldaat | MIT (the repository's grant) |  |
-| `mcp4xxx_simple digital potentiometer driver` | `mcp4xxx_simple_digital_potentiometer_driver` | BR | MIT | `mcp4xxx_simple.spin` line 134: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `mdb_RealTimeClock` | `mdb_RealTimeClock` | mathew boorman | MIT: `MDB_RealTimeClock.spin`<br>MIT (the repository's grant): `date_time_epoch.spin` | `MDB_RealTimeClock.spin` line 209: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `memStick_fsys` | `memStick_fsys` | Bob Belleville | MIT (the repository's grant) |  |
-| `mixingboard3.1.spin` | `mixingboard3.1.spin` | Larry W. Schoolcraft | MIT (the repository's grant) |  |
-| `ms5534_V.01` | `ms5534_V.01` | J^3 | MIT | `FullDuplexSerialPlus.spin` line 396: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `nRF24L01 driver and demo` | `nRF24L01_driver_and_demo` | Nikita Kareev | MIT: `Clock.spin`, `FullDuplexSerialPlus.spin`<br>MIT (the repository's grant): `nRF24L01.spin`, `nRF24L01_Demo.spin` | `Clock.spin` line 272: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `nRF24L01pDriver` | `nRF24L01pDriver` | Erlend Fjosna | MIT: `Parallax Serial Terminal.spin`, `SPIdriver.spin`<br>MIT (the repository's grant): `DemoRadio.spin`, `NRF24L01pDriver.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `nextion_ez` | `nextion_ez`<br>`nextion_ez__demo` | not stated | MIT: `FullDuplexSerialAvail.spin`, `nextion_ez.spin`<br>MIT (the repository's grant): `demo/nextion_ez_demo.spin` | `FullDuplexSerialAvail.spin` line 473: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `powerStep01 stepper motor driver SPI` | `powerStep01_stepper_motor_driver_SPI` | Erlend Fjosna | MIT: `Parallax Serial Terminal.spin`, `SPIdriver.spin`<br>MIT (the repository's grant): `DemoPS01driver.spin`, `PowerStep01Driver.spin` | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `sensirion_integer` | `sensirion_integer__Sensirion_integer_2` | Tracy Allen | MIT | `Sensirion_integer_2/Sensirion_integer.spin` line 173: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `soft_lcd4_ez` | `soft_lcd4_ez` | BR | MIT | `Parallax Serial Terminal.spin` line 511: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `tsl230_ip_demo` | `tsl230_ip_demo` | BR | MIT | `tsl230_ip.spin` line 188: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `tsl230_pi_demo` | `tsl230_pi_demo` | BR | MIT | `SerialMirror.spin` line 426: "Permission is hereby granted, free of charge, to any person obtaining a" |
-| `tx.spin` | `tx.spin` | Barry Meaker | MIT | `tx.spin` line 166: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `uM-FPU v3.1 ARITHMETIC Driver demo` | `uM-FPU_v3.1_ARITHMETIC_Driver_demo` | I.Kövesdi | MIT | `FPU32_ARITH_Demo.spin` line 764: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU v3.1 FFT driver` | `uM-FPU_v3.1_FFT_driver` | I.Kövesdi | MIT | `FPU32_FFT_Demo.spin` line 784: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU v3.1 I2C driver demo` | `uM-FPU_v3.1_I2C_driver_demo` | I.Kövesdi | MIT | `DS1621_I2C_Driver.spin` line 390: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU v3.1 MATRIX Driver demo` | `uM-FPU_v3.1_MATRIX_Driver_demo` | I.Kövesdi | MIT | `FPU32_MATRIX_Demo.spin` line 1580: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU v3.1 SPI Driver demo` | `uM-FPU_v3.1_SPI_Driver_demo` | I.Kövesdi | MIT | `FPU32_SPI_Demo.spin` line 914: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU64 ARITHMETIC Driver demo` | `uM-FPU64_ARITHMETIC_Driver_demo` | I.Kövesdi | MIT | `FPU64_ARITH_Demo.spin` line 622: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU64 FFT Driver demo` | `uM-FPU64_FFT_Driver_demo` | I.Kövesdi | MIT | `FPU64_FFT_Demo.spin` line 803: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU64 MATRIX Driver demo` | `uM-FPU64_MATRIX_Driver_demo` | I.Kövesdi | MIT | `FPU64_MATRIX_Demo.spin` line 1292: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uM-FPU64 SPI Driver demo` | `uM-FPU64_SPI_Driver_demo__FPU64_SPI_Demo_-_Archive_Date_2011.11.30_Time_09.18` | I.Kövesdi | MIT | `FPU64_SPI_Demo_-_Archive__Date_2011.11.30__Time_09.18/FPU64_SPI_Demo.spin` line 967: "Permission is hereby granted, free of charge, to any person obtaining" |
-| `uMP3 Player Simple Interface` | `uMP3_Player_Simple_Interface` | Scott Gray | "Distribute Freely Unmodified": `Extended_FDSerial.spin`<br>MIT (the repository's grant): `FullDuplexSerial.spin`, `uMP3.spin` | `Extended_FDSerial.spin` line 16: "--- Distribute Freely Unmodified ---" |
-| `uOLED-128 LCD Driver` | `uOLED-128_LCD_Driver` | Simon Ampleman | MIT (the repository's grant) |  |
-| `uOLED-128x128 Driver For SparkFun Carrier Board` | `uOLED-128x128_Driver_For_SparkFun_Carrier_Board` | Mark Swann | MIT: `8bit_Display-Driver-v01.spin`, `8bit_Graphics-Driver-v02.spin`, `8bit_OLED-Demo.spin`<br>MIT (the repository's grant): `Numbers.spin` | `8bit_Display-Driver-v01.spin` line 539: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `uOLED-96-PROP 8-bit display & graphics driver` | `uOLED-96-PROP_8-bit_display_graphics_driver__Brilldea-8bit_OLED-Drivers_Demo-Ver010` | Timothy D. Swieter | MIT | `Brilldea-8bit_OLED-Drivers__Demo-Ver010/Brilldea-8bit OLED-Demo.spin` line 523: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `uOLED96PropBasic` | `uOLED96PropBasic` | Michael Green | MIT | `OLED_Driver.spin` line 662: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `uOled-96-Prop Serial Interface` | `uOled-96-Prop_Serial_Interface__uOLED-96-Prop-RS232` | Raymond Allen | MIT: `uOLED-96-Prop-RS232/PPIEngine.spin`, `uOLED-96-Prop-RS232/fsrwFemto.spin`, `uOLED-96-Prop-RS232/sdspiFemto.spin`<br>MIT (the repository's grant): `uOLED-96-Prop-RS232/uOLED-FullDuplexSerial.spin` | `uOLED-96-Prop-RS232/PPIEngine.spin` line 323: "Permission is hereby granted, free of charge, to any person obtaining a copy" |
-| `uPD161704A TFT driver, 8bit parallel` | `uPD161704A_TFT_driver_8bit_parallel` | MarkT | MIT | `tft-test3.spin` line 100: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `uPD161704A TFT driver, SPI` | `uPD161704A_TFT_driver_SPI__tft-test2-bst-archive-120816-034408` | MarkT | MIT | `tft-test2-bst-archive-120816-034408/tft-test2.spin` line 95: "Permission is hereby granted, free of charge, to any person obtaining a copy of this" |
-| `uSDPropLoader` | `uSDPropLoader__Sub-Prop_Binary_and_Spin_code`<br>`uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` | MacTuxLin | MIT: `uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/ASCII0_STREngine.spin`, `uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/DS1307_RTCEngine.spin`, `uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/SD-MMC_FATEngine.spin`, `uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/Synth.spin`, `uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/uSDPropLoader_0_1.spin`<br>MIT (the repository's grant): `Sub-Prop_Binary_and_Spin_code/p1.spin`, `uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/!uSDPropLoaderDEMO.spin` | `uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/ASCII0_STREngine.spin` line 478: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `ummc file system` | `ummc_file_system` | Bob Belleville | MIT (the repository's grant) |  |
-| `unistep_simple unipolar 4 pole 5 wire stepper motor driver` | `unistep_simple_unipolar_4_pole_5_wire_stepper_motor_driver` | BR | MIT | `unistep_simple.spin` line 102: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and" |
-| `vs1002 MP3 decoder Driver` | `vs1002_MP3_decoder_Driver` | Kit Morton | MIT | `fsrw.spin` line 580: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
-| `xTach - Tachometer - Frequency Counter - Pure spin` | `xTach_-_Tachometer_-_Frequency_Counter_-_Pure_spin` | Mark Owen | MIT: `xTach.spin`<br>MIT (the repository's grant): `xTachTest.spin` | `xTach.spin` line 159: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation" |
 
 ## Case folders
 
@@ -965,757 +223,31 @@ A case folder is one folder of `All/`, its name slugged; the file names in it ar
 
 | Case folder | Folder in `All/` | Case tops |
 |---|---|---|
-| `1-wire_Routines` | `1-wire Routines` | `OW-Demo1.spin`, `OW-SearchDemo.spin`, `OneWire.spin` |
-| `1-wire_Routines_in_Spin` | `1-wire Routines in Spin` | `FloatMath.spin`, `FloatString.spin`, `SpinOneWire.spin`, `TV.spin` |
-| `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave` | `Parallax Serial Terminal.spin`, `SPI Slave.spin` |
-| `160_x_120_6_Bits_Per_Pixel_VGA_Driver__VGA64_PIXDemo` | `160 x 120 6 Bits Per Pixel VGA Driver/VGA64_PIXDemo` | `#VGA64_PIXDemo.spin`, `VGA64_PIXEngine.spin` |
-| `1Mbaud_FullDuplexSerial_Fixed_baud-rate` | `1Mbaud FullDuplexSerial (Fixed baud-rate)` | `Ser1Mb.spin`, `asm_write_ex.spin` |
-| `2114_4K_Static_RAM_Read-Write_spin_file` | `2114 4K Static RAM Read-Write spin file` | `2114_RAM_Write_01.spin` |
-| `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0` | `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0` | `24-channel PWM.spin`, `I2C PWM.spin`, `I2C slave v1.0a.spin`, `PWM demo.spin`, `PWM routines.spin` |
-| `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.1` | `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.1` | `24-channel PWM.spin`, `I2C PWM.spin`, `PWM demo.spin`, `PWM routines.spin` |
-| `3-Axis_CNC_Control_Package__3-Axis_CNC_1` | `3-Axis CNC Control Package/3-Axis_CNC_1` | `Hybrid_Circle8.spin`, `Int_Line8.spin`, `OutputBuffer.spin`, `OutputDriver6.spin` |
-| `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl` | `F32_PASM.spin`, `FloatMath.spin`, `FloatString.spin`, `SD-MMC_FATEngine.spin`, `VT100 Serial Terminal.spin` |
-| `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08` | `3Dfix_OLED_1_04.spin`, `CharHelp.spin`, `Clock.spin`, `Float32A.spin`, `Float32Full.spin`, `FloatString.spin`, `FullDuplexSerial.spin`, `Maidenhead_1_08.spin`, `Numbers.spin`, `uOLED-96-Prop_V4.spin` |
-| `3_IO_Pin_Hitatchi_compatible_LCD_driver` | `3 IO Pin Hitatchi compatible LCD driver` | `HI_LCD_CNT_2.spin` |
-| `4-bit_Parallel_LCD_driver` | `4-bit Parallel LCD driver` | `LCD 2x16 demo.spin`, `LCD 4x20 demo.spin`, `LCD PASM driver - 2x16.spin`, `LCD SPIN driver - 2x16.spin`, `LCD SPIN driver - 4x20.spin`, `LCD routines.spin` |
-| `4-pole_IIR_Filter_-_Fixed_point_math_-_pasm` | `4-pole IIR Filter - Fixed point math - pasm` | `filter_rc4_asm.spin`, `filter_rc4_asm_demo.spin`, `filter_rc4_asm_demo2.spin` |
-| `4-pole_IIR_Filter_-_Fixed_point_math_-_spin` | `4-pole IIR Filter - Fixed point math - spin` | `filter_recurse4.spin`, `filter_recurse4_demo.spin` |
-| `40x30_NTSC_TV_TEXT_using_half_height_ROM_FONT__TV_Text_Half_Height_Demo_V1.3` | `40x30 NTSC TV_TEXT using half height ROM FONT/TV_Text_Half_Height_Demo_V1.3` | `TV_Half_Height.spin`, `TV_Text_Half_Height.spin`, `TV_Text_Half_Height_Demo.spin` |
-| `433Mhz_WirelessTX` | `433Mhz_WirelessTX` | `TX 433 A.spin` |
-| `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC.spin`, `4D-Systems-uOLED-160-G1SGC_Demo.spin`, `4D-Systems-uOLED-160-G1SGC_Test.spin`, `Clock.spin`, `Format.spin`, `FullDuplexSerial.spin` |
-| `4D_Systems_GOLDELOX_uLCD_display_support_code` | `4D Systems GOLDELOX uLCD display support code` | `FullDuplexSerial-wCTS.spin`, `GOLDE_UI.spin`, `GOLDEtest.spin`, `uLCDSerialIO.spin` |
-| `4D_systems_uLCD-xx_uLCD-xxPT_uLCD-xxPCT_VisiGenie_framework` | `4D systems uLCD-xx,uLCD-xxPT & uLCD-xxPCT VisiGenie framework` | `4D_VisiGenie.spin` |
-| `4Leds4Buttons4Games` | `4Leds4Buttons4Games` | `4LEDS.spin`, `4Switches.spin`, `CatchMe.spin`, `FunLib.spin`, `GlowMe.spin`, `GuessMe.spin`, `debug.spin`, `debug_off.spin`, `readme.spin`, `simon.spin` |
-| `4_x_4_keypad_reader_using_a_single_IO_pin` | `4 x 4 keypad reader using a single IO pin` | `4_x_4_keypad_1-pin_0.spin` |
-| `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver` | `4x4_Jameco_Keypad.spin`, `Simple_Numbers.spin`, `Simple_Serial.spin` |
-| `4x4_Keypad_Reader_DEMO` | `4x4 Keypad Reader DEMO` | `4x4 Keypad Reader.spin`, `VGA.spin` |
-| `4x4_Keypad_driver_TG` | `4x4 Keypad driver TG` | `4x4_Keypad.spin` |
-| `6-pole_IIR_Filter_-_Floatmath_-_pasm` | `6-pole IIR Filter - Floatmath - pasm` | `filter_rc6f_asm.spin`, `filter_rc6f_asm_demo.spin` |
-| `640_x_480_2-4_Color_VGA_Bitmap_Driver__VGA64_BMPDemo` | `640 x 480 2-4 Color VGA Bitmap Driver/VGA64_BMPDemo` | `#VGA64_BMPDemo.spin`, `VGA64_BMPEngine.spin` |
 | `640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3` | `640 x 480 VGA Tile Map Driver with Mouse Cursor/VGA64_TMPDemo_3` | `#VGA64_TMPDemo.spin`, `VGA64_TMPEngine.spin` |
-| `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03` | `Clock.spin`, `FullDuplexSerialPlus.spin`, `TV.spin` |
-| `6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` | `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47` | `Clock.spin`, `FullDuplexSerialPlusDOF.spin`, `TV.spin` |
-| `7-Segment_01.spin` | `7-Segment_01.spin` | `7-Segment_01.spin` |
-| `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4` | `FullDuplexSerial.spin`, `ral_SLEDC4_10.spin`, `ral_SLEDC4demo.spin` |
-| `74C922_Keypad_Driver` | `74C922 Keypad Driver` | `74c922buffer.spin`, `74c922demo.spin` |
-| `74C92X_Keypad_Buffer_and_Driver` | `74C92X Keypad Buffer and Driver` | `74c92Xbuffer.spin`, `74c92Xdemo.spin`, `74c92Xsearchdemo.spin` |
-| `74HC595_Regular_and_MultiPWM_Shift_Register_Driver` | `74HC595 Regular and MultiPWM Shift Register Driver` | `74HC595_MultiPWM.spin`, `74HC595_Regular.spin`, `Demo_74HC595_MultiPWM.spin`, `Demo_Simple_74HC595.spin`, `Simple_74HC595.spin` |
-| `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo` | `Numbers.spin`, `Servo_74HC595.spin`, `Servo_74HC595_Demo.spin` |
-| `74hc597_driver` | `74hc597 driver` | `74HC597.spin` |
-| `7705_7706_driver` | `7705&7706 driver` | `AD7706-2wire.spin`, `adc_test.spin` |
-| `8-Channel_i2c_Switch_PCA9548A__PCA9548A-Demo_-_Archive_Date_2011.02.14_Time_13.55` | `8-Channel i2c Switch PCA9548A/PCA9548A-Demo_-_Archive__Date_2011.02.14__Time_13.55` | `#PCA9548A-Demo.spin`, `FullDuplexSerial_rr004.spin`, `PCA9548Av1.spin` |
-| `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` | `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01` | `DEMO_Potato_Text_01.spin`, `Font_ATARI_DEMO.spin`, `Potato_Text_GR_01.spin`, `Potato_Text_Start_01.spin`, `Potato_Text_TV_01.spin` |
-| `80_Column_Color_8x8_NTSC_Text_Driver__potatotext012` | `80 Column Color 8x8 NTSC Text Driver/potatotext012` | `DEMO_Potato_Text_012.spin`, `Potato_Text_GR_01.spin`, `Potato_Text_Start_012.spin`, `Potato_Text_TV_01.spin` |
-| `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver` | `FullDuplexSerial.spin`, `demo-ppi8255.spin`, `ppi8255.spin` |
-| `AD5220_Digital_Potentiometer` | `AD5220 Digital Potentiometer` | `AD5220.spin` |
-| `AD7705_interface_ADC_converter` | `AD7705 interface (ADC converter)` | `AD7705.spin` |
-| `AD7822` | `AD7822` | `AD7822.spin` |
-| `AD8803_Demo` | `AD8803 Demo` | `AD8803.spin`, `AD8803_DEMO.spin` |
-| `AD9851_DDS` | `AD9851 DDS` | `AD9851.spin`, `AD9851_Demo.spin` |
-| `ADB_Double_Bridger` | `ADB Double Bridger` | `adb-demo-io-double.spin`, `adb-shell-module-01.spin`, `adb-shell-module-23.spin`, `stringoutput_external_buffer.spin`, `usb-fs-host-01.spin`, `usb-fs-host-23.spin` |
-| `ADB_bridge_beta_Also_contains_android_and_source__spin` | `ADB bridge beta (Also contains android and source)/spin` | `adb-demo-io.spin`, `adb-shell-module.spin`, `stringoutput_external_buffer.spin`, `usb-fs-host.spin` |
-| `ADB_bridge_full_for_Android_interfacing__spin` | `ADB bridge full (for Android interfacing)/spin` | `Propbridge Serial x4 + term.spin`, `StupidStringUtil.spin`, `adb-shell-module-autoenum.spin`, `pcFullDuplexSerial4FC128PlusReadline.spin` |
-| `ADB_bridge_full_for_Android_interfacing__spin__spin` | `ADB bridge full (for Android interfacing)/spin/spin` | `usb-fs-host.spin` |
 | `ADC0808driver.spin` | `ADC0808driver.spin` | `ADC0808driver.spin`, `ADCdebugger.spin` |
-| `ADC0831_Driver_V2` | `ADC0831 Driver V2` | `ADC0831_Driver.spin` |
-| `ADC0831_LM34` | `ADC0831 LM34` | `ADC0831_LM34.spin` |
-| `ADC0834_Interface` | `ADC0834 Interface` | `CD_ADC0834.spin`, `CD_FloatMath.spin`, `CD_Numbers.spin`, `CD_Test_ADC0834.spin` |
-| `ADC0838_Channel_Debug` | `ADC0838 Channel Debug` | `ADC0838_Channel_Debug.spin` |
-| `ADC088S052_Driver__ADC088S052DACog` | `ADC088S052 Driver/ADC088S052DACog` | `ADC088S052DACog.spin` |
-| `ADC_0831_DEMO` | `ADC_0831_DEMO` | `ADC0831_DEMO.spin` |
-| `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ` | `ADC_FREQ_READ.spin`, `FREQ_READ_example.spin`, `FullDuplexSerial.spin` |
-| `ADC_Input_Driver__ADC_INPUT_example_-_Archive_Date_2011.10.17_Time_15.59` | `ADC Input Driver/ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59` | `ADC_INPUT_DRIVER.spin`, `ADC_INPUT_example.spin` |
-| `ADC_LTC1298` | `ADC LTC1298` | `CD_Graphics.spin`, `CD_LTC1298.spin`, `CD_Numbers.spin`, `CD_Test_LTC1298.spin` |
-| `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver` | `ADC_MCP3204_Diff_SPI.spin`, `ADC_MCP3204_SingleEnded_SPI.spin`, `MCP3204_Differential_demo.spin`, `MCP3204_SingleEnded_demo.spin`, `Parallax Serial Terminal.spin` |
-| `ADS1220_ADC_from_Texas_Instruments` | `ADS1220 ADC from Texas Instruments` | `ADS1220.spin`, `SPI_Asm.spin` |
-| `ADS1252` | `ADS1252` | `ADS1252.spin` |
-| `ADS7822P_Object_V2.0_-_AD_interface` | `ADS7822P Object V2.0 - AD interface` | `VGA_640x240_Bitmap.spin`, `ads7822p.spin` |
-| `ADS7828_ADC` | `ADS7828 ADC` | `ADS7828.spin` |
-| `ADXL345_accelerometer` | `ADXL345 accelerometer` | `ADXL345Object.spin`, `ADXL345ObjectDemo.spin`, `FloatString.spin`, `FullDuplexSerialPlus.spin` |
-| `AES` | `AES` | `AES.spin`, `AEStest.spin`, `Clock.spin`, `SerialMirror.spin` |
-| `AES-128_in_PASM` | `AES-128 in PASM` | `AES-128.spin` |
-| `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23` | `F32.spin`, `FloatString.spin`, `GPS_IO_mini.spin`, `Numbers.spin`, `Simple_Serial.spin`, `ax25.spin`, `umath.spin` |
-| `ARC_-_Arbitrary_Row_and_Column_Keypad_encoder` | `ARC - Arbitrary Row and Column Keypad encoder` | `ARCKEY.spin` |
-| `AS3935_Lightning_Sensor` | `AS3935 Lightning Sensor` | `AS3935.spin`, `AS3935_driver.spin`, `SPI_Spin.spin` |
-| `AX12_Dynamixel_servo_driver__DynacomV4` | `AX12+ Dynamixel servo driver/DynacomV4` | `DynaComV4.spin` |
-| `AYcog_v0.8__AYcog_V08` | `AYcog v0.8/AYcog_V08` | `AYcog.spin` |
-| `AYcog_v0.8__ExampleAyDumpPlay` | `AYcog v0.8/ExampleAyDumpPlay` | `ExampleAyDumpPlay.spin`, `fsrw.spin`, `mb_spi.spin` |
-| `AYcog_v0.8__ExamplePlayRoutine` | `AYcog v0.8/ExamplePlayRoutine` | `ExamplePlayroutine.spin` |
-| `A_Better_Gyro_Demo` | `A Better Gyro Demo` | `BetterGyroDemo.spin` |
-| `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)` | `FullDuplexSerial.spin`, `I2C SPIN driver v1.4od.spin` |
-| `Adafruit_OLED_Driver_and_Demo` | `Adafruit OLED Driver and Demo` | `Numbers.spin`, `OLED_AsmFast.spin`, `OLED_DriverDemo2.spin` |
-| `Addressable_RGB_LED_Strip_TM1804_protocol__RGB_LED_Strip_1` | `Addressable_RGB_LED_Strip (TM1804 protocol)/RGB_LED_Strip_1` | `RGB_LED_Strip.spin`, `RGB_LED_Strip_Demo.spin` |
-| `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` | `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1` | `AiGeneric_Driver.spin`, `AiGeneric_Driver_002.spin`, `AiGeneric_Driver_TV.spin`, `Font_AQUA.spin`, `Font_ATARI.spin`, `Font_BURNRUBBER.spin`, `Font_CBM.spin`, `Font_COMMANDO.spin`, `Font_TECH.spin` |
-| `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1__FontGenerator10` | `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/FontGenerator10` | `simple_font.spin` |
-| `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1cf` | `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1cf` | `AiGeneric_Driver.spin`, `AiGeneric_Driver_002.spin`, `AiGeneric_Driver_TV.spin` |
-| `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo` | `AR1010.spin`, `AR1010_Demo.spin`, `Basic_I2C_Driver.spin`, `Clock.spin`, `FullDuplexSerialPlus.spin` |
-| `All-Sun_Infrared_Thermometer_Driver__AllSun_Demo_-_Archive_Date_2010.05.18_Time_03.10` | `All-Sun Infrared Thermometer Driver/AllSun_Demo_-_Archive__Date_2010.05.18__Time_03.10` | `AllSun_Demo.spin` |
-| `Allegro_MicroSystems_A6281_3-channel_LED_Driver__Brilldea-A6281_Driver-Ver001` | `Allegro MicroSystems A6281 3-channel LED Driver/Brilldea-A6281_Driver-Ver001` | `Brilldea-A6281 Driver-Ver001.spin`, `Brilldea-Demo A6281 Driver-Ver001.spin` |
-| `Arduino-compatible_LIGHT` | `Arduino-compatible LIGHT` | `Arduino_light_5.spin` |
-| `Atari_Fishtank__fishtank_010` | `Atari Fishtank/fishtank_010` | `GUD_fishtank_010.spin`, `graphics_drv_010.spin`, `tv_drv_010.spin` |
-| `Augmented_Assembly_Code_PreSpin_ver` | `Augmented Assembly Code (PreSpin ver)` | `Demo SUBS test-aac.spin`, `MacroDemo1.pre.spin`, `MacroDemo2.pre.spin`, `PC_Interface.spin`, `PreprocTest.pre.spin`, `Quick start sample-aac.spin` |
-| `Augmented_Assembly_Code_standalone_ver` | `Augmented Assembly Code (standalone ver)` | `Quick start sample-aac.spin` |
-| `Autodatalogger` | `Autodatalogger` | `Autodatalogger.spin`, `Autodatalogger_test.spin`, `FullDuplexSerialPlus.spin`, `FullDuplexSerialUART.spin` |
 | `Automated_Home_Security` | `Automated Home Security` | `kd_SensorArray.spin`, `s-35390A_GBSbuild_01_23_2011.spin` |
-| `Automobile_ignition_system_simulator` | `Automobile ignition system simulator` | `Desktach.spin`, `MCP3208.spin`, `Synth.spin` |
-| `Automotive_Fuel_Injector_Tester` | `Automotive Fuel Injector Tester` | `InjectorOnOffP4Tester80MHz.spin` |
-| `Automotive_sensors_system_simulator` | `Automotive sensors system simulator` | `Desktachmulti-cog.spin`, `MCP3208.spin`, `Synth.spin` |
-| `BS2_Functions` | `BS2 Functions` | `BS2_Functions.spin` |
-| `BS2_commands_simplified` | `BS2 commands (simplified)` | `BS2_Commands.spin` |
-| `BUST_Non_Randomness` | `BUST Non Randomness` | `BUST_NonRandom.spin`, `SPIN_TrigPack.spin` |
-| `Base64_Decoder` | `Base64 Decoder` | `base64.spin` |
-| `Basic_I2C_Driver` | `Basic I2C Driver` | `Basic_I2C_Driver_1.spin` |
-| `Basic_PID` | `Basic PID` | `PID1_1.spin` |
-| `Basic_Unipolar_Stepper_Driver_Object_with_Limit_Switches` | `Basic Unipolar Stepper Driver Object with Limit Switches` | `Stepper.spin` |
-| `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` | `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19` | `BioloidTest.spin`, `DynAsmBus.spin`, `FullDuplexSerial.spin`, `Numbers.spin`, `Timing.spin` |
-| `Bipolar_Stepper_motor_driver` | `Bipolar Stepper motor driver` | `stepper.spin`, `stepper_test.spin`, `stepper_test_half_step.spin` |
-| `Bit_Manipulator` | `Bit Manipulator` | `BitManipulator.spin` |
-| `Bitwise_Manipulators` | `Bitwise Manipulators` | `Bitwise Manipulators.spin` |
-| `BlueSmirf_Bluetooth_serial_port_with_Bluetooth_device_discovery_listing_and_pairing` | `BlueSmirf Bluetooth serial port, with Bluetooth device discovery, listing and pairing` | `BlueSmirf_Bluetooth_Modem.spin`, `StringBuilder.spin` |
-| `BluetoothBee` | `BluetoothBee` | `BluetoothBee.spin` |
-| `BoeBotBasic` | `BoeBotBasic` | `BB_FullDuplexSerial.spin`, `BB_definitions.spin`, `BB_i2cSpiInit.spin`, `BB_i2cSpiLdr.spin`, `BB_massStorage.spin`, `BoeBotBasic.spin` |
-| `Boot_Loader` | `Boot Loader` | `Basic_I2C_Driver.spin`, `fsrw.spin`, `sdspiFemto.spin`, `sdspiqasm.spin` |
-| `Brownout_Detector_To_Save_Variables_to_EEPROM__Brownout_Demo_-_Archive_Date_2011.10.13_Time_09.56` | `Brownout Detector To Save Variables to EEPROM/Brownout_Demo_-_Archive__Date_2011.10.13__Time_09.56` | `BrownDetect.spin`, `LCD_16x2_8Bit.spin`, `Propeller EEprom.spin` |
-| `BuildYourOwnServo` | `BuildYourOwnServo` | `ADC0831.spin`, `Bugs.spin`, `Random.spin`, `SN754410.spin`, `SerialDisplay.spin` |
-| `Button` | `Button` | `Button.spin`, `TV.spin` |
-| `CANbus_Objects_--_Simplified_Loopback_Test` | `CANbus Objects -- Simplified Loopback Test` | `CANbus Writer 1Mbps.spin`, `CANbus controller 500Kbps.spin`, `CANbus reader 1Mbps.spin` |
-| `CD4067__CD4067v0_4_-_Archive_Date_2012.06.07_Time_21.41` | `CD4067/CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41` | `!CD4067v0_4.spin`, `FullDuplexSerialExt.spin`, `TI_CD4067_0v4.spin` |
-| `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` | `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0` | `BASIC_FUNCTIONS.spin`, `FullDuplexSerial.spin`, `SEND_TEXT.spin` |
-| `CLib` | `CLib` | `cfloatstr.spin`, `clib.spin`, `cmalloc.spin`, `cserial.spin`, `testclib.spin` |
 | `CM2302_Temperature_and_Humidity_Driver` | `CM2302 Temperature and Humidity Driver` | `CM2302.spin` |
-| `CMUCAM_Serial_Data_Check` | `CMUCAM Serial Data Check` | `CMUCAM_Serial_Check.spin` |
-| `CMUCam_Color_Tracking` | `CMUCam Color Tracking` | `CMUCamera.spin` |
-| `CMUCamera2_Spin_Object` | `CMUCamera2 Spin Object` | `CMUCamera2.spin` |
-| `CMUcam1_Driver` | `CMUcam1 Driver` | `CMUcamDriver.spin` |
-| `CRC_Model` | `CRC Model` | `crcmodel.spin`, `test_crc.spin` |
-| `C_Raycast_Sample__library__libfdserial` | `C Raycast Sample/library/libfdserial` | `pst.spin` |
-| `Capacitive_Touch_Switch` | `Capacitive Touch Switch` | `PC_Text.spin`, `capswitch.spin`, `capswitch_test.spin` |
-| `Ciphers` | `Ciphers` | `Graphics.spin`, `Keyboard.spin`, `Synth.spin`, `ciphers.spin`, `morse_code.spin` |
-| `Circular_Interpolation_for_CNC_or_Graphics__Int_Circle` | `Circular Interpolation for CNC or Graphics/Int_Circle` | `Int_Circle.spin` |
 | `Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04` | `Clock/Clock_(Clock_v1.2)_-_Archive__[Date_2013.05.02__Time_08.04]` | `Clock.spin`, `ClockDemo.spin` |
-| `Coil_Sensor_Demo` | `Coil Sensor Demo` | `COILREAD.spin` |
-| `ColorPAL` | `ColorPAL` | `ColorPAL.spin`, `ColorPALDemo.spin`, `Simple_Serial.spin` |
-| `Color_Organ__Color_Organ` | `Color Organ/Color_Organ` | `colorOrgan.spin` |
-| `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2` | `#PS2_HIDDemo.spin`, `ASCII0_STREngine.spin`, `PS2_HIDEngine.spin` |
-| `Combo_mouse_keyboard_driver` | `Combo mouse & keyboard driver` | `config.spin`, `kbm.spin`, `kbmtest.spin`, `pcFullDuplexSerial4FC.spin` |
-| `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0` | `C64_4CF_VGA.spin`, `C64_4CF_VGADemo.spin`, `Parallax Serial Terminal.spin` |
-| `Commodore_64_Four_Color_VGA_Display__C64_4C_VGADemo_V1.5.0` | `Commodore 64 Four Color VGA Display/C64_4C_VGADemo_V1.5.0` | `C64_4C_VGA.spin`, `C64_4C_VGADemo.spin` |
-| `Commodore_64_Two_Color_VGA_Display__C64_2CF_VGADemo_V2.0.0` | `Commodore 64 Two Color VGA Display/C64_2CF_VGADemo_V2.0.0` | `C64_2CF_VGA.spin`, `C64_2CF_VGADemo.spin` |
-| `Commodore_64_Two_Color_VGA_Display__C64_2C_VGADemo_V1.5.0` | `Commodore 64 Two Color VGA Display/C64_2C_VGADemo_V1.5.0` | `C64_2C_VGA.spin`, `C64_2C_VGADemo.spin` |
-| `Commodore_VIC-20_Keyboard_Driver` | `Commodore VIC-20 Keyboard Driver` | `VIC20_KB.spin`, `VIC20_KB_Demo.spin` |
-| `ConfigReader` | `ConfigReader` | `CogOS_IO(Term).spin`, `ConfigReader.spin`, `FullDuplexSerial.spin`, `TestCR.spin`, `fsrw.spin`, `mb_rawb_spi.spin` |
-| `Continuous_Rotation_Servo_Position_Reader_v1.0` | `Continuous Rotation Servo Position Reader v1.0` | `Continuous Rotation Servo Position Reader v1.0.spin`, `Servo32_Ramp_v2.spin`, `Servo32v9.spin` |
-| `Control_of_a_DC_motors_with_H-Bridge_chips` | `Control of a DC motors with H-Bridge chips` | `MotorPwm.spin`, `Serial_Lcd.spin`, `Simple_Numbers.spin` |
-| `Controlerless_graphic_LCD_driver_T6A39_T6A40__lcd_graphic_test-bst-archive-101119-112644` | `Controlerless graphic LCD driver T6A39 & T6A40/lcd_graphic_test-bst-archive-101119-112644` | `LCD.spin`, `lcd_graphic.spin`, `lcd_graphic_test.spin` |
-| `CreateOI_for_the_iRobot_Create` | `CreateOI for the iRobot Create` | `Clock.spin` |
-| `DCC_Driver__DCC` | `DCC Driver/DCC` | `DCC_Demo_Test.spin`, `DCC_Driver.spin` |
-| `DCF77_transmitter` | `DCF77 transmitter` | `Dcf77 TX.spin`, `PropellerSignalGenerator.spin`, `RealTimeClock.spin` |
-| `DHT11_DHT22_Sensor` | `DHT11 & DHT22 Sensor` | `DHT11_Test.spin`, `DHTnn_Object.spin` |
-| `DHT21_Object__DHT21Object` | `DHT21_Object/DHT21Object` | `DHT21_Demo.spin`, `DHT21_Object.spin` |
-| `DMX-512A_Receive_Driver` | `DMX-512A Receive Driver` | `DMX_Rx_Driver_Demo_Ver011.spin`, `DMX_Rx_Driver_Ver014.spin` |
-| `DMX512_basic_output` | `DMX512 basic output` | `DMXout.spin` |
 | `DMX_Dimmer24` | `DMX_Dimmer24` | `DMX_Dimmer24_10_8_2013.spin`, `jm_dmxin.spin` |
-| `DS1302_full` | `DS1302_full` | `DS1302_full-demo.spin`, `DS1302_full.spin`, `SerialMirror.spin`, `Simple_Numbers.spin` |
-| `DS1302_timekeeping_chip_driver` | `DS1302 timekeeping chip driver` | `DS1302.spin`, `Simple_Numbers.spin` |
-| `DS1307_RTC_Driver__DS1307_RTCDemo_1` | `DS1307 RTC Driver/DS1307_RTCDemo_1` | `#DS1307_RTCDemo.spin`, `DS1307_RTCEngine.spin`, `RS232_COMEngine.spin` |
-| `DS1620_Thermometer` | `DS1620 Thermometer` | `Timing.spin` |
-| `DS1620__DS1620` | `DS1620/DS1620` | `Simple_Numbers.spin`, `Timing.spin` |
-| `DS1822_demo` | `DS1822 demo` | `DS1822_Temperature_sensor_demo.spin` |
-| `DS2760_Thermocouple_Kit_Driver` | `DS2760 Thermocouple Kit Driver` | `Brilldea-DS2760-Ver004.spin`, `OneWire.spin` |
-| `DTMF` | `DTMF` | `DTMF.spin`, `DTMF_DEMO.spin` |
-| `DTMF_decoder` | `DTMF decoder` | `goertzel.spin` |
-| `DX160B` | `DX160B` | `DX160Bobject.spin` |
-| `DataLoggerX4` | `DataLoggerX4` | `DataLoggerX4_066.spin`, `DataLoggerX4_069_Demo.spin` |
-| `Datalogger_SPI_mode` | `Datalogger SPI mode` | `DataloggerSPI.spin`, `DataloggerSPI_test.spin` |
-| `Date_Time` | `Date & Time` | `date_time_epoch.spin`, `date_time_epoch_demo.spin`, `date_time_ts.spin`, `date_time_ts_demo.spin`, `serial_terminal.spin` |
-| `Day_Of_The_Week_calculator` | `Day Of The Week calculator` | `DayOfTheWeek.spin` |
-| `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_-_Archive_Date_2010.03.18_Time_12.15` | `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_-_Archive__Date_2010.03.18__Time_12.15` | `Debug_1pinTV.spin`, `Debug_1pinTV_demo.spin` |
-| `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_v1.25` | `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_v1.25` | `Debug_1pinKBD.spin`, `Debug_1pinTV.spin`, `Debug_1pinTV_demo.spin` |
-| `DecimalPlace` | `DecimalPlace` | `DecimalPlace.spin` |
-| `Declarative_Finite_State_Machine_Runner__SodaMachine_-_Archive_Date_2015.05.06_Time_18.09` | `Declarative Finite State Machine Runner/SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]` | `FSMRunner.spin`, `SodaMachine.spin` |
-| `Dedicated_pwm_generator` | `Dedicated pwm generator` | `pwmAsm.spin` |
-| `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` | `Discret Fourier and Hartley Transformation/OBEX_Hartley` | `Display.spin`, `Hartley.spin`, `Hartley_Demo#1.spin`, `Hartley_Demo#2.spin`, `Hartley_Demo#3.spin`, `Hartley_Demo#4.spin`, `Hartley_Demo#5.spin`, `Hartley_Demo#cos.spin`, `Hartley_Demo#ewg.spin`, `Hartley_Demo#rec.spin`, `Hartley_Demo#saw.spin`, `Hartley_Demo#sin.spin`, `Hartley_Demo#tri.spin`, `Hartley_Demo#zwg.spin` |
-| `Display_Prop_Info_clockfreq_avail_cogs` | `Display Prop Info (clockfreq, avail cogs)` | `sysinfo.spin` |
-| `Dongle_Basic` | `Dongle Basic` | `BB_FullDuplexSerial.spin`, `BB_definitions.spin`, `BB_i2cSpiInit.spin`, `BB_i2cSpiLdr.spin`, `BB_massStorage.spin`, `DongleBasic.spin` |
-| `DrawLines` | `DrawLines` | `VGA_512x384_Bitmap.spin` |
-| `Driver_for_AMD_Am9511A_Arithmetic_processor_vintage_8-bit_floating_point_coprocessor__am9511` | `Driver for AMD Am9511A Arithmetic processor (vintage 8-bit floating point coprocessor)/am9511` | `am9511.spin` |
-| `Driver_for_HT16K133_and_8x8_bicolor_led_matrix_Adafruit_backpack` | `Driver for HT16K133 and 8x8 bicolor led matrix (Adafruit backpack)` | `Basic_I2C_Driver_1.spin`, `HT16K33_Bicolor_8x8.spin` |
-| `DropDownMenu__DropDownMenu_1.0_-_Archive_Date_2009.04.28_Time_14.55` | `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55` | `Keyboard.spin` |
-| `Dual_PWM_Motor_Driver__PWM2C_HBDDemo_2` | `Dual PWM Motor Driver/PWM2C_HBDDemo_2` | `#PWM2C_HBDDemo.spin`, `PWM2C_HBDEngine.spin` |
-| `Dual_PWM_motor_driver_in_1_cog` | `Dual PWM motor driver in 1 cog` | `DutyCycle.spin` |
-| `Dual_Quadrature_Encoder_Driver` | `Dual Quadrature Encoder Driver` | `QEDEngine.spin` |
-| `Dual_RC_Servo_Pulse_Width_Measurement_Driver__PWM2C_SIGDemo` | `Dual RC Servo Pulse Width Measurement Driver/PWM2C_SIGDemo` | `#PWM2C_SIGDemo.spin`, `PWM2C_SIGEngine.spin` |
-| `Dual_Servo_Driver__PWM2C_SERDemo_2` | `Dual Servo Driver/PWM2C_SERDemo_2` | `#PWM2C_SERDemo.spin`, `PWM2C_SEREngine.spin` |
-| `Dynamic_Cog_Loader` | `Dynamic Cog Loader` | `JDCogSerial.spin`, `Main.spin`, `MemoryWaster.spin`, `x_Config.spin`, `x_JDCogSerial.spin`, `x_JDCogSerial_pasm.spin`, `x_Loader.spin`, `x_Main.spin`, `x_Saver.spin` |
-| `Dynamic_Math_Lib_-_Nav_Optimized` | `Dynamic Math Lib - Nav Optimized` | `DynamicMathLib.spin` |
-| `EADog128L_driver_and_spin_demo__eadog` | `EADog128L driver and spin demo/eadog` | `EaDog_driver.spin`, `eadog128l_demo.spin` |
-| `EADog128L_driver_and_spin_demo__eadogv2` | `EADog128L driver and spin demo/eadogv2` | `EaDog_driverv2.spin`, `eadog128l_demov2.spin` |
-| `EEPROM_Monitor_Demo` | `EEPROM Monitor Demo` | `EEPROM_Monitor.spin`, `EEPROM_Monitor_Demo.spin`, `Very Basic I2C.spin` |
-| `ENC28J60_Ethernet_PHY_MAC_Chip_Driver` | `ENC28J60 Ethernet PHY&MAC Chip Driver` | `driver_enc28j60.spin` |
-| `ESC_Motor_Control_Demo` | `ESC Motor Control Demo` | `ESC_Motor_Control_Demo.spin` |
 | `Eight_Talking_Cogs` | `Eight Talking Cogs` | `BS2_Functions_1_3_5.spin`, `Eight Talking Cogs.spin` |
-| `Elliptic_Curve_Crypto` | `Elliptic Curve Crypto` | `ECC-tester.spin`, `ECC.spin`, `NIST-P192.spin`, `NIST-P224.spin`, `NIST-P256.spin`, `NIST-P384.spin`, `NIST-P521.spin` |
-| `Emic_Text-to-Speech_Driver_Basic` | `Emic Text-to-Speech Driver, Basic` | `EmicDriver.spin` |
-| `Emic_Text-to-Speech_Driver_Extended` | `Emic Text-to-Speech Driver, Extended` | `EmicDriverExtended.spin` |
-| `Enhanced_I2C` | `Enhanced I2C` | `i2c.spin` |
-| `Enhanced_Servo_Controller_with_Acceleration` | `Enhanced Servo Controller with Acceleration` | `Float32.spin`, `dServo.spin`, `dServo_use_1_Servo_Example.spin`, `dServo_use_6_Servos_Example.spin` |
-| `Event_Driven_LSA_Logic_State_Analyzer_ViewPort` | `Event Driven LSA (Logic State Analyzer) ViewPort` | `EventLogger.spin` |
-| `Extended_Full_Duplex_Serial` | `Extended Full Duplex Serial` | `Extended_FDSerial.spin` |
-| `F32_-_Concise_floating_point_code_for_the_Propeller` | `F32 - Concise floating point code for the Propeller` | `F32_1_6.spin`, `F32_test.spin`, `FFDS1.spin`, `Float32A.spin`, `Float32Full.spin` |
-| `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1302_RTC` | `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1302 RTC` | `!DS1302_RTC_Setup.spin`, `!DS1302_SD_Card_Profiler.spin`, `DS1302_RTCEngine.spin`, `DS1302_SD-MMC_FATEngine.spin` |
-| `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1307_RTC` | `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1307 RTC` | `!DS1307_RTC_Setup.spin`, `!DS1307_SD_Card_Profiler.spin`, `DS1307_RTCEngine.spin`, `DS1307_SD-MMC_FATEngine.spin` |
-| `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_S35390A_RTC` | `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with S35390A RTC` | `!S35390A_RTC_Setup.spin`, `!S35390A_SD_Card_Profiler.spin`, `S35390A_RTCEngine.spin`, `S35390A_SD-MMC_FATEngine.spin` |
-| `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_without_RTC` | `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver without RTC` | `!SD_Card_Profiler.spin`, `SD-MMC_FATEngine.spin` |
-| `FAT16_routines_SD_Card_layer_-_Updated` | `FAT16 routines SD Card layer - Updated` | `README.spin`, `sdrw_VGA_Demo.spin`, `sdspi.spin`, `sdspiasm.spin`, `sdspifasm.spin`, `vga_1024x768_tile_driver_with_cursor.spin` |
-| `FAT16_routines_with_secure_digital_card_layer` | `FAT16 routines with secure digital card layer` | `fsrw.spin`, `mb_rawb_spi.spin`, `mb_small_spi.spin`, `mb_spi.spin`, `safe_spi.spin`, `sysdep_demo_ser.spin` |
-| `FMS_Serial_Joystick_DEMO_Driver_v1.0a` | `FMS Serial Joystick DEMO Driver v1.0a` | `FMS Serial Joystick DEMO Driver v1.0.a.spin` |
-| `FPU_Extended_KF` | `FPU Extended KF` | `FPU_ExtendedKF.spin`, `FPU_Matrix_Driver.spin` |
-| `FPU_Kalman_Filter` | `FPU Kalman Filter` | `FPU_KalmanFilter.spin` |
-| `FPU_Steady_State_KF` | `FPU Steady State KF` | `FPU_SteadyStateKF.spin` |
-| `FT813_EVE2_Driver` | `FT813 EVE2 Driver` | `FT813 demo.spin`, `FT813 driver.spin` |
-| `Fake_TV_drop-in_TV.spin_to_VGA.spin_replacement` | `Fake TV (drop-in TV.spin to VGA.spin replacement)` | `FakeTV.spin` |
-| `Fast_Inter-Propeller_Communication__PROP_COMM` | `Fast Inter-Propeller Communication/PROP_COMM` | `PROP_COMM_RX.spin`, `PROP_COMM_TX.spin`, `prop_comm_demo.spin` |
 | `FemtoBasic` | `FemtoBasic` | `FemtoBasic.spin`, `FullDuplexSerialMod.spin`, `comboKeyboard.spin`, `fsrwFemto.spin`, `sdspiFemto.spin`, `tv_wtext.spin`, `vga_Drive.spin` |
-| `Fixed-point_math_with_trig_functions_in_SPIN` | `Fixed-point math with trig functions in SPIN` | `SPIN_TrigPack_Demo.spin` |
-| `FloatString` | `FloatString` | `FloatString.spin` |
-| `Float_Math_Extended` | `Float Math Extended` | `FME.spin` |
-| `Float_String` | `Float String` | `FloatString.spin` |
-| `Floating_Point` | `Floating Point` | `Float32.spin`, `Float32A.spin`, `Float32Full.spin` |
-| `Format` | `Format` | `Format_test.spin` |
-| `Four_Character_Seven_Segment_0.8_LED` | `Four Character, Seven Segment 0.8'' LED` | `Digital tachoDriver.spin` |
-| `FrequencySynth_v1.1` | `FrequencySynth v1.1` | `FrequencySynth.spin` |
-| `Frequency_Meter` | `Frequency Meter` | `Frequency Meter.spin`, `HackedSingingDemoSeven.spin`, `StereoSpatializer.spin`, `VGA.spin`, `VocalTract.spin` |
-| `Frequency_Synthesis_PWM_X31__FREQOUT_X31` | `Frequency Synthesis & PWM X31/FREQOUT_X31` | `FREQOUT_X31.spin`, `FREQOUT_X31_demo.spin` |
-| `Frequency_Synthesis_PWM_X8__FREQOUT_X8_Demo_-_Archive_Date_2011.07.01_Time_11.00_1` | `Frequency Synthesis & PWM X8/FREQOUT_X8_Demo_-_Archive__Date_2011.07.01__Time_11.00_1` | `FREQOUT_X8.spin`, `FREQOUT_X8_Demo.spin` |
-| `FullDuplexParallel__FullDuplexParallel_1` | `FullDuplexParallel/FullDuplexParallel_1` | `FullDuplexParallel.spin`, `FullDuplexParallelTest.spin` |
-| `FullDuplexSerial_rr004` | `FullDuplexSerial_rr004` | `FullDuplexSerial_rr004.spin` |
-| `Full_Duplex_Serial_Port_Driver__Full-Duplex_Tester_7` | `Full Duplex Serial Port Driver/Full-Duplex_Tester_7` | `!Full-Duplex_Tester.spin`, `Full-Duplex_COMEngine.spin` |
-| `Full_Duplex_Serial_with_output_flow_control` | `Full Duplex Serial with output flow control` | `FullDuplexSerial-wCTS.spin` |
-| `GP2D02_Infrared_Distance_Sensor_Driver__GP2D02_IDSDemo_1` | `GP2D02 Infrared Distance Sensor Driver/GP2D02_IDSDemo_1` | `#GP2D02_IDSDemo.spin`, `GP2D02_IDSEngine.spin` |
-| `GPIB_driver__GPIB_1.00_-_Archive` | `GPIB driver/GPIB_1.00_-_Archive` | `GPIB 1.00.spin` |
-| `GPS_Float_Demo` | `GPS Float Demo` | `Float32Full.spin`, `FullDuplexSerialExtended.spin`, `FullDuplexSerialPlus.spin`, `GPS_Float.spin`, `GPS_Float_Demo.spin`, `GPS_Str_NMEA.spin` |
-| `GPS_Float_Lite_Demo` | `GPS Float Lite Demo` | `GPS_Float_Lite.spin`, `GPS_Float_Lite_Demo.spin`, `GPS_Str_NMEA_Lite.spin` |
-| `GPS_NMEA_Parser` | `GPS NMEA Parser` | `FullDuplexSerial.spin`, `GPSDriver.spin`, `GPSDriver_Demo.spin` |
 | `GPS_SD_Card_TV_Demo.spin` | `GPS_SD_Card_TV_Demo.spin` | `GPS_SD_Card_TV_Demo.spin` |
-| `GPS_Scrolling_Map` | `GPS Scrolling Map` | `uOLED128GMD1.spin`, `uOLED_Demo.spin` |
-| `GPS_to_VGA` | `GPS to VGA` | `FullDuplexSerial_mini.spin`, `GPS_IO_mini.spin`, `VGA.spin` |
-| `GameCube_Controller` | `GameCube Controller` | `GameCube_v1.2.spin` |
-| `GaugeObject` | `GaugeObject` | `Graphics.spin`, `TV.spin` |
-| `General_MEMS_Sensor_Model__General_Sensor_Model_-_Archive_Date_2009.07.05_Time_16.15` | `General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15` | `64K_BootEEPROM_Driver.spin`, `FPU_SPI_Driver.spin`, `General_Sensor_Model.spin`, `H48C_Sync_Driver.spin` |
-| `Generalized_WAV_player` | `Generalized WAV player` | `WaveExample.spin`, `WavePlayerSdAccess.spin`, `wav_decoder.spin`, `wave_asm.spin` |
-| `Generating_5Mhz_clock_for_slave_propeller_chips` | `Generating 5Mhz clock for slave propeller chips` | `HowToSlavePropellerClocksAt5Mhz.spin` |
-| `Generic_I2C_EEPROM_Driver__I2C_ROMDemo_1` | `Generic I2C EEPROM Driver/I2C_ROMDemo_1` | `#I2C_ROMDemo.spin`, `I2C_ROMEngine.spin` |
-| `Graphics_-_Dual_Guages_Indicators__ML_Graphics_demo_v02` | `Graphics - Dual Guages & Indicators/_ML_Graphics_demo_v02` | `Numbers.spin` |
-| `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01` | `Mouse.spin` |
-| `H48C_Tri-Axis_Accelerometer_DEMO` | `H48C Tri-Axis Accelerometer DEMO` | `H48C Tri-Axis Accelerometer.spin` |
-| `H48C_synchronized_driver__H48C_Sync_Demo_-_Archive_Date_2009.03.16_Time_08.25` | `H48C synchronized driver/H48C_Sync_Demo_-_Archive__Date_2009.03.16__Time_08.25` | `H48C_Sync_Demo.spin`, `H48C_Sync_Driver.spin` |
-| `HB-25` | `HB-25` | `CJ_HB25_014.spin` |
-| `HC4LED_Driver` | `HC4LED Driver` | `hc4led_obj_test.spin`, `hc4led_object.spin` |
-| `HD44780_Driver` | `HD44780 Driver` | `HD44780_DRV.spin` |
-| `HD44780_PASM_driver` | `HD44780 PASM driver` | `BenkyLCDdriver.spin`, `LCD_menu.spin`, `LCD_small_pic.spin`, `LCD_test_2.spin`, `LCD_test_4.spin`, `PWM_32_v2.spin`, `RealRandom.spin` |
-| `HIH-6131_and_LM76CHM_Demo` | `HIH-6131 and LM76CHM Demo` | `Basic_I2C_Driver.spin`, `lmm_tim.spin`, `pcFullDuplexSerial4FC.spin` |
-| `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO` | `Graphics.spin`, `HM55B Compass Calibration.spin`, `HM55B Compass Module Asm.spin`, `HM55B Compass Module_Serial Demo_V1.1.spin` |
-| `HM55B_Dual_Compass_Driver__HM55B_Dual_Demo_-_Archive_Date_2009.04.20_Time_17.56` | `HM55B Dual Compass Driver/HM55B_Dual_Demo_-_Archive__Date_2009.04.20__Time_17.56` | `HM55B_Dual_Demo.spin`, `HM55B_Dual_Driver.spin` |
-| `HMC6343_I2C_Driver` | `HMC6343 I2C Driver` | `Basic_I2C_Driver.spin`, `config.spin`, `pcFullDuplexSerial4FC.spin` |
-| `Half_Duplex_Serial_Port_Driver__Half-Duplex_Tester_6` | `Half Duplex Serial Port Driver/Half-Duplex_Tester_6` | `!Half-Duplex_Tester.spin`, `Half-Duplex_COMEngine.spin` |
-| `Hamradio_repeater_logic` | `Hamradio repeater logic` | `CW Keyer Sinus.spin`, `PropellerSignalGenerator.spin`, `goertzel.spin` |
-| `Hard_Disk_Drive_Motor_BLDC_Driver__BLDC_Project_20090215__BLDC_Controller_v2` | `Hard Disk Drive Motor (BLDC) Driver/BLDC_Project_20090215/BLDC_Controller v2` | `BLDC_Controller v2.spin`, `BLDC_Driver v2.spin`, `Conduit411.spin` |
-| `Heap` | `Heap` | `heap.spin`, `heap_test.spin` |
-| `Heartbeat` | `Heartbeat` | `Heartbeat.spin` |
-| `HopeRFTranceiverDemo__HopeRFTransceiverDemo_-_Archive_Date_2010.04.19_Time_10.59` | `HopeRFTranceiverDemo/HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59` | `HopeRFTransceiverDemo.spin`, `MasterSlave433.spin`, `SendRcve433.spin`, `Simple_Serial.spin` |
-| `Humidity_Temperature_Sensor_TI_HDC10x0` | `Humidity & Temperature Sensor TI HDC10x0` | `Float32Full.spin`, `FloatString.spin`, `HDC00x0.spin`, `HDC1000Demo.spin`, `Parallax Serial Terminal.spin`, `pasm_i2c_driver.spin` |
-| `Hx711_Weight_Sensor_driver` | `Hx711 Weight Sensor driver` | `Hx711.spin`, `fullDuplexSerial4port.spin` |
-| `Hydra_Morse_Code_Sender` | `Hydra Morse Code Sender` | `LEJ_KeyboardMorseSender.spin`, `NS_sound_drv_051_22khz_16bit.spin`, `keyboard_iso_010.spin` |
-| `I2CKeypad__I2CKeypad` | `I2CKeypad/I2CKeypad` | `i2cObject.spin`, `mcp23008Object.spin` |
-| `I2C_Interface_to_PADS_Acoustic_Distance_Sensor` | `I2C Interface to PADS Acoustic Distance Sensor` | `Basic_I2C_DriverTM.spin` |
-| `I2C_LMM_drivers` | `I2C LMM drivers` | `Basic_I2C_Driver.spin`, `PWM_32_sv2.spin`, `SpinLMM.spin`, `config.spin`, `i2clmm.spin`, `i2cscan.spin`, `imumathq.spin`, `pcFullDuplexSerial4FC.spin`, `umath.spin` |
-| `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` | `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive` | `BMP085 demo.spin`, `EEPROM demo.spin`, `I2C Multimaster driver v2.1.6.spin`, `I2C PASM driver v1.8od.spin`, `I2C PASM driver v1.8pp.spin`, `I2C SPIN driver v1.4od.spin`, `I2C SPIN driver v1.4pp.spin`, `I2C SPIN driver v1.5od.spin`, `I2C Slave demo.spin`, `I2C Spin driver v1.3.spin`, `I2C slave v1.2.spin` |
-| `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` | `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0` | `Altimeter demo.spin`, `BMP085 demo.spin`, `EEPROM demo.spin`, `I2C PASM driver v1.8od.spin`, `I2C PASM driver v1.8pp.spin`, `I2C SPIN driver v1.4od.spin`, `I2C SPIN driver v1.4pp.spin`, `I2C Slave demo.spin`, `I2C slave v1.2.spin` |
-| `ID` | `ID` | `id.spin` |
-| `IL3820_ePaper_Driver` | `IL3820 ePaper Driver` | `IL3820 e-paper Demo.spin`, `IL3820 ePaper PASM.spin`, `IL3820 ePaper Spin.spin` |
-| `ILI9320_320x240_TFT_driver__tft-test-bst-archive-120814-172810` | `ILI9320 320x240 TFT driver/tft-test-bst-archive-120814-172810` | `ILI9320.spin`, `tft-test.spin` |
-| `ILI9325_320x240_TFT_driver` | `ILI9325 320x240 TFT driver` | `ILI9325.spin`, `tft-test-9325.spin`, `touchSPI.spin` |
-| `ILI9341_SPI_driver` | `ILI9341 SPI driver` | `ILI9341-spi.spin`, `ILI9341-test.spin` |
-| `ILM-216_2x16_Legacy_LCD` | `ILM-216 2x16 Legacy LCD` | `ILM-216_LCD.spin`, `ILM-216_LCD_Test.spin` |
-| `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` | `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05` | `FPU_SPI_Driver.spin`, `FullDuplexSerialPlus.spin`, `INS_Flat_Earth.spin` |
-| `INS_Math_WGS84_Earth__INS_WGS84_Earth_-_Archive_Date_2009.05.10_Time_19.05` | `INS Math WGS84 Earth/INS_WGS84_Earth_-_Archive__Date_2009.05.10__Time_19.05` | `INS_WGS84_Earth.spin` |
-| `IR2101PWM__IR2101_demo-bst-archive-091016-073022` | `IR2101PWM/IR2101_demo-bst-archive-091016-073022` | `IR2101_PWM.spin`, `IR2101_demo.spin` |
-| `IR2101PWM__IR2101d_demo-bst-archive-091016-073833` | `IR2101PWM/IR2101d_demo-bst-archive-091016-073833` | `IR2101PWMd.spin` |
-| `IRPlayRecord` | `IRPlayRecord` | `IRPlayRecord.spin` |
-| `IRPlay_Record` | `IRPlay_Record` | `IRPlayRecord.spin`, `IR_Demo.spin`, `StringKeyMap.spin` |
-| `IR_Heartbeat_Monitor_DEMO_v1` | `IR Heartbeat Monitor DEMO v1` | `IR Heartbeat Monitor DEMO v1.spin`, `PWM_32_v4.spin`, `Single Pin Sigma Delta ADC Driver v1.spin` |
-| `IR_Kit` | `IR Kit` | `ir_capture.spin`, `ir_oscope.spin`, `ir_reader_demo.spin`, `ir_reader_nec.spin`, `ir_reader_rc5.spin`, `ir_reader_sony.spin`, `ir_tx_nec.spin`, `ir_tx_nec_demo.spin`, `ir_view.spin`, `ir_view_serial.spin`, `serial_terminal.spin` |
-| `IR_Remote` | `IR Remote` | `IR_Remote.spin` |
-| `IR_Remote_Decoder` | `IR Remote Decoder` | `IR.Functions DEMO_build_01_21_2011.spin`, `IR.Functions_build_01_21_2011.spin` |
-| `IR_Transmit` | `IR Transmit` | `Sony_Send.spin` |
-| `ISP_Programming_ATTiny_with_the_Propeller` | `ISP Programming ATTiny with the Propeller` | `ATTinyISP_012.spin` |
-| `Inductive_Proximity_Sensor` | `Inductive Proximity Sensor` | `Inductive Proximity Sensor Part1.spin`, `Inductive Proximity Sensor Part2.spin` |
-| `Inductive_Sensor_Demo` | `Inductive Sensor Demo` | `ADC.spin` |
-| `Inline_PAsm_in_Spin_Demo` | `Inline PAsm in Spin Demo` | `Inline PAsm in Spin Demo.spin` |
-| `J-ADC383` | `J-ADC383` | `J-ADC838.spin`, `rdADC383TV.spin` |
-| `JDCogSerial` | `JDCogSerial` | `JDCogSerial.spin` |
-| `JET_Engine_Tile_Sprite_driver__JETENGN1` | `JET Engine Tile & Sprite driver/JETENGN1` | `JET_v01.spin`, `JET_v01_composite.spin`, `JET_v01_rendering.spin`, `Retronitus.spin`, `aaedit.spin`, `demo.spin`, `demo_music.spin`, `teststuff.spin` |
 | `JET_Engine_Tile_Sprite_driver__JETENGN2` | `JET Engine Tile & Sprite driver/JETENGN2` | `JET_v02.spin`, `JET_v02_composite.spin`, `JET_v02_rendering.spin`, `JET_v02_uart.spin`, `JET_v02_uartslow.spin`, `aaedit.spin`, `demo.spin` |
-| `JET_Engine_Tile_Sprite_driver__JETVIEW1` | `JET Engine Tile & Sprite driver/JETVIEW1` | `JET_v01_uart.spin`, `JET_v01_uartslow.spin` |
-| `Joy_To_The_World` | `Joy To The World` | `Joy_to_The_World.spin`, `StereoSpatializer.spin`, `VocalTract.spin` |
-| `KISS_WAV_Player_Driver__V2-WAV` | `KISS WAV Player Driver/V2-WAV` | `V2-WAV_DACEngine.spin`, `gun.spin`, `top.spin` |
-| `KISS_WAV_Player_Driver__WAV-Player_Program` | `KISS WAV Player Driver/WAV-Player_Program` | `!WAV-Player_Program.spin`, `SD-MMC_FATEngine.spin`, `WAV-Player_DACEngine.spin` |
-| `KISS_WAV_Recorder_Driver__WAV-Recorder_Program` | `KISS WAV Recorder Driver/WAV-Recorder_Program` | `!WAV-Recorder_Program.spin`, `WAV-Recorder_ADCEngine.spin` |
-| `KS0108_128x64_parallel_lcd_driver_W_character_display` | `KS0108 128x64 parallel lcd driver W character display` | `ks0108V1.3.spin` |
-| `Kermit_EEPROM_Console__CommandParser_Kdemo-bst` | `Kermit EEPROM Console/CommandParser_Kdemo-bst` | `CommandParser.spin`, `KermitConsoleDefs.spin` |
-| `Kermit_EEPROM_Console__Kermit_EEPROM_Console_demoDB_VGA-bst` | `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst` | `SerialMonitorNarrow.spin`, `VGA_HiRes_Text.spin` |
-| `Kye_s_Serial_Object_--_now_more_compatible` | `Kye's Serial Object -- now more compatible` | `RS232_COMEngine.spinfix.spin` |
-| `L298_PWM_Motor_Control` | `L298 PWM Motor Control` | `L298MotorPwm.spin`, `L298SetMotor.spin` |
-| `L3G4200D_3_Axis_Gyro_IC` | `L3G4200D 3 Axis Gyro IC` | `L3G4200D_Example_code-mod_1.spin` |
-| `LCD-Wintek-wd-c2401p` | `LCD-Wintek-wd-c2401p` | `DEMO-LCD-wintek-wd-c2401p-complete.spin`, `LCD-wintek-wd-c2401p-complete.spin`, `LCD-wintek-wd-c2401p.spin` |
-| `LCD_2x16_Parallel` | `LCD 2x16 Parallel` | `LCD_16x2_GG.spin` |
-| `LCD_Driver_HD44780_16x2_4_bit_8_bit_DEMO` | `LCD Driver HD44780 16x2 4 bit 8 bit DEMO` | `LCD_16x2_4Bit.spin`, `LCD_16x2_8Bit.spin` |
-| `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` | `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3` | `LCDBase_4bit_direct_Demo.spin`, `LCDBase_4bit_direct_HD44780.spin`, `LCDBase_8bit_direct_HD44780.spin`, `LCD_16x1_SxS.spin`, `LCD_16x1_SxS_Test.spin`, `LCD_20x4.spin`, `LCD_20x4_Test.spin`, `LCD_Nx2.spin`, `LCD_Nx2_Test.spin`, `VFD_20x4.spin`, `VFD_20x4_Test.spin` |
-| `LCD_parallel_demo_using_the_Hitachi_HD44780_LCD` | `LCD parallel demo using the Hitachi HD44780 LCD` | `DemoLcd.spin`, `LCDDEMO.spin` |
-| `LED-Counter_V2` | `LED-Counter_V2` | `LED-Counter_V2.spin`, `Timing.spin` |
-| `LED_Blink_VGA_02.spin__LED_Blink_VGA_02_-_Archive_Date_2011.07.16_Time_14.32` | `LED_Blink_VGA_02.spin/LED_Blink_VGA_02_-_Archive__Date_2011.07.16__Time_14.32` | `LED_Blink_VGA_02.spin`, `vga_Drive.spin` |
-| `LED_Charlieplexer_for_2_to_28_pins` | `LED Charlieplexer for 2 to 28 pins` | `CharlieplexerDemo.spin`, `charlieplexer.spin` |
-| `LED_Driver__E555_LEDDemo_1` | `LED Driver/E555_LEDDemo_1` | `#E555_LEDDemo.spin`, `E555_LEDEngine.spin` |
-| `LED_Painter_Driver` | `LED Painter Driver` | `Brilldea-LED_Painter-Driver-Ver008.spin` |
-| `LM9033A_128x96_Graphics_LCD_driver` | `LM9033A 128x96 Graphics LCD driver` | `Brilldea-LM9033A Driver-Ver002.spin` |
-| `LPD8806__LED_Strip_Demo_01_-_Archive_Date_2012.08.01_Time_17.00` | `LPD8806/LED_Strip_Demo_01_-_Archive__Date_2012.08.01__Time_17.00` | `LED_Strip_Demo_01.spin`, `LPD8806_20120731.spin` |
-| `LR3DriverDemo_1` | `LR3DriverDemo (1)` | `LR3DriverDemo_1.spin` |
 | `LR3_DriverDemo_1` | `LR3_DriverDemo (1)` | `LR3DriverDemo_1_1.spin` |
 | `LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0` | `LRFCam (LRF + Game Boy Printer)/LRFCam_OVM7690_1.0` | `GameBoyPrinter.spin`, `JDCogSerial.spin`, `LRFCam_OVM7690.spin`, `LRF_con.spin`, `OVM7690_fg.spin`, `OVM7690_obj.spin`, `SPI_Spin.spin`, `pasm_i2c_driver.spin` |
-| `Light_Dimmer_Triac_Driver` | `Light Dimmer & Triac Driver` | `Clock_Simulator.spin`, `LCD_16x2_4Bit.spin` |
-| `Linear_Converter` | `Linear Converter` | `LinearConverter.spin` |
-| `Linear_Interpolation_for_CNC_or_Graphics__Int_Line` | `Linear Interpolation for CNC or Graphics/Int_Line` | `Int_Line.spin` |
-| `Lis302DL_LIS3LV02DQ_I2C_driver` | `Lis302DL & LIS3LV02DQ I2C driver` | `Basic_I2C_Driver.spin`, `config.spin` |
-| `Lock-Bit_Demo` | `Lock-Bit Demo` | `simple_multicore_demo3d.spin` |
-| `Logitech_Extreme_3D_Pro_Driver__Logitech_3D_Pro_Demo_2_-_Archive_Date_2013.07.31_Time_00.42` | `Logitech Extreme 3D Pro Driver/Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]` | `Logitech_3D_Pro_Demo_2.spin`, `MCP3208_fast_ADC.spin` |
-| `Low_Cost_2.4GHz_Spectrum_Analyzer__CYWM6935_Spec_An_-_Archive_Date_2009.08.04_Time_03.06` | `Low Cost 2.4GHz Spectrum Analyzer/CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06` | `CYWM6935_Spec_An.spin`, `VGA.graphics.spin` |
-| `MA3-P12_Absolute_Magnetic_Encoder_Driver` | `MA3-P12 Absolute Magnetic Encoder Driver` | `MA3P12_Absolute_Encoder.spin` |
-| `MAX1202` | `MAX1202` | `BS2_Functions.spin`, `Timing.spin` |
-| `MAX1270_8ch_12b_ADC_testprogram` | `MAX1270 8ch 12b ADC testprogram` | `BS2_Functions a.spin`, `Timing.spin` |
-| `MAX451` | `MAX451` | `max451.spin` |
-| `MAX536` | `MAX536` | `max536.spin` |
-| `MAX6675_K_ThermoCouple__Run_As_Object_In_Cog_0` | `MAX6675 K ThermoCouple/Run As Object In Cog 0` | `MAX6675_K_ThermoCouple.spin`, `Mirror_TV.spin`, `Mirror_TV_Text.spin` |
-| `MAX6675_K_ThermoCouple__Run_in_sep_Cog` | `MAX6675 K ThermoCouple/Run in sep Cog` | `MAX6675_K_ThermoCouple_Cog.spin` |
-| `MAX6956` | `MAX6956` | `MAX6956Obj.spin`, `i2cTest.spin`, `tv.spin`, `tv_text.spin` |
-| `MC33926_Demonstration` | `MC33926 Demonstration` | `dc_motor_03.spin` |
-| `MCP23017Driver` | `MCP23017Driver` | `MCP23017Driver.spin`, `i2cDriver.spin` |
-| `MCP2515_CANbus_controller_driver` | `MCP2515 CANbus controller driver` | `MCP2515_driver.spin` |
 | `MCP2515_Engine_custom_SPI` | `MCP2515 Engine (custom SPI)` | `MCP2515-Example.spin`, `MCP2515-SPI Engine.spin`, `Queue.spin` |
-| `MCP3008_Driver` | `MCP3008 Driver` | `MCP3008.spin` |
-| `MCP3201_Modular_ADC_system` | `MCP3201 Modular ADC system` | `acq_module.spin`, `adc_master.spin`, `clockgen.spin` |
-| `MCP3202_Reader_in_SPIN` | `MCP3202 Reader in SPIN` | `LCDRoutines4.spin`, `MCP3202Read1.spin` |
-| `MCP3208_Demo__MCP3208_DEMO_-_Archive_Date_2011.03.11_Time_16.58_1` | `MCP3208 Demo/MCP3208_DEMO_-_Archive__Date_2011.03.11__Time_16.58_1` | `MCP3208_DEMO.spin` |
-| `MCP3208_fast_ADC_12_bit_24_chnl_Multi-Chip` | `MCP3208 fast ADC 12 bit 24 chnl Multi-Chip` | `MCP3208_fast_multi.spin` |
-| `MCP3208_fast_ADC_12_bit_8_channel` | `MCP3208 fast ADC 12 bit 8 channel` | `MCP3208_fast.spin` |
-| `MCP41HV51_proof_of_concept_spin_program` | `MCP41HV51 proof of concept spin program` | `mcp41HV51_poc_0.spin` |
-| `MCP4922_-_2_channel_12-bit_DAC` | `MCP4922 - 2 channel, 12-bit DAC` | `MCP4922 Demo.spin`, `MCP4922.spin` |
-| `MD5_Hash_Spin` | `MD5 Hash (Spin)` | `MD5.spin` |
-| `MG1101_gyroscope_Object__MG1101Object1_0a` | `MG1101 gyroscope Object/MG1101Object1_0a` | `pcFullDuplexSerial.spin` |
-| `MIDI_In__MidiIn_object` | `MIDI_In/MidiIn_object` | `MidiIn.spin` |
 | `MIDI_in` | `MIDI in` | `MidiIn.spin` |
-| `MLX90614_sensor` | `MLX90614 sensor` | `MLX90614Object.spin`, `config.spin`, `i2cscan.spin`, `pcFullDuplexSerial4FC.spin`, `ppdb_ledds.spin` |
-| `MLX90614_simple` | `MLX90614_simple` | `MLX90614_simple.spin` |
-| `MMA7455_and_PLX-DAQ__Auxiliary_Files` | `MMA7455 and PLX-DAQ/Auxiliary_Files` | `Extended_FDSerial.spin`, `MMA7455L_SPI_v2.spin`, `PLX-DAQ.spin` |
-| `MMA7455_and_PLX-DAQ__MMA7455_GCD_EXP_-_Archive_Date_2012.01.21_Time_18.11` | `MMA7455 and PLX-DAQ/MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11` | `Extended_FDSerial.spin`, `MMA7455L_SPI_v2.spin`, `MMA7455_GCD_EXP.spin`, `PLX-DAQ.spin` |
-| `MMBE` | `MMBE` | `MMBE.spin` |
-| `MPC_Roll_Demo.spin` | `MPC_Roll_Demo.spin` | `FullDuplexSerialPlus.spin`, `MPC_Roll_Demo1.4.2.spin` |
-| `MPL115A1_SPI_Interface` | `MPL115A1 SPI Interface` | `MPL115A1.spin`, `Timing_1.spin` |
-| `MPU-6050_Complementary_Filter_Demo__cFilter__cFilter` | `MPU-6050 Complementary Filter Demo/cFilter/cFilter` | `Complementary Filter Demo.spin`, `FloatString.spin`, `MPU-6050.spin` |
-| `MPU-9150_Driver` | `MPU-9150 Driver` | `MPU.spin` |
 | `MPU-9150_Driver_Spin` | `MPU-9150 Driver (Spin)` | `MPU-9150_Spin.spin`, `MPU-9150_Spin_Basic.spin`, `MPU-9150_Spin_Demo.spin` |
-| `MPU-9150_drivers__MPU-9150_PASM_demo_-_Archive` | `MPU-9150 drivers/MPU-9150_PASM_demo_-_Archive` | `FullDuplexSerial.spin`, `MPU-9150 PASM demo.spin`, `MPU-9150 PASM driver.spin` |
-| `MPU-9150_drivers__Shared_I2C_MPU-9150_demo_-_Archive` | `MPU-9150 drivers/Shared_I2C_MPU-9150_demo_-_Archive` | `I2C PASM driver v1.6.spin`, `I2C Spin driver v1.3.spin`, `MPU-9150 demo.spin` |
-| `MS5534` | `MS5534` | `MS5534.spin` |
-| `MT8880_DTMF_Transceiver__MT8880` | `MT8880 DTMF Transceiver/MT8880` | `MT8880.spin`, `MT8880_Demo.spin` |
-| `Magic_IR__magic_ir_010` | `Magic IR/magic_ir_010` | `magic_ir_demo.spin`, `magicir_010.spin` |
-| `Magnetic_encoder_RLS_AM256L_and_similar__magenc` | `Magnetic encoder, RLS AM256L (and similar)/magenc` | `PC_Text.spin`, `magencoder.spin`, `magencoder_demo.spin` |
-| `Maidenhead_with_Distance_and_Bearing` | `Maidenhead with Distance and Bearing` | `CharHelp.spin`, `Float32A.spin`, `Float32Full.spin`, `FloatMath.spin`, `FloatString.spin`, `Maidenhead_1_08.spin`, `Test_Maidenhead.spin` |
-| `Max7219_8x8_Column-oriented_Stick_with_scrolling` | `Max7219 8x8 Column-oriented Stick with scrolling` | `Max7219_8x8_ColumnWise.spin` |
-| `MaxSonar__MaxSonar_-_Archive_Date_2008.05.26_Time_00.33` | `MaxSonar/MaxSonar_-_Archive__Date_2008.05.26__Time_00.33` | `MaxSonar.spin`, `MaxSonar_Demo.spin` |
-| `Maxim_1_wire_CRC_8` | `Maxim 1 wire CRC 8` | `crc8_maxim.spin` |
-| `Medium_Frequency_R2R_Sine_Wave_Generator_1.25_Mhz` | `Medium Frequency R2R Sine Wave Generator 1.25 Mhz` | `Medium_Frequency_R2R_Sine_Wave_Generator_1.25_Mhz_v01.spin` |
-| `Memkey_Driver` | `Memkey Driver` | `memkey.spin` |
-| `Memory_Dumper` | `Memory Dumper` | `dumptest.spin`, `memdumper.spin` |
-| `Memory_Stick_Datalogger__Paul_USBDemo1_1` | `Memory Stick Datalogger/Paul_USBDemo1_1` | `Paul_StandardLibrary.spin` |
-| `Memory_Stick_Datalogger__Paul_USBDemo1_1__Paul_USBDemo1_1` | `Memory Stick Datalogger/Paul_USBDemo1_1/Paul_USBDemo1_1` | `Paul_USBDemo.spin`, `Paul_USBdrive.spin` |
-| `Memory_Stick_Datalogger__USBDataLogger` | `Memory Stick Datalogger/USBDataLogger` | `LCD_ezDisplay.spin`, `USBdrive.spin` |
-| `Memory_Storage_Management_Lightweight__MemoryStorageManagement1_3_4-lightweight` | `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight` | `Basic_I2C_Driver.spin`, `pasm_i2c_driver.spin` |
-| `Memsic_2125_Accelerometer_DEMO_-_Serial_Version` | `Memsic 2125 Accelerometer DEMO - Serial Version` | `Memsic2125_v1.2.spin`, `Serial_Demo.spin` |
-| `Memsic_MXD2125_Accelerometer_Demo__Accelerometer_Demo_Code__MXD2125_Demo_-_Archive_Date_2007.12.21_Time_10.31` | `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Demo - Archive  [Date 2007.12.21  Time 10.31]` | `MXD2125.spin` |
-| `Memsic_MXD2125_Accelerometer_Demo__Accelerometer_Demo_Code__MXD2125_Simple_Demo_-_Archive_Date_2007.12.21_Time_10.33` | `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Simple Demo - Archive  [Date 2007.12.21  Time 10.33]` | `MXD2125 Simple.spin` |
 | `MethodPointer` | `MethodPointer` | `MethodPointer.spin`, `fds1.spin`, `test.spin`, `test1.spin` |
-| `Micro_SD_Card` | `Micro_SD_Card` | `SD_Card_Micro_01.spin`, `fsrw.spin`, `safe_spi.spin` |
-| `Microchip_3202-B_2-channel_12-bit_ADC` | `Microchip 3202-B 2-channel 12-bit ADC` | `FullDuplexSerialPlus.spin`, `MCP3202.spin`, `MCP3202_Demo.spin`, `MCP3202_Demo1LED.spin`, `MCP3202_Demo2LED.spin` |
-| `Microphone_to_Headphones` | `Microphone to Headphones` | `microphone_to_headphones.spin` |
-| `Microphone_to_VGA__microphone_to_vga_-_Archive_Date_2008.02.27_Time_13.36` | `Microphone to VGA/microphone_to_vga_-_Archive__Date_2008.02.27__Time_13.36` | `VGA_512x384_Bitmap.spin` |
-| `Modbus_RTU` | `Modbus RTU` | `Modbus_PAC.spin` |
-| `Modbus_RTU_Master` | `Modbus RTU Master` | `modbusmaster.spin`, `pcFullDuplexSerial4FC512.spin` |
-| `Modem_Bell_202` | `Modem, Bell 202` | `Simple_Numbers.spin`, `bell202_modem.spin`, `modem_monitor_xmt_side.spin` |
-| `MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12` | `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12` | `VGA_HiRes_Text.spin` |
-| `MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12__additional_demos` | `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/additional demos` | `HexDisplayFunctions_test.spin`, `MonVarsVGA_demo.spin` |
-| `Monitor__Monitor_Demo_-_Archive_Date_2008.02.27_Time_13.40` | `Monitor/Monitor_Demo_-_Archive__Date_2008.02.27__Time_13.40` | `Monitor.spin`, `Monitor_Demo.spin` |
-| `Morse_Code_Demo_SOS` | `Morse Code Demo SOS` | `morse_code_demo_SOS.spin` |
-| `Morse_Code_V1.2` | `Morse Code V1.2` | `morse_code.spin`, `morse_code_demo.spin` |
-| `Morse_code_keyer_non_blocking` | `Morse code keyer, non blocking` | `CW Keyer.spin` |
 | `Mother_of_all_LED_sequencers` | `Mother of all LED sequencers` | `DisplaySequencer.spin`, `GetButtons.spin`, `LEDSequencer_asm.spin`, `MyLed.spin`, `Package.spin` |
-| `Motor_Minder` | `Motor Minder` | `Motor_Minder.spin` |
-| `Motor_Minder_Reversible` | `Motor_Minder_Reversible` | `Motor_Minder_Reversible.spin` |
-| `Movie_player__MovieCode_1` | `Movie player/MovieCode_1` | `DS1307_RTCEngine.spin`, `Keyboard.spin`, `SD2.0_FATEngine.spin` |
-| `Moving_Average_Filter_-_Fixed_Point_-_pasm` | `Moving Average Filter - Fixed Point - pasm` | `filter_gaussian_asm_demo.spin`, `filter_mavg_asm.spin`, `filter_mavg_asm_demo.spin` |
-| `Moving_Average_Filter_-_Fixed_Point_-_spin` | `Moving Average Filter - Fixed Point - spin` | `filter_ma.spin`, `filter_ma_demo.spin` |
-| `MultiCogSerialDebug` | `MultiCogSerialDebug` | `MultiCogSerialDebug.spin`, `MultiCogSerialDebug_test.spin` |
-| `MultiPortUART_with_C_windows_client` | `MultiPortUART with C# (windows) client` | `CogTestOfMultiUART.spin`, `MultiUARTFullDuplexSerial.spin`, `MultiUART_demo.spin` |
-| `Multi_Cog_Fifo` | `Multi Cog Fifo` | `Fifo.spin` |
-| `Multi_Propeller_-_8bit_Parallel_IO` | `Multi Propeller - 8bit Parallel IO` | `ParallelIO.spin` |
-| `Multiple_Stepper_Motor_Controller` | `Multiple Stepper Motor Controller` | `Multi-Stepper_Controller.spin` |
-| `Multiple_serial_port_driver` | `Multiple serial port driver` | `config.spin`, `pcFullDuplexSerial4FC.spin`, `sertest.spin` |
-| `Music_Maker` | `Music Maker` | `MusicMaker.spin` |
 | `MyPong` | `MyPong` | `MyPong.spin`, `TV_Half_Height.spin`, `TV_Text_Half_Height.spin` |
-| `N256S0830HDA_SPI_SRAM_driver` | `N256S0830HDA SPI SRAM driver` | `memtest.spin`, `spisram1.spin`, `spisram2.spin`, `spisram4.spin`, `spisram8.spin` |
-| `N64_Controller` | `N64 Controller` | `N64_v1.2.spin` |
-| `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE` | `DynamicMathLib.spin`, `EEPROM_I2C_Driver.spin`, `FtoF.spin`, `FullDuplexSerialExt.spin`, `GPRMCGpsParser_SD.spin`, `NavAI_Lib.spin`, `SDCARD_LOGONLY.spin`, `SerialSensorParserOld.spin`, `Servo32.spin`, `derptest.spin`, `dyntimerF.spin`, `equationparser_RPN.spin`, `stack_length_debug.spin` |
-| `NCOburst__NCOburst_v1.0_archive` | `NCOburst/NCOburst_v1.0_archive` | `NCOburst.spin` |
-| `NES_Controller_Object` | `NES Controller Object` | `NES.spin` |
-| `NHD-0420D3Z-FL-GBW_LCD_Driver` | `NHD-0420D3Z-FL-GBW LCD Driver` | `Simple_Numbers.spin` |
-| `NOSIC` | `NOSIC` | `DirectPingParser.spin`, `DynamicMathLib.spin`, `FtoF.spin`, `FullDuplexSerialExt.spin`, `NOSIC_eeprom_driver.spin`, `Ping.spin`, `Servo32v3.spin`, `antbot_nosic_networking.spin`, `antbot_sebels.spin`, `equationparser_RPN.spin`, `pinout.spin`, `pinout_indoor.spin`, `pinout_outdoor.spin`, `propcamera_module_preproc_antbotlayout_pcb.spin`, `statemachine.spin`, `statemachine_debug.spin`, `timer.spin` |
-| `NTSC_8x8_TV_Text_Driver__char_mode_10_MIT_2009_12_08` | `NTSC 8x8 TV Text Driver/char_mode_10_MIT_2009_12_08` | `char_mode_10.spin`, `char_mode_10_TV.spin` |
-| `NTSC_PAL_driver_templates` | `NTSC & PAL driver templates` | `NTSC_colorbars.spin`, `PAL_colorbars.spin` |
-| `NeoPixel_Driver__NeoPixelTest_-_Archive_Date_2015.01.12_Time_06.22` | `NeoPixel Driver/NeoPixelTest_-_Archive__[Date_2015.01.12__Time_06.22]` | `NeoPixel.spin`, `NeoPixelTest.spin` |
-| `Nest_TV_Text__Nestable_Tv` | `Nest TV Text/Nestable_Tv` | `Mirror_TV.spin`, `Mirror_TV_Text.spin`, `_Nestable_Video_Demo_Start.spin`, `_Nested_Video_Test.spin` |
-| `Neurosky_MindFlex_Interface` | `Neurosky MindFlex Interface` | `FullDuplexSerialExt.spin`, `mindflex_eeg.spin` |
-| `NewHaven_Serial_LCD_Display_driver__NewHaven_Serial_LCDS` | `NewHaven Serial LCD Display driver/NewHaven_Serial_LCDS` | `NewHaven Serial demo.spin`, `NewHaven_Serial_LCD.spin` |
-| `Nibble` | `Nibble` | `Nibble.spin`, `NibbleDemo.spin`, `SimpleDebug.spin` |
-| `Nintendo_Game_Boy_Printer_interface__GameBoyPrinter_1.0` | `Nintendo Game Boy Printer interface/GameBoyPrinter_1.0` | `GameBoyPrinter.spin`, `GameBoyPrinter_Demo.spin`, `SPI_Spin.spin` |
-| `Nokia_5110_LCD_driver` | `Nokia 5110 LCD driver` | `Nokia5110.spin` |
-| `Nordic_nRF2401_Rf_Tranceiver_Handler__Nordic_nrf2401_v1.05__SPIN_rf_test` | `Nordic nRF2401 Rf Tranceiver Handler/Nordic_nrf2401_v1.05/SPIN_rf_test` | `FullDuplexSerial.spin`, `NordicDemo.spin`, `TRF24G.spin` |
-| `OLED96_Spin_Driver_Parallax_Product_ID_28087__OLED96_DriverDemoV.5` | `OLED96 Spin Driver Parallax Product ID 28087/OLED96_DriverDemoV.5` | `OLED96_AsmFast.spin`, `OLED96_DriverDemo.spin` |
-| `Octal_Button_Debouncer__D8C_BUTDemo` | `Octal Button Debouncer/D8C_BUTDemo` | `#D8C_BUTDemo.spin`, `D8C_BUTEngine.spin` |
-| `Octal_QTI_Line_Sensor_Driver__D8C_QTIDemo` | `Octal QTI Line Sensor Driver/D8C_QTIDemo` | `#D8C_QTIDemo.spin`, `D8C_QTIEngine.spin` |
-| `One_Pin_TV_Text` | `One Pin TV Text` | `AiChip_SmallFont_Atari_lsb_001.spin`, `OPTTdemo.spin`, `OnePinTVText.spin`, `hexfont.spin`, `hexfont2.spin` |
-| `Orientation_Demo_using_H48C_and_HM55B__Orientation_Demo_using_H48C_and_HM55B` | `Orientation Demo using H48C and HM55B/Orientation_Demo_using_H48C_and_HM55B` | `Library.SPI.spin`, `Orientation Demo using H48C and HM55B.spin`, `Sensor.H48C.Accelerometer.spin`, `Sensor.HM55B.Compass.spin` |
-| `Overlay_Loader` | `Overlay Loader` | `overlay_035.spin` |
-| `P8X32A_QuickStart_board_LED_Fun` | `P8X32A QuickStart board LED Fun` | `P8X32A_QuickStart_LED_Fun.spin` |
-| `PAM-7Q_Driver_GPS_spin` | `PAM-7Q Driver GPS spin` | `PAM7Q.spin` |
-| `PASM_demo_routines` | `PASM demo routines` | `PASM 1 - 9 - Blinking LEDs.spin`, `PASM 10a - Serial transmitter using djnz.spin`, `PASM 10b - Serial transmitter using waitcnt.spin`, `PASM 11 - Text string using par.spin`, `PASM 12 - Lookup table.spin`, `PASM 13a - Message table.spin`, `PASM 13b - Message table - using @@0.spin`, `PASM 13c - Message table - using VAR.spin`, `PASM 14 - Hex to ASCII - Dynamic data.spin`, `PASM 15a - Hex to BCD.spin`, `PASM 15b - Hex to BCD.spin`, `PASM 16 - RC time.spin`, `PASM 17a - serial receiver.spin`, `PASM 17b - Multiple cogs.spin`, `PASM 17c1 - multiple objects - parent.spin`, `PASM 17c2 - receiver.spin`, `PASM 17c3 - transmitter.spin`, `PASM 18 - Self-modifying code.spin` |
-| `PCF8574_Driver` | `PCF8574 Driver` | `PCF8574 Driver Test.spin`, `PCF8574_Driver.spin` |
-| `PCF8583_Real_Time_Clock_Driver` | `PCF8583 Real Time Clock Driver` | `Button.spin`, `PCF8583.spin` |
-| `PC_Debug_Test_Blink_LED_Demo__PCDebugBlinkLED` | `PC Debug Test & Blink LED Demo/PCDebugBlinkLED` | `BlinkLED.spin` |
-| `PC_Debug_Test_Blink_LED_Demo__PCDebugBlinkLED__PCDebugTest` | `PC Debug Test & Blink LED Demo/PCDebugBlinkLED/PCDebugTest` | `FullDuplex.spin` |
-| `PID_Routines` | `PID Routines` | `PID-_Demo.spin`, `PID.spin` |
-| `PING_Demo__Ping_Demo_-_Archive_Date_2011.06.13_Time_14.44` | `PING))) Demo/Ping_Demo_-_Archive__Date_2011.06.13__Time_14.44` | `Ping.spin` |
-| `PIR_Sensor__PIR` | `PIR Sensor/PIR` | `PIR.spin` |
-| `PPC_Driver` | `PPC Driver` | `PPC_DriverV1.2.spin` |
-| `PROPSHELL` | `PROPSHELL` | `Full-Duplex_COMEngine.spin`, `LEDShellExampleH2M.spin`, `LEDShellExampleM2M.spin`, `SimpleExample.spin`, `propshell.spin` |
-| `PROPTB6612FNG` | `PROPTB6612FNG` | `SimpleExample.spin`, `pwm.spin`, `tb6612fng.spin` |
-| `PS2Controller` | `PS2Controller` | `PS2Controller.spin`, `PS2Test.spin` |
-| `PS2_Wrapper` | `PS2_Wrapper` | `PS2_Controller.spin`, `PS2_Wrapper V2 test.spin`, `PS2_Wrapper.spin` |
-| `PSOne_VGA_drivers` | `PSOne VGA drivers` | `VGA_512x128_Bitmap_PSOne.spin`, `VGA_CSYNC_I.spin`, `psone.spin` |
-| `PWM_32_DEMO` | `PWM 32 DEMO` | `PWM_32_DEMO_v1.1.spin`, `PWM_32_v4.spin` |
-| `PWM_Motor_Driver_H_Bridge` | `PWM Motor Driver (H Bridge)` | `PWMMotorDriver.spin`, `PWMMotorDriver_test.spin` |
-| `PWM_Nctrx` | `PWM_Nctrx` | `PWM_3ctrx_pasm_demo_0.spin`, `PWM_3ctrx_spin_demo.spin` |
-| `PWM_triangle_ctrxbeat` | `PWM_triangle_ctrxbeat` | `PWM_triangle_ctrxbeat.spin` |
-| `PWMx8__PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56` | `PWMx8/PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56` | `PWMx8.spin`, `PWMx8_demo.spin` |
-| `Parallax_Digital_IO_Board_4pin_Serial_Driver` | `Parallax Digital IO Board 4pin Serial Driver` | `DigitalIO4pinDriver.spin`, `Test_Digital_IO_Driver.spin` |
-| `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_-_Archive_Date_2012.12.17_Time_20.12` | `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]` | `ShiftIN.spin`, `ShiftOUT.spin`, `TestShift.spin` |
-| `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_CountUp_-_Archive_Date_2012.12.17_Time_20.12` | `Parallax Digital IO Board Driver/Compressed_Archives/TestShift_CountUp - Archive  [Date 2012.12.17  Time 20.12]` | `TestShift_CountUp.spin` |
-| `Parallax_Legacy_Infrared_Sensor` | `Parallax Legacy Infrared Sensor` | `ParallaxInfrared.spin` |
-| `Parallax_Serial_Terminal` | `Parallax Serial Terminal` | `Parallax Serial Terminal Demo.spin`, `Parallax Serial Terminal QuickStart.spin` |
-| `Parallax_Servo_Controller_Serial_driver_V2` | `Parallax Servo Controller (Serial) driver V2` | `ServoControllerSerial.spin` |
-| `Parallel_LCD_Driver` | `Parallel LCD Driver` | `BS2_Functions.spin` |
-| `Pasm_I2C_Driver` | `Pasm I2C Driver` | `pasm_i2c_driver.spin` |
-| `Paul_s_Standard_Library` | `Paul's Standard Library` | `Paul_StandardLibrary.spin` |
 | `Pause` | `Pause` | `Pause.spin` |
-| `Ping_PASM` | `Ping PASM` | `Ping_Fast.spin` |
-| `Ping_Pasm_2` | `Ping_Pasm` | `Ping_Pasm.spin` |
-| `PinkV2` | `PinkV2` | `PinkV2.spin`, `PinkV2_test.spin` |
-| `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2017.10.26_Time_11.26` | `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]` | `jm_io_basic.spin`, `jm_rgbx_pixel.spin`, `jm_rgbx_pixel_demo.spin`, `jm_time_80.spin` |
-| `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2018.04.30_Time_05.09` | `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2018.04.30__Time_05.09]` | `jm_io_basic.spin`, `jm_rgbx_pixel.spin`, `jm_rgbx_pixel_demo.spin` |
-| `PlayStation_2_With_Analog_Buttons` | `PlayStation 2 With Analog Buttons` | `dwd_PS2ControllerV10.spin`, `dwd_Ps2DemoV10.spin` |
-| `Playstation_2_Controller_Emulator` | `Playstation 2 Controller Emulator` | `psx_controller_emulator.spin` |
-| `Poker_Probability` | `Poker Probability` | `Poker_Probability_Demo.spin`, `SPIN_TrigPack.spin` |
-| `Pololu_miniIMU9v2_simple` | `Pololu miniIMU9v2_simple` | `miniIMU9v2_simple.spin` |
-| `Position_controller_driver_V1.3_PPC` | `Position controller driver V1.3 (PPC)` | `PPC Test 2.spin`, `PPC_DriverV1.3.spin`, `Parallax Serial Terminal.spin`, `Simple_Serial.spin` |
-| `PropBOE-BOT_Wheel_Encoders` | `PropBOE-BOT Wheel Encoders` | `Input Output Pins.spin`, `Parallax Serial Terminal Plus.spin`, `PropBOE Servos.spin`, `PropBOE Wheel Encoders.spin`, `Propeller Board of Education.spin`, `Servos and Encoders Test.spin`, `Timing.spin` |
-| `PropBus_Single_wire_multi-propeller_comm_link` | `PropBus, Single wire multi-propeller comm link` | `PropBus BC Test.spin`, `PropBus RT Test.spin`, `PropBusBC.spin`, `PropBusRT.spin`, `PropBusRT_RC.spin` |
-| `PropCMD` | `PropCMD` | `AiGeneric_Driver.spin`, `AiGeneric_Driver_002.spin`, `AiGeneric_Driver_TV.spin`, `Font_ATARI.spin`, `comboKeyboard.spin`, `fsrwFemto.spin`, `sdspiFemto.spin` |
-| `Prop_Blade_DMX_LED_Painter_Demo` | `Prop Blade DMX & LED Painter Demo` | `Brilldea-GSCLK-Driver-Ver001.spin`, `Brilldea-Prop Blade DemoDMX-Ver010.spin`, `Brilldea-Prop Blade-Switches-Driver-Ver011.spin`, `Brilldea-TLC5940-Driver-Ver006.spin`, `DMX-Rx-Driver-Ver014.spin` |
-| `Prop_Blade_Switches_Driver` | `Prop Blade Switches Driver` | `Brilldea-Prop_Blade-Switches-Driver-Ver011.spin` |
-| `Propeller-based_OBD-II_Terminal_using_CAN_bus__OBD-II_Archive` | `Propeller-based OBD-II Terminal using CAN bus/OBD-II_Archive` | `CANbus controller OBD.spin`, `OBD-II demo.spin`, `OBD-II main.spin` |
-| `Propeller_Backpack_TV_Overlay__prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00` | `Propeller Backpack TV Overlay/prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00` | `PropBP_overlay_demo.spin`, `PropBP_overlay_user_font_demo.spin`, `prop_backpack_tv_overlay2.spin` |
-| `Propeller_Experiment_Controller` | `Propeller Experiment Controller` | `EXP_FSRW.spin`, `EXP_FrequencyGenerator.spin`, `EXP_Numbers.spin`, `EXP_PWMx8.spin`, `EXP_RealRandom.spin`, `EXP_SafeSPI.spin`, `Experimental_Event.spin`, `Experimental_Functions.spin` |
-| `Propeller_Experiment_Controller__Sample_Experiment_Codes` | `Propeller Experiment Controller/Sample Experiment Codes` | `Chaining.spin`, `ClassicalConditioning.spin`, `ClassicalConditioningDiscrimination.spin`, `ClassicalConditioningTone.spin`, `ContinuousReinforcement.spin`, `DifferentialReinforcementOfHighRate.spin`, `DifferentialReinforcementOfLowRate.spin`, `Extinction.spin`, `FixedDuration.spin`, `FixedInterval.spin`, `FixedRatio.spin`, `FixedTime.spin`, `Habituation.spin`, `OperantDiscrimination.spin`, `OperantDiscriminationAlternate.spin`, `PropellerTest.spin`, `Shaping.spin`, `VariableDuration.spin`, `VariableHabituation.spin`, `VariableIntensityHabituation.spin`, `VariableInterval.spin`, `VariableRatio.spin`, `VariableTime.spin` |
-| `Propeller_GPS__Propeller_GPS` | `Propeller_GPS/Propeller_GPS` | `FloatString-v1_2.spin`, `FullDuplexSerialPlus.spin`, `Propeller_GPS.spin` |
-| `Propeller_Life` | `Propeller Life` | `PropellerLife.spin` |
-| `Propeller_Loader` | `Propeller Loader` | `PropellerLoader.spin` |
-| `Propeller_RTC_Emulator` | `Propeller RTC Emulator` | `PropellerRTC_Emulator.spin`, `PropellerRTC_Emulator_DEMO.spin` |
-| `Propeller_Signal_Generator__PropellerSignalGeneratorV1_2_2` | `Propeller Signal Generator/PropellerSignalGeneratorV1_2_2` | `PropellerSignalGenerator.spin`, `TestBench.spin` |
-| `Propeller_automotive_tachometer_digital_display__Desktach1_-_Archive_Date_2011.07.05_Time_10.01` | `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01` | `Desktach.spin` |
-| `Propeller_automotive_tachometer_digital_display__TACHOnly4X7_-_Archive_Date_2011.07.13_Time_12.26` | `Propeller automotive tachometer digital display/TACHOnly4X7_-_Archive__Date_2011.07.13__Time_12.26` | `TACHOnly4X7.spin`, `jm_freqin.spin` |
-| `Pulsadis_detector` | `Pulsadis detector` | `Pulsadis controller.spin`, `Pulsadis doc.spin`, `Pulsadis head.spin` |
-| `Pulse_Duration_Monitor` | `Pulse Duration Monitor` | `PulseTimeTapA.spin` |
-| `Pulse_stretcher` | `Pulse stretcher` | `stretcher.spin` |
-| `Pushbutton_state_reader` | `Pushbutton state reader` | `Pushbutton_Reader_v.1.0.spin` |
-| `QTI_simple` | `QTI_simple` | `QTI_simple.spin` |
-| `QiK_object_for_Pololu_drives` | `QiK object for Pololu drives` | `FullDuplexSerial.spin`, `Parallax Serial Terminal.spin`, `QiK SetParameter1.spin`, `QiKCommands.spin` |
-| `Quad_quadrature_encoder_object` | `Quad quadrature encoder object` | `encoder-test.spin`, `encoder.spin` |
-| `Quadrature_Decoder` | `Quadrature Decoder` | `QuadDecoder.spin`, `QuadDecoderDEMO.spin` |
-| `Quadrature_Encoder` | `Quadrature Encoder` | `Quadrature_Encoder.spin` |
-| `Quadrature_Encoder_DRO` | `Quadrature Encoder DRO` | `QDRO_Basic_I2C_Driver.spin`, `QDRO_Keyboard.spin`, `QDRO_Rotary_Encoder.spin`, `QDRO_Sparecogs.spin`, `QDRO_VGA.spin` |
-| `Quadrature_Encoder_and_PID_Controller_Driver__PWM1C_PIDDemo_1_1` | `Quadrature Encoder and PID Controller Driver/PWM1C_PIDDemo_1_1` | `#PWM1C_PIDDemo.spin`, `PWM1C_PIDEngine.spin` |
-| `Quadrature_encoder_16x_ported_to_C` | `Quadrature encoder (16x) ported to C` | `Encoder.spin` |
-| `Quadrature_interface_SPI_Lsi7366` | `Quadrature interface SPI Lsi7366` | `FullDuplexSerialPlus.spin` |
-| `QuickStart_-_Push-On_Push-Off_-_Touch_Demo` | `QuickStart - Push-On, Push-Off - Touch Demo` | `Touch Buttons 2.spin`, `Touch Buttons LED Demo _ Push On _ Push Off _ v2.0.spin` |
-| `Quickstart_LED_Sequence_Demo` | `Quickstart_LED_Sequence_Demo` | `LED_Sequence_BitxBit.spin`, `My_LED_Sequence.spin` |
-| `Quickstart_Touch_Buttons_LED_Patterns_Demo_v1.0` | `Quickstart Touch Buttons LED Patterns Demo v1.0` | `Touch Buttons LED Patterns Demo v1.0.spin`, `Touch Buttons.spin` |
-| `RC4_cryptography` | `RC4 cryptography` | `A434.spin`, `BS2_Functions.spin`, `RC4.spin` |
-| `RCTIME_DEMO` | `RCTIME DEMO` | `RCTIME.spin` |
-| `RCTime_PASM__RCTime_PASM` | `RCTime PASM/RCTime_PASM` | `RCTIME3.spin`, `Touch_Sensor_demo.spin` |
-| `RCTime_Plus` | `RCTime Plus` | `FullDuplexSerialPlus.spin`, `RCTIME Plus.spin` |
-| `RC_Servo_Control__RC_Servo_Control` | `RC_Servo_Control/RC_Servo_Control` | `Single_Servo_Assembly.spin`, `Single_Servo_Counter.spin`, `Single_Servo_Spin.spin`, `Three_Servo_Assembly.spin`, `Two_Servo_Assembly.spin` |
-| `RFID.Reader.Writer` | `RFID.Reader.Writer` | `RFID.Reader.Tester.spin`, `RFID.Reader.Writer.Driver.spin` |
-| `RFID_Demo` | `RFID_Demo` | `RFID_Demo.spin` |
-| `RFID_PASM_Reader__RFID_PASM_Reader` | `RFID PASM Reader/RFID_PASM_Reader` | `RFID.spin`, `rfid_test.spin` |
-| `RFM22_RFM23_-_Ported_Example` | `RFM22 & RFM23 - (Ported Example)` | `FullDuplexSerial.spin`, `RFM23BP Ported Example.spin` |
-| `RN-XV_Wifly_FTP_Client_V01` | `RN-XV Wifly FTP Client V01` | `Parallax Serial Terminal Extended.spin`, `STRINGS2.spin`, `Wifly Serial Terminal  V01.1.spin` |
-| `RN-XV_Wifly_Web_Server_V01` | `RN-XV Wifly Web Server V01` | `Wifly Serial Terminal  V01.spin` |
-| `RX_input_RC_Receiver_Input` | `RX input & RC Receiver Input` | `LCD_16x2_GG.spin`, `RX.spin`, `Servo32_Ramp_v1.spin`, `Servo32v6.spin` |
-| `Radio_Override` | `Radio Override` | `RadioOverrideDemo.spin`, `Servo32Simplified.spin`, `radio_override.spin` |
-| `Real_Time_Clock` | `Real Time Clock` | `RTC_DEMO.spin` |
-| `S6b0724_text_and_graphics_driver` | `S6b0724 text and graphics driver` | `S6B0724V1.0.spin` |
-| `SCA100T` | `SCA100T` | `Demo SCA100T.spin`, `SCA100T.spin` |
-| `SCP1000D0__SPC1000D0_Driver` | `SCP1000D0/SPC1000D0_Driver` | `Demo.spin`, `SCP1000D0.spin` |
-| `SD13305_monochrome_display_driver` | `SD13305 monochrome display driver` | `SD13305.spin` |
-| `SDLoader` | `SDLoader` | `fsrwFemto.spin`, `sdloader.spin` |
 | `SDM_graphics_XOR` | `SDM_graphics_XOR` | `MPE_XORGRA_114_SDM_mods6.spin`, `SDM_graphics_XOR_025.spin`, `tv.spin` |
-| `SD_uAlfat` | `SD_uAlfat` | `SD_uAlfat.spin`, `SD_uAlfat_demo.spin` |
-| `SEN-10121_demo` | `SEN-10121 demo` | `ADXL345Object.spin` |
-| `SHA-256` | `SHA-256` | `SHA-256.spin`, `SHA-test.spin` |
-| `SIDcog_v1.3__ExamplePlayRoutine` | `SIDcog v1.3/ExamplePlayRoutine` | `ExamplePlayroutine.spin`, `SIDcog.spin` |
 | `SIDcog_v1.3__ExampleSidDumpPlay` | `SIDcog v1.3/ExampleSidDumpPlay` | `ExampleSidDumpPlay.spin` |
-| `SIDcog_v1.3__SIDcog_V1.4` | `SIDcog v1.3/SIDcog_V1.4` | `SIDcog.spin` |
-| `SMD500_Temp_Module` | `SMD500 Temp Module` | `ECi2c.spin`, `FloatMath.spin`, `FloatString.spin` |
-| `SN754410MotorDriver__L293DMotorDriver` | `SN754410MotorDriver/L293DMotorDriver` | `Demo.spin` |
-| `SNES_Mouse_and_Gamepad_Driver__SNESMouse` | `SNES Mouse and Gamepad Driver/SNESMouse` | `SNESmouse.spin` |
-| `SNEcog_v0.6__ExamplePlayRoutine` | `SNEcog v0.6/ExamplePlayRoutine` | `ExamplePlayroutine.spin`, `SNEcog.spin` |
-| `SNEcog_v0.6__ExampleSnDumpPlay` | `SNEcog v0.6/ExampleSnDumpPlay` | `ExampleSnDumpPlay.spin` |
-| `SOMO-14D_device_operation` | `SOMO-14D device operation` | `SOMO14D.spin`, `SOMO14D_Demo.spin` |
-| `SPDIF_digital_audio_output` | `SPDIF (digital audio) output` | `fsrw.spin`, `hss-spdif-demo.spin`, `sdspiqasm.spin`, `spdif-wav-demo.spin`, `spdifOut.spin`, `yma_hss_v1.2_spdif.spin` |
-| `SPIDriver` | `SPIDriver` | `SPIdriver.spin` |
-| `SPIN_LED_blinker` | `SPIN LED blinker` | `timing.spin` |
-| `SPI_Assembly_-_Serial_Peripheral_Interface` | `SPI Assembly - Serial Peripheral Interface` | `SPI Asm DEMO.spin` |
-| `SPI_Spin_-_Serial_Peripheral_Interface` | `SPI Spin - Serial Peripheral Interface` | `SPI Spin DEMO.spin` |
-| `SSD1306_Driver_Plus__SSD1306_Driver_Plus` | `SSD1306_Driver_Plus/SSD1306_Driver_Plus` | `SSD1306_Driver_Plus.spin`, `SSD1306_Driver_Plus_Test.spin` |
-| `SSD1306_OLED_Driver__OLED_084_SSD1306_-_Archive_Date_2013.11.30_Time_23.34` | `SSD1306 OLED Driver/OLED_084_SSD1306_-_Archive__[Date_2013.11.30__Time_23.34]` | `!OLED_084_SSD1306.spin`, `Basic_I2C_Driver.spin` |
-| `SSD1351_128x128_OLED_parallel_driver__OLED-SSD1351-test-bst-archive-121109-232027` | `SSD1351 128x128 OLED parallel driver/OLED-SSD1351-test-bst-archive-121109-232027` | `OLED-SSD1351-test.spin`, `SSD1351.spin` |
-| `SSD1351_128x128_SPI_OLED_driver__OLED-SSD1351-SPI-test-bst-archive-121112-172156` | `SSD1351 128x128 SPI OLED driver/OLED-SSD1351-SPI-test-bst-archive-121112-172156` | `OLED-SSD1351-SPI-test.spin`, `SSD1351-SPI.spin` |
-| `SYSLOG_-_Multicog_debug_log_to_SD_Serial__Demo_SYSLOG_v1.3` | `SYSLOG - Multicog debug & log to SD & Serial/Demo_SYSLOG_v1.3` | `DS1307_RTCEngine.spin`, `DS1307_SD-MMC_FATEngine.spin`, `Parallax Serial Terminal.spin` |
-| `Sample_Palette_Graphics_Demo` | `Sample Palette Graphics Demo` | `Graphics.spin` |
-| `Say-It_Driver` | `Say-It Driver` | `BS2_Functions.spin`, `SayItDriver_VR.spin`, `SayIt_test.spin` |
-| `Sensirion_Demo` | `Sensirion Demo` | `Sensirion.spin`, `SensirionDemo.spin` |
-| `Sensirion_full_Demo` | `Sensirion_full Demo` | `FloatString.spin`, `Sensirion_full.spin` |
-| `SerialMirror` | `SerialMirror` | `SerialMirror.spin` |
-| `Serial_Com` | `Serial Com` | `Numbers.spin`, `Simple_Serial.spin`, `serial_com.spin`, `serial_com_slave.spin`, `serial_com_slave_example.spin` |
-| `Serial_Router` | `Serial Router` | `FullDuplexSerialExt.spin`, `SerialPortBank0.spin`, `SerialPortBank0A.spin`, `SerialPortBank0B.spin`, `SerialPortBank1.spin`, `SerialPortBank1A.spin`, `SerialPortBank1B.spin`, `SerialPortBank2.spin`, `SerialPortBank2A.spin`, `SerialPortBank2B.spin`, `TwelveSerialPorts128.spin`, `TwelveSerialPorts32.spin`, `TwelveSerialPorts512.spin`, `nasa router firmware example 12sp.spin`, `serial_output_thingy.spin` |
-| `Servo-4` | `Servo-4` | `servo4.spin` |
-| `Servo32_V9` | `Servo32 V9` | `Servo32v9_Demo.spin` |
-| `Servo_Pulse_Input` | `Servo Pulse Input` | `ServoInput.spin`, `ServoInput_DEMO.spin` |
 | `Servos_and_Encoders_Calibration` | `Servos and Encoders Calibration` | `Input Output Pins.spin`, `Parallax Serial Terminal Plus.spin`, `PropBOE MicroSD.spin`, `PropBOE Servos.spin`, `PropBOE Wheel Encoders.spin`, `SD-MMC_FATEngine.spin`, `Servos and Encoders Calibration.spin`, `Timing.spin` |
-| `Seven-segment_display` | `Seven-segment display` | `Seven-segment test.spin`, `SevenSegment.spin` |
-| `Seven_Segments_of_Fun_LED_Driver__seven_segments_of_fun` | `Seven Segments of Fun LED Driver/seven_segments_of_fun` | `seven segment DEMO.spin`, `seven_segments_of_fun.spin` |
-| `Seven_segment_display_driver_and_Charlieplex_driver` | `Seven segment display driver, and Charlieplex driver` | `SevenSegment_Charlieplex_driver.spin`, `SevenSegment_driver.spin` |
-| `Shell_Sort` | `Shell Sort` | `FullDuplexSerialPlus.spin`, `ShellSort.spin`, `ShellSortTest.spin` |
-| `Shift_Register_Object` | `Shift Register Object` | `ShiftRegisterObject.spin` |
-| `Shift_Register_in_and_out` | `Shift Register in and out` | `Shift input and output.spin`, `SimpleDebug.spin` |
-| `SimpleSD` | `SimpleSD` | `SDCard.spin`, `SimpleSD.spin` |
-| `Simple_Debug__SimpleDebug_-_Archive_Date_2008.02.27_Time_15.50` | `Simple Debug/SimpleDebug_-_Archive__Date_2008.02.27__Time_15.50` | `SimpleDebug.spin` |
-| `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` | `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver` | `ADC_Driver.spin`, `LCD_DisplayDriver.spin`, `LM34_SensorDemo.spin` |
-| `Simple_GPS-Module_Test_Program` | `Simple GPS-Module Test Program` | `Extended_FDSerial.spin`, `GPS_Basic_RMC_ Demo.spin` |
-| `Simple_Propeller_Assembly_Debugger_SPAD` | `Simple Propeller Assembly Debugger (SPAD)` | `FullDuplexSerialPlus_Plus.spin`, `SimplePropellerAssemblyDebugger.spin`, `SimplePropellerAssemblyDebugger_LedDemo.spin`, `SimplePropellerAssemblyDebugger_MainDemo.spin`, `SimplePropellerAssemblyDebugger_ReadMeDemo.spin`, `SimplePropellerAssemblyDebugger_SimpleDemo.spin`, `SimplePropellerAssemblyDebugger_YourDemo.spin` |
-| `Simple_Radio_Control_Capture_Repeat_to_Servo__Simple_Radio_Control_Capture_Repeat` | `Simple Radio Control Capture & Repeat to Servo/Simple_Radio_Control_Capture__Repeat` | `Servo32v3.spin`, `Simple_Radio_Control_Capture_&_Repeat.spin` |
-| `Simple_SD_Boot_Loader` | `Simple SD Boot Loader` | `SimpleSDBootLoader.spin` |
-| `Simple_Serial` | `Simple Serial` | `Simple_Serial.spin` |
-| `Simple_Serial__Simple_Serial_-_Archive_Date_2014.02.07_Time_10.37` | `Simple Serial/Simple_Serial_-_Archive__[Date_2014.02.07__Time_10.37]` | `Simple_Serial.spin` |
 | `Singing_16th_Century_4-part_Harmony__SingingDemo_-_Archive_Date_2008.02.27_Time_14.47` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47` | `SingingDemo.spin`, `StereoSpatializer.spin`, `VocalTract.spin` |
-| `Singing_Seven__SingingDemoSeven_-_Archive_Date_2008.02.27_Time_14.49` | `Singing (Seven)/SingingDemoSeven_-_Archive__Date_2008.02.27__Time_14.49` | `SingingDemoSeven.spin` |
-| `Single_Pin_Sigma_Delta_ADC_Driver_v1` | `Single Pin Sigma Delta ADC Driver v1` | `Single Pin Sigma Delta ADC DEMO.spin`, `Single Pin Sigma Delta ADC Driver v1.spin` |
-| `Single_cog_GPS_receiver_parser_converter__GPS_demo_-_Archive` | `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive` | `GPS demo.spin`, `GPS generator.spin`, `GPS parser 1.03.spin` |
-| `Single_cog_GPS_receiver_parser_converter__GPS_demo_lite_-_Archive` | `Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive` | `GPS demo lite.spin`, `GPS parser lite 1.03.spin` |
-| `Sixteen-segment_display__Sixteen-segment_V1.6_-_Archive_Date_2014.12.21_Time_20.43` | `Sixteen-segment display/Sixteen-segment_V1.6_-_Archive__[Date_2014.12.21__Time_20.43]` | `STRINGS.spin`, `SixteenSegment.spin` |
-| `Software-only_RFID_reader` | `Software-only RFID reader` | `access-list-sample.spin`, `rfid-lf.spin` |
-| `Solar_Position_Calculator_Almanac__solarobject_1` | `Solar Position Calculator & Almanac/solarobject_1` | `Analemma_Trace_Demo.spin`, `DoNothing.spin`, `FloatString.spin`, `Helio_Stat_Demo.spin`, `PropellerRTC_Emulator_Modified.spin`, `Solar2.4.spin`, `Solar_Almanac.spin`, `Solar_Path_Demo.spin`, `Solar_Servo_Calibration.spin`, `Solar_Tracker_Demo.spin` |
-| `Sonar_SRF-04` | `Sonar SRF-04` | `J-SonarSFR04-v1.spin` |
-| `Sony_IR_Decoder` | `Sony IR Decoder` | `BS2_Functions.spin`, `SevenSegment.spin`, `Sony_IR_Decoder.spin` |
-| `Sony_Playstation_2_Controller` | `Sony Playstation 2 Controller` | `PS2_Controller.spin`, `PS2_Controller_Serial_demo.spin` |
-| `Sorting_Algorithms_in_SPIN_or_PASM__SortingAlgorithms102` | `Sorting Algorithms in SPIN or PASM/SortingAlgorithms102` | `sort_dec.spin`, `sort_string.spin` |
-| `Spare_COGs` | `Spare COGs` | `sparecogs.spin` |
-| `SparkFun_Serial_LCD_driver__SparkFun_Serial_LCD_3` | `SparkFun Serial LCD driver/SparkFun_Serial_LCD_3` | `SparkFun_Serial_LCD.spin`, `demo.spin` |
-| `Sparkfun_s_Huge_LCD_with_Bigchars_from_ROM` | `Sparkfun's Huge LCD with Bigchars from ROM` | `HugeLcdDriver1.10_db.spin`, `HugeLcdDriver1.10_nodb.spin` |
-| `Speaker_Driver__E555_SPKDemo` | `Speaker Driver/E555_SPKDemo` | `#E555_SPKDemo.spin`, `E555_SPKEngine.spin` |
-| `Speech_Recognition_comparison__speechrecognition` | `Speech Recognition (comparison)/speechrecognition` | `Dual_ADC1.spin` |
-| `SpinLMM__SpinLMM10` | `SpinLMM/SpinLMM10` | `HalfDuplexSerial.spin`, `demo.spin`, `float_lmm.spin`, `floatstr.spin` |
-| `Spin_Stamp_Code_for_the_Boe-Bot` | `Spin Stamp Code for the Boe-Bot` | `AsciiName.spin`, `BothServosThreeSeconds.spin`, `CenterServoP12.spin`, `CenterServoP13.spin`, `Ch02Prj01_DimlyLitLED.spin`, `Ch02Prj02_4RotationCombinations.spin`, `Ch03Prj01_TestCompleteTone.spin`, `Ch03Prj02_DebuginMotion.spin`, `ControlServoRunTimes.spin`, `CountToTen.spin`, `CountToTenYourTurn.spin`, `CountToTenYourTurn_1.spin`, `HelloBoeBot.spin`, `HelloBoeBotCh01Project01.spin`, `HelloBoeBotCh01Project02.spin`, `HelloBoeBotCh01Project03.spin`, `HelloBoeBotYourTurn.spin`, `HelloBoeBotYourTurn_1.spin`, `HelloOnceEverySecond.spin`, `HelloOnceEverySecondStartResetIndicator.spin`, `HelloOnceEverySecondYourTurn.spin`, `HighLowLed.spin`, `HighLowLedYourTurn.spin`, `LeftServoTest.spin`, `Piezospeaker.spin`, `PulseBothLeds.spin`, `PulseBothLedsYourTurn.spin`, `PulseBothLedsYourTurn_1.spin`, `PulseBothLedsYourTurn_2.spin`, `PulseBothLedsYourTurn_3.spin`, `PulseP13Led.spin`, `RightServoTest.spin`, `ServoP12Clockwise.spin`, `ServoP12CounterClockwise.spin`, `ServoP13Clockwise.spin`, `ServoP13CounterClockwise.spin`, `ServosP13CcwP12Cw.spin`, `Square Wave.spin`, `StartResetIndicator.spin`, `TestServoSpeed.spin`, `TimedMessages.spin`, `TimedMessagesYourTurn.spin`, `VariablesAndSimpleMath.spin`, `VariablesAndSimpleMathYourTurn.spin` |
-| `Spin_and_Pasm_Debugger_-_Zero_footprint` | `Spin and Pasm Debugger - Zero footprint` | `ClusoDebuggerDemoPasm_275.spin`, `ClusoDebugger_276.spin` |
-| `Spin_object_to_drive_TMS9918A_or_compatible_Video_Display_Processor__TMS9918_spin` | `Spin object to drive TMS9918A (or compatible) Video Display Processor/TMS9918_spin` | `TMS9918.spin`, `TMS9918_test.spin` |
-| `Spinneret_Micro_SD_Card_Web_Page__Auxiliary_Files` | `Spinneret & Micro SD Card Web Page/Auxiliary_Files` | `STREngine.spin`, `W5100_Indirect_Driver.spin`, `fsrw.spin` |
-| `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` | `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40` | `Parallax Serial Terminal.spin`, `STREngine.spin`, `Spinneret_Micro_SD_Card_WebPage_01.spin`, `W5100_Indirect_Driver.spin`, `fsrw.spin` |
-| `Stack_Length_2` | `Stack Length 2` | `Stack_Length_2.spin` |
-| `Stack_Length__Stack_Length_Demo_-_Archive_Date_2010.03.19_Time_11.05` | `Stack Length/Stack_Length_Demo_-_Archive__Date_2010.03.19__Time_11.05` | `Stack Length Demo.spin`, `Stack Length.spin` |
-| `Stepper_Motor_Driver_PASM` | `Stepper Motor Driver (PASM)` | `LCD_16x2_8Bit.spin`, `_StepDriver.spin` |
-| `Stingray_motor_motion_control` | `Stingray motor & motion control` | `SRMotorControl.spin` |
-| `StringKeyMap` | `StringKeyMap` | `StringKeyMap.spin`, `StringKeyMap_demo.spin` |
-| `String_Library` | `String Library` | `ASCII0_STREngine_1.spin` |
-| `Strings_Library__STRINGS` | `Strings Library/STRINGS` | `STRINGS.spin`, `STRINGS_demo.spin`, `STRINGS_simple_demo.spin` |
-| `Strings_Library_v2__STRINGS2` | `Strings Library v2/STRINGS2` | `STRINGS.spin`, `STRINGS2.spin`, `STRINGS_simple_demo.spin`, `STRINGS_speed_demo.spin` |
-| `Succesive_Aproximation_Normalization_Filter` | `Succesive Aproximation Normalization Filter` | `Succesive Aproximation Normalization Filter v1.1 DEMO.spin`, `Succesive Aproximation Normalization Filter v1.1.spin` |
-| `Sure_Electronics_6432_bi-color_LED_Matrix_Driver` | `Sure Electronics 6432 bi-color LED Matrix Driver` | `6432_Demo_10.spin`, `6432_Driver_10.spin`, `6432_Graphics_10.spin` |
-| `Sure_Transceiver_Demo` | `Sure Transceiver Demo` | `ABoard.spin`, `BBoard.spin`, `FourPortSerial.spin`, `MyLed1.spin`, `SureDemo.spin` |
-| `T6963_240x128_Driver` | `T6963 240x128 Driver` | `T6963_240x128_1_1.spin` |
-| `TCM75_and_HP03D_I2C_drivers` | `TCM75 and HP03D I2C drivers` | `config.spin` |
-| `TCM_Sensor__TCMDemo` | `TCM Sensor/TCMDemo` | `TCMSensor.spin` |
-| `TCS3200-DB_Driver` | `TCS3200-DB Driver` | `Serial.spin`, `TAOSDriver.spin`, `TAOSExample.spin` |
-| `TCS3471_Color_Light-to-Digital_Converter` | `TCS3471 Color Light-to-Digital Converter` | `Basic_I2C_Driver_1.spin`, `TCS3471.spin`, `TCS3471_test.spin` |
-| `TLC1543_11_channel_5V_38k_SPS_serial_ADC_driver` | `TLC1543 11 channel 5V 38k SPS serial ADC driver` | `BBTestsADC1543.spin`, `TLC1543ADC.spin`, `TLC1543ADC_H.spin` |
-| `TLC5940_Driver` | `TLC5940 Driver` | `Brilldea-GSCLK-Driver-Ver001.spin`, `Brilldea-TLC5940-Driver-Ver006.spin` |
-| `TLC5940_Driver_2` | `TLC5940_Driver` | `Example.spin`, `GSCLK_Driver.spin`, `TLC5940_Driver.spin` |
-| `TLV2543_ADC_driver` | `TLV2543 ADC driver` | `adctest.spin`, `tlv2543.spin` |
-| `TMP102_Digital_Thermostat_Spin_Driver` | `TMP102 Digital Thermostat Spin Driver` | `TMP102 Demo.spin`, `TMP102.spin` |
 | `TPA81Object` | `TPA81Object` | `TPA81Object.spin`, `TPA81_Test.spin`, `i2cObject.spin` |
-| `TSL1401_Linescan_Imaging_Sensor_Binary_Driver` | `TSL1401 Linescan Imaging Sensor Binary Driver` | `TSL1401Binary.spin`, `TestTSL1401Binary.spin` |
-| `TSL230_clockin_demo` | `TSL230_clockin_demo` | `Blinker.spin` |
-| `TSL230_driver_and_demo__TSL230R_Demo__tsl230_DEMO_-_Archive_Date_2007.12.21_Time_17.25` | `TSL230 driver and demo/TSL230R_Demo/tsl230 DEMO - Archive  [Date 2007.12.21  Time 17.25]` | `tsl230.spin` |
-| `TSL3301_digital_line_sensor_driver` | `TSL3301 digital line sensor driver` | `TSL3301_driver_spn_v1.spin`, `TSL3301_driver_v1.spin` |
-| `Tele-op_Bot` | `Tele-op Bot` | `CommControl.spin`, `MotorControl.spin`, `MyLiteKit.spin`, `SensorControl.spin`, `Servo8Fast_vZ2.spin`, `ToF_edited.spin`, `Ultra.spin`, `i2cDriver.spin` |
-| `Template_for_5.00Mhz_crystal` | `Template for 5.00Mhz crystal` | `Mouse.spin`, `Synth.spin`, `VGA.spin` |
-| `Texas_Instruments_SN76489_emulator__TI_SN76489` | `Texas Instruments SN76489 emulator/TI_SN76489` | `Cog_SPI_Driver_014.spin`, `JB_tv_02.spin`, `JTC_Tile_Drv.spin`, `JTC_Tile_Renderer.spin`, `SN76489_031.spin`, `Serial_keyboard_010.spin`, `Sound_Bounces.spin`, `Sound_Explosions.spin` |
-| `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` | `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2` | `InputField.spin`, `MenuItem.spin`, `PushButton.spin`, `RadioCheck.spin`, `SimpleBox.spin`, `SpinBox.spin`, `StatusLamp.spin`, `TextBox.spin`, `Timer.spin`, `VGA_HiRes_Text.spin` |
-| `Thermal_Imager_Demo_ZyTemp_to_VGA__Thermal_Imager_-_Archive_Date_2010.05.18_Time_03.10` | `Thermal Imager Demo (ZyTemp to VGA)/Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10` | `SPI_Spin.spin`, `VGA_128x96_Bitmap.spin` |
-| `Time` | `Time` | `Time.spin` |
-| `Timer32__Timer32_1` | `Timer32/Timer32_1` | `Timer32.spin` |
-| `Timer_PlusCountdown` | `Timer_PlusCountdown` | `Timer_plus_countdown.spin` |
-| `Timer__Timer-Object` | `Timer/Timer-Object` | `Serial_Lcd.spin`, `Timer.spin` |
-| `Timing.spin` | `Timing.spin` | `Timing.spin` |
-| `Tiny_Logo_for_the_S2__tinylogo_2` | `Tiny Logo for the S2/tinylogo_2` | `FullDuplexSerialPlus.spin`, `Heap.spin`, `Map.spin`, `TinyLogo.spin`, `s2Mini.spin`, `s2_musicMini.spin` |
-| `Trending_Barometer` | `Trending Barometer` | `29124_altimeter.spin`, `DS1302_full.spin` |
-| `Trigonometric_Integer_Math_Library` | `Trigonometric Integer Math Library` | `SL32_INTEngine_2.spin` |
 | `Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin` | `Txx - Fast Serial Transmitter for PASM and Spin` | `txx.spin`, `txxdemo.spin` |
-| `UART_DataLogger_Lite` | `UART DataLogger Lite` | `DataLogger_Lite_CSV.spin`, `DataLogger_Lite_Driver.spin`, `Parallax Serial Terminal.spin` |
-| `UART_Datalogger` | `UART Datalogger` | `DataLogger_UART_Demo.spin`, `DataLogger_UART_Driver.spin` |
-| `USB_and_Bluetooth_Host_Stack` | `USB and Bluetooth Host Stack` | `bluetooth-hciusb.spin`, `bluetooth-host.spin`, `bluetooth-keyring-test.spin`, `bluetooth-keyring.spin`, `bluetooth-ring.spin`, `bluetooth-serial.spin`, `fsrw-usb.spin`, `serial-demo.spin`, `test-bluetooth.spin`, `test-enumerate.spin`, `test-fsrw-usb.spin`, `test-ft232-loopback.spin`, `test-ft232.spin`, `test-hid.spin`, `test-modem.spin`, `test-storage.spin`, `usb-fs-host-debug-bluetooth.spin`, `usb-fs-host-debug.spin`, `usb-fs-host.spin`, `usb-ft232.spin`, `usb-modem.spin`, `usb-storage.spin` |
-| `Ultrasonic_VGA_Demo` | `Ultrasonic_VGA_Demo` | `Ultrasonic_VGA_Demo.spin` |
-| `Unipolar_Stepper` | `Unipolar Stepper` | `Unipolar Stepper.spin` |
-| `VB6_and_Google__hello_07_-_Archive_Date_2011.07.24_Time_22.31` | `VB6 and Google/hello_07_-_Archive__Date_2011.07.24__Time_22.31` | `hello_07.spin` |
-| `VB6_or_VB.Net_with_LED__hello_05_-_Archive_Date_2011.07.07_Time_08.39` | `VB6 or VB.Net with LED/hello_05_-_Archive__Date_2011.07.07__Time_08.39` | `hello_05.spin` |
-| `VC0706_serial_JPEG_camera_driver` | `VC0706 serial JPEG camera driver` | `vc0706_driver.spin` |
-| `VEX_RC_Receiver_De-multiplexer` | `VEX RC Receiver De-multiplexer` | `VEXDemux.spin` |
-| `VGA_1024` | `VGA_1024` | `VGA_1024.spin` |
-| `VGA_1280x1024_Tile_Driver_with_Cursor__VGA_Tile_Driver_Demo2_-_Archive_Date_2008.02.27_Time_15.00` | `VGA 1280x1024 Tile Driver with Cursor/VGA_Tile_Driver_Demo2_-_Archive__Date_2008.02.27__Time_15.00` | `vga_1280x1024_tile_driver_with_cursor.spin` |
-| `VGA_1600x1200_Tile_Driver_with_Cursor__VGA_Tile_Driver_Demo3_-_Archive_Date_2008.02.27_Time_15.03` | `VGA 1600x1200 Tile Driver with Cursor/VGA_Tile_Driver_Demo3_-_Archive__Date_2008.02.27__Time_15.03` | `vga_1600x1200_tile_driver_with_cursor.spin` |
-| `VGA_40x18_ROM_Font` | `VGA 40x18 ROM Font` | `VGA_40x18_rom_text.spin`, `vga_40x18_rom_hc.spin`, `vga_40x18_rom_rc.spin` |
-| `VGA_640x240_Bitmap` | `VGA_640x240_Bitmap` | `VGA_640x240_Bitmap.spin` |
-| `VGA_HiRes_Font_Pack_-_Onkyo_s_VFD_Font_with_Single_Double_Box_Drawing` | `VGA HiRes Font Pack - Onkyo's VFD Font with Single & Double Box Drawing` | `onesys_font.spin` |
-| `VGA_HiRes_Text__VGA_HiRes_Text_Demo_-_Archive_Date_2008.02.27_Time_15.06` | `VGA HiRes Text/VGA_HiRes_Text_Demo_-_Archive__Date_2008.02.27__Time_15.06` | `VGA_HiRes_Text.spin` |
-| `VGA_MX2125_DISPLAY` | `VGA_MX2125_DISPLAY` | `Float32A.spin`, `Float32Full.spin`, `MXD2125.spin` |
-| `VL6180Driver` | `VL6180Driver` | `VL6180Driver.spin` |
-| `Velleman_VMA203_KeyPad_Input` | `Velleman VMA203 KeyPad Input` | `LCD_16x2_4Bit-VMA203H.spin`, `VMA203_PAB_demoMRX5Buttons.spin`, `jm_adc124s021MRX.spin` |
-| `Velleman_VMA203_LCD_Driver` | `Velleman VMA203 LCD Driver` | `DEMO_LCD_16x2_4Bit-VMA203H.spin` |
-| `Victor_88x_Speed_Controller_Driver__Victor_Speed_Controller` | `Victor 88x Speed Controller Driver/Victor_Speed_Controller` | `Victor_Speed_Controller.spin`, `Victor_Speed_Controller_Test.spin` |
-| `Vinculum_SPI_Driver` | `Vinculum SPI Driver` | `Vinculum_1_1.spin` |
-| `Vizic_SmartGPU2_LCD_Family` | `Vizic SmartGPU2 LCD Family` | `Format.spin`, `VizicSmartGPU2LCD.spin`, `VizicSmartGPU2LCDTest.spin` |
-| `Vocal_Tract__VocalTractDemo_mama_-_Archive_Date_2008.02.27_Time_14.40` | `Vocal Tract/VocalTractDemo_mama_-_Archive__Date_2008.02.27__Time_14.40` | `VocalTractDemo_mama.spin` |
-| `Vocal_Tract__VocalTractDemo_mixer_-_Archive_Date_2008.02.27_Time_14.45` | `Vocal Tract/VocalTractDemo_mixer_-_Archive__Date_2008.02.27__Time_14.45` | `dither.spin` |
-| `WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` | `WALTR - S2 - Logo - Bluetooth - Pen Lifter` | `Servo32v7.spin`, `WALTR_JustLogo_r01.spin`, `WALTR_r01.spin`, `s2.spin` |
-| `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760249_Tri-LED_strip` | `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760249 Tri-LED strip` | `RadioShack_2760249.spin`, `RadioShack_2760249_demo.spin` |
-| `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760339_Tri-LED_strip` | `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760339 Tri-LED strip` | `jm_ws2812.spin`, `jm_ws2812_demo.spin` |
-| `WWVB_NIST_Time_Signal_Decoder__WWVB_Time_decoder_w8an_Date_2015.02.23_Time_22.57` | `WWVB NIST Time Signal Decoder/WWVB_Time_decoder_(w8an)_[Date_2015.02.23__Time_22.57]` | `WWVB Decoder.spin`, `WWVB Demo.spin`, `WWVB Receiver.spin` |
-| `WX_ESP8266_SPIN_Get_Started` | `WX ESP8266 SPIN Get Started` | `Page_Controls_Light_1.spin`, `Text_Page_To_Micro_1.spin`, `Val_From_Micro_1.spin`, `WXstart_1.spin` |
-| `Walking_Ring_Sine_Generators` | `Walking Ring Sine Generators` | `Walking_Ring_Sine_Generator_v01_16Step.spin` |
-| `Wav_Players__WavPlayers` | `Wav Players/WavPlayers` | `PlayWav_16bitStereo.spin`, `PlayWav_8bit.spin`, `Play_16bitMono.spin` |
-| `WebTV_Keyboard_Object__WebTV_Keyboard_Demo_-_Archive_Date_2011.06.03_Time_18.29` | `WebTV Keyboard Object/WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29` | `WebTV_Keyboard_Demo.spin`, `webtv_keyboard.spin` |
-| `Wheel_Controller` | `Wheel_Controller` | `WC_Test_Harness.spin`, `Wheel_Controller.spin` |
-| `Wii_Classic_Controller_Driver` | `Wii Classic Controller Driver` | `ClassicCtrl.spin`, `Extended_FDSerial.spin`, `TestClassic.spin`, `i2cObject.spin` |
-| `Wii_MotionPlus_Driver` | `Wii MotionPlus Driver` | `MotionPlus.spin`, `TestMotionPlus.spin` |
-| `Wii_Nunchuck_Driver` | `Wii Nunchuck Driver` | `Nunchuck.spin`, `TestNunchuck.spin` |
-| `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` | `Wiimote IR blob tracking camera/wiimote_object_V1.0` | `3droom_demo.spin`, `flying_wiimotes_demo.spin`, `mode1_demo.spin`, `mode3_demo.spin`, `mode5_demo.spin`, `wiicamera.spin` |
-| `Winbond_Flash_and_Microchip_SRAM_Driver` | `Winbond Flash and Microchip SRAM Driver` | `FemtoBasic.spin`, `Winbond_Driver.spin`, `massStorage.spin`, `sdspiFemto.spin`, `vga_Driver.spin` |
-| `Winbond_Flash_and_Microchip_SRAM_Driver__C3_Files` | `Winbond Flash and Microchip SRAM Driver/C3 Files` | `Winbond_Driver_C3.spin` |
-| `Wiznet_W5100_Indirect_Parallel_Driver` | `Wiznet W5100 Indirect Parallel Driver` | `W5100_Indirect_Driver.spin` |
-| `Wiznet_W5100_SPI_Driver` | `Wiznet W5100 SPI Driver` | `W5100_SPI_Driver.spin` |
-| `Wiznet_W5200_Driver` | `Wiznet W5200 Driver` | `W5200_Driver.spin` |
-| `Wiznet_W5200_Driver__W5200_Driver_Demo_1_3_1` | `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1` | `W5200_Web_Page_Demo.spin` |
-| `Wiznet_W5500_Driver` | `Wiznet W5500 Driver` | `W5500_Driver_0.spin` |
-| `Wiznet_W5500_Driver__W5500_Driver_Demo_1_0_2` | `Wiznet W5500 Driver/W5500_Driver_Demo_1_0_2` | `W5500_Driver.spin`, `W5500_Web_Page_Demo.spin` |
-| `X10_Interface_TW523` | `X10 Interface TW523` | `X-10_TW523_v2.spin` |
-| `X10_Powerline_Interface` | `X10 Powerline Interface` | `X10.spin` |
-| `XBee_Tranceiver_Object_-_FullDuplexSerial4_version` | `XBee Tranceiver Object - FullDuplexSerial4 version` | `XBee_Object_FDS4.spin`, `pcFullDuplexSerial4FC512.spin` |
-| `XBee_Transceiver_AT-API_Object` | `XBee Transceiver AT-API Object` | `XBee_Object_2.spin` |
-| `XOR_Cipher` | `XOR Cipher` | `XorEncrypt.spin` |
-| `X_Band_Motion_Detector__X_Band_Motion_Detector_V1.0` | `X Band Motion Detector/X_Band_Motion_Detector_V1.0` | `Parallax Serial Terminal.spin`, `Test X Band Motion Detector.spin`, `X Band Motion Detector.spin` |
-| `Xbox_360_Chatpad_Keyboard_Object__Chatpad_Demo_Version1.0` | `Xbox 360 Chatpad 'Keyboard' Object/Chatpad_Demo_Version1.0` | `ChatPad_ObjectV10.spin`, `Chatpad_Serial_Demo V10.spin`, `FullDuplexSerial6.spin` |
-| `ZyTemp_Infrared_Thermometer_Driver` | `ZyTemp Infrared Thermometer Driver` | `ZyTemp_Demo.spin` |
-| `adc0831_block` | `adc0831_block` | `adc0831_block.spin`, `adc0831_block_demo.spin` |
-| `adc0831_fast` | `adc0831_fast` | `adc0831_fast.spin`, `adc0831_fast_demo.spin` |
-| `adc0831_slow` | `adc0831_slow` | `adc0831_slow.spin`, `adc0831_slow_demo.spin` |
-| `ads1118__Spin` | `ads1118/Spin` | `ADS1118.spin`, `ADS1118Demo.spin` |
-| `beau1button` | `beau1button` | `PropellerRTC_Emulator.spin`, `beau1button-demo_v1.2.spin`, `beep.spin`, `soft_lcd4_ez.spin` |
-| `c3088_cmucam_ASCII_camera_driver` | `c3088 (cmucam) ASCII camera driver` | `propcamera_module_preproc_antbotlayout_pcb.spin` |
-| `cogArrays` | `cogArrays` | `ArraysInCOG.spin`, `ArraysInHUB.spin`, `Debug_PC.spin`, `fullduplexserial.spin` |
-| `cyclic_redundancy_check_CRC` | `cyclic redundancy check (CRC)` | `CRC.spin`, `RPC_HostControler.spin`, `Simple_Serial.spin` |
-| `dualPing` | `dualPing` | `Ping_demo.spin`, `dualPing.spin` |
-| `ezLCD-002` | `ezLCD-002` | `ezLCD-002.spin` |
-| `gamepad_drv_001_-_Keyboard_Instead` | `gamepad_drv_001 - Keyboard Instead` | `Keyboard.spin`, `gamepad_drv_001.spin` |
-| `gamepad_drv_001_-_N64` | `gamepad_drv_001 - N64` | `gamepad_drv_001.spin` |
-| `i2cDriver` | `i2cDriver` | `DemoI2Cdriver.spin` |
-| `i2cObject` | `i2cObject` | `DS1307Obj.spin`, `DS1621Obj.spin`, `MD22Object.spin`, `SRF08Object.spin`, `Simple_Serial.spin`, `mcp23016Object.spin` |
-| `i2cObjectv2` | `i2cObjectv2` | `mcp23016Object.spin` |
-| `iLoad_Mini_Demo__iLoadMiniDemoV1.0` | `iLoad Mini Demo/iLoadMiniDemoV1.0` | `iLoadMini.spin` |
-| `iPod` | `iPod` | `pcFullDuplexSerial4FC_JG.spin` |
-| `idxQuadDecoder` | `idxQuadDecoder` | `IdxQuadDecoder.spin` |
-| `invert_pwm_1cog_6pin` | `invert_pwm_1cog_6pin` | `invert_pwm_1cog_6pin.spin`, `invert_pwm_1cog_6pin_test.spin` |
-| `inverter_pwm` | `inverter_pwm` | `inverter_pwm.spin`, `inverter_pwm_test.spin` |
-| `jtn_i2c` | `jtn_i2c` | `I2C.spin` |
-| `l298_driver` | `l298 driver` | `L298.spin` |
-| `led_pwm` | `led_pwm` | `led_pwm.spin`, `led_pwm_cog.spin`, `led_pwm_demo.spin` |
-| `max31855_simple` | `max31855_simple` | `max31855_simple.spin` |
-| `max_1270` | `max 1270` | `Copy_of_Max_1270.spin` |
-| `mcp41xxx_mcp42xxx_digital_pot_meter_object` | `mcp41xxx & mcp42xxx digital pot meter object` | `mcp41xxx.spin`, `mcp41xxxx_demo.spin` |
-| `mcp4xxx_simple_digital_potentiometer_driver` | `mcp4xxx_simple digital potentiometer driver` | `mcp4xxx_simple.spin`, `mcp4xxx_simple_demo.spin` |
-| `mdb_RealTimeClock` | `mdb_RealTimeClock` | `MDB_RealTimeClock.spin` |
-| `memStick_fsys` | `memStick_fsys` | `FDS_sgf.spin`, `format_memory.spin`, `manageWB.spin`, `memStick.spin`, `memStick_check.spin`, `memStick_demo.spin`, `memStick_dev.spin` |
-| `mixingboard3.1.spin` | `mixingboard3.1.spin` | `mixingboard3.1.spin` |
-| `ms5534_V.01` | `ms5534_V.01` | `MS5534_Demo.spin`, `MS5534_v.01.spin` |
-| `nRF24L01_driver_and_demo` | `nRF24L01 driver and demo` | `FullDuplexSerialPlus.spin`, `nRF24L01.spin`, `nRF24L01_Demo.spin` |
-| `nRF24L01pDriver` | `nRF24L01pDriver` | `DemoRadio.spin`, `NRF24L01pDriver.spin`, `SPIdriver.spin` |
-| `nextion_ez` | `nextion_ez` | `FullDuplexSerialAvail.spin`, `nextion_ez.spin` |
-| `nextion_ez__demo` | `nextion_ez/demo` | `nextion_ez_demo.spin` |
-| `powerStep01_stepper_motor_driver_SPI` | `powerStep01 stepper motor driver SPI` | `DemoPS01driver.spin`, `PowerStep01Driver.spin` |
-| `sensirion_integer__Sensirion_integer_2` | `sensirion_integer/Sensirion_integer_2` | `Sensirion_integer.spin` |
-| `soft_lcd4_ez` | `soft_lcd4_ez` | `jm_lcd4_ez.spin`, `soft_lcd4_ez-demo.spin` |
-| `tsl230_ip_demo` | `tsl230_ip_demo` | `tsl230_ip.spin` |
-| `tsl230_pi_demo` | `tsl230_pi_demo` | `tsl230_pi.spin`, `tsl230_pi_DEMO.spin` |
-| `tx.spin` | `tx.spin` | `tx.spin` |
-| `uM-FPU64_ARITHMETIC_Driver_demo` | `uM-FPU64 ARITHMETIC Driver demo` | `FPU64_ARITH_Demo.spin`, `FPU64_ARITH_Driver.spin` |
-| `uM-FPU64_FFT_Driver_demo` | `uM-FPU64 FFT Driver demo` | `FPU64_FFT_Demo.spin`, `FPU64_FFT_Driver.spin` |
-| `uM-FPU64_MATRIX_Driver_demo` | `uM-FPU64 MATRIX Driver demo` | `FPU64_MATRIX_Demo.spin`, `FPU64_MATRIX_Driver.spin` |
-| `uM-FPU64_SPI_Driver_demo__FPU64_SPI_Demo_-_Archive_Date_2011.11.30_Time_09.18` | `uM-FPU64 SPI Driver demo/FPU64_SPI_Demo_-_Archive__Date_2011.11.30__Time_09.18` | `FPU64_SPI_Demo.spin`, `FPU64_SPI_Driver.spin` |
-| `uM-FPU_v3.1_ARITHMETIC_Driver_demo` | `uM-FPU v3.1 ARITHMETIC Driver demo` | `FPU32_ARITH_Demo.spin`, `FPU32_ARITH_Driver.spin` |
-| `uM-FPU_v3.1_FFT_driver` | `uM-FPU v3.1 FFT driver` | `FPU32_FFT_Demo.spin`, `FPU32_FFT_Driver.spin` |
-| `uM-FPU_v3.1_I2C_driver_demo` | `uM-FPU v3.1 I2C driver demo` | `DS1621_I2C_Driver.spin`, `FPU_I2C_DemoApp.spin`, `FPU_I2C_Driver.spin`, `I2C_Driver.spin` |
-| `uM-FPU_v3.1_MATRIX_Driver_demo` | `uM-FPU v3.1 MATRIX Driver demo` | `FPU32_MATRIX_Demo.spin`, `FPU32_MATRIX_Driver.spin` |
-| `uM-FPU_v3.1_SPI_Driver_demo` | `uM-FPU v3.1 SPI Driver demo` | `FPU32_SPI_Demo.spin`, `FPU32_SPI_Driver.spin` |
-| `uMP3_Player_Simple_Interface` | `uMP3 Player Simple Interface` | `Extended_FDSerial.spin`, `uMP3.spin` |
-| `uOLED-128_LCD_Driver` | `uOLED-128 LCD Driver` | `Clock.spin`, `FullDuplexSerial.spin`, `uOLED_128.spin`, `uOLED_128_DEMO.spin` |
-| `uOLED-128x128_Driver_For_SparkFun_Carrier_Board` | `uOLED-128x128 Driver For SparkFun Carrier Board` | `8bit_Display-Driver-v01.spin`, `8bit_Graphics-Driver-v02.spin`, `8bit_OLED-Demo.spin` |
-| `uOLED-96-PROP_8-bit_display_graphics_driver__Brilldea-8bit_OLED-Drivers_Demo-Ver010` | `uOLED-96-PROP 8-bit display & graphics driver/Brilldea-8bit_OLED-Drivers__Demo-Ver010` | `Brilldea-8bit OLED-Demo.spin`, `Brilldea-8bitDisplay-Driver-Ver005.spin`, `Brilldea-8bitGraphics-Driver-Ver000.spin` |
-| `uOLED96PropBasic` | `uOLED96PropBasic` | `OLED_Driver.spin`, `OLED_FullDuplexSerial.spin`, `OLED_definitions.spin`, `OLED_i2cSpiInit.spin`, `OLED_i2cSpiLdr.spin`, `OLED_massStorage.spin`, `uOLED96PropBasic.spin` |
-| `uOled-96-Prop_Serial_Interface__uOLED-96-Prop-RS232` | `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232` | `PPIEngine.spin`, `fsrwFemto.spin`, `sdspiFemto.spin`, `uOLED-FullDuplexSerial.spin` |
-| `uPD161704A_TFT_driver_8bit_parallel` | `uPD161704A TFT driver, 8bit parallel` | `tft-test3.spin`, `uPD161704A-par8.spin` |
-| `uPD161704A_TFT_driver_SPI__tft-test2-bst-archive-120816-034408` | `uPD161704A TFT driver, SPI/tft-test2-bst-archive-120816-034408` | `tft-test2.spin`, `uPD161704A-spi.spin` |
-| `uSDPropLoader__Sub-Prop_Binary_and_Spin_code` | `uSDPropLoader/Sub-Prop_Binary_and_Spin_code` | `p1.spin` |
-| `uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` | `uSDPropLoader/uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58` | `!uSDPropLoaderDEMO.spin`, `ASCII0_STREngine.spin`, `DS1307_RTCEngine.spin`, `SD-MMC_FATEngine.spin`, `Synth.spin`, `uSDPropLoader_0_1.spin` |
-| `ummc_file_system` | `ummc file system` | `FDS_sg.spin`, `format_memory.spin`, `ummc.spin`, `ummc_demo.spin`, `ummc_term.spin` |
-| `unistep_simple_unipolar_4_pole_5_wire_stepper_motor_driver` | `unistep_simple unipolar 4 pole 5 wire stepper motor driver` | `unistep_simple.spin` |
-| `vs1002_MP3_decoder_Driver` | `vs1002 MP3 decoder Driver` | `fsrw.spin`, `sdspiqasm.spin`, `vs1002 example.spin`, `vs1002 mp3.spin` |
-| `xTach_-_Tachometer_-_Frequency_Counter_-_Pure_spin` | `xTach - Tachometer - Frequency Counter - Pure spin` | `xTach.spin`, `xTachTest.spin` |
 
 ## Duplicate tops
 
@@ -1724,582 +256,2416 @@ top's, in path order, gives the same outputs, so it is folded into that top's ca
 
 | Top | Folded into |
 |---|---|
-| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.1/I2C slave v1.0a.spin` | `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0/I2C slave v1.0a.spin` |
-| `3-Axis CNC Control Package/3-Axis_CNC_1/F32_PASM.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/F32_PASM.spin` |
-| `3-Axis CNC Control Package/3-Axis_CNC_1/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `3-Axis CNC Control Package/3-Axis_CNC_1/FloatString.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatString.spin` |
-| `3-Axis CNC Control Package/3-Axis_CNC_1/SD-MMC_FATEngine.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/SD-MMC_FATEngine.spin` |
-| `3-Axis CNC Control Package/3-Axis_CNC_1/VT100 Serial Terminal.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/VT100 Serial Terminal.spin` |
-| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `4-pole IIR Filter - Fixed point math - pasm/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `4-pole IIR Filter - Fixed point math - spin/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `4x4 Keypad driver TG/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `4x4 Keypad driver TG/Simple_Serial.spin` | `4x4 Jameco Keypad Driver/Simple_Serial.spin` |
-| `6-pole IIR Filter - Floatmath - pasm/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `74C922 Keypad Driver/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `74HC595 Regular and MultiPWM Shift Register Driver/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `7705&7706 driver/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `80 Column Color 8x8 NTSC Text Driver/potatotext012/Font_ATARI_DEMO.spin` | `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Font_ATARI_DEMO.spin` |
-| `AD9833_simple/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `ADB Double Bridger/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `ADB bridge beta (Also contains android and source)/spin/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `ADB bridge full (for Android interfacing)/spin/spin/Propbridge Serial x4 + term.spin` | `ADB bridge full (for Android interfacing)/spin/Propbridge Serial x4 + term.spin` |
-| `ADB bridge full (for Android interfacing)/spin/spin/StupidStringUtil.spin` | `ADB bridge full (for Android interfacing)/spin/StupidStringUtil.spin` |
-| `ADB bridge full (for Android interfacing)/spin/spin/adb-shell-module-autoenum.spin` | `ADB bridge full (for Android interfacing)/spin/adb-shell-module-autoenum.spin` |
-| `ADB bridge full (for Android interfacing)/spin/spin/pcFullDuplexSerial4FC128PlusReadline.spin` | `ADB bridge full (for Android interfacing)/spin/pcFullDuplexSerial4FC128PlusReadline.spin` |
-| `ADB bridge full (for Android interfacing)/spin/spin/stringoutput_external_buffer.spin` | `ADB Double Bridger/stringoutput_external_buffer.spin` |
-| `ADB bridge full (for Android interfacing)/spin/stringoutput_external_buffer.spin` | `ADB Double Bridger/stringoutput_external_buffer.spin` |
-| `ADB bridge full (for Android interfacing)/spin/usb-fs-host.spin` | `ADB bridge full (for Android interfacing)/spin/spin/usb-fs-host.spin` |
-| `ADC Input Driver/ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `ADC LTC1298/TV.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
-| `ADC0834 Interface/CD_Graphics.spin` | `ADC LTC1298/CD_Graphics.spin` |
-| `ADS1220 ADC from Texas Instruments/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `ADXL345 accelerometer/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `AES/Format.spin` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
-| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `AS3935 Lightning Sensor/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `AYcog v0.8/ExampleAyDumpPlay/AYcog.spin` | `AYcog v0.8/AYcog_V08/AYcog.spin` |
-| `AYcog v0.8/ExamplePlayRoutine/AYcog.spin` | `AYcog v0.8/AYcog_V08/AYcog.spin` |
-| `All-Sun Infrared Thermometer Driver/AllSun_Demo_-_Archive__Date_2010.05.18__Time_03.10/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Augmented Assembly Code (standalone ver)/Demo SUBS test-aac.spin` | `Augmented Assembly Code (PreSpin ver)/Demo SUBS test-aac.spin` |
-| `Automated Home Security/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Automobile ignition system simulator/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `Automotive sensors system simulator/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `BUST Non Randomness/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `BluetoothBee/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `BluetoothBee/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `CANbus Objects -- Simplified Loopback Test/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `CANbus objects/CANbus Writer 1Mbps.spin` | `CANbus Objects -- Simplified Loopback Test/CANbus Writer 1Mbps.spin` |
-| `CANbus objects/CANbus controller 500Kbps.spin` | `CANbus Objects -- Simplified Loopback Test/CANbus controller 500Kbps.spin` |
-| `CANbus objects/CANbus reader 1Mbps.spin` | `CANbus Objects -- Simplified Loopback Test/CANbus reader 1Mbps.spin` |
-| `CANbus objects/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `Ciphers/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Circular Interpolation for CNC or Graphics/Int_Circle/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Clock/Clock.spin` | `4D-Systems-uOLED-160-G1SGC/Clock.spin` |
-| `Coil Sensor Demo/Clock.spin` | `Airoha AR1010 driver & demo/Clock.spin` |
-| `Coil Sensor Demo/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Coil Sensor Demo/TV.spin` | `1-wire Routines in Spin/TV.spin` |
 | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/VGA64_TMPEngine.spin` | `640 x 480 VGA Tile Map Driver with Mouse Cursor/VGA64_TMPDemo_3/VGA64_TMPEngine.spin` |
-| `Commodore 64 Four Color VGA Display/C64_4C_VGADemo_V1.5.0/Parallax Serial Terminal.spin` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
-| `Commodore 64 Two Color VGA Display/C64_2CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
-| `Commodore 64 Two Color VGA Display/C64_2C_VGADemo_V1.5.0/Parallax Serial Terminal.spin` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
-| `Commodore VIC-20 Keyboard Driver/Parallax Serial Terminal.spin` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
-| `Continuous Rotation Servo Position Reader v1.0/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Controlerless graphic LCD driver T6A39 & T6A40/lcd_graphic_test-bst-archive-101119-112644/Font_ATARI_DEMO.spin` | `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Font_ATARI_DEMO.spin` |
-| `Counter/CTR_-_Archive__Date_2008.02.27__Time_13.10/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Counter/CTR_-_Archive__Date_2008.02.27__Time_13.10/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `CreateOI for the iRobot Create/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `DCF77 transmitter/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `DHT11 & DHT22 Sensor/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `DHT11 & DHT22 Sensor/FloatString.spin` | `ADXL345 accelerometer/FloatString.spin` |
-| `DHT11 & DHT22 Sensor/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `DHT21_Object/DHT21Object/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `DS1302 timekeeping chip driver/TV.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
-| `DS1307 RTC Driver/DS1307_RTCDemo_1/ASCII0_STREngine.spin` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
-| `DS1620/DS1620/Serial_Lcd.spin` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
-| `DS1620_full/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `DS1620_full/Timing.spin` | `DS1620 Thermometer/Timing.spin` |
-| `DTMF decoder/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `DTMF/Synth.spin` | `Ciphers/Synth.spin` |
-| `DataLoggerX4/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_-_Archive__Date_2010.03.18__Time_12.15/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_v1.25/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Declarative Finite State Machine Runner/SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Display Prop Info (clockfreq, avail cogs)/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Display Prop Info (clockfreq, avail cogs)/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `Double Precision Binary to BCD Conversion Bin2BCD/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/TV.spin` | `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` |
-| `Dual RC Servo Pulse Width Measurement Driver/PWM2C_SIGDemo/ASCII0_STREngine.spin` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
-| `Dual RC Servo Pulse Width Measurement Driver/PWM2C_SIGDemo/RS232_COMEngine.spin` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
-| `Elliptic Curve Crypto/Clock.spin` | `AES/Clock.spin` |
-| `Elliptic Curve Crypto/Format.spin` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
-| `Elliptic Curve Crypto/SerialMirror.spin` | `AES/SerialMirror.spin` |
-| `F32 - Concise floating point code for the Propeller/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `F32 - Concise floating point code for the Propeller/FloatString.spin` | `ADXL345 accelerometer/FloatString.spin` |
-| `FAT16 routines SD Card layer - Updated/TV.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
-| `FAT16 routines SD Card layer - Updated/fsrw.spin` | `Boot Loader/fsrw.spin` |
-| `FAT16 routines SD Card layer - Updated/sdspiqasm.spin` | `Boot Loader/sdspiqasm.spin` |
-| `FMS Serial Joystick DEMO Driver v1.0a/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `FPU Extended KF/FullDuplexSerialPlus.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
-| `FPU Kalman Filter/FPU_Matrix_Driver.spin` | `FPU Extended KF/FPU_Matrix_Driver.spin` |
-| `FPU Kalman Filter/FullDuplexSerialPlus.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
-| `FPU Steady State KF/FPU_Matrix_Driver.spin` | `FPU Extended KF/FPU_Matrix_Driver.spin` |
-| `FPU Steady State KF/FullDuplexSerialPlus.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
-| `Fast Inter-Propeller Communication/PROP_COMM/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Fixed-point math with trig functions in SPIN/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `Fixed-point math with trig functions in SPIN/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Fixed-point math with trig functions in SPIN/SPIN_TrigPack.spin` | `BUST Non Randomness/SPIN_TrigPack.spin` |
-| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/FloatMath.spin` | `1-wire Routines in Spin/FloatMath.spin` |
-| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/FloatString.spin` | `1-wire Routines in Spin/FloatString.spin` |
-| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Format/Format.spin` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
-| `Four Character, Seven Segment 0.8'' LED/FullDuplexSerial.spin` | `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/FullDuplexSerial.spin` |
-| `FrequencySynth v1.1/Synth.spin` | `Automobile ignition system simulator/Synth.spin` |
-| `Full Duplex Serial/FullDuplexSerial.spin` | `4D-Systems-uOLED-160-G1SGC/FullDuplexSerial.spin` |
-| `GP2D02 Infrared Distance Sensor Driver/GP2D02_IDSDemo_1/ASCII0_STREngine.spin` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
-| `GP2D02 Infrared Distance Sensor Driver/GP2D02_IDSDemo_1/RS232_COMEngine.spin` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
-| `GPS Float Demo/Float32A.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
-| `GPS Float Demo/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `GPS Float Demo/FloatString.spin` | `ADXL345 accelerometer/FloatString.spin` |
-| `GPS Float Lite Demo/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `GPS Float Lite Demo/FloatString.spin` | `ADXL345 accelerometer/FloatString.spin` |
-| `GPS Float Lite Demo/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `GPS Float Lite Demo/FullDuplexSerialPlus.spin` | `GPS Float Demo/FullDuplexSerialPlus.spin` |
-| `GPS Scrolling Map/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `GameCube Controller/TV.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
-| `GaugeObject/Numbers.spin` | `Adafruit OLED Driver and Demo/Numbers.spin` |
-| `General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `Generalized WAV player/fsrw.spin` | `Boot Loader/fsrw.spin` |
-| `Generalized WAV player/sdspiqasm.spin` | `Boot Loader/sdspiqasm.spin` |
-| `Generic I2C EEPROM Driver/I2C_ROMDemo_1/ASCII0_STREngine.spin` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
-| `Generic I2C EEPROM Driver/I2C_ROMDemo_1/RS232_COMEngine.spin` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
-| `Graphics - Dual Guages & Indicators/_ML_Graphics_demo_v02/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Graphics - Dual Guages & Indicators/_ML_Graphics_demo_v02/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Graphics/Graphics_Demo_-_Archive__Date_2008.02.27__Time_13.04/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Graphics/Graphics_Demo_-_Archive__Date_2008.02.27__Time_13.04/Mouse.spin` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
-| `Graphics/Graphics_Demo_-_Archive__Date_2008.02.27__Time_13.04/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `H48C Tri-Axis Accelerometer DEMO/VGA.spin` | `4x4 Keypad Reader DEMO/VGA.spin` |
-| `H48C synchronized driver/H48C_Sync_Demo_-_Archive__Date_2009.03.16__Time_08.25/FullDuplexSerialPlus.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
-| `HIH-6131 and LM76CHM Demo/FloatString.spin` | `FloatString/FloatString.spin` |
-| `HM55B Compass Module TV and Serial DEMO/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `HM55B Compass Module TV and Serial DEMO/TV.spin` | `Button/TV.spin` |
-| `HM55B Dual Compass Driver/HM55B_Dual_Demo_-_Archive__Date_2009.04.20__Time_17.56/FullDuplexSerialPlus.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
-| `Hamradio repeater logic/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `HopeRFTranceiverDemo/HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Hydra Morse Code Sender/graphics_drv_010.spin` | `Atari Fishtank/fishtank_010/graphics_drv_010.spin` |
-| `Hydra Morse Code Sender/tv_drv_010.spin` | `Atari Fishtank/fishtank_010/tv_drv_010.spin` |
-| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C Multimaster driver v2.1.6.spin` | `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C Multimaster driver v2.1.6.spin` |
-| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C Spin driver v1.3.spin` | `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C Spin driver v1.3.spin` |
-| `I2CKeypad/I2CKeypad/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `ID/Basic_I2C_Driver.spin` | `Boot Loader/Basic_I2C_Driver.spin` |
-| `ID/RealRandom.spin` | `HD44780 PASM driver/RealRandom.spin` |
-| `INS Math WGS84 Earth/INS_WGS84_Earth_-_Archive__Date_2009.05.10__Time_19.05/FPU_SPI_Driver.spin` | `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FPU_SPI_Driver.spin` |
-| `INS Math WGS84 Earth/INS_WGS84_Earth_-_Archive__Date_2009.05.10__Time_19.05/FullDuplexSerialPlus.spin` | `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FullDuplexSerialPlus.spin` |
-| `IR Heartbeat Monitor DEMO v1/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `IR Remote Decoder/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `IR Remote Decoder/Synth.spin` | `Automotive sensors system simulator/Synth.spin` |
-| `IR Remote/Serial_Lcd.spin` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
-| `IR Remote/Simple_Numbers.spin` | `DS1620/DS1620/Simple_Numbers.spin` |
-| `IR Transmit/IR_Remote.spin` | `IR Remote/IR_Remote.spin` |
-| `IR Transmit/Serial_Lcd.spin` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
-| `IR Transmit/Simple_Numbers.spin` | `DS1620/DS1620/Simple_Numbers.spin` |
-| `IR Transmit/Timing.spin` | `DS1620/DS1620/Timing.spin` |
-| `IR2101PWM/IR2101d_demo-bst-archive-091016-073833/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `IR2101PWM/IR2101d_demo-bst-archive-091016-073833/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
-| `IR2101PWM/IR2101d_demo-bst-archive-091016-073833/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `IRPlayRecord/Keyboard.spin` | `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` |
-| `IRPlayRecord/TV.spin` | `Button/TV.spin` |
-| `IRPlay_Record/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `ISP Programming ATTiny with the Propeller/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Inductive Sensor Demo/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Inductive Sensor Demo/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
-| `Inductive Sensor Demo/Synth.spin` | `Automobile ignition system simulator/Synth.spin` |
-| `Inductive Sensor Demo/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `JET Engine Tile & Sprite driver/JETENGN2/Retronitus.spin` | `JET Engine Tile & Sprite driver/JETENGN1/Retronitus.spin` |
-| `JET Engine Tile & Sprite driver/JETENGN2/demo_music.spin` | `JET Engine Tile & Sprite driver/JETENGN1/demo_music.spin` |
-| `KISS WAV Player Driver/V2-WAV/SD-MMC_FATEngine.spin` | `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver without RTC/SD-MMC_FATEngine.spin` |
-| `KISS WAV Recorder Driver/WAV-Recorder_Program/SD-MMC_FATEngine.spin` | `KISS WAV Player Driver/WAV-Player_Program/SD-MMC_FATEngine.spin` |
-| `KS0108 128x64 parallel lcd driver W character display/Graphics.spin` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
-| `Kermit EEPROM Console/CommandParser_Kdemo-bst/Basic_I2C_Driver.spin` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
-| `Kermit EEPROM Console/CommandParser_Kdemo-bst/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
-| `Kermit EEPROM Console/Kermit_EEPROM_Console_demo-bst/Basic_I2C_Driver.spin` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
-| `Kermit EEPROM Console/Kermit_EEPROM_Console_demo-bst/KermitConsoleDefs.spin` | `Kermit EEPROM Console/CommandParser_Kdemo-bst/KermitConsoleDefs.spin` |
-| `Kermit EEPROM Console/Kermit_EEPROM_Console_demo-bst/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
-| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/Basic_I2C_Driver.spin` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
-| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/KermitConsoleDefs.spin` | `Kermit EEPROM Console/CommandParser_Kdemo-bst/KermitConsoleDefs.spin` |
-| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
 | `Keyboard driver for both Hydra and Demo Board/comboKeyboard.spin` | `FemtoBasic/comboKeyboard.spin` |
-| `Keyboard/Keyboard_Demo_-_Archive__Date_2008.02.27__Time_16.06/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Keyboard/Keyboard_Demo_-_Archive__Date_2008.02.27__Time_16.06/Keyboard.spin` | `Ciphers/Keyboard.spin` |
-| `Keyboard/Keyboard_Demo_-_Archive__Date_2008.02.27__Time_16.06/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `L298 PWM Motor Control/ILM-216_LCD.spin` | `ILM-216 2x16 Legacy LCD/ILM-216_LCD.spin` |
-| `L298 PWM Motor Control/Simple_Numbers.spin` | `DS1620/DS1620/Simple_Numbers.spin` |
-| `LCD Debug Cog/Debug_Cog_Demo_-_Archive__Date_2008.10.03__Time_13.20/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `LCD Debug Cog/Debug_Cog_Demo_-_Archive__Date_2008.10.03__Time_13.20/Simple_Serial.spin` | `4x4 Jameco Keypad Driver/Simple_Serial.spin` |
 | `LED_Blink_VGA_02.spin/vga_Drive.spin` | `FemtoBasic/vga_Drive.spin` |
-| `LM9033A 128x96 Graphics LCD driver/Graphics.spin` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
-| `LRFCam (LRF + Game Boy Printer)/LRFCam_OVM7690_1.0/Synth.spin` | `Automotive sensors system simulator/Synth.spin` |
-| `Linear Interpolation for CNC or Graphics/Int_Line/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Lis302DL & LIS3LV02DQ I2C driver/pcFullDuplexSerial4FC.spin` | `HMC6343 I2C Driver/pcFullDuplexSerial4FC.spin` |
-| `Logitech Extreme 3D Pro Driver/Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Low Cost 2.4GHz Spectrum Analyzer/CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/SPI_Asm.spin` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
-| `Low Cost 2.4GHz Spectrum Analyzer/CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/VGA_512x384_Bitmap.spin` | `DrawLines/VGA_512x384_Bitmap.spin` |
-| `MAX1270 8ch 12b ADC testprogram/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `MAX6675 K ThermoCouple/Run in sep Cog/Mirror_TV.spin` | `MAX6675 K ThermoCouple/Run As Object In Cog 0/Mirror_TV.spin` |
-| `MAX6675 K ThermoCouple/Run in sep Cog/Mirror_TV_Text.spin` | `MAX6675 K ThermoCouple/Run As Object In Cog 0/Mirror_TV_Text.spin` |
-| `MAX6956/i2cObject.spin` | `I2CKeypad/I2CKeypad/i2cObject.spin` |
-| `MCP23017Driver/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `MCP3208 12-bit, 8-channel ADC/MCP3208.spin` | `Automobile ignition system simulator/MCP3208.spin` |
-| `MCP3208 Demo/MCP3208_DEMO_-_Archive__Date_2011.03.11__Time_16.58_1/MCP3208.spin` | `Automobile ignition system simulator/MCP3208.spin` |
-| `MCP3208 Demo/MCP3208_DEMO_-_Archive__Date_2011.03.11__Time_16.58_1/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `MG1101 gyroscope Object/MG1101Object1_0a/Basic_I2C_Driver.spin` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
-| `MG1101 gyroscope Object/MG1101Object1_0a/Simple_Numbers.spin` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
-| `MLX90614_simple/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `MMA7455 and PLX-DAQ/MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/FullDuplexSerial.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FullDuplexSerial.spin` |
-| `MPU-6050 Complementary Filter Demo/cFilter/cFilter/FloatMath.spin` | `1-wire Routines in Spin/FloatMath.spin` |
-| `MPU-6050 Complementary Filter Demo/cFilter/cFilter/FullDuplexSerial.spin` | `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/FullDuplexSerial.spin` |
-| `MPU-9150 Driver (Spin)/FME.spin` | `Float Math Extended/FME.spin` |
-| `MPU-9150 Driver (Spin)/FloatMath.spin` | `1-wire Routines in Spin/FloatMath.spin` |
-| `MPU-9150 Driver (Spin)/FloatString.spin` | `MPU-6050 Complementary Filter Demo/cFilter/cFilter/FloatString.spin` |
-| `MPU-9150 Driver (Spin)/FullDuplexSerial.spin` | `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/FullDuplexSerial.spin` |
-| `MPU-9150 drivers/Shared_I2C_MPU-9150_demo_-_Archive/FullDuplexSerial.spin` | `MPU-9150 drivers/MPU-9150_PASM_demo_-_Archive/FullDuplexSerial.spin` |
-| `MSF Decoder - Time Signal/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `MSF Decoder - Time Signal/Simple_Serial.spin` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
-| `MT8880 DTMF Transceiver/MT8880/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Magic IR/magic_ir_010/Synth.spin` | `Automotive sensors system simulator/Synth.spin` |
-| `Maidenhead with Distance and Bearing/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `Maidenhead with Distance and Bearing/Numbers.spin` | `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Numbers.spin` |
-| `MaxSonar/MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `Maxbotix MB1000 simple serial/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Maxbotix MB1000 simple serial/Simple_Serial.spin` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
-| `Memory Stick Datalogger/Paul_USBDemo1_1/Paul_USBDemo1_1/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `Memory Stick Datalogger/USBDataLogger/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Memory Storage Management/MemoryStorageManagement2_0_2/Basic_I2C_Driver.spin` | `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/Basic_I2C_Driver.spin` |
-| `Memory Storage Management/MemoryStorageManagement2_0_2/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Memory Storage Management/MemoryStorageManagement2_0_2/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `Memory Storage Management/MemoryStorageManagement2_0_2/pasm_i2c_driver.spin` | `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/pasm_i2c_driver.spin` |
-| `Memsic 2125 Accelerometer DEMO - Serial Version/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Memsic 2125 Accelerometer DEMO - TV Graphics/Graphics.spin` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
-| `Memsic 2125 Accelerometer DEMO - TV Graphics/Memsic2125_v1.2.spin` | `Memsic 2125 Accelerometer DEMO - Serial Version/Memsic2125_v1.2.spin` |
-| `Memsic 2125 Accelerometer DEMO - TV Graphics/TV.spin` | `Button/TV.spin` |
-| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Demo - Archive  [Date 2007.12.21  Time 10.31]/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Demo - Archive  [Date 2007.12.21  Time 10.31]/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Simple Demo - Archive  [Date 2007.12.21  Time 10.33]/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Micro_SD_Card/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Modbus RTU/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `Modbus RTU/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Modem, Bell 202/FullDuplexSerial.spin` | `ConfigReader/FullDuplexSerial.spin` |
-| `Modem, Bell 202/umath.spin` | `I2C LMM drivers/umath.spin` |
-| `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/Numbers.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Numbers.spin` |
-| `MonVarsVGA/VGA_HiResTerminal_Demo_-_Archive__Date_2008.12.29__Time_03.50/Numbers.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Numbers.spin` |
-| `MonVarsVGA/VGA_HiResTerminal_Demo_-_Archive__Date_2008.12.29__Time_03.50/VGA_HiRes_Text.spin` | `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/VGA_HiRes_Text.spin` |
-| `Morse Code V1.2/Keyboard.spin` | `Ciphers/Keyboard.spin` |
-| `Morse Code V1.2/Synth.spin` | `Ciphers/Synth.spin` |
-| `Mother of all LED sequencers/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Motor Minder/FloatMath.spin` | `Maidenhead with Distance and Bearing/FloatMath.spin` |
-| `Motor Minder/FloatString.spin` | `Maidenhead with Distance and Bearing/FloatString.spin` |
-| `Motor Minder/Serial_Lcd.spin` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
-| `Motor Minder/Simple_Numbers.spin` | `DS1620/DS1620/Simple_Numbers.spin` |
-| `Mouse/Mouse.spin` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
-| `Movie player/MovieCode_1/VGA64_PIXEngine.spin` | `160 x 120 6 Bits Per Pixel VGA Driver/VGA64_PIXDemo/VGA64_PIXEngine.spin` |
-| `Moving Average Filter - Fixed Point - pasm/SerialMirror.spin` | `DS1302_full/SerialMirror.spin` |
-| `Moving Average Filter - Fixed Point - spin/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `N256S0830HDA SPI SRAM driver/config.spin` | `Multiple serial port driver/config.spin` |
-| `N256S0830HDA SPI SRAM driver/pcFullDuplexSerial4FC.spin` | `Multiple serial port driver/pcFullDuplexSerial4FC.spin` |
-| `N64 Controller/TV.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/EEPROM_I2C_Driver.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/EEPROM_I2C_Driver.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/FtoF.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/FtoF.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/FullDuplexSerialExt.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/FullDuplexSerialExt.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/NavAI_Lib.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/NavAI_Lib.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/SDCARD_LOGONLY.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/SDCARD_LOGONLY.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/Servo32.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/Servo32.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/derptest.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/derptest.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/dyntimerF.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/dyntimerF.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin` |
-| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/stack_length_debug.spin` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/stack_length_debug.spin` |
-| `NES Controller Object/TV.spin` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
-| `NHD-0420D3Z-FL-GBW LCD Driver/Simple_Serial.spin` | `4x4 Jameco Keypad Driver/Simple_Serial.spin` |
-| `NOSIC/Simple_Serial.spin` | `ColorPAL/Simple_Serial.spin` |
-| `Nibble/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `Numbers/Numbers.spin` | `Adafruit OLED Driver and Demo/Numbers.spin` |
-| `OLED-128-G2 Driver Demo/oLED-128-G2_DEMO_v2.1/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `OLED96 Spin Driver Parallax Product ID 28087/OLED96_DriverDemoV.5/Numbers.spin` | `Adafruit OLED Driver and Demo/Numbers.spin` |
-| `Octal Button Debouncer/D8C_BUTDemo/ASCII0_STREngine.spin` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
-| `Octal Button Debouncer/D8C_BUTDemo/RS232_COMEngine.spin` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
-| `Octal QTI Line Sensor Driver/D8C_QTIDemo/ASCII0_STREngine.spin` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
-| `Octal QTI Line Sensor Driver/D8C_QTIDemo/RS232_COMEngine.spin` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
-| `Orientation Demo using H48C and HM55B/Orientation_Demo_using_H48C_and_HM55B/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `PAM-7Q Driver GPS spin/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `PCF8574 Driver/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `PCF8583 Real Time Clock Driver/TV.spin` | `Button/TV.spin` |
-| `PING))) Demo/Ping_Demo_-_Archive__Date_2011.06.13__Time_14.44/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `PING))) Demo/Ping_Demo_-_Archive__Date_2011.06.13__Time_14.44/Simple_Serial.spin` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
-| `PS2Controller/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `PS2_Wrapper/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `PSOne VGA drivers/config.spin` | `Combo mouse & keyboard driver/config.spin` |
-| `PSOne VGA drivers/kbm.spin` | `Combo mouse & keyboard driver/kbm.spin` |
-| `PSOne VGA drivers/pcFullDuplexSerial4FC.spin` | `Combo mouse & keyboard driver/pcFullDuplexSerial4FC.spin` |
-| `PWM decoder and Frequency Counter/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift_CountUp - Archive  [Date 2012.12.17  Time 20.12]/ShiftOUT.spin` | `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/ShiftOUT.spin` |
-| `Parallax Serial Terminal/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `Parallel LCD Driver/Timing.spin` | `MAX1202/Timing.spin` |
-| `Ping_Pasm/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2018.04.30__Time_05.09]/jm_time_80.spin` | `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]/jm_time_80.spin` |
-| `PlayStation 2 With Analog Buttons/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Poker Probability/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Pololu miniIMU9v2_simple/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Position controller driver V1.3 (PPC)/Timing.spin` | `MAX1270 8ch 12b ADC testprogram/Timing.spin` |
-| `Propeller RTC Emulator/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Propeller automotive tachometer digital display/TACHOnly4X7_-_Archive__Date_2011.07.13__Time_12.26/Synth.spin` | `Automobile ignition system simulator/Synth.spin` |
-| `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01/MCP3208.spin` | `Automobile ignition system simulator/MCP3208.spin` |
-| `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01/Synth.spin` | `Automobile ignition system simulator/Synth.spin` |
-| `Propeller-based OBD-II Terminal using CAN bus/OBD-II_Archive/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `Propeller_GPS/Propeller_GPS/F32_1_6.spin` | `F32 - Concise floating point code for the Propeller/F32_1_6.spin` |
-| `Pulsadis detector/Full-Duplex_COMEngine.spin` | `Full Duplex Serial Port Driver/Full-Duplex_Tester_7/Full-Duplex_COMEngine.spin` |
-| `Pulsadis detector/fsrw.spin` | `Micro_SD_Card/fsrw.spin` |
-| `Pulsadis detector/safe_spi.spin` | `Micro_SD_Card/safe_spi.spin` |
-| `Pulse stretcher/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `QRSS Beacon/Synth.spin` | `Automotive sensors system simulator/Synth.spin` |
-| `QTI_simple/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `QiK object for Pololu drives/Timing.spin` | `MAX1270 8ch 12b ADC testprogram/Timing.spin` |
-| `Quad quadrature encoder object/Format.spin` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
-| `Quad quadrature encoder object/SerialMirror.spin` | `AES/SerialMirror.spin` |
-| `Quadrature Decoder/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Quadrature Encoder and PID Controller Driver/PWM1C_PIDDemo_1_1/ASCII0_STREngine.spin` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
-| `Quadrature Encoder and PID Controller Driver/PWM1C_PIDDemo_1_1/RS232_COMEngine.spin` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
-| `Quadrature interface SPI Lsi7366/Timing.spin` | `MAX1270 8ch 12b ADC testprogram/Timing.spin` |
-| `RCTIME DEMO/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `RCTIME DEMO/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
-| `RCTIME DEMO/RCTIME_foreground_DEMO/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `RCTIME DEMO/RCTIME_foreground_DEMO/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
-| `RCTIME DEMO/RCTIME_foreground_DEMO/RCTIME.spin` | `RCTIME DEMO/RCTIME.spin` |
-| `RCTIME DEMO/RCTIME_foreground_DEMO/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `RCTIME DEMO/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `RCTime PASM/RCTime_PASM/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `RCTime Plus/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `RCTime Plus/FloatString.spin` | `ADXL345 accelerometer/FloatString.spin` |
-| `RFID PASM Reader/RFID_PASM_Reader/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `RFID.Reader.Writer/FullDuplexSerial.spin` | `4D-Systems-uOLED-160-G1SGC/FullDuplexSerial.spin` |
-| `RN-XV Wifly Web Server V01/Parallax Serial Terminal Extended.spin` | `RN-XV Wifly FTP Client V01/Parallax Serial Terminal Extended.spin` |
-| `RN-XV Wifly Web Server V01/STRINGS2.spin` | `RN-XV Wifly FTP Client V01/STRINGS2.spin` |
-| `Radio Override/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Real Random/RealRandom_Demo_-_Archive__Date_2008.02.27__Time_13.57/RealRandom.spin` | `HD44780 PASM driver/RealRandom.spin` |
-| `Real Random/RealRandom_Demo_-_Archive__Date_2008.02.27__Time_13.57/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Real Time Clock/FullDuplexSerial.spin` | `ConfigReader/FullDuplexSerial.spin` |
-| `Real Time Clock/RealTimeClock.spin` | `DCF77 transmitter/RealTimeClock.spin` |
-| `S6b0724 text and graphics driver/Graphics.spin` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
 | `SDLoader/sdspiFemto.spin` | `FemtoBasic/sdspiFemto.spin` |
-| `SD_uAlfat/FullDuplexSerial.spin` | `ConfigReader/FullDuplexSerial.spin` |
-| `SD_uAlfat/Simple_Numbers.spin` | `Modem, Bell 202/Simple_Numbers.spin` |
-| `SEN-10121 demo/FullDuplexSerialPlus.spin` | `ADXL345 accelerometer/FullDuplexSerialPlus.spin` |
-| `SEN-10121 demo/Simple_Numbers.spin` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
-| `SEN-10121 demo/i2cObject.spin` | `I2CKeypad/I2CKeypad/i2cObject.spin` |
-| `SHA-256/Clock.spin` | `AES/Clock.spin` |
-| `SHA-256/Format.spin` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
-| `SHA-256/SerialMirror.spin` | `AES/SerialMirror.spin` |
-| `SIDcog v1.3/ExampleSidDumpPlay/SIDcog.spin` | `SIDcog v1.3/ExamplePlayRoutine/SIDcog.spin` |
-| `SIDcog v1.3/ExampleSidDumpPlay/fsrw.spin` | `AYcog v0.8/ExampleAyDumpPlay/fsrw.spin` |
-| `SIDcog v1.3/ExampleSidDumpPlay/mb_spi.spin` | `AYcog v0.8/ExampleAyDumpPlay/mb_spi.spin` |
-| `SIDcog v1.3/SIDcog_V1.3/SIDcog.spin` | `SIDcog v1.3/ExamplePlayRoutine/SIDcog.spin` |
-| `SMD500 Temp Module/Float32A.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
-| `SMD500 Temp Module/Float32Full.spin` | `GPS Float Demo/Float32Full.spin` |
-| `SMD500 Temp Module/TV.spin` | `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` |
-| `SMD500 baro Module/ECi2c.spin` | `SMD500 Temp Module/ECi2c.spin` |
-| `SMD500 baro Module/TV.spin` | `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` |
-| `SN754410MotorDriver/L293DMotorDriver/Random.spin` | `BuildYourOwnServo/Random.spin` |
-| `SN754410MotorDriver/L293DMotorDriver/SN754410.spin` | `BuildYourOwnServo/SN754410.spin` |
-| `SNEcog v0.6/ExampleSnDumpPlay/SNEcog.spin` | `SNEcog v0.6/ExamplePlayRoutine/SNEcog.spin` |
-| `SNEcog v0.6/ExampleSnDumpPlay/fsrw.spin` | `AYcog v0.8/ExampleAyDumpPlay/fsrw.spin` |
-| `SNEcog v0.6/ExampleSnDumpPlay/mb_spi.spin` | `AYcog v0.8/ExampleAyDumpPlay/mb_spi.spin` |
-| `SNEcog v0.6/SNEcog_V06/SNEcog.spin` | `SNEcog v0.6/ExamplePlayRoutine/SNEcog.spin` |
-| `SOMO-14D device operation/FullDuplexSerial.spin` | `4D-Systems-uOLED-160-G1SGC/FullDuplexSerial.spin` |
-| `SPI Assembly - Serial Peripheral Interface/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `SPI Assembly - Serial Peripheral Interface/SPI_Asm.spin` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
-| `SPI Spin - Serial Peripheral Interface/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
 | `SPI Spin - Serial Peripheral Interface/SPI_Spin.spin` | `LRFCam (LRF + Game Boy Printer)/LRFCam_OVM7690_1.0/SPI_Spin.spin` |
-| `SSD1306_Driver_Plus/SSD1306_Driver_Plus/FloatString-v1_2.spin` | `Propeller_GPS/Propeller_GPS/FloatString-v1_2.spin` |
-| `SYSLOG - Multicog debug & log to SD & Serial/Demo_SYSLOG_v1.3/Format.spin` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
-| `Sample Palette Graphics Demo/TV.spin` | `Button/TV.spin` |
-| `Say-It Driver/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Sensirion Demo/FloatString.spin` | `FloatString/FloatString.spin` |
-| `Sensirion_full Demo/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `Sensirion_full Demo/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Serial LCD/Serial_Lcd_-_Archive__Date_2008.03.26__Time_10.48/Simple_Serial.spin` | `ColorPAL/Simple_Serial.spin` |
-| `Serial Router/Simple_Serial.spin` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
-| `Serial Router/stringoutput_external_buffer.spin` | `ADB Double Bridger/stringoutput_external_buffer.spin` |
-| `Servo32 V9/Servo32_Ramp_v2.spin` | `Continuous Rotation Servo Position Reader v1.0/Servo32_Ramp_v2.spin` |
-| `Servo32 V9/Servo32v9.spin` | `Continuous Rotation Servo Position Reader v1.0/Servo32v9.spin` |
-| `Servos and Encoders Calibration/Propeller Board of Education.spin` | `PropBOE-BOT Wheel Encoders/Propeller Board of Education.spin` |
-| `Shift Register in and out/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Simple Debug/SimpleDebug_-_Archive__Date_2008.02.27__Time_15.50/FullDuplexSerial.spin` | `ConfigReader/FullDuplexSerial.spin` |
-| `Simple Driver for Parallax LCD Displays/LCD_Driver/ADC_Driver.spin` | `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/ADC_Driver.spin` |
-| `Simple Driver for Parallax LCD Displays/LCD_Driver/LCD_DisplayDriver.spin` | `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/LCD_DisplayDriver.spin` |
-| `Simple Driver for Parallax LCD Displays/LCD_Driver/LM34_SensorDemo.spin` | `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/LM34_SensorDemo.spin` |
-| `Simple GPS-Module Test Program/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Simple GPS-Module Test Program/Timing.spin` | `LED-Counter_V2/Timing.spin` |
-| `Simple Numbers/Simple_Numbers.spin` | `Modem, Bell 202/Simple_Numbers.spin` |
-| `Simple OLED-96-G1 driver/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Simple Radio Control Capture & Repeat to Servo/Simple_Radio_Control_Capture__Repeat/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `SimpleSD/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
 | `Singing (Seven)/SingingDemoSeven_-_Archive__Date_2008.02.27__Time_14.49/StereoSpatializer.spin` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/StereoSpatializer.spin` |
 | `Singing (Seven)/SingingDemoSeven_-_Archive__Date_2008.02.27__Time_14.49/VocalTract.spin` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/VocalTract.spin` |
-| `Single Pin Sigma Delta ADC Driver v1/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/FullDuplexSerial.spin` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
-| `Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/GPS generator.spin` | `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/GPS generator.spin` |
-| `Solar Position Calculator & Almanac/solarobject_1/Float32A.spin` | `Floating Point/Float32A.spin` |
-| `Solar Position Calculator & Almanac/solarobject_1/Float32Full.spin` | `Floating Point/Float32Full.spin` |
-| `Solar Position Calculator & Almanac/solarobject_1/FloatMath.spin` | `1-wire Routines in Spin/FloatMath.spin` |
-| `Solar Position Calculator & Almanac/solarobject_1/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Solar Position Calculator & Almanac/solarobject_1/PWM2C_SEREngine.spin` | `Dual Servo Driver/PWM2C_SERDemo_2/PWM2C_SEREngine.spin` |
-| `Solar Position Calculator & Almanac/solarobject_1/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Solar Position Calculator & Almanac/solarobject_1/Simple_Serial.spin` | `Simple Serial/Simple_Serial.spin` |
-| `Sparkfun graphic backpack GLCD driver/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `Sparkfun's Huge LCD with Bigchars from ROM/Simple_Numbers.spin` | `Modem, Bell 202/Simple_Numbers.spin` |
-| `Speech Recognition (comparison)/speechrecognition/TV.spin` | `Button/TV.spin` |
-| `Spin Stamp Code for the Boe-Bot/FullDuplexSerialPlus.spin` | `Shell Sort/FullDuplexSerialPlus.spin` |
-| `Spin and Pasm Debugger - Zero footprint/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `SpinLMM/SpinLMM10/SpinLMM.spin` | `I2C LMM drivers/SpinLMM.spin` |
-| `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/safe_spi.spin` | `Micro_SD_Card/safe_spi.spin` |
-| `Stack Length/Stack_Length_Demo_-_Archive__Date_2010.03.19__Time_11.05/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Stereo Spatializer/SpatialSoundDemo_-_Archive__Date_2008.02.27__Time_14.44/Mouse.spin` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
 | `Stereo Spatializer/SpatialSoundDemo_-_Archive__Date_2008.02.27__Time_14.44/StereoSpatializer.spin` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/StereoSpatializer.spin` |
 | `Stereo Spatializer/SpatialSoundDemo_-_Archive__Date_2008.02.27__Time_14.44/VocalTract.spin` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/VocalTract.spin` |
-| `StringKeyMap/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Strings Library v2/STRINGS2/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Strings Library/STRINGS/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `Succesive Aproximation Normalization Filter/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Super Sound v2.0/DTMF.spin` | `DTMF/DTMF.spin` |
-| `Super Sound v2.0/Synth.spin` | `Ciphers/Synth.spin` |
-| `Super Sound v2.0/ciphers.spin` | `Ciphers/ciphers.spin` |
-| `Super Sound v2.0/morse_code.spin` | `Morse Code V1.2/morse_code.spin` |
-| `Synth/Synth.spin` | `Ciphers/Synth.spin` |
-| `T6963 240x128 Driver/Graphics.spin` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
-| `TCM Sensor/TCMDemo/FloatMath.spin` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
-| `TCM Sensor/TCMDemo/FloatString.spin` | `Sensirion_full Demo/FloatString.spin` |
-| `TCM Sensor/TCMDemo/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `TCM75 and HP03D I2C drivers/Basic_I2C_Driver.spin` | `Lis302DL & LIS3LV02DQ I2C driver/Basic_I2C_Driver.spin` |
-| `TCM75 and HP03D I2C drivers/Synth.spin` | `Automotive sensors system simulator/Synth.spin` |
-| `TCM75 and HP03D I2C drivers/pcFullDuplexSerial4FC.spin` | `Multiple serial port driver/pcFullDuplexSerial4FC.spin` |
-| `TCS3471 Color Light-to-Digital Converter/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `TLV2543 ADC driver/config.spin` | `Multiple serial port driver/config.spin` |
-| `TLV2543 ADC driver/pcFullDuplexSerial4FC.spin` | `Multiple serial port driver/pcFullDuplexSerial4FC.spin` |
-| `TMP102 Digital Thermostat Spin Driver/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `TPA81Object/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `TSL1401 Linescan Imaging Sensor Binary Driver/FullDuplexSerialPlus.spin` | `Microchip 3202-B 2-channel 12-bit ADC/FullDuplexSerialPlus.spin` |
-| `TSL230 driver and demo/TSL230R_Demo/tsl230 DEMO - Archive  [Date 2007.12.21  Time 17.25]/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `TSL230 driver and demo/TSL230R_Demo/tsl230 simple DEMO - Archive  [Date 2007.12.21  Time 17.26]/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `TSL3301 digital line sensor driver/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `TV Terminal/TV_Terminal_Demo_-_Archive__Date_2008.02.27__Time_13.08/Graphics.spin` | `Ciphers/Graphics.spin` |
-| `TV Terminal/TV_Terminal_Demo_-_Archive__Date_2008.02.27__Time_13.08/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `TV Text/TV_Text_Demo_-_Archive__Date_2008.02.27__Time_13.56/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `TV/TV.spin` | `1-wire Routines in Spin/TV.spin` |
-| `Template for 5.00Mhz crystal/Graphics.spin` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
-| `Template for 5.00Mhz crystal/Keyboard.spin` | `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` |
-| `Template for 5.00Mhz crystal/TV.spin` | `Button/TV.spin` |
-| `Template for 6.25Mhz crystal/Graphics.spin` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
-| `Template for 6.25Mhz crystal/Keyboard.spin` | `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` |
-| `Template for 6.25Mhz crystal/Mouse.spin` | `Template for 5.00Mhz crystal/Mouse.spin` |
-| `Template for 6.25Mhz crystal/Synth.spin` | `Template for 5.00Mhz crystal/Synth.spin` |
-| `Template for 6.25Mhz crystal/TV.spin` | `Button/TV.spin` |
-| `Template for 6.25Mhz crystal/VGA.spin` | `Template for 5.00Mhz crystal/VGA.spin` |
-| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/Keyboard.spin` | `Ciphers/Keyboard.spin` |
-| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/Mouse.spin` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
-| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/Simple_Numbers.spin` | `Modem, Bell 202/Simple_Numbers.spin` |
-| `Thermal Imager Demo (ZyTemp to VGA)/Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Trending Barometer/I2C_ROMEngine.spin` | `Generic I2C EEPROM Driver/I2C_ROMDemo_1/I2C_ROMEngine.spin` |
-| `Trending Barometer/Simple_Numbers.spin` | `DS1302_full/Simple_Numbers.spin` |
-| `Trending Barometer/Simple_Serial.spin` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
-| `UART Datalogger/Parallax Serial Terminal.spin` | `UART DataLogger Lite/Parallax Serial Terminal.spin` |
-| `Unsigned Integer Math Functions/umath.spin` | `I2C LMM drivers/umath.spin` |
-| `VB6 and Google/hello_07_-_Archive__Date_2011.07.24__Time_22.31/Parallax Serial Terminal.spin` | `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/Parallax Serial Terminal.spin` |
-| `VB6 or VB.Net with LED/hello_05_-_Archive__Date_2011.07.07__Time_08.39/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `VGA 1280x1024 Tile Driver with Cursor/VGA_Tile_Driver_Demo2_-_Archive__Date_2008.02.27__Time_15.00/Mouse.spin` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
-| `VGA 512x384 Bitmap/VGA_512x384_Bitmap_Demo_-_Archive__Date_2008.02.27__Time_13.35/VGA_512x384_Bitmap.spin` | `Microphone to VGA/microphone_to_vga_-_Archive__Date_2008.02.27__Time_13.36/VGA_512x384_Bitmap.spin` |
-| `VGA HiRes Text/VGA_HiRes_Text_Demo_-_Archive__Date_2008.02.27__Time_15.06/Mouse.spin` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
-| `VGA Text at 100MHz/VGA.spin` | `Template for 5.00Mhz crystal/VGA.spin` |
-| `VGA Text/VGA_Text_Demo_-_Archive__Date_2008.02.27__Time_15.09/VGA.spin` | `4x4 Keypad Reader DEMO/VGA.spin` |
-| `VGA/VGA_Demo_-_Archive__Date_2008.02.27__Time_14.56/VGA.spin` | `4x4 Keypad Reader DEMO/VGA.spin` |
-| `VGA_MX2125_DISPLAY/VGA_512x384_Bitmap.spin` | `DrawLines/VGA_512x384_Bitmap.spin` |
-| `VL6180Driver/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `VL6180Driver/i2cDriver.spin` | `MCP23017Driver/i2cDriver.spin` |
-| `Velleman VMA203 LCD Driver/LCD_16x2_4Bit-VMA203H.spin` | `Velleman VMA203 KeyPad Input/LCD_16x2_4Bit-VMA203H.spin` |
-| `Vizic SmartGPU2 LCD Family/Clock.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Clock.spin` |
-| `Vizic SmartGPU2 LCD Family/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
 | `Vocal Tract/VocalTractDemo_mama_-_Archive__Date_2008.02.27__Time_14.40/VocalTract.spin` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/VocalTract.spin` |
-| `Vocal Tract/VocalTractDemo_mixer_-_Archive__Date_2008.02.27__Time_14.45/Mouse.spin` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
 | `Vocal Tract/VocalTractDemo_mixer_-_Archive__Date_2008.02.27__Time_14.45/StereoSpatializer.spin` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/StereoSpatializer.spin` |
 | `Vocal Tract/VocalTractDemo_mixer_-_Archive__Date_2008.02.27__Time_14.45/VocalTract.spin` | `Singing (16th Century, 4-part Harmony)/SingingDemo_-_Archive__Date_2008.02.27__Time_14.47/VocalTract.spin` |
-| `WALTR - S2 - Logo - Bluetooth - Pen Lifter/FullDuplexSerial_rr004.spin` | `FullDuplexSerial_rr004/FullDuplexSerial_rr004.spin` |
-| `WWVB NIST Time Signal Decoder/WWVB_Time_decoder_(w8an)_[Date_2015.02.23__Time_22.57]/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `WebTV Keyboard Object/WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Wii Classic Controller Driver/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Wii MotionPlus Driver/Extended_FDSerial.spin` | `Wii Classic Controller Driver/Extended_FDSerial.spin` |
-| `Wii MotionPlus Driver/Float32A.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
-| `Wii MotionPlus Driver/Float32Full.spin` | `GPS Float Demo/Float32Full.spin` |
-| `Wii MotionPlus Driver/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Wii MotionPlus Driver/i2cObject.spin` | `Wii Classic Controller Driver/i2cObject.spin` |
-| `Wii Nunchuck Driver/Extended_FDSerial.spin` | `Wii Classic Controller Driver/Extended_FDSerial.spin` |
-| `Wii Nunchuck Driver/Float32A.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
-| `Wii Nunchuck Driver/Float32Full.spin` | `GPS Float Demo/Float32Full.spin` |
-| `Wii Nunchuck Driver/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `Wii Nunchuck Driver/i2cObject.spin` | `Wii Classic Controller Driver/i2cObject.spin` |
 | `Winbond Flash and Microchip SRAM Driver/comboKeyboard.spin` | `FemtoBasic/comboKeyboard.spin` |
-| `Wiznet W5100 Indirect Parallel Driver/Demos/Web_Page_Demo/STREngine.spin` | `Spinneret & Micro SD Card Web Page/Auxiliary_Files/STREngine.spin` |
-| `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1/STREngine.spin` | `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/STREngine.spin` |
-| `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1/W5200_Driver.spin` | `Wiznet W5200 Driver/W5200_Driver.spin` |
-| `Wiznet W5500 Driver/W5500_Driver_Demo_1_0_2/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `Wiznet W5500 Driver/W5500_Driver_Demo_1_0_2/STREngine.spin` | `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/STREngine.spin` |
-| `ZyTemp Infrared Thermometer Driver/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `ZyTemp Infrared Thermometer Driver/SPI_Spin.spin` | `Thermal Imager Demo (ZyTemp to VGA)/Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10/SPI_Spin.spin` |
-| `adc0831_block/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `adc0831_fast/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `adc0831_slow/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `adns2620/adns - Archive  [Date 2010.01.02  Time 17.23]/SPI_Asm.spin` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
-| `adns2620/adns_dump_pix - Archive  [Date 2010.01.02  Time 17.24]/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `adns2620/adns_dump_pix - Archive  [Date 2010.01.02  Time 17.24]/SPI_Asm.spin` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
-| `adns2620/adns_dx_dy_avg - Archive  [Date 2010.01.02  Time 17.24]/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `adns2620/adns_dx_dy_avg - Archive  [Date 2010.01.02  Time 17.24]/SPI_Asm.spin` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
-| `ads1118/Spin/FullDuplexSerial.spin` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
-| `beau1button/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `beau1button/Simple_Numbers.spin` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
-| `cyclic redundancy check (CRC)/BS2_Functions.spin` | `RC4 cryptography/BS2_Functions.spin` |
-| `dualPing/SerialMirror.spin` | `DS1302_full/SerialMirror.spin` |
-| `fullDuplexSerial4port/fullDuplexSerial4port_1v01/fullDuplexSerial4port.spin` | `Hx711 Weight Sensor driver/fullDuplexSerial4port.spin` |
-| `gamepad_drv_001 - N64/N64_v1.2.spin` | `N64 Controller/N64_v1.2.spin` |
-| `i2cDriver/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `i2cDriver/i2cDriver.spin` | `MCP23017Driver/i2cDriver.spin` |
-| `i2cObject/Simple_Numbers.spin` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
-| `i2cObject/i2cObject.spin` | `I2CKeypad/I2CKeypad/i2cObject.spin` |
-| `i2cObjectv2/Basic_I2C_Driver.spin` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
-| `i2cObjectv2/Simple_Numbers.spin` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
-| `i2cObjectv2/pcFullDuplexSerial.spin` | `MG1101 gyroscope Object/MG1101Object1_0a/pcFullDuplexSerial.spin` |
-| `iLoad Mini Demo/iLoadMiniDemoV1.0/FloatMath.spin` | `Maidenhead with Distance and Bearing/FloatMath.spin` |
-| `iLoad Mini Demo/iLoadMiniDemoV1.0/Simple_Numbers.spin` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
-| `iLoad Mini Demo/iLoadMiniDemoV1.0/Simple_Serial.spin` | `i2cObject/Simple_Serial.spin` |
-| `jtn_i2c/FullDuplexSerial.spin` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
-| `max31855_simple/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `mdb_RealTimeClock/date_time_epoch.spin` | `Date & Time/date_time_epoch.spin` |
-| `memStick_fsys/serial_terminal.spin` | `Date & Time/serial_terminal.spin` |
-| `ms5534_V.01/FullDuplexSerialPlus.spin` | `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FullDuplexSerialPlus.spin` |
-| `nRF24L01 driver and demo/Clock.spin` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Clock.spin` |
-| `nRF24L01pDriver/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
-| `powerStep01 stepper motor driver SPI/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `powerStep01 stepper motor driver SPI/SPIdriver.spin` | `SPIDriver/SPIdriver.spin` |
-| `soft_lcd4_ez/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `soft_lcd4_ez/soft_lcd4_ez.spin` | `beau1button/soft_lcd4_ez.spin` |
-| `tsl230_pi_demo/SerialMirror.spin` | `DS1302_full/SerialMirror.spin` |
-| `uLCD(SK)-32PTU Touch Screen v2.0 DEMO Driver/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU v3.1 ARITHMETIC Driver demo/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU v3.1 FFT driver/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU v3.1 I2C driver demo/FullDuplexSerialPlus.spin` | `GPS Float Demo/FullDuplexSerialPlus.spin` |
-| `uM-FPU v3.1 MATRIX Driver demo/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU v3.1 SPI Driver demo/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU64 ARITHMETIC Driver demo/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU64 FFT Driver demo/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU64 MATRIX Driver demo/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uM-FPU64 SPI Driver demo/FPU64_SPI_Demo_-_Archive__Date_2011.11.30__Time_09.18/Parallax Serial Terminal.spin` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
-| `uMP3 Player Simple Interface/FullDuplexSerial.spin` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
-| `uMP3 Player Simple Interface/Serial_Lcd.spin` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
-| `uMP3 Player Simple Interface/Simple_Numbers.spin` | `Control of a DC motors with H-Bridge chips/Simple_Numbers.spin` |
-| `uOLED-128x128 Driver For SparkFun Carrier Board/Numbers.spin` | `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Numbers.spin` |
-| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/Clock.spin` | `Airoha AR1010 driver & demo/Clock.spin` |
-| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/Numbers.spin` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
-| `ummc file system/serial_terminal.spin` | `Date & Time/serial_terminal.spin` |
-| `unistep_simple unipolar 4 pole 5 wire stepper motor driver/Parallax Serial Terminal.spin` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+
+## Tops not kept
+
+The import makes a case of every top it proves and folds the rest into them; the corpus keeps the case
+folders `keep.txt` lists. These tops are the cases of the other folders, and the duplicates folded into them.
+Their sources are not in the tree. A program comes back by adding its case folder to `keep.txt` and importing
+again.
+
+| Top | Case folder | Folded into |
+|---|---|---|
+| `1-wire Routines in Spin/FloatMath.spin` | `1-wire_Routines_in_Spin` |  |
+| `1-wire Routines in Spin/FloatString.spin` | `1-wire_Routines_in_Spin` |  |
+| `1-wire Routines in Spin/SpinOneWire.spin` | `1-wire_Routines_in_Spin` |  |
+| `1-wire Routines in Spin/TV.spin` | `1-wire_Routines_in_Spin` |  |
+| `1-wire Routines/OW-Demo1.spin` | `1-wire_Routines` |  |
+| `1-wire Routines/OW-SearchDemo.spin` | `1-wire_Routines` |  |
+| `1-wire Routines/OneWire.spin` | `1-wire_Routines` |  |
+| `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` |  |
+| `1.8 MHz SPI Slave/SPI Slave.spin` | `1.8_MHz_SPI_Slave` |  |
+| `160 x 120 6 Bits Per Pixel VGA Driver/VGA64_PIXDemo/#VGA64_PIXDemo.spin` | `160_x_120_6_Bits_Per_Pixel_VGA_Driver__VGA64_PIXDemo` |  |
+| `160 x 120 6 Bits Per Pixel VGA Driver/VGA64_PIXDemo/VGA64_PIXEngine.spin` | `160_x_120_6_Bits_Per_Pixel_VGA_Driver__VGA64_PIXDemo` |  |
+| `1Mbaud FullDuplexSerial (Fixed baud-rate)/Ser1Mb.spin` | `1Mbaud_FullDuplexSerial_Fixed_baud-rate` |  |
+| `1Mbaud FullDuplexSerial (Fixed baud-rate)/asm_write_ex.spin` | `1Mbaud_FullDuplexSerial_Fixed_baud-rate` |  |
+| `2114 4K Static RAM Read-Write spin file/2114_RAM_Write_01.spin` | `2114_4K_Static_RAM_Read-Write_spin_file` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0/24-channel PWM.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0/I2C PWM.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0/I2C slave v1.0a.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0/PWM demo.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0/PWM routines.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.1/24-channel PWM.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.1` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.1/I2C PWM.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.1` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.1/I2C slave v1.0a.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.0` | `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.0/I2C slave v1.0a.spin` |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.1/PWM demo.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.1` |  |
+| `24-channel LED driver with 8 bit per channel PWM/24-channel_PWM_v1.1/PWM routines.spin` | `24-channel_LED_driver_with_8_bit_per_channel_PWM__24-channel_PWM_v1.1` |  |
+| `3 IO Pin Hitatchi compatible LCD driver/HI_LCD_CNT_2.spin` | `3_IO_Pin_Hitatchi_compatible_LCD_driver` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/F32_PASM.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatString.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/SD-MMC_FATEngine.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/VT100 Serial Terminal.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/F32_PASM.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/F32_PASM.spin` |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/FloatString.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatString.spin` |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/Hybrid_Circle8.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/Int_Line8.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/OutputBuffer.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/OutputDriver6.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1` |  |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/SD-MMC_FATEngine.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/SD-MMC_FATEngine.spin` |
+| `3-Axis CNC Control Package/3-Axis_CNC_1/VT100 Serial Terminal.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/VT100 Serial Terminal.spin` |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/3Dfix_OLED_1_04.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/CharHelp.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Clock.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32Full.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FloatString.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FullDuplexSerial.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Maidenhead_1_08.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Numbers.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/uOLED-96-Prop_V4.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` |  |
+| `4 x 4 keypad reader using a single IO pin/4_x_4_keypad_1-pin_0.spin` | `4_x_4_keypad_reader_using_a_single_IO_pin` |  |
+| `4-bit Parallel LCD driver/LCD 2x16 demo.spin` | `4-bit_Parallel_LCD_driver` |  |
+| `4-bit Parallel LCD driver/LCD 4x20 demo.spin` | `4-bit_Parallel_LCD_driver` |  |
+| `4-bit Parallel LCD driver/LCD PASM driver - 2x16.spin` | `4-bit_Parallel_LCD_driver` |  |
+| `4-bit Parallel LCD driver/LCD SPIN driver - 2x16.spin` | `4-bit_Parallel_LCD_driver` |  |
+| `4-bit Parallel LCD driver/LCD SPIN driver - 4x20.spin` | `4-bit_Parallel_LCD_driver` |  |
+| `4-bit Parallel LCD driver/LCD routines.spin` | `4-bit_Parallel_LCD_driver` |  |
+| `4-pole IIR Filter - Fixed point math - pasm/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `4-pole IIR Filter - Fixed point math - pasm/filter_rc4_asm.spin` | `4-pole_IIR_Filter_-_Fixed_point_math_-_pasm` |  |
+| `4-pole IIR Filter - Fixed point math - pasm/filter_rc4_asm_demo.spin` | `4-pole_IIR_Filter_-_Fixed_point_math_-_pasm` |  |
+| `4-pole IIR Filter - Fixed point math - pasm/filter_rc4_asm_demo2.spin` | `4-pole_IIR_Filter_-_Fixed_point_math_-_pasm` |  |
+| `4-pole IIR Filter - Fixed point math - spin/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `4-pole IIR Filter - Fixed point math - spin/filter_recurse4.spin` | `4-pole_IIR_Filter_-_Fixed_point_math_-_spin` |  |
+| `4-pole IIR Filter - Fixed point math - spin/filter_recurse4_demo.spin` | `4-pole_IIR_Filter_-_Fixed_point_math_-_spin` |  |
+| `40x30 NTSC TV_TEXT using half height ROM FONT/TV_Text_Half_Height_Demo_V1.3/TV_Half_Height.spin` | `40x30_NTSC_TV_TEXT_using_half_height_ROM_FONT__TV_Text_Half_Height_Demo_V1.3` |  |
+| `40x30 NTSC TV_TEXT using half height ROM FONT/TV_Text_Half_Height_Demo_V1.3/TV_Text_Half_Height.spin` | `40x30_NTSC_TV_TEXT_using_half_height_ROM_FONT__TV_Text_Half_Height_Demo_V1.3` |  |
+| `40x30 NTSC TV_TEXT using half height ROM FONT/TV_Text_Half_Height_Demo_V1.3/TV_Text_Half_Height_Demo.spin` | `40x30_NTSC_TV_TEXT_using_half_height_ROM_FONT__TV_Text_Half_Height_Demo_V1.3` |  |
+| `433Mhz_WirelessTX/TX 433 A.spin` | `433Mhz_WirelessTX` |  |
+| `4D Systems GOLDELOX uLCD display support code/FullDuplexSerial-wCTS.spin` | `4D_Systems_GOLDELOX_uLCD_display_support_code` |  |
+| `4D Systems GOLDELOX uLCD display support code/GOLDE_UI.spin` | `4D_Systems_GOLDELOX_uLCD_display_support_code` |  |
+| `4D Systems GOLDELOX uLCD display support code/GOLDEtest.spin` | `4D_Systems_GOLDELOX_uLCD_display_support_code` |  |
+| `4D Systems GOLDELOX uLCD display support code/uLCDSerialIO.spin` | `4D_Systems_GOLDELOX_uLCD_display_support_code` |  |
+| `4D systems uLCD-xx,uLCD-xxPT & uLCD-xxPCT VisiGenie framework/4D_VisiGenie.spin` | `4D_systems_uLCD-xx_uLCD-xxPT_uLCD-xxPCT_VisiGenie_framework` |  |
+| `4D-Systems-uOLED-160-G1SGC/4D-Systems-uOLED-160-G1SGC.spin` | `4D-Systems-uOLED-160-G1SGC` |  |
+| `4D-Systems-uOLED-160-G1SGC/4D-Systems-uOLED-160-G1SGC_Demo.spin` | `4D-Systems-uOLED-160-G1SGC` |  |
+| `4D-Systems-uOLED-160-G1SGC/4D-Systems-uOLED-160-G1SGC_Test.spin` | `4D-Systems-uOLED-160-G1SGC` |  |
+| `4D-Systems-uOLED-160-G1SGC/Clock.spin` | `4D-Systems-uOLED-160-G1SGC` |  |
+| `4D-Systems-uOLED-160-G1SGC/Format.spin` | `4D-Systems-uOLED-160-G1SGC` |  |
+| `4D-Systems-uOLED-160-G1SGC/FullDuplexSerial.spin` | `4D-Systems-uOLED-160-G1SGC` |  |
+| `4Leds4Buttons4Games/4LEDS.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/4Switches.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/CatchMe.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/FunLib.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/GlowMe.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/GuessMe.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/debug.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/debug_off.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/readme.spin` | `4Leds4Buttons4Games` |  |
+| `4Leds4Buttons4Games/simon.spin` | `4Leds4Buttons4Games` |  |
+| `4x4 Jameco Keypad Driver/4x4_Jameco_Keypad.spin` | `4x4_Jameco_Keypad_Driver` |  |
+| `4x4 Jameco Keypad Driver/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` |  |
+| `4x4 Jameco Keypad Driver/Simple_Serial.spin` | `4x4_Jameco_Keypad_Driver` |  |
+| `4x4 Keypad Reader DEMO/4x4 Keypad Reader.spin` | `4x4_Keypad_Reader_DEMO` |  |
+| `4x4 Keypad Reader DEMO/VGA.spin` | `4x4_Keypad_Reader_DEMO` |  |
+| `4x4 Keypad driver TG/4x4_Keypad.spin` | `4x4_Keypad_driver_TG` |  |
+| `4x4 Keypad driver TG/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `4x4 Keypad driver TG/Simple_Serial.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Serial.spin` |
+| `6-pole IIR Filter - Floatmath - pasm/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `6-pole IIR Filter - Floatmath - pasm/filter_rc6f_asm.spin` | `6-pole_IIR_Filter_-_Floatmath_-_pasm` |  |
+| `6-pole IIR Filter - Floatmath - pasm/filter_rc6f_asm_demo.spin` | `6-pole_IIR_Filter_-_Floatmath_-_pasm` |  |
+| `640 x 480 2-4 Color VGA Bitmap Driver/VGA64_BMPDemo/#VGA64_BMPDemo.spin` | `640_x_480_2-4_Color_VGA_Bitmap_Driver__VGA64_BMPDemo` |  |
+| `640 x 480 2-4 Color VGA Bitmap Driver/VGA64_BMPDemo/VGA64_BMPEngine.spin` | `640_x_480_2-4_Color_VGA_Bitmap_Driver__VGA64_BMPDemo` |  |
+| `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/Clock.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` |  |
+| `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` |  |
+| `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` |  |
+| `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/Clock.spin` | `6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` |  |
+| `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/FullDuplexSerialPlusDOF.spin` | `6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` |  |
+| `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` |  |
+| `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` |  |
+| `7-Segment LED display driver for SLED-C4/ral_SLEDC4_10.spin` | `7-Segment_LED_display_driver_for_SLED-C4` |  |
+| `7-Segment LED display driver for SLED-C4/ral_SLEDC4demo.spin` | `7-Segment_LED_display_driver_for_SLED-C4` |  |
+| `7-Segment_01.spin/7-Segment_01.spin` | `7-Segment_01.spin` |  |
+| `74C922 Keypad Driver/74c922buffer.spin` | `74C922_Keypad_Driver` |  |
+| `74C922 Keypad Driver/74c922demo.spin` | `74C922_Keypad_Driver` |  |
+| `74C922 Keypad Driver/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `74C92X Keypad Buffer and Driver/74c92Xbuffer.spin` | `74C92X_Keypad_Buffer_and_Driver` |  |
+| `74C92X Keypad Buffer and Driver/74c92Xdemo.spin` | `74C92X_Keypad_Buffer_and_Driver` |  |
+| `74C92X Keypad Buffer and Driver/74c92Xsearchdemo.spin` | `74C92X_Keypad_Buffer_and_Driver` |  |
+| `74HC595 Regular and MultiPWM Shift Register Driver/74HC595_MultiPWM.spin` | `74HC595_Regular_and_MultiPWM_Shift_Register_Driver` |  |
+| `74HC595 Regular and MultiPWM Shift Register Driver/74HC595_Regular.spin` | `74HC595_Regular_and_MultiPWM_Shift_Register_Driver` |  |
+| `74HC595 Regular and MultiPWM Shift Register Driver/Demo_74HC595_MultiPWM.spin` | `74HC595_Regular_and_MultiPWM_Shift_Register_Driver` |  |
+| `74HC595 Regular and MultiPWM Shift Register Driver/Demo_Simple_74HC595.spin` | `74HC595_Regular_and_MultiPWM_Shift_Register_Driver` |  |
+| `74HC595 Regular and MultiPWM Shift Register Driver/Simple_74HC595.spin` | `74HC595_Regular_and_MultiPWM_Shift_Register_Driver` |  |
+| `74HC595 Regular and MultiPWM Shift Register Driver/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` |  |
+| `74HC595 Servo Drive/Servo_74HC595_Demo/Servo_74HC595.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` |  |
+| `74HC595 Servo Drive/Servo_74HC595_Demo/Servo_74HC595_Demo.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` |  |
+| `74hc597 driver/74HC597.spin` | `74hc597_driver` |  |
+| `7705&7706 driver/AD7706-2wire.spin` | `7705_7706_driver` |  |
+| `7705&7706 driver/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `7705&7706 driver/adc_test.spin` | `7705_7706_driver` |  |
+| `8-Channel i2c Switch PCA9548A/PCA9548A-Demo_-_Archive__Date_2011.02.14__Time_13.55/#PCA9548A-Demo.spin` | `8-Channel_i2c_Switch_PCA9548A__PCA9548A-Demo_-_Archive_Date_2011.02.14_Time_13.55` |  |
+| `8-Channel i2c Switch PCA9548A/PCA9548A-Demo_-_Archive__Date_2011.02.14__Time_13.55/FullDuplexSerial_rr004.spin` | `8-Channel_i2c_Switch_PCA9548A__PCA9548A-Demo_-_Archive_Date_2011.02.14_Time_13.55` |  |
+| `8-Channel i2c Switch PCA9548A/PCA9548A-Demo_-_Archive__Date_2011.02.14__Time_13.55/PCA9548Av1.spin` | `8-Channel_i2c_Switch_PCA9548A__PCA9548A-Demo_-_Archive_Date_2011.02.14_Time_13.55` |  |
+| `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/DEMO_Potato_Text_01.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` |  |
+| `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Font_ATARI_DEMO.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` |  |
+| `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Potato_Text_GR_01.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` |  |
+| `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Potato_Text_Start_01.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` |  |
+| `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Potato_Text_TV_01.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` |  |
+| `80 Column Color 8x8 NTSC Text Driver/potatotext012/DEMO_Potato_Text_012.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__potatotext012` |  |
+| `80 Column Color 8x8 NTSC Text Driver/potatotext012/Font_ATARI_DEMO.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` | `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Font_ATARI_DEMO.spin` |
+| `80 Column Color 8x8 NTSC Text Driver/potatotext012/Potato_Text_GR_01.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__potatotext012` |  |
+| `80 Column Color 8x8 NTSC Text Driver/potatotext012/Potato_Text_Start_012.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__potatotext012` |  |
+| `80 Column Color 8x8 NTSC Text Driver/potatotext012/Potato_Text_TV_01.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__potatotext012` |  |
+| `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` |  |
+| `8255 Programmable Peripheral Interface Driver/demo-ppi8255.spin` | `8255_Programmable_Peripheral_Interface_Driver` |  |
+| `8255 Programmable Peripheral Interface Driver/ppi8255.spin` | `8255_Programmable_Peripheral_Interface_Driver` |  |
+| `A Better Gyro Demo/BetterGyroDemo.spin` | `A_Better_Gyro_Demo` |  |
+| `AD5220 Digital Potentiometer/AD5220.spin` | `AD5220_Digital_Potentiometer` |  |
+| `AD7705 interface (ADC converter)/AD7705.spin` | `AD7705_interface_ADC_converter` |  |
+| `AD7822/AD7822.spin` | `AD7822` |  |
+| `AD8803 Demo/AD8803.spin` | `AD8803_Demo` |  |
+| `AD8803 Demo/AD8803_DEMO.spin` | `AD8803_Demo` |  |
+| `AD9833_simple/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `AD9851 DDS/AD9851.spin` | `AD9851_DDS` |  |
+| `AD9851 DDS/AD9851_Demo.spin` | `AD9851_DDS` |  |
+| `ADB Double Bridger/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `ADB Double Bridger/adb-demo-io-double.spin` | `ADB_Double_Bridger` |  |
+| `ADB Double Bridger/adb-shell-module-01.spin` | `ADB_Double_Bridger` |  |
+| `ADB Double Bridger/adb-shell-module-23.spin` | `ADB_Double_Bridger` |  |
+| `ADB Double Bridger/stringoutput_external_buffer.spin` | `ADB_Double_Bridger` |  |
+| `ADB Double Bridger/usb-fs-host-01.spin` | `ADB_Double_Bridger` |  |
+| `ADB Double Bridger/usb-fs-host-23.spin` | `ADB_Double_Bridger` |  |
+| `ADB bridge beta (Also contains android and source)/spin/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `ADB bridge beta (Also contains android and source)/spin/adb-demo-io.spin` | `ADB_bridge_beta_Also_contains_android_and_source__spin` |  |
+| `ADB bridge beta (Also contains android and source)/spin/adb-shell-module.spin` | `ADB_bridge_beta_Also_contains_android_and_source__spin` |  |
+| `ADB bridge beta (Also contains android and source)/spin/stringoutput_external_buffer.spin` | `ADB_bridge_beta_Also_contains_android_and_source__spin` |  |
+| `ADB bridge beta (Also contains android and source)/spin/usb-fs-host.spin` | `ADB_bridge_beta_Also_contains_android_and_source__spin` |  |
+| `ADB bridge full (for Android interfacing)/spin/Propbridge Serial x4 + term.spin` | `ADB_bridge_full_for_Android_interfacing__spin` |  |
+| `ADB bridge full (for Android interfacing)/spin/StupidStringUtil.spin` | `ADB_bridge_full_for_Android_interfacing__spin` |  |
+| `ADB bridge full (for Android interfacing)/spin/adb-shell-module-autoenum.spin` | `ADB_bridge_full_for_Android_interfacing__spin` |  |
+| `ADB bridge full (for Android interfacing)/spin/pcFullDuplexSerial4FC128PlusReadline.spin` | `ADB_bridge_full_for_Android_interfacing__spin` |  |
+| `ADB bridge full (for Android interfacing)/spin/spin/Propbridge Serial x4 + term.spin` | `ADB_bridge_full_for_Android_interfacing__spin` | `ADB bridge full (for Android interfacing)/spin/Propbridge Serial x4 + term.spin` |
+| `ADB bridge full (for Android interfacing)/spin/spin/StupidStringUtil.spin` | `ADB_bridge_full_for_Android_interfacing__spin` | `ADB bridge full (for Android interfacing)/spin/StupidStringUtil.spin` |
+| `ADB bridge full (for Android interfacing)/spin/spin/adb-shell-module-autoenum.spin` | `ADB_bridge_full_for_Android_interfacing__spin` | `ADB bridge full (for Android interfacing)/spin/adb-shell-module-autoenum.spin` |
+| `ADB bridge full (for Android interfacing)/spin/spin/pcFullDuplexSerial4FC128PlusReadline.spin` | `ADB_bridge_full_for_Android_interfacing__spin` | `ADB bridge full (for Android interfacing)/spin/pcFullDuplexSerial4FC128PlusReadline.spin` |
+| `ADB bridge full (for Android interfacing)/spin/spin/stringoutput_external_buffer.spin` | `ADB_Double_Bridger` | `ADB Double Bridger/stringoutput_external_buffer.spin` |
+| `ADB bridge full (for Android interfacing)/spin/spin/usb-fs-host.spin` | `ADB_bridge_full_for_Android_interfacing__spin__spin` |  |
+| `ADB bridge full (for Android interfacing)/spin/stringoutput_external_buffer.spin` | `ADB_Double_Bridger` | `ADB Double Bridger/stringoutput_external_buffer.spin` |
+| `ADB bridge full (for Android interfacing)/spin/usb-fs-host.spin` | `ADB_bridge_full_for_Android_interfacing__spin__spin` | `ADB bridge full (for Android interfacing)/spin/spin/usb-fs-host.spin` |
+| `ADC Frequency Reader/ADC_FREQ_READ/ADC_FREQ_READ.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` |  |
+| `ADC Frequency Reader/ADC_FREQ_READ/FREQ_READ_example.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` |  |
+| `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` |  |
+| `ADC Input Driver/ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/ADC_INPUT_DRIVER.spin` | `ADC_Input_Driver__ADC_INPUT_example_-_Archive_Date_2011.10.17_Time_15.59` |  |
+| `ADC Input Driver/ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/ADC_INPUT_example.spin` | `ADC_Input_Driver__ADC_INPUT_example_-_Archive_Date_2011.10.17_Time_15.59` |  |
+| `ADC Input Driver/ADC_INPUT_example_-_Archive__Date_2011.10.17__Time_15.59/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `ADC LTC1298/CD_Graphics.spin` | `ADC_LTC1298` |  |
+| `ADC LTC1298/CD_LTC1298.spin` | `ADC_LTC1298` |  |
+| `ADC LTC1298/CD_Numbers.spin` | `ADC_LTC1298` |  |
+| `ADC LTC1298/CD_Test_LTC1298.spin` | `ADC_LTC1298` |  |
+| `ADC LTC1298/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
+| `ADC MCP3204 SPI Driver/ADC_MCP3204_Diff_SPI.spin` | `ADC_MCP3204_SPI_Driver` |  |
+| `ADC MCP3204 SPI Driver/ADC_MCP3204_SingleEnded_SPI.spin` | `ADC_MCP3204_SPI_Driver` |  |
+| `ADC MCP3204 SPI Driver/MCP3204_Differential_demo.spin` | `ADC_MCP3204_SPI_Driver` |  |
+| `ADC MCP3204 SPI Driver/MCP3204_SingleEnded_demo.spin` | `ADC_MCP3204_SPI_Driver` |  |
+| `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` |  |
+| `ADC0831 Driver V2/ADC0831_Driver.spin` | `ADC0831_Driver_V2` |  |
+| `ADC0831 LM34/ADC0831_LM34.spin` | `ADC0831_LM34` |  |
+| `ADC0834 Interface/CD_ADC0834.spin` | `ADC0834_Interface` |  |
+| `ADC0834 Interface/CD_FloatMath.spin` | `ADC0834_Interface` |  |
+| `ADC0834 Interface/CD_Graphics.spin` | `ADC_LTC1298` | `ADC LTC1298/CD_Graphics.spin` |
+| `ADC0834 Interface/CD_Numbers.spin` | `ADC0834_Interface` |  |
+| `ADC0834 Interface/CD_Test_ADC0834.spin` | `ADC0834_Interface` |  |
+| `ADC0838 Channel Debug/ADC0838_Channel_Debug.spin` | `ADC0838_Channel_Debug` |  |
+| `ADC088S052 Driver/ADC088S052DACog/ADC088S052DACog.spin` | `ADC088S052_Driver__ADC088S052DACog` |  |
+| `ADC_0831_DEMO/ADC0831_DEMO.spin` | `ADC_0831_DEMO` |  |
+| `ADS1220 ADC from Texas Instruments/ADS1220.spin` | `ADS1220_ADC_from_Texas_Instruments` |  |
+| `ADS1220 ADC from Texas Instruments/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` | `ADS1220_ADC_from_Texas_Instruments` |  |
+| `ADS1252/ADS1252.spin` | `ADS1252` |  |
+| `ADS7822P Object V2.0 - AD interface/VGA_640x240_Bitmap.spin` | `ADS7822P_Object_V2.0_-_AD_interface` |  |
+| `ADS7822P Object V2.0 - AD interface/ads7822p.spin` | `ADS7822P_Object_V2.0_-_AD_interface` |  |
+| `ADS7828 ADC/ADS7828.spin` | `ADS7828_ADC` |  |
+| `ADXL345 accelerometer/ADXL345Object.spin` | `ADXL345_accelerometer` |  |
+| `ADXL345 accelerometer/ADXL345ObjectDemo.spin` | `ADXL345_accelerometer` |  |
+| `ADXL345 accelerometer/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `ADXL345 accelerometer/FloatString.spin` | `ADXL345_accelerometer` |  |
+| `ADXL345 accelerometer/FullDuplexSerialPlus.spin` | `ADXL345_accelerometer` |  |
+| `AES-128 in PASM/AES-128.spin` | `AES-128_in_PASM` |  |
+| `AES/AES.spin` | `AES` |  |
+| `AES/AEStest.spin` | `AES` |  |
+| `AES/Clock.spin` | `AES` |  |
+| `AES/Format.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
+| `AES/SerialMirror.spin` | `AES` |  |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/F32.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` |  |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/FloatString.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` |  |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/GPS_IO_mini.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` |  |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Numbers.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` |  |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` |  |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/ax25.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` |  |
+| `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/umath.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` |  |
+| `ARC - Arbitrary Row and Column Keypad encoder/ARCKEY.spin` | `ARC_-_Arbitrary_Row_and_Column_Keypad_encoder` |  |
+| `AS3935 Lightning Sensor/AS3935.spin` | `AS3935_Lightning_Sensor` |  |
+| `AS3935 Lightning Sensor/AS3935_driver.spin` | `AS3935_Lightning_Sensor` |  |
+| `AS3935 Lightning Sensor/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `AS3935 Lightning Sensor/SPI_Spin.spin` | `AS3935_Lightning_Sensor` |  |
+| `AX12+ Dynamixel servo driver/DynacomV4/DynaComV4.spin` | `AX12_Dynamixel_servo_driver__DynacomV4` |  |
+| `AYcog v0.8/AYcog_V08/AYcog.spin` | `AYcog_v0.8__AYcog_V08` |  |
+| `AYcog v0.8/ExampleAyDumpPlay/AYcog.spin` | `AYcog_v0.8__AYcog_V08` | `AYcog v0.8/AYcog_V08/AYcog.spin` |
+| `AYcog v0.8/ExampleAyDumpPlay/ExampleAyDumpPlay.spin` | `AYcog_v0.8__ExampleAyDumpPlay` |  |
+| `AYcog v0.8/ExampleAyDumpPlay/fsrw.spin` | `AYcog_v0.8__ExampleAyDumpPlay` |  |
+| `AYcog v0.8/ExampleAyDumpPlay/mb_spi.spin` | `AYcog_v0.8__ExampleAyDumpPlay` |  |
+| `AYcog v0.8/ExamplePlayRoutine/AYcog.spin` | `AYcog_v0.8__AYcog_V08` | `AYcog v0.8/AYcog_V08/AYcog.spin` |
+| `AYcog v0.8/ExamplePlayRoutine/ExamplePlayroutine.spin` | `AYcog_v0.8__ExamplePlayRoutine` |  |
+| `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` |  |
+| `Adafruit 16 channels Servo Driver (PCA9685)/I2C SPIN driver v1.4od.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` |  |
+| `Adafruit OLED Driver and Demo/Numbers.spin` | `Adafruit_OLED_Driver_and_Demo` |  |
+| `Adafruit OLED Driver and Demo/OLED_AsmFast.spin` | `Adafruit_OLED_Driver_and_Demo` |  |
+| `Adafruit OLED Driver and Demo/OLED_DriverDemo2.spin` | `Adafruit_OLED_Driver_and_Demo` |  |
+| `Addressable_RGB_LED_Strip (TM1804 protocol)/RGB_LED_Strip_1/RGB_LED_Strip.spin` | `Addressable_RGB_LED_Strip_TM1804_protocol__RGB_LED_Strip_1` |  |
+| `Addressable_RGB_LED_Strip (TM1804 protocol)/RGB_LED_Strip_1/RGB_LED_Strip_Demo.spin` | `Addressable_RGB_LED_Strip_TM1804_protocol__RGB_LED_Strip_1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/AiGeneric_Driver.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/AiGeneric_Driver_002.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/AiGeneric_Driver_TV.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/FontGenerator10/simple_font.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1__FontGenerator10` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_AQUA.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_ATARI.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_BURNRUBBER.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_CBM.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_COMMANDO.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1/Font_TECH.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1cf/AiGeneric_Driver.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1cf` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1cf/AiGeneric_Driver_002.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1cf` |  |
+| `AiGeneric Text Driver/AiGeneric2.1_Text_Driver/AiGeneric2.1cf/AiGeneric_Driver_TV.spin` | `AiGeneric_Text_Driver__AiGeneric2.1_Text_Driver__AiGeneric2.1cf` |  |
+| `Airoha AR1010 driver & demo/AR1010.spin` | `Airoha_AR1010_driver_demo` |  |
+| `Airoha AR1010 driver & demo/AR1010_Demo.spin` | `Airoha_AR1010_driver_demo` |  |
+| `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` | `Airoha_AR1010_driver_demo` |  |
+| `Airoha AR1010 driver & demo/Clock.spin` | `Airoha_AR1010_driver_demo` |  |
+| `Airoha AR1010 driver & demo/FullDuplexSerialPlus.spin` | `Airoha_AR1010_driver_demo` |  |
+| `All-Sun Infrared Thermometer Driver/AllSun_Demo_-_Archive__Date_2010.05.18__Time_03.10/AllSun_Demo.spin` | `All-Sun_Infrared_Thermometer_Driver__AllSun_Demo_-_Archive_Date_2010.05.18_Time_03.10` |  |
+| `All-Sun Infrared Thermometer Driver/AllSun_Demo_-_Archive__Date_2010.05.18__Time_03.10/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Allegro MicroSystems A6281 3-channel LED Driver/Brilldea-A6281_Driver-Ver001/Brilldea-A6281 Driver-Ver001.spin` | `Allegro_MicroSystems_A6281_3-channel_LED_Driver__Brilldea-A6281_Driver-Ver001` |  |
+| `Allegro MicroSystems A6281 3-channel LED Driver/Brilldea-A6281_Driver-Ver001/Brilldea-Demo A6281 Driver-Ver001.spin` | `Allegro_MicroSystems_A6281_3-channel_LED_Driver__Brilldea-A6281_Driver-Ver001` |  |
+| `Arduino-compatible LIGHT/Arduino_light_5.spin` | `Arduino-compatible_LIGHT` |  |
+| `Atari Fishtank/fishtank_010/GUD_fishtank_010.spin` | `Atari_Fishtank__fishtank_010` |  |
+| `Atari Fishtank/fishtank_010/graphics_drv_010.spin` | `Atari_Fishtank__fishtank_010` |  |
+| `Atari Fishtank/fishtank_010/tv_drv_010.spin` | `Atari_Fishtank__fishtank_010` |  |
+| `Augmented Assembly Code (PreSpin ver)/Demo SUBS test-aac.spin` | `Augmented_Assembly_Code_PreSpin_ver` |  |
+| `Augmented Assembly Code (PreSpin ver)/MacroDemo1.pre.spin` | `Augmented_Assembly_Code_PreSpin_ver` |  |
+| `Augmented Assembly Code (PreSpin ver)/MacroDemo2.pre.spin` | `Augmented_Assembly_Code_PreSpin_ver` |  |
+| `Augmented Assembly Code (PreSpin ver)/PC_Interface.spin` | `Augmented_Assembly_Code_PreSpin_ver` |  |
+| `Augmented Assembly Code (PreSpin ver)/PreprocTest.pre.spin` | `Augmented_Assembly_Code_PreSpin_ver` |  |
+| `Augmented Assembly Code (PreSpin ver)/Quick start sample-aac.spin` | `Augmented_Assembly_Code_PreSpin_ver` |  |
+| `Augmented Assembly Code (standalone ver)/Demo SUBS test-aac.spin` | `Augmented_Assembly_Code_PreSpin_ver` | `Augmented Assembly Code (PreSpin ver)/Demo SUBS test-aac.spin` |
+| `Augmented Assembly Code (standalone ver)/Quick start sample-aac.spin` | `Augmented_Assembly_Code_standalone_ver` |  |
+| `Autodatalogger/Autodatalogger.spin` | `Autodatalogger` |  |
+| `Autodatalogger/Autodatalogger_test.spin` | `Autodatalogger` |  |
+| `Autodatalogger/FullDuplexSerialPlus.spin` | `Autodatalogger` |  |
+| `Autodatalogger/FullDuplexSerialUART.spin` | `Autodatalogger` |  |
+| `Automated Home Security/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Automobile ignition system simulator/Desktach.spin` | `Automobile_ignition_system_simulator` |  |
+| `Automobile ignition system simulator/MCP3208.spin` | `Automobile_ignition_system_simulator` |  |
+| `Automobile ignition system simulator/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `Automobile ignition system simulator/Synth.spin` | `Automobile_ignition_system_simulator` |  |
+| `Automotive Fuel Injector Tester/InjectorOnOffP4Tester80MHz.spin` | `Automotive_Fuel_Injector_Tester` |  |
+| `Automotive sensors system simulator/Desktachmulti-cog.spin` | `Automotive_sensors_system_simulator` |  |
+| `Automotive sensors system simulator/MCP3208.spin` | `Automotive_sensors_system_simulator` |  |
+| `Automotive sensors system simulator/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Automotive sensors system simulator/Synth.spin` | `Automotive_sensors_system_simulator` |  |
+| `BS2 Functions/BS2_Functions.spin` | `BS2_Functions` |  |
+| `BS2 commands (simplified)/BS2_Commands.spin` | `BS2_commands_simplified` |  |
+| `BUST Non Randomness/BUST_NonRandom.spin` | `BUST_Non_Randomness` |  |
+| `BUST Non Randomness/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `BUST Non Randomness/SPIN_TrigPack.spin` | `BUST_Non_Randomness` |  |
+| `Base64 Decoder/base64.spin` | `Base64_Decoder` |  |
+| `Basic I2C Driver/Basic_I2C_Driver_1.spin` | `Basic_I2C_Driver` |  |
+| `Basic PID/PID1_1.spin` | `Basic_PID` |  |
+| `Basic Unipolar Stepper Driver Object with Limit Switches/Stepper.spin` | `Basic_Unipolar_Stepper_Driver_Object_with_Limit_Switches` |  |
+| `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/BioloidTest.spin` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` |  |
+| `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/DynAsmBus.spin` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` |  |
+| `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/FullDuplexSerial.spin` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` |  |
+| `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Numbers.spin` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` |  |
+| `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Timing.spin` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` |  |
+| `Bipolar Stepper motor driver/stepper.spin` | `Bipolar_Stepper_motor_driver` |  |
+| `Bipolar Stepper motor driver/stepper_test.spin` | `Bipolar_Stepper_motor_driver` |  |
+| `Bipolar Stepper motor driver/stepper_test_half_step.spin` | `Bipolar_Stepper_motor_driver` |  |
+| `Bit Manipulator/BitManipulator.spin` | `Bit_Manipulator` |  |
+| `Bitwise Manipulators/Bitwise Manipulators.spin` | `Bitwise_Manipulators` |  |
+| `BlueSmirf Bluetooth serial port, with Bluetooth device discovery, listing and pairing/BlueSmirf_Bluetooth_Modem.spin` | `BlueSmirf_Bluetooth_serial_port_with_Bluetooth_device_discovery_listing_and_pairing` |  |
+| `BlueSmirf Bluetooth serial port, with Bluetooth device discovery, listing and pairing/StringBuilder.spin` | `BlueSmirf_Bluetooth_serial_port_with_Bluetooth_device_discovery_listing_and_pairing` |  |
+| `BluetoothBee/BluetoothBee.spin` | `BluetoothBee` |  |
+| `BluetoothBee/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `BluetoothBee/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `BoeBotBasic/BB_FullDuplexSerial.spin` | `BoeBotBasic` |  |
+| `BoeBotBasic/BB_definitions.spin` | `BoeBotBasic` |  |
+| `BoeBotBasic/BB_i2cSpiInit.spin` | `BoeBotBasic` |  |
+| `BoeBotBasic/BB_i2cSpiLdr.spin` | `BoeBotBasic` |  |
+| `BoeBotBasic/BB_massStorage.spin` | `BoeBotBasic` |  |
+| `BoeBotBasic/BoeBotBasic.spin` | `BoeBotBasic` |  |
+| `Boot Loader/Basic_I2C_Driver.spin` | `Boot_Loader` |  |
+| `Boot Loader/fsrw.spin` | `Boot_Loader` |  |
+| `Boot Loader/sdspiFemto.spin` | `Boot_Loader` |  |
+| `Boot Loader/sdspiqasm.spin` | `Boot_Loader` |  |
+| `Brownout Detector To Save Variables to EEPROM/Brownout_Demo_-_Archive__Date_2011.10.13__Time_09.56/BrownDetect.spin` | `Brownout_Detector_To_Save_Variables_to_EEPROM__Brownout_Demo_-_Archive_Date_2011.10.13_Time_09.56` |  |
+| `Brownout Detector To Save Variables to EEPROM/Brownout_Demo_-_Archive__Date_2011.10.13__Time_09.56/LCD_16x2_8Bit.spin` | `Brownout_Detector_To_Save_Variables_to_EEPROM__Brownout_Demo_-_Archive_Date_2011.10.13_Time_09.56` |  |
+| `Brownout Detector To Save Variables to EEPROM/Brownout_Demo_-_Archive__Date_2011.10.13__Time_09.56/Propeller EEprom.spin` | `Brownout_Detector_To_Save_Variables_to_EEPROM__Brownout_Demo_-_Archive_Date_2011.10.13_Time_09.56` |  |
+| `BuildYourOwnServo/ADC0831.spin` | `BuildYourOwnServo` |  |
+| `BuildYourOwnServo/Bugs.spin` | `BuildYourOwnServo` |  |
+| `BuildYourOwnServo/Random.spin` | `BuildYourOwnServo` |  |
+| `BuildYourOwnServo/SN754410.spin` | `BuildYourOwnServo` |  |
+| `BuildYourOwnServo/SerialDisplay.spin` | `BuildYourOwnServo` |  |
+| `Button/Button.spin` | `Button` |  |
+| `Button/TV.spin` | `Button` |  |
+| `C Raycast Sample/library/libfdserial/pst.spin` | `C_Raycast_Sample__library__libfdserial` |  |
+| `CANbus Objects -- Simplified Loopback Test/CANbus Writer 1Mbps.spin` | `CANbus_Objects_--_Simplified_Loopback_Test` |  |
+| `CANbus Objects -- Simplified Loopback Test/CANbus controller 500Kbps.spin` | `CANbus_Objects_--_Simplified_Loopback_Test` |  |
+| `CANbus Objects -- Simplified Loopback Test/CANbus reader 1Mbps.spin` | `CANbus_Objects_--_Simplified_Loopback_Test` |  |
+| `CANbus Objects -- Simplified Loopback Test/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `CANbus objects/CANbus Writer 1Mbps.spin` | `CANbus_Objects_--_Simplified_Loopback_Test` | `CANbus Objects -- Simplified Loopback Test/CANbus Writer 1Mbps.spin` |
+| `CANbus objects/CANbus controller 500Kbps.spin` | `CANbus_Objects_--_Simplified_Loopback_Test` | `CANbus Objects -- Simplified Loopback Test/CANbus controller 500Kbps.spin` |
+| `CANbus objects/CANbus reader 1Mbps.spin` | `CANbus_Objects_--_Simplified_Loopback_Test` | `CANbus Objects -- Simplified Loopback Test/CANbus reader 1Mbps.spin` |
+| `CANbus objects/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `CD4067/CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41/!CD4067v0_4.spin` | `CD4067__CD4067v0_4_-_Archive_Date_2012.06.07_Time_21.41` |  |
+| `CD4067/CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41/FullDuplexSerialExt.spin` | `CD4067__CD4067v0_4_-_Archive_Date_2012.06.07_Time_21.41` |  |
+| `CD4067/CD4067v0_4_-_Archive__Date_2012.06.07__Time_21.41/TI_CD4067_0v4.spin` | `CD4067__CD4067v0_4_-_Archive_Date_2012.06.07_Time_21.41` |  |
+| `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/BASIC_FUNCTIONS.spin` | `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` |  |
+| `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/FullDuplexSerial.spin` | `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` |  |
+| `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/SEND_TEXT.spin` | `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` |  |
+| `CLib/cfloatstr.spin` | `CLib` |  |
+| `CLib/clib.spin` | `CLib` |  |
+| `CLib/cmalloc.spin` | `CLib` |  |
+| `CLib/cserial.spin` | `CLib` |  |
+| `CLib/testclib.spin` | `CLib` |  |
+| `CMUCAM Serial Data Check/CMUCAM_Serial_Check.spin` | `CMUCAM_Serial_Data_Check` |  |
+| `CMUCam Color Tracking/CMUCamera.spin` | `CMUCam_Color_Tracking` |  |
+| `CMUCamera2 Spin Object/CMUCamera2.spin` | `CMUCamera2_Spin_Object` |  |
+| `CMUcam1 Driver/CMUcamDriver.spin` | `CMUcam1_Driver` |  |
+| `CRC Model/crcmodel.spin` | `CRC_Model` |  |
+| `CRC Model/test_crc.spin` | `CRC_Model` |  |
+| `Capacitive Touch Switch/PC_Text.spin` | `Capacitive_Touch_Switch` |  |
+| `Capacitive Touch Switch/capswitch.spin` | `Capacitive_Touch_Switch` |  |
+| `Capacitive Touch Switch/capswitch_test.spin` | `Capacitive_Touch_Switch` |  |
+| `Ciphers/Graphics.spin` | `Ciphers` |  |
+| `Ciphers/Keyboard.spin` | `Ciphers` |  |
+| `Ciphers/Synth.spin` | `Ciphers` |  |
+| `Ciphers/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Ciphers/ciphers.spin` | `Ciphers` |  |
+| `Ciphers/morse_code.spin` | `Ciphers` |  |
+| `Circular Interpolation for CNC or Graphics/Int_Circle/Int_Circle.spin` | `Circular_Interpolation_for_CNC_or_Graphics__Int_Circle` |  |
+| `Circular Interpolation for CNC or Graphics/Int_Circle/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Clock/Clock.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/Clock.spin` |
+| `Coil Sensor Demo/COILREAD.spin` | `Coil_Sensor_Demo` |  |
+| `Coil Sensor Demo/Clock.spin` | `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo/Clock.spin` |
+| `Coil Sensor Demo/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Coil Sensor Demo/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Color Organ/Color_Organ/colorOrgan.spin` | `Color_Organ__Color_Organ` |  |
+| `ColorPAL/ColorPAL.spin` | `ColorPAL` |  |
+| `ColorPAL/ColorPALDemo.spin` | `ColorPAL` |  |
+| `ColorPAL/Simple_Serial.spin` | `ColorPAL` |  |
+| `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/#PS2_HIDDemo.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` |  |
+| `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` |  |
+| `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/PS2_HIDEngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` |  |
+| `Combo mouse & keyboard driver/config.spin` | `Combo_mouse_keyboard_driver` |  |
+| `Combo mouse & keyboard driver/kbm.spin` | `Combo_mouse_keyboard_driver` |  |
+| `Combo mouse & keyboard driver/kbmtest.spin` | `Combo_mouse_keyboard_driver` |  |
+| `Combo mouse & keyboard driver/pcFullDuplexSerial4FC.spin` | `Combo_mouse_keyboard_driver` |  |
+| `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/C64_4CF_VGA.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` |  |
+| `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/C64_4CF_VGADemo.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` |  |
+| `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` |  |
+| `Commodore 64 Four Color VGA Display/C64_4C_VGADemo_V1.5.0/C64_4C_VGA.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4C_VGADemo_V1.5.0` |  |
+| `Commodore 64 Four Color VGA Display/C64_4C_VGADemo_V1.5.0/C64_4C_VGADemo.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4C_VGADemo_V1.5.0` |  |
+| `Commodore 64 Four Color VGA Display/C64_4C_VGADemo_V1.5.0/Parallax Serial Terminal.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
+| `Commodore 64 Two Color VGA Display/C64_2CF_VGADemo_V2.0.0/C64_2CF_VGA.spin` | `Commodore_64_Two_Color_VGA_Display__C64_2CF_VGADemo_V2.0.0` |  |
+| `Commodore 64 Two Color VGA Display/C64_2CF_VGADemo_V2.0.0/C64_2CF_VGADemo.spin` | `Commodore_64_Two_Color_VGA_Display__C64_2CF_VGADemo_V2.0.0` |  |
+| `Commodore 64 Two Color VGA Display/C64_2CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
+| `Commodore 64 Two Color VGA Display/C64_2C_VGADemo_V1.5.0/C64_2C_VGA.spin` | `Commodore_64_Two_Color_VGA_Display__C64_2C_VGADemo_V1.5.0` |  |
+| `Commodore 64 Two Color VGA Display/C64_2C_VGADemo_V1.5.0/C64_2C_VGADemo.spin` | `Commodore_64_Two_Color_VGA_Display__C64_2C_VGADemo_V1.5.0` |  |
+| `Commodore 64 Two Color VGA Display/C64_2C_VGADemo_V1.5.0/Parallax Serial Terminal.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
+| `Commodore VIC-20 Keyboard Driver/Parallax Serial Terminal.spin` | `Commodore_64_Four_Color_VGA_Display__C64_4CF_VGADemo_V2.0.0` | `Commodore 64 Four Color VGA Display/C64_4CF_VGADemo_V2.0.0/Parallax Serial Terminal.spin` |
+| `Commodore VIC-20 Keyboard Driver/VIC20_KB.spin` | `Commodore_VIC-20_Keyboard_Driver` |  |
+| `Commodore VIC-20 Keyboard Driver/VIC20_KB_Demo.spin` | `Commodore_VIC-20_Keyboard_Driver` |  |
+| `ConfigReader/CogOS_IO(Term).spin` | `ConfigReader` |  |
+| `ConfigReader/ConfigReader.spin` | `ConfigReader` |  |
+| `ConfigReader/FullDuplexSerial.spin` | `ConfigReader` |  |
+| `ConfigReader/TestCR.spin` | `ConfigReader` |  |
+| `ConfigReader/fsrw.spin` | `ConfigReader` |  |
+| `ConfigReader/mb_rawb_spi.spin` | `ConfigReader` |  |
+| `Continuous Rotation Servo Position Reader v1.0/Continuous Rotation Servo Position Reader v1.0.spin` | `Continuous_Rotation_Servo_Position_Reader_v1.0` |  |
+| `Continuous Rotation Servo Position Reader v1.0/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Continuous Rotation Servo Position Reader v1.0/Servo32_Ramp_v2.spin` | `Continuous_Rotation_Servo_Position_Reader_v1.0` |  |
+| `Continuous Rotation Servo Position Reader v1.0/Servo32v9.spin` | `Continuous_Rotation_Servo_Position_Reader_v1.0` |  |
+| `Control of a DC motors with H-Bridge chips/MotorPwm.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` |  |
+| `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` |  |
+| `Control of a DC motors with H-Bridge chips/Simple_Numbers.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` |  |
+| `Controlerless graphic LCD driver T6A39 & T6A40/lcd_graphic_test-bst-archive-101119-112644/Font_ATARI_DEMO.spin` | `80_Column_Color_8x8_NTSC_Text_Driver__DEMO_Potato_Text_01` | `80 Column Color 8x8 NTSC Text Driver/DEMO_Potato_Text_01/Font_ATARI_DEMO.spin` |
+| `Controlerless graphic LCD driver T6A39 & T6A40/lcd_graphic_test-bst-archive-101119-112644/LCD.spin` | `Controlerless_graphic_LCD_driver_T6A39_T6A40__lcd_graphic_test-bst-archive-101119-112644` |  |
+| `Controlerless graphic LCD driver T6A39 & T6A40/lcd_graphic_test-bst-archive-101119-112644/lcd_graphic.spin` | `Controlerless_graphic_LCD_driver_T6A39_T6A40__lcd_graphic_test-bst-archive-101119-112644` |  |
+| `Controlerless graphic LCD driver T6A39 & T6A40/lcd_graphic_test-bst-archive-101119-112644/lcd_graphic_test.spin` | `Controlerless_graphic_LCD_driver_T6A39_T6A40__lcd_graphic_test-bst-archive-101119-112644` |  |
+| `Counter/CTR_-_Archive__Date_2008.02.27__Time_13.10/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Counter/CTR_-_Archive__Date_2008.02.27__Time_13.10/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `CreateOI for the iRobot Create/Clock.spin` | `CreateOI_for_the_iRobot_Create` |  |
+| `CreateOI for the iRobot Create/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `DCC Driver/DCC/DCC_Demo_Test.spin` | `DCC_Driver__DCC` |  |
+| `DCC Driver/DCC/DCC_Driver.spin` | `DCC_Driver__DCC` |  |
+| `DCF77 transmitter/Dcf77 TX.spin` | `DCF77_transmitter` |  |
+| `DCF77 transmitter/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `DCF77 transmitter/PropellerSignalGenerator.spin` | `DCF77_transmitter` |  |
+| `DCF77 transmitter/RealTimeClock.spin` | `DCF77_transmitter` |  |
+| `DHT11 & DHT22 Sensor/DHT11_Test.spin` | `DHT11_DHT22_Sensor` |  |
+| `DHT11 & DHT22 Sensor/DHTnn_Object.spin` | `DHT11_DHT22_Sensor` |  |
+| `DHT11 & DHT22 Sensor/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `DHT11 & DHT22 Sensor/FloatString.spin` | `ADXL345_accelerometer` | `ADXL345 accelerometer/FloatString.spin` |
+| `DHT11 & DHT22 Sensor/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `DHT21_Object/DHT21Object/DHT21_Demo.spin` | `DHT21_Object__DHT21Object` |  |
+| `DHT21_Object/DHT21Object/DHT21_Object.spin` | `DHT21_Object__DHT21Object` |  |
+| `DHT21_Object/DHT21Object/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `DMX-512A Receive Driver/DMX_Rx_Driver_Demo_Ver011.spin` | `DMX-512A_Receive_Driver` |  |
+| `DMX-512A Receive Driver/DMX_Rx_Driver_Ver014.spin` | `DMX-512A_Receive_Driver` |  |
+| `DMX512 basic output/DMXout.spin` | `DMX512_basic_output` |  |
+| `DS1302 timekeeping chip driver/DS1302.spin` | `DS1302_timekeeping_chip_driver` |  |
+| `DS1302 timekeeping chip driver/Simple_Numbers.spin` | `DS1302_timekeeping_chip_driver` |  |
+| `DS1302 timekeeping chip driver/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
+| `DS1302_full/DS1302_full-demo.spin` | `DS1302_full` |  |
+| `DS1302_full/DS1302_full.spin` | `DS1302_full` |  |
+| `DS1302_full/SerialMirror.spin` | `DS1302_full` |  |
+| `DS1302_full/Simple_Numbers.spin` | `DS1302_full` |  |
+| `DS1307 RTC Driver/DS1307_RTCDemo_1/#DS1307_RTCDemo.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` |  |
+| `DS1307 RTC Driver/DS1307_RTCDemo_1/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
+| `DS1307 RTC Driver/DS1307_RTCDemo_1/DS1307_RTCEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` |  |
+| `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` |  |
+| `DS1620 Thermometer/Timing.spin` | `DS1620_Thermometer` |  |
+| `DS1620/DS1620/Serial_Lcd.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
+| `DS1620/DS1620/Simple_Numbers.spin` | `DS1620__DS1620` |  |
+| `DS1620/DS1620/Timing.spin` | `DS1620__DS1620` |  |
+| `DS1620_full/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `DS1620_full/Timing.spin` | `DS1620_Thermometer` | `DS1620 Thermometer/Timing.spin` |
+| `DS1822 demo/DS1822_Temperature_sensor_demo.spin` | `DS1822_demo` |  |
+| `DS2760 Thermocouple Kit Driver/Brilldea-DS2760-Ver004.spin` | `DS2760_Thermocouple_Kit_Driver` |  |
+| `DS2760 Thermocouple Kit Driver/OneWire.spin` | `DS2760_Thermocouple_Kit_Driver` |  |
+| `DTMF decoder/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `DTMF decoder/goertzel.spin` | `DTMF_decoder` |  |
+| `DTMF/DTMF.spin` | `DTMF` |  |
+| `DTMF/DTMF_DEMO.spin` | `DTMF` |  |
+| `DTMF/Synth.spin` | `Ciphers` | `Ciphers/Synth.spin` |
+| `DX160B/DX160Bobject.spin` | `DX160B` |  |
+| `DataLoggerX4/DataLoggerX4_066.spin` | `DataLoggerX4` |  |
+| `DataLoggerX4/DataLoggerX4_069_Demo.spin` | `DataLoggerX4` |  |
+| `DataLoggerX4/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Datalogger SPI mode/DataloggerSPI.spin` | `Datalogger_SPI_mode` |  |
+| `Datalogger SPI mode/DataloggerSPI_test.spin` | `Datalogger_SPI_mode` |  |
+| `Date & Time/date_time_epoch.spin` | `Date_Time` |  |
+| `Date & Time/date_time_epoch_demo.spin` | `Date_Time` |  |
+| `Date & Time/date_time_ts.spin` | `Date_Time` |  |
+| `Date & Time/date_time_ts_demo.spin` | `Date_Time` |  |
+| `Date & Time/serial_terminal.spin` | `Date_Time` |  |
+| `Day Of The Week calculator/DayOfTheWeek.spin` | `Day_Of_The_Week_calculator` |  |
+| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_-_Archive__Date_2010.03.18__Time_12.15/Debug_1pinTV.spin` | `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_-_Archive_Date_2010.03.18_Time_12.15` |  |
+| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_-_Archive__Date_2010.03.18__Time_12.15/Debug_1pinTV_demo.spin` | `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_-_Archive_Date_2010.03.18_Time_12.15` |  |
+| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_-_Archive__Date_2010.03.18__Time_12.15/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_v1.25/Debug_1pinKBD.spin` | `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_v1.25` |  |
+| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_v1.25/Debug_1pinTV.spin` | `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_v1.25` |  |
+| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_v1.25/Debug_1pinTV_demo.spin` | `Debug_to_TV_using_1-Pin_now_incl_1PinKBD__Debug_1pinTV_demo_v1.25` |  |
+| `Debug to TV using 1-Pin (now incl 1PinKBD)/Debug_1pinTV_demo_v1.25/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `DecimalPlace/DecimalPlace.spin` | `DecimalPlace` |  |
+| `Declarative Finite State Machine Runner/SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]/FSMRunner.spin` | `Declarative_Finite_State_Machine_Runner__SodaMachine_-_Archive_Date_2015.05.06_Time_18.09` |  |
+| `Declarative Finite State Machine Runner/SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Declarative Finite State Machine Runner/SodaMachine_-_Archive__[Date_2015.05.06__Time_18.09]/SodaMachine.spin` | `Declarative_Finite_State_Machine_Runner__SodaMachine_-_Archive_Date_2015.05.06_Time_18.09` |  |
+| `Dedicated pwm generator/pwmAsm.spin` | `Dedicated_pwm_generator` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Display.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#1.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#2.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#3.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#4.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#5.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#cos.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#ewg.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#rec.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#saw.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#sin.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#tri.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Discret Fourier and Hartley Transformation/OBEX_Hartley/Hartley_Demo#zwg.spin` | `Discret_Fourier_and_Hartley_Transformation__OBEX_Hartley` |  |
+| `Display Prop Info (clockfreq, avail cogs)/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Display Prop Info (clockfreq, avail cogs)/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `Display Prop Info (clockfreq, avail cogs)/sysinfo.spin` | `Display_Prop_Info_clockfreq_avail_cogs` |  |
+| `Dongle Basic/BB_FullDuplexSerial.spin` | `Dongle_Basic` |  |
+| `Dongle Basic/BB_definitions.spin` | `Dongle_Basic` |  |
+| `Dongle Basic/BB_i2cSpiInit.spin` | `Dongle_Basic` |  |
+| `Dongle Basic/BB_i2cSpiLdr.spin` | `Dongle_Basic` |  |
+| `Dongle Basic/BB_massStorage.spin` | `Dongle_Basic` |  |
+| `Dongle Basic/DongleBasic.spin` | `Dongle_Basic` |  |
+| `Double Precision Binary to BCD Conversion Bin2BCD/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `DrawLines/VGA_512x384_Bitmap.spin` | `DrawLines` |  |
+| `Driver for AMD Am9511A Arithmetic processor (vintage 8-bit floating point coprocessor)/am9511/am9511.spin` | `Driver_for_AMD_Am9511A_Arithmetic_processor_vintage_8-bit_floating_point_coprocessor__am9511` |  |
+| `Driver for HT16K133 and 8x8 bicolor led matrix (Adafruit backpack)/Basic_I2C_Driver_1.spin` | `Driver_for_HT16K133_and_8x8_bicolor_led_matrix_Adafruit_backpack` |  |
+| `Driver for HT16K133 and 8x8 bicolor led matrix (Adafruit backpack)/HT16K33_Bicolor_8x8.spin` | `Driver_for_HT16K133_and_8x8_bicolor_led_matrix_Adafruit_backpack` |  |
+| `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` | `DropDownMenu__DropDownMenu_1.0_-_Archive_Date_2009.04.28_Time_14.55` |  |
+| `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` | `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` |
+| `Dual PWM Motor Driver/PWM2C_HBDDemo_2/#PWM2C_HBDDemo.spin` | `Dual_PWM_Motor_Driver__PWM2C_HBDDemo_2` |  |
+| `Dual PWM Motor Driver/PWM2C_HBDDemo_2/PWM2C_HBDEngine.spin` | `Dual_PWM_Motor_Driver__PWM2C_HBDDemo_2` |  |
+| `Dual PWM motor driver in 1 cog/DutyCycle.spin` | `Dual_PWM_motor_driver_in_1_cog` |  |
+| `Dual Quadrature Encoder Driver/QEDEngine.spin` | `Dual_Quadrature_Encoder_Driver` |  |
+| `Dual RC Servo Pulse Width Measurement Driver/PWM2C_SIGDemo/#PWM2C_SIGDemo.spin` | `Dual_RC_Servo_Pulse_Width_Measurement_Driver__PWM2C_SIGDemo` |  |
+| `Dual RC Servo Pulse Width Measurement Driver/PWM2C_SIGDemo/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
+| `Dual RC Servo Pulse Width Measurement Driver/PWM2C_SIGDemo/PWM2C_SIGEngine.spin` | `Dual_RC_Servo_Pulse_Width_Measurement_Driver__PWM2C_SIGDemo` |  |
+| `Dual RC Servo Pulse Width Measurement Driver/PWM2C_SIGDemo/RS232_COMEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
+| `Dual Servo Driver/PWM2C_SERDemo_2/#PWM2C_SERDemo.spin` | `Dual_Servo_Driver__PWM2C_SERDemo_2` |  |
+| `Dual Servo Driver/PWM2C_SERDemo_2/PWM2C_SEREngine.spin` | `Dual_Servo_Driver__PWM2C_SERDemo_2` |  |
+| `Dynamic Cog Loader/JDCogSerial.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/Main.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/MemoryWaster.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/x_Config.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/x_JDCogSerial.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/x_JDCogSerial_pasm.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/x_Loader.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/x_Main.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Cog Loader/x_Saver.spin` | `Dynamic_Cog_Loader` |  |
+| `Dynamic Math Lib - Nav Optimized/DynamicMathLib.spin` | `Dynamic_Math_Lib_-_Nav_Optimized` |  |
+| `EADog128L driver and spin demo/eadog/EaDog_driver.spin` | `EADog128L_driver_and_spin_demo__eadog` |  |
+| `EADog128L driver and spin demo/eadog/eadog128l_demo.spin` | `EADog128L_driver_and_spin_demo__eadog` |  |
+| `EADog128L driver and spin demo/eadogv2/EaDog_driverv2.spin` | `EADog128L_driver_and_spin_demo__eadogv2` |  |
+| `EADog128L driver and spin demo/eadogv2/eadog128l_demov2.spin` | `EADog128L_driver_and_spin_demo__eadogv2` |  |
+| `EEPROM Monitor Demo/EEPROM_Monitor.spin` | `EEPROM_Monitor_Demo` |  |
+| `EEPROM Monitor Demo/EEPROM_Monitor_Demo.spin` | `EEPROM_Monitor_Demo` |  |
+| `EEPROM Monitor Demo/Very Basic I2C.spin` | `EEPROM_Monitor_Demo` |  |
+| `ENC28J60 Ethernet PHY&MAC Chip Driver/driver_enc28j60.spin` | `ENC28J60_Ethernet_PHY_MAC_Chip_Driver` |  |
+| `ESC Motor Control Demo/ESC_Motor_Control_Demo.spin` | `ESC_Motor_Control_Demo` |  |
+| `Elliptic Curve Crypto/Clock.spin` | `AES` | `AES/Clock.spin` |
+| `Elliptic Curve Crypto/ECC-tester.spin` | `Elliptic_Curve_Crypto` |  |
+| `Elliptic Curve Crypto/ECC.spin` | `Elliptic_Curve_Crypto` |  |
+| `Elliptic Curve Crypto/Format.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
+| `Elliptic Curve Crypto/NIST-P192.spin` | `Elliptic_Curve_Crypto` |  |
+| `Elliptic Curve Crypto/NIST-P224.spin` | `Elliptic_Curve_Crypto` |  |
+| `Elliptic Curve Crypto/NIST-P256.spin` | `Elliptic_Curve_Crypto` |  |
+| `Elliptic Curve Crypto/NIST-P384.spin` | `Elliptic_Curve_Crypto` |  |
+| `Elliptic Curve Crypto/NIST-P521.spin` | `Elliptic_Curve_Crypto` |  |
+| `Elliptic Curve Crypto/SerialMirror.spin` | `AES` | `AES/SerialMirror.spin` |
+| `Emic Text-to-Speech Driver, Basic/EmicDriver.spin` | `Emic_Text-to-Speech_Driver_Basic` |  |
+| `Emic Text-to-Speech Driver, Extended/EmicDriverExtended.spin` | `Emic_Text-to-Speech_Driver_Extended` |  |
+| `Enhanced I2C/i2c.spin` | `Enhanced_I2C` |  |
+| `Enhanced Servo Controller with Acceleration/Float32.spin` | `Enhanced_Servo_Controller_with_Acceleration` |  |
+| `Enhanced Servo Controller with Acceleration/dServo.spin` | `Enhanced_Servo_Controller_with_Acceleration` |  |
+| `Enhanced Servo Controller with Acceleration/dServo_use_1_Servo_Example.spin` | `Enhanced_Servo_Controller_with_Acceleration` |  |
+| `Enhanced Servo Controller with Acceleration/dServo_use_6_Servos_Example.spin` | `Enhanced_Servo_Controller_with_Acceleration` |  |
+| `Event Driven LSA (Logic State Analyzer) ViewPort/EventLogger.spin` | `Event_Driven_LSA_Logic_State_Analyzer_ViewPort` |  |
+| `Extended Full Duplex Serial/Extended_FDSerial.spin` | `Extended_Full_Duplex_Serial` |  |
+| `F32 - Concise floating point code for the Propeller/F32_1_6.spin` | `F32_-_Concise_floating_point_code_for_the_Propeller` |  |
+| `F32 - Concise floating point code for the Propeller/F32_test.spin` | `F32_-_Concise_floating_point_code_for_the_Propeller` |  |
+| `F32 - Concise floating point code for the Propeller/FFDS1.spin` | `F32_-_Concise_floating_point_code_for_the_Propeller` |  |
+| `F32 - Concise floating point code for the Propeller/Float32A.spin` | `F32_-_Concise_floating_point_code_for_the_Propeller` |  |
+| `F32 - Concise floating point code for the Propeller/Float32Full.spin` | `F32_-_Concise_floating_point_code_for_the_Propeller` |  |
+| `F32 - Concise floating point code for the Propeller/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `F32 - Concise floating point code for the Propeller/FloatString.spin` | `ADXL345_accelerometer` | `ADXL345 accelerometer/FloatString.spin` |
+| `FAT16 routines SD Card layer - Updated/README.spin` | `FAT16_routines_SD_Card_layer_-_Updated` |  |
+| `FAT16 routines SD Card layer - Updated/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
+| `FAT16 routines SD Card layer - Updated/fsrw.spin` | `Boot_Loader` | `Boot Loader/fsrw.spin` |
+| `FAT16 routines SD Card layer - Updated/sdrw_VGA_Demo.spin` | `FAT16_routines_SD_Card_layer_-_Updated` |  |
+| `FAT16 routines SD Card layer - Updated/sdspi.spin` | `FAT16_routines_SD_Card_layer_-_Updated` |  |
+| `FAT16 routines SD Card layer - Updated/sdspiasm.spin` | `FAT16_routines_SD_Card_layer_-_Updated` |  |
+| `FAT16 routines SD Card layer - Updated/sdspifasm.spin` | `FAT16_routines_SD_Card_layer_-_Updated` |  |
+| `FAT16 routines SD Card layer - Updated/sdspiqasm.spin` | `Boot_Loader` | `Boot Loader/sdspiqasm.spin` |
+| `FAT16 routines SD Card layer - Updated/vga_1024x768_tile_driver_with_cursor.spin` | `FAT16_routines_SD_Card_layer_-_Updated` |  |
+| `FAT16 routines with secure digital card layer/fsrw.spin` | `FAT16_routines_with_secure_digital_card_layer` |  |
+| `FAT16 routines with secure digital card layer/mb_rawb_spi.spin` | `FAT16_routines_with_secure_digital_card_layer` |  |
+| `FAT16 routines with secure digital card layer/mb_small_spi.spin` | `FAT16_routines_with_secure_digital_card_layer` |  |
+| `FAT16 routines with secure digital card layer/mb_spi.spin` | `FAT16_routines_with_secure_digital_card_layer` |  |
+| `FAT16 routines with secure digital card layer/safe_spi.spin` | `FAT16_routines_with_secure_digital_card_layer` |  |
+| `FAT16 routines with secure digital card layer/sysdep_demo_ser.spin` | `FAT16_routines_with_secure_digital_card_layer` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1302 RTC/!DS1302_RTC_Setup.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1302_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1302 RTC/!DS1302_SD_Card_Profiler.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1302_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1302 RTC/DS1302_RTCEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1302_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1302 RTC/DS1302_SD-MMC_FATEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1302_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1307 RTC/!DS1307_RTC_Setup.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1307_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1307 RTC/!DS1307_SD_Card_Profiler.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1307_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1307 RTC/DS1307_RTCEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1307_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with DS1307 RTC/DS1307_SD-MMC_FATEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_DS1307_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with S35390A RTC/!S35390A_RTC_Setup.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_S35390A_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with S35390A RTC/!S35390A_SD_Card_Profiler.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_S35390A_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with S35390A RTC/S35390A_RTCEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_S35390A_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver with S35390A RTC/S35390A_SD-MMC_FATEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_with_S35390A_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver without RTC/!SD_Card_Profiler.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_without_RTC` |  |
+| `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver without RTC/SD-MMC_FATEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_without_RTC` |  |
+| `FMS Serial Joystick DEMO Driver v1.0a/FMS Serial Joystick DEMO Driver v1.0.a.spin` | `FMS_Serial_Joystick_DEMO_Driver_v1.0a` |  |
+| `FMS Serial Joystick DEMO Driver v1.0a/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `FPU Extended KF/FPU_ExtendedKF.spin` | `FPU_Extended_KF` |  |
+| `FPU Extended KF/FPU_Matrix_Driver.spin` | `FPU_Extended_KF` |  |
+| `FPU Extended KF/FullDuplexSerialPlus.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
+| `FPU Kalman Filter/FPU_KalmanFilter.spin` | `FPU_Kalman_Filter` |  |
+| `FPU Kalman Filter/FPU_Matrix_Driver.spin` | `FPU_Extended_KF` | `FPU Extended KF/FPU_Matrix_Driver.spin` |
+| `FPU Kalman Filter/FullDuplexSerialPlus.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
+| `FPU Steady State KF/FPU_Matrix_Driver.spin` | `FPU_Extended_KF` | `FPU Extended KF/FPU_Matrix_Driver.spin` |
+| `FPU Steady State KF/FPU_SteadyStateKF.spin` | `FPU_Steady_State_KF` |  |
+| `FPU Steady State KF/FullDuplexSerialPlus.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
+| `FT813 EVE2 Driver/FT813 demo.spin` | `FT813_EVE2_Driver` |  |
+| `FT813 EVE2 Driver/FT813 driver.spin` | `FT813_EVE2_Driver` |  |
+| `Fake TV (drop-in TV.spin to VGA.spin replacement)/FakeTV.spin` | `Fake_TV_drop-in_TV.spin_to_VGA.spin_replacement` |  |
+| `Fast Inter-Propeller Communication/PROP_COMM/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Fast Inter-Propeller Communication/PROP_COMM/PROP_COMM_RX.spin` | `Fast_Inter-Propeller_Communication__PROP_COMM` |  |
+| `Fast Inter-Propeller Communication/PROP_COMM/PROP_COMM_TX.spin` | `Fast_Inter-Propeller_Communication__PROP_COMM` |  |
+| `Fast Inter-Propeller Communication/PROP_COMM/prop_comm_demo.spin` | `Fast_Inter-Propeller_Communication__PROP_COMM` |  |
+| `Fixed-point math with trig functions in SPIN/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `Fixed-point math with trig functions in SPIN/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Fixed-point math with trig functions in SPIN/SPIN_TrigPack.spin` | `BUST_Non_Randomness` | `BUST Non Randomness/SPIN_TrigPack.spin` |
+| `Fixed-point math with trig functions in SPIN/SPIN_TrigPack_Demo.spin` | `Fixed-point_math_with_trig_functions_in_SPIN` |  |
+| `Float Math Extended/FME.spin` | `Float_Math_Extended` |  |
+| `Float String/FloatString.spin` | `Float_String` |  |
+| `FloatString/FloatString.spin` | `FloatString` |  |
+| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/FloatMath.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/FloatMath.spin` |
+| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/FloatString.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/FloatString.spin` |
+| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Floating Point Demo/Float_Demo_-_Archive__Date_2008.02.27__Time_13.17/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Floating Point/Float32.spin` | `Floating_Point` |  |
+| `Floating Point/Float32A.spin` | `Floating_Point` |  |
+| `Floating Point/Float32Full.spin` | `Floating_Point` |  |
+| `Format/Format.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
+| `Format/Format_test.spin` | `Format` |  |
+| `Four Character, Seven Segment 0.8'' LED/Digital tachoDriver.spin` | `Four_Character_Seven_Segment_0.8_LED` |  |
+| `Four Character, Seven Segment 0.8'' LED/FullDuplexSerial.spin` | `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` | `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/FullDuplexSerial.spin` |
+| `Frequency Meter/Frequency Meter.spin` | `Frequency_Meter` |  |
+| `Frequency Meter/HackedSingingDemoSeven.spin` | `Frequency_Meter` |  |
+| `Frequency Meter/StereoSpatializer.spin` | `Frequency_Meter` |  |
+| `Frequency Meter/VGA.spin` | `Frequency_Meter` |  |
+| `Frequency Meter/VocalTract.spin` | `Frequency_Meter` |  |
+| `Frequency Synthesis & PWM X31/FREQOUT_X31/FREQOUT_X31.spin` | `Frequency_Synthesis_PWM_X31__FREQOUT_X31` |  |
+| `Frequency Synthesis & PWM X31/FREQOUT_X31/FREQOUT_X31_demo.spin` | `Frequency_Synthesis_PWM_X31__FREQOUT_X31` |  |
+| `Frequency Synthesis & PWM X8/FREQOUT_X8_Demo_-_Archive__Date_2011.07.01__Time_11.00_1/FREQOUT_X8.spin` | `Frequency_Synthesis_PWM_X8__FREQOUT_X8_Demo_-_Archive_Date_2011.07.01_Time_11.00_1` |  |
+| `Frequency Synthesis & PWM X8/FREQOUT_X8_Demo_-_Archive__Date_2011.07.01__Time_11.00_1/FREQOUT_X8_Demo.spin` | `Frequency_Synthesis_PWM_X8__FREQOUT_X8_Demo_-_Archive_Date_2011.07.01_Time_11.00_1` |  |
+| `FrequencySynth v1.1/FrequencySynth.spin` | `FrequencySynth_v1.1` |  |
+| `FrequencySynth v1.1/Synth.spin` | `Automobile_ignition_system_simulator` | `Automobile ignition system simulator/Synth.spin` |
+| `Full Duplex Serial Port Driver/Full-Duplex_Tester_7/!Full-Duplex_Tester.spin` | `Full_Duplex_Serial_Port_Driver__Full-Duplex_Tester_7` |  |
+| `Full Duplex Serial Port Driver/Full-Duplex_Tester_7/Full-Duplex_COMEngine.spin` | `Full_Duplex_Serial_Port_Driver__Full-Duplex_Tester_7` |  |
+| `Full Duplex Serial with output flow control/FullDuplexSerial-wCTS.spin` | `Full_Duplex_Serial_with_output_flow_control` |  |
+| `Full Duplex Serial/FullDuplexSerial.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/FullDuplexSerial.spin` |
+| `FullDuplexParallel/FullDuplexParallel_1/FullDuplexParallel.spin` | `FullDuplexParallel__FullDuplexParallel_1` |  |
+| `FullDuplexParallel/FullDuplexParallel_1/FullDuplexParallelTest.spin` | `FullDuplexParallel__FullDuplexParallel_1` |  |
+| `FullDuplexSerial_rr004/FullDuplexSerial_rr004.spin` | `FullDuplexSerial_rr004` |  |
+| `GP2D02 Infrared Distance Sensor Driver/GP2D02_IDSDemo_1/#GP2D02_IDSDemo.spin` | `GP2D02_Infrared_Distance_Sensor_Driver__GP2D02_IDSDemo_1` |  |
+| `GP2D02 Infrared Distance Sensor Driver/GP2D02_IDSDemo_1/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
+| `GP2D02 Infrared Distance Sensor Driver/GP2D02_IDSDemo_1/GP2D02_IDSEngine.spin` | `GP2D02_Infrared_Distance_Sensor_Driver__GP2D02_IDSDemo_1` |  |
+| `GP2D02 Infrared Distance Sensor Driver/GP2D02_IDSDemo_1/RS232_COMEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
+| `GPIB driver/GPIB_1.00_-_Archive/GPIB 1.00.spin` | `GPIB_driver__GPIB_1.00_-_Archive` |  |
+| `GPS Float Demo/Float32A.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
+| `GPS Float Demo/Float32Full.spin` | `GPS_Float_Demo` |  |
+| `GPS Float Demo/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `GPS Float Demo/FloatString.spin` | `ADXL345_accelerometer` | `ADXL345 accelerometer/FloatString.spin` |
+| `GPS Float Demo/FullDuplexSerialExtended.spin` | `GPS_Float_Demo` |  |
+| `GPS Float Demo/FullDuplexSerialPlus.spin` | `GPS_Float_Demo` |  |
+| `GPS Float Demo/GPS_Float.spin` | `GPS_Float_Demo` |  |
+| `GPS Float Demo/GPS_Float_Demo.spin` | `GPS_Float_Demo` |  |
+| `GPS Float Demo/GPS_Str_NMEA.spin` | `GPS_Float_Demo` |  |
+| `GPS Float Lite Demo/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `GPS Float Lite Demo/FloatString.spin` | `ADXL345_accelerometer` | `ADXL345 accelerometer/FloatString.spin` |
+| `GPS Float Lite Demo/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `GPS Float Lite Demo/FullDuplexSerialPlus.spin` | `GPS_Float_Demo` | `GPS Float Demo/FullDuplexSerialPlus.spin` |
+| `GPS Float Lite Demo/GPS_Float_Lite.spin` | `GPS_Float_Lite_Demo` |  |
+| `GPS Float Lite Demo/GPS_Float_Lite_Demo.spin` | `GPS_Float_Lite_Demo` |  |
+| `GPS Float Lite Demo/GPS_Str_NMEA_Lite.spin` | `GPS_Float_Lite_Demo` |  |
+| `GPS NMEA Parser/FullDuplexSerial.spin` | `GPS_NMEA_Parser` |  |
+| `GPS NMEA Parser/GPSDriver.spin` | `GPS_NMEA_Parser` |  |
+| `GPS NMEA Parser/GPSDriver_Demo.spin` | `GPS_NMEA_Parser` |  |
+| `GPS Scrolling Map/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `GPS Scrolling Map/uOLED128GMD1.spin` | `GPS_Scrolling_Map` |  |
+| `GPS Scrolling Map/uOLED_Demo.spin` | `GPS_Scrolling_Map` |  |
+| `GPS to VGA/FullDuplexSerial_mini.spin` | `GPS_to_VGA` |  |
+| `GPS to VGA/GPS_IO_mini.spin` | `GPS_to_VGA` |  |
+| `GPS to VGA/VGA.spin` | `GPS_to_VGA` |  |
+| `GameCube Controller/GameCube_v1.2.spin` | `GameCube_Controller` |  |
+| `GameCube Controller/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
+| `GaugeObject/Graphics.spin` | `GaugeObject` |  |
+| `GaugeObject/Numbers.spin` | `Adafruit_OLED_Driver_and_Demo` | `Adafruit OLED Driver and Demo/Numbers.spin` |
+| `GaugeObject/TV.spin` | `GaugeObject` |  |
+| `General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/64K_BootEEPROM_Driver.spin` | `General_MEMS_Sensor_Model__General_Sensor_Model_-_Archive_Date_2009.07.05_Time_16.15` |  |
+| `General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/FPU_SPI_Driver.spin` | `General_MEMS_Sensor_Model__General_Sensor_Model_-_Archive_Date_2009.07.05_Time_16.15` |  |
+| `General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/General_Sensor_Model.spin` | `General_MEMS_Sensor_Model__General_Sensor_Model_-_Archive_Date_2009.07.05_Time_16.15` |  |
+| `General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/H48C_Sync_Driver.spin` | `General_MEMS_Sensor_Model__General_Sensor_Model_-_Archive_Date_2009.07.05_Time_16.15` |  |
+| `General MEMS Sensor Model/General_Sensor_Model_-_Archive__Date_2009.07.05__Time_16.15/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `Generalized WAV player/WaveExample.spin` | `Generalized_WAV_player` |  |
+| `Generalized WAV player/WavePlayerSdAccess.spin` | `Generalized_WAV_player` |  |
+| `Generalized WAV player/fsrw.spin` | `Boot_Loader` | `Boot Loader/fsrw.spin` |
+| `Generalized WAV player/sdspiqasm.spin` | `Boot_Loader` | `Boot Loader/sdspiqasm.spin` |
+| `Generalized WAV player/wav_decoder.spin` | `Generalized_WAV_player` |  |
+| `Generalized WAV player/wave_asm.spin` | `Generalized_WAV_player` |  |
+| `Generating 5Mhz clock for slave propeller chips/HowToSlavePropellerClocksAt5Mhz.spin` | `Generating_5Mhz_clock_for_slave_propeller_chips` |  |
+| `Generic I2C EEPROM Driver/I2C_ROMDemo_1/#I2C_ROMDemo.spin` | `Generic_I2C_EEPROM_Driver__I2C_ROMDemo_1` |  |
+| `Generic I2C EEPROM Driver/I2C_ROMDemo_1/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
+| `Generic I2C EEPROM Driver/I2C_ROMDemo_1/I2C_ROMEngine.spin` | `Generic_I2C_EEPROM_Driver__I2C_ROMDemo_1` |  |
+| `Generic I2C EEPROM Driver/I2C_ROMDemo_1/RS232_COMEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
+| `Graphics - Dual Guages & Indicators/_ML_Graphics_demo_v02/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Graphics - Dual Guages & Indicators/_ML_Graphics_demo_v02/Numbers.spin` | `Graphics_-_Dual_Guages_Indicators__ML_Graphics_demo_v02` |  |
+| `Graphics - Dual Guages & Indicators/_ML_Graphics_demo_v02/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` |  |
+| `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Graphics/Graphics_Demo_-_Archive__Date_2008.02.27__Time_13.04/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Graphics/Graphics_Demo_-_Archive__Date_2008.02.27__Time_13.04/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
+| `Graphics/Graphics_Demo_-_Archive__Date_2008.02.27__Time_13.04/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `H48C Tri-Axis Accelerometer DEMO/H48C Tri-Axis Accelerometer.spin` | `H48C_Tri-Axis_Accelerometer_DEMO` |  |
+| `H48C Tri-Axis Accelerometer DEMO/VGA.spin` | `4x4_Keypad_Reader_DEMO` | `4x4 Keypad Reader DEMO/VGA.spin` |
+| `H48C synchronized driver/H48C_Sync_Demo_-_Archive__Date_2009.03.16__Time_08.25/FullDuplexSerialPlus.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
+| `H48C synchronized driver/H48C_Sync_Demo_-_Archive__Date_2009.03.16__Time_08.25/H48C_Sync_Demo.spin` | `H48C_synchronized_driver__H48C_Sync_Demo_-_Archive_Date_2009.03.16_Time_08.25` |  |
+| `H48C synchronized driver/H48C_Sync_Demo_-_Archive__Date_2009.03.16__Time_08.25/H48C_Sync_Driver.spin` | `H48C_synchronized_driver__H48C_Sync_Demo_-_Archive_Date_2009.03.16_Time_08.25` |  |
+| `HB-25/CJ_HB25_014.spin` | `HB-25` |  |
+| `HC4LED Driver/hc4led_obj_test.spin` | `HC4LED_Driver` |  |
+| `HC4LED Driver/hc4led_object.spin` | `HC4LED_Driver` |  |
+| `HD44780 Driver/HD44780_DRV.spin` | `HD44780_Driver` |  |
+| `HD44780 PASM driver/BenkyLCDdriver.spin` | `HD44780_PASM_driver` |  |
+| `HD44780 PASM driver/LCD_menu.spin` | `HD44780_PASM_driver` |  |
+| `HD44780 PASM driver/LCD_small_pic.spin` | `HD44780_PASM_driver` |  |
+| `HD44780 PASM driver/LCD_test_2.spin` | `HD44780_PASM_driver` |  |
+| `HD44780 PASM driver/LCD_test_4.spin` | `HD44780_PASM_driver` |  |
+| `HD44780 PASM driver/PWM_32_v2.spin` | `HD44780_PASM_driver` |  |
+| `HD44780 PASM driver/RealRandom.spin` | `HD44780_PASM_driver` |  |
+| `HIH-6131 and LM76CHM Demo/Basic_I2C_Driver.spin` | `HIH-6131_and_LM76CHM_Demo` |  |
+| `HIH-6131 and LM76CHM Demo/FloatString.spin` | `FloatString` | `FloatString/FloatString.spin` |
+| `HIH-6131 and LM76CHM Demo/lmm_tim.spin` | `HIH-6131_and_LM76CHM_Demo` |  |
+| `HIH-6131 and LM76CHM Demo/pcFullDuplexSerial4FC.spin` | `HIH-6131_and_LM76CHM_Demo` |  |
+| `HM55B Compass Module TV and Serial DEMO/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `HM55B Compass Module TV and Serial DEMO/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` |  |
+| `HM55B Compass Module TV and Serial DEMO/HM55B Compass Calibration.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` |  |
+| `HM55B Compass Module TV and Serial DEMO/HM55B Compass Module Asm.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` |  |
+| `HM55B Compass Module TV and Serial DEMO/HM55B Compass Module_Serial Demo_V1.1.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` |  |
+| `HM55B Compass Module TV and Serial DEMO/TV.spin` | `Button` | `Button/TV.spin` |
+| `HM55B Dual Compass Driver/HM55B_Dual_Demo_-_Archive__Date_2009.04.20__Time_17.56/FullDuplexSerialPlus.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/FullDuplexSerialPlus.spin` |
+| `HM55B Dual Compass Driver/HM55B_Dual_Demo_-_Archive__Date_2009.04.20__Time_17.56/HM55B_Dual_Demo.spin` | `HM55B_Dual_Compass_Driver__HM55B_Dual_Demo_-_Archive_Date_2009.04.20_Time_17.56` |  |
+| `HM55B Dual Compass Driver/HM55B_Dual_Demo_-_Archive__Date_2009.04.20__Time_17.56/HM55B_Dual_Driver.spin` | `HM55B_Dual_Compass_Driver__HM55B_Dual_Demo_-_Archive_Date_2009.04.20_Time_17.56` |  |
+| `HMC6343 I2C Driver/Basic_I2C_Driver.spin` | `HMC6343_I2C_Driver` |  |
+| `HMC6343 I2C Driver/config.spin` | `HMC6343_I2C_Driver` |  |
+| `HMC6343 I2C Driver/pcFullDuplexSerial4FC.spin` | `HMC6343_I2C_Driver` |  |
+| `Half Duplex Serial Port Driver/Half-Duplex_Tester_6/!Half-Duplex_Tester.spin` | `Half_Duplex_Serial_Port_Driver__Half-Duplex_Tester_6` |  |
+| `Half Duplex Serial Port Driver/Half-Duplex_Tester_6/Half-Duplex_COMEngine.spin` | `Half_Duplex_Serial_Port_Driver__Half-Duplex_Tester_6` |  |
+| `Hamradio repeater logic/CW Keyer Sinus.spin` | `Hamradio_repeater_logic` |  |
+| `Hamradio repeater logic/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Hamradio repeater logic/PropellerSignalGenerator.spin` | `Hamradio_repeater_logic` |  |
+| `Hamradio repeater logic/goertzel.spin` | `Hamradio_repeater_logic` |  |
+| `Hard Disk Drive Motor (BLDC) Driver/BLDC_Project_20090215/BLDC_Controller v2/BLDC_Controller v2.spin` | `Hard_Disk_Drive_Motor_BLDC_Driver__BLDC_Project_20090215__BLDC_Controller_v2` |  |
+| `Hard Disk Drive Motor (BLDC) Driver/BLDC_Project_20090215/BLDC_Controller v2/BLDC_Driver v2.spin` | `Hard_Disk_Drive_Motor_BLDC_Driver__BLDC_Project_20090215__BLDC_Controller_v2` |  |
+| `Hard Disk Drive Motor (BLDC) Driver/BLDC_Project_20090215/BLDC_Controller v2/Conduit411.spin` | `Hard_Disk_Drive_Motor_BLDC_Driver__BLDC_Project_20090215__BLDC_Controller_v2` |  |
+| `Heap/heap.spin` | `Heap` |  |
+| `Heap/heap_test.spin` | `Heap` |  |
+| `Heartbeat/Heartbeat.spin` | `Heartbeat` |  |
+| `HopeRFTranceiverDemo/HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59/HopeRFTransceiverDemo.spin` | `HopeRFTranceiverDemo__HopeRFTransceiverDemo_-_Archive_Date_2010.04.19_Time_10.59` |  |
+| `HopeRFTranceiverDemo/HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59/MasterSlave433.spin` | `HopeRFTranceiverDemo__HopeRFTransceiverDemo_-_Archive_Date_2010.04.19_Time_10.59` |  |
+| `HopeRFTranceiverDemo/HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `HopeRFTranceiverDemo/HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59/SendRcve433.spin` | `HopeRFTranceiverDemo__HopeRFTransceiverDemo_-_Archive_Date_2010.04.19_Time_10.59` |  |
+| `HopeRFTranceiverDemo/HopeRFTransceiverDemo_-_Archive__Date_2010.04.19__Time_10.59/Simple_Serial.spin` | `HopeRFTranceiverDemo__HopeRFTransceiverDemo_-_Archive_Date_2010.04.19_Time_10.59` |  |
+| `Humidity & Temperature Sensor TI HDC10x0/Float32Full.spin` | `Humidity_Temperature_Sensor_TI_HDC10x0` |  |
+| `Humidity & Temperature Sensor TI HDC10x0/FloatString.spin` | `Humidity_Temperature_Sensor_TI_HDC10x0` |  |
+| `Humidity & Temperature Sensor TI HDC10x0/HDC00x0.spin` | `Humidity_Temperature_Sensor_TI_HDC10x0` |  |
+| `Humidity & Temperature Sensor TI HDC10x0/HDC1000Demo.spin` | `Humidity_Temperature_Sensor_TI_HDC10x0` |  |
+| `Humidity & Temperature Sensor TI HDC10x0/Parallax Serial Terminal.spin` | `Humidity_Temperature_Sensor_TI_HDC10x0` |  |
+| `Humidity & Temperature Sensor TI HDC10x0/pasm_i2c_driver.spin` | `Humidity_Temperature_Sensor_TI_HDC10x0` |  |
+| `Hx711 Weight Sensor driver/Hx711.spin` | `Hx711_Weight_Sensor_driver` |  |
+| `Hx711 Weight Sensor driver/fullDuplexSerial4port.spin` | `Hx711_Weight_Sensor_driver` |  |
+| `Hydra Morse Code Sender/LEJ_KeyboardMorseSender.spin` | `Hydra_Morse_Code_Sender` |  |
+| `Hydra Morse Code Sender/NS_sound_drv_051_22khz_16bit.spin` | `Hydra_Morse_Code_Sender` |  |
+| `Hydra Morse Code Sender/graphics_drv_010.spin` | `Atari_Fishtank__fishtank_010` | `Atari Fishtank/fishtank_010/graphics_drv_010.spin` |
+| `Hydra Morse Code Sender/keyboard_iso_010.spin` | `Hydra_Morse_Code_Sender` |  |
+| `Hydra Morse Code Sender/tv_drv_010.spin` | `Atari_Fishtank__fishtank_010` | `Atari Fishtank/fishtank_010/tv_drv_010.spin` |
+| `I2C Interface to PADS Acoustic Distance Sensor/Basic_I2C_DriverTM.spin` | `I2C_Interface_to_PADS_Acoustic_Distance_Sensor` |  |
+| `I2C LMM drivers/Basic_I2C_Driver.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/PWM_32_sv2.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/SpinLMM.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/config.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/i2clmm.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/i2cscan.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/imumathq.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/pcFullDuplexSerial4FC.spin` | `I2C_LMM_drivers` |  |
+| `I2C LMM drivers/umath.spin` | `I2C_LMM_drivers` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/BMP085 demo.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/EEPROM demo.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C Multimaster driver v2.1.6.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C PASM driver v1.8od.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C PASM driver v1.8pp.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C SPIN driver v1.4od.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C SPIN driver v1.4pp.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C SPIN driver v1.5od.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C Slave demo.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C Spin driver v1.3.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C slave v1.2.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/Altimeter demo.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/BMP085 demo.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/EEPROM demo.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C Multimaster driver v2.1.6.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` | `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C Multimaster driver v2.1.6.spin` |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C PASM driver v1.8od.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C PASM driver v1.8pp.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C SPIN driver v1.4od.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C SPIN driver v1.4pp.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C Slave demo.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C Spin driver v1.3.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive` | `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive/I2C Spin driver v1.3.spin` |
+| `I2C PASM driver, I2C SPIN driver, I2C slave driver (PASM), lots of demos/I2C_routines_-_Archive_0/I2C slave v1.2.spin` | `I2C_PASM_driver_I2C_SPIN_driver_I2C_slave_driver_PASM_lots_of_demos__I2C_routines_-_Archive_0` |  |
+| `I2CKeypad/I2CKeypad/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `I2CKeypad/I2CKeypad/i2cObject.spin` | `I2CKeypad__I2CKeypad` |  |
+| `I2CKeypad/I2CKeypad/mcp23008Object.spin` | `I2CKeypad__I2CKeypad` |  |
+| `ID/Basic_I2C_Driver.spin` | `Boot_Loader` | `Boot Loader/Basic_I2C_Driver.spin` |
+| `ID/RealRandom.spin` | `HD44780_PASM_driver` | `HD44780 PASM driver/RealRandom.spin` |
+| `ID/id.spin` | `ID` |  |
+| `IL3820 ePaper Driver/IL3820 e-paper Demo.spin` | `IL3820_ePaper_Driver` |  |
+| `IL3820 ePaper Driver/IL3820 ePaper PASM.spin` | `IL3820_ePaper_Driver` |  |
+| `IL3820 ePaper Driver/IL3820 ePaper Spin.spin` | `IL3820_ePaper_Driver` |  |
+| `ILI9320 320x240 TFT driver/tft-test-bst-archive-120814-172810/ILI9320.spin` | `ILI9320_320x240_TFT_driver__tft-test-bst-archive-120814-172810` |  |
+| `ILI9320 320x240 TFT driver/tft-test-bst-archive-120814-172810/tft-test.spin` | `ILI9320_320x240_TFT_driver__tft-test-bst-archive-120814-172810` |  |
+| `ILI9325 320x240 TFT driver/ILI9325.spin` | `ILI9325_320x240_TFT_driver` |  |
+| `ILI9325 320x240 TFT driver/tft-test-9325.spin` | `ILI9325_320x240_TFT_driver` |  |
+| `ILI9325 320x240 TFT driver/touchSPI.spin` | `ILI9325_320x240_TFT_driver` |  |
+| `ILI9341 SPI driver/ILI9341-spi.spin` | `ILI9341_SPI_driver` |  |
+| `ILI9341 SPI driver/ILI9341-test.spin` | `ILI9341_SPI_driver` |  |
+| `ILM-216 2x16 Legacy LCD/ILM-216_LCD.spin` | `ILM-216_2x16_Legacy_LCD` |  |
+| `ILM-216 2x16 Legacy LCD/ILM-216_LCD_Test.spin` | `ILM-216_2x16_Legacy_LCD` |  |
+| `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FPU_SPI_Driver.spin` | `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` |  |
+| `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FullDuplexSerialPlus.spin` | `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` |  |
+| `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/INS_Flat_Earth.spin` | `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` |  |
+| `INS Math WGS84 Earth/INS_WGS84_Earth_-_Archive__Date_2009.05.10__Time_19.05/FPU_SPI_Driver.spin` | `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` | `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FPU_SPI_Driver.spin` |
+| `INS Math WGS84 Earth/INS_WGS84_Earth_-_Archive__Date_2009.05.10__Time_19.05/FullDuplexSerialPlus.spin` | `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` | `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FullDuplexSerialPlus.spin` |
+| `INS Math WGS84 Earth/INS_WGS84_Earth_-_Archive__Date_2009.05.10__Time_19.05/INS_WGS84_Earth.spin` | `INS_Math_WGS84_Earth__INS_WGS84_Earth_-_Archive_Date_2009.05.10_Time_19.05` |  |
+| `IR Heartbeat Monitor DEMO v1/IR Heartbeat Monitor DEMO v1.spin` | `IR_Heartbeat_Monitor_DEMO_v1` |  |
+| `IR Heartbeat Monitor DEMO v1/PWM_32_v4.spin` | `IR_Heartbeat_Monitor_DEMO_v1` |  |
+| `IR Heartbeat Monitor DEMO v1/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `IR Heartbeat Monitor DEMO v1/Single Pin Sigma Delta ADC Driver v1.spin` | `IR_Heartbeat_Monitor_DEMO_v1` |  |
+| `IR Kit/ir_capture.spin` | `IR_Kit` |  |
+| `IR Kit/ir_oscope.spin` | `IR_Kit` |  |
+| `IR Kit/ir_reader_demo.spin` | `IR_Kit` |  |
+| `IR Kit/ir_reader_nec.spin` | `IR_Kit` |  |
+| `IR Kit/ir_reader_rc5.spin` | `IR_Kit` |  |
+| `IR Kit/ir_reader_sony.spin` | `IR_Kit` |  |
+| `IR Kit/ir_tx_nec.spin` | `IR_Kit` |  |
+| `IR Kit/ir_tx_nec_demo.spin` | `IR_Kit` |  |
+| `IR Kit/ir_view.spin` | `IR_Kit` |  |
+| `IR Kit/ir_view_serial.spin` | `IR_Kit` |  |
+| `IR Kit/serial_terminal.spin` | `IR_Kit` |  |
+| `IR Remote Decoder/IR.Functions DEMO_build_01_21_2011.spin` | `IR_Remote_Decoder` |  |
+| `IR Remote Decoder/IR.Functions_build_01_21_2011.spin` | `IR_Remote_Decoder` |  |
+| `IR Remote Decoder/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `IR Remote Decoder/Synth.spin` | `Automotive_sensors_system_simulator` | `Automotive sensors system simulator/Synth.spin` |
+| `IR Remote/IR_Remote.spin` | `IR_Remote` |  |
+| `IR Remote/Serial_Lcd.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
+| `IR Remote/Simple_Numbers.spin` | `DS1620__DS1620` | `DS1620/DS1620/Simple_Numbers.spin` |
+| `IR Transmit/IR_Remote.spin` | `IR_Remote` | `IR Remote/IR_Remote.spin` |
+| `IR Transmit/Serial_Lcd.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
+| `IR Transmit/Simple_Numbers.spin` | `DS1620__DS1620` | `DS1620/DS1620/Simple_Numbers.spin` |
+| `IR Transmit/Sony_Send.spin` | `IR_Transmit` |  |
+| `IR Transmit/Timing.spin` | `DS1620__DS1620` | `DS1620/DS1620/Timing.spin` |
+| `IR2101PWM/IR2101_demo-bst-archive-091016-073022/IR2101_PWM.spin` | `IR2101PWM__IR2101_demo-bst-archive-091016-073022` |  |
+| `IR2101PWM/IR2101_demo-bst-archive-091016-073022/IR2101_demo.spin` | `IR2101PWM__IR2101_demo-bst-archive-091016-073022` |  |
+| `IR2101PWM/IR2101d_demo-bst-archive-091016-073833/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `IR2101PWM/IR2101d_demo-bst-archive-091016-073833/IR2101PWMd.spin` | `IR2101PWM__IR2101d_demo-bst-archive-091016-073833` |  |
+| `IR2101PWM/IR2101d_demo-bst-archive-091016-073833/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `IR2101PWM/IR2101d_demo-bst-archive-091016-073833/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `IRPlayRecord/IRPlayRecord.spin` | `IRPlayRecord` |  |
+| `IRPlayRecord/Keyboard.spin` | `DropDownMenu__DropDownMenu_1.0_-_Archive_Date_2009.04.28_Time_14.55` | `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` |
+| `IRPlayRecord/TV.spin` | `Button` | `Button/TV.spin` |
+| `IRPlay_Record/IRPlayRecord.spin` | `IRPlay_Record` |  |
+| `IRPlay_Record/IR_Demo.spin` | `IRPlay_Record` |  |
+| `IRPlay_Record/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `IRPlay_Record/StringKeyMap.spin` | `IRPlay_Record` |  |
+| `ISP Programming ATTiny with the Propeller/ATTinyISP_012.spin` | `ISP_Programming_ATTiny_with_the_Propeller` |  |
+| `ISP Programming ATTiny with the Propeller/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Inductive Proximity Sensor/Inductive Proximity Sensor Part1.spin` | `Inductive_Proximity_Sensor` |  |
+| `Inductive Proximity Sensor/Inductive Proximity Sensor Part2.spin` | `Inductive_Proximity_Sensor` |  |
+| `Inductive Sensor Demo/ADC.spin` | `Inductive_Sensor_Demo` |  |
+| `Inductive Sensor Demo/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Inductive Sensor Demo/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `Inductive Sensor Demo/Synth.spin` | `Automobile_ignition_system_simulator` | `Automobile ignition system simulator/Synth.spin` |
+| `Inductive Sensor Demo/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Inline PAsm in Spin Demo/Inline PAsm in Spin Demo.spin` | `Inline_PAsm_in_Spin_Demo` |  |
+| `J-ADC383/J-ADC838.spin` | `J-ADC383` |  |
+| `J-ADC383/rdADC383TV.spin` | `J-ADC383` |  |
+| `JDCogSerial/JDCogSerial.spin` | `JDCogSerial` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/JET_v01.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/JET_v01_composite.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/JET_v01_rendering.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/Retronitus.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/aaedit.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/demo.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/demo_music.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN1/teststuff.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` |  |
+| `JET Engine Tile & Sprite driver/JETENGN2/Retronitus.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` | `JET Engine Tile & Sprite driver/JETENGN1/Retronitus.spin` |
+| `JET Engine Tile & Sprite driver/JETENGN2/demo_music.spin` | `JET_Engine_Tile_Sprite_driver__JETENGN1` | `JET Engine Tile & Sprite driver/JETENGN1/demo_music.spin` |
+| `JET Engine Tile & Sprite driver/JETVIEW1/JET_v01_uart.spin` | `JET_Engine_Tile_Sprite_driver__JETVIEW1` |  |
+| `JET Engine Tile & Sprite driver/JETVIEW1/JET_v01_uartslow.spin` | `JET_Engine_Tile_Sprite_driver__JETVIEW1` |  |
+| `Joy To The World/Joy_to_The_World.spin` | `Joy_To_The_World` |  |
+| `Joy To The World/StereoSpatializer.spin` | `Joy_To_The_World` |  |
+| `Joy To The World/VocalTract.spin` | `Joy_To_The_World` |  |
+| `KISS WAV Player Driver/V2-WAV/SD-MMC_FATEngine.spin` | `FAT16_32_Full_File_System_Driver__Full_File_System_Driver_3__Full_File_System_Driver_without_RTC` | `FAT16&32 Full File System Driver/Full_File_System_Driver_3/Full File System Driver without RTC/SD-MMC_FATEngine.spin` |
+| `KISS WAV Player Driver/V2-WAV/V2-WAV_DACEngine.spin` | `KISS_WAV_Player_Driver__V2-WAV` |  |
+| `KISS WAV Player Driver/V2-WAV/gun.spin` | `KISS_WAV_Player_Driver__V2-WAV` |  |
+| `KISS WAV Player Driver/V2-WAV/top.spin` | `KISS_WAV_Player_Driver__V2-WAV` |  |
+| `KISS WAV Player Driver/WAV-Player_Program/!WAV-Player_Program.spin` | `KISS_WAV_Player_Driver__WAV-Player_Program` |  |
+| `KISS WAV Player Driver/WAV-Player_Program/SD-MMC_FATEngine.spin` | `KISS_WAV_Player_Driver__WAV-Player_Program` |  |
+| `KISS WAV Player Driver/WAV-Player_Program/WAV-Player_DACEngine.spin` | `KISS_WAV_Player_Driver__WAV-Player_Program` |  |
+| `KISS WAV Recorder Driver/WAV-Recorder_Program/!WAV-Recorder_Program.spin` | `KISS_WAV_Recorder_Driver__WAV-Recorder_Program` |  |
+| `KISS WAV Recorder Driver/WAV-Recorder_Program/SD-MMC_FATEngine.spin` | `KISS_WAV_Player_Driver__WAV-Player_Program` | `KISS WAV Player Driver/WAV-Player_Program/SD-MMC_FATEngine.spin` |
+| `KISS WAV Recorder Driver/WAV-Recorder_Program/WAV-Recorder_ADCEngine.spin` | `KISS_WAV_Recorder_Driver__WAV-Recorder_Program` |  |
+| `KS0108 128x64 parallel lcd driver W character display/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
+| `KS0108 128x64 parallel lcd driver W character display/ks0108V1.3.spin` | `KS0108_128x64_parallel_lcd_driver_W_character_display` |  |
+| `Kermit EEPROM Console/CommandParser_Kdemo-bst/Basic_I2C_Driver.spin` | `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
+| `Kermit EEPROM Console/CommandParser_Kdemo-bst/CommandParser.spin` | `Kermit_EEPROM_Console__CommandParser_Kdemo-bst` |  |
+| `Kermit EEPROM Console/CommandParser_Kdemo-bst/KermitConsoleDefs.spin` | `Kermit_EEPROM_Console__CommandParser_Kdemo-bst` |  |
+| `Kermit EEPROM Console/CommandParser_Kdemo-bst/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demo-bst/Basic_I2C_Driver.spin` | `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demo-bst/KermitConsoleDefs.spin` | `Kermit_EEPROM_Console__CommandParser_Kdemo-bst` | `Kermit EEPROM Console/CommandParser_Kdemo-bst/KermitConsoleDefs.spin` |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demo-bst/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/Basic_I2C_Driver.spin` | `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/KermitConsoleDefs.spin` | `Kermit_EEPROM_Console__CommandParser_Kdemo-bst` | `Kermit EEPROM Console/CommandParser_Kdemo-bst/KermitConsoleDefs.spin` |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/SerialMonitorNarrow.spin` | `Kermit_EEPROM_Console__Kermit_EEPROM_Console_demoDB_VGA-bst` |  |
+| `Kermit EEPROM Console/Kermit_EEPROM_Console_demoDB_VGA-bst/VGA_HiRes_Text.spin` | `Kermit_EEPROM_Console__Kermit_EEPROM_Console_demoDB_VGA-bst` |  |
+| `Keyboard/Keyboard_Demo_-_Archive__Date_2008.02.27__Time_16.06/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Keyboard/Keyboard_Demo_-_Archive__Date_2008.02.27__Time_16.06/Keyboard.spin` | `Ciphers` | `Ciphers/Keyboard.spin` |
+| `Keyboard/Keyboard_Demo_-_Archive__Date_2008.02.27__Time_16.06/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Kye's Serial Object -- now more compatible/RS232_COMEngine.spinfix.spin` | `Kye_s_Serial_Object_--_now_more_compatible` |  |
+| `L298 PWM Motor Control/ILM-216_LCD.spin` | `ILM-216_2x16_Legacy_LCD` | `ILM-216 2x16 Legacy LCD/ILM-216_LCD.spin` |
+| `L298 PWM Motor Control/L298MotorPwm.spin` | `L298_PWM_Motor_Control` |  |
+| `L298 PWM Motor Control/L298SetMotor.spin` | `L298_PWM_Motor_Control` |  |
+| `L298 PWM Motor Control/Simple_Numbers.spin` | `DS1620__DS1620` | `DS1620/DS1620/Simple_Numbers.spin` |
+| `L3G4200D 3 Axis Gyro IC/L3G4200D_Example_code-mod_1.spin` | `L3G4200D_3_Axis_Gyro_IC` |  |
+| `LCD 2x16 Parallel/LCD_16x2_GG.spin` | `LCD_2x16_Parallel` |  |
+| `LCD Debug Cog/Debug_Cog_Demo_-_Archive__Date_2008.10.03__Time_13.20/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `LCD Debug Cog/Debug_Cog_Demo_-_Archive__Date_2008.10.03__Time_13.20/Simple_Serial.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Serial.spin` |
+| `LCD Driver HD44780 16x2 4 bit 8 bit DEMO/LCD_16x2_4Bit.spin` | `LCD_Driver_HD44780_16x2_4_bit_8_bit_DEMO` |  |
+| `LCD Driver HD44780 16x2 4 bit 8 bit DEMO/LCD_16x2_8Bit.spin` | `LCD_Driver_HD44780_16x2_4_bit_8_bit_DEMO` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCDBase_4bit_direct_Demo.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCDBase_4bit_direct_HD44780.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCDBase_8bit_direct_HD44780.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_16x1_SxS.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_16x1_SxS_Test.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_20x4.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_20x4_Test.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_Nx2.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/LCD_Nx2_Test.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/VFD_20x4.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD Driver for HD44780 & KS0066/LCD_Ding_Batty_1.3/VFD_20x4_Test.spin` | `LCD_Driver_for_HD44780_KS0066__LCD_Ding_Batty_1.3` |  |
+| `LCD parallel demo using the Hitachi HD44780 LCD/DemoLcd.spin` | `LCD_parallel_demo_using_the_Hitachi_HD44780_LCD` |  |
+| `LCD parallel demo using the Hitachi HD44780 LCD/LCDDEMO.spin` | `LCD_parallel_demo_using_the_Hitachi_HD44780_LCD` |  |
+| `LCD-Wintek-wd-c2401p/DEMO-LCD-wintek-wd-c2401p-complete.spin` | `LCD-Wintek-wd-c2401p` |  |
+| `LCD-Wintek-wd-c2401p/LCD-wintek-wd-c2401p-complete.spin` | `LCD-Wintek-wd-c2401p` |  |
+| `LCD-Wintek-wd-c2401p/LCD-wintek-wd-c2401p.spin` | `LCD-Wintek-wd-c2401p` |  |
+| `LED Charlieplexer for 2 to 28 pins/CharlieplexerDemo.spin` | `LED_Charlieplexer_for_2_to_28_pins` |  |
+| `LED Charlieplexer for 2 to 28 pins/charlieplexer.spin` | `LED_Charlieplexer_for_2_to_28_pins` |  |
+| `LED Driver/E555_LEDDemo_1/#E555_LEDDemo.spin` | `LED_Driver__E555_LEDDemo_1` |  |
+| `LED Driver/E555_LEDDemo_1/E555_LEDEngine.spin` | `LED_Driver__E555_LEDDemo_1` |  |
+| `LED Painter Driver/Brilldea-LED_Painter-Driver-Ver008.spin` | `LED_Painter_Driver` |  |
+| `LED-Counter_V2/LED-Counter_V2.spin` | `LED-Counter_V2` |  |
+| `LED-Counter_V2/Timing.spin` | `LED-Counter_V2` |  |
+| `LED_Blink_VGA_02.spin/LED_Blink_VGA_02_-_Archive__Date_2011.07.16__Time_14.32/LED_Blink_VGA_02.spin` | `LED_Blink_VGA_02.spin__LED_Blink_VGA_02_-_Archive_Date_2011.07.16_Time_14.32` |  |
+| `LED_Blink_VGA_02.spin/LED_Blink_VGA_02_-_Archive__Date_2011.07.16__Time_14.32/vga_Drive.spin` | `LED_Blink_VGA_02.spin__LED_Blink_VGA_02_-_Archive_Date_2011.07.16_Time_14.32` |  |
+| `LM9033A 128x96 Graphics LCD driver/Brilldea-LM9033A Driver-Ver002.spin` | `LM9033A_128x96_Graphics_LCD_driver` |  |
+| `LM9033A 128x96 Graphics LCD driver/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
+| `LPD8806/LED_Strip_Demo_01_-_Archive__Date_2012.08.01__Time_17.00/LED_Strip_Demo_01.spin` | `LPD8806__LED_Strip_Demo_01_-_Archive_Date_2012.08.01_Time_17.00` |  |
+| `LPD8806/LED_Strip_Demo_01_-_Archive__Date_2012.08.01__Time_17.00/LPD8806_20120731.spin` | `LPD8806__LED_Strip_Demo_01_-_Archive_Date_2012.08.01_Time_17.00` |  |
+| `LR3DriverDemo (1)/LR3DriverDemo_1.spin` | `LR3DriverDemo_1` |  |
+| `LRFCam (LRF + Game Boy Printer)/LRFCam_OVM7690_1.0/Synth.spin` | `Automotive_sensors_system_simulator` | `Automotive sensors system simulator/Synth.spin` |
+| `Light Dimmer & Triac Driver/Clock_Simulator.spin` | `Light_Dimmer_Triac_Driver` |  |
+| `Light Dimmer & Triac Driver/LCD_16x2_4Bit.spin` | `Light_Dimmer_Triac_Driver` |  |
+| `Linear Converter/LinearConverter.spin` | `Linear_Converter` |  |
+| `Linear Interpolation for CNC or Graphics/Int_Line/Int_Line.spin` | `Linear_Interpolation_for_CNC_or_Graphics__Int_Line` |  |
+| `Linear Interpolation for CNC or Graphics/Int_Line/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Lis302DL & LIS3LV02DQ I2C driver/Basic_I2C_Driver.spin` | `Lis302DL_LIS3LV02DQ_I2C_driver` |  |
+| `Lis302DL & LIS3LV02DQ I2C driver/config.spin` | `Lis302DL_LIS3LV02DQ_I2C_driver` |  |
+| `Lis302DL & LIS3LV02DQ I2C driver/pcFullDuplexSerial4FC.spin` | `HMC6343_I2C_Driver` | `HMC6343 I2C Driver/pcFullDuplexSerial4FC.spin` |
+| `Lock-Bit Demo/simple_multicore_demo3d.spin` | `Lock-Bit_Demo` |  |
+| `Logitech Extreme 3D Pro Driver/Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Logitech Extreme 3D Pro Driver/Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/Logitech_3D_Pro_Demo_2.spin` | `Logitech_Extreme_3D_Pro_Driver__Logitech_3D_Pro_Demo_2_-_Archive_Date_2013.07.31_Time_00.42` |  |
+| `Logitech Extreme 3D Pro Driver/Logitech_3D_Pro_Demo_2_-_Archive__[Date_2013.07.31__Time_00.42]/MCP3208_fast_ADC.spin` | `Logitech_Extreme_3D_Pro_Driver__Logitech_3D_Pro_Demo_2_-_Archive_Date_2013.07.31_Time_00.42` |  |
+| `Low Cost 2.4GHz Spectrum Analyzer/CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/CYWM6935_Spec_An.spin` | `Low_Cost_2.4GHz_Spectrum_Analyzer__CYWM6935_Spec_An_-_Archive_Date_2009.08.04_Time_03.06` |  |
+| `Low Cost 2.4GHz Spectrum Analyzer/CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/SPI_Asm.spin` | `ADS1220_ADC_from_Texas_Instruments` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
+| `Low Cost 2.4GHz Spectrum Analyzer/CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/VGA.graphics.spin` | `Low_Cost_2.4GHz_Spectrum_Analyzer__CYWM6935_Spec_An_-_Archive_Date_2009.08.04_Time_03.06` |  |
+| `Low Cost 2.4GHz Spectrum Analyzer/CYWM6935_Spec_An_-_Archive__Date_2009.08.04__Time_03.06/VGA_512x384_Bitmap.spin` | `DrawLines` | `DrawLines/VGA_512x384_Bitmap.spin` |
+| `MA3-P12 Absolute Magnetic Encoder Driver/MA3P12_Absolute_Encoder.spin` | `MA3-P12_Absolute_Magnetic_Encoder_Driver` |  |
+| `MAX1202/BS2_Functions.spin` | `MAX1202` |  |
+| `MAX1202/Timing.spin` | `MAX1202` |  |
+| `MAX1270 8ch 12b ADC testprogram/BS2_Functions a.spin` | `MAX1270_8ch_12b_ADC_testprogram` |  |
+| `MAX1270 8ch 12b ADC testprogram/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `MAX1270 8ch 12b ADC testprogram/Timing.spin` | `MAX1270_8ch_12b_ADC_testprogram` |  |
+| `MAX451/max451.spin` | `MAX451` |  |
+| `MAX536/max536.spin` | `MAX536` |  |
+| `MAX6675 K ThermoCouple/Run As Object In Cog 0/MAX6675_K_ThermoCouple.spin` | `MAX6675_K_ThermoCouple__Run_As_Object_In_Cog_0` |  |
+| `MAX6675 K ThermoCouple/Run As Object In Cog 0/Mirror_TV.spin` | `MAX6675_K_ThermoCouple__Run_As_Object_In_Cog_0` |  |
+| `MAX6675 K ThermoCouple/Run As Object In Cog 0/Mirror_TV_Text.spin` | `MAX6675_K_ThermoCouple__Run_As_Object_In_Cog_0` |  |
+| `MAX6675 K ThermoCouple/Run in sep Cog/MAX6675_K_ThermoCouple_Cog.spin` | `MAX6675_K_ThermoCouple__Run_in_sep_Cog` |  |
+| `MAX6675 K ThermoCouple/Run in sep Cog/Mirror_TV.spin` | `MAX6675_K_ThermoCouple__Run_As_Object_In_Cog_0` | `MAX6675 K ThermoCouple/Run As Object In Cog 0/Mirror_TV.spin` |
+| `MAX6675 K ThermoCouple/Run in sep Cog/Mirror_TV_Text.spin` | `MAX6675_K_ThermoCouple__Run_As_Object_In_Cog_0` | `MAX6675 K ThermoCouple/Run As Object In Cog 0/Mirror_TV_Text.spin` |
+| `MAX6956/MAX6956Obj.spin` | `MAX6956` |  |
+| `MAX6956/i2cObject.spin` | `I2CKeypad__I2CKeypad` | `I2CKeypad/I2CKeypad/i2cObject.spin` |
+| `MAX6956/i2cTest.spin` | `MAX6956` |  |
+| `MAX6956/tv.spin` | `MAX6956` |  |
+| `MAX6956/tv_text.spin` | `MAX6956` |  |
+| `MC33926 Demonstration/dc_motor_03.spin` | `MC33926_Demonstration` |  |
+| `MCP23017Driver/MCP23017Driver.spin` | `MCP23017Driver` |  |
+| `MCP23017Driver/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `MCP23017Driver/i2cDriver.spin` | `MCP23017Driver` |  |
+| `MCP2515 CANbus controller driver/MCP2515_driver.spin` | `MCP2515_CANbus_controller_driver` |  |
+| `MCP3008 Driver/MCP3008.spin` | `MCP3008_Driver` |  |
+| `MCP3201 Modular ADC system/acq_module.spin` | `MCP3201_Modular_ADC_system` |  |
+| `MCP3201 Modular ADC system/adc_master.spin` | `MCP3201_Modular_ADC_system` |  |
+| `MCP3201 Modular ADC system/clockgen.spin` | `MCP3201_Modular_ADC_system` |  |
+| `MCP3202 Reader in SPIN/LCDRoutines4.spin` | `MCP3202_Reader_in_SPIN` |  |
+| `MCP3202 Reader in SPIN/MCP3202Read1.spin` | `MCP3202_Reader_in_SPIN` |  |
+| `MCP3208 12-bit, 8-channel ADC/MCP3208.spin` | `Automobile_ignition_system_simulator` | `Automobile ignition system simulator/MCP3208.spin` |
+| `MCP3208 Demo/MCP3208_DEMO_-_Archive__Date_2011.03.11__Time_16.58_1/MCP3208.spin` | `Automobile_ignition_system_simulator` | `Automobile ignition system simulator/MCP3208.spin` |
+| `MCP3208 Demo/MCP3208_DEMO_-_Archive__Date_2011.03.11__Time_16.58_1/MCP3208_DEMO.spin` | `MCP3208_Demo__MCP3208_DEMO_-_Archive_Date_2011.03.11_Time_16.58_1` |  |
+| `MCP3208 Demo/MCP3208_DEMO_-_Archive__Date_2011.03.11__Time_16.58_1/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `MCP3208 fast ADC 12 bit 24 chnl Multi-Chip/MCP3208_fast_multi.spin` | `MCP3208_fast_ADC_12_bit_24_chnl_Multi-Chip` |  |
+| `MCP3208 fast ADC 12 bit 8 channel/MCP3208_fast.spin` | `MCP3208_fast_ADC_12_bit_8_channel` |  |
+| `MCP41HV51 proof of concept spin program/mcp41HV51_poc_0.spin` | `MCP41HV51_proof_of_concept_spin_program` |  |
+| `MCP4922 - 2 channel, 12-bit DAC/MCP4922 Demo.spin` | `MCP4922_-_2_channel_12-bit_DAC` |  |
+| `MCP4922 - 2 channel, 12-bit DAC/MCP4922.spin` | `MCP4922_-_2_channel_12-bit_DAC` |  |
+| `MD5 Hash (Spin)/MD5.spin` | `MD5_Hash_Spin` |  |
+| `MG1101 gyroscope Object/MG1101Object1_0a/Basic_I2C_Driver.spin` | `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
+| `MG1101 gyroscope Object/MG1101Object1_0a/Simple_Numbers.spin` | `DS1302_timekeeping_chip_driver` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
+| `MG1101 gyroscope Object/MG1101Object1_0a/pcFullDuplexSerial.spin` | `MG1101_gyroscope_Object__MG1101Object1_0a` |  |
+| `MIDI_In/MidiIn_object/MidiIn.spin` | `MIDI_In__MidiIn_object` |  |
+| `MLX90614 sensor/MLX90614Object.spin` | `MLX90614_sensor` |  |
+| `MLX90614 sensor/config.spin` | `MLX90614_sensor` |  |
+| `MLX90614 sensor/i2cscan.spin` | `MLX90614_sensor` |  |
+| `MLX90614 sensor/pcFullDuplexSerial4FC.spin` | `MLX90614_sensor` |  |
+| `MLX90614 sensor/ppdb_ledds.spin` | `MLX90614_sensor` |  |
+| `MLX90614_simple/MLX90614_simple.spin` | `MLX90614_simple` |  |
+| `MLX90614_simple/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `MMA7455 and PLX-DAQ/Auxiliary_Files/Extended_FDSerial.spin` | `MMA7455_and_PLX-DAQ__Auxiliary_Files` |  |
+| `MMA7455 and PLX-DAQ/Auxiliary_Files/MMA7455L_SPI_v2.spin` | `MMA7455_and_PLX-DAQ__Auxiliary_Files` |  |
+| `MMA7455 and PLX-DAQ/Auxiliary_Files/PLX-DAQ.spin` | `MMA7455_and_PLX-DAQ__Auxiliary_Files` |  |
+| `MMA7455 and PLX-DAQ/MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/Extended_FDSerial.spin` | `MMA7455_and_PLX-DAQ__MMA7455_GCD_EXP_-_Archive_Date_2012.01.21_Time_18.11` |  |
+| `MMA7455 and PLX-DAQ/MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/FullDuplexSerial.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/FullDuplexSerial.spin` |
+| `MMA7455 and PLX-DAQ/MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/MMA7455L_SPI_v2.spin` | `MMA7455_and_PLX-DAQ__MMA7455_GCD_EXP_-_Archive_Date_2012.01.21_Time_18.11` |  |
+| `MMA7455 and PLX-DAQ/MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/MMA7455_GCD_EXP.spin` | `MMA7455_and_PLX-DAQ__MMA7455_GCD_EXP_-_Archive_Date_2012.01.21_Time_18.11` |  |
+| `MMA7455 and PLX-DAQ/MMA7455_GCD_EXP_-_Archive__Date_2012.01.21__Time_18.11/PLX-DAQ.spin` | `MMA7455_and_PLX-DAQ__MMA7455_GCD_EXP_-_Archive_Date_2012.01.21_Time_18.11` |  |
+| `MMBE/MMBE.spin` | `MMBE` |  |
+| `MPC_Roll_Demo.spin/FullDuplexSerialPlus.spin` | `MPC_Roll_Demo.spin` |  |
+| `MPC_Roll_Demo.spin/MPC_Roll_Demo1.4.2.spin` | `MPC_Roll_Demo.spin` |  |
+| `MPL115A1 SPI Interface/MPL115A1.spin` | `MPL115A1_SPI_Interface` |  |
+| `MPL115A1 SPI Interface/Timing_1.spin` | `MPL115A1_SPI_Interface` |  |
+| `MPU-6050 Complementary Filter Demo/cFilter/cFilter/Complementary Filter Demo.spin` | `MPU-6050_Complementary_Filter_Demo__cFilter__cFilter` |  |
+| `MPU-6050 Complementary Filter Demo/cFilter/cFilter/FloatMath.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/FloatMath.spin` |
+| `MPU-6050 Complementary Filter Demo/cFilter/cFilter/FloatString.spin` | `MPU-6050_Complementary_Filter_Demo__cFilter__cFilter` |  |
+| `MPU-6050 Complementary Filter Demo/cFilter/cFilter/FullDuplexSerial.spin` | `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` | `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/FullDuplexSerial.spin` |
+| `MPU-6050 Complementary Filter Demo/cFilter/cFilter/MPU-6050.spin` | `MPU-6050_Complementary_Filter_Demo__cFilter__cFilter` |  |
+| `MPU-9150 Driver (Spin)/FME.spin` | `Float_Math_Extended` | `Float Math Extended/FME.spin` |
+| `MPU-9150 Driver (Spin)/FloatMath.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/FloatMath.spin` |
+| `MPU-9150 Driver (Spin)/FloatString.spin` | `MPU-6050_Complementary_Filter_Demo__cFilter__cFilter` | `MPU-6050 Complementary Filter Demo/cFilter/cFilter/FloatString.spin` |
+| `MPU-9150 Driver (Spin)/FullDuplexSerial.spin` | `CELL_PHONE_SIM900_CONNECTED_TO_PROPELLER_VERSION_1.0` | `CELL PHONE (SIM900) CONNECTED TO PROPELLER, VERSION 1.0/FullDuplexSerial.spin` |
+| `MPU-9150 Driver/MPU.spin` | `MPU-9150_Driver` |  |
+| `MPU-9150 drivers/MPU-9150_PASM_demo_-_Archive/FullDuplexSerial.spin` | `MPU-9150_drivers__MPU-9150_PASM_demo_-_Archive` |  |
+| `MPU-9150 drivers/MPU-9150_PASM_demo_-_Archive/MPU-9150 PASM demo.spin` | `MPU-9150_drivers__MPU-9150_PASM_demo_-_Archive` |  |
+| `MPU-9150 drivers/MPU-9150_PASM_demo_-_Archive/MPU-9150 PASM driver.spin` | `MPU-9150_drivers__MPU-9150_PASM_demo_-_Archive` |  |
+| `MPU-9150 drivers/Shared_I2C_MPU-9150_demo_-_Archive/FullDuplexSerial.spin` | `MPU-9150_drivers__MPU-9150_PASM_demo_-_Archive` | `MPU-9150 drivers/MPU-9150_PASM_demo_-_Archive/FullDuplexSerial.spin` |
+| `MPU-9150 drivers/Shared_I2C_MPU-9150_demo_-_Archive/I2C PASM driver v1.6.spin` | `MPU-9150_drivers__Shared_I2C_MPU-9150_demo_-_Archive` |  |
+| `MPU-9150 drivers/Shared_I2C_MPU-9150_demo_-_Archive/I2C Spin driver v1.3.spin` | `MPU-9150_drivers__Shared_I2C_MPU-9150_demo_-_Archive` |  |
+| `MPU-9150 drivers/Shared_I2C_MPU-9150_demo_-_Archive/MPU-9150 demo.spin` | `MPU-9150_drivers__Shared_I2C_MPU-9150_demo_-_Archive` |  |
+| `MS5534/MS5534.spin` | `MS5534` |  |
+| `MSF Decoder - Time Signal/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `MSF Decoder - Time Signal/Simple_Serial.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
+| `MT8880 DTMF Transceiver/MT8880/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `MT8880 DTMF Transceiver/MT8880/MT8880.spin` | `MT8880_DTMF_Transceiver__MT8880` |  |
+| `MT8880 DTMF Transceiver/MT8880/MT8880_Demo.spin` | `MT8880_DTMF_Transceiver__MT8880` |  |
+| `Magic IR/magic_ir_010/Synth.spin` | `Automotive_sensors_system_simulator` | `Automotive sensors system simulator/Synth.spin` |
+| `Magic IR/magic_ir_010/magic_ir_demo.spin` | `Magic_IR__magic_ir_010` |  |
+| `Magic IR/magic_ir_010/magicir_010.spin` | `Magic_IR__magic_ir_010` |  |
+| `Magnetic encoder, RLS AM256L (and similar)/magenc/PC_Text.spin` | `Magnetic_encoder_RLS_AM256L_and_similar__magenc` |  |
+| `Magnetic encoder, RLS AM256L (and similar)/magenc/magencoder.spin` | `Magnetic_encoder_RLS_AM256L_and_similar__magenc` |  |
+| `Magnetic encoder, RLS AM256L (and similar)/magenc/magencoder_demo.spin` | `Magnetic_encoder_RLS_AM256L_and_similar__magenc` |  |
+| `Maidenhead with Distance and Bearing/CharHelp.spin` | `Maidenhead_with_Distance_and_Bearing` |  |
+| `Maidenhead with Distance and Bearing/Float32A.spin` | `Maidenhead_with_Distance_and_Bearing` |  |
+| `Maidenhead with Distance and Bearing/Float32Full.spin` | `Maidenhead_with_Distance_and_Bearing` |  |
+| `Maidenhead with Distance and Bearing/FloatMath.spin` | `Maidenhead_with_Distance_and_Bearing` |  |
+| `Maidenhead with Distance and Bearing/FloatString.spin` | `Maidenhead_with_Distance_and_Bearing` |  |
+| `Maidenhead with Distance and Bearing/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `Maidenhead with Distance and Bearing/Maidenhead_1_08.spin` | `Maidenhead_with_Distance_and_Bearing` |  |
+| `Maidenhead with Distance and Bearing/Numbers.spin` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` | `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Numbers.spin` |
+| `Maidenhead with Distance and Bearing/Test_Maidenhead.spin` | `Maidenhead_with_Distance_and_Bearing` |  |
+| `Max7219 8x8 Column-oriented Stick with scrolling/Max7219_8x8_ColumnWise.spin` | `Max7219_8x8_Column-oriented_Stick_with_scrolling` |  |
+| `MaxSonar/MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `MaxSonar/MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/MaxSonar.spin` | `MaxSonar__MaxSonar_-_Archive_Date_2008.05.26_Time_00.33` |  |
+| `MaxSonar/MaxSonar_-_Archive__Date_2008.05.26__Time_00.33/MaxSonar_Demo.spin` | `MaxSonar__MaxSonar_-_Archive_Date_2008.05.26_Time_00.33` |  |
+| `Maxbotix MB1000 simple serial/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Maxbotix MB1000 simple serial/Simple_Serial.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
+| `Maxim 1 wire CRC 8/crc8_maxim.spin` | `Maxim_1_wire_CRC_8` |  |
+| `Medium Frequency R2R Sine Wave Generator 1.25 Mhz/Medium_Frequency_R2R_Sine_Wave_Generator_1.25_Mhz_v01.spin` | `Medium_Frequency_R2R_Sine_Wave_Generator_1.25_Mhz` |  |
+| `Memkey Driver/memkey.spin` | `Memkey_Driver` |  |
+| `Memory Dumper/dumptest.spin` | `Memory_Dumper` |  |
+| `Memory Dumper/memdumper.spin` | `Memory_Dumper` |  |
+| `Memory Stick Datalogger/Paul_USBDemo1_1/Paul_StandardLibrary.spin` | `Memory_Stick_Datalogger__Paul_USBDemo1_1` |  |
+| `Memory Stick Datalogger/Paul_USBDemo1_1/Paul_USBDemo1_1/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `Memory Stick Datalogger/Paul_USBDemo1_1/Paul_USBDemo1_1/Paul_USBDemo.spin` | `Memory_Stick_Datalogger__Paul_USBDemo1_1__Paul_USBDemo1_1` |  |
+| `Memory Stick Datalogger/Paul_USBDemo1_1/Paul_USBDemo1_1/Paul_USBdrive.spin` | `Memory_Stick_Datalogger__Paul_USBDemo1_1__Paul_USBDemo1_1` |  |
+| `Memory Stick Datalogger/USBDataLogger/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `Memory Stick Datalogger/USBDataLogger/LCD_ezDisplay.spin` | `Memory_Stick_Datalogger__USBDataLogger` |  |
+| `Memory Stick Datalogger/USBDataLogger/USBdrive.spin` | `Memory_Stick_Datalogger__USBDataLogger` |  |
+| `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/Basic_I2C_Driver.spin` | `Memory_Storage_Management_Lightweight__MemoryStorageManagement1_3_4-lightweight` |  |
+| `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/pasm_i2c_driver.spin` | `Memory_Storage_Management_Lightweight__MemoryStorageManagement1_3_4-lightweight` |  |
+| `Memory Storage Management/MemoryStorageManagement2_0_2/Basic_I2C_Driver.spin` | `Memory_Storage_Management_Lightweight__MemoryStorageManagement1_3_4-lightweight` | `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/Basic_I2C_Driver.spin` |
+| `Memory Storage Management/MemoryStorageManagement2_0_2/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Memory Storage Management/MemoryStorageManagement2_0_2/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `Memory Storage Management/MemoryStorageManagement2_0_2/pasm_i2c_driver.spin` | `Memory_Storage_Management_Lightweight__MemoryStorageManagement1_3_4-lightweight` | `Memory Storage Management Lightweight/MemoryStorageManagement1_3_4-lightweight/pasm_i2c_driver.spin` |
+| `Memsic 2125 Accelerometer DEMO - Serial Version/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Memsic 2125 Accelerometer DEMO - Serial Version/Memsic2125_v1.2.spin` | `Memsic_2125_Accelerometer_DEMO_-_Serial_Version` |  |
+| `Memsic 2125 Accelerometer DEMO - Serial Version/Serial_Demo.spin` | `Memsic_2125_Accelerometer_DEMO_-_Serial_Version` |  |
+| `Memsic 2125 Accelerometer DEMO - TV Graphics/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
+| `Memsic 2125 Accelerometer DEMO - TV Graphics/Memsic2125_v1.2.spin` | `Memsic_2125_Accelerometer_DEMO_-_Serial_Version` | `Memsic 2125 Accelerometer DEMO - Serial Version/Memsic2125_v1.2.spin` |
+| `Memsic 2125 Accelerometer DEMO - TV Graphics/TV.spin` | `Button` | `Button/TV.spin` |
+| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Demo - Archive  [Date 2007.12.21  Time 10.31]/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Demo - Archive  [Date 2007.12.21  Time 10.31]/MXD2125.spin` | `Memsic_MXD2125_Accelerometer_Demo__Accelerometer_Demo_Code__MXD2125_Demo_-_Archive_Date_2007.12.21_Time_10.31` |  |
+| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Demo - Archive  [Date 2007.12.21  Time 10.31]/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Simple Demo - Archive  [Date 2007.12.21  Time 10.33]/MXD2125 Simple.spin` | `Memsic_MXD2125_Accelerometer_Demo__Accelerometer_Demo_Code__MXD2125_Simple_Demo_-_Archive_Date_2007.12.21_Time_10.33` |  |
+| `Memsic MXD2125 Accelerometer Demo/Accelerometer_Demo_Code/MXD2125 Simple Demo - Archive  [Date 2007.12.21  Time 10.33]/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Micro_SD_Card/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Micro_SD_Card/SD_Card_Micro_01.spin` | `Micro_SD_Card` |  |
+| `Micro_SD_Card/fsrw.spin` | `Micro_SD_Card` |  |
+| `Micro_SD_Card/safe_spi.spin` | `Micro_SD_Card` |  |
+| `Microchip 3202-B 2-channel 12-bit ADC/FullDuplexSerialPlus.spin` | `Microchip_3202-B_2-channel_12-bit_ADC` |  |
+| `Microchip 3202-B 2-channel 12-bit ADC/MCP3202.spin` | `Microchip_3202-B_2-channel_12-bit_ADC` |  |
+| `Microchip 3202-B 2-channel 12-bit ADC/MCP3202_Demo.spin` | `Microchip_3202-B_2-channel_12-bit_ADC` |  |
+| `Microchip 3202-B 2-channel 12-bit ADC/MCP3202_Demo1LED.spin` | `Microchip_3202-B_2-channel_12-bit_ADC` |  |
+| `Microchip 3202-B 2-channel 12-bit ADC/MCP3202_Demo2LED.spin` | `Microchip_3202-B_2-channel_12-bit_ADC` |  |
+| `Microphone to Headphones/microphone_to_headphones.spin` | `Microphone_to_Headphones` |  |
+| `Microphone to VGA/microphone_to_vga_-_Archive__Date_2008.02.27__Time_13.36/VGA_512x384_Bitmap.spin` | `Microphone_to_VGA__microphone_to_vga_-_Archive_Date_2008.02.27_Time_13.36` |  |
+| `Modbus RTU Master/modbusmaster.spin` | `Modbus_RTU_Master` |  |
+| `Modbus RTU Master/pcFullDuplexSerial4FC512.spin` | `Modbus_RTU_Master` |  |
+| `Modbus RTU/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `Modbus RTU/Modbus_PAC.spin` | `Modbus_RTU` |  |
+| `Modbus RTU/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Modem, Bell 202/FullDuplexSerial.spin` | `ConfigReader` | `ConfigReader/FullDuplexSerial.spin` |
+| `Modem, Bell 202/Simple_Numbers.spin` | `Modem_Bell_202` |  |
+| `Modem, Bell 202/bell202_modem.spin` | `Modem_Bell_202` |  |
+| `Modem, Bell 202/modem_monitor_xmt_side.spin` | `Modem_Bell_202` |  |
+| `Modem, Bell 202/umath.spin` | `I2C_LMM_drivers` | `I2C LMM drivers/umath.spin` |
+| `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/Numbers.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Numbers.spin` |
+| `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/VGA_HiRes_Text.spin` | `MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12` |  |
+| `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/additional demos/HexDisplayFunctions_test.spin` | `MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12__additional_demos` |  |
+| `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/additional demos/MonVarsVGA_demo.spin` | `MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12__additional_demos` |  |
+| `MonVarsVGA/VGA_HiResTerminal_Demo_-_Archive__Date_2008.12.29__Time_03.50/Numbers.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Numbers.spin` |
+| `MonVarsVGA/VGA_HiResTerminal_Demo_-_Archive__Date_2008.12.29__Time_03.50/VGA_HiRes_Text.spin` | `MonVarsVGA__HexDisplayFunctions_SequentialDemo_-_Archive_Date_2008.12.29_Time_02.12` | `MonVarsVGA/HexDisplayFunctions_SequentialDemo_-_Archive__Date_2008.12.29__Time_02.12/VGA_HiRes_Text.spin` |
+| `Monitor/Monitor_Demo_-_Archive__Date_2008.02.27__Time_13.40/Monitor.spin` | `Monitor__Monitor_Demo_-_Archive_Date_2008.02.27_Time_13.40` |  |
+| `Monitor/Monitor_Demo_-_Archive__Date_2008.02.27__Time_13.40/Monitor_Demo.spin` | `Monitor__Monitor_Demo_-_Archive_Date_2008.02.27_Time_13.40` |  |
+| `Morse Code Demo SOS/morse_code_demo_SOS.spin` | `Morse_Code_Demo_SOS` |  |
+| `Morse Code V1.2/Keyboard.spin` | `Ciphers` | `Ciphers/Keyboard.spin` |
+| `Morse Code V1.2/Synth.spin` | `Ciphers` | `Ciphers/Synth.spin` |
+| `Morse Code V1.2/morse_code.spin` | `Morse_Code_V1.2` |  |
+| `Morse Code V1.2/morse_code_demo.spin` | `Morse_Code_V1.2` |  |
+| `Morse code keyer, non blocking/CW Keyer.spin` | `Morse_code_keyer_non_blocking` |  |
+| `Mother of all LED sequencers/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Motor Minder/FloatMath.spin` | `Maidenhead_with_Distance_and_Bearing` | `Maidenhead with Distance and Bearing/FloatMath.spin` |
+| `Motor Minder/FloatString.spin` | `Maidenhead_with_Distance_and_Bearing` | `Maidenhead with Distance and Bearing/FloatString.spin` |
+| `Motor Minder/Motor_Minder.spin` | `Motor_Minder` |  |
+| `Motor Minder/Serial_Lcd.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
+| `Motor Minder/Simple_Numbers.spin` | `DS1620__DS1620` | `DS1620/DS1620/Simple_Numbers.spin` |
+| `Motor_Minder_Reversible/Motor_Minder_Reversible.spin` | `Motor_Minder_Reversible` |  |
+| `Mouse/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
+| `Movie player/MovieCode_1/DS1307_RTCEngine.spin` | `Movie_player__MovieCode_1` |  |
+| `Movie player/MovieCode_1/Keyboard.spin` | `Movie_player__MovieCode_1` |  |
+| `Movie player/MovieCode_1/SD2.0_FATEngine.spin` | `Movie_player__MovieCode_1` |  |
+| `Movie player/MovieCode_1/VGA64_PIXEngine.spin` | `160_x_120_6_Bits_Per_Pixel_VGA_Driver__VGA64_PIXDemo` | `160 x 120 6 Bits Per Pixel VGA Driver/VGA64_PIXDemo/VGA64_PIXEngine.spin` |
+| `Moving Average Filter - Fixed Point - pasm/SerialMirror.spin` | `DS1302_full` | `DS1302_full/SerialMirror.spin` |
+| `Moving Average Filter - Fixed Point - pasm/filter_gaussian_asm_demo.spin` | `Moving_Average_Filter_-_Fixed_Point_-_pasm` |  |
+| `Moving Average Filter - Fixed Point - pasm/filter_mavg_asm.spin` | `Moving_Average_Filter_-_Fixed_Point_-_pasm` |  |
+| `Moving Average Filter - Fixed Point - pasm/filter_mavg_asm_demo.spin` | `Moving_Average_Filter_-_Fixed_Point_-_pasm` |  |
+| `Moving Average Filter - Fixed Point - spin/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Moving Average Filter - Fixed Point - spin/filter_ma.spin` | `Moving_Average_Filter_-_Fixed_Point_-_spin` |  |
+| `Moving Average Filter - Fixed Point - spin/filter_ma_demo.spin` | `Moving_Average_Filter_-_Fixed_Point_-_spin` |  |
+| `Multi Cog Fifo/Fifo.spin` | `Multi_Cog_Fifo` |  |
+| `Multi Propeller - 8bit Parallel IO/ParallelIO.spin` | `Multi_Propeller_-_8bit_Parallel_IO` |  |
+| `MultiCogSerialDebug/MultiCogSerialDebug.spin` | `MultiCogSerialDebug` |  |
+| `MultiCogSerialDebug/MultiCogSerialDebug_test.spin` | `MultiCogSerialDebug` |  |
+| `MultiPortUART with C# (windows) client/CogTestOfMultiUART.spin` | `MultiPortUART_with_C_windows_client` |  |
+| `MultiPortUART with C# (windows) client/MultiUARTFullDuplexSerial.spin` | `MultiPortUART_with_C_windows_client` |  |
+| `MultiPortUART with C# (windows) client/MultiUART_demo.spin` | `MultiPortUART_with_C_windows_client` |  |
+| `Multiple Stepper Motor Controller/Multi-Stepper_Controller.spin` | `Multiple_Stepper_Motor_Controller` |  |
+| `Multiple serial port driver/config.spin` | `Multiple_serial_port_driver` |  |
+| `Multiple serial port driver/pcFullDuplexSerial4FC.spin` | `Multiple_serial_port_driver` |  |
+| `Multiple serial port driver/sertest.spin` | `Multiple_serial_port_driver` |  |
+| `Music Maker/MusicMaker.spin` | `Music_Maker` |  |
+| `N256S0830HDA SPI SRAM driver/config.spin` | `Multiple_serial_port_driver` | `Multiple serial port driver/config.spin` |
+| `N256S0830HDA SPI SRAM driver/memtest.spin` | `N256S0830HDA_SPI_SRAM_driver` |  |
+| `N256S0830HDA SPI SRAM driver/pcFullDuplexSerial4FC.spin` | `Multiple_serial_port_driver` | `Multiple serial port driver/pcFullDuplexSerial4FC.spin` |
+| `N256S0830HDA SPI SRAM driver/spisram1.spin` | `N256S0830HDA_SPI_SRAM_driver` |  |
+| `N256S0830HDA SPI SRAM driver/spisram2.spin` | `N256S0830HDA_SPI_SRAM_driver` |  |
+| `N256S0830HDA SPI SRAM driver/spisram4.spin` | `N256S0830HDA_SPI_SRAM_driver` |  |
+| `N256S0830HDA SPI SRAM driver/spisram8.spin` | `N256S0830HDA_SPI_SRAM_driver` |  |
+| `N64 Controller/N64_v1.2.spin` | `N64_Controller` |  |
+| `N64 Controller/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/EEPROM_I2C_Driver.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/FtoF.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/FullDuplexSerialExt.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/NavAI_Lib.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/SDCARD_LOGONLY.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/Servo32.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/derptest.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/dyntimerF.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/stack_length_debug.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` |  |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/DynamicMathLib.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/EEPROM_I2C_Driver.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/EEPROM_I2C_Driver.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/FtoF.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/FtoF.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/FullDuplexSerialExt.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/FullDuplexSerialExt.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/GPRMCGpsParser_SD.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/NavAI_Lib.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/NavAI_Lib.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/SDCARD_LOGONLY.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/SDCARD_LOGONLY.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/SerialSensorParserOld.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/Servo32.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/Servo32.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/derptest.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/derptest.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/dyntimerF.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/dyntimerF.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/equationparser_RPN.spin` |
+| `NAVCOM AI Reference Design/AI_CURRENT_WORKING_STABLE/stack_length_debug.spin` | `NAVCOM_AI_Base_files__AI_CURRENT_WORKING_STABLE` | `NAVCOM AI Base files/AI_CURRENT_WORKING_STABLE/stack_length_debug.spin` |
+| `NCOburst/NCOburst_v1.0_archive/NCOburst.spin` | `NCOburst__NCOburst_v1.0_archive` |  |
+| `NES Controller Object/NES.spin` | `NES_Controller_Object` |  |
+| `NES Controller Object/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFascii_-_Archive_Date_2009.04.27_Time_16.03` | `6DOF Board from Sparkfun.com/6DOFascii_-_Archive__Date_2009.04.27__Time_16.03/TV.spin` |
+| `NHD-0420D3Z-FL-GBW LCD Driver/Simple_Numbers.spin` | `NHD-0420D3Z-FL-GBW_LCD_Driver` |  |
+| `NHD-0420D3Z-FL-GBW LCD Driver/Simple_Serial.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Serial.spin` |
+| `NOSIC/DirectPingParser.spin` | `NOSIC` |  |
+| `NOSIC/DynamicMathLib.spin` | `NOSIC` |  |
+| `NOSIC/FtoF.spin` | `NOSIC` |  |
+| `NOSIC/FullDuplexSerialExt.spin` | `NOSIC` |  |
+| `NOSIC/NOSIC_eeprom_driver.spin` | `NOSIC` |  |
+| `NOSIC/Ping.spin` | `NOSIC` |  |
+| `NOSIC/Servo32v3.spin` | `NOSIC` |  |
+| `NOSIC/Simple_Serial.spin` | `ColorPAL` | `ColorPAL/Simple_Serial.spin` |
+| `NOSIC/antbot_nosic_networking.spin` | `NOSIC` |  |
+| `NOSIC/antbot_sebels.spin` | `NOSIC` |  |
+| `NOSIC/equationparser_RPN.spin` | `NOSIC` |  |
+| `NOSIC/pinout.spin` | `NOSIC` |  |
+| `NOSIC/pinout_indoor.spin` | `NOSIC` |  |
+| `NOSIC/pinout_outdoor.spin` | `NOSIC` |  |
+| `NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin` | `NOSIC` |  |
+| `NOSIC/statemachine.spin` | `NOSIC` |  |
+| `NOSIC/statemachine_debug.spin` | `NOSIC` |  |
+| `NOSIC/timer.spin` | `NOSIC` |  |
+| `NTSC & PAL driver templates/NTSC_colorbars.spin` | `NTSC_PAL_driver_templates` |  |
+| `NTSC & PAL driver templates/PAL_colorbars.spin` | `NTSC_PAL_driver_templates` |  |
+| `NTSC 8x8 TV Text Driver/char_mode_10_MIT_2009_12_08/char_mode_10.spin` | `NTSC_8x8_TV_Text_Driver__char_mode_10_MIT_2009_12_08` |  |
+| `NTSC 8x8 TV Text Driver/char_mode_10_MIT_2009_12_08/char_mode_10_TV.spin` | `NTSC_8x8_TV_Text_Driver__char_mode_10_MIT_2009_12_08` |  |
+| `NeoPixel Driver/NeoPixelTest_-_Archive__[Date_2015.01.12__Time_06.22]/NeoPixel.spin` | `NeoPixel_Driver__NeoPixelTest_-_Archive_Date_2015.01.12_Time_06.22` |  |
+| `NeoPixel Driver/NeoPixelTest_-_Archive__[Date_2015.01.12__Time_06.22]/NeoPixelTest.spin` | `NeoPixel_Driver__NeoPixelTest_-_Archive_Date_2015.01.12_Time_06.22` |  |
+| `Nest TV Text/Nestable_Tv/Mirror_TV.spin` | `Nest_TV_Text__Nestable_Tv` |  |
+| `Nest TV Text/Nestable_Tv/Mirror_TV_Text.spin` | `Nest_TV_Text__Nestable_Tv` |  |
+| `Nest TV Text/Nestable_Tv/_Nestable_Video_Demo_Start.spin` | `Nest_TV_Text__Nestable_Tv` |  |
+| `Nest TV Text/Nestable_Tv/_Nested_Video_Test.spin` | `Nest_TV_Text__Nestable_Tv` |  |
+| `Neurosky MindFlex Interface/FullDuplexSerialExt.spin` | `Neurosky_MindFlex_Interface` |  |
+| `Neurosky MindFlex Interface/mindflex_eeg.spin` | `Neurosky_MindFlex_Interface` |  |
+| `NewHaven Serial LCD Display driver/NewHaven_Serial_LCDS/NewHaven Serial demo.spin` | `NewHaven_Serial_LCD_Display_driver__NewHaven_Serial_LCDS` |  |
+| `NewHaven Serial LCD Display driver/NewHaven_Serial_LCDS/NewHaven_Serial_LCD.spin` | `NewHaven_Serial_LCD_Display_driver__NewHaven_Serial_LCDS` |  |
+| `Nibble/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `Nibble/Nibble.spin` | `Nibble` |  |
+| `Nibble/NibbleDemo.spin` | `Nibble` |  |
+| `Nibble/SimpleDebug.spin` | `Nibble` |  |
+| `Nintendo Game Boy Printer interface/GameBoyPrinter_1.0/GameBoyPrinter.spin` | `Nintendo_Game_Boy_Printer_interface__GameBoyPrinter_1.0` |  |
+| `Nintendo Game Boy Printer interface/GameBoyPrinter_1.0/GameBoyPrinter_Demo.spin` | `Nintendo_Game_Boy_Printer_interface__GameBoyPrinter_1.0` |  |
+| `Nintendo Game Boy Printer interface/GameBoyPrinter_1.0/SPI_Spin.spin` | `Nintendo_Game_Boy_Printer_interface__GameBoyPrinter_1.0` |  |
+| `Nokia 5110 LCD driver/Nokia5110.spin` | `Nokia_5110_LCD_driver` |  |
+| `Nordic nRF2401 Rf Tranceiver Handler/Nordic_nrf2401_v1.05/SPIN_rf_test/FullDuplexSerial.spin` | `Nordic_nRF2401_Rf_Tranceiver_Handler__Nordic_nrf2401_v1.05__SPIN_rf_test` |  |
+| `Nordic nRF2401 Rf Tranceiver Handler/Nordic_nrf2401_v1.05/SPIN_rf_test/NordicDemo.spin` | `Nordic_nRF2401_Rf_Tranceiver_Handler__Nordic_nrf2401_v1.05__SPIN_rf_test` |  |
+| `Nordic nRF2401 Rf Tranceiver Handler/Nordic_nrf2401_v1.05/SPIN_rf_test/TRF24G.spin` | `Nordic_nRF2401_Rf_Tranceiver_Handler__Nordic_nrf2401_v1.05__SPIN_rf_test` |  |
+| `Numbers/Numbers.spin` | `Adafruit_OLED_Driver_and_Demo` | `Adafruit OLED Driver and Demo/Numbers.spin` |
+| `OLED-128-G2 Driver Demo/oLED-128-G2_DEMO_v2.1/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `OLED96 Spin Driver Parallax Product ID 28087/OLED96_DriverDemoV.5/Numbers.spin` | `Adafruit_OLED_Driver_and_Demo` | `Adafruit OLED Driver and Demo/Numbers.spin` |
+| `OLED96 Spin Driver Parallax Product ID 28087/OLED96_DriverDemoV.5/OLED96_AsmFast.spin` | `OLED96_Spin_Driver_Parallax_Product_ID_28087__OLED96_DriverDemoV.5` |  |
+| `OLED96 Spin Driver Parallax Product ID 28087/OLED96_DriverDemoV.5/OLED96_DriverDemo.spin` | `OLED96_Spin_Driver_Parallax_Product_ID_28087__OLED96_DriverDemoV.5` |  |
+| `Octal Button Debouncer/D8C_BUTDemo/#D8C_BUTDemo.spin` | `Octal_Button_Debouncer__D8C_BUTDemo` |  |
+| `Octal Button Debouncer/D8C_BUTDemo/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
+| `Octal Button Debouncer/D8C_BUTDemo/D8C_BUTEngine.spin` | `Octal_Button_Debouncer__D8C_BUTDemo` |  |
+| `Octal Button Debouncer/D8C_BUTDemo/RS232_COMEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
+| `Octal QTI Line Sensor Driver/D8C_QTIDemo/#D8C_QTIDemo.spin` | `Octal_QTI_Line_Sensor_Driver__D8C_QTIDemo` |  |
+| `Octal QTI Line Sensor Driver/D8C_QTIDemo/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
+| `Octal QTI Line Sensor Driver/D8C_QTIDemo/D8C_QTIEngine.spin` | `Octal_QTI_Line_Sensor_Driver__D8C_QTIDemo` |  |
+| `Octal QTI Line Sensor Driver/D8C_QTIDemo/RS232_COMEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
+| `One Pin TV Text/AiChip_SmallFont_Atari_lsb_001.spin` | `One_Pin_TV_Text` |  |
+| `One Pin TV Text/OPTTdemo.spin` | `One_Pin_TV_Text` |  |
+| `One Pin TV Text/OnePinTVText.spin` | `One_Pin_TV_Text` |  |
+| `One Pin TV Text/hexfont.spin` | `One_Pin_TV_Text` |  |
+| `One Pin TV Text/hexfont2.spin` | `One_Pin_TV_Text` |  |
+| `Orientation Demo using H48C and HM55B/Orientation_Demo_using_H48C_and_HM55B/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Orientation Demo using H48C and HM55B/Orientation_Demo_using_H48C_and_HM55B/Library.SPI.spin` | `Orientation_Demo_using_H48C_and_HM55B__Orientation_Demo_using_H48C_and_HM55B` |  |
+| `Orientation Demo using H48C and HM55B/Orientation_Demo_using_H48C_and_HM55B/Orientation Demo using H48C and HM55B.spin` | `Orientation_Demo_using_H48C_and_HM55B__Orientation_Demo_using_H48C_and_HM55B` |  |
+| `Orientation Demo using H48C and HM55B/Orientation_Demo_using_H48C_and_HM55B/Sensor.H48C.Accelerometer.spin` | `Orientation_Demo_using_H48C_and_HM55B__Orientation_Demo_using_H48C_and_HM55B` |  |
+| `Orientation Demo using H48C and HM55B/Orientation_Demo_using_H48C_and_HM55B/Sensor.HM55B.Compass.spin` | `Orientation_Demo_using_H48C_and_HM55B__Orientation_Demo_using_H48C_and_HM55B` |  |
+| `Overlay Loader/overlay_035.spin` | `Overlay_Loader` |  |
+| `P8X32A QuickStart board LED Fun/P8X32A_QuickStart_LED_Fun.spin` | `P8X32A_QuickStart_board_LED_Fun` |  |
+| `PAM-7Q Driver GPS spin/PAM7Q.spin` | `PAM-7Q_Driver_GPS_spin` |  |
+| `PAM-7Q Driver GPS spin/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `PASM demo routines/PASM 1 - 9 - Blinking LEDs.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 10a - Serial transmitter using djnz.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 10b - Serial transmitter using waitcnt.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 11 - Text string using par.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 12 - Lookup table.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 13a - Message table.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 13b - Message table - using @@0.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 13c - Message table - using VAR.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 14 - Hex to ASCII - Dynamic data.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 15a - Hex to BCD.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 15b - Hex to BCD.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 16 - RC time.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 17a - serial receiver.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 17b - Multiple cogs.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 17c1 - multiple objects - parent.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 17c2 - receiver.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 17c3 - transmitter.spin` | `PASM_demo_routines` |  |
+| `PASM demo routines/PASM 18 - Self-modifying code.spin` | `PASM_demo_routines` |  |
+| `PC Debug Test & Blink LED Demo/PCDebugBlinkLED/BlinkLED.spin` | `PC_Debug_Test_Blink_LED_Demo__PCDebugBlinkLED` |  |
+| `PC Debug Test & Blink LED Demo/PCDebugBlinkLED/PCDebugTest/FullDuplex.spin` | `PC_Debug_Test_Blink_LED_Demo__PCDebugBlinkLED__PCDebugTest` |  |
+| `PCF8574 Driver/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `PCF8574 Driver/PCF8574 Driver Test.spin` | `PCF8574_Driver` |  |
+| `PCF8574 Driver/PCF8574_Driver.spin` | `PCF8574_Driver` |  |
+| `PCF8583 Real Time Clock Driver/Button.spin` | `PCF8583_Real_Time_Clock_Driver` |  |
+| `PCF8583 Real Time Clock Driver/PCF8583.spin` | `PCF8583_Real_Time_Clock_Driver` |  |
+| `PCF8583 Real Time Clock Driver/TV.spin` | `Button` | `Button/TV.spin` |
+| `PID Routines/PID-_Demo.spin` | `PID_Routines` |  |
+| `PID Routines/PID.spin` | `PID_Routines` |  |
+| `PING))) Demo/Ping_Demo_-_Archive__Date_2011.06.13__Time_14.44/Ping.spin` | `PING_Demo__Ping_Demo_-_Archive_Date_2011.06.13_Time_14.44` |  |
+| `PING))) Demo/Ping_Demo_-_Archive__Date_2011.06.13__Time_14.44/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `PING))) Demo/Ping_Demo_-_Archive__Date_2011.06.13__Time_14.44/Simple_Serial.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
+| `PIR Sensor/PIR/PIR.spin` | `PIR_Sensor__PIR` |  |
+| `PPC Driver/PPC_DriverV1.2.spin` | `PPC_Driver` |  |
+| `PROPSHELL/Full-Duplex_COMEngine.spin` | `PROPSHELL` |  |
+| `PROPSHELL/LEDShellExampleH2M.spin` | `PROPSHELL` |  |
+| `PROPSHELL/LEDShellExampleM2M.spin` | `PROPSHELL` |  |
+| `PROPSHELL/SimpleExample.spin` | `PROPSHELL` |  |
+| `PROPSHELL/propshell.spin` | `PROPSHELL` |  |
+| `PROPTB6612FNG/SimpleExample.spin` | `PROPTB6612FNG` |  |
+| `PROPTB6612FNG/pwm.spin` | `PROPTB6612FNG` |  |
+| `PROPTB6612FNG/tb6612fng.spin` | `PROPTB6612FNG` |  |
+| `PS2Controller/PS2Controller.spin` | `PS2Controller` |  |
+| `PS2Controller/PS2Test.spin` | `PS2Controller` |  |
+| `PS2Controller/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `PS2_Wrapper/PS2_Controller.spin` | `PS2_Wrapper` |  |
+| `PS2_Wrapper/PS2_Wrapper V2 test.spin` | `PS2_Wrapper` |  |
+| `PS2_Wrapper/PS2_Wrapper.spin` | `PS2_Wrapper` |  |
+| `PS2_Wrapper/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `PSOne VGA drivers/VGA_512x128_Bitmap_PSOne.spin` | `PSOne_VGA_drivers` |  |
+| `PSOne VGA drivers/VGA_CSYNC_I.spin` | `PSOne_VGA_drivers` |  |
+| `PSOne VGA drivers/config.spin` | `Combo_mouse_keyboard_driver` | `Combo mouse & keyboard driver/config.spin` |
+| `PSOne VGA drivers/kbm.spin` | `Combo_mouse_keyboard_driver` | `Combo mouse & keyboard driver/kbm.spin` |
+| `PSOne VGA drivers/pcFullDuplexSerial4FC.spin` | `Combo_mouse_keyboard_driver` | `Combo mouse & keyboard driver/pcFullDuplexSerial4FC.spin` |
+| `PSOne VGA drivers/psone.spin` | `PSOne_VGA_drivers` |  |
+| `PWM 32 DEMO/PWM_32_DEMO_v1.1.spin` | `PWM_32_DEMO` |  |
+| `PWM 32 DEMO/PWM_32_v4.spin` | `PWM_32_DEMO` |  |
+| `PWM Motor Driver (H Bridge)/PWMMotorDriver.spin` | `PWM_Motor_Driver_H_Bridge` |  |
+| `PWM Motor Driver (H Bridge)/PWMMotorDriver_test.spin` | `PWM_Motor_Driver_H_Bridge` |  |
+| `PWM decoder and Frequency Counter/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `PWM_Nctrx/PWM_3ctrx_pasm_demo_0.spin` | `PWM_Nctrx` |  |
+| `PWM_Nctrx/PWM_3ctrx_spin_demo.spin` | `PWM_Nctrx` |  |
+| `PWM_triangle_ctrxbeat/PWM_triangle_ctrxbeat.spin` | `PWM_triangle_ctrxbeat` |  |
+| `PWMx8/PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56/PWMx8.spin` | `PWMx8__PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56` |  |
+| `PWMx8/PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56/PWMx8_demo.spin` | `PWMx8__PWMx8_demo_-_Archive_Date_2010.01.20_Time_11.56` |  |
+| `Parallax Digital IO Board 4pin Serial Driver/DigitalIO4pinDriver.spin` | `Parallax_Digital_IO_Board_4pin_Serial_Driver` |  |
+| `Parallax Digital IO Board 4pin Serial Driver/Test_Digital_IO_Driver.spin` | `Parallax_Digital_IO_Board_4pin_Serial_Driver` |  |
+| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/ShiftIN.spin` | `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_-_Archive_Date_2012.12.17_Time_20.12` |  |
+| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/ShiftOUT.spin` | `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_-_Archive_Date_2012.12.17_Time_20.12` |  |
+| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/TestShift.spin` | `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_-_Archive_Date_2012.12.17_Time_20.12` |  |
+| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift_CountUp - Archive  [Date 2012.12.17  Time 20.12]/ShiftOUT.spin` | `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_-_Archive_Date_2012.12.17_Time_20.12` | `Parallax Digital IO Board Driver/Compressed_Archives/TestShift - Archive  [Date 2012.12.17  Time 20.12]/ShiftOUT.spin` |
+| `Parallax Digital IO Board Driver/Compressed_Archives/TestShift_CountUp - Archive  [Date 2012.12.17  Time 20.12]/TestShift_CountUp.spin` | `Parallax_Digital_IO_Board_Driver__Compressed_Archives__TestShift_CountUp_-_Archive_Date_2012.12.17_Time_20.12` |  |
+| `Parallax Legacy Infrared Sensor/ParallaxInfrared.spin` | `Parallax_Legacy_Infrared_Sensor` |  |
+| `Parallax Serial Terminal/Parallax Serial Terminal Demo.spin` | `Parallax_Serial_Terminal` |  |
+| `Parallax Serial Terminal/Parallax Serial Terminal QuickStart.spin` | `Parallax_Serial_Terminal` |  |
+| `Parallax Serial Terminal/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `Parallax Servo Controller (Serial) driver V2/ServoControllerSerial.spin` | `Parallax_Servo_Controller_Serial_driver_V2` |  |
+| `Parallel LCD Driver/BS2_Functions.spin` | `Parallel_LCD_Driver` |  |
+| `Parallel LCD Driver/Timing.spin` | `MAX1202` | `MAX1202/Timing.spin` |
+| `Pasm I2C Driver/pasm_i2c_driver.spin` | `Pasm_I2C_Driver` |  |
+| `Paul's Standard Library/Paul_StandardLibrary.spin` | `Paul_s_Standard_Library` |  |
+| `Ping PASM/Ping_Fast.spin` | `Ping_PASM` |  |
+| `Ping_Pasm/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `Ping_Pasm/Ping_Pasm.spin` | `Ping_Pasm_2` |  |
+| `PinkV2/PinkV2.spin` | `PinkV2` |  |
+| `PinkV2/PinkV2_test.spin` | `PinkV2` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]/jm_io_basic.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2017.10.26_Time_11.26` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]/jm_rgbx_pixel.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2017.10.26_Time_11.26` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]/jm_rgbx_pixel_demo.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2017.10.26_Time_11.26` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]/jm_time_80.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2017.10.26_Time_11.26` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2018.04.30__Time_05.09]/jm_io_basic.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2018.04.30_Time_05.09` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2018.04.30__Time_05.09]/jm_rgbx_pixel.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2018.04.30_Time_05.09` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2018.04.30__Time_05.09]/jm_rgbx_pixel_demo.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2018.04.30_Time_05.09` |  |
+| `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2018.04.30__Time_05.09]/jm_time_80.spin` | `Pixel_Driver_WS28xx_SK68xx__jm_rgbx_pixel_demo_-_Archive_Date_2017.10.26_Time_11.26` | `Pixel Driver (WS28xx & SK68xx)/jm_rgbx_pixel_demo_-_Archive__[Date_2017.10.26__Time_11.26]/jm_time_80.spin` |
+| `PlayStation 2 With Analog Buttons/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `PlayStation 2 With Analog Buttons/dwd_PS2ControllerV10.spin` | `PlayStation_2_With_Analog_Buttons` |  |
+| `PlayStation 2 With Analog Buttons/dwd_Ps2DemoV10.spin` | `PlayStation_2_With_Analog_Buttons` |  |
+| `Playstation 2 Controller Emulator/psx_controller_emulator.spin` | `Playstation_2_Controller_Emulator` |  |
+| `Poker Probability/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Poker Probability/Poker_Probability_Demo.spin` | `Poker_Probability` |  |
+| `Poker Probability/SPIN_TrigPack.spin` | `Poker_Probability` |  |
+| `Pololu miniIMU9v2_simple/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Pololu miniIMU9v2_simple/miniIMU9v2_simple.spin` | `Pololu_miniIMU9v2_simple` |  |
+| `Position controller driver V1.3 (PPC)/PPC Test 2.spin` | `Position_controller_driver_V1.3_PPC` |  |
+| `Position controller driver V1.3 (PPC)/PPC_DriverV1.3.spin` | `Position_controller_driver_V1.3_PPC` |  |
+| `Position controller driver V1.3 (PPC)/Parallax Serial Terminal.spin` | `Position_controller_driver_V1.3_PPC` |  |
+| `Position controller driver V1.3 (PPC)/Simple_Serial.spin` | `Position_controller_driver_V1.3_PPC` |  |
+| `Position controller driver V1.3 (PPC)/Timing.spin` | `MAX1270_8ch_12b_ADC_testprogram` | `MAX1270 8ch 12b ADC testprogram/Timing.spin` |
+| `Prop Blade DMX & LED Painter Demo/Brilldea-GSCLK-Driver-Ver001.spin` | `Prop_Blade_DMX_LED_Painter_Demo` |  |
+| `Prop Blade DMX & LED Painter Demo/Brilldea-Prop Blade DemoDMX-Ver010.spin` | `Prop_Blade_DMX_LED_Painter_Demo` |  |
+| `Prop Blade DMX & LED Painter Demo/Brilldea-Prop Blade-Switches-Driver-Ver011.spin` | `Prop_Blade_DMX_LED_Painter_Demo` |  |
+| `Prop Blade DMX & LED Painter Demo/Brilldea-TLC5940-Driver-Ver006.spin` | `Prop_Blade_DMX_LED_Painter_Demo` |  |
+| `Prop Blade DMX & LED Painter Demo/DMX-Rx-Driver-Ver014.spin` | `Prop_Blade_DMX_LED_Painter_Demo` |  |
+| `Prop Blade Switches Driver/Brilldea-Prop_Blade-Switches-Driver-Ver011.spin` | `Prop_Blade_Switches_Driver` |  |
+| `PropBOE-BOT Wheel Encoders/Input Output Pins.spin` | `PropBOE-BOT_Wheel_Encoders` |  |
+| `PropBOE-BOT Wheel Encoders/Parallax Serial Terminal Plus.spin` | `PropBOE-BOT_Wheel_Encoders` |  |
+| `PropBOE-BOT Wheel Encoders/PropBOE Servos.spin` | `PropBOE-BOT_Wheel_Encoders` |  |
+| `PropBOE-BOT Wheel Encoders/PropBOE Wheel Encoders.spin` | `PropBOE-BOT_Wheel_Encoders` |  |
+| `PropBOE-BOT Wheel Encoders/Propeller Board of Education.spin` | `PropBOE-BOT_Wheel_Encoders` |  |
+| `PropBOE-BOT Wheel Encoders/Servos and Encoders Test.spin` | `PropBOE-BOT_Wheel_Encoders` |  |
+| `PropBOE-BOT Wheel Encoders/Timing.spin` | `PropBOE-BOT_Wheel_Encoders` |  |
+| `PropBus, Single wire multi-propeller comm link/PropBus BC Test.spin` | `PropBus_Single_wire_multi-propeller_comm_link` |  |
+| `PropBus, Single wire multi-propeller comm link/PropBus RT Test.spin` | `PropBus_Single_wire_multi-propeller_comm_link` |  |
+| `PropBus, Single wire multi-propeller comm link/PropBusBC.spin` | `PropBus_Single_wire_multi-propeller_comm_link` |  |
+| `PropBus, Single wire multi-propeller comm link/PropBusRT.spin` | `PropBus_Single_wire_multi-propeller_comm_link` |  |
+| `PropBus, Single wire multi-propeller comm link/PropBusRT_RC.spin` | `PropBus_Single_wire_multi-propeller_comm_link` |  |
+| `PropCMD/AiGeneric_Driver.spin` | `PropCMD` |  |
+| `PropCMD/AiGeneric_Driver_002.spin` | `PropCMD` |  |
+| `PropCMD/AiGeneric_Driver_TV.spin` | `PropCMD` |  |
+| `PropCMD/Font_ATARI.spin` | `PropCMD` |  |
+| `PropCMD/comboKeyboard.spin` | `PropCMD` |  |
+| `PropCMD/fsrwFemto.spin` | `PropCMD` |  |
+| `PropCMD/sdspiFemto.spin` | `PropCMD` |  |
+| `Propeller Backpack TV Overlay/prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00/PropBP_overlay_demo.spin` | `Propeller_Backpack_TV_Overlay__prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00` |  |
+| `Propeller Backpack TV Overlay/prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00/PropBP_overlay_user_font_demo.spin` | `Propeller_Backpack_TV_Overlay__prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00` |  |
+| `Propeller Backpack TV Overlay/prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00/prop_backpack_tv_overlay2.spin` | `Propeller_Backpack_TV_Overlay__prop_backpack_tv_overlay2_-_Archive_Date_2010.07.31_Time_16.00` |  |
+| `Propeller Experiment Controller/EXP_FSRW.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/EXP_FrequencyGenerator.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/EXP_Numbers.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/EXP_PWMx8.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/EXP_RealRandom.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/EXP_SafeSPI.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/Experimental_Event.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/Experimental_Functions.spin` | `Propeller_Experiment_Controller` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/Chaining.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/ClassicalConditioning.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/ClassicalConditioningDiscrimination.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/ClassicalConditioningTone.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/ContinuousReinforcement.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/DifferentialReinforcementOfHighRate.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/DifferentialReinforcementOfLowRate.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/Extinction.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/FixedDuration.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/FixedInterval.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/FixedRatio.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/FixedTime.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/Habituation.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/OperantDiscrimination.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/OperantDiscriminationAlternate.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/PropellerTest.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/Shaping.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/VariableDuration.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/VariableHabituation.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/VariableIntensityHabituation.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/VariableInterval.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/VariableRatio.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Experiment Controller/Sample Experiment Codes/VariableTime.spin` | `Propeller_Experiment_Controller__Sample_Experiment_Codes` |  |
+| `Propeller Life/PropellerLife.spin` | `Propeller_Life` |  |
+| `Propeller Loader/PropellerLoader.spin` | `Propeller_Loader` |  |
+| `Propeller RTC Emulator/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Propeller RTC Emulator/PropellerRTC_Emulator.spin` | `Propeller_RTC_Emulator` |  |
+| `Propeller RTC Emulator/PropellerRTC_Emulator_DEMO.spin` | `Propeller_RTC_Emulator` |  |
+| `Propeller Signal Generator/PropellerSignalGeneratorV1_2_2/PropellerSignalGenerator.spin` | `Propeller_Signal_Generator__PropellerSignalGeneratorV1_2_2` |  |
+| `Propeller Signal Generator/PropellerSignalGeneratorV1_2_2/TestBench.spin` | `Propeller_Signal_Generator__PropellerSignalGeneratorV1_2_2` |  |
+| `Propeller automotive tachometer digital display/TACHOnly4X7_-_Archive__Date_2011.07.13__Time_12.26/Synth.spin` | `Automobile_ignition_system_simulator` | `Automobile ignition system simulator/Synth.spin` |
+| `Propeller automotive tachometer digital display/TACHOnly4X7_-_Archive__Date_2011.07.13__Time_12.26/TACHOnly4X7.spin` | `Propeller_automotive_tachometer_digital_display__TACHOnly4X7_-_Archive_Date_2011.07.13_Time_12.26` |  |
+| `Propeller automotive tachometer digital display/TACHOnly4X7_-_Archive__Date_2011.07.13__Time_12.26/jm_freqin.spin` | `Propeller_automotive_tachometer_digital_display__TACHOnly4X7_-_Archive_Date_2011.07.13_Time_12.26` |  |
+| `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01/Desktach.spin` | `Propeller_automotive_tachometer_digital_display__Desktach1_-_Archive_Date_2011.07.05_Time_10.01` |  |
+| `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01/MCP3208.spin` | `Automobile_ignition_system_simulator` | `Automobile ignition system simulator/MCP3208.spin` |
+| `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `Propeller automotive_tachometer digital display/Desktach1_-_Archive__Date_2011.07.05__Time_10.01/Synth.spin` | `Automobile_ignition_system_simulator` | `Automobile ignition system simulator/Synth.spin` |
+| `Propeller-based OBD-II Terminal using CAN bus/OBD-II_Archive/CANbus controller OBD.spin` | `Propeller-based_OBD-II_Terminal_using_CAN_bus__OBD-II_Archive` |  |
+| `Propeller-based OBD-II Terminal using CAN bus/OBD-II_Archive/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `Propeller-based OBD-II Terminal using CAN bus/OBD-II_Archive/OBD-II demo.spin` | `Propeller-based_OBD-II_Terminal_using_CAN_bus__OBD-II_Archive` |  |
+| `Propeller-based OBD-II Terminal using CAN bus/OBD-II_Archive/OBD-II main.spin` | `Propeller-based_OBD-II_Terminal_using_CAN_bus__OBD-II_Archive` |  |
+| `Propeller_GPS/Propeller_GPS/F32_1_6.spin` | `F32_-_Concise_floating_point_code_for_the_Propeller` | `F32 - Concise floating point code for the Propeller/F32_1_6.spin` |
+| `Propeller_GPS/Propeller_GPS/FloatString-v1_2.spin` | `Propeller_GPS__Propeller_GPS` |  |
+| `Propeller_GPS/Propeller_GPS/FullDuplexSerialPlus.spin` | `Propeller_GPS__Propeller_GPS` |  |
+| `Propeller_GPS/Propeller_GPS/Propeller_GPS.spin` | `Propeller_GPS__Propeller_GPS` |  |
+| `Pulsadis detector/Full-Duplex_COMEngine.spin` | `Full_Duplex_Serial_Port_Driver__Full-Duplex_Tester_7` | `Full Duplex Serial Port Driver/Full-Duplex_Tester_7/Full-Duplex_COMEngine.spin` |
+| `Pulsadis detector/Pulsadis controller.spin` | `Pulsadis_detector` |  |
+| `Pulsadis detector/Pulsadis doc.spin` | `Pulsadis_detector` |  |
+| `Pulsadis detector/Pulsadis head.spin` | `Pulsadis_detector` |  |
+| `Pulsadis detector/fsrw.spin` | `Micro_SD_Card` | `Micro_SD_Card/fsrw.spin` |
+| `Pulsadis detector/safe_spi.spin` | `Micro_SD_Card` | `Micro_SD_Card/safe_spi.spin` |
+| `Pulse Duration Monitor/PulseTimeTapA.spin` | `Pulse_Duration_Monitor` |  |
+| `Pulse stretcher/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Pulse stretcher/stretcher.spin` | `Pulse_stretcher` |  |
+| `Pushbutton state reader/Pushbutton_Reader_v.1.0.spin` | `Pushbutton_state_reader` |  |
+| `QRSS Beacon/Synth.spin` | `Automotive_sensors_system_simulator` | `Automotive sensors system simulator/Synth.spin` |
+| `QTI_simple/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `QTI_simple/QTI_simple.spin` | `QTI_simple` |  |
+| `QiK object for Pololu drives/FullDuplexSerial.spin` | `QiK_object_for_Pololu_drives` |  |
+| `QiK object for Pololu drives/Parallax Serial Terminal.spin` | `QiK_object_for_Pololu_drives` |  |
+| `QiK object for Pololu drives/QiK SetParameter1.spin` | `QiK_object_for_Pololu_drives` |  |
+| `QiK object for Pololu drives/QiKCommands.spin` | `QiK_object_for_Pololu_drives` |  |
+| `QiK object for Pololu drives/Timing.spin` | `MAX1270_8ch_12b_ADC_testprogram` | `MAX1270 8ch 12b ADC testprogram/Timing.spin` |
+| `Quad quadrature encoder object/Format.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
+| `Quad quadrature encoder object/SerialMirror.spin` | `AES` | `AES/SerialMirror.spin` |
+| `Quad quadrature encoder object/encoder-test.spin` | `Quad_quadrature_encoder_object` |  |
+| `Quad quadrature encoder object/encoder.spin` | `Quad_quadrature_encoder_object` |  |
+| `Quadrature Decoder/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Quadrature Decoder/QuadDecoder.spin` | `Quadrature_Decoder` |  |
+| `Quadrature Decoder/QuadDecoderDEMO.spin` | `Quadrature_Decoder` |  |
+| `Quadrature Encoder DRO/QDRO_Basic_I2C_Driver.spin` | `Quadrature_Encoder_DRO` |  |
+| `Quadrature Encoder DRO/QDRO_Keyboard.spin` | `Quadrature_Encoder_DRO` |  |
+| `Quadrature Encoder DRO/QDRO_Rotary_Encoder.spin` | `Quadrature_Encoder_DRO` |  |
+| `Quadrature Encoder DRO/QDRO_Sparecogs.spin` | `Quadrature_Encoder_DRO` |  |
+| `Quadrature Encoder DRO/QDRO_VGA.spin` | `Quadrature_Encoder_DRO` |  |
+| `Quadrature Encoder and PID Controller Driver/PWM1C_PIDDemo_1_1/#PWM1C_PIDDemo.spin` | `Quadrature_Encoder_and_PID_Controller_Driver__PWM1C_PIDDemo_1_1` |  |
+| `Quadrature Encoder and PID Controller Driver/PWM1C_PIDDemo_1_1/ASCII0_STREngine.spin` | `Combo_PS2_Keyboard_and_Mouse_Driver__PS2_HIDDemo_2` | `Combo PS2 Keyboard and Mouse Driver/PS2_HIDDemo_2/ASCII0_STREngine.spin` |
+| `Quadrature Encoder and PID Controller Driver/PWM1C_PIDDemo_1_1/PWM1C_PIDEngine.spin` | `Quadrature_Encoder_and_PID_Controller_Driver__PWM1C_PIDDemo_1_1` |  |
+| `Quadrature Encoder and PID Controller Driver/PWM1C_PIDDemo_1_1/RS232_COMEngine.spin` | `DS1307_RTC_Driver__DS1307_RTCDemo_1` | `DS1307 RTC Driver/DS1307_RTCDemo_1/RS232_COMEngine.spin` |
+| `Quadrature Encoder/Quadrature_Encoder.spin` | `Quadrature_Encoder` |  |
+| `Quadrature encoder (16x) ported to C/Encoder.spin` | `Quadrature_encoder_16x_ported_to_C` |  |
+| `Quadrature interface SPI Lsi7366/FullDuplexSerialPlus.spin` | `Quadrature_interface_SPI_Lsi7366` |  |
+| `Quadrature interface SPI Lsi7366/Timing.spin` | `MAX1270_8ch_12b_ADC_testprogram` | `MAX1270 8ch 12b ADC testprogram/Timing.spin` |
+| `QuickStart - Push-On, Push-Off - Touch Demo/Touch Buttons 2.spin` | `QuickStart_-_Push-On_Push-Off_-_Touch_Demo` |  |
+| `QuickStart - Push-On, Push-Off - Touch Demo/Touch Buttons LED Demo _ Push On _ Push Off _ v2.0.spin` | `QuickStart_-_Push-On_Push-Off_-_Touch_Demo` |  |
+| `Quickstart Touch Buttons LED Patterns Demo v1.0/Touch Buttons LED Patterns Demo v1.0.spin` | `Quickstart_Touch_Buttons_LED_Patterns_Demo_v1.0` |  |
+| `Quickstart Touch Buttons LED Patterns Demo v1.0/Touch Buttons.spin` | `Quickstart_Touch_Buttons_LED_Patterns_Demo_v1.0` |  |
+| `Quickstart_LED_Sequence_Demo/LED_Sequence_BitxBit.spin` | `Quickstart_LED_Sequence_Demo` |  |
+| `Quickstart_LED_Sequence_Demo/My_LED_Sequence.spin` | `Quickstart_LED_Sequence_Demo` |  |
+| `RC4 cryptography/A434.spin` | `RC4_cryptography` |  |
+| `RC4 cryptography/BS2_Functions.spin` | `RC4_cryptography` |  |
+| `RC4 cryptography/RC4.spin` | `RC4_cryptography` |  |
+| `RCTIME DEMO/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `RCTIME DEMO/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `RCTIME DEMO/RCTIME.spin` | `RCTIME_DEMO` |  |
+| `RCTIME DEMO/RCTIME_foreground_DEMO/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `RCTIME DEMO/RCTIME_foreground_DEMO/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `RCTIME DEMO/RCTIME_foreground_DEMO/RCTIME.spin` | `RCTIME_DEMO` | `RCTIME DEMO/RCTIME.spin` |
+| `RCTIME DEMO/RCTIME_foreground_DEMO/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `RCTIME DEMO/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `RCTime PASM/RCTime_PASM/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `RCTime PASM/RCTime_PASM/RCTIME3.spin` | `RCTime_PASM__RCTime_PASM` |  |
+| `RCTime PASM/RCTime_PASM/Touch_Sensor_demo.spin` | `RCTime_PASM__RCTime_PASM` |  |
+| `RCTime Plus/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `RCTime Plus/FloatString.spin` | `ADXL345_accelerometer` | `ADXL345 accelerometer/FloatString.spin` |
+| `RCTime Plus/FullDuplexSerialPlus.spin` | `RCTime_Plus` |  |
+| `RCTime Plus/RCTIME Plus.spin` | `RCTime_Plus` |  |
+| `RC_Servo_Control/RC_Servo_Control/Single_Servo_Assembly.spin` | `RC_Servo_Control__RC_Servo_Control` |  |
+| `RC_Servo_Control/RC_Servo_Control/Single_Servo_Counter.spin` | `RC_Servo_Control__RC_Servo_Control` |  |
+| `RC_Servo_Control/RC_Servo_Control/Single_Servo_Spin.spin` | `RC_Servo_Control__RC_Servo_Control` |  |
+| `RC_Servo_Control/RC_Servo_Control/Three_Servo_Assembly.spin` | `RC_Servo_Control__RC_Servo_Control` |  |
+| `RC_Servo_Control/RC_Servo_Control/Two_Servo_Assembly.spin` | `RC_Servo_Control__RC_Servo_Control` |  |
+| `RFID PASM Reader/RFID_PASM_Reader/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `RFID PASM Reader/RFID_PASM_Reader/RFID.spin` | `RFID_PASM_Reader__RFID_PASM_Reader` |  |
+| `RFID PASM Reader/RFID_PASM_Reader/rfid_test.spin` | `RFID_PASM_Reader__RFID_PASM_Reader` |  |
+| `RFID.Reader.Writer/FullDuplexSerial.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/FullDuplexSerial.spin` |
+| `RFID.Reader.Writer/RFID.Reader.Tester.spin` | `RFID.Reader.Writer` |  |
+| `RFID.Reader.Writer/RFID.Reader.Writer.Driver.spin` | `RFID.Reader.Writer` |  |
+| `RFID_Demo/RFID_Demo.spin` | `RFID_Demo` |  |
+| `RFM22 & RFM23 - (Ported Example)/FullDuplexSerial.spin` | `RFM22_RFM23_-_Ported_Example` |  |
+| `RFM22 & RFM23 - (Ported Example)/RFM23BP Ported Example.spin` | `RFM22_RFM23_-_Ported_Example` |  |
+| `RN-XV Wifly FTP Client V01/Parallax Serial Terminal Extended.spin` | `RN-XV_Wifly_FTP_Client_V01` |  |
+| `RN-XV Wifly FTP Client V01/STRINGS2.spin` | `RN-XV_Wifly_FTP_Client_V01` |  |
+| `RN-XV Wifly FTP Client V01/Wifly Serial Terminal  V01.1.spin` | `RN-XV_Wifly_FTP_Client_V01` |  |
+| `RN-XV Wifly Web Server V01/Parallax Serial Terminal Extended.spin` | `RN-XV_Wifly_FTP_Client_V01` | `RN-XV Wifly FTP Client V01/Parallax Serial Terminal Extended.spin` |
+| `RN-XV Wifly Web Server V01/STRINGS2.spin` | `RN-XV_Wifly_FTP_Client_V01` | `RN-XV Wifly FTP Client V01/STRINGS2.spin` |
+| `RN-XV Wifly Web Server V01/Wifly Serial Terminal  V01.spin` | `RN-XV_Wifly_Web_Server_V01` |  |
+| `RX input & RC Receiver Input/LCD_16x2_GG.spin` | `RX_input_RC_Receiver_Input` |  |
+| `RX input & RC Receiver Input/RX.spin` | `RX_input_RC_Receiver_Input` |  |
+| `RX input & RC Receiver Input/Servo32_Ramp_v1.spin` | `RX_input_RC_Receiver_Input` |  |
+| `RX input & RC Receiver Input/Servo32v6.spin` | `RX_input_RC_Receiver_Input` |  |
+| `Radio Override/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Radio Override/RadioOverrideDemo.spin` | `Radio_Override` |  |
+| `Radio Override/Servo32Simplified.spin` | `Radio_Override` |  |
+| `Radio Override/radio_override.spin` | `Radio_Override` |  |
+| `Real Random/RealRandom_Demo_-_Archive__Date_2008.02.27__Time_13.57/RealRandom.spin` | `HD44780_PASM_driver` | `HD44780 PASM driver/RealRandom.spin` |
+| `Real Random/RealRandom_Demo_-_Archive__Date_2008.02.27__Time_13.57/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Real Time Clock/FullDuplexSerial.spin` | `ConfigReader` | `ConfigReader/FullDuplexSerial.spin` |
+| `Real Time Clock/RTC_DEMO.spin` | `Real_Time_Clock` |  |
+| `Real Time Clock/RealTimeClock.spin` | `DCF77_transmitter` | `DCF77 transmitter/RealTimeClock.spin` |
+| `S6b0724 text and graphics driver/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
+| `S6b0724 text and graphics driver/S6B0724V1.0.spin` | `S6b0724_text_and_graphics_driver` |  |
+| `SCA100T/Demo SCA100T.spin` | `SCA100T` |  |
+| `SCA100T/SCA100T.spin` | `SCA100T` |  |
+| `SCP1000D0/SPC1000D0_Driver/Demo.spin` | `SCP1000D0__SPC1000D0_Driver` |  |
+| `SCP1000D0/SPC1000D0_Driver/SCP1000D0.spin` | `SCP1000D0__SPC1000D0_Driver` |  |
+| `SD13305 monochrome display driver/SD13305.spin` | `SD13305_monochrome_display_driver` |  |
+| `SDLoader/fsrwFemto.spin` | `SDLoader` |  |
+| `SDLoader/sdloader.spin` | `SDLoader` |  |
+| `SD_uAlfat/FullDuplexSerial.spin` | `ConfigReader` | `ConfigReader/FullDuplexSerial.spin` |
+| `SD_uAlfat/SD_uAlfat.spin` | `SD_uAlfat` |  |
+| `SD_uAlfat/SD_uAlfat_demo.spin` | `SD_uAlfat` |  |
+| `SD_uAlfat/Simple_Numbers.spin` | `Modem_Bell_202` | `Modem, Bell 202/Simple_Numbers.spin` |
+| `SEN-10121 demo/ADXL345Object.spin` | `SEN-10121_demo` |  |
+| `SEN-10121 demo/FullDuplexSerialPlus.spin` | `ADXL345_accelerometer` | `ADXL345 accelerometer/FullDuplexSerialPlus.spin` |
+| `SEN-10121 demo/Simple_Numbers.spin` | `DS1302_timekeeping_chip_driver` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
+| `SEN-10121 demo/i2cObject.spin` | `I2CKeypad__I2CKeypad` | `I2CKeypad/I2CKeypad/i2cObject.spin` |
+| `SHA-256/Clock.spin` | `AES` | `AES/Clock.spin` |
+| `SHA-256/Format.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
+| `SHA-256/SHA-256.spin` | `SHA-256` |  |
+| `SHA-256/SHA-test.spin` | `SHA-256` |  |
+| `SHA-256/SerialMirror.spin` | `AES` | `AES/SerialMirror.spin` |
+| `SIDcog v1.3/ExamplePlayRoutine/ExamplePlayroutine.spin` | `SIDcog_v1.3__ExamplePlayRoutine` |  |
+| `SIDcog v1.3/ExamplePlayRoutine/SIDcog.spin` | `SIDcog_v1.3__ExamplePlayRoutine` |  |
+| `SIDcog v1.3/ExampleSidDumpPlay/SIDcog.spin` | `SIDcog_v1.3__ExamplePlayRoutine` | `SIDcog v1.3/ExamplePlayRoutine/SIDcog.spin` |
+| `SIDcog v1.3/ExampleSidDumpPlay/fsrw.spin` | `AYcog_v0.8__ExampleAyDumpPlay` | `AYcog v0.8/ExampleAyDumpPlay/fsrw.spin` |
+| `SIDcog v1.3/ExampleSidDumpPlay/mb_spi.spin` | `AYcog_v0.8__ExampleAyDumpPlay` | `AYcog v0.8/ExampleAyDumpPlay/mb_spi.spin` |
+| `SIDcog v1.3/SIDcog_V1.3/SIDcog.spin` | `SIDcog_v1.3__ExamplePlayRoutine` | `SIDcog v1.3/ExamplePlayRoutine/SIDcog.spin` |
+| `SIDcog v1.3/SIDcog_V1.4/SIDcog.spin` | `SIDcog_v1.3__SIDcog_V1.4` |  |
+| `SMD500 Temp Module/ECi2c.spin` | `SMD500_Temp_Module` |  |
+| `SMD500 Temp Module/Float32A.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
+| `SMD500 Temp Module/Float32Full.spin` | `GPS_Float_Demo` | `GPS Float Demo/Float32Full.spin` |
+| `SMD500 Temp Module/FloatMath.spin` | `SMD500_Temp_Module` |  |
+| `SMD500 Temp Module/FloatString.spin` | `SMD500_Temp_Module` |  |
+| `SMD500 Temp Module/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` | `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` |
+| `SMD500 baro Module/ECi2c.spin` | `SMD500_Temp_Module` | `SMD500 Temp Module/ECi2c.spin` |
+| `SMD500 baro Module/TV.spin` | `6DOF_Board_from_Sparkfun.com__6DOFbinary_-_Archive_Date_2009.05.03_Time_10.47` | `6DOF Board from Sparkfun.com/6DOFbinary_-_Archive__Date_2009.05.03__Time_10.47/TV.spin` |
+| `SN754410MotorDriver/L293DMotorDriver/Demo.spin` | `SN754410MotorDriver__L293DMotorDriver` |  |
+| `SN754410MotorDriver/L293DMotorDriver/Random.spin` | `BuildYourOwnServo` | `BuildYourOwnServo/Random.spin` |
+| `SN754410MotorDriver/L293DMotorDriver/SN754410.spin` | `BuildYourOwnServo` | `BuildYourOwnServo/SN754410.spin` |
+| `SNES Mouse and Gamepad Driver/SNESMouse/SNESmouse.spin` | `SNES_Mouse_and_Gamepad_Driver__SNESMouse` |  |
+| `SNEcog v0.6/ExamplePlayRoutine/ExamplePlayroutine.spin` | `SNEcog_v0.6__ExamplePlayRoutine` |  |
+| `SNEcog v0.6/ExamplePlayRoutine/SNEcog.spin` | `SNEcog_v0.6__ExamplePlayRoutine` |  |
+| `SNEcog v0.6/ExampleSnDumpPlay/ExampleSnDumpPlay.spin` | `SNEcog_v0.6__ExampleSnDumpPlay` |  |
+| `SNEcog v0.6/ExampleSnDumpPlay/SNEcog.spin` | `SNEcog_v0.6__ExamplePlayRoutine` | `SNEcog v0.6/ExamplePlayRoutine/SNEcog.spin` |
+| `SNEcog v0.6/ExampleSnDumpPlay/fsrw.spin` | `AYcog_v0.8__ExampleAyDumpPlay` | `AYcog v0.8/ExampleAyDumpPlay/fsrw.spin` |
+| `SNEcog v0.6/ExampleSnDumpPlay/mb_spi.spin` | `AYcog_v0.8__ExampleAyDumpPlay` | `AYcog v0.8/ExampleAyDumpPlay/mb_spi.spin` |
+| `SNEcog v0.6/SNEcog_V06/SNEcog.spin` | `SNEcog_v0.6__ExamplePlayRoutine` | `SNEcog v0.6/ExamplePlayRoutine/SNEcog.spin` |
+| `SOMO-14D device operation/FullDuplexSerial.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/FullDuplexSerial.spin` |
+| `SOMO-14D device operation/SOMO14D.spin` | `SOMO-14D_device_operation` |  |
+| `SOMO-14D device operation/SOMO14D_Demo.spin` | `SOMO-14D_device_operation` |  |
+| `SPDIF (digital audio) output/fsrw.spin` | `SPDIF_digital_audio_output` |  |
+| `SPDIF (digital audio) output/hss-spdif-demo.spin` | `SPDIF_digital_audio_output` |  |
+| `SPDIF (digital audio) output/sdspiqasm.spin` | `SPDIF_digital_audio_output` |  |
+| `SPDIF (digital audio) output/spdif-wav-demo.spin` | `SPDIF_digital_audio_output` |  |
+| `SPDIF (digital audio) output/spdifOut.spin` | `SPDIF_digital_audio_output` |  |
+| `SPDIF (digital audio) output/yma_hss_v1.2_spdif.spin` | `SPDIF_digital_audio_output` |  |
+| `SPI Assembly - Serial Peripheral Interface/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `SPI Assembly - Serial Peripheral Interface/SPI Asm DEMO.spin` | `SPI_Assembly_-_Serial_Peripheral_Interface` |  |
+| `SPI Assembly - Serial Peripheral Interface/SPI_Asm.spin` | `ADS1220_ADC_from_Texas_Instruments` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
+| `SPI Spin - Serial Peripheral Interface/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `SPI Spin - Serial Peripheral Interface/SPI Spin DEMO.spin` | `SPI_Spin_-_Serial_Peripheral_Interface` |  |
+| `SPIDriver/SPIdriver.spin` | `SPIDriver` |  |
+| `SPIN LED blinker/timing.spin` | `SPIN_LED_blinker` |  |
+| `SSD1306 OLED Driver/OLED_084_SSD1306_-_Archive__[Date_2013.11.30__Time_23.34]/!OLED_084_SSD1306.spin` | `SSD1306_OLED_Driver__OLED_084_SSD1306_-_Archive_Date_2013.11.30_Time_23.34` |  |
+| `SSD1306 OLED Driver/OLED_084_SSD1306_-_Archive__[Date_2013.11.30__Time_23.34]/Basic_I2C_Driver.spin` | `SSD1306_OLED_Driver__OLED_084_SSD1306_-_Archive_Date_2013.11.30_Time_23.34` |  |
+| `SSD1306_Driver_Plus/SSD1306_Driver_Plus/FloatString-v1_2.spin` | `Propeller_GPS__Propeller_GPS` | `Propeller_GPS/Propeller_GPS/FloatString-v1_2.spin` |
+| `SSD1306_Driver_Plus/SSD1306_Driver_Plus/SSD1306_Driver_Plus.spin` | `SSD1306_Driver_Plus__SSD1306_Driver_Plus` |  |
+| `SSD1306_Driver_Plus/SSD1306_Driver_Plus/SSD1306_Driver_Plus_Test.spin` | `SSD1306_Driver_Plus__SSD1306_Driver_Plus` |  |
+| `SSD1351 128x128 OLED parallel driver/OLED-SSD1351-test-bst-archive-121109-232027/OLED-SSD1351-test.spin` | `SSD1351_128x128_OLED_parallel_driver__OLED-SSD1351-test-bst-archive-121109-232027` |  |
+| `SSD1351 128x128 OLED parallel driver/OLED-SSD1351-test-bst-archive-121109-232027/SSD1351.spin` | `SSD1351_128x128_OLED_parallel_driver__OLED-SSD1351-test-bst-archive-121109-232027` |  |
+| `SSD1351 128x128 SPI OLED driver/OLED-SSD1351-SPI-test-bst-archive-121112-172156/OLED-SSD1351-SPI-test.spin` | `SSD1351_128x128_SPI_OLED_driver__OLED-SSD1351-SPI-test-bst-archive-121112-172156` |  |
+| `SSD1351 128x128 SPI OLED driver/OLED-SSD1351-SPI-test-bst-archive-121112-172156/SSD1351-SPI.spin` | `SSD1351_128x128_SPI_OLED_driver__OLED-SSD1351-SPI-test-bst-archive-121112-172156` |  |
+| `SYSLOG - Multicog debug & log to SD & Serial/Demo_SYSLOG_v1.3/DS1307_RTCEngine.spin` | `SYSLOG_-_Multicog_debug_log_to_SD_Serial__Demo_SYSLOG_v1.3` |  |
+| `SYSLOG - Multicog debug & log to SD & Serial/Demo_SYSLOG_v1.3/DS1307_SD-MMC_FATEngine.spin` | `SYSLOG_-_Multicog_debug_log_to_SD_Serial__Demo_SYSLOG_v1.3` |  |
+| `SYSLOG - Multicog debug & log to SD & Serial/Demo_SYSLOG_v1.3/Format.spin` | `4D-Systems-uOLED-160-G1SGC` | `4D-Systems-uOLED-160-G1SGC/Format.spin` |
+| `SYSLOG - Multicog debug & log to SD & Serial/Demo_SYSLOG_v1.3/Parallax Serial Terminal.spin` | `SYSLOG_-_Multicog_debug_log_to_SD_Serial__Demo_SYSLOG_v1.3` |  |
+| `Sample Palette Graphics Demo/Graphics.spin` | `Sample_Palette_Graphics_Demo` |  |
+| `Sample Palette Graphics Demo/TV.spin` | `Button` | `Button/TV.spin` |
+| `Say-It Driver/BS2_Functions.spin` | `Say-It_Driver` |  |
+| `Say-It Driver/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Say-It Driver/SayItDriver_VR.spin` | `Say-It_Driver` |  |
+| `Say-It Driver/SayIt_test.spin` | `Say-It_Driver` |  |
+| `Sensirion Demo/FloatString.spin` | `FloatString` | `FloatString/FloatString.spin` |
+| `Sensirion Demo/Sensirion.spin` | `Sensirion_Demo` |  |
+| `Sensirion Demo/SensirionDemo.spin` | `Sensirion_Demo` |  |
+| `Sensirion_full Demo/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `Sensirion_full Demo/FloatString.spin` | `Sensirion_full_Demo` |  |
+| `Sensirion_full Demo/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Sensirion_full Demo/Sensirion_full.spin` | `Sensirion_full_Demo` |  |
+| `Serial Com/Numbers.spin` | `Serial_Com` |  |
+| `Serial Com/Simple_Serial.spin` | `Serial_Com` |  |
+| `Serial Com/serial_com.spin` | `Serial_Com` |  |
+| `Serial Com/serial_com_slave.spin` | `Serial_Com` |  |
+| `Serial Com/serial_com_slave_example.spin` | `Serial_Com` |  |
+| `Serial LCD/Serial_Lcd_-_Archive__Date_2008.03.26__Time_10.48/Simple_Serial.spin` | `ColorPAL` | `ColorPAL/Simple_Serial.spin` |
+| `Serial Router/FullDuplexSerialExt.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank0.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank0A.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank0B.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank1.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank1A.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank1B.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank2.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank2A.spin` | `Serial_Router` |  |
+| `Serial Router/SerialPortBank2B.spin` | `Serial_Router` |  |
+| `Serial Router/Simple_Serial.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
+| `Serial Router/TwelveSerialPorts128.spin` | `Serial_Router` |  |
+| `Serial Router/TwelveSerialPorts32.spin` | `Serial_Router` |  |
+| `Serial Router/TwelveSerialPorts512.spin` | `Serial_Router` |  |
+| `Serial Router/nasa router firmware example 12sp.spin` | `Serial_Router` |  |
+| `Serial Router/serial_output_thingy.spin` | `Serial_Router` |  |
+| `Serial Router/stringoutput_external_buffer.spin` | `ADB_Double_Bridger` | `ADB Double Bridger/stringoutput_external_buffer.spin` |
+| `SerialMirror/SerialMirror.spin` | `SerialMirror` |  |
+| `Servo Pulse Input/ServoInput.spin` | `Servo_Pulse_Input` |  |
+| `Servo Pulse Input/ServoInput_DEMO.spin` | `Servo_Pulse_Input` |  |
+| `Servo-4/servo4.spin` | `Servo-4` |  |
+| `Servo32 V9/Servo32_Ramp_v2.spin` | `Continuous_Rotation_Servo_Position_Reader_v1.0` | `Continuous Rotation Servo Position Reader v1.0/Servo32_Ramp_v2.spin` |
+| `Servo32 V9/Servo32v9.spin` | `Continuous_Rotation_Servo_Position_Reader_v1.0` | `Continuous Rotation Servo Position Reader v1.0/Servo32v9.spin` |
+| `Servo32 V9/Servo32v9_Demo.spin` | `Servo32_V9` |  |
+| `Servos and Encoders Calibration/Propeller Board of Education.spin` | `PropBOE-BOT_Wheel_Encoders` | `PropBOE-BOT Wheel Encoders/Propeller Board of Education.spin` |
+| `Seven Segments of Fun LED Driver/seven_segments_of_fun/seven segment DEMO.spin` | `Seven_Segments_of_Fun_LED_Driver__seven_segments_of_fun` |  |
+| `Seven Segments of Fun LED Driver/seven_segments_of_fun/seven_segments_of_fun.spin` | `Seven_Segments_of_Fun_LED_Driver__seven_segments_of_fun` |  |
+| `Seven segment display driver, and Charlieplex driver/SevenSegment_Charlieplex_driver.spin` | `Seven_segment_display_driver_and_Charlieplex_driver` |  |
+| `Seven segment display driver, and Charlieplex driver/SevenSegment_driver.spin` | `Seven_segment_display_driver_and_Charlieplex_driver` |  |
+| `Seven-segment display/Seven-segment test.spin` | `Seven-segment_display` |  |
+| `Seven-segment display/SevenSegment.spin` | `Seven-segment_display` |  |
+| `Shell Sort/FullDuplexSerialPlus.spin` | `Shell_Sort` |  |
+| `Shell Sort/ShellSort.spin` | `Shell_Sort` |  |
+| `Shell Sort/ShellSortTest.spin` | `Shell_Sort` |  |
+| `Shift Register Object/ShiftRegisterObject.spin` | `Shift_Register_Object` |  |
+| `Shift Register in and out/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Shift Register in and out/Shift input and output.spin` | `Shift_Register_in_and_out` |  |
+| `Shift Register in and out/SimpleDebug.spin` | `Shift_Register_in_and_out` |  |
+| `Simple Debug/SimpleDebug_-_Archive__Date_2008.02.27__Time_15.50/FullDuplexSerial.spin` | `ConfigReader` | `ConfigReader/FullDuplexSerial.spin` |
+| `Simple Debug/SimpleDebug_-_Archive__Date_2008.02.27__Time_15.50/SimpleDebug.spin` | `Simple_Debug__SimpleDebug_-_Archive_Date_2008.02.27_Time_15.50` |  |
+| `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/ADC_Driver.spin` | `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` |  |
+| `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/LCD_DisplayDriver.spin` | `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` |  |
+| `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/LM34_SensorDemo.spin` | `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` |  |
+| `Simple Driver for Parallax LCD Displays/LCD_Driver/ADC_Driver.spin` | `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` | `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/ADC_Driver.spin` |
+| `Simple Driver for Parallax LCD Displays/LCD_Driver/LCD_DisplayDriver.spin` | `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` | `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/LCD_DisplayDriver.spin` |
+| `Simple Driver for Parallax LCD Displays/LCD_Driver/LM34_SensorDemo.spin` | `Simple_Driver_for_ADC0831_A_to_D_Converter__ADC0831_Driver` | `Simple Driver for ADC0831 A to D Converter/ADC0831_Driver/LM34_SensorDemo.spin` |
+| `Simple GPS-Module Test Program/Extended_FDSerial.spin` | `Simple_GPS-Module_Test_Program` |  |
+| `Simple GPS-Module Test Program/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Simple GPS-Module Test Program/GPS_Basic_RMC_ Demo.spin` | `Simple_GPS-Module_Test_Program` |  |
+| `Simple GPS-Module Test Program/Timing.spin` | `LED-Counter_V2` | `LED-Counter_V2/Timing.spin` |
+| `Simple Numbers/Simple_Numbers.spin` | `Modem_Bell_202` | `Modem, Bell 202/Simple_Numbers.spin` |
+| `Simple OLED-96-G1 driver/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Simple Propeller Assembly Debugger (SPAD)/FullDuplexSerialPlus_Plus.spin` | `Simple_Propeller_Assembly_Debugger_SPAD` |  |
+| `Simple Propeller Assembly Debugger (SPAD)/SimplePropellerAssemblyDebugger.spin` | `Simple_Propeller_Assembly_Debugger_SPAD` |  |
+| `Simple Propeller Assembly Debugger (SPAD)/SimplePropellerAssemblyDebugger_LedDemo.spin` | `Simple_Propeller_Assembly_Debugger_SPAD` |  |
+| `Simple Propeller Assembly Debugger (SPAD)/SimplePropellerAssemblyDebugger_MainDemo.spin` | `Simple_Propeller_Assembly_Debugger_SPAD` |  |
+| `Simple Propeller Assembly Debugger (SPAD)/SimplePropellerAssemblyDebugger_ReadMeDemo.spin` | `Simple_Propeller_Assembly_Debugger_SPAD` |  |
+| `Simple Propeller Assembly Debugger (SPAD)/SimplePropellerAssemblyDebugger_SimpleDemo.spin` | `Simple_Propeller_Assembly_Debugger_SPAD` |  |
+| `Simple Propeller Assembly Debugger (SPAD)/SimplePropellerAssemblyDebugger_YourDemo.spin` | `Simple_Propeller_Assembly_Debugger_SPAD` |  |
+| `Simple Radio Control Capture & Repeat to Servo/Simple_Radio_Control_Capture__Repeat/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Simple Radio Control Capture & Repeat to Servo/Simple_Radio_Control_Capture__Repeat/Servo32v3.spin` | `Simple_Radio_Control_Capture_Repeat_to_Servo__Simple_Radio_Control_Capture_Repeat` |  |
+| `Simple Radio Control Capture & Repeat to Servo/Simple_Radio_Control_Capture__Repeat/Simple_Radio_Control_Capture_&_Repeat.spin` | `Simple_Radio_Control_Capture_Repeat_to_Servo__Simple_Radio_Control_Capture_Repeat` |  |
+| `Simple SD Boot Loader/SimpleSDBootLoader.spin` | `Simple_SD_Boot_Loader` |  |
+| `Simple Serial/Simple_Serial.spin` | `Simple_Serial` |  |
+| `Simple Serial/Simple_Serial_-_Archive__[Date_2014.02.07__Time_10.37]/Simple_Serial.spin` | `Simple_Serial__Simple_Serial_-_Archive_Date_2014.02.07_Time_10.37` |  |
+| `SimpleSD/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `SimpleSD/SDCard.spin` | `SimpleSD` |  |
+| `SimpleSD/SimpleSD.spin` | `SimpleSD` |  |
+| `Singing (Seven)/SingingDemoSeven_-_Archive__Date_2008.02.27__Time_14.49/SingingDemoSeven.spin` | `Singing_Seven__SingingDemoSeven_-_Archive_Date_2008.02.27_Time_14.49` |  |
+| `Single Pin Sigma Delta ADC Driver v1/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Single Pin Sigma Delta ADC Driver v1/Single Pin Sigma Delta ADC DEMO.spin` | `Single_Pin_Sigma_Delta_ADC_Driver_v1` |  |
+| `Single Pin Sigma Delta ADC Driver v1/Single Pin Sigma Delta ADC Driver v1.spin` | `Single_Pin_Sigma_Delta_ADC_Driver_v1` |  |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/GPS demo.spin` | `Single_cog_GPS_receiver_parser_converter__GPS_demo_-_Archive` |  |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/GPS generator.spin` | `Single_cog_GPS_receiver_parser_converter__GPS_demo_-_Archive` |  |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/GPS parser 1.03.spin` | `Single_cog_GPS_receiver_parser_converter__GPS_demo_-_Archive` |  |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/FullDuplexSerial.spin` | `Adafruit_16_channels_Servo_Driver_PCA9685` | `Adafruit 16 channels Servo Driver (PCA9685)/FullDuplexSerial.spin` |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/GPS demo lite.spin` | `Single_cog_GPS_receiver_parser_converter__GPS_demo_lite_-_Archive` |  |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/GPS generator.spin` | `Single_cog_GPS_receiver_parser_converter__GPS_demo_-_Archive` | `Single cog GPS receiver, parser, & converter/GPS_demo_-_Archive/GPS generator.spin` |
+| `Single cog GPS receiver, parser, & converter/GPS_demo_lite_-_Archive/GPS parser lite 1.03.spin` | `Single_cog_GPS_receiver_parser_converter__GPS_demo_lite_-_Archive` |  |
+| `Sixteen-segment display/Sixteen-segment_V1.6_-_Archive__[Date_2014.12.21__Time_20.43]/STRINGS.spin` | `Sixteen-segment_display__Sixteen-segment_V1.6_-_Archive_Date_2014.12.21_Time_20.43` |  |
+| `Sixteen-segment display/Sixteen-segment_V1.6_-_Archive__[Date_2014.12.21__Time_20.43]/SixteenSegment.spin` | `Sixteen-segment_display__Sixteen-segment_V1.6_-_Archive_Date_2014.12.21_Time_20.43` |  |
+| `Software-only RFID reader/access-list-sample.spin` | `Software-only_RFID_reader` |  |
+| `Software-only RFID reader/rfid-lf.spin` | `Software-only_RFID_reader` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/Analemma_Trace_Demo.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/DoNothing.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/Float32A.spin` | `Floating_Point` | `Floating Point/Float32A.spin` |
+| `Solar Position Calculator & Almanac/solarobject_1/Float32Full.spin` | `Floating_Point` | `Floating Point/Float32Full.spin` |
+| `Solar Position Calculator & Almanac/solarobject_1/FloatMath.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/FloatMath.spin` |
+| `Solar Position Calculator & Almanac/solarobject_1/FloatString.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Solar Position Calculator & Almanac/solarobject_1/Helio_Stat_Demo.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/PWM2C_SEREngine.spin` | `Dual_Servo_Driver__PWM2C_SERDemo_2` | `Dual Servo Driver/PWM2C_SERDemo_2/PWM2C_SEREngine.spin` |
+| `Solar Position Calculator & Almanac/solarobject_1/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Solar Position Calculator & Almanac/solarobject_1/PropellerRTC_Emulator_Modified.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/Simple_Serial.spin` | `Simple_Serial` | `Simple Serial/Simple_Serial.spin` |
+| `Solar Position Calculator & Almanac/solarobject_1/Solar2.4.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/Solar_Almanac.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/Solar_Path_Demo.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/Solar_Servo_Calibration.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Solar Position Calculator & Almanac/solarobject_1/Solar_Tracker_Demo.spin` | `Solar_Position_Calculator_Almanac__solarobject_1` |  |
+| `Sonar SRF-04/J-SonarSFR04-v1.spin` | `Sonar_SRF-04` |  |
+| `Sony IR Decoder/BS2_Functions.spin` | `Sony_IR_Decoder` |  |
+| `Sony IR Decoder/SevenSegment.spin` | `Sony_IR_Decoder` |  |
+| `Sony IR Decoder/Sony_IR_Decoder.spin` | `Sony_IR_Decoder` |  |
+| `Sony Playstation 2 Controller/PS2_Controller.spin` | `Sony_Playstation_2_Controller` |  |
+| `Sony Playstation 2 Controller/PS2_Controller_Serial_demo.spin` | `Sony_Playstation_2_Controller` |  |
+| `Sorting Algorithms in SPIN or PASM/SortingAlgorithms102/sort_dec.spin` | `Sorting_Algorithms_in_SPIN_or_PASM__SortingAlgorithms102` |  |
+| `Sorting Algorithms in SPIN or PASM/SortingAlgorithms102/sort_string.spin` | `Sorting_Algorithms_in_SPIN_or_PASM__SortingAlgorithms102` |  |
+| `Spare COGs/sparecogs.spin` | `Spare_COGs` |  |
+| `SparkFun Serial LCD driver/SparkFun_Serial_LCD_3/SparkFun_Serial_LCD.spin` | `SparkFun_Serial_LCD_driver__SparkFun_Serial_LCD_3` |  |
+| `SparkFun Serial LCD driver/SparkFun_Serial_LCD_3/demo.spin` | `SparkFun_Serial_LCD_driver__SparkFun_Serial_LCD_3` |  |
+| `Sparkfun graphic backpack GLCD driver/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `Sparkfun's Huge LCD with Bigchars from ROM/HugeLcdDriver1.10_db.spin` | `Sparkfun_s_Huge_LCD_with_Bigchars_from_ROM` |  |
+| `Sparkfun's Huge LCD with Bigchars from ROM/HugeLcdDriver1.10_nodb.spin` | `Sparkfun_s_Huge_LCD_with_Bigchars_from_ROM` |  |
+| `Sparkfun's Huge LCD with Bigchars from ROM/Simple_Numbers.spin` | `Modem_Bell_202` | `Modem, Bell 202/Simple_Numbers.spin` |
+| `Speaker Driver/E555_SPKDemo/#E555_SPKDemo.spin` | `Speaker_Driver__E555_SPKDemo` |  |
+| `Speaker Driver/E555_SPKDemo/E555_SPKEngine.spin` | `Speaker_Driver__E555_SPKDemo` |  |
+| `Speech Recognition (comparison)/speechrecognition/Dual_ADC1.spin` | `Speech_Recognition_comparison__speechrecognition` |  |
+| `Speech Recognition (comparison)/speechrecognition/TV.spin` | `Button` | `Button/TV.spin` |
+| `Spin Stamp Code for the Boe-Bot/AsciiName.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/BothServosThreeSeconds.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/CenterServoP12.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/CenterServoP13.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/Ch02Prj01_DimlyLitLED.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/Ch02Prj02_4RotationCombinations.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/Ch03Prj01_TestCompleteTone.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/Ch03Prj02_DebuginMotion.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/ControlServoRunTimes.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/CountToTen.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/CountToTenYourTurn.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/CountToTenYourTurn_1.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/FullDuplexSerialPlus.spin` | `Shell_Sort` | `Shell Sort/FullDuplexSerialPlus.spin` |
+| `Spin Stamp Code for the Boe-Bot/HelloBoeBot.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloBoeBotCh01Project01.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloBoeBotCh01Project02.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloBoeBotCh01Project03.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloBoeBotYourTurn.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloBoeBotYourTurn_1.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloOnceEverySecond.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloOnceEverySecondStartResetIndicator.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HelloOnceEverySecondYourTurn.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HighLowLed.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/HighLowLedYourTurn.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/LeftServoTest.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/Piezospeaker.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/PulseBothLeds.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/PulseBothLedsYourTurn.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/PulseBothLedsYourTurn_1.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/PulseBothLedsYourTurn_2.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/PulseBothLedsYourTurn_3.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/PulseP13Led.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/RightServoTest.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/ServoP12Clockwise.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/ServoP12CounterClockwise.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/ServoP13Clockwise.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/ServoP13CounterClockwise.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/ServosP13CcwP12Cw.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/Square Wave.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/StartResetIndicator.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/TestServoSpeed.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/TimedMessages.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/TimedMessagesYourTurn.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/VariablesAndSimpleMath.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin Stamp Code for the Boe-Bot/VariablesAndSimpleMathYourTurn.spin` | `Spin_Stamp_Code_for_the_Boe-Bot` |  |
+| `Spin and Pasm Debugger - Zero footprint/ClusoDebuggerDemoPasm_275.spin` | `Spin_and_Pasm_Debugger_-_Zero_footprint` |  |
+| `Spin and Pasm Debugger - Zero footprint/ClusoDebugger_276.spin` | `Spin_and_Pasm_Debugger_-_Zero_footprint` |  |
+| `Spin and Pasm Debugger - Zero footprint/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Spin object to drive TMS9918A (or compatible) Video Display Processor/TMS9918_spin/TMS9918.spin` | `Spin_object_to_drive_TMS9918A_or_compatible_Video_Display_Processor__TMS9918_spin` |  |
+| `Spin object to drive TMS9918A (or compatible) Video Display Processor/TMS9918_spin/TMS9918_test.spin` | `Spin_object_to_drive_TMS9918A_or_compatible_Video_Display_Processor__TMS9918_spin` |  |
+| `SpinLMM/SpinLMM10/HalfDuplexSerial.spin` | `SpinLMM__SpinLMM10` |  |
+| `SpinLMM/SpinLMM10/SpinLMM.spin` | `I2C_LMM_drivers` | `I2C LMM drivers/SpinLMM.spin` |
+| `SpinLMM/SpinLMM10/demo.spin` | `SpinLMM__SpinLMM10` |  |
+| `SpinLMM/SpinLMM10/float_lmm.spin` | `SpinLMM__SpinLMM10` |  |
+| `SpinLMM/SpinLMM10/floatstr.spin` | `SpinLMM__SpinLMM10` |  |
+| `Spinneret & Micro SD Card Web Page/Auxiliary_Files/STREngine.spin` | `Spinneret_Micro_SD_Card_Web_Page__Auxiliary_Files` |  |
+| `Spinneret & Micro SD Card Web Page/Auxiliary_Files/W5100_Indirect_Driver.spin` | `Spinneret_Micro_SD_Card_Web_Page__Auxiliary_Files` |  |
+| `Spinneret & Micro SD Card Web Page/Auxiliary_Files/fsrw.spin` | `Spinneret_Micro_SD_Card_Web_Page__Auxiliary_Files` |  |
+| `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/Parallax Serial Terminal.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` |  |
+| `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/STREngine.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` |  |
+| `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/Spinneret_Micro_SD_Card_WebPage_01.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` |  |
+| `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/W5100_Indirect_Driver.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` |  |
+| `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/fsrw.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` |  |
+| `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/safe_spi.spin` | `Micro_SD_Card` | `Micro_SD_Card/safe_spi.spin` |
+| `Stack Length 2/Stack_Length_2.spin` | `Stack_Length_2` |  |
+| `Stack Length/Stack_Length_Demo_-_Archive__Date_2010.03.19__Time_11.05/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Stack Length/Stack_Length_Demo_-_Archive__Date_2010.03.19__Time_11.05/Stack Length Demo.spin` | `Stack_Length__Stack_Length_Demo_-_Archive_Date_2010.03.19_Time_11.05` |  |
+| `Stack Length/Stack_Length_Demo_-_Archive__Date_2010.03.19__Time_11.05/Stack Length.spin` | `Stack_Length__Stack_Length_Demo_-_Archive_Date_2010.03.19_Time_11.05` |  |
+| `Stepper Motor Driver (PASM)/LCD_16x2_8Bit.spin` | `Stepper_Motor_Driver_PASM` |  |
+| `Stepper Motor Driver (PASM)/_StepDriver.spin` | `Stepper_Motor_Driver_PASM` |  |
+| `Stereo Spatializer/SpatialSoundDemo_-_Archive__Date_2008.02.27__Time_14.44/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
+| `Stingray motor & motion control/SRMotorControl.spin` | `Stingray_motor_motion_control` |  |
+| `String Library/ASCII0_STREngine_1.spin` | `String_Library` |  |
+| `StringKeyMap/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `StringKeyMap/StringKeyMap.spin` | `StringKeyMap` |  |
+| `StringKeyMap/StringKeyMap_demo.spin` | `StringKeyMap` |  |
+| `Strings Library v2/STRINGS2/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Strings Library v2/STRINGS2/STRINGS.spin` | `Strings_Library_v2__STRINGS2` |  |
+| `Strings Library v2/STRINGS2/STRINGS2.spin` | `Strings_Library_v2__STRINGS2` |  |
+| `Strings Library v2/STRINGS2/STRINGS_simple_demo.spin` | `Strings_Library_v2__STRINGS2` |  |
+| `Strings Library v2/STRINGS2/STRINGS_speed_demo.spin` | `Strings_Library_v2__STRINGS2` |  |
+| `Strings Library/STRINGS/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Strings Library/STRINGS/STRINGS.spin` | `Strings_Library__STRINGS` |  |
+| `Strings Library/STRINGS/STRINGS_demo.spin` | `Strings_Library__STRINGS` |  |
+| `Strings Library/STRINGS/STRINGS_simple_demo.spin` | `Strings_Library__STRINGS` |  |
+| `Succesive Aproximation Normalization Filter/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Succesive Aproximation Normalization Filter/Succesive Aproximation Normalization Filter v1.1 DEMO.spin` | `Succesive_Aproximation_Normalization_Filter` |  |
+| `Succesive Aproximation Normalization Filter/Succesive Aproximation Normalization Filter v1.1.spin` | `Succesive_Aproximation_Normalization_Filter` |  |
+| `Super Sound v2.0/DTMF.spin` | `DTMF` | `DTMF/DTMF.spin` |
+| `Super Sound v2.0/Synth.spin` | `Ciphers` | `Ciphers/Synth.spin` |
+| `Super Sound v2.0/ciphers.spin` | `Ciphers` | `Ciphers/ciphers.spin` |
+| `Super Sound v2.0/morse_code.spin` | `Morse_Code_V1.2` | `Morse Code V1.2/morse_code.spin` |
+| `Sure Electronics 6432 bi-color LED Matrix Driver/6432_Demo_10.spin` | `Sure_Electronics_6432_bi-color_LED_Matrix_Driver` |  |
+| `Sure Electronics 6432 bi-color LED Matrix Driver/6432_Driver_10.spin` | `Sure_Electronics_6432_bi-color_LED_Matrix_Driver` |  |
+| `Sure Electronics 6432 bi-color LED Matrix Driver/6432_Graphics_10.spin` | `Sure_Electronics_6432_bi-color_LED_Matrix_Driver` |  |
+| `Sure Transceiver Demo/ABoard.spin` | `Sure_Transceiver_Demo` |  |
+| `Sure Transceiver Demo/BBoard.spin` | `Sure_Transceiver_Demo` |  |
+| `Sure Transceiver Demo/FourPortSerial.spin` | `Sure_Transceiver_Demo` |  |
+| `Sure Transceiver Demo/MyLed1.spin` | `Sure_Transceiver_Demo` |  |
+| `Sure Transceiver Demo/SureDemo.spin` | `Sure_Transceiver_Demo` |  |
+| `Synth/Synth.spin` | `Ciphers` | `Ciphers/Synth.spin` |
+| `T6963 240x128 Driver/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
+| `T6963 240x128 Driver/T6963_240x128_1_1.spin` | `T6963_240x128_Driver` |  |
+| `TCM Sensor/TCMDemo/FloatMath.spin` | `3-Axis_CNC_Control_Package__3-Axis_CNC_1__Config.ovl` | `3-Axis CNC Control Package/3-Axis_CNC_1/Config.ovl/FloatMath.spin` |
+| `TCM Sensor/TCMDemo/FloatString.spin` | `Sensirion_full_Demo` | `Sensirion_full Demo/FloatString.spin` |
+| `TCM Sensor/TCMDemo/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `TCM Sensor/TCMDemo/TCMSensor.spin` | `TCM_Sensor__TCMDemo` |  |
+| `TCM75 and HP03D I2C drivers/Basic_I2C_Driver.spin` | `Lis302DL_LIS3LV02DQ_I2C_driver` | `Lis302DL & LIS3LV02DQ I2C driver/Basic_I2C_Driver.spin` |
+| `TCM75 and HP03D I2C drivers/Synth.spin` | `Automotive_sensors_system_simulator` | `Automotive sensors system simulator/Synth.spin` |
+| `TCM75 and HP03D I2C drivers/config.spin` | `TCM75_and_HP03D_I2C_drivers` |  |
+| `TCM75 and HP03D I2C drivers/pcFullDuplexSerial4FC.spin` | `Multiple_serial_port_driver` | `Multiple serial port driver/pcFullDuplexSerial4FC.spin` |
+| `TCS3200-DB Driver/Serial.spin` | `TCS3200-DB_Driver` |  |
+| `TCS3200-DB Driver/TAOSDriver.spin` | `TCS3200-DB_Driver` |  |
+| `TCS3200-DB Driver/TAOSExample.spin` | `TCS3200-DB_Driver` |  |
+| `TCS3471 Color Light-to-Digital Converter/Basic_I2C_Driver_1.spin` | `TCS3471_Color_Light-to-Digital_Converter` |  |
+| `TCS3471 Color Light-to-Digital Converter/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `TCS3471 Color Light-to-Digital Converter/TCS3471.spin` | `TCS3471_Color_Light-to-Digital_Converter` |  |
+| `TCS3471 Color Light-to-Digital Converter/TCS3471_test.spin` | `TCS3471_Color_Light-to-Digital_Converter` |  |
+| `TLC1543 11 channel 5V 38k SPS serial ADC driver/BBTestsADC1543.spin` | `TLC1543_11_channel_5V_38k_SPS_serial_ADC_driver` |  |
+| `TLC1543 11 channel 5V 38k SPS serial ADC driver/TLC1543ADC.spin` | `TLC1543_11_channel_5V_38k_SPS_serial_ADC_driver` |  |
+| `TLC1543 11 channel 5V 38k SPS serial ADC driver/TLC1543ADC_H.spin` | `TLC1543_11_channel_5V_38k_SPS_serial_ADC_driver` |  |
+| `TLC5940 Driver/Brilldea-GSCLK-Driver-Ver001.spin` | `TLC5940_Driver` |  |
+| `TLC5940 Driver/Brilldea-TLC5940-Driver-Ver006.spin` | `TLC5940_Driver` |  |
+| `TLC5940_Driver/Example.spin` | `TLC5940_Driver_2` |  |
+| `TLC5940_Driver/GSCLK_Driver.spin` | `TLC5940_Driver_2` |  |
+| `TLC5940_Driver/TLC5940_Driver.spin` | `TLC5940_Driver_2` |  |
+| `TLV2543 ADC driver/adctest.spin` | `TLV2543_ADC_driver` |  |
+| `TLV2543 ADC driver/config.spin` | `Multiple_serial_port_driver` | `Multiple serial port driver/config.spin` |
+| `TLV2543 ADC driver/pcFullDuplexSerial4FC.spin` | `Multiple_serial_port_driver` | `Multiple serial port driver/pcFullDuplexSerial4FC.spin` |
+| `TLV2543 ADC driver/tlv2543.spin` | `TLV2543_ADC_driver` |  |
+| `TMP102 Digital Thermostat Spin Driver/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `TMP102 Digital Thermostat Spin Driver/TMP102 Demo.spin` | `TMP102_Digital_Thermostat_Spin_Driver` |  |
+| `TMP102 Digital Thermostat Spin Driver/TMP102.spin` | `TMP102_Digital_Thermostat_Spin_Driver` |  |
+| `TPA81Object/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `TSL1401 Linescan Imaging Sensor Binary Driver/FullDuplexSerialPlus.spin` | `Microchip_3202-B_2-channel_12-bit_ADC` | `Microchip 3202-B 2-channel 12-bit ADC/FullDuplexSerialPlus.spin` |
+| `TSL1401 Linescan Imaging Sensor Binary Driver/TSL1401Binary.spin` | `TSL1401_Linescan_Imaging_Sensor_Binary_Driver` |  |
+| `TSL1401 Linescan Imaging Sensor Binary Driver/TestTSL1401Binary.spin` | `TSL1401_Linescan_Imaging_Sensor_Binary_Driver` |  |
+| `TSL230 driver and demo/TSL230R_Demo/tsl230 DEMO - Archive  [Date 2007.12.21  Time 17.25]/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `TSL230 driver and demo/TSL230R_Demo/tsl230 DEMO - Archive  [Date 2007.12.21  Time 17.25]/tsl230.spin` | `TSL230_driver_and_demo__TSL230R_Demo__tsl230_DEMO_-_Archive_Date_2007.12.21_Time_17.25` |  |
+| `TSL230 driver and demo/TSL230R_Demo/tsl230 simple DEMO - Archive  [Date 2007.12.21  Time 17.26]/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `TSL230_clockin_demo/Blinker.spin` | `TSL230_clockin_demo` |  |
+| `TSL3301 digital line sensor driver/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `TSL3301 digital line sensor driver/TSL3301_driver_spn_v1.spin` | `TSL3301_digital_line_sensor_driver` |  |
+| `TSL3301 digital line sensor driver/TSL3301_driver_v1.spin` | `TSL3301_digital_line_sensor_driver` |  |
+| `TV Terminal/TV_Terminal_Demo_-_Archive__Date_2008.02.27__Time_13.08/Graphics.spin` | `Ciphers` | `Ciphers/Graphics.spin` |
+| `TV Terminal/TV_Terminal_Demo_-_Archive__Date_2008.02.27__Time_13.08/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `TV Text/TV_Text_Demo_-_Archive__Date_2008.02.27__Time_13.56/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `TV/TV.spin` | `1-wire_Routines_in_Spin` | `1-wire Routines in Spin/TV.spin` |
+| `Tele-op Bot/CommControl.spin` | `Tele-op_Bot` |  |
+| `Tele-op Bot/MotorControl.spin` | `Tele-op_Bot` |  |
+| `Tele-op Bot/MyLiteKit.spin` | `Tele-op_Bot` |  |
+| `Tele-op Bot/SensorControl.spin` | `Tele-op_Bot` |  |
+| `Tele-op Bot/Servo8Fast_vZ2.spin` | `Tele-op_Bot` |  |
+| `Tele-op Bot/ToF_edited.spin` | `Tele-op_Bot` |  |
+| `Tele-op Bot/Ultra.spin` | `Tele-op_Bot` |  |
+| `Tele-op Bot/i2cDriver.spin` | `Tele-op_Bot` |  |
+| `Template for 5.00Mhz crystal/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
+| `Template for 5.00Mhz crystal/Keyboard.spin` | `DropDownMenu__DropDownMenu_1.0_-_Archive_Date_2009.04.28_Time_14.55` | `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` |
+| `Template for 5.00Mhz crystal/Mouse.spin` | `Template_for_5.00Mhz_crystal` |  |
+| `Template for 5.00Mhz crystal/Synth.spin` | `Template_for_5.00Mhz_crystal` |  |
+| `Template for 5.00Mhz crystal/TV.spin` | `Button` | `Button/TV.spin` |
+| `Template for 5.00Mhz crystal/VGA.spin` | `Template_for_5.00Mhz_crystal` |  |
+| `Template for 6.25Mhz crystal/Graphics.spin` | `HM55B_Compass_Module_TV_and_Serial_DEMO` | `HM55B Compass Module TV and Serial DEMO/Graphics.spin` |
+| `Template for 6.25Mhz crystal/Keyboard.spin` | `DropDownMenu__DropDownMenu_1.0_-_Archive_Date_2009.04.28_Time_14.55` | `DropDownMenu/DropDownMenu_1.0_-_Archive__Date_2009.04.28__Time_14.55/Keyboard.spin` |
+| `Template for 6.25Mhz crystal/Mouse.spin` | `Template_for_5.00Mhz_crystal` | `Template for 5.00Mhz crystal/Mouse.spin` |
+| `Template for 6.25Mhz crystal/Synth.spin` | `Template_for_5.00Mhz_crystal` | `Template for 5.00Mhz crystal/Synth.spin` |
+| `Template for 6.25Mhz crystal/TV.spin` | `Button` | `Button/TV.spin` |
+| `Template for 6.25Mhz crystal/VGA.spin` | `Template_for_5.00Mhz_crystal` | `Template for 5.00Mhz crystal/VGA.spin` |
+| `Texas Instruments SN76489 emulator/TI_SN76489/Cog_SPI_Driver_014.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Texas Instruments SN76489 emulator/TI_SN76489/JB_tv_02.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Texas Instruments SN76489 emulator/TI_SN76489/JTC_Tile_Drv.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Texas Instruments SN76489 emulator/TI_SN76489/JTC_Tile_Renderer.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Texas Instruments SN76489 emulator/TI_SN76489/SN76489_031.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Texas Instruments SN76489 emulator/TI_SN76489/Serial_keyboard_010.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Texas Instruments SN76489 emulator/TI_SN76489/Sound_Bounces.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Texas Instruments SN76489 emulator/TI_SN76489/Sound_Explosions.spin` | `Texas_Instruments_SN76489_emulator__TI_SN76489` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/InputField.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/Keyboard.spin` | `Ciphers` | `Ciphers/Keyboard.spin` |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/MenuItem.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/PushButton.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/RadioCheck.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/SimpleBox.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/Simple_Numbers.spin` | `Modem_Bell_202` | `Modem, Bell 202/Simple_Numbers.spin` |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/SpinBox.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/StatusLamp.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/TextBox.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/Timer.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Text based GUI for VGA_HiRes_Text Driver (revised)/VGAHiResTextGUIDemo1.2/VGA_HiRes_Text.spin` | `Text_based_GUI_for_VGA_HiRes_Text_Driver_revised__VGAHiResTextGUIDemo1.2` |  |
+| `Thermal Imager Demo (ZyTemp to VGA)/Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Thermal Imager Demo (ZyTemp to VGA)/Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10/SPI_Spin.spin` | `Thermal_Imager_Demo_ZyTemp_to_VGA__Thermal_Imager_-_Archive_Date_2010.05.18_Time_03.10` |  |
+| `Thermal Imager Demo (ZyTemp to VGA)/Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10/VGA_128x96_Bitmap.spin` | `Thermal_Imager_Demo_ZyTemp_to_VGA__Thermal_Imager_-_Archive_Date_2010.05.18_Time_03.10` |  |
+| `Time/Time.spin` | `Time` |  |
+| `Timer/Timer-Object/Serial_Lcd.spin` | `Timer__Timer-Object` |  |
+| `Timer/Timer-Object/Timer.spin` | `Timer__Timer-Object` |  |
+| `Timer32/Timer32_1/Timer32.spin` | `Timer32__Timer32_1` |  |
+| `Timer_PlusCountdown/Timer_plus_countdown.spin` | `Timer_PlusCountdown` |  |
+| `Timing.spin/Timing.spin` | `Timing.spin` |  |
+| `Tiny Logo for the S2/tinylogo_2/FullDuplexSerialPlus.spin` | `Tiny_Logo_for_the_S2__tinylogo_2` |  |
+| `Tiny Logo for the S2/tinylogo_2/Heap.spin` | `Tiny_Logo_for_the_S2__tinylogo_2` |  |
+| `Tiny Logo for the S2/tinylogo_2/Map.spin` | `Tiny_Logo_for_the_S2__tinylogo_2` |  |
+| `Tiny Logo for the S2/tinylogo_2/TinyLogo.spin` | `Tiny_Logo_for_the_S2__tinylogo_2` |  |
+| `Tiny Logo for the S2/tinylogo_2/s2Mini.spin` | `Tiny_Logo_for_the_S2__tinylogo_2` |  |
+| `Tiny Logo for the S2/tinylogo_2/s2_musicMini.spin` | `Tiny_Logo_for_the_S2__tinylogo_2` |  |
+| `Trending Barometer/29124_altimeter.spin` | `Trending_Barometer` |  |
+| `Trending Barometer/DS1302_full.spin` | `Trending_Barometer` |  |
+| `Trending Barometer/I2C_ROMEngine.spin` | `Generic_I2C_EEPROM_Driver__I2C_ROMDemo_1` | `Generic I2C EEPROM Driver/I2C_ROMDemo_1/I2C_ROMEngine.spin` |
+| `Trending Barometer/Simple_Numbers.spin` | `DS1302_full` | `DS1302_full/Simple_Numbers.spin` |
+| `Trending Barometer/Simple_Serial.spin` | `APRS_Object__APRS_Demo_-_Archive_Date_2012.04.11_Time_21.23` | `APRS Object/APRS_Demo_-_Archive__Date_2012.04.11__Time_21.23/Simple_Serial.spin` |
+| `Trigonometric Integer Math Library/SL32_INTEngine_2.spin` | `Trigonometric_Integer_Math_Library` |  |
+| `UART DataLogger Lite/DataLogger_Lite_CSV.spin` | `UART_DataLogger_Lite` |  |
+| `UART DataLogger Lite/DataLogger_Lite_Driver.spin` | `UART_DataLogger_Lite` |  |
+| `UART DataLogger Lite/Parallax Serial Terminal.spin` | `UART_DataLogger_Lite` |  |
+| `UART Datalogger/DataLogger_UART_Demo.spin` | `UART_Datalogger` |  |
+| `UART Datalogger/DataLogger_UART_Driver.spin` | `UART_Datalogger` |  |
+| `UART Datalogger/Parallax Serial Terminal.spin` | `UART_DataLogger_Lite` | `UART DataLogger Lite/Parallax Serial Terminal.spin` |
+| `USB and Bluetooth Host Stack/bluetooth-hciusb.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/bluetooth-host.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/bluetooth-keyring-test.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/bluetooth-keyring.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/bluetooth-ring.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/bluetooth-serial.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/fsrw-usb.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/serial-demo.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-bluetooth.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-enumerate.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-fsrw-usb.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-ft232-loopback.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-ft232.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-hid.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-modem.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/test-storage.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/usb-fs-host-debug-bluetooth.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/usb-fs-host-debug.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/usb-fs-host.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/usb-ft232.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/usb-modem.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `USB and Bluetooth Host Stack/usb-storage.spin` | `USB_and_Bluetooth_Host_Stack` |  |
+| `Ultrasonic_VGA_Demo/Ultrasonic_VGA_Demo.spin` | `Ultrasonic_VGA_Demo` |  |
+| `Unipolar Stepper/Unipolar Stepper.spin` | `Unipolar_Stepper` |  |
+| `Unsigned Integer Math Functions/umath.spin` | `I2C_LMM_drivers` | `I2C LMM drivers/umath.spin` |
+| `VB6 and Google/hello_07_-_Archive__Date_2011.07.24__Time_22.31/Parallax Serial Terminal.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` | `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/Parallax Serial Terminal.spin` |
+| `VB6 and Google/hello_07_-_Archive__Date_2011.07.24__Time_22.31/hello_07.spin` | `VB6_and_Google__hello_07_-_Archive_Date_2011.07.24_Time_22.31` |  |
+| `VB6 or VB.Net with LED/hello_05_-_Archive__Date_2011.07.07__Time_08.39/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `VB6 or VB.Net with LED/hello_05_-_Archive__Date_2011.07.07__Time_08.39/hello_05.spin` | `VB6_or_VB.Net_with_LED__hello_05_-_Archive_Date_2011.07.07_Time_08.39` |  |
+| `VC0706 serial JPEG camera driver/vc0706_driver.spin` | `VC0706_serial_JPEG_camera_driver` |  |
+| `VEX RC Receiver De-multiplexer/VEXDemux.spin` | `VEX_RC_Receiver_De-multiplexer` |  |
+| `VGA 1280x1024 Tile Driver with Cursor/VGA_Tile_Driver_Demo2_-_Archive__Date_2008.02.27__Time_15.00/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
+| `VGA 1280x1024 Tile Driver with Cursor/VGA_Tile_Driver_Demo2_-_Archive__Date_2008.02.27__Time_15.00/vga_1280x1024_tile_driver_with_cursor.spin` | `VGA_1280x1024_Tile_Driver_with_Cursor__VGA_Tile_Driver_Demo2_-_Archive_Date_2008.02.27_Time_15.00` |  |
+| `VGA 1600x1200 Tile Driver with Cursor/VGA_Tile_Driver_Demo3_-_Archive__Date_2008.02.27__Time_15.03/vga_1600x1200_tile_driver_with_cursor.spin` | `VGA_1600x1200_Tile_Driver_with_Cursor__VGA_Tile_Driver_Demo3_-_Archive_Date_2008.02.27_Time_15.03` |  |
+| `VGA 40x18 ROM Font/VGA_40x18_rom_text.spin` | `VGA_40x18_ROM_Font` |  |
+| `VGA 40x18 ROM Font/vga_40x18_rom_hc.spin` | `VGA_40x18_ROM_Font` |  |
+| `VGA 40x18 ROM Font/vga_40x18_rom_rc.spin` | `VGA_40x18_ROM_Font` |  |
+| `VGA 512x384 Bitmap/VGA_512x384_Bitmap_Demo_-_Archive__Date_2008.02.27__Time_13.35/VGA_512x384_Bitmap.spin` | `Microphone_to_VGA__microphone_to_vga_-_Archive_Date_2008.02.27_Time_13.36` | `Microphone to VGA/microphone_to_vga_-_Archive__Date_2008.02.27__Time_13.36/VGA_512x384_Bitmap.spin` |
+| `VGA HiRes Font Pack - Onkyo's VFD Font with Single & Double Box Drawing/onesys_font.spin` | `VGA_HiRes_Font_Pack_-_Onkyo_s_VFD_Font_with_Single_Double_Box_Drawing` |  |
+| `VGA HiRes Text/VGA_HiRes_Text_Demo_-_Archive__Date_2008.02.27__Time_15.06/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
+| `VGA HiRes Text/VGA_HiRes_Text_Demo_-_Archive__Date_2008.02.27__Time_15.06/VGA_HiRes_Text.spin` | `VGA_HiRes_Text__VGA_HiRes_Text_Demo_-_Archive_Date_2008.02.27_Time_15.06` |  |
+| `VGA Text at 100MHz/VGA.spin` | `Template_for_5.00Mhz_crystal` | `Template for 5.00Mhz crystal/VGA.spin` |
+| `VGA Text/VGA_Text_Demo_-_Archive__Date_2008.02.27__Time_15.09/VGA.spin` | `4x4_Keypad_Reader_DEMO` | `4x4 Keypad Reader DEMO/VGA.spin` |
+| `VGA/VGA_Demo_-_Archive__Date_2008.02.27__Time_14.56/VGA.spin` | `4x4_Keypad_Reader_DEMO` | `4x4 Keypad Reader DEMO/VGA.spin` |
+| `VGA_1024/VGA_1024.spin` | `VGA_1024` |  |
+| `VGA_640x240_Bitmap/VGA_640x240_Bitmap.spin` | `VGA_640x240_Bitmap` |  |
+| `VGA_MX2125_DISPLAY/Float32A.spin` | `VGA_MX2125_DISPLAY` |  |
+| `VGA_MX2125_DISPLAY/Float32Full.spin` | `VGA_MX2125_DISPLAY` |  |
+| `VGA_MX2125_DISPLAY/MXD2125.spin` | `VGA_MX2125_DISPLAY` |  |
+| `VGA_MX2125_DISPLAY/VGA_512x384_Bitmap.spin` | `DrawLines` | `DrawLines/VGA_512x384_Bitmap.spin` |
+| `VL6180Driver/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `VL6180Driver/VL6180Driver.spin` | `VL6180Driver` |  |
+| `VL6180Driver/i2cDriver.spin` | `MCP23017Driver` | `MCP23017Driver/i2cDriver.spin` |
+| `Velleman VMA203 KeyPad Input/LCD_16x2_4Bit-VMA203H.spin` | `Velleman_VMA203_KeyPad_Input` |  |
+| `Velleman VMA203 KeyPad Input/VMA203_PAB_demoMRX5Buttons.spin` | `Velleman_VMA203_KeyPad_Input` |  |
+| `Velleman VMA203 KeyPad Input/jm_adc124s021MRX.spin` | `Velleman_VMA203_KeyPad_Input` |  |
+| `Velleman VMA203 LCD Driver/DEMO_LCD_16x2_4Bit-VMA203H.spin` | `Velleman_VMA203_LCD_Driver` |  |
+| `Velleman VMA203 LCD Driver/LCD_16x2_4Bit-VMA203H.spin` | `Velleman_VMA203_KeyPad_Input` | `Velleman VMA203 KeyPad Input/LCD_16x2_4Bit-VMA203H.spin` |
+| `Victor 88x Speed Controller Driver/Victor_Speed_Controller/Victor_Speed_Controller.spin` | `Victor_88x_Speed_Controller_Driver__Victor_Speed_Controller` |  |
+| `Victor 88x Speed Controller Driver/Victor_Speed_Controller/Victor_Speed_Controller_Test.spin` | `Victor_88x_Speed_Controller_Driver__Victor_Speed_Controller` |  |
+| `Vinculum SPI Driver/Vinculum_1_1.spin` | `Vinculum_SPI_Driver` |  |
+| `Vizic SmartGPU2 LCD Family/Clock.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Clock.spin` |
+| `Vizic SmartGPU2 LCD Family/Format.spin` | `Vizic_SmartGPU2_LCD_Family` |  |
+| `Vizic SmartGPU2 LCD Family/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `Vizic SmartGPU2 LCD Family/VizicSmartGPU2LCD.spin` | `Vizic_SmartGPU2_LCD_Family` |  |
+| `Vizic SmartGPU2 LCD Family/VizicSmartGPU2LCDTest.spin` | `Vizic_SmartGPU2_LCD_Family` |  |
+| `Vocal Tract/VocalTractDemo_mama_-_Archive__Date_2008.02.27__Time_14.40/VocalTractDemo_mama.spin` | `Vocal_Tract__VocalTractDemo_mama_-_Archive_Date_2008.02.27_Time_14.40` |  |
+| `Vocal Tract/VocalTractDemo_mixer_-_Archive__Date_2008.02.27__Time_14.45/Mouse.spin` | `Graphics_Palette__Graphics_Palette_-_Archive_Date_2008.02.27_Time_16.01` | `Graphics Palette/Graphics_Palette_-_Archive__Date_2008.02.27__Time_16.01/Mouse.spin` |
+| `Vocal Tract/VocalTractDemo_mixer_-_Archive__Date_2008.02.27__Time_14.45/dither.spin` | `Vocal_Tract__VocalTractDemo_mixer_-_Archive_Date_2008.02.27_Time_14.45` |  |
+| `WALTR - S2 - Logo - Bluetooth - Pen Lifter/FullDuplexSerial_rr004.spin` | `FullDuplexSerial_rr004` | `FullDuplexSerial_rr004/FullDuplexSerial_rr004.spin` |
+| `WALTR - S2 - Logo - Bluetooth - Pen Lifter/Servo32v7.spin` | `WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` |  |
+| `WALTR - S2 - Logo - Bluetooth - Pen Lifter/WALTR_JustLogo_r01.spin` | `WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` |  |
+| `WALTR - S2 - Logo - Bluetooth - Pen Lifter/WALTR_r01.spin` | `WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` |  |
+| `WALTR - S2 - Logo - Bluetooth - Pen Lifter/s2.spin` | `WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` |  |
+| `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760249 Tri-LED strip/RadioShack_2760249.spin` | `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760249_Tri-LED_strip` |  |
+| `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760249 Tri-LED strip/RadioShack_2760249_demo.spin` | `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760249_Tri-LED_strip` |  |
+| `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760339 Tri-LED strip/jm_ws2812.spin` | `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760339_Tri-LED_strip` |  |
+| `WS2812 LED Driver modified by Doug Hilton for RadioShack part number 2760339 Tri-LED strip/jm_ws2812_demo.spin` | `WS2812_LED_Driver_modified_by_Doug_Hilton_for_RadioShack_part_number_2760339_Tri-LED_strip` |  |
+| `WWVB NIST Time Signal Decoder/WWVB_Time_decoder_(w8an)_[Date_2015.02.23__Time_22.57]/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `WWVB NIST Time Signal Decoder/WWVB_Time_decoder_(w8an)_[Date_2015.02.23__Time_22.57]/WWVB Decoder.spin` | `WWVB_NIST_Time_Signal_Decoder__WWVB_Time_decoder_w8an_Date_2015.02.23_Time_22.57` |  |
+| `WWVB NIST Time Signal Decoder/WWVB_Time_decoder_(w8an)_[Date_2015.02.23__Time_22.57]/WWVB Demo.spin` | `WWVB_NIST_Time_Signal_Decoder__WWVB_Time_decoder_w8an_Date_2015.02.23_Time_22.57` |  |
+| `WWVB NIST Time Signal Decoder/WWVB_Time_decoder_(w8an)_[Date_2015.02.23__Time_22.57]/WWVB Receiver.spin` | `WWVB_NIST_Time_Signal_Decoder__WWVB_Time_decoder_w8an_Date_2015.02.23_Time_22.57` |  |
+| `WX ESP8266 SPIN Get Started/Page_Controls_Light_1.spin` | `WX_ESP8266_SPIN_Get_Started` |  |
+| `WX ESP8266 SPIN Get Started/Text_Page_To_Micro_1.spin` | `WX_ESP8266_SPIN_Get_Started` |  |
+| `WX ESP8266 SPIN Get Started/Val_From_Micro_1.spin` | `WX_ESP8266_SPIN_Get_Started` |  |
+| `WX ESP8266 SPIN Get Started/WXstart_1.spin` | `WX_ESP8266_SPIN_Get_Started` |  |
+| `Walking Ring Sine Generators/Walking_Ring_Sine_Generator_v01_16Step.spin` | `Walking_Ring_Sine_Generators` |  |
+| `Wav Players/WavPlayers/PlayWav_16bitStereo.spin` | `Wav_Players__WavPlayers` |  |
+| `Wav Players/WavPlayers/PlayWav_8bit.spin` | `Wav_Players__WavPlayers` |  |
+| `Wav Players/WavPlayers/Play_16bitMono.spin` | `Wav_Players__WavPlayers` |  |
+| `WebTV Keyboard Object/WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `WebTV Keyboard Object/WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/WebTV_Keyboard_Demo.spin` | `WebTV_Keyboard_Object__WebTV_Keyboard_Demo_-_Archive_Date_2011.06.03_Time_18.29` |  |
+| `WebTV Keyboard Object/WebTV_Keyboard_Demo_-_Archive__Date_2011.06.03__Time_18.29/webtv_keyboard.spin` | `WebTV_Keyboard_Object__WebTV_Keyboard_Demo_-_Archive_Date_2011.06.03_Time_18.29` |  |
+| `Wheel_Controller/WC_Test_Harness.spin` | `Wheel_Controller` |  |
+| `Wheel_Controller/Wheel_Controller.spin` | `Wheel_Controller` |  |
+| `Wii Classic Controller Driver/ClassicCtrl.spin` | `Wii_Classic_Controller_Driver` |  |
+| `Wii Classic Controller Driver/Extended_FDSerial.spin` | `Wii_Classic_Controller_Driver` |  |
+| `Wii Classic Controller Driver/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Wii Classic Controller Driver/TestClassic.spin` | `Wii_Classic_Controller_Driver` |  |
+| `Wii Classic Controller Driver/i2cObject.spin` | `Wii_Classic_Controller_Driver` |  |
+| `Wii MotionPlus Driver/Extended_FDSerial.spin` | `Wii_Classic_Controller_Driver` | `Wii Classic Controller Driver/Extended_FDSerial.spin` |
+| `Wii MotionPlus Driver/Float32A.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
+| `Wii MotionPlus Driver/Float32Full.spin` | `GPS_Float_Demo` | `GPS Float Demo/Float32Full.spin` |
+| `Wii MotionPlus Driver/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Wii MotionPlus Driver/MotionPlus.spin` | `Wii_MotionPlus_Driver` |  |
+| `Wii MotionPlus Driver/TestMotionPlus.spin` | `Wii_MotionPlus_Driver` |  |
+| `Wii MotionPlus Driver/i2cObject.spin` | `Wii_Classic_Controller_Driver` | `Wii Classic Controller Driver/i2cObject.spin` |
+| `Wii Nunchuck Driver/Extended_FDSerial.spin` | `Wii_Classic_Controller_Driver` | `Wii Classic Controller Driver/Extended_FDSerial.spin` |
+| `Wii Nunchuck Driver/Float32A.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Float32A.spin` |
+| `Wii Nunchuck Driver/Float32Full.spin` | `GPS_Float_Demo` | `GPS Float Demo/Float32Full.spin` |
+| `Wii Nunchuck Driver/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `Wii Nunchuck Driver/Nunchuck.spin` | `Wii_Nunchuck_Driver` |  |
+| `Wii Nunchuck Driver/TestNunchuck.spin` | `Wii_Nunchuck_Driver` |  |
+| `Wii Nunchuck Driver/i2cObject.spin` | `Wii_Classic_Controller_Driver` | `Wii Classic Controller Driver/i2cObject.spin` |
+| `Wiimote IR blob tracking camera/wiimote_object_V1.0/3droom_demo.spin` | `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` |  |
+| `Wiimote IR blob tracking camera/wiimote_object_V1.0/flying_wiimotes_demo.spin` | `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` |  |
+| `Wiimote IR blob tracking camera/wiimote_object_V1.0/mode1_demo.spin` | `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` |  |
+| `Wiimote IR blob tracking camera/wiimote_object_V1.0/mode3_demo.spin` | `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` |  |
+| `Wiimote IR blob tracking camera/wiimote_object_V1.0/mode5_demo.spin` | `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` |  |
+| `Wiimote IR blob tracking camera/wiimote_object_V1.0/wiicamera.spin` | `Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0` |  |
+| `Winbond Flash and Microchip SRAM Driver/C3 Files/Winbond_Driver_C3.spin` | `Winbond_Flash_and_Microchip_SRAM_Driver__C3_Files` |  |
+| `Winbond Flash and Microchip SRAM Driver/FemtoBasic.spin` | `Winbond_Flash_and_Microchip_SRAM_Driver` |  |
+| `Winbond Flash and Microchip SRAM Driver/Winbond_Driver.spin` | `Winbond_Flash_and_Microchip_SRAM_Driver` |  |
+| `Winbond Flash and Microchip SRAM Driver/massStorage.spin` | `Winbond_Flash_and_Microchip_SRAM_Driver` |  |
+| `Winbond Flash and Microchip SRAM Driver/sdspiFemto.spin` | `Winbond_Flash_and_Microchip_SRAM_Driver` |  |
+| `Winbond Flash and Microchip SRAM Driver/vga_Driver.spin` | `Winbond_Flash_and_Microchip_SRAM_Driver` |  |
+| `Wiznet W5100 Indirect Parallel Driver/Demos/Web_Page_Demo/STREngine.spin` | `Spinneret_Micro_SD_Card_Web_Page__Auxiliary_Files` | `Spinneret & Micro SD Card Web Page/Auxiliary_Files/STREngine.spin` |
+| `Wiznet W5100 Indirect Parallel Driver/W5100_Indirect_Driver.spin` | `Wiznet_W5100_Indirect_Parallel_Driver` |  |
+| `Wiznet W5100 SPI Driver/W5100_SPI_Driver.spin` | `Wiznet_W5100_SPI_Driver` |  |
+| `Wiznet W5200 Driver/W5200_Driver.spin` | `Wiznet_W5200_Driver` |  |
+| `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1/STREngine.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` | `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/STREngine.spin` |
+| `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1/W5200_Driver.spin` | `Wiznet_W5200_Driver` | `Wiznet W5200 Driver/W5200_Driver.spin` |
+| `Wiznet W5200 Driver/W5200_Driver_Demo_1_3_1/W5200_Web_Page_Demo.spin` | `Wiznet_W5200_Driver__W5200_Driver_Demo_1_3_1` |  |
+| `Wiznet W5500 Driver/W5500_Driver_0.spin` | `Wiznet_W5500_Driver` |  |
+| `Wiznet W5500 Driver/W5500_Driver_Demo_1_0_2/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `Wiznet W5500 Driver/W5500_Driver_Demo_1_0_2/STREngine.spin` | `Spinneret_Micro_SD_Card_Web_Page__Spinneret_Micro_SD_Card_WebPage_01_-_Archive_Date_2011.12.31_Time_14.40` | `Spinneret & Micro SD Card Web Page/Spinneret_Micro_SD_Card_WebPage_01_-_Archive__Date_2011.12.31__Time_14.40/STREngine.spin` |
+| `Wiznet W5500 Driver/W5500_Driver_Demo_1_0_2/W5500_Driver.spin` | `Wiznet_W5500_Driver__W5500_Driver_Demo_1_0_2` |  |
+| `Wiznet W5500 Driver/W5500_Driver_Demo_1_0_2/W5500_Web_Page_Demo.spin` | `Wiznet_W5500_Driver__W5500_Driver_Demo_1_0_2` |  |
+| `X Band Motion Detector/X_Band_Motion_Detector_V1.0/Parallax Serial Terminal.spin` | `X_Band_Motion_Detector__X_Band_Motion_Detector_V1.0` |  |
+| `X Band Motion Detector/X_Band_Motion_Detector_V1.0/Test X Band Motion Detector.spin` | `X_Band_Motion_Detector__X_Band_Motion_Detector_V1.0` |  |
+| `X Band Motion Detector/X_Band_Motion_Detector_V1.0/X Band Motion Detector.spin` | `X_Band_Motion_Detector__X_Band_Motion_Detector_V1.0` |  |
+| `X10 Interface TW523/X-10_TW523_v2.spin` | `X10_Interface_TW523` |  |
+| `X10 Powerline Interface/X10.spin` | `X10_Powerline_Interface` |  |
+| `XBee Tranceiver Object - FullDuplexSerial4 version/XBee_Object_FDS4.spin` | `XBee_Tranceiver_Object_-_FullDuplexSerial4_version` |  |
+| `XBee Tranceiver Object - FullDuplexSerial4 version/pcFullDuplexSerial4FC512.spin` | `XBee_Tranceiver_Object_-_FullDuplexSerial4_version` |  |
+| `XBee Transceiver AT-API Object/XBee_Object_2.spin` | `XBee_Transceiver_AT-API_Object` |  |
+| `XOR Cipher/XorEncrypt.spin` | `XOR_Cipher` |  |
+| `Xbox 360 Chatpad 'Keyboard' Object/Chatpad_Demo_Version1.0/ChatPad_ObjectV10.spin` | `Xbox_360_Chatpad_Keyboard_Object__Chatpad_Demo_Version1.0` |  |
+| `Xbox 360 Chatpad 'Keyboard' Object/Chatpad_Demo_Version1.0/Chatpad_Serial_Demo V10.spin` | `Xbox_360_Chatpad_Keyboard_Object__Chatpad_Demo_Version1.0` |  |
+| `Xbox 360 Chatpad 'Keyboard' Object/Chatpad_Demo_Version1.0/FullDuplexSerial6.spin` | `Xbox_360_Chatpad_Keyboard_Object__Chatpad_Demo_Version1.0` |  |
+| `ZyTemp Infrared Thermometer Driver/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `ZyTemp Infrared Thermometer Driver/SPI_Spin.spin` | `Thermal_Imager_Demo_ZyTemp_to_VGA__Thermal_Imager_-_Archive_Date_2010.05.18_Time_03.10` | `Thermal Imager Demo (ZyTemp to VGA)/Thermal_Imager_-_Archive__Date_2010.05.18__Time_03.10/SPI_Spin.spin` |
+| `ZyTemp Infrared Thermometer Driver/ZyTemp_Demo.spin` | `ZyTemp_Infrared_Thermometer_Driver` |  |
+| `adc0831_block/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `adc0831_block/adc0831_block.spin` | `adc0831_block` |  |
+| `adc0831_block/adc0831_block_demo.spin` | `adc0831_block` |  |
+| `adc0831_fast/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `adc0831_fast/adc0831_fast.spin` | `adc0831_fast` |  |
+| `adc0831_fast/adc0831_fast_demo.spin` | `adc0831_fast` |  |
+| `adc0831_slow/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `adc0831_slow/adc0831_slow.spin` | `adc0831_slow` |  |
+| `adc0831_slow/adc0831_slow_demo.spin` | `adc0831_slow` |  |
+| `adns2620/adns - Archive  [Date 2010.01.02  Time 17.23]/SPI_Asm.spin` | `ADS1220_ADC_from_Texas_Instruments` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
+| `adns2620/adns_dump_pix - Archive  [Date 2010.01.02  Time 17.24]/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `adns2620/adns_dump_pix - Archive  [Date 2010.01.02  Time 17.24]/SPI_Asm.spin` | `ADS1220_ADC_from_Texas_Instruments` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
+| `adns2620/adns_dx_dy_avg - Archive  [Date 2010.01.02  Time 17.24]/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `adns2620/adns_dx_dy_avg - Archive  [Date 2010.01.02  Time 17.24]/SPI_Asm.spin` | `ADS1220_ADC_from_Texas_Instruments` | `ADS1220 ADC from Texas Instruments/SPI_Asm.spin` |
+| `ads1118/Spin/ADS1118.spin` | `ads1118__Spin` |  |
+| `ads1118/Spin/ADS1118Demo.spin` | `ads1118__Spin` |  |
+| `ads1118/Spin/FullDuplexSerial.spin` | `ADC_Frequency_Reader__ADC_FREQ_READ` | `ADC Frequency Reader/ADC_FREQ_READ/FullDuplexSerial.spin` |
+| `beau1button/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `beau1button/PropellerRTC_Emulator.spin` | `beau1button` |  |
+| `beau1button/Simple_Numbers.spin` | `4x4_Jameco_Keypad_Driver` | `4x4 Jameco Keypad Driver/Simple_Numbers.spin` |
+| `beau1button/beau1button-demo_v1.2.spin` | `beau1button` |  |
+| `beau1button/beep.spin` | `beau1button` |  |
+| `beau1button/soft_lcd4_ez.spin` | `beau1button` |  |
+| `c3088 (cmucam) ASCII camera driver/propcamera_module_preproc_antbotlayout_pcb.spin` | `c3088_cmucam_ASCII_camera_driver` |  |
+| `cogArrays/ArraysInCOG.spin` | `cogArrays` |  |
+| `cogArrays/ArraysInHUB.spin` | `cogArrays` |  |
+| `cogArrays/Debug_PC.spin` | `cogArrays` |  |
+| `cogArrays/fullduplexserial.spin` | `cogArrays` |  |
+| `cyclic redundancy check (CRC)/BS2_Functions.spin` | `RC4_cryptography` | `RC4 cryptography/BS2_Functions.spin` |
+| `cyclic redundancy check (CRC)/CRC.spin` | `cyclic_redundancy_check_CRC` |  |
+| `cyclic redundancy check (CRC)/RPC_HostControler.spin` | `cyclic_redundancy_check_CRC` |  |
+| `cyclic redundancy check (CRC)/Simple_Serial.spin` | `cyclic_redundancy_check_CRC` |  |
+| `dualPing/Ping_demo.spin` | `dualPing` |  |
+| `dualPing/SerialMirror.spin` | `DS1302_full` | `DS1302_full/SerialMirror.spin` |
+| `dualPing/dualPing.spin` | `dualPing` |  |
+| `ezLCD-002/ezLCD-002.spin` | `ezLCD-002` |  |
+| `fullDuplexSerial4port/fullDuplexSerial4port_1v01/fullDuplexSerial4port.spin` | `Hx711_Weight_Sensor_driver` | `Hx711 Weight Sensor driver/fullDuplexSerial4port.spin` |
+| `gamepad_drv_001 - Keyboard Instead/Keyboard.spin` | `gamepad_drv_001_-_Keyboard_Instead` |  |
+| `gamepad_drv_001 - Keyboard Instead/gamepad_drv_001.spin` | `gamepad_drv_001_-_Keyboard_Instead` |  |
+| `gamepad_drv_001 - N64/N64_v1.2.spin` | `N64_Controller` | `N64 Controller/N64_v1.2.spin` |
+| `gamepad_drv_001 - N64/gamepad_drv_001.spin` | `gamepad_drv_001_-_N64` |  |
+| `i2cDriver/DemoI2Cdriver.spin` | `i2cDriver` |  |
+| `i2cDriver/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `i2cDriver/i2cDriver.spin` | `MCP23017Driver` | `MCP23017Driver/i2cDriver.spin` |
+| `i2cObject/DS1307Obj.spin` | `i2cObject` |  |
+| `i2cObject/DS1621Obj.spin` | `i2cObject` |  |
+| `i2cObject/MD22Object.spin` | `i2cObject` |  |
+| `i2cObject/SRF08Object.spin` | `i2cObject` |  |
+| `i2cObject/Simple_Numbers.spin` | `DS1302_timekeeping_chip_driver` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
+| `i2cObject/Simple_Serial.spin` | `i2cObject` |  |
+| `i2cObject/i2cObject.spin` | `I2CKeypad__I2CKeypad` | `I2CKeypad/I2CKeypad/i2cObject.spin` |
+| `i2cObject/mcp23016Object.spin` | `i2cObject` |  |
+| `i2cObjectv2/Basic_I2C_Driver.spin` | `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo/Basic_I2C_Driver.spin` |
+| `i2cObjectv2/Simple_Numbers.spin` | `DS1302_timekeeping_chip_driver` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
+| `i2cObjectv2/mcp23016Object.spin` | `i2cObjectv2` |  |
+| `i2cObjectv2/pcFullDuplexSerial.spin` | `MG1101_gyroscope_Object__MG1101Object1_0a` | `MG1101 gyroscope Object/MG1101Object1_0a/pcFullDuplexSerial.spin` |
+| `iLoad Mini Demo/iLoadMiniDemoV1.0/FloatMath.spin` | `Maidenhead_with_Distance_and_Bearing` | `Maidenhead with Distance and Bearing/FloatMath.spin` |
+| `iLoad Mini Demo/iLoadMiniDemoV1.0/Simple_Numbers.spin` | `DS1302_timekeeping_chip_driver` | `DS1302 timekeeping chip driver/Simple_Numbers.spin` |
+| `iLoad Mini Demo/iLoadMiniDemoV1.0/Simple_Serial.spin` | `i2cObject` | `i2cObject/Simple_Serial.spin` |
+| `iLoad Mini Demo/iLoadMiniDemoV1.0/iLoadMini.spin` | `iLoad_Mini_Demo__iLoadMiniDemoV1.0` |  |
+| `iPod/pcFullDuplexSerial4FC_JG.spin` | `iPod` |  |
+| `idxQuadDecoder/IdxQuadDecoder.spin` | `idxQuadDecoder` |  |
+| `invert_pwm_1cog_6pin/invert_pwm_1cog_6pin.spin` | `invert_pwm_1cog_6pin` |  |
+| `invert_pwm_1cog_6pin/invert_pwm_1cog_6pin_test.spin` | `invert_pwm_1cog_6pin` |  |
+| `inverter_pwm/inverter_pwm.spin` | `inverter_pwm` |  |
+| `inverter_pwm/inverter_pwm_test.spin` | `inverter_pwm` |  |
+| `jtn_i2c/FullDuplexSerial.spin` | `7-Segment_LED_display_driver_for_SLED-C4` | `7-Segment LED display driver for SLED-C4/FullDuplexSerial.spin` |
+| `jtn_i2c/I2C.spin` | `jtn_i2c` |  |
+| `l298 driver/L298.spin` | `l298_driver` |  |
+| `led_pwm/led_pwm.spin` | `led_pwm` |  |
+| `led_pwm/led_pwm_cog.spin` | `led_pwm` |  |
+| `led_pwm/led_pwm_demo.spin` | `led_pwm` |  |
+| `max 1270/Copy_of_Max_1270.spin` | `max_1270` |  |
+| `max31855_simple/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `max31855_simple/max31855_simple.spin` | `max31855_simple` |  |
+| `mcp41xxx & mcp42xxx digital pot meter object/mcp41xxx.spin` | `mcp41xxx_mcp42xxx_digital_pot_meter_object` |  |
+| `mcp41xxx & mcp42xxx digital pot meter object/mcp41xxxx_demo.spin` | `mcp41xxx_mcp42xxx_digital_pot_meter_object` |  |
+| `mcp4xxx_simple digital potentiometer driver/mcp4xxx_simple.spin` | `mcp4xxx_simple_digital_potentiometer_driver` |  |
+| `mcp4xxx_simple digital potentiometer driver/mcp4xxx_simple_demo.spin` | `mcp4xxx_simple_digital_potentiometer_driver` |  |
+| `mdb_RealTimeClock/MDB_RealTimeClock.spin` | `mdb_RealTimeClock` |  |
+| `mdb_RealTimeClock/date_time_epoch.spin` | `Date_Time` | `Date & Time/date_time_epoch.spin` |
+| `memStick_fsys/FDS_sgf.spin` | `memStick_fsys` |  |
+| `memStick_fsys/format_memory.spin` | `memStick_fsys` |  |
+| `memStick_fsys/manageWB.spin` | `memStick_fsys` |  |
+| `memStick_fsys/memStick.spin` | `memStick_fsys` |  |
+| `memStick_fsys/memStick_check.spin` | `memStick_fsys` |  |
+| `memStick_fsys/memStick_demo.spin` | `memStick_fsys` |  |
+| `memStick_fsys/memStick_dev.spin` | `memStick_fsys` |  |
+| `memStick_fsys/serial_terminal.spin` | `Date_Time` | `Date & Time/serial_terminal.spin` |
+| `mixingboard3.1.spin/mixingboard3.1.spin` | `mixingboard3.1.spin` |  |
+| `ms5534_V.01/FullDuplexSerialPlus.spin` | `INS_Math_Flat_Earth__INS_Flat_Earth_-_Archive_Date_2009.05.10_Time_19.05` | `INS Math Flat Earth/INS_Flat_Earth_-_Archive__Date_2009.05.10__Time_19.05/FullDuplexSerialPlus.spin` |
+| `ms5534_V.01/MS5534_Demo.spin` | `ms5534_V.01` |  |
+| `ms5534_V.01/MS5534_v.01.spin` | `ms5534_V.01` |  |
+| `nRF24L01 driver and demo/Clock.spin` | `3DfixOLED__3Dfix_OLED_1_04_-_Archive_Date_2008.09.03_Time_20.08` | `3DfixOLED/3Dfix_OLED_1_04_-_Archive__Date_2008.09.03__Time_20.08/Clock.spin` |
+| `nRF24L01 driver and demo/FullDuplexSerialPlus.spin` | `nRF24L01_driver_and_demo` |  |
+| `nRF24L01 driver and demo/nRF24L01.spin` | `nRF24L01_driver_and_demo` |  |
+| `nRF24L01 driver and demo/nRF24L01_Demo.spin` | `nRF24L01_driver_and_demo` |  |
+| `nRF24L01pDriver/DemoRadio.spin` | `nRF24L01pDriver` |  |
+| `nRF24L01pDriver/NRF24L01pDriver.spin` | `nRF24L01pDriver` |  |
+| `nRF24L01pDriver/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `nRF24L01pDriver/SPIdriver.spin` | `nRF24L01pDriver` |  |
+| `nextion_ez/FullDuplexSerialAvail.spin` | `nextion_ez` |  |
+| `nextion_ez/demo/nextion_ez_demo.spin` | `nextion_ez__demo` |  |
+| `nextion_ez/nextion_ez.spin` | `nextion_ez` |  |
+| `powerStep01 stepper motor driver SPI/DemoPS01driver.spin` | `powerStep01_stepper_motor_driver_SPI` |  |
+| `powerStep01 stepper motor driver SPI/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `powerStep01 stepper motor driver SPI/PowerStep01Driver.spin` | `powerStep01_stepper_motor_driver_SPI` |  |
+| `powerStep01 stepper motor driver SPI/SPIdriver.spin` | `SPIDriver` | `SPIDriver/SPIdriver.spin` |
+| `sensirion_integer/Sensirion_integer_2/Sensirion_integer.spin` | `sensirion_integer__Sensirion_integer_2` |  |
+| `soft_lcd4_ez/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `soft_lcd4_ez/jm_lcd4_ez.spin` | `soft_lcd4_ez` |  |
+| `soft_lcd4_ez/soft_lcd4_ez-demo.spin` | `soft_lcd4_ez` |  |
+| `soft_lcd4_ez/soft_lcd4_ez.spin` | `beau1button` | `beau1button/soft_lcd4_ez.spin` |
+| `tsl230_ip_demo/tsl230_ip.spin` | `tsl230_ip_demo` |  |
+| `tsl230_pi_demo/SerialMirror.spin` | `DS1302_full` | `DS1302_full/SerialMirror.spin` |
+| `tsl230_pi_demo/tsl230_pi.spin` | `tsl230_pi_demo` |  |
+| `tsl230_pi_demo/tsl230_pi_DEMO.spin` | `tsl230_pi_demo` |  |
+| `tx.spin/tx.spin` | `tx.spin` |  |
+| `uLCD(SK)-32PTU Touch Screen v2.0 DEMO Driver/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU v3.1 ARITHMETIC Driver demo/FPU32_ARITH_Demo.spin` | `uM-FPU_v3.1_ARITHMETIC_Driver_demo` |  |
+| `uM-FPU v3.1 ARITHMETIC Driver demo/FPU32_ARITH_Driver.spin` | `uM-FPU_v3.1_ARITHMETIC_Driver_demo` |  |
+| `uM-FPU v3.1 ARITHMETIC Driver demo/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU v3.1 FFT driver/FPU32_FFT_Demo.spin` | `uM-FPU_v3.1_FFT_driver` |  |
+| `uM-FPU v3.1 FFT driver/FPU32_FFT_Driver.spin` | `uM-FPU_v3.1_FFT_driver` |  |
+| `uM-FPU v3.1 FFT driver/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU v3.1 I2C driver demo/DS1621_I2C_Driver.spin` | `uM-FPU_v3.1_I2C_driver_demo` |  |
+| `uM-FPU v3.1 I2C driver demo/FPU_I2C_DemoApp.spin` | `uM-FPU_v3.1_I2C_driver_demo` |  |
+| `uM-FPU v3.1 I2C driver demo/FPU_I2C_Driver.spin` | `uM-FPU_v3.1_I2C_driver_demo` |  |
+| `uM-FPU v3.1 I2C driver demo/FullDuplexSerialPlus.spin` | `GPS_Float_Demo` | `GPS Float Demo/FullDuplexSerialPlus.spin` |
+| `uM-FPU v3.1 I2C driver demo/I2C_Driver.spin` | `uM-FPU_v3.1_I2C_driver_demo` |  |
+| `uM-FPU v3.1 MATRIX Driver demo/FPU32_MATRIX_Demo.spin` | `uM-FPU_v3.1_MATRIX_Driver_demo` |  |
+| `uM-FPU v3.1 MATRIX Driver demo/FPU32_MATRIX_Driver.spin` | `uM-FPU_v3.1_MATRIX_Driver_demo` |  |
+| `uM-FPU v3.1 MATRIX Driver demo/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU v3.1 SPI Driver demo/FPU32_SPI_Demo.spin` | `uM-FPU_v3.1_SPI_Driver_demo` |  |
+| `uM-FPU v3.1 SPI Driver demo/FPU32_SPI_Driver.spin` | `uM-FPU_v3.1_SPI_Driver_demo` |  |
+| `uM-FPU v3.1 SPI Driver demo/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU64 ARITHMETIC Driver demo/FPU64_ARITH_Demo.spin` | `uM-FPU64_ARITHMETIC_Driver_demo` |  |
+| `uM-FPU64 ARITHMETIC Driver demo/FPU64_ARITH_Driver.spin` | `uM-FPU64_ARITHMETIC_Driver_demo` |  |
+| `uM-FPU64 ARITHMETIC Driver demo/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU64 FFT Driver demo/FPU64_FFT_Demo.spin` | `uM-FPU64_FFT_Driver_demo` |  |
+| `uM-FPU64 FFT Driver demo/FPU64_FFT_Driver.spin` | `uM-FPU64_FFT_Driver_demo` |  |
+| `uM-FPU64 FFT Driver demo/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU64 MATRIX Driver demo/FPU64_MATRIX_Demo.spin` | `uM-FPU64_MATRIX_Driver_demo` |  |
+| `uM-FPU64 MATRIX Driver demo/FPU64_MATRIX_Driver.spin` | `uM-FPU64_MATRIX_Driver_demo` |  |
+| `uM-FPU64 MATRIX Driver demo/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uM-FPU64 SPI Driver demo/FPU64_SPI_Demo_-_Archive__Date_2011.11.30__Time_09.18/FPU64_SPI_Demo.spin` | `uM-FPU64_SPI_Driver_demo__FPU64_SPI_Demo_-_Archive_Date_2011.11.30_Time_09.18` |  |
+| `uM-FPU64 SPI Driver demo/FPU64_SPI_Demo_-_Archive__Date_2011.11.30__Time_09.18/FPU64_SPI_Driver.spin` | `uM-FPU64_SPI_Driver_demo__FPU64_SPI_Demo_-_Archive_Date_2011.11.30_Time_09.18` |  |
+| `uM-FPU64 SPI Driver demo/FPU64_SPI_Demo_-_Archive__Date_2011.11.30__Time_09.18/Parallax Serial Terminal.spin` | `1.8_MHz_SPI_Slave` | `1.8 MHz SPI Slave/Parallax Serial Terminal.spin` |
+| `uMP3 Player Simple Interface/Extended_FDSerial.spin` | `uMP3_Player_Simple_Interface` |  |
+| `uMP3 Player Simple Interface/FullDuplexSerial.spin` | `8255_Programmable_Peripheral_Interface_Driver` | `8255 Programmable Peripheral Interface Driver/FullDuplexSerial.spin` |
+| `uMP3 Player Simple Interface/Serial_Lcd.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` | `Control of a DC motors with H-Bridge chips/Serial_Lcd.spin` |
+| `uMP3 Player Simple Interface/Simple_Numbers.spin` | `Control_of_a_DC_motors_with_H-Bridge_chips` | `Control of a DC motors with H-Bridge chips/Simple_Numbers.spin` |
+| `uMP3 Player Simple Interface/uMP3.spin` | `uMP3_Player_Simple_Interface` |  |
+| `uOLED-128 LCD Driver/Clock.spin` | `uOLED-128_LCD_Driver` |  |
+| `uOLED-128 LCD Driver/FullDuplexSerial.spin` | `uOLED-128_LCD_Driver` |  |
+| `uOLED-128 LCD Driver/uOLED_128.spin` | `uOLED-128_LCD_Driver` |  |
+| `uOLED-128 LCD Driver/uOLED_128_DEMO.spin` | `uOLED-128_LCD_Driver` |  |
+| `uOLED-128x128 Driver For SparkFun Carrier Board/8bit_Display-Driver-v01.spin` | `uOLED-128x128_Driver_For_SparkFun_Carrier_Board` |  |
+| `uOLED-128x128 Driver For SparkFun Carrier Board/8bit_Graphics-Driver-v02.spin` | `uOLED-128x128_Driver_For_SparkFun_Carrier_Board` |  |
+| `uOLED-128x128 Driver For SparkFun Carrier Board/8bit_OLED-Demo.spin` | `uOLED-128x128_Driver_For_SparkFun_Carrier_Board` |  |
+| `uOLED-128x128 Driver For SparkFun Carrier Board/Numbers.spin` | `Bioloid_Dynabus_updated__BioloidTest_-_Archive_Date_2009.09.16_Time_22.19` | `Bioloid Dynabus updated/BioloidTest_-_Archive__Date_2009.09.16__Time_22.19/Numbers.spin` |
+| `uOLED-96-PROP 8-bit display & graphics driver/Brilldea-8bit_OLED-Drivers__Demo-Ver010/Brilldea-8bit OLED-Demo.spin` | `uOLED-96-PROP_8-bit_display_graphics_driver__Brilldea-8bit_OLED-Drivers_Demo-Ver010` |  |
+| `uOLED-96-PROP 8-bit display & graphics driver/Brilldea-8bit_OLED-Drivers__Demo-Ver010/Brilldea-8bitDisplay-Driver-Ver005.spin` | `uOLED-96-PROP_8-bit_display_graphics_driver__Brilldea-8bit_OLED-Drivers_Demo-Ver010` |  |
+| `uOLED-96-PROP 8-bit display & graphics driver/Brilldea-8bit_OLED-Drivers__Demo-Ver010/Brilldea-8bitGraphics-Driver-Ver000.spin` | `uOLED-96-PROP_8-bit_display_graphics_driver__Brilldea-8bit_OLED-Drivers_Demo-Ver010` |  |
+| `uOLED96PropBasic/OLED_Driver.spin` | `uOLED96PropBasic` |  |
+| `uOLED96PropBasic/OLED_FullDuplexSerial.spin` | `uOLED96PropBasic` |  |
+| `uOLED96PropBasic/OLED_definitions.spin` | `uOLED96PropBasic` |  |
+| `uOLED96PropBasic/OLED_i2cSpiInit.spin` | `uOLED96PropBasic` |  |
+| `uOLED96PropBasic/OLED_i2cSpiLdr.spin` | `uOLED96PropBasic` |  |
+| `uOLED96PropBasic/OLED_massStorage.spin` | `uOLED96PropBasic` |  |
+| `uOLED96PropBasic/uOLED96PropBasic.spin` | `uOLED96PropBasic` |  |
+| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/Clock.spin` | `Airoha_AR1010_driver_demo` | `Airoha AR1010 driver & demo/Clock.spin` |
+| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/Numbers.spin` | `74HC595_Servo_Drive__Servo_74HC595_Demo` | `74HC595 Servo Drive/Servo_74HC595_Demo/Numbers.spin` |
+| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/PPIEngine.spin` | `uOled-96-Prop_Serial_Interface__uOLED-96-Prop-RS232` |  |
+| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/fsrwFemto.spin` | `uOled-96-Prop_Serial_Interface__uOLED-96-Prop-RS232` |  |
+| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/sdspiFemto.spin` | `uOled-96-Prop_Serial_Interface__uOLED-96-Prop-RS232` |  |
+| `uOled-96-Prop Serial Interface/uOLED-96-Prop-RS232/uOLED-FullDuplexSerial.spin` | `uOled-96-Prop_Serial_Interface__uOLED-96-Prop-RS232` |  |
+| `uPD161704A TFT driver, 8bit parallel/tft-test3.spin` | `uPD161704A_TFT_driver_8bit_parallel` |  |
+| `uPD161704A TFT driver, 8bit parallel/uPD161704A-par8.spin` | `uPD161704A_TFT_driver_8bit_parallel` |  |
+| `uPD161704A TFT driver, SPI/tft-test2-bst-archive-120816-034408/tft-test2.spin` | `uPD161704A_TFT_driver_SPI__tft-test2-bst-archive-120816-034408` |  |
+| `uPD161704A TFT driver, SPI/tft-test2-bst-archive-120816-034408/uPD161704A-spi.spin` | `uPD161704A_TFT_driver_SPI__tft-test2-bst-archive-120816-034408` |  |
+| `uSDPropLoader/Sub-Prop_Binary_and_Spin_code/p1.spin` | `uSDPropLoader__Sub-Prop_Binary_and_Spin_code` |  |
+| `uSDPropLoader/uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/!uSDPropLoaderDEMO.spin` | `uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` |  |
+| `uSDPropLoader/uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/ASCII0_STREngine.spin` | `uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` |  |
+| `uSDPropLoader/uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/DS1307_RTCEngine.spin` | `uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` |  |
+| `uSDPropLoader/uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/SD-MMC_FATEngine.spin` | `uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` |  |
+| `uSDPropLoader/uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/Synth.spin` | `uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` |  |
+| `uSDPropLoader/uSDPropLoaderDEMO_-_Archive__Date_2011.03.28__Time_17.58/uSDPropLoader_0_1.spin` | `uSDPropLoader__uSDPropLoaderDEMO_-_Archive_Date_2011.03.28_Time_17.58` |  |
+| `ummc file system/FDS_sg.spin` | `ummc_file_system` |  |
+| `ummc file system/format_memory.spin` | `ummc_file_system` |  |
+| `ummc file system/serial_terminal.spin` | `Date_Time` | `Date & Time/serial_terminal.spin` |
+| `ummc file system/ummc.spin` | `ummc_file_system` |  |
+| `ummc file system/ummc_demo.spin` | `ummc_file_system` |  |
+| `ummc file system/ummc_term.spin` | `ummc_file_system` |  |
+| `unistep_simple unipolar 4 pole 5 wire stepper motor driver/Parallax Serial Terminal.spin` | `ADC_MCP3204_SPI_Driver` | `ADC MCP3204 SPI Driver/Parallax Serial Terminal.spin` |
+| `unistep_simple unipolar 4 pole 5 wire stepper motor driver/unistep_simple.spin` | `unistep_simple_unipolar_4_pole_5_wire_stepper_motor_driver` |  |
+| `vs1002 MP3 decoder Driver/fsrw.spin` | `vs1002_MP3_decoder_Driver` |  |
+| `vs1002 MP3 decoder Driver/sdspiqasm.spin` | `vs1002_MP3_decoder_Driver` |  |
+| `vs1002 MP3 decoder Driver/vs1002 example.spin` | `vs1002_MP3_decoder_Driver` |  |
+| `vs1002 MP3 decoder Driver/vs1002 mp3.spin` | `vs1002_MP3_decoder_Driver` |  |
+| `xTach - Tachometer - Frequency Counter - Pure spin/xTach.spin` | `xTach_-_Tachometer_-_Frequency_Counter_-_Pure_spin` |  |
+| `xTach - Tachometer - Frequency Counter - Pure spin/xTachTest.spin` | `xTach_-_Tachometer_-_Frequency_Counter_-_Pure_spin` |  |
 
 ## Tops the command line refuses
 

@@ -1,5 +1,0 @@
-PUB, Stop, 0, 0
-PARAM, Start, PinLocation, 1, 0
-PARAM, Start, Samples, 1, 1
-PARAM, Start, SampleAddress, 1, 2
-PUB, Start, 1, 3

@@ -1,9 +1,0 @@
-Unused Method Elimination:
-Unused Methods:
-adc0831_slow.stop
-adc0831_slow.getSample
----------------
-    2 methods removed
-    0 objects removed
-   68 bytes saved
---------------------------

@@ -1,8 +1,0 @@
-CON, _xinfreq, 5000000
-CON, _clkmode, 1032
-CON, ADC_CS, 21
-CON, ADC_SCL, 20
-CON, ADC_DO, 19
-CON, ADC_DI, 18
-PUB, main, 0, 0
-PUB, setup, 1, 0

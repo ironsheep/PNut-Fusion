@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, RS_pin, 23
-CON, RW_pin, 22
-CON, E_pin, 21
-CON, D4_pin, 16
-PUB, Main, 0, 0

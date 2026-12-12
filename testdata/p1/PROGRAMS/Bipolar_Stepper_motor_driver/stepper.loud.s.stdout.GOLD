@@ -1,9 +1,0 @@
-CON, Disabled, 0
-CON, FullStep, 1
-CON, HalfStep, 2
-CON, HighTorq, 3
-PARAM, Start, pin, 0, 0
-PARAM, Start, mode, 0, 1
-PUB, Start, 0, 2
-PARAM, StepDir, dir, 1, 0
-PUB, StepDir, 1, 1

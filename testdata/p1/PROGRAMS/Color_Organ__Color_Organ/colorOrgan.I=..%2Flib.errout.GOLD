@@ -1,4 +1,0 @@
-colorOrgan.spin(59:9) : error : Expected an instruction or variable
-Line:
-        lev := adc.in(0)
-Offending Item: lev

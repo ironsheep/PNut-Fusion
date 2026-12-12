@@ -1,6 +1,0 @@
-i2cTest.spin
-|-i2cObject.spin
-|-MAX6956Obj.spin
-  |-i2cObject.spin
-|-tv_text.spin
-  |-tv.spin

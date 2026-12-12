@@ -1,8 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, dpin, 1
-CON, cpin, 0
-CON, spin, 2
-CON, tpin, 16
-CON, npin, 20
-PUB, go, 0, 0

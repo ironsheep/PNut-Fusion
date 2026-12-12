@@ -1,6 +1,0 @@
-GlowMe.spin
-|-debug.spin
-  |-Parallax serial Terminal.spin
-|-4LEDS.spin
-|-4Switches.spin
-|-FunLib.spin

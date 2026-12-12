@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, _leftServoPin, 8
-CON, _rightServoPin, 9
-CON, _timeStepInMilliseconds, 20
-CON, _updateFrequencyInHertz, 50
-PUB, demo, 0, 0

@@ -93,24 +93,24 @@ var archivePrograms = map[string][]archiveProgram{
 	},
 	"P1": {
 		{
-			name: "OW-Demo1", stage: []string{"p1/PROGRAMS/1-wire_Routines", "p1/PROGRAMS/lib"}, source: "OW-Demo1.spin",
-			include: []string{"../lib"}, image: ".binary", covers: "objects found in an include folder, one of them shared by a parent and its sibling",
+			name: "JET_demo", stage: []string{"p1/PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2", "p1/PROGRAMS/lib"}, source: "demo.spin",
+			include: []string{"../lib"}, image: ".binary", covers: "objects found in an include folder",
 		},
 		{
-			name: "OW-SearchDemo", stage: []string{"p1/PROGRAMS/1-wire_Routines", "p1/PROGRAMS/lib"}, source: "OW-SearchDemo.spin",
+			name: "JET_aaedit", stage: []string{"p1/PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2", "p1/PROGRAMS/lib"}, source: "aaedit.spin",
 			include: []string{"../lib"}, image: ".binary", covers: "a second top over the same folders",
 		},
 		{
-			name: "eadog128l_demo", stage: []string{"p1/PROGRAMS/EADog128L_driver_and_spin_demo__eadog"},
-			source: "eadog128l_demo.spin", image: ".binary", covers: "a DAT FILE data file and an object",
+			name: "MethodPointer_test", stage: []string{"p1/PROGRAMS/MethodPointer"},
+			source: "test.spin", image: ".binary", covers: "a file two objects share",
 		},
 		{
 			name: "ExampleSidDumpPlay", stage: []string{"p1/PROGRAMS/SIDcog_v1.3__ExampleSidDumpPlay"},
 			source: "ExampleSidDumpPlay.spin", image: ".binary", covers: "a binary DAT FILE data file and objects three levels deep",
 		},
 		{
-			name: "My_LED_Sequence", stage: []string{"p1/PROGRAMS/Quickstart_LED_Sequence_Demo"},
-			source: "My_LED_Sequence.spin", image: ".binary", covers: "a small program with one object",
+			name: "txxdemo", stage: []string{"p1/PROGRAMS/Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin"},
+			source: "txxdemo.spin", image: ".binary", covers: "a small program with one object",
 		},
 		{
 			name: "include_basic", stage: []string{"p1/PREPROC-tests/include_basic"}, source: "top.spin", image: ".binary",

@@ -1,4 +1,0 @@
-manageWB.spin(56:15) : error : Expected an expression term
-Line:
-        rc := fs.write(@wbuf,n)
-Offending Item: fs

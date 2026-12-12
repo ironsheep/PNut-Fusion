@@ -1,8 +1,0 @@
-PARAM, init, _din, 0, 0
-PARAM, init, _sclk, 0, 1
-PARAM, init, _csl, 0, 2
-PARAM, init, _csr, 0, 3
-PUB, init, 0, 4
-PARAM, stereo, left, 1, 0
-PARAM, stereo, right, 1, 1
-PUB, stereo, 1, 2

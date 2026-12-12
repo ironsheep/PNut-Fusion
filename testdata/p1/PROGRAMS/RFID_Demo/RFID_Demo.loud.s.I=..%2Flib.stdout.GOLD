@@ -1,9 +1,0 @@
-CON, _xinfreq, 5000000
-CON, _clkmode, 1032
-CON, LCD_pin, 0
-CON, RFID, 1
-CON, RFID_EN, 2
-PUB, Main, 0, 0
-PUB, ReadRFID, 1, 0
-PUB, DisplayRFID, 2, 0
-PUB, CheckRFID, 3, 0

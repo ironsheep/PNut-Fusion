@@ -1,5 +1,0 @@
-test-ft232-loopback.spin
-|-usb-ft232.spin
-  |-usb-fs-host.spin
-|-usb-fs-host.spin
-|-Parallax Serial Terminal.spin

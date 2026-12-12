@@ -1,5 +1,0 @@
-LCD_Nx2_Test.spin
-|-LCD_Nx2.spin
-  |-LCDBase_4bit_direct_HD44780.spin
-|-SimpleDebug.spin
-  |-FullDuplexSerial.spin

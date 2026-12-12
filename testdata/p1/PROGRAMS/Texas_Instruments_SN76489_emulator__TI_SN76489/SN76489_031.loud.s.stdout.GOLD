@@ -1,4 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-PARAM, start, cmd_port, 0, 0
-PUB, start, 0, 1

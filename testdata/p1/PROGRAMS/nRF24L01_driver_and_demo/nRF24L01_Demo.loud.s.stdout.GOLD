@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, SPI_SCK, 5
-CON, SPI_MISO, 7
-CON, SPI_MOSI, 6
-CON, SPI_CSN, 4
-CON, SPI_CE, 3
-CON, SPI_IRQ, 9
-PUB, Demo, 0, 0

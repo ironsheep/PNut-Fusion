@@ -1,8 +1,0 @@
-PARAM, Encrypt, Key, 0, 0
-PARAM, Encrypt, Msg, 0, 1
-PARAM, Encrypt, Emsg, 0, 2
-PUB, Encrypt, 0, 3
-PARAM, Decrypt, Key, 1, 0
-PARAM, Decrypt, Msg, 1, 1
-PARAM, Decrypt, Dmsg, 1, 2
-PUB, Decrypt, 1, 3

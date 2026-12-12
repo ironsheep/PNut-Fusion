@@ -1,8 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, TX_PIN, 0
-CON, BAUD, 9600
-PUB, Main, 0, 0
-PUB, go_to, 1, 0
-PUB, hex_rtn, 2, 0
-PUB, Cursors, 3, 0

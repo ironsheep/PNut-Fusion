@@ -1,7 +1,0 @@
-PARAM, Init, inCS, 0, 0
-PARAM, Init, inSCK, 0, 1
-PARAM, Init, inSDI, 0, 2
-PUB, Init, 0, 3
-PARAM, Set, Channel, 1, 0
-PARAM, Set, Value, 1, 1
-PUB, Set, 1, 2

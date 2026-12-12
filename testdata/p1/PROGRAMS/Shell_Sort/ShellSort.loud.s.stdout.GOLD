@@ -1,4 +1,0 @@
-PARAM, Sort, ArrayToSortAddr, 0, 0
-PARAM, Sort, SisterArrayAddr, 0, 1
-PARAM, Sort, size, 0, 2
-PUB, Sort, 0, 3

@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, DO, 0
-CON, CLK, 1
-CON, DI, 2
-CON, CS, 3
-PUB, Main, 0, 0

@@ -1,5 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _CLKFREQ, 80000000
-CON, Up, 0
-CON, Down, -1
-PUB, Main, 0, 0

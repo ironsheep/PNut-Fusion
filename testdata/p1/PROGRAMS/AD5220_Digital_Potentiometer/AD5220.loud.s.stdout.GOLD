@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-PARAM, Init, CLKpin, 0, 0
-PARAM, Init, UDpin, 0, 1
-PARAM, Init, CSpin, 0, 2
-PUB, Init, 0, 3
-PUB, Zero, 1, 0
-PARAM, Wiper, up, 2, 0
-PUB, Wiper, 2, 1

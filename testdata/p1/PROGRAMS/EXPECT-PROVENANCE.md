@@ -1,15 +1,14 @@
 # The expected files of PROGRAMS
 
 Each `*.EXPECT` file in this area holds what PNut-Fusion's compiler must produce for a run whose OpenSpin output is
-wrong, beside the golden that keeps OpenSpin's output, or for a run that has no golden, because OpenSpin's output rests
-on undefined behaviour (`no-golden=<entry>` in `MANIFEST`), in its place. The run carries `corrects=<entry>`, and the
-entry of `../OPENSPIN-DEFECTS.md` says what is wrong and what is right. No expected file is copied from PNut-Fusion's
-output. `make regress` holds PNut-Fusion's compiler to each expected file, and to the run's goldens where it has no
-expected file; `make regress-p1-ref` holds OpenSpin to the goldens, never reads an expected file, and never runs the
-legs with no golden. The run lines are written by `internal/tools/p1import`: from its list of marked tops
-(`markedTops` in `layout.go`) for the entries of a whole top or of its unused runs, by rule for the `tree` and
-`symbols` runs of entry 2 (`markExitRuns`), and from `doc_corrections.txt` beside it for the documentation runs of
-entries 15 and 46.
+wrong, in place of OpenSpin's output, which its golden keeps. The run carries `corrects=<entry>`, and the entry of
+`../OPENSPIN-DEFECTS.md` says what is wrong and what is right. No expected file is copied from PNut-Fusion's output.
+`make regress` holds PNut-Fusion's compiler to each expected file, and to the run's goldens where it has no expected
+file; `make regress-p1-ref` holds OpenSpin to the goldens and never reads an expected file. The run lines are written
+by `internal/tools/p1import`: from its list of marked tops (`markedTops` in `layout.go`) for the entries of a whole top
+or of its unused runs, by rule for the `tree` and `symbols` runs of entry 2 (`markExitRuns`), and from
+`doc_corrections.txt` beside it for the documentation runs of entries 15 and 46. That list holds the tops of the whole
+import; the corpus keeps the case folders `keep.txt` lists, so it holds the expected files of those alone.
 
 A file is derived by one of the methods of `../CON-tests/EXPECT-PROVENANCE.md`, named by its letter.
 
@@ -17,44 +16,17 @@ A file is derived by one of the methods of `../CON-tests/EXPECT-PROVENANCE.md`, 
 
 | Expected files | Entry | Class | Authority |
 | --- | --- | --- | --- |
-| `NOSIC/antbot_nosic_networking.*.EXPECT` (11 files, 7 runs) | 27 | C | the entry: the pinned binary takes counts mod 32 |
-| `NOSIC/antbot_sebels.*.EXPECT` (15 files, 7 runs) | 27 | C | the same |
-| `NOSIC/propcamera_module_preproc_antbotlayout_pcb.*.EXPECT` (15 files, 7 runs) | 27 | C | the same |
-| `c3088_cmucam_ASCII_camera_driver/propcamera_module_preproc_antbotlayout_pcb.*.EXPECT` (15 files, 7 runs) | 27 | C | the same |
-| `*.loud.d.v*.stdout.EXPECT` of 707 documentation runs | 15, 46 | R | the entries: each result's name, as spelled; each object's documentation its own text alone |
-| `*.loud.{t,s}*.exit.EXPECT` of 3,746 `tree` and `symbols` runs | 2 | R | the entry: a report mode exits 0 when the program compiles |
-| the `quiet unused` and `unused listing` files of six tops (30 files, 12 runs) | 3 | V | the pinned binary with the OBJ lines written without `.spin` |
-
-Each of the four tops folds a `|<` by 32 or more in a constant, the undefined shift of entry 27, in every mode, so all
-seven of its runs carry `no-golden=27 corrects=27`. The files are what the corpus capture writes for those runs from
-the pinned OpenSpin (`dist/ref/openspin`), renamed from `.GOLD` to `.EXPECT`; entry 27 shows the pinned build already
-takes counts mod 32, which is the defined result. `antbot_nosic_networking.spin` does not compile (line 715,
-"Expected an instruction or variable"), so its runs keep that error, which comes after the shift is folded.
-
-The `tree` and `symbols` runs (`*.loud.t.*`, `*.loud.s.*`) of the three tops that compile also correct entry 2
-(`corrects=2,27`): their exit files hold `0`, below, where the capture writes the pinned exit 1. The two of
-`antbot_nosic_networking.spin` keep exit 1.
-
-To derive the files again: make a scratch corpus holding a copy of `../REFERENCE`, and a `PROGRAMS` area whose
-`MANIFEST` holds the cases `NOSIC` and `c3088_cmucam_ASCII_camera_driver` with their `file` lines and only these 28
-runs, without their markers, and the `shared lib` block, with the case folders' sources and the `lib` folder copied in.
-Capture it with
-`go run ./internal/tools/p1gold -corpus <scratch corpus> -out <folder> -work <case-sensitive folder> -area PROGRAMS
--sanitizer dist/ref/openspin`: the plain build in the sanitizer's place reports nothing, so the shift the sanitizer
-build flags does not stop the capture. Rename each `.GOLD` it writes to `.EXPECT`; the results equal the committed
-files byte for byte, but for the six `tree` and `symbols` exit files of the three tops that compile, which entry 2
-makes `0`. The documentation runs of the two `propcamera_module_preproc_antbotlayout_pcb` tops then take
-entry 15 as well, below.
+| `*.loud.d.v*.stdout.EXPECT` of 42 documentation runs | 15, 46 | R | the entries: each result's name, as spelled; each object's documentation its own text alone |
+| `*.loud.{t,s}*.exit.EXPECT` of 150 `tree` and `symbols` runs | 2 | R | the entry: a report mode exits 0 when the program compiles |
+| the `quiet unused` and `unused listing` files of two tops (10 files, 4 runs) | 3 | V | the pinned binary with the OBJ lines written without `.spin` |
 
 ## The documentation runs: entries 15 and 46
 
-Each top's `doc listing` run (`openspin -d -v`) whose documentation OpenSpin prints wrongly carries `corrects=15`,
-`corrects=46` or `corrects=15,46`, and its stdout expected file, `<top>.loud.d.v[.I=<include>].stdout.EXPECT`, is its
-stdout golden with the rules of those entries applied to the documentation part, the lines from
-`Object "<title>" Interface:` on, and nothing else changed. The two camera tops have no golden; their expected stdout of
-entry 27 above stands in for it, so their documentation runs carry `no-golden=27 corrects=15,27` and the file holds both
-corrections. 707 runs have such a file: 695 take entry 15 alone, 9 entry 46 alone, 3 both. The tops are listed, with
-their entries, in `internal/tools/p1import/doc_corrections.txt`.
+Each top's `doc listing` run (`openspin -d -v`) whose documentation OpenSpin prints wrongly carries `corrects=15`, or
+`corrects=15,46` where it also prints another object's leftover text, and its stdout expected file,
+`<top>.loud.d.v[.I=<include>].stdout.EXPECT`, is its stdout golden with the rules of those entries applied to the
+documentation part, the lines from `Object "<title>" Interface:` on, and nothing else changed. 42 runs have such a file:
+41 take entry 15 alone and 1 both. The tops are in `internal/tools/p1import/doc_corrections.txt`, with their entries.
 
 **Entry 15, result names.** For each line of the documentation part that is `PUB  <name>` or `PUB  <name>(<params>)`
 followed by ` : ` and nothing more, find the declarations `PUB <name>` in the top's source (case-insensitive, the name
@@ -73,33 +45,29 @@ with it but holds it, cut the stdout's last line just after its last occurrence.
 own line end changes nothing.
 
 **How the files were made, and how to make one again.** One scratch generator applied the two rules to every
-`*.loud.d.*.stdout.GOLD` of the corpus (and to the camera tops' `.stdout.EXPECT`), reading only those files and the
-tops' sources, never PNut-Fusion's output; it wrote a file wherever the result differs from its input. It is not
+`*.loud.d.*.stdout.GOLD` of the import (the whole OBEX, 707 files; the corpus keeps 42), reading only those files and
+the tops' sources, never PNut-Fusion's output; it wrote a file wherever the result differs from its input. It is not
 committed: either rule is a few lines of text editing, and any one file can be checked by hand against its golden,
 which differs from it only in the result names after `PUB  ... : ` and the underlines above them, and in the tail of
-the last line. Before the runs were declared, the whole P1 corpus was run on the corrected compiler: the documentation
-runs it changed in PROGRAMS were exactly the 707 the generator wrote files for (the documentation part ends the
-stdout of each, so the stdout's last line is the documentation's). Examples, each checked by hand:
-`DCC_Driver__DCC/DCC_Driver.loud.d.v.stdout.EXPECT` (`Pub Start(Buff_Addr, DCC_Pin, Strobe_Pin): Success` gives
-`PUB  Start(Buff_Addr, DCC_Pin, Strobe_Pin) : Success`, its underline 45 underscores made 52), `TPA81Object` (15 and
-46), `Simple_Serial`, `Tele-op_Bot/Ultra` (46: the last line keeps the comment's own blank at its end and loses
-the rest) and `Spin_object_to_drive_TMS9918A_or_compatible_Video_Display_Processor__TMS9918_spin/TMS9918` (15, and 46
-in the middle of a line: ` interfacing with VDP chip  various helpers _______________` keeps
-` interfacing with VDP chip  various helpers `).
+the last line. Before the runs were declared, the whole import was run on the corrected compiler: the documentation
+runs it changed were exactly those the generator wrote files for (the documentation part ends the stdout of each, so
+the stdout's last line is the documentation's). Examples, each checked by hand:
+`MyPong/TV_Half_Height.loud.d.v.stdout.EXPECT` (`PUB  start(tvptr) : ` gives `PUB  start(tvptr) : okay`, its underline
+20 underscores made 24) and `TPA81Object/TPA81Object.loud.d.v.stdout.EXPECT` (15 and 46: `PUB  Init(_i2cSDAPin,
+_i2cSCLPin) : ` gives `... : OK`, and the last line is cut to ` TPA81 i2c Address`, losing the tail of the child's text).
 
 ## The report runs' exits: entry 2
 
 Each top's `tree` run (`openspin -t`) and `symbols` run (`openspin -s`) whose program compiles carries `corrects=2`,
 and its exit file, `<top>.loud.t[.I=<include>].exit.EXPECT` or `<top>.loud.s[.I=<include>].exit.EXPECT`, holds `0`,
-where its golden holds OpenSpin's `1`. 3,746 runs have such a file, the `tree` and `symbols` runs of 1,873 tops (a top
-with its include folders); the `tree` and `symbols` runs of the other 28 tops keep exit 1 and carry no marker.
+where its golden holds OpenSpin's `1`. 150 runs have such a file, the `tree` and `symbols` runs of 75 tops (a top with
+its include folders); the `tree` and `symbols` runs of the other 2 tops keep exit 1 and carry no marker.
 
 **The rule.** A report run's program compiles exactly when the plain compile of the same top with the same include
 folders, its `quiet` run, writes an image: `-t` and `-s` run that compile, the runtime memory check included
 (`CompileSpin.cpp:366-375`), and skip only the composing of the image, which fails only under `-e`. So a run takes
 the file when the image of its top's `quiet` run is held by a file, its binary golden `<top>[.I=<include>].binary.GOLD`
-or the binary expected file in its place, and by no `.EXPECT-ABSENT` file. Of the six runs whose exit already had an
-expected file, entry 27's camera tops, the three tops that compile take `0` in it (`corrects=2,27`).
+or the binary expected file in its place, and by no `.EXPECT-ABSENT` file.
 
 **How the files were made, and how to make one again.** One scratch generator, not committed, read `MANIFEST` and,
 for each `tree` and `symbols` run, the binary and error files of the top's `quiet` run, never PNut-Fusion's output. It
@@ -108,46 +76,36 @@ that the run's stdout holds an error exactly when the plain compile fails, and t
 `corrects=`. Any one file can be checked by hand: the top's `<top>[.I=<include>].binary.GOLD` exists, and the run's
 `.exit.GOLD` holds `1`. `internal/tools/p1import` marks the same runs by the same rule from the default compile it runs
 in the source tree (`markExitRuns`), and its test `TestExitCorrectedRuns` holds the committed `MANIFEST` to the rule.
-Checked by hand: `1-wire_Routines/OW-Demo1.loud.s.I=..%2Flib.exit.EXPECT`,
-`DS1302_timekeeping_chip_driver/Simple_Numbers.loud.s.exit.EXPECT`, `Joy_To_The_World/StereoSpatializer.loud.t.exit.EXPECT`,
-`PWM_triangle_ctrxbeat/PWM_triangle_ctrxbeat.loud.t.exit.EXPECT`,
-`xTach_-_Tachometer_-_Frequency_Counter_-_Pure_spin/xTachTest.loud.t.I=..%2Flib.exit.EXPECT`, and
-`Parallax Serial Terminal.loud.s.exit.EXPECT` in the Spinneret case (each top's binary golden present, its exit golden
-`1`); `ADC0808driver.spin/ADCdebugger`, whose plain compile fails (`Expected a constant name`, `Debug#CLS`), has none.
+Checked by hand: `Pause/Pause.loud.t.exit.EXPECT`,
+`GPS_SD_Card_TV_Demo.spin/GPS_SD_Card_TV_Demo.loud.t.I=..%2Flib.exit.EXPECT` and
+`Servos_and_Encoders_Calibration/Parallax Serial Terminal Plus.loud.s.exit.EXPECT` (each top's binary golden present,
+its exit golden `1`); `ADC0808driver.spin/ADCdebugger`, whose plain compile fails (`Expected a constant name`,
+`Debug#CLS`), has none.
 
 ## The `-u` runs of a child named with `.spin`: entry 3
 
-Six tops read a constant of a child whose OBJ line names it with `.spin`, and that child's last live method goes under
+Two tops read a constant of a child whose OBJ line names it with `.spin`, and that child's last live method goes under
 `-u`, so OpenSpin's `-u` fails with `Expected a constant name`. Their `quiet unused` and `unused listing` runs carry
 `corrects=3`:
 
 | Case | Top | The OBJ lines written without `.spin` |
 | --- | --- | --- |
-| `JET_Engine_Tile_Sprite_driver__JETENGN1` | `JET_v01.spin` | `JET_v01.spin`: `"JET_v01_composite"`, `"JET_v01_rendering"` |
 | `JET_Engine_Tile_Sprite_driver__JETENGN2` | `JET_v02.spin` | `JET_v02.spin`: `"JET_v02_composite"`, `"JET_v02_rendering"` |
-| `Continuous_Rotation_Servo_Position_Reader_v1.0` | `Continuous Rotation Servo Position Reader v1.0.spin` | `Servo32v9.spin`: `"Servo32_Ramp_v2"` |
-| `LR3DriverDemo_1` | `LR3DriverDemo_1.spin`, `include=../lib` | `lib/Servo32v7.spin`: `"Servo32_Ramp_v2"` |
 | `LR3_DriverDemo_1` | `LR3DriverDemo_1_1.spin`, `include=../lib` | `lib/Servo32v7.spin`: `"Servo32_Ramp_v2"` |
-| `WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` | `WALTR_r01.spin`, `include=../lib` | `Servo32v7.spin` (the case's own): `"Servo32_Ramp_v2"` |
 
 Each variant is the case's files with the OBJ lines of the table written without `.spin`, each file in its own
-encoding (the two `Servo32v7.spin` are UTF-16, the others 8-bit text), and no other byte changed. The pinned binary
+encoding (`lib/Servo32v7.spin` is UTF-16, the JET files 8-bit text), and no other byte changed. The pinned binary
 writes, for each variant, the plain image its case's binary golden holds, byte for byte, so an OBJ line's spelling
 reaches no byte of an image. The files of each top are the variant's captured goldens, renamed to `.EXPECT`:
 `<top>.u[.I=<include>].binary`, `<top>.loud.u.v[.I=<include>].binary`, `<top>.loud.u.v[.I=<include>].exit` (`0`) and
 `<top>.u.removed`, with one edit: the removal block names a removed object as its OBJ line spells it, so
-`JET_v01_rendering` and `JET_v02_rendering`, the two removed objects whose case spells them with `.spin`, are written
-back as `JET_v01_rendering.spin` and `JET_v02_rendering.spin`, as other removal blocks of the corpus name a removed
-child its OBJ line spells with `.spin` (`Servo32_Ramp_v2.spin`, `DS1307_RTCEngine.spin`). The other four blocks name no
-removed object. Each top's `<top>.u[.I=<include>].errout.EXPECT-ABSENT` says the corrected run prints no error.
+`JET_v02_rendering`, the removed object whose case spells it with `.spin`, is written back as
+`JET_v02_rendering.spin`. The block of `LR3DriverDemo_1_1` names no removed object. Each top's
+`<top>.u[.I=<include>].errout.EXPECT-ABSENT` says the corrected run prints no error.
 
 To derive the files again: make a scratch corpus holding a copy of `../REFERENCE` and a `PROGRAMS` area whose
-`MANIFEST` holds the six cases, with their `file` lines and only each top's `quiet`, `quiet unused` and
+`MANIFEST` holds the two cases, with their `file` lines and only each top's `quiet`, `quiet unused` and
 `unused listing` runs, and the `shared lib` block; copy in the case folders and the `lib` folder, and write the OBJ
 lines of the table without `.spin`. Capture it with
 `go run ./internal/tools/p1gold -corpus <scratch corpus> -out <folder> -work <case-sensitive folder> -area PROGRAMS`
 (every run passes the sanitizer scan), and make the edit above.
-
-The two `PROGRAMS` tops of entry 4 (`RFID.Reader.Writer/RFID.Reader.Tester.spin` and
-`USB_and_Bluetooth_Host_Stack/test-ft232-loopback.spin`) keep `no-golden=4` with no expected file: no variant whose
-strings read as no call has been made for them yet.

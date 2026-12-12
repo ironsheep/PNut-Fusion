@@ -1,4 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-PUB, main, 0, 0
-PUB, ClockInput, 1, 0

@@ -1,4 +1,0 @@
-GOLDEtest.spin
-|-GOLDE_UI.spin
-  |-uLCDSerialIO.spin
-    |-FullDuplexSerial-wCTS.spin

@@ -1,3 +1,0 @@
-ir_capture.spin
-|-serial_terminal.spin
-  |-FullDuplexSerial.spin

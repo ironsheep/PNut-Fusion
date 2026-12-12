@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, MPUsda, 4
-CON, MPUscl, 3
-CONF, dt, 0.002000
-CON, tau, 1
-PUB, Start, 0, 0

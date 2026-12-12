@@ -1,9 +1,0 @@
-PARAM, pins, rows, 0, 0
-PARAM, pins, columns, 0, 1
-PUB, pins, 0, 2
-PARAM, table, addr, 1, 0
-PUB, table, 1, 1
-PARAM, translate, scancode, 2, 0
-PUB, translate, 2, 1
-PUB, key, 3, 0
-PUB, scankeys, 4, 0

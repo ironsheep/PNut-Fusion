@@ -196,6 +196,7 @@ func TestSpinGoldens(t *testing.T) {
 // line table.
 func TestProgramSpinGoldens(t *testing.T) {
 	progs := programGoldens(t)
+	libs := programLibs(t)
 	checked := 0
 	for _, p := range progs {
 		golden, err := os.ReadFile(p.golden)
@@ -213,7 +214,7 @@ func TestProgramSpinGoldens(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			f := lexSource(t, p.top)
 			dir := filepath.Dir(p.top)
-			files := folderFiles(dir, filepath.Join(corpus, "PROGRAMS", "lib"), filepath.Join(corpus, "PROGRAMS", "lib2"))
+			files := folderFiles(append([]string{dir}, libs...)...)
 			c := compileSpinWith(f, spinConfig{files: files})
 			if c.err != nil {
 				t.Fatalf("%s error: %s", c.stage, report(f, c.err))

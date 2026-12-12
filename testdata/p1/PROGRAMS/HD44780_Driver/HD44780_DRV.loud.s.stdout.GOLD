@@ -1,6 +1,0 @@
-PARAM, start, initInstructions, 0, 0
-PUB, start, 0, 1
-PARAM, out, output, 1, 0
-PUB, out, 1, 1
-PARAM, instr, output, 2, 0
-PUB, instr, 2, 1

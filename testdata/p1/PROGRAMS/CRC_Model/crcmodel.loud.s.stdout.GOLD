@@ -1,9 +1,0 @@
-PARAM, ComputeCRC, width, 0, 0
-PARAM, ComputeCRC, poly, 0, 1
-PARAM, ComputeCRC, init, 0, 2
-PARAM, ComputeCRC, refin, 0, 3
-PARAM, ComputeCRC, refot, 0, 4
-PARAM, ComputeCRC, xorot, 0, 5
-PARAM, ComputeCRC, dataptr, 0, 6
-PARAM, ComputeCRC, len, 0, 7
-PUB, ComputeCRC, 0, 8

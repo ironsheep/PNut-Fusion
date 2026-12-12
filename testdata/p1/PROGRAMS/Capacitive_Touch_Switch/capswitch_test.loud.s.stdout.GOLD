@@ -1,5 +1,0 @@
-CON, _clkmode, 1032
-CON, _clkfreq, 80000000
-CON, switch_pin, 2
-CON, threshold, 4
-PUB, start, 0, 0

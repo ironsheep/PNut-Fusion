@@ -1,5 +1,0 @@
-LEJ_KeyboardMorseSender.spin
-|-tv_drv_010.spin
-|-graphics_drv_010.spin
-|-keyboard_iso_010.spin
-|-NS_sound_drv_051_22khz_16bit.spin

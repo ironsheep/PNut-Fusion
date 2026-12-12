@@ -1,8 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, TX_SD, 4
-CON, RX_SD, 5
-CON, RESET_SD, 7
-CON, TX_Term, 30
-CON, RX_Term, 31
-PUB, main, 0, 0

@@ -1,7 +1,0 @@
-memStick_demo.spin
-|-serial_terminal.spin
-  |-FullDuplexSerial.spin
-|-format_memory.spin
-|-memStick.spin
-  |-FDS_sgf.spin
-  |-format_memory.spin

@@ -1,5 +1,0 @@
-3droom_demo.spin
-|-tv.spin
-|-graphics.spin
-|-wiicamera.spin
-3droom_demo.spin : error : Object exceeds runtime memory limit by 30 longs.

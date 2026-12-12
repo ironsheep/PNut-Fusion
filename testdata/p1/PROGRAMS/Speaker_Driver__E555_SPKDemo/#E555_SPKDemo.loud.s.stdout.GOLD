@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, _speakerPin, 5
-CON, _speakerVolume, 75
-CON, _speakerMaxFrequency, 1200
-CON, _speakerMinFrequency, 200
-PUB, demo, 0, 0

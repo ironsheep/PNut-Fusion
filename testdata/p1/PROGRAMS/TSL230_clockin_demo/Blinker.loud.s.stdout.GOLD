@@ -1,9 +1,0 @@
-PARAM, Start, pin, 0, 0
-PARAM, Start, rate, 0, 1
-PARAM, Start, reps, 0, 2
-PUB, Start, 0, 3
-PUB, Stop, 1, 0
-PARAM, Blink, pin, 2, 0
-PARAM, Blink, rate, 2, 1
-PARAM, Blink, reps, 2, 2
-PUB, Blink, 2, 3

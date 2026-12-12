@@ -1,2 +1,0 @@
-PARAM, i2cScan, i2cSCL, 0, 0
-PUB, i2cScan, 0, 1

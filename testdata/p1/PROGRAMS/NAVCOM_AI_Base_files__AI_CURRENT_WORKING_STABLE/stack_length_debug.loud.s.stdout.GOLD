@@ -1,4 +1,0 @@
-PARAM, Init, StackAddr, 0, 0
-PARAM, Init, Longs, 0, 1
-PUB, Init, 0, 2
-PUB, GetLength, 1, 0

@@ -1,5 +1,0 @@
-CON, LeftServo, 18
-CON, RightServo, 19
-CON, LeftEncoder, 1
-CON, RightEncoder, 0
-PUB, Go, 0, 0

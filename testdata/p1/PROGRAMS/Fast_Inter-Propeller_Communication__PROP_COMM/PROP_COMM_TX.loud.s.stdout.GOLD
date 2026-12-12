@@ -1,8 +1,0 @@
-CON, BUFFER_SIZE, 512
-PARAM, send, pin, 0, 0
-PUB, send, 0, 1
-PUB, stop, 1, 0
-PUB, transmit, 2, 0
-PUB, transmitwait, 3, 0
-PARAM, transmitwait_wd, watchdogms, 4, 0
-PUB, transmitwait_wd, 4, 1

@@ -1,9 +1,0 @@
-Unused Method Elimination:
-Unused Methods:
-RealRandom.random
-RealRandom.random_ptr
----------------
-    2 methods removed
-    0 objects removed
-   20 bytes saved
---------------------------

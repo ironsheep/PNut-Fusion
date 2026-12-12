@@ -1,7 +1,0 @@
-MMA7455_GCD_EXP.spin
-|-Extended_FDSerial.spin
-  |-FullDuplexSerial.spin
-|-MMA7455L_SPI_v2.spin
-|-PLX-DAQ.spin
-  |-Extended_FDSerial.spin
-    |-FullDuplexSerial.spin

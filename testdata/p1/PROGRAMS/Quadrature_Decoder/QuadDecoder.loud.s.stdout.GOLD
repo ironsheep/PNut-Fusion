@@ -1,4 +1,0 @@
-PARAM, start, pin, 0, 0
-PARAM, start, varaddr, 0, 1
-PUB, start, 0, 2
-PUB, stop, 1, 0

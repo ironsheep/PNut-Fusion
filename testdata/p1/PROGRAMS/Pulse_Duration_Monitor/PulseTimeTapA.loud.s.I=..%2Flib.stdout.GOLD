@@ -1,8 +1,0 @@
-CON, _xinfreq, 5000000
-CON, _clkmode, 1032
-CON, ON, 0
-CON, OFF, 1
-CON, TAP, 10
-CON, LED, 26
-PUB, Init, 0, 0
-PUB, Main, 1, 0

@@ -1,6 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, sclpin, 0
-CON, clockpin, 2
-CON, resetpin, 3
-PUB, start, 0, 0

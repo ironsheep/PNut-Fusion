@@ -1,4 +1,0 @@
-PARAM, Synth, CTR_AB, 0, 0
-PARAM, Synth, Pin, 0, 1
-PARAM, Synth, Freq, 0, 2
-PUB, Synth, 0, 3

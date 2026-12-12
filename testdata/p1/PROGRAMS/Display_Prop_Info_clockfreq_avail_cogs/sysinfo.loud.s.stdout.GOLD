@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, PIN_SI, 31
-CON, PIN_SO, 30
-CON, SIO_MODE, 0
-CON, SIO_BAUD, 115200
-PUB, start, 0, 0

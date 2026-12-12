@@ -1,4 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, jj, 19
-PUB, go, 0, 0

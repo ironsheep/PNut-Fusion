@@ -2,6 +2,7 @@ package main
 
 import (
 	_ "embed"
+	"errors"
 	"fmt"
 	"os"
 	"path"
@@ -199,6 +200,66 @@ func parseDocCorrections(text string) (map[string][]int, error) {
 	return marks, nil
 }
 
+// keepText lists the case folders the corpus keeps, each with its reason
+// (keep.txt).
+//
+//go:embed keep.txt
+var keepText string
+
+// parseKeepList reads the list of keep.txt: a line per case folder, the folder
+// name, a tab and the reason it is kept; blank lines and lines that start with
+// "#" are skipped. It returns the reasons by case folder name.
+func parseKeepList(text string) (map[string]string, error) {
+	kept := map[string]string{}
+	for n, line := range strings.Split(text, "\n") {
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		name, reason, ok := strings.Cut(line, "\t")
+		if !ok || name == "" || strings.TrimSpace(reason) == "" {
+			return nil, fmt.Errorf("keep.txt line %d: want a case folder, a tab and the reason it is kept", n+1)
+		}
+		if _, dup := kept[name]; dup {
+			return nil, fmt.Errorf("keep.txt line %d: %s is listed twice", n+1, name)
+		}
+		kept[name] = reason
+	}
+	if len(kept) == 0 {
+		return nil, errors.New("keep.txt lists no case folder")
+	}
+	return kept, nil
+}
+
+// keep drops from the layout every case folder the list does not name and
+// returns them, in name order. A listed name that is no case folder is an
+// error.
+func (l *layout) keep(list map[string]string) ([]*caseFolder, error) {
+	var unknown []string
+	for name := range list {
+		if l.byName[name] == nil {
+			unknown = append(unknown, name)
+		}
+	}
+	if len(unknown) > 0 {
+		sort.Strings(unknown)
+		return nil, fmt.Errorf("keep.txt lists names that are no case folder: %s", strings.Join(unknown, ", "))
+	}
+	var kept, gone []*caseFolder
+	for _, cf := range l.cases {
+		if _, ok := list[cf.name]; ok {
+			kept = append(kept, cf)
+			continue
+		}
+		gone = append(gone, cf)
+		delete(l.byName, cf.name)
+		for _, c := range cf.tops {
+			delete(l.marks, c.top)
+		}
+	}
+	l.cases = kept
+	return gone, nil
+}
+
 // docModeIndex returns the index in programModes of the documentation run.
 func docModeIndex() int {
 	for i, mode := range programModes {
@@ -254,15 +315,6 @@ func (p *pipeline) plan() (*layout, error) {
 			return nil, err
 		}
 	}
-	for _, area := range []string{libDir, lib2Dir} {
-		sf, err := p.planShared(area)
-		if err != nil {
-			return nil, err
-		}
-		if sf != nil {
-			l.shared = append(l.shared, sf)
-		}
-	}
 	for _, c := range p.cases {
 		for _, mt := range markedTops {
 			if !contains(p.groupOf[c.top], mt.top) {
@@ -281,7 +333,63 @@ func (p *pipeline) plan() (*layout, error) {
 	if err := l.markDocRuns(p.cases, byDir); err != nil {
 		return nil, err
 	}
+	list, err := parseKeepList(keepText)
+	if err != nil {
+		return nil, err
+	}
+	gone, err := l.keep(list)
+	if err != nil {
+		return nil, err
+	}
+	p.leaveOut(gone)
+	for _, area := range []string{libDir, lib2Dir} {
+		sf, err := p.planShared(l, area)
+		if err != nil {
+			return nil, err
+		}
+		if sf != nil {
+			l.shared = append(l.shared, sf)
+		}
+	}
+	p.logf("kept %d of %d case folders; %d tops not kept", len(l.cases), len(l.cases)+len(gone), p.countOf(dispNotKept))
 	return l, nil
+}
+
+// leaveOut gives the tops of the case folders the list does not keep their
+// place in the accounting: the case tops of each folder, and the duplicates
+// folded into them, and leaves only the kept cases in p.cases.
+func (p *pipeline) leaveOut(gone []*caseFolder) {
+	left := map[string]string{} // case top -> its case folder
+	for _, cf := range gone {
+		for _, c := range cf.tops {
+			left[c.top] = cf.name
+			p.disp[c.top] = disposition{kind: dispNotKept, class: cf.name}
+		}
+	}
+	for dup, rep := range p.dupOf {
+		if folder, ok := left[rep]; ok {
+			p.disp[dup] = disposition{kind: dispNotKept, class: folder, detail: rep}
+			delete(p.dupOf, dup)
+		}
+	}
+	kept := p.cases[:0]
+	for _, c := range p.cases {
+		if _, ok := left[c.top]; !ok {
+			kept = append(kept, c)
+		}
+	}
+	p.cases = kept
+}
+
+// countOf returns how many tops have the disposition kind.
+func (p *pipeline) countOf(kind string) int {
+	n := 0
+	for _, d := range p.disp {
+		if d.kind == kind {
+			n++
+		}
+	}
+	return n
 }
 
 // markDocRuns adds the entries of doc_corrections.txt to the documentation
@@ -375,19 +483,21 @@ func (p *pipeline) addLicenceFiles(cf *caseFolder) error {
 
 // planShared collects the files of the shared folder area that the cases
 // read.
-func (p *pipeline) planShared(area string) (*sharedFolder, error) {
+func (p *pipeline) planShared(l *layout, area string) (*sharedFolder, error) {
 	sf := &sharedFolder{name: area, files: map[string]string{}, aliases: map[string]string{}, versionOf: map[string]version{}}
 	spellings := map[string]map[string]bool{} // lower-cased name -> spellings read
-	for _, c := range p.cases {
-		for _, rf := range c.reads {
-			if rf.area != area {
-				continue
+	for _, cf := range l.cases {
+		for _, c := range cf.tops {
+			for _, rf := range c.reads {
+				if rf.area != area {
+					continue
+				}
+				lname := strings.ToLower(rf.rel)
+				if spellings[lname] == nil {
+					spellings[lname] = map[string]bool{}
+				}
+				spellings[lname][rf.rel] = true
 			}
-			lname := strings.ToLower(rf.rel)
-			if spellings[lname] == nil {
-				spellings[lname] = map[string]bool{}
-			}
-			spellings[lname][rf.rel] = true
 		}
 	}
 	if len(spellings) == 0 {

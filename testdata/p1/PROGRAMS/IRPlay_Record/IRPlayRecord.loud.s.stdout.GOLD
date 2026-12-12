@@ -1,5 +1,0 @@
-CON, resolution, 800
-CON, maxPulse, 6500
-PARAM, start, data, 0, 0
-PUB, start, 0, 1
-PUB, stop, 1, 0

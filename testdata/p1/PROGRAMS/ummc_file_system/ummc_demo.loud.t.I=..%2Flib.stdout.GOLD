@@ -1,7 +1,0 @@
-ummc_demo.spin
-|-serial_terminal.spin
-  |-FullDuplexSerial.spin
-|-ummc.spin
-  |-FDS_sg.spin
-  |-format_memory.spin
-|-format_memory.spin

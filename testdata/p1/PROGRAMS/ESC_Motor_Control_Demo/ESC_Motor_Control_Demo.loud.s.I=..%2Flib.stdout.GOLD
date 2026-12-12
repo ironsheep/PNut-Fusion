@@ -1,9 +1,0 @@
-CON, _xinfreq, 5000000
-CON, _clkmode, 1032
-CON, Servo_Pin, 14
-CON, rxPin, 31
-CON, txPin, 30
-CON, baud, 115200
-CON, tvPin, 14
-CON, kdPin, 26
-PUB, Demo, 0, 0

@@ -1,9 +1,0 @@
-PARAM, Start, pin, 0, 0
-PUB, Start, 0, 1
-PUB, Stop, 1, 0
-PUB, PulsePktoPkTicks, 2, 0
-PUB, Hz, 3, 0
-PUB, PulsesPerMinute, 4, 0
-PARAM, RevolutionsPerMinute, PulsesPerRev, 5, 0
-PUB, RevolutionsPerMinute, 5, 1
-PUB, Decay, 6, 0

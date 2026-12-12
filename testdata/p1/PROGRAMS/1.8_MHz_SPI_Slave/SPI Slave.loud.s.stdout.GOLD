@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-PARAM, start, clkpin, 0, 0
-PARAM, start, datapin, 0, 1
-PARAM, start, cspin, 0, 2
-PARAM, start, DataAdrs, 0, 3
-PARAM, start, CountAdrs, 0, 4
-PUB, start, 0, 5
-PUB, stop, 1, 0

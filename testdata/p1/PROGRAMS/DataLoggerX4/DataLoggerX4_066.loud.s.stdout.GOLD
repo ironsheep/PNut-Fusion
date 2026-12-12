@@ -1,4 +1,0 @@
-CON, CogBufSz, 470
-PARAM, Start, bufptr, 0, 0
-PUB, Start, 0, 1
-PUB, stop, 1, 0

@@ -1,3 +1,0 @@
-CON, dither, 5
-PARAM, start, ptr, 0, 0
-PUB, start, 0, 1

@@ -1,3 +1,0 @@
-CON, CoreSpeed, 620
-PARAM, StartRamp, ServoData, 0, 0
-PUB, StartRamp, 0, 1

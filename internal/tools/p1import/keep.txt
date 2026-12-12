@@ -1,0 +1,28 @@
+# The case folders of the corpus: one line per program, the folder name, a tab, and the
+# reason it is kept. The import makes every program of the source, then keeps these; a
+# program comes back by adding its line.
+640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3	executes a line of OpenSpin's unused-method removal (UnusedMethodUtils.cpp:633) that no other kept source executes
+ADC0808driver.spin	reaches compiler code that no focused case and no other kept program reaches
+Automated_Home_Security	reaches compiler code that no focused case and no other kept program reaches
+CM2302_Temperature_and_Humidity_Driver	the only reader of lib/Simple_Numbers.spin, whose reviewed document is committed
+Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04	reaches compiler code that no focused case and no other kept program reaches
+DMX_Dimmer24	reaches compiler code that no focused case and no other kept program reaches
+Eight_Talking_Cogs	its reviewed map is committed (testdata/p1/MAPS/programs); the object-cache test compiles its top, whose name holds spaces
+FemtoBasic	the object-cache tests of internal/cli name its files, its cache hits and its tree
+GPS_SD_Card_TV_Demo.spin	the only reader of lib/fsrw.spin and lib/safe_spi.spin, whose reviewed documents are committed
+JET_Engine_Tile_Sprite_driver__JETENGN2	shows entry 3 of OPENSPIN-DEFECTS.md through a constant expression; the archive tests compile two of its tops with an include folder
+LR3_DriverDemo_1	shows entry 3 of OPENSPIN-DEFECTS.md through an expression inside an IF block
+LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0	reaches compiler code that no focused case and no other kept program reaches
+MCP2515_Engine_custom_SPI	the relicensed package: the importer's licence proof has no other subject
+MIDI_in	reaches compiler code that no focused case and no other kept program reaches
+MPU-9150_Driver_Spin	reaches compiler code that no focused case and no other kept program reaches
+MethodPointer	its reviewed map is committed (testdata/p1/MAPS/programs); the archive and line-table tests compile its top, where two objects share a file
+Mother_of_all_LED_sequencers	reaches compiler code that no focused case and no other kept program reaches
+MyPong	its reviewed map is committed (testdata/p1/MAPS/programs)
+Pause	its reviewed map and listing are committed (testdata/p1/MAPS/programs, testdata/p1/LISTINGS)
+SDM_graphics_XOR	reaches compiler code that no focused case and no other kept program reaches
+SIDcog_v1.3__ExampleSidDumpPlay	a child object that reads FILE data: the object-cache and archive tests compile it
+Servos_and_Encoders_Calibration	reaches compiler code that no focused case and no other kept program reaches; its sources are the UTF-16 and CR-only files
+Singing_16th_Century_4-part_Harmony__SingingDemo_-_Archive_Date_2008.02.27_Time_14.47	its reviewed map is committed (testdata/p1/MAPS/programs)
+TPA81Object	shows entry 46 of OPENSPIN-DEFECTS.md, which no focused case holds
+Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin	its reviewed listing is committed (testdata/p1/LISTINGS); an archive test compiles its top

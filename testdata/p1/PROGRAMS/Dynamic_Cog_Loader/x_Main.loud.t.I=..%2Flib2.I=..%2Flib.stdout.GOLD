@@ -1,6 +1,0 @@
-x_Main.spin
-|-Simple_Serial.spin
-|-x_Saver.spin
-|-x_JDCogSerial_pasm.spin
-  |-x_Saver.spin
-  |-x_Config.spin

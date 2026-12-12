@@ -1,6 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-CON, PNA4602M, 38000
-PARAM, SendSonyCode, Pin, 0, 0
-PARAM, SendSonyCode, Code, 0, 1
-PUB, SendSonyCode, 0, 2

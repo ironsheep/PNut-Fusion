@@ -1,6 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, SDA_pin, 29
-CON, SCL_pin, 28
-CON, Bitrate, 1000000
-PUB, Main, 0, 0

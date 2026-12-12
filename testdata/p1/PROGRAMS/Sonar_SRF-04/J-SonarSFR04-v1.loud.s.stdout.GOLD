@@ -1,5 +1,0 @@
-CON, TO_CM, 4900
-CON, state, 1
-PARAM, distance, pin1, 0, 0
-PARAM, distance, pin2, 0, 1
-PUB, distance, 0, 2

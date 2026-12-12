@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, MOSI, 16
-CON, CLK, 17
-CON, CS, 18
-CON, DC, 19
-CON, RST, 20
-CON, BUSY, 21
-PUB, demo, 0, 0

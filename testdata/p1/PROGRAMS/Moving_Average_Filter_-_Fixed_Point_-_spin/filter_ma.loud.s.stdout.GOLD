@@ -1,4 +1,0 @@
-PARAM, ma4, x_meas, 0, 0
-PUB, ma4, 0, 1
-PARAM, ma16, x_meas, 1, 0
-PUB, ma16, 1, 1

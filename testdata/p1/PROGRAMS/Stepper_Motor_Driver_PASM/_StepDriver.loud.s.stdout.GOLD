@@ -1,7 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 5000000
-PARAM, Start, Step_Pin, 0, 0
-PARAM, Start, OT_Pin, 0, 1
-PARAM, Start, Freq_Addr, 0, 2
-PARAM, Start, STable, 0, 3
-PUB, Start, 0, 4

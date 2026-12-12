@@ -305,8 +305,6 @@ var walkErrors = []struct {
 	{dir: "DAT-PASM-tests/filename_253_ok"},
 	{dir: "CLI-tests/datonly_bad_obj", golden: "top.c.errout.GOLD", datOnly: true},
 	{dir: "CLI-tests/datonly_bad_obj_first", golden: "top.c.errout.GOLD", datOnly: true},
-	{dir: "PROGRAMS/Wiimote_IR_blob_tracking_camera__wiimote_object_V1.0", top: "3droom_demo.spin",
-		golden: "3droom_demo.I=..%2Flib.errout.GOLD", includes: []string{"../lib"}},
 	{dir: "DAT-PASM-tests/dat_file_big", zeros: map[string]int{"big.bin": 0x20001}},
 	{dir: "CLI-tests/include_path", golden: "top.I=lib2.errout.GOLD", includes: []string{"lib2"}},
 }

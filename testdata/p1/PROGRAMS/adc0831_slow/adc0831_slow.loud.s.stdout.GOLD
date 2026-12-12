@@ -1,6 +1,0 @@
-PARAM, init, cs, 0, 0
-PARAM, init, clk, 0, 1
-PARAM, init, d0, 0, 2
-PUB, init, 0, 3
-PUB, stop, 1, 0
-PUB, getSample, 2, 0

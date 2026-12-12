@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, ServoCh1, 0
-CON, SensePin, 1
-CON, CalibrationSamples, 200
-PUB, Servo32_DEMO, 0, 0
-PUB, ReadServo, 1, 0

@@ -1,6 +1,0 @@
-CON, _CLKMODE, 1032
-CON, _XINFREQ, 6250000
-CON, RX_pin, 12
-CON, TX_pin, 11
-PUB, Main, 0, 0
-PUB, tx, 1, 0

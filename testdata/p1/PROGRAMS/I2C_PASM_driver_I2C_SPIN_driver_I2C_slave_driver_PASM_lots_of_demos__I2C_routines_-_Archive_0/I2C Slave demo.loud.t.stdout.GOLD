@@ -1,4 +1,0 @@
-I2C Slave demo.spin
-|-I2C PASM driver v1.8pp.spin
-|-I2C slave v1.2.spin
-|-FullDuplexSerial.spin

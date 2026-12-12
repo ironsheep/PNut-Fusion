@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, _ConClkFreq, 80000000
-CON, _Ms_001, 80000
-CON, _DebugLED, 15
-CON, _cd4067_From, 0
-CON, _cd4067_To, 15
-CON, _cd4067_Sense, 7
-PUB, Main, 0, 0

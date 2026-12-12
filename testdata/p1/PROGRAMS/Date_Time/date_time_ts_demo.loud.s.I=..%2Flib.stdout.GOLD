@@ -1,8 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-PUB, start, 0, 0
-PARAM, showDT, ats, 1, 0
-PUB, showDT, 1, 1
-PUB, sp, 2, 0
-PUB, comma, 3, 0
-PUB, nl, 4, 0

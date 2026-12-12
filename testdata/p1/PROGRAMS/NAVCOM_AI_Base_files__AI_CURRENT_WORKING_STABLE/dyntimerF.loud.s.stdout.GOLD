@@ -1,9 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, _10us, 100000
-CON, _1ms, 1000
-CON, _1s, 1
-PARAM, markSIF, SIValue, 0, 0
-PUB, markSIF, 0, 1
-PARAM, waitSIF, fudge, 1, 0
-PUB, waitSIF, 1, 1

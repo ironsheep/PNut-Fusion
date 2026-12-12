@@ -1,7 +1,0 @@
-CON, _clkmode, 1032
-CON, _xinfreq, 5000000
-CON, MP_ONLY, 4
-CON, MP_NUN, 5
-CON, MP_CLASSIC, 7
-PUB, init, 0, 0
-PUB, mainLoop, 1, 0

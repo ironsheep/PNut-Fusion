@@ -1,4 +1,0 @@
-PARAM, start, _inPtr, 0, 0
-PARAM, start, _bufSize, 0, 1
-PUB, start, 0, 2
-PUB, stop, 1, 0
