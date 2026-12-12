@@ -96,6 +96,18 @@ func TestReadRefusesTablesThatRunOffTheImage(t *testing.T) {
 	}
 }
 
+// The structure of an image whose child table names a program the image does
+// not hold is refused.
+func TestStructureRefusesAChildOffTheImage(t *testing.T) {
+	img := image(
+		0x100, 0, // a child instance far past the end
+		0x80000010, 0x14, // one method, and the end of the object's own bytes
+	)
+	if _, err := objlayout.Structure(img); !errors.Is(err, objlayout.ErrTruncated) {
+		t.Errorf("error %v, want ErrTruncated", err)
+	}
+}
+
 // The distiller moves an object by its size rounded up to a long, and reads
 // and writes its child offsets through the table.
 func TestLayoutGivesTheDistillerItsView(t *testing.T) {

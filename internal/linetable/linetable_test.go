@@ -118,6 +118,21 @@ func TestCogAddressMinusOneIsACogAddress(t *testing.T) {
 	}
 }
 
+// A line that is ended with none open records nothing.
+func TestEndWithNoLineOpen(t *testing.T) {
+	var tab Table
+	tab.End(4, NoCog)
+	if got := tab.Records(); len(got) != 0 {
+		t.Errorf("records %v, want none", got)
+	}
+	tab.Begin(1, 1, 0)
+	tab.End(2, NoCog)
+	tab.End(4, NoCog)
+	if got := tab.Records(); len(got) != 1 {
+		t.Errorf("records %v, want the one line's", got)
+	}
+}
+
 func TestCheck(t *testing.T) {
 	object := []byte{1, 2, 3, 4, 5, 0, 0, 0, 9, 8, 7, 6}
 	loaded := append([]byte{0xEE, 0xEE}, object...)
@@ -138,6 +153,7 @@ func TestCheck(t *testing.T) {
 		{"a record omitted", slices.Delete(slices.Clone(full), 1, 2), loaded, anyLine, structure, "bytes $00004-$00004 are in no record"},
 		{"the last record omitted", full[:3], loaded, anyLine, structure, "bytes $00008-$0000B are in no record"},
 		{"records that overlap", append(slices.Clone(full), src(4, 3, 2)), loaded, anyLine, structure, "overlaps"},
+		{"a record of no byte", append(slices.Clone(full), src(4, 6, 0)), loaded, anyLine, structure, "holds no byte"},
 		{"a record past the end", append(slices.Clone(full), src(4, 12, 1)), loaded, anyLine, structure, "past the end"},
 		{"a record before the image", append([]Record{src(4, -1, 1)}, full...), loaded, anyLine, structure, "starts before the image"},
 		{"fill that is not zero", []Record{full[0], {Kind: Fill, Offset: 4, Size: 4}, end}, loaded, anyLine, structure, "not alignment fill"},

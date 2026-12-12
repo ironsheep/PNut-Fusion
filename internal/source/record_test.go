@@ -1,6 +1,8 @@
 package source_test
 
 import (
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"testing"
@@ -71,5 +73,35 @@ func TestRecorderJoinsEachReadToItsSearch(t *testing.T) {
 	plain := source.Tree{Root: dir}
 	if data, err := plain.LoadBinary(top); err != nil || string(data) != "top" {
 		t.Errorf("a Tree with no Recorder reads %q, %v", data, err)
+	}
+}
+
+// A replay records a read as the search and the read would have, from the file
+// as it is now, and fails where the file is gone, leaving the reads after it
+// unreplayed. A Tree with no Recorder replays nothing.
+func TestReplayReadsTheFilesAgain(t *testing.T) {
+	dir := t.TempDir()
+	here, gone, later := filepath.Join(dir, "here.spin"), filepath.Join(dir, "gone.spin"), filepath.Join(dir, "later.spin")
+	for _, path := range []string{here, later} {
+		if err := os.WriteFile(path, []byte("now"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	reads := []source.Reading{
+		{Kind: source.Object, Path: here, Rel: "here.spin"},
+		{Kind: source.Object, Path: gone, Rel: "gone.spin"},
+		{Kind: source.Object, Path: later, Rel: "later.spin"},
+	}
+	rec := source.NewRecorder(filepath.Join(dir, "top.spin"))
+	err := source.Tree{Root: dir, Record: rec}.ReplayAll(reads)
+	if !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("ReplayAll = %v, want the error of the file that is gone", err)
+	}
+	got := rec.Reads()
+	if len(got) != 1 || got[0].Path != here || got[0].Rel != "here.spin" || got[0].Kind != source.Object || string(got[0].Data) != "now" {
+		t.Errorf("reads %+v, want the one of here.spin", got)
+	}
+	if err := (source.Tree{Root: dir}).ReplayAll(reads); err != nil {
+		t.Errorf("a Tree with no Recorder replays: %v", err)
 	}
 }

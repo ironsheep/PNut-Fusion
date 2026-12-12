@@ -1,6 +1,7 @@
 package program
 
 import (
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"slices"
@@ -226,6 +227,35 @@ func TestLayoutErrors(t *testing.T) {
 	res.Top.File.Program[2] = 9 // an object table that starts past the object
 	if _, err := res.Layout(); !errors.As(err, &le) {
 		t.Errorf("a damaged image: %v", err)
+	}
+}
+
+// An object table that places a child where no object can start is refused,
+// with the place: an offset in the image, and the code of a slot, outside it.
+func TestLayoutRefusesAChildPlacedOutsideTheImage(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		place func(program []byte) uint16
+		want  string
+	}{
+		{"a child that starts too near the end", func(p []byte) uint16 { return uint16(len(p) - 2) }, "starts outside the image"},
+		{"a slot far past the end", func([]byte) uint16 { return 0xFFF0 }, "is outside the image"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			res, err := compileIn(writeFiles(t, map[string]string{
+				"top.spin":  "OBJ\n  a : \"leaf\"\nPUB main\n  a.go\n",
+				"leaf.spin": "PUB go\n",
+			}), "top.spin", Config{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			program := res.Top.File.Program
+			slot := 4 * int(program[2])
+			binary.LittleEndian.PutUint16(program[slot:], tc.place(program))
+			if _, err := res.Layout(); err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Errorf("Layout = %v, want an error that says %q", err, tc.want)
+			}
+		})
 	}
 }
 

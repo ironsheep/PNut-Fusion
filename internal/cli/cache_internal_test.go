@@ -11,6 +11,54 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 )
 
+// A name is found when it is a file or folder of the folder it is given in, or
+// is absolute, and the empty name is no file.
+func TestExistsIn(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "here.spin"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		name string
+		want bool
+	}{
+		{"here.spin", true},
+		{filepath.Join(dir, "here.spin"), true},
+		{"gone.spin", false},
+		{"", false},
+	} {
+		if got := existsIn(dir, tc.name); got != tc.want {
+			t.Errorf("existsIn(%q) = %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
+
+// A run with no folder given works in the process's, and one with no clock
+// stamps nothing.
+func TestOpenSpinHostDefaults(t *testing.T) {
+	want, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := workDirOf(Env{}); got != want {
+		t.Errorf("workDirOf of no folder = %q, want %q", got, want)
+	}
+	if got := nowOf(Env{}); !got.IsZero() {
+		t.Errorf("nowOf of no clock = %v, want the zero time", got)
+	}
+}
+
+// A build that has no cache store has no line to say, unless its mode says why
+// it did not use the cache.
+func TestCacheLineWithNoStore(t *testing.T) {
+	if got := cacheLine(nil, cacheMode{}); got != "" {
+		t.Errorf("a build that reads the cache, with no store, says %q", got)
+	}
+	if got := cacheLine(nil, cacheMode{option: "-u", why: whyCompilesTwice}); !strings.Contains(got, "not used under [-u]") {
+		t.Errorf("a build that does not use the cache says %q", got)
+	}
+}
+
 // The reference build of --cache-verify is made from the arguments of the run
 // with the cache's options taken out.
 func TestReferenceArgs(t *testing.T) {

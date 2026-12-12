@@ -23,6 +23,30 @@ func TestFields(t *testing.T) {
 	}
 }
 
+// An option is given when its field holds something other than its zero value,
+// and one whose field is of a kind a command line never gives is never given.
+func TestOptionGiven(t *testing.T) {
+	o := &Options{Quiet: true, Output: "x"}
+	of := func(get func(*Options) any) *option { return &option{get: get} }
+	for _, tc := range []struct {
+		name string
+		opt  *option
+		want bool
+	}{
+		{"a flag that is set", of(func(o *Options) any { return o.Quiet }), true},
+		{"a flag that is not", of(func(o *Options) any { return o.Debug }), false},
+		{"a value that is set", of(func(o *Options) any { return o.Output }), true},
+		{"a value that is not", of(func(o *Options) any { return o.CacheDir }), false},
+		{"a list that is empty", of(func(o *Options) any { return o.Define }), false},
+		{"a field of another kind", of(func(*Options) any { return 3 }), false},
+		{"no field", &option{}, false},
+	} {
+		if got := tc.opt.given(o); got != tc.want {
+			t.Errorf("%s: given = %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
+
 // TestOneTableForBothChips checks the table both chips read: thirty-one
 // options, none of them a target word, and each refused on at most one chip,
 // for a reason.

@@ -163,6 +163,9 @@ func TestLayoutRefusesTablesPastTheImage(t *testing.T) {
 	if _, err := l.SubOffset(img[:9], 0, 1); !errors.Is(err, objlayout.ErrTruncated) {
 		t.Errorf("an entry cut short: %v", err)
 	}
+	if _, err := l.SubOffset(img, len(img), 0); !errors.Is(err, objlayout.ErrTruncated) {
+		t.Errorf("a child of an object past the end: %v", err)
+	}
 	if _, err := l.Object(img, len(img)); !errors.Is(err, objlayout.ErrTruncated) {
 		t.Errorf("an object past the end: %v", err)
 	}

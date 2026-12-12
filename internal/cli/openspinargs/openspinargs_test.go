@@ -2,11 +2,35 @@ package openspinargs
 
 import (
 	"errors"
+	"math"
 	"os"
 	"reflect"
 	"strings"
 	"testing"
 )
+
+// A number is read as sscanf's %d reads it, and saturates at the limits of an
+// int64 on either side.
+func TestScanDecimal(t *testing.T) {
+	for _, tc := range []struct {
+		in   string
+		want int64
+		ok   bool
+	}{
+		{"  42kb", 42, true},
+		{"+7", 7, true},
+		{"-5", -5, true},
+		{"x", 0, false},
+		{"99999999999999999999", math.MaxInt64, true},
+		{"9223372036854775808", math.MaxInt64, true},
+		{"-9223372036854775809", math.MinInt64, true},
+		{"-99999999999999999999", math.MinInt64, true},
+	} {
+		if got, ok := scanDecimal(tc.in); got != tc.want || ok != tc.ok {
+			t.Errorf("scanDecimal(%q) = %d, %v; want %d, %v", tc.in, got, ok, tc.want, tc.ok)
+		}
+	}
+}
 
 // TestParse reads command lines as OpenSpin's driver does. Each row's
 // observed field is what OpenSpin d1991aa did with the same arguments.

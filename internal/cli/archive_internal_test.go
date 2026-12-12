@@ -12,11 +12,29 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/archive"
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // The tests here reach into the session, which an external test cannot:
 // testkit imports this package.
+
+// A declaration whose child was not compiled, as one taken as its interface
+// only is not, is not a node of the archive's tree.
+func TestP1ArchiveTreeLeavesOutAChildThatWasNotCompiled(t *testing.T) {
+	kid := &program.Object{Name: "kid.spin"}
+	top := &program.Object{
+		Name:       "top.spin",
+		Children:   []*program.Object{kid},
+		ChildFiles: []string{"kid.spin", "left.spin"},
+		Names:      compile.Names{Objects: []compile.ObjDecl{{Name: "K", File: 0}, {Name: "L", File: 1}, {Name: "M", File: 2}}},
+	}
+	got := p1ArchiveTree(top)
+	if got.File != "top.spin" || len(got.Children) != 1 || got.Children[0].File != "kid.spin" {
+		t.Errorf("tree %+v, want top.spin with kid.spin alone", got)
+	}
+}
 
 // archiveEnv is the host of the runs in a folder, writing to buffers.
 func archiveEnv(dir string, out, errs *bytes.Buffer) Env {

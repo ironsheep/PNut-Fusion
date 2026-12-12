@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -187,6 +188,63 @@ func TestP1CacheUnusedByRemovalAndDatOnly(t *testing.T) {
 	if _, err := os.Stat(cacheDir); !os.IsNotExist(err) {
 		entries, _ := os.ReadDir(cacheDir)
 		t.Errorf("the builds left %d files in the cache folder", len(entries))
+	}
+}
+
+// Under --openspin, a cache folder that cannot be made ends the build with the
+// driver's error line, whose exit code is 1, before anything compiles.
+func TestOpenSpinCacheFolderThatCannotBeMade(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  return 1\n", "blocker": "a file, not a folder"})
+	r := testkit.Run(dir, "--openspin", "-C", "--cache-dir", "blocker/cache", "top.spin")
+	if r.Code != 1 || !strings.Contains(r.Stdout, "ERROR: ") {
+		t.Errorf("exit %d, want 1 and an ERROR line:\n%s", r.Code, output(r))
+	}
+	if strings.Contains(r.Stdout, "Done.") {
+		t.Errorf("the build went on:\n%s", r.Stdout)
+	}
+}
+
+// Under --openspin, an error whose text does not end its line gets its line
+// ended.
+func TestOpenSpinErrorWithNoLineEnd(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  return 1\nDAT\nblob file \"missing.bin\"\n"})
+	r := testkit.Run(dir, "--openspin", "-q", "top.spin")
+	const want = "Cannot find/open dat file: missing.bin \n"
+	if r.Code != 1 || !strings.HasSuffix(r.Stdout, want) {
+		t.Errorf("exit %d, want 1 and a stdout ending %q:\n%s", r.Code, want, output(r))
+	}
+}
+
+// A P1 build asked to verify the cache, whose uncached reference compile
+// fails, says so and exits 1.
+func TestP1CacheVerifyWithAReferenceThatFails(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  nothing here\n"})
+	r := testkit.Run(dir, "--cache-verify", "--cache-dir", filepath.Join(t.TempDir(), "cache"), "top.spin")
+	if r.Code != 1 || !strings.Contains(r.Stderr, "--cache-verify: the uncached reference compile failed, so nothing could be verified.") {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+}
+
+// Under the unified command line, a P1 cache folder that cannot be made ends
+// the build, whose exit code is 1.
+func TestP1CacheFolderThatCannotBeMade(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  return 1\n", "blocker": "a file, not a folder"})
+	r := testkit.Run(dir, "-q", "-C", "--cache-dir", "blocker/cache", "top.spin")
+	if r.Code != 1 || r.Stderr == "" {
+		t.Errorf("exit %d, want 1 and an error:\n%s", r.Code, output(r))
+	}
+}
+
+// A program too big for the EEPROM size given is refused by the runtime memory
+// limit, which counts its variables and stack besides its code, at every size
+// short of the image: the EEPROM image's own size check never speaks first.
+func TestP1ProgramTooBigForTheEepromIsRefusedByTheRuntimeLimit(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  return 1\n"})
+	for size := 20; size < 80; size += 4 {
+		r := testkit.Run(dir, "--openspin", "-M", strconv.Itoa(size), "top.spin")
+		if r.Code != 1 || !strings.Contains(r.Stdout, "top.spin : error : Object exceeds runtime memory limit by ") {
+			t.Errorf("-M %d: exit %d\n%s", size, r.Code, output(r))
+		}
 	}
 }
 

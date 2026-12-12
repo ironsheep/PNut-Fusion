@@ -143,6 +143,42 @@ func numbered(template string, first, count int) string {
 	return b.String()
 }
 
+// The top object's own constants and structures are found by name in any case,
+// each as the kind it is, and a name that is of another kind or of none is not.
+func TestResultConstantAndStructSize(t *testing.T) {
+	res := mustCompile(t, files{"top.spin2": "{Spin2_v45}\nCON\n  Size = 12\n  Scale = 1.5\n  STRUCT Pt(long x, long y)\nPUB go()\n"}, "top.spin2")
+	for _, tc := range []struct {
+		name string
+		want int32
+		ok   bool
+	}{{"size", 12, true}, {"SIZE", 12, true}, {"pt", 0, false}, {"nothing", 0, false}} {
+		if got, ok := res.Constant(tc.name); got != tc.want || ok != tc.ok {
+			t.Errorf("Constant(%q) = %d, %v; want %d, %v", tc.name, got, ok, tc.want, tc.ok)
+		}
+	}
+	for _, tc := range []struct {
+		name string
+		want int
+		ok   bool
+	}{{"pt", 8, true}, {"PT", 8, true}, {"size", 0, false}, {"nothing", 0, false}} {
+		if got, ok := res.StructSize(tc.name); got != tc.want || ok != tc.ok {
+			t.Errorf("StructSize(%q) = %d, %v; want %d, %v", tc.name, got, ok, tc.want, tc.ok)
+		}
+	}
+}
+
+// A DAT line's label may be followed by the member of a child object, and a
+// member the child does not have is an error of the line.
+func TestDatLabelBeforeAMissingObjectMember(t *testing.T) {
+	got := compileTree(t, files{
+		"top.spin2":   "OBJ\n  c : \"child\"\nDAT\nlbl c.nothing\n",
+		"child.spin2": "PUB get()\n",
+	}, "top.spin2")
+	if got.err == nil || got.err.Error() != "No PUB method or DAT block found" {
+		t.Errorf("error %v, want that the child has no such member", got.err)
+	}
+}
+
 // A child's interface and the table of child instances are in the image as
 // PNut lays them out: the parent's program starts with a pair of longs for
 // the instance, the child's program offset from the parent's and its

@@ -237,6 +237,32 @@ func TestRequiresIsTheCompilers(t *testing.T) {
 	}
 }
 
+// With no compile's code for a line, a line is its own code. A quote that is
+// not closed masks nothing, and a blank line has no code.
+func TestLinesWithNoCompileToAskAboutThem(t *testing.T) {
+	if got := (&Facts{}).code("  X = 1 ' note"); got != "  X = 1 ' note" {
+		t.Errorf("code of a line with no compile = %q", got)
+	}
+	if got := maskStrings(`a "b" c "d`); got != `a ### c "d` {
+		t.Errorf("maskStrings = %q, want only the closed string masked", got)
+	}
+	if got := codePart(""); got != "" {
+		t.Errorf("codePart of a blank line = %q", got)
+	}
+}
+
+// A line that begins outside a block comment is all code; one that begins
+// inside a comment is all comment when nothing says where the comment closes.
+func TestSplitAtTheCloseOfABlockComment(t *testing.T) {
+	facts := &Facts{Lines: source.Activity{Comments: []source.BlockComment{{}, {Kind: source.PlainComment, Depth: 1}}}}
+	if inside, rest, closes := facts.split(1, "x = 1"); inside != "" || rest != "x = 1" || !closes {
+		t.Errorf("a line outside a comment split as %q, %q, %v", inside, rest, closes)
+	}
+	if inside, rest, closes := facts.split(2, "still comment"); inside != "still comment" || rest != "" || closes {
+		t.Errorf("a line inside a comment, with no way to find its close, split as %q, %q, %v", inside, rest, closes)
+	}
+}
+
 func TestCodePartAndSignature(t *testing.T) {
 	for _, c := range []struct{ line, code, sig string }{
 		{"PUB go(a) : r | t ' note", "PUB go(a) : r | t", "PUB go(a) : r"},

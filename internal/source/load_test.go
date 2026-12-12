@@ -63,6 +63,9 @@ func TestDecodeUnicode(t *testing.T) {
 		{"a cut-off sequence at the end is one U+FFFD", []byte("a\xF0\x9F\x98"), "a�"},
 		{"a surrogate's encoding is one U+FFFD per byte", []byte("\xED\xA0\x80"), "���"},
 		{"an overlong form is one U+FFFD per byte", []byte("\xE0\x80\x80"), "���"},
+		{"a two-byte lead with no continuation is one U+FFFD", []byte("a\xC3b"), "a�b"},
+		{"a cut-off four-byte sequence is one U+FFFD", []byte("a\xF1\x80b"), "a�b"},
+		{"a sequence past U+10FFFF is one U+FFFD per byte", []byte("\xF4\x90\x80\x80"), "����"},
 		{"U+FFFD itself is kept", []byte("\xEF\xBF\xBD"), "�"},
 		{"nothing is nothing", nil, ""},
 	} {

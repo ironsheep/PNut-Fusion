@@ -123,6 +123,16 @@ func TestScopeAndUnscopeAreInverse(t *testing.T) {
 	}
 }
 
+// A scoped path that is already absolute, as one is kept when it has no form
+// relative to the scope, is given back as it is and not joined to the scope.
+func TestUnscopeGivesBackAScopedAbsolutePath(t *testing.T) {
+	s := open(t)
+	abs := filepath.Join(t.TempDir(), "elsewhere", "x.spin")
+	if got := s.Unscope("\x00s" + filepath.ToSlash(abs)); got != abs {
+		t.Errorf("Unscope of a scoped absolute path = %q, want %q", got, abs)
+	}
+}
+
 // A path inside the scope is kept relative to it, so that the copy of a project
 // that holds a copy of the cache folder keeps the same paths; one outside it,
 // and a path that is not absolute, are kept as they are.

@@ -594,6 +594,32 @@ func TestObjectConstants(t *testing.T) {
 	}
 }
 
+// An element in lexical error is the error wherever the expression reads it:
+// as its first element, after "@", after ":" in an operand, and after the "#"
+// of a constant of an object, of a known object or of a name not yet defined.
+func TestLexicalErrorsInAnExpression(t *testing.T) {
+	tab := symbols.NewTable()
+	tab.Add("O", symbols.Obj, 1<<8|3, 0)
+	for _, tc := range []struct {
+		src     string
+		operand *Operand
+	}{
+		{"`", nil},
+		{"1 + `", nil},
+		{"@`", &Operand{}},
+		{":`", &Operand{}},
+		{"o#`", nil},
+		{"later#`", nil},
+	} {
+		src := tc.src + "\n"
+		f := lexSrc(src)
+		_, err := NewResolver(f, f.Cursor(), tab).Resolve(Options{Operand: tc.operand})
+		if err == nil || err.Msg != errtext.UnrecognizedChar || src[err.Start:err.End] != "`" {
+			t.Errorf("%s: error %v", tc.src, err)
+		}
+	}
+}
+
 // In a DAT operand a register, "$", a DAT symbol and "@" are terms.
 func TestOperands(t *testing.T) {
 	tab := symbols.NewTable()

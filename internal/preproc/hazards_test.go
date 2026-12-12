@@ -8,6 +8,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
+	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
 
 // The expected output of these tests is what pnut-ts wrote for the same text
@@ -551,6 +552,40 @@ func TestDirectiveMessages(t *testing.T) {
 	}
 	o = runText(t, "#error \"stop here\"\n")
 	wantLines(t, "diagnostics", diagnostics(o.Result), []string{"t.spin2:1:error:stop here"})
+}
+
+// With the preprocessor traced, each #include says where its file was found,
+// or that it was not.
+func TestIncludeIsTraced(t *testing.T) {
+	var out strings.Builder
+	o := run(t, testkit.Files{
+		"top.spin2":  "#include \"here\"\n#include \"gone\"\n",
+		"here.spin2": "x\n",
+	}, "top.spin2", func(e *preproc.Env) { e.Trace = trace.New(&out, trace.PreProcessor) })
+	if o.Err == nil {
+		t.Error("an #include of a file that is not there did not fail the run")
+	}
+	for _, want := range []string{
+		"preproc: top.spin2:1: #include [here.spin2] found at here.spin2\r\n",
+		"preproc: top.spin2:2: #include [gone.spin2] not found\r\n",
+	} {
+		if got := out.String(); !strings.Contains(got, want) {
+			t.Errorf("trace\n%q\nwant it to hold\n%q", got, want)
+		}
+	}
+}
+
+// A traced #include of a name that two files spell alike says why it has no file.
+func TestIncludeOfAnAmbiguousNameIsTraced(t *testing.T) {
+	var out strings.Builder
+	run(t, testkit.Files{
+		"top.spin2": "#include \"two\"\n",
+		"Two.spin2": "x\n",
+		"tWO.spin2": "y\n",
+	}, "top.spin2", func(e *preproc.Env) { e.Trace = trace.New(&out, trace.PreProcessor) })
+	if got := out.String(); !strings.Contains(got, "preproc: top.spin2:1: #include [two.spin2] ") || strings.Contains(got, "found at") || strings.Contains(got, "not found") {
+		t.Errorf("trace %q, want the ambiguity of the name", got)
+	}
 }
 
 // 16: file names follow Node's path module: an extension is what path.extname

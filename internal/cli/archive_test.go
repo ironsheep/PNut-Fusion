@@ -777,6 +777,38 @@ func TestArchiveRefusesAFileOutsideTheSourceAndIncludeFolders(t *testing.T) {
 	}
 }
 
+// An archive whose proof cannot make its folder is not written: the run says
+// what failed, and that it was not a refusal, and exits 1.
+func TestArchiveProofThatHasNoFolderToWorkIn(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  return 1\n"})
+	t.Setenv("TMPDIR", filepath.Join(dir, "no", "such", "folder"))
+	r := testkit.Run(dir, "-q", "--archive", "top.spin")
+	if r.Code != 1 || !strings.Contains(r.Stderr, "ERROR- --archive: ") || strings.Contains(r.Stderr, "refused") {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+	if zips := zipsIn(t, dir); len(zips) != 0 {
+		t.Errorf("archives written: %q", zips)
+	}
+}
+
+// An archive that cannot be written, as a folder holds the name it would have,
+// says so as any output that cannot be written is said, exits 1, and leaves the
+// build's outputs.
+func TestArchiveThatCannotBeWritten(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  return 1\n"})
+	name := zipName
+	if err := os.Mkdir(filepath.Join(dir, name), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	r := testkit.Run(dir, "-q", "--archive", "top.spin")
+	if r.Code != 1 || !strings.Contains(r.Stderr, name) {
+		t.Errorf("exit %d, want 1 and an error naming %s\n%s", r.Code, name, output(r))
+	}
+	if _, err := os.Stat(filepath.Join(dir, "top.binary")); err != nil {
+		t.Errorf("the failure took away the build's output: %v", err)
+	}
+}
+
 // The proof writes nothing outside a folder of its own, which it removes, and
 // says nothing: an archived run reports what the same run without --archive
 // reports, plus the archive.

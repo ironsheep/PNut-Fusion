@@ -3,6 +3,7 @@ package preproc_test
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -517,6 +518,71 @@ func TestIncludeChainEndsAtTheFileLimit(t *testing.T) {
 	_, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files, Opens: log})
 	if !errors.Is(err, source.ErrTooManyFiles) {
 		t.Fatalf("err %v, want ErrTooManyFiles", err)
+	}
+}
+
+// An #include of a file that is not there counts as an open too, so one past the
+// limit of the open log ends the run.
+func TestIncludeOfAMissingFileEndsAtTheFileLimit(t *testing.T) {
+	files := memFS{"top.spin": "\n#include \"missing.spin\"\n"}
+	log := &source.OpenLog{Max: 1, Before: 1}
+	_, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files, Opens: log})
+	if !errors.Is(err, source.ErrTooManyFiles) {
+		t.Fatalf("err %v, want ErrTooManyFiles", err)
+	}
+}
+
+// unreadableFS is files held in memory, one of which is found but cannot be
+// read.
+type unreadableFS struct {
+	memFS
+	bad string
+}
+
+func (u unreadableFS) LoadBinary(name string) ([]byte, error) {
+	if name == u.bad {
+		return nil, errors.New("read failed")
+	}
+	return u.memFS.LoadBinary(name)
+}
+
+// An #include of a file that is found and cannot be read is reported as a file
+// that cannot be opened, and the run goes on after it.
+func TestIncludeOfAnUnreadableFileIsReported(t *testing.T) {
+	files := unreadableFS{memFS{"top.spin": "\n#include \"bad.spin\"\nx\n", "bad.spin": "y\n"}, "bad.spin"}
+	res, err := preproc.Run("top.spin", []byte(files.memFS["top.spin"]), preproc.State{}, preproc.Env{Files: files})
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if got := messages(res); !strings.Contains(got, "error: Unable to open file bad.spin") {
+		t.Errorf("messages %q", got)
+	}
+	if strings.Contains(res.Text, "y") || !strings.Contains(res.Text, "x") {
+		t.Errorf("text %q holds the unreadable file or lacks the text after the #include", res.Text)
+	}
+}
+
+// listedFS is files held in memory whose folder can be listed.
+type listedFS struct{ memFS }
+
+func (l listedFS) Names(string) ([]string, error) {
+	return slices.Sorted(maps.Keys(l.memFS)), nil
+}
+
+// An #include whose name the folder holds in two spellings, neither the one
+// written, ends the run with the ambiguity, and reads neither file.
+func TestIncludeOfAnAmbiguousNameEndsTheRun(t *testing.T) {
+	files := listedFS{memFS{"top.spin": "#include \"two.spin\"\nx\n", "Two.spin": "y\n", "tWO.spin": "z\n"}}
+	res, err := preproc.Run("top.spin", []byte(files.memFS["top.spin"]), preproc.State{}, preproc.Env{Files: files})
+	var amb *source.AmbiguousError
+	if !errors.As(err, &amb) {
+		t.Fatalf("err %v, want a *source.AmbiguousError", err)
+	}
+	if amb.Name != "two.spin" || !slices.Equal(amb.Matches, []string{"Two.spin", "tWO.spin"}) {
+		t.Errorf("ambiguity of %q among %q, want two.spin among Two.spin and tWO.spin", amb.Name, amb.Matches)
+	}
+	if strings.ContainsAny(res.Text, "yz") {
+		t.Errorf("text %q holds a file of the ambiguous name", res.Text)
 	}
 }
 

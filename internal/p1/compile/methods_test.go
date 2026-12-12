@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/hex"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -682,6 +683,82 @@ func TestNinthBlockLevel(t *testing.T) {
 	}
 }
 
+// The ninth open block is refused whatever its kind: a CASE, a REPEAT and a
+// LOOKUP, which is a block of its own inside an expression, are refused as an
+// IF is.
+func TestNinthBlockOfEachKind(t *testing.T) {
+	var nest strings.Builder
+	nest.WriteString("PUB main | x\n")
+	for i := range 8 {
+		nest.WriteString(strings.Repeat("  ", i+1) + "if x\n")
+	}
+	inner := strings.Repeat("  ", 9)
+	for _, tc := range []struct{ name, line string }{
+		{"CASE", "case x"},
+		{"REPEAT", "repeat"},
+		{"LOOKUP", "x := lookup(x: 1)"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := lexText(nest.String() + inner + tc.line + "\n")
+			c := compileSpin(f, Options{}, nil)
+			if c.err == nil {
+				t.Fatal("nine levels compiled")
+			}
+			if c.err.Msg != errtext.TooManyNestedBlocks || c.err.Pos.Line != 10 {
+				t.Errorf("%s error %s", c.stage, report(f, c.err))
+			}
+		})
+	}
+}
+
+// A name the object does not define is refused in every place an expression
+// reads one: after a binary operator, after a unary one, in parentheses, after
+// @@, in the argument of a call, and in the value of a RETURN.
+func TestUndefinedNameInEachPlaceOfAnExpression(t *testing.T) {
+	for _, expr := range []string{
+		"1 + nothing", "1 * 2 + nothing", "- nothing", "(nothing)", "(1 + nothing)", "@@nothing", "!nothing",
+		"main(nothing)", "lookup(1: nothing)", "||nothing", "(x := nothing)", "(x += nothing)",
+	} {
+		t.Run(expr, func(t *testing.T) {
+			f := lexText("PUB main | x\n  x := " + expr + "\n")
+			c := compileSpin(f, Options{}, nil)
+			if c.err == nil || c.err.Pos.Line != 2 {
+				t.Errorf("%s error %v, want one at line 2", c.stage, c.err)
+			}
+		})
+	}
+}
+
+// A local array whose size has no closing bracket is refused where the method
+// is declared.
+func TestLocalArrayWithNoClosingBracket(t *testing.T) {
+	f := lexText("PUB main | a[3\n")
+	c := compileSpin(f, Options{}, nil)
+	if c.err == nil || c.err.Msg != errtext.ExpectedRightBracket {
+		t.Errorf("%s error %v, want %q", c.stage, c.err, errtext.ExpectedRightBracket)
+	}
+}
+
+// An error in the body of an ELSE, or of the OTHER of a CASE, is found where the
+// body is: the line of the name the body does not define.
+func TestErrorInTheLastBodyOfABlock(t *testing.T) {
+	for _, tc := range []struct{ name, src string }{
+		{"ELSE", "PUB main | x\n  if x\n    x := 1\n  else\n    x := nothing\n"},
+		{"OTHER", "PUB main | x\n  case x\n    1: x := 1\n    other: x := nothing\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := lexText(tc.src)
+			c := compileSpin(f, Options{}, nil)
+			if c.err == nil {
+				t.Fatal("a body with an undefined name compiled")
+			}
+			if line := strings.Count(tc.src, "\n"); c.err.Pos.Line != line {
+				t.Errorf("%s error %s, want it at line %d", c.stage, report(f, c.err), line)
+			}
+		})
+	}
+}
+
 // The 257th STRING of a method is refused, at the "(" after its STRING, with
 // the limit's message (ledger entry 19): OpenSpin refuses the 258th, and its
 // 257th writes past its tables, so none of these cases has a golden. Each is
@@ -1017,5 +1094,92 @@ func TestMethodDeclarationErrors(t *testing.T) {
 				t.Errorf("%s error %s", c.stage, report(f, c.err))
 			}
 		})
+	}
+}
+
+// A lexical error in a method's body, in a DAT block or in any other block is
+// found by the first reading of the CON blocks, which reads every element of
+// the text, before any later stage reads the element.
+func TestLexicalErrorIsFoundByTheFirstConReading(t *testing.T) {
+	for _, tc := range []struct{ name, src string }{
+		{"statement", "PUB main | x\n  x := `\n"},
+		{"condition", "PUB main | x\n  if `\n    x := 1\n"},
+		{"case line", "PUB main | x\n  case x\n    `\n"},
+		{"repeat form", "PUB main | x\n  repeat `\n"},
+		{"call", "PUB main\n  main(`)\n"},
+		{"DAT line", "PUB main\n  return 0\nDAT\n  byte `\n"},
+		{"FILE line", "PUB main\n  return 0\nDAT\n  FILE `\n"},
+		{"VAR line", "PUB main\n  return 0\nVAR\n  long `\n"},
+		{"second method", "PUB main\n  return 0\nPRI other\n  return `\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := lexText(tc.src)
+			c := compileSpin(f, Options{}, nil)
+			if c.err == nil {
+				t.Fatal("no error")
+			}
+			if c.stage != "con" || c.err.Msg != errtext.UnrecognizedChar || string(f.Src[c.err.Start:c.err.End]) != "`" {
+				t.Errorf("%s error %s", c.stage, report(f, c.err))
+			}
+		})
+	}
+}
+
+// DatFileNames, given a text that no earlier stage has read, reports a lexical
+// error in a DAT block, in a line of any kind and in the name of a FILE line.
+func TestDatFileNamesFindsALexicalError(t *testing.T) {
+	for _, src := range []string{"DAT\n  byte `\n", "DAT\n  FILE `\n"} {
+		f := lexText(src)
+		names, err := DatFileNames(f, symbols.NewTable())
+		if err == nil || err.Msg != errtext.UnrecognizedChar || len(names) != 0 {
+			t.Errorf("%q: names %q, error %v", src, names, err)
+		}
+	}
+}
+
+// An image refuses the byte after its limit, whether it is written as a byte,
+// as a long or as the room for the tables, with the limit's message; so does
+// the method table, which enters a long for each method.
+func TestImageLimit(t *testing.T) {
+	want := errtext.ObjectExceeds(6)
+	img := NewImage(6, nil)
+	if err := img.Reserve(4); err != nil {
+		t.Fatalf("Reserve(4) = %v", err)
+	}
+	if err := img.putLong(0); !errors.Is(err, want) {
+		t.Errorf("putLong over the limit = %v, want %v", err, want)
+	}
+	if got := img.Len(); got != 6 {
+		t.Errorf("image holds %d bytes after a long that did not fit, want 6", got)
+	}
+	if err := img.Reserve(1); !errors.Is(err, want) {
+		t.Errorf("Reserve over the limit = %v, want %v", err, want)
+	}
+
+	f := lexText("PUB main\n  return 0\n")
+	o := &Object{Text: f, Symbols: symbols.NewTable(), Image: NewImage(3, nil)}
+	err := o.DeclareMethods()
+	if err == nil || err.Msg != errtext.ObjectExceeds(3) {
+		t.Errorf("a method table past the image's limit: %v", err)
+	}
+}
+
+// A call kind that has no name is named by its number.
+func TestCallKindString(t *testing.T) {
+	for k, want := range map[CallKind]string{Call: "call", CogSpin: "cog start", CallKind(9): "call kind 9"} {
+		if got := k.String(); got != want {
+			t.Errorf("CallKind(%d) = %q, want %q", k, got, want)
+		}
+	}
+}
+
+// A compile of DAT blocks alone writes no listing and no documentation.
+func TestDatOnlyWritesNoListing(t *testing.T) {
+	o := &Object{Text: lexText("PUB main\n  return 0\n"), Symbols: symbols.NewTable(), Options: Options{DatOnly: true, Doc: true}}
+	if err := o.PrintObject(); err != nil {
+		t.Errorf("PrintObject = %v", err)
+	}
+	if err := o.Document(); err != nil || o.Documentation != nil {
+		t.Errorf("Document = %v, documentation %v", err, o.Documentation)
 	}
 }

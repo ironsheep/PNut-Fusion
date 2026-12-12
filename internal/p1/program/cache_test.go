@@ -2,17 +2,21 @@ package program
 
 import (
 	"cmp"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
@@ -495,6 +499,228 @@ func TestCacheUnusedByDatOnlyAndRemoval(t *testing.T) {
 	}
 	if hits, misses := s.Stats(); hits+misses != 0 || s.Written() != 0 {
 		t.Errorf("%d hits, %d misses, %d written; want none", hits, misses, s.Written())
+	}
+}
+
+// An entry whose payload is a file its manifest vouches for and is not a payload
+// of this format stops the compile too, and names the payload.
+func TestPayloadOfAnotherFormatStopsTheCompile(t *testing.T) {
+	dir := filepath.Join(corpus, "PROGRAMS", "Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin")
+	for _, tc := range []struct {
+		name string
+		edit func(*cache.Entry)
+		want string
+	}{
+		{"the .dbg payload", func(e *cache.Entry) { e.Dbg = []byte("{}") }, "the .dbg file is missing or is not a payload"},
+		{"the .sym payload", func(e *cache.Entry) { e.Sym = []byte("{}") }, "the .sym file is missing or is not a payload"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			store := openStore(t)
+			compileCached(dir, "txxdemo.spin", Config{}, store)
+			deps, err := filepath.Glob(filepath.Join(store.Dir(), "*.dep"))
+			if err != nil || len(deps) != 1 {
+				t.Fatalf("%d entries: %v", len(deps), err)
+			}
+			key := strings.TrimSuffix(filepath.Base(deps[0]), ".dep")
+			hit, err := reopen(t, store.Dir()).Find(key)
+			if err != nil || hit == nil {
+				t.Fatalf("the entry: %v, %v", hit, err)
+			}
+			entry := cache.Entry{Bin: hit.Bin, Sym: hit.Sym, Dbg: hit.Dbg, Manifest: hit.Manifest}
+			tc.edit(&entry)
+			if err := store.Put(key, entry); err != nil {
+				t.Fatal(err)
+			}
+			got := compileCached(dir, "txxdemo.spin", Config{}, reopen(t, store.Dir()))
+			if got.err == nil || !strings.Contains(got.err.Error(), tc.want) || !strings.Contains(got.err.Error(), "--cache-clear") {
+				t.Errorf("error %v, want one that says %q and to clear the cache", got.err, tc.want)
+			}
+		})
+	}
+}
+
+// An entry that cannot be written ends the compile with the error of the write:
+// the cache folder here is a file.
+func TestCacheThatCannotBeWrittenStopsTheCompile(t *testing.T) {
+	dir := filepath.Join(corpus, "PROGRAMS", "Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin")
+	store := openStore(t)
+	if err := os.RemoveAll(store.Dir()); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(store.Dir(), []byte("not a folder"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got := compileCached(dir, "txxdemo.spin", Config{}, store)
+	if _, ok := errors.AsType[*fs.PathError](got.err); !ok {
+		t.Errorf("error %v, want the write's *fs.PathError", got.err)
+	}
+}
+
+// An object whose subtree preprocessed with a message is served with the message.
+func TestCachedMessagesAreServed(t *testing.T) {
+	dir := writeFiles(t, map[string]string{
+		"top.spin":   "OBJ\n  k : \"kid\"\nPUB main\n  k.go\n",
+		"kid.spin":   "OBJ\n  g : \"grand\"\nPUB go\n  return g.go\n",
+		"grand.spin": "#warn from the grandchild\nPUB go\n  return 1\n",
+	})
+	cfg := Config{Preprocess: preproc.OpenSpin(false)}
+	plain := compileCached(dir, "top.spin", cfg, nil)
+	if plain.err != nil || len(plain.res.Messages) == 0 {
+		t.Fatalf("the compile has no message to serve: %v, %v", plain.err, plain.res)
+	}
+	if hits := coldAndWarm(t, dir, "top.spin", cfg); hits != 1 {
+		t.Errorf("%d hits, want the child served", hits)
+	}
+}
+
+// An entry stored by a compile whose subtree reached deeper than a program may
+// below the object's place is not served where that place is deeper: the
+// object compiles there, and fails as it does with no cache.
+func TestCachedEntryNotServedBelowTheNestLimit(t *testing.T) {
+	const chain = 14
+	files := map[string]string{
+		"top1.spin": "OBJ\n  c : \"c1\"\nPUB main\n",
+		"top2.spin": "OBJ\n  w : \"w1\"\nPUB main\n",
+		"w1.spin":   "OBJ\n  w : \"w2\"\nPUB go\n",
+		"w2.spin":   "OBJ\n  w : \"w3\"\nPUB go\n",
+		"w3.spin":   "OBJ\n  c : \"c1\"\nPUB go\n",
+	}
+	for i := 1; i <= chain; i++ {
+		files[fmt.Sprintf("c%d.spin", i)] = fmt.Sprintf("OBJ\n  c : \"c%d\"\nPUB go\n", i+1)
+	}
+	files[fmt.Sprintf("c%d.spin", chain)] = "PUB go\n"
+	dir := writeFiles(t, files)
+	store := openStore(t)
+	if o := compileCached(dir, "top1.spin", Config{}, store); o.err != nil {
+		t.Fatalf("the chain at the first level does not compile: %v", o.err)
+	}
+	s := reopen(t, store.Dir())
+	warm := compileCached(dir, "top2.spin", Config{}, s)
+	sameOutcome(t, warm, compileCached(dir, "top2.spin", Config{}, nil))
+	if warm.err == nil {
+		t.Error("the chain below three more levels compiles")
+	}
+	if hits, _ := s.Stats(); hits != 0 {
+		t.Errorf("%d hits, want none: no entry fits below the limit", hits)
+	}
+}
+
+// An entry whose subtree holds a file that is an ancestor of the place it would
+// be served at is not served: the object compiles there, and is refused as it
+// is with no cache. E defines GUARD and names A, which names E unless GUARD is
+// defined, so A below E is a leaf and E below A is circular.
+func TestCachedEntryNotServedBelowItsOwnSubtree(t *testing.T) {
+	dir := writeFiles(t, map[string]string{
+		"top1.spin": "OBJ\n  e : \"E\"\nPUB main\n  e.go\n",
+		"top2.spin": "OBJ\n  a : \"A\"\nPUB main\n  a.go\n",
+		"E.spin":    "#define GUARD 1\nOBJ\n  a : \"A\"\nPUB go\n  a.go\n",
+		"A.spin":    "#ifndef GUARD\nOBJ\n  e : \"E\"\n#endif\nPUB go\n  return 1\n",
+	})
+	store := openStore(t)
+	if o := compileCached(dir, "top1.spin", Config{}, store); o.err != nil {
+		t.Fatalf("A below E does not compile: %v", o.err)
+	}
+	s := reopen(t, store.Dir())
+	warm := compileCached(dir, "top2.spin", Config{}, s)
+	plain := compileCached(dir, "top2.spin", Config{}, nil)
+	if plain.err == nil {
+		t.Fatal("E below A compiles, so the test proves nothing")
+	}
+	sameOutcome(t, warm, plain)
+	if hits, _ := s.Stats(); hits != 0 {
+		t.Errorf("%d hits, want none: E's entry holds A, which is above it", hits)
+	}
+}
+
+// An entry's note is stamped with the time the compile was given.
+func TestCachedEntryNoteHoldsTheTime(t *testing.T) {
+	dir := filepath.Join(corpus, "PROGRAMS", "Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin")
+	store := openStore(t)
+	cfg := Config{Cache: &CacheOptions{Store: store, Version: "test", Now: time.UnixMilli(1234567)}}
+	if _, err := compileIn(dir, "txxdemo.spin", cfg); err != nil {
+		t.Fatal(err)
+	}
+	notes, err := filepath.Glob(filepath.Join(store.Dir(), "*.meta"))
+	if err != nil || len(notes) != 1 {
+		t.Fatalf("%d notes: %v", len(notes), err)
+	}
+	data, err := os.ReadFile(notes[0])
+	if err != nil || !strings.Contains(string(data), `"timestamp": 1234567`) {
+		t.Errorf("note %s, %v; want the timestamp 1234567", data, err)
+	}
+}
+
+// The payload of an entry is refused when it is not one of this format: it is
+// not JSON, a text is not base 64, a version or a list is missing, an object's
+// key or its program size is wrong, or a record names a child that is not
+// there.
+func TestPayloadsOfAnotherFormatAreRefused(t *testing.T) {
+	store := openStore(t)
+	for _, data := range []string{"not json", `{"paths":[1]}`, "{}", `{"cacheFormatVersion":0}`} {
+		if _, err := decodeReplay([]byte(data)); err == nil {
+			t.Errorf("decodeReplay(%s) took it", data)
+		}
+	}
+	good, err := encodeReplay(replayPayload{State: stateRecord{Defs: []defRecord{}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := decodeReplay(good); err != nil {
+		t.Errorf("decodeReplay of a payload encodeReplay made: %v", err)
+	}
+
+	bin := make([]byte, objfile.HeaderSize)
+	record := func(edit func(*objectRecord)) objectRecord {
+		r := objectRecord{Key: strings.Repeat("00", len(Key{})), Bytes: bin, Interface: []objfile.Entry{}}
+		if edit != nil {
+			edit(&r)
+		}
+		return r
+	}
+	payload := func(version int, own objectRecord, stored ...objectRecord) string {
+		data, err := json.Marshal(objectsPayload{Version: version, Own: own, Stored: stored})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(data)
+	}
+	badKey := func(r *objectRecord) { r.Key = "zz" }
+	noChild := func(r *objectRecord) { r.Children = []int{3} }
+	badSize := func(r *objectRecord) { r.Program = -1 }
+	for _, tc := range []struct{ name, data string }{
+		{"not JSON", "not json"},
+		{"another version", payload(0, record(nil), record(nil))},
+		{"no list of stored objects", payload(cache.FormatVersion, record(nil))},
+		{"a stored object with a key of another size", payload(cache.FormatVersion, record(nil), record(func(r *objectRecord) { r.Key = "00" }))},
+		{"a stored object with a key that is not hex", payload(cache.FormatVersion, record(nil), record(badKey))},
+		{"a stored object that names a child that is not there", payload(cache.FormatVersion, record(nil), record(noChild))},
+		{"an own object with a program size below 0", payload(cache.FormatVersion, record(badSize), record(nil))},
+		{"an own object with a key that is not hex", payload(cache.FormatVersion, record(badKey), record(nil))},
+		{"an own object that names a child that is not there", payload(cache.FormatVersion, record(noChild), record(nil))},
+	} {
+		if _, _, err := decodeObjects([]byte(tc.data), bin, store); err == nil {
+			t.Errorf("%s: decodeObjects took it", tc.name)
+		}
+	}
+	if own, stored, err := decodeObjects([]byte(payload(cache.FormatVersion, record(nil), record(nil))), bin, store); err != nil || own == nil || len(stored) != 1 {
+		t.Errorf("a payload of the format: %v, %d stored, %v", own, len(stored), err)
+	}
+}
+
+// An object is made into a record only when the objects it links are among those
+// stored with it.
+func TestEncodeObjectsNeedsTheChildrenStored(t *testing.T) {
+	store := openStore(t)
+	child := &Object{Name: "child"}
+	parent := &Object{Name: "parent", Children: []*Object{child}}
+	if _, ok := encodeObjects(parent, []*Object{child}, store); !ok {
+		t.Error("an object whose child is stored is not encoded")
+	}
+	if _, ok := encodeObjects(parent, nil, store); ok {
+		t.Error("an object whose child is not stored is encoded")
+	}
+	if _, ok := encodeObjects(child, []*Object{parent}, store); ok {
+		t.Error("a stored object whose child is not stored is encoded")
 	}
 }
 

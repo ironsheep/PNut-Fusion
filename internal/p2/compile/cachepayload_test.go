@@ -91,7 +91,7 @@ func TestDbgPayloadThatIsNotOneIsRefused(t *testing.T) {
 		"without brkSites":               `{` + version(cache.FormatVersion) + `,"records":[],"subtreeExports":[]}`,
 		"without subtreeExports":         `{` + version(cache.FormatVersion) + `,"records":[],"brkSites":[]}`,
 		"without records":                `{` + version(cache.FormatVersion) + `,"brkSites":[],"subtreeExports":[]}`,
-		"with a record that is not text": `{` + version(cache.FormatVersion) + `,"records":[{"i":1,"b":"***"}],"brkSites":[],"subtreeExports":[]}`,
+		"with a record that is not text": `{` + version(cache.FormatVersion) + `,"records":[{"i":1,"b":"***"}],"brkSites":[],"subtreeExports":[],"reads":[]}`,
 	} {
 		if _, _, err := decodeDbg([]byte(text)); err == nil {
 			t.Errorf("a payload %s was read", name)

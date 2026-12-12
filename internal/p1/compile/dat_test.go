@@ -35,6 +35,15 @@ func assemble(t *testing.T, src string, files map[string][]byte) *compiled {
 	})
 }
 
+// A FILE line whose file the loader did not read is an internal error of the
+// DAT block.
+func TestFileTheLoaderDidNotRead(t *testing.T) {
+	c := assemble(t, "PUB main\nDAT\n        file    \"x.bin\"\n", nil)
+	if c.err == nil || c.err.Msg != errtext.DatFileNotFound || c.stage != "dat" {
+		t.Errorf("stage %q, error %v; want an %q in dat", c.stage, c.err, errtext.DatFileNotFound)
+	}
+}
+
 // mustAssemble is assemble, failing on an error.
 func mustAssemble(t *testing.T, src string, files map[string][]byte) *compiled {
 	t.Helper()
@@ -105,6 +114,16 @@ lab     long    $AABBCCDD
 	}
 	if e := symbol(t, c, "LAB"); e.Type != symbols.DatLong || e.Value != 0x28 || e.Value2 != 0x20 {
 		t.Errorf("LAB = %+v, want a long at $28 in the object and $20 in the cog", e)
+	}
+}
+
+// A comma that ends the text ends the list: the items before it are written and
+// no error is found, as OpenSpin reads the end of the text after the comma as
+// the end of the list.
+func TestDataCommaAtTheEndOfTheText(t *testing.T) {
+	c := mustAssemble(t, "PUB main\nDAT\n        byte    1, 2,", nil)
+	if got, want := c.dat(tables), []byte{1, 2}; !bytes.Equal(got, want) {
+		t.Errorf("DAT bytes % X, want % X", got, want)
 	}
 }
 

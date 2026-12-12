@@ -544,3 +544,83 @@ func TestUnpackWritesTheEntriesAndRefusesAnEscape(t *testing.T) {
 		t.Error("an entry that leaves the folder was unpacked")
 	}
 }
+
+// Unpack fails on a zip Build does not write: one whose names cannot all be
+// files, and one whose entry cannot be read.
+func TestUnpackFailsOnAZipItCannotWriteOut(t *testing.T) {
+	zipOf := func(add func(zw *zip.Writer) error) []byte {
+		t.Helper()
+		var buf bytes.Buffer
+		zw := zip.NewWriter(&buf)
+		if err := add(zw); err != nil {
+			t.Fatal(err)
+		}
+		if err := zw.Close(); err != nil {
+			t.Fatal(err)
+		}
+		return buf.Bytes()
+	}
+	named := func(names ...string) []byte {
+		return zipOf(func(zw *zip.Writer) error {
+			for _, name := range names {
+				w, err := zw.Create(name)
+				if err != nil {
+					return err
+				}
+				if _, err := w.Write([]byte("x")); err != nil {
+					return err
+				}
+			}
+			return nil
+		})
+	}
+	unknownMethod := zipOf(func(zw *zip.Writer) error {
+		_, err := zw.CreateRaw(&zip.FileHeader{Name: "a", Method: 99})
+		return err
+	})
+	damaged := zipOf(func(zw *zip.Writer) error {
+		w, err := zw.CreateHeader(&zip.FileHeader{Name: "a", Method: zip.Store})
+		if err != nil {
+			return err
+		}
+		_, err = w.Write([]byte("payload"))
+		return err
+	})
+	damaged[bytes.Index(damaged, []byte("payload"))] ^= 0xFF
+
+	for _, tc := range []struct {
+		name string
+		data []byte
+		// want is the error; nil stands for the file system's own.
+		want error
+	}{
+		{"an entry below a file's name", named("a", "a/b.txt"), nil},
+		{"a file at a folder's name", named("a/b.txt", "a"), nil},
+		{"an entry compressed by an unknown method", unknownMethod, zip.ErrAlgorithm},
+		{"an entry whose bytes are damaged", damaged, zip.ErrChecksum},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Unpack(tc.data, t.TempDir())
+			if tc.want != nil {
+				if !errors.Is(err, tc.want) {
+					t.Errorf("Unpack = %v, want %v", err, tc.want)
+				}
+				return
+			}
+			if _, ok := errors.AsType[*fs.PathError](err); !ok {
+				t.Errorf("Unpack = %v, want the file system's error", err)
+			}
+		})
+	}
+}
+
+// Unpack refuses data that is not a zip, and writes nothing.
+func TestUnpackRefusesDataThatIsNotAZip(t *testing.T) {
+	dir := t.TempDir()
+	if err := Unpack([]byte("not a zip"), dir); !errors.Is(err, zip.ErrFormat) {
+		t.Errorf("Unpack of text = %v, want zip.ErrFormat", err)
+	}
+	if left, err := os.ReadDir(dir); err != nil || len(left) != 0 {
+		t.Errorf("folder holds %v, %v after a refused unpack", left, err)
+	}
+}

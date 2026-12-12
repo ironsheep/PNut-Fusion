@@ -301,4 +301,19 @@ func TestCONSemantics(t *testing.T) {
 			t.Errorf("error %v", err)
 		}
 	})
+	t.Run("a lexical error is found wherever the pass reads", func(t *testing.T) {
+		for _, tc := range []struct{ name, src string }{
+			{"first element of a line", "CON\n  `\n"},
+			{"first element of an expression", "CON\n  a = `\n"},
+			{"element after a comma", "CON\n  a = 1, `\n"},
+			{"after the last constant of a block", "CON\n  a = 1\nPUB main\n  x := `\n"},
+			{"in the block before the first CON", "PUB main\n  x := `\nCON\n  a = 1\n"},
+		} {
+			f := lexSrc(tc.src)
+			_, err := Constants(f, symbols.NewTable(), FirstPass)
+			if err == nil || err.Msg != errtext.UnrecognizedChar || string(f.Src[err.Start:err.End]) != "`" {
+				t.Errorf("%s: error %v", tc.name, err)
+			}
+		}
+	})
 }

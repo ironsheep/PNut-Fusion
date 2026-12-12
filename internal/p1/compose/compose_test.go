@@ -55,6 +55,25 @@ func TestDat(t *testing.T) {
 	}
 }
 
+// A program of fewer than 4 bytes has no DAT bytes at all.
+func TestDatOfAProgramTooShortForAFirstLong(t *testing.T) {
+	if got := compose.Dat([]byte{0x0C, 0x00, 0x01}); got != nil {
+		t.Errorf("Dat of 3 bytes = % X, want none", got)
+	}
+}
+
+// The first method's address and locals are read from the bytes after the
+// program when the program is shorter than 8 bytes, as they are in the file.
+func TestRAMReadsTheFirstMethodFromTheTailOfAShortProgram(t *testing.T) {
+	p := compose.Program{Code: []byte{0x04, 0x00, 0x00, 0x00}, Tail: []byte{0x0A, 0x00, 0x03, 0x00}}
+	img := compose.RAM(p)
+	// vbase is 20 and dbase 28: pcurr is the program's start, 16, plus 10, and
+	// dcurr is dbase and the first frame's 4 bytes, plus the locals, 3.
+	if got, want := img[12:16], []byte{26, 0, 35, 0}; !bytes.Equal(got, want) {
+		t.Errorf("pcurr and dcurr % X, want % X", got, want)
+	}
+}
+
 // A program of fewer than 4 bytes has no first long to read the end from, so
 // the span of its DAT bytes is empty.
 func TestDatSpanOfAProgramTooShortForAFirstLong(t *testing.T) {

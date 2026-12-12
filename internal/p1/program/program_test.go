@@ -3,6 +3,7 @@ package program
 import (
 	"bytes"
 	"encoding/binary"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -212,5 +213,73 @@ func TestInterfaceOnlyAdoption(t *testing.T) {
 	want := "calls.spin(4:5) : error : Expected a subroutine name\nLine:\n  c.go\nOffending Item: go\n"
 	if err == nil || err.Error() != want {
 		t.Errorf("error %v, want:\n%s", err, want)
+	}
+}
+
+// Result.Constant gives the value of an integer constant of the top object,
+// whatever the case it is asked for in, and says when there is none: a float
+// constant, a name nothing defines, and a result with no compile.
+func TestResultConstant(t *testing.T) {
+	res, err := compileIn(writeFiles(t, map[string]string{"top.spin": "CON\n  Size = 12\n  Scale = 1.5\nPUB main\n"}), "top.spin", Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		name string
+		want int32
+		ok   bool
+	}{{"size", 12, true}, {"SIZE", 12, true}, {"scale", 0, false}, {"nothing", 0, false}} {
+		if got, ok := res.Constant(tc.name); got != tc.want || ok != tc.ok {
+			t.Errorf("Constant(%q) = %d, %v; want %d, %v", tc.name, got, ok, tc.want, tc.ok)
+		}
+	}
+	if got, ok := (&Result{}).Constant("size"); got != 0 || ok {
+		t.Errorf("Constant of a result with no compile = %d, %v", got, ok)
+	}
+}
+
+// A compile that continues another begins from the preprocessor state the
+// other ended in, in place of the command line's defines, and ends in it.
+func TestContinueBeginsFromThatState(t *testing.T) {
+	dir := writeFiles(t, map[string]string{"top.spin": "#ifdef FROM_BEFORE\nPUB main\n  return 1\n#endif\n"})
+	state := preproc.State{Defs: preproc.Defs{}.Define("FROM_BEFORE", "7")}
+	res, err := compileIn(dir, "top.spin", Config{Continue: &state, Defines: preproc.Defs{}.Define("GIVEN", "1")})
+	if err != nil {
+		t.Fatalf("the define of the other compile is not in force: %v", err)
+	}
+	if v, ok := res.State.Defs.Lookup("FROM_BEFORE"); !ok || v != "7" {
+		t.Errorf("FROM_BEFORE is %q, %v after the compile", v, ok)
+	}
+	if _, ok := res.State.Defs.Lookup("GIVEN"); ok {
+		t.Error("a define of the command line is in force in a compile that continues another")
+	}
+}
+
+// A name that a folder spells in two ways, neither the name as written, is
+// ambiguous, and the compile says so at the OBJ line's file.
+func TestAmbiguousChildFileIsRefused(t *testing.T) {
+	dir := writeFiles(t, map[string]string{
+		"top.spin":  "OBJ\n  a : \"LEAF\"\nPUB main\n",
+		"Leaf.spin": "PUB go\n",
+		"lEAF.spin": "PUB go\n",
+	})
+	if entries, err := os.ReadDir(dir); err != nil || len(entries) != 3 {
+		t.Skipf("the temporary folder ignores letter case, so it cannot hold two spellings of a name: %d files, %v", len(entries), err)
+	}
+	_, err := compileIn(dir, "top.spin", Config{})
+	if err == nil || !strings.Contains(err.Error(), "is ambiguous") {
+		t.Errorf("error %v, want one that says the file is ambiguous", err)
+	}
+}
+
+// A FILE line's file is an open too: one past the most a run may open is "Too
+// many files!", which no data file is read after.
+func TestDataFileOpenPastTheLimit(t *testing.T) {
+	dir := writeFiles(t, map[string]string{"top.spin": "PUB main\nDAT\nblob file \"d.bin\"\n", "d.bin": "x"})
+	if _, err := compileIn(dir, "top.spin", Config{OpensBefore: source.MaxOpens - 1}); !errors.Is(err, source.ErrTooManyFiles) {
+		t.Errorf("error %v, want too many files", err)
+	}
+	if _, err := compileIn(dir, "top.spin", Config{OpensBefore: source.MaxOpens - 2}); err != nil {
+		t.Errorf("with one open to spare: %v", err)
 	}
 }

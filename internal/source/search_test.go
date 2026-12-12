@@ -285,6 +285,43 @@ func TestLocateAsNamesTheFileBelowThePlaceItWasFoundIn(t *testing.T) {
 	}
 }
 
+// A name with a separator first is read below the folder, and a separator last
+// is kept, each element spelt as the folder above it spells it.
+func TestLocateKeepsTheSeparatorsAtTheEndsOfAName(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "lib/Sub/data.bin")
+	at := func(name string) string { return filepath.Join(dir, filepath.FromSlash(name)) }
+	roots := source.Roots{Folder: at("lib")}
+	got, err := source.Locate(source.Data, roots, "/SUB/DATA.BIN", source.Tree{})
+	if err != nil || got.Path != at("lib/Sub/data.bin") {
+		t.Errorf("Locate(/SUB/DATA.BIN) = %+v, %v; want lib/Sub/data.bin", got, err)
+	}
+	got, err = source.Locate(source.Data, roots, "SUB/", source.Tree{})
+	if err != nil || got.Path != at("lib/Sub")+"/" {
+		t.Errorf("Locate(SUB/) = %+v, %v; want lib/Sub/", got, err)
+	}
+}
+
+// listsNothing is a file system whose folders list no entry, though their files
+// are there.
+type listsNothing struct{ source.Tree }
+
+func (listsNothing) Names(string) ([]string, error) { return nil, nil }
+
+// A file that a folder's listing does not show is found by its exact spelling,
+// as it would be without the listing.
+func TestLocateFindsAFileTheListingDoesNotShow(t *testing.T) {
+	dir := t.TempDir()
+	makeFiles(t, dir, "hidden.bin")
+	got, err := source.Locate(source.Data, source.Roots{Folder: dir}, "hidden.bin", listsNothing{})
+	if want := exact(filepath.Join(dir, "hidden.bin")); err != nil || got != want {
+		t.Errorf("Locate(hidden.bin) = %+v, %v; want %+v", got, err, want)
+	}
+	if _, err := source.Locate(source.Data, source.Roots{Folder: dir}, "Hidden.bin", listsNothing{}); !errors.Is(err, source.ErrNotFound) {
+		t.Errorf("Locate(Hidden.bin) = %v; want ErrNotFound", err)
+	}
+}
+
 func isAmbiguous(err error) bool {
 	_, ok := errors.AsType[*source.AmbiguousError](err)
 	return ok
