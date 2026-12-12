@@ -32,15 +32,6 @@ type Options struct {
 	// each object, and one for each of its child instances. A longer list is
 	// ErrOverflow. 0 means no limit. OpenSpin's list is 0x4000 words.
 	MaxWords int
-	// OffsetWrap, when not 0, is the modulus every offset into the image is
-	// kept to, and so is the length of the image the distiller returns.
-	// OpenSpin keeps its offsets in 16 bits, so with 0x10000 the distiller
-	// does as OpenSpin does with an image of 64 KB or more: the children are
-	// read from, and the survivors laid out at, offsets that have wrapped,
-	// and the image comes out short. 0 keeps every offset whole. A target
-	// that sets it should set MaxWords too, since a wrapped child offset can
-	// point back up the tree.
-	OffsetWrap int
 }
 
 // Object is what the distiller needs to know of one object in an image.
@@ -105,8 +96,7 @@ func Image(layout Layout, img []byte, opts Options) ([]byte, int, error) {
 
 // Distill is Image, and returns, in place of the bytes saved, where each of
 // the objects it kept moved to; the bytes of an object it removed are in no
-// move. When offsets wrap, the bytes of an object that a later one was laid
-// over, or that lie past the end of the image it returns, are in no move.
+// move.
 func Distill(layout Layout, img []byte, opts Options) ([]byte, []Move, error) {
 	d := &distiller{layout: layout, opts: opts, work: append([]byte(nil), img...)}
 	if _, err := d.build(0, 0, 1); err != nil {
@@ -115,52 +105,14 @@ func Distill(layout Layout, img []byte, opts Options) ([]byte, []Move, error) {
 	d.scrub()
 	for d.eliminate() {
 	}
-	buf, end, err := d.rebuild()
+	buf, err := d.rebuild()
 	if err != nil {
 		return nil, nil, err
 	}
-	var seen map[int]bool
-	if opts.OffsetWrap == 0 {
-		seen = make(map[int]bool)
-	}
-	if err := d.reconnect(buf, 0, seen); err != nil {
+	if err := d.reconnect(buf, 0, map[int]bool{}); err != nil {
 		return nil, nil, err
 	}
-	moves := d.moves
-	if opts.OffsetWrap != 0 {
-		moves = kept(moves, end)
-	}
-	return buf[:end], moves, nil
-}
-
-// kept returns the parts of moves whose bytes the image of end bytes holds,
-// when offsets wrap: a move laid later over an earlier one's bytes takes them,
-// and the image ends at end, so the part of a move that a later move covers,
-// or that lies at or past end, is not kept.
-func kept(moves []Move, end int) []Move {
-	var out []Move
-	for i, m := range moves {
-		parts := cut([]Move{m}, end, max(end, m.To+m.Size))
-		for _, later := range moves[i+1:] {
-			parts = cut(parts, later.To, later.To+later.Size)
-		}
-		out = append(out, parts...)
-	}
-	return out
-}
-
-// cut returns the parts of moves whose destination lies outside [lo, hi).
-func cut(moves []Move, lo, hi int) []Move {
-	var out []Move
-	for _, m := range moves {
-		if before := min(m.To+m.Size, lo) - m.To; before > 0 {
-			out = append(out, Move{From: m.From, To: m.To, Size: before})
-		}
-		if start := max(m.To, hi); start < m.To+m.Size {
-			out = append(out, Move{From: m.From + start - m.To, To: start, Size: m.To + m.Size - start})
-		}
-	}
-	return out
+	return buf, d.moves, nil
 }
 
 type distiller struct {
@@ -170,14 +122,6 @@ type distiller struct {
 	list   []*record
 	moves  []Move
 	words  int // the words the list takes, as Options.MaxWords counts them
-}
-
-// wrap is offset as the target keeps it.
-func (d *distiller) wrap(offset int) int {
-	if d.opts.OffsetWrap == 0 {
-		return offset
-	}
-	return offset % d.opts.OffsetWrap
 }
 
 // build lists the object at offset and, after it, the objects below it, each
@@ -205,7 +149,7 @@ func (d *distiller) build(id uint32, offset int, next uint32) (uint32, error) {
 		if err != nil {
 			return 0, err
 		}
-		if next, err = d.build(r.subIDs[i], d.wrap(offset+rel), next); err != nil {
+		if next, err = d.build(r.subIDs[i], offset+rel, next); err != nil {
 			return 0, err
 		}
 	}
@@ -281,44 +225,30 @@ func (d *distiller) replace(oldID, newID uint32) {
 }
 
 // rebuild lays the surviving objects out in list order, and moves each
-// record to its new place. It returns the buffer they are laid out in and
-// where the image in it ends: the buffer's end, unless offsets wrap, when an
-// object is laid at the wrapped offset over whatever lay there, and the image
-// ends at the wrapped offset after the last.
-func (d *distiller) rebuild() ([]byte, int, error) {
+// record to its new place. It returns the image they make.
+func (d *distiller) rebuild() ([]byte, error) {
 	var buf []byte
-	at := 0
 	for _, r := range d.list {
 		if r.offset+r.span > len(d.work) {
-			return nil, 0, fmt.Errorf("ERROR[INTERNAL] object at %d runs past the end of the image", r.offset)
+			return nil, fmt.Errorf("ERROR[INTERNAL] object at %d runs past the end of the image", r.offset)
 		}
-		if grow := at + r.span - len(buf); grow > 0 {
-			buf = append(buf, make([]byte, grow)...)
-		}
-		copy(buf[at:], d.work[r.offset:r.offset+r.span])
+		at := len(buf)
+		buf = append(buf, d.work[r.offset:r.offset+r.span]...)
 		d.moves = append(d.moves, Move{From: r.offset, To: at, Size: r.span})
 		r.offset = at
-		at = d.wrap(at + r.span)
 	}
-	if d.opts.OffsetWrap == 0 {
-		at = len(buf)
-	}
-	return buf, at, nil
+	return buf, nil
 }
 
 // reconnect writes, into the child table of the object at list index i and,
 // below it, of each of its children, the offset of each child's program
-// relative to the object. An object shared by several parents is visited
-// from each. That writes the same bytes again, so with seen, it is visited
-// once; with seen nil, as when offsets wrap and objects may lie over each
-// other, it is visited from each, and the last write is the one that stays.
+// relative to the object. An object shared by several parents is reached
+// from each; seen holds the objects already written, so each is written once.
 func (d *distiller) reconnect(out []byte, i int, seen map[int]bool) error {
-	if seen != nil {
-		if seen[i] {
-			return nil
-		}
-		seen[i] = true
+	if seen[i] {
+		return nil
 	}
+	seen[i] = true
 	r := d.list[i]
 	for s, sub := range r.subIDs {
 		at := d.index(sub &^ complete)
