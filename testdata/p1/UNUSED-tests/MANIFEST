@@ -17,11 +17,11 @@ case cognew_order_fail
 	file iobj.spin
 	file jobj.spin
 	run top.spin quiet
-	run top.spin quiet unused
+	run corrects=1 top.spin quiet unused
 
 case define_second_pass
 	file top.spin
-	run top.spin unused quiet
+	run corrects=39 top.spin unused quiet
 
 case u_const_suffix_ctl_kept
 	file top.spin
@@ -39,7 +39,7 @@ case u_const_suffix_fail
 	file top.spin
 	file mid.spin
 	file leaf.spin
-	run top.spin unused quiet
+	run corrects=3 top.spin unused quiet
 
 case u_string_callbytes_ctl_123
 	file top.spin
@@ -49,7 +49,7 @@ case u_string_callbytes_ctl_123
 case u_string_callbytes_ctl_6
 	file top.spin
 	file child.spin
-	run no-golden=4 top.spin unused quiet
+	run no-golden=4 corrects=4 top.spin unused quiet
 
 case um_distill_after_prune
 	file top.spin
@@ -64,7 +64,7 @@ case um_name_lead
 	file P2.spin
 	file Q.spin
 	file R.spin
-	run no-golden=6 top.spin unused listing
+	run no-golden=6 corrects=6 top.spin unused listing
 
 case um_short_offset
 	file top.spin
@@ -73,19 +73,19 @@ case um_short_offset
 	file U2.spin
 	file V.spin
 	run ctl.spin unused listing
-	run no-golden=7 top.spin unused listing
+	run no-golden=7 corrects=7 top.spin unused listing
 
 case um_string_call
 	file top.spin
 	file ctl.spin
 	run ctl.spin unused listing
-	run no-golden=4 top.spin unused listing
+	run no-golden=4 corrects=4 top.spin unused listing
 
 case um_twin_files
 	file top.spin
 	file A.spin
 	file B.spin
-	run top.spin unused listing
+	run corrects=5 top.spin unused listing
 
 case ume_nothing_removed
 	file top.spin
@@ -97,6 +97,6 @@ case ume_verbose
 	file used.spin
 	file unusedobj.spin
 	run top.spin unused listing
-	run top.spin unused tree
-	run top.spin unused symbols
+	run corrects=2,38 top.spin unused tree
+	run corrects=2 top.spin unused symbols
 	run top.spin unused quiet eeprom

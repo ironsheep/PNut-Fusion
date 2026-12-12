@@ -4,8 +4,13 @@
 // A text is the message exactly as the compiler prints it after
 // "file(line:column) : error : ". The texts are OpenSpin's 118, in OpenSpin's
 // order, from OpenSpin d1991aa PropellerCompiler/ErrorStrings.cpp; the line of
-// that file is given beside each one.
+// that file is given beside each one. Two of them state a limit the compiler
+// does not have, and say the one it has instead (TooManyCases, TooManyLocals).
+// The texts after OpenSpin's are PNut-Fusion's own, for mistakes OpenSpin lets
+// through.
 package errtext
+
+import "strconv"
 
 // Error is the text of a compile error. A stage returns it as its error, and
 // the compiler gives it the place in the source it blames.
@@ -86,7 +91,7 @@ const (
 	IntegerInFloat                Error = "Integer not allowed in floating-point expression"                           // ErrorStrings.cpp:83
 	Internal                      Error = "Internal"                                                                   // ErrorStrings.cpp:84
 	IntegerOperatorInFloat        Error = "Integer operator not allowed in floating-point expression"                  // ErrorStrings.cpp:85
-	TooManyCases                  Error = "Limit of 64 cases exceeded"                                                 // ErrorStrings.cpp:86
+	TooManyCases                  Error = "Limit of 256 cases exceeded"                                                // ErrorStrings.cpp:86, which says 64
 	TooManyNestedBlocks           Error = "Limit of 8 nested blocks exceeded"                                          // ErrorStrings.cpp:87
 	TooManyObjects                Error = "Limit of 32 unique objects exceeded"                                        // ErrorStrings.cpp:88
 	TooManyDatFiles               Error = "Limit of 32 unique DAT files exceeded"                                      // ErrorStrings.cpp:89
@@ -95,7 +100,7 @@ const (
 	ListTooLarge                  Error = "List is too large"                                                          // ErrorStrings.cpp:92
 	TooManyDatSymbols             Error = "Limit of 1,048,576 DAT symbols exceeded"                                    // ErrorStrings.cpp:93
 	TooManyElseIfs                Error = "Limit of 16 ELSEIFs exceeded"                                               // ErrorStrings.cpp:94
-	TooManyLocals                 Error = "Limit of 4096 local variables exceeded"                                     // ErrorStrings.cpp:95
+	TooManyLocals                 Error = "Limit of 8192 local variables exceeded"                                     // ErrorStrings.cpp:95, which says 4096
 	TooManyParameters             Error = "Limit of 15 parameters exceeded"                                            // ErrorStrings.cpp:96
 	TooManySubroutines            Error = "Limit of 256 subroutines + objects exceeded"                                // ErrorStrings.cpp:97
 	MemoryInstructionEffect       Error = "Memory instructions cannot use WR/NR"                                       // ErrorStrings.cpp:98
@@ -134,3 +139,20 @@ const (
 	UndefinedSymbol               Error = "Undefined symbol"                                                           // ErrorStrings.cpp:131
 	VariableNeedsOperator         Error = "Variable needs an operator"                                                 // ErrorStrings.cpp:132
 )
+
+// StackFreeNegative is the text for a _STACK or _FREE below 0, which OpenSpin
+// takes as an unsigned size.
+const StackFreeNegative Error = "_STACK and _FREE must not be negative"
+
+// defaultObjectLimit is the size, in bytes, ObjectTooBig names.
+const defaultObjectLimit = 0x20000
+
+// ObjectExceeds is the text for an object image that outgrows limit bytes,
+// the most it may hold: ObjectTooBig for the default limit, of 128 KiB, and
+// otherwise a text that names the limit, which OpenSpin's does not.
+func ObjectExceeds(limit int) Error {
+	if limit == defaultObjectLimit {
+		return ObjectTooBig
+	}
+	return Error("Object exceeds " + strconv.Itoa(limit) + " bytes (before distilling)")
+}

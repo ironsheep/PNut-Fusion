@@ -1,0 +1,7 @@
+CON
+  Q25AEA = 1
+  Z1006 = 5
+  Q6HAAA = 2
+
+PUB main
+  return Q25AEA + Z1006 + Q6HAAA

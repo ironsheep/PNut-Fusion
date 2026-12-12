@@ -24,29 +24,29 @@ case basic
 	run raw: -q -o{out} top.spin
 	run top.spin no-preprocessor define=X
 	run raw: top.spin -D
-	run raw: top.spin -o -D
-	run top.spin tree
-	run top.spin files
-	run top.spin symbols
+	run corrects=36 raw: top.spin -o -D
+	run corrects=2 top.spin tree
+	run corrects=2 top.spin files
+	run corrects=2 top.spin symbols
 	run top.spin dat-only
 	run top.spin eeprom
 	run top.spin eeprom binary
-	run top.spin doc listing
+	run corrects=15 top.spin doc listing
 
 case big_eeprom_no_distill
 	file top.spin
-	run top.spin quiet eeprom-size=262144
+	run corrects=8 top.spin quiet eeprom-size=262144
 
 case datonly_bad_obj
 	file top.spin
 	file bad.spin
 	file good.spin
-	run top.spin quiet dat-only
+	run corrects=10 top.spin quiet dat-only
 
 case datonly_bad_obj_first
 	file top.spin
 	file bad.spin
-	run top.spin quiet dat-only
+	run corrects=10 top.spin quiet dat-only
 
 case datonly_big
 	file top.spin
@@ -54,14 +54,14 @@ case datonly_big
 
 case defines
 	file top.spin
-	run raw: -DFOO -D BAR -s top.spin
+	run corrects=2 raw: -DFOO -D BAR -s top.spin
 	run raw: -a -DFOO -s top.spin
 	run raw: -DFOO -p -s top.spin
-	run raw: -DFOO=5 -s top.spin
+	run corrects=2 raw: -DFOO=5 -s top.spin
 
 case doc_comments
 	file top.spin
-	run top.spin doc listing
+	run corrects=15 top.spin doc listing
 
 case doc_full_1884
 	gen top.spin ca5222f697825e145980aa99158587734d29766fe6d773e56c98c42f8dc78899 doc-fill 31
@@ -85,11 +85,11 @@ case doc_full_1965
 
 case doc_full_1993
 	gen top.spin 7e425bda81ca6afc58eed7db10f358afa71afd5a851e55075951cef094600219 doc-fill 83
-	run top.spin quiet doc
+	run corrects=15 top.spin quiet doc
 
 case doc_full_2004
 	gen top.spin 306c63a4bd9872b50877f6428a87f932d0beb14ad5892919c17b8dc53f7cad82 doc-fill 84
-	run top.spin quiet doc
+	run corrects=15 top.spin quiet doc
 
 case doc_full_2009
 	gen top.spin b4255993ad3cc284a14e32f4ff6f2e079aa58bba1d76ff7b96859535b29a838b doc-fill 103
@@ -117,19 +117,19 @@ case doc_full_2080
 
 case doc_full_2091
 	gen top.spin d4ea17d97813c21d78ab590f3d0bcd50b3fe3e2bda80aafdcd8062f3882d88fd doc-fill 46
-	run top.spin quiet doc
+	run corrects=15 top.spin quiet doc
 
 case doc_mode_full
 	file top.spin
-	run top.spin doc listing
+	run corrects=15 top.spin doc listing
 
 case doc_mode_nodoc
 	file top.spin
-	run top.spin doc listing
+	run corrects=15 top.spin doc listing
 
 case doc_program_size_negative
 	file top.spin
-	run top.spin doc listing eeprom-size=65536
+	run corrects=14 top.spin doc listing eeprom-size=65536
 
 case enc_line_endings
 	file top.spin
@@ -159,7 +159,7 @@ case enc_utf8_long
 case enc_utf8_trunc
 	file top.spin
 	file control.spin
-	run no-golden=35 top.spin no-preprocessor quiet
+	run no-golden=35 corrects=35 top.spin no-preprocessor quiet
 	run no-golden=29 control.spin no-preprocessor quiet
 
 case include_path
@@ -178,7 +178,7 @@ case no_preproc
 
 case own_size_over_64k_truncated
 	file top.spin
-	run top.spin quiet
+	run corrects=8 top.spin quiet
 
 case own_size_under_64k_control
 	file top.spin
@@ -188,6 +188,6 @@ case top_in_subdir
 	file sub/top.spin
 	file sub/selfref.spin
 	file sub/child.spin
-	run sub/top.spin tree
+	run corrects=2 sub/top.spin tree
 	run sub/selfref.spin
 	run dir=sub selfref.spin

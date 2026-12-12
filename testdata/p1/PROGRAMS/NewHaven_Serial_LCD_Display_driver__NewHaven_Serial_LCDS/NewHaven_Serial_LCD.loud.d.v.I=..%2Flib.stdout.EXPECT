@@ -1,0 +1,345 @@
+Compiling...
+NewHaven_Serial_LCD.spin
+|-simple_serial.spin
+Done.
+Program size is 916 bytes
+TYPE: 43   VALUE: 000000FE (00000000)   NAME: LCD_CMD
+TYPE: 43   VALUE: 00000051 (00000000)   NAME: LCD_CLS
+TYPE: 43   VALUE: 00000041 (00000000)   NAME: LCD_ON
+TYPE: 43   VALUE: 00000042 (00000000)   NAME: LCD_OFF
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: LCD_NOCURS
+TYPE: 43   VALUE: 00000047 (00000000)   NAME: LCD_ULCURS_ON
+TYPE: 43   VALUE: 00000048 (00000000)   NAME: LCD_ULCURS_OFF
+TYPE: 43   VALUE: 0000004B (00000000)   NAME: LCD_BLKCURS_ON
+TYPE: 43   VALUE: 0000004C (00000000)   NAME: LCD_BLKCURS_OFF
+TYPE: 43   VALUE: 00000045 (00000000)   NAME: LCD_CURPOS
+TYPE: 43   VALUE: 00000046 (00000000)   NAME: LCD_CURHOME
+TYPE: 43   VALUE: 00000055 (00000000)   NAME: LCD_SCRLEFT
+TYPE: 43   VALUE: 00000056 (00000000)   NAME: LCD_SCRRIGHT
+TYPE: 43   VALUE: 00000049 (00000000)   NAME: LCD_LEFT
+TYPE: 43   VALUE: 0000004A (00000000)   NAME: LCD_RIGHT
+TYPE: 43   VALUE: 0000004E (00000000)   NAME: LCD_BKSPC
+TYPE: 43   VALUE: 00000052 (00000000)   NAME: LCD_CONTRAST
+TYPE: 43   VALUE: 00000053 (00000000)   NAME: LCD_BACKLIGHT
+TYPE: 43   VALUE: 00000054 (00000000)   NAME: LCD_CUSTCHAR
+TYPE: 43   VALUE: 00000061 (00000000)   NAME: LCD_SETBAUD
+TYPE: 43   VALUE: 00000062 (00000000)   NAME: LCD_SET_I2C
+TYPE: 43   VALUE: 00000070 (00000000)   NAME: LCD_VERSION
+TYPE: 43   VALUE: 00000071 (00000000)   NAME: LCD_SHOWBAUD
+TYPE: 43   VALUE: 00000072 (00000000)   NAME: LCD_SHOW_I2C
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: FINALIZE
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: PUTC
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: STR
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: DEC
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: HEX
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: BIN
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: CLS
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: HOME
+TYPE: 53   VALUE: 0000020A (00000004)   NAME: GOTOXY
+TYPE: 53   VALUE: 0000010B (00000004)   NAME: CLRLN
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: CURSOR
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: SCROLLLEFT
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: SCROLLRIGHT
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: CURSORLEFT
+TYPE: 53   VALUE: 00000010 (00000004)   NAME: CURSORRIGHT
+TYPE: 53   VALUE: 00000011 (00000004)   NAME: DISPLAYOFF
+TYPE: 53   VALUE: 00000012 (00000004)   NAME: DISPLAYON
+TYPE: 53   VALUE: 00000113 (00000004)   NAME: CONTRAST
+TYPE: 53   VALUE: 00000114 (00000004)   NAME: BACKLIGHT
+TYPE: 53   VALUE: 00000215 (00000005)   NAME: POSIT
+TYPE: 4F   VALUE: 00000016 (00000000)   NAME: SERIAL
+TYPE: 50   VALUE: 00000301 (00000000)   NAME: INIT
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: FINALIZE
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: STR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: LINEIDX
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: COLIDX
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: STARTED
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: IX
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: LPOS
+TYPE: 48   VALUE: 0000005C (00000000)   NAME: DISP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LINES
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: COLUMNS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LINE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LINE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CVAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BRIGHTNESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: COL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: LINE
+
+Distilled longs: 0
+
+OBJ bytes: 1432
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 2C 00 84 03 C0 02 16 01 60 00 00 00 D9 00 00 00   ,.......`.......
+0010- E3 00 00 00 E9 00 00 00 EF 00 08 00 3E 01 00 00   ............>...
+0020- 67 01 00 00 7F 01 00 00 96 01 00 00 A4 01 00 00   g...............
+0030- C3 01 00 00 E8 01 00 00 1D 02 00 00 2B 02 00 00   ............+...
+0040- 39 02 00 00 47 02 00 00 55 02 00 00 63 02 00 00   9...G...U...c...
+0050- 71 02 00 00 8F 02 00 00 AD 02 00 00 C0 02 14 00   q...............
+0060- 00 40 14 54 4A 18 36 38 6B 64 35 38 1B 13 0F 0A   .@.TJ.68kd58....
+0070- 80 68 36 38 94 68 39 01 2C 11 39 04 B0 11 39 09   .h68.h9.,.9...9.
+0080- 60 11 39 25 80 11 39 38 40 11 39 4B 00 11 39 E1   `.9%..98@.9K..9.
+0090- 00 11 3A 01 C2 00 11 0F 0A 80 3F 36 38 A2 6C 37   ..:.......?68.l7
+00A0- 00 11 37 01 11 0F 0A 32 36 38 AF 70 37 03 11 38   ..7....268.p7..8
+00B0- 14 11 0F 0A 25 00 34 64 68 06 16 01 0A 1C 6C 36   ....%.4dh.....l6
+00C0- ED 41 70 36 ED 45 35 89 0C 88 0C 94 5C 88 0C 99   .Ap6.E5.....\...
+00D0- 0D 35 37 21 8A 0C 02 71 4A 1C 48 33 32 48 0A 06   .57!...qJ.H32H..
+00E0- 01 06 16 02 4A 18 32 01 64 06 16 04 32 01 64 06   ....J.2.d...2.d.
+00F0- 16 05 32 64 37 1E FC 6D 64 35 F9 0A 0B 64 6C EC   ..2d7..md5...dl.
+0100- E9 65 01 38 2D 06 16 04 3B 3B 9A CA 00 69 38 0A   .e.8-...;;...i8.
+0110- 08 2F 64 68 FE 0A 17 01 64 68 F6 38 30 EC 6C 68   ./dh....dh.80.lh
+0120- 36 FC F4 EC 06 16 04 68 66 57 62 1C 04 0D 60 68   6......hfWb...`h
+0130- 36 FC F2 0A 06 01 38 30 06 16 04 38 0A 6A 56 09   6.....80...8.jV.
+0140- 51 32 37 02 68 ED 37 00 E3 66 43 68 08 1C 01 35   Q27.h.7..fCh...5
+0150- 39 01 61 37 01 66 C1 37 23 E8 38 30 38 39 12 38   9.a7.f.7#.8089.8
+0160- 41 38 46 12 0F 06 16 04 09 64 32 37 04 68 ED 66   A8F......d27.h.f
+0170- 43 68 08 0E 01 36 66 C1 36 E8 38 30 EC 06 16 04   Ch...6f.6.80....
+0180- 09 72 32 48 0A 13 01 38 FE 05 03 01 38 51 05 03   .r2H...8....8Q..
+0190- 35 C0 38 C8 F6 3F 91 EC 23 32 48 0A 0A 01 38 FE   5.8..?..#2H...8.
+01A0- 05 03 01 38 46 05 03 32 48 0A 1B 36 39 01 B0 68   ...8F..2H..69..h
+01B0- 35 40 13 0F 0A 10 36 39 01 BB 64 35 44 13 0F 0A   5@....69..d5D...
+01C0- 05 01 64 68 05 15 32 48 0A 21 36 39 01 CF 64 35   ..dh..2H.!69..d5
+01D0- 40 13 0F 0A 16 01 35 64 05 15 44 36 EC 08 07 01   @.....5d..D6....
+01E0- 37 04 05 03 09 79 01 35 64 05 15 32 48 0A 31 64   7....y.5d..2H.1d
+01F0- 38 0C FC 0A 0C 01 38 FE 05 03 01 38 0C 05 03 04   8.....8....8....
+0200- 1F 36 39 02 08 64 38 47 38 4C 13 0F 0A 12 01 38   .69..d8G8L.....8
+0210- FE 05 03 01 64 05 03 35 C0 38 C8 F6 3F 91 EC 23   ....d..5.8..?..#
+0220- 32 48 0A 0A 01 38 FE 05 03 01 38 55 05 03 32 48   2H...8....8U..2H
+0230- 0A 0A 01 38 FE 05 03 01 38 56 05 03 32 48 0A 0A   ...8....8V..2H..
+0240- 01 38 FE 05 03 01 38 49 05 03 32 48 0A 0A 01 38   .8....8I..2H...8
+0250- FE 05 03 01 38 4A 05 03 32 48 0A 0A 01 38 FE 05   ....8J..2H...8..
+0260- 03 01 38 42 05 03 32 48 0A 0A 01 38 FE 05 03 01   ..8B..2H...8....
+0270- 38 41 05 03 32 48 0A 1A 36 39 02 7E 64 36 38 32   8A..2H..69.~d682
+0280- 13 0F 0A 0E 01 38 FE 05 03 01 38 52 05 03 01 64   .....8....8R...d
+0290- 05 03 32 48 0A 1A 36 39 02 9C 64 36 37 02 13 0F   ..2H..69..d67...
+02A0- 0A 0E 01 38 FE 05 03 01 38 53 05 03 01 64 05 03   ...8....8S...d..
+02B0- 32 01 38 FE 05 03 01 38 45 05 03 01 68 98 0D 64   2.8....8E...h..d
+02C0- EC 05 03 32 C4 00 06 00 18 00 00 00 3C 00 00 00   ...2........<...
+02D0- 48 00 04 00 7F 00 04 00 B4 00 00 00 01 05 02 64   H..............d
+02E0- 34 FA 51 68 34 FA 55 64 37 24 E8 41 68 37 24 E8   4.Qh4.Ud7$.Ah7$.
+02F0- 45 6C 35 F9 49 35 C0 6C E9 F6 4D 50 54 EA 33 32   El5.I5.l..MPT.32
+0300- 54 0A 04 44 3D D6 18 35 56 80 51 32 50 0A 33 40   T..D=..5V.Q2P.3@
+0310- 3D D6 18 48 40 F3 E8 40 F3 35 1B 3F 91 4C 36 E2   =..H@..@.5.?.L6.
+0320- EC 65 37 02 08 11 4C 66 CC 23 40 3D 92 37 22 E3   .e7...Lf.#@=.7".
+0330- 60 36 E2 EA 61 09 6F 64 4C EC 23 60 48 EB 37 27   `6..a.odL.#`H.7'
+0340- E8 61 32 54 0A 31 48 E7 44 3D B4 44 3D D6 1C 64   .a2T.1H.D=.D=..d
+0350- 37 07 EA 37 00 E3 48 EB 65 3F 91 69 38 0A 08 0E   7..7..H.e?.i8...
+0360- 4C 6A CC 23 36 66 C2 36 E8 44 3D B4 09 72 44 40   Lj.#6f.6.D=..rD@
+0370- FC 0A 04 44 3D D6 18 32 54 0A 0C 64 16 08 08 01   ...D=..2T..d....
+0380- 66 AE 80 05 04 09 78 32 CA 4C 43 44 5F 43 4D 44   f.....x2.LCD_CMD
+0390- 10 FE 00 00 00 4C 43 44 5F 43 4C 53 10 51 00 00   .....LCD_CLS.Q..
+03A0- 00 4C 43 44 5F 4F 4E 10 41 00 00 00 4C 43 44 5F   .LCD_ON.A...LCD_
+03B0- 4F 46 46 10 42 00 00 00 4C 43 44 5F 4E 4F 43 55   OFF.B...LCD_NOCU
+03C0- 52 53 10 0C 00 00 00 4C 43 44 5F 55 4C 43 55 52   RS.....LCD_ULCUR
+03D0- 53 5F 4F 4E 10 47 00 00 00 4C 43 44 5F 55 4C 43   S_ON.G...LCD_ULC
+03E0- 55 52 53 5F 4F 46 46 10 48 00 00 00 4C 43 44 5F   URS_OFF.H...LCD_
+03F0- 42 4C 4B 43 55 52 53 5F 4F 4E 10 4B 00 00 00 4C   BLKCURS_ON.K...L
+0400- 43 44 5F 42 4C 4B 43 55 52 53 5F 4F 46 46 10 4C   CD_BLKCURS_OFF.L
+0410- 00 00 00 4C 43 44 5F 43 55 52 50 4F 53 10 45 00   ...LCD_CURPOS.E.
+0420- 00 00 4C 43 44 5F 43 55 52 48 4F 4D 45 10 46 00   ..LCD_CURHOME.F.
+0430- 00 00 4C 43 44 5F 53 43 52 4C 45 46 54 10 55 00   ..LCD_SCRLEFT.U.
+0440- 00 00 4C 43 44 5F 53 43 52 52 49 47 48 54 10 56   ..LCD_SCRRIGHT.V
+0450- 00 00 00 4C 43 44 5F 4C 45 46 54 10 49 00 00 00   ...LCD_LEFT.I...
+0460- 4C 43 44 5F 52 49 47 48 54 10 4A 00 00 00 4C 43   LCD_RIGHT.J...LC
+0470- 44 5F 42 4B 53 50 43 10 4E 00 00 00 4C 43 44 5F   D_BKSPC.N...LCD_
+0480- 43 4F 4E 54 52 41 53 54 10 52 00 00 00 4C 43 44   CONTRAST.R...LCD
+0490- 5F 42 41 43 4B 4C 49 47 48 54 10 53 00 00 00 4C   _BACKLIGHT.S...L
+04A0- 43 44 5F 43 55 53 54 43 48 41 52 10 54 00 00 00   CD_CUSTCHAR.T...
+04B0- 4C 43 44 5F 53 45 54 42 41 55 44 10 61 00 00 00   LCD_SETBAUD.a...
+04C0- 4C 43 44 5F 53 45 54 5F 49 32 43 10 62 00 00 00   LCD_SET_I2C.b...
+04D0- 4C 43 44 5F 56 45 52 53 49 4F 4E 10 70 00 00 00   LCD_VERSION.p...
+04E0- 4C 43 44 5F 53 48 4F 57 42 41 55 44 10 71 00 00   LCD_SHOWBAUD.q..
+04F0- 00 4C 43 44 5F 53 48 4F 57 5F 49 32 43 10 72 00   .LCD_SHOW_I2C.r.
+0500- 00 00 49 4E 49 54 04 46 49 4E 41 4C 49 5A 45 00   ..INIT.FINALIZE.
+0510- 50 55 54 43 01 53 54 52 01 44 45 43 01 48 45 58   PUTC.STR.DEC.HEX
+0520- 02 42 49 4E 02 43 4C 53 00 48 4F 4D 45 00 47 4F   .BIN.CLS.HOME.GO
+0530- 54 4F 58 59 02 43 4C 52 4C 4E 01 43 55 52 53 4F   TOXY.CLRLN.CURSO
+0540- 52 01 53 43 52 4F 4C 4C 4C 45 46 54 00 53 43 52   R.SCROLLLEFT.SCR
+0550- 4F 4C 4C 52 49 47 48 54 00 43 55 52 53 4F 52 4C   OLLRIGHT.CURSORL
+0560- 45 46 54 00 43 55 52 53 4F 52 52 49 47 48 54 00   EFT.CURSORRIGHT.
+0570- 44 49 53 50 4C 41 59 4F 46 46 00 44 49 53 50 4C   DISPLAYOFF.DISPL
+0580- 41 59 4F 4E 00 43 4F 4E 54 52 41 53 54 01 42 41   AYON.CONTRAST.BA
+0590- 43 4B 4C 49 47 48 54 01                           CKLIGHT.
+    NewHaven Serial LCD Object
+    Version 1.0
+    Copyright (c) 2010, Ron Czapala                             
+    See end of file for terms of use.
+      
+    Modeled after Parallax Serial LCD Driver     
+    Authors: Jon Williams, Jeff Martin           
+                                                 
+    DEC and HEX methods from:                    
+    Full-Duplex Serial Driver v1.2               
+    Author: Chip Gracey, Jeff Martin             
+
+    Update History:
+      v1.0 - 10/13/2010 - Original release
+                                                 
+   Questions? Please post on the Propeller forum 
+         http://forums.parallax.com/forums/      
+                
+  This object drives the NewHaven line of serial LCDs 
+  These displays may have 2 or 4 lines and 16 or 20 columns -
+  the init method specifies the number of lines and columns 
+
+Object "NewHaven_Serial_LCD" Interface:
+
+PUB  init(pin, baud, lines, columns) : okay
+PUB  finalize
+PUB  putc(txByte)
+PUB  str(strAddr)
+PUB  dec(value)
+PUB  hex(value, digits)
+PUB  bin(value, digits)
+PUB  cls
+PUB  home
+PUB  gotoxy(col, line)
+PUB  clrln(line)
+PUB  cursor(cval)
+PUB  scrollLeft
+PUB  scrollRight
+PUB  cursorLeft
+PUB  cursorRight
+PUB  displayOff
+PUB  displayOn
+PUB  contrast(cval)
+PUB  backLight(brightness)
+
+Program:  225 Longs
+Variable: 11 Longs
+
+___________________________________________
+PUB  init(pin, baud, lines, columns) : okay
+
+ Qualifies pin, baud, # lines, # columns input
+ -- makes tx pin an output and sets up other values if valid
+
+_____________
+PUB  finalize
+
+ Finalizes serial object, disable LCD object
+
+_________________
+PUB  putc(txByte)
+
+ Transmit a byte
+
+_________________
+PUB  str(strAddr)
+
+ Transmit z-string at strAddr
+
+_______________
+PUB  dec(value)
+
+ Print a decimal number
+
+_______________________
+PUB  hex(value, digits)
+
+ Print a hexadecimal number
+
+_______________________
+PUB  bin(value, digits)
+
+ Print a binary number
+
+________
+PUB  cls
+
+ Clears LCD and moves cursor to home (0, 0) position
+
+_________
+PUB  home
+
+ Moves cursor to 0, 0
+
+______________________
+PUB  gotoxy(col, line)
+
+ Moves cursor to col/line
+
+________________
+PUB  clrln(line)
+
+ Clears line
+
+_________________
+PUB  cursor(cval)
+
+
+_______________
+PUB  scrollLeft
+
+ Scrolls display left
+
+________________
+PUB  scrollRight
+
+ Scrolls display right
+
+_______________
+PUB  cursorLeft
+
+ Moves cursor left
+
+________________
+PUB  cursorRight
+
+ Moves cursor right
+
+_______________
+PUB  displayOff
+
+ Turns display off
+
+______________
+PUB  displayOn
+
+ Turns display on
+
+___________________
+PUB  contrast(cval)
+
+ Sets contrast level: 1 to 50 
+
+__________________________
+PUB  backLight(brightness)
+
+ Sets backlight brightness: 1 to 8 
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

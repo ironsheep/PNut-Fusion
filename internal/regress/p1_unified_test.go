@@ -35,9 +35,8 @@ func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, ga
 	t.Cleanup(func() {
 		_, _ = io.WriteString(w, count.report()+
 			fmt.Sprintf("%s unified leg: %d runs carried out on the binary in %s\n", TargetP1.Name, executed, seconds(elapsed))+
-			fmt.Sprintf("%s object trees: %d runs compiled again with -m and --tree, each tree printed equal to the map's; "+
-				"%d more are of the cases declared to have no layout, and made no map and no tree; %s\n",
-				TargetP1.Name, trees.held, trees.noLayout, workSeconds(trees.spent)))
+			fmt.Sprintf("%s object trees: %d runs compiled again with -m and --tree, each tree printed equal to the map's; %s\n",
+				TargetP1.Name, trees.held, workSeconds(trees.spent)))
 	})
 	start := time.Now()
 	defer func() { elapsed = time.Since(start) }()
@@ -46,7 +45,7 @@ func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, ga
 			t.Run(suite.Name, func(t *testing.T) {
 				t.Parallel()
 				area := filepath.Join(root, suite.Dir)
-				m, err := p1corpus.Load(area)
+				m, err := p1run.Load(area, suite.Kind)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -90,8 +89,7 @@ func (l p1Leg) judgeUnified(t testing.TB, runner Runner, plan unifiedPlan) []str
 }
 
 // judgeUnifiedCounting is judgeUnified, and says how many object trees it held
-// to a map: one, for a run that compiles, and none for any other. A run of a
-// case declared to have no layout is counted as that.
+// to a map: one, for a run that compiles, and none for any other.
 func (l p1Leg) judgeUnifiedCounting(t testing.TB, runner Runner, plan unifiedPlan) (problems []string, trees treeCount) {
 	t.Helper()
 	j := &p1Judgement{leg: l, runner: runner}
@@ -176,7 +174,7 @@ func (j *p1Judgement) compareTreeFiles() {
 	if !ok {
 		return
 	}
-	for _, problem := range treeFilesProblems(golden, j.result.Stdout) {
+	for _, problem := range treeFilesProblems(golden, j.result.Stdout, j.leg.run.Has(p1corpus.Unused)) {
 		j.fail(j.names.Stdout, "%s\n%s", problem, j.diagnostics())
 	}
 }
@@ -202,13 +200,6 @@ func (j *p1Judgement) compareTreeToMap(args []string) {
 	top, _, _, _ := unifiedReading(again)
 	name := strings.TrimSuffix(top, path.Ext(top)) + ".map"
 	mapText, err := os.ReadFile(filepath.Join(j.work, filepath.FromSlash(name)))
-	if _, declared := noLayout[j.leg.c.Name]; declared {
-		for _, problem := range noLayoutProblems(r.Stdout, err == nil) {
-			j.fail("", "%q: %s", strings.Join(again, " "), problem)
-		}
-		j.trees.noLayout++
-		return
-	}
 	if err != nil {
 		j.fail("", "the unified run with -m wrote no map [%s]: %v", name, err)
 		return
@@ -465,6 +456,42 @@ func TestP1UnifiedLegJudges(t *testing.T) {
 				t.Errorf("%s [%s], a wrong answer passed", c.Name, run.ID())
 			}
 		}
+	}
+}
+
+// A corrected run whose image cannot be written ends, on PNut-Fusion's
+// OpenSpin command line, in its own message and exit 1. The unified command
+// line fails it in its own words, so the unified leg holds it to exit 1 alone.
+func TestP1UnifiedLegUnwritableOutput(t *testing.T) {
+	const manifest = "case no_write\n\tfile top.spin\n\trun corrects=34 raw: -q -o nodir/x.binary top.spin\n"
+	const name = "no_write/raw.-q.-o.nodir%2Fx.binary.top.spin."
+	area := writeArea(t, manifest, map[string]string{
+		"no_write/top.spin":    "PUB main\n",
+		name + "exit.GOLD":     "0\n",
+		name + "exit.EXPECT":   "1\n",
+		name + "stdout.EXPECT": "top.spin : error : Unable to write output file nodir/x.binary\n",
+	})
+	ledger, err := os.ReadFile(filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root), p1corpus.LedgerName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(filepath.Dir(area), p1corpus.LedgerName), ledger, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	m := mustLoad(t, area)
+	leg := p1Leg{area: area, kind: p1run.Focused, m: m, c: m.Cases[0], run: m.Cases[0].Runs[0], mode: p1Full}
+	plan := leg.unifiedPlan()
+	if plan.skip != "" || plan.class != unifiedError || plan.errMsg != "" {
+		t.Fatalf("plan %+v, want class %s with no message", plan, unifiedError)
+	}
+	key := "no_write: top.spin -q -o nodir/x.binary"
+	right := map[string]cannedAnswer{key: {result: Result{ExitCode: 1,
+		Stderr: []byte("pnut-fusion: ERROR: cannot write nodir/x.binary\r\n")}}}
+	if problems := leg.judgeUnified(t, &cannedRunner{answers: right}, plan); len(problems) != 0 {
+		t.Errorf("the right answer: %q", problems)
+	}
+	if problems := leg.judgeUnified(t, &cannedRunner{answers: map[string]cannedAnswer{key: {}}}, plan); len(problems) == 0 {
+		t.Error("exit 0 passed")
 	}
 }
 

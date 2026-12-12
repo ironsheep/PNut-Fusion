@@ -1,0 +1,242 @@
+Compiling...
+Brilldea-TLC5940-Driver-Ver006.spin
+|-Brilldea-GSCLK-Driver-Ver001.spin
+Done.
+Program size is 928 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _OUTPUT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _INPUT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _HIGH
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _ON
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _LOW
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _OFF
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _ENABLE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _DISABLE
+TYPE: 43   VALUE: 0000017D (00000000)   NAME: _TEST
+TYPE: 53   VALUE: 00000701 (00000004)   NAME: STARTTLC5940
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOPTLC5940
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: SETCHVALUE
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: UPDATESCREEN
+TYPE: 53   VALUE: 00000705 (00000005)   NAME: SENDDATATLC5940
+TYPE: 53   VALUE: 00000706 (00000005)   NAME: INITTLC5940
+TYPE: 4F   VALUE: 00000007 (00000000)   NAME: GSCLK
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _OUTPUT
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: _INPUT
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _HIGH
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _ON
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: _LOW
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: _OFF
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _ENABLE
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: _DISABLE
+TYPE: 50   VALUE: 00000201 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: STACK
+TYPE: 47   VALUE: 000000A4 (00000000)   NAME: SCLKPIN
+TYPE: 47   VALUE: 000000A8 (00000000)   NAME: SINPIN
+TYPE: 47   VALUE: 000000AC (00000000)   NAME: XLATPIN
+TYPE: 47   VALUE: 000000B0 (00000000)   NAME: GSCLKPIN
+TYPE: 47   VALUE: 000000B4 (00000000)   NAME: BLANKPIN
+TYPE: 47   VALUE: 000000B8 (00000000)   NAME: VPRGPIN
+TYPE: 47   VALUE: 000000BC (00000000)   NAME: DCPROGPIN
+TYPE: 47   VALUE: 000000C0 (00000000)   NAME: UPDATEFLAG
+TYPE: 47   VALUE: 000000C4 (00000000)   NAME: OFFSCREENBUFFER
+TYPE: 47   VALUE: 000001E4 (00000000)   NAME: ONSCREENBUFFER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _SCLK
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _XLAT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _GSCLK
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _BLANK
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: _VPRG
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: _DCPROG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _CH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _RED
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _GRN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _BLU
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TEMP0
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TEMP1
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: TEMP2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _SCLK
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _XLAT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _GSCLK
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _BLANK
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: _VPRG
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: _DCPROG
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: TEMP0
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _SCLK
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _XLAT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _GSCLK
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: _BLANK
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: _VPRG
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: _DCPROG
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: TEMP0
+
+Distilled longs: 0
+
+OBJ bytes: 1060
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 10 03 90 03 04 03 07 01 20 00 00 00 82 00 00 00   ........ .......
+0010- 8B 00 0C 00 B0 01 00 00 B5 01 04 00 42 02 04 00   ............B...
+0020- 04 03 04 03 36 38 29 64 37 24 35 13 0F 0A 80 55   ....68)d7$5....U
+0030- 36 38 35 68 37 24 35 13 0F 0A 80 49 36 38 41 6C   685h7$5....I68Al
+0040- 37 24 35 13 0F 0A 3E 36 38 4C 70 37 24 35 13 0F   7$5...>68Lp7$5..
+0050- 0A 33 36 38 57 74 37 24 35 13 0F 0A 28 36 38 62   .368Wt7$5...(68b
+0060- 78 37 24 35 13 0F 0A 1D 36 38 6D 7C 37 24 35 13   x7$5....68m|7$5.
+0070- 0F 0A 12 64 68 6C 70 74 78 7C 39 07 05 47 15 28   ...dhlptx|9..G.(
+0080- 36 EC 42 80 61 32 40 0A 05 42 98 36 ED 21 32 36   6.B.a2@..B.6.!26
+0090- 38 94 64 38 60 35 13 0F 0A 81 18 36 38 A0 68 37   8.d8`5.....68.h7
+00A0- 27 35 13 0F 0A 81 0C 36 38 AC 6C 37 27 35 13 0F   '5.....68.l7'5..
+00B0- 0A 81 00 36 38 B8 70 37 27 35 13 0F 0A 80 F4 37   ...68.p7'5.....7
+00C0- 23 64 FE 0A 1A 64 35 DB 80 C4 EC 75 64 37 01 DB   #d...d5....ud7..
+00D0- 80 C4 EC 79 64 37 02 DB 80 C4 EC 7D 04 80 C8 37   ...yd7.....}...7
+00E0- 24 64 FE 0A 24 64 37 03 ED 38 0C DB 80 C4 EC 75   $d..$d7..8.....u
+00F0- 64 37 03 ED 37 03 DB 80 C4 EC 79 64 37 03 ED 38   d7..7.....yd7..8
+0100- 14 DB 80 C4 EC 7D 04 80 9E 38 2F 64 FE 0A 24 64   .....}...8/d..$d
+0110- 37 04 ED 38 18 DB 80 C4 EC 75 64 37 04 ED 38 1C   7..8.....ud7..8.
+0120- DB 80 C4 EC 79 64 37 04 ED 37 04 DB 80 C4 EC 7D   ....yd7..7.....}
+0130- 04 80 74 37 25 64 FE 0A 24 64 38 30 ED 38 24 DB   ..t7%d..$d80.8$.
+0140- 80 C4 EC 75 64 38 30 ED 38 28 DB 80 C4 EC 79 64   ...ud80.8(....yd
+0150- 38 30 ED 38 2C DB 80 C4 EC 7D 04 80 4A 38 4F 64   80.8,....}..J8Od
+0160- FE 0A 23 64 37 05 ED 38 30 DB 80 C4 EC 75 64 37   ..#d7..80....ud7
+0170- 05 ED 38 34 DB 80 C4 EC 79 64 37 05 ED 38 38 DB   ..84....yd7..88.
+0180- 80 C4 EC 7D 04 21 64 38 50 ED 38 3C DB 80 C4 EC   ...}.!d8P.8<....
+0190- 75 64 38 50 ED 37 05 DB 80 C4 EC 79 64 38 50 ED   ud8P.7.....yd8P.
+01A0- 38 44 DB 80 C4 EC 7D 74 6B 36 1C 78 6F 36 1C 7C   8D....}tk6.xo6.|
+01B0- 73 36 1C 32 36 C9 80 C0 32 01 64 68 6C 70 74 78   s6.26...2.dhlptx
+01C0- 7C 05 06 C8 80 C0 0B 02 04 79 35 C9 80 C0 CB 81   |........y5.....
+01D0- E4 CB 80 C4 38 48 1E 38 47 CD 20 37 01 08 80 42   ....8H.8G. 7...B
+01E0- 37 02 08 1C 36 CC 20 DA 81 E4 C1 36 E8 C8 80 A8   7...6. ....6....
+01F0- 3D B4 36 C8 80 A4 3D B4 35 C8 80 A4 3D B4 09 64   =.6...=.5...=..d
+0200- 35 C8 80 A8 3D B4 39 01 7D 3F 91 EC 23 37 01 08   5...=.9.}?..#7..
+0210- 0E 36 C8 80 A4 3D B4 35 C8 80 A4 3D B4 09 72 09   .6...=.5...=..r.
+0220- FF BE 38 47 35 CE 20 02 FF B1 36 C8 80 AC 3D B4   ..8G5. ...6...=.
+0230- 35 C8 80 AC 3D B4 36 C8 80 A4 3D B4 35 C8 80 A4   5...=.6...=.5...
+0240- 3D B4 04 FF 7E 32 64 C9 80 A4 36 C8 80 A4 3D B6   =...~2d...6...=.
+0250- 35 C8 80 A4 3D B4 68 C9 80 A8 36 C8 80 A8 3D B6   5...=.h...6...=.
+0260- 35 C8 80 A8 3D B4 6C C9 80 AC 36 C8 80 AC 3D B6   5...=.l...6...=.
+0270- 35 C8 80 AC 3D B4 78 C9 80 B8 36 C8 80 B8 3D B6   5...=.x...6...=.
+0280- 35 C8 80 B8 3D B4 7C C9 80 BC 36 C8 80 BC 3D B6   5...=.|...6...=.
+0290- 35 C8 80 BC 3D B4 38 47 CD 20 37 01 08 80 42 37   5...=.8G. 7...B7
+02A0- 02 08 1C 36 CC 20 DA 81 E4 C1 36 E8 C8 80 A8 3D   ...6. ....6....=
+02B0- B4 36 C8 80 A4 3D B4 35 C8 80 A4 3D B4 09 64 35   .6...=.5...=..d5
+02C0- C8 80 A8 3D B4 37 01 08 15 36 C8 80 A4 3D B4 39   ...=.7...6...=.9
+02D0- 01 7D 3F 91 EC 23 35 C8 80 A4 3D B4 09 6B 09 FF   .}?..#5...=..k..
+02E0- BE 38 47 35 CE 20 02 FF B1 36 C8 80 AC 3D B4 35   .8G5. ...6...=.5
+02F0- C8 80 AC 3D B4 36 C8 80 A4 3D B4 35 C8 80 A4 3D   ...=.6...=.5...=
+0300- B4 01 70 74 06 07 01 32 8C 00 03 00 5C 00 00 00   ..pt...2....\...
+0310- 81 00 00 00 F0 29 BC A0 14 2C BC 08 01 30 FC A0   .....)...,...0..
+0320- 16 30 BC 2C 04 28 FC 80 14 2E BC 08 01 32 FC A0   .0.,.(.......2..
+0330- 17 32 BC 2C 00 2A FC A0 18 2A BC 68 19 2A BC 68   .2.,.*...*.h.*.h
+0340- 15 EC BF A0 13 2A BC A0 18 E8 BF A0 00 E8 FF A0   .....*..........
+0350- 0D 2A FC E4 19 E8 BF A0 00 E8 FF A0 0C 00 7C 5C   .*............|\
+0360- FF 0F 00 00 36 38 65 64 37 24 35 13 0F 0A 19 36   ....68ed7$5....6
+0370- 38 70 68 37 24 35 13 0F 0A 0E 64 45 68 49 34 C7   8ph7$5....dEhI4.
+0380- 0C 47 28 36 EC 42 80 61 32 40 0A 05 42 98 36 ED   .G(6.B.a2@..B.6.
+0390- 21 32 00 00 4A 5F 4F 55 54 50 55 54 10 01 00 00   !2..J_OUTPUT....
+03A0- 00 5F 49 4E 50 55 54 10 00 00 00 00 5F 48 49 47   ._INPUT....._HIG
+03B0- 48 10 01 00 00 00 5F 4F 4E 10 01 00 00 00 5F 4C   H....._ON....._L
+03C0- 4F 57 10 00 00 00 00 5F 4F 46 46 10 00 00 00 00   OW....._OFF.....
+03D0- 5F 45 4E 41 42 4C 45 10 01 00 00 00 5F 44 49 53   _ENABLE....._DIS
+03E0- 41 42 4C 45 10 00 00 00 00 5F 54 45 53 54 10 7D   ABLE....._TEST.}
+03F0- 01 00 00 53 54 41 52 54 54 4C 43 35 39 34 30 07   ...STARTTLC5940.
+0400- 53 54 4F 50 54 4C 43 35 39 34 30 00 53 45 54 43   STOPTLC5940.SETC
+0410- 48 56 41 4C 55 45 04 55 50 44 41 54 45 53 43 52   HVALUE.UPDATESCR
+0420- 45 45 4E 00                                       EEN.
+**************************************
+
+  TLC5940 Driver Ver. 00.6
+
+  Timothy D. Swieter, E.I.
+  www.brilldea.com
+
+  Copyright (c) 2008 Timothy D. Swieter, E.I.
+  See end of file for terms of use. 
+
+  Updated: May 14, 2008
+
+Description:
+This program sends grey scale data to 3 TI TLC5940
+LED control chips wired in series.  Multiple cogs
+can be launched with this program.
+
+This program launches a cog, configures the I/O
+and then clocks out data out to the chips when flagged to do so.
+This program only uses the upper 8 bits of the 12 bits
+available for each channel.  The data is loaded into a
+buffer.  There is a two buffer system.  Data is loaded
+into the offscreen buffer.  When ready the offscreen buffer
+is copied to the onscreen buffer.  This program runs at
+about a 40+frames/second.
+
+reference:
+      tlc5940.pdf (Datasheet for chip)
+      Parallax Forums (discussion regarding TLC5940)
+
+To Do:
+      add dot correction capability
+      convert serial shifting routine to ASM
+
+Revision Notes:
+ 0.4 Initial release
+ --- Update object to include MIT License
+     Made the document prettier and added comments
+ 0.5
+ 0.6 Changed variables and code so that up to 6 LED Painters
+     can be connected in a series
+
+**************************************
+
+Object "Brilldea-TLC5940-Driver-Ver006" Interface:
+
+PUB  StartTLC5940(_sclk, _sin, _xlat, _gsclk, _blank, _vprg, _dcprog) : okay
+PUB  StopTLC5940
+PUB  SetChValue(_ch, _red, _grn, _blu)
+PUB  UpdateScreen
+
+Program:  228 Longs
+Variable: 196 Longs
+
+____________________________________________________________________________
+PUB  StartTLC5940(_sclk, _sin, _xlat, _gsclk, _blank, _vprg, _dcprog) : okay
+
+ Start TLC5940 driver - setup I/O pins, initiate variables, starts a cog
+ returns cog ID (1-8) if good or 0 if no good
+
+________________
+PUB  StopTLC5940
+
+ Stops a cog running the TLC5940 driver (only allows one cog)
+
+______________________________________
+PUB  SetChValue(_ch, _red, _grn, _blu)
+
+ Set an RGB value for a specific channel - 8 bit for each color
+
+_________________
+PUB  UpdateScreen
+
+ Flags for a screen update 
+ This routine must be called for the data to be sent
+ The main code that runs in another cog
+ An update is sent of grey scale data in the OnScreenBuffer
+Initializes the I/O based on parameters
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

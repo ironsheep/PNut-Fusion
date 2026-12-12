@@ -89,6 +89,27 @@ func TestParseReadsEveryField(t *testing.T) {
 	}
 }
 
+// TestParseReadsCorrects reads corrects= in either order with the other
+// attributes, keeps its entries in the order written, and leaves it out of the
+// run's ID, so a correction never renames a golden.
+func TestParseReadsCorrects(t *testing.T) {
+	m, err := Parse("m", strings.NewReader("case a\n\tfile top.spin\n\tfile sub/top.spin\n"+
+		"\trun corrects=27,2 top.spin listing\n\trun no-golden=27 corrects=27 dir=sub top.spin quiet\n\trun top.spin quiet\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	runs := m.Cases[0].Runs
+	if !reflect.DeepEqual(runs[0].Corrects, []int{27, 2}) || !runs[0].Corrected() || runs[0].ID() != "top.spin listing" {
+		t.Errorf("run 1: corrects %v, ID %q", runs[0].Corrects, runs[0].ID())
+	}
+	if !reflect.DeepEqual(runs[1].Corrects, []int{27}) || runs[1].NoGolden != 27 || runs[1].ID() != "dir=sub top.spin quiet" {
+		t.Errorf("run 2: %+v, ID %q", runs[1], runs[1].ID())
+	}
+	if runs[2].Corrected() || runs[2].Corrects != nil {
+		t.Errorf("run 3 carries no corrects=, got %v", runs[2].Corrects)
+	}
+}
+
 func TestRunIDReadsBackAsTheRun(t *testing.T) {
 	m, err := Parse("good", strings.NewReader(goodManifest))
 	if err != nil {
@@ -143,6 +164,12 @@ func TestParseRejects(t *testing.T) {
 		{"ledger entry negative", top + "\trun no-golden=-3 top.spin\n", "not a ledger entry number"},
 		{"ledger entry not a number", top + "\trun no-golden=six top.spin\n", "not a ledger entry number"},
 		{"no top", top + "\trun no-golden=4\n", "names no top and no raw:"},
+		{"corrects entry 0", top + "\trun corrects=0 top.spin\n", `"0" is not a ledger entry number`},
+		{"corrects entry with a sign", top + "\trun corrects=+3 top.spin\n", `"+3" is not a ledger entry number`},
+		{"corrects empty", top + "\trun corrects= top.spin\n", `"" is not a ledger entry number`},
+		{"corrects trailing comma", top + "\trun corrects=2, top.spin\n", `"" is not a ledger entry number`},
+		{"corrects entry twice", top + "\trun corrects=2,27,2 top.spin\n", "entry 2 is named twice"},
+		{"corrects twice", top + "\trun corrects=2 corrects=3 top.spin\n", "run names corrects= twice"},
 		{"run twice", top + "\trun top.spin quiet\n\trun top.spin quiet\n", "repeats the run of line 3"},
 		{"raw absolute output", top + "\trun raw: -q -o /tmp/claude-1000/out.bin top.spin\n", "a host path"},
 		{"raw attached output", top + "\trun raw: -q -o/tmp/claude-1000/out.bin top.spin\n", "a host path"},

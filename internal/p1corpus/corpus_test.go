@@ -104,8 +104,11 @@ func TestCommittedAreaMutations(t *testing.T) {
 			rewriteManifest(t, dir, "no-golden=6 ", "no-golden=37 ")
 		}, "entry 37 of OPENSPIN-DEFECTS.md names no case with no golden"},
 		{"ledger entry the ledger lacks", func(t *testing.T, dir string) {
-			rewriteManifest(t, dir, "no-golden=6 ", "no-golden=47 ")
-		}, "entry 47 is not in OPENSPIN-DEFECTS.md"},
+			rewriteManifest(t, dir, "no-golden=6 ", "no-golden=999 ")
+		}, "entry 999 is not in OPENSPIN-DEFECTS.md"},
+		{"a correction of an ORIGINAL entry", func(t *testing.T, dir string) {
+			rewriteManifest(t, dir, "no-golden=6 corrects=6 ", "corrects=42 ")
+		}, "entry 42 of OPENSPIN-DEFECTS.md is of class \"ORIGINAL\", which keeps its goldens"},
 		{"ledger removed", func(t *testing.T, dir string) {
 			removeAll(t, filepath.Join(filepath.Dir(dir), LedgerName))
 		}, LedgerName},

@@ -1,0 +1,6 @@
+Compiling...
+top.spin
+top.spin(8:7) : error : Constant exceeds 32 bits
+Line:
+  g = 4294967296
+Offending Item: 4294967296

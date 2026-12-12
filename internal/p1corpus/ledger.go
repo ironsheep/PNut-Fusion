@@ -8,22 +8,39 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
 
 // LedgerName is the name of the defect ledger, the table of OpenSpin's
-// defects that a no-golden marker points into. It is committed beside the
-// area directories, as testdata/p1/OPENSPIN-DEFECTS.md.
+// defects that a no-golden marker and a corrects= list point into. It is
+// committed beside the area directories, as testdata/p1/OPENSPIN-DEFECTS.md.
 const LedgerName = "OPENSPIN-DEFECTS.md"
 
-// Ledger is the defect table of the ledger file: which entries it holds and
-// which of them name at least one case in their "Legs with no golden" column.
-// The ledger is the one place that set is written down; no code carries it.
+// Ledger is the defect table of the ledger file: which entries it holds, the
+// class of each, and which of them name at least one case in their "Legs
+// with no golden" column. The ledger is the one place those are written down;
+// no code carries them.
 type Ledger struct {
-	Name    string       // the file it was read from, for messages
-	entries map[int]bool // entry number -> its column names a case
+	Name    string            // the file it was read from, for messages
+	entries map[int]ledgerRow // entry number -> its row
 }
+
+// ledgerRow is what the ledger's table says of one entry.
+type ledgerRow struct {
+	class     string // the class cell, as written
+	namesCase bool   // the "Legs with no golden" cell names a case
+}
+
+// correctableClasses are the words of a class cell that make an entry one a
+// run may correct: a defect, undefined or implementation-defined behaviour,
+// or a defect found after the corpus was closed. ORIGINAL and exempt entries
+// keep their goldens.
+var correctableClasses = []string{"DEFECT", "UB", "NEW", "implementation-defined"}
+
+// reClassWord splits a class cell into its words.
+var reClassWord = regexp.MustCompile(`[A-Za-z][A-Za-z-]*`)
 
 // A case in the column is a code span written AREA/case, such as
 // `UNUSED/um_string_call`. A span without a slash (`quiet unused`) is a run,
@@ -42,7 +59,7 @@ func ReadLedger(name string) (*Ledger, error) {
 	if err != nil {
 		return nil, fmt.Errorf("the defect ledger %s: %w", name, err)
 	}
-	l := &Ledger{Name: name, entries: map[int]bool{}}
+	l := &Ledger{Name: name, entries: map[int]ledgerRow{}}
 	var errs []error
 	sc := bufio.NewScanner(bytes.NewReader(data))
 	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
@@ -64,7 +81,7 @@ func ReadLedger(name string) (*Ledger, error) {
 			if _, dup := l.entries[n]; dup {
 				errs = append(errs, fmt.Errorf("%s:%d: entry %d appears twice", name, line, n))
 			}
-			l.entries[n] = reLedgerCase.MatchString(cells[ledgerColumns-1])
+			l.entries[n] = ledgerRow{class: cells[2], namesCase: reLedgerCase.MatchString(cells[ledgerColumns-1])}
 		}
 	}
 	if err := sc.Err(); err != nil {
@@ -101,34 +118,67 @@ func (l *Ledger) Has(n int) bool {
 
 // NamesCase reports whether entry n names at least one case in its "Legs with
 // no golden" column.
-func (l *Ledger) NamesCase(n int) bool { return l.entries[n] }
+func (l *Ledger) NamesCase(n int) bool { return l.entries[n].namesCase }
 
-// Check requires every no-golden marker of m to name an entry the ledger holds,
-// and that entry's column to name at least one case. It reports every marker
-// that does not, each prefixed with the manifest's name and the marker's line.
+// Correctable reports whether entry n is of a class a run may correct: its
+// class cell names DEFECT, UB, NEW or implementation-defined. An ORIGINAL or
+// exempt entry is not.
+func (l *Ledger) Correctable(n int) bool {
+	row, ok := l.entries[n]
+	if !ok {
+		return false
+	}
+	for _, word := range reClassWord.FindAllString(row.class, -1) {
+		if slices.Contains(correctableClasses, word) {
+			return true
+		}
+	}
+	return false
+}
+
+// Check requires every no-golden marker of m to name an entry the ledger
+// holds, whose column names at least one case, and every entry of a
+// corrects= list to be one the ledger holds and a run may correct
+// (Correctable). A run that carries both names its no-golden entry among the
+// entries it corrects. It reports every marker that does not, each prefixed
+// with the manifest's name and the marker's line.
 func (m *Manifest) Check(l *Ledger) error {
 	var errs []error
+	ledger := filepath.Base(l.Name)
 	for _, c := range m.Cases {
 		for _, r := range c.Runs {
+			fail := func(format string, args ...any) {
+				errs = append(errs, fmt.Errorf("%s:%d: case %s: %s", m.Name, r.Line, c.Name, fmt.Sprintf(format, args...)))
+			}
 			switch {
 			case r.NoGolden == 0:
 			case !l.Has(r.NoGolden):
-				errs = append(errs, fmt.Errorf("%s:%d: case %s: run no-golden=%d: entry %d is not in %s",
-					m.Name, r.Line, c.Name, r.NoGolden, r.NoGolden, filepath.Base(l.Name)))
+				fail("run no-golden=%d: entry %d is not in %s", r.NoGolden, r.NoGolden, ledger)
 			case !l.NamesCase(r.NoGolden):
-				errs = append(errs, fmt.Errorf("%s:%d: case %s: run no-golden=%d: entry %d of %s names no case with no golden",
-					m.Name, r.Line, c.Name, r.NoGolden, r.NoGolden, filepath.Base(l.Name)))
+				fail("run no-golden=%d: entry %d of %s names no case with no golden", r.NoGolden, r.NoGolden, ledger)
+			}
+			for _, n := range r.Corrects {
+				switch {
+				case !l.Has(n):
+					fail("run corrects=%d: entry %d is not in %s", n, n, ledger)
+				case !l.Correctable(n):
+					fail("run corrects=%d: entry %d of %s is of class %q, which keeps its goldens", n, n, ledger, l.entries[n].class)
+				}
+			}
+			if r.NoGolden != 0 && r.Corrected() && !slices.Contains(r.Corrects, r.NoGolden) {
+				fail("run no-golden=%d carries corrects= without entry %d", r.NoGolden, r.NoGolden)
 			}
 		}
 	}
 	return errors.Join(errs...)
 }
 
-// hasNoGolden reports whether any run of m carries a no-golden marker.
-func (m *Manifest) hasNoGolden() bool {
+// needsLedger reports whether any run of m names an entry of the ledger: a
+// no-golden marker or a corrects= list.
+func (m *Manifest) needsLedger() bool {
 	for _, c := range m.Cases {
 		for _, r := range c.Runs {
-			if r.NoGolden != 0 {
+			if r.NoGolden != 0 || r.Corrected() {
 				return true
 			}
 		}

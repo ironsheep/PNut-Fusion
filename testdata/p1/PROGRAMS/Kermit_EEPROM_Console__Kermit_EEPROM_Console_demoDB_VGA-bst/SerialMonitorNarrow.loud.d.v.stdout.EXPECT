@@ -1,0 +1,77 @@
+Compiling...
+SerialMonitorNarrow.spin
+Done.
+Program size is 88 bytes
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: RX_BUF_SIZEP2
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: RX_BUF_SIZE
+TYPE: 43   VALUE: 0000007F (00000000)   NAME: RX_BUF_REMAINDER_MASK
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: COGRUN
+TYPE: 53   VALUE: 00000202 (00000005)   NAME: RUN
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: PRX_HEAD
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PRX_TAIL
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PCURRENTRXUNUSED
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: PMINRXUNUSED
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: RXHEADTAILCOMBO
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: SERIALMONITORSTACKLOCAL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PINDICIESADDRESS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PREPORTADDRESS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: COGNUMBER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PINDICIESADDRESS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PREPORTADDRESS
+
+Distilled longs: 0
+
+OBJ bytes: 144
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 8C 00 48 00 48 00 03 00 0C 00 00 00 16 00 00 00   ..H.H...........
+0010- 64 68 39 02 02 57 15 28 61 32 64 41 64 37 00 EC   dh9..W.(a2dAd7..
+0020- 45 68 38 0C EC 49 68 37 03 EC 4D 37 06 4C C1 40   Eh8..Ih7..M7.L.@
+0030- C0 51 37 06 53 A0 53 37 00 EC A0 ED 37 26 E8 ED   .Q7.S.S7....7&..
+0040- 48 C1 4C C0 48 C0 E5 4C C1 04 64 32 FA 52 58 5F   H.L.H..L..d2.RX_
+0050- 42 55 46 5F 53 49 5A 45 50 32 10 07 00 00 00 52   BUF_SIZEP2.....R
+0060- 58 5F 42 55 46 5F 53 49 5A 45 10 80 00 00 00 52   X_BUF_SIZE.....R
+0070- 58 5F 42 55 46 5F 52 45 4D 41 49 4E 44 45 52 5F   X_BUF_REMAINDER_
+0080- 4D 41 53 4B 10 7F 00 00 00 43 4F 47 52 55 4E 02   MASK.....COGRUN.
+
+Ÿ
+‘ to see how full rx        buffer  of full duplex serial is  getting  ‘
+| this version expects head and tail indicies to be words, not longs   ‘
+| hard coded for 128 byte receive buffer                               ‘
+‘ Author: Eric Ratliff                                                 ‘
+‘ Copyright (c) 2008, 2009 Eric Ratliff                                ‘
+‘ See end of file for terms of use.                                    ‘
+œ
+
+Kermit EEPROM SerialMonitorNarrow.spin,
+2008.11.27 by Eric Ratliff, to see how full rx and tx buffers of full duplex serial are getting
+2009.5.31 Eric Ratliff, modified for word indicies instead of long indicies
+
+Object "SerialMonitorNarrow" Interface:
+
+PUB  CogRun(pIndiciesAddress, pReportAddress) : CogNumber
+
+Program:  18 Longs
+Variable: 35 Longs
+
+_________________________________________________________
+PUB  CogRun(pIndiciesAddress, pReportAddress) : CogNumber
+
+ continuously monitor remaining space in buffer, post results: current, minimum
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

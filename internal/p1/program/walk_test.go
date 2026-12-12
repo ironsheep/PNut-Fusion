@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -282,6 +283,8 @@ var walkErrors = []struct {
 	{dir: "EXCEPT-tests/self_include"},
 	{dir: "EXCEPT-tests/runtime_limit"},
 	{dir: "EXCEPT-tests/obj_gt64k_control"},
+	{dir: "CLI-tests/own_size_over_64k_truncated"},
+	{dir: "CLI-tests/big_eeprom_no_distill", golden: "top.M=262144.errout.GOLD", eeprom: 262144},
 	{dir: "EXCEPT-tests/dat_file_missing"},
 	{dir: "EXCEPT-tests/dat_file_too_big", zeros: map[string]int{"big.bin": 0x20001}},
 	{dir: "EXCEPT-tests/var_total_overflow"},
@@ -308,8 +311,73 @@ var walkErrors = []struct {
 	{dir: "CLI-tests/include_path", golden: "top.I=lib2.errout.GOLD", includes: []string{"lib2"}},
 }
 
-// Each error golden of walkErrors is the error the compile ends with, byte
-// for byte: its message, and its line and column where it has them.
+// The runtime memory limit is the EEPROM's size, and never more than the
+// 16-bit words of an image's header and tables can address (ledger entry 8):
+// an -M above 64 KiB holds an object to 64 KiB, unless the compile writes the
+// bytes of its DAT blocks alone, which have no tables.
+func TestRuntimeLimit(t *testing.T) {
+	for _, tc := range []struct {
+		eeprom  int
+		datOnly bool
+		want    uint32
+	}{
+		{32768, false, 32768},
+		{65535, false, 65535},
+		{65536, false, 65536},
+		{65537, false, 65536},
+		{262144, false, 65536},
+		{262144, true, 262144},
+		{32768, true, 32768},
+	} {
+		if got := runtimeLimit(tc.eeprom, tc.datOnly); got != tc.want {
+			t.Errorf("runtimeLimit(%d, %v) = %d, want %d", tc.eeprom, tc.datOnly, got, tc.want)
+		}
+	}
+}
+
+// An object image of 64 KiB or more is kept whole, not distilled over offsets
+// cut to 16 bits, and no image is written: with -M of 256 KiB, a program of
+// 70,012 bytes, its variables and its stack are 1,139 longs over the 64 KiB
+// limit, and a compile of the same file's DAT blocks alone, of 120,000 bytes,
+// fits the EEPROM.
+func TestImageOf64KiBIsRefused(t *testing.T) {
+	dir := filepath.Join(corpus, "DAT-PASM-tests", "dat_array_wrap")
+	res, err := compileIn(dir, "top.spin", Config{EepromSize: 262144})
+	if err == nil {
+		t.Fatalf("compiled an image of %d bytes", len(res.Image))
+	}
+	if want := "top.spin : error : " + msgRuntimeLimit(1139) + "\n"; openSpinText(err) != want {
+		t.Errorf("error %q, want %q", openSpinText(err), want)
+	}
+	dir = filepath.Join(corpus, "CLI-tests", "datonly_big")
+	res, err = compileIn(dir, "top.spin", Config{EepromSize: 262144, DatOnly: true})
+	if err != nil {
+		t.Fatalf("DAT blocks alone: %s", openSpinText(err))
+	}
+	want := readGolden(t, "CLI-tests", "datonly_big", "top.c.M=262144.dat.GOLD")
+	if !bytes.Equal(res.Image, want) {
+		t.Errorf("DAT blocks alone: %d bytes, not the golden's %d", len(res.Image), len(want))
+	}
+}
+
+// A child whose program is 32 KiB or more links as a smaller one does: its
+// size word is read unsigned (ledger entry 9), and the image is the one its
+// expected file holds, the control's with the child's 10,000 more DAT bytes.
+func TestChildOf32KiBOrMoreLinks(t *testing.T) {
+	dir := filepath.Join(corpus, "EXCEPT-tests", "child_psize_over_32k")
+	res, err := compileIn(dir, "top.spin", Config{EepromSize: 65536})
+	if err != nil {
+		t.Fatal(openSpinText(err))
+	}
+	want := readGolden(t, "EXCEPT-tests", "child_psize_over_32k", "top.M=65536.binary"+p1corpus.ExpectSuffix)
+	if !bytes.Equal(res.Image, want) {
+		t.Errorf("image of %d bytes is not the expected %d", len(res.Image), len(want))
+	}
+}
+
+// Each error golden of walkErrors, or the expected file of a corrected run, is
+// the error the compile ends with, byte for byte: its message, and its line
+// and column where it has them.
 func TestWalkErrorGoldens(t *testing.T) {
 	for _, tc := range walkErrors {
 		t.Run(tc.dir, func(t *testing.T) {
@@ -328,7 +396,12 @@ func TestWalkErrorGoldens(t *testing.T) {
 				dir = staged
 			}
 			_, err := compileIn(dir, top, Config{EepromSize: tc.eeprom, Includes: tc.includes, DatOnly: tc.datOnly})
-			want := string(readGolden(t, filepath.FromSlash(tc.dir), golden))
+			path, _ := p1corpus.Expected(filepath.Join(corpus, filepath.FromSlash(tc.dir), golden))
+			b, rerr := os.ReadFile(path)
+			if rerr != nil {
+				t.Fatal(rerr)
+			}
+			want := string(b)
 			if err == nil {
 				t.Fatalf("compiled; want %q", want)
 			}

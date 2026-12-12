@@ -1,0 +1,4 @@
+top.spin(10:19) : error : Limit of 8 nested blocks exceeded
+Line:
+                  repeat
+Offending Item: repeat

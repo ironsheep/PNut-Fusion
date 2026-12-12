@@ -12,10 +12,16 @@
 //   - Any other argument is the file to compile. There is one.
 //   - Any mistake ends the run in the usage text, exit 1: an unknown letter,
 //     -h, a lone "-", a value missing at the end, a second file, no file, an
-//     -M above MaxEepromSize, and a -D after -p.
+//     -M outside 0 to MaxEepromSize, and a -D after -p.
 //   - -t, -f and -s imply -q.
 //   - The defines are read by a second pass over the arguments that looks at
 //     -D alone (Defines), after the banner is printed.
+//
+// Two of OpenSpin's readings are not kept. An -M value beyond 32 bits is a
+// usage error, where OpenSpin's sscanf overflows (ledger entry 33). The
+// second pass passes over the value of each option that takes one, as the
+// first does, so "-o -D" names the output -D; OpenSpin reads that -D again as
+// a define with no value (ledger entry 36).
 //
 // The object cache options of the unified command line are accepted too, as
 // whole words: -C, --cache, --cache-clear, --cache-verify and --cache-dir.
@@ -153,9 +159,11 @@ func Parse(args []string) (Config, error) {
 			case 'I', 'L':
 				cfg.Includes = append(cfg.Includes, value)
 			case 'M':
-				cfg.EepromSize = scanDecimal(value, cfg.EepromSize)
-				if cfg.EepromSize > MaxEepromSize {
-					return Config{}, ErrUsage
+				if size, ok := scanDecimal(value); ok {
+					if size < 0 || size > MaxEepromSize {
+						return Config{}, ErrUsage
+					}
+					cfg.EepromSize = uint32(size)
 				}
 			case 'o':
 				cfg.Output, outputGiven = value, true
@@ -268,13 +276,12 @@ func (c *Cache) take(args []string, i *int) bool {
 	return true
 }
 
-// scanDecimal is the size the driver holds after reading s with sscanf's %d
-// into an unsigned 32-bit size that held size: blanks, an optional sign and
-// decimal digits, anything after them ignored. A value with no digits leaves
-// size as it was. The number is read as a C long of 64 bits, saturating as
-// strtol does, and kept to its low 32 bits, so a negative value is a size
-// above MaxEepromSize.
-func scanDecimal(s string, size uint32) uint32 {
+// scanDecimal reads s as sscanf's %d reads it: blanks, an optional sign and
+// decimal digits, anything after them ignored. It returns the number, which
+// saturates at the limits of an int64, and false when s has no digits, which
+// leaves the size as it was. OpenSpin stores the number in an unsigned 32-bit
+// size, so a number beyond 32 bits keeps its low bits alone.
+func scanDecimal(s string) (int64, bool) {
 	s = strings.TrimLeft(s, " \t\n\v\f\r")
 	negative := strings.HasPrefix(s, "-")
 	if negative || strings.HasPrefix(s, "+") {
@@ -285,7 +292,7 @@ func scanDecimal(s string, size uint32) uint32 {
 		end++
 	}
 	if end == 0 {
-		return size
+		return 0, false
 	}
 	var n uint64
 	saturated := false
@@ -297,18 +304,15 @@ func scanDecimal(s string, size uint32) uint32 {
 		}
 		n = n*10 + d
 	}
-	var v int64
 	switch {
 	case negative && (saturated || n > 1<<63):
-		v = math.MinInt64
+		return math.MinInt64, true
 	case negative:
-		v = -int64(n)
+		return -int64(n), true
 	case saturated || n > math.MaxInt64:
-		v = math.MaxInt64
-	default:
-		v = int64(n)
+		return math.MaxInt64, true
 	}
-	return uint32(v)
+	return int64(n), true
 }
 
 // Define is a symbol -D defines, with its value.
@@ -317,10 +321,10 @@ type Define struct {
 }
 
 // Defines reads args a second time, as the driver does once the banner is
-// out, looking at -D alone: every other argument is passed over on its own,
-// so a word an earlier option took as its value ("-o -DX") is read again
-// here. Each symbol has the value "1", or none under the alternative rules.
-// A -D at the end with no value is ErrUsage.
+// out, for the -D options. It passes over the value of every option that takes
+// one as Parse does, so a word an earlier option took as its value ("-o -DX")
+// is that option's value and not a define. Each symbol has the value "1", or
+// none under the alternative rules. A -D at the end with no value is ErrUsage.
 func Defines(args []string, alt bool) ([]Define, error) {
 	value := "1"
 	if alt {
@@ -328,14 +332,24 @@ func Defines(args []string, alt bool) ([]Define, error) {
 	}
 	var defines []Define
 	for i := 0; i < len(args); i++ {
-		if a := args[i]; len(a) < 2 || a[0] != '-' || a[1] != 'D' {
+		var c Cache
+		if c.take(args, &i) {
 			continue
 		}
-		name, ok := valueOf(args, &i)
-		if !ok {
-			return nil, ErrUsage
+		a := args[i]
+		if len(a) < 2 || a[0] != '-' {
+			continue
 		}
-		defines = append(defines, Define{Name: name, Value: value})
+		switch a[1] {
+		case 'I', 'L', 'M', 'o':
+			valueOf(args, &i)
+		case 'D':
+			name, ok := valueOf(args, &i)
+			if !ok {
+				return nil, ErrUsage
+			}
+			defines = append(defines, Define{Name: name, Value: value})
+		}
 	}
 	return defines, nil
 }

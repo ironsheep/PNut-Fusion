@@ -31,6 +31,21 @@ const (
 	stackHeader = 0x10
 )
 
+// runtimeLimit is the most bytes an object, its variables and its stack may
+// take at run time, for an EEPROM of eeprom bytes: the EEPROM, and, for an
+// object whose image is written with its header and tables, never more than
+// their 16-bit words can address. OpenSpin holds an object to the EEPROM
+// alone, so with an -M above 64 KiB it writes an image whose header and
+// tables keep only the low 16 bits of its sizes and offsets (ledger entry 8).
+// A compile of DAT blocks alone writes their bytes and no table, so it is
+// held to the EEPROM alone.
+func runtimeLimit(eeprom int, datOnly bool) uint32 {
+	if datOnly {
+		return uint32(eeprom)
+	}
+	return uint32(min(eeprom, compile.OffsetLimit))
+}
+
 // loaded is a loaded and preprocessed object file.
 type loaded struct {
 	// name is the file's name as OpenSpin names it, and path the path the
@@ -99,9 +114,6 @@ type target struct {
 	// the walk is compiling: 0 for the top's.
 	level int
 	heap  heap
-	// docArray is the array every object's documentation is written into, when
-	// the compile builds any.
-	docArray []byte
 	// listFlag is the error flag the objects' listings share, which stays raised
 	// once a listing refuses a line.
 	listFlag listing.Flag
@@ -121,9 +133,6 @@ func newTarget(cfg Config) *target {
 		roots: source.Roots{Order: source.OpenSpin, Includes: cfg.Includes},
 		opens: &source.OpenLog{Max: source.MaxOpens, Before: cfg.OpensBefore},
 		state: preproc.State{Defs: cfg.Defines},
-	}
-	if cfg.Doc && !cfg.DatOnly {
-		t.docArray = make([]byte, listing.Limit)
 	}
 	if cfg.Continue != nil {
 		t.state = *cfg.Continue
@@ -372,7 +381,7 @@ func (u *unit) begin(src *loaded) error {
 		Image:   compile.NewImage(max(t.cfg.EepromSize, objLimit), lines),
 		Doc:     src.doc,
 		LineOf:  src.lineOf,
-		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top), DocArray: t.docArray},
+		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top)},
 	}
 	if t.cfg.Keep != nil {
 		o.Keep = t.cfg.Keep(src.key, src.name)
@@ -473,7 +482,7 @@ func (u *unit) Finish() (*Object, int, error) {
 	}
 	if !t.cfg.SkipSizeCheck {
 		need := uint32(stackHeader + len(o.File.Program) + o.File.VarSize + int(o.Clock.StackRequirement)<<2)
-		if size := uint32(t.cfg.EepromSize); need > size {
+		if size := runtimeLimit(t.cfg.EepromSize, t.cfg.DatOnly); need > size {
 			return nil, 0, &Error{File: name, Msg: msgRuntimeLimit((need - size) >> 2)}
 		}
 	}

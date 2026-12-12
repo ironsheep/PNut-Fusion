@@ -1,0 +1,125 @@
+Compiling...
+RC4.spin
+Done.
+Program size is 372 bytes
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: CRYPTOGRAPHY
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: RC4_RETURN
+TYPE: 45   VALUE: 000000FF (00000000)   NAME: HE
+TYPE: 45   VALUE: 000001FE (00000000)   NAME: RB
+TYPE: 45   VALUE: 000002FD (00000000)   NAME: HP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: EXPRESSION
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PASSWORD
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: Z
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: PS
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: ES
+
+Distilled longs: 0
+
+OBJ bytes: 374
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- FC 03 64 01 64 01 02 00 08 00 18 00 64 16 CD 20   ..d.d.......d.. 
+0010- 68 16 7D CC 20 35 FC 7C 35 FC F2 0A 04 87 80 FB   h.}. 5.|5.......
+0020- 33 7C 37 27 FA 0A 04 87 81 32 33 35 6D 6C 6C 99   3|7'.....235mll.
+0030- 81 FE 35 37 27 6E 02 75 35 6D CC 20 08 0E 66 AE   ..57'n.u5m. ..f.
+0040- 80 6C 9A 00 80 6E AE 99 80 FF 09 72 35 6D 7C 08   .l...n.....r5m|.
+0050- 0A 6A AE 80 6E AE 99 82 FD 09 76 35 6D 35 71 35   .j..n.....v5m5q5
+0060- 75 35 6D 70 6C 98 81 FE EC 6C 7C 6C 7C F6 F4 ED   u5mpl....l|l|...
+0070- 98 82 FD EC 71 37 07 70 37 07 F6 F4 72 4D 6C 98   ....q7.p7...rMl.
+0080- 81 FE 79 70 98 81 FE 6C 99 81 FE 78 70 99 81 FE   ..yp...l...xp...
+0090- 35 37 27 6E 02 4D 35 6D 35 71 35 75 35 6D 70 36   57'n.M5m5q5u5mp6
+00A0- EC 71 37 07 70 37 07 F6 F4 72 4D 74 70 98 81 FE   .q7.p7...rMtp...
+00B0- EC 75 37 07 74 37 07 F6 F4 76 4D 70 98 81 FE 79   .u7.t7...vMp...y
+00C0- 74 98 81 FE 70 99 81 FE 78 74 99 81 FE 70 98 81   t...p...xt...p..
+00D0- FE 74 98 81 FE EC 79 37 07 78 37 07 F6 F4 7A 4D   .t....y7.x7...zM
+00E0- 78 98 81 FE 79 6C 98 00 78 EB 6C 99 00 35 CC 20   x...yl..x.l..5. 
+00F0- 36 ED 6E 02 FF A8 35 CC 20 99 00 8B 00 61 32 45   6.n...5. ....a2E
+0100- 72 72 6F 72 3A 20 45 78 70 72 65 73 73 69 6F 6E   rror: Expression
+0110- 20 61 6E 64 20 50 61 73 73 77 6F 72 64 20 6D 75    and Password mu
+0120- 73 74 20 68 61 76 65 20 61 20 6C 65 6E 67 68 74   st have a lenght
+0130- 20 3E 20 30 0D 00 45 72 72 6F 72 3A 20 50 61 73    > 0..Error: Pas
+0140- 73 77 6F 72 64 20 63 61 6E 20 6E 6F 74 20 65 78   sword can not ex
+0150- 63 65 65 64 20 32 35 35 20 63 68 61 72 61 63 74   ceed 255 charact
+0160- 65 72 73 0D 00 00 00 00 86 43 52 59 50 54 4F 47   ers......CRYPTOG
+0170- 52 41 50 48 59 02                                 RAPHY.
+
+                **************************************************
+                          RC4 V1.0       Alleged RC4 
+                **************************************************
+                   coded by Jason Wood jtw.programmer@gmail.com        
+                ************************************************** 
+
+                  Ÿ
+                  ‘ Copyright (c) 2008 Jason T Wood          ‘               
+                  ‘     See end of file for terms of use.    ‘               
+                  œ
+                         
+
+Object "RC4" Interface:
+
+PUB  Cryptography(Expression, Password) : stringptr
+
+Program:  89 Longs
+Variable: 255 Longs
+
+___________________________________________________
+PUB  Cryptography(Expression, Password) : stringptr
+
+
+  Accepts an Expression that is either encrypted or plain text as well as
+  a password to either encrypt or decrypt the Expression. Obviously if the
+  Expression is plain text it will get encrypted an if it's already been
+  encrypted then it will get decrypted. You can not send a password > 255
+  bytes or the function will fail but you can increase the Expression's
+  size if you feel the need.
+
+  Often if you try and print the encrypted output to a terminal it will not
+  print correctly. This is do to the crazy characters that get returned
+  in the encrypted state. 
+  
+CON
+
+  _CLKMODE = XTAL1 + PLL16X
+  _XINFREQ = 5_000_000
+
+OBJ
+                         
+  BS2 : "BS2_Functions"
+  RC4 : "RC4"
+
+PUB go | RC4_Value[255] 
+
+  BS2.start (31, 30, 4800, 1)           ' Initialize BS2 Object, Rx and Tx pins for DEBUG
+  BS2.Debug_Str ( String(13) )
+    
+  RC4_Value := RC4.Cryptography(string("Expression"), string("Password"))
+  BS2.Debug_Str ( String("Encoded: ") )  
+  BS2.Debug_Str ( RC4_Value )
+  BS2.Debug_Str ( string(13) )  
+
+  RC4_Value := RC4.Cryptography(RC4_Value, string("Password"))
+  BS2.Debug_Str ( String("Decoded: ") )
+  BS2.Debug_Str ( RC4_Value )
+  BS2.Debug_Str ( string(13) )
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

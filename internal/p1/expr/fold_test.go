@@ -64,8 +64,8 @@ func TestShiftsBeyondWord(t *testing.T) {
 	}
 }
 
-// A float out of the range of an int32 converts to the end of the range
-// nearest it, and NaN to 0, the same on every host (ledger entry 28).
+// TRUNC of a float beyond the range of an int32 is refused, as Parallax's
+// compiler refuses it (ledger entry 28); NaN gives 0.
 func TestFloatToInt(t *testing.T) {
 	bits := math.Float32frombits
 	for _, tc := range []struct {
@@ -80,24 +80,62 @@ func TestFloatToInt(t *testing.T) {
 		{-1.9, -1},
 		{3000, 3000},
 		{-3000, -3000},
-		{bits(0x4EFFFFFF), 2147483520}, // the largest float32 below 2**31
-		{bits(0x4F000000), math.MaxInt32},
-		{3.0e9, math.MaxInt32},
-		{1.0e20, math.MaxInt32},
-		{bits(0x7F7FFFFF), math.MaxInt32},
-		{bits(0x7F800000), math.MaxInt32}, // +Inf
+		{bits(0x4EFFFFFF), 2147483520},    // the largest float32 below 2**31
 		{bits(0xCF000000), math.MinInt32}, // -2**31
-		{-3.0e9, math.MinInt32},
-		{-1.0e20, math.MinInt32},
-		{bits(0xFF7FFFFF), math.MinInt32},
-		{bits(0xFF800000), math.MinInt32}, // -Inf
-		{bits(0x7FC00000), 0},             // NaN
+		{bits(0xCEFFFFFF), -2147483520},
+		{bits(0x7FC00000), 0}, // NaN
 		{bits(0xFFC00000), 0},
 		{bits(0x7F800001), 0}, // a NaN with a payload
 		{bits(0xFFFFFFFF), 0},
 	} {
-		if got := floatToInt(tc.in); got != tc.want {
-			t.Errorf("floatToInt(%#08x) = %d, want %d", math.Float32bits(tc.in), got, tc.want)
+		if got, ok := floatToInt(tc.in); !ok || got != tc.want {
+			t.Errorf("floatToInt(%#08x) = %d, %v; want %d", math.Float32bits(tc.in), got, ok, tc.want)
+		}
+	}
+	for _, in := range []float32{
+		bits(0x4F000000), // 2**31
+		3.0e9,
+		1.0e20,
+		bits(0x7F7FFFFF),
+		bits(0x7F800000), // +Inf
+		bits(0xCF000001), // the float32 below -2**31
+		-3.0e9,
+		-1.0e20,
+		bits(0xFF7FFFFF),
+		bits(0xFF800000), // -Inf
+	} {
+		if got, ok := floatToInt(in); ok {
+			t.Errorf("floatToInt(%#08x) = %d, want out of range", math.Float32bits(in), got)
+		}
+	}
+}
+
+// FLOAT of an integer rounds to the nearer float32, and a tie away from zero,
+// as Parallax's compiler converts it (ledger entry 49).
+func TestIntToFloat(t *testing.T) {
+	for _, tc := range []struct {
+		in   uint32
+		want uint32
+	}{
+		{0, 0},
+		{3, 0x40400000},
+		{0xFFFFFFFD, 0xC0400000}, // -3
+		{0x00FFFFFF, 0x4B7FFFFF},
+		{0x01000000, 0x4B800000},
+		{0x01000001, 0x4B800001}, // Parallax: float($1000001); the even float is 4B800000
+		{0x01000003, 0x4B800002}, // a tie both rules take up
+		{0x01000005, 0x4B800003}, // a tie the even rule takes down
+		{0xFEFFFFFF, 0xCB800001}, // -$1000001: away from zero, downward
+		{0x7FFFFFFF, 0x4F000000},
+		{0x80000000, 0xCF000000},
+		{0x80000001, 0xCF000000},
+		{0xFFFFFF01, 0xC37F0000}, // -255
+		{0x7FFFFF40, 0x4EFFFFFF}, // a tie the even rule takes down, to 4EFFFFFE
+		{0x7FFFFFC0, 0x4F000000}, // a tie at the top: away is 2**31
+		{0x7FFFFFBF, 0x4EFFFFFF},
+	} {
+		if got := intToFloat(int32(tc.in)); got != tc.want {
+			t.Errorf("intToFloat(%#08x) = %#08x, want %#08x", tc.in, got, tc.want)
 		}
 	}
 }
@@ -134,8 +172,11 @@ func TestFloatBits(t *testing.T) {
 	}
 }
 
-// ROUND adds a half in single precision and truncates.
-func TestRoundHalfUp(t *testing.T) {
+// ROUND adds a half to the magnitude in single precision and truncates, so a
+// half goes away from zero; the negative cases are Parallax's (ledger entry
+// 51). Beyond the range of an int32 it is refused (ledger entry 28).
+func TestRoundHalfAway(t *testing.T) {
+	bits := math.Float32frombits
 	for _, tc := range []struct {
 		in   float32
 		want int32
@@ -145,21 +186,27 @@ func TestRoundHalfUp(t *testing.T) {
 		{2.5, 3},
 		{0.5, 1},
 		{0, 0},
+		{bits(0x80000000), 0}, // -0.0
 		{-0.4, 0},
-		{-0.5, 0},
-		{-0.6, 0},
-		{-1.5, -1},
-		{-1.6, -1},
-		{-2.5, -2},
-		{-3.5, -3},
-		{math.Float32frombits(0x3EFFFFFF), 1}, // just under a half: the sum rounds to 1.0
-		{math.Float32frombits(0x4EFFFFFF), 2147483520},
-		{3.0e9, math.MaxInt32},
-		{-3.0e9, math.MinInt32},
-		{math.Float32frombits(0x7FC00000), 0},
+		{-0.5, -1},
+		{-0.6, -1}, // Parallax; OpenSpin 0
+		{-1.5, -2},
+		{-1.6, -2}, // Parallax; OpenSpin -1
+		{-2.5, -3}, // Parallax; OpenSpin -2
+		{-3.5, -4},
+		{bits(0x3EFFFFFF), 1},  // just under a half: the sum rounds to 1.0
+		{bits(0xBEFFFFFF), -1}, // and its negative
+		{bits(0x4EFFFFFF), 2147483520},
+		{bits(0xCF000000), math.MinInt32}, // -2**31: the sum is 2**31 again
+		{bits(0x7FC00000), 0},
 	} {
-		if got := roundHalfUp(tc.in); got != tc.want {
-			t.Errorf("roundHalfUp(%#08x) = %d, want %d", math.Float32bits(tc.in), got, tc.want)
+		if got, ok := roundHalfAway(tc.in); !ok || got != tc.want {
+			t.Errorf("roundHalfAway(%#08x) = %d, %v; want %d", math.Float32bits(tc.in), got, ok, tc.want)
+		}
+	}
+	for _, in := range []float32{bits(0x4F000000), 3.0e9, -3.0e9, bits(0xCF000001), bits(0x7F800000), bits(0xFF800000)} {
+		if got, ok := roundHalfAway(in); ok {
+			t.Errorf("roundHalfAway(%#08x) = %d, want out of range", math.Float32bits(in), got)
 		}
 	}
 }
@@ -194,20 +241,22 @@ func TestDivision(t *testing.T) {
 	}
 }
 
-// ** keeps the high word of the product but loses the carry out of the sum of
-// the cross products (ledger entry 26).
+// ** is the high word of the signed 64-bit product. The first seven products
+// are those Parallax's compiler folded (ledger entry 26).
 func TestScale(t *testing.T) {
 	for _, tc := range []struct {
 		a, b uint32
 		want uint32
 	}{
-		{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFEFFFE}, // the true high word is FFFFFFFE
-		{0xFFFF0000, 0xFFFF0000, 0xFFFE0001},
-		{0x12345678, 0x9ABCDEF0, 0x0B00EA4E},
-		{0x80000000, 2, 1},
+		{0xFFFF0000, 0xFFFF0000, 1},          // OpenSpin FFFE0001
+		{0x12345678, 0x9ABCDEF0, 0xF8CC93D6}, // OpenSpin 0B00EA4E
+		{0xFFFFFFFF, 0xFFFFFFFF, 0},          // -1 ** -1; OpenSpin FFFEFFFE
+		{0x80000000, 2, 0xFFFFFFFF},          // OpenSpin 1
 		{0x0000FFFF, 0x0001FFFF, 1},
 		{0x7FFFFFFF, 0x7FFFFFFF, 0x3FFFFFFF},
 		{0x80000000, 0x80000000, 0x40000000},
+		{0x80000000, 0x7FFFFFFF, 0xC0000000},
+		{0xFFFFFFFF, 1, 0xFFFFFFFF},
 		{7, 3, 0},
 		{0, 0xFFFFFFFF, 0},
 	} {
@@ -239,19 +288,32 @@ func TestReverse(t *testing.T) {
 	}
 }
 
+// ^^ of an integer reads it unsigned: ^^-1 and ^^$FFFFFFFF are $FFFF, as
+// Parallax's compiler folds them (ledger entry 48).
 func TestIsqrt(t *testing.T) {
-	for _, tc := range []struct{ a, want int32 }{
-		{0, 0}, {1, 1}, {2, 1}, {3, 1}, {4, 2}, {17, 4}, {100, 10}, {99, 9},
-		{math.MaxInt32, 46340}, {-1, 0}, {math.MinInt32, 0},
+	for _, tc := range []struct{ a, want uint32 }{
+		{0, 0}, {1, 1}, {2, 1}, {3, 1}, {4, 2}, {15, 3}, {17, 4}, {100, 10}, {99, 9},
+		{0x7FFFFFFF, 0xB504},
+		{0xFFFFFFFF, 0xFFFF}, // ^^(-1); OpenSpin 0
+		{0x80000000, 0xB504},
+		{0xFFFE0001, 0xFFFF}, // $FFFF squared
+		{0xFFFE0000, 0xFFFE},
 	} {
-		if got := isqrt(tc.a); got != tc.want {
-			t.Errorf("^^%d = %d, want %d", tc.a, got, tc.want)
+		if got := isqrt(int32(tc.a)); uint32(got) != tc.want {
+			t.Errorf("^^%#x = %#x, want %#x", tc.a, uint32(got), tc.want)
+		}
+	}
+	for a := uint64(0); a <= 1<<32-1; a += 0x10001 {
+		r := uint64(uint32(isqrt(int32(uint32(a)))))
+		if r*r > a || (r+1)*(r+1) <= a {
+			t.Fatalf("^^%#x = %#x, not the square root rounded down", a, r)
 		}
 	}
 }
 
 // Every operator is folded over integers; the values are those OpenSpin's
-// compiler gave for the same expressions.
+// compiler gave for the same expressions, but for ** and ^^ of negative
+// operands, which are Parallax's (ledger entries 26 and 48).
 func TestFoldInt(t *testing.T) {
 	cases := []struct {
 		op   symbols.Operator
@@ -294,13 +356,13 @@ func TestFoldInt(t *testing.T) {
 		{symbols.OpMul, 0x10000, 0x10000, 0},
 		{symbols.OpMul, -3, 7, -21},
 		{symbols.OpMul, math.MaxInt32, 2, -2},
-		{symbols.OpScl, -1, -1, -0x00010002},
+		{symbols.OpScl, -1, -1, 0},
 		{symbols.OpDiv, 100, 5, 20},
 		{symbols.OpDiv, -7, 2, -3},
 		{symbols.OpRem, -7, 2, -1},
 		{symbols.OpRem, 7, -2, 1},
 		{symbols.OpSqr, 100, 0, 10},
-		{symbols.OpSqr, -1, 0, 0},
+		{symbols.OpSqr, -1, 0, 0xFFFF},
 		{symbols.OpCmpB, 3, 4, -1},
 		{symbols.OpCmpB, 4, 3, 0},
 		{symbols.OpCmpB, 3, 3, 0},

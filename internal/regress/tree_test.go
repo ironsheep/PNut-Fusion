@@ -3,15 +3,12 @@ package regress
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"slices"
 	"sort"
 	"strings"
 	"sync"
 	"testing"
 	"time"
-
-	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 )
 
 // treeLeg is what the tree leg of TestP2 saw: the cases whose tree it checked
@@ -155,58 +152,26 @@ func TestTreeProblemsFindWhatIsWrong(t *testing.T) {
 		t.Errorf("a tree of none: %q, %v", got, err)
 	}
 	golden := []byte("top.spin\n|-my a.spin\n  |-deep.spin\n")
-	if got := treeFilesProblems(golden, []byte("x\n"+section)); len(got) != 1 || !strings.Contains(got[0], `"deep.spin"`) {
+	if got := treeFilesProblems(golden, []byte("x\n"+section), false); len(got) != 1 || !strings.Contains(got[0], `"deep.spin"`) {
 		t.Errorf("a file the tree lacks: %q", got)
 	}
-	if got := treeFilesProblems([]byte("top.spin\n|-my a.spin\n"), []byte(section)); len(got) != 0 {
+	if got := treeFilesProblems([]byte("top.spin\n|-my a.spin\n"), []byte(section), false); len(got) != 0 {
 		t.Errorf("every file in the tree: %q", got)
 	}
-	if got := treeFilesProblems(golden, []byte("no tree\n")); len(got) == 0 {
+	if got := treeFilesProblems(golden, []byte("no tree\n"), false); len(got) == 0 {
 		t.Error("no tree at all: no problem found")
 	}
-}
-
-// A run of a case declared to have no layout must say it made no map and no
-// tree, and have made neither.
-func TestNoLayoutProblemsFindWhatIsWrong(t *testing.T) {
-	said := "pnut-fusion: WARNING: memory map not written: x\r\npnut-fusion: WARNING: object tree not printed: x\r\n"
-	if got := noLayoutProblems([]byte(said), false); len(got) != 0 {
-		t.Errorf("the right run: %q", got)
+	// Under -u the unified tree is the image's, with the unused objects out:
+	// a file of OpenSpin's tree may be missing from it, but it may hold no
+	// file OpenSpin's tree does not.
+	if got := treeFilesProblems(golden, []byte("x\n"+section), true); len(got) != 0 {
+		t.Errorf("a file removed by -u: %q", got)
 	}
-	for name, tc := range map[string]struct {
-		stdout  string
-		written bool
-	}{
-		"a map written":       {said, true},
-		"a tree printed":      {said + "=== OBJECT TREE ===\n\n  (none)\n\n", false},
-		"no map warning":      {"pnut-fusion: WARNING: object tree not printed: x\r\n", false},
-		"no tree warning":     {"pnut-fusion: WARNING: memory map not written: x\r\n", false},
-		"nothing said at all": {"", false},
-	} {
-		if got := noLayoutProblems([]byte(tc.stdout), tc.written); len(got) == 0 {
-			t.Errorf("%s: no problem found", name)
-		}
+	if got := treeFilesProblems([]byte("top.spin\n"), []byte(section), true); len(got) != 1 || !strings.Contains(got[0], `"my a.spin"`) {
+		t.Errorf("a file OpenSpin's tree lacks, under -u: %q", got)
 	}
-}
-
-// Each case declared to have no layout is a case of the P1 corpus, so that a
-// misspelt name cannot stand in the list unjudged.
-func TestNoLayoutCasesExist(t *testing.T) {
-	root := filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root))
-	found := map[string]bool{}
-	for _, suite := range P1Suites {
-		m, err := p1corpus.Load(filepath.Join(root, suite.Dir))
-		if err != nil {
-			t.Fatal(err)
-		}
-		for _, c := range m.Cases {
-			found[c.Name] = true
-		}
-	}
-	for name := range noLayout {
-		if !found[name] {
-			t.Errorf("%s is declared to have no layout, and is not a case of the corpus", name)
-		}
+	if got := treeFilesProblems(golden, []byte("no tree\n"), true); len(got) == 0 {
+		t.Error("no tree at all, under -u: no problem found")
 	}
 }
 

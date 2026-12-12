@@ -1,0 +1,6 @@
+Compiling...
+top.spin
+top.spin(6:9) : error : Object exceeds 131075 bytes (before distilling)
+Line:
+        fit     $100
+Offending Item: fit

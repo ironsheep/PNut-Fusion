@@ -1,0 +1,4 @@
+top.spin(6:1) : error : Object exceeds 262144 bytes (before distilling)
+Line:
+End Of File
+Offending Item: N/A

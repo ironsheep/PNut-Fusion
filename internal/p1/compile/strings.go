@@ -8,9 +8,9 @@ import (
 // Limits of a method's string pool.
 const (
 	// maxStrings is the most STRINGs a method may hold. OpenSpin refuses the
-	// 258th, and accepts a 257th, which writes past its tables (ledger entry
-	// 19). A 257th is compiled here as any other is.
-	maxStrings = 257
+	// 258th, and accepts a 257th, which writes past its tables and corrupts
+	// the first (ledger entry 19).
+	maxStrings = 256
 	// poolLimit is the most bytes a method's strings may take, their
 	// terminators included.
 	poolLimit = 0x8000

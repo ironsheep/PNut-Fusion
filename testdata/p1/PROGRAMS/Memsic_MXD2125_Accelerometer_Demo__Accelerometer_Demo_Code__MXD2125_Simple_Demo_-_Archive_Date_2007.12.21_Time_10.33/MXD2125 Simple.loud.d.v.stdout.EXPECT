@@ -1,0 +1,108 @@
+Compiling...
+MXD2125 Simple.spin
+Done.
+Program size is 196 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: X
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: Y
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: GET_XY
+TYPE: 53   VALUE: 00000007 (00000005)   NAME: ACCEL_DRIVER
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: XVAL
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: YVAL
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: CTRAMODE
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: CTRBMODE
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: PINWAITM
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: STACK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: XIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: YIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: XIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: YIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PY
+
+Distilled longs: 0
+
+OBJ bytes: 212
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- E0 00 B4 00 B4 00 08 00 20 00 00 00 26 00 00 00   ........ ...&...
+0010- 45 00 00 00 4B 00 00 00 51 00 00 00 6A 00 00 00   E...K...Q...j...
+0020- 91 00 00 00 40 0A 02 40 21 32 37 02 38 1A E3 64   ....@..@!27.8..d
+0030- EC 4D 37 02 38 1A E3 68 EC 51 64 F3 68 F3 EC 55   .M7.8..h.Qd.h..U
+0040- 37 22 5B 15 28 42 80 61 32 40 0A 02 44 33 32 40   7"[.(B.a2@..D32@
+0050- 0A 02 48 33 32 35 41 36 3F BA 36 3F BB 37 02 38   ..H325A6?.6?.7.8
+0060- 1A E3 64 EC 4D 37 02 38 1A E3 68 EC 51 32 4C 3F   ..d.M7.8..h.Q2L?
+0070- B8 50 3F B9 35 54 35 1B 35 3F BC 35 3F BD 54 54   .P?.5T5.5?.5?.TT
+0080- 35 1B 35 54 35 1B 3F 9C 64 C1 3F 9D 68 C1 35 3F   5.5T5.?.d.?.h.5?
+0090- B8 35 3F B9 32 36 3F BA 36 3F BB 4C 3F B8 50 3F   .5?.26?.6?.L?.P?
+00A0- B9 35 54 35 1B 3F 9C 45 3F 9D 49 35 3F BC 35 3F   .5T5.?.E?.I5?.5?
+00B0- BD 54 54 35 1B 04 6A 32 9F 53 54 4F 50 00 53 54   .TT5..j2.STOP.ST
+00C0- 41 52 54 02 58 00 59 00 49 4E 49 54 02 47 45 54   ART.X.Y.INIT.GET
+00D0- 5F 58 59 02                                       _XY.
+*************************************************
+*  Memsic Dual Accelerometer Simple Driver v1.0 *
+*  Author: Paul Baker                           *
+*  Copyright (c) 2007 Parallax, Inc.            *               
+*  See end of file for terms of use.            *               
+*************************************************
+
+Object "MXD2125 Simple" Interface:
+
+PUB  stop
+PUB  start(Xin, Yin) : okay
+PUB  x
+PUB  y
+PUB  init(Xin, Yin)
+PUB  Get_XY(pX, pY)
+
+Program:  45 Longs
+Variable: 56 Longs
+
+_________
+PUB  stop
+
+ Stop driver - frees a cog
+
+___________________________
+PUB  start(Xin, Yin) : okay
+
+ Start driver - starts a cog
+ returns false if no cog available
+
+______
+PUB  x
+
+
+______
+PUB  y
+
+
+___________________
+PUB  init(Xin, Yin)
+
+
+___________________
+PUB  Get_XY(pX, pY)
+
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

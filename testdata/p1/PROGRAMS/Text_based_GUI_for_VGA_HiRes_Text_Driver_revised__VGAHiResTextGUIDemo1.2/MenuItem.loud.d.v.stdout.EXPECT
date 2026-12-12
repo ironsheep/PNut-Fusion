@@ -1,0 +1,148 @@
+Compiling...
+MenuItem.spin
+Done.
+Program size is 264 bytes
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: DRAWTEXT
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: ISIN
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETTEXT
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SETSTATUS
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: GETSTATUS
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: SET_GZIDX
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: GET_GZIDX
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: VARGDX
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: VARSCREENPTR
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: VARVGAPOS
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: VARTEXTN
+TYPE: 45   VALUE: 00000012 (00000000)   NAME: VARTEXTI
+TYPE: 45   VALUE: 00000024 (00000000)   NAME: VARROW
+TYPE: 45   VALUE: 00000025 (00000000)   NAME: VARCOL
+TYPE: 45   VALUE: 00000026 (00000000)   NAME: VARCOL2
+TYPE: 45   VALUE: 00000027 (00000000)   NAME: VARWIDTH
+TYPE: 45   VALUE: 00000028 (00000000)   NAME: VARSTATUS
+TYPE: 45   VALUE: 00000029 (00000000)   NAME: VARVGACOLS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PROW
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PCOL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PTEXTPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: PVGAPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PVGAWIDTH
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: STRIDX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PMODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PCX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PCY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: QQ
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRIDX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PSTAT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: GZIDX
+
+Distilled longs: 0
+
+OBJ bytes: 320
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 34 00 F8 00 F8 00 09 00 24 00 04 00 87 00 00 00   4.......$.......
+0010- 9F 00 00 00 B7 00 04 00 E5 00 00 00 E9 00 00 00   ................
+0020- ED 00 00 00 F1 00 00 00 74 89 33 64 89 2E 68 89   ........t.3d..h.
+0030- 2F 70 41 35 89 32 6C 16 37 00 EC 89 31 88 2F 88   /pA5.2l.7...1./.
+0040- 31 EC 36 ED 89 30 37 04 35 99 0A 36 9B 0A 6C 88   1.6..07.5..6..l.
+0050- 31 37 00 ED 1C 37 04 88 31 36 ED 99 0A 35 88 31   17...7..16...5.1
+0060- 99 0A 35 79 88 31 08 0D 78 98 0A 37 06 EC 78 99   ..5y.1..x..7..x.
+0070- 1C 7A 2E 09 73 35 78 99 1C 88 2E 88 33 F4 88 2F   .z..s5x.....3../
+0080- EC 45 40 44 93 8B 1C 88 31 1C 32 64 36 E8 0A 0A   .E@D....1.2d6...
+0090- 40 44 93 8B 0A 88 31 1C 04 08 40 44 93 8B 1C 88   @D....1...@D....
+00A0- 31 1C 32 35 61 64 88 2F FE 64 88 30 FD F0 0A 08   1.25ad./.d.0....
+00B0- 68 88 2E FC 0A 02 34 61 60 33 32 36 9B 0A 37 04   h.....4a`326..7.
+00C0- 88 31 37 00 ED 18 36 9B 0A 64 64 16 1C 35 69 88   .17...6..dd..5i.
+00D0- 31 08 0D 68 98 0A 37 06 EC 68 99 1C 6A 2E 09 73   1..h..7..h..j..s
+00E0- 40 44 93 88 1C 88 31 1C 32 64 89 32 32 88 32 33   @D....1.2d.22.23
+00F0- 32 64 A9 08 32 A8 08 33 32 00 00 00 D9 49 4E 49   2d..2..32....INI
+0100- 54 05 44 52 41 57 54 45 58 54 01 49 53 49 4E 02   T.DRAWTEXT.ISIN.
+0110- 53 45 54 54 45 58 54 01 53 45 54 53 54 41 54 55   SETTEXT.SETSTATU
+0120- 53 01 47 45 54 53 54 41 54 55 53 00 53 45 54 5F   S.GETSTATUS.SET_
+0130- 47 5A 49 44 58 01 47 45 54 5F 47 5A 49 44 58 00   GZIDX.GET_GZIDX.
+ ===========================================================================
+  VGA High-Res Text UI Elements Base UI Support Functions  v1.2
+
+  File: MenuItem.spin
+  Author: Allen Marincak
+  Copyright (c) 2009 Allen MArincak
+  See end of file for terms of use
+ ===========================================================================
+
+============================================================================
+ MenuItem Control
+============================================================================
+
+ Creates a menu item. This is really like a text button, but when placed with
+ others and inside a simple box it can look like a menu bar. User determined
+ state information may be assigned to it.
+
+Object "MenuItem" Interface:
+
+PUB  Init( pRow, pCol, pTextPtr, pVgaPtr, pVgaWidth )
+PUB  DrawText( pMode )
+PUB  IsIn( pCx, pCy ) : qq
+PUB  SetText( pPtr )
+PUB  SetStatus( pStat )
+PUB  GetStatus
+PUB  set_gzidx( gzidx )
+PUB  get_gzidx
+
+Program:  62 Longs
+Variable: 13 Longs
+
+_____________________________________________________
+PUB  Init( pRow, pCol, pTextPtr, pVgaPtr, pVgaWidth )
+
+
+______________________
+PUB  DrawText( pMode )
+
+
+__________________________
+PUB  IsIn( pCx, pCy ) : qq
+
+
+____________________
+PUB  SetText( pPtr )
+
+
+_______________________
+PUB  SetStatus( pStat )
+
+
+______________
+PUB  GetStatus
+
+
+_______________________
+PUB  set_gzidx( gzidx )
+
+
+______________
+PUB  get_gzidx
+
+Ÿ
+‘                     TERMS OF USE: MIT License                              ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy‘
+‘of this software and associated documentation files (the "Software"), to    ‘
+‘deal in the Software without restriction, including without limitation the  ‘
+‘rights to use, copy, modify, merge, publish, distribute, sublicense, and/or ‘
+‘sell copies of the Software, and to permit persons to whom the Software is  ‘
+‘furnished to do so, subject to the following conditions:                    ‘
+‘                                                                            ‘
+‘The above copyright notice and this permission notice shall be included in  ‘
+‘all copies or substantial portions of the Software.                         ‘
+‘                                                                            ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR  ‘
+‘IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,    ‘
+‘FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE ‘
+‘AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER      ‘
+‘LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING     ‘
+‘FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS‘
+‘IN THE SOFTWARE.                                                            ‘
+œ

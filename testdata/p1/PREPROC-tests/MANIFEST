@@ -39,7 +39,7 @@ case directive_line1
 	file top.spin
 	file control.spin
 	run no-golden=29 top.spin symbols
-	run control.spin symbols
+	run corrects=2 control.spin symbols
 
 case first_line_directive
 	file top.spin
@@ -125,4 +125,4 @@ case utf16_odd
 case warning_twice_unused
 	file top.spin
 	run top.spin
-	run top.spin unused
+	run corrects=44 top.spin unused

@@ -4,7 +4,7 @@
 
 case var_negative_count
 	file top.spin
-	run top.spin quiet
+	run corrects=11 top.spin quiet
 
 case var_zero_count
 	file top.spin

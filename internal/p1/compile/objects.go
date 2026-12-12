@@ -27,15 +27,12 @@ const (
 	// as its interface only; the low bits number such children from 0, in the
 	// order of their OBJ lines (OpenSpin d1991aa PropellerCompiler.cpp:820).
 	droppedFile = 0x40
-	// distillLimit is the largest image the distiller is run on (OpenSpin
-	// d1991aa PropellerCompiler.cpp:1549).
-	distillLimit = 0x20000
 	// distillWords is the most words the distiller's list of objects may take
 	// (OpenSpin d1991aa PropellerCompiler.h:49).
 	distillWords = 0x4000
-	// offsetWrap is the modulus of the offsets of an object image, whose
-	// header and tables keep 16 bits of each (ledger entry 8).
-	offsetWrap = 0x10000
+	// OffsetLimit is the first offset an object image's header and tables,
+	// whose words keep 16 bits, cannot hold.
+	OffsetLimit = 0x10000
 	// pubConLimit is the most bytes the list of an object's PUB methods and
 	// constants may take (OpenSpin d1991aa PropellerCompiler.h:51).
 	pubConLimit = 0x8000
@@ -87,6 +84,7 @@ func (o *Object) listRoom(n int) bool {
 func (o *Object) DeclareObjects() *token.Error {
 	o.objStart, o.objCount = o.Image.Len(), 0
 	o.ObjFiles, o.dropped, o.DroppedFiles = o.ObjFiles[:0], nil, nil
+	o.objFileAt = o.objFileAt[:0]
 	o.Names.Objects = nil
 	r := newReader(o.Text, o.Symbols)
 	for {
@@ -156,11 +154,13 @@ func (o *Object) objLine(r *reader, name string) *token.Error {
 			return r.fail(errtext.TooManyObjects)
 		}
 		o.ObjFiles = append(o.ObjFiles, file)
+		o.objFileAt = append(o.objFileAt, span{r.start, r.end})
 		index = len(o.ObjFiles) - 1
 	}
 	if in, dropped := o.drops(file); dropped {
 		// The file named last leaves the list, as OpenSpin takes it back.
 		o.ObjFiles = o.ObjFiles[:len(o.ObjFiles)-1]
+		o.objFileAt = o.objFileAt[:len(o.objFileAt)-1]
 		o.Symbols.Add(name, symbols.Obj, int32(droppedFile|len(o.dropped))<<8, 0)
 		o.dropped = append(o.dropped, in)
 		o.DroppedFiles = append(o.DroppedFiles, file)
@@ -195,10 +195,8 @@ func (o *Object) drops(file string) (objfile.Interface, bool) {
 // table, and its constants. Then it enters the constants of each child taken
 // as its interface only (OpenSpin d1991aa PropellerCompiler.cpp:924-1051).
 //
-// A file the parent refuses (objfile.Parse) is "Invalid object file", which
-// OpenSpin reports with no place in the text, and names by the text that
-// starts at the file's number as a byte offset into its table of names
-// (ledger entry 10).
+// A file the parent refuses (objfile.Parse) is "Invalid object file"
+// (badObject).
 func (o *Object) AdoptChildren(files [][]byte) *token.Error {
 	o.children = make([]objfile.File, len(files))
 	for i, data := range files {
@@ -235,21 +233,22 @@ func (o *Object) addConstant(e objfile.Entry, file int) {
 	o.Symbols.Add(symbols.ObjectName(e.Name, file), typ, e.Value, 0)
 }
 
-// badObject is the error of the child file i a parent refuses: OpenSpin
-// prints it at line 1, column 1, with no line and no item, and names the
-// file by the text that starts i bytes into the first of its 256-byte slots
-// of names (OpenSpin d1991aa PropellerCompiler.cpp:913-922).
+// badObject is the error of the child file i a parent refuses. It names the
+// file, and blames the quoted name on the OBJ line that first names it.
+// OpenSpin prints it at line 1, column 1, with no line and no item, and names
+// the file by the text that starts i bytes into the first of its 256-byte
+// slots of names, the tail of another name for any child but the first
+// (OpenSpin d1991aa PropellerCompiler.cpp:913-922, ledger entry 10).
 func (o *Object) badObject(i int) *token.Error {
-	slots := make([]byte, objFileLimit*256)
-	for k, name := range o.ObjFiles {
-		copy(slots[k*256:], name)
+	at := o.objFileAt[i]
+	return &token.Error{
+		Msg:   errtext.Error("Invalid object file " + o.ObjFiles[i] + ".OBJ"),
+		Start: at.start, End: at.end, Pos: o.Text.Position(at.start),
 	}
-	name := slots[i:]
-	if end := slices.Index(name, 0); end >= 0 {
-		name = name[:end]
-	}
-	return &token.Error{Msg: errtext.Error("Invalid object file " + string(name) + ".OBJ"), Pos: token.Pos{Line: 1, Col: 1}}
 }
+
+// span is a run of bytes of an object's text.
+type span struct{ start, end int }
 
 // LinkChildren ends the object's own bytes at a long, unless the compile is
 // of DAT blocks alone, writes the object's first long, and appends the
@@ -274,7 +273,7 @@ func (o *Object) LinkChildren() *token.Error {
 		o.Image.beginOther(linetable.Fill)
 		for o.Image.Len()&3 != 0 {
 			if err := o.Image.put(0); err != nil {
-				return o.atEnd(errtext.ObjectTooBig)
+				return o.atEnd(o.Image.tooBig())
 			}
 		}
 		o.Image.endOther()
@@ -287,7 +286,7 @@ func (o *Object) LinkChildren() *token.Error {
 		at[i] = o.Image.Len()
 		for _, b := range c.Program {
 			if err := o.Image.put(b); err != nil {
-				return o.atEnd(errtext.ObjectTooBig)
+				return o.atEnd(o.Image.tooBig())
 			}
 		}
 		if i < len(o.ChildLines) {
@@ -311,16 +310,18 @@ func (o *Object) LinkChildren() *token.Error {
 // sets Distilled (OpenSpin d1991aa PropellerCompiler.cpp:1544-1555), and
 // writes the count of longs it removed to the object's listing, where a full
 // listing is an error (OpenSpin d1991aa DistillObjects.cpp:308-316). The
-// offsets the distiller reads and writes keep 16 bits, as OpenSpin's do, so an
-// image of 64 KiB or more comes out cut short (ledger entry 8). An image over
-// 128 KiB is not distilled, nor the image of a compile of DAT blocks alone.
+// image of a compile of DAT blocks alone is not distilled, nor an image of
+// OffsetLimit bytes or more, whose tables cannot place its objects: OpenSpin
+// distils one of up to 128 KiB over offsets cut to 16 bits, and writes the
+// image it cuts short (ledger entry 8). Such an image is kept whole, and the
+// runtime memory limit, which no image of that size fits, refuses it.
 func (o *Object) Distill() *token.Error {
 	o.Distilled = 0
-	if o.Options.DatOnly || o.Image.Len() > distillLimit {
+	if o.Options.DatOnly || o.Image.Len() >= OffsetLimit {
 		return nil
 	}
 	before := o.Image.Len()
-	img, moves, err := distill.Distill(objlayout.Layout{}, o.Image.Bytes(), distill.Options{MaxWords: distillWords, OffsetWrap: offsetWrap})
+	img, moves, err := distill.Distill(objlayout.Layout{}, o.Image.Bytes(), distill.Options{MaxWords: distillWords})
 	switch {
 	case errors.Is(err, distill.ErrOverflow):
 		return o.atEnd(errtext.DistillerOverflow)
@@ -352,7 +353,7 @@ func (o *Object) Final() *token.Error {
 	// The checksum, the interface and the header long enter the image after
 	// its bytes; the long needs room for four bytes and one more.
 	if o.Image.Len()+1+in.Size()+4 >= o.Image.limit {
-		return o.atEnd(errtext.ObjectTooBig)
+		return o.atEnd(o.Image.tooBig())
 	}
 	o.File = objfile.File{VarSize: o.VarSize, Program: slices.Clone(o.Image.Bytes()), Interface: in}
 	return nil

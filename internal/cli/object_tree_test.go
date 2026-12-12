@@ -150,15 +150,57 @@ func TestTreeForP2(t *testing.T) {
 	}
 }
 
-// Under --openspin, -t is OpenSpin's: it prints the files it reaches, writes no
-// image and exits with 1.
+// Under --openspin, -t is OpenSpin's: it prints the files it reaches and
+// writes no image; the compile succeeds, so it exits with 0.
 func TestOpenSpinTreeIsNotTheObjectTree(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"top.spin": p1Top, "leaf.spin": p1Leaf})
 	r := testkit.Run(dir, "--openspin", "-t", "top.spin")
-	if r.Code != 1 || strings.Contains(r.Stdout, "OBJECT TREE") || !strings.Contains(r.Stdout, "|-leaf.spin") {
+	if r.Code != 0 || strings.Contains(r.Stdout, "OBJECT TREE") || !strings.Contains(r.Stdout, "|-leaf.spin") {
 		t.Errorf("exit %d\n%s", r.Code, output(r))
 	}
 	if got := existing(dir, "top.binary", "top.map"); len(got) != 0 {
+		t.Errorf("wrote %q", got)
+	}
+}
+
+// Under --openspin, the report modes exit 0 when the program compiles and 1
+// when it does not; -f lists each file the compile read once, in the order it
+// first read them, by its path from the working folder; and -u -t prints the
+// tree -t prints, every child included.
+func TestOpenSpinReportModes(t *testing.T) {
+	const top = "OBJ\n  c : \"child\"\n  d : \"child\"\n  e : \"other\"\nPUB main\n  c.go\n  e.go\n"
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin":       top,
+		"lib/child.spin": "PUB go\n  return 1\n",
+		"other.spin":     "PUB go\n  return 2\n\nPUB spare\n  return 3\n",
+		"bad.spin":       "OBJ\n  c : \"child\"\nPUB main\n  c.nothere\n",
+	})
+	tree := testkit.Run(dir, "--openspin", "-I", "lib", "-t", "top.spin")
+	if tree.Code != 0 || tree.Stdout != "top.spin\n|-child.spin\n|-other.spin\n" {
+		t.Errorf("-t: exit %d\n%s", tree.Code, output(tree))
+	}
+	for _, c := range []struct {
+		args   []string
+		stdout string
+	}{
+		{[]string{"-f", "top.spin"}, "top.spin\nlib/child.spin\nother.spin\n"},
+		{[]string{"-u", "-t", "top.spin"}, tree.Stdout},
+	} {
+		r := testkit.Run(dir, append([]string{"--openspin", "-I", "lib"}, c.args...)...)
+		if r.Code != 0 || r.Stdout != c.stdout {
+			t.Errorf("%q: exit %d, stdout\n%s\nwant exit 0 and\n%s", c.args, r.Code, r.Stdout, c.stdout)
+		}
+	}
+	if r := testkit.Run(dir, "--openspin", "-I", "lib", "-s", "top.spin"); r.Code != 0 || !strings.HasPrefix(r.Stdout, "PUB, main, 0, 0\n") {
+		t.Errorf("-s: exit %d\n%s", r.Code, output(r))
+	}
+	for _, mode := range []string{"-t", "-s", "-f"} {
+		r := testkit.Run(dir, "--openspin", "-I", "lib", mode, "bad.spin")
+		if r.Code != 1 || !strings.Contains(r.Stdout, "bad.spin(4:5) : error : ") {
+			t.Errorf("%s of a program that fails: exit %d\n%s", mode, r.Code, output(r))
+		}
+	}
+	if got := existing(dir, "top.binary", "bad.binary"); len(got) != 0 {
 		t.Errorf("wrote %q", got)
 	}
 }

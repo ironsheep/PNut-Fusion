@@ -5,7 +5,7 @@
 case dat_array_wrap
 	file top.spin
 	file control.spin
-	run top.spin eeprom-size=262144
+	run corrects=8 top.spin eeprom-size=262144
 	run control.spin eeprom-size=262144
 
 case dat_directives
@@ -93,7 +93,7 @@ case local_labels
 
 case neg_operands
 	file top.spin
-	run top.spin quiet
+	run corrects=21 top.spin quiet
 
 case neg_operands_ctl
 	file top.spin
@@ -101,11 +101,11 @@ case neg_operands_ctl
 
 case neg_origin
 	file top.spin
-	run top.spin quiet
+	run corrects=22 top.spin quiet
 
 case obj_gt64k_wrap
 	file top.spin
-	run top.spin listing
+	run corrects=8 top.spin listing
 
 case res_dat
 	file ctl_long.spin

@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"io/fs"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -179,7 +178,9 @@ func runP1(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mo
 // not listed is not a subtest, and is counted; when all the suites are done,
 // w gets how many runs executed and how many each unlisted class held back. A
 // nil gate admits every run and prints no count. Each run it judges also has
-// the legs own names (see ownLegs); a nil own runs none.
+// the legs own names (see ownLegs); a nil own runs none. PNut-Fusion's compiler
+// is also judged on the no-golden legs that carry corrects=, against their
+// expected files.
 func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode p1Mode, gate *p1Gate, own *ownLegs, w io.Writer) {
 	t.Helper()
 	tally := &p1Tally{}
@@ -191,11 +192,14 @@ func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode
 			t.Parallel()
 			tally.begin()
 			area := filepath.Join(root, suite.Dir)
-			m, err := p1corpus.Load(area)
+			m, err := p1run.Load(area, suite.Kind)
 			if err != nil {
 				t.Fatal(err)
 			}
 			judged, noGolden, outsideMode := p1Legs(area, m, suite.Kind, mode)
+			if isOwn(runner) {
+				judged, noGolden = judgeCorrected(judged, noGolden)
+			}
 			reportUnjudged(w, suite.Name, mode, noGolden, outsideMode)
 			judged = tally.admit(gate, suite.Name, judged)
 			byCase := map[string][]p1Leg{}
@@ -220,6 +224,20 @@ func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode
 			}
 		})
 	}
+}
+
+// judgeCorrected moves the no-golden legs whose run carries corrects= to the
+// judged legs: PNut-Fusion's compiler is judged on their expected files. A
+// reference is never sent them.
+func judgeCorrected(judged, noGolden []p1Leg) (stillJudged, stillNoGolden []p1Leg) {
+	for _, leg := range noGolden {
+		if leg.run.Corrected() {
+			judged = append(judged, leg)
+		} else {
+			stillNoGolden = append(stillNoGolden, leg)
+		}
+	}
+	return judged, stillNoGolden
 }
 
 // reportUnjudged writes, in one write, how many legs of the suite have no
@@ -322,44 +340,61 @@ type p1Judgement struct {
 	work     string // the run's working folder in its staging copy
 	result   Result
 	problems []string
-	// trees counts the object trees the unified leg held to a map, and the
-	// runs it found to have no layout, as the run is declared to.
+	// trees counts the object trees the unified leg held to a map.
 	trees treeCount
 }
 
 // fail records a difference. golden names the golden it concerns, "" for the
-// run as a whole.
+// run as a whole; where the run is judged against an expected file in the
+// golden's place, the difference names that file instead.
 func (j *p1Judgement) fail(golden, format string, args ...any) {
 	label := j.leg.c.Name
 	if golden != "" {
-		label += "/" + golden
+		label += "/" + j.judgedName(golden)
 	}
 	j.problems = append(j.problems, label+": "+fmt.Sprintf(format, args...))
+}
+
+// judgedName rewrites a label that begins with a golden name to begin with
+// the name of the expected file the run is judged against in its place, when
+// there is one (expectPath).
+func (j *p1Judgement) judgedName(label string) string {
+	i := strings.Index(label, p1run.GoldSuffix)
+	if i < 0 {
+		return label
+	}
+	name, rest := label[:i+len(p1run.GoldSuffix)], label[i+len(p1run.GoldSuffix):]
+	switch _, absent, expected := j.leg.expectPath(name, isOwn(j.runner)); {
+	case absent:
+		return p1run.AbsentName(name) + rest
+	case expected:
+		return p1run.ExpectName(name) + rest
+	}
+	return label
 }
 
 func (j *p1Judgement) diagnostics() string {
 	return fmt.Sprintf("exit %d\n--- stdout ---\n%s--- stderr ---\n%s", j.result.ExitCode, j.result.Stdout, j.result.Stderr)
 }
 
-// goldPath is where the golden name lies in the corpus.
+// goldPath is where the file the golden name is judged by lies in the corpus:
+// the golden, or for PNut-Fusion's compiler on a corrected run the expected
+// file in its place (p1Leg.expectPath).
 func (j *p1Judgement) goldPath(name string) string {
-	return filepath.Join(j.leg.area, j.leg.c.Name, filepath.FromSlash(name))
+	path, _, _ := j.leg.expectPath(name, isOwn(j.runner))
+	return path
 }
 
-// gold reads the golden name. A golden that does not exist, or a run with no
-// golden of that kind (name ""), reports false.
+// gold reads what the golden name says the run must produce: the golden, or
+// the expected file in its place (p1Leg.expectPath). A golden that does not
+// exist, an artifact an .EXPECT-ABSENT file says is not produced, or a run
+// with no golden of that kind (name ""), reports false.
 func (j *p1Judgement) gold(name string) ([]byte, bool) {
-	if name == "" {
-		return nil, false
-	}
-	data, err := os.ReadFile(j.goldPath(name))
+	data, ok, err := j.leg.read(name, isOwn(j.runner))
 	if err != nil {
-		if !errors.Is(err, fs.ErrNotExist) {
-			j.fail(name, "%v", err)
-		}
-		return nil, false
+		j.fail(name, "%v", err)
 	}
-	return data, true
+	return data, ok
 }
 
 // compare holds the run to its goldens by the rules p1run.Names states.

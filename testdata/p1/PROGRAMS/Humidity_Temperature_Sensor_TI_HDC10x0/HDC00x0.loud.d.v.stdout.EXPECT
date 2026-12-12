@@ -1,0 +1,453 @@
+Compiling...
+HDC00x0.spin
+|-pasm_i2c_driver.spin
+Done.
+Program size is 2152 bytes
+TYPE: 43   VALUE: 000000FE (00000000)   NAME: TI
+TYPE: 43   VALUE: 000000FF (00000000)   NAME: DEVID
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: TEMPREG
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: HUMIDREG
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CONFIGREG
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: ACK
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: NAK
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: XMIT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: RECV
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: WAITMS
+TYPE: 53   VALUE: 00000403 (00000004)   NAME: READTEMPHUMID
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: WRITECONFIG
+TYPE: 53   VALUE: 00000205 (00000004)   NAME: READCONFIG
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: RESET
+TYPE: 53   VALUE: 00000307 (00000004)   NAME: SETHEAT
+TYPE: 53   VALUE: 00000308 (00000004)   NAME: SETMODE
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: READMODE
+TYPE: 53   VALUE: 0000020A (00000004)   NAME: BATTERYSTATUS
+TYPE: 53   VALUE: 0000020B (00000004)   NAME: READTEMPRESOLUTION
+TYPE: 53   VALUE: 0000020C (00000004)   NAME: READHUMIDITYRESOLUTION
+TYPE: 53   VALUE: 0000030D (00000004)   NAME: WRITETEMPRESOLUTION
+TYPE: 53   VALUE: 0000030E (00000004)   NAME: WRITEHUMIDITYRESOLUTION
+TYPE: 53   VALUE: 0000030F (00000004)   NAME: READREGISTER
+TYPE: 53   VALUE: 00000310 (00000004)   NAME: READSN
+TYPE: 53   VALUE: 00000311 (00000004)   NAME: READTEMP
+TYPE: 53   VALUE: 00000312 (00000004)   NAME: READHUMID
+TYPE: 53   VALUE: 00000213 (00000004)   NAME: READDEVICEID
+TYPE: 53   VALUE: 00000214 (00000004)   NAME: READMANUFACTURER
+TYPE: 4F   VALUE: 00000015 (00000000)   NAME: I2C
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: ACK
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: NAK
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: XMIT
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: RECV
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: CMD_START
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: CMD_STOP
+TYPE: 51   VALUE: 00000003 (00000000)   NAME: CMD_READ
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: CMD_WRITE
+TYPE: 51   VALUE: 00000005 (00000000)   NAME: CMD_INIT
+TYPE: 51   VALUE: 00000006 (00000000)   NAME: CMD_READPAGE
+TYPE: 51   VALUE: 00000007 (00000000)   NAME: CMD_WRITEPAGE
+TYPE: 51   VALUE: 00000034 (00000000)   NAME: DELAY_CYCLES
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: INITIALIZE
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000204 (00000000)   NAME: READ
+TYPE: 50   VALUE: 00000205 (00000000)   NAME: WRITE
+TYPE: 50   VALUE: 00000506 (00000000)   NAME: READPAGE
+TYPE: 50   VALUE: 00000507 (00000000)   NAME: WRITEPAGE
+TYPE: 50   VALUE: 00000308 (00000000)   NAME: READBYTE
+TYPE: 50   VALUE: 00000309 (00000000)   NAME: READWORD
+TYPE: 50   VALUE: 0000030A (00000000)   NAME: READLONG
+TYPE: 50   VALUE: 0000040B (00000000)   NAME: WRITEBYTE
+TYPE: 50   VALUE: 0000040C (00000000)   NAME: WRITEWORD
+TYPE: 50   VALUE: 0000040D (00000000)   NAME: WRITELONG
+TYPE: 50   VALUE: 0000030E (00000000)   NAME: WRITEWAIT
+TYPE: 49   VALUE: 00000058 (00000000)   NAME: SERIALNO
+TYPE: 4A   VALUE: 00000060 (00000008)   NAME: TEMPER
+TYPE: 4A   VALUE: 00000064 (0000000c)   NAME: HUMID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: HDCCLOCKPIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MILLISEC
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TIME
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TEMPADDR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HUMIDADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: HUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: STATUS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: STATUS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RESOLUTION
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: RESOLUTION
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: REGADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SNADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TEMPADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: HUMIDADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CONFIG
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: HUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SCLPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVADDR
+
+Distilled longs: 0
+
+OBJ bytes: 2481
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 58 08 B0 03 15 01 68 00 00 00 6F 00 04 00   ..X.....h...o...
+0010- 7E 00 0C 00 F6 00 00 00 37 01 00 00 40 01 04 00   ~.......7...@...
+0020- 57 01 04 00 84 01 04 00 B1 01 04 00 BF 01 04 00   W...............
+0030- CF 01 04 00 EA 01 04 00 14 02 04 00 34 02 04 00   ............4...
+0040- 71 02 08 00 BA 02 00 00 DA 02 08 00 3C 03 08 00   q...........<...
+0050- 9E 03 00 00 A7 03 00 00 B0 03 00 00 00 00 00 00   ................
+0060- 00 00 00 00 00 00 00 00 00 00 00 00 00 64 06 15   .............d..
+0070- 01 61 32 35 C0 39 03 E8 F6 64 F4 69 68 3F 91 EC   .a25.9...d.ih?..
+0080- 23 32 00 64 68 37 00 05 0F 75 74 38 1C E2 36 E8   #2.dh7...ut8..6.
+0090- 35 FC 0A 0A 00 64 68 37 03 76 CA 05 04 61 01 64   5....dh7.v...a.d
+00A0- 06 15 02 01 64 68 35 EA 06 15 05 01 64 35 06 15   ....dh5.....d5..
+00B0- 05 35 61 00 64 68 36 EA 06 15 05 36 FC 0A 09 36   .5a.dh6....6...6
+00C0- 62 4C 01 36 05 02 04 6B 00 64 35 06 15 04 37 02   bL.6...k.d5...7.
+00D0- E3 79 00 64 35 06 15 04 7A 4A 00 64 35 06 15 04   .y.d5...zJ.d5...
+00E0- 37 02 E3 7D 00 64 36 06 15 04 7E 4A 01 64 06 15   7..}.d6...~J.d..
+00F0- 03 78 6C 35 D1 7C 70 35 D1 32 01 64 06 15 02 00   .xl5.|p5.2.d....
+0100- 64 68 35 EA 06 15 05 35 FC 0A 02 36 61 00 64 37   dh5....5...6a.d7
+0110- 00 06 15 05 35 FC 0A 03 36 62 4C 00 64 6C 06 15   ....5...6bL.dl..
+0120- 05 35 FC 0A 03 36 62 4C 00 64 35 06 15 05 35 FC   .5...6bL.d5...5.
+0130- 0A 03 36 62 4C 01 64 06 15 03 32 00 64 68 37 00   ..6bL.d...2.dh7.
+0140- 05 0F 61 32 00 64 68 37 00 05 0F 6D 01 64 68 37   ..a2.dh7...m.dh7
+0150- 06 6E CA 05 04 01 37 23 05 02 32 00 64 68 37 00   .n....7#..2.dh7.
+0160- 05 0F 71 6C 36 FC 0A 0C 00 64 68 37 04 72 CA 05   ..ql6....dh7.r..
+0170- 04 61 04 13 6C 35 FC 0A 0C 00 64 68 38 DF 72 C8   .a..l5....dh8.r.
+0180- 05 04 61 04 02 35 61 32 00 64 68 37 00 05 0F 71   ..a..5a2.dh7...q
+0190- 6C 36 FC 0A 0C 00 64 68 37 03 72 CA 05 04 61 04   l6....dh7.r...a.
+01A0- 13 6C 35 FC 0A 0C 00 64 68 38 EF 72 C8 05 04 61   .l5....dh8.r...a
+01B0- 04 02 35 61 32 00 64 68 37 00 05 0F 6D 6C 38 0C   ..5a2.dh7...ml8.
+01C0- E2 61 32 00 64 68 37 00 05 0F 6D 6C 38 0B E2 36   .a2.dh7...ml8..6
+01D0- E8 61 32 00 64 68 37 00 05 0F 6D 6C 38 0A E2 36   .a2.dh7...ml8..6
+01E0- E8 35 FC 0A 05 38 0E 61 04 03 38 0B 61 32 00 64   .5...8.a..8.a2.d
+01F0- 68 37 00 05 0F 6D 6C 38 09 E2 36 E8 36 FC 0A 05   h7...ml8..6.6...
+0200- 37 02 61 04 12 6C 37 02 E2 36 E8 36 FC 0A 05 38   7.a..l7..6.6...8
+0210- 0B 61 04 03 38 0E 61 32 00 64 68 37 00 05 0F 71   .a..8.a2.dh7...q
+0220- 6C 38 0E FC 0A 06 38 FB 72 48 04 04 37 01 72 4A   l8....8.rH..7.rJ
+0230- 00 64 68 70 05 04 61 32 00 64 68 37 00 05 0F 71   .dhp..a2.dh7...q
+0240- 38 FC 72 48 39 02 70 6C 38 0E 0D 0B 38 0B 0D 0F   8.rH9.pl8...8...
+0250- 37 02 0D 15 35 61 0C 00 64 68 70 05 04 61 0C 00   7...5a..dhp..a..
+0260- 64 68 36 72 CA 05 04 61 0C 00 64 68 37 00 72 CA   dh6r...a..dh7.r.
+0270- 05 04 61 0C 32 6C 37 23 E2 38 0E E8 6A 4A 01 64   ..a.2l7#.8..jJ.d
+0280- 06 15 02 01 64 68 35 EA 06 15 05 01 64 6C 06 15   ....dh5.....dl..
+0290- 05 01 64 06 15 03 01 64 06 15 02 01 64 68 36 EA   ..d....d....dh6.
+02A0- 06 15 05 00 64 35 06 15 04 71 00 64 36 06 15 04   ....d5...q.d6...
+02B0- 75 01 64 06 15 03 70 37 02 E3 74 EA 61 32 00 64   u.d...p7..t.a2.d
+02C0- 68 38 FB 05 0F 6C 35 B1 00 64 68 38 FC 05 0F 6C   h8...l5..dh8...l
+02D0- 36 B1 00 64 68 38 FD 05 0F 6C 37 00 B1 32 00 64   6..dh8...l7..2.d
+02E0- 68 37 00 05 0F 71 70 38 1C E2 36 E8 36 FC 0A 0A   h7...qp8..6.6...
+02F0- 00 64 68 38 EF 72 C8 05 04 61 01 64 06 15 02 01   .dh8.r...a.d....
+0300- 64 68 35 EA 06 15 05 01 64 35 06 15 05 35 61 00   dh5.....d5...5a.
+0310- 64 68 36 EA 06 15 05 36 FC 0A 09 36 62 4C 01 36   dh6....6...6bL.6
+0320- 05 02 04 6B 00 64 35 06 15 04 37 02 E3 75 00 64   ...k.d5...7..u.d
+0330- 36 06 15 04 76 4A 01 64 06 15 03 74 6C 35 D1 32   6...vJ.d...tl5.2
+0340- 00 64 68 37 00 05 0F 71 70 38 1C E2 36 E8 36 FC   .dh7...qp8..6.6.
+0350- 0A 0A 00 64 68 38 EF 72 C8 05 04 61 01 64 06 15   ...dh8.r...a.d..
+0360- 02 01 64 68 35 EA 06 15 05 01 64 36 06 15 05 35   ..dh5.....d6...5
+0370- 61 00 64 68 36 EA 06 15 05 36 FC 0A 09 36 62 4C   a.dh6....6...6bL
+0380- 01 36 05 02 04 6B 00 64 35 06 15 04 37 02 E3 75   .6...k.d5...7..u
+0390- 00 64 36 06 15 04 76 4A 01 64 06 15 03 74 6C 35   .d6...vJ.d...tl5
+03A0- D1 32 00 64 68 37 27 05 0F 61 32 00 64 68 38 FE   .2.dh7'..a2.dh8.
+03B0- 05 0F 61 32 A8 04 0F 00 A8 03 00 00 C8 03 00 00   ..a2............
+03C0- D6 03 00 00 E5 03 00 00 F8 03 00 00 0B 04 00 00   ................
+03D0- 1E 04 00 00 31 04 00 00 3E 04 00 00 4C 04 00 00   ....1...>...L...
+03E0- 5A 04 00 00 69 04 00 00 79 04 00 00 89 04 00 00   Z...i...y.......
+03F0- 00 00 00 00 00 00 00 00 00 00 00 00 F0 B7 BD 0A   ................
+0400- 00 00 68 5C F0 C1 BD A0 04 C0 FD 80 E0 C0 BD 08   ..h\............
+0410- E0 B8 BD 08 04 C0 FD 80 01 B0 FD A0 DC B0 BD 2C   ...............,
+0420- D8 B2 BD A0 01 B2 FD 2C 06 B6 7D 86 20 00 68 5C   .......,..}. .h\
+0430- 07 B6 7D 86 22 00 68 5C 03 B6 7D 86 24 00 68 5C   ..}.".h\..}.$.h\
+0440- 04 B6 7D 86 27 00 68 5C 01 B6 7D 86 2A 00 68 5C   ..}.'.h\..}.*.h\
+0450- 02 B6 7D 86 2C 00 68 5C 05 B6 7D 86 2E 00 68 5C   ..}.,.h\..}...h\
+0460- 01 C0 FD A4 F0 B7 BD A0 04 B6 FD 80 DB C0 3D 08   ..............=.
+0470- 00 B6 FD A0 F0 B7 3D 00 00 00 7C 5C 87 62 FD 5C   ......=...|\.b.\
+0480- 1A 00 7C 5C B2 AC FD 5C 1A 00 7C 5C E0 C0 BD 08   ..|\...\..|\....
+0490- 30 90 FC 5C 1A 00 7C 5C E0 C0 BD 08 49 C0 FC 5C   0..\..|\....I..\
+04A0- 1A 00 7C 5C 6A E8 FC 5C 1A 00 7C 5C 61 D2 FC 5C   ..|\j..\..|\a..\
+04B0- 1A 00 7C 5C 75 04 FD 5C 1A 00 7C 5C E0 BC BD A0   ..|\u..\..|\....
+04C0- 00 BA FD A0 D9 EC BF 64 83 0C FD 5C 08 B4 FD A0   .......d...\....
+04D0- 83 0C FD 5C D8 E8 BF 68 83 0C FD 5C 01 BA FD 2C   ...\...h...\...,
+04E0- F2 B3 3D 62 01 BA D5 68 D8 E8 BF 64 83 0C FD 5C   ..=b...h...d...\
+04F0- 35 B4 FD E4 00 BC 7D 86 D9 E8 AB 64 D9 E8 97 68   5.....}....d...h
+0500- D9 EC BF 68 83 0C FD 5C D8 E8 BF 68 83 0C FD 5C   ...h...\...h...\
+0510- D8 E8 BF 64 83 0C FD 5C DD C0 BD A0 00 00 7C 5C   ...d...\......|\
+0520- E0 BA BD A0 08 B4 FD A0 01 BA FD 2C 00 BB 7D 62   ...........,..}b
+0530- D9 E8 AB 64 D9 E8 97 68 83 0C FD 5C D8 E8 BF 68   ...d...h...\...h
+0540- 83 0C FD 5C D8 E8 BF 64 83 0C FD 5C 4B B4 FD E4   ...\...d...\K...
+0550- D9 EC BF 64 83 0C FD 5C D8 E8 BF 68 83 0C FD 5C   ...d...\...h...\
+0560- F2 B3 3D 62 00 BC E9 A0 01 BC D5 A0 D8 E8 BF 64   ..=b...........d
+0570- 83 0C FD 5C D9 EC BF 68 DE C0 BD A0 00 00 7C 5C   ...\...h......|\
+0580- D9 E8 BF 64 83 0C FD 5C D8 E8 BF 68 83 0C FD 5C   ...d...\...h...\
+0590- D9 E8 BF 68 83 0C FD 5C D8 EC BF 64 D9 EC BF 64   ...h...\...d...d
+05A0- 00 00 7C 5C D9 E8 BF 68 D9 EC BF 68 83 0C FD 5C   ..|\...h...h...\
+05B0- D8 E8 BF 68 D8 EC BF 68 83 0C FD 5C D9 E8 BF 64   ...h...h...\...d
+05C0- 83 0C FD 5C D8 E8 BF 64 83 0C FD 5C 00 00 7C 5C   ...\...d...\..|\
+05D0- D9 EC BF 64 D8 E8 BF 68 D8 EC BF 68 83 0C FD 5C   ...d...h...h...\
+05E0- 09 B4 FD A0 D8 E8 BF 64 83 0C FD 5C 83 0C FD 5C   .......d...\...\
+05F0- D8 E8 BF 68 83 0C FD 5C F2 B3 3D 62 82 00 54 5C   ...h...\..=b..T\
+0600- 7A B4 FD E4 00 00 7C 5C F1 BF BD A0 34 BE FD 80   z.....|\....4...
+0610- 00 BE FD F8 00 00 7C 5C E0 C2 BD 08 04 C0 FD 80   ......|\........
+0620- E0 C4 BD 08 04 C0 FD 80 E0 C6 BD 08 04 C0 FD 80   ................
+0630- E0 C8 BD 08 E2 B6 BD A0 0F B6 FD 28 0E B6 FD 60   ...........(...`
+0640- DB C2 BD 68 6A E8 FC 5C E1 C0 BD A0 00 C0 FD 68   ...hj..\.......h
+0650- 49 C0 FC 5C E0 CA BD A0 E2 C0 BD A0 08 C0 FD 28   I..\...........(
+0660- FF C0 FD 60 49 C0 FC 5C 01 CA FD 2C E0 CA BD 68   ...`I..\...,...h
+0670- E2 C0 BD A0 FF C0 FD 60 49 C0 FC 5C 01 CA FD 2C   .......`I..\...,
+0680- E0 CA BD 68 6A E8 FC 5C E1 C0 BD A0 01 C0 FD 68   ...hj..\.......h
+0690- 49 C0 FC 5C 01 CA FD 2C E0 CA BD 68 01 C8 7D 86   I..\...,...h..}.
+06A0- 01 C0 E9 A0 00 C0 D5 A0 30 90 FC 5C E3 C0 3D 00   ........0..\..=.
+06B0- 01 C6 FD 80 A8 C8 FD E4 61 D2 FC 5C E5 C0 BD A0   ........a..\....
+06C0- 00 00 7C 5C E0 C2 BD 08 04 C0 FD 80 E0 C4 BD 08   ..|\............
+06D0- 04 C0 FD 80 E0 C6 BD 08 04 C0 FD 80 E0 C8 BD 08   ................
+06E0- E2 B6 BD A0 0F B6 FD 28 0E B6 FD 60 DB C2 BD 68   .......(...`...h
+06F0- 6A E8 FC 5C E1 C0 BD A0 00 C0 FD 68 49 C0 FC 5C   j..\.......hI..\
+0700- E0 CA BD A0 E2 C0 BD A0 08 C0 FD 28 FF C0 FD 60   ...........(...`
+0710- 49 C0 FC 5C 01 CA FD 2C E0 CA BD 68 E2 C0 BD A0   I..\...,...h....
+0720- FF C0 FD 60 49 C0 FC 5C 01 CA FD 2C E0 CA BD 68   ...`I..\...,...h
+0730- 01 CA FD 2D D7 CA B1 68 E3 C0 BD 00 01 C6 FD 80   ...-...h........
+0740- 49 C0 FC 5C E0 CA BD 68 CD C8 FD E4 61 D2 FC 5C   I..\...h....a..\
+0750- E5 C0 BD A0 00 00 7C 5C 00 00 00 80 67 36 D5 40   ......|\....g6.@
+0760- 38 05 C5 40 C4 3C 0B 0A 34 C7 48 C7 40 28 36 EC   8..@.<..4.H.@(6.
+0770- C5 3C C4 40 0A 02 04 7A C4 3C 33 32 67 36 D5 40   .<.@...z.<32g6.@
+0780- 36 C5 40 C4 40 0A 02 04 7A 32 67 36 D5 40 37 00   6.@.@...z2g6.@7.
+0790- C5 40 C4 40 0A 02 04 7A 32 67 36 D5 40 37 21 C5   .@.@...z2g6.@7!.
+07A0- 40 C4 40 0A 02 04 7A 36 D4 40 61 32 67 36 D5 40   @.@...z6.@a2g6.@
+07B0- 37 01 C5 40 C4 40 0A 02 04 7A 36 D4 40 61 32 67   7..@.@...z6.@a2g
+07C0- 36 D5 40 38 06 C5 40 C4 40 0A 02 04 7A 36 D4 40   6.@8..@.@...z6.@
+07D0- 61 32 67 36 D5 40 37 22 C5 40 C4 40 0A 02 04 7A   a2g6.@7".@.@...z
+07E0- 36 D4 40 61 32 00 64 68 6C 63 36 05 06 0A 02 34   6.@a2.dhlc6....4
+07F0- 33 32 00 64 68 6C 63 37 00 05 06 0A 02 34 33 32   32.dhlc7.....432
+0800- 00 64 68 6C 63 37 01 05 06 0A 02 34 33 32 00 64   .dhlc7.....432.d
+0810- 68 6C 73 36 05 07 0A 02 34 33 35 33 32 00 64 68   hls6....43532.dh
+0820- 6C 73 37 00 05 07 0A 02 34 33 35 33 32 00 64 68   ls7.....43532.dh
+0830- 6C 73 37 01 05 07 0A 02 34 33 35 33 32 6C 37 23   ls7.....43532l7#
+0840- E2 38 0E E8 6A 4A 01 64 05 02 00 64 68 35 EA 05   .8..jJ.d...dh5..
+0850- 05 61 01 64 05 03 60 33 32 00 00 00 51 54 49 10   .a.d..`32...QTI.
+0860- FE 00 00 00 44 45 56 49 44 10 FF 00 00 00 54 45   ....DEVID.....TE
+0870- 4D 50 52 45 47 10 00 00 00 00 48 55 4D 49 44 52   MPREG.....HUMIDR
+0880- 45 47 10 01 00 00 00 43 4F 4E 46 49 47 52 45 47   EG.....CONFIGREG
+0890- 10 02 00 00 00 41 43 4B 10 00 00 00 00 4E 41 4B   .....ACK.....NAK
+08A0- 10 01 00 00 00 58 4D 49 54 10 00 00 00 00 52 45   .....XMIT.....RE
+08B0- 43 56 10 01 00 00 00 53 54 41 52 54 01 57 41 49   CV.....START.WAI
+08C0- 54 4D 53 01 52 45 41 44 54 45 4D 50 48 55 4D 49   TMS.READTEMPHUMI
+08D0- 44 04 57 52 49 54 45 43 4F 4E 46 49 47 03 52 45   D.WRITECONFIG.RE
+08E0- 41 44 43 4F 4E 46 49 47 02 52 45 53 45 54 02 53   ADCONFIG.RESET.S
+08F0- 45 54 48 45 41 54 03 53 45 54 4D 4F 44 45 03 52   ETHEAT.SETMODE.R
+0900- 45 41 44 4D 4F 44 45 02 42 41 54 54 45 52 59 53   EADMODE.BATTERYS
+0910- 54 41 54 55 53 02 52 45 41 44 54 45 4D 50 52 45   TATUS.READTEMPRE
+0920- 53 4F 4C 55 54 49 4F 4E 02 52 45 41 44 48 55 4D   SOLUTION.READHUM
+0930- 49 44 49 54 59 52 45 53 4F 4C 55 54 49 4F 4E 02   IDITYRESOLUTION.
+0940- 57 52 49 54 45 54 45 4D 50 52 45 53 4F 4C 55 54   WRITETEMPRESOLUT
+0950- 49 4F 4E 03 57 52 49 54 45 48 55 4D 49 44 49 54   ION.WRITEHUMIDIT
+0960- 59 52 45 53 4F 4C 55 54 49 4F 4E 03 52 45 41 44   YRESOLUTION.READ
+0970- 52 45 47 49 53 54 45 52 03 52 45 41 44 53 4E 03   REGISTER.READSN.
+0980- 52 45 41 44 54 45 4D 50 03 52 45 41 44 48 55 4D   READTEMP.READHUM
+0990- 49 44 03 52 45 41 44 44 45 56 49 43 45 49 44 02   ID.READDEVICEID.
+09A0- 52 45 41 44 4D 41 4E 55 46 41 43 54 55 52 45 52   READMANUFACTURER
+09B0- 02                                                .
+HDC10x0,spin
+Library of routines for the TI Humidity/Temperature Sensor  
+ Reads Temperature and humidity from HDC1000 sensor but does not use DRDY pin 
+  as the clock must be kept high for it to work.
+ Should also work for HDC1008 and HDC1050 but these do not have DRDY pin
+-------------------
+ Consider using the HDC1080 as this is +-2% accuracy rather than 3% humidity.
+ Temperature is +-0.2C  (March 2016) 
+----------------------
+ Temperature and humidity are displayed on Parallax serial displays 27976 etc.
+  Author: Michael Forsyth
+  
+ Updated: March 2016
+ Designed For: P8X32A
+ Version: 1.0
+ Copyright (c) 2015 Michael P Forsyth
+ See end of file for terms of use.
+
+
+
+Object "HDC00x0" Interface:
+
+PUB  Start(HDCclockPin)
+PUB  WaitMS(millisec)
+PUB  ReadTempHumid(SCLPin, devAddr, TempAddr, HumidAddr) : x
+PUB  WriteConfig(SCLPin, devAddr, config) : x
+PUB  ReadConfig(SCLPin, devAddr)
+PUB  Reset(SCLPin, devAddr) : x
+PUB  SetHeat(SCLPin, devAddr, status) : x
+PUB  SetMode(SCLPin, devAddr, status) : x
+PUB  ReadMode(SCLPin, devAddr)
+PUB  BatteryStatus(SCLPin, devAddr)
+PUB  ReadTempResolution(SCLPin, devAddr)
+PUB  ReadHumidityResolution(SCLPin, devAddr)
+PUB  WriteTempResolution(SCLPin, devAddr, resolution)
+PUB  WriteHumidityResolution(SCLPin, devAddr, resolution)
+PUB  ReadRegister(SCLPin, devAddr, regAddr) : data
+PUB  ReadSN(SCLPin, devAddr, SNaddr)
+PUB  ReadTemp(SCLPin, devAddr, TempAddr) : x
+PUB  ReadHumid(SCLPin, devAddr, HumidAddr) : x
+PUB  ReadDeviceID(SCLPin, devAddr)
+PUB  ReadManufacturer(SCLPin, devAddr)
+
+Program:  534 Longs
+Variable: 0 Longs
+ TI Temp/Humidity sensor  HDC1000 Registers 
+ Manufacturer ID $5449
+
+_______________________
+PUB  Start(HDCclockPin)
+
+
+_____________________
+PUB  WaitMS(millisec)
+
+
+____________________________________________________________
+PUB  ReadTempHumid(SCLPin, devAddr, TempAddr, HumidAddr) : x
+
+
+_____________________________________________
+PUB  WriteConfig(SCLPin, devAddr, config) : x
+
+
+________________________________
+PUB  ReadConfig(SCLPin, devAddr)
+
+
+_______________________________
+PUB  Reset(SCLPin, devAddr) : x
+
+
+_________________________________________
+PUB  SetHeat(SCLPin, devAddr, status) : x
+
+ turns the heater on or off 
+ returns 0 on invalid status  4 on success
+
+_________________________________________
+PUB  SetMode(SCLPin, devAddr, status) : x
+
+
+______________________________
+PUB  ReadMode(SCLPin, devAddr)
+
+  Reads mode and returns 1 if temp&Humidity  or 0 if Temp or Humidity    
+
+___________________________________
+PUB  BatteryStatus(SCLPin, devAddr)
+
+Could also be power status   < 2.8v or > 2.8v Returns 0= ok or 1=low
+
+________________________________________
+PUB  ReadTempResolution(SCLPin, devAddr)
+
+ Reads temperature resolution. Returns 0 for 14 bit and 1 for 11 bit      
+
+____________________________________________
+PUB  ReadHumidityResolution(SCLPin, devAddr)
+
+ Reads humidity resolution. Returns 14 for 14 bit, 11 for 11 bit and 8 for 8 bit      
+
+_____________________________________________________
+PUB  WriteTempResolution(SCLPin, devAddr, resolution)
+
+
+_________________________________________________________
+PUB  WriteHumidityResolution(SCLPin, devAddr, resolution)
+
+
+__________________________________________________
+PUB  ReadRegister(SCLPin, devAddr, regAddr) : data
+
+ reads the entire register and returns most sig 16 bits
+
+____________________________________
+PUB  ReadSN(SCLPin, devAddr, SNaddr)
+
+
+____________________________________________
+PUB  ReadTemp(SCLPin, devAddr, TempAddr) : x
+
+
+______________________________________________
+PUB  ReadHumid(SCLPin, devAddr, HumidAddr) : x
+
+
+__________________________________
+PUB  ReadDeviceID(SCLPin, devAddr)
+
+
+______________________________________
+PUB  ReadManufacturer(SCLPin, devAddr)
+
+âÿŒâÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿÿ
+âÿ‚                                                   TERMS OF USE: MIT License                                                  âÿ‚                                                            
+âÿÿâÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿÿ
+âÿ‚Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    âÿ‚ 
+âÿ‚files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    âÿ‚
+âÿ‚modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Softwareâÿ‚
+âÿ‚is furnished to do so, subject to the following conditions:                                                                   âÿ‚
+âÿ‚                                                                                                                              âÿ‚
+âÿ‚The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.âÿ‚
+âÿ‚                                                                                                                              âÿ‚
+âÿ‚THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          âÿ‚
+âÿ‚WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         âÿ‚
+âÿ‚COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   âÿ‚
+âÿ‚ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         âÿ‚
+âÿÿâÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿ€âÿÿ

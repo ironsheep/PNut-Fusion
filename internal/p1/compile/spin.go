@@ -35,13 +35,14 @@ func (o *Object) compileBody(r *reader, m *Method) *token.Error {
 		return err
 	}
 	p.endLine()
+	m.CodeEnd = o.Image.Len()
 	return p.strs.place(p)
 }
 
 // put writes the byte c after the last.
 func (p *methodPass) put(c byte) *token.Error {
 	if err := p.o.Image.put(c); err != nil {
-		return p.fail(errtext.ObjectTooBig)
+		return p.fail(p.o.Image.tooBig())
 	}
 	return nil
 }

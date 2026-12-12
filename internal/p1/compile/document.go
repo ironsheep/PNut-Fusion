@@ -1,7 +1,6 @@
 package compile
 
 import (
-	"encoding/binary"
 	"strconv"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
@@ -33,16 +32,16 @@ func (o *Object) PrintObject() *token.Error {
 // variables, and, when the text has any doc comment after its first block, each
 // method's interface again with the doc comments that come before it (OpenSpin
 // d1991aa PropellerCompiler.cpp:1864-2108). The documentation has a buffer of
-// its own, of listing.Limit bytes; an error is that buffer being full, and it
-// blames the element the documentation was reading when it noticed.
+// its own, of listing.Limit bytes, which holds the object's text and nothing
+// else: OpenSpin writes each object's text over the last one's in one array,
+// and prints the tail of a longer one after a text that does not end its last
+// line (ledger entry 46). An error is that buffer being full, and it blames
+// the element the documentation was reading when it noticed.
 func (o *Object) Document() *token.Error {
 	if !o.Options.Doc || o.Options.DatOnly {
 		return nil
 	}
 	d := &docPass{f: o.Text, out: listing.NewBuffer(listing.Limit), mode: true}
-	if o.Options.DocArray != nil {
-		d.out = listing.NewBufferOn(o.Options.DocArray)
-	}
 
 	// The doc comments at the top of the text print as the first elements are
 	// read, up to the first that is not the end of a line.
@@ -65,10 +64,11 @@ func (o *Object) Document() *token.Error {
 	if err := d.printAll(start); err != nil {
 		return err
 	}
-	header := o.File.Encode()
-	variables := int16(binary.LittleEndian.Uint16(header[0:])) >> 2
-	program := int16(binary.LittleEndian.Uint16(header[2:])) >> 2
-	sizes := "\rProgram:  " + strconv.Itoa(int(program)) + " Longs\rVariable: " + strconv.Itoa(int(variables)) + " Longs\r"
+	// The sizes are counts of longs, taken from the file itself. OpenSpin reads
+	// them from the file's 16-bit words as signed, so a program of 32 KiB or
+	// more prints a negative size (ledger entry 14).
+	program, variables := len(o.File.Program)>>2, o.File.VarSize>>2
+	sizes := "\rProgram:  " + strconv.Itoa(program) + " Longs\rVariable: " + strconv.Itoa(variables) + " Longs\r"
 	if !d.out.PutString(sizes) {
 		return d.fail()
 	}
@@ -187,13 +187,16 @@ func (d *docPass) nextPub() bool {
 // declaration reads the declaration of the method whose PUB designator was read
 // last, and, when write is set, writes its interface: its name, as spelled;
 // its parameters, as spelled between "(" and ")", with a blank after each comma
-// in place of the blanks the source has; and " : " when it has a result, of
-// which the name is not written. It returns the width the interface takes with
+// in place of the blanks the source has; and, when it has a result, " : " and
+// the result's name, as spelled. It returns the width the interface takes with
 // "PUB  " before it and a CR after it, and false when the buffer is full. The
 // next token to read is the one after the designator again.
 //
-// The parameters are read from the text, character by character, not from the
-// tokens (OpenSpin d1991aa PropellerCompiler.cpp:1864-1970).
+// The parameters and the result are read from the text, character by
+// character, not from the tokens (OpenSpin d1991aa
+// PropellerCompiler.cpp:1864-1970). OpenSpin's scan of the result never moves
+// past the colon, so it writes no name and counts none in the width (ledger
+// entry 15).
 func (d *docPass) declaration(write bool) (width int, ok bool) {
 	saved := d.at
 	name := d.next()
@@ -223,11 +226,19 @@ func (d *docPass) declaration(write bool) (width int, ok bool) {
 			}
 		}
 	}
-	// The scan stops at the colon, which is not a character of a name, so what
-	// follows it is never read: the result's name is not written.
 	if skipBlanks(src, &scan) == ':' {
 		width += 3
 		if write && !d.out.PutString(" : ") {
+			return 0, false
+		}
+		scan++
+		skipBlanks(src, &scan)
+		result := scan
+		for scan < len(src) && nameChar(src[scan]) {
+			scan++
+		}
+		width += scan - result
+		if write && !d.out.PutBytes(src[result:scan]) {
 			return 0, false
 		}
 	}
@@ -237,6 +248,12 @@ func (d *docPass) declaration(write bool) (width int, ok bool) {
 		return 0, false
 	}
 	return width, true
+}
+
+// nameChar reports whether c is a character of a name: a letter, a digit or
+// "_".
+func nameChar(c byte) bool {
+	return 'A' <= c && c <= 'Z' || 'a' <= c && c <= 'z' || '0' <= c && c <= '9' || c == '_'
 }
 
 // skipBlanks moves *at past the blanks and tabs of src from it, and returns the

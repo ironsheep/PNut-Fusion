@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -22,13 +23,29 @@ func goldenText(t *testing.T, dir, name string) string {
 	return string(b)
 }
 
+// expectedText returns the text a run's artifact is held to: the expected file
+// beside the golden name of the corpus folder dir, where the run's corrected
+// behaviour has one, or else the golden.
+func expectedText(t *testing.T, dir, name string) string {
+	t.Helper()
+	path, absent := p1corpus.Expected(filepath.Join(dir, name))
+	if absent {
+		t.Fatalf("%s: the corrected run writes no such artifact", name)
+	}
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
 // The top object's listing and documentation are what OpenSpin prints for -d
 // and -v after the program's size (CLI/basic): the lines of its symbols, the
 // distiller's count, the object's bytes, and the interface of its methods,
-// among them one with a result.
+// among them one with a result, whose name it writes (ledger entry 15).
 func TestReportMatchesGolden(t *testing.T) {
 	dir := filepath.Join(corpus, "CLI-tests", "basic")
-	golden := goldenText(t, dir, "top.loud.d.v.stdout.GOLD")
+	golden := expectedText(t, dir, "top.loud.d.v.stdout.GOLD")
 	_, want, ok := strings.Cut(golden, "Program size is 76 bytes\n")
 	if !ok {
 		t.Fatal("golden has no program size line")
@@ -104,10 +121,75 @@ func TestListingOverflowCarriesIntoTheNextObject(t *testing.T) {
 	}
 }
 
+// documentation compiles the top of files with -d, and with -M eeprom where it
+// is not 0, and returns its documentation.
+func documentation(t *testing.T, files map[string]string, eeprom int) (string, *Result) {
+	t.Helper()
+	res, err := compileIn(writeFiles(t, files), "top.spin", Config{Preprocess: preproc.OpenSpin(false), Doc: true, EepromSize: eeprom})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(res.Top.Report.Documentation.Lines()), res
+}
+
+// Each method's interface ends with its result's name, as spelled, after the
+// blanks and tabs that follow the colon, and its underline is as wide as the
+// whole interface (ledger entry 15).
+func TestDocumentationWritesResultNames(t *testing.T) {
+	doc, _ := documentation(t, map[string]string{"top.spin": "'' top\r" +
+		"PUB first(a, b) : r\r  r := a\r" +
+		"PUB second:Res_2\r" +
+		"PUB third(x) :\t  tabbed\r" +
+		"PUB fourth(y)\r"}, 0)
+	for _, line := range []string{
+		"PUB  first(a, b) : r\n",
+		"PUB  second : Res_2\n",
+		"PUB  third(x) : tabbed\n",
+		"PUB  fourth(y)\n",
+		"\n" + strings.Repeat("_", len("PUB  first(a, b) : r")) + "\nPUB  first(a, b) : r\n",
+		"\n" + strings.Repeat("_", len("PUB  second : Res_2")) + "\nPUB  second : Res_2\n",
+		"\n" + strings.Repeat("_", len("PUB  third(x) : tabbed")) + "\nPUB  third(x) : tabbed\n",
+	} {
+		if !strings.Contains(doc, line) {
+			t.Errorf("no %q in the documentation:\n%s", line, doc)
+		}
+	}
+}
+
+// The sizes the documentation prints are counts of longs, never negative: a
+// program of 32 KiB or more prints its size (ledger entry 14).
+func TestDocumentationSizesAreCounts(t *testing.T) {
+	doc, res := documentation(t, map[string]string{"top.spin": "PUB main\r\rDAT\r  byte 0[40000]\r"}, 65536)
+	longs := len(res.Top.File.Program) >> 2
+	if longs < 0x2000 {
+		t.Fatalf("a program of %d longs proves nothing", longs)
+	}
+	if want := "\nProgram:  " + strconv.Itoa(longs) + " Longs\nVariable: 0 Longs\n"; !strings.Contains(doc, want) {
+		t.Errorf("no %q in the documentation:\n%s", want, doc)
+	}
+}
+
+// Each object's documentation is its own text and nothing else: a top whose
+// last doc comment ends its text without a line end prints none of a child's
+// longer documentation after it (ledger entry 46).
+func TestDocumentationHoldsOnlyItsObject(t *testing.T) {
+	doc, _ := documentation(t, map[string]string{
+		"top.spin":   "OBJ\r  c : \"child\"\rPUB main\r  c.go\r{{ top text }}",
+		"child.spin": "'' " + strings.Repeat("childtext ", 40) + "\rPUB go\r",
+	}, 0)
+	if strings.Contains(doc, "childtext") {
+		t.Errorf("the top's documentation holds the child's text:\n%s", doc)
+	}
+	if !strings.HasSuffix(doc, " top text ") && !strings.HasSuffix(doc, " top text \n") {
+		t.Errorf("the top's documentation does not end with its last doc comment:\n%q", doc)
+	}
+}
+
 // The documentation of an object that does not fit its own 2,000,000 bytes
 // fails the compile at the element the documentation was reading when it
 // found the buffer full, in each of the CLI cases whose text fills the
-// documentation to a different place.
+// documentation to a different place. The result names the documentation
+// writes (ledger entry 15) move three of those places on.
 func TestDocumentationTooLarge(t *testing.T) {
 	if testing.Short() {
 		t.Skip("generated texts of 2,000 lines of doc comments")
@@ -123,7 +205,7 @@ func TestDocumentationTooLarge(t *testing.T) {
 		}
 		cases++
 		t.Run(c.Name, func(t *testing.T) {
-			want := goldenText(t, filepath.Join(corpus, "CLI-tests", c.Name), "top.d.errout.GOLD")
+			want := expectedText(t, filepath.Join(corpus, "CLI-tests", c.Name), "top.d.errout.GOLD")
 			dir := t.TempDir()
 			for _, g := range c.Generated {
 				var b bytes.Buffer

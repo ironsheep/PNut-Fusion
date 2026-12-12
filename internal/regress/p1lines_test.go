@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
-	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objlayout"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
@@ -49,36 +48,12 @@ func (j *p1Judgement) checkLines(leg *lineLeg) {
 		return
 	}
 	leg.count("")
-	// A compile of DAT blocks alone has no tables to compare with, under the
-	// rule or not.
-	if l := r.BuiltP1.Lines; l != nil && l.Tables && p1TablesWrapped(r.BuiltP1) {
-		leg.wrap(fmt.Sprintf("%s/%s [%s]", j.area(), j.leg.c.Name, j.leg.run.ID()))
-	}
 	if err := checkP1LineTable(r.BuiltP1); err != nil {
 		j.fail("", "line table does not account for the image:\n%v", err)
 	}
 	if err := checkP1Annotated(r.BuiltP1); err != nil {
 		j.fail("", "annotated listing does not account for the image:\n%v", err)
 	}
-}
-
-// wrappedTablesEntry is the entry of the committed ledger of OpenSpin's
-// defects that p1TablesWrapped follows: an image of 64 KiB or more is cut
-// short, its 16-bit fields wrapped.
-const wrappedTablesEntry = 8
-
-// p1TablesWrapped reports whether the image of a compile has tables that are
-// not the reference for where its records of no line lie: those of a top
-// object whose program was 0x10000 bytes or more before distilling. OpenSpin
-// keeps the lengths and offsets of an object's tables, and the distiller's
-// map of the objects, in 16 bits, and writes such a program all the same
-// (ledger entry 8): its tables hold those lengths and offsets cut to 16 bits,
-// not where its objects, methods and returns lie, and the distiller lays
-// objects over each other at the wrapped offsets. Such a compile's table is
-// checked on its bytes and lines in full, and its records of no line are not
-// compared with the image's tables.
-func p1TablesWrapped(res *program.Result) bool {
-	return len(res.Top.File.Program)+res.Top.Distilled >= 0x10000
 }
 
 // area names the run's area as the leg's summary does: its folder's name
@@ -131,33 +106,14 @@ func readIf(path string) ([]byte, bool) {
 // image (linetable.Check): the records' bytes, read from the image at their
 // hub addresses, reproduce the code exactly, each source record names a line
 // of a file the compile read, and the records of no line are where the
-// image's tables put them (p1Structure), unless those tables wrapped
-// (p1TablesWrapped).
+// image's tables put them (p1Structure).
 func checkP1LineTable(res *program.Result) error {
 	l := res.Lines
 	if l == nil {
 		return errors.New("the compile recorded no line table")
 	}
-	var structure []linetable.Record
-	var err error
-	if p1TablesWrapped(res) {
-		structure = unplaced(l.Records)
-	} else {
-		structure, err = p1Structure(l)
-	}
+	structure, err := p1Structure(l)
 	return errors.Join(err, linetable.Check(l.Records, l.Code, res.Image, l.HubBase, linesOf(l.Sources), structure))
-}
-
-// unplaced returns the records of no line, each where it is: the structure
-// that holds them to nothing but themselves.
-func unplaced(records []linetable.Record) []linetable.Record {
-	var out []linetable.Record
-	for _, r := range records {
-		if r.Kind != linetable.Source && r.Kind != linetable.Fill {
-			out = append(out, r)
-		}
-	}
-	return out
 }
 
 // p1Structure returns the records of no line that the image's tables place,
@@ -280,43 +236,6 @@ func TestP1LineTableOfALinkedDistilledChild(t *testing.T) {
 		return r.Kind == linetable.Source && r.File != top
 	}) {
 		t.Error("no record of a child's line")
-	}
-}
-
-// A run whose program was 0x10000 bytes or more before distilling is checked
-// without the image's tables, which do not place its records, and its check
-// keeps the rest of its strength: with any one record left out, or any one
-// record's offset one byte on, it fails. A program of less is never left to
-// that rule: not the 30,000-byte control of the same defect, not a program
-// one byte short of 0x10000 with its distilled bytes counted, nor any of the
-// runs the check of the check compiles.
-func TestP1WrappedTablesKeepTheBytesAndLinesCheck(t *testing.T) {
-	wrapped := p1LineCase{"CLI-tests", "own_size_over_64k_truncated", "top.spin"}
-	res := wrapped.compile(t)
-	if !p1TablesWrapped(res) {
-		t.Fatalf("%s: a program of %d bytes, %d distilled, is not under the rule", wrapped.name, len(res.Top.File.Program), res.Top.Distilled)
-	}
-	if _, err := p1Structure(res.Lines); err == nil {
-		t.Errorf("%s: the image's tables place its records; the rule is not needed", wrapped.name)
-	}
-	if err := checkP1LineTable(res); err != nil {
-		t.Fatalf("%s: the whole table fails: %v", wrapped.name, err)
-	}
-	requireRecordsMatter(t, wrapped.name, &res.Lines.Records, true, func() error { return checkP1LineTable(res) })
-
-	control := p1LineCase{"CLI-tests", "own_size_under_64k_control", "top.spin"}
-	for _, c := range append([]p1LineCase{control}, p1LineCases...) {
-		if res := c.compile(t); p1TablesWrapped(res) {
-			t.Errorf("%s/%s: a program of %d bytes, %d distilled, is under the rule", c.area, c.name, len(res.Top.File.Program), res.Top.Distilled)
-		}
-	}
-	short := &program.Result{Top: &program.Object{File: objfile.File{Program: make([]byte, 0xFFF0)}, Distilled: 0xF}}
-	if p1TablesWrapped(short) {
-		t.Error("a program of 0xFFFF bytes before distilling is under the rule")
-	}
-	short.Top.Distilled++
-	if !p1TablesWrapped(short) {
-		t.Error("a program of 0x10000 bytes before distilling is not under the rule")
 	}
 }
 

@@ -1,0 +1,233 @@
+Compiling...
+DHTnn_Object.spin
+|-FloatMath.spin
+Done.
+Program size is 1164 bytes
+TYPE: 43   VALUE: 00000028 (00000000)   NAME: MAX_SAMPLES
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: STARTDHTNN
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: DHTNN_READ
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: MEASUREMENTINIT
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: MEASUREMENTSTART
+TYPE: 4F   VALUE: 00000006 (00000000)   NAME: F
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: FFLOAT
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: FROUND
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: FTRUNC
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: FNEG
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: FABS
+TYPE: 50   VALUE: 00000106 (00000000)   NAME: FSQR
+TYPE: 50   VALUE: 00000207 (00000000)   NAME: FADD
+TYPE: 50   VALUE: 00000208 (00000000)   NAME: FSUB
+TYPE: 50   VALUE: 00000209 (00000000)   NAME: FMUL
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: FDIV
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: APIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: DEVICE
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: MEASUREMENTSTACK
+TYPE: 47   VALUE: 000000D0 (00000000)   NAME: CLKPERMICRO
+TYPE: 47   VALUE: 000000D4 (00000000)   NAME: CLKMINPULSE
+TYPE: 47   VALUE: 000000D8 (00000000)   NAME: MEASUREMENTCOG
+TYPE: 47   VALUE: 000000DC (00000000)   NAME: MEASURING
+TYPE: 47   VALUE: 000000E0 (00000000)   NAME: MEASUREMENTVALUES
+TYPE: 47   VALUE: 00000180 (00000000)   NAME: TEMPERATUREPTR
+TYPE: 47   VALUE: 00000184 (00000000)   NAME: HUMIDITYPTR
+TYPE: 47   VALUE: 00000188 (00000000)   NAME: STATUSPTR
+TYPE: 4A   VALUE: 0000001C (00000000)   NAME: MEASURECOG
+TYPE: 4A   VALUE: 0000004C (00000030)   NAME: WAIT
+TYPE: 4A   VALUE: 00000060 (00000044)   NAME: MEASURE
+TYPE: 4A   VALUE: 000000A0 (00000084)   NAME: DONE
+TYPE: 4A   VALUE: 000000AC (00000090)   NAME: APINNUM
+TYPE: 4A   VALUE: 000000B0 (00000094)   NAME: MAXSAMPLE
+TYPE: 4A   VALUE: 000000B4 (00000098)   NAME: MEASURINGSTATUSPTR
+TYPE: 4A   VALUE: 000000B8 (0000009c)   NAME: ARRAYPTR
+TYPE: 4A   VALUE: 000000BC (000000a0)   NAME: ARRAYPTRSAVE
+TYPE: 4A   VALUE: 000000C0 (000000a4)   NAME: TIMEOUTTICKS
+TYPE: 4A   VALUE: 000000C4 (000000a8)   NAME: APINMASK
+TYPE: 4A   VALUE: 000000C8 (000000ac)   NAME: P1
+TYPE: 4A   VALUE: 000000CC (000000b0)   NAME: T1
+TYPE: 4A   VALUE: 000000D0 (000000b4)   NAME: T2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEVICEPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEVICEMODEL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TEMPPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HUMPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: STATPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: HUMID
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: BYTECOUNT
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: BITCOUNT
+TYPE: 4E   VALUE: 00000028 (00000000)   NAME: PULSEWIDTH
+TYPE: 4E   VALUE: 0000002C (00000000)   NAME: PARITY
+TYPE: 4E   VALUE: 00000030 (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 00000034 (00000000)   NAME: TR
+TYPE: 4E   VALUE: 00000038 (00000000)   NAME: HR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PAPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PMEASURINGSTATUS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PMEASUREMENTVALUES
+
+Distilled longs: 0
+
+OBJ bytes: 1229
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 8C 01 7C 04 8C 02 06 01 D4 00 00 00 F3 00 00 00   ..|.............
+0010- FF 00 38 00 6F 02 00 00 78 02 00 00 8C 02 8C 01   ..8.o...x.......
+0020- F0 57 BC A0 2B 48 BC 08 04 56 FC 80 2B 4C BC 08   .W..+H...V..+L..
+0030- 04 56 FC 80 2B 50 BC 08 01 54 FC A0 24 54 BC 2C   .V..+P...T..$T.,
+0040- 1F F0 FF 58 01 F4 FF A0 1F F2 FF 58 01 F6 FF A0   ...X.......X....
+0050- 26 58 BC 0A 0C 00 68 5C 28 4E BC A0 00 5A FC A0   &X....h\(N...Z..
+0060- 00 FA FF A0 00 58 FC A1 2A 54 3C F0 FD 59 BC A0   .....X..*T<..Y..
+0070- 29 58 3C 87 21 00 44 5C 00 F8 FF A0 2A 54 3C F4   )X<.!.D\....*T<.
+0080- FC 59 BC A0 27 58 3C 08 04 4E FC 80 FD 59 BC A0   .Y..'X<..N...Y..
+0090- 29 58 3C 87 21 00 44 5C 01 5A FC 80 2D 4A 3C 86   )X<.!.D\.Z..-J<.
+00A0- 11 00 54 5C 00 58 FC A0 26 58 3C 08 0C 00 7C 5C   ..T\.X..&X<...|\
+00B0- 00 00 00 00 28 00 00 00 00 00 00 00 00 00 00 00   ....(...........
+00C0- 00 00 00 00 00 84 D7 17 00 00 00 00 00 00 00 00   ................
+00D0- 00 00 00 00 00 00 00 00 64 41 68 45 34 C9 80 D8   ........dAhE4...
+00E0- 01 40 CB 80 DC CB 80 E0 05 04 6C C9 81 80 70 C9   .@........l...p.
+00F0- 81 84 74 C9 81 88 32 C8 80 D8 35 FE 0A 04 C8 80   ..t...2...5.....
+0100- D8 21 32 35 C0 3A 0F 42 40 F6 C9 80 D0 C8 80 D0   .!25.:.B@.......
+0110- 38 30 F4 C9 80 D4 35 C0 37 00 F4 3F 91 EC 23 40   80....5.7..?..#@
+0120- 3D D6 1C 40 3D D4 1C 35 CD 20 35 CC 20 DD 04 35   =..@=..5. 5. ..5
+0130- 37 01 CE 20 02 74 35 C0 37 01 F6 3F 91 EC 23 40   7.. .t5.7..?..#@
+0140- 3D D6 1C 40 3D D4 18 44 38 0B FC 0A 0D C8 80 D0   =..@=..D8.......
+0150- 39 4E 20 F4 3F 91 EC 23 04 0A 35 C0 39 07 D0 F6   9N .?..#..5.9...
+0160- 3F 91 EC 23 40 3D D4 1C 40 3D D6 18 40 F3 40 F3   ?..#@=..@=..@.@.
+0170- 35 1F 40 F3 40 F3 35 1B 40 F3 40 F3 35 1F 01 05   5.@.@.5.@.@.5...
+0180- 05 C8 80 DC 35 FC 0B 02 04 77 35 CD 30 35 CD 20   ....5....w5.05. 
+0190- 37 22 CD 24 CB 80 E0 CE 30 AE D0 CD 28 CC 28 C8   7".$....0...(.(.
+01A0- 80 D4 FA 0A 08 CC 24 F3 CC 20 DE 04 4A 37 22 35   ......$.. ..J7"5
+01B0- CE 24 02 60 35 37 01 CE 20 02 55 35 DC 04 36 DC   .$.`57.. .U5..6.
+01C0- 04 EC 37 00 DC 04 EC 37 21 DC 04 EC 37 27 E8 37   ..7....7!...7'.7
+01D0- 01 DC 04 FC CD 2C CC 2C 0A 80 48 44 38 0B FC 0A   .....,.,..HD8...
+01E0- 0B 37 00 DC 04 37 26 E8 CD 34 04 06 37 00 DC 04   .7...7&..4..7...
+01F0- CD 34 37 02 CE 34 43 37 21 DC 04 CE 34 4C 00 CC   .47..4C7!...4L..
+0200- 34 06 06 01 79 44 38 0B FC 0A 0D 00 78 3B 43 80   4...yD8.....x;C.
+0210- 00 00 06 06 0A 79 04 0B 00 78 3B 3D CC CC CD 06   .....y...x;=....
+0220- 06 09 79 CC 2C 0A 31 35 DC 04 7D 37 02 7E 43 36   ..y.,.15..}7.~C6
+0230- DC 04 7E 4C 00 7C 06 06 01 7D 44 38 0B FC 0A 0D   ..~L.|...}D8....
+0240- 00 7C 3B 43 80 00 00 06 06 0A 7D 04 0B 00 7C 3B   .|;C......}...|;
+0250- 3D CC CC CD 06 06 09 7D CC 2C 0A 11 78 C8 81 80   =......}.,..x...
+0260- C1 7C C8 81 84 C1 36 C8 81 88 C1 04 05 35 C8 81   .|....6......5..
+0270- 88 C1 32 34 C7 1C 67 28 C9 80 D8 32 34 C8 81 88   ..24..g(...24...
+0280- C1 CB 80 E0 38 28 35 1A 36 C9 80 DC 32 00 00 00   ....8(5.6...2...
+0290- F0 01 0E 00 38 00 0C 00 58 00 00 00 5F 00 00 00   ....8...X..._...
+02A0- 66 00 00 00 6C 00 00 00 72 00 10 00 A8 00 18 00   f...l...r.......
+02B0- E5 00 00 00 EF 00 18 00 0D 01 18 00 3D 01 0C 00   ............=...
+02C0- 64 01 0C 00 9A 01 0C 00 64 E9 72 80 0A 19 64 37   d.......d.r...d7
+02D0- 24 E2 69 70 F1 36 ED 6D 37 24 6C ED 72 43 37 00   $.ip.6.m7$l.rC7.
+02E0- 72 42 00 6B 05 0D 33 32 00 64 36 05 0B 33 32 00   rB.k..32.d6..32.
+02F0- 64 35 05 0B 33 32 64 37 1E EB 33 32 64 37 3E E8   d5..32d7..32d7>.
+0300- 33 32 64 35 FA 0A 30 01 6B 64 05 0C 6C E7 36 E8   32d5..0.kd..l.6.
+0310- 72 42 36 6E 4E 37 1D 75 37 24 08 12 74 62 4A 60   rB6nN7.u7$..tbJ`
+0320- 60 F5 70 FA 0A 03 74 62 4B 36 76 42 09 6E 60 36   `.p...tbK6vB.n`6
+0330- E2 71 00 6B 05 0D 33 32 01 6F 64 05 0C 01 7B 68   .q.k..32.od...{h
+0340- 05 0C 6C 0A 02 76 46 78 0A 03 CE 20 46 70 7C ED   ..l..vFx... Fp|.
+0350- E9 37 24 E5 61 70 7C FA 0A 06 60 CE 20 4E 04 05   .7$.ap|...`. N..
+0360- 60 76 4E 7C 71 CC 20 76 4C 74 35 F9 6D 76 49 00   `vN|q. vLt5.mvI.
+0370- 6F 05 0D 33 32 00 64 00 68 05 04 05 07 33 32 01   o..32.d.h....32.
+0380- 6F 64 05 0C 01 7B 68 05 0C 78 6E 4B 7C 72 4C 74   od...{h..xnK|rLt
+0390- CC 20 F5 37 21 E3 75 00 6F 05 0D 33 32 01 6F 64   . .7!.u.o..32.od
+03A0- 05 0C 01 7B 68 05 0C 78 6E 4B 7C 72 4D 38 1E 08   ...{h..xnK|rM8..
+03B0- 14 36 62 43 74 CC 20 FE 0A 06 CC 20 76 4D 62 2E   .6bCt. .... vMb.
+03C0- 36 76 43 09 6C 60 75 00 6F 05 0D 33 32 01 6F 64   6vC.l`u.o..32.od
+03D0- 05 0C 70 34 FE 70 38 1E FD F0 0A 17 37 00 76 43   ..p4.p8.....7.vC
+03E0- 38 1E 70 ED 76 42 68 76 4C 36 76 42 6C 0A 02 76   8.p.vBhvL6vBl..v
+03F0- 46 74 33 32 68 37 24 E2 6D 68 36 E3 38 18 E2 71   Ft32h7$.mh6.8..q
+0400- 68 37 36 E8 75 70 0A 0A 74 38 06 E3 37 1C EA 75   h76.up..t8..7..u
+0410- 04 0E 74 F1 38 17 ED 61 60 71 37 22 60 ED 76 43   ..t.8..a`q7"`.vC
+0420- 37 26 72 4D 64 6F 37 21 1E 32 6B 64 37 21 1E 70   7&rMdo7!.2kd7!.p
+0430- 0A 80 49 38 21 70 F1 ED 61 60 72 43 37 21 60 ED   ..I8!p..a`rC7!`.
+0440- 6E 4C 37 07 72 4C 70 37 67 E8 FF 0A 02 6E 2E 6C   nL7.rLp7g....n.l
+0450- 37 26 EC 38 16 E7 E4 37 27 E5 6D 6C 36 F9 0A 0D   7&.8...7'.ml6...
+0460- 37 1E 70 36 E2 EC 71 6C E6 72 42 6E 18 68 37 24   7.p6..ql.rBn.h7$
+0470- E3 6C 38 17 E3 EA 70 38 09 E2 EA 33 32 00 00 00   .l8...p8...32...
+0480- 98 4D 41 58 5F 53 41 4D 50 4C 45 53 10 28 00 00   .MAX_SAMPLES.(..
+0490- 00 53 54 41 52 54 44 48 54 4E 4E 05 53 54 4F 50   .STARTDHTNN.STOP
+04A0- 00 44 48 54 4E 4E 5F 52 45 41 44 00 4D 45 41 53   .DHTNN_READ.MEAS
+04B0- 55 52 45 4D 45 4E 54 49 4E 49 54 03 4D 45 41 53   UREMENTINIT.MEAS
+04C0- 55 52 45 4D 45 4E 54 53 54 41 52 54 00            UREMENTSTART.
+******************************************
+*  Title: DHTnn_Object                   *
+*  Modified from DHT21_Object -          *
+*  Walter T. Mosscrop 2016               *
+*  Original Author: Gregg Erickson  2012 *
+*  See MIT License for Related Copyright *
+*  See end of file and objects for .     *
+*  related copyrights and terms of use   *
+*  This object draws upon code from other*
+*  OBEX objects such as servoinput.spin  *
+*  and DHT C++  from Adafruit Industries *
+*                                        *
+*  This object reads the temperature and *
+*  humidity from an DHT11 or DHT22       *
+*  using a unique 1-wire serial protocol *
+*  with 5 byte packets where 0s are 26uS *
+*  long and 1s are 70uS.                 *
+*                                        *
+*  The object automatically returns the  *
+*  temperature and humidiy to variables  *
+*  memory every few seconds as Deg C and *
+*  relative percent respectively. It also*
+*  return an error byte where true means *
+*  the data received had correct parity  *
+*                                        *
+*  The read loop has been reworked to    *
+*  stabilize the timing and reduce the   *
+*  number of invalid reads due to timing *
+*  issues                                *
+******************************************
+
+Object "DHTnn_Object" Interface:
+
+PUB  StartDHTnn(devicePin, DeviceModel, TempPtr, HumPtr, StatPtr) : result
+PUB  Stop
+PUB  DHTnn_Read
+PUB  MeasurementInit(pAPin, pMeasuringStatus, pMeasurementValues)
+PUB  MeasurementStart
+
+Program:  287 Longs
+Variable: 99 Longs
+
+__________________________________________________________________________
+PUB  StartDHTnn(devicePin, DeviceModel, TempPtr, HumPtr, StatPtr) : result
+
+    This method lauches the Measuring code in a new cog
+    to read the DHTnn autonomously with variables updated
+    every few seconds
+
+_________
+PUB  Stop
+
+   stop cog if in use
+
+_______________
+PUB  DHTnn_Read
+
+    This method reads the DHTnn device autonomously with variables located at
+    the pointers updated every few seconds
+
+_________________________________________________________________
+PUB  MeasurementInit(pAPin, pMeasuringStatus, pMeasurementValues)
+
+
+_____________________
+PUB  MeasurementStart
+
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

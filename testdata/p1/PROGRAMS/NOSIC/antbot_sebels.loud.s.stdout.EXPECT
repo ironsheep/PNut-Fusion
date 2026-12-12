@@ -1,0 +1,41 @@
+CON, _clkmode, 1032
+CON, _xinfreq, 5000000
+CON, SPINOFFSET, 16
+CON, SERIALWAIT, 0
+CON, motorleft, 24
+CON, motorright, 25
+CONF, STOP, -1.000000
+CONF, PROG, -2.000000
+CONF, LGLOBAL, -3.000000
+CONF, FGLOBAL, -4.000000
+CON, CmdStrLength, 126
+CON, ResponseStringSize, 127
+CON, NumStates, 6
+CON, StateSize, 1280
+CON, GlobFirstSize, 128
+CON, GlobLastSize, 128
+CON, EXPR, 2
+CON, SINGLE, 1
+CON, INT, 0
+CON, ParseParameterEchoBack, -1
+CON, NaN, 2147483647
+CONF, OVERCURRENT, -12.000000
+PUB, Start, 0, 0
+PARAM, compile, cmdstringaddr, 1, 0
+PUB, compile, 1, 1
+PARAM, estopcheck, dist, 2, 0
+PUB, estopcheck, 2, 1
+PARAM, doJoystick, recv, 3, 0
+PUB, doJoystick, 3, 1
+PARAM, doSteering, XX, 4, 0
+PARAM, doSteering, YY, 4, 1
+PUB, doSteering, 4, 2
+PUB, xmittelemetry, 5, 0
+PUB, waitforcom, 6, 0
+PUB, releasecom, 7, 0
+PARAM, strcat, string1addr, 8, 0
+PARAM, strcat, string2addr, 8, 1
+PUB, strcat, 8, 2
+PARAM, substr, startaddr, 9, 0
+PARAM, substr, length, 9, 1
+PUB, substr, 9, 2

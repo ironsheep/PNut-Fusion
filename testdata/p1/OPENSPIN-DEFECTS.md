@@ -2,7 +2,10 @@
 
 This is the maintainers' record of the defects found in OpenSpin d1991aa, beside the corpus cases that show them. It
 is read by `internal/p1corpus`: a run marked `no-golden=<n>` in an area's `MANIFEST` must name an entry of this table
-whose column "Legs with no golden" names at least one case.
+whose column "Legs with no golden" names at least one case, and a run marked `corrects=<n>` must name an entry whose
+class is DEFECT, UB, NEW or implementation-defined. A corrected run's expected files, beside its goldens, hold what
+PNut-Fusion produces in place of OpenSpin's output; how each was derived is recorded in the area's
+`EXPECT-PROVENANCE.md`.
 
 **Source references.** A file named without a folder is OpenSpin d1991aa's `PropellerCompiler/<file>`, except
 `openspin.cpp`, which is `SpinSource/openspin.cpp`. A number after a colon is a line. An upstream issue is given by its
@@ -27,6 +30,7 @@ program run by hand on the pinned binary and is described in the entry.
   get no golden, and PNut-Fusion's result is defined by PNut-Fusion.
 - implementation-defined (entry 29): the result depends on the host's plain `char`, so its legs are marked like UB
   legs. Only one host was measured.
+- NEW: a defect entered after the corpus was closed, held like a DEFECT.
 - ORIGINAL: behaviour of the original Parallax compiler, kept byte for byte by default.
 - exempt (entry 41): an out-of-bounds access with no visible effect. Its goldens stay and `p1gold` counts it apart.
 
@@ -100,6 +104,12 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 44 | upstream #37: `-u` prints preprocessor messages twice | DEFECT | yes | |
 | 45 | upstream #43: `ina` as a destination | ORIGINAL | | |
 | 46 | `-d -v` prints another object's leftover documentation | DEFECT | | |
+| 47 | a name of another hash key between two names of one key hides the older | DEFECT | | |
+| 48 | `^^` of an integer reads its operand signed | NEW | | |
+| 49 | a float tie rounds to even, in `float()` and in a literal | NEW | | |
+| 50 | a float literal is rounded twice | NEW | | |
+| 51 | `round` of a negative value adds a half and truncates toward zero | NEW | | |
+| 52 | a literal below the smallest normal float rounds to nearest | NEW | | |
 
 The 71 `no-golden` markers of the focused areas and `PROGRAMS` use entries 4, 6, 7, 9, 18, 19, 20, 24, 25, 27, 28, 29,
 33, 35, 39 and 40: 6, 1, 1, 1, 5, 3, 3, 3, 2, 30, 1, 10, 1, 1, 2 and 1 of them, in that order.
@@ -119,10 +129,23 @@ cognew target stays unmarked and pass 2 rejects the live `cognew` that names it 
 rc 0, 92-byte image.
 **Goldens.** Defect: `cognew_order_fail/top.u.errout.GOLD` (`-u` only). Control: `cognew_order_fail/top.binary.GOLD`
 (the plain compile), `cognew_order_ctl/top.u.binary.GOLD`. No `no-golden` leg.
-**Corrected behaviour.** `-u` accepts every program the plain compile accepts and removes only what no live method
-reaches; each cognew target is an edge from the method that contains it.
-**Authority.** The plain compile of the same sources (the golden above); Spin Tools' `spinc -u` compiles it
-(`testdata/p1/spinc-classes.txt`, class OS-U-OBJORDER).
+**Corrected behaviour.** `-u` marks cognew targets as OpenSpin does, object by object, and repeats the pass until it
+marks nothing more, so the order of the OBJ lines does not change what is kept. The fixed point is at OpenSpin's own
+granularity: a cognew target is marked when its object has a marked method, as OpenSpin's single pass marks it. Removing
+a method that only a dead method's `cognew` names is dead-code removal, PNut-Fusion's opt-in work, and is not part of
+this correction; so the only run it changes is `cognew_order_fail`.
+**Authority.** The plain compile of the same sources (the golden above), and the control, whose `-u` image is its
+plain image byte for byte; Spin Tools' `spinc -u` compiles it (`testdata/p1/spinc-classes.txt`, class OS-U-OBJORDER).
+**Runs and expected files.** `cognew_order_fail` `[top.spin quiet unused]` carries `corrects=1`. Every method of the
+program is reached (`main` calls `i.start`, whose `cognew` names `worker`, which calls `j.run`, whose `cognew` names
+`loop`), so `-u` removes nothing and its image is the plain compile's: `top.u.binary.EXPECT` is
+`cognew_order_fail/top.binary.GOLD`, whole (92 bytes), and `top.u.errout.EXPECT-ABSENT` says the run prints no error.
+The control shows the same of the pinned binary: `openspin -q top.spin` on `cognew_order_ctl` writes the image of
+`cognew_order_ctl/top.u.binary.GOLD`, byte for byte. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/unused` (`usage.markStarts`) repeats the cognew pass over the
+objects with a marked method until a pass marks no method. The unit tests `TestCorrectedPrograms`
+(`cognew_order_fail`, held to the expected image) and `TestCognewMarkingReachesAFixedPoint` (a target reached through
+two objects passed over in OBJ order) hold it.
 **Difference for users.** With `-u`, OpenSpin can reject a valid program depending only on the order of its OBJ lines;
 PNut-Fusion accepts it.
 
@@ -138,11 +161,37 @@ prints nothing, rc 1; `openspin -s top.spin` prints the symbols (`CON, _clkmode,
 **Goldens.** Defect: `basic/top.loud.t.exit.GOLD`, `top.loud.t.stdout.GOLD`, `top.loud.f.exit.GOLD`,
 `top.loud.s.exit.GOLD`, `top.loud.s.stdout.GOLD`. Control: `basic/top.loud.binary.GOLD`, `top.loud.exit.GOLD`,
 `top.loud.stdout.GOLD`.
-**Corrected behaviour.** Exit 0 for all three modes, and `-f` prints the de-duplicated list of accessed files, one per
-line, as the loop at `:446-464` would.
+**Corrected behaviour.** Exit 0 for all three modes when the program compiles, and 1 when it does not; `-f` prints the
+de-duplicated list of accessed files, one per line, in the order they were first opened, as the loop at `:446-464`
+would. A program compiles under `-t`, `-s` or `-f` exactly when its plain compile with the same options writes an
+image: the three modes run the same compile, the runtime-memory check included (`CompileSpin.cpp:366-375`), and only
+the final composing of the image, which fails only under `-e`, is skipped. OpenSpin's list would print each path as it
+recorded it, the absolute path its `realpath` gives for a file opened by the name it was given; PNut-Fusion prints a
+path under the working folder relative to it, with `/` between its parts, so the list is the same on every host and in
+every folder the program is compiled in.
 **Authority.** OpenSpin's own code (the loop exists and is unreachable only because of the early return) and its usage
 text. Whether the Propeller Tool exits 0 here is unsettled until checked against a Parallax compiler.
-**Difference for users.** `-t`, `-s` and `-f` exit 0 on success; `-f` prints its file list.
+**Runs and expected files.** 3,756 runs carry `corrects=2`, each held to an exit file holding `0`:
+- in `PROGRAMS`, the `tree` and `symbols` runs of each top whose default compile writes an image (its binary golden,
+  or its binary expected file, exists): 3,746 runs of 1,873 tops and include sets, made by rule (class R) from the
+  goldens alone; the 28 tops whose default compile fails keep exit 1. Six of the runs are the `tree` and `symbols`
+  runs of the camera tops of entry 27 (`corrects=2,27`), whose exit files held entry 27's pinned exit 1 and now hold
+  0. The rule and the method are in `PROGRAMS/EXPECT-PROVENANCE.md`; `internal/tools/p1import` marks the same runs by
+  the same rule from the compiles it runs.
+- in the focused areas, written by hand (class H) where a golden shows the compile succeeds: `CLI/basic` `[tree]`,
+  `[files]`, `[symbols]`; `CLI/defines` `[raw: -DFOO -D BAR -s top.spin]` and `[raw: -DFOO=5 -s top.spin]` (the other
+  two raw runs end in an error, and keep exit 1); `CLI/top_in_subdir` `[sub/top.spin tree]`; `OBJ/nest_ok` `[tree]`;
+  `PREPROC/directive_line1` `[control.spin symbols]`; `UNUSED/ume_verbose` `[unused tree]` (`corrects=2,38`) and
+  `[unused symbols]`.
+
+`CLI/basic` `[files]` also has its stdout, which OpenSpin's golden leaves empty, held to `top.loud.f.stdout.EXPECT`:
+`top.spin`, then `child.spin`, each on its own line. Recorded in each area's `EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/cli` (`compileOpenSpin`) returns 0 after a report mode whose compile
+succeeds, and for `-f` prints `fileList`, the files the compile opened, each once. The unit tests
+`TestOpenSpinReportModes`, `TestOpenSpin` and `TestOpenSpinTreeIsNotTheObjectTree` (`internal/cli`) hold the exit codes
+and the list, and `TestExitCorrectedRuns` (`internal/tools/p1import`) holds the `PROGRAMS` manifest to the rule.
+**Difference for users.** `-t`, `-s` and `-f` exit 0 on success; `-f` prints its file list, with paths relative to the
+working folder.
 
 ## 3. `-u` keeps a call to a child constant spelled with the object suffix out of the usage scan, then rejects it
 
@@ -158,11 +207,40 @@ constant name`, Offending Item `K`. Two corpus programs fail the same way: `PROG
 `JET_v01.spin quiet` rc 0.
 **Goldens** (all `-u`-only): `u_const_suffix_fail/top.u.errout.GOLD`; the `PROGRAMS` tops' `.u.errout.GOLD` files
 (`JET_v01.u.errout.GOLD`, `JET_v02.u.errout.GOLD`, `Continuous Rotation Servo Position Reader v1.0.u.errout.GOLD`,
-`LR3DriverDemo_1.u.I=..%2Flib.errout.GOLD`, `LR3DriverDemo_1_1.u.I=..%2Flib.errout.GOLD`): 6 corpus cases. Control
-goldens: `u_const_suffix_ctl_kept/top.u.binary.GOLD`, `u_const_suffix_ctl_nosuffix/top.u.binary.GOLD`.
-**Corrected behaviour.** `-u` accepts the program; a constant reference never needs the child's code.
+`LR3DriverDemo_1.u.I=..%2Flib.errout.GOLD`, `LR3DriverDemo_1_1.u.I=..%2Flib.errout.GOLD`), and
+`WALTR_r01.u.I=..%2Flib.errout.GOLD` in `PROGRAMS/WALTR_-_S2_-_Logo_-_Bluetooth_-_Pen_Lifter` (`Servo32v7.spin(113:62)`,
+whose UTF-16 text names `Servo32_Ramp_v2.spin`, as the shared `lib/Servo32v7.spin` of the two LR3 tops does): 7 corpus
+cases. Control goldens: `u_const_suffix_ctl_kept/top.u.binary.GOLD`, `u_const_suffix_ctl_nosuffix/top.u.binary.GOLD`.
+**Corrected behaviour.** `-u` accepts the program; a constant reference never needs the child's code. A child is found
+by its file's name with or without the `.spin` its OBJ line gives, so the program compiles under `-u` to what it
+compiles to when the OBJ line leaves `.spin` off; the removal block names the child as its OBJ line spells it.
 **Authority.** The plain compile and `spinc -u` accept the program (`spinc-classes.txt`, class U-SUFFIX), and the order
-of the OBJ lines does not matter.
+of the OBJ lines does not matter. The pinned binary compiles each program under `-u` once the OBJ line leaves `.spin`
+off, which changes no byte of the image: the plain image of each variant below is its case's binary golden, byte for
+byte.
+**Runs and expected files.** 13 runs carry `corrects=3`: `u_const_suffix_fail` `[top.spin unused quiet]`, and the
+`quiet unused` and `unused listing` runs of the six `PROGRAMS` tops above (JET_v01.spin, JET_v02.spin, Continuous
+Rotation Servo Position Reader v1.0.spin, LR3DriverDemo_1.spin, LR3DriverDemo_1_1.spin, WALTR_r01.spin). The error
+golden of each quiet run has an `.EXPECT-ABSENT` file. `u_const_suffix_fail/top.u.binary.EXPECT` is
+`u_const_suffix_ctl_nosuffix/top.u.binary.GOLD`, whole: the two cases differ only in `mid.spin`'s OBJ line,
+`l : "leaf.spin"` against `l : "leaf"` (class V, the control being the variant). The `PROGRAMS` files (class V) are the
+pinned binary's output for the case with these OBJ lines written without `.spin`, each in its file's own encoding:
+
+```
+JET_v01.spin        tv    : "JET_v01_composite"   gfx   : "JET_v01_rendering"
+JET_v02.spin        tv    : "JET_v02_composite"   gfx   : "JET_v02_rendering"
+Servo32v9.spin      SERVO : "Servo32_Ramp_v2"     (Continuous Rotation Servo Position Reader v1.0)
+lib/Servo32v7.spin  SERVO : "Servo32_Ramp_v2"     (LR3DriverDemo_1, LR3DriverDemo_1_1)
+Servo32v7.spin      SERVO : "Servo32_Ramp_v2"     (WALTR_r01, its case's own copy)
+```
+
+The binary and exit files are the variant's, and the removal block (`<top>.u.removed.EXPECT`) is the variant's with
+the one removed object that the case's OBJ line spells with `.spin` written back with it: `JET_v01_rendering.spin`,
+`JET_v02_rendering.spin`. The derivation is in `UNUSED-tests/EXPECT-PROVENANCE.md` and
+`PROGRAMS/EXPECT-PROVENANCE.md`; `internal/tools/p1import` marks the `PROGRAMS` runs (`markedTops`).
+**PNut-Fusion's behaviour, as built.** `internal/p1/unused` (`removal.drop`) looks a removed child's interface up by
+its file's name with `.spin` taken off, as it is recorded. The unit tests `TestCorrectedPrograms`
+(`u_const_suffix_fail`) and `TestChildUsedForConstants` hold it.
 **Difference for users.** With `-u`, OpenSpin rejects `obj#CONST` when the child is removed and its OBJ line ends in
 `.spin`; PNut-Fusion accepts it.
 
@@ -182,10 +260,39 @@ test-ft232-loopback.spin in `PROGRAMS/USB_and_Bluetooth_Host_Stack`) have the sa
 `u_string_callbytes_ctl_6` top.spin `unused quiet`, and the four `PROGRAMS` runs above); `p1gold` captures no golden
 for a no-golden leg. Control goldens: `um_string_call/ctl.loud.u.v.{binary,exit,stdout}.GOLD`,
 `u_string_callbytes_ctl_123/top.u.binary.GOLD`.
-**Corrected behaviour.** No crash and no out-of-bounds read: the usage analysis walks statements, so a string constant
-never marks a call. Its result for `um_string_call` is defined by PNut-Fusion.
+**Corrected behaviour.** No crash and no out-of-bounds read: the scan of a method stops where its code ends and its
+strings begin, so a string constant never marks a call. The result is what the pinned binary gives for the same
+program with string bytes that read as no call.
 **Authority.** The program is valid (plain compile). A legal program must not crash the compiler, whatever the
-imprecision of a byte-level scan.
+imprecision of a byte-level scan. The controls: a string whose bytes read as no call changes nothing else.
+**Runs and expected files.** `um_string_call` `[top.spin unused listing]` and `u_string_callbytes_ctl_6`
+`[top.spin unused quiet]` carry `corrects=4` beside `no-golden=4`:
+- `um_string_call/top.loud.u.v.{binary,exit,stdout}.EXPECT` (class G) are the control `ctl.spin`'s goldens, the
+  program with `string(1, 1, 1)` in place of `string(6, 1, 1)`, with the string's first byte `$01` made `$06`. In the
+  image (offset 31) the checksum byte at 5 is then `$28`, not `$2D`, so the bytes sum as before; in the stdout the
+  hex dump shows `06` for `01` and the object's own checksum at `$18` as `89`, not `8E` (`language_version` less the
+  sum of its bytes, `PropellerCompiler.cpp:1597-1603`); the file is named `top.spin` and its unused method `top.spare`
+  where the control has `ctl`. The exit holds `0`.
+- `u_string_callbytes_ctl_6/top.u.binary.EXPECT` (class V) is the pinned binary's `-u -q` image of the case with
+  `string(1)` in place of `string(6)`, which the sanitizer build passes clean, with the string's byte (offset 39) made
+  `$06` and the checksum `$FF` made `$FA`:
+
+```
+OBJ
+  c : "child"
+
+PUB main | s
+  c.used
+  s := string(1)
+  repeat
+```
+
+The four `PROGRAMS` runs keep `no-golden=4` with no expected file and are not compared: their strings hold no byte
+that reads as a call by itself (OpenSpin's scan reads them out of step), and no variant whose strings read as no call
+has been made for them yet. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` records where each method's code ends (`Method.CodeEnd`),
+and `internal/p1/unused` (`usage.scanMethods`) scans each method only up to it. The unit test `TestCorrectedPrograms`
+(`um_string_call`, `u_string_callbytes_ctl_6`) holds it to the expected files.
 **Difference for users.** With `-u`, OpenSpin can crash or misread a string literal as a call; PNut-Fusion cannot.
 
 ## 5. `-u` treats two files with identical images as one object
@@ -199,6 +306,27 @@ subroutine name`, Offending Item `go` (`b.go`); the tree lists only `A.spin`.
 **Goldens.** Defect (`-u`-only): `um_twin_files/top.loud.u.v.exit.GOLD`, `top.loud.u.v.stdout.GOLD`. No no-golden leg.
 **Corrected behaviour.** `-u` keeps both names; identical images are still merged in the image, as in a plain compile.
 **Authority.** The program is valid without `-u` (control); `-u` is documented as removing unused code only.
+**Runs and expected files.** `um_twin_files` `[top.spin unused listing]` carries `corrects=5`; its exit, stdout and
+binary are held to `top.loud.u.v.{exit,stdout,binary}.EXPECT` (class V). The variant is the case with `B.spin`'s unused
+method returning 3, so the two files differ and OpenSpin does not merge them before its scan:
+
+```
+PUB go
+  return 1
+
+PUB spare
+  return 3
+```
+
+The pinned binary removes `A.spare` and `B.spare`, after which the two objects are identical again and are merged in
+the image as the plain compile merges them: the image (56 bytes) and the stdout are the variant's, but for one line.
+OpenSpin's "bytes saved" is the first compile's program size less the final one's (`CompileSpin.cpp:670`, `:712`); the
+variant's first compile holds both objects whole (68 bytes of program, `28 bytes saved`), the case's first compile
+holds them merged, as its plain compile does (48 bytes, a 64-byte image), so the line is `    8 bytes saved`. The
+exit holds `0`. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/unused` (`newRemoval`, `usage.bind`) names each object of the scan
+by the files compiled for it, from the compile's own object tree, so two files with one image are two names of one
+object. The unit test `TestCorrectedPrograms` (`um_twin_files`) holds the image and the removal block.
 **Difference for users.** With `-u`, OpenSpin rejects a program whose two child files have identical content.
 
 ## 6. `-u` index drift in the object-name table (UB)
@@ -212,8 +340,38 @@ type 'ObjectNameEntry [1024]'`.
 **Controls.** Same files, no `-u` (`-v`), run by hand: rc 0, 160-byte image; sanitizer build without `-u`: clean.
 **Goldens.** Defect: none (`no-golden=6`: `um_name_lead` top.spin `unused listing`). No control golden for the plain
 compile.
-**Corrected behaviour.** The object-name table is indexed over the same tree the compile numbered; `-u` accepts.
+**Corrected behaviour.** The object-name table is indexed over the same tree the compile numbered; `-u` accepts, and
+removes the one unused method, `R.spare`.
 **Authority.** The program is valid (control); the two functions are meant to count the same tree.
+**Runs and expected files.** `um_name_lead` `[top.spin unused listing]` carries `corrects=6` beside `no-golden=6`; its
+exit, stdout and binary are held to `top.loud.u.v.{exit,stdout,binary}.EXPECT` (class V). No variant keeps the shared
+child and avoids the drift, so the variant is the case without the method `-u` removes, compiled without `-u`, which is
+what `-u`'s final compile compiles: `R.spin` becomes
+
+```
+PUB go
+  return 3
+```
+
+The image is the variant's (152 bytes). The stdout is the variant's `-v` stdout with the removal block a `-u -v` run
+prints written in after `Done.`, in OpenSpin's form (`CompileSpin.cpp:686-718`):
+
+```
+Unused Method Elimination:
+Unused Methods:
+R.spare
+---------------
+    1 methods removed
+    0 objects removed
+    8 bytes saved
+--------------------------
+```
+
+The 8 bytes are the first compile's program size less the final one's: the case's plain image is 160 bytes, the
+variant's 152, both with 12 distilled longs. The exit holds `0`. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/unused` (`newRemoval`, `usage.bind`) takes each object's name from
+the compile's object tree, walked with the image, and never counts an index of its own. The unit test
+`TestCorrectedPrograms` (`um_name_lead`) holds the image and the removal block.
 **Difference for users.** With `-u`, OpenSpin can reject or misread a program in which a shared child holding an array
 is followed by another object.
 
@@ -231,6 +389,26 @@ ObjectEntry'`, then SEGV.
 **Corrected behaviour.** Offsets are read as unsigned; `-u` removes the unused children and completes.
 **Authority.** This is the use case `-u` exists for, a program too large before pruning (`CompileSpin.cpp:366`); the
 control saves 20016 bytes.
+**Runs and expected files.** `um_short_offset` `[top.spin unused listing]` carries `corrects=7` beside `no-golden=7`;
+its exit, stdout and binary are held to `top.loud.u.v.{exit,stdout,binary}.EXPECT` (class V). The variant halves the two
+unused children, so the used one sits under 32 KiB from the top; `U1.spin` and `U2.spin` become
+
+```
+PUB go
+  return @d
+
+DAT
+d byte 1[10000]
+```
+
+and the same with `2[10000]` (the two must differ, or the pinned binary merges them). The pinned binary removes `U1`
+and `U2` and writes the 48-byte image the case's corrected run writes: a removed object's symbol value is
+`(index | $40) << 8` whatever its size, and nothing else of the children reaches the image or the listing. The stdout is
+the variant's but for `bytes saved`, the first compile's program size less the final one's: the case's plain compile
+(`-M 131072`) writes a 40,080-byte image with no distilled longs, so the line is `40032 bytes saved`, where the variant
+has `20032`. The exit holds `0`. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/unused` reads each child's offset as unsigned (`slot.offset`). The
+unit test `TestCorrectedPrograms` (`um_short_offset`) holds the image and the removal block.
 **Difference for users.** With `-u`, OpenSpin crashes when an object sits 32 KiB or more from its parent in the
 unpruned image.
 
@@ -242,22 +420,43 @@ is `obj_ptr <= 0x20000` (`PropellerCompiler.cpp:1549`), so a 64 KiB-to-128 KiB o
 **Reproduced.** `CLI/own_size_over_64k_truncated` (a DAT of 69,991 bytes, `-q`): rc 0, a 4,480-byte image.
 `DAT-PASM/dat_array_wrap` (`byte 0[70000]`, `-M 262144`): `Program size is 4492 bytes`. `DAT-PASM/obj_gt64k_wrap`
 (131,058-byte DAT, `-v`): `Program size is 16 bytes`, `Distilled longs: 32768`. `OBJ/dis_u16_wrap` (four 20,000-byte
-children): `Program size is 14572 bytes`.
+children): `Program size is 14572 bytes`. `CLI/big_eeprom_no_distill` (a DAT of 140,000 bytes, `-q -M 262144`): past
+the guard, so not distilled, it is written whole, 140,028 bytes, rc 0, with its header's 16-bit sizes wrapped.
 **Controls.** `CLI/own_size_under_64k_control` (30,000 bytes): 30,016-byte image; `DAT-PASM/dat_array_wrap`
 `control.spin` (`byte 0[30000]`): 30,028 bytes; `EXCEPT/obj_gt64k_control` (131,056 bytes): `Object exceeds runtime
 memory limit by 8211 longs.`; `OBJ/dis_u16_wrap` `ctl3.spin` (three children): `Object exceeds runtime memory limit
 by 6846 longs.`
 **Goldens.** Defect: `own_size_over_64k_truncated/top.binary.GOLD`, `dat_array_wrap/top.loud.M=262144.{binary,exit,
-stdout}.GOLD`, `obj_gt64k_wrap/top.loud.v.{binary,exit,stdout}.GOLD`, `dis_u16_wrap/top.loud.{binary,exit,stdout}.GOLD`.
+stdout}.GOLD`, `obj_gt64k_wrap/top.loud.v.{binary,exit,stdout}.GOLD`, `dis_u16_wrap/top.loud.{binary,exit,stdout}.GOLD`,
+`big_eeprom_no_distill/top.M=262144.binary.GOLD`.
 Control: the corresponding `own_size_under_64k_control/top.binary.GOLD`, `dat_array_wrap/control.loud.M=262144.*`,
-`obj_gt64k_control/top.errout.GOLD`, `dis_u16_wrap/ctl3.loud.{exit,stdout}.GOLD`.
-**Corrected behaviour.** The compile fails with OpenSpin's own memory-limit error ("Object exceeds runtime memory
-limit by N longs.") for any image that does not fit, never a truncated image with rc 0.
+`obj_gt64k_control/top.errout.GOLD`, `dis_u16_wrap/ctl3.loud.{exit,stdout}.GOLD`. `obj_gt64k_control` is itself
+distilled over the 16-bit map: its 131,068-byte program is cut to 65,532 bytes, and the 8,211 longs are counted on that.
+**Corrected behaviour (decided).** No program image of 64 KiB or more is written. Such an image is kept whole and not
+distilled, and is held to OpenSpin's own checks: the check of the object's file against 128 KiB
+(`PropellerCompiler.cpp:1557-1606`), then the runtime memory limit (`CompileSpin.cpp:369-372`), whose limit is
+`min(eeprom size, 0x10000)`, with OpenSpin's own error, "Object exceeds runtime memory limit by N longs.". A compile of
+DAT blocks alone (`-c`) writes their bytes and no table, so its limit stays the EEPROM's size.
 **Authority.** The neighbouring control (131,056 bytes) shows the error OpenSpin gives where it does check; the comment
 at `PropellerCompiler.cpp:1548` says the limit is 64k; `spinc` rejects the program (`spinc-classes.txt`, class
-OS-IMAGE-64K: the binary golden is 4480 bytes for 69,991 declared bytes).
+OS-IMAGE-64K: the binary golden is 4480 bytes for 69,991 declared bytes). The limit `min(eeprom size, 0x10000)` is the
+maintainers' decision.
+**Runs and expected files.** Six legs carry `corrects=8`, each held to files written by hand (class H): the runtime
+error, with `N = (0x10 + psize + vsize + 4 × stack − limit) >> 2` and the default stack of 16 longs, for
+`own_size_over_64k_truncated` `[quiet]` (70,000 bytes, 9,328 longs), `big_eeprom_no_distill` `[quiet eeprom-size=262144]`
+(140,012 bytes, limit 64 KiB, 18,639 longs), `dat_array_wrap` `top.spin` `[eeprom-size=262144]` (70,012 bytes, limit
+64 KiB, 1,139 longs) and `dis_u16_wrap` `top.spin` (80,092 bytes, 11,851 longs); the 128 KiB check's
+`top.spin(6:1) : error : Object exceeds 128k (before distilling)`, at the end of the text, for `obj_gt64k_wrap`
+`[listing]` (131,072 bytes) and `obj_gt64k_control` `[quiet]` (131,068 bytes), whose files with their interfaces pass
+128 KiB once nothing cuts them. Each failed run's binary golden has an `.EXPECT-ABSENT` file, and a loud run's exit is
+`1`. The derivations are in `CLI-tests/`, `DAT-PASM-tests/`, `OBJ-tests/` and `EXCEPT-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`Object.Distill`) leaves an image of `OffsetLimit`
+(`0x10000`) bytes or more as it is, so `Object.Final` holds the whole of it to the image limit; `internal/p1/program`
+(`runtimeLimit`) takes the EEPROM's size, capped at `OffsetLimit` except under `-c`, as the runtime memory limit. The
+unit tests `TestRuntimeLimit`, `TestImageOf64KiBIsRefused` and `TestWalkErrorGoldens` (`internal/p1/program`) hold the
+limit, `dat_array_wrap`, `datonly_big` and three of the legs to it; `make regress` holds all six.
 **Difference for users.** OpenSpin silently writes a truncated image for a program of 64 KiB or more; PNut-Fusion
-reports the memory-limit error.
+reports OpenSpin's own error for an object that does not fit, and never writes a program image of 64 KiB or more.
 
 ## 9. A child of 32 KiB or more is read at a negative offset (UB)
 
@@ -282,6 +481,13 @@ show the finding is intermittent, not absent. The marker stays.
 **Corrected behaviour.** A child of any size up to the image limit loads as a small one; the 40,000-byte child
 compiles.
 **Authority.** The valid control and the two reads of the same field described above.
+**Runs and expected files.** The leg `top.spin` `[quiet eeprom-size=65536]` carries `no-golden=9 corrects=9`, held to
+`top.M=65536.binary.EXPECT`, the control's golden patched by rule (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`):
+10,000 more zero bytes in the child's DAT, the child's size and first method offset, and the header's `vbase`, `dbase`
+and `dcurr`, each 10,000 on, and the checksum restored; 40,032 bytes.
+**PNut-Fusion's behaviour, as built.** `internal/p1/objfile` (`Parse`) reads the header's program size unsigned, as the
+link does, so a child of 32 KiB or more is read whole. The unit tests `TestParseReadsTheProgramSizeUnsigned`
+(`internal/p1/objfile`) and `TestChildOf32KiBOrMoreLinks` (`internal/p1/program`, the leg's expected image) hold it.
 **Difference for users.** OpenSpin rejects (or crashes on) a child object of 32 KiB or more; PNut-Fusion compiles it.
 
 ## 10. A bad object name is reported with the wrong name and position
@@ -293,9 +499,20 @@ bytes apart (`i<<8` everywhere else), so the text is the tail of the first name 
 Invalid object file ood.OBJ`.
 **Control** (`CLI/datonly_bad_obj_first`, `bad` first): `Invalid object file bad.OBJ`, the right name.
 **Goldens.** Defect: `datonly_bad_obj/top.c.errout.GOLD`. Control: `datonly_bad_obj_first/top.c.errout.GOLD`.
-**Corrected behaviour.** The message names the failing object (`bad.OBJ`). Its position is PNut-Fusion's to define.
-**Authority.** The control; the indexing reading above.
-**Difference for users.** OpenSpin names the wrong file in "Invalid object file"; PNut-Fusion names the failing one.
+**Corrected behaviour (decided).** The message names the failing object (`bad.OBJ`), and the error blames the
+object's quoted file name on the OBJ line that declares it, from its opening quote to its closing one, with that line
+and item printed.
+**Authority.** The control; the indexing reading above. The position is PNut-Fusion's, approved with the plan's
+message table.
+**Runs and expected files.** Both legs carry `corrects=10`, each held to an errout written by hand (class H,
+`CLI-tests/EXPECT-PROVENANCE.md`): `datonly_bad_obj` `[quiet dat-only]` `top.c.errout.EXPECT` (`top.spin(3:7)`,
+`  b : "bad"`, Offending Item `"bad"`); `datonly_bad_obj_first` `[quiet dat-only]` `top.c.errout.EXPECT`
+(`top.spin(2:7)`, the same line and item). The control's text was already right; its position changes.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` records where each OBJ line names its file
+(`Object.objFileAt`), and `badObject` blames that span with the text `Invalid object file <name>.OBJ`, the name being
+the child's own. The unit test `TestWalkErrorGoldens` (`internal/p1/program`) holds both legs to their expected files.
+**Difference for users.** OpenSpin names the wrong file in "Invalid object file", with no position; PNut-Fusion names
+the failing one, at the OBJ line that declares it.
 
 ## 11. Negative array sizes are accepted
 
@@ -307,10 +524,23 @@ rc 0, a 28-byte image each.
 `EXCEPT/local_array_too_big` (`a[8193]`): `Limit of 4096 local variables exceeded`; `VAR/var_zero_count` rc 0.
 **Goldens.** Defect: `var_negative_count/top.binary.GOLD`, `local_array_negative/top.binary.GOLD`. Control:
 `var_count_too_big/top.errout.GOLD`, `local_array_too_big/top.errout.GOLD`, `var_zero_count/top.binary.GOLD`.
-**Corrected behaviour.** A negative size is refused, as the OBJ count check already requires 1 to 255 (`:750`).
-**Authority.** Confidence is lower here: OpenSpin documents no intent either way. Class OS-NEGATIVE in
-`spinc-classes.txt`: the golden is the specification, `spinc`'s reading the sound one. **Open: the refusal's message is
-not decided.**
+**Corrected behaviour (decided).** A negative size is refused, as the OBJ count check already requires 1 to 255
+(`:750`), with the error of a size past the top: a VAR array's with "Too much variable space is declared", a local
+array's with "Limit of 8192 local variables exceeded", each blaming the count.
+**Authority.** Parallax, batch 2: Propeller Tool v2.9.3 refuses `long a[-1]` in a VAR block with the error of too much
+variable space. A local array was not asked; its error is the local counterpart, approved with the plan's message
+table. Class OS-NEGATIVE in `spinc-classes.txt`.
+**Runs and expected files.** Both legs carry `corrects=11`, each held to an errout written by hand (class H), placed as
+OpenSpin places the same error for a count past the top, and to an `.EXPECT-ABSENT` file for its binary golden:
+`VAR/var_negative_count` `[quiet]` `top.errout.EXPECT` (`top.spin(2:10)`, `  long a[-1]`, Offending Item `-1`;
+`VAR-tests/EXPECT-PROVENANCE.md`); `SPIN/local_array_negative` `[quiet]` `top.errout.EXPECT` (`top.spin(1:13)`,
+`PUB main | a[-1], b`, Offending Item `-1`; `SPIN-tests/EXPECT-PROVENANCE.md`). The local leg is on line 1, whose
+columns OpenSpin prints one low; its expected file keeps OpenSpin's column until entry 32 is corrected, which moves it
+with the others.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` refuses a count below 0 in `varLine` with
+`errtext.TooMuchVariableSpace`, and in `declareMethod` with `errtext.TooManyLocals`, whose text is
+`Limit of 8192 local variables exceeded` (entry 12). A count of 0 is accepted, as before. The unit tests
+`TestNegativeArrayCounts` and `TestSpinGoldens` hold both.
 **Difference for users.** OpenSpin accepts a negative array size; PNut-Fusion refuses it.
 
 ## 12. The message says 4096 where the limit is 8192
@@ -320,6 +550,12 @@ exceeded`. **Control** (`SPIN/local_array_8192_accepted`, `| a[8192]`): rc 0.
 **Goldens.** Defect `local_array_too_big/top.errout.GOLD`; control `local_array_8192_accepted/top.binary.GOLD`.
 **Corrected behaviour.** The text says 8192 ("Limit of 8192 local variables exceeded"): 0x8000 bytes is 8192 longs.
 **Authority.** The control accepts 8192 and refuses 8193; the text is `ErrorStrings.cpp:95`.
+**Runs and expected files.** Three legs carry `corrects=12`, each held to its golden with the text swapped and nothing
+else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`): `EXCEPT/local_array_too_big`, `locals_total_too_big` and
+`first_line_column`, each `[quiet]` `top.errout.EXPECT`. `local_array_too_big` keeps its line-1 column, `(1:13)`, until
+entry 32 is corrected.
+**PNut-Fusion's behaviour, as built.** `errtext.TooManyLocals` is `Limit of 8192 local variables exceeded`; the unit
+tests `TestTexts` (`internal/p1/errtext`) and `TestSpinErrorGoldens` (`internal/p1/compile`) hold it.
 **Difference for users.** OpenSpin's local-variable limit message says 4096; the limit is 8192 and PNut-Fusion's
 message says so.
 
@@ -329,8 +565,18 @@ message says so.
 1073732639 longs.` **Control** (`CON/free_only`, `_free = 100`): rc 0, 28-byte image. `DetermineStack` has no lower
 bound (`PropellerCompiler.cpp:1669`) and the driver converts the negative to unsigned (`CompileSpin.cpp:369`).
 **Goldens.** Defect `stack_negative/top.errout.GOLD`; control `free_only/top.binary.GOLD`.
-**Corrected behaviour.** A negative `_STACK` is refused with a message about the stack. **Open: its text.**
-**Authority.** Class OS-NEGATIVE (`spinc-classes.txt`): the golden shows a nonsense shortfall of 1073732639 longs.
+**Corrected behaviour (decided).** A negative `_STACK` or `_FREE` is refused with "_STACK and _FREE must not be
+negative", in the form of OpenSpin's other `_STACK` and `_FREE` errors, which blame no bytes: line 1, column 1, and
+`N/A` for the line and the item.
+**Authority.** Class OS-NEGATIVE (`spinc-classes.txt`): the golden shows a nonsense shortfall of 1073732639 longs. The
+text is PNut-Fusion's own, approved with the plan's message table.
+**Runs and expected files.** `CON/stack_negative` `[quiet]` carries `corrects=13`, held to an errout written by hand
+(class H, `CON-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`, `top.spin(1:1) : error : _STACK and _FREE must not be
+negative`, then `Line:`, `N/A`, `Offending Item: N/A`, in the form of `EXCEPT/stack_too_big`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/clock` (`stack`) reads both constants, checks their types as before,
+then refuses either below 0 with `errtext.StackFreeNegative`, before the sum's limit is checked. The unit tests
+`TestStackRequirement` (`_STACK` below 0, `_FREE` below 0, each beside a large other) and `TestStackNegativeCase` hold
+it.
 **Difference for users.** OpenSpin accepts a negative `_STACK` and reports a nonsense shortfall; PNut-Fusion refuses it.
 
 ## 14. Doc mode prints negative sizes
@@ -339,10 +585,17 @@ bound (`PropellerCompiler.cpp:1669`) and the driver converts the negative to uns
 **Control** (`CLI/doc_mode_full`): `Program:  10 Longs`. Cause: the `(short)` casts at `PropellerCompiler.cpp:2086-2087`.
 **Goldens.** Defect `doc_program_size_negative/top.loud.d.v.M=65536.{binary,exit,stdout}.GOLD`; control
 `doc_mode_full/top.loud.d.v.{binary,exit,stdout}.GOLD`.
-**Corrected behaviour.** The true long count (about 10,001 here: -6383 longs is -25,532 bytes, plus 65,536), not its
-16-bit wrap.
+**Corrected behaviour.** The true long count (10,001 here: -6383 longs is -25,532 bytes, plus 65,536, the program's
+40,004 bytes), not its 16-bit wrap.
 **Authority.** The size is a count; the control shows the format.
-**Difference for users.** OpenSpin's doc output shows a negative program size for an object of 32 KiB or more.
+**Runs and expected files.** `doc_program_size_negative` `[doc listing eeprom-size=65536]` carries `corrects=14`; its
+stdout is held to `top.loud.d.v.M=65536.stdout.EXPECT`, the golden with `Program:  -6383 Longs` made
+`Program:  10001 Longs` and nothing else changed (class G, `CLI-tests/EXPECT-PROVENANCE.md`).
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`Object.Document`) prints the counts of longs of the
+object's file itself, `len(Program) >> 2` and `VarSize >> 2`. The unit test `TestDocumentationSizesAreCounts`
+(`internal/p1/program`) holds a 40,000-byte program to its count.
+**Difference for users.** OpenSpin's doc output shows a negative program size for an object of 32 KiB or more;
+PNut-Fusion shows its size.
 
 ## 15. Doc mode drops result names
 
@@ -351,8 +604,21 @@ bound (`PropellerCompiler.cpp:1669`) and the driver converts the negative to uns
 (`PUB  third(p)`, `PUB  fourth(  q , r  ) : `). Cause: `PropellerCompiler.cpp:1943-1944` (the loop prints per
 character, so the name is intended).
 **Goldens.** `doc_mode_full/top.loud.d.v.{binary,exit,stdout}.GOLD` (both legs are the same run).
-**Corrected behaviour.** `PUB  first(a, b, c) : result1`.
+**Corrected behaviour.** `PUB  first(a, b, c) : result1`: after ` : `, the result's name as the source spells it, the
+blanks and tabs after the colon skipped, then its letters, digits and `_`; the second section's underline is as wide as
+the line, name included.
 **Authority.** The code obviously intends to print the name.
+**Runs and expected files.** 705 legs carry `corrects=15`, each documentation run's stdout, or errout, held to an
+expected file made by rule (class R): `CLI/basic`, `doc_comments`, `doc_mode_nodoc`, `doc_mode_full` `[doc listing]`;
+the 698 PROGRAMS `doc listing` runs whose documentation lists a PUB method with a named result, three of them also correcting entry 46
+and the two camera tops entry 27 (`corrects=15,27`, beside `no-golden=27`); and `CLI/doc_full_1993`, `doc_full_2004`
+and `doc_full_2091` `[quiet doc]`, whose 2,000,000-byte documentation the names fill at a different write, each held to
+another doc_full case's golden. The rule, the method and the derivations are in `CLI-tests/` and
+`PROGRAMS/EXPECT-PROVENANCE.md`; the PROGRAMS tops are listed in `internal/tools/p1import/doc_corrections.txt`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`docPass.declaration`) writes the result's name and counts
+it in the underline's width. The unit tests `TestDocumentationWritesResultNames`, `TestReportMatchesGolden` and
+`TestDocumentationTooLarge` (`internal/p1/program`) hold it, the last two to the expected files of `CLI/basic` and the
+doc_full cases.
 **Difference for users.** OpenSpin's doc output omits a method's result names; PNut-Fusion prints them.
 
 ## 16. The 128 KiB message is printed for any `-M` size
@@ -362,8 +628,22 @@ exceeds 128k (before distilling)` although the limit in force is 140,000 (`obj_l
 `CompileSpin.cpp:640`; the string is fixed). **Control** (same file, no `-M`, run by hand): the same text at
 `(2:16)`, where 128k is the limit.
 **Goldens.** Defect `final_checksum_overflow/top.M=140000.errout.GOLD`. The control has no golden.
-**Corrected behaviour.** The text names the limit in force. **Open: its wording.**
-**Authority.** The two legs: one text, two limits.
+**Corrected behaviour (decided).** The text names the limit in force: at the default limit, 131072 bytes, it stays
+"Object exceeds 128k (before distilling)"; at any other, "Object exceeds <limit> bytes (before distilling)", the limit
+in decimal.
+**Authority.** The two legs: one text, two limits. The wording is PNut-Fusion's, approved with the plan's message
+table.
+**Runs and expected files.** Twelve legs carry `corrects=16`, each held to its golden with the text swapped and nothing
+else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`): `EXCEPT/dat_adv_data`, `dat_adv_fit`, `dat_adv_instr`,
+`dat_adv_nop`, `dat_adv_org`, `dat_adv_orgx` and `dat_adv_res` `[eeprom-size=131075]` `top.loud.M=131075.stdout.EXPECT`
+(131075 bytes); `final_checksum_overflow`, `final_pubcon_overflow` and `final_header_overflow`
+`[quiet eeprom-size=140000]` `top.M=140000.errout.EXPECT` (140000 bytes); `align_overflow` `[quiet eeprom-size=140001]`
+`top.M=140001.errout.EXPECT` (140001 bytes); `obj_limit_long` `[eeprom-size=262144 quiet]` `top.M=262144.errout.EXPECT`
+(262144 bytes). The legs at the default limit keep OpenSpin's text and their goldens.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` reports an image past its limit with `Image.tooBig`, which
+is `errtext.ObjectExceeds(limit)`: `errtext.ObjectTooBig` at 0x20000, the limit's text otherwise. The unit tests
+`TestOwnTexts` (`internal/p1/errtext`), `TestDatErrorGoldens` (`internal/p1/compile`) and `TestWalkErrorGoldens`
+(`internal/p1/program`) hold it.
 **Difference for users.** OpenSpin's "Object exceeds 128k" message appears for any `-M` size; PNut-Fusion names the real
 limit.
 
@@ -374,6 +654,10 @@ limit.
 is `ErrorStrings.cpp:86`.
 **Goldens.** Defect `case_257/top.errout.GOLD`; control `case_256_ok/top.binary.GOLD`.
 **Corrected behaviour.** "Limit of 256 cases exceeded". **Authority.** The control accepts 256.
+**Runs and expected files.** `EXCEPT/case_257` `[quiet]` carries `corrects=17`, held to its golden with the text swapped
+and nothing else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`.
+**PNut-Fusion's behaviour, as built.** `errtext.TooManyCases` is `Limit of 256 cases exceeded`; the unit tests
+`TestTexts` and `TestSpinErrorGoldens` hold it.
 **Difference for users.** OpenSpin's case-limit message says 64; the limit is 256.
 
 ## 18. A ninth block level overruns the block stack (UB) before the limit error at the tenth
@@ -388,9 +672,19 @@ nested blocks exceeded` comes only at the tenth.
 **Control** (`SPIN/nest_8_if_next_control`): rc 0, `next` `04 67` and loop end `04 62` (difference 5); sanitizer clean.
 **Goldens.** Defect: none (`no-golden=18`: `SPIN/nest_9_if_next_wrong`, `EXCEPT/nest_case_10`, `EXCEPT/nest_if_10`,
 `EXCEPT/nest_lookup_too_deep`, `EXCEPT/nest_repeat_10`). Control: `nest_8_if_next_control/top.binary.GOLD`.
-**Corrected behaviour.** The ninth nested block is refused with `Limit of 8 nested blocks exceeded`.
-**Authority.** `block_nest_limit` is 8 (`PropellerCompiler.h:52`) and so is the message; the nine-level program
-miscompiles.
+**Corrected behaviour (decided).** The ninth nested block is refused with `Limit of 8 nested blocks exceeded`, blaming
+the keyword that opens it, as OpenSpin blames the one that opens the tenth.
+**Authority.** Parallax, batch 1 (`nest_if_10`, `nest_9_if_next_wrong`): Propeller Tool v2.9.3 refuses the ninth level.
+`block_nest_limit` is 8 (`PropellerCompiler.h:52`) and so is the message; the nine-level program miscompiles.
+**Runs and expected files.** The five legs carry `no-golden=18 corrects=18`, each held to an errout written by hand
+(class H, `EXCEPT-tests/EXPECT-PROVENANCE.md` and `SPIN-tests/EXPECT-PROVENANCE.md`), each `[quiet]`
+`top.errout.EXPECT`: `SPIN/nest_9_if_next_wrong` (`top.spin(10:12)`, `           if x`, Offending Item `if`);
+`EXCEPT/nest_case_10`, `nest_if_10` and `nest_repeat_10` (`top.spin(10:11)`, `          if x`, `if`);
+`nest_lookup_too_deep` (`top.spin(10:19)`, `                  repeat`, `repeat`). The pinned binary blames the tenth
+the same way: `top.spin(11:12)`, `           if x`, `if`, on `nest_if_10`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`maxBlocks`) allows 8 open blocks, and refuses the ninth
+with `errtext.TooManyNestedBlocks` at the element that opens it. The unit tests `TestNinthBlockLevel` (the five legs and a
+generated nine-IF method) and `TestSpinGoldens` (`nest_8_if_next_control`, eight levels, compiles) hold it.
 **Difference for users.** OpenSpin accepts (and miscompiles) nine nested blocks, then refuses the tenth; PNut-Fusion
 refuses the ninth.
 
@@ -404,8 +698,18 @@ of bounds for type 'int [256]'`. `EXCEPT/string_count_258` refuses at the 258th:
 **Control** (`SPIN/string_count_256`): rc 0, first site `87 84 09`, sanitizer clean.
 **Goldens.** Defect: none (`no-golden=19`: `EXCEPT/string_count_257`, `string_count_258`, `string_too_many`). Control:
 `string_count_256/top.binary.GOLD`.
-**Corrected behaviour.** The 257th string is refused (`Too many string constants`). **Authority.** The 258th errors, so
-the intended limit is 256.
+**Corrected behaviour (decided).** The 257th string is refused (`Too many string constants`), blaming the `(` after its
+`STRING`, as OpenSpin blames the 258th's.
+**Authority.** Parallax, batch 1: Propeller Tool v2.9.3 refuses the 257th string. The 258th errors in OpenSpin, so the
+intended limit is 256.
+**Runs and expected files.** The three legs carry `no-golden=19 corrects=19`, each held to an errout written by hand
+(class H, `EXCEPT-tests/EXPECT-PROVENANCE.md`), each `[quiet]` `top.errout.EXPECT`, line `  x := string("a")`,
+Offending Item `(`: `EXCEPT/string_count_257` and `string_count_258` at `top.spin(258:14)`; `string_too_many`, whose
+method starts three lines later, at `top.spin(260:14)`. The pinned binary blames the 258th the same way:
+`top.spin(259:14)` on `string_count_258`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`maxStrings`) holds 256 strings a method, and refuses the
+257th with `errtext.TooManyStrings`. The unit tests `TestStringCountLimit` (the three legs, 256 strings compiled, 257
+refused) and `TestSpinGoldens` (`string_count_256` compiles) hold it.
 **Difference for users.** OpenSpin accepts a 257th string constant in a method and corrupts the first; PNut-Fusion
 refuses it.
 
@@ -433,8 +737,19 @@ documentation output on; PNut-Fusion cannot.
 **Control** (`DAT-PASM/neg_operands_ctl`, `#1`, `#2`): `$A0FC0401`, `$A0FC0402`. The checks test only the upper bound on
 a signed int (`CompileDatBlocks.cpp:467, 557, 577, 614`), and `instruction |= s` is right only for 0..`$1FF`.
 **Goldens.** Defect `neg_operands/top.binary.GOLD`; control `neg_operands_ctl/top.binary.GOLD`.
-**Corrected behaviour.** A value outside 0..`$1FF` is refused with the existing "cannot exceed $1FF" message.
-**Authority.** The code's own guard and message (a destination above `$1FF` is refused: entry 45's control).
+**Corrected behaviour (decided).** A value outside 0..`$1FF` is refused with the existing "cannot exceed $1FF" message:
+"Source register/constant cannot exceed $1FF" for a source, "Destination register cannot exceed $1FF" for a
+destination, blaming the operand. A name not yet defined on the first pass is not checked until it is.
+**Authority.** Parallax, batch 2: Propeller Tool v2.9.3 refuses `mov a, #-1` with the error of a source past `$1FF`.
+The code's own guard and message (a destination above `$1FF` is refused: entry 45's control).
+**Runs and expected files.** `DAT-PASM/neg_operands` `[quiet]` carries `corrects=21`, held to an errout written by hand
+(class H, `DAT-PASM-tests/EXPECT-PROVENANCE.md`) placed as `EXCEPT/dat_src_range` places the error for `#$200`:
+`top.errout.EXPECT`, `top.spin(6:21) : error : Source register/constant cannot exceed $1FF`, `        mov     a, #-1`,
+Offending Item `-1`; its binary golden has `top.binary.EXPECT-ABSENT`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`operandFits`) accepts an operand from 0 to
+`isa.MaxRegister`, or one still undefined on the first pass; the destination and the source are checked alike. The
+unit test `TestRegisterRange` (`#-1`, `#-2`, a destination of -1, and a forward reference) and `TestDatPasmGoldens`
+(`neg_operands`) hold it.
 **Difference for users.** OpenSpin accepts a negative DAT source or destination and emits a corrupted instruction.
 
 ## 22. Negative `ORG`, `RES` and `FIT` are accepted
@@ -443,8 +758,20 @@ a signed int (`CompileDatBlocks.cpp:467, 557, 577, 614`), and `instruction |= s`
 `$FFFFFFFF`, `$FFFFFFFD`. **Control** (`DAT-PASM/dat_directives`): in-range directives, no `$FFFFFFFF` word. The guards
 `newOrg > 0x1F0` and `cog_org > 0x1F0*4` have no lower bound (`CompileDatBlocks.cpp:305, 331, 359`).
 **Goldens.** Defect `neg_origin/top.binary.GOLD`; control `dat_directives/top.binary.GOLD`.
-**Corrected behaviour.** A negative `ORG`, `RES` or `FIT` operand is refused like an over-range one.
-**Authority.** The guards' own upper-bound messages (class OS-DAT-RANGE, `spinc-classes.txt`).
+**Corrected behaviour (decided).** A negative `ORG`, `RES` or `FIT` operand is refused with "Origin exceeds $1F0 limit",
+the error of an `ORG` or `RES` past `$1F0`, at column 1 of its line, blaming the end of the line as that error does.
+`FIT` takes the same text: its own error, "Origin exceeds FIT limit", is about the cog address reached, not the
+operand.
+**Authority.** Parallax, batch 2: Propeller Tool v2.9.3 refuses `org -1`, the first of the case's three, with the error
+of an origin past `$1F0`; `res -3` and `fit -1` were not asked on their own. The guards' own upper-bound messages
+(class OS-DAT-RANGE, `spinc-classes.txt`).
+**Runs and expected files.** `DAT-PASM/neg_origin` `[quiet]` carries `corrects=22`, held to an errout written by hand
+(class H, `DAT-PASM-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`, which is `EXCEPT/dat_org_limit`'s golden for
+`org $1F1` with the source line written as `        org     -1`: `top.spin(5:1) : error : Origin exceeds $1F0 limit`,
+Offending Item the CR at the end of the line. Its binary golden has `top.binary.EXPECT-ABSENT`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` refuses an `ORG` operand outside 0 to `$1F0`, a `RES`
+count below 0 and a `FIT` limit below 0 with `errtext.OriginTooBig`. The unit tests `TestFitAtLimit` (`org -1`,
+`res -1`, `fit -1`, and `res 0` then `fit 0` accepted) and `TestDatPasmGoldens` (`neg_origin`) hold it.
 **Difference for users.** OpenSpin accepts negative `ORG`, `RES` and `FIT` and emits corrupted words.
 
 ## 23. Float and integer messages are crossed
@@ -453,15 +780,28 @@ a signed int (`CompileDatBlocks.cpp:467, 557, 577, 614`), and `instruction |= s`
 Offending Item `2.0`; `res_int_after_float` (`1.5 + 2`): `Floating-point not allowed in integer expression`, Offending
 Item `2`; `EXCEPT/con_int_float_mix` (`x = 1 + 1.5`) and `EXCEPT/con_enumx_badexpr` (`a[1.5]`) likewise.
 **Controls.** `CON/con_float_fold` (all-float constants) and `CON/con_int_fold` (all-integer) compile.
-**Goldens.** Defect: `res_float_after_int`, `res_int_after_float`, `con_int_float_mix`, `con_enumx_badexpr`
-`/top.errout.GOLD`. Control: `con_float_fold/top.binary.GOLD`, `con_int_fold/top.binary.GOLD`.
-**Corrected behaviour.** The rejection stands; each message names the kind of the offending term (a float term in an
-integer expression: "Floating-point not allowed in integer expression").
-**Authority.** The message's own words (`ExpressionResolver.cpp:293, 308, 323, 353, 384, 454, 490, 533, 585`, class
-OS-FLOAT-INT-MIX). **Open: whether the crossing is original Parallax behaviour is unsettled until checked against a
-Parallax compiler; if it is, this entry becomes ORIGINAL.**
-**Difference for users.** OpenSpin's two "not allowed in ... expression" messages name the opposite of the offending
-term; PNut-Fusion's name the right one.
+`EXCEPT/res_floatkw_in_int` (`a = 1 + float(2)`, Offending Item `float`) and `EXCEPT/res_unary_operand_err`
+(`a = 1 + !2.0`, Offending Item `2.0`) give the same text as `res_float_after_int`.
+**Goldens.** Defect: `res_float_after_int`, `res_int_after_float`, `con_int_float_mix`, `con_enumx_badexpr`,
+`res_floatkw_in_int`, `res_unary_operand_err` `/top.errout.GOLD`. Control: `con_float_fold/top.binary.GOLD`,
+`con_int_fold/top.binary.GOLD`.
+**Corrected behaviour (decided).** The rejection stands, and every mix of an integer and a float in a constant
+expression reports one message, "Floating-point not allowed in integer expression", whichever kind came first. The
+message is Parallax's identity in OpenSpin's spelling.
+**Authority.** Parallax, batch 1, all four legs above it names: Propeller Tool v2.9.3 reports every mix as a float in an
+integer expression, `res_int_after_float` (`1.5 + 2`) included, where OpenSpin already says so. The crossing is not
+Parallax's, so the entry stays a DEFECT; its correction is not the kind of each term, as an earlier reading of the
+message's words had it, but Parallax's single message.
+**Runs and expected files.** Five legs carry `corrects=23`, each held to its golden with the text swapped and nothing
+else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`), each `[quiet]` `top.errout.EXPECT`:
+`EXCEPT/res_float_after_int`, `res_floatkw_in_int`, `con_int_float_mix`, `con_enumx_badexpr` and
+`res_unary_operand_err`. `res_int_after_float` keeps its golden.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`Resolver.constant`) refuses a float term, a float literal
+or a `FLOAT`, in an integer expression with `errtext.FloatInInteger`, as it refuses an integer term in a float one. The
+unit tests `TestKindMixing` (`1 + 2.0`, `1 + float(2)`, `1 + !2.0`, `float(1.5)`, `1 + 1.5` and `1.5 + 2`) and
+`TestErrorGoldens` (`internal/p1/expr`) hold it.
+**Difference for users.** OpenSpin's two "not allowed in ... expression" messages depend on which kind came first;
+PNut-Fusion reports every mix as Parallax's compiler does.
 
 ## 24. A float literal beyond +/-3.4e38 is accepted (UB conversion)
 
@@ -477,8 +817,19 @@ Control: `con_float_fold/top.binary.GOLD`, `lex_float_range/top.errout.GOLD`.
 **Note on the class.** The sanitizer build, compiled with GCC, does not instrument double-to-float narrowing
 (`float-cast-overflow` covers float-to-int), so it shows no finding here, and every IEEE host gives `+inf`. The UB is
 formal. `p1gold` lists the three legs as markers that may be stale.
-**Corrected behaviour (decided).** OpenSpin's own error "Floating-point constant must be within +/- 3.4e+38".
+**Corrected behaviour (decided).** OpenSpin's own error "Floating-point constant must be within +/- 3.4e+38", for a
+literal that rounds to 2**128 or more: one at or above halfway between the largest float, `$7F7FFFFF`, and 2**128.
 **Authority.** That error exists and is raised for `1e999`.
+**Runs and expected files.** The three legs carry `corrects=24`, each held to an expected file written by hand (class
+H, `CON-tests/EXPECT-PROVENANCE.md`) in the form the pinned binary prints the same error for `1e999` in the same place:
+`con_float_fold_e24` `[quiet]` `top.errout.EXPECT` (`top.spin(6:8)`, Offending Item `3.5e38`); `float_double_normal_e24`
+`[listing quiet]` `top.v.errout.EXPECT` (`top.spin(2:7)`, `1e308`); `numbers_lists_e24` `[listing]`
+`top.loud.v.stdout.EXPECT` (`top.spin(3:7)`, `1e39`) and `top.loud.v.exit.EXPECT` (1). A float literal's Offending
+Item ends with the character after it, the CR of its line.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` (`floatBits`) rounds the literal's exact value once
+(entries 49 and 50) and refuses it when the result is 2**128 or more; the unit tests `TestLexicalErrors` (`3.5e38`,
+`3.4028236e38`, `1e39` and the tie itself) and `TestNumbers` (`3.4028235677973366e38`, just under the tie, is
+`$7F7FFFFF`) hold the limit.
 **Difference for users.** OpenSpin accepts a float literal beyond 3.4e38 as infinity; PNut-Fusion reports its range
 error.
 
@@ -493,33 +844,55 @@ in a CON): accepted, a 28-byte image. Sanitizer build: `ExpressionResolver.cpp:8
 **Goldens.** Defect: none (`no-golden=25`: `con_int_fold_e25`, `div_zero`). Control: `CON/con_int_fold/top.binary.GOLD`
 holds the ordinary folds, `con_ctl/top.v.binary.GOLD` those four with the controls of entries 26 to 28.
 **Corrected behaviour (decided).** Constant `/` or `//` by zero is the compile error "Divide by zero"; `INT_MIN / -1`
-is `INT_MIN` and `INT_MIN // -1` is 0. **Authority.** OpenSpin's own, unused `error_dbz`.
+is `INT_MIN` and `INT_MIN // -1` is 0. **Authority.** OpenSpin's own, unused `error_dbz`. Parallax's compiler gives
+no answer for `INT_MIN / -1` and `INT_MIN // -1`: Propeller Tool v2.9.3 closes its compile dialog without a result
+(batch 3, `06-negx-div-minus-1`), so the results above stand.
+**Runs and expected files.** Both legs carry `corrects=25`, each held to an errout written by hand (class H,
+`CON-tests/EXPECT-PROVENANCE.md`) that blames the operator, as OpenSpin's other operator errors do:
+`con_int_fold_e25` `[quiet]` `top.errout.EXPECT` (`top.spin(6:10)`, `long 7 / 0`, Offending Item `/`); `div_zero`
+`[listing quiet]` `top.v.errout.EXPECT` (`top.spin(2:9)`, `a = 1 / 0`, Offending Item `/`).
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`quotient`, `remainder`) refuses a divisor of 0 with
+`errtext.DivideByZero`, and gives `INT_MIN` and 0 for `INT_MIN` by -1; the unit tests `TestDivision` and
+`TestIntegerExpressions` hold both.
 **Difference for users.** OpenSpin's constant `/` and `//` by zero are undefined; PNut-Fusion reports "Divide by zero".
 
 ## 26. Constant `**` loses its carry
 
-**Defect.** `op_scl` (`ExpressionResolver.cpp:824-837`) sums two partial products as signed ints and keeps
-`(y >> 16) & 0xffff`, so bit 16 of the middle sum, the carry into the high word, is dropped.
+**Defect.** `op_scl` (`ExpressionResolver.cpp:824-837`) builds the product from 16-bit halves read as unsigned, sums
+two partial products as signed ints and keeps `(y >> 16) & 0xffff`, so bit 16 of the middle sum, the carry into the
+high word, is dropped, and an operand with its top bit set is read as a large positive number.
 **Reproduced** (`CON/con_int_fold_e26`, seven products): `-1 ** -1` and `$ffffffff ** $ffffffff` fold to `$FFFEFFFE`.
 The unsigned high word of that product is `$FFFFFFFE`, the signed one is 0; neither reading gives `$FFFEFFFE`. The
-other five products in the same run are right (`$ffff0000 ** $ffff0000` = `$FFFE0001`, `$12345678 ** $9abcdef0` =
-`$0B00EA4E`, `$80000000 ** 2` = 1, `$0000ffff ** $0001ffff` = 1, `$7fffffff ** $7fffffff` = `$3FFFFFFF`). Sanitizer
-build: signed overflow of `65535 * 65535` at `ExpressionResolver.cpp:832` and `:835`.
-**Controls.** The five correct products above (same leg), and `CON/con_ctl` (`$ffff0000 ** $ffff0000` =
-`$FFFE0001`).
-**Goldens.** Defect: `con_int_fold_e26/top.binary.GOLD`. Control: `con_int_fold/top.binary.GOLD`,
-`con_ctl/top.v.binary.GOLD`. Spin Tools agrees
-with OpenSpin on the carry-losing lines and differs on three correct ones (`spinc-classes.txt`, class SCL-HIGH).
+other five products in the same run are the unsigned high word (`$ffff0000 ** $ffff0000` = `$FFFE0001`,
+`$12345678 ** $9abcdef0` = `$0B00EA4E`, `$80000000 ** 2` = 1, `$0000ffff ** $0001ffff` = 1, `$7fffffff ** $7fffffff`
+= `$3FFFFFFF`); under the signed reading Parallax's compiler takes, only the last two are right. Sanitizer build:
+signed overflow of `65535 * 65535` at `ExpressionResolver.cpp:832` and `:835`.
+**Controls.** The two products whose operands are positive (same leg), which every reading agrees on.
+**Goldens.** Defect: `con_int_fold_e26/top.binary.GOLD`, and `con_ctl/top.v.binary.GOLD`, whose line 15 is
+`$ffff0000 ** $ffff0000` = `$FFFE0001`. Control: `con_int_fold/top.binary.GOLD` (no `**`). Spin Tools agrees with
+OpenSpin on the carry-losing lines and differs on three others (`spinc-classes.txt`, class SCL-HIGH, whose
+adjudication was written before Parallax answered).
 **Why it carries no marker.** The wrong value comes from the mask at line 834, which is deterministic on every host.
 The only undefined operation is signed overflow in the partial products, which `p1gold`'s scan classes as uniform
 two's-complement wraparound (the same on every host, so accepted), and its scan lists `con_int_fold_e26` as having no host-varying finding.
 So the result is the same on every host, the leg carries a golden (`$FFFEFFFE`), and the entry is a deterministic
 DEFECT like the others.
-**Corrected behaviour.** The `**` of the P1 definition (signed against unsigned is settled when the P1 Manual or
-interpreter is checked). **Authority.** Not yet: this entry establishes only that `$FFFEFFFE` is wrong under both
-readings.
-**Difference for users.** OpenSpin's constant `**` loses the carry into the high word for large operands; PNut-Fusion
-follows the P1 definition.
+**Corrected behaviour.** `a ** b` is the high 32 bits of the signed 64-bit product, `(a * b) >> 32` in 64-bit
+arithmetic: `$ffff0000 ** $ffff0000` = 1, `$12345678 ** $9abcdef0` = `$F8CC93D6`, `-1 ** -1` = 0, `$80000000 ** 2` =
+`$FFFFFFFF`, `$ffffffff ** $ffffffff` = 0, `$0000ffff ** $0001ffff` = 1, `$7fffffff ** $7fffffff` = `$3FFFFFFF`.
+**Authority.** Parallax's Propeller Tool v2.9.3, the last P1 compiler Parallax released, run on the source of
+`con_int_fold_e26` (`dist/WIndows-Runs-batch-001`, `tier1-open-questions/e26-scale-carry`): its image holds the seven
+values above. That settles signed against unsigned.
+**Runs and expected files.** `con_int_fold_e26` `[quiet]` carries `corrects=26`; its image is held to
+`top.binary.EXPECT`, Parallax's image whole (class P). `con_ctl` `[listing quiet]` carries `corrects=26`; its image is
+held to `top.v.binary.EXPECT`, the golden with the long of line 15 (`$ffff0000 ** $ffff0000`) written as 1 and the
+checksum restored (class G). Both are recorded in `CON-tests/EXPECT-PROVENANCE.md`. No other golden of the corpus
+changes: the whole corpus, run on the corrected compiler with no run declared, differed in these runs and in the runs
+of entries 48 to 51 only.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`scale`) multiplies the operands as int64 and keeps the high
+word; the unit tests `TestScale` and `TestIntegerExpressions` hold the seven Parallax products.
+**Difference for users.** OpenSpin's constant `**` reads its operands unsigned and loses the carry into the high word;
+PNut-Fusion gives the high word of the signed product, as Parallax's compiler does.
 
 ## 27. Constant shift and rotate counts of 32 or more (UB)
 
@@ -536,6 +909,18 @@ marker for the same reason: a program of the four tops listed in the table folds
 the table). Control: `rotate_ops/top.loud.v.{binary,exit,stdout}.GOLD`, `con_ctl/top.v.binary.GOLD`.
 **Corrected behaviour (decided).** Counts are taken mod 32, the P1 hardware's. The values above are those, so the
 pinned build agrees with the corrected behaviour on this host; other hosts need not.
+**Authority.** Parallax's Propeller Tool v2.9.3 on the source of `con_int_fold_e27` (`dist/WIndows-Runs-batch-002`,
+`01-e27-shift-counts`): its image is byte for byte the pinned binary's for the same source, so mod 32 is also
+Parallax's.
+**Runs and expected files.** All 30 legs carry `corrects=27` beside `no-golden=27`. `con_int_fold_e27` `[quiet]`:
+`top.binary.EXPECT`, Parallax's image whole (class P). `rotate_ops_e27` `[listing]` and the 28 `PROGRAMS` runs: the
+pinned binary's own output (class C), captured by `p1gold` as for any golden, with the sanitizer scan given the
+pinned build itself, so the host-varying finding this entry names does not stop the capture. They are recorded in
+`CON-tests/EXPECT-PROVENANCE.md` and `PROGRAMS/EXPECT-PROVENANCE.md`. The `tree` and `symbols` runs of the three
+camera tops that compile also correct entry 2 (`corrects=2,27`): their exit files hold `0`, not the pinned exit 1.
+antbot_nosic_networking.spin does not compile, so its two keep exit 1.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`shiftCount`) takes every shift, rotate and `|<` count mod
+32; the unit tests `TestShiftCount` and `TestShiftsBeyondWord` hold the values above on any host.
 **Difference for users.** OpenSpin's constant shifts and rotates by 32 or more depend on the host compiler;
 PNut-Fusion takes the count mod 32.
 
@@ -550,10 +935,27 @@ which was not measured here). Sanitizer build: `3e+09 is outside the range of re
 **Control** (`CON/con_ctl`): `round(3.0e3)` = 3000, `trunc(-3.0e3)` = -3000; sanitizer clean.
 **Goldens.** Defect: none (`no-golden=28`: `con_float_fold_e28`). Control: `con_float_fold/top.binary.GOLD`,
 `con_ctl/top.v.binary.GOLD`.
-**Corrected behaviour (decided).** Out-of-range `round`/`trunc` saturate to `$7FFFFFFF` or `$80000000`, NaN gives 0;
-`0.0 / 0.0` is `$7FC00000`.
+**Corrected behaviour.** `round` or `trunc` of a value whose integer is beyond the range of an int32, infinity
+included, is the compile error "Floating-point overflow", which blames the `round` or `trunc`. This replaces the
+saturation decided before Parallax answered. The message is OpenSpin's text for the error (`ErrorStrings.cpp:76`),
+which Parallax's compiler words "Floating point overflow".
+**Authority.** Parallax's Propeller Tool v2.9.3 on the source of `con_float_fold_e28` (`dist/WIndows-Runs-batch-002`,
+`02-e28-float-to-int`): "Floating point overflow", with no line; the first conversion, `round(3.0e9)` on line 6, is
+the first out of range.
+**Held.** Parallax's compile stopped at that first error, so it gave no answer for NaN. Until a further run of
+Parallax's compiler answers, `round` and `trunc` of NaN keep the result decided before, 0, and `0.0 / 0.0` keeps
+`$7FC00000`; so do the float operations that overflow to infinity (`1.0 / 0.0`, `3.0e38 * 10.0`) and the comparisons
+with NaN in `con_float_fold`.
+**Runs and expected files.** `con_float_fold_e28` `[quiet]` carries `corrects=28` beside `no-golden=28`. Its errout is
+held to `top.errout.EXPECT`, written by hand (class H, `CON-tests/EXPECT-PROVENANCE.md`): `top.spin(6:8) : error :
+Floating-point overflow`, the line `  long round(3.0e9)`, Offending Item `round`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`floatToInt` for `trunc`, `roundHalfAway` for `round`)
+reports a result beyond an int32 as out of range, and `(*Resolver).constant` turns that into `errtext.FloatOverflow`,
+unless a name in the expression is not yet defined, when the value is not known and is not judged. NaN gives 0. The
+unit tests `TestFloatToInt`, `TestRoundHalfAway` and `TestFloatToIntegerExpressions` hold the range, the error and
+the element it blames.
 **Difference for users.** OpenSpin's constant float-to-integer conversions out of range depend on the host;
-PNut-Fusion saturates.
+PNut-Fusion reports "Floating-point overflow", as Parallax's compiler does.
 
 ## 29. Plain `char` signedness
 
@@ -589,6 +991,12 @@ the single-`%` branch (`:400` is the `%%` branch); `error_ibn` ("Invalid binary 
 other use.
 **Goldens.** `lex_bin_invalid/top.errout.GOLD`; control `lex_dblbin_invalid/top.errout.GOLD`.
 **Corrected behaviour.** `%2` reports "Invalid binary number". **Authority.** `error_ibn` exists and is never used.
+**Runs and expected files.** `EXCEPT/lex_bin_invalid` `[quiet]` carries `corrects=30`, held to its golden with the text
+swapped and nothing else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`,
+`top.spin(2:7) : error : Invalid binary number`, Offending Item `%2`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` reports a `%` with no binary digit after it with
+`errtext.BadBinary`, and a `%%` with no quaternary digit with `errtext.BadDoubleBinary`. The unit tests
+`TestLexicalErrors` (`%2`, a lone `%`, `%%4`) and `TestLexicalGoldens` hold it.
 **Difference for users.** OpenSpin reports `%2` as an invalid double-binary number; PNut-Fusion says "Invalid binary
 number".
 
@@ -599,6 +1007,14 @@ a larger literal gives `Constant exceeds 32 bits`. The overflow test covers the 
 the error is raised at `:539`).
 **Goldens.** Defect `numbers_lists/top.loud.v.{binary,exit,stdout}.GOLD`; control `lex_const_overflow/top.errout.GOLD`.
 **Corrected behaviour.** A decimal literal of 2^32 or more is "Constant exceeds 32 bits". **Authority.** The control.
+**Runs and expected files.** `CON/numbers_lists` `[listing]` carries `corrects=31`, held to files written by hand (class
+H, `CON-tests/EXPECT-PROVENANCE.md`): `top.loud.v.stdout.EXPECT`, `Compiling...`, `top.spin`, then
+`top.spin(8:7) : error : Constant exceeds 32 bits`, `  g = 4294967296`, Offending Item `4294967296`, placed as
+`lex_const_overflow` places the error; `top.loud.v.exit.EXPECT` (1); and `top.loud.v.binary.EXPECT-ABSENT`, since the
+failed run writes no image.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` checks the add of each decimal digit for overflow as well as
+the multiply, so 4294967296 to 4294967299 are refused with `errtext.ConstantTooBig`. The unit tests
+`TestLexicalErrors` (4294967296, 4294967299, `4_294_967_296`, 42949672960) and `TestNumbersListsOverflow` hold it.
 **Difference for users.** OpenSpin wraps the literals 4294967296 to 4294967299 to 0..3; PNut-Fusion refuses them.
 
 ## 32. Line-1 columns and indentation
@@ -628,7 +1044,18 @@ shows nothing; `p1gold` lists the leg as a marker that may be stale.
 **Goldens.** Defect: none (`no-golden=33`: the `eeprom-size=4294967296` run of `eeprom_exceeded`). Control:
 `basic/top.loud.M=16777217.{exit,stderr}.GOLD` (the usage text); the other run of the case, `-M 28`, has
 `eeprom_exceeded/top.e.M=28.errout.GOLD`.
-**Corrected behaviour (decided).** An overflowing `-M` value is a usage error, rc 1.
+**Corrected behaviour (decided).** An overflowing `-M` value is a usage error, rc 1: any value outside 0 to 16777216,
+as `-M 16777217` already is.
+**Runs and expected files.** The leg carries `no-golden=33 corrects=33`. It is run loud, `top.spin eeprom
+eeprom-size=4294967296` (`openspin -e -M 4294967296 top.spin`), where it was quiet: a usage error prints the banner,
+which carries the build's date, on stdout under `-q` too, and a quiet run's stdout is compared whole, while a loud
+run's is compared less its banner. Its expected files (`EXCEPT-tests/EXPECT-PROVENANCE.md`) are
+`top.loud.e.M=4294967296.stderr.EXPECT`, a copy of the control's usage text `basic/top.loud.M=16777217.stderr.GOLD`
+(class G), and `top.loud.e.M=4294967296.exit.EXPECT` (1, class H).
+**PNut-Fusion's behaviour, as built.** `internal/cli/openspinargs` (`scanDecimal`) reads the value as `sscanf`'s `%d`
+reads it, saturating at the limits of a 64-bit integer, and `Parse` refuses a value below 0 or above `MaxEepromSize`
+with `ErrUsage`; a value with no digits leaves the size as it was, as before. The unit test `TestParse` (`-M` of 0, of
+16777216, of 2^32 and of 2^32 + 5) holds it.
 **Difference for users.** OpenSpin's behaviour for an `-M` value beyond 32 bits depends on the C library; PNut-Fusion
 reports a usage error.
 
@@ -639,7 +1066,16 @@ reports a usage error.
 (28 bytes).
 **Goldens.** The defect leg is a raw run: `missing_top/raw.-q.-o.nonexistent_dir%2Fx.binary.top.spin.exit.GOLD` (exit
 0). The control has no golden.
-**Corrected behaviour.** An error message and rc 1. **Authority.** A write that fails is a failure.
+**Corrected behaviour (decided).** An error message and rc 1. The message is
+`<top> : error : Unable to write output file <output>`, in the form of OpenSpin's errors about a whole file, on stdout,
+where OpenSpin prints its compile errors, after anything the compile printed before it.
+**Authority.** A write that fails is a failure. The text is PNut-Fusion's own, approved with the plan's message table;
+its verb echoes OpenSpin's "Unable to open file".
+**Runs and expected files.** The raw leg carries `corrects=34`, held to files written by hand (class H,
+`EXCEPT-tests/EXPECT-PROVENANCE.md`): `missing_top/raw.-q.-o.nonexistent_dir%2Fx.binary.top.spin.exit.EXPECT` (1) and
+`.stdout.EXPECT`, `top.spin : error : Unable to write output file nonexistent_dir/x.binary`.
+**PNut-Fusion's behaviour, as built.** `internal/cli` (`writeImage`) returns the write's error, and the OpenSpin
+command line prints the message and returns 1. The unit test `TestOpenSpin` (quiet and loud) holds it.
 **Difference for users.** OpenSpin exits 0 without a word when it cannot write the output file; PNut-Fusion reports it
 and exits 1.
 
@@ -652,9 +1088,19 @@ allocation. Sanitizer build: `heap-buffer-overflow`, READ of size 1, `textconver
 21-byte block.
 **Control** (same case, `control.spin`): rc 0, a 28-byte image; sanitizer clean.
 **Goldens.** Defect: none (`no-golden=35`: top.spin); the control run, `control.spin`, carries `no-golden=29`.
-**Corrected behaviour.** An error that does not depend on memory.
+**Corrected behaviour (decided).** An error that does not depend on memory: the missing bytes of a sequence cut short
+by the end of the file are read as 0. A lead byte of a sequence of four or more then spells a character that is cut to
+0, which the Parallax font does not have, so it is the font's byte for such a character, `$FF`, and the error is
+OpenSpin's own `Unrecognized character`, at the lead byte's place.
+**Authority.** The entry; the error is the class OpenSpin reaches, approved with the plan's message table.
+**Runs and expected files.** The leg (`top.spin`, `[no-preprocessor quiet]`) carries `no-golden=35 corrects=35`, held
+to an errout written by hand (class H, `CLI-tests/EXPECT-PROVENANCE.md`): `enc_utf8_trunc/top.p.errout.EXPECT`,
+`top.spin(3:1) : error : Unrecognized character`, with the line and the Offending Item each the one byte `$FF`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` (`decodeUnit`) reads a byte past the end of the text as 0;
+the lexer then reports the `$FF` its character becomes. The unit test `TestTruncatedSequenceAtEnd` (the leg, and each
+lead byte from `$F0` to `$FD` at the end of a text) holds it.
 **Difference for users.** OpenSpin can read past the file buffer when a UTF-8 file ends in a truncated sequence;
-PNut-Fusion reports a decode error.
+PNut-Fusion reports an unrecognized character there.
 
 ## 36. `-o -D` parsing
 
@@ -665,7 +1111,15 @@ usage text, rc 1. **Controls.** `top.spin -o x.binary -D X`, run by hand: rc 0, 
 `-o`): the usage text before `Compiling...`, rc 1.
 **Goldens.** Defect: `basic/raw.top.spin.-o.-D.{exit,stderr,stdout}.GOLD`. Control:
 `basic/raw.top.spin.-D.{exit,stderr}.GOLD`; the `-o x.binary -D X` leg has no golden.
-**Corrected behaviour.** One reading of the command line for both scans.
+**Corrected behaviour (decided).** One reading of the command line for both scans, the first scan's: `-o` takes `-D`
+as the output's name, the compile succeeds, and the image is written to the file `-D`.
+**Runs and expected files.** The raw leg carries `corrects=36`, held to files written by hand (class H,
+`CLI-tests/EXPECT-PROVENANCE.md`): `basic/raw.top.spin.-o.-D.exit.EXPECT` (0), `.stdout.EXPECT`, a copy of the plain
+loud compile's `basic/top.loud.stdout.GOLD` (`Compiling...`, `top.spin`, `|-child.spin`, `Done.`,
+`Program size is 76 bytes`), and `.stderr.EXPECT-ABSENT`, since a compile that succeeds writes nothing to stderr.
+**PNut-Fusion's behaviour, as built.** `internal/cli/openspinargs` (`Defines`) passes over the value of each option that
+takes one (`-I`, `-L`, `-M`, `-o` and `--cache-dir`), as `Parse` does, so a value is never read again as a define. The
+unit tests `TestDefines` and `TestOpenSpin` hold it.
 **Difference for users.** OpenSpin reads `-o -D` two different ways; PNut-Fusion reads it one way.
 
 ## 37. `strcpy` overruns (UB)
@@ -691,6 +1145,17 @@ hand): `top.spin`, `|-used.spin`, `|-unusedobj.spin`, rc 1 (the exit code is ent
 final pass is skipped for `-t` (`CompileSpin.cpp:213, 666-668`).
 **Goldens** (`-u`-only): `ume_verbose/top.loud.u.t.{exit,stdout}.GOLD`.
 **Corrected behaviour.** The tree, as `-t` alone prints it.
+**Runs and expected files.** `ume_verbose` `[top.spin unused tree]` carries `corrects=2,38`. Its stdout is held to
+`top.loud.u.t.stdout.EXPECT` (class C: the pinned binary's own `-t` stdout for the case, the control above, which the
+corpus capture writes as `top.loud.t.stdout.GOLD` for a `tree` run of the case), `top.spin`, `|-used.spin` and
+`|-unusedobj.spin`, each on its own line; its exit to `top.loud.u.t.exit.EXPECT`, `0`, by entry 2. Recorded in
+`UNUSED-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/cli` (`compileOpenSpin`): `-t`, `-s` and `-f` write no image, so
+`-u` beside them has nothing to remove methods from, and the run is the one compile `-t` alone runs, which prints the
+tree. The unit test `TestOpenSpinReportModes` (`internal/cli`) holds `-u -t` to the tree `-t` prints. The unified
+command line's `-u --tree` is not the same report: it writes an image, with the unused objects taken out, and its tree
+is that image's, so the regression's unified leg holds it to be a part of this tree (`treeFilesProblems` in
+`internal/regress`), here `top.spin` and `used.spin`.
 **Difference for users.** With `-u`, OpenSpin's `-t` prints only the top file.
 
 ## 39. The preprocessor defects D2-D15
@@ -733,6 +1198,13 @@ state is restored before a parent's second pass, not before `restart_compile` (`
 "Unable to open file" branch exists (`:328`) but `mopen` never returns NULL; D13 the predefined values are set for
 substitution; D14 wrong keyword in the text (`:752`). **Open: D9 is arguably a design limitation (no `#line` or origin
 tracking); PNut-Fusion treats it as needing include-origin tracking.**
+**Runs and expected files (D10).** `UNUSED/define_second_pass` `[top.spin unused quiet]` carries `corrects=39`. Its
+stderr is held to `top.u.stderr.EXPECT` (class G): the golden with the repeat and the warning deleted, which leaves
+the one line the control prints, `top.spin:3: info: #info:  compiled`. Its binary keeps its golden: the restart leaves
+the image alone. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`. The other sub-defects are not corrected yet.
+**PNut-Fusion's behaviour, as built (D10).** `internal/p1/unused` (`Compile`) starts the second compile from the
+defines of the command line, not from those the first ended with, and keeps the first compile's messages, said once.
+The unit test `TestSecondCompileSaysMessagesOnce` (`internal/p1/unused`) holds the case's expected stderr and image.
 **Difference for users.** OpenSpin's preprocessor mishandles braces in strings and comments, comment state across files,
 CRLF line numbers, UTF-16 without a BOM, tiny includes, the origin of errors in includes, messages on the `-u` restart,
 nested `#if` frames, missing includes, `_`-leading macro names, `#elseif` messages and self-includes; PNut-Fusion does
@@ -742,7 +1214,7 @@ not.
 
 **Defect.** `savedOp[currentOp]` is written without a bound (`ExpressionResolver.cpp:135, 197`) and read at
 `currentOp-1` (`:633`), overrunning into the distiller's `dis_ptr` and `dis[]`.
-**Reproduced** (`CON/con_int_fold_e40`: forty `!` and forty `-` before `5`): rc 0, a 36-byte image with the correct
+**Reproduced** (`CON/con_int_fold_e40`: forty `!` and thirty-six `-` before `5`): rc 0, a 36-byte image with the correct
 values 5 and 5 on this build. Sanitizer build: `ExpressionResolver.cpp:197:60` `index 32 out of bounds for type 'int
 [32]'` and `:633:65` `index 39 out of bounds for type 'int [32]'`.
 **Controls.** `CON/con_ctl` (short expressions): sanitizer clean; `CON/con_int_fold`: compiles.
@@ -750,6 +1222,13 @@ values 5 and 5 on this build. Sanitizer build: `ExpressionResolver.cpp:197:60` `
 `con_ctl/top.v.binary.GOLD`.
 **Corrected behaviour.** No write outside the array; PNut-Fusion either evaluates any number of pending operators or
 refuses an over-complex expression with "Expression is too complex" (its choice); for this case 5 and 5.
+**Parallax's answer.** Propeller Tool v2.9.3 refuses the program (`dist/WIndows-Runs-batch-002`,
+`03-e40-many-operators`) with "Floating point not allowed in integer expression" and no line, though the program holds
+no float. Its operator stack is likely the same 32 entries, and the message the symptom of overrunning it; the
+threshold at which it refuses is not yet known.
+**PNut-Fusion's behaviour, as built.** Held: the pending operators are a list with no bound, so the case gives 5 and
+5, and the run keeps `no-golden=40` with no expected file. The refusal, with "Expression is too complex", waits on a
+further run of Parallax's compiler that fixes the threshold.
 **Difference for users.** OpenSpin overruns an internal array on a constant expression with more than 32 pending
 operators; PNut-Fusion does not.
 
@@ -812,6 +1291,12 @@ preprocessor reports this line` appears twice. **Control** (`openspin top.spin`)
 **Goldens** (`-u`-only defect): `warning_twice_unused/top.loud.u.stderr.GOLD` (doubled); control
 `top.loud.stderr.GOLD`. This is the same restart as entry 39 D10.
 **Corrected behaviour.** Each preprocessor message once. **Authority.** The control.
+**Runs and expected files.** `warning_twice_unused` `[top.spin unused]` carries `corrects=44`. Its stderr is held to
+`top.loud.u.stderr.EXPECT` (class G): the golden with the repeated line deleted, which is the control's
+`top.loud.stderr.GOLD` byte for byte, `top.spin:3: warning: #warning:  the preprocessor reports this line`. Recorded in
+`PREPROC-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** As for entry 39 D10: `internal/p1/unused` (`Compile`) keeps the first compile's
+messages, said once. The unit test `TestSecondCompileSaysMessagesOnce` holds it.
 **Difference for users.** With `-u`, OpenSpin prints preprocessor messages twice; PNut-Fusion prints them once.
 
 ## 45. `ina` as a destination (`test ina, x`) is accepted silently (upstream #43) - ORIGINAL
@@ -839,14 +1324,189 @@ to allow the calling application to see the last 32 ack/naks returned in a multi
 **Goldens.** `TPA81Object.loud.d.v.{binary,exit,stdout}.GOLD` (defect, line 298); `i2cObject.loud.d.v.stdout.GOLD`
 (control, line 210). A scan finds 65 doc runs in the corpus whose last doc character is not a CR.
 **Corrected behaviour.** Print exactly `doc_length` bytes.
+**Authority.** `doc_length` is the length OpenSpin records for the object's text; the control prints the child's text in
+its own place.
+**Runs and expected files.** Twelve PROGRAMS `doc listing` legs carry `corrects=46`, three of them `corrects=15,46`
+(`TPA81Object`, `TMS9918`, `gamepad_drv_001`); the rest of the scan's 65 runs print no foreign tail, as the whole
+corpus run on the corrected compiler shows. Each stdout is held to an expected file made by rule (class R,
+`PROGRAMS/EXPECT-PROVENANCE.md`): where the top's last doc comment ends without a line end, the stdout's last line is cut
+just after that comment's last line of text. The tops are listed in `internal/tools/p1import/doc_corrections.txt`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`Object.Document`) gives each object a documentation
+buffer of its own, and `internal/p1/listing` (`Buffer.Lines`) reads only the bytes written. The unit tests
+`TestDocumentationHoldsOnlyItsObject` (`internal/p1/program`) and `TestLines` (`internal/p1/listing`) hold it.
 **Difference for users.** OpenSpin's `-d -v` can append the tail of a child's documentation to the top object's;
 PNut-Fusion prints exactly the object's own text.
+
+## 47. A name of another hash key between two names of one key hides the older one - DEFECT
+
+**Defect.** A symbol is kept in the bucket its 32-bit hash key picks, newest first (`Utilities.h:130-151`).
+`FindSymbol` (`SymbolEngine.cpp:342-386`) takes the newest node of the bucket with the name's key (`FindFirst`,
+`Utilities.h:170-187`) and then follows `FindNext` (`:191-199`), which returns the next node only when that node has
+the same key. When two names share a key and a name of another key was added to their bucket between them, the walk
+stops at that name, and the older of the two is never compared. `Q25AEA` and `Q6HAAA` share the key `$8017B05A`;
+`Z1006` (key `$717F905A`) falls in the same user-symbol bucket, 4186 of 8192. The locals' table (1024 buckets,
+`SymbolEngine.cpp:318`) is walked the same way. (A reading; the legs below show the effect.) Deterministic, not UB:
+the sanitizer build reports only the uniform-wrap findings of the hash.
+**Reproduced** (`CON/hash_bucket_hidden`: `CON` `Q25AEA = 1`, `Z1006 = 5`, `Q6HAAA = 2`, then `PUB main` returning
+their sum; `listing`): rc 0, a 36-byte image. The listing defines `Q25AEA` a second time, after `MAIN`, because the
+second CON pass no longer finds it; `OBJ bytes: 73`, and the object's PUB/CON list holds `Q25AEA` twice. The local
+form, run by hand: `PUB main | Q2G2DA, Z486, Q6ZVHA` then `Q2G2DA := 1` (`Q2G2DA` and `Q6ZVHA` share a key, `Z486`
+falls in their local bucket): rc 1, `top.spin(2:3) : error : Expected an instruction or variable`, Offending Item
+`Q2G2DA`.
+**Controls.** `CON/hash_bucket_hidden_ctl`, the same program without `Z1006`: rc 0, each name defined once,
+`OBJ bytes: 48`. `CON/hash_collision` (`Q25AEA`, `Q6HAAA`, `KV61G1IA`, with no other name in their bucket): rc 0, a
+40-byte image. The local form without `Z486`, run by hand: rc 0.
+**Goldens.** Defect: `hash_bucket_hidden/top.loud.v.{binary,exit,stdout}.GOLD`. Control:
+`hash_bucket_hidden_ctl/top.loud.v.{binary,exit,stdout}.GOLD`, `hash_collision/top.binary.GOLD`. No `no-golden` leg.
+The image does not change: the defect leg's binary and exit goldens are also its corrected ones.
+**Corrected behaviour.** A look-up compares the name with every symbol of its bucket that has its key, so a name is
+found whatever else its bucket holds, and is defined once. For `hash_bucket_hidden` the listing has four symbol lines,
+`OBJ bytes: 62`, and the PUB/CON list holds each constant once. The same holds for locals: the local form compiles.
+**Authority.** OpenSpin's own code: `FindNext` is the "find the next node with a matching key" of its comment
+(`Utilities.h:189`), and `FindSymbol` loops on it to compare every node of the key, so stopping at a node of another
+key is the defect. The controls: a name with no other name between it and its twin is found and defined once.
+**Runs and expected files.** `hash_bucket_hidden` `[top.spin listing]` carries `corrects=47`. Its stdout is held to
+`top.loud.v.stdout.EXPECT` (class V, recorded in `CON-tests/EXPECT-PROVENANCE.md`); its binary and exit are held to
+their goldens. The variant is the case's source with `Z1006` renamed `Z1060`, the same five bytes in another order,
+whose key `$D50C59B2` puts it in bucket 6578, away from `Q25AEA`:
+
+```
+CON
+  Q25AEA = 1
+  Z1060 = 5
+  Q6HAAA = 2
+
+PUB main
+  return Q25AEA + Z1060 + Q6HAAA
+```
+
+The expected file is the pinned binary's `-v` stdout for the variant, less the banner, with `Z1060` written back as
+`Z1006` on its symbol line and in its hex dump line (`36 30` back to `30 36`, and the text column). The name's bytes
+are a permutation of the case's, so the checksum byte at `$18`, every size and every other line are the variant's
+unchanged.
+**PNut-Fusion's behaviour, as built.** `internal/p1/symbols` (`scope.find`) returns the newest symbol of the bucket
+whose folded name is the name, in the object scope and in the locals. `hash_bucket_hidden` gives the expected
+listing; the unit tests `TestBucketKeepsTheOlderName` and `TestLocalBucketKeepsTheOlderName` hold the look-up for
+the CON names above and for the local form.
+**Difference for users.** OpenSpin can lose a name that shares its hash key with a later one, when a third name falls
+in their bucket between them: a constant is defined twice in the listing and in the object's interface, and a local
+can become "Expected an instruction or variable". PNut-Fusion finds every name.
+
+---
+
+# Entries from Parallax's compiler
+
+Propeller Tool v2.9.3, the last P1 compiler Parallax released, was run on Windows in three batches during the P1 port;
+the sources and images are kept with the maintainers' working files (`dist/WIndows-Runs-batch-001` to `-003`, not
+committed). Where it and OpenSpin differ on a source, Parallax's image is the authority. Batch 3 folded the corpus's
+constant expressions: `01-int-fold-ordinary` and `02-int-fold-edges` hold every line of `CON/con_int_fold`,
+`03-float-ops-in-range`, `04-float-literals` and `05-float-subnormal-literals` every line of `CON/con_float_fold` but
+the infinities, the NaNs and `1e-50`, which were not asked. The ordinary integer folds all agree; the differences batch
+3 found are the entries below, which are NEW: found after the corpus was closed. Batches 1 and 2 answered questions on
+entries already in the ledger.
+
+## 48. `^^` of an integer reads its operand signed - NEW
+
+**Defect.** The integer square root (`ExpressionResolver.cpp:869`) loops on the signed `value1`, so a value with its
+top bit set, read as negative, gives 0.
+**Reproduced** (`CON/con_int_fold`, quiet): `^^(-1)` and `^^$ffffffff` fold to 0, the longs of lines 28 and 29.
+**Controls.** `^^15` = 3 and `^^$7fffffff` = `$B504` (lines 26 and 27), equal in both compilers.
+**Goldens.** `con_int_fold/top.binary.GOLD` (OpenSpin's 0 at image offsets `$70` and `$74`).
+**Corrected behaviour.** `^^` of an integer is the square root of its operand read as an unsigned 32-bit number,
+rounded down: `^^(-1)` and `^^$ffffffff` are `$0000FFFF`.
+**Authority.** Parallax, batch 3 `02-int-fold-edges`: both are `$0000FFFF`.
+**Runs and expected files.** `con_int_fold` `[quiet]` carries `corrects=48`; its image is held to
+`top.binary.EXPECT`, the golden with the longs of lines 28 and 29 written as `$0000FFFF` and the checksum restored
+(class G, `CON-tests/EXPECT-PROVENANCE.md`). Its other 60 longs equal Parallax's.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`isqrt`) takes the root of the operand as a uint32; the
+unit tests `TestIsqrt` and `TestIntegerExpressions` hold `^^(-1)` = `$FFFF`.
+**Difference for users.** OpenSpin's constant `^^` gives 0 for a value with its top bit set; PNut-Fusion reads the
+value unsigned, as Parallax's compiler does.
+
+## 49. A float tie rounds to even, in `float()` and in a literal - NEW
+
+**Defect.** `float(n)` is the C cast `(float)(value)` (`ExpressionResolver.cpp:344`), and a literal is converted by
+`strtod` and a cast to `float` (`Utilities.cpp:331`); both round a value exactly halfway between two floats to the
+even one.
+**Reproduced** (`CON/con_float_fold`, quiet): `16777217.0` (line 11) and `float($1000001)` (line 16), 2**24 + 1,
+halfway between `$4B800000` and `$4B800001`, both fold to `$4B800000`.
+**Controls.** `float(3)`, `float(-3)`, `float($7fffffff)` = `$4F000000` and `float($ffffff01)` (lines 13 to 17), equal
+in both compilers.
+**Goldens.** `con_float_fold/top.binary.GOLD`.
+**Corrected behaviour.** An integer converted to a float, and a literal, go to the nearer float, and of two equally
+near to the one farther from zero: `16777217.0` and `float($1000001)` are `$4B800001`; `float(-$1000001)` is
+`$CB800001`.
+**Authority.** Parallax, batch 3 `03-float-ops-in-range` (`float($1000001)`) and `04-float-literals` (`16777217.0`):
+both `$4B800001`, which rounding to even would not give.
+**Runs and expected files.** `con_float_fold` `[quiet]` carries `corrects=49,50,51`; its image is held to
+`top.binary.EXPECT`, the golden with the longs of lines 11, 12, 16, 19, 20 and 21 written as Parallax's and the
+checksum restored (class G, `CON-tests/EXPECT-PROVENANCE.md`). Its other longs equal Parallax's where it was asked,
+but line 9 (entry 52, held), and are OpenSpin's where it was not.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`intToFloat`) rounds an integer of more than 24
+significant bits to 24, a half away from zero; `internal/p1/token` (`floatBits`) rounds a literal's exact value with
+`big.ToNearestAway` at 24 bits. The unit tests `TestIntToFloat`, `TestFloatExpressions` and `TestNumbers` hold the
+Parallax values, and ties the two rules split (`16777221.0`, `float($1000005)`).
+**Difference for users.** OpenSpin rounds an integer or a literal exactly halfway between two floats to the even one;
+PNut-Fusion rounds it away from zero, as Parallax's compiler does.
+
+## 50. A float literal is rounded twice - NEW
+
+**Defect.** A literal is converted by `strtod` to a double, then cast to a float (`Utilities.cpp:331`): two roundings,
+so a literal just under halfway between two floats can be rounded up to the halfway double, and then to the even
+float above.
+**Reproduced** (`CON/con_float_fold`, quiet): `1.00000017881393432617187499` (line 12), just under halfway between
+`$3F800001` and `$3F800002`, folds to `$3F800002`.
+**Controls.** `0.1`, `1.5`, `3.4e38` and the other literals of `con_float_fold`, equal in both compilers.
+**Goldens.** `con_float_fold/top.binary.GOLD`.
+**Corrected behaviour.** A literal is rounded once, from its exact decimal value to a float, by entry 49's rule:
+`1.00000017881393432617187499` is `$3F800001`.
+**Authority.** Parallax, batch 3 `04-float-literals`: `$3F800001`.
+**Runs and expected files.** `con_float_fold` `[quiet]`, as entry 49.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` (`floatBits`, `exactDecimal`) reads the literal as an exact
+fraction and rounds it once to 24 bits; the range checks of entry 24 and OpenSpin's refusal of a literal too small
+for a double are unchanged. The unit tests `TestLiteralRoundedOnce` and `TestNumbers` hold it.
+**Difference for users.** OpenSpin can round a float literal one step too far; PNut-Fusion gives the nearest float, as
+Parallax's compiler does.
+
+## 51. `round` of a negative value adds a half and truncates toward zero - NEW
+
+**Defect.** `round(x)` is `(int)(x + 0.5f)` (`ExpressionResolver.cpp:376`): for a negative `x` the sum is truncated
+toward zero, so a negative half goes up and a negative value past a half by less than one goes to the integer above
+its nearest.
+**Reproduced** (`CON/con_float_fold`, quiet): `round(-2.5)` = -2, `round(-0.6)` = 0, `round(-1.6)` = -1 (lines 19 to
+21).
+**Controls.** `round(2.5)` = 3 and `round(1.4)` = 1 (lines 18 and 22), equal in both compilers.
+**Goldens.** `con_float_fold/top.binary.GOLD`.
+**Corrected behaviour.** `round` rounds a half away from zero: the magnitude plus a half, truncated, with the sign of
+the value. `round(-2.5)` = -3, `round(-0.6)` = -1, `round(-1.6)` = -2; a positive value is rounded as before.
+**Authority.** Parallax, batch 3 `03-float-ops-in-range`: -3, -1 and -2.
+**Runs and expected files.** `con_float_fold` `[quiet]`, as entry 49.
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`roundHalfAway`) adds a half to the magnitude in single
+precision and truncates; out of range it is entry 28's error. The unit tests `TestRoundHalfAway` and
+`TestIntegerExpressions` hold the Parallax values.
+**Difference for users.** OpenSpin's constant `round` of a negative value can give the integer above the nearest one;
+PNut-Fusion rounds a half away from zero, as Parallax's compiler does.
+
+## 52. A literal below the smallest normal float rounds to nearest - NEW
+
+**Finding.** A literal below 2**-126 is converted by `strtod` and a cast (`Utilities.cpp:331`), which round it to the
+nearest subnormal float: `1.0e-45`, 0.71 of the smallest, is `$00000001`.
+**Reproduced** (`CON/con_float_fold`, quiet): `1.0e-45` (line 9) folds to `$00000001`.
+**Control.** `1.0e-40` = `$000116C2` in both compilers (batch 3 `05-float-subnormal-literals`).
+**Goldens.** `con_float_fold/top.binary.GOLD`.
+**Parallax's answer.** Batch 3 `05-float-subnormal-literals`: `1.0e-45` is 0. Two points cannot tell truncation from
+another rule in the subnormal range (truncation gives 0 for `1.0e-45` and `$000116C2` for `1.0e-40`, as Parallax
+does).
+**PNut-Fusion's behaviour, as built.** Held: a literal below 2**-126 is converted OpenSpin's way, through a double
+(`internal/p1/token` `floatBits`), so `1.0e-45` is `$00000001` and line 9 of `con_float_fold` keeps OpenSpin's long.
+The rule waits on a further run of Parallax's compiler with literals that tell the rules apart (such as `7.0e-45`:
+truncation 4, nearest 5). No run carries `corrects=52`.
+**Difference for users.** None yet.
 
 ---
 
 ## Not entered
 
-- Rounding of negatives (`round(-2.5)` = -2): a suspicion, unsettled until checked against a Parallax compiler.
 - A label-only line takes its type from the previous line, and the `spinc` LABEL class: provisional until checked
   against a Parallax compiler.
 - A `byte 1,` read out of range in pass 0 while the compile still fails correctly in pass 1, and

@@ -10,6 +10,9 @@ import (
 	"testing"
 	"unicode/utf16"
 	"unicode/utf8"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
+	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
 )
 
 func TestSlugAndCaseName(t *testing.T) {
@@ -217,5 +220,102 @@ func TestQuoteToken(t *testing.T) {
 		if got := quoteToken(tc.in); got != tc.want {
 			t.Errorf("quoteToken(%q) = %s, want %s", tc.in, got, tc.want)
 		}
+	}
+}
+
+// TestRunMarkAttributes holds a run line's ledger attributes to the manifest's
+// syntax: no-golden= before corrects=, the entries comma separated.
+func TestRunMarkAttributes(t *testing.T) {
+	for _, tc := range []struct {
+		mark runMark
+		want string
+	}{
+		{runMark{}, ""},
+		{runMark{noGolden: 27}, "no-golden=27"},
+		{runMark{corrects: []int{2}}, "corrects=2"},
+		{runMark{noGolden: 27, corrects: []int{2, 27}}, "no-golden=27 corrects=2,27"},
+	} {
+		if got := tc.mark.attributes(); got != tc.want {
+			t.Errorf("%+v: %q, want %q", tc.mark, got, tc.want)
+		}
+	}
+}
+
+// TestDocCorrections holds the committed list to its format, and a listed
+// documentation run's entries to the ones it names already: a top marked in
+// every mode keeps its no-golden= and gains the list's entries in order.
+func TestDocCorrections(t *testing.T) {
+	marks, err := parseDocCorrections(docCorrectionsText)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(marks) == 0 {
+		t.Fatal("doc_corrections.txt lists no top")
+	}
+	for top, entries := range marks {
+		for _, e := range entries {
+			if e != 15 && e != 46 {
+				t.Errorf("%s: entry %d is not one the documentation corrections name", top, e)
+			}
+		}
+	}
+	got := runMark{noGolden: 27, corrects: []int{27}}.withEntries(marks["NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin"])
+	if want := "no-golden=27 corrects=15,27"; got.attributes() != want {
+		t.Errorf("the NOSIC camera top's documentation run: %q, want %q", got.attributes(), want)
+	}
+	for _, bad := range []string{"a.spin", "a.spin\t", "a.spin\tx", "a.spin\t15\na.spin\t46"} {
+		if _, err := parseDocCorrections(bad); err == nil {
+			t.Errorf("%q: no error", bad)
+		}
+	}
+	if docModeIndex() != 4 {
+		t.Errorf("the documentation run is mode %d of the program runs, want 4", docModeIndex())
+	}
+}
+
+// TestExitCorrectedRuns holds the committed PROGRAMS manifest to the rule the
+// import marks the report runs by (markExitRuns): a top's tree and symbols
+// runs carry corrects=2 exactly when its default compile writes an image,
+// which its binary golden records (or, for a run with no golden, the binary
+// expected file in its place), and no other run carries it. A fresh import
+// writes the same marks: the golden is captured from the compile the import
+// reads the image of.
+func TestExitCorrectedRuns(t *testing.T) {
+	if got := exitCorrectedModes(); !slices.Equal(got, []int{5, 6}) {
+		t.Fatalf("the tree and symbols runs are modes %v of the program runs, want [5 6]", got)
+	}
+	m, err := p1corpus.Load(programsDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	marked := 0
+	for _, c := range m.Cases {
+		writes := map[string]bool{} // top and include folders -> the default compile writes an image
+		key := func(r p1corpus.Run) string { return r.Top + "\x00" + strings.Join(r.Values(p1corpus.Include), "\x00") }
+		for _, r := range c.Runs {
+			if len(r.Options) == 0 || r.Options[0].Term != p1corpus.Quiet || r.Has(p1corpus.Unused) {
+				continue
+			}
+			n, err := p1run.NamesOf(r, p1run.Programs)
+			if err != nil {
+				t.Fatal(err)
+			}
+			path, absent := p1corpus.Expected(filepath.Join(programsDir, c.Name, filepath.FromSlash(n.Image)))
+			_, statErr := os.Stat(path)
+			writes[key(r)] = !absent && statErr == nil
+		}
+		for _, r := range c.Runs {
+			report := r.Has(p1corpus.Tree) || r.Has(p1corpus.Symbols)
+			has := slices.Contains(r.Corrects, exitCorrected)
+			if has {
+				marked++
+			}
+			if want := report && writes[key(r)]; has != want {
+				t.Errorf("%s [%s]: corrects=%d is %v, want %v", c.Name, r.ID(), exitCorrected, has, want)
+			}
+		}
+	}
+	if marked == 0 {
+		t.Error("no run of PROGRAMS carries corrects=2")
 	}
 }

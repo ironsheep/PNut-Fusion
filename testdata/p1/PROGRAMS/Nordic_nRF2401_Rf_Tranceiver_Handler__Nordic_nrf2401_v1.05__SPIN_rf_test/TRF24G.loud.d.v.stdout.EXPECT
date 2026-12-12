@@ -1,0 +1,367 @@
+Compiling...
+TRF24G.spin
+Done.
+Program size is 648 bytes
+TYPE: 43   VALUE: 00003F20 (00000000)   NAME: DLY_SB_ACTIVE
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: RF_MODE_RXSBY
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: RF_MODE_RXON
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: RF_MODE_TXSBY
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: RF_MODE_TXON
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: RF_SIZE_ADDR
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: RF_SIZE_CRC
+TYPE: 43   VALUE: 00000019 (00000000)   NAME: RF_SIZE_PAYLOAD
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: RF_SIZE_XMIT
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: CONFIGURE
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: XMIT
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: RECV
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SETMODE
+TYPE: 53   VALUE: 00000106 (00000005)   NAME: IOMODE
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: PIN_CS
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: PIN_CE
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: PIN_CLK1
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: PIN_DR1
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: PIN_DATA
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: IO_VAR
+TYPE: 45   VALUE: 00000006 (00000000)   NAME: RF_MODE
+TYPE: 45   VALUE: 00000007 (00000000)   NAME: RF_SEM
+TYPE: 45   VALUE: 00000008 (00000000)   NAME: SEM_SET
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P_CS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: P_CE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: P_CLK
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: P_DR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: P_DAT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CFG_PTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ERR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CFG_BYT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CFG_BIT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BYT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DAT_PTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DAT_BIT
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BYT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DAT_PTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DAT_CNT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DAT_BYT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ERR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CFG
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BIT
+
+Distilled longs: 0
+
+OBJ bytes: 828
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 78 02 78 02 07 00 1C 00 00 00 5D 00 10 00   ..x.x.......]...
+0010- C0 00 0C 00 23 01 04 00 72 01 00 00 01 02 08 00   ....#...r.......
+0020- 64 89 00 68 89 01 6C 89 02 70 89 03 74 89 04 36   d..h..l..p..t..6
+0030- 88 00 3D B6 35 88 00 3D B4 36 88 01 3D B6 35 88   ..=.5..=.6..=.5.
+0040- 01 3D B4 36 88 02 3D B6 35 88 02 3D B4 35 88 03   .=.6..=.5..=.5..
+0050- 3D B6 35 88 04 3D B6 29 89 07 35 89 08 88 07 33   =.5..=.)..5....3
+0060- 32 35 88 01 3D B4 36 88 00 3D B4 39 3F 20 3F 91   25..=.6..=.9? ?.
+0070- EC 23 36 88 04 3D B6 35 69 37 23 08 2D 37 06 75   .#6..=.5i7#.-7.u
+0080- 66 AE 80 71 37 02 08 20 70 74 E8 0A 07 36 88 04   f..q7.. pt...6..
+0090- 3D B4 04 05 35 88 04 3D B4 36 88 02 3D B4 36 76   =...5..=.6..=.6v
+00A0- 42 35 88 02 3D B4 09 60 09 53 35 88 00 3D B4 35   B5..=..`.S5..=.5
+00B0- 88 04 3D B4 35 88 04 3D B6 35 89 06 70 89 05 35   ..=.5..=.5..p..5
+00C0- 61 60 33 32 88 07 2A FF 0B 02 04 78 36 89 08 00   a`32..*....x6...
+00D0- 37 21 05 05 0A 80 49 38 1E 08 2D 37 06 71 66 AE   7!....I8..-7.qf.
+00E0- 80 6D 37 02 08 20 6C 70 E8 0A 07 36 88 04 3D B4   .m7.. lp...6..=.
+00F0- 04 05 35 88 04 3D B4 36 88 02 3D B4 36 72 42 35   ..5..=.6..=.6rB5
+0100- 88 02 3D B4 09 60 09 53 36 72 42 35 88 04 3D B4   ..=..`.S6rB5..=.
+0110- 35 88 01 3D B4 39 3F 20 3F 91 EC 23 01 36 05 05   5..=.9? ?..#.6..
+0120- 88 07 2F 35 89 08 32 88 07 2A FF 0B 02 04 78 36   ../5..2..*....x6
+0130- 89 08 35 61 00 36 05 05 0A 30 88 03 3D 92 36 FC   ..5a.6...0..=.6.
+0140- 0A 28 35 69 37 02 08 1A 36 6A 43 36 88 02 3D B4   .(5i7...6jC6..=.
+0150- 88 04 3D 92 36 FC 0A 03 36 6A 4A 35 88 02 3D B4   ..=.6...6jJ5..=.
+0160- 09 66 68 66 AE 81 62 2E 04 50 35 64 81 88 07 2F   .fhf..b..P5d.../
+0170- 35 89 08 60 33 32 88 08 35 FC 0A 08 88 07 2A FF   5..`32..5.....*.
+0180- 0B 02 04 78 36 61 64 88 06 FB 0A 80 64 39 01 ED   ...x6ad.....d9..
+0190- 64 35 0D 0E 36 0D 0B 37 00 0D 2D 37 21 0D 29 35   d5..6..7..-7!.)5
+01A0- 61 0C 88 06 36 FA 0A 04 01 36 05 06 64 35 FC 0A   a...6....6..d5..
+01B0- 05 35 88 01 3D B4 64 36 FC 0A 0C 36 88 01 3D B4   .5..=.d6...6..=.
+01C0- 39 3F 20 3F 91 EC 23 0C 88 06 37 00 F9 0A 04 01   9? ?..#...7.....
+01D0- 35 05 06 64 37 00 FC 0A 05 35 88 01 3D B4 64 37   5..d7....5..=.d7
+01E0- 21 FC 0A 0C 36 88 01 3D B4 39 3F 20 3F 91 EC 23   !...6..=.9? ?..#
+01F0- 0C 60 36 FC 0A 03 64 89 06 88 08 35 FC 0A 03 88   .`6...d....5....
+0200- 07 2F 60 33 32 35 88 01 3D B4 35 88 00 3D B4 36   ./`325..=.5..=.6
+0210- 88 04 3D B6 36 88 00 3D B4 64 36 FC 0A 07 88 05   ..=.6..=.d6.....
+0220- 36 EA 69 04 06 88 05 38 FE E8 69 39 3F 20 3F 91   6.i....8..i9? ?.
+0230- EC 23 37 06 6D 37 02 08 20 68 6C E8 0A 07 36 88   .#7.m7.. hl...6.
+0240- 04 3D B4 04 05 35 88 04 3D B4 36 88 02 3D B4 36   .=...5..=.6..=.6
+0250- 6E 42 35 88 02 3D B4 09 60 35 88 04 3D B4 35 88   nB5..=..`5..=.5.
+0260- 00 3D B4 64 36 FC 0A 0A 35 88 04 3D B6 35 89 06   .=.d6...5..=.5..
+0270- 04 09 36 88 04 3D B6 37 00 89 06 32 F8 44 4C 59   ..6..=.7...2.DLY
+0280- 5F 53 42 5F 41 43 54 49 56 45 10 20 3F 00 00 52   _SB_ACTIVE. ?..R
+0290- 46 5F 4D 4F 44 45 5F 52 58 53 42 59 10 00 00 00   F_MODE_RXSBY....
+02A0- 00 52 46 5F 4D 4F 44 45 5F 52 58 4F 4E 10 01 00   .RF_MODE_RXON...
+02B0- 00 00 52 46 5F 4D 4F 44 45 5F 54 58 53 42 59 10   ..RF_MODE_TXSBY.
+02C0- 02 00 00 00 52 46 5F 4D 4F 44 45 5F 54 58 4F 4E   ....RF_MODE_TXON
+02D0- 10 03 00 00 00 52 46 5F 53 49 5A 45 5F 41 44 44   .....RF_SIZE_ADD
+02E0- 52 10 05 00 00 00 52 46 5F 53 49 5A 45 5F 43 52   R.....RF_SIZE_CR
+02F0- 43 10 02 00 00 00 52 46 5F 53 49 5A 45 5F 50 41   C.....RF_SIZE_PA
+0300- 59 4C 4F 41 44 10 19 00 00 00 52 46 5F 53 49 5A   YLOAD.....RF_SIZ
+0310- 45 5F 58 4D 49 54 10 1E 00 00 00 49 4E 49 54 05   E_XMIT.....INIT.
+0320- 43 4F 4E 46 49 47 55 52 45 01 58 4D 49 54 01 52   CONFIGURE.XMIT.R
+0330- 45 43 56 01 53 45 54 4D 4F 44 45 01               ECV.SETMODE.
+ ============================================================================
+ Driver code for Nordic nRF2401      V1.05                A.Marincak Jan 2008
+ ============================================================================
+
+  Version 1.05
+    - xmit, recv, and setmode functions have semaphore wrappers
+    - semaphore ID returned by init() function
+
+ ============================================================================
+
+ TRF24G Pins ...
+
+      CS       - in       -> Device Config Select
+      CE       - in       -> Device RF IO Select
+      CLK1     - in       -> Clock for Shock Burst Tx & Rx
+      DR1      - out      -> Device Data 1 Ready Flag
+      DATA     - in/out   -> Shock Burst Tx & Rx Data in / out
+      CLK2     - in       -> Clock for 2nd receiver      (NOT USED)
+      DR2      - out      -> Device Data 2 Ready Flag    (NOT USED)
+      DOUT2    - out      -> Data channel 2              (NOT USED)
+
+ This driver assumes that the TRF24G module will be used as a tranceiver,
+ using the shockburst mode. A dual channel receiver mode is available,
+ but it is not implemented here.
+
+ Timing assumes 80Mhz operation.
+
+ PROPELLER RESOURCES used:
+
+      5 IO pins to connect to the TRF24G
+      1 system semaphore to serialize access
+
+ ============================================================================
+
+
+  Public Functions
+
+    init( p_cs, p_ce, p_clk, p_dr, p_dat )
+
+        Defines the propeller pins used to communicate with the TRF24G, note
+        only 5 pins are used. The others (CLK2, DR2, DOUT2) are not used by
+        this driver. They are used when setting the TRF24G to dual receiver
+        mode.
+
+              p_cs  = Propeller pin connected to the TRF24G CS pin
+              p_ce  = Propeller pin connected to the TRF24G CE pin
+              p_clk = Propeller pin connected to the TRF24G CLK pin
+              p_dr  = Propeller pin connected to the TRF24G DR1 pin
+              p_dat = Propeller pin connected to the TRF24G DATA pin
+
+        Returns the ID of the semaphore created to serialize access to the
+                device. The xmit (transmit), recv (receive), and setmode
+                functions automatically use this semaphore, the user does
+                not need to make any special arrangements. Another cog will
+                block until the semaphore is free, then proceed.
+
+
+    configure( cfg_ptr )
+
+        This write the configuration block to the TRF24G. This is an array
+        of 15 bytes. You simply pass the pointer to the configuration block
+        and this function clocks it in.
+
+        Leaves the device in RX Standyby mode (i.e. listening for incoming
+        RF packets.
+
+        Sample Configuration Block: (see Nordic documentation for full info)
+
+          $C8  ' Data2 width (bits) excluding addr & crc (25 bytes)
+          $C8  ' Data1 width (bits) excluding addr & crc (25 bytes)
+          $AA  ' Channel #2 - Addr Byte 1 (MSB)
+          $55  '            - Addr Byte 2
+          $BB  '            - Addr Byte 3
+          $CC  '            - Addr Byte 4
+          $01  '            - Addr Byte 5
+          $AA  ' Channel #1 - Addr Byte 1 (MSB)
+          $55  '            - Addr Byte 2
+          $BB  '            - Addr Byte 3
+          $CC  '            - Addr Byte 4
+          $01  '            - Addr Byte 5
+          $A3  ' 7-2:address width(40), 1:CRC Mode(16), 0:CRC enable(on)
+          $6F  ' 7:Dual Ch mode(off), 6:ShockBurst mode(on), 
+                 5:1m/250k bps(1mbps), 4-2:xtal sel(16Mhz), 1-0:rf Power(hi)
+          $05  ' 7-1:RF channel(2), 0:RX enable(on=Rx mode)
+
+          The above configures the device to respond on RF Channel 2 at
+          address AA55BBCC01 (40 bit addressing) using 16 bit CRC and
+          1 Mbps shockburst mode. Transmit RF is at full power. Data
+          payload is 25 bytes per packet.
+
+
+    xmit( dat_ptr )
+
+        This function transmits  a data packet. It always transmits a full
+        load as per configuration. It will automatically switch to transmit
+        mode (RF_MODE_TXON) to send the data. When completed sending data to
+        the TRF24G it will switch the module to recieve mode (RF_MODE_RXON)
+        and leave it in recieve mode.
+
+              dat_ptr = A pointer to the transmit buffer which contains the
+                        address to transmit to and the data itself. For 
+                        example using the sample configuration above. The
+                        address is 5 bytes and the payload is 25 bytes.
+                        Therefore the buffer MUST be 30 bytes (or more, but
+                        only the 1st 30 bytes are used). Format:
+
+                          AAAAADDDDDDDDDDDDDDDDDDDDDDDDD
+                              A = address (5 bytes)
+                              D = data (25 bytes)
+
+
+    recv( dat_ptr )
+
+        This function receives data from the TRF24G. If necessary it will
+        switch to recieve mode (RF_MODE_RXON) to get the data. When done it
+        will leave it in the recieve mode.
+
+              dat_ptr = A pointer to the receive buffer wich will receive
+                        RF payload only. This will always be exactly the 
+                        number of bytes specified in the configuration.
+
+
+
+    setmode( mode )
+
+        This function is used to change the operating mode of the TRF24G. It
+        is mostly useful to turn off the device for power saving by putting
+        the device into a standby mode. In normal operation one would put
+        the device in recieve mode (RF_MODE_RXON) and wait for incomming
+        packets.
+
+ ============================================================================
+
+  General Operation
+
+    Quite simple
+
+      1) call the init() function to identify the pins
+      2) call the configure() function to set up the device
+      3) call setmode(RF_MODE_RXON) to listen for RF packets.
+
+          Once set up there is not much to do. Simply call xmit() or recv().
+          The functions always leave the TRF24G in the recieve mode so you
+          can just poll the DR1 pin for incoming data packets and transmit
+          at any time.
+
+          Monitor the state ot the DR1 pin, if it goes high there is data in
+          the TRF24G's buffer ready to be read in ... call recv() to get the
+          data.
+
+          You can transmit at any time by filling the transmit buffer with
+          the destination address and the data to transmit. Call xmit() to
+          send the data. When done the function will return with the TRF24G
+          in the receive mode (RF_MODE_RXON).
+
+ ============================================================================
+
+Object "TRF24G" Interface:
+
+PUB  init( p_cs, p_ce, p_clk, p_dr, p_dat )
+PUB  configure( cfg_ptr ) : err
+PUB  xmit( dat_ptr )
+PUB  recv( dat_ptr ) : dat_cnt
+PUB  setmode( mode ) : err
+
+Program:  158 Longs
+Variable: 3 Longs
+
+___________________________________________
+PUB  init( p_cs, p_ce, p_clk, p_dr, p_dat )
+
+
+  Initializes the Propeller for I/O with a Nordic nRF2401 by identifying the
+  pins connected to the TRF24G. The names of the input parameters reflect the
+  pin names of the TRF24G.
+
+  returns > -1 = OK
+            -1 = sem error
+
+_______________________________
+PUB  configure( cfg_ptr ) : err
+
+
+  cfg_ptr     - pointer to byte array with configuration data
+                (15 bytes)
+
+  returns 0 = OK   else Error code
+
+      Leaves TRF24G  RF_MODE_RXSBY
+         CLK1    = LO
+         CE      = LO
+         CS      = LO
+
+
+____________________
+PUB  xmit( dat_ptr )
+
+  Write Packet To the TRF24G. Data is clocked out on the rising edges. The
+  pointer must point to a  buffer that contains the full address of the
+  intended recipient of the data followed immediately by the data itself. If
+  there is less data than the configured payload size, it will still send
+  the configured number of bytes (payload number of bytes) so the 
+  trailing data will be whatever is left over in the buffer (junk).
+
+  <!> NOTE : The transmit buffer is  *ALWAYS*  RF_SIZE_XMIT  + address size
+             bytes long. The first bytes are ALWAYS the address bytes.
+
+      Leaves TRF24G  = RX mode and active
+         CLK1    = LO
+         DATA    = LO
+         CE      = HI
+         CS      = LO
+
+      Data is shifted out MSB first (not an arbitrary choice).
+
+______________________________
+PUB  recv( dat_ptr ) : dat_cnt
+
+  Data is clocked in on falling edges, MSB first. The buffer pointed to must
+  be Payload size (RF_SIZE_XMIT) even if you know there will be less data.
+
+      Leaves TRF24G  = RX mode and active
+         CLK1    = LO
+         DATA    = LO
+         CE      = HI
+         CS      = LO
+
+      Returns the number of bytes read.
+
+__________________________
+PUB  setmode( mode ) : err
+
+
+  Sets the TRF24G to the given mode.
+
+      Input mode is one of: 
+             RF_MODE_RXSBY    - standby low power mode, not listening
+             RF_MODE_RXON
+             RF_MODE_TXSBY    - standby low power mode
+             RF_MODE_TXON
+
+      Returns 1 = OK
+              0 = Error
+
+      Leaves   CS = LO    - programming off
+               CE = Hi/Lo - according to active / standby requirement
+              CLK = LO    - just convention
+             DATA = RD/WR - according to RX/TX mode requirement
+  returns with TRF24G in stanby rx or tx mode as required
+
+  input rx = 1 for RX   0 for TX
+
+  Leaves   CS = LO    - programming off
+           CE = LO    - RF IO off
+           CLK = LO
+           DATA = RD/WR as required for RX/TX mode

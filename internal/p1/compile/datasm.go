@@ -2,6 +2,7 @@ package compile
 
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/isa"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -56,8 +57,9 @@ func (p *datPass) optionalOperand(def int32) (int32, *token.Error) {
 }
 
 // fit requires the cog address to be at or below a long address, $1F0 when
-// none is given. The addresses are compared unsigned, so a negative limit
-// never fails (ledger entry 22).
+// none is given. A negative address is refused as the origin's limit is;
+// OpenSpin compares the addresses unsigned, so a negative one never fails
+// (ledger entry 22).
 func (p *datPass) fit(label string) *token.Error {
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
@@ -66,7 +68,10 @@ func (p *datPass) fit(label string) *token.Error {
 	if err != nil {
 		return err
 	}
-	if uint32(p.cog) > uint32(limit<<2) {
+	switch {
+	case limit < 0:
+		return p.fail(errtext.OriginTooBig)
+	case uint32(p.cog) > uint32(limit<<2):
 		return p.fail(errtext.OriginExceedsFit)
 	}
 	return nil
@@ -76,7 +81,8 @@ func (p *datPass) fit(label string) *token.Error {
 // cog address on and writes nothing, so the data after it is in the image
 // where it would be without the reservation, and at a cog address the
 // reservation has moved on (ledger entry 42). Its label is a long that
-// cannot be written by its line.
+// cannot be written by its line. A negative count is refused as one past the
+// origin's limit is (ledger entry 22).
 func (p *datPass) res(label string) *token.Error {
 	if p.orgx {
 		return p.fail(errtext.ResInOrgx)
@@ -88,6 +94,9 @@ func (p *datPass) res(label string) *token.Error {
 	if err != nil {
 		return err
 	}
+	if n < 0 {
+		return p.fail(errtext.OriginTooBig)
+	}
 	if p.cog += n << 2; p.cog > cogLimit*4 {
 		return p.fail(errtext.OriginTooBig)
 	}
@@ -96,7 +105,8 @@ func (p *datPass) res(label string) *token.Error {
 
 // org sets the cog address to a long address, 0 when none is given, and
 // ends ORGX mode. Its label, and the alignment before it, take the address
-// before the change.
+// before the change. An address outside 0 to $1F0 is refused; OpenSpin
+// checks the top alone (ledger entry 22).
 func (p *datPass) org(label string) *token.Error {
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
@@ -105,7 +115,7 @@ func (p *datPass) org(label string) *token.Error {
 	if err != nil {
 		return err
 	}
-	if n > cogLimit {
+	if n < 0 || n > cogLimit {
 		return p.fail(errtext.OriginTooBig)
 	}
 	p.cog, p.orgx, p.orged = n<<2, false, true
@@ -128,10 +138,9 @@ func (p *datPass) condition(tok token.Token, label string) *token.Error {
 // instruction assembles the instruction tok under the condition cond: a long,
 // aligned, where its label is defined, made of the instruction's code, its
 // operands and its effects (OpenSpin d1991aa CompileDatBlocks.cpp:425-692).
-// An operand is checked against the top of its field only: a negative one is
-// assembled as it is (ledger entry 21), and a register's address as a
-// destination is accepted as any other, INA and INB included (ledger entry
-// 45).
+// An operand must fit its field, 0 to $1FF (operandFits), and a register's
+// address as a destination is accepted as any other, INA and INB included
+// (ledger entry 45).
 func (p *datPass) instruction(tok token.Token, label string, cond uint8) *token.Error {
 	p.size = symbols.SizeLong
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
@@ -174,7 +183,7 @@ func (p *datPass) dest(w uint32) (uint32, *token.Error) {
 	if err != nil {
 		return w, err
 	}
-	if d.Value > isa.MaxRegister {
+	if !operandFits(d) {
 		return w, p.fail(errtext.DestinationTooBig)
 	}
 	return isa.SetD(w, d.Value), nil
@@ -190,10 +199,18 @@ func (p *datPass) source(w uint32) (uint32, *token.Error) {
 	if err != nil {
 		return w, err
 	}
-	if s.Value > isa.MaxRegister {
+	if !operandFits(s) {
 		return w, p.fail(errtext.SourceTooBig)
 	}
 	return isa.SetS(w, s.Value), nil
+}
+
+// operandFits reports whether the operand v fits its nine-bit field: 0 to
+// $1FF. OpenSpin checks the top alone, so a negative operand sets the bits
+// above the field (ledger entry 21). An operand with a name not yet defined,
+// on the first pass, is not judged below 0: its value is not known.
+func operandFits(v expr.Result) bool {
+	return v.Value <= isa.MaxRegister && (v.Value >= 0 || v.Undefined)
 }
 
 // callSymbolLimit is the longest name a CALL may jump to, which leaves room

@@ -9,6 +9,7 @@ import (
 	"os"
 	"path"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -103,7 +104,15 @@ type Run struct {
 	Raw      bool     // the run passes RawArgs to the reference compiler verbatim
 	RawArgs  []string // a raw run's arguments, which may hold OutPlaceholder
 	NoGolden int      // the entry of the defect ledger (LedgerName) that a leg with no golden names; 0 for a leg with one
+	// Corrects lists the entries of the defect ledger whose corrected
+	// behaviour the run's expected files hold, in the order written; none for
+	// a run that PNut-Fusion's compiler must answer as its goldens do.
+	Corrects []int
 }
+
+// Corrected reports whether the run carries corrects=: PNut-Fusion's compiler
+// is judged on its expected files where it has them.
+func (r Run) Corrected() bool { return len(r.Corrects) > 0 }
 
 // Shared is a folder of include data in an area directory.
 type Shared struct {
@@ -113,7 +122,8 @@ type Shared struct {
 }
 
 // ID identifies the run within its case: the run as the manifest writes it,
-// less its no-golden marker. A case's runs have distinct IDs.
+// less its no-golden marker and its corrects= list. A case's runs have
+// distinct IDs.
 func (r Run) ID() string {
 	var parts []string
 	if r.Dir != "" {
@@ -198,10 +208,11 @@ func ReadFile(name string) (*Manifest, error) {
 
 // Parse reads a manifest from r. name labels its messages. Parse checks
 // everything that needs no file system: the syntax, the terms and their
-// values, the paths, the order of the entries, that a no-golden marker is an
-// entry number, and the absence of host paths. Whether that entry is in the
-// ledger is a question for the ledger file (Manifest.Check). It reports every
-// problem it finds, each prefixed with name and line.
+// values, the paths, the order of the entries, that a no-golden marker and
+// each entry of a corrects= list is an entry number, and the absence of host
+// paths. Whether that entry is in the ledger is a question for the ledger file
+// (Manifest.Check). It reports every problem it finds, each prefixed with
+// name and line.
 func Parse(name string, r io.Reader) (*Manifest, error) {
 	p := &parser{m: &Manifest{Name: name}}
 	sc := bufio.NewScanner(r)
@@ -443,7 +454,7 @@ func (p *parser) parseRun(args []string) {
 	ok := true
 	for len(args) > 0 {
 		key, val, isAttr := strings.Cut(args[0], "=")
-		if !isAttr || (key != "dir" && key != "no-golden") {
+		if !isAttr || (key != "dir" && key != "no-golden" && key != "corrects") {
 			break
 		}
 		args = args[1:]
@@ -469,6 +480,19 @@ func (p *parser) parseRun(args []string) {
 			default:
 				r.NoGolden = n
 			}
+		case "corrects":
+			if r.Corrected() {
+				p.errorf("run names corrects= twice")
+				ok = false
+				continue
+			}
+			entries, err := parseEntries(val)
+			if err != nil {
+				p.errorf("run corrects=%s: %v", val, err)
+				ok = false
+				continue
+			}
+			r.Corrects = entries
 		}
 	}
 	switch {
@@ -528,6 +552,23 @@ func parseOption(tok string) (Option, error) {
 		}
 	}
 	return Option{Term: term, Value: val}, nil
+}
+
+// parseEntries reads a comma-separated list of ledger entry numbers, each
+// positive and named once.
+func parseEntries(val string) ([]int, error) {
+	var entries []int
+	for _, field := range strings.Split(val, ",") {
+		n, err := strconv.Atoi(field)
+		if err != nil || n < 1 || !reDecimal.MatchString(field) {
+			return nil, fmt.Errorf("%q is not a ledger entry number", field)
+		}
+		if slices.Contains(entries, n) {
+			return nil, fmt.Errorf("entry %d is named twice", n)
+		}
+		entries = append(entries, n)
+	}
+	return entries, nil
 }
 
 // checkComponent requires name to be one ordinary path component.

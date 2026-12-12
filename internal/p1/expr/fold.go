@@ -200,21 +200,47 @@ func flag(b bool) uint32 {
 // the hosts it was built for agree with the modulus.
 func shiftCount(count int32) uint { return uint(count) & 31 }
 
-// floatToInt converts a float32 to an integer, truncating it. A value beyond
-// the range of an int32 gives the nearest end of the range, and NaN gives 0.
-// Go leaves such a conversion to the machine, and so does OpenSpin's C++
-// (ledger entry 28); this is the one result they are given here.
-func floatToInt(f float32) int32 {
+// floatToInt is TRUNC of the float32 f: f truncated toward zero. It is false
+// when the result is beyond the range of an int32, infinity included, which
+// is the error "Floating-point overflow", as Parallax's compiler reports it
+// (ledger entry 28). NaN gives 0. Go leaves an out-of-range conversion to the
+// machine, and so does OpenSpin's C++, so no such conversion is made here.
+func floatToInt(f float32) (int32, bool) {
 	switch {
 	case f != f:
-		return 0
-	case f >= -intLow:
-		return math.MaxInt32
-	case f <= intLow:
-		return math.MinInt32
+		return 0, true
+	case f >= -intLow, f < intLow:
+		return 0, false
 	}
-	return int32(f)
+	return int32(f), true
 }
+
+// intToFloat is FLOAT of the integer v: the float32 nearest to it, and of two
+// equally near, the one farther from zero, as Parallax's compiler rounds
+// (ledger entry 49). Go's conversion, and OpenSpin's, take the even one.
+func intToFloat(v int32) uint32 {
+	m := uint32(v)
+	if v < 0 {
+		m = -m // the magnitude; that of the least int32, 2**31, is exact
+	}
+	if n := bits.Len32(m); n > floatPrecision {
+		shift := uint(n - floatPrecision)
+		half := uint32(1) << (shift - 1)
+		rounded := m >> shift
+		if m&(half<<1-1) >= half {
+			rounded++
+		}
+		m = rounded << shift // at most 2**31, and exact as a float32
+	}
+	r := math.Float32bits(float32(m))
+	if v < 0 {
+		r |= signBit
+	}
+	return r
+}
+
+// floatPrecision is the number of significant bits of a float32.
+const floatPrecision = 24
 
 // bitsToFloat is the float32 whose bits are those of the constant v.
 func bitsToFloat(v int32) float32 { return math.Float32frombits(uint32(v)) }
@@ -230,10 +256,21 @@ func floatBits(f float32) uint32 {
 	return math.Float32bits(f)
 }
 
-// roundHalfUp is ROUND of the float32 f: f + 0.5 in single precision, then
-// truncated. It rounds a half up, so a negative half goes to the number
-// above it (-2.5 gives -2), and -0.6 gives 0.
-func roundHalfUp(f float32) int32 { return floatToInt(f + 0.5) }
+// roundHalfAway is ROUND of the float32 f: its magnitude plus 0.5 in single
+// precision, truncated, with the sign of f. A half goes away from zero, as in
+// Parallax's compiler (ledger entry 51): -2.5 gives -3, -0.6 gives -1 and
+// -1.6 gives -2. It is false when the result is beyond the range of an int32,
+// as floatToInt is.
+func roundHalfAway(f float32) (int32, bool) {
+	if f < 0 {
+		m := -f + 0.5
+		if m > -intLow {
+			return 0, false
+		}
+		return int32(-int64(m)), true
+	}
+	return floatToInt(f + 0.5)
+}
 
 // quotient is a / b, truncated. A divisor of 0 is the error, where OpenSpin's
 // C++ leaves the result undefined and has the error it never raises (ledger
@@ -267,24 +304,23 @@ func reverse(a, count int32) int32 {
 	return int32(r)
 }
 
-// scale is a ** b as OpenSpin computes it: the high 32 bits of the product,
-// built from 16-bit halves, with the carry out of the sum of the two cross
-// products lost (ledger entry 26). The arithmetic wraps at 32 bits.
-func scale(a, b int32) int32 {
-	ah, al := uint32(a)>>16, uint32(a)&0xFFFF
-	bh, bl := uint32(b)>>16, uint32(b)&0xFFFF
-	cross := ah*bl + bh*al
-	mid := (al*bl)>>16&0xFFFF + cross
-	return int32(mid>>16&0xFFFF + ah*bh)
-}
+// scale is a ** b: the high 32 bits of the signed 64-bit product, as
+// Parallax's compiler folds it (ledger entry 26). OpenSpin builds the product
+// from 16-bit halves, reads it unsigned and loses the carry out of the sum of
+// the cross products.
+func scale(a, b int32) int32 { return int32((int64(a) * int64(b)) >> 32) }
 
-// isqrt is ^^a for an integer: its square root rounded down, and 0 for a
-// negative a.
+// isqrt is ^^a for an integer: the square root of a read as an unsigned 32-bit
+// number, rounded down, as Parallax's compiler folds it (ledger entry 48):
+// ^^-1 is $FFFF. OpenSpin reads a as signed, and gives 0 for a negative a.
 func isqrt(a int32) int32 {
-	var r int32
-	for a >= 2*r+1 {
-		a -= 2*r + 1
+	u := uint64(uint32(a))
+	r := uint64(math.Sqrt(float64(u)))
+	for r*r > u {
+		r--
+	}
+	for (r+1)*(r+1) <= u {
 		r++
 	}
-	return r
+	return int32(r)
 }

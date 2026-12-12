@@ -1,0 +1,50 @@
+Compiling...
+sparecogs.spin
+Done.
+Program size is 104 bytes
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: FREECOUNT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: FREESTRING
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 0000000C (00000000)   NAME: ENTRY
+TYPE: 48   VALUE: 00000010 (00000004)   NAME: CSTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: FSTR
+
+Distilled longs: 0
+
+OBJ bytes: 114
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 08 00 58 00 58 00 03 00 19 00 08 00 4F 00 00 00   ..X.X.......O...
+0010- 00 00 3C 5C 0F 0F 0F 0F 0F 0F 0F 0F 00 35 65 34   ..<\.........5e4
+0020- C7 0C 35 28 64 9A 00 80 69 68 35 FE 0A 02 66 2E   ..5(d...ih5...f.
+0030- 68 35 FE 0B 6A 64 61 66 3E 64 35 FE 0A 0F 64 98   h5..jdaf>d5...d.
+0040- 00 38 30 EC 64 98 00 95 10 64 98 00 21 64 35 FE   .80.d....d..!d5.
+0050- 0B 65 32 01 05 01 87 10 61 32 00 00 90 46 52 45   .e2.....a2...FRE
+0060- 45 43 4F 55 4E 54 00 46 52 45 45 53 54 52 49 4E   ECOUNT.FREESTRIN
+0070- 47 00                                             G.
+*****************************
+*  Sparecogs by Alex        *
+*****************************
+
+Object "sparecogs" Interface:
+
+PUB  freecount : count
+PUB  freestring : fstr
+
+Program:  22 Longs
+Variable: 2 Longs
+
+______________________
+PUB  freecount : count
+
+counts the free cogs returns the count and fills in a string to show which cogs are free and in use
+
+______________________
+PUB  freestring : fstr
+
+returns the string of the cogs free (numbered) and in use (dotted)

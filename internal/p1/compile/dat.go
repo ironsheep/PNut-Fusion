@@ -320,7 +320,7 @@ func (p *datPass) align(label string, res bool, size int32) *token.Error {
 // put writes the byte c, which advances the cog address unless in ORGX mode.
 func (p *datPass) put(c byte) *token.Error {
 	if err := p.o.Image.put(c); err != nil {
-		return p.fail(errtext.ObjectTooBig)
+		return p.fail(p.o.Image.tooBig())
 	}
 	if !p.orgx {
 		p.cog++

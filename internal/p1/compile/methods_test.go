@@ -143,7 +143,8 @@ func checkObject(t *testing.T, c *compiled, golden []byte) {
 }
 
 // Every binary golden of the SPIN and VAR areas: its image, after the
-// object's first long, and its line table.
+// object's first long, and its line table. A run whose corrected compile
+// writes no image is held to its expected error instead.
 func TestSpinGoldens(t *testing.T) {
 	var goldens []string
 	for _, area := range []string{"SPIN-tests", "VAR-tests"} {
@@ -162,12 +163,26 @@ func TestSpinGoldens(t *testing.T) {
 		dir := filepath.Dir(path)
 		name := filepath.Base(filepath.Dir(dir)) + "/" + filepath.Base(dir)
 		t.Run(name, func(t *testing.T) {
-			golden, err := os.ReadFile(path)
+			f := lexSource(t, filepath.Join(dir, "top.spin"))
+			c := compileSpin(f, Options{}, nil)
+			expected, absent := p1corpus.Expected(path)
+			if absent {
+				want, err := os.ReadFile(filepath.Join(dir, "top.errout"+p1corpus.ExpectSuffix))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if c.err == nil {
+					t.Fatalf("no error, want:\n%s", want)
+				}
+				if got := report(f, c.err); got != string(want) {
+					t.Errorf("%s error:\n%s\nwant:\n%s", c.stage, got, want)
+				}
+				return
+			}
+			golden, err := os.ReadFile(expected)
 			if err != nil {
 				t.Fatal(err)
 			}
-			f := lexSource(t, filepath.Join(dir, "top.spin"))
-			c := compileSpin(f, Options{}, nil)
 			if c.err != nil {
 				t.Fatalf("%s error: %s", c.stage, report(f, c.err))
 			}
@@ -255,7 +270,8 @@ var readErrors = map[string]string{
 
 // The error of every case of the error area that is one top.spin, with no
 // child object, no #include, no lexical error and an error golden of its
-// default run: the error the stages compiled here find is the golden's, text,
+// default run: the error the stages compiled here find is the golden's, or
+// the expected file that stands in for a corrected run's golden, text,
 // place, line and item, unless the case is one of laterErrors, which these
 // stages compile without one, or of readErrors. The count of each stage's
 // cases is logged.
@@ -274,7 +290,8 @@ func TestSpinErrorGoldens(t *testing.T) {
 			continue
 		}
 		dir := filepath.Join(corpus, "EXCEPT-tests", tc.Name)
-		want, err := os.ReadFile(filepath.Join(dir, "top.errout.GOLD"))
+		path, _ := p1corpus.Expected(filepath.Join(dir, "top.errout.GOLD"))
+		want, err := os.ReadFile(path)
 		if err != nil {
 			continue
 		}
@@ -618,28 +635,88 @@ func TestVarLayout(t *testing.T) {
 	}
 }
 
-// The tenth open block is refused, at the element that opens it: an IF, a
-// CASE, a REPEAT or a LOOKUP. None of these cases has a golden, as OpenSpin's
-// ninth level, which each opens first, writes past its tables (ledger entry
-// 18); the text and place of each are what OpenSpin 1.00.81 printed for it.
-// What a ninth level compiles to is not tested.
-func TestTenthBlockLevel(t *testing.T) {
-	for _, tc := range []struct{ name, want string }{
-		{"nest_if_10", "top.spin(11:12) : error : Limit of 8 nested blocks exceeded\nLine:\n           if x\nOffending Item: if\n"},
-		{"nest_case_10", "top.spin(11:12) : error : Limit of 8 nested blocks exceeded\nLine:\n           case x\nOffending Item: case\n"},
-		{"nest_repeat_10", "top.spin(11:12) : error : Limit of 8 nested blocks exceeded\nLine:\n           repeat\nOffending Item: repeat\n"},
-		{"nest_lookup_too_deep", "top.spin(11:26) : error : Limit of 8 nested blocks exceeded\nLine:\n                    i := lookup(i: 1)\nOffending Item: lookup\n"},
+// The ninth open block is refused, at the element that opens it, with the
+// limit's message (ledger entry 18): OpenSpin refuses the tenth, and its
+// ninth writes past its tables, so none of these cases has a golden. Each is
+// held to its expected file. Eight levels compile, as SPIN/nest_8_if_next_control
+// shows in TestSpinGoldens.
+func TestNinthBlockLevel(t *testing.T) {
+	for _, dir := range []string{
+		"EXCEPT-tests/nest_if_10",
+		"EXCEPT-tests/nest_case_10",
+		"EXCEPT-tests/nest_repeat_10",
+		"EXCEPT-tests/nest_lookup_too_deep",
+		"SPIN-tests/nest_9_if_next_wrong",
 	} {
-		t.Run(tc.name, func(t *testing.T) {
-			f := lexSource(t, filepath.Join(corpus, "EXCEPT-tests", tc.name, "top.spin"))
+		t.Run(dir, func(t *testing.T) {
+			dir := filepath.Join(corpus, filepath.FromSlash(dir))
+			want, err := os.ReadFile(filepath.Join(dir, "top.errout"+p1corpus.ExpectSuffix))
+			if err != nil {
+				t.Fatal(err)
+			}
+			f := lexSource(t, filepath.Join(dir, "top.spin"))
 			c := compileSpin(f, Options{}, nil)
 			if c.err == nil {
-				t.Fatal("ten levels compiled")
+				t.Fatal("nine levels compiled")
 			}
-			if got := report(f, c.err); got != tc.want {
-				t.Errorf("error\n%s\nwant\n%s", got, tc.want)
+			if got := report(f, c.err); got != string(want) {
+				t.Errorf("error\n%s\nwant\n%s", got, want)
 			}
 		})
+	}
+	var b strings.Builder
+	b.WriteString("PUB main | x\n")
+	for i := range 9 {
+		b.WriteString(strings.Repeat("  ", i+1) + "if x\n")
+	}
+	b.WriteString(strings.Repeat("  ", 10) + "x := 1\n")
+	f := lexText(b.String())
+	c := compileSpin(f, Options{}, nil)
+	want := "top.spin(10:19) : error : Limit of 8 nested blocks exceeded\nLine:\n" + strings.Repeat("  ", 9) + "if x\nOffending Item: if\n"
+	if c.err == nil {
+		t.Fatal("nine IFs compiled")
+	}
+	if got := report(f, c.err); got != want {
+		t.Errorf("nine IFs:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+// The 257th STRING of a method is refused, at the "(" after its STRING, with
+// the limit's message (ledger entry 19): OpenSpin refuses the 258th, and its
+// 257th writes past its tables, so none of these cases has a golden. Each is
+// held to its expected file; 256 strings compile.
+func TestStringCountLimit(t *testing.T) {
+	for _, name := range []string{"string_count_257", "string_count_258", "string_too_many"} {
+		t.Run(name, func(t *testing.T) {
+			dir := filepath.Join(corpus, "EXCEPT-tests", name)
+			want, err := os.ReadFile(filepath.Join(dir, "top.errout"+p1corpus.ExpectSuffix))
+			if err != nil {
+				t.Fatal(err)
+			}
+			f := lexSource(t, filepath.Join(dir, "top.spin"))
+			c := compileSpin(f, Options{}, nil)
+			if c.err == nil {
+				t.Fatal("compiled")
+			}
+			if got := report(f, c.err); got != string(want) {
+				t.Errorf("error\n%s\nwant\n%s", got, want)
+			}
+		})
+	}
+	strs := func(n int) string {
+		return "PUB main | x\n" + strings.Repeat("  x := string(\"a\")\n", n)
+	}
+	if c := compileSpin(lexText(strs(256)), Options{}, nil); c.err != nil {
+		t.Errorf("256 strings: %s", report(c.f, c.err))
+	}
+	f := lexText(strs(257))
+	c := compileSpin(f, Options{}, nil)
+	want := "top.spin(258:14) : error : Too many string constants\nLine:\n  x := string(\"a\")\nOffending Item: (\n"
+	if c.err == nil {
+		t.Fatal("257 strings compiled")
+	}
+	if got := report(f, c.err); got != want {
+		t.Errorf("257 strings:\n%s\nwant:\n%s", got, want)
 	}
 }
 
@@ -877,6 +954,38 @@ func TestChildSymbolErrors(t *testing.T) {
 				t.Errorf("%s error %s", c.stage, report(f, c.err))
 			}
 		})
+	}
+}
+
+// A negative count of a VAR array or a local array is refused as a count past
+// its limit, blaming the count (ledger entry 11). OpenSpin takes the count as
+// a size, and lays the variables out with it.
+func TestNegativeArrayCounts(t *testing.T) {
+	for _, tc := range []struct {
+		name, src string
+		msg       errtext.Error
+		line, col int
+	}{
+		{"VAR array", "VAR\n  long a[-1]\nPUB main\n", errtext.TooMuchVariableSpace, 2, 10},
+		{"VAR byte array", "VAR\n  byte a[-4]\nPUB main\n", errtext.TooMuchVariableSpace, 2, 10},
+		{"local array", "PUB a\nPRI b | x[-1]\n", errtext.TooManyLocals, 2, 11},
+		{"local array after another", "PUB a\nPRI b | y[4], x[-1]\n", errtext.TooManyLocals, 2, 17},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := lexText(tc.src)
+			c := compileSpin(f, Options{}, nil)
+			if c.err == nil {
+				t.Fatal("no error")
+			}
+			if c.err.Msg != tc.msg || c.err.Pos.Line != tc.line || c.err.Pos.Col != tc.col {
+				t.Errorf("%s error %s", c.stage, report(f, c.err))
+			}
+		})
+	}
+	for _, src := range []string{"VAR\n  long a[0]\nPUB main\n", "PUB a | x[1]\n"} {
+		if c := compileSpin(lexText(src), Options{}, nil); c.err != nil {
+			t.Errorf("%q: %s", src, report(c.f, c.err))
+		}
 	}
 }
 

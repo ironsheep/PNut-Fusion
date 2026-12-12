@@ -1,0 +1,4 @@
+antbot_nosic_networking.spin(715:22) : error : Expected an instruction or variable
+Line:
+                "S": sensorscale  := ParseExecutestring(EXPR, string("Sensor scaling"), sensorscale,  0.1, 10.0, 7, 4)
+Offending Item: sensorscale

@@ -1,0 +1,150 @@
+Compiling...
+PushButton.spin
+|-SimpleBox.spin
+Done.
+Program size is 512 bytes
+TYPE: 53   VALUE: 00000501 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: DRAWTEXT
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: ISIN
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SETTEXT
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: SET_GZIDX
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: GET_GZIDX
+TYPE: 4F   VALUE: 00000007 (00000000)   NAME: SBOX
+TYPE: 50   VALUE: 00000701 (00000000)   NAME: DRAWBOX
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: VARGDX
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: VARSCREENPTR
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: VARVGAPOS
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: VARTEXTN
+TYPE: 45   VALUE: 00000010 (00000000)   NAME: VARTEXTI
+TYPE: 45   VALUE: 00000020 (00000000)   NAME: VARROW
+TYPE: 45   VALUE: 00000021 (00000000)   NAME: VARCOL
+TYPE: 45   VALUE: 00000022 (00000000)   NAME: VARCOL2
+TYPE: 45   VALUE: 00000023 (00000000)   NAME: VARWIDTH
+TYPE: 45   VALUE: 00000024 (00000000)   NAME: VARVGACOLS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PROW
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PCOL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PTEXTPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: PVGAPTR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PVGAWIDTH
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: STRIDX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PMODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PCX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PCY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: QQ
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRIDX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: GZIDX
+
+Distilled longs: 0
+
+OBJ bytes: 548
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 30 00 F0 01 F8 00 07 01 20 00 04 00 82 00 00 00   0....... .......
+0010- A0 00 00 00 BA 00 04 00 EE 00 00 00 F2 00 00 00   ................
+0020- F8 00 30 00 74 89 2E 64 89 2A 68 89 2B 70 41 6C   ..0.t..d.*h.+pAl
+0030- 16 37 00 EC 89 2D 88 2B 88 2D EC 36 ED 89 2C 01   .7...-.+.-.6..,.
+0040- 64 68 88 2D 37 21 35 70 74 06 07 01 35 9B 0A 6C   dh.-7!5pt...5..l
+0050- 88 2D 37 00 ED 1C 35 79 88 2D 37 00 ED 08 0D 78   .-7...5y.-7....x
+0060- 98 0A 37 06 EC 78 99 1A 7A 2E 09 73 88 2A 88 2E   ..7..x..z..s.*..
+0070- F4 88 2B EC 88 2E EC 36 EC 45 40 44 93 88 1A 88   ..+....6.E@D....
+0080- 2D 37 00 ED 1C 32 64 36 E8 0A 0D 40 44 93 8B 1A   -7...2d6...@D...
+0090- 88 2D 37 00 ED 1C 04 0B 40 44 93 8B 0A 88 2D 37   .-7.....@D....-7
+00A0- 00 ED 1C 32 35 61 64 88 2B FA 64 88 2C F9 F0 0A   ...25ad.+.d.,...
+00B0- 0A 68 88 2A 36 EC FC 0A 02 34 61 60 33 32 35 9B   .h.*6....4a`325.
+00C0- 0A 37 04 88 2D 37 00 ED 18 35 9B 0A 64 64 16 1C   .7..-7...5..dd..
+00D0- 35 69 88 2D 37 00 ED 08 0D 68 98 0A 37 06 EC 68   5i.-7....h..7..h
+00E0- 99 1A 6A 2E 09 73 40 44 93 88 0A 88 2D 37 00 ED   ..j..s@D....-7..
+00F0- 1C 32 64 A9 08 32 A8 08 33 32 00 00 F8 00 02 00   .2d..2..32......
+0100- 08 00 14 00 64 7C F4 68 EC CD 30 CC 30 CD 24 70   ....d|.h..0.0.$p
+0110- 08 0E 78 CC 24 93 37 04 6C 18 7C CE 24 4C 09 72   ..x.$.7.l.|.$L.r
+0120- CC 30 CD 24 38 0A 78 CE 24 AE 91 78 CC 24 93 38   .0.$8.x.$..x.$.8
+0130- 0E 6C 37 00 ED 18 6C 37 00 ED CE 24 4C 38 0B 78   .l7...l7...$L8.x
+0140- CE 24 AE 91 CC 30 7C EC CD 24 74 35 FB 0A 80 50   .$...0|..$t5...P
+0150- 37 23 78 CE 24 AE 91 74 16 CD 20 78 CC 24 93 74   7#x.$..t.. x.$.t
+0160- CC 20 1C 6C 37 00 ED CE 24 4C 37 23 78 CE 24 AE   . .l7...$L7#x.$.
+0170- 91 CC 30 37 00 7C F4 EC CD 24 38 12 78 CE 24 AE   ..07.|...$8.x.$.
+0180- 91 78 CC 24 93 38 0E 6C 37 00 ED 18 6C 37 00 ED   .x.$.8.l7...l7..
+0190- CE 24 4C 38 13 78 CE 24 AE 91 37 21 CD 28 04 03   .$L8.x.$..7!.(..
+01A0- 36 CD 28 CC 30 7C CC 28 F4 EC CD 24 70 CC 28 ED   6.(.0|.(...$p.(.
+01B0- 36 ED 08 1F 37 23 78 CE 24 AE 91 6C 37 00 ED CE   6...7#x.$..l7...
+01C0- 24 4C 37 23 78 CE 24 AE 91 6C CE 24 4D 7C CE 24   $L7#x.$..l.$M|.$
+01D0- 4C 09 61 38 0C 78 CE 24 AE 91 78 CC 24 93 38 0E   L.a8.x.$..x.$.8.
+01E0- 6C 37 00 ED 18 6C 37 00 ED CE 24 4C 38 0D 78 CE   l7...l7...$L8.x.
+01F0- 24 AE 91 32 71 49 4E 49 54 05 44 52 41 57 54 45   $..2qINIT.DRAWTE
+0200- 58 54 01 49 53 49 4E 02 53 45 54 54 45 58 54 01   XT.ISIN.SETTEXT.
+0210- 53 45 54 5F 47 5A 49 44 58 01 47 45 54 5F 47 5A   SET_GZIDX.GET_GZ
+0220- 49 44 58 00                                       IDX.
+ ===========================================================================
+  VGA High-Res Text UI Elements Base UI Support Functions  v1.2
+
+  File: PushButton.spin
+  Author: Allen Marincak
+  Copyright (c) 2009 Allen MArincak
+  See end of file for terms of use
+ ===========================================================================
+
+============================================================================
+ Push Button Control
+============================================================================
+
+ Creates a straight forward pushbutton control.
+
+Object "PushButton" Interface:
+
+PUB  Init( pRow, pCol, pTextPtr, pVgaPtr, pVgaWidth )
+PUB  DrawText( pMode )
+PUB  IsIn( pCx, pCy ) : qq
+PUB  SetText( pPtr )
+PUB  set_gzidx( gzidx )
+PUB  get_gzidx
+
+Program:  124 Longs
+Variable: 12 Longs
+
+_____________________________________________________
+PUB  Init( pRow, pCol, pTextPtr, pVgaPtr, pVgaWidth )
+
+
+______________________
+PUB  DrawText( pMode )
+
+
+__________________________
+PUB  IsIn( pCx, pCy ) : qq
+
+
+____________________
+PUB  SetText( pPtr )
+
+
+_______________________
+PUB  set_gzidx( gzidx )
+
+
+______________
+PUB  get_gzidx
+
+üêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêû
+ë                     TERMS OF USE: MIT License                              ë                                                            
+ïêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêî
+ëPermission is hereby granted, free of charge, to any person obtaining a copyë
+ëof this software and associated documentation files (the "Software"), to    ë
+ëdeal in the Software without restriction, including without limitation the  ë
+ërights to use, copy, modify, merge, publish, distribute, sublicense, and/or ë
+ësell copies of the Software, and to permit persons to whom the Software is  ë
+ëfurnished to do so, subject to the following conditions:                    ë
+ë                                                                            ë
+ëThe above copyright notice and this permission notice shall be included in  ë
+ëall copies or substantial portions of the Software.                         ë
+ë                                                                            ë
+ëTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR  ë
+ëIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,    ë
+ëFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE ë
+ëAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER      ë
+ëLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING     ë
+ëFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGSë
+ëIN THE SOFTWARE.                                                            ë
+ùêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêêú

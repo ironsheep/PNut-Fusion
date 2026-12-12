@@ -105,8 +105,57 @@ func TestManifestCheckAgainstALedger(t *testing.T) {
 	}
 }
 
+func TestLedgerCorrectableClasses(t *testing.T) {
+	l, err := ReadLedger(writeLedger(t, goodLedger+
+		"| 5 | five | DEFECT, UB (formal) | | |\n| 6 | six | DEFECT (implementation-defined) | | |\n"+
+		"| 7 | seven | ORIGINAL | | |\n| 8 | eight | exempt: out-of-bounds, goldens kept | | |\n| 9 | nine | NEW | | |\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for n, want := range map[int]bool{1: true, 2: true, 3: true, 4: false, 5: true, 6: true, 7: false, 8: false, 9: true, 10: false} {
+		if got := l.Correctable(n); got != want {
+			t.Errorf("entry %d Correctable = %v, want %v", n, got, want)
+		}
+	}
+}
+
+func TestManifestCheckCorrects(t *testing.T) {
+	l, err := ReadLedger(writeLedger(t, goodLedger))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		attrs string
+		want  string // "" is a pass
+	}{
+		{"corrects=1", ""},
+		{"corrects=2,3", ""},
+		{"no-golden=3 corrects=3", ""},
+		{"no-golden=3 corrects=1,3", ""},
+		{"corrects=4", `run corrects=4: entry 4 of OPENSPIN-DEFECTS.md is of class "exempt", which keeps its goldens`},
+		{"corrects=9", "run corrects=9: entry 9 is not in OPENSPIN-DEFECTS.md"},
+		{"no-golden=3 corrects=1", "run no-golden=3 carries corrects= without entry 3"},
+	} {
+		text := "case a\n\tfile top.spin\n\trun " + tc.attrs + " top.spin\n"
+		m, err := Parse("AREA-tests/MANIFEST", strings.NewReader(text))
+		if err != nil {
+			t.Fatal(err)
+		}
+		err = m.Check(l)
+		switch {
+		case tc.want == "" && err != nil:
+			t.Errorf("%s: %v", tc.attrs, err)
+		case tc.want != "" && (err == nil || !strings.Contains(err.Error(), tc.want)):
+			t.Errorf("%s: error %v does not hold %q", tc.attrs, err, tc.want)
+		case tc.want != "" && !strings.Contains(err.Error(), "AREA-tests/MANIFEST:3: case a:"):
+			t.Errorf("%s: error %v does not name the manifest line", tc.attrs, err)
+		}
+	}
+}
+
 // TestCommittedLedger holds the committed ledger to what the markers rely on:
-// every entry 1-46 is a row, the entries that say none name no case, and the
+// every entry 1-52 is a row, entries 48-52 (the differences from Parallax's
+// compiler) may be corrected, the entries that say none name no case, and the
 // entries the corpus's markers use (the 29 and 39 of the preprocessor and
 // encoding legs among them) each name one.
 func TestCommittedLedger(t *testing.T) {
@@ -114,13 +163,19 @@ func TestCommittedLedger(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for n := 1; n <= 46; n++ {
+	const last = 52
+	for n := 1; n <= last; n++ {
 		if !l.Has(n) {
 			t.Errorf("entry %d is not in the committed ledger", n)
 		}
 	}
-	if l.Has(47) {
-		t.Error("the committed ledger holds an entry 47")
+	if l.Has(last + 1) {
+		t.Errorf("the committed ledger holds an entry %d", last+1)
+	}
+	for n := 48; n <= last; n++ {
+		if !l.Correctable(n) {
+			t.Errorf("entry %d is of a class no run may correct", n)
+		}
 	}
 	for _, n := range []int{37, 41} {
 		if l.NamesCase(n) {

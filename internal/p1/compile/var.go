@@ -13,8 +13,7 @@ const varLimit = 0x8000
 
 // Vars is the size, in bytes, of each part of an object's variables. They
 // are laid out longs first, then words, then bytes, each part in the order
-// of the text. A count of 0 or less takes no room, and a negative one gives
-// the room back, as OpenSpin's sums do.
+// of the text. A count of 0 takes no room.
 type Vars struct {
 	Long, Word, Byte int32
 }
@@ -87,7 +86,9 @@ func (o *Object) varBlock(r *reader) *token.Error {
 }
 
 // varLine reads the names of a line of variables of the size size, each with
-// an optional count in brackets.
+// an optional count in brackets, from 0 to varLimit. OpenSpin checks the top
+// alone, and gives the variable after a negative count a negative offset
+// (ledger entry 11).
 func (o *Object) varLine(r *reader, size int32) *token.Error {
 	for {
 		tok, err := r.next()
@@ -103,7 +104,7 @@ func (o *Object) varLine(r *reader, size int32) *token.Error {
 			if err != nil {
 				return err
 			}
-			if count = n.Value; count > varLimit {
+			if count = n.Value; count < 0 || count > varLimit {
 				return r.fail(errtext.TooMuchVariableSpace)
 			}
 			if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {

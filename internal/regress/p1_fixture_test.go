@@ -319,7 +319,7 @@ func stageFixtureArea(t *testing.T, dir string) string {
 // problems.
 func judgeCase(t *testing.T, area string, kind p1run.Kind, name string, mode p1Mode, answers map[string]cannedAnswer) []string {
 	t.Helper()
-	m, err := p1corpus.Load(area)
+	m, err := p1run.Load(area, kind)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -597,6 +597,215 @@ func TestP1FixtureProgramsStageTheAliasSpelling(t *testing.T) {
 	}
 	problems := judgeCase(t, area, p1run.Programs, "demo_pkg", p1Full, fixtureAnswers())
 	requireProblem(t, problems, "demo_pkg/Demo.u.I=..%2Flib2.I=..%2Flib.binary.GOLD: the compile must succeed")
+}
+
+// ownCannedRunner is a canned runner that drives PNut-Fusion's compiler: it is
+// sent --openspin first, and is judged on a corrected run's expected files.
+type ownCannedRunner struct{ *cannedRunner }
+
+func (ownCannedRunner) IsOwn() bool { return true }
+
+// correctedManifest is an area with a corrected run, fix, whose stdout golden
+// keeps the reference's answer and whose expected file holds the corrected
+// one, and a corrected run with no golden, undefined.
+const correctedManifest = `case fix
+	file top.spin
+	run corrects=47 top.spin listing
+
+case undefined
+	file top.spin
+	run no-golden=4 corrects=4 top.spin quiet unused
+`
+
+const (
+	referenceListing = "Compiling...\ntop.spin\nQ25AEA defined twice\n"
+	correctedListing = "Compiling...\ntop.spin\nQ25AEA defined once\n"
+)
+
+// writeCorrectedArea writes correctedManifest's area, with the committed
+// ledger beside it, changed by edit: content by slash path, nil leaving the
+// file out.
+func writeCorrectedArea(t *testing.T, edit map[string]*string) string {
+	t.Helper()
+	files := map[string]string{
+		"fix/top.spin":                  "PUB main\n",
+		"fix/top.loud.v.binary.GOLD":    fixtureImage,
+		"fix/top.loud.v.exit.GOLD":      "0\n",
+		"fix/top.loud.v.stdout.GOLD":    referenceListing,
+		"fix/top.loud.v.stdout.EXPECT":  correctedListing,
+		"undefined/top.spin":            "PUB main\n",
+		"undefined/top.u.binary.EXPECT": fixtureImage,
+	}
+	for name, content := range edit {
+		if content == nil {
+			delete(files, name)
+			continue
+		}
+		files[name] = *content
+	}
+	area := writeArea(t, correctedManifest, files)
+	ledger, err := os.ReadFile(filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root), p1corpus.LedgerName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(filepath.Dir(area), p1corpus.LedgerName), ledger, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return area
+}
+
+// correctedAnswers answers the corrected area's runs: listing is the stdout of
+// fix's listing run, and the image it and undefined's run write is fixtureImage.
+// An own runner is sent --openspin first.
+func correctedAnswers(own bool, listing string) map[string]cannedAnswer {
+	prefix := ""
+	if own {
+		prefix = "--openspin "
+	}
+	return map[string]cannedAnswer{
+		"fix: " + prefix + "-v top.spin": {result: Result{Stdout: []byte(fixtureBanner + listing)},
+			files: map[string]string{"top.binary": fixtureImage}},
+		"undefined: " + prefix + "-q -u top.spin": {files: map[string]string{"top.binary": fixtureImage}},
+	}
+}
+
+// judgeWith judges every leg of the named case of area that runner is sent,
+// PNut-Fusion's compiler also the corrected legs with no golden, and returns
+// the problems.
+func judgeWith(t *testing.T, area, name string, runner Runner) []string {
+	t.Helper()
+	m, err := p1run.Load(area, p1run.Focused)
+	if err != nil {
+		t.Fatal(err)
+	}
+	judged, noGolden, _ := p1Legs(area, m, p1run.Focused, p1Full)
+	if isOwn(runner) {
+		judged, _ = judgeCorrected(judged, noGolden)
+	}
+	var problems []string
+	for _, leg := range judged {
+		if leg.c.Name == name {
+			problems = append(problems, leg.judge(t, runner, nil)...)
+		}
+	}
+	return problems
+}
+
+func ptr(s string) *string { return &s }
+
+// TestP1ExpectedFilesJudgeOurCompiler holds PNut-Fusion's compiler to a
+// corrected run's expected file, where one exists, and to its goldens
+// elsewhere; a reference compiler is held to the goldens and never reads an
+// expected file.
+func TestP1ExpectedFilesJudgeOurCompiler(t *testing.T) {
+	own := func(listing string) Runner {
+		return ownCannedRunner{&cannedRunner{answers: correctedAnswers(true, listing)}}
+	}
+	reference := func(listing string) Runner { return &cannedRunner{answers: correctedAnswers(false, listing)} }
+
+	t.Run("the corrected answer passes", func(t *testing.T) {
+		if problems := judgeWith(t, writeCorrectedArea(t, nil), "fix", own(correctedListing)); len(problems) != 0 {
+			t.Errorf("problems %q", problems)
+		}
+	})
+	t.Run("the reference's answer fails, naming the expected file", func(t *testing.T) {
+		requireProblem(t, judgeWith(t, writeCorrectedArea(t, nil), "fix", own(referenceListing)),
+			"fix/top.loud.v.stdout.EXPECT: stdout less the banner differs")
+	})
+	t.Run("a mutated expected file fails and names its file", func(t *testing.T) {
+		area := writeCorrectedArea(t, map[string]*string{"fix/top.loud.v.stdout.EXPECT": ptr(changeByte(correctedListing, 20))})
+		problems := judgeWith(t, area, "fix", own(correctedListing))
+		requireProblem(t, problems, "fix/top.loud.v.stdout.EXPECT: stdout less the banner differs")
+		for _, p := range problems {
+			if !strings.HasPrefix(p, "fix/top.loud.v.stdout.EXPECT:") {
+				t.Errorf("a problem that does not name the expected file: %s", p)
+			}
+		}
+	})
+	t.Run("a reference ignores the expected file and passes on the golden", func(t *testing.T) {
+		area := writeCorrectedArea(t, map[string]*string{"fix/top.loud.v.stdout.EXPECT": ptr("not what anyone prints\n")})
+		if problems := judgeWith(t, area, "fix", reference(referenceListing)); len(problems) != 0 {
+			t.Errorf("the reference's own answer: problems %q", problems)
+		}
+		requireProblem(t, judgeWith(t, area, "fix", reference(correctedListing)),
+			"fix/top.loud.v.stdout.GOLD: stdout less the banner differs")
+	})
+	t.Run("an absent file with the artifact produced fails", func(t *testing.T) {
+		area := writeCorrectedArea(t, map[string]*string{"fix/top.loud.v.binary.EXPECT-ABSENT": ptr("")})
+		requireProblem(t, judgeWith(t, area, "fix", own(correctedListing)),
+			"fix/top.loud.v.binary.EXPECT-ABSENT (absent): the run must write no image, but top.binary exists")
+		noImage := correctedAnswers(true, correctedListing)
+		a := noImage["fix: --openspin -v top.spin"]
+		a.files = nil
+		noImage["fix: --openspin -v top.spin"] = a
+		if problems := judgeWith(t, area, "fix", ownCannedRunner{&cannedRunner{answers: noImage}}); len(problems) != 0 {
+			t.Errorf("no image written: problems %q", problems)
+		}
+	})
+	t.Run("a corrected run with no golden is judged on our compiler only", func(t *testing.T) {
+		area := writeCorrectedArea(t, nil)
+		if problems := judgeWith(t, area, "undefined", own(correctedListing)); len(problems) != 0 {
+			t.Errorf("problems %q", problems)
+		}
+		wrong := correctedAnswers(true, correctedListing)
+		wrong["undefined: --openspin -q -u top.spin"] = cannedAnswer{result: Result{ExitCode: 1, Stdout: []byte("top.spin(1:1) : error : x\n")}}
+		requireProblem(t, judgeWith(t, area, "undefined", ownCannedRunner{&cannedRunner{answers: wrong}}),
+			"undefined/top.u.binary.EXPECT: the compile must succeed")
+
+		suites := []P1Suite{{Name: "AREA", Dir: filepath.Base(area)}}
+		for _, tc := range []struct {
+			name   string
+			runner *cannedRunner
+			own    bool
+		}{
+			{"own", &cannedRunner{answers: correctedAnswers(true, correctedListing)}, true},
+			{"reference", &cannedRunner{answers: correctedAnswers(false, referenceListing)}, false},
+		} {
+			var runner Runner = tc.runner
+			if tc.own {
+				runner = ownCannedRunner{tc.runner}
+			}
+			var out lockedWriter
+			t.Run(tc.name, func(t *testing.T) {
+				runP1(t, runner, filepath.Dir(area), suites, p1Full, &out)
+			})
+			sent := slices.ContainsFunc(tc.runner.calls, func(c string) bool { return strings.HasPrefix(c, "undefined:") })
+			if sent != tc.own {
+				t.Errorf("own %v: the corrected run with no golden was sent: %v (calls %q)", tc.own, sent, tc.runner.calls)
+			}
+			if reported := strings.Contains(out.String(), "undefined [top.spin quiet unused]: entry 4"); reported == tc.own {
+				t.Errorf("own %v: the leg is reported as having no golden: %v (%q)", tc.own, reported, out.String())
+			}
+		}
+	})
+}
+
+// TestP1ExpectedFilesAreHeldToTheirRuns loads the corrected area with one rule
+// broken at a time: a correction with no expected file, and an expected file
+// with no corrected run, each fail the load and name the file or the case.
+func TestP1ExpectedFilesAreHeldToTheirRuns(t *testing.T) {
+	if _, err := p1run.Load(writeCorrectedArea(t, nil), p1run.Focused); err != nil {
+		t.Fatalf("the conforming area: %v", err)
+	}
+	for _, tc := range []struct {
+		name string
+		edit map[string]*string
+		want string
+	}{
+		{"corrects= without an expected file", map[string]*string{"fix/top.loud.v.stdout.EXPECT": nil},
+			"AREA-tests/fix: the run on line 3 carries corrects=47 and has no expected file"},
+		{"an orphan expected file", map[string]*string{"fix/top.binary.EXPECT": ptr(fixtureImage)},
+			"AREA-tests/fix/top.binary.EXPECT: expected file stands for no golden of a run of case fix"},
+		{"a corrected run with no golden and no outcome", map[string]*string{"undefined/top.u.binary.EXPECT": nil, "undefined/top.u.stderr.EXPECT": ptr("x\n")},
+			"AREA-tests/undefined: the run on line 7 carries no-golden=4 and corrects=4, and has no .EXPECT file for how it ends"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := p1run.Load(writeCorrectedArea(t, tc.edit), p1run.Focused)
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Errorf("error %v does not hold %q", err, tc.want)
+			}
+		})
+	}
 }
 
 // TestP1RunnerFromEnv holds each setting of the two variables to what TestP1

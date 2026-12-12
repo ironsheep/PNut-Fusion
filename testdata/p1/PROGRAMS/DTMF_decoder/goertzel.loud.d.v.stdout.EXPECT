@@ -1,0 +1,179 @@
+Compiling...
+goertzel.spin
+Done.
+Program size is 704 bytes
+TYPE: 43   VALUE: 0000E000 (00000000)   NAME: SINE
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: MAX_BINS
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: SIGN
+TYPE: 53   VALUE: 00000801 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: COS
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: SIN
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: COGNO
+TYPE: 4A   VALUE: 00000014 (00000000)   NAME: GOERTZEL
+TYPE: 4A   VALUE: 00000034 (00000020)   NAME: MAIN_LOOP
+TYPE: 4A   VALUE: 00000040 (0000002c)   NAME: ZAP_PQ
+TYPE: 4A   VALUE: 00000044 (00000030)   NAME: ZAP_PPQ
+TYPE: 4A   VALUE: 00000058 (00000044)   NAME: SAMPLE_LP
+TYPE: 4A   VALUE: 0000006C (00000058)   NAME: BIN_LP
+TYPE: 4A   VALUE: 0000006C (00000058)   NAME: GET_COEFF
+TYPE: 4A   VALUE: 00000070 (0000005c)   NAME: GET_PQ
+TYPE: 4A   VALUE: 0000007C (00000068)   NAME: GET_PPQ
+TYPE: 4A   VALUE: 0000008C (00000078)   NAME: PUT_PPQ
+TYPE: 4A   VALUE: 00000090 (0000007c)   NAME: PUT_PQ
+TYPE: 4A   VALUE: 000000AC (00000098)   NAME: COMPUTE
+TYPE: 4A   VALUE: 000000C0 (000000ac)   NAME: BIN_LP
+TYPE: 4A   VALUE: 000000C0 (000000ac)   NAME: GET_COEFF
+TYPE: 4A   VALUE: 000000C4 (000000b0)   NAME: GET_PQ
+TYPE: 4A   VALUE: 000000C8 (000000b4)   NAME: GET_PPQ
+TYPE: 4A   VALUE: 00000120 (0000010c)   NAME: SAMPLE
+TYPE: 4A   VALUE: 00000144 (00000130)   NAME: SAMPLE_RET
+TYPE: 4A   VALUE: 00000148 (00000134)   NAME: FMULT
+TYPE: 4A   VALUE: 00000164 (00000150)   NAME: LOOP
+TYPE: 4A   VALUE: 00000188 (00000174)   NAME: FMULT_RET
+TYPE: 4A   VALUE: 0000018C (00000178)   NAME: DIRA0
+TYPE: 4A   VALUE: 00000190 (0000017c)   NAME: CTRA0
+TYPE: 4A   VALUE: 00000194 (00000180)   NAME: NSAMPLES
+TYPE: 4A   VALUE: 00000198 (00000184)   NAME: NBINS
+TYPE: 4A   VALUE: 0000019C (00000188)   NAME: COEFFS
+TYPE: 4A   VALUE: 000001DC (000001c8)   NAME: BIN_ADDR
+TYPE: 4A   VALUE: 000001E0 (000001cc)   NAME: CNT_ADDR
+TYPE: 4A   VALUE: 000001E4 (000001d0)   NAME: DT
+TYPE: 4A   VALUE: 000001E8 (000001d4)   NAME: INTERVAL
+TYPE: 4A   VALUE: 000001EC (000001d8)   NAME: NRESULTS
+TYPE: 4A   VALUE: 000001F0 (000001dc)   NAME: _0X200
+TYPE: 4B   VALUE: 000001F4 (000001e0)   NAME: PQS
+TYPE: 4B   VALUE: 000001F4 (00000220)   NAME: PPQS
+TYPE: 4B   VALUE: 000001F4 (00000260)   NAME: BPTR
+TYPE: 4B   VALUE: 000001F4 (00000264)   NAME: TIME
+TYPE: 4B   VALUE: 000001F4 (00000268)   NAME: PAMP
+TYPE: 4B   VALUE: 000001F4 (0000026c)   NAME: AMP
+TYPE: 4B   VALUE: 000001F4 (00000270)   NAME: QCNT
+TYPE: 4B   VALUE: 000001F4 (00000274)   NAME: SCNT
+TYPE: 4B   VALUE: 000001F4 (00000278)   NAME: T0
+TYPE: 4B   VALUE: 000001F4 (0000027c)   NAME: T1
+TYPE: 4B   VALUE: 000001F4 (00000280)   NAME: T2
+TYPE: 4B   VALUE: 000001F4 (00000284)   NAME: T3
+TYPE: 4B   VALUE: 000001F4 (00000288)   NAME: FLAGS
+TYPE: 4B   VALUE: 000001F4 (0000028c)   NAME: Q
+TYPE: 4B   VALUE: 000001F4 (00000290)   NAME: PQ
+TYPE: 4B   VALUE: 000001F4 (00000294)   NAME: PPQ
+TYPE: 4B   VALUE: 000001F4 (00000298)   NAME: BIAS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INP_PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: FB_PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: FREQ_COUNT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: FREQ_ADDR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: COUNT_ADDR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: SAMPLING_RATE
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: GOERTZEL_RATE
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: GOERTZEL_N
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+
+Distilled longs: 0
+
+OBJ bytes: 743
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 B0 02 B0 02 05 00 F4 01 04 00 66 02 00 00   ............f...
+0010- 73 02 00 00 7C 02 00 00 5E EC BF A0 5F F0 BF A0   s...|...^..._...
+0020- 01 F4 FF A0 74 4C BD A0 01 4C FD 28 F1 33 BD A0   ....tL...L.(.3..
+0030- 74 32 BD 80 FC 35 BD A0 78 16 FC 54 88 18 FC 54   t2...5..x..T...T
+0040- 61 38 BD A0 00 00 FC A0 00 00 FC A0 77 16 BC 80   a8..........w...
+0050- 77 18 BC 80 0B 38 FD E4 60 3A BD A0 43 98 FC 5C   w....8..`:..C..\
+0060- 61 38 BD A0 62 2C FC 50 78 2E FC 50 88 34 FC 50   a8..b,.Px..P.4.P
+0070- 00 3C BD A0 00 48 BD A0 A4 3E BD A0 4D BA FC 5C   .<...H...>..M..\
+0080- 00 3C BD 84 9B 3C BD 80 1A 3C BC 54 17 3E BC 54   .<...<...<.T.>.T
+0090- A4 00 BC A0 9E 00 BC A0 01 2C FC 80 01 2E FC 80   .........,......
+00A0- 01 34 FC 80 16 38 FD E4 11 3A FD E4 75 32 BD 80   .4...8...:..u2..
+00B0- 61 38 BD A0 62 56 FC 50 78 58 FC 50 88 5A FC 50   a8..bV.PxX.P.Z.P
+00C0- 72 30 BD A0 00 3C BD A0 00 48 BD A0 00 4A BD A0   r0...<...H...J..
+00D0- A4 3E BD A4 4D BA FC 5C A5 3C BD 80 A5 3E BD A0   .>..M..\.<...>..
+00E0- 4D BA FC 5C 9E 4A BD A0 A4 3C BD A0 A4 3E BD A0   M..\.J...<...>..
+00F0- 4D BA FC 5C A5 3C BD 80 98 3C 3D 08 04 30 FD 80   M..\.<...<=..0..
+0100- 01 56 FC 80 01 58 FC 80 01 5A FC 80 2B 38 FD E4   .V...X...Z..+8..
+0110- 01 EC FC 80 73 EC 3C 08 74 32 BD F8 FC 35 BD A0   ....s.<.t2...5..
+0120- 08 00 7C 5C 74 32 BD F8 FC 37 BD A0 9A 36 BD 84   ..|\t2...7...6..
+0130- 9B 34 BD 80 A6 36 BD 84 07 4C FD 2C 9B 4C BD 80   .4...6...L.,.L..
+0140- 07 4C FD 28 02 36 FD 2C 00 00 7C 5C 9E 3C BD A9   .L.(.6.,..|\.<..
+0150- 01 44 FD 70 9F 3E BD A9 01 44 F1 6C 00 40 FD A0   .D.p.>...D.l.@..
+0160- 20 42 FD A0 01 3C FD 29 9F 40 B1 81 01 40 FD 31    B...<.).@...@.1
+0170- 01 3C FD 31 54 42 FD E4 10 3C FD 28 10 40 FD 2C   .<.1TB...<.(.@.,
+0180- A0 3C BD 68 01 44 7D 61 9E 3C BD B0 00 00 7C 5C   .<.h.D}a.<....|\
+0190- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01B0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+01F0- 00 00 00 00 00 02 00 00 01 05 02 35 C0 78 F6 C5   ...........5.x..
+0200- 81 E4 35 C0 7C F6 CC 20 36 EC C4 81 E4 F4 ED CC   ..5.|.. 6.......
+0210- 20 39 01 F4 F4 E4 C5 81 E8 CC 20 C5 81 94 6C C5    9........ ...l.
+0220- 81 98 70 C5 81 DC 74 C5 81 E0 38 09 38 1A E3 68   ..p...t...8.8..h
+0230- 38 09 E3 EA 64 EA C5 81 90 36 68 E3 C5 81 8C 35   8...d....6h....5
+0240- CD 24 37 00 00 37 0C 70 CC 24 D0 F4 78 F6 05 03   .$7..7.p.$..x...
+0250- F4 CC 24 D5 81 9C 35 6C 36 ED CE 24 02 64 34 C7   ..$...5l6..$.d4.
+0260- 14 35 28 36 EC 8A 00 80 33 32 88 00 0A 08 88 00   .5(6....32......
+0270- 36 ED 21 8A 00 18 32 00 64 37 0A EC 05 04 33 32   6.!...2.d7....32
+0280- 64 37 2B E8 37 0A FC 0A 05 37 0F 61 04 1B 64 37   d7+.7....7.a..d7
+0290- 0A E8 0A 0C 39 E0 00 64 E6 37 2A E8 B0 61 04 09   ....9..d.7*..a..
+02A0- 39 E0 00 64 37 2A E8 B0 61 64 37 0B E8 0A 03 60   9..d7*..ad7....`
+02B0- E6 61 32 00 55 53 49 4E 45 10 00 E0 00 00 4D 41   .a2.USINE.....MA
+02C0- 58 5F 42 49 4E 53 10 10 00 00 00 53 49 47 4E 10   X_BINS.....SIGN.
+02D0- 01 00 00 00 53 54 41 52 54 08 53 54 4F 50 00 43   ....START.STOP.C
+02E0- 4F 53 01 53 49 4E 01                              OS.SIN.
+***************************************
+*  Multi-frequency, real time audio   *
+*  ADC and Goertzel waveform analyzer *
+*  Author: Phil Pilgrim               *
+*  Copyright (c) 2009 Phil Pilgrim    *
+*  See end of file for terms of use.  *
+***************************************
+
+Object "goertzel" Interface:
+
+PUB  start(inp_pin, fb_pin, freq_count, freq_addr, count_addr, sampling_rate, goertzel_rate, goertzel_n)
+PUB  stop
+PUB  cos(x)
+PUB  sin(x) : value
+
+Program:  172 Longs
+Variable: 1 Longs
+
+________________________________________________________________________________________________________
+PUB  start(inp_pin, fb_pin, freq_count, freq_addr, count_addr, sampling_rate, goertzel_rate, goertzel_n)
+
+
+_________
+PUB  stop
+
+
+___________
+PUB  cos(x)
+
+ Cosine of the angle x: 0 to 360 degrees == $0000 to $2000
+
+___________________
+PUB  sin(x) : value
+
+ Sine of the angle x: 0 to 360 degrees == $0000 to $2000
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

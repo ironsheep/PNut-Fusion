@@ -37,6 +37,10 @@ type Method struct {
 	// Start and End are where the method's bytes are in the image: its code,
 	// its return and its strings. Both are 0 for a method not compiled.
 	Start, End int
+	// CodeEnd is where the method's code, its return included, ends and its
+	// strings begin: End for a method with no string, 0 for a method not
+	// compiled.
+	CodeEnd int
 
 	// decl is the place of the method's designator among the tokens.
 	decl int
@@ -88,7 +92,7 @@ func (o *Object) DeclareMethods() *token.Error {
 					err := o.Image.putLong(uint32(m.Locals) << 16)
 					o.Image.endOther()
 					if err != nil {
-						return r.fail(errtext.ObjectTooBig)
+						return r.fail(o.Image.tooBig())
 					}
 				}
 				if m.Pub && !o.listRoom(len(m.Name)+1) {
@@ -172,8 +176,11 @@ func (o *Object) declareMethod(r *reader, pub bool) (Method, *token.Error) {
 			if err != nil {
 				return m, err
 			}
+			// A negative count is refused with the limit's message; OpenSpin
+			// checks the top alone, and gives the locals after it negative
+			// offsets (ledger entry 11).
 			size := n.Value << 2
-			if size > localLimit {
+			if n.Value < 0 || size > localLimit {
 				return m, r.fail(errtext.TooManyLocals)
 			}
 			m.Locals += size

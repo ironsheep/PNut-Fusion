@@ -115,51 +115,63 @@ func TestHashCollisionCaseOrder(t *testing.T) {
 }
 
 // Two object symbols of one key with a symbol of another key in the same
-// bucket between them: the older one is no longer found. OpenSpin, given
-// CON Q25AEA, Z1006, Q6HAAA, defines Q25AEA a second time in its second CON
-// pass, because it no longer finds it there.
-func TestHiddenObjectSymbol(t *testing.T) {
+// bucket between them: the older one is still found, and each name is found
+// as itself. OpenSpin, given CON Q25AEA, Z1006, Q6HAAA (CON/hash_bucket_hidden),
+// no longer finds Q25AEA once Q6HAAA is added, and defines it a second time in
+// its second CON pass (entry 47 of the defect ledger).
+func TestBucketKeepsTheOlderName(t *testing.T) {
 	if hashKey("Q25AEA") != hashKey("Q6HAAA") {
 		t.Fatal("Q25AEA and Q6HAAA do not share a key")
 	}
 	if b := uint32(hashKey("Z1006")) % objectBuckets; b != uint32(hashKey("Q25AEA"))%objectBuckets {
 		t.Fatal("Z1006 is not in Q25AEA's bucket")
 	}
+	if hashKey("Z1006") == hashKey("Q25AEA") {
+		t.Fatal("Z1006 shares Q25AEA's key")
+	}
 	tab := NewTable()
 	tab.Add("Q25AEA", Con, 1, 0)
 	tab.Add("Z1006", Con, 5, 0)
-	if _, ok := tab.Find("Q25AEA"); !ok {
-		t.Fatal("first look-up of Q25AEA missed")
-	}
 	tab.Add("Q6HAAA", Con, 2, 0)
-	if e, ok := tab.Find("Q25AEA"); ok {
-		t.Errorf("second look-up of Q25AEA found %+v, want a miss", e)
-	}
-	for _, name := range []string{"Q6HAAA", "Z1006"} {
-		if _, ok := tab.Find(name); !ok {
-			t.Errorf("Find(%s) missed", name)
+	for _, tc := range []struct {
+		name string
+		val  int32
+	}{{"Q25AEA", 1}, {"q25aea", 1}, {"Z1006", 5}, {"Q6HAAA", 2}} {
+		if e, ok := tab.Find(tc.name); !ok || e.Value != tc.val || e.Type != Con {
+			t.Errorf("Find(%s) = %+v, %v; want the constant %d", tc.name, e, ok, tc.val)
 		}
 	}
-
-	// The control: with Z1005, which is in another bucket, in the middle,
-	// Q25AEA is still found.
-	if uint32(hashKey("Z1005"))%objectBuckets == uint32(hashKey("Q25AEA"))%objectBuckets {
-		t.Fatal("Z1005 is in Q25AEA's bucket")
+	if _, ok := tab.Find("Q2G2DA"); ok {
+		t.Error("Find(Q2G2DA) found a name of the bucket's key that was never added")
 	}
+
+	// A name added again is found as its newest symbol, wherever the older
+	// one lies in the bucket.
+	tab.Add("Q25AEA", Con, 9, 0)
+	if e, _ := tab.Find("Q25AEA"); e.Value != 9 {
+		t.Errorf("Find(Q25AEA) after adding it again = %+v, want the newest", e)
+	}
+	if e, _ := tab.Find("Q6HAAA"); e.Value != 2 {
+		t.Errorf("Find(Q6HAAA) = %+v", e)
+	}
+
+	// The control: without the middle name both are found too.
 	tab = NewTable()
 	tab.Add("Q25AEA", Con, 1, 0)
-	tab.Add("Z1005", Con, 5, 0)
 	tab.Add("Q6HAAA", Con, 2, 0)
 	if e, ok := tab.Find("Q25AEA"); !ok || e.Value != 1 {
 		t.Errorf("control: Find(Q25AEA) = %+v, %v", e, ok)
 	}
 }
 
-// The same among locals, whose buckets are fewer. OpenSpin, given
-// PUB main | Q2G2DA, Z486, Q6ZVHA and the statement Q2G2DA := 1, reports
-// "Expected an instruction or variable" at Q2G2DA. As object symbols the
-// three names are all found, because Z486 is not in Q2G2DA's object bucket.
-func TestHiddenLocal(t *testing.T) {
+// The same among locals, whose buckets are fewer: with Z486 in Q2G2DA's local
+// bucket between Q2G2DA and Q6ZVHA, which share a key, Q2G2DA is still found.
+// OpenSpin, given PUB main | Q2G2DA, Z486, Q6ZVHA and the statement
+// Q2G2DA := 1, reports "Expected an instruction or variable" at Q2G2DA.
+func TestLocalBucketKeepsTheOlderName(t *testing.T) {
+	if hashKey("Q2G2DA") != hashKey("Q6ZVHA") {
+		t.Fatal("Q2G2DA and Q6ZVHA do not share a key")
+	}
 	if uint32(hashKey("Z486"))%localBuckets != uint32(hashKey("Q2G2DA"))%localBuckets {
 		t.Fatal("Z486 is not in Q2G2DA's local bucket")
 	}
@@ -167,27 +179,13 @@ func TestHiddenLocal(t *testing.T) {
 	for i, name := range []string{"Q2G2DA", "Z486", "Q6ZVHA"} {
 		tab.AddLocal(name, LocLong, int32(4*(i+1)), 0)
 	}
-	if e, ok := tab.Find("Q2G2DA"); ok {
-		t.Errorf("Find(Q2G2DA) among locals = %+v, want a miss", e)
-	}
-
-	if uint32(hashKey("Z486"))%objectBuckets == uint32(hashKey("Q2G2DA"))%objectBuckets {
-		t.Fatal("Z486 is in Q2G2DA's object bucket")
-	}
-	tab = NewTable()
-	for i, name := range []string{"Q2G2DA", "Z486", "Q6ZVHA"} {
-		tab.Add(name, Con, int32(i), 0)
-	}
-	if _, ok := tab.Find("Q2G2DA"); !ok {
-		t.Error("Find(Q2G2DA) among object symbols missed")
-	}
-
-	// The control: without the middle name the local is found.
-	tab = NewTable()
-	tab.AddLocal("Q2G2DA", LocLong, 4, 0)
-	tab.AddLocal("Q6ZVHA", LocLong, 8, 0)
-	if e, ok := tab.Find("Q2G2DA"); !ok || e.Value != 4 {
-		t.Errorf("control: Find(Q2G2DA) = %+v, %v", e, ok)
+	for _, tc := range []struct {
+		name string
+		val  int32
+	}{{"Q2G2DA", 4}, {"Z486", 8}, {"Q6ZVHA", 12}} {
+		if e, ok := tab.Find(tc.name); !ok || e.Value != tc.val {
+			t.Errorf("Find(%s) among locals = %+v, %v; want the local at %d", tc.name, e, ok, tc.val)
+		}
 	}
 }
 

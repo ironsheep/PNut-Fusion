@@ -137,14 +137,10 @@ var ErrInvalid = errors.New("invalid object file")
 // PropellerCompiler.cpp:924-1002 and 1490-1513). A file of DAT blocks alone,
 // as a compile of DAT blocks alone makes, has no checksum to check.
 //
-// The header's program size is read as OpenSpin's interface reader reads it,
-// as a signed 16-bit word: a program of 32 KiB or more reads as a negative
-// size, which OpenSpin follows to memory before the file, a read whose result
-// is undefined (ledger entry 9). Refusing such a file as invalid is the
-// interim behaviour for that read, chosen because it is what the pinned
-// OpenSpin does with the one file the corpus holds; it is not OpenSpin's
-// specified behaviour. The program the parent links is the header's size,
-// read unsigned.
+// The header's program size is read unsigned, as the parent links it.
+// OpenSpin's interface reader reads the same word signed, so for a program of
+// 32 KiB or more it reads memory before the file, a read whose result is
+// undefined (ledger entry 9); here such a child is read as any other.
 func Parse(data []byte, datOnly bool) (File, error) {
 	if len(data) < HeaderSize {
 		return File{}, ErrInvalid
@@ -155,7 +151,7 @@ func Parse(data []byte, datOnly bool) (File, error) {
 	}
 	vsize := binary.LittleEndian.Uint16(data[0:])
 	psize := binary.LittleEndian.Uint16(data[2:])
-	if !datOnly && sum != checksum || vsize&3 != 0 || psize&3 != 0 || int16(psize) < 0 {
+	if !datOnly && sum != checksum || vsize&3 != 0 || psize&3 != 0 {
 		return File{}, ErrInvalid
 	}
 	at := HeaderSize + int(psize) + 1

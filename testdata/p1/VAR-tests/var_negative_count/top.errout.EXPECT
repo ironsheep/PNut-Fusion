@@ -1,0 +1,4 @@
+top.spin(2:10) : error : Too much variable space is declared
+Line:
+  long a[-1]
+Offending Item: -1

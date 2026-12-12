@@ -4,10 +4,13 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 )
 
 // exceptDir is the P1 corpus's error area.
@@ -70,12 +73,13 @@ func report(f *token.File) string {
 }
 
 // Each lexical error of the error area is found with the message, place, line
-// and item its golden shows.
+// and item its golden shows, or the expected file of a corrected run shows.
 func TestLexicalGoldens(t *testing.T) {
 	for _, name := range lexicalCases {
 		t.Run(name, func(t *testing.T) {
 			dir := filepath.Join(exceptDir, name)
-			want, err := os.ReadFile(filepath.Join(dir, "top.errout.GOLD"))
+			path, _ := p1corpus.Expected(filepath.Join(dir, "top.errout.GOLD"))
+			want, err := os.ReadFile(path)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -87,6 +91,64 @@ func TestLexicalGoldens(t *testing.T) {
 				t.Errorf("got:\n%s\nwant:\n%s", got, want)
 			}
 		})
+	}
+}
+
+// CON/numbers_lists has a decimal constant of 4294967296, which is refused as
+// past 32 bits (ledger entry 31): its listing run's expected stdout, after the
+// two lines a loud compile prints first, is the lexical error.
+func TestNumbersListsOverflow(t *testing.T) {
+	dir := "../../../testdata/p1/CON-tests/numbers_lists"
+	b, err := os.ReadFile(filepath.Join(dir, "top.loud.v.stdout"+p1corpus.ExpectSuffix))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, ok := strings.CutPrefix(string(b), "Compiling...\ntop.spin\n")
+	if !ok {
+		t.Fatalf("expected stdout does not open with the loud lines:\n%s", b)
+	}
+	f := lexCase(t, dir)
+	if f.Err == nil {
+		t.Fatalf("no lexical error; want:\n%s", want)
+	}
+	if got := report(f); got != want {
+		t.Errorf("got:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+// A file compiled as written that ends in the lead byte of a sequence of six
+// is read as the character the sequence spells with 0 for its missing bytes,
+// 0, which the font does not have: an unrecognized character at the lead
+// byte's place (ledger entry 35). OpenSpin reads the missing bytes past the
+// end of its buffer. CLI/enc_utf8_trunc is held to its expected file.
+func TestTruncatedSequenceAtEnd(t *testing.T) {
+	dir := "../../../testdata/p1/CLI-tests/enc_utf8_trunc"
+	src, err := os.ReadFile(filepath.Join(dir, "top.spin"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, err := os.ReadFile(filepath.Join(dir, "top.p.errout"+p1corpus.ExpectSuffix))
+	if err != nil {
+		t.Fatal(err)
+	}
+	text, ok := token.FromFile(src)
+	if !ok {
+		t.Fatal("the file is not read")
+	}
+	f := token.Lex("top.spin", text)
+	if f.Err == nil {
+		t.Fatalf("no lexical error; want:\n%s", want)
+	}
+	if got := report(f); got != string(want) {
+		t.Errorf("got:\n%q\nwant:\n%q", got, want)
+	}
+	// Every lead byte of a sequence of four or more spells a character above
+	// 16 bits from its own bits, so with its missing bytes 0 it is cut to 0.
+	for _, lead := range []string{"\xF0", "\xF7", "\xF8", "\xFB", "\xFC", "\xFD"} {
+		f := token.Lex("top.spin", token.FromUTF8("PUB go\n  return\n"+lead))
+		if f.Err == nil || f.Err.Msg != errtext.UnrecognizedChar || f.Err.Pos != (token.Pos{Line: 3, Col: 1}) {
+			t.Errorf("lead byte % X at the end: %+v", lead, f.Err)
+		}
 	}
 }
 

@@ -44,8 +44,10 @@ func TestParse(t *testing.T) {
 		{name: "the cache words", args: []string{"-C", "--cache-dir", "c", "--cache-clear", "--cache-verify", "--cache-dir=d", "top.spin"},
 			want:     with(func(c *Config) { c.Cache = Cache{On: true, Dir: "d", Clear: true, Verify: true} }),
 			observed: "OpenSpin has no cache: accepted by pnut-fusion only"},
-		{name: "-M of 2^32 is 0", args: []string{"-M4294967296", "top.spin"},
+		{name: "-M of 0", args: []string{"-M0", "top.spin"},
 			want: with(func(c *Config) { c.EepromSize = 0 }), observed: "compiled at size 0: Object exceeds runtime memory limit"},
+		{name: "-M of the largest size", args: []string{"-M16777216", "top.spin"},
+			want: with(func(c *Config) { c.EepromSize = MaxEepromSize }), observed: "accepted"},
 		{name: "a bare -p stays -p", args: []string{"-p", "top.spin"},
 			want: with(func(c *Config) { c.Preprocess = false }), observed: "the preprocessor is off"},
 
@@ -62,6 +64,12 @@ func TestParse(t *testing.T) {
 		{name: "-M above the largest size", args: []string{"-M16777217", "top.spin"}, usage: true, observed: "usage, exit 1"},
 		{name: "a negative -M", args: []string{"-quiet", "-M-5", "top.spin"}, usage: true, observed: "usage, exit 1"},
 		{name: "a -M too long for a long", args: []string{"-M99999999999999999999", "top.spin"}, usage: true, observed: "usage, exit 1"},
+		// OpenSpin keeps the low 32 bits of these, 0 and 5: a size past 32 bits
+		// is the usage text here (ledger entry 33).
+		{name: "-M of 2^32", args: []string{"-M4294967296", "top.spin"}, usage: true,
+			observed: "compiled at size 0: Object exceeds runtime memory limit"},
+		{name: "-M of 2^32 + 5", args: []string{"-M", "4294967301", "top.spin"}, usage: true,
+			observed: "compiled at size 5"},
 		{name: "--cache-dir at the end", args: []string{"top.spin", "--cache-dir"}, usage: true, observed: "pnut-fusion only"},
 		{name: "another double-dash word", args: []string{"--cache-dirx", "top.spin"}, usage: true, observed: "usage, exit 1"},
 	} {
@@ -119,20 +127,27 @@ func TestResolve(t *testing.T) {
 	}
 }
 
-// TestDefines reads the defines as the driver's second pass does: -D alone,
-// so a word another option took as its value is read again.
+// TestDefines reads the defines as the driver's second pass does, passing
+// over the value of each option that takes one, as Parse does: a word another
+// option took as its value is that option's, and not a define.
 func TestDefines(t *testing.T) {
-	got, err := Defines([]string{"-o", "-DX", "-DFOO", "-D", "BAR", "-I", "-Dlib", "top.spin"}, false)
-	want := []Define{{"X", "1"}, {"FOO", "1"}, {"BAR", "1"}, {"lib", "1"}}
+	got, err := Defines([]string{
+		"-o", "-DX", "-DFOO", "-D", "BAR", "-I", "-Dlib", "-L", "-DL", "-M", "-DM", "--cache-dir", "-DC", "-Dlast", "top.spin",
+	}, false)
+	want := []Define{{"FOO", "1"}, {"BAR", "1"}, {"last", "1"}}
 	if err != nil || !reflect.DeepEqual(got, want) {
 		t.Errorf("Defines = %v, %v; want %v", got, err, want)
 	}
 	if got, _ := Defines([]string{"-DFOO", "top.spin"}, true); !reflect.DeepEqual(got, []Define{{"FOO", ""}}) {
 		t.Errorf("under the alternative rules Defines = %v, want FOO with no value", got)
 	}
-	// OpenSpin, "top.spin -o -D": the first pass takes -D as the output; the
-	// second finds -D at the end with no value and prints the usage text.
-	if _, err := Defines([]string{"top.spin", "-o", "-D"}, false); !errors.Is(err, ErrUsage) {
+	// "top.spin -o -D": both passes take -D as the output. OpenSpin's second
+	// pass reads -D again, finds no value after it and prints the usage text
+	// (ledger entry 36).
+	if got, err := Defines([]string{"top.spin", "-o", "-D"}, false); err != nil || len(got) != 0 {
+		t.Errorf("-o -D: %v, %v; want no define", got, err)
+	}
+	if _, err := Defines([]string{"top.spin", "-D"}, false); !errors.Is(err, ErrUsage) {
 		t.Errorf("a -D with no value: %v, want the usage text", err)
 	}
 }

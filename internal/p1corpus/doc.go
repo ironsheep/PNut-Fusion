@@ -16,9 +16,9 @@
 // manifest declares as shared include data (by convention under _shared/)
 // are not cases. The manifest is an allow-list: every file in the directory
 // is named by it, except the MANIFEST itself, the .GOLD files a capture
-// writes beside a case's files, and hidden files, which are never inputs.
-// Generated inputs are named but not committed: the folder must not hold
-// them.
+// writes beside a case's files, the expected files beside them and their
+// provenance record (below), and hidden files, which are never inputs. Generated inputs are named but not
+// committed: the folder must not hold them.
 //
 // # Syntax
 //
@@ -32,8 +32,8 @@
 //	case <name>
 //		file <path>
 //		gen <path> <sha256> <generator> [<arg>...]
-//		run [dir=<folder>] [no-golden=<entry>] <top> [<option>...]
-//		run [dir=<folder>] [no-golden=<entry>] raw: [<arg>...]
+//		run [dir=<folder>] [no-golden=<entry>] [corrects=<entry>[,<entry>...]] <top> [<option>...]
+//		run [dir=<folder>] [no-golden=<entry>] [corrects=<entry>[,<entry>...]] raw: [<arg>...]
 //	shared <folder>
 //		file <path>
 //
@@ -60,6 +60,14 @@
 //     no golden" to name at least one case (ReadLedger, Manifest.Check); the
 //     set of such entries is the ledger's, and no code carries it. Such a run
 //     never gets a golden and is never compared with the reference.
+//   - corrects=<entry>,... marks a run whose reference output PNut-Fusion
+//     corrects, by the entries of the defect ledger named, each once. Load
+//     requires each entry to be in the ledger and of a class a run may
+//     correct (Ledger.Correctable), and a run that also carries no-golden=
+//     to name that entry among them. The run keeps its goldens, if it has
+//     any; its expected files say what PNut-Fusion's compiler must produce
+//     instead.
+//   - the attributes before the top or raw: may come in any order.
 //   - <top> is the file the compiler is given, relative to the working
 //     folder. Joined to dir= it must name a file or gen of the case.
 //   - each <option> is a neutral term (Term), passed in the order written.
@@ -76,6 +84,26 @@
 // shared declares a folder of include data, relative to the area directory,
 // and file names its files relative to that folder. Shared folders appear in
 // byte order, each once. A run reaches one through an include option.
+//
+// # Expected files
+//
+// A golden records what the reference compiler did, right or wrong. Where an
+// entry of the defect ledger says the reference is wrong, the run that shows
+// it carries corrects=, and beside its golden lies an expected file, named
+// like the golden with ExpectSuffix in place of .GOLD: what PNut-Fusion's
+// compiler must produce. An artifact the corrected run does not produce at
+// all is an empty file with AbsentSuffix in its place. The reference is still
+// held to the goldens; PNut-Fusion's compiler is held to the expected file
+// where one exists and to the golden elsewhere. A corrected run with no golden
+// has nothing to fall back on, so its expected files say how it ends.
+// An expected file is written from the ledger entry and its authority, never
+// from PNut-Fusion's own output, and the area's EXPECT-PROVENANCE.md
+// (ProvenanceName) records how each was derived.
+//
+// Manifest.VerifyExpected holds these files to the manifest, given the golden
+// names the harness's naming rule gives each run: an expected file that
+// stands for no golden of a corrected run fails, and so does a corrected run
+// with no expected file.
 //
 // # Options
 //
@@ -97,6 +125,7 @@
 //		gen big.bin 3f…(64 hex digits) fill-bytes 131073
 //		run top.spin quiet include=../_shared/children
 //		run no-golden=9 top.spin quiet unused
+//		run corrects=16 top.spin quiet eeprom-size=140000
 //		run raw: -q -o{out} top.spin
 //
 //	shared _shared/children

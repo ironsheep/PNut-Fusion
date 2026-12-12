@@ -1,0 +1,6 @@
+Compiling...
+top.spin
+top.spin(3:7) : error : Floating-point constant must be within +/- 3.4e+38
+Line:
+  h = 1e39
+Offending Item: 1e39

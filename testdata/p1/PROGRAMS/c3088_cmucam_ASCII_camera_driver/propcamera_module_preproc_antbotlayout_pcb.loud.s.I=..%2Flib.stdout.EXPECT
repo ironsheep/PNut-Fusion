@@ -1,0 +1,51 @@
+CON, PIN_Y0, 0
+CON, PIN_Y1, 1
+CON, PIN_Y2, 2
+CON, PIN_Y3, 3
+CON, PIN_Y4, 4
+CON, PIN_Y5, 5
+CON, PIN_Y6, 6
+CON, PIN_Y7, 7
+CON, PIN_SCL, 28
+CON, PIN_SDA, 29
+CON, PIN_RESET, -1
+CON, PIN_FODD, 8
+CON, PIN_HREF, 9
+CON, PIN_VSYNC, 10
+CON, PIN_PXLCLK, 11
+CON, COLS, 67
+CON, ROWS, 36
+CON, DELIMITER, 255
+CON, FINISH, 255
+CON, MINIMUM, 17
+CON, MAXIMUM, 240
+CON, ARRAYSIZE, 2412
+PUB, start, 0, 0
+PUB, stop, 1, 0
+PARAM, runonce, wait, 2, 0
+PUB, runonce, 2, 1
+PARAM, pxladdr, xoffs, 3, 0
+PARAM, pxladdr, yy, 3, 1
+PUB, pxladdr, 3, 2
+PARAM, pxl, xoffs, 4, 0
+PARAM, pxl, yy, 4, 1
+PUB, pxl, 4, 2
+PARAM, setpxl, whatto, 5, 0
+PARAM, setpxl, xoffs, 5, 1
+PARAM, setpxl, yy, 5, 2
+PUB, setpxl, 5, 3
+PARAM, ofs, xx, 6, 0
+PARAM, ofs, yy, 6, 1
+PUB, ofs, 6, 2
+PARAM, x, offs, 7, 0
+PUB, x, 7, 1
+PARAM, y, offs, 8, 0
+PUB, y, 8, 1
+PUB, frm, 9, 0
+PARAM, getmaxmin, wait, 10, 0
+PUB, getmaxmin, 10, 1
+PUB, pmax, 11, 0
+PUB, pmin, 12, 0
+PUB, pmaxofs, 13, 0
+PUB, pminofs, 14, 0
+PUB, pmed, 15, 0

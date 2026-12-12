@@ -1,0 +1,7 @@
+Compiling...
+top.spin
+|-C1.spin
+|-C2.spin
+|-C3.spin
+|-C4.spin
+top.spin : error : Object exceeds runtime memory limit by 11851 longs.

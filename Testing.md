@@ -26,7 +26,7 @@ On this Page:
 - [If you use the object cache](#if-you-use-the-object-cache) - one more check for `--cache` builds
 - [Send us your project](#send-us-your-project) - what to send us when you find a difference
 - [How the golden suites run](#how-the-golden-suites-run) - what `make regress` certifies, how our binary is told from a reference, and the suites that stay in process
-- [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, and the three targets that run it
+- [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, the expected files of corrected runs, and the three targets that run it
 - [Before a release is tagged](#before-a-release-is-tagged) - `make release-gate`
 - [Thank You!](#thank-you)
 
@@ -157,7 +157,7 @@ PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regressi
 
 ### What the corpus holds
 
-The corpus has 1386 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
+The corpus has 1388 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
 
 | Folder | What it holds |
 | --- | --- |
@@ -178,7 +178,7 @@ Every golden is the output of OpenSpin 1.00.81, the P1 compiler we follow. `test
 
 ### The manifest
 
-Each area folder has a `MANIFEST` that is the one place its cases and runs are written down. The harness, the capture tool, the generator and the coverage run all read it, and none keeps a list of its own. The manifest is an allow-list: every file in the folder must be named by it.
+Each area folder has a `MANIFEST` that is the one place its cases and runs are written down. The harness, the capture tool, the generator and the coverage run all read it, and none keeps a list of its own. The manifest is an allow-list: every file in the folder must be named by it, apart from the goldens and expected files beside a case's files and the area's `EXPECT-PROVENANCE.md`.
 
 ```text
 case top_in_subdir
@@ -191,7 +191,16 @@ case top_in_subdir
 - **Runs and their options.** A `run` names a top and its options in neutral terms (`quiet`, `listing`, `unused`, `include=<folder>` and so on), never OpenSpin's letters. The options are passed to the compiler in the order written, and the order matters: `eeprom` before `binary` is a different run from `binary` before `eeprom`. Several `include=` options are an ordered include list, handed to OpenSpin as `-I` options in the order written.
 - **Generated inputs.** A large input the repository can make is not committed. A `gen` line names the file, the sha256 it must have, and the generator (`internal/tools/p1gen`), and the harness makes it in its staging folder before the case's first compile.
 - **Raw runs.** A run written as `raw:` passes its arguments to OpenSpin as they are, for a case that tests OpenSpin's own option parsing. OpenSpin gets the arguments as written, and PNut-Fusion's binary gets them behind `--openspin`.
-- **Runs with no golden.** A run marked `no-golden=<n>` has a result that rests on undefined behaviour in OpenSpin, and `<n>` is its entry in the committed ledger of OpenSpin's defects, [testdata/p1/OPENSPIN-DEFECTS.md](testdata/p1/OPENSPIN-DEFECTS.md). The manifest check requires that entry to exist and its "Legs with no golden" column to name a case. The run never gets a golden and is never compared. The harness reports each such run by name.
+- **Runs with no golden.** A run marked `no-golden=<n>` has a result that rests on undefined behaviour in OpenSpin, and `<n>` is its entry in the committed ledger of OpenSpin's defects, [testdata/p1/OPENSPIN-DEFECTS.md](testdata/p1/OPENSPIN-DEFECTS.md). The manifest check requires that entry to exist and its "Legs with no golden" column to name a case. The run never gets a golden and is never compared with OpenSpin. The harness reports each such run by name, unless it also carries `corrects=` (below), when our binary is held to its expected files.
+- **Corrected runs.** A run marked `corrects=<n>[,<n>...]` is one where PNut-Fusion deliberately does not reproduce OpenSpin, because OpenSpin's output there is a defect recorded in the ledger. Each `<n>` must be an entry of class DEFECT, UB, NEW or implementation-defined. The option is not part of the run's identity, so a correction never renames a golden.
+
+### Expected files
+
+A corrected run keeps its goldens, OpenSpin's output, and gets expected files beside them. `<golden>.EXPECT` holds what PNut-Fusion must produce in place of `<golden>.GOLD`, and an empty `<golden>.EXPECT-ABSENT` says PNut-Fusion must not produce that artifact at all. An artifact with no expected file is held to its golden as usual, so a correction that changes only the listing has one expected file and keeps the binary and exit goldens.
+
+- **Who reads them.** Only `make regress` and `make regress-inproc`, when they judge PNut-Fusion's own compiler. A reference compiler (`make regress-p1-ref`) is always judged on the goldens and never reads an expected file, so the goldens stay proof of what OpenSpin does. When an expected file differs, the failure names the `.EXPECT` file, not the golden.
+- **Where they come from.** An expected file is never copied from PNut-Fusion's output. It is derived from the ledger entry and its authority, for example by running the pinned OpenSpin on a variant of the source that avoids the defect. Each area that has expected files has an `EXPECT-PROVENANCE.md` that records, for each file, its ledger entry, the method, the authority and how to derive it again.
+- **What fails the corpus check.** A run marked `corrects=` with no expected file; an expected file whose golden name belongs to no run of its case, or to a run that carries no `corrects=`; both an `.EXPECT` and an `.EXPECT-ABSENT` for one golden; an `.EXPECT-ABSENT` that is not empty; and a corrected run with no golden that has no `.EXPECT` saying how it ends.
 
 Every run is staged in a folder of its own, so one run never sees another's output. A test also keeps every committed path usable on case-insensitive and Windows file systems.
 

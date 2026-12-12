@@ -1,0 +1,4 @@
+top.spin(6:8) : error : Floating-point constant must be within +/- 3.4e+38
+Line:
+  long 3.5e38
+Offending Item: 3.5e38

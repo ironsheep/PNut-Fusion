@@ -19,13 +19,11 @@ import (
 
 // lineLeg is what the line-table leg of TestP2, or of TestP1, saw: the cases,
 // or runs, whose line table it checked, and, for each reason, those that did
-// not compile. Of those checked, wrapped names the P1 runs whose image's
-// tables are not the reference for the records of no line (p1TablesWrapped).
+// not compile.
 type lineLeg struct {
 	mu          sync.Mutex
 	checked     int
 	notCompiled map[string]int
-	wrapped     []string
 	spent       time.Duration
 }
 
@@ -34,14 +32,6 @@ func (l *lineLeg) spend(start time.Time) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	l.spent += time.Since(start)
-}
-
-// wrap names a run, already counted as checked, that was checked on its bytes
-// and lines only.
-func (l *lineLeg) wrap(name string) {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	l.wrapped = append(l.wrapped, name)
 }
 
 func (l *lineLeg) count(reason string) {
@@ -59,8 +49,6 @@ func (l *lineLeg) count(reason string) {
 
 // report is the leg's summary: what noun names, the cases or runs, checked, and
 // those that did not compile, by reason. It is empty when the leg did not run.
-// When some were checked on their bytes and lines only, the summary counts
-// them, and a list after it names each.
 func (l *lineLeg) report(target, noun string) string {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -74,28 +62,11 @@ func (l *lineLeg) report(target, noun string) string {
 		return ""
 	}
 	slices.Sort(reasons)
-	wrapped := ""
-	if n := len(l.wrapped); n > 0 {
-		have := "have"
-		if n == 1 {
-			have = "has"
-		}
-		wrapped = fmt.Sprintf("; %d of them %s wrapped 16-bit tables (ledger entry %d), checked on bytes and lines only",
-			n, have, wrappedTablesEntry)
-	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s line tables: %d of %d %s compiled, and each reassembled from its line records and again from its annotated listing%s; %d did not compile; %s:\n",
-		target, l.checked, total, noun, wrapped, total-l.checked, workSeconds(l.spent))
+	fmt.Fprintf(&b, "%s line tables: %d of %d %s compiled, and each reassembled from its line records and again from its annotated listing; %d did not compile; %s:\n",
+		target, l.checked, total, noun, total-l.checked, workSeconds(l.spent))
 	for _, r := range reasons {
 		fmt.Fprintf(&b, "  %4d %s\n", l.notCompiled[r], r)
-	}
-	if len(l.wrapped) > 0 {
-		fmt.Fprintf(&b, "%s line tables, checked on bytes and lines only, their tables wrapped (ledger entry %d):\n",
-			target, wrappedTablesEntry)
-		names := slices.Sorted(slices.Values(l.wrapped))
-		for _, name := range names {
-			fmt.Fprintf(&b, "  %s\n", name)
-		}
 	}
 	return b.String()
 }

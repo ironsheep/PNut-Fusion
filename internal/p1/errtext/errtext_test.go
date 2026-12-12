@@ -3,7 +3,9 @@ package errtext
 import "testing"
 
 // texts is every text in OpenSpin's order, each beside the string OpenSpin
-// d1991aa PropellerCompiler/ErrorStrings.cpp:15-132 holds at its index.
+// d1991aa PropellerCompiler/ErrorStrings.cpp:15-132 holds at its index, but
+// for the two limits OpenSpin's texts misstate: 256 cases where it says 64,
+// and 8192 local variables where it says 4096.
 var texts = []struct {
 	got  Error
 	want string
@@ -79,7 +81,7 @@ var texts = []struct {
 	{IntegerInFloat, "Integer not allowed in floating-point expression"},
 	{Internal, "Internal"},
 	{IntegerOperatorInFloat, "Integer operator not allowed in floating-point expression"},
-	{TooManyCases, "Limit of 64 cases exceeded"},
+	{TooManyCases, "Limit of 256 cases exceeded"},
 	{TooManyNestedBlocks, "Limit of 8 nested blocks exceeded"},
 	{TooManyObjects, "Limit of 32 unique objects exceeded"},
 	{TooManyDatFiles, "Limit of 32 unique DAT files exceeded"},
@@ -88,7 +90,7 @@ var texts = []struct {
 	{ListTooLarge, "List is too large"},
 	{TooManyDatSymbols, "Limit of 1,048,576 DAT symbols exceeded"},
 	{TooManyElseIfs, "Limit of 16 ELSEIFs exceeded"},
-	{TooManyLocals, "Limit of 4096 local variables exceeded"},
+	{TooManyLocals, "Limit of 8192 local variables exceeded"},
 	{TooManyParameters, "Limit of 15 parameters exceeded"},
 	{TooManySubroutines, "Limit of 256 subroutines + objects exceeded"},
 	{MemoryInstructionEffect, "Memory instructions cannot use WR/NR"},
@@ -141,6 +143,27 @@ func TestTexts(t *testing.T) {
 			t.Errorf("texts %d and %d are both %q", j, i, tc.got)
 		}
 		seen[tc.got] = i
+	}
+}
+
+// The texts PNut-Fusion adds: a negative stack, and an object over a limit
+// other than the default one, which the text names.
+func TestOwnTexts(t *testing.T) {
+	for _, tc := range []struct {
+		got  Error
+		want string
+	}{
+		{StackFreeNegative, "_STACK and _FREE must not be negative"},
+		{ObjectExceeds(0x20000), "Object exceeds 128k (before distilling)"},
+		{ObjectExceeds(131075), "Object exceeds 131075 bytes (before distilling)"},
+		{ObjectExceeds(262144), "Object exceeds 262144 bytes (before distilling)"},
+	} {
+		if string(tc.got) != tc.want {
+			t.Errorf("text %q, want %q", tc.got, tc.want)
+		}
+	}
+	if ObjectExceeds(0x20000) != ObjectTooBig {
+		t.Errorf("the default limit's text is not ObjectTooBig")
 	}
 }
 

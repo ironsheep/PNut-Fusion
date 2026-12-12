@@ -1,11 +1,13 @@
 package main
 
 import (
+	_ "embed"
 	"fmt"
 	"os"
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -71,30 +73,154 @@ type layout struct {
 	cases  []*caseFolder
 	byName map[string]*caseFolder
 	shared []*sharedFolder
-	marks  map[string]map[int]int // case top -> run index -> ledger entry of a no-golden leg (testdata/p1/OPENSPIN-DEFECTS.md)
+	marks  map[string]map[int]runMark // case top -> run index -> what its run line names of the ledger
 }
 
-// The tops whose OpenSpin result rests on undefined behaviour: every
-// run of a top in the case of one of these, or only its unused runs, names the
-// entry of the committed ledger (testdata/p1/OPENSPIN-DEFECTS.md) instead of
-// getting a golden. These are the runs the sanitizer build of OpenSpin flags.
-var noGoldenTops = []struct {
+// runMark is what a run line names of the committed ledger
+// (testdata/p1/OPENSPIN-DEFECTS.md): the entry of a leg with no golden, and
+// the entries whose corrected behaviour the run's expected files hold.
+type runMark struct {
+	noGolden int
+	corrects []int
+}
+
+// attributes writes the mark as a run line's attributes, no-golden= then
+// corrects=, separated by spaces; "" for a run that names no entry.
+func (m runMark) attributes() string {
+	var attrs []string
+	if m.noGolden != 0 {
+		attrs = append(attrs, fmt.Sprintf("no-golden=%d", m.noGolden))
+	}
+	if len(m.corrects) > 0 {
+		entries := make([]string, len(m.corrects))
+		for i, n := range m.corrects {
+			entries[i] = strconv.Itoa(n)
+		}
+		attrs = append(attrs, "corrects="+strings.Join(entries, ","))
+	}
+	return strings.Join(attrs, " ")
+}
+
+// markedTops are the tops whose runs name entries of the committed ledger
+// (testdata/p1/OPENSPIN-DEFECTS.md): every run of a top in the case of one of
+// these, or only its unused runs. A noGolden entry is a result that rests on
+// undefined behaviour, the runs the sanitizer build of OpenSpin flags, and
+// such a run gets no golden; a corrects list names the entries whose
+// corrected behaviour the run's expected files hold.
+var markedTops = []struct {
 	top        string
-	entry      int
+	noGolden   int
+	corrects   []int
 	unusedOnly bool
 	why        string
 }{
-	{"NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"NOSIC/antbot_nosic_networking.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"NOSIC/antbot_sebels.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"c3088 (cmucam) ASCII camera driver/propcamera_module_preproc_antbotlayout_pcb.spin", 27, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"RFID.Reader.Writer/RFID.Reader.Tester.spin", 4, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
-	{"USB and Bluetooth Host Stack/test-ft232-loopback.spin", 4, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
+	{"NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"NOSIC/antbot_nosic_networking.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"NOSIC/antbot_sebels.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"c3088 (cmucam) ASCII camera driver/propcamera_module_preproc_antbotlayout_pcb.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"RFID.Reader.Writer/RFID.Reader.Tester.spin", 4, nil, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
+	{"USB and Bluetooth Host Stack/test-ft232-loopback.spin", 4, nil, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
+	{"WALTR - S2 - Logo - Bluetooth - Pen Lifter/WALTR_r01.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"JET Engine Tile & Sprite driver/JETENGN1/JET_v01.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"JET Engine Tile & Sprite driver/JETENGN2/JET_v02.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"Continuous Rotation Servo Position Reader v1.0/Continuous Rotation Servo Position Reader v1.0.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"LR3DriverDemo (1)/LR3DriverDemo_1.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"LR3_DriverDemo (1)/LR3DriverDemo_1_1.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
+}
+
+// exitCorrected is the ledger entry of the report runs' exit code: OpenSpin's
+// -t and -s exit 1 on a program that compiles, and PNut-Fusion's exit 0. A
+// top whose default compile writes an image has its tree and symbols runs
+// name it, and their expected exit files hold 0.
+const exitCorrected = 2
+
+// exitCorrectedModes returns the indices in programModes of the runs whose
+// exit code the entry exitCorrected corrects: the tree and the symbols runs.
+func exitCorrectedModes() []int {
+	var modes []int
+	for i, mode := range programModes {
+		if slices.Contains(mode, p1corpus.Tree) || slices.Contains(mode, p1corpus.Symbols) {
+			modes = append(modes, i)
+		}
+	}
+	return modes
+}
+
+// markExitRuns adds the entry exitCorrected to the tree and symbols runs of
+// each top whose default compile, run as the tree holds it, wrote an image:
+// the same compile the top's binary golden is captured from.
+func (l *layout) markExitRuns(cases []*candidate) {
+	for _, c := range cases {
+		if c.inTree[0].image == nil {
+			continue
+		}
+		if l.marks[c.top] == nil {
+			l.marks[c.top] = map[int]runMark{}
+		}
+		for _, i := range exitCorrectedModes() {
+			l.marks[c.top][i] = l.marks[c.top][i].withEntries([]int{exitCorrected})
+		}
+	}
+}
+
+// docCorrectionsText lists the tops whose documentation run names entries of
+// the ledger, by case folder and top (doc_corrections.txt).
+//
+//go:embed doc_corrections.txt
+var docCorrectionsText string
+
+// parseDocCorrections reads the list of doc_corrections.txt: a line per top,
+// "<case folder>/<top>", a tab, and the entries, comma separated; blank lines
+// and lines that start with "#" are skipped. It returns the entries by case
+// folder and top.
+func parseDocCorrections(text string) (map[string][]int, error) {
+	marks := map[string][]int{}
+	for n, line := range strings.Split(text, "\n") {
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		top, list, ok := strings.Cut(line, "\t")
+		if !ok || top == "" || list == "" {
+			return nil, fmt.Errorf("doc_corrections.txt line %d: want a top, a tab and the entries", n+1)
+		}
+		if _, dup := marks[top]; dup {
+			return nil, fmt.Errorf("doc_corrections.txt line %d: %s is listed twice", n+1, top)
+		}
+		var entries []int
+		for _, e := range strings.Split(list, ",") {
+			v, err := strconv.Atoi(e)
+			if err != nil || v <= 0 {
+				return nil, fmt.Errorf("doc_corrections.txt line %d: %q is not a ledger entry", n+1, e)
+			}
+			entries = append(entries, v)
+		}
+		marks[top] = entries
+	}
+	return marks, nil
+}
+
+// docModeIndex returns the index in programModes of the documentation run.
+func docModeIndex() int {
+	for i, mode := range programModes {
+		if slices.Contains(mode, p1corpus.Doc) {
+			return i
+		}
+	}
+	panic("no documentation mode among the program runs")
+}
+
+// withEntries returns m with the entries added to the ones it corrects, in
+// ascending order, each once.
+func (m runMark) withEntries(entries []int) runMark {
+	all := slices.Concat(m.corrects, entries)
+	slices.Sort(all)
+	m.corrects = slices.Compact(all)
+	return m
 }
 
 // plan lays the cases out as PROGRAMS/ will hold them.
 func (p *pipeline) plan() (*layout, error) {
-	l := &layout{byName: map[string]*caseFolder{}, marks: map[string]map[int]int{}}
+	l := &layout{byName: map[string]*caseFolder{}, marks: map[string]map[int]runMark{}}
 	folded := map[string]string{} // case-folded name -> name, for collisions
 	byDir := map[string]*caseFolder{}
 	for _, c := range p.cases {
@@ -138,20 +264,51 @@ func (p *pipeline) plan() (*layout, error) {
 		}
 	}
 	for _, c := range p.cases {
-		for _, ng := range noGoldenTops {
-			if !contains(p.groupOf[c.top], ng.top) {
+		for _, mt := range markedTops {
+			if !contains(p.groupOf[c.top], mt.top) {
 				continue
 			}
-			l.marks[c.top] = map[int]int{}
+			l.marks[c.top] = map[int]runMark{}
 			for i := range programModes {
-				if !ng.unusedOnly || unusedMode(i) {
-					l.marks[c.top][i] = ng.entry
+				if !mt.unusedOnly || unusedMode(i) {
+					l.marks[c.top][i] = runMark{noGolden: mt.noGolden, corrects: mt.corrects}
 				}
 			}
-			p.logf("no-golden=%d on %s (%s)", ng.entry, c.top, ng.why)
+			p.logf("%s on %s (%s)", runMark{noGolden: mt.noGolden, corrects: mt.corrects}.attributes(), c.top, mt.why)
 		}
 	}
+	l.markExitRuns(p.cases)
+	if err := l.markDocRuns(p.cases, byDir); err != nil {
+		return nil, err
+	}
 	return l, nil
+}
+
+// markDocRuns adds the entries of doc_corrections.txt to the documentation
+// run of each top it lists, beside any entries the run names already. A
+// listed top the import does not make is an error.
+func (l *layout) markDocRuns(cases []*candidate, byDir map[string]*caseFolder) error {
+	want, err := parseDocCorrections(docCorrectionsText)
+	if err != nil {
+		return err
+	}
+	doc := docModeIndex()
+	for _, c := range cases {
+		key := byDir[path.Dir(c.top)].name + "/" + path.Base(c.top)
+		entries, ok := want[key]
+		if !ok {
+			continue
+		}
+		delete(want, key)
+		if l.marks[c.top] == nil {
+			l.marks[c.top] = map[int]runMark{}
+		}
+		l.marks[c.top][doc] = l.marks[c.top][doc].withEntries(entries)
+	}
+	if len(want) > 0 {
+		return fmt.Errorf("doc_corrections.txt lists tops the import does not make: %s", strings.Join(sortedKeys(want), ", "))
+	}
+	return nil
 }
 
 // uniqueName returns name, or name with the first free suffix _2, _3, ...
@@ -283,8 +440,8 @@ func (l *layout) manifest(source string) string {
 		for _, c := range cf.tops {
 			for i, run := range programRuns(path.Base(c.top), c.includes()) {
 				b.WriteString("\trun ")
-				if e := l.marks[c.top][i]; e != 0 {
-					fmt.Fprintf(&b, "no-golden=%d ", e)
+				if attrs := l.marks[c.top][i].attributes(); attrs != "" {
+					b.WriteString(attrs + " ")
 				}
 				b.WriteString(quoteToken(run.Top))
 				for _, o := range run.Options {

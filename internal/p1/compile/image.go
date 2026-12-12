@@ -45,11 +45,16 @@ func (m *Image) Reserve(n int) error {
 // put writes the byte c after the last.
 func (m *Image) put(c byte) error {
 	if len(m.b) >= m.limit {
-		return errtext.ObjectTooBig
+		return m.tooBig()
 	}
 	m.b = append(m.b, c)
 	return nil
 }
+
+// tooBig is the error of an image that outgrows its limit, which it names
+// when the limit is not the default; OpenSpin's text says 128k whatever the
+// limit (ledger entry 16).
+func (m *Image) tooBig() errtext.Error { return errtext.ObjectExceeds(m.limit) }
 
 // putLong writes the long v after the last byte, low byte first.
 func (m *Image) putLong(v uint32) error {

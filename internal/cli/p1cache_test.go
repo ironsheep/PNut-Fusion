@@ -106,19 +106,23 @@ func TestP1ReportsFromAWarmCacheAreTheColdOnes(t *testing.T) {
 }
 
 // Under --openspin, -t and -f are served from the cache: a warm build prints
-// the tree's golden, and writes no entry, as every object below the top is
-// served.
+// the tree's golden, or the file list a build without the cache prints, exits
+// 0, and writes no entry, as every object below the top is served.
 func TestOpenSpinTreeAndFilesFromAWarmCache(t *testing.T) {
 	dir, cacheDir := stageFemto(t)
 	if r := testkit.Run(dir, "--openspin", "-C", "--cache-dir", cacheDir, "FemtoBasic.spin"); r.Code != 0 {
 		t.Fatalf("filling the cache: exit %d\n%s", r.Code, output(r))
 	}
 	tree := string(readFile(t, testkit.Corpus(t, "p1/PROGRAMS/FemtoBasic"), "FemtoBasic.loud.t.stdout.GOLD"))
-	for _, c := range []struct{ option, want string }{{"-t", tree}, {"-f", ""}} {
+	files := testkit.Run(dir, "--openspin", "-f", "FemtoBasic.spin")
+	if files.Code != 0 || !strings.HasPrefix(files.Stdout, "FemtoBasic.spin\n") {
+		t.Fatalf("-f without the cache: exit %d\n%s", files.Code, output(files))
+	}
+	for _, c := range []struct{ option, want string }{{"-t", tree}, {"-f", files.Stdout}} {
 		then := ageEntries(t, cacheDir)
 		r := testkit.Run(dir, "--openspin", "-C", "--cache-dir", cacheDir, c.option, "FemtoBasic.spin")
-		if r.Code != 1 || r.Stdout != c.want {
-			t.Errorf("%s: exit %d, stdout\n%s\nwant exit 1 and\n%s", c.option, r.Code, r.Stdout, c.want)
+		if r.Code != 0 || r.Stdout != c.want {
+			t.Errorf("%s: exit %d, stdout\n%s\nwant exit 0 and\n%s", c.option, r.Code, r.Stdout, c.want)
 		}
 		if names, _ := written(t, cacheDir, then); len(names) != 0 {
 			t.Errorf("%s: the warm build wrote %v; every object below the top should be served", c.option, names)
@@ -284,7 +288,7 @@ func TestP1CacheVerify(t *testing.T) {
 	}
 	r = testkit.Run(dir, "--openspin", "--cache-verify", "--cache-dir", cacheDir, "-t", "FemtoBasic.spin")
 	tree := string(readFile(t, testkit.Corpus(t, "p1/PROGRAMS/FemtoBasic"), "FemtoBasic.loud.t.stdout.GOLD"))
-	if r.Code != 1 || r.Stdout != tree {
+	if r.Code != 0 || r.Stdout != tree {
 		t.Errorf("--openspin -t: exit %d\n%s", r.Code, output(r))
 	}
 }

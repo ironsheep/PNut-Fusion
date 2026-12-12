@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Invalid object file bad.OBJ
+Line:
+  b : "bad"
+Offending Item: "bad"

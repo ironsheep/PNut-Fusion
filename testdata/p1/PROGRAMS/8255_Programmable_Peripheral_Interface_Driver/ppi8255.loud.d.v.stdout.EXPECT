@@ -1,0 +1,265 @@
+Compiling...
+ppi8255.spin
+Done.
+Program size is 372 bytes
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: CWMODESET
+TYPE: 43   VALUE: 00000060 (00000000)   NAME: CWMODEA
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: CWDIRA
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: CWDIRUPPERC
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: CWMODEB
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CWDIRB
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CWDIRLOWERC
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: BUSOUTPUT
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: BUSINPUT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: PORTA
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: PORTB
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: PORTC
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: CONTROL
+TYPE: 53   VALUE: 00000901 (00000004)   NAME: SETPINS
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: RESET
+TYPE: 53   VALUE: 00000303 (00000004)   NAME: SETMODE
+TYPE: 53   VALUE: 00000304 (00000004)   NAME: SETDIR
+TYPE: 53   VALUE: 00000305 (00000004)   NAME: SETBITC
+TYPE: 53   VALUE: 00000306 (00000004)   NAME: WRITE
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: READ
+TYPE: 53   VALUE: 00000208 (00000005)   NAME: CHANGEMODE
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: BUSA0
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: BUSA1
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: BUSRD
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: BUSWR
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: BUSRESET
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: BUSD0
+TYPE: 45   VALUE: 00000006 (00000000)   NAME: BUSD7
+TYPE: 45   VALUE: 00000007 (00000000)   NAME: BUSCSLSB
+TYPE: 45   VALUE: 00000008 (00000000)   NAME: BUSCSMSB
+TYPE: 45   VALUE: 00000009 (00000000)   NAME: CONTROLWORDS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PBUSA0
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PBUSA1
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PBUSRD
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: PBUSWR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PBUSRESET
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: PBUSD0
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: PBUSD7
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: PBUSCSLSB
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: PBUSCSMSB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CSADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PORTADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODENUM
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MAGIC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CSADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PORTADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MAGIC
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: MASK
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CSADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BITPOS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CSADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PORTADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CSADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PORTADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CSADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MODE
+
+Distilled longs: 0
+
+OBJ bytes: 570
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 1C 00 64 01 64 01 09 00 24 00 00 00 77 00 00 00   ..d.d...$...w...
+0010- 8A 00 04 00 B6 00 08 00 F1 00 00 00 FD 00 00 00   ................
+0020- 2B 01 00 00 52 01 00 00 64 89 00 68 89 01 6C 89   +...R...d..h..l.
+0030- 02 70 89 03 74 89 04 78 89 05 7C 89 06 CC 20 89   .p..t..x..|... .
+0040- 07 CC 24 89 08 88 05 88 06 3E D6 18 88 01 88 00   ..$......>......
+0050- 3E D6 1C 88 02 3D D6 1C 88 03 3D D6 1C 88 04 3D   >....=....=....=
+0060- D6 1C 88 08 88 07 3E D6 1C 88 02 3D D4 1C 88 03   ......>....=....
+0070- 3D D4 1C 88 08 88 07 3E D4 1C 32 88 04 3D D4 1C   =......>..2..=..
+0080- 3F 91 3A 0F 42 40 EC 23 88 04 3D D4 18 32 64 98   ?.:.B@.#..=..2d.
+0090- 09 71 38 B0 68 35 0D 04 36 0D 0D 0C 38 60 E7 72   .q8.h5..6...8`.r
+00A0- 48 6C 38 05 E3 72 4A 0C 37 01 E7 72 48 6C 37 00   Hl8..rJ.7..rHl7.
+00B0- E3 72 4A 0C 01 64 70 05 08 32 64 98 09 71 38 DD   .rJ..dp..2d..q8.
+00C0- 68 35 0D 0E 36 0D 0F 37 00 0D 0F 37 00 36 EC 0D   h5..6..7...7.6..
+00D0- 0C 0C 37 03 75 0C 37 00 75 0C 36 75 0C 37 02 75   ..7.u.7.u.6u.7.u
+00E0- 0C 6C 35 FC 0A 06 74 E7 72 48 04 03 74 72 4A 01   .l5...t.rH..trJ.
+00F0- 64 70 05 08 32 01 64 37 21 68 36 E3 6C EA 05 06   dp..2.d7!h6.l...
+0100- 32 68 88 01 88 00 3E B4 64 88 08 88 07 3E B4 88   2h....>.d....>..
+0110- 03 3D D4 18 88 06 88 05 3E D6 1C 6C 88 06 88 05   .=......>..l....
+0120- 3E B4 88 03 3D D4 1C 88 05 88 06 3E D6 18 32 68   >...=......>..2h
+0130- 88 01 88 00 3E B4 64 88 08 88 07 3E B4 88 06 88   ....>.d....>....
+0140- 05 3E D6 18 88 02 3D D4 18 88 06 88 05 3E 92 61   .>....=......>.a
+0150- 88 02 3D D4 1C 32 37 06 6A 4A 68 64 99 09 01 64   ..=..27.jJhd...d
+0160- 37 21 68 05 06 32 00 00 3E 43 57 4D 4F 44 45 53   7!h..2..>CWMODES
+0170- 45 54 10 80 00 00 00 43 57 4D 4F 44 45 41 10 60   ET.....CWMODEA.`
+0180- 00 00 00 43 57 44 49 52 41 10 10 00 00 00 43 57   ...CWDIRA.....CW
+0190- 44 49 52 55 50 50 45 52 43 10 08 00 00 00 43 57   DIRUPPERC.....CW
+01A0- 4D 4F 44 45 42 10 04 00 00 00 43 57 44 49 52 42   MODEB.....CWDIRB
+01B0- 10 02 00 00 00 43 57 44 49 52 4C 4F 57 45 52 43   .....CWDIRLOWERC
+01C0- 10 01 00 00 00 42 55 53 4F 55 54 50 55 54 10 00   .....BUSOUTPUT..
+01D0- 00 00 00 42 55 53 49 4E 50 55 54 10 01 00 00 00   ...BUSINPUT.....
+01E0- 50 4F 52 54 41 10 00 00 00 00 50 4F 52 54 42 10   PORTA.....PORTB.
+01F0- 01 00 00 00 50 4F 52 54 43 10 02 00 00 00 43 4F   ....PORTC.....CO
+0200- 4E 54 52 4F 4C 10 03 00 00 00 53 45 54 50 49 4E   NTROL.....SETPIN
+0210- 53 09 52 45 53 45 54 00 53 45 54 4D 4F 44 45 03   S.RESET.SETMODE.
+0220- 53 45 54 44 49 52 03 53 45 54 42 49 54 43 03 57   SETDIR.SETBITC.W
+0230- 52 49 54 45 03 52 45 41 44 02                     RITE.READ.
+ 8255 Programmable Peripheral Interface Driver - version 1.0
+
+ Written 2006 by Dennis Ferron
+ For questions or comments email me at:  System.Windows.CodeSlinger@gmail.com
+
+ This object is designed to operate the 8255 ports in Mode 0 only.  It
+ is possible to use this object to set other modes, and they may work just
+ fine, but only Mode 0 is tested and supported.
+
+ This object allows you to connect as many 8255 chips as you wish together
+ on a shared bus.  They can share a bus because only 1 chip is selected at a time.
+
+ There are two ways you can set up the chip select circuit:  with an address
+ decoder, or without an address decoder.  In both cases, BusCsMsb through BusCsLsb
+ indicates a range of pins, which may total 2 to 4 pins depending on your needs.
+ (Your choice.)
+
+ With an address decoder, you would
+ connect the BusCsMsb through BusCsLsb pins to the address lines of a demux
+ chip such as the 74154.  Connect the outputs of the 74154 to the CS lines
+ of each 8255.  Then the address written to the BusCsMsb to BusCsLsb lines
+ will cause the demux to select the correct 8255 chip.  The number of pins
+ used for addressing (BusCsMsb to BusCsLsb) can be anything from 1 to 4, so
+ you can have up to 16 different 8255 chips on the bus.
+
+ To use the 8255 object without an address decoder, simply connect the CS
+ pins of the 8255's directly to the BusCsMsb to BusCsLsb pins of the Propeller.
+ Then for your CS "addresses" you would use bit masks which select only
+ one of the 8255's at a time.  For instance, if you have 3 8255 chips, then
+ your addresses would be %110, %101, and %011.  (Addresses like %001 or %000
+ would not be valid for reads because they select more than one chip at a
+ time and would cause bus contention.  These addresses could be used to write identical
+ data to multiple chips at once.  Each 0 bit enables a chip select line.)
+ Using this method, you can have 1 to 4 8255's.
+
+ --------------------------------------------------------------------------------
+
+  Example Circuit without address decoding: 
+
+ Ÿ
+ ‘ Propeller ‘     Data bus        Ÿ    Ÿ    Ÿ
+ ‘  BusD0..D7‘»‘      ‘»‘      ‘»‘      ‘
+ ‘           ‘    Control bus      ‘ 8255 ‘    ‘ 8255 ‘    ‘ 8255 ‘
+ ‘ BusRd, Wr,‘»‘      ‘»‘      ‘»‘      ‘
+ ‘ BusA0, A1,‘                     œ    œ    œ
+ ‘     Reset ‘                          CS          CS          CS
+ ‘           ‘          CsAddr = %110 ‘           ‘           ‘
+ ‘ BusCsLsb  ‘œ    = %101 ‘           ‘
+ ‘   ...     ‘œ    = %011 ‘
+ ‘ BusCsMsb  ‘œ
+ œ
+
+ (Note that the parallel lines indicate shared data and control buses;
+    it does NOT mean that the 8255's are daisy chained on the previous chip's ports.)
+
+  For my test setup, I used these pin configurations:
+
+      BusD0 = pin 0           BusA0 = pin 16
+      BusD7 = pin 7           BusA1 = pin 17
+      BusRd = pin 18          BusCsLsb = pin 21
+      BusWr = pin 19          BusCsMsb = pin 23
+      BusReset = pin 20       
+
+ ---------------------------------------------------------------------------------------
+
+  Example Circuit with address decoding: 
+
+ Ÿ
+ ‘ Propeller ‘     Data bus              Ÿ    Ÿ    Ÿ    Ÿ
+ ‘  BusD0..D7‘»‘      ‘»‘      ‘»‘      ‘»‘      ‘
+ ‘           ‘    Control bus            ‘ 8255 ‘    ‘ 8255 ‘    ‘ 8255 ‘    ‘ 8255 ‘ 
+ ‘ BusRd, Wr,‘»‘      ‘»‘      ‘»‘      ‘»‘      ‘
+ ‘ BusA0, A1,‘                           œ    œ    œ    œ
+ ‘     Reset ‘                                CS          CS          CS          CS
+ ‘           ‘     Ÿ  CsAddr = %00  ‘           ‘           ‘           ‘
+ ‘ BusCsLsb  ‘»‘ 74154 ‘œ     = %01 ‘           ‘           ‘
+ ‘ BusCsMsb  ‘»‘   or  ‘œ     = %10 ‘           ‘
+ ‘           ‘     ‘similar‘œ      =%11 ‘
+ œ     ‘       ‘œ
+                   œ
+
+ (Note that the parallel lines indicate shared data and control buses;
+    it does NOT mean that the 8255's are daisy chained on the previous chip's ports.)
+ ---------------------------------------------------------------------------------------
+
+
+Object "ppi8255" Interface:
+
+PUB  SetPins(pBusA0, pBusA1, pBusRd, pBusWr, pBusReset, pBusD0, pBusD7, pBusCsLsb, pBusCsMsb)
+PUB  Reset
+PUB  SetMode(CsAddr, PortAddr, ModeNum)
+PUB  SetDir(CsAddr, PortAddr, Dir)
+PUB  SetBitC(CsAddr, BitPos, Value)
+PUB  Write(CsAddr, PortAddr, Data)
+PUB  Read(CsAddr, PortAddr) : Data
+
+Program:  89 Longs
+Variable: 7 Longs
+
+_____________________________________________________________________________________________
+PUB  SetPins(pBusA0, pBusA1, pBusRd, pBusWr, pBusReset, pBusD0, pBusD7, pBusCsLsb, pBusCsMsb)
+
+ Indicate which Propeller pins the 8255 interface bus is on.
+
+__________
+PUB  Reset
+
+ Resets all of the 8255's connected to the propeller.
+
+_______________________________________
+PUB  SetMode(CsAddr, PortAddr, ModeNum)
+
+ Use to set the mode of an 8255 port.
+    CsAddr:                 the chip select address to use.
+    PortAddr:               0 = PortA, 1 = PortB
+    ModeNum:                0 or 1 for PortB; 0, 1, or 2 for PortA
+                            (Modes other than 0 not tested.)   
+
+__________________________________
+PUB  SetDir(CsAddr, PortAddr, Dir)
+
+ Use to set the direction of an 8255 port.
+    CsAddr:                 the chip select address to use
+    PortAddr:               0 = PortA, 1 = PortB, 2 = PortC (lower),
+                            3 = PortC (upper)
+    Dir:                    0 = Output, 1 = Input
+                            (Yes, it is opposite of DirA behavior.)     
+
+___________________________________
+PUB  SetBitC(CsAddr, BitPos, Value)
+
+ Use to set a single bit in port C.  Useful for bit-banging
+ control lines on PortC so you can change one bit without
+ glitching the others as could happen if you wrote 8 bits.
+    CsAddr:                 The chip select address to use
+    BitPos:                 0 to 7, indicates which bit of port C to change
+    Value:                  0 = clear the bit, 1 = set the bit
+
+__________________________________
+PUB  Write(CsAddr, PortAddr, Data)
+
+ Use to write to a port in an 8255.  Has no effect if the
+ direction of the port is not set to output (use SetDir).
+    CsAddr:                 the chip select address to use
+    PortAddr:               0 = PortA, 1 = PortB, 2 = PortC,
+                            3 = Control (for internal use only).
+    Data:                   The data byte to write.                   
+
+__________________________________
+PUB  Read(CsAddr, PortAddr) : Data
+
+ Use to read a port from an 8255.  Behavior undefined
+ if the port is not set to an input (use SetDir).
+    CsAddr:                 the chip select address to use
+    PortAddr:               0 = PortA, 1 = PortB, 2 = PortC
+                            3 = Control (reads strange values, do not use)
+    returns:                the data byte from the given port.                    

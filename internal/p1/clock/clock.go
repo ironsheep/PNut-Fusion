@@ -89,23 +89,26 @@ func integer(syms Symbols, name string, notInteger errtext.Error) (value int32, 
 
 // stack is the room for the stack: the 16 longs of the default, or _STACK in
 // their place, with _FREE added. The sum may be 0x2000 longs, and no more,
-// though the message says "under 8k". It may be negative.
+// though the message says "under 8k". Neither may be negative; OpenSpin takes
+// a negative sum as a size of over 4 GB, and reports a shortfall of memory no
+// program has (ledger entry 13).
 func stack(syms Symbols) (int32, errtext.Error) {
+	stack, haveStack, err := integer(syms, "_STACK", errtext.StackFreeNotInteger)
+	if err != "" {
+		return 0, err
+	}
+	free, _, err := integer(syms, "_FREE", errtext.StackFreeNotInteger)
+	if err != "" {
+		return 0, err
+	}
+	if stack < 0 || free < 0 {
+		return 0, errtext.StackFreeNegative
+	}
 	required := int32(defaultStack)
-	v, found, err := integer(syms, "_STACK", errtext.StackFreeNotInteger)
-	if err != "" {
-		return 0, err
+	if haveStack {
+		required = stack
 	}
-	if found {
-		required = v
-	}
-	v, found, err = integer(syms, "_FREE", errtext.StackFreeNotInteger)
-	if err != "" {
-		return 0, err
-	}
-	if found {
-		required += v
-	}
+	required += free
 	if required > maxStack {
 		return 0, errtext.StackFreeTooBig
 	}

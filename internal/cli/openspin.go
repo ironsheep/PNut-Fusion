@@ -79,18 +79,22 @@ func runOpenSpin(args []string, env Env) int {
 // once its command line is read (OpenSpin d1991aa openspin.cpp:426-473,
 // CompileSpin.cpp:599-741): every line on stdout but the preprocessor's
 // messages, which go to stderr. It returns the exit code: 0 for an image
-// written or not, 1 for an error, and OpenSpin's own code for too many files.
-// -t, -f and -s compile the program and write no image, so they exit 1, and -f
-// lists no files. -s prints the top object's symbols after the compile; -v,
+// written, or for a compile of -t, -f or -s that succeeds, 1 for an error or
+// an image that cannot be written, and OpenSpin's own code for too many files.
+// -t, -f and -s compile the program and write no image. -f then lists the
+// files the compile read (fileList). OpenSpin exits 1 from all three, and -f
+// lists nothing, since the driver takes the missing image for a failed compile
+// (ledger entry 2). -s prints the top object's symbols after the compile; -v,
 // when the run is not quiet, prints the top object's listing after them, and -d
 // with it the documentation, none of which a compile of DAT blocks alone has.
 //
 // -u compiles the program twice, the second time without the methods and
 // objects the first shows to be unused (package unused), and prints what it
 // left out between "Done." and the program's size. The first compile says
-// nothing of its walk; its preprocessor messages are printed with the
-// second's. -t, -f and -s with -u compile once, for no image, without the
-// size check and without a tree of the walk.
+// nothing of its walk, and the preprocessor's messages are printed once.
+// -t, -f and -s with -u compile once, for no image, without the size check;
+// -t prints the tree of that compile's walk, as it does without -u, where
+// OpenSpin prints the top file alone (ledger entry 38).
 //
 // The object cache options work as on the unified command line, but for the
 // modes that ask for another compile than a plain one (openSpinCacheMode); -v
@@ -185,7 +189,7 @@ func buildOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workD
 		pc.Cache = &program.CacheOptions{Store: store, Version: env.Version, Now: nowOf(env), NoServe: !mode.reads()}
 	}
 	noImage := cfg.Tree || cfg.FileList || cfg.Symbols
-	if (!cfg.Quiet || cfg.Tree) && (!cfg.Unused || !noImage) {
+	if !cfg.Quiet || cfg.Tree {
 		pc.Reached = func(level int, file string) { out(treeLine(level, file)) }
 	}
 	var (
@@ -253,10 +257,49 @@ func buildOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workD
 		}
 	}
 	if noImage {
+		if cfg.FileList {
+			out(fileList(res.Opened, workDir))
+		}
+		return 0
+	}
+	if err := writeImage(workDir, cfg.Output, image); err != nil {
+		out(msgUnwritable(cfg.Input, cfg.Output))
 		return 1
 	}
-	writeImage(workDir, cfg.Output, image)
 	return 0
+}
+
+// fileList is what -f prints of a compile that opened the files opened, in
+// the folder workDir: each file once, in the order first opened, a line each,
+// as OpenSpin's driver would list them (OpenSpin d1991aa openspin.cpp:446-464).
+// The driver records a file found by its name as given by its real path, so a
+// path in workDir is written relative to it, as the program's files are
+// named: the list names the same files wherever the program's folder is. A
+// file found in a folder of the search is named by that folder and its name,
+// and one not found by its name, as OpenSpin records them.
+func fileList(opened []string, workDir string) string {
+	base := source.RealPath(workDir)
+	var b strings.Builder
+	seen := map[string]bool{}
+	for _, p := range opened {
+		if seen[p] {
+			continue
+		}
+		seen[p] = true
+		if filepath.IsAbs(p) {
+			if rel, err := filepath.Rel(base, p); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+				p = filepath.ToSlash(rel)
+			}
+		}
+		b.WriteString(p + "\n")
+	}
+	return b.String()
+}
+
+// msgUnwritable is the line of a compile of top whose image cannot be written
+// to the file output, in the form of OpenSpin's errors about a whole file.
+func msgUnwritable(top, output string) string {
+	return top + " : error : Unable to write output file " + output + "\n"
 }
 
 // nowOf is the time env's clock reports, or the zero time when it has none.

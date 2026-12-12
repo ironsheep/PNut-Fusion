@@ -24,11 +24,6 @@ type Options struct {
 	// file's name, as the command line gives it, up to its first ".spin". It is
 	// the same for every object of the compile.
 	Title string
-	// DocArray is the array the documentation of each object is written into,
-	// listing.Limit bytes long, which every object of the compile shares: the
-	// documentation of an object is written from the array's start, over what
-	// the objects before it wrote. Nil gives each object an array of its own.
-	DocArray []byte
 }
 
 // Object is one object being compiled. Its stages run in OpenSpin's order
@@ -147,6 +142,9 @@ type Object struct {
 	// dropped are the interfaces of the children the object takes as their
 	// interface only, in the order of their OBJ lines.
 	dropped []objfile.Interface
+	// objFileAt is where each of ObjFiles is first named: the bytes of the
+	// quoted name on its OBJ line, which an error about the file blames.
+	objFileAt []span
 	// children are the files of the children AdoptChildren read, in the order
 	// of ObjFiles.
 	children []objfile.File

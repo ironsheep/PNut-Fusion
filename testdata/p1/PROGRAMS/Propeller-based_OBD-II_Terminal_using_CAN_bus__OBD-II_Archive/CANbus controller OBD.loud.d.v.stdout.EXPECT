@@ -1,0 +1,429 @@
+Compiling...
+CANbus controller OBD.spin
+Done.
+Program size is 1684 bytes
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: BUSY_FLAG
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: ERROR_FLAG
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: TX_FLAG
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: STUFFED_FLAG
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000203 (00000004)   NAME: OBD
+TYPE: 53   VALUE: 00000A04 (00000004)   NAME: SEND
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: CHECKREADY
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: CHECKERROR
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: RECERROR
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: ACKERROR
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: ARBERROR
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: ID
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: NEXTID
+TYPE: 53   VALUE: 0000000C (00000004)   NAME: DATALENGTH
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: READDATA
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: DATAADDRESS
+TYPE: 53   VALUE: 0000020F (00000005)   NAME: FRACTION
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: CLOCK_FREQ
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PULSE_WIDTH
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: RX_IDENT
+TYPE: 47   VALUE: 00000028 (00000000)   NAME: TX_IDENT
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: RX_DATA
+TYPE: 45   VALUE: 00000048 (00000000)   NAME: TX_DLC
+TYPE: 45   VALUE: 00000049 (00000000)   NAME: TX_DATA
+TYPE: 45   VALUE: 00000051 (00000000)   NAME: FLAGS_VAR
+TYPE: 45   VALUE: 00000052 (00000000)   NAME: RECEIVE_ERRORS
+TYPE: 45   VALUE: 00000053 (00000000)   NAME: ACKNOWLEDGE_ERRORS
+TYPE: 45   VALUE: 00000054 (00000000)   NAME: ARBITRATION_ERRORS
+TYPE: 45   VALUE: 00000055 (00000000)   NAME: PINS
+TYPE: 45   VALUE: 00000057 (00000000)   NAME: INDEX_ARRAY
+TYPE: 45   VALUE: 00000058 (00000000)   NAME: INDEX_ELEMENT
+TYPE: 45   VALUE: 00000059 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 00000040 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 000000D8 (00000098)   NAME: RESET
+TYPE: 4A   VALUE: 00000154 (00000114)   NAME: CHECK_FOR_SOF
+TYPE: 4A   VALUE: 0000016C (0000012c)   NAME: SEND_BIT
+TYPE: 4A   VALUE: 0000019C (0000015c)   NAME: READ_BIT
+TYPE: 4A   VALUE: 000001BC (0000017c)   NAME: DETECT_TRANSITION_LOOP
+TYPE: 4A   VALUE: 000001BC (0000017c)   NAME: LOOP1
+TYPE: 4A   VALUE: 000001CC (0000018c)   NAME: LOOP2
+TYPE: 4A   VALUE: 000001E0 (000001a0)   NAME: TRANSITION_DETECTED
+TYPE: 4A   VALUE: 000001EC (000001ac)   NAME: PROCESS_BIT
+TYPE: 4A   VALUE: 00000208 (000001c8)   NAME: PARSE_BIT
+TYPE: 4A   VALUE: 0000020C (000001cc)   NAME: PARSE_STUFFED_BIT
+TYPE: 4A   VALUE: 00000218 (000001d8)   NAME: NEXT_BIT
+TYPE: 4A   VALUE: 00000230 (000001f0)   NAME: RECEIVE_ERROR
+TYPE: 4A   VALUE: 0000023C (000001fc)   NAME: WAIT_FOR_BREAK
+TYPE: 4A   VALUE: 00000244 (00000204)   NAME: LOOP1
+TYPE: 4A   VALUE: 00000258 (00000218)   NAME: LOOP2
+TYPE: 4A   VALUE: 00000270 (00000230)   NAME: WAIT_FOR_BREAK_RET
+TYPE: 4A   VALUE: 00000274 (00000234)   NAME: BUILD_MESSAGE
+TYPE: 4A   VALUE: 00000284 (00000244)   NAME: ADD_SOF
+TYPE: 4A   VALUE: 00000290 (00000250)   NAME: ADD_IDENTA
+TYPE: 4A   VALUE: 000002A0 (00000260)   NAME: ADD_RTR_IDE_R0
+TYPE: 4A   VALUE: 000002AC (0000026c)   NAME: ADD_DLC
+TYPE: 4A   VALUE: 000002C0 (00000280)   NAME: ADD_DATA
+TYPE: 4A   VALUE: 000002C8 (00000288)   NAME: LOOP
+TYPE: 4A   VALUE: 000002E0 (000002a0)   NAME: FINISH_CRC
+TYPE: 4A   VALUE: 000002E4 (000002a4)   NAME: LOOP
+TYPE: 4A   VALUE: 000002FC (000002bc)   NAME: ADD_CRC
+TYPE: 4A   VALUE: 00000304 (000002c4)   NAME: ADD_CRC_DELIMITER
+TYPE: 4A   VALUE: 00000318 (000002d8)   NAME: LOOP
+TYPE: 4A   VALUE: 00000350 (00000310)   NAME: ADD_BIT
+TYPE: 4A   VALUE: 00000388 (00000348)   NAME: ADD_STUFFED
+TYPE: 4A   VALUE: 000003A8 (00000368)   NAME: ADD_NEXT_BIT
+TYPE: 4A   VALUE: 000003AC (0000036c)   NAME: ADD_BIT_RET
+TYPE: 4A   VALUE: 000003B0 (00000370)   NAME: PARSE_SOF
+TYPE: 4A   VALUE: 000003B8 (00000378)   NAME: PARSE_IDENT
+TYPE: 4A   VALUE: 000003C4 (00000384)   NAME: PARSE_IDENT_LOOP
+TYPE: 4A   VALUE: 000003E0 (000003a0)   NAME: PARSE_RTR
+TYPE: 4A   VALUE: 000003EC (000003ac)   NAME: PARSE_IDE
+TYPE: 4A   VALUE: 000003F8 (000003b8)   NAME: PARSE_R0
+TYPE: 4A   VALUE: 00000400 (000003c0)   NAME: PARSE_DLC
+TYPE: 4A   VALUE: 0000040C (000003cc)   NAME: PARSE_DLC_LOOP
+TYPE: 4A   VALUE: 00000424 (000003e4)   NAME: PARSE_DATA
+TYPE: 4A   VALUE: 00000434 (000003f4)   NAME: PARSE_DATA_LOOP
+TYPE: 4A   VALUE: 00000440 (00000400)   NAME: STORE_DATA
+TYPE: 4A   VALUE: 0000044C (0000040c)   NAME: BYPASS_DATA
+TYPE: 4A   VALUE: 00000454 (00000414)   NAME: PARSE_CRC
+TYPE: 4A   VALUE: 0000045C (0000041c)   NAME: PARSE_CRC_LOOP
+TYPE: 4A   VALUE: 0000046C (0000042c)   NAME: PARSE_CRC_DELIMITER
+TYPE: 4A   VALUE: 00000484 (00000444)   NAME: GET_ACKNOWLEDGE
+TYPE: 4A   VALUE: 00000498 (00000458)   NAME: ACK
+TYPE: 4A   VALUE: 000004AC (0000046c)   NAME: NAK
+TYPE: 4A   VALUE: 000004B4 (00000474)   NAME: PARSE_ACKNOWLEDGE
+TYPE: 4A   VALUE: 000004D0 (00000490)   NAME: WRITE_BUFFER
+TYPE: 4A   VALUE: 00000510 (000004d0)   NAME: LOOP
+
+TYPE: 4A   VALUE: 00000520 (000004e0)   NAME: END
+
+TYPE: 4A   VALUE: 00000530 (000004f0)   NAME: _90_DEGREE
+TYPE: 4A   VALUE: 00000534 (000004f4)   NAME: CRC_15
+TYPE: 4A   VALUE: 00000538 (000004f8)   NAME: BIT_31
+TYPE: 4A   VALUE: 0000053C (000004fc)   NAME: BIT_15
+TYPE: 4A   VALUE: 00000540 (00000500)   NAME: BIT_9
+TYPE: 4A   VALUE: 00000544 (00000504)   NAME: INTERFRAME_TIME
+TYPE: 4A   VALUE: 00000548 (00000508)   NAME: BUS_RECOVERY_TIME
+TYPE: 4A   VALUE: 0000054C (0000050c)   NAME: _7E8
+TYPE: 4A   VALUE: 00000550 (00000510)   NAME: _7DF
+TYPE: 4B   VALUE: 00000554 (00000514)   NAME: TX_DELAY
+TYPE: 4B   VALUE: 00000554 (00000518)   NAME: RX_IDENT_ADDRESS
+TYPE: 4B   VALUE: 00000554 (0000051c)   NAME: TX_IDENT_ADDRESS
+TYPE: 4B   VALUE: 00000554 (00000520)   NAME: RX_DATA_ADDRESS
+TYPE: 4B   VALUE: 00000554 (00000524)   NAME: TX_DLC_ADDRESS
+TYPE: 4B   VALUE: 00000554 (00000528)   NAME: TX_DATA_ADDRESS
+TYPE: 4B   VALUE: 00000554 (0000052c)   NAME: ARRAY_INDEX
+TYPE: 4B   VALUE: 00000554 (00000530)   NAME: RX_MASK
+TYPE: 4B   VALUE: 00000554 (00000534)   NAME: TX_MASK
+TYPE: 4B   VALUE: 00000554 (00000538)   NAME: RX_HISTORY
+TYPE: 4B   VALUE: 00000554 (0000053c)   NAME: RX_BIT_COUNTER
+TYPE: 4B   VALUE: 00000554 (00000540)   NAME: BUFFER_1
+TYPE: 4B   VALUE: 00000554 (00000544)   NAME: BUFFER_2
+TYPE: 4B   VALUE: 00000554 (00000548)   NAME: BUFFER_3
+TYPE: 4B   VALUE: 00000554 (0000054c)   NAME: BUFFER_4
+TYPE: 4B   VALUE: 00000554 (00000550)   NAME: BUFFER_5
+TYPE: 4B   VALUE: 00000554 (00000554)   NAME: TX_BYTE_COUNTER
+TYPE: 4B   VALUE: 00000554 (00000558)   NAME: TX_BIT_COUNTER
+TYPE: 4B   VALUE: 00000554 (0000055c)   NAME: STUFFED_COUNTER
+TYPE: 4B   VALUE: 00000554 (00000560)   NAME: TX_CRC
+TYPE: 4B   VALUE: 00000554 (00000564)   NAME: BYTE_ADDRESS
+TYPE: 4B   VALUE: 00000554 (00000568)   NAME: TEMP_IDENT
+TYPE: 4B   VALUE: 00000554 (0000056c)   NAME: TEMP_DLC
+TYPE: 4B   VALUE: 00000554 (00000570)   NAME: TEMP_DATA
+TYPE: 4B   VALUE: 00000554 (00000590)   NAME: CRC
+TYPE: 4B   VALUE: 00000554 (00000594)   NAME: T1
+TYPE: 4B   VALUE: 00000554 (00000598)   NAME: T2
+TYPE: 4B   VALUE: 00000554 (0000059c)   NAME: T3
+TYPE: 4B   VALUE: 00000554 (000005a0)   NAME: T4
+TYPE: 4B   VALUE: 00000554 (000005a4)   NAME: T5
+TYPE: 4B   VALUE: 00000554 (000005a8)   NAME: FLAGS
+TYPE: 4B   VALUE: 00000554 (000005ac)   NAME: ACK_COUNTER
+TYPE: 4B   VALUE: 00000554 (000005b0)   NAME: ARB_COUNTER
+TYPE: 4B   VALUE: 00000554 (000005b4)   NAME: REC_COUNTER
+TYPE: 4B   VALUE: 00000554 (000005b8)   NAME: FLAGS_ADDRESS
+TYPE: 4B   VALUE: 00000554 (000005bc)   NAME: REC_ADDRESS
+TYPE: 4B   VALUE: 00000554 (000005c0)   NAME: ACK_ADDRESS
+TYPE: 4B   VALUE: 00000554 (000005c4)   NAME: ARB_ADDRESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CAN_RX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CAN_TX
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BIT_RATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PID
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TX_ID
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BYTES
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: D0
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: D1
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: D2
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: D3
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: D4
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: D5
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: D6
+TYPE: 4E   VALUE: 00000028 (00000000)   NAME: D7
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: F
+
+Distilled longs: 0
+
+OBJ bytes: 1842
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 88 00 84 06 84 06 10 00 54 05 00 00 7F 05 00 00   ........T.......
+0010- 8C 05 00 00 A4 05 00 00 DF 05 00 00 EE 05 00 00   ................
+0020- F8 05 00 00 FC 05 00 00 00 06 00 00 05 06 00 00   ................
+0030- 14 06 00 00 34 06 00 00 42 06 00 00 5F 06 00 00   ....4...B..._...
+0040- 69 06 00 00 F0 CB BE A0 65 F5 BF 08 04 CA FE 80   i.......e.......
+0050- 65 8B BE 08 04 CA FE 80 65 8D BE A0 20 CA FE 80   e.......e... ...
+0060- 65 8F BE A0 04 CA FE 80 65 91 BE A0 48 CA FE 80   e.......e...H...
+0070- 65 93 BE A0 01 CA FE 80 65 95 BE A0 08 CA FE 80   e.......e.......
+0080- 65 DD BE A0 01 CA FE 80 65 DF BE A0 01 CA FE 80   e.......e.......
+0090- 65 E1 BE A0 01 CA FE 80 65 E3 BE A0 01 CA FE 80   e.......e.......
+00A0- 65 CD BE 00 01 98 FE A0 66 99 BE 2C 01 CA FE 80   e.......f..,....
+00B0- 65 CD BE 00 01 9A FE A0 66 9B BE 2C F8 F0 FF 58   e.......f..,...X
+00C0- 6E D5 BE 00 00 DA FE A0 00 D8 FE A0 00 D6 FE A0   n...............
+00D0- 00 96 FE A0 4D E9 BF 68 4D ED BF 68 6F DB 3E 00   ....M..hM..ho.>.
+00E0- FF D6 7E 86 02 D4 EA 68 70 D7 3E 00 FF D8 7E 86   ..~....hp.>...~.
+00F0- 02 D4 EA 68 71 D9 3E 00 02 D4 7E 62 01 D4 D6 64   ...hq.>...~b...d
+0100- 08 D4 FE 64 6E CB AA 00 01 CA 6A 61 01 D4 E2 68   ...dn.....ja...h
+0110- 6E D5 3E 00 00 C8 FE A2 DC E4 FC 50 01 9C FE A4   n.>........P....
+0120- 41 FF FC 50 7F 18 FD 5C 02 D4 7E 62 45 00 68 5C   A..P...\..~bE.h\
+0130- 42 FF FC 50 7F 18 FD 5C 00 DA FE A0 00 D8 FE A0   B..P...\........
+0140- 00 D6 FE A0 6F DB 3E 00 71 D9 3E 00 70 D7 3E 00   ....o.>.q.>.p.>.
+0150- 02 D4 FE 64 6E D5 3E 00 F2 99 3E 61 68 00 4C 5C   ...dn.>...>ah.L\
+0160- 6E D5 BE 00 01 D4 7E 61 45 00 4C 5C 8D 00 7C 5C   n.....~aE.L\..|\
+0170- 45 E3 BF F8 3E A9 3E 61 4D E9 BF 72 01 A0 FE 2D   E...>.>aM..r...-
+0180- 01 A2 FE 35 01 A4 FE 35 01 A6 FE 35 01 A8 FE 34   ...5...5...5...4
+0190- F2 99 3E 61 01 D8 E6 80 8D 00 64 5C 6B 00 7C 5C   ..>a......d\k.|\
+01A0- 01 9C 7E 62 5F 00 54 5C FC 7D 3E 62 59 00 54 5C   ..~b_.T\.}>bY.T\
+01B0- FC 7D 3E 62 5B 00 68 5C F2 99 3E 61 6B 00 7C 5C   .}>b[.h\..>ak.|\
+01C0- F2 99 3E 61 68 00 4C 5C FC 7D 3E 62 5F 00 54 5C   ..>ah.L\.}>b_.T\
+01D0- F2 99 3E 61 68 00 4C 5C FC 7D 3E 62 63 00 68 5C   ..>ah.L\.}>bc.h\
+01E0- 6B 00 7C 5C 3C F9 BF A0 FC 7D 3E 62 69 00 68 5C   k.|\<....}>bi.h\
+01F0- 01 9C FE 34 08 D4 7E 62 73 00 54 5C 01 C8 FE 34   ...4..~bs.T\...4
+0200- 3F C9 3E 61 3D C9 B2 6C 01 9C 7E 61 00 00 7C 5C   ?.>a=..l..~a..|\
+0210- 08 D4 FE 64 03 9C 7E 61 7C 00 4C 5C 1F 9C FE 62   ...d..~a|.L\...b
+0220- 1F 9C 56 86 08 D4 EA 68 04 D4 7E 61 4B 00 70 5C   ..V....h..~aK.p\
+0230- 57 00 7C 5C FF DA 7E 86 01 DA D6 80 26 00 7C 5C   W.|\..~.....&.|\
+0240- 00 CA BE A0 00 F8 FF A0 F2 99 3E 61 7F 00 48 5C   ..........>a..H\
+0250- 68 00 44 5C FC 7D 3E 61 81 00 4C 5C F2 99 3E 61   h.D\.}>a..L\..>a
+0260- 7F 00 48 5C 68 00 44 5C FC 7D 3E 61 86 00 70 5C   ..H\h.D\.}>a..p\
+0270- 81 CA FE E4 00 00 7C 5C 00 A0 FE A0 00 B0 FE A0   ......|\........
+0280- 00 AC FE A0 05 AE FE A0 00 D0 FE A0 01 D2 FE A0   ................
+0290- C4 B6 FD 5C 47 D1 BE 08 15 D0 FE 2C 0B D2 FE A0   ...\G......,....
+02A0- C4 B6 FD 5C 00 D0 FE A0 03 D2 FE A0 C4 B6 FD 5C   ...\...........\
+02B0- 49 D1 BE 00 68 AB BE A0 1C D0 FE 2C 04 D2 FE A0   I...h......,....
+02C0- C4 B6 FD 5C A8 AA 7E EC 4A B3 BE A0 59 D1 BE 00   ...\..~.J...Y...
+02D0- 18 D0 FE 2C 08 D2 FE A0 C4 B6 FD 5C 01 B2 FE 80   ...,.......\....
+02E0- A2 AA FE E4 0F D2 FE A0 01 B0 FE 2C 3F B1 3E 61   ...........,?.>a
+02F0- 3D B1 B2 6C A9 D2 FE E4 58 D1 BE A0 11 D0 FE 2C   =..l....X......,
+0300- 0F D2 FE A0 C4 B6 FD 5C 01 D0 FE A4 01 D2 FE A0   .......\........
+0310- C4 B6 FD 5C A0 D2 FE A0 56 D3 BE 84 01 A0 FE 2D   ...\....V......-
+0320- 01 A2 FE 35 01 A4 FE 35 01 A6 FE 35 01 A8 FE 34   ...5...5...5...4
+0330- B6 D2 FE E4 41 FF FC 50 00 7A 7D A2 7F 18 FD 5C   ....A..P.z}....\
+0340- 04 D4 FE 68 11 E2 FF A0 F1 E3 BF 80 00 F8 FF A0   ...h............
+0350- 4B 00 7C 5C 01 AC FE 80 01 D0 FE 2D 01 B0 FE 34   K.|\.......-...4
+0360- 01 A0 FE 35 01 A2 FE 35 01 A4 FE 35 01 A6 FE 35   ...5...5...5...5
+0370- 01 A8 FE 34 3F B1 3E 61 3D B1 B2 6C 03 A0 7E 61   ...4?.>a=..l..~a
+0380- 05 AE F2 A0 DA AE FE E4 04 AE FE A0 01 AC FE 80   ................
+0390- 01 A0 FE 2D 01 A2 FE 35 01 A4 FE 35 01 A6 FE 35   ...-...5...5...5
+03A0- 01 A8 FE 35 02 A0 7E 61 01 A0 CE 80 C4 D2 FE E4   ...5..~a........
+03B0- 00 00 7C 5C DE E4 FC 50 76 00 7C 5C E1 E4 FC 50   ..|\...Pv.|\...P
+03C0- 00 B4 FE A0 0B CC FE A0 01 B4 FE 34 76 CC FE E4   ...........4v...
+03D0- 43 B5 3E 86 44 B5 16 86 26 00 54 5C E8 E4 FC 50   C.>.D...&.T\...P
+03E0- 76 00 7C 5C 26 00 70 5C EB E4 FC 50 76 00 7C 5C   v.|\&.p\...Pv.|\
+03F0- 26 00 70 5C EE E4 CC 50 76 00 7C 5C F0 E4 FC 50   &.p\...Pv.|\...P
+0400- 76 00 7C 5C F3 E4 FC 50 00 B6 FE A0 04 CC FE A0   v.|\...P........
+0410- 01 B6 FE 34 76 CC FE E4 08 B6 7E 86 26 00 54 5C   ...4v.....~.&.T\
+0420- F9 E4 FC 50 76 00 7C 5C FD E4 FC 50 5B CD BE A0   ...Pv.|\...P[...
+0430- 08 9E FE A0 5C 01 FE 54 01 CA FE 34 76 9E FE E4   ....\..T...4v...
+0440- 08 9E FE A0 65 01 BC A0 40 01 BE 80 76 CC FE E4   ....e...@...v...
+0450- 05 E5 FC 50 76 00 7C 5C 07 E5 FC 50 0F CC FE A0   ...Pv.|\...P....
+0460- 76 CC FE E4 7C C8 7E E8 0B E5 FC 50 76 00 7C 5C   v...|.~....Pv.|\
+0470- FC 7D 3E 61 0B 01 4C 5C FC 7D 3E 61 0D 01 70 5C   .}>a..L\.}>a..p\
+0480- 04 D4 7E 61 1D 01 4C 5C 04 D4 FE 64 FC 7D 3E 61   ..~a..L\...d.}>a
+0490- 12 01 4C 5C F2 99 3E 61 1B 01 70 5C 01 D4 FE 64   ..L\..>a..p\...d
+04A0- 6E D5 3E 00 01 D8 FE E0 01 D6 FE E0 26 00 7C 5C   n.>.........&.|\
+04B0- 01 D6 FE 80 26 00 7C 5C 4D E9 BF 64 FC 7D 3E 61   ....&.|\M..d.}>a
+04C0- 1E 01 4C 5C FC 7D 3E 61 20 01 70 5C 4D E9 BF 68   ..L\.}>a .p\M..h
+04D0- 01 DA FE E0 46 CB BE A0 4B CD BE A0 02 CC FE 2C   ....F...K......,
+04E0- 66 CB BE 80 65 CF BE 0A 26 00 54 5C 48 CF BE A0   f...e...&.T\H...
+04F0- 4B CD BE A0 03 CC FE 2C 4B CD BE 80 66 CF BE 80   K......,K...f...
+0500- 5B CD BE A0 67 B7 3E 00 38 B7 7E EC 5C 69 FE 54   [...g.>.8.~.\i.T
+0510- 01 CE FE 80 67 01 3C 00 40 69 BE 80 01 CE FE 80   ....g.<.@i......
+0520- 34 CD FE E4 65 B5 3E 08 01 96 FE 80 07 96 FE 60   4...e.>........`
+0530- 26 00 7C 5C 00 00 00 40 99 C5 00 00 00 00 00 80   &.|\...@........
+0540- 00 80 00 00 00 02 00 00 0A 00 00 00 80 05 00 00   ................
+0550- E8 07 00 00 DF 07 00 00 64 35 99 80 81 68 36 99   ........d5...h6.
+0560- 80 81 00 6C 35 C0 05 0F 41 35 C0 6C F6 45 01 05   ...l5...A5.l.E..
+0570- 02 34 C7 40 43 28 36 EC 8A 80 85 80 62 80 0A 02   .4.@C(6.....b...
+0580- 4B 33 32 88 80 85 0A 07 8A 80 85 98 36 ED 21 32   K32.........6.!2
+0590- 00 39 07 DF 37 02 37 00 64 68 38 55 38 55 38 55   .9..7.7.dh8U8U8U
+05A0- 38 55 38 55 05 04 33 32 00 05 05 0A 35 64 C9 28   8U8U..32....5d.(
+05B0- 68 89 74 6C 35 99 75 70 36 99 75 74 37 00 99 75   h.tl5.up6.ut7..u
+05C0- 78 37 21 99 75 7C 37 01 99 75 CC 20 38 05 99 75   x7!.u|7..u. 8..u
+05D0- CC 24 38 06 99 75 CC 28 37 22 99 75 36 8A 7D 4A   .$8..u.(7".u6.}J
+05E0- 34 33 32 88 7D 36 E8 FF 00 05 06 FF F0 0A 02 34   432.}6.........4
+05F0- 33 32 88 7D 37 00 E8 0A 02 34 33 32 88 7E 33 32   32.}7....432.~32
+0600- 88 7F 33 32 88 80 80 33 32 35 89 80 84 88 80 83   ..32...325......
+0610- D8 08 37 1E E7 E8 33 32 35 88 80 83 D9 08 88 80   ..7...325.......
+0620- 83 36 EC 37 22 E8 89 80 83 35 89 80 84 88 80 83   .6.7"....5......
+0630- D8 08 37 1E E7 E8 33 32 35 89 80 84 88 80 83 38   ..7...325......8
+0640- 09 F4 98 2C 33 32 8A 80 84 A2 88 80 83 38 09 F4   ...,32.......8..
+0650- 98 2C FD 0A 0D 88 80 83 38 09 F4 88 80 84 EC 98   .,......8.......
+0660- 2C 33 32 88 80 83 38 09 F4 9B 2C 33 32 36 66 43   ,32...8...,326fC
+0670- 37 04 08 12 36 62 43 64 68 FE 0A 05 68 66 4D 62   7...6bCdh...hfMb
+0680- 2E 36 66 43 09 6E 32 00 65 42 55 53 59 5F 46 4C   .6fC.n2.eBUSY_FL
+0690- 41 47 10 01 00 00 00 45 52 52 4F 52 5F 46 4C 41   AG.....ERROR_FLA
+06A0- 47 10 02 00 00 00 54 58 5F 46 4C 41 47 10 04 00   G.....TX_FLAG...
+06B0- 00 00 53 54 55 46 46 45 44 5F 46 4C 41 47 10 08   ..STUFFED_FLAG..
+06C0- 00 00 00 53 54 41 52 54 03 53 54 4F 50 00 4F 42   ...START.STOP.OB
+06D0- 44 02 53 45 4E 44 0A 43 48 45 43 4B 52 45 41 44   D.SEND.CHECKREAD
+06E0- 59 00 43 48 45 43 4B 45 52 52 4F 52 00 52 45 43   Y.CHECKERROR.REC
+06F0- 45 52 52 4F 52 00 41 43 4B 45 52 52 4F 52 00 41   ERROR.ACKERROR.A
+0700- 52 42 45 52 52 4F 52 00 49 44 00 4E 45 58 54 49   RBERROR.ID.NEXTI
+0710- 44 00 44 41 54 41 4C 45 4E 47 54 48 00 52 45 41   D.DATALENGTH.REA
+0720- 44 44 41 54 41 00 44 41 54 41 41 44 44 52 45 53   DDATA.DATAADDRES
+0730- 53 00                                             S.
+Ÿ v1.0 Successfully combined writer and reader into one routine, able to parse messages while transmitting               
+  ‘ CANbus driver 500Kbps - OBD        ‘ v1.1 Added diagnostic methods and error recovery                                                                       
+  ‘ Author: Chris Gadd                 ‘ v1.2 Rewrote writer to drive outa high and low rather than rely on pullups                                             
+  ‘ Copyright (c) 2015 Chris Gadd      ‘ v1.3 Rewrote writer to use waitcnts for timing
+  ‘ See end of file for terms of use.  ‘ vOBD Modified specifically for OBD-II
+  œ
+   This object creates a CANbus reader / writer capable of operating at 500Kbps with an 80MHz clock
+    Does not check for incoming messages while an outgoing message is being constructed
+    Immediately rebuilds a message if an incoming message wins arbitration
+    Only receives standard-frame 8-byte messages from an identifier of $7E8
+    
+   General methods:
+     Start(rx_pin,tx_pin,bitrate)              : Rx_pin and Tx_pin connect to RxD and TxD of a MCP2551 or similar line driver
+                                                 Bitrate - this object is intended for speeds up to 500Kbps  
+     Stop                                      : Stops the object and frees the cog
+
+   Transmit methods:
+     OBD(mode,PID)                             : Sends the mode and PID with identifier $7DF
+     Send(ident,bytes,d0,d1,d2,d3,d4,d5,d6,d7) : Ident is 11 bits for a standard frame
+                                                 Bytes is the number of data bytes to send
+                                                 D0 - D7 are the bytes to send
+
+   Receive methods:
+     ID          : Returns the 11-bit ident of a received message, does not wait, returns false if no ident is stored, or if ID = 0
+     DataLength  : Returns the number of data bytes received
+     ReadData    : Returns the contents of the data buffer, starting with the 1st byte, successive calls to this method return the following bytes
+                    Will only return data bytes from the current read - will not return out-of-date data from previous reads
+                    If current data length is 1, will return value in byte 0, and false for bytes 1 through 7
+     DataAddress : Returns the address of a length-prefaced string containing the data in the current receive buffer
+     NextID      : Returns the Ident in the next buffer, does not wait, clears the previous Ident to 0
+                    This must be called in order to advance to the next buffer
+
+   Diagnostic methods:
+     RecError       : Returns the number of receiver errors - received messages with improper stuffed bits or CRC mismatch                                       
+     AckError       : Returns the number of acknowledge errors - transmitted messages that weren't acknowledged by other nodes                                   
+     ArbError       : Returns the number of arbitration errors - transmitted messages that were interrupted by a received message with a higher priority         
+                      Arbitration errors do not necessarily indicate a problem, merely that this object and another node attempted to transmit at the same time  
+                      Each counter increments when the error is detected, each counter decrements when a message is transmitted or received without error        
+                       If either the acknowledge or arbitration error counter reaches 255, the bus goes into recovery mode until RxD is idle for 128 x 11 bits.
+                        During bus recovery, messages cannot be transmitted but can still be received.
+                        The counters are reset after bus recovery
+                       The receive error counter is only for information, and will not initiate a bus-recovery
+
+Object "CANbus controller OBD" Interface:
+
+PUB  Start(can_rx, can_tx, bit_rate) : okay
+PUB  Stop
+PUB  OBD(mode, PID)
+PUB  Send(tx_id, bytes, d0, d1, d2, d3, d4, d5, d6, d7)
+PUB  CheckReady
+PUB  CheckError
+PUB  RecError
+PUB  AckError
+PUB  ArbError
+PUB  ID
+PUB  NextID
+PUB  DataLength
+PUB  ReadData
+PUB  DataAddress
+
+Program:  417 Longs
+Variable: 34 Longs
+
+___________________________________________
+PUB  Start(can_rx, can_tx, bit_rate) : okay
+
+
+_________
+PUB  Stop
+
+
+___________________
+PUB  OBD(mode, PID)
+
+
+_______________________________________________________
+PUB  Send(tx_id, bytes, d0, d1, d2, d3, d4, d5, d6, d7)
+
+ Sends a standard frame with up to 8 data bytes, passed as discrete values
+
+_______________
+PUB  CheckReady
+
+
+_______________
+PUB  CheckError
+
+
+_____________
+PUB  RecError
+
+
+_____________
+PUB  AckError
+
+
+_____________
+PUB  ArbError
+
+
+_______
+PUB  ID
+
+ returns the ident stored in the current receive buffer, returns false if no ident is stored
+  also returns false if ID = $000
+
+___________
+PUB  NextID
+
+   clears the ident in the current receive buffer, advances index to the next receive buffer
+    returns the ident in the next receive buffer, returns false if no ident is stored
+
+_______________
+PUB  DataLength
+
+ returns the number of data bytes stored in the current receive buffer
+
+_____________
+PUB  ReadData
+
+   returns a data byte in the current receive buffer, successive calls return the following bytes
+   The ID, NextID, or DataLength method must be called before the initial call to ReadData - to set index_element to 0
+   This method only returns values from the current read - will not return out-of-date data from previous reads  
+
+________________
+PUB  DataAddress
+
+ returns the address of the current receive data buffer.  The address can be used as a length-prefaced string
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

@@ -1,0 +1,128 @@
+Compiling...
+FullDuplexSerial_mini.spin
+Done.
+Program size is 432 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: RXCHECK
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: RX
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: RX_HEAD
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: RX_TAIL
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: TX_HEAD
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: TX_TAIL
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: RX_PIN
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: TX_PIN
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: RXTX_MODE
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: BIT_TICKS
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: BUFFER_PTR
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: RX_BUFFER
+TYPE: 4A   VALUE: 00000010 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000068 (00000058)   NAME: RECEIVE
+TYPE: 4A   VALUE: 00000088 (00000078)   NAME: BIT
+TYPE: 4A   VALUE: 0000008C (0000007c)   NAME: WAIT
+TYPE: 4A   VALUE: 000000DC (000000cc)   NAME: TRANSMIT
+TYPE: 4A   VALUE: 00000128 (00000118)   NAME: BIT
+TYPE: 4A   VALUE: 00000144 (00000134)   NAME: WAIT
+TYPE: 4B   VALUE: 00000160 (00000150)   NAME: T1
+TYPE: 4B   VALUE: 00000160 (00000154)   NAME: T2
+TYPE: 4B   VALUE: 00000160 (00000158)   NAME: T3
+TYPE: 4B   VALUE: 00000160 (0000015c)   NAME: RXTXMODE
+TYPE: 4B   VALUE: 00000160 (00000160)   NAME: BITTICKS
+TYPE: 4B   VALUE: 00000160 (00000164)   NAME: RXMASK
+TYPE: 4B   VALUE: 00000160 (00000168)   NAME: RXBUFF
+TYPE: 4B   VALUE: 00000160 (0000016c)   NAME: RXDATA
+TYPE: 4B   VALUE: 00000160 (00000170)   NAME: RXBITS
+TYPE: 4B   VALUE: 00000160 (00000174)   NAME: RXCNT
+TYPE: 4B   VALUE: 00000160 (00000178)   NAME: RXCODE
+TYPE: 4B   VALUE: 00000160 (0000017c)   NAME: TXMASK
+TYPE: 4B   VALUE: 00000160 (00000180)   NAME: TXBUFF
+TYPE: 4B   VALUE: 00000160 (00000184)   NAME: TXDATA
+TYPE: 4B   VALUE: 00000160 (00000188)   NAME: TXBITS
+TYPE: 4B   VALUE: 00000160 (0000018c)   NAME: TXCNT
+TYPE: 4B   VALUE: 00000160 (00000190)   NAME: TXCODE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BAUDRATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+
+Distilled longs: 0
+
+OBJ bytes: 438
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 38 00 A0 01 A0 01 04 00 60 01 00 00 7F 01 00 00   8.......`.......
+0010- 92 01 00 00 F0 A9 BC A0 10 A8 FC 80 54 AA BC 08   ............T...
+0020- 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08   ....U..,....T...
+0030- 01 BE FC A0 55 BE BC 2C 04 A8 FC 80 54 AE BC 08   ....U..,....T...
+0040- 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08   ....T.......T...
+0050- 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62 02 AE 7C 61   Z.........|b..|a
+0060- 5F E8 9B 68 5F EC AB 68 33 C8 FC A0 64 BC BC 5C   _..h_..h3...d..\
+0070- 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C 09 B8 FC A0   ..|b..<a..d\....
+0080- 58 BA BC A0 01 BA FC 28 F1 BB BC 80 58 BA BC 80   X......(....X...
+0090- 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1   d..\].........|.
+00A0- 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4   ..L\..<a...0....
+00B0- 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C   ...(...`..|b...l
+00C0- F0 AB BC 08 5A AA BC 80 55 B6 3C 00 5A AA BC 84   ....Z...U.<.Z...
+00D0- 01 AA FC 80 0F AA FC 60 F0 AB 3C 08 16 00 7C 5C   .......`..<...|\
+00E0- 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80 54 AA BC 08   ^..\........T...
+00F0- 04 A8 FC 80 54 AC BC 08 56 AA 3C 86 33 00 68 5C   ....T...V.<.3.h\
+0100- 60 AC BC 80 56 C2 BC 00 60 AC BC 84 01 AC FC 80   `...V...`.......
+0110- 0F AC FC 60 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C   ...`T.<....h...,
+0120- 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62   ...h..........|b
+0130- 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70   ..|a...l...)_..p
+0140- 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0   _..tX...^..\c...
+0150- F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4   ......|.M.L\F...
+0160- 33 00 7C 5C 47 35 37 01 1A 57 67 37 21 1E 35 C0   3.|\G57..Wg7!.5.
+0170- 70 F6 C9 20 8B 28 C9 24 34 C7 10 47 28 36 EC 42   p.. .(.$4..G(6.B
+0180- 80 61 32 62 3E 48 44 FB 0A 0B 48 98 28 61 48 36   .a2b>HD...H.(aH6
+0190- EC 37 23 E8 49 32 00 05 02 62 80 35 F9 0A 02 04   .7#.I2...b.5....
+01A0- 75 32 00 00 E3 53 54 41 52 54 04 52 58 43 48 45   u2...START.RXCHE
+01B0- 43 4B 00 52 58 00                                 CK.RX.
+************************************
+*  Full-Duplex Serial Driver v1.1  *
+*  (C) 2006 Parallax, Inc.         *
+************************************
+ stuf commented out we don't use
+ pjm@ridge-communications.ca
+
+Object "FullDuplexSerial_mini" Interface:
+
+PUB  start(rxpin, txpin, mode, baudrate) : okay
+PUB  rxcheck : rxbyte
+PUB  rx : rxbyte
+
+Program:  104 Longs
+Variable: 14 Longs
+
+_______________________________________________
+PUB  start(rxpin, txpin, mode, baudrate) : okay
+
+ Start serial driver - starts a cog
+ returns false if no cog available
+
+ mode bit 0 = invert rx
+ mode bit 1 = invert tx
+ mode bit 2 = open-drain/source tx
+ mode bit 3 = ignore tx echo on rx
+ Stop serial driver - frees a cog
+ Flush receive buffer
+
+_____________________
+PUB  rxcheck : rxbyte
+
+ Check if byte received (never waits)
+ returns -1 if no byte received, $00..$FF if byte
+ Wait ms milliseconds for a byte to be received
+ returns -1 if no byte received, $00..$FF if byte
+
+________________
+PUB  rx : rxbyte
+
+ Receive byte (may wait for byte)
+ returns $00..$FF
+ Send byte (may wait for room in buffer)

@@ -1,0 +1,27 @@
+Compiling...
+top.spin
+Done.
+Program size is 36 bytes
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: FIRST
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: SECOND
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: R
+
+Distilled longs: 0
+
+OBJ bytes: 38
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 14 00 14 00 03 00 0C 00 00 00 0F 00 00 00   ................
+0010- 64 33 32 35 33 32 00 00 41 46 49 52 53 54 02 53   d32532..AFIRST.S
+0020- 45 43 4F 4E 44 00                                 ECOND.
+Object "top" Interface:
+
+PUB  first(a, b) : r
+PUB  second
+
+Program:  5 Longs
+Variable: 0 Longs

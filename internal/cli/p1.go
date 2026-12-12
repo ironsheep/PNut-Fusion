@@ -60,14 +60,14 @@ func treeLine(level int, file string) string {
 	return strings.Repeat("  ", max(level-1, 0)) + "|-" + file + "\n"
 }
 
-// writeImage writes data to the file name, relative to dir, as OpenSpin
-// writes its output: a file that cannot be written is not written, and no
-// one is told.
-func writeImage(dir, name string, data []byte) {
+// writeImage writes data to the file name, relative to dir, and returns the
+// error of a file that cannot be written. OpenSpin tells no one of it, and
+// exits 0 (ledger entry 34).
+func writeImage(dir, name string, data []byte) error {
 	if !filepath.IsAbs(name) {
 		name = filepath.Join(dir, name)
 	}
-	_ = os.WriteFile(name, data, 0o644)
+	return os.WriteFile(name, data, 0o644)
 }
 
 // compileP1 compiles the session's source for P1 and writes its images: the

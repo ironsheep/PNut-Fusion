@@ -34,8 +34,8 @@ import (
 )
 
 // NoCog is the cog address of a record of hub code or data. It is a value no
-// cog address takes: a P1 ORG with a negative operand puts the lines after it
-// at negative cog addresses, -1 among them.
+// cog address takes, so a table can hold any cog address, -1 among them,
+// beside it.
 const NoCog = math.MinInt
 
 // Kind is what put a record's bytes in the image: a source line, or one of a

@@ -1,0 +1,273 @@
+Compiling...
+OneWire.spin
+Done.
+Program size is 944 bytes
+TYPE: 43   VALUE: 00010000 (00000000)   NAME: SETUPCMD
+TYPE: 43   VALUE: 00020000 (00000000)   NAME: RESETCMD
+TYPE: 43   VALUE: 00030000 (00000000)   NAME: WRITECMD
+TYPE: 43   VALUE: 00040000 (00000000)   NAME: READCMD
+TYPE: 43   VALUE: 00050000 (00000000)   NAME: SEARCHCMD
+TYPE: 43   VALUE: 00060000 (00000000)   NAME: CRC8CMD
+TYPE: 43   VALUE: 000000F0 (00000000)   NAME: SEARCH_ROM
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: RESET
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: WRITEADDRESS
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: READADDRESS
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: WRITEBYTE
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: WRITEBITS
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: READBYTE
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: READBITS
+TYPE: 53   VALUE: 0000030A (00000004)   NAME: SEARCH
+TYPE: 53   VALUE: 0000020B (00000004)   NAME: CRC8
+TYPE: 53   VALUE: 0000010C (00000005)   NAME: SENDCMD
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: COMMAND
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CMDRETURN
+TYPE: 4A   VALUE: 00000034 (00000000)   NAME: GETCOMMAND
+TYPE: 4A   VALUE: 00000050 (0000001c)   NAME: CMDTABLE
+TYPE: 4A   VALUE: 00000068 (00000034)   NAME: ERROREXIT
+TYPE: 4A   VALUE: 0000006C (00000038)   NAME: ENDCOMMAND
+TYPE: 4A   VALUE: 00000080 (0000004c)   NAME: CMD_SETUP
+TYPE: 4A   VALUE: 000000BC (00000088)   NAME: CMD_RESET
+TYPE: 4A   VALUE: 000000C4 (00000090)   NAME: CMD_WRITE
+TYPE: 4A   VALUE: 000000E0 (000000ac)   NAME: CMD_READ
+TYPE: 4A   VALUE: 000000F4 (000000c0)   NAME: CMD_SEARCH
+TYPE: 4A   VALUE: 00000120 (000000ec)   NAME: NEXTADDR	
+TYPE: 4A   VALUE: 00000144 (00000110)   NAME: NEXTBIT	
+TYPE: 4A   VALUE: 00000178 (00000144)   NAME: CHECK10	
+TYPE: 4A   VALUE: 00000184 (00000150)   NAME: CHECK01	
+TYPE: 4A   VALUE: 00000194 (00000160)   NAME: SENDBIT	
+TYPE: 4A   VALUE: 000001E4 (000001b0)   NAME: EXIT	
+TYPE: 4A   VALUE: 000001EC (000001b8)   NAME: CMD_CRC8
+TYPE: 4A   VALUE: 000001FC (000001c8)   NAME: NEXTBYTE
+
+TYPE: 4A   VALUE: 00000208 (000001d4)   NAME: NEXTBIT
+
+TYPE: 4A   VALUE: 0000022C (000001f8)   NAME: _RESET
+TYPE: 4A   VALUE: 0000025C (00000228)   NAME: _RESET_RET
+TYPE: 4A   VALUE: 00000260 (0000022c)   NAME: _WRITEBYTE
+TYPE: 4A   VALUE: 00000264 (00000230)   NAME: _WRITE
+TYPE: 4A   VALUE: 00000294 (00000260)   NAME: _WRITEBYTE_RET
+TYPE: 4A   VALUE: 00000294 (00000260)   NAME: _WRITE_RET
+TYPE: 4A   VALUE: 00000298 (00000264)   NAME: _READBYTE
+TYPE: 4A   VALUE: 0000029C (00000268)   NAME: _READ
+TYPE: 4A   VALUE: 000002A4 (00000270)   NAME: READ2
+TYPE: 4A   VALUE: 000002D8 (000002a4)   NAME: _READBYTE_RET
+TYPE: 4A   VALUE: 000002D8 (000002a4)   NAME: _READ_RET
+TYPE: 4A   VALUE: 000002DC (000002a8)   NAME: _DELAY
+TYPE: 4A   VALUE: 000002F0 (000002bc)   NAME: WAIT
+TYPE: 4A   VALUE: 000002F8 (000002c4)   NAME: _DELAY_RET
+TYPE: 4A   VALUE: 000002FC (000002c8)   NAME: ZERO
+TYPE: 4B   VALUE: 00000300 (000002cc)   NAME: T1
+TYPE: 4B   VALUE: 00000300 (000002d0)   NAME: T2
+TYPE: 4B   VALUE: 00000300 (000002d4)   NAME: BITCNT
+TYPE: 4B   VALUE: 00000300 (000002d8)   NAME: SHIFTCNT
+TYPE: 4B   VALUE: 00000300 (000002dc)   NAME: DATAMASK
+TYPE: 4B   VALUE: 00000300 (000002e0)   NAME: VALUE
+TYPE: 4B   VALUE: 00000300 (000002e4)   NAME: DATAPTR
+TYPE: 4B   VALUE: 00000300 (000002e8)   NAME: DATACNT
+TYPE: 4B   VALUE: 00000300 (000002ec)   NAME: DATAMAX
+TYPE: 4B   VALUE: 00000300 (000002f0)   NAME: SEARCHBIT
+TYPE: 4B   VALUE: 00000300 (000002f4)   NAME: SEARCHMASK
+TYPE: 4B   VALUE: 00000300 (000002f8)   NAME: UNKNOWN
+TYPE: 4B   VALUE: 00000300 (000002fc)   NAME: LASTUNKNOWN
+TYPE: 4B   VALUE: 00000300 (00000300)   NAME: ADDR
+TYPE: 4B   VALUE: 00000300 (00000304)   NAME: ADDRL
+TYPE: 4B   VALUE: 00000300 (00000308)   NAME: ADDRH
+TYPE: 4B   VALUE: 00000300 (0000030c)   NAME: DELAY1USEC
+TYPE: 4B   VALUE: 00000300 (00000310)   NAME: DELAY2USEC
+TYPE: 4B   VALUE: 00000300 (00000314)   NAME: DELAY3USEC
+TYPE: 4B   VALUE: 00000300 (00000318)   NAME: DELAY4USEC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DATAPIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: USEC
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: AH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: AL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: AH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: AL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: B
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: F
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: N
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+
+Distilled longs: 0
+
+OBJ bytes: 1117
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 0C 00 A0 03 A0 03 0D 00 00 03 08 00 27 03 00 00   ............'...
+0010- 32 03 00 00 39 03 08 00 4B 03 08 00 5D 03 00 00   2...9...K...]...
+0020- 64 03 00 00 6E 03 00 00 75 03 00 00 7E 03 00 00   d...n...u...~...
+0030- 89 03 00 00 94 03 00 00 F0 67 BD 0A 00 00 68 5C   .........g....h\
+0040- B3 68 BD A0 10 66 FD 2A 06 66 FD 4C 06 66 FD 80   .h...f.*.f.L.f..
+0050- B3 00 3C 5C 13 00 7C 5C 22 00 7C 5C 24 00 7C 5C   ..<\..|\".|\$.|\
+0060- 2B 00 7C 5C 30 00 7C 5C 6E 00 7C 5C 01 70 FD A4   +.|\0.|\n.|\.p..
+0070- F0 67 BD A0 04 66 FD 80 B3 70 3D 08 F0 65 3D 08   .g...f...p=..e=.
+0080- 00 00 7C 5C B4 66 BD 08 01 6E FD A0 B3 6E BD 2C   ..|\.f...n...n.,
+0090- 04 68 FD 80 B4 86 BD 08 C3 88 BD A0 C3 88 BD 80   .h..............
+00A0- C4 8A BD A0 C3 8A BD 80 C5 8C BD A0 C3 8C BD 80   ................
+00B0- 0D 86 FD 84 0D 88 FD 84 0D 8A FD 84 0E 00 7C 5C   ..............|\
+00C0- 7E 14 FD 5C 0E 00 7C 5C B4 70 BD 08 04 68 FD 80   ~..\..|\.p...h..
+00D0- B4 6A BD 0A 01 6A E9 A0 20 6A FD 4C 8C 30 FD 5C   .j...j.. j.L.0.\
+00E0- 0E 00 7C 5C B4 6A BD 08 01 6A E9 A0 20 6A FD 4C   ..|\.j...j.. j.L
+00F0- 9A 52 FD 5C 0E 00 7C 5C B4 82 BD 0A 00 84 FD A0   .R.\..|\........
+0100- 07 7E D5 A0 00 7E E9 A0 04 68 FD 80 B4 76 BD 08   .~...~...h...v..
+0110- 96 76 FD 4E 6C 00 68 5C 04 68 FD 80 B4 72 BD 08   .v.Nl.h\.h...r..
+0120- 00 74 FD A0 7E 14 FD 5C 00 70 7D 86 6C 00 68 5C   .t..~..\.p}.l.h\
+0130- 01 78 FD A0 00 7C FD A0 C1 80 BD A0 01 7A FD A0   .x...|.......z..
+0140- F0 70 FD A0 8B 30 FD 5C 02 6A FD A0 9A 52 FD 5C   .p...0.\.j...R.\
+0150- 00 70 7D 86 51 00 54 5C BF 78 3D 87 BD 80 A9 68   .p}.Q.T\.x=....h
+0160- 58 00 68 5C BD 80 8D 64 BC 7C 8D A0 58 00 4C 5C   X.h\...d.|..X.L\
+0170- BD 80 3D 62 BC 7C A9 A0 58 00 7C 5C 02 70 7D 86   ..=b.|..X.|\.p}.
+0180- BD 80 A9 64 58 00 68 5C 01 70 7D 86 BD 80 A9 68   ...dX.h\.p}....h
+0190- 58 00 68 5C 6C 00 7C 5C BD 80 3D 61 01 70 FD 70   X.h\l.|\..=a.p.p
+01A0- 01 6A FD A0 8C 30 FD 5C 01 78 FD 80 01 7A FD 24   .j...0.\.x...z.$
+01B0- 21 78 7D 86 C0 82 A9 A0 C2 80 A9 A0 41 78 7D 86   !x}.........Ax}.
+01C0- 44 00 54 5C B9 82 3D 08 04 72 FD 80 C0 84 BD A0   D.T\..=..r......
+01D0- B9 84 3D 08 04 72 FD 80 01 74 FD 80 BB 74 3D 85   ..=..r...t...t=.
+01E0- BE 7E BD A2 3B 00 50 5C BA 70 BD A0 0E 00 7C 5C   .~..;.P\.p....|\
+01F0- B4 74 BD 08 04 68 FD 80 B4 72 BD 08 00 70 FD A0   .t...h...r...p..
+0200- B9 80 BD 00 01 72 FD 80 08 6A FD A0 C0 66 BD A0   .....r...j...f..
+0210- 01 80 FD 28 B8 66 BD 6C 01 70 FD 28 01 66 FD 29   ...(.f.l.p.(.f.)
+0220- 8C 70 F1 6C 75 6A FD E4 72 74 FD E4 0E 00 7C 5C   .p.luj..rt....|\
+0230- B7 E8 BF 64 B7 EC BF 68 F4 67 FD A0 AA 62 FD 5C   ...d...h.g...b.\
+0240- B7 EC BF 64 48 66 FD A0 AA 62 FD 5C F2 6F 3D 61   ...dHf...b.\.o=a
+0250- 00 70 F1 A0 01 70 CD A0 AC 67 FD A0 AA 62 FD 5C   .p...p...g...b.\
+0260- 00 00 7C 5C 08 6A FD A0 B7 E8 BF 64 B7 EC BF 68   ..|\.j.....d...h
+0270- 08 66 FD A0 AA 62 FD 5C 01 70 FD 21 B7 EC B3 64   .f...b.\.p.!...d
+0280- 40 66 FD A0 AA 62 FD 5C B7 EC BF 64 08 66 FD A0   @f...b.\...d.f..
+0290- AA 62 FD 5C 8C 6A FD E4 00 00 7C 5C 08 6A FD A0   .b.\.j....|\.j..
+02A0- 20 6C FD A0 B5 6C BD 84 B7 E8 BF 64 B7 EC BF 68    l...l.....d...h
+02B0- 04 66 FD A0 AA 62 FD 5C B7 EC BF 64 04 66 FD A0   .f...b.\...d.f..
+02C0- AA 62 FD 5C F2 6F 3D 61 01 70 FD 30 48 66 FD A0   .b.\.o=a.p.0Hf..
+02D0- AA 62 FD 5C 9C 6A FD E4 B6 70 BD 28 00 00 7C 5C   .b.\.j...p.(..|\
+02E0- 02 66 FD 2A 01 66 E9 A0 C6 68 BD A0 F1 69 BD 80   .f.*.f...h...i..
+02F0- 29 68 FD 84 C6 68 BD F8 AF 66 FD E4 00 00 7C 5C   )h...h...f....|\
+0300- 00 00 00 00 01 05 02 34 C7 34 47 28 36 EC 42 80   .......4.4G(6.B.
+0310- 61 60 0A 16 64 69 35 C0 3A 0F 42 3F EC 3A 0F 42   a`..di5.:.B?.:.B
+0320- 40 F6 6D 01 37 0F 6B EC 05 0C 32 40 0A 05 42 98   @.m.7.k...2@..B.
+0330- 36 ED 21 46 18 32 00 37 10 05 0C 33 32 6B 64 37   6.!F.2.7...32kd7
+0340- 00 1E 01 68 37 04 05 07 01 6C 37 04 05 07 32 00   ...h7....l7...2.
+0350- 37 04 05 09 69 00 37 04 05 09 6D 64 6B 37 00 1E   7...i.7...mdk7..
+0360- 32 01 64 37 02 05 07 32 01 3A 03 00 00 67 EC 05   2.d7...2.:...g..
+0370- 0C 32 00 37 02 05 09 33 32 00 37 11 67 EC 05 0C   .2.7...32.7.g...
+0380- 33 32 00 3A 05 00 00 67 EC 05 0C 33 32 00 3A 06   32.:...g...32.:.
+0390- 00 00 67 EC 05 0C 33 32 64 45 44 0A 02 04 7B 48   ..g...32dED...{H
+03A0- 33 32 00 00 B9 53 45 54 55 50 43 4D 44 10 00 00   32...SETUPCMD...
+03B0- 01 00 52 45 53 45 54 43 4D 44 10 00 00 02 00 57   ..RESETCMD.....W
+03C0- 52 49 54 45 43 4D 44 10 00 00 03 00 52 45 41 44   RITECMD.....READ
+03D0- 43 4D 44 10 00 00 04 00 53 45 41 52 43 48 43 4D   CMD.....SEARCHCM
+03E0- 44 10 00 00 05 00 43 52 43 38 43 4D 44 10 00 00   D.....CRC8CMD...
+03F0- 06 00 53 45 41 52 43 48 5F 52 4F 4D 10 F0 00 00   ..SEARCH_ROM....
+0400- 00 53 54 41 52 54 01 53 54 4F 50 00 52 45 53 45   .START.STOP.RESE
+0410- 54 00 57 52 49 54 45 41 44 44 52 45 53 53 01 52   T.WRITEADDRESS.R
+0420- 45 41 44 41 44 44 52 45 53 53 01 57 52 49 54 45   EADADDRESS.WRITE
+0430- 42 59 54 45 01 57 52 49 54 45 42 49 54 53 02 52   BYTE.WRITEBITS.R
+0440- 45 41 44 42 59 54 45 00 52 45 41 44 42 49 54 53   EADBYTE.READBITS
+0450- 01 53 45 41 52 43 48 03 43 52 43 38 02            .SEARCH.CRC8.
+=============================================================================
+ @file     OneWire
+ @target   Propeller
+
+ 1-wire interface routines.
+ This routine is intended for clock frequencies of 20 MHz and above. Timing
+ automatically adjusts to the system clock frequency, but most accurate timing
+ is achieved if the clock frequency is evenly divisible by 1,000,000.
+
+ @author   Cam Thompson, Micromega Corporation 
+
+ Copyright (c) 2006 Parallax, Inc.
+ See end of file for terms of use.       
+
+ @version  V1.0 - July 15, 2006
+ @changes
+  - original version
+=============================================================================
+
+Object "OneWire" Interface:
+
+PUB  start(dataPin) : okay
+PUB  stop
+PUB  reset
+PUB  writeAddress(p)
+PUB  readAddress(p)
+PUB  writeByte(b)
+PUB  writeBits(b, n)
+PUB  readByte
+PUB  readBits(n)
+PUB  search(f, n, p)
+PUB  crc8(n, p)
+
+Program:  232 Longs
+Variable: 3 Longs
+
+__________________________
+PUB  start(dataPin) : okay
+
+
+_________
+PUB  stop
+
+
+__________
+PUB  reset
+
+
+____________________
+PUB  writeAddress(p)
+
+
+___________________
+PUB  readAddress(p)
+
+
+_________________
+PUB  writeByte(b)
+
+
+____________________
+PUB  writeBits(b, n)
+
+
+_____________
+PUB  readByte
+
+
+________________
+PUB  readBits(n)
+
+
+____________________
+PUB  search(f, n, p)
+
+
+_______________
+PUB  crc8(n, p)
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

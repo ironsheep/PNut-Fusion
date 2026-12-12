@@ -1,0 +1,577 @@
+Compiling...
+LR3DriverDemo_1_1.spin
+|-Servo32v7.spin
+  |-Servo32_Ramp_v2.spin
+|-FullDuplexSerial.spin
+|-Parallax Serial Terminal.spin
+Done.
+Program size is 3888 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: LASERSERVO
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: TXPIN
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: RXPIN
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: LEDR
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: LEDG
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: LEDY
+TYPE: 43   VALUE: 00002580 (00000000)   NAME: BAUD
+TYPE: 43   VALUE: 000005DC (00000000)   NAME: SCP
+TYPE: 43   VALUE: 0000005C (00000000)   NAME: END
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: A_START
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: A_STOP
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: GO_A
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: READ_MEASURES
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: GET_DISTANCE
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: CONVERT_STRING
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: FIXED_DEMO
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: SCAN_DEMO
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: PAUSE_M
+TYPE: 53   VALUE: 0000020B (00000004)   NAME: SIGNAL
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: RXSTR
+TYPE: 53   VALUE: 0000020D (00000004)   NAME: RXSTRTIME
+TYPE: 4F   VALUE: 0000000E (00000000)   NAME: SERVO
+TYPE: 4F   VALUE: 0000010F (00000000)   NAME: FDS
+TYPE: 4F   VALUE: 00000210 (00000000)   NAME: PST
+TYPE: 51   VALUE: 000F4240 (00000000)   NAME: _1US
+TYPE: 51   VALUE: 00001388 (00000000)   NAME: ZONEPERIOD
+TYPE: 51   VALUE: 00000BB8 (00000000)   NAME: NOGLITCHWINDOW
+TYPE: 51   VALUE: 000001F4 (00000000)   NAME: LOWRANGE
+TYPE: 51   VALUE: 000009C4 (00000000)   NAME: HIGHRANGE
+TYPE: 50   VALUE: 00000001 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: RAMP
+TYPE: 50   VALUE: 00000303 (00000000)   NAME: SETRAMP
+TYPE: 50   VALUE: 00000204 (00000000)   NAME: SET
+TYPE: 50   VALUE: 00000401 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000002 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: RXFLUSH
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: RXCHECK
+TYPE: 50   VALUE: 00000105 (00000000)   NAME: RXTIME
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: RX
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: TX
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000109 (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000020A (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000020B (00000000)   NAME: BIN
+TYPE: 51   VALUE: 00000010 (00000000)   NAME: CS
+TYPE: 51   VALUE: 0000000B (00000000)   NAME: CE
+TYPE: 51   VALUE: 0000000C (00000000)   NAME: CB
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: HM
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: PC
+TYPE: 51   VALUE: 0000000E (00000000)   NAME: PX
+TYPE: 51   VALUE: 0000000F (00000000)   NAME: PY
+TYPE: 51   VALUE: 0000000D (00000000)   NAME: NL
+TYPE: 51   VALUE: 0000000A (00000000)   NAME: LF
+TYPE: 51   VALUE: 00000003 (00000000)   NAME: ML
+TYPE: 51   VALUE: 00000004 (00000000)   NAME: MR
+TYPE: 51   VALUE: 00000005 (00000000)   NAME: MU
+TYPE: 51   VALUE: 00000006 (00000000)   NAME: MD
+TYPE: 51   VALUE: 00000009 (00000000)   NAME: TB
+TYPE: 51   VALUE: 00000008 (00000000)   NAME: BS
+TYPE: 51   VALUE: 00000007 (00000000)   NAME: BP
+TYPE: 51   VALUE: 00000040 (00000000)   NAME: BUFFER_LENGTH
+TYPE: 51   VALUE: 0000003F (00000000)   NAME: BUFFER_MASK
+TYPE: 51   VALUE: 00000031 (00000000)   NAME: MAXSTR_LENGTH
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000402 (00000000)   NAME: STARTRXTX
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000104 (00000000)   NAME: CHAR
+TYPE: 50   VALUE: 00000205 (00000000)   NAME: CHARS
+TYPE: 50   VALUE: 00000006 (00000000)   NAME: CHARIN
+TYPE: 50   VALUE: 00000107 (00000000)   NAME: STR
+TYPE: 50   VALUE: 00000108 (00000000)   NAME: STRIN
+TYPE: 50   VALUE: 00000209 (00000000)   NAME: STRINMAX
+TYPE: 50   VALUE: 0000010A (00000000)   NAME: DEC
+TYPE: 50   VALUE: 0000000B (00000000)   NAME: DECIN
+TYPE: 50   VALUE: 0000020C (00000000)   NAME: BIN
+TYPE: 50   VALUE: 0000000D (00000000)   NAME: BININ
+TYPE: 50   VALUE: 0000020E (00000000)   NAME: HEX
+TYPE: 50   VALUE: 0000000F (00000000)   NAME: HEXIN
+TYPE: 50   VALUE: 00000010 (00000000)   NAME: CLEAR
+TYPE: 50   VALUE: 00000011 (00000000)   NAME: CLEAREND
+TYPE: 50   VALUE: 00000012 (00000000)   NAME: CLEARBELOW
+TYPE: 50   VALUE: 00000013 (00000000)   NAME: HOME
+TYPE: 50   VALUE: 00000214 (00000000)   NAME: POSITION
+TYPE: 50   VALUE: 00000115 (00000000)   NAME: POSITIONX
+TYPE: 50   VALUE: 00000116 (00000000)   NAME: POSITIONY
+TYPE: 50   VALUE: 00000017 (00000000)   NAME: NEWLINE
+TYPE: 50   VALUE: 00000018 (00000000)   NAME: LINEFEED
+TYPE: 50   VALUE: 00000119 (00000000)   NAME: MOVELEFT
+TYPE: 50   VALUE: 0000011A (00000000)   NAME: MOVERIGHT
+TYPE: 50   VALUE: 0000011B (00000000)   NAME: MOVEUP
+TYPE: 50   VALUE: 0000011C (00000000)   NAME: MOVEDOWN
+TYPE: 50   VALUE: 0000001D (00000000)   NAME: TAB
+TYPE: 50   VALUE: 0000001E (00000000)   NAME: BACKSPACE
+TYPE: 50   VALUE: 0000001F (00000000)   NAME: BEEP
+TYPE: 50   VALUE: 00000020 (00000000)   NAME: RXCOUNT
+TYPE: 50   VALUE: 00000021 (00000000)   NAME: RXFLUSH
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: ASTACK
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: ACOG
+TYPE: 47   VALUE: 000000A0 (00000000)   NAME: DST
+TYPE: 47   VALUE: 000000A4 (00000000)   NAME: DELAY
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: MYSTR
+TYPE: 45   VALUE: 00000009 (00000000)   NAME: DATA
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SUCCESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: INDX
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DEC
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: H
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: A
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: B
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MSEC
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Q
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LED
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TIME
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CLC
+
+Distilled longs: 0
+
+OBJ bytes: 4109
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 70 03 20 0F E4 02 0E 03 44 00 00 00 9B 00 00 00   p. .....D.......
+0010- AB 00 00 00 B8 00 00 00 CB 00 00 00 E4 00 00 00   ................
+0020- F8 00 08 00 1F 01 00 00 91 01 10 00 31 02 04 00   ............1...
+0030- 3D 02 00 00 4A 02 04 00 8D 02 08 00 E4 02 BC 00   =...J...........
+0040- 30 08 4C 02 E0 0A 94 02 37 03 38 12 3E D6 1C 35   0.L.....7.8.>..5
+0050- C0 39 03 E8 F6 C9 80 A4 01 06 0E 01 01 38 14 05   .9...........8..
+0060- 0A 01 38 06 39 05 DC 06 0E 04 01 38 14 05 0A 01   ..8.9......8....
+0070- 3A 01 C2 00 06 10 01 01 06 10 10 01 39 13 88 05   :...........9...
+0080- 0A 01 38 0C 38 0A 35 39 25 80 06 0F 01 01 38 64   ..8.8.59%.....8d
+0090- 05 0A 01 05 02 01 39 1B 58 05 0A 01 05 08 32 01   ......9.X.....2.
+00A0- 05 03 37 01 43 15 28 36 EC 8A 80 A8 80 61 32 88   ..7.C.(6.....a2.
+00B0- 80 A8 0A 07 8A 80 A8 98 36 ED 21 32 01 87 80 C9   ........6.!2....
+00C0- 06 0F 08 01 39 1B 58 05 0A 01 05 05 32 67 00 35   ....9.X.....2g.5
+00D0- 98 80 A9 34 FB 0B 08 01 8B 80 A9 05 0C 04 70 00   ...4..........p.
+00E0- 05 06 C9 80 A0 04 68 32 01 8B 80 A9 38 14 05 0D   ......h2....8...
+00F0- 00 8B 80 A9 8B 80 A9 16 05 07 33 32 35 6D 68 08   ..........325mh.
+0100- 1F 66 AE 80 71 70 38 30 F9 70 38 39 FA F2 0A 04   .f..qp80.p89....
+0110- 0B 0E 04 0A 38 0A 6E 54 70 38 30 ED 6E 4C 09 61   ....8.nTp80.nL.a
+0120- 6C 33 32 01 C8 80 A0 06 10 0A 01 06 10 17 C8 80   l32.............
+0130- A0 38 DC FE C8 80 A0 39 27 10 FD F0 0A 0A 01 37   .8.....9'......7
+0140- 03 38 14 05 0B 04 80 49 C8 80 A0 39 27 10 FA C8   .8.....I...9'...
+0150- 80 A0 39 4E 20 FD F0 0A 09 01 38 11 38 14 05 0B   ..9N .....8.8...
+0160- 04 2F C8 80 A0 39 07 D0 FA C8 80 A0 39 75 30 FD   ./...9......9u0.
+0170- F0 0A 09 01 38 12 38 14 05 0B 04 15 C8 80 A0 38   ....8.8........8
+0180- DC F9 C8 80 A0 39 75 30 FA F2 0A 05 01 38 14 05   .....9u0.....8..
+0190- 0A 04 FF 8F 32 39 05 DC 38 64 ED 65 39 05 DC 38   ....29..8d.e9..8
+01A0- 64 EC 69 64 68 EC 6D 64 71 01 38 06 70 06 0E 04   d.idh.mdq.8.p...
+01B0- 01 38 C8 05 0A 01 C8 80 A0 06 10 0A 01 06 10 17   .8..............
+01C0- C8 80 A0 38 DC FE C8 80 A0 39 3A 98 FD F0 0A 0A   ...8.....9:.....
+01D0- 01 37 03 38 05 05 0B 04 80 49 C8 80 A0 39 3A 98   .7.8.....I...9:.
+01E0- FA C8 80 A0 39 61 A8 FD F0 0A 09 01 38 11 38 05   ....9a......8.8.
+01F0- 05 0B 04 2F C8 80 A0 39 61 A8 FA C8 80 A0 39 75   .../...9a.....9u
+0200- 30 FD F0 0A 09 01 38 12 38 05 05 0B 04 15 C8 80   0.....8.8.......
+0210- A0 38 05 F9 C8 80 A0 39 75 30 FA F2 0A 05 01 38   .8.....9u0.....8
+0220- 05 05 0A 64 68 72 02 FF 80 6C 64 ED 65 6C 68 ED   ...dhr...ld.elh.
+0230- 69 04 FF 73 32 3F 91 69 C8 80 A4 64 F4 6A CC 23   i..s2?.i...d.j.#
+0240- 32 64 3D D4 1C 01 68 05 0A 64 3D D4 18 32 35 69   2d=...h..d=..25i
+0250- 8B 80 B1 35 37 02 18 64 35 37 02 18 00 06 0F 06   ...57..d57......
+0260- 68 99 80 B1 6A 2E 68 36 ED 98 80 B1 38 5C FB 68   h...j.h6....8\.h
+0270- 37 02 F9 F0 0A 0C 00 06 0F 06 68 99 80 B1 6A 2E   7.........h...j.
+0280- 04 64 35 68 36 ED 99 80 B1 64 8B 80 B1 37 02 1C   .d5h6....d...7..
+0290- 32 35 6D 8B 80 B1 35 37 02 18 64 35 37 02 18 00   25m...57..d57...
+02A0- 68 06 0F 05 71 70 34 FB 0A 3D 70 6C 99 80 B1 6E   h...qp4..=pl...n
+02B0- 2E 6C 36 ED 98 80 B1 38 5C FB 6C 37 02 F9 F0 0A   .l6....8\.l7....
+02C0- 18 00 68 06 0F 05 71 70 34 FC 0A 04 6E 2E 04 09   ..h...qp4...n...
+02D0- 70 6C 99 80 B1 6E 2E 04 58 35 6C 36 ED 99 80 B1   pl...n..X5l6....
+02E0- 64 8B 80 B1 37 02 1C 32 CC 02 05 01 10 02 00 00   d...7..2........
+02F0- 32 02 00 00 3A 02 04 00 78 02 04 00 CC 02 90 01   2...:...x.......
+0300- F0 1F BD A0 8F 30 BD 08 04 1E FD 80 8F 32 BD 08   .....0.......2..
+0310- 04 1E FD 80 8F AC BC A0 20 1E FD 80 8F 22 BD A0   ........ ...."..
+0320- 20 1E FD 80 8F 24 BD A0 20 1E FD 80 8F 26 BD A0    ....$.. ....&..
+0330- 20 1E FD 80 8F 28 BD A0 56 EC BF 08 91 20 BD A0    ....(..V.... ..
+0340- 1C 48 FC 5C 2E A8 FC 5C 92 20 BD A0 25 5A FC 5C   .H.\...\. ..%Z.\
+0350- 2E A8 FC 5C 93 20 BD A0 25 5A FC 5C 2E A8 FC 5C   ...\. ..%Z.\...\
+0360- 94 20 BD A0 25 5A FC 5C 2E A8 FC 5C 0E 00 7C 5C   . ..%Z.\...\..|\
+0370- 01 0C FD A0 02 0E FD A0 04 10 FD A0 08 12 FD A0   ................
+0380- 10 14 FD A0 20 16 FD A0 40 18 FD A0 80 1A FD A0   .... ...@.......
+0390- 00 00 7C 5C 08 0C FD 2C 08 0E FD 2C 08 10 FD 2C   ..|\...,...,...,
+03A0- 08 12 FD 2C 08 14 FD 2C 08 16 FD 2C 08 18 FD 2C   ...,...,...,...,
+03B0- 08 1A FD 2C 00 00 7C 5C 00 2C FD A0 90 1E BD A0   ...,..|\.,......
+03C0- F1 2B BD A0 95 32 3D 85 30 00 70 5C 04 2B FD 80   .+...2=.0.p\.+..
+03D0- 08 2E FD A0 85 6E FC 54 85 74 FC 54 8F 0A BD 08   .....n.T.t.T....
+03E0- 04 1E FD 84 00 00 00 00 95 0A BD 80 55 6E BC 84   ............Un..
+03F0- 55 74 BC 84 37 2E FD E4 98 1C BD A0 95 1C BD 80   Ut..7...........
+0400- F1 BB BC A0 5D FC 3C E1 86 2C BD 70 5D FE 3C E1   ....].<..,.p].<.
+0410- 87 2C BD 70 5D 00 3D E1 88 2C BD 70 5D 02 3D E1   .,.p].=..,.p].=.
+0420- 89 2C BD 70 5D 04 3D E1 8A 2C BD 70 5D 06 3D E1   .,.p].=..,.p].=.
+0430- 8B 2C BD 70 5D 08 3D E1 8C 2C BD 70 5D 0A 3D E1   .,.p].=..,.p].=.
+0440- 8D 2C BD 70 96 E8 BF A0 5D 1C 3D 85 40 00 4C 5C   .,.p....].=.@.L\
+0450- 00 00 7C 5C 00 02 00 00 00 00 00 00 00 00 00 00   ..|\............
+0460- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0470- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0480- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0490- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04B0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04F0- 00 00 00 00 00 00 00 00 35 41 35 C0 3A 0F 42 40   ........5A5.:.B@
+0500- F6 39 13 88 F4 45 34 35 C0 3A 0F 42 40 F6 39 0B   .9...E45.:.B@.9.
+0510- B8 F4 ED 49 34 C7 18 47 2C 32 01 53 06 05 01 36   ...I4..G,2.S...6
+0520- 41 32 6C 64 D9 81 10 39 01 F4 68 E4 39 09 C4 E5   A2ld...9..h.9...
+0530- 71 35 64 E4 37 24 E5 65 35 C0 3A 0F 42 40 F6 70   q5d.7$.e5.:.B@.p
+0540- F4 39 02 6C F6 39 02 6C F4 64 D9 80 90 70 68 FC   .9.l.9.l.d...ph.
+0550- 0A 06 36 64 3D B6 04 04 35 64 3D B6 3F 96 4D 32   ..6d=...5d=.?.M2
+0560- 39 01 F4 68 E4 39 09 C4 E5 6D 35 64 E4 37 24 E5   9..h.9...m5d.7$.
+0570- 65 40 35 FC 0A 0E 35 C0 3A 0F 42 40 F6 6C F4 64   e@5...5.:.B@.l.d
+0580- D9 10 04 14 35 C0 3A 0F 42 40 F6 6C F4 39 02 6C   ....5.:.B@.l.9.l
+0590- F6 39 02 6C F4 64 D9 10 64 D8 10 64 D9 80 90 6C   .9.l.d..d..d...l
+05A0- 68 FC 0A 06 36 64 3D B6 04 04 35 64 3D B6 3F 96   h...6d=...5d=.?.
+05B0- 4D 32 00 00 80 02 02 00 78 02 00 00 F0 ED BC A0   M2......x.......
+05C0- 76 EE BC A0 80 EE FC 80 77 F0 BC A0 80 F0 FC 80   v.......w.......
+05D0- 01 F8 FC 85 78 F8 B0 08 66 E0 FC 5C 01 FA FC 85   ....x...f..\....
+05E0- 78 FA B0 08 66 E0 FC 5C 01 FC FC 85 78 FC B0 08   x...f..\....x...
+05F0- 66 E0 FC 5C 01 00 FD 85 78 00 B1 08 66 E0 FC 5C   f..\....x...f..\
+0600- 01 02 FD 85 78 02 B1 08 66 E0 FC 5C 01 04 FD 85   ....x...f..\....
+0610- 78 04 B1 08 66 E0 FC 5C 01 06 FD 85 78 06 B1 08   x...f..\....x...
+0620- 66 E0 FC 5C 01 08 FD 85 78 08 B1 08 66 E0 FC 5C   f..\....x...f..\
+0630- 01 0A FD 85 78 0A B1 08 66 E0 FC 5C 01 0C FD 85   ....x...f..\....
+0640- 78 0C B1 08 66 E0 FC 5C 01 0E FD 85 78 0E B1 08   x...f..\....x...
+0650- 66 E0 FC 5C 01 10 FD 85 78 10 B1 08 66 E0 FC 5C   f..\....x...f..\
+0660- 01 12 FD 85 78 12 B1 08 66 E0 FC 5C 01 14 FD 85   ....x...f..\....
+0670- 78 14 B1 08 66 E0 FC 5C 01 16 FD 85 78 16 B1 08   x...f..\....x...
+0680- 66 E0 FC 5C 01 18 FD 85 78 18 B1 08 66 E0 FC 5C   f..\....x...f..\
+0690- 01 1A FD 85 78 1A B1 08 66 E0 FC 5C 01 1C FD 85   ....x...f..\....
+06A0- 78 1C B1 08 66 E0 FC 5C 01 1E FD 85 78 1E B1 08   x...f..\....x...
+06B0- 66 E0 FC 5C 01 20 FD 85 78 20 B1 08 66 E0 FC 5C   f..\. ..x ..f..\
+06C0- 01 22 FD 85 78 22 B1 08 66 E0 FC 5C 01 24 FD 85   ."..x"..f..\.$..
+06D0- 78 24 B1 08 66 E0 FC 5C 01 26 FD 85 78 26 B1 08   x$..f..\.&..x&..
+06E0- 66 E0 FC 5C 01 28 FD 85 78 28 B1 08 66 E0 FC 5C   f..\.(..x(..f..\
+06F0- 01 2A FD 85 78 2A B1 08 66 E0 FC 5C 01 2C FD 85   .*..x*..f..\.,..
+0700- 78 2C B1 08 66 E0 FC 5C 01 2E FD 85 78 2E B1 08   x,..f..\....x...
+0710- 66 E0 FC 5C 01 30 FD 85 78 30 B1 08 66 E0 FC 5C   f..\.0..x0..f..\
+0720- 01 32 FD 85 78 32 B1 08 66 E0 FC 5C 01 34 FD 85   .2..x2..f..\.4..
+0730- 78 34 B1 08 66 E0 FC 5C 01 36 FD 85 78 36 B1 08   x4..f..\.6..x6..
+0740- 66 E0 FC 5C 01 38 FD 85 78 38 B1 08 66 E0 FC 5C   f..\.8..x8..f..\
+0750- 00 00 7C 5C 76 F4 BC 08 77 F6 BC 08 71 00 4C 5C   ..|\v...w...q.L\
+0760- 7B F4 3C 87 75 F4 90 80 75 F4 84 84 76 F4 3C 08   {.<.u...u...v.<.
+0770- 04 EC FC 80 04 EE FC 80 04 F0 FC 80 00 00 7C 5C   ..............|\
+0780- 00 00 00 00 6C 00 7C 5C 00 00 00 00 00 00 00 00   ....l.|\........
+0790- 6C 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00   l...............
+07A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07B0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07C0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07D0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07E0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+07F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0800- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0810- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0820- 00 00 00 00 00 00 00 00 00 00 00 00 34 C7 08 64   ............4..d
+0830- 2C 32 00 00 B0 02 0C 00 80 01 00 00 A2 01 00 00   ,2..............
+0840- B0 01 00 00 BA 01 00 00 CD 01 04 00 EA 01 00 00   ................
+0850- F6 01 00 00 17 02 00 00 24 02 08 00 70 02 00 00   ........$...p...
+0860- 98 02 00 00 F0 A9 BC A0 10 A8 FC 80 54 AA BC 08   ............T...
+0870- 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08   ....U..,....T...
+0880- 01 BE FC A0 55 BE BC 2C 04 A8 FC 80 54 AE BC 08   ....U..,....T...
+0890- 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08   ....T.......T...
+08A0- 5A C0 BC A0 10 C0 FC 80 04 AE 7C 62 02 AE 7C 61   Z.........|b..|a
+08B0- 5F E8 9B 68 5F EC AB 68 33 C8 FC A0 64 BC BC 5C   _..h_..h3...d..\
+08C0- 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C 09 B8 FC A0   ..|b..<a..d\....
+08D0- 58 BA BC A0 01 BA FC 28 F1 BB BC 80 58 BA BC 80   X......(....X...
+08E0- 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1   d..\].........|.
+08F0- 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4   ..L\..<a...0....
+0900- 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C   ...(...`..|b...l
+0910- F0 AB BC 08 5A AA BC 80 55 B6 3C 00 5A AA BC 84   ....Z...U.<.Z...
+0920- 01 AA FC 80 0F AA FC 60 F0 AB 3C 08 16 00 7C 5C   .......`..<...|\
+0930- 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80 54 AA BC 08   ^..\........T...
+0940- 04 A8 FC 80 54 AC BC 08 56 AA 3C 86 33 00 68 5C   ....T...V.<.3.h\
+0950- 60 AC BC 80 56 C2 BC 00 60 AC BC 84 01 AC FC 80   `...V...`.......
+0960- 0F AC FC 60 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C   ...`T.<....h...,
+0970- 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62   ...h..........|b
+0980- 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70   ..|a...l...)_..p
+0990- 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0   _..tX...^..\c...
+09A0- F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4   ......|.M.L\F...
+09B0- 33 00 7C 5C 01 05 02 47 35 37 01 1A 57 67 37 21   3.|\...G57..Wg7!
+09C0- 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34 C7 30 47 28   .5.p.. .(.$4.0G(
+09D0- 36 EC 42 80 61 32 40 0A 05 42 98 36 ED 21 47 35   6.B.a2@..B.6.!G5
+09E0- 38 09 1A 32 00 05 04 35 FE 0A 02 04 77 32 62 3E   8..2...5....w2b>
+09F0- 48 44 FB 0A 0B 48 98 28 61 48 36 EC 37 23 E8 49   HD...H.(aH6.7#.I
+0A00- 32 3F 91 69 00 05 04 62 80 35 FE 3F 91 68 ED 35   2?.i...b.5.?.h.5
+0A10- C0 39 03 E8 F6 F6 64 FA F2 0B 02 04 67 32 00 05   .9....d.....g2..
+0A20- 04 62 80 35 F9 0A 02 04 75 32 50 4C 36 EC 37 23   .b.5....u2PL6.7#
+0A30- E8 FB 0B 02 04 74 64 4C 99 38 4C 36 EC 37 23 E8   .....tdL.8L6.7#.
+0A40- 4D 5C 37 02 E8 0A 03 01 05 06 32 64 16 08 08 01   M\7.......2d....
+0A50- 66 AE 80 05 07 09 78 32 64 37 1E FC 6D 64 35 F9   f.....x2d7..md5.
+0A60- 0A 0A 64 6C EC E9 65 01 38 2D 05 07 3B 3B 9A CA   ..dl..e.8-..;;..
+0A70- 00 69 38 0A 08 2D 64 68 FE 0A 16 01 64 68 F6 38   .i8..-dh....dh.8
+0A80- 30 EC 6C 68 36 FC F4 EC 05 07 68 66 57 62 1C 04   0.lh6.....hfWb..
+0A90- 0C 60 68 36 FC F2 0A 05 01 38 30 05 07 38 0A 6A   .`h6.....80..8.j
+0AA0- 56 09 53 32 37 02 68 ED 37 00 E3 66 43 68 08 1B   V.S27.h.7..fCh..
+0AB0- 01 35 39 02 93 37 01 66 C1 37 23 E8 38 30 38 39   .59..7.f.7#.8089
+0AC0- 12 38 41 38 46 12 0F 05 07 09 65 32 37 04 68 ED   .8A8F.....e27.h.
+0AD0- 66 43 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05 07   fCh...6f.6.80...
+0AE0- 09 73 32 00 40 04 24 00 E0 01 00 00 F4 01 00 00   .s2.@.$.........
+0AF0- 17 02 00 00 25 02 00 00 46 02 00 00 50 02 00 00   ....%...F...P...
+0B00- 5C 02 00 00 69 02 00 00 6F 02 00 00 8F 02 08 00   \...i...o.......
+0B10- DB 02 00 00 ED 02 00 00 04 03 00 00 16 03 00 00   ................
+0B20- 3E 03 00 00 50 03 00 00 56 03 00 00 5C 03 00 00   >...P...V...\...
+0B30- 62 03 00 00 67 03 00 00 75 03 00 00 7F 03 00 00   b...g...u.......
+0B40- 89 03 00 00 8F 03 00 00 95 03 00 00 A0 03 00 00   ................
+0B50- AB 03 00 00 B6 03 00 00 C1 03 00 00 C7 03 00 00   ................
+0B60- CD 03 00 00 D3 03 00 00 E0 03 00 00 EA 03 00 00   ................
+0B70- FD 03 08 00 F0 A9 BC A0 10 A8 FC 80 54 AA BC 08   ............T...
+0B80- 01 B2 FC A0 55 B2 BC 2C 04 A8 FC 80 54 AA BC 08   ....U..,....T...
+0B90- 01 BE FC A0 55 BE BC 2C 04 A8 FC 80 54 AE BC 08   ....U..,....T...
+0BA0- 04 A8 FC 80 54 B0 BC 08 04 A8 FC 80 54 B4 BC 08   ....T.......T...
+0BB0- 5A C0 BC A0 40 C0 FC 80 04 AE 7C 62 02 AE 7C 61   Z...@.....|b..|a
+0BC0- 5F E8 9B 68 5F EC AB 68 33 C8 FC A0 64 BC BC 5C   _..h_..h3...d..\
+0BD0- 01 AE 7C 62 F2 B3 3C 61 16 00 64 5C 09 B8 FC A0   ..|b..<a..d\....
+0BE0- 58 BA BC A0 01 BA FC 28 F1 BB BC 80 58 BA BC 80   X......(....X...
+0BF0- 64 BC BC 5C 5D A8 BC A0 F1 A9 BC 84 00 A8 7C C1   d..\].........|.
+0C00- 1F 00 4C 5C F2 B3 3C 61 01 B6 FC 30 1E B8 FC E4   ..L\..<a...0....
+0C10- 17 B6 FC 28 FF B6 FC 60 01 AE 7C 62 FF B6 D4 6C   ...(...`..|b...l
+0C20- F0 AB BC 08 5A AA BC 80 55 B6 3C 00 5A AA BC 84   ....Z...U.<.Z...
+0C30- 01 AA FC 80 3F AA FC 60 F0 AB 3C 08 16 00 7C 5C   ....?..`..<...|\
+0C40- 5E C8 BC 5C F0 A9 BC A0 08 A8 FC 80 54 AA BC 08   ^..\........T...
+0C50- 04 A8 FC 80 54 AC BC 08 56 AA 3C 86 33 00 68 5C   ....T...V.<.3.h\
+0C60- 60 AC BC 80 56 C2 BC 00 60 AC BC 84 01 AC FC 80   `...V...`.......
+0C70- 3F AC FC 60 54 AC 3C 08 00 C3 FC 68 02 C2 FC 2C   ?..`T.<....h...,
+0C80- 01 C2 FC 68 0B C4 FC A0 F1 C7 BC A0 04 AE 7C 62   ...h..........|b
+0C90- 02 AE 7C 61 01 C2 E0 6C 01 C2 FC 29 5F E8 AB 70   ..|a...l...)_..p
+0CA0- 5F EC 97 74 58 C6 BC 80 5E C8 BC 5C 63 A8 BC A0   _..tX...^..\c...
+0CB0- F1 A9 BC 84 00 A8 7C C1 4D 00 4C 5C 46 C4 FC E4   ......|.M.L\F...
+0CC0- 33 00 7C 5C 00 37 24 38 1E 35 64 05 02 61 35 C0   3.|\.7$8.5d..a5.
+0CD0- 3F 91 EC 23 01 05 10 32 01 05 03 47 35 37 01 1A   ?..#...2...G57..
+0CE0- 57 67 37 21 1E 35 C0 70 F6 C9 20 8B 28 C9 24 34   Wg7!.5.p.. .(.$4
+0CF0- C7 80 90 47 28 36 EC 42 80 61 32 40 0A 05 42 98   ...G(6.B.a2@..B.
+0D00- 36 ED 21 47 35 38 09 1A 32 50 4C 36 EC 37 25 E8   6.!G58..2PL6.7%.
+0D10- FB 0B 02 04 74 64 4C 99 68 4C 36 EC 37 25 E8 4D   ....tdL.hL6.7%.M
+0D20- 5C 37 02 E8 0A 03 01 05 06 32 68 08 06 01 64 05   \7.......2h...d.
+0D30- 04 09 7A 32 00 05 22 62 80 35 F9 0A 02 04 75 32   ..z2.."b.5....u2
+0D40- 64 16 08 08 01 66 AE 80 05 04 09 78 32 01 64 34   d....f.....x2.d4
+0D50- 05 09 32 6A BE 0A 10 00 05 06 66 AE 82 80 38 0D   ..2j......f...8.
+0D60- FC 0A 02 04 02 04 6C 64 64 36 ED 80 38 0D FC EC   ......ldd6..8...
+0D70- 82 18 32 64 37 1E FC 6D 64 35 F9 0A 0A 64 6C EC   ..2d7..md5...dl.
+0D80- E9 65 01 38 2D 05 04 3B 3B 9A CA 00 69 38 0A 08   .e.8-..;;...i8..
+0D90- 2D 64 68 FE 0A 16 01 64 68 F6 38 30 EC 6C 68 36   -dh....dh.80.lh6
+0DA0- FC F4 EC 05 04 68 66 57 62 1C 04 0C 60 68 36 FC   .....hfWb...`h6.
+0DB0- F2 0A 05 01 38 30 05 04 38 0A 6A 56 09 53 32 01   ....80..8.jV.S2.
+0DC0- 8B 80 A8 38 31 05 09 00 8B 80 A8 38 0A 05 23 61   ...81......8..#a
+0DD0- 32 37 04 68 ED 66 43 68 08 0D 01 36 66 C1 36 E8   27.h.fCh...6f.6.
+0DE0- 38 30 EC 05 04 09 73 32 01 8B 80 A8 38 31 05 09   80....s2....81..
+0DF0- 00 8B 80 A8 37 00 05 23 61 32 37 02 68 ED 37 00   ....7..#a27.h.7.
+0E00- E3 66 43 68 08 1B 01 35 39 03 39 37 01 66 C1 37   .fCh...59.97.f.7
+0E10- 23 E8 38 30 38 39 12 38 41 38 46 12 0F 05 04 09   #.8089.8A8F.....
+0E20- 65 32 01 8B 80 A8 38 31 05 09 00 8B 80 A8 37 03   e2....81......7.
+0E30- 05 23 61 32 01 37 03 05 04 32 01 38 0B 05 04 32   .#a2.7...2.8...2
+0E40- 01 38 0C 05 04 32 01 36 05 04 32 01 37 00 05 04   .8...2.6..2.7...
+0E50- 01 64 05 04 01 68 05 04 32 01 38 0E 05 04 01 64   .d...h..2.8....d
+0E60- 05 04 32 01 37 23 05 04 01 64 05 04 32 01 38 0D   ..2.7#...d..2.8.
+0E70- 05 04 32 01 38 0A 05 04 32 64 08 07 01 37 21 05   ..2.8...2d...7!.
+0E80- 04 09 79 32 64 08 07 01 37 01 05 04 09 79 32 64   ..y2d...7....y2d
+0E90- 08 07 01 38 05 05 04 09 79 32 64 08 07 01 38 06   ...8....y2d...8.
+0EA0- 05 04 09 79 32 01 38 09 05 04 32 01 37 02 05 04   ...y2.8...2.7...
+0EB0- 32 01 37 22 05 04 32 44 48 ED 61 37 05 60 35 F9   2.7"..2DH.a7.`5.
+0EC0- F4 62 4D 32 00 05 22 35 FE 0A 02 04 77 32 62 1C   .bM2.."5....w2b.
+0ED0- 48 44 FB 0A 0B 48 98 28 61 48 36 EC 37 25 E8 49   HD...H.(aH6.7%.I
+0EE0- 32 35 72 80 61 64 72 AE 90 6E 80 35 FC 0B 23 38   25r.adr..n.5..#8
+0EF0- 0E E7 6E B6 38 DF E8 EC 38 27 6C 38 38 FA F4 EC   ..n.8...8'l88...
+0F00- 6D 6C 34 FA 6C 68 F9 F0 0A 06 60 68 F4 6C EC 61   ml4.lh....`h.l.a
+0F10- 04 53 68 38 0A FC 64 80 38 2D FC F0 0A 03 60 E6   .Sh8..d.8-....`.
+0F20- 61 32 00 00 0C 5F 43 4C 4B 4D 4F 44 45 10 08 04   a2..._CLKMODE...
+0F30- 00 00 5F 58 49 4E 46 52 45 51 10 40 4B 4C 00 4C   .._XINFREQ.@KL.L
+0F40- 41 53 45 52 53 45 52 56 4F 10 06 00 00 00 54 58   ASERSERVO.....TX
+0F50- 50 49 4E 10 0A 00 00 00 52 58 50 49 4E 10 0C 00   PIN.....RXPIN...
+0F60- 00 00 4C 45 44 52 10 10 00 00 00 4C 45 44 47 10   ..LEDR.....LEDG.
+0F70- 11 00 00 00 4C 45 44 59 10 12 00 00 00 42 41 55   ....LEDY.....BAU
+0F80- 44 10 80 25 00 00 53 43 50 10 DC 05 00 00 45 4E   D..%..SCP.....EN
+0F90- 44 10 5C 00 00 00 49 4E 49 54 00 41 5F 53 54 41   D.\...INIT.A_STA
+0FA0- 52 54 00 41 5F 53 54 4F 50 00 47 4F 5F 41 00 52   RT.A_STOP.GO_A.R
+0FB0- 45 41 44 5F 4D 45 41 53 55 52 45 53 00 47 45 54   EAD_MEASURES.GET
+0FC0- 5F 44 49 53 54 41 4E 43 45 00 43 4F 4E 56 45 52   _DISTANCE.CONVER
+0FD0- 54 5F 53 54 52 49 4E 47 02 46 49 58 45 44 5F 44   T_STRING.FIXED_D
+0FE0- 45 4D 4F 00 53 43 41 4E 5F 44 45 4D 4F 00 50 41   EMO.SCAN_DEMO.PA
+0FF0- 55 53 45 5F 4D 01 53 49 47 4E 41 4C 02 52 58 53   USE_M.SIGNAL.RXS
+1000- 54 52 01 52 58 53 54 52 54 49 4D 45 02            TR.RXSTRTIME.
+**************************************************************************************************************
+**************************************************************************************************************
+                             LR3DriverDemo (2).spin                              
+                        Copyright(C)2011 Thomas J. McLean                         
+                        See End of File for Terms of Use.        
+**************************************************************************************************************
+**************************************************************************************************************
+
+   This is a Parallax Propeller combined driver/demo for the LR3 Laser RangeFinder.  
+The LR3($149 at porcupineelectronics.com)is an interface board that,with a 
+microcontroller such as the Propeller,operates the Fluke 411D compact handheld laser
+rangefinder($104 at Amazon.com).The LR3,when installed into the Fluke 411D,uses a red laser
+to measure distances in millimeters up to 30 meters(98.5 feet)with a +/-3 millimeter accuracy.
+The LR3/Fluke 411D unit can be used with autonomous robots.This unit can,for example,be
+affixed to a standard servo by attaching a servo horn to the removable battery door on the
+bottom of the Fluke and used for distance measurements,object avoidance,target acquisition or
+P.I.D. tracking,in fixed or scanning mode,with continuous measurement readings.This program
+has two demos for using the laser in fixed and scanning modes with the laser attached to a servo. 
+   For more information on the LR3,including a data sheet and a video showing how to install
+the LR3 into the Fluke,visit porcupineelectronics.com.Questions about the LR3 can be
+directed to richard@porcupineelectronics.com.See Note below.
+
+History:
+Ver.1:first release   
+Ver.2:combined 2 cogs into 1 cog;added out of range pause at end of Demos
+
+Last Revised 06/12/11
+                                                                
+
+Object "LR3DriverDemo_1_1" Interface:
+
+PUB  Init
+PUB  A_Start : success
+PUB  A_Stop
+PUB  Go_A
+PUB  Read_Measures
+PUB  Get_Distance
+PUB  Convert_String(ptr, indx)
+PUB  Fixed_Demo
+PUB  Scan_Demo
+PUB  Pause_m(msec)
+PUB  Signal(led, time)
+PUB  RxStr(strptr)
+PUB  RxStrTime(strptr, ms)
+
+Program:  968 Longs
+Variable: 220 Longs
+
+_________
+PUB  Init
+
+
+______________________
+PUB  A_Start : success
+
+
+___________
+PUB  A_Stop
+
+
+_________
+PUB  Go_A
+
+
+__________________
+PUB  Read_Measures
+
+
+_________________
+PUB  Get_Distance
+
+
+______________________________
+PUB  Convert_String(ptr, indx)
+
+
+_______________
+PUB  Fixed_Demo
+
+This works with fixed targets.It also works with a target moving directly away from or
+towards the laser,or a target moving across the laser's field of view,if the target width,
+range,speed,shape and composition are such that the laser can get readings on the target. 
+
+______________
+PUB  Scan_Demo
+
+This works with fixed or moving targets depending on target width,range,speed,shape and composition.    
+
+__________________
+PUB  Pause_m(msec)
+
+
+______________________
+PUB  Signal(led, time)
+
+
+__________________
+PUB  RxStr(strptr)
+
+
+__________________________
+PUB  RxStrTime(strptr, ms)
+
+------------------------------------------------------------------------------------------
+                                 END OF PROGRAM
+------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+                                    NOTES
+------------------------------------------------------------------------------------------
+                
+
+                          NOTE FOR LR3 AND FLUKE 411D
+                          
+                          
+       -The LR3 continuously returns ASCII strings at 10/sec in the form of "12345\r\n" where
+        "12345" is an example of a 5 digit string in millimeters,and "\r\n" is the LR3 carriage
+        return and line feed.There are no extra bytes at the beginning or end of a string.
+        See the data sheet at porcupineelectronics.com for more information.
+       -The LR3 runs on +3.3v.It can also run on +5v because the LR3 has a voltage regulator but
+        there's no need to run it on +5v.
+       -The operating temperature of the Fluke should be ~82°F or less.You can monitor the operating
+        temperature with a laser thermometer($25 at harborfreight.com).If the operating temperature
+        gets too high the laser will stop working properly.In higher ambient temperatures things
+        seem to work better with heatsinks on the Prop board's 3.3v and 5v voltage regulators
+        (#276-1363 at radioshack.com).
+       -The LR3 will not work with the other Fluke rangefinders,416D(60 meters)and 421D(100 meters),
+        because they have different LCDs from the Fluke 411D for which the LR3 was designed.  
+       -The Fluke can be purchased at places other than Amazon,but Amazon gives free shipping.
+       -When you get the Fluke,be sure to try it out several times to make sure it works properly
+        because the warranty will void when you take it apart.
+       -Review the Fluke instruction manual on the CD that comes with the Fluke. 
+       -Be sure to put the Fluke in millimeter mode before you take it apart.
+       -You'll need a No.2 Torx screwdriver to take the Fluke apart(Ace Hardware).
+       -Measurements are calculated from the rear of the Fluke,not the front.
+       -Carefully follow all the instructions in the video at porcupineelectronics.com when
+        taking apart the Fluke and installing the LR3.
+       -You won't use the Fluke AAA batteries when the LR3 is installed,so you could attach a
+        servo horn to the battery door then reinstall the battery door on the completed unit.
+        A temporary way to attach the Fluke to a servo is to use a round servo horn with a
+        piece of double-stick foam tape.
+       -The Fluke will not read measurements if a target is moving too quickly across its field
+        of view,or if the Fluke itself is scanning too quickly,or if a target is outside its
+        effective range of approximately 220mm to 30000mm.The PST displays zeros for non-measurements.             
+       -Try long range experiments in low ambient light so you can see the laser.
+       -For targets,metal works best because it doesn't absorb any light,so long as it's not too
+        shiny.I've had very good results with thin aluminum("aluminum flashing" at Home Depot or
+        Ace Hardware)spray painted a flat color.Even red works very well,so target color may not matter.
+       -In addition to the installation instructions in the video,you'll need to do the following:         
+        1.You'll need to solder four wires to the four clearly marked solder holes by "J4" on the LR3.
+          I used:red for +5v;black for Ground;blue for RX;and white for TX.These wires are attached
+          to the Propeller board as noted in the program.I use a 1k resistor on the LR3 TX wire.To
+          deal with the wires more easily,especially while scanning,I start with 24" or longer wires,          
+          twist them together a bit,then wind them tighty around a pencil for a strain relief wire
+          coil.You can then stretch out the coil a bit for more flexibility.          
+        2.You'll have to dremel out more of the rear top of the Fluke to allow for the four wires
+          you'll attach to come out the rear.The other connector at the rear is for a USB cord
+          that comes with the LR3 in case you want to run the LR3 directly to your computer.The
+          LR3 website has software you can download for this method of using the laser.
+        3.Snip off the two small L-shaped prongs on the underside top of the Fluke that are positioned
+          over the middle of the 40 pin ribbon connector that comes with the LR3,in order to better
+          re-close the unit.If you're having trouble re-closing the unit,you may have to dremel out
+          more of the top rear that's over the USB connector.          
+        4.After the unit was reassembled,I ran a strip of black electrical tape around the rear
+          of the unit to keep dust out.
+          
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

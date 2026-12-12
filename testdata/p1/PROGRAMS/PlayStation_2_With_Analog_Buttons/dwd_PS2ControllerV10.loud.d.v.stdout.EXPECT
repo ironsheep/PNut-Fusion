@@ -1,0 +1,465 @@
+Compiling...
+dwd_PS2ControllerV10.spin
+Done.
+Program size is 1468 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: PULSE_HIGH_US
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: PULSE_LOW_US
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: DELAY_US
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: _NUMBEROFCONTROLLERBUTTONS
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: _NUMBEROFANALOGBUTTONS
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _STREAMDATA
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _CONFIGANALOG
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: _CONFIGDIGITAL
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: _ANALOGBUTTONS
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _STAYDIGITAL
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _TODIGITAL
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: _STAYANALOG
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: _TOANALOG
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: _ONANALOGBUTTONS
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: _OFFANALOGBUTTONS
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: _SQUAREPS2
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: _CROSSPS2
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: _CIRCLEPS2
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: _TRIANGLEPS2
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: _R1PS2
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: _L1PS2
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: _R2PS2
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: _L2PS2
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: _LEFTARROWPS2
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: _DOWNARROWPS2
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: _RIGHTARROWPS2
+TYPE: 43   VALUE: 0000000B (00000000)   NAME: _UPARROWPS2
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: _STARTPS2
+TYPE: 43   VALUE: 0000000D (00000000)   NAME: _RIGHTJOYSTICKPS2
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: _LEFTJOYSTICKPS2
+TYPE: 43   VALUE: 0000000F (00000000)   NAME: _SELECTPS2
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: ANALOG
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: DIGITAL
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: ANALOGBUTTONS
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: FIRST_PIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PULSE_HIGH_TICKS
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PULSE_LOW_TICKS
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: DELAY_TICKS
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: DELAY_REQUESTS_TICKS
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: COMMAND
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: SUBCOMMAND
+TYPE: 4A   VALUE: 00000018 (00000000)   NAME: WAVE
+TYPE: 4A   VALUE: 00000088 (00000070)   NAME: PRELOOP
+TYPE: 4A   VALUE: 0000008C (00000074)   NAME: MAINLOOP
+TYPE: 4A   VALUE: 000000A4 (0000008c)   NAME: JUMPTABLE
+TYPE: 4A   VALUE: 000000B4 (0000009c)   NAME: NORMALREAD
+TYPE: 4A   VALUE: 000000B8 (000000a0)   NAME: SMALLREAD
+TYPE: 4A   VALUE: 0000010C (000000f4)   NAME: PENTAREAD
+TYPE: 4A   VALUE: 00000188 (00000170)   NAME: BITSTOBYTES
+TYPE: 4A   VALUE: 00000190 (00000178)   NAME: BIT	
+TYPE: 4A   VALUE: 000001AC (00000194)   NAME: BITSTOBYTES_RET
+TYPE: 4A   VALUE: 000001B0 (00000198)   NAME: LONGTOBYTES
+TYPE: 4A   VALUE: 000001B4 (0000019c)   NAME: BYTE
+TYPE: 4A   VALUE: 000001C4 (000001ac)   NAME: LONGTOBYTES_RET
+TYPE: 4A   VALUE: 000001C8 (000001b0)   NAME: LONGTOBYTESREV
+TYPE: 4A   VALUE: 000001D0 (000001b8)   NAME: BYTE
+
+TYPE: 4A   VALUE: 000001E0 (000001c8)   NAME: LONGTOBYTESREV_RET
+TYPE: 4A   VALUE: 000001E4 (000001cc)   NAME: LONGTOBYTESLR
+TYPE: 4A   VALUE: 00000214 (000001fc)   NAME: LONGTOBYTESLR_RET
+TYPE: 4A   VALUE: 00000218 (00000200)   NAME: LONGTOBYTESARROWS
+TYPE: 4A   VALUE: 00000248 (00000230)   NAME: LONGTOBYTESARROWS_RET
+TYPE: 4A   VALUE: 0000024C (00000234)   NAME: DOUBLETXRX
+TYPE: 4A   VALUE: 00000298 (00000280)   NAME: DOUBLETXRX_RET
+TYPE: 4A   VALUE: 0000029C (00000284)   NAME: PENTATXRX
+TYPE: 4A   VALUE: 00000324 (0000030c)   NAME: PENTATXRX_RET
+TYPE: 4A   VALUE: 00000328 (00000310)   NAME: CONFIGANALOG
+TYPE: 4A   VALUE: 00000330 (00000318)   NAME: CONFIGANALOGSUB
+TYPE: 4A   VALUE: 0000038C (00000374)   NAME: CONFIGANALOGSUB_RET
+TYPE: 4A   VALUE: 00000390 (00000378)   NAME: CONFIGDIGITAL
+TYPE: 4A   VALUE: 000003F4 (000003dc)   NAME: CONFIGANALOGBUTTONS
+TYPE: 4A   VALUE: 00000440 (00000428)   NAME: TXRX
+TYPE: 4A   VALUE: 00000450 (00000438)   NAME: BIT
+TYPE: 4A   VALUE: 00000478 (00000460)   NAME: TXRX_RET
+TYPE: 4A   VALUE: 0000047C (00000464)   NAME: ZERO
+TYPE: 4A   VALUE: 00000480 (00000468)   NAME: PS2DATA0ADDRESS
+TYPE: 4A   VALUE: 00000484 (0000046c)   NAME: PS2DATA1ADDRESS
+TYPE: 4A   VALUE: 00000488 (00000470)   NAME: PS2DATA2ADDRESS
+TYPE: 4A   VALUE: 0000048C (00000474)   NAME: PS2DATA3ADDRESS
+TYPE: 4A   VALUE: 00000490 (00000478)   NAME: PS2DATA4ADDRESS
+TYPE: 4A   VALUE: 00000494 (0000047c)   NAME: ALLBUTTONSADDRESS
+TYPE: 4A   VALUE: 00000498 (00000480)   NAME: DEBUGLONGADDRESS
+TYPE: 4A   VALUE: 0000049C (00000484)   NAME: JOYSTICKADDRESS
+TYPE: 4A   VALUE: 000004A0 (00000488)   NAME: DBUTTONSADDRESS
+TYPE: 4A   VALUE: 000004A4 (0000048c)   NAME: ABUTTONSADDRESS
+TYPE: 4A   VALUE: 000004A8 (00000490)   NAME: MODEADDRESS
+TYPE: 4A   VALUE: 000004AC (00000494)   NAME: DATASIZEADDRESS
+TYPE: 4A   VALUE: 000004B0 (00000498)   NAME: COMMANDPTR
+TYPE: 4A   VALUE: 000004B4 (0000049c)   NAME: DEVICEMODENIBBLE
+TYPE: 4A   VALUE: 000004B8 (000004a0)   NAME: ANALOGMODE
+TYPE: 4A   VALUE: 000004BC (000004a4)   NAME: DIGITALMODE
+TYPE: 4A   VALUE: 000004C0 (000004a8)   NAME: READCONTROLLER
+TYPE: 4A   VALUE: 000004C4 (000004ac)   NAME: ENTERCONFIG
+TYPE: 4A   VALUE: 000004C8 (000004b0)   NAME: EXITCONFIG
+TYPE: 4A   VALUE: 000004CC (000004b4)   NAME: CHANGETOANALOG
+TYPE: 4A   VALUE: 000004D0 (000004b8)   NAME: LOCKTOANALOG
+TYPE: 4A   VALUE: 000004D4 (000004bc)   NAME: CHANGETODIGITAL
+TYPE: 4A   VALUE: 000004D8 (000004c0)   NAME: LOCKTODIGITAL
+TYPE: 4A   VALUE: 000004DC (000004c4)   NAME: ANALOGBUTTONS0
+TYPE: 4A   VALUE: 000004E0 (000004c8)   NAME: ANALOGBUTTONS1
+TYPE: 4B   VALUE: 000004E4 (000004cc)   NAME: ADDRESSTEMP
+TYPE: 4B   VALUE: 000004E4 (000004d0)   NAME: PENTAREADFLAG
+TYPE: 4B   VALUE: 000004E4 (000004d4)   NAME: TX_DATA0
+TYPE: 4B   VALUE: 000004E4 (000004d8)   NAME: TX_DATA1
+TYPE: 4B   VALUE: 000004E4 (000004dc)   NAME: COGCOMMAND
+TYPE: 4B   VALUE: 000004E4 (000004e0)   NAME: DAT_MASK
+TYPE: 4B   VALUE: 000004E4 (000004e4)   NAME: CMD_MASK
+TYPE: 4B   VALUE: 000004E4 (000004e8)   NAME: SEL_MASK
+TYPE: 4B   VALUE: 000004E4 (000004ec)   NAME: CLK_MASK
+TYPE: 4B   VALUE: 000004E4 (000004f0)   NAME: TIME
+TYPE: 4B   VALUE: 000004E4 (000004f4)   NAME: T1
+TYPE: 4B   VALUE: 000004E4 (000004f8)   NAME: T2
+TYPE: 4B   VALUE: 000004E4 (000004fc)   NAME: T3
+TYPE: 4B   VALUE: 000004E4 (00000500)   NAME: LOW_T
+TYPE: 4B   VALUE: 000004E4 (00000504)   NAME: HIGH_T
+TYPE: 4B   VALUE: 000004E4 (00000508)   NAME: DELAY_T
+TYPE: 4B   VALUE: 000004E4 (0000050c)   NAME: DELAY_RQ_T
+TYPE: 4B   VALUE: 000004E4 (00000510)   NAME: TX_DATA
+TYPE: 4B   VALUE: 000004E4 (00000514)   NAME: RX_DATA
+TYPE: 4B   VALUE: 000004E4 (00000518)   NAME: DATA0
+TYPE: 4B   VALUE: 000004E4 (0000051c)   NAME: DATA1
+TYPE: 4B   VALUE: 000004E4 (00000520)   NAME: DATA2
+TYPE: 4B   VALUE: 000004E4 (00000524)   NAME: DATA3
+TYPE: 4B   VALUE: 000004E4 (00000528)   NAME: DATA4
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FIRSTPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DELAY_REQUESTS_US
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: LONGPTR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BYTEPTR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OK
+
+Distilled longs: 0
+
+OBJ bytes: 2054
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 20 00 AC 05 AC 05 06 00 E4 04 00 00 7A 05 00 00    ...........z...
+0010- 83 05 00 00 8B 05 00 00 94 05 00 00 F0 7B BE A0   .............{..
+0020- 3D 7D BE 08 01 70 FE A0 3E 71 BE 2C 38 73 BE A0   =}...p..>q.,8s..
+0030- 01 72 FE 2C 38 75 BE A0 02 74 FE 2C 38 77 BE A0   .r.,8u...t.,8w..
+0040- 03 76 FE 2C F0 7B BE A0 04 7A FE 80 3D 83 BE 08   .v.,.{...z..=...
+0050- F0 7B BE A0 08 7A FE 80 3D 81 BE 08 F0 7B BE A0   .{...z..=....{..
+0060- 0C 7A FE 80 3D 85 BE 08 F0 7B BE A0 10 7A FE 80   .z..=....{...z..
+0070- 3D 87 BE 08 00 68 FE A0 39 ED BF A0 3A ED BF 68   =....h..9...:..h
+0080- 3B ED BF 68 3B E9 BF 68 3A E9 BF 68 26 33 3E 08   ;..h;..h:..h&3>.
+0090- F1 79 BE A0 43 79 BE 80 41 79 BE F8 26 6F BE 08   .y..Cy..Ay..&o..
+00A0- 23 6E FE 80 37 01 3C 5C 27 00 7C 5C C4 00 7C 5C   #n..7.<\'.|\..|\
+00B0- DE 00 7C 5C F7 00 7C 5C 3D 68 7E E8 2A 6B BE A0   ..|\..|\=h~.*k..
+00C0- 19 6D BE A0 8D 40 FD 5C 1A 8D 3E 08 1B 8F 3E 08   .m...@.\..>...>.
+00D0- 46 7B BE A0 0F 7A FE 60 25 7B 3E 00 46 7B BE A0   F{...z.`%{>.F{..
+00E0- 04 7A FE 28 0F 7A FE 60 24 7B 3E 00 46 7B BE A0   .z.(.z.`${>.F{..
+00F0- 10 7A FE 28 1F 7B 3E 08 22 67 BE A0 5C CA FC 5C   .z.(.{>."g..\..\
+0100- 21 67 BE A0 47 7B BE A0 66 D6 FC 5C 1D 00 7C 5C   !g..G{..f..\..|\
+0110- 2A 6B BE A0 19 6D BE A0 A1 86 FD 5C 1A 8D 3E 08   *k...m.....\..>.
+0120- 1B 8F 3E 08 1C 91 3E 08 1D 93 3E 08 1E 95 3E 08   ..>...>...>...>.
+0130- 46 7B BE A0 0F 7A FE 60 25 7B 3E 00 46 7B BE A0   F{...z.`%{>.F{..
+0140- 04 7A FE 28 0F 7A FE 60 24 7B 3E 00 46 7B BE A0   .z.(.z.`${>.F{..
+0150- 10 7A FE 28 1F 7B 3E 08 22 67 BE A0 5C CA FC 5C   .z.(.{>."g..\..\
+0160- 21 67 BE A0 47 7B BE A0 66 D6 FC 5C 23 67 BE A0   !g..G{..f..\#g..
+0170- 49 7B BE A0 6C E4 FC 5C 4A 7B BE A0 73 FE FC 5C   I{..l..\J{..s..\
+0180- 48 7B BE A0 80 18 FD 5C 1D 00 7C 5C 10 7C FE A0   H{.....\..|\.|..
+0190- 10 7A FE 2C 01 7A FE 2D 00 7E FE A0 01 7E FE 70   .z.,.z.-.~...~.p
+01A0- 01 7E FE 6C 33 7F 3E 00 01 66 FE 80 5E 7C FE E4   .~.l3.>..f..^|..
+01B0- 00 00 7C 5C 04 7C FE A0 33 7B 3E 00 08 7A FE 28   ..|\.|..3{>..z.(
+01C0- 01 66 FE 80 67 7C FE E4 00 00 7C 5C 04 7C FE A0   .f..g|....|\.|..
+01D0- 08 7A FE 24 33 7B 3E 00 08 7A FE 24 01 66 FE 80   .z.$3{>..z.$.f..
+01E0- 6E 7C FE E4 00 00 7C 5C 08 7A FE 20 33 7B 3E 00   n|....|\.z. 3{>.
+01F0- 01 66 FE 80 08 7A FE 24 33 7B 3E 00 01 66 FE 80   .f...z.$3{>..f..
+0200- 08 7A FE 24 33 7B 3E 00 01 66 FE 80 08 7A FE 24   .z.$3{>..f...z.$
+0210- 33 7B 3E 00 01 66 FE 80 00 00 7C 5C 08 7A FE 20   3{>..f....|\.z. 
+0220- 33 7B 3E 00 01 66 FE 80 10 7A FE 24 33 7B 3E 00   3{>..f...z.$3{>.
+0230- 01 66 FE 80 08 7A FE 20 33 7B 3E 00 01 66 FE 80   .f...z. 3{>..f..
+0240- 10 7A FE 24 33 7B 3E 00 01 66 FE 80 00 00 7C 5C   .z.$3{>..f....|\
+0250- 3A E9 BF 64 F1 79 BE A0 42 79 BE 80 40 79 BE F8   :..d.y..By..@y..
+0260- 01 88 FE A0 0A 31 FE 5C 35 89 BE A0 0A 31 FE 5C   .....1.\5....1.\
+0270- 0A 31 FE 5C 0A 31 FE 5C 0A 31 FE 5C 45 8D BE A0   .1.\.1.\.1.\E...
+0280- 36 89 BE A0 0A 31 FE 5C 0A 31 FE 5C 0A 31 FE 5C   6....1.\.1.\.1.\
+0290- 0A 31 FE 5C 45 8F BE A0 3A E9 BF 68 00 00 7C 5C   .1.\E...:..h..|\
+02A0- 3A E9 BF 64 F1 79 BE A0 42 79 BE 80 40 79 BE F8   :..d.y..By..@y..
+02B0- 01 88 FE A0 0A 31 FE 5C 35 89 BE A0 0A 31 FE 5C   .....1.\5....1.\
+02C0- 0A 31 FE 5C 0A 31 FE 5C 0A 31 FE 5C 45 8D BE A0   .1.\.1.\.1.\E...
+02D0- 36 89 BE A0 0A 31 FE 5C 0A 31 FE 5C 0A 31 FE 5C   6....1.\.1.\.1.\
+02E0- 0A 31 FE 5C 45 8F BE A0 0A 31 FE 5C 0A 31 FE 5C   .1.\E....1.\.1.\
+02F0- 0A 31 FE 5C 0A 31 FE 5C 45 91 BE A0 0A 31 FE 5C   .1.\.1.\E....1.\
+0300- 0A 31 FE 5C 0A 31 FE 5C 0A 31 FE 5C 45 93 BE A0   .1.\.1.\.1.\E...
+0310- 0A 31 FE 5C 0A 31 FE 5C 0A 31 FE 5C 0A 31 FE 5C   .1.\.1.\.1.\.1.\
+0320- 45 95 BE A0 3A E9 BF 68 00 00 7C 5C C6 BA FD 5C   E...:..h..|\...\
+0330- 1C 00 7C 5C 46 7B BE A0 27 7B BE 60 28 7B BE 6C   ..|\F{..'{.`({.l
+0340- 02 7C FE A0 20 7D 3E 08 DD 7A 7E EC 2B 6B BE A0   .|.. }>..z~.+k..
+0350- 19 6D BE A0 8D 40 FD 5C F1 79 BE A0 42 79 BE 80   .m...@.\.y..By..
+0360- 40 79 BE F8 2D 6B BE A0 19 6D BE A0 8D 40 FD 5C   @y..-k...m...@.\
+0370- F1 79 BE A0 42 79 BE 80 40 79 BE F8 2C 6B BE A0   .y..By..@y..,k..
+0380- 19 6D BE A0 8D 40 FD 5C 03 7C FE A0 20 7D 3E 08   .m...@.\.|.. }>.
+0390- 00 00 7C 5C 47 7B BE A0 27 7B BE 60 29 7B BE 6C   ..|\G{..'{.`){.l
+03A0- 00 7C FE A0 20 7D 3E 08 1C 7A 7E EC 2B 6B BE A0   .|.. }>..z~.+k..
+03B0- 19 6D BE A0 8D 40 FD 5C F1 79 BE A0 42 79 BE 80   .m...@.\.y..By..
+03C0- 40 79 BE F8 2F 6B BE A0 19 6D BE A0 8D 40 FD 5C   @y../k...m...@.\
+03D0- F1 79 BE A0 42 79 BE 80 40 79 BE F8 2C 6B BE A0   .y..By..@y..,k..
+03E0- 19 6D BE A0 8D 40 FD 5C 01 7C FE A0 20 7D 3E 08   .m...@.\.|.. }>.
+03F0- 00 68 FE A0 1C 00 7C 5C 2B 6B BE A0 19 6D BE A0   .h....|\+k...m..
+0400- 8D 40 FD 5C F1 79 BE A0 42 79 BE 80 40 79 BE F8   .@.\.y..By..@y..
+0410- 31 6B BE A0 32 6D BE A0 8D 40 FD 5C F1 79 BE A0   1k..2m...@.\.y..
+0420- 42 79 BE 80 40 79 BE F8 2C 6B BE A0 19 6D BE A0   By..@y..,k...m..
+0430- 8D 40 FD 5C 01 68 FE A0 04 7C FE A0 20 7D 3E 08   .@.\.h...|.. }>.
+0440- 1C 00 7C 5C 08 7A FE A0 F1 79 BE A0 42 79 BE 80   ..|\.z...y..By..
+0450- 40 79 BE F8 01 88 7E 61 39 E9 BF 70 01 88 FE 20   @y....~a9..p... 
+0460- 3B E9 BF 64 41 79 BE F8 3B E9 BF 68 F2 71 3E 61   ;..dAy..;..h.q>a
+0470- 01 8A FE 30 40 79 BE F8 0E 7B FE E4 00 00 7C 5C   ...0@y...{....|\
+0480- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+0490- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04A0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+04B0- 00 00 00 00 00 00 00 00 F0 00 00 00 70 00 00 00   ............p...
+04C0- 40 00 00 00 42 00 00 00 43 00 01 00 43 00 00 00   @...B...C...C...
+04D0- 44 00 01 00 44 00 01 03 44 00 00 00 44 00 00 03   D...D...D...D...
+04E0- 4F 00 FF FF 03 00 00 00 64 41 38 05 35 C0 3A 0F   O.......dA8.5.:.
+04F0- 42 40 F6 F4 45 38 05 35 C0 3A 0F 42 40 F6 F4 49   B@..E8.5.:.B@..I
+0500- 38 14 35 C0 3A 0F 42 40 F6 F4 4D 68 35 C0 3A 0F   8.5.:.B@..Mh5.:.
+0510- 42 40 F6 F4 51 6C C5 84 80 37 01 6E 4C 6C C5 84   B@..Ql...7.nLl..
+0520- 84 37 01 6E 4C 6C C5 84 88 37 01 6E 4C 6C C5 84   .7.nLl...7.nLl..
+0530- 8C 37 01 6E 4C 6C C5 84 90 37 01 6E 4C 6C C5 84   .7.nLl...7.nLl..
+0540- 94 37 01 6E 4C 6C C5 84 98 70 C5 84 9C 37 01 72   .7.nLl...p...7.r
+0550- 4C 70 C5 84 A0 37 03 72 4C 70 C5 84 A4 38 0C 72   Lp...7.rLp...8.r
+0560- 4C 70 C5 84 A8 36 72 4C 70 C5 84 AC 5B C5 84 B0   Lp...6rLp...[...
+0570- 01 05 02 34 C7 18 43 28 36 EC 55 54 61 32 54 0A   ...4..C(6.UTa2T.
+0580- 05 56 98 36 ED 21 32 36 59 58 0A 02 04 7B 32 37   .V.6.!26YX...{27
+0590- 00 59 58 0A 02 04 7B 32 01 05 03 35 C0 38 64 F6   .YX...{2...5.8d.
+05A0- 3F 91 EC 23 37 21 59 58 0A 02 04 7B 32 00 00 00   ?..#7!YX...{2...
+05B0- 55 5F 43 4C 4B 4D 4F 44 45 10 08 04 00 00 5F 58   U_CLKMODE....._X
+05C0- 49 4E 46 52 45 51 10 40 4B 4C 00 50 55 4C 53 45   INFREQ.@KL.PULSE
+05D0- 5F 48 49 47 48 5F 55 53 10 05 00 00 00 50 55 4C   _HIGH_US.....PUL
+05E0- 53 45 5F 4C 4F 57 5F 55 53 10 05 00 00 00 44 45   SE_LOW_US.....DE
+05F0- 4C 41 59 5F 55 53 10 14 00 00 00 5F 4E 55 4D 42   LAY_US....._NUMB
+0600- 45 52 4F 46 43 4F 4E 54 52 4F 4C 4C 45 52 42 55   EROFCONTROLLERBU
+0610- 54 54 4F 4E 53 10 10 00 00 00 5F 4E 55 4D 42 45   TTONS....._NUMBE
+0620- 52 4F 46 41 4E 41 4C 4F 47 42 55 54 54 4F 4E 53   ROFANALOGBUTTONS
+0630- 10 0C 00 00 00 5F 53 54 52 45 41 4D 44 41 54 41   ....._STREAMDATA
+0640- 10 00 00 00 00 5F 43 4F 4E 46 49 47 41 4E 41 4C   ....._CONFIGANAL
+0650- 4F 47 10 01 00 00 00 5F 43 4F 4E 46 49 47 44 49   OG....._CONFIGDI
+0660- 47 49 54 41 4C 10 02 00 00 00 5F 41 4E 41 4C 4F   GITAL....._ANALO
+0670- 47 42 55 54 54 4F 4E 53 10 03 00 00 00 5F 53 54   GBUTTONS....._ST
+0680- 41 59 44 49 47 49 54 41 4C 10 00 00 00 00 5F 54   AYDIGITAL....._T
+0690- 4F 44 49 47 49 54 41 4C 10 01 00 00 00 5F 53 54   ODIGITAL....._ST
+06A0- 41 59 41 4E 41 4C 4F 47 10 02 00 00 00 5F 54 4F   AYANALOG....._TO
+06B0- 41 4E 41 4C 4F 47 10 03 00 00 00 5F 4F 4E 41 4E   ANALOG....._ONAN
+06C0- 41 4C 4F 47 42 55 54 54 4F 4E 53 10 04 00 00 00   ALOGBUTTONS.....
+06D0- 5F 4F 46 46 41 4E 41 4C 4F 47 42 55 54 54 4F 4E   _OFFANALOGBUTTON
+06E0- 53 10 05 00 00 00 5F 53 51 55 41 52 45 50 53 32   S....._SQUAREPS2
+06F0- 10 00 00 00 00 5F 43 52 4F 53 53 50 53 32 10 01   ....._CROSSPS2..
+0700- 00 00 00 5F 43 49 52 43 4C 45 50 53 32 10 02 00   ..._CIRCLEPS2...
+0710- 00 00 5F 54 52 49 41 4E 47 4C 45 50 53 32 10 03   .._TRIANGLEPS2..
+0720- 00 00 00 5F 52 31 50 53 32 10 04 00 00 00 5F 4C   ..._R1PS2....._L
+0730- 31 50 53 32 10 05 00 00 00 5F 52 32 50 53 32 10   1PS2....._R2PS2.
+0740- 06 00 00 00 5F 4C 32 50 53 32 10 07 00 00 00 5F   ...._L2PS2....._
+0750- 4C 45 46 54 41 52 52 4F 57 50 53 32 10 08 00 00   LEFTARROWPS2....
+0760- 00 5F 44 4F 57 4E 41 52 52 4F 57 50 53 32 10 09   ._DOWNARROWPS2..
+0770- 00 00 00 5F 52 49 47 48 54 41 52 52 4F 57 50 53   ..._RIGHTARROWPS
+0780- 32 10 0A 00 00 00 5F 55 50 41 52 52 4F 57 50 53   2....._UPARROWPS
+0790- 32 10 0B 00 00 00 5F 53 54 41 52 54 50 53 32 10   2....._STARTPS2.
+07A0- 0C 00 00 00 5F 52 49 47 48 54 4A 4F 59 53 54 49   ...._RIGHTJOYSTI
+07B0- 43 4B 50 53 32 10 0D 00 00 00 5F 4C 45 46 54 4A   CKPS2....._LEFTJ
+07C0- 4F 59 53 54 49 43 4B 50 53 32 10 0E 00 00 00 5F   OYSTICKPS2....._
+07D0- 53 45 4C 45 43 54 50 53 32 10 0F 00 00 00 53 54   SELECTPS2.....ST
+07E0- 41 52 54 04 53 54 4F 50 00 41 4E 41 4C 4F 47 00   ART.STOP.ANALOG.
+07F0- 44 49 47 49 54 41 4C 00 41 4E 41 4C 4F 47 42 55   DIGITAL.ANALOGBU
+0800- 54 54 4F 4E 53 00                                 TTONS.
+*********** Public Notes ********************
+
+  ddwd_PS2ControllerV10
+
+  Modified from Juan Carlos Orozco's PS2_Controller.
+  by Duane Degn, April 23, 2012
+  (see date code in name for latest update date.
+  two digit year, two digit month, two digit day
+  followed by version letter (for that day))
+  
+
+  The modified version of this driver allows the
+  controller to be changed between analog and
+  digital modes by software.  The modes may be
+  locked.
+
+  The ability to read the analog pressures
+  of the buttons was also added.
+  
+  The data is written directly to variables in the
+  parent object.
+
+  A pointer to a group of seven longs is passed to
+  the Start method.  A pointer to a group of 34
+  bytes is also passed.
+
+  These pointers are used by the object to fill
+  the variables with processed data from the
+  PlayStation 2 controller.
+
+  The separation of the various data elements occurs
+  within the PASM section of the code.  This allows
+  for very frequent updating of joysticks and button
+  states.
+
+  The bits representing the button states are ordered
+  differently than the bytes measuring the pressure of
+  the analog buttons.  The program uses the same button
+  order for both the digital buttons and the analog
+  readings from those buttons.
+
+  This reordering of the pressure data should make it
+  easier to use with the digital button data.
+
+  The button states are reported three different ways.
+
+  The state of all 16 buttons are written to a long with
+  each button being represented by one bit.  A low value
+  it the button's bit position indicates a button press.
+
+  The second set of button data is an array of 16 bytes.
+  The normal state of these bytes is zero.  A button
+  press with cause a one to be written to the corresponding
+  byte.
+
+  The third set of button data is held in a 12 byte array.
+  The bytes in this array contain the pressure reading
+  for each button.  These reading vary from zero (for
+  no pressure) to 255 (full pressure).
+
+  The four analog joystick values are written from the
+  PASM portion of the program so these values are
+  updated automatically.
+
+  There is also a byte to hold the mode the controller
+  is in and a final byte to hold the number of 16-bit
+  words (after the header) returned by the controller.
+
+  The raw data is also written to the hub.  This data
+  can make transmitting the all the contoller information
+  easier. 
+
+  I used different connections than Juan Carlos suggests.
+  I power the controller with 3.3V.  I have a 10K pull-up
+  resistor on the DAT line but not any on the others.
+  I also don't any series resistors on any of the lines.
+
+  I still hope to add a "lock" feature to lock the
+  controller in analog or digital mode.
+
+  I also want to add support for the Dual Shock
+  motors.  I don't have the motor wired for power
+  on my controller yet.
+
+
+  Play Station 2 Controller driver v1.0
+
+  Author: Juan Carlos Orozco
+  Copyright (c) 2007 Juan Carlos Orozco ACELAB LLC
+  http://www.acelab.com
+  Industrial Automation
+
+  License: See end of file for terms of use.
+  
+  Use the Sony Playstation Controller Cable (adapter) from LynxMotion
+  http://www.lynxmotion.com/Product.aspx?productID=73&CategoryID=
+
+  Connect DAT, CMD, SEL, CLK signals to four consecutive pins of the propeller
+  DAT should be the lowest pin. Use this pin when calling Start(first_pin)
+  DAT (Brown), CMD (Orange), SEL (Blue) and CLK (Black or White)
+  Use a 1K resistor from Propeller output to each controller pin.
+  Use a 10K pullup to 5V for DAT pin. 
+
+  Conect Power 5V (Yellow) and Gnd (Red covered with black)
+
+  Digital buttons:
+
+  get_Data1 $FFFFFFFF
+
+  From Left To Right Byte
+  Byte 0: $41 Digital, $73 Analog
+  Byte 1: $5A Wired MadCatz (Maybe type of controller)
+  Byte 2: <, v, >, ^, Start, R3, L3, Select (Note that this cursors are also activated by the left joystick if in digital mode)  
+  Byte 4: Square, Cross, Circle, Triangle, R1, L1, R2, L2
+  All bytes from bit 7 to bit 0. Digital data is inverted (1 button not pressed, 0 pressed)
+  
+  See PS2_Controller_Serial_demo for a use example of this object.
+
+Object "dwd_PS2ControllerV10" Interface:
+
+PUB  Start(firstpin, delay_requests_us, longPtr, bytePtr) : ok
+PUB  Stop
+PUB  Analog
+PUB  Digital
+PUB  AnalogButtons
+
+Program:  363 Longs
+Variable: 8 Longs
+
+______________________________________________________________
+PUB  Start(firstpin, delay_requests_us, longPtr, bytePtr) : ok
+
+ Start cog to read the PS2 Controller in repeatedly.
+ first_pin: is first pin (DAT) for the 4 consecutive pins of the controller
+ DAT, CMD, SEL, CLK
+ delay_requests_us: Delay between requests poll controller every Ex. 1000 -> 1ms.
+
+_________
+PUB  Stop
+
+Stop cog
+
+___________
+PUB  Analog
+
+ Puts the controller in to analog mode.
+ The buttons will be in digital mode still.
+ Two longs are read from controller the
+ second long contains analog joystic information.
+
+____________
+PUB  Digital
+
+ Puts the controller in to digital mode.
+ Turns off analog buttons.
+ Two longs are read from controller but only
+ one of the longs contain useful data.
+ The joystick buttons don't register in
+ digital mode.
+
+__________________
+PUB  AnalogButtons
+
+ Causes the controller to start outputting
+ the button pressure information
+ The button pressure information is only available
+ in analog mode.  This method will make sure
+ the controller is in analog mode prior to
+ turning on the analog button feature.
+ A total of five longs are read from controller.
+ The three additional long contains analog button
+ information.  The analog information is written
+ to hub RAM in the same order as the digital
+ button information.
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

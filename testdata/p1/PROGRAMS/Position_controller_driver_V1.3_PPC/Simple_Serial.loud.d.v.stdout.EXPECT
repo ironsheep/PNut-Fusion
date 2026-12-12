@@ -1,0 +1,146 @@
+Compiling...
+Simple_Serial.spin
+Done.
+Program size is 212 bytes
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: FINALIZE
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: RX
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: TX
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: STR
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: SIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SOUT
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: INVERTED
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: BITTIME
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: RXOKAY
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: TXOKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RXPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TXPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: RXBYTE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: TXBYTE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: T
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRADDR
+
+Distilled longs: 0
+
+OBJ bytes: 226
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 18 00 C4 00 C4 00 06 00 18 00 00 00 3C 00 00 00   ............<...
+0010- 48 00 04 00 7F 00 04 00 B4 00 00 00 01 05 02 64   H..............d
+0020- 34 FA 51 68 34 FA 55 64 37 24 E8 41 68 37 24 E8   4.Qh4.Ud7$.Ah7$.
+0030- 45 6C 35 F9 49 35 C0 6C E9 F6 4D 50 54 EA 33 32   El5.I5.l..MPT.32
+0040- 54 0A 04 44 3D D6 18 35 56 80 51 32 50 0A 33 40   T..D=..5V.Q2P.3@
+0050- 3D D6 18 48 40 F3 E8 40 F3 35 1B 3F 91 4C 36 E2   =..H@..@.5.?.L6.
+0060- EC 65 37 02 08 11 4C 66 CC 23 40 3D 92 37 22 E3   .e7...Lf.#@=.7".
+0070- 60 36 E2 EA 61 09 6F 64 4C EC 23 60 48 EB 37 27   `6..a.odL.#`H.7'
+0080- E8 61 32 54 0A 31 48 E7 44 3D B4 44 3D D6 1C 64   .a2T.1H.D=.D=..d
+0090- 37 07 EA 37 00 E3 48 EB 65 3F 91 69 38 0A 08 0E   7..7..H.e?.i8...
+00A0- 4C 6A CC 23 36 66 C2 36 E8 44 3D B4 09 72 44 40   Lj.#6f.6.D=..rD@
+00B0- FC 0A 04 44 3D D6 18 32 54 0A 0C 64 16 08 08 01   ...D=..2T..d....
+00C0- 66 AE 80 05 04 09 78 32 8E 53 54 41 52 54 03 46   f.....x2.START.F
+00D0- 49 4E 41 4C 49 5A 45 00 52 58 00 54 58 01 53 54   INALIZE.RX.TX.ST
+00E0- 52 01                                             R.
+*******************************************************************
+*  Simple Asynchronous Serial Driver v1.3                         *
+*  Authors: Chip Gracey, Phil Pilgrim, Jon Williams, Jeff Martin  *
+*  Copyright (c) 2006 Parallax, Inc.                              *
+*  See end of file for terms of use.                              *
+*******************************************************************
+
+ Performs asynchronous serial input/output at low baud rates (~19.2K or lower) using high-level code
+ in a blocking fashion (ie: single-cog (serial-process) rather than multi-cog (parallel-process)).
+
+ To perform asynchronous serial communication as a parallel process, use the FullDuplexSerial object instead.
+ 
+
+ v1.3 - May 7, 2009    - Updated by Jeff Martin to fix rx method bug, noted by Mike Green and others, where uninitialized
+                         variable would mangle received byte.
+ v1.2 - March 26, 2008 - Updated by Jeff Martin to conform to Propeller object initialization standards and compress by 11 longs.
+ v1.1 - April 29, 2006 - Updated by Jon Williams for consistency.
+
+
+ The init method MUST be called before the first use of this object.
+ Optionally call finalize after final use to release transmit pin.
+
+ Tested to 19.2 kbaud with clkfreq of 80 MHz (5 MHz crystal, 16x PLL)
+
+Object "Simple_Serial" Interface:
+
+PUB  start(rxPin, txPin, baud) : Okay
+PUB  finalize
+PUB  rx : rxByte
+PUB  tx(txByte)
+PUB  str(strAddr)
+
+Program:  49 Longs
+Variable: 6 Longs
+
+_____________________________________
+PUB  start(rxPin, txPin, baud) : Okay
+
+Call this method before first use of object to initialize pins and baud rate.
+
+   For true mode (start bit = 0), use positive baud value.     Ex: serial.init(0, 1, 9600)
+    For inverted mode (start bit = 1), use negative baud value. Ex: serial.init(0, 1, -9600) 
+   Specify -1 for "unused" rxPin or txPin if only one-way communication desired.
+   Specify same value for rxPin and txPin for bi-directional communication on that pin and connect a pull-up/pull-down resistor
+    to that pin (depending on true/inverted mode) since pin will set it to hi-z (input) at the end of transmission to avoid
+    electrical conflicts.  See "Same-Pin (Bi-Directional)" examples, below.
+
+  EXAMPLES:
+  
+    Standard Two-Pin Bi-Directional True/Inverted Modes                Standard One-Pin Uni-Directional True/Inverted Mode
+                Ex: serial.init(0, 1, ±9600)                      Ex: serial.init(0, -1, ±9600)  -or-  serial.init(-1, 0, ±9600)            
+         Ÿž               Ÿž                          Ÿž               Ÿž     
+         ‘Propeller P0•ºº”I/O Device‘                          ‘Propeller P0•”I/O Device‘     
+         ‘          P1•»»”          ‘                          œ               œ   
+         œ               œ                           
+
+         
+
+            Same-Pin (Bi-Directional) True Mode                              Same-Pin (Bi-Directional) Inverted Mode   
+                Ex: serial.init(0, 0, 9600)                                       Ex: serial.init(0, 0, -9600)       
+                                                                           Ÿž               Ÿž                                         
+                              ‘                                             ‘Propeller P0•º»›º»”I/O Device‘                                         
+                              ¼ 4.7 k                                      œ       ‘       œ                                         
+         Ÿž       ‘       Ÿž                                               ¼ 4.7 k            
+         ‘Propeller P0•º»šº»”I/O Device‘                                               ‘                   
+         œ               œ                                                                  
+
+_____________
+PUB  finalize
+
+Call this method after final use of object to release transmit pin.
+________________
+PUB  rx : rxByte
+
+ Receive a byte; blocks caller until byte received. 
+_______________
+PUB  tx(txByte)
+
+ Transmit a byte; blocks caller until byte transmitted. 
+_________________
+PUB  str(strAddr)
+
+ Transmit z-string at strAddr; blocks caller until string transmitted. 
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

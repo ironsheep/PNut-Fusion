@@ -30,7 +30,8 @@ func conValue(t *testing.T, expr string) Constant {
 	return got[0]
 }
 
-// Integer expressions fold to the values OpenSpin's compiler gave for them.
+// Integer expressions fold to the values OpenSpin's compiler gave for them,
+// except where Parallax's compiler gave others, which are noted.
 func TestIntegerExpressions(t *testing.T) {
 	for _, tc := range []struct {
 		expr string
@@ -114,23 +115,34 @@ func TestIntegerExpressions(t *testing.T) {
 		{"|< 33", 2},
 		{"^^100", 10},
 		{"^^ 17", 4},
-		{"^^-1", 0},
-		{"^^$FFFFFFFF", 0},
-		// the products
-		{"-1 ** -1", -0x00010002}, // the high word is FFFFFFFE; the carry is lost
-		{"$12345678 ** $9ABCDEF0", 0x0B00EA4E},
+		// the square root reads its operand unsigned (Parallax, ledger entry 48)
+		{"^^-1", 0xFFFF},
+		{"^^(-1)", 0xFFFF},
+		{"^^$FFFFFFFF", 0xFFFF},
+		{"^^$7FFFFFFF", 0xB504},
+		// the products: the high word of the signed product (Parallax, ledger
+		// entry 26)
+		{"$ffff0000 ** $ffff0000", 1},
+		{"$12345678 ** $9abcdef0", -0x07336C2A}, // $F8CC93D6
+		{"-1 ** -1", 0},
+		{"$80000000 ** 2", -1},
+		{"$ffffffff ** $ffffffff", 0},
+		{"$0000ffff ** $0001ffff", 1},
+		{"$7fffffff ** $7fffffff", 0x3FFFFFFF},
 		{"7 ** 3", 0},
 		{"$80000000 ** $80000000", 0x40000000},
-		// conversions of floats
+		// conversions of floats; a negative half goes away from zero
+		// (Parallax, ledger entry 51)
 		{"round(1.4)", 1},
 		{"round(1.5)", 2},
 		{"round(2.5)", 3},
 		{"round(0.5)", 1},
-		{"round(-0.5)", 0},
-		{"round(-0.6)", 0},
-		{"round(-1.5)", -1},
-		{"round(-1.6)", -1},
-		{"round(-2.5)", -2},
+		{"round(-0.5)", -1},
+		{"round(-0.6)", -1},
+		{"round(-1.5)", -2},
+		{"round(-1.6)", -2},
+		{"round(-2.5)", -3},
+		{"round(-2147483648.0)", math.MinInt32},
 		{"round(0.49999997)", 1},
 		{"round(2147483520.0)", 0x7FFFFF80},
 		{"trunc(1.9)", 1},
@@ -149,7 +161,8 @@ func TestIntegerExpressions(t *testing.T) {
 }
 
 // Float expressions fold in single precision to the bits OpenSpin's compiler
-// gave for them.
+// gave for them, except where Parallax's compiler gave others, which are
+// noted.
 func TestFloatExpressions(t *testing.T) {
 	for _, tc := range []struct {
 		expr string
@@ -190,7 +203,13 @@ func TestFloatExpressions(t *testing.T) {
 		{"-3.4e38 * 10.0", 0xFF800000},
 		{"1.0e-45 / 2.0", 0},
 		{"1.0e-45 * 0.5", 0},
-		{"16777217.0", 0x4B800000},
+		// A tie rounds away from zero (Parallax, ledger entry 49).
+		{"16777217.0", 0x4B800001},
+		{"16777219.0", 0x4B800002},
+		{"16777221.0", 0x4B800003},
+		{"float($1000001)", 0x4B800001},
+		{"float($1000005)", 0x4B800003},
+		{"float(-$1000001)", 0xCB800001},
 		{"1.0 / 0.0", 0x7F800000},
 		{"-1.0 / 0.0", 0xFF800000},
 		// NaN, which every host makes differently, is always the same.
@@ -218,26 +237,21 @@ func TestFloatExpressions(t *testing.T) {
 	}
 }
 
-// A float to an integer out of range, and NaN, give the same constants on
-// every host (ledger entry 28).
+// ROUND and TRUNC of a float beyond the range of an int32 are the error
+// "Floating-point overflow", which blames the ROUND or TRUNC, as Parallax's
+// compiler refuses them (ledger entry 28). NaN gives 0 on every host.
 func TestFloatToIntegerExpressions(t *testing.T) {
 	for _, tc := range []struct {
 		expr string
 		want int32
 	}{
-		{"round(3.0e9)", math.MaxInt32},
-		{"round(-3.0e9)", math.MinInt32},
-		{"trunc(3.0e9)", math.MaxInt32},
-		{"trunc(-3.0e9)", math.MinInt32},
-		{"trunc(1.0e20)", math.MaxInt32},
-		{"trunc(-1.0e20)", math.MinInt32},
-		{"trunc(2147483648.0)", math.MaxInt32},
+		{"round(2147483520.0)", 2147483520},
+		{"trunc(2147483520.0)", 2147483520},
 		{"trunc(-2147483648.0)", math.MinInt32},
+		{"round(-2147483648.0)", math.MinInt32},
 		{"round(0.0 / 0.0)", 0},
 		{"trunc(0.0 / 0.0)", 0},
 		{"trunc(-(0.0 / 0.0))", 0},
-		{"round(1.0 / 0.0)", math.MaxInt32},
-		{"trunc(-1.0 / 0.0)", math.MinInt32},
 		{"round(3.0e3)", 3000},
 		{"trunc(-3.0e3)", -3000},
 	} {
@@ -245,23 +259,63 @@ func TestFloatToIntegerExpressions(t *testing.T) {
 			t.Errorf("%s = %#x (float %v), want %#x", tc.expr, uint32(got.Value), got.Float, uint32(tc.want))
 		}
 	}
-}
-
-// A literal is rounded to a double and then to a float, so a literal just
-// under halfway between two floats is rounded up to the halfway one and then
-// to the even float.
-func TestLiteralRoundedTwice(t *testing.T) {
-	const justUnder = "1.00000017881393432617187499"
-	const half = "1.0000001788139343261718750"
-	for _, src := range []string{justUnder, half} {
-		if got := conValue(t, src); !got.Float || uint32(got.Value) != 0x3F800002 {
-			t.Errorf("%s = %#08x, want 0x3F800002", src, uint32(got.Value))
+	for _, tc := range []struct {
+		expr string
+		at   string // the element the error blames
+	}{
+		{"round(3.0e9)", "round"},
+		{"round(-3.0e9)", "round"},
+		{"trunc(3.0e9)", "trunc"},
+		{"trunc(-3.0e9)", "trunc"},
+		{"trunc(1.0e20)", "trunc"},
+		{"trunc(-1.0e20)", "trunc"},
+		{"trunc(2147483648.0)", "trunc"},
+		{"round(2147483648.0)", "round"},
+		{"round(1.0 / 0.0)", "round"},
+		{"trunc(-1.0 / 0.0)", "trunc"},
+		{"1 + round(3.0e9)", "round"},
+	} {
+		src := "CON\n  a = " + tc.expr + "\n"
+		_, err := Constants(lexSrc(src), symbols.NewTable(), FirstPass)
+		if err == nil || err.Msg != errtext.FloatOverflow {
+			t.Errorf("%s: error %v, want %q", tc.expr, err, errtext.FloatOverflow)
+			continue
+		}
+		if got := src[err.Start:err.End]; got != tc.at {
+			t.Errorf("%s: blames %q, want %q", tc.expr, got, tc.at)
 		}
 	}
-	// A single rounding of the exact value gives the float below.
-	once, err := strconv.ParseFloat(justUnder, 32)
-	if err != nil || math.Float32bits(float32(once)) != 0x3F800001 {
-		t.Fatalf("a single rounding of %s is %#08x, %v", justUnder, math.Float32bits(float32(once)), err)
+	// A value with a name not yet defined is not known on the first pass, and is
+	// not refused there.
+	if got, err := Constants(lexSrc("CON\n  a = b + round(3.0e9)\n"), symbols.NewTable(), FirstPass); err != nil || len(got) != 0 {
+		t.Errorf("an undefined name with an overflow on the first pass: %v, %v", got, err)
+	}
+}
+
+// A literal is rounded once, from its exact value: a literal just under
+// halfway between two floats goes to the float below, and one exactly halfway
+// goes away from zero (Parallax, ledger entries 49 and 50). OpenSpin rounds it
+// to a double first, which takes the first up to the halfway double, and then
+// to the even float, 3F800002.
+func TestLiteralRoundedOnce(t *testing.T) {
+	for _, tc := range []struct {
+		src  string
+		want uint32
+	}{
+		{"1.00000017881393432617187499", 0x3F800001}, // Parallax
+		{"1.000000178813934326171875", 0x3F800002},   // the tie, 1 + 1.5 * 2**-23
+		{"1.000000119209289550781250", 0x3F800001},   // exactly 1 + 2**-23
+		{"1.0000000596046447753906250", 0x3F800001},  // the tie 1 + 2**-24: away from zero
+		{"1.0000000596046447753906249", 0x3F800000},
+	} {
+		if got := conValue(t, tc.src); !got.Float || uint32(got.Value) != tc.want {
+			t.Errorf("%s = %#08x, want %#08x", tc.src, uint32(got.Value), tc.want)
+		}
+	}
+	// OpenSpin's two roundings, which the first literal does not take.
+	twice, err := strconv.ParseFloat("1.00000017881393432617187499", 64)
+	if err != nil || math.Float32bits(float32(twice)) != 0x3F800002 {
+		t.Fatalf("a double then a float: %#08x, %v", math.Float32bits(float32(twice)), err)
 	}
 }
 
@@ -311,28 +365,30 @@ func TestPendingValues(t *testing.T) {
 }
 
 // A constant of the other kind than the expression's first is an error at that
-// constant, and the message names the kind the expression already is
-// (ledger entry 23).
+// constant, and the message is Parallax's one for every mix, whichever kind
+// came first (ledger entry 23). An integer operator in a float expression
+// keeps its own message.
 func TestKindMixing(t *testing.T) {
 	for _, tc := range []struct {
 		expr string
 		msg  errtext.Error
 		at   string // the element the error blames
 	}{
-		{"1 + 2.0", errtext.IntegerInFloat, "2.0"},
+		{"1 + 2.0", errtext.FloatInInteger, "2.0"},
 		{"1.5 + 2", errtext.FloatInInteger, "2"},
-		{"1 + float(2)", errtext.IntegerInFloat, "float"},
+		{"1 + float(2)", errtext.FloatInInteger, "float"},
 		{"1.5 + round(2.0)", errtext.FloatInInteger, "round"},
 		{"1.5 + trunc(2.0)", errtext.FloatInInteger, "trunc"},
 		{"1.5 << 2", errtext.IntegerOperatorInFloat, "<<"},
 		{"1.5 + !2.0", errtext.IntegerOperatorInFloat, "!"},
-		{"1 + !2.0", errtext.IntegerInFloat, "2.0"},
+		{"1 + !2.0", errtext.FloatInInteger, "2.0"},
 		{"1.5 // 2.0", errtext.IntegerOperatorInFloat, "//"},
+		{"1 + 1.5", errtext.FloatInInteger, "1.5"},
 		// An error inside the parentheses is left standing when the next
 		// element is the closing one, and the closing one is then blamed; any
 		// other element is the error.
 		{"round(1)", errtext.FloatInInteger, ")"},
-		{"float(1.5)", errtext.IntegerInFloat, ")"},
+		{"float(1.5)", errtext.FloatInInteger, ")"},
 		{"float(1.5 + 2)", errtext.ExpectedRightParen, "+"},
 		{"trunc(1 + 2.0)", errtext.ExpectedRightParen, "+"},
 		{"^^ -1.0", errtext.SqrtOfNegative, "^^"},

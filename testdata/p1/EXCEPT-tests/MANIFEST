@@ -4,7 +4,7 @@
 
 case align_overflow
 	file top.spin
-	run top.spin quiet eeprom-size=140001
+	run corrects=16 top.spin quiet eeprom-size=140001
 
 case block_line1_two_spaces
 	file top.spin
@@ -28,7 +28,7 @@ case call_param_error
 
 case case_257
 	file top.spin
-	run top.spin quiet
+	run corrects=17 top.spin quiet
 
 case case_body_error
 	file top.spin
@@ -61,7 +61,7 @@ case case_value_undefined
 case child_psize_over_32k
 	file top.spin
 	file big40k.spin
-	run no-golden=9 top.spin quiet eeprom-size=65536
+	run no-golden=9 corrects=9 top.spin quiet eeprom-size=65536
 
 case child_psize_under_32k_control
 	file top.spin
@@ -178,7 +178,7 @@ case con_enuma_mismatch
 
 case con_enumx_badexpr
 	file top.spin
-	run top.spin quiet
+	run corrects=23 top.spin quiet
 
 case con_enumx_mismatch
 	file top.spin
@@ -198,7 +198,7 @@ case con_indented_designator
 
 case con_int_float_mix
 	file top.spin
-	run top.spin quiet
+	run corrects=23 top.spin quiet
 
 case con_missing_comma
 	file top.spin
@@ -222,31 +222,31 @@ case con_siad_mismatch
 
 case dat_adv_data
 	file top.spin
-	run top.spin eeprom-size=131075
+	run corrects=16 top.spin eeprom-size=131075
 
 case dat_adv_fit
 	file top.spin
-	run top.spin eeprom-size=131075
+	run corrects=16 top.spin eeprom-size=131075
 
 case dat_adv_instr
 	file top.spin
-	run top.spin eeprom-size=131075
+	run corrects=16 top.spin eeprom-size=131075
 
 case dat_adv_nop
 	file top.spin
-	run top.spin eeprom-size=131075
+	run corrects=16 top.spin eeprom-size=131075
 
 case dat_adv_org
 	file top.spin
-	run top.spin eeprom-size=131075
+	run corrects=16 top.spin eeprom-size=131075
 
 case dat_adv_orgx
 	file top.spin
-	run top.spin eeprom-size=131075
+	run corrects=16 top.spin eeprom-size=131075
 
 case dat_adv_res
 	file top.spin
-	run top.spin eeprom-size=131075
+	run corrects=16 top.spin eeprom-size=131075
 
 case dat_block_error
 	file top.spin
@@ -577,7 +577,7 @@ case dot_not_size
 case eeprom_exceeded
 	file top.spin
 	run top.spin quiet eeprom eeprom-size=28
-	run no-golden=33 top.spin quiet eeprom eeprom-size=4294967296
+	run no-golden=33 corrects=33 top.spin eeprom eeprom-size=4294967296
 
 case else_extra
 	file top.spin
@@ -601,19 +601,19 @@ case empty_top
 
 case final_checksum_overflow
 	file top.spin
-	run top.spin quiet eeprom-size=140000
+	run corrects=16 top.spin quiet eeprom-size=140000
 
 case final_header_overflow
 	file top.spin
-	run top.spin quiet eeprom-size=140000
+	run corrects=16 top.spin quiet eeprom-size=140000
 
 case final_pubcon_overflow
 	file top.spin
-	run top.spin quiet eeprom-size=140000
+	run corrects=16 top.spin quiet eeprom-size=140000
 
 case first_line_column
 	file top.spin
-	run top.spin quiet
+	run corrects=12 top.spin quiet
 
 case free_not_const
 	file top.spin
@@ -791,7 +791,7 @@ case lex_bin_e
 
 case lex_bin_invalid
 	file top.spin
-	run top.spin quiet
+	run corrects=30 top.spin quiet
 
 case lex_block_col
 	file top.spin
@@ -919,7 +919,7 @@ case local_array_no_bracket
 
 case local_array_too_big
 	file top.spin
-	run top.spin quiet
+	run corrects=12 top.spin quiet
 
 case local_array_undefined
 	file top.spin
@@ -935,7 +935,7 @@ case local_missing_comma
 
 case locals_total_too_big
 	file top.spin
-	run top.spin quiet
+	run corrects=12 top.spin quiet
 
 case missing_obj
 	file top.spin
@@ -944,23 +944,23 @@ case missing_obj
 case missing_top
 	file top.spin
 	run raw: -q nosuch.spin
-	run raw: -q -o nonexistent_dir/x.binary top.spin
+	run corrects=34 raw: -q -o nonexistent_dir/x.binary top.spin
 
 case nest_case_10
 	file top.spin
-	run no-golden=18 top.spin quiet
+	run no-golden=18 corrects=18 top.spin quiet
 
 case nest_if_10
 	file top.spin
-	run no-golden=18 top.spin quiet
+	run no-golden=18 corrects=18 top.spin quiet
 
 case nest_lookup_too_deep
 	file top.spin
-	run no-golden=18 top.spin quiet
+	run no-golden=18 corrects=18 top.spin quiet
 
 case nest_repeat_10
 	file top.spin
-	run no-golden=18 top.spin quiet
+	run no-golden=18 corrects=18 top.spin quiet
 
 case next_outside
 	file top.spin
@@ -996,7 +996,7 @@ case obj_dup_name
 
 case obj_gt64k_control
 	file top.spin
-	run top.spin quiet
+	run corrects=8 top.spin quiet
 
 case obj_image_overflow
 	file top.spin
@@ -1016,7 +1016,7 @@ case obj_limit_byte
 
 case obj_limit_long
 	file top.spin
-	run top.spin eeprom-size=262144 quiet
+	run corrects=16 top.spin eeprom-size=262144 quiet
 
 case obj_no_colon
 	file top.spin
@@ -1541,11 +1541,11 @@ case res_first_lexerr
 
 case res_float_after_int
 	file top.spin
-	run top.spin quiet
+	run corrects=23 top.spin quiet
 
 case res_floatkw_in_int
 	file top.spin
-	run top.spin quiet
+	run corrects=23 top.spin quiet
 
 case res_floatkw_noclose
 	file top.spin
@@ -1630,7 +1630,7 @@ case res_unary_intop_in_float
 
 case res_unary_operand_err
 	file top.spin
-	run top.spin quiet
+	run corrects=23 top.spin quiet
 
 case res_undefined_symbol
 	file top.spin
@@ -1834,15 +1834,15 @@ case string_chars_overflow
 
 case string_count_257
 	file top.spin
-	run no-golden=19 top.spin quiet
+	run no-golden=19 corrects=19 top.spin quiet
 
 case string_count_258
 	file top.spin
-	run no-golden=19 top.spin quiet
+	run no-golden=19 corrects=19 top.spin quiet
 
 case string_too_many
 	file top.spin
-	run no-golden=19 top.spin quiet
+	run no-golden=19 corrects=19 top.spin quiet
 
 case sub_count_256
 	file top.spin

@@ -333,13 +333,9 @@ func checkP1Annotated(res *program.Result) error {
 
 // p1AnnotatedStructure is the structure a P1 compile's annotated listing is
 // held to, read with the records the listing shows: that of the image's tables
-// (p1Structure), or only the records of no line themselves where those tables
-// wrapped (p1TablesWrapped).
+// (p1Structure).
 func p1AnnotatedStructure(res *program.Result) func([]linetable.Record) ([]linetable.Record, error) {
 	return func(records []linetable.Record) ([]linetable.Record, error) {
-		if p1TablesWrapped(res) {
-			return unplaced(records), nil
-		}
 		shown := *res.Lines
 		shown.Records = records
 		return p1Structure(&shown)

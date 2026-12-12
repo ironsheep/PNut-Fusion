@@ -113,9 +113,9 @@ func Word(code, cond uint8) uint32 {
 	return w
 }
 
-// SetD adds the destination d to the long w. A value above MaxRegister is
-// for the caller to refuse; a negative one is added with its sign bits, which
-// spill into the fields above the destination (ledger entry 21).
+// SetD adds the destination d to the long w. A value outside 0 to
+// MaxRegister is for the caller to refuse (ledger entry 21); a negative one is
+// added with its sign bits, which spill into the fields above the destination.
 func SetD(w uint32, d int32) uint32 { return w | uint32(d<<9) }
 
 // SetS adds the source s to the long w, as SetD adds a destination: a

@@ -2,7 +2,6 @@ package regress
 
 import (
 	"fmt"
-	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
@@ -61,11 +60,14 @@ func (g *p1Gate) admits(area string, class P1Class) bool {
 	return g == nil || slices.Contains(g.areas, area) && slices.Contains(g.classes, class)
 }
 
-// class returns the class of the leg's run.
+// class returns the class of the leg's run on PNut-Fusion's compiler, the only
+// compiler the classes gate: an errout is read through expectPath, so a
+// corrected run is in the error class when its expected files say it fails.
 func (l p1Leg) class() P1Class {
-	if names, err := p1run.NamesOf(l.run, l.kind); err == nil && names.Errout != "" &&
-		fileExists(filepath.Join(l.area, l.c.Name, filepath.FromSlash(names.Errout))) {
-		return P1ClassError
+	if names, err := p1run.NamesOf(l.run, l.kind); err == nil && names.Errout != "" {
+		if path, absent, _ := l.expectPath(names.Errout, true); !absent && fileExists(path) {
+			return P1ClassError
+		}
 	}
 	terms := l.terms()
 	switch {

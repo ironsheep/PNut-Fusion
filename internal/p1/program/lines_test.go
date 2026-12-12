@@ -140,12 +140,12 @@ func TestAnnotationTextAndFileNames(t *testing.T) {
 	}
 }
 
-// ORG -1 puts the line after it at cog address -4, and the line after that,
-// three bytes on, at -1, which is a cog address and not linetable.NoCog; a
-// line of ORGX mode has none.
-func TestLinesAtCogAddressMinusOne(t *testing.T) {
+// ORG $1EF puts the line after it at cog address $7BC, in bytes, and the line
+// after that, three bytes on, at $7BF; a line of ORGX mode has none. A
+// negative ORG is refused, so no line has a negative cog address.
+func TestLinesAtCogAddresses(t *testing.T) {
 	res := linesOf(t, map[string]string{
-		"top.spin": "PUB main\nDAT\n        org -1\n        byte 1, 2, 3\n        byte 4\n        orgx\n        long 5\n",
+		"top.spin": "PUB main\nDAT\n        org $1EF\n        byte 1, 2, 3\n        byte 4\n        orgx\n        long 5\n",
 	}, Config{})
 	var cogs []int
 	for _, r := range sourceLines(res.Lines) {
@@ -153,7 +153,7 @@ func TestLinesAtCogAddressMinusOne(t *testing.T) {
 	}
 	// The PUB line's entry in the method table, the bytes, which end on a
 	// long, so ORGX aligns with no zeros, then the long of ORGX mode.
-	want := []int{linetable.NoCog, -4, -1, linetable.NoCog}
+	want := []int{linetable.NoCog, 0x7BC, 0x7BF, linetable.NoCog}
 	if !slices.Equal(cogs, want) {
 		t.Errorf("cog addresses %v, want %v", cogs, want)
 	}

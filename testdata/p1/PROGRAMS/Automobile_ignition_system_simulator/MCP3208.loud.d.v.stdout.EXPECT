@@ -1,0 +1,192 @@
+Compiling...
+MCP3208.spin
+Done.
+Program size is 416 bytes
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000502 (00000004)   NAME: START1
+TYPE: 53   VALUE: 00000603 (00000004)   NAME: START2
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: IN
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: AVERAGE
+TYPE: 53   VALUE: 00000207 (00000004)   NAME: OUT
+TYPE: 53   VALUE: 00000208 (00000005)   NAME: STARTX
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: INS
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: COUNT
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: DACX
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: DACY
+TYPE: 4A   VALUE: 00000024 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000074 (00000050)   NAME: MAIN_LOOP
+TYPE: 4A   VALUE: 00000084 (00000060)   NAME: CLOOP
+TYPE: 4A   VALUE: 000000A4 (00000080)   NAME: BLOOP
+TYPE: 4A   VALUE: 000000E8 (000000c4)   NAME: SKIP
+TYPE: 4A   VALUE: 00000100 (000000dc)   NAME: PARAM
+TYPE: 4A   VALUE: 00000108 (000000e4)   NAME: PARAM2
+TYPE: 4A   VALUE: 00000114 (000000f0)   NAME: PARAM2_RET
+TYPE: 4A   VALUE: 00000114 (000000f0)   NAME: PARAM_RET
+TYPE: 4A   VALUE: 00000118 (000000f4)   NAME: DLSB
+TYPE: 4A   VALUE: 0000011C (000000f8)   NAME: MASK12
+TYPE: 4B   VALUE: 00000120 (000000fc)   NAME: T1
+TYPE: 4B   VALUE: 00000120 (00000100)   NAME: T2
+TYPE: 4B   VALUE: 00000120 (00000104)   NAME: T3
+TYPE: 4B   VALUE: 00000120 (00000108)   NAME: T4
+TYPE: 4B   VALUE: 00000120 (0000010c)   NAME: DMASK
+TYPE: 4B   VALUE: 00000120 (00000110)   NAME: CMASK
+TYPE: 4B   VALUE: 00000120 (00000114)   NAME: SMASK
+TYPE: 4B   VALUE: 00000120 (00000118)   NAME: ENABLES
+TYPE: 4B   VALUE: 00000120 (0000011c)   NAME: COMMAND
+TYPE: 4B   VALUE: 00000120 (00000120)   NAME: STREAM
+TYPE: 4B   VALUE: 00000120 (00000124)   NAME: BITS
+TYPE: 4B   VALUE: 00000120 (00000128)   NAME: COUNTER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: XPIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: XPIN
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: YPIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHANNEL
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SAMPLE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHANNEL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: N
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SAMPLE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DACMODE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+
+Distilled longs: 0
+
+OBJ bytes: 445
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 20 00 90 01 90 01 09 00 20 01 00 00 27 01 00 00    ....... ...'...
+0010- 34 01 00 00 4C 01 00 00 55 01 00 00 5A 01 04 00   4...L...U...Z...
+0020- 73 01 00 00 78 01 00 00 F0 7F BC A0 37 78 FC 5C   s...x.......7x.\
+0030- 40 86 BC A0 37 78 FC 5C 40 88 BC A0 37 78 FC 5C   @...7x.\@...7x.\
+0040- 40 8A BC A0 37 78 FC 5C 41 8C BC A0 37 78 FC 5C   @...7x.\A...7x.\
+0050- 40 EC B3 68 41 F0 B3 50 30 F0 F3 58 08 82 FC 28   @..hA..P0..X...(
+0060- 39 78 FC 5C 40 EC B3 68 41 F2 B3 50 30 F2 F3 58   9x.\@..hA..P0..X
+0070- 44 EC BF 68 45 EC BF 68 10 8E FC A0 F0 7F BC A0   D..hE..h........
+0080- 46 80 BC A0 08 82 FC A0 01 80 FC 29 31 00 4C 5C   F..........)1.L\
+0090- 80 80 7C 61 08 8E FC 74 47 90 BC A0 45 E8 BF 68   ..|a...tG...E..h
+00A0- 43 EC BF 68 14 92 FC A0 20 90 7C 61 43 E8 BF 70   C..h.... .|aC..p
+00B0- 0E 92 7C 86 43 EC AB 64 44 E8 BF 64 F0 85 BC A0   ..|.C..dD..d....
+00C0- 14 84 FC 80 42 F4 BF 08 04 84 FC 80 42 F6 BF 08   ....B.......B...
+00D0- 44 E8 BF 68 F2 87 3C 61 01 90 FC 34 45 E8 BF 64   D..h..<a...4E..d
+00E0- 20 92 FC E4 3E 90 BC 60 3F 90 3C 04 02 7E FC 80    ...>..`?.<..~..
+00F0- 01 8E FC 80 18 82 FC E4 3F 94 3C 08 01 94 FC 80   ........?.<.....
+0100- 14 00 7C 5C 3F 82 BC 08 04 7E FC 80 01 80 FC A0   ..|\?....~......
+0110- 41 80 BC 2C 80 82 7C 61 00 00 7C 5C 00 02 00 00   A..,..|a..|\....
+0120- FF 0F 00 00 00 67 35 05 08 33 32 00 67 74 37 24   .....g5..32.gt7$
+0130- E8 37 06 EA 05 08 33 32 00 67 78 37 24 E8 37 06   .7....32.gx7$.7.
+0140- EA 37 02 E3 74 37 24 E8 37 06 EA EC 05 08 33 32   .7..t7$.7.....32
+0150- 40 0A 05 42 98 36 ED 21 32 64 B8 04 33 32 54 6D   @..B.6.!2d..32Tm
+0160- 68 08 10 6C 54 FC 0A 02 04 79 64 B8 04 62 4C 6E   h..lT....yd..bLn
+0170- 2E 09 70 68 62 56 32 64 59 68 5D 32 01 05 04 47   ..phbV2dYh]2...G
+0180- 64 37 01 1E 68 55 34 C7 24 47 28 36 EC 42 80 33   d7..hU4.$G(6.B.3
+0190- 32 00 00 00 C3 53 54 41 52 54 04 53 54 41 52 54   2....START.START
+01A0- 31 05 53 54 41 52 54 32 06 53 54 4F 50 00 49 4E   1.START2.STOP.IN
+01B0- 01 41 56 45 52 41 47 45 02 4F 55 54 02            .AVERAGE.OUT.
+*****************************************************
+*  MCP3208 12-bit/8-channel ADC Driver v1.0         *
+*  also provides up to two 12-bit sigma-delta DACs  *
+*  Author: Chip Gracey                              *
+*  Copyright (c) 2005 Parallax, Inc.                *
+*  See end of file for terms of use.                *
+*****************************************************
+
+Object "MCP3208" Interface:
+
+PUB  start(dpin, cpin, spin, mode) : okay
+PUB  start1(dpin, cpin, spin, mode, xpin) : okay
+PUB  start2(dpin, cpin, spin, mode, xpin, ypin) : okay
+PUB  stop
+PUB  in(channel) : sample
+PUB  average(channel, n) : sample
+PUB  out(x, y)
+
+Program:  100 Longs
+Variable: 8 Longs
+
+_________________________________________
+PUB  start(dpin, cpin, spin, mode) : okay
+
+ Start driver - starts a cog
+ returns false if no cog available
+ may be called again to change settings
+
+   dpin  = pin connected to both DIN and DOUT on MCP3208
+   cpin  = pin connected to CLK on MCP3208
+   spin  = pin connected to CS on MCP3208
+   mode  = channel enables in bits 0..7, diff mode enables in bits 8..15
+
+________________________________________________
+PUB  start1(dpin, cpin, spin, mode, xpin) : okay
+
+ Like start, but sets up 1 extra pin as a 32-bit sigma-delta DAC
+
+   xpin  = pin connected to RC filter for 'x' DAC
+
+   R and C values can be 1K and .1uF
+
+______________________________________________________
+PUB  start2(dpin, cpin, spin, mode, xpin, ypin) : okay
+
+ Like start, but sets up 2 extra pins as 32-bit sigma-delta DACs
+
+   xpin  = pin connected to RC filter for 'x' DAC
+   ypin  = pin connected to RC filter for 'y' DAC
+
+   R and C values can be 1K and .1uF
+
+_________
+PUB  stop
+
+ Stop driver - frees a cog
+
+_________________________
+PUB  in(channel) : sample
+
+ Read the current sample from an ADC channel (0..7)
+
+_________________________________
+PUB  average(channel, n) : sample
+
+ Average n samples from an ADC channel (0..7)
+
+______________
+PUB  out(x, y)
+
+ Update DACs with 32-bit values
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

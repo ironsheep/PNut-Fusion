@@ -61,12 +61,13 @@ func TestLayoutOfAnObjectAlone(t *testing.T) {
 	}
 }
 
-// _STACK and _FREE set the room the stack takes, and a negative sum leaves none.
+// _STACK and _FREE set the room the stack takes. A negative one is refused by
+// the compile, so no layout has a negative stack.
 func TestLayoutStackFollowsTheStackRequirement(t *testing.T) {
 	for _, tc := range []struct {
 		con   string
 		bytes int
-	}{{"", 64}, {"CON\n  _stack = 100\n", 400}, {"CON\n  _stack = 10\n  _free = 6\n", 64}, {"CON\n  _stack = -4\n  _free = 0\n", -16}} {
+	}{{"", 64}, {"CON\n  _stack = 100\n", 400}, {"CON\n  _stack = 10\n  _free = 6\n", 64}, {"CON\n  _stack = 0\n  _free = 0\n", 0}} {
 		l := layoutOf(t, map[string]string{"top.spin": tc.con + "PUB main\n"})
 		if l.Stack.Bytes != tc.bytes {
 			t.Errorf("%q: stack of %d bytes, want %d", tc.con, l.Stack.Bytes, tc.bytes)

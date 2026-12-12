@@ -13,6 +13,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 )
 
 // corpus is the P1 corpus.
@@ -90,11 +91,13 @@ func listing(t *testing.T, text string) []listed {
 	return out
 }
 
-// The constants the listings of three cases show, in their order: those the
+// The constants the listings of two cases show, in their order: those the
 // first pass defines, then those the second does (the method between them is
-// not a constant).
+// not a constant). CON/numbers_lists has a listing golden too, but its
+// 4294967296 is refused as a constant past 32 bits (ledger entry 31), so it is
+// not compiled to a listing.
 func TestListingGoldens(t *testing.T) {
-	for _, name := range []string{"enum_forward", "numbers_lists", "rotate_ops"} {
+	for _, name := range []string{"enum_forward", "rotate_ops"} {
 		t.Run(name, func(t *testing.T) {
 			golden, err := os.ReadFile(filepath.Join(corpus, "CON-tests", name, "top.loud.v.stdout.GOLD"))
 			if err != nil {
@@ -129,7 +132,8 @@ func TestListingGoldens(t *testing.T) {
 }
 
 // Each error of the error area that the CON blocks and their expressions make
-// is the error, at the place and with the line and item, its golden shows.
+// is the error, at the place and with the line and item, its golden shows, or
+// the expected file of a corrected run shows.
 func TestErrorGoldens(t *testing.T) {
 	objectO := func(tab *symbols.Table) { tab.Add("O", symbols.Obj, 3, 0) }
 	for _, tc := range []struct {
@@ -179,7 +183,8 @@ func TestErrorGoldens(t *testing.T) {
 		{"res_unary_operand_err", nil},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			want, err := os.ReadFile(filepath.Join(corpus, "EXCEPT-tests", tc.name, "top.errout.GOLD"))
+			path, _ := p1corpus.Expected(filepath.Join(corpus, "EXCEPT-tests", tc.name, "top.errout.GOLD"))
+			want, err := os.ReadFile(path)
 			if err != nil {
 				t.Fatal(err)
 			}

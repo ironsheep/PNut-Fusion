@@ -11,16 +11,20 @@ import (
 )
 
 // Load reads the manifest of the area directory dir and checks the directory
-// against it (Verify). When the manifest carries a no-golden marker it also
-// reads the defect ledger (FindLedger) and checks every marker against it
-// (Manifest.Check); a missing or unreadable ledger fails the load. It returns
-// the manifest only when every check passes.
+// against it (Verify). When the manifest carries a no-golden marker or a
+// corrects= list it also reads the defect ledger (FindLedger) and checks
+// every marker against it (Manifest.Check); a missing or unreadable ledger
+// fails the load. It returns the manifest only when every check passes.
+//
+// The expected files are accepted here by their suffix alone: which run each
+// belongs to is decided by the golden names, which the harness's naming rule
+// gives (Manifest.VerifyExpected).
 func Load(dir string) (*Manifest, error) {
 	m, err := ReadFile(filepath.Join(dir, ManifestName))
 	if err != nil {
 		return nil, err
 	}
-	if m.hasNoGolden() {
+	if m.needsLedger() {
 		name, err := FindLedger(dir)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", m.Name, err)
@@ -46,8 +50,9 @@ func Load(dir string) (*Manifest, error) {
 //     holds no empty folder and the harness makes it in its staging copy;
 //   - every file the manifest names exists, under exactly that name, whatever
 //     the host's case rules;
-//   - every file in dir is named, apart from the manifest itself, .GOLD files
-//     in a case folder and hidden files;
+//   - every file in dir is named, apart from the manifest itself, the
+//     provenance record of the expected files (ProvenanceName), the .GOLD,
+//     .EXPECT and .EXPECT-ABSENT files in a case folder, and hidden files;
 //   - no generated input is present;
 //   - every run's working folder exists, and every include folder lies in its
 //     case or in a shared folder;
@@ -77,7 +82,7 @@ func (m *Manifest) Verify(dir string) error {
 		}
 	}
 
-	named := map[string]bool{ManifestName: true}
+	named := map[string]bool{ManifestName: true, ProvenanceName: true}
 	for _, c := range m.Cases {
 		v.verifyCase(c, m.Shared, named)
 	}
@@ -99,7 +104,7 @@ func (m *Manifest) Verify(dir string) error {
 		if named[f] {
 			continue
 		}
-		if top, _, inFolder := strings.Cut(f, "/"); inFolder && cases[top] && strings.HasSuffix(f, ".GOLD") {
+		if top, _, inFolder := strings.Cut(f, "/"); inFolder && cases[top] && (strings.HasSuffix(f, goldSuffix) || isExpected(f)) {
 			continue
 		}
 		v.errorf(f, "file is not named by the manifest")

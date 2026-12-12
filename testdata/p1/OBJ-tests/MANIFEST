@@ -72,7 +72,7 @@ case dis_u16_wrap
 	file C2.spin
 	file C3.spin
 	file C4.spin
-	run top.spin
+	run corrects=8 top.spin
 	run ctl3.spin
 
 case ext_dedupe
@@ -434,7 +434,7 @@ case nest_ok
 	file c7.spin
 	file c8.spin
 	file c9.spin
-	run top.spin tree
+	run corrects=2 top.spin tree
 
 case obj_over_128k
 	file top.spin

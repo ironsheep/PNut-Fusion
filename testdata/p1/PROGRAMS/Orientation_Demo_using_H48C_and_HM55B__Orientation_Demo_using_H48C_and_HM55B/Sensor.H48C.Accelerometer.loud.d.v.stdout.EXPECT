@@ -1,0 +1,193 @@
+Compiling...
+Sensor.H48C.Accelerometer.spin
+|-Library.SPI.spin
+Done.
+Program size is 812 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: XREGISTER
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: YREGISTER
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: ZREGISTER
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: VREGISTER
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: HIGH
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: LOW
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: OUT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MSBPRE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LSBPRE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: MSBPOST
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: LSBPOST
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: LSBFIRST
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: MSBFIRST
+TYPE: 53   VALUE: 00000401 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: X
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: Y
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: Z
+TYPE: 53   VALUE: 00000106 (00000005)   NAME: _GETDATA
+TYPE: 53   VALUE: 00000007 (00000005)   NAME: _CALIBRATE
+TYPE: 4F   VALUE: 00000008 (00000000)   NAME: SPI
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: _SHIFTOUT
+TYPE: 51   VALUE: 00000002 (00000000)   NAME: _SHIFTIN
+TYPE: 50   VALUE: 00000501 (00000000)   NAME: SHIFTOUT
+TYPE: 50   VALUE: 00000402 (00000000)   NAME: SHIFTIN
+TYPE: 50   VALUE: 00000003 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000004 (00000000)   NAME: STOP
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: _CSPIN
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: _CLKPIN
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: _DIOPIN
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: _XOFFSET
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: _YOFFSET
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: _ZOFFSET
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: _VARIANCE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CLKPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIOPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CSPIN
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: VARIANCE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: OKAY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: AXIS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DATA
+
+Distilled longs: 0
+
+OBJ bytes: 971
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 28 00 1C 03 C8 00 08 01 24 00 00 00 38 00 00 00   (.......$...8...
+0010- 3D 00 00 00 47 00 00 00 51 00 00 00 5C 00 04 00   =...G...Q...\...
+0020- 8D 00 00 00 C8 00 1C 00 6C 41 68 49 64 45 70 59   ........lAhIdEpY
+0030- 00 06 08 03 61 60 0A 03 01 05 07 32 01 06 08 04   ....a`.....2....
+0040- 32 00 35 05 06 4C ED 58 F6 33 32 00 36 05 06 50   2.5..L.X.32.6..P
+0050- ED 58 F6 33 32 00 37 00 05 06 54 ED 58 F6 33 32   .X.32.7...T.X.32
+0060- 36 40 3D B6 35 40 3D B4 01 48 44 38 05 37 00 37   6@=.5@=..HD8.7.7
+0070- 21 06 08 01 01 48 44 38 05 37 21 64 06 08 01 00   !....HD8.7!d....
+0080- 48 44 37 00 38 0D 06 08 02 69 36 40 3D B4 68 33   HD7.8....i6@=.h3
+0090- 32 35 4D 35 51 35 55 38 0A 08 21 00 35 05 06 4C   25M5Q5U8..!.5..L
+00A0- EC 4D 00 36 05 06 50 EC 51 00 37 00 05 06 54 EC   .M.6..P.Q.7...T.
+00B0- 55 35 C0 38 06 F6 3F 91 EC 23 09 5F 4C 38 0A F6   U5.8..?..#._L8..
+00C0- 4D 50 38 0A F6 51 54 38 0A F6 55 32 54 02 06 00   MP8..QT8..U2T...
+00D0- 08 02 00 00 16 02 04 00 27 02 00 00 37 02 00 00   ........'...7...
+00E0- 44 02 00 00 F0 F9 BC 0A 00 00 68 5C 82 0A FC 54   D.........h\...T
+00F0- 7C FA BC A0 05 FC FC A0 7D 04 BD 08 75 0A BC 80   |.......}...u...
+0100- 04 FA FC 80 05 FC FC E4 7C 02 BD A0 F0 E9 3C 08   ........|.....<.
+0110- 12 F8 FC 20 14 F8 FC 80 7C 20 BC 50 02 F8 FC 24   ... ....| .P...$
+0120- 03 F8 FC 2C 00 FA BC A0 7C FA BC 28 FF FA FC 60   ...,....|..(...`
+0130- 7D 00 3C 5C 00 16 25 15 00 00 7C 5C 85 FE BC A2   }.<\..%...|\....
+0140- 6E 00 68 5C 01 F8 FC A2 82 F8 BC 2C 7C E8 BF 78   n.h\.......,|..x
+0150- 7C EC BF 7C 01 FA FC A2 83 FA BC 2C 7D E8 BF 78   |..|.......,}..x
+0160- 7D EC BF 7C 84 F4 3C 86 51 00 68 5C 84 F6 3C 86   }..|..<.Q.h\..<.
+0170- 5A 00 68 5C 00 00 7C 5C 85 FE BC A2 6E 00 68 5C   Z.h\..|\....n.h\
+0180- 01 F8 FC A2 82 F8 BC 2C 7C EC BF 78 01 FA FC A2   .......,|..x....
+0190- 83 FA BC 2C 7D E8 BF 78 7D EC BF 7C 84 EC 3C 86   ...,}..x}..|..<.
+01A0- 37 00 68 5C 84 EE 3C 86 3C 00 68 5C 84 F0 3C 86   7.h\..<.<.h\..<.
+01B0- 44 00 68 5C 84 F2 3C 86 49 00 68 5C 00 00 7C 5C   D.h\..<.I.h\..|\
+01C0- F2 F9 3C 61 01 FC FC 34 6A DA FC 5C 37 FE FC E4   ..<a...4j..\7...
+01D0- 66 00 7C 5C F2 F9 3C 61 01 FC FC 30 6A DA FC 5C   f.|\..<a...0j..\
+01E0- 3C FE FC E4 20 FE FC A0 85 FE BC 84 7F FC BC 28   <... ..........(
+01F0- 66 00 7C 5C 6A DA FC 5C F2 F9 3C 61 01 FC FC 34   f.|\j..\..<a...4
+0200- 44 FE FC E4 66 00 7C 5C 6A DA FC 5C F2 F9 3C 61   D...f.|\j..\..<a
+0210- 01 FC FC 30 49 FE FC E4 20 FE FC A0 85 FE BC 84   ...0I... .......
+0220- 7F FC BC 28 66 00 7C 5C 86 FC BC A0 01 FC 7C 61   ...(f.|\......|a
+0230- 7C E8 BF 70 01 FC FC 28 6A DA FC 5C 52 FE FC E4   |..p...(j..\R...
+0240- 00 FC FC A2 7C E8 BF 7C 00 00 7C 5C 86 FC BC A0   ....|..|..|\....
+0250- 01 00 FD A0 85 00 BD 2C 01 00 FD 28 80 FC 3C 61   .......,...(..<a
+0260- 7C E8 BF 70 01 00 FD 28 6A DA FC 5C 5E FE FC E4   |..p...(j..\^...
+0270- 00 FC FC A2 7C E8 BF 7C 00 00 7C 5C 81 F8 BC A0   ....|..|..|\....
+0280- 10 F8 FC 80 7C FC 3C 08 00 00 7C 5C 00 FA 7C A2   ....|.<...|\..|.
+0290- 7D E8 BF 78 7D E8 BF 7C 00 00 7C 5C 00 FA FC A0   }..x}..|..|\....
+02A0- F0 F9 BC A0 04 F8 FC 80 7C FA 3C 08 01 F8 FC 0C   ........|.<.....
+02B0- 03 F8 7C 0C 00 00 00 00 00 02 00 00 00 00 00 00   ..|.............
+02C0- 01 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00   ................
+02D0- 05 00 00 00 48 35 FC 0A 03 01 05 03 01 36 67 05   ....H5.......6g.
+02E0- 05 32 48 35 FC 0A 03 01 05 03 01 37 00 67 05 05   .2H5.......7.g..
+02F0- 74 61 32 01 05 04 36 49 34 C7 18 47 28 36 EC 42   ta2...6I4..G(6.B
+0300- 80 61 32 35 49 40 0A 05 42 98 36 ED 21 46 18 32   .a25I@..B.6.!F.2
+0310- 64 37 03 E3 68 EC 45 44 0A 02 04 7B 32 00 00 00   d7..h.ED...{2...
+0320- 0D 58 52 45 47 49 53 54 45 52 10 00 00 00 00 59   .XREGISTER.....Y
+0330- 52 45 47 49 53 54 45 52 10 01 00 00 00 5A 52 45   REGISTER.....ZRE
+0340- 47 49 53 54 45 52 10 02 00 00 00 56 52 45 47 49   GISTER.....VREGI
+0350- 53 54 45 52 10 03 00 00 00 48 49 47 48 10 01 00   STER.....HIGH...
+0360- 00 00 4C 4F 57 10 00 00 00 00 4F 55 54 10 01 00   ..LOW.....OUT...
+0370- 00 00 4D 53 42 50 52 45 10 00 00 00 00 4C 53 42   ..MSBPRE.....LSB
+0380- 50 52 45 10 01 00 00 00 4D 53 42 50 4F 53 54 10   PRE.....MSBPOST.
+0390- 02 00 00 00 4C 53 42 50 4F 53 54 10 03 00 00 00   ....LSBPOST.....
+03A0- 4C 53 42 46 49 52 53 54 10 04 00 00 00 4D 53 42   LSBFIRST.....MSB
+03B0- 46 49 52 53 54 10 05 00 00 00 53 54 41 52 54 04   FIRST.....START.
+03C0- 53 54 4F 50 00 58 00 59 00 5A 00                  STOP.X.Y.Z.
+***********************************************
+
+  Hitachi H48C 3-Axis Acceleromenter
+                                                                    
+  Author: Auburn Sky Ltd,  D. Daniels,  05-Sep-06
+  Modified: Travis, 07-Jan-09
+        
+***********************************************
+
+Pin Diagram for H48C
+
+          Ÿž
+  CLK ©‘1 6‘Œª VCC +5V
+          ‘  Ÿ°ž  ‘            
+  DIO ©‘2 ‘ /\ ‘ 5‘Œª CS
+          ‘  œ  ‘
+  VSS ©‘3  4‘Œª ZERO-G (not used in this demo) 
+          œ
+
+Orientation
+
+         Z   Y    
+         ‘  /    /   °/ º reference mark on H48C Chip, not white dot on 6-Pin module 
+         ‘ /    /    /
+         ‘/     †††††o  º white reference mark on 6-Pin module indicating Pin #1
+           X
+
+Relevant Documentation:
+
+  HitachiH48C3AxisAcelerometer.pdf (Schematic of H48C Accelerometer)
+    http://www.parallax.com/Portals/0/Downloads/docs/prod/acc/HitachiH48C3AxisAccelerometer.pdf
+
+
+Object "Sensor.H48C.Accelerometer" Interface:
+
+PUB  Start( clkPin, dioPin, csPin, variance ) : okay
+PUB  Stop
+PUB  X
+PUB  Y
+PUB  Z
+
+Program:  199 Longs
+Variable: 10 Longs
+
+____________________________________________________
+PUB  Start( clkPin, dioPin, csPin, variance ) : okay
+
+
+_________
+PUB  Stop
+
+
+______
+PUB  X
+
+
+______
+PUB  Y
+
+
+______
+PUB  Z
+
+Ÿž
+‘                                                   TERMS OF USE: MIT License                                                  ‘
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

@@ -3,6 +3,7 @@ package compile
 import (
 	"bytes"
 	"encoding/binary"
+	"errors"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -172,6 +173,9 @@ var eepromSize = regexp.MustCompile(`\.M=(\d+)\.`)
 // reassembles them. A golden of an image of 64 KiB or more is cut at its
 // 16-bit length (ledger entry 8): its DAT bytes are compared as far as it
 // holds them, and obj_gt64k_wrap holds none of them, only the 16-byte header.
+// A run whose corrected compile writes no image is held to its expected error
+// instead, when that error is the DAT blocks'; one whose image is refused once
+// whole (ledger entry 8) is still held to the golden's DAT bytes.
 func TestDatPasmGoldens(t *testing.T) {
 	goldens, err := filepath.Glob(filepath.Join(corpus, "DAT-PASM-tests", "*", "*.binary.GOLD"))
 	if err != nil {
@@ -186,10 +190,6 @@ func TestDatPasmGoldens(t *testing.T) {
 		dir, base := filepath.Split(path)
 		name := filepath.Base(dir) + "/" + base
 		t.Run(name, func(t *testing.T) {
-			golden, err := os.ReadFile(path)
-			if err != nil {
-				t.Fatal(err)
-			}
 			limit := defaultLimit
 			if m := eepromSize.FindStringSubmatch(base); m != nil {
 				n, _ := strconv.Atoi(m[1])
@@ -198,6 +198,30 @@ func TestDatPasmGoldens(t *testing.T) {
 			f := lexSource(t, filepath.Join(dir, base[:strings.IndexByte(base, '.')]+".spin"))
 			start := 4 + 4*methods(f)
 			c := compileThroughDat(f, start, limit, folderFiles(dir))
+			expected, absent := p1corpus.Expected(path)
+			if absent {
+				want, err := os.ReadFile(filepath.Join(dir, strings.TrimSuffix(base, ".binary.GOLD")+".errout"+p1corpus.ExpectSuffix))
+				switch {
+				case errors.Is(err, fs.ErrNotExist):
+					// The corrected compile refuses the image only once it is
+					// whole, after its DAT blocks, whose bytes are the golden's.
+					expected = path
+				case err != nil:
+					t.Fatal(err)
+				default:
+					if c.err == nil {
+						t.Fatalf("no error, want:\n%s", want)
+					}
+					if got := report(f, c.err); got != string(want) {
+						t.Errorf("%s error:\n%s\nwant:\n%s", c.stage, got, want)
+					}
+					return
+				}
+			}
+			golden, err := os.ReadFile(expected)
+			if err != nil {
+				t.Fatal(err)
+			}
 			if c.err != nil {
 				t.Fatalf("%s error: %s", c.stage, report(f, c.err))
 			}
@@ -342,14 +366,16 @@ func TestDatErrorGoldens(t *testing.T) {
 }
 
 // errorGolden returns the error a case's golden shows: its errout golden, or,
-// for a run with an EEPROM size, the error lines of its listing's golden.
+// for a run with an EEPROM size, the error lines of its listing's golden. A
+// corrected run's expected file stands in for its golden.
 func errorGolden(t *testing.T, dir string, limit int) string {
 	t.Helper()
 	name := "top.errout.GOLD"
 	if limit != 0 {
 		name = "top.loud.M=" + strconv.Itoa(limit) + ".stdout.GOLD"
 	}
-	b, err := os.ReadFile(filepath.Join(dir, name))
+	path, _ := p1corpus.Expected(filepath.Join(dir, name))
+	b, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}

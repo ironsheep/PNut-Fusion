@@ -197,14 +197,17 @@ scan:
 				continue
 			}
 			if d, ok := digit(c, base); ok {
-				// The multiply is checked for overflow and the add is not, so a
-				// carry out of the add is lost.
+				// Both the multiply and the add are checked for overflow.
+				// OpenSpin checks the multiply alone, and so wraps the
+				// decimals 4294967296 to 4294967299 (ledger entry 31).
 				old := value
 				value *= base
 				if value/base != old {
 					over = true
 				}
-				value += d
+				if value += d; value < d {
+					over = true
+				}
 				continue
 			}
 			_, nextIsDigit := digit(l.at(l.off), base)
@@ -308,7 +311,12 @@ scan:
 				base = 4
 			}
 			if _, ok := digit(c, base); !ok {
+				// OpenSpin reports a bad binary number as a double-binary one
+				// too (ledger entry 30).
 				err = errtext.BadDoubleBinary
+				if base == 2 {
+					err = errtext.BadBinary
+				}
 				break scan
 			}
 			l.off--

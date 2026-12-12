@@ -130,6 +130,7 @@ func TestLines(t *testing.T) {
 		{"\rx\r", "\nx\n"},
 		{"tail", "tail\n"},
 		{"a\rtail", "a\ntail\n"},
+		{"a\rta\x00il\rb\r", "a\nta\n"},
 	} {
 		b := NewBuffer(Limit)
 		b.PutString(tc.in)
@@ -139,36 +140,6 @@ func TestLines(t *testing.T) {
 	}
 	if got := (*Buffer)(nil).Lines(); got != nil {
 		t.Errorf("Lines of no buffer = %q", got)
-	}
-}
-
-// A text written over a longer one in the same array, and ending with no CR,
-// is printed on into what the longer text left, up to its next CR.
-func TestLinesReadOnIntoStaleBytes(t *testing.T) {
-	array := make([]byte, 64)
-	NewBufferOn(array).PutString("first text, long enough\rto leave a second line\r")
-	b := NewBufferOn(array)
-	b.PutString("short\rtail")
-	// "tail" overwrote "text, long enough" up to byte 9; what is left of the
-	// older text after it, up to its CR, is printed with it.
-	want := "short\ntail" + string(array[len("short\rtail"):len("first text, long enough")]) + "\n"
-	if got := string(b.Lines()); got != want {
-		t.Errorf("Lines = %q, want %q", got, want)
-	}
-	if got := string(NewBufferOn(array).Lines()); got != "" {
-		t.Errorf("Lines of an empty buffer = %q", got)
-	}
-}
-
-// A buffer made on an array writes in it and keeps to its length.
-func TestBufferOnArray(t *testing.T) {
-	array := make([]byte, 4)
-	b := NewBufferOn(array)
-	if b.PutString("abcde") {
-		t.Fatal("five bytes fit an array of four")
-	}
-	if string(array) != "abcd" || !b.Refused() {
-		t.Errorf("array %q refused %v", array, b.Refused())
 	}
 }
 

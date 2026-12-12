@@ -20,49 +20,15 @@ import (
 const treeHeading = "=== OBJECT TREE ===\n\n"
 
 // treeCount is what a run's tree check found: whether it held the run's tree
-// to its map, or found a run declared to have no layout to be one, and how long
-// the checks took.
+// to its map, and how long the checks took.
 type treeCount struct {
-	held, noLayout int
-	spent          time.Duration
+	held  int
+	spent time.Duration
 }
 
 func (c *treeCount) add(o treeCount) {
 	c.held += o.held
-	c.noLayout += o.noLayout
 	c.spent += o.spent
-}
-
-// noLayout are the P1 cases whose compile writes an image that no layout can be
-// read from, by case name, and why. OpenSpin cuts the offsets in the tables of
-// an image of 64 KiB or more to 16 bits (testdata/p1/OPENSPIN-DEFECTS.md, entry
-// 8), so the tables point outside the image. The compiler reads the layout from
-// them: it writes no map, prints no tree, and says so. A run of one of these
-// cases is held to that, and any other run to its map.
-var noLayout = map[string]string{
-	"dis_u16_wrap":          "an image of 64 KiB or more, distilled",
-	"obj_gt64k_wrap":        "an image of 64 KiB or more",
-	"big_eeprom_no_distill": "an image of 64 KiB or more, too large to distill",
-}
-
-// noLayoutProblems returns what is wrong with the stdout of a run of a case
-// declared to have no layout, and the map file it wrote, when it wrote one: the
-// run must have said, for the map and for the tree, that it made none, and have
-// made neither.
-func noLayoutProblems(stdout []byte, mapWritten bool) []string {
-	var problems []string
-	if mapWritten {
-		problems = append(problems, "the case is declared to have no layout, but the run wrote a map")
-	}
-	for _, say := range []string{"WARNING: memory map not written: ", "WARNING: object tree not printed: "} {
-		if !bytes.Contains(stdout, []byte(say)) {
-			problems = append(problems, fmt.Sprintf("the case is declared to have no layout, but the run does not say %q", say))
-		}
-	}
-	if _, ok := treeInOutput(stdout); ok {
-		problems = append(problems, "the case is declared to have no layout, but the run printed a tree")
-	}
-	return problems
 }
 
 // treeInOutput returns the OBJECT TREE section of text, which is a map or the
@@ -159,8 +125,12 @@ func openSpinTreeFiles(stdout []byte) []string {
 }
 
 // treeFilesProblems returns the file names of OpenSpin's -t output that the
-// object tree in the stdout of the unified run lacks.
-func treeFilesProblems(openSpin, unified []byte) []string {
+// object tree in the stdout of the unified run lacks. Under removal, the run
+// was given -u: OpenSpin's -t writes no image, so its tree is the whole
+// program's, while the unified run writes an image with the unused objects
+// taken out, and its tree must be a part of OpenSpin's; the names returned are
+// then those of the unified tree that OpenSpin's lacks.
+func treeFilesProblems(openSpin, unified []byte, removal bool) []string {
 	section, ok := treeInOutput(unified)
 	if !ok {
 		return []string{"the unified run printed no object tree"}
@@ -169,12 +139,26 @@ func treeFilesProblems(openSpin, unified []byte) []string {
 	if err != nil {
 		return []string{err.Error()}
 	}
+	openSpinFiles := openSpinTreeFiles(openSpin)
+	if removal {
+		inOpenSpin := map[string]bool{}
+		for _, name := range openSpinFiles {
+			inOpenSpin[name] = true
+		}
+		var problems []string
+		for _, name := range sources {
+			if !inOpenSpin[name] {
+				problems = append(problems, fmt.Sprintf("--tree has the file %q, which OpenSpin's tree does not", name))
+			}
+		}
+		return problems
+	}
 	have := map[string]bool{}
 	for _, name := range sources {
 		have[name] = true
 	}
 	var problems []string
-	for _, name := range openSpinTreeFiles(openSpin) {
+	for _, name := range openSpinFiles {
 		if !have[name] {
 			problems = append(problems, fmt.Sprintf("OpenSpin's tree has the file %q, which --tree does not", name))
 		}

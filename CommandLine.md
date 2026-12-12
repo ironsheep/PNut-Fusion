@@ -318,6 +318,15 @@ It differs from OpenSpin in these ways:
 - `-p1` and `-p2` are taken out first, so they are not OpenSpin's `-p`. A bare `-p`, and every other word that starts with `-p`, is still OpenSpin's `-p`, which turns the preprocessor off.
 - The object cache options `-C`, `--cache`, `--cache-dir`, `--cache-clear` and `--cache-verify` are accepted, as whole words, and work as on the unified command line. `-t` and `-f` are served from the cache. `-v`, `-s` and `-d` ask for the compile itself, so they compile every object and keep each in the cache. `-u` and `-c` neither read the cache nor write it. With `-v`, and without `-q`, a line before `Done.` says how the build used the cache. `--cache-verify` compiles the program with no cache first, and fails if the printed output, the image or the exit code differ.
 - A name with no extension that does not exist is its `.spin` file when there is one, so `pnut-fusion --openspin top` compiles **top.spin**.
+- An `-M` value beyond 32 bits, such as `-M 4294967296`, prints the usage text and exits with 1, as any value above 16777216 does. OpenSpin keeps the value's low 32 bits, or whatever its C library makes of it.
+- The defines are read once, by the same rules as every other option, so the word an option takes as its value is never a define: `top.spin -o -D` writes the image to a file named `-D`. OpenSpin reads that `-D` again as a define with no value, and prints the usage text.
+- An image that cannot be written to its file, as when `-o` names a folder that does not exist, is an error, on standard output after what the compile printed, with exit code 1:
+
+  ```text
+  top.spin : error : Unable to write output file nonexistent_dir/x.binary
+  ```
+
+  OpenSpin says nothing and exits with 0.
 
 ## Version
 

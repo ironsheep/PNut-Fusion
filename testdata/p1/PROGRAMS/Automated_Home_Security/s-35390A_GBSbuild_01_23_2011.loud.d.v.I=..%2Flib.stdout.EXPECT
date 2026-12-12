@@ -1,0 +1,469 @@
+Compiling...
+s-35390A_GBSbuild_01_23_2011.spin
+|-basic_i2c_driver.spin
+Done.
+Program size is 2192 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 04C4B400 (00000000)   NAME: _CLKFREQ
+TYPE: 43   VALUE: 0000001C (00000000)   NAME: SCL
+TYPE: 43   VALUE: 00000060 (00000000)   NAME: DEVICEID
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: COMMAND_STATUS1
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: COMMAND_STATUS2
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: COMMAND_DATETIME
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: COMMAND_TIME
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: COMMAND_ALARM1
+TYPE: 43   VALUE: 0000000A (00000000)   NAME: COMMAND_ALARM2
+TYPE: 43   VALUE: 0000000C (00000000)   NAME: COMMAND_CLOCKCORRECTION
+TYPE: 43   VALUE: 0000000E (00000000)   NAME: COMMAND_USERDATA
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: READ
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: WRITE
+TYPE: 53   VALUE: 00000001 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: FMTDATETIME
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: GETYEAR
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: GETMONTH
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: GETDAY
+TYPE: 53   VALUE: 00000006 (00000004)   NAME: GETDAYOFWEEK
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: GETHOUR
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: GETMINUTES
+TYPE: 53   VALUE: 00000009 (00000004)   NAME: GETSECONDS
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: IS24HOURMODE
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: ISPM
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: DIDALARMOCCUR
+TYPE: 53   VALUE: 0000010D (00000004)   NAME: SET24HOURMODE
+TYPE: 53   VALUE: 0000070E (00000004)   NAME: SETDATETIME
+TYPE: 53   VALUE: 0000030F (00000004)   NAME: SETTIME
+TYPE: 53   VALUE: 00000410 (00000004)   NAME: SETALARM
+TYPE: 53   VALUE: 00000011 (00000004)   NAME: GETUSERDATA
+TYPE: 53   VALUE: 00000112 (00000004)   NAME: SETUSERDATA
+TYPE: 53   VALUE: 00000013 (00000004)   NAME: GETSTATUS1
+TYPE: 53   VALUE: 00000114 (00000004)   NAME: SETSTATUS1
+TYPE: 53   VALUE: 00000015 (00000004)   NAME: GETSTATUS2
+TYPE: 53   VALUE: 00000116 (00000004)   NAME: SETSTATUS2
+TYPE: 53   VALUE: 00000017 (00000004)   NAME: UPDATE
+TYPE: 53   VALUE: 00000118 (00000004)   NAME: SETCLOCKCORRECTION
+TYPE: 53   VALUE: 00000019 (00000004)   NAME: GETCLOCKCORRECTION
+TYPE: 53   VALUE: 0000011A (00000005)   NAME: CONVERTTOBCD
+TYPE: 53   VALUE: 0000011B (00000005)   NAME: CONVERTFROMBCD
+TYPE: 4F   VALUE: 0000001C (00000000)   NAME: I2C
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: ACK
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: NAK
+TYPE: 51   VALUE: 00000000 (00000000)   NAME: XMIT
+TYPE: 51   VALUE: 00000001 (00000000)   NAME: RECV
+TYPE: 51   VALUE: 0000001C (00000000)   NAME: BOOTPIN
+TYPE: 51   VALUE: 000000A0 (00000000)   NAME: EEPROM
+TYPE: 50   VALUE: 00000101 (00000000)   NAME: INITIALIZE
+TYPE: 50   VALUE: 00000102 (00000000)   NAME: START
+TYPE: 50   VALUE: 00000103 (00000000)   NAME: STOP
+TYPE: 50   VALUE: 00000204 (00000000)   NAME: WRITE
+TYPE: 50   VALUE: 00000205 (00000000)   NAME: READ
+TYPE: 50   VALUE: 00000506 (00000000)   NAME: READPAGE
+TYPE: 50   VALUE: 00000307 (00000000)   NAME: READBYTE
+TYPE: 50   VALUE: 00000308 (00000000)   NAME: READWORD
+TYPE: 50   VALUE: 00000309 (00000000)   NAME: READLONG
+TYPE: 50   VALUE: 0000050A (00000000)   NAME: WRITEPAGE
+TYPE: 50   VALUE: 0000040B (00000000)   NAME: WRITEBYTE
+TYPE: 50   VALUE: 0000040C (00000000)   NAME: WRITEWORD
+TYPE: 50   VALUE: 0000040D (00000000)   NAME: WRITELONG
+TYPE: 50   VALUE: 0000030E (00000000)   NAME: WRITEWAIT
+TYPE: 50   VALUE: 0000020F (00000000)   NAME: DEVICEPRESENT
+TYPE: 50   VALUE: 00000410 (00000000)   NAME: WRITELOCATION
+TYPE: 50   VALUE: 00000311 (00000000)   NAME: READLOCATION
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: STATUS1
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: STATUS2
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: DATETIME
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: MODE24HOUR
+TYPE: 47   VALUE: 00000028 (00000000)   NAME: PM
+TYPE: 47   VALUE: 0000002C (00000000)   NAME: ALARMOCCURRED
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: DATABUFFER
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: R
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHICHALARM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MONTH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DAY
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: YEAR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DAYOFWEEK
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: HOUR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: MINUTES
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: SECONDS
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: HOUR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MINUTES
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SECONDS
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ALARMINDEX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DAYOFWEEK
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: HOUR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MINUTES
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ALARM
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+
+Distilled longs: 0
+
+OBJ bytes: 2685
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 50 00 80 08 D8 05 1C 01 74 00 00 00 82 00 08 00   P.......t.......
+0010- C1 01 00 00 C6 01 00 00 CB 01 00 00 D1 01 00 00   ................
+0020- D7 01 00 00 DD 01 00 00 E3 01 00 00 E9 01 00 00   ................
+0030- ED 01 00 00 F1 01 00 00 00 02 00 00 50 02 04 00   ............P...
+0040- D6 02 04 00 3E 03 10 00 09 04 00 00 2D 04 00 00   ....>.......-...
+0050- 4E 04 00 00 8D 04 00 00 AD 04 00 00 D5 04 00 00   N...............
+0060- FA 04 08 00 72 05 00 00 93 05 00 00 B7 05 00 00   ....r...........
+0070- C7 05 00 00 D8 05 50 00 01 38 1C 06 1C 01 01 35   ......P..8.....5
+0080- 05 16 01 05 17 32 01 05 17 87 81 86 65 37 21 D8   .....2......e7!.
+0090- 08 69 8B 34 64 68 37 21 F4 EC 37 21 1C 37 04 37   .i.4dh7!..7!.7.7
+00A0- 21 99 34 87 81 9C 65 36 D8 08 36 ED 69 8B 34 37   !.4...e6..6.i.47
+00B0- 01 EC 64 68 37 21 F4 EC 37 21 1C 37 04 37 22 99   ..dh7!..7!.7.7".
+00C0- 34 37 00 D8 08 69 68 38 0A F6 38 30 EC 37 02 99   47...ih8..80.7..
+00D0- 34 68 68 38 0A F6 38 0A F4 ED 38 30 EC 38 09 99   4hh8..8...80.8..
+00E0- 34 38 2C 38 0A 99 34 37 04 38 0B 99 34 37 01 D8   48,8..47.8..47..
+00F0- 08 69 68 38 0A F6 38 30 EC 38 0C 99 34 68 68 38   .ih8..80.8..4hh8
+0100- 0A F6 38 0A F4 ED 38 30 EC 38 0D 99 34 38 3A 38   ..8...80.8..48:8
+0110- 0E 99 34 38 05 D8 08 69 68 38 0A F6 38 30 EC 37   ..48...ih8..80.7
+0120- 23 99 34 68 68 38 0A F6 38 0A F4 ED 38 30 EC 37   #.4hh8..8...80.7
+0130- 03 99 34 38 3A 38 11 99 34 38 06 D8 08 69 68 38   ..48:8..48...ih8
+0140- 0A F6 38 30 EC 38 12 99 34 68 68 38 0A F6 38 0A   ..80.8..4hh8..8.
+0150- F4 ED 38 30 EC 38 13 99 34 37 04 38 14 99 34 C8   ..80.8..47.8..4.
+0160- 24 35 FC 0A 1C C8 28 35 FC 0A 08 38 41 38 15 99   $5....(5...8A8..
+0170- 34 04 06 38 50 38 15 99 34 38 4D 38 16 99 34 04   4..8P8..48M8..4.
+0180- 05 35 38 15 99 34 8B 34 33 32 4D 6F 6E 54 75 65   .58..4.432MonTue
+0190- 57 65 64 54 68 75 46 72 69 53 61 74 53 75 6E 00   WedThuFriSatSun.
+01A0- 4A 61 6E 46 65 62 4D 61 72 41 70 72 4D 61 79 4A   JanFebMarAprMayJ
+01B0- 75 6E 4A 75 6C 41 75 67 53 65 70 4F 63 74 4E 6F   unJulAugSepOctNo
+01C0- 76 44 65 63 00 35 D8 08 33 32 36 D8 08 33 32 37   vDec.5..326..327
+01D0- 00 D8 08 33 32 37 21 D8 08 33 32 37 01 D8 08 33   ...327!..327...3
+01E0- 32 38 05 D8 08 33 32 38 06 D8 08 33 32 C8 24 33   28...328...32.$3
+01F0- 32 C8 28 33 32 35 64 E4 36 E5 65 64 D8 2C 61 35   2.(325d.6.ed.,a5
+0200- 64 D9 2C 32 35 64 E4 36 E5 C9 24 00 05 13 41 C8   d.,25d.6..$...A.
+0210- 24 36 FC 0A 1B 37 05 42 4A C8 28 36 FC 37 01 D8   $6...7.BJ.(6.7..
+0220- 08 38 0C F9 F0 0A 07 38 0C 37 01 DA 08 4C 04 1F   .8.....8.7...L..
+0230- 38 BF 42 48 C8 28 36 FC 0A 15 38 0C 37 01 DA 08   8.BH.(6...8.7...
+0240- 4D 37 01 D8 08 35 FC 0A 06 38 0C 37 01 D9 08 01   M7...5...8.7....
+0250- 40 05 14 32 00 6C 05 1A 35 D9 08 00 64 05 1A 36   @..2.l..5...d..6
+0260- D9 08 00 68 05 1A 37 00 D9 08 00 70 05 1A 37 21   ...h..7....p..7!
+0270- D9 08 C8 24 35 FC 74 38 0B FA F0 0A 11 38 0C 76   ...$5.t8.....8.v
+0280- 4D 00 74 05 1A 37 05 EA 37 01 D9 08 04 08 00 74   M.t..7..7......t
+0290- 05 1A 37 01 D9 08 00 78 05 1A 38 05 D9 08 00 7C   ..7....x..8....|
+02A0- 05 1A 38 06 D9 08 01 38 1C 06 1C 02 01 38 1C 38   ..8....8.....8.8
+02B0- 60 37 01 EA 35 EA 06 1C 04 35 CD 20 01 38 1C CC   `7..5....5. .8..
+02C0- 20 D8 08 37 02 EF 06 1C 04 35 38 06 CE 20 02 6C    ..7.....58.. .l
+02D0- 01 38 1C 06 1C 03 01 05 17 32 00 05 0A 35 FC 64   .8.......2...5.d
+02E0- 38 0B FA F0 0A 11 38 0C 66 4D 00 64 05 1A 37 05   8.....8.fM.d..7.
+02F0- EA 37 01 D9 08 04 08 00 64 05 1A 37 01 D9 08 00   .7......d..7....
+0300- 68 05 1A 38 05 D9 08 00 6C 05 1A 38 06 D9 08 01   h..8....l..8....
+0310- 38 1C 06 1C 02 01 38 1C 38 60 38 06 EA 35 EA 06   8.....8.8`8..5..
+0320- 1C 04 37 01 71 01 38 1C 70 D8 08 37 02 EF 06 1C   ..7.q.8.p..7....
+0330- 04 37 01 38 06 72 02 6D 01 38 1C 06 1C 03 01 05   .7.8.r.m.8......
+0340- 17 32 35 64 E4 36 E5 65 00 05 15 45 64 35 FC 0A   .25d.6.e...Ed5..
+0350- 0C 44 37 24 E8 45 37 04 44 EA 45 04 0A 44 38 F1   .D7$.E7.D.E..D8.
+0360- E8 45 37 00 44 EA 45 01 44 05 16 68 35 FA 0A 0C   .E7.D.E.D..h5...
+0370- 00 68 05 1A 37 06 EA 35 DD 14 04 04 35 35 DD 14   .h..7..5....55..
+0380- 6C 35 FA 0A 28 00 05 0A 35 FC 6C 38 0B FA F0 0A   l5..(...5.l8....
+0390- 10 38 0C 6E 4D 00 6C 05 1A 37 05 EA 36 DD 14 04   .8.nM.l..7..6...
+03A0- 0A 00 6C 05 1A 37 06 EA 36 DD 14 04 04 35 36 DD   ..l..7..6....56.
+03B0- 14 70 35 FA 0A 0D 00 70 05 1A 37 06 EA 37 00 DD   .p5....p..7..7..
+03C0- 14 04 05 35 37 00 DD 14 01 38 1C 06 1C 02 64 35   ...57....8....d5
+03D0- FC 0A 0F 01 38 1C 38 60 37 02 EA 35 EA 06 1C 04   ....8.8`7..5....
+03E0- 04 0D 01 38 1C 38 60 38 0A EA 35 EA 06 1C 04 35   ...8.8`8..5....5
+03F0- CD 20 01 38 1C CC 20 DC 14 37 02 EF 06 1C 04 35   . .8.. ..7.....5
+0400- 37 00 CE 20 02 6C 01 38 1C 06 1C 03 32 01 38 1C   7.. .l.8....2.8.
+0410- 06 1C 02 01 38 1C 38 60 38 0E EA 36 EA 06 1C 04   ....8.8`8..6....
+0420- 00 38 1C 36 06 1C 05 61 01 38 1C 06 1C 03 60 33   .8.6...a.8....`3
+0430- 32 01 38 1C 06 1C 02 01 38 1C 38 60 38 0E EA 35   2.8.....8.8`8..5
+0440- EA 06 1C 04 01 38 1C 64 06 1C 04 01 38 1C 06 1C   .....8.d....8...
+0450- 03 32 01 38 1C 06 1C 02 01 38 1C 38 60 35 EA 36   .2.8.....8.8`5.6
+0460- EA 06 1C 04 00 38 1C 36 06 1C 05 61 01 38 1C 06   .....8.6...a.8..
+0470- 1C 03 60 37 02 E8 35 FB 0A 04 36 35 D9 2C 60 37   ..`7..5...65.,`7
+0480- 01 E8 35 FB 0A 04 36 36 D9 2C 38 73 62 48 60 33   ..5...66.,8sbH`3
+0490- 32 01 38 1C 06 1C 02 01 38 1C 38 60 35 EA 35 EA   2.8.....8.8`5.5.
+04A0- 06 1C 04 01 38 1C 64 06 1C 04 01 38 1C 06 1C 03   ....8.d....8....
+04B0- 32 01 38 1C 06 1C 02 01 38 1C 38 60 37 00 EA 36   2.8.....8.8`7..6
+04C0- EA 06 1C 04 00 38 1C 36 06 1C 05 61 01 38 1C 06   .....8.6...a.8..
+04D0- 1C 03 38 FE 62 48 60 33 32 38 FE 66 48 01 38 1C   ..8.bH`328.fH.8.
+04E0- 06 1C 02 01 38 1C 38 60 37 00 EA 35 EA 06 1C 04   ....8.8`7..5....
+04F0- 01 38 1C 64 06 1C 04 01 38 1C 06 1C 03 32 01 38   .8.d....8....2.8
+0500- 1C 06 1C 02 01 38 1C 38 60 37 01 EA 36 EA 06 1C   .....8.8`7..6...
+0510- 04 35 65 00 38 1C 35 06 1C 05 37 02 EF 69 64 37   .5e.8.5...7..id7
+0520- 01 FC 0A 12 68 37 05 E8 0A 09 36 C9 28 38 BF 6A   ....h7....6.(8.j
+0530- 48 04 03 35 C9 28 00 68 05 1B 64 D9 08 35 38 05   H..5.(.h..d..58.
+0540- 66 02 50 00 00 38 1C 36 06 1C 05 37 02 EF 05 1B   f.P..8.6...7....
+0550- 38 06 D9 08 01 38 1C 06 1C 03 C8 24 35 FC 37 01   8....8.....$5.7.
+0560- D8 08 35 FC F0 0A 06 38 0C 37 01 D9 08 00 05 13   ..5....8.7......
+0570- 41 00 05 15 45 32 01 38 1C 06 1C 02 01 38 1C 38   A...E2.8.....8.8
+0580- 60 38 0C EA 35 EA 06 1C 04 01 38 1C 64 06 1C 04   `8..5.....8.d...
+0590- 01 38 1C 06 1C 03 32 01 38 1C 06 1C 02 01 38 1C   .8....2.8.....8.
+05A0- 38 60 38 0C EA 36 EA 06 1C 04 00 38 1C 36 06 1C   8`8..6.....8.6..
+05B0- 05 61 01 38 1C 06 1C 03 60 33 32 64 38 0A F6 37   .a.8....`32d8..7
+05C0- 03 F4 64 38 0A F7 EC 61 60 33 32 64 37 03 F6 38   ..d8...a`32d7..8
+05D0- 0A F4 64 37 03 F7 EC 61 60 33 32 00 A8 02 12 00   ..d7...a`32.....
+05E0- 48 00 04 00 6E 00 04 00 8B 00 04 00 A0 00 04 00   H...n...........
+05F0- D9 00 04 00 0E 01 00 00 6E 01 00 00 7B 01 00 00   ........n...{...
+0600- 89 01 00 00 97 01 00 00 E7 01 00 00 FE 01 00 00   ................
+0610- 16 02 00 00 2E 02 00 00 4A 02 00 00 66 02 00 00   ........J...f...
+0620- 7E 02 00 00 64 36 EC 69 36 64 3D B4 36 64 3D B6   ~...d6.i6d=.6d=.
+0630- 35 68 3D B6 38 09 08 11 35 64 3D B4 36 64 3D B4   5h=.8...5d=.6d=.
+0640- 68 3D 92 0A 02 0B 02 09 6F 32 64 36 EC 69 64 3D   h=......o2d6.id=
+0650- D4 1C 64 3D D6 1C 68 3D D4 1C 68 3D D6 1C 68 3D   ..d=..h=..h=..h=
+0660- D4 18 64 3D D4 18 32 64 36 EC 69 64 3D D4 1C 68   ..d=..2d6.id=..h
+0670- 3D D4 1C 64 3D D6 18 68 3D D6 18 32 64 36 EC 6D   =..d=..h=..2d6.m
+0680- 35 61 38 18 6A 43 37 02 08 12 36 6A C1 36 E8 6C   5a8.jC7...6j.6.l
+0690- 3D B4 64 3D D4 1C 64 3D D4 18 09 6E 6C 3D D6 18   =.d=..d=...nl=..
+06A0- 64 3D D4 1C 6C 3D 92 61 64 3D D4 18 6C 3D D4 18   d=..l=.ad=..l=..
+06B0- 6C 3D D6 1C 32 64 36 EC 6D 35 61 6C 3D D6 18 37   l=..2d6.m5al=..7
+06C0- 02 08 12 64 3D D4 1C 60 36 E3 6C 3D 92 EA 61 64   ...d=..`6.l=..ad
+06D0- 3D D4 18 09 6E 68 6C 3D B4 6C 3D D6 1C 64 3D D4   =...nhl=.l=..d=.
+06E0- 1C 64 3D D4 18 6C 3D D4 18 32 6C 37 23 E2 38 0E   .d=..l=..2l7#.8.
+06F0- E8 6A 4A 01 64 05 02 00 64 68 35 EA 05 04 61 60   .jJ.d...dh5...a`
+0700- 36 E3 00 64 6C 37 02 E2 37 27 E8 05 04 EA 61 60   6..dl7..7'....a`
+0710- 36 E3 00 64 6C 37 27 E8 05 04 EA 61 01 64 05 02   6..dl7'....a.d..
+0720- 60 36 E3 00 64 68 36 EA 05 04 EA 61 74 36 ED 08   `6..dh6....at6..
+0730- 0A 00 64 35 05 05 72 AE 81 09 76 00 64 36 05 05   ..d5..r...v.d6..
+0740- 72 AE 81 01 64 05 03 60 33 32 00 64 68 6C 63 36   r...d..`32.dhlc6
+0750- 05 06 0A 02 34 33 32 00 64 68 6C 63 37 00 05 06   ....432.dhlc7...
+0760- 0A 02 34 33 32 00 64 68 6C 63 37 01 05 06 0A 02   ..432.dhlc7.....
+0770- 34 33 32 6C 37 23 E2 38 0E E8 6A 4A 01 64 05 02   432l7#.8..jJ.d..
+0780- 00 64 68 35 EA 05 04 61 60 36 E3 00 64 6C 37 02   .dh5...a`6..dl7.
+0790- E2 37 27 E8 05 04 EA 61 60 36 E3 00 64 6C 37 27   .7'....a`6..dl7'
+07A0- E8 05 04 EA 61 74 08 14 60 36 E3 60 37 1E E8 EA   ....at..`6.`7...
+07B0- 61 00 64 72 AE 80 05 04 62 4A 09 6C 01 64 05 03   a.dr....bJ.l.d..
+07C0- 60 33 32 00 64 68 6C 73 36 05 0A 0A 02 34 33 3A   `32.dhls6....43:
+07D0- 06 1A 80 3F 91 EC 23 35 33 32 00 64 68 6C 73 37   ...?..#532.dhls7
+07E0- 00 05 0A 0A 02 34 33 3A 06 1A 80 3F 91 EC 23 35   .....43:...?..#5
+07F0- 33 32 00 64 68 6C 73 37 01 05 0A 0A 02 34 33 3A   32.dhls7.....43:
+0800- 06 1A 80 3F 91 EC 23 35 33 32 6C 37 23 E2 38 0E   ...?..#532l7#.8.
+0810- E8 6A 4A 01 64 05 02 00 64 68 35 EA 05 04 61 01   .jJ.d...dh5...a.
+0820- 64 05 03 60 33 32 01 64 05 02 00 64 68 35 EA 05   d..`32.d...dh5..
+0830- 04 61 01 64 05 03 60 35 FC 0A 04 34 33 04 02 35   .a.d..`5...43..5
+0840- 33 32 01 64 05 02 01 64 68 05 04 01 64 6C 05 04   32.d...dh...dl..
+0850- 01 64 70 05 04 01 64 05 03 32 01 64 05 02 01 64   .dp...d..2.d...d
+0860- 68 35 EA 05 04 01 64 6C 05 04 01 64 05 02 01 64   h5....dl...d...d
+0870- 68 36 EA 05 04 00 64 36 05 05 61 01 64 05 03 60   h6....d6..a.d..`
+0880- 33 32 00 00 76 5F 43 4C 4B 4D 4F 44 45 10 08 04   32..v_CLKMODE...
+0890- 00 00 5F 43 4C 4B 46 52 45 51 10 00 B4 C4 04 53   .._CLKFREQ.....S
+08A0- 43 4C 10 1C 00 00 00 44 45 56 49 43 45 49 44 10   CL.....DEVICEID.
+08B0- 60 00 00 00 43 4F 4D 4D 41 4E 44 5F 53 54 41 54   `...COMMAND_STAT
+08C0- 55 53 31 10 00 00 00 00 43 4F 4D 4D 41 4E 44 5F   US1.....COMMAND_
+08D0- 53 54 41 54 55 53 32 10 02 00 00 00 43 4F 4D 4D   STATUS2.....COMM
+08E0- 41 4E 44 5F 44 41 54 45 54 49 4D 45 10 04 00 00   AND_DATETIME....
+08F0- 00 43 4F 4D 4D 41 4E 44 5F 54 49 4D 45 10 06 00   .COMMAND_TIME...
+0900- 00 00 43 4F 4D 4D 41 4E 44 5F 41 4C 41 52 4D 31   ..COMMAND_ALARM1
+0910- 10 08 00 00 00 43 4F 4D 4D 41 4E 44 5F 41 4C 41   .....COMMAND_ALA
+0920- 52 4D 32 10 0A 00 00 00 43 4F 4D 4D 41 4E 44 5F   RM2.....COMMAND_
+0930- 43 4C 4F 43 4B 43 4F 52 52 45 43 54 49 4F 4E 10   CLOCKCORRECTION.
+0940- 0C 00 00 00 43 4F 4D 4D 41 4E 44 5F 55 53 45 52   ....COMMAND_USER
+0950- 44 41 54 41 10 0E 00 00 00 52 45 41 44 10 01 00   DATA.....READ...
+0960- 00 00 57 52 49 54 45 10 00 00 00 00 53 54 41 52   ..WRITE.....STAR
+0970- 54 00 46 4D 54 44 41 54 45 54 49 4D 45 00 47 45   T.FMTDATETIME.GE
+0980- 54 59 45 41 52 00 47 45 54 4D 4F 4E 54 48 00 47   TYEAR.GETMONTH.G
+0990- 45 54 44 41 59 00 47 45 54 44 41 59 4F 46 57 45   ETDAY.GETDAYOFWE
+09A0- 45 4B 00 47 45 54 48 4F 55 52 00 47 45 54 4D 49   EK.GETHOUR.GETMI
+09B0- 4E 55 54 45 53 00 47 45 54 53 45 43 4F 4E 44 53   NUTES.GETSECONDS
+09C0- 00 49 53 32 34 48 4F 55 52 4D 4F 44 45 00 49 53   .IS24HOURMODE.IS
+09D0- 50 4D 00 44 49 44 41 4C 41 52 4D 4F 43 43 55 52   PM.DIDALARMOCCUR
+09E0- 01 53 45 54 32 34 48 4F 55 52 4D 4F 44 45 01 53   .SET24HOURMODE.S
+09F0- 45 54 44 41 54 45 54 49 4D 45 07 53 45 54 54 49   ETDATETIME.SETTI
+0A00- 4D 45 03 53 45 54 41 4C 41 52 4D 04 47 45 54 55   ME.SETALARM.GETU
+0A10- 53 45 52 44 41 54 41 00 53 45 54 55 53 45 52 44   SERDATA.SETUSERD
+0A20- 41 54 41 01 47 45 54 53 54 41 54 55 53 31 00 53   ATA.GETSTATUS1.S
+0A30- 45 54 53 54 41 54 55 53 31 01 47 45 54 53 54 41   ETSTATUS1.GETSTA
+0A40- 54 55 53 32 00 53 45 54 53 54 41 54 55 53 32 01   TUS2.SETSTATUS2.
+0A50- 55 50 44 41 54 45 00 53 45 54 43 4C 4F 43 4B 43   UPDATE.SETCLOCKC
+0A60- 4F 52 52 45 43 54 49 4F 4E 01 47 45 54 43 4C 4F   ORRECTION.GETCLO
+0A70- 43 4B 43 4F 52 52 45 43 54 49 4F 4E 00            CKCORRECTION.
+ S-35390A RTC Driver  Version 1.0
+ Copyright (c) 2010 Roy ELtham
+ November 13, 2010
+ See end of file for terms of use
+ This uses the basic i2c driver available on the obex site
+ 
+ This is the RTC chip used on the Spinneret Web Server.
+
+ 01-23-2011 - (Beau Schwabe added 'FmtDateTime') to PUB operations
+
+Object "s-35390A_GBSbuild_01_23_2011" Interface:
+
+PUB  start
+PUB  FmtDateTime
+PUB  GetYear
+PUB  GetMonth
+PUB  GetDay
+PUB  GetDayOfWeek
+PUB  GetHour
+PUB  GetMinutes
+PUB  GetSeconds
+PUB  Is24HourMode
+PUB  IsPM
+PUB  DidAlarmOccur(whichAlarm)
+PUB  Set24HourMode(state)
+PUB  SetDateTime(month, day, year, dayOfWeek, hour, minutes, seconds)
+PUB  SetTime(hour, minutes, seconds)
+PUB  SetAlarm(alarmIndex, dayOfWeek, hour, minutes)
+PUB  GetUserData : result
+PUB  SetUserData(value)
+PUB  GetStatus1 : result
+PUB  SetStatus1(value)
+PUB  GetStatus2 : result
+PUB  SetStatus2(value)
+PUB  Update
+PUB  SetClockCorrection(value)
+PUB  GetClockCorrection : result
+
+Program:  544 Longs
+Variable: 20 Longs
+
+__________
+PUB  start
+
+
+________________
+PUB  FmtDateTime
+
+
+____________
+PUB  GetYear
+
+
+_____________
+PUB  GetMonth
+
+
+___________
+PUB  GetDay
+
+
+_________________
+PUB  GetDayOfWeek
+
+
+____________
+PUB  GetHour
+
+
+_______________
+PUB  GetMinutes
+
+
+_______________
+PUB  GetSeconds
+
+
+_________________
+PUB  Is24HourMode
+
+
+_________
+PUB  IsPM
+
+ This functions tells you if the indicated alarm occured since the last time you called
+ this function. These flags are potentially set by calls to GetStatus1, Update, SetTime, or SetDateTime.
+ The flag for the indicated alarm is cleared by this function so it can be triggered again later.
+ whichAlarm should be 0 or 1
+
+______________________________
+PUB  DidAlarmOccur(whichAlarm)
+
+ state should be 0 for 12 hour mode or 1 for 24 hour mode
+
+_________________________
+PUB  Set24HourMode(state)
+
+ The hour is expected in 24 hour mode, it will be converted into 12 hour mode if you have set that mode.
+ I did this to save having another parameter passed in for the AM/PM flag which would be ignored in
+ 24 hour mode.
+ dayOfWeek is a value from 0 to 6, you can set it to whatever you want for whatever day, and the clock will just 
+ increment it each day, wrapping at 6 back to 0. You probably want to use 0 to either Sunday or Monday.
+ It only matters if you set an alarm with a dayOfWeek enabled.
+
+_____________________________________________________________________
+PUB  SetDateTime(month, day, year, dayOfWeek, hour, minutes, seconds)
+
+ The hour is expected in 24 hour mode, it will be converted into 12 hour mode if you have set that mode.
+ I did this to save having another parameter passed in for the AM/PM flag which would be ignored in
+ 24 hour mode.
+
+____________________________________
+PUB  SetTime(hour, minutes, seconds)
+
+ Sets the indicated alarm. The hour value is expected to be in 24 hour mode (like SetTime)
+ if dayOfWeek, hour, or minute are negative values then the alarm will not use that portion
+ of the setting.  For example, SetAlarm(0, -1, 10, 30) will have the alarm go off every morning
+ at 10:30am, SetAlarm(0, -1, -1, 15) will have the alarm go off 15 minutes after every hour of
+ every day, SetAlarm(0, -1, -1, -1) will disable the alarm.  
+ dayOfWeek is a value from 0 to 6, and corresponds with whatever you set in SetDateTime. If, when you called
+ SetDateTime, you set dayOfWeek to be 0 for Sunday, then a value of 3 here would mean Wednesday.
+
+___________________________________________________
+PUB  SetAlarm(alarmIndex, dayOfWeek, hour, minutes)
+
+ These 2 functions allow you to read and write a byte of data to the clock chip that is saved across
+ power cycling the Spinneret. It will be saved as long as the SuperCap keeps the RTC chip going (days).
+
+_________________________
+PUB  GetUserData : result
+
+
+_______________________
+PUB  SetUserData(value)
+
+
+________________________
+PUB  GetStatus1 : result
+
+
+______________________
+PUB  SetStatus1(value)
+
+
+________________________
+PUB  GetStatus2 : result
+
+
+______________________
+PUB  SetStatus2(value)
+
+ Read the full date and time from the chip. Also, updates our PM flag appropriately, and
+ updates the cached Status variables as well as the AlarmOccurred variable.
+
+___________
+PUB  Update
+
+ read the detailed information about clock correction in the S-35390A datasheet
+ before using these functions
+
+______________________________
+PUB  SetClockCorrection(value)
+
+
+________________________________
+PUB  GetClockCorrection : result
+
+                            TERMS OF USE: MIT License                                                           
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

@@ -1,0 +1,15 @@
+Unused Method Elimination:
+Unused Objects:
+JET_v02_rendering.spin
+Unused Methods:
+JET_v02.tv_stop
+JET_v02.start
+JET_v02.Wait_Vsync
+JET_v02.Set_Border_Color
+JET_v02.Set_Filter
+JET_v02.Set_Scrollborder
+---------------
+    6 methods removed
+    1 objects removed
+ 1968 bytes saved
+--------------------------

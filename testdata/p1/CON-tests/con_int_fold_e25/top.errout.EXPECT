@@ -1,0 +1,4 @@
+top.spin(6:10) : error : Divide by zero
+Line:
+  long 7 / 0
+Offending Item: /

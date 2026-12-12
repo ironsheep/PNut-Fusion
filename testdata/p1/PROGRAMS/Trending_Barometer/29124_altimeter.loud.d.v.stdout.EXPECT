@@ -1,0 +1,1513 @@
+Compiling...
+29124_altimeter.spin
+Done.
+Program size is 2764 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MS5607
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: MS5611
+TYPE: 43   VALUE: FFFFFFFF (00000000)   NAME: BACKGROUND
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: FOREGROUND
+TYPE: 43   VALUE: 07FF0504 (00000000)   NAME: DEMO_BOARD
+TYPE: 43   VALUE: 0A0C0604 (00000000)   NAME: QUICKSTART
+TYPE: 43   VALUE: FFFF1C1D (00000000)   NAME: SPINNERET
+TYPE: 43   VALUE: FFFF0405 (00000000)   NAME: BACKPACK
+TYPE: 43   VALUE: FFFF0C0D (00000000)   NAME: MOBO_A
+TYPE: 43   VALUE: FFFF0405 (00000000)   NAME: MOBO_B
+TYPE: 43   VALUE: 000000EC (00000000)   NAME: DEVICE_ADDR
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: DEVICE_READ
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: CMD_READ_ADC
+TYPE: 43   VALUE: 0000001E (00000000)   NAME: CMD_RESET
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: CMD_CONV_ADC
+TYPE: 43   VALUE: 000000A0 (00000000)   NAME: CMD_READ_PROM
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: RSLT_D1
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: RSLT_D2
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: RES_256
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: RES_512
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: RES_1024
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: RES_2048
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: RES_4096
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: LOWEST
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: LOW
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: MEDIUM
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: HIGH
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: HIGHEST
+TYPE: 43   VALUE: FFFFFFFF (00000000)   NAME: ACK
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: NAK
+TYPE: 43   VALUE: 00018BCD (00000000)   NAME: SEA_PRESS_STA
+TYPE: 43   VALUE: 00000021 (00000000)   NAME: N_SAMP
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: MAX_LEN
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: SEA_P
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: CUR_T
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: CUR_P
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: AVG_T
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: AVG_P
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: MED_T
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: MED_P
+TYPE: 43   VALUE: 00000007 (00000000)   NAME: SUM_T
+TYPE: 43   VALUE: 00000008 (00000000)   NAME: SUM_P
+TYPE: 43   VALUE: 00000009 (00000000)   NAME: SAM_T
+TYPE: 43   VALUE: 0000002A (00000000)   NAME: SAM_P
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: NONE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: MILLIBARS
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: INCHES
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: METERS
+TYPE: 43   VALUE: 00000004 (00000000)   NAME: FEET
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: DEGC
+TYPE: 43   VALUE: 00000006 (00000000)   NAME: DEGF
+TYPE: 43   VALUE: 00000010 (00000000)   NAME: CONV
+TYPE: 43   VALUE: 00000012 (00000000)   NAME: TO_INCHES
+TYPE: 43   VALUE: 00000013 (00000000)   NAME: TO_METERS
+TYPE: 43   VALUE: 00000014 (00000000)   NAME: TO_FEET
+TYPE: 43   VALUE: 00000011 (00000000)   NAME: TO_MILLIBARS
+TYPE: 43   VALUE: 00000016 (00000000)   NAME: TO_DEGF
+TYPE: 43   VALUE: 00000015 (00000000)   NAME: TO_DEGC
+TYPE: 43   VALUE: 00000020 (00000000)   NAME: CR
+TYPE: 43   VALUE: 00000040 (00000000)   NAME: LF
+TYPE: 43   VALUE: 00000060 (00000000)   NAME: CRLF
+TYPE: 43   VALUE: 00000080 (00000000)   NAME: COMMA
+TYPE: 43   VALUE: 000000A0 (00000000)   NAME: SPACE
+TYPE: 43   VALUE: 000000C0 (00000000)   NAME: TAB
+TYPE: 43   VALUE: 000000E0 (00000000)   NAME: CECR
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000302 (00000004)   NAME: START_EXPLICIT
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: PAUSE
+TYPE: 53   VALUE: 00000005 (00000004)   NAME: RESUME
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: SET_RESOLUTION
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: SET_ALTITUDE
+TYPE: 53   VALUE: 00000108 (00000004)   NAME: SET_SEALEVEL_PRESS
+TYPE: 53   VALUE: 00000109 (00000004)   NAME: RESULTS_ADDR
+TYPE: 53   VALUE: 0000010A (00000004)   NAME: RESULTS
+TYPE: 53   VALUE: 0000020B (00000004)   NAME: SEALEVEL_PRESS
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: ALTITUDE
+TYPE: 53   VALUE: 0000000D (00000004)   NAME: CURRENT_TEMP
+TYPE: 53   VALUE: 0000000E (00000004)   NAME: CURRENT_PRESS
+TYPE: 53   VALUE: 0000000F (00000004)   NAME: MEDIAN_TEMP
+TYPE: 53   VALUE: 00000010 (00000004)   NAME: MEDIAN_PRESS
+TYPE: 53   VALUE: 00000011 (00000004)   NAME: AVERAGE_TEMP
+TYPE: 53   VALUE: 00000012 (00000004)   NAME: AVERAGE_PRESS
+TYPE: 53   VALUE: 00000013 (00000004)   NAME: SAMPLE
+TYPE: 53   VALUE: 00000014 (00000004)   NAME: SAMPLES
+TYPE: 53   VALUE: 00000315 (00000004)   NAME: FORMATN
+TYPE: 53   VALUE: 00000216 (00000004)   NAME: FORMAT
+TYPE: 53   VALUE: 00000217 (00000004)   NAME: CONVERT
+TYPE: 53   VALUE: 00000118 (00000004)   NAME: MB_FROM_IN
+TYPE: 53   VALUE: 00000119 (00000004)   NAME: IN_FROM_MB
+TYPE: 53   VALUE: 0000011A (00000004)   NAME: FT_FROM_M
+TYPE: 53   VALUE: 0000011B (00000004)   NAME: M_FROM_FT
+TYPE: 53   VALUE: 0000011C (00000004)   NAME: C_FROM_F
+TYPE: 53   VALUE: 0000011D (00000004)   NAME: F_FROM_C
+TYPE: 53   VALUE: 0000001E (00000005)   NAME: _DO_BACKGROUND
+TYPE: 53   VALUE: 0000001F (00000005)   NAME: _SAMPLE
+TYPE: 53   VALUE: 00000020 (00000005)   NAME: _CUR_TEMP_PRESS_5607
+TYPE: 53   VALUE: 00000021 (00000005)   NAME: _CUR_TEMP_PRESS_5611
+TYPE: 53   VALUE: 00000022 (00000005)   NAME: _GET_TEMP
+TYPE: 53   VALUE: 00000023 (00000005)   NAME: _GET_PRESS
+TYPE: 53   VALUE: 00000124 (00000005)   NAME: _READ_PROM
+TYPE: 53   VALUE: 00000125 (00000005)   NAME: _READ_ADC
+TYPE: 53   VALUE: 00000026 (00000005)   NAME: _I2C_INIT
+TYPE: 53   VALUE: 00000227 (00000005)   NAME: _I2C_RECEIVE_DATA
+TYPE: 53   VALUE: 00000128 (00000005)   NAME: _I2C_SEND_CMD
+TYPE: 53   VALUE: 00000129 (00000005)   NAME: _I2C_SEND
+TYPE: 53   VALUE: 0000012A (00000005)   NAME: _I2C_RECEIVE
+TYPE: 53   VALUE: 0000002B (00000005)   NAME: _I2C_START
+TYPE: 53   VALUE: 0000002C (00000005)   NAME: _I2C_STOP
+TYPE: 53   VALUE: 0000032D (00000005)   NAME: _UMULTDIV
+TYPE: 53   VALUE: 0000032E (00000005)   NAME: _UMULT
+TYPE: 53   VALUE: 0000032F (00000005)   NAME: _UDIV
+TYPE: 53   VALUE: 00000330 (00000005)   NAME: _DSUB
+TYPE: 53   VALUE: 00000331 (00000005)   NAME: _DADD
+TYPE: 53   VALUE: 00000232 (00000005)   NAME: _ULT
+TYPE: 53   VALUE: 00000033 (00000005)   NAME: THIS_STRING
+TYPE: 53   VALUE: 00000134 (00000005)   NAME: ENQUEUE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: SEA_PRESS
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: CUR_TEMP
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CUR_PRESS
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: AVG_TEMP
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: AVG_PRESS
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: MED_TEMP
+TYPE: 47   VALUE: 00000018 (00000000)   NAME: MED_PRESS
+TYPE: 47   VALUE: 0000001C (00000000)   NAME: SUM_TEMP
+TYPE: 47   VALUE: 00000020 (00000000)   NAME: SUM_PRESS
+TYPE: 47   VALUE: 00000024 (00000000)   NAME: TEMP_SAMPLES
+TYPE: 47   VALUE: 000000A8 (00000000)   NAME: PRESS_SAMPLES
+TYPE: 47   VALUE: 0000012C (00000000)   NAME: STACK
+TYPE: 47   VALUE: 000001F4 (00000000)   NAME: ADC_DELAY
+TYPE: 47   VALUE: 000001F8 (00000000)   NAME: SAMPLE_COUNT
+TYPE: 46   VALUE: 00000000 (00000000)   NAME: C1
+TYPE: 46   VALUE: 00000002 (00000000)   NAME: C2
+TYPE: 46   VALUE: 00000004 (00000000)   NAME: C3
+TYPE: 46   VALUE: 00000006 (00000000)   NAME: C4
+TYPE: 46   VALUE: 00000008 (00000000)   NAME: C5
+TYPE: 46   VALUE: 0000000A (00000000)   NAME: C6
+TYPE: 46   VALUE: 0000000C (00000000)   NAME: PTR
+TYPE: 46   VALUE: 0000000E (00000000)   NAME: STR_INDEX
+TYPE: 46   VALUE: 00000010 (00000000)   NAME: BUF_INDEX
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: SDA
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: SCL
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: RESOLUTION
+TYPE: 45   VALUE: 00000003 (00000000)   NAME: STARTED
+TYPE: 45   VALUE: 00000004 (00000000)   NAME: LOCK
+TYPE: 45   VALUE: 00000005 (00000000)   NAME: LOCKED
+TYPE: 45   VALUE: 00000006 (00000000)   NAME: SAMP_TEMP
+TYPE: 45   VALUE: 00000007 (00000000)   NAME: SAMP_PRESS
+TYPE: 45   VALUE: 00000008 (00000000)   NAME: DEV5611
+TYPE: 45   VALUE: 00000009 (00000000)   NAME: BUFFER
+TYPE: 4A   VALUE: 000000D4 (00000000)   NAME: ALT_TABLE
+TYPE: 4A   VALUE: 000001D8 (00000104)   NAME: EMPTY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MODULE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BKGND
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PORT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SC
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BKGND
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: RESOL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CM
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: INDEX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MB
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SP_SAVE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DMB
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: ALT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MB
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ALT
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: I
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: P
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: P2
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: QM
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: Q0
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: Q1
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: Q2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: UNITS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: WIDTH
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: T_VAL
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: FIELD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: UNITS
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIV
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: Z_PAD
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: STR
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: UNITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: MB
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: FT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FT
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: M
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEG_F
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEG_C
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: NEW_VAL
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CUR_VAL
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: NEW_MEDIAN
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: NSAME
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: J
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: MEDIAN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: D1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: D2
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: OFFH
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: OFFL
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: SENSH
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: SENSL
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: PH
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: PL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: D1
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: D2
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DT
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: OFFH
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: OFFL
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: SENSH
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: SENSL
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: PH
+TYPE: 4E   VALUE: 00000024 (00000000)   NAME: PL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: ADDR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: WHICH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: D
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NBYTES
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CMD
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: AKNOWLEDGE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: NUM
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DENOM
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: PRODUCTH
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PRODUCTL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PRODUCTADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: MPLR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MPLD
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: PRODUCTH
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: PRODUCTL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DVNDH
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DVNDL
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DVSR
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CARRY
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: QUOTIENT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DIFADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: SUBH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: SUBL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: SUMADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ADDH
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: ADDL
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: SUMH
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: SUML
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: Y
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR
+
+Distilled longs: 0
+
+OBJ bytes: 3817
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 58 02 BC 0A BC 0A 35 00 DC 01 04 00 09 02 04 00   X.....5.........
+0010- 85 02 00 00 A0 02 00 00 B9 02 00 00 CD 02 04 00   ................
+0020- 23 03 00 00 30 03 00 00 33 03 00 00 38 03 00 00   #...0...3...8...
+0030- 3D 03 0C 00 70 03 20 00 E1 03 00 00 E7 03 00 00   =...p. .........
+0040- ED 03 00 00 F3 03 00 00 F9 03 00 00 FF 03 00 00   ................
+0050- 05 04 00 00 16 04 00 00 3A 04 08 00 81 04 10 00   ........:.......
+0060- 98 05 00 00 DE 05 00 00 F1 05 00 00 05 06 00 00   ................
+0070- 1D 06 00 00 35 06 00 00 42 06 00 00 4F 06 00 00   ....5...B...O...
+0080- 72 06 20 00 31 07 24 00 DE 07 24 00 8B 08 00 00   r. .1.$...$.....
+0090- 98 08 00 00 A5 08 00 00 B2 08 04 00 CC 08 00 00   ................
+00A0- E5 08 04 00 0C 09 00 00 1C 09 00 00 5D 09 00 00   ............]...
+00B0- 98 09 00 00 B1 09 00 00 BE 09 08 00 CC 09 08 00   ................
+00C0- 09 0A 08 00 3F 0A 00 00 4A 0A 08 00 64 0A 00 00   ....?...J...d...
+00D0- 6F 0A 00 00 82 0A 00 00 B5 A4 43 00 5D 72 23 00   o.........C.]r#.
+00E0- 4A E8 1E 00 FC F5 1B 00 61 BA 19 00 F3 E8 17 00   J.......a.......
+00F0- B9 5D 16 00 B2 04 15 00 87 D1 13 00 08 BC 12 00   .]..............
+0100- 7B BE 11 00 B1 D4 10 00 87 FB 0F 00 8E 30 0F 00   {............0..
+0110- DB 71 0E 00 E3 BD 0D 00 62 13 0D 00 4D 71 0C 00   .q......b...Mq..
+0120- C4 D6 0B 00 08 43 0B 00 77 B5 0A 00 84 2D 0A 00   .....C..w....-..
+0130- B7 AA 09 00 A4 2C 09 00 EF B2 08 00 43 3D 08 00   .....,......C=..
+0140- 58 CB 07 00 EB 5C 07 00 C2 F1 06 00 A7 89 06 00   X....\..........
+0150- 6A 24 06 00 DF C1 05 00 DF 61 05 00 45 04 05 00   j$.......a..E...
+0160- F0 A8 04 00 C1 4F 04 00 9D F8 03 00 69 A3 03 00   .....O......i...
+0170- 0D 50 03 00 73 FE 02 00 86 AE 02 00 34 60 02 00   .P..s.......4`..
+0180- 69 13 02 00 16 C8 01 00 2B 7E 01 00 99 35 01 00   i.......+~...5..
+0190- 52 EE 00 00 4A A8 00 00 73 63 00 00 C4 1F 00 00   R...J...sc......
+01A0- 32 DD FF FF B0 9B FF FF 37 5B FF FF BC 1B FF FF   2.......7[......
+01B0- 39 DD FE FF A3 9F FE FF F4 62 FE FF 23 27 FE FF   9........b..#'..
+01C0- 2B EC FD FF 04 B2 FD FF A8 78 FD FF 11 40 FD FF   +........x...@..
+01D0- 39 08 FD FF 1A D1 FC FF B0 9A FC FF 00 00 00 00   9...............
+01E0- 67 37 00 90 6E 80 37 24 FD 0A 04 6C 3D D6 1C 67   g7..n.7$...l=..g
+01F0- 37 21 90 6E 80 37 24 FD 0A 08 6C 3D D4 1C 6C 3D   7!.n.7$...l=..l=
+0200- D6 1C 00 67 36 90 67 80 68 05 02 33 32 01 05 03   ...g6.g.h..32...
+0210- 3A 01 8B CD 41 01 37 01 05 06 64 37 24 E8 89 82   :...A.7...d7$...
+0220- 0F 68 37 24 E8 89 82 0E 64 68 EA 37 06 E8 89 82   .h7$....dh.7....
+0230- 16 AA 82 08 18 01 05 26 01 38 1E 05 28 35 C0 37   .......&.8..(5.7
+0240- 21 E2 39 01 90 E4 3F 91 EC 23 35 71 00 70 36 EC   !.9...?..#5q.p6.
+0250- 05 24 70 B9 81 FC 35 38 05 72 02 70 8A 82 11 1C   .$p...58.r.p....
+0260- 01 05 14 6C 0A 1E 29 36 EC 8A 82 12 80 0A 15 38   ...l..)6.......8
+0270- 1E CB 81 2C 15 28 36 EC 8A 82 11 80 0B 06 88 82   ...,.(6.........
+0280- 12 36 ED 22 88 82 11 33 32 88 82 11 0A 15 88 82   .6."...32.......
+0290- 12 0A 0C 88 82 11 36 ED 21 88 82 12 36 ED 22 8A   ......6.!...6.".
+02A0- 82 11 18 32 88 82 12 88 82 13 FF F0 0A 0E 88 82   ...2............
+02B0- 12 36 ED 2A 0A 02 04 76 8A 82 13 1C 32 88 82 12   .6.*...v....2...
+02C0- 88 82 13 F0 0A 0A 88 82 12 36 ED 2F 8A 82 13 18   .........6./....
+02D0- 32 36 39 02 E1 64 35 11 37 00 11 37 01 11 38 06   269..d5.7..7..8.
+02E0- 11 37 02 11 0F 6A 80 0A 3D 64 89 82 10 35 C0 36   .7...j..=d...5.6
+02F0- 39 03 02 68 39 03 E8 10 39 01 4D 10 38 FA 10 38   9..h9...9.M.8..8
+0300- A6 10 38 64 10 0F F6 39 01 90 E4 C9 81 F4 88 82   ..8d...9........
+0310- 12 0A 10 CA 81 F8 18 C8 81 F8 38 21 FE 0B 02 04   ..........8!....
+0320- 76 04 03 01 05 14 32 01 00 00 05 12 64 05 0B 62   v.....2.....d..b
+0330- 80 05 08 32 64 41 32 64 DB 00 33 32 64 D8 00 33   ...2dA2d..32d..3
+0340- 32 40 6D 36 37 03 E3 41 36 37 23 E3 71 00 64 05   2@m67..A67#.q.d.
+0350- 0C 76 80 68 FC 0A 04 04 14 04 0D 74 68 F9 0A 05   .v.h.......th...
+0360- 70 42 4C 04 03 70 42 4D 36 72 C2 0B 60 40 65 6C   pBL..pBM6r..`@el
+0370- 41 64 33 32 00 64 3A 06 2F 34 40 05 2D 36 E2 36   Ad32.d:./4@.-6.6
+0380- EC 36 E2 3A 01 F7 FF E5 37 0A E4 65 64 38 0B E2   .6.:....7..ed8..
+0390- 69 64 37 2A E8 6D 6C 6C F4 71 7B 68 36 ED D7 80   id7*.mll.q{h6...
+03A0- D4 37 01 1E 78 36 E3 38 05 7C F4 ED CC 20 37 00   .7..x6.8.|... 7.
+03B0- E3 EC CC 24 ED 61 70 60 F5 38 09 E3 70 60 F4 38   ...$.ap`.8..p`.8
+03C0- 17 E2 EC 70 6C 37 21 7C CC 20 ED F4 CC 24 EC 78   ...pl7!|. ...$.x
+03D0- ED F4 F5 37 00 EE EC 6C CC 20 78 ED F4 38 0C EE   ...7...l. x..8..
+03E0- EC 7C EC 61 32 01 05 22 44 33 32 01 05 23 48 33   .|.a2.."D32..#H3
+03F0- 32 01 05 22 54 33 32 01 05 23 58 33 32 01 05 22   2.."T32..#X32.."
+0400- 4C 33 32 01 05 23 50 33 32 88 82 12 0B 0B 01 05   L32..#P32.......
+0410- 1F 8A 82 14 1C 8A 82 15 1C 32 88 82 12 0B 1E 38   .........2.....8
+0420- 21 08 12 01 05 1F 35 C0 38 64 F6 39 01 90 E4 3F   !.....5.8d.9...?
+0430- 91 EC 23 09 6E 8A 82 14 1C 8A 82 15 1C 32 6C 37   ..#.n........2l7
+0440- 25 E5 36 E4 6D 68 37 03 E8 0A 0A 00 64 68 05 17   %.6.mh7.....dh..
+0450- 65 37 03 6A 4D 64 E9 71 36 75 70 0A 08 76 2E 38   e7.jMd.q6up..v.8
+0460- 0A 72 56 04 75 37 01 76 44 74 64 35 FE EC 6E CD   .rV.u7.vDtd5..n.
+0470- 35 FA 0A 0A 6C 08 07 01 37 04 05 34 09 79 00 64   5...l...7..4.y.d
+0480- 68 05 16 33 32 68 37 03 E8 0A 06 00 64 68 05 17   h..32h7.....dh..
+0490- 65 64 35 F9 0A 07 66 46 01 38 2D 05 34 3B 3B 9A   ed5...fF.8-.4;;.
+04A0- CA 00 6D 72 18 38 0A 08 33 64 6C FE 0A 10 01 64   ..mr.8..3dl....d
+04B0- 6C F6 38 30 EC 05 34 6C 66 57 72 1C 04 0D 70 6C   l.80..4lfWr...pl
+04C0- 38 64 FD F2 0A 05 01 38 30 05 34 6C 38 64 FC 0A   8d.....80.4l8d..
+04D0- 05 01 38 2E 05 34 38 0A 6E 56 09 4D C7 81 D8 75   ..8..48.nV.M...u
+04E0- 39 05 19 68 37 23 E8 36 0D 15 37 00 0D 16 38 05   9..h7#.6..7...8.
+04F0- 0D 17 38 06 0D 18 37 21 0D 19 37 01 0D 1A 0C 87   ..8...7!..7.....
+0500- 85 83 75 0C 87 85 87 75 0C 87 85 8B 75 0C 87 85   ..u....u....u...
+0510- 8E 75 0C 87 85 91 75 0C 87 85 94 75 0C 76 AE 80   .u....u....u.v..
+0520- 7A 80 0A 06 01 78 05 34 04 73 39 05 7E 68 38 E0   z....x.4.s9.~h8.
+0530- E8 37 04 0D 19 37 05 0D 1B 38 60 0D 1D 37 06 0D   .7...7...8`..7..
+0540- 24 38 A0 0D 26 38 C0 0D 28 38 E0 0D 2A 0C 01 38   $8..&8..(8..*..8
+0550- 0D 05 34 0C 01 38 0A 05 34 0C 01 38 0D 05 34 01   ..4..8..4..8..4.
+0560- 38 0A 05 34 0C 01 38 2C 05 34 0C 01 37 04 05 34   8..4..8,.4..7..4
+0570- 0C 01 38 09 05 34 0C 01 38 0B 05 34 01 38 0D 05   ..8..4..8..4.8..
+0580- 34 0C 00 05 33 33 32 20 6D 62 00 20 69 6E 00 B0   4...332 mb. in..
+0590- 43 00 B0 46 00 20 6D 00 20 66 74 00 39 05 DB 68   C..F. m. ft.9..h
+05A0- 37 23 E8 37 00 0D 14 36 0D 17 38 06 0D 19 38 05   7#.7...6..8...8.
+05B0- 0D 1B 37 01 0D 1D 37 21 0D 1F 0C 00 64 05 19 65   ..7...7!....d..e
+05C0- 0C 00 64 05 18 65 0C 00 64 05 1D 65 0C 00 64 05   ..d..e..d..e..d.
+05D0- 1C 65 0C 00 64 05 1A 65 0C 00 64 05 1B 65 0C 64   .e..d..e..d..e.d
+05E0- 33 32 00 64 3B 28 5E 65 AC 3A 98 96 80 05 2D 36   32.d;(^e.:....-6
+05F0- EC 36 E2 33 32 00 64 3B 01 31 2D 00 3B 14 2F 32   .6.32.d;.1-.;./2
+0600- D6 05 2D 36 EC 36 E2 33 32 00 64 E9 39 4E 20 39   ..-6.6.32.d.9N 9
+0610- 0B E8 05 2D 36 EC 36 E2 61 64 35 F9 0A 02 62 46   ...-6.6.ad5...bF
+0620- 32 00 64 E9 39 17 D0 39 27 10 05 2D 36 EC 36 E2   2.d.9..9'..-6.6.
+0630- 61 64 35 F9 0A 02 62 46 32 64 39 0C 80 ED 38 05   ad5...bF2d9...8.
+0640- F4 38 09 F6 33 32 64 38 09 F4 38 05 F6 39 0C 80   .8..32d8..8..9..
+0650- EC 33 32 88 82 12 36 ED 2A 0A 02 04 76 01 05 1F   .32...6.*...v...
+0660- 88 82 12 36 ED 2F 35 C0 38 64 F6 39 01 90 E4 3F   ...6./5.8d.9...?
+0670- 91 EC 23 04 5E 32 88 82 16 0A 05 01 05 21 04 03   ..#.^2.......!..
+0680- 01 05 20 35 65 CB 24 36 64 ED F4 CB 80 A8 64 F4   .. 5e.$6d.....d.
+0690- EC 69 64 D8 04 6D 68 A8 82 08 D0 71 6C 70 ED 64   .id..mh....qlp.d
+06A0- DA 1C 4C 64 D8 1C 38 21 F6 64 D9 0C 64 D8 14 CD   ..Ld..8!.d..d...
+06B0- 20 6C 70 FB 0A 80 69 6C 68 A8 82 08 D1 7A 18 6C    lp...ilh....z.l
+06C0- CC 20 FD 70 CC 20 FE F0 0A 23 3B 80 00 00 01 75   . .p. ...#;....u
+06D0- 35 7D 68 7C D0 71 70 CC 20 F9 0A 09 7A 2E 70 74   5}h|.qp. ...z.pt
+06E0- FA 0A 02 70 75 35 37 04 7E 02 67 04 29 6C CC 20   ...pu57.~.g.)l. 
+06F0- FE 70 CC 20 FD F0 0A 1E 37 3E 75 35 7D 68 7C D0   .p. ....7>u5}h|.
+0700- 71 70 CC 20 FA 0A 09 7A 2E 70 74 F9 0A 02 70 75   qp. ...z.pt...pu
+0710- 35 37 04 7E 02 67 78 37 03 FA 0A 04 74 64 D9 14   57.~.gx7....td..
+0720- 35 36 66 02 FF 5F AA 82 08 A4 38 21 F7 A9 82 08   56f.._....8!....
+0730- CA 81 F8 2E 32 00 35 05 25 65 00 37 03 05 25 69   ....2.5.%e.7..%i
+0740- 68 A8 82 04 37 02 E3 ED 6D 39 07 D0 6C A8 82 06   h...7...m9..l...
+0750- F5 38 09 E3 6C A8 82 06 F4 38 17 E2 EC EC 45 A8   .8..l....8....E.
+0760- 82 02 6C F5 71 A8 82 02 6C F4 38 06 E2 70 38 1A   ..l.q...l.8..p8.
+0770- E3 EA 75 38 06 72 4E 01 73 A8 81 FE 37 23 E2 A8   ..u8.rN.s...7#..
+0780- 81 FE 38 11 E3 05 31 A8 82 00 6C F5 79 A8 82 00   ..8...1...l.y...
+0790- 6C F4 37 22 E2 78 38 19 E3 EA 7D 37 22 7A 4E 01   l.7".x8...}7"zN.
+07A0- 7B A8 81 FC 37 03 E2 A8 81 FC 37 03 E3 05 31 01   {...7.....7...1.
+07B0- CF 20 64 7C 05 2E 64 78 F4 CE 20 4C CC 24 38 15   . d|..dx.. L.$8.
+07C0- E2 CC 20 38 0B E3 EA CD 24 38 15 CE 20 4E 01 CF   .. 8....$8.. N..
+07D0- 20 70 74 05 30 CC 20 38 11 E3 CC 24 37 23 E2 EA    pt.0. 8...$7#..
+07E0- 49 32 00 35 05 25 65 00 37 03 05 25 69 68 A8 82   I2.5.%e.7..%ih..
+07F0- 04 37 02 E3 ED 6D 39 07 D0 6C A8 82 06 F5 38 09   .7...m9..l....8.
+0800- E3 6C A8 82 06 F4 38 17 E2 EC EC 45 A8 82 02 6C   .l....8....E...l
+0810- F5 71 A8 82 02 6C F4 37 22 E2 70 38 19 E3 EA 75   .q...l.7".p8...u
+0820- 37 22 72 4E 01 73 A8 81 FE 37 03 E2 A8 81 FE 37   7"rN.s...7.....7
+0830- 03 E3 05 31 A8 82 00 6C F5 79 A8 82 00 6C F4 37   ...1...l.y...l.7
+0840- 02 E2 78 38 18 E3 EA 7D 37 02 7A 4E 01 7B A8 81   ..x8...}7.zN.{..
+0850- FC 38 11 E2 A8 81 FC 37 23 E3 05 31 01 CF 20 64   .8.....7#..1.. d
+0860- 7C 05 2E 64 78 F4 CE 20 4C CC 24 38 15 E2 CC 20   |..dx.. L.$8... 
+0870- 38 0B E3 EA CD 24 38 15 CE 20 4E 01 CF 20 70 74   8....$8.. N.. pt
+0880- 05 30 CC 20 38 11 E3 CC 24 37 23 E2 EA 49 32 88   .0. 8...$7#..I2.
+0890- 82 14 0B 03 01 05 14 8A 82 14 18 32 88 82 15 0B   ...........2....
+08A0- 03 01 05 14 8A 82 15 18 32 00 38 A0 64 36 E3 EA   ........2.8.d6..
+08B0- 37 00 05 27 33 32 01 37 05 64 EA 88 82 10 EA 05   7..'32.7.d......
+08C0- 28 C8 81 F4 3F 91 EC 23 00 35 37 21 05 27 33 32   (...?..#.57!.'32
+08D0- 37 02 08 14 88 82 0F 3D D6 18 88 82 0F 3D D6 1C   7......=.....=..
+08E0- 88 82 0F 3D D6 18 09 6C 32 01 64 05 28 01 05 2B   ...=...l2.d.(..+
+08F0- 01 38 EC 36 EA 05 29 36 6D 60 37 02 E3 00 34 6C   .8.6..)6m`7...4l
+0900- 68 FB E8 05 2A EA 61 36 68 6E 02 6D 01 05 2C 32   h...*.a6hn.m..,2
+0910- 01 05 2B 01 38 EC 05 29 01 64 05 29 01 05 2C 32   ..+.8..).d.)..,2
+0920- 64 E7 37 02 EF 65 37 02 08 17 64 88 82 0E 3D B6   d.7..e7...d...=.
+0930- 35 88 82 0F 3D B6 34 88 82 0F 3D B6 36 66 42 09   5...=.4...=.6fB.
+0940- 69 35 88 82 0E 3D B6 35 88 82 0F 3D B6 88 82 0E   i5...=.5...=....
+0950- 3D 92 FF 61 34 88 82 0F 3D B6 34 88 82 0E 3D B6   =..a4...=.4...=.
+0960- 32 35 88 82 0E 3D B6 37 02 08 18 36 62 43 35 88   25...=.7...6bC5.
+0970- 82 0F 3D B6 88 82 0E 3D 92 62 4A 34 88 82 0F 3D   ..=....=.bJ4...=
+0980- B6 09 68 64 88 82 0E 3D B6 35 88 82 0F 3D B6 34   ..hd...=.5...=.4
+0990- 88 82 0F 3D B6 34 88 82 0E 3D B6 32 35 88 82 0E   ...=.4...=.25...
+09A0- 3D B4 35 88 82 0F 3D B4 34 88 82 0E 3D B6 34 88   =.5...=.4...=.4.
+09B0- 82 0F 3D B6 32 35 88 82 0F 3D B6 35 88 82 0E 3D   ..=.25...=.5...=
+09C0- B6 32 01 73 64 68 05 2E 00 70 74 6C 05 2F 33 32   .2.sdh...ptl./32
+09D0- 68 37 3E E8 6C 37 3E E8 F5 71 68 37 3E E8 6C 37   h7>.l7>..qh7>.l7
+09E0- 3E E8 F4 75 68 35 F9 0A 0B 01 73 6C 36 E2 6C 37   >..uh5....sl6.l7
+09F0- 24 E3 05 31 6C 35 F9 0A 0E 01 73 68 36 E3 37 00   $..1l5....sh6.7.
+0A00- E2 68 37 24 E3 05 31 64 73 37 00 1E 32 76 18 00   .h7$..1ds7..2v..
+0A10- 64 6C 05 32 0B 02 34 33 37 04 08 24 64 35 F9 71   dl.2..437..$d5.q
+0A20- 64 36 E3 68 37 24 E2 EC 65 36 6A 43 36 76 43 00   d6.h7$..e6jC6vC.
+0A30- 64 6C 05 32 FF 70 F2 0A 05 76 2E 6C 66 4D 09 5C   dl.2.p...v.lfM.\
+0A40- 74 33 32 01 64 68 E6 36 ED 6C E6 05 31 32 73 64   t32.dh.6.l..12sd
+0A50- 37 00 1E 68 72 4C 6C 76 4C 00 74 6C 05 32 0A 02   7..hrLlvL.tl.2..
+0A60- 72 2E 64 73 37 00 1E 32 64 37 1E EB 68 37 1E EB   r.ds7..2d7..h7..
+0A70- F9 33 32 01 35 05 34 8B 82 17 A8 82 0A EC 61 A8   .32.5.4.......a.
+0A80- 82 0C A9 82 0A 32 A8 82 0C 37 05 FE 0A 27 A8 82   .....2...7...'..
+0A90- 0A 0A 1E 8B 82 17 A8 82 0A 9B 82 17 A8 82 0C A8   ................
+0AA0- 82 0A ED 1C A8 82 0A AA 82 0C 4D AA 82 0A 18 04   ..........M.....
+0AB0- 04 AA 82 0C 3C 64 AA 82 0C AC 99 82 17 32 00 00   ....<d.......2..
+0AC0- 31 4D 53 35 36 30 37 10 00 00 00 00 4D 53 35 36   1MS5607.....MS56
+0AD0- 31 31 10 80 00 00 00 42 41 43 4B 47 52 4F 55 4E   11.....BACKGROUN
+0AE0- 44 10 FF FF FF FF 46 4F 52 45 47 52 4F 55 4E 44   D.....FOREGROUND
+0AF0- 10 00 00 00 00 44 45 4D 4F 5F 42 4F 41 52 44 10   .....DEMO_BOARD.
+0B00- 04 05 FF 07 51 55 49 43 4B 53 54 41 52 54 10 04   ....QUICKSTART..
+0B10- 06 0C 0A 53 50 49 4E 4E 45 52 45 54 10 1D 1C FF   ...SPINNERET....
+0B20- FF 42 41 43 4B 50 41 43 4B 10 05 04 FF FF 4D 4F   .BACKPACK.....MO
+0B30- 42 4F 5F 41 10 0D 0C FF FF 4D 4F 42 4F 5F 42 10   BO_A.....MOBO_B.
+0B40- 05 04 FF FF 44 45 56 49 43 45 5F 41 44 44 52 10   ....DEVICE_ADDR.
+0B50- EC 00 00 00 44 45 56 49 43 45 5F 52 45 41 44 10   ....DEVICE_READ.
+0B60- 01 00 00 00 43 4D 44 5F 52 45 41 44 5F 41 44 43   ....CMD_READ_ADC
+0B70- 10 00 00 00 00 43 4D 44 5F 52 45 53 45 54 10 1E   .....CMD_RESET..
+0B80- 00 00 00 43 4D 44 5F 43 4F 4E 56 5F 41 44 43 10   ...CMD_CONV_ADC.
+0B90- 40 00 00 00 43 4D 44 5F 52 45 41 44 5F 50 52 4F   @...CMD_READ_PRO
+0BA0- 4D 10 A0 00 00 00 52 53 4C 54 5F 44 31 10 00 00   M.....RSLT_D1...
+0BB0- 00 00 52 53 4C 54 5F 44 32 10 10 00 00 00 52 45   ..RSLT_D2.....RE
+0BC0- 53 5F 32 35 36 10 00 00 00 00 52 45 53 5F 35 31   S_256.....RES_51
+0BD0- 32 10 02 00 00 00 52 45 53 5F 31 30 32 34 10 04   2.....RES_1024..
+0BE0- 00 00 00 52 45 53 5F 32 30 34 38 10 06 00 00 00   ...RES_2048.....
+0BF0- 52 45 53 5F 34 30 39 36 10 08 00 00 00 4C 4F 57   RES_4096.....LOW
+0C00- 45 53 54 10 00 00 00 00 4C 4F 57 10 02 00 00 00   EST.....LOW.....
+0C10- 4D 45 44 49 55 4D 10 04 00 00 00 48 49 47 48 10   MEDIUM.....HIGH.
+0C20- 06 00 00 00 48 49 47 48 45 53 54 10 08 00 00 00   ....HIGHEST.....
+0C30- 41 43 4B 10 FF FF FF FF 4E 41 4B 10 00 00 00 00   ACK.....NAK.....
+0C40- 53 45 41 5F 50 52 45 53 53 5F 53 54 41 10 CD 8B   SEA_PRESS_STA...
+0C50- 01 00 4E 5F 53 41 4D 50 10 21 00 00 00 4D 41 58   ..N_SAMP.!...MAX
+0C60- 5F 4C 45 4E 10 40 00 00 00 53 45 41 5F 50 10 00   _LEN.@...SEA_P..
+0C70- 00 00 00 43 55 52 5F 54 10 01 00 00 00 43 55 52   ...CUR_T.....CUR
+0C80- 5F 50 10 02 00 00 00 41 56 47 5F 54 10 03 00 00   _P.....AVG_T....
+0C90- 00 41 56 47 5F 50 10 04 00 00 00 4D 45 44 5F 54   .AVG_P.....MED_T
+0CA0- 10 05 00 00 00 4D 45 44 5F 50 10 06 00 00 00 53   .....MED_P.....S
+0CB0- 55 4D 5F 54 10 07 00 00 00 53 55 4D 5F 50 10 08   UM_T.....SUM_P..
+0CC0- 00 00 00 53 41 4D 5F 54 10 09 00 00 00 53 41 4D   ...SAM_T.....SAM
+0CD0- 5F 50 10 2A 00 00 00 4E 4F 4E 45 10 00 00 00 00   _P.*...NONE.....
+0CE0- 4D 49 4C 4C 49 42 41 52 53 10 01 00 00 00 49 4E   MILLIBARS.....IN
+0CF0- 43 48 45 53 10 02 00 00 00 4D 45 54 45 52 53 10   CHES.....METERS.
+0D00- 03 00 00 00 46 45 45 54 10 04 00 00 00 44 45 47   ....FEET.....DEG
+0D10- 43 10 05 00 00 00 44 45 47 46 10 06 00 00 00 43   C.....DEGF.....C
+0D20- 4F 4E 56 10 10 00 00 00 54 4F 5F 49 4E 43 48 45   ONV.....TO_INCHE
+0D30- 53 10 12 00 00 00 54 4F 5F 4D 45 54 45 52 53 10   S.....TO_METERS.
+0D40- 13 00 00 00 54 4F 5F 46 45 45 54 10 14 00 00 00   ....TO_FEET.....
+0D50- 54 4F 5F 4D 49 4C 4C 49 42 41 52 53 10 11 00 00   TO_MILLIBARS....
+0D60- 00 54 4F 5F 44 45 47 46 10 16 00 00 00 54 4F 5F   .TO_DEGF.....TO_
+0D70- 44 45 47 43 10 15 00 00 00 43 52 10 20 00 00 00   DEGC.....CR. ...
+0D80- 4C 46 10 40 00 00 00 43 52 4C 46 10 60 00 00 00   LF.@...CRLF.`...
+0D90- 43 4F 4D 4D 41 10 80 00 00 00 53 50 41 43 45 10   COMMA.....SPACE.
+0DA0- A0 00 00 00 54 41 42 10 C0 00 00 00 43 45 43 52   ....TAB.....CECR
+0DB0- 10 E0 00 00 00 53 54 41 52 54 02 53 54 41 52 54   .....START.START
+0DC0- 5F 45 58 50 4C 49 43 49 54 03 53 54 4F 50 00 50   _EXPLICIT.STOP.P
+0DD0- 41 55 53 45 00 52 45 53 55 4D 45 00 53 45 54 5F   AUSE.RESUME.SET_
+0DE0- 52 45 53 4F 4C 55 54 49 4F 4E 01 53 45 54 5F 41   RESOLUTION.SET_A
+0DF0- 4C 54 49 54 55 44 45 01 53 45 54 5F 53 45 41 4C   LTITUDE.SET_SEAL
+0E00- 45 56 45 4C 5F 50 52 45 53 53 01 52 45 53 55 4C   EVEL_PRESS.RESUL
+0E10- 54 53 5F 41 44 44 52 01 52 45 53 55 4C 54 53 01   TS_ADDR.RESULTS.
+0E20- 53 45 41 4C 45 56 45 4C 5F 50 52 45 53 53 02 41   SEALEVEL_PRESS.A
+0E30- 4C 54 49 54 55 44 45 01 43 55 52 52 45 4E 54 5F   LTITUDE.CURRENT_
+0E40- 54 45 4D 50 00 43 55 52 52 45 4E 54 5F 50 52 45   TEMP.CURRENT_PRE
+0E50- 53 53 00 4D 45 44 49 41 4E 5F 54 45 4D 50 00 4D   SS.MEDIAN_TEMP.M
+0E60- 45 44 49 41 4E 5F 50 52 45 53 53 00 41 56 45 52   EDIAN_PRESS.AVER
+0E70- 41 47 45 5F 54 45 4D 50 00 41 56 45 52 41 47 45   AGE_TEMP.AVERAGE
+0E80- 5F 50 52 45 53 53 00 53 41 4D 50 4C 45 00 53 41   _PRESS.SAMPLE.SA
+0E90- 4D 50 4C 45 53 00 46 4F 52 4D 41 54 4E 03 46 4F   MPLES.FORMATN.FO
+0EA0- 52 4D 41 54 02 43 4F 4E 56 45 52 54 02 4D 42 5F   RMAT.CONVERT.MB_
+0EB0- 46 52 4F 4D 5F 49 4E 01 49 4E 5F 46 52 4F 4D 5F   FROM_IN.IN_FROM_
+0EC0- 4D 42 01 46 54 5F 46 52 4F 4D 5F 4D 01 4D 5F 46   MB.FT_FROM_M.M_F
+0ED0- 52 4F 4D 5F 46 54 01 43 5F 46 52 4F 4D 5F 46 01   ROM_FT.C_FROM_F.
+0EE0- 46 5F 46 52 4F 4D 5F 43 01                        F_FROM_C.
+:::::::[ 29124 Altimeter Module Driver ]::::::::::::::::::::::::::::::::::::::::
+'''Ÿž
+'''‘     29124 Altimeter Module Driver     ‘
+'''‘   (c) Copyright 2011 Parallax, Inc.   ‘
+'''‘   See end of file for terms of use.   ‘
+'''œ
+
+This object provides the drivers necessary to read data from the Parallax #29124
+Altimeter Module, along with the computation necessary to convert the readings
+to temperature, pressure, and altitude. In addition to a foreground aqcuisitionmode,
+it provides a selectable background mode in which data are acquired, converted, and
+averaged continuously. Also provided are units conversion and string formatting to
+ease the recording and/or display of the acquired data.
+
+`SPECIAL `DISCLAIMER
+
+This object is provided to demonstrate the capabilities of the Parallax 29124 Altimeter
+module and the Measurement Specialities sensor. NO CLAIMS ARE MADE FOR ACCURACY, AND IT
+MUST NOT BE RELIED UPON FOR AVIATION OR NAVIGATION APPLICATIONS OR TO PROVIDE ACCURATE
+WEATHER FORECASTING, AND IT MUST NOT BE USED IN MEDICAL APPLICATIONS. Consult the appropriate
+Measurement Specialties datasheets and appnotes for the details necessary to provide your
+own firmware for any applications of their sensors that might entail risk to life, limb,
+or property as a result of inaccurate readings or malfunction. This Special Disclaimer
+supplements the "AS-IS" provision of the MIT License at the end of this file and and does
+not replace it.
+
+`Note `Regarding `Sensor `Chips
+
+This object defaults to computations for the MS5607 sensor. If the MS5211 sensor is used
+instead, see the `start or `start_explicit method for how to specify this alternative.
+
+`Revision `History
+
+'' 2011.09.20: v1.0  Initial release.
+'' 2011,09.21: v1.01
+''   Added CECR to formatting (clear-to-end+CR for PST), and some constants.
+''   Added `set_altitude macro method.
+''   Added wait in `set_resolution to make sure new resolution percolated through samples.
+'' 2011.09.27: v1.01 still
+''   Corrected some autodoc comments.
+''   Added example programs.
+'' 2011.10.11: v1.01 still
+''   Added some additional comments from the Parallax forum instroduction.
+
+`Contact `Information
+
+   Parallax Tech Support: support@parallax.com (916-624-8333)
+=======[ Introduction ]=========================================================
+ The Parallax #29124 Altimeter Module uses the Measurement Specialties MS5607 or
+   MS5611 digital thermometer/pressure sensor, which is capable of both SPI and I²C
+   communication. This module provides the necessary I²C drivers, along with the
+   following:
+
+''    The math necessary to compute temperature in degrees C and temperature-
+'-     compensated pressure from the sensor's readings and internal calibration
+'-     constants.
+''    Integer-based methods for converting pressure to altitude and altitude and
+'-     pressure to an equivalent sea-level pressure.
+''    Built-in computation of average and median temperature and pressure.
+''    Choice of foreground or background data acquisition. Background acquisition
+'-     requires its own cog and does running average and median computations for
+''     quicker access to results.
+''    Methods to convert between Inches of Hg and Millibars, Feet and Meters, and
+'-     Celsius and Fahrenheit.
+''    String formatting methods to make presentation of the results easier.
+
+   All measurement units used in this object are in integer hundredths; so, for
+   example a temperature measurement of 2543 would represent 25.43 degrees.
+
+   To use this module, it must first be started using one of the start methods.
+   After that the various other acquisition, conversion, and formatting methods can
+   be employed to obtain and, optionally, to massage the results for presentation
+   or recording.
+
+   `Basic `Theory
+
+   The sensor in this module measures temperature and absolute pressure, and outputs
+   data in digital form from its built-in 24-bit ADC. Due to process variations, the
+   gain and offset of these readings will vary from part to part. These variances are
+   measured at the factory, and correction factors are programmed into each sensor's PROM,
+   which the user must apply to obtain correct readings. Also, because pressure increases
+   with temperature, the temperature reading has to be used to adjust the pressure reading
+   to obtain a temperature-compensated pressure value. These calculations can all be
+   accomplished using multiplies and shifts in 64-bit integer math -- something that,
+   with some effort, can be accommodated by Spin.
+
+   The pressure measured by the sensor in free air is atmospheric pressure, which varies
+   with changes in the weather and with changes in altitude. Pressure decreases with altitude,
+   so a pressure sensor at sea level will indicate a higher value than the same sensor at,
+   say, 1000 feet. When you hear a weather report that includes a barometer reading in
+   millibars or inches of mercury, the reading is always corrected to sea level. In other
+   words, the local pressure in Denver, say, at a one-mile elevation, will be adjusted to
+   reflect what the pressure would be if measured at the bottom of a one-mile-deep hole.
+
+   So how does pressure vary with altitude? Or, more usefully, if you know the local air
+   pressure, how do you compute your altitude from that? The following formula yields altitude
+   in terms of pressure for the troposphere (i.e. from below sea level to 11 km):
+
+'''                          Ÿ             0.190264 ž
+'''   Altitude = 44330.76923 ‘ 1 - (P / P0)         ‘
+'''                                                œ
+
+   where Altitude is in meters. P is the local air pressure, and P0 is the pressure at sea level,
+   both expressed in the same units, whether millibars, Pascals, or inches of mercury. When P0
+   is set equal to the standard sea level pressure of 1013.25 mb, the altitude yielded by the
+   formula is called the "pressure altitude." The actual altitude may be computed by substituting
+   the local air pressure, corrected to sea level, for P0.
+
+   `Implementation
+
+   Clearly, the above is an unfriendly formula for the Propeller's native integer math. Although
+   it would be possible to use the `Float32 object to pull this off, that comes at a cost of one
+   more cog and additional heft, memory-wise. The other option used here is to pre-compute the
+   function at equally-spaced points to produce a table and use interpolation to get the intervening
+   values. Unfortunately, for any table of a reasonable size, linear interpolation does not produce
+   adequately-accurate results. So, instead, cubic interpolation is used to improve the accuracy.
+
+   Whereas linear interpolation involves just the two tabular values on either side of the independent
+   variable and the straight line between them, cubic interpolation takes advantage of four tabular
+   values (two to the left and two to the right) and the third-order polynomial that intersects all
+   of them. In this way the actual curve's convexities and concavities can be approximated more closely.
+   The basic formula is this:
+
+'''   y(x) = y[i-1](-a³/2 + a² - a/2) + y[i](3a³/2 - 5a²/ 2 + 1)
+'''        + y[i+1](-3a³/2 + 2a² + a/2) + y[i+2](a³/2 - a²/ 2)
+
+   where y(x) is the interpolated value at a = (x - x[i]) / (x[i+1] - x[i]), assuming the y[i]'s
+   in the table are all calculated at equally-spaced x values; and i is chosen such that x is between
+   x[i] and x[i+1].
+
+   This formula can be computed with integer math. By spacing the x values in the table at power-of-two
+   multiples of the real x values, i can be computed by shifting x to the right. a, then, is just the
+   least-significant bits that got shifted out.
+
+   The table at the end of this object was computed in Perl using standard pressure in hundredths of a
+   millibar (i.e. 101325) for PØ to produce altitude values in whole centimeters (i.e. hundredths of a
+   meter). This was done using 65 equally-spaced values for P (also in hundredths of a millibar),
+   yielding an altitude range of -2086 meters to +23230 meters.
+
+   In order to use the table with PØ values other than standard sea-level pressure, the P value must first be corrected, as follows:
+
+'''    P := P * P0(standard) / P0(actual)
+
+   Then the interpolation can proceed as described above.
+
+   `Use `as `a `Barometer
+
+   To use the module as a barometer to obtain the local air pressure, one need only read the data and
+   apply the calibration and temperature corrections to obtain a value in hundredths of a millibar.
+   However, to get the air pressure corrected to sea level (as a real weather station would do), you
+   have to know your altitude (i.e. elevation if on land). The question then becomes, "Given the local
+   pressure reading, at what sea-level pressure does the altitude formula produce my current altitude?"
+   Rather than producing yet another table that inverts the altitude formula, this object uses a binary
+   search, with the presumptive sea-level pressure being the independent variable whose value we want
+   to zero in on. This method yields an accurate result very quickly.
+
+   `Use `as `an `Altimeter
+
+   To use the module as an altimeter, you have to know both the local pressure (which the sensor gives
+   you) and the corrected sea-level pressure for your location. The latter can be a bit tricky to obtain.
+   For one thing, there may not be a weather station at your x,y coordinates to provide this information.
+   For another, the sea-level pressure can change, due to changing weather conditions. One solution is to
+   start from a known altitude and compute the sea-level pressure as described above for a barometer, then
+   use this value with the changing local pressure to compute your current altitude. Of course, if the
+   weather changes during your travel, the altitude readings become inaccurate again. This is why pilots,
+   when approaching an airport, will radio ahead for its sea-level-corrected barometric reading, so they
+   can adjust their altimeters accordingly, using an adjustment knob to set the dial in the little window
+   that shows atmospheric pressure.
+
+   This object provides the same facilities: you can adjust the sea-level pressure either directly by
+   providing the correct value, or indirectly by providing your current altitude and local air pressure.
+
+   `Foreground `and `Background `Operation
+
+   The MS5607 datasheet suggests averaging multiple temperature and pressure readings to get a stable value
+   for each. Depending on the chosen resolution -- and there are five to choose from -- acquiring and
+   averaging a bunch (33 in this case) of readings can take a bit of time. For this reason, the object
+   includes an optional background mode, wherein a separate cog is started that continuously reads the sensor,
+   performs the temperature and pressure corrections, and averages the last 33 readings. It also keeps a
+   running tab of the median value of the last 33 readings, in case it's preferred over the mean (average).
+   The median can be handy for eliminating spurious readings when, for example, the device is in your car
+   and you slam the door, causing an instantaneous increment in air pressure. With the median, that errant
+   value is simply shunted to one end or the other of the range of values and ignored. With the mean, the
+   errant value would be averaged into the result, skewing it a bit.
+
+   In order to ensure that all values requested at a certain time come from the same batch of 33 readings,
+   this object includes pause and resume methods for the background process. These can also be used when
+   the sensor shares its I2C port with other devices, in order to avoid conflicts when those devices are
+   accessed.
+    
+=======[ External Connections ]=================================================
+ The chip drivers in this object use I²C exclusively, which means that only four
+   of the module's available seven pins need to be connected:
+
+'''   Ÿž
+'''   ‘  #29124    CS ‘ N/C
+'''   ‘           SDO ‘ N/C
+'''   ‘   Ÿž     SDA ‘ I²C serial data (SDA)
+'''   ‘   ‘ ‘     SCL ‘ I²C serial clock (SCL)
+'''   ‘   œ      PS ‘ N/C
+'''   ‘ Altimeter VIN ‘ 3.3 - 5.0VDC (Module is regulated to 3.0VDC.)
+'''   ‘  Module   GND ‘ Logic ground (Vss)
+'''   œ
+
+   The voltage going to the VIN pin should equal Vdd for the chip connected to
+   the module, since all outputs are pulled up internally to that voltage.
+   Both SCL and SDA are pulled up internally, so external pull-ups are optional.
+
+   Two start methods are provided: a convenience method for several of Parallax's
+   Propeller development boards, and one to which explicit pinout information can be
+   provided. The default setups for the supported Propeller development boards are
+   shown below.
+
+`Propeller `Demo `Board:
+
+   The module is assumed to be plugged directly into the header connector strip
+   as shown below, overhanding the solderless breadboard. It is powered through the
+   P7 pin.
+
+'''                  ‘=‘ 5V
+'''   Solderless     ‘=‘ Vdd
+'''   Breadboard     ‘=‘ Vdd
+'''                  ‘=‘ P0
+'''   Ÿ–” P1
+'''   ‘  #29124    CS ‘ P2
+'''   ‘           SDO ‘ P3
+'''   ‘   Ÿž     SDA ‘ P4
+'''   ‘   ‘ ‘     SCL ‘ P5
+'''   ‘   œ      PS ‘ P6
+'''   ‘ Altimeter VIN ‘ P7
+'''   ‘  Module   GND ‘ Vss
+'''   —” Vss
+
+`P8X32A `QuickStart `Board:
+
+   The module is assumed to be plugged directly into the inside row of the header
+   connector strip at the very left-hand end (top in the illustration below). The
+   P10 pin provides power; P12, a ground return.
+
+''' Ÿž
+''' ”   •ž
+''' ‘   ‘  USB Connector  ‘
+''' œ                  ‘
+'''                        ‘
+'''   Ÿ—ž ‘
+'''   ‘  #29124    CS ‘=‘ ‘  P0:P1
+'''   ‘           SDO ‘=‘ ‘  P2:P3
+'''   ‘   Ÿž     SDA ‘=‘ ‘  P4:P5
+'''   ‘   ‘ ‘     SCL ‘=‘ ‘  P6:P7
+'''   ‘   œ      PS ‘=‘ ‘  P8:P9
+'''   ‘ Altimeter VIN ‘=‘ ‘ P10:P11
+'''   ‘  Module   GND ‘=‘ ‘ P12:P13
+'''   —œ=‘ ‘
+'''                  ‘= =‘ ‘
+'''                  ‘= =‘ ‘
+'''                  ‘= =‘ ‘
+'''                  ‘= =‘ ‘
+
+`Spinneret, `Propeller `Backpack, `and `MoBoProp
+
+   The Spinneret, Propeller Backpack, and MoBoProp have daughterboard connectors into
+   which a Parallax Proto-DB can be plugged. The easiest way to connect the altimeter
+   module to the Proto-DB is as follows:
+
+'''                Top View
+'''  Ÿž
+'''  ‘             Proto-DB             ‘
+'''  ‘                                  ‘
+'''  ‘                                  ‘
+'''  ‘                                ‘
+'''  ‘   Motherboard Connector       ‘
+'''  ‘    on bottom                   ‘
+'''  ‘                                ‘
+'''  ‘        Ÿž      ‘
+'''  ‘        ‘  #29124    CS ‘      ‘
+'''  ‘          ‘           SDO ‘      ‘
+'''  ‘    ESCL‘   Ÿž     SDA ‘      ‘
+'''  ‘    FSDA‘   ‘ ‘     SCL ‘      ‘
+'''  ‘  Vddž   ‘   œ      PS ‘      ‘
+'''  ‘      š‘ Altimeter VIN ‘-Vdd  ‘
+'''  ‘  Gnd ‘  Module   GND ‘-Gnd  ‘
+'''  ––œ
+
+   Be sure to make the connection between the Vdd pad and its corresponding bus. Also note that
+   the SCL and SDA wires cross over each other to make their connections to the E and F pads.
+
+   For the Propeller Backpack, SCL and SDA will correspond to P4 and P5, respectively.
+
+   For the MoBoProp "A" socket, SCL and SDA will correspond to P12 and P13, respectively.
+   For the "B" socket, the pins are P4 and P5, the same as for the Backpack.
+
+   For the Spinneret board, SCL is P28, and SDA is P29, the same as they are assigned to the EEPROM
+   and the real-time clock. Since the altimeter chip uses a different device address from that of
+   the EEPROM and RTC, there is no address conflict. However, care must be taken not to address both
+   at the same time from two different cogs. If a running Spinneret program must address the EEPROM
+   or RTC, it will be necessary either to run this object in foreground mode only or to call `pause
+   and `resume surrounding calls to other methods that cause the I2C bus to be accessed. If this is
+   a problem, the wires can be shifted to a different pair of motherboard pins.
+=======[ Constants... ]==========================================================
+
+Object "29124_altimeter" Interface:
+
+PUB  start(module, bkgnd)
+PUB  start_explicit(sc, sd, bkgnd)
+PUB  stop
+PUB  pause
+PUB  resume
+PUB  set_resolution(resol)
+PUB  set_altitude(cm) : sp
+PUB  set_sealevel_press(mb)
+PUB  results_addr(index)
+PUB  results(index)
+PUB  sealevel_press(mb, cm)
+PUB  altitude(mb) : alt
+PUB  current_temp
+PUB  current_press
+PUB  median_temp
+PUB  median_press
+PUB  average_temp
+PUB  average_press
+PUB  sample
+PUB  samples
+PUB  formatn(value, units, width)
+PUB  format(value, units)
+PUB  convert(value, units)
+PUB  mb_from_in(in)
+PUB  in_from_mb(mb)
+PUB  ft_from_m(m) : ft
+PUB  m_from_ft(ft) : m
+PUB  c_from_f(deg_f)
+PUB  f_from_c(deg_c)
+
+Program:  687 Longs
+Variable: 150 Longs
+-[ Chip Selection ]-
+ These constants are use to select between the two Measurement Systems sensor chips.
+     Either can be bitwise ORed with the module parameter for `start or either pin
+     assignment for `start_explicit.
+  -[ Background vs. Foreground ]-
+ These constants are used with the start methods to choose between background (separate
+     cog taking and averaging samples) or foreground (samples taken and averaged on request)
+     modes of operation.
+  -[ Default Module Settings ]-
+ These constants can be used with the `start method to predefine default power
+     and control pin setups for various Propeller modules. They are defined as follows:
+
+'''   Byte3 Byte2 Byte1 Byte0
+'''  Ÿ———ž
+'''  ‘ Vdd ‘ Vss ‘ SCL ‘ SDA ‘
+'''  –––œ
+
+     Each byte contains a pin number for its associated signal. If either of Vdd or Vss
+     are not provided by a Propeller pin, $ff is given as the pin number. The module
+     constant can also be bitwise ORed with the constant `MS5611 to select that alternate
+     sensor chip.
+  -[ I²C Commands ]-
+ These constants provide address and command byte values for the sensor.
+  -[ Standard Pressure ]-
+ This is the standard pressure at sea-level in hundredths of a millibar.
+  -[ Array sizes ]-
+ These determine how many samples to average and how much space to use
+     for the string buffer.
+  -[ Results Array Indices ]-
+ These provide general acces to the results array in the hub when the array
+     address is known.
+  -[ String Constants ]-
+ These can be provided to the general conversion routine and to the string
+     formatting routines.
+  =======[ Instance Variables ]====================================================
+ These variables are replicated for each instance of the object.
+=======[ Public Spin Methods... ]================================================
+-------[ Start, Stop, Pause... ]-------------------------------------------------
+ This group of methods starts and stops the object and allows one to pause and resume
+   the background data acquisition if it's running.
+
+_________________________
+PUB  start(module, bkgnd)
+
+ Start the object using one of the default pinouts given in the CONstants section.
+  ''
+  '' `Parameters:
+  ''
+  ''     `module: One of the constants given in the "Default Module Settings" section.
+  '-              Can be bitwise ORed with the constant `MS5611 to use that chip.
+  ''     `bkgnd: `true to start a background acquisition, `false not to.
+  ''
+  '' `Return: 255 or the cogid + 1 of the background process on success, 0 on failure. 
+  ''
+  '' `Example: success := alt.start(alt#DEMO_BOARD, true)
+  ''
+  ''     Start the object using the default Propeller Demo Board pinout, and start a
+  '-     background process. (The background process uses one additional cog and one lock.)
+  '-     Assign the return value to the variable `success.
+  
+__________________________________
+PUB  start_explicit(sc, sd, bkgnd)
+
+ Start the object using a prescribed pinout for SCL and SDA.
+  ''
+  '' `Parameters:
+  ''
+  ''     `sc: Pin number for SCL. Can be bitwise ORed with the constant `MS5611 to use that chip.
+  ''     `sd: Pin number for SDA. Can be bitwise ORed with the constant `MS5611 to use that chip.
+  ''     `bkgnd: `true to start background acquisitions, `false not to.
+  ''
+  '' `Return: 255 or the cogid + 1 of the background process on success, 0 on failure.
+  ''
+  '' `Example: alt.start_explicit(7, 8 | alt#MS5611, false)
+  ''
+  ''     Start the object using P7 for SCL and P8 for SDA, but do not start a  background
+  '-     process. Use the MS5611 chip, rather than the default MS5607
+  
+_________
+PUB  stop
+
+ Stop the object and any background process that was started, and return its lock
+     to the lock pool.
+  ''
+  '' `Return: none
+  ''
+  '' `Example: alt.stop
+  ''
+  ''     Stop the object.
+  
+__________
+PUB  pause
+
+ If a background process is running, wait for it to complete its current sample
+     then pause it until `resume is called. Doing so before taking readings guarantees
+     that all readings come from the same set of samples. It will also prevent I2C bus
+     conflicts when called before invoking other methods and objects (e.g. RTC driver
+     via the SD file driver on the Spinneret) that access the shared I2C port.
+  ''
+  '' `Return: none
+  ''
+  '' `Example: alt.pause
+  ''
+  ''     Pause the background process so coherent readings can be acquired or so another
+  '-     method can access the shared I2C port.
+  
+___________
+PUB  resume
+
+ Resume the background process after a `pause.
+  ''
+  '' `Return: What gets returned, or 'none'.
+  ''
+  '' `Example: alt.resume
+  ''
+  ''     Resume the background process.
+  -------[ Calibration... ]-------------------------------------------------------
+ These methods set the resolution of the sensor readings and calibrate the
+   altitude readings against a known sea-level-equivalent pressure, or altitude
+   and pressure against a known starting altitude.
+
+__________________________
+PUB  set_resolution(resol)
+
+ Set the sensor resolution. The higher the resolution, the more precise the
+     readings will be, but the longer it will take to acquire them, particularly
+     in foreground mode. The default resolution on start-up is RES_1024. This
+     method can be called on the fly at any time to change from the default.
+  ''
+  '' `Parameters:
+  ''
+  ''     `resol: One of RES_256, RES_512, RES_1024, RES_2048, or RES_4096
+  '-             or LOWEST, LOW, MEDIUM, HIGH, or HIGHEST
+  ''
+  '' `Return: none
+  ''
+  '' `Example: alt.set_resolution(alt#RES_4096)
+  ''
+  ''     Set the sensor to its highest resolution.
+  
+__________________________
+PUB  set_altitude(cm) : sp
+
+ Set the current altitude, based on the argument given, and the average
+     local pressure. This macro function changes the set sea-level pressure.
+  ''
+  '' `Parameters:
+  ''
+  ''     `cm: Current altitude in wole centimeters (hundredths of a meter).
+  ''
+  '' `Return: Computed sea_level pressure in hundredths of a millibar.
+  ''
+  '' `Example: alt.set_altitude(alt.m_from_ft(43200))
+  
+___________________________
+PUB  set_sealevel_press(mb)
+
+ Set the equivalent sea-level pressure at the current location in order to
+     provide altitude corrections.
+  ''
+  '' `Parameters:
+  ''
+  ''     `mb: Equivalent sea-level pressure in hundredths of a millibar.
+  ''
+  '' `Return: none
+  ''
+  '' `Example: alt.set_sealevel_press(alt.mb_from_in(3004))
+  ''
+  ''     Set the equivalent sea-level pressure to 30.04 inches of Hg.
+  -------[ Result Accessors... ]--------------------------------------------------
+ These methods provide the main data interface to the sensor and are used to
+   obtain temperature and pressure data and to perform computations involving
+   altitude and equivalent sea-level pressure.
+
+________________________
+PUB  results_addr(index)
+
+ Return the address of a particular item in the results array, using one of
+     the indexing constants given in the CONstants section. (If index is zero,
+     the base address of the array is returned.)
+  ''
+  '' `Parameters:
+  ''
+  ''     `index: An index into the array (or zero).
+  ''
+  '' `Return: The address of the selected result.
+  ''
+  '' `Example: res_addr := alt.results_addr(0)
+  ''
+  ''     Assign the hub address of the results array to the word variable `res_addr.
+  
+___________________
+PUB  results(index)
+
+ Obtain a particular value from the results array by indexing.
+  ''
+  '' `Parameters:
+  ''
+  ''     `index: An index into the array given in the CONstants section above.
+  ''
+  '' `Return: The result value at that index.
+  ''
+  '' `Example: avg_pressure := alt.results(alt#AVG_P)
+  ''
+  ''     Obtain the latest reading for the average pressure in hundredths of a millibar.
+  
+___________________________
+PUB  sealevel_press(mb, cm)
+
+ Given a pressure reading and a known altitude, return the equivalent
+     pressure reading at sea-level. (The sea-level pressure is obtained by performing
+     a binary search on the altitudes at various sea-level pressure settings.)
+  ''
+  '' `Parameters:
+  ''
+  ''     `mb: Pressure reading in hundredths of a millibar.
+  ''     `cm: Altitude in centimeters (hundredths of a meter).
+  ''
+  '' `Return: The equivalent sea-level air pressure for this location.
+  ''
+  '' `Example: sealevel_pressure := alt.sealevel_press(102013, alt.m_from_ft(502000))
+  ''
+  ''     Using a pressure reading of 1020.13 mb, and an altitude of 5020.00 feet,
+  '-     return the equivalent pressure at sea-level and assign it to the long variable
+  '-     `sealevel_pressure.
+  
+_______________________
+PUB  altitude(mb) : alt
+
+ Given the local pressure in hundredths of a millibar and the predetermined air pressure
+     at sealevel, return the current altitude in centimeters (hundredths of a meter).
+  ''
+  '' `Parameters:
+  ''
+  ''     `mb: Pressure reading in hundredths of a millibar.
+  ''
+  '' `Return: What gets returned, or 'none'.
+  ''
+  '' `Example: Sample method call.
+  ''
+  ''     Explain what the sample call does.
+  '-     Next lines, if needed...
+  
+_________________
+PUB  current_temp
+
+ Return the current instantaneous temperature value in hundredths of a degree Celsius. If operating in
+     foreground mode and if there was a previous call to obtain a temperature, an entire new set of readings
+     will be taken before this method returns.
+  ''
+  '' `Return: Current instantaneous temperature reading in hundredths of a degree Celsius.
+  ''
+  '' `Example: deg_f := alt.f_from_c(current_temp) / 100
+  ''
+  ''     Assign the current instantaneous temperature reading in whole degrees Fahrenheit to the
+  '-     variable `deg_f.
+  
+__________________
+PUB  current_press
+
+ Return the current instantaneous pressure value in hundredths of a millibar. If operating in
+     foreground mode and if there was a previous call to obtain a pressure, an entire new set of readings
+     will be taken before this method returns.
+  ''
+  '' `Return: current instantaneous pressure reading in hundredths of a millibar.
+  ''
+  '' `Example: mb := alt.current_press / 100
+  ''
+  ''     Assign the current instantaneous pressure readin in shole millibars to the variable `mb.
+  
+________________
+PUB  median_temp
+
+ Return the median temperature value in hundredths of a degree Celsius. The median temperature is the
+     middle reading of the group of N_SAMP samples. If operating in foreground mode and if there was a
+     previous call to obtain a temperature, an entire new set of readings will be taken before this method
+     returns; otherwise, the value already saved will be returned instead. If operating in background mode,
+     the value returned will be a running median based on the most recent N_SAMP samples, which may include
+     samples used from a previous call to this method.
+  ''
+  '' `Return: Median temperature value in hundredths of a degree Celsius.
+  ''
+  '' `Example: deci_c := alt.median_temp / 10
+  ''
+  ''     Assign the median temperature in tenths of a degree Celsius to the variable `deci_c.
+  
+_________________
+PUB  median_press
+
+ Return the median pressure value in hundredths of a millibar. The median pressure is the
+     middle reading of the group of N_SAMP samples. If operating in foreground mode and if there was a
+     previous call to obtain a pressure, an entire new set of readings will be taken before this method
+     returns; otherwise, the value already saved will be returned instead. If operating in background
+     mode, the value returned will be a running median based on the most recent N_SAMP samples, which may
+     include samples used from a previous call to this method.
+  ''
+  '' `Return: Median pressure value in hundredths of a millibar.
+  ''
+  '' `Example: pressure := alt.convert(alt.median_press, alt#INCHES)
+  ''
+  ''     Read the median pressure, convert it to hundredths of an inch, and assign to the variable `pressure.
+  
+_________________
+PUB  average_temp
+
+ Return the average temperature value in hundredths of a degree Celsius. The average temperature is the
+     sum of the group of N_SAMP samples, divided by N_SAMP. If operating in foreground mode and if there was a
+     previous call to obtain a temperature, an entire new set of readings will be taken before this method
+     returns; otherwise, the value already saved will be returned instead. If operating in background mode,
+     the value returned will be a running average based on the most recent N_SAMP samples, which may include
+     samples used from a previous call to this method.
+  ''
+  '' `Return: Average temperature value in hundredths of a degree Celsius
+  ''
+  '' `Example: temp := alt.convert(alt.average_temp, alt#DEGF) / 100
+  ''
+  ''     Assign the average temperature, in whole degress Fahrenheit, to the variable `temp.
+  
+__________________
+PUB  average_press
+
+ Return the average pressure value in hundredths of a millibar. The average pressure is the
+     sum of the group of N_SAMP samples, divided by N_SAMP. If operating in foreground mode and if there was a
+     previous call to obtain a pressure, an entire new set of readings will be taken before this method
+     returns; otherwise, the value already saved will be returned instead. If operating in background mode,
+     the value returned will be a running average based on the most recent N_SAMP samples, which may include
+     samples used from a previous call to this method.
+  ''
+  '' `Return: Average pressure value in hundredths of a millibar.
+  ''
+  '' `Example: mb := alt.average_press
+  ''
+  ''     Assign the average pressure in hundredths of a millibar to the variable `mb.
+  
+___________
+PUB  sample
+
+ Take a single sample reading of temperature and pressure and merge it into the running
+     average and median computation. This method is valid only in foreground mode. In
+     background mode, samples are being taken continuously, and this method does nothing.
+  ''
+  '' `Return: none
+  ''
+  '' `Example: alt.sample
+  ''
+  ''     Take one instantaneous sample reading
+  
+____________
+PUB  samples
+
+ Obtain N_SAMP consecutive samples, separated by more than 10 ms. between samples. One call
+     to samples will flush and recompute from scratch the average and median values of
+     temperature and pressure. This method is valid only in foreground mode. In background mode,
+     samples are being taken continuously, and this method does nothing.
+  ''
+  '' `Return: none
+  ''
+  '' `Example: alt.samples
+  ''
+  ''     Obtain N_SAMP new data samples and compute their average and median values.
+  -------[ Output Formatting... ]-------------------------------------------------
+ These methods are provided as a convenience for those wanting to convert readings to strings
+   for display or for saving in an ASCII text data file.
+
+_________________________________
+PUB  formatn(value, units, width)
+
+ Format a number given in hundredths as a signed-decimal string, optionally converted to
+     other units, and optionally followed by a units designator and delimiter. Return a pointer
+     to a TEMPORARY string. The lifetime of the returned string is finite, so it must either be used
+     right away or be copied to another byte array using `bytemove. See the CONstants section for
+     values that can be used in the `units parameter. 
+  ''
+  '' `Parameters:
+  ''
+  ''     `value: The value, in hundredths to convert to a string.
+  ''     `units: A byte that determines the units to print and possibly convert to, along with a delimiter.
+  ''     `width: The minimum field width (including the sign, digits, and decimal point only).
+  ''
+  '' `Return: A pointer to the formatted string.
+  ''
+  '' `Example: temp_str := alt.formatn(101325, alt#TO_INCHES|alt#CRLF, 7)
+  ''
+  ''     Convert 1013.25 mb to inches, format it as "  29.92 in", followed by a carriage return/linefeed pair.
+  
+_________________________
+PUB  format(value, units)
+
+ Format a number given in hundredths as a minimal-length, signed-decimal string, optionally converted to
+     other units, and optionally followed by a units designator and delimiter. Return a pointer
+     to a TEMPORARY string. The lifetime of the returned string is finite, so it must either be used
+     right away or be copied to another byte array using `bytemove. See the CONstants section for
+     values that can be used in the `units parameter. 
+  ''
+  '' `Parameters:
+  ''
+  ''     `value: The value, in hundredths to convert to a string.
+  ''     `units: A byte that determines the units to print and possibly convert to, along with a delimiter.
+  ''
+  '' `Return: A pointer to the formatted string.
+  ''
+  '' `Example: temp_str := alt.formatn(101325, alt#COMMA)
+  ''
+  ''     Format 101325 as "1013.25,".
+  -------[ Unit Conversions... ]--------------------------------------------------
+ These methods convert back and forth between:
+''
+''     Celsius and Fahrenheit
+''     Meters and Feet
+''     Millibars and Inches of Hg
+
+__________________________
+PUB  convert(value, units)
+
+ This method is a generalized conversion routine that accepts a value and a pre-defined
+     constant to indicate the type of conversion to perform. (See the CONstants section
+     or this method's source code for the available conversions.)
+  ''
+  '' `Parameters:
+  ''
+  ''     `value: The value to be converted to other units.
+  ''     `units: One of INCHES, MILLIBARS, DEGF, DEGC, FEET, or METERS that determines the
+  '-             type of conversion to perform.
+  ''
+  '' `Return: The result of the conversion.
+  ''
+  '' `Example: feet := alt.convert(meters, alt#FEET)
+  ''
+  ''     Convert meters to feet or centimeters to hundredths of a foot.
+  
+___________________
+PUB  mb_from_in(in)
+
+ Convert pressure in inches of Hg to millibars (or from hundredths of an inch to
+     hundredths of millibars).
+  ''
+  '' `Parameters:
+  ''
+  ''     `in: Value in inches to be converted.
+  ''
+  '' `Return: The equivalent value in millibars.
+  ''
+  '' `Example: mb := alt.mb_from_in(2995) / 100
+  ''
+  ''     Convert 29.95 inches of mercury to whole millibars.
+  
+___________________
+PUB  in_from_mb(mb)
+
+ Convert pressure in millibars to inches of Hg (or from hundredths of millibars
+     to hundredths of inches).
+  ''
+  '' `Parameters:
+  ''
+  ''     `mb: Value in millibars to be converted.
+  ''
+  '' `Return: The equivalent value in inches of Hg.
+  ''
+  '' `Example: inches := alt.in_from_mb(101345)
+  ''
+  ''     Convert 1013.45 millibars to hundredths of inches.
+  
+______________________
+PUB  ft_from_m(m) : ft
+
+ Convert altitude in meters to altitude in feet (or from centimeters to
+     hundredths of feet).
+  ''
+  '' `Parameters:
+  ''
+  ''     `m: Altitude in meters or centimeters
+  ''
+  '' `Return: Equivalent altitude in feet or hundredths of a foot.
+  ''
+  '' `Example: feet := alt.ft_from_m(alt.altitude(alt.avg_press)) / 100
+  ''
+  ''     Compute the altitude in cm, and convert to whole feet.
+  
+______________________
+PUB  m_from_ft(ft) : m
+
+ Convert altitude in feet to meters (or from hundredths of a foot to
+     centimeters).
+  ''
+  '' `Parameters:
+  ''
+  ''     `ft: Altitude in feet or hundredths of feet.
+  ''
+  '' `Return: Equivalent altitude in meters or centimeters.
+  ''
+  '' `Example: meters := alt.altitude(5280) 
+  ''
+  ''     Convert one mile high (5280 feet) to whole meters. 
+  
+____________________
+PUB  c_from_f(deg_f)
+
+ Convert temperature in hundredths of a degress Celsius to hundredths of
+     degrees Fahrenheit. NOTE: This does NOT work with whole degrees -- only
+     hundredths.
+  ''
+  '' `Parameters:
+  ''
+  ''     `deg_f: Temperature in hundredths of degrees Fahrenheit.
+  ''
+  '' `Return: Equivalent temperature in hundredths of degrees Celsius.
+  ''
+  '' `Example: celsius := alt.c_from_f(deg_f * 100) / 100
+  ''
+  ''     Convert whole degrees Fahrenheit to whole degrees Celsius.
+  
+____________________
+PUB  f_from_c(deg_c)
+
+ Convert temperature in hundredths of a degress Fahrenheit to hundredths of
+     degrees Celsius. NOTE: This does NOT work with whole degrees -- only
+     hundredths.
+  ''
+  '' `Parameters:
+  ''
+  ''     `deg_c: Temeprature in hundredths of degrees Celsius.
+  ''
+  '' `Return: Equivalent temperature in hundredths of degrees Fahrenheit.
+  ''
+  '' `Example: deg_f := alt.f_from_c(2567)
+  ''
+  ''     Convert 25.67°C to hundredths of degrees Fahrenehit.
+  =======[ Private Spin Methods... ]===============================================
+-------[ Data Acquisition... ]---------------------------------------------------
+ This group of methods acquires data from the sensor and performs corrective computations
+   according to the calibration data stored in the sensor's PROM.
+ This is the background process that get started in a separate cog when background mode
+     is selected.
+   Obtain one corrected sample of temperature and pressure and update the
+     average and median computation.
+   Obtain current temperature and pressure readings from the MS5607 sensor and
+     correct them based on calibration data stored in the sensor's PROM.
+   Obtain current temperature and pressure readings from the MS5611 sensor and
+     correct them based on calibration data stored in the sensor's PROM.
+   Obtain a new temperature reading in foreground mode if this method has been called since the
+     last data acquisition. This permits temperature and pressure to be obtained separately from the
+     same sample by alternating between _get_temp and _get_press. Does nothing in background mode.
+   Obtain a new pressure reading in foreground mode if this method has been called since the
+     last data acquisition. This permits temperature and pressure to be obtained separately from the
+     same sample by alternating between _get_temp and _get_press. Does nothing in background mode.
+   Read one word of data from the sensor's PROM at the address specified.
+   Start a temperature or pressure conversion, then read the 24-bit value after
+     a resolution-dependent delay.
+  -------[ I2C Methods... ]----------------------------------------------------
+ Resynchronize the I2C interface after power up or a reset.
+   Send a read command and read `nbytes (1 - 4) bytes of data into the return long.
+   Send a command to the sensor.
+   Send a byte to the sensor.
+   Receive a byte from the sensor.
+   Send an I2C start condition.
+   Send an I2C stop condition.
+  -------[ Double Long Math... ]--------------------------------------------------
+ These methods perform 64-bit, unsigned interger math operations.
+ Multiply `x and `num, then divide the resulting unsigned, 64-bit product by
+     `denom to yield a 32-bit unsigned result. `x ** `num must be less than (unsigned) `denom.
+   Multiply `mplr by `mpld and store the unsigned 64-bit product at `productaddr.
+   Divide the unsigned 64-bit number `dvndh:`dvndl by `dvsr, returning an unsigned 32-bit quotient.
+     Saturate result to $ffff_ffff if it's too big to fit 32 bits.
+   Subtract the 64-bit value `subh:`subl from the 64-bit value stored at `difaddr.
+   Add the 64-bit value `addh:`addl to the 64-bit value stored at `sumaddr.
+   Test for unsigned `x < unsigned `y. Return `true if less than; `false, otherwise. 
+   Zero-terminate the string being built in the buffer and return its address. Advance the buffer pointer.
+     Return the buffer address of the most recent string built.
+   Add the byte `char to the current buffer string. If beyond the end, copy the string to beginning of the buffer.
+  =======[ Altitude Table ]=======================================================
+ The DAT section contains a table of altitudes indexed by hundredths of millibars / 2048
+   and used by the `altitude method to compute altitude from pressure by means of
+   cubic interpolation. 
+=======[ Sample Programs... ]===================================================
+ These sample programs can be copied and pasted into the Propeller Tool in order
+   to try out the altimeter object. To copy a sample program to try, click its `SOURCE `CODE...
+   tag, then click anywhere within the source to select it, followed by Ctrl-C to copy
+   it to the clipboard. It can then be pasted into the Propeller Tool.
+-------[ Simple Barometer ]-----------------------------------------------------
+ Given a fixed altitude, this program operates as a simple barometer. It requires the
+   Parallax serial terminal object in addition to this one.
+{...
+CON
+
+  _clkmode      = xtal1 + pll16x  ' Change to xtal1 + pll8x for Propeller Backpack.
+  _xinfreq      = 5_000_000       ' Change to 10_000_000    for Propeller Backpack.
+
+  ALTITUDE      = 200             ' Your altitude in feet.
+
+OBJ
+
+  bar   : "29124_altimeter"
+  pst   : "parallax serial terminal"
+
+PUB start | p, sp, cm
+
+  pst.start(38400)                                          ' Start Parallax serial terminal.
+  bar.start(bar#QUICKSTART, bar#BACKGROUND)                 ' Start altimeter for QuickStart with background processing.
+  bar.set_resolution(bar#HIGHEST)                           ' Set to highest resolution.
+  cm := bar.m_from_ft(ALTITUDE * 100)                       ' Convert altitude in feet to cm.
+  repeat
+    p := bar.average_press                                  ' Get the average pressure.
+    sp := bar.sealevel_press(p, cm)                         ' Convert to equivalent sea-level pressure, given altitude.
+    pst.str(string(pst#HM, "    Local pressure:"))          ' Print local pressure heading.
+    pst.str(bar.formatn(p, bar#MILLIBARS | bar#CECR, 8))    ' Print local pressure in millibars, clear-to-end, and CR.
+    pst.str(bar.formatn(p, bar#TO_INCHES | bar#CECR, 27))   ' Print local pressure in inches Hg, clear-to-end, and CR.
+    pst.str(string(pst#NL, "Sea-level pressure:"))          ' Print sea-level pressure heading.
+    pst.str(bar.formatn(sp, bar#MILLIBARS | bar#CECR, 8))   ' Print sea-level pressure in millibars, clear-to-end, and CR.
+    pst.str(bar.formatn(sp, bar#TO_INCHES | bar#CECR, 27))  ' Print sea-level pressure in inches Hg, clear-to-end, and CR.
+    if (pst.rxcount)                                        ' Respond to any key by clearing screen.
+      pst.rxflush
+      pst.char(pst#CS)
+-------[ Simple Altimeter ]-----------------------------------------------------
+ Given a starting altitude, this program operates as a simple altimeter. It requires the
+   Parallax serial terminal object in addition to this one.
+{...
+CON
+
+  _clkmode      = xtal1 + pll16x  ' Change to xtal1 + pll8x for Propeller Backpack.
+  _xinfreq      = 5_000_000       ' Change to 10_000_000    for Propeller Backpack.
+
+  START_ALT     = 200             ' Your starting altitude in feet.
+
+OBJ
+
+  alt   : "29124_altimeter"
+  pst   : "parallax serial terminal"
+
+PUB start | a
+
+  pst.start(38400)                                       ' Start Parallax serial terminal.
+  alt.start(alt#QUICKSTART, alt#BACKGROUND)              ' Start altimeter for QuickStart with background processing.
+  alt.set_resolution(alt#HIGHEST)                        ' Set to highest resolution.
+  alt.set_altitude(alt.m_from_ft(START_ALT * 100))       ' Set the starting altitude, based on average local pressure.                  
+  repeat
+    a := alt.altitude(alt.average_press)                 ' Get the current altitude in cm, from new average local pressure.
+    pst.str(string(pst#HM, "Altitude:"))                 ' Print header.
+    pst.str(alt.formatn(a, alt#METERS | alt#CECR, 8))    ' Print altitude in meters, clear-to-end, and CR.
+    pst.str(alt.formatn(a, alt#TO_FEET | alt#CECR, 17))  ' Print altitude in feet, clear-to-end, and CR.
+    if (pst.rxcount)                                     ' Respond to any key by clearing screen.
+      pst.rxflush
+      pst.char(pst#CS)
+=======[ License ]==============================================================
+{
+Ÿž
+‘                            TERMS OF USE: MIT License                                 ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this  ‘
+‘software and associated documentation files (the "Software"), to deal in the Software ‘
+‘without restriction, including without limitation the rights to use, copy, modify,    ‘
+‘merge, publish, distribute, sublicense, and/or sell copies of the Software, and to    ‘
+‘permit persons to whom the Software is furnished to do so, subject to the following   ‘
+‘conditions:                                                                           ‘
+‘                                                                                      ‘
+‘The above copyright notice and this permission notice shall be included in all copies ‘
+‘or substantial portions of the Software.                                              ‘
+‘                                                                                      ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,   ‘
+‘INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A         ‘
+‘PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT    ‘
+‘HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF  ‘
+‘CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE  ‘
+‘OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                         ‘
+œ

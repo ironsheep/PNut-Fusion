@@ -1,0 +1,229 @@
+Compiling...
+TSL1401Binary.spin
+Done.
+Program size is 588 bytes
+TYPE: 43   VALUE: 00000190 (00000000)   NAME: CNT_MIN
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: DRK
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: BRT
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: FWD
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: BKWD
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: LTOD
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: DTOL
+TYPE: 43   VALUE: FFFFFFFF (00000000)   NAME: ERROR
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: GETIMAGE
+TYPE: 53   VALUE: 00000402 (00000004)   NAME: COUNTPIXELS
+TYPE: 53   VALUE: 00000503 (00000004)   NAME: FINDPIXEL
+TYPE: 53   VALUE: 00000504 (00000004)   NAME: FINDEDGE
+TYPE: 53   VALUE: 00000505 (00000004)   NAME: FINDLINE
+TYPE: 53   VALUE: 00000106 (00000004)   NAME: DENOISE
+TYPE: 53   VALUE: 00000007 (00000004)   NAME: LEDON
+TYPE: 53   VALUE: 00000008 (00000004)   NAME: LEDOFF
+TYPE: 53   VALUE: 00000409 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 0000010A (00000005)   NAME: PAUSE_MS
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: AO
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: SI
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: CLK
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: LED
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: MS
+TYPE: 47   VALUE: 00000014 (00000000)   NAME: EXPTIMECORR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IMAGEADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: EXPTIME
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: IMAGEADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: COUNT
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DIR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: IMAGEADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: PIXEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DIR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: IMAGEADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: PIXEL
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: LPTR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: RPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TYPE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: DIR
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: IMAGEADDR
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: LINE
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: LEDGE
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: REDGE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: IMAGEADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: _AO
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: _SI
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: _CLK
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: _LED
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLKCYCLES
+
+Distilled longs: 0
+
+OBJ bytes: 725
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 18 00 3C 02 3C 02 0B 00 2C 00 04 00 8C 00 04 00   ..<.<...,.......
+0010- B1 00 00 00 E7 00 00 00 12 01 08 00 64 01 08 00   ............d...
+0020- EC 01 00 00 F1 01 00 00 F6 01 00 00 2B 02 04 00   ............+...
+0030- 54 6A 4D 68 35 FD 0A 02 34 33 64 35 37 04 1A 44   TjMh5...43d57..D
+0040- 3D D4 1C 48 3D D4 1C 44 3D D4 18 48 3D D4 18 37   =..H=..D=..H=..7
+0050- 07 08 06 48 3D D4 47 09 7A 48 3D D4 18 01 68 05   ...H=.G.zH=...h.
+0060- 0A 44 3D D4 1C 48 3D D4 1C 44 3D D4 18 48 3D D4   .D=..H=..D=..H=.
+0070- 18 40 3D 92 64 35 91 36 6D 48 3D D4 1C 40 3D 92   .@=.d5.6mH=..@=.
+0080- 64 6C 91 48 3D D4 18 36 37 26 6E 02 6C 68 33 32   dl.H=..67&n.lh32
+0090- 35 61 64 35 FE 64 68 FD F0 68 37 26 FD F0 0A 12   5ad5.dh..h7&....
+00A0- 64 75 70 74 90 6C FC 0A 02 62 2E 64 68 76 02 72   dupt.l...b.dhv.r
+00B0- 04 02 34 61 32 64 35 FE 64 68 FD F0 68 37 26 FD   ..4a2d5.dh..h7&.
+00C0- F0 0A 25 70 35 FC 0A 11 64 61 74 60 90 6C FC 0A   ..%p5...dat`.l..
+00D0- 01 32 64 68 62 02 73 04 0F 68 61 74 60 90 6C FC   .2dhb.s..hat`.l.
+00E0- 0A 01 32 68 64 62 02 73 34 33 32 00 64 68 36 6C   ..2hdb.s432.dh6l
+00F0- ED 70 74 05 03 61 60 34 FC 0A 01 32 70 35 FC 0A   .pt..a`4...2p5..
+0100- 0B 00 60 68 6C 70 74 05 03 61 04 09 00 64 60 6C   ..`hlpt..a...d`l
+0110- 70 74 05 03 61 32 70 35 FC 0A 18 00 64 68 6C 70   pt..a2p5....dhlp
+0120- 74 05 04 79 00 78 68 36 6C ED 70 74 05 04 36 ED   t..y.xh6l.pt..6.
+0130- 7D 04 16 00 64 68 6C 70 74 05 04 7D 00 64 7C 36   }...dhlpt..}.d|6
+0140- 6C ED 70 74 05 04 36 EC 79 7C 34 FC 78 34 FC F2   l.pt..6.y|4.x4..
+0150- 0A 04 34 61 04 11 78 37 03 E3 7C 37 02 E3 EC 78   ..4a..x7..|7...x
+0160- 7C EC 37 00 F6 EC 61 32 64 35 D0 37 00 E3 64 36   |.7...a2d5.7..d6
+0170- D0 36 E3 EC 64 37 00 D0 EC 69 68 37 21 FC 0A 04   .6..d7...ih7!...
+0180- 36 64 35 D1 68 37 01 FC 0A 04 35 64 35 D1 64 38   6d5.h7....5d5.d8
+0190- 7D D0 37 00 E3 64 38 7E D0 36 E3 EC 64 37 26 D0   }.7..d8~.6..d7&.
+01A0- EC 69 68 38 06 FC 0A 04 36 64 35 D1 68 36 FC 0A   .ih8....6d5.h6..
+01B0- 04 35 64 35 D1 64 35 D0 36 E3 64 36 D0 EC 69 37   .5d5.d5.6.d6..i7
+01C0- 00 6D 68 36 E3 64 6C D0 EC 69 68 37 22 E8 38 05   .mh6.dl..ih7".8.
+01D0- FC 0A 06 36 64 6C 36 ED D1 68 37 22 E8 37 00 FC   ...6dl6..h7".7..
+01E0- 0A 06 35 64 6C 36 ED D1 37 00 37 26 6E 02 53 32   ..5dl6..7.7&n.S2
+01F0- 4C 3D D4 18 32 4C 3D D4 1C 32 64 41 68 45 6C 49   L=..2L=..2dAhElI
+0200- 70 4D 40 3D D6 18 44 3D D6 1C 48 3D D6 1C 4C 3D   pM@=..D=..H=..L=
+0210- D6 1C 44 3D D4 18 48 3D D4 18 4C 3D D4 1C 35 C0   ..D=..H=..L=..5.
+0220- 39 03 E8 F6 51 3B 0E 4E 1C 00 35 C0 F6 55 32 64   9...Q;.N..5..U2d
+0230- 50 F4 39 01 90 E4 69 68 3F 91 EC 23 32 00 00 00   P.9...ih?..#2...
+0240- 7D 43 4E 54 5F 4D 49 4E 10 90 01 00 00 44 52 4B   }CNT_MIN.....DRK
+0250- 10 00 00 00 00 42 52 54 10 01 00 00 00 46 57 44   .....BRT.....FWD
+0260- 10 00 00 00 00 42 4B 57 44 10 01 00 00 00 4C 54   .....BKWD.....LT
+0270- 4F 44 10 00 00 00 00 44 54 4F 4C 10 01 00 00 00   OD.....DTOL.....
+0280- 45 52 52 4F 52 10 FF FF FF FF 47 45 54 49 4D 41   ERROR.....GETIMA
+0290- 47 45 02 43 4F 55 4E 54 50 49 58 45 4C 53 04 46   GE.COUNTPIXELS.F
+02A0- 49 4E 44 50 49 58 45 4C 05 46 49 4E 44 45 44 47   INDPIXEL.FINDEDG
+02B0- 45 05 46 49 4E 44 4C 49 4E 45 05 44 45 4E 4F 49   E.FINDLINE.DENOI
+02C0- 53 45 01 4C 45 44 4F 4E 00 4C 45 44 4F 46 46 00   SE.LEDON.LEDOFF.
+02D0- 49 4E 49 54 04                                    INIT.
+ Binary driver for TSL1401 Linescan Imaging Sensor Daughterboard
+   Version - 1.0                Initial release
+   Version - 1.1                Fixed error in reading last pixel.
+                                Added ability to turn an LED connected to the mezzanine connector on  and off. 
+   Author - John Abshier (jabshier on Parallax forum)
+   Development setup - TSL1401 plugged into SIP adapter and SIP adapter plugged into Propeller Development Board
+
+Object "TSL1401Binary" Interface:
+
+PUB  GetImage(imageAddr, expTime)
+PUB  CountPixels(lptr, rptr, type, imageAddr) : count
+PUB  FindPixel(lptr, rptr, type, dir, imageAddr) : pixel
+PUB  FindEdge(lptr, rptr, type, dir, imageAddr) : pixel
+PUB  FindLine(lptr, rptr, type, dir, imageAddr) : line
+PUB  Denoise(imageAddr)
+PUB  LedOn
+PUB  LedOff
+PUB  Init(_ao, _si, _clk, _led)
+
+Program:  143 Longs
+Variable: 6 Longs
+ Constants
+ CNT_MIN Minimum waitcnt value to prevent lock-up
+ DRK dark pixels
+ BRT bright pixels
+ FWD forward direction, left to right
+ BKWD backward direction, right to left
+ LTOD light to dark edge
+ DTOL dark to light edge
+ ERROR error return value
+ Common parameters
+        imageAddr address of array of 128 bytes for image
+        expTime - exposre time in milliSeconds
+        lprt - left limit for operation
+        rptr - right limit for operation
+        type - bright or dark
+        dir - direct ot search
+
+_________________________________
+PUB  GetImage(imageAddr, expTime)
+
+ One shot binaryimage acquire
+ Expects to be passed an address of array of 128 bytes and a long with expTime in milli seconds
+ Returns ERROR or adjusted expTime and image in passed array  
+
+_____________________________________________________
+PUB  CountPixels(lptr, rptr, type, imageAddr) : count
+
+ Counts number of pixels of type between left and right limits, inclusive
+ Returns -1 on error
+
+________________________________________________________
+PUB  FindPixel(lptr, rptr, type, dir, imageAddr) : pixel
+
+ Finds pixel of type between limits, inclusive, in direction dir
+ Returns -1 on error
+
+_______________________________________________________
+PUB  FindEdge(lptr, rptr, type, dir, imageAddr) : pixel
+
+ Finds edge of type between limits, inclusive, in direction dir
+ returns pixel location or -1 for failure/error
+
+______________________________________________________
+PUB  FindLine(lptr, rptr, type, dir, imageAddr) : line
+
+ Finds a line of type between limits, inclusive, in direction dir
+ Returns a packed long:  xxxxxxxlllllllrrrrrrrrmmmmmmmm where
+  xxxxxxxx - unused byte llllllll - left edge of line
+  rrrrrrrr - right edge of line  mmmmmmm - middle of line
+
+_______________________
+PUB  Denoise(imageAddr)
+
+ Removes 1 pixel noise.  Moves a window 3 pixels wide over data.  If center pixel is different
+   from the two ends, it is set equal to the ends.    
+__________
+PUB  LedOn
+
+ Turns LED connected to mezzanine connector on.  As you look at the camera use the bottom center and
+   right sockets 
+___________
+PUB  LedOff
+
+ Turns LED connected to mezzanine connector off 
+_______________________________
+PUB  Init(_ao, _si, _clk, _led)
+
+ Initialize the pins direction and state. Must be called once.    Causes a pause for the duration in mS
+Ÿž
+‘                           TERMS OF USE: MIT License                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this  ‘
+‘software and associated documentation files (the "Software"), to deal in the Software ‘ 
+‘without restriction, including without limitation the rights to use, copy, modify,    ‘
+‘merge, publish, distribute, sublicense, and/or sell copies of the Software, and to    ‘
+‘permit persons to whom the Software is furnished to do so, subject to the following   ‘
+‘conditions:                                                                           ‘                                            ‘
+‘                                                                                      ‘                                               ‘
+‘The above copyright notice and this permission notice shall be included in all copies ‘
+‘or substantial portions of the Software.                                              ‘
+‘                                                                                      ‘                                                ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,   ‘
+‘INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A         ‘
+‘PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT    ‘
+‘HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION     ‘
+‘OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE        ‘
+‘SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                                ‘
+œ

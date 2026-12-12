@@ -96,8 +96,8 @@ func TestMoved(t *testing.T) {
 	}
 }
 
-// A cog address of -1, which a P1 ORG with a negative operand gives a line, is
-// a cog address and not NoCog: a part of its record that a move splits off,
+// A cog address of -1 is a cog address and not NoCog: a part of its record
+// that a move splits off,
 // and a span taken from inside it, advance it as they advance any other.
 func TestCogAddressMinusOneIsACogAddress(t *testing.T) {
 	var tab Table

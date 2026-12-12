@@ -1,0 +1,75 @@
+Compiling...
+J-ADC838.spin
+Done.
+Program size is 260 bytes
+TYPE: 43   VALUE: 00000FA0 (00000000)   NAME: DEL
+TYPE: 43   VALUE: 00000005 (00000000)   NAME: ADRLEN
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: INIT
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: READ
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: PCS
+TYPE: 45   VALUE: 00000001 (00000000)   NAME: PCLK
+TYPE: 45   VALUE: 00000002 (00000000)   NAME: PDIDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLK
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DIDA
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: ADCVAL
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: ADR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: TEMP
+
+Distilled longs: 0
+
+OBJ bytes: 278
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 04 00 F4 00 F4 00 03 00 0C 00 00 00 4C 00 08 00   ............L...
+0010- 64 89 00 68 89 01 6C 89 02 88 00 37 24 E7 E8 0A   d..h..l....7$...
+0020- 02 34 33 88 01 37 24 E7 E8 0A 03 37 60 33 88 02   .43..7$....7`3..
+0030- 37 24 E7 E8 0A 03 37 40 33 36 88 00 3D B6 36 88   7$....7@36..=.6.
+0040- 02 3D B6 36 88 01 3D B6 36 88 00 3D B4 35 33 32   .=.6..=.6..=.532
+0050- 88 00 88 02 FC 0A 01 30 36 88 02 3D B6 35 88 01   .......06..=.5..
+0060- 3D B4 36 88 00 3D B4 39 0F A0 3F 91 EC 23 35 88   =.6..=.9..?..#5.
+0070- 00 3D B4 38 18 69 64 37 00 F7 37 00 E3 6A 4C 64   .=.8.id7..7..jLd
+0080- 37 00 F6 37 21 E8 6A 4C 36 38 05 36 ED E3 6D 38   7..7!.jL68.6..m8
+0090- 05 08 28 68 6C E8 6C F6 88 02 3D B4 39 0F A0 3F   ..(hl.l...=.9..?
+00A0- 91 EC 23 36 88 01 3D B4 39 0F A0 3F 91 EC 23 35   ..#6..=.9..?..#5
+00B0- 88 01 3D B4 6C 37 00 F6 6D 09 58 35 88 02 3D B6   ..=.l7..m.X5..=.
+00C0- 35 61 39 0F A0 3F 91 EC 23 37 02 08 25 36 88 01   5a9..?..#7..%6..
+00D0- 3D B4 39 0F A0 3F 91 EC 23 35 88 01 3D B4 39 0F   =.9..?..#5..=.9.
+00E0- A0 3F 91 EC 23 88 02 3D 92 6D 60 36 E3 6C EC 61   .?..#..=.m`6.l.a
+00F0- 09 5B 36 88 00 3D B4 32 8F 44 45 4C 10 A0 0F 00   .[6..=.2.DEL....
+0100- 00 41 44 52 4C 45 4E 10 05 00 00 00 49 4E 49 54   .ADRLEN.....INIT
+0110- 03 52 45 41 44 01                                 .READ.
+Object "J-ADC838" Interface:
+
+PUB  init(CS, clk, dida)
+PUB  read(chan) : adcVal
+
+Program:  61 Longs
+Variable: 1 Longs
+
+________________________
+PUB  init(CS, clk, dida)
+
+
+________________________
+PUB  read(chan) : adcVal
+
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

@@ -1,0 +1,109 @@
+Compiling...
+Ping.spin
+Done.
+Program size is 128 bytes
+TYPE: 43   VALUE: 00012012 (00000000)   NAME: TO_IN
+TYPE: 43   VALUE: 0000716A (00000000)   NAME: TO_CM
+TYPE: 53   VALUE: 00000101 (00000004)   NAME: TICKS
+TYPE: 53   VALUE: 00000102 (00000004)   NAME: INCHES
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: CENTIMETERS
+TYPE: 53   VALUE: 00000104 (00000004)   NAME: MILLIMETERS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: MICROSECONDS
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CNT1
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CNT2
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DISTANCE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DISTANCE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DISTANCE
+
+Distilled longs: 0
+
+OBJ bytes: 174
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 00 00 70 00 70 00 05 00 14 00 08 00 48 00 00 00   ..p.p.......H...
+0010- 57 00 00 00 60 00 00 00 64 3D D4 18 64 3D D6 1C   W...`...d=..d=..
+0020- 64 3D D4 1C 64 3D D4 18 64 3D D6 18 35 64 F3 35   d=..d=..d=..5d.5
+0030- 1F 3F 91 69 35 64 F3 35 1B 3F 91 6D 68 6C ED E9   .?.i5d.5.?.mhl..
+0040- 35 C0 3A 0F 42 40 F6 F6 36 E2 61 32 00 64 05 01   5.:.B@..6.a2.d..
+0050- 39 03 E8 F4 3A 01 20 12 F6 61 32 00 64 05 04 38   9...:. ..a2.d..8
+0060- 0A F6 61 32 00 64 05 01 39 27 10 F4 39 71 6A F6   ..a2.d..9'..9qj.
+0070- 61 32 00 00 F6 54 4F 5F 49 4E 10 12 20 01 00 54   a2...TO_IN.. ..T
+0080- 4F 5F 43 4D 10 6A 71 00 00 54 49 43 4B 53 01 49   O_CM.jq..TICKS.I
+0090- 4E 43 48 45 53 01 43 45 4E 54 49 4D 45 54 45 52   NCHES.CENTIMETER
+00A0- 53 01 4D 49 4C 4C 49 4D 45 54 45 52 53 01         S.MILLIMETERS.
+***************************************
+*        Ping))) Object V1.2          *
+* Author:  Chris Savage & Jeff Martin *
+* Copyright (c) 2006 Parallax, Inc.   *
+* See end of file for terms of use.   *    
+* Started: 05-08-2006                 *
+***************************************
+
+Interface to Ping))) sensor and measure its ultrasonic travel time.  Measurements can be in units of time or distance.
+Each method requires one parameter, Pin, that is the I/O pin that is connected to the Ping)))'s signal line.
+
+  Ÿ
+  ‘Ÿ         Ÿ‘    Connection To Propeller
+  ‘‘  ‘ PING))) ‘  ‘‘    Remember PING))) Requires
+  ‘œ         œ‘    +5V Power Supply
+  ‘    GND +5V SIG    ‘
+  ———œ
+        ‘  ‘   ¼ 3.3K
+          œ   ´ Pin
+
+--------------------------REVISION HISTORY--------------------------
+ v1.2 - Updated 06/13/2011 to change SIG resistor from 1K to 3.3K
+ v1.1 - Updated 03/20/2007 to change SIG resistor from 10K to 1K
+ 
+
+Object "Ping" Interface:
+
+PUB  Ticks(Pin) : Microseconds
+PUB  Inches(Pin) : Distance
+PUB  Centimeters(Pin) : Distance
+PUB  Millimeters(Pin) : Distance
+
+Program:  28 Longs
+Variable: 0 Longs
+
+______________________________
+PUB  Ticks(Pin) : Microseconds
+
+Return Ping)))'s one-way ultrasonic travel time in microseconds
+
+___________________________
+PUB  Inches(Pin) : Distance
+
+Measure object distance in inches
+
+________________________________
+PUB  Centimeters(Pin) : Distance
+
+Measure object distance in centimeters
+
+________________________________
+PUB  Millimeters(Pin) : Distance
+
+Measure object distance in millimeters
+
+Ÿ
+‘                                                   TERMS OF USE: MIT License                                                  ‘                                                            
+•”
+‘Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation    ‘ 
+‘files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,    ‘
+‘modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software‘
+‘is furnished to do so, subject to the following conditions:                                                                   ‘
+‘                                                                                                                              ‘
+‘The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.‘
+‘                                                                                                                              ‘
+‘THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE          ‘
+‘WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR         ‘
+‘COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,   ‘
+‘ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                         ‘
+œ

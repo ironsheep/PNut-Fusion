@@ -242,7 +242,8 @@ func TestEntry45InaDestination(t *testing.T) {
 // FIT passes with the cog address exactly at its limit, given or $1F0, and
 // fails one long past it with OpenSpin's message, at column 1 of the FIT's
 // line, whose end of line is the element read last. RES may reach $1F0 and
-// not pass it.
+// not pass it. A negative ORG, RES or FIT value is refused as an origin past
+// $1F0 (ledger entry 22).
 func TestFitAtLimit(t *testing.T) {
 	for _, tc := range []struct {
 		body string
@@ -255,6 +256,10 @@ func TestFitAtLimit(t *testing.T) {
 		{"        long 0[$11]\n        fit $10\n", errtext.OriginExceedsFit, 5},
 		{"        long 0[$1F1]\n        fit\n", errtext.OriginExceedsFit, 5},
 		{"        res $1F1\n", errtext.OriginTooBig, 4},
+		{"        org -1\n", errtext.OriginTooBig, 4},
+		{"        res -1\n", errtext.OriginTooBig, 4},
+		{"        fit -1\n", errtext.OriginTooBig, 4},
+		{"        res 0\n        fit 0\n", "", 0},
 	} {
 		c := assemble(t, "PUB main\nDAT\n        org 0\n"+tc.body, nil)
 		switch {
@@ -288,7 +293,8 @@ func TestLongLocalLabel(t *testing.T) {
 
 // A destination above $1FF is refused with its message, blaming the
 // operand; so is a source, and a hub operation's destination. A negative one
-// is assembled with its sign bits (ledger entry 21).
+// is outside the range as well (ledger entry 21); a forward reference, unknown
+// on the first pass, is not.
 func TestRegisterRange(t *testing.T) {
 	for _, tc := range []struct {
 		line string
@@ -300,6 +306,10 @@ func TestRegisterRange(t *testing.T) {
 		{"cogid $3FF", errtext.DestinationTooBig, "$3FF"},
 		{"jmp #512", errtext.SourceTooBig, "512"},
 		{"mov $1FF, #$1FF", "", ""},
+		{"mov 2, #-1", errtext.SourceTooBig, "-1"},
+		{"mov 2, #-2", errtext.SourceTooBig, "-2"},
+		{"mov -1, #1", errtext.DestinationTooBig, "-1"},
+		{"mov 0, #0", "", ""},
 	} {
 		c := assemble(t, "PUB main\nDAT\n        "+tc.line+"\n", nil)
 		switch {
@@ -312,10 +322,7 @@ func TestRegisterRange(t *testing.T) {
 			t.Errorf("%s: %s, want %q blaming %q", tc.line, report(c.f, c.err), tc.msg, tc.item)
 		}
 	}
-	c := mustAssemble(t, "PUB main\nDAT\n        mov 2, #-1\n        mov 2, #-2\n", nil)
-	if got := longs(c.dat(tables)); got[0] != 0xFFFFFFFF || got[1] != 0xFFFFFFFE {
-		t.Errorf("negative sources %08X", got)
-	}
+	mustAssemble(t, "PUB main\nDAT\n        mov later, #later\nlater   long    0\n", nil)
 }
 
 // A label alone on its line takes its type from the line before, and is not

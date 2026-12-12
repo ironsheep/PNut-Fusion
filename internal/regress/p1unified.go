@@ -3,7 +3,6 @@ package regress
 import (
 	"bytes"
 	"fmt"
-	"os"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -93,6 +92,10 @@ type unifiedPlan struct {
 // error with no place (CompileSpin.cpp:159).
 var openSpinError = regexp.MustCompile(`(?m)^(?:.*?\((\d+):\d+\)|.*?) : error : (.*)$`)
 
+// unwritableOutput opens the message of PNut-Fusion's OpenSpin command line
+// for an image it cannot write to its output file.
+const unwritableOutput = "Unable to write output file "
+
 // activeDirective matches OpenSpin's report of an #error directive it acted
 // on, on stderr; an #error in a branch that is not taken is not reported.
 var activeDirective = regexp.MustCompile(`(?m)^.*: error: #error: (.*)$`)
@@ -159,6 +162,10 @@ func (l p1Leg) unifiedPlan() unifiedPlan {
 	case exit == 1 && m != nil && l.topIsMissing():
 		// The unified command line looks for the top file before it compiles,
 		// and refuses one it does not find in the words of every other target.
+		return unifiedPlan{class: unifiedError}
+	case exit == 1 && m != nil && strings.HasPrefix(string(m[2]), unwritableOutput):
+		// A compile whose image cannot be written: the unified command line
+		// fails it as a P2 compile does, exit 1 with an error in its own words.
 		return unifiedPlan{class: unifiedError}
 	case exit == 1 && m != nil:
 		line, _ := strconv.Atoi(string(m[1]))
@@ -312,14 +319,14 @@ func (l p1Leg) goldenExit(names p1run.Names, hasImage bool) int {
 	return -1
 }
 
-// goldText reads the golden name of the leg's case; false when the run has
-// no such golden.
+// goldText reads what the golden name of the leg's case says PNut-Fusion's
+// compiler must produce, the only compiler the unified leg runs: the golden,
+// or the expected file in its place (expectPath). It reports false when the
+// run has no such golden, or when an .EXPECT-ABSENT file says the artifact is
+// not produced.
 func (l p1Leg) goldText(name string) ([]byte, bool) {
-	if name == "" {
-		return nil, false
-	}
-	data, err := os.ReadFile(filepath.Join(l.area, l.c.Name, filepath.FromSlash(name)))
-	return data, err == nil
+	data, ok, err := l.read(name, true)
+	return data, ok && err == nil
 }
 
 // unifiedCount is how the unified leg treats the runs of a corpus: how many
@@ -394,7 +401,7 @@ func countUnified(root string, suites []P1Suite) (unifiedCount, error) {
 	var c unifiedCount
 	for _, suite := range suites {
 		area := filepath.Join(root, suite.Dir)
-		m, err := p1corpus.Load(area)
+		m, err := p1run.Load(area, suite.Kind)
 		if err != nil {
 			return unifiedCount{}, err
 		}

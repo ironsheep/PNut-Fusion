@@ -3,6 +3,7 @@ package regress
 import (
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
@@ -73,7 +74,7 @@ func P1CaseCount(corpusRoot string) (int, error) {
 	total := 0
 	for _, suite := range P1Suites {
 		area := filepath.Join(corpusRoot, suite.Dir)
-		m, err := p1corpus.Load(area)
+		m, err := p1run.Load(area, suite.Kind)
 		if err != nil {
 			return 0, err
 		}
@@ -149,6 +150,49 @@ func p1Legs(area string, m *p1corpus.Manifest, kind p1run.Kind, mode p1Mode) (ju
 		}
 	}
 	return judged, noGolden, outsideMode
+}
+
+// expectPath is the one place a P1 leg finds the file its artifact name, a
+// golden name of the run, is judged against. For PNut-Fusion's compiler (own)
+// on a run that carries corrects=, that is the expected file beside the
+// golden when one exists (expected true), and no file at all when an
+// .EXPECT-ABSENT file says the artifact is not produced (absent true).
+// Everywhere else, and always for a reference compiler, it is the golden: a
+// reference is never shown an expected file. path is a file in the corpus,
+// which need not exist.
+func (l p1Leg) expectPath(name string, own bool) (path string, absent, expected bool) {
+	golden := filepath.Join(l.area, l.c.Name, filepath.FromSlash(name))
+	if !own || !l.run.Corrected() {
+		return golden, false, false
+	}
+	if fileExists(filepath.Join(l.area, l.c.Name, filepath.FromSlash(p1run.AbsentName(name)))) {
+		return "", true, true
+	}
+	if expect := filepath.Join(l.area, l.c.Name, filepath.FromSlash(p1run.ExpectName(name))); fileExists(expect) {
+		return expect, false, true
+	}
+	return golden, false, false
+}
+
+// read returns the content of the file expectPath gives for the artifact name;
+// false when there is none, or when the run has no artifact of that kind
+// (name "").
+func (l p1Leg) read(name string, own bool) ([]byte, bool, error) {
+	if name == "" {
+		return nil, false, nil
+	}
+	path, absent, _ := l.expectPath(name, own)
+	if absent {
+		return nil, false, nil
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil, false, nil
+		}
+		return nil, false, err
+	}
+	return data, true, nil
 }
 
 func fileExists(path string) bool {

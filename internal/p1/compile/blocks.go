@@ -8,11 +8,10 @@ import (
 
 // Limits of a method's flow-control blocks.
 const (
-	// maxBlocks is the most blocks that may be open at once. OpenSpin's
-	// message says 8, and it refuses the tenth; it accepts a ninth, which
-	// writes past its tables (ledger entry 18). A ninth is compiled here as
-	// any other block is.
-	maxBlocks = 9
+	// maxBlocks is the most blocks that may be open at once, as the limit's
+	// message says. OpenSpin refuses the tenth; it accepts a ninth, which
+	// writes past its tables and miscompiles (ledger entry 18).
+	maxBlocks = 8
 	// maxElseIfs is the most ELSEIF and ELSEIFNOT lines one IF may have.
 	maxElseIfs = 16
 	// maxForward is the address every slot of a block holds before a pass has

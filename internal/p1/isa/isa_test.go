@@ -130,9 +130,9 @@ func TestWordWrap(t *testing.T) {
 	}
 }
 
-// A negative operand is ORed in with its sign bits, as the reference does
-// (ledger entry 21): #-1 sets every bit of the long, #-2 every bit but the
-// lowest (DAT-PASM/neg_operands).
+// A negative operand, which the assembler refuses before it gets here (ledger
+// entry 21), is ORed in with its sign bits: #-1 sets every bit of the long,
+// #-2 every bit but the lowest.
 func TestNegativeOperands(t *testing.T) {
 	base := isa.SetD(isa.Word(code(t, "MOV"), symbols.CondAlways)|isa.Immediate, 2)
 	if got := isa.SetS(base, -1); got != 0xFFFFFFFF {

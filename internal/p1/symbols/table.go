@@ -7,8 +7,7 @@ import (
 )
 
 // Bucket counts of the two scopes a Table holds (OpenSpin d1991aa
-// SymbolEngine.cpp:317-318). A name is found or missed by its bucket's
-// contents, so the counts are part of the behaviour.
+// SymbolEngine.cpp:317-318).
 const (
 	objectBuckets = 8192
 	localBuckets  = 1024
@@ -19,14 +18,16 @@ const (
 // compiled. A name is looked for in that order, so no object symbol or local
 // can take a built-in's name, and no local an object symbol's.
 //
-// Within the object scope and the locals, a name is found as OpenSpin finds it
-// (OpenSpin d1991aa SymbolEngine.cpp:342-386, Utilities.h:130-219). Each
-// symbol has a 32-bit hash key of its folded name, and is kept in the bucket
-// the key picks, newest first. A look-up takes the newest symbol in the
-// bucket with the name's key, and then only the symbols right after it that
-// have the same key: a symbol of another key between two of the same key ends
-// the search. So two names of one key, with a name of another key added
-// between them, hide the older of the two.
+// Within the object scope and the locals, each symbol has OpenSpin's 32-bit
+// hash key of its folded name, and is kept in the bucket the key picks
+// (OpenSpin d1991aa SymbolEngine.cpp:342-386, Utilities.h:130-219), so the
+// bucket counts below are OpenSpin's. A look-up finds the newest symbol of the
+// bucket whose folded name is the name, whatever else the bucket holds.
+// OpenSpin's own look-up stops at the first symbol of another key after the
+// newest one with the name's key, so there two names of one key, with a name
+// of another key added to the bucket between them, hide the older of the
+// two. That is entry 47 of the defect ledger (testdata/p1/OPENSPIN-DEFECTS.md);
+// here the older name is found.
 type Table struct {
 	object, locals scope
 	added          []Entry
@@ -120,19 +121,13 @@ func (s *scope) add(e Entry) {
 	s.buckets[b] = append(s.buckets[b], keyed{key, folded, e})
 }
 
-// find looks for the folded name, whose hash key is key.
+// find looks for the folded name, whose hash key is key: the newest symbol of
+// that name in its bucket.
 func (s *scope) find(folded string, key int32) (Entry, bool) {
 	chain := s.buckets[uint32(key)%s.size]
-	i := len(chain) - 1
-	for i >= 0 && chain[i].key != key {
-		i--
-	}
-	for ; i >= 0; i-- {
-		if chain[i].folded == folded {
+	for i := len(chain) - 1; i >= 0; i-- {
+		if chain[i].key == key && chain[i].folded == folded {
 			return chain[i].e, true
-		}
-		if i == 0 || chain[i-1].key != key {
-			break
 		}
 	}
 	return Entry{}, false

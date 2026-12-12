@@ -345,14 +345,21 @@ func TestLexicalErrors(t *testing.T) {
 		{"x \"a\nb", errtext.NoClosingQuote, 4, 5, und},
 		{`x "`, errtext.NoClosingQuote, 2, 3, und},
 		{`x "ab`, errtext.NoClosingQuote, 5, 5, und},
-		{"x %2", errtext.BadDoubleBinary, 2, 4, und},
+		{"x %2", errtext.BadBinary, 2, 4, und}, // OpenSpin: Invalid double-binary number
+		{"x %", errtext.BadBinary, 2, 3, und},
 		{"x %%4", errtext.BadDoubleBinary, 2, 5, und},
 		{"x 4294967300", errtext.ConstantTooBig, 2, 12, con},
 		{"x $1_0000_0000", errtext.ConstantTooBig, 2, 14, con},
+		// A carry out of the last digit's add: OpenSpin wraps these to 0 and 3.
+		{"x 4294967296", errtext.ConstantTooBig, 2, 12, con},
+		{"x 4294967299", errtext.ConstantTooBig, 2, 12, con},
+		{"x 4_294_967_296", errtext.ConstantTooBig, 2, 15, con},
+		{"x 42949672960", errtext.ConstantTooBig, 2, 13, con},
 		{"x 1e999", errtext.FloatOutOfRange, 2, 7, und},
 		{"x 1e39", errtext.FloatOutOfRange, 2, 6, und},
 		{"x 3.5e38", errtext.FloatOutOfRange, 2, 8, und},
 		{"x 3.4028236e38", errtext.FloatOutOfRange, 2, 14, und},
+		{"x 340282356779733661637539395458142568448.0", errtext.FloatOutOfRange, 2, 43, und}, // the tie with 2**128
 		{"x 1e-310", errtext.FloatOutOfRange, 2, 8, und},
 		{"x 1e-400 y", errtext.FloatOutOfRange, 2, 9, und},
 		{"x %101e", errtext.FloatOutOfRange, 2, 3, und},
@@ -389,14 +396,23 @@ func TestFloatLength(t *testing.T) {
 }
 
 func TestNumbers(t *testing.T) {
-	// Each value was printed by OpenSpin's listing for the same literal.
+	// Each value was printed by OpenSpin's listing for the same literal, but
+	// where Parallax's compiler gave another, which is noted.
 	for _, tc := range []struct {
 		src  string
 		typ  symbols.Type
 		bits uint32
 		next string // the text of the element after the literal, if any
 	}{
-		{"16777217.0", symbols.ConFloat, 0x4B800000, ""}, // rounded to a float64, then to a float32
+		{"16777217.0", symbols.ConFloat, 0x4B800001, ""},                   // Parallax: a tie goes away from zero; OpenSpin 4B800000
+		{"1.00000017881393432617187499", symbols.ConFloat, 0x3F800001, ""}, // Parallax: rounded once; OpenSpin 3F800002
+		{"16777219.0", symbols.ConFloat, 0x4B800002, ""},
+		{"16777221.0", symbols.ConFloat, 0x4B800003, ""}, // a tie the even rule takes down
+		{"1.5", symbols.ConFloat, 0x3FC00000, ""},
+		{"0.0", symbols.ConFloat, 0, ""},
+		{"3.4028235677973366e38", symbols.ConFloat, 0x7F7FFFFF, ""}, // just under the tie with 2**128
+		{"1.17549435e-38", symbols.ConFloat, 0x00800000, ""},        // the smallest normal float32
+		{"1.0e-40", symbols.ConFloat, 0x000116C2, ""},               // Parallax and OpenSpin agree
 		{"3.4e38", symbols.ConFloat, 0x7F7FC99E, ""},
 		{"3.4028235e38", symbols.ConFloat, 0x7F7FFFFF, ""},
 		{"1e-46", symbols.ConFloat, 0, ""},
@@ -405,8 +421,6 @@ func TestNumbers(t *testing.T) {
 		{"1e-307", symbols.ConFloat, 0, ""},
 		{"0e-400", symbols.ConFloat, 0, ""},
 		{"4294967295", con, 0xFFFFFFFF, ""},
-		{"4294967296", con, 0, ""},
-		{"4294967299", con, 3, ""},
 		{"1e", symbols.ConFloat, 0x3F800000, ""},
 		{"1.5e+", symbols.ConFloat, 0x3FC00000, ""},
 		{"1e5-3", symbols.ConFloat, 0x47C35000, ""},

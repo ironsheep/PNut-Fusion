@@ -1,0 +1,4 @@
+top.spin(258:14) : error : Too many string constants
+Line:
+  x := string("a")
+Offending Item: (

@@ -53,15 +53,6 @@ func NewSharedBuffer(limit int, flag *Flag) *Buffer {
 	return &Buffer{limit: limit, flag: flag}
 }
 
-// NewBufferOn returns an empty Buffer that writes into the array backing from
-// its start, and holds at most len(backing) bytes. The bytes of the array
-// after those written are not changed, so a text written over a longer one
-// leaves the rest of it in the array, as OpenSpin's buffers do when it makes
-// each object's text in the same one.
-func NewBufferOn(backing []byte) *Buffer {
-	return &Buffer{b: backing[:0], limit: len(backing), flag: new(Flag)}
-}
-
 // Len returns the number of bytes written.
 func (b *Buffer) Len() int { return len(b.b) }
 
@@ -198,21 +189,19 @@ func (b *Buffer) row(row []byte, off int) bool {
 
 // Lines returns the text OpenSpin prints for the buffer: each run of the text
 // up to a CR, as a line ended with a line feed (OpenSpin d1991aa
-// CompileSpin.cpp:524-568). It reads the text as OpenSpin does, as C strings in
-// the buffer's whole array: a run that does not end in a CR before the end of
-// the text goes on into the bytes after it, which are those an earlier use of
-// the array left, up to the next CR or the first byte of 0. A buffer made on an
-// array that earlier texts were written to (NewBufferOn) can have such bytes.
+// CompileSpin.cpp:524-568), the last run too when the text does not end in a
+// CR. It reads the text as OpenSpin does, as a C string, so it ends at the
+// text's first byte of 0.
 func (b *Buffer) Lines() []byte {
 	if b == nil {
 		return nil
 	}
-	whole := b.b[:cap(b.b)]
+	whole := b.b
 	if end := bytes.IndexByte(whole, 0); end >= 0 {
 		whole = whole[:end]
 	}
 	var out []byte
-	for off := 0; off < len(b.b) && off < len(whole); {
+	for off := 0; off < len(whole); {
 		rest := whole[off:]
 		i := bytes.IndexByte(rest, '\r')
 		if i < 0 {

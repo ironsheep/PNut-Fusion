@@ -1,0 +1,103 @@
+Compiling...
+MotorPwm.spin
+Done.
+Program size is 232 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000003 (00000004)   NAME: FORWARD
+TYPE: 53   VALUE: 00000004 (00000004)   NAME: REVERSE
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: UPDATE
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: DUTY
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: PERIOD
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: PPIN
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: DIRM
+TYPE: 47   VALUE: 00000010 (00000000)   NAME: DPIN
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: COG
+TYPE: 4A   VALUE: 00000018 (00000000)   NAME: ENTRY
+TYPE: 4A   VALUE: 00000064 (0000004c)   NAME: LOOP
+TYPE: 4B   VALUE: 0000009C (00000084)   NAME: DIRECTION
+TYPE: 4B   VALUE: 0000009C (00000088)   NAME: DIRECTPIN
+TYPE: 4B   VALUE: 0000009C (0000008c)   NAME: TEMPDIR
+TYPE: 4B   VALUE: 0000009C (00000090)   NAME: CNTACC
+TYPE: 4B   VALUE: 0000009C (00000094)   NAME: _DUTY
+TYPE: 4B   VALUE: 0000009C (00000098)   NAME: _CNTADD
+TYPE: 4B   VALUE: 0000009C (0000009c)   NAME: _PIN
+TYPE: 4B   VALUE: 0000009C (000000a0)   NAME: ADDR
+TYPE: 4B   VALUE: 0000009C (000000a4)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PWMPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIRPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: PULSESPERCYCLE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SUCCESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DUTYPERCENT
+
+Distilled longs: 0
+
+OBJ bytes: 281
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 18 00 D8 00 D8 00 06 00 9C 00 00 00 B6 00 00 00   ................
+0010- C9 00 00 00 CC 00 00 00 CF 00 00 00 20 F0 FF 58   ............ ..X
+0020- 00 F0 FF 54 F0 51 BC A0 08 50 FC 80 28 4E BC 04   ...T.Q...P..(N..
+0030- 27 F0 BF 50 01 52 FC A0 27 52 BC 2C 29 EC BF 68   '..P.R..'R.,)..h
+0040- F0 51 BC A0 10 50 FC 80 28 44 BC 08 22 EC BF 68   .Q...P..(D.."..h
+0050- 01 F4 FF A0 F0 51 BC A0 04 50 FC 80 28 4C BC 08   .....Q...P..(L..
+0060- F1 49 BC A0 26 48 BC 80 26 48 BC F8 F4 47 BC A0   .I..&H..&H...G..
+0070- 22 46 BC 68 F0 51 BC A0 0C 50 FC 80 28 42 BC 08   "F.h.Q...P..(B..
+0080- 21 46 BC 6C 23 E8 BF A0 F0 4B BC 08 F0 53 BC A0   !F.l#....K...S..
+0090- 01 52 FC 80 29 4A BC 08 25 F8 BF A4 13 00 7C 5C   .R..)J..%.....|\
+00A0- 64 49 35 51 50 68 F3 EC 51 35 41 6C 45 01 05 04   dI5QPh..Q5AlE...
+00B0- 34 C7 18 43 28 8A 14 80 61 32 35 48 F3 35 1B 35   4..C(...a25H.5.5
+00C0- 48 3D B6 88 14 35 FA 0A 03 88 14 21 32 35 4D 32   H=...5.....!25M2
+00D0- 50 4D 32 44 64 F4 38 64 F6 41 32 00 23 5F 43 4C   PM2Dd.8d.A2.#_CL
+00E0- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+00F0- 45 51 10 40 4B 4C 00 53 54 41 52 54 03 53 54 4F   EQ.@KL.START.STO
+0100- 50 00 46 4F 52 57 41 52 44 00 52 45 56 45 52 53   P.FORWARD.REVERS
+0110- 45 00 55 50 44 41 54 45 01                        E.UPDATE.
+ 
+     MotorsPwm.spin
+     Tom Doyle
+     20 Feb 2007
+
+     Starts a cog to maintain a PWM signal to the LMD18201 chip
+     The direction control pin on the LMD18201 is controlled by the
+     forward and reverse procedures
+     Speed is controlled by the update procedure
+
+     In normal use it is not necessary to call any of these procedures directly as
+     they are called by the SetMotor.spin object
+
+Object "MotorPwm" Interface:
+
+PUB  start(pwmPin, dirPin, pulsesPerCycle) : success
+PUB  stop
+PUB  forward
+PUB  reverse
+PUB  update(dutyPercent)
+
+Program:  54 Longs
+Variable: 6 Longs
+
+____________________________________________________
+PUB  start(pwmPin, dirPin, pulsesPerCycle) : success
+
+
+_________
+PUB  stop
+
+ set esc PWM pin to off
+   stop cog 
+____________
+PUB  forward
+
+
+____________
+PUB  reverse
+
+
+________________________
+PUB  update(dutyPercent)
+

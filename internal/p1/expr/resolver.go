@@ -345,6 +345,11 @@ func (r *Resolver) readTerm() {
 // constant, and, in a DAT operand, a register, "$" and the address of a DAT
 // symbol. constant is false when it is not one; ok is false when it is one in
 // error.
+//
+// A term of the other kind than the expression's is one error,
+// errtext.FloatInInteger, whichever kind came first, as Parallax's compiler
+// reports it; OpenSpin names the integer kind when a float term comes after
+// an integer one (ledger entry 23).
 func (r *Resolver) constant() (constant, ok bool) {
 	switch r.tok.Type {
 	case symbols.Con:
@@ -358,7 +363,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 
 	case symbols.ConFloat:
 		if r.mode == integer {
-			r.err = errtext.IntegerInFloat
+			r.err = errtext.FloatInInteger
 			return true, false
 		}
 		r.mode = float
@@ -367,7 +372,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 
 	case symbols.Float:
 		if r.mode == integer {
-			r.err = errtext.IntegerInFloat
+			r.err = errtext.FloatInInteger
 			return true, false
 		}
 		r.mode = float
@@ -382,14 +387,15 @@ func (r *Resolver) constant() (constant, ok bool) {
 		}
 		v := r.slot(r.depth - 1)
 		r.depth--
-		r.term = int32(floatBits(float32(v)))
+		r.term = int32(intToFloat(v))
 		return true, true
 
 	case symbols.Round, symbols.Trunc:
 		convert := floatToInt
 		if r.tok.Type == symbols.Round {
-			convert = roundHalfUp
+			convert = roundHalfAway
 		}
+		keyword := r.at
 		if r.mode == float {
 			r.err = errtext.FloatInInteger
 			return true, false
@@ -406,7 +412,16 @@ func (r *Resolver) constant() (constant, ok bool) {
 		}
 		v := r.slot(r.depth - 1)
 		r.depth--
-		r.term = convert(bitsToFloat(v))
+		term, inRange := convert(bitsToFloat(v))
+		if !inRange && !r.undefined {
+			// The value is beyond an int32; the error blames the ROUND or
+			// TRUNC that converts it. A value with an undefined name in it is
+			// not yet known, and is not judged.
+			r.err = errtext.FloatOverflow
+			r.at = keyword
+			return true, false
+		}
+		r.term = term
 		return true, true
 	}
 

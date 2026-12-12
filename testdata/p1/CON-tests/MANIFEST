@@ -25,19 +25,19 @@ case clk_xtal_pll_encodings
 
 case con_ctl
 	file top.spin
-	run top.spin listing quiet
+	run corrects=26 top.spin listing quiet
 
 case con_float_fold
 	file top.spin
-	run top.spin quiet
+	run corrects=49,50,51 top.spin quiet
 
 case con_float_fold_e24
 	file top.spin
-	run no-golden=24 top.spin quiet
+	run no-golden=24 corrects=24 top.spin quiet
 
 case con_float_fold_e28
 	file top.spin
-	run no-golden=28 top.spin quiet
+	run no-golden=28 corrects=28 top.spin quiet
 
 case con_float_limit_arms
 	file top.spin
@@ -49,19 +49,19 @@ case con_forward_enum
 
 case con_int_fold
 	file top.spin
-	run top.spin quiet
+	run corrects=48 top.spin quiet
 
 case con_int_fold_e25
 	file top.spin
-	run no-golden=25 top.spin quiet
+	run no-golden=25 corrects=25 top.spin quiet
 
 case con_int_fold_e26
 	file top.spin
-	run top.spin quiet
+	run corrects=26 top.spin quiet
 
 case con_int_fold_e27
 	file top.spin
-	run no-golden=27 top.spin quiet
+	run no-golden=27 corrects=27 top.spin quiet
 
 case con_int_fold_e40
 	file top.spin
@@ -77,7 +77,7 @@ case dev_block_ok
 
 case div_zero
 	file top.spin
-	run no-golden=25 top.spin listing quiet
+	run no-golden=25 corrects=25 top.spin listing quiet
 
 case dup_same_value_accepted
 	file top.spin
@@ -93,7 +93,7 @@ case float_double_normal
 
 case float_double_normal_e24
 	file top.spin
-	run no-golden=24 top.spin listing quiet
+	run no-golden=24 corrects=24 top.spin listing quiet
 
 case float_forms
 	file top.spin
@@ -102,6 +102,14 @@ case float_forms
 case free_only
 	file top.spin
 	run top.spin quiet
+
+case hash_bucket_hidden
+	file top.spin
+	run corrects=47 top.spin listing
+
+case hash_bucket_hidden_ctl
+	file top.spin
+	run top.spin listing
 
 case hash_collision
 	file top.spin
@@ -121,11 +129,11 @@ case line1col
 
 case numbers_lists
 	file top.spin
-	run top.spin listing
+	run corrects=31 top.spin listing
 
 case numbers_lists_e24
 	file top.spin
-	run no-golden=24 top.spin listing
+	run no-golden=24 corrects=24 top.spin listing
 
 case rotate_ops
 	file top.spin
@@ -133,11 +141,11 @@ case rotate_ops
 
 case rotate_ops_e27
 	file top.spin
-	run no-golden=27 top.spin listing
+	run no-golden=27 corrects=27 top.spin listing
 
 case stack_negative
 	file top.spin
-	run top.spin quiet
+	run corrects=13 top.spin quiet
 
 case sym_256_ok
 	file top.spin

@@ -1,0 +1,743 @@
+Compiling...
+BS2_Functions.spin
+Done.
+Program size is 1848 bytes
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: MSBPRE
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: LSBPRE
+TYPE: 43   VALUE: 00000002 (00000000)   NAME: MSBPOST
+TYPE: 43   VALUE: 00000003 (00000000)   NAME: LSBPOST
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: LSBFIRST
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: MSBFIRST
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: NINV
+TYPE: 43   VALUE: 00000000 (00000000)   NAME: INV
+TYPE: 43   VALUE: 00000190 (00000000)   NAME: CNTMIN
+TYPE: 43   VALUE: 00002580 (00000000)   NAME: DEBUG_BAUD
+TYPE: 43   VALUE: 00000001 (00000000)   NAME: DEBUG_MODE
+TYPE: 53   VALUE: 00000201 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000202 (00000004)   NAME: COUNT
+TYPE: 53   VALUE: 00000103 (00000004)   NAME: DEBUG_CHAR
+TYPE: 53   VALUE: 00000204 (00000004)   NAME: DEBUG_BIN
+TYPE: 53   VALUE: 00000105 (00000004)   NAME: DEBUG_DEC
+TYPE: 53   VALUE: 00000206 (00000004)   NAME: DEBUG_HEX
+TYPE: 53   VALUE: 00000107 (00000004)   NAME: DEBUG_STR
+TYPE: 53   VALUE: 00000208 (00000004)   NAME: DEBUG_IBIN
+TYPE: 53   VALUE: 00000209 (00000004)   NAME: DEBUG_IHEX
+TYPE: 53   VALUE: 0000000A (00000004)   NAME: DEBUGIN_CHAR
+TYPE: 53   VALUE: 0000000B (00000004)   NAME: DEBUGIN_DEC
+TYPE: 53   VALUE: 0000010C (00000004)   NAME: DEBUGIN_STR
+TYPE: 53   VALUE: 0000030D (00000004)   NAME: FREQOUT
+TYPE: 53   VALUE: 0000020E (00000004)   NAME: FREQOUT_SET
+TYPE: 53   VALUE: 0000020F (00000004)   NAME: FREQIN
+TYPE: 53   VALUE: 00000110 (00000004)   NAME: PAUSE
+TYPE: 53   VALUE: 00000111 (00000004)   NAME: PAUSE_US
+TYPE: 53   VALUE: 00000212 (00000004)   NAME: PULSOUT
+TYPE: 53   VALUE: 00000213 (00000004)   NAME: PULSOUT_US
+TYPE: 53   VALUE: 00000214 (00000004)   NAME: PULSIN
+TYPE: 53   VALUE: 00000215 (00000004)   NAME: PULSIN_US
+TYPE: 53   VALUE: 00000216 (00000004)   NAME: PULSIN_CLK
+TYPE: 53   VALUE: 00000317 (00000004)   NAME: PWM
+TYPE: 53   VALUE: 00000318 (00000004)   NAME: PWM_100
+TYPE: 53   VALUE: 00000219 (00000004)   NAME: RCTIME
+TYPE: 53   VALUE: 0000041A (00000004)   NAME: SERIN_CHAR
+TYPE: 53   VALUE: 0000041B (00000004)   NAME: SERIN_DEC
+TYPE: 53   VALUE: 0000051C (00000004)   NAME: SERIN_STR
+TYPE: 53   VALUE: 0000051D (00000004)   NAME: SEROUT_CHAR
+TYPE: 53   VALUE: 0000051E (00000004)   NAME: SEROUT_DEC
+TYPE: 53   VALUE: 0000051F (00000004)   NAME: SEROUT_STR
+TYPE: 53   VALUE: 00000420 (00000004)   NAME: SHIFTIN
+TYPE: 53   VALUE: 00000421 (00000004)   NAME: SHIFTIN_SLV
+TYPE: 53   VALUE: 00000522 (00000004)   NAME: SHIFTOUT
+TYPE: 53   VALUE: 00000523 (00000004)   NAME: SHIFTOUT_SLV
+TYPE: 53   VALUE: 00000324 (00000005)   NAME: UPDATE
+TYPE: 53   VALUE: 00000125 (00000005)   NAME: CALCFRQ
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: S
+TYPE: 47   VALUE: 00000004 (00000000)   NAME: MS
+TYPE: 47   VALUE: 00000008 (00000000)   NAME: US
+TYPE: 47   VALUE: 0000000C (00000000)   NAME: LAST_FREQ
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: DATAIN
+TYPE: 45   VALUE: 00000032 (00000000)   NAME: DEBUG_PIN
+TYPE: 45   VALUE: 00000033 (00000000)   NAME: DEBUGIN_PIN
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DEBUG_RX
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DEBUG_TX
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DIGITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: BYTEVAL
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: FREQUENCY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: FREQUENCY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: FREQUENCY
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLKCYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CLKCYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CLKCYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CLKCYCLES
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CLKSTART
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CLKSTOP
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: TIMEOUT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DUTY
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HTIME
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: LTIME
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: LOOP_DUR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DUTY
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: HTIME
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: LTIME
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: LOOP_DUR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STATE
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: DURATION
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CLKSTART
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: CLKSTOP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: BYTEVAL
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: BR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BYTEIN
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: X
+TYPE: 4E   VALUE: 00000020 (00000000)   NAME: PLACE
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: PTR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CHAR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: X
+TYPE: 4E   VALUE: 0000001C (00000000)   NAME: BR
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: I
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: STRINGPTR
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: BAUD
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: INBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: INBIT
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: BITNUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: DPIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: CPIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: VALUE
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: MODE
+TYPE: 4E   VALUE: 00000014 (00000000)   NAME: BITS
+TYPE: 4E   VALUE: 00000018 (00000000)   NAME: BITNUM
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: FREQ
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: CH
+TYPE: 4E   VALUE: 00000010 (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: FREQ
+
+Distilled longs: 0
+
+OBJ bytes: 2304
+
+_CLKMODE: 00
+_CLKFREQ: 00B71B00
+
+0000- 44 00 28 07 28 07 26 00 98 00 00 00 B3 00 00 00   D.(.(.&.........
+0010- DB 00 00 00 E8 00 00 00 FF 00 00 00 0C 01 00 00   ................
+0020- 34 01 00 00 41 01 00 00 4C 01 00 00 57 01 00 00   4...A...L...W...
+0030- 64 01 00 00 71 01 00 00 7E 01 00 00 8F 01 00 00   d...q...~.......
+0040- 9D 01 00 00 C9 01 04 00 DB 01 04 00 E9 01 04 00   ................
+0050- 0A 02 04 00 28 02 00 00 36 02 0C 00 41 02 00 00   ....(...6...A...
+0060- 97 02 0C 00 F5 02 0C 00 4D 03 08 00 65 03 08 00   ........M...e...
+0070- A5 03 10 00 05 04 04 00 30 04 08 00 6E 04 04 00   ........0...n...
+0080- B8 04 00 00 C9 04 04 00 7C 05 04 00 2B 06 04 00   ........|...+...
+0090- 88 06 04 00 DF 06 04 00 0D 07 00 00 68 89 42 64   ............h.Bd
+00A0- 89 43 35 C0 41 35 C0 39 03 E8 F6 45 35 C0 3A 0F   .C5.A5.9...E5.:.
+00B0- 42 40 F6 49 35 4D 32 64 3D D6 18 35 3F B8 38 0A   B@.I5M2d=..5?.8.
+00C0- 38 1A E3 36 38 17 E3 EA 35 38 09 E3 EA 64 EA 3F   8..68...58...d.?
+00D0- B8 36 3F BA 35 3F BC 01 68 05 10 3F 9C 61 32 01   .6?.5?..h..?.a2.
+00E0- 88 42 64 39 25 80 36 37 02 05 1D 32 37 04 68 ED   .Bd9%.67...27.h.
+00F0- 66 43 68 08 0D 01 36 66 C1 36 E8 38 30 EC 05 03   fCh...6f.6.80...
+0100- 09 73 32 01 88 42 64 39 25 80 36 37 02 05 1E 32   .s2..Bd9%.67...2
+0110- 37 02 68 ED 37 00 E3 66 43 68 08 1B 01 35 39 01   7.h.7..fCh...59.
+0120- 2F 37 01 66 C1 37 23 E8 38 30 38 39 12 38 41 38   /7.f.7#.8089.8A8
+0130- 46 12 0F 05 03 09 65 32 01 88 42 64 39 25 80 36   F.....e2..Bd9%.6
+0140- 37 02 05 1F 32 01 38 25 05 03 01 64 68 05 04 32   7...2.8%...dh..2
+0150- 01 38 24 05 03 01 64 68 05 06 32 00 88 43 39 25   .8$...dh..2..C9%
+0160- 80 36 37 02 05 1A 61 32 00 88 43 39 25 80 36 37   .67...a2..C9%.67
+0170- 02 05 1B 61 32 01 88 43 64 39 25 80 36 37 02 05   ...a2..Cd9%.67..
+0180- 1C 32 01 64 6C 35 05 24 01 68 05 10 01 64 35 35   .2.dl5.$.h...d55
+0190- 05 24 32 68 4C FB 0A 08 01 64 68 35 05 24 68 4D   .$2hL....dh5.$hM
+01A0- 32 64 3D D6 18 35 3F B8 38 0A 38 1A E3 36 38 17   2d=..5?.8.8..68.
+01B0- E3 EA 35 38 09 E3 EA 64 EA 3F B8 39 03 E8 3F BA   ..58...d.?.9..?.
+01C0- 35 3F BC 01 68 05 10 3F 9C 68 F6 61 32 64 44 F4   5?..h..?.h.a2dD.
+01D0- 39 08 FC ED 39 01 90 E4 69 68 3F 91 EC 23 32 64   9...9...ih?..#2d
+01E0- 48 F4 39 01 90 E4 69 68 3F 91 EC 23 32 68 48 F4   H.9...ih?..#2hH.
+01F0- 37 00 F4 39 04 E2 ED 39 01 90 E4 6D 64 3D D6 1C   7..9...9...md=..
+0200- 64 3D D4 47 6C 3F 91 EC 23 64 3D D4 47 32 68 48   d=.Gl?..#d=.G2hH
+0210- F4 39 04 1A ED 39 01 90 E4 6D 64 3D D6 1C 64 3D   .9...9...md=..d=
+0220- D4 47 6C 3F 91 EC 23 64 3D D4 47 32 00 64 68 05   .Gl?..#d=.G2.dh.
+0230- 16 48 F6 37 00 F6 36 EC 61 32 00 64 68 05 16 48   .H.7..6.a2.dh..H
+0240- F6 36 EC 61 32 64 3D D6 18 35 3F B8 68 36 FC 0A   .6.a2d=..5?.h6..
+0250- 15 38 1A 38 1A E3 36 38 17 E3 EA 35 38 09 E3 EA   .8.8..68...58...
+0260- 64 EA 3F B8 04 13 38 15 38 1A E3 36 38 17 E3 EA   d.?...8.8..68...
+0270- 35 38 09 E3 EA 64 EA 3F B8 36 3F BA 68 64 E3 64   58...d.?.6?.hd.d
+0280- F3 35 1F 35 3F BC 68 64 E3 64 F3 35 1B 68 64 E3   .5.5?.hd.d.5.hd.
+0290- 64 F3 35 1F 3F 9C 61 35 3F B8 32 48 38 0A F4 68   d.5.?.a5?.2H8..h
+02A0- F4 39 01 90 E4 71 48 38 0A F4 37 27 68 ED F4 39   .9...qH8..7'h..9
+02B0- 01 90 E4 75 64 3D D6 1C 68 36 F9 0A 0A 35 64 3D   ...ud=..h6...5d=
+02C0- B4 01 6C 05 10 04 31 68 38 FE FA 0A 0A 36 64 3D   ..l...1h8....6d=
+02D0- B4 01 6C 05 10 04 21 35 64 3D B4 6C 38 64 F4 37   ..l...!5d=.l8d.7
+02E0- 27 F6 08 14 64 3D D4 47 70 3F 91 EC 23 64 3D D4   '...d=.Gp?..#d=.
+02F0- 47 74 3F 91 EC 23 09 6C 32 48 38 0A F4 68 F4 39   Gt?..#.l2H8..h.9
+0300- 01 90 E4 71 48 38 0A F4 38 64 68 ED F4 39 01 90   ...qH8..8dh..9..
+0310- E4 75 64 3D D6 1C 68 36 FC 0A 0A 35 64 3D B4 01   .ud=..h6...5d=..
+0320- 6C 05 10 04 2B 68 38 63 FA 0A 0A 36 64 3D B4 01   l...+h8c...6d=..
+0330- 6C 05 10 04 1B 35 64 3D B4 6C 08 14 64 3D D4 47   l....5d=.l..d=.G
+0340- 70 3F 91 EC 23 64 3D D4 47 74 3F 91 EC 23 09 6C   p?..#d=.Gt?..#.l
+0350- 32 64 3D D6 18 3F 91 6D 68 64 E3 64 F3 35 1F 3F   2d=..?.mhd.d.5.?
+0360- 91 71 70 6C ED 48 F6 61 32 3A 0F 42 40 68 F6 79   .qpl.H.a2:.B@h.y
+0370- 64 3D D6 18 6C 64 E3 64 F3 35 1B 6C 64 E3 64 F3   d=..ld.d.5.ld.d.
+0380- 35 1F 01 78 38 64 F4 38 5A F6 05 11 64 3D 92 61   5..x8d.8Z...d=.a
+0390- 36 75 01 78 38 46 ED 05 11 60 64 3D 92 74 E3 EA   6u.x8F...`d=.t..
+03A0- 61 36 70 36 ED 76 02 6A 32 36 CD 20 34 79 78 98   a6p6.v.j26. 4yx.
+03B0- 10 38 0D FB 0A 0E 7A 2E 00 64 68 6C 70 05 1A 78   .8....z..dhlp..x
+03C0- 99 10 04 6A 78 36 ED 7D 60 7C 98 10 38 30 ED CC   ...jx6.}`|..80..
+03D0- 20 F4 EC 61 CC 20 38 0A F4 CD 20 78 36 ED 36 7E    ..a. 8... x6.6~
+03E0- 02 66 35 98 10 38 2D FC 0A 06 60 34 F4 61 04 18   .f5..8-...`4.a..
+03F0- 35 98 10 38 2B FC 0A 04 60 61 04 0C 60 35 98 10   5..8+...`a..`5..
+0400- 38 30 ED CC 20 F4 EC 61 32 64 3D D6 18 8B 10 36   80.. ..a2d=....6
+0410- 38 31 18 78 98 10 38 0D FB 0A 0E 7A 2E 00 64 6C   81.x..8....z..dl
+0420- 70 74 05 1A 78 99 10 04 6A 35 78 99 10 68 8B 10   pt..x...j5x..h..
+0430- 38 32 1C 32 3A 0F 42 40 6C F6 7D 36 74 E3 68 EC   82.2:.B@l.}6t.h.
+0440- 37 00 E3 69 64 3D D6 1C 70 35 FC 0A 03 68 E7 69   7..id=..p5...h.i
+0450- 01 7C 37 00 F4 05 11 36 79 68 36 E2 69 68 64 3D   .|7....6yh6.ihd=
+0460- B4 01 7C 38 41 ED 05 11 36 74 37 00 EC 7A 02 69   ..|8A...6t7..z.i
+0470- 32 32 68 35 F9 0A 0B 6A 46 01 64 38 2D 6C 70 74   22h5...jF.d8-lpt
+0480- 05 1D 3B 3B 9A CA 00 79 38 0A 08 2F 68 78 FE 0A   ..;;...y8../hx..
+0490- 14 01 64 68 78 F6 38 30 EC 6C 70 74 05 1D 78 6A   ..dhx.80.lpt..xj
+04A0- 57 62 1C 04 10 60 78 36 FC F2 0A 09 01 64 38 30   Wb...`x6.....d80
+04B0- 6C 70 74 05 1D 38 0A 7A 56 09 51 32 68 16 08 0C   lpt..8.zV.Q2h...
+04C0- 01 64 6A AE 80 6C 70 74 05 1D 09 74 32 64 3D D6   .dj..lpt...t2d=.
+04D0- 18 68 3D D6 1C 35 68 3D B4 6C 35 FC 0A 23 35 61   .h=..5h=.l5..#5a
+04E0- 70 08 1B 64 3D 92 75 60 36 E3 74 EC 61 68 3D D4   p..d=.u`6.t.ah=.
+04F0- 47 68 3D D4 47 39 03 E8 3F 91 EC 23 09 65 04 80   Gh=.G9..?..#.e..
+0500- 7E 6C 37 00 FC 0A 23 35 61 70 08 1B 68 3D D4 47   ~l7...#5ap..h=.G
+0510- 68 3D D4 47 64 3D 92 75 60 36 E3 74 EC 61 39 03   h=.Gd=.u`6.t.a9.
+0520- E8 3F 91 EC 23 09 65 04 80 55 6C 37 21 FC 0A 26   .?..#.e..Ul7!..&
+0530- 35 61 70 08 1F 68 3D D4 47 68 3D D4 47 64 3D 92   5ap..h=.Gh=.Gd=.
+0540- 75 74 70 36 ED E3 60 36 E2 EC 61 39 03 E8 3F 91   utp6..`6..a9..?.
+0550- EC 23 09 61 04 29 6C 36 FC 0A 24 35 61 70 08 1F   .#.a.)l6..$5ap..
+0560- 64 3D 92 75 60 36 E2 74 70 36 ED E3 EC 61 68 3D   d=.u`6.tp6...ah=
+0570- D4 47 68 3D D4 47 39 03 E8 3F 91 EC 23 09 61 32   .Gh=.G9..?..#.a2
+0580- 64 3D D6 18 68 3D D6 18 35 68 3D B4 6C 35 FC 0A   d=..h=..5h=.l5..
+0590- 22 35 61 70 08 1A 64 3D 92 75 60 36 E3 74 EC 61   "5ap..d=.u`6.t.a
+05A0- 36 68 E3 68 F3 35 1B 36 68 E3 68 F3 35 1F 09 66   6h.h.5.6h.h.5..f
+05B0- 04 80 7B 6C 37 00 FC 0A 22 35 61 70 08 1A 36 68   ..{l7..."5ap..6h
+05C0- E3 68 F3 35 1B 36 68 E3 68 F3 35 1F 64 3D 92 75   .h.5.6h.h.5.d=.u
+05D0- 60 36 E3 74 EC 61 09 66 04 80 53 6C 37 21 FC 0A   `6.t.a.f..Sl7!..
+05E0- 25 35 61 70 08 1E 36 68 E3 68 F3 35 1B 36 68 E3   %5ap..6h.h.5.6h.
+05F0- 68 F3 35 1F 64 3D 92 75 74 70 36 ED E3 60 36 E2   h.5.d=.utp6..`6.
+0600- EC 61 09 62 04 28 6C 36 FC 0A 23 35 61 70 08 1E   .a.b.(l6..#5ap..
+0610- 64 3D 92 75 60 36 E2 74 70 36 ED E3 EC 61 36 68   d=.u`6.tp6...a6h
+0620- E3 68 F3 35 1B 36 68 E3 68 F3 35 1F 09 62 32 35   .h.5.6h.h.5..b25
+0630- 64 3D B4 64 3D D6 1C 35 68 3D B4 68 3D D6 1C 70   d=.d=..5h=.h=..p
+0640- 35 FC 0A 1E 74 08 19 6C 64 3D B4 6C 36 E2 6D 68   5...t..ld=.l6.mh
+0650- 3D D4 47 68 3D D4 47 39 03 E8 3F 91 EC 23 09 67   =.Gh=.G9..?..#.g
+0660- 04 25 70 36 FC 0A 20 74 08 1D 6C 74 36 ED E2 64   .%p6.. t..lt6..d
+0670- 3D B4 6C 36 E3 6D 68 3D D4 47 68 3D D4 47 39 03   =.l6.mh=.Gh=.G9.
+0680- E8 3F 91 EC 23 09 63 64 3D D4 18 32 35 64 3D B4   .?..#.cd=..25d=.
+0690- 64 3D D6 1C 68 3D D6 18 70 35 FC 0A 1D 74 08 18   d=..h=..p5...t..
+06A0- 6C 64 3D B4 6C 36 E2 6D 36 68 E3 68 F3 35 1B 36   ld=.l6.m6h.h.5.6
+06B0- 68 E3 68 F3 35 1F 09 68 04 24 70 36 FC 0A 1F 74   h.h.5..h.$p6...t
+06C0- 08 1C 6C 74 36 ED E2 64 3D B4 6C 36 E3 6D 36 68   ..lt6..d=.l6.m6h
+06D0- E3 68 F3 35 1B 36 68 E3 68 F3 35 1F 09 64 35 64   .h.5.6h.h.5..d5d
+06E0- 3D B4 32 68 35 FC 0A 0C 35 64 F3 35 1B 35 3F B8   =.2h5...5d.5.5?.
+06F0- 64 3D D6 18 64 71 37 01 38 1A E3 72 4C 70 3F B8   d=..dq7.8..rLp?.
+0700- 00 68 05 25 3F BA 35 3F BC 64 3D D6 1C 3F 91 61   .h.%?.5?.d=..?.a
+0710- 32 38 21 08 14 36 62 43 64 35 C0 FE 0A 06 35 C0   28!..6bCd5....5.
+0720- 66 4D 62 2E 36 66 43 09 6C 32 00 00 8C 4D 53 42   fMb.6fC.l2...MSB
+0730- 50 52 45 10 00 00 00 00 4C 53 42 50 52 45 10 01   PRE.....LSBPRE..
+0740- 00 00 00 4D 53 42 50 4F 53 54 10 02 00 00 00 4C   ...MSBPOST.....L
+0750- 53 42 50 4F 53 54 10 03 00 00 00 4C 53 42 46 49   SBPOST.....LSBFI
+0760- 52 53 54 10 00 00 00 00 4D 53 42 46 49 52 53 54   RST.....MSBFIRST
+0770- 10 01 00 00 00 4E 49 4E 56 10 01 00 00 00 49 4E   .....NINV.....IN
+0780- 56 10 00 00 00 00 43 4E 54 4D 49 4E 10 90 01 00   V.....CNTMIN....
+0790- 00 44 45 42 55 47 5F 42 41 55 44 10 80 25 00 00   .DEBUG_BAUD..%..
+07A0- 44 45 42 55 47 5F 4D 4F 44 45 10 01 00 00 00 53   DEBUG_MODE.....S
+07B0- 54 41 52 54 02 43 4F 55 4E 54 02 44 45 42 55 47   TART.COUNT.DEBUG
+07C0- 5F 43 48 41 52 01 44 45 42 55 47 5F 42 49 4E 02   _CHAR.DEBUG_BIN.
+07D0- 44 45 42 55 47 5F 44 45 43 01 44 45 42 55 47 5F   DEBUG_DEC.DEBUG_
+07E0- 48 45 58 02 44 45 42 55 47 5F 53 54 52 01 44 45   HEX.DEBUG_STR.DE
+07F0- 42 55 47 5F 49 42 49 4E 02 44 45 42 55 47 5F 49   BUG_IBIN.DEBUG_I
+0800- 48 45 58 02 44 45 42 55 47 49 4E 5F 43 48 41 52   HEX.DEBUGIN_CHAR
+0810- 00 44 45 42 55 47 49 4E 5F 44 45 43 00 44 45 42   .DEBUGIN_DEC.DEB
+0820- 55 47 49 4E 5F 53 54 52 01 46 52 45 51 4F 55 54   UGIN_STR.FREQOUT
+0830- 03 46 52 45 51 4F 55 54 5F 53 45 54 02 46 52 45   .FREQOUT_SET.FRE
+0840- 51 49 4E 02 50 41 55 53 45 01 50 41 55 53 45 5F   QIN.PAUSE.PAUSE_
+0850- 55 53 01 50 55 4C 53 4F 55 54 02 50 55 4C 53 4F   US.PULSOUT.PULSO
+0860- 55 54 5F 55 53 02 50 55 4C 53 49 4E 02 50 55 4C   UT_US.PULSIN.PUL
+0870- 53 49 4E 5F 55 53 02 50 55 4C 53 49 4E 5F 43 4C   SIN_US.PULSIN_CL
+0880- 4B 02 50 57 4D 03 50 57 4D 5F 31 30 30 03 52 43   K.PWM.PWM_100.RC
+0890- 54 49 4D 45 02 53 45 52 49 4E 5F 43 48 41 52 04   TIME.SERIN_CHAR.
+08A0- 53 45 52 49 4E 5F 44 45 43 04 53 45 52 49 4E 5F   SERIN_DEC.SERIN_
+08B0- 53 54 52 05 53 45 52 4F 55 54 5F 43 48 41 52 05   STR.SEROUT_CHAR.
+08C0- 53 45 52 4F 55 54 5F 44 45 43 05 53 45 52 4F 55   SEROUT_DEC.SEROU
+08D0- 54 5F 53 54 52 05 53 48 49 46 54 49 4E 04 53 48   T_STR.SHIFTIN.SH
+08E0- 49 46 54 49 4E 5F 53 4C 56 04 53 48 49 46 54 4F   IFTIN_SLV.SHIFTO
+08F0- 55 54 05 53 48 49 46 54 4F 55 54 5F 53 4C 56 05   UT.SHIFTOUT_SLV.
+  ________________________________________________________________________
+  *************************************************
+  *        BS2 Function Library Object            *
+  *  Functional Equivalents of many BS2 Commands  *
+  *                Version 1.1.0                  *
+  *                  3/30/06                      *
+  *         Primary Author: Martin Hebel          *
+  *       Electronic Systems Technologies         *
+  *   Southern Illinois University Carbondale     *
+  *            www.siu.edu/~isat/est              *
+  *                                               *
+  * Questions? Please post on the Propeller forum *
+  *       http://forums.parallax.com/forums/      *
+  *************************************************
+  *     --- Distribute Freely Unmodified ---      *
+  *************************************************
+
+    To use include in code:
+  ------------------------------------------------
+  CON
+    _clkmode = xtal1 + pll16x
+    _xinfreq = 5_000_000
+                     
+  VAR
+    Long stack1[50]                  ' Stack for 2nd BS2 Cog
+
+  OBJ
+
+    BS2 : "BS2_Functions"          ' Create BS2 Object
+
+  PUB Start | x
+      BS2.start (31,30)               ' Initialize BS2 Object, Rx and Tx pins for DEBUG
+      cognew(Read,@Stack1)            ' Start a cog to interact with 1st
+  ------------------------------------------------
+
+    Use Functions as:
+       BS2.FREQOUT(pin,duration,frequency)
+       or
+       MyVariable = BS2.PULSIN(pin,state)
+    
+  ________________________________________________________________________
+
+  Note: SHIFTIN/OUT, DEBUG/IN and SERIN/OUT are only recommended at 80MHz
+        Maximum Baud Rate is 9600.
+        For more options, use the"FullDuplexSerial" Library.
+
+Revision History:
+3/14/06 - Initial release
+3/30/06 - Modified RCTime function due to math errors with large values
+        - Made modifications to documentation notes for varios functions
+
+
+Object "BS2_Functions" Interface:
+
+PUB  Start(Debug_rx, Debug_tx)
+PUB  COUNT(Pin, Duration) : Value
+PUB  DEBUG_CHAR(Char)
+PUB  DEBUG_BIN(value, Digits)
+PUB  DEBUG_DEC(Value)
+PUB  DEBUG_HEX(value, digits)
+PUB  DEBUG_STR(stringPtr)
+PUB  DEBUG_IBIN(value, digits)
+PUB  DEBUG_IHEX(Value, Digits)
+PUB  DEBUGIN_CHAR : ByteVal
+PUB  DEBUGIN_DEC : Value
+PUB  DEBUGIN_STR(stringptr)
+PUB  FREQOUT(Pin, Duration, Frequency)
+PUB  FREQOUT_SET(Pin, Frequency)
+PUB  FREQIN(pin, duration) : Frequency
+PUB  PAUSE(Duration)
+PUB  PAUSE_uS(Duration)
+PUB  PULSOUT(Pin, Duration)
+PUB  PULSOUT_uS(Pin, Duration)
+PUB  PULSIN(Pin, State) : Duration
+PUB  PULSIN_uS(Pin, State) : Duration
+PUB  PULSIN_Clk(Pin, State) : Duration
+PUB  PWM(Pin, Duty, Duration)
+PUB  PWM_100(Pin, Duty, Duration)
+PUB  RCTIME(Pin, State) : Duration
+PUB  SERIN_CHAR(pin, Baud, Mode, Bits) : ByteVal
+PUB  SERIN_DEC(Pin, Baud, Mode, Bits) : value
+PUB  SERIN_STR(Pin, stringptr, Baud, Mode, Bits)
+PUB  SEROUT_CHAR(Pin, char, Baud, Mode, Bits )
+PUB  SEROUT_DEC(Pin, Value, Baud, Mode, Bits)
+PUB  SEROUT_STR(Pin, stringptr, Baud, Mode, bits)
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits) : Value
+PUB  SHIFTIN_SLV(Dpin, Cpin, Mode, Bits) : Value
+PUB  SHIFTOUT(Dpin, Cpin, Value, Mode, Bits)
+PUB  SHIFTOUT_SLV(Dpin, Cpin, Value, Mode, Bits)
+
+Program:  458 Longs
+Variable: 17 Longs
+
+______________________________
+PUB  Start(Debug_rx, Debug_tx)
+
+ Initialize variables and pins for DEBUGIN and DEBUG, typically:
+   BS2.Start(31,30)
+
+_________________________________
+PUB  COUNT(Pin, Duration) : Value
+
+  Counts rising-edge pulses on Pin for Duration in mS
+  Maximum count is around 30MHz
+  Example Code:
+    x := BS2.count(5,100)                ' Measure count for 100 mSec
+    BS2.Debug_Dec(x)                     ' DEBUG value
+    BS2.Debug_Char(13)                   ' CR
+
+_____________________
+PUB  DEBUG_CHAR(Char)
+
+ 
+  Sends chracter (byte) data at 9600 Baud to DEBUG TX pin.
+    BS2.Debug_Char(13)  ' CR
+    BS2.Debug_Char(65)  ' Letter A
+    BS2.Debug_Char("A") ' Letter A 
+ 
+_____________________________
+PUB  DEBUG_BIN(value, Digits)
+
+  Sends value as binary value without %, for up to 32 Digits
+    BS2.DEBUG_BIN(x,16)
+      Code adapted from "FullDuplexSerial"
+
+_____________________
+PUB  DEBUG_DEC(Value)
+
+  Sends value as decimal value.
+    BS2.DEBUG_DEC(x)     
+
+_____________________________
+PUB  DEBUG_HEX(value, digits)
+
+  Sends value as binary value without $ for number of digits defined
+    BS2.DEBUG_HEX(x,4)
+      Code adapted from "FullDuplexSerial"
+
+_________________________
+PUB  DEBUG_STR(stringPtr)
+
+  Sends a string for DEBUGing
+    BS2.Debug_Str(string("Spin-Up World!",13))
+    BS2.Debug_Str(@myStr)
+
+
+______________________________
+PUB  DEBUG_IBIN(value, digits)
+
+  Sends value as binary value with %, for up to 32 Digits
+    BS2.DEBUG_IBIN(x,16)
+
+______________________________
+PUB  DEBUG_IHEX(Value, Digits)
+
+  Sends value as binary value without $ for number of digits defined
+    BS2.Debug_IHEX(x,4)
+
+___________________________
+PUB  DEBUGIN_CHAR : ByteVal
+
+  Accepts a single serial character (byte) on DEBUGIN_Pin at 9600 Baud
+  Will cause cog-lockup while waiting without a cog-watchdog (see example)
+    x := BS2.DEBUGIN_Char
+    BS2.DEBUG_Char(x)
+
+________________________
+PUB  DEBUGIN_DEC : Value
+
+  Accepts a decimal value on DEBUGIN_Pin at 9600 Baud, up through a CR
+  Will cause cog-lockup while waiting without a cog-watchdog (see example)
+  Values may be +/-, no error checking for garbage.
+    x := BS2.DEBUGIN_Dec
+    BS2.DEBUG_Dec(x)
+
+___________________________
+PUB  DEBUGIN_STR(stringptr)
+
+  Accepts a character string on DEBUGIN_Pin at 9600 Baud, up through a CR
+  Maximum is 49 character, such as "abc, 123, you and me!" 
+  Will cause cog-lockup while waiting without a cog-watchdog (see example)
+  NOTE: There is NO buffer overflow protection!
+  
+VAR
+    Byte myString[50]  
+
+    Repeat
+        BS2.DebugIn_Str(@myString)   ' Accept string passing pointer for variable
+        BS2.Debug_Str(@myString)     ' display string at pointer
+        BS2.Debug_Char(13)           ' CR
+        BS2.Debug_Char(myString[5])  ' show 5th character
+
+
+______________________________________
+PUB  FREQOUT(Pin, Duration, Frequency)
+
+  Plays frequency defines on pin for duration in mS, does NOT support dual frequencies.
+    BS2.Freqout(5,500,2500)    ' Produces 2500Hz on Pin 5 for 500 mSec
+
+________________________________
+PUB  FREQOUT_SET(Pin, Frequency)
+
+   Plays frequency defined on pin INDEFINATELY does NOT support dual frequencies.
+   Use Frequency of 0 to stop.
+     BS2.FREQOUT_Set(5, 2500)  ' Produces 2500Hz on Pin 5 forever
+     BS2.FREQOUT_Set(5,0)      ' Turns off frequency     
+
+______________________________________
+PUB  FREQIN(pin, duration) : Frequency
+
+  Measure frequency on pin defined for duration defined.
+  Positive edge triggered
+    x:= BS2.FreqIn(5)
+
+____________________
+PUB  PAUSE(Duration)
+
+   Causes a pause for the duration in mS
+   Smallest value is 2 at clkfreq = 5Mhz, higher frequencies may use 1
+   Largest value is around 50 seconds at 80Mhz.
+     BS2.Pause(1000)   ' 1 second pause
+
+_______________________
+PUB  PAUSE_uS(Duration)
+
+   Causes a pause for the duration in uS
+   Smallest value is 20 at clkfreq = 80Mhz
+   Largest value is around 50 seconds at 80Mhz.
+     BS2.Pause_uS(1000)   ' 1 mS pause
+
+___________________________
+PUB  PULSOUT(Pin, Duration)
+
+   Produces an opposite pulse on the pin for the duration in 2uS increments
+   Smallest value is 10 at clkfreq = 80Mhz
+   Largest value is around 50 seconds at 80Mhz.
+     BS2.Pulsout(500)   ' 1 mS pulse
+
+______________________________
+PUB  PULSOUT_uS(Pin, Duration)
+
+   Produces an opposite pulse on the pin for the duration in 1uS increments
+   Smallest value is 10 at clkfreq = 80Mhz
+   Largest value is around 50 seconds at 80Mhz.
+     BS2.Pulsout_uS(500)   ' 0.5 mS pulse
+
+__________________________________
+PUB  PULSIN(Pin, State) : Duration
+
+  Reads duration of Pulse on pin defined for state, returns duration in 2uS resolution
+  Shortest measureable pulse is around 20uS
+  Note: Absence of pulse can cause cog lockup if watchdog is not used - See distributed example
+    x := BS2.Pulsin(5,1)
+    BS2.Debug_Dec(x)
+
+_____________________________________
+PUB  PULSIN_uS(Pin, State) : Duration
+
+  Reads duration of Pulse on pin defined for state, returns duration in 1uS resolution
+  Note: Absence of pulse can cause cog lockup if watchdog is not used - See distributed example
+    x := BS2.Pulsin_uS(5,1)
+    BS2.Debug_Dec(x)
+
+______________________________________
+PUB  PULSIN_Clk(Pin, State) : Duration
+
+  Reads duration of Pulse on pin defined for state, returns duration in 1/clkFreq increments - 12.5nS at 80MHz
+  Note: Absence of pulse can cause cog lockup if watchdog is not used - See distributed example
+    x := BS2.Pulsin_Clk(5,1)
+    BS2.Debug_Dec(x)
+
+_____________________________
+PUB  PWM(Pin, Duty, Duration)
+
+   Produces 400hz PWM on pin at 0-255 for duration in mS
+   allowable range 2 - 252 at 80MHz clock freq, is 3-252 at 20MHz, 12-242 at 1Mhz
+     BS2.PWM(5,128,1000)
+
+_________________________________
+PUB  PWM_100(Pin, Duty, Duration)
+
+  Produces 1Khz PWM on pin at 0-100% for duration in mS
+    BS2.PWM_100(5,128,1000)
+
+__________________________________
+PUB  RCTIME(Pin, State) : Duration
+
+   Reads RCTime on Pin starting at State, returns discharge time, returns in 1uS units
+     dira[5]~~                 ' Set as output
+     outa[5]:=1                ' Set high
+     BS2.Pause(10)             ' Allow to charge
+     x := RCTime(5,1)          ' Measure RCTime
+     BS2.DEBUG_DEC(x)          ' Display
+
+________________________________________________
+PUB  SERIN_CHAR(pin, Baud, Mode, Bits) : ByteVal
+
+  Accepts asynchronous character (byte) on defined pin, at Baud, in Mode for #bits
+  Mode: 0 = Inverted - Normally low        Constant: BS2#Inv
+        1 = Non-Inverted - Normally High   Constant: BS2#NInv
+    BS2.SERIN_Char(5,DEBUG_Baud,BS2#NInv,8)
+    BS2.Debug_Char(x)
+    BS2.Debug_DEC(x)
+
+_____________________________________________
+PUB  SERIN_DEC(Pin, Baud, Mode, Bits) : value
+
+  Accepts asynchronous decimal value (-1234) on defined pin, at Baud, in Mode for #bits/character
+  Does not check for garbage (123A!5)
+  Mode: 0 = Inverted - Normally low        Constant: BS2#Inv
+        1 = Non-Inverted - Normally High   Constant: BS2#NInv
+    x := SERIN_Char(5,DEBUG_Baud,1,8)
+    BS2.Debug_Char(x)
+    BS2.Debug_DEC(x)
+
+________________________________________________
+PUB  SERIN_STR(Pin, stringptr, Baud, Mode, Bits)
+
+  Accepts a character string on defnined Pin at Baud for bits/char, up through a CR (13)
+  Maximum is 49 character, such as "abc, 123, you and me!" 
+  Will cause cog-lockup while waiting without a cog-watchdog (see distributed example)
+  NOTE: There is NO buffer overflow protection.
+  
+VAR
+    Byte myString[50]  
+
+    Repeat
+        BS2.Serin_Str(5,@myString,9600,1,8)   ' Accept string passing pointer for variable
+        BS2.Debug_Str(@myString)              ' display string at pointer
+        BS2.Debug_Char(13)                    ' CR
+        BS2.Debug_Char(myString[5])           ' show 6th character
+
+______________________________________________
+PUB  SEROUT_CHAR(Pin, char, Baud, Mode, Bits )
+
+  Send asynchronous character (byte) on defined pin, at Baud, in Mode for #bits
+  Mode: 0 = Inverted - Normally low        Constant: BS2#Inv
+        1 = Non-Inverted - Normally High   Constant: BS2#NInv
+    BS2.Serout_Char(5,"A",9600,BS2#NInv,8)
+
+_____________________________________________
+PUB  SEROUT_DEC(Pin, Value, Baud, Mode, Bits)
+
+  Send asynchronous decimal value (-1234) on defined pin, at Baud, in Mode for #bits/Char
+  Mode: 0 = Inverted - Normally low        Constant: BS2#Inv
+        1 = Non-Inverted - Normally High   Constant: BS2#NInv
+    BS2.SEROUT_dec(5,-1234,9600,1,8)   ' Tx -1234
+    BS2.SEROUT_Char(5,13,9600,1,8)     ' CR to end
+ Print a decimal number
+
+_________________________________________________
+PUB  SEROUT_STR(Pin, stringptr, Baud, Mode, bits)
+
+  Sends a string for serout
+    BS2.Serout_Str(5,string("Spin-Up World!",13),9600,1,8)
+    BS2.Serout_Str(5,@myStr,9600,1,8)
+      Code adapted from "FullDuplexSerial"
+
+____________________________________________
+PUB  SHIFTIN(Dpin, Cpin, Mode, Bits) : Value
+
+   Shift data in, master clock, for mode use BS2#MSBPRE, #MSBPOST, #LSBPRE, #LSBPOST
+   Clock rate is ~16Kbps.  Use at 80MHz only is recommended.
+     X := BS2.SHIFTIN(5,6,BS2#MSBPOST,8)
+
+________________________________________________
+PUB  SHIFTIN_SLV(Dpin, Cpin, Mode, Bits) : Value
+
+  Shift data in, SLAVE clock (other device clocks),
+  For mode use BS2#MSBPRE, #MSBPOST, #LSBPRE, #LSBPOST
+  Clock rate above 16Kbps is not recommended.  Use at 80MHz only is recommended.
+  Can cause cog lockup awaiting clock pulses.
+    X := BS2.SHIFTIN_SLV(5,6,BS2#MSBPOST,8)
+    BS2.DEBUG_DEC(x)   
+
+____________________________________________
+PUB  SHIFTOUT(Dpin, Cpin, Value, Mode, Bits)
+
+   Shift data out, master clock, for mode use ObjName#LSBFIRST, #MSBFIRST
+   Clock rate is ~16Kbps.  Use at 80MHz only is recommended.
+     BS2.SHIFTOUT(5,6,"B",BS2#LSBFIRST,8)
+
+________________________________________________
+PUB  SHIFTOUT_SLV(Dpin, Cpin, Value, Mode, Bits)
+
+  Shift data out, SLAVE clock (other device clocks).
+  For mode use ObjName#LSBFIRST, #MSBFIRST
+    Clock rates above 16Kbps is not recommended.  Use at 80MHz only is recommended.
+updates either the A or B counter modules.
+
+  Parameters:
+    pin  - I/O pin to transmit the square wave
+    freq - The frequency in Hz
+    ch   - 0 for counter module A, or 1 for counter module B
+  Returns:
+    The value of cnt at the start of the signal
+    Adapted from Code by Andy Lindsay

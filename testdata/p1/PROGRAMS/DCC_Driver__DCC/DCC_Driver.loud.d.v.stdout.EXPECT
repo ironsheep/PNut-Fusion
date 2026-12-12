@@ -1,0 +1,82 @@
+Compiling...
+DCC_Driver.spin
+Done.
+Program size is 360 bytes
+TYPE: 43   VALUE: 00000408 (00000000)   NAME: _CLKMODE
+TYPE: 43   VALUE: 004C4B40 (00000000)   NAME: _XINFREQ
+TYPE: 43   VALUE: 00001220 (00000000)   NAME: ONEBIT
+TYPE: 43   VALUE: 00001F40 (00000000)   NAME: ZEROBIT
+TYPE: 53   VALUE: 00000301 (00000004)   NAME: START
+TYPE: 53   VALUE: 00000002 (00000004)   NAME: STOP
+TYPE: 53   VALUE: 00000303 (00000005)   NAME: DCCPACKET
+TYPE: 47   VALUE: 00000000 (00000000)   NAME: STACK
+TYPE: 45   VALUE: 00000000 (00000000)   NAME: BUFFER2
+TYPE: 45   VALUE: 0000000A (00000000)   NAME: COG
+TYPE: 47   VALUE: 00000078 (00000000)   NAME: TIME
+TYPE: 47   VALUE: 0000007C (00000000)   NAME: BUFFPTR
+TYPE: 45   VALUE: 0000000B (00000000)   NAME: TEMP
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUFF_ADDR
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: DCC_PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: STROBE_PIN
+TYPE: 4E   VALUE: 00000000 (00000000)   NAME: SUCCESS
+TYPE: 4E   VALUE: 00000004 (00000000)   NAME: BUFF
+TYPE: 4E   VALUE: 00000008 (00000000)   NAME: PIN
+TYPE: 4E   VALUE: 0000000C (00000000)   NAME: STROBE
+
+Distilled longs: 0
+
+OBJ bytes: 409
+
+_CLKMODE: 6F
+_CLKFREQ: 04C4B400
+
+0000- 8C 00 58 01 58 01 04 00 10 00 00 00 24 00 00 00   ..X.X.......$...
+0010- 31 00 00 00 01 05 02 64 68 6C 39 03 03 43 15 28   1......dhl9..C.(
+0020- 36 EC 8A 80 8A 80 61 32 88 80 8A 0A 07 8A 80 8A   6.....a2........
+0030- 98 36 ED 21 32 36 68 3D B6 6C 34 FA 0A 04 36 6C   .6.!26h=.l4...6l
+0040- 3D B6 3F 91 C9 78 64 35 90 35 FC 0A 18 39 12 20   =.?..xd5.5...9. 
+0050- CA 78 CC 23 36 68 3D B4 39 12 20 CA 78 CC 23 35   .x.#6h=.9. .x.#5
+0060- 68 3D B4 04 61 8B 80 80 35 DC 04 38 0A 1C 39 12   h=..a...5..8..9.
+0070- 20 CA 78 CC 23 36 68 3D B4 64 35 36 18 36 6C 3D    .x.#6h=.d56.6l=
+0080- B4 39 12 20 CA 78 CC 23 35 68 3D B4 36 98 80 80   .9. .x.#5h=.6...
+0090- 36 ED 08 18 39 12 20 CA 78 CC 23 36 68 3D B4 39   6...9. .x.#6h=.9
+00A0- 12 20 CA 78 CC 23 35 68 3D B4 09 68 35 6C 3D B4   . .x.#5h=..h5l=.
+00B0- 37 00 C9 7C 39 1F 40 CA 78 CC 23 36 68 3D B4 39   7..|9.@.x.#6h=.9
+00C0- 1F 40 CA 78 CC 23 35 68 3D B4 C8 7C 98 80 80 89   .@.x.#5h=..|....
+00D0- 80 8B 37 02 08 80 47 39 01 12 88 80 8B 37 06 E8   ..7...G9.....7..
+00E0- 35 0D 05 37 06 0D 18 0C 39 1F 40 CA 78 CC 23 36   5..7....9.@.x.#6
+00F0- 68 3D B4 39 1F 40 CA 78 CC 23 35 68 3D B4 0C 39   h=.9.@.x.#5h=..9
+0100- 12 20 CA 78 CC 23 36 68 3D B4 39 12 20 CA 78 CC   . .x.#6h=.9. .x.
+0110- 23 35 68 3D B4 0C 36 8A 80 8B 43 09 FF B9 37 00   #5h=..6...C...7.
+0120- 35 98 80 80 36 EC CA 7C 02 FF 89 39 12 20 CA 78   5...6..|...9. .x
+0130- CC 23 36 68 3D B4 39 12 20 CA 78 CC 23 35 68 3D   .#6h=.9. .x.#5h=
+0140- B4 39 12 20 CA 78 CC 23 36 68 3D B4 39 12 20 CA   .9. .x.#6h=.9. .
+0150- 78 CC 23 35 68 3D B4 04 FE EC 32 00 E5 5F 43 4C   x.#5h=....2.._CL
+0160- 4B 4D 4F 44 45 10 08 04 00 00 5F 58 49 4E 46 52   KMODE....._XINFR
+0170- 45 51 10 40 4B 4C 00 4F 4E 45 42 49 54 10 20 12   EQ.@KL.ONEBIT. .
+0180- 00 00 5A 45 52 4F 42 49 54 10 40 1F 00 00 53 54   ..ZEROBIT.@...ST
+0190- 41 52 54 03 53 54 4F 50 00                        ART.STOP.
+DCC Driver 
+  This object is a packet driver that operates according to NMRA (National Model
+  Railroad Assocation) standards.
+  The purpose of this driver is to accept packets, one at a time, and output them
+  on a single pin according to the DCC packet formatting standards
+  External circuitry is required to convert the single pin to a bipolar signal that can
+  drive a booster connected to the model railroad track.
+
+Object "DCC_Driver" Interface:
+
+PUB  Start(Buff_Addr, DCC_Pin, Strobe_Pin) : Success
+PUB  Stop
+
+Program:  86 Longs
+Variable: 35 Longs
+
+____________________________________________________
+PUB  Start(Buff_Addr, DCC_Pin, Strobe_Pin) : Success
+
+Starts a cog running the driver
+_________
+PUB  Stop
+
+Stops the driver cogWaits for a packet and then sends it
