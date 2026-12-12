@@ -9,14 +9,11 @@ type tracker struct {
 	col  int // the column of off, less one
 }
 
-// newTracker returns a tracker at the start of src. The first byte of the text
-// is never counted, unless it ends line 1.
+// newTracker returns a tracker at the start of src, where line 1 begins.
+// Every line's columns are counted from its first byte, line 1's as every
+// other's.
 func newTracker(src []byte) *tracker {
-	t := &tracker{src: src, line: 1}
-	if len(src) > 0 && src[0] != '\r' {
-		t.off = 1
-	}
-	return t
+	return &tracker{src: src, line: 1}
 }
 
 // at returns the position of offset off, which must not be before the offset
@@ -35,7 +32,7 @@ func (t *tracker) at(off int) Pos {
 		}
 	}
 	p := Pos{Line: t.line, Col: t.col + 1}
-	if off == 0 || (off < len(t.src) && t.src[off] == '\r') {
+	if off < len(t.src) && t.src[off] == '\r' {
 		p.Col = 1
 	}
 	return p

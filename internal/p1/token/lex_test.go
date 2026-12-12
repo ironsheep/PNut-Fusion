@@ -277,20 +277,20 @@ func TestColumns(t *testing.T) {
 	}
 }
 
-// On line 1 the first byte of the text is not counted, so every column after
-// it is one low, and a tab in that first byte moves nothing.
+// Line 1's columns are counted as every other line's, from its first byte, so
+// a block designator after one space is in column 2 (ledger entry 32).
 func TestColumnsLine1(t *testing.T) {
 	for _, tc := range []struct {
 		src  string
 		want int
 	}{
 		{"x", 1},
-		{" x", 1},
-		{"  CON", 2},
-		{"\tx", 1},
-		{"\t\tx", 9},
+		{" x", 2},
+		{"  CON", 3},
+		{"\tx", 9},
+		{"\t\tx", 17},
 		{" \tx", 9},
-		{"ab x", 3},
+		{"ab x", 4},
 		{"\nx", 1},
 		{"\n  x", 3},
 	} {
@@ -514,6 +514,26 @@ func TestCursorMeetsError(t *testing.T) {
 	c.Backup()
 	if tok, err := c.Next(); err != nil || tok.Name != "A" {
 		t.Errorf("after backing up: %+v, %v", tok, err)
+	}
+}
+
+// Characters are bytes from 0 to 255 on every host (ledger entry 29): a byte
+// above 127 outside a string is an unrecognized character, and inside a
+// string it is a character of its own value, never a negative one.
+func TestHighBytesAreUnsigned(t *testing.T) {
+	for b := 0x80; b <= 0xFF; b++ {
+		c := string([]byte{byte(b)})
+		f := token.Lex("top.spin", []byte("CON\r  x = "+c+"\r"))
+		if f.Err == nil || f.Err.Msg != errtext.UnrecognizedChar || f.Err.Pos != (token.Pos{Line: 2, Col: 7}) {
+			t.Errorf("byte %02X outside a string: %+v", b, f.Err)
+		}
+		f = token.Lex("top.spin", []byte("CON\r  x = \""+c+"\"\r"))
+		if f.Err != nil {
+			t.Fatalf("byte %02X in a string: %+v", b, f.Err)
+		}
+		if !slices.ContainsFunc(f.Tokens, func(tok token.Token) bool { return tok.Type == symbols.Con && tok.Value == int32(b) }) {
+			t.Errorf("byte %02X in a string is not the character %d", b, b)
+		}
 	}
 }
 

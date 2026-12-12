@@ -151,7 +151,6 @@ func (t *target) keyInputs(src *loaded) cache.KeyInputs {
 		Root:         t.cfg.Files.Resolve("."),
 		Includes:     t.cfg.Includes,
 		Defs:         make([]cache.Define, len(defs)),
-		InComment:    src.in.InComment,
 		Rules:        rulesOf(t.cfg.Preprocess),
 		NoPreprocess: t.cfg.NoPreprocess,
 		MemorySize:   t.cfg.EepromSize,

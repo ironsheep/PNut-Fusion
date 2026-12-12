@@ -5,7 +5,7 @@
 
 case block_line1_space
 	file top.spin
-	run top.spin listing quiet
+	run corrects=32 top.spin listing quiet
 
 case clk_rcfast_only
 	file top.spin

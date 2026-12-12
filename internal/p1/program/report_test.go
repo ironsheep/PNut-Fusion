@@ -67,10 +67,12 @@ func TestReportMatchesGolden(t *testing.T) {
 // A listing over the 2,000,000 bytes of its buffer fails the compile where the
 // listing is written, with no -v needed: OBJ/dis_list_full adds a symbol for
 // each of 140 chunks of methods, and the distiller finds the listing full after
-// the last method, at the end of the text.
+// the last method, at the end of the text: the end of top.spin, whose last
+// line, 283, is the last #include, though the last text read is the
+// included file's (ledger entry 39, D9).
 func TestListingTooLarge(t *testing.T) {
 	dir := filepath.Join(corpus, "OBJ-tests", "dis_list_full")
-	want := goldenText(t, dir, "top.errout.GOLD")
+	want := expectedText(t, dir, "top.errout.GOLD")
 	_, err := compileIn(dir, "top.spin", Config{Preprocess: preproc.OpenSpin(false)})
 	if err == nil {
 		t.Fatalf("no error; golden:\n%s", want)
@@ -78,7 +80,7 @@ func TestListingTooLarge(t *testing.T) {
 	if got := err.Error(); got != want {
 		t.Errorf("error\n%s\nwant\n%s", got, want)
 	}
-	if !strings.HasPrefix(want, "top.spin(564:1) : error : List is too large\n") {
+	if !strings.HasPrefix(want, "top.spin(284:1) : error : List is too large\n") {
 		t.Errorf("golden is not the listing's error:\n%s", want)
 	}
 }

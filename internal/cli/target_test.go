@@ -292,6 +292,58 @@ func TestNoPreprocessOnP2(t *testing.T) {
 	}
 }
 
+// A P1 error in an #include is reported at the included file's own name and
+// line, in the unified diagnostic as in OpenSpin's form (ledger entry 39, D9).
+func TestP1ErrorInAnInclude(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin": "' top\n#include \"inc.spin\"\nPUB main\n  return 0\n",
+		"inc.spin": "CON\n  v = 1\n  w = nothere\n",
+	})
+	if r := testkit.Run(dir, "top.spin"); r.Code != 1 || !strings.Contains(r.Stderr, "inc.spin:3:error:Undefined symbol") {
+		t.Errorf("unified: exit %d\n%s", r.Code, output(r))
+	}
+	if r := testkit.Run(dir, "--openspin", "-q", "top.spin"); r.Code != 1 || !strings.HasPrefix(r.Stdout, "inc.spin(3:7) : error : Undefined symbol\n") {
+		t.Errorf("--openspin: exit %d\n%s", r.Code, output(r))
+	}
+}
+
+// A source named by a path of any length compiles, and its documentation's
+// title, the path up to ".spin", is printed whole: OpenSpin copies the name
+// into buffers of 256 bytes, which a longer path overruns (ledger entry 37).
+// The paths are over 256 characters and about 600; each compiles to the
+// image of the same source named by a short path, quietly and with -v -d.
+func TestOpenSpinLongPath(t *testing.T) {
+	const src = "PUB main\n'' Returns one.\n  return 1\n"
+	short := testkit.Dir(t, testkit.Files{"top.spin": src})
+	if r := testkit.Run(short, "--openspin", "-q", "top.spin"); r.Code != 0 {
+		t.Fatalf("short path: exit %d\n%s", r.Code, output(r))
+	}
+	want := readFile(t, short, "top.binary")
+	for _, folders := range []int{3, 6} {
+		var parts []string
+		for i := range folders {
+			parts = append(parts, strings.Repeat(string(rune('a'+i)), 99))
+		}
+		rel := strings.Join(append(parts, "top.spin"), "/")
+		t.Run(strconv.Itoa(len(rel))+" characters", func(t *testing.T) {
+			if len(rel) <= 256 {
+				t.Fatalf("a path of %d characters is not over 256", len(rel))
+			}
+			dir := testkit.Dir(t, testkit.Files{rel: src})
+			if r := testkit.Run(dir, "--openspin", "-q", rel); r.Code != 0 || r.Stdout != "" {
+				t.Fatalf("-q: exit %d\n%s", r.Code, output(r))
+			}
+			if got := readFile(t, dir, filepath.FromSlash(strings.TrimSuffix(rel, ".spin")+".binary")); !bytes.Equal(got, want) {
+				t.Errorf("-q: the image differs from the short path's")
+			}
+			r := testkit.Run(dir, "--openspin", "-v", "-d", rel)
+			if title := "Object \"" + strings.TrimSuffix(rel, ".spin") + "\" Interface:\n"; r.Code != 0 || !strings.Contains(r.Stdout, title) {
+				t.Errorf("-v -d: exit %d, no title of the whole path\n%s", r.Code, output(r))
+			}
+		})
+	}
+}
+
 // TestOpenSpin checks a run under --openspin: OpenSpin's command line, its
 // banner under pnut-fusion's name, its usage text and exit codes, then the P1
 // compile.

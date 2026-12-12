@@ -1,9 +1,10 @@
 
-Object "docgen_line_one" Interface:
+Object "docgen_line_one_directive" Interface:
+  (Active features: LIMIT)
 
 ── Public Constants ────────────────────────────────────────────
 
-  ifdef, SHOWN
+  SHOWN, KEPT
 
 ── Public Methods ──────────────────────────────────────────────
 
@@ -15,8 +16,8 @@ PUB go
 
 Modes
 _____
-  ifdef = 3    the start of the enumeration on line 1
-  SHOWN = 1
+  SHOWN = LIMIT    a value the define on line 1 gives
+  KEPT  =     1    kept: LIMIT is defined
 
 
 

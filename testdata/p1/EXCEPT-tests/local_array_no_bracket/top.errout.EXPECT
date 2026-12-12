@@ -1,0 +1,4 @@
+top.spin(1:16) : error : Expected "]"
+Line:
+PUB main | a[3 b
+Offending Item: b

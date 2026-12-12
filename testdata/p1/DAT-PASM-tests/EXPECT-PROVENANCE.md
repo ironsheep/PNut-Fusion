@@ -1,14 +1,15 @@
 # The expected files of DAT-PASM-tests
 
 Each `*.EXPECT` file in this area holds what PNut-Fusion's compiler must produce for a run whose OpenSpin output is
-wrong, beside the golden that keeps OpenSpin's output. An empty `*.EXPECT-ABSENT` file says the corrected run does not
-produce an artifact its golden holds. The run carries `corrects=<entry>` in `MANIFEST`, and the entry of
+wrong, beside the golden that keeps OpenSpin's output, or for a run that has no golden, because OpenSpin's output rests
+on undefined or implementation-defined behaviour (`no-golden=<entry>`), in its place. An empty `*.EXPECT-ABSENT` file
+says the corrected run does not produce an artifact its golden holds. The run carries `corrects=<entry>` in `MANIFEST`, and the entry of
 `../OPENSPIN-DEFECTS.md` says what is wrong and what is right. No expected file is copied from PNut-Fusion's output.
 `make regress` holds PNut-Fusion's compiler to each expected file, and to the run's goldens where it has no expected
 file; `make regress-p1-ref` holds OpenSpin to the goldens and never reads an expected file.
 
-The method classes are those of `../CON-tests/EXPECT-PROVENANCE.md`; this area's files are all class H, written by
-hand from the rule the entry states.
+The method classes are those of `../CON-tests/EXPECT-PROVENANCE.md`. A class C file is the pinned binary's own output,
+captured by `p1gold` from a scratch corpus.
 
 ## The files
 
@@ -22,6 +23,25 @@ hand from the rule the entry states.
 | `dat_array_wrap/top.loud.M=262144.binary.EXPECT-ABSENT` | 8 | H | as above |
 | `obj_gt64k_wrap/top.loud.v.{stdout,exit}.EXPECT` | 8 | H | the entry: the image kept whole meets OpenSpin's own 128 KiB check |
 | `obj_gt64k_wrap/top.loud.v.binary.EXPECT-ABSENT` | 8 | H | as above |
+| `local_label_256/top.loud.v.binary.EXPECT` | 20 | V | the control `local_label_100`'s image: a label's name does not reach the image |
+| `local_label_256/top.loud.v.stdout.EXPECT` | 20 | H | the pinned binary's listing with the label's cog address and the dump line the overrun changed set to the control's |
+| `local_label_256/top.loud.v.exit.EXPECT` | 20 | C | the pinned binary's exit, `0` |
+| `local_label_256_doc/top.binary.EXPECT` | 20 | C | the pinned binary's image, the same bytes as the control `local_label_100_doc`'s golden |
+| `high_bytes_in_string/top.loud.v.{binary,stdout,exit}.EXPECT` | 29 | C | the pinned binary on an unsigned-`char` host; Parallax, batch 3 `07-high-bytes-in-string`, the same image |
+
+### `local_label_256/top.loud.v.{binary,stdout,exit}.EXPECT`
+
+The run is `top.spin listing` (`openspin -v top.spin`), which carries `no-golden=20`. The 256-character label is the
+second long of the DAT, after one `nop`, and a `jmp` refers to it. The pinned binary's overrun gives it the cog
+address 0: its listing shows the label's value as `0000000C (00000000)`, and the `jmp` assembles as `jmp #0`. The
+control `local_label_100`, the same program with a label of 100 characters, gives `(00000004)` and `jmp #1`. The
+binary is the control's golden image. The stdout is the pinned binary's for the case with two changes: the label's
+cog address `(00000000)` made `(00000004)`, and the dump's line `0010-`, which holds the `jmp` and differs from the
+control's in the `jmp`'s operand and in the byte at `$1C`, made the control's line `0010-`:
+
+    0010- 00 00 00 00 01 00 7C 5C 35 33 32 00 52 4D 41 49   ......|\532.RMAI
+
+The exit is the pinned binary's, `0`.
 
 The Parallax batches are the sources and images Propeller Tool v2.9.3 compiled on Windows
 (`dist/WIndows-Runs-batch-001` to `-003` in the maintainers' working tree; not committed). Parallax's compiler refuses

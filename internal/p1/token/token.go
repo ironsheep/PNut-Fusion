@@ -49,10 +49,8 @@ type Token struct {
 }
 
 // Pos is a place in the text: its line, counted from 1, and its column,
-// counted from 1 with a tab moving to the next multiple of 8. The first byte
-// of the text is never counted, so every column on line 1 after its first is
-// one less than the column on any other line would be. The end of a line is
-// column 1.
+// counted from 1 with a tab moving to the next multiple of 8, on line 1 as on
+// any other. The end of a line is column 1.
 type Pos struct {
 	Line, Col int
 }

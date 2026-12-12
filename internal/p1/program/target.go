@@ -59,28 +59,46 @@ type loaded struct {
 	key Key
 	// in is the preprocessor's state the load began from.
 	in preproc.State
-	// doc is the ID of the document of the file, and origins where each line
-	// of text came from, for a compile that records line tables: origins[n-1]
-	// is line n's.
-	doc     int
-	origins []origin
+	// doc is the ID of the document of the file, for a compile that records
+	// line tables; the documents of the files its preprocess read follow it,
+	// in the order of files.
+	doc int
+	// files are the names of the files the text was read from, the file
+	// itself first, then its #includes as the preprocess read them, and
+	// origins where each line of the text came from: origins[n-1] is line
+	// n's, and its File an index of files. A file compiled as written has
+	// neither: each line of its text is its own.
+	files   []string
+	origins []preproc.Origin
 	// own are the files the load read, the file and its #includes, for a
 	// compile that keeps objects in the cache.
 	own []fileRead
 }
 
-// origin is a line of a file: the ID of the file's document, and the line's
-// number in it.
-type origin struct{ file, line int }
-
-// lineOf names line n of the text by the file it came from and its number
-// there; a line past the last the load knows of is line n of the file.
-func (l *loaded) lineOf(n int) (file, line int) {
+// origin is the origin of line n of the text; ok is false for a line past
+// the last the load knows of, which is line n of the file.
+func (l *loaded) origin(n int) (o preproc.Origin, ok bool) {
 	if n >= 1 && n <= len(l.origins) {
-		o := l.origins[n-1]
-		return o.file, o.line
+		return l.origins[n-1], true
 	}
-	return l.doc, n
+	return preproc.Origin{Line: n}, false
+}
+
+// lineOf names line n of the text, for a line table, by the document of the
+// file it came from and its number there.
+func (l *loaded) lineOf(n int) (file, line int) {
+	o, _ := l.origin(n)
+	return l.doc + o.File, o.Line
+}
+
+// placeOf names line n of the text, for an error, by the name of the file it
+// came from and its number there.
+func (l *loaded) placeOf(n int) (file string, line int) {
+	o, ok := l.origin(n)
+	if !ok || o.File >= len(l.files) {
+		return l.name, n
+	}
+	return l.files[o.File], o.Line
 }
 
 // decl is a child file an object's OBJ lines name, as written.
@@ -103,8 +121,7 @@ type target struct {
 	opens *source.OpenLog
 	// state is the preprocessor's state the next load starts from: the
 	// defines of every file preprocessed so far, less those of the children
-	// of an object whose second load has undone them, and the brace comment
-	// the last text ended inside.
+	// of an object whose second load has undone them.
 	state    preproc.State
 	messages []preproc.Message
 	// paths are the recorded paths of the objects being compiled, the top
@@ -205,9 +222,7 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 	firstRead := t.noteRead(kind, file, data)
 	in := t.state
 	var text []byte
-	doc, origins := len(t.docs), []origin(nil)
-	// origins stays nil for a file compiled as written: its text's lines are
-	// the file's, which lineOf gives.
+	l := &loaded{name: name, path: recorded, kind: kind, in: in, doc: len(t.docs)}
 	if t.cfg.NoPreprocess {
 		var ok bool
 		if text, ok = token.FromFile(data); !ok {
@@ -217,15 +232,16 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 			t.addFile(name, file.Path, text)
 		}
 	} else {
-		env := preproc.Env{Files: t.cfg.Files, Roots: t.roots, Opens: t.opens, Options: t.cfg.Preprocess, Lines: t.cfg.Lines}
+		env := preproc.Env{Files: t.cfg.Files, Roots: t.roots, Path: file.Path, Opens: t.opens, Options: t.cfg.Preprocess, Lines: t.cfg.Lines}
 		if t.trail != nil {
 			env.Read = func(found source.Located, data []byte) { t.noteRead(source.Include, found, data) }
 		}
 		res, err := preproc.Run(name, data, in, env)
 		t.messages = append(t.messages, res.Messages...)
 		var ambiguous *source.AmbiguousError
+		var recursive *preproc.RecursiveIncludeError
 		switch {
-		case errors.As(err, &ambiguous):
+		case errors.As(err, &ambiguous), errors.As(err, &recursive):
 			return nil, &Error{File: name, Msg: err.Error()}
 		case err != nil:
 			return nil, err
@@ -234,21 +250,16 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		}
 		t.state = res.State
 		text = token.FromUTF8(res.Text)
+		l.origins = res.Lines
+		for _, f := range res.Files {
+			l.files = append(l.files, f.Name)
+		}
 		if t.cfg.Lines {
-			origins = t.addPreprocessed(file.Path, res)
+			t.addPreprocessed(res)
 		}
 	}
-	lexed := token.Lex(name, text)
-	l := &loaded{
-		name:    name,
-		path:    recorded,
-		kind:    kind,
-		text:    lexed,
-		key:     newKey(lexed.Src, in, t.cfg.DatOnly),
-		in:      in,
-		doc:     doc,
-		origins: origins,
-	}
+	l.text = token.Lex(name, text)
+	l.key = newKey(l.text.Src, in, t.cfg.DatOnly)
 	if t.trail != nil {
 		l.own = slices.Clone(t.trail.reads[firstRead:])
 	}
@@ -279,28 +290,18 @@ func (t *target) recordComments(l *loaded) {
 	}
 }
 
-// addPreprocessed adds the documents of the files a preprocess read, the
-// first of which was read from path, and returns where each line of its
-// merged text came from.
-func (t *target) addPreprocessed(path string, res preproc.Result) []origin {
-	base := len(t.docs)
-	for i, f := range res.Files {
-		if i == 0 {
-			f.Path = path
-		}
+// addPreprocessed adds the documents of the files a preprocess read, in the
+// order it read them.
+func (t *target) addPreprocessed(res preproc.Result) {
+	for _, f := range res.Files {
 		doc := t.addDocument(f.Name, f.Path, f.Lines)
 		doc.Activity.Active, doc.Activity.Tests = f.Activity.Active, f.Activity.Tests
 	}
-	origins := make([]origin, len(res.Lines))
-	for i, o := range res.Lines {
-		origins[i] = origin{file: base + o.File, line: o.Line}
-	}
-	return origins
 }
 
 // addFile adds the document of a file compiled as written, read from path,
 // whose text is the text the lexer reads. Each line of the text is the same
-// line of the file, which (*loaded).lineOf gives for a load with no origins.
+// line of the file, as (*loaded).lineOf gives it for a load with no origins.
 func (t *target) addFile(name, path string, text []byte) {
 	lines := strings.Split(string(text), "\r")
 	if len(lines) > 1 && lines[len(lines)-1] == "" {
@@ -394,7 +395,7 @@ func (u *unit) begin(src *loaded) error {
 	_ = o.Image.ReserveFirstLong()
 	u.src, u.o = src, o
 	if err := u.firstPass(); err != nil {
-		return compileError(src.name, src.text, err)
+		return compileError(src, err)
 	}
 	return nil
 }
@@ -432,16 +433,15 @@ func (u *unit) Children() []decl {
 // object with children again after them, and runs its first pass again
 // (OpenSpin d1991aa CompileSpin.cpp:290-313). The second load starts from the
 // defines in force before the first, so the defines the children made are
-// undone, but from the brace comment the last child's text ended inside,
-// which may make its text another. Its file and #includes are opened, and
-// counted, again. The children's files must then fit the buffer OpenSpin
-// links them from.
+// undone, and its text is the first load's. Its file and #includes are
+// opened, and counted, again. The children's files must then fit the buffer
+// OpenSpin links them from.
 func (u *unit) Adopt(children []*Object) error {
 	if len(children) == 0 {
 		return nil
 	}
 	t := u.t
-	t.state = preproc.State{Defs: u.src.in.Defs, InComment: t.state.InComment}
+	t.state = u.src.in
 	src, err := t.load(u.src.name, u.src.kind)
 	if err != nil {
 		return err
@@ -478,7 +478,7 @@ func (u *unit) Finish() (*Object, int, error) {
 		o.ChildLines[i] = c.Lines
 	}
 	if err := u.secondPass(u.childFiles()); err != nil {
-		return nil, 0, compileError(name, o.Text, err)
+		return nil, 0, compileError(u.src, err)
 	}
 	if !t.cfg.SkipSizeCheck {
 		need := uint32(stackHeader + len(o.File.Program) + o.File.VarSize + int(o.Clock.StackRequirement)<<2)

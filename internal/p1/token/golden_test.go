@@ -167,15 +167,16 @@ func TestLongestNameCase(t *testing.T) {
 	}
 }
 
-// An indented block designator on line 1 has a column one low, so one
-// leading space reads as column 1 and two as column 2.
+// An indented block designator on line 1 is in the column it is in on any
+// other line, so one leading space puts it in column 2 and two in column 3
+// (ledger entry 32): neither is in the first column.
 func TestBlockColumnCases(t *testing.T) {
 	for _, tc := range []struct {
 		dir  string
 		want token.Pos
 	}{
-		{"EXCEPT-tests/block_line1_two_spaces", token.Pos{Line: 1, Col: 2}},
-		{"CON-tests/block_line1_space", token.Pos{Line: 1, Col: 1}},
+		{"EXCEPT-tests/block_line1_two_spaces", token.Pos{Line: 1, Col: 3}},
+		{"CON-tests/block_line1_space", token.Pos{Line: 1, Col: 2}},
 	} {
 		f := lexCase(t, filepath.Join("../../../testdata/p1", tc.dir))
 		if f.Err != nil {

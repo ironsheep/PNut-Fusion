@@ -181,8 +181,8 @@ text. Whether the Propeller Tool exits 0 here is unsettled until checked against
 - in the focused areas, written by hand (class H) where a golden shows the compile succeeds: `CLI/basic` `[tree]`,
   `[files]`, `[symbols]`; `CLI/defines` `[raw: -DFOO -D BAR -s top.spin]` and `[raw: -DFOO=5 -s top.spin]` (the other
   two raw runs end in an error, and keep exit 1); `CLI/top_in_subdir` `[sub/top.spin tree]`; `OBJ/nest_ok` `[tree]`;
-  `PREPROC/directive_line1` `[control.spin symbols]`; `UNUSED/ume_verbose` `[unused tree]` (`corrects=2,38`) and
-  `[unused symbols]`.
+  `PREPROC/directive_line1` `[control.spin symbols]`, and `[top.spin symbols]` (`corrects=2,29`, which compiles once
+  its line-1 directive is done); `UNUSED/ume_verbose` `[unused tree]` (`corrects=2,38`) and `[unused symbols]`.
 
 `CLI/basic` `[files]` also has its stdout, which OpenSpin's golden leaves empty, held to `top.loud.f.stdout.EXPECT`:
 `top.spin`, then `child.spin`, each on its own line. Recorded in each area's `EXPECT-PROVENANCE.md`.
@@ -533,10 +533,10 @@ table. Class OS-NEGATIVE in `spinc-classes.txt`.
 **Runs and expected files.** Both legs carry `corrects=11`, each held to an errout written by hand (class H), placed as
 OpenSpin places the same error for a count past the top, and to an `.EXPECT-ABSENT` file for its binary golden:
 `VAR/var_negative_count` `[quiet]` `top.errout.EXPECT` (`top.spin(2:10)`, `  long a[-1]`, Offending Item `-1`;
-`VAR-tests/EXPECT-PROVENANCE.md`); `SPIN/local_array_negative` `[quiet]` `top.errout.EXPECT` (`top.spin(1:13)`,
+`VAR-tests/EXPECT-PROVENANCE.md`); `SPIN/local_array_negative` `[quiet]` `top.errout.EXPECT` (`top.spin(1:14)`,
 `PUB main | a[-1], b`, Offending Item `-1`; `SPIN-tests/EXPECT-PROVENANCE.md`). The local leg is on line 1, whose
-columns OpenSpin prints one low; its expected file keeps OpenSpin's column until entry 32 is corrected, which moves it
-with the others.
+columns OpenSpin prints one low; with entry 32 corrected it carries `corrects=11,32` and its column is line 1's true
+one.
 **PNut-Fusion's behaviour, as built.** `internal/p1/compile` refuses a count below 0 in `varLine` with
 `errtext.TooMuchVariableSpace`, and in `declareMethod` with `errtext.TooManyLocals`, whose text is
 `Limit of 8192 local variables exceeded` (entry 12). A count of 0 is accepted, as before. The unit tests
@@ -552,8 +552,8 @@ exceeded`. **Control** (`SPIN/local_array_8192_accepted`, `| a[8192]`): rc 0.
 **Authority.** The control accepts 8192 and refuses 8193; the text is `ErrorStrings.cpp:95`.
 **Runs and expected files.** Three legs carry `corrects=12`, each held to its golden with the text swapped and nothing
 else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`): `EXCEPT/local_array_too_big`, `locals_total_too_big` and
-`first_line_column`, each `[quiet]` `top.errout.EXPECT`. `local_array_too_big` keeps its line-1 column, `(1:13)`, until
-entry 32 is corrected.
+`first_line_column`, each `[quiet]` `top.errout.EXPECT`. `local_array_too_big` is on line 1 and also corrects entry 32
+(`corrects=12,32`): its column is `(1:14)`.
 **PNut-Fusion's behaviour, as built.** `errtext.TooManyLocals` is `Limit of 8192 local variables exceeded`; the unit
 tests `TestTexts` (`internal/p1/errtext`) and `TestSpinErrorGoldens` (`internal/p1/compile`) hold it.
 **Difference for users.** OpenSpin's local-variable limit message says 4096; the limit is 8192 and PNut-Fusion's
@@ -728,8 +728,26 @@ refuses it.
 `local_label_100_doc/top.binary.GOLD`.
 **Corrected behaviour.** No write outside the buffer and no change to `doc_mode`; the label is handled as any other.
 **Authority.** The sanitizer finding; the control.
+**Also seen when the expected files were made.** The overrun does more than the listing shows: in `local_label_256`
+`[listing]` the pinned binary gives the label the cog address 0 (`VALUE: 0000000C (00000000)`), so `jmp #:L...`
+assembles as `jmp #0` (`5C7C0000`), and the listing's dump differs from the control's in that long and in the byte at
+`$1C`; the control `local_label_100` gives the cog address 4 (long 1) and `jmp #1`. `local_label_256_doc` and `EXCEPT/dat_local_name_256` never refer to the label, and
+their images are the same as the control's and as PNut-Fusion's.
+**Runs and expected files.** The three legs carry `corrects=20` beside `no-golden=20`.
+`DAT-PASM/local_label_256` `[listing]`: `top.loud.v.binary.EXPECT` is the control `local_label_100`'s image (class V:
+the same program with a label of 100 characters; a label's name does not reach the image);
+`top.loud.v.stdout.EXPECT` is the pinned binary's own stdout for the case with the two places the overrun changed set
+to the control's, the label's cog address `(00000004)` and the dump line `0010-` (class H); `top.loud.v.exit.EXPECT`
+is the pinned binary's `0`. `DAT-PASM/local_label_256_doc` `[quiet]`: `top.binary.EXPECT`, the pinned binary's image
+(class C), the same bytes as the control `local_label_100_doc`'s. `EXCEPT/dat_local_name_256` `[quiet]`:
+`top.binary.EXPECT`, the pinned binary's image (class C). Recorded in `DAT-PASM-tests/EXPECT-PROVENANCE.md` and
+`EXCEPT-tests/EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` reads a name of up to 256 characters into a slice, and the
+DAT assembler defines a local label of any accepted length in its scope at its own long; nothing is copied into a
+fixed buffer, and the lexer's documentation state is its own field. The unit test `TestLongLocalLabel`
+(`internal/p1/compile`) holds a label of 255 and of 256 characters at long 1 with `jmp #1`.
 **Difference for users.** OpenSpin overruns an internal buffer on a 256-character DAT local label, which can switch
-documentation output on; PNut-Fusion cannot.
+documentation output on and can put the label at the wrong cog address; PNut-Fusion handles the label as any other.
 
 ## 21. Negative DAT operands are accepted
 
@@ -979,9 +997,32 @@ bytes `C3 A9 C3 A9 C3 BF C3 BF`; also compiled or rejected on this host: `PREPRO
 differs between hosts, and only one host was measured.
 **Corrected behaviour (decided).** The byte-order mark is skipped, so a line-1 directive works; characters are unsigned
 0-255; a high byte outside a string is an unrecognized-character error. **Authority.** The code compares against the
-mark precisely so a line-1 directive works (`preprocess.cpp:867-872`).
+mark precisely so a line-1 directive works (`preprocess.cpp:867-872`). Parallax, batch 3, `07-high-bytes-in-string`:
+Propeller Tool v2.9.3's image of `DAT-PASM/high_bytes_in_string` is byte for byte the pinned binary's.
+**Runs and expected files.** The ten legs carry `corrects=29` beside `no-golden=29`; `directive_line1`'s top.spin
+`[symbols]` carries `corrects=2,29`. Class V, the pinned binary's output for the source with the line-1 directive
+done by hand and its line kept as an empty line: `PREPROC/first_line_directive` `[quiet]` `top.binary.EXPECT` (the
+source with `X` written as `1`); `PREPROC/directive_line1` `top.loud.s.stdout.EXPECT` (the source with `LIMIT` written
+as `10`: `CON, x, 10`, `PUB, main, 0, 0`, the control's own stdout) and `top.loud.s.exit.EXPECT`, `0`, by entry 2
+(class H). Class C, the pinned binary's own output, which on this host (unsigned `char`) is the decided behaviour:
+`PREPROC/latin1_first_byte` `top.errout.EXPECT` (`top.spin(1:1) : error : Unrecognized character`);
+`EXCEPT/high_byte_in_code` `top.errout.EXPECT` (`top.spin(2:9) : error : Unrecognized character`);
+`DAT-PASM/high_bytes_in_string` `[listing]` `top.loud.v.{binary,stdout,exit}.EXPECT` (Parallax agrees, above);
+`PREPROC/utf16_odd` `top.binary.EXPECT`; `CLI/enc_utf8_bom`, `CLI/enc_utf8_long` `top.p.binary.EXPECT`;
+`CLI/enc_utf16_be` `top.p.errout.EXPECT` (`Unrecognized text encoding format!`, then `top.spin : error : Can not
+find/open file.`); `CLI/enc_utf8_trunc` `control.p.binary.EXPECT`. Recorded in the `EXPECT-PROVENANCE.md` of
+`PREPROC-tests`, `EXCEPT-tests`, `DAT-PASM-tests` and `CLI-tests`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/preproc` (`leadingMarkLen`) reads past the byte order mark a
+file's first line begins with in the merged text, so a directive there is done, in the file preprocessed first and in
+an `#include`, in every encoding; the lexer reads every character as a byte, 0 to 255. The unit tests
+`TestFirstLineOfAFileCanBeADirective` (`internal/p1/preproc`), `TestHighBytesAreUnsigned` (`internal/p1/token`, every
+byte from `$80` to `$FF`, outside a string and in one), `TestDocP1DirectiveOnLineOne` (`internal/cli`) and
+`TestLineOneFollowsTheCompile` (`internal/docgen`) hold it; `--doc` follows the compile
+(`testdata/docgen/p1/docgen_line_one_directive.spin`).
+**D7** (entry 39) is this entry's line-1 mark comparison; nothing of it is left to entry 39.
 **Difference for users.** OpenSpin reads source text through plain `char`, so a line-1 directive and high bytes behave
-differently on different hosts; PNut-Fusion treats characters as unsigned and skips the byte-order mark.
+differently on different hosts; PNut-Fusion treats characters as unsigned and skips the byte-order mark, so a
+directive on line 1 works.
 
 ## 30. The `%2` message
 
@@ -1030,6 +1071,20 @@ refused at `(2:2)`.
 `line1col/line2_space.errout.GOLD`.
 **Corrected behaviour.** Line 1 is counted like every other line: the first error above is `(1:14)`, and an indented
 block designator on line 1 is refused. **Authority.** The line-2 control (class OS-BLOCK-COL-LINE1).
+**Runs and expected files.** Fourteen runs, each an error on line 1 at a column past 1, carry `corrects=32`:
+`CON/block_line1_space` `[listing quiet]`, `top.v.errout.EXPECT`, `top.spin(1:2) : error : Block designator must be in
+first column`, the line ` CON`, Offending Item `CON`, placed as `line1col` places the same line on line 2 (class H),
+with `top.v.binary.EXPECT-ABSENT`; and thirteen `[quiet]` runs whose golden column on line 1 is one higher in
+`top.errout.EXPECT`, nothing else changed (class G): `EXCEPT/block_line1_two_spaces` `(1:3)`,
+`local_array_no_bracket` `(1:16)`, `local_array_too_big` `(1:14)` (`corrects=12,32`), `local_array_undefined` `(1:14)`,
+`local_missing_comma` `(1:14)`, `p2_local_dup_param` `(1:15)`, `p2_param_dup_param` `(1:13)`, `sub_header_trailing`
+`(1:10)`, `sub_param_16` `(1:76)`, `sub_param_missing_comma` `(1:12)`, `util_comma_or_right` `(1:12)`,
+`util_pipe_or_end` `(1:10)`, and `SPIN/local_array_negative` `(1:14)` (`corrects=11,32`). An error at column 1 of
+line 1, or at a line's end, does not move. Recorded in `CON-tests`, `EXCEPT-tests` and `SPIN-tests`
+`EXPECT-PROVENANCE.md`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` (`newTracker`) counts every line's columns from its first
+byte, line 1's included. The unit tests `TestColumnsLine1` and `TestBlockColumnCases` (`internal/p1/token`) and
+`TestMethodDeclarationErrors` (`internal/p1/compile`) hold it.
 **Difference for users.** OpenSpin's columns on line 1 are one too small and an indented block designator on line 1 is
 accepted; PNut-Fusion counts line 1 like the others.
 
@@ -1135,8 +1190,17 @@ quiet flag; the image goes to a file with a garbage name that differs from run t
 **Control.** A path of 145 characters: rc 0, `-q` honoured, `top.binary` written; sanitizer clean.
 **Goldens.** None (no corpus case).
 **Corrected behaviour.** Bounded copies; a path of any length handled.
+**The long title.** The same name is also copied into the documentation's title, `obj_title` (`CompileSpin.cpp:644`,
+a reading), which `-d -v` prints less `.spin` (`PropellerCompiler.cpp:2078`), so such a path overruns there too. PNut-Fusion prints the title whole: `Object "<path less
+.spin>" Interface:`.
+**PNut-Fusion's behaviour, as built.** No fixed buffer holds a file name: `internal/cli` and `internal/p1/program`
+carry names and paths as strings, so a path of any length compiles, `-q` is honoured, the image is written beside the
+source, and `-d -v` prints the title whole. The unit test `TestOpenSpinLongPath` (`internal/cli`) builds relative paths
+of 308 and 608 characters under a temporary folder; for each, `--openspin -q` writes the image the same program writes
+from a short path, and `--openspin -v -d` prints the title with the whole path. There is still no corpus case: a path
+over 255 characters is not portable.
 **Difference for users.** OpenSpin overruns a stack buffer on a path of 256 characters or more; PNut-Fusion has no such
-limit.
+limit, and prints a long documentation title whole.
 
 ## 38. `-u -t` shows only the top file
 
@@ -1161,7 +1225,8 @@ is that image's, so the regression's unified leg holds it to be a part of this t
 ## 39. The preprocessor defects D2-D15
 
 One entry, one root: the preprocessor's state and word parsing. Every sub-defect below has a defect leg and a control
-leg. (D7 is entered under 29.)
+leg. (D7, the line-1 comparison against the byte order mark through plain `char`, is entered and corrected under 29;
+nothing of it is left here.)
 
 | D | Defect | Reproduced | Control | Corrected behaviour |
 |---|---|---|---|---|
@@ -1201,7 +1266,79 @@ tracking); PNut-Fusion treats it as needing include-origin tracking.**
 **Runs and expected files (D10).** `UNUSED/define_second_pass` `[top.spin unused quiet]` carries `corrects=39`. Its
 stderr is held to `top.u.stderr.EXPECT` (class G): the golden with the repeat and the warning deleted, which leaves
 the one line the control prints, `top.spin:3: info: #info:  compiled`. Its binary keeps its golden: the restart leaves
-the image alone. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`. The other sub-defects are not corrected yet.
+the image alone. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
+**Runs and expected files (D2-D9, D11-D15).** Each run below carries `corrects=39`; `include_1byte` and `only_newline`
+also `no-golden=39`. A case without an area is in `PREPROC`. Recorded in `PREPROC-tests`, `OBJ-tests` and
+`EXCEPT-tests` `EXPECT-PROVENANCE.md`.
+- D2, D3, D13: `brace_string`, `linecomment_brace`, `underscore_macro` `[quiet]` compile: `top.binary.EXPECT` is the
+  pinned binary's image of the source with the macro written out by hand (class V), and the golden errout has an
+  `.EXPECT-ABSENT` file.
+- D4: `OBJ/incomment_leak` `[quiet]`, the same, with the define written out in `top.spin` (class V).
+- D5: `crlf_define` `top.errout.EXPECT`, `(5:7)`, the line of `crlf_control` (class G).
+- D6: `utf16_nobom` `top.binary.EXPECT`, `utf16_control`'s golden image (class V), and an `.EXPECT-ABSENT` errout.
+- D8: `include_2byte` `top.errout.EXPECT`: the two bytes read once, `two.spin(1:1)`, the line `5`, item `5` (class G,
+  with D9); `include_1byte` `top.errout.EXPECT`: `one.spin(1:1)`, the line `5PUB main`, item `5` (the included file's
+  last line has no line end, so the includer's next line runs on, as with any included file), from the pinned binary on
+  the file with a byte order mark before its byte, then placed by D9 (class V); `only_newline` `top.errout.EXPECT`:
+  `top.spin(2:1) : error : No PUB routines found` at the end of the file, from the pinned binary on the file with a
+  byte order mark before its newline (class V).
+- D9: `EXCEPT/include_lineno` `top.errout.EXPECT`, `top.spin(4:7)`, as `lineno_ctl` (class G);
+  `include_3byte_control` `top.errout.EXPECT`, `three.spin(1:1)` (class G, the control's own error placed in its own
+  file); and, found when the change was made, `OBJ/dis_list_full` `top.errout.EXPECT`, `top.spin(284:1)` where the
+  golden says `top.spin(564:1)`: the end of the text is placed at the end of the object's own file, after its 283
+  lines, though the last text read was an `#include`'s (class H).
+- D11: `EXCEPT/unterminated_cross` `top.stderr.EXPECT`: `a.spin:5`, `b.spin:4`, `a.spin:5`, each
+  `error: Unterminated #if starting at line 2` (class H); the image keeps its golden.
+- D12: `include_basic` `top.stderr.EXPECT`, `top.spin:4: error: Unable to open file missing.spin` (class H); the
+  image keeps its golden.
+- D14: `EXCEPT/dir_errors` `top.stderr.EXPECT`, lines 3 and 4 `#elseifdef without matching #if` and `#elseifndef
+  without matching #if` (class G); the image keeps its golden.
+- D15: `EXCEPT/self_include` `top.errout.EXPECT`, `top.spin : error : Recursive include of top.spin`, and
+  `top.exit.EXPECT`, `1` (class H).
+
+**Decided where the table's corrected behaviour left a choice.** D11: a conditional belongs to the reading of the file
+it began in, and is reported once, when that reading ends, innermost first; a file included twice is two readings, so
+`unterminated_cross`'s two readings of `a.spin` are each reported, once. D15: a recursive include is the include of a
+file already being read, found by its cleaned path, in the same defines and conditional state it was entered in; an
+include whose state differs, as in a guarded header that defines its guard, is read again and ends at its guard. It is
+an error about a whole file, reported in that form, and the run exits 1, as for any error. D9: an error at the end of
+the text is placed at the end of the object's own file.
+
+**New and changed message texts.** `Unable to open file <name>` (OpenSpin's own, `preprocess.cpp:328`, which it never
+reaches), on stderr in the preprocessor's form, `<file>:<line>: error: Unable to open file <name>`. `#elseifdef without
+matching #if` and `#elseifndef without matching #if`, where OpenSpin says `#else`. `Recursive include of <name>`, new,
+in the form `<file> : error : Recursive include of <name>` on stdout, as OpenSpin reports an error about a whole file.
+
+**PNut-Fusion's behaviour, as built (D2-D9, D11-D15).** `internal/p1/preproc`:
+- D2, D3: `expand` keeps a string as one word, and a `'` outside a comment ends the line's brace counting, so neither
+  opens a comment.
+- D4: each file's reading has its own brace depth, starting at 0 and ending with the file; no depth passes between
+  files, objects or passes, and the object key no longer holds one.
+- D5: a `#define`'s value ends before the CR of a CR LF line end.
+- D6, D8: a file's text starts after its mark (`textStart`), with nothing read twice and nothing read before the
+  buffer, at any length.
+- D9: the line map below.
+- D11: an `#if` is owned by the reading it began in (`ifFrame.owner`); ending a reading reports and drops its own.
+- D12: a missing include is reported and the run goes on, the file read as empty.
+- D13: a name starting with a letter or `_` is replaced, `__SPIN__` and `_X` included.
+- D14: the orphan message names its own keyword.
+- D15: `rereads` refuses an include of a file being read in the state it was entered in.
+
+**D9, the line map.** The preprocessor gives, for the text it produces, the files it read (`Result.Files`, the top
+first) and each output line's origin (`Result.Lines`, an `Origin{File, Line}`: the index of the file and the line's
+number there), in every run, whether or not line tables are asked for; a line at the end of the text is the top
+file's line after its last. `internal/p1/program` keeps the map with the object (`loaded.origins`, `loaded.files`),
+and the error printer (`Error.Error`) places each error and each end-of-file by it: `placeOf` gives the file's name and
+line, `lineOf` the same origin for the listing's line tables. A run with no preprocessor maps each line to itself.
+
+The unit tests: `TestBraceInStringOrQuoteCommentOpensNoComment`, `TestBraceDepthEndsWithTheFile`,
+`TestBraceCorpusCases`, `TestUnderscoreMacroCorpusCase`, `TestCRLFValueEndsBeforeTheLineEnd`,
+`TestUTF16WithoutMarkKeepsItsFirstCharacter`, `TestTwoByteIncludeIsReadOnce`, `TestOneByteInclude`,
+`TestFileOfOnlyANewline`, `TestUnterminatedIfCrossFileOfCorpusCase`, `TestIncludeOfAMissingFileIsReported`,
+`TestEveryDirectiveErrorOfCorpusCase`, `TestRecursiveIncludeIsRefused`, `TestGuardedRecursiveIncludeIsRead`,
+`TestIncludeChainEndsAtTheFileLimit`, `TestLineMapWithoutLines` (`internal/p1/preproc`);
+`TestErrorsArePlacedInTheirOwnFile`, `TestListingTooLarge`, `TestCachedStateHandedOn` (`internal/p1/program`);
+`TestP1ErrorInAnInclude` (`internal/cli`).
 **PNut-Fusion's behaviour, as built (D10).** `internal/p1/unused` (`Compile`) starts the second compile from the
 defines of the command line, not from those the first ended with, and keeps the first compile's messages, said once.
 The unit test `TestSecondCompileSaysMessagesOnce` (`internal/p1/unused`) holds the case's expected stderr and image.

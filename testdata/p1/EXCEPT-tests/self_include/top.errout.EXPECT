@@ -1,0 +1,1 @@
+top.spin : error : Recursive include of top.spin

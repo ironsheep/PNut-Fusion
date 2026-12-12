@@ -111,8 +111,8 @@ func (c *cursor) quoted() (string, bool) {
 	return rest[:end], true
 }
 
-// opensComment reports whether a word opens a brace comment: it holds a "{"
-// anywhere, a quoted string or an operator among them.
+// opensComment reports whether a word, inside a brace comment, opens another:
+// it holds a "{" anywhere.
 func opensComment(word string) bool { return strings.Contains(word, "{") }
 
 // closesComment reports whether a word closes a brace comment: it holds a "}"
@@ -120,28 +120,32 @@ func opensComment(word string) bool { return strings.Contains(word, "{") }
 func closesComment(word string) bool { return strings.Contains(word, "}") }
 
 // substitutable reports whether a word may be replaced by a definition: its
-// first character is a letter. A name that starts with an underscore or a digit
-// can be defined and tested, and is never replaced.
-func substitutable(word string) bool { return isAlpha(word[0]) }
+// first character is a letter or an underscore. A name that starts with a
+// digit can be defined and tested, and is never replaced.
+func substitutable(word string) bool { return isAlpha(word[0]) || word[0] == '_' }
 
 // expand returns line with its words substituted, and counts the brace
-// comments it opens and closes in r.inComment. A word inside a brace comment is
-// left as it is. Substitution is a single pass: the value a name stands for is
-// not read again. In the alternate rules a name defined as nothing is left as
-// it is. The line's own "\n" is part of it.
+// comments it opens and closes in the current file. A word inside a brace
+// comment is left as it is. Outside one, a "{" opens a comment, but not inside
+// a string, which is one word, nor after a "'", which makes the rest of the
+// line a comment of its own. Substitution is a single pass: the value a name
+// stands for is not read again. In the alternate rules a name defined as
+// nothing is left as it is. The line's own "\n" is part of it.
 func (r *run) expand(line string) string {
+	f := r.current()
 	var out strings.Builder
+	lineComment := false
 	for i := 0; i < len(line); {
 		end := wordEnd(line, i)
 		word := line[i:end]
 		i = end
 		switch {
-		case r.inComment > 0:
+		case f.inComment > 0:
 			switch {
 			case closesComment(word):
-				r.inComment--
+				f.inComment--
 			case opensComment(word):
-				r.inComment++
+				f.inComment++
 			}
 			out.WriteString(word)
 		case substitutable(word):
@@ -151,8 +155,11 @@ func (r *run) expand(line string) string {
 			}
 			out.WriteString(value)
 		default:
-			if opensComment(word) {
-				r.inComment++
+			switch {
+			case word == "'":
+				lineComment = true
+			case word == "{" && !lineComment:
+				f.inComment++
 			}
 			out.WriteString(word)
 		}

@@ -55,7 +55,7 @@ case filename_253_ok
 
 case high_bytes_in_string
 	file top.spin
-	run no-golden=29 top.spin listing
+	run no-golden=29 corrects=29 top.spin listing
 
 case ina_dest
 	file ctl_range.spin
@@ -81,11 +81,11 @@ case local_label_100_doc
 
 case local_label_256
 	file top.spin
-	run no-golden=20 top.spin listing
+	run no-golden=20 corrects=20 top.spin listing
 
 case local_label_256_doc
 	file top.spin
-	run no-golden=20 top.spin quiet
+	run no-golden=20 corrects=20 top.spin quiet
 
 case local_labels
 	file top.spin

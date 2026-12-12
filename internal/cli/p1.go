@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"cmp"
 	"errors"
 	"io"
 	"os"
@@ -216,11 +217,13 @@ func (s *session) p1Failure(err error) {
 	}
 }
 
-// p1Diagnostic is a P1 compile error as a diagnostic: at its place, or at
-// line 1 of its file when it has none, with what OpenSpin tells of it.
+// p1Diagnostic is a P1 compile error as a diagnostic: at its place, in the
+// file and line it is on, which may be a file the object's text #includes,
+// or at line 1 of the object's file when it has none, with what OpenSpin
+// tells of it.
 func p1Diagnostic(e *program.Error) diag.Diagnostic {
 	d := e.Detail()
-	out := diag.Diagnostic{File: e.File, Line: max(d.Line, 1), Column: d.Column, Msg: strings.TrimSpace(e.Msg)}
+	out := diag.Diagnostic{File: cmp.Or(d.File, e.File), Line: max(d.Line, 1), Column: d.Column, Msg: strings.TrimSpace(e.Msg)}
 	switch {
 	case d.EndOfFile:
 		out.Context = &diag.Context{EndOfFile: true}

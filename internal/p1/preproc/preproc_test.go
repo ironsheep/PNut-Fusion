@@ -11,6 +11,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -147,10 +148,23 @@ func TestConditionalsAndMessagesOfCorpusCase(t *testing.T) {
 	}
 }
 
+// expected is the text a corpus case's run must produce in place of the
+// golden gold: its expected file where the run is corrected, else the golden.
+func expected(t *testing.T, dir, gold string) string {
+	t.Helper()
+	path, absent := p1corpus.Expected(filepath.Join(dir, gold))
+	if absent {
+		t.Fatalf("%s: the corrected run produces no %s", dir, gold)
+	}
+	return string(readFile(t, path))
+}
+
+// An #elseifdef or #elseifndef with no conditional open is reported with its
+// own keyword (ledger entry 39, D14).
 func TestEveryDirectiveErrorOfCorpusCase(t *testing.T) {
 	dir := corpus("EXCEPT-tests", "dir_errors")
 	res := runCase(t, dir, predefined(), preproc.OpenSpin(false))
-	if want := string(readFile(t, filepath.Join(dir, "top.stderr.GOLD"))); messages(res) != want {
+	if want := expected(t, dir, "top.stderr.GOLD"); messages(res) != want {
 		t.Errorf("messages:\n got %q\nwant %q", messages(res), want)
 	}
 	if res.Stop {
@@ -171,9 +185,9 @@ func TestDirectiveRules(t *testing.T) {
 			[]string{"", "", "foo 1", "", "", "", ""}},
 		{"keywords are lower case", "\n#DEFINE Y 2\nY\n", []string{"", "#DEFINE Y 2", "Y", ""}},
 		{"#if and #elseif are text", "\n#if X\n#elseif X\n", []string{"", "#if 1", "#elseif 1", ""}},
-		{"only a name that starts with a letter is replaced",
+		{"only a name that starts with a letter or an underscore is replaced",
 			"\n#define _U 1\n#define 9N 2\n#define L 3\n_U 9N L\n#ifdef _U\nu\n#endif\n#ifdef 9N\nn\n#endif\n",
-			[]string{"", "", "", "", "_U 9N 3", "", "u", "", "", "n", "", ""}},
+			[]string{"", "", "", "", "1 9N 3", "", "u", "", "", "n", "", ""}},
 		{"one pass", "\n#define A B\n#define B 5\nA B\n", []string{"", "", "", "B 5", ""}},
 		{"a value is read when it is defined", "\n#define B 5\n#define A B\n#define B 6\nA B\n", []string{"", "", "", "", "5 6", ""}},
 		{"undef shadows", "\n#undef X\nX\n#define X 7\nX\n", []string{"", "", "X", "", "7", ""}},
@@ -187,10 +201,11 @@ func TestDirectiveRules(t *testing.T) {
 			[]string{"", "", "", "", "", "", "", "", "", "d", "", ""}},
 		{"a skipped branch holds no define", "\n#ifdef Q\n#define Z 1\n#endif\nZ\n", []string{"", "", "", "", "Z", ""}},
 		{"an empty define", "\n#define E\n[E]\n", []string{"", "", "[]", ""}},
-		{"a trailing carriage return stays in a value", "\n#define V 1\r\n[V]\n", []string{"", "", "[1\r]", ""}},
+		{"a CRLF line end is not part of a value", "\n#define V 1\r\n[V]\n", []string{"", "", "[1]", ""}},
+		{"a carriage return inside a value stays", "\n#define V 1\r2\r\n[V]\n", []string{"", "", "[1\r2]", ""}},
 		{"a string is one word", "\n\"X\" X\n", []string{"", "\"X\" 1", ""}},
 		{"a quoted string runs to the end of an unterminated line", "\n\"X X\n", []string{"", "\"X X", ""}},
-		{"line one is text", "#define Y 2\nY\n", []string{"#define Y 2", "Y", ""}},
+		{"line one can be a directive", "#define Y 2\nY\n", []string{"", "2", ""}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -231,13 +246,14 @@ func TestStrayEndifOfCorpusCase(t *testing.T) {
 	}
 }
 
-// An unterminated conditional is matched to its file by the file's name, so a
-// file that includes itself through another loses the outer conditional to the
-// inner file's end.
+// An unterminated conditional belongs to the reading of the file it began in,
+// so a file read again from inside itself through another keeps the outer
+// reading's conditional to the outer reading's end: each is reported once, at
+// the end of its own reading (ledger entry 39, D11).
 func TestUnterminatedIfCrossFileOfCorpusCase(t *testing.T) {
 	dir := corpus("EXCEPT-tests", "unterminated_cross")
 	res := runCase(t, dir, predefined(), preproc.OpenSpin(false))
-	if want := string(readFile(t, filepath.Join(dir, "top.stderr.GOLD"))); messages(res) != want {
+	if want := expected(t, dir, "top.stderr.GOLD"); messages(res) != want {
 		t.Errorf("messages:\n got %q\nwant %q", messages(res), want)
 	}
 }
@@ -292,11 +308,9 @@ func TestLineMapOfAnIncludeCase(t *testing.T) {
 	}
 }
 
-// A file whose first character is "\n" has an empty first line, whether the
-// reading passes that line end on, as it does for a file of bytes, or takes it
-// with the first read, which is then the mark alone, as it does for UTF-16
-// with no mark. Either way the file's lines are its own, and each line of the
-// merged text names the file line its text is on.
+// A file whose first character is "\n" has an empty first line, in bytes and
+// in UTF-16 with no mark alike: the file's lines are its own, and each line of
+// the merged text names the file line its text is on.
 func TestLineMapOfAFileThatStartsWithALineEnd(t *testing.T) {
 	line := func(n int) preproc.Origin { return preproc.Origin{File: 0, Line: n} }
 	for _, tc := range []struct {
@@ -304,7 +318,7 @@ func TestLineMapOfAFileThatStartsWithALineEnd(t *testing.T) {
 		want      []preproc.Origin
 	}{
 		{"bytes", "\nPUB main\n", []preproc.Origin{line(1), line(2), line(3)}},
-		{"UTF-16 with no mark", "\n\x00P\x00U\x00B\x00 \x00m\x00a\x00i\x00n\x00\n\x00", []preproc.Origin{line(2), line(3)}},
+		{"UTF-16 with no mark", "\n\x00P\x00U\x00B\x00 \x00m\x00a\x00i\x00n\x00\n\x00", []preproc.Origin{line(1), line(2), line(3)}},
 	} {
 		res := runMem(t, memFS{"top.spin": tc.src}, "top.spin", preproc.State{}, preproc.OpenSpin(false))
 		if got := res.Files[0].Lines; !slices.Equal(got, []string{"", "PUB main"}) {
@@ -319,9 +333,10 @@ func TestLineMapOfAFileThatStartsWithALineEnd(t *testing.T) {
 	}
 }
 
-// A run that does not ask for lines has neither the files read nor the
-// lines' origins, and merges the same text.
-func TestLineMapOnlyWhenAsked(t *testing.T) {
+// Every run has the files read and the lines' origins, the map an error is
+// placed by; only a run that asks for lines has each file's own lines and what
+// the run decided about them. Asked or not, it merges the same text.
+func TestLineMapWithoutLines(t *testing.T) {
 	dir := corpus("PREPROC-tests", "include_basic")
 	asked := runCase(t, dir, predefined(), preproc.OpenSpin(false))
 	env := preproc.Env{Files: source.Tree{Root: dir}, Options: preproc.OpenSpin(false)}
@@ -329,8 +344,13 @@ func TestLineMapOnlyWhenAsked(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Run: %v", err)
 	}
-	if res.Files != nil || res.Lines != nil {
-		t.Errorf("not asked for lines, the run has %d files and %d origins", len(res.Files), len(res.Lines))
+	if !slices.Equal(res.Lines, asked.Lines) || len(res.Files) != len(asked.Files) {
+		t.Errorf("not asked for lines, the run has %d files and origins %v", len(res.Files), res.Lines)
+	}
+	for i, f := range res.Files {
+		if f.Name != asked.Files[i].Name || f.Path != asked.Files[i].Path || f.Lines != nil || f.Activity.Active != nil || f.Activity.Tests != nil {
+			t.Errorf("file %d not asked for lines: %+v", i, f)
+		}
 	}
 	if res.Text != asked.Text {
 		t.Errorf("the merged text differs when lines are asked for")
@@ -338,15 +358,14 @@ func TestLineMapOnlyWhenAsked(t *testing.T) {
 }
 
 // A lone "\r" ends a line for the lexer, and the map counts a file's lines as
-// the lexer does: a read of the file that holds two lines names each. A "\r"
-// a define puts in a line, as the value of a define on a CRLF line ends with
-// one, ends a line of the merged text that is still the one line of the
-// file.
+// the lexer does: a read of the file that holds two lines names each. The
+// "\r" of a CRLF line end is no part of a define's value, so a line that uses
+// one is still one line (ledger entry 39, D5).
 func TestLineMapCountsLinesAsTheLexer(t *testing.T) {
 	files := memFS{"top.spin": "'\r\n#define V 5\r\nX V Y\r\nA\rB\r\n"}
 	res := runMem(t, files, "top.spin", preproc.State{}, preproc.OpenSpin(false))
 	line := func(n int) preproc.Origin { return preproc.Origin{File: 0, Line: n} }
-	want := []preproc.Origin{line(1), line(2), line(3), line(3), line(4), line(5), line(6)}
+	want := []preproc.Origin{line(1), line(2), line(3), line(4), line(5), line(6)}
 	if !slices.Equal(res.Lines, want) {
 		t.Errorf("lines of %q\n got %v\nwant %v", res.Text, res.Lines, want)
 	}
@@ -373,8 +392,8 @@ func TestIncludeIsFoundBySearchOrder(t *testing.T) {
 	if want := "\n" + "\n" + mark + "from here\n" + "\n"; res.Text != mark+want {
 		t.Errorf("text %q, want %q", res.Text, mark+want)
 	}
-	if res.Messages != nil {
-		t.Errorf("a missing include spoke: %v", res.Messages)
+	if want := "top.spin:3: error: Unable to open file missing.spin\n"; messages(res) != want {
+		t.Errorf("messages %q, want %q", messages(res), want)
 	}
 	if got := strings.Join(log.Opened(), " "); got != "b.spin missing.spin" {
 		t.Errorf("opens %q", got)
@@ -393,11 +412,17 @@ func TestIncludeFoundInIncludeFolder(t *testing.T) {
 	}
 }
 
-func TestIncludeOfEmptyAndMissingFilesIsSilent(t *testing.T) {
+// An empty file adds nothing and says nothing; a file that is not there is
+// reported, with the line of its #include, and the run goes on (ledger entry
+// 39, D12).
+func TestIncludeOfAMissingFileIsReported(t *testing.T) {
 	dir := corpus("PREPROC-tests", "include_basic")
 	res := runCase(t, dir, predefined(), preproc.OpenSpin(false))
-	if len(res.Messages) != 0 || res.Stop {
-		t.Errorf("messages %q, stop %v", messages(res), res.Stop)
+	if want := expected(t, dir, "top.stderr.GOLD"); messages(res) != want || res.Stop {
+		t.Errorf("messages %q, stop %v; want %q", messages(res), res.Stop, want)
+	}
+	if !strings.Contains(res.Text, "  return total\n") {
+		t.Errorf("the run did not go on past the missing file: %q", res.Text)
 	}
 }
 
@@ -439,23 +464,57 @@ func TestIfStateIsSharedAcrossFiles(t *testing.T) {
 	}
 }
 
-func TestSelfIncludeEndsAtTheFileLimit(t *testing.T) {
-	files := memFS{"top.spin": "\n#include \"top.spin\"\n"}
-	log := &source.OpenLog{Max: 2048}
-	_, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files, Opens: log})
-	if !errors.Is(err, source.ErrTooManyFiles) {
-		t.Fatalf("err %v, want ErrTooManyFiles", err)
-	}
-	if n := len(log.Opened()); n != 2048 {
-		t.Errorf("%d opens, want 2048", n)
+// A file that includes itself, directly or through another file, in the
+// state it began in, is refused at the #include that would read it again,
+// before that file is opened (ledger entry 39, D15).
+func TestRecursiveIncludeIsRefused(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		files memFS
+		path  string
+		want  string
+	}{
+		{"itself", memFS{"top.spin": "\n#include \"top.spin\"\n"}, "", "top.spin"},
+		{"itself, by its path", memFS{"top.spin": "\n#include \"top.spin\"\n"}, "./top.spin", "top.spin"},
+		{"through another", memFS{"top.spin": "\n#include \"a.spin\"\n", "a.spin": "\n#include \"b.spin\"\n", "b.spin": "\n#include \"a.spin\"\n"}, "", "a.spin"},
+		{"after a define it makes each time", memFS{"top.spin": "\n#define X\n#include \"top.spin\"\n"}, "", "top.spin"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			log := &source.OpenLog{Max: 2048}
+			env := preproc.Env{Files: tc.files, Path: tc.path, Opens: log}
+			_, err := preproc.Run("top.spin", []byte(tc.files["top.spin"]), preproc.State{}, env)
+			var rec *preproc.RecursiveIncludeError
+			if !errors.As(err, &rec) || rec.Name != tc.want {
+				t.Fatalf("err %v, want a recursive include of %s", err, tc.want)
+			}
+			if got, want := err.Error(), "Recursive include of "+tc.want; got != want {
+				t.Errorf("text %q, want %q", got, want)
+			}
+			if n := len(log.Opened()); n > 2 {
+				t.Errorf("%d opens: %q", n, log.Opened())
+			}
+		})
 	}
 }
 
-// A run given no open log still stops a file that includes itself, at the
-// same limit.
-func TestSelfIncludeEndsWithoutALog(t *testing.T) {
-	files := memFS{"top.spin": "\n#include \"top.spin\"\n"}
-	_, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files})
+// A file included again from inside itself in another state, as a file
+// guarded by a name it defines is, is read: the guard ends the recursion.
+func TestGuardedRecursiveIncludeIsRead(t *testing.T) {
+	files := memFS{"top.spin": "\n#ifndef ONCE\n#define ONCE\n#include \"top.spin\"\n#endif\nbody\n"}
+	res, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n := strings.Count(res.Text, "body\n"); n != 2 {
+		t.Errorf("the body is read %d times, want 2: %q", n, res.Text)
+	}
+}
+
+// An #include that opens a file past the limit of the open log ends the run.
+func TestIncludeChainEndsAtTheFileLimit(t *testing.T) {
+	files := memFS{"top.spin": "\n#include \"a.spin\"\n", "a.spin": "\n#include \"b.spin\"\n", "b.spin": "\n#include \"c.spin\"\n", "c.spin": "\n"}
+	log := &source.OpenLog{Max: 2}
+	_, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files, Opens: log})
 	if !errors.Is(err, source.ErrTooManyFiles) {
 		t.Fatalf("err %v, want ErrTooManyFiles", err)
 	}
@@ -466,11 +525,6 @@ func TestNestedBracesAcrossLines(t *testing.T) {
 	src := "\n{ X\n{ X\n} X\n} X\nX\n"
 	got := plain(t, src, st, preproc.OpenSpin(false))
 	wantLines(t, got, []string{"", "{ X", "{ X", "} X", "} 1", "1", ""})
-
-	res := runMem(t, memFS{"top.spin": "\n{ X\n"}, "top.spin", st, preproc.OpenSpin(false))
-	if res.State.InComment != 1 {
-		t.Errorf("InComment %d, want 1", res.State.InComment)
-	}
 }
 
 func TestDirectiveInsideBraceCommentIsText(t *testing.T) {
@@ -478,36 +532,55 @@ func TestDirectiveInsideBraceCommentIsText(t *testing.T) {
 	wantLines(t, got, []string{"", "{", "#define Y 2", "}", "Y", ""})
 }
 
-// The brace count reads words, so a string or a comment line holding a brace
-// opens a comment, and the count goes on to the next file and the next
-// preprocess.
-func TestBraceInStringOrQuoteCommentOpensComment(t *testing.T) {
+// A brace in a string, or after a ' on its line, opens no comment, as the
+// compiler reads neither as one (ledger entry 39, D2 and D3); a brace after a
+// brace comment closes on its line does.
+func TestBraceInStringOrQuoteCommentOpensNoComment(t *testing.T) {
 	st := preproc.State{}.Define("X", "1")
-	for _, tt := range []struct{ name, src string }{
-		{"string", "\n\"{\"\nX\n"},
-		{"line comment", "\n' {\nX\n"},
+	for _, tt := range []struct {
+		name, src string
+		want      string
+	}{
+		{"string", "\n\"{\"\nX\n", "1"},
+		{"line comment", "\n' {\nX\n", "1"},
+		{"doc line comment", "\n'' {\nX\n", "1"},
+		{"string, then a brace", "\n\"{\" {\nX\n", "X"},
+		{"brace comment, then a line comment", "\n{ } ' {\nX\n", "1"},
+		{"line comment inside a brace comment", "\n{ ' }\nX\n", "1"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			got := plain(t, tt.src, st, preproc.OpenSpin(false))
-			if got[len(got)-2] != "X" {
-				t.Errorf("X was substituted after the brace: %q", got)
+			if got[len(got)-2] != tt.want {
+				t.Errorf("the line after the brace is %q, want %q: %q", got[len(got)-2], tt.want, got)
 			}
 		})
 	}
-	got := plain(t, "\n\"(\"\nX\n", st, preproc.OpenSpin(false))
-	if got[2] != "1" {
-		t.Errorf("control: %q", got)
-	}
 }
 
-func TestBraceDepthIsCarriedByState(t *testing.T) {
+// A brace comment open where a file's text ends is open no further: an
+// #include's text, the rest of its includer and the next preprocess each start
+// outside any comment (ledger entry 39, D4).
+func TestBraceDepthEndsWithTheFile(t *testing.T) {
 	first := runMem(t, memFS{"top.spin": "\n{\n"}, "top.spin", preproc.State{}, preproc.OpenSpin(false))
-	second := runMem(t, memFS{"child.spin": "#define Y 2\nY\n"}, "child.spin", first.State, preproc.OpenSpin(false))
-	if second.State.Defs.Defined("Y") || strings.Contains(second.Text, "Y\n") == false {
-		t.Errorf("the brace comment did not carry: %q", second.Text)
+	second := runMem(t, memFS{"child.spin": "\n#define Y 2\nY\n"}, "child.spin", first.State, preproc.OpenSpin(false))
+	if !second.State.Defs.Defined("Y") || !strings.Contains(second.Text, "2\n") {
+		t.Errorf("the next preprocess began inside the comment: %q", second.Text)
 	}
-	if second.State.InComment != 1 {
-		t.Errorf("InComment %d, want 1", second.State.InComment)
+	files := memFS{
+		"top.spin": "\n#include \"inc.spin\"\n#define Y 2\nY\n",
+		"inc.spin": "\n{\n",
+	}
+	res := runMem(t, files, "top.spin", preproc.State{}, preproc.OpenSpin(false))
+	if !strings.HasSuffix(res.Text, "\n2\n") {
+		t.Errorf("the includer went on inside the include's comment: %q", res.Text)
+	}
+	files = memFS{
+		"top.spin": "\n{\n#include \"inc.spin\"\n}\nY\n",
+		"inc.spin": "\n#define Y 2\n",
+	}
+	res = runMem(t, files, "top.spin", preproc.State{}, preproc.OpenSpin(false))
+	if !strings.HasSuffix(res.Text, "}\nY\n") || res.State.Defs.Defined("Y") {
+		t.Errorf("a directive inside the includer's comment was done: %q", res.Text)
 	}
 }
 
@@ -588,7 +661,7 @@ func TestDefinesCarryFromObjectToObject(t *testing.T) {
 	if !strings.Contains(sibling.Text, "3") {
 		t.Errorf("a sibling does not see the define left by the one before: %q", sibling.Text)
 	}
-	again := runMem(t, memFS{"top.spin": "\nLEAK TOPDEF\n"}, "top.spin", preproc.State{Defs: saved.Defs, InComment: sibling.State.InComment}, preproc.OpenSpin(false))
+	again := runMem(t, memFS{"top.spin": "\nLEAK TOPDEF\n"}, "top.spin", preproc.State{Defs: saved.Defs}, preproc.OpenSpin(false))
 	if !strings.Contains(again.Text, "LEAK 2") {
 		t.Errorf("going back to a saved Defs kept a later define: %q", again.Text)
 	}
@@ -614,8 +687,8 @@ func TestDefsAreImmutable(t *testing.T) {
 }
 
 // The run records, of each line of each file, whether the line is active:
-// text on a branch that is not skipped. A directive is not, the first line of
-// a file never is one, and a "#" line whose word is no directive's is text. It
+// text on a branch that is not skipped. A directive is not, on a file's first
+// line as on any other, and a "#" line whose word is no directive's is text. It
 // records each test of a conditional that chooses a branch: none of one
 // inside a skipped branch, nor of an #elseifdef after a branch was taken.
 func TestActivityIsTheRun(t *testing.T) {
@@ -623,7 +696,7 @@ func TestActivityIsTheRun(t *testing.T) {
 		text   string
 		active bool
 	}{
-		{"#define LINE_ONE 1", true},
+		{"#define LINE_ONE 1", false},
 		{"CON", true},
 		{"#0, IDLE, BUSY", true},
 		{"  #ifdef Y", true},

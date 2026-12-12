@@ -8,7 +8,7 @@ case alt_empty
 
 case brace_string
 	file top.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case brace_string_control
 	file top.spin
@@ -24,7 +24,7 @@ case crlf_control
 
 case crlf_define
 	file top.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case define_once
 	file top.spin
@@ -38,12 +38,12 @@ case dir_cond
 case directive_line1
 	file top.spin
 	file control.spin
-	run no-golden=29 top.spin symbols
+	run no-golden=29 corrects=2,29 top.spin symbols
 	run corrects=2 control.spin symbols
 
 case first_line_directive
 	file top.spin
-	run no-golden=29 top.spin quiet
+	run no-golden=29 corrects=29 top.spin quiet
 
 case first_line_directive_control
 	file top.spin
@@ -52,27 +52,27 @@ case first_line_directive_control
 case include_1byte
 	file top.spin
 	file one.spin
-	run no-golden=39 top.spin quiet
+	run no-golden=39 corrects=39 top.spin quiet
 
 case include_2byte
 	file top.spin
 	file two.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case include_3byte_control
 	file top.spin
 	file three.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case include_basic
 	file top.spin
 	file empty.spin
 	file inc.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case latin1_first_byte
 	file top.spin
-	run no-golden=29 top.spin quiet
+	run no-golden=29 corrects=29 top.spin quiet
 
 case latin1_second_line_control
 	file top.spin
@@ -80,7 +80,7 @@ case latin1_second_line_control
 
 case linecomment_brace
 	file top.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case linecomment_ctl
 	file top.spin
@@ -96,7 +96,7 @@ case macro_nonrecursive
 
 case only_newline
 	file top.spin
-	run no-golden=39 top.spin quiet
+	run no-golden=39 corrects=39 top.spin quiet
 
 case stray_endif
 	file top.spin
@@ -104,7 +104,7 @@ case stray_endif
 
 case underscore_macro
 	file top.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case unterm_ctl
 	file top.spin
@@ -116,11 +116,11 @@ case utf16_control
 
 case utf16_nobom
 	file top.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case utf16_odd
 	file top.spin
-	run no-golden=29 top.spin quiet
+	run no-golden=29 corrects=29 top.spin quiet
 
 case warning_twice_unused
 	file top.spin

@@ -1,0 +1,4 @@
+top.spin(1:10) : error : Expected "|" or end of line
+Line:
+PUB main x
+Offending Item: x

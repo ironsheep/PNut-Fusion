@@ -39,7 +39,7 @@ func TestDocWritesTheDocument(t *testing.T) {
 		{"P1 enumerations", "docgen/p1", "docgen_modes.spin", "p1/docgen_modes.txt.expected", nil},
 		{"P1 as written", "docgen/p1", "docgen_modes.spin", "p1/docgen_modes.txt.expected", []string{"--no-preprocess"}},
 		{"P1 constant values", "docgen/p1", "docgen_values.spin", "p1/docgen_values.txt.expected", nil},
-		{"P1 line 1", "docgen/p1", "docgen_line_one.spin", "p1/docgen_line_one.txt.expected", nil},
+		{"P1 directive on line 1", "docgen/p1", "docgen_line_one_directive.spin", "p1/docgen_line_one_directive.txt.expected", nil},
 		{"P1 block comments", "docgen/p1", "docgen_comments.spin", "p1/docgen_comments.txt.expected", nil},
 		{"P2 block comments", "docgen/p2", "docgen_comments.spin2", "p2/docgen_comments.txt.expected", nil},
 		{"P1 code after a comment closes", "docgen/p1", "docgen_after_close.spin", "p1/docgen_after_close.txt.expected", nil},
@@ -79,6 +79,32 @@ func TestDocP1BuiltinSymbols(t *testing.T) {
 	if !strings.Contains(doc, "PUB shown") || strings.Contains(doc, "PUB hidden") ||
 		!strings.Contains(doc, "(Active features: __SPIN__, __TARGET__)") {
 		t.Errorf("the document does not follow __SPIN__ and __TARGET__:\n%s", doc)
+	}
+}
+
+// A directive on a P1 source's first line is done, as on any other line, and
+// the document follows the compile: the line is not active, and the branch it
+// chooses is the one shown. The same line read as text, as OpenSpin reads a
+// first line, is "#ifdef" opening a conditional that is never closed, which
+// fails the compile and writes no document (ledger entry 29).
+func TestDocP1DirectiveOnLineOne(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin":     "#ifndef HIDE\nCON ' modes {Spin2_Doc_CON}\n  SHOWN = 1\n#else\n  HIDDEN = 2\n#endif\nPUB go\n",
+		"refused.spin": "#ifdef, FIRST_A, FIRST_B\nCON\n  SHOWN = 1\nPUB go\n",
+	})
+	if r := testkit.Run(dir, "-q", "--doc", "top.spin"); r.Code != 0 {
+		t.Fatalf("exit %d\n%s", r.Code, output(r))
+	}
+	doc := string(readFile(t, dir, "top.txt"))
+	if !strings.Contains(doc, "  SHOWN = 1\n") || strings.Contains(doc, "HIDDEN") || strings.Contains(doc, "ifndef") {
+		t.Errorf("the document does not follow the directive on line 1:\n%s", doc)
+	}
+	r := testkit.Run(dir, "-q", "--doc", "refused.spin")
+	if r.Code == 0 || !strings.Contains(r.Stderr, "Unterminated #if starting at line 1") {
+		t.Errorf("exit %d\n%s", r.Code, output(r))
+	}
+	if _, err := os.Stat(filepath.Join(dir, "refused.txt")); err == nil {
+		t.Error("a document was written for a compile that failed")
 	}
 }
 

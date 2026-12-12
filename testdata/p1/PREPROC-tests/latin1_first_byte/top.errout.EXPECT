@@ -1,0 +1,4 @@
+top.spin(1:1) : error : Unrecognized character
+Line:
+ÿfirst byte is latin1 e-acute
+Offending Item: ÿ

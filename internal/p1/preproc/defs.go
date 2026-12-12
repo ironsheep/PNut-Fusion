@@ -93,12 +93,11 @@ func (d Defs) Defined(name string) bool {
 	return ok
 }
 
-// State is what one preprocess hands to the next: the defines in force and the
-// depth of the brace comment the text ended inside. The object loader owns it.
+// State is what one preprocess hands to the next: the defines in force. A
+// brace comment is not handed on: each file's text starts outside any. The
+// object loader owns it.
 type State struct {
 	Defs Defs
-	// InComment is how many brace comments are open where the last text ended.
-	InComment int
 }
 
 // Define returns s with name defined as value.
@@ -106,6 +105,3 @@ func (s State) Define(name, value string) State {
 	s.Defs = s.Defs.Define(name, value)
 	return s
 }
-
-// carriedComment is the brace depth a preprocess starts with.
-func (s State) carriedComment() int { return s.InComment }

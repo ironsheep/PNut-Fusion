@@ -29,6 +29,51 @@ func compileIn(dir, top string, cfg Config) (*Result, error) {
 	return Compile(cfg)
 }
 
+// An error is placed by the file its line came from and the line's number
+// there (ledger entry 39, D9): in an #include, at any depth, the included
+// file's name and line; in the object's own file after an #include, its own
+// line; at the end of the text, the end of the object's own file, though the
+// last text read was an #include's; in a child object's #include, the
+// child's included file. The place is the same with and without line tables.
+func TestErrorsArePlacedInTheirOwnFile(t *testing.T) {
+	const pub = "PUB main\n  return 0\n"
+	for _, tc := range []struct {
+		name  string
+		files map[string]string
+		want  string
+	}{
+		{"in an include", map[string]string{
+			"top.spin": "' top\n#include \"inc.spin\"\n" + pub,
+			"inc.spin": "CON\n  v = 1\n  w = nothere\n",
+		}, "inc.spin(3:7) : error : Undefined symbol\nLine:\n  w = nothere\nOffending Item: nothere\n"},
+		{"in an include of an include", map[string]string{
+			"top.spin": "' top\n#include \"a.spin\"\n" + pub,
+			"a.spin":   "CON\n  v = 1\n#include \"b.spin\"\n",
+			"b.spin":   "' b\n  w = nothere\n",
+		}, "b.spin(2:7) : error : Undefined symbol\nLine:\n  w = nothere\nOffending Item: nothere\n"},
+		{"after an include", map[string]string{
+			"top.spin": "' top\n#include \"inc.spin\"\nCON\n  w = nothere\n" + pub,
+			"inc.spin": "' one\n' two\n' three\n",
+		}, "top.spin(4:7) : error : Undefined symbol\nLine:\n  w = nothere\nOffending Item: nothere\n"},
+		{"at the end, after an include", map[string]string{
+			"top.spin": "' top\n#include \"inc.spin\"\n",
+			"inc.spin": "CON\n  v = 1\n",
+		}, "top.spin(3:1) : error : No PUB routines found\nLine:\nEnd Of File\nOffending Item: N/A\n"},
+		{"in a child's include", map[string]string{
+			"top.spin":   "OBJ\n  c : \"child\"\n" + pub,
+			"child.spin": "' child\n#include \"inc.spin\"\n" + pub,
+			"inc.spin":   "CON\n  w = nothere\n",
+		}, "inc.spin(2:7) : error : Undefined symbol\nLine:\n  w = nothere\nOffending Item: nothere\n"},
+	} {
+		for _, lines := range []bool{false, true} {
+			_, err := compileIn(writeFiles(t, tc.files), "top.spin", Config{Preprocess: preproc.OpenSpin(false), Lines: lines})
+			if err == nil || err.Error() != tc.want {
+				t.Errorf("%s, line tables %v: error\n%v\nwant\n%s", tc.name, lines, err, tc.want)
+			}
+		}
+	}
+}
+
 // writeFiles writes each file of files, by name, into a new folder, and
 // returns the folder.
 func writeFiles(t *testing.T, files map[string]string) string {

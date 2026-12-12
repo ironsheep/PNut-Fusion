@@ -16,9 +16,9 @@ import (
 //
 // The inputs are the object's text as the compiler reads it, after
 // preprocessing; the defines in force when its preprocess began, which are
-// what the defines of its own text and its #includes start from; the brace
-// comment it began inside; and the options of the compile that change an
-// object's bytes, which for P1 is whether it compiles DAT blocks alone. Within
+// what the defines of its own text and its #includes start from; and the
+// options of the compile that change an object's bytes, which for P1 is
+// whether it compiles DAT blocks alone. Within
 // one compile these decide the object's children too: the files an OBJ line
 // names are searched for by name alone, and the defines a child starts with
 // follow from its parent's.
@@ -34,7 +34,7 @@ func (k Key) String() string { return hex.EncodeToString(k[:]) }
 
 // keyVersion names the form of the key's inputs, so that a key made from
 // another form is another key.
-const keyVersion = "pnut-fusion p1 object key 1"
+const keyVersion = "pnut-fusion p1 object key 2"
 
 // newKey returns the key of an object whose text, as the compiler reads it,
 // is text, whose preprocess began in the state in, compiled with datOnly set
@@ -49,7 +49,6 @@ func newKey(text []byte, in preproc.State, datOnly bool) Key {
 		field(h, []byte(d.Name))
 		field(h, []byte(d.Value))
 	}
-	count(h, in.InComment)
 	flag := byte(0)
 	if datOnly {
 		flag = 1

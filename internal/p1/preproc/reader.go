@@ -12,49 +12,37 @@ type memFile struct {
 	off int
 }
 
-// underflowByte is the value read from the place just before the first byte of
-// a file, which a reader that has stepped back too far reads.
-const underflowByte = 0
-
 // get returns the next byte, or -1 at the end.
 func (m *memFile) get() int {
 	if m.off >= len(m.buf) {
 		return -1
 	}
-	var b byte = underflowByte
-	if m.off >= 0 {
-		b = m.buf[m.off]
-	}
+	b := m.buf[m.off]
 	m.off++
 	return int(b)
 }
 
-// unget steps back one byte, whether or not the last get returned one: after a
-// get that hit the end it steps back over a byte that is still to be read.
-func (m *memFile) unget() { m.off-- }
-
-// rewindAfterSniff puts back the bytes the sniff of the first three bytes read
-// and the encoding's reader has to read again. The stepping back is the same
-// for every encoding that has anything to put back, and it is not told how many
-// bytes were really read, so a file shorter than three bytes steps back past
-// its start. A UTF-16 file with no mark is put back only as far as one with a
-// mark, which leaves its first character behind.
-func (m *memFile) rewindAfterSniff(enc source.Encoding) {
+// textStart is where the text of a file in the encoding enc begins, after
+// its mark: a file of UTF-16 with no mark begins at its first byte, and a
+// file read a byte at a time at its second, its first being read as it is
+// (fileFrame.nextLine).
+func textStart(enc source.Encoding) int {
 	switch enc {
-	case source.UTF16, source.UTF16NoMark:
-		m.unget()
-	case source.Latin1:
-		m.unget()
-		m.unget()
 	case source.UTF8:
-		// The mark is read and dropped.
+		return len(mark)
+	case source.UTF16:
+		return 2
+	case source.Latin1:
+		return 1
 	}
+	return 0
 }
 
-// fileFrame is a file being read: its name as it is shown in messages, the line
-// it has read up to, and the way it is read.
+// fileFrame is a file being read: its name as it is shown in messages, the
+// path it was read from, the line it has read up to, and the way it is read.
 type fileFrame struct {
 	name   string
+	path   string
 	lineno int
 	mem    memFile
 	// sniffed is set once the first line has chosen the encoding.
@@ -62,37 +50,36 @@ type fileFrame struct {
 	enc     source.Encoding
 	// index is the file's place among the files the run has read.
 	index int
-	// swallowed says the first line read was the mark alone: the file's first
-	// line ended at a "\n" that the reading took and did not pass on.
-	swallowed bool
+	// inComment is how many brace comments are open in the file's text read
+	// so far. Each file's text starts outside any comment.
+	inComment int
+	// entry is the state the file began to be read in.
+	entry entryState
 }
 
 // nextLine reads a line, ending at and including a "\n". The first line of a
-// file also begins with the byte order mark. count is the number of bytes the
-// reading took, 0 at the end of the file, where the line is of no use. A
-// line's text ends at its first NUL, whether the NUL is in the file or came
-// from stepping back past the start.
+// file also begins with the byte order mark. count is the number of bytes of
+// text the reading took, 0 at the end of the file, where the line is of no
+// use. A line's text ends at its first NUL.
 func (f *fileFrame) nextLine() (line []byte, count int) {
 	f.lineno++
 	if !f.sniffed {
-		c0 := f.mem.get()
-		if c0 < 0 {
+		f.sniffed = true
+		if len(f.mem.buf) == 0 {
 			return nil, 0
 		}
-		f.mem.get()
-		f.mem.get()
 		f.enc = source.SniffOpenSpin(f.mem.buf)
-		f.sniffed = true
-		f.mem.rewindAfterSniff(f.enc)
+		f.mem.off = min(textStart(f.enc), len(f.mem.buf))
 		line = append(line, mark...)
 		if f.enc == source.Latin1 {
 			// The first byte goes in as it is, where every later byte goes in as
 			// UTF-8, so a first byte above 127 is not a character.
-			line = append(line, byte(c0))
-		}
-		if c0 == '\n' {
-			f.swallowed = f.enc != source.Latin1
-			return append(line, 0), 1
+			c0 := f.mem.buf[0]
+			line = append(line, c0)
+			count = 1
+			if c0 == '\n' {
+				return append(line, 0), count
+			}
 		}
 	}
 	for {

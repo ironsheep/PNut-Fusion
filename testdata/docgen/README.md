@@ -10,7 +10,7 @@ Each `*.txt.expected` file under this folder is the document `pnut-fusion --doc`
 | `ext/micro_sd_fat32_fs` | `ext/micro_sd_fat32_fs.spin2` | A large driver: structures, many public methods, and a licence block at the end of the file. |
 | `p1/FullDuplexSerial`, `p1/Simple_Numbers`, `p1/Basic_I2C_Driver`, `p1/fsrw` | `testdata/p1/PROGRAMS/lib/` (`testdata/p1/SOURCES.md`) | P1 library objects. Two are UTF-16LE with a byte order mark and one ends its lines with CR. `fsrw.spin` is compiled beside `safe_spi.spin`. |
 | `p1/docgen_modes` | `p1/docgen_modes.spin` | A P1 enumeration in a documented CON block, with a name with its own count and a name after a `NAME = value` line. |
-| `p1/docgen_line_one` | `p1/docgen_line_one.spin` | A first line, `#ifdef, FIRST_A, FIRST_B`, that OpenSpin reads as source, an enumeration that starts at the constant `ifdef`. On line 2 OpenSpin reads the same line as an `#ifdef` and refuses the file: "Unterminated #if starting at line 2". The document reads the whole file, as the compile does. |
+| `p1/docgen_line_one_directive` | `p1/docgen_line_one_directive.spin` | A `#define` on the first line, which PNut-Fusion does as on any other line (`testdata/p1/OPENSPIN-DEFECTS.md`, entry 29: OpenSpin 1.00.81 reads a first line as source and refuses the file). The `#ifdef` of the name keeps its branch and the `#ifndef` drops its own. The document reads the file as the compile does. |
 | `p1/docgen_values`, `p2/docgen_values` | `p1/docgen_values.spin`, `p2/docgen_values.spin2` | `NAME = value` constants whose comments the compiler cuts by its own rules: a quote inside a string (`QUOTE_CHAR = "'"`, then a `'` comment) and a `{ }` comment inside the value (`WIDTH = 4 { pixels }`). The Spin2 source marks its CON block with `{Spin2_Doc_CON}` alone on a line in column 1, a line of comment the preprocessor drops and the compile records as read. |
 | `p1/docgen_comments`, `p2/docgen_comments` | `p1/docgen_comments.spin`, `p2/docgen_comments.spin2` | Methods inside block comments: a `{ }` comment that nests another, a `{{ }}` comment that holds a brace, and an indented `{ }` comment; and a brace in a string and in a `'` comment. The public methods the document lists, `shown_one` and `shown_two`, are the ones in the symbol table of pnut-ts and of OpenSpin. The `{{ }}` comment above the first `PUB` is part of the top comments. |
 | `p1/docgen_after_close`, `p2/docgen_after_close` | `p1/docgen_after_close.spin`, `p2/docgen_after_close.spin2` | Constants after a block comment closes, on a line that begins inside it: after a `{ }` comment, after a `{{ }}` comment and after a `{ }` comment that nests another. Each is in the symbol table of pnut-ts and of OpenSpin, and the document lists each. The `{{ }}` comment's own text, up to its close, is part of the top comments. |
@@ -26,7 +26,7 @@ Each `*.txt.expected` file under this folder is the document `pnut-fusion --doc`
 | `diff/diff_pri_stop` | `diff/diff_pri_stop.spin2` | Doc comments after the `PRI` that follows the last `PUB`, which the last method's details do not take in. |
 | `diff/diff_crlf` | `diff/diff_crlf.spin2` | A source with CRLF line endings, whose document ends its lines with LF. |
 
-Every Spin2 source compiles with pnut-ts 1.55.13, and every Spin source written for these tests with OpenSpin 1.00.81.
+Every Spin2 source compiles with pnut-ts 1.55.13, and every Spin source written for these tests with OpenSpin 1.00.81 but `p1/docgen_line_one_directive.spin`, whose first-line directive OpenSpin refuses.
 
 ## The facts checked against the compilers
 
@@ -45,8 +45,6 @@ From the symbol table of the listing, or of OpenSpin's symbol dump:
 | `p2/docgen_starts` | `BARE_A` 0, `BARE_B` 1, `BARE_C` 2, `NAMED_A` 7, `NAMED_B` 8, `NAMED_C` 9, `EXPR_A` 5, `EXPR_B` 6, `EXPR_C` 7, `BIN_A` 5, `BIN_B` 6, `QUAT_A` 6, `QUAT_B` 7, `F_A` 0, `F_B` 1, `F_C` 20, `DEC_A` 0, `AFTER_A` 4, `AFTER_B` 5, `PAST_LIMIT` 6, `SPARE[2]` 7, `LAST` 9 |
 | `p1/docgen_modes` | `MODE_IDLE` 0, `MODE_RX[2]` 1, `MODE_TX` 3, `MODE_SPARE` 4, `PORT_A` 16, `PORT_B` 17 |
 
-`p1/docgen_line_one` starts an enumeration on line 1, outside its documented block: OpenSpin gives `FIRST_A` 3 and `FIRST_B` 4, and the document lists neither.
-
 ### Constant values
 
 A `NAME = value` constant is stated with the expression the compiler reads. Each of these was checked to be the expression that gives the compiler's value:
@@ -56,7 +54,7 @@ A `NAME = value` constant is stated with the expression the compiler reads. Each
 | `p2/docgen_values` | `QUOTE_CHAR` `"'"` 39, `WIDTH` `4` 4, `HEIGHT` `2 + 1` 3, `AREA` `WIDTH * HEIGHT` 12 |
 | `p1/docgen_values` | `QUOTE_CHAR` `"'"` 39, `WIDTH` `4` 4, `HEIGHT` `2 + 1` 3 |
 | `p2/docgen_packets` | `SYNC_CHAR` `$7E` 126, `ESCAPE_CHAR` `$7D` 125, `QUOTE_TEXT` `"'"` 39, `BRACE_VALUE` `3` 3, `EMPTY_NOTE` `7` 7, `FLAG_SET` `%1010_0000` 160, `FLAG_QUAD` `%%3210` 228 |
-| `p1/docgen_line_one` | `ifdef` `3` 3, `SHOWN` `1` 1 |
+| `p1/docgen_line_one_directive` | `SHOWN` `LIMIT` 10, `KEPT` `1` 1. OpenSpin refuses the first-line `#define`, so these were checked on the same text with a comment line first, where it does the directive |
 | `p1/docgen_comments`, `p2/docgen_comments` | `BRACE_CHAR` `"{"` 123, `AFTER_BRACE` `5` 5 |
 | `p1/docgen_after_close`, `p2/docgen_after_close` | `AFTER_CLOSE` `9` 9, `AFTER_DOC` `10` 10, `AFTER_NESTED` `11` 11 |
 

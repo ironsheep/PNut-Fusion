@@ -48,7 +48,7 @@ var docCases = []docCase{
 	{source: "p1/PROGRAMS/lib/Basic_I2C_Driver.spin", expected: "p1/Basic_I2C_Driver.txt.expected"},
 	{source: "p1/PROGRAMS/lib/fsrw.spin", expected: "p1/fsrw.txt.expected", build: build{with: []string{"safe_spi.spin"}}},
 	{source: "docgen/p1/docgen_modes.spin", expected: "p1/docgen_modes.txt.expected"},
-	{source: "docgen/p1/docgen_line_one.spin", expected: "p1/docgen_line_one.txt.expected"},
+	{source: "docgen/p1/docgen_line_one_directive.spin", expected: "p1/docgen_line_one_directive.txt.expected"},
 	{source: "docgen/p1/docgen_values.spin", expected: "p1/docgen_values.txt.expected"},
 	{source: "docgen/p1/docgen_comments.spin", expected: "p1/docgen_comments.txt.expected"},
 	{source: "docgen/p2/docgen_comments.spin2", expected: "p2/docgen_comments.txt.expected"},
@@ -188,7 +188,7 @@ func TestFactsAreTheReferences(t *testing.T) {
 		{source: "docgen/p1/docgen_modes.spin", values: map[string]int32{
 			"MODE_IDLE": 0, "MODE_RX": 1, "MODE_TX": 3, "MODE_SPARE": 4, "PORT_A": 0x10, "PORT_B": 0x11,
 		}},
-		{source: "docgen/p1/docgen_line_one.spin", values: map[string]int32{"IFDEF": 3, "SHOWN": 1, "FIRST_A": 3, "FIRST_B": 4}},
+		{source: "docgen/p1/docgen_line_one_directive.spin", values: map[string]int32{"SHOWN": 10, "KEPT": 1}},
 		{source: "docgen/p1/docgen_values.spin", values: map[string]int32{"QUOTE_CHAR": 0x27, "WIDTH": 4, "HEIGHT": 3}},
 		{source: "docgen/p2/docgen_comments.spin2", values: map[string]int32{"BRACE_CHAR": 0x7B, "AFTER_BRACE": 5}},
 		{source: "docgen/p1/docgen_comments.spin", values: map[string]int32{"BRACE_CHAR": 0x7B, "AFTER_BRACE": 5}},
@@ -243,19 +243,20 @@ func TestDefineFollowsTheCompile(t *testing.T) {
 	}
 }
 
-// The first line of a Spin source is never a directive to OpenSpin, so
-// "#ifdef, FIRST_A, FIRST_B" there starts an enumeration, where on any later
-// line it opens a conditional that is never closed. The compile records the
-// line as active and tests no symbol, and the document reads the rest of the
-// file, as the compile does.
+// A directive on the first line of a Spin source is done, as on any other
+// line: "#define LIMIT 10" there defines LIMIT, so the #ifdef after it keeps
+// its branch and the #ifndef drops its own. The compile records line 1 as not
+// active and the tests of LIMIT, and the document reads the file as the
+// compile does.
 func TestLineOneFollowsTheCompile(t *testing.T) {
-	rel := "docgen/p1/docgen_line_one.spin"
+	rel := "docgen/p1/docgen_line_one_directive.spin"
 	facts := compiled(t, rel, build{})
-	if !facts.Lines.LineActive(1) || len(facts.Lines.Tests) != 0 {
+	want := []source.SymbolTest{{Name: "LIMIT", Defined: true}, {Name: "LIMIT", Defined: true}}
+	if facts.Lines.LineActive(1) || !slices.Equal(facts.Lines.Tests, want) {
 		t.Errorf("line 1: active %v, tests %+v", facts.Lines.LineActive(1), facts.Lines.Tests)
 	}
-	if got := generate(t, rel, facts); !strings.Contains(got, "  SHOWN = 1\n") || !strings.Contains(got, "PUB go\n") ||
-		strings.Contains(got, "features") {
+	if got := generate(t, rel, facts); !strings.Contains(got, "  KEPT  =     1") || strings.Contains(got, "DROPPED") ||
+		!strings.Contains(got, "(Active features: LIMIT)") {
 		t.Errorf("the document does not read the file as the compile does:\n%s", got)
 	}
 }

@@ -1,4 +1,4 @@
-top.spin(1:13) : error : Limit of 8192 local variables exceeded
+top.spin(1:14) : error : Limit of 8192 local variables exceeded
 Line:
 PUB main | a[8193]
 Offending Item: 8193

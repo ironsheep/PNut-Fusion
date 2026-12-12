@@ -30,6 +30,13 @@ The method classes are those of `../CON-tests/EXPECT-PROVENANCE.md`.
 | `basic/top.loud.f.stdout.EXPECT` | 2 | H | the entry: OpenSpin's unreachable list loop (`openspin.cpp:446-464`) |
 | `defines/raw.-DFOO.-D.BAR.-s.top.spin.exit.EXPECT`, `defines/raw.-DFOO=5.-s.top.spin.exit.EXPECT` | 2 | H | as above |
 | `top_in_subdir/sub/top.loud.t.exit.EXPECT` | 2 | H | as above |
+| `enc_utf8_bom/top.p.binary.EXPECT`, `enc_utf8_long/top.p.binary.EXPECT` | 29 | C | the pinned binary on an unsigned-`char` host |
+| `enc_utf8_trunc/control.p.binary.EXPECT` | 29 | C | as above |
+| `enc_utf16_be/top.p.errout.EXPECT` | 29 | C | as above: OpenSpin's own refusal of a big-endian UTF-16 file |
+
+The class C files of entry 29 are the pinned binary's own output, captured by `p1gold` from a scratch corpus. On this
+host plain `char` is unsigned, which is the entry's decided behaviour. `enc_utf16_be`'s file is
+`Unrecognized text encoding format!`, then `top.spin : error : Can not find/open file.`, each line ending in LF.
 
 ### The report modes' exits: `basic`, `defines`, `top_in_subdir`
 

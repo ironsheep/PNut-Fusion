@@ -990,7 +990,8 @@ func TestNegativeArrayCounts(t *testing.T) {
 }
 
 // Errors of the declarations and the statements, each with the text and the
-// place OpenSpin 1.00.81 reports for the source.
+// place OpenSpin 1.00.81 reports for the source, a column on line 1 counted as
+// on every other line (ledger entry 32).
 func TestMethodDeclarationErrors(t *testing.T) {
 	for _, tc := range []struct {
 		name, src, stage string
@@ -999,9 +1000,9 @@ func TestMethodDeclarationErrors(t *testing.T) {
 	}{
 		{"no PUB", "PRI a\n", "methods", errtext.NoPubMethods, 2, 1},
 		{"name taken", "CON\n  a = 1\nPUB a\n", "methods", errtext.ExpectedUniqueSubroutineName, 3, 5},
-		{"16 parameters", "PUB a(p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16)\n", "methods", errtext.TooManyParameters, 1, 57},
-		{"parameter twice", "PUB a(p, p)\n", "spin", errtext.ExpectedUniqueParameterName, 1, 9},
-		{"no pipe", "PUB a x\n", "methods", errtext.ExpectedPipeOrEnd, 1, 6},
+		{"16 parameters", "PUB a(p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16)\n", "methods", errtext.TooManyParameters, 1, 58},
+		{"parameter twice", "PUB a(p, p)\n", "spin", errtext.ExpectedUniqueParameterName, 1, 10},
+		{"no pipe", "PUB a x\n", "methods", errtext.ExpectedPipeOrEnd, 1, 7},
 		{"no operator", "PUB a | x\n  x\n", "spin", errtext.VariableNeedsOperator, 2, 3},
 		{"not a statement", "PUB a\n  7\n", "spin", errtext.ExpectedInstructionOrVariable, 2, 3},
 	} {

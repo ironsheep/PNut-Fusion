@@ -37,6 +37,7 @@ A file is derived by one of these methods, named by its letter below:
 | `div_zero/top.v.errout.EXPECT` | 25 | H | OpenSpin's own, unused `error_dbz` |
 | `numbers_lists/top.loud.v.{stdout,exit}.EXPECT`, `top.loud.v.binary.EXPECT-ABSENT` | 31 | H | OpenSpin's own range error |
 | `stack_negative/top.errout.EXPECT` | 13 | H | the entry; the text is PNut-Fusion's own |
+| `block_line1_space/top.v.errout.EXPECT`, `top.v.binary.EXPECT-ABSENT` | 32 | H | the control `line1col/line2_space.errout.GOLD`, the same line refused on line 2 at `(2:2)` |
 
 The Parallax batches are the sources and images Propeller Tool v2.9.3 compiled on Windows
 (`dist/WIndows-Runs-batch-001` to `-003` in the maintainers' working tree; not committed). The batch sources of

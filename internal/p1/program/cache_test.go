@@ -103,7 +103,7 @@ func sameOutcome(t *testing.T, warm, cold outcome) {
 	if !slices.Equal(w.Messages, c.Messages) {
 		t.Errorf("warm messages %v, cold %v", w.Messages, c.Messages)
 	}
-	if !reflect.DeepEqual(w.State.Defs.All(), c.State.Defs.All()) || w.State.InComment != c.State.InComment {
+	if !reflect.DeepEqual(w.State.Defs.All(), c.State.Defs.All()) {
 		t.Errorf("warm state %+v, cold %+v", w.State, c.State)
 	}
 	if warm.err != nil {
@@ -148,7 +148,7 @@ func coldAndWarm(t *testing.T, dir, top string, cfg Config) (hits int) {
 // cachedPrograms are programs of the corpus whose top object has children:
 // programs of PROGRAMS, the focused cases of the object tree, a child that
 // reads FILE data (eadog128l_demov2), objects that share a child, a define
-// and a brace comment handed from one object to the next, and objects nested
+// handed from one object to the next, a brace comment that is not, and objects nested
 // as deep as a program may.
 var cachedPrograms = []struct {
 	dir, top string
@@ -211,24 +211,23 @@ func TestCachedWalkErrorsAsCold(t *testing.T) {
 	}
 }
 
-// A hit hands on the preprocessor's state its object's compile ended in: here a
-// leaf leaves a brace comment open, which the object above it is read again
-// inside, and which the top is read again inside in turn, so that its #define
-// is text, and an error, as OpenSpin reads it. Served from the cache, the
-// object above the leaf hands on what its compile did, and the top fails as it
-// does cold.
+// A hit hands on the preprocessor's state its object's compile ended in: here
+// an object with a child defines a name, which the object read after it uses.
+// Served from the cache, the object hands on the define its compile left, and
+// the next object compiles as it does cold.
 func TestCachedStateHandedOn(t *testing.T) {
 	dir := writeFiles(t, map[string]string{
-		"top.spin":  "' top\n#define X 1\nOBJ\n  m : \"mid\"\n\nPUB main\n  return m.go + X\n",
-		"mid.spin":  "' mid\nOBJ\n  l : \"leaf\"\n\nPUB go\n  return l.v\n",
-		"leaf.spin": "' leaf\nPUB v | s\n  s := string(\"{\")\n  return 1\n",
+		"top.spin":   "' top\nOBJ\n  m : \"mid\"\n  o : \"other\"\n\nPUB main\n  return m.go + o.go\n",
+		"mid.spin":   "' mid\n#define FROM_MID 2\nOBJ\n  l : \"leaf\"\n\nPUB go\n  return l.v\n",
+		"leaf.spin":  "' leaf\nPUB v\n  return 1\n",
+		"other.spin": "' other\nPUB go\n  return FROM_MID\n",
 	})
 	cold := compileCached(dir, "top.spin", Config{}, nil)
-	if cold.res.State.InComment == 0 {
-		t.Fatalf("the compile ends in no brace comment (%v), so the test proves nothing", cold.err)
+	if cold.err != nil {
+		t.Fatalf("the compile does not hand mid's define on (%v), so the test proves nothing", cold.err)
 	}
-	if hits := coldAndWarm(t, dir, "top.spin", Config{}); hits != 1 {
-		t.Errorf("%d hits, want 1: mid.spin", hits)
+	if hits := coldAndWarm(t, dir, "top.spin", Config{}); hits == 0 {
+		t.Error("no hits: mid.spin was not served")
 	}
 }
 

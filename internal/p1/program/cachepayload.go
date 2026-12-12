@@ -88,11 +88,9 @@ func (p *replayPayload) messages() []preproc.Message {
 	return out
 }
 
-// stateRecord is a preprocessor state: the names defined, with their text, and
-// the brace comments open.
+// stateRecord is a preprocessor state: the names defined, with their text.
 type stateRecord struct {
-	Defs      []defRecord `json:"defs"`
-	InComment int         `json:"inComment"`
+	Defs []defRecord `json:"defs"`
 }
 
 type defRecord struct {
@@ -101,7 +99,7 @@ type defRecord struct {
 }
 
 func stateOf(s preproc.State) stateRecord {
-	r := stateRecord{Defs: []defRecord{}, InComment: s.InComment}
+	r := stateRecord{Defs: []defRecord{}}
 	for _, d := range s.Defs.All() {
 		r.Defs = append(r.Defs, defRecord{Name: text(d.Name), Value: text(d.Value)})
 	}
@@ -115,7 +113,7 @@ func (r stateRecord) state() preproc.State {
 	for _, d := range r.Defs {
 		defs = defs.Define(string(d.Name), string(d.Value))
 	}
-	return preproc.State{Defs: defs, InComment: r.InComment}
+	return preproc.State{Defs: defs}
 }
 
 // nonNil is s, or an empty slice for none: a payload keeps every list as a list,

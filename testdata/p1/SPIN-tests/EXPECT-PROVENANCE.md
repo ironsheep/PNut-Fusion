@@ -15,7 +15,7 @@ from the rule the entry states.
 
 | Expected file | Entry | Class | Authority |
 | --- | --- | --- | --- |
-| `local_array_negative/top.errout.EXPECT` | 11 | H | the local counterpart of Parallax's VAR answer (batch 2); OpenSpin's own limit error |
+| `local_array_negative/top.errout.EXPECT` | 11, 32 | H | the local counterpart of Parallax's VAR answer (batch 2); OpenSpin's own limit error; line 1's column counted as line 2's (`../EXCEPT-tests/first_line_column`) |
 | `local_array_negative/top.binary.EXPECT-ABSENT` | 11 | H | as above |
 | `nest_9_if_next_wrong/top.errout.EXPECT` | 18 | H | Parallax, batch 1, and OpenSpin's own limit error |
 
@@ -29,9 +29,9 @@ Each is written by hand in OpenSpin's error form (`CompileSpin.cpp:148-185`): `t
 
 `local_array_negative` declares `PUB main | a[-1], b` on line 1. The error is the local-variable limit's, placed and
 blamed as OpenSpin places and blames it for a count past the top, `../EXCEPT-tests/local_array_too_big`
-(`PUB main | a[8193]`, `(1:13)`, blamed on the count). Both counts start at the same column of line 1, whose columns
-OpenSpin prints one low (entry 32, which this file keeps until that entry is corrected); the text is the one entry 12
-corrects.
+(`PUB main | a[8193]`, golden `(1:13)`, blamed on the count). Both counts start at the same column of line 1, whose
+columns OpenSpin prints one low; with entry 32 corrected the column is one higher, `(1:14)`, as on any other line. The
+text is the one entry 12 corrects.
 
 `nest_9_if_next_wrong` carries `no-golden=18`: OpenSpin compiles its ninth nested block past its tables. The corrected
 error is OpenSpin's own limit error at the ninth block, blaming the keyword that opens it, as the pinned binary blames
@@ -39,7 +39,7 @@ the IF that opens the tenth in `../EXCEPT-tests/nest_if_10`.
 
 | Expected file | First line | Line | Item |
 | --- | --- | --- | --- |
-| `local_array_negative/top.errout.EXPECT` | `top.spin(1:13) : error : Limit of 8192 local variables exceeded` | `PUB main \| a[-1], b` | `-1` |
+| `local_array_negative/top.errout.EXPECT` | `top.spin(1:14) : error : Limit of 8192 local variables exceeded` | `PUB main \| a[-1], b` | `-1` |
 | `nest_9_if_next_wrong/top.errout.EXPECT` | `top.spin(10:12) : error : Limit of 8 nested blocks exceeded` | `           if x` | `if` |
 
 The failed runs write no image: `local_array_negative`'s binary golden has an `.EXPECT-ABSENT` file, and

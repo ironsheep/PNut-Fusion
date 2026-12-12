@@ -7,8 +7,8 @@ produce an artifact its golden holds. The run carries `corrects=<entry>` in `MAN
 `make regress` holds PNut-Fusion's compiler to each expected file, and to the run's goldens where it has no expected
 file; `make regress-p1-ref` holds OpenSpin to the goldens and never reads an expected file.
 
-The method classes are those of `../CON-tests/EXPECT-PROVENANCE.md`; this area's files are all class H, written by
-hand from the rule the entry states.
+The method classes are those of `../CON-tests/EXPECT-PROVENANCE.md`; this area's files are class H, written by hand
+from the rule the entry states, except one of class V.
 
 ## The files
 
@@ -17,6 +17,29 @@ hand from the rule the entry states.
 | `dis_u16_wrap/top.loud.{stdout,exit}.EXPECT` | 8 | H | the entry: OpenSpin's runtime check, with the limit 64 KiB at most |
 | `dis_u16_wrap/top.loud.binary.EXPECT-ABSENT` | 8 | H | as above |
 | `nest_ok/top.loud.t.exit.EXPECT` | 2 | H | the entry: a report mode exits 0 when the program compiles |
+| `incomment_leak/top.{binary.EXPECT,errout.EXPECT-ABSENT}` | 39 (D4) | V | the define written out by hand |
+| `dis_list_full/top.errout.EXPECT` | 39 (D9) | H | the end of the text placed at the end of the object's own file |
+
+### `incomment_leak/top.binary.EXPECT`
+
+The run is `top.spin quiet`. `child1.spin`'s string `"{"` leaves OpenSpin's preprocessor in a comment it carries into
+the next file, so `top.spin`'s `X` is not replaced. Each file's text starts outside any comment in the corrected run,
+and `X` is `1`. The variant is `top.spin` with its line 2, `#define X 1`, made an empty line and `a.v + X` written
+`a.v + 1`; the pinned binary compiles it, and its image is the expected image. The failed golden errout has an
+`.EXPECT-ABSENT` file.
+
+### `dis_list_full/top.errout.EXPECT`
+
+The run is `top.spin quiet`. `top.spin`'s 283 lines include `chunk.spin`, two lines, on every odd line from 5 to 283,
+and the error is at the end of the text. OpenSpin counts lines in the merged text and prints `top.spin(564:1)`; the
+corrected run places the end of
+the text at the end of the object's own file, after its last line, as it places the end of any file with no
+`#include`: line 284, column 1. The rest is the golden's:
+
+    top.spin(284:1) : error : List is too large
+    Line:
+    End Of File
+    Offending Item: N/A
 
 ### `nest_ok/top.loud.t.exit.EXPECT`
 

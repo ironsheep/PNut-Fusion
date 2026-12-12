@@ -1,0 +1,4 @@
+three.spin(1:1) : error : Expected a unique constant name or "#"
+Line:
+5
+Offending Item: 5

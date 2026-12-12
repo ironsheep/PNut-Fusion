@@ -33,7 +33,7 @@ case dis_lim_4097
 case dis_list_full
 	file top.spin
 	file chunk.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case dis_ovf_id
 	file top.spin
@@ -390,7 +390,7 @@ case image_layout_two_files
 case incomment_leak
 	file top.spin
 	file child1.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case incomment_leak_control
 	file top.spin

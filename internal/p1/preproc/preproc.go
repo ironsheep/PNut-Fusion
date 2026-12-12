@@ -2,16 +2,18 @@
 // dialect. It is a different language from the P2 preprocessor, and shares
 // nothing with it but the files it reads.
 //
-// A directive is a line whose first character is "#". Names are case
-// sensitive. A define is replaced by its text in one pass, and only a name that
-// starts with a letter is replaced. Braces are counted word by word across
-// lines, and a line inside a brace comment is left alone. Text is merged, not
-// kept as lines of files: the lines of an #include follow the #include line,
-// and every line a directive or a skipped branch removes becomes an empty one,
-// so a position in the result is a position in the merged text. The result
-// also says which line of which file each line of the merged text came from,
-// and, of each file's lines, which are active and which symbols its
-// conditionals tested.
+// A directive is a line whose first character is "#", on a file's first line
+// the first after its byte order mark. Names are case sensitive. A define is
+// replaced by its text in one pass, and only a name that starts with a letter
+// or an underscore is replaced. Brace comments are counted word by word across
+// a file's lines, outside strings and ' comments, and a line inside a brace
+// comment is left alone. Text is merged, not kept as lines of files: the lines
+// of an #include follow the #include line, and every line a directive or a
+// skipped branch removes becomes an empty one, so a position in the result is a
+// position in the merged text. The result also says which line of which file
+// each line of the merged text came from, so that a place in the merged text
+// can be named by the file and line it is on, and, when asked, of each file's
+// lines, which are active and which symbols its conditionals tested.
 //
 // A preprocess takes a State, the defines in force, and returns the next. It
 // returns its messages instead of printing them. They never fail a compile,
@@ -20,8 +22,11 @@ package preproc
 
 import (
 	"bytes"
+	"cmp"
 	"errors"
 	"fmt"
+	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -115,14 +120,17 @@ type Env struct {
 	// Roots are the folders an #include is searched in. The search is always
 	// OpenSpin's.
 	Roots source.Roots
+	// Path is the path the file preprocessed first was read from, by which an
+	// #include of it is known; its name when it is "".
+	Path string
 	// Opens notes every file an #include opens, found or not, and refuses the
 	// open past its limit. When it is nil, the run keeps its own log with
-	// the limit source.MaxOpens, so an #include that reaches itself always
-	// ends.
+	// the limit source.MaxOpens.
 	Opens   *source.OpenLog
 	Options Options
-	// Lines asks for the files read and where each line of the merged text
-	// came from (Result.Files and Result.Lines); without it both are nil.
+	// Lines asks for the text of each file read and what the preprocess
+	// decided about its lines (File.Lines and File.Activity); without it both
+	// are nil.
 	Lines bool
 	// Read, when set, is told of each file an #include reads: how the search
 	// found it, and the bytes read.
@@ -143,32 +151,43 @@ type Result struct {
 	Stop bool
 	// Files are the files the merged text was read from: the file
 	// preprocessed first, then the file of each #include, in the order the
-	// #includes were done, a file included twice once for each time. Only a
-	// run whose Env asks for Lines has them.
+	// #includes were done, a file included twice once for each time.
 	Files []File
 	// Lines says where each line of Text came from: Lines[n-1] is line n, the
-	// lines counted as the lexer counts them (token.LineStarts). Messages and
-	// errors name the lines of Text; a listing names the line each came from.
-	// Only a run whose Env asks for Lines has them.
+	// lines counted as the lexer counts them (token.LineStarts). It is the
+	// map by which a place in Text is named by its file's own name and line,
+	// in an error and in a listing alike.
 	Lines []Origin
 }
 
 // File is a file a preprocess read.
 type File struct {
-	// Name is the file's name as messages give it, and Path the path an
-	// #include found it at: "" for the file preprocessed first, whose path is
-	// the caller's, and for an #include of a file not found, which adds no
-	// text.
+	// Name is the file's name as messages give it, and Path the path it was
+	// read from: Env.Path for the file preprocessed first, and "" for an
+	// #include of a file that could not be opened, which adds no text.
 	Name, Path string
 	// Lines are the file's own lines, as it was read, decoded to UTF-8: the
 	// lines counted as the lexer counts them, each without its line end and
-	// the byte order mark.
+	// the byte order mark. Only a run whose Env asks for Lines has them.
 	Lines []string
 	// Activity is what the preprocess decided about those lines. A line is
 	// read with the lines up to its "\n", so a file whose lines end with "\r"
-	// alone is read as one line, whose lines are all active or none is.
+	// alone is read as one line, whose lines are all active or none is. Only
+	// a run whose Env asks for Lines has it.
 	Activity source.Activity
 }
+
+// RecursiveIncludeError is an #include of a file that is being read already,
+// made in the state the file began to be read in, with the same defines and
+// the same conditionals open: the file would be read again from inside
+// itself, without end. An #include of a file being read in another state,
+// as a file guarded by an #ifndef of a name it defines is, is read.
+type RecursiveIncludeError struct {
+	// Name is the file's name as the #include gives it.
+	Name string
+}
+
+func (e *RecursiveIncludeError) Error() string { return "Recursive include of " + e.Name }
 
 // Origin is the line of a file that a line of the merged text came from.
 type Origin struct {
@@ -184,11 +203,8 @@ const (
 	msgIncludeNoName = "no string found for include"
 )
 
-// ifFrame is a conditional that is open: the file it began in, found again by
-// name, and the line it began on.
-type ifFrame struct {
-	file string
-	line int
+// branch is what a conditional that is open has decided.
+type branch struct {
 	// skip is set while the branch in force is not taken.
 	skip bool
 	// skipRest is set once a branch has been taken, or the conditional began in a
@@ -197,34 +213,48 @@ type ifFrame struct {
 	sawElse  bool
 }
 
+// ifFrame is a conditional that is open: the reading of the file it began
+// in, and the line it began on.
+type ifFrame struct {
+	owner *fileFrame
+	line  int
+	branch
+}
+
+// entryState is the state a file begins to be read in, which decides what
+// its reading does: the defines in force, and what the conditionals open
+// have decided.
+type entryState struct {
+	defs     []Define
+	branches []branch
+}
+
+func (s entryState) equal(o entryState) bool {
+	return slices.Equal(s.defs, o.defs) && slices.Equal(s.branches, o.branches)
+}
+
 // run is one preprocess.
 type run struct {
-	env       Env
-	defs      Defs
-	inComment int
-	ifs       []ifFrame
-	files     []*fileFrame
-	out       []byte
-	msgs      []Message
-	stop      bool
+	env   Env
+	defs  Defs
+	ifs   []ifFrame
+	files []*fileFrame
+	out   []byte
+	msgs  []Message
+	stop  bool
 	// read are the files read, in the order they were opened, and chunks
 	// what each line read put in out, in order.
 	read   []readFile
 	chunks []chunk
 }
 
-// readFile is a file a preprocess has read: the lines of the text read so
-// far, as the lexer counts them, each with its line end and any byte order
-// mark, and how many lines the text has ended.
+// readFile is a file a preprocess has read: how many lines the text read so
+// far has ended, and, for a run whose Env asks for Lines, those lines, as
+// the lexer counts them, each with its line end and any byte order mark.
 type readFile struct {
 	name, path string
 	lines      []string
 	ended      int
-	// markAt, when held, is where the mark of a first read that was the mark
-	// alone went in the merged text: the next read's text is merged after it,
-	// and its line starts there.
-	markAt int
-	held   bool
 	// active says of each of lines whether it is active, and tests are the
 	// symbol tests of the file's conditionals.
 	active []bool
@@ -253,64 +283,49 @@ type chunk struct {
 // Run preprocesses the file name, whose bytes are src, starting from st.
 // The error, which is nil unless the run could not finish, is
 // source.ErrTooManyFiles when an #include opens a file past the limit of
-// env.Opens, or a *source.AmbiguousError when the name of an #include is two
-// files that differ from it only in letter case. The Result is what had been
-// done up to there.
+// env.Opens, a *source.AmbiguousError when the name of an #include is two
+// files that differ from it only in letter case, or a *RecursiveIncludeError.
+// The Result is what had been done up to there.
 func Run(name string, src []byte, st State, env Env) (Result, error) {
 	env.Roots.Order = source.OpenSpin
 	if env.Opens == nil {
 		env.Opens = &source.OpenLog{Max: source.MaxOpens}
 	}
-	r := &run{env: env, defs: st.Defs, inComment: st.carriedComment()}
-	r.push(name, "", src)
+	r := &run{env: env, defs: st.Defs}
+	r.push(name, env.Path, src)
 	var err error
 	for len(r.files) > 0 && !r.stop && err == nil {
-		f := r.files[len(r.files)-1]
+		f := r.current()
 		line, n := f.nextLine()
 		if n <= 0 {
 			r.pop()
 			continue
 		}
-		if env.Lines {
-			r.note(f, line[:len(line)-1])
-		}
+		r.note(f, line[:len(line)-1])
 		var active bool
 		active, err = r.doLine(cstring(line))
 		if env.Lines {
 			r.read[f.index].mark(active)
 		}
 	}
-	res := Result{
+	return Result{
 		Text:     string(r.out),
 		Messages: r.msgs,
-		State:    State{Defs: r.defs, InComment: r.inComment},
+		State:    State{Defs: r.defs},
 		Stop:     r.stop,
-	}
-	if env.Lines {
-		res.Files, res.Lines = r.filesRead(), r.origins()
-	}
-	return res, err
+		Files:    r.filesRead(),
+		Lines:    r.origins(),
+	}, err
 }
+
+// current is the file being read.
+func (r *run) current() *fileFrame { return r.files[len(r.files)-1] }
 
 // note records the line raw that the file f read, without the NUL that ends
 // it, before it is merged: where its merged text starts, and the lines of
 // the file it is on.
 func (r *run) note(f *fileFrame, raw []byte) {
 	rf := &r.read[f.index]
-	if f.swallowed {
-		// The read is the mark alone: the file's first line, which ended at
-		// the "\n" the reading took, is empty, and the mark is the first
-		// character of the next read's line in the merged text.
-		f.swallowed = false
-		rf.lines = append(rf.lines, "")
-		rf.ended++
-		rf.markAt, rf.held = len(r.out), true
-		return
-	}
-	at := len(r.out)
-	if rf.held {
-		at, rf.held = rf.markAt, false
-	}
 	text := string(raw)
 	starts := token.LineStarts(text)
 	ends := len(starts) - 1
@@ -318,9 +333,11 @@ func (r *run) note(f *fileFrame, raw []byte) {
 	if ends > 0 && starts[ends] == len(raw) {
 		inner--
 	}
-	r.chunks = append(r.chunks, chunk{at: at, file: f.index, first: rf.ended + 1, ends: ends, inner: inner})
+	r.chunks = append(r.chunks, chunk{at: len(r.out), file: f.index, first: rf.ended + 1, ends: ends, inner: inner})
 	rf.ended += ends
-	rf.add(text, starts)
+	if r.env.Lines {
+		rf.add(text, starts)
+	}
 }
 
 // add appends the lines of the text of a read, whose line starts are starts,
@@ -361,7 +378,9 @@ func (r *run) filesRead() []File {
 // that file's read, and, of a read whose text the lexer takes as more than
 // one line, as a file in which a lone "\r" ends a line is, the line of the
 // file that many lines on, as far as the read's own text has lines. A line
-// that starts at the end of the merged text is the line after the last read.
+// that starts at the end of the merged text is where the file preprocessed
+// first ends, every #include in it having ended before it: the line after its
+// last read, though the last text read may be an #include's.
 func (r *run) origins() []Origin {
 	starts := token.LineStarts(string(r.out))
 	out := make([]Origin, len(starts))
@@ -374,8 +393,7 @@ func (r *run) origins() []Origin {
 		case c < 0:
 			out[i] = Origin{File: 0, Line: 1}
 		case at == len(r.out):
-			last := r.chunks[len(r.chunks)-1]
-			out[i] = Origin{File: last.file, Line: last.first + last.ends}
+			out[i] = Origin{File: 0, Line: r.read[0].ended + 1}
 		default:
 			ch := r.chunks[c]
 			out[i] = Origin{File: ch.file, Line: ch.first + min(k, ch.inner)}
@@ -393,36 +411,54 @@ func cstring(line []byte) string {
 	return string(line)
 }
 
-// push starts reading the file name, read from path, whose bytes are data.
+// push starts reading the file name, read from path, whose bytes are data,
+// in the state the run is in now.
 func (r *run) push(name, path string, data []byte) {
-	r.files = append(r.files, &fileFrame{name: name, mem: memFile{buf: data}, index: len(r.read)})
+	f := &fileFrame{name: name, path: cmp.Or(path, name), mem: memFile{buf: data}, index: len(r.read), entry: r.state()}
+	r.files = append(r.files, f)
 	r.read = append(r.read, readFile{name: name, path: path})
 }
 
-// pop ends the file being read. A conditional that began in a file of the same
-// name is reported unterminated and dropped, innermost first, which may be one
-// that began in an earlier file of that name that is still being read.
+// pop ends the file being read. Each conditional that began in this reading
+// of the file is reported unterminated and dropped, innermost first; one that
+// began in another reading of a file of the same name, which may still be
+// being read, is left to that reading's end.
 func (r *run) pop() {
-	f := r.files[len(r.files)-1]
-	kept := r.ifs[:0:0]
-	for i := len(r.ifs) - 1; i >= 0; i-- {
-		frame := r.ifs[i]
-		if frame.file != f.name {
-			kept = append(kept, frame)
-			continue
+	f := r.current()
+	for _, frame := range slices.Backward(r.ifs) {
+		if frame.owner == f {
+			r.report(LevelError, fmt.Sprintf("Unterminated #if starting at line %d", frame.line))
 		}
-		r.report(LevelError, fmt.Sprintf("Unterminated #if starting at line %d", frame.line))
 	}
-	for i, j := 0, len(kept)-1; i < j; i, j = i+1, j-1 {
-		kept[i], kept[j] = kept[j], kept[i]
-	}
-	r.ifs = kept
+	r.ifs = slices.DeleteFunc(r.ifs, func(frame ifFrame) bool { return frame.owner == f })
 	r.files = r.files[:len(r.files)-1]
+}
+
+// state is the state a file begun now would begin to be read in.
+func (r *run) state() entryState {
+	s := entryState{defs: r.defs.All()}
+	for _, frame := range r.ifs {
+		s.branches = append(s.branches, frame.branch)
+	}
+	return s
+}
+
+// rereads reports whether a file read from path, begun now, would read again
+// a file being read, from inside it, in the state that reading began in.
+func (r *run) rereads(path string) bool {
+	path = filepath.Clean(path)
+	now := r.state()
+	for _, f := range r.files {
+		if filepath.Clean(f.path) == path && f.entry.equal(now) {
+			return true
+		}
+	}
+	return false
 }
 
 // report adds a message at the line the current file has read to.
 func (r *run) report(level Level, text string) {
-	f := r.files[len(r.files)-1]
+	f := r.current()
 	r.msgs = append(r.msgs, Message{File: f.name, Line: f.lineno, Level: level, Text: text})
 }
 
@@ -431,10 +467,14 @@ func (r *run) active() bool {
 }
 
 // leadingMarkLen is how many bytes at the start of a line are the byte order
-// mark that a directive follows. The comparison OpenSpin makes against the
-// mark never matches the mark's bytes, so it is none, and the first line of a
-// file is text.
-func leadingMarkLen(string) int { return 0 }
+// mark, which a file's first line begins with in the merged text: a directive
+// on a file's first line follows it.
+func leadingMarkLen(line string) int {
+	if strings.HasPrefix(line, mark) {
+		return len(mark)
+	}
+	return 0
+}
 
 // doLine merges one line of the current file: a directive is done, and the
 // line becomes an empty one; any other line is substituted, or becomes empty if
@@ -443,7 +483,7 @@ func leadingMarkLen(string) int { return 0 }
 func (r *run) doLine(line string) (active bool, err error) {
 	var merged string
 	skip := leadingMarkLen(line)
-	if len(line) <= skip || line[skip] != '#' || r.inComment > 0 {
+	if len(line) <= skip || line[skip] != '#' || r.current().inComment > 0 {
 		active, merged = r.active(), r.text(line)
 	} else {
 		merged, active, err = r.directive(line, skip)
@@ -522,8 +562,8 @@ func isDirectiveWord(word string) bool {
 }
 
 func (r *run) ifdef(c *cursor, invert bool) {
-	f := r.files[len(r.files)-1]
-	frame := ifFrame{file: f.name, line: f.lineno}
+	f := r.current()
+	frame := ifFrame{owner: f, line: f.lineno}
 	if !r.active() {
 		frame.skip, frame.skipRest = true, true
 		r.ifs = append(r.ifs, frame)
@@ -539,8 +579,10 @@ func (r *run) ifdef(c *cursor, invert bool) {
 // branch by it, and records the test against the file being read.
 func (r *run) test(name string) bool {
 	defined := r.defs.Defined(name)
-	rf := &r.read[r.files[len(r.files)-1].index]
-	rf.tests = append(rf.tests, source.SymbolTest{Name: name, Defined: defined})
+	if r.env.Lines {
+		rf := &r.read[r.current().index]
+		rf.tests = append(rf.tests, source.SymbolTest{Name: name, Defined: defined})
+	}
 	return defined
 }
 
@@ -559,8 +601,8 @@ func (r *run) elseBranch() {
 }
 
 // orphanElseifText is the message for an #elseifdef or #elseifndef with no
-// conditional open. It is the #else message, whichever the keyword.
-func orphanElseifText(string) string { return msgElseOrphan }
+// conditional open, which names the directive's own keyword.
+func orphanElseifText(keyword string) string { return "#" + keyword + " without matching #if" }
 
 // elseifdef does an #elseifdef or, inverted, an #elseifndef. It does not
 // look at whether the conditional has had its #else.
@@ -600,8 +642,8 @@ func (r *run) message(c *cursor, level Level) {
 
 // define does a #define, or an #undef, when the branch is live. The value of a
 // define is the rest of the line after the name, from its first character that is
-// not white space, with its own names substituted at once. A "\r" at the end of a
-// line stays in it.
+// not white space to the line's end, "\n" or "\r\n", with its own names
+// substituted at once.
 func (r *run) define(c *cursor, isDef bool) {
 	if !r.active() {
 		return
@@ -619,13 +661,16 @@ func (r *run) define(c *cursor, isDef bool) {
 		r.report(LevelWarning, "redefining `"+name+"'")
 	}
 	c.skipSpaces()
-	r.defs = r.defs.Define(name, r.expand(c.restOfLine()))
+	value := strings.TrimSuffix(c.restOfLine(), "\r")
+	r.defs = r.defs.Define(name, r.expand(value))
 }
 
-// include does an #include, when the branch is live: the named file is read
-// from its first line next. A name that is not between double quotes is
-// reported. A file that is not found, or is empty, adds nothing and says
-// nothing.
+// include does an #include, when the branch is live: the named file, searched
+// for as OpenSpin searches, is read from its first line next. A name that is
+// not between double quotes, and a file that cannot be opened, are reported;
+// an empty file adds nothing. An #include that would read a file being read
+// again from inside it, in the state that reading began in, is a
+// *RecursiveIncludeError.
 func (r *run) include(c *cursor) error {
 	if !r.active() {
 		return nil
@@ -635,37 +680,37 @@ func (r *run) include(c *cursor) error {
 		r.report(LevelError, msgIncludeNoName)
 		return nil
 	}
-	data, path, err := r.openInclude(name)
-	if err != nil {
+	found, err := source.LocateAs(source.Include, r.env.Roots, name, r.env.Files)
+	switch {
+	case errors.Is(err, source.ErrNotFound):
+		if err := r.env.Opens.Record(name); err != nil {
+			return err
+		}
+		r.cannotOpen(name)
+		return nil
+	case err != nil:
+		return err
+	case r.rereads(found.Path):
+		return &RecursiveIncludeError{Name: name}
+	}
+	if err := r.env.Opens.Record(found.Spec); err != nil {
 		return err
 	}
-	r.push(name, path, data)
-	return nil
-}
-
-// openInclude returns the bytes of the file an #include names, searched as
-// OpenSpin searches, and the path it was found at. A file that is not there
-// reads as an empty one, found at no path.
-func (r *run) openInclude(name string) (data []byte, path string, err error) {
-	found, err := source.LocateAs(source.Include, r.env.Roots, name, r.env.Files)
-	spec := name
-	if err == nil {
-		spec = found.Spec
-	} else if !errors.Is(err, source.ErrNotFound) {
-		return nil, "", err
-	}
-	if err := r.env.Opens.Record(spec); err != nil {
-		return nil, "", err
-	}
+	data, err := r.env.Files.LoadBinary(found.Path)
 	if err != nil {
-		return nil, "", nil
-	}
-	data, loadErr := r.env.Files.LoadBinary(found.Path)
-	if loadErr != nil {
-		return nil, "", nil
+		r.cannotOpen(name)
+		return nil
 	}
 	if r.env.Read != nil {
 		r.env.Read(found, data)
 	}
-	return data, found.Path, nil
+	r.push(name, found.Path, data)
+	return nil
+}
+
+// cannotOpen reports that the file an #include names, name, could not be
+// opened, and records it as a file read that adds no text.
+func (r *run) cannotOpen(name string) {
+	r.report(LevelError, "Unable to open file "+name)
+	r.push(name, "", nil)
 }

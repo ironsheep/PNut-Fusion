@@ -1,0 +1,4 @@
+one.spin(1:1) : error : Expected a unique constant name or "#"
+Line:
+5PUB main
+Offending Item: 5

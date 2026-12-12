@@ -276,7 +276,9 @@ func TestFitAtLimit(t *testing.T) {
 }
 
 // A local label of 255 characters, and one of 256, the longest name, is
-// defined in its scope and found by a jump to it.
+// defined in its scope, at its own long, and found by a jump to it: a label of
+// 256 characters is handled as any other (ledger entry 20), where OpenSpin's
+// copy of it overruns its buffer and leaves the label at long 0.
 func TestLongLocalLabel(t *testing.T) {
 	for _, n := range []int{255, 256} {
 		name := strings.Repeat("L", n)

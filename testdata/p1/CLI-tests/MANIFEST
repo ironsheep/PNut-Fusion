@@ -137,7 +137,7 @@ case enc_line_endings
 
 case enc_utf16_be
 	file top.spin
-	run no-golden=29 top.spin no-preprocessor quiet
+	run no-golden=29 corrects=29 top.spin no-preprocessor quiet
 
 case enc_utf16_bom
 	file top.spin
@@ -150,17 +150,17 @@ case enc_utf16_nobom
 
 case enc_utf8_bom
 	file top.spin
-	run no-golden=29 top.spin no-preprocessor quiet
+	run no-golden=29 corrects=29 top.spin no-preprocessor quiet
 
 case enc_utf8_long
 	file top.spin
-	run no-golden=29 top.spin no-preprocessor quiet
+	run no-golden=29 corrects=29 top.spin no-preprocessor quiet
 
 case enc_utf8_trunc
 	file top.spin
 	file control.spin
 	run no-golden=35 corrects=35 top.spin no-preprocessor quiet
-	run no-golden=29 control.spin no-preprocessor quiet
+	run no-golden=29 corrects=29 control.spin no-preprocessor quiet
 
 case include_path
 	file top.spin

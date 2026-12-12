@@ -28,7 +28,7 @@ A file is derived by one of these methods, named by its letter below:
 | `con_int_float_mix/top.errout.EXPECT` | 23 | G | Parallax, batch 1 |
 | `con_enumx_badexpr/top.errout.EXPECT` | 23 | G | Parallax, batch 1 |
 | `res_unary_operand_err/top.errout.EXPECT` | 23 | G | Parallax, batch 1 (the same mix check) |
-| `local_array_too_big/top.errout.EXPECT` | 12 | G | the compiler's own limit, 8192 longs |
+| `local_array_too_big/top.errout.EXPECT` | 12, 32 | G | the compiler's own limit, 8192 longs; line 1's column counted as line 2's (`first_line_column`) |
 | `locals_total_too_big/top.errout.EXPECT` | 12 | G | the compiler's own limit, 8192 longs |
 | `first_line_column/top.errout.EXPECT` | 12 | G | the compiler's own limit, 8192 longs |
 | `case_257/top.errout.EXPECT` | 17 | G | the compiler's own limit, 256 cases |
@@ -51,6 +51,13 @@ A file is derived by one of these methods, named by its letter below:
 | `missing_top/raw.-q.-o.nonexistent_dir%2Fx.binary.top.spin.{exit,stdout}.EXPECT` | 34 | H | the entry; OpenSpin's whole-file error form |
 | `obj_gt64k_control/top.errout.EXPECT` | 8 | H | the entry: the image kept whole meets OpenSpin's own 128 KiB check |
 | `child_psize_over_32k/top.M=65536.binary.EXPECT` | 9 | G | the entry: the child's size read unsigned, as the link reads it |
+| `{block_line1_two_spaces,local_array_no_bracket,local_array_undefined,local_missing_comma,p2_local_dup_param,p2_param_dup_param,sub_header_trailing,sub_param_16,sub_param_missing_comma,util_comma_or_right,util_pipe_or_end}/top.errout.EXPECT` | 32 | G | line 1's column counted as line 2's (`first_line_column`, the same text on line 2) |
+| `dat_local_name_256/top.binary.EXPECT` | 20 | C | the pinned binary's image; the label is never referred to, so the overrun does not reach the image |
+| `high_byte_in_code/top.errout.EXPECT` | 29 | C | the pinned binary's errout on an unsigned-`char` host: a high byte outside a string is an unrecognized character |
+| `include_lineno/top.errout.EXPECT` | 39 (D9) | G | the error's own line in `top.spin`, as `../PREPROC-tests/lineno_ctl` places it |
+| `unterminated_cross/top.stderr.EXPECT` | 39 (D11) | H | each conditional reported once, at the end of the reading it began in |
+| `dir_errors/top.stderr.EXPECT` | 39 (D14) | G | the directive's own keyword, as lines 2 and 5 name theirs |
+| `self_include/top.{errout,exit}.EXPECT` | 39 (D15) | H | the entry: a cycle detected; OpenSpin's whole-file error form |
 
 The Parallax batches are the sources and images Propeller Tool v2.9.3 compiled on Windows
 (`dist/WIndows-Runs-batch-001` to `-003` in the maintainers' working tree; not committed).
@@ -150,3 +157,46 @@ reads the size unsigned, as the link does, and links the child as any other. The
 - the checksum, byte 5, set so the image's bytes sum, modulo 256, as the control's do.
 
 The result is 40,032 bytes; its checksum byte is `$5B`.
+
+### The line-1 columns of entry 32
+
+Each run is `top.spin quiet`, an error on line 1 at a column past 1. Each file is the run's golden with the column of
+its first line one higher, and nothing else changed: the line and the item are the golden's. The control
+`first_line_column` holds the same text as `local_array_too_big` on line 2, and OpenSpin places its error one column
+further along the line than on line 1.
+
+| Expected file | Golden | Expected |
+| --- | --- | --- |
+| `block_line1_two_spaces` | `(1:2)` | `(1:3)` |
+| `local_array_no_bracket` | `(1:15)` | `(1:16)` |
+| `local_array_too_big` | `(1:13)` | `(1:14)`, with entry 12's text |
+| `local_array_undefined`, `local_missing_comma` | `(1:13)` | `(1:14)` |
+| `p2_local_dup_param` | `(1:14)` | `(1:15)` |
+| `p2_param_dup_param` | `(1:12)` | `(1:13)` |
+| `sub_header_trailing`, `util_pipe_or_end` | `(1:9)` | `(1:10)` |
+| `sub_param_16` | `(1:75)` | `(1:76)` |
+| `sub_param_missing_comma`, `util_comma_or_right` | `(1:11)` | `(1:12)` |
+
+### The preprocessor files of entry 39
+
+- `include_lineno/top.errout.EXPECT` (D9): the golden with `(7:7)` made `(4:7)`. The error is on line 4 of `top.spin`
+  itself, after a three-line `#include`; `../PREPROC-tests/lineno_ctl`, the same top with the `#include` line made a
+  comment, has it at `(4:7)`.
+- `unterminated_cross/top.stderr.EXPECT` (D11): `top.spin` includes `a.spin`, which includes `b.spin`, which includes
+  `a.spin` again; each reading opens an `#if` on its line 2 and never closes it. A conditional belongs to the reading of
+  the file it began in, and is reported once, when that reading ends: the inner `a.spin` first (`a.spin:5`), then
+  `b.spin` (`b.spin:4`), then the outer `a.spin` (`a.spin:5`). The golden says `a.spin:5` twice before `b.spin:4`,
+  because OpenSpin matches the frames by the file's name. The image keeps its golden.
+- `dir_errors/top.stderr.EXPECT` (D14): the golden with lines 3 and 4 made `#elseifdef without matching #if` and
+  `#elseifndef without matching #if`.
+- `self_include/top.errout.EXPECT` and `top.exit.EXPECT` (D15): `top.spin` includes itself. The cycle is found at the
+  `#include`, before the file is opened again, and reported in OpenSpin's form of an error about a whole file, then
+  exit 1:
+
+      top.spin : error : Recursive include of top.spin
+
+### The class C files of entries 20 and 29
+
+The pinned binary's own output, captured by `p1gold` as for any golden with the sanitizer scan given the pinned build
+itself. On this host plain `char` is unsigned, which is entry 29's decided behaviour. `dat_local_name_256` never
+refers to its 256-character label, so entry 20's overrun does not reach the image.

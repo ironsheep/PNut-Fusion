@@ -1,6 +1,7 @@
 package preproc_test
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -12,27 +13,39 @@ func stripped(res preproc.Result) string { return strings.ReplaceAll(res.Text, m
 
 const topBody = "' first line is not a directive\nCON\n  v = 1\n"
 
-func TestFirstLineOfAFileIsNeverADirective(t *testing.T) {
+// The byte order mark a file's first line begins with in the merged text is
+// read past, so a directive on a file's first line is one, in the file
+// preprocessed first and in an include alike, in every encoding (ledger entry
+// 29). Characters are read as bytes from 0 to 255 on every host.
+func TestFirstLineOfAFileCanBeADirective(t *testing.T) {
 	got := plain(t, "#define Y 2\nY\n", preproc.State{}, preproc.OpenSpin(false))
-	wantLines(t, got, []string{"#define Y 2", "Y", ""})
+	wantLines(t, got, []string{"", "2", ""})
 	control := plain(t, "\n#define Y 2\nY\n", preproc.State{}, preproc.OpenSpin(false))
 	wantLines(t, control, []string{"", "", "2", ""})
 
 	files := memFS{"top.spin": "\n#include \"inc.spin\"\nY\n", "inc.spin": "#define Y 2\n"}
 	res := runMem(t, files, "top.spin", preproc.State{}, preproc.OpenSpin(false))
-	if res.State.Defs.Defined("Y") {
-		t.Error("the first line of an include was a directive")
+	if !res.State.Defs.Defined("Y") || !strings.HasSuffix(res.Text, "\n2\n") {
+		t.Errorf("the first line of an include was not a directive: %q", res.Text)
+	}
+	for _, src := range []string{"\xEF\xBB\xBF#define Y 2\nY\n", "\xFF\xFE#\x00d\x00e\x00f\x00i\x00n\x00e\x00 \x00Y\x00 \x002\x00\n\x00Y\x00\n\x00"} {
+		if got := plain(t, src, preproc.State{}, preproc.OpenSpin(false)); strings.Join(got, "|") != "|2|" {
+			t.Errorf("%q: lines %q", src, got)
+		}
 	}
 }
 
-func TestUTF16WithoutMarkLosesItsFirstCharacter(t *testing.T) {
+// A file of UTF-16 with no mark is read from its first byte, so its first
+// character is kept (ledger entry 39, D6): the text is that of the same file
+// with its mark.
+func TestUTF16WithoutMarkKeepsItsFirstCharacter(t *testing.T) {
 	nomark := runCase(t, corpus("PREPROC-tests", "utf16_nobom"), predefined(), preproc.OpenSpin(false))
-	const rest = " utf16 test\nCON\n  v = 1\n\nPUB main\n  return v\n"
-	if got := stripped(nomark); got != rest {
-		t.Errorf("no mark: %q, want %q", got, rest)
+	const want = "' utf16 test\nCON\n  v = 1\n\nPUB main\n  return v\n"
+	if got := stripped(nomark); got != want {
+		t.Errorf("no mark: %q, want %q", got, want)
 	}
 	marked := runCase(t, corpus("PREPROC-tests", "utf16_control"), predefined(), preproc.OpenSpin(false))
-	if got, want := stripped(marked), "'"+rest; got != want {
+	if got := stripped(marked); got != want {
 		t.Errorf("with mark: %q, want %q", got, want)
 	}
 }
@@ -67,9 +80,11 @@ func TestUTF8MarkIsReadByte(t *testing.T) {
 	}
 }
 
-func TestCRLFValueKeepsItsCarriageReturn(t *testing.T) {
+// The value of a define on a CRLF line ends before the line's "\r", so a line
+// that uses it is still one line (ledger entry 39, D5).
+func TestCRLFValueEndsBeforeTheLineEnd(t *testing.T) {
 	res := runCase(t, corpus("PREPROC-tests", "crlf_define"), predefined(), preproc.OpenSpin(false))
-	if !strings.Contains(res.Text, "  v = 5\r\r\n") {
+	if !strings.Contains(res.Text, "  v = 5\r\n  w = undefined_symbol\r\n") {
 		t.Errorf("text %q", res.Text)
 	}
 }
@@ -82,11 +97,13 @@ func TestNULEndsALine(t *testing.T) {
 	}
 }
 
-// A file of two bytes is read back from its start after the sniff, and its
-// first byte comes twice.
-func TestTwoByteIncludeRepeatsItsFirstByte(t *testing.T) {
+// After the first bytes are looked at to choose the encoding, the reading
+// goes on from where the text starts, never before the first byte, so a short
+// file is read once, whole (ledger entry 39, D8). A file of two bytes is its
+// two bytes.
+func TestTwoByteIncludeIsReadOnce(t *testing.T) {
 	res := runCase(t, corpus("PREPROC-tests", "include_2byte"), predefined(), preproc.OpenSpin(false))
-	if got, want := stripped(res), topBody+"\n55\nPUB main\n  return v\n"; got != want {
+	if got, want := stripped(res), topBody+"\n5\nPUB main\n  return v\n"; got != want {
 		t.Errorf("%q, want %q", got, want)
 	}
 	control := runCase(t, corpus("PREPROC-tests", "include_3byte_control"), predefined(), preproc.OpenSpin(false))
@@ -95,19 +112,29 @@ func TestTwoByteIncludeRepeatsItsFirstByte(t *testing.T) {
 	}
 }
 
-// A file of one byte is read back before its start. What lies there is read as
-// a NUL, which ends the line and takes its "\n" with it.
-func TestOneByteIncludeStepsBackPastTheStart(t *testing.T) {
+// A file of one byte is that byte. With no line end, it runs into the next
+// line of its includer, as the last line of any included file without a line
+// end does (ledger entry 39, D8).
+func TestOneByteInclude(t *testing.T) {
 	res := runCase(t, corpus("PREPROC-tests", "include_1byte"), predefined(), preproc.OpenSpin(false))
 	if got, want := stripped(res), topBody+"\n5PUB main\n  return v\n"; got != want {
 		t.Errorf("%q, want %q", got, want)
 	}
+	files := memFS{"top.spin": "\n#include \"inc.spin\"\nPUB main\n", "inc.spin": "\xEF\xBB\xBF5"}
+	marked := runMem(t, files, "top.spin", preproc.State{}, preproc.OpenSpin(false))
+	if got, want := stripped(marked), "\n\n5PUB main\n"; got != want {
+		t.Errorf("a one-character file with a mark: %q, want %q", got, want)
+	}
 }
 
+// A file that is one line end is one empty line (ledger entry 39, D8).
 func TestFileOfOnlyANewline(t *testing.T) {
 	res := runCase(t, corpus("PREPROC-tests", "only_newline"), predefined(), preproc.OpenSpin(false))
-	if want := mark + "\n\n"; res.Text != want {
+	if want := mark + "\n"; res.Text != want {
 		t.Errorf("%q, want %q", res.Text, want)
+	}
+	if want := []preproc.Origin{{File: 0, Line: 1}, {File: 0, Line: 2}}; !slices.Equal(res.Lines, want) {
+		t.Errorf("lines %v, want %v", res.Lines, want)
 	}
 }
 
@@ -118,13 +145,15 @@ func TestEmptyFile(t *testing.T) {
 	}
 }
 
+// A name that starts with an underscore is substituted, OpenSpin's own
+// __SPIN__ and __TARGET__ among them (ledger entry 39, D13).
 func TestUnderscoreMacroCorpusCase(t *testing.T) {
 	res := runCase(t, corpus("PREPROC-tests", "underscore_macro"), predefined(), preproc.OpenSpin(false))
-	if !strings.Contains(res.Text, "  v = _X\n") {
-		t.Errorf("_X was substituted: %q", res.Text)
+	if !strings.Contains(res.Text, "  v = 1\n") {
+		t.Errorf("_X was not substituted: %q", res.Text)
 	}
 	got := plain(t, "\n__SPIN__ __TARGET__\n#ifdef __SPIN__\nyes\n#endif\n", predefined(), preproc.OpenSpin(false))
-	wantLines(t, got, []string{"", "__SPIN__ __TARGET__", "", "yes", "", ""})
+	wantLines(t, got, []string{"", "1 P1", "", "yes", "", ""})
 }
 
 func TestCaseSensitiveCorpusCase(t *testing.T) {
@@ -141,20 +170,14 @@ func TestMacroNonRecursiveCorpusCase(t *testing.T) {
 	}
 }
 
+// A brace in a string or in a ' comment opens no comment, so the define after
+// it is substituted, as in the cases' controls (ledger entry 39, D2 and D3).
 func TestBraceCorpusCases(t *testing.T) {
-	for _, tt := range []struct {
-		name      string
-		inComment int
-	}{
-		{"brace_string", 1},
-		{"brace_string_control", 0},
-		{"linecomment_brace", 1},
-		{"linecomment_ctl", 0},
-	} {
-		t.Run(tt.name, func(t *testing.T) {
-			res := runCase(t, corpus("PREPROC-tests", tt.name), predefined(), preproc.OpenSpin(false))
-			if res.State.InComment != tt.inComment {
-				t.Errorf("InComment %d, want %d", res.State.InComment, tt.inComment)
+	for _, name := range []string{"brace_string", "brace_string_control", "linecomment_brace", "linecomment_ctl"} {
+		t.Run(name, func(t *testing.T) {
+			res := runCase(t, corpus("PREPROC-tests", name), predefined(), preproc.OpenSpin(false))
+			if !strings.HasSuffix(res.Text, "  return 1\n") {
+				t.Errorf("X was not substituted: %q", res.Text)
 			}
 		})
 	}

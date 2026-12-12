@@ -47,6 +47,9 @@ type Error struct {
 	// Encoding is set for a file whose text is in an encoding OpenSpin does
 	// not read, which it says on a line of its own before the error.
 	Encoding bool
+	// placeOf names a line of Text by the file it came from and its number
+	// there; when it is nil, each line of Text is the same line of File.
+	placeOf func(n int) (file string, line int)
 }
 
 // msgEncoding is the line OpenSpin prints before the error of a file it
@@ -66,7 +69,7 @@ func (e *Error) Error() string {
 		return e.File + " : error : " + e.Msg + "\n"
 	}
 	d := e.Detail()
-	s := e.File + "(" + strconv.Itoa(d.Line) + ":" + strconv.Itoa(d.Column) + ") : error : " + e.Msg + "\n"
+	s := d.File + "(" + strconv.Itoa(d.Line) + ":" + strconv.Itoa(d.Column) + ") : error : " + e.Msg + "\n"
 	if d.EndOfFile {
 		return s + "Line:\nEnd Of File\nOffending Item: N/A\n"
 	}
@@ -79,8 +82,11 @@ func (e *Error) Error() string {
 
 // Detail is what an Error tells of its place in the object's text.
 type Detail struct {
-	// Line and Column are the place, each from 1; both are 0 for an error of
-	// the object as a whole.
+	// File and Line are the file the place is in and its line there, which
+	// for a line an #include brought into the object's text is the included
+	// file's own; Line and Column are each from 1. File is "" and both are 0
+	// for an error of the object as a whole.
+	File         string
 	Line, Column int
 	// EndOfFile is set for an error at the end of the text, which has no
 	// line and no item to show.
@@ -96,7 +102,7 @@ func (e *Error) Detail() Detail {
 	if e.At == nil {
 		return Detail{}
 	}
-	d := Detail{Line: e.At.Pos.Line, Column: e.At.Pos.Col}
+	d := Detail{File: e.File, Line: e.At.Pos.Line, Column: e.At.Pos.Col}
 	src := e.Text.Src
 	switch {
 	case e.At.Start == e.At.End && e.At.Start >= len(src):
@@ -105,11 +111,14 @@ func (e *Error) Detail() Detail {
 		ls, le := e.Text.LineBounds(e.At.Start)
 		d.Source, d.Item = string(src[ls:le]), string(src[e.At.Start:e.At.End])
 	}
+	if e.placeOf != nil {
+		d.File, d.Line = e.placeOf(d.Line)
+	}
 	return d
 }
 
 // compileError is the error at the compiler found in the text of the object
-// whose file is named file.
-func compileError(file string, text *token.File, at *token.Error) *Error {
-	return &Error{File: file, Msg: string(at.Msg), Text: text, At: at}
+// src, placed in the file and line the text came from.
+func compileError(src *loaded, at *token.Error) *Error {
+	return &Error{File: src.name, Msg: string(at.Msg), Text: src.text, At: at, placeOf: src.placeOf}
 }

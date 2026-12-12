@@ -8,7 +8,7 @@ case align_overflow
 
 case block_line1_two_spaces
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case call_missing_comma
 	file top.spin
@@ -456,7 +456,7 @@ case dat_line_start_operator
 
 case dat_local_name_256
 	file top.spin
-	run no-golden=20 top.spin quiet
+	run no-golden=20 corrects=20 top.spin quiet
 
 case dat_local_nosymbol
 	file top.spin
@@ -564,7 +564,7 @@ case dev_precompile_trailing
 
 case dir_errors
 	file top.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case dot_index_error
 	file top.spin
@@ -758,7 +758,7 @@ case ge_rightb
 
 case high_byte_in_code
 	file top.spin
-	run no-golden=29 top.spin quiet
+	run no-golden=29 corrects=29 top.spin quiet
 
 case if_body_error
 	file top.spin
@@ -783,7 +783,7 @@ case include_badquote
 case include_lineno
 	file top.spin
 	file inc.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case lex_bin_e
 	file top.spin
@@ -915,15 +915,15 @@ case list_overflow_printobj
 
 case local_array_no_bracket
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case local_array_too_big
 	file top.spin
-	run corrects=12 top.spin quiet
+	run corrects=12,32 top.spin quiet
 
 case local_array_undefined
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case local_is_const
 	file top.spin
@@ -931,7 +931,7 @@ case local_is_const
 
 case local_missing_comma
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case locals_total_too_big
 	file top.spin
@@ -1349,11 +1349,11 @@ case ovf_var_two_byte_address
 
 case p2_local_dup_param
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case p2_param_dup_param
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case p2_param_is_var
 	file top.spin
@@ -1778,7 +1778,7 @@ case runtime_limit
 
 case self_include
 	file top.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case size_expr_error
 	file top.spin
@@ -1850,7 +1850,7 @@ case sub_count_256
 
 case sub_header_trailing
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case sub_indented_designator
 	file top.spin
@@ -1866,7 +1866,7 @@ case sub_name_missing
 
 case sub_param_16
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case sub_param_is_const
 	file top.spin
@@ -1874,7 +1874,7 @@ case sub_param_is_const
 
 case sub_param_missing_comma
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case sub_result_is_const
 	file top.spin
@@ -1888,7 +1888,7 @@ case unterminated_cross
 	file top.spin
 	file a.spin
 	file b.spin
-	run top.spin quiet
+	run corrects=39 top.spin quiet
 
 case util_comma_or_end
 	file top.spin
@@ -1896,7 +1896,7 @@ case util_comma_or_end
 
 case util_comma_or_right
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case util_filename_badchar
 	file top.spin
@@ -1925,7 +1925,7 @@ case util_objsym_nameless
 
 case util_pipe_or_end
 	file top.spin
-	run top.spin quiet
+	run corrects=32 top.spin quiet
 
 case util_pubcon_name
 	file top.spin

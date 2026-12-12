@@ -24,7 +24,7 @@ case local_array_8192_accepted
 
 case local_array_negative
 	file top.spin
-	run corrects=11 top.spin quiet
+	run corrects=11,32 top.spin quiet
 
 case nest_8_if_next_control
 	file top.spin
