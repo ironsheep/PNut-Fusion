@@ -374,6 +374,24 @@ func TestP1ListsNameRealAreasAndClasses(t *testing.T) {
 	}
 }
 
+// TestP1GateNamesWhatItHoldsBack holds the names of the areas and classes a
+// gate does not list, and that the committed lists hold nothing back.
+func TestP1GateNamesWhatItHoldsBack(t *testing.T) {
+	if held := enabledP1Gate().unlisted(); len(held) > 0 {
+		t.Errorf("the committed lists hold back %q", held)
+	}
+	var areas []string
+	for _, a := range p1run.Areas {
+		if a.Name != "OBJ" {
+			areas = append(areas, a.Name)
+		}
+	}
+	gate := &p1Gate{areas: areas, classes: []P1Class{P1ClassPlain, P1ClassReport, P1ClassError}}
+	if got, want := gate.unlisted(), []string{"area OBJ", "class -u"}; !slices.Equal(got, want) {
+		t.Errorf("unlisted = %q, want %q", got, want)
+	}
+}
+
 // TestP1CompilerSelection holds how TestP1 picks its compiler.
 func TestP1CompilerSelection(t *testing.T) {
 	env := func(vars map[string]string) func(string) string {

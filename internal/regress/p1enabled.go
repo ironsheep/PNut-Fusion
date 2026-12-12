@@ -55,6 +55,23 @@ func enabledP1Gate() *p1Gate {
 	return &p1Gate{areas: P1EnabledAreas, classes: P1EnabledClasses}
 }
 
+// unlisted names what the gate holds back: each area of the corpus and each
+// run class it does not list, the areas first.
+func (g *p1Gate) unlisted() []string {
+	var names []string
+	for _, a := range p1run.Areas {
+		if !slices.Contains(g.areas, a.Name) {
+			names = append(names, "area "+a.Name)
+		}
+	}
+	for _, class := range P1Classes {
+		if !slices.Contains(g.classes, class) {
+			names = append(names, "class "+string(class))
+		}
+	}
+	return names
+}
+
 // admits reports whether a run of class in area executes.
 func (g *p1Gate) admits(area string, class P1Class) bool {
 	return g == nil || slices.Contains(g.areas, area) && slices.Contains(g.classes, class)

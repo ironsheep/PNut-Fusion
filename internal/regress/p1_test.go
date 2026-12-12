@@ -53,7 +53,9 @@ func p1Argv(runner Runner, run p1corpus.Run) ([]string, error) {
 // corpus's REFERENCE names and is sent every run. PNut-Fusion's binary must
 // report the version the build stamped into it and is sent the runs whose area
 // is in P1EnabledAreas and whose class is in P1EnabledClasses, each with
-// --openspin first; the others are counted as held back. Each run it is sent
+// --openspin first; the others are counted as held back, and a list that holds
+// any back fails the test, since the compiler is then judged on part of the
+// corpus. Each run it is sent
 // has its line-table leg (checkLines), whose summary is printed at the end.
 // The same runs are then sent again on the unified command line
 // (runP1Unified). With p1CompilerEnv
@@ -81,6 +83,9 @@ func TestP1(t *testing.T) {
 		unified = p
 	} else {
 		requireOwnVersion(t, runner)
+	}
+	if held := enabledP1Gate().unlisted(); len(held) > 0 {
+		t.Errorf("P1EnabledAreas and P1EnabledClasses hold back %s; PNut-Fusion is judged on every area and class", strings.Join(held, ", "))
 	}
 	var lines lineLeg
 	var cache cacheLeg
