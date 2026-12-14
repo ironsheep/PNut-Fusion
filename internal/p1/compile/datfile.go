@@ -80,11 +80,10 @@ func fileName(r *reader) (string, *token.Error) {
 		if err != nil || tok.Type != symbols.Con {
 			return "", r.fail(errtext.FilenameNotQuoted)
 		}
-		c := byte(tok.Value)
-		if !fileNameChar(c) {
+		if !fileNameChar(tok.Value) {
 			return "", r.fail(errtext.BadFilenameChar)
 		}
-		name = append(name, c)
+		name = append(name, byte(tok.Value))
 		end := r.end
 		if len(name) > fileNameLimit {
 			return "", r.fail(errtext.FilenameTooLong)
@@ -96,12 +95,15 @@ func fileName(r *reader) (string, *token.Error) {
 	}
 }
 
-// fileNameChar reports whether c may be in the name of a file: a printable
-// ASCII character that no common file system keeps out of a name.
-func fileNameChar(c byte) bool {
-	switch c {
+// fileNameChar reports whether v, a whole constant, may be a character of a
+// file's name: printable ASCII from space to tilde, less the characters common
+// file systems keep out of a name. The constant is judged whole, so a value
+// whose low byte is printable but which is larger than a byte is refused, as
+// DEL (127) is.
+func fileNameChar(v int32) bool {
+	switch v {
 	case '\\', '/', ':', '*', '?', '"', '<', '>', '|':
 		return false
 	}
-	return ' ' <= c && c <= 127
+	return ' ' <= v && v <= '~'
 }

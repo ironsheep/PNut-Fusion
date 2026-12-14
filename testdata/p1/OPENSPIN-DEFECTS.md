@@ -110,6 +110,7 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 50 | a float literal is rounded twice | NEW | | |
 | 51 | `round` of a negative value adds a half and truncates toward zero | NEW | | |
 | 52 | a literal below the smallest normal float rounds to nearest | NEW | | |
+| 53 | a filename character is judged by its low byte, and DEL is accepted | NEW | | |
 
 The 39 `no-golden` markers of the corpus use entries 4, 6, 7, 9, 18, 19, 20, 24, 25, 27, 28, 29,
 33, 35, 39 and 40: 2, 1, 1, 1, 5, 3, 3, 3, 2, 2, 1, 10, 1, 1, 2 and 1 of them, in that order. All are in the focused
@@ -1652,6 +1653,30 @@ does).
 The rule waits on a further run of Parallax's compiler with literals that tell the rules apart (such as `7.0e-45`:
 truncation 4, nearest 5). No run carries `corrects=52`.
 **Difference for users.** None yet.
+
+## 53. A filename character is judged by its low byte, and DEL is accepted - NEW
+
+**Defect.** A name in `FILE`, `OBJ`, `PRECOMPILE` or `ARCHIVE` is a list of constants, one per character.
+`GetFilename` casts each constant to a `char` before it checks it (`Utilities.cpp:492-500`): a constant above 255 is
+judged by its low byte, so `$142` is the letter `B`, and the range check (`> 127 || < 32`) lets DEL (127) through.
+**Reproduced.** `EXCEPT/dat_file_char_del` (`file "a", $7F`): the name is accepted and the compile fails at the file
+search, `Cannot find/open dat file`. `EXCEPT/obj_file_char_wide` (`a : "b", $142`): the name is read as `bB` and the
+compile fails with `bB.spin : error : Can not find/open file.`
+**Controls.** `EXCEPT/dat_file_badchar` (`/`) and `EXCEPT/obj_bad_filename` (the constant 5) are refused with
+"Invalid filename character" in both compilers.
+**Goldens.** `dat_file_char_del/top.errout.GOLD`, `obj_file_char_wide/top.errout.GOLD`.
+**Corrected behaviour.** A name's character is the whole constant, and it must lie from space (`$20`) to tilde (`$7E`)
+and not be one of `\ / : * ? " < > |`. Anything else, DEL, a value above a byte or a negative value, is refused with
+"Invalid filename character", blaming that constant.
+**Authority.** Parallax's compiler checks the whole constant against space and tilde; DEL is a control character no
+file system name needs, and a value that is not a byte is not a character.
+**Runs and expected files.** Both cases' runs `[quiet]` carry `corrects=53` and are held to `top.errout.EXPECT`,
+written by hand in OpenSpin's error form (class H, `EXCEPT-tests/EXPECT-PROVENANCE.md`).
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` (`fileNameChar`) judges the token's whole value; the unit
+test `TestDatFileNameCharacters` holds `$20` and `$7E` accepted, and `$1F`, `$7F`, `$80`, `$142`'s kind (`$141`) and
+`$FFFFFFC1` refused.
+**Difference for users.** OpenSpin accepts DEL in a file name and reads a constant above 255 as its low byte;
+PNut-Fusion refuses both with "Invalid filename character".
 
 ---
 

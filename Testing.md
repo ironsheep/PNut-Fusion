@@ -157,7 +157,7 @@ PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regressi
 
 ### What the corpus holds
 
-The corpus has 675 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
+The corpus has 677 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
 
 | Folder | What it holds |
 | --- | --- |

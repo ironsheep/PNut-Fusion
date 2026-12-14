@@ -1,0 +1,4 @@
+top.spin(5:22) : error : Invalid filename character
+Line:
+        file    "a", $7F
+Offending Item: $7F

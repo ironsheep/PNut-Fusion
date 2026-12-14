@@ -58,6 +58,7 @@ A file is derived by one of these methods, named by its letter below:
 | `unterminated_cross/top.stderr.EXPECT` | 39 (D11) | H | each conditional reported once, at the end of the reading it began in |
 | `dir_errors/top.stderr.EXPECT` | 39 (D14) | G | the directive's own keyword, as lines 2 and 5 name theirs |
 | `self_include/top.{errout,exit}.EXPECT` | 39 (D15) | H | the entry: a cycle detected; OpenSpin's whole-file error form |
+| `{dat_file_char_del,obj_file_char_wide}/top.errout.EXPECT` | 53 | H | the entry: a name's character is a whole constant from space to tilde |
 
 The Parallax batches are the sources and images Propeller Tool v2.9.3 compiled on Windows
 (`dist/WIndows-Runs-batch-001` to `-003` in the maintainers' working tree; not committed).
@@ -194,6 +195,18 @@ further along the line than on line 1.
   exit 1:
 
       top.spin : error : Recursive include of top.spin
+
+### The filename characters of entry 53
+
+Each is written by hand in OpenSpin's error form, as `dat_file_badchar/top.errout.GOLD` and
+`obj_bad_filename/top.errout.GOLD` show the same error for a `/` and for a constant: the existing "Invalid filename
+character", blaming the character's constant, at its line and column, each line ending in LF. OpenSpin takes the
+constant's low byte, accepts the name and fails later, when no file of that name is found.
+
+| Expected file | First line | Line | Item |
+| --- | --- | --- | --- |
+| `dat_file_char_del/top.errout.EXPECT` | `top.spin(5:22) : error : Invalid filename character` | `        file    "a", $7F` | `$7F` |
+| `obj_file_char_wide/top.errout.EXPECT` | `top.spin(2:12) : error : Invalid filename character` | `  a : "b", $142` | `$142` |
 
 ### The class C files of entries 20 and 29
 

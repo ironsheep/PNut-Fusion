@@ -538,3 +538,34 @@ func TestDatFileNames(t *testing.T) {
 		t.Errorf("33 names: %v", err)
 	}
 }
+
+// A name's character is a whole constant from space to tilde: DEL, a control
+// character, a negative value and a value whose low byte alone is printable
+// are each refused, blaming that character.
+func TestDatFileNameCharacters(t *testing.T) {
+	for _, tc := range []struct {
+		char string
+		ok   bool
+	}{
+		{"$20", true},
+		{"$7E", true},
+		{"$1F", false},
+		{"$7F", false},
+		{"$80", false},
+		{"$141", false},
+		{"$FFFFFFC1", false},
+	} {
+		t.Run(tc.char, func(t *testing.T) {
+			f := lexText("PUB main\nDAT\n  file \"a\", " + tc.char + "\n")
+			_, err := DatFileNames(f, symbols.NewTable())
+			switch {
+			case tc.ok && err != nil:
+				t.Fatal(report(f, err))
+			case !tc.ok && (err == nil || err.Msg != errtext.BadFilenameChar):
+				t.Fatalf("error %v, want %q", err, errtext.BadFilenameChar)
+			case !tc.ok && string(f.Src[err.Start:err.End]) != tc.char:
+				t.Errorf("blames %q, want %q", f.Src[err.Start:err.End], tc.char)
+			}
+		})
+	}
+}

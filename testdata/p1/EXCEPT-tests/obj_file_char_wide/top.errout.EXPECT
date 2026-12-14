@@ -1,0 +1,4 @@
+top.spin(2:12) : error : Invalid filename character
+Line:
+  a : "b", $142
+Offending Item: $142

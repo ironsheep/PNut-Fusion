@@ -364,6 +364,10 @@ case dat_file_badname
 	file top.spin
 	run top.spin quiet
 
+case dat_file_char_del
+	file top.spin
+	run corrects=53 top.spin quiet
+
 case dat_file_missing
 	file top.spin
 	run top.spin quiet
@@ -993,6 +997,10 @@ case obj_count_zero
 case obj_dup_name
 	file top.spin
 	run top.spin quiet
+
+case obj_file_char_wide
+	file top.spin
+	run corrects=53 top.spin quiet
 
 case obj_gt64k_control
 	file top.spin
