@@ -8,7 +8,7 @@ on:
 # Go and golangci-lint match the dev container (.devcontainer/Dockerfile), so a
 # lint or test result here is the one you get locally. Bump them together.
 env:
-  GO_VERSION: '1.27'
+  GO_VERSION: '1.27.2' # the exact release of release.yml's GO_VERSION
   GOLANGCI_LINT_VERSION: v2.14.0
 
 jobs:

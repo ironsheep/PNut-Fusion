@@ -4,6 +4,8 @@
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
 #   make regress    builds dist/pnut-fusion with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary; prints each declared case
 #   make regress-inproc the same suites through the in-process compiler, for development speed
+#   make release-linux VERSION=x.y.z  builds the release's two Linux binaries, as release.yml builds them, from a clone of HEAD tagged v<VERSION> -> dist/release-linux/ with the sha256 lines of the tag message; HEAD must be committed
+#   make regress-release VERSION=x.y.z  the golden suites against both binaries of release-linux (the amd64 one under emulation on an arm64 host)
 #   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
 #   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
@@ -94,7 +96,7 @@ export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # One by default, so a run leaves the machine's other work its share.
 P1_PARALLEL ?= 1
 
-.PHONY: all build test regress regress-inproc regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
+.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
 
 all: build
 
@@ -118,6 +120,33 @@ regress: build
 # binary is built, so it certifies nothing.
 regress-inproc:
 	$(REGRESS) -run '$(REGRESS_RUN)'
+
+# The release's two Linux binaries, built the way release.yml builds them: the
+# Go toolchain RELEASE_GO exactly (GOTOOLCHAIN selects that patch release even
+# when the local go is newer, and fetches it when the local go is older), in a
+# fresh clone of HEAD tagged v$(VERSION), so the binary carries the commit, the
+# tag and an unmodified tree, as the release's checkout of the tag gives it.
+# RELEASE_GO is read from the GO_VERSION of .github/workflows/release.yml, so
+# the two cannot differ. Only a commit can be built: a working tree with changes
+# is refused. tag-message.txt in the output holds each binary's sha256, which the
+# release workflow checks its own builds against when the tag is created with
+# it (git tag -a v<VERSION> -F dist/release-linux/tag-message.txt).
+RELEASE_GO    := $(shell sed -n "s/^  GO_VERSION: '\([^']*\)'.*/\1/p" .github/workflows/release.yml)
+RELEASE_LINUX ?= $(DIST)/release-linux
+release-linux:
+	@[ "$(origin VERSION)" = "command line" ] || { echo "release-linux: pass the version to tag, VERSION=x.y.z" >&2; exit 2; }
+	@[ -n "$(RELEASE_GO)" ] || { echo "release-linux: no GO_VERSION in .github/workflows/release.yml" >&2; exit 1; }
+	tools/release-hashes.sh build $(VERSION) $(RELEASE_LINUX) $(RELEASE_GO)
+
+# The certifying runs for both CPUs: the same golden suites as regress, against
+# each of the two files release-linux built, which are the files the release
+# ships when their hashes match; an arm64 host runs the amd64 one under
+# emulation. Each binary is held to the version it was built with.
+regress-release: release-linux
+	@for bin in pnut-fusion-linux-arm64 pnut-fusion-linux-x64; do \
+	  echo "regress-release: $$bin"; \
+	  PNUT_FUSION_COMPILER=$(abspath $(RELEASE_LINUX))/$$bin PNUT_FUSION_P1_COMPILER=$(abspath $(RELEASE_LINUX))/$$bin PNUT_FUSION_STAMPED_VERSION=$(VERSION) $(REGRESS) -run '$(REGRESS_RUN)' || exit 1; \
+	done
 
 # Only the golden suites run against an external compiler; it must report
 # the level testdata/p2/REFERENCE names.
@@ -216,7 +245,13 @@ coverage-report:
 # make test stay skips. Step 10 runs git check-ignore without -v: only that
 # form leaves out the negated matches that keep docs/coverage tracked, so exit 1
 # (nothing ignored) is the pass. The n/13 labels are read by docaudit and
-# covercheck: a step added or removed changes every one of them.
+# covercheck: a step added or removed changes every one of them. Step 3 builds
+# the release's Linux binaries from the committed tree and regresses both; it
+# takes the place of make regress, whose binary differs from the arm64 one only
+# in its stamp. Since only a commit is built, the gate refuses a tree with
+# changes, and after step 13 it checks that the gate left the tree and HEAD as
+# it found them, since the sha256 of those binaries are what the release is
+# checked against.
 GATE_ON  := env PNUT_FUSION_P1_REQUIRE_REFS=1
 GATE_OFF := env -u PNUT_FUSION_P1_REQUIRE_REFS
 release-gate:
@@ -225,8 +260,8 @@ release-gate:
 	@$(GATE_OFF) $(MAKE) --no-print-directory lint
 	@echo "release-gate $(VERSION): 2/13 test"
 	@$(GATE_OFF) $(MAKE) --no-print-directory test
-	@echo "release-gate $(VERSION): 3/13 regress"
-	@$(GATE_OFF) $(MAKE) --no-print-directory regress
+	@echo "release-gate $(VERSION): 3/13 regress-release"
+	@$(GATE_OFF) $(MAKE) --no-print-directory regress-release
 	@echo "release-gate $(VERSION): 4/13 regress-ref, regress-diff"
 	@command -v '$(PNUT_TS)' >/dev/null || { echo "release-gate: step 4 regress-ref: reference compiler $(PNUT_TS) is missing" >&2; exit 1; }
 	@$(GATE_OFF) $(MAKE) --no-print-directory regress-ref
@@ -260,6 +295,7 @@ release-gate:
 	@tools/changelog-section.sh $(VERSION)
 	@echo "release-gate $(VERSION): 13/13 doc-audit -strict"
 	@$(GATE_OFF) $(MAKE) --no-print-directory doc-audit DOC_AUDIT_FLAGS=-strict
+	@tools/release-hashes.sh confirm $(RELEASE_LINUX)
 	@go run ./tools/covercheck -summary -version $(VERSION) -stats $(COVSTATS)
 
 # Exits non-zero, leaving the committed extract as it was, when REF_ASM is

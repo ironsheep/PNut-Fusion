@@ -17,14 +17,21 @@ on:
         description: 'Dry run (skip release creation)'
         type: boolean
         default: false
+      break_smoke:
+        description: 'Test the safeguard: the smoke tests expect a version no binary reports, so they must fail and the release must not be created'
+        type: boolean
+        default: false
 
 # Least privilege: every job reads; only the release job writes (it creates the release).
 permissions:
   contents: read
 
 env:
-  # Same Go as the dev container and ci.yml. Bump them together.
-  GO_VERSION: '1.27'
+  # The exact Go patch release the binaries are built with, the one the dev
+  # container has and the Makefile's RELEASE_GO names (make release-linux stops
+  # when they differ), so that a build here is the build the release gate
+  # regressed. Bump them together, and go.mod's toolchain line with them.
+  GO_VERSION: '1.27.2'
   # The command's main package and the name its binary ships under. Change both
   # here if the layout differs; the build fails clearly if MAIN_PACKAGE is absent.
   MAIN_PACKAGE: ./cmd/pnut-fusion
@@ -83,12 +90,25 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: tools/changelog-section.sh "${{ steps.version.outputs.VERSION }}" > /dev/null
 
+      # The Go tool stamps a binary as built from a modified tree when any file
+      # is untracked, and the release gate's binaries are stamped as unmodified,
+      # so nothing may have been added to the checkout by now.
+      - name: Check the tree is unmodified
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "ERROR: the checkout has changes before the build; the binaries would be stamped as built from a modified tree" >&2
+            git status --short >&2
+            exit 1
+          fi
+
       # Pure Go, so all six targets cross-compile from this one runner.
       # -X main.version receives the tag version; declare `var version = "dev"`
       # in package main to use it (the linker ignores -X for a missing variable).
+      # GOTOOLCHAIN names the exact Go release, whatever go is on the path.
       - name: Build standalone executables
         env:
           CGO_ENABLED: 0
+          GOTOOLCHAIN: go${{ env.GO_VERSION }}
         run: |
           if [ ! -d "${MAIN_PACKAGE}" ]; then
             echo "ERROR: main package '${MAIN_PACKAGE}' not found; set MAIN_PACKAGE at the top of release.yml" >&2
@@ -128,6 +148,21 @@ jobs:
             *) echo "ERROR: -V does not report ${WANT}" >&2; exit 1 ;;
           esac
 
+      # The release gate (make release-gate) built and regressed the two Linux
+      # binaries from this commit and put their sha256 in the message of the
+      # annotated tag. A binary that differs was not regressed. A branch run has
+      # no tag to read, so it only lists what it built.
+      - name: Check the Linux binaries against the release gate
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+            git fetch --quiet --force --no-tags origin "refs/tags/${TAG}:refs/tags/${TAG}"
+            tools/release-hashes.sh check "${TAG}" pkgs
+          else
+            echo "Not a tag: the Linux binaries are not compared with the release gate's. Built:"
+            sha256sum "pkgs/${BINARY_NAME}-linux-x64" "pkgs/${BINARY_NAME}-linux-arm64"
+          fi
+
       - name: Prepare package contents
         run: |
           PACKED_VERSION="${{ steps.version.outputs.PACKED_VERSION }}"
@@ -163,6 +198,22 @@ jobs:
           for platform in win-x64 win-arm64 linux-x64 linux-arm64; do
             zip -r "../pnut-fusion-${platform}-${PACKED_VERSION}.zip" "pnut-fusion-${platform}-${PACKED_VERSION}"
             echo "Created: pnut-fusion-${platform}-${PACKED_VERSION}.zip"
+          done
+
+      # The license and the third-party notices travel together in every package.
+      - name: Check the packages hold the notices beside the license
+        run: |
+          PACKED_VERSION="${{ steps.version.outputs.PACKED_VERSION }}"
+          for platform in win-x64 win-arm64 linux-x64 linux-arm64; do
+            ZIP="pnut-fusion-${platform}-${PACKED_VERSION}.zip"
+            for doc in LICENSE.txt THIRD-PARTY-NOTICES.md; do
+              WANT="pnut-fusion-${platform}-${PACKED_VERSION}/pnut_fusion/${doc}"
+              if ! unzip -Z1 "$ZIP" | grep -qxF "$WANT"; then
+                echo "ERROR: ${ZIP} does not hold ${WANT}" >&2
+                exit 1
+              fi
+            done
+            echo "${ZIP}: LICENSE.txt and THIRD-PARTY-NOTICES.md present"
           done
 
       - name: Upload Windows/Linux packages
@@ -600,6 +651,66 @@ jobs:
             fi
           done
 
+      # What ships is the DMG inside the zip, so that is what is tested: the zip
+      # is opened, the DMG mounted, and the smoke tests run on the binary in it,
+      # which is the one signed above. The runner is Apple silicon, so the x64
+      # binary runs under Rosetta 2, installed here if the image lacks it. A
+      # failure stops this job, and with it the release.
+      - name: Smoke-test the macOS binaries as shipped
+        env:
+          EXPECT_VERSION: ${{ inputs.break_smoke && 'a-version-no-binary-reports' || needs.build.outputs.TAG_VERSION }}
+        run: |
+          RESULT=0
+          for arch in x64 arm64; do
+            echo "::group::macos-${arch}"
+            ZIP="pnut-fusion-macos-${arch}-${PACKED_VERSION}.zip"
+            DMG="pnut-fusion-macos-${arch}-${PACKED_VERSION}.dmg"
+            WORK="$RUNNER_TEMP/smoke-${arch}"
+            MNT="$WORK/mnt"
+            rm -rf "$WORK"
+            mkdir -p "$WORK/zip" "$MNT"
+
+            if [ "$arch" = x64 ] && [ "$(uname -m)" = arm64 ]; then
+              if ! arch -x86_64 /usr/bin/true 2>/dev/null; then
+                echo "Rosetta 2 is missing on this runner; installing it"
+                softwareupdate --install-rosetta --agree-to-license || true
+              fi
+              if ! arch -x86_64 /usr/bin/true 2>/dev/null; then
+                echo "ERROR: Rosetta 2 is not available on this runner, so the x64 binary cannot be run" >&2
+                RESULT=1
+                echo "::endgroup::"
+                continue
+              fi
+            fi
+
+            if [ ! -f "$ZIP" ]; then
+              echo "ERROR: ${ZIP} was not built" >&2
+              RESULT=1
+              echo "::endgroup::"
+              continue
+            fi
+            unzip -q "$ZIP" -d "$WORK/zip"
+            hdiutil attach -nobrowse -readonly -noverify -mountpoint "$MNT" "$WORK/zip/$DMG"
+
+            DIR="$MNT/pnut_fusion"
+            for doc in LICENSE.txt THIRD-PARTY-NOTICES.md; do
+              if [ ! -f "$DIR/$doc" ]; then
+                echo "ERROR: ${DMG} does not hold pnut_fusion/${doc}" >&2
+                RESULT=1
+              fi
+            done
+            if [ "$SIGNING_ENABLED" = true ]; then
+              codesign --verify --strict --verbose=2 "$DIR/${BINARY_NAME}" || RESULT=1
+            else
+              echo "No signing certificate: the binary is unsigned"
+            fi
+            bash tools/release-smoke.sh "$DIR/${BINARY_NAME}" "$EXPECT_VERSION" || RESULT=1
+
+            hdiutil detach "$MNT" || hdiutil detach "$MNT" -force || true
+            echo "::endgroup::"
+          done
+          exit $RESULT
+
       - name: Upload macOS ZIPs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -607,11 +718,47 @@ jobs:
           path: pnut-fusion-macos-*.zip
           retention-days: 5
 
+  # The Windows binaries are not signed. The x64 package is opened and its
+  # binary smoke-tested on Windows; the arm64 binary is the same Go code for
+  # another CPU, and its Windows behaviour is the one tested here.
+  smoke-windows:
+    name: Smoke Windows x64
+    runs-on: windows-latest
+    needs: build
+    env:
+      PACKED_VERSION: ${{ needs.build.outputs.PACKED_VERSION }}
+      EXPECT_VERSION: ${{ inputs.break_smoke && 'a-version-no-binary-reports' || needs.build.outputs.TAG_VERSION }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Download ZIP packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: packages-zip
+          path: zips/
+
+      - name: Unpack the win-x64 package
+        shell: pwsh
+        run: Expand-Archive -Path "zips/pnut-fusion-win-x64-$env:PACKED_VERSION.zip" -DestinationPath winpkg
+
+      - name: Smoke-test the Windows x64 binary as shipped
+        shell: bash
+        run: |
+          DIR="winpkg/pnut-fusion-win-x64-${PACKED_VERSION}/pnut_fusion"
+          for doc in LICENSE.txt THIRD-PARTY-NOTICES.md; do
+            if [ ! -f "$DIR/$doc" ]; then
+              echo "ERROR: the package does not hold pnut_fusion/${doc}" >&2
+              exit 1
+            fi
+          done
+          bash tools/release-smoke.sh "$DIR/${BINARY_NAME}.exe" "$EXPECT_VERSION"
+
   # Create GitHub Release
   release:
     name: Create Release
     runs-on: ubuntu-latest
-    needs: [build, macos-sign]
+    needs: [build, macos-sign, smoke-windows]
     if: ${{ !inputs.dry_run && startsWith(github.ref, 'refs/tags/') }}
     permissions:
       contents: write

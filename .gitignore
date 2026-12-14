@@ -28,6 +28,11 @@ profile.cov
 # Build output (make build / make cross)
 /dist/
 
+# The release workflow's build and package folders: ignored, so the binaries it
+# builds one after another are not stamped as built from a modified tree
+/pkgs/
+/packages/
+
 # Hardware probes: compiler outputs are rebuilt from the .spin2; sources, README and logs are kept
 /hw-probes/*.bin
 /hw-probes/*.lst
