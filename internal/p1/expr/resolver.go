@@ -20,6 +20,7 @@ package expr
 
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/pfloat"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
@@ -407,13 +408,13 @@ func (r *Resolver) constant() (constant, ok bool) {
 		}
 		v := r.slot(r.depth - 1)
 		r.depth--
-		r.term = int32(intToFloat(v))
+		r.term = int32(pfloat.FromInt(v))
 		return true, true
 
 	case symbols.Round, symbols.Trunc:
-		convert := floatToInt
+		convert := pfloat.Trunc
 		if r.tok.Type == symbols.Round {
-			convert = roundHalfAway
+			convert = pfloat.Round
 		}
 		keyword := r.at
 		if r.mode == float {
@@ -432,9 +433,9 @@ func (r *Resolver) constant() (constant, ok bool) {
 		}
 		v := r.slot(r.depth - 1)
 		r.depth--
-		term, inRange := convert(bitsToFloat(v))
+		term, inRange := convert(uint32(v))
 		if !inRange && !r.undefined {
-			// The value is beyond an int32; the error blames the ROUND or
+			// The magnitude is 2**31 or more; the error blames the ROUND or
 			// TRUNC that converts it. A value with an undefined name in it is
 			// not yet known, and is not judged.
 			r.err = errtext.FloatOverflow

@@ -273,6 +273,30 @@ func TestDocCorrections(t *testing.T) {
 	}
 }
 
+// TestMarkedRuns pins which program runs each kind of mark names: the
+// default, unused, listing and documentation runs are modes 0 to 4, the tree
+// and symbols reports 5 and 6.
+func TestMarkedRuns(t *testing.T) {
+	for _, tc := range []struct {
+		runs markedRuns
+		want []int
+	}{
+		{allRuns, []int{0, 1, 2, 3, 4, 5, 6}},
+		{unusedRuns, []int{1, 2}},
+		{compileRuns, []int{0, 1, 2, 3, 4}},
+	} {
+		var got []int
+		for i := range programModes {
+			if tc.runs.has(i) {
+				got = append(got, i)
+			}
+		}
+		if !slices.Equal(got, tc.want) {
+			t.Errorf("marked runs %d name modes %v, want %v", tc.runs, got, tc.want)
+		}
+	}
+}
+
 // TestExitCorrectedRuns holds the committed PROGRAMS manifest to the rule the
 // import marks the report runs by (markExitRuns): a top's tree and symbols
 // runs carry corrects=2 exactly when its default compile writes an image,

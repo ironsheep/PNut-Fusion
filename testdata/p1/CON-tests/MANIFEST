@@ -29,7 +29,7 @@ case con_ctl
 
 case con_float_fold
 	file top.spin
-	run corrects=49,50,51 top.spin quiet
+	run corrects=28 top.spin quiet
 
 case con_float_fold_e24
 	file top.spin
@@ -89,7 +89,7 @@ case enum_forward
 
 case float_double_normal
 	file top.spin
-	run top.spin listing quiet
+	run corrects=50 top.spin listing quiet
 
 case float_double_normal_e24
 	file top.spin
@@ -98,6 +98,10 @@ case float_double_normal_e24
 case float_forms
 	file top.spin
 	run top.spin listing quiet
+
+case float_values
+	file top.spin
+	run corrects=49,50,51,52 top.spin quiet
 
 case free_only
 	file top.spin

@@ -5,13 +5,15 @@ import (
 	"math/bits"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/pfloat"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 )
 
 // The folding of one operator over constants. An integer constant is an int32
-// and a float constant is the bits of a float32, and neither form depends on
-// the host: every operation Go leaves to the machine goes through one of the
-// functions below that gives it one result.
+// and a float constant is the bits of an IEEE single, and neither form depends
+// on the host: every integer operation Go leaves to the machine goes through
+// one of the functions below that gives it one result, and every float one is
+// integer arithmetic in package pfloat.
 
 // intOnly reports whether op is defined over integers only. Such an operator
 // turns an expression to integer mode, and is an error in a float one.
@@ -97,62 +99,73 @@ func foldInt(op symbols.Operator, a, b int32) (int32, errtext.Error) {
 	return 0, ""
 }
 
-// foldFloat applies op to the float32 bit patterns a and b; a unary operator
-// ignores b. The result is a bit pattern, with a NaN that arithmetic makes
-// the one floatBits gives. The only error is the square root of a negative number. An operator
-// that is defined over integers only never reaches it.
+// foldFloat applies op to the floats a and b, the bits of IEEE singles; a
+// unary operator ignores b. The arithmetic is Parallax's (package pfloat),
+// which has no infinity and no NaN: a result too large for a float, a division
+// by zero, and a comparison whose difference is too large are the error
+// errtext.FloatOverflow, and the square root of a value with its sign set,
+// -0.0 included, is errtext.SqrtOfNegative. An operator that is defined over
+// integers only never reaches it.
 func foldFloat(op symbols.Operator, a, b uint32) (uint32, errtext.Error) {
-	x, y := math.Float32frombits(a), math.Float32frombits(b)
-	var r float32
+	var (
+		r  uint32
+		ok bool
+	)
 	switch op {
-	case symbols.OpMin:
-		r = x
-		if x < y {
-			r = y
-		}
-	case symbols.OpMax:
-		r = x
-		if x > y {
-			r = y
-		}
 	case symbols.OpNeg:
-		// Negation and absolute value act on the sign bit alone, whatever the
-		// bits are.
+		// Negation and absolute value act on the sign bit alone.
 		return a ^ signBit, ""
 	case symbols.OpAbs:
 		return a &^ signBit, ""
 	case symbols.OpAdd:
-		r = x + y
+		r, ok = pfloat.Add(a, b)
 	case symbols.OpSub:
-		r = x - y
+		r, ok = pfloat.Sub(a, b)
 	case symbols.OpMul:
-		r = x * y
+		r, ok = pfloat.Mul(a, b)
 	case symbols.OpDiv:
-		r = x / y
+		r, ok = pfloat.Div(a, b)
 	case symbols.OpSqr:
-		if x < 0 {
+		if r, ok = pfloat.Sqrt(a); !ok {
 			return 0, errtext.SqrtOfNegative
 		}
-		r = float32(math.Sqrt(float64(x)))
 	case symbols.OpLogAnd:
+		// A float is true when any bit is set, -0.0 included.
 		return flag(a != 0 && b != 0), ""
 	case symbols.OpLogOr:
 		return flag(a != 0 || b != 0), ""
 	case symbols.OpLogNot:
 		return flag(a == 0), ""
-	case symbols.OpCmpB, symbols.OpCmpA, symbols.OpCmpNe, symbols.OpCmpE, symbols.OpCmpBe, symbols.OpCmpAe:
-		// A NaN is neither less nor greater than anything, so it is equal.
-		return flag(compare(op, x < y, x > y)), ""
+	default:
+		// The limits and the comparisons, the operators left, go by the sign
+		// of a - b.
+		var c int
+		if c, ok = pfloat.Compare(a, b); !ok {
+			return 0, errtext.FloatOverflow
+		}
+		switch op {
+		case symbols.OpMin: // #> limits the minimum: the result is at least b
+			if c < 0 {
+				return b, ""
+			}
+			return a, ""
+		case symbols.OpMax: // <# limits the maximum: the result is at most b
+			if c > 0 {
+				return b, ""
+			}
+			return a, ""
+		}
+		return flag(compare(op, c < 0, c > 0)), ""
 	}
-	return floatBits(r), ""
+	if !ok {
+		return 0, errtext.FloatOverflow
+	}
+	return r, ""
 }
 
 const (
 	signBit  = 0x80000000
-	nanBits  = 0x7FC00000
 	floatOne = 0x3F800000
-	// intLow is the least int32. Its magnitude, 2**31, is exact as a float32.
-	intLow = -(1 << 31)
 )
 
 // compare reports whether the comparison op holds, given whether the left
@@ -199,78 +212,6 @@ func flag(b bool) uint32 {
 // instruction, and a count of 32 or more is undefined in C++ (ledger entry 27);
 // the hosts it was built for agree with the modulus.
 func shiftCount(count int32) uint { return uint(count) & 31 }
-
-// floatToInt is TRUNC of the float32 f: f truncated toward zero. It is false
-// when the result is beyond the range of an int32, infinity included, which
-// is the error "Floating-point overflow", as Parallax's compiler reports it
-// (ledger entry 28). NaN gives 0. Go leaves an out-of-range conversion to the
-// machine, and so does OpenSpin's C++, so no such conversion is made here.
-func floatToInt(f float32) (int32, bool) {
-	switch {
-	case f != f:
-		return 0, true
-	case f >= -intLow, f < intLow:
-		return 0, false
-	}
-	return int32(f), true
-}
-
-// intToFloat is FLOAT of the integer v: the float32 nearest to it, and of two
-// equally near, the one farther from zero, as Parallax's compiler rounds
-// (ledger entry 49). Go's conversion, and OpenSpin's, take the even one.
-func intToFloat(v int32) uint32 {
-	m := uint32(v)
-	if v < 0 {
-		m = -m // the magnitude; that of the least int32, 2**31, is exact
-	}
-	if n := bits.Len32(m); n > floatPrecision {
-		shift := uint(n - floatPrecision)
-		half := uint32(1) << (shift - 1)
-		rounded := m >> shift
-		if m&(half<<1-1) >= half {
-			rounded++
-		}
-		m = rounded << shift // at most 2**31, and exact as a float32
-	}
-	r := math.Float32bits(float32(m))
-	if v < 0 {
-		r |= signBit
-	}
-	return r
-}
-
-// floatPrecision is the number of significant bits of a float32.
-const floatPrecision = 24
-
-// bitsToFloat is the float32 whose bits are those of the constant v.
-func bitsToFloat(v int32) float32 { return math.Float32frombits(uint32(v)) }
-
-// floatBits returns the bits of f, with every NaN given as one: the quiet NaN
-// with no sign and no payload. A NaN's sign and payload are what a host's
-// arithmetic happens to make of it, and OpenSpin's listing shows 7FC00000 for
-// 0.0 / 0.0 (ledger entry 28).
-func floatBits(f float32) uint32 {
-	if f != f {
-		return nanBits
-	}
-	return math.Float32bits(f)
-}
-
-// roundHalfAway is ROUND of the float32 f: its magnitude plus 0.5 in single
-// precision, truncated, with the sign of f. A half goes away from zero, as in
-// Parallax's compiler (ledger entry 51): -2.5 gives -3, -0.6 gives -1 and
-// -1.6 gives -2. It is false when the result is beyond the range of an int32,
-// as floatToInt is.
-func roundHalfAway(f float32) (int32, bool) {
-	if f < 0 {
-		m := -f + 0.5
-		if m > -intLow {
-			return 0, false
-		}
-		return int32(-int64(m)), true
-	}
-	return floatToInt(f + 0.5)
-}
 
 // quotient is a / b, truncated. A divisor of 0 is the error, where OpenSpin's
 // C++ leaves the result undefined and has the error it never raises (ledger

@@ -361,10 +361,14 @@ func TestLexicalErrors(t *testing.T) {
 		{"x 1e999", errtext.FloatOutOfRange, 2, 7, und},
 		{"x 1e39", errtext.FloatOutOfRange, 2, 6, und},
 		{"x 3.5e38", errtext.FloatOutOfRange, 2, 8, und},
-		{"x 3.4028236e38", errtext.FloatOutOfRange, 2, 14, und},
-		{"x 340282356779733661637539395458142568448.0", errtext.FloatOutOfRange, 2, 43, und}, // the tie with 2**128
+		{"x 3.4028238e38", errtext.FloatOutOfRange, 2, 14, und},
+		{"x 340282356779733661637539395458142568448.0", errtext.FloatOutOfRange, 2, 43, und},
+		// An exponent past 255 is refused, whatever the number.
 		{"x 1e-310", errtext.FloatOutOfRange, 2, 8, und},
 		{"x 1e-400 y", errtext.FloatOutOfRange, 2, 9, und},
+		{"x 1e-307", errtext.FloatOutOfRange, 2, 8, und}, // OpenSpin: 0
+		{"x 0e-400", errtext.FloatOutOfRange, 2, 8, und}, // OpenSpin: 0
+		{"x 1e256", errtext.FloatOutOfRange, 2, 7, und},
 		{"x %101e", errtext.FloatOutOfRange, 2, 3, und},
 	} {
 		f := lex(tc.src)
@@ -399,30 +403,32 @@ func TestFloatLength(t *testing.T) {
 }
 
 func TestNumbers(t *testing.T) {
-	// Each value was printed by OpenSpin's listing for the same literal, but
-	// where Parallax's compiler gave another, which is noted.
+	// Each float is the bits Parallax's compiler reads the literal as; where
+	// OpenSpin's listing shows others, they are noted.
 	for _, tc := range []struct {
 		src  string
 		typ  symbols.Type
 		bits uint32
 		next string // the text of the element after the literal, if any
 	}{
-		{"16777217.0", symbols.ConFloat, 0x4B800001, ""},                   // Parallax: a tie goes away from zero; OpenSpin 4B800000
-		{"1.00000017881393432617187499", symbols.ConFloat, 0x3F800001, ""}, // Parallax: rounded once; OpenSpin 3F800002
+		{"16777217.0", symbols.ConFloat, 0x4B800001, ""},                   // a tie goes away from zero; OpenSpin 4B800000
+		{"1.00000017881393432617187499", symbols.ConFloat, 0x3F800001, ""}, // nine digits are read; OpenSpin 3F800002
 		{"16777219.0", symbols.ConFloat, 0x4B800002, ""},
 		{"16777221.0", symbols.ConFloat, 0x4B800003, ""}, // a tie the even rule takes down
 		{"1.5", symbols.ConFloat, 0x3FC00000, ""},
 		{"0.0", symbols.ConFloat, 0, ""},
-		{"3.4028235677973366e38", symbols.ConFloat, 0x7F7FFFFF, ""}, // just under the tie with 2**128
-		{"1.17549435e-38", symbols.ConFloat, 0x00800000, ""},        // the smallest normal float32
-		{"1.0e-40", symbols.ConFloat, 0x000116C2, ""},               // Parallax and OpenSpin agree
+		{"9.4", symbols.ConFloat, 0x41166667, ""},            // 94 times the float of 0.1; OpenSpin 41166666
+		{"3.4028237e38", symbols.ConFloat, 0x7F7FFFFF, ""},   // its float rounds down to the largest float
+		{"1.17549435e-38", symbols.ConFloat, 0x007FFFFF, ""}, // the product falls below the normal range, truncated; OpenSpin 00800000
+		{"1.0e-40", symbols.ConFloat, 0x000116C2, ""},
 		{"3.4e38", symbols.ConFloat, 0x7F7FC99E, ""},
 		{"3.4028235e38", symbols.ConFloat, 0x7F7FFFFF, ""},
 		{"1e-46", symbols.ConFloat, 0, ""},
 		{"3.0e-45", symbols.ConFloat, 2, ""},
 		{"1e-40", symbols.ConFloat, 0x000116C2, ""},
-		{"1e-307", symbols.ConFloat, 0, ""},
-		{"0e-400", symbols.ConFloat, 0, ""},
+		{"1.0e-45", symbols.ConFloat, 0, ""}, // OpenSpin 1
+		{"1e-255", symbols.ConFloat, 0, ""},
+		{"0e255", symbols.ConFloat, 0, ""},
 		{"4294967295", con, 0xFFFFFFFF, ""},
 		{"1e", symbols.ConFloat, 0x3F800000, ""},
 		{"1.5e+", symbols.ConFloat, 0x3FC00000, ""},

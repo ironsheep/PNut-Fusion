@@ -23,7 +23,7 @@
 #   adjudication: Spin Tools behaviour
 #   authority:    arithmetic (the nearest float32 to pi is $40490FDB); SymbolEngine.cpp:285
 #
-# FLOATPREC: 12 research cases, 1 committed top (11 not committed, listed below); 2 lines: image-differs-same-size 2
+# FLOATPREC: 12 research cases, 1 committed top (11 not committed, listed below), 1 focused top; 3 lines: image-differs-same-size 3
 #   what differs: constant float expressions are evaluated in double precision
 #   adjudication: Spin Tools behaviour
 #   authority:    IEEE single-precision arithmetic; ExpressionResolver.cpp:627-631, 816-843
@@ -2149,6 +2149,7 @@ CON-tests/con_int_fold/top.spin	default	REJ-NOTDAT
 CON-tests/con_int_fold_e26/top.spin	default	SCL-HIGH
 CON-tests/dev_block_ok/top.spin	default	REJ-DEVBLOCK
 CON-tests/dup_same_value_accepted/top.spin	default	REJ-DUPCONST
+CON-tests/float_values/top.spin	default	FLOATPREC
 CON-tests/lang_operators_const/top.spin	default	REJ-NOTDAT
 CON-tests/line1col/line2_space.spin	default	OS-BLOCK-COL-LINE1
 CON-tests/stack_negative/top.spin	default	OS-NEGATIVE

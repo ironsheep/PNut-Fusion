@@ -102,31 +102,55 @@ func (m runMark) attributes() string {
 	return strings.Join(attrs, " ")
 }
 
+// markedRuns says which runs of a marked top a mark names.
+type markedRuns int
+
+const (
+	allRuns     markedRuns = iota // every run
+	unusedRuns                    // the runs under -u
+	compileRuns                   // every run but the tree and symbols reports: the runs that write the image or the listing
+)
+
+// has reports whether the run of programModes index i is one of r.
+func (r markedRuns) has(i int) bool {
+	switch r {
+	case unusedRuns:
+		return unusedMode(i)
+	case compileRuns:
+		return !slices.Contains(exitCorrectedModes(), i)
+	}
+	return true
+}
+
 // markedTops are the tops whose runs name entries of the committed ledger
-// (testdata/p1/OPENSPIN-DEFECTS.md): every run of a top in the case of one of
-// these, or only its unused runs. A noGolden entry is a result that rests on
+// (testdata/p1/OPENSPIN-DEFECTS.md): the runs of a top in the case of one of
+// these that its markedRuns names. A noGolden entry is a result that rests on
 // undefined behaviour, the runs the sanitizer build of OpenSpin flags, and
 // such a run gets no golden; a corrects list names the entries whose
 // corrected behaviour the run's expected files hold.
 var markedTops = []struct {
-	top        string
-	noGolden   int
-	corrects   []int
-	unusedOnly bool
-	why        string
+	top      string
+	noGolden int
+	corrects []int
+	runs     markedRuns
+	why      string
 }{
-	{"NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"NOSIC/antbot_nosic_networking.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"NOSIC/antbot_sebels.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"c3088 (cmucam) ASCII camera driver/propcamera_module_preproc_antbotlayout_pcb.spin", 27, []int{27}, false, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
-	{"RFID.Reader.Writer/RFID.Reader.Tester.spin", 4, nil, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
-	{"USB and Bluetooth Host Stack/test-ft232-loopback.spin", 4, nil, true, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
-	{"WALTR - S2 - Logo - Bluetooth - Pen Lifter/WALTR_r01.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
-	{"JET Engine Tile & Sprite driver/JETENGN1/JET_v01.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
-	{"JET Engine Tile & Sprite driver/JETENGN2/JET_v02.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
-	{"Continuous Rotation Servo Position Reader v1.0/Continuous Rotation Servo Position Reader v1.0.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
-	{"LR3DriverDemo (1)/LR3DriverDemo_1.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
-	{"LR3_DriverDemo (1)/LR3DriverDemo_1_1.spin", 0, []int{3}, true, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"NOSIC/propcamera_module_preproc_antbotlayout_pcb.spin", 27, []int{27}, allRuns, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"NOSIC/antbot_nosic_networking.spin", 27, []int{27}, allRuns, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"NOSIC/antbot_sebels.spin", 27, []int{27}, allRuns, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"c3088 (cmucam) ASCII camera driver/propcamera_module_preproc_antbotlayout_pcb.spin", 27, []int{27}, allRuns, "a |< by 32 or more in a constant (ExpressionResolver.cpp:809), folded in every mode"},
+	{"RFID.Reader.Writer/RFID.Reader.Tester.spin", 4, nil, unusedRuns, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
+	{"USB and Bluetooth Host Stack/test-ft232-loopback.spin", 4, nil, unusedRuns, "a heap overflow in unused method elimination (UnusedMethodUtils.cpp:919)"},
+	{"WALTR - S2 - Logo - Bluetooth - Pen Lifter/WALTR_r01.spin", 0, []int{3}, unusedRuns, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"JET Engine Tile & Sprite driver/JETENGN1/JET_v01.spin", 0, []int{3}, unusedRuns, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"JET Engine Tile & Sprite driver/JETENGN2/JET_v02.spin", 0, []int{3}, unusedRuns, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"Continuous Rotation Servo Position Reader v1.0/Continuous Rotation Servo Position Reader v1.0.spin", 0, []int{3}, unusedRuns, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"LR3DriverDemo (1)/LR3DriverDemo_1.spin", 0, []int{3}, unusedRuns, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"LR3_DriverDemo (1)/LR3DriverDemo_1_1.spin", 0, []int{3}, unusedRuns, "a constant of a child named with .spin, which unused method elimination drops"},
+	{"JET Engine Tile & Sprite driver/JETENGN2/demo.spin", 0, []int{49, 50}, compileRuns, "float constants Parallax's compiler reads and folds otherwise"},
+	{"MPU-9150 Driver (Spin)/MPU-9150_Spin.spin", 0, []int{49, 50}, compileRuns, "float constants Parallax's compiler reads and folds otherwise"},
+	{"MPU-9150 Driver (Spin)/MPU-9150_Spin_Basic.spin", 0, []int{49, 50}, compileRuns, "float constants Parallax's compiler reads and folds otherwise"},
+	{"MPU-9150 Driver (Spin)/MPU-9150_Spin_Demo.spin", 0, []int{49, 50}, compileRuns, "float constants Parallax's compiler reads and folds otherwise"},
 }
 
 // exitCorrected is the ledger entry of the report runs' exit code: OpenSpin's
@@ -322,7 +346,7 @@ func (p *pipeline) plan() (*layout, error) {
 			}
 			l.marks[c.top] = map[int]runMark{}
 			for i := range programModes {
-				if !mt.unusedOnly || unusedMode(i) {
+				if mt.runs.has(i) {
 					l.marks[c.top][i] = runMark{noGolden: mt.noGolden, corrects: mt.corrects}
 				}
 			}

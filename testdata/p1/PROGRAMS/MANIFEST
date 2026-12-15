@@ -242,11 +242,11 @@ case JET_Engine_Tile_Sprite_driver__JETENGN2
 	run aaedit.spin doc listing include=../lib
 	run corrects=2 aaedit.spin tree include=../lib
 	run corrects=2 aaedit.spin symbols include=../lib
-	run demo.spin quiet include=../lib
-	run demo.spin quiet unused include=../lib
-	run demo.spin unused listing include=../lib
-	run demo.spin listing include=../lib
-	run corrects=15 demo.spin doc listing include=../lib
+	run corrects=49,50 demo.spin quiet include=../lib
+	run corrects=49,50 demo.spin quiet unused include=../lib
+	run corrects=49,50 demo.spin unused listing include=../lib
+	run corrects=49,50 demo.spin listing include=../lib
+	run corrects=15,49,50 demo.spin doc listing include=../lib
 	run corrects=2 demo.spin tree include=../lib
 	run corrects=2 demo.spin symbols include=../lib
 
@@ -372,25 +372,25 @@ case MPU-9150_Driver_Spin
 	file MPU-9150_Spin.spin
 	file MPU-9150_Spin_Basic.spin
 	file MPU-9150_Spin_Demo.spin
-	run MPU-9150_Spin.spin quiet
-	run MPU-9150_Spin.spin quiet unused
-	run MPU-9150_Spin.spin unused listing
-	run MPU-9150_Spin.spin listing
-	run corrects=15 MPU-9150_Spin.spin doc listing
+	run corrects=49,50 MPU-9150_Spin.spin quiet
+	run corrects=49,50 MPU-9150_Spin.spin quiet unused
+	run corrects=49,50 MPU-9150_Spin.spin unused listing
+	run corrects=49,50 MPU-9150_Spin.spin listing
+	run corrects=15,49,50 MPU-9150_Spin.spin doc listing
 	run corrects=2 MPU-9150_Spin.spin tree
 	run corrects=2 MPU-9150_Spin.spin symbols
-	run MPU-9150_Spin_Basic.spin quiet
-	run MPU-9150_Spin_Basic.spin quiet unused
-	run MPU-9150_Spin_Basic.spin unused listing
-	run MPU-9150_Spin_Basic.spin listing
-	run corrects=15 MPU-9150_Spin_Basic.spin doc listing
+	run corrects=49,50 MPU-9150_Spin_Basic.spin quiet
+	run corrects=49,50 MPU-9150_Spin_Basic.spin quiet unused
+	run corrects=49,50 MPU-9150_Spin_Basic.spin unused listing
+	run corrects=49,50 MPU-9150_Spin_Basic.spin listing
+	run corrects=15,49,50 MPU-9150_Spin_Basic.spin doc listing
 	run corrects=2 MPU-9150_Spin_Basic.spin tree
 	run corrects=2 MPU-9150_Spin_Basic.spin symbols
-	run MPU-9150_Spin_Demo.spin quiet
-	run MPU-9150_Spin_Demo.spin quiet unused
-	run MPU-9150_Spin_Demo.spin unused listing
-	run MPU-9150_Spin_Demo.spin listing
-	run MPU-9150_Spin_Demo.spin doc listing
+	run corrects=49,50 MPU-9150_Spin_Demo.spin quiet
+	run corrects=49,50 MPU-9150_Spin_Demo.spin quiet unused
+	run corrects=49,50 MPU-9150_Spin_Demo.spin unused listing
+	run corrects=49,50 MPU-9150_Spin_Demo.spin listing
+	run corrects=49,50 MPU-9150_Spin_Demo.spin doc listing
 	run corrects=2 MPU-9150_Spin_Demo.spin tree
 	run corrects=2 MPU-9150_Spin_Demo.spin symbols
 

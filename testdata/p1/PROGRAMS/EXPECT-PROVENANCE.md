@@ -19,6 +19,7 @@ A file is derived by one of the methods of `../CON-tests/EXPECT-PROVENANCE.md`, 
 | `*.loud.d.v*.stdout.EXPECT` of 42 documentation runs | 15, 46 | R | the entries: each result's name, as spelled; each object's documentation its own text alone |
 | `*.loud.{t,s}*.exit.EXPECT` of 150 `tree` and `symbols` runs | 2 | R | the entry: a report mode exits 0 when the program compiles |
 | the `quiet unused` and `unused listing` files of two tops (10 files, 4 runs) | 3 | V | the pinned binary with the OBJ lines written without `.spin` |
+| the binary and listing files of four tops' compile runs (28 files, 20 runs) | 49, 50 | P, G | Parallax, batch 7: the four tops' images and a probe of their unused float constants |
 
 ## The documentation runs: entries 15 and 46
 
@@ -109,3 +110,40 @@ To derive the files again: make a scratch corpus holding a copy of `../REFERENCE
 lines of the table without `.spin`. Capture it with
 `go run ./internal/tools/p1gold -corpus <scratch corpus> -out <folder> -work <case-sensitive folder> -area PROGRAMS`
 (every run passes the sanitizer scan), and make the edit above.
+
+## The float constants of four tops: entries 49 and 50
+
+Four tops hold float constants that Parallax's compiler reads (entry 50) or folds (entry 49) to a value one away from
+OpenSpin's: `JET_Engine_Tile_Sprite_driver__JETENGN2/demo.spin` (`include=../lib`), and `MPU-9150_Spin.spin`,
+`MPU-9150_Spin_Basic.spin` and `MPU-9150_Spin_Demo.spin` of `MPU-9150_Driver_Spin`. Their `quiet`, `quiet unused`,
+`unused listing`, `listing` and `doc listing` runs carry `corrects=49,50` (the `doc listing` runs of three also 15);
+their `tree` and `symbols` runs print no value and carry no mark for them.
+
+Parallax's Propeller Tool v2.9.3 compiled each top, as the case holds it, and a probe of ten `CON` lines copied from
+the tops' sources, each constant then stored in a `DAT` long: `mMAX = 0.315`, `mTYP = 0.3`, `Multiplier = 4.096`,
+`Alpha = 0.3`, `FS1 = 131.0`, `FS2 = 32.8`, `FS3 = 16.4`, `AFS0 = 16384.0`, `AFS1 = 8192.0` and
+`trig_vector_float = float(1<<29)`. These are the float constants the MPU tops define and no image holds.
+
+**The binaries.** Each top's `<top>[.I=<include>].binary.EXPECT` is Parallax's image, whole (class P). Every other
+binary of the four tops (`.u`, `.loud.v`, `.loud.u.v`, `.loud.d.v`) is its golden with the same bytes changed (class
+G): each run of bytes in which Parallax's image differs from the top's binary golden is taken with the least context
+on either side that changes the same way wherever it stands in that golden, and replaced wherever it stands in the
+file; the checksum, byte 5, is then set so the image sums as before. In `demo` the changes lie in ten longs of a table of
+float constants, `$56B0` to `$56D7`, each the one before times `nf = 0.9438743967` (`Retronitus.spin` lines 603
+to 607); in the MPU tops they are the floats pushed in code (`$3B` and four bytes, high byte
+first): `0.285` (`mMIN` and `cMagFS`) is `$3E91EB86` in all three, and in `MPU-9150_Spin` also
+`log_base2_base10 = 0.301029995663981` is `$3E9A209A` and the literal `57.2957795` (line 806) is `$42652EE2`.
+
+**The listings.** Each `.loud.v` and `.loud.d.v` stdout is its golden, or the documentation run's expected file
+where it has one, with three changes, and nothing else (class G). The dump's object takes the binaries' byte rule. Each
+symbol line of a float constant (`TYPE: 44` or `52`) takes the new value: Parallax's long at the place the golden image
+holds the constant, or, for a constant in no image, the probe's long. The PUB/CON list at the end of the dump takes
+the same values, each `$11` and its long, low byte first. The dump's checksum byte, four bytes past the object, is set
+so the dump sums to `$30`, as every golden dump does. Every float constant found in Parallax's images where the golden
+image holds it took one value in every place, and agreed with the probe where both hold it.
+
+**How the files were made.** One scratch generator, not committed, read only the goldens, the documentation runs'
+expected files and Parallax's five images, never PNut-Fusion's output, and wrote the 28 files. Any one can be checked
+by hand: a full image against Parallax's binary with `cmp`, and every other file against its golden, which it differs
+from only in the bytes and values above. PNut-Fusion's own images of the four tops and the probe equal Parallax's, byte
+for byte.

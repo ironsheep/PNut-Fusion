@@ -5,11 +5,21 @@ import (
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/pfloat"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 )
 
 // f is the bits of the float32 x.
 func f(x float32) uint32 { return math.Float32bits(x) }
+
+// lit is the bits Parallax's compiler reads the float literal s as.
+func lit(s string) uint32 {
+	bits, ok := pfloat.Parse(s)
+	if !ok {
+		panic("not a float literal: " + s)
+	}
+	return bits
+}
 
 // The tests below call the folding functions with bit patterns and integers
 // only, and compare bits, so no result depends on how a host converts or
@@ -64,150 +74,38 @@ func TestShiftsBeyondWord(t *testing.T) {
 	}
 }
 
-// TRUNC of a float beyond the range of an int32 is refused, as Parallax's
-// compiler refuses it (ledger entry 28); NaN gives 0.
-func TestFloatToInt(t *testing.T) {
-	bits := math.Float32frombits
+// A float result too large for a float, every division by zero and a
+// comparison whose difference is too large are an overflow; the root of a
+// value with its sign set, -0.0 included, is refused (ledger entry 28).
+func TestFoldFloatErrors(t *testing.T) {
 	for _, tc := range []struct {
-		in   float32
-		want int32
-	}{
-		{0, 0},
-		{bits(0x80000000), 0}, // -0.0
-		{0.9, 0},
-		{-0.9, 0},
-		{1.9, 1},
-		{-1.9, -1},
-		{3000, 3000},
-		{-3000, -3000},
-		{bits(0x4EFFFFFF), 2147483520},    // the largest float32 below 2**31
-		{bits(0xCF000000), math.MinInt32}, // -2**31
-		{bits(0xCEFFFFFF), -2147483520},
-		{bits(0x7FC00000), 0}, // NaN
-		{bits(0xFFC00000), 0},
-		{bits(0x7F800001), 0}, // a NaN with a payload
-		{bits(0xFFFFFFFF), 0},
-	} {
-		if got, ok := floatToInt(tc.in); !ok || got != tc.want {
-			t.Errorf("floatToInt(%#08x) = %d, %v; want %d", math.Float32bits(tc.in), got, ok, tc.want)
-		}
-	}
-	for _, in := range []float32{
-		bits(0x4F000000), // 2**31
-		3.0e9,
-		1.0e20,
-		bits(0x7F7FFFFF),
-		bits(0x7F800000), // +Inf
-		bits(0xCF000001), // the float32 below -2**31
-		-3.0e9,
-		-1.0e20,
-		bits(0xFF7FFFFF),
-		bits(0xFF800000), // -Inf
-	} {
-		if got, ok := floatToInt(in); ok {
-			t.Errorf("floatToInt(%#08x) = %d, want out of range", math.Float32bits(in), got)
-		}
-	}
-}
-
-// FLOAT of an integer rounds to the nearer float32, and a tie away from zero,
-// as Parallax's compiler converts it (ledger entry 49).
-func TestIntToFloat(t *testing.T) {
-	for _, tc := range []struct {
-		in   uint32
-		want uint32
-	}{
-		{0, 0},
-		{3, 0x40400000},
-		{0xFFFFFFFD, 0xC0400000}, // -3
-		{0x00FFFFFF, 0x4B7FFFFF},
-		{0x01000000, 0x4B800000},
-		{0x01000001, 0x4B800001}, // Parallax: float($1000001); the even float is 4B800000
-		{0x01000003, 0x4B800002}, // a tie both rules take up
-		{0x01000005, 0x4B800003}, // a tie the even rule takes down
-		{0xFEFFFFFF, 0xCB800001}, // -$1000001: away from zero, downward
-		{0x7FFFFFFF, 0x4F000000},
-		{0x80000000, 0xCF000000},
-		{0x80000001, 0xCF000000},
-		{0xFFFFFF01, 0xC37F0000}, // -255
-		{0x7FFFFF40, 0x4EFFFFFF}, // a tie the even rule takes down, to 4EFFFFFE
-		{0x7FFFFFC0, 0x4F000000}, // a tie at the top: away is 2**31
-		{0x7FFFFFBF, 0x4EFFFFFF},
-	} {
-		if got := intToFloat(int32(tc.in)); got != tc.want {
-			t.Errorf("intToFloat(%#08x) = %#08x, want %#08x", tc.in, got, tc.want)
-		}
-	}
-}
-
-// Every NaN that arithmetic makes is the one quiet NaN with no sign and no
-// payload, and nothing else changes (ledger entry 28).
-func TestFloatBits(t *testing.T) {
-	for _, nan := range []uint32{0x7FC00000, 0xFFC00000, 0x7F800001, 0xFF800001, 0x7FFFFFFF, 0xFFFFFFFF, 0x7FC00001} {
-		if got := floatBits(math.Float32frombits(nan)); got != 0x7FC00000 {
-			t.Errorf("floatBits(NaN %#08x) = %#08x, want 0x7FC00000", nan, got)
-		}
-	}
-	for _, bits := range []uint32{0, 0x80000000, 1, 0x80000001, 0x3F800000, 0x7F7FFFFF, 0x7F800000, 0xFF800000} {
-		if got := floatBits(math.Float32frombits(bits)); got != bits {
-			t.Errorf("floatBits(%#08x) = %#08x, want the same", bits, got)
-		}
-	}
-	// 0.0 / 0.0 and infinity less infinity are the NaN of the listing.
-	zero, inf := f(0), f(float32(math.Inf(1)))
-	for _, tc := range []struct {
+		name string
 		op   symbols.Operator
 		a, b uint32
+		want errtext.Error
 	}{
-		{symbols.OpDiv, zero, zero},
-		{symbols.OpSub, inf, inf},
-		{symbols.OpMul, zero, inf},
-		{symbols.OpAdd, f(float32(math.Inf(-1))), inf},
-		{symbols.OpAdd, 0xFFC00000, f(1)},
-		{symbols.OpMul, 0x7F800001, f(2)},
+		{"1.0 / 0.0", symbols.OpDiv, f(1), 0, errtext.FloatOverflow},
+		{"-1.0 / 0.0", symbols.OpDiv, f(-1), 0, errtext.FloatOverflow},
+		{"1.0 / -0.0", symbols.OpDiv, f(1), signBit, errtext.FloatOverflow},
+		{"0.0 / 0.0", symbols.OpDiv, 0, 0, errtext.FloatOverflow},
+		{"3.4e38 * 10.0", symbols.OpMul, f(3.4e38), f(10), errtext.FloatOverflow},
+		{"-3.4e38 * 10.0", symbols.OpMul, f(-3.4e38), f(10), errtext.FloatOverflow},
+		{"3.4e38 + 3.4e38", symbols.OpAdd, f(3.4e38), f(3.4e38), errtext.FloatOverflow},
+		{"3.4e38 - -3.4e38", symbols.OpSub, f(3.4e38), f(-3.4e38), errtext.FloatOverflow},
+		{"3.4e38 > -3.4e38", symbols.OpCmpA, f(3.4e38), f(-3.4e38), errtext.FloatOverflow},
+		{"3.4e38 == -3.4e38", symbols.OpCmpE, f(3.4e38), f(-3.4e38), errtext.FloatOverflow},
+		{"3.4e38 #> -3.4e38", symbols.OpMin, f(3.4e38), f(-3.4e38), errtext.FloatOverflow},
+		{"3.4e38 <# -3.4e38", symbols.OpMax, f(3.4e38), f(-3.4e38), errtext.FloatOverflow},
+		{"^^-1.0", symbols.OpSqr, f(-1), 0, errtext.SqrtOfNegative},
+		{"^^-0.0", symbols.OpSqr, signBit, 0, errtext.SqrtOfNegative},
 	} {
-		if got, err := foldFloat(tc.op, tc.a, tc.b); err != "" || got != 0x7FC00000 {
-			t.Errorf("foldFloat(%d, %#08x, %#08x) = %#08x, %q; want 0x7FC00000", tc.op, tc.a, tc.b, got, err)
+		if got, err := foldFloat(tc.op, tc.a, tc.b); err != tc.want {
+			t.Errorf("%s = %#08x, %q; want error %q", tc.name, got, err, tc.want)
 		}
 	}
-}
-
-// ROUND adds a half to the magnitude in single precision and truncates, so a
-// half goes away from zero; the negative cases are Parallax's (ledger entry
-// 51). Beyond the range of an int32 it is refused (ledger entry 28).
-func TestRoundHalfAway(t *testing.T) {
-	bits := math.Float32frombits
-	for _, tc := range []struct {
-		in   float32
-		want int32
-	}{
-		{1.4, 1},
-		{1.5, 2},
-		{2.5, 3},
-		{0.5, 1},
-		{0, 0},
-		{bits(0x80000000), 0}, // -0.0
-		{-0.4, 0},
-		{-0.5, -1},
-		{-0.6, -1}, // Parallax; OpenSpin 0
-		{-1.5, -2},
-		{-1.6, -2}, // Parallax; OpenSpin -1
-		{-2.5, -3}, // Parallax; OpenSpin -2
-		{-3.5, -4},
-		{bits(0x3EFFFFFF), 1},  // just under a half: the sum rounds to 1.0
-		{bits(0xBEFFFFFF), -1}, // and its negative
-		{bits(0x4EFFFFFF), 2147483520},
-		{bits(0xCF000000), math.MinInt32}, // -2**31: the sum is 2**31 again
-		{bits(0x7FC00000), 0},
-	} {
-		if got, ok := roundHalfAway(tc.in); !ok || got != tc.want {
-			t.Errorf("roundHalfAway(%#08x) = %d, %v; want %d", math.Float32bits(tc.in), got, ok, tc.want)
-		}
-	}
-	for _, in := range []float32{bits(0x4F000000), 3.0e9, -3.0e9, bits(0xCF000001), bits(0x7F800000), bits(0xFF800000)} {
-		if got, ok := roundHalfAway(in); ok {
-			t.Errorf("roundHalfAway(%#08x) = %d, want out of range", math.Float32bits(in), got)
-		}
+	// A difference that is still a float compares.
+	if got, err := foldFloat(symbols.OpCmpA, f(1e38), f(-1e38)); err != "" || got != floatOne {
+		t.Errorf("1.0e38 > -1.0e38 = %#08x, %q; want 1.0", got, err)
 	}
 }
 
@@ -397,10 +295,9 @@ func TestFoldInt(t *testing.T) {
 	}
 }
 
-// Every operator that is not for integers only is folded over floats.
+// Every operator that is not for integers only is folded over floats. Where
+// a value differs from OpenSpin's, it is Parallax's compiler's.
 func TestFoldFloat(t *testing.T) {
-	nan := uint32(0x7FC00000)
-	inf := f(float32(math.Inf(1)))
 	cases := []struct {
 		op   symbols.Operator
 		a, b uint32
@@ -408,33 +305,27 @@ func TestFoldFloat(t *testing.T) {
 	}{
 		{symbols.OpMin, f(1.5), f(2.5), f(2.5)},
 		{symbols.OpMin, f(2.5), f(1.5), f(2.5)},
-		{symbols.OpMin, f(1), nan, f(1)},
-		{symbols.OpMin, nan, f(1), nan},
+		{symbols.OpMin, 0, signBit, 0}, // equal: the left operand
+		{symbols.OpMin, signBit, 0, signBit},
 		{symbols.OpMax, f(1.5), f(2.5), f(1.5)},
 		{symbols.OpMax, f(2.5), f(1.5), f(1.5)},
-		{symbols.OpMax, f(1), nan, f(1)},
-		{symbols.OpMax, nan, f(1), nan},
+		{symbols.OpMax, signBit, 0, signBit},
 		{symbols.OpNeg, f(1.5), 0, f(-1.5)},
-		{symbols.OpNeg, 0, 0, 0x80000000},
-		{symbols.OpNeg, nan, 0, 0xFFC00000},
+		{symbols.OpNeg, 0, 0, signBit},
 		{symbols.OpAbs, f(-1.5), 0, f(1.5)},
-		{symbols.OpAbs, 0x80000000, 0, 0},
-		{symbols.OpAbs, 0xFFC00000, 0, 0x7FC00000},
+		{symbols.OpAbs, signBit, 0, 0},
 		{symbols.OpAdd, f(1.5), f(2.25), 0x40700000},
-		{symbols.OpAdd, f(16777216), f(1), f(16777216)}, // single precision
+		{symbols.OpAdd, lit("0.7"), lit("1.1"), 0x3FE66667}, // OpenSpin 3FE66666
+		{symbols.OpAdd, f(16777216), f(1), 0x4B800001},      // a tie goes up; OpenSpin 4B800000
 		{symbols.OpSub, f(1.5), f(2.5), f(-1)},
+		{symbols.OpSub, lit("0.7"), lit("1.7"), 0xBF800001}, // OpenSpin BF800000
+		{symbols.OpSub, f(1), f(1), 0},
 		{symbols.OpMul, f(1.5), f(2), f(3)},
-		{symbols.OpMul, f(3.4e38), f(10), inf},
-		{symbols.OpMul, f(-3.4e38), f(10), 0xFF800000},
 		{symbols.OpDiv, f(3), f(2), f(1.5)},
-		{symbols.OpDiv, f(1), 0, inf},
-		{symbols.OpDiv, f(-1), 0, 0xFF800000},
-		{symbols.OpDiv, 0, 0, nan},
-		{symbols.OpDiv, 0x00000001, f(2), 0}, // 1.0e-45 / 2.0 rounds to even
+		{symbols.OpDiv, f(1), f(3), 0x3EAAAAAB},
+		{symbols.OpDiv, 0x00000001, f(2), 0}, // 1.0e-45 / 2.0 is truncated to 0
 		{symbols.OpSqr, f(2), 0, 0x3FB504F3},
 		{symbols.OpSqr, 0, 0, 0},
-		{symbols.OpSqr, 0x80000000, 0, 0x80000000},
-		{symbols.OpSqr, inf, 0, inf},
 		{symbols.OpLogAnd, f(1.5), f(2.5), f(1)},
 		{symbols.OpLogAnd, f(1.5), 0, 0},
 		{symbols.OpLogAnd, 0x80000000, f(1), f(1)}, // -0.0 is a bit pattern, not zero
@@ -443,7 +334,6 @@ func TestFoldFloat(t *testing.T) {
 		{symbols.OpLogNot, f(1.5), 0, 0},
 		{symbols.OpLogNot, 0, 0, f(1)},
 		{symbols.OpLogNot, 0x80000000, 0, 0},
-		{symbols.OpLogNot, nan, 0, 0},
 		{symbols.OpCmpB, f(1.5), f(2.5), f(1)},
 		{symbols.OpCmpB, f(2.5), f(1.5), 0},
 		{symbols.OpCmpA, f(2.5), f(1.5), f(1)},
@@ -452,13 +342,8 @@ func TestFoldFloat(t *testing.T) {
 		{symbols.OpCmpE, f(1.5), f(1.5), f(1)},
 		{symbols.OpCmpBe, f(1.5), f(1.5), f(1)},
 		{symbols.OpCmpAe, f(1.5), f(2.5), 0},
-		// A NaN compares as equal to everything.
-		{symbols.OpCmpE, nan, nan, f(1)},
-		{symbols.OpCmpB, nan, f(1), 0},
-		{symbols.OpCmpB, f(1), nan, 0},
-		{symbols.OpCmpNe, nan, f(1), 0},
-		{symbols.OpCmpBe, nan, f(1), f(1)},
-		{symbols.OpCmpAe, f(1), nan, f(1)},
+		{symbols.OpCmpE, 0, signBit, f(1)}, // +0.0 and -0.0 are equal
+		{symbols.OpCmpB, f(-2), f(1), f(1)},
 	}
 	seen := map[symbols.Operator]bool{}
 	for _, tc := range cases {
@@ -474,9 +359,6 @@ func TestFoldFloat(t *testing.T) {
 		if intOnly(op) && seen[op] {
 			t.Errorf("operator %d is for integers only, and has a float case", op)
 		}
-	}
-	if _, err := foldFloat(symbols.OpSqr, f(-1), 0); err != errtext.SqrtOfNegative {
-		t.Errorf("the square root of -1.0: error %q", err)
 	}
 }
 

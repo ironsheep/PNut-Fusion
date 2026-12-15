@@ -2,7 +2,6 @@ package expr
 
 import (
 	"math"
-	"strconv"
 	"strings"
 	"testing"
 
@@ -142,8 +141,9 @@ func TestIntegerExpressions(t *testing.T) {
 		{"round(-1.5)", -2},
 		{"round(-1.6)", -2},
 		{"round(-2.5)", -3},
-		{"round(-2147483648.0)", math.MinInt32},
-		{"round(0.49999997)", 1},
+		{"round(0.49999997)", 0},              // exact: just under a half; OpenSpin 1
+		{"round(float(8388609))", 0x800001},   // exact; OpenSpin 800002
+		{"round(float(-8388609))", -0x800001}, // OpenSpin -800000
 		{"round(2147483520.0)", 0x7FFFFF80},
 		{"trunc(1.9)", 1},
 		{"trunc(-1.9)", -1},
@@ -160,9 +160,8 @@ func TestIntegerExpressions(t *testing.T) {
 	}
 }
 
-// Float expressions fold in single precision to the bits OpenSpin's compiler
-// gave for them, except where Parallax's compiler gave others, which are
-// noted.
+// Float expressions fold to the bits Parallax's compiler gives for them; where
+// OpenSpin's differ, they are noted.
 func TestFloatExpressions(t *testing.T) {
 	for _, tc := range []struct {
 		expr string
@@ -197,36 +196,19 @@ func TestFloatExpressions(t *testing.T) {
 		{"1_0.5_0", 0x41280000},
 		{"5e-1", 0x3F000000},
 		{"3.4e38", 0x7F7FC99E},
-		{"1.0e-45", 1},
+		{"1.0e-45", 0}, // OpenSpin 1
 		{"1.0e-46", 0},
-		{"3.4e38 * 10.0", 0x7F800000},
-		{"-3.4e38 * 10.0", 0xFF800000},
+		{"7.0e-45", 4}, // OpenSpin 5
 		{"1.0e-45 / 2.0", 0},
 		{"1.0e-45 * 0.5", 0},
-		// A tie rounds away from zero (Parallax, ledger entry 49).
+		// A tie rounds away from zero (ledger entry 49).
 		{"16777217.0", 0x4B800001},
 		{"16777219.0", 0x4B800002},
 		{"16777221.0", 0x4B800003},
 		{"float($1000001)", 0x4B800001},
 		{"float($1000005)", 0x4B800003},
 		{"float(-$1000001)", 0xCB800001},
-		{"1.0 / 0.0", 0x7F800000},
-		{"-1.0 / 0.0", 0xFF800000},
-		// NaN, which every host makes differently, is always the same.
-		{"0.0 / 0.0", 0x7FC00000},
-		{"0.0 / 0.0 * 0.0", 0x7FC00000},
-		{"(0.0 / 0.0) + 1.0", 0x7FC00000},
-		{"-1.0 / 0.0 + 1.0 / 0.0", 0x7FC00000},
-		{"||(0.0 / 0.0)", 0x7FC00000},
-		{"-(0.0 / 0.0)", 0xFFC00000},
-		{"(0.0 / 0.0) == (0.0 / 0.0)", 0x3F800000},
-		{"(0.0 / 0.0) < 1.0", 0},
-		{"1.0 < (0.0 / 0.0)", 0},
-		{"1.0 #> (0.0 / 0.0)", 0x3F800000},
-		{"(0.0 / 0.0) #> 1.0", 0x7FC00000},
-		{"(0.0 / 0.0) <# 1.0", 0x7FC00000},
-		{"1.0 <# (0.0 / 0.0)", 0x3F800000},
-		{"NOT (0.0 / 0.0)", 0},
+		{"0.7 + 1.1", 0x3FE66667}, // OpenSpin 3FE66666
 	} {
 		t.Run(tc.expr, func(t *testing.T) {
 			got := conValue(t, tc.expr)
@@ -237,9 +219,11 @@ func TestFloatExpressions(t *testing.T) {
 	}
 }
 
-// ROUND and TRUNC of a float beyond the range of an int32 are the error
-// "Floating-point overflow", which blames the ROUND or TRUNC, as Parallax's
-// compiler refuses them (ledger entry 28). NaN gives 0 on every host.
+// ROUND and TRUNC of a float of magnitude 2**31 or more, -2**31 included, are
+// the error "Floating-point overflow", which blames the ROUND or TRUNC, as
+// Parallax's compiler refuses them (ledger entry 28). So is a float division
+// by zero, and any float result too large for a float, which blame the
+// operator.
 func TestFloatToIntegerExpressions(t *testing.T) {
 	for _, tc := range []struct {
 		expr string
@@ -247,11 +231,7 @@ func TestFloatToIntegerExpressions(t *testing.T) {
 	}{
 		{"round(2147483520.0)", 2147483520},
 		{"trunc(2147483520.0)", 2147483520},
-		{"trunc(-2147483648.0)", math.MinInt32},
-		{"round(-2147483648.0)", math.MinInt32},
-		{"round(0.0 / 0.0)", 0},
-		{"trunc(0.0 / 0.0)", 0},
-		{"trunc(-(0.0 / 0.0))", 0},
+		{"trunc(-2147483520.0)", -2147483520},
 		{"round(3.0e3)", 3000},
 		{"trunc(-3.0e3)", -3000},
 	} {
@@ -271,9 +251,20 @@ func TestFloatToIntegerExpressions(t *testing.T) {
 		{"trunc(-1.0e20)", "trunc"},
 		{"trunc(2147483648.0)", "trunc"},
 		{"round(2147483648.0)", "round"},
-		{"round(1.0 / 0.0)", "round"},
-		{"trunc(-1.0 / 0.0)", "trunc"},
+		{"trunc(-2147483648.0)", "trunc"}, // OpenSpin $80000000
+		{"round(-2147483648.0)", "round"}, // OpenSpin $80000000
 		{"1 + round(3.0e9)", "round"},
+		{"round(1.0 / 0.0)", ")"}, // the element read after it, as for "(1 / 0)"
+		{"1.0 / 0.0", "/"},
+		{"-1.0 / 0.0", "/"},
+		{"1.0 / -0.0", "/"},
+		{"0.0 / 0.0", "/"},
+		{"0.0 / 0.0 * 0.0", "/"},
+		{"3.4e38 * 10.0", "*"},
+		{"-3.4e38 * 10.0", "*"},
+		{"3.0e38 + 3.0e38", "+"},
+		{"3.0e38 < -3.0e38", "<"},
+		{"3.0e38 #> -3.0e38", "#>"},
 	} {
 		src := "CON\n  a = " + tc.expr + "\n"
 		_, err := Constants(lexSrc(src), symbols.NewTable(), FirstPass)
@@ -292,38 +283,32 @@ func TestFloatToIntegerExpressions(t *testing.T) {
 	}
 }
 
-// A literal is rounded once, from its exact value: a literal just under
-// halfway between two floats goes to the float below, and one exactly halfway
-// goes away from zero (Parallax, ledger entries 49 and 50). OpenSpin rounds it
-// to a double first, which takes the first up to the halfway double, and then
-// to the even float, 3F800002.
-func TestLiteralRoundedOnce(t *testing.T) {
+// A literal's first nine significant digits are read and the rest dropped, so
+// each of these is read as 1.00000017 or 1.00000005, and rounded once from
+// that (ledger entries 49 and 50). OpenSpin rounds the whole literal to a
+// double and then to a float, and gives 3F800002 for the first two.
+func TestLiteralNineDigits(t *testing.T) {
 	for _, tc := range []struct {
 		src  string
 		want uint32
 	}{
-		{"1.00000017881393432617187499", 0x3F800001}, // Parallax
-		{"1.000000178813934326171875", 0x3F800002},   // the tie, 1 + 1.5 * 2**-23
-		{"1.000000119209289550781250", 0x3F800001},   // exactly 1 + 2**-23
-		{"1.0000000596046447753906250", 0x3F800001},  // the tie 1 + 2**-24: away from zero
-		{"1.0000000596046447753906249", 0x3F800000},
+		{"1.00000017881393432617187499", 0x3F800001},
+		{"1.000000178813934326171875", 0x3F800001},
+		{"1.000000119209289550781250", 0x3F800001},
+		{"1.000000059604644775390625", 0x3F800001}, // the tie with 1 + 2**-24
+		{"1.0000000596046447753906249", 0x3F800001},
 	} {
 		if got := conValue(t, tc.src); !got.Float || uint32(got.Value) != tc.want {
 			t.Errorf("%s = %#08x, want %#08x", tc.src, uint32(got.Value), tc.want)
 		}
 	}
-	// OpenSpin's two roundings, which the first literal does not take.
-	twice, err := strconv.ParseFloat("1.00000017881393432617187499", 64)
-	if err != nil || math.Float32bits(float32(twice)) != 0x3F800002 {
-		t.Fatalf("a double then a float: %#08x, %v", math.Float32bits(float32(twice)), err)
-	}
 }
 
-// Float arithmetic is single precision at every step: the sum below is not
-// the double sum rounded once.
+// Float arithmetic rounds at every step, a tie up: 2**24 + 1.0 is halfway and
+// goes up, and so does the next 1.0. OpenSpin 4B800000.
 func TestSinglePrecision(t *testing.T) {
-	if got := conValue(t, "16777216.0 + 1.0 + 1.0"); uint32(got.Value) != 0x4B800000 {
-		t.Errorf("16777216.0 + 1.0 + 1.0 = %#08x, want 0x4B800000", uint32(got.Value))
+	if got := conValue(t, "16777216.0 + 1.0 + 1.0"); uint32(got.Value) != 0x4B800002 {
+		t.Errorf("16777216.0 + 1.0 + 1.0 = %#08x, want 0x4B800002", uint32(got.Value))
 	}
 }
 
@@ -468,11 +453,13 @@ func TestKindMixing(t *testing.T) {
 	}
 }
 
-// A division by zero in a constant is an error at the operator, in integer
-// mode, however the zero comes: a float division is not one.
+// An integer division by zero in a constant is an error at the operator,
+// however the zero comes, or at the element read after it when that ends a
+// parenthesis. A float one is an overflow (TestFloatToIntegerExpressions).
 func TestDivideByZeroIsAnError(t *testing.T) {
 	for _, tc := range []struct{ expr, op string }{
 		{"1 / 0", "/"},
+		{"(1 / 0)", ")"},
 		{"1 // 0", "//"},
 		{"-7 / 0", "/"},
 		{"0 // 0", "//"},

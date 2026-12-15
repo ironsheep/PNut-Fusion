@@ -1,0 +1,4 @@
+top.spin(2:7) : error : Floating-point constant must be within +/- 3.4e+38
+Line:
+  x = 1e-307
+Offending Item: 1e-307

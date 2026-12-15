@@ -1,0 +1,4 @@
+top.spin(27:12) : error : Floating-point overflow
+Line:
+  long 1.0 / 0.0
+Offending Item: /

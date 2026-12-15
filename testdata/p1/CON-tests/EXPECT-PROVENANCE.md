@@ -26,7 +26,9 @@ A file is derived by one of these methods, named by its letter below:
 | `con_int_fold_e26/top.binary.EXPECT` | 26 | P | Parallax, batch 1 `e26-scale-carry` |
 | `con_ctl/top.v.binary.EXPECT` | 26 | G | Parallax, batch 1 `e26-scale-carry` |
 | `con_int_fold/top.binary.EXPECT` | 48 | G | Parallax, batch 3 `01-int-fold-ordinary` and `02-int-fold-edges` |
-| `con_float_fold/top.binary.EXPECT` | 49, 50, 51 | G | Parallax, batch 3 `03-float-ops-in-range` and `04-float-literals` |
+| `float_values/top.binary.EXPECT` | 49, 50, 51, 52 | G | Parallax, batch 6 `01-values` |
+| `con_float_fold/top.errout.EXPECT`, `top.binary.EXPECT-ABSENT` | 28 | H | the entry: a float division by zero is an overflow, in OpenSpin's text |
+| `float_double_normal/top.v.errout.EXPECT`, `top.v.binary.EXPECT-ABSENT` | 50 | H | the entry: a written exponent past 255 is refused, with OpenSpin's own range error |
 | `con_int_fold_e27/top.binary.EXPECT` | 27 | P | Parallax, batch 2 `01-e27-shift-counts` |
 | `rotate_ops_e27/top.loud.v.{binary,exit,stdout}.EXPECT` | 27 | C | the entry: the pinned binary takes counts mod 32 |
 | `con_float_fold_e28/top.errout.EXPECT` | 28 | H | Parallax, batch 2 `02-e28-float-to-int` |
@@ -43,7 +45,7 @@ A file is derived by one of these methods, named by its letter below:
 | `block_line1_space/top.v.errout.EXPECT`, `top.v.binary.EXPECT-ABSENT` | 32 | H | the control `line1col/line2_space.errout.GOLD`, the same line refused on line 2 at `(2:2)` |
 
 The Parallax batches are the sources and images Propeller Tool v2.9.3 compiled on Windows
-(`dist/WIndows-Runs-batch-001` to `-003` in the maintainers' working tree; not committed). The batch sources of
+(`dist/WIndows-Runs-batch-001` to `-003` and `-006` in the maintainers' working tree; not committed). The batch sources of
 `con_int_fold_e26`, `con_int_fold_e27` and `con_float_fold_e28` are the case's `top.spin` byte for byte but for their
 line ends, which are CR LF; the pinned OpenSpin makes the same image from either form of the first two, so the line
 ends do not reach the bytes. The batch 3 sources are other files, which hold the expressions of `con_int_fold` and
@@ -112,24 +114,42 @@ The run is `top.spin quiet`. The golden with two longs replaced:
 Checksum `$09` becomes `$0D`. Every one of the case's 62 lines is in batch 3 `01` or `02`, with the same expression
 text, and the other 60 longs equal Parallax's.
 
-### `con_float_fold/top.binary.EXPECT`
+### `float_values/top.binary.EXPECT`
 
-The run is `top.spin quiet`. The golden with six longs replaced:
+The run is `top.spin quiet`. The batch 6 source `01-values/top.spin` is the case's `top.spin` with five more `long`
+lines of `><` between the float arithmetic and the literals below the smallest normal float, and comment lines of
+other text; its line ends are LF, as the case's are. Parallax's image holds 42 DAT longs; the case's 37 are those
+longs less the five of `><` (Parallax's longs 32 to 36), in order.
 
-| Line | Expression | Offset | Golden | Expected file | Entry |
-| --- | --- | --- | --- | --- | --- |
-| 11 | `16777217.0` | `$2C` | `$4B800000` | `$4B800001` (batch 3 `04`) | 49 |
-| 12 | `1.00000017881393432617187499` | `$30` | `$3F800002` | `$3F800001` (batch 3 `04`) | 50 |
-| 16 | `float($1000001)` | `$40` | `$4B800000` | `$4B800001` (batch 3 `03`) | 49 |
-| 19 | `round(-2.5)` | `$4C` | `$FFFFFFFE` | `$FFFFFFFD` (batch 3 `03`) | 51 |
-| 20 | `round(-0.6)` | `$50` | `$00000000` | `$FFFFFFFF` (batch 3 `03`) | 51 |
-| 21 | `round(-1.6)` | `$54` | `$FFFFFFFF` | `$FFFFFFFE` (batch 3 `03`) | 51 |
+The file is the golden with each of its 37 DAT longs written as Parallax's long for the same expression, and the
+checksum set as above: `$92` becomes `$99`. 24 longs change; the other 13 equal Parallax's already. The header, the
+method table and the method's code, the long `$00000032` at `$AC`, are the golden's, and equal Parallax's with 20 less
+in each size and offset.
 
-Checksum `$10` becomes `$15`. Of the case's 64 lines, 56 are in batch 3 `03`, `04` or `05`: the six above differ,
-line 9 (`1.0e-45`, Parallax 0) is left as OpenSpin's because entry 52 is held, and the other 49 equal Parallax's.
-Eight lines were not asked of Parallax and keep OpenSpin's longs until they are (entry 28, "Held"): `1e-50` (line 10),
-`1.0 / 0.0` (27), `3.0e38 * 10.0` (47), `-3.0e38 * 10.0` (48), `1.0e38 * 1.0e38 - 1.0e38 * 1.0e38` (49) and the
-three comparisons of lines 53 to 55.
+| Lines | Expressions | Offsets | Entry |
+| --- | --- | --- | --- |
+| 13 to 18, 20 to 25 | the literals from `9.4` to `0.587e33`, but the integer `20518719` (line 19) | `$30` to `$60` | 50 |
+| 32 to 36 | `0.7 + 1.1` to `2.2 + 5.5`; lines 29 to 31 (`1.5 + 2.25` and the two divisions by 3.0) already equal | `$74` to `$84` | 49 |
+| 37 to 40 | `round(float(...))` of 8388609, 8388611, 16777215 and -8388609 | `$88` to `$94` | 51 |
+| 43, 45 | `7.0e-45` (`$00000004`), `1.0e-39` (`$000AE397`); `2.1e-45` and `1e-50` already equal | `$98`, `$A0` | 52 |
+| 47 | `1.000000059604644775390625`, read to nine digits (`$3F800001`) | `$A8` | 50 |
+
+The same file is the result of a second construction, checked to be byte for byte equal: Parallax's image with its
+five `><` longs cut out, each of the six header words that hold a size or an offset (bytes 8 to 17 and 20 to 21)
+lowered by 20, and the checksum set the same way. Both were made by a scratch program, not committed, that reads only
+the golden and Parallax's image.
+
+### `con_float_fold/top.errout.EXPECT`, `top.binary.EXPECT-ABSENT`
+
+The run is `top.spin quiet`. Line 27, `  long 1.0 / 0.0`, divides by zero, which entry 28 makes the error
+`Floating-point overflow` at the operator; no earlier line is in error. The errout is the class H file below. The
+failed run writes no image, so the binary golden has an `.EXPECT-ABSENT` file. The lines after 27 are not reached;
+`float_values` and the unit tests hold the folds they held.
+
+### `float_double_normal/top.v.errout.EXPECT`, `top.v.binary.EXPECT-ABSENT`
+
+The run is `top.spin listing quiet`. Line 2, `  x = 1e-307`, writes an exponent past 255, which entry 50 refuses with
+OpenSpin's own range error. The errout is the class H file below; the failed run writes no image.
 
 ### `con_int_fold_e27/top.binary.EXPECT`
 
@@ -162,6 +182,8 @@ and `top.spin`.
 | Expected file | First line | Line | Item |
 | --- | --- | --- | --- |
 | `con_float_fold_e28/top.errout.EXPECT` | `top.spin(6:8) : error : Floating-point overflow` | `  long round(3.0e9)` | `round` |
+| `con_float_fold/top.errout.EXPECT` | `top.spin(27:12) : error : Floating-point overflow` | `  long 1.0 / 0.0` | `/` |
+| `float_double_normal/top.v.errout.EXPECT` | `top.spin(2:7) : error : Floating-point constant must be within +/- 3.4e+38` | `  x = 1e-307` | `1e-307` CR |
 | `con_float_fold_e24/top.errout.EXPECT` | `top.spin(6:8) : error : Floating-point constant must be within +/- 3.4e+38` | `  long 3.5e38` | `3.5e38` CR |
 | `float_double_normal_e24/top.v.errout.EXPECT` | `top.spin(2:7) : error : Floating-point constant must be within +/- 3.4e+38` | `  y = 1e308` | `1e308` CR |
 | `numbers_lists_e24/top.loud.v.stdout.EXPECT` | `Compiling...`, `top.spin`, then `top.spin(3:7) : error : Floating-point constant must be within +/- 3.4e+38` | `  h = 1e39` | `1e39` CR |
@@ -172,7 +194,8 @@ and `top.spin`.
 | `sym_256_ok/top.v.errout.EXPECT` | `top.spin(2:3) : error : Symbol exceeds 30 characters` | the line of the 256-character name | its first 31 characters |
 
 `numbers_lists_e24/top.loud.v.exit.EXPECT` holds `1`. Each run is the first error of its file: `con_float_fold_e28`
-stops at line 6, the first `round` out of range, as Parallax's compiler does; `con_int_fold_e25` at line 6, the first
+stops at line 6, the first `round` out of range, as Parallax's compiler does; `con_float_fold` at line 27, the first
+float division by zero, blamed at the operator as an integer one is; `con_int_fold_e25` at line 6, the first
 division by zero; `con_int_fold_e40` at line 6, the thirty-third `!` of a run of forty that starts at column 8, so
 column 40, before line 7's run of thirty-six `-` is reached. The failed runs write no image, so no image file is
 expected.

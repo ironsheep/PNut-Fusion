@@ -106,10 +106,10 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 46 | `-d -v` prints another object's leftover documentation | DEFECT | | |
 | 47 | a name of another hash key between two names of one key hides the older | DEFECT | | |
 | 48 | `^^` of an integer reads its operand signed | NEW | | |
-| 49 | a float tie rounds to even, in `float()` and in a literal | NEW | | |
-| 50 | a float literal is rounded twice | NEW | | |
-| 51 | `round` of a negative value adds a half and truncates toward zero | NEW | | |
-| 52 | a literal below the smallest normal float rounds to nearest | NEW | | |
+| 49 | float arithmetic and `float()` round to even, in IEEE's arithmetic | NEW | | |
+| 50 | a float literal is read as the nearest float, through a double | NEW | | |
+| 51 | `round` adds a half in single precision and truncates toward zero | NEW | | |
+| 52 | a float below the smallest normal float rounds to nearest | NEW | | |
 | 53 | a filename character is judged by its low byte, and DEL is accepted | NEW | | |
 
 The 39 `no-golden` markers of the corpus use entries 4, 6, 7, 9, 18, 19, 20, 24, 25, 27, 28, 29,
@@ -882,7 +882,7 @@ Control: `con_float_fold/top.binary.GOLD`, `lex_float_range/top.errout.GOLD`.
 (`float-cast-overflow` covers float-to-int), so it shows no finding here, and every IEEE host gives `+inf`. The UB is
 formal. `p1gold` lists the three legs as markers that may be stale.
 **Corrected behaviour (decided).** OpenSpin's own error "Floating-point constant must be within +/- 3.4e+38", for a
-literal that rounds to 2**128 or more: one at or above halfway between the largest float, `$7F7FFFFF`, and 2**128.
+literal whose value, read as Parallax's compiler reads it (entry 50), overflows a float.
 **Authority.** That error exists and is raised for `1e999`.
 **Runs and expected files.** The three legs carry `corrects=24`, each held to an expected file written by hand (class
 H, `CON-tests/EXPECT-PROVENANCE.md`) in the form the pinned binary prints the same error for `1e999` in the same place:
@@ -890,10 +890,11 @@ H, `CON-tests/EXPECT-PROVENANCE.md`) in the form the pinned binary prints the sa
 `[listing quiet]` `top.v.errout.EXPECT` (`top.spin(2:7)`, `1e308`); `numbers_lists_e24` `[listing]`
 `top.loud.v.stdout.EXPECT` (`top.spin(3:7)`, `1e39`) and `top.loud.v.exit.EXPECT` (1). A float literal's Offending
 Item ends with the character after it, the CR of its line.
-**PNut-Fusion's behaviour, as built.** `internal/p1/token` (`floatBits`) rounds the literal's exact value once
-(entries 49 and 50) and refuses it when the result is 2**128 or more; the unit tests `TestLexicalErrors` (`3.5e38`,
-`3.4028236e38`, `1e39` and the tie itself) and `TestNumbers` (`3.4028235677973366e38`, just under the tie, is
-`$7F7FFFFF`) hold the limit.
+**PNut-Fusion's behaviour, as built.** `internal/p1/pfloat` (`Parse`) reads a literal as Parallax's compiler does
+(entry 50) and refuses it when the power of ten it scales by is past 38 or the scaled value overflows a float; so the
+limit is not the tie with 2**128 but the overflow of that product: `3.4028237e38` is `$7F7FFFFF`, `3.4028238e38` is
+refused. The unit tests `TestParseLimits` (package `pfloat`) and `TestLexicalErrors` (`3.5e38`, `3.4028238e38`,
+`1e39` and the tie with 2**128) hold the limit.
 **Difference for users.** OpenSpin accepts a float literal beyond 3.4e38 as infinity; PNut-Fusion reports its range
 error.
 
@@ -997,27 +998,32 @@ which was not measured here). Sanitizer build: `3e+09 is outside the range of re
 **Control** (`CON/con_ctl`): `round(3.0e3)` = 3000, `trunc(-3.0e3)` = -3000; sanitizer clean.
 **Goldens.** Defect: none (`no-golden=28`: `con_float_fold_e28`). Control: `con_float_fold/top.binary.GOLD`,
 `con_ctl/top.v.binary.GOLD`.
-**Corrected behaviour.** `round` or `trunc` of a value whose integer is beyond the range of an int32, infinity
-included, is the compile error "Floating-point overflow", which blames the `round` or `trunc`. This replaces the
-saturation decided before Parallax answered. The message is OpenSpin's text for the error (`ErrorStrings.cpp:76`),
-which Parallax's compiler words "Floating point overflow".
+**Corrected behaviour.** `round` or `trunc` of a value of magnitude 2**31 or more, -2**31 included, is the compile
+error "Floating-point overflow", which blames the `round` or `trunc`. This replaces the saturation decided before
+Parallax answered. The message is OpenSpin's text for the error (`ErrorStrings.cpp:76`), which Parallax's compiler
+words "Floating point overflow". Parallax's float arithmetic has no infinity and no NaN, so every float operation
+whose result is too large for a float, every float division by zero (`1.0 / 0.0`, `0.0 / 0.0`) and every float
+comparison, `#>` and `<#` included, whose difference is too large for a float (`3.0e38 < -3.0e38`) is the same error,
+blamed at the operator; and `^^` of a float with its sign set, `-0.0` included, is OpenSpin's "Cannot compute square
+root of negative floating-point number".
 **Authority.** Parallax's Propeller Tool v2.9.3 on the source of `con_float_fold_e28` (`dist/WIndows-Runs-batch-002`,
 `02-e28-float-to-int`): "Floating point overflow", with no line; the first conversion, `round(3.0e9)` on line 6, is
-the first out of range.
-**Held.** Parallax's compile stopped at that first error, so it gave no answer for NaN. Until a further run of
-Parallax's compiler answers, `round` and `trunc` of NaN keep the result decided before, 0, and `0.0 / 0.0` keeps
-`$7FC00000`; so do the float operations that overflow to infinity (`1.0 / 0.0`, `3.0e38 * 10.0`) and the comparisons
-with NaN in `con_float_fold`.
+the first out of range. The rest is decided from Parallax's float arithmetic, which reports an overflow where IEEE's
+gives an infinity or a NaN, refuses the root of any value with its sign set, and converts only a magnitude below
+2**31; no run of Parallax's compiler was asked for them.
 **Runs and expected files.** `con_float_fold_e28` `[quiet]` carries `corrects=28` beside `no-golden=28`. Its errout is
 held to `top.errout.EXPECT`, written by hand (class H, `CON-tests/EXPECT-PROVENANCE.md`): `top.spin(6:8) : error :
-Floating-point overflow`, the line `  long round(3.0e9)`, Offending Item `round`.
-**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`floatToInt` for `trunc`, `roundHalfAway` for `round`)
-reports a result beyond an int32 as out of range, and `(*Resolver).constant` turns that into `errtext.FloatOverflow`,
-unless a name in the expression is not yet defined, when the value is not known and is not judged. NaN gives 0. The
-unit tests `TestFloatToInt`, `TestRoundHalfAway` and `TestFloatToIntegerExpressions` hold the range, the error and
-the element it blames.
-**Difference for users.** OpenSpin's constant float-to-integer conversions out of range depend on the host;
-PNut-Fusion reports "Floating-point overflow", as Parallax's compiler does.
+Floating-point overflow`, the line `  long round(3.0e9)`, Offending Item `round`. `con_float_fold` `[quiet]` carries
+`corrects=28`: its line 27, `  long 1.0 / 0.0`, is now its first error, held to `top.errout.EXPECT` (class H:
+`top.spin(27:12)`, Offending Item `/`), and its image to `top.binary.EXPECT-ABSENT`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/pfloat` (`Round`, `Trunc`) reports a magnitude of 2**31 or more,
+and its arithmetic an overflow, as failures; `internal/p1/expr` turns them into `errtext.FloatOverflow`, at the
+`round` or `trunc` or at the operator, unless a name in the expression is not yet defined, when the value is not
+known and is not judged. The unit tests `TestFailures` and `TestToInt` (package `pfloat`), `TestFoldFloatErrors` and
+`TestFloatToIntegerExpressions` hold the range, the errors and the elements they blame.
+**Difference for users.** OpenSpin's constant float-to-integer conversions out of range depend on the host, and its
+float constants can be infinities and NaNs; PNut-Fusion reports "Floating-point overflow" for each, as Parallax's
+compiler does.
 
 ## 29. Plain `char` signedness
 
@@ -1629,85 +1635,120 @@ unit tests `TestIsqrt` and `TestIntegerExpressions` hold `^^(-1)` = `$FFFF`.
 **Difference for users.** OpenSpin's constant `^^` gives 0 for a value with its top bit set; PNut-Fusion reads the
 value unsigned, as Parallax's compiler does.
 
-## 49. A float tie rounds to even, in `float()` and in a literal - NEW
+## 49. Float arithmetic and `float()` round to even, in IEEE's arithmetic - NEW
 
-**Defect.** `float(n)` is the C cast `(float)(value)` (`ExpressionResolver.cpp:344`), and a literal is converted by
-`strtod` and a cast to `float` (`Utilities.cpp:331`); both round a value exactly halfway between two floats to the
-even one.
-**Reproduced** (`CON/con_float_fold`, quiet): `16777217.0` (line 11) and `float($1000001)` (line 16), 2**24 + 1,
-halfway between `$4B800000` and `$4B800001`, both fold to `$4B800000`.
-**Controls.** `float(3)`, `float(-3)`, `float($7fffffff)` = `$4F000000` and `float($ffffff01)` (lines 13 to 17), equal
-in both compilers.
-**Goldens.** `con_float_fold/top.binary.GOLD`.
-**Corrected behaviour.** An integer converted to a float, and a literal, go to the nearer float, and of two equally
-near to the one farther from zero: `16777217.0` and `float($1000001)` are `$4B800001`; `float(-$1000001)` is
-`$CB800001`.
-**Authority.** Parallax, batch 3 `03-float-ops-in-range` (`float($1000001)`) and `04-float-literals` (`16777217.0`):
-both `$4B800001`, which rounding to even would not give.
-**Runs and expected files.** `con_float_fold` `[quiet]` carries `corrects=49,50,51`; its image is held to
-`top.binary.EXPECT`, the golden with the longs of lines 11, 12, 16, 19, 20 and 21 written as Parallax's and the
-checksum restored (class G, `CON-tests/EXPECT-PROVENANCE.md`). Its other longs equal Parallax's where it was asked,
-but line 9 (entry 52, held), and are OpenSpin's where it was not.
-**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`intToFloat`) rounds an integer of more than 24
-significant bits to 24, a half away from zero; `internal/p1/token` (`floatBits`) rounds a literal's exact value with
-`big.ToNearestAway` at 24 bits. The unit tests `TestIntToFloat`, `TestFloatExpressions` and `TestNumbers` hold the
-Parallax values, and ties the two rules split (`16777221.0`, `float($1000005)`).
-**Difference for users.** OpenSpin rounds an integer or a literal exactly halfway between two floats to the even one;
-PNut-Fusion rounds it away from zero, as Parallax's compiler does.
+**Defect.** `float(n)` is the C cast `(float)(value)` (`ExpressionResolver.cpp:344`) and the float operators are the
+host's single-precision arithmetic: each result is the exact one rounded to the nearest float, a tie to the even one.
+Parallax's compiler has a float arithmetic of its own, whose results can differ in the last place.
+**Reproduced** (`CON/float_values`, quiet): `0.7 + 1.1` = `$3FE66666`, `0.7 - 2.2` = `$BFC00000`, `0.7 - 1.7` =
+`$BF800000`, `1.1 - 3.3` = `$C00CCCCC`, `2.2 + 5.5` = `$40F66666` (lines 32 to 36); `CON/con_float_fold`:
+`float($1000001)` (line 16), 2**24 + 1, halfway between `$4B800000` and `$4B800001`, folds to `$4B800000`.
+**Controls.** `1.5 + 2.25`, `1.0 / 3.0` and `float(1) / float(3)` (`float_values` lines 29 to 31), and `float(3)`,
+`float(-3)`, `float($7fffffff)` and `float($ffffff01)` (`con_float_fold` lines 13 to 17), equal in both compilers.
+**Goldens.** `float_values/top.binary.GOLD`, `con_float_fold/top.binary.GOLD`.
+**Corrected behaviour.** Parallax's arithmetic. A float is unpacked into a sign, an exponent and a 24-bit magnitude,
+a value below the normal range normalized like any other. `float(n)` takes the integer's magnitude exactly; a sum
+aligns the smaller operand to the larger by a shift that rounds toward minus infinity, and drops it when it lies more
+than 24 binary places below; a product keeps the high 32 bits of the 64-bit product of the magnitudes; a quotient is
+30 bits of long division; a root is taken bit by bit. Every result is then packed to 24 bits by adding a half of the
+last place to the magnitude, so a tie goes away from zero, and a result below the normal range is shifted into place
+and truncated (entry 52). A result too large for a float is entry 28's error. `1.0 - 1.0` and `0.0 - 0.0` are `+0.0`.
+**Authority.** Parallax's Propeller Tool v2.9.3 on the source of `float_values` (`CON-tests/EXPECT-PROVENANCE.md`):
+`$3FE66667`, `$BFC00001`, `$BF800001`, `$C00CCCCD` and `$40F66667` for the five sums above, and the earlier runs of
+`con_float_fold`'s expressions: `float($1000001)` and `16777217.0` are `$4B800001`. Its images of the four programs
+below, and of a probe of their unused float constants, confirm the rule on whole programs.
+**Runs and expected files.** `float_values` `[quiet]` carries `corrects=49,50,51,52`; its image is held to
+`top.binary.EXPECT`, the golden with each DAT long written as Parallax's and the checksum restored (class G,
+`CON-tests/EXPECT-PROVENANCE.md`). 24 of its 37 longs change. Every one of its longs is Parallax's. The 20 compile
+runs of four programs, `JET_Engine_Tile_Sprite_driver__JETENGN2/demo.spin` and the three tops of
+`MPU-9150_Driver_Spin`, carry `corrects=49,50`; each top's image is held to Parallax's image of it, and its other
+binaries and listings to their goldens with Parallax's values (classes P and G, `PROGRAMS/EXPECT-PROVENANCE.md`).
+**PNut-Fusion's behaviour, as built.** `internal/p1/pfloat` holds the arithmetic (`Add`, `Sub`, `Mul`, `Div`,
+`Sqrt`, `Compare`, `FromInt`) on the bits alone, so no result depends on the host; `internal/p1/expr` folds every
+float operator through it. The unit tests `TestArithmeticAsParallax`, `TestFromInt` and `TestFailures` (package
+`pfloat`), and `TestFoldFloat`, `TestFloatExpressions` and `TestSinglePrecision` hold the Parallax values; `float_values`
+holds them in an image.
+**Difference for users.** OpenSpin's float constants are IEEE's, and can differ from Parallax's compiler's in the last
+place; PNut-Fusion folds them as Parallax's compiler does.
 
-## 50. A float literal is rounded twice - NEW
+## 50. A float literal is read as the nearest float, through a double - NEW
 
-**Defect.** A literal is converted by `strtod` to a double, then cast to a float (`Utilities.cpp:331`): two roundings,
-so a literal just under halfway between two floats can be rounded up to the halfway double, and then to the even
-float above.
-**Reproduced** (`CON/con_float_fold`, quiet): `1.00000017881393432617187499` (line 12), just under halfway between
-`$3F800001` and `$3F800002`, folds to `$3F800002`.
-**Controls.** `0.1`, `1.5`, `3.4e38` and the other literals of `con_float_fold`, equal in both compilers.
-**Goldens.** `con_float_fold/top.binary.GOLD`.
-**Corrected behaviour.** A literal is rounded once, from its exact decimal value to a float, by entry 49's rule:
-`1.00000017881393432617187499` is `$3F800001`.
-**Authority.** Parallax, batch 3 `04-float-literals`: `$3F800001`.
-**Runs and expected files.** `con_float_fold` `[quiet]`, as entry 49.
-**PNut-Fusion's behaviour, as built.** `internal/p1/token` (`floatBits`, `exactDecimal`) reads the literal as an exact
-fraction and rounds it once to 24 bits; the range checks of entry 24 and OpenSpin's refusal of a literal too small
-for a double are unchanged. The unit tests `TestLiteralRoundedOnce` and `TestNumbers` hold it.
-**Difference for users.** OpenSpin can round a float literal one step too far; PNut-Fusion gives the nearest float, as
-Parallax's compiler does.
+**Defect.** A literal is converted by `strtod` to a double, then cast to a float (`Utilities.cpp:331`): the float
+nearest the literal's value, give or take the double's own rounding. Parallax's compiler reads a literal its own way,
+and its float can be one away from the nearest.
+**Reproduced** (`CON/float_values`, quiet): of the 18 float literals of lines 7 to 25 (line 19 is an integer), 12
+differ from Parallax's in the last place: `9.4` is `$41166666`, `3.14159265` is `$40490FDB`, `0.587e33` is
+`$75E787DA`. `1.000000059604644775390625` (line 47), exactly halfway between `$3F800000` and `$3F800001`, is
+`$3F800000`. `CON/con_float_fold`:
+`1.00000017881393432617187499` (line 12), just under halfway between `$3F800001` and `$3F800002`, is `$3F800002`.
+`CON/float_double_normal` (`listing quiet`): `1e-307` is accepted as 0.
+**Controls.** `1.5`, `0.1`, `2.5`, `100.0`, `1.0e10` and `6.02214076e23` (`float_values` lines 7 to 12), and `1e-255`
+(line 27), equal in both compilers.
+**Goldens.** `float_values/top.binary.GOLD`, `con_float_fold/top.binary.GOLD`, `float_double_normal/top.v.binary.GOLD`.
+**Corrected behaviour.** Parallax's reading. The first nine significant digits are read as an integer; each digit
+past the ninth raises the power of ten by one before the point and is dropped after it, and the written exponent is
+added. A written exponent past 255 is refused, whatever the digits. An integer of 0 is `+0.0`. Otherwise the integer
+is converted as `float()` converts it (entry 49), and multiplied by the float nearest 10 to the power: first by
+`1e-37` while the power is below -37; a power past 38 is refused. Each product rounds by entry 49's rule. A refused
+literal, or one whose product overflows, is entry 24's error "Floating-point constant must be within +/- 3.4e+38".
+So `9.4` is 94 times the float of `0.1`, `$41166667`, and both halfway literals above are `$3F800001`.
+**Authority.** Parallax's Propeller Tool v2.9.3 on the source of `float_values`, every float literal of the case, and
+the earlier runs of `con_float_fold`'s literals (`1.00000017881393432617187499` is `$3F800001`), and its images of the
+four programs of entry 49 and their probe (`0.285` is `$3E91EB86`, `0.315` is `$3EA147AF`). No run of Parallax's
+compiler was asked for an exponent past 255; that refusal is decided from its reading, whose exponent has eight bits.
+**Runs and expected files.** `float_values` `[quiet]` and the 20 program runs, as entry 49. `float_double_normal`
+`[listing quiet]` carries
+`corrects=50`: its errout is held to `top.v.errout.EXPECT` (class H, `top.spin(2:7)`, Offending Item `1e-307` and the
+CR after it) and its image to `top.v.binary.EXPECT-ABSENT`.
+**PNut-Fusion's behaviour, as built.** `internal/p1/pfloat` (`Parse`) reads the literal; `internal/p1/token`
+(`floatBits`) gives it the text OpenSpin's lexer takes as the literal, so where a literal ends is unchanged. The unit
+tests `TestParseAsParallax`, `TestParseLimits` and `TestTens` (package `pfloat`), `TestNumbers`, `TestLexicalErrors`
+and `TestLiteralNineDigits` hold it.
+**Difference for users.** OpenSpin reads a float literal as the nearest float; PNut-Fusion reads it as Parallax's
+compiler does, which can differ in the last place, and refuses a written exponent past 255.
 
-## 51. `round` of a negative value adds a half and truncates toward zero - NEW
+## 51. `round` adds a half in single precision and truncates toward zero - NEW
 
 **Defect.** `round(x)` is `(int)(x + 0.5f)` (`ExpressionResolver.cpp:376`): for a negative `x` the sum is truncated
 toward zero, so a negative half goes up and a negative value past a half by less than one goes to the integer above
-its nearest.
-**Reproduced** (`CON/con_float_fold`, quiet): `round(-2.5)` = -2, `round(-0.6)` = 0, `round(-1.6)` = -1 (lines 19 to
-21).
-**Controls.** `round(2.5)` = 3 and `round(1.4)` = 1 (lines 18 and 22), equal in both compilers.
-**Goldens.** `con_float_fold/top.binary.GOLD`.
-**Corrected behaviour.** `round` rounds a half away from zero: the magnitude plus a half, truncated, with the sign of
-the value. `round(-2.5)` = -3, `round(-0.6)` = -1, `round(-1.6)` = -2; a positive value is rounded as before.
-**Authority.** Parallax, batch 3 `03-float-ops-in-range`: -3, -1 and -2.
-**Runs and expected files.** `con_float_fold` `[quiet]`, as entry 49.
-**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`roundHalfAway`) adds a half to the magnitude in single
-precision and truncates; out of range it is entry 28's error. The unit tests `TestRoundHalfAway` and
-`TestIntegerExpressions` hold the Parallax values.
-**Difference for users.** OpenSpin's constant `round` of a negative value can give the integer above the nearest one;
-PNut-Fusion rounds a half away from zero, as Parallax's compiler does.
+its nearest; and the sum is a float, so an odd value at or above 2**23 is rounded before it is truncated.
+**Reproduced** (`CON/float_values`, quiet): `round(float(8388609))` = 8388610, `round(float(8388611))` = 8388612,
+`round(float(16777215))` = 16777216 and `round(float(-8388609))` = -8388608 (lines 37 to 40). `CON/con_float_fold`:
+`round(-2.5)` = -2, `round(-0.6)` = 0, `round(-1.6)` = -1 (lines 19 to 21).
+**Controls.** `round(2.5)` = 3 and `round(1.4)` = 1 (`con_float_fold` lines 18 and 22), equal in both compilers.
+**Goldens.** `float_values/top.binary.GOLD`, `con_float_fold/top.binary.GOLD`.
+**Corrected behaviour.** `round` rounds the exact value, a half away from zero: the magnitude plus a half, truncated,
+with the sign of the value. `round(-2.5)` = -3, `round(-0.6)` = -1, `round(-1.6)` = -2, and each of the four above is
+its integer. `trunc` is exact as before. A magnitude of 2**31 or more is entry 28's error.
+**Authority.** Parallax's Propeller Tool v2.9.3 on the source of `float_values` (the four integers), and the earlier
+runs of `con_float_fold`'s expressions (-3, -1 and -2).
+**Runs and expected files.** `float_values` `[quiet]`, as entry 49.
+**PNut-Fusion's behaviour, as built.** `internal/p1/pfloat` (`Round`, `Trunc`) converts on the bits, exactly. The unit
+tests `TestArithmeticAsParallax` and `TestToInt` (package `pfloat`) and `TestIntegerExpressions` hold the Parallax
+values.
+**Difference for users.** OpenSpin's constant `round` of a negative value can give the integer above the nearest one,
+and of a large odd value the even one above; PNut-Fusion rounds the exact value, a half away from zero, as Parallax's
+compiler does.
 
-## 52. A literal below the smallest normal float rounds to nearest - NEW
+## 52. A float below the smallest normal float rounds to nearest - NEW
 
-**Finding.** A literal below 2**-126 is converted by `strtod` and a cast (`Utilities.cpp:331`), which round it to the
-nearest subnormal float: `1.0e-45`, 0.71 of the smallest, is `$00000001`.
-**Reproduced** (`CON/con_float_fold`, quiet): `1.0e-45` (line 9) folds to `$00000001`.
-**Control.** `1.0e-40` = `$000116C2` in both compilers (batch 3 `05-float-subnormal-literals`).
-**Goldens.** `con_float_fold/top.binary.GOLD`.
-**Parallax's answer.** Batch 3 `05-float-subnormal-literals`: `1.0e-45` is 0. Two points cannot tell truncation from
-another rule in the subnormal range (truncation gives 0 for `1.0e-45` and `$000116C2` for `1.0e-40`, as Parallax
-does).
-**PNut-Fusion's behaviour, as built.** Held: a literal below 2**-126 is converted OpenSpin's way, through a double
-(`internal/p1/token` `floatBits`), so `1.0e-45` is `$00000001` and line 9 of `con_float_fold` keeps OpenSpin's long.
-The rule waits on a further run of Parallax's compiler with literals that tell the rules apart (such as `7.0e-45`:
-truncation 4, nearest 5). No run carries `corrects=52`.
-**Difference for users.** None yet.
+**Defect.** A literal below 2**-126 is converted by `strtod` and a cast (`Utilities.cpp:331`), and a result of the
+host's arithmetic below it is rounded, to the nearest subnormal float. Parallax's compiler truncates there.
+**Reproduced** (`CON/float_values`, quiet): `7.0e-45` is 5 and `1.0e-39` is `$000AE398` (lines 43 and 45), where
+truncation gives 4 and `$000AE397`; `CON/con_float_fold`: `1.0e-45` (line 9), 0.71 of the smallest, is 1.
+**Controls.** `2.1e-45` = 1 and `1e-50` = 0 (`float_values` lines 44 and 46), equal in both compilers, as is
+`1.0e-40` = `$000116C2` in the earlier runs.
+**Goldens.** `float_values/top.binary.GOLD`, `con_float_fold/top.binary.GOLD`.
+**Corrected behaviour.** A float result below 2**-126, a literal's included, keeps the bits of its magnitude that fall
+in the subnormal range and drops the rest, after the half of entry 49 is added at the normal position: `7.0e-45` is 4,
+`1.0e-39` is `$000AE397`, `1.0e-45` is 0.
+**Authority.** Parallax's Propeller Tool v2.9.3 on the source of `float_values`: 4, 1, `$000AE397` and 0 for lines 43
+to 46, and the earlier runs of `con_float_fold`'s literals (`1.0e-45` is 0, `1.0e-40` is `$000116C2`).
+**Runs and expected files.** `float_values` `[quiet]`, as entry 49.
+**PNut-Fusion's behaviour, as built.** `internal/p1/pfloat` packs every result that way. The unit tests
+`TestParseAsParallax` (package `pfloat`), `TestNumbers` and `TestFloatExpressions` hold the Parallax values.
+**Difference for users.** OpenSpin rounds a float below the normal range to the nearest; PNut-Fusion truncates it, as
+Parallax's compiler does.
 
 ## 53. A filename character is judged by its low byte, and DEL is accepted - NEW
 

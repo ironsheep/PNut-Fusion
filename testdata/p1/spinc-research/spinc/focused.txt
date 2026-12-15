@@ -5,6 +5,7 @@ CON-tests/con_float_fold/top.spin|default|spinc-rejects|REJ-FLOATDIV0
 CON-tests/con_int_fold/top.spin|default|spinc-rejects|REJ-NOTDAT
 CON-tests/dev_block_ok/top.spin|default|spinc-rejects|REJ-DEVBLOCK
 CON-tests/dup_same_value_accepted/top.spin|default|spinc-rejects|REJ-DUPCONST
+CON-tests/float_values/top.spin|default|image-differs-same-size|FLOATPREC
 CON-tests/lang_operators_const/top.spin|default|spinc-rejects|REJ-NOTDAT
 CON-tests/line1col/line2_space.spin|default|openspin-rejects|OS-BLOCK-COL-LINE1
 CON-tests/stack_negative/top.spin|default|openspin-rejects|OS-NEGATIVE
