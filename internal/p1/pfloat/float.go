@@ -98,11 +98,10 @@ func Sqrt(a uint32) (uint32, bool) {
 	if a&signBit != 0 {
 		return 0, false
 	}
-	x := split(a)
-	exp := x.exp - bias
+	biased, m := split(a)
+	exp := biased - bias
 	odd := exp&1 != 0
 	exp >>= 1 // rounded down: the odd bit stays with the mantissa
-	m := x.mant
 	if !odd {
 		m <<= 1
 	}
@@ -118,65 +117,38 @@ func Sqrt(a uint32) (uint32, bool) {
 	if !odd {
 		root >>= 1
 	}
-	r, _ := number{exp: exp + bias, mant: root}.pack()
-	return r, true
+	return pack(exp+bias, root), true
 }
 
-// number is a float taken apart.
-type number struct {
-	negative bool
-	// exp is the exponent, biased by 127. A subnormal's is 0 or below: its
-	// mantissa is normalized, and the exponent lowered to match.
-	exp int32
-	// mant is the mantissa, with its leading 1 at bit 29 once a value has been
-	// taken apart. A result to be packed may hold it anywhere. It is 0 for
-	// zero.
-	mant uint32
-}
-
-// split takes the float f apart.
-func split(f uint32) number {
-	n := number{negative: f&signBit != 0, exp: int32(f >> 23 & 0xFF)}
+// split takes the positive float f, not zero, apart: its exponent, biased by
+// 127, and its mantissa, with the leading 1 at bit 29. A subnormal's mantissa
+// is normalized, and its exponent, 0 or below, lowered to match.
+func split(f uint32) (exp int32, mant uint32) {
+	exp = int32(f >> 23 & 0xFF)
 	frac := f << 9 // the 23 fraction bits, at the top
-	if n.exp == 0 {
-		if frac == 0 {
-			return n
-		}
+	if exp == 0 {
 		// A subnormal: the first 1 of the fraction becomes the leading 1.
 		shift := bits.LeadingZeros32(frac) + 1
 		frac <<= shift
-		n.exp = 1 - int32(shift)
+		exp = 1 - int32(shift)
 	}
-	n.mant = 1<<lead | frac>>(31-lead+1)
-	return n
+	return exp, 1<<lead | frac>>(31-lead+1)
 }
 
-// pack rounds n to a float. It is false when the result is too large for one.
-func (n number) pack() (uint32, bool) {
-	if n.mant == 0 {
-		return 0, true
-	}
+// pack rounds a square root, the mantissa mant, not zero, with the leading 1
+// anywhere and the biased exponent exp of a leading 1 at bit 29, to a float.
+// A square root is a positive normal float: the root of the largest float is
+// about 2**64 and that of the smallest subnormal about 2**-75.
+func pack(exp int32, mant uint32) uint32 {
 	// The bits after the leading 1, at the top; the exponent follows the
 	// leading 1 to wherever it was.
-	zeros := bits.LeadingZeros32(n.mant)
-	exp := n.exp + (31 - lead) - int32(zeros)
-	frac := n.mant << (zeros + 1)
+	zeros := bits.LeadingZeros32(mant)
+	exp += (31 - lead) - int32(zeros)
+	frac := mant << (zeros + 1)
 
 	// A half at the last of the 23 fraction bits rounds the magnitude; a
 	// carry out of the top is a step of the exponent.
 	frac, carry := bits.Add32(frac, 1<<8, 0)
 	exp += int32(carry)
-
-	if exp <= 0 {
-		// Below the normal range: the leading 1 goes back in, and the bits
-		// are shifted down, dropping what falls off, to an exponent of 0.
-		frac = 1<<31 | frac>>1
-		frac >>= uint(-exp)
-		exp = 0
-	}
-	f := frac>>9 | uint32(uint8(exp))<<23
-	if n.negative {
-		f |= signBit
-	}
-	return f, uint32(exp) < 0xFF
+	return frac>>9 | uint32(exp)<<23
 }

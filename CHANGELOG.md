@@ -1,6 +1,6 @@
 # Changelog
 
-## [v0.2.0] (<date>)
+## [v0.2.0] (2026-12-14)
 
 A native Propeller 1 (Spin and PASM) compiler beside the Propeller 2 one, on one command line, with reports for both chips.
 

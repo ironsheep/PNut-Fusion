@@ -1,6 +1,6 @@
 # PNut-Fusion - Packaging
 
-A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
 ![Project Maintenance][maintenance-shield]
 
