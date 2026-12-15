@@ -25,6 +25,10 @@ profile.cov
 # Reference sources (PNut-TS, OpenSpin, spin-tools): local study only, never committed
 /REF-NO-COMMIT/
 
+# The reference tools' inputs (OpenSpin source, Spin Tools archive, PNut's
+# p2com.asm): put there by hand, never committed; BUILD-RUN.md says where from
+/ref-inputs/
+
 # Build output (make build / make cross)
 /dist/
 

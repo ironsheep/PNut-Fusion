@@ -19,14 +19,14 @@ import (
 // These tests hold the committed program corpus to the source it was imported
 // from. The source is the P1 OBEX, https://github.com/parallaxinc/propeller at
 // the commit testdata/p1/SOURCES.md names, placed in the git-ignored
-// REF-NO-COMMIT folder. It is not committed, so they skip where it is absent,
+// ref-inputs folder. It is not committed, so they skip where it is absent,
 // as in CI; the legs that compile also need the pinned OpenSpin (make
 // p1-tools).
 
 const repoRoot = "../../.."
 
 var (
-	sourceAll   = filepath.Join(repoRoot, "REF-NO-COMMIT", "P1-Obex", "p1", "All") // https://github.com/parallaxinc/propeller
+	sourceAll   = filepath.Join(repoRoot, "ref-inputs", "P1-Obex", "p1", "All") // https://github.com/parallaxinc/propeller
 	programsDir = filepath.Join(repoRoot, "testdata", "p1", "PROGRAMS")
 	sourcesMD   = filepath.Join(repoRoot, "testdata", "p1", "SOURCES.md")
 	registerMD  = filepath.Join(repoRoot, "testdata", "p1", "NONCOMPILING.md")

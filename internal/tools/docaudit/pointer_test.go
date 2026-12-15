@@ -33,10 +33,13 @@ func TestCheckPointersFlagsEachShape(t *testing.T) {
 		{"task id", "task «" + "#42", 1, "«#42"},
 		{"sprint name", "the P1-CORP" + "US sprint", 1, "P1-CORPUS"},
 		{"punch list", "an item on the punch " + "list", 1, "punch list"},
-		{"ignored folder with no source", "put it in REF-NO-" + "COMMIT/x", 1, "REF-NO-COMMIT"},
+		{"inputs folder with no source", "put it in ref-" + "inputs/x", 1, "ref-inputs"},
+		{"the maintainer's folder", "put it in REF-NO-" + "COMMIT/x", 1, "REF-NO-COMMIT"},
+		{"the maintainer's folder beside a URL", "https://example.org/x\nput it in REF-NO-" + "COMMIT/x", 1, "REF-NO-COMMIT"},
 		// What spells like a pointer and is not one.
-		{"ignored folder beside a URL", "https://example.org/x\nput it in REF-NO-" + "COMMIT/x", 0, ""},
-		{"ignored folder beside BUILD-RUN", "see BUILD-RUN.md\nREF-NO-" + "COMMIT/x", 0, ""},
+		{"inputs folder beside a URL", "https://example.org/x\nput it in ref-" + "inputs/x", 0, ""},
+		{"inputs folder beside BUILD-RUN", "see BUILD-RUN.md\nref-" + "inputs/x", 0, ""},
+		{"a longer name", "the pref-" + "inputs list", 0, ""},
 		{"a Spin identifier", "  U1 = GO000a\n  R64 = o64.K\n  R2 = o64.GO000", 0, ""},
 		{"a file named like an id", "the corpus file U1.spin", 0, ""},
 		{"an author", "Jeff Ledger", 0, ""},
@@ -63,12 +66,12 @@ func TestCheckPointersFlagsEachShape(t *testing.T) {
 	}
 }
 
-func TestRefNoCommitSourceHasALimitedReach(t *testing.T) {
-	far := "https://example.org/x\n" + strings.Repeat("filler\n", refSourceReach) + "REF-NO-" + "COMMIT/x"
+func TestRefInputsSourceHasALimitedReach(t *testing.T) {
+	far := "https://example.org/x\n" + strings.Repeat("filler\n", refSourceReach) + "ref-" + "inputs/x"
 	if got := checkPointers("x.md", far); len(got) != 1 {
 		t.Errorf("a URL %d lines away excused the mention: %+v", refSourceReach+1, got)
 	}
-	near := "https://example.org/x\n" + strings.Repeat("filler\n", refSourceReach-1) + "REF-NO-" + "COMMIT/x"
+	near := "https://example.org/x\n" + strings.Repeat("filler\n", refSourceReach-1) + "ref-" + "inputs/x"
 	if got := checkPointers("x.md", near); len(got) != 0 {
 		t.Errorf("a URL %d lines away did not excuse the mention: %+v", refSourceReach, got)
 	}

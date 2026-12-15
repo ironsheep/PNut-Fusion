@@ -14,9 +14,10 @@
 //	           case counts of the P2 and P1 regression runs, the option
 //	           table's length, the Spin2 range of -V, the step count of the
 //	           release gate (in a paragraph that names the gate)
-//	POINTER    a path into a git-ignored tree (planning/, .claude/, or
-//	           REF-NO-COMMIT/ with no URL or BUILD-RUN.md beside it), or the
-//	           name of a working record, question, task or sprint, in any
+//	POINTER    a path into a git-ignored tree (planning/, .claude/,
+//	           REF-NO-COMMIT/, or ref-inputs/ with no URL or BUILD-RUN.md
+//	           beside it), or the name of a working record, question, task
+//	           or sprint, in any
 //	           tracked text file but the goldens, the corpus case sources and
 //	           the audit's own sources
 //

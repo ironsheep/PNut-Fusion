@@ -4,9 +4,9 @@
 //
 // It is run by `make ref-extract`, on the p2com.asm of PNut v55
 // (https://github.com/parallaxinc/P2_PNut_Public) placed in the git-ignored
-// REF-NO-COMMIT folder:
+// ref-inputs folder:
 //
-//	refextract -asm REF-NO-COMMIT/PNut-v55/p2com.asm -out internal/p2/pfloat/testdata/p2com_extract.txt
+//	refextract -asm ref-inputs/PNut-v55/p2com.asm -out internal/p2/pfloat/testdata/p2com_extract.txt
 //
 // When a new PNut release arrives, running it again replaces the file; the
 // diff is the review of what changed. It exits non-zero, and leaves the output

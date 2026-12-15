@@ -72,8 +72,8 @@ COVER_ARGS  := -count=1 -timeout 120m -covermode=set -coverpkg=$(COVPKGS) -cover
 # against, and the committed extract of it. A new release is a new REF_ASM
 # (and a deliberate update of the audits' expected version). PNut v55's source
 # is in https://github.com/parallaxinc/P2_PNut_Public, and its p2com.asm is
-# placed at REF_ASM.
-REF_ASM     ?= REF-NO-COMMIT/PNut-v55/p2com.asm
+# placed at REF_ASM, in the git-ignored ref-inputs folder.
+REF_ASM     ?= ref-inputs/PNut-v55/p2com.asm
 REF_EXTRACT := internal/p2/pfloat/testdata/p2com_extract.txt
 
 # The P1 reference tools, built on demand into dist/ref from files already in
@@ -89,8 +89,8 @@ OPENSPIN       ?= dist/ref/openspin
 OPENSPIN_GCOV  ?= dist/ref/openspin-gcov
 OPENSPIN_SAN   ?= dist/ref/openspin-san
 SPINC          ?= dist/ref/spin-tools/spinc
-OPENSPIN_SRC   ?= REF-NO-COMMIT/OpenSpin-master
-SPIN_TOOLS_TGZ ?= REF-NO-COMMIT/spin-tools-0.58.1-linux-$(shell uname -m).tar.gz
+OPENSPIN_SRC   ?= ref-inputs/OpenSpin-master
+SPIN_TOOLS_TGZ ?= ref-inputs/spin-tools-0.58.1-linux-$(shell uname -m).tar.gz
 export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # How many P1 runs regress-p1-ref compiles at once: each is one OpenSpin process.
 # One by default, so a run leaves the machine's other work its share.

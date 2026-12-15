@@ -34,17 +34,18 @@ var pointerRules = []pointerRule{
 	{regexp.MustCompile(`PNUT-TS-DEFECTS|PNUT-DEFECTS`), "the name of a working record"},
 	{regexp.MustCompile(`quirk Q[0-9]|provisional on U[0-9]|\(U[0-9]+(?:, U[0-9]+)*\)|\(R[1-8] D[0-9]+\)|R[1-8] §`), "a research or question id"},
 	{regexp.MustCompile(`«#[0-9]+|P1-CORPUS|P2-PORT|P1-PORT|(?i:punch[- ]list)`), "a task, sprint or punch-list name"},
+	{regexp.MustCompile(`REF-NO-COMMIT`), "the maintainer's own reference folder, which nothing in the repository depends on"},
 }
 
-// refNoCommit is the one git-ignored folder a committed file may name, and
-// only beside where its content comes from: a URL, or the BUILD-RUN.md section
-// that lists the sources with their pins.
+// refInputs is the one git-ignored folder a committed file may name, and only
+// beside where its content comes from: a URL, or the BUILD-RUN.md section that
+// lists the sources with their pins.
 var (
-	refNoCommit = regexp.MustCompile(`REF-NO-COMMIT`)
-	refSource   = regexp.MustCompile(`https?://|BUILD-RUN\.md`)
+	refInputs = regexp.MustCompile(notWordBefore + `ref-inputs`)
+	refSource = regexp.MustCompile(`https?://|BUILD-RUN\.md`)
 )
 
-// refSourceReach is how many lines either side of a REF-NO-COMMIT mention the
+// refSourceReach is how many lines either side of a ref-inputs mention the
 // URL or the BUILD-RUN.md mention may lie.
 const refSourceReach = 8
 
@@ -93,8 +94,8 @@ func checkPointers(path, text string) []Finding {
 					Quote: strings.TrimSpace(m), Verdict: rule.what + "; a clone does not carry it"})
 			}
 		}
-		if refNoCommit.MatchString(line) && !sourceNear(lines, i) {
-			findings = append(findings, Finding{Class: classPointer, Doc: path, Line: i + 1, Quote: "REF-NO-COMMIT",
+		if refInputs.MatchString(line) && !sourceNear(lines, i) {
+			findings = append(findings, Finding{Class: classPointer, Doc: path, Line: i + 1, Quote: "ref-inputs",
 				Verdict: fmt.Sprintf("a git-ignored folder named with no URL or BUILD-RUN.md within %d lines to say where its content comes from", refSourceReach)})
 		}
 	}

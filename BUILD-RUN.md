@@ -111,12 +111,12 @@ The version in the binary comes from `VERSION`, which defaults to `git describe`
 
 ## The P1 reference tools
 
-The P1 targets compare against two tools that are not part of PNut-Fusion and are not in the dev container: **OpenSpin**, the compiler the P1 goldens come from, and **spinc**, the command-line compiler of Spin Tools, which only detects disagreements. `make p1-tools` builds them, and the coverage and sanitizer builds of OpenSpin, into `dist/ref/` (ignored by git). It needs `g++` and `make`, and it fetches nothing: you put each input in `REF-NO-COMMIT/` first, and that folder is never committed.
+The P1 targets compare against two tools that are not part of PNut-Fusion and are not in the dev container: **OpenSpin**, the compiler the P1 goldens come from, and **spinc**, the command-line compiler of Spin Tools, which only detects disagreements. `make p1-tools` builds them, and the coverage and sanitizer builds of OpenSpin, into `dist/ref/` (ignored by git). It needs `g++` and `make`, and it fetches nothing: you put each input in `ref-inputs/` first, and that folder is never committed.
 
 | Input | Where to get it | Where it goes |
 | --- | --- | --- |
-| OpenSpin source, at commit `d1991aa821179209cbd21396dfd1d88f226eb99d` | `https://github.com/parallaxinc/OpenSpin` | `REF-NO-COMMIT/OpenSpin-master/` |
-| Spin Tools 0.58.1 for your machine: `spin-tools-0.58.1-linux-aarch64.tar.gz` or `spin-tools-0.58.1-linux-x86_64.tar.gz` | `https://github.com/maccasoft/spin-tools/releases/tag/0.58.1` | `REF-NO-COMMIT/`, with the archive's own name |
+| OpenSpin source, at commit `d1991aa821179209cbd21396dfd1d88f226eb99d` | `https://github.com/parallaxinc/OpenSpin` | `ref-inputs/OpenSpin-master/` |
+| Spin Tools 0.58.1 for your machine: `spin-tools-0.58.1-linux-aarch64.tar.gz` or `spin-tools-0.58.1-linux-x86_64.tar.gz` | `https://github.com/maccasoft/spin-tools/releases/tag/0.58.1` | `ref-inputs/`, with the archive's own name |
 
 The OpenSpin folder is checked against the checksum list `tools/p1ref/openspin-d1991aa.sha256`, and `make p1-tools` stops at the first file that is missing, extra or changed, so use exactly that commit. It copies the source to `dist/ref/openspin-src` and builds there, so your folder is never written to. A tool that is already built and newer than its inputs is left alone.
 
