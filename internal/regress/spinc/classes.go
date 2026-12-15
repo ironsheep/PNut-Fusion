@@ -386,6 +386,13 @@ var Classes = []Class{
 		Kinds:        []Kind{ImageSameSize},
 	},
 	{
+		Name:         "REV-WIDTH",
+		Symptom:      "a constant >< reverses one bit more than it is asked to: $12345678 >< 32 folds to $3cd45890 and $12345678 >< 8 to $3c, where OpenSpin gives $1e6a2c48 and $1e; past 32 bits, $80000000 >< 40 folds to $3ff",
+		Adjudication: "OpenSpin behaviour up to 32 bits; past 32, entry 54 of testdata/p1/OPENSPIN-DEFECTS.md corrects OpenSpin, and spinc's values are neither OpenSpin's nor the corrected ones",
+		Authority:    "ExpressionResolver.cpp:741-749, and the bit reverse of each value",
+		Kinds:        []Kind{ImageSameSize},
+	},
+	{
 		Name:         "COGINIT-SUB",
 		Symptom:      "coginit(id, method(args), @stk) is encoded in a different order, and spinc's sequence is shorter",
 		Adjudication: "OpenSpin behaviour, the P1 specification; whether spinc's sequence runs the same is not established",

@@ -169,7 +169,7 @@ PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regressi
 
 ### What the corpus holds
 
-The corpus has 678 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
+The corpus has 679 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
 
 | Folder | What it holds |
 | --- | --- |
@@ -220,11 +220,11 @@ Every run is staged in a folder of its own, so one run never sees another's outp
 
 | Target | What it does | Measured |
 | --- | --- | --- |
-| `make regress-p1-ref` | judges the whole corpus against the pinned OpenSpin | 103 seconds (1.7 minutes) |
-| `make regress-p1-spinc` | compiles the default and unused-method run of every case with Spin Tools' `spinc` and compares it with the goldens | 194 seconds (3.2 minutes) |
-| `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 3 minutes 37 seconds |
+| `make regress-p1-ref` | judges the whole corpus against the pinned OpenSpin | 87 seconds (1.5 minutes) |
+| `make regress-p1-spinc` | compiles the default and unused-method run of every case with Spin Tools' `spinc` and compares it with the goldens | 166 seconds (2.8 minutes) |
+| `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 3 minutes 10 seconds |
 
-These were measured one job at a time on the dev container (`aarch64`, 24 CPUs), which is the default. The date of these runs was not recorded, and they were not repeated for this release, so treat them as the order of magnitude: each target uses one job so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make p1-refcover` takes the longest of the three. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
+These were measured on 2026-12-14, one job at a time, on the dev container (`aarch64`, 24 CPUs) with no other heavy job running: the first two inside `make release-gate`, `make p1-refcover` on its own. One job is the default, so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make p1-refcover` takes the longest of the three. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
 
 **`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr.
 

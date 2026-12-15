@@ -67,6 +67,10 @@ case con_int_fold_e40
 	file top.spin
 	run no-golden=40 corrects=40 top.spin quiet
 
+case con_int_fold_e54
+	file top.spin
+	run corrects=54 top.spin quiet
+
 case debug_baud_const
 	file top.spin
 	run top.spin quiet

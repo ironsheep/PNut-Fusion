@@ -38,6 +38,7 @@ A file is derived by one of these methods, named by its letter below:
 | `con_int_fold_e25/top.errout.EXPECT` | 25 | H | OpenSpin's own, unused `error_dbz` |
 | `div_zero/top.v.errout.EXPECT` | 25 | H | OpenSpin's own, unused `error_dbz` |
 | `con_int_fold_e40/top.errout.EXPECT` | 40 | H | OpenSpin's own `error_eitc`, at the size of its `savedOp[32]` |
+| `con_int_fold_e54/top.binary.EXPECT` | 54 | G | Parallax, batch 6 `01-values` |
 | `numbers_lists/top.loud.v.{stdout,exit}.EXPECT`, `top.loud.v.binary.EXPECT-ABSENT` | 31 | H | OpenSpin's own range error |
 | `stack_negative/top.errout.EXPECT` | 13 | H | the entry: a negative sum is over the limit when compared unsigned, so the text is the limit's own, as `../EXCEPT-tests/stack_too_big` has it |
 | `info_overflow/top.errout.EXPECT`, `top.binary.EXPECT-ABSENT` | 20 | H | the entry: a list of 0x2000 bytes, a name and five bytes for each constant; the value's element is blamed as in `../EXCEPT-tests/util_pubcon_value` |
@@ -113,6 +114,21 @@ The run is `top.spin quiet`. The golden with two longs replaced:
 
 Checksum `$09` becomes `$0D`. Every one of the case's 62 lines is in batch 3 `01` or `02`, with the same expression
 text, and the other 60 longs equal Parallax's.
+
+### `con_int_fold_e54/top.binary.EXPECT`
+
+The run is `top.spin quiet`. The case's five `long` lines and the comment above them are lines 43 to 47 and 41 to 42
+of the batch 6 source `01-values/top.spin`, the five longs of `><` that `float_values` leaves out. The golden with
+three longs replaced:
+
+| Line | Expression | Offset | Golden | Expected file |
+| --- | --- | --- | --- | --- |
+| 9 | `-1 >< 33` | `$20` | `$FFFFFFFF` | `$FFFFFFFE` (Parallax, batch 6 `01`) |
+| 10 | `-1 >< 40` | `$24` | `$FFFFFFFF` | `$FFFFFF00` (Parallax, batch 6 `01`) |
+| 11 | `$80000000 >< 40` | `$28` | `$000001FF` | `$00000100` (Parallax, batch 6 `01`) |
+
+Checksum `$E0` becomes `$DF`. Lines 7 and 8 (`$1E6A2C48`, `$0000001E`) equal Parallax's already. The file was made by
+a scratch program, not committed, that reads only the golden and writes those three longs and the checksum.
 
 ### `float_values/top.binary.EXPECT`
 

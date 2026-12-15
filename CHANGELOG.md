@@ -15,6 +15,7 @@ The P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images a
 - `-m` and `-t`: the memory map and the object tree, on both chips. [MAP-File-Format](docs/internals/MAP-File-Format.md) describes the P1 map.
 - `--doc`: the interface document of the top object, on both chips
 - `--archive`: a zip of the project, on both chips
+- `--diagnostics gcc`: writes the first line of each error and warning as gcc and clang do, with the column when the compiler knows it, on both chips. The default, `--diagnostics pnut`, keeps the `file:line:error:message` form. [CommandLine](CommandLine.md#error-and-warning-format) has an example.
 - `--no-preprocess`: skips the preprocessor, on both chips. On the P1 the preprocessor is OpenSpin's dialect: [Preprocessor](Preprocessor.md#spin-p1-source).
 - `-D` on the P1 defines the value 1, and `-U` on the P1 is refused with a message that says so. `#error` stops the compile on both chips.
 - The P1 object cache: a warm cached build equals a cold one, as it does for the P2. The cache format changes, so the first build after upgrading recompiles each object once.

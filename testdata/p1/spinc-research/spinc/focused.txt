@@ -146,3 +146,4 @@ EXCEPT-tests/empty_top/top.spin|default|spinc-fails|REJ-EMPTY-CRASH
 EXCEPT-tests/free_not_const/top.spin|default|spinc-fails|REJ-SPECIAL-SILENT
 EXCEPT-tests/stack_not_const/top.spin|default|spinc-fails|REJ-SPECIAL-SILENT
 CON-tests/con_int_fold_e26/top.spin|default|image-differs-same-size|SCL-HIGH
+CON-tests/con_int_fold_e54/top.spin|default|image-differs-same-size|REV-WIDTH

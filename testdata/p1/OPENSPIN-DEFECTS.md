@@ -111,6 +111,7 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 51 | `round` adds a half in single precision and truncates toward zero | NEW | | |
 | 52 | a float below the smallest normal float rounds to nearest | NEW | | |
 | 53 | a filename character is judged by its low byte, and DEL is accepted | NEW | | |
+| 54 | `><` past 32 reads copies of the sign | NEW | | |
 
 The 39 `no-golden` markers of the corpus use entries 4, 6, 7, 9, 18, 19, 20, 24, 25, 27, 28, 29,
 33, 35, 39 and 40: 2, 1, 1, 1, 5, 3, 3, 3, 2, 2, 1, 10, 1, 1, 2 and 1 of them, in that order. All are in the focused
@@ -1773,6 +1774,29 @@ test `TestDatFileNameCharacters` holds `$20` and `$7E` accepted, and `$1F`, `$7F
 `$FFFFFFC1` refused.
 **Difference for users.** OpenSpin accepts DEL in a file name and reads a constant above 255 as its low byte;
 PNut-Fusion refuses both with "Invalid filename character".
+
+## 54. `><` past 32 reads copies of the sign - NEW
+
+**Defect.** The constant fold of `a >< n` (`ExpressionResolver.cpp:741-749`) shifts the signed `value1` right once per
+bit it reads, `n & $FF` times. Past bit 31 a value with its top bit set gives copies of the sign, not zeros, and they
+fill the low bits of the result.
+**Reproduced** (`CON/con_int_fold_e54`, quiet): `-1 >< 33` and `-1 >< 40` fold to `$FFFFFFFF`, `$80000000 >< 40` to
+`$000001FF` (lines 9 to 11).
+**Controls.** `$12345678 >< 32` = `$1E6A2C48` and `$12345678 >< 8` = `$1E` (lines 7 and 8), equal in both compilers;
+past 32, a value with its top bit clear brings in zeros in both (`CON/con_int_fold`, `$12345678 >< 40`).
+**Goldens.** `con_int_fold_e54/top.binary.GOLD`. Spin Tools agrees with neither: it reverses one bit more than asked,
+controls included (`spinc-classes.txt`, class REV-WIDTH).
+**Corrected behaviour.** The bits read past bit 31 are zeros: `-1 >< 33` = `$FFFFFFFE`, `-1 >< 40` = `$FFFFFF00`,
+`$80000000 >< 40` = `$00000100`.
+**Authority.** Parallax, batch 6 `01-values`: the same five lines give `$1E6A2C48`, `$0000001E`, `$FFFFFFFE`,
+`$FFFFFF00` and `$00000100`.
+**Runs and expected files.** `con_int_fold_e54` `[quiet]` carries `corrects=54`; its image is held to
+`top.binary.EXPECT`, the golden with the longs of lines 9 to 11 written as Parallax's and the checksum restored (class
+G, `CON-tests/EXPECT-PROVENANCE.md`).
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`reverse`) shifts the operand as a uint32; the unit test
+`TestReverse` holds the three values above.
+**Difference for users.** OpenSpin fills a bit reverse past 32 bits with copies of a negative value's sign;
+PNut-Fusion fills it with zeros, as Parallax's compiler does.
 
 ---
 

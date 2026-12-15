@@ -88,18 +88,19 @@ func listedPaths(t *testing.T, repo, dir string) []string {
 	return paths
 }
 
-// TestCommittedP1PathsArePortable is the portability check over the corpus as
-// git lists it. Git is required, as for the other tests that list tracked
-// files: CI's checkout always has it.
-func TestCommittedP1PathsArePortable(t *testing.T) {
-	paths := listedPaths(t, "../..", "testdata/p1")
+// TestCommittedPathsArePortable is the portability check over the whole
+// repository as git lists it, source and corpus alike: one path Windows cannot
+// create fails every Windows checkout. Git is required, as for the other tests
+// that list tracked files: CI's checkout always has it.
+func TestCommittedPathsArePortable(t *testing.T) {
+	paths := listedPaths(t, "../..", ".")
 	if len(paths) == 0 {
-		t.Fatal("git lists no path under testdata/p1")
+		t.Fatal("git lists no path in the repository")
 	}
 	if err := CheckPortable(paths); err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("%d paths under testdata/p1 are portable", len(paths))
+	t.Logf("%d paths in the repository are portable", len(paths))
 }
 
 // TestPortabilityThroughGitFailsOnAScratchRepository gives a scratch

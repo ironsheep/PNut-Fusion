@@ -253,6 +253,11 @@
 #   adjudication: OpenSpin behaviour: its values there are the upper 32 bits of the unsigned product, which entry 26 of testdata/p1/OPENSPIN-DEFECTS.md corrects to the signed one where an operand has its top bit set; spinc's are neither the unsigned nor the signed ones (where OpenSpin loses the carry, the same entry, the two agree)
 #   authority:    ExpressionResolver.cpp:824-836, and the arithmetic of each product
 #
+# REV-WIDTH: 0 research cases, 0 committed tops, 1 focused top; 1 line: image-differs-same-size 1
+#   what differs: a constant >< reverses one bit more than it is asked to: $12345678 >< 32 folds to $3cd45890 and $12345678 >< 8 to $3c, where OpenSpin gives $1e6a2c48 and $1e; past 32 bits, $80000000 >< 40 folds to $3ff
+#   adjudication: OpenSpin behaviour up to 32 bits; past 32, entry 54 of testdata/p1/OPENSPIN-DEFECTS.md corrects OpenSpin, and spinc's values are neither OpenSpin's nor the corrected ones
+#   authority:    ExpressionResolver.cpp:741-749, and the bit reverse of each value
+#
 # COGINIT-SUB: 0 research cases, 0 committed tops, 2 focused tops; 2 lines: image-differs-spinc-smaller 2
 #   what differs: coginit(id, method(args), @stk) is encoded in a different order, and spinc's sequence is shorter
 #   adjudication: OpenSpin behaviour, the P1 specification; whether spinc's sequence runs the same is not established
@@ -2147,6 +2152,7 @@ CON-tests/con_float_fold/top.spin	default	REJ-NOTDAT
 CON-tests/con_float_fold/top.spin	default	REJ-FLOATDIV0
 CON-tests/con_int_fold/top.spin	default	REJ-NOTDAT
 CON-tests/con_int_fold_e26/top.spin	default	SCL-HIGH
+CON-tests/con_int_fold_e54/top.spin	default	REV-WIDTH
 CON-tests/dev_block_ok/top.spin	default	REJ-DEVBLOCK
 CON-tests/dup_same_value_accepted/top.spin	default	REJ-DUPCONST
 CON-tests/float_values/top.spin	default	FLOATPREC
