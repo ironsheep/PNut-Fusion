@@ -72,7 +72,7 @@ make test
 make regress
 ```
 
-`make regress` builds the binary and compiles every case of the corpus with it, and `make regress-ref` runs the same cases against `pnut-ts`, which takes longer. `make regress-inproc` runs them through the in-process compiler, which is faster while you work. To run a single case in process, set `PNUT_FUSION_REGRESS=1` and name it:
+`make regress` builds the binary and runs every case of both corpora with it, P2 and P1, as a user would run it, and `make regress-ref` runs the P2 cases against `pnut-ts`, which takes longer. `make regress-inproc` calls the compiler from the test process instead of running the binary, which is faster while you work and builds nothing. It certifies nothing: only `make regress` does. To run a single case that way, set `PNUT_FUSION_REGRESS=1` and name it:
 
 ```bash
 # one case of the golden corpus
@@ -88,8 +88,8 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make build` | builds `dist/pnut-fusion` | no |
 | `make test` | unit tests, race detector on | no |
 | `make lint` | `golangci-lint run ./...`, the same version CI uses | no |
-| `make regress` | builds `dist/pnut-fusion` and runs the golden corpus against that binary | no |
-| `make regress-inproc` | the same suites through the in-process compiler, for development speed | no |
+| `make regress` | builds `dist/pnut-fusion` and runs the P2 golden corpus and the P1 cases against that binary | no |
+| `make regress-inproc` | the same suites with the compiler called from the test process, for development speed; it certifies nothing | no |
 | `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes, `pnut-ts` |
 | `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |
 | `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes, `pnut-ts` |

@@ -19,7 +19,7 @@ On this page you'll learn how a PNut-Fusion release is built, what each package 
 On this Page:
 
 - [Distribution shape](#distribution-shape) - the six packages, and which are signed
-- [What release.yml does](#what-releaseyml-does) - the three jobs, step by step
+- [What release.yml does](#what-releaseyml-does) - the jobs, step by step
 - [Before you tag](#before-you-tag) - the local gate that runs first
 - [Version numbering](#version-numbering) - the tag, the CHANGELOG heading and the binary agree
 
@@ -40,7 +40,7 @@ A release is six archives, one for each platform and architecture:
 | `pnut-fusion-linux-x64-{MMmmpp}.zip`, `pnut-fusion-linux-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnut-fusion` and the documents | no |
 | `pnut-fusion-macos-x64-{MMmmpp}.zip`, `pnut-fusion-macos-arm64-{MMmmpp}.zip` | a DMG holding the `pnut_fusion/` folder | **yes**: signed and notarized |
 
-`{MMmmpp}` is the packed version: 0.1.0 is 000100. The macOS binary and DMG are signed with a Developer ID certificate and the DMG is notarized and stapled, so Gatekeeper accepts it. **The Windows and Linux archives are unsigned.** Each folder holds the executable and README.md, CHANGELOG.md, AUTHORS, CommandLine.md, Preprocessor.md, Porting.md, ERRATA.md, THIRD-PARTY-NOTICES.md, copyright and LICENSE.txt. A `checksums.txt` of SHA-256 sums goes beside the archives in the release.
+`{MMmmpp}` is the packed version: 0.1.0 is 000100. The macOS binary and DMG are signed with a Developer ID certificate and the DMG is notarized and stapled, so Gatekeeper accepts it. **The Windows and Linux archives are unsigned.** Each folder holds the executable and README.md, CHANGELOG.md, AUTHORS, CommandLine.md, P1.md, Reports.md, Preprocessor.md, Porting.md, ERRATA.md, THIRD-PARTY-NOTICES.md, copyright and LICENSE.txt. The workflow copies THIRD-PARTY-NOTICES.md into every package, the DMGs included, and fails if a package lacks it: it carries the licence notice of the work the `--doc` document is derived from. A `checksums.txt` of SHA-256 sums goes beside the archives in the release.
 
 The executables are pure Go (CGO off), so all six cross-compile from one Linux runner. There is no runtime to bundle.
 
@@ -56,16 +56,22 @@ The workflow runs on a push of a tag matching `v*`. A manual run from the Action
 1. Builds the six executables with `-ldflags="-s -w -X main.version=<tag version>"`.
 1. Runs the linux-x64 executable with `-V` and fails unless its output contains `v<tag version>`.
 1. Copies the executable and the required documents into each package folder. A missing document fails the job, so a release never publishes without its documentation.
-1. Zips the Windows and Linux folders and uploads them. It uploads the two macOS folders for the next job.
+1. On a tag, runs `tools/release-hashes.sh check`, which fails unless the sha256 of each of the two Linux executables equals the one in the message of the annotated tag. Those are the hashes the release gate recorded for the binaries it regressed, so a binary that was not regressed cannot be published. A run that is not from a tag only lists what it built.
+1. Zips the Windows and Linux folders, fails unless each holds `LICENSE.txt` and `THIRD-PARTY-NOTICES.md`, and uploads them. It uploads the two macOS folders for the next job.
 
 ### Job 2: macos-sign (macos-latest)
 
 1. Downloads the two macOS folders and restores their executable bits.
 1. Imports the signing certificate from the repository's secrets. **With no certificate configured, the DMGs are built unsigned** and the signing and notarizing steps are skipped.
 1. Signs each executable with the hardened runtime, builds a DMG for each (the folder, an Applications link and a background), signs it, submits it to Apple's notary service, checks the verdict itself (a rejected submission can still exit 0), and staples the ticket.
+1. Opens the DMG, mounts it, and runs `tools/release-smoke.sh` on the binary inside, which checks that the notices are there and that the binary reports its version and compiles a P2 program, a P1 program, an `#include` spelt in another letter case, an error and a cached build to their golden results.
 1. Zips each DMG and uploads it.
 
-### Job 3: release (ubuntu-latest, after the two jobs above)
+### Job: smoke-windows
+
+It runs `tools/release-smoke.sh` on the Windows x64 binary as the package ships it, after the same check for the notices. The Windows arm64 binary is the same Go code and is not run. The release job waits for it.
+
+### Job 3: release (ubuntu-latest, after the jobs above)
 
 It is skipped for a dry run and for a run that is not from a tag. It downloads all six archives, writes `checksums.txt`, and marks the release a pre-release when the tag carries a suffix. The release body is the CHANGELOG.md section for the base version, which `tools/changelog-section.sh` prints and fails without, headed by the section's theme line. Then it creates the GitHub release with the archives attached.
 
@@ -75,10 +81,10 @@ The workflow checks a few things, and it cannot check what only the reference co
 
 ```bash
 # runs every check, stops at the first failure, never tags or pushes
-make release-gate VERSION=0.1.0
+make release-gate VERSION=0.2.0
 ```
 
-It runs lint, the unit tests, the golden corpus, the corpus against `pnut-ts`, the P1 corpus against OpenSpin and against `spinc`, the coverage run and its review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit; [Testing](Testing.md#before-a-release-is-tagged) lists the thirteen steps. The P1 steps need OpenSpin and `spinc`, which `make p1-tools` builds from sources you fetch first; [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) says where to get each. A release is a tag on a tree where it passed. Any edit after a run means running it again.
+It runs lint, the unit tests, the golden corpora of both chips against the two Linux binaries it builds from the committed tree for the release (their hashes go in the tag message, as the workflow's check above reads), the corpus against `pnut-ts`, the P1 corpus against OpenSpin and against `spinc`, the coverage run and its review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit; [Testing](Testing.md#before-a-release-is-tagged) lists the thirteen steps. The P1 steps need OpenSpin and `spinc`, which `make p1-tools` builds from sources you fetch first; [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) says where to get each. A release is a tag on a tree where it passed, and the tag is annotated with the message the gate prints. The gate refuses a tree with changes, since a binary built from anything but a commit has no hash the workflow could check. Any edit after a run means running it again.
 
 ## Version numbering
 

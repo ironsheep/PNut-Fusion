@@ -19,11 +19,11 @@ On this Page:
 - [Principles](#1-principles) - the rules the design follows
 - [Package layout](#2-package-layout) - every package, and the resolver's shape
 - [The seams](#3-the-seams) - objtree, distill and the target
-- [Dead-code removal](#4-dead-code-removal-both-targets) - the planned design
-- [The P1 compiler](#5-the-p1-compiler) - the planned design
+- [Dead-code removal](#4-dead-code-removal-both-targets) - the planned design, and what P1 `-u` does until it lands
+- [The P1 compiler](#5-the-p1-compiler) - the design as built
 - [Testing and coverage](#6-testing-and-coverage) - corpus, coverage, release gate
 - [P2 port milestones](#7-p2-port-milestones) - what was ported, in order
-- [Command line](#8-command-line) - options and the P1 collisions
+- [Command line](#8-command-line) - one option table for both chips, and `--openspin`
 
 Additional pages:
 
@@ -31,23 +31,25 @@ Additional pages:
 - [BUILD-RUN](../BUILD-RUN.md) - how to build, run tests, etc.
 - [MAP-File-Format](internals/MAP-File-Format.md) - the `.map` format
 - [CommandLine](../CommandLine.md) - every option, and where we differ from pnut-ts
+- [P1](../P1.md) - what the P1 compiler does, and where we differ from OpenSpin
+- [Reports](../Reports.md) - the listing, the map, the interface document and the project archive
 
-Status: **the design as built for release 0.1.0, which ships the P2 compiler; the tree since then also holds the P1 regression corpus and its harness.** The P2 compiler follows the behaviour of PNut-TS 1.55.13. The P1 compiler (Spin1/PASM1, after OpenSpin) and dead-code removal for both targets are designed here and are **not built yet**; each is marked *planned* where it appears. The design of dead-code removal rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
+Status: **the design as built for release 0.2.0, which ships the P2 compiler and the P1 compiler.** The P2 compiler follows the behaviour of PNut-TS 1.55.13, and the P1 compiler (Spin1/PASM1) that of OpenSpin 1.00.81, corrected where the [P1](../P1.md#where-pnut-fusion-differs-from-openspin) page says. Dead-code removal beyond OpenSpin's `-u` is designed here and is **planned**; it is marked so where it appears. The design of dead-code removal rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
 
 ## 1. Principles
 
 1. **The compiler packages return bytes; the command line is a thin shell.**
    - A compile returns every output as bytes, plus diagnostics.
    - Only `internal/cli` touches the filesystem for outputs: it writes them, and removes them when a build fails.
-   - This is what lets the regression suite run in-process, in parallel and under coverage.
+   - This is what lets the regression suite call the compiler from the test process, in parallel and under coverage.
 2. **No process-global state.**
    - There is no `os.Chdir`, no package-level mutable variable and no static counter. PNut-TS has `SpinDocument.nextDocumentId` and `SymbolEntry.nextInstanceNumber`; in Go these are per-compile counters.
    - The working directory, include folders, clock source (`__DATE__`/`__TIME__`, the map's `Generated:` line) and output streams are all injected through `cli.Env`.
 3. **Fidelity is measured, not asserted.** PNut-TS is a translation of Chip Gracey's x86 PNut, and its output is the specification. The golden corpus in `testdata/p2` is compared byte for byte, and `make regress-diff` compares diagnostics with `pnut-ts` line for line. Where PNut's order of steps has to be kept, it is kept inside the Go structure and never as it (see `internal/p2/compile/doc.go`).
 4. **Organize by compile stage and the data passed between stages, not by TypeScript class.** PNut-TS's 12,000-line `SpinResolver` class is one Go package, `internal/p2/compile`, whose state is split by how long it lives.
-5. **P1 is a second target, not an afterthought.** *Planned.*
-   - Object recursion, distilling, caching, source loading, diagnostics and output writing do not depend on the language.
-   - They are written against small interfaces (`objtree.Target`, `distill.Layout`) that each language back end implements. The P2 back end implements them today.
+5. **P1 is a second target, not an afterthought.**
+   - Object recursion, distilling, caching, source loading, diagnostics, reports and output writing do not depend on the language.
+   - They are written against small interfaces (`objtree.Target`, `distill.Layout`, and the facts the listing, the map and the document take) that each language back end implements. Both back ends implement them.
 
 ## 2. Package layout
 
@@ -76,12 +78,20 @@ internal/
                             instances, VAR blocks and the names of their symbols
   mapfile/                  the .map writer, from a layout, and the OBJECT TREE section that -t prints
   linetable/                which source line put which bytes in an object's image (both chips)
+  listing/                  the -l listing and the --list-verbose annotated listing, for either chip:
+                            the shape of the text, with the symbol type names, the heading and the
+                            clock settings given by the target
+  docgen/                   the --doc interface document of the top object, for either chip, from the
+                            source and the compile's facts (derived in part from the Spin2 VS Code
+                            extension; its notice is THIRD-PARTY-NOTICES.md)
   cache/                    the on-disk object cache: key, manifest, sidecars
   archive/                  the project zip --archive writes: the README and its object tree, one
                             entry for each file the compile read, and the refusal of two files
                             that would share a name
   trace/                    the --log trace: lines per area, written as the compile goes
   regress/                  the golden-file regression harness for both targets, and the comparison with pnut-ts
+    spinc/                  the baseline and the classes of the disagreements between Spin Tools'
+                            spinc and OpenSpin's goldens
     p1run/                  the rules a P1 run shares between harness and capture: golden names,
                             OpenSpin arguments and their unified translation, per-run staging,
                             the derived eeprom, the banner
@@ -139,6 +149,10 @@ internal/
                             the link of the children, distilling; the P1 objtree.Target; the
                             shared layout read from the program's final image
     compose/                the RAM image, the eeprom image and the DAT-only image
+    listing/                the text OpenSpin's -v, -d and -s print: the listing, the documentation
+                            and the symbol dump, and their buffers
+    unused/                 OpenSpin's -u: the first compile, the used methods found from its image,
+                            the second compile without the rest, and the report
 tools/
   covercheck/               make coverage-check, coverage-report and the release summary; with -gcov,
                             make p1-coverage-check over OpenSpin's line coverage, same review rules
@@ -149,7 +163,7 @@ tools/
                             linked into OpenSpin's coverage build
 ```
 
-*Planned, not built:* `internal/p1/listing/` and `internal/p1/doc/` (the P1 listing, symbol report and documentation: [§5](#5-the-p1-compiler)), `internal/dce/` (call graph, mark from the roots, the used set). `internal/cli` picks the target from the file extension or a target word, and compiles P1 through `internal/p1/program`; it refuses, with a message, the P1 outputs whose packages are not built.
+*Planned:* `internal/dce/` (call graph, mark from the roots, the used set; [§4](#4-dead-code-removal-both-targets)). `internal/cli` chooses the target from the target word or the file extension, and compiles P1 through `internal/p1/program` or, for `--openspin`, through the OpenSpin options in `internal/cli/openspinargs`. P1's `-i`, the preprocessed source, is the one output it refuses with a message, because no package writes it yet.
 
 ### The resolver package (`internal/p2/compile`)
 
@@ -192,11 +206,11 @@ PNut-TS re-runs pass 1 on a parent after its children compile, because its resol
 
 ### The target
 
-A language back end is what implements `objtree.Target` and `distill.Layout`, together with its tokenizer, compiler, composer and listing. Today that is the P2 side; the interface the P1 side must meet is the one above.
+A language back end is what implements `objtree.Target` and `distill.Layout`, together with its tokenizer, compiler, composer and the facts the shared reports take. `internal/p2` and `internal/p1` each hold one. `internal/cli` chooses between them once, before any option is read: a target word (`-p1`, `-p2`, `--openspin`) wins, then the file's extension (`.spin` is P1, `.spin2` is P2), and with neither, P2. From then on the command line, the cache, the reports and the output writing are the same code for both.
 
 ## 4. Dead-code removal (both targets)
 
-*Planned, not built.* This takes the stronger half of each model studied. **OpenSpin** compiles twice: it finds calls by scanning the first image's bytecode, then recompiles without the unused methods and objects. **Spin Tools** records call edges as it compiles and deletes unreferenced methods before layout. Here the edges are Spin Tools' and the way removal is applied is OpenSpin's; the used set is computed by one mark from one root, which neither model does.
+*Planned.* Our own removal is the design below. What exists is P1's `-u`, which is OpenSpin's algorithm (`internal/p1/unused`) and not this design; where the two share machinery the text says *built*. This takes the stronger half of each model studied. **OpenSpin** compiles twice: it finds calls by scanning the first image's bytecode, then recompiles without the unused methods and objects. **Spin Tools** records call edges as it compiles and deletes unreferenced methods before layout. Here the edges are Spin Tools' and the way removal is applied is OpenSpin's; the used set is computed by one mark from one root, which neither model does.
 
 ### Two passes in the compile layer
 
@@ -207,13 +221,15 @@ With removal on, one compile runs the object tree twice over sources loaded once
 
 With removal off, only the emit pass runs, with no used set. That is today's code path, unchanged. Both passes run inside the compile layer, never as a second run of the command, so the state a second run would leak (exportdef exports, trace lines, cache counters) does not exist.
 
+*Built:* the shared recompile. P1's `-u` walks the program twice, the second walk with the methods each object keeps and the objects it drops, over sources loaded once.
+
 The recompile is what makes the removal sound. PNut fixes a method's index, an object's instance slots and a DEBUG record's number at the moment each is emitted, and a call operand shrinks when its index does, so removing methods after compilation would need relocation and re-encoding. A recompile lays all of it out again.
 
 ### The graph (`internal/dce`, planned)
 
 - **Node:** an object's compile key and a method name. Names are unique within an object and stable across passes; indices are not.
-- **Object identity is the compile key**, not the file name and not the file with its parameter overrides. Every `OBJ` line is compiled on its own, and `distill` merges two only afterwards, when their images are equal. An object's bytes depend on its preprocessed text, the defines and exportdefs in force, and `-d`: the inputs of the cache key. Usage is keyed by that, and is the union over every `OBJ` line with the same key.
-- **Edge:** recorded at the semantic level where the back end emits a method index, with the method being compiled as the caller. For P2 that is three sites: a local call, a call into a child (`obj.m`, `obj[i].m`), and the address of a method (`@m`, `@obj.m`), which `COGSPIN` and `TASKSPIN` also encode through. A method pointer called through `var(...)` has no static callee. For P1 it is `call`, `callobj` and `callobjx`, plus `COGNEW` and `COGINIT` of a Spin method. This avoids scanning bytecode, along with its false positives on string data.
+- **Object identity is the compile key** (*built* as the key of the object cache, on both chips; the removal does not use it yet), not the file name and not the file with its parameter overrides. Every `OBJ` line is compiled on its own, and `distill` merges two only afterwards, when their images are equal. An object's bytes depend on its preprocessed text, the defines and exportdefs in force, and `-d`: the inputs of the cache key. Usage is keyed by that, and is the union over every `OBJ` line with the same key.
+- **Edge:** recorded at the semantic level where the back end emits a method index, with the method being compiled as the caller. For P2 that is three sites: a local call, a call into a child (`obj.m`, `obj[i].m`), and the address of a method (`@m`, `@obj.m`), which `COGSPIN` and `TASKSPIN` also encode through. A method pointer called through `var(...)` has no static callee. For P1 it is `call`, `callobj` and `callobjx`, plus `COGNEW` and `COGINIT` of a Spin method. This avoids scanning bytecode, along with its false positives on string data. *Built for P1:* `internal/p1/compile` records these edges from each method; `-u` does not read them yet, because it finds the used methods as OpenSpin does, from the first compile's image.
 - **No method address occurs outside a method body**, because the constant evaluator has no method type and `OBJ` overrides take constants only. So `DAT`, `CON` and `VAR` need no edges.
 - **One root:** the top object's first PUB, and nothing else. An `@m` is emitted inside the method that contains it, so it is an edge from that method like a call. A method whose address is taken only in a dead method is dead.
 - **Mark** from the root over the edges. It is exact, it removes cycles and it does not depend on declaration order. The **used set** is the marked methods of each compile key. An object with no marked method is **dropped**.
@@ -221,7 +237,7 @@ The recompile is what makes the removal sound. PNut fixes a method's index, an o
 ### Applying the used set
 
 - The method table enters only kept methods, PUBs then PRIs in source order, only kept bodies are compiled, and the interface lists only kept PUBs. A child's PUB index in its parent is positional, so all three must come from one used set in one recompile.
-- A **dropped object is replayed as its interface only**: its `CON` and struct entries, no PUBs, no image, no `VAR`, and its subtree is not walked. Its `OBJ` symbol stays, so `obj.CONST` and `obj.struct` resolve, but it gets no instance slots, which are written when the parent begins. That is why the used set has to be known before the walk starts. An object used only for its constants is dropped, and in P2 every child carries code, so this is where most of the size comes from.
+- A **dropped object is replayed as its interface only**: its `CON` and struct entries, no PUBs, no image, no `VAR`, and its subtree is not walked. Its `OBJ` symbol stays, so `obj.CONST` and `obj.struct` resolve, but it gets no instance slots, which are written when the parent begins. That is why the used set has to be known before the walk starts. An object used only for its constants is dropped, and in P2 every child carries code, so this is where most of the size comes from. *Built for P1:* `-u` adopts a dropped object as its interface only, through the same `objtree` result shape.
 - A dropped subtree **replays what its compile left behind**: the download baud and the exportdefs. It does not replay DEBUG injects or the total of bytes removed by distilling, since it has no image. The object cache's hit path already holds this record, so one mechanism owns it.
 - **Guard:** a `$` read in a `VAR` block reads the previous object's `DAT` location counter, which pruning would change. If the analysis pass sees one, nothing is pruned: the report names the line and the output is the default output.
 
@@ -235,7 +251,7 @@ The used set goes into an object's cache key only when removal is on, so default
 
 ### Command line and report
 
-- **`-u` is the deepest removal on both targets, and is off by default**, so default output stays byte-identical to the reference compilers. There is no OpenSpin-exact mode. P1 `-u` therefore removes more than OpenSpin's `-u` does, and builds programs OpenSpin's `-u` rejects: OpenSpin runs its `COGNEW` pass once per object in table order and does not repeat it, so a target reached only through another object's `COGNEW` target is left unmarked and the second compile then fails on the live `COGNEW` that names it.
+- **`-u` is the deepest removal on both targets, and is off by default**, so default output stays byte-identical to the reference compilers. There is no OpenSpin-exact mode. Once our removal lands, P1 `-u` will therefore remove more than OpenSpin's `-u` does, and will build programs OpenSpin's `-u` rejects: OpenSpin runs its `COGNEW` pass once per object in table order and does not repeat it, so a target reached only through another object's `COGNEW` target is left unmarked and the second compile then fails on the live `COGNEW` that names it. **Until then P1 `-u` is OpenSpin's algorithm**, with the corrections [P1](../P1.md#removing-unused-methods-with--u) lists, and it removes no more than OpenSpin's does.
 - **A long option, for regression testing only,** takes an externally supplied removal list. For P1 that is the list OpenSpin's `-u -v` prints under "Unused Objects:" and "Unused Methods:". The emit pass applies that list instead of the analysis's used set, so removal is tested apart from analysis. Its name is not chosen yet.
 - The report goes on the `info` channel (methods removed, objects removed, bytes saved) and the per-method list on the verbose channel. The guard reports on `info`.
 - **Size invariant:** removal never makes the output larger, and the output is byte-identical to the default when nothing is removed.
@@ -257,7 +273,7 @@ No reference compiler produces this output, so it is certified by legs:
 
 ## 5. The P1 compiler
 
-*Built, except the listing, the symbol report, the documentation and unused-method removal.* The P1 compiler implements OpenSpin 1.00.81 in Go. OpenSpin's C++ specifies behaviour only: the output bytes, which error is reported and in what order, the error text and position, and the text of the listing, documentation and reports. Its structure does not carry over. OpenSpin is unmaintained, so where it is proven wrong PNut-Fusion is correct, and each difference is published to P1 users.
+*Built.* The P1 compiler implements OpenSpin 1.00.81 in Go. OpenSpin's C++ specifies behaviour only: the output bytes, which error is reported and in what order, the error text and position, and the text of the listing, documentation and reports. Its structure does not carry over. OpenSpin is unmaintained, so where it is proven wrong PNut-Fusion is correct, and each difference is published to P1 users on the [P1](../P1.md#where-pnut-fusion-differs-from-openspin) page. The maintainers' record of each is the committed ledger, `testdata/p1/OPENSPIN-DEFECTS.md`, which the corpus holds the test cases to.
 
 ### Stages
 
@@ -292,8 +308,9 @@ internal/p1/
                 size-relaxation loop, the string pool, DAT and the assembler
   isa/          the PASM1 encoder
   clock/        the _clkmode, _xinfreq, _clkfreq, _stack and _free rules and their error order
-  listing/      the -v listing and the -s symbol report (planned)
-  doc/          the -d documentation (planned)
+  listing/      the text OpenSpin's -v, -d and -s print: the listing, the documentation and the
+                symbol dump, with the buffers that bound them
+  unused/       OpenSpin's -u: the two compiles and the report
   objfile/      the codec of a compiled object, as the object heap keeps it
   objlayout/    the P1 distill.Layout over the object header and its 16-bit offset words
   program/      the program as a whole: the P1 objtree.Target, the object heap, the link and
@@ -301,7 +318,7 @@ internal/p1/
   compose/      the RAM image, the eeprom image and DAT-only output
 ```
 
-These packages are shared and unchanged: `objtree`, `distill` (with the additions below), `source` (with P1's search order), `diag` (the position data) and `cli` (output writing and channels).
+These packages serve both chips: `objtree`, `distill` (with the additions below), `source` (with P1's search order and file-name matching), `diag` (the position data), `layout`, `mapfile`, `linetable`, `listing`, `docgen`, `archive`, `cache` and `cli` (output writing and channels). The shared reports take the facts they print from the target, so each is one code path for both chips: the memory map and `-t` read a `layout` of the final image, the annotated listing a `linetable`, and `--archive` the record of the files the compile read. `internal/p1/preproc` is not among them: OpenSpin's preprocessor differs from `internal/preproc` in almost every rule.
 
 ### The object cache on P1
 
@@ -320,7 +337,7 @@ OpenSpin keeps nearly everything in globals. Here each piece has an owner, under
 | the elementizer and its back-up ring | a token slice and an index |
 | the object heap (the first copy stored wins, case-insensitive key, every load counted toward the file limit) | the P1 `objtree.Target` |
 | the preprocessor's defines | a state value returned by one object's preprocess and passed to the next |
-| the unused-method tables | the dead-code-removal design (§4): a used set keyed by the object's compile key. The removal report keeps OpenSpin's text |
+| the unused-method tables | today the `Keep` and `Drop` sets of `internal/p1/unused`, found as OpenSpin finds them, and the removal report in OpenSpin's text; the dead-code-removal design (§4) replaces the finding with a used set keyed by the object's compile key |
 
 ### The seams
 
@@ -334,10 +351,11 @@ OpenSpin's output depends on the machine it was built for in a few places: the s
 
 ## 6. Testing and coverage
 
-- `make regress` builds `dist/pnut-fusion` with the release flags and runs the 893-case P2 golden corpus against that binary, which must report the version the build stamped into it; `make regress-inproc` runs the same suites in-process. `make regress-ref` runs the same harness against the reference `pnut-ts` at the corpus's `REFERENCE` level, which proves the harness itself: 893/893 pass.
+- `make regress` builds `dist/pnut-fusion` with the release flags and runs the 893-case P2 golden corpus and the P1 areas and classes listed in `internal/regress/p1enabled.go` against that binary, which must report the version the build stamped into it; the P1 runs go behind `--openspin`, and a unified-command-line leg sends them again on the pnut-fusion command line. `make regress-inproc` runs the same suites with the compiler called from the test process: fast, builds nothing, certifies nothing. `make regress-ref` runs the same harness against the reference `pnut-ts` at the corpus's `REFERENCE` level, which proves the harness itself: 893/893 pass.
 - **Coverage.** `make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. The figure is the `go tool cover -func` total to one decimal place.
 - **Coverage audit.** A committed review, `coverage/reviewed.json`, records every unexecuted block as `needs-test`, `defensive` or `host-failure`, each with a one-line reason, keyed by file, enclosing function and normalized text. `make coverage-check` (`tools/covercheck`) exits 0 when every unexecuted block is reviewed, 1 for a new one, 2 when the run is not evaluable (a filtered run, no profile) and 3 when an entry has no real reason. There is no percentage threshold. `make coverage-report` writes the history index and the current release's detail under `docs/coverage/`.
-- **Release gate.** `make release-gate` runs thirteen steps, in order: lint, tests, the P2 regression suites, the P1 corpus against OpenSpin, the P1 corpus against `spinc`, the coverage run, the review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit. It stops at the first failure, and a missing reference tool is a failure, never a skip. It runs locally on the tree to be tagged and never tags or pushes.
+- **Release gate.** `make release-gate` runs thirteen steps, in order: lint, tests, the regression suites of both chips against each of the release's two Linux binaries (`make regress-release`, built from the committed tree and checked against the hashes in the tag message), the P2 suites against `pnut-ts` and the diagnostics line for line, the P1 corpus against OpenSpin, the P1 corpus against `spinc`, the coverage run, the review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit. It stops at the first failure, and a missing reference tool is a failure, never a skip. It runs locally on the tree to be tagged and never tags or pushes.
+- **Legs.** A run of our own binary is also held to checks no reference compiler can make: the line table and the annotated listing against the image's bytes, the object tree against the map, the zip of `--archive` rebuilt into the same program, the P1 unified reports against OpenSpin's information, and the P1 object cache against the goldens. [Testing](../Testing.md#the-legs-of-a-run) describes each. The expected files of `--doc` are under `testdata/docgen`.
 - **Suites outside the corpus.** The PNut-TS suites that were not golden-file cases are Go tests: the command line, clean-up after a failed build, the object cache and the startup messages are under `internal/cli` and `internal/cache`; the `pnutFloat` and `cordicQ` unit tests are under `internal/p2/pfloat`, and the constant-scan unit tests are in `internal/cli/constant_scan_test.go`.
 - **P1 corpus and harness (built).** `testdata/p1/` holds 677 P1 golden cases: the focused cases, one folder per case in nine `<AREA>-tests` directories, and `PROGRAMS/`. Each directory's `MANIFEST` names every case's inputs and runs in neutral option terms, and `internal/p1corpus` parses it and holds the directory to it. Large inputs the repository can make are named by generator and sha256, not committed. A run whose OpenSpin result rests on undefined behaviour names its entry of the committed ledger, `testdata/p1/OPENSPIN-DEFECTS.md`, and never gets a golden; `internal/p1corpus` reads that ledger and refuses a marker whose entry is missing or names no case. A run on which PNut-Fusion corrects a ledgered defect carries `corrects=<entry>`, and its `.EXPECT` files, beside the goldens, hold what PNut-Fusion's compiler must produce instead; only our compiler is judged on them, and a reference compiler is always judged on the goldens. A CI test also keeps every path portable to case-insensitive and Windows file systems. `testdata/p1/PROGRAMS/` holds a sample of whole programs from the Parallax OBEX, each under its author's licence (`testdata/p1/SOURCES.md` is the notice). Each program runs the default and unused-method compiles, the removal report and the four report modes, with the shared `lib/` folder as an include folder.
 - **P1 goldens.** They were captured once from OpenSpin 1.00.81 by `internal/tools/p1gold`, which runs every capture through a sanitizer build of OpenSpin and refuses a golden for a run whose behaviour varies by host. They are never edited or regenerated. The eeprom image is never a golden: the harness derives it from the binary golden and compares.
@@ -358,25 +376,30 @@ All eight milestones are complete: every case of the golden corpus passes, byte 
 | 7 | error paths | EXCEPT, LARGE, COV |
 | 8 | map, cache, remaining CLI | MAP, CACHE*, CLI*, CLEANUP |
 
-Next come the P1 port (OpenSpin), which reuses everything outside `p2/`, and then dead-code removal for both targets.
+The P1 port (OpenSpin) followed in release 0.2.0, reusing everything outside `p2/`. Dead-code removal for both targets comes next.
 
 ## 8. Command line
 
-The P2 options are those of pnut-ts 1.55.13, apart from the deliberate differences that [CommandLine.md](../CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists. In the P1 port the target will be chosen from the file extension, and P1-only options will be added as a union. Where an OpenSpin letter collides with a pnut-ts letter, the pnut-ts meaning wins and the OpenSpin feature gets a long-form name:
+There is one option table, in `internal/cli/cmdline`, and both chips read it. Its P2 options are those of pnut-ts 1.55.13, apart from the deliberate differences that [CommandLine.md](../CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists, and the P1 options are added to it as a union. [CommandLine.md](../CommandLine.md#options-on-each-chip) has the table of what each option does on each chip. Three rules shape it:
 
-| OpenSpin option | pnut-ts already uses the letter for | OpenSpin feature gets (planned) |
+- **The chip is chosen before any option is read.** `internal/cli` takes `-p1`, `-p2` and `--openspin` out of the arguments first, wherever they stand, so none is ever an option's value, and then chooses by the file's extension. The option table then knows the chip, and an option that one chip cannot honour is refused on that chip, before anything is printed, with a message that names the chip it belongs to. Each option carries the chip it is refused on, so the refusal is data, not a check at each use.
+- **Where an OpenSpin letter collides with a pnut-ts letter, the pnut-ts meaning wins** and the OpenSpin feature gets a long-form name, or reuses the one pnut-ts has:
+
+| OpenSpin option | pnut-ts already uses the letter for | On the unified command line |
 |---|---|---|
-| `-d` doc mode | DEBUG | `--doc` |
-| `-a` alternate preprocessor rules | `.binary` name | `--alt-preproc` |
+| `-d` doc mode | DEBUG | `--doc`; `-d` is refused on P1 |
+| `-a` alternate preprocessor rules | `.binary` name | `-a` is accepted on P1 and changes nothing; the alternate rules exist under `--openspin` |
+| `-t` object tree | not used | `-t`, `--tree`, on both chips |
+| `-M` EEPROM size | `-m`, the map | `-M`, `--eeprom-size`, on P1 only, beside `-m` |
+| `-u` unused-method removal | `-U`, `--Undefine` | `-u`, `--unused`, on P1 only, beside `-U` |
+| `-p` disable the preprocessor | not used | `--no-preprocess`, on both chips |
+| `-c` DAT sections only | not used | `--dat-only` |
+| `-e` eeprom file | `-F`, the flash file | `-F`, which writes the `.eeprom` on P1 |
+| `-L` include path | `-I` | `-I` |
 
-Two more differences share a letter's meaning but not its form, so the port decides them deliberately:
+- **Where a letter means the same but not in the same form, the pnut-ts form wins on the unified command line.** `-o` takes a base name to which the extension is added, and `-D` and `-I` take one or more values. Under `--openspin` they are OpenSpin's: `-o` is the file name, used verbatim, and each of `-D` and `-I` takes one value.
 
-| OpenSpin option | OpenSpin takes | pnut-ts takes |
-|---|---|---|
-| `-o` | the output file name, used verbatim | a base name, to which the extension is added |
-| `-D`, `-I` | exactly one value per option | one or more values per option |
-
-Neither `--doc` nor `--alt-preproc` exists yet. The full mapping table will be settled with the P1 port. The P1-only letters with no pnut-ts meaning (`-L -b -e -c -t -f -p -M -s -u`) join as a union.
+`--openspin` hands the rest of the command line to `internal/cli/openspinargs`, which reads it as OpenSpin does and prints OpenSpin's usage text under the program's own name. OpenSpin's `-s` and `-f` have no unified form. Under `--openspin` the compile runs through the same `internal/p1/program` as the unified one, and the reports are OpenSpin's text from `internal/p1/listing`, not the shared reports.
 
 ## How to Contribute
 

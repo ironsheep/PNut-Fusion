@@ -27,6 +27,7 @@ On this Page:
 - [Send us your project](#send-us-your-project) - what to send us when you find a difference
 - [How the golden suites run](#how-the-golden-suites-run) - what `make regress` certifies, how our binary is told from a reference, and the suites that stay in process
 - [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, the expected files of corrected runs, and the three targets that run it
+- [The --doc expected files](#the---doc-expected-files) - the documents the `--doc` tests compare with
 - [Before a release is tagged](#before-a-release-is-tagged) - `make release-gate`
 - [Thank You!](#thank-you)
 
@@ -96,20 +97,26 @@ We perform the same steps you did and inspect everything ourselves. If you found
 
 ## How the golden suites run
 
-`make regress` is the run that certifies a build. It builds `dist/pnut-fusion` with the release flags, then runs the P2 suites (893 cases), the three include cases and the P1 suite against that binary as it stands, not in process. `make regress-inproc` runs the same suites through the in-process compiler, which is faster and builds nothing, so it certifies nothing. `REGRESS_RUN` narrows either one, as `go test -run` does.
+`make regress` is the run that certifies a build. It builds `dist/pnut-fusion` with the release flags, then runs the P2 suites (893 cases), the three include cases and the P1 suite against that binary as it stands, as a user would run it. `make regress-inproc` runs the same suites with the compiler called from the test process instead of the binary, which is faster and builds nothing, so it certifies nothing. `REGRESS_RUN` narrows either one, as `go test -run` does. The release gate does not use either: its third step builds the release's two Linux binaries from the committed tree and runs these suites against each (`make regress-release`).
 
 The harness tells our binary from a reference compiler by asking it for `-V`, never by how it is run:
 
-- **A binary that reports `pnut-fusion` is ours.** It must report the version the build stamped into it. `make` hands that version to the harness (`PNUT_FUSION_STAMPED_VERSION`) in the same invocation that built the binary: a local build is held to the version `git describe` gave it, and `make release-gate VERSION=x.y.z` to `x.y.z`. The list of declared differences applies to our binary, in process or not.
+- **A binary that reports `pnut-fusion` is ours.** It must report the version the build stamped into it. `make` hands that version to the harness (`PNUT_FUSION_STAMPED_VERSION`) in the same invocation that built the binary: a local build is held to the version `git describe` gave it, and `make release-gate VERSION=x.y.z` to `x.y.z`. The list of declared differences applies to our binary, whether the suites call it or the test process does.
 - **Any other binary is a reference.** It must report the level the corpus `REFERENCE` names, and no declared difference applies to it. `make regress-ref` runs the P2 suites against `pnut-ts` this way, and `make regress-p1-ref` runs the P1 corpus against OpenSpin.
 
 A binary that fails its check stops the run before any case, and the message names the binary and both strings.
 
-The P1 runs that reach our binary are chosen by two committed lists in `internal/regress/p1enabled.go`: the areas, and the run classes (plain compile, report modes, `-u`, and error runs). A run goes to our binary only when its area and its class are both listed, and it goes with `--openspin` first, since the manifests are written in OpenSpin's letters. A reference is sent every run and never gets `--openspin`. Every P1 area and every class is listed, so `make regress` sends every P1 run that has a golden to the binary. A class taken off the list is reported with the number of runs it held back.
+The P1 runs that reach our binary are chosen by two committed lists in `internal/regress/p1enabled.go`: the areas, and the run classes (plain compile, report modes, `-u`, and error runs). A run goes to our binary only when its area and its class are both listed, and it goes with `--openspin` first, since the manifests are written in OpenSpin's letters. A reference is sent every run and never gets `--openspin`: OpenSpin is run on its own command line, and so is our binary behind `--openspin`, so one set of goldens judges both. Every P1 area and every class is listed, so `make regress` sends every P1 run that has a golden to the binary. A class taken off the list is reported with the number of runs it held back.
 
 ### The legs of a run
 
-Besides comparing each run with its goldens, a run of our binary has legs, extra checks made on the same runs. Each prints a summary line when its suite is done. The P2 suite has a line-table leg, an object-tree leg and an archive leg. The P1 suite has those three too, a unified-command-line leg that sends every run again on the `pnut-fusion` command line, and the object cache leg.
+Besides comparing each run with its goldens, a run of our binary has legs, extra checks made on the same runs. Each prints a summary line when its suite is done. The P2 suite has a line-table leg, an object-tree leg and an archive leg. The P1 suite has those three too, a unified-command-line leg that sends every run again on the `pnut-fusion` command line, and the object cache leg. None runs against a reference compiler: they check what only our binary does.
+
+- **The line-table leg** holds the table of which source line put which bytes in the image to the image itself. A compile's table must reproduce the program's code exactly when its records are read back from the downloaded image at their hub addresses, each record must name a line of the compile's files, and the bytes that no line owns must be where the code's own tables put them. The annotated listing (`--list-verbose`) is held to the same rule from its text alone: its rows are read back from the listing, and they must account for the code, row by row, and show each source line with its text. Both checks are themselves tested by leaving one record or row out, and moving one a byte, which each must catch.
+- **The object-tree leg** holds the tree `-t` prints to the map. It compiles each case again with `-m` and `--tree`, and the `OBJECT TREE` section of the map must equal the tree on standard output, byte for byte. On P1 each file name of OpenSpin's `-t` golden must also be a file of a row of that tree.
+- **The same-information check** (P1) holds the unified reports to OpenSpin's. The unified `-l` listing and the unified `-u` report are not OpenSpin's text. What they must hold is what OpenSpin's `-v` and `-u` goldens hold: every symbol with its type, value and name, the clock mode and frequency, the bytes distilling removed, the size of the object and each byte of its dump; and for `-u`, every method and object left out and the bytes saved.
+- **The archive leg** unpacks the zip `--archive` writes into an empty folder and compiles it there. The two programs must be equal. The README must be the first entry, no entry may appear twice, each line must end with CRLF, and each file name in its tree must be an entry. Each chip rebuilds at least five real programs of the corpus, including one with a `FILE` data file, one with an include folder and one with a file two objects share.
+- **The unified leg** (P1) sends each run again on the unified command line. A run is compared by what both command lines must agree on: the image, the `.eeprom` under `-F`, the `.dat` under `--dat-only`, and for a failing run the exit code and the error. A run with no unified form is skipped by name, with its reason.
 
 **The object cache leg** (P1 only) covers the whole P1 corpus. Each run our binary is sent is compiled twice more, with `-C` and a `--cache-dir` of its own that starts empty, and each compile is judged against the run's goldens as the run itself was, with the line that says how the build used the cache cut from stdout. The first compile fills the cache and the second reads it, and both must equal the goldens. What each compile does to the cache folder is held to how the run uses the cache. A run that reads the cache, whose first compile filled it, must leave the folder exactly as the first compile left it (same files, sizes and write times), which shows the second compile was served. A run under `-v`, `-s` or `-d` asks for a report of the compile itself, so it compiles its objects and writes them, even ones the cache holds: its second compile must rewrite the folder and lose nothing from it. A run under `-u` or `-c` (`--dat-only`) neither reads the cache nor writes it, and its folder must stay empty. The harness takes each run's class from the compiler's own rule, applied to the run's command line, so the two cannot classify a run differently. The summary line counts each class: the runs that read the cache, how many filled it and how many of those the second compile left unchanged; the runs that write only, how many filled it and how many the second compile changed; and the runs that use no cache, how many left it empty. A reference compiler never gets this leg: it has no cache, and the leg runs only for a binary that reports `pnut-fusion`.
 
@@ -117,22 +124,22 @@ Besides comparing each run with its goldens, a run of our binary has legs, extra
 
 Every summary line ends with, or contains, its elapsed time in seconds. A suite's time is the wall time from its first case to its last. A leg that runs inside the cases (line tables, object trees, the cache leg) reports the time its runs took added together, which can exceed the wall time of the suite because the runs go in parallel. The harness measures these times and no test depends on their values.
 
-These are the normal times of `make regress` on the dev container: `aarch64`, 24 CPUs (`nproc`), nothing else running, one heavy job at a time. The excessive bound is twice the normal time.
+These are the normal times of `make regress` on the dev container: `aarch64`, 24 CPUs (`nproc`), nothing else running, one heavy job at a time. They are from one run on 2026-12-14, which started with a load average of about 2 and ended with 5.5, the run's own. The excessive bound is twice the normal time.
 
 | Summary line | Normal | Excessive |
 | --- | --- | --- |
-| P2: cases compiled | 4.3 s | 8.6 s |
-| P2 line tables, summed over the runs | 19.8 s | 39.6 s |
-| P2 object trees, summed over the runs | 17.9 s | 35.8 s |
+| P2: cases compiled | 4.5 s | 9 s |
+| P2 line tables, summed over the runs | 20.5 s | 41 s |
+| P2 object trees, summed over the runs | 23.2 s | 46.4 s |
 | P2 archives | 0.1 s | 0.2 s |
 | P2 INCLUDE | under 0.1 s | 0.2 s |
-| P1 unified leg | 8.7 s | 17.4 s |
-| P1 object trees, summed over the runs | 46.7 s | 93.4 s |
-| P1: runs executed on the binary (the whole parallel phase, legs inside it) | 47.6 s | 95.2 s |
-| P1 line tables, summed over the runs | 39.5 s | 79 s |
-| P1 object cache, summed over the runs | 131.5 s | 263 s |
-| P1 archives | 0.3 s | 0.6 s |
-| `TestP1` as `go test` reports it | 8.9 s | 17.8 s |
+| P1 unified leg | 7.1 s | 14.2 s |
+| P1 object trees, summed over the runs | 42.8 s | 85.6 s |
+| P1: runs executed on the binary (the whole parallel phase, legs inside it) | 32.2 s | 64.4 s |
+| P1 line tables, summed over the runs | 33.9 s | 67.8 s |
+| P1 object cache, summed over the runs | 107.5 s | 215 s |
+| P1 archives | 0.2 s | 0.4 s |
+| The whole `go test` run, as its `ok` line reports it | 44.2 s | 88.4 s |
 
 A run past the excessive bound is a finding to explain, such as a hang, or two heavy jobs on the machine at once. It is never a reason to shorten the suite.
 
@@ -148,6 +155,11 @@ These suites do not use the built binary. Each calls `cli.Run` in process throug
 | CACHE (store) | `internal/cache/cache_test.go` | calls the cache package, not `cli.Run` |
 | CLEANUP | `internal/cli/cleanup_test.go`, `internal/cli/failed_build_output_test.go` | in process, through `testkit` |
 | logging | `internal/cli/log_identity_test.go` | in process, through `testkit` |
+| Choosing the chip, and OpenSpin's options | `internal/cli/target_test.go`, `internal/cli/openspinargs/` | in process, through `testkit` |
+| P1 object cache | `internal/cli/p1cache_test.go`, and the P1 cache tests of `internal/p1/program` | in process, through `testkit`, and the package's own |
+| Reports | `internal/cli/list_verbose_test.go`, `doc_test.go`, `archive_test.go`; `internal/listing`, `internal/mapfile`, `internal/docgen`, `internal/archive` | in process, through `testkit`, and each package's own |
+| File names and letter case | `internal/cli/casefold_test.go`, `folder_case_test.go` | in process, through `testkit` |
+| Output names | `internal/cli/output_names_test.go`, `output_abs_test.go` | in process, through `testkit` |
 
 `internal/cli/preprocess_test.go` reads the injected clock for `__DATE__` and `__TIME__`, and `internal/cli/outputs_internal_test.go` builds the `cli.Env` itself. A suite that needs an injected `Env` stays in process, because the binary reads the real clock and takes its folder and version from the host.
 
@@ -212,7 +224,7 @@ Every run is staged in a folder of its own, so one run never sees another's outp
 | `make regress-p1-spinc` | compiles the default and unused-method run of every case with Spin Tools' `spinc` and compares it with the goldens | 194 seconds (3.2 minutes) |
 | `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 3 minutes 37 seconds |
 
-These were measured one job at a time on the dev container, which is the default: each target uses one job so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make p1-refcover` takes the longest of the three. Each first builds the one tool it uses, if it is not built yet; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
+These were measured one job at a time on the dev container (`aarch64`, 24 CPUs), which is the default. The date of these runs was not recorded, and they were not repeated for this release, so treat them as the order of magnitude: each target uses one job so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make p1-refcover` takes the longest of the three. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
 
 **`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr.
 
@@ -220,20 +232,24 @@ These were measured one job at a time on the dev container, which is the default
 
 **`p1-refcover`** and its check, `make p1-coverage-check`, measure how much of OpenSpin the corpus reaches and require every line it does not to be reviewed. They belong with the Go coverage, so [Coverage.md](Coverage.md#openspins-coverage) describes them, kept apart from PNut-Fusion's own figure.
 
+## The --doc expected files
+
+The `--doc` tests are not part of the golden corpora. `testdata/docgen` holds one `*.txt.expected` file for each source they use, for both chips. Each is the document `pnut-fusion --doc` wrote, copied unchanged and never edited by hand. Every fact a document states from the compile, such as an enumerated value, a structure size, a constant's value or the language version, was checked against the reference compiler that compiled the same source: `pnut-ts` for Spin2 and OpenSpin for Spin. The tests in `internal/docgen` and `internal/cli` compare the command's output with these files, and [testdata/docgen/README.md](testdata/docgen/README.md) says what each case holds and which facts were checked.
+
 ## Before a release is tagged
 
 The maintainers run one command on the tree to be tagged, and tag only when it passes:
 
 ```bash
 # stops at the first failure; nothing is tagged or pushed
-make release-gate VERSION=0.1.0
+make release-gate VERSION=0.2.0
 ```
 
 It runs thirteen steps, in order:
 
 1. `make lint`
 1. `make test`
-1. `make regress`, the golden corpus against the built binary
+1. `make regress-release`, the golden corpora of both chips against each of the release's two Linux binaries, built from the committed tree, with their hashes checked against the tag message (the amd64 one runs under emulation on an arm64 host)
 1. `make regress-ref` and `make regress-diff`, which need `pnut-ts`: the same harness against the reference compiler, and the diagnostic cases through both, line for line
 1. `make regress-p1-ref`, the P1 corpus against OpenSpin
 1. `make regress-p1-spinc`, the P1 corpus's disagreements with `spinc`, which must equal the committed baseline

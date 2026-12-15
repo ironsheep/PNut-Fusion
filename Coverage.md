@@ -43,7 +43,7 @@ make coverage
 make coverage-check
 ```
 
-`make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. It needs the reference compiler `pnut-ts`, because the diagnostic comparison drives it. The figure is the `go tool cover -func` total to one decimal place. The packages left out of the measure are the ones that are not shipped and exist to measure the compiler: the regression harness, the test support and the developer tools. They still run their tests.
+`make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. It needs the reference compiler `pnut-ts`, because the diagnostic comparison drives it. The figure is the `go tool cover -func` total to one decimal place. Those packages hold both compilers: the P2 compiler under `internal/p2`, the P1 compiler under `internal/p1`, and what they share (`internal/cli`, `internal/cache`, `internal/listing`, `internal/mapfile`, `internal/docgen`, `internal/archive` and the others the binary links). The packages left out of the measure are the ones that are not shipped and exist to measure the compiler: the regression harness, the test support and the developer tools. They still run their tests.
 
 `make coverage-check` reads the profile and the review, and exits:
 
@@ -84,7 +84,7 @@ The needs-test blocks are not spread evenly. In 0.1.0, `internal/p2/compile` hol
 
 ## OpenSpin's coverage
 
-The figures above are PNut-Fusion's own Go code. The P1 compiler is not built yet, so there is no Go P1 code to measure. What we can measure is how much of **OpenSpin**, the compiler the P1 goldens come from, the P1 corpus reaches, which tells us which of its behaviour the goldens pin and which they do not. This measure is kept apart: it is never a row of the history table and never part of the Go percentage.
+The figures above are PNut-Fusion's own Go code, which since 0.2.0 includes the P1 compiler under `internal/p1`: the release binary links it, so `make coverage` measures it with the rest, and the P1 corpus is one of the suites that exercises it. The Go figure says nothing about OpenSpin. What we can also measure is how much of **OpenSpin**, the compiler the P1 goldens come from, the P1 corpus reaches, which tells us which of its behaviour the goldens pin and which they do not. This measure is kept apart: it is never a row of the history table and never part of the Go percentage.
 
 Two commands measure and check, the same shape as the Go pair:
 

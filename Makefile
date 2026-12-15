@@ -3,7 +3,7 @@
 #   make            build ./dist/pnut-fusion for this machine
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
 #   make regress    builds dist/pnut-fusion with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary; prints each declared case
-#   make regress-inproc the same suites through the in-process compiler, for development speed
+#   make regress-inproc the same suites with the compiler called from the test process, for development speed; builds nothing and certifies nothing
 #   make release-linux VERSION=x.y.z  builds the release's two Linux binaries, as release.yml builds them, from a clone of HEAD tagged v<VERSION> -> dist/release-linux/ with the sha256 lines of the tag message; HEAD must be committed
 #   make regress-release VERSION=x.y.z  the golden suites against both binaries of release-linux (the amd64 one under emulation on an arm64 host)
 #   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
@@ -11,7 +11,7 @@
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
 #   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
 #   make coverage-report VERSION=x.y.z  the HTML report (history index, go tool cover -html, gap report by compiler region) -> docs/coverage/
-#   make release-gate VERSION=x.y.z  every check that must pass on the tree before it is tagged; run locally, stops at the first failure
+#   make release-gate VERSION=x.y.z  the thirteen checks that must pass on the committed tree before it is tagged, P2 and P1; run locally, stops at the first failure
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs PNut v55's p2com.asm, see REF_ASM)
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT, POINTER (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
