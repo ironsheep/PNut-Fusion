@@ -1,6 +1,6 @@
 # PNut-Fusion
 
-A Parallax Propeller 2 (P2 or P2X8C4M64P) Spin2/PASM2 compiler written in Go, built to give the same output as PNut-TS.
+A Parallax Propeller Spin/PASM (P1) and Spin2/PASM2 (P2 or P2X8C4M64P) compiler written in Go. For the P2 it gives the same output as PNut-TS, and for the P1 it compiles as Parallax's Propeller Tool does.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -12,9 +12,9 @@ A Parallax Propeller 2 (P2 or P2X8C4M64P) Spin2/PASM2 compiler written in Go, bu
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-PNut-Fusion compiles Spin2 and PASM2 for the P2 as one native executable for Windows, macOS and Linux. It reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. There is nothing to install beside it: no Node, no runtime.
+PNut-Fusion compiles Spin and PASM for the P1, and Spin2 and PASM2 for the P2, as one native executable for Windows, macOS and Linux. For the P2 it reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. For the P1 it writes the `.binary`, `.eeprom` and `.dat` images, the same bytes OpenSpin writes for a program OpenSpin compiles correctly. There is nothing to install beside it: no Node, no runtime.
 
-**This is the first release (0.1.0), and it is a P2 compiler only.** Propeller 1 (Spin1/PASM1) compilation is planned and is not part of this release; the repository already holds the P1 regression corpus it will be certified against, for contributors. The same goes for removing unused code from the output: planned, not part of this release. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference.
+**This is release 0.2.0, which adds the P1.** A file ending in `.spin` is compiled for the P1 and a file ending in `.spin2` for the P2, and `-p1`, `-p2` and `--openspin` choose instead ([CommandLine](CommandLine.md#choosing-the-chip)). Removing unused code from the output beyond what OpenSpin's `-u` does is planned, and is not part of this release. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference, and where it differs from OpenSpin, [P1](P1.md#where-pnut-fusion-differs-from-openspin) does.
 
 ## Table of Contents
 
@@ -29,6 +29,8 @@ On this Page:
 Additional pages:
 
 - [PNut-Fusion Command-line](CommandLine.md) - command line reference, and where we differ from pnut-ts
+- [PNut-Fusion P1](P1.md) - what the P1 compiler does, and where we differ from OpenSpin
+- [PNut-Fusion Reports](Reports.md) - the listing, the memory map, the interface document and the project archive
 - [PNut-Fusion Preprocessor](Preprocessor.md) - conditional compilation support
 - [PNut-Fusion Porting Guide](Porting.md) - what PNut-Fusion accepts that PNut does not
 - [PNut-Fusion Errata](ERRATA.md) - errors carried from PNut v55, with workarounds
@@ -46,26 +48,33 @@ Additional pages:
 The features of this implementation are:
 
 - A full P2 compiler (equivalent to PNut on Windows) for all platforms, as one executable written in Go
+- A full P1 compiler, which writes the `.binary`, `.eeprom` and `.dat` images. With `-u` it removes the unused methods and objects OpenSpin's `-u` removes. [P1](P1.md) lists the places where it corrects OpenSpin's mistakes, and the P1 preprocessed source (`-i`) is not in this release
 - Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against the PNut-TS 1.55.13 regression corpus of 893 golden cases
-- A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). This build compiles P1 to the `.binary`, `.eeprom` and `.dat` images; with `-u` it removes unused methods and objects as OpenSpin does, `-l` writes the P1 listing, `-m` writes the P1 memory map and `-t` prints the object tree; the P1 preprocessed source is not in it yet
-- A full featured light-weight [preprocessor](Preprocessor.md)
+- A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). `--openspin` reads the rest of the command line as OpenSpin does
+- A full featured light-weight [preprocessor](Preprocessor.md), and OpenSpin's own dialect on the P1
 - A persistent object cache that skips recompiling child objects whose inputs have not changed, including inputs further down the tree, such as an object your object uses, a file kept with `#include`, or a file embedded with `DAT ... FILE`. A warm cached build always equals a cold one
 - `--cache-verify` proves a cached build is honest: it compiles the project a second time without the cache, in a separate process, and fails the build if the two results differ
 - A warning when one build reaches byte-identical source through two different paths, naming both files
-- Memory map files (`-m`) naming each compiled *image* and each *instance* that runs it, with the address range, size and VAR block of every instance. The `.map` format is described in [MAP-File-Format](docs/internals/MAP-File-Format.md)
+- Reports, on both chips: the listing (`-l` and `--list-verbose`), the memory map and the object tree (`-m` and `-t`), the interface document of the top object (`--doc`) and a zip of the project (`--archive`). [Reports](Reports.md) shows each, with an example for each chip
 - A failed build prints its diagnostic and nothing else: no `Wrote` line for a file it then removes
-- `--doc` writes the top object's interface document, on both chips: its documented constants, enumerations, structures and public methods, with every value the compiler's ([CommandLine](CommandLine.md#the-interface-document))
 
 ## Using PNut-Fusion
 
-Compile a program, leaving a `.bin` file beside it, or add `-l` for a `.lst` listing too:
+Compile a P2 program, leaving a `.bin` file beside it, or add `-l` for a `.lst` listing too:
 
 ```bash
 pnut-fusion my-top-level.spin2
 pnut-fusion -l my-top-level.spin2
 ```
 
-`pnut-fusion -h` shows every option, and `pnut-fusion -V` shows the version and the Spin2 versions it compiles. [CommandLine](CommandLine.md) has both, option by option.
+Compile a P1 program, leaving a `.binary` file beside it, or add `-F` for the `.eeprom` image too, and `-m` for the memory map:
+
+```bash
+pnut-fusion my-top-level.spin
+pnut-fusion -F -m my-top-level.spin
+```
+
+`pnut-fusion -h` shows every option, and `pnut-fusion -V` shows the version and the Spin2 versions it compiles. [CommandLine](CommandLine.md) has both, option by option, and [Reports](Reports.md) shows what the report options write.
 
 ## Installing PNut-Fusion
 
@@ -92,7 +101,7 @@ The general steps:
    - **macOS**: contains a DMG installer
 1. On **Windows** and **Linux** move the `pnut_fusion/` folder to your preferred install location. On **macOS** open the DMG and drag the `pnut_fusion/` folder to the /Applications folder.
 1. Set up an environment variable (typically PATH) so that the **pnut-fusion** executable can be run from anywhere.
-1. Run `pnut-fusion -V` to check it. A release prints its own version, for example `pnut-fusion v0.1.0 (Spin2 v41–v55)`.
+1. Run `pnut-fusion -V` to check it. A release prints its own version, for example `pnut-fusion v0.2.0 (Spin2 v41–v55)`.
 
 **NOTE:** *The macOS installers are signed and notarized, so they should run without Gatekeeper warnings. The Windows and Linux zips are not signed. See [PACKAGING](PACKAGING.md) for how each is built.*
 
@@ -124,7 +133,9 @@ PNut-Fusion is jointly owned by Iron Sheep Productions and Parallax Inc., as the
 - **PNut-TS**, by Stephen M Moraco and Chip Gracey (MIT, Iron Sheep Productions and Parallax Inc.), the TypeScript port of PNut. Its regression corpus and `.GOLD` files are what PNut-Fusion is checked against.
 - **PNut**, by Chip Gracey, the Windows compiler that PNut-TS ports. Thank you Chip!
 
-**The P1 compiler**, not yet in a release, follows **OpenSpin**, by Roy Eltham, from Chip Gracey's x86 code (MIT, 2012-2016 Parallax Inc.). Its preprocessor is by Eric R. Smith (2012 Total Spectrum Software Inc., MIT).
+**The P1 compiler** follows **OpenSpin**, by Roy Eltham, from Chip Gracey's x86 code (MIT, 2012-2016 Parallax Inc.). Its preprocessor is by Eric R. Smith (2012 Total Spectrum Software Inc., MIT).
+
+**The `--doc` document** is written by code derived from the Spin2 VS Code extension (MIT, Iron Sheep Productions). [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md) carries its notice in full.
 
 **Parallax material committed in this repository.** Two things in the source tree are Parallax's, not ours:
 

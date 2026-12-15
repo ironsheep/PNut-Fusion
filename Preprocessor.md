@@ -1,6 +1,6 @@
 # PNut-Fusion - Preprocessor
 
-A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -12,7 +12,7 @@ A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn what the PNut-Fusion preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. The preprocessor follows PNut-TS 1.55.13 rule for rule; every message and example below was run on both `pnut-fusion` and `pnut-ts` 1.55.13, and where they differ, the page says so.
+On this page you'll learn what the PNut-Fusion preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. Spin2 source (`.spin2`) goes through the preprocessor described up to [Predefined Symbols](#predefined-symbols). It follows PNut-TS 1.55.13 rule for rule; every message and example in those sections was run on both `pnut-fusion` and `pnut-ts` 1.55.13, and where they differ, the page says so. Spin source (`.spin`) goes through the P1 preprocessor, a different dialect (the one OpenSpin users know), which the last section describes.
 
 ## Table of Contents
 
@@ -25,11 +25,13 @@ On this Page:
 - [Including Files](#including-files) - textual includes, shared defines, inactive includes, cycles
 - [Diagnostics](#diagnostics) - messages for the conditions we ran
 - [Predefined Symbols](#predefined-symbols) - presence-only and substituting, and `__PNUT_FUSION__`
+- [Spin (P1) Source](#spin-p1-source) - OpenSpin's dialect, what `-D`, `-U` and `--no-preprocess` do there, and `#error`
 
 Additional pages:
 
 - [README](README.md) - what PNut-Fusion is and how to install it
 - [CommandLine](CommandLine.md) - every option the compiler takes
+- [P1](P1.md) - what the P1 compiler does, and where it differs from OpenSpin
 - [Porting](Porting.md) - what PNut-Fusion accepts that PNut does not
 - [ChangeLog](CHANGELOG.md) - history of releases
 
@@ -37,10 +39,11 @@ Additional pages:
 
 | Option | Effect |
 | --- | --- |
-| `-D <symbol>` | Defines a symbol for every file in the compile, as if each file began with `#define SYMBOL`. **`-D` is presence-only:** `-D SYMBOL=value` is rejected, with `-D SYMBOL=value is not supported; -D takes a presence-only symbol name (use -D SYMBOL)`. A `#define SYMBOL value` in your source gives a `-D` symbol a value. |
-| `-U <symbol>` | Blocks a `#pragma exportdef` of the named symbol, so the symbol stays private to the file that defined it. **NOTE:** *`-U` does not remove a symbol defined with `-D` or `#define`.* It is presence-only too. |
+| `-D <symbol>` | Defines a symbol for every file in the compile, as if each file began with `#define SYMBOL`. **`-D` is presence-only:** `-D SYMBOL=value` is rejected, with `-D SYMBOL=value is not supported; -D takes a presence-only symbol name (use -D SYMBOL)`. A `#define SYMBOL value` in your source gives a `-D` symbol a value. On a `.spin` file the symbol is defined with the value `1` ([below](#spin-p1-source)). |
+| `-U <symbol>` | Blocks a `#pragma exportdef` of the named symbol, so the symbol stays private to the file that defined it. **NOTE:** *`-U` does not remove a symbol defined with `-D` or `#define`.* It is presence-only too. On a `.spin` file it is refused: P1 has no `#pragma exportdef`. |
 | `-I <dir>` | A folder to search for files named by `#include`, and by the OBJ and DAT sections. A relative folder is taken from the current directory. |
-| `-i, --intermediate` | Writes `<name>__pre.spin2`, the source after preprocessing. Each directive and each changed line is kept as a `'` comment above the text that replaced it, so you can see what the compiler read. |
+| `-i, --intermediate` | Writes `<name>__pre.spin2`, the source after preprocessing. Each directive and each changed line is kept as a `'` comment above the text that replaced it, so you can see what the compiler read. On a `.spin` file it is not available yet. |
+| `--no-preprocess` | Compiles the source as written, on both chips: a line that starts with `#` is a line of source, not a directive. |
 
 A name that is not a legal symbol name (a leading digit, anything but letters, digits and underscores, or nothing) is rejected with `-D 1X is not a valid preprocessor symbol name` and exit status 1.
 
@@ -123,13 +126,50 @@ A presence-only symbol exists to be tested with `#ifdef`. A substituting symbol 
 | `__DATE__` | substituting | the date compilation of the file began, as `YYYY-MM-DD` |
 | `__TIME__` | substituting | the time compilation of the file began, as `HH:MM` |
 | `__FILE__` | substituting | the name of the file being preprocessed |
-| `__VERSION__` | substituting | the PNut-Fusion version, with no `v` (for example `0.1.0` in a release), where `pnut-ts` gives its own, `1.55.13` |
+| `__VERSION__` | substituting | the PNut-Fusion version, with no `v` (for example `0.2.0` in a release), where `pnut-ts` gives its own, `1.55.13` |
 
 Because `__VERSION__` is the PNut-Fusion version, source that tests it against a PNut-TS version number selects a different branch here. Test for `__PNUT_FUSION__` or `__PNUT_TS__` instead.
 
 A defined `__*__` symbol is protected from `#undef` and redefinition.
 
 **NOTE:** *`__VERSION__` is bare text, not a legal Spin2 expression, so `CON V = __VERSION__` fails. Use it inside a quoted string.*
+
+## Spin (P1) Source
+
+A `.spin` file is preprocessed by the P1 preprocessor, whose dialect is the one OpenSpin has. It is a smaller language than the one above, and it shares nothing with it but the files it reads. [P1](P1.md#source-text-and-the-preprocessor) lists the places where it corrects OpenSpin's mistakes.
+
+- **Directives.** `#define`, `#undef`, `#ifdef`, `#ifndef`, `#else`, `#elseifdef`, `#elseifndef`, `#endif`, `#include`, `#error`, `#warn` (or `#warning`) and `#info`. A directive is a line whose first character is `#`, so an indented `#ifdef` is source. A line that starts with `#` and names none of these is source too. There is no `#pragma`.
+- **Names.** Names are case-sensitive: `-D Feature` does not define `FEATURE`. A name is replaced by its text in one pass, and only a name that starts with a letter or an underscore is replaced.
+- **Predefined symbols.** `__SPIN__`, with the value `1`, and `__TARGET__`, with the value `P1`. None of the symbols of the [table above](#predefined-symbols) is defined on a `.spin` file.
+- **`-D`.** `-D NAME` defines `NAME` with the value `1`, as OpenSpin defines it. `-D NAME=value` is refused, as on P2.
+- **`-U`.** Refused on a `.spin` file, with a message that says why:
+
+  ```text
+  $ pnut-fusion -q top.spin -U FEATURE
+  pnut-fusion: error: option '-U, --Undefine <symbol...>' is for P2 only: P1 has no #pragma exportdef for it to block
+
+    (See --help for available options)
+  ```
+
+- **`--no-preprocess`.** The source is compiled as written. On a `.spin` file it is OpenSpin's `-p`, and a `#` line is then a line of source. Under `--openspin` the option is OpenSpin's own `-p`, and `-a` is OpenSpin's alternate rules.
+- **`#error`.** On both chips an `#error` in a branch that is taken stops the compile, with exit code 1; one in a branch that is not taken does nothing. With this source in `top.spin` (and the same lines in `top.spin2`):
+
+  ```text
+  #ifdef FEATURE
+  #error feature not supported here
+  #endif
+  ```
+
+  the P1 compile prints the message the way OpenSpin prints a preprocessor message, as `file:line: level: text`, and the P2 compile as it prints any error:
+
+  ```text
+  $ pnut-fusion -q -D FEATURE top.spin
+  top.spin:2: error: #error:  feature not supported here
+  $ pnut-fusion -q -D FEATURE top.spin2
+  top.spin2:2:error:feature not supported here
+  ```
+
+  Under `--openspin` an `#error` follows OpenSpin: without `-a` it prints its message and the compile goes on, and with `-a` it stops.
 
 ---
 

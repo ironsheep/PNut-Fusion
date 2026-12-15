@@ -34,6 +34,8 @@ Additional pages:
 
 - [README](../../README.md) - what PNut-Fusion is and how to install it
 - [PNut-Fusion Command-line](../../CommandLine.md) - every option, `-m` included
+- [PNut-Fusion Reports](../../Reports.md) - the listing, the map, the interface document and the project archive, each with an example
+- [PNut-Fusion P1](../../P1.md) - what the P1 compiler does, and where it differs from OpenSpin
 
 **Status:** the format PNut-TS 1.55.8 introduced, written by PNut-Fusion byte for byte as PNut-TS 1.55.13 writes it, apart from the program name in the header. Maps written before 1.55.8 use different sections and columns. A P1 program gets the same map with the differences [listed below](#the-p1-map).
 
@@ -111,7 +113,7 @@ tree. It is read from the same layout as the map, so a build that uses the
 object cache prints the tree an uncached build prints. When the layout cannot be
 read, the compiler prints `WARNING: object tree not printed:` followed by the
 reason, and the build goes on. Under `--openspin`, `-t` is OpenSpin's: it prints
-the files it reaches, writes no image and exits with 1.
+the files it reaches and writes no image.
 
 ---
 
@@ -1244,10 +1246,9 @@ starts at hub `$00010`:
 | the 8 bytes after them | | two stack frames: an `.eeprom` image holds `FF FF F9 FF` twice there, and a `.binary` image has no such bytes |
 | after the frames | `Stack base` | the stack |
 
-`Stack base` is `Code/DAT bytes` + `VAR bytes` + 8. It is where OpenSpin puts the
-stack (OpenSpin d1991aa CompileSpin.cpp:396-398): the compiler's `dbase`, which
-the interpreter starts its stack at, is the end of the VAR blocks plus those 8
-bytes. The room kept there is the stack requirement: 16 longs, or `_STACK` plus
+`Stack base` is `Code/DAT bytes` + `VAR bytes` + 8. It is where the stack
+starts: the interpreter starts its stack at the end of the VAR blocks plus those
+8 bytes. The room kept there is the stack requirement: 16 longs, or `_STACK` plus
 `_FREE` when the program sets them, and at most `$2000` longs. The `Stack` table
 shows it as a range of that many bytes, named `STACK`; a requirement of 0 or less
 shows `-` for the range. The stack is not part of the image, so `Total bytes`
@@ -1275,9 +1276,8 @@ by their instances, and the image's `Source` cell lists both file names, in
 ordinal order. The same file named by two parents is also one image.
 
 The `Source` of an instance is the file name its `OBJ` line gives, with `.spin`
-added when the name holds no `.spin`, which is how OpenSpin prints the file in
-its own object tree. `-t` prints the same names, so a file OpenSpin's `-t` shows is a file
-the tree shows.
+added when the name holds no `.spin`. `-t` prints the same names as the map's
+`OBJECT TREE`, and `--openspin -t` prints the same names too.
 
 ### Labels
 
@@ -1643,7 +1643,7 @@ Generated: 2026-12-09T20:00:00.000Z
   an `org 0`, so it is a `PASM labels` row, at cog long `$000` and image offset
   `+$00024`: the instruction is padded to a long after the 2 bytes of `VERSION`.
 - **Source names.** The `Source` cells are the names the `OBJ` lines give, with
-  `.spin` added: `"demo_led"` is `demo_led.spin`, the name OpenSpin's tree prints.
+  `.spin` added: `"demo_led"` is `demo_led.spin`.
 
 ---
 
