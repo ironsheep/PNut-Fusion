@@ -25,6 +25,7 @@ The P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images a
 
 - **P1 corrections to OpenSpin**: where OpenSpin writes a truncated image, crashes, reads past a buffer, or gives a message that names the wrong thing, PNut-Fusion refuses the program or compiles it correctly. [P1](P1.md#where-pnut-fusion-differs-from-openspin) lists each, under the headings for the command line, `-u`, sizes and limits, constants, and source text and the preprocessor.
 - **Limits**: the P1 compiler stops at the sizes Parallax's compiler stops at, and says which limit it hit. [P1](P1.md#the-limits-you-can-meet) has the table.
+- **Float constants**: the P1 compiler reads float literals and folds float expressions as Parallax's compiler does, so a constant can differ from OpenSpin's in the last place, and a float too large is "Floating-point overflow". [P1](P1.md#constants-and-numbers) lists each case.
 - **Folder and file names**: a name in `OBJ`, `#include` or `DAT ... FILE`, and the folders of a path, are found whatever their letter case, on every host. Two files that differ only in case, where the name does not say which, are refused with a message that names both.
 - **Cache folder errors on Windows**: a cache folder that cannot be created, cleared or written is reported with the error name Node.js gives for the Windows error (EPERM for access denied, ENOENT for a missing path), where the message ended in Windows' own text.
 
