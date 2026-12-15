@@ -5,7 +5,7 @@
 // "file(line:column) : error : ". The texts are OpenSpin's 118, in OpenSpin's
 // order, from OpenSpin d1991aa PropellerCompiler/ErrorStrings.cpp; the line of
 // that file is given beside each one. Two of them state a limit the compiler
-// does not have, and say the one it has instead (TooManyCases, TooManyLocals).
+// does not have, and say the one it has instead (SymbolTooLong, TooManyDatSymbols, TooManyLocals).
 // The texts after OpenSpin's are PNut-Fusion's own, for mistakes OpenSpin lets
 // through.
 package errtext
@@ -91,14 +91,14 @@ const (
 	IntegerInFloat                Error = "Integer not allowed in floating-point expression"                           // ErrorStrings.cpp:83
 	Internal                      Error = "Internal"                                                                   // ErrorStrings.cpp:84
 	IntegerOperatorInFloat        Error = "Integer operator not allowed in floating-point expression"                  // ErrorStrings.cpp:85
-	TooManyCases                  Error = "Limit of 256 cases exceeded"                                                // ErrorStrings.cpp:86, which says 64
+	TooManyCases                  Error = "Limit of 64 cases exceeded"                                                 // ErrorStrings.cpp:86
 	TooManyNestedBlocks           Error = "Limit of 8 nested blocks exceeded"                                          // ErrorStrings.cpp:87
 	TooManyObjects                Error = "Limit of 32 unique objects exceeded"                                        // ErrorStrings.cpp:88
 	TooManyDatFiles               Error = "Limit of 32 unique DAT files exceeded"                                      // ErrorStrings.cpp:89
 	TooManyPrecompileFiles        Error = "Limit of 32 unique PRECOMPILE files exceeded"                               // ErrorStrings.cpp:90
 	TooManyArchiveFiles           Error = "Limit of 32 unique ARCHIVE files exceeded"                                  // ErrorStrings.cpp:91
 	ListTooLarge                  Error = "List is too large"                                                          // ErrorStrings.cpp:92
-	TooManyDatSymbols             Error = "Limit of 1,048,576 DAT symbols exceeded"                                    // ErrorStrings.cpp:93
+	TooManyDatSymbols             Error = "Limit of 1024 DAT symbols exceeded"                                         // ErrorStrings.cpp:93, which says 1,048,576
 	TooManyElseIfs                Error = "Limit of 16 ELSEIFs exceeded"                                               // ErrorStrings.cpp:94
 	TooManyLocals                 Error = "Limit of 8192 local variables exceeded"                                     // ErrorStrings.cpp:95, which says 4096
 	TooManyParameters             Error = "Limit of 15 parameters exceeded"                                            // ErrorStrings.cpp:96
@@ -122,7 +122,7 @@ const (
 	ClockSymbolNotInteger         Error = "Symbols _CLKMODE, _CLKFREQ, _XINFREQ can only be used as integer constants" // ErrorStrings.cpp:114
 	StringCharRange               Error = "String characters must range from 1 to 255"                                 // ErrorStrings.cpp:115
 	DebugSymbolNotInteger         Error = "Symbol _DEBUG can only be used as an integer constant"                      // ErrorStrings.cpp:116
-	SymbolTooLong                 Error = "Symbol exceeds 256 characters"                                              // ErrorStrings.cpp:117
+	SymbolTooLong                 Error = "Symbol exceeds 30 characters"                                               // ErrorStrings.cpp:117, which says 256
 	SymbolDefined                 Error = "Symbol is already defined"                                                  // ErrorStrings.cpp:118
 	StringNotAllowed              Error = "STRING not allowed here"                                                    // ErrorStrings.cpp:119
 	SizeOverrideLarger            Error = "Size override must be larger"                                               // ErrorStrings.cpp:120
@@ -139,10 +139,6 @@ const (
 	UndefinedSymbol               Error = "Undefined symbol"                                                           // ErrorStrings.cpp:131
 	VariableNeedsOperator         Error = "Variable needs an operator"                                                 // ErrorStrings.cpp:132
 )
-
-// StackFreeNegative is the text for a _STACK or _FREE below 0, which OpenSpin
-// takes as an unsigned size.
-const StackFreeNegative Error = "_STACK and _FREE must not be negative"
 
 // defaultObjectLimit is the size, in bytes, ObjectTooBig names.
 const defaultObjectLimit = 0x20000

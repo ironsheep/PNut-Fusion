@@ -28,7 +28,7 @@ case dat_file_missing
 
 case dat_label_limit_minus1
 	gen top.spin 8d9b28a0f9b9c1a2dbec86d13e11d6ac3782bffc04f9bb51330ca7971e193f3c dat-labels 1048575
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case data_label_refs
 	file top.spin
@@ -94,11 +94,11 @@ case lang_registers
 
 case local_label_100
 	file top.spin
-	run top.spin listing
+	run corrects=20 top.spin listing
 
 case local_label_100_doc
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case local_label_256
 	file top.spin

@@ -70,16 +70,16 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 10 | a bad object is named wrongly, with no position | DEFECT | | |
 | 11 | negative array sizes accepted | DEFECT | | |
 | 12 | message says 4096, limit is 8192 | DEFECT | | |
-| 13 | negative `_STACK` accepted | DEFECT | | |
+| 13 | negative `_STACK` sum accepted | DEFECT | | |
 | 14 | doc mode prints negative sizes | DEFECT | | |
 | 15 | doc mode drops result names | DEFECT | | |
 | 16 | the 128k message for any `-M` | DEFECT | | |
-| 17 | message says 64 cases, limit is 256 | DEFECT | | |
+| 17 | 256 cases and a larger block stack, where Parallax's compiler allows 64 | DEFECT | | |
 | 18 | a ninth block level overruns the block stack | DEFECT, UB | | `SPIN/nest_9_if_next_wrong`, `EXCEPT/nest_case_10`, `EXCEPT/nest_if_10`, `EXCEPT/nest_lookup_too_deep`, `EXCEPT/nest_repeat_10` |
 | 19 | the 257th string overruns the string table | DEFECT, UB | | `EXCEPT/string_count_257`, `EXCEPT/string_count_258`, `EXCEPT/string_too_many` |
-| 20 | a 256-character label overruns `symbolBackup` | DEFECT, UB | | `DAT-PASM/local_label_256` (`listing`), `DAT-PASM/local_label_256_doc` (`quiet`), `EXCEPT/dat_local_name_256` |
+| 20 | names, DAT scopes and the PUB/CON list larger than Parallax's; a 256-character label overruns `symbolBackup` | DEFECT, UB | | `DAT-PASM/local_label_256` (`listing`), `DAT-PASM/local_label_256_doc` (`quiet`), `EXCEPT/dat_local_name_256` |
 | 21 | negative DAT operands accepted | DEFECT | | |
-| 22 | negative `ORG`, `RES`, `FIT` accepted | DEFECT | | |
+| 22 | negative `ORG` accepted | DEFECT | | |
 | 23 | float and integer messages crossed | DEFECT | | |
 | 24 | a float literal beyond 3.4e38 is accepted | DEFECT, UB (formal) | | `CON/con_float_fold_e24`, `CON/float_double_normal_e24`, `CON/numbers_lists_e24` |
 | 25 | constant divide by zero | DEFECT, UB | | `CON/con_int_fold_e25`, `CON/div_zero` |
@@ -97,7 +97,7 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 37 | `strcpy` overruns | DEFECT, UB | | none: a path over 255 characters is not a portable corpus path |
 | 38 | `-u -t` shows only the top file | DEFECT | yes | |
 | 39 | preprocessor defects D2-D15 | DEFECT (D8 one-byte include: UB) | D10 only | `PREPROC/include_1byte`, `PREPROC/only_newline` |
-| 40 | more than 32 pending operators overrun `savedOp[32]` | DEFECT, UB | | `CON/con_int_fold_e40` |
+| 40 | more than 32 pending operators overrun `savedOp[32]`; 10 values where Parallax's compiler holds 16 | DEFECT, UB | | `CON/con_int_fold_e40` |
 | 41 | `mathStack[-1]` | exempt: out-of-bounds, goldens kept | | none |
 | 42 | upstream #42: data after a `res` | ORIGINAL | | |
 | 43 | upstream #30: a local array sized by a child constant | ORIGINAL | | |
@@ -540,7 +540,8 @@ one.
 exceeded`. **Control** (`SPIN/local_array_8192_accepted`, `| a[8192]`): rc 0.
 **Goldens.** Defect `local_array_too_big/top.errout.GOLD`; control `local_array_8192_accepted/top.binary.GOLD`.
 **Corrected behaviour.** The text says 8192 ("Limit of 8192 local variables exceeded"): 0x8000 bytes is 8192 longs.
-**Authority.** The control accepts 8192 and refuses 8193; the text is `ErrorStrings.cpp:95`.
+**Authority.** The control accepts 8192 and refuses 8193; the text is `ErrorStrings.cpp:95`. Parallax's compiler has the
+same limit, 0x8000 bytes, and the same slip in its message; the message here is kept at the number of longs the limit is.
 **Runs and expected files.** Three legs carry `corrects=12`, each held to its golden with the text swapped and nothing
 else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`): `EXCEPT/local_array_too_big`, `locals_total_too_big` and
 `first_line_column`, each `[quiet]` `top.errout.EXPECT`. `local_array_too_big` is on line 1 and also corrects entry 32
@@ -556,19 +557,24 @@ message says so.
 1073732639 longs.` **Control** (`CON/free_only`, `_free = 100`): rc 0, 28-byte image. `DetermineStack` has no lower
 bound (`PropellerCompiler.cpp:1669`) and the driver converts the negative to unsigned (`CompileSpin.cpp:369`).
 **Goldens.** Defect `stack_negative/top.errout.GOLD`; control `free_only/top.binary.GOLD`.
-**Corrected behaviour (decided).** A negative `_STACK` or `_FREE` is refused with "_STACK and _FREE must not be
-negative", in the form of OpenSpin's other `_STACK` and `_FREE` errors, which blame no bytes: line 1, column 1, and
-`N/A` for the line and the item.
-**Authority.** Class OS-NEGATIVE (`spinc-classes.txt`): the golden shows a nonsense shortfall of 1073732639 longs. The
-text is PNut-Fusion's own, approved with the plan's message table.
+**Corrected behaviour (decided).** The sum of `_STACK` (16 when it is not defined) and `_FREE` is compared with the limit
+as an unsigned number. A negative sum is over the limit and is refused with the existing "_STACK and _FREE must sum to
+under 8k", in the form of OpenSpin's other `_STACK` and `_FREE` errors, which blame no bytes: line 1, column 1, and
+`N/A` for the line and the item. A negative `_STACK` or `_FREE` whose sum is in range compiles: `_STACK = -10` with
+`_FREE = 20` is a requirement of 10 longs.
+**Authority.** Parallax's compiler compares the sum unsigned, so a negative sum is refused with that message and a
+negative term cancelled by a positive one is accepted. Class OS-NEGATIVE (`spinc-classes.txt`): the golden shows a
+nonsense shortfall of 1073732639 longs.
 **Runs and expected files.** `CON/stack_negative` `[quiet]` carries `corrects=13`, held to an errout written by hand
-(class H, `CON-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`, `top.spin(1:1) : error : _STACK and _FREE must not be
-negative`, then `Line:`, `N/A`, `Offending Item: N/A`, in the form of `EXCEPT/stack_too_big`.
+(class H, `CON-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`, `top.spin(1:1) : error : _STACK and _FREE must sum to
+under 8k`, then `Line:`, `N/A`, `Offending Item: N/A`, as `EXCEPT/stack_too_big` has it.
 **PNut-Fusion's behaviour, as built.** `internal/p1/clock` (`stack`) reads both constants, checks their types as before,
-then refuses either below 0 with `errtext.StackFreeNegative`, before the sum's limit is checked. The unit tests
-`TestStackRequirement` (`_STACK` below 0, `_FREE` below 0, each beside a large other) and `TestStackNegativeCase` hold
-it.
-**Difference for users.** OpenSpin accepts a negative `_STACK` and reports a nonsense shortfall; PNut-Fusion refuses it.
+adds them to the default or to `_STACK`, and refuses a sum over `0x2000` as an unsigned number with
+`errtext.StackFreeTooBig`. The unit tests `TestStackRequirement` (a negative sum, a negative term cancelled by a larger
+one, and a sum of -1) and `TestStackNegativeCase` hold it.
+**Difference for users.** OpenSpin accepts a negative `_STACK` sum and reports a nonsense shortfall; PNut-Fusion
+refuses it with the message for a sum over the limit, and compiles a negative `_STACK` that a `_FREE` brings back in
+range.
 
 ## 14. Doc mode prints negative sizes
 
@@ -639,18 +645,30 @@ is `errtext.ObjectExceeds(limit)`: `errtext.ObjectTooBig` at 0x20000, the limit'
 **Difference for users.** OpenSpin's "Object exceeds 128k" message appears for any `-M` size; PNut-Fusion names the real
 limit.
 
-## 17. The `case` limit message says 64 where the limit is 256
+## 17. A `case` may have 256 lines where Parallax's compiler allows 64, and the block stack is larger
 
 **Reproduced** (`EXCEPT/case_257`): `top.spin(259:5) : error : Limit of 64 cases exceeded`, Offending Item `257`.
 **Control** (`SPIN/case_256_ok`): rc 0, a 2,332-byte image. `case_limit` is 256 (`PropellerCompiler.h:54`); the text
-is `ErrorStrings.cpp:86`.
+is `ErrorStrings.cpp:86`, which says 64, the number Parallax's compiler enforces. OpenSpin's block stack holds 4096
+slots (`PropellerCompiler.h:53`) against Parallax's 256.
 **Goldens.** Defect `case_257/top.errout.GOLD`; control `case_256_ok/top.binary.GOLD`.
-**Corrected behaviour.** "Limit of 256 cases exceeded". **Authority.** The control accepts 256.
-**Runs and expected files.** `EXCEPT/case_257` `[quiet]` carries `corrects=17`, held to its golden with the text swapped
-and nothing else changed (class G, `EXCEPT-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`.
-**PNut-Fusion's behaviour, as built.** `errtext.TooManyCases` is `Limit of 256 cases exceeded`; the unit tests
-`TestTexts` and `TestSpinErrorGoldens` hold it.
-**Difference for users.** OpenSpin's case-limit message says 64; the limit is 256.
+**Corrected behaviour (decided).** A `case` has at most 64 case lines besides OTHER, and the 65th is refused with
+"Limit of 64 cases exceeded", blaming its value. The open blocks of a method share 256 slots: a CASE takes 65, an IF 19,
+a REPEAT 3 and a LOOKUP 1. A block that would make the slots in use 256 is refused with "Blocknest stack overflow",
+blaming the element that opens it, so four nested CASEs, or three CASEs, three IFs, a REPEAT and a LOOKUP, are refused.
+The limit of 8 open blocks (entry 18) is checked first.
+**Authority.** Parallax's compiler enforces both limits as stated; its message for the case limit says 64, as the text
+does. A program with 65 cases or four nested CASEs cannot be compiled by it.
+**Runs and expected files.** `EXCEPT/case_257` and `SPIN/case_256_ok` `[quiet]` carry `corrects=17`, each held to an
+errout written by hand (class H, `EXCEPT-tests/EXPECT-PROVENANCE.md` and `SPIN-tests/EXPECT-PROVENANCE.md`):
+`top.errout.EXPECT`, `top.spin(67:5) : error : Limit of 64 cases exceeded`, the line `    65: x := 65`, Offending Item
+`65`; the control also has `top.binary.EXPECT-ABSENT`.
+**PNut-Fusion's behaviour, as built.** `errtext.TooManyCases` is `Limit of 64 cases exceeded`; `internal/p1/compile`
+(`maxCases`, `maxBlockSlots`, `blockStack.open`) holds both limits. The unit tests `TestCaseCountLimit` (64 compile, the
+65th refused), `TestBlockSlotLimit` (255 slots compile, 256 refused, four nested CASEs refused), `TestTexts` and
+`TestSpinErrorGoldens` hold them.
+**Difference for users.** OpenSpin accepts a `case` of 256 lines and deeper nesting of CASEs; PNut-Fusion refuses what
+Parallax's compiler refuses. No program of the corpus is refused except the two cases that probe the limit.
 
 ## 18. A ninth block level overruns the block stack (UB) before the limit error at the tenth
 
@@ -705,9 +723,39 @@ refused) and `TestSpinGoldens` (`string_count_256` compiles) hold it.
 **Difference for users.** OpenSpin accepts a 257th string constant in a method and corrupts the first; PNut-Fusion
 refuses it.
 
-## 20. A 256-character label overruns `symbolBackup` (UB)
+## 20. Names and tables are larger than Parallax's compiler allows, and a 256-character label overruns `symbolBackup` (UB)
 
-**Defect.** `CheckLocal` writes one byte past `symbolBackup` for a 256-character DAT local label (`Utilities.cpp:264`;
+**Limits.** OpenSpin accepts a name of 256 characters, 1,048,576 DAT label scopes and a PUB/CON list of 0x8000 bytes
+(`PropellerCompiler.h:50-51`, `Utilities.cpp:588-615`). Parallax's compiler allows 30 characters (29 for the name of a
+DAT local label), 1,024 scopes and 0x2000 bytes, and refuses a 31-character name with "Symbol exceeds 30 characters".
+**Corrected behaviour (decided).** The limits are Parallax's:
+- A name has at most 30 characters, a DAT local label's at most 29. A longer name is refused as the lexer reads it, so
+  wherever it stands in the file it is the first error, before any block is read. A name of 31 or more characters is
+  blamed as its first 31 characters; a local label's name of 30 characters is blamed with its colon, as the label is
+  read. The text is "Symbol exceeds 30 characters" (`errtext.SymbolTooLong`).
+- A DAT has 1,024 scopes of local labels: the 1,024th label that is not local is refused with "Limit of 1024 DAT symbols
+  exceeded" (`errtext.TooManyDatSymbols`), blaming the label.
+- The list of PUB methods and constants holds 0x2000 bytes: a name and five bytes for each constant, a name and one for
+  each PUB. The constant or method that does not fit is refused with "PUB/CON list overflow".
+**Authority.** Parallax's compiler enforces all three. The first was confirmed by a run of Propeller Tool v2.9.3, which
+refuses a 31-character name with "Symbol exceeds 30 characters." (its full stop is not copied).
+**Runs and expected files.** Every run whose OpenSpin output differs carries `corrects=20`, held to an expected file
+(class H, `CON-tests`, `DAT-PASM-tests` and `EXCEPT-tests` `EXPECT-PROVENANCE.md`): the name cases `CON/sym_256_ok`,
+`DAT-PASM/local_label_100`, `local_label_100_doc`, `EXCEPT/lex_sym_toolong`, `dat_call_long_symbol` and the five
+`pubcon_full_pub_*` and `util_pubcon_*` cases, whose names are 256 characters, so their first error is the name's;
+`list_overflow` and `list_overflow_printobj`, built of 256-character names; the DAT label cases
+`DAT-PASM/dat_label_limit_minus1`, `EXCEPT/r3_dat_label_limit`, `r7_dat_label_limit`, `dat_label_limit_dup` and the nine
+`list_fail_*`, which reach the 1,024th label first, except `list_fail_mode`, whose last label of 47 characters is a
+name too long, found before any block; and `CON/info_overflow`, whose 820th constant does not fit the list.
+**PNut-Fusion's behaviour, as built.** `internal/p1/token` (`symbolLimit`), `internal/p1/expr` and `internal/p1/compile`
+(`localLabel`) hold the name limits, `nextScope` the scopes, and `pubConLimit` the list. The unit tests
+`TestSymbolLength`, `TestLongLocalLabel`, `TestScopeLimit`, `TestDatLabelLimit` and `TestPubConListLimit` hold the last
+accepted size and the first refused of each.
+**Difference for users.** OpenSpin accepts names of up to 256 characters, 1,048,576 DAT label scopes and a larger
+PUB/CON list; PNut-Fusion refuses what Parallax's compiler refuses. No program of the corpus is refused: only the cases
+that probe these limits.
+
+**The overrun (UB).** `CheckLocal` writes one byte past `symbolBackup` for a 256-character DAT local label (`Utilities.cpp:264`;
 `BackupSymbol` copies 261 bytes into 258, `Elementizer.cpp:788`). The next fields are `doc_flag` and `doc_mode`, so with
 `-v` doc comments are copied into the listing although `-d` is absent.
 **Reproduced** (`DAT-PASM/local_label_256`, `-v`): rc 0, nothing visible in the listing; with `-v` on
@@ -718,28 +766,24 @@ refuses it.
 **Goldens.** Defect: none (`no-golden=20`: `local_label_256` (`listing`), `local_label_256_doc` (`quiet`),
 `EXCEPT/dat_local_name_256`). Control: `local_label_100/top.loud.v.{binary,exit,stdout}.GOLD`,
 `local_label_100_doc/top.binary.GOLD`.
-**Corrected behaviour.** No write outside the buffer and no change to `doc_mode`; the label is handled as any other.
+**Corrected behaviour.** No write outside the buffer and no change to `doc_mode`: a label of 256 characters is refused
+as a name too long, so the buffer is never reached.
 **Authority.** The sanitizer finding; the control.
 **Also seen when the expected files were made.** The overrun does more than the listing shows: in `local_label_256`
 `[listing]` the pinned binary gives the label the cog address 0 (`VALUE: 0000000C (00000000)`), so `jmp #:L...`
 assembles as `jmp #0` (`5C7C0000`), and the listing's dump differs from the control's in that long and in the byte at
-`$1C`; the control `local_label_100` gives the cog address 4 (long 1) and `jmp #1`. `local_label_256_doc` and `EXCEPT/dat_local_name_256` never refer to the label, and
-their images are the same as the control's and as PNut-Fusion's.
-**Runs and expected files.** The three legs carry `corrects=20` beside `no-golden=20`.
-`DAT-PASM/local_label_256` `[listing]`: `top.loud.v.binary.EXPECT` is the control `local_label_100`'s image (class V:
-the same program with a label of 100 characters; a label's name does not reach the image);
-`top.loud.v.stdout.EXPECT` is the pinned binary's own stdout for the case with the two places the overrun changed set
-to the control's, the label's cog address `(00000004)` and the dump line `0010-` (class H); `top.loud.v.exit.EXPECT`
-is the pinned binary's `0`. `DAT-PASM/local_label_256_doc` `[quiet]`: `top.binary.EXPECT`, the pinned binary's image
-(class C), the same bytes as the control `local_label_100_doc`'s. `EXCEPT/dat_local_name_256` `[quiet]`:
-`top.binary.EXPECT`, the pinned binary's image (class C). Recorded in `DAT-PASM-tests/EXPECT-PROVENANCE.md` and
-`EXCEPT-tests/EXPECT-PROVENANCE.md`.
-**PNut-Fusion's behaviour, as built.** `internal/p1/token` reads a name of up to 256 characters into a slice, and the
-DAT assembler defines a local label of any accepted length in its scope at its own long; nothing is copied into a
-fixed buffer, and the lexer's documentation state is its own field. The unit test `TestLongLocalLabel`
-(`internal/p1/compile`) holds a label of 255 and of 256 characters at long 1 with `jmp #1`.
+`$1C`; the control `local_label_100` gives the cog address 4 (long 1) and `jmp #1`.
+**Runs of the overrun.** The three legs carry `corrects=20` beside `no-golden=20`, held to the name error of the limits
+above: `DAT-PASM/local_label_256` `[listing]` (`top.loud.v.stdout.EXPECT`, with the two banner lines, and
+`top.loud.v.exit.EXPECT` holding `1`, and `top.loud.v.binary.EXPECT-ABSENT`), `DAT-PASM/local_label_256_doc` `[quiet]` and
+`EXCEPT/dat_local_name_256` `[quiet]` (`top.errout.EXPECT` and `top.binary.EXPECT-ABSENT`), each `top.spin(<line>:<column>)`
+at the first character of the name, with the first 31 characters as the item. The controls `local_label_100` and
+`local_label_100_doc` have names of 100 characters, which Parallax's compiler refuses too, so they carry `corrects=20`
+as well, with the same expected files.
+**PNut-Fusion's behaviour, as built.** See the limits above; the unit test `TestLongLocalLabel` (`internal/p1/compile`)
+holds a label of 28 and of 29 characters at long 1 with `jmp #1`, and one of 30 refused.
 **Difference for users.** OpenSpin overruns an internal buffer on a 256-character DAT local label, which can switch
-documentation output on and can put the label at the wrong cog address; PNut-Fusion handles the label as any other.
+documentation output on and can put the label at the wrong cog address; PNut-Fusion refuses a name that long.
 
 ## 21. Negative DAT operands are accepted
 
@@ -762,27 +806,33 @@ unit test `TestRegisterRange` (`#-1`, `#-2`, a destination of -1, and a forward 
 (`neg_operands`) hold it.
 **Difference for users.** OpenSpin accepts a negative DAT source or destination and emits a corrupted instruction.
 
-## 22. Negative `ORG`, `RES` and `FIT` are accepted
+## 22. A negative `ORG` is accepted
 
 **Reproduced** (`DAT-PASM/neg_origin`: `org -1`, `res -3`, `fit -1`, then `jmp #a`, `jmp #b`): rc 0, the words
 `$FFFFFFFF`, `$FFFFFFFD`. **Control** (`DAT-PASM/dat_directives`): in-range directives, no `$FFFFFFFF` word. The guards
 `newOrg > 0x1F0` and `cog_org > 0x1F0*4` have no lower bound (`CompileDatBlocks.cpp:305, 331, 359`).
 **Goldens.** Defect `neg_origin/top.binary.GOLD`; control `dat_directives/top.binary.GOLD`.
-**Corrected behaviour (decided).** A negative `ORG`, `RES` or `FIT` operand is refused with "Origin exceeds $1F0 limit",
-the error of an `ORG` or `RES` past `$1F0`, at column 1 of its line, blaming the end of the line as that error does.
-`FIT` takes the same text: its own error, "Origin exceeds FIT limit", is about the cog address reached, not the
-operand.
+**Corrected behaviour (decided).** A negative `ORG` operand is refused with "Origin exceeds $1F0 limit", the error of
+an `ORG` past `$1F0`, at column 1 of its line, blaming the end of the line as that error does. `RES` and `FIT` are not
+refused for the sign of their operand: both compare unsigned, as Parallax's compiler does. `RES` moves the cog address
+by the count, and the address reached is refused when it is above `$1F0` longs, so a negative count moves the address
+back and is refused only where it would take it below 0, which is a huge unsigned address. A negative `FIT` limit is a
+huge unsigned address that nothing exceeds, so `fit -1` always passes. OpenSpin accepts all three.
 **Authority.** Parallax, batch 2: Propeller Tool v2.9.3 refuses `org -1`, the first of the case's three, with the error
-of an origin past `$1F0`; `res -3` and `fit -1` were not asked on their own. The guards' own upper-bound messages
-(class OS-DAT-RANGE, `spinc-classes.txt`).
+of an origin past `$1F0`. Parallax's compiler compares the `RES` address and the `FIT` limit unsigned, and has no lower
+bound on either operand. The guards' own upper-bound messages (class OS-DAT-RANGE, `spinc-classes.txt`).
 **Runs and expected files.** `DAT-PASM/neg_origin` `[quiet]` carries `corrects=22`, held to an errout written by hand
 (class H, `DAT-PASM-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`, which is `EXCEPT/dat_org_limit`'s golden for
 `org $1F1` with the source line written as `        org     -1`: `top.spin(5:1) : error : Origin exceeds $1F0 limit`,
-Offending Item the CR at the end of the line. Its binary golden has `top.binary.EXPECT-ABSENT`.
-**PNut-Fusion's behaviour, as built.** `internal/p1/compile` refuses an `ORG` operand outside 0 to `$1F0`, a `RES`
-count below 0 and a `FIT` limit below 0 with `errtext.OriginTooBig`. The unit tests `TestFitAtLimit` (`org -1`,
-`res -1`, `fit -1`, and `res 0` then `fit 0` accepted) and `TestDatPasmGoldens` (`neg_origin`) hold it.
-**Difference for users.** OpenSpin accepts negative `ORG`, `RES` and `FIT` and emits corrupted words.
+Offending Item the CR at the end of the line. Its binary golden has `top.binary.EXPECT-ABSENT`. The case's `org -1`
+comes first, so its `res -3` and `fit -1` are never reached; they are held by the unit test.
+**PNut-Fusion's behaviour, as built.** `internal/p1/compile` refuses an `ORG` operand outside 0 to `$1F0` with
+`errtext.OriginTooBig`; `RES` adds its count to the cog address and refuses an address above `$1F0` longs compared as
+unsigned, and `FIT` refuses an address above its limit compared as unsigned. The unit tests `TestFitAtLimit` (`org -1`
+refused; `res -2` after two longs accepted and `res -3` refused; `fit -1` accepted at any address; `res 0` then `fit 0`
+accepted) and `TestDatPasmGoldens` (`neg_origin`) hold it.
+**Difference for users.** OpenSpin accepts a negative `ORG` and emits corrupted words; PNut-Fusion refuses it. A
+negative `RES` that stays within the cog, and any negative `FIT`, compile as in OpenSpin.
 
 ## 23. Float and integer messages are crossed
 
@@ -1341,7 +1391,7 @@ CRLF line numbers, UTF-16 without a BOM, tiny includes, the origin of errors in 
 nested `#if` frames, missing includes, `_`-leading macro names, `#elseif` messages and self-includes; PNut-Fusion does
 not.
 
-## 40. A constant expression with more than 32 pending operators overruns `savedOp[32]` (UB)
+## 40. Expression limits: more than 32 pending operators overrun `savedOp[32]` (UB), and ten values are held where Parallax's compiler holds sixteen
 
 **Defect.** `savedOp[currentOp]` is written without a bound (`ExpressionResolver.cpp:135, 197`) and read at
 `currentOp-1` (`:633`), overrunning into the distiller's `dis_ptr` and `dis[]`.
@@ -1351,35 +1401,40 @@ values 5 and 5 on this build. Sanitizer build: `ExpressionResolver.cpp:197:60` `
 **Controls.** `CON/con_ctl` (short expressions): sanitizer clean; `CON/con_int_fold`: compiles.
 **Goldens.** Defect: none (`no-golden=40`: `con_int_fold_e40`). Control: `con_int_fold/top.binary.GOLD`,
 `con_ctl/top.v.binary.GOLD`.
-**Corrected behaviour.** No write outside the array: an expression that would hold more than 32 pending operators is
-refused at the thirty-third, with OpenSpin's own "Expression is too complex" (`error_eitc`, `ErrorStrings.cpp:60`). An
-operator is pending from when it is read until its operation is performed: a unary operator from
-`ExpressionResolver.cpp:197` to `:210`, and a binary one, once its left operand is read, from `:135` to `:150`. The
+**Corrected behaviour (decided).** No write outside the array: an expression that would hold more than 32 pending
+operators is refused at the thirty-third, with OpenSpin's own "Expression is too complex" (`error_eitc`,
+`ErrorStrings.cpp:60`). An operator is pending from when it is read until its operation is performed: a unary operator
+from `ExpressionResolver.cpp:197` to `:210`, and a binary one, once its left operand is read, from `:135` to `:150`. The
 count belongs to the whole expression and is reset only when one begins (`:59`), so the operators inside parentheses
 (`:212-219`) and inside the argument of `float`, `round` or `trunc` (`:335`, `:365`, `:396`) add to those around them.
-Each pending binary operator also holds its left operand among the ten values an expression may hold (`:597`), so 33
-are reached only with a run of unary operators. An expression that stays within the array compiles as OpenSpin
-compiles it. The limit applies wherever the resolver runs, since it alone uses the array: CON, DAT, and `constant`,
+Separately, an expression holds 16 values at once, as Parallax's compiler does, where OpenSpin refuses the eleventh
+(`:597`); the seventeenth is refused with the same text. Each pending binary operator holds its left operand among the
+values, so 33 pending operators are reached only with a run of unary operators. An expression that stays within both
+limits compiles as OpenSpin compiles it. The limits apply wherever the resolver runs: CON, DAT, and `constant`,
 `string`, `float`, `round` and `trunc` in a method (`CompileExpression.cpp:203`, `:235`, `:284`).
-**Parallax's answer.** Propeller Tool v2.9.3 refuses the program (`dist/WIndows-Runs-batch-002`,
-`03-e40-many-operators`) with "Floating point not allowed in integer expression" and no line, though the program holds
-no float. Its operator stack is likely the same 32 entries, and the message the symptom of overrunning it. No Parallax
-run fixes the threshold at which it refuses, so the threshold is taken from the array both compilers share: 32
-pending operators compile, and the thirty-third is refused. Its message is not taken, since it names a float the
-program does not hold.
-**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`maxOperators`, `Resolver.pushOperator`) refuses the
-thirty-third pending operator with "Expression is too complex", blaming that operator, and reads nothing after it.
-OpenSpin's resolver reads the closing parenthesis of each level it leaves after an error (`:215`), which moves the
-error onto that parenthesis or replaces it with `Expected ")"`; the refusal is kept clear of that, so it always names
-the operator. The ten-value limit, which has the same text, is unchanged. `con_int_fold_e40` `[quiet]` carries
-`corrects=40` beside `no-golden=40`, held to an errout written by hand (class H, `CON-tests/EXPECT-PROVENANCE.md`):
-`top.errout.EXPECT`, `top.spin(6:40) : error : Expression is too complex`, the source line 6, Offending Item `!`.
-Column 40 is the thirty-third `!` of line 6, whose first is at column 8; the compile stops there, before line 7. The
-unit test `TestPendingOperators` (`internal/p1/expr`) holds 32 and 33 pending operators for unary, binary,
-parenthesised and `round` forms, and 41 operators that are never pending together.
+**Authority.** Propeller Tool v2.9.3 refuses the program of `CON/con_int_fold_e40`, forty `!` and thirty-six `-` before
+`5` (`dist/WIndows-Runs-batch-002`, `03-e40-many-operators`), with "Floating point not allowed in integer expression" and
+no line, though the program holds no float. Parallax's compiler is the authority for what is refused, and PNut-Fusion
+ships its limits, so a run that long is refused here too. No run fixes the exact count at which it begins, so it is
+taken from the array both compilers share: 32 pending operators compile and the thirty-third is refused. Parallax's
+message names a float the program does not hold, so it is not taken; the text is "Expression is too complex".
+**PNut-Fusion's behaviour, as built.** `internal/p1/expr` (`maxOperators`, `maxValues`, `Resolver.pushOperator`,
+`Resolver.push`) refuses the thirty-third pending operator with "Expression is too complex", blaming that operator, and
+reads nothing after it. OpenSpin's resolver reads the closing parenthesis of each level it leaves after an error
+(`:215`), which moves the error onto that parenthesis or replaces it with `Expected ")"`; the refusal is kept clear of
+that, so it always names the operator. The value stack holds 16. `con_int_fold_e40` `[quiet]` carries `corrects=40`
+beside `no-golden=40`, held to an errout written by hand (class H, `CON-tests/EXPECT-PROVENANCE.md`): `top.errout.EXPECT`,
+`top.spin(6:40) : error : Expression is too complex`, the source line 6, Offending Item `!`. Column 40 is the
+thirty-third `!` of line 6, whose first is at column 8; the compile stops there, before line 7. `EXCEPT/res_too_complex`
+`[quiet]` carries `corrects=40`: its expression holds eleven values, which OpenSpin refuses, so the corrected run reads
+on to the tenth closing parenthesis, one more than the nine open, and refuses it with `Expected "," or end of line`
+(class H, `EXCEPT-tests/EXPECT-PROVENANCE.md`). The unit tests `TestPendingValues` (16 values compile, 17 refused) and
+`TestPendingOperators` (32 and 33 pending operators for unary, binary, parenthesised and `round` forms, 41 operators
+never pending together, and a sum nested to 16 and 17 values) hold it.
 **Difference for users.** A constant expression with more than 32 pending operators, which OpenSpin compiles by
-writing past an internal array, is refused by PNut-Fusion with "Expression is too complex", as Parallax's compiler
-also refuses it. Write the expression with fewer operators stacked on one term.
+writing past an internal array, is refused by PNut-Fusion with "Expression is too complex", as Parallax's compiler also
+refuses it; one of eleven to sixteen values, which OpenSpin refuses, compiles. Write the expression with fewer
+operators stacked on one term.
 
 ## 41. `mathStack[-1]` (out of bounds, exempt, goldens kept)
 

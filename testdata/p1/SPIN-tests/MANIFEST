@@ -8,7 +8,7 @@ case bit_range_increment
 
 case case_256_ok
 	file top.spin
-	run top.spin quiet
+	run corrects=17 top.spin quiet
 
 case coginit_sub_ok
 	file top.spin

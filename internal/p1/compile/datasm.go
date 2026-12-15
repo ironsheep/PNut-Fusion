@@ -57,9 +57,8 @@ func (p *datPass) optionalOperand(def int32) (int32, *token.Error) {
 }
 
 // fit requires the cog address to be at or below a long address, $1F0 when
-// none is given. A negative address is refused as the origin's limit is;
-// OpenSpin compares the addresses unsigned, so a negative one never fails
-// (ledger entry 22).
+// none is given. The addresses are compared unsigned, so a negative limit is
+// a huge one that nothing exceeds (ledger entry 22).
 func (p *datPass) fit(label string) *token.Error {
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
@@ -68,10 +67,7 @@ func (p *datPass) fit(label string) *token.Error {
 	if err != nil {
 		return err
 	}
-	switch {
-	case limit < 0:
-		return p.fail(errtext.OriginTooBig)
-	case uint32(p.cog) > uint32(limit<<2):
+	if uint32(p.cog) > uint32(limit<<2) {
 		return p.fail(errtext.OriginExceedsFit)
 	}
 	return nil
@@ -81,8 +77,9 @@ func (p *datPass) fit(label string) *token.Error {
 // cog address on and writes nothing, so the data after it is in the image
 // where it would be without the reservation, and at a cog address the
 // reservation has moved on (ledger entry 42). Its label is a long that
-// cannot be written by its line. A negative count is refused as one past the
-// origin's limit is (ledger entry 22).
+// cannot be written by its line. The cog address after the count is compared
+// unsigned with the origin's limit, so a negative count moves the address back
+// and is refused only where it would go below 0 (ledger entry 22).
 func (p *datPass) res(label string) *token.Error {
 	if p.orgx {
 		return p.fail(errtext.ResInOrgx)
@@ -94,10 +91,7 @@ func (p *datPass) res(label string) *token.Error {
 	if err != nil {
 		return err
 	}
-	if n < 0 {
-		return p.fail(errtext.OriginTooBig)
-	}
-	if p.cog += n << 2; p.cog > cogLimit*4 {
+	if p.cog += n << 2; uint32(p.cog) > cogLimit*4 {
 		return p.fail(errtext.OriginTooBig)
 	}
 	return nil
@@ -213,10 +207,6 @@ func operandFits(v expr.Result) bool {
 	return v.Value <= isa.MaxRegister && (v.Value >= 0 || v.Undefined)
 }
 
-// callSymbolLimit is the longest name a CALL may jump to, which leaves room
-// for the "_RET" of its return label in a name of 256 characters.
-const callSymbolLimit = 256 - 4
-
 // call reads the operand of a CALL, "#label", into w: the label and its
 // return label, label_RET. On the last pass both must be DAT labels at long
 // addresses below the registers.
@@ -228,11 +218,8 @@ func (p *datPass) call(w uint32) (uint32, *token.Error) {
 	if err != nil {
 		return w, err
 	}
-	switch {
-	case !isName(target):
+	if !isName(target) {
 		return w, p.fail(errtext.ExpectedDatSymbol)
-	case len(target.Name) > callSymbolLimit:
-		return w, p.fail(errtext.CallSymbolTooLong)
 	}
 	ret, _ := p.syms.Find(symbols.RetName(target.Name))
 	if p.final {

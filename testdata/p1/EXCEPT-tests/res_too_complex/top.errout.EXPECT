@@ -1,0 +1,4 @@
+top.spin(2:46) : error : Expected "," or end of line
+Line:
+  a = 1+(1+(1+(1+(1+(1+(1+(1+(1+(1+1))))))))))
+Offending Item: )

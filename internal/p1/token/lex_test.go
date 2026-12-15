@@ -234,26 +234,29 @@ func TestDocModeLastsToTheEndOfTheElement(t *testing.T) {
 }
 
 func TestSymbolLength(t *testing.T) {
-	for _, n := range []int{255, 256} {
+	for _, n := range []int{29, 30} {
 		name := strings.Repeat("a", n)
 		f := lex(name + " x")
 		if f.Err != nil || len(f.Tokens[0].Name) != n {
 			t.Errorf("name of %d characters: %+v, error %v", n, elems(f)[0], f.Err)
 		}
 	}
-	// The 257th character is an error, which blames the 257 characters and
-	// the byte after them.
-	f := lex(" " + strings.Repeat("b", 257) + " x")
+	// The 31st character is an error, which blames the 31 characters.
+	f := lex(" " + strings.Repeat("b", 40) + " x")
 	if f.Err == nil || f.Err.Msg != errtext.SymbolTooLong {
-		t.Fatalf("name of 257 characters: error %v, want %q", f.Err, errtext.SymbolTooLong)
+		t.Fatalf("name of 40 characters: error %v, want %q", f.Err, errtext.SymbolTooLong)
 	}
-	if f.Err.Start != 1 || f.Err.End != 1+258 {
-		t.Errorf("span %d..%d, want 1..259", f.Err.Start, f.Err.End)
+	if f.Err.Start != 1 || f.Err.End != 1+31 {
+		t.Errorf("span %d..%d, want 1..32", f.Err.Start, f.Err.End)
+	}
+	f = lex(" " + strings.Repeat("b", 31) + " x")
+	if f.Err == nil || f.Err.Msg != errtext.SymbolTooLong || f.Err.End != 1+31 {
+		t.Errorf("name of 31 characters: %+v", f.Err)
 	}
 	// At the end of the text the span stops at the end.
-	f = lex(strings.Repeat("c", 257))
-	if f.Err == nil || f.Err.End != 257 {
-		t.Errorf("name of 257 characters at the end: %+v", f.Err)
+	f = lex(strings.Repeat("c", 31))
+	if f.Err == nil || f.Err.End != 31 {
+		t.Errorf("name of 31 characters at the end: %+v", f.Err)
 	}
 }
 

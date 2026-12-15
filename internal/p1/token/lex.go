@@ -10,7 +10,7 @@ import (
 )
 
 // symbolLimit is the most characters a name may have.
-const symbolLimit = 256
+const symbolLimit = symbols.MaxName
 
 // Code returns the code of line, one line read from outside any comment, as
 // the lexer reads it: its elements from the first to the last before the
@@ -339,11 +339,13 @@ scan:
 					name = append(name, c)
 					c = upper(l.read())
 				}
+				l.off--
 				if len(name) > symbolLimit {
+					// The name is blamed as far as it was read: one
+					// character past the limit.
 					err = errtext.SymbolTooLong
 					break scan
 				}
-				l.off--
 				entry, found = symbols.Builtin(string(name))
 				break scan
 			}

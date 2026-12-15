@@ -117,7 +117,7 @@ case hash_collision
 
 case info_overflow
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case lang_constants
 	file top.spin
@@ -157,4 +157,4 @@ case stack_negative
 
 case sym_256_ok
 	file top.spin
-	run top.spin listing quiet
+	run corrects=20 top.spin listing quiet

@@ -327,21 +327,22 @@ func TestSinglePrecision(t *testing.T) {
 	}
 }
 
-// An expression holds ten values at most while it is read; the eleventh is an
-// error, and the error is where OpenSpin blames it.
+// An expression holds sixteen values at most while it is read; the seventeenth
+// is an error, and the error is blamed on the last closing parenthesis, where
+// the levels left behind end.
 func TestPendingValues(t *testing.T) {
 	// nested(k) holds k+2 values at its deepest: the 1s of 1+(1+(...(1+1)...)).
 	nested := func(k int) string { return strings.Repeat("1+(", k) + "1+1" + strings.Repeat(")", k) }
-	if got := conValue(t, nested(8)); got.Value != 10 {
-		t.Errorf("ten pending values: %d, want 10", got.Value)
+	if got := conValue(t, nested(14)); got.Value != 16 {
+		t.Errorf("sixteen pending values: %d, want 16", got.Value)
 	}
-	src := "CON\n  a = " + nested(9) + "\n"
+	src := "CON\n  a = " + nested(15) + "\n"
 	_, err := Constants(lexSrc(src), symbols.NewTable(), FirstPass)
 	if err == nil || err.Msg != errtext.ExpressionTooComplex {
-		t.Fatalf("eleven pending values: error %v", err)
+		t.Fatalf("seventeen pending values: error %v", err)
 	}
-	// The error is found when the eleventh value is read, and OpenSpin goes
-	// on reading to the closing parenthesis of each level it leaves.
+	// The error is found when the seventeenth value is read, and the resolver
+	// goes on reading to the closing parenthesis of each level it leaves.
 	if last := strings.LastIndex(src, ")"); err.Start != last || err.End != last+1 {
 		t.Errorf("blames %d..%d, want the last parenthesis, %d", err.Start, err.End, last)
 	}
@@ -358,8 +359,8 @@ func TestPendingValues(t *testing.T) {
 }
 
 // An expression holds 32 operators at most while their operands are read; the
-// thirty-third is an error that blames it, wherever it is: OpenSpin keeps them
-// in an array of 32, and Parallax's compiler refuses more (ledger entry 40).
+// thirty-third is an error that blames it, wherever it is, as Parallax's
+// compiler refuses a longer run (ledger entry 40).
 func TestPendingOperators(t *testing.T) {
 	neg := func(k int) string { return strings.Repeat("- ", k) }
 	not := func(k int) string { return strings.Repeat("!", k) }
@@ -412,6 +413,17 @@ func TestPendingOperators(t *testing.T) {
 		if err.Pos.Line != 2 || err.Pos.Col != tc.col {
 			t.Errorf("%s: at %d:%d, want 2:%d", tc.name, err.Pos.Line, err.Pos.Col, tc.col)
 		}
+	}
+
+	// A binary operator also holds a value, so a sum nested to 16 values is
+	// accepted and to 17 is refused.
+	right := func(k int) string { return strings.Repeat("1+(", k-1) + "1" + strings.Repeat(")", k-1) }
+	if got := conValue(t, right(16)); got.Value != 16 {
+		t.Errorf("a sum nested to 16 values: %d, want 16", got.Value)
+	}
+	src := "CON\n  a = " + right(17) + "\n"
+	if _, err := Constants(lexSrc(src), symbols.NewTable(), FirstPass); err == nil || err.Msg != errtext.ExpressionTooComplex {
+		t.Errorf("a sum nested to 17 values: error %v, want %q", err, errtext.ExpressionTooComplex)
 	}
 }
 

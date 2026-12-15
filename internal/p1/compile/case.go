@@ -9,8 +9,7 @@ import (
 // Limits of a CASE.
 const (
 	// maxCases is the most case lines a CASE may have, OTHER aside.
-	// OpenSpin's message says 64.
-	maxCases = 256
+	maxCases = 64
 )
 
 // caseBlock compiles a CASE, tok, at column column, the block being relaxed

@@ -200,7 +200,17 @@ func TestDatPasmGoldens(t *testing.T) {
 			c := compileThroughDat(f, start, limit, folderFiles(dir))
 			expected, absent := p1corpus.Expected(path)
 			if absent {
-				want, err := os.ReadFile(filepath.Join(dir, strings.TrimSuffix(base, ".binary.GOLD")+".errout"+p1corpus.ExpectSuffix))
+				stem := filepath.Join(dir, strings.TrimSuffix(base, ".binary.GOLD"))
+				want, err := os.ReadFile(stem + ".errout" + p1corpus.ExpectSuffix)
+				if errors.Is(err, fs.ErrNotExist) {
+					// A loud run prints the error after its two banner lines.
+					if loud, lerr := os.ReadFile(stem + ".stdout" + p1corpus.ExpectSuffix); lerr == nil && c.err != nil {
+						if got := report(f, c.err); !strings.HasSuffix(string(loud), "\n"+got) {
+							t.Errorf("%s error:\n%s\nwant it at the end of:\n%s", c.stage, got, loud)
+						}
+						return
+					}
+				}
 				switch {
 				case errors.Is(err, fs.ErrNotExist):
 					// The corrected compile refuses the image only once it is
@@ -266,7 +276,7 @@ func TestDatErrorGoldens(t *testing.T) {
 		gen   bool
 	}{
 		{name: "dat_block_error", stage: "dat"},
-		{name: "dat_call_long_symbol", stage: "dat"},
+		{name: "dat_call_long_symbol", stage: "lex"},
 		{name: "dat_call_nopound", stage: "dat"},
 		{name: "dat_call_noret", stage: "dat"},
 		{name: "dat_call_nosymbol", stage: "dat"},
@@ -350,6 +360,15 @@ func TestDatErrorGoldens(t *testing.T) {
 				f = generatedText(t, "EXCEPT-tests", tc.name)
 			} else {
 				f = lexSource(t, filepath.Join(dir, "top.spin"))
+			}
+			if tc.stage == "lex" {
+				if f.Err == nil {
+					t.Fatalf("no lexical error; golden:\n%s", want)
+				}
+				if got := report(f, f.Err); got != want {
+					t.Errorf("lexical error:\n%s\nwant:\n%s", got, want)
+				}
+				return
 			}
 			if f.Err != nil {
 				t.Fatalf("lexical error %s", report(f, f.Err))
@@ -458,19 +477,25 @@ func TestDatErrorControls(t *testing.T) {
 	}
 }
 
-// DAT-PASM/dat_label_limit_minus1 has one label fewer than the limit, and
-// its DAT blocks assemble; its golden's error is a later stage's.
-func TestDatLabelLimitLess1(t *testing.T) {
+// DAT-PASM/dat_label_limit_minus1 has far more labels than a DAT may have
+// scopes for, and its DAT blocks are refused at the 1,024th, as its expected
+// file shows.
+func TestDatLabelsPastTheLimit(t *testing.T) {
 	if testing.Short() {
 		t.Skip("a generated text of a million labels")
 	}
+	path, _ := p1corpus.Expected(filepath.Join(corpus, "DAT-PASM-tests", "dat_label_limit_minus1", "top.errout.GOLD"))
+	want, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
 	f := generatedText(t, "DAT-PASM-tests", "dat_label_limit_minus1")
 	c := compileThroughDat(f, 4+4*methods(f), defaultLimit, nil)
-	if c.err != nil {
-		t.Fatalf("%s error: %s", c.stage, report(f, c.err))
+	if c.err == nil {
+		t.Fatalf("no error; want:\n%s", want)
 	}
-	if c.o.Image.Len() != 8 {
-		t.Errorf("image of %d bytes, want the 8 of the tables", c.o.Image.Len())
+	if got := report(f, c.err); got != string(want) {
+		t.Errorf("%s error:\n%s\nwant:\n%s", c.stage, got, want)
 	}
 }
 

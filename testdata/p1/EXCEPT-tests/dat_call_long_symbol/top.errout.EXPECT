@@ -1,0 +1,4 @@
+top.spin(5:18) : error : Symbol exceeds 30 characters
+Line:
+        call    #abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabc
+Offending Item: abcdefghijabcdefghijabcdefghija

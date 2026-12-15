@@ -18,6 +18,7 @@ from the rule the entry states.
 | `local_array_negative/top.errout.EXPECT` | 11, 32 | H | the local counterpart of Parallax's VAR answer (batch 2); OpenSpin's own limit error; line 1's column counted as line 2's (`../EXCEPT-tests/first_line_column`) |
 | `local_array_negative/top.binary.EXPECT-ABSENT` | 11 | H | as above |
 | `nest_9_if_next_wrong/top.errout.EXPECT` | 18 | H | Parallax, batch 1, and OpenSpin's own limit error |
+| `case_256_ok/top.errout.EXPECT`, `top.binary.EXPECT-ABSENT` | 17 | H | the entry: a case has at most 64 case lines, and the 65th is refused; the same error as `../EXCEPT-tests/case_257` |
 
 The Parallax batches are the sources and images Propeller Tool v2.9.3 compiled on Windows
 (`dist/WIndows-Runs-batch-001` to `-003` in the maintainers' working tree; not committed).
@@ -42,5 +43,8 @@ the IF that opens the tenth in `../EXCEPT-tests/nest_if_10`.
 | `local_array_negative/top.errout.EXPECT` | `top.spin(1:14) : error : Limit of 8192 local variables exceeded` | `PUB main \| a[-1], b` | `-1` |
 | `nest_9_if_next_wrong/top.errout.EXPECT` | `top.spin(10:12) : error : Limit of 8 nested blocks exceeded` | `           if x` | `if` |
 
-The failed runs write no image: `local_array_negative`'s binary golden has an `.EXPECT-ABSENT` file, and
-`nest_9_if_next_wrong` has no golden.
+The failed runs write no image: `local_array_negative`'s and `case_256_ok`'s binary goldens have an `.EXPECT-ABSENT`
+file, and `nest_9_if_next_wrong` has no golden.
+
+`case_256_ok` has a value on each line from line 3: the 65th, `65` on line 67 at column 5, is refused with
+`top.spin(67:5) : error : Limit of 64 cases exceeded`, the line `    65: x := 65` and the item `65`.

@@ -1,0 +1,4 @@
+top.spin(67:5) : error : Limit of 64 cases exceeded
+Line:
+    65: x := 65
+Offending Item: 65

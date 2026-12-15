@@ -261,8 +261,10 @@ func TestEntry45InaDestination(t *testing.T) {
 // FIT passes with the cog address exactly at its limit, given or $1F0, and
 // fails one long past it with OpenSpin's message, at column 1 of the FIT's
 // line, whose end of line is the element read last. RES may reach $1F0 and
-// not pass it. A negative ORG, RES or FIT value is refused as an origin past
-// $1F0 (ledger entry 22).
+// not pass it. A negative ORG is refused as an origin past $1F0. RES and FIT
+// compare unsigned: a negative RES count that leaves the cog address in range
+// moves it back, one that takes it below 0 is refused, and a negative FIT
+// limit is one nothing exceeds (ledger entry 22).
 func TestFitAtLimit(t *testing.T) {
 	for _, tc := range []struct {
 		body string
@@ -277,7 +279,10 @@ func TestFitAtLimit(t *testing.T) {
 		{"        res $1F1\n", errtext.OriginTooBig, 4},
 		{"        org -1\n", errtext.OriginTooBig, 4},
 		{"        res -1\n", errtext.OriginTooBig, 4},
-		{"        fit -1\n", errtext.OriginTooBig, 4},
+		{"        long 0, 0\n        res -2\n", "", 0},
+		{"        long 0, 0\n        res -3\n", errtext.OriginTooBig, 5},
+		{"        fit -1\n", "", 0},
+		{"        long 0[$1F1]\n        fit -1\n", "", 0},
 		{"        res 0\n        fit 0\n", "", 0},
 	} {
 		c := assemble(t, "PUB main\nDAT\n        org 0\n"+tc.body, nil)
@@ -294,12 +299,12 @@ func TestFitAtLimit(t *testing.T) {
 	}
 }
 
-// A local label of 255 characters, and one of 256, the longest name, is
-// defined in its scope, at its own long, and found by a jump to it: a label of
-// 256 characters is handled as any other (ledger entry 20), where OpenSpin's
-// copy of it overruns its buffer and leaves the label at long 0.
+// A local label of 28 characters, and one of 29, the longest a local label may
+// have, is defined in its scope, at its own long, and found by a jump to it
+// (ledger entry 20). One of 30 characters is a name too long, whether it
+// defines a label or is jumped to.
 func TestLongLocalLabel(t *testing.T) {
-	for _, n := range []int{255, 256} {
+	for _, n := range []int{28, 29} {
 		name := strings.Repeat("L", n)
 		c := mustAssemble(t, "PUB main\nDAT\n        org 0\nglob    nop\n:"+name+"  nop\n        jmp #:"+name+"\n", nil)
 		if got := longs(c.dat(tables)); fmt.Sprintf("%08X", got) != "[00000000 00000000 5C7C0001]" {
@@ -308,6 +313,16 @@ func TestLongLocalLabel(t *testing.T) {
 		e := symbol(t, c, symbols.LocalLabel(name, 1))
 		if e.Type != symbols.DatLong || e.Value2 != 4 {
 			t.Errorf("%d characters: label %+v", n, e)
+		}
+	}
+	name := strings.Repeat("L", 30)
+	for _, tc := range []struct{ what, line string }{
+		{"defined", "glob    nop\n:" + name + "  nop\n"},
+		{"jumped to", "glob    nop\n        jmp #:" + name + "\n"},
+	} {
+		c := assemble(t, "PUB main\nDAT\n        org 0\n"+tc.line, nil)
+		if c.err == nil || c.err.Msg != errtext.SymbolTooLong {
+			t.Errorf("a local label of 30 characters, %s: %v, want %q", tc.what, c.err, errtext.SymbolTooLong)
 		}
 	}
 }
@@ -460,14 +475,14 @@ func TestNoLineTable(t *testing.T) {
 	}
 }
 
-// The scope counter has four base-32 digits, one to a byte: the label that
-// would open scope 32^4 is the error.
+// The scope counter has two base-32 digits, one to a byte: the label that
+// would open scope 32^2 is the error: the 1,024th label that is not local.
 func TestScopeLimit(t *testing.T) {
 	if got, ok := nextScope(0x1F); !ok || got != 0x100 {
 		t.Errorf("after $1F: $%X, %v; want $100", got, ok)
 	}
-	if got, ok := nextScope(0x1F1F1F); !ok || got != 0x01000000 {
-		t.Errorf("after $1F1F1F: $%X, %v; want $01000000", got, ok)
+	if got, ok := nextScope(0x1F1F); ok {
+		t.Errorf("after $1F1F: $%X, %v; want the error", got, ok)
 	}
 	scope, n := uint32(0), 0
 	for {
@@ -478,8 +493,26 @@ func TestScopeLimit(t *testing.T) {
 		scope = next
 		n++
 	}
-	if n != 1<<20-1 || scope != 0x1F1F1F1F {
-		t.Errorf("%d scopes opened, last $%X; want %d and $1F1F1F1F", n, scope, 1<<20-1)
+	if n != 1<<10-1 || scope != 0x1F1F {
+		t.Errorf("%d scopes opened, last $%X; want %d and $1F1F", n, scope, 1<<10-1)
+	}
+}
+
+// A DAT of 1,023 labels that are not local assembles, and a 1,024th is the
+// error that names the limit.
+func TestDatLabelLimit(t *testing.T) {
+	labels := func(n int) string {
+		var b strings.Builder
+		b.WriteString("PUB main\nDAT\n")
+		for i := range n {
+			fmt.Fprintf(&b, "l%d long 0\n", i)
+		}
+		return b.String()
+	}
+	mustAssemble(t, labels(1023), nil)
+	c := assemble(t, labels(1024), nil)
+	if c.err == nil || c.err.Msg != errtext.TooManyDatSymbols {
+		t.Errorf("1,024 labels: %v, want %q", c.err, errtext.TooManyDatSymbols)
 	}
 }
 

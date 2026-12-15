@@ -148,8 +148,9 @@ func TestErrorGoldens(t *testing.T) {
 }
 
 // CON/stack_negative's negative _STACK is refused (ledger entry 13), with the
-// error its expected file shows; OpenSpin takes it as a size, and reports the
-// runtime limit exceeded by a count that wrapped.
+// error its expected file shows: a sum compared as unsigned is over the limit.
+// OpenSpin takes it as a size, and reports the runtime limit exceeded by a
+// count that wrapped.
 func TestStackNegativeCase(t *testing.T) {
 	want, err := os.ReadFile(filepath.Join(corpus, "CON-tests", "stack_negative", "top.errout.EXPECT"))
 	if err != nil {
@@ -157,8 +158,8 @@ func TestStackNegativeCase(t *testing.T) {
 	}
 	f := lexCase(t, "CON-tests", "stack_negative")
 	_, cerr := clock.Determine(constants(t, f, nil))
-	if cerr != errtext.StackFreeNegative {
-		t.Fatalf("error %q, want %q", cerr, errtext.StackFreeNegative)
+	if cerr != errtext.StackFreeTooBig {
+		t.Fatalf("error %q, want %q", cerr, errtext.StackFreeTooBig)
 	}
 	if got := report(f, cerr); got != string(want) {
 		t.Errorf("got:\n%s\nwant:\n%s", got, want)
@@ -368,10 +369,14 @@ func TestStackRequirement(t *testing.T) {
 		{"_FREE", map[string]int32{"_FREE": 100}, 116, ""},
 		{"both", map[string]int32{"_STACK": 100, "_FREE": 20}, 120, ""},
 		{"_STACK of 0", map[string]int32{"_STACK": 0}, 0, ""},
-		{"_STACK below 0", map[string]int32{"_STACK": -1000}, 0, errtext.StackFreeNegative},
-		{"_FREE below 0", map[string]int32{"_FREE": -1}, 0, errtext.StackFreeNegative},
-		{"_FREE below 0 under a big _STACK", map[string]int32{"_STACK": 0x1F00, "_FREE": -0x100}, 0, errtext.StackFreeNegative},
-		{"_STACK below 0 with a big _FREE", map[string]int32{"_STACK": -1, "_FREE": 0x2000}, 0, errtext.StackFreeNegative},
+		// A negative sum is a size over the limit, compared as unsigned.
+		{"_STACK below 0", map[string]int32{"_STACK": -1000}, 0, errtext.StackFreeTooBig},
+		{"_FREE below 0", map[string]int32{"_FREE": -1}, 16 - 1, ""},
+		{"_FREE below the default _STACK", map[string]int32{"_FREE": -17}, 0, errtext.StackFreeTooBig},
+		{"a negative _STACK and a larger _FREE", map[string]int32{"_STACK": -10, "_FREE": 20}, 10, ""},
+		{"_FREE below 0 under a big _STACK", map[string]int32{"_STACK": 0x1F00, "_FREE": -0x100}, 0x1E00, ""},
+		{"_STACK below 0 with a big _FREE", map[string]int32{"_STACK": -1, "_FREE": 0x2000}, 0x1FFF, ""},
+		{"a sum of -1", map[string]int32{"_STACK": -10, "_FREE": 9}, 0, errtext.StackFreeTooBig},
 		{"the most", map[string]int32{"_STACK": 0x1F00, "_FREE": 0x100}, 0x2000, ""},
 		{"one more", map[string]int32{"_STACK": 0x1F00, "_FREE": 0x101}, 0, errtext.StackFreeTooBig},
 		{"too big", map[string]int32{"_STACK": 8000, "_FREE": 200}, 0, errtext.StackFreeTooBig},

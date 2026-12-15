@@ -164,6 +164,14 @@ func ObjectName(name string, file int) string {
 	return name + string([]byte{byte(file + 1)})
 }
 
+// MaxName is the most characters a name may have. A DAT local label's name
+// may have one fewer, MaxLocalName, because the label is kept with the scope's
+// digits after it.
+const (
+	MaxName      = 30
+	MaxLocalName = MaxName - 1
+)
+
 // LocalLabel returns the name under which a DAT local label is kept: the
 // label followed by the four bytes of counter+0x01010101, low byte first,
 // where counter is the DAT pass's local-label counter (OpenSpin d1991aa

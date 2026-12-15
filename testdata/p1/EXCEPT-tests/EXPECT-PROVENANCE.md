@@ -31,7 +31,14 @@ A file is derived by one of these methods, named by its letter below:
 | `local_array_too_big/top.errout.EXPECT` | 12, 32 | G | the compiler's own limit, 8192 longs; line 1's column counted as line 2's (`first_line_column`) |
 | `locals_total_too_big/top.errout.EXPECT` | 12 | G | the compiler's own limit, 8192 longs |
 | `first_line_column/top.errout.EXPECT` | 12 | G | the compiler's own limit, 8192 longs |
-| `case_257/top.errout.EXPECT` | 17 | G | the compiler's own limit, 256 cases |
+| `case_257/top.errout.EXPECT` | 17 | H | the entry: a case has at most 64 case lines, and the 65th is refused, at line 67 |
+| `{lex_sym_toolong,dat_local_name_256,dat_call_long_symbol}/top.errout.EXPECT`, `dat_local_name_256/top.binary.EXPECT-ABSENT` | 20 | H | the entry: a name has at most 30 characters; the error blames the first 31 |
+| `{pubcon_full_pub_name,pubcon_full_pub_params,util_pubcon_name,util_pubcon_type,util_pubcon_value}/top.errout.EXPECT` | 20 | H | as above: each case's names have 256 characters, so the first error is the name on line 2 |
+| `{list_overflow,list_overflow_printobj}/top.errout.EXPECT` | 20 | H | as above: the first of its 256-character names is on line 2 |
+| `{r3_dat_label_limit,dat_label_limit_dup,r7_dat_label_limit}/top.errout.EXPECT` | 20 | H | the entry: a DAT has 1,024 scopes of local labels, and the 1,024th label that is not local is refused |
+| `list_fail_{ascii,freq,hdr,hex,offs,pad1,pad2,pad3}/top.errout.EXPECT` | 20 | H | as above, at line 1029 |
+| `list_fail_mode/top.errout.EXPECT` | 20 | H | the entry: its last label, on line 38464, has 47 characters, a name too long that is the first error of the file |
+| `res_too_complex/top.errout.EXPECT` | 40 | H | the entry: an expression holds 16 values, so the stray closing parenthesis is the first error |
 | `lex_bin_invalid/top.errout.EXPECT` | 30 | G | OpenSpin's own `error_ibn` |
 | `dat_adv_{data,fit,instr,nop,org,orgx,res}/top.loud.M=131075.stdout.EXPECT` | 16 | G | the limit in force, `-M` |
 | `final_checksum_overflow/top.M=140000.errout.EXPECT` | 16 | G | the limit in force, `-M` |
@@ -52,7 +59,6 @@ A file is derived by one of these methods, named by its letter below:
 | `obj_gt64k_control/top.errout.EXPECT` | 8 | H | the entry: the image kept whole meets OpenSpin's own 128 KiB check |
 | `child_psize_over_32k/top.M=65536.binary.EXPECT` | 9 | G | the entry: the child's size read unsigned, as the link reads it |
 | `{block_line1_two_spaces,local_array_no_bracket,local_array_undefined,local_missing_comma,p2_local_dup_param,p2_param_dup_param,sub_header_trailing,sub_param_16,sub_param_missing_comma,util_comma_or_right,util_pipe_or_end}/top.errout.EXPECT` | 32 | G | line 1's column counted as line 2's (`first_line_column`, the same text on line 2) |
-| `dat_local_name_256/top.binary.EXPECT` | 20 | C | the pinned binary's image; the label is never referred to, so the overrun does not reach the image |
 | `high_byte_in_code/top.errout.EXPECT` | 29 | C | the pinned binary's errout on an unsigned-`char` host: a high byte outside a string is an unrecognized character |
 | `include_lineno/top.errout.EXPECT` | 39 (D9) | G | the error's own line in `top.spin`, as `../PREPROC-tests/lineno_ctl` places it |
 | `unterminated_cross/top.stderr.EXPECT` | 39 (D11) | H | each conditional reported once, at the end of the reading it began in |
@@ -72,7 +78,6 @@ position, the `Line:` line and the `Offending Item:` line, with any CR the golde
 | --- | --- | --- |
 | the five of entry 23 | `Integer not allowed in floating-point expression` | `Floating-point not allowed in integer expression` |
 | the three of entry 12 | `Limit of 4096 local variables exceeded` | `Limit of 8192 local variables exceeded` |
-| `case_257` | `Limit of 64 cases exceeded` | `Limit of 256 cases exceeded` |
 | `lex_bin_invalid` | `Invalid double-binary number` | `Invalid binary number` |
 | the seven `dat_adv_*` | `Object exceeds 128k (before distilling)` | `Object exceeds 131075 bytes (before distilling)` |
 | the three `final_*_overflow` | `Object exceeds 128k (before distilling)` | `Object exceeds 140000 bytes (before distilling)` |
@@ -208,8 +213,28 @@ constant's low byte, accepts the name and fails later, when no file of that name
 | `dat_file_char_del/top.errout.EXPECT` | `top.spin(5:22) : error : Invalid filename character` | `        file    "a", $7F` | `$7F` |
 | `obj_file_char_wide/top.errout.EXPECT` | `top.spin(2:12) : error : Invalid filename character` | `  a : "b", $142` | `$142` |
 
-### The class C files of entries 20 and 29
+### The class C file of entry 29
 
 The pinned binary's own output, captured by `p1gold` as for any golden with the sanitizer scan given the pinned build
-itself. On this host plain `char` is unsigned, which is entry 29's decided behaviour. `dat_local_name_256` never
-refers to its 256-character label, so entry 20's overrun does not reach the image.
+itself. On this host plain `char` is unsigned, which is entry 29's decided behaviour.
+
+### The limit errors of entries 17, 20 and 40
+
+Each is written by hand in OpenSpin's error form (`CompileSpin.cpp:148-185`), each line ending in LF, and each run is
+`top.spin quiet`.
+
+A name over 30 characters is found by the lexer, so it is the first error of the file wherever it stands, and it
+blames the name as far as its 31st character: `lex_sym_toolong` (line 2, column 3, `AAAA...`), `dat_local_name_256`
+(`:` then the name, line 5, column 2), `dat_call_long_symbol` (`call #` then the name, line 5, column 18), the five
+`pubcon_full_*` and `util_pubcon_*` cases and the two `list_overflow*` cases (their first name, line 2, columns 3 and 8).
+A binary golden of a failed run has an `.EXPECT-ABSENT` file where it holds one. `list_fail_mode` ends with a label of
+47 characters, line 38464, `z` and 46 `q`, which is found before the 1,024th label of line 1029.
+
+The 1,024th label that is not local is refused with `Limit of 1024 DAT symbols exceeded`, blaming the label: line 1028
+`l00sf` (`r3_dat_label_limit`), line 1029 `l00sf` (the eight `list_fail_*` cases whose labels follow a `long` line), and
+line 1024 `DAT L1024` at column 5 (`r7_dat_label_limit`, `dat_label_limit_dup`, whose labels are `DAT L1` to `DAT L<n>`
+from line 1).
+
+`case_257` has a value on each line from line 3, so the 65th, `65`, on line 67 at column 5, is refused with `Limit of 64
+cases exceeded`, and `res_too_complex`'s ten closing parentheses close nine open, so the tenth, at column 46, ends
+the constant's expression with `Expected "," or end of line`, blaming `)`.

@@ -12,6 +12,10 @@ const (
 	// message says. OpenSpin refuses the tenth; it accepts a ninth, which
 	// writes past its tables and miscompiles (ledger entry 18).
 	maxBlocks = 8
+	// maxBlockSlots is the number of slots all the open blocks share. The
+	// slots in use may not reach it: a CASE takes 65, so four nested ones
+	// overflow it.
+	maxBlockSlots = 256
 	// maxElseIfs is the most ELSEIF and ELSEIFNOT lines one IF may have.
 	maxElseIfs = 16
 	// maxForward is the address every slot of a block holds before a pass has
@@ -44,18 +48,26 @@ type block struct {
 // QUIT look through for their loop.
 type blockStack []*block
 
-// open enters a block of the kind kind with n slots, and reports false when
-// maxBlocks are open already (OpenSpin d1991aa BlockNestStackRoutines.cpp:28-55).
-func (s *blockStack) open(kind blockKind, n int) (*block, bool) {
+// open enters a block of the kind kind with n slots. It is refused when
+// maxBlocks are open already (OpenSpin d1991aa BlockNestStackRoutines.cpp:28-55),
+// or when the slots of the open blocks and the new one reach maxBlockSlots.
+func (s *blockStack) open(kind blockKind, n int) (*block, errtext.Error) {
 	if len(*s) >= maxBlocks {
-		return nil, false
+		return nil, errtext.TooManyNestedBlocks
+	}
+	used := n
+	for _, open := range *s {
+		used += len(open.slots)
+	}
+	if used >= maxBlockSlots {
+		return nil, errtext.BlockNestOverflow
 	}
 	b := &block{kind: kind, slots: make([]int32, n)}
 	for i := range b.slots {
 		b.slots[i] = maxForward
 	}
 	*s = append(*s, b)
-	return b, true
+	return b, ""
 }
 
 // close leaves the innermost block.
@@ -64,9 +76,9 @@ func (s *blockStack) close() { *s = (*s)[:len(*s)-1] }
 // openBlock enters a block for the statement just read, or returns the
 // limit's error, blaming it.
 func (p *methodPass) openBlock(kind blockKind, n int) (*block, *token.Error) {
-	b, ok := p.blocks.open(kind, n)
-	if !ok {
-		return nil, p.fail(errtext.TooManyNestedBlocks)
+	b, msg := p.blocks.open(kind, n)
+	if msg != "" {
+		return nil, p.fail(msg)
 	}
 	return b, nil
 }

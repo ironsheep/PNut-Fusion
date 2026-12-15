@@ -273,12 +273,15 @@ func TestReverse(t *testing.T) {
 	}{
 		{0x12345678, 8, 0x1E},
 		{0x12345678, 32, 0x1E6A2C48},
-		{0x12345678, 40, 0x6A2C4800}, // the 8 bits read past the 32 are the sign, 0: the reversal moves up 8
+		{0x12345678, 40, 0x6A2C4800}, // the 8 bits read past the 32 are zeros: the reversal moves up 8
 		{0x12345678, 0, 0},
 		{0x12345678, 256, 0},
 		{0x12345678, 264, 0x1E},
 		{-1, 4, 0xF},
-		{-1, 40, 0xFFFFFFFF},
+		// Bits past the 32 are zeros, never copies of the sign.
+		{-1, 33, 0xFFFFFFFE},
+		{-1, 40, 0xFFFFFF00},
+		{-0x80000000, 40, 0x100},
 		{1, 1, 1},
 		{2, 1, 0},
 	} {

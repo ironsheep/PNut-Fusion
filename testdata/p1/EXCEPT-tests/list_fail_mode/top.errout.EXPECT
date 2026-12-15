@@ -1,0 +1,4 @@
+top.spin(38464:1) : error : Symbol exceeds 30 characters
+Line:
+zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+Offending Item: zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq

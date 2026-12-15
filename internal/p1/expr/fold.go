@@ -293,13 +293,14 @@ func remainder(a, b int32) (int32, errtext.Error) {
 
 // reverse is a >< count: the low count (modulo 256) bits of a reversed, in the
 // low bits of the result. A count beyond 32 goes on past the end of a: the
-// bits it reads there are copies of a's sign, and the 32 bits already read are
-// shifted up out of the result.
+// bits it reads there are zeros, and the 32 bits already read are shifted up
+// out of the result.
 func reverse(a, count int32) int32 {
 	var r uint32
+	u := uint32(a)
 	for i := count & 0xFF; i > 0; i-- {
-		r = r<<1 | uint32(a&1)
-		a >>= 1
+		r = r<<1 | u&1
+		u >>= 1
 	}
 	return int32(r)
 }

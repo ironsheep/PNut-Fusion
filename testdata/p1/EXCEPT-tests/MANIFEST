@@ -254,7 +254,7 @@ case dat_block_error
 
 case dat_call_long_symbol
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case dat_call_nopound
 	file top.spin
@@ -440,7 +440,7 @@ case dat_jmp_undef
 
 case dat_label_limit_dup
 	gen top.spin 2ca95a66cc129db68a05201220812368a9a3ede2ba7d4a96652e0b9470897c08 dat-label-lines-dup 1048575
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case dat_label_twice
 	file top.spin
@@ -863,7 +863,7 @@ case lex_string_eof_first
 
 case lex_sym_toolong
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case lex_unrecognized
 	file top.spin
@@ -871,39 +871,39 @@ case lex_unrecognized
 
 case list_fail_ascii
 	gen top.spin ee2f51daf91fc928671b3ae9512ec964d14c2bd3cc474df3a0ee0af542f078a0 list-fill 38457 9
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_freq
 	gen top.spin 1dafe7eb36faa69f3b4fa2a8a5d97ef94c4af7b5cf1d5c8701d53ffa3270ab4a list-fill 38458 30
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_hdr
 	gen top.spin cef21de9bef1b71572ffe6b64f0a3d7e14bee44228ede008134a3e3ca5825295 list-fill 38459 9
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_hex
 	gen top.spin c1e4c144b1a29bfefb328f43d998f0ecbb5085f41a3b5e62e2cc6894fa288cb7 list-fill 38458 8
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_mode
 	gen top.spin ebb77a5ba47a3262247a3b1e16d3d33db5874335544911251022ceb06cafe164 list-fill 38458 47
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_offs
 	gen top.spin 1a87fc809776ec488d7986ff1160f0411a735f45bd11b3b3bc1650ef2d68e2b7 list-fill 38458 14
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_pad1
 	gen top.spin c48fcd06d4f34809d5f8d1330e43bda1c5ca95f2a3c83e82eec14e5fcaba05ea list-fill 38457 16
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_pad2
 	gen top.spin 4b73dcee1fc77421b18653a30c7a7b8dc9c49c7cd6b8632774800425822aa4d6 list-fill 38457 15
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_fail_pad3
 	gen top.spin 0783f1c80cb566b9e0462ece2f013a04db59a883265ed1fcd9baed7351be3f61 list-fill 38457 14
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_limit
 	file top.spin
@@ -911,11 +911,11 @@ case list_limit
 
 case list_overflow
 	gen top.spin d033559c1995af49c6e7d10c016ffa8fd650370591dd832a1668b529eee624a2 var-list 6700
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case list_overflow_printobj
 	gen top.spin c2e039a1d62976522f4c66eac0d15760c3cc8b73b9de8ad29028203ba71c84d9 var-list 6600
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case local_array_no_bracket
 	file top.spin
@@ -1397,11 +1397,11 @@ case pri_name_missing
 
 case pubcon_full_pub_name
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case pubcon_full_pub_params
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case quit_outside
 	file top.spin
@@ -1409,11 +1409,11 @@ case quit_outside
 
 case r3_dat_label_limit
 	gen top.spin 961649857407e9a4d2ffb30ad2e5741411de9ad4046f1a5049b7dbbe08d584eb dat-labels 1048576
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case r7_dat_label_limit
 	gen top.spin 8ed2de7095fa9e1d4bf7801151e7eb68f9bf6f2998e8bf2201e19192ba74bfff dat-label-lines 1048576
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case reg_index_error
 	file top.spin
@@ -1618,7 +1618,7 @@ case res_sqrt_negative
 
 case res_too_complex
 	file top.spin
-	run top.spin quiet
+	run corrects=40 top.spin quiet
 
 case res_trunc_in_float
 	file top.spin
@@ -1937,15 +1937,15 @@ case util_pipe_or_end
 
 case util_pubcon_name
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case util_pubcon_type
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case util_pubcon_value
 	file top.spin
-	run top.spin quiet
+	run corrects=20 top.spin quiet
 
 case var_alone
 	file top.spin

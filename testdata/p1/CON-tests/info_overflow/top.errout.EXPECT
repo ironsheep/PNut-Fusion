@@ -1,0 +1,4 @@
+top.spin(821:11) : error : PUB/CON list overflow
+Line:
+  k0819 = 819
+Offending Item: 819

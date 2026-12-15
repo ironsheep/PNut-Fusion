@@ -152,18 +152,20 @@ func TestTruncatedSequenceAtEnd(t *testing.T) {
 	}
 }
 
-// CON/sym_256_ok compiles with a name of 256 characters.
+// CON/sym_256_ok has a name of 256 characters, refused at its 31st as its
+// listing run's expected file shows (ledger entry 20).
 func TestLongestNameCase(t *testing.T) {
-	f := lexCase(t, "../../../testdata/p1/CON-tests/sym_256_ok")
-	if f.Err != nil {
-		t.Fatal(f.Err)
+	dir := "../../../testdata/p1/CON-tests/sym_256_ok"
+	want, err := os.ReadFile(filepath.Join(dir, "top.v.errout"+p1corpus.ExpectSuffix))
+	if err != nil {
+		t.Fatal(err)
 	}
-	longest := 0
-	for _, tok := range f.Tokens {
-		longest = max(longest, len(tok.Name))
+	f := lexCase(t, dir)
+	if f.Err == nil {
+		t.Fatalf("no lexical error; want:\n%s", want)
 	}
-	if longest != 256 {
-		t.Errorf("longest name %d characters, want 256", longest)
+	if got := report(f); got != string(want) {
+		t.Errorf("got:\n%s\nwant:\n%s", got, want)
 	}
 }
 

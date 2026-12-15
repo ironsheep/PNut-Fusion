@@ -37,7 +37,9 @@ A file is derived by one of these methods, named by its letter below:
 | `div_zero/top.v.errout.EXPECT` | 25 | H | OpenSpin's own, unused `error_dbz` |
 | `con_int_fold_e40/top.errout.EXPECT` | 40 | H | OpenSpin's own `error_eitc`, at the size of its `savedOp[32]` |
 | `numbers_lists/top.loud.v.{stdout,exit}.EXPECT`, `top.loud.v.binary.EXPECT-ABSENT` | 31 | H | OpenSpin's own range error |
-| `stack_negative/top.errout.EXPECT` | 13 | H | the entry; the text is PNut-Fusion's own |
+| `stack_negative/top.errout.EXPECT` | 13 | H | the entry: a negative sum is over the limit when compared unsigned, so the text is the limit's own, as `../EXCEPT-tests/stack_too_big` has it |
+| `info_overflow/top.errout.EXPECT`, `top.binary.EXPECT-ABSENT` | 20 | H | the entry: a list of 0x2000 bytes, a name and five bytes for each constant; the value's element is blamed as in `../EXCEPT-tests/util_pubcon_value` |
+| `sym_256_ok/top.v.errout.EXPECT`, `top.v.binary.EXPECT-ABSENT` | 20 | H | the entry: a name has at most 30 characters, and the error blames its first 31 |
 | `block_line1_space/top.v.errout.EXPECT`, `top.v.binary.EXPECT-ABSENT` | 32 | H | the control `line1col/line2_space.errout.GOLD`, the same line refused on line 2 at `(2:2)` |
 
 The Parallax batches are the sources and images Propeller Tool v2.9.3 compiled on Windows
@@ -166,12 +168,21 @@ and `top.spin`.
 | `con_int_fold_e25/top.errout.EXPECT` | `top.spin(6:10) : error : Divide by zero` | `  long 7 / 0` | `/` |
 | `div_zero/top.v.errout.EXPECT` | `top.spin(2:9) : error : Divide by zero` | `  a = 1 / 0` | `/` |
 | `con_int_fold_e40/top.errout.EXPECT` | `top.spin(6:40) : error : Expression is too complex` | `  long` then forty `!` then `5` | `!` |
+| `info_overflow/top.errout.EXPECT` | `top.spin(821:11) : error : PUB/CON list overflow` | `  k0819 = 819` | `819` |
+| `sym_256_ok/top.v.errout.EXPECT` | `top.spin(2:3) : error : Symbol exceeds 30 characters` | the line of the 256-character name | its first 31 characters |
 
 `numbers_lists_e24/top.loud.v.exit.EXPECT` holds `1`. Each run is the first error of its file: `con_float_fold_e28`
 stops at line 6, the first `round` out of range, as Parallax's compiler does; `con_int_fold_e25` at line 6, the first
 division by zero; `con_int_fold_e40` at line 6, the thirty-third `!` of a run of forty that starts at column 8, so
 column 40, before line 7's run of thirty-six `-` is reached. The failed runs write no image, so no image file is
 expected.
+
+`info_overflow` has the constants `k0000` to `k1000`, each a name of five characters and five bytes of the list, ten in
+all, from line 2. The list holds 0x2000 bytes: 819 constants take 8,190 and leave 2, so the 820th, `k0819`, on line 821, is the one
+that does not fit. The error blames the constant's value as OpenSpin blames the same overflow in
+`../EXCEPT-tests/util_pubcon_value`, where the item is the value `127`; here it is `819`, at column 11. The run writes no
+image. `sym_256_ok` is `top.spin listing quiet`: the 256-character name on line 2 starts at column 3, and the error
+blames it as far as its 31st character.
 
 ### `numbers_lists/top.loud.v.{stdout,exit}.EXPECT`
 
@@ -195,11 +206,12 @@ The exit holds `1`. The failed run writes no image, so the binary golden has an 
 ### `stack_negative/top.errout.EXPECT`
 
 The run is `top.spin quiet`. The case sets `_STACK` negative. OpenSpin takes it as a size, and reports the runtime
-memory limit exceeded by a count of longs that wrapped. The corrected run refuses it, with a text of PNut-Fusion's own,
-in the form OpenSpin gives the other errors of `_STACK` and `_FREE`, which blame no bytes: line 1, column 1, and `N/A`
-for the line and the item, as `../EXCEPT-tests/stack_too_big` shows for `_STACK and _FREE must sum to under 8k`:
+memory limit exceeded by a count of longs that wrapped. The corrected run compares the sum of `_STACK` and `_FREE`
+unsigned, so a negative sum is over the limit, and refuses it with the limit's text, in the form OpenSpin gives the
+other errors of `_STACK` and `_FREE`, which blame no bytes: line 1, column 1, and `N/A` for the line and the item, as
+`../EXCEPT-tests/stack_too_big` shows:
 
-    top.spin(1:1) : error : _STACK and _FREE must not be negative
+    top.spin(1:1) : error : _STACK and _FREE must sum to under 8k
     Line:
     N/A
     Offending Item: N/A

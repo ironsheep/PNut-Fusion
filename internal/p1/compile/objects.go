@@ -34,8 +34,8 @@ const (
 	// whose words keep 16 bits, cannot hold.
 	OffsetLimit = 0x10000
 	// pubConLimit is the most bytes the list of an object's PUB methods and
-	// constants may take (OpenSpin d1991aa PropellerCompiler.h:51).
-	pubConLimit = 0x8000
+	// constants may take. OpenSpin's list holds 0x8000.
+	pubConLimit = 0x2000
 )
 
 // CompileCon reads the object's CON blocks once, defining each constant as it

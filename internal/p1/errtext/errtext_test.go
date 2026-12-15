@@ -81,14 +81,14 @@ var texts = []struct {
 	{IntegerInFloat, "Integer not allowed in floating-point expression"},
 	{Internal, "Internal"},
 	{IntegerOperatorInFloat, "Integer operator not allowed in floating-point expression"},
-	{TooManyCases, "Limit of 256 cases exceeded"},
+	{TooManyCases, "Limit of 64 cases exceeded"},
 	{TooManyNestedBlocks, "Limit of 8 nested blocks exceeded"},
 	{TooManyObjects, "Limit of 32 unique objects exceeded"},
 	{TooManyDatFiles, "Limit of 32 unique DAT files exceeded"},
 	{TooManyPrecompileFiles, "Limit of 32 unique PRECOMPILE files exceeded"},
 	{TooManyArchiveFiles, "Limit of 32 unique ARCHIVE files exceeded"},
 	{ListTooLarge, "List is too large"},
-	{TooManyDatSymbols, "Limit of 1,048,576 DAT symbols exceeded"},
+	{TooManyDatSymbols, "Limit of 1024 DAT symbols exceeded"},
 	{TooManyElseIfs, "Limit of 16 ELSEIFs exceeded"},
 	{TooManyLocals, "Limit of 8192 local variables exceeded"},
 	{TooManyParameters, "Limit of 15 parameters exceeded"},
@@ -112,7 +112,7 @@ var texts = []struct {
 	{ClockSymbolNotInteger, "Symbols _CLKMODE, _CLKFREQ, _XINFREQ can only be used as integer constants"},
 	{StringCharRange, "String characters must range from 1 to 255"},
 	{DebugSymbolNotInteger, "Symbol _DEBUG can only be used as an integer constant"},
-	{SymbolTooLong, "Symbol exceeds 256 characters"},
+	{SymbolTooLong, "Symbol exceeds 30 characters"},
 	{SymbolDefined, "Symbol is already defined"},
 	{StringNotAllowed, "STRING not allowed here"},
 	{SizeOverrideLarger, "Size override must be larger"},
@@ -146,14 +146,13 @@ func TestTexts(t *testing.T) {
 	}
 }
 
-// The texts PNut-Fusion adds: a negative stack, and an object over a limit
-// other than the default one, which the text names.
+// The texts PNut-Fusion adds: an object over a limit other than the default
+// one, which the text names.
 func TestOwnTexts(t *testing.T) {
 	for _, tc := range []struct {
 		got  Error
 		want string
 	}{
-		{StackFreeNegative, "_STACK and _FREE must not be negative"},
 		{ObjectExceeds(0x20000), "Object exceeds 128k (before distilling)"},
 		{ObjectExceeds(131075), "Object exceeds 131075 bytes (before distilling)"},
 		{ObjectExceeds(262144), "Object exceeds 262144 bytes (before distilling)"},

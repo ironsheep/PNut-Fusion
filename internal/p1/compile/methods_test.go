@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -252,11 +253,6 @@ var laterErrors = map[string]string{
 	"dev_precompile_badname":   "the DEV blocks",
 	"dev_precompile_trailing":  "the DEV blocks",
 	"var_total_overflow":       "the object's link, which adds its children's variables",
-	"pubcon_full_pub_name":     "the object's PUB and CON list",
-	"pubcon_full_pub_params":   "the object's PUB and CON list",
-	"util_pubcon_name":         "the object's PUB and CON list",
-	"util_pubcon_type":         "the object's PUB and CON list",
-	"util_pubcon_value":        "the object's PUB and CON list",
 	"obj_gt64k_control":        "the program's runtime limit",
 	"runtime_limit":            "the program's runtime limit",
 }
@@ -708,6 +704,107 @@ func TestNinthBlockOfEachKind(t *testing.T) {
 				t.Errorf("%s error %s", c.stage, report(f, c.err))
 			}
 		})
+	}
+}
+
+// The open blocks share 256 slots, of which a CASE takes 65, an IF 19, a
+// REPEAT 3 and a LOOKUP 1; the block that makes the slots in use 256 is
+// refused. Three CASEs, three IFs and a REPEAT use 255 and compile; a LOOKUP
+// inside them, the eighth block, makes 256.
+func TestBlockSlotLimit(t *testing.T) {
+	nest := func(blocks []string, inner string) string {
+		var b strings.Builder
+		b.WriteString("PUB main | x\n")
+		depth := 1
+		for _, block := range blocks {
+			b.WriteString(strings.Repeat("  ", depth) + block + "\n")
+			depth++
+			if strings.HasPrefix(block, "case") {
+				b.WriteString(strings.Repeat("  ", depth) + "1:\n")
+				depth++
+			}
+		}
+		b.WriteString(strings.Repeat("  ", depth) + inner + "\n")
+		return b.String()
+	}
+	blocks := []string{"case x", "case x", "case x", "if x", "if x", "if x", "repeat"}
+	mustCompileSpin(t, nest(blocks, "x := 1"), nil)
+
+	for _, tc := range []struct {
+		name   string
+		blocks []string
+		inner  string
+	}{
+		{"255 slots and a LOOKUP", blocks, "x := lookup(x: 1)"},
+		{"four CASEs", []string{"case x", "case x", "case x", "case x"}, "x := 1"},
+	} {
+		f := lexText(nest(tc.blocks, tc.inner))
+		c := compileSpin(f, Options{}, nil)
+		if c.err == nil || c.err.Msg != errtext.BlockNestOverflow {
+			t.Errorf("%s: %s error %v, want %q", tc.name, c.stage, c.err, errtext.BlockNestOverflow)
+		}
+	}
+}
+
+// The list of PUB methods and constants holds 8,192 bytes: each constant takes
+// its name and five, each PUB its name and one. 910 constants of four
+// characters and a PUB of one fill it exactly; one byte more is refused, at the
+// constant or the method that does not fit.
+func TestPubConListLimit(t *testing.T) {
+	object := func(constants int, pub string) string {
+		var b strings.Builder
+		b.WriteString("CON\n")
+		for i := range constants {
+			fmt.Fprintf(&b, "  c%03d = %d\n", i, i)
+		}
+		b.WriteString("PUB " + pub + "\n  return 0\n")
+		return b.String()
+	}
+	// declare reads the constants and declares the methods, the two stages that
+	// fill the list, and returns the first error.
+	declare := func(src string) *token.Error {
+		lines := &linetable.Table{}
+		o := &Object{Text: lexText(src), Symbols: symbols.NewTable(), Image: NewImage(defaultLimit, lines), Doc: 1}
+		if err := o.Image.Reserve(4); err != nil {
+			t.Fatal(err)
+		}
+		if err := o.CompileCon(expr.FirstPass); err != nil {
+			return err
+		}
+		return o.DeclareMethods()
+	}
+	if err := declare(object(910, "m")); err != nil {
+		t.Errorf("a list of 8,192 bytes: %s", err.Msg)
+	}
+	for _, tc := range []struct{ name, src string }{
+		{"911 constants", object(911, "m")},
+		{"a PUB of two characters", object(910, "mm")},
+	} {
+		if err := declare(tc.src); err == nil || err.Msg != errtext.PubConListOverflow {
+			t.Errorf("%s: error %v, want %q", tc.name, err, errtext.PubConListOverflow)
+		}
+	}
+}
+
+// A CASE has 64 case lines at most besides OTHER; the 65th is refused, blaming
+// its value.
+func TestCaseCountLimit(t *testing.T) {
+	cases := func(n int) string {
+		var b strings.Builder
+		b.WriteString("PUB main | x\n  case x\n")
+		for i := range n {
+			fmt.Fprintf(&b, "    %d: x := 1\n", i)
+		}
+		return b.String()
+	}
+	mustCompileSpin(t, cases(64), nil)
+	f := lexText(cases(65))
+	c := compileSpin(f, Options{}, nil)
+	if c.err == nil || c.err.Msg != errtext.TooManyCases {
+		t.Fatalf("%s error %v, want %q", c.stage, c.err, errtext.TooManyCases)
+	}
+	if got := string(f.Src[c.err.Start:c.err.End]); got != "64" || c.err.Pos.Line != 67 {
+		t.Errorf("blames %q at line %d, want 64 at line 67", got, c.err.Pos.Line)
 	}
 }
 

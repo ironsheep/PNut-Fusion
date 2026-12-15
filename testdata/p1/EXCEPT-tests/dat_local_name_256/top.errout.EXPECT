@@ -1,0 +1,4 @@
+top.spin(5:2) : error : Symbol exceeds 30 characters
+Line:
+:abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdef long 1
+Offending Item: abcdefghijabcdefghijabcdefghija

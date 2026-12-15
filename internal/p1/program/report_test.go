@@ -2,6 +2,7 @@ package program
 
 import (
 	"bytes"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -91,12 +92,14 @@ func TestListingTooLarge(t *testing.T) {
 // expression, and a second child, at its own.
 func TestListingOverflowCarriesIntoTheNextObject(t *testing.T) {
 	if testing.Short() {
-		t.Skip("a child of 6,700 declarations of 256 characters")
+		t.Skip("a child of 26,000 declarations of 30 characters")
 	}
-	var child bytes.Buffer
-	if err := p1gen.Generate(&child, p1corpus.Generated{Generator: "var-list", Args: []string{"6700"}}); err != nil {
-		t.Fatal(err)
+	var child strings.Builder
+	child.WriteString("VAR\n")
+	for i := range 26_000 {
+		fmt.Fprintf(&child, "  byte V%05d%s\n", i, strings.Repeat("A", 24))
 	}
+	child.WriteString("\nPUB main\n  return 0\n")
 	dir := writeFiles(t, map[string]string{
 		"child.spin":  child.String(),
 		"child2.spin": "DAT\n  long 1 + 2\nPUB x\n  return 1\n",

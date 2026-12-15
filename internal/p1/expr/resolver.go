@@ -25,17 +25,15 @@ import (
 )
 
 // maxValues is the most values an expression holds at once, while the
-// operands of its operators are read. An eleventh is an error.
-const maxValues = 10
+// operands of its operators are read. A seventeenth is an error.
+const maxValues = 16
 
 // maxOperators is the most operators an expression holds at once, each waiting
 // for its operand to be read: a unary operator, and a binary one once its left
 // operand is read. Parentheses and the arguments of FLOAT, ROUND and TRUNC add
-// to the operators of the expression around them. The thirty-third is an error.
-// OpenSpin keeps them in an array of 32 (OpenSpin d1991aa
-// PropellerCompilerInternal.h:80, ExpressionResolver.cpp:135, 197) and writes
-// past its end for more, where Parallax's compiler refuses the expression; the
-// limit is that array's size.
+// to the operators of the expression around them. The thirty-third is refused
+// as too complex, so a long run of unary operators that Parallax's compiler
+// refuses is refused here too.
 const maxOperators = 32
 
 // mode is the kind of the expression being resolved.
@@ -118,8 +116,8 @@ type Resolver struct {
 	mustResolve bool
 	operand     *Operand
 	undefined   bool
-	stack       [16]int32 // values, of which at most maxValues are in use
-	depth       int       // values in use
+	stack       [maxValues]int32
+	depth       int // values in use
 	pending     []symbols.Operator
 	term        int32 // the constant just read
 	// tooComplex is set when an operator found maxOperators waiting. The
@@ -572,6 +570,10 @@ func (r *Resolver) local() bool {
 	r.at.start = start
 	if length == 0 {
 		r.err = errtext.ExpectedLocalSymbol
+		return false
+	}
+	if length > symbols.MaxLocalName {
+		r.err = errtext.SymbolTooLong
 		return false
 	}
 	if e, found := r.syms.Find(symbols.LocalLabel(r.tok.Name, r.operand.LocalCounter)); found {

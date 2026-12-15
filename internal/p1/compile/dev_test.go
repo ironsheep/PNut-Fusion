@@ -72,7 +72,7 @@ func TestDevBlocksFileLimit(t *testing.T) {
 }
 
 // The list of PUB methods and constants takes a name and five bytes for each
-// constant and a name and one for each PUB, and holds 0x8000 bytes.
+// constant and a name and one for each PUB, and holds 0x2000 bytes.
 func TestListRoom(t *testing.T) {
 	o := &Object{}
 	if !o.listRoom(pubConLimit) || o.listRoom(1) {

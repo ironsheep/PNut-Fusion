@@ -237,6 +237,9 @@ func (p *datPass) localLabel(tok token.Token) (token.Token, bool, *token.Error) 
 	if !isName(name) {
 		return tok, false, p.fail(errtext.ExpectedLocalSymbol)
 	}
+	if len(name.Name) > symbols.MaxLocalName {
+		return tok, false, p.fail(errtext.SymbolTooLong)
+	}
 	label := symbols.LocalLabel(name.Name, p.scope)
 	name.Entry = symbols.Entry{Name: label}
 	if e, ok := p.syms.Find(label); ok {
@@ -246,8 +249,7 @@ func (p *datPass) localLabel(tok token.Token) (token.Token, bool, *token.Error) 
 }
 
 // nextScope opens the scope of local labels of a label that is not local. A
-// pass has 32^4 scopes, the first before any label (OpenSpin d1991aa
-// Utilities.cpp:588-615).
+// pass has 32^2 = 1024 scopes, the first before any label.
 func (p *datPass) nextScope() *token.Error {
 	scope, ok := nextScope(p.scope)
 	if !ok {
@@ -257,10 +259,11 @@ func (p *datPass) nextScope() *token.Error {
 	return nil
 }
 
-// nextScope returns the scope after scope, counting each byte's digit from 0
-// to 31 and carrying into the next, and false when all four carry out.
+// nextScope returns the scope after scope, counting each of its two digits,
+// the low bytes, from 0 to 31 and carrying into the next, and false when both
+// carry out.
 func nextScope(scope uint32) (uint32, bool) {
-	for shift := 0; shift < 32; shift += 8 {
+	for shift := 0; shift < 16; shift += 8 {
 		digit := (scope>>shift + 1) & 0x1F
 		scope = scope&^(0xFF<<shift) | digit<<shift
 		if digit != 0 {
