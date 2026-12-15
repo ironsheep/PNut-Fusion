@@ -54,12 +54,12 @@ go.work.sum
 
 # Editor/IDE
 # .idea/
-# .vscode/
 
 # macOS
 .DS_Store
 
-# VSCode
+# VSCode: the editor's settings folder and its local-history extension's folder
+.vscode/
 .history/
 
 CLAUDE.md
