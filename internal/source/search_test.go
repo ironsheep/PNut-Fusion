@@ -322,6 +322,77 @@ func TestLocateFindsAFileTheListingDoesNotShow(t *testing.T) {
 	}
 }
 
+// An -I folder written in another case is found, and the file in it is named
+// by the folder as written and opened by the folder as the disk spells it.
+func TestLocateFindsAFolderSpeltInAnotherCase(t *testing.T) {
+	for _, s := range foldSearches {
+		t.Run(s.name, func(t *testing.T) {
+			dir := caseSensitiveDir(t)
+			makeFiles(t, dir, "lib/Deep/tv"+s.ext)
+			written := rawJoin(dir, "LIB/deep")
+			roots := source.Roots{Order: s.roots(dir).Order, Includes: []string{written}}
+			got, err := source.Locate(s.kind, roots, "TV"+s.ext, source.Tree{})
+			want := source.Found{Spec: s.join(written, "TV"+s.ext), Path: s.join(rawJoin(dir, "lib/Deep"), "tv"+s.ext)}
+			if err != nil || got != want {
+				t.Errorf("Locate(TV%s) in -I %s = %+v, %v; want %+v", s.ext, written, got, err, want)
+			}
+		})
+	}
+}
+
+// The folder of the compile's file, written in another case, is found for an
+// object and a data file.
+func TestLocateFindsTheCompileFolderSpeltInAnotherCase(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "proj/tv.spin2", "proj/tv.bin")
+	written := rawJoin(dir, "PROJ")
+	for _, k := range []struct {
+		kind source.Kind
+		name string
+	}{{source.Object, "tv.spin2"}, {source.Data, "tv.bin"}} {
+		got, err := source.Locate(k.kind, source.Roots{Folder: written}, k.name, source.Tree{})
+		want := source.Found{Spec: pnutJoin(written, k.name), Path: filepath.Join(dir, "proj", k.name)}
+		if err != nil || got != want {
+			t.Errorf("Locate(%s) = %+v, %v; want %+v", k.name, got, err, want)
+		}
+	}
+}
+
+// An include inside a file that was found through a folder written in another
+// case is searched for beside the file as the disk spells that folder.
+func TestLocateSearchesBesideAnIncluderInAFolderSpeltInAnotherCase(t *testing.T) {
+	dir := caseSensitiveDir(t)
+	makeFiles(t, dir, "inc_nested/mid.spin2", "inc_nested/sub/leaf.spin2")
+	written := filepath.Join(dir, "INC_NESTED")
+	roots := source.Roots{Folder: written, OnDisk: filepath.Join(dir, "inc_nested")}
+	got, err := source.Locate(source.Include, roots, "sub/leaf.spin2", source.Tree{})
+	want := source.Found{Spec: filepath.Join(written, "sub/leaf.spin2"), Path: filepath.Join(dir, "inc_nested/sub/leaf.spin2")}
+	if err != nil || got != want {
+		t.Errorf("Locate(sub/leaf.spin2) = %+v, %v; want %+v", got, err, want)
+	}
+}
+
+// A folder that two spellings answer to, neither exact, ends the search with
+// the ambiguity, naming the folder and the spellings.
+func TestLocateRefusesToChooseAmongFolders(t *testing.T) {
+	for _, s := range foldSearches {
+		t.Run(s.name, func(t *testing.T) {
+			dir := caseSensitiveDir(t)
+			makeFiles(t, dir, "Lib/tv"+s.ext, "lIB/tv"+s.ext)
+			written := rawJoin(dir, "LIB")
+			roots := source.Roots{Order: s.roots(dir).Order, Includes: []string{written}}
+			_, err := source.Locate(s.kind, roots, "tv"+s.ext, source.Tree{})
+			amb, ok := errors.AsType[*source.AmbiguousError](err)
+			if !ok {
+				t.Fatalf("Locate in -I %s = %v; want an *AmbiguousError", written, err)
+			}
+			if want := []string{"Lib", "lIB"}; !slices.Equal(amb.Matches, want) || amb.Name != written {
+				t.Errorf("the error names %q for %q; want %q for %q", amb.Matches, amb.Name, want, written)
+			}
+		})
+	}
+}
+
 func isAmbiguous(err error) bool {
 	_, ok := errors.AsType[*source.AmbiguousError](err)
 	return ok

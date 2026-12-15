@@ -224,6 +224,18 @@ func (p *pass) note(text string, idx int) source.Line {
 	return source.Line{Text: "' " + text, Num: idx + 1, File: p.d.ID}
 }
 
+// folderOnDisk is the folder of the file being preprocessed as the file system
+// spells it, which is the folder of the path it was opened by. It is the folder
+// as written when that names the same folder, so a file found in a folder
+// spelt exactly keeps the name it has always had.
+func (p *pass) folderOnDisk() string {
+	disk := jsstr.Dir(p.d.Path)
+	if disk == p.r.env.Tree.Resolve(p.d.Dir) {
+		return p.d.Dir
+	}
+	return disk
+}
+
 // include handles #include "file". On a line that is in effect, the file is
 // searched for in the -I folders and then the folder of the including file,
 // preprocessed, and its lines put in after the directive. An include is text
@@ -247,7 +259,7 @@ func (p *pass) include(ls *lineState, idx int) error {
 		return nil
 	}
 	env := &p.r.env
-	roots := source.Roots{Folder: p.d.Dir, Beside: p.d.Path, Includes: p.incDirs}
+	roots := source.Roots{Folder: p.d.Dir, OnDisk: p.folderOnDisk(), Beside: p.d.Path, Includes: p.incDirs}
 	located, err := source.LocateAs(source.Include, roots, name, env.Tree)
 	found := located.Found
 	p.replace = commentOut(line)

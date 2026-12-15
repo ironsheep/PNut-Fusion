@@ -1,6 +1,7 @@
 package source
 
 import (
+	"cmp"
 	"errors"
 	"slices"
 	"strings"
@@ -56,11 +57,22 @@ type Roots struct {
 	// Recorder of the search's Tree to say which file a name was searched beside.
 	// It is empty when Folder is the folder of the top source, or there is none.
 	Beside string
+	// OnDisk is Folder as the file system spells it, when the caller knows it,
+	// as it does for the folder of a file that was itself found. Empty, the
+	// search finds the spelling.
+	OnDisk string
 }
 
 // Place is one folder a search looks in.
 type Place struct {
+	// Dir is the folder as the program wrote it. It makes the Spec of a file
+	// found in the place.
 	Dir string
+	// Disk is the folder as the file system spells it, which makes the Path of
+	// a file found in the place, the folder its name is looked for under, and
+	// the test of MustExist. Empty, it is found by looking for each element of
+	// Dir in the folder above it, as a name is looked for.
+	Disk string
 	// MustExist says the folder is looked in only if it exists; a place
 	// that need not exist is looked in by the name it gives alone.
 	MustExist bool
@@ -97,11 +109,11 @@ func (r Roots) Places(kind Kind) []Place {
 			places = append(places, Place{Dir: dir, MustExist: true})
 		}
 		if r.Folder != "" {
-			places = append(places, Place{Dir: r.Folder, MustExist: true})
+			places = append(places, Place{Dir: r.Folder, Disk: r.OnDisk, MustExist: true})
 		}
 		return places
 	}
-	places := []Place{{Dir: r.Folder}, {Dir: r.Library}}
+	places := []Place{{Dir: r.Folder, Disk: r.OnDisk}, {Dir: r.Library}}
 	for _, dir := range r.Includes {
 		if !jsstr.IsAbs(dir) {
 			dir = jsstr.Join(r.Folder, dir)
@@ -134,6 +146,34 @@ func (p Place) join(o Order, name string) string {
 		return p.Dir + "/" + name
 	}
 	return jsstr.Join(p.Dir, name)
+}
+
+// onDisk returns the folder of the place as the file system spells it: Disk
+// when it is given, else Dir with each of its elements looked for in the folder
+// above it, an exact spelling first, as a name is. A folder that does not
+// exist is returned as written, for the caller to skip or to look in by name.
+// Two or more spellings of an element that differ only in case, and none
+// exact, are an *AmbiguousError naming the folder.
+func (p Place) onDisk(files Files) (string, error) {
+	if p.Disk != "" || p.Dir == "" {
+		return cmp.Or(p.Disk, p.Dir), nil
+	}
+	spelt, err := matchCaseAsWritten("", p.Dir, files)
+	switch {
+	case errors.Is(err, ErrNotFound):
+		return p.Dir, nil
+	case err != nil:
+		return "", named(err, p.Dir)
+	}
+	return spelt, nil
+}
+
+// FolderOnDisk returns the folder dir as files spells it: each element looked
+// for in the folder above it, an exact spelling first, then the one spelling
+// that differs only in letter case. A folder that is not there comes back as
+// written; two spellings and none exact are an *AmbiguousError.
+func FolderOnDisk(dir string, files Files) (string, error) {
+	return Place{Dir: dir}.onDisk(files)
 }
 
 // base is the folder the elements of a name are looked for under, for
@@ -229,15 +269,23 @@ func LocateAs(kind Kind, roots Roots, name string, files Files) (Located, error)
 		return Located{}, ErrNotFound
 	}
 	for _, place := range roots.Places(kind) {
-		if place.MustExist && !files.Exists(place.Dir) {
+		disk := place
+		if !place.AsGiven {
+			dir, err := place.onDisk(files)
+			if err != nil {
+				return Located{}, err
+			}
+			disk.Dir = dir
+		}
+		if place.MustExist && !files.Exists(disk.Dir) {
 			continue
 		}
 		var spelt string
 		var err error
 		if roots.Order == OpenSpin {
-			spelt, err = matchCaseAsWritten(place.base(roots.Order), name, files)
+			spelt, err = matchCaseAsWritten(disk.base(roots.Order), name, files)
 		} else {
-			spelt, err = matchCase(place.base(roots.Order), name, files)
+			spelt, err = matchCase(disk.base(roots.Order), name, files)
 		}
 		if errors.Is(err, ErrNotFound) {
 			continue
@@ -245,7 +293,7 @@ func LocateAs(kind Kind, roots Roots, name string, files Files) (Located, error)
 		if err != nil {
 			return Located{}, err
 		}
-		if path := place.join(roots.Order, spelt); files.Exists(path) {
+		if path := disk.join(roots.Order, spelt); files.Exists(path) {
 			found := Located{Found: Found{Spec: place.join(roots.Order, name), Path: path}, Rel: spelt}
 			if t, ok := files.(Tree); ok {
 				t.found(kind, roots, found)

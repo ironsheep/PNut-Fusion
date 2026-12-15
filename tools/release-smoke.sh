@@ -14,7 +14,7 @@
 #   p1-golden      a P1 program compiles to its golden image
 #   include        an #include of a file in a subfolder compiles to the golden
 #                  image, spelt as committed and spelt with the platform's
-#                  separator and the file name in another letter case
+#                  separator and the folder and file name in another letter case
 #   error          a P2 syntax error exits 1 and reports the golden's message
 #   cache          two compiles with the object cache: the first stores the
 #                  child, the second is served from the cache, and both images
@@ -124,7 +124,9 @@ elif image p1-golden "$d" top.binary "$p1data/CON-tests/free_only/top.binary.GOL
 fi
 
 # include: the committed nested include, then the same source naming its first
-# include with the platform's separator and the file in capitals.
+# include with the platform's separator and the folder and file in capitals;
+# the include inside that file is then searched in the folder as the disk
+# spells it.
 d="$work/inc"
 mkdir -p "$d"
 cp -R "$p2data/INCLUDE-tests/inc_nested.spin2" "$p2data/INCLUDE-tests/inc_nested" "$d/"
@@ -133,7 +135,7 @@ sep='/'
 case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*) sep='\\' ;;
 esac
-sed "s|#include \"inc_nested/mid\"|#include \"inc_nested${sep}MID\"|" "$d/inc_nested.spin2" >"$d/inc_case.spin2"
+sed "s|#include \"inc_nested/mid\"|#include \"INC_NESTED${sep}MID\"|" "$d/inc_nested.spin2" >"$d/inc_case.spin2"
 if cmp -s "$d/inc_nested.spin2" "$d/inc_case.spin2"; then
   fail include "the include line of inc_nested.spin2 is not the one this check rewrites"
 else
@@ -147,7 +149,7 @@ else
       ok=0
     fi
   done
-  [ $ok -eq 1 ] && pass include "inc_nested.bin equals its golden, as committed and as inc_nested${sep}MID"
+  [ $ok -eq 1 ] && pass include "inc_nested.bin equals its golden, as committed and as INC_NESTED${sep}MID"
 fi
 
 # error: the message and the exit status.

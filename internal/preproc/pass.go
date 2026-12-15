@@ -120,14 +120,21 @@ func (p *pass) predefine() {
 // relative to the file's own folder. The file's own folder is not added,
 // since it is searched anyway.
 func (p *pass) addIncludeDir(dir string) {
+	tree := p.r.env.Tree
+	// exists is Exists for a folder written in any letter case. A folder with
+	// two spellings is kept, for the search to report.
+	exists := func(dir string) bool {
+		disk, err := source.FolderOnDisk(dir, tree)
+		return err != nil || tree.Exists(disk)
+	}
 	found := dir
-	if !jsstr.IsAbs(dir) && !p.r.env.Tree.Exists(dir) {
+	if !jsstr.IsAbs(dir) && !exists(dir) {
 		found = jsstr.Join(p.d.Dir, dir)
 	}
 	if strings.HasSuffix(p.d.Dir, dir) {
 		return
 	}
-	if p.r.env.Tree.Exists(found) {
+	if exists(found) {
 		p.incDirs = append(p.incDirs, found)
 	}
 }

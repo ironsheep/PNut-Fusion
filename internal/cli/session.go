@@ -350,12 +350,20 @@ func (s *session) verboseIf(cond bool, msg string) {
 }
 
 // includeFolders returns the -I folders, each made absolute against the
-// working directory, leaving out any that is not an existing folder.
+// working directory, leaving out any that is not an existing folder. A folder
+// written in another letter case than the disk's is an existing folder, and
+// stays as written; the search finds how the disk spells it.
 func (s *session) includeFolders() []string {
 	var folders []string
+	tree := source.Tree{Root: s.workDir}
 	for _, dir := range s.opts.Include {
 		abs := s.resolve(dir)
-		if info, err := os.Stat(abs); err == nil && info.IsDir() {
+		disk, err := source.FolderOnDisk(abs, tree)
+		if err != nil {
+			folders = append(folders, abs)
+			continue
+		}
+		if info, err := os.Stat(disk); err == nil && info.IsDir() {
 			folders = append(folders, abs)
 		}
 	}
