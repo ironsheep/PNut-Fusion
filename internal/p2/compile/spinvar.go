@@ -531,8 +531,13 @@ func (o *object) compileVarAt(v *varRef) error {
 		if err != nil {
 			return err
 		}
-		if v.typ == spin2.TypeVarStruct && (st.flags != structBWL || st.indexMode > 1) {
-			o.noteStruct(v, st)
+		if st.flags != structBWL || st.indexMode > 1 {
+			switch v.typ {
+			case spin2.TypeVarStruct:
+				o.noteStruct(v, st)
+			case spin2.TypeDatStruct:
+				o.noteDatStruct(v, st)
+			}
 		}
 		if st.flags != structBWL {
 			if v.op == opAssign {
@@ -653,8 +658,11 @@ func (o *object) compileVarAt(v *varRef) error {
 		if err != nil {
 			return err
 		}
-		if v.typ == spin2.TypeVarByte {
+		switch v.typ {
+		case spin2.TypeVarByte:
 			o.noteVar(v, idx, ok)
+		case spin2.TypeDatByte:
+			o.noteDatLabel(v, idx, ok)
 		}
 		if ok {
 			o.emit(access)
@@ -664,8 +672,11 @@ func (o *object) compileVarAt(v *varRef) error {
 			o.emitRfvar(v.addr)
 		}
 	} else {
-		if v.typ == spin2.TypeVarByte {
+		switch v.typ {
+		case spin2.TypeVarByte:
 			o.noteVar(v, 0, true)
+		case spin2.TypeDatByte:
+			o.noteDatLabel(v, 0, true)
 		}
 		o.emit(access)
 		o.emitRfvar(v.addr)
@@ -730,29 +741,83 @@ func (o *object) noteStruct(v *varRef, st structSetup) {
 	o.rec.access(a, o.varPos(v))
 }
 
-// sizedBase is the variable of a BYTE, WORD or LONG[@var] access whose base
-// is @ and a variable of the object's own alone, and the constant index
-// after the base, if any.
+// noteDatLabel records an access to a label of the object's DAT blocks, v,
+// set up with a constant index idx when known: its name alone, its reach,
+// from the setup's size and any bitfield, or its address taken.
+func (o *object) noteDatLabel(v *varRef, idx uint32, known bool) {
+	if o.rec == nil {
+		return
+	}
+	a := varAccess{name: v.name, addr: v.addr}
+	switch {
+	case v.op == opAssign && (v.assign == spin2.BcGetAddr || v.assign == spin2.BcGetField):
+		a.kind = accessAddress
+	case !known || v.bitfield && !v.bitfieldConst && !v.bitfieldStruct:
+		a.kind = accessRunTime
+	case !v.index && !v.sizeOverride && !v.bitfield && !v.structBWL:
+		o.rec.label(v.name, v.next-1, o.varPos(v), false, labelUse{kind: useNamed})
+		return
+	default:
+		a.kind = accessData
+		a.start = int64(int32(v.addr + idx<<v.size))
+		a.length = v.reach(1 << v.size)
+		a.reason = dce.ConstantIndex
+		if v.sizeOverride {
+			a.reason = dce.SizeOverride
+		}
+	}
+	o.rec.labelAccess(a, v.next-1, o.varPos(v))
+}
+
+// noteDatStruct records an access to a structure the object's DAT blocks
+// declare, v, whose path st set up: the structure, a member structure, or a
+// member whose index is known only at run time.
+func (o *object) noteDatStruct(v *varRef, st structSetup) {
+	if o.rec == nil {
+		return
+	}
+	a := varAccess{name: v.name, addr: v.addr & 0xFFFFF}
+	switch {
+	case st.live > 0:
+		a.kind = accessRunTime
+	case v.op == opAssign && !v.whole:
+		a.kind = accessAddress
+	default:
+		a.kind = accessData
+		a.start, a.length, a.reason = int64(st.reach), int64(st.size), dce.ConstantIndex
+	}
+	o.rec.labelAccess(a, v.next-1, o.varPos(v))
+}
+
+// sizedBase is the variable or DAT label of a BYTE, WORD or LONG[@name]
+// access whose base is @ and a variable or label of the object's own alone,
+// and the constant index after the base, if any.
 type sizedBase struct {
 	name   string
 	offset uint32
 	idx    uint32
 	known  bool
+	// label is set for a DAT label.
+	label bool
 }
 
-// addressBase reads the base that follows, [@var], without compiling it,
-// when the compile records; its name is "" for any other base.
+// addressBase reads the base that follows, [@var] or [@label], without
+// compiling it, when the compile records; its name is "" for any other base.
 func (o *object) addressBase() sizedBase {
 	toks, n := o.cur.toks, o.cur.mark()
 	if o.rec == nil || n+3 >= len(toks) || toks[n].Type != spin2.TypeLeftb || toks[n+1].Type != spin2.TypeAt ||
 		toks[n+2].Type != spin2.TypeUndefined || toks[n+3].Type != spin2.TypeRightb {
 		return sizedBase{}
 	}
-	sym, ok := o.lookupIn(toks[n+2].Name, symbols.Own)
-	if !ok || sym.Type < spin2.TypeVarByte || sym.Type > spin2.TypeVarStruct {
-		return sizedBase{}
+	name := toks[n+2].Name
+	sym, ok := o.lookupIn(name, symbols.Own)
+	switch {
+	case ok && sym.Type >= spin2.TypeVarByte && sym.Type <= spin2.TypeVarStruct:
+		return sizedBase{name: name, offset: sym.Value & 0xFFFFF, known: true}
+	case ok && sym.Type >= spin2.TypeDatByte && sym.Type <= spin2.TypeDatStruct && o.isDatLabel(name):
+		return sizedBase{name: name, offset: sym.Value & 0xFFFFF, known: true, label: true}
 	}
-	return sizedBase{name: toks[n+2].Name, offset: sym.Value & 0xFFFFF, known: true}
+	return sizedBase{}
 }
 
 // peekIndex reads the [index] that follows as compileIndexCheckCon does, and
@@ -780,6 +845,10 @@ func (o *object) noteBase(v *varRef, b sizedBase) {
 	case b.known && (!v.bitfield || v.bitfieldConst):
 		a.start = int64(int32(b.offset + b.idx<<v.size))
 		a.length = v.reach(1 << v.size)
+	}
+	if b.label {
+		o.rec.labelAccess(a, -1, o.varPos(v))
+		return
 	}
 	o.rec.access(a, o.varPos(v))
 }

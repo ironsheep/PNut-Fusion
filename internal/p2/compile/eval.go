@@ -371,6 +371,7 @@ func (e *evaluator) spin2Constant() (bool, uint32, error) {
 		case spin2.TypeDatByte, spin2.TypeDatWord, spin2.TypeDatLong, spin2.TypeDatLongRes:
 			// A DAT symbol is a register when its cog address is one.
 			if addr := r.Bits() >> 20; addr < 0x400 {
+				e.noteLabel(r, cur.mark()-1, false)
 				return true, addr, nil
 			}
 		}
@@ -518,6 +519,7 @@ func (e *evaluator) symbolConstant() (bool, uint32, error) {
 			return false, 0, err
 		}
 		v := t.Bits()
+		hub := true
 		switch {
 		case !e.mode.operand():
 			// Outside an instruction, the symbol's hub offset.
@@ -529,7 +531,9 @@ func (e *evaluator) symbolConstant() (bool, uint32, error) {
 			}
 		default:
 			v >>= 20 // a cog label as an operand: its cog address
+			hub = false
 		}
+		e.noteLabel(*t, cur.mark()-1, hub)
 		return true, v & 0xFFFFF, nil
 	}
 	return false, 0, nil
@@ -560,6 +564,7 @@ func (e *evaluator) address() (bool, uint32, error) {
 		return false, 0, err
 	}
 	if e.datSymbol(&e.o.cur.cur) || t.Type == spin2.TypeHubLong {
+		e.noteLabel(e.o.cur.cur, e.o.cur.mark()-1, true)
 		return true, e.o.cur.cur.Bits() & 0xFFFFF, nil
 	}
 	undefined, err := e.undefined()
@@ -570,6 +575,16 @@ func (e *evaluator) address() (bool, uint32, error) {
 		return false, 0, errtext.ExpectedDatSymbol
 	}
 	return true, 0, nil
+}
+
+// noteLabel records t, read as the token at index tok, when it is a label of
+// the object's DAT blocks: a term of a PASM2 operand or datum, or of a
+// method's expression. hub is set when the term is the label's hub address
+// or offset, and clear when it is its cog address.
+func (e *evaluator) noteLabel(t token.Token, tok int, hub bool) {
+	if o := e.o; o.rec != nil && o.isDatLabel(t.Name) {
+		o.rec.labelTerm(t.Name, tok, t.Pos, o.dat != nil, hub)
+	}
 }
 
 // datSymbol reports whether t is a DAT symbol. In an operand a reserved

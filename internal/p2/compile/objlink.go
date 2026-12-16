@@ -235,6 +235,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if err := o.compileDat(); err != nil {
 			return nil, 0, err
 		}
+		o.rec.readsDone()
 		if err := o.collapseDebug(u.top); err != nil {
 			return nil, 0, o.atEOF(err)
 		}
@@ -302,6 +303,7 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [
 	if err := o.compileMethods(); err != nil {
 		return nil, 0, o.cur.at(err)
 	}
+	o.rec.readsDone()
 	if err := o.linkChildren(children, sites, lines); err != nil {
 		return nil, 0, err
 	}

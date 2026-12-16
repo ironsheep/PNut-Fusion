@@ -6,6 +6,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
 // results is how many results a call compiled as a term must give.
@@ -291,6 +292,9 @@ func (o *object) compileFlex(f symbols.Flexcode) error {
 	if err := c.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
 		return err
 	}
+	if o.rec != nil {
+		o.rec.launch(launchEntry(c.toks, c.mark(), f))
+	}
 	if params := int(info.Params); params > 0 {
 		if info.PinField {
 			if err := o.compilePinFieldParams(params); err != nil {
@@ -308,6 +312,56 @@ func (o *object) compileFlex(f symbols.Flexcode) error {
 	}
 	o.emit(info.ByteCode)
 	return nil
+}
+
+// launchEntry is the token index of the label whose @ is the cog launch's
+// entry in a call of the built-in method f, whose parameters start at token
+// first: @label alone as COGINIT's code address, or as the hub address of
+// REGLOAD or REGEXEC. It is -1 for any other call or parameter.
+func launchEntry(toks []token.Token, first int, f symbols.Flexcode) int {
+	n := -1
+	switch f {
+	case symbols.FcCoginit, symbols.FcCoginitPush:
+		n = 1
+	case symbols.FcRegload, symbols.FcRegexec:
+		n = 0
+	}
+	if n < 0 {
+		return -1
+	}
+	depth, param, start := 0, 0, first
+	for i := first; i < len(toks); i++ {
+		switch t := toks[i]; t.Type {
+		case spin2.TypeLeft, spin2.TypeLeftb:
+			depth++
+			continue
+		case spin2.TypeRight, spin2.TypeRightb:
+			if depth > 0 {
+				depth--
+				continue
+			}
+		case spin2.TypeComma:
+			if depth > 0 || t.MidString {
+				continue
+			}
+		case spin2.TypeEnd, spin2.TypeEndFile:
+			return -1
+		default:
+			continue
+		}
+		// The end of a parameter.
+		if param == n {
+			if i-start == 2 && toks[start].Type == spin2.TypeAt && toks[start+1].Type == spin2.TypeUndefined {
+				return start + 1
+			}
+			return -1
+		}
+		if toks[i].Type != spin2.TypeComma {
+			return -1
+		}
+		param, start = param+1, i+1
+	}
+	return -1
 }
 
 // compilePinFieldParams compiles the parameters of a built-in method whose

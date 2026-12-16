@@ -96,6 +96,7 @@ type asmLine struct {
 	effects uint32 // the effects the instruction takes: WC in bit 1, WZ in bit 0
 	skip    bool   // the instruction is not written: a DEBUG in a build with no DEBUG
 	brk     int    // the record number a BRK instruction holds, 0 for none
+	launch  bool   // COGINIT, whose S is the address the cog starts at
 }
 
 func (a *asmLine) cur() *cursor { return a.o.cur }
@@ -110,6 +111,14 @@ func (a *asmLine) place() isa.Place {
 
 // value reads an operand's value, resolved or not by the pass.
 func (a *asmLine) value() (value, error) { return a.o.getValue(exprOperandInt, a.d.resolve) }
+
+// valueAs reads an operand's value as value does, for code that does what
+// form says with the address.
+func (a *asmLine) valueAs(form operandForm) (value, error) {
+	a.o.rec.setForm(form)
+	defer a.o.rec.setForm(formPlain)
+	return a.value()
+}
 
 // reg reads a cog register operand.
 func (a *asmLine) reg() (uint32, error) {
@@ -208,7 +217,7 @@ func (a *asmLine) sourceRelative() error {
 	}
 	a.img = a.img.With(isa.ImmS)
 	long := c.accept(spin2.TypePound)
-	v, err := a.value()
+	v, err := a.valueAs(formBranch)
 	if err != nil {
 		return err
 	}
@@ -307,7 +316,7 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 	if !ok {
 		return errtext.ExpectedAsmInstruction
 	}
-	a := &asmLine{o: o, d: d, img: isa.New(cond, info), effects: uint32(info.CZ)}
+	a := &asmLine{o: o, d: d, img: isa.New(cond, info), effects: uint32(info.CZ), launch: info == symbols.AcCoginit.Info()}
 	if err := a.operands(info.Operand); err != nil {
 		return err
 	}
@@ -394,6 +403,10 @@ func (a *asmLine) operands(class spin2.Operand) error {
 		}
 		if err := a.comma(); err != nil {
 			return err
+		}
+		if a.launch {
+			a.o.rec.setForm(formLaunch)
+			defer a.o.rec.setForm(formPlain)
 		}
 		return a.sourceImmediate()
 	case spin2.OperandLsj:
@@ -559,7 +572,7 @@ func (a *asmLine) rep() error {
 		return a.sourceImmediate()
 	}
 	a.img = a.img.With(isa.ImmD)
-	end, err := a.value()
+	end, err := a.valueAs(formBranch)
 	if err != nil {
 		return err
 	}
@@ -599,7 +612,7 @@ func (a *asmLine) jump(register func() isa.Image) error {
 // backslash may force it absolute.
 func (a *asmLine) address() (addr uint32, relative bool, err error) {
 	absolute := a.cur().accept(spin2.TypeBack)
-	v, err := a.value()
+	v, err := a.valueAs(formBranch)
 	if err != nil {
 		return 0, false, err
 	}

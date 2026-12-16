@@ -298,7 +298,7 @@ func (o *object) structIndex(memberSize uint32, liveCount int, offset uint32) (f
 }
 
 // getStructAndSize reads a structure name, or a structure variable, and
-// returns its size.
+// returns its size. A structure of the DAT blocks is named by its label.
 func (o *object) getStructAndSize() (uint32, error) {
 	c := o.cur
 	if _, err := o.getObj(); err != nil {
@@ -317,6 +317,9 @@ func (o *object) getStructAndSize() (uint32, error) {
 		v, err := o.getStructVariable()
 		if err != nil {
 			return 0, err
+		}
+		if v.typ == spin2.TypeDatStruct {
+			o.rec.label(v.name, v.next-1, o.varPos(v), false, labelUse{kind: useNamed})
 		}
 		size = v.structSize
 	}

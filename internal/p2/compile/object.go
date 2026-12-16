@@ -185,11 +185,25 @@ func (o *object) dollar() (uint32, error) {
 
 // lookup returns the symbol name stands for in the object's main table,
 // else among the current method's names, else among the current inline
-// block's labels. A VAR variable a method names is a use of it.
+// block's labels. A VAR variable a method names is a use of it, and a DAT
+// label's name read is a read a use of the label classes.
 func (o *object) lookup(name string) (symbol, bool) {
 	sym, ok := o.lookupIn(name, symbols.Own)
-	if ok && o.rec != nil && isVarSymbol(sym.Type) {
-		o.rec.variableNamed(name, o.cur.toks[o.cur.mark()-1].Pos)
+	if ok && o.rec != nil {
+		tok := o.cur.mark() - 1
+		switch {
+		case isVarSymbol(sym.Type):
+			o.rec.variableNamed(name, o.cur.toks[tok].Pos)
+		case isDatStorage(sym.Type):
+			o.rec.nameRead(name, tok, o.cur.toks[tok].Pos)
+		}
 	}
 	return sym, ok
+}
+
+// isDatLabel reports whether name is a label of the object's DAT blocks, and
+// not of an inline block.
+func (o *object) isDatLabel(name string) bool {
+	sym, ok := o.main.Lookup(name, symbols.Own)
+	return ok && isDatStorage(sym.Value.Type)
 }

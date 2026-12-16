@@ -20,9 +20,11 @@ func (o *object) compileDat() error {
 		d := o.datPass(pass, at)
 		o.image.setOffset(at.imageOffset)
 		o.cur.reset(0)
+		o.rec.datBegin(pass)
 		if err := o.datBlocks(d); err != nil {
 			return o.cur.at(err)
 		}
+		o.rec.datEnd(o.image.offset())
 		o.asmLocal = d.asmLocal
 	}
 	o.dat = nil
@@ -35,8 +37,12 @@ func (o *object) datBlocks(d *datAssembler) error {
 	c := o.cur
 	for {
 		if !d.inline {
-			if _, err := o.nextBlock(spin2.BlockDat); err != nil {
+			more, err := o.nextBlock(spin2.BlockDat)
+			if err != nil {
 				return err
+			}
+			if more {
+				o.rec.datStatement(c.cur.Pos, o.image.offset())
 			}
 		}
 		for {
@@ -44,11 +50,17 @@ func (o *object) datBlocks(d *datAssembler) error {
 			if err != nil {
 				return err
 			}
+			if !stop && !d.inline {
+				o.rec.datLine(c.cur.Pos)
+			}
 			// A block that ends with a DITTO block still open is read on, so
 			// that the error lands on the next block's designator.
 			if stop || c.peek() == spin2.TypeBlock && (!d.inDitto || d.inline) {
 				break
 			}
+		}
+		if !d.inline {
+			o.rec.datBlockEnd()
 		}
 		if c.peek() != spin2.TypeBlock {
 			return nil
@@ -120,6 +132,9 @@ func (o *object) datStatement(d *datAssembler) (done bool, err error) {
 	if storage && d.pass == 0 {
 		return false, errtext.DatSymbolDefined
 	}
+	if storage {
+		o.rec.defined(c.mark() - 1)
+	}
 	d.label = ""
 	if hasSymbol {
 		d.label = c.cur.Name
@@ -145,6 +160,9 @@ func (o *object) datStatement(d *datAssembler) (done bool, err error) {
 	case err != nil:
 		return false, err
 	case isInstruction:
+		if !d.inline {
+			o.rec.datCode()
+		}
 		o.advanceToCogLong(d)
 		d.wordSize = sizeLong
 		if err := o.enterDatSymbol(d); err != nil {
@@ -247,6 +265,7 @@ func (o *object) recordSymbol(d *datAssembler, name string, sym symbol) {
 		return
 	}
 	o.main.Add(name, symbols.Own, sym)
+	o.rec.datLabel(name)
 }
 
 // enterDatSymbol defines the label the line starts with, if it has one, as
@@ -323,10 +342,15 @@ func (o *object) directive(d *datAssembler) error {
 		err = o.res(d)
 	case spin2.DirOrgf:
 		err = o.orgf(d)
-	case spin2.DirOrg:
-		err = o.org(d)
-	case spin2.DirOrgh:
-		err = o.orgh(d)
+	case spin2.DirOrg, spin2.DirOrgh:
+		if !d.inline {
+			o.rec.datOrg(c.cur.Pos, o.image.offset(), dir == spin2.DirOrgh)
+		}
+		if dir == spin2.DirOrg {
+			err = o.org(d)
+		} else {
+			err = o.orgh(d)
+		}
 	case spin2.DirAlignw, spin2.DirAlignl:
 		if d.inline {
 			return errtext.AlignInInline

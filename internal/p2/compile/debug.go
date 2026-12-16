@@ -71,8 +71,11 @@ func (o *object) debugWillEmit() (bool, error) {
 	return o.debug.mask&(1<<bit.v) != 0, nil
 }
 
-// skipToEnd reads to the end of the line, which it leaves unread.
+// skipToEnd reads to the end of the line, which it leaves unread. The line
+// compiles to nothing.
 func (o *object) skipToEnd() {
+	o.rec.skip(true)
+	defer o.rec.skip(false)
 	for t := o.cur.peek(); t != spin2.TypeEnd && t != spin2.TypeEndFile; t = o.cur.peek() {
 		o.cur.get()
 	}
