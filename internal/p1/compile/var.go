@@ -116,21 +116,27 @@ func (o *Object) varLine(r *reader, size int32) *token.Error {
 				return err
 			}
 		}
-		part := &o.Vars.Long
-		switch size {
-		case symbols.SizeByte:
-			part = &o.Vars.Byte
-		case symbols.SizeWord:
-			part = &o.Vars.Word
+		drop, uerr := o.dropsVariable(tok.Name)
+		if uerr != nil {
+			return r.failUsed(uerr)
 		}
-		at := *part
-		*part += count << size
-		if at+count<<size > varLimit {
-			return r.fail(errtext.TooMuchVariableSpace)
+		if !drop {
+			part := &o.Vars.Long
+			switch size {
+			case symbols.SizeByte:
+				part = &o.Vars.Byte
+			case symbols.SizeWord:
+				part = &o.Vars.Word
+			}
+			at := *part
+			*part += count << size
+			if at+count<<size > varLimit {
+				return r.fail(errtext.TooMuchVariableSpace)
+			}
+			o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
+			o.Names.Vars = append(o.Names.Vars, VarDecl{Name: tok.Name, Size: size, Count: count, Offset: int(at)})
+			o.Record.variable(tok.Pos.Line)
 		}
-		o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
-		o.Names.Vars = append(o.Names.Vars, VarDecl{Name: tok.Name, Size: size, Count: count, Offset: int(at)})
-		o.Record.variable(tok.Pos.Line)
 		more, err := r.commaOrEnd()
 		if err != nil || !more {
 			return err

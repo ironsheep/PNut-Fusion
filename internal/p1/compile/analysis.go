@@ -481,8 +481,8 @@ type datRegion struct {
 
 // datLayout is the object's DAT blocks as one pass of the assembler
 // partitions them into regions: a region starts at each DAT statement, and
-// at each ORG and ORGX line, but for one before which the region of its DAT
-// statement holds no byte, whose region then begins with it.
+// at each ORG and ORGX line, but for the one that opens its DAT statement,
+// whose region then begins with it.
 type datLayout struct {
 	regions []datRegion
 	// labels is the region of each DAT label, by its name as the symbols
@@ -492,6 +492,9 @@ type datLayout struct {
 	// active is set while a pass is under way, and final on the last pass,
 	// whose code is recorded.
 	active, final bool
+	// cursor numbers the regions as the compile that applies the analysis
+	// does.
+	cursor regionCursor
 }
 
 // current is the region being assembled.
@@ -539,6 +542,7 @@ func (r *Recorder) datBegin(final bool) {
 	}
 	r.dat.active, r.dat.final = true, final
 	r.dat.regions = r.dat.regions[:0]
+	r.dat.cursor.begin()
 }
 
 // datStatement starts a region at the DAT statement whose designator is on
@@ -548,11 +552,12 @@ func (r *Recorder) datStatement(n, offset int) {
 		return
 	}
 	r.dat.start(datRegion{n: n, end: n, start: int64(offset), stop: int64(offset)})
+	r.dat.cursor.statement()
 }
 
 // datOrg notes an ORG line, or with orgx an ORGX line, on line n, at image
-// offset, before it is assembled: it starts a region, but where the region
-// of its DAT statement holds no byte yet the region begins with it instead.
+// offset, before it is assembled: it starts a region, but the line that opens
+// a DAT statement begins the statement's region instead.
 func (r *Recorder) datOrg(n, offset int, orgx bool) {
 	if r == nil || !r.dat.active || len(r.dat.regions) == 0 {
 		return
@@ -561,8 +566,8 @@ func (r *Recorder) datOrg(n, offset int, orgx bool) {
 	if orgx {
 		begins = startOrgx
 	}
-	if g := r.dat.current(); g.start == int64(offset) {
-		g.begins = begins
+	if !r.dat.cursor.org() {
+		r.dat.current().begins = begins
 		return
 	}
 	r.dat.start(datRegion{n: n, end: n, start: int64(offset), stop: int64(offset), begins: begins})
@@ -573,6 +578,7 @@ func (r *Recorder) datLine(n int) {
 	if r == nil || !r.dat.active || len(r.dat.regions) == 0 {
 		return
 	}
+	r.dat.cursor.line()
 	if g := r.dat.current(); n > g.end {
 		g.end = n
 	}

@@ -84,7 +84,11 @@ func (o *Object) DeclareMethods() *token.Error {
 			if o.Record != nil {
 				o.Record.declareMethod(m.Key(), o.Text.Tokens[decl].Pos.Line, o.blockEnd(decl))
 			}
-			if o.keeps(m.Key()) {
+			drop, uerr := o.dropsMethod(m.Key())
+			if uerr != nil {
+				return r.failUsed(uerr)
+			}
+			if o.keeps(m.Key()) && !drop {
 				// The index is the long the entry takes in the image, after
 				// the object's first; without a table every method has the
 				// first entry's.

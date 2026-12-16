@@ -3,6 +3,7 @@ package compile
 import (
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
@@ -150,7 +151,8 @@ func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 		return err
 	}
 	index := slices.Index(o.ObjFiles, file)
-	if index < 0 {
+	added := index < 0
+	if added {
 		if len(o.ObjFiles) == objFileLimit {
 			return r.fail(errtext.TooManyObjects)
 		}
@@ -158,10 +160,17 @@ func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 		o.objFileAt = append(o.objFileAt, span{r.start, r.end})
 		index = len(o.ObjFiles) - 1
 	}
-	if in, dropped := o.drops(file); dropped {
-		// The file named last leaves the list, as OpenSpin takes it back.
-		o.ObjFiles = o.ObjFiles[:len(o.ObjFiles)-1]
-		o.objFileAt = o.objFileAt[:len(o.objFileAt)-1]
+	in, dropped, uerr := o.dropsChild(name, file)
+	if uerr != nil {
+		return r.failUsed(uerr)
+	}
+	if dropped {
+		// The file named last leaves the list, as OpenSpin takes it back; a
+		// file another line names stays.
+		if added {
+			o.ObjFiles = o.ObjFiles[:len(o.ObjFiles)-1]
+			o.objFileAt = o.objFileAt[:len(o.objFileAt)-1]
+		}
 		o.Symbols.Add(name, symbols.Obj, int32(droppedFile|len(o.dropped))<<8, 0)
 		o.dropped = append(o.dropped, in)
 		o.DroppedFiles = append(o.DroppedFiles, file)
@@ -189,6 +198,29 @@ func (o *Object) drops(file string) (objfile.Interface, bool) {
 		return nil, false
 	}
 	return o.Drop(file)
+}
+
+// dropsChild reports whether the object takes the child the OBJ line of the
+// symbol name declares, of file, as its interface only, and that interface. A
+// used set decides each line; Drop decides each file.
+func (o *Object) dropsChild(name, file string) (objfile.Interface, bool, error) {
+	if o.Used == nil {
+		in, dropped := o.drops(file)
+		return in, dropped, nil
+	}
+	dropped, err := o.dropsInstance(name)
+	if err != nil || !dropped {
+		return nil, false, err
+	}
+	var in objfile.Interface
+	ok := false
+	if o.Interface != nil {
+		in, ok = o.Interface(file)
+	}
+	if !ok {
+		return nil, false, fmt.Errorf("no interface for the dropped object %s", file)
+	}
+	return in, true, nil
 }
 
 // AdoptChildren reads the files of the object's children, in the order of

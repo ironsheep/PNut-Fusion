@@ -83,6 +83,15 @@ type Object struct {
 	// interface: the child is then not compiled, and its OBJ symbol names its
 	// constants alone. Nil drops no child.
 	Drop func(file string) (objfile.Interface, bool)
+	// Used, when set, is the used set the object compiles to: only the methods
+	// and variables it keeps are declared, a DAT region it removes emits
+	// nothing and defines no label, and an OBJ line it removes takes its child
+	// as the interface Interface gives. A method Keep does not keep is removed
+	// too. Nil keeps everything.
+	Used *Kept
+	// Interface returns the interface of the child of the file an OBJ line
+	// names, as written, for a line Used removes.
+	Interface func(file string) (objfile.Interface, bool)
 	// Record, when set, is given what the object declares and what its code
 	// names, for dead-code removal (Analysis.Object); nil records nothing.
 	// Recording changes no byte of what the object compiles to.
@@ -152,6 +161,8 @@ type Object struct {
 	// children are the files of the children AdoptChildren read, in the order
 	// of ObjFiles.
 	children []objfile.File
+	// regions numbers the DAT regions the compile of a used set applies.
+	regions regionCursor
 }
 
 // MethodSet is a set of an object's methods, by name in upper case, as

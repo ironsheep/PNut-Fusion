@@ -154,6 +154,20 @@ type Config struct {
 	// PUB. A compile with an Analysis uses no cache, and makes the same bytes
 	// as one without.
 	Analysis *compile.Analysis
+	// Used, when set, is the used set the compile applies, as the analysis of a
+	// compile of the same program, made with Analysis, decided it (*dce.Result
+	// is one): only the methods and variables it keeps are compiled, a DAT
+	// region it removes emits nothing and defines no label, and an OBJ line it
+	// removes takes its child as its interface only, which Interface gives. The
+	// two compiles must read the same objects, so they are given the same
+	// settings but for Analysis and Used. A compile with a used set uses no
+	// cache, and Keep and Drop, which remove by method and by file, may be set
+	// besides. It is not given together with Analysis.
+	Used compile.UsedSet
+	// Interface returns, for the file an OBJ line names, as written, the
+	// interface of the object it names, as the compile that analysed made it,
+	// for an OBJ line Used removes.
+	Interface func(file string) (objfile.Interface, bool)
 }
 
 // CacheOptions are what a compile is given to use the object cache.
@@ -171,7 +185,8 @@ type CacheOptions struct {
 // caches reports whether the compile uses the object cache.
 func (cfg *Config) caches() bool {
 	return cfg.Cache != nil && !cfg.DatOnly && cfg.Continue == nil && cfg.OpensBefore == 0 &&
-		!cfg.SkipSizeCheck && cfg.Keep == nil && cfg.Drop == nil && cfg.Analysis == nil
+		!cfg.SkipSizeCheck && cfg.Keep == nil && cfg.Drop == nil && cfg.Analysis == nil &&
+		cfg.Used == nil
 }
 
 // Object is a compiled object: what a parent links of it, and what the

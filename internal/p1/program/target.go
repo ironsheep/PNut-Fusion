@@ -410,9 +410,15 @@ func (u *unit) begin(src *loaded) error {
 	if t.cfg.Drop != nil {
 		o.Drop = func(file string) (objfile.Interface, bool) { return t.cfg.Drop(src.key, file) }
 	}
-	if a := t.cfg.Analysis; a != nil {
+	if t.cfg.Analysis != nil || t.cfg.Used != nil {
 		u.key = dce.Key(cache.Key(t.keyInputs(src)))
+	}
+	if a := t.cfg.Analysis; a != nil {
 		o.Record = a.Object(u.key, u.depth == 0, src.placeOf)
+	}
+	if t.cfg.Used != nil {
+		o.Used = compile.NewKept(t.cfg.Used, u.key)
+		o.Interface = t.cfg.Interface
 	}
 	// The object's first long, which LinkChildren fills; an image holds at
 	// least 128 KiB, so it has room for it.

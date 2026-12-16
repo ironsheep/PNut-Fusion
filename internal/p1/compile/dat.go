@@ -37,6 +37,7 @@ func (o *Object) CompileDat() *token.Error {
 			p.label = o.Record.labelTerm
 		}
 		o.Record.datBegin(final)
+		o.regions.begin()
 		if err := p.blocks(); err != nil {
 			return err
 		}
@@ -104,16 +105,29 @@ func (p *datPass) blocks() *token.Error {
 			return err
 		}
 		p.o.Record.datStatement(p.f.Tokens[p.cur.Mark()-1].Pos.Line, p.o.Image.Len())
+		p.o.regions.statement()
+		// A statement whose every line a used set removes is no statement of
+		// the program that is left: it leaves no record of its block.
+		var read, skipped, assembled bool
 		for {
 			tok, err := p.next()
 			switch {
 			case err != nil:
 				return err
 			case tok.EOF:
+				p.noteBlock(read, skipped, assembled, false)
 				return nil
 			}
-			p.read = true
+			read = true
 			if tok.Type == symbols.End {
+				continue
+			}
+			drop, err := p.skipsLine(tok)
+			if err != nil {
+				return err
+			}
+			if drop {
+				skipped = true
 				continue
 			}
 			blockEnd, err := p.line(tok)
@@ -121,11 +135,54 @@ func (p *datPass) blocks() *token.Error {
 				return err
 			}
 			if blockEnd {
-				p.blockEnds++
+				p.noteBlock(read, skipped, assembled, true)
 				break
 			}
+			assembled = true
+			p.o.regions.line()
 		}
 	}
+}
+
+// noteBlock counts what a DAT statement read: that it read an element, and,
+// when a block designator ended it (ended), that it was a block. A statement
+// with a line a used set removed, and no line left, counts for nothing.
+func (p *datPass) noteBlock(read, skipped, assembled, ended bool) {
+	if skipped && !assembled {
+		return
+	}
+	p.read = p.read || read
+	if ended {
+		p.blockEnds++
+	}
+}
+
+// skipsLine reports whether the line that starts with tok is in a region a used
+// set removes, and reads it past if it is: a removed region emits nothing and
+// defines no label. The line's region is found as the analysis numbered it.
+func (p *datPass) skipsLine(tok token.Token) (bool, *token.Error) {
+	o := p.o
+	if o.Used == nil || tok.Type == symbols.Block {
+		return false, nil
+	}
+	if o.isOrgLine(p.cur.Mark() - 1) {
+		o.regions.org()
+	}
+	drop, uerr := o.dropsRegion(o.regions.ordinal())
+	if uerr != nil {
+		return false, p.failUsed(uerr)
+	}
+	if !drop {
+		return false, nil
+	}
+	for {
+		t, err := p.cur.Next()
+		if err != nil || t.EOF || t.Type == symbols.End {
+			break
+		}
+	}
+	o.regions.line()
+	return true, nil
 }
 
 // nextBlock reads on to the next DAT designator, which must start its line,
