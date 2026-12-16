@@ -112,6 +112,7 @@ in brackets in the manifest's neutral terms: `quiet` (`-q`), `unused` (`-u`), `l
 | 52 | a float below the smallest normal float rounds to nearest | NEW | | |
 | 53 | a filename character is judged by its low byte, and DEL is accepted | NEW | | |
 | 54 | `><` past 32 reads copies of the sign | NEW | | |
+| 55 | an object with children is loaded again after them: its messages are told twice and its files opened twice | NEW | | |
 
 The 39 `no-golden` markers of the corpus use entries 4, 6, 7, 9, 18, 19, 20, 24, 25, 27, 28, 29,
 33, 35, 39 and 40: 2, 1, 1, 1, 5, 3, 3, 3, 2, 2, 1, 10, 1, 1, 2 and 1 of them, in that order. All are in the focused
@@ -1797,6 +1798,39 @@ G, `CON-tests/EXPECT-PROVENANCE.md`).
 `TestReverse` holds the three values above.
 **Difference for users.** OpenSpin fills a bit reverse past 32 bits with copies of a negative value's sign;
 PNut-Fusion fills it with zeros, as Parallax's compiler does.
+
+## 55. An object with children is loaded again after them: its messages are told twice and its files opened twice - NEW
+
+**Defect.** OpenSpin loads and preprocesses an object with children a second time after the children are compiled, and
+takes it through its first pass again (`CompileSpin.cpp:290-313`, "redo first pass on parent object"). Its compiler
+state is one global that the children overwrite, so it starts over (a reading of the source). The second load tells the
+object's preprocessor messages again, and opens the object's file and its `#include`s again, which count again toward
+the 2048 files a run may open (`openspin.cpp:20`, `MAX_FILES`; the opens are recorded at `openspin.cpp:59-103`).
+**Reproduced** on `dist/ref/openspin`, two files: `top.spin` (`' top`, `#define BAR 1`, `#define BAR 2`, `OBJ`,
+`k : "kid"`, `PUB main`, `k.go`) and `kid.spin` (`' kid`, `#define FOO 1`, `#define FOO 2`, `PUB go`). OpenSpin
+prints the redefinition warning of `BAR` at `top.spin:3`, then that of `FOO` at `kid.spin:3`, then that of `BAR` at
+`top.spin:3` again. The same files compiled by PNut-Fusion's `--openspin` give the same three lines and open `top.spin`,
+`kid.spin`, `top.spin`.
+**Control.** `openspin kid.spin`, an object with no children: its warning once.
+**Goldens.** None in the corpus: no committed case has an object with children and a preprocessor message in its own
+file. The `--openspin` runs of the corpus keep OpenSpin's goldens, and the unified runs compare images and errors,
+which this leaves alone.
+**Corrected behaviour.** Each object is loaded once on PNut-Fusion's own command line. Its messages are told once, and
+each file counts once toward the limit of 2048. The defines its children made are still undone when it is done, so a
+sibling sees the object's own defines and not the children's.
+**Authority.** The control: an object whose first load is complete tells its messages once, and a second load of the
+same text under the same defines can only repeat what the first told. Parallax's Propeller Tool has no preprocessor, so
+no Parallax compiler answers.
+**Runs and expected files.** None. Measured over the whole P1 corpus: no run's expected output changes on the unified
+command line, so no run carries `corrects=55`. `--openspin` keeps the second load, so its messages, its open count and
+its `-f` list (which prints each file once, as OpenSpin's does) are OpenSpin's.
+**PNut-Fusion's behaviour, as built.** `internal/p1/program` (`Adopt`) keeps the object's first pass unless
+`Config.ReloadParents` is set, which `--openspin` sets; it restores the state the object's own load ended in, which
+holds its defines and not its children's. The unit tests `TestParentLoadedOnce` and `TestChildDefinesDoNotLeak`
+(`internal/p1/program`) and `TestP1ParentLoadedOnce` (`internal/cli`) hold the two files above on both command lines.
+**Difference for users.** With an object that declares children, OpenSpin prints that object's preprocessor messages
+twice and counts its files twice toward the open limit; PNut-Fusion prints each once and counts each once, except under
+`--openspin`.
 
 ---
 

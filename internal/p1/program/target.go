@@ -59,6 +59,9 @@ type loaded struct {
 	key Key
 	// in is the preprocessor's state the load began from.
 	in preproc.State
+	// out is the state the load ended in: the defines of the file and its
+	// #includes added to in.
+	out preproc.State
 	// doc is the ID of the document of the file, for a compile that records
 	// line tables; the documents of the files its preprocess read follow it,
 	// in the order of files.
@@ -264,6 +267,7 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 			t.addPreprocessed(res)
 		}
 	}
+	l.out = t.state
 	l.text = token.Lex(name, text)
 	l.key = newKey(l.text.Src, in, t.cfg.DatOnly)
 	if t.trail != nil {
@@ -437,24 +441,34 @@ func (u *unit) Children() []decl {
 
 // Adopt takes the compiled children. OpenSpin loads and preprocesses an
 // object with children again after them, and runs its first pass again
-// (OpenSpin d1991aa CompileSpin.cpp:290-313). The second load starts from the
-// defines in force before the first, so the defines the children made are
-// undone, and its text is the first load's. Its file and #includes are
-// opened, and counted, again. The children's files must then fit the buffer
-// OpenSpin links them from.
+// (OpenSpin d1991aa CompileSpin.cpp:290-313), because its compiler state is
+// one the children overwrite. Config.ReloadParents makes the walk do the
+// same: the second load starts from the defines in force before the first, so
+// the defines the children made are undone, and its text is the first load's.
+// Its file and #includes are opened, and counted, again, and its messages are
+// told again.
+//
+// Otherwise the object keeps its first pass, which the children have not
+// touched, and the defines the children made are undone by the state the
+// first load ended in. The children's files must then fit the buffer OpenSpin
+// links them from.
 func (u *unit) Adopt(children []*Object) error {
 	if len(children) == 0 {
 		return nil
 	}
 	t := u.t
-	t.state = u.src.in
-	src, err := t.load(u.src.name, u.src.kind)
-	if err != nil {
-		return err
-	}
-	src.path = u.src.path
-	if err := u.begin(src); err != nil {
-		return err
+	if t.cfg.ReloadParents {
+		t.state = u.src.in
+		src, err := t.load(u.src.name, u.src.kind)
+		if err != nil {
+			return err
+		}
+		src.path = u.src.path
+		if err := u.begin(src); err != nil {
+			return err
+		}
+	} else {
+		t.state = u.src.out
 	}
 	total := 0
 	for _, c := range children {

@@ -191,6 +191,8 @@ func writeProgram(t *testing.T, files map[string]string) program.Config {
 		Preprocess: preproc.OpenSpin(false),
 		Defines:    preproc.Defs{}.WithBuiltins(),
 		EepromSize: program.DefaultEepromSize,
+
+		ReloadParents: true,
 	}
 }
 

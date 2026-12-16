@@ -297,6 +297,30 @@ func TestP1ErrorInAnInclude(t *testing.T) {
 	}
 }
 
+// A P1 object with children is loaded once on the unified command line, so
+// its preprocessor warning is told once; under --openspin it is loaded again
+// after its children, as OpenSpin does, and the warning is told twice, though
+// -f lists each file once. The child's warning is told once either way
+// (ledger entry 55).
+func TestP1ParentLoadedOnce(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin": "' top\n#define BAR 1\n#define BAR 2\nOBJ\n  k : \"kid\"\nPUB main\n  k.go\n",
+		"kid.spin": "' kid\n#define FOO 1\n#define FOO 2\nPUB go\n",
+	})
+	const parent, child = "top.spin:3: warning: redefining `BAR'", "kid.spin:3: warning: redefining `FOO'"
+	r := testkit.Run(dir, "-q", "top.spin")
+	if n, m := strings.Count(r.Stderr, parent), strings.Count(r.Stderr, child); r.Code != 0 || n != 1 || m != 1 {
+		t.Errorf("unified: exit %d, the parent's warning %d times and the child's %d; want 1 and 1\n%s", r.Code, n, m, output(r))
+	}
+	r = testkit.Run(dir, "--openspin", "-f", "top.spin")
+	if n, m := strings.Count(r.Stderr, parent), strings.Count(r.Stderr, child); r.Code != 0 || n != 2 || m != 1 {
+		t.Errorf("--openspin: exit %d, the parent's warning %d times and the child's %d; want 2 and 1\n%s", r.Code, n, m, output(r))
+	}
+	if want := "top.spin\nkid.spin\n"; r.Stdout != want {
+		t.Errorf("--openspin -f: stdout %q, want %q", r.Stdout, want)
+	}
+}
+
 // A source named by a path of any length compiles, and its documentation's
 // title, the path up to ".spin", is printed whole: OpenSpin copies the name
 // into buffers of 256 bytes, which a longer path overruns (ledger entry 37).

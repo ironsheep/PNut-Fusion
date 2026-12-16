@@ -288,7 +288,7 @@ func TestLayoutOfAProgramOf2048Files(t *testing.T) {
 		m["top.spin"] = top + "PUB main\n"
 		return m
 	}
-	res, err := compileIn(writeFiles(t, files(false)), "top.spin", Config{})
+	res, err := compileIn(writeFiles(t, files(false)), "top.spin", Config{ReloadParents: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -310,7 +310,7 @@ func TestLayoutOfAProgramOf2048Files(t *testing.T) {
 		t.Errorf("%d declarations", l.Declarations)
 	}
 
-	res, err = compileIn(writeFiles(t, files(true)), "top.spin", Config{})
+	res, err = compileIn(writeFiles(t, files(true)), "top.spin", Config{ReloadParents: true})
 	if !errors.Is(err, source.ErrTooManyFiles) {
 		t.Fatalf("one open more: %v", err)
 	}

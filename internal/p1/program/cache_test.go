@@ -343,6 +343,7 @@ func TestCacheKeyOfEachInput(t *testing.T) {
 		{"the alternate rules", Config{Preprocess: preproc.Options{Alternate: true}}},
 		{"another memory size", Config{EepromSize: 65536}},
 		{"no preprocessor", Config{NoPreprocess: true}},
+		{"a parent loaded again after its children", Config{ReloadParents: true}},
 	} {
 		s := reopen(t, store.Dir())
 		compileCached(dir, "top.spin", c.cfg, s)
@@ -396,16 +397,17 @@ func TestCachedFileLimit(t *testing.T) {
 		"kover.spin": includes(source.MaxOpens - 2),
 		"inc.spin":   "' included\n",
 	})
-	if hits := coldAndWarm(t, dir, "ok.spin", Config{}); hits != 1 {
+	cfg := Config{ReloadParents: true}
+	if hits := coldAndWarm(t, dir, "ok.spin", cfg); hits != 1 {
 		t.Errorf("2048 files: %d hits, want 1", hits)
 	}
 	store := openStore(t)
-	ok := compileCached(dir, "ok.spin", Config{}, store)
+	ok := compileCached(dir, "ok.spin", cfg, store)
 	if ok.err != nil || len(ok.res.Opened) != source.MaxOpens {
 		t.Fatalf("2048 files: %v after %d opens", ok.err, len(ok.res.Opened))
 	}
-	coldAndWarm(t, dir, "over.spin", Config{})
-	over := compileCached(dir, "over.spin", Config{}, reopen(t, store.Dir()))
+	coldAndWarm(t, dir, "over.spin", cfg)
+	over := compileCached(dir, "over.spin", cfg, reopen(t, store.Dir()))
 	if !errors.Is(over.err, source.ErrTooManyFiles) || len(over.res.Opened) != source.MaxOpens {
 		t.Errorf("2049 files: %v after %d opens", over.err, len(over.res.Opened))
 	}
@@ -426,13 +428,14 @@ func TestCachedOpensCountTowardTheLimit(t *testing.T) {
 		"kk.spin":   includes(source.MaxOpens - 5),
 		"inc.spin":  "' included\n",
 	})
+	cfg := Config{ReloadParents: true}
 	store := openStore(t)
-	if o := compileCached(dir, "ok.spin", Config{}, store); o.err != nil {
+	if o := compileCached(dir, "ok.spin", cfg, store); o.err != nil {
 		t.Fatal(o.err)
 	}
 	s := reopen(t, store.Dir())
-	cold := compileCached(dir, "more.spin", Config{}, nil)
-	warm := compileCached(dir, "more.spin", Config{}, s)
+	cold := compileCached(dir, "more.spin", cfg, nil)
+	warm := compileCached(dir, "more.spin", cfg, s)
 	sameOutcome(t, warm, cold)
 	if !errors.Is(warm.err, source.ErrTooManyFiles) {
 		t.Errorf("error %v, want too many files", warm.err)

@@ -38,13 +38,12 @@ func TestRecorderSeesEachFileTheCompileReads(t *testing.T) {
 		}
 		got = append(got, read{r.Path, r.Rel, r.Kind})
 	}
-	// An object with children is read again after them, which is told again.
+	// An object with children is read once; with ReloadParents it is read again
+	// after them, which is told again.
 	want := []read{
 		{filepath.Join(dir, "top.spin"), "top.spin", source.Include},
 		{filepath.Join(dir, "defs.spin"), "defs.spin", source.Include},
 		{filepath.Join(dir, "kid.spin"), "kid.spin", source.Object},
-		{filepath.Join(dir, "top.spin"), "top.spin", source.Include},
-		{filepath.Join(dir, "defs.spin"), "defs.spin", source.Include},
 		{filepath.Join(dir, "blob.dat"), "blob.dat", source.Data},
 	}
 	if !slices.Equal(got, want) {

@@ -7,7 +7,6 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
-	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -134,9 +133,12 @@ type cacheMark struct {
 	deepest int
 }
 
-// rulesOf names the preprocessor's rules, for the key.
-func rulesOf(o preproc.Options) string {
-	return fmt.Sprintf("alternate=%t error-stop=%d", o.Alternate, o.ErrorStop)
+// rulesOf names the preprocessor's rules, and whether an object with children
+// is loaded again after them, for the key: the opens and messages an entry
+// replays differ with it.
+func rulesOf(cfg *Config) string {
+	o := cfg.Preprocess
+	return fmt.Sprintf("alternate=%t error-stop=%d reload=%t", o.Alternate, o.ErrorStop, cfg.ReloadParents)
 }
 
 // keyInputs are what decides what the object src compiles to, apart from the
@@ -151,7 +153,7 @@ func (t *target) keyInputs(src *loaded) cache.KeyInputs {
 		Root:         t.cfg.Files.Resolve("."),
 		Includes:     t.cfg.Includes,
 		Defs:         make([]cache.Define, len(defs)),
-		Rules:        rulesOf(t.cfg.Preprocess),
+		Rules:        rulesOf(&t.cfg),
 		NoPreprocess: t.cfg.NoPreprocess,
 		MemorySize:   t.cfg.EepromSize,
 	}

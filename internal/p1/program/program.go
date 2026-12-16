@@ -7,14 +7,16 @@
 // object is loaded and preprocessed, checked against the objects it is
 // declared under for a circular reference, and compiled to the end of its
 // first pass; then each child it names is compiled the same way, depth
-// first, in the order the object first names it; then an object with
-// children is loaded, preprocessed and taken through its first pass again,
-// and only then through its second pass, which links the children's files. A child named by two
+// first, in the order the object first names it; then the object is taken
+// through its second pass, which links the children's files. OpenSpin loads,
+// preprocesses and takes an object with children through its first pass again
+// before its second pass; that is done under Config.ReloadParents, and
+// otherwise the object keeps its first pass. A child named by two
 // parents is compiled for each, but the heap of compiled objects keeps the
 // first compile of each file name, which every parent links. The objects a
 // run opens, the top file, the children, the files their #includes and FILE
-// lines name, and the file of each object with children again, after them,
-// are counted against OpenSpin's limit of 2048.
+// lines name, and, under ReloadParents, the file of each object with
+// children again, after them, are counted against OpenSpin's limit of 2048.
 //
 // An object can be taken as its interface only: its parent names it, and
 // its OBJ symbol gives the constants an interface supplied for it, but it is
@@ -96,6 +98,13 @@ type Config struct {
 	// preprocessor, read as OpenSpin reads a file under its -p
 	// (token.FromFile).
 	NoPreprocess bool
+	// ReloadParents makes an object with children load and preprocess its file
+	// again after them, and run its first pass again, as OpenSpin does: the
+	// preprocessor's messages of the object and its #includes are told twice,
+	// and each of its files is opened, and counted against the most a compile
+	// may open, twice. Without it the object keeps its first load, and every
+	// file is opened once.
+	ReloadParents bool
 	// Reached, when set, is told of each child file as the walk reaches it,
 	// before its depth is checked or its file loaded: its level below the top
 	// object, 1 for the top's own children, and its name as OpenSpin names it
@@ -105,8 +114,9 @@ type Config struct {
 	// Preprocessed, when set, is given each file the walk loads, as the path it
 	// was read from and its text after the preprocessor: the merged text of the
 	// file and its #includes as a source file (preproc.Result.Source), or the
-	// file's own bytes under NoPreprocess. A file loaded twice is given twice, the second
-	// time being the text the compile goes on with.
+	// file's own bytes under NoPreprocess. Under ReloadParents a file loaded
+	// twice is given twice, the second time being the text the compile goes on
+	// with.
 	Preprocessed func(path string, text []byte)
 	// Compiled, when set, is given each object as its compile ends, in the order
 	// the compiles end, children before their parent. A file the walk compiles
@@ -277,8 +287,8 @@ type Lines struct {
 	// Sources are the files the compile read, the objects' and their
 	// #includes', each a document whose lines are the file's own, as read,
 	// numbered from 1. The records' files are their IDs. An object compiled
-	// twice, as one with children is, was read twice: the records name the
-	// documents of the reads its program was compiled from.
+	// twice, as one with children is under ReloadParents, was read twice: the
+	// records name the documents of the reads its program was compiled from.
 	Sources []*source.Document
 }
 

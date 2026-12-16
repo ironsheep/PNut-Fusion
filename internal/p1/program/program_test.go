@@ -99,7 +99,7 @@ func TestOneChildProgram(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	res, err := compileIn(dir, "txxdemo.spin", Config{})
+	res, err := compileIn(dir, "txxdemo.spin", Config{ReloadParents: true})
 	if err != nil {
 		t.Fatal(err)
 	}

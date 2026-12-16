@@ -154,7 +154,7 @@ func TestManifestCheckCorrects(t *testing.T) {
 }
 
 // TestCommittedLedger holds the committed ledger to what the markers rely on:
-// every entry 1-54 is a row, entries 48-54 (the differences from Parallax's
+// every entry 1-55 is a row, entries 48-55 (the differences from Parallax's
 // compiler) may be corrected, the entries that say none name no case, and the
 // entries the corpus's markers use (the 29 and 39 of the preprocessor and
 // encoding legs among them) each name one.
@@ -163,7 +163,7 @@ func TestCommittedLedger(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const last = 54
+	const last = 55
 	for n := 1; n <= last; n++ {
 		if !l.Has(n) {
 			t.Errorf("entry %d is not in the committed ledger", n)

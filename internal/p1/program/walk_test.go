@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
@@ -71,7 +72,7 @@ func TestDiamond(t *testing.T) {
 		"db.spin":      "OBJ\n  c : \"dc\"\nPUB go\n  return c.v + 2\n",
 		"dc.spin":      "VAR\n  long n\nPUB v\n  return n\n",
 	})
-	res, reached, err := compileWatched(dir, "diamond.spin", Config{})
+	res, reached, err := compileWatched(dir, "diamond.spin", Config{ReloadParents: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -97,6 +98,61 @@ func TestDiamond(t *testing.T) {
 		37 00 ec 33 32 00 00 00 0c 00 02 00 08 00 00 00 40 33 32 00`)
 	if !bytes.Equal(res.Image, want) {
 		t.Errorf("image\n got % X\nwant % X", res.Image, want)
+	}
+}
+
+// An object with children keeps its first load: its preprocessor messages are
+// told once and each of its files is opened once. Under ReloadParents, as
+// OpenSpin does, it is loaded again after its children, which tells its
+// messages again and opens its files again; the child's messages are told
+// once either way.
+func TestParentLoadedOnce(t *testing.T) {
+	dir := writeFiles(t, map[string]string{
+		"top.spin": "' top\n#define BAR 1\n#define BAR 2\nOBJ\n  k : \"kid\"\nPUB main\n  k.go\n",
+		"kid.spin": "' kid\n#define FOO 1\n#define FOO 2\nPUB go\n",
+	})
+	for _, tc := range []struct {
+		reload   bool
+		messages []string
+		opened   []string
+	}{
+		{false, []string{"top.spin:3: warning: redefining `BAR'", "kid.spin:3: warning: redefining `FOO'"},
+			[]string{"top.spin", "kid.spin"}},
+		{true, []string{"top.spin:3: warning: redefining `BAR'", "kid.spin:3: warning: redefining `FOO'", "top.spin:3: warning: redefining `BAR'"},
+			[]string{"top.spin", "kid.spin", "top.spin"}},
+	} {
+		res, err := compileIn(dir, "top.spin", Config{Preprocess: preproc.Unified(), ReloadParents: tc.reload})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var messages, opened []string
+		for _, m := range res.Messages {
+			messages = append(messages, m.String())
+		}
+		for _, p := range res.Opened {
+			opened = append(opened, filepath.Base(p))
+		}
+		if !slices.Equal(messages, tc.messages) || !slices.Equal(opened, tc.opened) {
+			t.Errorf("ReloadParents %v: messages %q, opened %q; want %q, %q", tc.reload, messages, opened, tc.messages, tc.opened)
+		}
+	}
+}
+
+// The defines a child makes are undone when its parent is done, and the
+// defines the parent made stay, whether or not the parent is loaded again: the
+// object compiled next, the parent's sibling, sees the parent's define and
+// not the child's.
+func TestChildDefinesDoNotLeak(t *testing.T) {
+	dir := writeFiles(t, map[string]string{
+		"top.spin": "' top\nOBJ\n  a : \"a\"\n  b : \"b\"\nPUB main\n  a.go\n  b.go\n",
+		"a.spin":   "' a\n#define FROMA 1\nOBJ\n  c : \"c\"\nPUB go\n  c.go\n",
+		"c.spin":   "' c\n#define LEAK 1\nPUB go\n",
+		"b.spin":   "' b\n#ifdef LEAK\n#error b sees LEAK\n#endif\n#ifndef FROMA\n#error b lacks FROMA\n#endif\nPUB go\n",
+	})
+	for _, reload := range []bool{false, true} {
+		if _, err := compileIn(dir, "top.spin", Config{Preprocess: preproc.Unified(), ReloadParents: reload}); err != nil {
+			t.Errorf("ReloadParents %v: %v", reload, err)
+		}
 	}
 }
 
