@@ -12,7 +12,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn what the PNut-Fusion preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. Spin2 source (`.spin2`) goes through the preprocessor described up to [Predefined Symbols](#predefined-symbols). It follows PNut-TS 1.55.13 rule for rule; every message and example in those sections was run on both `pnut-fusion` and `pnut-ts` 1.55.13, and where they differ, the page says so. Spin source (`.spin`) goes through the P1 preprocessor, a different dialect (the one OpenSpin users know), which the last section describes.
+On this page you'll learn what the PNut-Fusion preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. Spin2 source (`.spin2`) goes through the preprocessor described up to [Predefined Symbols](#predefined-symbols). It follows PNut-TS 1.55.13 rule for rule; every message and example in those sections was run on both `pnuts` and `pnut-ts` 1.55.13, and where they differ, the page says so. Spin source (`.spin`) goes through the P1 preprocessor, a different dialect (the one OpenSpin users know), which the last section describes.
 
 ## Table of Contents
 
@@ -145,8 +145,8 @@ A `.spin` file is preprocessed by the P1 preprocessor, whose dialect is the one 
 - **`-U`.** Refused on a `.spin` file, with a message that says why:
 
   ```text
-  $ pnut-fusion -q top.spin -U FEATURE
-  pnut-fusion: error: option '-U, --Undefine <symbol...>' is for P2 only: P1 has no #pragma exportdef for it to block
+  $ pnuts -q top.spin -U FEATURE
+  pnuts: error: option '-U, --Undefine <symbol...>' is for P2 only: P1 has no #pragma exportdef for it to block
 
     (See --help for available options)
   ```
@@ -163,9 +163,9 @@ A `.spin` file is preprocessed by the P1 preprocessor, whose dialect is the one 
   the P1 compile prints the message the way OpenSpin prints a preprocessor message, as `file:line: level: text`, and the P2 compile as it prints any error:
 
   ```text
-  $ pnut-fusion -q -D FEATURE top.spin
+  $ pnuts -q -D FEATURE top.spin
   top.spin:2: error: #error:  feature not supported here
-  $ pnut-fusion -q -D FEATURE top.spin2
+  $ pnuts -q -D FEATURE top.spin2
   top.spin2:2:error:feature not supported here
   ```
 

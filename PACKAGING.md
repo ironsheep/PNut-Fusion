@@ -36,13 +36,15 @@ A release is six archives, one for each platform and architecture:
 
 | Archive | Contents | Signed |
 | --- | --- | --- |
-| `pnut-fusion-win-x64-{MMmmpp}.zip`, `pnut-fusion-win-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnut-fusion.exe` and the documents | no |
-| `pnut-fusion-linux-x64-{MMmmpp}.zip`, `pnut-fusion-linux-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnut-fusion` and the documents | no |
-| `pnut-fusion-macos-x64-{MMmmpp}.zip`, `pnut-fusion-macos-arm64-{MMmmpp}.zip` | a DMG holding the `pnut_fusion/` folder | **yes**: signed and notarized |
+| `pnut-fusion-win-x64-{MMmmpp}.zip`, `pnut-fusion-win-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnuts.exe`, its copy `pnut-fusion.exe`, and the documents | no |
+| `pnut-fusion-linux-x64-{MMmmpp}.zip`, `pnut-fusion-linux-arm64-{MMmmpp}.zip` | `pnut_fusion/` folder with `pnuts`, the link `pnut-fusion` to it, and the documents | no |
+| `pnut-fusion-macos-x64-{MMmmpp}.zip`, `pnut-fusion-macos-arm64-{MMmmpp}.zip` | a DMG holding the `pnut_fusion/` folder, with `pnuts` and the link `pnut-fusion` to it | **yes**: signed and notarized |
 
 `{MMmmpp}` is the packed version: 0.1.0 is 000100. The macOS binary and DMG are signed with a Developer ID certificate and the DMG is notarized and stapled, so Gatekeeper accepts it. **The Windows and Linux archives are unsigned.** Each folder holds the executable and README.md, CHANGELOG.md, AUTHORS, CommandLine.md, P1.md, Reports.md, Preprocessor.md, Porting.md, ERRATA.md, THIRD-PARTY-NOTICES.md, copyright and LICENSE.txt. The workflow copies THIRD-PARTY-NOTICES.md into every package, the DMGs included, and fails if a package lacks it: it carries the licence notice of the work the `--doc` document is derived from. A `checksums.txt` of SHA-256 sums goes beside the archives in the release.
 
 The executables are pure Go (CGO off), so all six cross-compile from one Linux runner. There is no runtime to bundle.
+
+The program is **pnuts**, and every package also holds **pnut-fusion**, a second name for it. The program calls itself by the name it was started as, so the second name is the same file and not another build: a copy on Windows, where links are not reliable, and a relative link in the same folder on Linux and macOS. The release hashes cover pnuts alone. The macOS link is made after the binary is signed, since an artifact does not carry one, and the DMG is signed and notarized with it inside.
 
 ## What release.yml does
 
@@ -55,16 +57,17 @@ The workflow runs on a push of a tag matching `v*`. A manual run from the Action
 1. On a tag, runs `tools/coverage-row.sh` for the version, which fails unless [Coverage.md](Coverage.md) has a row whose figures equal the committed coverage report's, and `tools/changelog-section.sh`, which fails unless [CHANGELOG.md](CHANGELOG.md) has a section for the version.
 1. Builds the six executables with `-ldflags="-s -w -X main.version=<tag version>"`.
 1. Runs the linux-x64 executable with `-V` and fails unless its output contains `v<tag version>`.
-1. Copies the executable and the required documents into each package folder. A missing document fails the job, so a release never publishes without its documentation.
-1. On a tag, runs `tools/release-hashes.sh check`, which fails unless the sha256 of each of the two Linux executables equals the one in the message of the annotated tag. Those are the hashes the release gate recorded for the binaries it regressed, so a binary that was not regressed cannot be published. A run that is not from a tag only lists what it built.
-1. Zips the Windows and Linux folders, fails unless each holds `LICENSE.txt` and `THIRD-PARTY-NOTICES.md`, and uploads them. It uploads the two macOS folders for the next job.
+1. Copies the executable and the required documents into each package folder, and makes the second name of the executable: a copy on Windows, a link on Linux. A missing document fails the job, so a release never publishes without its documentation.
+1. On a tag, runs `tools/release-hashes.sh check`, which fails unless the sha256 of each of the two Linux executables (`linux-x64/pnuts` and `linux-arm64/pnuts` of the build folder) equals the one in the message of the annotated tag. Those are the hashes the release gate recorded for the binaries it regressed, so a binary that was not regressed cannot be published. A run that is not from a tag only lists what it built.
+1. Zips the Windows and Linux folders (keeping the Linux link as a link), fails unless each holds `LICENSE.txt`, `THIRD-PARTY-NOTICES.md`, the executable and its second name, and uploads them. It uploads the two macOS folders for the next job.
 
 ### Job 2: macos-sign (macos-latest)
 
 1. Downloads the two macOS folders and restores their executable bits.
 1. Imports the signing certificate from the repository's secrets. **With no certificate configured, the DMGs are built unsigned** and the signing and notarizing steps are skipped.
 1. Signs each executable with the hardened runtime, builds a DMG for each (the folder, an Applications link and a background), signs it, submits it to Apple's notary service, checks the verdict itself (a rejected submission can still exit 0), and staples the ticket.
-1. Opens the DMG, mounts it, and runs `tools/release-smoke.sh` on the binary inside, which checks that the notices are there and that the binary reports its version and compiles a P2 program, a P1 program, an `#include` spelt in another letter case, an error and a cached build to their golden results.
+1. Links `pnut-fusion` to the signed `pnuts` in each folder before the DMGs are built, and checks in the DMG that it is still a link.
+1. Opens the DMG, mounts it, and runs `tools/release-smoke.sh` on the binary inside, which checks that the notices are there, that the link is there, that each of the two names reports its own name and the version, and that the binary compiles a P2 program, a P1 program, an `#include` spelt in another letter case, an error and a cached build to their golden results.
 1. Zips each DMG and uploads it.
 
 ### Job: smoke-windows
@@ -88,7 +91,7 @@ It runs lint, the unit tests, the golden corpora of both chips against the two L
 
 ## Version numbering
 
-One number, four places: the git tag `v<version>`, the `## [v<version>] (<date>)` heading of CHANGELOG.md, the row of Coverage.md, and what `pnut-fusion -V` prints. The release gate and the workflow each check the parts they can reach, so a tag that disagrees with the changelog, or a binary that does not report its tag, fails before anything is published. A local build reports the output of `git describe` instead, and is never compared with the changelog.
+One number, four places: the git tag `v<version>`, the `## [v<version>] (<date>)` heading of CHANGELOG.md, the row of Coverage.md, and what `pnuts -V` prints. The release gate and the workflow each check the parts they can reach, so a tag that disagrees with the changelog, or a binary that does not report its tag, fails before anything is published. A local build reports the output of `git describe` instead, and is never compared with the changelog.
 
 ## How to Contribute
 

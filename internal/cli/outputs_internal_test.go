@@ -151,11 +151,11 @@ func TestOutputsWrittenInOrder(t *testing.T) {
 	if err := s.writeOutputs(names, a); err != nil {
 		t.Fatal(err)
 	}
-	want := "pnut-fusion: Wrote ok.obj (1 bytes)\r\n" +
-		"pnut-fusion: Wrote ok.lst\r\n" +
-		"pnut-fusion: Wrote ok.map\r\n" +
-		"pnut-fusion: Wrote ok.bin (6 bytes)\r\n" +
-		"pnut-fusion: Wrote ok.flash (6 bytes)\r\n"
+	want := "pnuts: Wrote ok.obj (1 bytes)\r\n" +
+		"pnuts: Wrote ok.lst\r\n" +
+		"pnuts: Wrote ok.map\r\n" +
+		"pnuts: Wrote ok.bin (6 bytes)\r\n" +
+		"pnuts: Wrote ok.flash (6 bytes)\r\n"
 	if got := stdout.String(); got != want {
 		t.Errorf("announced\n%q\nwant\n%q", got, want)
 	}
@@ -187,8 +187,8 @@ func TestRemoveOutputsKeepsTheSource(t *testing.T) {
 	s.outputs = nameOutputs(jsstr.Posix, s.source, &opts, cmdline.P2)
 	s.removeOutputs()
 
-	want := "pnut-fusion: Verbose- * Build failed, removing app.lst\r\n" +
-		"pnut-fusion: Verbose- * Build failed, removing app.flash\r\n"
+	want := "pnuts: Verbose- * Build failed, removing app.lst\r\n" +
+		"pnuts: Verbose- * Build failed, removing app.flash\r\n"
 	if got := stdout.String(); got != want {
 		t.Errorf("announced\n%q\nwant\n%q", got, want)
 	}

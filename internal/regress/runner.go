@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"os/exec"
+	"slices"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
@@ -41,7 +42,7 @@ type InProcess struct {
 }
 
 // Name identifies the runner in test output.
-func (InProcess) Name() string { return "in-process pnut-fusion" }
+func (InProcess) Name() string { return "in-process pnuts" }
 
 // Run calls cli.Run in dir through testkit, with captured output and
 // testkit's fixed clock, and keeps the result of the compile.
@@ -57,10 +58,10 @@ func (p InProcess) Run(dir string, args []string) Result {
 	return Result{ExitCode: r.Code, Stdout: []byte(r.Stdout), Stderr: []byte(r.Stderr), Built: built, BuiltP1: builtP1}
 }
 
-// ownProgram is how the -V line of PNut-Fusion's binary begins. It is what
-// tells our binary from a reference compiler, whatever kind of Runner drives
-// it.
-const ownProgram = "pnut-fusion v"
+// ownPrograms are how the -V line of PNut-Fusion's binary begins, by the name
+// it was started as: pnuts, or its alias pnut-fusion. They are what tells our
+// binary from a reference compiler, whatever kind of Runner drives it.
+var ownPrograms = []string{"pnuts v", "pnut-fusion v"}
 
 // ownership is implemented by a Runner that knows whether it drives
 // PNut-Fusion's own compiler or a reference.
@@ -97,7 +98,8 @@ func Identify(runner Runner) Runner {
 	}
 	r := runner.Run("", []string{"-V"})
 	line := strings.TrimSpace(string(r.Stdout))
-	return Identified{Runner: runner, Own: r.ExitCode == 0 && strings.HasPrefix(line, ownProgram)}
+	own := slices.ContainsFunc(ownPrograms, func(p string) bool { return strings.HasPrefix(line, p) })
+	return Identified{Runner: runner, Own: r.ExitCode == 0 && own}
 }
 
 // External runs a compiler executable. Pointed at the reference pnut-ts it

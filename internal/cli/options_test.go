@@ -151,7 +151,7 @@ func TestValuesAndOperands(t *testing.T) {
 			// The report's first line is the error, ended by LF. A
 			// suggestion, when there is one, follows on its own line.
 			first, _, ended := strings.Cut(r.Stderr, "\n")
-			if want := "pnut-fusion: error: " + tc.err; first != want || !ended {
+			if want := "pnuts: error: " + tc.err; first != want || !ended {
 				t.Errorf("stderr %q, want a first line %q ended by LF", r.Stderr, want)
 			}
 		})

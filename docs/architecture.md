@@ -54,7 +54,7 @@ Status: **the design as built for release 0.2.0, which ships the P2 compiler and
 ## 2. Package layout
 
 ```
-cmd/pnut-fusion/            main: carries the version, calls cli.Run
+cmd/pnuts/                  main: carries the version and the name it was started as, calls cli.Run
 internal/
   cli/                      pnut-ts-compatible command line for both chips: takes out the target
                             words (-p1, -p2, --openspin), chooses the target, dispatches the
@@ -354,7 +354,7 @@ OpenSpin's output depends on the machine it was built for in a few places: the s
 
 ## 6. Testing and coverage
 
-- `make regress` builds `dist/pnut-fusion` with the release flags and runs the 893-case P2 golden corpus and the P1 areas and classes listed in `internal/regress/p1enabled.go` against that binary, which must report the version the build stamped into it; the P1 runs go behind `--openspin`, and a unified-command-line leg sends them again on the pnut-fusion command line. `make regress-inproc` runs the same suites with the compiler called from the test process: fast, builds nothing, certifies nothing. `make regress-ref` runs the same harness against the reference `pnut-ts` at the corpus's `REFERENCE` level, which proves the harness itself: 893/893 pass.
+- `make regress` builds `dist/pnuts` with the release flags and runs the 893-case P2 golden corpus and the P1 areas and classes listed in `internal/regress/p1enabled.go` against that binary, which must report the version the build stamped into it; the P1 runs go behind `--openspin`, and a unified-command-line leg sends them again on the pnuts command line. `make regress-inproc` runs the same suites with the compiler called from the test process: fast, builds nothing, certifies nothing. `make regress-ref` runs the same harness against the reference `pnut-ts` at the corpus's `REFERENCE` level, which proves the harness itself: 893/893 pass.
 - **Coverage.** `make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. The figure is the `go tool cover -func` total to one decimal place.
 - **Coverage audit.** A committed review, `coverage/reviewed.json`, records every unexecuted block as `needs-test`, `defensive` or `host-failure`, each with a one-line reason, keyed by file, enclosing function and normalized text. `make coverage-check` (`tools/covercheck`) exits 0 when every unexecuted block is reviewed, 1 for a new one, 2 when the run is not evaluable (a filtered run, no profile) and 3 when an entry has no real reason. There is no percentage threshold. `make coverage-report` writes the history index and the current release's detail under `docs/coverage/`.
 - **Release gate.** `make release-gate` runs thirteen steps, in order: lint, tests, the regression suites of both chips against each of the release's two Linux binaries (`make regress-release`, built from the committed tree and checked against the hashes in the tag message), the P2 suites against `pnut-ts` and the diagnostics line for line, the P1 corpus against OpenSpin, the P1 corpus against `spinc`, the coverage run, the review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit. It stops at the first failure, and a missing reference tool is a failure, never a skip. It runs locally on the tree to be tagged and never tags or pushes.

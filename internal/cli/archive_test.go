@@ -130,7 +130,7 @@ func zipsIn(t *testing.T, dir string) []string {
 
 var (
 	archivedLine = regexp.MustCompile(`(?m)^(Archived :  )[^\r\n]*`)
-	versionText  = regexp.MustCompile(`(?m)^(    Tool :  pnut-fusion v)[^\r\n]*`)
+	versionText  = regexp.MustCompile(`(?m)^(    Tool :  pnuts v)[^\r\n]*`)
 )
 
 // maskedReadme is the README of an archive with the two things that change from
@@ -218,7 +218,7 @@ func TestArchiveReadmeStatesTheDayAndTheTool(t *testing.T) {
 			readme := string(content["_README_.txt"])
 			for _, line := range []string{
 				"Archived :  Wednesday, March 4, 2026 at 5:06:07 AM\r\n",
-				"    Tool :  pnut-fusion v9.8.7\r\n",
+				"    Tool :  pnuts v9.8.7\r\n",
 				" Project :  \"top\"\r\n",
 			} {
 				if !strings.Contains(readme, line) {
@@ -828,7 +828,7 @@ func TestArchiveProofLeavesNoTrace(t *testing.T) {
 	if p.Stderr != a.Stderr {
 		t.Errorf("stderr differs:\n%q\n%q", p.Stderr, a.Stderr)
 	}
-	if want := p.Stdout + "pnut-fusion: Wrote " + zipName + "\r\n"; a.Stdout != want {
+	if want := p.Stdout + "pnuts: Wrote " + zipName + "\r\n"; a.Stdout != want {
 		t.Errorf("stdout of the archived run:\n%q\nwant\n%q", a.Stdout, want)
 	}
 	if left, err := os.ReadDir(tmp); err != nil || len(left) != 0 {

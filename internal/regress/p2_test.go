@@ -24,7 +24,7 @@ import (
 //
 // Without package arguments go test shows a passing run's output, which
 // holds the declared lines. The compiler at PNUT_FUSION_COMPILER is told from
-// its own -V. A binary that reports pnut-fusion is PNut-Fusion's own,
+// its own -V. A binary that reports pnuts or pnut-fusion is PNut-Fusion's own,
 // as make regress runs it: it must report the version in
 // PNUT_FUSION_STAMPED_VERSION, which the declared list applies to. Any other
 // stands for the reference the goldens came from: it must report the level

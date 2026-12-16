@@ -59,7 +59,7 @@ func TestDocWritesTheDocument(t *testing.T) {
 			if got := string(readFile(t, dir, doc)); got != expectedDoc(t, c.expected) {
 				t.Errorf("%s is not the expected document", doc)
 			}
-			wrote := "pnut-fusion: Wrote " + doc + "\r\npnut-fusion: Done\r\n"
+			wrote := "pnuts: Wrote " + doc + "\r\npnuts: Done\r\n"
 			if !strings.HasSuffix(r.Stdout, wrote) {
 				t.Errorf("stdout does not end with %q:\n%s", wrote, r.Stdout)
 			}

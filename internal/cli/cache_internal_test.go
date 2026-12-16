@@ -141,7 +141,7 @@ func TestVerifyAgainstTheReference(t *testing.T) {
 		if !s.verifyAgainst(ref([]byte{1, 2, 3}, "body\n")) {
 			t.Errorf("refused: %s", stderr)
 		}
-		if got := stdout.String(); got != "pnut-fusion: Object cache verified: output matches an uncached build\r\n" {
+		if got := stdout.String(); got != "pnuts: Object cache verified: output matches an uncached build\r\n" {
 			t.Errorf("stdout %q", got)
 		}
 	})
@@ -178,7 +178,7 @@ func TestVerifyAgainstTheReference(t *testing.T) {
 				t.Errorf("stdout %q", stdout)
 			}
 			// The message is one write, so only its last line ends with CRLF.
-			want := "pnut-fusion: ERROR- Object cache VERIFICATION FAILED — a cached build did not reproduce the uncached result:\n"
+			want := "pnuts: ERROR- Object cache VERIFICATION FAILED — a cached build did not reproduce the uncached result:\n"
 			for _, p := range c.problems {
 				want += "  - " + p + "\n"
 			}

@@ -22,11 +22,14 @@ import (
 )
 
 // The texts of a run under --openspin, which speaks as OpenSpin's driver
-// does, in OpenSpin's two-line banner, under pnut-fusion's name.
-const (
-	openSpinTitle = "Propeller Spin/PASM Compiler 'pnut-fusion' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc."
-	openSpinUsage = programName + " " + cmdline.OpenSpinWord
-)
+// does, in OpenSpin's two-line banner, under the name the command was invoked
+// as.
+func openSpinTitle(program string) string {
+	return "Propeller Spin/PASM Compiler '" + program + "' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc."
+}
+
+// openSpinUsage is the command line the usage text shows, for program.
+func openSpinUsage(program string) string { return program + " " + cmdline.OpenSpinWord }
 
 // runOpenSpin carries out a command line given --openspin: args, the
 // arguments less the words that choose the target, read as OpenSpin's driver
@@ -35,12 +38,12 @@ const (
 func runOpenSpin(args []string, env Env) int {
 	out := printer(env.Stdout)
 	banner := func() {
-		out(openSpinTitle + "\n")
+		out(openSpinTitle(env.program()) + "\n")
 		out("Version " + env.Version + " Compiled on " + buildDate(env.Built) + "\n")
 	}
 	usage := func() int {
 		banner()
-		_, _ = io.WriteString(env.Stderr, openspinargs.Usage(openSpinUsage))
+		_, _ = io.WriteString(env.Stderr, openspinargs.Usage(openSpinUsage(env.program())))
 		return 1
 	}
 

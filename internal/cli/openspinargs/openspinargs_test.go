@@ -67,7 +67,7 @@ func TestParse(t *testing.T) {
 			observed: "exit 0, top.eeprom of 32768 bytes: -Mabc leaves the size"},
 		{name: "the cache words", args: []string{"-C", "--cache-dir", "c", "--cache-clear", "--cache-verify", "--cache-dir=d", "top.spin"},
 			want:     with(func(c *Config) { c.Cache = Cache{On: true, Dir: "d", Clear: true, Verify: true} }),
-			observed: "OpenSpin has no cache: accepted by pnut-fusion only"},
+			observed: "OpenSpin has no cache: accepted by pnuts only"},
 		{name: "-M of 0", args: []string{"-M0", "top.spin"},
 			want: with(func(c *Config) { c.EepromSize = 0 }), observed: "compiled at size 0: Object exceeds runtime memory limit"},
 		{name: "-M of the largest size", args: []string{"-M16777216", "top.spin"},
@@ -94,7 +94,7 @@ func TestParse(t *testing.T) {
 			observed: "compiled at size 0: Object exceeds runtime memory limit"},
 		{name: "-M of 2^32 + 5", args: []string{"-M", "4294967301", "top.spin"}, usage: true,
 			observed: "compiled at size 5"},
-		{name: "--cache-dir at the end", args: []string{"top.spin", "--cache-dir"}, usage: true, observed: "pnut-fusion only"},
+		{name: "--cache-dir at the end", args: []string{"top.spin", "--cache-dir"}, usage: true, observed: "pnuts only"},
 		{name: "another double-dash word", args: []string{"--cache-dirx", "top.spin"}, usage: true, observed: "usage, exit 1"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -190,7 +190,7 @@ func TestUsage(t *testing.T) {
 	if u := Usage("openspin"); u != string(want) {
 		t.Errorf("Usage(openspin) =\n%s\nwant\n%s", u, want)
 	}
-	if !strings.HasPrefix(Usage("pnut-fusion --openspin"), "usage: pnut-fusion --openspin\n") {
+	if !strings.HasPrefix(Usage("pnuts --openspin"), "usage: pnuts --openspin\n") {
 		t.Error("the usage text does not name the program")
 	}
 }

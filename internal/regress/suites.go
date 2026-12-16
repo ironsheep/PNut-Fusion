@@ -72,7 +72,7 @@ type Suite struct {
 
 // CommandLine returns the arguments that compile file, one of the suite's
 // .spin2 cases: the options Args gives it, then "--" and the file. This is
-// the P2 argument builder; pnut-ts and pnut-fusion read the same command
+// the P2 argument builder; pnut-ts and pnuts read the same command
 // line.
 func (s Suite) CommandLine(file string) []string {
 	base := strings.TrimSuffix(filepath.Base(file), ".spin2")

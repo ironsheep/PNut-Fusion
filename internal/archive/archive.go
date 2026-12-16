@@ -46,7 +46,7 @@ type Project struct {
 	// the top source first.
 	Files []File
 	// Tool is the line of the README that says which program made it, such as
-	// "pnut-fusion v0.2.0".
+	// "pnuts v0.2.0".
 	Tool string
 	// Now is when the archive is made: the README's date, and the time of its
 	// entry.

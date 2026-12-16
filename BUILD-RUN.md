@@ -44,7 +44,7 @@ Clone the repository and build the compiler:
 git clone https://github.com/ironsheep/PNut-Fusion.git
 cd PNut-Fusion
 
-# builds dist/pnut-fusion for this machine
+# builds dist/pnuts for this machine
 make build
 ```
 
@@ -54,10 +54,10 @@ Check what you built, then compile a program with it:
 
 ```bash
 # a local build reports what git describe says; a release reports its tag
-dist/pnut-fusion -V
+dist/pnuts -V
 
 # compile leaving .bin and .lst files beside the source
-dist/pnut-fusion -l my-top-level.spin2
+dist/pnuts -l my-top-level.spin2
 ```
 
 ### Step 3
@@ -68,7 +68,7 @@ Run the tests:
 # unit tests, with the race detector
 make test
 
-# the golden corpus against the built binary, dist/pnut-fusion
+# the golden corpus against the built binary, dist/pnuts
 make regress
 ```
 
@@ -85,10 +85,10 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 
 | Target | What it does | Needs a reference compiler |
 | --- | --- | --- |
-| `make build` | builds `dist/pnut-fusion` | no |
+| `make build` | builds `dist/pnuts` | no |
 | `make test` | unit tests, race detector on | no |
 | `make lint` | `golangci-lint run ./...`, the same version CI uses | no |
-| `make regress` | builds `dist/pnut-fusion` and runs the P2 golden corpus and the P1 cases against that binary | no |
+| `make regress` | builds `dist/pnuts` and runs the P2 golden corpus and the P1 cases against that binary | no |
 | `make regress-inproc` | the same suites with the compiler called from the test process, for development speed; it certifies nothing | no |
 | `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes, `pnut-ts` |
 | `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |

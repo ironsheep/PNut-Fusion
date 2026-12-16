@@ -549,7 +549,7 @@ func TestACogLabelPast256KKeepsItsOffset(t *testing.T) {
 		t.Fatalf("exit %d, stderr %s", res.Code, res.Stderr)
 	}
 	for _, line := range []string{"Wrote big.map\r\n", "Wrote big.bin (262156 bytes)\r\n", "Done\r\n"} {
-		if !strings.Contains(res.Stdout, "pnut-fusion: "+line) {
+		if !strings.Contains(res.Stdout, "pnuts: "+line) {
 			t.Errorf("stdout lacks %q:\n%s", line, res.Stdout)
 		}
 	}

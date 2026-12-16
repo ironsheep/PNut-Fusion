@@ -44,7 +44,7 @@ func TestAMapThatCannotBeMadeIsAWarning(t *testing.T) {
 			if got, tree := s.layoutReports((&compile.Result{}).Layout, "Spin2_v55"); got != nil || tree != nil {
 				t.Errorf("a map was made: %q, a tree %q", got, tree)
 			}
-			const warning = "pnut-fusion: WARNING: memory map not written: Internal error: ObjectLayout: (top): no compiled variant recorded for the top object\r\n"
+			const warning = "pnuts: WARNING: memory map not written: Internal error: ObjectLayout: (top): no compiled variant recorded for the top object\r\n"
 			if stdout.String() != warning {
 				t.Errorf("stdout %q, want %q", stdout.String(), warning)
 			}
@@ -67,7 +67,7 @@ func TestATreeThatCannotBeMadeIsAWarning(t *testing.T) {
 	if got, tree := s.layoutReports((&compile.Result{}).Layout, "Spin2_v55"); got != nil || tree != nil {
 		t.Errorf("a map was made: %q, a tree %q", got, tree)
 	}
-	const warning = "pnut-fusion: WARNING: object tree not printed: Internal error: ObjectLayout: (top): no compiled variant recorded for the top object\r\n"
+	const warning = "pnuts: WARNING: object tree not printed: Internal error: ObjectLayout: (top): no compiled variant recorded for the top object\r\n"
 	if stdout.String() != warning || stderr.Len() != 0 {
 		t.Errorf("stdout %q, stderr %q, want %q", stdout.String(), stderr.String(), warning)
 	}

@@ -70,12 +70,14 @@ const ownVersionEnv = "PNUT_FUSION_STAMPED_VERSION"
 // report stamped, the version it was built with.
 func checkOwnVersion(stamped string, versionOutput []byte) error {
 	got := strings.TrimSpace(string(versionOutput))
-	want := ownProgram + stamped
-	if got != want && !strings.HasPrefix(got, want+" ") {
-		return fmt.Errorf("-V reports %q; the build stamped version %q, so -V must begin %q",
-			got, stamped, want)
+	for _, program := range ownPrograms {
+		want := program + stamped
+		if got == want || strings.HasPrefix(got, want+" ") {
+			return nil
+		}
 	}
-	return nil
+	return fmt.Errorf("-V reports %q; the build stamped version %q, so -V must begin %q",
+		got, stamped, ownPrograms[0]+stamped)
 }
 
 // checkOwnBinary asks runner for -V and holds the answer to the stamped

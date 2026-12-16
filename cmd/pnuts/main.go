@@ -1,5 +1,6 @@
-// Command pnut-fusion compiles Parallax Propeller P1 (Spin/PASM) and
-// P2 (Spin2/PASM2) source.
+// Command pnuts compiles Parallax Propeller P1 (Spin/PASM) and
+// P2 (Spin2/PASM2) source. It is shipped under a second name, pnut-fusion,
+// and calls itself by whichever name it was started as.
 //
 // All behaviour lives in internal/cli so that tests can run the whole
 // command in-process, which is how the regression suite gets coverage.
@@ -21,6 +22,7 @@ func main() {
 		Stdout:  os.Stdout,
 		Stderr:  os.Stderr,
 		Version: version,
+		Program: cli.InvokedName(os.Args[0]),
 		Built:   commitTime(),
 		Clock:   time.Now,
 	}))

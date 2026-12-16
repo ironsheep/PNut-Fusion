@@ -149,6 +149,7 @@ type Result struct {
 type Invocation struct {
 	Dir     string    // working directory (cli.Env.WorkDir)
 	Version string    // version the command reports; "" means DefaultVersion
+	Program string    // name the command was invoked as (cli.Env.Program); "" means the default
 	Now     time.Time // instant the clock reports; zero means FixedTime
 	// VerifyReplays, when set, is the cli.Env.VerifyReplays of the run.
 	VerifyReplays *compile.ReplayCheck
@@ -174,6 +175,7 @@ func (inv Invocation) Run(args ...string) Result {
 		Stdout:  &stdout,
 		Stderr:  &stderr,
 		Version: version,
+		Program: inv.Program,
 		WorkDir: inv.Dir,
 		Clock:   func() time.Time { return now },
 

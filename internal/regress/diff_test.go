@@ -165,12 +165,12 @@ func TestDiffDiagnostics(t *testing.T) {
 func TestDiffDiagnosticsProgramName(t *testing.T) {
 	refText := "pnut-ts: WARNING: a message about pnut-ts\r\n"
 	ref := Result{Stderr: []byte(refText)}
-	ok := Result{Stderr: []byte("pnut-fusion: WARNING: a message about pnut-ts\r\n")}
+	ok := Result{Stderr: []byte("pnuts: WARNING: a message about pnut-ts\r\n")}
 	if p := DiffDiagnostics(ref, ok, "/a", "/b"); len(p) != 0 {
 		t.Errorf("program prefix reported: %v", p)
 	}
 	for name, text := range map[string]string{
-		"name inside the line": "pnut-ts: WARNING: a message about pnut-fusion\r\n",
+		"name inside the line": "pnut-ts: WARNING: a message about pnuts\r\n",
 		"prefix kept":          refText,
 		"other prefix":         "pnut-xx: WARNING: a message about pnut-ts\r\n",
 	} {

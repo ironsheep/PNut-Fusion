@@ -48,7 +48,7 @@ var excludedDirs = []string{"planning/", ".claude/", "testdata/"}
 
 func main() {
 	root := flag.String("root", ".", "repository root; document paths are relative to it")
-	bin := flag.String("bin", "dist/pnut-fusion", "the built binary, relative to -root unless absolute")
+	bin := flag.String("bin", "dist/pnuts", "the built binary, relative to -root unless absolute")
 	corpus := flag.String("corpus", "testdata/p2", "the P2 regression corpus, relative to -root unless absolute")
 	p1corpus := flag.String("p1corpus", "testdata/p1", "the P1 regression corpus, relative to -root unless absolute")
 	makefile := flag.String("makefile", "Makefile", "the Makefile whose release-gate labels give the gate's step count, relative to -root unless absolute")
@@ -228,7 +228,8 @@ func run(cfg Config, out, errw io.Writer) int {
 	return 0
 }
 
-var versionOutput = regexp.MustCompile(`^pnut-fusion v(\S+) \(Spin2 v(\d+)[–-]v(\d+)\)$`)
+// versionOutput is the binary's -V line, under either name it can be started as.
+var versionOutput = regexp.MustCompile(`^(?:pnuts|pnut-fusion) v(\S+) \(Spin2 v(\d+)[–-]v(\d+)\)$`)
 
 // gateLabel is the label of a release-gate step in the Makefile: the echo
 // "release-gate $(VERSION): n/N name".
@@ -270,12 +271,19 @@ func gather(cfg Config) (Truth, error) {
 	vline := strings.TrimSpace(vout)
 	m := versionOutput.FindStringSubmatch(vline)
 	if m == nil {
-		return Truth{}, fmt.Errorf("%s -V printed %q, which is not 'pnut-fusion v<version> (Spin2 vNN–vNN)'", binary, vline)
+		return Truth{}, fmt.Errorf("%s -V printed %q, which is not 'pnuts v<version> (Spin2 vNN–vNN)'", binary, vline)
 	}
+	vline = asPnuts(vline)
 	hout, err := capture(binary, "-h")
 	if err != nil {
 		return Truth{}, err
 	}
+	// The truth is how the binary prints under the name it is built as.
+	helpLines := strings.Split(hout, "\n")
+	for i, l := range helpLines {
+		helpLines[i] = asPnuts(l)
+	}
+	hout = strings.Join(helpLines, "\n")
 	if !helpOpening.MatchString(strings.TrimSpace(hout)) {
 		return Truth{}, fmt.Errorf("%s -h printed no usage block", binary)
 	}

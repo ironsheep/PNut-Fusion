@@ -2,8 +2,9 @@
 # The release's two Linux binaries and the release gate's builds of them.
 #
 #   tools/release-hashes.sh build VERSION OUTDIR GOVERSION
-#       Builds pnut-fusion-linux-x64 and pnut-fusion-linux-arm64 into OUTDIR
-#       the way release.yml builds them, and writes OUTDIR/tag-message.txt: the
+#       Builds pnuts for linux-x64 and for linux-arm64 into OUTDIR/linux-x64/ and
+#       OUTDIR/linux-arm64/ (the file keeps the name pnuts, which the program
+#       reports itself by) the way release.yml builds them, and writes OUTDIR/tag-message.txt: the
 #       message of the annotated tag v<VERSION>, which holds each binary's
 #       sha256. The build runs in a fresh clone of HEAD tagged v<VERSION>, with
 #       the Go toolchain GOVERSION exactly, so that the binary carries what the
@@ -17,10 +18,14 @@
 #
 #   tools/release-hashes.sh check TAG PKGDIR
 #       Run by release.yml in the checkout of TAG, after it built the binaries
-#       into PKGDIR: the sha256 of each of PKGDIR/pnut-fusion-linux-x64 and
-#       PKGDIR/pnut-fusion-linux-arm64 must equal the one in the message of the
+#       into PKGDIR: the sha256 of each of PKGDIR/linux-x64/pnuts and
+#       PKGDIR/linux-arm64/pnuts must equal the one in the message of the
 #       annotated tag TAG (refs/tags/TAG, already fetched). A mismatch, a
 #       lightweight tag or a tag message without the hashes fails.
+#
+# Only pnuts is hashed. The pnut-fusion a package ships beside it is a link to
+# that file on Unix and a byte-for-byte copy of it on Windows, made when the
+# package is assembled, so it is not a second binary to regress.
 #
 # The build flags here are those of release.yml's build step and the Makefile's
 # build target; a change to one is a change to all three.
@@ -61,10 +66,11 @@ case "${1:-}" in
     for entry in $platforms; do
       name=${entry%%:*}
       arch=${entry##*:}
+      mkdir -p "$out/$name"
       (cd "$tmp/src" && GOTOOLCHAIN="go$gover" CGO_ENABLED=0 GOOS=linux GOARCH="$arch" \
         go build -trimpath -ldflags="-s -w -X main.version=$version" \
-        -o "$out/pnut-fusion-$name" ./cmd/pnut-fusion)
-      (cd "$out" && sha256sum "pnut-fusion-$name") >>"$out/tag-message.txt"
+        -o "$out/$name/pnuts" ./cmd/pnuts)
+      (cd "$out" && sha256sum "$name/pnuts") >>"$out/tag-message.txt"
     done
     echo "$commit" >"$out/commit"
     cat "$out/tag-message.txt"
@@ -94,13 +100,13 @@ case "${1:-}" in
     bad=0
     for entry in $platforms; do
       name=${entry%%:*}
-      want=$(printf '%s\n' "$msg" | sed -n "s/^\([0-9a-f]\{64\}\)  pnut-fusion-$name\$/\1/p")
-      [ -n "$want" ] || die "the message of tag $tag has no sha256 line for pnut-fusion-$name"
-      got=$(sha256sum "$pkgs/pnut-fusion-$name" | cut -d' ' -f1)
+      want=$(printf '%s\n' "$msg" | sed -n "s|^\([0-9a-f]\{64\}\)  $name/pnuts\$|\1|p")
+      [ -n "$want" ] || die "the message of tag $tag has no sha256 line for $name/pnuts"
+      got=$(sha256sum "$pkgs/$name/pnuts" | cut -d' ' -f1)
       if [ "$got" = "$want" ]; then
-        echo "ok       pnut-fusion-$name $got"
+        echo "ok       $name/pnuts $got"
       else
-        echo "MISMATCH pnut-fusion-$name: built $got, the release gate built $want" >&2
+        echo "MISMATCH $name/pnuts: built $got, the release gate built $want" >&2
         bad=1
       fi
     done

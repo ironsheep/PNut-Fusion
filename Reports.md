@@ -130,9 +130,9 @@ PUB toggle()
 On a P1 program:
 
 ```text
-$ pnut-fusion -q -l blink.spin
-pnut-fusion: Wrote blink.lst
-pnut-fusion: Wrote blink.binary (76 bytes)
+$ pnuts -q -l blink.spin
+pnuts: Wrote blink.lst
+pnuts: Wrote blink.binary (76 bytes)
 ```
 
 and **blink.lst** holds:
@@ -168,9 +168,9 @@ VAR bytes:           4
 On a P2 program the second line of the header names the Spin2 language version the program asked for:
 
 ```text
-$ pnut-fusion -q -l blink.spin2
-pnut-fusion: Wrote blink.lst
-pnut-fusion: Wrote blink.bin (6344 bytes)
+$ pnuts -q -l blink.spin2
+pnuts: Wrote blink.lst
+pnuts: Wrote blink.bin (6344 bytes)
 ```
 
 and **blink.lst** holds:
@@ -216,9 +216,9 @@ The rows are in the order of the image, not of the source: the code of a method 
 On the P1 program:
 
 ```text
-$ pnut-fusion -q --list-verbose blink.spin
-pnut-fusion: Wrote blink.lst
-pnut-fusion: Wrote blink.binary (76 bytes)
+$ pnuts -q --list-verbose blink.spin
+pnuts: Wrote blink.lst
+pnuts: Wrote blink.binary (76 bytes)
 ```
 
 ```text
@@ -261,9 +261,9 @@ TYPE: OBJ_PUB           VALUE: 00000002          NAME: TOGGLE
 On the P2 program:
 
 ```text
-$ pnut-fusion -q --list-verbose blink.spin2
-pnut-fusion: Wrote blink.lst
-pnut-fusion: Wrote blink.bin (6344 bytes)
+$ pnuts -q --list-verbose blink.spin2
+pnuts: Wrote blink.lst
+pnuts: Wrote blink.bin (6344 bytes)
 ```
 
 ```text
@@ -313,9 +313,9 @@ The P2 hub addresses start at `$01888` because the interpreter comes first in th
 `-m` writes the map: a header, a summary, the object tree, the memory layout of the images and the variables, the details of each image, and an index by address and one by symbol. [MAP-File-Format](docs/internals/MAP-File-Format.md) is the specification of every section and column, with a worked example for each chip. Here is the start of the map of the P1 program, which has a stack table that the P2 map does not:
 
 ```text
-$ pnut-fusion -q -m blink.spin
-pnut-fusion: Wrote blink.map
-pnut-fusion: Wrote blink.binary (76 bytes)
+$ pnuts -q -m blink.spin
+pnuts: Wrote blink.map
+pnuts: Wrote blink.binary (76 bytes)
 ```
 
 ```text
@@ -359,9 +359,9 @@ pnut-fusion: Wrote blink.binary (76 bytes)
 and of the P2 program:
 
 ```text
-$ pnut-fusion -q -m blink.spin2
-pnut-fusion: Wrote blink.map
-pnut-fusion: Wrote blink.bin (6344 bytes)
+$ pnuts -q -m blink.spin2
+pnuts: Wrote blink.map
+pnuts: Wrote blink.bin (6344 bytes)
 ```
 
 ```text
@@ -399,8 +399,8 @@ pnut-fusion: Wrote blink.bin (6344 bytes)
 Both are the start of the file, less its header (which carries the time it was made) and its legend. `-t` prints the `OBJECT TREE` section to standard output, on both chips, leaving the build as it is:
 
 ```text
-$ pnut-fusion -q -t blink.spin
-pnut-fusion: Wrote blink.binary (76 bytes)
+$ pnuts -q -t blink.spin
+pnuts: Wrote blink.binary (76 bytes)
 === OBJECT TREE ===
 
   Instance  Image  Source
@@ -410,8 +410,8 @@ pnut-fusion: Wrote blink.binary (76 bytes)
 ```
 
 ```text
-$ pnut-fusion -q -t blink.spin2
-pnut-fusion: Wrote blink.bin (6344 bytes)
+$ pnuts -q -t blink.spin2
+pnuts: Wrote blink.bin (6344 bytes)
 === OBJECT TREE ===
 
   Instance  Image  Source       Overrides
@@ -429,9 +429,9 @@ The image numbers mean what they mean in the map: two instances with the same nu
 On the P1 program, `blink.txt` holds:
 
 ```text
-$ pnut-fusion -q --doc blink.spin
-pnut-fusion: Wrote blink.binary (76 bytes)
-pnut-fusion: Wrote blink.txt
+$ pnuts -q --doc blink.spin
+pnuts: Wrote blink.binary (76 bytes)
+pnuts: Wrote blink.txt
 ```
 
 ```text
@@ -455,9 +455,9 @@ PUB main
 and on the P2 program:
 
 ```text
-$ pnut-fusion -q --doc blink.spin2
-pnut-fusion: Wrote blink.bin (6344 bytes)
-pnut-fusion: Wrote blink.txt
+$ pnuts -q --doc blink.spin2
+pnuts: Wrote blink.bin (6344 bytes)
+pnuts: Wrote blink.txt
 ```
 
 ```text
@@ -495,9 +495,9 @@ PUB main()
   the document holds only `Start it.`, under `start`:
 
   ```text
-  $ pnut-fusion -q --doc pair.spin2
-  pnut-fusion: Wrote pair.bin (6296 bytes)
-  pnut-fusion: Wrote pair.txt
+  $ pnuts -q --doc pair.spin2
+  pnuts: Wrote pair.bin (6296 bytes)
+  pnuts: Wrote pair.txt
   ```
 
   ```text
@@ -525,9 +525,9 @@ PUB main()
 On the P1 program:
 
 ```text
-$ pnut-fusion -q --archive blink.spin
-pnut-fusion: Wrote blink.binary (76 bytes)
-pnut-fusion: Wrote blink-Archive-Date-2026.12.14-Time-18.34.zip
+$ pnuts -q --archive blink.spin
+pnuts: Wrote blink.binary (76 bytes)
+pnuts: Wrote blink-Archive-Date-2026.12.14-Time-18.34.zip
 ```
 
 ```text
@@ -553,7 +553,7 @@ Parallax Propeller Chip Project Archive
 
 Archived :  Monday, December 14, 2026 at 6:34:17 PM
 
-    Tool :  pnut-fusion v0.2.0
+    Tool :  pnuts v0.2.0
 
 
             blink.spin
@@ -568,9 +568,9 @@ Iron Sheep Productions, LLC
 On the P2 program the archive holds **blink.spin2** and **led.spin2** in the same way:
 
 ```text
-$ pnut-fusion -q --archive blink.spin2
-pnut-fusion: Wrote blink.bin (6344 bytes)
-pnut-fusion: Wrote blink-Archive-Date-2026.12.14-Time-18.34.zip
+$ pnuts -q --archive blink.spin2
+pnuts: Wrote blink.bin (6344 bytes)
+pnuts: Wrote blink-Archive-Date-2026.12.14-Time-18.34.zip
 ```
 
 ```text

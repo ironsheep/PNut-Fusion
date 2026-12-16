@@ -255,13 +255,13 @@ func TestUnknownChoiceIsRejected(t *testing.T) {
 		want string
 	}{
 		{[]string{"Snippet_001.spin2", "--log", "bogus"},
-			"pnut-fusion: error: option '--log <objectName...>' argument 'bogus' is invalid. " +
+			"pnuts: error: option '--log <objectName...>' argument 'bogus' is invalid. " +
 				"Allowed choices are all, outline, compiler, elementizer, parser, distiller, preproc, resolver.\n"},
 		{[]string{"Snippet_001.spin2", "--log", "all", "bogus"},
-			"pnut-fusion: error: option '--log <objectName...>' argument 'bogus' is invalid. " +
+			"pnuts: error: option '--log <objectName...>' argument 'bogus' is invalid. " +
 				"Allowed choices are all, outline, compiler, elementizer, parser, distiller, preproc, resolver.\n"},
 		{[]string{"Snippet_001.spin2", "--regression", "element"},
-			"pnut-fusion: error: option '--regression <testName...>' argument 'element' is invalid. " +
+			"pnuts: error: option '--regression <testName...>' argument 'element' is invalid. " +
 				"Allowed choices are resolver, preproc.\n"},
 	} {
 		t.Run(strings.Join(tc.args[1:], " "), func(t *testing.T) {

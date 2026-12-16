@@ -117,8 +117,9 @@ func (l *cacheLeg) report(target string) string {
 }
 
 // cacheLinePrefixes begin the line that says how a build used the cache: the
-// unified command line's, and OpenSpin's, which prints it under -v only.
-var cacheLinePrefixes = [][]byte{[]byte("pnut-fusion: Object cache:"), []byte("Object cache:")}
+// unified command line's, under either name the program is started as, and
+// OpenSpin's, which prints it under -v only.
+var cacheLinePrefixes = [][]byte{[]byte("pnuts: Object cache:"), []byte("pnut-fusion: Object cache:"), []byte("Object cache:")}
 
 // withoutCacheLine returns out less the lines that say how the build used the
 // cache.
@@ -298,7 +299,7 @@ func TestWithCacheOptionsPutsThem(t *testing.T) {
 // The cache line is cut from stdout, in either spelling, and nothing else is.
 func TestWithoutCacheLineCutsOnlyThatLine(t *testing.T) {
 	for _, tc := range []struct{ name, in, want string }{
-		{"unified, served", "a\r\npnut-fusion: Object cache: 2 hit(s), 0 miss(es) (/c)\r\nb\r\n", "a\r\nb\r\n"},
+		{"unified, served", "a\r\npnuts: Object cache: 2 hit(s), 0 miss(es) (/c)\r\nb\r\n", "a\r\nb\r\n"},
 		{"openspin, missed", "Object cache: 0 hit(s), 3 miss(es) (/c)\nb\n", "b\n"},
 		{"not used", "Object cache: not used under [-u], it compiles twice\n", ""},
 		{"no line", "Object cache is not at the start\n", "Object cache is not at the start\n"},

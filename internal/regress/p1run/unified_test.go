@@ -74,11 +74,13 @@ func TestUnifiedOutputs(t *testing.T) {
 // as OpenSpin's once the program name is set aside, and that nothing else
 // changes.
 func TestOwnStderr(t *testing.T) {
-	own := "usage: pnut-fusion --openspin\n         [ -h ]                 display this help\n"
-	if got := string(OwnStderr([]byte(own))); got != "usage: openspin\n         [ -h ]                 display this help\n" {
-		t.Errorf("OwnStderr = %q", got)
+	for _, program := range []string{"pnuts", "pnut-fusion"} {
+		own := "usage: " + program + " --openspin\n         [ -h ]                 display this help\n"
+		if got := string(OwnStderr([]byte(own))); got != "usage: openspin\n         [ -h ]                 display this help\n" {
+			t.Errorf("%s: OwnStderr = %q", program, got)
+		}
 	}
-	for _, s := range []string{"", "top.spin:2: warning: x\n", "x usage: pnut-fusion --openspin\n"} {
+	for _, s := range []string{"", "top.spin:2: warning: x\n", "x usage: pnuts --openspin\n"} {
 		if got := string(OwnStderr([]byte(s))); got != s {
 			t.Errorf("OwnStderr(%q) = %q, want it unchanged", s, got)
 		}

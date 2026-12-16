@@ -34,8 +34,13 @@ env:
   GO_VERSION: '1.27.2'
   # The command's main package and the name its binary ships under. Change both
   # here if the layout differs; the build fails clearly if MAIN_PACKAGE is absent.
-  MAIN_PACKAGE: ./cmd/pnut-fusion
-  BINARY_NAME: pnut-fusion
+  # The binary calls itself by the name it is started as, so each platform's build
+  # goes in a folder of its own (pkgs/<platform>/) and keeps this name.
+  MAIN_PACKAGE: ./cmd/pnuts
+  BINARY_NAME: pnuts
+  # The second name every package ships the binary under: a link to it on Linux
+  # and macOS, a copy of it on Windows.
+  ALIAS_NAME: pnut-fusion
 
 jobs:
   # Build all platform binaries
@@ -128,12 +133,13 @@ jobs:
             esac
             EXT=""; [ "$GOOS" = windows ] && EXT=".exe"
             echo "Building ${platform} (${GOOS}/${GOARCH})"
+            mkdir -p "pkgs/${platform}"
             GOOS=$GOOS GOARCH=$GOARCH go build -trimpath \
               -ldflags="-s -w -X main.version=${VERSION}" \
-              -o "pkgs/${BINARY_NAME}-${platform}${EXT}" "${MAIN_PACKAGE}"
+              -o "pkgs/${platform}/${BINARY_NAME}${EXT}" "${MAIN_PACKAGE}"
           done
           echo "Built packages:"
-          ls -la pkgs/
+          ls -la pkgs/*/
 
       # The tag, the CHANGELOG.md heading and the binary's -V output must
       # agree. This runs the binary the linux-x64 package ships (the runner is
@@ -141,7 +147,7 @@ jobs:
       - name: Check the binary reports the tag version
         run: |
           WANT="v${{ steps.version.outputs.TAG_VERSION }}"
-          GOT=$("pkgs/${BINARY_NAME}-linux-x64" -V)
+          GOT=$("pkgs/linux-x64/${BINARY_NAME}" -V)
           echo "${BINARY_NAME} -V: ${GOT}"
           case "$GOT" in
             *"${WANT} "*) echo "reports ${WANT}" ;;
@@ -160,7 +166,7 @@ jobs:
             tools/release-hashes.sh check "${TAG}" pkgs
           else
             echo "Not a tag: the Linux binaries are not compared with the release gate's. Built:"
-            sha256sum "pkgs/${BINARY_NAME}-linux-x64" "pkgs/${BINARY_NAME}-linux-arm64"
+            sha256sum "pkgs/linux-x64/${BINARY_NAME}" "pkgs/linux-arm64/${BINARY_NAME}"
           fi
 
       - name: Prepare package contents
@@ -182,11 +188,21 @@ jobs:
             done
             cp LICENSE.txt "$PKG/" 2>/dev/null || cp LICENSE "$PKG/LICENSE.txt"
 
+            # The binary ships as pnuts and under a second name, pnut-fusion. The
+            # program names itself by the name it is started as, so the alias is
+            # the same file and not another build: a copy on Windows, a link in
+            # the same folder elsewhere. The macOS packages get theirs in the
+            # macos-sign job, after the binary is signed, since an artifact
+            # does not carry a link.
             if [[ "$platform" == win-* ]]; then
-              cp "pkgs/${BINARY_NAME}-${platform}.exe" "$PKG/${BINARY_NAME}.exe"
+              cp "pkgs/${platform}/${BINARY_NAME}.exe" "$PKG/${BINARY_NAME}.exe"
+              cp "pkgs/${platform}/${BINARY_NAME}.exe" "$PKG/${ALIAS_NAME}.exe"
             else
-              cp "pkgs/${BINARY_NAME}-${platform}" "$PKG/${BINARY_NAME}"
+              cp "pkgs/${platform}/${BINARY_NAME}" "$PKG/${BINARY_NAME}"
               chmod +x "$PKG/${BINARY_NAME}"
+              if [[ "$platform" == linux-* ]]; then
+                ln -s "${BINARY_NAME}" "$PKG/${ALIAS_NAME}"
+              fi
             fi
           done
 
@@ -195,8 +211,9 @@ jobs:
           PACKED_VERSION="${{ steps.version.outputs.PACKED_VERSION }}"
           cd packages
 
+          # -y keeps the Linux packages' pnut-fusion as the link it is.
           for platform in win-x64 win-arm64 linux-x64 linux-arm64; do
-            zip -r "../pnut-fusion-${platform}-${PACKED_VERSION}.zip" "pnut-fusion-${platform}-${PACKED_VERSION}"
+            zip -ry "../pnut-fusion-${platform}-${PACKED_VERSION}.zip" "pnut-fusion-${platform}-${PACKED_VERSION}"
             echo "Created: pnut-fusion-${platform}-${PACKED_VERSION}.zip"
           done
 
@@ -214,6 +231,15 @@ jobs:
               fi
             done
             echo "${ZIP}: LICENSE.txt and THIRD-PARTY-NOTICES.md present"
+            EXE=""; [[ "$platform" == win-* ]] && EXE=".exe"
+            for exe in "${BINARY_NAME}${EXE}" "${ALIAS_NAME}${EXE}"; do
+              WANT="pnut-fusion-${platform}-${PACKED_VERSION}/pnut_fusion/${exe}"
+              if ! unzip -Z1 "$ZIP" | grep -qxF "$WANT"; then
+                echo "ERROR: ${ZIP} does not hold ${WANT}" >&2
+                exit 1
+              fi
+            done
+            echo "${ZIP}: ${BINARY_NAME}${EXE} and ${ALIAS_NAME}${EXE} present"
           done
 
       - name: Upload Windows/Linux packages
@@ -374,6 +400,25 @@ jobs:
             fi
           done
 
+      # The alias is made here, after the binary is signed and never before: an
+      # artifact does not carry a link, so what the download left (nothing, or a
+      # copy that signing did not cover) is removed and the link made again. It
+      # is a relative link in the same folder, so it points at the signed file
+      # wherever the folder goes, and the DMG, which is signed and notarized
+      # whole, carries it as a link.
+      - name: Link the pnut-fusion alias to the signed binary
+        run: |
+          for arch in x64 arm64; do
+            DIR="packages/pnut-fusion-macos-${arch}-${PACKED_VERSION}/pnut_fusion"
+            if [ -f "$DIR/${BINARY_NAME}" ]; then
+              rm -f "$DIR/${ALIAS_NAME}"
+              ln -s "${BINARY_NAME}" "$DIR/${ALIAS_NAME}"
+              ls -l "$DIR/${BINARY_NAME}" "$DIR/${ALIAS_NAME}"
+            else
+              echo "WARNING: Binary not found: $DIR/${BINARY_NAME}"
+            fi
+          done
+
       - name: Create DMG background
         run: |
           cat > create_dmg_bg.py << 'PYTHON_SCRIPT'
@@ -469,7 +514,8 @@ jobs:
               STAGING="dmg-staging-${arch}"
               rm -rf "$STAGING"
               mkdir -p "$STAGING"
-              cp -r "$PKG_DIR/pnut_fusion" "$STAGING/"
+              # -P copies the pnut-fusion link as a link, not as a second copy of the binary.
+              cp -RP "$PKG_DIR/pnut_fusion" "$STAGING/"
 
               # Set folder icon if app-icon.icns exists
               if [ -f "assets/app-icon.icns" ]; then
@@ -699,6 +745,10 @@ jobs:
                 RESULT=1
               fi
             done
+            if [ ! -L "$DIR/${ALIAS_NAME}" ] || [ "$(readlink "$DIR/${ALIAS_NAME}")" != "${BINARY_NAME}" ]; then
+              echo "ERROR: ${DMG} does not hold pnut_fusion/${ALIAS_NAME} as a link to ${BINARY_NAME}" >&2
+              RESULT=1
+            fi
             if [ "$SIGNING_ENABLED" = true ]; then
               codesign --verify --strict --verbose=2 "$DIR/${BINARY_NAME}" || RESULT=1
             else

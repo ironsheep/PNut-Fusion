@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"path"
+	"slices"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
@@ -139,12 +140,12 @@ func UnifiedOutputs(top string, datOnly bool, output string) (image, eeprom stri
 	return image, stem + ".eeprom"
 }
 
-// ownUsageLine opens PNut-Fusion's usage text under --openspin, which names
-// the program as it is invoked; openSpinUsageLine opens OpenSpin's.
-const (
-	ownUsageLine      = "usage: pnut-fusion --openspin\n"
-	openSpinUsageLine = "usage: openspin\n"
-)
+// ownUsageLines open PNut-Fusion's usage text under --openspin, which names
+// the program as it is invoked, by either of its two names; openSpinUsageLine
+// opens OpenSpin's.
+var ownUsageLines = []string{"usage: pnuts --openspin\n", "usage: pnut-fusion --openspin\n"}
+
+const openSpinUsageLine = "usage: openspin\n"
 
 // OwnStderr is PNut-Fusion's stderr under --openspin as OpenSpin would have
 // written it: the usage text names the program, and every other byte is the
@@ -152,7 +153,7 @@ const (
 func OwnStderr(stderr []byte) []byte {
 	lines := bytes.SplitAfter(stderr, []byte("\n"))
 	for i, line := range lines {
-		if string(line) == ownUsageLine {
+		if slices.Contains(ownUsageLines, string(line)) {
 			lines[i] = []byte(openSpinUsageLine)
 		}
 	}

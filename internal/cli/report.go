@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"cmp"
 	"io"
 	"strings"
 
@@ -21,13 +22,17 @@ import (
 // are skipped by their callers.
 type reporter struct {
 	stdout, stderr io.Writer
+	program        string // the name lines begin with; DefaultProgram when empty
 	verbose        bool
 	format         diag.Format // how diagnostic writes; PNut unless --diagnostics says gcc
 }
 
-// line writes "pnut-fusion: msg" and CRLF to w.
+// name is the program name the reporter's lines begin with.
+func (r *reporter) name() string { return cmp.Or(r.program, DefaultProgram) }
+
+// line writes "program: msg" and CRLF to w.
 func (r *reporter) line(w io.Writer, msg string) {
-	_, _ = io.WriteString(w, programName+": "+msg+"\r\n")
+	_, _ = io.WriteString(w, r.name()+": "+msg+"\r\n")
 }
 
 // info writes msg to stdout. It is shown with or without -q.
@@ -64,7 +69,7 @@ func (r *reporter) diagnostic(d diag.Diagnostic) {
 
 // usageError reports a command line the option table rejected.
 func (r *reporter) usageError(err *cmdline.UsageError) {
-	msg := programName + ": error: " + err.Msg
+	msg := r.name() + ": error: " + err.Msg
 	switch len(err.Suggestions) {
 	case 0:
 	case 1:

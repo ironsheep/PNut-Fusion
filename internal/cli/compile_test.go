@@ -22,7 +22,7 @@ func TestCompileError(t *testing.T) {
 	if r.Code != 1 || r.Stderr != "t9.spin2:2:error:Symbol is already defined (m541)\r\n" {
 		t.Errorf("exit %d, stderr %q", r.Code, r.Stderr)
 	}
-	if !strings.HasSuffix(r.Stdout, "pnut-fusion: * pnut-fusion t9.spin2\r\n") {
+	if !strings.HasSuffix(r.Stdout, "pnuts: * pnuts t9.spin2\r\n") {
 		t.Errorf("stdout %q, want it to end with the echo", r.Stdout)
 	}
 }

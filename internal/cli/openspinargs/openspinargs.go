@@ -1,5 +1,5 @@
 // Package openspinargs reads a command line the way OpenSpin's driver reads
-// it, for pnut-fusion --openspin.
+// it, for pnuts --openspin.
 //
 // The rules are OpenSpin's (OpenSpin d1991aa, SpinSource/openspin.cpp:155-424)
 // and share nothing with the unified command line's:

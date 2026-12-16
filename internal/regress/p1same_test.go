@@ -85,7 +85,7 @@ func TestSameRemovalFindsWhatIsMissing(t *testing.T) {
 	block := "Unused Method Elimination:\nUnused Objects:\nc.spin\nUnused Methods:\nc.go\nc.go\n" +
 		"---------------\n    2 methods removed\n    1 objects removed\n   40 bytes saved\n" + strings.Repeat("-", 26) + "\n"
 	report := func(lines ...string) []byte {
-		return []byte("Wrote top.binary\r\n" + strings.Join(lines, "\r\n") + "\r\npnut-fusion: Done\r\n")
+		return []byte("Wrote top.binary\r\n" + strings.Join(lines, "\r\n") + "\r\npnuts: Done\r\n")
 	}
 	full := []string{"Unused Method Elimination:", "Unused Objects:", "c.spin", "Unused Methods:", "c.go", "c.go",
 		strings.Repeat("-", 15), "    2 methods removed", "    1 objects removed", "   40 bytes saved", strings.Repeat("-", 26)}

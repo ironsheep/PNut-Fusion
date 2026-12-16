@@ -15,8 +15,9 @@ func TestStripBanner(t *testing.T) {
 		{"not first", "x\n" + title + version + "y", "x\ny"},
 		{"crlf", bannerTitle + "\r\nVersion 1.00.81 Compiled on a b\r\nDone.\r\n", "Done.\r\n"},
 		{"no final line feed", title + "Version 1.00.81 Compiled on a b", ""},
-		{"our banner", ownBannerTitle + "(c)2026 Iron Sheep Productions, LLC\nVersion 0.2.0-3-gabc1234-dirty Compiled on Dec  9 2026 08:00:00\nDone.\n", "Done.\n"},
-		{"our title alone is a near line", " " + ownBannerTitle + "x\n", " " + ownBannerTitle + "x\n"},
+		{"our banner", ownBannerTitles[0] + "(c)2026 Iron Sheep Productions, LLC\nVersion 0.2.0-3-gabc1234-dirty Compiled on Dec  9 2026 08:00:00\nDone.\n", "Done.\n"},
+		{"our banner under the alias", ownBannerTitles[1] + "(c)2026 Iron Sheep Productions, LLC\nVersion 0.2.0-3-gabc1234-dirty Compiled on Dec  9 2026 08:00:00\nDone.\n", "Done.\n"},
+		{"our title alone is a near line", " " + ownBannerTitles[0] + "x\n", " " + ownBannerTitles[0] + "x\n"},
 		{"a near line is kept", "Version 1.00.81 compiled on a b\n " + bannerTitle + "\n",
 			"Version 1.00.81 compiled on a b\n " + bannerTitle + "\n"},
 	} {

@@ -3,6 +3,7 @@ package p1run
 import (
 	"bytes"
 	"regexp"
+	"slices"
 )
 
 // bannerTitle is the first line of OpenSpin's banner, which a run that is
@@ -24,9 +25,18 @@ func BannerVersion(stdout []byte) (string, bool) {
 	return "", false
 }
 
-// ownBannerTitle starts the first line of PNut-Fusion's P1 banner, which has
-// OpenSpin's two-line shape under PNut-Fusion's name.
-const ownBannerTitle = "Propeller Spin/PASM Compiler 'pnut-fusion' "
+// ownBannerTitles start the first line of PNut-Fusion's P1 banner, which has
+// OpenSpin's two-line shape under the name the program was started as: pnuts
+// or its alias pnut-fusion.
+var ownBannerTitles = []string{
+	"Propeller Spin/PASM Compiler 'pnuts' ",
+	"Propeller Spin/PASM Compiler 'pnut-fusion' ",
+}
+
+// hasOwnBannerTitle reports whether text begins PNut-Fusion's banner.
+func hasOwnBannerTitle(text []byte) bool {
+	return slices.ContainsFunc(ownBannerTitles, func(t string) bool { return bytes.HasPrefix(text, []byte(t)) })
+}
 
 // ownBannerVersion matches the second line of PNut-Fusion's P1 banner: the
 // version it was built as, then the build date, as OpenSpin's line has them.
@@ -41,7 +51,7 @@ func StripBanner(stdout []byte) []byte {
 	for _, line := range bytes.SplitAfter(stdout, []byte("\n")) {
 		text := bytes.TrimSuffix(bytes.TrimSuffix(line, []byte("\n")), []byte("\r"))
 		if string(text) == bannerTitle || bannerVersion.Match(text) ||
-			bytes.HasPrefix(text, []byte(ownBannerTitle)) || ownBannerVersion.Match(text) {
+			hasOwnBannerTitle(text) || ownBannerVersion.Match(text) {
 			continue
 		}
 		kept = append(kept, line...)

@@ -160,18 +160,32 @@ func classRank(class string) int {
 // ---- ORPHAN ----------------------------------------------------------------
 
 // A block is quoted CLI output when its first non-blank line is the start of
-// the binary's -h output ("pnut-fusion: Usage: ...") or of its -V output
-// ("pnut-fusion v... (Spin2 ...)"); every line of it must then be a line the
-// binary prints. Any other block is read line by line: a line that starts
-// with a pnut-fusion or pnut-ts command is a quoted command, whose options
-// must be in the option table, and a line laid out as an option's help entry
-// must name an option of the table and describe it in the words of the help.
+// the binary's -h output ("pnuts: Usage: ...") or of its -V output
+// ("pnuts v... (Spin2 ...)"), under either name the program is started as; every
+// line of it must then be a line the binary prints. Any other block is read
+// line by line: a line that starts with a pnuts, pnut-fusion or pnut-ts command
+// is a quoted command, whose options must be in the option table, and a line
+// laid out as an option's help entry must name an option of the table and
+// describe it in the words of the help.
 var (
-	helpOpening    = regexp.MustCompile(`^pnut-fusion: Usage: `)
-	versionOpening = regexp.MustCompile(`^pnut-fusion v\S+ \(Spin2 `)
-	commandLine    = regexp.MustCompile(`^\s*(?:\$\s+)?(pnut-fusion|pnut-ts)\s+(.*)$`)
+	helpOpening    = regexp.MustCompile(`^(?:pnuts|pnut-fusion): Usage: `)
+	versionOpening = regexp.MustCompile(`^(?:pnuts|pnut-fusion) v\S+ \(Spin2 `)
+	commandLine    = regexp.MustCompile(`^\s*(?:\$\s+)?(pnuts|pnut-fusion|pnut-ts)\s+(.*)$`)
 	optionEntry    = regexp.MustCompile(`^\s{0,6}((?:-[A-Za-z], )?--[A-Za-z][\w-]*(?: <[^>]+>)?)\s{2,}(\S.*)$`)
 )
+
+// asPnuts reads a line of the binary's output quoted under the alias, pnut-fusion,
+// as the binary prints it under its own name, pnuts: the program is the same
+// and names itself by the name it is started as.
+func asPnuts(l string) string {
+	if rest, ok := strings.CutPrefix(l, "pnut-fusion v"); ok {
+		return "pnuts v" + rest
+	}
+	if rest, ok := strings.CutPrefix(l, "pnut-fusion: Usage: pnut-fusion "); ok {
+		return "pnuts: Usage: pnuts " + rest
+	}
+	return l
+}
 
 func checkBlock(b block, truth Truth, seen *Examined) []Finding {
 	first := ""
@@ -202,12 +216,12 @@ func checkHelpBlock(b block, truth Truth) []Finding {
 	}
 	var out []Finding
 	for i, l := range b.Lines {
-		l = markVersions(strings.TrimRight(l, " \t\r"))
+		l = asPnuts(markVersions(strings.TrimRight(l, " \t\r")))
 		if strings.TrimSpace(l) == "" || have[l] {
 			continue
 		}
 		out = append(out, Finding{classOrphan, b.Doc, b.Line + i, strings.TrimSpace(l),
-			"not a line of pnut-fusion -h; " + nearest(l, helpLines)})
+			"not a line of pnuts -h; " + nearest(l, helpLines)})
 	}
 	return out
 }
@@ -215,12 +229,12 @@ func checkHelpBlock(b block, truth Truth) []Finding {
 func checkVersionBlock(b block, truth Truth) []Finding {
 	var out []Finding
 	for i, l := range b.Lines {
-		l = markVersions(strings.TrimRight(l, " \t\r"))
+		l = asPnuts(markVersions(strings.TrimRight(l, " \t\r")))
 		if strings.TrimSpace(l) == "" || l == truth.VersionLine {
 			continue
 		}
 		out = append(out, Finding{classOrphan, b.Doc, b.Line + i, strings.TrimSpace(l),
-			fmt.Sprintf("not the output of pnut-fusion -V, which prints %q", truth.VersionLine)})
+			fmt.Sprintf("not the output of pnuts -V, which prints %q", truth.VersionLine)})
 	}
 	return out
 }
@@ -580,7 +594,7 @@ func checkCounts(doc string, prose []proseLine, truth Truth, seen *Examined) []F
 		for _, m := range spinRangeRef.FindAllStringSubmatch(p.Text, -1) {
 			seen.CountClaims++
 			if lo, hi := atoi(m[1]), atoi(m[2]); lo != truth.SpinLow || hi != truth.SpinHigh {
-				add(p, m[0], fmt.Sprintf("pnut-fusion -V says Spin2 v%d–v%d", truth.SpinLow, truth.SpinHigh))
+				add(p, m[0], fmt.Sprintf("pnuts -V says Spin2 v%d–v%d", truth.SpinLow, truth.SpinHigh))
 			}
 		}
 	}

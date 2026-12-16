@@ -331,7 +331,7 @@ const (
 
 var fixtureMapRun = cannedAnswer{
 	files:  map[string]string{"top.map": fixtureMap},
-	result: Result{Stdout: []byte("pnut-fusion: Wrote top.map\r\n" + fixtureTree)},
+	result: Result{Stdout: []byte("pnuts: Wrote top.map\r\n" + fixtureTree)},
 }
 
 // unifiedFixture is an area with one case per compared class, and its
@@ -411,7 +411,7 @@ func TestP1UnifiedLegJudges(t *testing.T) {
 		"image: top.spin --tree -m": fixtureMapRun,
 		"usage: top.spin -M":        {result: Result{ExitCode: 1}},
 		"no_image: top.spin -q -o nodir/x.binary": {result: Result{ExitCode: 1,
-			Stderr: []byte("pnut-fusion: ERROR: cannot write nodir/x.binary\r\n")}},
+			Stderr: []byte("pnuts: ERROR: cannot write nodir/x.binary\r\n")}},
 		"too_many: top.spin -q": {result: Result{ExitCode: 1, Stderr: []byte("top.spin:error:too many files\r\n")}},
 	}
 	wrong := map[string]cannedAnswer{
@@ -486,7 +486,7 @@ func TestP1UnifiedLegUnwritableOutput(t *testing.T) {
 	}
 	key := "no_write: top.spin -q -o nodir/x.binary"
 	right := map[string]cannedAnswer{key: {result: Result{ExitCode: 1,
-		Stderr: []byte("pnut-fusion: ERROR: cannot write nodir/x.binary\r\n")}}}
+		Stderr: []byte("pnuts: ERROR: cannot write nodir/x.binary\r\n")}}}
 	if problems := leg.judgeUnified(t, &cannedRunner{answers: right}, plan); len(problems) != 0 {
 		t.Errorf("the right answer: %q", problems)
 	}

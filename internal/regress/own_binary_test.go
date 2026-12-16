@@ -36,7 +36,8 @@ func (a *answeringRunner) Run(_ string, args []string) Result {
 }
 
 const (
-	ownVersionLine   = "pnut-fusion v0.2.0-3-gabc1234-dirty (Spin2 v41–v55)\n"
+	ownVersionLine   = "pnuts v0.2.0-3-gabc1234-dirty (Spin2 v41–v55)\n"
+	aliasVersionLine = "pnut-fusion v0.2.0-3-gabc1234-dirty (Spin2 v41–v55)\n"
 	openSpinVersionV = "Propeller Spin/PASM Compiler 'OpenSpin' (c)2012-2018 Parallax Inc. DBA Parallax Semiconductor.\nVersion 1.00.81 Compiled on Dec  7 2026 09:15:42\n"
 )
 
@@ -49,12 +50,13 @@ func TestIdentifyTellsOurBinaryFromAReference(t *testing.T) {
 		code int
 		own  bool
 	}{
-		{"pnut-fusion", ownVersionLine, 0, true},
+		{"pnuts", ownVersionLine, 0, true},
+		{"pnut-fusion alias", aliasVersionLine, 0, true},
 		{"pnut-ts", "PNut-TS: v1.55.13\n", 0, false},
 		{"OpenSpin", openSpinVersionV, 1, false},
 		{"nothing", "", 0, false},
-		{"pnut-fusion failing", ownVersionLine, 1, false},
-		{"a name that merely contains ours", "my pnut-fusion v1\n", 0, false},
+		{"pnuts failing", ownVersionLine, 1, false},
+		{"a name that merely contains ours", "my pnuts v1\n", 0, false},
 	} {
 		runner := Identify(&answeringRunner{versionOut: tc.out, code: tc.code})
 		if got := isOwn(runner); got != tc.own {
@@ -82,10 +84,11 @@ func TestOwnVersionCheck(t *testing.T) {
 		ok      bool
 	}{
 		{"the stamped version", "0.2.0-3-gabc1234-dirty", ownVersionLine, true},
-		{"a release", "0.2.0", "pnut-fusion v0.2.0 (Spin2 v41–v55)\n", true},
-		{"no suffix", "0.2.0", "pnut-fusion v0.2.0\n", true},
+		{"the alias", "0.2.0-3-gabc1234-dirty", aliasVersionLine, true},
+		{"a release", "0.2.0", "pnuts v0.2.0 (Spin2 v41–v55)\n", true},
+		{"no suffix", "0.2.0", "pnuts v0.2.0\n", true},
 		{"another build", "0.2.0-3-gabc1234", ownVersionLine, false},
-		{"a longer version", "0.2", "pnut-fusion v0.2.0 (Spin2 v41–v55)\n", false},
+		{"a longer version", "0.2", "pnuts v0.2.0 (Spin2 v41–v55)\n", false},
 		{"a reference", "0.2.0", "PNut-TS: v1.55.13\n", false},
 		{"nothing stamped", "", ownVersionLine, false},
 	} {
@@ -202,7 +205,7 @@ func TestP1CasesFailAgainstABinaryThatPrintsNothing(t *testing.T) {
 		own  bool
 	}{
 		{"silent", "exit 0\n", false},
-		{"ours, then silent", "[ \"$1\" = -V ] && echo 'pnut-fusion v9.9.9 (Spin2 v41–v55)'\nexit 0\n", true},
+		{"ours, then silent", "[ \"$1\" = -V ] && echo 'pnuts v9.9.9 (Spin2 v41–v55)'\nexit 0\n", true},
 	} {
 		runner := Identify(stub("stub", tc.body))
 		if isOwn(runner) != tc.own {

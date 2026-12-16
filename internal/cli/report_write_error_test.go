@@ -28,13 +28,13 @@ func TestReportWriteFailures(t *testing.T) {
 		want    string
 	}{
 		{"preprocessor report of the source", "spin_test10.pre", []string{"--regression", "preproc"},
-			"pnut-fusion: ERROR- " + eisdir + "spin_test10.pre'\r\n"},
+			"pnuts: ERROR- " + eisdir + "spin_test10.pre'\r\n"},
 		{"preprocessor report of an object", "spin_test10_child.pre", []string{"--regression", "preproc"},
 			"spin_test10.spin2:7:error:" + eisdir + "spin_test10_child.pre'\r\n"},
 		{"resolver report", "spin_test10.resolv", []string{"--regression", "resolver"},
 			"spin_test10.spin2:1:error:" + eisdir + "spin_test10.resolv'\r\n"},
 		{"preprocessed source of the source", "spin_test10__pre.spin2", []string{"-i"},
-			"pnut-fusion: ERROR- " + eisdir + "spin_test10__pre.spin2'\r\n"},
+			"pnuts: ERROR- " + eisdir + "spin_test10__pre.spin2'\r\n"},
 		{"preprocessed source of an object", "spin_test10_child__pre.spin2", []string{"-i"},
 			"spin_test10.spin2:7:error:" + eisdir + "spin_test10_child__pre.spin2'\r\n"},
 	} {
@@ -61,7 +61,7 @@ func TestReportWriteFailureInAnIncludeFolder(t *testing.T) {
 		"sub/inc.pre/keep": "",
 	})
 	r := testkit.Run(dir, "top.spin2", "-q", "--regression", "preproc")
-	want := "pnut-fusion: ERROR- EISDIR: illegal operation on a directory, open 'sub/inc.pre'\r\n"
+	want := "pnuts: ERROR- EISDIR: illegal operation on a directory, open 'sub/inc.pre'\r\n"
 	if r.Code != 1 || r.Stderr != want {
 		t.Errorf("exit %d, stderr %q, want exit 1, stderr %q", r.Code, r.Stderr, want)
 	}

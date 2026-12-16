@@ -1,8 +1,8 @@
 # PNut-Fusion build, test and coverage entry points.
 #
-#   make            build ./dist/pnut-fusion for this machine
+#   make            build ./dist/pnuts for this machine
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
-#   make regress    builds dist/pnut-fusion with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary; prints each declared case
+#   make regress    builds dist/pnuts with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary; prints each declared case
 #   make regress-inproc the same suites with the compiler called from the test process, for development speed; builds nothing and certifies nothing
 #   make release-linux VERSION=x.y.z  builds the release's two Linux binaries, as release.yml builds them, from a clone of HEAD tagged v<VERSION> -> dist/release-linux/ with the sha256 lines of the tag message; HEAD must be committed
 #   make regress-release VERSION=x.y.z  the golden suites against both binaries of release-linux (the amd64 one under emulation on an arm64 host)
@@ -24,10 +24,10 @@
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
 
-BINARY  := pnut-fusion
-MAIN    := ./cmd/pnut-fusion
+BINARY  := pnuts
+MAIN    := ./cmd/pnuts
 DIST    := dist
-# The version is carried in the binary (pnut-fusion -V). Release builds pass
+# The version is carried in the binary (pnuts -V). Release builds pass
 # VERSION from the tag; local builds take it from the nearest tag.
 VERSION ?= $(or $(patsubst v%,%,$(shell git describe --tags --always --dirty 2>/dev/null)),dev)
 # Fixed once, so the version stamped into the binary and the one the regression
@@ -108,7 +108,7 @@ test:
 	go test -race ./...
 
 # The certifying run: the golden suites (P2, then the P1 areas that are listed)
-# against dist/pnut-fusion, built just now with the release flags and run as the
+# against dist/pnuts, built just now with the release flags and run as the
 # binary it is. The harness tells it from a reference by its own -V, and holds
 # its -V to VERSION, the string stamped into it by the build above, which it is
 # given in the environment. REGRESS_RUN narrows the run, as go test -run.
@@ -143,7 +143,7 @@ release-linux:
 # ships when their hashes match; an arm64 host runs the amd64 one under
 # emulation. Each binary is held to the version it was built with.
 regress-release: release-linux
-	@for bin in pnut-fusion-linux-arm64 pnut-fusion-linux-x64; do \
+	@for bin in linux-arm64/pnuts linux-x64/pnuts; do \
 	  echo "regress-release: $$bin"; \
 	  PNUT_FUSION_COMPILER=$(abspath $(RELEASE_LINUX))/$$bin PNUT_FUSION_P1_COMPILER=$(abspath $(RELEASE_LINUX))/$$bin PNUT_FUSION_STAMPED_VERSION=$(VERSION) $(REGRESS) -run '$(REGRESS_RUN)' || exit 1; \
 	done

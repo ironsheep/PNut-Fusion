@@ -13,10 +13,10 @@ import (
 // Texts every run without -q starts with, for an invocation with version
 // 1.2.3 and no build date.
 const (
-	bannerOut = "pnut-fusion: * Propeller Spin2/PASM2 Compiler 'pnut-fusion' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.\r\n" +
-		"pnut-fusion: * Version 1.2.3, Build date: unknown\r\n"
-	versionOut = "pnut-fusion v1.2.3 (Spin2 v41–v55)\n"
-	helpStart  = "\npnut-fusion: Usage: pnut-fusion [options] filename\n"
+	bannerOut = "pnuts: * Propeller Spin2/PASM2 Compiler 'pnuts' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.\r\n" +
+		"pnuts: * Version 1.2.3, Build date: unknown\r\n"
+	versionOut = "pnuts v1.2.3 (Spin2 v41–v55)\n"
+	helpStart  = "\npnuts: Usage: pnuts [options] filename\n"
 )
 
 // outcome is what one run of the command must produce.
@@ -35,9 +35,9 @@ var (
 
 // rejected is the report of a command line the option table refuses.
 func rejected(msg, suggestion string) outcome {
-	stderr := "pnut-fusion: error: " + msg + "\n"
+	stderr := "pnuts: error: " + msg + "\n"
 	if suggestion != "" {
-		stderr = "pnut-fusion: error: " + msg + "\n" + suggestion + "\n"
+		stderr = "pnuts: error: " + msg + "\n" + suggestion + "\n"
 	}
 	return outcome{code: 1, stdout: usageHint, stderr: stderr}
 }
@@ -62,7 +62,7 @@ func (want outcome) check(t *testing.T, args []string) {
 // TestCommandLineRules checks commander's rules row by row: how Parse reads
 // each command line, and what Run then writes. Each row's observed field is
 // what pnut-ts 1.55.13 did with the same arguments (its PNut-TS: and
-// pnut-ts: prefixes are pnut-fusion: here).
+// pnut-ts: prefixes are pnuts: here).
 func TestCommandLineRules(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -85,7 +85,7 @@ func TestCommandLineRules(t *testing.T) {
 		{name: "-h after -- is an operand", args: []string{"--", "-h"},
 			opts: &cmdline.Options{Operands: []string{"-h"}},
 			run: outcome{code: 1, stdout: bannerOut,
-				stderr: "pnut-fusion: ERROR- File [-h] does not exist or is not a .spin2 file!\r\n"},
+				stderr: "pnuts: ERROR- File [-h] does not exist or is not a .spin2 file!\r\n"},
 			observed: "the banner, no echo, ERROR- File [-h] does not exist..., no Aborted!, exit 1"},
 		{name: "version after an unknown option", args: []string{"--bogus", "-V"}, parseErr: cmdline.ErrVersion,
 			run: versionShown, observed: "PNut-TS: v1.55.13, exit 0"},
@@ -95,18 +95,18 @@ func TestCommandLineRules(t *testing.T) {
 			run: rejected("unknown option '-44'", ""), observed: "error: unknown option '-44', exit 1"},
 		{name: "a lone dash is an operand", args: []string{"-"},
 			opts: &cmdline.Options{Operands: []string{"-"}},
-			run: outcome{code: 1, stdout: bannerOut + "pnut-fusion: * pnut-fusion -\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- File [-] does not exist or is not a .spin2 file!\r\n"},
+			run: outcome{code: 1, stdout: bannerOut + "pnuts: * pnuts -\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- File [-] does not exist or is not a .spin2 file!\r\n"},
 			observed: "ERROR- File [-] does not exist or is not a .spin2 file!, Aborted!, exit 1"},
 		{name: "no arguments ask for a file", args: []string{},
 			opts: &cmdline.Options{},
-			run: outcome{code: 1, stdout: bannerOut + "pnut-fusion: * pnut-fusion \r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+			run: outcome{code: 1, stdout: bannerOut + "pnuts: * pnuts \r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "the banner, the echo, ERROR- Missing filename argument, Aborted!, exit 1"},
 		{name: "an extension of neither chip is a P2 file that does not exist", args: []string{"top.txt"},
 			opts: &cmdline.Options{Operands: []string{"top.txt"}},
-			run: outcome{code: 1, stdout: bannerOut + "pnut-fusion: * pnut-fusion top.txt\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- File [top.txt] does not exist or is not a .spin2 file!\r\n"},
+			run: outcome{code: 1, stdout: bannerOut + "pnuts: * pnuts top.txt\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- File [top.txt] does not exist or is not a .spin2 file!\r\n"},
 			observed: "ERROR- File [top.txt] does not exist or is not a .spin2 file!, Aborted!, exit 1"},
 		{name: "-V as an option's value still ends the run", args: []string{"-o", "-V", "ok.spin2"},
 			opts: &cmdline.Options{Output: "-V", Operands: []string{"ok.spin2"}},
@@ -124,8 +124,8 @@ func TestCommandLineRules(t *testing.T) {
 			run: rejected("unknown option '-x'", ""), observed: "error: unknown option '-x', exit 1"},
 		{name: "a cluster ending in a dash leaves the terminator", args: []string{"-l-"},
 			opts: &cmdline.Options{List: true},
-			run: outcome{code: 1, stdout: bannerOut + "pnut-fusion: * pnut-fusion -l-\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+			run: outcome{code: 1, stdout: bannerOut + "pnuts: * pnuts -l-\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "ERROR- Missing filename argument, Aborted!, exit 1"},
 		{name: "a cluster ending in -h leaves --h", args: []string{"-l-h"}, usage: "unknown option '--h'",
 			run: rejected("unknown option '--h'", ""), observed: "error: unknown option '--h', exit 1"},
@@ -150,46 +150,46 @@ func TestCommandLineRules(t *testing.T) {
 			observed: "error: option '--log <objectName...>' argument '' is invalid..., exit 1"},
 		{name: "-D takes an empty value", args: []string{"-D", ""},
 			opts: &cmdline.Options{Define: []string{""}},
-			run: outcome{code: 1, stdout: bannerOut + "pnut-fusion: * pnut-fusion -D \r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- -D \"\" is not a valid preprocessor symbol name\r\n" +
-					"pnut-fusion: ERROR- Missing filename argument\r\n"},
+			run: outcome{code: 1, stdout: bannerOut + "pnuts: * pnuts -D \r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- -D \"\" is not a valid preprocessor symbol name\r\n" +
+					"pnuts: ERROR- Missing filename argument\r\n"},
 			observed: `ERROR- -D "" is not a valid preprocessor symbol name, ERROR- Missing filename argument`},
 		{name: "-o takes an empty value", args: []string{"-o", ""},
 			opts: &cmdline.Options{},
-			run: outcome{code: 1, stdout: bannerOut + "pnut-fusion: * pnut-fusion -o \r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+			run: outcome{code: 1, stdout: bannerOut + "pnuts: * pnuts -o \r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "options { output: '' }, ERROR- Missing filename argument"},
 		{name: "--cache-dir= takes an empty value", args: []string{"--cache-dir="},
 			opts: &cmdline.Options{}, run: outcome{code: 1,
-				stdout: bannerOut + "pnut-fusion: * pnut-fusion --cache-dir=\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+				stdout: bannerOut + "pnuts: * pnuts --cache-dir=\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "options { cacheDir: '' }, ERROR- Missing filename argument"},
 		{name: "-I= takes the equals sign", args: []string{"-I="},
 			opts: &cmdline.Options{Include: []string{"="}}, run: outcome{code: 1,
-				stdout: bannerOut + "pnut-fusion: * pnut-fusion -I=\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+				stdout: bannerOut + "pnuts: * pnuts -I=\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "options { Include: [ '=' ] }, ERROR- Missing filename argument"},
 		{name: "-D takes the terminator", args: []string{"-D", "--"},
 			opts: &cmdline.Options{Define: []string{"--"}}, run: outcome{code: 1,
-				stdout: bannerOut + "pnut-fusion: * pnut-fusion -D --\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- -D -- is not a valid preprocessor symbol name\r\n" +
-					"pnut-fusion: ERROR- Missing filename argument\r\n"},
+				stdout: bannerOut + "pnuts: * pnuts -D --\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- -D -- is not a valid preprocessor symbol name\r\n" +
+					"pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "ERROR- -D -- is not a valid preprocessor symbol name, ERROR- Missing filename argument"},
 		{name: "a list option keeps taking values", args: []string{"--pass", "con-block", "elementize", "-q"},
 			opts:     &cmdline.Options{Pass: []string{"con-block", "elementize"}, Quiet: true},
-			run:      outcome{code: 1, stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+			run:      outcome{code: 1, stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "pass: [ 'con-block', 'elementize' ], ERROR- Missing filename argument"},
 		{name: "repeats of a list option accumulate across forms", args: []string{"--pass", "con-block", "--pass=elementize"},
 			opts: &cmdline.Options{Pass: []string{"con-block", "elementize"}},
 			run: outcome{code: 1,
-				stdout: bannerOut + "pnut-fusion: * pnut-fusion --pass con-block --pass=elementize\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+				stdout: bannerOut + "pnuts: * pnuts --pass con-block --pass=elementize\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "pass: [ 'con-block', 'elementize' ]"},
 		{name: "repeated --log accumulates", args: []string{"--log=all", "--log", "preproc"},
 			opts: &cmdline.Options{Log: []string{"all", "preproc"}},
 			run: outcome{code: 1,
-				stdout: bannerOut + "pnut-fusion: * pnut-fusion --log=all --log preproc\r\npnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Missing filename argument\r\n"},
+				stdout: bannerOut + "pnuts: * pnuts --log=all --log preproc\r\npnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Missing filename argument\r\n"},
 			observed: "log: [ 'all', 'preproc' ]"},
 		{name: "every repeat is checked against the choices", args: []string{"--log=all", "--log=x"},
 			usage:    "option '--log <objectName...>' argument 'x' is invalid. Allowed choices are all, outline, compiler, elementizer, parser, distiller, preproc, resolver.",
@@ -198,7 +198,7 @@ func TestCommandLineRules(t *testing.T) {
 		{name: "--regression offers only preproc and resolver", args: []string{"--regression", "element"},
 			usage:    "option '--regression <testName...>' argument 'element' is invalid. Allowed choices are resolver, preproc.",
 			run:      rejected("option '--regression <testName...>' argument 'element' is invalid. Allowed choices are resolver, preproc.", ""),
-			observed: "pnut-ts also allows element; pnut-fusion has no element report"},
+			observed: "pnut-ts also allows element; pnuts has no element report"},
 
 		// Suggestions, through the whole report.
 		{name: "one suggestion", args: []string{"--define"}, usage: "unknown option '--define'",

@@ -30,11 +30,15 @@ import (
 
 // Texts the driver reports.
 const (
-	signOn          = "Propeller Spin2/PASM2 Compiler 'pnut-fusion' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc."
 	errMoreThanOne  = "Compiling more than one .spin2 files at a time, not supported!"
 	errNoFilename   = "Missing filename argument"
 	defaultCacheDir = ".pnut-fusion-cache"
 )
+
+// signOn is the sign-on line of a P2 build run as program.
+func signOn(program string) string {
+	return "Propeller Spin2/PASM2 Compiler '" + program + "' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc."
+}
 
 // session is one run of the command after its arguments parsed: what it
 // resolved and what it decided, step by step.
@@ -151,10 +155,10 @@ func (s *session) run() int {
 		return 1
 	}
 	if !o.Quiet {
-		s.report.info("* " + signOn)
+		s.report.info("* " + signOn(s.env.program()))
 		s.report.info("* Version " + s.env.Version + ", Build date: " + buildDate(s.env.Built))
 		if !showingHelp {
-			s.report.info("* " + programName + " " + strings.Join(s.args, " "))
+			s.report.info("* " + s.env.program() + " " + strings.Join(s.args, " "))
 		}
 	}
 

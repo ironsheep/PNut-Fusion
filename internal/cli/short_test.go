@@ -14,7 +14,7 @@ import (
 func TestShortDebugMessage(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"emptySpinFile.spin2": ""})
 	r := testkit.Run(dir, "--debug", "emptySpinFile.spin2")
-	if !hasLine(r.Stdout, "pnut-fusion: Compiling with DEBUG\r\n") {
+	if !hasLine(r.Stdout, "pnuts: Compiling with DEBUG\r\n") {
 		t.Errorf("stdout lacks the DEBUG line:\n%q", r.Stdout)
 	}
 }
@@ -22,7 +22,7 @@ func TestShortDebugMessage(t *testing.T) {
 func TestShortVerboseMessage(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"emptySpinFile.spin2": ""})
 	r := testkit.Run(dir, "--verbose", "emptySpinFile.spin2")
-	if !hasLine(r.Stdout, "pnut-fusion: Verbose output is enabled\r\n") {
+	if !hasLine(r.Stdout, "pnuts: Verbose output is enabled\r\n") {
 		t.Errorf("stdout lacks the verbose line:\n%q", r.Stdout)
 	}
 }

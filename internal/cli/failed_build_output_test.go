@@ -23,7 +23,7 @@ func wroteLines(text string) []string {
 // A build that fails after its outputs are composed deletes them, so it must
 // not say that it wrote them. The hub RAM check runs once the object, the
 // listing and the map are complete; pnut-ts 1.55.13 announces all three with a
-// "Wrote" line and then removes them. pnut-fusion prints only the diagnostic:
+// "Wrote" line and then removes them. pnuts prints only the diagnostic:
 // its stderr and exit code are those of pnut-ts, its stdout carries no "Wrote"
 // line, and nothing is left on disk. The control is the same options on a
 // program that builds, which does announce every file it writes.
@@ -58,7 +58,7 @@ func TestAFailedBuildReportsNoFileAsWritten(t *testing.T) {
 		for _, name := range []string{"ok.obj", "ok.lst", "ok.map", "ok.bin"} {
 			found := false
 			for _, line := range lines {
-				found = found || strings.HasPrefix(line, "pnut-fusion: Wrote "+name)
+				found = found || strings.HasPrefix(line, "pnuts: Wrote "+name)
 			}
 			if !found {
 				t.Errorf("no \"Wrote %s\" line in %q", name, lines)

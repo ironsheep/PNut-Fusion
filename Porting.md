@@ -34,7 +34,7 @@ Additional pages:
 - [ERRATA](ERRATA.md) - errors we carry from PNut v55, with workarounds
 - [ChangeLog](CHANGELOG.md) - history of releases
 
-The behaviour on this page is PNut-TS 1.55.13's, and each case below was run on both `pnut-fusion` and `pnut-ts` 1.55.13 with the same result. The PNut side comes from the PNut-TS porting guide, which lists the full set of PNut's limits; we ran only what a Go compiler could be asked.
+The behaviour on this page is PNut-TS 1.55.13's, and each case below was run on both `pnuts` and `pnut-ts` 1.55.13 with the same result. The PNut side comes from the PNut-TS porting guide, which lists the full set of PNut's limits; we ran only what a Go compiler could be asked.
 
 ## Limits PNut has and PNut-Fusion does not
 

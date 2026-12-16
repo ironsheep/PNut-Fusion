@@ -22,13 +22,13 @@ const (
 const spinImageSize = 28
 
 // echo is the banner and the command line a run without -q prints first.
-func echo(args string) string { return bannerOut + "pnut-fusion: * pnut-fusion " + args + "\r\n" }
+func echo(args string) string { return bannerOut + "pnuts: * pnuts " + args + "\r\n" }
 
 // p1Compiled is a run without -q, args, that compiles spinSource for P1 to
 // the image bin.
 func p1Compiled(args, bin string) outcome {
-	return outcome{code: 0, stdout: echo(args) + "pnut-fusion: Wrote " + bin + " (" + strconv.Itoa(spinImageSize) + " bytes)\r\n" +
-		"pnut-fusion: Done\r\n"}
+	return outcome{code: 0, stdout: echo(args) + "pnuts: Wrote " + bin + " (" + strconv.Itoa(spinImageSize) + " bytes)\r\n" +
+		"pnuts: Done\r\n"}
 }
 
 // TestTargetChoice checks which chip a command line compiles for and which
@@ -36,7 +36,7 @@ func p1Compiled(args, bin string) outcome {
 // name with no extension can be, then P2.
 func TestTargetChoice(t *testing.T) {
 	p2Compiled := func(bin string) outcome {
-		return outcome{code: 0, stdout: "pnut-fusion: Wrote " + bin + " (", prefix: true}
+		return outcome{code: 0, stdout: "pnuts: Wrote " + bin + " (", prefix: true}
 	}
 	both := testkit.Files{"t.spin": spinSource, "t.spin2": spin2Source}
 	for _, tc := range []struct {
@@ -73,15 +73,15 @@ func TestTargetChoice(t *testing.T) {
 		{name: "--openspin -p2 is an error", files: both, args: []string{"--openspin", "t", "-p2"},
 			want: rejected("option '--openspin' cannot be used with option '-p2'", "")},
 		{name: "an unknown extension is P2, as before", files: testkit.Files{"top.txt": spinSource},
-			args: []string{"top.txt"}, want: outcome{code: 1, stdout: echo("top.txt") + "pnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- File [top.txt] does not exist or is not a .spin2 file!\r\n"}},
+			args: []string{"top.txt"}, want: outcome{code: 1, stdout: echo("top.txt") + "pnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- File [top.txt] does not exist or is not a .spin2 file!\r\n"}},
 		{name: "a missing P1 file", files: testkit.Files{}, args: []string{"-p1", "gone"},
-			want: outcome{code: 1, stdout: echo("-p1 gone") + "pnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- File [gone] does not exist or is not a .spin file!\r\n"}},
+			want: outcome{code: 1, stdout: echo("-p1 gone") + "pnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- File [gone] does not exist or is not a .spin file!\r\n"}},
 		{name: "a P1 output that is the source is refused", files: testkit.Files{"top.spin": spinSource},
 			args: []string{"-o", "top.spin", "top.spin"}, want: outcome{code: 1,
-				stdout: echo("-o top.spin top.spin") + "pnut-fusion: Aborted!\r\n",
-				stderr: "pnut-fusion: ERROR- Output file [top.spin] would overwrite the source\r\n"}},
+				stdout: echo("-o top.spin top.spin") + "pnuts: Aborted!\r\n",
+				stderr: "pnuts: ERROR- Output file [top.spin] would overwrite the source\r\n"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := testkit.Dir(t, tc.files)
@@ -124,7 +124,7 @@ func TestRefusalsNameTheChip(t *testing.T) {
 	} {
 		dir := testkit.Dir(t, files)
 		r := testkit.Invocation{Dir: dir, Version: "1.2.3"}.Run(tc.args...)
-		if want := "pnut-fusion: error: " + tc.msg + "\n"; r.Code != 1 || r.Stderr != want || r.Stdout != usageHint {
+		if want := "pnuts: error: " + tc.msg + "\n"; r.Code != 1 || r.Stderr != want || r.Stdout != usageHint {
 			t.Errorf("Run(%q): exit %d, stdout %q, stderr %q; want exit 1 and %q", tc.args, r.Code, r.Stdout, r.Stderr, want)
 		}
 	}
@@ -138,7 +138,7 @@ func TestRefusalsNameTheChip(t *testing.T) {
 func TestP1TakesTheSharedOptions(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"top.spin": spinSource})
 	args := []string{"-q", "-a", "-F", "-M", "65536", "--no-preprocess", "-C", "-I", ".", "-D", "X", "--", "top.spin"}
-	want := "pnut-fusion: Wrote top.binary (28 bytes)\r\npnut-fusion: Wrote top.eeprom (65536 bytes)\r\n"
+	want := "pnuts: Wrote top.binary (28 bytes)\r\npnuts: Wrote top.eeprom (65536 bytes)\r\n"
 	if r := (testkit.Invocation{Dir: dir}).Run(args...); r.Code != 0 || r.Stdout != want || r.Stderr != "" {
 		t.Errorf("Run(%q): exit %d, stdout %q, stderr %q; want exit 0 and %q", args, r.Code, r.Stdout, r.Stderr, want)
 	}
@@ -149,14 +149,14 @@ func TestP1TakesTheSharedOptions(t *testing.T) {
 		{"-i", "preprocessed source"},
 	} {
 		r := testkit.Invocation{Dir: dir}.Run("-q", opt.word, "top.spin")
-		want := "pnut-fusion: ERROR- P1 (Spin/PASM) " + opt.what + " is not in this build yet\r\n"
+		want := "pnuts: ERROR- P1 (Spin/PASM) " + opt.what + " is not in this build yet\r\n"
 		if r.Code != 1 || r.Stdout != "" || r.Stderr != want {
 			t.Errorf("%s: exit %d, stdout %q, stderr %q; want exit 1 and %q", opt.word, r.Code, r.Stdout, r.Stderr, want)
 		}
 	}
 	r := testkit.Invocation{Dir: dir, Version: "1.2.3"}.Run("-D", "FOO=1", "--", "top.spin")
-	refused := outcome{code: 1, stdout: echo("-D FOO=1 -- top.spin") + "pnut-fusion: Aborted!\r\n",
-		stderr: "pnut-fusion: ERROR- -D FOO=1 is not supported; -D takes a presence-only symbol name (use -D FOO)\r\n"}
+	refused := outcome{code: 1, stdout: echo("-D FOO=1 -- top.spin") + "pnuts: Aborted!\r\n",
+		stderr: "pnuts: ERROR- -D FOO=1 is not supported; -D takes a presence-only symbol name (use -D FOO)\r\n"}
 	if r.Code != refused.code || r.Stdout != refused.stdout || r.Stderr != refused.stderr {
 		t.Errorf("-D FOO=1 on P1: exit %d\nstdout %q\nstderr %q\nwant %+v", r.Code, r.Stdout, r.Stderr, refused)
 	}
@@ -235,7 +235,7 @@ func TestP1AltBinChangesNothing(t *testing.T) {
 func TestP1DatOnly(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\nDAT\n  long 5, 6\n"})
 	r := testkit.Invocation{Dir: dir}.Run("-q", "--dat-only", "top.spin")
-	if want := "pnut-fusion: Wrote top.dat (8 bytes)\r\n"; r.Code != 0 || r.Stdout != want {
+	if want := "pnuts: Wrote top.dat (8 bytes)\r\n"; r.Code != 0 || r.Stdout != want {
 		t.Fatalf("exit %d, stdout %q, stderr %q; want %q", r.Code, r.Stdout, r.Stderr, want)
 	}
 	got, err := os.ReadFile(filepath.Join(dir, "top.dat"))
@@ -262,7 +262,7 @@ func TestP1UnusedRemoval(t *testing.T) {
 		t.Fatal(err)
 	}
 	r := testkit.Invocation{Dir: dir}.Run("-u", "top.spin")
-	wrote := strings.Index(r.Stdout, "pnut-fusion: Wrote top.binary")
+	wrote := strings.Index(r.Stdout, "pnuts: Wrote top.binary")
 	at := strings.Index(r.Stdout, removal)
 	if r.Code != 0 || at < 0 || wrote < at || strings.Contains(r.Stdout, "Unused Methods:") {
 		t.Errorf("-u: exit %d, stdout %q; want the counts before the Wrote line", r.Code, r.Stdout)
@@ -345,13 +345,13 @@ func TestOpenSpinLongPath(t *testing.T) {
 }
 
 // TestOpenSpin checks a run under --openspin: OpenSpin's command line, its
-// banner under pnut-fusion's name, its usage text and exit codes, then the P1
+// banner under the program's own name, its usage text and exit codes, then the P1
 // compile.
 func TestOpenSpin(t *testing.T) {
 	const (
-		title   = "Propeller Spin/PASM Compiler 'pnut-fusion' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.\n"
+		title   = "Propeller Spin/PASM Compiler 'pnuts' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.\n"
 		banner  = title + "Version 1.2.3 Compiled on unknown\n"
-		usageAt = "usage: pnut-fusion --openspin\n"
+		usageAt = "usage: pnuts --openspin\n"
 	)
 	files := testkit.Files{"top.spin": spinSource, "t.spin": spinSource, "t.spin2": spin2Source, "top.txt": ""}
 	for _, tc := range []struct {

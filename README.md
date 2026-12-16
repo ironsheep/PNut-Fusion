@@ -63,18 +63,18 @@ The features of this implementation are:
 Compile a P2 program, leaving a `.bin` file beside it, or add `-l` for a `.lst` listing too:
 
 ```bash
-pnut-fusion my-top-level.spin2
-pnut-fusion -l my-top-level.spin2
+pnuts my-top-level.spin2
+pnuts -l my-top-level.spin2
 ```
 
 Compile a P1 program, leaving a `.binary` file beside it, or add `-F` for the `.eeprom` image too, and `-m` for the memory map:
 
 ```bash
-pnut-fusion my-top-level.spin
-pnut-fusion -F -m my-top-level.spin
+pnuts my-top-level.spin
+pnuts -F -m my-top-level.spin
 ```
 
-`pnut-fusion -h` shows every option, and `pnut-fusion -V` shows the version and the Spin2 versions it compiles. [CommandLine](CommandLine.md) has both, option by option, and [Reports](Reports.md) shows what the report options write.
+`pnuts -h` shows every option, and `pnuts -V` shows the version and the Spin2 versions it compiles. Each package also holds `pnut-fusion`, a second name for the same program: it behaves identically and names itself `pnut-fusion` when you start it by that name. [CommandLine](CommandLine.md) has both, option by option, and [Reports](Reports.md) shows what the report options write.
 
 ## Installing PNut-Fusion
 
@@ -97,11 +97,11 @@ The general steps:
 
 1. Identify and download the .zip file for your platform and architecture (from the latest release).
 1. Unzip the file:
-   - **Windows/Linux**: creates a `pnut-fusion-<platform>-{MMmmpp}/` folder with the `pnut_fusion/` folder one level down, containing the executable
+   - **Windows/Linux**: creates a `pnut-fusion-<platform>-{MMmmpp}/` folder with the `pnut_fusion/` folder one level down, containing the executable and its `pnut-fusion` alias
    - **macOS**: contains a DMG installer
 1. On **Windows** and **Linux** move the `pnut_fusion/` folder to your preferred install location. On **macOS** open the DMG and drag the `pnut_fusion/` folder to the /Applications folder.
-1. Set up an environment variable (typically PATH) so that the **pnut-fusion** executable can be run from anywhere.
-1. Run `pnut-fusion -V` to check it. A release prints its own version, for example `pnut-fusion v0.2.0 (Spin2 v41–v55)`.
+1. Set up an environment variable (typically PATH) so that the **pnuts** executable (and **pnut-fusion**, its alias) can be run from anywhere.
+1. Run `pnuts -V` to check it. A release prints its own version, for example `pnuts v0.2.0 (Spin2 v41–v55)`.
 
 **NOTE:** *The macOS installers are signed and notarized, so they should run without Gatekeeper warnings. The Windows and Linux zips are not signed. See [PACKAGING](PACKAGING.md) for how each is built.*
 

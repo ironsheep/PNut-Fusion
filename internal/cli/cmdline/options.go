@@ -1,4 +1,4 @@
-// Package cmdline defines the pnut-fusion command line: the option table,
+// Package cmdline defines the pnuts command line: the option table,
 // the parser that reads arguments against it, and the parsed result.
 //
 // The parser follows the rules of the commander library (version 12.1.0)

@@ -35,8 +35,8 @@ func TestMain(m *testing.M) {
 			return 1
 		}
 		defer func() { _ = os.RemoveAll(dir) }()
-		testBinary = filepath.Join(dir, "pnut-fusion")
-		build := exec.Command("go", "build", "-ldflags", "-X main.version=9.9.9", "-o", testBinary, "./cmd/pnut-fusion")
+		testBinary = filepath.Join(dir, "pnuts")
+		build := exec.Command("go", "build", "-ldflags", "-X main.version=9.9.9", "-o", testBinary, "./cmd/pnuts")
 		build.Dir = repo
 		if msg, err := build.CombinedOutput(); err != nil {
 			fmt.Fprintf(os.Stderr, "go build: %v\n%s", err, msg)
@@ -223,14 +223,15 @@ func TestEachCheckSeesItsSeed(t *testing.T) {
 		{"option count", classCount, "The tool takes 3 options.", "3 options"},
 		{"spin range", classCount, "It compiles Spin2 v41–v54 sources.", "Spin2 v41–v54"},
 		{"pass tally", classCount, fmt.Sprintf("The golden run passes %d/%d pass.", cases, cases-1), fmt.Sprintf("%d/%d pass", cases, cases-1)},
-		{"unknown long option", classOrphan, "```\npnut-fusion --frobnicate x.spin2\n```", "--frobnicate"},
+		{"unknown long option", classOrphan, "```\npnuts --frobnicate x.spin2\n```", "--frobnicate"},
+		{"unknown option of the alias", classOrphan, "```\npnut-fusion --frobnicate x.spin2\n```", "--frobnicate"},
 		{"unknown short option", classOrphan, "```\n$ pnut-ts -vZ x.spin2\n```", "-Z"},
 		{"option entry not in the table", classOrphan, "```\n  --nonesuch <n>      Does nothing\n```", "--nonesuch"},
 		{"option entry with a stale description", classOrphan, "```\n  -d, --debug                 Compile with TRACE\n```", "Compile with TRACE"},
 		{"quoted message the binary does not print", classOrphan, "It reports `Zorbled <name>.map` when done.", "Zorbled"},
 		{"quoted version line", classOrphan, "```text\npnut-fusion v1.2.3 (Spin2 v41–v54)\n```", "v54"},
 	}
-	controls := "The corpus has the right number of cases. It reports `Wrote <name>.map`.\n```\npnut-fusion -vl -D FOO -o out -- x.spin2\n  -d, --debug                 Compile with DEBUG\n```"
+	controls := "The corpus has the right number of cases. It reports `Wrote <name>.map`.\n```\npnuts -vl -D FOO -o out -- x.spin2\n  -d, --debug                 Compile with DEBUG\n```"
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			cfg := seeded(t, map[string]func(string) string{"README.md": appendTo(controls + "\n" + tt.seed)})

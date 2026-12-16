@@ -91,8 +91,8 @@ one build agree byte for byte. The image numbers in it mean what they mean in
 the map: two instances with the same number share one image.
 
 ```text
-$ pnut-fusion -q -t map_demo.spin
-pnut-fusion: Wrote map_demo.binary (172 bytes)
+$ pnuts -q -t map_demo.spin
+pnuts: Wrote map_demo.binary (172 bytes)
 === OBJECT TREE ===
 
   Instance       Image  Source
@@ -924,7 +924,7 @@ PUB put(value)
 Compiled with:
 
 ```
-pnut-fusion -m map_demo.spin2
+pnuts -m map_demo.spin2
 ```
 
 `map_demo.map` (the `Generated:` value varies; the hub base is that of a build
@@ -1395,7 +1395,7 @@ PUB put(value)
 Compiled with:
 
 ```
-pnut-fusion -m map_demo.spin
+pnuts -m map_demo.spin
 ```
 
 `map_demo.map` as the P1 compile writes it (the `Generated:` value varies; the

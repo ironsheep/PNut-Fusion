@@ -30,8 +30,8 @@ const exitTooManyFiles = 254
 // p1Unsupported ends a P1 run that asks for what this build cannot do yet:
 // what names it. It writes one line to w, ending with newline, and returns
 // the exit code 1.
-func p1Unsupported(w io.Writer, what, newline string) int {
-	_, _ = io.WriteString(w, programName+": ERROR- P1 (Spin/PASM) "+what+" is not in this build yet"+newline)
+func p1Unsupported(w io.Writer, program, what, newline string) int {
+	_, _ = io.WriteString(w, program+": ERROR- P1 (Spin/PASM) "+what+" is not in this build yet"+newline)
 	return 1
 }
 
@@ -85,7 +85,7 @@ func writeImage(dir, name string, data []byte) error {
 func (s *session) compileP1() int {
 	o := &s.opts
 	if o.Intermediate {
-		return p1Unsupported(s.env.Stderr, "preprocessed source", "\r\n")
+		return p1Unsupported(s.env.Stderr, s.env.program(), "preprocessed source", "\r\n")
 	}
 	cfg := program.Config{
 		Top:          s.source,

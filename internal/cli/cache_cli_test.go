@@ -74,7 +74,7 @@ func TestCacheVerify(t *testing.T) {
 		if r.Code != 1 {
 			t.Errorf("exit %d", r.Code)
 		}
-		if !strings.HasPrefix(r.Stderr, "pnut-fusion: ERROR- --cache-verify: the uncached reference compile failed, so nothing could be verified.\n") {
+		if !strings.HasPrefix(r.Stderr, "pnuts: ERROR- --cache-verify: the uncached reference compile failed, so nothing could be verified.\n") {
 			t.Errorf("stderr %q", r.Stderr)
 		}
 		if strings.Contains(r.Stdout, "verified") {
@@ -207,7 +207,7 @@ func TestDuplicateSourceWarning(t *testing.T) {
 			"top.spin2":          "CON\n  _clkfreq = 200_000_000\nOBJ\n  a : \"helper\"\n  b : \"helper2\"\nPUB main() : r\n  r := a.value() + b.value()\n",
 		})
 		r := testkit.Run(dir, "-I", filepath.Join(dir, "libA"), "-I", filepath.Join(dir, "libB"), "top.spin2")
-		warning := "pnut-fusion: WARNING: Duplicate source: [" + filepath.Join(dir, "libB", "helper2.spin2") + "] is byte-identical to [" +
+		warning := "pnuts: WARNING: Duplicate source: [" + filepath.Join(dir, "libB", "helper2.spin2") + "] is byte-identical to [" +
 			filepath.Join(dir, "libA", "helper.spin2") + "]. Both were compiled as separate objects. " +
 			"Consider referencing one copy, via -I, so edits cannot drift between them.\r\n"
 		if !strings.Contains(r.Stdout, warning) {
@@ -376,7 +376,7 @@ func TestCacheClearWithNoSourceFile(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(cacheDir, "entry")); err == nil {
 		t.Error("the entry is still there")
 	}
-	if !strings.Contains(r.Stdout, "pnut-fusion: Cleared object cache: "+cacheDir+"\r\n") {
+	if !strings.Contains(r.Stdout, "pnuts: Cleared object cache: "+cacheDir+"\r\n") {
 		t.Errorf("stdout %q", r.Stdout)
 	}
 	// A folder that is not there is nothing to clear, said only in verbose output.
@@ -385,7 +385,7 @@ func TestCacheClearWithNoSourceFile(t *testing.T) {
 		t.Errorf("clearing nothing: exit %d, stdout %q", again.Code, again.Stdout)
 	}
 	verbose := testkit.Run(dir, "-q", "-v", "--cache-clear", "--cache-dir", cacheDir)
-	if want := "pnut-fusion: Verbose- Cache directory not present, nothing to clear: " + cacheDir + "\r\n"; !strings.Contains(verbose.Stdout, want) {
+	if want := "pnuts: Verbose- Cache directory not present, nothing to clear: " + cacheDir + "\r\n"; !strings.Contains(verbose.Stdout, want) {
 		t.Errorf("verbose stdout %q", verbose.Stdout)
 	}
 }
@@ -399,7 +399,7 @@ func TestAnUnwritableCacheFolder(t *testing.T) {
 	const minimal = "PUB main()\n  repeat\n"
 	wantDiagnostic := func(t *testing.T, r testkit.Result, action, dir string) {
 		t.Helper()
-		want := "pnut-fusion: ERROR- Unable to " + action + " cache directory [" + dir + "]: EACCES\r\n"
+		want := "pnuts: ERROR- Unable to " + action + " cache directory [" + dir + "]: EACCES\r\n"
 		if r.Code != 1 || !strings.Contains(r.Stderr, want) {
 			t.Errorf("exit %d, stderr %q, want %q", r.Code, r.Stderr, want)
 		}

@@ -12,7 +12,7 @@ func TestTermsAreTheOptionsHelpListsInOrder(t *testing.T) {
 	if len(terms) != len(table) {
 		t.Fatalf("Terms() has %d entries, the table has %d rows", len(terms), len(table))
 	}
-	help := Help("pnut-fusion", "0.0.0")
+	help := Help("pnuts", "0.0.0")
 	at := 0
 	for _, term := range terms {
 		i := strings.Index(help[at:], "\n  "+term+" ")

@@ -16,7 +16,7 @@ const (
 	// referenceProgram is the name pnut-ts prefixes its own lines with.
 	referenceProgram = "pnut-ts"
 	// ourProgram is the name PNut-Fusion prefixes its own lines with.
-	ourProgram = "pnut-fusion"
+	ourProgram = "pnuts"
 
 	// dirToken stands for the directory a compile ran in, in both texts.
 	dirToken = "<DIR>"

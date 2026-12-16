@@ -172,7 +172,7 @@ func TestPreprocessorFailurePrintsItsDiagnosticsOnceAndNotTheSummary(t *testing.
 func TestPassPreprocessEndsAfterThePreprocessor(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource, "bad.spin2": "#endif\n"})
 	r := testkit.Run(dir, "--pass", "preprocess", "--", "ok.spin2")
-	if r.Code != 0 || strings.Contains(output(r), "not implemented") || !strings.HasSuffix(r.Stdout, "pnut-fusion: Done\r\n") {
+	if r.Code != 0 || strings.Contains(output(r), "not implemented") || !strings.HasSuffix(r.Stdout, "pnuts: Done\r\n") {
 		t.Errorf("exit %d, output:\n%s", r.Code, output(r))
 	}
 	r = testkit.Run(dir, "-q", "--pass", "preprocess", "--", "ok.spin2")

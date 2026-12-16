@@ -52,7 +52,7 @@ body:
       placeholder: |
         Hardware: Mac Pro
         OS Ver: macOS Monterey v12.6.6
-        PNut Fusion Ver: 1.79.1 (Fm: pnut-fusion --help -v)
+        PNut Fusion Ver: 1.79.1 (Fm: pnuts --help -v)
         Node Ver: 16.13.0
       value: |
         Hardware:

@@ -32,21 +32,21 @@ func TestLineEndings(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource})
 
 	r := testkit.Invocation{Dir: dir, Version: "1.2.3"}.Run("-v", "ok.spin2")
-	want := "pnut-fusion: Verbose output is enabled\r\n" +
+	want := "pnuts: Verbose output is enabled\r\n" +
 		bannerOut +
-		"pnut-fusion: * pnut-fusion -v ok.spin2\r\n" +
-		"pnut-fusion: Verbose- Working with file [ok.spin2]\r\n" +
+		"pnuts: * pnuts -v ok.spin2\r\n" +
+		"pnuts: Verbose- Working with file [ok.spin2]\r\n" +
 		"\r\n" +
-		"pnut-fusion: Verbose- wkg dir [.] (searched 1st for OBJ and FILE)\r\n" +
-		"pnut-fusion: Verbose- lib dir [" + filepath.Join(dir, "lib") + "] (searched 2nd for OBJ and FILE)\r\n" +
-		"pnut-fusion: Verbose- inc dir [] (searched 3rd for OBJ and FILE, 1st for #include)\r\n" +
-		"pnut-fusion: Verbose- cache dir [" + filepath.Join(dir, ".pnut-fusion-cache") + "] (object cache off)\r\n" +
+		"pnuts: Verbose- wkg dir [.] (searched 1st for OBJ and FILE)\r\n" +
+		"pnuts: Verbose- lib dir [" + filepath.Join(dir, "lib") + "] (searched 2nd for OBJ and FILE)\r\n" +
+		"pnuts: Verbose- inc dir [] (searched 3rd for OBJ and FILE, 1st for #include)\r\n" +
+		"pnuts: Verbose- cache dir [" + filepath.Join(dir, ".pnut-fusion-cache") + "] (object cache off)\r\n" +
 		"\r\n" +
-		"pnut-fusion: Verbose- " + runtimeEmbeddedLine(t) + "\r\n" +
-		"pnut-fusion: Verbose- Go version: " + runtime.Version() + "\r\n" +
-		"pnut-fusion: Verbose- Compiling file [ok.spin2]\r\n" +
-		"pnut-fusion: Wrote ok.bin (6292 bytes)\r\n" +
-		"pnut-fusion: Done\r\n"
+		"pnuts: Verbose- " + runtimeEmbeddedLine(t) + "\r\n" +
+		"pnuts: Verbose- Go version: " + runtime.Version() + "\r\n" +
+		"pnuts: Verbose- Compiling file [ok.spin2]\r\n" +
+		"pnuts: Wrote ok.bin (6292 bytes)\r\n" +
+		"pnuts: Done\r\n"
 	if r.Stdout != want {
 		t.Errorf("-v ok.spin2: stdout\n%q\nwant\n%q", r.Stdout, want)
 	}
@@ -55,7 +55,7 @@ func TestLineEndings(t *testing.T) {
 	}
 
 	r = testkit.Run(dir, "--bogus")
-	if r.Stderr != "pnut-fusion: error: unknown option '--bogus'\n" || r.Stdout != usageHint || r.Code != 1 {
+	if r.Stderr != "pnuts: error: unknown option '--bogus'\n" || r.Stdout != usageHint || r.Code != 1 {
 		t.Errorf("--bogus: exit %d, stdout %q, stderr %q", r.Code, r.Stdout, r.Stderr)
 	}
 }
@@ -84,7 +84,7 @@ func runtimeEmbeddedLine(t *testing.T) string {
 func TestVerboseRuntime(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource})
 	r := testkit.Run(dir, "-v", "-q", "ok.spin2")
-	line := "pnut-fusion: Verbose- " + runtimeEmbeddedLine(t) + "\r\n"
+	line := "pnuts: Verbose- " + runtimeEmbeddedLine(t) + "\r\n"
 	if strings.Count(r.Stdout, line) != 1 {
 		t.Errorf("stdout lacks %q exactly once:\n%s", line, r.Stdout)
 	}
@@ -104,9 +104,9 @@ func TestVerboseFolders(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"src/ok.spin2": okSource, "inc/x.spin2": okSource, "more/y.spin2": okSource})
 	r := testkit.Run(dir, "-v", "-q", "-C", "--cache-dir", "cc", "-I", "inc", "missing", "more", "--", "src/ok.spin2")
 	for _, line := range []string{
-		"pnut-fusion: Verbose- wkg dir [src] (searched 1st for OBJ and FILE)\r\n",
-		"pnut-fusion: Verbose- inc dir [" + filepath.Join(dir, "inc") + "," + filepath.Join(dir, "more") + "] (searched 3rd for OBJ and FILE, 1st for #include)\r\n",
-		"pnut-fusion: Verbose- cache dir [" + filepath.Join(dir, "cc") + "] (object cache on)\r\n",
+		"pnuts: Verbose- wkg dir [src] (searched 1st for OBJ and FILE)\r\n",
+		"pnuts: Verbose- inc dir [" + filepath.Join(dir, "inc") + "," + filepath.Join(dir, "more") + "] (searched 3rd for OBJ and FILE, 1st for #include)\r\n",
+		"pnuts: Verbose- cache dir [" + filepath.Join(dir, "cc") + "] (object cache on)\r\n",
 	} {
 		if !strings.Contains(r.Stdout, line) {
 			t.Errorf("stdout lacks %q:\n%s", line, r.Stdout)
@@ -118,9 +118,9 @@ func TestVerboseFolders(t *testing.T) {
 	// -h as an operand) printed the folder block with "wkg dir [<cwd>]"
 	// and no echo, Done or error, and exited 0.
 	r = testkit.Run(dir, "-v", "--", "", "-h")
-	line := "pnut-fusion: Verbose- wkg dir [" + dir + "] (searched 1st for OBJ and FILE)\r\n"
+	line := "pnuts: Verbose- wkg dir [" + dir + "] (searched 1st for OBJ and FILE)\r\n"
 	if r.Code != 0 || !strings.Contains(r.Stdout, line) || r.Stderr != "" ||
-		strings.Contains(r.Stdout, "Done") || strings.Contains(r.Stdout, "* pnut-fusion") {
+		strings.Contains(r.Stdout, "Done") || strings.Contains(r.Stdout, "* pnuts") {
 		t.Errorf("an empty file name and -h: exit %d, stdout %q, stderr %q", r.Code, r.Stdout, r.Stderr)
 	}
 
@@ -129,7 +129,7 @@ func TestVerboseFolders(t *testing.T) {
 	// "options: { verbose: true, filename: '' }", ERROR- Missing filename
 	// argument, Aborted!, exit 1.
 	r = testkit.Run(dir, "-v", "--", "")
-	if r.Code != 1 || r.Stderr != "pnut-fusion: ERROR- Missing filename argument\r\n" ||
+	if r.Code != 1 || r.Stderr != "pnuts: ERROR- Missing filename argument\r\n" ||
 		!strings.Contains(r.Stdout, "arguments: [ '', [length]: 1 ]\n") ||
 		!strings.Contains(r.Stdout, "options: { verbose: true, filename: '' }\n") {
 		t.Errorf("an empty file name: exit %d, stdout %q, stderr %q", r.Code, r.Stdout, r.Stderr)
@@ -145,19 +145,19 @@ func TestQuiet(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource})
 
 	r := testkit.Run(dir, "-q", "-d", "--", "nothere.spin2")
-	if r.Stdout != "pnut-fusion: Compiling with DEBUG\r\n" || r.Code != 1 ||
-		r.Stderr != "pnut-fusion: ERROR- File [nothere.spin2] does not exist or is not a .spin2 file!\r\n" {
+	if r.Stdout != "pnuts: Compiling with DEBUG\r\n" || r.Code != 1 ||
+		r.Stderr != "pnuts: ERROR- File [nothere.spin2] does not exist or is not a .spin2 file!\r\n" {
 		t.Errorf("-q -d nothere.spin2: exit %d, stdout %q, stderr %q", r.Code, r.Stdout, r.Stderr)
 	}
 
 	r = testkit.Run(dir, "-q", "-v", "--", "ok.spin2")
-	if !strings.HasPrefix(r.Stdout, "pnut-fusion: Verbose output is enabled\r\npnut-fusion: Verbose- Working with file [ok.spin2]\r\n") ||
-		strings.Contains(r.Stdout, "* Propeller") || strings.Contains(r.Stdout, "* pnut-fusion") {
+	if !strings.HasPrefix(r.Stdout, "pnuts: Verbose output is enabled\r\npnuts: Verbose- Working with file [ok.spin2]\r\n") ||
+		strings.Contains(r.Stdout, "* Propeller") || strings.Contains(r.Stdout, "* pnuts") {
 		t.Errorf("-q -v ok.spin2: stdout %q", r.Stdout)
 	}
 
 	r = testkit.Run(dir, "--", "nothere.spin2")
-	if !strings.HasSuffix(r.Stdout, "pnut-fusion: * pnut-fusion -- nothere.spin2\r\npnut-fusion: Aborted!\r\n") {
+	if !strings.HasSuffix(r.Stdout, "pnuts: * pnuts -- nothere.spin2\r\npnuts: Aborted!\r\n") {
 		t.Errorf("without -q: stdout %q", r.Stdout)
 	}
 	r = testkit.Run(dir, "-q", "--", "nothere.spin2")
@@ -174,18 +174,18 @@ func TestQuiet(t *testing.T) {
 func TestSymbolChecks(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource, "ok.bin": "stale"})
 	r := testkit.Run(dir, "-v", "-D", "A=1", "-D", "1X", "-D", "", "-U", "b-c", "--", "ok.spin2")
-	wantErr := "pnut-fusion: ERROR- -D A=1 is not supported; -D takes a presence-only symbol name (use -D A)\r\n" +
-		"pnut-fusion: ERROR- -D 1X is not a valid preprocessor symbol name\r\n" +
-		"pnut-fusion: ERROR- -D \"\" is not a valid preprocessor symbol name\r\n" +
-		"pnut-fusion: ERROR- -U b-c is not a valid preprocessor symbol name\r\n"
+	wantErr := "pnuts: ERROR- -D A=1 is not supported; -D takes a presence-only symbol name (use -D A)\r\n" +
+		"pnuts: ERROR- -D 1X is not a valid preprocessor symbol name\r\n" +
+		"pnuts: ERROR- -D \"\" is not a valid preprocessor symbol name\r\n" +
+		"pnuts: ERROR- -U b-c is not a valid preprocessor symbol name\r\n"
 	if r.Stderr != wantErr || r.Code != 1 {
 		t.Errorf("exit %d, stderr\n%q\nwant\n%q", r.Code, r.Stderr, wantErr)
 	}
-	wantOut := "pnut-fusion: Verbose- * Def [A=1,1X,]\r\n" +
-		"pnut-fusion: Verbose- * Undef [b-c]\r\n" +
-		"pnut-fusion: Verbose- Working with file [ok.spin2]\r\n" +
-		"pnut-fusion: Aborted!\r\n" +
-		"pnut-fusion: Verbose- * Build failed, removing ok.bin\r\n"
+	wantOut := "pnuts: Verbose- * Def [A=1,1X,]\r\n" +
+		"pnuts: Verbose- * Undef [b-c]\r\n" +
+		"pnuts: Verbose- Working with file [ok.spin2]\r\n" +
+		"pnuts: Aborted!\r\n" +
+		"pnuts: Verbose- * Build failed, removing ok.bin\r\n"
 	if !strings.HasSuffix(r.Stdout, wantOut) {
 		t.Errorf("stdout\n%q\nwant it to end\n%q", r.Stdout, wantOut)
 	}
@@ -203,7 +203,7 @@ func TestSymbolChecks(t *testing.T) {
 // arguments.
 func TestSourceChoice(t *testing.T) {
 	files := testkit.Files{"ok.spin2": okSource, "a.spin2": okSource, "b.spin2": okSource, "bare.spin2": okSource, "settings.json": "{}\n"}
-	moreThanOne := "pnut-fusion: ERROR- Compiling more than one .spin2 files at a time, not supported!\r\n"
+	moreThanOne := "pnuts: ERROR- Compiling more than one .spin2 files at a time, not supported!\r\n"
 	for _, tc := range []struct {
 		name     string
 		args     []string
@@ -226,19 +226,19 @@ func TestSourceChoice(t *testing.T) {
 		{"a name without extension", []string{"-v", "--", "bare"}, "",
 			"Verbose- Resolved [bare] to [bare.spin2]", "Resolved [bare] to [bare.spin2]"},
 		{"a .json file is not a source", []string{"-q", "settings.json"},
-			"pnut-fusion: ERROR- Missing filename argument\r\n", "", "ERROR- Missing filename argument"},
+			"pnuts: ERROR- Missing filename argument\r\n", "", "ERROR- Missing filename argument"},
 		{"an existing file that is not .spin2", []string{"-q", "settings.json.txt"},
-			"pnut-fusion: ERROR- File [settings.json.txt] does not exist or is not a .spin2 file!\r\n", "",
+			"pnuts: ERROR- File [settings.json.txt] does not exist or is not a .spin2 file!\r\n", "",
 			"File [...] does not exist or is not a .spin2 file!"},
 		// Earlier PNut-TS releases, run as "pnut-ts -q -o ok.spin2", took
 		// -o's value as the source and wrote the binary over it. PNut-TS
 		// 1.55.13 reports a missing file name. The value of -o is not
 		// searched for the source.
 		{"-o's value is not the source", []string{"-q", "-o", "ok.spin2"},
-			"pnut-fusion: ERROR- Missing filename argument\r\n", "",
+			"pnuts: ERROR- Missing filename argument\r\n", "",
 			"pnut-ts: ERROR- Missing filename argument"},
 		{"-o naming the source is refused", []string{"-q", "-o", "ok.spin2", "ok.spin2"},
-			"pnut-fusion: ERROR- Output file [ok.spin2] would overwrite the source\r\n", "",
+			"pnuts: ERROR- Output file [ok.spin2] would overwrite the source\r\n", "",
 			"pnut-ts: ERROR- Output file [ok.spin2] would overwrite the source"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -252,7 +252,7 @@ func TestSourceChoice(t *testing.T) {
 			if r.Code != wantCode || r.Stderr != tc.stderr {
 				t.Errorf("Run(%q): exit %d, stderr %q, want exit %d, %q (pnut-ts: %s)", tc.args, r.Code, r.Stderr, wantCode, tc.stderr, tc.observed)
 			}
-			if tc.stdout != "" && !strings.Contains(r.Stdout, "pnut-fusion: "+tc.stdout+"\r\n") {
+			if tc.stdout != "" && !strings.Contains(r.Stdout, "pnuts: "+tc.stdout+"\r\n") {
 				t.Errorf("Run(%q): stdout lacks %q:\n%s", tc.args, tc.stdout, r.Stdout)
 			}
 			if got, _ := os.ReadFile(filepath.Join(dir, "ok.spin2")); string(got) != okSource {
@@ -283,7 +283,7 @@ func TestOutputNamedLikeTheSourceIsRefused(t *testing.T) {
 			dir := testkit.Dir(t, testkit.Files{"sub/x.spin2": okSource, "x.spin2": okSource})
 			args := append(append([]string{"-q"}, tc.args...), "-o", tc.out, tc.source)
 			r := testkit.Run(dir, args...)
-			want := "pnut-fusion: ERROR- Output file [" + tc.out + "] would overwrite the source\r\n"
+			want := "pnuts: ERROR- Output file [" + tc.out + "] would overwrite the source\r\n"
 			if r.Code != 1 || r.Stderr != want {
 				t.Errorf("exit %d, stderr %q, want exit 1, %q", r.Code, r.Stderr, want)
 			}
@@ -304,24 +304,24 @@ func TestModeLines(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource})
 	r := testkit.Run(dir, "-v", "-q", "-a", "-o", "x.bin", "--regression", "resolver", "preproc",
 		"--log", "all", "preproc", "--pass", "con-block", "preprocess", "--", "ok.spin2")
-	want := "pnut-fusion: Verbose output is enabled\r\n" +
-		"pnut-fusion: Verbose- Writing .binary suffix binary files\r\n" +
-		"pnut-fusion: Verbose- MODE: Regression Testing- Gen Reports:\r\n" +
-		"pnut-fusion: Verbose-   preProcessor Report\r\n" +
-		"pnut-fusion: Verbose-   resolver Report\r\n" +
-		"pnut-fusion: Verbose- MODE: Logging:\r\n" +
-		"pnut-fusion: Verbose-   Outline\r\n" +
-		"pnut-fusion: Verbose-   Distiller\r\n" +
-		"pnut-fusion: Verbose-   Elementizer\r\n" +
-		"pnut-fusion: Verbose-   Parser\r\n" +
-		"pnut-fusion: Verbose-   Compile\r\n" +
-		"pnut-fusion: Verbose-   Resolver\r\n" +
-		"pnut-fusion: Verbose-   PreProcessor\r\n" +
-		"pnut-fusion: Verbose- MODE: End after:\r\n" +
-		"pnut-fusion: Verbose-   PreProcessing\r\n" +
-		"pnut-fusion: Verbose-   ConBlocks\r\n" +
-		"pnut-fusion: Verbose- * Override output filename, now [x.bin]\r\n" +
-		"pnut-fusion: Verbose- Working with file [ok.spin2]\r\n"
+	want := "pnuts: Verbose output is enabled\r\n" +
+		"pnuts: Verbose- Writing .binary suffix binary files\r\n" +
+		"pnuts: Verbose- MODE: Regression Testing- Gen Reports:\r\n" +
+		"pnuts: Verbose-   preProcessor Report\r\n" +
+		"pnuts: Verbose-   resolver Report\r\n" +
+		"pnuts: Verbose- MODE: Logging:\r\n" +
+		"pnuts: Verbose-   Outline\r\n" +
+		"pnuts: Verbose-   Distiller\r\n" +
+		"pnuts: Verbose-   Elementizer\r\n" +
+		"pnuts: Verbose-   Parser\r\n" +
+		"pnuts: Verbose-   Compile\r\n" +
+		"pnuts: Verbose-   Resolver\r\n" +
+		"pnuts: Verbose-   PreProcessor\r\n" +
+		"pnuts: Verbose- MODE: End after:\r\n" +
+		"pnuts: Verbose-   PreProcessing\r\n" +
+		"pnuts: Verbose-   ConBlocks\r\n" +
+		"pnuts: Verbose- * Override output filename, now [x.bin]\r\n" +
+		"pnuts: Verbose- Working with file [ok.spin2]\r\n"
 	if !strings.HasPrefix(r.Stdout, want) {
 		t.Errorf("stdout\n%q\nwant it to start\n%q", r.Stdout, want)
 	}
@@ -341,7 +341,7 @@ func TestArgumentDump(t *testing.T) {
 	want := "arguments: [ [length]: 0 ]\n" +
 		"combArguments: [ '-v', [length]: 1 ]\n" +
 		"options: { verbose: true, filename: undefined }\n" +
-		"pnut-fusion: Aborted!\r\n"
+		"pnuts: Aborted!\r\n"
 	if !strings.HasSuffix(r.Stdout, want) {
 		t.Errorf("stdout\n%q\nwant it to end\n%q", r.Stdout, want)
 	}

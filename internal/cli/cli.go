@@ -1,4 +1,4 @@
-// Package cli implements the pnut-fusion command line.
+// Package cli implements the pnuts command line.
 //
 // Run is the whole program apart from os.Exit. It touches no process-global
 // state (it never changes the working directory and never reads os.Args or
@@ -7,10 +7,13 @@
 package cli
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"io"
+	"path/filepath"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
@@ -20,14 +23,33 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
 
-// programName prefixes every line the command writes about itself.
-const programName = "pnut-fusion"
+// DefaultProgram is the name the command calls itself when its host does not
+// say what it was invoked as.
+const DefaultProgram = "pnuts"
+
+// InvokedName is the name a command started as arg0 calls itself: the last
+// element of the path, less a trailing ".exe" in any case. An empty arg0 gives
+// DefaultProgram.
+func InvokedName(arg0 string) string {
+	name := filepath.Base(arg0)
+	if len(name) > len(".exe") && strings.EqualFold(name[len(name)-len(".exe"):], ".exe") {
+		name = name[:len(name)-len(".exe")]
+	}
+	if name == "." || name == string(filepath.Separator) {
+		return DefaultProgram
+	}
+	return name
+}
 
 // Env holds what a single invocation reads from or writes to its host.
 type Env struct {
 	Stdout  io.Writer
 	Stderr  io.Writer
 	Version string
+	// Program is the name the command was invoked as (see InvokedName). It
+	// prefixes every line the command writes about itself, and heads the
+	// version line, the help and the banner. Empty means DefaultProgram.
+	Program string
 	// Built is when the source the binary was built from was committed;
 	// the banner shows its date. Zero when the build carries no version
 	// control information.
@@ -56,6 +78,9 @@ type Env struct {
 	InspectP1 func(*program.Result)
 }
 
+// program is the name env's command calls itself.
+func (e Env) program() string { return cmp.Or(e.Program, DefaultProgram) }
+
 // Run executes one invocation with args (excluding the program name) and
 // returns the process exit code: 0 for success, 1 for any failure.
 //
@@ -68,7 +93,7 @@ type Env struct {
 // session), and when the build fails every output it may have left is
 // removed, unless the build only failed to archive what it wrote.
 func Run(args []string, env Env) int {
-	report := &reporter{stdout: env.Stdout, stderr: env.Stderr}
+	report := &reporter{stdout: env.Stdout, stderr: env.Stderr, program: env.program()}
 	words, rest, conflict := takeTargetWords(args)
 	if conflict != nil {
 		report.usageError(conflict)
@@ -82,10 +107,10 @@ func Run(args []string, env Env) int {
 	switch {
 	case errors.Is(err, cmdline.ErrVersion):
 		report.raw(fmt.Sprintf("%s v%s (Spin2 v%d–v%d)\n",
-			programName, env.Version, spin2.MinVersion, spin2.MaxVersion))
+			env.program(), env.Version, spin2.MinVersion, spin2.MaxVersion))
 		return 0
 	case errors.Is(err, cmdline.ErrHelp):
-		report.raw(cmdline.Help(programName, env.Version))
+		report.raw(cmdline.Help(env.program(), env.Version))
 		return 0
 	case errors.As(err, &usage):
 		report.usageError(usage)

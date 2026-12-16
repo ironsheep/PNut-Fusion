@@ -30,7 +30,7 @@ func node(name string, children ...*Node) *Node { return &Node{File: name, Child
 // label, and the tool's version is read as <VERSION>.
 var (
 	archivedLine = regexp.MustCompile(`(?m)^(Archived :  )[^\r\n]*`)
-	versionText  = regexp.MustCompile(`(?m)^(    Tool :  pnut-fusion v)[^\r\n]*`)
+	versionText  = regexp.MustCompile(`(?m)^(    Tool :  pnuts v)[^\r\n]*`)
 )
 
 func mask(text string) string {
@@ -73,7 +73,7 @@ func TestReadmeIsTheReviewedText(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			got := Readme(Project{Name: tc.name, Tree: tc.tree, Tool: "pnut-fusion v1.2.3", Now: now})
+			got := Readme(Project{Name: tc.name, Tree: tc.tree, Tool: "pnuts v1.2.3", Now: now})
 			if want := strings.ReplaceAll(string(want), "\n", "\r\n"); untrailed(mask(got)) != want {
 				t.Errorf("the README is not the reviewed text\n--- got ---\n%s\n--- want ---\n%s", untrailed(mask(got)), want)
 			}
@@ -101,10 +101,10 @@ func TestTreeSpacerLinesRunToTheLevelsOfTheTree(t *testing.T) {
 }
 
 func TestReadmeStatesTheDayAndTheTool(t *testing.T) {
-	got := Readme(Project{Name: "x", Tree: leaf("x.spin2"), Tool: "pnut-fusion v1.2.3", Now: now})
+	got := Readme(Project{Name: "x", Tree: leaf("x.spin2"), Tool: "pnuts v1.2.3", Now: now})
 	for _, line := range []string{
 		"Archived :  Wednesday, March 4, 2026 at 3:06:07 PM\r\n",
-		"    Tool :  pnut-fusion v1.2.3\r\n",
+		"    Tool :  pnuts v1.2.3\r\n",
 	} {
 		if !strings.Contains(got, line) {
 			t.Errorf("the README lacks the line %q", line)

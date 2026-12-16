@@ -3,13 +3,18 @@
 #
 #   tools/release-smoke.sh BINARY VERSION
 #
-# BINARY is the compiler to test, as a release package ships it; VERSION is the
+# BINARY is the compiler to test, as a release package ships it (pnuts, or
+# pnuts.exe), with the pnut-fusion the package ships beside it; VERSION is the
 # version it must report (the tag version, 1.0.3 or 1.0.3-test1). It runs under
 # bash on Linux, macOS and Windows (Git Bash), reads only the committed
 # testdata, writes only to a temporary folder, and needs no reference tool.
 #
 # The checks, each named in its report:
 #   version        -V reports VERSION
+#   names          each of the two names, pnuts and pnut-fusion, reports itself
+#                  by the name it was started as
+#   alias          pnut-fusion compiles the P2 program of p2-golden to the same
+#                  golden image, and its lines begin with its own name
 #   p2-golden      a P2 program with an OBJ child compiles to its golden image
 #   p1-golden      a P1 program compiles to its golden image
 #   include        an #include of a file in a subfolder compiles to the golden
@@ -80,12 +85,38 @@ case "$out" in
   *) fail version "wanted v$want, got: $out" ;;
 esac
 
+# names: the program calls itself by the name it was started as, the .exe left
+# off, and the package ships a second name for it, pnut-fusion, beside it: a
+# link on Linux and macOS, a copy on Windows. Both names report the version and
+# say their own name.
+ext=""
+case "$bin" in
+  *.exe) ext=".exe" ;;
+esac
+name=$(basename "$bin" "$ext")
+case "$out" in
+  "$name v"*) pass names "$name -V says $name" ;;
+  *) fail names "$name -V does not start with its own name: $out" ;;
+esac
+alias_bin="$(dirname "$bin")/pnut-fusion$ext"
+if [ "$name" = pnut-fusion ]; then
+  fail names "give the binary as shipped, pnuts, not its alias"
+elif [ ! -f "$alias_bin" ]; then
+  fail names "$alias_bin is not a file: the package ships pnut-fusion beside $name"
+else
+  alias_out=$("$alias_bin" -V 2>&1)
+  case "$alias_out" in
+    "pnut-fusion v$want "*) pass names "pnut-fusion -V says pnut-fusion" ;;
+    *) fail names "pnut-fusion -V: wanted pnut-fusion v$want, got: $alias_out" ;;
+  esac
+fi
+
 # run DIR LOG ARGS... compiles in DIR with the binary; stdout and stderr go to
 # LOG.out and LOG.err in DIR, and the exit status is left in $rc.
 run() {
   local dir=$1 log=$2
   shift 2
-  (cd "$dir" && "$bin" "$@" >"$log.out" 2>"$log.err")
+  (cd "$dir" && "${runbin:-$bin}" "$@" >"$log.out" 2>"$log.err")
   rc=$?
 }
 
@@ -110,6 +141,22 @@ if [ $rc -ne 0 ]; then
   fail p2-golden "compile exited $rc: $(tr '\n' ' ' <"$d/log.err")"
 elif image p2-golden "$d" spin_test10.bin "$p2data/OBJ-tests/spin_test10.bin.GOLD"; then
   pass p2-golden "spin_test10.bin equals its golden"
+fi
+
+# alias: the same program compiled under the second name, and its own name on
+# the line it prints about itself.
+if [ -f "$alias_bin" ]; then
+  d="$work/alias"
+  mkdir -p "$d"
+  cp "$p2data/OBJ-tests/spin_test10.spin2" "$p2data/OBJ-tests/spin_test10_child.spin2" "$d/"
+  runbin=$alias_bin run "$d" log spin_test10.spin2
+  if [ $rc -ne 0 ]; then
+    fail alias "compile exited $rc: $(tr '\n' ' ' <"$d/log.err")"
+  elif ! grep -q '^pnut-fusion: ' "$d/log.out"; then
+    fail alias "its lines do not begin with pnut-fusion: ; stdout: $(head -n 3 "$d/log.out" | tr '\n' ' ')"
+  elif image alias "$d" spin_test10.bin "$p2data/OBJ-tests/spin_test10.bin.GOLD"; then
+    pass alias "pnut-fusion compiles spin_test10.bin to its golden"
+  fi
 fi
 
 # p1-golden

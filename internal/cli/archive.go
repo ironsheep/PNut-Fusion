@@ -59,7 +59,7 @@ func (s *session) writeArchive(tree *archive.Node, files []archive.File, built a
 		Name:  s.paths.Base(s.source, s.paths.Ext(s.source)),
 		Tree:  tree,
 		Files: files,
-		Tool:  programName + " v" + s.env.Version,
+		Tool:  s.env.program() + " v" + s.env.Version,
 		Now:   now,
 	}
 	name := s.paths.Join(s.paths.Dir(s.source), archive.FileName(project.Name, now))
@@ -152,8 +152,8 @@ func (s *session) proveArchive(data []byte, top string, built artifacts) error {
 	opts := compileOptions(s.opts, top, defines, s.undefines)
 
 	var out, errs bytes.Buffer
-	env := Env{Stdout: &out, Stderr: &errs, Version: s.env.Version, Built: s.env.Built, WorkDir: dir, Clock: s.env.Clock}
-	rebuild := newSession([]string{top}, opts, env, &reporter{stdout: &out, stderr: &errs})
+	env := Env{Stdout: &out, Stderr: &errs, Version: s.env.Version, Program: s.env.Program, Built: s.env.Built, WorkDir: dir, Clock: s.env.Clock}
+	rebuild := newSession([]string{top}, opts, env, &reporter{stdout: &out, stderr: &errs, program: env.program()})
 	rebuild.target, rebuild.forced = s.target, s.forced
 	if rebuild.run() != 0 {
 		return &rebuildError{reason: "fails: " + firstError(errs.String())}
