@@ -24,6 +24,7 @@ import (
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/tools/dcrprune/prunetree"
 )
 
 // list is a flag that may be given more than once.
@@ -33,7 +34,7 @@ func (l *list) String() string     { return strings.Join(*l, ",") }
 func (l *list) Set(v string) error { *l = append(*l, v); return nil }
 
 func main() {
-	var cfg config
+	var cfg prunetree.Config
 	var includes, defines list
 	var p1, p2 bool
 	flag.Var(&includes, "I", "an include folder (may be repeated)")
@@ -45,14 +46,14 @@ func main() {
 		fmt.Fprintln(os.Stderr, "usage: dcrprune [-I dir]... [-D symbol]... [-p1 | -p2] top.spin2 outdir")
 		os.Exit(2)
 	}
-	cfg.top, cfg.out, cfg.includes, cfg.defines = flag.Arg(0), flag.Arg(1), includes, defines
+	cfg.Top, cfg.Out, cfg.Includes, cfg.Defines = flag.Arg(0), flag.Arg(1), includes, defines
 	switch {
 	case p1:
-		cfg.chip = "-p1"
+		cfg.Chip = "-p1"
 	case p2:
-		cfg.chip = "-p2"
+		cfg.Chip = "-p2"
 	}
-	res, err := prune(cfg)
+	res, err := prunetree.Prune(cfg)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "dcrprune: %v\n", err)
 		os.Exit(1)
@@ -74,15 +75,15 @@ func describe(it dce.Item) string {
 }
 
 // report tells what was written.
-func report(res *result) {
-	if res.off != "" {
-		fmt.Printf("removal not applied: %s; the program is copied as it is\n", res.off)
+func report(res *prunetree.Result) {
+	if res.Off != "" {
+		fmt.Printf("removal not applied: %s; the program is copied as it is\n", res.Off)
 		return
 	}
-	for _, it := range res.removed {
+	for _, it := range res.Removed {
 		fmt.Printf("removed %s at %s\n", describe(it), it.At.Pos())
 	}
-	for _, f := range res.files {
+	for _, f := range res.Files {
 		fmt.Printf("wrote %s\n", f)
 	}
 }

@@ -2,7 +2,7 @@
 #
 #   make            build ./dist/pnuts for this machine
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
-#   make regress    builds dist/pnuts with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary; prints each declared case
+#   make regress    builds dist/pnuts with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary, and the pruned-program leg over both corpora; prints each declared case
 #   make regress-inproc the same suites with the compiler called from the test process, for development speed; builds nothing and certifies nothing
 #   make release-linux VERSION=x.y.z  builds the release's two Linux binaries, as release.yml builds them, from a clone of HEAD tagged v<VERSION> -> dist/release-linux/ with the sha256 lines of the tag message; HEAD must be committed
 #   make regress-release VERSION=x.y.z  the golden suites against both binaries of release-linux (the amd64 one under emulation on an arm64 host)
@@ -112,7 +112,7 @@ test:
 # binary it is. The harness tells it from a reference by its own -V, and holds
 # its -V to VERSION, the string stamped into it by the build above, which it is
 # given in the environment. REGRESS_RUN narrows the run, as go test -run.
-REGRESS_RUN ?= ^(TestP2|TestP2Include|TestP1)$$
+REGRESS_RUN ?= ^(TestP2|TestP2Include|TestP1|TestPrunedProgramsOfTheCorpus)$$
 regress: build
 	PNUT_FUSION_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_P1_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_STAMPED_VERSION=$(VERSION) $(REGRESS) -run '$(REGRESS_RUN)'
 

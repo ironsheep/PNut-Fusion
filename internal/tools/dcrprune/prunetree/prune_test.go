@@ -1,4 +1,4 @@
-package main
+package prunetree
 
 import (
 	"bytes"
@@ -35,30 +35,30 @@ func image(t *testing.T, dir, top string, args ...string) []byte {
 // pruneCase prunes the program of cfg into a folder of its own, and compiles
 // the original under removal and the written program without it, each with the
 // options args. It returns what was written and the two images.
-func pruneCase(t *testing.T, cfg config, args ...string) (res *result, removal, written []byte) {
+func pruneCase(t *testing.T, cfg Config, args ...string) (res *Result, removal, written []byte) {
 	t.Helper()
-	cfg.out = filepath.Join(t.TempDir(), "pruned")
-	res, err := prune(cfg)
+	cfg.Out = filepath.Join(t.TempDir(), "pruned")
+	res, err := Prune(cfg)
 	if err != nil {
-		t.Fatalf("prune %s: %v", cfg.top, err)
+		t.Fatalf("prune %s: %v", cfg.Top, err)
 	}
-	if res.off != "" {
-		t.Fatalf("removal not applied to %s: %s", cfg.top, res.off)
+	if res.Off != "" {
+		t.Fatalf("removal not applied to %s: %s", cfg.Top, res.Off)
 	}
-	top := filepath.Base(cfg.top)
+	top := filepath.Base(cfg.Top)
 	removalArgs := []string{"-u"}
-	for _, dir := range cfg.includes {
+	for _, dir := range cfg.Includes {
 		removalArgs = append(removalArgs, "-I", dir)
 	}
-	removal = image(t, filepath.Dir(cfg.top), top, append(removalArgs, args...)...)
-	written = image(t, cfg.out, top, append(append([]string{}, res.args...), args...)...)
+	removal = image(t, filepath.Dir(cfg.Top), top, append(removalArgs, args...)...)
+	written = image(t, cfg.Out, top, append(append([]string{}, res.Args...), args...)...)
 	return res, removal, written
 }
 
 // kinds counts the removals written by kind.
-func kinds(res *result) map[string]int {
+func kinds(res *Result) map[string]int {
 	n := make(map[string]int)
-	for _, it := range res.removed {
+	for _, it := range res.Removed {
 		n[it.Node.Kind.String()]++
 	}
 	return n
@@ -85,7 +85,7 @@ func read(t *testing.T, dir, name string) string {
 	return string(data)
 }
 
-const corpus = "../../../testdata"
+const corpus = "../../../../testdata"
 
 // TestPrunedProgramMakesTheBytesOfRemoval: on programs of the corpus that drop
 // an object, a method and a VAR statement, the written program compiled without
@@ -94,14 +94,14 @@ func TestPrunedProgramMakesTheBytesOfRemoval(t *testing.T) {
 	lib := filepath.Join(corpus, "p1/PROGRAMS/lib")
 	for _, c := range []struct {
 		name string
-		cfg  config
+		cfg  Config
 	}{
-		{"P2 OctoSerial", config{top: filepath.Join(corpus, "p2/LARGE-tests/OctoSerial/demo_octoSystem.spin2")}},
-		{"P2 HUB75", config{top: filepath.Join(corpus, "p2/LARGE-tests/HUB75/demo_hub75_7seg.spin2")}},
-		{"P2 PnlLtMeas", config{top: filepath.Join(corpus, "p2/LARGE-tests/PnlLtMeas/isp_hub75_panel.spin2")}},
-		{"P1 LRFCam", config{top: filepath.Join(corpus, "p1/PROGRAMS/LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0/LRFCam_OVM7690.spin"), includes: []string{lib}}},
-		{"P1 JET", config{top: filepath.Join(corpus, "p1/PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2/JET_v02.spin"), includes: []string{lib}}},
-		{"P1 PropBOE", config{top: filepath.Join(corpus, "p1/PROGRAMS/Servos_and_Encoders_Calibration/PropBOE MicroSD.spin"), includes: []string{lib}}},
+		{"P2 OctoSerial", Config{Top: filepath.Join(corpus, "p2/LARGE-tests/OctoSerial/demo_octoSystem.spin2")}},
+		{"P2 HUB75", Config{Top: filepath.Join(corpus, "p2/LARGE-tests/HUB75/demo_hub75_7seg.spin2")}},
+		{"P2 PnlLtMeas", Config{Top: filepath.Join(corpus, "p2/LARGE-tests/PnlLtMeas/isp_hub75_panel.spin2")}},
+		{"P1 LRFCam", Config{Top: filepath.Join(corpus, "p1/PROGRAMS/LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0/LRFCam_OVM7690.spin"), Includes: []string{lib}}},
+		{"P1 JET", Config{Top: filepath.Join(corpus, "p1/PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2/JET_v02.spin"), Includes: []string{lib}}},
+		{"P1 PropBOE", Config{Top: filepath.Join(corpus, "p1/PROGRAMS/Servos_and_Encoders_Calibration/PropBOE MicroSD.spin"), Includes: []string{lib}}},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			res, removal, written := pruneCase(t, c.cfg)
@@ -183,17 +183,17 @@ PUB unusedHere() : r
 func TestPrunedP2Constants(t *testing.T) {
 	top := tree(t, "top.spin2", map[string]string{"top.spin2": p2Top, "dead.spin2": p2Dead, "live.spin2": p2Live})
 	for _, args := range [][]string{nil, {"-d"}} {
-		res, removal, written := pruneCase(t, config{top: top}, args...)
+		res, removal, written := pruneCase(t, Config{Top: top}, args...)
 		if !bytes.Equal(removal, written) {
 			t.Errorf("with %v the written program makes %d bytes, removal %d, and they differ", args, len(written), len(removal))
 		}
 		_ = res
 	}
-	cfg := config{top: top, out: filepath.Join(t.TempDir(), "pruned")}
-	if _, err := prune(cfg); err != nil {
+	cfg := Config{Top: top, Out: filepath.Join(t.TempDir(), "pruned")}
+	if _, err := Prune(cfg); err != nil {
 		t.Fatal(err)
 	}
-	got := read(t, cfg.out, "top.spin2")
+	got := read(t, cfg.Out, "top.spin2")
 	for _, want := range []string{
 		"  BIGNUM = 41\n",
 		"  FRACT = 3.14159e+00\n",
@@ -271,15 +271,15 @@ PUB unusedHere
 // floats to their exact bits, and a VAR line of several names split.
 func TestPrunedP1Constants(t *testing.T) {
 	top := tree(t, "top.spin", map[string]string{"top.spin": p1Top, "dead.spin": p1Dead, "live.spin": p1Live})
-	_, removal, written := pruneCase(t, config{top: top})
+	_, removal, written := pruneCase(t, Config{Top: top})
 	if !bytes.Equal(removal, written) {
 		t.Errorf("the written program makes %d bytes, removal %d, and they differ", len(written), len(removal))
 	}
-	cfg := config{top: top, out: filepath.Join(t.TempDir(), "pruned")}
-	if _, err := prune(cfg); err != nil {
+	cfg := Config{Top: top, Out: filepath.Join(t.TempDir(), "pruned")}
+	if _, err := Prune(cfg); err != nil {
 		t.Fatal(err)
 	}
-	got := read(t, cfg.out, "top.spin")
+	got := read(t, cfg.Out, "top.spin")
 	for _, want := range []string{"  FRACT = 3.14159e+00\n", "  MINUS = -2.5e+00\n", "  NEGINT = $FFFFFFF9\n", "\n  long used\n  byte flag\n"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("the written top.spin lacks %q:\n%s", want, got)
@@ -294,7 +294,7 @@ func TestPruneRefusesAnUnwritableConstruct(t *testing.T) {
 		"top.spin2": "VAR\n  long used, ...\n       spare\n\nPUB main()\n  used := 1\n",
 	})
 	out := filepath.Join(t.TempDir(), "pruned")
-	res, err := prune(config{top: top, out: out})
+	res, err := Prune(Config{Top: top, Out: out})
 	var u *dceprune.UnwritableError
 	if !errors.As(err, &u) {
 		t.Fatalf("prune: %v (result %v), want an *UnwritableError", err, res)
@@ -312,11 +312,11 @@ func TestPruneRefusesAnUnwritableConstruct(t *testing.T) {
 func TestPruneCopiesAProgramRemovalDoesNotApplyTo(t *testing.T) {
 	top := tree(t, "top.spin2", map[string]string{"top.spin2": "DAT\n  org 0\n  nop\n"})
 	out := filepath.Join(t.TempDir(), "pruned")
-	res, err := prune(config{top: top, out: out})
+	res, err := Prune(Config{Top: top, Out: out})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if res.off == "" || len(res.files) != 0 {
+	if res.Off == "" || len(res.Files) != 0 {
 		t.Errorf("result %+v, want removal off and no file written", res)
 	}
 	if got := read(t, out, "top.spin2"); got != "DAT\n  org 0\n  nop\n" {
