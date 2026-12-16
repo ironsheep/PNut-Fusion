@@ -48,7 +48,7 @@ Additional pages:
 The features of this implementation are:
 
 - A full P2 compiler (equivalent to PNut on Windows) for all platforms, as one executable written in Go
-- A full P1 compiler, which writes the `.binary`, `.eeprom` and `.dat` images. With `-u` it removes the unused methods and objects OpenSpin's `-u` removes. [P1](P1.md) lists the places where it corrects OpenSpin's mistakes, and the P1 preprocessed source (`-i`) is not in this release
+- A full P1 compiler, which writes the `.binary`, `.eeprom` and `.dat` images. With `-u` it removes the unused methods and objects OpenSpin's `-u` removes. [P1](P1.md) lists the places where it corrects OpenSpin's mistakes, and `-i` writes the P1 preprocessed source
 - Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against the PNut-TS 1.55.13 regression corpus of 893 golden cases
 - A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). `--openspin` reads the rest of the command line as OpenSpin does
 - A full featured light-weight [preprocessor](Preprocessor.md), and OpenSpin's own dialect on the P1

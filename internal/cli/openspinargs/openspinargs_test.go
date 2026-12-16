@@ -78,6 +78,7 @@ func TestParse(t *testing.T) {
 		{name: "no arguments", args: nil, usage: true, observed: "usage, exit 1"},
 		{name: "-h", args: []string{"-h", "top.spin"}, usage: true, observed: "usage, exit 1"},
 		{name: "an unknown letter", args: []string{"-z", "top.spin"}, usage: true, observed: "usage, exit 1"},
+		{name: "-i", args: []string{"-i", "top.spin"}, usage: true, observed: "usage, exit 1: the driver has no -i"},
 		{name: "a lone dash", args: []string{"-", "top.spin"}, usage: true, observed: "usage, exit 1"},
 		{name: "two files", args: []string{"top.spin", "child.spin"}, usage: true, observed: "usage, exit 1"},
 		{name: "-M with no value", args: []string{"top.spin", "-M"}, usage: true, observed: "usage, exit 1"},

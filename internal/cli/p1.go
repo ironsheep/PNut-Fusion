@@ -10,6 +10,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/docgen"
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
@@ -27,12 +28,46 @@ const msgTooManyFiles = "Too many files!"
 // exit(-2), as a process reports it.
 const exitTooManyFiles = 254
 
-// p1Unsupported ends a P1 run that asks for what this build cannot do yet:
-// what names it. It writes one line to w, ending with newline, and returns
-// the exit code 1.
-func p1Unsupported(w io.Writer, program, what, newline string) int {
-	_, _ = io.WriteString(w, program+": ERROR- P1 (Spin/PASM) "+what+" is not in this build yet"+newline)
-	return 1
+// p1Intermediates are the preprocessed texts of the files a P1 compile loaded,
+// each by the path it was read from, in the order the compile first loaded
+// them.
+type p1Intermediates []p1Intermediate
+
+// p1Intermediate is the preprocessed text of one file.
+type p1Intermediate struct {
+	path string
+	text []byte
+}
+
+// add notes the text of the file read from path. A file loaded again keeps its
+// place, with the text of its last load, which is the text the compile went on
+// with.
+func (m *p1Intermediates) add(path string, text []byte) {
+	for i := range *m {
+		if (*m)[i].path == path {
+			(*m)[i].text = text
+			return
+		}
+	}
+	*m = append(*m, p1Intermediate{path: path, text: text})
+}
+
+// p1IntermediateName is the name of the preprocessed source of the P1 file read
+// from path: the file's name without ".spin", then "__pre.spin", in the same
+// folder. Only a lower-case ".spin" is removed.
+func p1IntermediateName(path string) string {
+	return jsstr.Join(jsstr.Dir(path), jsstr.Base(path, ".spin")+"__pre.spin")
+}
+
+// writeIntermediates writes the preprocessed source of each file of a P1
+// compile. It returns the first write that failed, as a *writeError.
+func (s *session) writeIntermediates(files p1Intermediates) error {
+	for _, f := range files {
+		if err := s.writeFile(p1IntermediateName(f.path), f.text); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // p1Defines are the defines a P1 compile starts from: each name defines as
@@ -84,9 +119,7 @@ func writeImage(dir, name string, data []byte) error {
 // exit code.
 func (s *session) compileP1() int {
 	o := &s.opts
-	if o.Intermediate {
-		return p1Unsupported(s.env.Stderr, s.env.program(), "preprocessed source", "\r\n")
-	}
+	var pre p1Intermediates
 	cfg := program.Config{
 		Top:          s.source,
 		Files:        s.tree(),
@@ -101,6 +134,9 @@ func (s *session) compileP1() int {
 	}
 	if !o.NoPreprocess {
 		cfg.Defines = p1Defines(s.p1Defines, "1")
+	}
+	if o.Intermediate {
+		cfg.Preprocessed = pre.add
 	}
 	if o.CacheVerify {
 		ref, ok := s.captureReference()
@@ -128,6 +164,12 @@ func (s *session) compileP1() int {
 	}
 	for _, m := range res.Messages {
 		_, _ = io.WriteString(s.env.Stderr, m.String()+"\r\n")
+	}
+	// The files are written for each file that was loaded, even when the
+	// compile then fails, as a P2 run leaves them.
+	if werr := s.writeIntermediates(pre); werr != nil {
+		s.report.error(werr.Error())
+		return 1
 	}
 	if err != nil {
 		s.p1Failure(err)

@@ -160,6 +160,17 @@ type Result struct {
 	Lines []Origin
 }
 
+// Source is the merged text as a source file of its own: Text with the byte
+// order marks that begin the lines of its included files taken out, and one
+// mark at its start, so the file reads back as the UTF-8 it is.
+func (r Result) Source() []byte {
+	text := strings.ReplaceAll(r.Text, "\n"+mark, "\n")
+	if !strings.HasPrefix(text, mark) {
+		text = mark + text
+	}
+	return []byte(text)
+}
+
 // File is a file a preprocess read.
 type File struct {
 	// Name is the file's name as messages give it, and Path the path it was

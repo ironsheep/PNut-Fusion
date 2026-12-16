@@ -102,6 +102,12 @@ type Config struct {
 	// (Error.File). A file named by two objects is reached for each. OpenSpin
 	// prints its object tree from these.
 	Reached func(level int, file string)
+	// Preprocessed, when set, is given each file the walk loads, as the path it
+	// was read from and its text after the preprocessor: the merged text of the
+	// file and its #includes as a source file (preproc.Result.Source), or the
+	// file's own bytes under NoPreprocess. A file loaded twice is given twice, the second
+	// time being the text the compile goes on with.
+	Preprocessed func(path string, text []byte)
 	// Compiled, when set, is given each object as its compile ends, in the order
 	// the compiles end, children before their parent. A file the walk compiles
 	// for each parent that names it is given for each, though the heap keeps the

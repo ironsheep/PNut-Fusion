@@ -231,6 +231,9 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		if t.cfg.Lines {
 			t.addFile(name, file.Path, text)
 		}
+		if t.cfg.Preprocessed != nil {
+			t.cfg.Preprocessed(file.Path, data)
+		}
 	} else {
 		env := preproc.Env{Files: t.cfg.Files, Roots: t.roots, Path: file.Path, Opens: t.opens, Options: t.cfg.Preprocess, Lines: t.cfg.Lines}
 		if t.trail != nil {
@@ -249,6 +252,9 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 			return nil, ErrStopped
 		}
 		t.state = res.State
+		if t.cfg.Preprocessed != nil {
+			t.cfg.Preprocessed(file.Path, res.Source())
+		}
 		text = token.FromUTF8(res.Text)
 		l.origins = res.Lines
 		for _, f := range res.Files {

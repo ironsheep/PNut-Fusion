@@ -163,7 +163,7 @@ tools/
                             linked into OpenSpin's coverage build
 ```
 
-*Planned:* `internal/dce/` (call graph, mark from the roots, the used set; [§4](#4-dead-code-removal-both-targets)). `internal/cli` chooses the target from the target word or the file extension, and compiles P1 through `internal/p1/program` or, for `--openspin`, through the OpenSpin options in `internal/cli/openspinargs`. P1's `-i`, the preprocessed source, is the one output it refuses with a message, because no package writes it yet.
+*Planned:* `internal/dce/` (call graph, mark from the roots, the used set; [§4](#4-dead-code-removal-both-targets)). `internal/cli` chooses the target from the target word or the file extension, and compiles P1 through `internal/p1/program` or, for `--openspin`, through the OpenSpin options in `internal/cli/openspinargs`. P1's `-i` takes each file's preprocessed text from `program.Config.Preprocessed` and writes it as `name__pre.spin`.
 
 ### The resolver package (`internal/p2/compile`)
 

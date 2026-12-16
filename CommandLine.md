@@ -125,7 +125,7 @@ The help is always laid out for 80 columns, whatever the width of your terminal,
 
 The program is **pnuts**. Every package also holds **pnut-fusion**, a second name for the same program (a link on Linux and macOS, a copy on Windows) that behaves identically and names itself `pnut-fusion` instead, in `-V`, in the help, in the banner and at the start of every line it writes about itself. This page shows `pnuts`.
 
-**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`), and it removes unused methods and objects with `-u`, as OpenSpin does ([P1](P1.md)). The reports (`-l`, `--list-verbose`, `-m`, `-t`, `--doc` and `--archive`) work on both chips ([Reports](Reports.md)). It does not yet write the P1 preprocessed source: `-i` on a P1 compile stops with* `ERROR- P1 (Spin/PASM) preprocessed source is not in this build yet` *and exit code 1.*
+**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`), and it removes unused methods and objects with `-u`, as OpenSpin does ([P1](P1.md)). The reports (`-l`, `--list-verbose`, `-m`, `-t`, `--doc` and `--archive`) work on both chips ([Reports](Reports.md)). `-i` writes the P1 preprocessed source ([below](#options-on-each-chip)).*
 
 ## Choosing the chip
 
@@ -166,7 +166,7 @@ pnuts: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `-h`, `-V`, `-q`, `-v`, `-o`, `-I`, `-C` and the other cache options | as in pnut-ts | the same; which builds read the cache and which write it is [below](#the-object-cache) |
 | `-D` | a presence-only symbol; `NAME=value` is refused | the same; the symbol is defined with the value 1, as OpenSpin defines it, and keeps the case you give, since OpenSpin's preprocessor tells names apart by case |
 | `-U` | blocks a `#pragma exportdef` | refused: P1 has no `#pragma exportdef` |
-| `-i` | writes the preprocessed source as `name__pre.spin2` | stops with `ERROR- P1 (Spin/PASM) preprocessed source is not in this build yet` and exit code 1; the help already names `name__pre.spin` as the file it will write |
+| `-i` | writes the preprocessed source as `name__pre.spin2` | writes the preprocessed source as `name__pre.spin`, beside the source and beside each object it names; the text of an `#include` is in the file that includes it, which has no `#include` or other directive left in it |
 | `-l`, `-m` | the listing and the memory map | the same files, for the P1 program |
 | `--list-verbose`, `-t, --tree`, `--doc`, `--archive` | the annotated listing, the object tree, the documentation, the project zip | the same: [Reports](Reports.md) shows each, with an example on each chip |
 | `-F` | the `.flash` file beside the `.bin` | the `.eeprom` file beside the `.binary`, `-M` bytes long |
