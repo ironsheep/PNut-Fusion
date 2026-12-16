@@ -160,6 +160,7 @@ func (s *session) compileP1() int {
 	if o.Unused {
 		res, removal, err = unused.Compile(cfg)
 	} else {
+		cfg.Analysis = s.env.AnalysisP1
 		res, err = program.Compile(cfg)
 	}
 	for _, m := range res.Messages {

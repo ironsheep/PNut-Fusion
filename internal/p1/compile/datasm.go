@@ -17,6 +17,7 @@ func (p *datPass) directive(tok token.Token, label string) *token.Error {
 	switch tok.Value & 0xFF {
 	case symbols.DirNop:
 		// A zero long, whose condition is never.
+		p.o.Record.datCode()
 		if err := p.align(label, false, symbols.SizeLong); err != nil {
 			return err
 		}
@@ -29,9 +30,11 @@ func (p *datPass) directive(tok token.Token, label string) *token.Error {
 	case symbols.DirRes:
 		return p.res(label)
 	case symbols.DirOrg:
+		p.o.Record.datOrg(tok.Pos.Line, p.o.Image.Len(), false)
 		return p.org(label)
 	}
 	// ORGX: the cog address stays 0 from here, for code run from the hub.
+	p.o.Record.datOrg(tok.Pos.Line, p.o.Image.Len(), true)
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
 	}
@@ -137,6 +140,7 @@ func (p *datPass) condition(tok token.Token, label string) *token.Error {
 // (ledger entry 45).
 func (p *datPass) instruction(tok token.Token, label string, cond uint8) *token.Error {
 	p.size = symbols.SizeLong
+	p.o.Record.datCode()
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
 	}
@@ -229,6 +233,7 @@ func (p *datPass) call(w uint32) (uint32, *token.Error) {
 		if err := p.callTarget(ret, true); err != nil {
 			return w, err
 		}
+		p.o.Record.callTargets(target, ret)
 	}
 	return isa.CallFields(w, target.Value2, ret.Value2), nil
 }

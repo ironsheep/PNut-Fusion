@@ -81,6 +81,9 @@ func (o *Object) DeclareMethods() *token.Error {
 				return err
 			}
 			m.decl = decl
+			if o.Record != nil {
+				o.Record.declareMethod(m.Key(), o.Text.Tokens[decl].Pos.Line, o.blockEnd(decl))
+			}
 			if o.keeps(m.Key()) {
 				// The index is the long the entry takes in the image, after
 				// the object's first; without a table every method has the
@@ -100,6 +103,7 @@ func (o *Object) DeclareMethods() *token.Error {
 				}
 				if m.Pub && !first {
 					o.FirstPubParams, first = m.Params, true
+					o.Record.root(m.Key())
 				}
 			}
 			o.Methods = append(o.Methods, m)
@@ -110,6 +114,24 @@ func (o *Object) DeclareMethods() *token.Error {
 		}
 	}
 	return nil
+}
+
+// blockEnd is the line of the last element of the block whose designator is
+// the token at index i, ends of lines aside: the element before the next
+// designator that starts a line, or before the end of the text.
+func (o *Object) blockEnd(i int) int {
+	toks := o.Text.Tokens
+	end := toks[i].Pos.Line
+	for j := i + 1; j < len(toks); j++ {
+		t := toks[j]
+		if t.EOF || t.Type == symbols.Block && t.Pos.Col == 1 {
+			break
+		}
+		if t.Type != symbols.End {
+			end = t.Pos.Line
+		}
+	}
+	return end
 }
 
 // declareMethod reads the declaration of a method after its designator: its
@@ -241,10 +263,15 @@ func (o *Object) CompileMethods() *token.Error {
 		return nil
 	}
 	r := newReader(o.Text, o.Symbols)
+	if o.Record != nil {
+		r.label = o.Record.labelTerm
+		defer o.Record.enter("")
+	}
 	entry := 0
 	for i := range o.Methods {
 		m := &o.Methods[i]
 		r.cur.Seek(m.decl + 1)
+		o.Record.enter(m.Key())
 		if err := o.defineLocals(r, m, entry); err != nil {
 			return err
 		}

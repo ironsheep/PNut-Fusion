@@ -116,7 +116,7 @@ func (o *Object) objBlock(r *reader) *token.Error {
 			return r.fail(errtext.ExpectedUniqueObjectName)
 		}
 		o.beginLine(tok.Pos.Line)
-		err = o.objLine(r, tok.Name)
+		err = o.objLine(r, tok.Name, tok.Pos.Line)
 		o.Image.endOther()
 		if err != nil {
 			return err
@@ -124,8 +124,9 @@ func (o *Object) objBlock(r *reader) *token.Error {
 	}
 }
 
-// objLine reads the rest of the OBJ line that declares the child name.
-func (o *Object) objLine(r *reader, name string) *token.Error {
+// objLine reads the rest of the OBJ line, line n of the text, that declares
+// the child name.
+func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 	count := 1
 	array := r.check(symbols.LeftB)
 	if array {
@@ -167,6 +168,7 @@ func (o *Object) objLine(r *reader, name string) *token.Error {
 	} else {
 		o.Symbols.Add(name, symbols.Obj, int32(index)<<8|int32(o.Image.Len()>>2&0xFF), 0)
 		o.Names.Objects = append(o.Names.Objects, ObjDecl{Name: name, File: index, First: o.objCount, Count: count, Array: array})
+		o.Record.instance(name, index, count, n)
 		for range count {
 			if o.Image.Len() >= tableLimit {
 				return r.fail(errtext.TooManySubroutines)

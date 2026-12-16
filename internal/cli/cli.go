@@ -18,6 +18,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
+	p1compile "github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -81,6 +82,11 @@ type Env struct {
 	// the diagnostics name files when it names none itself. Tests set it; the
 	// command does not.
 	Analysis *compile.Analysis
+	// AnalysisP1, when set, is given what a P1 build's compile names, for
+	// dead-code removal (program.Config.Analysis), on either command line;
+	// a build under -u, which compiles twice, is given none. Tests set it;
+	// the command does not.
+	AnalysisP1 *p1compile.Analysis
 }
 
 // program is the name env's command calls itself.

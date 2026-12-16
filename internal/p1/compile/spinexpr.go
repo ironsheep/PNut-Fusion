@@ -62,6 +62,7 @@ func (p *methodPass) operand() *token.Error {
 		if err := p.level(-1); err != nil {
 			return err
 		}
+		p.o.Record.objectOffset(tok.Pos.Line)
 		// The byte at the object's base plus the operand.
 		return p.emit(0x97, 0)
 	case symbols.Unary:
@@ -161,6 +162,7 @@ func (p *methodPass) term(tok token.Token) *token.Error {
 	case symbols.AlwaysReturns, symbols.MayReturn:
 		return p.instruction(tok.Value)
 	case symbols.At:
+		at := p.cur.Mark() - 1
 		v, err := p.nextVariable()
 		if err != nil {
 			return err
@@ -168,6 +170,7 @@ func (p *methodPass) term(tok token.Token) *token.Error {
 		if v.kind == varReg || v.kind == varSpr {
 			return p.fail(errtext.ExpectedMemoryAfterAt)
 		}
+		v.launch = p.o.Record.isLaunch(at) && v.kind == varDat && v.index == noIndex && !v.override && p.nextIs(symbols.Comma)
 		return p.compileVariable(opAddress, 0, v)
 	case symbols.Inc:
 		return p.preIncDec(0xA0)
@@ -254,6 +257,7 @@ func (p *methodPass) try(anchor byte) *token.Error {
 // object sub with the call kind kind.
 func (p *methodPass) edge(kind CallKind, sub token.Token) {
 	p.o.Edges.record(Edge{Caller: p.caller, Child: OwnObject, Callee: sub.Name, Kind: kind})
+	p.o.Record.callEdge(kind, "", OwnObject, sub.Name)
 }
 
 // objCall compiles a call of a method of the child object obj, obj.pub or
@@ -289,6 +293,7 @@ func (p *methodPass) objCall(anchor byte, obj token.Token) *token.Error {
 		op, kind = 0x07, CallChildIndexed
 	}
 	p.o.Edges.record(Edge{Caller: p.caller, Child: objFile(obj), Callee: pub.Name, Kind: kind})
+	p.o.Record.callEdge(kind, obj.Name, objFile(obj), pub.Name)
 	return p.emit(op, byte(obj.Value), byte(pub.Value))
 }
 
@@ -343,6 +348,8 @@ func (p *methodPass) cogNew(value int32) *token.Error {
 		return err
 	}
 	if sub.Type != symbols.Sub {
+		// The code address: an @label alone there is the entry of a cog launch.
+		p.o.Record.launchAt(p.cur.Mark() - 1)
 		p.backup()
 		p.backup()
 		if err := p.put(0x34); err != nil {
@@ -402,6 +409,8 @@ func (p *methodPass) cogInit(value int32) *token.Error {
 		return err
 	}
 	if sub.Type != symbols.Sub {
+		// The code address: an @label alone there is the entry of a cog launch.
+		p.o.Record.launchAt(p.cur.Mark() - 1)
 		p.cur.Seek(back)
 		return p.instruction(value)
 	}

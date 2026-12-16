@@ -1,7 +1,9 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
@@ -45,6 +47,15 @@ type varRef struct {
 	// index is the token mark of the index expression, or of a register's
 	// bits, or noIndex.
 	index int
+
+	// What dead-code removal records of the access: the name of the variable
+	// or DAT label, as the symbols hold it, the line of the object's text it
+	// is on, whether a size override gave its size, and whether it is the
+	// @label of a cog launch's entry.
+	name     string
+	line     int
+	override bool
+	launch   bool
 }
 
 // variable reads the variable tok starts, and reports false when tok starts
@@ -52,7 +63,7 @@ type varRef struct {
 // variable is its offset among those of its size; the longs come first, then
 // the words, then the bytes.
 func (p *methodPass) variable(tok token.Token) (varRef, bool, *token.Error) {
-	v := varRef{addr: tok.Value, index: noIndex}
+	v := varRef{addr: tok.Value, index: noIndex, name: tok.Name, line: tok.Pos.Line}
 	switch {
 	case symbols.VarByte <= tok.Type && tok.Type <= symbols.VarLong:
 		v.kind, v.size = varVar, int32(tok.Type-symbols.VarByte)
@@ -105,7 +116,7 @@ func (p *methodPass) variable(tok token.Token) (varRef, bool, *token.Error) {
 	if v.size < size.Value&0xFF {
 		return v, false, p.fail(errtext.SizeOverrideSmaller)
 	}
-	v.size = size.Value & 0xFF
+	v.size, v.override = size.Value&0xFF, true
 	v.index, err = p.index(false)
 	return v, err == nil, err
 }
@@ -158,9 +169,13 @@ func (p *methodPass) addressExpression() (int, *token.Error) {
 // access. A long of the object's variables or the locals in the first eight
 // longs, with no index, takes one byte.
 func (p *methodPass) compileVariable(op, operator byte, v varRef) *token.Error {
+	base, isBase := p.baseOf(v)
 	if v.kind != varReg {
 		if v.kind == varSpr || v.kind == varMem {
-			if err := p.outOfSequence(int(v.addr), p.expression); err != nil {
+			p.o.Record.openBase(isBase)
+			err := p.outOfSequence(int(v.addr), p.expression)
+			p.o.Record.closeBase()
+			if err != nil {
 				return err
 			}
 		}
@@ -170,6 +185,7 @@ func (p *methodPass) compileVariable(op, operator byte, v varRef) *token.Error {
 			}
 		}
 	}
+	p.record(op, v, base, isBase)
 	var c byte
 	switch {
 	case v.kind == varSpr:
@@ -233,6 +249,118 @@ func (p *methodPass) compileVariable(op, operator byte, v varRef) *token.Error {
 		return p.put(operator)
 	}
 	return nil
+}
+
+// record records, for dead-code removal, the access op of v, when it is to
+// one of the object's variables or DAT labels: by name, at an index, through
+// a size override, or its address; or when v is BYTE, WORD or LONG[@base]
+// (isBase), a reach from base's address.
+func (p *methodPass) record(op byte, v varRef, base symbols.Entry, isBase bool) {
+	rec := p.o.Record
+	if !rec.recording() {
+		return
+	}
+	a := access{name: v.name, base: int64(v.addr), line: v.line, launch: v.launch, reason: dce.ConstantIndex}
+	if v.override {
+		a.reason = dce.SizeOverride
+	}
+	label := v.kind == varDat
+	switch {
+	case isBase:
+		a.kind, a.name, a.base = accessBase, base.Name, int64(base.Value)
+		if label = isDatSymbol(base.Type); !label {
+			a.base = int64(p.o.Vars.offset(int32(base.Type-symbols.VarByte), base.Value))
+		}
+	case v.kind != varVar && v.kind != varDat:
+		return
+	case op == opAddress:
+		a.kind = accessAddress
+	default:
+		a.kind = accessData
+	}
+	index, constant := int64(0), true
+	if v.index != noIndex {
+		index, constant = p.constantIndex(v.index)
+	}
+	switch {
+	case !constant && a.kind == accessData:
+		a.kind = accessRunTime
+	case !constant, a.kind == accessAddress && v.index == noIndex:
+		// The reach is not known, or is the code's to decide.
+	default:
+		a.start, a.length = a.base+index<<v.size, 1<<v.size
+	}
+	if label {
+		rec.labelAccess(a)
+	} else {
+		rec.varAccess(a)
+	}
+}
+
+// baseOf returns the variable or DAT label whose address alone is the
+// address of v, BYTE, WORD or LONG[@base], and false for any other access.
+func (p *methodPass) baseOf(v varRef) (symbols.Entry, bool) {
+	if v.kind != varMem || !p.o.Record.recording() {
+		return symbols.Entry{}, false
+	}
+	toks, at := p.f.Tokens, int(v.addr)
+	if at+2 >= len(toks) || toks[at].Type != symbols.At || toks[at+2].Type != symbols.RightB || toks[at+1].Name == "" {
+		return symbols.Entry{}, false
+	}
+	e, ok := p.syms.Find(toks[at+1].Name)
+	isVar := symbols.VarByte <= e.Type && e.Type <= symbols.VarLong
+	isDat := symbols.DatByte <= e.Type && e.Type <= symbols.DatLong
+	if !ok || !isVar && !isDat {
+		return symbols.Entry{}, false
+	}
+	return e, true
+}
+
+// constantIndex returns the value of the index expression at the token mark
+// mark, and false when the value is known only at run time: the expression
+// names a variable, a method, a DAT label or anything else no constant
+// expression resolves. A DAT label is a constant of a constant expression,
+// its offset, but the method reads the value at the label.
+func (p *methodPass) constantIndex(mark int) (int64, bool) {
+	toks := p.f.Tokens
+	end, depth := mark, 0
+	for ; end < len(toks); end++ {
+		t := toks[end]
+		if t.EOF || t.Type == symbols.End || t.Type == symbols.At || t.Type == symbols.AtAt {
+			return 0, false
+		}
+		if t.Type == symbols.LeftB {
+			depth++
+		} else if t.Type == symbols.RightB {
+			if depth == 0 {
+				break
+			}
+			depth--
+		}
+		if t.Name == "" {
+			continue
+		}
+		if e, ok := p.syms.Find(t.Name); ok && isDatSymbol(e.Type) {
+			return 0, false
+		}
+	}
+	if end == mark || end == len(toks) {
+		return 0, false
+	}
+	cur := p.f.Cursor()
+	cur.Seek(mark)
+	res, err := expr.NewResolver(p.f, cur, p.syms).Resolve(expr.Options{MustResolve: true, Integer: true})
+	if err != nil || res.Undefined || res.End != toks[end-1].End {
+		return 0, false
+	}
+	return int64(res.Value), true
+}
+
+// nextIs reports whether the element after the last read is a typ, without
+// reading it.
+func (p *methodPass) nextIs(typ symbols.Type) bool {
+	i := p.cur.Mark()
+	return i < len(p.f.Tokens) && p.f.Tokens[i].Type == typ
 }
 
 // incDec compiles an increment or decrement of v, whose operator is

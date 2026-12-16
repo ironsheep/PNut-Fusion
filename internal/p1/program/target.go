@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/cache"
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
@@ -143,6 +145,9 @@ type target struct {
 	// trail is what the object cache needs of the compile as it goes, for a
 	// compile that uses the cache; nil otherwise.
 	trail *trail
+	// keys are the keys of the objects finished, in the compile's Analysis,
+	// for a parent to declare its instances of them by; nil without one.
+	keys map[*Object]dce.Key
 }
 
 var _ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
@@ -159,6 +164,9 @@ func newTarget(cfg Config) *target {
 	}
 	if cfg.caches() {
 		t.trail = &trail{}
+	}
+	if cfg.Analysis != nil {
+		t.keys = make(map[*Object]dce.Key)
 	}
 	return t
 }
@@ -377,6 +385,8 @@ type unit struct {
 	// mark is where the compile stood when the object began, for an object
 	// the cache keeps; nil for one it does not.
 	mark *cacheMark
+	// key is the object's key in the compile's Analysis; "" without one.
+	key dce.Key
 }
 
 // begin makes the object of the text src and runs its first pass.
@@ -399,6 +409,10 @@ func (u *unit) begin(src *loaded) error {
 	}
 	if t.cfg.Drop != nil {
 		o.Drop = func(file string) (objfile.Interface, bool) { return t.cfg.Drop(src.key, file) }
+	}
+	if a := t.cfg.Analysis; a != nil {
+		u.key = dce.Key(cache.Key(t.keyInputs(src)))
+		o.Record = a.Object(u.key, u.depth == 0, src.placeOf)
 	}
 	// The object's first long, which LinkChildren fills; an image holds at
 	// least 128 KiB, so it has room for it.
@@ -497,6 +511,13 @@ func (u *unit) Finish() (*Object, int, error) {
 	for i, c := range u.children {
 		o.ChildLines[i] = c.Lines
 	}
+	if t.keys != nil {
+		keys := make([]dce.Key, len(u.children))
+		for i, c := range u.children {
+			keys[i] = t.keys[c]
+		}
+		o.Record.Children(keys)
+	}
 	if err := u.secondPass(u.childFiles()); err != nil {
 		return nil, 0, compileError(u.src, err)
 	}
@@ -529,6 +550,9 @@ func (u *unit) Finish() (*Object, int, error) {
 	}
 	if u.src.doc < len(t.docs) {
 		obj.Activity = t.docs[u.src.doc].Activity
+	}
+	if t.keys != nil {
+		t.keys[obj] = u.key
 	}
 	if t.cfg.Compiled != nil {
 		t.cfg.Compiled(obj)

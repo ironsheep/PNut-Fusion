@@ -142,14 +142,15 @@ func rulesOf(cfg *Config) string {
 }
 
 // keyInputs are what decides what the object src compiles to, apart from the
-// files of its subtree, which the entry's manifest vouches for.
+// files of its subtree, which the entry's manifest vouches for. Without a
+// cache the compiler's version is left out, which is the same for every
+// object of the compile.
 func (t *target) keyInputs(src *loaded) cache.KeyInputs {
 	defs := src.in.Defs.All()
 	in := cache.KeyInputs{
 		Target:       cache.P1,
 		Name:         src.name,
 		Lines:        []string{string(src.text.Src)},
-		Version:      t.cfg.Cache.Version,
 		Root:         t.cfg.Files.Resolve("."),
 		Includes:     t.cfg.Includes,
 		Defs:         make([]cache.Define, len(defs)),
@@ -159,6 +160,9 @@ func (t *target) keyInputs(src *loaded) cache.KeyInputs {
 	}
 	for i, d := range defs {
 		in.Defs[i] = cache.Define{Name: d.Name, Value: d.Value}
+	}
+	if c := t.cfg.Cache; c != nil {
+		in.Version = c.Version
 	}
 	return in
 }

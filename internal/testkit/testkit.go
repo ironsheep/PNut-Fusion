@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli"
+	p1compile "github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 )
@@ -159,6 +160,8 @@ type Invocation struct {
 	InspectP1 func(*program.Result)
 	// Analysis, when set, is the cli.Env.Analysis of the run.
 	Analysis *compile.Analysis
+	// AnalysisP1, when set, is the cli.Env.AnalysisP1 of the run.
+	AnalysisP1 *p1compile.Analysis
 }
 
 // Run calls cli.Run with args (excluding the program name) and returns its
@@ -185,6 +188,7 @@ func (inv Invocation) Run(args ...string) Result {
 		Inspect:       inv.Inspect,
 		InspectP1:     inv.InspectP1,
 		Analysis:      inv.Analysis,
+		AnalysisP1:    inv.AnalysisP1,
 	})
 	return Result{Code: code, Stdout: stdout.String(), Stderr: stderr.String()}
 }

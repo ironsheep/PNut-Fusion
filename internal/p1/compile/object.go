@@ -44,7 +44,7 @@ type Options struct {
 //     Final, which makes the object's file, DetermineClock, PrintObject, which
 //     ends the object's listing, and Document, which builds its documentation.
 //
-// The fields after Drop are what the stages leave for the stages after them
+// The fields after Record are what the stages leave for the stages after them
 // and for the object's compile result.
 type Object struct {
 	// Text is the object's lexed text.
@@ -83,6 +83,10 @@ type Object struct {
 	// interface: the child is then not compiled, and its OBJ symbol names its
 	// constants alone. Nil drops no child.
 	Drop func(file string) (objfile.Interface, bool)
+	// Record, when set, is given what the object declares and what its code
+	// names, for dead-code removal (Analysis.Object); nil records nothing.
+	// Recording changes no byte of what the object compiles to.
+	Record *Recorder
 
 	// Vars is the size of the object's variables, which DeclareVars lays out.
 	Vars Vars

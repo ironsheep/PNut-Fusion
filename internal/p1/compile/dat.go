@@ -33,9 +33,14 @@ func (o *Object) CompileDat() *token.Error {
 	for _, final := range []bool{false, true} {
 		o.Image.rewind(start)
 		p := &datPass{reader: newReader(o.Text, o.Symbols), o: o, final: final}
+		if final && o.Record != nil {
+			p.label = o.Record.labelTerm
+		}
+		o.Record.datBegin(final)
 		if err := p.blocks(); err != nil {
 			return err
 		}
+		o.Record.datEnd(o.Image.Len())
 		if !final {
 			p.enterBlockInfo()
 		}
@@ -98,6 +103,7 @@ func (p *datPass) blocks() *token.Error {
 		if err != nil || !found {
 			return err
 		}
+		p.o.Record.datStatement(p.f.Tokens[p.cur.Mark()-1].Pos.Line, p.o.Image.Len())
 		for {
 			tok, err := p.next()
 			switch {
@@ -156,6 +162,9 @@ func (p *datPass) line(tok token.Token) (blockEnd bool, err *token.Error) {
 	blockEnd, err = p.statement(tok)
 	if err == nil {
 		p.endLine()
+		if !blockEnd {
+			p.o.Record.datLine(tok.Pos.Line)
+		}
 	}
 	return blockEnd, err
 }
@@ -296,6 +305,7 @@ func (p *datPass) defineLabel(name string, res bool, size int32) {
 	case size == symbols.SizeWord:
 		typ = symbols.DatWord
 	}
+	p.o.Record.datLabel(name)
 	if !p.final {
 		p.o.Info.Add(listing.Info{Kind: listing.DatSymbol})
 		p.o.Names.Labels = append(p.o.Names.Labels, DatLabel{

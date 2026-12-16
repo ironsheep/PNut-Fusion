@@ -210,6 +210,7 @@ func buildOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workD
 		pc.SkipSizeCheck = true
 		res, err = program.Compile(pc)
 	default:
+		pc.Analysis = env.AnalysisP1
 		res, err = program.Compile(pc)
 	}
 	for _, m := range res.Messages {

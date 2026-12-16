@@ -23,6 +23,9 @@ type reader struct {
 	// pending is an error left set by a step that did not fail, which the
 	// next constant expression fails with (methodPass.terminateString).
 	pending errtext.Error
+	// label, when set, is told of each DAT label a constant expression reads
+	// (expr.Options.Label).
+	label func(tok token.Token, hub bool)
 }
 
 func newReader(f *token.File, syms *symbols.Table) *reader {
@@ -96,7 +99,7 @@ func (r *reader) commaOrEnd() (bool, *token.Error) {
 // the error the expression starts with (expr.Options.Pending), so the
 // expression fails.
 func (r *reader) value(o expr.Options) (expr.Result, *token.Error) {
-	o.Pending = r.pending
+	o.Pending, o.Label = r.pending, r.label
 	res, err := r.res.Resolve(o)
 	if err != nil {
 		return res, err

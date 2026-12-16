@@ -68,6 +68,13 @@ type Options struct {
 	// replaces Pending with its own error (ExpressionResolver.cpp:97-111,
 	// 154-219).
 	Pending errtext.Error
+	// Label, when set, is told of each DAT label the expression reads as a
+	// term, tok being the label's element with its symbol: hub is set when
+	// the term is the label's offset in the object's image, which "@label"
+	// is, and so is a label in an expression that is not a DAT operand; it
+	// is clear when the term is the label's address in the cog. It changes
+	// nothing the expression resolves to.
+	Label func(tok token.Token, hub bool)
 }
 
 // Operand is what a DAT operand knows that a constant expression does not.
@@ -116,6 +123,7 @@ type Resolver struct {
 	mode        mode
 	mustResolve bool
 	operand     *Operand
+	label       func(tok token.Token, hub bool)
 	undefined   bool
 	stack       [maxValues]int32
 	depth       int // values in use
@@ -152,6 +160,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	}
 	r.mustResolve = o.MustResolve
 	r.operand = o.Operand
+	r.label = o.Label
 	r.undefined = false
 	r.depth = 0
 	r.pending = r.pending[:0]
@@ -501,6 +510,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 		}
 		if r.datSymbol() {
 			r.term = r.tok.Value
+			r.labelRead(true)
 			return true, true
 		}
 		undefined, ok := r.checkUndefined()
@@ -523,6 +533,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 			return true, false
 		}
 		r.mode = integer
+		r.labelRead(r.operand == nil)
 		if r.operand == nil {
 			r.term = r.tok.Value
 			return true, true
@@ -542,6 +553,14 @@ func (r *Resolver) constant() (constant, ok bool) {
 	}
 
 	return false, true
+}
+
+// labelRead tells Options.Label, if set, that the element, a DAT label, is
+// read as a term: its offset in the image with hub, else its cog address.
+func (r *Resolver) labelRead(hub bool) {
+	if r.label != nil {
+		r.label(r.tok, hub)
+	}
 }
 
 // datSymbol reports whether the element is a DAT symbol. In a DAT operand a

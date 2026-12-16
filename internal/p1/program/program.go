@@ -147,6 +147,13 @@ type Config struct {
 	// blocks alone, and the compiles of a removal of unused code (Continue,
 	// OpensBefore, SkipSizeCheck, Keep and Drop), use no cache.
 	Cache *CacheOptions
+	// Analysis, when set, is given what each object declares and what its
+	// code names, for dead-code removal. An object's key there is its object
+	// cache key, made without a store (cache.Key), so it names no folder
+	// relative to a cache's; the program's root is the top object's first
+	// PUB. A compile with an Analysis uses no cache, and makes the same bytes
+	// as one without.
+	Analysis *compile.Analysis
 }
 
 // CacheOptions are what a compile is given to use the object cache.
@@ -164,7 +171,7 @@ type CacheOptions struct {
 // caches reports whether the compile uses the object cache.
 func (cfg *Config) caches() bool {
 	return cfg.Cache != nil && !cfg.DatOnly && cfg.Continue == nil && cfg.OpensBefore == 0 &&
-		!cfg.SkipSizeCheck && cfg.Keep == nil && cfg.Drop == nil
+		!cfg.SkipSizeCheck && cfg.Keep == nil && cfg.Drop == nil && cfg.Analysis == nil
 }
 
 // Object is a compiled object: what a parent links of it, and what the

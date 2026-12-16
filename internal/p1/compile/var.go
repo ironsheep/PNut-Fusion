@@ -45,7 +45,12 @@ func (o *Object) DeclareVars() *token.Error {
 		found, err := nextBlockOf(r, symbols.BlockVar)
 		if err != nil || !found {
 			o.placeVars()
+			o.Record.varsPlaced(o.Names.Vars, o.Vars.Size())
 			return err
+		}
+		if o.Record != nil {
+			at := r.cur.Mark() - 1
+			o.Record.varStatement(o.Text.Tokens[at].Pos.Line, o.blockEnd(at))
 		}
 		if err := o.varBlock(r); err != nil {
 			return err
@@ -125,6 +130,7 @@ func (o *Object) varLine(r *reader, size int32) *token.Error {
 		}
 		o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
 		o.Names.Vars = append(o.Names.Vars, VarDecl{Name: tok.Name, Size: size, Count: count, Offset: int(at)})
+		o.Record.variable(tok.Pos.Line)
 		more, err := r.commaOrEnd()
 		if err != nil || !more {
 			return err

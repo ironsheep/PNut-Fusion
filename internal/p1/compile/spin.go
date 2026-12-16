@@ -299,12 +299,16 @@ func (p *methodPass) parameters(n int) *token.Error {
 // skip compiles what compile compiles and throws the bytes away, to read
 // past it and find its errors: its strings take their places in the pool,
 // but their uses are not patched (OpenSpin d1991aa
-// CompileUtilities.cpp:24-65).
+// CompileUtilities.cpp:24-65). What it compiles records nothing for dead-code
+// removal: the method compiles it again where the bytes are kept.
 func (p *methodPass) skip(compile func() *token.Error) *token.Error {
 	at := p.o.Image.Len()
 	patching := p.strs.patching
 	p.strs.patching = false
-	if err := compile(); err != nil {
+	p.o.Record.mute()
+	err := compile()
+	p.o.Record.unmute()
+	if err != nil {
 		return err
 	}
 	p.strs.patching = patching
