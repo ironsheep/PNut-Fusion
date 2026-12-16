@@ -341,7 +341,9 @@ Each table below states its sort keys.
 === SYMBOL INDEX ===
 ```
 
-The sections always appear, in this order.
+The six sections always appear, in this order. A map written by a build with
+`-u` has a seventh after them, `=== REMOVED ===`; a build without `-u`
+never writes it, and its map is as it was.
 
 ## Header
 
@@ -709,6 +711,31 @@ One row per `Methods`, `DAT`, `PASM labels`, `Inline PASM` and `VAR` row in
 `OBJECT DETAILS`; columns as in `ADDRESS INDEX` (types `METHOD`, `DAT`, `PASM`,
 `INLINE`, `VAR`). Sorted by symbol (ordinal), then address, then owner. A name
 held by several images or instances lands on adjacent rows, in address order.
+
+## `=== REMOVED ===`
+
+Written only when the build was made with `-u`; it is the last section. The
+other sections describe the program that was built, with what removal left out
+already gone, and this one lists what was left out.
+
+```
+  Kind    Name    Source
+  ------  ------  ------------
+  OBJECT  SPARE   top.spin2:3
+  VAR     UNUSED  top.spin2:6
+  METHOD  HELPER  top.spin2:11
+  DAT     -       top.spin2:14
+```
+
+| Column | Content |
+|---|---|
+| `Kind` | `METHOD`, `OBJECT` (an `OBJ` line whose object nothing calls, and everything below it), `VAR` or `DAT` (a DAT region) |
+| `Name` | the method, `OBJ` or variable name; `-` for a DAT region, which has none |
+| `Source` | the declaring file, written as in a `Source` cell, a colon, and the line where it begins |
+
+Rows are in the order of file, then line. A build with nothing removed, and a
+build to which removal was not applied (a program with no `PUB`, or one that
+reads `$` outside DAT), holds the single line `  (none)`.
 
 ---
 

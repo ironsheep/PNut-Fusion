@@ -20,6 +20,7 @@ On this Page:
 - [Choosing the chip](#choosing-the-chip) - `.spin` is P1, `.spin2` is P2, and `-p1`, `-p2`, `--openspin`
 - [Options on each chip](#options-on-each-chip) - what each option does on P1 and on P2, and which are refused
   - [Options that differ only by case](#options-that-differ-only-by-case) - `-m` and `-M`, `-u` and `-U`
+  - [Removing unused code with -u](#removing-unused-code-with--u) - what `-u` removes on P2, and the report it prints
   - [Error and warning format](#error-and-warning-format) - `--diagnostics`, and the line an editor reads
   - [The reports](#the-reports) - `-l`, `--list-verbose`, `-m`, `-t`, `--doc` and `--archive`
 - [OpenSpin's command line](#openspins-command-line) - `--openspin`, its usage text, and where it differs from OpenSpin
@@ -89,7 +90,8 @@ Options:
   -I, --Include <dir...>      Add preprocessor include directories
   --no-preprocess             Compile the source as written, without
                               preprocessing
-  -u, --unused                Remove unused methods (P1 only)
+  -u, --unused                Remove unused code: methods, objects, variables
+                              and DAT
   -C, --cache                 Enable object compilation cache
   --cache-dir <dir>           Set object cache directory (default:
                               .pnut-fusion-cache in current directory)
@@ -125,7 +127,7 @@ The help is always laid out for 80 columns, whatever the width of your terminal,
 
 The program is **pnuts**. Every package also holds **pnut-fusion**, a second name for the same program (a link on Linux and macOS, a copy on Windows) that behaves identically and names itself `pnut-fusion` instead, in `-V`, in the help, in the banner and at the start of every line it writes about itself. This page shows `pnuts`.
 
-**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`), and it removes unused methods and objects with `-u`, as OpenSpin does ([P1](P1.md)). The reports (`-l`, `--list-verbose`, `-m`, `-t`, `--doc` and `--archive`) work on both chips ([Reports](Reports.md)). `-i` writes the P1 preprocessed source ([below](#options-on-each-chip)).*
+**NOTE:** *This build compiles P1 and writes the `.binary`, the `.eeprom` (`-F`) and the `.dat` (`--dat-only`), and it removes unused methods and objects with `-u`, as OpenSpin does ([P1](P1.md)); on P2, `-u` removes unused code ([below](#removing-unused-code-with--u)). The reports (`-l`, `--list-verbose`, `-m`, `-t`, `--doc` and `--archive`) work on both chips ([Reports](Reports.md)). `-i` writes the P1 preprocessed source ([below](#options-on-each-chip)).*
 
 ## Choosing the chip
 
@@ -173,7 +175,7 @@ pnuts: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `-M, --eeprom-size` | refused | the size of the EEPROM image: 32768 bytes unless you give it, at most 16777216 |
 | `--dat-only` | refused | writes `name.dat`, holding only the DAT sections, in place of the `.binary` |
 | `--no-preprocess` | compiles the source as written: a `#` line is a line of source | the preprocessor is off, as with OpenSpin's `-p` |
-| `-u, --unused` | refused: on P2 it arrives with dead-code removal | removes unused methods and objects, as OpenSpin's `-u` does: it compiles twice, the second time without what the first shows no call reaches, and prints `Unused Method Elimination:` with what it removed (the names too, with `-v` or `-l`) before the lines that announce the files written; `-q` leaves them out. It removes no more than OpenSpin's does, and the programs on which OpenSpin's `-u` fails or crashes compile ([P1](P1.md#removing-unused-methods-with--u)) |
+| `-u, --unused` | removes the methods, objects, variables and DAT regions the program never reaches, and reports what it removed ([below](#removing-unused-code-with--u)) | removes unused methods and objects, as OpenSpin's `-u` does: it compiles twice, the second time without what the first shows no call reaches, and prints `Unused Method Elimination:` with what it removed (the names too, with `-v` or `-l`) before the lines that announce the files written; `-q` leaves them out. It removes no more than OpenSpin's does, and the programs on which OpenSpin's `-u` fails or crashes compile ([P1](P1.md#removing-unused-methods-with--u)) |
 | `-d` | compiles with DEBUG | refused |
 | `-a` | names the binary `.binary` | accepted, with no effect: the P1 image is always `.binary` |
 | `-O` | writes the `.obj` files | refused: no P1 object file format is defined |
@@ -199,9 +201,116 @@ Two pairs of options differ by nothing but the case of the letter, and each pair
 | Pair | Meaning |
 | --- | --- |
 | `-m`, `-M` | `-m` (`--map`) writes the memory map; `-M` (`--eeprom-size`) sizes the P1 EEPROM image, and is refused on P2 |
-| `-u`, `-U` | `-u` (`--unused`) removes unused methods, and is refused on P2; `-U` (`--Undefine`) blocks a `#pragma exportdef`, and is refused on P1 |
+| `-u`, `-U` | `-u` (`--unused`) removes unused code; `-U` (`--Undefine`) blocks a `#pragma exportdef`, and is refused on P1 |
 
 Type the letter as the table gives it. Under `--openspin` the letters are OpenSpin's, where `-M` sets the size of the EEPROM and `-u` removes unused methods, and there is no `-m` or `-U`: [its usage text](#openspins-command-line) lists every letter.
+
+### Removing unused code with -u
+
+On P2, `-u` (`--unused`) leaves out of the program what no code reaches: methods, objects (an `OBJ` line whose object nothing calls, with everything below it), variables and DAT regions. The compiler compiles the whole program once to learn what it uses, then compiles what it uses, and every output (the `.bin`, `.flash`, `.obj`, listing, map, `-t` and `--doc`) describes that second program. Without `-u` not one byte or message changes.
+
+What was removed is reported on the lines before the files written. `-q` leaves the report out, so `-u -q` prints only the `Wrote` lines. Each line begins with the program name, as every message does:
+
+| Line | Meaning |
+| --- | --- |
+| `Removed unused code: <counts>` | what was left out, counted by kind in the order methods, objects, variables, DAT regions; a kind with none is not listed |
+| `Hub bytes freed: <n> program, <n> variables` | the bytes the program and its variables took before and no longer take |
+| `Nothing removed.` | nothing was unused, or the program has no `PUB` (a PASM-only program), which has nothing to start from |
+| `Kept <kind> <name> at <file>:<line> out of caution: <reason> at <file>:<line>` | one line for each pin or marker that kept something nothing calls: the thing it kept and where it is, then the reason and where the pin is (the reasons are `address taken`, `run-time index`, `constant index past the variable`, `size override past the variable`, `hub address`, `unclassed address use`, `code runs on`, `constant length crosses` and `keep marker`) |
+| `Removal not applied: $ is read outside DAT at <file>:<line>[, <file>:<line>...]; removal would move what it reads, so the output is the default build` | the program reads `$` in a `VAR` block or a method, where its value depends on the DAT before it; nothing is removed and every output is the default build's |
+
+With `-v` the itemised list follows: one `Removed <kind> <name> at <file>:<line>` line for each method, object, variable and DAT region (a DAT region has no name, so its line has none), in the order of the files and lines. The listing (`-l`) describes the program that is left and has no list of its own. The map written under `-u` ends with a `REMOVED` section that lists the same items ([the map's format](docs/internals/MAP-File-Format.md)).
+
+The sources:
+
+`top.spin2`:
+
+```spin2
+OBJ
+  led   : "led"
+  spare : "spare"
+
+VAR
+  long ticks, unused
+
+PUB main()
+  led.blink(ticks++)
+
+PRI helper()
+  unused := 1
+
+DAT
+table long 1, 2, 3
+```
+
+`led.spin2`:
+
+```spin2
+PUB blink(n)
+  pinlow(n)
+```
+
+`spare.spin2`:
+
+```spin2
+PUB nothing()
+  pinlow(0)
+```
+
+and the report, from the line after the banner:
+
+```text
+$ pnuts -u -v top.spin2
+pnuts: Removed unused code: 1 method, 1 object, 1 variable, 1 DAT region
+pnuts: Hub bytes freed: 44 program, 8 variables
+pnuts: Verbose- Removed object SPARE at top.spin2:3
+pnuts: Verbose- Removed variable UNUSED at top.spin2:6
+pnuts: Verbose- Removed method HELPER at top.spin2:11
+pnuts: Verbose- Removed DAT region at top.spin2:14
+pnuts: Wrote top.bin (6316 bytes)
+pnuts: Done
+```
+
+Taking the address of a variable keeps the variables beside it, since the address reaches past one variable as easily as to it. The report says so, once for each address use that kept something:
+
+`top.spin2`:
+
+```spin2
+VAR
+  long a, b
+
+PUB main()
+  pinlow(@a)
+```
+
+```text
+$ pnuts -u top.spin2
+pnuts: Nothing removed.
+pnuts: Kept variable B at top.spin2:2 out of caution: address taken at top.spin2:5
+pnuts: Wrote top.bin (6296 bytes)
+pnuts: Done
+```
+
+`$` outside DAT:
+
+`top.spin2`:
+
+```spin2
+PUB main() | long buf[$ + 1]
+  pinlow(1)
+
+PRI spare()
+  pinlow(2)
+```
+
+```text
+$ pnuts -u top.spin2
+pnuts: Removal not applied: $ is read outside DAT at top.spin2:1; removal would move what it reads, so the output is the default build
+pnuts: Wrote top.bin (6304 bytes)
+pnuts: Done
+```
+
+`-u` uses no object cache: with `-C` it says so, and the cache folder is left as it was ([the object cache](#the-object-cache)). An error in the program is reported as without `-u`; an error of the removal itself is reported as `internal error: dead-code removal: ...` and exits 1.
 
 ### Error and warning format
 
@@ -339,7 +448,7 @@ pnuts: ERROR- Output file [top.spin2] would overwrite the source
 
 `pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds nine options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess`, `-u, --unused` and `--diagnostics`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Without `--diagnostics gcc`, an error is written exactly as `pnut-ts` writes it. Given any of them, `pnut-ts` stops with `error: unknown option`.
 
-`-M`, `--dat-only` and `-u` are refused on P2, and `--no-preprocess` on P2 compiles the source as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
+`-M` and `--dat-only` are refused on P2, and `--no-preprocess` on P2 compiles the source as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
 
 - a file ending in `.spin`, which `pnut-ts` refuses as not a `.spin2` file, is compiled for P1;
 - a name with no extension is compiled for P1 when only `name.spin` exists, which `pnut-ts` reports as a file that does not exist, and is refused when `name.spin` and `name.spin2` both exist, where `pnut-ts` compiles `name.spin2`.
@@ -371,7 +480,7 @@ The same holds for every folder on the way to the file: a folder written in anot
 | --- | --- | --- |
 | P2 or P1, with `-C` | yes | yes |
 | P2 or P1, with `--list-verbose` | no | yes |
-| P1, with `-u` | no | no |
+| P2 or P1, with `-u` | no | no |
 | P1, with `--dat-only` | no | no |
 | `--openspin`, with `-t` or `-f` | yes | yes |
 | `--openspin`, with `-v`, `-s` or `-d` | no | yes |
@@ -386,7 +495,7 @@ pnuts: Wrote blink.lst
 pnuts: Wrote blink.bin (6344 bytes)
 ```
 
-`-u` compiles the program twice, and `--dat-only` makes no object that a program links, so on P1 neither reads or writes the cache:
+`-u` compiles the program twice, and `--dat-only` makes no object that a program links, so neither reads or writes the cache (`--dat-only` is P1's). Under `-u` the cache never serves an object compiled for the whole program in place of one compiled for what is kept, or the reverse; a build without `-u` that follows one with it reads the cache as it would have without it:
 
 ```text
 $ pnuts -q -C -u top.spin

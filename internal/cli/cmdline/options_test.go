@@ -70,7 +70,7 @@ func TestOneTableForBothChips(t *testing.T) {
 	}
 	want := map[Target][]string{
 		P1: {"--debug", "--obj", "--Undefine", "--log", "--regression", "--pass"},
-		P2: {"--eeprom-size", "--dat-only", "--unused"},
+		P2: {"--eeprom-size", "--dat-only"},
 	}
 	if !reflect.DeepEqual(refused, want) {
 		t.Errorf("refused options %v, want %v", refused, want)

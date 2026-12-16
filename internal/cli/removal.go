@@ -1,0 +1,179 @@
+package cli
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/mapfile"
+	"github.com/ironsheep/PNut-Fusion/internal/prune"
+)
+
+// removal is what dead-code removal did to a build, as the report of the
+// build tells it, whichever chip built it: the mark and why removal was or was
+// not applied, and the sizes of the program with and without it.
+type removal struct {
+	off    prune.Off
+	used   *dce.Result // the mark; nil unless off is prune.Applied
+	guards []dce.Pos   // the reads that turned removal off
+	before prune.Bytes // the program without removal
+	after  prune.Bytes // the program as built
+}
+
+// newRemoval is the removal of a build that prune.Run compiled to the program
+// of sizes after.
+func newRemoval[R any](out prune.Outcome[R], after prune.Bytes) *removal {
+	return &removal{off: out.Off, used: out.Used, guards: out.Guards, before: out.Bytes, after: after}
+}
+
+// removed is what removal left out, one item for each method, object, variable
+// and DAT region, in order of file and line. A VAR statement is not an item of
+// its own: its variables are.
+func (r *removal) removed() []dce.Item {
+	if r.used == nil {
+		return nil
+	}
+	var items []dce.Item
+	for _, it := range r.used.Report().Removed {
+		if it.Node.Kind != dce.VarStatement {
+			items = append(items, it)
+		}
+	}
+	return items
+}
+
+// summary is the lines the report of a build with -u gives on info: the counts
+// of what was left out by kind and the hub bytes freed, or "Nothing removed.";
+// then a line for each pin or marker that kept something only out of caution.
+// A program removal was not applied to has one line that says why.
+func (r *removal) summary() []string {
+	if r.off == prune.Guarded {
+		return []string{r.guardLine()}
+	}
+	var lines []string
+	if items := r.removed(); len(items) > 0 {
+		lines = append(lines, "Removed unused code: "+r.counts(items),
+			fmt.Sprintf("Hub bytes freed: %d program, %d variables",
+				r.before.Program-r.after.Program, r.before.Variables-r.after.Variables))
+	} else {
+		lines = append(lines, nothingRemoved)
+	}
+	return append(lines, r.cautions()...)
+}
+
+// nothingRemoved is the report of a program from which nothing was left out.
+const nothingRemoved = "Nothing removed."
+
+// guardLine says that removal was not applied because the program reads what
+// it would move, naming each place.
+func (r *removal) guardLine() string {
+	places := make([]string, len(r.guards))
+	for i, g := range r.guards {
+		places[i] = g.String()
+	}
+	return "Removal not applied: $ is read outside DAT at " + strings.Join(places, ", ") +
+		"; removal would move what it reads, so the output is the default build"
+}
+
+// counts is the items counted by kind, in the order methods, objects,
+// variables, DAT regions, leaving out a kind with none.
+func (r *removal) counts(items []dce.Item) string {
+	var n [dce.DatRegion + 1]int
+	for _, it := range items {
+		n[it.Node.Kind]++
+	}
+	var parts []string
+	for _, k := range []struct {
+		kind      dce.Kind
+		one, many string
+	}{
+		{dce.Method, "method", "methods"},
+		{dce.Instance, "object", "objects"},
+		{dce.Variable, "variable", "variables"},
+		{dce.DatRegion, "DAT region", "DAT regions"},
+	} {
+		switch c := n[k.kind]; {
+		case c == 1:
+			parts = append(parts, "1 "+k.one)
+		case c > 1:
+			parts = append(parts, fmt.Sprintf("%d %s", c, k.many))
+		}
+	}
+	return strings.Join(parts, ", ")
+}
+
+// cautions is a line for each pin or marker that kept something only out of
+// caution: what it kept and where, and the reason and where it is.
+func (r *removal) cautions() []string {
+	if r.used == nil {
+		return nil
+	}
+	var lines []string
+	for _, k := range r.used.Report().Kept {
+		for _, c := range k.By {
+			line := "Kept " + describe(k.Item) + " out of caution: " + c.Reason.String()
+			if c.At.IsValid() {
+				line += " at " + c.At.String()
+			}
+			lines = append(lines, line)
+		}
+	}
+	return lines
+}
+
+// items is the itemised list of what was left out, a line for each item with
+// its place.
+func (r *removal) items() []string {
+	var lines []string
+	for _, it := range r.removed() {
+		lines = append(lines, "Removed "+describe(it))
+	}
+	return lines
+}
+
+// describe is an item as a report names it: its kind and name, and where it is
+// declared.
+func describe(it dce.Item) string {
+	var what string
+	switch k := it.Node.Kind; k {
+	case dce.DatRegion, dce.VarStatement:
+		what = k.String()
+	default:
+		what = k.String() + " " + it.Node.Name
+	}
+	return what + " at " + it.At.Pos().String()
+}
+
+// mapRows is what removal left out as the map's REMOVED section lists it.
+func (r *removal) mapRows() []mapfile.Removed {
+	var rows []mapfile.Removed
+	for _, it := range r.removed() {
+		row := mapfile.Removed{Name: it.Node.Name, File: it.At.File, Line: it.At.Line}
+		switch it.Node.Kind {
+		case dce.Method:
+			row.Kind = "METHOD"
+		case dce.Instance:
+			row.Kind = "OBJECT"
+		case dce.Variable:
+			row.Kind = "VAR"
+		case dce.DatRegion:
+			row.Kind, row.Name = "DAT", "-"
+		}
+		rows = append(rows, row)
+	}
+	return rows
+}
+
+// reportRemoval tells what removal did: the summary on info and, under -v, the
+// itemised list; -q leaves both out.
+func (s *session) reportRemoval(r *removal) {
+	if s.opts.Quiet {
+		return
+	}
+	for _, line := range r.summary() {
+		s.report.info(line)
+	}
+	for _, line := range r.items() {
+		s.report.verboseLine(line)
+	}
+}

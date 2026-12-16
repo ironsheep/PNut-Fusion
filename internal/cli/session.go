@@ -13,6 +13,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/docgen"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
@@ -24,6 +25,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/regression"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/preproc"
+	"github.com/ironsheep/PNut-Fusion/internal/prune"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 	"github.com/ironsheep/PNut-Fusion/internal/trace"
 )
@@ -79,6 +81,8 @@ type session struct {
 	trace *trace.Tracer
 	// recorder keeps every file the compile reads, for --archive; nil without it.
 	recorder *source.Recorder
+	// removal is what -u did to the build, nil without -u or before the build.
+	removal *removal
 	// keepOutputs is set when the run fails after the build wrote its outputs
 	// and they are good: a refused archive does not take them away.
 	keepOutputs bool
@@ -453,7 +457,7 @@ func (s *session) compile() int {
 		}
 		s.reference = ref
 	}
-	if s.cacheOn() && !s.openCache() {
+	if s.cacheOn() && s.p2CacheMode().used() && !s.openCache() {
 		return 1
 	}
 	s.noteDuplicate(s.document.Path)
@@ -482,12 +486,26 @@ func (s *session) compile() int {
 		s.report.error(dir.Error())
 		return 1
 	}
+	if me, ok := errors.AsType[*dce.MarkerError](err); ok {
+		s.report.diagnostic(diag.Diagnostic{File: me.At.File, Line: me.At.Line, Msg: me.Msg})
+		return 1
+	}
+	if ie, ok := errors.AsType[*prune.InternalError](err); ok {
+		s.report.error(ie.Error())
+		return 1
+	}
 	if err != nil {
 		s.report.diagnostic(s.diagnostic(err))
 		return 1
 	}
 	if s.env.Inspect != nil {
 		s.env.Inspect(res)
+	}
+	if mode := s.p2CacheMode(); s.cacheOn() && !mode.used() {
+		s.report.info(cacheLine(nil, mode))
+	}
+	if s.removal != nil {
+		s.reportRemoval(s.removal)
 	}
 	if code := s.writeBuild(res); code != 0 {
 		return code
@@ -514,9 +532,28 @@ func (s *session) build() (*compile.Result, *compile.Session, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+	if s.opts.Unused {
+		res, err := s.buildPruned(toks)
+		return res, nil, err
+	}
 	cs := s.compiler()
 	res, err := cs.Compile(toks)
 	return res, cs, err
+}
+
+// buildPruned compiles the lexed source under dead-code removal: the program
+// as it is with what the code never reaches left out, which every output
+// describes. An error of the removal itself is reported as an error of the
+// compiler, as it is not the program's.
+func (s *session) buildPruned(toks []token.Token) (*compile.Result, error) {
+	opts := s.compileOptions()
+	opts.Analysis = &compile.Analysis{FileName: s.fileName}
+	out, err := prune.Run(compile.NewProgram(opts, toks))
+	if err != nil {
+		return nil, err
+	}
+	s.removal = newRemoval(out, out.Result.Sizes())
+	return out.Result, nil
 }
 
 // compileFront runs the passes --pass asks the build to end after, which
@@ -543,7 +580,13 @@ func (s *session) lex(doc *source.Document) ([]token.Token, error) {
 // compiler returns a compile session with the build's options.
 func (s *session) compiler() *compile.Session {
 	cs := compile.NewSession()
-	cs.Configure(compile.Options{
+	cs.Configure(s.compileOptions())
+	return cs
+}
+
+// compileOptions are the options of the build's compiles.
+func (s *session) compileOptions() compile.Options {
+	return compile.Options{
 		Debug:    s.opts.Debug,
 		Flash:    s.opts.FlashFile,
 		Source:   s.document,
@@ -556,8 +599,7 @@ func (s *session) compiler() *compile.Session {
 		VerifyReplays: s.env.VerifyReplays,
 		Lines:         s.opts.ListVerbose || s.env.Inspect != nil,
 		Analysis:      s.analysis(),
-	})
-	return cs
+	}
 }
 
 // analysis is the build's Analysis, if the host gave one, with the files of
@@ -565,14 +607,18 @@ func (s *session) compiler() *compile.Session {
 func (s *session) analysis() *compile.Analysis {
 	a := s.env.Analysis
 	if a != nil && a.FileName == nil {
-		a.FileName = func(id int) string {
-			if doc, ok := s.registry.ByID(id); ok {
-				return doc.Spec()
-			}
-			return ""
-		}
+		a.FileName = s.fileName
 	}
 	return a
+}
+
+// fileName is the name of the file of the document id, as the diagnostics name
+// it, or "" for a document the build has not read.
+func (s *session) fileName(id int) string {
+	if doc, ok := s.registry.ByID(id); ok {
+		return doc.Spec()
+	}
+	return ""
 }
 
 // writesListing reports whether the build writes a listing: -l asks for the
@@ -676,7 +722,11 @@ func (s *session) layoutReports(layoutOf func() (*model.Layout, error), language
 		return nil, nil
 	}
 	if s.opts.Map {
-		mapFile = mapfile.Render(l, language, s.now())
+		if s.removal != nil {
+			mapFile = mapfile.RenderRemoved(l, language, s.now(), s.removal.mapRows())
+		} else {
+			mapFile = mapfile.Render(l, language, s.now())
+		}
 	}
 	if s.opts.Tree {
 		tree = mapfile.ObjectTree(l)

@@ -97,6 +97,11 @@ func sizes(res *Result) prune.Bytes {
 	return prune.Bytes{Program: len(f.Program), Variables: int(f.VarSize)}
 }
 
+// Sizes are the sizes of the compiled program, as removal measures what it
+// frees: the bytes of the top object's program with its children's, and of its
+// variables.
+func (r *Result) Sizes() prune.Bytes { return sizes(r) }
+
 // Emit compiles the program keeping what used keeps.
 func (p *Program) Emit(used *dce.Result) (*Result, error) {
 	s := p.session(func(o *Options) { o.Used = used })

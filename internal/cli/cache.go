@@ -95,12 +95,18 @@ const (
 	whyAsksForObjects = "which asks for the objects compiled"
 )
 
-// p2CacheMode is how a P2 build uses the cache. A build that writes the
-// annotated listing records each object's line table, which no entry holds:
-// it is served nothing, and keeps what it compiles (the compile's own rule,
-// in cacheLookup).
+// p2CacheMode is how a P2 build uses the cache. A removal of unused code
+// compiles the program twice, the second time without what the first shows
+// unused: it reads the cache and writes it no more than on P1, so that the
+// cache never serves an object compiled for one program to the other. A build
+// that writes the annotated listing records each object's line table, which no
+// entry holds: it is served nothing, and keeps what it compiles (the compile's
+// own rule, in cacheLookup).
 func (s *session) p2CacheMode() cacheMode {
-	if s.opts.ListVerbose {
+	switch {
+	case s.opts.Unused:
+		return cacheMode{option: "-u", why: whyCompilesTwice}
+	case s.opts.ListVerbose:
 		return cacheMode{option: "--list-verbose", why: whyNoLineTable, writes: true}
 	}
 	return cacheMode{}

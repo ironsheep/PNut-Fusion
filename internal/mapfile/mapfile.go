@@ -45,6 +45,12 @@ func legend(l *layout.Layout) []string {
 // of the header, which names the language and, for Spin2, the version of the
 // top file; at is the time the map is made, which the header gives.
 func Render(l *layout.Layout, language string, at time.Time) []byte {
+	w := writeSections(l, language, at)
+	return []byte(w.b.String())
+}
+
+// writeSections writes the header and the six sections every map has.
+func writeSections(l *layout.Layout, language string, at time.Time) *writer {
 	w := &writer{}
 	w.header(l, language, at)
 	w.summary(l)
@@ -54,7 +60,39 @@ func Render(l *layout.Layout, language string, at time.Time) []byte {
 	facts := collect(l)
 	w.addressIndex(facts)
 	w.symbolIndex(facts)
+	return w
+}
+
+// Removed is one item dead-code removal left out of the program: its kind, as
+// the REMOVED section names it (METHOD, OBJECT, VAR or DAT), its name or "-"
+// for an item with none, and the file and line that declare it.
+type Removed struct {
+	Kind, Name string
+	File       string
+	Line       int
+}
+
+// RenderRemoved writes the map of the program l describes, as Render does,
+// and after its last section the REMOVED section: what removal left out, in the
+// order given, or "(none)".
+func RenderRemoved(l *layout.Layout, language string, at time.Time, removed []Removed) []byte {
+	w := writeSections(l, language, at)
+	w.removed(removed)
 	return []byte(w.b.String())
+}
+
+// removed writes the REMOVED section.
+func (w *writer) removed(items []Removed) {
+	w.line("=== REMOVED ===")
+	w.line("")
+	if len(items) == 0 {
+		w.line("  (none)")
+		w.line("")
+		return
+	}
+	w.table([]string{"Kind", "Name", "Source"}, rowsOf(items, func(r Removed) []string {
+		return []string{r.Kind, r.Name, escape(r.File) + ":" + strconv.Itoa(r.Line)}
+	}))
 }
 
 // ObjectTree writes the OBJECT TREE section of the map of the program l

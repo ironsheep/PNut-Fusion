@@ -118,7 +118,6 @@ func TestRefusalsNameTheChip(t *testing.T) {
 		{[]string{"top.spin", "--regression", "preproc"}, "option '--regression <testName...>' is for P2 only: it reports on the P2 compiler"},
 		{[]string{"-M", "65536", "ok.spin2"}, "option '-M, --eeprom-size <bytes>' is for P1 only: a P2 image has no EEPROM size"},
 		{[]string{"--dat-only", "ok.spin2"}, "option '--dat-only' is for P1 only: a P2 image has no DAT-only form"},
-		{[]string{"-u", "ok.spin2"}, "option '-u, --unused' is for P1 only: on P2 it arrives with dead-code removal"},
 		{[]string{"-M", "16777217", "top.spin"}, "option '-M, --eeprom-size <bytes>' argument '16777217' is invalid. Allowed sizes are 0 to 16777216 bytes."},
 		{[]string{"-M", "0x100", "top.spin"}, "option '-M, --eeprom-size <bytes>' argument '0x100' is invalid. Allowed sizes are 0 to 16777216 bytes."},
 	} {
