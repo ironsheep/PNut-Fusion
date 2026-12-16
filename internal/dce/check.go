@@ -207,7 +207,7 @@ func checkKeep(k keepRecord) error {
 	if !k.At.IsValid() {
 		return internal(ErrNoPosition, "keep comment of %s at %s", k.key, k.At)
 	}
-	if k.Kind < Keep || k.Kind > KeepEnd || k.Prev < 0 || k.Next < 0 {
+	if k.Kind < Keep || k.Kind > KeepEnd || k.Prev < 0 || k.Next < 0 || k.Col < 0 {
 		return internal(ErrMismatch, "keep comment of %s at %s: kind %d, lines %d and %d", k.key, k.At, k.Kind, k.Prev, k.Next)
 	}
 	return nil
@@ -258,12 +258,13 @@ func compareJoin(a, b Join) int {
 	)
 }
 
-// compareKeep orders keep comments by object, position, the lines around
-// them and kind.
+// compareKeep orders keep comments by object, position, column, the lines
+// around them and kind.
 func compareKeep(a, b keepRecord) int {
 	return cmp.Or(
 		strings.Compare(string(a.key), string(b.key)),
 		comparePos(a.At, b.At),
+		cmp.Compare(a.Col, b.Col),
 		cmp.Compare(a.Prev, b.Prev),
 		cmp.Compare(a.Next, b.Next),
 		cmp.Compare(a.Kind, b.Kind),

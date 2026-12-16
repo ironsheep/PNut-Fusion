@@ -171,6 +171,9 @@ type lineState struct {
 	skip   bool          // the line is not emitted
 	force  bool          // the line is emitted even on a side that does not emit
 	insert []source.Line // lines emitted after it, skipped or not
+	// dropped are the lines of comment alone an included file left out, at their
+	// places in insert.
+	dropped []source.Dropped
 	// passed says a line that starts with "#" is passed on to the compiler as
 	// source, the start of an enumeration, and is not a directive.
 	passed bool
@@ -247,6 +250,12 @@ func (p *pass) preprocess() error {
 					if record {
 						p.d.Activity.Active[idx] = p.live()
 					}
+					if p.live() {
+						p.d.Dropped = append(p.d.Dropped, source.Dropped{
+							Line:   source.Line{Text: p.raw[idx], Num: idx + 1, File: p.d.ID},
+							Before: len(p.out),
+						})
+					}
 					continue
 				}
 				ls.skip = true
@@ -273,6 +282,10 @@ func (p *pass) preprocess() error {
 		}
 		if !ls.skip {
 			p.emitLine(&ls, idx)
+		}
+		for _, d := range ls.dropped {
+			d.Before += len(p.out)
+			p.d.Dropped = append(p.d.Dropped, d)
 		}
 		p.out = append(p.out, ls.insert...)
 	}

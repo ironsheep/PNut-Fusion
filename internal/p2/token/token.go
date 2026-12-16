@@ -2,7 +2,10 @@
 // elements every later stage of the compiler reads.
 package token
 
-import "github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+import (
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
+)
 
 // Token is one element of a source file: a name, a number, an operator, a
 // character of a string, or the end of a line or of the file.
@@ -56,6 +59,46 @@ type Pos struct {
 	// columns. The end of a line is put one column past the line's last
 	// token.
 	Col int
+}
+
+// Marker is a keep marker: a { } comment, or a comment of two apostrophes,
+// whose whole text is Spin2_Keep, Spin2_Keep_Begin or Spin2_Keep_End in either
+// case, on one line.
+type Marker struct {
+	Kind source.KeepKind
+	// Pos is where the comment starts.
+	Pos Pos
+	// At is the number of tokens before the comment, not counting the ends of
+	// lines and of the file.
+	At int
+}
+
+// Markers returns the keep markers of doc, in order. The lines of comment
+// alone the preprocessor left out are read as well, where they were. A
+// document that does not lex has none.
+func Markers(doc *source.Document) []Marker {
+	if len(doc.Dropped) > 0 {
+		merged := *doc
+		merged.Lines = make([]source.Line, 0, len(doc.Lines)+len(doc.Dropped))
+		next := 0
+		for i, line := range doc.Lines {
+			for ; next < len(doc.Dropped) && doc.Dropped[next].Before <= i; next++ {
+				merged.Lines = append(merged.Lines, doc.Dropped[next].Line)
+			}
+			merged.Lines = append(merged.Lines, line)
+		}
+		for ; next < len(doc.Dropped); next++ {
+			merged.Lines = append(merged.Lines, doc.Dropped[next].Line)
+		}
+		doc = &merged
+	}
+	l := newLexer(doc)
+	for !l.done {
+		if err := l.scan(); err != nil {
+			return nil
+		}
+	}
+	return l.markers
 }
 
 // Error is a source error the lexer found. Line is the line being read when

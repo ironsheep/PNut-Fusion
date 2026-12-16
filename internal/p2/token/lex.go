@@ -23,14 +23,20 @@ import (
 // each backtick command, its characters up to the next backtick, or failing
 // that the next ')', are emitted as string characters at their own offsets.
 func Lex(doc *source.Document) ([]Token, error) {
-	l := &lexer{doc: doc, version: doc.Version, index: -1, line: doc.LineAt(-1), lastWasEnd: true}
-	l.nextLine()
+	l := newLexer(doc)
 	for !l.done {
 		if err := l.scan(); err != nil {
 			return nil, err
 		}
 	}
 	return l.toks, nil
+}
+
+// newLexer returns a lexer at the start of doc.
+func newLexer(doc *source.Document) *lexer {
+	l := &lexer{doc: doc, version: doc.Version, index: -1, line: doc.LineAt(-1), lastWasEnd: true}
+	l.nextLine()
+	return l
 }
 
 // lexer reads one document, a line at a time. It keeps two cursors in the
@@ -61,6 +67,9 @@ type lexer struct {
 	lastEnd    int  // the column after the last token emitted
 	done       bool // the TypeEndFile is emitted
 	toks       []Token
+	markers    []Marker // the keep markers read
+	// code is how many of the first counted tokens are not the ends of lines.
+	code, counted int
 
 	// debug is where the scan is in a DEBUG statement's backtick strings,
 	// and parens the depth of parentheses inside a backtick command. A
@@ -121,6 +130,7 @@ func (l *lexer) scan() error {
 	}
 	if l.hasPrefix("{") {
 		for {
+			l.noteBraceMarker()
 			if err := l.skipComment(); err != nil {
 				return err
 			}
@@ -145,6 +155,9 @@ func (l *lexer) scan() error {
 	case c == '"':
 		return l.str()
 	case c == '\'':
+		if l.unit(1) == '\'' {
+			l.noteMarker(source.KeepMarker(l.text16(2, l.restLen())))
+		}
 		l.mark()
 		l.nextLine()
 		l.emit(Token{Type: spin2.TypeEnd})
@@ -437,6 +450,47 @@ func (l *lexer) upperText(n int) string {
 		units[i] = l.unit(i)
 	}
 	return jsstr.ToUpper(string(utf16.Decode(units)))
+}
+
+// text16 is units from to to-1 of the rest.
+func (l *lexer) text16(from, to int) string {
+	units := make([]uint16, 0, max(to-from, 0))
+	for i := from; i < to; i++ {
+		units = append(units, l.unit(i))
+	}
+	return string(utf16.Decode(units))
+}
+
+// noteBraceMarker notes the { } comment the scan is at as a keep marker when
+// it closes on its line with no comment inside it and its text is one.
+func (l *lexer) noteBraceMarker() {
+	for i := 1; i < l.restLen(); i++ {
+		switch l.unit(i) {
+		case '{':
+			return
+		case '}':
+			l.noteMarker(source.KeepMarker(l.text16(1, i)))
+			return
+		}
+	}
+}
+
+// noteMarker notes the comment the scan is at as a keep marker of kind, if it
+// is one. A comment the scan reads twice is noted once.
+func (l *lexer) noteMarker(kind source.KeepKind) {
+	if kind == source.NotKeep {
+		return
+	}
+	pos := Pos{File: l.line.File, Line: l.line.Num, Offset: l.pos, Col: l.column(l.pos)}
+	if n := len(l.markers); n > 0 && l.markers[n-1].Pos == pos {
+		return
+	}
+	for ; l.counted < len(l.toks); l.counted++ {
+		if t := l.toks[l.counted].Type; t != spin2.TypeEnd && t != spin2.TypeEndFile {
+			l.code++
+		}
+	}
+	l.markers = append(l.markers, Marker{Kind: kind, Pos: pos, At: l.code})
 }
 
 func (l *lexer) hasPrefix(s string) bool {

@@ -85,10 +85,14 @@ func blank(text []rune) bool {
 func Lex(name string, src []byte) *File {
 	f := &File{Name: name, Src: src}
 	l := &lexer{src: src}
-	pos := newTracker(src)
+	pos, markPos := newTracker(src), newTracker(src)
 	for {
 		tok, err := l.next()
 		tok.Pos = pos.at(tok.Start)
+		for _, m := range l.markers {
+			f.Markers = append(f.Markers, Marker{Kind: m.kind, Pos: markPos.at(m.off), At: len(f.Tokens)})
+		}
+		l.markers = l.markers[:0]
 		if l.docSeen {
 			if f.docs == nil {
 				f.docs = make(map[int]string)
@@ -137,6 +141,42 @@ type lexer struct {
 	// inComment are the lines that begin inside a brace comment, each by the
 	// offset of its first byte.
 	inComment []commentStart
+	// markers are the keep markers read with the element being read, each by
+	// the offset of its first byte.
+	markers []lexMarker
+}
+
+// lexMarker is a keep marker the lexer has read.
+type lexMarker struct {
+	kind source.KeepKind
+	off  int
+}
+
+// lineMarker is the kind of keep marker the bytes of the text from offset from
+// to the end of the line are: none when the line has more than the marker, or
+// when the element being read has a doc comment already.
+func (l *lexer) lineMarker(from int) source.KeepKind {
+	if l.docMode {
+		return source.NotKeep
+	}
+	end := from
+	for l.at(end) != '\r' && l.at(end) != 0 {
+		end++
+	}
+	return source.KeepMarker(string(l.src[from:end]))
+}
+
+// braceMarker notes the { } comment that starts at offset open and has just
+// been read as a keep marker when its text, on one line, is one. A comment
+// that nests, or that starts a doc comment, is none.
+func (l *lexer) braceMarker(open int) {
+	text := l.src[open+1 : l.off-1]
+	if bytes.IndexByte(text, '\r') >= 0 {
+		return
+	}
+	if kind := source.KeepMarker(string(text)); kind != source.NotKeep {
+		l.markers = append(l.markers, lexMarker{kind: kind, off: open})
+	}
 }
 
 // commentStart is a line that begins inside a brace comment: the offset of
@@ -273,8 +313,13 @@ scan:
 
 		case c == '\'':
 			if l.at(l.off) == '\'' {
-				l.off++
-				l.sawDoc, l.docSeen, l.docMode = true, true, true
+				if kind := l.lineMarker(l.off + 1); kind != source.NotKeep {
+					// A marker is read as a ' comment, which has no text to keep.
+					l.markers = append(l.markers, lexMarker{kind: kind, off: l.off - 1})
+				} else {
+					l.off++
+					l.sawDoc, l.docSeen, l.docMode = true, true, true
+				}
 			}
 			for {
 				c = l.read()
@@ -293,9 +338,13 @@ scan:
 			}
 
 		case c == '{':
+			open, plain := l.off-1, !l.docMode && l.at(l.off) != '{'
 			if err = l.braceComment(); err != "" {
 				start = l.off
 				break scan
+			}
+			if plain {
+				l.braceMarker(open)
 			}
 			start = l.off
 

@@ -1,6 +1,10 @@
 package source
 
-import "github.com/ironsheep/PNut-Fusion/internal/jsstr"
+import (
+	"strings"
+
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+)
 
 // Line is one line of preprocessed text and where it came from.
 type Line struct {
@@ -41,6 +45,18 @@ type Document struct {
 	Version int
 	// Activity is what the compile decided about the file's own lines.
 	Activity Activity
+	// Dropped are the lines of comment alone that the preprocessor left out of
+	// Lines though their side of every conditional was in force, in order, those
+	// of included files among them. The lexer skips them; a keep marker may be
+	// one.
+	Dropped []Dropped
+}
+
+// Dropped is a line the preprocessor left out of a document's Lines, and where
+// it was: Before is the index in Lines of the line that followed it.
+type Dropped struct {
+	Line   Line
+	Before int
 }
 
 // Activity is what the compile decided about the lines of one file, as the
@@ -100,6 +116,33 @@ func (a *Activity) CommentAt(n int) BlockComment {
 type SymbolTest struct {
 	Name    string
 	Defined bool
+}
+
+// KeepKind is the kind of a keep marker: one of the words Spin2_Keep,
+// Spin2_Keep_Begin and Spin2_Keep_End, which keep what dead-code removal would
+// remove.
+type KeepKind uint8
+
+// The kinds of keep marker.
+const (
+	NotKeep   KeepKind = iota // not a marker
+	KeepOne                   // Spin2_Keep
+	KeepBegin                 // Spin2_Keep_Begin
+	KeepEnd                   // Spin2_Keep_End
+)
+
+// KeepMarker returns the kind of marker text is: the whole text of a comment,
+// less the space around it, is one of the marker words in either case.
+func KeepMarker(text string) KeepKind {
+	switch word := strings.TrimSpace(text); {
+	case strings.EqualFold(word, "Spin2_Keep"):
+		return KeepOne
+	case strings.EqualFold(word, "Spin2_Keep_Begin"):
+		return KeepBegin
+	case strings.EqualFold(word, "Spin2_Keep_End"):
+		return KeepEnd
+	}
+	return NotKeep
 }
 
 // LineActive reports whether the line numbered n, from 1, was passed on to the

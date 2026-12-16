@@ -268,6 +268,9 @@ const (
 type KeepComment struct {
 	Kind KeepKind
 	At   Pos
+	// Col is the column of the comment on its line, which orders the comments
+	// of one line.
+	Col int
 	// Prev is the line of the last token before the comment, and Next the
 	// line of the first token after it, in At's file; 0 where there is none.
 	Prev, Next int

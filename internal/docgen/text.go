@@ -7,6 +7,7 @@ import (
 	"unicode/utf16"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // maxWidth is the widest line the document writes before it wraps one.
@@ -238,6 +239,9 @@ func signature(line string) string {
 // and the character before the first "}}"; empty when there is none.
 func trailingDocComment(line string) string {
 	if tic := strings.Index(line, "''"); tic >= 0 {
+		if source.KeepMarker(line[tic+2:]) != source.NotKeep {
+			return ""
+		}
 		return jsstr.Trim(line[tic+2:])
 	}
 	open, end := strings.Index(line, "{{"), strings.Index(line, "}}")

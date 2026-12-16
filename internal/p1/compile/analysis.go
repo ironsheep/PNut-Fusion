@@ -6,6 +6,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // Analysis is what a compile records of a program for dead-code removal: the
@@ -34,6 +35,7 @@ type Graph interface {
 	AddEdge(e dce.Edge)
 	AddPin(p dce.Pin)
 	AddJoin(j dce.Join)
+	AddKeeps(key dce.Key, comments ...dce.KeepComment)
 }
 
 // Object returns the recorder of one object's compile: key is the object's
@@ -90,6 +92,45 @@ type instanceDecl struct {
 func (r *Recorder) pos(n int) dce.Pos {
 	file, line := r.place(n)
 	return dce.Pos{File: file, Line: line}
+}
+
+// Keeps records the keep markers of the object's text, which the graph attaches
+// to what they mark.
+func (r *Recorder) Keeps(text *token.File) {
+	if r == nil || len(text.Markers) == 0 {
+		return
+	}
+	comments := make([]dce.KeepComment, len(text.Markers))
+	for i, m := range text.Markers {
+		c := dce.KeepComment{At: r.pos(m.Pos.Line), Col: m.Pos.Col}
+		switch m.Kind {
+		case source.KeepOne:
+			c.Kind = dce.Keep
+		case source.KeepBegin:
+			c.Kind = dce.KeepBegin
+		case source.KeepEnd:
+			c.Kind = dce.KeepEnd
+		}
+		c.Prev = r.codeLine(text.Tokens, m.At-1, -1, c.At.File)
+		c.Next = r.codeLine(text.Tokens, m.At, 1, c.At.File)
+		comments[i] = c
+	}
+	r.g.AddKeeps(r.key, comments...)
+}
+
+// codeLine is the line of the first token from index from, in direction step,
+// that is not the end of a line or of the text, when it is in file; 0 when it
+// is not, or there is none.
+func (r *Recorder) codeLine(toks []token.Token, from, step int, file string) int {
+	for i := from; i >= 0 && i < len(toks); i += step {
+		if toks[i].Type != symbols.End {
+			if at := r.pos(toks[i].Pos.Line); at.File == file {
+				return at.Line
+			}
+			return 0
+		}
+	}
+	return 0
 }
 
 // span is the lines from line n to line end of the object's text, in the

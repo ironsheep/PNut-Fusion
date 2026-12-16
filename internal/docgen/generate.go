@@ -204,7 +204,7 @@ func readOutline(lines []string, facts *Facts) outline {
 			}
 			continue
 		case strings.HasPrefix(trimmed, "''"):
-			if header && units(trimmed) > 2 {
+			if header && units(trimmed) > 2 && source.KeepMarker(trimmed[2:]) == source.NotKeep {
 				o.header = append(o.header, trimmed[2:])
 			}
 			continue
@@ -394,7 +394,7 @@ func writeMethods(p *page, lines []string, facts *Facts) {
 			}
 		case strings.HasPrefix(trimmed, "{"):
 		case strings.HasPrefix(trimmed, "''"):
-			if inPub && units(trimmed) > 2 {
+			if inPub && units(trimmed) > 2 && source.KeepMarker(trimmed[2:]) == source.NotKeep {
 				p.wrapped(trimmed[2:], " ")
 			}
 		case sec == priSection:

@@ -435,6 +435,7 @@ func (u *unit) begin(src *loaded) error {
 	}
 	if a := t.cfg.Analysis; a != nil {
 		o.Record = a.Object(u.key, u.depth == 0, src.placeOf)
+		o.Record.Keeps(src.text)
 	}
 	if t.cfg.Used != nil {
 		o.Used = compile.NewKept(t.cfg.Used, u.key)

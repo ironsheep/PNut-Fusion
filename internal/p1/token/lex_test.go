@@ -1,6 +1,7 @@
 package token_test
 
 import (
+	"fmt"
 	"math"
 	"slices"
 	"strings"
@@ -681,5 +682,77 @@ func TestAfterComment(t *testing.T) {
 		if rest != c.rest || closes != c.closes {
 			t.Errorf("AfterComment(%q, %+v) = %q, %v, want %q, %v", c.line, c.in, rest, closes, c.rest, c.closes)
 		}
+	}
+}
+
+// markerString is a marker as a test compares it: its kind, line and column,
+// and the number of tokens before it.
+func markerString(m token.Marker) string {
+	kind := map[source.KeepKind]string{source.KeepOne: "keep", source.KeepBegin: "begin", source.KeepEnd: "end"}[m.Kind]
+	return fmt.Sprintf("%s %d:%d after %d", kind, m.Pos.Line, m.Pos.Col, m.At)
+}
+
+// A comment whose whole text is a marker word, in either case, on one line, is
+// a marker: a { } comment, or a comment of two apostrophes, which is then no
+// doc comment. No token changes.
+func TestMarkers(t *testing.T) {
+	for _, tc := range []struct {
+		name, src string
+		want      []string
+	}{
+		{"brace", "PUB go {Spin2_Keep}\n  return\n", []string{"keep 1:8 after 2"}},
+		{"brace, case and space", "{  sPIN2_keep_BEGIN\t}\nDAT\n", []string{"begin 1:1 after 0"}},
+		{"brace, capitals", "{SPIN2_KEEP}\n", []string{"keep 1:1 after 0"}},
+		{"quote form", "PUB go\n'' Spin2_Keep\n  return\n", []string{"keep 2:1 after 3"}},
+		{"quote form, case and space", "'' \tSPIN2_KEEP_end  \n", []string{"end 1:1 after 0"}},
+		{"two on a line", "{Spin2_Keep_End}{Spin2_Keep_Begin}\n", []string{"end 1:1 after 0", "begin 1:17 after 0"}},
+		{"after a blank line", "VAR\n\n  {Spin2_Keep}\n  long a\n", []string{"keep 3:3 after 3"}},
+		{"in a string", "DAT\n  b byte \"{Spin2_Keep}\", 0\n", nil},
+		{"in a ' comment", "PUB go ' {Spin2_Keep}\n' Spin2_Keep\n", nil},
+		{"more on the quote line", "'' Spin2_Keep and more\n", nil},
+		{"more in the braces", "{Spin2_Keep and more}\n{Spin2_Keeps}\n", nil},
+		{"doc brace comment", "{{Spin2_Keep}}\n", nil},
+		{"nested comment", "{ {Spin2_Keep} }\n", nil},
+		{"over two lines", "{\nSpin2_Keep\n}\n", nil},
+		{"after a doc comment of the element", "{{doc}} '' Spin2_Keep\n", nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := lex(tc.src)
+			if f.Err != nil {
+				t.Fatalf("error %v", f.Err)
+			}
+			var got []string
+			for _, m := range f.Markers {
+				got = append(got, markerString(m))
+			}
+			if !slices.Equal(got, tc.want) {
+				t.Errorf("markers %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+// A marker of two apostrophes is read as a ' comment: it makes no doc comment,
+// as a ' comment makes none, and the elements are those the same text with a '
+// comment in its place gives.
+func TestMarkerIsNoDocComment(t *testing.T) {
+	f := lex("PUB go\n'' Spin2_Keep\n  return\n")
+	for i := range f.Tokens {
+		if f.HasDoc(i) {
+			t.Errorf("token %d has a doc comment", i)
+		}
+	}
+	if f.DocComments {
+		t.Errorf("DocComments set by a marker")
+	}
+	g := lex("PUB go\n' Spin2_Keep\n  return\n")
+	kinds := func(f *token.File) (out []elem) {
+		for _, e := range elems(f) {
+			out = append(out, elem{typ: e.typ, value: e.value, name: e.name})
+		}
+		return out
+	}
+	if !slices.Equal(kinds(f), kinds(g)) {
+		t.Errorf("tokens %v, want %v", kinds(f), kinds(g))
 	}
 }

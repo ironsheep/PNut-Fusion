@@ -19,6 +19,7 @@ package token
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // Token is one element of the text: a name, a number, an operator, a
@@ -82,6 +83,9 @@ type File struct {
 	// Comments are the lines of the text that begin inside a brace comment, in
 	// order, as far as the text was read. Every other line begins outside one.
 	Comments []CommentLine
+	// Markers are the keep markers read, in order: comments the elements do not
+	// show.
+	Markers []Marker
 
 	// docs is the text of the '' and {{ comments read with each token, by
 	// token index.
@@ -95,6 +99,19 @@ type CommentLine struct {
 	Line  int
 	Doc   bool
 	Depth int
+}
+
+// Marker is a keep marker: a { } comment, or a comment of two apostrophes,
+// whose whole text is Spin2_Keep, Spin2_Keep_Begin or Spin2_Keep_End in either
+// case, on one line. A comment of two apostrophes that is one is read as a '
+// comment: it is no doc comment.
+type Marker struct {
+	Kind source.KeepKind
+	// Pos is where the comment starts.
+	Pos Pos
+	// At is the number of tokens read before the comment: the tokens before
+	// the marker are Tokens[:At].
+	At int
 }
 
 // Doc returns the text of the doc comments read with token i, in the order

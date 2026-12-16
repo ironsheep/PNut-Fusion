@@ -148,6 +148,7 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	o.interfaceOnly = d.dropped
 	if a := s.opts.Analysis; a != nil {
 		o.rec = newRecorder(a, key, o.name)
+		o.rec.keeps(src.Source, toks)
 	}
 	if !o.interfaceOnly && s.opts.Used != nil {
 		o.kept = newKept(s.opts.Used, key)

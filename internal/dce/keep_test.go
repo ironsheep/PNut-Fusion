@@ -124,6 +124,33 @@ func TestKeepBeginEnd(t *testing.T) {
 	})
 }
 
+// Two markers on one line are taken in order of column, whatever their kinds:
+// an End then a Begin close one pair and open the next.
+func TestKeepOrderedByColumn(t *testing.T) {
+	p := newProgram()
+	p.skip(1)
+	first := p.keep(top, dce.KeepBegin, 1, 0, 2)
+	s0, a := p.vars(top, 0, "A")
+	p.skip(1)
+	// The End is left of the Begin on line 3; they are recorded in the other
+	// order.
+	at := dce.Pos{File: file(top), Line: 3}
+	second := dce.Cause{Reason: dce.Marked, At: at}
+	p.g.AddKeeps(top, dce.KeepComment{Kind: dce.KeepBegin, At: at, Col: 6, Prev: 2, Next: 4})
+	p.g.AddKeeps(top, dce.KeepComment{Kind: dce.KeepEnd, At: at, Col: 1, Prev: 2, Next: 4})
+	s1, b := p.vars(top, 1, "B")
+	p.skip(1)
+	p.g.AddKeeps(top, dce.KeepComment{Kind: dce.KeepEnd, At: dce.Pos{File: file(top), Line: 5}, Prev: 4, Next: 6})
+	s2, c := p.vars(top, 2, "C")
+	main := p.method(top, "MAIN")
+	p.g.SetRoot(main)
+	res := p.mark(t)
+	wantRemoved(t, res, p.items(s2, c[0]))
+	wantCautious(t, res, []dce.KeptItem{
+		p.kept(s0, first), p.kept(a[0], first), p.kept(s1, second), p.kept(b[0], second),
+	})
+}
+
 // A marker the program places wrongly is a *MarkerError naming its line,
 // whether or not its object is live.
 func TestMarkerErrors(t *testing.T) {

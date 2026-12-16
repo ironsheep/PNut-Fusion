@@ -25,6 +25,9 @@ var removalDocExamples = []struct {
 	{"an address taken", testkit.Files{
 		"top.spin2": "VAR\n  long a, b\n\nPUB main()\n  pinlow(@a)\n",
 	}, []string{"-u", "top.spin2"}},
+	{"keep markers", testkit.Files{
+		"top.spin2": "VAR\n  {Spin2_Keep}\n  long handle\n\nPUB main()\n  pinlow(1)\n\nPUB spare()   '' Spin2_Keep\n  pinlow(2)\n\nPUB unused()\n  pinlow(3)\n",
+	}, []string{"-u", "-v", "top.spin2"}},
 	{"a $ outside DAT", testkit.Files{
 		"top.spin2": "PUB main() | long buf[$ + 1]\n  pinlow(1)\n\nPRI spare()\n  pinlow(2)\n",
 	}, []string{"-u", "top.spin2"}},

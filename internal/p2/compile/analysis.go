@@ -8,6 +8,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // Analysis is what a compile records of a program for dead-code removal: the
@@ -53,6 +54,7 @@ type Graph interface {
 	AddEdge(e dce.Edge)
 	AddPin(p dce.Pin)
 	AddJoin(j dce.Join)
+	AddKeeps(key dce.Key, comments ...dce.KeepComment)
 }
 
 // DollarRead is a $ read outside a DAT block: the object it is in and where.
@@ -138,6 +140,53 @@ func (r *recorder) pos(p token.Pos) dce.Pos {
 func (r *recorder) span(p token.Pos, end int) dce.Span {
 	at := r.pos(p)
 	return dce.Span{File: at.File, Line: at.Line, End: max(end, at.Line)}
+}
+
+// keeps records the keep markers of the object's source doc, whose tokens are
+// toks: the first compile of the key records them, and a later compile of the
+// key has the same.
+func (r *recorder) keeps(doc *source.Document, toks []token.Token) {
+	if r == nil || !r.declares || doc == nil {
+		return
+	}
+	markers := token.Markers(doc)
+	if len(markers) == 0 {
+		return
+	}
+	var code []token.Token // the tokens that are not ends
+	for _, t := range toks {
+		if t.Type != spin2.TypeEnd && t.Type != spin2.TypeEndFile {
+			code = append(code, t)
+		}
+	}
+	comments := make([]dce.KeepComment, 0, len(markers))
+	for _, m := range markers {
+		c := dce.KeepComment{At: r.pos(m.Pos), Col: m.Pos.Col}
+		switch m.Kind {
+		case source.KeepOne:
+			c.Kind = dce.Keep
+		case source.KeepBegin:
+			c.Kind = dce.KeepBegin
+		case source.KeepEnd:
+			c.Kind = dce.KeepEnd
+		}
+		if m.At > 0 {
+			c.Prev = lineIn(code[m.At-1].Pos, m.Pos.File)
+		}
+		if m.At < len(code) {
+			c.Next = lineIn(code[m.At].Pos, m.Pos.File)
+		}
+		comments = append(comments, c)
+	}
+	r.a.Graph.AddKeeps(r.key, comments...)
+}
+
+// lineIn is the line of p, or 0 when p is not in the file with ID file.
+func lineIn(p token.Pos, file int) int {
+	if p.File != file {
+		return 0
+	}
+	return p.Line
 }
 
 // declareMethod declares the method name, at its lines.

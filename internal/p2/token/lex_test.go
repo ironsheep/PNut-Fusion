@@ -2,6 +2,8 @@ package token
 
 import (
 	"errors"
+	"fmt"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -425,5 +427,51 @@ func TestErrors(t *testing.T) {
 		if e.Msg != tt.msg || e.Line != tt.line || e.File != testFile {
 			t.Errorf("%q: %+v, want line %d %q", tt.lines, *e, tt.line, tt.msg)
 		}
+	}
+}
+
+// markerString is a marker as a test compares it: its kind, line and column,
+// and the number of tokens before it that are not ends.
+func markerString(m Marker) string {
+	kind := map[source.KeepKind]string{source.KeepOne: "keep", source.KeepBegin: "begin", source.KeepEnd: "end"}[m.Kind]
+	return fmt.Sprintf("%s %d:%d after %d", kind, m.Pos.Line, m.Pos.Col, m.At)
+}
+
+// A comment whose whole text is a marker word, in either case, on one line, is
+// a marker: a { } comment, or a comment of two apostrophes. No token changes.
+func TestMarkers(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		lines []string
+		want  []string
+	}{
+		{"brace", []string{"PUB go() {Spin2_Keep}", "  return"}, []string{"keep 1:10 after 4"}},
+		{"brace, case and space", []string{"{  sPIN2_keep_BEGIN\t}", "DAT"}, []string{"begin 1:1 after 0"}},
+		{"brace, capitals", []string{"{SPIN2_KEEP}"}, []string{"keep 1:1 after 0"}},
+		{"quote form", []string{"PUB go()", "'' Spin2_Keep", "  return"}, []string{"keep 2:1 after 4"}},
+		{"quote form, case and space", []string{"'' \tSPIN2_KEEP_end  "}, []string{"end 1:1 after 0"}},
+		{"two on a line", []string{"{Spin2_Keep_End}{Spin2_Keep_Begin}"}, []string{"end 1:1 after 0", "begin 1:17 after 0"}},
+		{"after a blank line", []string{"VAR", "", "  {Spin2_Keep}", "  long a"}, []string{"keep 3:3 after 1"}},
+		{"in a string", []string{"DAT", `  b byte "{Spin2_Keep}", 0`}, nil},
+		{"in a ' comment", []string{"PUB go() ' {Spin2_Keep}", "' Spin2_Keep"}, nil},
+		{"more on the quote line", []string{"'' Spin2_Keep and more"}, nil},
+		{"more in the braces", []string{"{Spin2_Keep and more}", "{Spin2_Keeps}"}, nil},
+		{"doc brace comment", []string{"{{Spin2_Keep}}"}, nil},
+		{"nested comment", []string{"{ {Spin2_Keep} }"}, nil},
+		{"over two lines", []string{"{", "Spin2_Keep", "}"}, nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			d := doc(tc.lines...)
+			if _, err := Lex(d); err != nil {
+				t.Fatalf("Lex: %v", err)
+			}
+			var got []string
+			for _, m := range Markers(d) {
+				got = append(got, markerString(m))
+			}
+			if !slices.Equal(got, tc.want) {
+				t.Errorf("markers %q, want %q", got, tc.want)
+			}
+		})
 	}
 }

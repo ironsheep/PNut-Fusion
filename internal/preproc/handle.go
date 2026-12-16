@@ -301,7 +301,7 @@ func (p *pass) include(ls *lineState, idx int) error {
 	p.d.Includes = append(p.d.Includes, inc.Includes...)
 	p.d.IncludeReads = append(p.d.IncludeReads, source.Reading{Kind: source.Include, Path: path, Rel: located.Rel, Beside: roots.Beside})
 	p.d.IncludeReads = append(p.d.IncludeReads, inc.IncludeReads...)
-	ls.insert = inc.Lines
+	ls.insert, ls.dropped = inc.Lines, inc.Dropped
 	return nil
 }
 

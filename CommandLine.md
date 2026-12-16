@@ -359,6 +359,47 @@ pnuts: Done
 
 Under `--openspin`, `-u` is still read as OpenSpin reads it, but it runs this removal and not OpenSpin's: the lines are the ones above, without the program name, after `Done.` and before `Program size is`, and OpenSpin's `Unused Method Elimination:` block is not printed. `-q` leaves them out and `-v` adds the itemised list, as here. A program that OpenSpin's `-u` rejects or crashes on compiles ([P1](P1.md#removing-unused-code-with--u)).
 
+**Keeping what no compiler can see.** Something outside the source may use code the source never reaches, as a debugger or another program calls a method by its address. A marker comment keeps it. A marker is a comment on one line whose whole text is `Spin2_Keep`, `Spin2_Keep_Begin` or `Spin2_Keep_End`, in any letter case, written in braces (`{Spin2_Keep}`) or alone after two apostrophes (`'' Spin2_Keep`). What it keeps depends on where it stands, with only blank and comment lines between it and what it keeps:
+
+- on a `PUB` or `PRI` line, or below it: the method;
+- above a `VAR` line: the variables that line declares;
+- above a DAT label's line: the DAT region that line is in;
+- above an `OBJ` line: the object that line names, whole, with every method, variable and DAT region of it (the objects it declares are decided as usual);
+- `Spin2_Keep_Begin` and `Spin2_Keep_End` around lines: the variables they declare and the DAT regions they hold.
+
+What a marker keeps keeps what it calls, and a marker only adds: it never removes anything. The report names each marker that kept something nothing calls, as in the `Kept` lines above; this program keeps the variable and `spare` and removes `unused`; written for P1, without the parentheses, it has the same `Kept` and `Removed` lines:
+
+`top.spin2`:
+
+```spin2
+VAR
+  {Spin2_Keep}
+  long handle
+
+PUB main()
+  pinlow(1)
+
+PUB spare()   '' Spin2_Keep
+  pinlow(2)
+
+PUB unused()
+  pinlow(3)
+```
+
+```text
+$ pnuts -u -v top.spin2
+pnuts: Removed unused code: 1 method
+pnuts: Hub bytes freed: 8 program, 0 variables
+pnuts: Kept VAR statement at top.spin2:1 out of caution: keep marker at top.spin2:2
+pnuts: Kept variable HANDLE at top.spin2:3 out of caution: keep marker at top.spin2:2
+pnuts: Kept method SPARE at top.spin2:8 out of caution: keep marker at top.spin2:8
+pnuts: Verbose- Removed method UNUSED at top.spin2:11
+pnuts: Wrote top.bin (6300 bytes)
+pnuts: Done
+```
+
+A marker that keeps nothing is an error under `-u`: a `Spin2_Keep_Begin` with no `Spin2_Keep_End`, an end with no begin, a begin inside a pair, a pair with nothing between, or a marker with nothing after it to keep. The error names the file and line of the marker, exits 1 and writes nothing. Without `-u` every marker is a comment, and nothing changes. A marker on a line that a preprocessor conditional leaves out marks nothing. `--doc` leaves a `''` marker out of the document ([P1](P1.md#removing-unused-code-with--u) lists this as a difference from OpenSpin's document).
+
 `-u` uses no object cache: with `-C` it says so, and the cache folder is left as it was ([the object cache](#the-object-cache)). An error in the program is reported as without `-u`; an error of the removal itself is reported as `internal error: dead-code removal: ...` and exits 1.
 
 ### Error and warning format
