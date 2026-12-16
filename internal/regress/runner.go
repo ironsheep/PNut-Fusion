@@ -2,10 +2,14 @@ package regress
 
 import (
 	"bytes"
+	"cmp"
+	"context"
 	"errors"
+	"fmt"
 	"os/exec"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
@@ -105,18 +109,39 @@ func Identify(runner Runner) Runner {
 // External runs a compiler executable. Pointed at the reference pnut-ts it
 // proves the harness itself: every suite should pass against the compiler
 // that produced the goldens.
-type External struct{ Path string }
+type External struct {
+	Path string
+	// Limit bounds one run; zero means RunLimit.
+	Limit time.Duration
+}
+
+// RunLimit bounds one compile by an external compiler. The slowest compile
+// of any corpus, pnut-ts building the oversized image of
+// EXCEPT/gen_err_f_image_m491, takes about 17 seconds, so a run that reaches
+// ten times that is stuck: it is killed, and its case fails by name instead
+// of holding the suite until the test binary's own timeout.
+const RunLimit = 3 * time.Minute
+
+// killGrace is how long a killed compiler's output pipes may stay open, held
+// by a process it started, before they are closed and the run returns.
+const killGrace = 5 * time.Second
 
 // Name identifies the runner in test output.
 func (e External) Name() string { return e.Path }
 
-// Run executes the binary in dir.
+// Run executes the binary in dir. A run that outlasts its limit is killed
+// and returns exit code -1, which no golden holds, with the reason on
+// stderr.
 func (e External) Run(dir string, args []string) Result {
+	limit := cmp.Or(e.Limit, RunLimit)
+	ctx, cancel := context.WithTimeout(context.Background(), limit)
+	defer cancel()
 	var stdout, stderr bytes.Buffer
-	cmd := exec.Command(e.Path, args...)
+	cmd := exec.CommandContext(ctx, e.Path, args...)
 	cmd.Dir = dir
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
+	cmd.WaitDelay = killGrace
 	err := cmd.Run()
 	code := 0
 	if err != nil {
@@ -127,6 +152,10 @@ func (e External) Run(dir string, args []string) Result {
 			code = -1
 			stderr.WriteString(err.Error())
 		}
+	}
+	if ctx.Err() != nil {
+		code = -1
+		fmt.Fprintf(&stderr, "\nkilled: still running after the %v limit", limit)
 	}
 	return Result{ExitCode: code, Stdout: stdout.Bytes(), Stderr: stderr.Bytes()}
 }

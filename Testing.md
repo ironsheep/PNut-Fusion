@@ -143,6 +143,8 @@ These are the normal times of `make regress` on the dev container: `aarch64`, 24
 
 A run past the excessive bound is a finding to explain, such as a hang, or two heavy jobs on the machine at once. It is never a reason to shorten the suite.
 
+Each compile the harness starts as a process, by our binary or a reference compiler, has a limit of 3 minutes. The slowest compile in any corpus takes about 17 s: `pnut-ts` on `EXCEPT/gen_err_f_image_m491`, measured 2026-12-16. A compile still running at the limit is stuck, for example in a host I/O stall. It is killed, its case fails with `killed: still running after the 3m0s limit` on stderr, and the suite goes on. Without the limit, the suite would wait for `go test`'s own 60-minute timeout.
+
 ### Suites that call cli.Run directly
 
 These suites do not use the built binary. Each calls `cli.Run` in process through `internal/testkit`, which captures stdout and stderr and injects the working folder, the version (`test`) and a fixed clock (2026-03-04 05:06:07 UTC). `make test` runs them.
