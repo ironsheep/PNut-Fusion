@@ -36,6 +36,8 @@
 // Other modes:
 //
 //	-emit-unlisted         write the unreviewed blocks as entries to classify
+//	-list-stale            write the reviewed entries whose block is no longer
+//	                       unexecuted
 //	-merge-reviewed FILE   merge a classified entries file into the review
 //	-report DIR            write the HTML report for -version under DIR
 //	-summary               print the release-gate summary line
@@ -62,6 +64,7 @@ type options struct {
 	in             inputs
 	stats          string
 	emitUnlisted   bool
+	listStale      bool
 	mergeReviewed  string
 	report         string
 	version        string
@@ -83,6 +86,7 @@ func parseFlags(args []string, errw io.Writer) (options, error) {
 	fs.StringVar(&o.in.reviewed, "reviewed", "coverage/reviewed.json", "the review of unexecuted blocks")
 	fs.StringVar(&o.stats, "stats", "dist/coverage/stats.txt", "record of a clean check: written by the check, read by the report and the summary (with -gcov, default <dir>/stats.txt)")
 	fs.BoolVar(&o.emitUnlisted, "emit-unlisted", false, "write the unreviewed blocks as entries to classify, and exit 0")
+	fs.BoolVar(&o.listStale, "list-stale", false, "write the reviewed entries whose block no longer goes unexecuted, and exit 0")
 	fs.StringVar(&o.mergeReviewed, "merge-reviewed", "", "merge the classified entries in `file` into the review")
 	fs.StringVar(&o.report, "report", "", "write the HTML report under `dir`; needs -version")
 	fs.StringVar(&o.version, "version", "", "the release the report or summary is for")
@@ -170,6 +174,14 @@ func runCheck(o options, out, errw io.Writer) int {
 	if err != nil {
 		return fail(errw, err)
 	}
+	if o.listStale {
+		body, err := marshalEntries(staleEntries(ev), "  ")
+		if err != nil {
+			return fail(errw, err)
+		}
+		_, _ = fmt.Fprintf(out, "{\n \"entries\": [\n%s ]\n}\n", body)
+		return exitReviewed
+	}
 	unreviewed := ev.unreviewed()
 	if o.emitUnlisted {
 		entries := make([]entry, 0, len(unreviewed))
@@ -205,20 +217,23 @@ func runCheck(o options, out, errw io.Writer) int {
 	return exitReviewed
 }
 
-// stale counts the reviewed entries whose block is no longer unexecuted.
-func stale(ev *evaluation) int {
+// staleEntries are the reviewed entries whose block is no longer unexecuted.
+func staleEntries(ev *evaluation) []entry {
 	live := map[key]bool{}
 	for _, g := range ev.gaps {
 		live[g.key] = true
 	}
-	n := 0
+	var out []entry
 	for _, e := range ev.review.Entries {
 		if !live[e.key] {
-			n++
+			out = append(out, e)
 		}
 	}
-	return n
+	return out
 }
+
+// stale counts the reviewed entries whose block is no longer unexecuted.
+func stale(ev *evaluation) int { return len(staleEntries(ev)) }
 
 func runMerge(o options, out, errw io.Writer) int {
 	added, updated, problems, err := mergeReviewed(o.in.reviewed, o.mergeReviewed)

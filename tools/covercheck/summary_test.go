@@ -97,7 +97,7 @@ func TestSummaryLine(t *testing.T) {
 	if code != exitReviewed || errw.String() != "" {
 		t.Fatalf("exit %d, stderr %q", code, errw.String())
 	}
-	want := fmt.Sprintf("release-gate 0.2.0: all 13 steps passed; %d P2 golden cases (%d declared in internal/regress/declared.go); %d P1 golden cases; coverage 92.6%%; unexecuted blocks reviewed: 333 needs-test, 34 defensive, 16 host-failure\n",
+	want := fmt.Sprintf("release-gate 0.2.0: all 14 steps passed; %d P2 golden cases (%d declared in internal/regress/declared.go); %d P1 golden cases; coverage 92.6%%; unexecuted blocks reviewed: 333 needs-test, 34 defensive, 16 host-failure\n",
 		p2, len(regress.Declared), p1)
 	if out.String() != want {
 		t.Errorf("summary line\n got %q\nwant %q", out.String(), want)

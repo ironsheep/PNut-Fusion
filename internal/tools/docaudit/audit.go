@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"path"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -26,6 +28,9 @@ type Truth struct {
 	// VersionLine is the binary's -V output, its own version replaced by
 	// versionMark.
 	VersionLine string
+	// Version is the version the binary reports, as stamped: x.y.z for a
+	// release build, a git-describe string for a local one.
+	Version string
 	// Terms are the option table's terms ("-o, --output <name>").
 	Terms []string
 	// Binary is the built executable's bytes, where the compiler's message
@@ -524,10 +529,34 @@ func paragraphs(prose []proseLine) [][]proseLine {
 	return out
 }
 
+var sectionHeading = regexp.MustCompile(`^##\s+\[?v?([^\]\s]+)`)
+
+// sectionOf keeps of a changelog's prose the lines before its first section and
+// the lines of the one section whose heading names version exactly, with or
+// without brackets and a leading v. Every other section describes the gate of
+// its own release. A version that names no section, as a local build's does,
+// keeps only the lines before the first.
+func sectionOf(prose []proseLine, version string) []proseLine {
+	var out []proseLine
+	keep := true
+	for _, p := range prose {
+		if m := sectionHeading.FindStringSubmatch(p.Text); m != nil {
+			keep = version != "" && m[1] == strings.TrimPrefix(version, "v")
+		}
+		if keep {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
 // checkSteps reports each step count that a paragraph naming the release gate
 // states differently from the gate's own.
 func checkSteps(doc string, prose []proseLine, truth Truth, seen *Examined) []Finding {
 	var out []Finding
+	if path.Base(filepath.ToSlash(doc)) == "CHANGELOG.md" {
+		prose = sectionOf(prose, truth.Version)
+	}
 	for _, para := range paragraphs(prose) {
 		names := false
 		for _, p := range para {

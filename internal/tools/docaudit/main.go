@@ -311,6 +311,7 @@ func gather(cfg Config) (Truth, error) {
 	return Truth{
 		Help:        mark(strings.ReplaceAll(hout, "\r\n", "\n")),
 		VersionLine: mark(vline),
+		Version:     m[1],
 		Terms:       cmdline.Terms(),
 		Binary:      image,
 		SpinLow:     atoi(m[2]),

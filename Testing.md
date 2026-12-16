@@ -245,8 +245,9 @@ Every run is staged in a folder of its own, so one run never sees another's outp
 | `make regress-p1-ref` | judges the whole corpus against the pinned OpenSpin | 87 seconds (1.5 minutes) |
 | `make regress-p1-spinc` | compiles the default and unused-method run of every case with Spin Tools' `spinc` and compares it with the goldens | 166 seconds (2.8 minutes) |
 | `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 3 minutes 10 seconds |
+| `make regress-dcr-ref` | the dead-code-removal reference legs and the exposure census, over both corpora and the DCR cases, with `pnut-ts` and OpenSpin as judges | 361 seconds (6.0 minutes) |
 
-These were measured on 2026-12-14, one job at a time, on the dev container (`aarch64`, 24 CPUs) with no other heavy job running: the first two inside `make release-gate`, `make p1-refcover` on its own. One job is the default, so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it. `make p1-refcover` takes the longest of the three. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
+These were measured on 2026-12-14, one job at a time, on the dev container (`aarch64`, 24 CPUs) with no other heavy job running: the first two inside `make release-gate`, `make p1-refcover` on its own. `make regress-dcr-ref` was measured the same way on 2026-12-16, on its own, with the DCR cases included, and the release gate runs it at that one job. One job is the default, so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it (`DCR_PARALLEL=<n>` for the last). `make regress-dcr-ref` takes the longest of the four. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
 
 **`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr.
 
@@ -267,7 +268,7 @@ The maintainers run one command on the tree to be tagged, and tag only when it p
 make release-gate VERSION=0.2.0
 ```
 
-It runs thirteen steps, in order:
+It runs fourteen steps, in order:
 
 1. `make lint`
 1. `make test`
@@ -275,6 +276,7 @@ It runs thirteen steps, in order:
 1. `make regress-ref` and `make regress-diff`, which need `pnut-ts`: the same harness against the reference compiler, and the diagnostic cases through both, line for line
 1. `make regress-p1-ref`, the P1 corpus against OpenSpin
 1. `make regress-p1-spinc`, the P1 corpus's disagreements with `spinc`, which must equal the committed baseline
+1. `make regress-dcr-ref`, the dead-code-removal legs and the exposure census with `pnut-ts` and OpenSpin as judges, which must equal `testdata/dcr/CENSUS`
 1. `make coverage`, one merged coverage profile
 1. `make coverage-check`, which requires every unexecuted block to be reviewed
 1. `make p1-refcover` and `make p1-coverage-check`, which require every line of OpenSpin the P1 corpus does not run to be reviewed

@@ -68,6 +68,8 @@ There is no percentage threshold: the check asks whether we have looked at every
 | `defensive` | A guard that no valid or invalid source can fire. |
 | `host-failure` | Reached only by an operating-system or I/O failure. |
 
+To change the review, `go run ./tools/covercheck -emit-unlisted` writes the unreviewed blocks as entries to classify, `-merge-reviewed FILE` merges the classified entries, and `-list-stale` names the entries whose block now runs, which are then removed.
+
 ## Coverage history
 
 One row for each release, newest first. A row is written from the `make coverage` and `make coverage-check` run on the tree that is tagged, and `make release-gate` refuses to pass until the row matches that run.

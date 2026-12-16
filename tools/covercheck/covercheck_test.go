@@ -179,6 +179,26 @@ func TestStaleRecordIsRemovedByAFailingCheck(t *testing.T) {
 	}
 }
 
+// -list-stale names the entries whose block no longer goes unexecuted, and only
+// those.
+func TestListStaleNamesTheStaleEntries(t *testing.T) {
+	f := newFixture(t)
+	f.write("coverage/reviewed.json", `{"entries":[
+ {"file":"a/a.go","func":"F","text":"{ return 1 ; }","class":"needs-test","reason":"no test calls F with a positive argument"},
+ {"file":"a/a.go","func":"Gone","text":"return 9 ;","class":"defensive","reason":"a function that no longer exists"}]}`)
+	code, out, errw := f.run("-list-stale")
+	if code != 0 {
+		t.Fatalf("exit %d: %s", code, errw)
+	}
+	if !strings.Contains(out, `"func":"Gone"`) || strings.Contains(out, `"func":"F"`) {
+		t.Errorf("listed\n%s\nwant only the Gone entry", out)
+	}
+	f.write("coverage/reviewed.json", goodReview)
+	if _, out, _ := f.run("-list-stale"); strings.Contains(out, `"file"`) {
+		t.Errorf("a review with no stale entry listed\n%s", out)
+	}
+}
+
 func TestEmitUnlistedThenMerge(t *testing.T) {
 	f := newFixture(t)
 	f.write("coverage/reviewed.json", `{"entries":[]}`)
