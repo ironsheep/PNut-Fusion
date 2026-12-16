@@ -37,6 +37,25 @@ type Config struct {
 	// Chip is "-p1" or "-p2" to choose the chip as the compiler's command line
 	// does, or "" to leave it to the extension of Top.
 	Chip string
+	// Without, when set, is a node the program does not keep, though code names
+	// it: the analysis drops every record that keeps it, so the tool deletes it
+	// and writes the program that results, which then names what it lacks. It
+	// takes a method, an object, a variable or a DAT region.
+	Without *dce.Node
+	// Unpinned, with Without, drops as well every pin and join of the object that
+	// declares the node, so that a pin which keeps the node's unit whole does not
+	// keep it. What those pins kept beside it may then go too.
+	Unpinned bool
+	// Adjust, when set, is called with the compile's records done and the
+	// program's root, before they are marked, and may add records of its own.
+	Adjust func(add Recorder, root dce.Node)
+}
+
+// Recorder takes the records of the graph the analysis marks; what is added
+// through it is held to Config.Without as the compile's own records are.
+type Recorder interface {
+	AddEdge(dce.Edge)
+	AddPin(dce.Pin)
 }
 
 // Result is what pruning a program did.
@@ -50,23 +69,94 @@ type Result struct {
 	// Exposures are the exposure sites of the mark: where a pin keeps a unit
 	// whole beside something removed.
 	Exposures []dce.Exposure
+	// Root is the program's root method, and Kept every method, object,
+	// variable and DAT region the program keeps, the root among them, each with
+	// the pins, joins and markers that keep it when it is kept only out of
+	// caution. Both are empty when removal is not applied.
+	Root dce.Node
+	Kept []Kept
 	// Args are the arguments, before the top source's name, that compile the
 	// output folder as the program was compiled.
 	Args []string
 }
 
-// probe is a graph that notes whether the compile recorded any method and
-// whether it named a root.
+// Kept is a node the program keeps, and where it is declared.
+type Kept struct {
+	dce.Item
+	// By are the pins, joins and markers that keep the node, in order; none when
+	// code names it plainly.
+	By []dce.Cause
+}
+
+// probe is a graph that notes whether the compile recorded any method, whether
+// it named a root, and where each node is declared. When without is set it
+// leaves out every record that would keep that node.
 type probe struct {
 	*dce.Graph
 	touched, rooted bool
+	root            dce.Node
+	spans           map[dce.Node]dce.Span
+	without         *dce.Node
+	unpinned        bool
 }
 
-func (p *probe) SetRoot(n dce.Node) { p.rooted = true; p.Graph.SetRoot(n) }
+func (p *probe) SetRoot(n dce.Node) { p.rooted = true; p.root = n; p.Graph.SetRoot(n) }
+
+func (p *probe) declared(n dce.Node, at dce.Span) {
+	if p.spans == nil {
+		p.spans = make(map[dce.Node]dce.Span)
+	}
+	if _, ok := p.spans[n]; !ok {
+		p.spans[n] = at
+	}
+}
 
 func (p *probe) DeclareMethod(key dce.Key, name string, at dce.Span) {
 	p.touched = true
+	p.declared(dce.MethodNode(key, name), at)
 	p.Graph.DeclareMethod(key, name, at)
+}
+
+func (p *probe) DeclareInstance(key dce.Key, name string, child dce.Key, count int, at dce.Span) {
+	p.declared(dce.InstanceNode(key, name), at)
+	p.Graph.DeclareInstance(key, name, child, count, at)
+}
+
+func (p *probe) DeclareVariable(key dce.Key, name string, statement, place int, at dce.Span) {
+	p.declared(dce.VariableNode(key, name), at)
+	p.Graph.DeclareVariable(key, name, statement, place, at)
+}
+
+func (p *probe) DeclareDatRegion(key dce.Key, ordinal int, at dce.Span) {
+	p.declared(dce.DatRegionNode(key, ordinal), at)
+	p.Graph.DeclareDatRegion(key, ordinal, at)
+}
+
+// AddEdge records e unless it keeps the node left out: an edge to it, or, for an
+// object, a call through it.
+func (p *probe) AddEdge(e dce.Edge) {
+	if w := p.without; w != nil && (e.To == *w || w.Kind == dce.Instance && e.Via == w.Name && e.From.Key == w.Key) {
+		return
+	}
+	p.Graph.AddEdge(e)
+}
+
+// AddPin records pin unless it is at the node left out, or the node's pins are
+// all left out and it is of the node's object.
+func (p *probe) AddPin(pin dce.Pin) {
+	if w := p.without; w != nil && (pin.To == *w || p.unpinned && pin.To.Key == w.Key) {
+		return
+	}
+	p.Graph.AddPin(pin)
+}
+
+// AddJoin records j unless the node's pins are all left out and it is of the
+// node's object.
+func (p *probe) AddJoin(j dce.Join) {
+	if w := p.without; w != nil && p.unpinned && j.A.Key == w.Key {
+		return
+	}
+	p.Graph.AddJoin(j)
 }
 
 // analysis is what the compile of a program recorded.
@@ -122,11 +212,15 @@ func Prune(cfg Config) (*Result, error) {
 	case an.guarded:
 		res.Off = "the program reads $ outside a DAT block"
 	default:
+		if cfg.Adjust != nil {
+			cfg.Adjust(an.graph, an.graph.root)
+		}
 		marked, err := an.graph.Mark()
 		if err != nil {
 			return nil, fmt.Errorf("marking what the program keeps: %w", err)
 		}
 		res.Exposures = marked.Exposures()
+		res.Root, res.Kept = an.graph.root, keptNodes(an.graph, marked)
 		written, err = dceprune.Write(dceprune.Input{
 			Result: marked, Instances: an.instances, OwnBaud: an.ownBaud, Member: an.member,
 			Read: func(name string) ([]byte, error) { return os.ReadFile(locate(workDir, includes, name)) },
@@ -140,6 +234,24 @@ func Prune(cfg Config) (*Result, error) {
 		return nil, err
 	}
 	return res, nil
+}
+
+// keptNodes lists what the mark keeps of the methods, objects, variables and DAT
+// regions the graph declared, in the order of dce.Compare. VAR statements are
+// not items of their own, and the probe does not note them.
+func keptNodes(g *probe, marked *dce.Result) []Kept {
+	cautions := make(map[dce.Node][]dce.Cause)
+	for _, k := range marked.Report().Kept {
+		cautions[k.Node] = k.By
+	}
+	var kept []Kept
+	for n, at := range g.spans {
+		if isKept, _ := marked.Kept(n); isKept {
+			kept = append(kept, Kept{Item: dce.Item{Node: n, At: at}, By: cautions[n]})
+		}
+	}
+	slices.SortFunc(kept, func(a, b Kept) int { return dce.Compare(a.Node, b.Node) })
+	return kept
 }
 
 // defineArgs are the arguments that define the program's symbols.
@@ -169,7 +281,8 @@ func analyze(cfg Config, workDir, base string, includes []string) (*analysis, er
 		args = append(args, cfg.Chip)
 	}
 	args = append(args, base)
-	p2, p1 := &probe{Graph: &dce.Graph{}}, &probe{Graph: &dce.Graph{}}
+	p2 := &probe{Graph: &dce.Graph{}, without: cfg.Without, unpinned: cfg.Unpinned}
+	p1 := &probe{Graph: &dce.Graph{}, without: cfg.Without, unpinned: cfg.Unpinned}
 	a2, a1 := &compile.Analysis{Graph: p2}, &p1compile.Analysis{Graph: p1}
 	var stdout, stderr bytes.Buffer
 	if code := cli.Run(args, cli.Env{

@@ -17,6 +17,7 @@
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make p1-openspin, p1-spinc, p1-openspin-gcov  build only that one tool; each P1 target below builds the one it uses
 #   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
+#   make regress-dcr-ref pnut-ts and the pinned OpenSpin judge dead-code removal: each is given the pruned tree of every corpus program (Leg B) and of each P1 PROGRAMS program with one more kept item deleted (Leg C), and the run-time exposure sites are held to testdata/dcr/CENSUS (DCR_FLAGS=-update-census writes it); needs pnut-ts and make p1-tools
 #   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
 #   make p1-refcover the coverage build of OpenSpin over every run of the P1 corpus -> per-line report of OpenSpin's lines in dist/p1-refcover (needs make p1-tools)
 #   make p1-coverage-check every unexecuted or partial OpenSpin line in dist/p1-refcover must be reviewed in coverage/openspin-reviewed.json; exit codes as coverage-check
@@ -96,7 +97,7 @@ export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # One by default, so a run leaves the machine's other work its share.
 P1_PARALLEL ?= 1
 
-.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
+.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-dcr-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract doc-audit lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
 
 all: build
 
@@ -164,6 +165,18 @@ regress-diff:
 # compiler is named here, since it skips anywhere the variable is unset.
 regress-p1-ref: p1-openspin
 	PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^(TestP1|TestP1NestedTopResolvesItsChildrenThere)$$' -timeout 20m -parallel $(P1_PARALLEL)
+
+# Legs B and C of the pruned-program checks, and the exposure census, with the
+# references as judges: pnut-ts for P2, the pinned OpenSpin for P1, each held to
+# the level its corpus's REFERENCE names. A reference that is missing fails the
+# target; it is never skipped. DCR_PARALLEL bounds the reference processes at
+# once, DCR_FLAGS carries -update-census to the test.
+DCR_PARALLEL ?= $(P1_PARALLEL)
+DCR_FLAGS ?=
+regress-dcr-ref: p1-openspin
+	@command -v '$(PNUT_TS)' >/dev/null || { echo "regress-dcr-ref: reference compiler $(PNUT_TS) is missing" >&2; exit 1; }
+	@[ -x '$(OPENSPIN)' ] || { echo "regress-dcr-ref: OpenSpin $(OPENSPIN) is missing; run make p1-tools" >&2; exit 1; }
+	PNUT_FUSION_DCR_REF=1 PNUT_FUSION_DCR_P2_COMPILER=$(PNUT_TS) PNUT_FUSION_DCR_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^TestDCRReferenceLegs$$' -timeout 60m -parallel $(DCR_PARALLEL) -args $(DCR_FLAGS)
 
 # The P1 corpus's default and unused compiles with Spin Tools' spinc, set against
 # OpenSpin's goldens: the disagreements are written whole to P1_SPINC_OUT and

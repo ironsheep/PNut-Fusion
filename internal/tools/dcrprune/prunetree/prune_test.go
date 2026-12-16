@@ -5,11 +5,13 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli"
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	dceprune "github.com/ironsheep/PNut-Fusion/internal/dce/prune"
 )
 
@@ -304,6 +306,104 @@ func TestPruneRefusesAnUnwritableConstruct(t *testing.T) {
 	}
 	if entries, _ := os.ReadDir(out); len(entries) != 0 {
 		t.Errorf("the output holds %d entries after the refusal", len(entries))
+	}
+}
+
+// TestPruneKeptListsWhatTheProgramKeeps: the result lists the root and every
+// method, object, variable and DAT region kept, apart from VAR statements, and
+// what a pin alone keeps carries its cause.
+func TestPruneKeptListsWhatTheProgramKeeps(t *testing.T) {
+	top := tree(t, "top.spin2", map[string]string{
+		"top.spin2":  "VAR\n  long first, second\nVAR\n  long unused\n\nOBJ\n  live : \"live\"\n\nPUB main() | i\n  i := @first\n  live.go()\n\nPRI dead()\n  second := 1\n",
+		"live.spin2": "PUB go()\n",
+	})
+	res, err := Prune(Config{Top: top, Out: filepath.Join(t.TempDir(), "pruned")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, k := range res.Kept {
+		got = append(got, k.Node.Kind.String()+" "+k.Node.Name)
+		if k.Node == res.Root && len(k.By) != 0 {
+			t.Errorf("the root is kept by %v", k.By)
+		}
+	}
+	want := []string{"method MAIN", "object LIVE", "variable FIRST", "variable SECOND", "method GO"}
+	slices.Sort(got)
+	slices.Sort(want)
+	if !slices.Equal(got, want) {
+		t.Errorf("kept %q, want %q", got, want)
+	}
+	if res.Root.Kind != dce.Method || res.Root.Name != "MAIN" {
+		t.Errorf("the root is %v", res.Root)
+	}
+	for _, k := range res.Kept {
+		if k.Node.Name == "SECOND" && len(k.By) == 0 {
+			t.Error("the variable the pin on its neighbour keeps is listed as kept by code")
+		}
+	}
+}
+
+// TestPruneWithoutDeletesOneMoreItem: a node named in Without is deleted as well,
+// together with what only it kept, and the tree written then lacks what the code
+// that uses it names. With Unpinned a pin that keeps it whole beside another no
+// longer keeps it.
+func TestPruneWithoutDeletesOneMoreItem(t *testing.T) {
+	top := tree(t, "top.spin2", map[string]string{
+		"top.spin2": "VAR\n  long first, second\n\nPUB main() | i\n  i := @first\n  second := i\n",
+	})
+	root := func() dce.Node {
+		res, err := Prune(Config{Top: top, Out: filepath.Join(t.TempDir(), "pruned")})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return res.Root
+	}()
+	second := dce.VariableNode(root.Key, "SECOND")
+
+	res, err := Prune(Config{Top: top, Out: filepath.Join(t.TempDir(), "tight"), Without: &second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if slices.ContainsFunc(res.Removed, func(it dce.Item) bool { return it.Node == second }) {
+		t.Error("the pin on FIRST keeps SECOND, and it is deleted")
+	}
+
+	out := filepath.Join(t.TempDir(), "loose")
+	res, err = Prune(Config{Top: top, Out: out, Without: &second, Unpinned: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.ContainsFunc(res.Removed, func(it dce.Item) bool { return it.Node == second }) {
+		t.Fatalf("SECOND is not deleted: %+v", res.Removed)
+	}
+	got := read(t, out, "top.spin2")
+	if strings.Contains(got, "long first, second") || !strings.Contains(got, "second := i") {
+		t.Errorf("the tree is %q: the declaration should lose SECOND and the code still name it", got)
+	}
+}
+
+// TestPruneAdjustAddsARecord: a record added through Adjust keeps what it names,
+// and is held to Without as the compile's own are.
+func TestPruneAdjustAddsARecord(t *testing.T) {
+	top := tree(t, "top.spin2", map[string]string{"top.spin2": "PUB main()\n\nPRI idle()\n"})
+	adjust := func(add Recorder, root dce.Node) {
+		add.AddEdge(dce.Edge{Kind: dce.Call, From: root, To: dce.MethodNode(root.Key, "IDLE")})
+	}
+	res, err := Prune(Config{Top: top, Out: filepath.Join(t.TempDir(), "kept"), Adjust: adjust})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Removed) != 0 {
+		t.Errorf("removed %+v, though a record names IDLE", res.Removed)
+	}
+	idle := dce.MethodNode(res.Root.Key, "IDLE")
+	res, err = Prune(Config{Top: top, Out: filepath.Join(t.TempDir(), "without"), Adjust: adjust, Without: &idle})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Removed) != 1 || res.Removed[0].Node != idle {
+		t.Errorf("removed %+v, want IDLE", res.Removed)
 	}
 }
 

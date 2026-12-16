@@ -1,0 +1,22 @@
+# The run-time exposure sites of the corpus: each place where a pin of kept code
+# keeps a VAR statement or DAT region whole beside something removal removed, and
+# the length or index of its use is known only at run time, so a program that
+# walks past the unit would walk into what the removal moved.
+#
+# One site a line: the program, the place of the unit, what is there and the pins
+# that keep it, counted by reason and class. Written by
+# "make regress-dcr-ref DCR_FLAGS=-update-census", and read by every run of that
+# target, which fails when the sites it finds are not these.
+P1/PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3/VGA64_TMPEngine.spin quiet	VGA64_TMPEngine.spin:939	DAT region 0: address taken (run-time) x8, run-time index (run-time) x2
+P1/PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2/demo.spin quiet include=../lib	demo_music.spin:21	DAT region 1: address taken (run-time) x1, hub address (run-time) x124
+P1/PROGRAMS/MPU-9150_Driver_Spin/MPU-9150_Spin.spin quiet	FME.spin:485	DAT region 1: run-time index (run-time) x1
+P1/PROGRAMS/SDM_graphics_XOR/SDM_graphics_XOR_025.spin quiet	SDM_graphics_XOR_025.spin:999	DAT region 1: address taken (run-time) x1
+P1/PROGRAMS/Servos_and_Encoders_Calibration/"PropBOE MicroSD.spin" quiet	SD-MMC_FATEngine.spin:2170	DAT region 0: address taken (run-time) x11
+P1/PROGRAMS/Servos_and_Encoders_Calibration/"PropBOE Servos.spin" quiet	PropBOE Servos.spin:42	DAT region 0: address taken (run-time) x2, run-time index (run-time) x10
+P1/PROGRAMS/Servos_and_Encoders_Calibration/"Servos and Encoders Calibration.spin" quiet	PropBOE Servos.spin:42	DAT region 0: address taken (run-time) x2, run-time index (run-time) x10
+P1/PROGRAMS/Servos_and_Encoders_Calibration/"Servos and Encoders Calibration.spin" quiet	Servos and Encoders Calibration.spin:29	DAT region 0: address taken (run-time) x4
+P2/LARGE/HUB75/demo_hub75_7seg	isp_hub75_display.spin2:58	VAR statement 0: address taken (run-time) x1
+P2/LARGE/MultSrvo/demo_quadEncTimiPca_exerciser	isp_quadEncWBtn_sp.spin2:27	VAR statement 0: address taken (run-time) x1
+P2/LARGE/OctoSerial/demo_octoSystem	isp_octoport_serial.spin2:114	VAR statement 0: address taken (run-time) x12, run-time index (run-time) x50
+P2/LARGE/PnlLtMeas/isp_hub75_panel	isp_hub75_panel.spin2:27	VAR statement 0: address taken (run-time) x2
+P2/LARGE/iOTgw/demo_p2gw_email	isp_rpi_iot_gw.spin2:52	DAT region 1: address taken (run-time) x3

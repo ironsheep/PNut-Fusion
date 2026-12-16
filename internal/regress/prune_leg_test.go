@@ -66,6 +66,10 @@ type legAProgram struct {
 	// includes are the include folders, as absolute paths; defines the symbols
 	// defined; options further words that change the program, such as -d.
 	includes, defines, options []string
+	// corrects are the entries of the P1 defect ledger the program's run is held
+	// to PNut-Fusion's corrected behaviour for: the reference compiler may not
+	// compile the program as we do.
+	corrects []int
 }
 
 // args is the command line that compiles the program to the file out, ahead of
@@ -449,9 +453,16 @@ func legAP2Options(args []string, dir string) (includes, defines, options []stri
 	return includes, defines, options
 }
 
-// checkP2Programs checks every image-producing program of the P2 corpus: the
-// ones TestP2Analysis marks.
+// checkP2Programs checks every image-producing program of the P2 corpus, the
+// ones TestP2Analysis marks, with the leg's check.
 func checkP2Programs(t *testing.T, c legACheck, totals *legATotals) {
+	t.Helper()
+	forP2Programs(t, func(t *testing.T, p legAProgram) { settleLegA(t, c, p, totals) })
+}
+
+// forP2Programs calls visit for every image-producing program of the P2 corpus,
+// each in a parallel subtest of its own, staged in a folder of its own.
+func forP2Programs(t *testing.T, visit func(*testing.T, legAProgram)) {
 	seen := make(map[string]bool)
 	for _, suite := range append(slices.Clone(P2Suites), analysisSuites...) {
 		var cases []string
@@ -483,7 +494,7 @@ func checkP2Programs(t *testing.T, c legACheck, totals *legATotals) {
 						dir:  filepath.Dir(file), top: filepath.Base(file),
 						includes: includes, defines: defines, options: options,
 					}
-					settleLegA(t, c, p, totals)
+					visit(t, p)
 				})
 			}
 		})
@@ -510,11 +521,19 @@ func (o legAOutcome) failures(name string) []string {
 	return out
 }
 
-// checkP1Programs checks every image-producing program of the P1 corpus: the
-// runs TestP1Analysis marks, each program once however many runs compile it. A
-// run asking for the alternative preprocessor has no form on the command line
-// the leg uses, and is skipped when no other run compiles its program.
+// checkP1Programs checks every image-producing program of the P1 corpus with the
+// leg's check.
 func checkP1Programs(t *testing.T, c legACheck, totals *legATotals) {
+	t.Helper()
+	forP1Programs(t, func(t *testing.T, p legAProgram) { settleLegA(t, c, p, totals) })
+}
+
+// forP1Programs calls visit for every image-producing program of the P1 corpus:
+// the runs TestP1Analysis marks, each program once however many runs compile it,
+// in a parallel subtest of its own. A run asking for the alternative
+// preprocessor has no form on the command line the leg uses, and is skipped when
+// no other run compiles its program.
+func forP1Programs(t *testing.T, visit func(*testing.T, legAProgram)) {
 	root := p1CorpusRoot(t)
 	for _, suite := range P1Suites {
 		t.Run(suite.Name, func(t *testing.T) {
@@ -569,8 +588,9 @@ func checkP1Programs(t *testing.T, c legACheck, totals *legATotals) {
 							name: TargetP1.Name + "/" + suite.Name + "/" + cs.Name + "/" + run.ID(),
 							dir:  filepath.Dir(top), top: filepath.Base(top),
 							includes: includes, defines: run.Values(p1corpus.Define), options: options,
+							corrects: run.Corrects,
 						}
-						settleLegA(t, c, p, totals)
+						visit(t, p)
 					})
 				}
 			}
