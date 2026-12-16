@@ -58,10 +58,18 @@ func (o *object) methodIDs(kind spin2.Block, start int) (bool, error) {
 		if err != nil {
 			return found, err
 		}
+		name := t.Name
+		// A removed method is not entered: its name is free, and the methods
+		// after it are numbered as if it were not there.
+		if drop, err := o.dropsMethod(name); err != nil || drop {
+			if err != nil {
+				return found, err
+			}
+			continue
+		}
 		if t.Type != spin2.TypeUndefined {
 			return found, errtext.ExpectedUniqueMethodName
 		}
-		name := t.Name
 		params, results, err := o.methodSignatureSizes()
 		if err != nil {
 			return found, err
@@ -268,6 +276,12 @@ func (o *object) compileMethodBlocks(kind spin2.Block) (uint32, error) {
 			return method, err
 		}
 		t := c.get()
+		if drop, err := o.dropsMethod(t.Name); err != nil || drop {
+			if err != nil {
+				return method, err
+			}
+			continue
+		}
 		method = t.Bits()
 		// The search for the next method reads the blocks between, whose
 		// names are no method's.

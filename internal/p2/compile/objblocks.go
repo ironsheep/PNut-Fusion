@@ -44,6 +44,9 @@ type objDecl struct {
 	// name is the symbol the line declares, upper case, and at where it is.
 	name string
 	at   token.Pos
+	// dropped is set when the used set drops the line: it keeps its symbol,
+	// but makes no instance, and its object is compiled as an interface alone.
+	dropped bool
 }
 
 // objBlocksID reads the object's OBJ blocks. Each line declares a name for a
@@ -119,8 +122,14 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 	if d.spec, err = o.findObject(file, decls); err != nil {
 		return objDecl{}, err
 	}
+	if d.dropped, err = o.dropsInstance(name); err != nil {
+		return objDecl{}, err
+	}
 	o.main.Add(name, symbols.Own, symbol{Type: spin2.TypeObj, Value: uint32(id)<<24 | uint32(o.instances)})
 	for range count {
+		if d.dropped {
+			break
+		}
 		if o.instances >= objInstancesLimit {
 			return objDecl{}, errtext.ObjectInstancesLimit
 		}

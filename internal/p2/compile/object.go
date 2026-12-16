@@ -121,6 +121,16 @@ type object struct {
 	// rec records what the object's code names, for a compile given an
 	// Analysis; nil otherwise.
 	rec *recorder
+
+	// kept is what the compile's used set keeps of the object; nil for a
+	// compile without one, which keeps everything. regions numbers the DAT
+	// regions of the assembler pass under way, for the set to be asked of.
+	kept    *kept
+	regions regionCursor
+	// interfaceOnly is set for an object the used set drops: its constants and
+	// structures are compiled, which its parent's names of it need, and nothing
+	// else.
+	interfaceOnly bool
 }
 
 // export is an entry of the object's interface: what a parent object can

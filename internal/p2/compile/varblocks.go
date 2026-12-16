@@ -176,6 +176,10 @@ func (o *object) varName(l *varLineType) error {
 			return err
 		}
 	}
+	// A removed variable takes no room and defines no name.
+	if drop, err := o.dropsVariable(name); err != nil || drop {
+		return err
+	}
 	at := o.varSize
 	if o.varSize += int(count) * l.size; o.varSize >= objSizeLimit {
 		return errtext.VarSpace

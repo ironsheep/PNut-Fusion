@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"errors"
 	"regexp"
 	"slices"
 	"strings"
@@ -167,6 +168,10 @@ func (o *object) debugEnterRecord() (int, error) {
 		return 0, err
 	}
 	n, err := o.s.debug.Inject(o.record.Bytes())
+	if o.s.defersLimits() && (errors.Is(err, errtext.DebugRecordsFull) || errors.Is(err, errtext.DebugDataFull)) {
+		// Removing code may bring the records within the table.
+		n, err = 0, nil
+	}
 	if err == nil && o.s.opts.Cache != nil {
 		o.s.injects = append(o.s.injects, injection{record: slices.Clone(o.record.Bytes()), index: n})
 	}
@@ -181,7 +186,7 @@ func (o *object) collapseDebug(top bool) error {
 		return nil
 	}
 	data := o.s.debug.Collapse()
-	if len(data) > debugdata.MaxCollapsed {
+	if len(data) > debugdata.MaxCollapsed && !o.s.defersLimits() {
 		return errtext.DebugDataTooLong
 	}
 	o.s.debugData = data

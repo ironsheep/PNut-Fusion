@@ -148,9 +148,26 @@ type Options struct {
 	Lines bool
 	// Analysis, when set, is given what the program's code names, for
 	// dead-code removal, and the compile uses no object cache. What the
-	// compile makes is the same with it and without.
+	// compile makes is the same with it and without, but that it leaves out
+	// the checks of the limits removal can cure, which the compile that applies
+	// the used set makes: a program that is too large for the hub, or whose DEBUG
+	// records are too many or too long, compiles, to an image that is not to be
+	// downloaded.
 	Analysis *Analysis
+	// Used, when set, is what the program keeps, as the analysis of a compile
+	// of the same program with an Analysis decided it, and the compile makes
+	// the program of what it keeps: only the methods, variables and DAT regions
+	// the set keeps are compiled, and an OBJ declaration it drops makes no
+	// instance and no image, and its object is compiled for its constants and
+	// structures alone. The compile uses no object cache and enforces every
+	// limit. A compile without a set keeps everything.
+	Used UsedSet
 }
+
+// defersLimits reports whether the compile leaves out the checks of the limits
+// that removing code can cure: it is the analysis of a program, whose emit
+// compile will make them.
+func (s *Session) defersLimits() bool { return s.opts.Analysis != nil && s.opts.Used == nil }
 
 // CacheOptions are what a compile is given to use the object cache.
 type CacheOptions struct {

@@ -548,13 +548,11 @@ type datLayout struct {
 	// labels is the region of each DAT label, by its name as the symbol table
 	// holds it: a local label's with its scope.
 	labels map[string]int
-	// pass is the pass under way while active is set; open is set from a DAT
-	// statement to the end of its block, and fresh until the statement's
-	// first line has been assembled.
+	// pass is the pass under way while active is set. The cursor numbers the
+	// regions of the pass.
 	pass   int
 	active bool
-	open   bool
-	fresh  bool
+	regionCursor
 }
 
 func (l *datLayout) add(g datRegion) {
@@ -598,7 +596,8 @@ func (r *recorder) datBegin(pass int) {
 	if r == nil {
 		return
 	}
-	r.dat.pass, r.dat.active, r.dat.open = pass, true, false
+	r.dat.pass, r.dat.active = pass, true
+	r.dat.begin()
 	r.dat.regions = r.dat.regions[:0]
 }
 
@@ -609,7 +608,7 @@ func (r *recorder) datStatement(p token.Pos, offset int) {
 		return
 	}
 	r.dat.add(datRegion{at: p, end: p.Line, start: offset, stop: offset})
-	r.dat.open, r.dat.fresh = true, true
+	r.dat.statement()
 }
 
 // datOrg notes an ORG line, or with hub an ORGH line, at p and image offset,
@@ -623,7 +622,7 @@ func (r *recorder) datOrg(p token.Pos, offset int, hub bool) {
 	if hub {
 		begins = startOrgh
 	}
-	if r.dat.fresh {
+	if !r.dat.org() {
 		r.dat.current().begins = begins
 		return
 	}
@@ -636,7 +635,7 @@ func (r *recorder) datLine(p token.Pos) {
 	if r == nil || !r.dat.open {
 		return
 	}
-	r.dat.fresh = false
+	r.dat.line()
 	if g := r.dat.current(); p.File == g.at.File && p.Line > g.end {
 		g.end = p.Line
 	}

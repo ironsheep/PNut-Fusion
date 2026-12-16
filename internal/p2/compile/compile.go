@@ -193,7 +193,7 @@ func (s *Session) Compile(toks []token.Token) (*Result, error) {
 // spinResult is the program of a top object with methods: its object file
 // run under the interpreter.
 func (o *object) spinResult(b *built, removed int) (*Result, error) {
-	prog := compose.Program{Object: b.file, Spin: true, Clock: o.clock, Debug: o.debugImage()}
+	prog := compose.Program{Object: b.file, Spin: true, Clock: o.clock, Debug: o.debugImage(), HubUnchecked: o.s.defersLimits()}
 	img, err := compose.Build(prog)
 	if err != nil {
 		return nil, o.cur.at(err)
@@ -280,7 +280,7 @@ func (o *object) conLast() error {
 // image, and it runs on its own, with the clock setter before it when the
 // program sets a clock.
 func (o *object) result(b *built) (*Result, error) {
-	prog := compose.Program{Object: o.image.bytes(), Clock: o.clock, Debug: o.debugImage()}
+	prog := compose.Program{Object: o.image.bytes(), Clock: o.clock, Debug: o.debugImage(), HubUnchecked: o.s.defersLimits()}
 	// A DEBUG build has no clock setter, so does not ask for one.
 	if o.clock.Mode != 0 && prog.Debug == nil {
 		var err error

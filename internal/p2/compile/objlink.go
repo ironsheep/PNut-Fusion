@@ -46,6 +46,9 @@ type built struct {
 	kids    []*layout.Node
 	// key is the object's key in the compile's Analysis; "" without one.
 	key dce.Key
+	// iface is the interface of an object the used set drops, which is all of
+	// it that is compiled: its constants and structures. It has no file.
+	iface []objfile.Entry
 }
 
 // compileTree compiles the top object, whose tokens are toks, and the objects
@@ -103,7 +106,7 @@ func (t treeTarget) TooDeep(objDecl) error {
 func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[objDecl, *built], error) {
 	s := t.s
 	var mark *cacheMark
-	if depth > 0 && s.opts.Cache != nil && s.opts.Analysis == nil {
+	if depth > 0 && s.opts.Cache != nil && s.opts.Analysis == nil && s.opts.Used == nil {
 		s.noteReads(src)
 		hit, m, err := s.cacheLookup(src, d, depth)
 		if err != nil {
@@ -130,8 +133,12 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	if o.name = src.Name; o.name == "" && src.Source != nil {
 		o.name = src.Source.Base
 	}
+	o.interfaceOnly = d.dropped
 	if a := s.opts.Analysis; a != nil {
 		o.rec = newRecorder(a, dce.Key(cache.Key(s.keyInputs(src, d))), o.name)
+	}
+	if !o.interfaceOnly && s.opts.Used != nil {
+		o.kept = newKept(s.opts.Used, dce.Key(cache.Key(s.keyInputs(src, d))))
 	}
 	o.determinePasmMode()
 	if err := o.conFirst(); err != nil {
@@ -141,8 +148,10 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	if err != nil {
 		return nil, o.cur.at(err)
 	}
-	if err := o.preloadFiles(); err != nil {
-		return nil, err
+	if !o.interfaceOnly {
+		if err := o.preloadFiles(); err != nil {
+			return nil, err
+		}
 	}
 	s.parserAt = o.eofPos()
 	if tr := s.opts.Trace; tr.On(trace.Outline) {
@@ -198,6 +207,9 @@ func (u *objUnit) Adopt(children []*built) error {
 	u.lines = make([][]linetable.Record, len(children))
 	offset := 0
 	for i, c := range children {
+		if u.decls[i].dropped {
+			continue
+		}
 		files[i] = c.file
 		u.sites[i] = c.brk
 		u.lines[i] = c.lines
@@ -206,17 +218,21 @@ func (u *objUnit) Adopt(children []*built) error {
 		}
 		offset += len(c.file)
 	}
-	if err := o.loadFiles(); err != nil {
-		return o.atEOF(err)
+	if !o.interfaceOnly {
+		if err := o.loadFiles(); err != nil {
+			return o.atEOF(err)
+		}
 	}
 	var err error
-	u.children, err = o.importChildren(u.decls, files)
+	u.children, err = o.importChildren(u.decls, files, children)
 	if err != nil {
 		return err
 	}
-	u.kids = make([]*layout.Node, len(children))
+	u.kids = make([]*layout.Node, 0, len(children))
 	for i, c := range children {
-		u.kids[i] = u.decls[i].node(i, c)
+		if !u.decls[i].dropped {
+			u.kids = append(u.kids, u.decls[i].node(i, c))
+		}
 	}
 	o.rec.declareInstances(u.decls, children)
 	return nil
@@ -230,6 +246,10 @@ func (u *objUnit) Finish() (*built, int, error) {
 	o := u.o
 	if err := o.conLast(); err != nil {
 		return nil, 0, err
+	}
+	if o.interfaceOnly {
+		o.s.parserAt = o.eofPos()
+		return &built{o: o, name: o.name, iface: o.interfaceEntries()}, 0, nil
 	}
 	if o.pasmMode {
 		if err := o.compileDat(); err != nil {
@@ -325,11 +345,18 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [
 // what each names in the object's own names, and returns the files read. A
 // child's constant, structure or method is the object's own name for it
 // under the child's id. A structure becomes one of the object's own, with
-// an id after the ones before it.
-func (o *object) importChildren(decls []objDecl, files [][]byte) ([]objfile.File, error) {
+// an id after the ones before it. A declaration the used set drops has no
+// file: its child's interface is entered as the child compiled it.
+func (o *object) importChildren(decls []objDecl, files [][]byte, children []*built) ([]objfile.File, error) {
 	out := make([]objfile.File, len(decls))
 	for id, d := range decls {
 		invalid := &Error{Msg: string(errtext.InvalidObjectImage(jsstr.Base(d.spec, ""))), Pos: d.pos}
+		if d.dropped {
+			if err := o.importEntries(id, children[id].iface, 0, invalid); err != nil {
+				return nil, err
+			}
+			continue
+		}
 		f, err := objfile.Parse(files[id])
 		if unknown, ok := errors.AsType[*objfile.UnknownKindError](err); ok {
 			return nil, &Error{Msg: string(errtext.UnknownInterfaceType(unknown.Kind, jsstr.Base(d.spec, ""))), Pos: d.pos}
@@ -340,41 +367,49 @@ func (o *object) importChildren(decls []objDecl, files [][]byte) ([]objfile.File
 		if err != nil {
 			return nil, invalid
 		}
-		method := tables.Subs * 2
-		for _, e := range f.Interface {
-			switch e.Kind {
-			case objfile.ConInt, objfile.ConFloat:
-				typ := spin2.TypeObjConInt
-				if e.Kind == objfile.ConFloat {
-					typ = spin2.TypeObjConFloat
-				}
-				o.main.Add(e.Name, id, symbol{Type: typ, Value: e.Value})
-			case objfile.ConStruct:
-				if len(o.structRecords) >= maxStructures {
-					return nil, o.atLineOne(errtext.StructImportLimit)
-				}
-				rec, ok := parseStructRecord(e.Record)
-				if !ok {
-					return nil, invalid
-				}
-				if err := o.structEnter(len(e.Record)); err != nil {
-					return nil, o.atEOF(err)
-				}
-				o.main.Add(e.Name, id, symbol{Type: spin2.TypeObjConStruct, Value: o.addStruct(rec)})
-			case objfile.Pub:
-				if e.Params > methodParamsLimit || e.Results > methodResultsLimit {
-					return nil, invalid
-				}
-				o.main.Add(e.Name, id, symbol{
-					Type:  spin2.TypeObjPub,
-					Value: uint32(e.Params)<<24 | uint32(e.Results)<<20 | uint32(method),
-				})
-				method++
-			}
+		if err := o.importEntries(id, f.Interface, tables.Subs*2, invalid); err != nil {
+			return nil, err
 		}
 		out[id] = f
 	}
 	return out, nil
+}
+
+// importEntries enters the interface entries of the child declared as id as
+// the object's own names, the PUB methods numbered from method on.
+func (o *object) importEntries(id int, entries []objfile.Entry, method int, invalid error) error {
+	for _, e := range entries {
+		switch e.Kind {
+		case objfile.ConInt, objfile.ConFloat:
+			typ := spin2.TypeObjConInt
+			if e.Kind == objfile.ConFloat {
+				typ = spin2.TypeObjConFloat
+			}
+			o.main.Add(e.Name, id, symbol{Type: typ, Value: e.Value})
+		case objfile.ConStruct:
+			if len(o.structRecords) >= maxStructures {
+				return o.atLineOne(errtext.StructImportLimit)
+			}
+			rec, ok := parseStructRecord(e.Record)
+			if !ok {
+				return invalid
+			}
+			if err := o.structEnter(len(e.Record)); err != nil {
+				return o.atEOF(err)
+			}
+			o.main.Add(e.Name, id, symbol{Type: spin2.TypeObjConStruct, Value: o.addStruct(rec)})
+		case objfile.Pub:
+			if e.Params > methodParamsLimit || e.Results > methodResultsLimit {
+				return invalid
+			}
+			o.main.Add(e.Name, id, symbol{
+				Type:  spin2.TypeObjPub,
+				Value: uint32(e.Params)<<24 | uint32(e.Results)<<20 | uint32(method),
+			})
+			method++
+		}
+	}
+	return nil
 }
 
 // atLineOne gives err the first line of the object's file, where PNut
@@ -399,6 +434,10 @@ func (o *object) linkChildren(children []objfile.File, sites [][]BrkSite, lines 
 	o.image.endLine()
 	at := make([]int, len(children))
 	for i, f := range children {
+		if f.Program == nil {
+			// The declaration is dropped: it has no instance to link.
+			continue
+		}
 		at[i] = o.image.offset()
 		if err := imageFull(at[i] + len(f.Program)); err != nil {
 			return o.atEOF(err)

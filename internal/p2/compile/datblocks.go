@@ -21,6 +21,7 @@ func (o *object) compileDat() error {
 		o.image.setOffset(at.imageOffset)
 		o.cur.reset(0)
 		o.rec.datBegin(pass)
+		o.regions.begin()
 		if err := o.datBlocks(d); err != nil {
 			return o.cur.at(err)
 		}
@@ -43,15 +44,17 @@ func (o *object) datBlocks(d *datAssembler) error {
 			}
 			if more {
 				o.rec.datStatement(c.cur.Pos, o.image.offset())
+				o.regions.statement()
 			}
 		}
 		for {
-			stop, err := o.datLine(d)
+			stop, err := o.datLineOrSkip(d)
 			if err != nil {
 				return err
 			}
 			if !stop && !d.inline {
 				o.rec.datLine(c.cur.Pos)
+				o.regions.line()
 			}
 			// A block that ends with a DITTO block still open is read on, so
 			// that the error lands on the next block's designator.
@@ -61,11 +64,21 @@ func (o *object) datBlocks(d *datAssembler) error {
 		}
 		if !d.inline {
 			o.rec.datBlockEnd()
+			o.regions.blockEnd()
 		}
 		if c.peek() != spin2.TypeBlock {
 			return nil
 		}
 	}
+}
+
+// datLineOrSkip assembles one line, or reads past it when it is in a region
+// the used set removes. It reports that the lines of the block are done.
+func (o *object) datLineOrSkip(d *datAssembler) (bool, error) {
+	if skipped, err := o.skipsLine(d); err != nil || skipped {
+		return false, err
+	}
+	return o.datLine(d)
 }
 
 // isDatStorage reports whether a DAT line starts with a name an earlier

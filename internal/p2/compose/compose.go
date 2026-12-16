@@ -37,6 +37,10 @@ type Program struct {
 	// Debug is set for a DEBUG build: the debugger is put before the program,
 	// with the DEBUG records.
 	Debug *Debug
+	// HubUnchecked leaves out the check that the program fits the hub, for a
+	// program that is composed only to be measured. The image of one that does
+	// not fit is not to be downloaded.
+	HubUnchecked bool
 }
 
 // Debug is what a DEBUG build is given besides the program.
@@ -145,7 +149,7 @@ func application(rt *ext.Runtime, p Program) ([]byte, error) {
 		}
 		return withInterpreter(rt.Interpreter, p)
 	case p.Debug != nil:
-		if over := len(p.Object) + debugReserve - hubLimit; over > 0 {
+		if over := len(p.Object) + debugReserve - hubLimit; over > 0 && !p.HubUnchecked {
 			return nil, errtext.HubExceeded(over)
 		}
 		return append([]byte(nil), p.Object...), nil
@@ -215,7 +219,7 @@ func withInterpreter(interp []byte, p Program) ([]byte, error) {
 	if codeEnd+varSize+stackBytes+reserve > objectLimit {
 		return nil, errtext.ObjectTooLargeInterpreter
 	}
-	if over := codeEnd + varSize + stackBytes + reserve - hubLimit; over > 0 {
+	if over := codeEnd + varSize + stackBytes + reserve - hubLimit; over > 0 && !p.HubUnchecked {
 		return nil, errtext.HubExceeded(over)
 	}
 
@@ -296,7 +300,7 @@ func withDebugger(debugger, app []byte, p Program) ([]byte, error) {
 // before it, when the clock needs setting, the clock setter with its
 // parameters set.
 func withClockSetter(setter []byte, p Program) ([]byte, error) {
-	if len(p.Object) > hubLimit {
+	if len(p.Object) > hubLimit && !p.HubUnchecked {
 		return nil, errtext.HubExceeded(len(p.Object) - hubLimit)
 	}
 	if p.Clock.Mode == 0 || !p.ClockSetter {
