@@ -1,0 +1,16 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long counter
+
+PRI deadReport()
+  debug("dead ", udec(counter))
+
+PUB main()
+  counter++
+  debug("live ", udec(counter))
+  repeat
+
+PRI deadAgain()
+  debug("dead again")

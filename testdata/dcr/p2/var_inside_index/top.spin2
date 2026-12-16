@@ -1,0 +1,12 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long table[4]
+
+VAR
+  long spare
+
+PUB main()
+  table[3] := 1
+  repeat

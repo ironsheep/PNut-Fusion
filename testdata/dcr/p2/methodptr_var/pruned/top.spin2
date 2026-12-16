@@ -1,0 +1,16 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long handler, hits
+
+PUB main() | x
+  handler := @tick
+  handler()
+  x := handler():1
+  repeat
+
+PRI tick() : r
+  hits++
+  r := hits
+

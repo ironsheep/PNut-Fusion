@@ -1,0 +1,6 @@
+DAT
+        org 0
+entry   drvh #56
+        jmp #$
+
+spare   long 5

@@ -56,6 +56,9 @@ type varRef struct {
 	line     int
 	override bool
 	launch   bool
+	// block is the number of bytes the @ of a fill or move reaches from the
+	// address, when its count is constant; 0 for any other address.
+	block int64
 }
 
 // variable reads the variable tok starts, and reports false when tok starts
@@ -273,6 +276,14 @@ func (p *methodPass) record(op byte, v varRef, base symbols.Entry, isBase bool) 
 		}
 	case v.kind != varVar && v.kind != varDat:
 		return
+	case op == opAddress && v.block > 0 && v.index == noIndex && !v.override:
+		a.kind, a.start, a.length = accessBase, a.base, v.block
+		if label {
+			rec.labelAccess(a)
+		} else {
+			rec.varAccess(a)
+		}
+		return
 	case op == opAddress:
 		a.kind = accessAddress
 	default:
@@ -322,6 +333,12 @@ func (p *methodPass) baseOf(v varRef) (symbols.Entry, bool) {
 // expression resolves. A DAT label is a constant of a constant expression,
 // its offset, but the method reads the value at the label.
 func (p *methodPass) constantIndex(mark int) (int64, bool) {
+	return p.constantUntil(mark, symbols.LeftB, symbols.RightB)
+}
+
+// constantUntil is constantIndex for an expression that ends at the closer,
+// of a pair of brackets with the opener, that closes the one before it.
+func (p *methodPass) constantUntil(mark int, opener, closer symbols.Type) (int64, bool) {
 	toks := p.f.Tokens
 	end, depth := mark, 0
 	for ; end < len(toks); end++ {
@@ -329,9 +346,9 @@ func (p *methodPass) constantIndex(mark int) (int64, bool) {
 		if t.EOF || t.Type == symbols.End || t.Type == symbols.At || t.Type == symbols.AtAt {
 			return 0, false
 		}
-		if t.Type == symbols.LeftB {
+		if t.Type == opener {
 			depth++
-		} else if t.Type == symbols.RightB {
+		} else if t.Type == closer {
 			if depth == 0 {
 				break
 			}

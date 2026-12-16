@@ -1,0 +1,12 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long counter
+
+
+PUB main()
+  counter++
+  debug("live ", udec(counter))
+  repeat
+

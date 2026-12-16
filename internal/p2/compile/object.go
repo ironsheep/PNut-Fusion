@@ -16,6 +16,12 @@ type object struct {
 	s   *Session
 	cur *cursor
 
+	// blockReach, while the parameters of a fill, move, swap or compare of
+	// bytes, words or longs compile, is the length in bytes each @name
+	// parameter reaches from the name, by the token index of the name, when the
+	// count is constant.
+	blockReach map[int]int64
+
 	// The object's names. main holds what the whole object sees: its
 	// constants, structures, variables, DAT labels, methods and objects,
 	// and its child objects' constants and methods. local holds the

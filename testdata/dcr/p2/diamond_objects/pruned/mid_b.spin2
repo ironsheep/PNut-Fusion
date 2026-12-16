@@ -1,0 +1,5 @@
+OBJ
+  s : "shared"
+
+PUB get() : r
+  r := s.second()

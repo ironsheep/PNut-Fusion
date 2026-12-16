@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  {Spin2_Keep}
+  kid : "kid"
+
+VAR
+  long x
+
+PUB main()
+  x := kid.go()
+  repeat

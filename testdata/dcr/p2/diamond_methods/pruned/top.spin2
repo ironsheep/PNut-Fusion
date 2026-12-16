@@ -1,0 +1,19 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long total
+
+PUB main()
+  total := left() + right()
+  repeat
+
+PRI left() : r
+  r := base(1)
+
+PRI right() : r
+  r := base(2)
+
+PRI base(n) : r
+  r := n * 3
+

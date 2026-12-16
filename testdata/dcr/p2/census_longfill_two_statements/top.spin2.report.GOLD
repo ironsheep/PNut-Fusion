@@ -1,0 +1,8 @@
+exit 0
+Removed unused code: 1 variable
+Hub bytes freed: 0 program, 4 variables
+Kept VAR statement at top.spin2:7 out of caution: address taken at top.spin2:14
+Kept VAR statement at top.spin2:7 out of caution: constant length crosses at top.spin2:14
+Kept variable SECOND at top.spin2:8 out of caution: address taken at top.spin2:14
+Kept variable SECOND at top.spin2:8 out of caution: constant length crosses at top.spin2:14
+Removed variable SPARE at top.spin2:11

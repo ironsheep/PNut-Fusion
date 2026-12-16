@@ -1,0 +1,10 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  {Spin2_Keep}
+  kid : "kid"
+  gone : "kid"
+
+PUB main()
+  repeat

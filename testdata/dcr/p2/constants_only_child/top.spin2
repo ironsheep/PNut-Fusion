@@ -1,0 +1,12 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  k : "consts"
+
+VAR
+  long buf[k.SIZE]
+
+PUB main()
+  buf[k.LAST] := k.LIMIT
+  repeat

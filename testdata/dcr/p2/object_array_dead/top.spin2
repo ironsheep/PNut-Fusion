@@ -1,0 +1,10 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  kids[4] : "kid"
+  live    : "live"
+
+PUB main()
+  live.go()
+  repeat

@@ -294,6 +294,9 @@ func (o *object) compileFlex(f symbols.Flexcode) error {
 	}
 	if o.rec != nil {
 		o.rec.launch(launchEntry(c.toks, c.mark(), f))
+		outer := o.blockReach
+		o.blockReach = o.blockReaches(f)
+		defer func() { o.blockReach = outer }()
 	}
 	if params := int(info.Params); params > 0 {
 		if info.PinField {
@@ -312,6 +315,69 @@ func (o *object) compileFlex(f symbols.Flexcode) error {
 	}
 	o.emit(info.ByteCode)
 	return nil
+}
+
+// blockUnit is the size in bytes of what a fill, move, swap or compare of
+// bytes, words or longs counts, and whether its second parameter is an address
+// too; zero for any other built-in method.
+func blockUnit(f symbols.Flexcode) (size int64, second bool) {
+	switch f {
+	case symbols.FcBytefill:
+		return 1, false
+	case symbols.FcWordfill:
+		return 2, false
+	case symbols.FcLongfill:
+		return 4, false
+	case symbols.FcBytemove, symbols.FcByteswap, symbols.FcBytecomp:
+		return 1, true
+	case symbols.FcWordmove, symbols.FcWordswap, symbols.FcWordcomp:
+		return 2, true
+	case symbols.FcLongmove, symbols.FcLongswap, symbols.FcLongcomp:
+		return 4, true
+	}
+	return 0, false
+}
+
+// blockReaches reads the parameters of the call of f that follow, without
+// compiling them, when the compile records: for each address parameter that is
+// @name alone, with a count that folds to a constant, the bytes the call
+// reaches from the name, by the name's token index. The cursor is left where it
+// was.
+func (o *object) blockReaches(f symbols.Flexcode) map[int]int64 {
+	size, second := blockUnit(f)
+	if size == 0 {
+		return nil
+	}
+	c := o.cur
+	mark, cur, math, at := c.mark(), c.cur, o.math, o.image.offset()
+	defer func() {
+		c.reset(mark)
+		c.cur, o.math = cur, math
+		o.image.setOffset(at)
+	}()
+	var names []int
+	for p := 0; p < 2; p++ {
+		n := c.mark()
+		whole := n+1 < len(c.toks) && c.toks[n].Type == spin2.TypeAt && c.toks[n+1].Type == spin2.TypeUndefined
+		if o.skipExpression() != nil {
+			return nil
+		}
+		if whole && c.mark() == n+2 && (p == 0 || second) {
+			names = append(names, n+1)
+		}
+		if !c.accept(spin2.TypeComma) {
+			return nil
+		}
+	}
+	count, ok, err := o.skipExpressionCheckCon()
+	if err != nil || !ok || int32(count) <= 0 {
+		return nil
+	}
+	reach := make(map[int]int64, len(names))
+	for _, n := range names {
+		reach[n] = int64(int32(count)) * size
+	}
+	return reach
 }
 
 // launchEntry is the token index of the label whose @ is the cog launch's

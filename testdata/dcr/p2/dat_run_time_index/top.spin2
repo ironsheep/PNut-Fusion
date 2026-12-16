@@ -1,0 +1,16 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long x
+
+PUB main() | i
+  i := getct() & 3
+  x := byte[@table][i]
+  repeat
+
+DAT
+table   byte 1, 2, 3, 4
+
+DAT
+unused  byte 9, 9, 9, 9

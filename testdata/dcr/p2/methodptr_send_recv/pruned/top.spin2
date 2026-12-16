@@ -1,0 +1,19 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long last
+
+PUB main() | c
+  SEND := @putc
+  RECV := @getc
+  SEND("a")
+  c := RECV()
+  repeat
+
+PRI putc(ch)
+  last := ch
+
+PRI getc() : r
+  r := last
+

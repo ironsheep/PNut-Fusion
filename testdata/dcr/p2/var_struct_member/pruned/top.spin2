@@ -1,0 +1,12 @@
+{Spin2_v45}
+CON
+  _clkfreq = 200_000_000
+  STRUCT point(long x, long y)
+
+VAR
+  point pt
+
+PUB main()
+  pt.x := 1
+  pt.y := pt.x + 1
+  repeat

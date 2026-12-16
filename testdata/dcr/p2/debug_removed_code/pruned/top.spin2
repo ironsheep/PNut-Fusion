@@ -1,0 +1,11 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long shown
+
+PUB main()
+  debug("start")
+  shown++
+  repeat
+

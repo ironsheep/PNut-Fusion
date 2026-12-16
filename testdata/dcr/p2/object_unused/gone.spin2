@@ -1,0 +1,8 @@
+VAR
+  long state[16]
+
+PUB start()
+  state[0] := 1
+
+DAT
+table  long 1, 2, 3, 4

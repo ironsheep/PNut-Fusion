@@ -1,0 +1,6 @@
+exit 0
+Removed unused code: 3 methods
+Hub bytes freed: 28 program, 0 variables
+Removed method EXTRA at mid_a.spin2:7
+Removed method THIRD at shared.spin2:7
+Removed method FOURTH at shared.spin2:10

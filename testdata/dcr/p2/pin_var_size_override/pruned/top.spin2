@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long cell
+
+VAR
+  long after
+
+
+PUB main()
+  cell.byte[6] := 1
+  repeat

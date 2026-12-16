@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 2 methods
+Hub bytes freed: 12 program, 0 variables
+Removed method DEADREPORT at top.spin2:7
+Removed method DEADAGAIN at top.spin2:15

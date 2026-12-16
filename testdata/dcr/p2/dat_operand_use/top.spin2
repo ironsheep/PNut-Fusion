@@ -1,0 +1,22 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main()
+  coginit(COGEXEC_NEW, @entry, 0)
+  repeat
+
+DAT
+        org 0
+entry   mov temp, count
+        drvh temp
+        jmp #$
+
+temp    long 0
+
+DAT
+        org $100
+count   long 56
+
+DAT
+        org $100
+spare   long 57

@@ -1,0 +1,7 @@
+exit 0
+Removed unused code: 4 methods
+Hub bytes freed: 48 program, 0 variables
+Removed method FIRST at top.spin2:7
+Removed method SECOND at top.spin2:10
+Removed method THIRD at top.spin2:13
+Removed method SELFCALL at top.spin2:16

@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  kid : "kid"
+
+VAR
+  long callback
+
+PUB main()
+  callback := @kid.work
+  callback()
+  repeat

@@ -1,0 +1,14 @@
+{Spin2_v45}
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  shapes : "shapes"
+
+VAR
+  shapes.point pt
+
+PUB main()
+  pt.x := 3
+  pt.y := pt.x + 1
+  repeat

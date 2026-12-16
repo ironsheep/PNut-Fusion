@@ -171,6 +171,7 @@ func (p *methodPass) term(tok token.Token) *token.Error {
 			return p.fail(errtext.ExpectedMemoryAfterAt)
 		}
 		v.launch = p.o.Record.isLaunch(at) && v.kind == varDat && v.index == noIndex && !v.override && p.nextIs(symbols.Comma)
+		v.block = p.blockReach[at]
 		return p.compileVariable(opAddress, 0, v)
 	case symbols.Inc:
 		return p.preIncDec(0xA0)

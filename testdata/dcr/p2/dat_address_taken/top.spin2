@@ -1,0 +1,18 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long p
+
+PUB main()
+  p := @table
+  repeat
+
+DAT
+table   long 10, 20, 30
+
+DAT
+neighbour long 5, 6
+
+DAT
+unused  long 7

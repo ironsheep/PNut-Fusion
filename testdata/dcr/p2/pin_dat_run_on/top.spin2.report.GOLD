@@ -1,0 +1,6 @@
+exit 0
+Nothing removed.
+Kept DAT region at top.spin2:12 out of caution: code runs on at top.spin2:12
+Kept DAT region at top.spin2:12 out of caution: code runs on at top.spin2:16
+Kept DAT region at top.spin2:16 out of caution: code runs on at top.spin2:12
+Kept DAT region at top.spin2:16 out of caution: code runs on at top.spin2:16

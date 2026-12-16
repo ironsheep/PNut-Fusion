@@ -1,0 +1,16 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main()
+  coginit(HUBEXEC_NEW, @hubcode, 0)
+  repeat
+
+DAT
+        orgh
+hubcode drvh #56
+        jmp #hubcode
+
+DAT
+        orgh
+spare   drvl #57
+        jmp #spare

@@ -1,0 +1,11 @@
+PUB first() : r
+  r := 1
+
+PUB second() : r
+  r := 2
+
+PUB third() : r
+  r := 3
+
+PUB fourth() : r
+  r := 4

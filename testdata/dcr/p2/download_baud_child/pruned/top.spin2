@@ -1,0 +1,15 @@
+CON
+  DOWNLOAD_BAUD = 230400
+
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+
+VAR
+  long n
+
+PUB main()
+  n++
+  debug(udec(n))
+  repeat

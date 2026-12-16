@@ -1,0 +1,18 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long x
+
+PUB main()
+  x := tbl[2]
+  repeat
+
+DAT
+tbl     long 1, 2, 3, 4
+
+DAT
+spareA  byte "unused text", 0
+
+DAT
+spareB  word 100, 200, 300

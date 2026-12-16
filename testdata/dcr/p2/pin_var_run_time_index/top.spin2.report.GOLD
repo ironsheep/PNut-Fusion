@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 1 variable
+Hub bytes freed: 0 program, 4 variables
+Kept variable TAIL at top.spin2:5 out of caution: run-time index at top.spin2:12
+Removed variable ELSEWHERE at top.spin2:8

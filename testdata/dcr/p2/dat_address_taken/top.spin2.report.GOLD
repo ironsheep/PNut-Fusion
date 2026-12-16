@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 2 DAT regions
+Hub bytes freed: 12 program, 0 variables
+Removed DAT region at top.spin2:14
+Removed DAT region at top.spin2:17

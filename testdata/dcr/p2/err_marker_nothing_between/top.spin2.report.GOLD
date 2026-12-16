@@ -1,0 +1,2 @@
+exit 1
+top.spin2:6:error:keep begin and end markers have nothing to keep between them

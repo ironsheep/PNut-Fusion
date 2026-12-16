@@ -1,0 +1,6 @@
+{Spin2_v45}
+CON
+  STRUCT point(long x, long y)
+
+PUB area(p) : r
+  r := long[p][0] * long[p][1]

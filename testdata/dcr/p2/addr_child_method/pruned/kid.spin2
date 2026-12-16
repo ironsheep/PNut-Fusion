@@ -1,0 +1,6 @@
+VAR
+  long done
+
+PUB work()
+  done++
+

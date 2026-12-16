@@ -1,0 +1,10 @@
+exit 0
+Nothing removed.
+Kept VAR statement at top.spin2:7 out of caution: constant index past the variable at top.spin2:14
+Kept VAR statement at top.spin2:7 out of caution: constant length crosses at top.spin2:14
+Kept variable AFTER at top.spin2:8 out of caution: constant index past the variable at top.spin2:14
+Kept variable AFTER at top.spin2:8 out of caution: constant length crosses at top.spin2:14
+Kept VAR statement at top.spin2:10 out of caution: constant index past the variable at top.spin2:14
+Kept VAR statement at top.spin2:10 out of caution: constant length crosses at top.spin2:14
+Kept variable ELSEWHERE at top.spin2:11 out of caution: constant index past the variable at top.spin2:14
+Kept variable ELSEWHERE at top.spin2:11 out of caution: constant length crosses at top.spin2:14

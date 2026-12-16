@@ -46,13 +46,14 @@ const (
 	EepromSize      Term = "eeprom-size"      // -M N: the eeprom size; takes a decimal value
 	Define          Term = "define"           // -D NAME: a define; takes a value
 	Include         Term = "include"          // -I DIR: an include folder; takes a folder relative to the working folder
+	Debug           Term = "debug"            // -d of the P2 compiler: DEBUG statements compiled in; no OpenSpin option stands for it
 )
 
 // valued reports, for every known term, whether it takes a value.
 var valued = map[Term]bool{
 	Quiet: false, Unused: false, Listing: false, Doc: false, Tree: false, Files: false,
 	Symbols: false, DatOnly: false, Eeprom: false, Binary: false, NoPreprocessor: false,
-	AltPreprocessor: false, EepromSize: true, Define: true, Include: true,
+	AltPreprocessor: false, EepromSize: true, Define: true, Include: true, Debug: false,
 }
 
 // Option is one neutral option of a run: a term, and its value if the term

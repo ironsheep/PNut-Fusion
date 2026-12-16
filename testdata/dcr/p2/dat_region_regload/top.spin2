@@ -1,0 +1,16 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main()
+  regload(@routine)
+  repeat
+
+DAT
+        org 0
+routine drvh #56
+        ret
+
+DAT
+        org 0
+spare   drvl #57
+        ret

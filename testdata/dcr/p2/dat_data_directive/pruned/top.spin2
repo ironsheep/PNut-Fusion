@@ -1,0 +1,16 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long p
+
+PUB main()
+  p := long[@pointers][0]
+  repeat
+
+DAT
+pointers long @first
+
+DAT
+first   long 1
+

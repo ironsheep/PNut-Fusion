@@ -1,0 +1,18 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main()
+  repeat
+
+PRI first(n)
+  second(n)
+
+PRI second(n)
+  third(n)
+
+PRI third(n)
+  first(n)
+
+PRI selfCall(n)
+  if n > 0
+    selfCall(n - 1)

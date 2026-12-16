@@ -1,0 +1,8 @@
+OBJ
+  s : "shared"
+
+PUB get() : r
+  r := s.first()
+
+PUB extra() : r
+  r := s.third()

@@ -1,0 +1,5 @@
+VAR
+  long count[8]
+
+PUB go()
+  count[0]++

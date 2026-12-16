@@ -1,0 +1,426 @@
+# The dead-code removal cases for P2: one folder each, with its sources, its
+# pruned tree (pruned/) and its golds. The case lines and the run are written by
+# hand; the pruned/ lines are written by the update of the reference run
+# (make regress-dcr-ref DCR_FLAGS=-update-golds).
+
+case addr_child_method
+	file kid.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case addr_dead_method
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case addr_live_method
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case census_constant_crossing
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case census_dat_run_time_index
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case census_inside
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case census_longfill_two_statements
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case census_run_time_site
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case cogspin_child_method
+	file kid.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case cogspin_target
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case constants_only_child
+	file consts.spin2
+	file top.spin2
+	file pruned/consts.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case cycle_dead
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case cycle_live
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_address_taken
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_by_name
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_cog_launch
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_data_directive
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_hub_address
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_operand_use
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_region_data_only
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_region_hub_exec
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_region_regexec
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_region_regload
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dat_run_time_index
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case debug_dat_region
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused debug
+
+case debug_ignored_label_without_d
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case debug_ignored_without_d
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case debug_kept_code
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused debug
+
+case debug_kept_code_without_d
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case debug_removed_code
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused debug
+
+case debug_removed_code_without_d
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case diamond_methods
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case diamond_objects
+	file mid_a.spin2
+	file mid_b.spin2
+	file shared.spin2
+	file top.spin2
+	file pruned/mid_a.spin2
+	file pruned/mid_b.spin2
+	file pruned/shared.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dollar_guard_local_array
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dollar_guard_var
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case dollar_in_dat
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case download_baud_child
+	file quiet.spin2
+	file top.spin2
+	file pruned/quiet.spin2
+	file pruned/top.spin2
+	run top.spin2 unused debug
+
+case err_marker_at_end_of_file
+	file top.spin2
+	run top.spin2 unused
+
+case err_marker_begin_inside_pair
+	file top.spin2
+	run top.spin2 unused
+
+case err_marker_begin_without_end
+	file top.spin2
+	run top.spin2 unused
+
+case err_marker_doc_form_nothing_to_keep
+	file top.spin2
+	run top.spin2 unused
+
+case err_marker_end_without_begin
+	file top.spin2
+	run top.spin2 unused
+
+case err_marker_nothing_between
+	file top.spin2
+	run top.spin2 unused
+
+case err_marker_nothing_to_keep
+	file top.spin2
+	run top.spin2 unused
+
+case fill_within_statement
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case float_const_dropped_child
+	file mathk.spin2
+	file top.spin2
+	file pruned/mathk.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_dat_label
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_dat_range
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_method_below_line
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_method_brace_capitals
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_method_pub_line
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_obj_line
+	file kid.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_obj_line_uncalled
+	file kid.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_var_line
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case keep_var_range
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case key_used_twice
+	file kid.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case marker_ifdef_out
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case methodptr_send_recv
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case methodptr_var
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case nothing_removed
+	file kid.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case nothing_removed_pasm_only
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case object_array
+	file kid.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case object_array_dead
+	file kid.spin2
+	file live.spin2
+	file top.spin2
+	file pruned/kid.spin2
+	file pruned/live.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case object_unused
+	file gone.spin2
+	file top.spin2
+	file pruned/gone.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case over_hub_limit
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_dat_constant_crossing
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_dat_run_on
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_move_over_statements
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_var_address
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_var_base_index
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_var_constant_index_past
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_var_field_address
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_var_run_time_index
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case pin_var_size_override
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case struct_from_dropped_child
+	file shapes.spin2
+	file top.spin2
+	file pruned/shapes.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case taskspin_target
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case var_by_name
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case var_inside_index
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case var_struct_member
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused

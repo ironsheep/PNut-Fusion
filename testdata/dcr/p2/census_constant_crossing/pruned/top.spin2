@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long first[4]
+
+VAR
+  long second[4]
+
+
+PUB main()
+  long[@first][5] := 0
+  repeat

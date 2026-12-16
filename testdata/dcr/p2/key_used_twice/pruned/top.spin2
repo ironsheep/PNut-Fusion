@@ -1,0 +1,11 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  left  : "kid"
+  right : "kid"
+
+PUB main()
+  left.start()
+  right.stop()
+  repeat

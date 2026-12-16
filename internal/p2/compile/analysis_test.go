@@ -263,6 +263,10 @@ PUB main()
   bitconst()
   bitrun(1)
   beyond()
+  fillwithin()
+  fillpast()
+  fillrun(1)
+  moveover()
 PRI byname()
   a := 1
 PRI address() : x
@@ -309,6 +313,14 @@ PRI bitrun(i) : x
   x := a.[i]
 PRI beyond()
   pt2[1].y := 1
+PRI fillwithin()
+  longfill(@b, 0, 4)
+PRI fillpast()
+  longfill(@b, 0, 5)
+PRI fillrun(n)
+  longfill(@b, 0, n)
+PRI moveover()
+  longmove(@b, @c, 5)
 `
 
 // lineOf is the line of text's first line holding s, from 1.
@@ -360,6 +372,11 @@ func TestAnalysisVariablePaths(t *testing.T) {
 		{method: "BITCONST", uses: "A"},
 		{method: "BITRUN", uses: "A", pins: []pin{{"A", dce.RunTimeIndex, dce.RunTime}}},
 		{method: "BEYOND", uses: "PT2", pins: []pin{{"PT2", dce.ConstantIndex, dce.RunTime}}},
+		{method: "FILLWITHIN", uses: "B", pins: []pin{{"B", dce.AddressTaken, dce.Inside}}},
+		{method: "FILLPAST", uses: "B", pins: []pin{{"B", dce.AddressTaken, dce.Crossing}}, joins: [][2]int{{0, 1}}},
+		{method: "FILLRUN", uses: "B", pins: []pin{{"B", dce.AddressTaken, dce.RunTime}}},
+		{method: "MOVEOVER", uses: "B", pins: []pin{{"B", dce.AddressTaken, dce.Crossing}, {"C", dce.AddressTaken, dce.Crossing}},
+			joins: [][2]int{{0, 1}, {1, 2}}},
 	} {
 		t.Run(c.method, func(t *testing.T) {
 			if !g.hasEdge(dce.VariableUse, c.method, c.uses, "") {
@@ -828,12 +845,14 @@ DAT
 pt      point
         long    0, 0
 `, edges: []string{edgeOf(dce.LabelUse, "MAIN", "R0")}},
-	{name: "DEBUG", src: datDebug, edges: datDebugEdges},
+	{name: "DEBUG", src: datDebug, edges: []string{
+		edgeOf(dce.CogLaunch, "MAIN", "R1"), edgeOf(dce.OperandUse, "R1", "R1"),
+	}},
 	{name: "DEBUG built", src: datDebug, debug: true, edges: datDebugEdges},
 }
 
-// datDebug names a label in a method's DEBUG and in a DAT DEBUG, which a
-// build without DEBUG compiles to nothing.
+// datDebug names a label in a method's DEBUG and in a DAT DEBUG. A build
+// without DEBUG compiles the method's to nothing, so that names no label.
 const datDebug = `PUB main()
   debug(udec(tbl))
   coginit(COGEXEC_NEW, @entry, 0)
@@ -857,8 +876,8 @@ var datDebugEdges = []string{
 // base, a structure path, a cog launch's @entry, #label and REG[label];
 // PASM2 by a cog address, a hub address a branch goes to, any other hub
 // address, and COGINIT's; data directives by @label and by name; an inline
-// block's PASM2 is its method's; and a DEBUG names what it lists, compiled or
-// not.
+// block's PASM2 is its method's; and a DEBUG names what it lists when the build
+// compiles it.
 func TestAnalysisDatPaths(t *testing.T) {
 	for _, c := range datPathCases {
 		t.Run(c.name, func(t *testing.T) {

@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long first, second, third
+
+VAR
+  long elsewhere
+
+PUB main() | p
+  p := @first
+  long[p] := 1
+  repeat

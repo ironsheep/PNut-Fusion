@@ -1,0 +1,15 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main()
+  bytefill(@first, 0, 12)
+  repeat
+
+DAT
+first   long 1, 2
+
+DAT
+second  long 3, 4
+
+DAT
+spare   long 5, 6

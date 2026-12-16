@@ -1,0 +1,12 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  kid : "kid"
+
+VAR
+  long stack[64]
+
+PUB main()
+  cogspin(NEWCOG, kid.run(), @stack)
+  repeat

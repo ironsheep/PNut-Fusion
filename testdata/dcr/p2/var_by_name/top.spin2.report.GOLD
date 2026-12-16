@@ -1,0 +1,6 @@
+exit 0
+Removed unused code: 3 variables
+Hub bytes freed: 0 program, 8 variables
+Removed variable EXTRA at top.spin2:5
+Removed variable SPARE at top.spin2:5
+Removed variable FLAGS at top.spin2:6

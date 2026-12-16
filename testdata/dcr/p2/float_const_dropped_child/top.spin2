@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  math : "mathk"
+
+VAR
+  long angle
+
+PUB main()
+  angle := math.TWO_PI
+  angle := angle +. math.THIRD
+  repeat

@@ -1,6 +1,7 @@
 package regress
 
 import (
+	"bytes"
 	"cmp"
 	"errors"
 	"flag"
@@ -17,6 +18,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	dceprune "github.com/ironsheep/PNut-Fusion/internal/dce/prune"
+	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	"github.com/ironsheep/PNut-Fusion/internal/tools/dcrprune/prunetree"
 )
 
@@ -620,11 +622,12 @@ func TestDCRReferenceLegs(t *testing.T) {
 	requireP1ReferenceLevel(t, p1Ref, filepath.Join(p1CorpusRoot(t), "REFERENCE"))
 
 	ours := InProcess{Bare: true}
-	var p2, p1 dcrTotals
-	var p2Time, p1Time atomic.Int64
+	var p2, p1, p2Cases dcrTotals
+	var p2Time, p1Time, p2CasesTime atomic.Int64
 	t.Cleanup(func() {
 		fmt.Print(p2.report(TargetP2.Name, time.Duration(p2Time.Load())))
 		fmt.Print(p1.report(TargetP1.Name, time.Duration(p1Time.Load())))
+		fmt.Print(p2Cases.report(TargetP2.Name+" DCR cases", time.Duration(p2CasesTime.Load())))
 	})
 	t.Run("legs", func(t *testing.T) {
 		t.Run("P2", func(t *testing.T) {
@@ -639,12 +642,110 @@ func TestDCRReferenceLegs(t *testing.T) {
 			c := committedDCR(dcrP1, ours, p1Ref)
 			forP1Programs(t, func(t *testing.T, p legAProgram) { settleDCR(t, c, p, &p1) })
 		})
+		t.Run("DCR-P2", func(t *testing.T) {
+			start := time.Now()
+			t.Cleanup(func() { p2CasesTime.Store(int64(time.Since(start))) })
+			legsOfDCRCases(t, dcrP2Area, ours, p2Ref, &p2Cases)
+		})
 	})
 	if strings.Contains(flagValue("test.run"), "/") {
 		t.Log("the census is not compared: a subtest is selected, so not every program ran")
 		return
 	}
-	checkCensus(t, censusPath, slices.Concat(p2.runTime, p1.runTime), *updateCensus)
+	checkCensus(t, censusPath, slices.Concat(p2.runTime, p1.runTime, p2Cases.runTime), *updateCensus)
+}
+
+// legsOfDCRCases writes the cases' golds first when the update flag is set, then
+// holds every case that makes an image to the reference's judgement: Leg B and Leg
+// C on its pruned tree, and the image gold it holds, which the reference must make
+// again from the committed pruned tree. A case whose -u build fails has no image
+// and no tree, so the legs have nothing to judge in it.
+func legsOfDCRCases(t *testing.T, area dcrArea, ours, ref Runner, totals *dcrTotals) {
+	t.Helper()
+	if *updateGolds {
+		updateDCRArea(t, area, ours, ref)
+		if t.Failed() {
+			return
+		}
+	}
+	cases, err := area.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := committedDCR(area.chip, ours, ref)
+	c.minimal = func(name string) bool { return strings.HasPrefix(name, area.target.Name+"/DCR/") }
+	for _, k := range cases {
+		if len(k.pruned()) == 0 {
+			continue
+		}
+		t.Run(k.Name, func(t *testing.T) {
+			t.Parallel()
+			settleDCR(t, c, k.stage(t), totals)
+			for _, problem := range k.regoldProblems(t, ref) {
+				t.Errorf("%s: %s", k.name(), problem)
+			}
+		})
+	}
+}
+
+// updateDCRArea writes the golds and pruned trees of every case of the area, then
+// its manifest, from the manifest as it is written by hand.
+func updateDCRArea(t *testing.T, area dcrArea, ours, ref Runner) {
+	t.Helper()
+	m, err := p1corpus.ReadFile(filepath.Join(area.dir, p1corpus.ManifestName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases, err := area.cases(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range cases {
+		updateDCRCase(t, c, ours, ref, prunetree.Prune)
+	}
+	if err := writeDCRManifest(area, m); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("wrote the golds, the pruned trees and the manifest of %d cases in %s", len(cases), area.dir)
+}
+
+// regoldProblems say whether the reference makes the case's image gold again from
+// its committed pruned tree.
+func (c dcrCase) regoldProblems(t testing.TB, ref Runner) []string {
+	t.Helper()
+	dir := t.TempDir()
+	for _, rel := range c.pruned() {
+		data, err := os.ReadFile(c.path(dcrPrunedDir + "/" + rel))
+		if err != nil {
+			return []string{fmt.Sprintf("the committed pruned file %s is not read: %v", rel, err)}
+		}
+		name := filepath.Join(dir, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(name), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(name, data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	gold, err := os.ReadFile(c.imageGold())
+	if err != nil {
+		return []string{fmt.Sprintf("the image gold is not read: %v", err)}
+	}
+	defines, options := c.options()
+	var args []string
+	for _, sym := range defines {
+		args = append(args, "-D", sym)
+	}
+	out := filepath.Join(t.TempDir(), "reference.img")
+	r := compileWith(ref, dir, c.area.chip.args(slices.Concat(args, options), out, c.run.Top), out)
+	switch {
+	case !r.ok():
+		return []string{fmt.Sprintf("the reference refuses the committed pruned tree (exit %d)\n%s", r.result.ExitCode, resultText(r.result))}
+	case !bytes.Equal(r.image, gold):
+		return []string{fmt.Sprintf("the reference makes %d bytes of the committed pruned tree and %s holds %d, and they differ at %s",
+			len(r.image), filepath.Base(c.imageGold()), len(gold), firstDifference(r.image, gold))}
+	}
+	return nil
 }
 
 // flagValue is the value of the test binary's flag name, or "".

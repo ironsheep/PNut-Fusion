@@ -11,12 +11,21 @@ P1/PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3/VGA
 P1/PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2/demo.spin quiet include=../lib	demo_music.spin:21	DAT region 1: address taken (run-time) x1, hub address (run-time) x124
 P1/PROGRAMS/MPU-9150_Driver_Spin/MPU-9150_Spin.spin quiet	FME.spin:485	DAT region 1: run-time index (run-time) x1
 P1/PROGRAMS/SDM_graphics_XOR/SDM_graphics_XOR_025.spin quiet	SDM_graphics_XOR_025.spin:999	DAT region 1: address taken (run-time) x1
-P1/PROGRAMS/Servos_and_Encoders_Calibration/"PropBOE MicroSD.spin" quiet	SD-MMC_FATEngine.spin:2170	DAT region 0: address taken (run-time) x11
-P1/PROGRAMS/Servos_and_Encoders_Calibration/"PropBOE Servos.spin" quiet	PropBOE Servos.spin:42	DAT region 0: address taken (run-time) x2, run-time index (run-time) x10
-P1/PROGRAMS/Servos_and_Encoders_Calibration/"Servos and Encoders Calibration.spin" quiet	PropBOE Servos.spin:42	DAT region 0: address taken (run-time) x2, run-time index (run-time) x10
+P1/PROGRAMS/Servos_and_Encoders_Calibration/"PropBOE MicroSD.spin" quiet	SD-MMC_FATEngine.spin:2170	DAT region 0: address taken (inside) x2, address taken (run-time) x9
+P1/PROGRAMS/Servos_and_Encoders_Calibration/"PropBOE Servos.spin" quiet	PropBOE Servos.spin:42	DAT region 0: address taken (inside) x1, address taken (run-time) x1, run-time index (run-time) x10
+P1/PROGRAMS/Servos_and_Encoders_Calibration/"Servos and Encoders Calibration.spin" quiet	PropBOE Servos.spin:42	DAT region 0: address taken (inside) x1, address taken (run-time) x1, run-time index (run-time) x10
 P1/PROGRAMS/Servos_and_Encoders_Calibration/"Servos and Encoders Calibration.spin" quiet	Servos and Encoders Calibration.spin:29	DAT region 0: address taken (run-time) x4
-P2/LARGE/HUB75/demo_hub75_7seg	isp_hub75_display.spin2:58	VAR statement 0: address taken (run-time) x1
+P2/DCR/census_dat_run_time_index	top.spin2:13	DAT region 0: address taken (run-time) x1
+P2/DCR/census_run_time_site	top.spin2:4	VAR statement 0: address taken (run-time) x1
+P2/DCR/dat_address_taken	top.spin2:11	DAT region 0: address taken (run-time) x1
+P2/DCR/dat_data_directive	top.spin2:14	DAT region 1: hub address (run-time) x1
+P2/DCR/dat_hub_address	top.spin2:8	DAT region 0: hub address (run-time) x1
+P2/DCR/dat_run_time_index	top.spin2:12	DAT region 0: address taken (run-time) x1
+P2/DCR/pin_var_address	top.spin2:4	VAR statement 0: address taken (run-time) x1
+P2/DCR/pin_var_base_index	top.spin2:4	VAR statement 0: address taken (run-time) x1
+P2/DCR/pin_var_field_address	top.spin2:4	VAR statement 0: address taken (run-time) x1
+P2/DCR/pin_var_run_time_index	top.spin2:4	VAR statement 0: run-time index (run-time) x1
 P2/LARGE/MultSrvo/demo_quadEncTimiPca_exerciser	isp_quadEncWBtn_sp.spin2:27	VAR statement 0: address taken (run-time) x1
-P2/LARGE/OctoSerial/demo_octoSystem	isp_octoport_serial.spin2:114	VAR statement 0: address taken (run-time) x12, run-time index (run-time) x50
+P2/LARGE/OctoSerial/demo_octoSystem	isp_octoport_serial.spin2:114	VAR statement 0: address taken (inside) x2, address taken (run-time) x10, run-time index (run-time) x50
 P2/LARGE/PnlLtMeas/isp_hub75_panel	isp_hub75_panel.spin2:27	VAR statement 0: address taken (run-time) x2
 P2/LARGE/iOTgw/demo_p2gw_email	isp_rpi_iot_gw.spin2:52	DAT region 1: address taken (run-time) x3

@@ -1,0 +1,9 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main()
+  repeat
+
+{Spin2_Keep}
+PRI gone() : r
+  r := 2

@@ -1,0 +1,5 @@
+VAR
+  long state
+
+PUB go() : r
+  r := state

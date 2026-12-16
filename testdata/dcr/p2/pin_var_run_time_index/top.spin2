@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long table[4], tail
+
+VAR
+  long elsewhere
+
+PUB main() | i
+  i := getct()
+  table[i] := 1
+  repeat

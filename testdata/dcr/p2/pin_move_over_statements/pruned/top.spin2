@@ -1,0 +1,15 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long source[2]
+
+VAR
+  long target[2]
+
+VAR
+  long spare
+
+PUB main()
+  longmove(@target, @source, 3)
+  repeat

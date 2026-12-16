@@ -1,0 +1,15 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long sum
+
+PUB main() | i, n
+  n := getct() & 3
+  repeat i from 0 to n
+    sum += long[@table][i]
+  repeat
+
+DAT
+table   long 1, 2, 3, 4
+

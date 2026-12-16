@@ -1,0 +1,15 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long x
+
+PUB main()
+  x := long[@marker]
+  repeat
+
+
+DAT
+        org 0
+        nop
+marker  long $ - 1

@@ -1,0 +1,9 @@
+VAR
+  long beats
+
+PUB run()
+  repeat
+    beats++
+
+PUB stop()
+  beats := 0

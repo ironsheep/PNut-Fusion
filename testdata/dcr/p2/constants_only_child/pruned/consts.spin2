@@ -1,0 +1,8 @@
+CON
+  SIZE  = 4
+  LAST  = SIZE - 1
+  LIMIT = 1000
+  UNUSED_CONSTANT = 7
+
+PUB neverCalled() : r
+  r := SIZE

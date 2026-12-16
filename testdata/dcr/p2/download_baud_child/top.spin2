@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  quiet : "quiet"
+
+VAR
+  long n
+
+PUB main()
+  n++
+  debug(udec(n))
+  repeat

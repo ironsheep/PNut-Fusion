@@ -387,9 +387,11 @@ func isVarSymbol(t spin2.ElementType) bool {
 	return t >= spin2.TypeVarByte && t <= spin2.TypeVarStructPtr
 }
 
-// variableNamed records a use of the variable name, which code named.
+// variableNamed records a use of the variable name, which code named. A name
+// read in a line that compiles to nothing, a DEBUG statement of a build without
+// DEBUG, is no use.
 func (r *recorder) variableNamed(name string, p token.Pos) {
-	if !r.recording() {
+	if !r.recording() || r.skipping {
 		return
 	}
 	if v := r.vars.byName(name); v >= 0 {
@@ -836,7 +838,8 @@ type labelRead struct {
 
 // nameRead notes that the name of the DAT label name was read, as the token
 // at index tok at p. A use of the label classes the read. A read in a line
-// that compiles to nothing names the label.
+// that compiles to nothing, a DEBUG statement of a build without DEBUG, is no
+// use.
 func (r *recorder) nameRead(name string, tok int, p token.Pos) {
 	from, ok := r.source()
 	if !ok || r.classed[tok] {
@@ -846,7 +849,6 @@ func (r *recorder) nameRead(name string, tok int, p token.Pos) {
 		return
 	}
 	if r.skipping {
-		r.label(name, tok, p, false, labelUse{kind: useNamed})
 		return
 	}
 	r.reads[tok] = labelRead{name: name, from: from, at: r.pos(p)}

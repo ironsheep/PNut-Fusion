@@ -1,0 +1,10 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long shown, onlyInDebug
+
+PUB main()
+  shown++
+  debug("count ", udec(onlyInDebug))
+  repeat

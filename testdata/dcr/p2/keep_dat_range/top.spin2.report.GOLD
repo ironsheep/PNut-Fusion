@@ -1,0 +1,6 @@
+exit 0
+Removed unused code: 1 DAT region
+Hub bytes freed: 4 program, 0 variables
+Kept DAT region at top.spin2:8 out of caution: keep marker at top.spin2:7
+Kept DAT region at top.spin2:11 out of caution: keep marker at top.spin2:7
+Removed DAT region at top.spin2:15

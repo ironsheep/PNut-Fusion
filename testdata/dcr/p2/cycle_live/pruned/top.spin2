@@ -1,0 +1,21 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long depth
+
+PUB main()
+  ping(3)
+  repeat
+
+PRI ping(n)
+  depth++
+  if n > 0
+    pong(n - 1)
+
+PRI pong(n)
+  depth++
+  if n > 0
+    ping(n - 1)
+
+

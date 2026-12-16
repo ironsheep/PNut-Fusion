@@ -1,0 +1,2 @@
+exit 0
+Removal not applied: $ is read outside DAT at top.spin2:4; removal would move what it reads, so the output is the default build

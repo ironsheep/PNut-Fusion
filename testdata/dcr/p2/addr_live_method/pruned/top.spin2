@@ -1,0 +1,14 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long callback, hits
+
+PUB main()
+  callback := @target
+  callback()
+  repeat
+
+PRI target()
+  hits++
+

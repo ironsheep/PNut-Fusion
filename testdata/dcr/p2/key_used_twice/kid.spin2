@@ -1,0 +1,11 @@
+VAR
+  long state
+
+PUB start()
+  state := 1
+
+PUB stop()
+  state := 0
+
+PUB spare()
+  state := 2

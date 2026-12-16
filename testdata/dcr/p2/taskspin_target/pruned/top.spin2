@@ -1,0 +1,20 @@
+{Spin2_v47}
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long stack[64]
+
+VAR
+  long ticks
+
+PUB main()
+  taskspin(NEWTASK, spinner(), @stack)
+  repeat
+    tasknext()
+
+PRI spinner()
+  repeat
+    ticks++
+    tasknext()
+

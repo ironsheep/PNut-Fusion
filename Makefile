@@ -2,7 +2,7 @@
 #
 #   make            build ./dist/pnuts for this machine
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
-#   make regress    builds dist/pnuts with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary, and the pruned-program leg over both corpora; prints each declared case
+#   make regress    builds dist/pnuts with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary, the pruned-program leg over both corpora, and the DCR cases (testdata/dcr); prints each declared case
 #   make regress-inproc the same suites with the compiler called from the test process, for development speed; builds nothing and certifies nothing
 #   make release-linux VERSION=x.y.z  builds the release's two Linux binaries, as release.yml builds them, from a clone of HEAD tagged v<VERSION> -> dist/release-linux/ with the sha256 lines of the tag message; HEAD must be committed
 #   make regress-release VERSION=x.y.z  the golden suites against both binaries of release-linux (the amd64 one under emulation on an arm64 host)
@@ -17,7 +17,7 @@
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make p1-openspin, p1-spinc, p1-openspin-gcov  build only that one tool; each P1 target below builds the one it uses
 #   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
-#   make regress-dcr-ref pnut-ts and the pinned OpenSpin judge dead-code removal: each is given the pruned tree of every corpus program (Leg B) and of each P1 PROGRAMS program with one more kept item deleted (Leg C), and the run-time exposure sites are held to testdata/dcr/CENSUS (DCR_FLAGS=-update-census writes it); needs pnut-ts and make p1-tools
+#   make regress-dcr-ref pnut-ts and the pinned OpenSpin judge dead-code removal: each is given the pruned tree of every corpus program (Leg B) and of each P1 PROGRAMS program and each DCR case with one more kept item deleted (Leg C), the DCR image golds are made again from the committed pruned trees, and the run-time exposure sites are held to testdata/dcr/CENSUS (DCR_FLAGS=-update-census writes it, -update-golds the DCR cases' golds, pruned trees and manifest); needs pnut-ts and make p1-tools
 #   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
 #   make p1-refcover the coverage build of OpenSpin over every run of the P1 corpus -> per-line report of OpenSpin's lines in dist/p1-refcover (needs make p1-tools)
 #   make p1-coverage-check every unexecuted or partial OpenSpin line in dist/p1-refcover must be reviewed in coverage/openspin-reviewed.json; exit codes as coverage-check
@@ -113,7 +113,7 @@ test:
 # binary it is. The harness tells it from a reference by its own -V, and holds
 # its -V to VERSION, the string stamped into it by the build above, which it is
 # given in the environment. REGRESS_RUN narrows the run, as go test -run.
-REGRESS_RUN ?= ^(TestP2|TestP2Include|TestP1|TestPrunedProgramsOfTheCorpus)$$
+REGRESS_RUN ?= ^(TestP2|TestP2Include|TestP1|TestPrunedProgramsOfTheCorpus|TestDCRCases)$$
 regress: build
 	PNUT_FUSION_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_P1_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_STAMPED_VERSION=$(VERSION) $(REGRESS) -run '$(REGRESS_RUN)'
 
@@ -170,13 +170,20 @@ regress-p1-ref: p1-openspin
 # references as judges: pnut-ts for P2, the pinned OpenSpin for P1, each held to
 # the level its corpus's REFERENCE names. A reference that is missing fails the
 # target; it is never skipped. DCR_PARALLEL bounds the reference processes at
-# once, DCR_FLAGS carries -update-census to the test.
+# once, DCR_FLAGS carries -update-census to the test, which writes the run-time
+# sites of testdata/dcr/CENSUS, and -update-golds, which writes the golds, the
+# pruned trees and the manifest of the DCR cases under testdata/dcr (the image
+# golds are the reference's compile of each pruned tree; the report golds are
+# PNut-Fusion's own). The two flags may be given together.
 DCR_PARALLEL ?= $(P1_PARALLEL)
 DCR_FLAGS ?=
+# DCR_RUN narrows the run as go test -run does; the census is compared only when
+# no subtest is chosen. The DCR cases alone: '^TestDCRReferenceLegs$$/^legs$$/^DCR-P2$$'.
+DCR_RUN ?= ^TestDCRReferenceLegs$$
 regress-dcr-ref: p1-openspin
 	@command -v '$(PNUT_TS)' >/dev/null || { echo "regress-dcr-ref: reference compiler $(PNUT_TS) is missing" >&2; exit 1; }
 	@[ -x '$(OPENSPIN)' ] || { echo "regress-dcr-ref: OpenSpin $(OPENSPIN) is missing; run make p1-tools" >&2; exit 1; }
-	PNUT_FUSION_DCR_REF=1 PNUT_FUSION_DCR_P2_COMPILER=$(PNUT_TS) PNUT_FUSION_DCR_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^TestDCRReferenceLegs$$' -timeout 60m -parallel $(DCR_PARALLEL) -args $(DCR_FLAGS)
+	PNUT_FUSION_DCR_REF=1 PNUT_FUSION_DCR_P2_COMPILER=$(PNUT_TS) PNUT_FUSION_DCR_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '$(DCR_RUN)' -timeout 60m -parallel $(DCR_PARALLEL) -args $(DCR_FLAGS)
 
 # The P1 corpus's default and unused compiles with Spin Tools' spinc, set against
 # OpenSpin's goldens: the disagreements are written whole to P1_SPINC_OUT and

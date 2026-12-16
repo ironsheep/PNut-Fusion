@@ -1,0 +1,16 @@
+CON
+  SIZE = 4
+  LAST = 3
+  LIMIT = 1000
+
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+
+VAR
+  long buf[SIZE]
+
+PUB main()
+  buf[LAST] := LIMIT
+  repeat

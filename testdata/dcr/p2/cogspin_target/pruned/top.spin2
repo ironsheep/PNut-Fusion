@@ -1,0 +1,17 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long stack[64]
+
+VAR
+  long ticks
+
+PUB main()
+  cogspin(NEWCOG, worker(), @stack)
+  repeat
+
+PRI worker()
+  repeat
+    ticks++
+

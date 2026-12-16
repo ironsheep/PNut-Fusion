@@ -1,0 +1,12 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long used, spare, extra
+  word flags
+  byte mode
+
+PUB main()
+  used := 1
+  mode := 2
+  repeat

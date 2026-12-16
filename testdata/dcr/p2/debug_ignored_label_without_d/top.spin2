@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  long shown
+
+PUB main()
+  shown++
+  debug("table ", udec(onlyInDebug[1]))
+  repeat
+
+DAT
+onlyInDebug long 1, 2, 3

@@ -264,6 +264,10 @@ PUB main | i, x
   x := long[@a][1]      ' base, constant index
   x := byte[@d]         ' base, no index
   x := long[@a][i]      ' base, run-time index
+  bytefill(@d, 0, 4)    ' fill within a statement
+  longfill(@a, 0, 3)    ' fill over three statements
+  longfill(@a, 0, i)    ' fill, run-time count
+  longmove(@p, @a, 1)   ' move within two statements
 `
 
 // Each variable is declared with the VAR statement that declares it, at its
@@ -310,6 +314,11 @@ func TestAnalysisVariableAccess(t *testing.T) {
 			[]string{"stmt 0+stmt 1: constant length crosses"}},
 		{"base, no index", []string{"MAIN -> D: address taken/inside"}, nil},
 		{"base, run-time index", []string{"MAIN -> A: address taken/run-time"}, nil},
+		{"fill within a statement", []string{"MAIN -> D: address taken/inside"}, nil},
+		{"fill over three statements", []string{"MAIN -> A: address taken/crossing"},
+			[]string{"stmt 0+stmt 1: constant length crosses", "stmt 1+stmt 2: constant length crosses"}},
+		{"fill, run-time count", []string{"MAIN -> A: address taken/run-time"}, nil},
+		{"move within two statements", []string{"MAIN -> A: address taken/inside", "MAIN -> P: address taken/inside"}, nil},
 	} {
 		equal(t, tc.marker+" pins", c.pinsAt(at(tc.marker)), tc.pins)
 		equal(t, tc.marker+" joins", c.joinsAt(at(tc.marker)), tc.joins)

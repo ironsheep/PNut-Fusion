@@ -1,0 +1,8 @@
+VAR
+  long count
+
+PUB go()
+  count++
+
+PUB spare()
+  count--

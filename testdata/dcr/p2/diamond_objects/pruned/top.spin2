@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  a : "mid_a"
+  b : "mid_b"
+
+VAR
+  long total
+
+PUB main()
+  total := a.get() + b.get()
+  repeat

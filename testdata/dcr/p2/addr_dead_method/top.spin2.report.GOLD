@@ -1,0 +1,7 @@
+exit 0
+Removed unused code: 2 methods, 2 variables
+Hub bytes freed: 20 program, 8 variables
+Removed variable CALLBACK at top.spin2:5
+Removed variable HITS at top.spin2:5
+Removed method DEADUSER at top.spin2:10
+Removed method TARGET at top.spin2:13

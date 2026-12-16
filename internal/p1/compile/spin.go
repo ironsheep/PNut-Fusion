@@ -20,6 +20,11 @@ type methodPass struct {
 	// hasPost reports that a plain REPEAT has ended in a WHILE or UNTIL
 	// line since the last plain REPEAT was entered (repeatPlain).
 	hasPost bool
+	// blockReach is, while the parameters of a BYTEFILL, WORDFILL, LONGFILL,
+	// BYTEMOVE, WORDMOVE or LONGMOVE compile, the bytes each @name parameter
+	// reaches from its name, by the token index of its @, when the count is
+	// constant.
+	blockReach map[int]int64
 }
 
 // compileBody compiles the body of the method m, whose declaration r has
@@ -268,10 +273,69 @@ func (p *methodPass) abortReturn(value int32) *token.Error {
 // as many as the value's top two bits say, then its bytecode, the value's
 // low six bits (OpenSpin d1991aa CompileExpression.cpp:530-537).
 func (p *methodPass) instruction(value int32) *token.Error {
+	outer := p.blockReach
+	p.blockReach = p.blockReaches(value)
+	defer func() { p.blockReach = outer }()
 	if err := p.parameters(int(value&0xFF) >> 6); err != nil {
 		return err
 	}
 	return p.put(byte(value & 0x3F))
+}
+
+// blockReaches reads, without compiling, the parameters that follow a fill or a
+// move whose value is value: for each address parameter that is @name alone,
+// when the count is constant, the bytes the call reaches from the name, by the
+// token index of its @.
+func (p *methodPass) blockReaches(value int32) map[int]int64 {
+	op := value & 0x3F
+	fill, move := op >= 0x18 && op <= 0x1A, op >= 0x1C && op <= 0x1E
+	if (!fill && !move) || !p.o.Record.recording() {
+		return nil
+	}
+	size := int64(1) << (op & 3)
+	toks := p.f.Tokens
+	i := p.cur.Mark()
+	if i >= len(toks) || toks[i].Type != symbols.Left {
+		return nil
+	}
+	i++
+	var names []int
+	for param := 0; param < 3; param++ {
+		end, closer := i, symbols.Comma
+		if param == 2 {
+			closer = symbols.Right
+		}
+		for depth := 0; end < len(toks) && (depth != 0 || toks[end].Type != closer); end++ {
+			switch toks[end].Type {
+			case symbols.Left, symbols.LeftB:
+				depth++
+			case symbols.Right, symbols.RightB:
+				depth--
+			case symbols.End:
+				return nil
+			}
+		}
+		if end >= len(toks) {
+			return nil
+		}
+		if param < 2 {
+			if end-i == 2 && toks[i].Type == symbols.At && toks[i+1].Name != "" && (param == 0 || move) {
+				names = append(names, i)
+			}
+			i = end + 1
+			continue
+		}
+		count, ok := p.constantUntil(i, symbols.Left, symbols.Right)
+		if !ok || count <= 0 {
+			return nil
+		}
+		reach := make(map[int]int64, len(names))
+		for _, n := range names {
+			reach[n] = count * size
+		}
+		return reach
+	}
+	return nil
 }
 
 // parameters compiles n parameters in parentheses, none and no parentheses

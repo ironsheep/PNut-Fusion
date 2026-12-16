@@ -1,0 +1,13 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main()
+  coginit(COGEXEC_NEW, @entry, 0)
+  repeat
+
+DAT
+        org 0
+entry   debug("kept region")
+        drvh #56
+        jmp #$
+

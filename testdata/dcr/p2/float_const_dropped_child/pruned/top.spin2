@@ -1,0 +1,16 @@
+CON
+  TWO_PI = 6.2831855e+00
+  THIRD = 3.3333334e-01
+
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+
+VAR
+  long angle
+
+PUB main()
+  angle := TWO_PI
+  angle := angle +. THIRD
+  repeat

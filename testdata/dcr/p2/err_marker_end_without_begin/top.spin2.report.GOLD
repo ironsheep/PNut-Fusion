@@ -1,0 +1,2 @@
+exit 1
+top.spin2:9:error:keep end marker has no keep begin marker

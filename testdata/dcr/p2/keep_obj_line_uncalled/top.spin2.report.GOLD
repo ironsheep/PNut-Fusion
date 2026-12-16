@@ -1,0 +1,8 @@
+exit 0
+Removed unused code: 1 object
+Hub bytes freed: 8 program, 8 variables
+Kept VAR statement at kid.spin2:1 out of caution: keep marker at top.spin2:5
+Kept variable STATE at kid.spin2:2 out of caution: keep marker at top.spin2:5
+Kept method GO at kid.spin2:4 out of caution: keep marker at top.spin2:5
+Kept object KID at top.spin2:6 out of caution: keep marker at top.spin2:5
+Removed object GONE at top.spin2:7

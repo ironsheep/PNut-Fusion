@@ -1,0 +1,11 @@
+CON
+  _clkfreq = 200_000_000
+
+
+VAR
+  long liveBuffer[100_000]
+
+PUB main()
+  liveBuffer[0] := 1
+  repeat
+

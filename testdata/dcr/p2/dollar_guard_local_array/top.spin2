@@ -1,0 +1,9 @@
+CON
+  _clkfreq = 200_000_000
+
+PUB main() | long buf[$ + 1]
+  buf[0] := 1
+  repeat
+
+PRI neverCalled()
+  repeat

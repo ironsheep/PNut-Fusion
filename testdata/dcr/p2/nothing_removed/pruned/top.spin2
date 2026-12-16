@@ -1,0 +1,16 @@
+CON
+  _clkfreq = 200_000_000
+
+OBJ
+  kid : "kid"
+
+VAR
+  long used
+
+PUB main()
+  used := kid.go()
+  helper()
+  repeat
+
+PRI helper()
+  used++

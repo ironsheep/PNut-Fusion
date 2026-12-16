@@ -695,6 +695,7 @@ func (o *object) noteVar(v *varRef, idx uint32, known bool) {
 	switch {
 	case v.op == opAssign && (v.assign == spin2.BcGetAddr || v.assign == spin2.BcGetField):
 		a.kind = accessAddress
+		o.blockAccess(&a, v)
 	case !known || v.bitfield && !v.bitfieldConst && !v.bitfieldStruct:
 		a.kind = accessRunTime
 	default:
@@ -707,6 +708,15 @@ func (o *object) noteVar(v *varRef, idx uint32, known bool) {
 		}
 	}
 	o.rec.access(a, o.varPos(v))
+}
+
+// blockAccess makes a, the address of v taken with @, the base of a reach when
+// it is the @name parameter of a fill, move, swap or compare whose count is
+// constant: what it can touch is then known, as for BYTE, WORD or LONG[@name][i].
+func (o *object) blockAccess(a *varAccess, v *varRef) {
+	if length, ok := o.blockReach[v.next-1]; ok && v.op == opAssign && v.assign == spin2.BcGetAddr {
+		a.kind, a.start, a.length = accessBase, int64(int32(v.addr)), length
+	}
 }
 
 // reach is the bytes from its setup's address an access to v of size bytes
@@ -752,6 +762,7 @@ func (o *object) noteDatLabel(v *varRef, idx uint32, known bool) {
 	switch {
 	case v.op == opAssign && (v.assign == spin2.BcGetAddr || v.assign == spin2.BcGetField):
 		a.kind = accessAddress
+		o.blockAccess(&a, v)
 	case !known || v.bitfield && !v.bitfieldConst && !v.bitfieldStruct:
 		a.kind = accessRunTime
 	case !v.index && !v.sizeOverride && !v.bitfield && !v.structBWL:
