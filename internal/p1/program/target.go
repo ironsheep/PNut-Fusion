@@ -12,6 +12,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -555,10 +556,11 @@ func (u *unit) Finish() (*Object, int, error) {
 	}
 	if t.keys != nil {
 		keys := make([]dce.Key, len(u.children))
+		interfaces := make([]objfile.Interface, len(u.children))
 		for i, c := range u.children {
-			keys[i] = t.keys[c]
+			keys[i], interfaces[i] = t.keys[c], c.File.Interface
 		}
-		o.Record.Children(keys)
+		o.Record.Children(keys, interfaces)
 	}
 	if err := u.secondPass(u.childFiles()); err != nil {
 		return nil, 0, compileError(u.src, err)

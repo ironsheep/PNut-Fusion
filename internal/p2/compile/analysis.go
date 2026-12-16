@@ -6,6 +6,7 @@ import (
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -33,6 +34,14 @@ type Analysis struct {
 	// reads the location counter as the last assembler pass of any object
 	// left it, which removing a DAT region would move.
 	Dollars []DollarRead
+	// Instances are the OBJ declarations of every object, each recorded once,
+	// in the order each object declares them: what the child supplies its
+	// parent, as data.
+	Instances []Instance
+
+	// ownBaud are the keys of the objects whose CON blocks define
+	// DOWNLOAD_BAUD.
+	ownBaud map[dce.Key]bool
 
 	// declared are the keys whose objects have declared their nodes. Objects
 	// of one key compile alike, but two files of one name and one text, found
@@ -55,6 +64,22 @@ type Graph interface {
 	AddPin(p dce.Pin)
 	AddJoin(j dce.Join)
 	AddKeeps(key dce.Key, comments ...dce.KeepComment)
+}
+
+// Instance is an OBJ declaration of an object: where it is, the interface of
+// the object it declares (its constants and structures, with the exact value
+// bits and structure records the compile holds), and the DOWNLOAD_BAUD the
+// object's subtree set last, nil when it set none.
+type Instance struct {
+	// Parent is the compile key of the declaring object, and Name the symbol,
+	// upper case.
+	Parent dce.Key
+	Name   string
+	File   string
+	Line   int
+	// Interface is the child's interface entries.
+	Interface []objfile.Entry
+	Baud      *uint32
 }
 
 // DollarRead is a $ read outside a DAT block: the object it is in and where.
@@ -206,19 +231,39 @@ func (r *recorder) setRoot(name string) {
 }
 
 // declareInstances declares the object's OBJ lines, each of the object its
-// child compiled to.
-func (r *recorder) declareInstances(decls []objDecl, children []*built) {
+// child compiled to, whose object file is files[i].
+func (r *recorder) declareInstances(decls []objDecl, children []*built, files []objfile.File) {
 	if r == nil {
 		return
 	}
 	r.children = make([]dce.Key, len(decls))
 	for i, d := range decls {
 		r.children[i] = children[i].key
-		if r.declares {
-			r.a.Graph.DeclareInstance(r.key, d.name, children[i].key, d.count, r.span(d.at, d.at.Line))
+		if !r.declares {
+			continue
 		}
+		at := r.span(d.at, d.at.Line)
+		r.a.Graph.DeclareInstance(r.key, d.name, children[i].key, d.count, at)
+		r.a.Instances = append(r.a.Instances, Instance{
+			Parent: r.key, Name: d.name, File: at.File, Line: at.Line,
+			Interface: files[i].Interface, Baud: children[i].baud,
+		})
 	}
 }
+
+// setsBaud notes that the object sets DOWNLOAD_BAUD itself.
+func (r *recorder) setsBaud() {
+	if r == nil {
+		return
+	}
+	if r.a.ownBaud == nil {
+		r.a.ownBaud = make(map[dce.Key]bool)
+	}
+	r.a.ownBaud[r.key] = true
+}
+
+// SetsBaud reports whether the object of the key sets DOWNLOAD_BAUD itself.
+func (a *Analysis) SetsBaud(key dce.Key) bool { return a.ownBaud[key] }
 
 // varStatement declares the next VAR statement, at its lines.
 func (r *recorder) varStatement(p token.Pos, end int) {

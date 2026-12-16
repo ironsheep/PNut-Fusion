@@ -49,6 +49,9 @@ type built struct {
 	// iface is the interface of an object the used set drops, which is all of
 	// it that is compiled: its constants and structures. It has no file.
 	iface []objfile.Entry
+	// baud is the DOWNLOAD_BAUD the object's subtree set last, nil when it
+	// set none.
+	baud *uint32
 }
 
 // compileTree compiles the top object, whose tokens are toks, and the objects
@@ -105,6 +108,7 @@ func (t treeTarget) TooDeep(objDecl) error {
 // carries the constants the parent sets for the object.
 func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[objDecl, *built], error) {
 	s := t.s
+	baudSets := s.baudSets
 	var mark *cacheMark
 	if depth > 0 && s.opts.Cache != nil && s.opts.Analysis == nil && s.opts.Used == nil {
 		s.noteReads(src)
@@ -180,7 +184,8 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	if o.pasmMode && depth > 0 {
 		return nil, o.atEOF(errtext.PasmObject(src.Name))
 	}
-	return &objUnit{o: o, decls: decls, top: depth == 0, mark: mark, doc: src.Source, pruned: pruned, order: order}, nil
+	return &objUnit{o: o, decls: decls, top: depth == 0, mark: mark, doc: src.Source, pruned: pruned, order: order,
+		baudSets: baudSets}, nil
 }
 
 // objUnit is an object between its passes.
@@ -208,6 +213,18 @@ type objUnit struct {
 	// began objects; nil for the top object and in any other compile.
 	pruned *subtreeMark
 	order  int
+	// baudSets is the count of DOWNLOAD_BAUD settings when the object began.
+	baudSets int
+}
+
+// leftBaud is the DOWNLOAD_BAUD the object's subtree set last, nil when it set
+// none.
+func (u *objUnit) leftBaud() *uint32 {
+	if u.o.s.baudSets == u.baudSets {
+		return nil
+	}
+	v := u.o.s.downloadBaud
+	return &v
 }
 
 // finishPruned ends the object's subtree in a compile a Program runs.
@@ -260,7 +277,7 @@ func (u *objUnit) Adopt(children []*built) error {
 			u.kids = append(u.kids, u.decls[i].node(i, c))
 		}
 	}
-	o.rec.declareInstances(u.decls, children)
+	o.rec.declareInstances(u.decls, children, u.children)
 	return nil
 }
 
@@ -278,7 +295,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if err := u.finishPruned(); err != nil {
 			return nil, 0, err
 		}
-		return &built{o: o, name: o.name, iface: o.interfaceEntries()}, 0, nil
+		return &built{o: o, name: o.name, iface: o.interfaceEntries(), baud: u.leftBaud()}, 0, nil
 	}
 	if o.pasmMode {
 		if err := o.compileDat(); err != nil {
@@ -294,7 +311,8 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if tr := o.s.opts.Trace; tr.On(trace.Distiller) {
 			tr.Printf(trace.Distiller, "%s: PASM-only object, nothing to distill", o.name)
 		}
-		return &built{o: o, name: o.name, brk: o.image.sites, lines: o.image.lineRecords(), variant: o.variant()}, 0, nil
+		return &built{o: o, name: o.name, brk: o.image.sites, lines: o.image.lineRecords(), variant: o.variant(),
+			baud: u.leftBaud()}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
 		return nil, 0, o.cur.at(err)
@@ -303,7 +321,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	b.variant, b.kids, b.name, b.key = o.variant(), u.kids, o.name, o.rec.objectKey()
+	b.variant, b.kids, b.name, b.key, b.baud = o.variant(), u.kids, o.name, o.rec.objectKey(), u.leftBaud()
 	if tr := o.s.opts.Trace; tr.On(trace.Compile) {
 		tr.Printf(trace.Compile, "%s: object file of %d bytes, program %d bytes, variables %d bytes",
 			o.name, len(b.file), b.program, o.varSize)

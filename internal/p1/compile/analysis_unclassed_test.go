@@ -40,7 +40,7 @@ func unclassedRecorder(t *testing.T) (*Recorder, *pinGraph) {
 	r := (&Analysis{Graph: g}).Object("k", true, func(n int) (string, int) { return "f.spin", n })
 	r.declareMethod("M", 1, 1)
 	r.root("M")
-	r.Children(nil)
+	r.Children(nil, nil)
 	r.varStatement(2, 2)
 	r.variable(3)
 	r.varStatement(4, 4)

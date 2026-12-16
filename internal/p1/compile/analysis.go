@@ -4,6 +4,7 @@ import (
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -20,6 +21,22 @@ type Analysis struct {
 	// Graph is given the records. A nil Graph is set to a new *dce.Graph when
 	// the first object is recorded.
 	Graph Graph
+	// Instances are the OBJ declarations of every object, each recorded once, in
+	// the order each object declares them: what the child supplies its parent,
+	// as data.
+	Instances []Instance
+}
+
+// Instance is an OBJ declaration of an object: where it is, and the interface
+// of the object it declares, with the exact bits of its constants.
+type Instance struct {
+	// Parent is the compile key of the declaring object, and Name the symbol,
+	// upper case.
+	Parent    dce.Key
+	Name      string
+	File      string
+	Line      int
+	Interface objfile.Interface
 }
 
 // Graph is what an Analysis records into, as *dce.Graph takes the records:
@@ -46,12 +63,13 @@ func (a *Analysis) Object(key dce.Key, top bool, place func(n int) (file string,
 	if a.Graph == nil {
 		a.Graph = &dce.Graph{}
 	}
-	return &Recorder{g: a.Graph, key: key, top: top, place: place, launches: make(map[int]bool)}
+	return &Recorder{a: a, g: a.Graph, key: key, top: top, place: place, launches: make(map[int]bool)}
 }
 
 // Recorder records what one object's compile names into an Analysis. A nil
 // Recorder records nothing, which is what a compile without an Analysis has.
 type Recorder struct {
+	a     *Analysis
 	g     Graph
 	key   dce.Key
 	top   bool
@@ -169,15 +187,25 @@ func (r *Recorder) instance(name string, file, count, n int) {
 
 // Children declares the object's OBJ declarations, each of the object its
 // file compiled to: keys are the keys of the objects the object links, by
-// the number of the child's file. A declaration of a file keys has no key
-// for declares no object, which the mark reports as a wrong record.
-func (r *Recorder) Children(keys []dce.Key) {
+// the number of the child's file, and interfaces the interfaces of the
+// children, by the same number. A declaration of a file keys has no key for
+// declares no object, which the mark reports as a wrong record.
+func (r *Recorder) Children(keys []dce.Key, interfaces []objfile.Interface) {
 	if r == nil {
 		return
 	}
 	r.children = keys
 	for _, d := range r.instances {
-		r.g.DeclareInstance(r.key, d.name, r.child(d.file), d.count, r.span(d.line, d.line))
+		at := r.span(d.line, d.line)
+		r.g.DeclareInstance(r.key, d.name, r.child(d.file), d.count, at)
+		if d.file < 0 || d.file >= len(interfaces) || slices.ContainsFunc(r.a.Instances, func(in Instance) bool {
+			return in.Parent == r.key && in.Name == d.name
+		}) {
+			continue
+		}
+		r.a.Instances = append(r.a.Instances, Instance{
+			Parent: r.key, Name: d.name, File: at.File, Line: at.Line, Interface: interfaces[d.file],
+		})
 	}
 }
 
