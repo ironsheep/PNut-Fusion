@@ -9,18 +9,15 @@ import (
 	"strings"
 )
 
-// The same-information check holds the unified reports of a P1 run to
-// OpenSpin's. The unified listing (-l) and the unified -u report are not
-// OpenSpin's text: they are shaped as the P2 listing is. What they must give
-// is what OpenSpin's -v and -u give, so for each golden of a report mode the
-// check reads OpenSpin's report from the golden and requires each of its facts
-// in the unified report:
-//
-//   - -v: every symbol with its type, value and name, the clock mode and
-//     frequency, the bytes distilling removed, the size of the object and each
-//     byte of its dump, in the listing the unified run wrote;
-//   - -u: every method and object left out, and the bytes saved, in the
-//     unified run's stdout.
+// The same-information check holds the unified listing of a P1 run to
+// OpenSpin's. The unified listing (-l) is not OpenSpin's text: it is shaped as
+// the P2 listing is. What it must give is what OpenSpin's -v gives, so for each
+// golden of a report mode the check reads OpenSpin's report from the golden and
+// requires each of its facts in the unified listing: every symbol with its
+// type, value and name, the clock mode and frequency, the bytes distilling
+// removed, the size of the object and each byte of its dump, in the listing the
+// unified run wrote. OpenSpin's -u report has no counterpart: the unified -u is
+// this compiler's own removal, with a report of its own.
 //
 // -d has no unified form, and -s is not carried out on the unified command
 // line. -t is checked against --tree by the tree leg (tree.go): each file name
@@ -195,28 +192,4 @@ func symbolDifference(got, want []listedSymbol) string {
 		}
 	}
 	return fmt.Sprintf("%d symbols listed, want %d", len(got), len(want))
-}
-
-// sameRemoval returns what the stdout of a unified run lacks of an OpenSpin
-// removal block: each line of the block that is not its header or a line of
-// dashes (a name of an object or method left out, or a count) as a line of
-// stdout, as many times as the block has it.
-func sameRemoval(block, stdout []byte) []string {
-	have := map[string]int{}
-	for _, line := range strings.Split(string(stdout), "\n") {
-		have[strings.TrimSuffix(line, "\r")]++
-	}
-	var problems []string
-	for _, line := range strings.Split(string(block), "\n") {
-		line = strings.TrimSuffix(line, "\r")
-		if line == "" || line == "Unused Method Elimination:" || strings.Trim(line, "-") == "" {
-			continue
-		}
-		if have[line] == 0 {
-			problems = append(problems, fmt.Sprintf("the removal report lacks the line %q", line))
-			continue
-		}
-		have[line]--
-	}
-	return problems
 }

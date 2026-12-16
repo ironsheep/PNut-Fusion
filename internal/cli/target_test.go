@@ -237,10 +237,11 @@ func TestP1DatOnly(t *testing.T) {
 }
 
 // TestP1UnusedRemoval checks that -u on a P1 compile removes the method no
-// call reaches, and tells it in OpenSpin's lines between the compile's lines
-// and the file written: the counts, and with -v the names. -q leaves them out.
+// call reaches, and tells it in the report every chip gives, between the
+// compile's lines and the file written: the counts, and with -v the names. -q
+// leaves them out, and OpenSpin's block is not among them.
 func TestP1UnusedRemoval(t *testing.T) {
-	const removal = "Unused Method Elimination:\r\n    1 methods removed\r\n    0 objects removed\r\n"
+	const removal = "pnuts: Removed unused code: 1 method\r\npnuts: Hub bytes freed: "
 	dir := testkit.Dir(t, testkit.Files{"top.spin": "PUB main\n  repeat\n\nPRI spare\n  return 1\n"})
 	plain := testkit.Invocation{Dir: dir}.Run("-q", "top.spin")
 	if plain.Code != 0 {
@@ -253,17 +254,17 @@ func TestP1UnusedRemoval(t *testing.T) {
 	r := testkit.Invocation{Dir: dir}.Run("-u", "top.spin")
 	wrote := strings.Index(r.Stdout, "pnuts: Wrote top.binary")
 	at := strings.Index(r.Stdout, removal)
-	if r.Code != 0 || at < 0 || wrote < at || strings.Contains(r.Stdout, "Unused Methods:") {
+	if r.Code != 0 || at < 0 || wrote < at || strings.Contains(r.Stdout, "Removed method") || strings.Contains(r.Stdout, "Unused Method Elimination") {
 		t.Errorf("-u: exit %d, stdout %q; want the counts before the Wrote line", r.Code, r.Stdout)
 	}
 	image, err := os.ReadFile(filepath.Join(dir, "top.binary"))
 	if err != nil || len(image) >= len(plainImage) {
 		t.Errorf("-u wrote %d bytes (%v), without -u %d", len(image), err, len(plainImage))
 	}
-	if v := (testkit.Invocation{Dir: dir}).Run("-u", "-v", "top.spin"); !strings.Contains(v.Stdout, "Unused Methods:\r\ntop.spare\r\n---------------\r\n"+removal[len("Unused Method Elimination:\r\n"):]) {
-		t.Errorf("-u -v: stdout %q; want the names of the methods left out", v.Stdout)
+	if v := (testkit.Invocation{Dir: dir}).Run("-u", "-v", "top.spin"); !strings.Contains(v.Stdout, "pnuts: Verbose- Removed method SPARE at top.spin:4\r\n") {
+		t.Errorf("-u -v: stdout %q; want the method left out, with its place", v.Stdout)
 	}
-	if q := (testkit.Invocation{Dir: dir}).Run("-q", "-u", "top.spin"); q.Code != 0 || strings.Contains(q.Stdout, "Unused") {
+	if q := (testkit.Invocation{Dir: dir}).Run("-q", "-u", "top.spin"); q.Code != 0 || strings.Contains(q.Stdout, "Removed") || strings.Contains(q.Stdout, "Nothing") {
 		t.Errorf("-u -q: exit %d, stdout %q; want no removal lines", q.Code, q.Stdout)
 	}
 }
@@ -400,8 +401,7 @@ func TestOpenSpin(t *testing.T) {
 				"top.spin : error : Unable to write output file nonexistent_dir/x.binary\n", ""},
 		{"the cache options", []string{"-q", "--cache", "--cache-dir", "c", "top.spin"}, 0, "", ""},
 		{"-u with nothing to remove", []string{"-u", "top.spin"}, 0,
-			banner + "Compiling...\ntop.spin\nDone.\nUnused Method Elimination:\nNothing removed.\n" + strings.Repeat("-", 26) +
-				"\nProgram size is 28 bytes\n", ""},
+			banner + "Compiling...\ntop.spin\nDone.\nNothing removed.\nProgram size is 28 bytes\n", ""},
 		{"-u quiet", []string{"-q", "-u", "top.spin"}, 0, "", ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

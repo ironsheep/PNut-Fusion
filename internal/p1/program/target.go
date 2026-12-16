@@ -12,7 +12,6 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
-	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -162,11 +161,8 @@ func newTarget(cfg Config) *target {
 	t := &target{
 		cfg:   cfg,
 		roots: source.Roots{Order: source.OpenSpin, Includes: cfg.Includes},
-		opens: &source.OpenLog{Max: source.MaxOpens, Before: cfg.OpensBefore},
+		opens: &source.OpenLog{Max: source.MaxOpens},
 		state: preproc.State{Defs: cfg.Defines},
-	}
-	if cfg.Continue != nil {
-		t.state = *cfg.Continue
 	}
 	if cfg.caches() || cfg.prune != nil {
 		t.trail = &trail{}
@@ -434,12 +430,6 @@ func (u *unit) begin(src *loaded) error {
 		LineOf:  src.lineOf,
 		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top)},
 	}
-	if t.cfg.Keep != nil {
-		o.Keep = t.cfg.Keep(src.key, src.name)
-	}
-	if t.cfg.Drop != nil {
-		o.Drop = func(file string) (objfile.Interface, bool) { return t.cfg.Drop(src.key, file) }
-	}
 	if t.cfg.Analysis != nil || t.cfg.Used != nil {
 		u.key = dce.Key(cache.Key(t.keyInputs(src)))
 	}
@@ -575,7 +565,7 @@ func (u *unit) Finish() (*Object, int, error) {
 	if !t.cfg.SkipSizeCheck {
 		need := uint32(stackHeader + len(o.File.Program) + o.File.VarSize + int(o.Clock.StackRequirement)<<2)
 		if size := runtimeLimit(t.cfg.EepromSize, t.cfg.DatOnly); need > size {
-			return nil, 0, &Error{File: name, Msg: msgRuntimeLimit((need - size) >> 2)}
+			return nil, 0, &Error{File: name, Msg: msgRuntimeLimit((need - size) >> 2), overLimit: true}
 		}
 	}
 	childFiles := make([]string, len(o.ObjFiles))

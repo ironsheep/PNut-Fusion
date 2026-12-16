@@ -88,7 +88,7 @@ func (o *Object) DeclareMethods() *token.Error {
 			if uerr != nil {
 				return r.failUsed(uerr)
 			}
-			if o.keeps(m.Key()) && !drop {
+			if !drop {
 				// The index is the long the entry takes in the image, after
 				// the object's first; without a table every method has the
 				// first entry's.

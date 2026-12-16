@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -34,8 +35,8 @@ var droppedDefines = map[string]string{
 // TestPruneDroppedChildDefinesForASibling: a child the program drops is not
 // compiled, but what its load left is: the symbol it defines, which a later
 // sibling tests, so the sibling compiles as by default; the preprocessor's
-// messages, once each, as by default; the files it opened; and the child
-// files the walk reached.
+// messages, once each, as by default; and the files it opened. The child
+// files it reached are not told of: the tree is the program that is left.
 func TestPruneDroppedChildDefinesForASibling(t *testing.T) {
 	dir := writeFiles(t, droppedDefines)
 	var defReached, reached []string
@@ -72,8 +73,9 @@ func TestPruneDroppedChildDefinesForASibling(t *testing.T) {
 	if !reflect.DeepEqual(got.Opened, def.Opened) {
 		t.Errorf("opened %q, by default %q", got.Opened, def.Opened)
 	}
-	if !reflect.DeepEqual(reached, defReached) {
-		t.Errorf("reached %q, by default %q", reached, defReached)
+	// The tree of the program that is left does not name the dropped child.
+	if want := slices.DeleteFunc(slices.Clone(defReached), func(r string) bool { return strings.HasSuffix(r, " a.spin") }); !reflect.DeepEqual(reached, want) || len(want) == len(defReached) {
+		t.Errorf("reached %q, want the default's %q less the dropped child", reached, defReached)
 	}
 	if want := (prune.Bytes{Program: len(def.Top.File.Program), Variables: def.Top.File.VarSize}); out.Bytes != want {
 		t.Errorf("the sizes without removal are %+v, the default build's %+v", out.Bytes, want)
@@ -139,6 +141,43 @@ func TestPruneKeyMismatchStops(t *testing.T) {
 	}
 	if out.Result != nil || out.Used != nil {
 		t.Errorf("the outcome %+v is kept after the error", out)
+	}
+}
+
+// TestPruneObjectTooBigForItsMemory: an object too big for the memory it runs
+// in is not an error of the analysis compile, which leaves the limit to the
+// emit compile: a program that fits once the code nothing reaches is out
+// compiles, and one that does not fit then fails with the message of the build
+// without removal.
+func TestPruneObjectTooBigForItsMemory(t *testing.T) {
+	const big = "PUB go\n  return 1\nDAT\ntbl long 0[6000]\n"
+	fits := writeFiles(t, map[string]string{
+		"top.spin": "OBJ\n  b : \"big\"\nPUB main\n  return @mine\nDAT\nmine long 0[6000]\n",
+		"big.spin": big,
+	})
+	var reached []string
+	if _, err := compileIn(fits, "top.spin", Config{}); err == nil || !strings.Contains(err.Error(), "runtime memory limit") {
+		t.Fatalf("the default compile: %v, want the runtime memory limit", err)
+	}
+	out, err := prune.Run(programIn(fits, &reached))
+	if err != nil || out.Off != prune.Applied {
+		t.Fatalf("the compile under removal: %v (off %d), want it to fit", err, out.Off)
+	}
+
+	over := writeFiles(t, map[string]string{
+		"top.spin": "OBJ\n  b : \"big\"\nPUB main\n  return @kept\nDAT\nkept long 0[8300]\n",
+		"big.spin": big,
+	})
+	_, want := compileIn(over, "top.spin", Config{ReloadParents: true})
+	if want == nil {
+		t.Fatal("the default compile of the program that stays too big compiled")
+	}
+	out, err = prune.Run(programIn(over, &reached))
+	if err == nil || err.Error() != want.Error() {
+		t.Errorf("under removal: %v, want the default compile's %v", err, want)
+	}
+	if _, internal := errors.AsType[*prune.InternalError](err); internal || out.Result != nil {
+		t.Errorf("the program's own error is reported as internal, or a result is kept: %v", err)
 	}
 }
 

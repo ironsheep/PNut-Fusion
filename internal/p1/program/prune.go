@@ -1,6 +1,7 @@
 package program
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 
@@ -23,8 +24,9 @@ import (
 // in the order the analysis compile did. A child that only dropped OBJ lines
 // name is not loaded or compiled: what its subtree left for the objects after
 // it in the analysis compile is replayed in its place (replayLeft): the
-// preprocessor's state and messages, the files opened and read, and the
-// child files the walk reached. The child's key, made from its text as the
+// preprocessor's state and messages, and the files opened and read. The files
+// the subtree reached are not told to Config.Reached, so a tree is the program
+// that is left. The child's key, made from its text as the
 // emit compile would preprocess it, must be the analysis compile's, or the
 // emit compile stops: the replay is the subtree's only where its inputs are
 // the same.
@@ -71,6 +73,9 @@ func (p *Program) Analyze(g *dce.Graph) (prune.Facts, error) {
 	cfg := p.cfg
 	cfg.Analysis, cfg.prune = &compile.Analysis{Graph: graph}, p.pr
 	cfg.Reached, cfg.Compiled = nil, nil
+	// An object too big for the memory it runs in may be small enough once the
+	// code nothing reaches is out: the emit compile checks the limit.
+	cfg.SkipSizeCheck = true
 	res, err := Compile(cfg)
 	p.messages = res.Messages
 	if err != nil {
@@ -78,8 +83,14 @@ func (p *Program) Analyze(g *dce.Graph) (prune.Facts, error) {
 	}
 	return prune.Facts{
 		Root:  graph.root,
-		Bytes: prune.Bytes{Program: len(res.Top.File.Program), Variables: res.Top.File.VarSize},
+		Bytes: res.Sizes(),
 	}, nil
+}
+
+// Sizes are the sizes of the compiled program: the bytes of the top object's
+// program, its children's linked in, and of its variables.
+func (r *Result) Sizes() prune.Bytes {
+	return prune.Bytes{Program: len(r.Top.File.Program), Variables: r.Top.File.VarSize}
 }
 
 // Emit compiles the program keeping what used keeps.
@@ -89,10 +100,26 @@ func (p *Program) Emit(used *dce.Result) (*Result, error) {
 	cfg.prune = &pruning{emit: true, kids: p.pr.kids, interfaces: p.pr.interfaces, left: p.pr.left, rekey: p.rekey}
 	res, err := Compile(cfg)
 	if err != nil {
+		if overLimit(err) {
+			// Still too big with what the program keeps: the program's own
+			// error, which the build without removal gives in its own words.
+			plain := p.cfg
+			plain.Preprocessed, plain.Reached, plain.Compiled = nil, nil, nil
+			if _, perr := Compile(plain); perr != nil {
+				return nil, perr
+			}
+		}
 		return nil, err
 	}
 	res.Messages = p.messages
 	return res, nil
+}
+
+// overLimit reports whether err is an object too big for the memory it runs
+// in.
+func overLimit(err error) bool {
+	e, ok := errors.AsType[*Error](err)
+	return ok && e.overLimit
 }
 
 // Plain compiles the program as a build without removal does, but for the
@@ -107,9 +134,10 @@ func (p *Program) Plain() (*Result, error) {
 	return res, nil
 }
 
-// Deferred reports false: the analysis compile of a P1 program checks every
-// limit the default compile does.
-func (p *Program) Deferred(error) bool { return false }
+// Deferred reports whether err is an object too big for the memory it runs in,
+// the one limit the analysis compile leaves unchecked: the whole program may
+// fit once the code nothing reaches is out.
+func (p *Program) Deferred(err error) bool { return overLimit(err) }
 
 // rootGraph is the graph of an analysis, which notes whether the program has
 // a root: a top object with a PUB.
@@ -258,8 +286,15 @@ func (t *target) replayDropped(d decl, at childAt) (*loaded, error) {
 	if key != rec.key {
 		return nil, fmt.Errorf("the emit compile gave object %s the key %.12s…, the analysis compile %.12s…", name, key, rec.key)
 	}
-	// The analysis compile made the opens the record holds, so they fit.
-	if err := t.replayLeft(&rec.payload, t.level+1, samePath); err != nil {
+	// The analysis compile made the opens the record holds, so they fit. The
+	// files the subtree reached are kept for the cache's record but not told to
+	// Config.Reached: the tree of a program under removal is the program that is
+	// left, without the child.
+	reached := t.cfg.Reached
+	t.cfg.Reached = nil
+	err = t.replayLeft(&rec.payload, t.level+1, samePath)
+	t.cfg.Reached = reached
+	if err != nil {
 		return nil, err
 	}
 	return &loaded{name: name, dropped: true}, nil

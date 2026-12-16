@@ -14,14 +14,17 @@ import (
 // P1Class is a class of P1 run, by what the run asks of the compiler.
 type P1Class string
 
-// The run classes. A run is in the first that fits, in this order: error, -u,
-// report, plain.
+// The run classes. A run is in the first that fits, in this order:
+// reference-only, error, report, plain.
 const (
+	// P1ClassReferenceOnly is a run whose options include -u, whatever its
+	// golden. Its goldens are OpenSpin's: they record OpenSpin's unused method
+	// elimination, which PNut-Fusion's -u does not follow (referenceOnlyReason).
+	// Only a reference compiler is sent it, and no gate admits it.
+	P1ClassReferenceOnly P1Class = "reference-only"
 	// P1ClassError is a run whose golden is an error (an errout golden),
 	// whatever its switches.
 	P1ClassError P1Class = "error"
-	// P1ClassUnused is a -u run that is not in the error class.
-	P1ClassUnused P1Class = "-u"
 	// P1ClassReport is a run of a report mode (-v, -s, -d, -t, -f) that is in
 	// neither of the classes above.
 	P1ClassReport P1Class = "report"
@@ -29,8 +32,14 @@ const (
 	P1ClassPlain P1Class = "plain"
 )
 
-// P1Classes is every class, in the order the harness reports them.
-var P1Classes = []P1Class{P1ClassPlain, P1ClassReport, P1ClassUnused, P1ClassError}
+// referenceOnlyReason is why the reference-only class is not sent to
+// PNut-Fusion's compiler, as the harness's summary tells it.
+const referenceOnlyReason = "the goldens are OpenSpin's unused method elimination, and PNut-Fusion's -u is its own dead-code removal"
+
+// P1Classes is every class a gate lists, in the order the harness reports
+// them. The reference-only class is not among them: no gate lists it, and it is
+// reported as what it is, not as held back.
+var P1Classes = []P1Class{P1ClassPlain, P1ClassReport, P1ClassError}
 
 // P1EnabledAreas names the P1 areas (p1run.Areas) whose runs TestP1 executes on
 // PNut-Fusion's compiler. An area is listed when its runs pass on the binary,
@@ -40,11 +49,12 @@ var P1EnabledAreas = []string{"PREPROC", "CON", "DAT-PASM", "SPIN", "VAR", "OBJ"
 
 // P1EnabledClasses names the run classes TestP1 executes on PNut-Fusion's
 // compiler. A run executes when its area and its class are both listed; the
-// others are counted as held back.
-var P1EnabledClasses = []P1Class{P1ClassPlain, P1ClassReport, P1ClassUnused, P1ClassError}
+// others are counted as held back. The reference-only class is not held back:
+// it is never sent (admits).
+var P1EnabledClasses = []P1Class{P1ClassPlain, P1ClassReport, P1ClassError}
 
 // p1Gate is the choice of which P1 runs execute: an area and a class both
-// listed. A nil gate executes every run.
+// listed, and never the reference-only class. A nil gate executes every run.
 type p1Gate struct {
 	areas   []string
 	classes []P1Class
@@ -72,25 +82,30 @@ func (g *p1Gate) unlisted() []string {
 	return names
 }
 
-// admits reports whether a run of class in area executes.
+// admits reports whether a run of class in area executes. A gate never admits
+// the reference-only class, whatever it lists.
 func (g *p1Gate) admits(area string, class P1Class) bool {
-	return g == nil || slices.Contains(g.areas, area) && slices.Contains(g.classes, class)
+	if g == nil {
+		return true
+	}
+	return class != P1ClassReferenceOnly && slices.Contains(g.areas, area) && slices.Contains(g.classes, class)
 }
 
 // class returns the class of the leg's run on PNut-Fusion's compiler, the only
-// compiler the classes gate: an errout is read through expectPath, so a
-// corrected run is in the error class when its expected files say it fails.
+// compiler the classes gate: a -u run is reference-only, whatever else it
+// asks; for any other, an errout is read through expectPath, so a corrected
+// run is in the error class when its expected files say it fails.
 func (l p1Leg) class() P1Class {
+	terms := l.terms()
+	if slices.Contains(terms, p1corpus.Unused) {
+		return P1ClassReferenceOnly
+	}
 	if names, err := p1run.NamesOf(l.run, l.kind); err == nil && names.Errout != "" {
 		if path, absent, _ := l.expectPath(names.Errout, true); !absent && fileExists(path) {
 			return P1ClassError
 		}
 	}
-	terms := l.terms()
-	switch {
-	case slices.Contains(terms, p1corpus.Unused):
-		return P1ClassUnused
-	case slices.ContainsFunc(terms, isReportTerm):
+	if slices.ContainsFunc(terms, isReportTerm) {
 		return P1ClassReport
 	}
 	return P1ClassPlain
@@ -106,11 +121,12 @@ func isReportTerm(term p1corpus.Term) bool {
 }
 
 // p1Tally counts, across the suites of one run, the runs a gate executed and
-// those it held back, by class.
+// those it held back, by class, and the reference-only runs it did not send.
 type p1Tally struct {
-	mu       sync.Mutex
-	executed int
-	heldBack map[P1Class]int
+	mu            sync.Mutex
+	executed      int
+	referenceOnly int
+	heldBack      map[P1Class]int
 	// started is when the first admitted run began, for the report's elapsed
 	// time; it is zero until one has.
 	started time.Time
@@ -126,8 +142,8 @@ func (t *p1Tally) begin() {
 	}
 }
 
-// admit returns the legs the gate admits for area, and counts the rest as held
-// back.
+// admit returns the legs the gate admits for area, and counts the rest: the
+// reference-only legs as such, and the others as held back.
 func (t *p1Tally) admit(g *p1Gate, area string, legs []p1Leg) []p1Leg {
 	if g == nil {
 		return legs
@@ -140,18 +156,22 @@ func (t *p1Tally) admit(g *p1Gate, area string, legs []p1Leg) []p1Leg {
 	}
 	for _, leg := range legs {
 		class := leg.class()
-		if g.admits(area, class) {
+		switch {
+		case g.admits(area, class):
 			admitted = append(admitted, leg)
 			t.executed++
-		} else {
+		case class == P1ClassReferenceOnly:
+			t.referenceOnly++
+		default:
 			t.heldBack[class]++
 		}
 	}
 	return admitted
 }
 
-// report returns the lines that say how many runs executed and how many each
-// unlisted class held back; the count of a class is its runs in any area.
+// report returns the lines that say how many runs executed, how many were
+// reference-only and why, and how many each unlisted class held back; the count
+// of a class is its runs in any area.
 func (t *p1Tally) report(g *p1Gate) string {
 	t.mu.Lock()
 	defer t.mu.Unlock()
@@ -165,6 +185,7 @@ func (t *p1Tally) report(g *p1Gate) string {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s: %d runs executed on the binary in %s; areas listed: %s\n", TargetP1.Name, t.executed, seconds(elapsed), areas)
+	fmt.Fprintf(&b, "%s: %s: %d runs, sent to the reference compiler only: %s\n", TargetP1.Name, P1ClassReferenceOnly, t.referenceOnly, referenceOnlyReason)
 	for _, class := range P1Classes {
 		if !slices.Contains(g.classes, class) {
 			fmt.Fprintf(&b, "%s: class %s is not listed: %d runs held back\n", TargetP1.Name, class, t.heldBack[class])

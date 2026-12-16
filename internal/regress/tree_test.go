@@ -152,26 +152,14 @@ func TestTreeProblemsFindWhatIsWrong(t *testing.T) {
 		t.Errorf("a tree of none: %q, %v", got, err)
 	}
 	golden := []byte("top.spin\n|-my a.spin\n  |-deep.spin\n")
-	if got := treeFilesProblems(golden, []byte("x\n"+section), false); len(got) != 1 || !strings.Contains(got[0], `"deep.spin"`) {
+	if got := treeFilesProblems(golden, []byte("x\n"+section)); len(got) != 1 || !strings.Contains(got[0], `"deep.spin"`) {
 		t.Errorf("a file the tree lacks: %q", got)
 	}
-	if got := treeFilesProblems([]byte("top.spin\n|-my a.spin\n"), []byte(section), false); len(got) != 0 {
+	if got := treeFilesProblems([]byte("top.spin\n|-my a.spin\n"), []byte(section)); len(got) != 0 {
 		t.Errorf("every file in the tree: %q", got)
 	}
-	if got := treeFilesProblems(golden, []byte("no tree\n"), false); len(got) == 0 {
+	if got := treeFilesProblems(golden, []byte("no tree\n")); len(got) == 0 {
 		t.Error("no tree at all: no problem found")
-	}
-	// Under -u the unified tree is the image's, with the unused objects out:
-	// a file of OpenSpin's tree may be missing from it, but it may hold no
-	// file OpenSpin's tree does not.
-	if got := treeFilesProblems(golden, []byte("x\n"+section), true); len(got) != 0 {
-		t.Errorf("a file removed by -u: %q", got)
-	}
-	if got := treeFilesProblems([]byte("top.spin\n"), []byte(section), true); len(got) != 1 || !strings.Contains(got[0], `"my a.spin"`) {
-		t.Errorf("a file OpenSpin's tree lacks, under -u: %q", got)
-	}
-	if got := treeFilesProblems(golden, []byte("no tree\n"), true); len(got) == 0 {
-		t.Error("no tree at all, under -u: no problem found")
 	}
 }
 

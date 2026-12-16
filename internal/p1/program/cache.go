@@ -307,7 +307,7 @@ func (t *target) serves(depth int, p *replayPayload, paths []string, own *Object
 			return false
 		}
 	}
-	if l := t.opens; l.Max > 0 && l.Before+len(l.Opened())+len(p.Opens) > l.Max {
+	if l := t.opens; l.Max > 0 && len(l.Opened())+len(p.Opens) > l.Max {
 		return false
 	}
 	need := len(stored)

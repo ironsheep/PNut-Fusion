@@ -1,7 +1,6 @@
 package regress
 
 import (
-	"strings"
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/listing"
@@ -75,30 +74,5 @@ func TestSameListingFindsWhatIsMissing(t *testing.T) {
 	}
 	if got := sameListing([]byte("Program size is 76 bytes\n"), nil); len(got) != 0 {
 		t.Errorf("a stdout with no listing asks %q of the listing", got)
-	}
-}
-
-// TestSameRemovalFindsWhatIsMissing proves the same-information check of -u
-// passes a report that has every name and count of OpenSpin's block, and fails
-// one that lacks a name, a count, or a second occurrence of a name.
-func TestSameRemovalFindsWhatIsMissing(t *testing.T) {
-	block := "Unused Method Elimination:\nUnused Objects:\nc.spin\nUnused Methods:\nc.go\nc.go\n" +
-		"---------------\n    2 methods removed\n    1 objects removed\n   40 bytes saved\n" + strings.Repeat("-", 26) + "\n"
-	report := func(lines ...string) []byte {
-		return []byte("Wrote top.binary\r\n" + strings.Join(lines, "\r\n") + "\r\npnuts: Done\r\n")
-	}
-	full := []string{"Unused Method Elimination:", "Unused Objects:", "c.spin", "Unused Methods:", "c.go", "c.go",
-		strings.Repeat("-", 15), "    2 methods removed", "    1 objects removed", "   40 bytes saved", strings.Repeat("-", 26)}
-	if got := sameRemoval([]byte(block), report(full...)); len(got) != 0 {
-		t.Fatalf("the right report: %q", got)
-	}
-	for name, lines := range map[string][]string{
-		"no lists":      {"Unused Method Elimination:", "    2 methods removed", "    1 objects removed", "   40 bytes saved"},
-		"one go only":   {"c.spin", "c.go", "    2 methods removed", "    1 objects removed", "   40 bytes saved"},
-		"another count": {"c.spin", "c.go", "c.go", "    2 methods removed", "    1 objects removed", "   41 bytes saved"},
-	} {
-		if got := sameRemoval([]byte(block), report(lines...)); len(got) == 0 {
-			t.Errorf("%s: the report passed", name)
-		}
 	}
 }

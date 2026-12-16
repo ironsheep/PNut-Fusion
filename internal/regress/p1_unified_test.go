@@ -1,7 +1,6 @@
 package regress
 
 import (
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -174,7 +173,7 @@ func (j *p1Judgement) compareTreeFiles() {
 	if !ok {
 		return
 	}
-	for _, problem := range treeFilesProblems(golden, j.result.Stdout, j.leg.run.Has(p1corpus.Unused)) {
+	for _, problem := range treeFilesProblems(golden, j.result.Stdout) {
 		j.fail(j.names.Stdout, "%s\n%s", problem, j.diagnostics())
 	}
 }
@@ -261,40 +260,25 @@ func (j *p1Judgement) requireNoListing(args []string) {
 	}
 }
 
-// compareUnifiedReports holds the reports of a unified run that compiled to the
-// information in the reports of its OpenSpin run (p1same.go): the symbols,
-// clock and sizes of -v in the listing the run wrote, and the methods and
-// objects of -u in its stdout. A golden with no such report asks nothing.
+// compareUnifiedReports holds the listing of a unified run that compiled to the
+// information in the listing of its OpenSpin run (p1same.go): the symbols,
+// clock and sizes of -v in the listing the run wrote. A golden with no such
+// report asks nothing.
 func (j *p1Judgement) compareUnifiedReports(args []string) {
 	stdout, hasStdout := j.gold(j.names.Stdout)
-	if hasStdout && slices.Contains(j.leg.terms(), p1corpus.Listing) {
-		if _, found := readOpenSpinListing(stdout); found {
-			name := unifiedListing(args)
-			lst, err := os.ReadFile(filepath.Join(j.work, filepath.FromSlash(name)))
-			if err != nil {
-				j.fail(j.names.Stdout, "the unified run wrote no listing [%s]: %v", name, err)
-			}
-			for _, problem := range sameListing(stdout, lst) {
-				j.fail(j.names.Stdout, "[%s] lacks what OpenSpin's -v listing tells: %s", name, problem)
-			}
-		}
+	if !hasStdout || !slices.Contains(j.leg.terms(), p1corpus.Listing) {
+		return
 	}
-	block, hasBlock := []byte(nil), false
-	if removed, ok := j.gold(j.names.Removed); ok {
-		block, hasBlock = removed, true
-	} else if hasStdout {
-		b, err := p1run.RemovalBlock(stdout)
-		switch {
-		case err == nil:
-			block, hasBlock = b, true
-		case !errors.Is(err, p1run.ErrNoRemovalBlock):
-			j.fail(j.names.Stdout, "%v", err)
-		}
+	if _, found := readOpenSpinListing(stdout); !found {
+		return
 	}
-	if hasBlock {
-		for _, problem := range sameRemoval(block, j.result.Stdout) {
-			j.fail(j.names.Stdout, "%s\n%s", problem, j.diagnostics())
-		}
+	name := unifiedListing(args)
+	lst, err := os.ReadFile(filepath.Join(j.work, filepath.FromSlash(name)))
+	if err != nil {
+		j.fail(j.names.Stdout, "the unified run wrote no listing [%s]: %v", name, err)
+	}
+	for _, problem := range sameListing(stdout, lst) {
+		j.fail(j.names.Stdout, "[%s] lacks what OpenSpin's -v listing tells: %s", name, problem)
 	}
 }
 

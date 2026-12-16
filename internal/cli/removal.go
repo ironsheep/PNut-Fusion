@@ -164,6 +164,16 @@ func (r *removal) mapRows() []mapfile.Removed {
 	return rows
 }
 
+// lines is the whole report, without line ends: the summary, and with verbose
+// the itemised list.
+func (r *removal) lines(verbose bool) []string {
+	lines := r.summary()
+	if verbose {
+		lines = append(lines, r.items()...)
+	}
+	return lines
+}
+
 // reportRemoval tells what removal did: the summary on info and, under -v, the
 // itemised list; -q leaves both out.
 func (s *session) reportRemoval(r *removal) {

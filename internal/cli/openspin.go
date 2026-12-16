@@ -17,7 +17,6 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cli/openspinargs"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
-	"github.com/ironsheep/PNut-Fusion/internal/p1/unused"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -91,13 +90,13 @@ func runOpenSpin(args []string, env Env) int {
 // when the run is not quiet, prints the top object's listing after them, and -d
 // with it the documentation, none of which a compile of DAT blocks alone has.
 //
-// -u compiles the program twice, the second time without the methods and
-// objects the first shows to be unused (package unused), and prints what it
-// left out between "Done." and the program's size. The first compile says
-// nothing of its walk, and the preprocessor's messages are printed once.
-// -t, -f and -s with -u compile once, for no image, without the size check;
-// -t prints the tree of that compile's walk, as it does without -u, where
-// OpenSpin prints the top file alone (ledger entry 38).
+// -u runs this program's dead-code removal, not OpenSpin's (package prune): the
+// program is compiled twice, the second time without what the first shows to be
+// unused, and the removal report (removal.lines) is printed between "Done." and
+// the program's size. The first compile says nothing of its walk, and the
+// preprocessor's messages are printed once. -t, -f and -s with -u compile the
+// program as they do without it, and -t prints the tree of the compile that is
+// left.
 //
 // The object cache options work as on the unified command line, but for the
 // modes that ask for another compile than a plain one (openSpinCacheMode); -v
@@ -199,21 +198,19 @@ func buildOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workD
 		pc.Reached = func(level int, file string) { out(treeLine(level, file)) }
 	}
 	var (
-		res     *program.Result
-		removal *unused.Report
-		err     error
+		res      *program.Result
+		rem      *removal
+		messages []preproc.Message
+		err      error
 	)
-	switch {
-	case cfg.Unused && !noImage:
-		res, removal, err = unused.Compile(pc)
-	case cfg.Unused:
-		pc.SkipSizeCheck = true
-		res, err = program.Compile(pc)
-	default:
+	if cfg.Unused {
+		res, rem, messages, err = compilePruned(pc)
+	} else {
 		pc.Analysis = env.AnalysisP1
 		res, err = program.Compile(pc)
+		messages = res.Messages
 	}
-	for _, m := range res.Messages {
+	for _, m := range messages {
 		_, _ = io.WriteString(env.Stderr, m.String()+"\n")
 	}
 	switch {
@@ -247,8 +244,8 @@ func buildOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workD
 			return 1
 		}
 	}
-	if removal != nil && !cfg.Quiet {
-		out(strings.Join(removal.Lines(cfg.Verbose), "\n") + "\n")
+	if rem != nil && !cfg.Quiet {
+		out(strings.Join(rem.lines(cfg.Verbose), "\n") + "\n")
 	}
 	if !noImage && !cfg.Quiet {
 		out("Program size is " + strconv.Itoa(len(image)) + " bytes\n")

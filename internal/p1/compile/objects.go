@@ -78,7 +78,7 @@ func (o *Object) listRoom(n int) bool {
 // in the object table, and each instance enters the table after what the
 // image holds: a long holding the file's number, which LinkChildren replaces.
 //
-// A file Drop drops enters no table and takes no number among ObjFiles: the
+// A file the used set drops enters no table and takes no number among ObjFiles: the
 // child's name is defined as an OBJ symbol of a file numbered among the
 // dropped children, which AdoptChildren gives the constants of its
 // interface.
@@ -191,22 +191,12 @@ func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 	return r.expect(symbols.End, errtext.ExpectedEnd)
 }
 
-// drops reports whether the object takes the child of file as its interface
-// only, and that interface.
-func (o *Object) drops(file string) (objfile.Interface, bool) {
-	if o.Drop == nil {
-		return nil, false
-	}
-	return o.Drop(file)
-}
-
 // dropsChild reports whether the object takes the child the OBJ line of the
-// symbol name declares, of file, as its interface only, and that interface. A
-// used set decides each line; Drop decides each file.
+// symbol name declares, of file, as its interface only, and that interface. The
+// used set decides each line; without one no child is dropped.
 func (o *Object) dropsChild(name, file string) (objfile.Interface, bool, error) {
 	if o.Used == nil {
-		in, dropped := o.drops(file)
-		return in, dropped, nil
+		return nil, false, nil
 	}
 	dropped, err := o.dropsInstance(name)
 	if err != nil || !dropped {

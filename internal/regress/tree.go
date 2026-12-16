@@ -125,12 +125,8 @@ func openSpinTreeFiles(stdout []byte) []string {
 }
 
 // treeFilesProblems returns the file names of OpenSpin's -t output that the
-// object tree in the stdout of the unified run lacks. Under removal, the run
-// was given -u: OpenSpin's -t writes no image, so its tree is the whole
-// program's, while the unified run writes an image with the unused objects
-// taken out, and its tree must be a part of OpenSpin's; the names returned are
-// then those of the unified tree that OpenSpin's lacks.
-func treeFilesProblems(openSpin, unified []byte, removal bool) []string {
+// object tree in the stdout of the unified run lacks.
+func treeFilesProblems(openSpin, unified []byte) []string {
 	section, ok := treeInOutput(unified)
 	if !ok {
 		return []string{"the unified run printed no object tree"}
@@ -139,26 +135,12 @@ func treeFilesProblems(openSpin, unified []byte, removal bool) []string {
 	if err != nil {
 		return []string{err.Error()}
 	}
-	openSpinFiles := openSpinTreeFiles(openSpin)
-	if removal {
-		inOpenSpin := map[string]bool{}
-		for _, name := range openSpinFiles {
-			inOpenSpin[name] = true
-		}
-		var problems []string
-		for _, name := range sources {
-			if !inOpenSpin[name] {
-				problems = append(problems, fmt.Sprintf("--tree has the file %q, which OpenSpin's tree does not", name))
-			}
-		}
-		return problems
-	}
 	have := map[string]bool{}
 	for _, name := range sources {
 		have[name] = true
 	}
 	var problems []string
-	for _, name := range openSpinFiles {
+	for _, name := range openSpinTreeFiles(openSpin) {
 		if !have[name] {
 			problems = append(problems, fmt.Sprintf("OpenSpin's tree has the file %q, which --tree does not", name))
 		}

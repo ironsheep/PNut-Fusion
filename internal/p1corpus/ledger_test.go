@@ -1,6 +1,7 @@
 package p1corpus
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -149,6 +150,53 @@ func TestManifestCheckCorrects(t *testing.T) {
 			t.Errorf("%s: error %v does not hold %q", tc.attrs, err, tc.want)
 		case tc.want != "" && !strings.Contains(err.Error(), "AREA-tests/MANIFEST:3: case a:"):
 			t.Errorf("%s: error %v does not name the manifest line", tc.attrs, err)
+		}
+	}
+}
+
+// TestManifestCheckAcceptsReferenceOnlyLegs holds that a run that only a
+// reference compiler is sent, an OpenSpin -u run, is checked against the ledger
+// as any other: its no-golden marker and its corrects= list are accepted when
+// the entries are the ledger's.
+func TestManifestCheckAcceptsReferenceOnlyLegs(t *testing.T) {
+	l, err := ReadLedger(writeLedger(t, goodLedger))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, attrs := range []string{"corrects=1", "no-golden=3 corrects=3", "no-golden=1 corrects=1,3"} {
+		m, err := Parse("AREA-tests/MANIFEST", strings.NewReader("case a\n\tfile top.spin\n\trun "+attrs+" top.spin quiet unused\n"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !m.Cases[0].Runs[0].Has(Unused) {
+			t.Fatalf("%s: the run is not a -u run", attrs)
+		}
+		if err := m.Check(l); err != nil {
+			t.Errorf("%s: a -u run is refused: %v", attrs, err)
+		}
+	}
+}
+
+// TestCommittedLedgerSaysThatUnusedIsNotOpenSpins holds the entries of OpenSpin's
+// defects in its -u to say that PNut-Fusion's -u is no longer its algorithm.
+func TestCommittedLedgerSaysThatUnusedIsNotOpenSpins(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join(corpusRoot, LedgerName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	text := string(data)
+	for _, n := range []int{1, 3, 4, 5, 6, 7, 38, 44} {
+		start := strings.Index(text, fmt.Sprintf("\n## %d. ", n))
+		if start < 0 {
+			t.Errorf("entry %d has no section", n)
+			continue
+		}
+		section := text[start+1:]
+		if end := strings.Index(section, "\n## "); end >= 0 {
+			section = section[:end]
+		}
+		if !strings.Contains(section, "-u` is no longer OpenSpin's algorithm") {
+			t.Errorf("entry %d does not say that PNut-Fusion's -u is no longer OpenSpin's algorithm", n)
 		}
 	}
 }

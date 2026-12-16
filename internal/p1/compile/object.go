@@ -73,21 +73,12 @@ type Object struct {
 	ChildLines [][]linetable.Record
 	// Options are the settings of the compile the object is part of.
 	Options Options
-	// Keep is the set of methods the object keeps; nil keeps every method. A
-	// method not kept has no symbol, no entry in the method table and no
-	// code, and the methods after it take its place in the table. A compile
-	// that removes methods compiles the object again with the set it keeps.
-	Keep MethodSet
-	// Drop decides, for the file an OBJ line names, as written, whether the
-	// object takes the child as its interface only, and returns the
-	// interface: the child is then not compiled, and its OBJ symbol names its
-	// constants alone. Nil drops no child.
-	Drop func(file string) (objfile.Interface, bool)
 	// Used, when set, is the used set the object compiles to: only the methods
 	// and variables it keeps are declared, a DAT region it removes emits
 	// nothing and defines no label, and an OBJ line it removes takes its child
-	// as the interface Interface gives. A method Keep does not keep is removed
-	// too. Nil keeps everything.
+	// as the interface Interface gives. A method not kept has no symbol, no
+	// entry in the method table and no code, and the methods after it take its
+	// place in the table. Nil keeps everything.
 	Used *Kept
 	// Interface returns the interface of the child of the file an OBJ line
 	// names, as written, for a line Used removes.
@@ -118,9 +109,9 @@ type Object struct {
 	// number names is the child at that index. A dropped child is not among
 	// them.
 	ObjFiles []string
-	// DroppedFiles are the files the object's OBJ lines name that Drop took as
-	// interfaces only, as written, one for each such line, in the order of the
-	// lines: the same file named by two lines is in it twice.
+	// DroppedFiles are the files the object's OBJ lines name that the used set
+	// took as interfaces only, as written, one for each such line, in the order
+	// of the lines: the same file named by two lines is in it twice.
 	DroppedFiles []string
 	// VarSize is the bytes the variables of the object and of its child
 	// instances take, a multiple of 4, which LinkChildren lays out.
@@ -164,10 +155,3 @@ type Object struct {
 	// regions numbers the DAT regions the compile of a used set applies.
 	regions regionCursor
 }
-
-// MethodSet is a set of an object's methods, by name in upper case, as
-// symbols.Fold makes it.
-type MethodSet map[string]bool
-
-// keeps reports whether the object keeps the method name, in upper case.
-func (o *Object) keeps(name string) bool { return o.Keep == nil || o.Keep[name] }

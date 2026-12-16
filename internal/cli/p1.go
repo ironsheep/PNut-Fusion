@@ -16,7 +16,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
-	"github.com/ironsheep/PNut-Fusion/internal/p1/unused"
+	"github.com/ironsheep/PNut-Fusion/internal/prune"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -113,10 +113,11 @@ func writeImage(dir, name string, data []byte) error {
 // place, under -m the memory map, and under --doc the interface document;
 // -t prints the map's object tree once the files are written. The
 // preprocessor's messages go to stderr as OpenSpin writes them, and an error
-// as a diagnostic, on stderr. Under -u the program is compiled as OpenSpin's -u compiles it (package
-// unused), and what the second compile left out is told in OpenSpin's lines
-// before the files written are announced; -q leaves them out. It returns the
-// exit code.
+// as a diagnostic, on stderr. Under -u the program is compiled under dead-code
+// removal (package prune), the build's report is told before the files
+// written are announced, and the map gains its REMOVED section; -q leaves the
+// report out. The preprocessor's messages are those of the program's compile
+// without removal, told once. It returns the exit code.
 func (s *session) compileP1() int {
 	o := &s.opts
 	var pre p1Intermediates
@@ -153,17 +154,19 @@ func (s *session) compileP1() int {
 		cfg.Cache = &program.CacheOptions{Store: s.store, Version: s.env.Version, Now: s.now(), NoServe: !mode.reads()}
 	}
 	var (
-		res     *program.Result
-		removal *unused.Report
-		err     error
+		res      *program.Result
+		rem      *removal
+		messages []preproc.Message
+		err      error
 	)
 	if o.Unused {
-		res, removal, err = unused.Compile(cfg)
+		res, rem, messages, err = compilePruned(cfg)
 	} else {
 		cfg.Analysis = s.env.AnalysisP1
 		res, err = program.Compile(cfg)
+		messages = res.Messages
 	}
-	for _, m := range res.Messages {
+	for _, m := range messages {
 		_, _ = io.WriteString(s.env.Stderr, m.String()+"\r\n")
 	}
 	// The files are written for each file that was loaded, even when the
@@ -184,14 +187,9 @@ func (s *session) compileP1() int {
 	if s.env.InspectP1 != nil {
 		s.env.InspectP1(res)
 	}
-	if removal != nil && !o.Quiet {
-		// The removal is told as OpenSpin tells it, in lines of its own, between
-		// the compile's lines and the lines that announce the files written.
-		// The lists of what was left out are the listing's: -l names them as -v does,
-		// since the listing it writes is of the program that is left.
-		for _, line := range removal.Lines(o.Verbose || s.writesListing()) {
-			s.report.raw(line + "\r\n")
-		}
+	if rem != nil {
+		s.removal = rem
+		s.reportRemoval(rem)
 	}
 	a := artifacts{binary: res.Image}
 	switch {
@@ -237,6 +235,20 @@ func (s *session) compileP1() int {
 		return 1
 	}
 	return 0
+}
+
+// compilePruned compiles the P1 program cfg names under dead-code removal. It
+// returns the compile that was made, the removal it did, and the
+// preprocessor's messages, which are those of the program's compile without
+// removal and are returned whether or not the build went on. The result and the
+// removal are nil when it failed.
+func compilePruned(cfg program.Config) (*program.Result, *removal, []preproc.Message, error) {
+	prog := program.NewProgram(cfg)
+	out, err := prune.Run(prog)
+	if err != nil {
+		return nil, nil, prog.Messages(), err
+	}
+	return out.Result, newRemoval(out, out.Result.Sizes()), prog.Messages(), nil
 }
 
 // errDatOnlyLayout is why a compile of DAT blocks alone has no memory map or

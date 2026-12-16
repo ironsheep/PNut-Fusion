@@ -50,6 +50,9 @@ type Error struct {
 	// placeOf names a line of Text by the file it came from and its number
 	// there; when it is nil, each line of Text is the same line of File.
 	placeOf func(n int) (file string, line int)
+	// overLimit is set for the error of an object that leaves too little of the
+	// EEPROM for its stack (msgRuntimeLimit), which removing code can cure.
+	overLimit bool
 }
 
 // msgEncoding is the line OpenSpin prints before the error of a file it

@@ -1,6 +1,7 @@
 package regress
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -219,8 +220,9 @@ func TestP1CasesFailAgainstABinaryThatPrintsNothing(t *testing.T) {
 	}
 }
 
-// TestP1ClassOfRuns holds the class a run is put in: an error golden first,
-// then -u, then a report mode, else plain; raw runs by their switches.
+// TestP1ClassOfRuns holds the class a run is put in: -u first, whatever its
+// golden, then an error golden, then a report mode, else plain; raw runs by
+// their switches.
 func TestP1ClassOfRuns(t *testing.T) {
 	run := func(terms ...p1corpus.Term) p1corpus.Run {
 		r := p1corpus.Run{Top: "top.spin"}
@@ -242,12 +244,12 @@ func TestP1ClassOfRuns(t *testing.T) {
 		{"doc", run(p1corpus.Doc), P1ClassReport},
 		{"tree", run(p1corpus.Quiet, p1corpus.Tree), P1ClassReport},
 		{"files", run(p1corpus.Quiet, p1corpus.Files), P1ClassReport},
-		{"unused", run(p1corpus.Quiet, p1corpus.Unused), P1ClassUnused},
-		{"unused listing is -u", run(p1corpus.Unused, p1corpus.Listing), P1ClassUnused},
+		{"unused", run(p1corpus.Quiet, p1corpus.Unused), P1ClassReferenceOnly},
+		{"unused listing is -u", run(p1corpus.Unused, p1corpus.Listing), P1ClassReferenceOnly},
 		{"raw empty", p1corpus.Run{Raw: true}, P1ClassPlain},
 		{"raw -h", p1corpus.Run{Raw: true, RawArgs: []string{"-h"}}, P1ClassPlain},
 		{"raw -q -o value", p1corpus.Run{Raw: true, RawArgs: []string{"-q", "-o", "-u", "top.spin"}}, P1ClassPlain},
-		{"raw -u", p1corpus.Run{Raw: true, RawArgs: []string{"-u", "top.spin"}}, P1ClassUnused},
+		{"raw -u", p1corpus.Run{Raw: true, RawArgs: []string{"-u", "top.spin"}}, P1ClassReferenceOnly},
 		{"raw -v", p1corpus.Run{Raw: true, RawArgs: []string{"-v", "top.spin"}}, P1ClassReport},
 		{"raw -I value -t", p1corpus.Run{Raw: true, RawArgs: []string{"-I", "-v", "-t", "top.spin"}}, P1ClassReport},
 	} {
@@ -256,7 +258,8 @@ func TestP1ClassOfRuns(t *testing.T) {
 		}
 	}
 
-	// An error golden wins over the switches: the fixture's -q -u run that fails.
+	// -u wins over an error golden: the fixture's -q -u run that fails with
+	// OpenSpin is the reference's alone.
 	area := filepath.Join(p1FixtureRoot, "UNUSED-tests")
 	m, err := p1corpus.Load(area)
 	if err != nil {
@@ -269,9 +272,9 @@ func TestP1ClassOfRuns(t *testing.T) {
 	}
 	want := map[string]P1Class{
 		"cognew_order_fail [top.spin quiet]":        P1ClassPlain,
-		"cognew_order_fail [top.spin quiet unused]": P1ClassError,
-		"um_string_call [ctl.spin unused listing]":  P1ClassUnused,
-		"ume_verbose [top.spin unused tree]":        P1ClassUnused,
+		"cognew_order_fail [top.spin quiet unused]": P1ClassReferenceOnly,
+		"um_string_call [ctl.spin unused listing]":  P1ClassReferenceOnly,
+		"ume_verbose [top.spin unused tree]":        P1ClassReferenceOnly,
 	}
 	for k, v := range want {
 		if got[k] != v {
@@ -285,8 +288,13 @@ func TestP1ClassOfRuns(t *testing.T) {
 var elapsedTime = regexp.MustCompile(` in [0-9]+\.[0-9]s`)
 
 // TestP1GateRunsListedAreasAndClasses runs the fixture corpus under gates and
-// holds which compiles happen and what is reported as held back.
+// holds which compiles happen and what is reported as held back and as
+// reference-only: the fixture's -u runs are never compiled, whatever the gate
+// lists, and are counted as reference-only, not as held back.
 func TestP1GateRunsListedAreasAndClasses(t *testing.T) {
+	refOnly := func(n int) string {
+		return fmt.Sprintf("P1: reference-only: %d runs, sent to the reference compiler only: %s\n", n, referenceOnlyReason)
+	}
 	for _, tc := range []struct {
 		name  string
 		gate  *p1Gate
@@ -302,21 +310,21 @@ func TestP1GateRunsListedAreasAndClasses(t *testing.T) {
 				"eeprom_forms: -q -e -M 65536 top.spin",
 			},
 			"P1: 3 runs executed on the binary; areas listed: UNUSED, CLI, PROGRAMS\n" +
+				refOnly(7) +
 				"P1: class report is not listed: 0 runs held back\n" +
-				"P1: class -u is not listed: 6 runs held back\n" +
-				"P1: class error is not listed: 1 runs held back\n"},
+				"P1: class error is not listed: 0 runs held back\n"},
 		{"no area listed",
 			&p1Gate{classes: P1Classes},
 			nil,
-			"P1: 0 runs executed on the binary; areas listed: none\n"},
+			"P1: 0 runs executed on the binary; areas listed: none\n" + refOnly(7)},
 		{"nothing listed",
 			&p1Gate{},
 			nil,
 			"P1: 0 runs executed on the binary; areas listed: none\n" +
+				refOnly(7) +
 				"P1: class plain is not listed: 3 runs held back\n" +
 				"P1: class report is not listed: 0 runs held back\n" +
-				"P1: class -u is not listed: 6 runs held back\n" +
-				"P1: class error is not listed: 1 runs held back\n"},
+				"P1: class error is not listed: 0 runs held back\n"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			runner := &cannedRunner{answers: fixtureAnswers()}
@@ -355,6 +363,9 @@ func TestP1GateSelection(t *testing.T) {
 		{g, "VAR", P1ClassPlain, false},
 		{nil, "VAR", P1ClassError, true},
 		{&p1Gate{}, "CON", P1ClassPlain, false},
+		// No list can send the reference-only class to PNut-Fusion's compiler.
+		{&p1Gate{areas: []string{"CON"}, classes: []P1Class{P1ClassReferenceOnly}}, "CON", P1ClassReferenceOnly, false},
+		{nil, "CON", P1ClassReferenceOnly, true},
 	} {
 		if got := tc.gate.admits(tc.area, tc.class); got != tc.want {
 			t.Errorf("admits(%s, %s) = %v, want %v", tc.area, tc.class, got, tc.want)
@@ -390,9 +401,54 @@ func TestP1GateNamesWhatItHoldsBack(t *testing.T) {
 		}
 	}
 	gate := &p1Gate{areas: areas, classes: []P1Class{P1ClassPlain, P1ClassReport, P1ClassError}}
-	if got, want := gate.unlisted(), []string{"area OBJ", "class -u"}; !slices.Equal(got, want) {
+	if got, want := gate.unlisted(), []string{"area OBJ"}; !slices.Equal(got, want) {
 		t.Errorf("unlisted = %q, want %q", got, want)
 	}
+	gate.classes = []P1Class{P1ClassPlain}
+	if got, want := gate.unlisted(), []string{"area OBJ", "class report", "class error"}; !slices.Equal(got, want) {
+		t.Errorf("unlisted = %q, want %q", got, want)
+	}
+}
+
+// TestP1ReferenceOnlyHidesNoOtherRun holds the reference-only class to the -u
+// runs of the P1 corpus: every run whose options include -u is in it, and no
+// other run is, so the class cannot keep a run from PNut-Fusion's compiler
+// that is not an OpenSpin -u run. A run outside it is sent whenever its area
+// and class are listed, and the committed lists list them all. The count of the
+// class is logged.
+func TestP1ReferenceOnlyHidesNoOtherRun(t *testing.T) {
+	root := filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root))
+	gate := enabledP1Gate()
+	var referenceOnly, sent int
+	for _, suite := range P1Suites {
+		area := filepath.Join(root, suite.Dir)
+		m, err := p1run.Load(area, suite.Kind)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range m.Cases {
+			for _, run := range c.Runs {
+				leg := p1Leg{area: area, kind: suite.Kind, m: m, c: c, run: run}
+				asksForUnused := slices.Contains(leg.terms(), p1corpus.Unused)
+				class := leg.class()
+				switch {
+				case asksForUnused && class != P1ClassReferenceOnly:
+					t.Errorf("%s/%s [%s] asks for -u and is in class %q", suite.Name, c.Name, run.ID(), class)
+				case !asksForUnused && class == P1ClassReferenceOnly:
+					t.Errorf("%s/%s [%s] does not ask for -u and is reference-only", suite.Name, c.Name, run.ID())
+				}
+				switch {
+				case class == P1ClassReferenceOnly:
+					referenceOnly++
+				case gate.admits(suite.Name, class):
+					sent++
+				default:
+					t.Errorf("%s/%s [%s] (class %q) is held back by the committed lists", suite.Name, c.Name, run.ID(), class)
+				}
+			}
+		}
+	}
+	t.Logf("%d reference-only runs, %d runs sent to the binary", referenceOnly, sent)
 }
 
 // TestP1CompilerSelection holds how TestP1 picks its compiler.

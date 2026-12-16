@@ -107,7 +107,7 @@ func (l *cacheLeg) report(target string) string {
 	return fmt.Sprintf("%s object cache: each run compiled twice with -C and a cache folder of its own, each compile judged against the goldens; "+
 		"served: %d runs read the cache, %d of them filled it with the first compile and the second left it unchanged in %d; "+
 		"written through: %d runs under -v, -s or -d, %d of them filled it and the second changed it in %d; "+
-		"untouched: %d runs under -u or -c, %d of them left it empty after both compiles; "+
+		"untouched: %d runs under -c, %d of them left it empty after both compiles; "+
 		"%d runs have no word to put the options before and were not run; %s\n",
 		target,
 		serves.runs, serves.filled, serves.filled-serves.changed,

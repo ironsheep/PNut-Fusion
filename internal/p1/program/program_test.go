@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
@@ -72,6 +73,45 @@ func TestErrorsArePlacedInTheirOwnFile(t *testing.T) {
 				t.Errorf("%s, line tables %v: error\n%v\nwant\n%s", tc.name, lines, err, tc.want)
 			}
 		}
+	}
+}
+
+// A FILE line's open counts toward the run's limit of opens like any other.
+// The opens before it are #includes of one file, each of which counts: with
+// the log one short of the limit the FILE line's open fits, and with the log
+// full it stops the run with too many files.
+func TestDataFileOpenCountsTowardTheLimit(t *testing.T) {
+	dir := writeFiles(t, map[string]string{"d.bin": "x", "e.spin": "' e\n"})
+	compileWith := func(includes int, file bool) (*Result, error) {
+		top := strings.Repeat("#include \"e.spin\"\n", includes) + "PUB main\n"
+		if file {
+			top += "DAT\n  file \"d.bin\"\n"
+		}
+		if err := os.WriteFile(filepath.Join(dir, "top.spin"), []byte(top), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return compileIn(dir, "top.spin", Config{Preprocess: preproc.OpenSpin(false)})
+	}
+	opens := func(includes int, file bool) int {
+		res, err := compileWith(includes, file)
+		if err != nil {
+			t.Fatalf("%d includes, FILE line %v: %v", includes, file, err)
+		}
+		return len(res.Opened)
+	}
+	base := opens(0, false)
+	if per := opens(1, false) - base; per != 1 {
+		t.Fatalf("an #include made %d opens, want 1", per)
+	}
+	if per := opens(0, true) - base; per != 1 {
+		t.Fatalf("a FILE line made %d opens, want 1", per)
+	}
+	full := source.MaxOpens - base
+	if got := opens(full-1, true); got != source.MaxOpens {
+		t.Errorf("with one open to spare the FILE line made the run open %d files, want %d", got, source.MaxOpens)
+	}
+	if _, err := compileWith(full, true); !errors.Is(err, source.ErrTooManyFiles) {
+		t.Errorf("with the log full the FILE line gave error %v, want too many files", err)
 	}
 }
 
@@ -159,6 +199,11 @@ func TestCompileKeyDefines(t *testing.T) {
 	}
 }
 
+// dropsObjects is a used set that removes every OBJ line and keeps all else.
+type dropsObjects struct{}
+
+func (dropsObjects) Kept(n dce.Node) (kept, ok bool) { return n.Kind != dce.Instance, true }
+
 // A child taken as its interface only gives its constants to obj#name, and
 // nothing else: its file is not opened, it has no entry in the object table,
 // no variables and no bytes, and its methods are not names. The top object
@@ -172,11 +217,14 @@ func TestInterfaceOnlyAdoption(t *testing.T) {
 	})
 	in := objfile.Interface{{Kind: objfile.Con, Name: "N", Value: 5}, {Kind: objfile.Pub, Name: "GO"}}
 	var asked []string
-	drop := func(_ Key, file string) (objfile.Interface, bool) {
-		asked = append(asked, file)
-		return in, true
+	cfg := Config{
+		Used: dropsObjects{},
+		Interface: func(file string) (objfile.Interface, bool) {
+			asked = append(asked, file)
+			return in, true
+		},
 	}
-	res, err := compileIn(dir, "top.spin", Config{Drop: drop})
+	res, err := compileIn(dir, "top.spin", cfg)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -209,7 +257,7 @@ func TestInterfaceOnlyAdoption(t *testing.T) {
 	}; !bytes.Equal(res.Image, want) {
 		t.Errorf("image\n got % X\nwant % X", res.Image, want)
 	}
-	_, err = compileIn(dir, "calls.spin", Config{Drop: drop})
+	_, err = compileIn(dir, "calls.spin", cfg)
 	want := "calls.spin(4:5) : error : Expected a subroutine name\nLine:\n  c.go\nOffending Item: go\n"
 	if err == nil || err.Error() != want {
 		t.Errorf("error %v, want:\n%s", err, want)
@@ -238,23 +286,6 @@ func TestResultConstant(t *testing.T) {
 	}
 }
 
-// A compile that continues another begins from the preprocessor state the
-// other ended in, in place of the command line's defines, and ends in it.
-func TestContinueBeginsFromThatState(t *testing.T) {
-	dir := writeFiles(t, map[string]string{"top.spin": "#ifdef FROM_BEFORE\nPUB main\n  return 1\n#endif\n"})
-	state := preproc.State{Defs: preproc.Defs{}.Define("FROM_BEFORE", "7")}
-	res, err := compileIn(dir, "top.spin", Config{Continue: &state, Defines: preproc.Defs{}.Define("GIVEN", "1")})
-	if err != nil {
-		t.Fatalf("the define of the other compile is not in force: %v", err)
-	}
-	if v, ok := res.State.Defs.Lookup("FROM_BEFORE"); !ok || v != "7" {
-		t.Errorf("FROM_BEFORE is %q, %v after the compile", v, ok)
-	}
-	if _, ok := res.State.Defs.Lookup("GIVEN"); ok {
-		t.Error("a define of the command line is in force in a compile that continues another")
-	}
-}
-
 // A name that a folder spells in two ways, neither the name as written, is
 // ambiguous, and the compile says so at the OBJ line's file.
 func TestAmbiguousChildFileIsRefused(t *testing.T) {
@@ -269,17 +300,5 @@ func TestAmbiguousChildFileIsRefused(t *testing.T) {
 	_, err := compileIn(dir, "top.spin", Config{})
 	if err == nil || !strings.Contains(err.Error(), "is ambiguous") {
 		t.Errorf("error %v, want one that says the file is ambiguous", err)
-	}
-}
-
-// A FILE line's file is an open too: one past the most a run may open is "Too
-// many files!", which no data file is read after.
-func TestDataFileOpenPastTheLimit(t *testing.T) {
-	dir := writeFiles(t, map[string]string{"top.spin": "PUB main\nDAT\nblob file \"d.bin\"\n", "d.bin": "x"})
-	if _, err := compileIn(dir, "top.spin", Config{OpensBefore: source.MaxOpens - 1}); !errors.Is(err, source.ErrTooManyFiles) {
-		t.Errorf("error %v, want too many files", err)
-	}
-	if _, err := compileIn(dir, "top.spin", Config{OpensBefore: source.MaxOpens - 2}); err != nil {
-		t.Errorf("with one open to spare: %v", err)
 	}
 }

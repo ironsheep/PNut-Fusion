@@ -496,7 +496,7 @@ func TestNoServeWritesThrough(t *testing.T) {
 func TestCacheUnusedByDatOnlyAndRemoval(t *testing.T) {
 	dir := filepath.Join(corpus, "PROGRAMS", "FemtoBasic")
 	s := openStore(t)
-	for _, cfg := range []Config{{DatOnly: true}, {SkipSizeCheck: true}, {OpensBefore: 1}} {
+	for _, cfg := range []Config{{DatOnly: true}, {SkipSizeCheck: true}} {
 		cfg.Cache = &CacheOptions{Store: s, Version: "test"}
 		_, _ = compileIn(dir, "FemtoBasic.spin", cfg)
 	}

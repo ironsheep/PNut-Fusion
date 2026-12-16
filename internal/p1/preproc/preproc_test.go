@@ -525,7 +525,10 @@ func TestIncludeChainEndsAtTheFileLimit(t *testing.T) {
 // limit of the open log ends the run.
 func TestIncludeOfAMissingFileEndsAtTheFileLimit(t *testing.T) {
 	files := memFS{"top.spin": "\n#include \"missing.spin\"\n"}
-	log := &source.OpenLog{Max: 1, Before: 1}
+	log := &source.OpenLog{Max: 1}
+	if err := log.Record("top.spin"); err != nil {
+		t.Fatal(err)
+	}
 	_, err := preproc.Run("top.spin", []byte(files["top.spin"]), preproc.State{}, preproc.Env{Files: files, Opens: log})
 	if !errors.Is(err, source.ErrTooManyFiles) {
 		t.Fatalf("err %v, want ErrTooManyFiles", err)

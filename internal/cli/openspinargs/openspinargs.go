@@ -83,7 +83,7 @@ type Config struct {
 	Quiet         bool // -q, or implied by -t, -f or -s
 	Verbose       bool // -v
 	Symbols       bool // -s: the top object's PUB and CON symbols
-	Unused        bool // -u: unused method elimination
+	Unused        bool // -u: OpenSpin's unused method elimination; here the dead-code removal
 	Preprocess    bool // the preprocessor runs; -p clears it
 	AltPreprocess bool // -a: the alternative preprocessor rules
 

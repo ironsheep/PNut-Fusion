@@ -11,7 +11,9 @@ import (
 )
 
 // removalHeader opens the removal block a compile with unused method
-// elimination prints when it is not quiet.
+// elimination prints when it is not quiet. Only OpenSpin prints it: the block is
+// read from a run of a reference compiler and from a capture of one, and
+// PNut-Fusion's -u reports in its own words.
 const removalHeader = "Unused Method Elimination:"
 
 // removalClose is the line that closes the removal block: 26 dashes. The

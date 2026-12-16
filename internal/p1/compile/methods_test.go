@@ -12,6 +12,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
@@ -19,6 +20,19 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 )
+
+// MethodSet is a set of an object's methods, by name in upper case, as
+// symbols.Fold makes it, as a used set that keeps these methods and everything
+// else.
+type MethodSet map[string]bool
+
+// Kept implements UsedSet.
+func (s MethodSet) Kept(n dce.Node) (kept, ok bool) {
+	if n.Kind != dce.Method {
+		return true, true
+	}
+	return s[n.Name], true
+}
 
 // compileSpin compiles f, an object with no children, through its methods,
 // in OpenSpin's order of stages, keeping the methods keep (nil keeps all).
@@ -44,7 +58,10 @@ type spinConfig struct {
 func compileSpinWith(f *token.File, cfg spinConfig) *compiled {
 	syms := symbols.NewTable()
 	lines := &linetable.Table{}
-	o := &Object{Text: f, Symbols: syms, Image: NewImage(defaultLimit, lines), Files: cfg.files, Doc: 1, Options: cfg.opts, Keep: cfg.keep}
+	o := &Object{Text: f, Symbols: syms, Image: NewImage(defaultLimit, lines), Files: cfg.files, Doc: 1, Options: cfg.opts}
+	if cfg.keep != nil {
+		o.Used = NewKept(cfg.keep, "test")
+	}
 	c := &compiled{f: f, lines: lines, o: o}
 	if err := o.Image.Reserve(4); err != nil {
 		panic(err)

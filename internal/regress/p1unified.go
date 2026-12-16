@@ -19,9 +19,10 @@ import (
 // what the run's class can be compared on. The goldens are OpenSpin's, so
 // the leg compares what both command lines must agree on: the image, for a
 // failing run the exit code and the error, and for a run that reports (-v,
-// -u) the information of OpenSpin's report in the unified one (p1same.go). A
+// -v) the information of OpenSpin's report in the unified one (p1same.go). A
 // run with no unified form, or whose outcome the unified command line rightly
-// changes, is skipped by name, with its reason.
+// changes, is skipped by name, with its reason. A -u run is skipped: its goldens
+// are OpenSpin's unused method elimination, which the unified -u does not follow.
 
 // unifiedClass is how the unified leg compares a run.
 type unifiedClass string
@@ -55,21 +56,22 @@ var unifiedClasses = []unifiedClass{unifiedImage, unifiedError, unifiedErrorDire
 
 // The reasons a run is skipped by the unified leg.
 const (
-	skipNoGolden     = "no golden: an entry of the ledger"
-	skipHelp         = "raw -h: the unified help is its own transcript"
-	skipOutputWhole  = "-o's value is taken whole: the unified -o takes the next word, a switch included"
-	skipDefineValue  = "-D NAME=value: the unified command line refuses it"
-	skipDefineAfterP = "-p then -D: OpenSpin refuses the order; the unified command line has no order rule"
-	skipAltRules     = "-a: OpenSpin's alternate preprocessor rules exist only under --openspin"
-	skipSymbols      = "-s: no unified form"
-	skipFiles        = "-f: no unified form; --archive is proved on its own"
-	skipDocError     = "-d: the unified command line builds no documentation, so the error is the documentation's"
-	skipUnplanned    = "no unified expectation is defined for the run's outcome"
+	skipReferenceOnly = "-u: the goldens are OpenSpin's unused method elimination, which PNut-Fusion's -u does not follow"
+	skipNoGolden      = "no golden: an entry of the ledger"
+	skipHelp          = "raw -h: the unified help is its own transcript"
+	skipOutputWhole   = "-o's value is taken whole: the unified -o takes the next word, a switch included"
+	skipDefineValue   = "-D NAME=value: the unified command line refuses it"
+	skipDefineAfterP  = "-p then -D: OpenSpin refuses the order; the unified command line has no order rule"
+	skipAltRules      = "-a: OpenSpin's alternate preprocessor rules exist only under --openspin"
+	skipSymbols       = "-s: no unified form"
+	skipFiles         = "-f: no unified form; --archive is proved on its own"
+	skipDocError      = "-d: the unified command line builds no documentation, so the error is the documentation's"
+	skipUnplanned     = "no unified expectation is defined for the run's outcome"
 )
 
 // unifiedSkips is every reason, in the order the leg tests and reports them:
 // a run with two reasons is skipped for the first.
-var unifiedSkips = []string{skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipDocError, skipUnplanned}
+var unifiedSkips = []string{skipReferenceOnly, skipNoGolden, skipHelp, skipOutputWhole, skipDefineValue, skipDefineAfterP, skipAltRules, skipSymbols, skipFiles, skipDocError, skipUnplanned}
 
 // unifiedPlan is how the unified leg treats one run: skipped for a reason,
 // or compared by its class on what the goldens say.
@@ -107,6 +109,8 @@ func (l p1Leg) unifiedPlan() unifiedPlan {
 	terms := l.terms()
 	defines, definesAfterP := openSpinDefines(l.run)
 	switch {
+	case slices.Contains(terms, p1corpus.Unused):
+		return skip(skipReferenceOnly)
 	case l.run.NoGolden != 0:
 		return skip(skipNoGolden)
 	case l.run.Raw && slices.Equal(l.run.RawArgs, []string{"-h"}):

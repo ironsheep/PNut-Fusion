@@ -22,7 +22,7 @@
 // its OBJ symbol gives the constants an interface supplied for it, but it is
 // not loaded or compiled, and it has no file number, no entry in the object
 // table, no variables and no bytes in the image. A compile that removes
-// unused code takes its dropped objects so (Config.Drop).
+// unused code takes its dropped objects so (Config.Used).
 package program
 
 import (
@@ -74,15 +74,6 @@ type Config struct {
 	// Defines are the names the command line defines, in force when the top
 	// file's preprocess begins.
 	Defines preproc.Defs
-	// Continue, when set, is the preprocessor state the compile begins from,
-	// in place of Defines: the state an earlier compile ended in (Result.State).
-	// OpenSpin's compile for -u carries the defines of its first compile into
-	// its second.
-	Continue *preproc.State
-	// OpensBefore is how many files an earlier compile opened: they count
-	// against the most files a run may open, as OpenSpin's second compile for
-	// -u counts the first's.
-	OpensBefore int
 	// Preprocess are the rules of the preprocessor.
 	Preprocess preproc.Options
 	// EepromSize is the size of the EEPROM, which is also the most memory an
@@ -124,18 +115,9 @@ type Config struct {
 	// first compile: here is each compile's own object.
 	Compiled func(*Object)
 	// SkipSizeCheck leaves out the check that each object fits the runtime
-	// memory, as OpenSpin's first compile for its -u does.
+	// memory, as the analysis compile of a removal (Program) does: the emit
+	// compile checks it, when the unused code is out.
 	SkipSizeCheck bool
-	// Keep returns the methods to keep of the object with the given key, whose
-	// file is named file (Object.Name); nil, or a nil set, keeps every method.
-	// The file is given because a compile that continues another (Continue)
-	// may start an object from other defines than the first compile did, which
-	// makes its key another, though it is the same object.
-	Keep func(key Key, file string) compile.MethodSet
-	// Drop decides, for the file an OBJ line of the object with key parent
-	// names, as written, whether the object takes the child as its interface
-	// only, and returns the interface. Nil drops no child.
-	Drop func(parent Key, file string) (objfile.Interface, bool)
 	// Lines records the line table of each object's image, and of the
 	// program's (Result.Lines). It changes no byte of what the compile makes.
 	// An object served from the object cache has no line table, and the files
@@ -144,8 +126,8 @@ type Config struct {
 	// Cache, when set, keeps each object the compile finishes below the top in
 	// the object cache, and serves an object from it, with the objects below
 	// it, where it finds the object unchanged (cache.go). A compile of DAT
-	// blocks alone, and the compiles of a removal of unused code (Continue,
-	// OpensBefore, SkipSizeCheck, Keep and Drop), use no cache.
+	// blocks alone, and the compiles of a removal of unused code (Analysis,
+	// Used and SkipSizeCheck), use no cache.
 	Cache *CacheOptions
 	// Analysis, when set, is given what each object declares and what its
 	// code names, for dead-code removal. An object's key there is its object
@@ -161,8 +143,7 @@ type Config struct {
 	// removes takes its child as its interface only, which Interface gives. The
 	// two compiles must read the same objects, so they are given the same
 	// settings but for Analysis and Used. A compile with a used set uses no
-	// cache, and Keep and Drop, which remove by method and by file, may be set
-	// besides. It is not given together with Analysis.
+	// cache. It is not given together with Analysis.
 	Used compile.UsedSet
 	// Interface returns, for the file an OBJ line names, as written, the
 	// interface of the object it names, as the compile that analysed made it,
@@ -188,9 +169,7 @@ type CacheOptions struct {
 
 // caches reports whether the compile uses the object cache.
 func (cfg *Config) caches() bool {
-	return cfg.Cache != nil && !cfg.DatOnly && cfg.Continue == nil && cfg.OpensBefore == 0 &&
-		!cfg.SkipSizeCheck && cfg.Keep == nil && cfg.Drop == nil && cfg.Analysis == nil &&
-		cfg.Used == nil
+	return cfg.Cache != nil && !cfg.DatOnly && !cfg.SkipSizeCheck && cfg.Analysis == nil && cfg.Used == nil
 }
 
 // Object is a compiled object: what a parent links of it, and what the
@@ -225,7 +204,7 @@ type Object struct {
 	// names its source gives them.
 	Names compile.Names
 	// Dropped are the files the object's OBJ lines name that the compile took
-	// as interfaces only (Config.Drop), as written, one for each such line.
+	// as interfaces only (Config.Used), as written, one for each such line.
 	Dropped []string
 	// Clock is the clock and stack the object's constants set.
 	Clock clock.Result
