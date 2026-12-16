@@ -46,22 +46,32 @@ func (o *object) getObj() (token.Token, error) {
 // objMember reads the name after obj. and returns what it is in the child
 // object: a method, a constant or a structure.
 func (o *object) objMember(obj token.Token) (spin2.ElementType, uint32, error) {
+	typ, v, _, err := o.objMemberNamed(obj)
+	return typ, v, err
+}
+
+// objMemberNamed is objMember with the member's name, upper case. A
+// constant or structure it reads is a use of the child's interface.
+func (o *object) objMemberNamed(obj token.Token) (spin2.ElementType, uint32, string, error) {
 	if name, ok := o.getSymbol(); ok {
 		id := int(obj.Bits() >> 24)
 		if sym, ok := o.lookupIn(name, id); ok && !o.keyTaken(name, id) {
 			switch sym.Type {
 			case spin2.TypeObjPub:
-				return spin2.TypeObjPub, sym.Value, nil
+				return spin2.TypeObjPub, sym.Value, name, nil
 			case spin2.TypeObjConInt:
-				return spin2.TypeConInt, sym.Value, nil
+				o.rec.constantUse(obj)
+				return spin2.TypeConInt, sym.Value, name, nil
 			case spin2.TypeObjConFloat:
-				return spin2.TypeConFloat, sym.Value, nil
+				o.rec.constantUse(obj)
+				return spin2.TypeConFloat, sym.Value, name, nil
 			case spin2.TypeObjConStruct:
-				return spin2.TypeConStruct, sym.Value, nil
+				o.rec.constantUse(obj)
+				return spin2.TypeConStruct, sym.Value, name, nil
 			}
 		}
 	}
-	return 0, 0, errtext.ExpectedObjectMember
+	return 0, 0, "", errtext.ExpectedObjectMember
 }
 
 // keyTaken reports whether a name other than the member name of child id

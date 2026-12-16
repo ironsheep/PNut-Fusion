@@ -1,8 +1,11 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
 // varOp is what the bytecode does with a variable once it is set up.
@@ -37,6 +40,13 @@ type varRef struct {
 
 	structBWL  bool   // a structure path that ends at a BYTE, WORD or LONG
 	structSize uint32 // the size of the structure, or of the member
+
+	// name is the variable's name as the statement wrote it, upper case; ""
+	// for a pointer a structure path reads.
+	name string
+	// whole is set when the address of a structure is taken for its own
+	// bytes alone: a copy, a compare or a fill.
+	whole bool
 }
 
 func isStruct(t spin2.ElementType) bool {
@@ -97,7 +107,7 @@ func (o *object) checkVariable() (*varRef, bool, error) {
 	case spin2.TypeSend:
 		typ, addr = spin2.TypeRegister, msendReg
 	}
-	v := &varRef{typ: typ, addr: addr, next: c.mark()}
+	v := &varRef{typ: typ, addr: addr, next: c.mark(), name: c.cur.Name}
 	if !isStruct(typ) {
 		v.addr &= 0xFFFFF
 	}
@@ -136,6 +146,7 @@ func (o *object) checkVariable() (*varRef, bool, error) {
 			v.typ = inner + 4
 			v.addr = innerValue
 			v.next = c.mark()
+			v.name = t.Name
 			return v, true, nil
 		}
 		switch inner {
@@ -152,6 +163,7 @@ func (o *object) checkVariable() (*varRef, bool, error) {
 		typ = c.cur.Type
 		v.typ, v.addr = typ, c.cur.Bits()
 		v.next = c.mark()
+		v.name = c.cur.Name
 		if isStruct(typ) {
 			return v, true, o.checkStructVariable(v)
 		}
@@ -293,19 +305,22 @@ func (o *object) checkVarBitfield(v *varRef) error {
 	if err := c.expect(spin2.TypeLeftb, errtext.ExpectedLeftBrack); err != nil {
 		return err
 	}
-	_, ok, err := o.skipExpressionCheckCon()
+	first, ok, err := o.skipExpressionCheckCon()
 	if err != nil {
 		return err
 	}
 	v.bitfieldConst = ok
+	v.bitfieldDesc = first & 0x3FF
 	if c.accept(spin2.TypeDotdot) {
-		_, ok, err := o.skipExpressionCheckCon()
+		second, ok, err := o.skipExpressionCheckCon()
 		if err != nil {
 			return err
 		}
 		if !ok {
 			v.bitfieldConst = false
 		}
+		low := second & 0x3FF
+		v.bitfieldDesc = ((v.bitfieldDesc-low)&0x1F)<<5 | low&0x1F
 	}
 	return c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack)
 }
@@ -360,7 +375,9 @@ func (o *object) compileIndexCheckCon() (uint32, bool, error) {
 // skipExpression reads an expression and writes nothing for it.
 func (o *object) skipExpression() error {
 	at := o.image.offset()
+	o.rec.mute()
 	err := o.compileExpression()
+	o.rec.unmute()
 	o.image.setOffset(at)
 	return err
 }
@@ -369,7 +386,9 @@ func (o *object) skipExpression() error {
 // returns its value if it is a constant.
 func (o *object) skipExpressionCheckCon() (uint32, bool, error) {
 	at := o.image.offset()
+	o.rec.mute()
 	v, ok, err := o.compileExpressionCheckCon()
+	o.rec.unmute()
 	o.image.setOffset(at)
 	return v, ok, err
 }
@@ -485,6 +504,7 @@ func (o *object) compileVarAt(v *varRef) error {
 			size:   v.size,
 			op:     opRead,
 			assign: v.modifier,
+			name:   v.name,
 		}
 		if v.modifier != 0 {
 			ptr.op = opAssign
@@ -510,6 +530,9 @@ func (o *object) compileVarAt(v *varRef) error {
 		st, err := o.compileStructSetup(v.typ, v.addr, v.modifier)
 		if err != nil {
 			return err
+		}
+		if v.typ == spin2.TypeVarStruct && (st.flags != structBWL || st.indexMode > 1) {
+			o.noteStruct(v, st)
 		}
 		if st.flags != structBWL {
 			if v.op == opAssign {
@@ -559,16 +582,25 @@ func (o *object) compileVarAt(v *varRef) error {
 	case spin2.TypeRegister:
 		return o.compileRegister(v)
 	case spin2.TypeSize:
+		base := o.addressBase()
+		o.rec.openBase(base.name)
 		if err := o.compileIndex(); err != nil {
 			return err
 		}
+		o.rec.closeBase()
 		if v.index {
+			if base.name != "" {
+				base.idx, base.known = o.peekIndex()
+			}
 			if err := o.compileIndex(); err != nil {
 				return err
 			}
 			o.emit(spin2.BcSetupBytePbPi + spin2.ByteCode(v.size))
 		} else {
 			o.emit(spin2.BcSetupBytePa + spin2.ByteCode(v.size))
+		}
+		if base.name != "" {
+			o.noteBase(v, base)
 		}
 		return o.compileVarTail(v)
 	}
@@ -581,6 +613,7 @@ func (o *object) compileVarAt(v *varRef) error {
 	firstLong := v.size == 2 && v.addr&3 == 0 && v.addr < 16*4 && !v.index
 	switch {
 	case v.typ == spin2.TypeVarByte && firstLong:
+		o.noteVar(v, 0, true)
 		o.emit(spin2.BcSetupVar0_15 + spin2.ByteCode(v.addr>>2))
 		return o.compileVarTail(v)
 	case v.typ == spin2.TypeLocByte && firstLong:
@@ -620,6 +653,9 @@ func (o *object) compileVarAt(v *varRef) error {
 		if err != nil {
 			return err
 		}
+		if v.typ == spin2.TypeVarByte {
+			o.noteVar(v, idx, ok)
+		}
 		if ok {
 			o.emit(access)
 			o.emitRfvar(v.addr + idx<<v.size)
@@ -628,10 +664,132 @@ func (o *object) compileVarAt(v *varRef) error {
 			o.emitRfvar(v.addr)
 		}
 	} else {
+		if v.typ == spin2.TypeVarByte {
+			o.noteVar(v, 0, true)
+		}
 		o.emit(access)
 		o.emitRfvar(v.addr)
 	}
 	return o.compileVarTail(v)
+}
+
+// noteVar records an access to a variable of the object's own, v, set up
+// with a constant index idx when known: its reach, from the setup's size and
+// any bitfield, and whether its address is taken.
+func (o *object) noteVar(v *varRef, idx uint32, known bool) {
+	if o.rec == nil {
+		return
+	}
+	a := varAccess{name: v.name, addr: v.addr}
+	switch {
+	case v.op == opAssign && (v.assign == spin2.BcGetAddr || v.assign == spin2.BcGetField):
+		a.kind = accessAddress
+	case !known || v.bitfield && !v.bitfieldConst && !v.bitfieldStruct:
+		a.kind = accessRunTime
+	default:
+		a.kind = accessData
+		a.start = int64(int32(v.addr + idx<<v.size))
+		a.length = v.reach(1 << v.size)
+		a.reason = dce.ConstantIndex
+		if v.sizeOverride {
+			a.reason = dce.SizeOverride
+		}
+	}
+	o.rec.access(a, o.varPos(v))
+}
+
+// reach is the bytes from its setup's address an access to v of size bytes
+// reaches: the size, or the bits a constant bitfield names, from the bit it
+// starts at, if they run further.
+func (v *varRef) reach(size int64) int64 {
+	if !v.bitfield {
+		return size
+	}
+	desc := v.bitfieldDesc
+	bits := int64(desc&0x1F) + int64(desc>>5&0x1F) + 1
+	return max(size, (bits+7)/8)
+}
+
+// noteStruct records an access to a structure variable of the object's own,
+// v, whose path st set up: the structure, a member structure, or a member
+// whose index is known only at run time.
+func (o *object) noteStruct(v *varRef, st structSetup) {
+	if o.rec == nil {
+		return
+	}
+	a := varAccess{name: v.name, addr: v.addr & 0xFFFFF}
+	switch {
+	case st.live > 0:
+		a.kind = accessRunTime
+	case v.op == opAssign && !v.whole:
+		a.kind = accessAddress
+	default:
+		a.kind = accessData
+		a.start, a.length, a.reason = int64(st.reach), int64(st.size), dce.ConstantIndex
+	}
+	o.rec.access(a, o.varPos(v))
+}
+
+// sizedBase is the variable of a BYTE, WORD or LONG[@var] access whose base
+// is @ and a variable of the object's own alone, and the constant index
+// after the base, if any.
+type sizedBase struct {
+	name   string
+	offset uint32
+	idx    uint32
+	known  bool
+}
+
+// addressBase reads the base that follows, [@var], without compiling it,
+// when the compile records; its name is "" for any other base.
+func (o *object) addressBase() sizedBase {
+	toks, n := o.cur.toks, o.cur.mark()
+	if o.rec == nil || n+3 >= len(toks) || toks[n].Type != spin2.TypeLeftb || toks[n+1].Type != spin2.TypeAt ||
+		toks[n+2].Type != spin2.TypeUndefined || toks[n+3].Type != spin2.TypeRightb {
+		return sizedBase{}
+	}
+	sym, ok := o.lookupIn(toks[n+2].Name, symbols.Own)
+	if !ok || sym.Type < spin2.TypeVarByte || sym.Type > spin2.TypeVarStruct {
+		return sizedBase{}
+	}
+	return sizedBase{name: toks[n+2].Name, offset: sym.Value & 0xFFFFF, known: true}
+}
+
+// peekIndex reads the [index] that follows as compileIndexCheckCon does, and
+// leaves the compile where it was: the index's value, and whether it is a
+// constant.
+func (o *object) peekIndex() (uint32, bool) {
+	c := o.cur
+	mark, cur, math, at := c.mark(), c.cur, o.math, o.image.offset()
+	o.rec.mute()
+	idx, ok, err := o.compileIndexCheckCon()
+	o.rec.unmute()
+	c.reset(mark)
+	c.cur, o.math = cur, math
+	o.image.setOffset(at)
+	return idx, ok && err == nil
+}
+
+// noteBase records a BYTE, WORD or LONG[@var] access, v, whose base is b:
+// what it reaches from the variable's address, when that is constant.
+func (o *object) noteBase(v *varRef, b sizedBase) {
+	a := varAccess{kind: accessBase, name: b.name, addr: b.offset}
+	switch {
+	case v.op == opAssign && (v.assign == spin2.BcGetAddr || v.assign == spin2.BcGetField):
+		a.kind = accessAddress
+	case b.known && (!v.bitfield || v.bitfieldConst):
+		a.start = int64(int32(b.offset + b.idx<<v.size))
+		a.length = v.reach(1 << v.size)
+	}
+	o.rec.access(a, o.varPos(v))
+}
+
+// varPos is where the statement names v.
+func (o *object) varPos(v *varRef) token.Pos {
+	if v.next > 0 && v.next <= len(o.cur.toks) {
+		return o.cur.toks[v.next-1].Pos
+	}
+	return o.cur.cur.Pos
 }
 
 // compileRuntimeBitfield compiles the bitfield of v whose bits are not

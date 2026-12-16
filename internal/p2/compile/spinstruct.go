@@ -28,6 +28,10 @@ type structSetup struct {
 	// bitfield is a named bitfield of the member the path names, with bit
 	// 31 set; 0 when none is named.
 	bitfield uint32
+	// reach is the offset of what the path ends at, its constant indexes
+	// folded in, and live the count of its runtime indexes.
+	reach uint32
+	live  int
 }
 
 // maxLiveIndexes is the number of runtime indexes a structure path may have.
@@ -175,6 +179,7 @@ func (o *object) compileStructSetup(typ spin2.ElementType, value uint32, modifie
 		}
 		st.addr = offset
 	}
+	st.reach, st.live = offset, liveCount
 
 	if member != nil && len(member.bitfields) > 0 && c.accept(spin2.TypeDot) {
 		if c.accept(spin2.TypeLeftb) {
@@ -333,6 +338,7 @@ func (o *object) getStructVariable() (*varRef, error) {
 // compileStructCompare compiles struct1 == struct2 or struct1 <> struct2,
 // a byte comparison of the two.
 func (o *object) compileStructCompare(notEqual bool, v *varRef) error {
+	v.whole = true
 	if err := o.compileVarAssign(v, spin2.BcGetAddr); err != nil {
 		return err
 	}
@@ -343,6 +349,7 @@ func (o *object) compileStructCompare(notEqual bool, v *varRef) error {
 	if other.structSize != v.structSize {
 		return errtext.StructSameSizeCompare
 	}
+	other.whole = true
 	if err := o.compileVarAssign(other, spin2.BcGetAddr); err != nil {
 		return err
 	}
@@ -358,6 +365,7 @@ func (o *object) compileStructCompare(notEqual bool, v *varRef) error {
 // compileStructCopy compiles struct1 := struct2 or struct1 :=: struct2, a
 // BYTEMOVE or BYTESWAP of the two.
 func (o *object) compileStructCopy(bc spin2.ByteCode, v *varRef) error {
+	v.whole = true
 	if err := o.compileVarAssign(v, spin2.BcGetAddr); err != nil {
 		return err
 	}
@@ -368,6 +376,7 @@ func (o *object) compileStructCopy(bc spin2.ByteCode, v *varRef) error {
 	if other.structSize != v.structSize {
 		return errtext.StructSameSizeCopy
 	}
+	other.whole = true
 	if err := o.compileVarAssign(other, spin2.BcGetAddr); err != nil {
 		return err
 	}
@@ -379,6 +388,7 @@ func (o *object) compileStructCopy(bc spin2.ByteCode, v *varRef) error {
 
 // compileStructFill compiles struct~ or struct~~, a BYTEFIL of 0 or -1.
 func (o *object) compileStructFill(fill spin2.ByteCode, v *varRef) error {
+	v.whole = true
 	if err := o.compileVarAssign(v, spin2.BcGetAddr); err != nil {
 		return err
 	}

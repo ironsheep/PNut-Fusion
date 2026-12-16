@@ -23,6 +23,10 @@ func (o *object) varBlocks() error {
 		if err != nil || !found {
 			return o.finishVar(err)
 		}
+		if o.rec != nil {
+			at := o.blockStart()
+			o.rec.varStatement(at, o.blockEnd(at.File))
+		}
 		for {
 			if _, err := o.getObj(); err != nil {
 				return err
@@ -59,7 +63,19 @@ func (o *object) finishVar(err error) error {
 		return err
 	}
 	o.ownVar = o.varSize
+	o.rec.varsEnd(o.ownVar)
 	return nil
+}
+
+// blockStart is where the block the cursor has just entered begins: its
+// block word, the last read.
+func (o *object) blockStart() token.Pos {
+	for i := o.cur.mark() - 1; i >= 0; i-- {
+		if t := o.cur.toks[i]; t.Type == spin2.TypeBlock {
+			return t.Pos
+		}
+	}
+	return o.cur.cur.Pos
 }
 
 // varLine lays out the variables of one line.
@@ -142,7 +158,7 @@ func (o *object) varName(l *varLineType) error {
 	if c.cur.Type != spin2.TypeUndefined {
 		return errtext.ExpectedVarName
 	}
-	name := c.cur.Name
+	name, namePos := c.cur.Name, c.cur.Pos
 	count := uint32(1)
 	if c.accept(spin2.TypeLeftb) {
 		if isPointer(l.typ) {
@@ -166,6 +182,7 @@ func (o *object) varName(l *varLineType) error {
 	}
 	o.main.Add(name, symbols.Own, symbol{Type: l.typ, Value: l.id<<20 | uint32(at)})
 	o.varSizes[name] = int(count) * l.size
+	o.rec.variable(name, at, int(count)*l.size, namePos)
 	return nil
 }
 

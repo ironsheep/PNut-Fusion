@@ -74,6 +74,9 @@ func (o *object) methodIDs(kind spin2.Block, start int) (bool, error) {
 			Type:  spin2.TypeMethod,
 			Value: uint32(params)<<24 | uint32(results)<<20 | uint32(index),
 		})
+		if o.rec != nil {
+			o.rec.declareMethod(name, t.Pos, o.blockEnd(t.Pos.File))
+		}
 		o.image.beginLine(t.Pos)
 		o.putLong(0x80000000 | uint32(params)<<24 | uint32(results)<<20)
 		o.image.endLine()
@@ -264,11 +267,33 @@ func (o *object) compileMethodBlocks(kind spin2.Block) (uint32, error) {
 		if err != nil || !more {
 			return method, err
 		}
-		method = c.get().Bits()
-		if err := o.compileMethod(method); err != nil {
+		t := c.get()
+		method = t.Bits()
+		// The search for the next method reads the blocks between, whose
+		// names are no method's.
+		o.rec.enter(t.Name)
+		err = o.compileMethod(method)
+		o.rec.enter("")
+		if err != nil {
 			return method, err
 		}
 	}
+}
+
+// blockEnd is the last line of the block the cursor is in, in file: the
+// line of its last token there before the next block or the end of the
+// file. It is 0 when no token of the block from the cursor on is in file.
+func (o *object) blockEnd(file int) int {
+	end := 0
+	for _, t := range o.cur.toks[o.cur.mark():] {
+		if t.Type == spin2.TypeBlock || t.Type == spin2.TypeEndFile {
+			break
+		}
+		if t.Pos.File == file {
+			end = t.Pos.Line
+		}
+	}
+	return end
 }
 
 // compileMethod compiles one method, whose symbol value is method: its

@@ -95,8 +95,25 @@ type KeyInputs struct {
 // A path in the key is written relative to the folder that holds the cache
 // folder: the cache folder is the scope that shares entries, so a program
 // built at two places, or on two machines, shares them, and two programs of
-// one project do not.
+// one project do not. The key is Key's of the inputs with their paths so
+// written.
 func (s *Store) Key(in KeyInputs) string {
+	in.Root = s.scoped(in.Root)
+	if in.Includes != nil {
+		scoped := make([]string, len(in.Includes))
+		for i, dir := range in.Includes {
+			scoped[i] = s.scoped(dir)
+		}
+		in.Includes = scoped
+	}
+	return Key(in)
+}
+
+// Key returns the key of an object, 64 lower-case hexadecimal characters,
+// with no store: its paths are taken as given. Two objects of one compile
+// with one key compile to the same bytes, which is what a compile that keeps
+// no cache needs a key for.
+func Key(in KeyInputs) string {
 	h := sha256.New()
 	field := func(tag byte, text string) {
 		var size [8]byte
@@ -124,9 +141,9 @@ func (s *Store) Key(in KeyInputs) string {
 	for _, sym := range symbolSet(in.Undefines) {
 		field('U', sym)
 	}
-	field('r', s.scoped(in.Root))
+	field('r', in.Root)
 	for _, dir := range in.Includes {
-		field('I', s.scoped(dir))
+		field('I', dir)
 	}
 	for _, d := range in.Defs {
 		field('N', d.Name)

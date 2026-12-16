@@ -146,6 +146,10 @@ type Options struct {
 	// in the cache, but is served none from the cache, whose entries hold no
 	// line table.
 	Lines bool
+	// Analysis, when set, is given what the program's code names, for
+	// dead-code removal, and the compile uses no object cache. What the
+	// compile makes is the same with it and without.
+	Analysis *Analysis
 }
 
 // CacheOptions are what a compile is given to use the object cache.

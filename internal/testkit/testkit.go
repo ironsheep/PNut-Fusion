@@ -157,6 +157,8 @@ type Invocation struct {
 	Inspect func(*compile.Result)
 	// InspectP1, when set, is the cli.Env.InspectP1 of the run.
 	InspectP1 func(*program.Result)
+	// Analysis, when set, is the cli.Env.Analysis of the run.
+	Analysis *compile.Analysis
 }
 
 // Run calls cli.Run with args (excluding the program name) and returns its
@@ -182,6 +184,7 @@ func (inv Invocation) Run(args ...string) Result {
 		VerifyReplays: inv.VerifyReplays,
 		Inspect:       inv.Inspect,
 		InspectP1:     inv.InspectP1,
+		Analysis:      inv.Analysis,
 	})
 	return Result{Code: code, Stdout: stdout.String(), Stderr: stderr.String()}
 }

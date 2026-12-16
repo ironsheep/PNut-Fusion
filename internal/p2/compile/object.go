@@ -117,6 +117,10 @@ type object struct {
 	// taken from.
 	record debugdata.Record
 	source *source.Document
+
+	// rec records what the object's code names, for a compile given an
+	// Analysis; nil otherwise.
+	rec *recorder
 }
 
 // export is an entry of the object's interface: what a parent object can
@@ -173,10 +177,19 @@ func (o *object) dollar() (uint32, error) {
 	if o.block == inConBlock || o.block == inObjBlock {
 		return 0, o.cur.at(errtext.DollarOnlyInDat)
 	}
+	if o.dat == nil {
+		o.rec.dollar(o.cur.cur.Pos)
+	}
 	return o.s.loc.dollar(), nil
 }
 
 // lookup returns the symbol name stands for in the object's main table,
 // else among the current method's names, else among the current inline
-// block's labels.
-func (o *object) lookup(name string) (symbol, bool) { return o.lookupIn(name, symbols.Own) }
+// block's labels. A VAR variable a method names is a use of it.
+func (o *object) lookup(name string) (symbol, bool) {
+	sym, ok := o.lookupIn(name, symbols.Own)
+	if ok && o.rec != nil && isVarSymbol(sym.Type) {
+		o.rec.variableNamed(name, o.cur.toks[o.cur.mark()-1].Pos)
+	}
+	return sym, ok
+}

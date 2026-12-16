@@ -878,7 +878,7 @@ func (o *object) ctAt() error {
 		if err := c.expect(spin2.TypeDot, errtext.ExpectedDot); err != nil {
 			return err
 		}
-		typ, val, err := o.objMember(t)
+		typ, val, member, err := o.objMemberNamed(t)
 		if err != nil {
 			return err
 		}
@@ -895,10 +895,12 @@ func (o *object) ctAt() error {
 		}
 		o.emitRfvar(t.Bits() & 0xFFFFFF)
 		o.emitRfvar(val & 0xFFFFF)
+		o.rec.childMethod(t, member, found, true)
 		return nil
 	case spin2.TypeMethod:
 		o.emit(spin2.BcMptrSub)
 		o.emitRfvar(t.Bits() & 0xFFFFF)
+		o.rec.methodAddress(t.Name)
 		return nil
 	}
 	v, ok, err := o.checkVariable()
@@ -1054,7 +1056,7 @@ func (o *object) ctObjPub(need results, bc spin2.ByteCode) error {
 	if err := c.expect(spin2.TypeDot, errtext.ExpectedDot); err != nil {
 		return err
 	}
-	typ, val, err := o.objMember(obj)
+	typ, val, member, err := o.objMemberNamed(obj)
 	if err != nil {
 		return err
 	}
@@ -1077,12 +1079,14 @@ func (o *object) ctObjPub(need results, bc spin2.ByteCode) error {
 	}
 	o.emitRfvar(obj.Bits() & 0xFFFFFF)
 	o.emitRfvar(val & 0xFFFFF)
+	o.rec.childMethod(obj, member, found, false)
 	return nil
 }
 
 // ctMethod compiles method({params}).
 func (o *object) ctMethod(need results, bc spin2.ByteCode) error {
-	v := o.cur.cur.Bits()
+	callee := o.cur.cur
+	v := callee.Bits()
 	if err := confirmResult(need, v); err != nil {
 		return err
 	}
@@ -1092,6 +1096,7 @@ func (o *object) ctMethod(need results, bc spin2.ByteCode) error {
 	}
 	o.emit(spin2.BcCallSub)
 	o.emitRfvar(v & 0xFFFFF)
+	o.rec.call(callee.Name)
 	return nil
 }
 

@@ -41,6 +41,9 @@ type objDecl struct {
 	// brackets for them, even around 1.
 	count int
 	array bool
+	// name is the symbol the line declares, upper case, and at where it is.
+	name string
+	at   token.Pos
 }
 
 // objBlocksID reads the object's OBJ blocks. Each line declares a name for a
@@ -79,6 +82,7 @@ func (o *object) objBlocksID() ([]objDecl, error) {
 			if err != nil {
 				return nil, err
 			}
+			d.name, d.at = t.Name, t.Pos
 			decls = append(decls, d)
 		}
 	}

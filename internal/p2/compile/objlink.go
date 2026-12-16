@@ -3,6 +3,8 @@ package compile
 import (
 	"errors"
 
+	"github.com/ironsheep/PNut-Fusion/internal/cache"
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
@@ -42,6 +44,8 @@ type built struct {
 	// kids the records of the children the object declares.
 	variant layout.Variant
 	kids    []*layout.Node
+	// key is the object's key in the compile's Analysis; "" without one.
+	key dce.Key
 }
 
 // compileTree compiles the top object, whose tokens are toks, and the objects
@@ -99,7 +103,7 @@ func (t treeTarget) TooDeep(objDecl) error {
 func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[objDecl, *built], error) {
 	s := t.s
 	var mark *cacheMark
-	if depth > 0 && s.opts.Cache != nil {
+	if depth > 0 && s.opts.Cache != nil && s.opts.Analysis == nil {
 		s.noteReads(src)
 		hit, m, err := s.cacheLookup(src, d, depth)
 		if err != nil {
@@ -125,6 +129,9 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	}
 	if o.name = src.Name; o.name == "" && src.Source != nil {
 		o.name = src.Source.Base
+	}
+	if a := s.opts.Analysis; a != nil {
+		o.rec = newRecorder(a, dce.Key(cache.Key(s.keyInputs(src, d))), o.name)
 	}
 	o.determinePasmMode()
 	if err := o.conFirst(); err != nil {
@@ -211,6 +218,7 @@ func (u *objUnit) Adopt(children []*built) error {
 	for i, c := range children {
 		u.kids[i] = u.decls[i].node(i, c)
 	}
+	o.rec.declareInstances(u.decls, children)
 	return nil
 }
 
@@ -245,7 +253,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	b.variant, b.kids, b.name = o.variant(), u.kids, o.name
+	b.variant, b.kids, b.name, b.key = o.variant(), u.kids, o.name, o.rec.objectKey()
 	if tr := o.s.opts.Trace; tr.On(trace.Compile) {
 		tr.Printf(trace.Compile, "%s: object file of %d bytes, program %d bytes, variables %d bytes",
 			o.name, len(b.file), b.program, o.varSize)
@@ -284,6 +292,9 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [
 	o.memo.clear()
 	if err := o.methodTable(); err != nil {
 		return nil, 0, o.cur.at(err)
+	}
+	if top {
+		o.rec.setRoot(o.pubs[0].name)
 	}
 	if err := o.compileDat(); err != nil {
 		return nil, 0, err

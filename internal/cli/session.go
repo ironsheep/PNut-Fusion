@@ -555,8 +555,24 @@ func (s *session) compiler() *compile.Session {
 
 		VerifyReplays: s.env.VerifyReplays,
 		Lines:         s.opts.ListVerbose || s.env.Inspect != nil,
+		Analysis:      s.analysis(),
 	})
 	return cs
+}
+
+// analysis is the build's Analysis, if the host gave one, with the files of
+// its positions named as the diagnostics name them.
+func (s *session) analysis() *compile.Analysis {
+	a := s.env.Analysis
+	if a != nil && a.FileName == nil {
+		a.FileName = func(id int) string {
+			if doc, ok := s.registry.ByID(id); ok {
+				return doc.Spec()
+			}
+			return ""
+		}
+	}
+	return a
 }
 
 // writesListing reports whether the build writes a listing: -l asks for the

@@ -1,0 +1,495 @@
+package compile
+
+import (
+	"cmp"
+	"slices"
+
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+)
+
+// Analysis is what a compile records of a program for dead-code removal: the
+// nodes its objects declare and what their methods name, into Graph, and the
+// places $ is read outside a DAT block. A compile given one keeps no object
+// cache: every object is compiled, so every object is recorded. A compile
+// without one records nothing, and what it makes is the same either way.
+//
+// Every name recorded is upper case. An object's key is its object cache key
+// with the paths of the compile as given (cache.Key): objects with one key
+// compile to the same bytes.
+type Analysis struct {
+	// Graph is given the records. A nil Graph is set to a new *dce.Graph
+	// when the compile begins.
+	Graph Graph
+	// FileName names the file of a document ID as messages name it, for the
+	// positions of the records. Nil, or an empty name, names a position by the
+	// file of the object being compiled.
+	FileName func(id int) string
+	// Dollars are the places a $ was read outside a DAT block, in a VAR block
+	// or a method, once each, in the order the compile read them. Such a $
+	// reads the location counter as the last assembler pass of any object
+	// left it, which removing a DAT region would move.
+	Dollars []DollarRead
+}
+
+// Graph is what an Analysis records into, as *dce.Graph takes the records:
+// the declarations of an object's nodes first, then the edges, pins and
+// joins of its code.
+type Graph interface {
+	DeclareMethod(key dce.Key, name string, at dce.Span)
+	DeclareInstance(key dce.Key, name string, child dce.Key, count int, at dce.Span)
+	DeclareVarStatement(key dce.Key, ordinal int, at dce.Span)
+	DeclareVariable(key dce.Key, name string, statement, place int, at dce.Span)
+	SetRoot(n dce.Node)
+	AddEdge(e dce.Edge)
+	AddPin(p dce.Pin)
+	AddJoin(j dce.Join)
+}
+
+// DollarRead is a $ read outside a DAT block: the object it is in and where.
+type DollarRead struct {
+	Key dce.Key
+	At  dce.Pos
+}
+
+// recorder records what one object's compile names into an Analysis. A nil
+// recorder records nothing, which is what a compile without an Analysis has.
+type recorder struct {
+	a    *Analysis
+	key  dce.Key
+	file string // the object's file, which names a position FileName does not
+	// method is the method being compiled, and "" outside a method: only a
+	// method's code makes edges and pins.
+	method string
+	vars   varLayout
+	// children are the keys of the objects the OBJ lines declare, by
+	// declaration number.
+	children []dce.Key
+	// baseOpen is set while the base of a BYTE, WORD or LONG[@var] access
+	// compiles: the @ in it is classed by the access, which knows its reach.
+	baseOpen bool
+	// muted counts the compiles under way that write nothing to the image,
+	// which records nothing: the code they read is compiled again, and
+	// recorded then, where it is part of the image.
+	muted int
+}
+
+func newRecorder(a *Analysis, key dce.Key, file string) *recorder {
+	if a.Graph == nil {
+		a.Graph = &dce.Graph{}
+	}
+	return &recorder{a: a, key: key, file: cmp.Or(file, "?")}
+}
+
+// objectKey is the key of the object, or "" with no recorder.
+func (r *recorder) objectKey() dce.Key {
+	if r == nil {
+		return ""
+	}
+	return r.key
+}
+
+// pos is p as the graph holds a position.
+func (r *recorder) pos(p token.Pos) dce.Pos {
+	name := ""
+	if r.a.FileName != nil {
+		name = r.a.FileName(p.File)
+	}
+	return dce.Pos{File: cmp.Or(name, r.file), Line: p.Line}
+}
+
+// span is the lines from p's to end, in p's file.
+func (r *recorder) span(p token.Pos, end int) dce.Span {
+	at := r.pos(p)
+	return dce.Span{File: at.File, Line: at.Line, End: max(end, at.Line)}
+}
+
+// declareMethod declares the method name, at its lines.
+func (r *recorder) declareMethod(name string, p token.Pos, end int) {
+	if r == nil {
+		return
+	}
+	r.a.Graph.DeclareMethod(r.key, name, r.span(p, end))
+}
+
+// setRoot names the method name the program's root.
+func (r *recorder) setRoot(name string) {
+	if r == nil {
+		return
+	}
+	r.a.Graph.SetRoot(dce.MethodNode(r.key, name))
+}
+
+// declareInstances declares the object's OBJ lines, each of the object its
+// child compiled to.
+func (r *recorder) declareInstances(decls []objDecl, children []*built) {
+	if r == nil {
+		return
+	}
+	r.children = make([]dce.Key, len(decls))
+	for i, d := range decls {
+		r.children[i] = children[i].key
+		r.a.Graph.DeclareInstance(r.key, d.name, children[i].key, d.count, r.span(d.at, d.at.Line))
+	}
+}
+
+// varStatement declares the next VAR statement, at its lines.
+func (r *recorder) varStatement(p token.Pos, end int) {
+	if r == nil {
+		return
+	}
+	r.a.Graph.DeclareVarStatement(r.key, len(r.vars.stmts), r.span(p, end))
+	r.vars.stmts = append(r.vars.stmts, varStmt{first: len(r.vars.vars)})
+}
+
+// variable declares the variable name of the last VAR statement, of size
+// bytes at offset among the object's variables.
+func (r *recorder) variable(name string, offset, size int, p token.Pos) {
+	if r == nil || len(r.vars.stmts) == 0 {
+		return
+	}
+	stmt := len(r.vars.stmts) - 1
+	r.a.Graph.DeclareVariable(r.key, name, stmt, len(r.vars.vars), r.span(p, p.Line))
+	r.vars.vars = append(r.vars.vars, varDecl{name: name, stmt: stmt, offset: offset, size: size})
+}
+
+// varsEnd notes where the object's own variables end.
+func (r *recorder) varsEnd(end int) {
+	if r != nil {
+		r.vars.end = end
+	}
+}
+
+// enter notes the method being compiled from now on; "" after the last.
+func (r *recorder) enter(method string) {
+	if r != nil {
+		r.method = method
+	}
+}
+
+// from is the method being compiled, as the graph names it.
+func (r *recorder) from() dce.Node { return dce.MethodNode(r.key, r.method) }
+
+// recording reports whether a method's code is being recorded.
+func (r *recorder) recording() bool { return r != nil && r.method != "" && r.muted == 0 }
+
+// mute stops recording until the unmute it pairs with.
+func (r *recorder) mute() {
+	if r != nil {
+		r.muted++
+	}
+}
+
+// unmute ends the mute it pairs with.
+func (r *recorder) unmute() {
+	if r != nil {
+		r.muted--
+	}
+}
+
+// call records a call of the object's own method callee.
+func (r *recorder) call(callee string) {
+	if r.recording() {
+		r.a.Graph.AddEdge(dce.Edge{Kind: dce.Call, From: r.from(), To: dce.MethodNode(r.key, callee)})
+	}
+}
+
+// methodAddress records @callee of the object's own method, which COGSPIN
+// and TASKSPIN take too.
+func (r *recorder) methodAddress(callee string) {
+	if r.recording() {
+		r.a.Graph.AddEdge(dce.Edge{Kind: dce.MethodAddress, From: r.from(), To: dce.MethodNode(r.key, callee)})
+	}
+}
+
+// childMethod records a call of, or with address set, @, the method member of
+// the child obj names: obj.member or obj[i].member, indexed set for the
+// second.
+func (r *recorder) childMethod(obj token.Token, member string, indexed, address bool) {
+	if !r.recording() {
+		return
+	}
+	kind := dce.ChildCall
+	switch {
+	case address:
+		kind = dce.MethodAddress
+	case indexed:
+		kind = dce.IndexedChildCall
+	}
+	r.a.Graph.AddEdge(dce.Edge{Kind: kind, From: r.from(), To: dce.MethodNode(r.child(obj), member), Via: obj.Name})
+}
+
+// child is the key of the object obj names.
+func (r *recorder) child(obj token.Token) dce.Key {
+	if id := int(obj.Bits() >> 24); id < len(r.children) {
+		return r.children[id]
+	}
+	return ""
+}
+
+// constantUse records a use of a constant or structure of the child obj
+// names.
+func (r *recorder) constantUse(obj token.Token) {
+	if r.recording() {
+		r.a.Graph.AddEdge(dce.Edge{Kind: dce.ConstantUse, From: r.from(), To: dce.InstanceNode(r.key, obj.Name)})
+	}
+}
+
+// dollar records a $ read outside a DAT block, at p.
+func (r *recorder) dollar(p token.Pos) {
+	if r == nil {
+		return
+	}
+	d := DollarRead{Key: r.key, At: r.pos(p)}
+	if !slices.Contains(r.a.Dollars, d) {
+		r.a.Dollars = append(r.a.Dollars, d)
+	}
+}
+
+// isVarSymbol reports whether a symbol of type t is a VAR variable.
+func isVarSymbol(t spin2.ElementType) bool {
+	return t >= spin2.TypeVarByte && t <= spin2.TypeVarStructPtr
+}
+
+// variableNamed records a use of the variable name, which code named.
+func (r *recorder) variableNamed(name string, p token.Pos) {
+	if !r.recording() {
+		return
+	}
+	if v := r.vars.byName(name); v >= 0 {
+		r.use(v)
+		return
+	}
+	r.unclassed(r.pos(p))
+}
+
+// use records a use of variable v.
+func (r *recorder) use(v int) {
+	r.a.Graph.AddEdge(dce.Edge{Kind: dce.VariableUse, From: r.from(), To: dce.VariableNode(r.key, r.vars.vars[v].name)})
+}
+
+// access records an access the code sets up to one of the object's
+// variables, at p: the variable's use, and a pin of its statement and the
+// joins its reach makes when the access is not bounded by the variable.
+func (r *recorder) access(a varAccess, p token.Pos) {
+	if !r.recording() {
+		return
+	}
+	if a.kind == accessAddress && r.baseOpen {
+		// The @ of a BYTE[@var] base: the access it is the base of classes
+		// it.
+		if v := r.vars.resolve(a.name, a.addr); v >= 0 {
+			r.use(v)
+		}
+		return
+	}
+	d := r.vars.classify(a)
+	at := r.pos(p)
+	if d.v >= 0 {
+		r.use(d.v)
+	}
+	if d.pin && d.reason == dce.Unclassed {
+		r.unclassed(at)
+		return
+	}
+	if !d.pin {
+		return
+	}
+	r.a.Graph.AddPin(dce.Pin{From: r.from(), To: r.variableNode(d.v), Reason: d.reason, Class: d.class, At: at})
+	for s := d.lo; s < d.hi; s++ {
+		r.a.Graph.AddJoin(dce.Join{
+			A: dce.VarStatementNode(r.key, s), B: dce.VarStatementNode(r.key, s+1),
+			Reason: dce.ConstantCrossing, At: at,
+		})
+	}
+}
+
+// unclassed pins every VAR statement of the object whole, for an access the
+// layout cannot class: what it reaches cannot be told, so nothing it could
+// reach is removed.
+func (r *recorder) unclassed(at dce.Pos) {
+	for i, s := range r.vars.stmts {
+		if s.first < len(r.vars.vars) && r.vars.vars[s.first].stmt == i {
+			r.a.Graph.AddPin(dce.Pin{
+				From: r.from(), To: r.variableNode(s.first), Reason: dce.Unclassed, Class: dce.RunTime, At: at,
+			})
+		}
+	}
+}
+
+func (r *recorder) variableNode(v int) dce.Node { return dce.VariableNode(r.key, r.vars.vars[v].name) }
+
+// openBase notes that the base of a BYTE, WORD or LONG[@var] access is
+// compiling, when name, the variable, is one.
+func (r *recorder) openBase(name string) {
+	if r != nil {
+		r.baseOpen = name != ""
+	}
+}
+
+// closeBase notes that the base has compiled.
+func (r *recorder) closeBase() {
+	if r != nil {
+		r.baseOpen = false
+	}
+}
+
+// varLayout is the object's variables as its VAR blocks laid them out.
+type varLayout struct {
+	vars  []varDecl // by place: source order
+	stmts []varStmt // by ordinal
+	// end is the end of the object's own variables, past the padding to a
+	// long.
+	end int
+}
+
+// varDecl is one variable: its name, its VAR statement, and the bytes it
+// takes among the object's variables.
+type varDecl struct {
+	name         string
+	stmt         int
+	offset, size int
+}
+
+// varStmt is one VAR statement: first is the place of its first variable,
+// which is the place after the statement for one with none.
+type varStmt struct{ first int }
+
+// byName is the place of the variable name, or -1.
+func (l *varLayout) byName(name string) int {
+	return slices.IndexFunc(l.vars, func(v varDecl) bool { return v.name == name })
+}
+
+// resolve is the place of the variable an access names: by name when it
+// gives one the layout holds, else the variable whose bytes hold addr; -1 for
+// neither.
+func (l *varLayout) resolve(name string, addr uint32) int {
+	if name != "" {
+		if v := l.byName(name); v >= 0 {
+			return v
+		}
+	}
+	return slices.IndexFunc(l.vars, func(v varDecl) bool {
+		return v.size > 0 && int64(addr) >= int64(v.offset) && int64(addr) < int64(v.offset+v.size)
+	})
+}
+
+// stmtAt is the VAR statement whose bytes hold the byte at offset b, or -1
+// for a byte outside the object's variables. A statement's bytes run from
+// its first variable to the first variable of the next statement that has
+// one, or to the end of the variables.
+func (l *varLayout) stmtAt(b int64) int {
+	if b < 0 || b >= int64(l.end) {
+		return -1
+	}
+	found := -1
+	for _, v := range l.vars {
+		if int64(v.offset) > b {
+			break
+		}
+		found = v.stmt
+	}
+	return found
+}
+
+// accessKind is what an access to a variable does with it.
+type accessKind uint8
+
+const (
+	// accessData reads or writes a constant reach: an element, a size
+	// override, a bitfield, a structure or a member.
+	accessData accessKind = iota + 1
+	// accessRunTime is an index or a bitfield whose value is known only at
+	// run time.
+	accessRunTime
+	// accessAddress takes the variable's address, with @ or ^@, for code to
+	// use as it will.
+	accessAddress
+	// accessBase is the base of BYTE, WORD or LONG[@var]: a reach from the
+	// variable's address, constant or not.
+	accessBase
+)
+
+// varAccess is an access to one of the object's variables, as the method
+// compiler sets it up.
+type varAccess struct {
+	kind accessKind
+	// name is the variable the code named, and addr the offset among the
+	// variables of the byte the setup names; name is "" when only addr is
+	// known.
+	name string
+	addr uint32
+	// start and length are the bytes the access reaches, among the object's
+	// variables; length is 0 when the reach is not known.
+	start, length int64
+	// reason is why an accessData that reaches past its variable does:
+	// dce.ConstantIndex or dce.SizeOverride.
+	reason dce.Reason
+}
+
+// verdict is what an access keeps: the variable it uses, v, or -1 when it
+// names none the layout holds; and, with pin, a pin of the variable's
+// statement, of reason and class, with statements lo to hi joined, each to
+// the next.
+type verdict struct {
+	v      int
+	pin    bool
+	reason dce.Reason
+	class  dce.Class
+	lo, hi int
+}
+
+// classify decides what an access keeps. A reach within the variable keeps
+// the variable alone. A constant reach past it pins its statement: inside,
+// or crossing into the statements it reaches, which are joined to it. A
+// reach known only at run time, an address taken, and a reach past the
+// object's variables pin the statement as run-time. An access it cannot
+// class has an unclassed verdict, which pins every statement.
+func (l *varLayout) classify(a varAccess) verdict {
+	v := l.resolve(a.name, a.addr)
+	if v < 0 {
+		return verdict{v: -1, pin: true, reason: dce.Unclassed, class: dce.RunTime}
+	}
+	s := l.vars[v].stmt
+	d := verdict{v: v, pin: true, class: dce.RunTime, lo: s, hi: s}
+	switch a.kind {
+	case accessData:
+		if a.length <= 0 || (a.reason != dce.ConstantIndex && a.reason != dce.SizeOverride) {
+			d.reason = dce.Unclassed
+			return d
+		}
+		if va := l.vars[v]; a.start >= int64(va.offset) && a.start+a.length <= int64(va.offset+va.size) {
+			return verdict{v: v, lo: s, hi: s}
+		}
+		d.reason = a.reason
+		d.class, d.lo, d.hi = l.reach(s, a.start, a.length)
+	case accessBase:
+		d.reason = dce.AddressTaken
+		if a.length > 0 {
+			d.class, d.lo, d.hi = l.reach(s, a.start, a.length)
+		}
+	case accessAddress:
+		d.reason = dce.AddressTaken
+	case accessRunTime:
+		d.reason = dce.RunTimeIndex
+	default:
+		d.reason = dce.Unclassed
+	}
+	return d
+}
+
+// reach classes a constant reach of length bytes from start, by an access to
+// a variable of statement s: inside s, or crossing from statement lo to hi;
+// run-time when it runs outside the object's variables.
+func (l *varLayout) reach(s int, start, length int64) (dce.Class, int, int) {
+	first, last := l.stmtAt(start), l.stmtAt(start+length-1)
+	if first < 0 || last < 0 {
+		return dce.RunTime, s, s
+	}
+	lo, hi := min(s, first), max(s, last)
+	if lo == hi {
+		return dce.Inside, s, s
+	}
+	return dce.Crossing, lo, hi
+}

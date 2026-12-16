@@ -88,6 +88,38 @@ func (s *Session) noteReads(src ObjectSource) {
 	}
 }
 
+// keyInputs is what decides what the object compiles to, as the object cache
+// keys it: its name and text, the constants its OBJ line sets, and the
+// settings of the compile. Without a cache the compiler's version, the -I
+// folders and the -U symbols are left out, which are the same for every
+// object of the compile; so is the folder of the top file, without one.
+func (s *Session) keyInputs(src ObjectSource, d objDecl) cache.KeyInputs {
+	in := cache.KeyInputs{
+		Target:  cache.P2,
+		Name:    objectName(src),
+		Debug:   s.opts.Debug,
+		Defines: slices.Concat(s.opts.Defined, s.exported),
+	}
+	if d.overrides != nil {
+		for sym := range d.overrides.All() {
+			in.Overrides = append(in.Overrides, cache.Override{Name: sym.Name, Kind: int(sym.Value.Type), Value: sym.Value.Value})
+		}
+	}
+	if doc := src.Source; doc != nil {
+		in.Lines = make([]string, len(doc.Lines))
+		for i, l := range doc.Lines {
+			in.Lines[i] = l.Text
+		}
+	}
+	if s.opts.Source != nil {
+		in.Root = filepath.Dir(s.opts.Source.Path)
+	}
+	if c := s.opts.Cache; c != nil {
+		in.Version, in.Undefines, in.Includes = c.Version, c.Undefines, c.Includes
+	}
+	return in
+}
+
 // cacheLookup looks the object up in the cache. It returns the unit that
 // stands in for the object's compile when the entry is found current, and
 // otherwise the mark the compile of the object stores its entry with.
@@ -107,27 +139,9 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 		bauds:     s.baudSets,
 		reads:     len(s.reads),
 	}
-	if d.overrides != nil {
-		for sym := range d.overrides.All() {
-			m.overrides = append(m.overrides, cache.Override{Name: sym.Name, Kind: int(sym.Value.Type), Value: sym.Value.Value})
-		}
-	}
-	lines := make([]string, len(doc.Lines))
-	for i, l := range doc.Lines {
-		lines[i] = l.Text
-	}
-	m.key = c.Store.Key(cache.KeyInputs{
-		Target:    cache.P2,
-		Name:      m.name,
-		Lines:     lines,
-		Overrides: m.overrides,
-		Version:   c.Version,
-		Debug:     s.opts.Debug,
-		Defines:   slices.Concat(s.opts.Defined, s.exported),
-		Undefines: c.Undefines,
-		Root:      filepath.Dir(s.opts.Source.Path),
-		Includes:  c.Includes,
-	})
+	in := s.keyInputs(src, d)
+	m.overrides = in.Overrides
+	m.key = c.Store.Key(in)
 	for _, path := range slices.Concat([]string{doc.Path}, doc.Includes) {
 		f, err := cache.FileOf(path)
 		if err != nil {
