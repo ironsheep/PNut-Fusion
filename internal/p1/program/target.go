@@ -68,6 +68,9 @@ type loaded struct {
 	// line tables; the documents of the files its preprocess read follow it,
 	// in the order of files.
 	doc int
+	// dropped is set for a child the emit compile of a Program does not
+	// compile, whose subtree it has replayed in its place: name alone is set.
+	dropped bool
 	// files are the names of the files the text was read from, the file
 	// itself first, then its #includes as the preprocess read them, and
 	// origins where each line of the text came from: origins[n-1] is line
@@ -148,6 +151,9 @@ type target struct {
 	// keys are the keys of the objects finished, in the compile's Analysis,
 	// for a parent to declare its instances of them by; nil without one.
 	keys map[*Object]dce.Key
+	// units are the objects being compiled, the top object's first, as deep
+	// as the object last begun, in a compile a Program runs.
+	units []*unit
 }
 
 var _ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
@@ -162,7 +168,7 @@ func newTarget(cfg Config) *target {
 	if cfg.Continue != nil {
 		t.state = *cfg.Continue
 	}
-	if cfg.caches() {
+	if cfg.caches() || cfg.prune != nil {
 		t.trail = &trail{}
 	}
 	if cfg.Analysis != nil {
@@ -173,6 +179,9 @@ func newTarget(cfg Config) *target {
 
 // Load loads the child file d names.
 func (t *target) Load(d decl) (*loaded, error) {
+	if t.cfg.prune != nil {
+		return t.loadPruned(d)
+	}
 	t.reached(d)
 	return t.load(d.file(), source.Object)
 }
@@ -351,18 +360,26 @@ func (t *target) TooDeep(d decl) error {
 // Begin checks that the object is not one it is declared under, and runs its
 // first pass.
 func (t *target) Begin(src *loaded, _ decl, depth int) (objtree.Unit[decl, *Object], error) {
+	if src.dropped {
+		return droppedUnit{}, nil
+	}
 	t.paths = append(t.paths[:depth], src.path)
 	if slices.Contains(t.paths[:depth], src.path) {
 		return nil, &Error{File: src.name, Msg: msgCircular}
 	}
 	t.level = depth
 	u := &unit{t: t, depth: depth}
-	if depth > 0 && t.trail != nil {
+	if depth > 0 && t.cfg.caches() {
 		served, mark, err := t.cacheLookup(src, depth)
 		if err != nil || served != nil {
 			return served, err
 		}
 		u.mark = mark
+	}
+	if pr := t.cfg.prune; pr != nil {
+		u.order = len(t.trail.begun)
+		u.pruned, pr.pending = pr.pending, nil
+		t.units = append(t.units[:depth], u)
 	}
 	t.trail.begin(src.path, depth)
 	if err := u.begin(src); err != nil {
@@ -387,6 +404,19 @@ type unit struct {
 	mark *cacheMark
 	// key is the object's key in the compile's Analysis; "" without one.
 	key dce.Key
+
+	// In a compile a Program runs: order is the object's place in the order
+	// the compile began objects, which is the analysis compile's; pruned is
+	// where the analysis compile stood when it loaded the object, nil for the
+	// top object and in the emit compile; names are the files the object's
+	// children are compiled for, in the analysis compile's order, and loads
+	// how many have been loaded; dropped marks those of them the emit compile
+	// does not compile.
+	order   int
+	pruned  *pendingMark
+	names   []string
+	loads   int
+	dropped []bool
 }
 
 // begin makes the object of the text src and runs its first pass.
@@ -419,6 +449,9 @@ func (u *unit) begin(src *loaded) error {
 	if t.cfg.Used != nil {
 		o.Used = compile.NewKept(t.cfg.Used, u.key)
 		o.Interface = t.cfg.Interface
+		if pr := t.cfg.prune; pr != nil {
+			o.Interface = pr.interfaceOf(u.order)
+		}
 	}
 	// The object's first long, which LinkChildren fills; an image holds at
 	// least 128 KiB, so it has room for it.
@@ -450,10 +483,16 @@ func (u *unit) firstPass() *token.Error {
 	return err
 }
 
-// Children are the files the object's OBJ lines name, each once.
+// Children are the files the object's OBJ lines name, each once. In the emit
+// compile of a Program they are the files the analysis compile compiled the
+// object's children for, in its order, those the used set drops among them.
 func (u *unit) Children() []decl {
-	out := make([]decl, len(u.o.ObjFiles))
-	for i, f := range u.o.ObjFiles {
+	files := u.o.ObjFiles
+	if pr := u.t.cfg.prune; pr != nil {
+		files = pr.children(u, files)
+	}
+	out := make([]decl, len(files))
+	for i, f := range files {
 		out[i] = decl(f)
 	}
 	return out
@@ -489,6 +528,12 @@ func (u *unit) Adopt(children []*Object) error {
 		}
 	} else {
 		t.state = u.src.out
+	}
+	if pr := t.cfg.prune; pr != nil {
+		var err error
+		if children, err = pr.adopt(u, children); err != nil {
+			return err
+		}
 	}
 	total := 0
 	for _, c := range children {
@@ -576,6 +621,9 @@ func (u *unit) Finish() (*Object, int, error) {
 		if err := t.store(u.mark, obj, heapAt); err != nil {
 			return nil, 0, err
 		}
+	}
+	if u.pruned != nil {
+		t.cfg.prune.keep(u.pruned.at, t.leftBehind(&u.pruned.mark, samePath), u.key)
 	}
 	if u.depth == 0 {
 		obj.Report = report(o)

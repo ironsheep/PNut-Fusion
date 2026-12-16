@@ -117,6 +117,18 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 		}
 		mark = m
 	}
+	var key dce.Key
+	if s.opts.Analysis != nil || s.opts.Used != nil || s.prune != nil {
+		key = dce.Key(cache.Key(s.keyInputs(src, d)))
+	}
+	var pruned *subtreeMark
+	var order int
+	if s.prune != nil && depth > 0 {
+		var err error
+		if pruned, order, err = s.beginPruned(objectName(src), depth, key); err != nil {
+			return nil, err
+		}
+	}
 	toks, err := src.Lex()
 	if err != nil {
 		return nil, err
@@ -135,10 +147,10 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	}
 	o.interfaceOnly = d.dropped
 	if a := s.opts.Analysis; a != nil {
-		o.rec = newRecorder(a, dce.Key(cache.Key(s.keyInputs(src, d))), o.name)
+		o.rec = newRecorder(a, key, o.name)
 	}
 	if !o.interfaceOnly && s.opts.Used != nil {
-		o.kept = newKept(s.opts.Used, dce.Key(cache.Key(s.keyInputs(src, d))))
+		o.kept = newKept(s.opts.Used, key)
 	}
 	o.determinePasmMode()
 	if err := o.conFirst(); err != nil {
@@ -167,7 +179,7 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	if o.pasmMode && depth > 0 {
 		return nil, o.atEOF(errtext.PasmObject(src.Name))
 	}
-	return &objUnit{o: o, decls: decls, top: depth == 0, mark: mark, doc: src.Source}, nil
+	return &objUnit{o: o, decls: decls, top: depth == 0, mark: mark, doc: src.Source, pruned: pruned, order: order}, nil
 }
 
 // objUnit is an object between its passes.
@@ -190,6 +202,19 @@ type objUnit struct {
 	// preprocessed source.
 	mark *cacheMark
 	doc  *source.Document
+	// pruned is where the compile stood when the object began, in a compile
+	// a Program runs, and order the object's place in the order the compile
+	// began objects; nil for the top object and in any other compile.
+	pruned *subtreeMark
+	order  int
+}
+
+// finishPruned ends the object's subtree in a compile a Program runs.
+func (u *objUnit) finishPruned() error {
+	if u.pruned == nil {
+		return nil
+	}
+	return u.o.s.finishPruned(u.pruned, u.order)
 }
 
 // Children returns the declarations of the object's OBJ blocks.
@@ -249,6 +274,9 @@ func (u *objUnit) Finish() (*built, int, error) {
 	}
 	if o.interfaceOnly {
 		o.s.parserAt = o.eofPos()
+		if err := u.finishPruned(); err != nil {
+			return nil, 0, err
+		}
 		return &built{o: o, name: o.name, iface: o.interfaceEntries()}, 0, nil
 	}
 	if o.pasmMode {
@@ -281,6 +309,9 @@ func (u *objUnit) Finish() (*built, int, error) {
 	}
 	o.s.removedTotal += removed
 	o.s.parserAt = o.eofPos()
+	if err := u.finishPruned(); err != nil {
+		return nil, 0, err
+	}
 	if u.mark != nil {
 		if err := u.store(b); err != nil {
 			return nil, 0, err

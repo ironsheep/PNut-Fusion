@@ -32,6 +32,12 @@ type Analysis struct {
 	// reads the location counter as the last assembler pass of any object
 	// left it, which removing a DAT region would move.
 	Dollars []DollarRead
+
+	// declared are the keys whose objects have declared their nodes. Objects
+	// of one key compile alike, but two files of one name and one text, found
+	// in two folders, are each declared at their own lines: the nodes are the
+	// first compile's, and a later compile of the key records its code alone.
+	declared map[dce.Key]bool
 }
 
 // Graph is what an Analysis records into, as *dce.Graph takes the records:
@@ -61,6 +67,9 @@ type recorder struct {
 	a    *Analysis
 	key  dce.Key
 	file string // the object's file, which names a position FileName does not
+	// declares is set for the first compile of the key, which declares the
+	// object's nodes; a later one lays them out alone, for its code to name.
+	declares bool
 	// method is the method being compiled, and "" outside a method: only a
 	// method's code makes edges and pins.
 	method string
@@ -97,10 +106,15 @@ func newRecorder(a *Analysis, key dce.Key, file string) *recorder {
 	if a.Graph == nil {
 		a.Graph = &dce.Graph{}
 	}
-	return &recorder{
-		a: a, key: key, file: cmp.Or(file, "?"),
+	if a.declared == nil {
+		a.declared = make(map[dce.Key]bool)
+	}
+	r := &recorder{
+		a: a, key: key, file: cmp.Or(file, "?"), declares: !a.declared[key],
 		reads: make(map[int]labelRead), classed: make(map[int]bool), launches: make(map[int]bool),
 	}
+	a.declared[key] = true
+	return r
 }
 
 // objectKey is the key of the object, or "" with no recorder.
@@ -128,7 +142,7 @@ func (r *recorder) span(p token.Pos, end int) dce.Span {
 
 // declareMethod declares the method name, at its lines.
 func (r *recorder) declareMethod(name string, p token.Pos, end int) {
-	if r == nil {
+	if r == nil || !r.declares {
 		return
 	}
 	r.a.Graph.DeclareMethod(r.key, name, r.span(p, end))
@@ -151,7 +165,9 @@ func (r *recorder) declareInstances(decls []objDecl, children []*built) {
 	r.children = make([]dce.Key, len(decls))
 	for i, d := range decls {
 		r.children[i] = children[i].key
-		r.a.Graph.DeclareInstance(r.key, d.name, children[i].key, d.count, r.span(d.at, d.at.Line))
+		if r.declares {
+			r.a.Graph.DeclareInstance(r.key, d.name, children[i].key, d.count, r.span(d.at, d.at.Line))
+		}
 	}
 }
 
@@ -160,7 +176,9 @@ func (r *recorder) varStatement(p token.Pos, end int) {
 	if r == nil {
 		return
 	}
-	r.a.Graph.DeclareVarStatement(r.key, len(r.vars.stmts), r.span(p, end))
+	if r.declares {
+		r.a.Graph.DeclareVarStatement(r.key, len(r.vars.stmts), r.span(p, end))
+	}
 	r.vars.stmts = append(r.vars.stmts, varStmt{first: len(r.vars.vars)})
 }
 
@@ -171,7 +189,9 @@ func (r *recorder) variable(name string, offset, size int, p token.Pos) {
 		return
 	}
 	stmt := len(r.vars.stmts) - 1
-	r.a.Graph.DeclareVariable(r.key, name, stmt, len(r.vars.vars), r.span(p, p.Line))
+	if r.declares {
+		r.a.Graph.DeclareVariable(r.key, name, stmt, len(r.vars.vars), r.span(p, p.Line))
+	}
 	r.vars.vars = append(r.vars.vars, varDecl{name: name, stmt: stmt, offset: offset, size: size})
 }
 
@@ -686,7 +706,9 @@ func (r *recorder) datEnd(end int) {
 		regions[n-1].stop = end
 	}
 	for i, g := range regions {
-		r.a.Graph.DeclareDatRegion(r.key, i, r.span(g.at, g.end))
+		if r.declares {
+			r.a.Graph.DeclareDatRegion(r.key, i, r.span(g.at, g.end))
+		}
 	}
 	for i := 1; i < len(regions); i++ {
 		if g := regions[i]; g.begins == startOrgh || regions[i-1].code && g.begins != startOrg {

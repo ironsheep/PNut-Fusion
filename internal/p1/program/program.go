@@ -168,6 +168,10 @@ type Config struct {
 	// interface of the object it names, as the compile that analysed made it,
 	// for an OBJ line Used removes.
 	Interface func(file string) (objfile.Interface, bool)
+
+	// prune is set for a compile a Program runs: what the analysis compile
+	// records of each object's children, and the emit compile replays.
+	prune *pruning
 }
 
 // CacheOptions are what a compile is given to use the object cache.

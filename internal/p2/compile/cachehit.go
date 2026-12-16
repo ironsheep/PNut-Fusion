@@ -40,21 +40,67 @@ type injection struct {
 	index  int
 }
 
+// subtreeMark is where the compile stood when it began an object, so that
+// what the object's subtree added after it can be told from what was there
+// before.
+type subtreeMark struct {
+	name  string
+	depth int
+	// The lengths of the compile's records, and its settings, at the object.
+	exports, injects, manifests, removed, bauds, reads int
+	// deepest is the deepest level begun, before this object.
+	deepest int
+}
+
+// markSubtree is the mark of the object name, begun depth levels below the
+// top.
+func (s *Session) markSubtree(name string, depth int) subtreeMark {
+	return subtreeMark{
+		name:      name,
+		depth:     depth,
+		exports:   len(s.exported),
+		injects:   len(s.injects),
+		manifests: len(s.manifests),
+		removed:   s.removedTotal,
+		bauds:     s.baudSets,
+		reads:     len(s.reads),
+	}
+}
+
+// measure starts the measure of the subtree the mark begins, which compiles:
+// its depth is the deepest level begun so far.
+func (s *Session) measure(m *subtreeMark) { m.deepest, s.deepest = s.deepest, m.depth }
+
+// leftBehind ends the measure of the subtree begun at m, and returns what the
+// subtree left for the objects compiled after it, the paths of its reads
+// mapped by scope: the record a compile that does not compile the subtree
+// replays, or checks its own against. It holds no DEBUG record, which only the
+// object cache keeps (keepRecords).
+func (s *Session) leftBehind(m *subtreeMark, scope func(string) string) dbgPayload {
+	p := dbgPayload{
+		Reads:          source.MapPaths(s.reads[m.reads:], scope),
+		SubtreeExports: slices.Clone(s.exported[m.exports:]),
+		Levels:         s.deepest - m.depth,
+		RemovedBytes:   s.removedTotal - m.removed,
+		Loc:            dbgLoc{HubMode: s.loc.hubMode, HubOrg: s.loc.hubOrg, CogOrg: s.loc.cogOrg},
+	}
+	s.deepest = max(m.deepest, s.deepest)
+	if s.baudSets != m.bauds {
+		v := s.downloadBaud
+		p.DownloadBaud = &v
+	}
+	return p
+}
+
 // cacheMark is where the compile stood when it reached an object the cache
-// looks up, so that what the object's subtree added after it can be told from
-// what was there before.
+// looks up, and what the cache knows the object by.
 type cacheMark struct {
+	subtreeMark
 	key       string
-	name      string
-	depth     int
 	overrides []cache.Override
 	// own are the object's source and the files it kept with #include, as they
 	// were when the object was read.
 	own []cache.File
-	// The lengths of the compile's records, and its settings, at the lookup.
-	exports, injects, manifests, removed, bauds, reads int
-	// deepest is the deepest level begun, before this object.
-	deepest int
 }
 
 // cacheError is an error of the cache found while compiling the object at the
@@ -129,16 +175,7 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 		return nil, nil, nil
 	}
 	c := s.opts.Cache
-	m := &cacheMark{
-		name:      objectName(src),
-		depth:     depth,
-		exports:   len(s.exported),
-		injects:   len(s.injects),
-		manifests: len(s.manifests),
-		removed:   s.removedTotal,
-		bauds:     s.baudSets,
-		reads:     len(s.reads),
-	}
+	m := &cacheMark{subtreeMark: s.markSubtree(objectName(src), depth)}
 	in := s.keyInputs(src, d)
 	m.overrides = in.Overrides
 	m.key = c.Store.Key(in)
@@ -180,7 +217,7 @@ func (s *Session) cacheLookup(src ObjectSource, d objDecl, depth int) (objtree.U
 		tr.Printf(trace.Outline, "%s: not in the object cache, compiling", m.name)
 	}
 	// The object compiles: its subtree is measured from here.
-	m.deepest, s.deepest = s.deepest, depth
+	s.measure(&m.subtreeMark)
 	return nil, m, nil
 }
 
@@ -311,18 +348,7 @@ func (u *objUnit) store(b *built) error {
 	manifest = cache.Merge(manifest, blobs)
 	s.manifests = append(s.manifests[:m.manifests], manifest)
 
-	dbg := dbgPayload{
-		Reads:          source.MapPaths(s.reads[m.reads:], c.Store.Scope),
-		SubtreeExports: slices.Clone(s.exported[m.exports:]),
-		Levels:         s.deepest - m.depth,
-		RemovedBytes:   s.removedTotal - m.removed,
-		Loc:            dbgLoc{HubMode: s.loc.hubMode, HubOrg: s.loc.hubOrg, CogOrg: s.loc.cogOrg},
-	}
-	s.deepest = max(m.deepest, s.deepest)
-	if s.baudSets != m.bauds {
-		v := s.downloadBaud
-		dbg.DownloadBaud = &v
-	}
+	dbg := s.leftBehind(&m.subtreeMark, c.Store.Scope)
 	if s.opts.Debug {
 		if err := s.keepRecords(&dbg, b, s.injects[m.injects:]); err != nil {
 			return o.atEOF(err)

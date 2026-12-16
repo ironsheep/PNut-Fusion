@@ -88,6 +88,9 @@ type Session struct {
 	deepest      int
 	// treeDone is set once the tree of objects has compiled.
 	treeDone bool
+	// prune is set for a compile a Program runs: what it keeps of the objects
+	// below the top.
+	prune *pruning
 
 	// verifyMemo makes the first replay of each kept block compile compile
 	// the block too, and compare.

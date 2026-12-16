@@ -43,12 +43,10 @@ type fileRead struct {
 	Hash string `json:"hash"`
 }
 
-// scope is the path p as an entry keeps it: an absolute path relative to the
-// folder the cache keeps paths relative to, so that an entry is the same
-// whichever copy of a project stored it (cache.Store.Scope).
-func (t *target) scope(p string) text { return text(t.cfg.Cache.Store.Scope(p)) }
-
-// unscope is the path the entry's kept path p stands for.
+// unscope is the path the entry's kept path p stands for: an entry keeps an
+// absolute path relative to the folder the cache keeps paths relative to, so
+// that an entry is the same whichever copy of a project stored it
+// (cache.Store.Scope).
 func (t *target) unscope(p text) string { return t.cfg.Cache.Store.Unscope(string(p)) }
 
 // readings are the reads without their hashes.
@@ -117,20 +115,43 @@ func (t *target) noteRead(kind source.Kind, file source.Located, data []byte) in
 	return at
 }
 
-// cacheMark is where the compile stood when it began an object the cache
-// looks up, so that what the object's subtree added can be told from what was
-// there before.
-type cacheMark struct {
-	key   string
-	name  string
+// subtreeMark is where the compile stood when it began an object, so that what
+// the object's subtree added can be told from what was there before.
+type subtreeMark struct {
 	depth int
-	// own are the files the object's load read.
-	own []fileRead
-	// The lengths of the compile's records at the lookup.
+	// The lengths of the compile's records at the mark.
 	reads, opens, messages, reached, begun, distilled int
-	heap                                              heapMark
 	// deepest is the deepest level begun before this object.
 	deepest int
+}
+
+// markSubtree is the mark of an object depth levels below the top, begun now.
+func (t *target) markSubtree(depth int) subtreeMark {
+	tr := t.trail
+	return subtreeMark{
+		depth:     depth,
+		reads:     len(tr.reads),
+		opens:     len(t.opens.Opened()),
+		messages:  len(t.messages),
+		reached:   len(tr.reached),
+		begun:     len(tr.begun),
+		distilled: tr.distilled,
+	}
+}
+
+// measure starts the measure of the subtree the mark begins, which compiles:
+// its depth is the deepest level begun so far.
+func (t *target) measure(m *subtreeMark) { m.deepest, t.trail.deepest = t.trail.deepest, m.depth }
+
+// cacheMark is where the compile stood when it began an object the cache
+// looks up, and what the cache knows the object by.
+type cacheMark struct {
+	subtreeMark
+	key  string
+	name string
+	// own are the files the object's load read.
+	own  []fileRead
+	heap heapMark
 }
 
 // rulesOf names the preprocessor's rules, and whether an object with children
@@ -179,19 +200,13 @@ func damaged(name, what, key string) error {
 // the entry is found and can be served, and otherwise the mark the compile of
 // the object stores its entry with.
 func (t *target) cacheLookup(src *loaded, depth int) (objtree.Unit[decl, *Object], *cacheMark, error) {
-	c, tr := t.cfg.Cache, t.trail
+	c := t.cfg.Cache
 	m := &cacheMark{
-		key:       c.Store.Key(t.keyInputs(src)),
-		name:      src.name,
-		depth:     depth,
-		own:       src.own,
-		reads:     len(tr.reads),
-		opens:     len(t.opens.Opened()),
-		messages:  len(t.messages),
-		reached:   len(tr.reached),
-		begun:     len(tr.begun),
-		distilled: tr.distilled,
-		heap:      t.heap.mark(),
+		subtreeMark: t.markSubtree(depth),
+		key:         c.Store.Key(t.keyInputs(src)),
+		name:        src.name,
+		own:         src.own,
+		heap:        t.heap.mark(),
 	}
 	if !c.NoServe {
 		hit, err := c.Store.Find(m.key)
@@ -213,7 +228,7 @@ func (t *target) cacheLookup(src *loaded, depth int) (objtree.Unit[decl, *Object
 		c.Store.Missed()
 	}
 	// The object compiles: its subtree is measured from here.
-	m.deepest, tr.deepest = tr.deepest, depth
+	t.measure(&m.subtreeMark)
 	return nil, m, nil
 }
 
@@ -237,27 +252,43 @@ func (t *target) replay(m *cacheMark, hit *cache.Hit) (objtree.Unit[decl, *Objec
 	if !t.serves(m.depth, p, begun, own, stored) {
 		return nil, nil
 	}
-	reads := mapReads(p.Reads, t.cfg.Cache.Store.Unscope)
-	if err := t.cfg.Files.ReplayAll(readings(reads)); err != nil {
+	// serves has made sure the opens fit.
+	if err := t.replayLeft(p, m.depth, t.cfg.Cache.Store.Unscope); err != nil {
 		return nil, &Error{File: m.name, Msg: err.Error()}
 	}
-	tr := t.trail
-	tr.reads = append(tr.reads, reads...)
-	for _, path := range p.Opens {
-		// serves has made sure the opens fit.
-		_ = t.opens.Record(t.unscope(path))
-	}
-	t.messages = append(t.messages, p.messages()...)
-	t.state = p.State.state()
-	for _, r := range p.Reached {
-		t.reach(m.depth+r.Level, string(r.File))
-	}
-	tr.begun = append(tr.begun, begun...)
-	tr.deepest = max(tr.deepest, m.depth+p.Levels)
 	for _, o := range stored {
 		t.heap.store(o.Name, o)
 	}
 	return &cachedUnit{t: t, obj: own, depth: m.depth, distilled: p.Distilled}, nil
+}
+
+// replayLeft puts into the compile what the subtree of an object depth levels
+// below the top left for the objects compiled after it, as p, the record
+// leftBehind made of it, holds it, its paths mapped by unscope: the files it
+// read, which the compile's Files are told of; the files it opened, which the
+// caller has made sure fit the most a compile may open; the preprocessor's
+// messages and the state it handed on; the child files the walk reached; and
+// the objects begun and how deep they nest. The error is the Files'.
+func (t *target) replayLeft(p *replayPayload, depth int, unscope func(string) string) error {
+	reads := mapReads(p.Reads, unscope)
+	if err := t.cfg.Files.ReplayAll(readings(reads)); err != nil {
+		return err
+	}
+	tr := t.trail
+	tr.reads = append(tr.reads, reads...)
+	for _, path := range p.Opens {
+		_ = t.opens.Record(unscope(string(path)))
+	}
+	t.messages = append(t.messages, p.messages()...)
+	t.state = p.State.state()
+	for _, r := range p.Reached {
+		t.reach(depth+r.Level, string(r.File))
+	}
+	for _, path := range p.Paths {
+		tr.begun = append(tr.begun, unscope(string(path)))
+	}
+	tr.deepest = max(tr.deepest, depth+p.Levels)
+	return nil
 }
 
 // serves reports whether the entry of an object depth levels below the top,
@@ -325,8 +356,7 @@ func (u *cachedUnit) Finish() (*Object, int, error) {
 // another where the heap does not hold that object.
 func (t *target) store(m *cacheMark, obj *Object, heapAt heapMark) error {
 	tr := t.trail
-	levels := tr.deepest - m.depth
-	tr.deepest = max(m.deepest, tr.deepest)
+	p := t.leftBehind(&m.subtreeMark, t.cfg.Cache.Store.Scope)
 	for _, i := range t.heap.found[m.heap.found:heapAt.found] {
 		if i < m.heap.objects {
 			return nil
@@ -336,24 +366,6 @@ func (t *target) store(m *cacheMark, obj *Object, heapAt heapMark) error {
 	syms, ok := encodeObjects(obj, stored, t.cfg.Cache.Store)
 	if !ok {
 		return nil
-	}
-	p := replayPayload{
-		Reads:     mapReads(tr.reads[m.reads:], t.cfg.Cache.Store.Scope),
-		Levels:    levels,
-		Distilled: tr.distilled - m.distilled,
-		State:     stateOf(t.state),
-	}
-	for _, path := range tr.begun[m.begun:] {
-		p.Paths = append(p.Paths, t.scope(path))
-	}
-	for _, path := range t.opens.Opened()[m.opens:] {
-		p.Opens = append(p.Opens, t.scope(path))
-	}
-	for _, msg := range t.messages[m.messages:] {
-		p.Messages = append(p.Messages, messageOf(msg))
-	}
-	for _, r := range tr.reached[m.reached:] {
-		p.Reached = append(p.Reached, reachedFile{Level: r.Level - m.depth, File: r.File})
 	}
 	dbg, err := encodeReplay(p)
 	if err != nil {
@@ -373,6 +385,34 @@ func (t *target) store(m *cacheMark, obj *Object, heapAt heapMark) error {
 	}
 	manifest := cache.Merge(manifestOf(m.own), manifestOf(tr.reads[m.reads:]))
 	return c.Store.Put(m.key, cache.Entry{Bin: obj.Bytes, Sym: syms, Dbg: dbg, Meta: note.bytes(), Manifest: manifest})
+}
+
+// leftBehind ends the measure of the subtree begun at m, and returns what the
+// subtree left for the objects compiled after it, its paths mapped by scope:
+// the record a compile that does not compile the subtree replays
+// (replayLeft).
+func (t *target) leftBehind(m *subtreeMark, scope func(string) string) replayPayload {
+	tr := t.trail
+	p := replayPayload{
+		Reads:     mapReads(tr.reads[m.reads:], scope),
+		Levels:    tr.deepest - m.depth,
+		Distilled: tr.distilled - m.distilled,
+		State:     stateOf(t.state),
+	}
+	tr.deepest = max(m.deepest, tr.deepest)
+	for _, path := range tr.begun[m.begun:] {
+		p.Paths = append(p.Paths, text(scope(path)))
+	}
+	for _, path := range t.opens.Opened()[m.opens:] {
+		p.Opens = append(p.Opens, text(scope(path)))
+	}
+	for _, msg := range t.messages[m.messages:] {
+		p.Messages = append(p.Messages, messageOf(msg))
+	}
+	for _, r := range tr.reached[m.reached:] {
+		p.Reached = append(p.Reached, reachedFile{Level: r.Level - m.depth, File: r.File})
+	}
+	return p
 }
 
 // manifestOf is the manifest entries of the reads.

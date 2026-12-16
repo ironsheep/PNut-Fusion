@@ -32,6 +32,16 @@ func treeIn(t *testing.T, fs files) string {
 // set changes the options.
 func compileIn(t *testing.T, dir string, set ...func(*compile.Options)) (*compile.Result, error) {
 	t.Helper()
+	opts, toks := topIn(t, dir, set...)
+	s := compile.NewSession()
+	s.Configure(opts)
+	return s.Compile(toks)
+}
+
+// topIn reads and lexes top.spin2 of the folder dir, and returns the options
+// of the plain build of it, unless set changes them, and its tokens.
+func topIn(t *testing.T, dir string, set ...func(*compile.Options)) (compile.Options, []token.Token) {
+	t.Helper()
 	tree := source.Tree{Root: dir}
 	reg := &source.Registry{}
 	lines, err := tree.Load("top.spin2")
@@ -52,9 +62,7 @@ func compileIn(t *testing.T, dir string, set ...func(*compile.Options)) (*compil
 	for _, f := range set {
 		f(&opts)
 	}
-	s := compile.NewSession()
-	s.Configure(opts)
-	return s.Compile(toks)
+	return opts, toks
 }
 
 // applied compiles the program of fs twice, as dead-code removal does: once
