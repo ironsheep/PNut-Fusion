@@ -1,0 +1,41 @@
+exit 0
+Removed unused code: 37 methods, 1 variable
+Hub bytes freed: 1968 program, 48 variables
+Removed variable DATAIN at BS2_Functions_1_3_5.spin:63
+Removed method COUNT at BS2_Functions_1_3_5.spin:96
+Removed method DEBUG_CHAR at BS2_Functions_1_3_5.spin:116
+Removed method DEBUG_BIN at BS2_Functions_1_3_5.spin:126
+Removed method DEBUG_DEC at BS2_Functions_1_3_5.spin:136
+Removed method DEBUG_HEX at BS2_Functions_1_3_5.spin:144
+Removed method DEBUG_STR at BS2_Functions_1_3_5.spin:154
+Removed method DEBUG_IBIN at BS2_Functions_1_3_5.spin:164
+Removed method DEBUG_IHEX at BS2_Functions_1_3_5.spin:173
+Removed method DEBUGIN_CHAR at BS2_Functions_1_3_5.spin:182
+Removed method DEBUGIN_DEC at BS2_Functions_1_3_5.spin:192
+Removed method DEBUGIN_STR at BS2_Functions_1_3_5.spin:202
+Removed method FREQOUT at BS2_Functions_1_3_5.spin:222
+Removed method FREQOUT_SET at BS2_Functions_1_3_5.spin:232
+Removed method FREQIN at BS2_Functions_1_3_5.spin:244
+Removed method PAUSE at BS2_Functions_1_3_5.spin:259
+Removed method PAUSE_US at BS2_Functions_1_3_5.spin:272
+Removed method PULSOUT at BS2_Functions_1_3_5.spin:284
+Removed method PULSOUT_US at BS2_Functions_1_3_5.spin:297
+Removed method PULSIN at BS2_Functions_1_3_5.spin:312
+Removed method PULSIN_US at BS2_Functions_1_3_5.spin:324
+Removed method PULSIN_CLK at BS2_Functions_1_3_5.spin:334
+Removed method PWM at BS2_Functions_1_3_5.spin:356
+Removed method PWM_100 at BS2_Functions_1_3_5.spin:381
+Removed method RCTIME at BS2_Functions_1_3_5.spin:406
+Removed method SERIN_CHAR at BS2_Functions_1_3_5.spin:423
+Removed method SERIN_DEC at BS2_Functions_1_3_5.spin:443
+Removed method SERIN_STR at BS2_Functions_1_3_5.spin:474
+Removed method SERIN_WAIT at BS2_Functions_1_3_5.spin:501
+Removed method SEROUT_CHAR at BS2_Functions_1_3_5.spin:534
+Removed method SEROUT_DEC at BS2_Functions_1_3_5.spin:552
+Removed method SEROUT_STR at BS2_Functions_1_3_5.spin:578
+Removed method SHIFTIN at BS2_Functions_1_3_5.spin:589
+Removed method SHIFTIN_SLV at BS2_Functions_1_3_5.spin:636
+Removed method SHIFTOUT at BS2_Functions_1_3_5.spin:681
+Removed method SHIFTOUT_SLV at BS2_Functions_1_3_5.spin:709
+Removed method UPDATE at BS2_Functions_1_3_5.spin:737
+Removed method CALCFRQ at BS2_Functions_1_3_5.spin:762

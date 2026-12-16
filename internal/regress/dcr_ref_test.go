@@ -622,12 +622,13 @@ func TestDCRReferenceLegs(t *testing.T) {
 	requireP1ReferenceLevel(t, p1Ref, filepath.Join(p1CorpusRoot(t), "REFERENCE"))
 
 	ours := InProcess{Bare: true}
-	var p2, p1, p2Cases dcrTotals
-	var p2Time, p1Time, p2CasesTime atomic.Int64
+	var p2, p1, p2Cases, p1Cases dcrTotals
+	var p2Time, p1Time, p2CasesTime, p1CasesTime atomic.Int64
 	t.Cleanup(func() {
 		fmt.Print(p2.report(TargetP2.Name, time.Duration(p2Time.Load())))
 		fmt.Print(p1.report(TargetP1.Name, time.Duration(p1Time.Load())))
 		fmt.Print(p2Cases.report(TargetP2.Name+" DCR cases", time.Duration(p2CasesTime.Load())))
+		fmt.Print(p1Cases.report(TargetP1.Name+" DCR cases", time.Duration(p1CasesTime.Load())))
 	})
 	t.Run("legs", func(t *testing.T) {
 		t.Run("P2", func(t *testing.T) {
@@ -647,12 +648,17 @@ func TestDCRReferenceLegs(t *testing.T) {
 			t.Cleanup(func() { p2CasesTime.Store(int64(time.Since(start))) })
 			legsOfDCRCases(t, dcrP2Area, ours, p2Ref, &p2Cases)
 		})
+		t.Run("DCR-P1", func(t *testing.T) {
+			start := time.Now()
+			t.Cleanup(func() { p1CasesTime.Store(int64(time.Since(start))) })
+			legsOfDCRCases(t, dcrP1Area, ours, p1Ref, &p1Cases)
+		})
 	})
 	if strings.Contains(flagValue("test.run"), "/") {
 		t.Log("the census is not compared: a subtest is selected, so not every program ran")
 		return
 	}
-	checkCensus(t, censusPath, slices.Concat(p2.runTime, p1.runTime, p2Cases.runTime), *updateCensus)
+	checkCensus(t, censusPath, slices.Concat(p2.runTime, p1.runTime, p2Cases.runTime, p1Cases.runTime), *updateCensus)
 }
 
 // legsOfDCRCases writes the cases' golds first when the update flag is set, then
@@ -733,6 +739,9 @@ func (c dcrCase) regoldProblems(t testing.TB, ref Runner) []string {
 	}
 	defines, options := c.options()
 	var args []string
+	for i := range c.includes() {
+		args = append(args, "-I", filepath.Join(dir, fmt.Sprintf("include%d", i)))
+	}
 	for _, sym := range defines {
 		args = append(args, "-D", sym)
 	}

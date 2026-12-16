@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -40,7 +41,10 @@ import (
 // The area's MANIFEST is in the corpus format (package p1corpus), so its
 // allow-list check holds: every file of the folder is named, apart from the golds.
 // A DCR case has one run, whose top is in the case folder and whose options are
-// unused (always), debug and define=NAME.
+// unused (always), debug, define=NAME and include=DIR, a folder of the case. A
+// P1 case whose run carries corrects= is one the defect ledger says the reference
+// compiles other bytes of than PNut-Fusion does: its image gold is the
+// reference's, and the expected file beside it (<top>.bin.EXPECT) holds ours.
 
 // dcrArea is the folder of the cases of one chip.
 type dcrArea struct {
@@ -49,13 +53,17 @@ type dcrArea struct {
 	chip   dcrChip
 }
 
-// dcrP2Area is the P2 cases.
-var dcrP2Area = dcrArea{target: TargetP2, dir: filepath.Join(repoRoot, "testdata", "dcr", "p2"), chip: dcrP2}
+// dcrP2Area and dcrP1Area are the cases of each chip.
+var (
+	dcrP2Area = dcrArea{target: TargetP2, dir: filepath.Join(repoRoot, "testdata", "dcr", "p2"), chip: dcrP2}
+	dcrP1Area = dcrArea{target: TargetP1, dir: filepath.Join(repoRoot, "testdata", "dcr", "p1"), chip: dcrP1}
+)
 
 const (
-	dcrImageGold  = ".bin.GOLD"
-	dcrReportGold = ".report.GOLD"
-	dcrPrunedDir  = "pruned"
+	dcrImageGold   = ".bin.GOLD"
+	dcrImageExpect = ".bin.EXPECT"
+	dcrReportGold  = ".report.GOLD"
+	dcrPrunedDir   = "pruned"
 	// dcrErrPrefix names the cases whose -u build fails, and no others: such a case
 	// has no image and no pruned tree.
 	dcrErrPrefix = "err_"
@@ -99,10 +107,20 @@ func (c dcrCase) path(rel string) string {
 func (c dcrCase) imageGold() string  { return c.path(c.run.Top + dcrImageGold) }
 func (c dcrCase) reportGold() string { return c.path(c.run.Top + dcrReportGold) }
 
+// imageExpected is the image PNut-Fusion's -u build must make: the expected file
+// beside the image gold when the case has one, else the gold itself.
+func (c dcrCase) imageExpected() string {
+	if expect := c.path(c.run.Top + dcrImageExpect); exists(expect) {
+		return expect
+	}
+	return c.imageGold()
+}
+
 // name is how a failure and the census name the case.
 func (c dcrCase) name() string { return c.area.target.Name + "/DCR/" + c.Name }
 
-// options are the compiler options the run's terms stand for.
+// options are the compiler options the run's terms stand for: the symbols it
+// defines, and the words that change the program, such as -d.
 func (c dcrCase) options() (defines, options []string) {
 	for _, o := range c.run.Options {
 		switch o.Term {
@@ -114,6 +132,10 @@ func (c dcrCase) options() (defines, options []string) {
 	}
 	return defines, options
 }
+
+// includes are the include folders of the run, slash paths relative to the case
+// folder.
+func (c dcrCase) includes() []string { return c.run.Values(p1corpus.Include) }
 
 // dcrCases returns the cases of the manifest, each held to the shape of a DCR
 // case: one run, its top in the case folder, the terms the corpus uses.
@@ -142,7 +164,7 @@ func (a dcrArea) cases(m *p1corpus.Manifest) ([]dcrCase, error) {
 		bad := false
 		for _, o := range k.run.Options {
 			switch o.Term {
-			case p1corpus.Unused, p1corpus.Debug, p1corpus.Define:
+			case p1corpus.Unused, p1corpus.Debug, p1corpus.Define, p1corpus.Include:
 			default:
 				problems = append(problems, fmt.Sprintf("case %s: the run names %s, which no DCR case uses", c.Name, o))
 				bad = true
@@ -185,7 +207,11 @@ func (c dcrCase) stage(t testing.TB) legAProgram {
 		}
 	}
 	defines, options := c.options()
-	return legAProgram{name: c.name(), dir: dir, top: c.run.Top, defines: defines, options: options}
+	var includes []string
+	for _, inc := range c.includes() {
+		includes = append(includes, filepath.Join(dir, filepath.FromSlash(inc)))
+	}
+	return legAProgram{name: c.name(), dir: dir, top: c.run.Top, includes: includes, defines: defines, options: options, corrects: c.run.Corrects}
 }
 
 // reportLine is a line of the compiler's output that tells what removal did.
@@ -276,11 +302,20 @@ func (k dcrCaseCheck) check(t testing.TB, c dcrCase) (problems []string) {
 		fail("the -u build writes no image")
 		return problems
 	}
-	switch gold, err := os.ReadFile(c.imageGold()); {
+	if !exists(c.imageGold()) {
+		fail("the image gold is not read: %s", filepath.Base(c.imageGold()))
+	}
+	switch want, err := os.ReadFile(c.imageExpected()); {
 	case err != nil:
 		fail("the image gold is not read: %v", err)
-	case !bytes.Equal(gold, used.image):
-		fail("-u makes %d bytes and %s holds %d, and they differ at %s", len(used.image), filepath.Base(c.imageGold()), len(gold), firstDifference(gold, used.image))
+	case !bytes.Equal(want, used.image):
+		fail("-u makes %d bytes and %s holds %d, and they differ at %s", len(used.image), filepath.Base(c.imageExpected()), len(want), firstDifference(want, used.image))
+	}
+	if len(c.run.Corrects) > 0 && c.imageExpected() == c.imageGold() {
+		fail("the run carries corrects=, and the case has no %s beside its image gold", c.run.Top+dcrImageExpect)
+	}
+	if len(c.run.Corrects) == 0 && c.imageExpected() != c.imageGold() {
+		fail("the case has an expected image and its run carries no corrects=")
 	}
 
 	res, err := k.prune(p.config(filepath.Join(scratch, "pruned")))
@@ -367,32 +402,51 @@ func (c dcrCase) treeProblems(dir string) []string {
 	return problems
 }
 
-// TestDCRCases is the dead-code removal corpus for P2, run on PNut-Fusion's
-// compiler: each case's -u build is held to its golds, its committed pruned tree
-// and the invariants of removal.
+// TestDCRCases is the dead-code removal corpus of each chip, run on
+// PNut-Fusion's compiler: each case's -u build is held to its golds, its
+// committed pruned tree and the invariants of removal.
 //
 //	PNUT_FUSION_REGRESS=1 go -C internal/regress test -run '^TestDCRCases$'
 func TestDCRCases(t *testing.T) {
 	if os.Getenv("PNUT_FUSION_REGRESS") == "" {
 		t.Skip("regression suite is opt-in: set PNUT_FUSION_REGRESS=1 (see make regress)")
 	}
-	var runner Runner = InProcess{Bare: true}
+	var p2 Runner = InProcess{Bare: true}
 	if p := os.Getenv("PNUT_FUSION_COMPILER"); p != "" {
-		runner = External{Path: p}
+		p2 = External{Path: p}
 	}
-	runner, skip := legARunner(t, runner)
+	p2, skip := legARunner(t, p2)
 	if skip != "" {
 		t.Skip(skip)
 	}
-	cases, err := dcrP2Area.load()
+	p1, skip, err := p1Compiler(os.Getenv)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if skip == "" {
+		p1, skip = legARunner(t, p1)
+	}
+	t.Run("P2", func(t *testing.T) { runDCRCases(t, dcrP2Area, p2) })
+	t.Run("P1", func(t *testing.T) {
+		if skip != "" {
+			t.Skip(skip)
+		}
+		runDCRCases(t, dcrP1Area, p1)
+	})
+}
+
+// runDCRCases holds each case of the area to its checks on runner.
+func runDCRCases(t *testing.T, area dcrArea, runner Runner) {
+	t.Helper()
+	cases, err := area.load()
 	if err != nil {
 		t.Fatal(err)
 	}
 	start := time.Now()
 	var removedSome, failedBuilds, nothing atomic.Int64
 	t.Cleanup(func() {
-		fmt.Printf("P2 DCR cases: %d cases, -u image and report equal their golds and the pruned tree is the tool's in each; %d removed something, %d removed nothing, %d refused by -u, in %s\n",
-			len(cases), removedSome.Load(), nothing.Load(), failedBuilds.Load(), seconds(time.Since(start)))
+		fmt.Printf("%s DCR cases: %d cases, -u image and report equal their golds and the pruned tree is the tool's in each; %d removed something, %d removed nothing, %d refused by -u, in %s\n",
+			area.target.Name, len(cases), removedSome.Load(), nothing.Load(), failedBuilds.Load(), seconds(time.Since(start)))
 	})
 	check := dcrCaseCheck{runner: runner, prune: prunetree.Prune}
 	for _, c := range cases {
@@ -449,12 +503,12 @@ func updateDCRCase(t testing.TB, c dcrCase, ours Runner, ref Runner, prune func(
 			return
 		}
 		refOut := filepath.Join(scratch, "reference.img")
-		r := compileWith(ref, pruned, ref2args(res, refOut, p.top), refOut)
+		r := compileWith(ref, pruned, c.area.chip.args(res.Args, refOut, p.top), refOut)
 		if !r.ok() {
 			t.Errorf("%s: the reference refuses the pruned tree (exit %d), and no gold is written\n%s", c.name(), r.result.ExitCode, resultText(r.result))
 			return
 		}
-		if !bytes.Equal(r.image, used.image) {
+		if !bytes.Equal(r.image, used.image) && len(c.run.Corrects) == 0 {
 			t.Errorf("%s: the reference makes %d bytes of the pruned tree and -u makes %d, and they differ at %s; the gold is the reference's",
 				c.name(), len(r.image), len(used.image), firstDifference(r.image, used.image))
 		}
@@ -488,38 +542,57 @@ func updateDCRCase(t testing.TB, c dcrCase, ours Runner, ref Runner, prune func(
 	}
 }
 
-// ref2args is the reference's command line for the pruned tree of res.
-func ref2args(res *prunetree.Result, out, top string) []string {
-	return dcrP2.args(res.Args, out, top)
-}
-
 // manifestHeader opens the manifest the update writes.
-const manifestHeader = `# The dead-code removal cases for P2: one folder each, with its sources, its
+func manifestHeader(a dcrArea) string {
+	return fmt.Sprintf(`# The dead-code removal cases for %s: one folder each, with its sources, its
 # pruned tree (pruned/) and its golds. The case lines and the run are written by
 # hand; the pruned/ lines are written by the update of the reference run
 # (make regress-dcr-ref DCR_FLAGS=-update-golds).
-`
+`, a.target.Name)
+}
+
+// quoted is a file name as the manifest writes it: in double quotes when it holds
+// a space or a #.
+func quoted(name string) string {
+	if strings.ContainsAny(name, " #\t") {
+		return `"` + name + `"`
+	}
+	return name
+}
+
+// manifestRun is a run as the manifest writes it: its ledger entries, then its
+// top and options.
+func manifestRun(r p1corpus.Run) string {
+	if len(r.Corrects) == 0 {
+		return r.ID()
+	}
+	entries := make([]string, len(r.Corrects))
+	for i, n := range r.Corrects {
+		entries[i] = strconv.Itoa(n)
+	}
+	return "corrects=" + strings.Join(entries, ",") + " " + r.ID()
+}
 
 // writeDCRManifest writes the area's manifest for the cases: each case's sources
 // as it lists them, then the files of its pruned tree as they are on disk.
 func writeDCRManifest(a dcrArea, m *p1corpus.Manifest) error {
 	var b strings.Builder
-	b.WriteString(manifestHeader)
+	b.WriteString(manifestHeader(a))
 	for _, c := range m.Cases {
 		fmt.Fprintf(&b, "\ncase %s\n", c.Name)
 		k := dcrCase{area: a, Case: c}
 		for _, f := range k.sources() {
-			fmt.Fprintf(&b, "\tfile %s\n", f)
+			fmt.Fprintf(&b, "\tfile %s\n", quoted(f))
 		}
 		tree, err := treeFiles(filepath.Join(a.dir, c.Name, dcrPrunedDir))
 		if err != nil && !os.IsNotExist(err) {
 			return err
 		}
 		for _, rel := range slices.Sorted(mapKeys(tree)) {
-			fmt.Fprintf(&b, "\tfile %s/%s\n", dcrPrunedDir, rel)
+			fmt.Fprintf(&b, "\tfile %s\n", quoted(dcrPrunedDir+"/"+rel))
 		}
 		for _, r := range c.Runs {
-			fmt.Fprintf(&b, "\trun %s\n", r.ID())
+			fmt.Fprintf(&b, "\trun %s\n", manifestRun(r))
 		}
 	}
 	return os.WriteFile(filepath.Join(a.dir, p1corpus.ManifestName), []byte(b.String()), 0o644)

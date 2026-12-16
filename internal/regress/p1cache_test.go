@@ -64,6 +64,17 @@ type cacheLeg struct {
 	classes [cacheNeither + 1]cacheClass
 	noInput int
 	spent   time.Duration
+	// unused counts the -u builds of the dead-code removal cases that left the
+	// cache folder empty.
+	unused int
+}
+
+// countUnused counts a -u build of a removal case, taken through the leg, whose
+// cache folder stayed empty.
+func (l *cacheLeg) countUnused() {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.unused++
 }
 
 // spend adds the time since start to the leg's.
@@ -101,18 +112,20 @@ func (l *cacheLeg) report(target string) string {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	serves, through, neither := l.classes[cacheServes], l.classes[cacheWritesThrough], l.classes[cacheNeither]
-	if serves.runs+through.runs+neither.runs+l.noInput == 0 {
+	if serves.runs+through.runs+neither.runs+l.noInput+l.unused == 0 {
 		return ""
 	}
 	return fmt.Sprintf("%s object cache: each run compiled twice with -C and a cache folder of its own, each compile judged against the goldens; "+
 		"served: %d runs read the cache, %d of them filled it with the first compile and the second left it unchanged in %d; "+
 		"written through: %d runs under -v, -s or -d, %d of them filled it and the second changed it in %d; "+
 		"untouched: %d runs under -c, %d of them left it empty after both compiles; "+
+		"untouched under -u: %d DCR cases built twice, each leaving it empty; "+
 		"%d runs have no word to put the options before and were not run; %s\n",
 		target,
 		serves.runs, serves.filled, serves.filled-serves.changed,
 		through.runs, through.filled, through.changed,
 		neither.runs, neither.runs-neither.filled-neither.changed,
+		l.unused,
 		l.noInput, workSeconds(l.spent))
 }
 

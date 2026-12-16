@@ -1,0 +1,37 @@
+exit 0
+Removed unused code: 33 methods
+Hub bytes freed: 1628 program, 0 variables
+Kept variable DATABUFFER at s-35390A_GBSbuild_01_23_2011.spin:49 out of caution: run-time index at s-35390A_GBSbuild_01_23_2011.spin:390
+Removed method READPAGE at basic_i2c_driver.spin:142
+Removed method READBYTE at basic_i2c_driver.spin:160
+Removed method READWORD at basic_i2c_driver.spin:167
+Removed method READLONG at basic_i2c_driver.spin:174
+Removed method WRITEPAGE at basic_i2c_driver.spin:182
+Removed method WRITEBYTE at basic_i2c_driver.spin:201
+Removed method WRITEWORD at basic_i2c_driver.spin:211
+Removed method WRITELONG at basic_i2c_driver.spin:222
+Removed method WRITEWAIT at basic_i2c_driver.spin:233
+Removed method DEVICEPRESENT at basic_i2c_driver.spin:247
+Removed method WRITELOCATION at basic_i2c_driver.spin:257
+Removed method READLOCATION at basic_i2c_driver.spin:264
+Removed method FMTDATETIME at s-35390A_GBSbuild_01_23_2011.spin:91
+Removed method GETYEAR at s-35390A_GBSbuild_01_23_2011.spin:128
+Removed method GETMONTH at s-35390A_GBSbuild_01_23_2011.spin:131
+Removed method GETDAY at s-35390A_GBSbuild_01_23_2011.spin:134
+Removed method GETDAYOFWEEK at s-35390A_GBSbuild_01_23_2011.spin:137
+Removed method GETHOUR at s-35390A_GBSbuild_01_23_2011.spin:140
+Removed method GETMINUTES at s-35390A_GBSbuild_01_23_2011.spin:143
+Removed method GETSECONDS at s-35390A_GBSbuild_01_23_2011.spin:146
+Removed method IS24HOURMODE at s-35390A_GBSbuild_01_23_2011.spin:149
+Removed method ISPM at s-35390A_GBSbuild_01_23_2011.spin:152
+Removed method DIDALARMOCCUR at s-35390A_GBSbuild_01_23_2011.spin:160
+Removed method SET24HOURMODE at s-35390A_GBSbuild_01_23_2011.spin:169
+Removed method SETDATETIME at s-35390A_GBSbuild_01_23_2011.spin:201
+Removed method SETTIME at s-35390A_GBSbuild_01_23_2011.spin:230
+Removed method SETALARM at s-35390A_GBSbuild_01_23_2011.spin:259
+Removed method GETUSERDATA at s-35390A_GBSbuild_01_23_2011.spin:307
+Removed method SETUSERDATA at s-35390A_GBSbuild_01_23_2011.spin:314
+Removed method SETSTATUS1 at s-35390A_GBSbuild_01_23_2011.spin:342
+Removed method SETCLOCKCORRECTION at s-35390A_GBSbuild_01_23_2011.spin:409
+Removed method GETCLOCKCORRECTION at s-35390A_GBSbuild_01_23_2011.spin:415
+Removed method CONVERTTOBCD at s-35390A_GBSbuild_01_23_2011.spin:423

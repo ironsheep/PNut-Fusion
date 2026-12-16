@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 1 object
+Hub bytes freed: 20 program, 0 variables
+Removed object KID at top.spin:2
+kid.spin:3: warning: #warning:  the dropped child speaks

@@ -25,6 +25,17 @@ type lineLeg struct {
 	checked     int
 	notCompiled map[string]int
 	spent       time.Duration
+	// unused counts the checked builds that are -u builds of the dead-code removal
+	// cases.
+	unused int
+}
+
+// countUnused counts a -u build of a removal case that was checked.
+func (l *lineLeg) countUnused() {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.checked++
+	l.unused++
 }
 
 // spend adds the time since start to the leg's.
@@ -63,8 +74,12 @@ func (l *lineLeg) report(target, noun string) string {
 	}
 	slices.Sort(reasons)
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s line tables: %d of %d %s compiled, and each reassembled from its line records and again from its annotated listing; %d did not compile; %s:\n",
-		target, l.checked, total, noun, total-l.checked, workSeconds(l.spent))
+	unused := ""
+	if l.unused > 0 {
+		unused = fmt.Sprintf(" (%d of them -u builds of the DCR cases)", l.unused)
+	}
+	fmt.Fprintf(&b, "%s line tables: %d of %d %s compiled%s, and each reassembled from its line records and again from its annotated listing; %d did not compile; %s:\n",
+		target, l.checked, total, noun, unused, total-l.checked, workSeconds(l.spent))
 	for _, r := range reasons {
 		fmt.Fprintf(&b, "  %4d %s\n", l.notCompiled[r], r)
 	}

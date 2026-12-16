@@ -1,0 +1,12 @@
+exit 0
+Removed unused code: 6 methods, 1 object, 2 variables
+Hub bytes freed: 1968 program, 8 variables
+Removed object GFX at JET_v02.spin:38
+Removed variable COG_NUMBER at JET_v02.spin:42
+Removed variable COG_TOTAL at JET_v02.spin:43
+Removed method TV_STOP at JET_v02.spin:50
+Removed method START at JET_v02.spin:53
+Removed method WAIT_VSYNC at JET_v02.spin:71
+Removed method SET_BORDER_COLOR at JET_v02.spin:74
+Removed method SET_FILTER at JET_v02.spin:76
+Removed method SET_SCROLLBORDER at JET_v02.spin:85

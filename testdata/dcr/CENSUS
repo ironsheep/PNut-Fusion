@@ -7,6 +7,12 @@
 # that keep it, counted by reason and class. Written by
 # "make regress-dcr-ref DCR_FLAGS=-update-census", and read by every run of that
 # target, which fails when the sites it finds are not these.
+P1/DCR/census_dat_run_time_index	top.spin:6	DAT region 0: address taken (run-time) x1
+P1/DCR/census_run_time_site	top.spin:1	VAR statement 0: address taken (run-time) x1
+P1/DCR/dat_by_name	top.spin:5	DAT region 0: address taken (run-time) x1
+P1/DCR/dat_run_time_index	top.spin:6	DAT region 0: address taken (run-time) x1
+P1/DCR/pin_var_run_time_index	top.spin:1	VAR statement 0: address taken (run-time) x1
+P1/DCR/prog_MPU-9150_Driver_Spin	FME.spin:485	DAT region 1: run-time index (run-time) x1
 P1/PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3/VGA64_TMPEngine.spin quiet	VGA64_TMPEngine.spin:939	DAT region 0: address taken (run-time) x8, run-time index (run-time) x2
 P1/PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2/demo.spin quiet include=../lib	demo_music.spin:21	DAT region 1: address taken (run-time) x1, hub address (run-time) x124
 P1/PROGRAMS/MPU-9150_Driver_Spin/MPU-9150_Spin.spin quiet	FME.spin:485	DAT region 1: run-time index (run-time) x1

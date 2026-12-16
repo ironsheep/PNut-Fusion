@@ -1,0 +1,155 @@
+exit 0
+Removed unused code: 113 methods, 2 variables, 1 DAT region
+Hub bytes freed: 4172 program, 8 variables
+Kept variable TX_PIN at FullDuplexSerial.spin:54 out of caution: address taken at FullDuplexSerial.spin:89
+Kept variable TX_PIN at FullDuplexSerial.spin:54 out of caution: address taken at FullDuplexSerial.spin:90
+Kept variable TX_PIN at FullDuplexSerial.spin:54 out of caution: address taken at FullDuplexSerial.spin:92
+Kept variable TX_PIN at FullDuplexSerial.spin:54 out of caution: address taken at FullDuplexSerial.spin:93
+Kept variable TX_PIN at FullDuplexSerial.spin:54 out of caution: address taken at FullDuplexSerial.spin:110
+Kept variable TX_PIN at FullDuplexSerial.spin:54 out of caution: run-time index at FullDuplexSerial.spin:145
+Kept variable TX_PIN at FullDuplexSerial.spin:54 out of caution: run-time index at FullDuplexSerial.spin:194
+Kept DAT region at FullDuplexSerial.spin:435 out of caution: code runs on at FullDuplexSerial.spin:435
+Kept variable READY at MPU-9150_Spin.spin:263 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable T at MPU-9150_Spin.spin:266 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E1 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E10 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E11 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E12 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E2 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E3 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E4 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E5 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E6 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E7 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E8 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable E9 at MPU-9150_Spin.spin:268 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FIFOCNT at MPU-9150_Spin.spin:269 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FIFORW at MPU-9150_Spin.spin:269 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FIFO_ENABLE at MPU-9150_Spin.spin:269 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable PT_EN at MPU-9150_Spin.spin:269 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable AHDG at MPU-9150_Spin.spin:272 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FXA at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FXG at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FXM at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FYA at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FYG at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FYM at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FZA at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FZG at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept variable FZM at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Removed variable SPROUT at FME.spin:38
+Removed variable SPUD at FME.spin:39
+Removed method SEED at FME.spin:41
+Removed method RANDOM at FME.spin:47
+Removed method ISNAN at FME.spin:56
+Removed method ISINF at FME.spin:66
+Removed method FCMP at FME.spin:81
+Removed method EXP at FME.spin:104
+Removed method EXP10 at FME.spin:110
+Removed method POW at FME.spin:116
+Removed method LOG at FME.spin:123
+Removed method LOG10 at FME.spin:129
+Removed method LOGB at FME.spin:135
+Removed method LOG2 at FME.spin:141
+Removed method EXP2 at FME.spin:188
+Removed DAT region at FME.spin:218
+Removed method TAN at FME.spin:304
+Removed method ASIN at FME.spin:373
+Removed method ACOS at FME.spin:387
+Removed method FTRUNC at FME.spin:531
+Removed method FRAC at FME.spin:540
+Removed method FRAC_INT at FME.spin:569
+Removed method FNEG at FME.spin:587
+Removed method FABS at FME.spin:592
+Removed method FABSNEG at FME.spin:597
+Removed method FSQR at FME.spin:602
+Removed method FADD at FME.spin:624
+Removed method FSUB at FME.spin:648
+Removed method FDIV at FME.spin:665
+Removed method FMOD at FME.spin:684
+Removed method FTRUNC at FloatMath.spin:30
+Removed method FABS at FloatMath.spin:44
+Removed method FLOATTOSCIENTIFIC at FloatString.spin:79
+Removed method FLOATTOMETRIC at FloatString.spin:106
+Removed method FLOATTOFORMAT at FloatString.spin:174
+Removed method SETPRECISION at FloatString.spin:240
+Removed method SETPOSITIVECHR at FloatString.spin:255
+Removed method SETDECIMALCHR at FloatString.spin:271
+Removed method SETSEPARATORCHRS at FloatString.spin:286
+Removed method STRINGTOFLOAT at FloatString.spin:309
+Removed method RXFLUSH at FullDuplexSerial.spin:113
+Removed method RXTIME at FullDuplexSerial.spin:149
+Removed method HEX at FullDuplexSerial.spin:246
+Removed method START at MPU-9150_Spin.spin:454
+Removed method STARTA at MPU-9150_Spin.spin:507
+Removed method STOP at MPU-9150_Spin.spin:598
+Removed method GETFACCELX at MPU-9150_Spin.spin:608
+Removed method GETFACCELY at MPU-9150_Spin.spin:611
+Removed method GETFACCELZ at MPU-9150_Spin.spin:614
+Removed method GETFGYROX at MPU-9150_Spin.spin:617
+Removed method GETFGYROY at MPU-9150_Spin.spin:620
+Removed method GETFGYROZ at MPU-9150_Spin.spin:623
+Removed method GETFMAGX at MPU-9150_Spin.spin:626
+Removed method GETFMAGY at MPU-9150_Spin.spin:629
+Removed method GETFMAGZ at MPU-9150_Spin.spin:632
+Removed method GETACCELX at MPU-9150_Spin.spin:637
+Removed method GETACCELY at MPU-9150_Spin.spin:640
+Removed method GETACCELZ at MPU-9150_Spin.spin:643
+Removed method GETGYROX at MPU-9150_Spin.spin:646
+Removed method GETGYROY at MPU-9150_Spin.spin:649
+Removed method GETGYROZ at MPU-9150_Spin.spin:652
+Removed method GETMAGX at MPU-9150_Spin.spin:655
+Removed method GETMAGY at MPU-9150_Spin.spin:658
+Removed method GETMAGZ at MPU-9150_Spin.spin:661
+Removed method GETACCELXZERO at MPU-9150_Spin.spin:666
+Removed method GETACCELYZERO at MPU-9150_Spin.spin:669
+Removed method GETACCELZZERO at MPU-9150_Spin.spin:672
+Removed method GETGYROXZERO at MPU-9150_Spin.spin:675
+Removed method GETGYROYZERO at MPU-9150_Spin.spin:678
+Removed method GETGYROZZERO at MPU-9150_Spin.spin:681
+Removed method GETMAGXZERO at MPU-9150_Spin.spin:684
+Removed method GETMAGYZERO at MPU-9150_Spin.spin:687
+Removed method GETMAGZZERO at MPU-9150_Spin.spin:690
+Removed method GETLPAX at MPU-9150_Spin.spin:694
+Removed method GETLPAY at MPU-9150_Spin.spin:697
+Removed method GETLPAZ at MPU-9150_Spin.spin:700
+Removed method GETLPGX at MPU-9150_Spin.spin:703
+Removed method GETLPGY at MPU-9150_Spin.spin:706
+Removed method GETLPGZ at MPU-9150_Spin.spin:709
+Removed method GETLPMX at MPU-9150_Spin.spin:712
+Removed method GETLPMY at MPU-9150_Spin.spin:715
+Removed method GETLPMZ at MPU-9150_Spin.spin:718
+Removed method GETAX at MPU-9150_Spin.spin:723
+Removed method GETAY at MPU-9150_Spin.spin:726
+Removed method GETAZ at MPU-9150_Spin.spin:729
+Removed method GETGX at MPU-9150_Spin.spin:732
+Removed method GETGY at MPU-9150_Spin.spin:735
+Removed method GETGZ at MPU-9150_Spin.spin:738
+Removed method GETMX at MPU-9150_Spin.spin:741
+Removed method GETMY at MPU-9150_Spin.spin:744
+Removed method GETMZ at MPU-9150_Spin.spin:747
+Removed method GETTEMP at MPU-9150_Spin.spin:750
+Removed method GETACCELOFFSETX at MPU-9150_Spin.spin:764
+Removed method GETACCELOFFSETY at MPU-9150_Spin.spin:767
+Removed method GETACCELOFFSETZ at MPU-9150_Spin.spin:770
+Removed method GETGYROOFFSETX at MPU-9150_Spin.spin:773
+Removed method GETGYROOFFSETY at MPU-9150_Spin.spin:776
+Removed method GETGYROOFFSETZ at MPU-9150_Spin.spin:779
+Removed method GETMAGOFFSETX at MPU-9150_Spin.spin:782
+Removed method GETMAGOFFSETY at MPU-9150_Spin.spin:785
+Removed method GETMAGOFFSETZ at MPU-9150_Spin.spin:788
+Removed method CALACCEL at MPU-9150_Spin.spin:793
+Removed method CALGYRO at MPU-9150_Spin.spin:796
+Removed method CALMAG at MPU-9150_Spin.spin:799
+Removed method TORADIANS at MPU-9150_Spin.spin:802
+Removed method TODEGREES at MPU-9150_Spin.spin:805
+Removed method DEG2RAD at MPU-9150_Spin.spin:808
+Removed method DOLOWPASS at MPU-9150_Spin.spin:969
+Removed method GETLPPITCH at MPU-9150_Spin.spin:1021
+Removed method GETLPHDG at MPU-9150_Spin.spin:1043
+Removed method GETLPROLL at MPU-9150_Spin.spin:1047
+Removed method SETDMP at MPU-9150_Spin.spin:1148
+Removed method SETFIFO at MPU-9150_Spin.spin:1153
+Removed method FACTORYRESET at MPU-9150_Spin.spin:1168
+Removed method I2CREADPAGE at MPU-9150_Spin.spin:1537
+Removed method I2CWRITEPAGE at MPU-9150_Spin.spin:1552

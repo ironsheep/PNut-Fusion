@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 1 method, 1 object
+Hub bytes freed: 24 program, 0 variables
+Removed object L at mid.spin:2
+Removed method RAMP at mid.spin:4

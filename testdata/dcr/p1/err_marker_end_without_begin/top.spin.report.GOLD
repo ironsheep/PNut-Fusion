@@ -1,0 +1,2 @@
+exit 1
+pnuts: ERROR- top.spin:6: keep end marker has no keep begin marker

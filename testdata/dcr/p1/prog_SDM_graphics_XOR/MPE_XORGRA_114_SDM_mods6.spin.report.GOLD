@@ -1,0 +1,31 @@
+exit 0
+Removed unused code: 10 methods
+Hub bytes freed: 392 program, 0 variables
+Kept variable COL at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: run-time index at MPE_XORGRA_114_SDM_mods6.spin:425
+Kept variable COL at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:451
+Kept variable COL at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:452
+Kept variable COLOR at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: run-time index at MPE_XORGRA_114_SDM_mods6.spin:425
+Kept variable COLOR at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:451
+Kept variable COLOR at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:452
+Kept variable FLAG at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: run-time index at MPE_XORGRA_114_SDM_mods6.spin:425
+Kept variable FLAG at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:451
+Kept variable FLAG at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:452
+Kept variable ROW at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: run-time index at MPE_XORGRA_114_SDM_mods6.spin:425
+Kept variable ROW at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:451
+Kept variable ROW at MPE_XORGRA_114_SDM_mods6.spin:42 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:452
+Kept variable C1 at MPE_XORGRA_114_SDM_mods6.spin:44 out of caution: run-time index at MPE_XORGRA_114_SDM_mods6.spin:425
+Kept variable C1 at MPE_XORGRA_114_SDM_mods6.spin:44 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:451
+Kept variable C1 at MPE_XORGRA_114_SDM_mods6.spin:44 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:452
+Kept variable DIGBUF at MPE_XORGRA_114_SDM_mods6.spin:46 out of caution: run-time index at MPE_XORGRA_114_SDM_mods6.spin:425
+Kept variable DIGBUF at MPE_XORGRA_114_SDM_mods6.spin:46 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:451
+Kept variable DIGBUF at MPE_XORGRA_114_SDM_mods6.spin:46 out of caution: address taken at MPE_XORGRA_114_SDM_mods6.spin:452
+Removed method COPY at SDM_graphics_XOR_025.spin:125
+Removed method COLORWIDTH at SDM_graphics_XOR_025.spin:172
+Removed method ARC at SDM_graphics_XOR_025.spin:196
+Removed method VEC at SDM_graphics_XOR_025.spin:212
+Removed method VECARC at SDM_graphics_XOR_025.spin:232
+Removed method PIX at SDM_graphics_XOR_025.spin:245
+Removed method PIXARC at SDM_graphics_XOR_025.spin:265
+Removed method QUAD at SDM_graphics_XOR_025.spin:374
+Removed method TRI at SDM_graphics_XOR_025.spin:398
+Removed method SETFONTPTR at SDM_graphics_XOR_025.spin:455

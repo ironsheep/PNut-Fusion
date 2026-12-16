@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 1 variable
+Hub bytes freed: 0 program, 4 variables
+Kept variable NEIGHBOUR at top.spin:2 out of caution: address taken at top.spin:8
+Removed variable GONE at top.spin:4

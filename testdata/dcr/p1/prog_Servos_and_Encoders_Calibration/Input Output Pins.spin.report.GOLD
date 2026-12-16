@@ -1,0 +1,19 @@
+exit 0
+Removed unused code: 15 methods, 1 DAT region
+Hub bytes freed: 180 program, 0 variables
+Removed method LOW at Input Output Pins.spin:63
+Removed method IN at Input Output Pins.spin:76
+Removed method OUT at Input Output Pins.spin:101
+Removed method DIR at Input Output Pins.spin:127
+Removed method GETDIR at Input Output Pins.spin:149
+Removed method TOGGLE at Input Output Pins.spin:172
+Removed method REVERSE at Input Output Pins.spin:191
+Removed method HIGHS at Input Output Pins.spin:207
+Removed method LOWS at Input Output Pins.spin:225
+Removed method INS at Input Output Pins.spin:242
+Removed method OUTS at Input Output Pins.spin:298
+Removed method DIRS at Input Output Pins.spin:334
+Removed method GETDIRS at Input Output Pins.spin:369
+Removed method TOGGLES at Input Output Pins.spin:425
+Removed method REVERSES at Input Output Pins.spin:452
+Removed DAT region at Input Output Pins.spin:469

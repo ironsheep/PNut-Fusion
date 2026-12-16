@@ -1,0 +1,111 @@
+exit 0
+Removed unused code: 8 methods
+Hub bytes freed: 252 program, 0 variables
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_ENABLE at TV_Text_Half_Height.spin:42 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_MODE at TV_Text_Half_Height.spin:44 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_HT at TV_Text_Half_Height.spin:47 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_VT at TV_Text_Half_Height.spin:48 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_HX at TV_Text_Half_Height.spin:49 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_VX at TV_Text_Half_Height.spin:50 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_HO at TV_Text_Half_Height.spin:51 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_VO at TV_Text_Half_Height.spin:52 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_BROADCAST at TV_Text_Half_Height.spin:53 out of caution: address taken at TV_Text_Half_Height.spin:228
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: address taken at TV_Text_Half_Height.spin:91
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: address taken at TV_Text_Half_Height.spin:93
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: address taken at TV_Text_Half_Height.spin:94
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: address taken at TV_Text_Half_Height.spin:96
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: address taken at TV_Text_Half_Height.spin:167
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: run-time index at TV_Text_Half_Height.spin:208
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: run-time index at TV_Text_Half_Height.spin:209
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: run-time index at TV_Text_Half_Height.spin:217
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: address taken at TV_Text_Half_Height.spin:227
+Kept variable TV_AURALCOG at TV_Text_Half_Height.spin:54 out of caution: address taken at TV_Text_Half_Height.spin:228
+Removed method STOP at TV_Text_Half_Height.spin:98
+Removed method DEC at TV_Text_Half_Height.spin:113
+Removed method HEX at TV_Text_Half_Height.spin:133
+Removed method BIN at TV_Text_Half_Height.spin:142
+Removed method INK at TV_Text_Half_Height.spin:184
+Removed method INKBLOCK at TV_Text_Half_Height.spin:187
+Removed method SETCOLOUR at TV_Text_Half_Height.spin:211
+Removed method VSYNC at TV_Text_Half_Height.spin:230

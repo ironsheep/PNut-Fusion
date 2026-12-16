@@ -1,0 +1,28 @@
+exit 0
+Removed unused code: 6 methods
+Hub bytes freed: 100 program, 0 variables
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:112
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:114
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: run-time index at DMX_Dimmer24_10_8_2013.spin:127
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: run-time index at DMX_Dimmer24_10_8_2013.spin:133
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:219
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:220
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:222
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:223
+Kept variable ZCPIN at DMX_Dimmer24_10_8_2013.spin:79 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:253
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:112
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:114
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: run-time index at DMX_Dimmer24_10_8_2013.spin:127
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: run-time index at DMX_Dimmer24_10_8_2013.spin:133
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:219
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:220
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:222
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:223
+Kept variable DUMMY at DMX_Dimmer24_10_8_2013.spin:85 out of caution: address taken at DMX_Dimmer24_10_8_2013.spin:253
+Kept DAT region at jm_dmxin.spin:252 out of caution: code runs on at jm_dmxin.spin:252
+Removed method SET at DMX_Dimmer24_10_8_2013.spin:238
+Removed method HIGH at DMX_Dimmer24_10_8_2013.spin:258
+Removed method ADDRESS at DMX_Dimmer24_10_8_2013.spin:266
+Removed method HC_TICKS at DMX_Dimmer24_10_8_2013.spin:273
+Removed method WRITE at jm_dmxin.spin:117
+Removed method FLUSHBUF at jm_dmxin.spin:126

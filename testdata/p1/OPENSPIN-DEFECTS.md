@@ -152,7 +152,7 @@ objects with a marked method until a pass marks no method. The unit tests `TestC
 two objects passed over in OBJ order) hold it.
 **Difference for users.** With `-u`, OpenSpin can reject a valid program depending only on the order of its OBJ lines;
 PNut-Fusion accepts it.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `cognew_order_fail`.
 
 ## 2. `-t`, `-s` and `-f` exit 1 on a program that compiles; `-f` never prints its list
 
@@ -240,7 +240,7 @@ its file's name with `.spin` taken off, as it is recorded. The unit tests `TestC
 (`u_const_suffix_fail`) and `TestChildUsedForConstants` hold it.
 **Difference for users.** With `-u`, OpenSpin rejects `obj#CONST` when the child is removed and its OBJ line ends in
 `.spin`; PNut-Fusion accepts it.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `u_const_suffix_fail`, `prog_JET_Engine_Tile_Sprite_driver__JETENGN2`, `prog_LR3_DriverDemo_1`.
 
 ## 4. `-u` string scan runs past a string's end (UB, crash)
 
@@ -289,7 +289,7 @@ Both are recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
 and `internal/p1/unused` (`usage.scanMethods`) scans each method only up to it. The unit test `TestCorrectedPrograms`
 (`um_string_call`, `u_string_callbytes_ctl_6`) holds it to the expected files.
 **Difference for users.** With `-u`, OpenSpin can crash or misread a string literal as a call; PNut-Fusion cannot.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `um_string_call`, `u_string_callbytes_ctl_6`.
 
 ## 5. `-u` treats two files with identical images as one object
 
@@ -324,7 +324,7 @@ exit holds `0`. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`.
 by the files compiled for it, from the compile's own object tree, so two files with one image are two names of one
 object. The unit test `TestCorrectedPrograms` (`um_twin_files`) holds the image and the removal block.
 **Difference for users.** With `-u`, OpenSpin rejects a program whose two child files have identical content.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `um_twin_files`.
 
 ## 6. `-u` index drift in the object-name table (UB)
 
@@ -371,7 +371,7 @@ the compile's object tree, walked with the image, and never counts an index of i
 `TestCorrectedPrograms` (`um_name_lead`) holds the image and the removal block.
 **Difference for users.** With `-u`, OpenSpin can reject or misread a program in which a shared child holding an array
 is followed by another object.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `um_name_lead`.
 
 ## 7. `-u` crash when a child sits 32,768 bytes or more from its parent (UB)
 
@@ -409,7 +409,7 @@ has `20032`. The exit holds `0`. Recorded in `UNUSED-tests/EXPECT-PROVENANCE.md`
 unit test `TestCorrectedPrograms` (`um_short_offset`) holds the image and the removal block.
 **Difference for users.** With `-u`, OpenSpin crashes when an object sits 32 KiB or more from its parent in the
 unpruned image.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `um_short_offset`.
 
 ## 8. An image of 64 KiB or more is truncated silently, rc 0
 
@@ -1279,7 +1279,7 @@ command line's `-u --tree` is not the same report: it writes an image, with the 
 is that image's, so the regression's unified leg holds it to be a part of this tree (`treeFilesProblems` in
 `internal/regress`), here `top.spin` and `used.spin`.
 **Difference for users.** With `-u`, OpenSpin's `-t` prints only the top file.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `ume_verbose`.
 
 ## 39. The preprocessor defects D2-D15
 
@@ -1517,7 +1517,7 @@ preprocessor reports this line` appears twice. **Control** (`openspin top.spin`)
 **PNut-Fusion's behaviour, as built.** As for entry 39 D10: `internal/p1/unused` (`Compile`) keeps the first compile's
 messages, said once. The unit test `TestSecondCompileSaysMessagesOnce` holds it.
 **Difference for users.** With `-u`, OpenSpin prints preprocessor messages twice; PNut-Fusion prints them once.
-**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: (named with the DCR corpus).
+**Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `warning_twice_unused`.
 
 ## 45. `ina` as a destination (`test ina, x`) is accepted silently (upstream #43) - ORIGINAL
 

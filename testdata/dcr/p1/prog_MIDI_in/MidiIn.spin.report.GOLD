@@ -1,0 +1,6 @@
+exit 0
+Removed unused code: 3 methods
+Hub bytes freed: 72 program, 0 variables
+Removed method EVTCHECK at MidiIn.spin:45
+Removed method EVTTIME at MidiIn.spin:55
+Removed method EVT at MidiIn.spin:64

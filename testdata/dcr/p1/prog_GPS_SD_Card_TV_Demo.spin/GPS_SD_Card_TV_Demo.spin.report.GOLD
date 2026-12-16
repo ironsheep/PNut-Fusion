@@ -1,0 +1,133 @@
+exit 0
+Removed unused code: 61 methods
+Hub bytes freed: 1876 program, 0 variables
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:103
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:104
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:106
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:107
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:114
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: run-time index at Parallax Serial Terminal.spin:122
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: run-time index at Parallax Serial Terminal.spin:339
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:103
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:104
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:106
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:107
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:114
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: run-time index at Parallax Serial Terminal.spin:122
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: run-time index at Parallax Serial Terminal.spin:339
+Kept variable TV_ENABLE at TV_Terminal.spin:48 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_ENABLE at TV_Terminal.spin:48 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_ENABLE at TV_Terminal.spin:48 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_ENABLE at TV_Terminal.spin:48 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_ENABLE at TV_Terminal.spin:48 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_PINS at TV_Terminal.spin:49 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_PINS at TV_Terminal.spin:49 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_PINS at TV_Terminal.spin:49 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_PINS at TV_Terminal.spin:49 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_PINS at TV_Terminal.spin:49 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_MODE at TV_Terminal.spin:50 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_MODE at TV_Terminal.spin:50 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_MODE at TV_Terminal.spin:50 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_MODE at TV_Terminal.spin:50 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_MODE at TV_Terminal.spin:50 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_HC at TV_Terminal.spin:53 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_HC at TV_Terminal.spin:53 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_HC at TV_Terminal.spin:53 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_HC at TV_Terminal.spin:53 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_HC at TV_Terminal.spin:53 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_VC at TV_Terminal.spin:54 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_VC at TV_Terminal.spin:54 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_VC at TV_Terminal.spin:54 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_VC at TV_Terminal.spin:54 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_VC at TV_Terminal.spin:54 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_HX at TV_Terminal.spin:55 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_HX at TV_Terminal.spin:55 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_HX at TV_Terminal.spin:55 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_HX at TV_Terminal.spin:55 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_HX at TV_Terminal.spin:55 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_VX at TV_Terminal.spin:56 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_VX at TV_Terminal.spin:56 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_VX at TV_Terminal.spin:56 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_VX at TV_Terminal.spin:56 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_VX at TV_Terminal.spin:56 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_HO at TV_Terminal.spin:57 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_HO at TV_Terminal.spin:57 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_HO at TV_Terminal.spin:57 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_HO at TV_Terminal.spin:57 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_HO at TV_Terminal.spin:57 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_VO at TV_Terminal.spin:58 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_VO at TV_Terminal.spin:58 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_VO at TV_Terminal.spin:58 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_VO at TV_Terminal.spin:58 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_VO at TV_Terminal.spin:58 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_BROADCAST at TV_Terminal.spin:59 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_BROADCAST at TV_Terminal.spin:59 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_BROADCAST at TV_Terminal.spin:59 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_BROADCAST at TV_Terminal.spin:59 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_BROADCAST at TV_Terminal.spin:59 out of caution: address taken at TV_Terminal.spin:91
+Kept variable TV_AURALCOG at TV_Terminal.spin:60 out of caution: address taken at TV_Terminal.spin:81
+Kept variable TV_AURALCOG at TV_Terminal.spin:60 out of caution: run-time index at TV_Terminal.spin:84
+Kept variable TV_AURALCOG at TV_Terminal.spin:60 out of caution: address taken at TV_Terminal.spin:88
+Kept variable TV_AURALCOG at TV_Terminal.spin:60 out of caution: address taken at TV_Terminal.spin:89
+Kept variable TV_AURALCOG at TV_Terminal.spin:60 out of caution: address taken at TV_Terminal.spin:91
+Removed method CHARS at Parallax Serial Terminal.spin:128
+Removed method STRIN at Parallax Serial Terminal.spin:151
+Removed method DEC at Parallax Serial Terminal.spin:173
+Removed method DECIN at Parallax Serial Terminal.spin:194
+Removed method BIN at Parallax Serial Terminal.spin:201
+Removed method BININ at Parallax Serial Terminal.spin:211
+Removed method HEX at Parallax Serial Terminal.spin:218
+Removed method HEXIN at Parallax Serial Terminal.spin:228
+Removed method CLEAREND at Parallax Serial Terminal.spin:240
+Removed method CLEARBELOW at Parallax Serial Terminal.spin:245
+Removed method HOME at Parallax Serial Terminal.spin:250
+Removed method POSITION at Parallax Serial Terminal.spin:255
+Removed method POSITIONX at Parallax Serial Terminal.spin:262
+Removed method POSITIONY at Parallax Serial Terminal.spin:267
+Removed method NEWLINE at Parallax Serial Terminal.spin:272
+Removed method LINEFEED at Parallax Serial Terminal.spin:277
+Removed method MOVELEFT at Parallax Serial Terminal.spin:282
+Removed method MOVERIGHT at Parallax Serial Terminal.spin:288
+Removed method MOVEUP at Parallax Serial Terminal.spin:294
+Removed method MOVEDOWN at Parallax Serial Terminal.spin:300
+Removed method TAB at Parallax Serial Terminal.spin:306
+Removed method BACKSPACE at Parallax Serial Terminal.spin:311
+Removed method BEEP at Parallax Serial Terminal.spin:316
+Removed method RXCOUNT at Parallax Serial Terminal.spin:321
+Removed method RXFLUSH at Parallax Serial Terminal.spin:328
+Removed method STRTOBASE at Parallax Serial Terminal.spin:342
+Removed method STOP at TV_Terminal.spin:101
+Removed method DEC at TV_Terminal.spin:155
+Removed method HEX at TV_Terminal.spin:175
+Removed method BIN at TV_Terminal.spin:184
+Removed method RELEASE at fsrw.spin:79
+Removed method MOUNT at fsrw.spin:222
+Removed method PFILLBUF at fsrw.spin:346
+Removed method SETDATE at fsrw.spin:384
+Removed method GET_FILESIZE at fsrw.spin:506
+Removed method PREAD at fsrw.spin:508
+Removed method PGETC at fsrw.spin:532
+Removed method PPUTS at fsrw.spin:565
+Removed method SEEK at fsrw.spin:587
+Removed method TELL at fsrw.spin:613
+Removed method OPENDIR at fsrw.spin:615
+Removed method NEXTFILE at fsrw.spin:627
+Removed method GETCLUSTERSIZE at fsrw.spin:662
+Removed method GETCLUSTERCOUNT at fsrw.spin:664
+Removed method COPY at graphics.spin:96
+Removed method COLORWIDTH at graphics.spin:140
+Removed method PLOT at graphics.spin:148
+Removed method LINE at graphics.spin:157
+Removed method ARC at graphics.spin:166
+Removed method VEC at graphics.spin:183
+Removed method VECARC at graphics.spin:204
+Removed method PIX at graphics.spin:218
+Removed method PIXARC at graphics.spin:239
+Removed method TEXTARC at graphics.spin:265
+Removed method BOX at graphics.spin:295
+Removed method QUAD at graphics.spin:320
+Removed method TRI at graphics.spin:329
+Removed method FILL at graphics.spin:370
+Removed method START at safe_spi.spin:87
+Removed method GET_SECONDS at safe_spi.spin:118
+Removed method GET_MILLISECONDS at safe_spi.spin:126

@@ -1,0 +1,4 @@
+exit 0
+Nothing removed.
+Kept variable BESIDE at top.spin:2 out of caution: address taken at top.spin:6
+Kept variable GONE at top.spin:3 out of caution: address taken at top.spin:6

@@ -1,0 +1,24 @@
+exit 0
+Removed unused code: 19 methods
+Hub bytes freed: 768 program, 0 variables
+Kept variable M_NCOUNTWAKEERRORS at MCP2515-Example.spin:166 out of caution: address taken at MCP2515-Example.spin:279
+Kept variable M_NCOUNTWAKEERRORS at MCP2515-Example.spin:166 out of caution: address taken at MCP2515-Example.spin:717
+Removed method GETTXBUFFERPTR at MCP2515-Example.spin:201
+Removed method CLEARCOUNTERS at MCP2515-Example.spin:282
+Removed method GETCOUNTERS at MCP2515-Example.spin:296
+Removed method OPENCHANNEL at MCP2515-Example.spin:303
+Removed method CLOSECHANNEL at MCP2515-Example.spin:318
+Removed method SETCANRATE at MCP2515-Example.spin:325
+Removed method WRITEREGISTER at MCP2515-Example.spin:377
+Removed method SENDPACKET at MCP2515-Example.spin:391
+Removed method FMT2MCP at MCP2515-Example.spin:417
+Removed method ISRECEIVEQUEUEEMPTY at MCP2515-Example.spin:437
+Removed method RECEIVEPACKET at MCP2515-Example.spin:444
+Removed method FMT2INTRNL at MCP2515-Example.spin:492
+Removed method STOP at MCP2515-Example.spin:516
+Removed method GETINTERRUPTSTATUSES at MCP2515-Example.spin:528
+Removed method GETRECEIVESTATUS at MCP2515-SPI Engine.spin:488
+Removed method DIDOVERFLOW at Queue.spin:230
+Removed method DIDUNDERFLOW at Queue.spin:237
+Removed method GETQUEUESTATE at Queue.spin:244
+Removed method GETADDROFQUEUEVARS at Queue.spin:251

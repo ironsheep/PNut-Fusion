@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 2 variables
+Hub bytes freed: 0 program, 8 variables
+Removed variable FIRST at top.spin:2
+Removed variable FOURTH at top.spin:2

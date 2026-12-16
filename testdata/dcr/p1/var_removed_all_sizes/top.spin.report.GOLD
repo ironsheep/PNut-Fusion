@@ -1,0 +1,8 @@
+exit 0
+Removed unused code: 5 variables
+Hub bytes freed: 0 program, 24 variables
+Removed variable WIDEA at top.spin:2
+Removed variable MIDB at top.spin:3
+Removed variable MIDC at top.spin:3
+Removed variable NARROWD at top.spin:4
+Removed variable NARROWE at top.spin:4

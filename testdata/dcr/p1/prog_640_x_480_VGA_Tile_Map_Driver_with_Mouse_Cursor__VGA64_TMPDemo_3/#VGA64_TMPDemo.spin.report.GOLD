@@ -1,0 +1,13 @@
+exit 0
+Removed unused code: 10 methods
+Hub bytes freed: 332 program, 0 variables
+Removed method PRINTCURSORROW at VGA64_TMPEngine.spin:221
+Removed method PRINTCURSOTCOLUMN at VGA64_TMPEngine.spin:229
+Removed method DISPLAYBACKUP at VGA64_TMPEngine.spin:458
+Removed method DISPLAYRESTORE at VGA64_TMPEngine.spin:495
+Removed method DISPLAYTILE at VGA64_TMPEngine.spin:634
+Removed method MOUSETILEROWOFFSET at VGA64_TMPEngine.spin:767
+Removed method MOUSETILECOLUMNOFFSET at VGA64_TMPEngine.spin:783
+Removed method DISPLAYSTATE at VGA64_TMPEngine.spin:791
+Removed method DISPLAYRATE at VGA64_TMPEngine.spin:801
+Removed method DISPLAYCOLOR at VGA64_TMPEngine.spin:823

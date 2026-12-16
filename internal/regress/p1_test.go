@@ -95,9 +95,20 @@ func TestP1(t *testing.T) {
 		fmt.Print(cache.report(TargetP1.Name))
 		fmt.Print(archives.report(TargetP1.Name))
 	})
-	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), &ownLegs{lines: &lines, cache: &cache}, os.Stdout)
-	runP1Unified(t, unified, root, P1Suites, enabledP1Gate(), os.Stdout)
+	own := &ownLegs{lines: &lines, cache: &cache}
+	var dcr dcrUnusedLegs
+	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), own, os.Stdout)
+	runP1Unified(t, unified, root, P1Suites, enabledP1Gate(), os.Stdout, &dcr)
 	runArchiveLeg(t, unified, archivePrograms["P1"], &archives)
+	runDCRUnusedLegs(t, runner, unified, dcrUnusedBuilds(t), own, &archives, &dcr)
+	t.Cleanup(func() {
+		if strings.Contains(flagValue("test.run"), "/") {
+			return // a subtest is selected, so the legs did not all run
+		}
+		for _, problem := range unusedClassProblems(&lines, &cache, &archives, &dcr) {
+			t.Error(problem)
+		}
+	})
 }
 
 // p1Compiler returns the compiler TestP1 judges: the one p1CompilerEnv names,

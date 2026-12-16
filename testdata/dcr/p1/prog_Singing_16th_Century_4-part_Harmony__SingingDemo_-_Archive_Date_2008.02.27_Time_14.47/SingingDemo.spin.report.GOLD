@@ -1,0 +1,42 @@
+exit 0
+Removed unused code: 4 methods
+Hub bytes freed: 52 program, 0 variables
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: address taken at SingingDemo.spin:67
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:69
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:70
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: address taken at SingingDemo.spin:73
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:95
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:96
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:97
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:98
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:103
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:108
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:118
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:122
+Kept variable DEPTH at SingingDemo.spin:56 out of caution: run-time index at SingingDemo.spin:149
+Kept variable CTRB_ at StereoSpatializer.spin:85 out of caution: address taken at StereoSpatializer.spin:105
+Kept variable CTRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:110
+Kept variable CTRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:111
+Kept variable CTRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:113
+Kept variable CTRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:114
+Kept variable CTRB_ at StereoSpatializer.spin:85 out of caution: address taken at StereoSpatializer.spin:120
+Kept variable CTRB_ at StereoSpatializer.spin:85 out of caution: address taken at StereoSpatializer.spin:132
+Kept variable DIRB_ at StereoSpatializer.spin:85 out of caution: address taken at StereoSpatializer.spin:105
+Kept variable DIRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:110
+Kept variable DIRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:111
+Kept variable DIRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:113
+Kept variable DIRB_ at StereoSpatializer.spin:85 out of caution: run-time index at StereoSpatializer.spin:114
+Kept variable DIRB_ at StereoSpatializer.spin:85 out of caution: address taken at StereoSpatializer.spin:120
+Kept variable DIRB_ at StereoSpatializer.spin:85 out of caution: address taken at StereoSpatializer.spin:132
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: run-time index at VocalTract.spin:122
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: run-time index at VocalTract.spin:125
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: address taken at VocalTract.spin:144
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: address taken at VocalTract.spin:156
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: run-time index at VocalTract.spin:180
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: address taken at VocalTract.spin:183
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: run-time index at VocalTract.spin:186
+Kept variable DIRB_ at VocalTract.spin:97 out of caution: address taken at VocalTract.spin:216
+Removed method SAMPLE_PTR at StereoSpatializer.spin:135
+Removed method FULL at VocalTract.spin:192
+Removed method EMPTY at VocalTract.spin:200
+Removed method AURAL_ID at VocalTract.spin:219

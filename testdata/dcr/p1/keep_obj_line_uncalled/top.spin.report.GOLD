@@ -1,0 +1,6 @@
+exit 0
+Removed unused code: 1 object
+Hub bytes freed: 4 program, 0 variables
+Kept method GO at kid.spin:1 out of caution: keep marker at top.spin:2
+Kept object KID at top.spin:3 out of caution: keep marker at top.spin:2
+Removed object GONE at top.spin:4

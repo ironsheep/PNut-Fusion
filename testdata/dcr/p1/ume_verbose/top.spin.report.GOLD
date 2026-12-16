@@ -1,0 +1,6 @@
+exit 0
+Removed unused code: 2 methods, 1 object
+Hub bytes freed: 32 program, 0 variables
+Removed object B at top.spin:3
+Removed method HELPER at top.spin:8
+Removed method SPARE at used.spin:7

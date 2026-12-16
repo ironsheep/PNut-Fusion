@@ -2,14 +2,30 @@ package prune
 
 import "strings"
 
+// docComment is the depth maskLine gives a line that ends inside a {{ comment.
+const docComment = -1
+
 // maskLine returns line with every comment and string blanked to spaces, so
 // that the columns of what is left are the columns of line, and the depth of
-// the brace comment the line ends in, given the depth it starts in.
+// the brace comment the line ends in, given the depth it starts in. A { comment
+// nests and its depth is positive. A {{ comment does not nest and ends at the
+// first }}: a line inside one has depth docComment.
 func maskLine(line string, depth int) (string, int) {
 	m := []byte(line)
 	for i := 0; i < len(m); i++ {
 		c := m[i]
 		switch {
+		case depth == docComment:
+			m[i] = ' '
+			if c == '}' && i+1 < len(m) && m[i+1] == '}' {
+				m[i+1] = ' '
+				i++
+				depth = 0
+			}
+		case depth == 0 && c == '{' && i+1 < len(m) && m[i+1] == '{':
+			m[i], m[i+1] = ' ', ' '
+			i++
+			depth = docComment
 		case depth > 0:
 			switch c {
 			case '{':

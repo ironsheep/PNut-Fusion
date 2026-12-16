@@ -1,0 +1,8 @@
+exit 0
+Nothing removed.
+Kept VAR statement at top.spin:3 out of caution: address taken at top.spin:8
+Kept VAR statement at top.spin:3 out of caution: constant length crosses at top.spin:8
+Kept variable SECOND at top.spin:4 out of caution: address taken at top.spin:8
+Kept variable SECOND at top.spin:4 out of caution: constant length crosses at top.spin:8
+Kept variable GONE at top.spin:5 out of caution: address taken at top.spin:8
+Kept variable GONE at top.spin:5 out of caution: constant length crosses at top.spin:8

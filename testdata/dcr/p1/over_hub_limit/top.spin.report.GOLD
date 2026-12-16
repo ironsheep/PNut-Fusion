@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 2 objects
+Hub bytes freed: 32840 program, 0 variables
+Removed object A at top.spin:2
+Removed object B at top.spin:3

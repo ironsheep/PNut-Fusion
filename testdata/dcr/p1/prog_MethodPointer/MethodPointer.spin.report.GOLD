@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 2 methods
+Hub bytes freed: 236 program, 0 variables
+Removed method DUMMY at MethodPointer.spin:46
+Removed method SETMETHODPTREX at MethodPointer.spin:73

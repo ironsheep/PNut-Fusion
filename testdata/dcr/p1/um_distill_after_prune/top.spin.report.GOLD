@@ -1,0 +1,5 @@
+exit 0
+Removed unused code: 2 methods
+Hub bytes freed: 32 program, 0 variables
+Removed method SPARE1 at A.spin:4
+Removed method SPARE2 at B.spin:4

@@ -1,0 +1,4 @@
+exit 0
+Removed unused code: 1 variable
+Hub bytes freed: 0 program, 8 variables
+Removed variable NEIGHBOUR at top.spin:4

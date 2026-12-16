@@ -1,0 +1,8 @@
+exit 0
+Removed unused code: 2 methods, 1 DAT region
+Hub bytes freed: 28 program, 0 variables
+Kept variable BENCHMARK at txx.spin:236 out of caution: address taken at txx.spin:252
+Kept variable BENCHMARK at txx.spin:236 out of caution: address taken at txx.spin:253
+Removed method WAIT at txx.spin:261
+Removed method STR at txx.spin:276
+Removed DAT region at txx.spin:291

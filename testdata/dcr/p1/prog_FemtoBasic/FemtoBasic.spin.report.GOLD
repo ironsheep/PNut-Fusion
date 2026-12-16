@@ -1,0 +1,69 @@
+exit 0
+Removed unused code: 21 methods
+Hub bytes freed: 444 program, 0 variables
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:148
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:214
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:215
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:219
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:341
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:361
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:403
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:613
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:638
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:643
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:647
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:711
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:755
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:760
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:767
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:768
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:773
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:776
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:909
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:912
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:932
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:934
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:948
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:952
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:955
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:957
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:960
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:961
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:962
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:964
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:981
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:982
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:983
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:985
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:987
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:1050
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:1195
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:1214
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:1215
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: run-time index at FemtoBasic.spin:1222
+Kept variable CONTROL at FemtoBasic.spin:63 out of caution: address taken at FemtoBasic.spin:1227
+Kept variable PAR_STATES at comboKeyboard.spin:16 out of caution: address taken at comboKeyboard.spin:68
+Kept variable PAR_STATES at comboKeyboard.spin:16 out of caution: address taken at comboKeyboard.spin:69
+Kept variable PAR_STATES at comboKeyboard.spin:16 out of caution: address taken at comboKeyboard.spin:77
+Kept variable PAR_STATES at comboKeyboard.spin:16 out of caution: run-time index at comboKeyboard.spin:125
+Removed method PEEKKEY at comboKeyboard.spin:88
+Removed method NEWKEY at comboKeyboard.spin:137
+Removed method GOTKEY at comboKeyboard.spin:146
+Removed method KEYSTATE at comboKeyboard.spin:161
+Removed method STOP at fsrwFemto.spin:88
+Removed method STOPSDCARD at fsrwFemto.spin:109
+Removed method READSDCARD at fsrwFemto.spin:115
+Removed method WRITESDCARD at fsrwFemto.spin:118
+Removed method HEX at fsrwFemto.spin:145
+Removed method BIN at fsrwFemto.spin:150
+Removed method SETDATE at fsrwFemto.spin:469
+Removed method GET_FILESIZE at fsrwFemto.spin:593
+Removed method PPUTS at fsrwFemto.spin:656
+Removed method SEEK at fsrwFemto.spin:680
+Removed method TELL at fsrwFemto.spin:707
+Removed method GETCLUSTERSIZE at fsrwFemto.spin:759
+Removed method GETCLUSTERCOUNT at fsrwFemto.spin:762
+Removed method GETCONTROL at sdspiFemto.spin:259
+Removed method SETCONTROL at sdspiFemto.spin:262
+Removed method VIDEOCOG at vga_Drive.spin:92
+Removed method BIN at vga_Drive.spin:231

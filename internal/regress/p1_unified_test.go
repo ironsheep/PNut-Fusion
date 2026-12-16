@@ -22,7 +22,7 @@ import (
 // unifiedPlan. The runs gate holds back are not carried out. When the suites
 // are done, w gets the leg's count over every run of the corpus, and how many
 // runs it carried out.
-func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, gate *p1Gate, w io.Writer) {
+func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, gate *p1Gate, w io.Writer, dcr *dcrUnusedLegs) {
 	t.Helper()
 	var (
 		mu       sync.Mutex
@@ -33,9 +33,10 @@ func runP1Unified(t *testing.T, runner Runner, root string, suites []P1Suite, ga
 	)
 	t.Cleanup(func() {
 		_, _ = io.WriteString(w, count.report()+
-			fmt.Sprintf("%s unified leg: %d runs carried out on the binary in %s\n", TargetP1.Name, executed, seconds(elapsed))+
-			fmt.Sprintf("%s object trees: %d runs compiled again with -m and --tree, each tree printed equal to the map's; %s\n",
-				TargetP1.Name, trees.held, workSeconds(trees.spent)))
+			fmt.Sprintf("%s unified leg: %d runs carried out on the binary in %s; %d more are -u builds of the DCR cases, each made on the OpenSpin command line and on the unified one with the same image\n",
+				TargetP1.Name, executed, seconds(elapsed), dcr.unified.Load())+
+			fmt.Sprintf("%s object trees: %d runs compiled again with -m and --tree, each tree printed equal to the map's, and %d -u builds of the DCR cases; %s\n",
+				TargetP1.Name, trees.held, dcr.trees.Load(), workSeconds(trees.spent)))
 	})
 	start := time.Now()
 	defer func() { elapsed = time.Since(start) }()

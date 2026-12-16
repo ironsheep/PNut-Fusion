@@ -1,0 +1,27 @@
+exit 0
+Removed unused code: 19 methods
+Hub bytes freed: 720 program, 0 variables
+Kept variable _AMBIENTTEMP at TPA81Object.spin:39 out of caution: address taken at TPA81Object.spin:60
+Kept variable _AMBIENTTEMP at TPA81Object.spin:39 out of caution: address taken at TPA81Object.spin:79
+Kept variable _AMBIENTTEMP at TPA81Object.spin:39 out of caution: address taken at TPA81Object.spin:85
+Kept variable _AMBIENTTEMP at TPA81Object.spin:39 out of caution: address taken at TPA81Object.spin:88
+Kept variable _AMBIENTTEMP at TPA81Object.spin:39 out of caution: address taken at TPA81Object.spin:90
+Removed method AMBIENTTEMPERATURE at TPA81Object.spin:104
+Removed method VERSION at TPA81Object.spin:108
+Removed method GETVALUE at TPA81Object.spin:112
+Removed method GETSERVOPOSITION at TPA81Object.spin:116
+Removed method SETLOWSCAN at TPA81Object.spin:120
+Removed method SETHIGHSCAN at TPA81Object.spin:125
+Removed method SETSCANSPEED at TPA81Object.spin:130
+Removed method DEVICEPRESENT at TPA81Object.spin:140
+Removed method ISSTARTED at TPA81Object.spin:147
+Removed method GETI2CERROR at TPA81Object.spin:150
+Removed method STOP at i2cObject.spin:115
+Removed method GETLASTACKBIT at i2cObject.spin:126
+Removed method GETERROR at i2cObject.spin:157
+Removed method CLEARERROR at i2cObject.spin:162
+Removed method ISSTARTED at i2cObject.spin:167
+Removed method TESTBUS at i2cObject.spin:172
+Removed method DEVICEPRESENT at i2cObject.spin:185
+Removed method READLOCATION at i2cObject.spin:199
+Removed method WRITELOCATION at i2cObject.spin:239

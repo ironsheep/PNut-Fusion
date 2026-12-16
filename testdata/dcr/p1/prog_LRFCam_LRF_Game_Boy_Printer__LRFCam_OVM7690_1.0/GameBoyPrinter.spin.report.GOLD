@@ -1,0 +1,16 @@
+exit 0
+Removed unused code: 12 methods, 1 DAT region
+Hub bytes freed: 684 program, 0 variables
+Removed method PRINTBUFFER at GameBoyPrinter.spin:60
+Removed method INIT at GameBoyPrinter.spin:88
+Removed method IMAGETRANSFER at GameBoyPrinter.spin:104
+Removed method EMPTYPACKET at GameBoyPrinter.spin:133
+Removed method PRINT at GameBoyPrinter.spin:150
+Removed method STATUS at GameBoyPrinter.spin:170
+Removed method SERIALOUT at GameBoyPrinter.spin:186
+Removed method SERIALIN at GameBoyPrinter.spin:190
+Removed method SHIFTOUT at SPI_Spin.spin:39
+Removed method SHIFTIN at SPI_Spin.spin:58
+Removed method POSTCLOCK at SPI_Spin.spin:94
+Removed method PRECLOCK at SPI_Spin.spin:100
+Removed DAT region at SPI_Spin.spin:107

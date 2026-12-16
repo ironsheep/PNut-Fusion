@@ -178,7 +178,8 @@ regress-p1-ref: p1-openspin
 DCR_PARALLEL ?= $(P1_PARALLEL)
 DCR_FLAGS ?=
 # DCR_RUN narrows the run as go test -run does; the census is compared only when
-# no subtest is chosen. The DCR cases alone: '^TestDCRReferenceLegs$$/^legs$$/^DCR-P2$$'.
+# no subtest is chosen. The DCR cases of one chip alone:
+# '^TestDCRReferenceLegs$$/^legs$$/^DCR-P2$$' or '^TestDCRReferenceLegs$$/^legs$$/^DCR-P1$$'.
 DCR_RUN ?= ^TestDCRReferenceLegs$$
 regress-dcr-ref: p1-openspin
 	@command -v '$(PNUT_TS)' >/dev/null || { echo "regress-dcr-ref: reference compiler $(PNUT_TS) is missing" >&2; exit 1; }

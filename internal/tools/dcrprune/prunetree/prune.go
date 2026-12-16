@@ -288,13 +288,21 @@ func analyze(cfg Config, workDir, base string, includes []string) (*analysis, er
 	if code := cli.Run(args, cli.Env{
 		Stdout: &stdout, Stderr: &stderr, Version: "dcrprune", WorkDir: workDir, Clock: time.Now,
 		Analysis: a2, AnalysisP1: a1,
-	}); code != 0 {
+	}); code != 0 && (!p1.touched || !tooBig(stderr.String())) {
 		return nil, fmt.Errorf("the program does not compile:\n%s%s", stdout.String(), stderr.String())
 	}
 	if p1.touched {
 		return &analysis{graph: p1, member: '#', instances: p1Instances(a1.Instances)}, nil
 	}
 	return &analysis{graph: p2, member: '.', instances: p2Instances(a2.Instances), ownBaud: a2.SetsBaud, guarded: len(a2.Dollars) > 0}, nil
+}
+
+// tooBig reports whether a P1 compile's messages say that the object exceeds the
+// Propeller's memory. The compile has read every method by then, so what it
+// recorded is the whole program: a program that is too large by default is one
+// removal may bring to a size that fits.
+func tooBig(messages string) bool {
+	return strings.Contains(messages, "exceeds runtime memory limit")
 }
 
 // locate is the path of a file as the compile names it: the name itself when it
@@ -349,13 +357,13 @@ func writeTree(res *Result, written *dceprune.Output, workDir string, includes [
 		for name := range written.Files {
 			path := locate(workDir, includes, name)
 			dest := ""
-			if rel, ok := within(workDir, path); ok {
-				dest = filepath.Join(out, rel)
-			}
 			for i, dir := range includes {
 				if rel, ok := within(dir, path); ok && dest == "" {
 					dest = filepath.Join(out, includeFolder(i), rel)
 				}
+			}
+			if rel, ok := within(workDir, path); ok && dest == "" {
+				dest = filepath.Join(out, rel)
 			}
 			if dest == "" {
 				return fmt.Errorf("the file %s is in neither the program's folder nor an include folder", name)
@@ -366,7 +374,9 @@ func writeTree(res *Result, written *dceprune.Output, workDir string, includes [
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
-	if err := copyTree(workDir, out, out); err != nil {
+	// An include folder inside the program's folder is copied once, as include
+	// folder, so that the files written over it are the files the compile reads.
+	if err := copyTree(workDir, out, append([]string{out}, includes...)...); err != nil {
 		return err
 	}
 	for i, dir := range includes {
@@ -385,16 +395,16 @@ func writeTree(res *Result, written *dceprune.Output, workDir string, includes [
 	return nil
 }
 
-// copyTree copies the regular files under src to dst, leaving out the folder
-// skip and the folders whose names begin with a dot.
-func copyTree(src, dst, skip string) error {
+// copyTree copies the regular files under src to dst, leaving out the folders in
+// skip, except src itself, and the folders whose names begin with a dot.
+func copyTree(src, dst string, skip ...string) error {
 	return filepath.WalkDir(src, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
 		rel, _ := filepath.Rel(src, path)
 		if d.IsDir() {
-			if path == skip || (path != src && strings.HasPrefix(d.Name(), ".")) {
+			if (path != src && slices.Contains(skip, path)) || (path != src && strings.HasPrefix(d.Name(), ".")) {
 				return filepath.SkipDir
 			}
 			return os.MkdirAll(filepath.Join(dst, rel), 0o755)

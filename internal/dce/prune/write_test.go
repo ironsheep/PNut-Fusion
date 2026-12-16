@@ -173,6 +173,21 @@ func TestWriteSplitsAMultiNameVarLine(t *testing.T) {
 	}
 }
 
+// TestWriteSplitsAVarLineAfterADocComment: a {{ comment does not nest, so one
+// that holds another {{ ends at the first }} and the VAR lines after it are
+// still read as code.
+func TestWriteSplitsAVarLineAfterADocComment(t *testing.T) {
+	res, instances := built(t, nil)
+	src := strings.Replace(topSource, "CON\n  K = 1\n", "CON {{ doc {{ nested\n  K = 1 }} 'x\n", 1)
+	files, err := write(t, res, instances, nil, map[string]string{"top.spin2": src, "dead.spin2": "", "live.spin2": ""})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := files["top.spin2"]; !strings.Contains(got, "\n  long used\n  byte flag\n") {
+		t.Errorf("the VAR lines after the comment are not split as expected:\n%s", got)
+	}
+}
+
 // TestWriteKeepsABlockKeyword: a keyword on the line of a removed OBJ or VAR
 // item stays alone when the lines after it still belong to its block.
 func TestWriteKeepsABlockKeyword(t *testing.T) {

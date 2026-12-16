@@ -1,0 +1,63 @@
+exit 0
+Removed unused code: 33 methods, 1 object
+Hub bytes freed: 1544 program, 0 variables
+Kept variable TX_PIN at FullDuplexSerial.spin:23 out of caution: address taken at FullDuplexSerial.spin:43
+Kept variable TX_PIN at FullDuplexSerial.spin:23 out of caution: address taken at FullDuplexSerial.spin:44
+Kept variable TX_PIN at FullDuplexSerial.spin:23 out of caution: address taken at FullDuplexSerial.spin:46
+Kept variable TX_PIN at FullDuplexSerial.spin:23 out of caution: address taken at FullDuplexSerial.spin:47
+Kept variable TX_PIN at FullDuplexSerial.spin:23 out of caution: address taken at FullDuplexSerial.spin:56
+Kept variable TX_PIN at FullDuplexSerial.spin:23 out of caution: run-time index at FullDuplexSerial.spin:73
+Kept variable TX_PIN at FullDuplexSerial.spin:23 out of caution: run-time index at FullDuplexSerial.spin:99
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:103
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:104
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:106
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:107
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: address taken at Parallax Serial Terminal.spin:114
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: run-time index at Parallax Serial Terminal.spin:122
+Kept variable TX_PIN at Parallax Serial Terminal.spin:67 out of caution: run-time index at Parallax Serial Terminal.spin:339
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:103
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:104
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:106
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:107
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: address taken at Parallax Serial Terminal.spin:114
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: run-time index at Parallax Serial Terminal.spin:122
+Kept variable STR_BUFFER at Parallax Serial Terminal.spin:75 out of caution: run-time index at Parallax Serial Terminal.spin:339
+Kept variable SERVODELAY at Servo32v7.spin:72 out of caution: address taken at Servo32v7.spin:82
+Kept variable SERVODELAY at Servo32v7.spin:72 out of caution: run-time index at Servo32v7.spin:111
+Kept variable SERVODELAY at Servo32v7.spin:72 out of caution: run-time index at Servo32v7.spin:113
+Kept variable SERVODELAY at Servo32v7.spin:72 out of caution: run-time index at Servo32v7.spin:115
+Kept DAT region at Servo32v7.spin:284 out of caution: code runs on at Servo32v7.spin:284
+Removed method RXFLUSH at FullDuplexSerial.spin:59
+Removed method DEC at FullDuplexSerial.spin:114
+Removed method HEX at FullDuplexSerial.spin:135
+Removed method BIN at FullDuplexSerial.spin:144
+Removed method SCAN_DEMO at LR3DriverDemo_1_1.spin:156
+Removed method CHARS at Parallax Serial Terminal.spin:128
+Removed method STR at Parallax Serial Terminal.spin:143
+Removed method STRIN at Parallax Serial Terminal.spin:151
+Removed method STRINMAX at Parallax Serial Terminal.spin:160
+Removed method DECIN at Parallax Serial Terminal.spin:194
+Removed method BIN at Parallax Serial Terminal.spin:201
+Removed method BININ at Parallax Serial Terminal.spin:211
+Removed method HEX at Parallax Serial Terminal.spin:218
+Removed method HEXIN at Parallax Serial Terminal.spin:228
+Removed method CLEAREND at Parallax Serial Terminal.spin:240
+Removed method CLEARBELOW at Parallax Serial Terminal.spin:245
+Removed method HOME at Parallax Serial Terminal.spin:250
+Removed method POSITION at Parallax Serial Terminal.spin:255
+Removed method POSITIONX at Parallax Serial Terminal.spin:262
+Removed method POSITIONY at Parallax Serial Terminal.spin:267
+Removed method LINEFEED at Parallax Serial Terminal.spin:277
+Removed method MOVELEFT at Parallax Serial Terminal.spin:282
+Removed method MOVERIGHT at Parallax Serial Terminal.spin:288
+Removed method MOVEUP at Parallax Serial Terminal.spin:294
+Removed method MOVEDOWN at Parallax Serial Terminal.spin:300
+Removed method TAB at Parallax Serial Terminal.spin:306
+Removed method BACKSPACE at Parallax Serial Terminal.spin:311
+Removed method BEEP at Parallax Serial Terminal.spin:316
+Removed method RXCOUNT at Parallax Serial Terminal.spin:321
+Removed method RXFLUSH at Parallax Serial Terminal.spin:328
+Removed method STRTOBASE at Parallax Serial Terminal.spin:342
+Removed object SERVO at Servo32v7.spin:76
+Removed method RAMP at Servo32v7.spin:84
+Removed method SETRAMP at Servo32v7.spin:88

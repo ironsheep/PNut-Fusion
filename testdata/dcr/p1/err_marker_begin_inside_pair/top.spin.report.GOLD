@@ -1,0 +1,2 @@
+exit 1
+pnuts: ERROR- top.spin:4: keep begin marker inside a keep begin and end pair

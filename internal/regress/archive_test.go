@@ -124,12 +124,19 @@ var archivePrograms = map[string][]archiveProgram{
 type archiveLeg struct {
 	rebuilt atomic.Int64
 	elapsed atomic.Int64
+	// unused counts the -u builds of the dead-code removal cases that were rebuilt
+	// from their archive.
+	unused atomic.Int64
 }
 
 func (l *archiveLeg) report(target string) string {
-	if n := l.rebuilt.Load(); n > 0 {
-		return fmt.Sprintf("%s archives: %d programs compiled from the files of their archive, each to the image of the original, in %s\n",
-			target, n, seconds(time.Duration(l.elapsed.Load())))
+	if n := l.rebuilt.Load(); n > 0 || l.unused.Load() > 0 {
+		unused := ""
+		if u := l.unused.Load(); u > 0 {
+			unused = fmt.Sprintf(" (%d of them -u builds of the DCR cases)", u)
+		}
+		return fmt.Sprintf("%s archives: %d programs compiled from the files of their archive, each to the image of the original%s, in %s\n",
+			target, n+l.unused.Load(), unused, seconds(time.Duration(l.elapsed.Load())))
 	}
 	return ""
 }

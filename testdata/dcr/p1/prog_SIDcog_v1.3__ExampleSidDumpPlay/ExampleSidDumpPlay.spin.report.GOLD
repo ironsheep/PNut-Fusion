@@ -1,0 +1,202 @@
+exit 0
+Removed unused code: 25 methods
+Hub bytes freed: 848 program, 0 variables
+Kept variable CH1_FREQUENCYHI at SIDcog.spin:929 out of caution: address taken at SIDcog.spin:77
+Kept variable CH1_FREQUENCYHI at SIDcog.spin:929 out of caution: address taken at SIDcog.spin:80
+Kept variable CH1_FREQUENCYHI at SIDcog.spin:929 out of caution: address taken at SIDcog.spin:109
+Kept variable CH1_FREQUENCYHI at SIDcog.spin:929 out of caution: address taken at SIDcog.spin:110
+Kept variable CH1_FREQUENCYHI at SIDcog.spin:929 out of caution: address taken at SIDcog.spin:111
+Kept variable CH1_FREQUENCYHI at SIDcog.spin:929 out of caution: address taken at SIDcog.spin:112
+Kept variable CH1_PULSEWIDTHLO at SIDcog.spin:930 out of caution: address taken at SIDcog.spin:77
+Kept variable CH1_PULSEWIDTHLO at SIDcog.spin:930 out of caution: address taken at SIDcog.spin:80
+Kept variable CH1_PULSEWIDTHLO at SIDcog.spin:930 out of caution: address taken at SIDcog.spin:109
+Kept variable CH1_PULSEWIDTHLO at SIDcog.spin:930 out of caution: address taken at SIDcog.spin:110
+Kept variable CH1_PULSEWIDTHLO at SIDcog.spin:930 out of caution: address taken at SIDcog.spin:111
+Kept variable CH1_PULSEWIDTHLO at SIDcog.spin:930 out of caution: address taken at SIDcog.spin:112
+Kept variable CH1_PULSEWIDTHHI at SIDcog.spin:931 out of caution: address taken at SIDcog.spin:77
+Kept variable CH1_PULSEWIDTHHI at SIDcog.spin:931 out of caution: address taken at SIDcog.spin:80
+Kept variable CH1_PULSEWIDTHHI at SIDcog.spin:931 out of caution: address taken at SIDcog.spin:109
+Kept variable CH1_PULSEWIDTHHI at SIDcog.spin:931 out of caution: address taken at SIDcog.spin:110
+Kept variable CH1_PULSEWIDTHHI at SIDcog.spin:931 out of caution: address taken at SIDcog.spin:111
+Kept variable CH1_PULSEWIDTHHI at SIDcog.spin:931 out of caution: address taken at SIDcog.spin:112
+Kept variable CH1_CONTROLREGISTER at SIDcog.spin:932 out of caution: address taken at SIDcog.spin:77
+Kept variable CH1_CONTROLREGISTER at SIDcog.spin:932 out of caution: address taken at SIDcog.spin:80
+Kept variable CH1_CONTROLREGISTER at SIDcog.spin:932 out of caution: address taken at SIDcog.spin:109
+Kept variable CH1_CONTROLREGISTER at SIDcog.spin:932 out of caution: address taken at SIDcog.spin:110
+Kept variable CH1_CONTROLREGISTER at SIDcog.spin:932 out of caution: address taken at SIDcog.spin:111
+Kept variable CH1_CONTROLREGISTER at SIDcog.spin:932 out of caution: address taken at SIDcog.spin:112
+Kept variable CH1_ATTACKDECAY at SIDcog.spin:933 out of caution: address taken at SIDcog.spin:77
+Kept variable CH1_ATTACKDECAY at SIDcog.spin:933 out of caution: address taken at SIDcog.spin:80
+Kept variable CH1_ATTACKDECAY at SIDcog.spin:933 out of caution: address taken at SIDcog.spin:109
+Kept variable CH1_ATTACKDECAY at SIDcog.spin:933 out of caution: address taken at SIDcog.spin:110
+Kept variable CH1_ATTACKDECAY at SIDcog.spin:933 out of caution: address taken at SIDcog.spin:111
+Kept variable CH1_ATTACKDECAY at SIDcog.spin:933 out of caution: address taken at SIDcog.spin:112
+Kept variable CH1_SUSTAINRELEASE at SIDcog.spin:934 out of caution: address taken at SIDcog.spin:77
+Kept variable CH1_SUSTAINRELEASE at SIDcog.spin:934 out of caution: address taken at SIDcog.spin:80
+Kept variable CH1_SUSTAINRELEASE at SIDcog.spin:934 out of caution: address taken at SIDcog.spin:109
+Kept variable CH1_SUSTAINRELEASE at SIDcog.spin:934 out of caution: address taken at SIDcog.spin:110
+Kept variable CH1_SUSTAINRELEASE at SIDcog.spin:934 out of caution: address taken at SIDcog.spin:111
+Kept variable CH1_SUSTAINRELEASE at SIDcog.spin:934 out of caution: address taken at SIDcog.spin:112
+Kept variable CH1_DUMMY at SIDcog.spin:935 out of caution: address taken at SIDcog.spin:77
+Kept variable CH1_DUMMY at SIDcog.spin:935 out of caution: address taken at SIDcog.spin:80
+Kept variable CH1_DUMMY at SIDcog.spin:935 out of caution: address taken at SIDcog.spin:109
+Kept variable CH1_DUMMY at SIDcog.spin:935 out of caution: address taken at SIDcog.spin:110
+Kept variable CH1_DUMMY at SIDcog.spin:935 out of caution: address taken at SIDcog.spin:111
+Kept variable CH1_DUMMY at SIDcog.spin:935 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_FREQUENCYLO at SIDcog.spin:936 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_FREQUENCYLO at SIDcog.spin:936 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_FREQUENCYLO at SIDcog.spin:936 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_FREQUENCYLO at SIDcog.spin:936 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_FREQUENCYLO at SIDcog.spin:936 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_FREQUENCYLO at SIDcog.spin:936 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_FREQUENCYHI at SIDcog.spin:937 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_FREQUENCYHI at SIDcog.spin:937 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_FREQUENCYHI at SIDcog.spin:937 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_FREQUENCYHI at SIDcog.spin:937 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_FREQUENCYHI at SIDcog.spin:937 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_FREQUENCYHI at SIDcog.spin:937 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_PULSEWIDTHLO at SIDcog.spin:938 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_PULSEWIDTHLO at SIDcog.spin:938 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_PULSEWIDTHLO at SIDcog.spin:938 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_PULSEWIDTHLO at SIDcog.spin:938 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_PULSEWIDTHLO at SIDcog.spin:938 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_PULSEWIDTHLO at SIDcog.spin:938 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_PULSEWIDTHHI at SIDcog.spin:939 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_PULSEWIDTHHI at SIDcog.spin:939 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_PULSEWIDTHHI at SIDcog.spin:939 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_PULSEWIDTHHI at SIDcog.spin:939 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_PULSEWIDTHHI at SIDcog.spin:939 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_PULSEWIDTHHI at SIDcog.spin:939 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_CONTROLREGISTER at SIDcog.spin:940 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_CONTROLREGISTER at SIDcog.spin:940 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_CONTROLREGISTER at SIDcog.spin:940 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_CONTROLREGISTER at SIDcog.spin:940 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_CONTROLREGISTER at SIDcog.spin:940 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_CONTROLREGISTER at SIDcog.spin:940 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_ATTACKDECAY at SIDcog.spin:941 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_ATTACKDECAY at SIDcog.spin:941 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_ATTACKDECAY at SIDcog.spin:941 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_ATTACKDECAY at SIDcog.spin:941 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_ATTACKDECAY at SIDcog.spin:941 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_ATTACKDECAY at SIDcog.spin:941 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_SUSTAINRELEASE at SIDcog.spin:942 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_SUSTAINRELEASE at SIDcog.spin:942 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_SUSTAINRELEASE at SIDcog.spin:942 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_SUSTAINRELEASE at SIDcog.spin:942 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_SUSTAINRELEASE at SIDcog.spin:942 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_SUSTAINRELEASE at SIDcog.spin:942 out of caution: address taken at SIDcog.spin:112
+Kept variable CH2_DUMMY at SIDcog.spin:943 out of caution: address taken at SIDcog.spin:77
+Kept variable CH2_DUMMY at SIDcog.spin:943 out of caution: address taken at SIDcog.spin:80
+Kept variable CH2_DUMMY at SIDcog.spin:943 out of caution: address taken at SIDcog.spin:109
+Kept variable CH2_DUMMY at SIDcog.spin:943 out of caution: address taken at SIDcog.spin:110
+Kept variable CH2_DUMMY at SIDcog.spin:943 out of caution: address taken at SIDcog.spin:111
+Kept variable CH2_DUMMY at SIDcog.spin:943 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_FREQUENCYLO at SIDcog.spin:944 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_FREQUENCYLO at SIDcog.spin:944 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_FREQUENCYLO at SIDcog.spin:944 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_FREQUENCYLO at SIDcog.spin:944 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_FREQUENCYLO at SIDcog.spin:944 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_FREQUENCYLO at SIDcog.spin:944 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_FREQUENCYHI at SIDcog.spin:945 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_FREQUENCYHI at SIDcog.spin:945 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_FREQUENCYHI at SIDcog.spin:945 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_FREQUENCYHI at SIDcog.spin:945 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_FREQUENCYHI at SIDcog.spin:945 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_FREQUENCYHI at SIDcog.spin:945 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_PULSEWIDTHLO at SIDcog.spin:946 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_PULSEWIDTHLO at SIDcog.spin:946 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_PULSEWIDTHLO at SIDcog.spin:946 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_PULSEWIDTHLO at SIDcog.spin:946 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_PULSEWIDTHLO at SIDcog.spin:946 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_PULSEWIDTHLO at SIDcog.spin:946 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_PULSEWIDTHHI at SIDcog.spin:947 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_PULSEWIDTHHI at SIDcog.spin:947 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_PULSEWIDTHHI at SIDcog.spin:947 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_PULSEWIDTHHI at SIDcog.spin:947 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_PULSEWIDTHHI at SIDcog.spin:947 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_PULSEWIDTHHI at SIDcog.spin:947 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_CONTROLREGISTER at SIDcog.spin:948 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_CONTROLREGISTER at SIDcog.spin:948 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_CONTROLREGISTER at SIDcog.spin:948 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_CONTROLREGISTER at SIDcog.spin:948 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_CONTROLREGISTER at SIDcog.spin:948 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_CONTROLREGISTER at SIDcog.spin:948 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_ATTACKDECAY at SIDcog.spin:949 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_ATTACKDECAY at SIDcog.spin:949 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_ATTACKDECAY at SIDcog.spin:949 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_ATTACKDECAY at SIDcog.spin:949 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_ATTACKDECAY at SIDcog.spin:949 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_ATTACKDECAY at SIDcog.spin:949 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_SUSTAINRELEASE at SIDcog.spin:950 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_SUSTAINRELEASE at SIDcog.spin:950 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_SUSTAINRELEASE at SIDcog.spin:950 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_SUSTAINRELEASE at SIDcog.spin:950 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_SUSTAINRELEASE at SIDcog.spin:950 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_SUSTAINRELEASE at SIDcog.spin:950 out of caution: address taken at SIDcog.spin:112
+Kept variable CH3_DUMMY at SIDcog.spin:951 out of caution: address taken at SIDcog.spin:77
+Kept variable CH3_DUMMY at SIDcog.spin:951 out of caution: address taken at SIDcog.spin:80
+Kept variable CH3_DUMMY at SIDcog.spin:951 out of caution: address taken at SIDcog.spin:109
+Kept variable CH3_DUMMY at SIDcog.spin:951 out of caution: address taken at SIDcog.spin:110
+Kept variable CH3_DUMMY at SIDcog.spin:951 out of caution: address taken at SIDcog.spin:111
+Kept variable CH3_DUMMY at SIDcog.spin:951 out of caution: address taken at SIDcog.spin:112
+Kept variable FILTER1 at SIDcog.spin:952 out of caution: address taken at SIDcog.spin:77
+Kept variable FILTER1 at SIDcog.spin:952 out of caution: address taken at SIDcog.spin:80
+Kept variable FILTER1 at SIDcog.spin:952 out of caution: address taken at SIDcog.spin:109
+Kept variable FILTER1 at SIDcog.spin:952 out of caution: address taken at SIDcog.spin:110
+Kept variable FILTER1 at SIDcog.spin:952 out of caution: address taken at SIDcog.spin:111
+Kept variable FILTER1 at SIDcog.spin:952 out of caution: address taken at SIDcog.spin:112
+Kept variable FILTER2 at SIDcog.spin:953 out of caution: address taken at SIDcog.spin:77
+Kept variable FILTER2 at SIDcog.spin:953 out of caution: address taken at SIDcog.spin:80
+Kept variable FILTER2 at SIDcog.spin:953 out of caution: address taken at SIDcog.spin:109
+Kept variable FILTER2 at SIDcog.spin:953 out of caution: address taken at SIDcog.spin:110
+Kept variable FILTER2 at SIDcog.spin:953 out of caution: address taken at SIDcog.spin:111
+Kept variable FILTER2 at SIDcog.spin:953 out of caution: address taken at SIDcog.spin:112
+Kept variable FILTER3 at SIDcog.spin:954 out of caution: address taken at SIDcog.spin:77
+Kept variable FILTER3 at SIDcog.spin:954 out of caution: address taken at SIDcog.spin:80
+Kept variable FILTER3 at SIDcog.spin:954 out of caution: address taken at SIDcog.spin:109
+Kept variable FILTER3 at SIDcog.spin:954 out of caution: address taken at SIDcog.spin:110
+Kept variable FILTER3 at SIDcog.spin:954 out of caution: address taken at SIDcog.spin:111
+Kept variable FILTER3 at SIDcog.spin:954 out of caution: address taken at SIDcog.spin:112
+Kept variable VOLUME at SIDcog.spin:955 out of caution: address taken at SIDcog.spin:77
+Kept variable VOLUME at SIDcog.spin:955 out of caution: address taken at SIDcog.spin:80
+Kept variable VOLUME at SIDcog.spin:955 out of caution: address taken at SIDcog.spin:109
+Kept variable VOLUME at SIDcog.spin:955 out of caution: address taken at SIDcog.spin:110
+Kept variable VOLUME at SIDcog.spin:955 out of caution: address taken at SIDcog.spin:111
+Kept variable VOLUME at SIDcog.spin:955 out of caution: address taken at SIDcog.spin:112
+Kept variable OLDVOLUME at SIDcog.spin:956 out of caution: address taken at SIDcog.spin:77
+Kept variable OLDVOLUME at SIDcog.spin:956 out of caution: address taken at SIDcog.spin:80
+Kept variable OLDVOLUME at SIDcog.spin:956 out of caution: address taken at SIDcog.spin:109
+Kept variable OLDVOLUME at SIDcog.spin:956 out of caution: address taken at SIDcog.spin:110
+Kept variable OLDVOLUME at SIDcog.spin:956 out of caution: address taken at SIDcog.spin:111
+Kept variable OLDVOLUME at SIDcog.spin:956 out of caution: address taken at SIDcog.spin:112
+Kept variable SIDSAMPLE at SIDcog.spin:957 out of caution: address taken at SIDcog.spin:77
+Kept variable SIDSAMPLE at SIDcog.spin:957 out of caution: address taken at SIDcog.spin:80
+Kept variable SIDSAMPLE at SIDcog.spin:957 out of caution: address taken at SIDcog.spin:109
+Kept variable SIDSAMPLE at SIDcog.spin:957 out of caution: address taken at SIDcog.spin:110
+Kept variable SIDSAMPLE at SIDcog.spin:957 out of caution: address taken at SIDcog.spin:111
+Kept variable SIDSAMPLE at SIDcog.spin:957 out of caution: address taken at SIDcog.spin:112
+Removed method STOP at SIDcog.spin:84
+Removed method SETREGISTER at SIDcog.spin:92
+Removed method RESETREGISTERS at SIDcog.spin:114
+Removed method SETVOLUME at SIDcog.spin:120
+Removed method PLAY at SIDcog.spin:128
+Removed method NOTEON at SIDcog.spin:159
+Removed method NOTEOFF at SIDcog.spin:183
+Removed method SETFREQ at SIDcog.spin:191
+Removed method SETWAVEFORM at SIDcog.spin:202
+Removed method SETPULSEWIDTH at SIDcog.spin:214
+Removed method SETADSR at SIDcog.spin:227
+Removed method SETRESONANCE at SIDcog.spin:245
+Removed method SETCUTOFF at SIDcog.spin:253
+Removed method SETFILTERMASK at SIDcog.spin:262
+Removed method SETFILTERTYPE at SIDcog.spin:274
+Removed method ENABLERINGMOD at SIDcog.spin:286
+Removed method ENABLESYNCHRONIZATION at SIDcog.spin:306
+Removed method UNMOUNT at fsrw.spin:217
+Removed method PGETC at fsrw.spin:526
+Removed method OPENDIR at fsrw.spin:538
+Removed method NEXTFILE at fsrw.spin:550
+Removed method GET_LOG_POINTER at mb_spi.spin:82
+Removed method START at mb_spi.spin:86
+Removed method GET_SECONDS at mb_spi.spin:127
+Removed method GET_MILLISECONDS at mb_spi.spin:139

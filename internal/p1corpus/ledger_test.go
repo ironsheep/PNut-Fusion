@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -177,14 +178,80 @@ func TestManifestCheckAcceptsReferenceOnlyLegs(t *testing.T) {
 	}
 }
 
+// dcrCaseLine is how an entry's section names the cases of the DCR corpus that
+// cover its program: the words "DCR case:" and then each case in backquotes,
+// to the end of the line.
+var dcrCaseLine = regexp.MustCompile("(?m)DCR case: ([^\n]*)$")
+
+// dcrCasesNamed returns the DCR cases the section's "DCR case:" line names, and
+// whether it has such a line.
+func dcrCasesNamed(section string) (names []string, ok bool) {
+	m := dcrCaseLine.FindStringSubmatch(section)
+	if m == nil {
+		return nil, false
+	}
+	for _, c := range regexp.MustCompile("`([^`]+)`").FindAllStringSubmatch(m[1], -1) {
+		names = append(names, c[1])
+	}
+	return names, true
+}
+
+// dcrCaseProblems says what is wrong with the DCR cases a section names: it names
+// none, or one that cases lacks.
+func dcrCaseProblems(section string, cases map[string]bool) []string {
+	names, ok := dcrCasesNamed(section)
+	if !ok || len(names) == 0 {
+		return []string{"names no DCR case"}
+	}
+	var problems []string
+	for _, name := range names {
+		if !cases[name] {
+			problems = append(problems, fmt.Sprintf("names the DCR case %s, which the corpus lacks", name))
+		}
+	}
+	return problems
+}
+
+// TestLedgerNamesDCRCases: an entry that names a DCR case the corpus lacks, or
+// none, is refused.
+func TestLedgerNamesDCRCases(t *testing.T) {
+	cases := map[string]bool{"one": true, "two": true}
+	for _, tc := range []struct {
+		name, section, want string
+	}{
+		{"a case there", "x. DCR case: `one`.\n", ""},
+		{"two cases there", "x. DCR case: `one`, `two`.\n", ""},
+		{"a case missing", "x. DCR case: `one`, `three`.\n", "which the corpus lacks"},
+		{"a placeholder", "x. DCR case: (named with the DCR corpus).\n", "names no DCR case"},
+		{"no line", "no case here\n", "names no DCR case"},
+	} {
+		problems := dcrCaseProblems(tc.section, cases)
+		switch {
+		case tc.want == "" && len(problems) != 0:
+			t.Errorf("%s: %q", tc.name, problems)
+		case tc.want != "" && (len(problems) != 1 || !strings.Contains(problems[0], tc.want)):
+			t.Errorf("%s: %q, want one with %q", tc.name, problems, tc.want)
+		}
+	}
+}
+
 // TestCommittedLedgerSaysThatUnusedIsNotOpenSpins holds the entries of OpenSpin's
-// defects in its -u to say that PNut-Fusion's -u is no longer its algorithm.
+// defects in its -u to say that PNut-Fusion's -u is no longer its algorithm, and
+// to name the DCR cases of the corpus that cover the same program.
 func TestCommittedLedgerSaysThatUnusedIsNotOpenSpins(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join(corpusRoot, LedgerName))
 	if err != nil {
 		t.Fatal(err)
 	}
 	text := string(data)
+	dcr, err := ReadFile(filepath.Join(corpusRoot, "..", "dcr", "p1", ManifestName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := map[string]bool{}
+	for _, c := range dcr.Cases {
+		cases[c.Name] = true
+	}
 	for _, n := range []int{1, 3, 4, 5, 6, 7, 38, 44} {
 		start := strings.Index(text, fmt.Sprintf("\n## %d. ", n))
 		if start < 0 {
@@ -197,6 +264,9 @@ func TestCommittedLedgerSaysThatUnusedIsNotOpenSpins(t *testing.T) {
 		}
 		if !strings.Contains(section, "-u` is no longer OpenSpin's algorithm") {
 			t.Errorf("entry %d does not say that PNut-Fusion's -u is no longer OpenSpin's algorithm", n)
+		}
+		for _, problem := range dcrCaseProblems(section, cases) {
+			t.Errorf("entry %d %s", n, problem)
 		}
 	}
 }

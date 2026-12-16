@@ -1,0 +1,6 @@
+exit 0
+Removed unused code: 1 variable
+Hub bytes freed: 0 program, 4 variables
+Kept variable ALSOKEPT at top.spin:4 out of caution: keep marker at top.spin:3
+Kept variable KEPT at top.spin:4 out of caution: keep marker at top.spin:3
+Removed variable GONE at top.spin:5

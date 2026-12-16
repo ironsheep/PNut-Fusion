@@ -1,0 +1,10 @@
+exit 0
+Removed unused code: 6 methods, 1 variable
+Hub bytes freed: 132 program, 4 variables
+Removed variable SYNCPOINT at Clock.spin:77
+Removed method SETCLOCK at Clock.spin:104
+Removed method PAUSEUSEC at Clock.spin:122
+Removed method MARKSYNC at Clock.spin:149
+Removed method WAITSYNCUSEC at Clock.spin:157
+Removed method WAITSYNCMSEC at Clock.spin:167
+Removed method WAITSYNCSEC at Clock.spin:177

@@ -16,12 +16,18 @@ import (
 // committed case, by a gold, a pruned tree, a manifest, a name or a compiler made
 // to err, and the check must name the case and the rule.
 
-// seededArea copies the committed case from into a new area folder as the case
-// as, with a manifest of its own, lets mutate change the copy, and returns the
-// case loaded from it.
+// seededArea copies the committed P2 case from into a new area folder as the
+// case as, with a manifest of its own, lets mutate change the copy, and returns
+// the case loaded from it.
 func seededArea(t *testing.T, from, as string, mutate func(dir string)) dcrCase {
 	t.Helper()
-	cases, err := dcrP2Area.load()
+	return seededAreaOf(t, dcrP2Area, from, as, mutate)
+}
+
+// seededAreaOf is seededArea for the committed case of any chip's area.
+func seededAreaOf(t *testing.T, committed dcrArea, from, as string, mutate func(dir string)) dcrCase {
+	t.Helper()
+	cases, err := committed.load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -30,15 +36,24 @@ func seededArea(t *testing.T, from, as string, mutate func(dir string)) dcrCase 
 		t.Fatalf("the committed corpus has no case %s", from)
 	}
 	src := cases[i]
-	area := dcrArea{target: TargetP2, dir: t.TempDir(), chip: dcrP2}
+	// The P1 defect ledger is read from beside the area folder.
+	root := t.TempDir()
+	area := dcrArea{target: committed.target, dir: filepath.Join(root, "area"), chip: committed.chip}
+	ledger, err := os.ReadFile(filepath.Join(repoRoot, "testdata", "p1", p1corpus.LedgerName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, p1corpus.LedgerName), ledger, 0o644); err != nil {
+		t.Fatal(err)
+	}
 	dir := filepath.Join(area.dir, as)
 	var manifest strings.Builder
 	fmt.Fprintf(&manifest, "case %s\n", as)
-	err = filepath.WalkDir(filepath.Join(dcrP2Area.dir, from), func(p string, d os.DirEntry, err error) error {
+	err = filepath.WalkDir(filepath.Join(committed.dir, from), func(p string, d os.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
-		rel, _ := filepath.Rel(filepath.Join(dcrP2Area.dir, from), p)
+		rel, _ := filepath.Rel(filepath.Join(committed.dir, from), p)
 		data, err := os.ReadFile(p)
 		if err != nil {
 			return err
@@ -53,9 +68,9 @@ func seededArea(t *testing.T, from, as string, mutate func(dir string)) dcrCase 
 		t.Fatal(err)
 	}
 	for _, f := range src.Files {
-		fmt.Fprintf(&manifest, "\tfile %s\n", f)
+		fmt.Fprintf(&manifest, "\tfile %s\n", quoted(f))
 	}
-	fmt.Fprintf(&manifest, "\trun %s\n", src.run.ID())
+	fmt.Fprintf(&manifest, "\trun %s\n", manifestRun(src.run))
 	if err := os.WriteFile(filepath.Join(area.dir, p1corpus.ManifestName), []byte(manifest.String()), 0o644); err != nil {
 		t.Fatal(err)
 	}

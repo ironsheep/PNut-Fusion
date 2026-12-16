@@ -1,0 +1,649 @@
+# The dead-code removal cases for P1: one folder each, with its sources, its
+# pruned tree (pruned/) and its golds. The case lines and the run are written by
+# hand; the pruned/ lines are written by the update of the reference run
+# (make regress-dcr-ref DCR_FLAGS=-update-golds).
+
+case census_constant_crossing
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case census_dat_run_time_index
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case census_inside
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case census_run_time_site
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case coginit_sub_unused
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case cognew_child_method
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case cognew_order_ctl
+	file iobj.spin
+	file jobj.spin
+	file top.spin
+	file pruned/iobj.spin
+	file pruned/jobj.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case cognew_order_fail
+	file iobj.spin
+	file jobj.spin
+	file top.spin
+	file pruned/iobj.spin
+	file pruned/jobj.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case cognew_target
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case constants_only_child
+	file consts.spin
+	file top.spin
+	file pruned/consts.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case cycle_dead
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case cycle_live
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case dat_address_taken
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case dat_by_name
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case dat_cog_launch
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case dat_region_data_only
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case dat_region_pasm
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case dat_run_time_index
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case define_second_pass
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case diamond_methods
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case diamond_objects
+	file mid_a.spin
+	file mid_b.spin
+	file shared.spin
+	file top.spin
+	file pruned/mid_a.spin
+	file pruned/mid_b.spin
+	file pruned/shared.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case dollar_in_dat
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case err_marker_at_end_of_file
+	file top.spin
+	run top.spin unused
+
+case err_marker_begin_inside_pair
+	file top.spin
+	run top.spin unused
+
+case err_marker_begin_without_end
+	file top.spin
+	run top.spin unused
+
+case err_marker_doc_form_nothing_to_keep
+	file top.spin
+	run top.spin unused
+
+case err_marker_end_without_begin
+	file top.spin
+	run top.spin unused
+
+case err_marker_nothing_between
+	file top.spin
+	run top.spin unused
+
+case err_marker_nothing_to_keep
+	file top.spin
+	run top.spin unused
+
+case float_const_dropped_child
+	file rates.spin
+	file top.spin
+	file pruned/rates.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_dat_label
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_dat_range
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_method_below_line
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_method_brace_capitals
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_method_pub_line
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_obj_line
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_obj_line_uncalled
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_var_line
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case keep_var_range
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case key_used_twice
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case marker_ifdef_out
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case nothing_removed
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case nothing_removed_pasm_only
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case object_array
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case object_array_dead
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case object_unused
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case over_hub_limit
+	file big_a.spin
+	file big_b.spin
+	file top.spin
+	file pruned/big_a.spin
+	file pruned/big_b.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case pin_dat_constant_crossing
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case pin_move_over_statements
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case pin_var_address
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case pin_var_constant_index_past
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case pin_var_run_time_index
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case pin_var_size_override
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case preproc_dropped_child
+	file kid.spin
+	file top.spin
+	file pruned/kid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case prog_640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3
+	file "#VGA64_TMPDemo.spin"
+	file VGA64_TMPEngine.spin
+	file "pruned/#VGA64_TMPDemo.spin"
+	file pruned/VGA64_TMPEngine.spin
+	run #VGA64_TMPDemo.spin unused
+
+case prog_ADC0808driver.spin
+	file ADC0808driver.spin
+	file pruned/ADC0808driver.spin
+	run ADC0808driver.spin unused
+
+case prog_Automated_Home_Security
+	file lib/basic_i2c_driver.spin
+	file s-35390A_GBSbuild_01_23_2011.spin
+	file pruned/include0/basic_i2c_driver.spin
+	file pruned/s-35390A_GBSbuild_01_23_2011.spin
+	run s-35390A_GBSbuild_01_23_2011.spin unused include=lib
+
+case prog_CM2302_Temperature_and_Humidity_Driver
+	file CM2302.spin
+	file "lib/Parallax Serial Terminal.spin"
+	file lib/Simple_Numbers.spin
+	file pruned/CM2302.spin
+	file "pruned/include0/Parallax Serial Terminal.spin"
+	file pruned/include0/Simple_Numbers.spin
+	run CM2302.spin unused include=lib
+
+case prog_Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04
+	file Clock.spin
+	file ClockDemo.spin
+	file pruned/Clock.spin
+	file pruned/ClockDemo.spin
+	run ClockDemo.spin unused
+
+case prog_DMX_Dimmer24
+	file DMX_Dimmer24_10_8_2013.spin
+	file jm_dmxin.spin
+	file pruned/DMX_Dimmer24_10_8_2013.spin
+	file pruned/jm_dmxin.spin
+	run DMX_Dimmer24_10_8_2013.spin unused
+
+case prog_Eight_Talking_Cogs
+	file BS2_Functions_1_3_5.spin
+	file pruned/BS2_Functions_1_3_5.spin
+	run BS2_Functions_1_3_5.spin unused
+
+case prog_FemtoBasic
+	file FemtoBasic.spin
+	file comboKeyboard.spin
+	file fsrwFemto.spin
+	file sdspiFemto.spin
+	file vga_Drive.spin
+	file pruned/FemtoBasic.spin
+	file pruned/comboKeyboard.spin
+	file pruned/fsrwFemto.spin
+	file pruned/sdspiFemto.spin
+	file pruned/vga_Drive.spin
+	run FemtoBasic.spin unused
+
+case prog_GPS_SD_Card_TV_Demo.spin
+	file GPS_SD_Card_TV_Demo.spin
+	file lib/graphics.spin
+	file "lib/Parallax Serial Terminal.spin"
+	file lib/tv.spin
+	file lib/TV_Terminal.spin
+	file lib/fsrw.spin
+	file lib/safe_spi.spin
+	file pruned/GPS_SD_Card_TV_Demo.spin
+	file "pruned/include0/Parallax Serial Terminal.spin"
+	file pruned/include0/TV_Terminal.spin
+	file pruned/include0/fsrw.spin
+	file pruned/include0/graphics.spin
+	file pruned/include0/safe_spi.spin
+	file pruned/include0/tv.spin
+	run GPS_SD_Card_TV_Demo.spin unused include=lib
+
+case prog_JET_Engine_Tile_Sprite_driver__JETENGN2
+	file JET_v02.spin
+	file JET_v02_composite.spin
+	file JET_v02_rendering.spin
+	file pruned/JET_v02.spin
+	file pruned/JET_v02_composite.spin
+	file pruned/JET_v02_rendering.spin
+	run JET_v02.spin unused
+
+case prog_LR3_DriverDemo_1
+	file LR3DriverDemo_1_1.spin
+	file lib/FullDuplexSerial.spin
+	file "lib/Parallax Serial Terminal.spin"
+	file lib/Servo32_Ramp_v2.spin
+	file lib/Servo32v7.spin
+	file pruned/LR3DriverDemo_1_1.spin
+	file pruned/include0/FullDuplexSerial.spin
+	file "pruned/include0/Parallax Serial Terminal.spin"
+	file pruned/include0/Servo32_Ramp_v2.spin
+	file pruned/include0/Servo32v7.spin
+	run LR3DriverDemo_1_1.spin unused include=lib
+
+case prog_LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0
+	file GameBoyPrinter.spin
+	file SPI_Spin.spin
+	file pruned/GameBoyPrinter.spin
+	file pruned/SPI_Spin.spin
+	run GameBoyPrinter.spin unused
+
+case prog_MCP2515_Engine_custom_SPI
+	file MCP2515-Example.spin
+	file "MCP2515-SPI Engine.spin"
+	file Queue.spin
+	file pruned/MCP2515-Example.spin
+	file "pruned/MCP2515-SPI Engine.spin"
+	file pruned/Queue.spin
+	run MCP2515-Example.spin unused
+
+case prog_MIDI_in
+	file MidiIn.spin
+	file pruned/MidiIn.spin
+	run MidiIn.spin unused
+
+case prog_MPU-9150_Driver_Spin
+	file FME.spin
+	file FloatMath.spin
+	file FloatString.spin
+	file FullDuplexSerial.spin
+	file MPU-9150_Spin.spin
+	file pruned/FME.spin
+	file pruned/FloatMath.spin
+	file pruned/FloatString.spin
+	file pruned/FullDuplexSerial.spin
+	file pruned/MPU-9150_Spin.spin
+	run corrects=49,50 MPU-9150_Spin.spin unused
+
+case prog_MethodPointer
+	file MethodPointer.spin
+	file pruned/MethodPointer.spin
+	run MethodPointer.spin unused
+
+case prog_Mother_of_all_LED_sequencers
+	file DisplaySequencer.spin
+	file GetButtons.spin
+	file MyLed.spin
+	file "Parallax Serial Terminal.spin"
+	file pruned/DisplaySequencer.spin
+	file pruned/GetButtons.spin
+	file pruned/MyLed.spin
+	file "pruned/Parallax Serial Terminal.spin"
+	run DisplaySequencer.spin unused
+
+case prog_MyPong
+	file MyPong.spin
+	file TV_Half_Height.spin
+	file TV_Text_Half_Height.spin
+	file pruned/MyPong.spin
+	file pruned/TV_Half_Height.spin
+	file pruned/TV_Text_Half_Height.spin
+	run MyPong.spin unused
+
+case prog_Pause
+	file Pause.spin
+	file pruned/Pause.spin
+	run Pause.spin unused
+
+case prog_SDM_graphics_XOR
+	file MPE_XORGRA_114_SDM_mods6.spin
+	file SDM_graphics_XOR_025.spin
+	file tv.spin
+	file pruned/MPE_XORGRA_114_SDM_mods6.spin
+	file pruned/SDM_graphics_XOR_025.spin
+	file pruned/tv.spin
+	run MPE_XORGRA_114_SDM_mods6.spin unused
+
+case prog_SIDcog_v1.3__ExampleSidDumpPlay
+	file CombinedWaveforms.bin
+	file ExampleSidDumpPlay.spin
+	file SIDcog.spin
+	file fsrw.spin
+	file mb_spi.spin
+	file pruned/CombinedWaveforms.bin
+	file pruned/ExampleSidDumpPlay.spin
+	file pruned/SIDcog.spin
+	file pruned/fsrw.spin
+	file pruned/mb_spi.spin
+	run ExampleSidDumpPlay.spin unused
+
+case prog_Servos_and_Encoders_Calibration
+	file "Input Output Pins.spin"
+	file "pruned/Input Output Pins.spin"
+	run "Input Output Pins.spin" unused
+
+case prog_Singing_16th_Century_4-part_Harmony__SingingDemo_-_Archive_Date_2008.02.27_Time_14.47
+	file SingingDemo.spin
+	file StereoSpatializer.spin
+	file VocalTract.spin
+	file pruned/SingingDemo.spin
+	file pruned/StereoSpatializer.spin
+	file pruned/VocalTract.spin
+	run SingingDemo.spin unused
+
+case prog_TPA81Object
+	file TPA81Object.spin
+	file i2cObject.spin
+	file pruned/TPA81Object.spin
+	file pruned/i2cObject.spin
+	run TPA81Object.spin unused
+
+case prog_Txx_-_Fast_Serial_Transmitter_for_PASM_and_Spin
+	file txx.spin
+	file pruned/txx.spin
+	run txx.spin unused
+
+case u_const_suffix_ctl_kept
+	file leaf.spin
+	file mid.spin
+	file top.spin
+	file pruned/leaf.spin
+	file pruned/mid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case u_const_suffix_ctl_nosuffix
+	file leaf.spin
+	file mid.spin
+	file top.spin
+	file pruned/leaf.spin
+	file pruned/mid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case u_const_suffix_fail
+	file leaf.spin
+	file mid.spin
+	file top.spin
+	file pruned/leaf.spin
+	file pruned/mid.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case u_string_callbytes_ctl_123
+	file child.spin
+	file top.spin
+	file pruned/child.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case u_string_callbytes_ctl_6
+	file child.spin
+	file top.spin
+	file pruned/child.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case um_distill_after_prune
+	file A.spin
+	file B.spin
+	file top.spin
+	file pruned/A.spin
+	file pruned/B.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case um_name_lead
+	file L.spin
+	file P1.spin
+	file P2.spin
+	file Q.spin
+	file R.spin
+	file top.spin
+	file pruned/L.spin
+	file pruned/P1.spin
+	file pruned/P2.spin
+	file pruned/Q.spin
+	file pruned/R.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case um_short_offset
+	file U1.spin
+	file U2.spin
+	file V.spin
+	file top.spin
+	file pruned/U1.spin
+	file pruned/U2.spin
+	file pruned/V.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case um_string_call
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case um_twin_files
+	file A.spin
+	file B.spin
+	file top.spin
+	file pruned/A.spin
+	file pruned/B.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case ume_nothing_removed
+	file top.spin
+	file used.spin
+	file pruned/top.spin
+	file pruned/used.spin
+	run top.spin unused
+
+case ume_verbose
+	file top.spin
+	file unusedobj.spin
+	file used.spin
+	file pruned/top.spin
+	file pruned/unusedobj.spin
+	file pruned/used.spin
+	run top.spin unused
+
+case var_by_name
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case var_inside_index
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case var_multi_name_line
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case var_removed_all_sizes
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
+
+case warning_twice_unused
+	file top.spin
+	file pruned/top.spin
+	run top.spin unused
