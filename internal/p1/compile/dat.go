@@ -35,6 +35,8 @@ func (o *Object) CompileDat() *token.Error {
 		p := &datPass{reader: newReader(o.Text, o.Symbols), o: o, final: final}
 		if final && o.Record != nil {
 			p.label = o.Record.labelTerm
+		} else if !final && o.Report != nil {
+			p.label = p.touch
 		}
 		o.Record.datBegin(final)
 		o.regions.begin()
@@ -44,6 +46,11 @@ func (o *Object) CompileDat() *token.Error {
 		o.Record.datEnd(o.Image.Len())
 		if !final {
 			p.enterBlockInfo()
+			if p.failed {
+				// The second pass resolves what the first defined and sized, which
+				// a line that failed leaves wrong.
+				return nil
+			}
 		}
 	}
 	return nil
@@ -95,6 +102,54 @@ type datPass struct {
 	// is set once an element has been read after a DAT designator.
 	blockEnds int
 	read      bool
+
+	// failed is set once a line of the pass has failed and been passed over.
+	failed bool
+	// now is what the line being assembled has done.
+	now datLineState
+	// addrUnknown is set once a line of a size not known has failed: the cog
+	// address is then not where the source puts it, until an ORG gives it an
+	// address. unreliable are the labels defined then.
+	addrUnknown bool
+	unreliable  map[string]struct{}
+	// touched is set when the line has read an unreliable label; addrFail when
+	// its error depends on an address.
+	touched, addrFail bool
+}
+
+// datLineState is what the DAT line being assembled has done, which passing it
+// over when it fails reads.
+type datLineState struct {
+	// label is the name the line defines, and defined is set once it has.
+	label   string
+	defined bool
+	// instr is set for a line known to be an instruction of one long, which
+	// starts at offset of the image and at the cog address cog, past the padding
+	// that aligns it and the label it defines.
+	instr  bool
+	offset int
+	cog    int32
+}
+
+// touch notes that the line read the label tok, which is of no use to it when
+// it is not one defined where the cog address was not known.
+func (p *datPass) touch(tok token.Token, _ bool) {
+	if _, bad := p.unreliable[tok.Name]; bad {
+		p.touched = true
+	}
+}
+
+// failAddress is fail for an error that depends on the cog address.
+func (p *datPass) failAddress(msg errtext.Error) *token.Error {
+	p.addrFail = true
+	return p.fail(msg)
+}
+
+// failOperand is fail for an error of an operand's value, which depends on an
+// address when the operand read a label of one not known.
+func (p *datPass) failOperand(msg errtext.Error) *token.Error {
+	p.addrFail = p.touched
+	return p.fail(msg)
 }
 
 // blocks assembles the lines of every DAT block, in the order of the text.
@@ -113,7 +168,17 @@ func (p *datPass) blocks() *token.Error {
 			tok, err := p.next()
 			switch {
 			case err != nil:
-				return err
+				if !err.Lexical || p.o.Report == nil {
+					return err
+				}
+				// A line that starts with an element the lexer went on past is a
+				// line that failed, whose error is the lexical one.
+				read = true
+				p.now, p.touched, p.addrFail = datLineState{}, false, false
+				if err = p.passLine(p.cur.Mark(), p.o.Image.openLines(), err); err != nil {
+					return err
+				}
+				continue
 			case tok.EOF:
 				p.noteBlock(read, skipped, assembled, false)
 				return nil
@@ -130,9 +195,19 @@ func (p *datPass) blocks() *token.Error {
 				skipped = true
 				continue
 			}
+			from, lines := p.cur.Mark(), p.o.Image.openLines()
+			p.now, p.touched, p.addrFail = datLineState{}, false, false
 			blockEnd, err := p.line(tok)
 			if err != nil {
-				return err
+				if p.o.Report == nil {
+					return err
+				}
+				if err = p.passLine(from, lines, err); err != nil {
+					return err
+				}
+				assembled = true
+				p.o.regions.line()
+				continue
 			}
 			if blockEnd {
 				p.noteBlock(read, skipped, assembled, true)
@@ -142,6 +217,38 @@ func (p *datPass) blocks() *token.Error {
 			p.o.regions.line()
 		}
 	}
+}
+
+// passLine reports err, the error of the line that began at the element before
+// the mark from, with lines of the line table open, when the compile can go on
+// from it, and returns the error the compile ends with otherwise. When it goes
+// on, the assembler goes on with the line after the one the failed item began
+// on, wherever the error was found.
+//
+// The line keeps its label. An instruction takes one long, as a NOP does; a line
+// of any other kind takes a size not known, and an error that depends on an
+// address is not reported from there until an ORG gives one.
+func (p *datPass) passLine(from, lines int, err *token.Error) *token.Error {
+	p.failed = true
+	if !p.addrFail || !p.addrUnknown && !p.touched {
+		if !p.o.Report(err) {
+			return err
+		}
+	}
+	p.o.Image.unwindLines(lines)
+	if p.now.instr {
+		p.o.Image.rewind(p.now.offset)
+		p.cog = p.now.cog
+		_ = p.enter(0, 1, symbols.SizeLong)
+	}
+	if p.now.label != "" && !p.now.defined {
+		p.defineLabel(p.now.label, false, p.size)
+	}
+	if !p.now.instr {
+		p.addrUnknown = true
+	}
+	p.cur.Seek(lineEnd(p.f.Tokens, from))
+	return nil
 }
 
 // noteBlock counts what a DAT statement read: that it read an element, and,
@@ -243,6 +350,7 @@ func (p *datPass) statement(tok token.Token) (blockEnd bool, err *token.Error) {
 			}
 		}
 		label = tok.Name
+		p.now.label = label
 		if tok, err = p.next(); err != nil {
 			return false, err
 		}
@@ -363,6 +471,13 @@ func (p *datPass) defineLabel(name string, res bool, size int32) {
 		typ = symbols.DatWord
 	}
 	p.o.Record.datLabel(name)
+	p.now.defined = true
+	if p.addrUnknown {
+		if p.unreliable == nil {
+			p.unreliable = make(map[string]struct{})
+		}
+		p.unreliable[name] = struct{}{}
+	}
 	if !p.final {
 		p.o.Info.Add(listing.Info{Kind: listing.DatSymbol})
 		p.o.Names.Labels = append(p.o.Names.Labels, DatLabel{

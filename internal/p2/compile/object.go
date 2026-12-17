@@ -61,6 +61,16 @@ type object struct {
 	// dat is the assembler pass running, and nil outside one.
 	dat *datAssembler
 
+	// datFailed are the DAT lines the first assembler pass failed, by the
+	// index of the line's first token: the second pass does not report them
+	// again. unreliable are the labels defined where the address of the
+	// assembler was not known, whose values are not the source's; addrUsed is
+	// set when the statement or line being compiled has read one, or $ where
+	// the address was not known.
+	datFailed  map[int]struct{}
+	unreliable map[string]struct{}
+	addrUsed   bool
+
 	// image is the object's bytes as far as they are compiled.
 	image objImage
 
@@ -200,6 +210,8 @@ func (o *object) dollar() (uint32, error) {
 	}
 	if o.dat == nil {
 		o.rec.dollar(o.cur.cur.Pos)
+	} else if o.dat.addrUnknown {
+		o.addrUsed = true
 	}
 	return o.s.loc.dollar(), nil
 }
@@ -210,6 +222,9 @@ func (o *object) dollar() (uint32, error) {
 // label's name read is a read a use of the label classes.
 func (o *object) lookup(name string) (symbol, bool) {
 	sym, ok := o.lookupIn(name, symbols.Own)
+	if _, bad := o.unreliable[name]; ok && bad && isDatStorage(sym.Type) {
+		o.addrUsed = true
+	}
 	if ok && o.rec != nil {
 		tok := o.cur.mark() - 1
 		switch {

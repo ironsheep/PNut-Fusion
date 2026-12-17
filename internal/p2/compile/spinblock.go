@@ -430,6 +430,7 @@ func (o *object) compileBlock(col int) error {
 	defer func() { o.scopeColumn = col }()
 	for {
 		first := c.mark()
+		o.addrUsed = false
 		t, err := o.getObj()
 		if err != nil {
 			// The line starts with a child object's member that the child
@@ -531,8 +532,12 @@ func (o *object) markStatement() statementStart {
 // or ORGH block, its lines to its END (inlineSpanEnd); and for a DEBUG
 // statement, the lines its backtick string runs on to.
 func (o *object) passStatement(at statementStart, t token.Token, err error) error {
-	if end := o.s.errs.Add(o.cur.at(err)); end != nil {
-		return end
+	// An error that depends on an address a failed DAT line left unknown is not
+	// the source's.
+	if err = o.cur.at(err); !dependsOnAddress(err, false, o.addrUsed) {
+		if end := o.s.errs.Add(err); end != nil {
+			return end
+		}
 	}
 	toks := o.cur.toks
 	var resume int

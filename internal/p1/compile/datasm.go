@@ -47,16 +47,16 @@ func (p *datPass) directive(tok token.Token, label string) *token.Error {
 
 // optionalOperand reads the operand of FIT, RES or ORG, which must resolve,
 // and the end of the line, or returns def for a line that ends with the
-// directive.
-func (p *datPass) optionalOperand(def int32) (int32, *token.Error) {
+// directive. It reports whether the line gave an operand.
+func (p *datPass) optionalOperand(def int32) (v int32, given bool, err *token.Error) {
 	if p.check(symbols.End) {
-		return def, nil
+		return def, false, nil
 	}
-	v, err := p.value(p.operand(true, true))
+	r, err := p.value(p.operand(true, true))
 	if err != nil {
-		return 0, err
+		return 0, true, err
 	}
-	return v.Value, p.expect(symbols.End, errtext.ExpectedEnd)
+	return r.Value, true, p.expect(symbols.End, errtext.ExpectedEnd)
 }
 
 // fit requires the cog address to be at or below a long address, $1F0 when
@@ -66,12 +66,12 @@ func (p *datPass) fit(label string) *token.Error {
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
 	}
-	limit, err := p.optionalOperand(cogLimit)
+	limit, _, err := p.optionalOperand(cogLimit)
 	if err != nil {
 		return err
 	}
 	if uint32(p.cog) > uint32(limit<<2) {
-		return p.fail(errtext.OriginExceedsFit)
+		return p.failAddress(errtext.OriginExceedsFit)
 	}
 	return nil
 }
@@ -90,12 +90,12 @@ func (p *datPass) res(label string) *token.Error {
 	if err := p.align(label, true, symbols.SizeLong); err != nil {
 		return err
 	}
-	n, err := p.optionalOperand(1)
+	n, _, err := p.optionalOperand(1)
 	if err != nil {
 		return err
 	}
 	if p.cog += n << 2; uint32(p.cog) > cogLimit*4 {
-		return p.fail(errtext.OriginTooBig)
+		return p.failAddress(errtext.OriginTooBig)
 	}
 	return nil
 }
@@ -108,7 +108,7 @@ func (p *datPass) org(label string) *token.Error {
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
 	}
-	n, err := p.optionalOperand(0)
+	n, given, err := p.optionalOperand(0)
 	if err != nil {
 		return err
 	}
@@ -116,6 +116,9 @@ func (p *datPass) org(label string) *token.Error {
 		return p.fail(errtext.OriginTooBig)
 	}
 	p.cog, p.orgx, p.orged = n<<2, false, true
+	if given {
+		p.addrUnknown = false
+	}
 	return nil
 }
 
@@ -144,6 +147,7 @@ func (p *datPass) instruction(tok token.Token, label string, cond uint8) *token.
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
 	}
+	p.now.instr, p.now.offset, p.now.cog = true, p.o.Image.Len(), p.cog
 	code := uint8(tok.Value)
 	if tok.HasAsm() {
 		code = tok.Asm
@@ -182,7 +186,7 @@ func (p *datPass) dest(w uint32) (uint32, *token.Error) {
 		return w, err
 	}
 	if !operandFits(d) {
-		return w, p.fail(errtext.DestinationTooBig)
+		return w, p.failOperand(errtext.DestinationTooBig)
 	}
 	return isa.SetD(w, d.Value), nil
 }
@@ -198,7 +202,7 @@ func (p *datPass) source(w uint32) (uint32, *token.Error) {
 		return w, err
 	}
 	if !operandFits(s) {
-		return w, p.fail(errtext.SourceTooBig)
+		return w, p.failOperand(errtext.SourceTooBig)
 	}
 	return isa.SetS(w, s.Value), nil
 }

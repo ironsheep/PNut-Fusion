@@ -1,0 +1,13 @@
+PUB main() | x
+  x := 1
+
+DAT
+        org     0
+start   mov     a, #1
+bad1    mov     a, b +
+        add     a, b +
+bad2    sub     a, #
+        jmp     #bad1
+        jmp     #bad2
+a       long    0
+b       long    0

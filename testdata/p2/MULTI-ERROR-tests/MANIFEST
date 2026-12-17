@@ -24,6 +24,24 @@ case case_body
 	step top.spin2:9 blank 9
 	step top.spin2:11 blank 11
 
+# A line of data that fails has a size not known, so the error of a FIT that
+# depends on the address after it is not reported: the reference reports it once
+# the line is repaired.
+case dat_address_suppressed
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:6 replace 6 "1 2" "1"
+	stop top.spin2:8 dat-address "Cog address exceeds FIT limit"
+
+# Three instruction lines of one DAT block fail; each is a long that keeps its
+# label, and the lines after it are assembled.
+case dat_syntax_lines
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:7 replace 7 "b +" "b"
+	step top.spin2:8 replace 8 "b +" "b"
+	step top.spin2:9 replace 9 "#" "#1"
+
 # DEBUG statements are compiled only under -d, and a failed one is blanked like
 # any statement.
 case debug_with_d

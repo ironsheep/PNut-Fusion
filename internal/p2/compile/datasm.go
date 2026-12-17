@@ -317,6 +317,10 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 		return errtext.ExpectedAsmInstruction
 	}
 	a := &asmLine{o: o, d: d, img: isa.New(cond, info), effects: uint32(info.CZ), launch: info == symbols.AcCoginit.Info()}
+	if info.Operand == spin2.OperandDebug {
+		// DEBUG takes none, one or two longs, by the build and its condition.
+		d.line.instr = false
+	}
 	if err := a.operands(info.Operand); err != nil {
 		return err
 	}

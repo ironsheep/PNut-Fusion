@@ -92,6 +92,13 @@ type datAssembler struct {
 
 	// orghSymbol is set when an operand used a hub label, which LOC reads.
 	orghSymbol bool
+
+	// line is what the line being assembled has done.
+	line datLineState
+	// addrUnknown is set once a line of a size not known has failed: the
+	// location counter is then not where the source puts it, until an ORG or
+	// ORGH gives it an address.
+	addrUnknown bool
 }
 
 // newDatPass starts pass 0 or 1 of the assembler over the object's DAT

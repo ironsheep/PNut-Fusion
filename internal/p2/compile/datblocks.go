@@ -16,6 +16,7 @@ import (
 // writes the final bytes over the first's.
 func (o *object) compileDat() error {
 	at := datStart{imageOffset: o.image.offset(), asmLocal: o.asmLocal}
+	o.datFailed, o.unreliable = nil, nil
 	for pass := range 2 {
 		d := o.datPass(pass, at)
 		o.image.setOffset(at.imageOffset)
@@ -74,11 +75,127 @@ func (o *object) datBlocks(d *datAssembler) error {
 
 // datLineOrSkip assembles one line, or reads past it when it is in a region
 // the used set removes. It reports that the lines of the block are done.
+//
+// A compile that goes on past its errors passes a line that fails over, and
+// assembles the next.
 func (o *object) datLineOrSkip(d *datAssembler) (bool, error) {
 	if skipped, err := o.skipsLine(d); err != nil || skipped {
 		return false, err
 	}
-	return o.datLine(d)
+	if o.s.errs == nil || d.inline {
+		return o.datLine(d)
+	}
+	start := o.cur.mark()
+	o.addrUsed = false
+	d.line = datLineState{}
+	done, err := o.datLine(d)
+	if err != nil {
+		return false, o.passDatLine(d, start, err)
+	}
+	return done, nil
+}
+
+// datLineState is what the DAT line being assembled has done, which passing it
+// over when it fails reads.
+type datLineState struct {
+	// entered is set once the line has defined its label.
+	entered bool
+	// ditto is set for a DITTO line.
+	ditto bool
+	// instr is set for a line known to be an instruction of one long, which
+	// starts at offset of the image and at loc of the location counter, past
+	// the padding that aligns it and the label it defines.
+	instr  bool
+	offset int
+	loc    location
+}
+
+// locationErrors are the errors that depend on where the assembler is, which
+// is not known once a line of unknown size has failed. valueErrors are the
+// errors that depend on the value of a label, or of $, read in an operand.
+var (
+	locationErrors = [...]errtext.Error{
+		errtext.HubFit, errtext.CogFit, errtext.OrgfBehind, errtext.CogLimitRes, errtext.CogLimitOrgf,
+		errtext.CogLimitFile, errtext.CogLimitData, errtext.CogSymbolAligned, errtext.HubLimitFile,
+		errtext.HubLimitData, errtext.HubDecrease, errtext.RelativeAlignedLng, errtext.RelativeAligned,
+		errtext.RelativeRange,
+	}
+	valueErrors = [...]errtext.Error{
+		errtext.AddressTooBigLoc, errtext.AddressTooBigBr, errtext.RegisterTooBig, errtext.ConstantTooBig,
+		errtext.ConstantTooBigPtr, errtext.RegisterRange,
+	}
+)
+
+// dependsOnAddress reports whether err is an error that an address not known
+// takes away: one of the location, when the location is unknown or the
+// statement read a value of an address not known, or one of a value, when it did.
+func dependsOnAddress(err error, unknown, used bool) bool {
+	msg := err.Error()
+	for _, e := range locationErrors {
+		if msg == string(e) {
+			return unknown || used
+		}
+	}
+	for _, e := range valueErrors {
+		if msg == string(e) {
+			return used
+		}
+	}
+	return false
+}
+
+// passDatLine reports err, the error of the DAT line that began at the token
+// start, to the compile's errors, and returns the error the compile ends with,
+// if it ends there. When it goes on, the line is passed over: the assembler
+// goes on with the line after the one the failed item began on, wherever the
+// error was found.
+//
+// The line keeps its label. An instruction takes one long, as a placeholder
+// instruction does; a line of any other kind takes a size not known, and the
+// errors that depend on an address are not reported from there until an ORG or
+// ORGH gives one. An error of a line the first pass failed is not reported
+// again by the second.
+//
+// A DITTO line, a line in a DITTO block and an error at the end of the text end
+// the compile.
+func (o *object) passDatLine(d *datAssembler, start int, err error) error {
+	c := o.cur
+	err = c.at(err)
+	if c.toks[start].Type == spin2.TypeEndFile || d.inDitto || d.line.ditto {
+		return o.s.errs.Stop(err)
+	}
+	if d.pass == 0 {
+		if o.datFailed == nil {
+			o.datFailed = make(map[int]struct{})
+		}
+		o.datFailed[start] = struct{}{}
+	}
+	_, again := o.datFailed[start]
+	if (d.pass != 1 || !again) && !dependsOnAddress(err, d.addrUnknown, o.addrUsed) {
+		if end := o.s.errs.Add(err); end != nil {
+			return end
+		}
+	}
+	if d.line.instr {
+		o.image.setOffset(d.line.offset)
+		*d.loc = d.line.loc
+		for range 4 {
+			o.image.put(0)
+		}
+		_ = d.advance(4)
+	}
+	if d.label != "" && !d.line.entered {
+		_ = o.enterDatSymbol(d)
+	}
+	if !d.line.instr {
+		d.addrUnknown = true
+	}
+	resume := lineEnd(c.toks, start)
+	if c.toks[resume].Type == spin2.TypeEnd {
+		resume++
+	}
+	c.reset(resume)
+	return nil
 }
 
 // isDatStorage reports whether a DAT line starts with a name an earlier
@@ -181,6 +298,7 @@ func (o *object) datStatement(d *datAssembler) (done bool, err error) {
 		if err := o.enterDatSymbol(d); err != nil {
 			return false, err
 		}
+		d.line.instr, d.line.offset, d.line.loc = true, o.image.offset(), *d.loc
 		if err := o.assembleInstruction(d); err != nil {
 			return false, err
 		}
@@ -279,6 +397,12 @@ func (o *object) recordSymbol(d *datAssembler, name string, sym symbol) {
 	}
 	o.main.Add(name, symbols.Own, sym)
 	o.rec.datLabel(name)
+	if d.addrUnknown {
+		if o.unreliable == nil {
+			o.unreliable = make(map[string]struct{})
+		}
+		o.unreliable[name] = struct{}{}
+	}
 }
 
 // enterDatSymbol defines the label the line starts with, if it has one, as
@@ -309,6 +433,7 @@ func (o *object) enterDatSymbol(d *datAssembler) error {
 		v = uint32(o.image.offset()) | d.loc.cogOrg<<18
 	}
 	o.recordSymbol(d, d.label, symbol{Type: typ, Value: v})
+	d.line.entered = true
 	return nil
 }
 
@@ -348,6 +473,7 @@ func (o *object) directive(d *datAssembler) error {
 	switch dir {
 	case spin2.DirDitto:
 		// A DITTO line reads its own end of line.
+		d.line.ditto = true
 		return o.ditto(d)
 	case spin2.DirFit:
 		err = o.fit(d)
@@ -524,6 +650,7 @@ func (o *object) org(d *datAssembler) error {
 	if start > 0x400 {
 		return errtext.CogCeilingOrg
 	}
+	d.addrUnknown = false
 	d.loc.cogOrg = start << 2
 	d.cogOrgLimit = 0x200 << 2
 	if start >= 0x200 {
@@ -579,6 +706,7 @@ func (o *object) orgh(d *datAssembler) error {
 	case addr > objSizeLimit:
 		return errtext.HubCeilingOrgh
 	}
+	d.addrUnknown = false
 	loc.hubOrg = addr
 	d.orghOffset = int(addr) - o.image.offset()
 	if o.cur.accept(spin2.TypeComma) {

@@ -26,6 +26,34 @@ case case_body
 	step top.spin:9 blank 9
 	step top.spin:11 blank 11
 
+# A line of data that fails has a size not known, so the error of a FIT that
+# depends on the address after it is not reported: the reference reports it once
+# the line is repaired.
+case dat_address_suppressed
+	file top.spin
+	run top.spin quiet
+	step top.spin:6 replace 6 "1 2" "1"
+	stop top.spin:8 dat-address "Origin exceeds FIT limit"
+
+# An item that runs on to the next line fails there, and the line it ran on to
+# is assembled: a further error of the block is found after it.
+case dat_run_on
+	file top.spin
+	run top.spin quiet
+	step top.spin:7 replace 6 "5 +" "5"
+	step top.spin:8 replace 8 "a b" "a"
+
+# Three instruction lines of one DAT block fail; each is a long that keeps its
+# label. The second pass does not run after them, so the name it would not find
+# is not reported.
+case dat_syntax_lines
+	file top.spin
+	run top.spin quiet
+	step top.spin:8 replace 8 "a c" "a"
+	step top.spin:9 replace 9 "a c" "a"
+	step top.spin:10 replace 10 "a c" "a"
+	stop top.spin:13 dat-pass2 "Undefined symbol"
+
 # A live #error ends the compile: its message is the list, though the text after
 # it has errors of its own.
 case error_directive_ends
