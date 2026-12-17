@@ -50,7 +50,7 @@ The features of this implementation are:
 
 - A full P2 compiler (equivalent to PNut on Windows) for all platforms, as one executable written in Go
 - A full P1 compiler, which writes the `.binary`, `.eeprom` and `.dat` images. [P1](P1.md) lists the places where it corrects OpenSpin's mistakes, and `-i` writes the P1 preprocessed source
-- Dead-code removal on both chips with one option, `-u`: it leaves out the methods, objects, variables and DAT regions the program never reaches, reports what it left out and how many hub bytes that freed, and never makes the image larger. A `{Spin2_Keep}` comment keeps what only something outside your source uses. Without `-u` the output does not change. [DeadCodeRemoval](DeadCodeRemoval.md) has the rules
+- Dead-code removal on both chips with one option, `-u`: it leaves out the methods, objects, variables and DAT regions the program never reaches, reports what it left out and how many hub bytes that freed, and never makes the image larger. A `{Spin2_Keep}` comment keeps what only something outside your source uses. Without `-u` removal does not run. [DeadCodeRemoval](DeadCodeRemoval.md) has the rules
 - Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against the PNut-TS 1.55.13 regression corpus of 893 golden cases
 - A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). `--openspin` reads the rest of the command line as OpenSpin does
 - A full featured light-weight [preprocessor](Preprocessor.md), and OpenSpin's own dialect on the P1

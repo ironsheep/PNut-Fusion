@@ -12,7 +12,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-`-u` (`--unused`) leaves out of the program what no code reaches: methods, objects, variables and DAT. The one option does it for P1 and for P2, with the same rules and the same report. A library of fifty methods costs you the hub RAM of the ones you call, and the variables of an object you never use are not claimed at run time. Without `-u` not one byte or message changes.
+`-u` (`--unused`) leaves out of the program what no code reaches: methods, objects, variables and DAT. The one option does it for P1 and for P2, with the same rules and the same report. A library of fifty methods costs you the hub RAM of the ones you call, and the variables of an object you never use are not claimed at run time. Without `-u` removal does not run, and not one byte or message comes from it.
 
 ## Table of Contents
 

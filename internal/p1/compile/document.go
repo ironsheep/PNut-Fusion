@@ -42,6 +42,12 @@ func (o *Object) Document() *token.Error {
 		return nil
 	}
 	d := &docPass{f: o.Text, out: listing.NewBuffer(listing.Limit), mode: true}
+	if o.Used != nil {
+		d.dropped = func(name string) bool {
+			drop, _ := o.dropsMethod(symbols.Fold(name))
+			return drop
+		}
+	}
 
 	// The doc comments at the top of the text print as the first elements are
 	// read, up to the first that is not the end of a line.
@@ -101,6 +107,12 @@ type docPass struct {
 	mode, flag bool
 	// last is the token read last, which an error blames.
 	last token.Token
+	// dropped reports whether the program leaves out the method of that name;
+	// nil when no method is left out. While the pass is in a method it leaves
+	// out, from its PUB designator to the next, skipping is set: the method's
+	// interface and doc comments are neither written nor counted.
+	dropped  func(name string) bool
+	skipping bool
 }
 
 // next reads the next token. A doc comment read with it sets flag, and prints
@@ -111,7 +123,10 @@ func (d *docPass) next() token.Token {
 	again := d.at > last
 	d.at++
 	d.last = d.f.Tokens[i]
-	if d.f.HasDoc(i) && !d.quiet && !again {
+	if d.dropped != nil && !again && d.last.Type == symbols.Block && d.last.Value == symbols.BlockPub {
+		d.skipping = i < last && d.dropped(d.nameAt(i+1))
+	}
+	if d.f.HasDoc(i) && !d.quiet && !again && !d.skipping {
 		d.flag = true
 		if d.mode {
 			d.out.PutString(d.f.Doc(i))
@@ -119,6 +134,12 @@ func (d *docPass) next() token.Token {
 	}
 	d.quiet = false
 	return d.last
+}
+
+// nameAt is the text of token i.
+func (d *docPass) nameAt(i int) string {
+	t := d.f.Tokens[i]
+	return string(d.f.Src[t.Start:t.End])
 }
 
 // seek makes token i the next to read. The doc comments read with it are read
@@ -138,7 +159,11 @@ func (d *docPass) fail() *token.Error {
 // and with a blank line before and after.
 func (d *docPass) printAll(start int) *token.Error {
 	d.seek(start, false)
+	d.skipping = false
 	for d.nextPub() {
+		if d.skipping {
+			continue
+		}
 		if d.mode {
 			// An extra CR and the underline.
 			if !d.out.Put('\r') {

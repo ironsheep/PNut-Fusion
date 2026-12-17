@@ -32,7 +32,16 @@ type Facts struct {
 	// begins inside closes on it, as the compiler reads it, and whether it
 	// closes there. With no After, a comment never closes on such a line.
 	After func(line string, in source.BlockComment) (rest string, closes bool)
+	// Removed reports whether the PUB method declared on the line numbered n,
+	// from 1, is left out of the program the compile built. The document names
+	// no such method and states none of its doc comments. With no Removed,
+	// every method is in the program.
+	Removed func(n int) bool
 }
+
+// removed reports whether the method declared on line n, from 1, is left out
+// of the program.
+func (f *Facts) removed(n int) bool { return f.Removed != nil && f.Removed(n) }
 
 func (f *Facts) constant(name string) (int32, bool) {
 	if f.Constant == nil {
@@ -216,7 +225,9 @@ func readOutline(lines []string, facts *Facts) outline {
 		}
 		if sec == pubSection {
 			header = false
-			o.methods = append(o.methods, signature(trimmed))
+			if !facts.removed(i + 1) {
+				o.methods = append(o.methods, signature(trimmed))
+			}
 		}
 		if inCon && documented && sec == noSection && block != nil {
 			pending = block.add(trimmed, pending)
@@ -400,7 +411,9 @@ func writeMethods(p *page, lines []string, facts *Facts) {
 		case sec == priSection:
 			inPub = false
 		case sec == pubSection:
-			inPub = true
+			if inPub = !facts.removed(i + 1); !inPub {
+				continue
+			}
 			sig := signature(trimmed)
 			p.line("")
 			p.line(strings.Repeat("_", units(sig)))

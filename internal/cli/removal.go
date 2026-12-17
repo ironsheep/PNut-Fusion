@@ -49,6 +49,18 @@ func (r *removal) removed() []dce.Item {
 	return items
 }
 
+// removesMethodAt returns a test of whether removal left out the method
+// declared on a given line of file, counted from 1.
+func (r *removal) removesMethodAt(file string) func(line int) bool {
+	gone := make(map[int]bool)
+	for _, it := range r.removed() {
+		if it.Node.Kind == dce.Method && it.At.File == file {
+			gone[it.At.Line] = true
+		}
+	}
+	return func(line int) bool { return gone[line] }
+}
+
 // summary is the lines the report of a build with -u gives on info: the counts
 // of what was left out by kind and the hub bytes freed, or "Nothing removed.";
 // then a line for each pin or marker that kept something only out of caution.

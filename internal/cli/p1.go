@@ -217,6 +217,9 @@ func (s *session) compileP1() int {
 		return res.Layout()
 	}, "Spin1")
 	facts := docgen.Facts{Constant: res.Constant, Lines: res.Top.Activity, Code: token.Code, After: token.AfterComment}
+	if rem != nil {
+		facts.Removed = rem.removesMethodAt(res.Top.Name)
+	}
 	if a.doc, err = s.interfaceDocument(facts); err != nil {
 		s.report.error(err.Error())
 		return 1

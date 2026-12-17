@@ -681,10 +681,14 @@ func (s *session) writeBuild(res *compile.Result) int {
 	}
 	var tree []byte
 	a.mapFile, tree = s.layoutReports(res.Layout, "Spin2_v"+strconv.Itoa(s.document.Version))
-	doc, err := s.interfaceDocument(docgen.Facts{
+	facts := docgen.Facts{
 		Version: res.RequiredVersion(), Constant: res.Constant, StructSize: res.StructSize,
 		Lines: res.Activity(), Code: preproc.Code, After: preproc.AfterComment,
-	})
+	}
+	if s.removal != nil {
+		facts.Removed = s.removal.removesMethodAt(s.document.Spec())
+	}
+	doc, err := s.interfaceDocument(facts)
 	if err != nil {
 		s.report.error(err.Error())
 		return 1

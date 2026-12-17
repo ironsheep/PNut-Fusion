@@ -208,7 +208,7 @@ Type the letter as the table gives it. Under `--openspin` the letters are OpenSp
 
 ### Removing unused code with -u
 
-On either chip, `-u` (`--unused`) leaves out of the program what no code reaches: methods, objects (an `OBJ` line whose object nothing calls, with everything below it), variables and DAT regions. The compiler compiles the whole program once to learn what it uses, then compiles what it uses, and every output (the `.bin`, `.flash`, `.obj`, listing, map, `-t` and `--doc`) describes that second program. Without `-u` not one byte or message changes.
+On either chip, `-u` (`--unused`) leaves out of the program what no code reaches: methods, objects (an `OBJ` line whose object nothing calls, with everything below it), variables and DAT regions. The compiler compiles the whole program once to learn what it uses, then compiles what it uses, and every output (the `.bin`, `.flash`, `.obj`, listing, map, `-t` and `--doc`) describes that second program. Without `-u` removal does not run, and not one byte or message comes from it.
 
 [DeadCodeRemoval](DeadCodeRemoval.md) says what is kept and why, how to write a `VAR` statement for each cog stack so it can go, and how to send us a program that `-u` breaks. This section is the option and its report.
 

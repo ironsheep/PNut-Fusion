@@ -8,7 +8,7 @@ Without `-u` the P2 output is unchanged. It matches PNut-TS 1.55.13, and the run
 
 ### New Features
 
-- `-u` leaves out the methods, objects, variables and DAT regions a program never reaches, on P2 and on P1, and never makes the image larger. Without `-u` no output changes. [DeadCodeRemoval](DeadCodeRemoval.md) says what is kept and why.
+- `-u` leaves out the methods, objects, variables and DAT regions a program never reaches, on P2 and on P1, and never makes the image larger. Without `-u` removal does not run, and no byte or message comes from it. [DeadCodeRemoval](DeadCodeRemoval.md) says what is kept and why.
 - **`-u` report**: what was removed by kind, the hub bytes freed, and a line for each thing kept out of caution. `-v` adds each removal, and `-m` ends the map with a `REMOVED` section. [CommandLine](CommandLine.md#removing-unused-code-with--u) shows each form.
 - `{Spin2_Keep}`, `{Spin2_Keep_Begin}` and `{Spin2_Keep_End}` comments keep a method, variables, a DAT region or a whole object that something outside the source uses. Without `-u` they are comments.
 - `-i` on P1 writes the preprocessed source as `name__pre.spin`, beside the source and beside each object it names, as P2 writes `name__pre.spin2`.
