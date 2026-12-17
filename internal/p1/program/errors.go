@@ -145,6 +145,16 @@ func (e *Error) limit() bool {
 	return errtext.IsLimit(errtext.Error(e.Msg))
 }
 
+// stageError is the error a stage of the object src ended with at: the error
+// the compiler found, or, for one that stands for errors reported already
+// (token.Error.Recorded), errlist.ErrRecorded.
+func stageError(src *loaded, at *token.Error) error {
+	if at.Recorded {
+		return errlist.ErrRecorded
+	}
+	return compileError(src, at)
+}
+
 // compileError is the error at the compiler found in the text of the object
 // src, placed in the file and line the text came from.
 func compileError(src *loaded, at *token.Error) *Error {

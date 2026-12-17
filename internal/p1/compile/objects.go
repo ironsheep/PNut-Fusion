@@ -44,7 +44,7 @@ const (
 // interface (OpenSpin d1991aa PropellerCompiler.cpp:350-462,
 // Utilities.cpp:679-722).
 func (o *Object) CompileCon(pass expr.Pass) *token.Error {
-	defined, err := expr.ConstantsListed(o.Text, o.Symbols, pass, o.listRoom)
+	defined, err := expr.ConstantsListed(o.Text, o.Symbols, pass, o.listRoom, o.absence())
 	if err != nil {
 		return err
 	}
@@ -87,7 +87,7 @@ func (o *Object) DeclareObjects() *token.Error {
 	o.ObjFiles, o.dropped, o.DroppedFiles = o.ObjFiles[:0], nil, nil
 	o.objFileAt = o.objFileAt[:0]
 	o.Names.Objects = nil
-	r := newReader(o.Text, o.Symbols)
+	r := o.newReader()
 	for {
 		found, err := nextBlockOf(r, symbols.BlockObj)
 		if err != nil || !found {
@@ -131,14 +131,17 @@ func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 	count := 1
 	array := r.check(symbols.LeftB)
 	if array {
-		n, err := r.value(expr.Options{MustResolve: true, Integer: true})
+		n, err := r.valueOrUnknown(expr.Options{MustResolve: true, Integer: true})
 		if err != nil {
 			return err
 		}
-		if n.Value < 1 || n.Value > maxInstances {
-			return r.fail(errtext.BadObjectCount)
+		// A count not known is one instance: its range is not judged.
+		if !n.Undefined {
+			if n.Value < 1 || n.Value > maxInstances {
+				return r.fail(errtext.BadObjectCount)
+			}
+			count = int(n.Value)
 		}
-		count = int(n.Value)
 		if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {
 			return err
 		}
@@ -224,6 +227,11 @@ func (o *Object) dropsChild(name, file string) (objfile.Interface, bool, error) 
 func (o *Object) AdoptChildren(files [][]byte) *token.Error {
 	o.children = make([]objfile.File, len(files))
 	for i, data := range files {
+		if o.absentChild(i) {
+			// A child whose file was not found has no interface: every member
+			// is there.
+			continue
+		}
 		f, err := objfile.Parse(data, o.Options.DatOnly)
 		if err != nil {
 			return o.badObject(i)

@@ -132,7 +132,7 @@ func (p *methodPass) nextVariable() (varRef, *token.Error) {
 	}
 	v, ok, err := p.variable(tok)
 	if err == nil && !ok {
-		err = p.fail(errtext.ExpectedVariable)
+		err = p.missing(tok, errtext.ExpectedVariable)
 	}
 	return v, err
 }

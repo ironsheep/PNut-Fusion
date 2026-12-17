@@ -231,10 +231,10 @@ func (p *datPass) call(w uint32) (uint32, *token.Error) {
 	}
 	ret, _ := p.syms.Find(symbols.RetName(target.Name))
 	if p.final {
-		if err := p.callTarget(target.Entry, false); err != nil {
+		if err := p.callTarget(target.Name, target.Entry, false); err != nil {
 			return w, err
 		}
-		if err := p.callTarget(ret, true); err != nil {
+		if err := p.callTarget(symbols.RetName(target.Name), ret, true); err != nil {
 			return w, err
 		}
 		p.o.Record.callTargets(target, ret)
@@ -243,9 +243,10 @@ func (p *datPass) call(w uint32) (uint32, *token.Error) {
 }
 
 // callTarget checks the label e a CALL names, or its return label when ret
-// is set. An error blames the name the CALL was written with (OpenSpin
-// d1991aa CompileDatBlocks.cpp:382-423).
-func (p *datPass) callTarget(e symbols.Entry, ret bool) *token.Error {
+// is set, whose name is name. An error blames the name the CALL was written
+// with (OpenSpin d1991aa CompileDatBlocks.cpp:382-423). A label that is not
+// defined is reported once, and is then unknown and silent.
+func (p *datPass) callTarget(name string, e symbols.Entry, ret bool) *token.Error {
 	pick := func(label, retLabel errtext.Error) *token.Error {
 		if ret {
 			return p.fail(retLabel)
@@ -254,6 +255,9 @@ func (p *datPass) callTarget(e symbols.Entry, ret bool) *token.Error {
 	}
 	switch {
 	case e.Type == symbols.Undefined:
+		if p.o.seenGone(name) {
+			return p.unknown()
+		}
 		return pick(errtext.UndefinedSymbol, errtext.UndefinedRet)
 	case !isDatSymbol(e.Type):
 		return p.fail(errtext.ExpectedDatSymbol)

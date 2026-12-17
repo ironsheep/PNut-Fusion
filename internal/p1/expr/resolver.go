@@ -75,6 +75,28 @@ type Options struct {
 	// is clear when the term is the label's address in the cog. It changes
 	// nothing the expression resolves to.
 	Label func(tok token.Token, hub bool)
+	// Absent, when set, is told of each name an expression that must resolve
+	// uses and the object does not have, and of each constant it asks of a
+	// child that does not have it. The expression then goes on with the term
+	// unknown, as an undefined name of an expression that need not resolve is,
+	// when Absent says to; Result.Undefined says one was seen.
+	Absent Absences
+}
+
+// Absences is what a compile that goes on past errors does with what an
+// expression uses and the object does not have. Each method is given the error
+// the use is, and returns true when the compile goes on, with the term unknown:
+// the cause is reported, or was reported before. It returns false when the
+// compile ends at the error.
+type Absences interface {
+	// Name is told of a use of name, which no table has.
+	Name(name string, err *token.Error) bool
+	// Member is told of a use of the constant name of the child whose file
+	// number is file, which the child does not have.
+	Member(file int, name string, err *token.Error) bool
+	// NoValue is told of a constant a CON pass defines no value for, because
+	// its expression has none; a use of it is unknown.
+	NoValue(name string)
 }
 
 // Operand is what a DAT operand knows that a constant expression does not.
@@ -124,6 +146,7 @@ type Resolver struct {
 	mustResolve bool
 	operand     *Operand
 	label       func(tok token.Token, hub bool)
+	absent      Absences
 	undefined   bool
 	// skippable is set when the element read last is one the lexer went on past
 	// (token.LexAll), which a step that reads past what it does not look at
@@ -165,6 +188,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	r.mustResolve = o.MustResolve
 	r.operand = o.Operand
 	r.label = o.Label
+	r.absent = o.Absent
 	r.undefined = false
 	r.depth = 0
 	r.pending = r.pending[:0]
@@ -469,9 +493,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 		return true, false
 	}
 	if undefined {
-		if !r.mustResolve {
-			r.term = 0
-		}
+		r.term = 0
 		return true, true
 	}
 
@@ -499,8 +521,16 @@ func (r *Resolver) constant() (constant, ok bool) {
 
 	case symbols.Obj:
 		file := int(r.tok.Value&0xFF00) >> 8
-		if !r.expect(symbols.Pound) || !r.objConstant(file) {
+		if !r.expect(symbols.Pound) {
 			return true, false
+		}
+		unknown, ok := r.objConstant(file)
+		if !ok {
+			return true, false
+		}
+		if unknown {
+			r.undefined, r.term = true, 0
+			return true, true
 		}
 		return r.constant()
 
@@ -523,10 +553,10 @@ func (r *Resolver) constant() (constant, ok bool) {
 			return true, false
 		}
 		if undefined {
-			if !r.mustResolve {
-				r.term = 0
-			}
-			return false, true
+			// An expression that need not resolve reads no term; one that goes
+			// on past a name that is not there reads it as unknown.
+			r.term = 0
+			return r.mustResolve, true
 		}
 		r.err = errtext.ExpectedDatSymbol
 		return true, false
@@ -610,10 +640,13 @@ func (r *Resolver) local() bool {
 // objConstant reads the name after the "#" of a constant of the object whose
 // file number is file, and makes the element the constant. A constant of an
 // object is stored under its name followed by the file number.
-func (r *Resolver) objConstant(file int) bool {
+//
+// A name the object does not have is an error, unless an expression that goes
+// on past it (Options.Absent) says its value is unknown: unknown is then set.
+func (r *Resolver) objConstant(file int) (unknown, ok bool) {
 	length, ok := r.symbolName()
 	if !ok {
-		return false
+		return false, false
 	}
 	if length > 0 {
 		if e, found := r.syms.Find(symbols.ObjectName(r.tok.Name, file)); found {
@@ -621,16 +654,21 @@ func (r *Resolver) objConstant(file int) bool {
 			case symbols.ObjCon:
 				e.Type = symbols.Con
 				r.tok.Entry = e
-				return true
+				return false, true
 			case symbols.ObjConFloat:
 				e.Type = symbols.ConFloat
 				r.tok.Entry = e
-				return true
+				return false, true
 			}
 		}
 	}
+	pending := r.err
 	r.err = errtext.ExpectedConstantName
-	return false
+	if length > 0 && r.mustResolve && r.absent != nil && r.absent.Member(file, r.tok.Name, r.fail()) {
+		r.err = pending
+		return true, true
+	}
+	return false, false
 }
 
 // symbolName reads the next element, and returns the length of its name: 0 when
@@ -659,7 +697,7 @@ func (r *Resolver) checkUndefined() (undefined, ok bool) {
 		return false, true
 	}
 	r.undefined = true
-	name := r.at
+	name, at := r.tok.Name, r.at
 	if r.peekPound() {
 		length, ok := r.symbolName()
 		if !ok {
@@ -670,9 +708,14 @@ func (r *Resolver) checkUndefined() (undefined, ok bool) {
 			return true, false
 		}
 	}
-	r.at = name
+	r.at = at
 	if r.mustResolve {
+		pending := r.err
 		r.err = errtext.UndefinedSymbol
+		if r.absent != nil && r.absent.Name(name, r.fail()) {
+			r.err = pending
+			return true, true
+		}
 		return true, false
 	}
 	return true, true

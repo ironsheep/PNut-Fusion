@@ -189,7 +189,7 @@ func (p *methodPass) term(tok token.Token) *token.Error {
 		return err
 	}
 	if !ok {
-		return p.fail(errtext.ExpectedExpressionTerm)
+		return p.missing(tok, errtext.ExpectedExpressionTerm)
 	}
 	post, err := p.next()
 	if err != nil {
@@ -283,6 +283,17 @@ func (p *methodPass) objCall(anchor byte, obj token.Token) *token.Error {
 	if err != nil {
 		return err
 	}
+	if p.o.absentChild(objFile(obj)) {
+		// A method of a child that is not there takes the parameters it is
+		// given, and its call has no bytecode to write.
+		if err := p.anyParameters(); err != nil {
+			return err
+		}
+		if at != noIndex {
+			return p.outOfSequence(at, p.expression)
+		}
+		return nil
+	}
 	if err := p.parameters(int(pub.Value&0xFF00) >> 8); err != nil {
 		return err
 	}
@@ -312,8 +323,9 @@ func (p *methodPass) objSymbol(obj token.Token, pub bool) (symbols.Entry, *token
 	if err != nil {
 		return symbols.Entry{}, err
 	}
+	name := ""
 	if isName(tok) {
-		name := symbols.Fold(tok.Name)
+		name = symbols.Fold(tok.Name)
 		if e, ok := p.syms.Find(symbols.ObjectName(name, objFile(obj))); ok {
 			e.Name = name
 			switch {
@@ -328,10 +340,36 @@ func (p *methodPass) objSymbol(obj token.Token, pub bool) (symbols.Entry, *token
 			}
 		}
 	}
+	msg := errtext.ExpectedConstantName
 	if pub {
-		return symbols.Entry{}, p.fail(errtext.ExpectedSubroutineName)
+		msg = errtext.ExpectedSubroutineName
 	}
-	return symbols.Entry{}, p.fail(errtext.ExpectedConstantName)
+	if name != "" && p.o.seenMember(objFile(obj), name) {
+		if p.o.absentChild(objFile(obj)) {
+			// Every member of a child that is not there is there: a method, or a
+			// constant of no known value.
+			return symbols.Entry{Name: name, Type: symbols.Con}, nil
+		}
+		return symbols.Entry{}, p.unknown()
+	}
+	return symbols.Entry{}, p.fail(msg)
+}
+
+// anyParameters compiles the parameters a call of a method of a child that is
+// not there is written with, as many as it gives, in parentheses or none.
+func (p *methodPass) anyParameters() *token.Error {
+	if !p.check(symbols.Left) || p.check(symbols.Right) {
+		return nil
+	}
+	for {
+		if err := p.expression(); err != nil {
+			return err
+		}
+		more, err := commaOrRight(p.reader)
+		if err != nil || !more {
+			return err
+		}
+	}
 }
 
 // cogNew compiles COGNEW, whose value is value: of a Spin method,

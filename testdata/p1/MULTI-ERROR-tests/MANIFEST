@@ -26,6 +26,18 @@ case case_body
 	step top.spin:9 blank 9
 	step top.spin:11 blank 11
 
+# A member the child lacks is reported once for the child and the member: the
+# constant of a CON line comes before the methods that follow, and the uses of a
+# method come in source order.
+case child_lacking_members
+	file kid.spin
+	file top.spin
+	run top.spin quiet
+	step top.spin:5 replace-all X1 1
+	step top.spin:6 replace 6 "k#NOSUCH1" "1"
+	step top.spin:9 replace 9 "k.nosuch2(x)" "1"
+	step top.spin:10 replace 10 "k.nosuch3" "1"
+
 # A line of data that fails has a size not known, so the error of a FIT that
 # depends on the address after it is not reported: the reference reports it once
 # the line is repaired.
@@ -61,6 +73,15 @@ case error_directive_ends
 	run top.spin quiet
 	stop top.spin:2 barrier "#error:  stop here"
 
+# A size in a method's header is read in the first pass, so a constant defined
+# after the line that uses it is not yet there and is reported before the errors
+# of the second reading of the CON lines.
+case forward_local_size
+	file top.spin
+	run top.spin quiet
+	step top.spin:6 replace 6 "LATE" "3"
+	step top.spin:4 replace-all NOTDEF 1
+
 # The lexical errors of the whole text come first, in the order of the text, and
 # the error of the CON line, which is not lexical, after them.
 case lexical_before_con
@@ -88,6 +109,35 @@ case limit_cut_off
 	step top.spin:4 blank 4
 	step top.spin:5 blank 5
 	step top.spin:7 blank 7
+
+# A name that is not defined is reported at its first use and then is unknown
+# and silent: the constants that hold it, and the method that uses them, give no
+# error of their own.
+case missing_con_names
+	file top.spin
+	run top.spin quiet
+	step top.spin:2 replace-all X1 1
+	step top.spin:3 replace-all X2 1
+	step top.spin:8 replace-all nosuch 1
+
+# A divisor that is not defined is unknown, not zero: no division error is
+# reported for it.
+case missing_name_in_divisor
+	file top.spin
+	run top.spin quiet
+	step top.spin:2 replace-all X1 2
+	step top.spin:3 replace-all X2 3
+	step top.spin:7 replace-all X3 2
+	step top.spin:8 blank 8
+
+# An array size that is not defined is unknown, not zero: no size error is
+# reported for it, and the uses of the array are silent.
+case missing_var_sizes
+	file top.spin
+	run top.spin quiet
+	step top.spin:5 replace-all X1 4
+	step top.spin:6 replace-all X2 3
+	step top.spin:11 blank 11
 
 # The child's errors are reported first, as the child is compiled first, then
 # the parent's.
@@ -125,6 +175,19 @@ case statements_in_one_method
 	step top.spin:5 blank 5
 	step top.spin:7 blank 7
 	step top.spin:9 blank 9
+
+# Two OBJ lines name files that are not there: each is reported once, when the
+# walk reaches the file, blamed on the file as the reference blames it, after the
+# error of an instance count read with the first pass. A missing object takes
+# every member as a term, a statement and a parameter, and the error of the
+# method after them is still reported.
+case two_missing_objects
+	file top.spin
+	run top.spin quiet
+	step top.spin:3 replace-all X9 2
+	step gone1.spin file gone1.spin
+	step gone2.spin file gone2.spin
+	step top.spin:9 replace-all nosuch 1
 
 # The preprocessor warnings of the parent and of its child are reported as
 # without the option, once each, beside the errors of the two.

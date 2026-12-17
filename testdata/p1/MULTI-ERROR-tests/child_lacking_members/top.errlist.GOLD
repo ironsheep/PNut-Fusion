@@ -1,0 +1,4 @@
+top.spin:5:error:Undefined symbol
+top.spin:6:error:Expected a constant name
+top.spin:9:error:Expected a subroutine name
+top.spin:10:error:Expected a subroutine name

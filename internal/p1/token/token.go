@@ -68,6 +68,10 @@ type Error struct {
 	// Lexical is set for an error the lexer found, which LexAll keeps in the
 	// File's Errs. The compiler's own errors are not.
 	Lexical bool
+	// Recorded is set for an error that stands for a cause the compile has
+	// reported already: a statement or line that cannot go on past a value it
+	// does not know ends with it, and it adds nothing to what is reported.
+	Recorded bool
 }
 
 func (e *Error) Error() string { return string(e.Msg) }

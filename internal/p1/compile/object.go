@@ -92,6 +92,11 @@ type Object struct {
 	// passed over as if its lines were blank, when Report returns true. When it
 	// returns false, or is nil, the error ends the compile and is returned as
 	// it is.
+	//
+	// A compile with a Report also goes on past a name the object does not
+	// have, which it reports once: the expression that holds it is unknown, takes
+	// part in no check, and a later use of the name is silent. A child file not
+	// found is told by MarkAbsent.
 	Report func(err *token.Error) bool
 
 	// Vars is the size of the object's variables, which DeclareVars lays out.
@@ -160,4 +165,7 @@ type Object struct {
 	children []objfile.File
 	// regions numbers the DAT regions the compile of a used set applies.
 	regions regionCursor
+	// gone is what the object's source uses that is not there, each cause
+	// reported once.
+	gone absences
 }

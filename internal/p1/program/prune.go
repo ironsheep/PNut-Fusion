@@ -233,7 +233,9 @@ func (pr *pruning) adopt(u *unit, children []*Object) ([]*Object, error) {
 	if !pr.emit {
 		in := make(map[string]objfile.Interface, len(children))
 		for i, c := range children {
-			in[u.names[i]] = c.File.Interface
+			if c != nil {
+				in[u.names[i]] = c.File.Interface
+			}
 		}
 		pr.interfaces[u.order] = in
 		return children, nil
@@ -267,7 +269,13 @@ func (t *target) loadPruned(d decl) (*loaded, error) {
 		pr.pending = &pendingMark{mark: m, at: at}
 	}
 	t.reached(d)
-	return t.load(d.file(), source.Object)
+	l, err := t.load(d.file(), source.Object)
+	if err != nil && t.errs != nil {
+		// A child not found has no unit to take the mark.
+		pr.pending = nil
+		return t.absent(d, err)
+	}
+	return l, err
 }
 
 // replayDropped replays the subtree of the child at, which d names, which the
@@ -321,7 +329,8 @@ func (t *target) keyOf(name string) (dce.Key, error) {
 }
 
 // droppedUnit stands in for a child the emit compile of a Program does not
-// compile: it has no children and links nothing.
+// compile, and for a child whose file was not found: it has no children and
+// links nothing.
 type droppedUnit struct{}
 
 func (droppedUnit) Children() []decl { return nil }

@@ -1,0 +1,4 @@
+top.spin:3:error:Undefined symbol
+gone1.spin:error:Can not find/open file.
+gone2.spin:error:Can not find/open file.
+top.spin:9:error:Expected an expression term

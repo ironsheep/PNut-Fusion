@@ -38,7 +38,7 @@ func (v Vars) offset(size, at int32) int32 {
 // PropellerCompiler.cpp:1053-1183). A variable's value is that offset; the
 // method compiler adds the sizes of the larger parts before it.
 func (o *Object) DeclareVars() *token.Error {
-	r := newReader(o.Text, o.Symbols)
+	r := o.newReader()
 	o.Vars = Vars{}
 	o.Names.Vars = nil
 	for {
@@ -105,11 +105,14 @@ func (o *Object) varLine(r *reader, size int32) *token.Error {
 		}
 		count := int32(1)
 		if r.check(symbols.LeftB) {
-			n, err := r.value(expr.Options{MustResolve: true, Integer: true})
+			n, err := r.valueOrUnknown(expr.Options{MustResolve: true, Integer: true})
 			if err != nil {
 				return err
 			}
-			if count = n.Value; count < 0 || count > varLimit {
+			// A count not known takes no room, and is not judged: the variables
+			// after it are where the source puts them or sooner, and the limits
+			// on the space are not reported once an error is held.
+			if count = n.Value; !n.Undefined && (count < 0 || count > varLimit) {
 				return r.fail(errtext.TooMuchVariableSpace)
 			}
 			if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {

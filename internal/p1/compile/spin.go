@@ -216,7 +216,7 @@ func (p *methodPass) markStatement() statementStart {
 // line of the block it opens (constructEnd), so nothing inside a block whose
 // header failed is compiled.
 func (p *methodPass) passOver(at statementStart, tok token.Token, err *token.Error) *token.Error {
-	if p.o.Report == nil || !p.o.Report(err) {
+	if !p.o.report(err) {
 		return err
 	}
 	toks := p.f.Tokens
@@ -330,7 +330,7 @@ func (p *methodPass) statement(tok token.Token) *token.Error {
 		return err
 	}
 	if !ok {
-		return p.fail(errtext.ExpectedInstructionOrVariable)
+		return p.missing(tok, errtext.ExpectedInstructionOrVariable)
 	}
 	post, err := p.next()
 	if err != nil {

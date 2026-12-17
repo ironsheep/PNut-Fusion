@@ -72,6 +72,9 @@ type loaded struct {
 	// dropped is set for a child the emit compile of a Program does not
 	// compile, whose subtree it has replayed in its place: name alone is set.
 	dropped bool
+	// absent is set for a child whose file was not found, in a compile that
+	// goes on past errors: name alone is set.
+	absent bool
 	// files are the names of the files the text was read from, the file
 	// itself first, then its #includes as the preprocess read them, and
 	// origins where each line of the text came from: origins[n-1] is line
@@ -189,7 +192,27 @@ func (t *target) Load(d decl) (*loaded, error) {
 		return t.loadPruned(d)
 	}
 	t.reached(d)
-	return t.load(d.file(), source.Object)
+	l, err := t.load(d.file(), source.Object)
+	if err != nil && t.errs != nil {
+		return t.absent(d, err)
+	}
+	return l, err
+}
+
+// absent is Load's answer to the error err of loading the child file d names,
+// for a compile that reports each error it can go on from. A file that cannot
+// be found or opened is reported, once, as the walk reaches it, and the child
+// is left to its parent as a child with no program, every member of which is
+// there. Any other error ends the object as it did.
+func (t *target) absent(d decl, err error) (*loaded, error) {
+	e, ok := errors.AsType[*Error](err)
+	if !ok || e.Msg != msgCannotOpen || e.Encoding {
+		return nil, err
+	}
+	if end := t.errs.Add(err); end != nil {
+		return nil, end
+	}
+	return &loaded{name: d.file(), absent: true}, nil
 }
 
 // reached tells Config.Reached of the child file d names.
@@ -372,7 +395,7 @@ func (t *target) TooDeep(d decl) error {
 // Begin checks that the object is not one it is declared under, and runs its
 // first pass.
 func (t *target) Begin(src *loaded, _ decl, depth int) (objtree.Unit[decl, *Object], error) {
-	if src.dropped {
+	if src.dropped || src.absent {
 		return droppedUnit{}, nil
 	}
 	t.begun = append(t.begun[:depth], src)
@@ -514,7 +537,7 @@ func (u *unit) begin(src *loaded) error {
 	_ = o.Image.ReserveFirstLong()
 	u.src, u.o = src, o
 	if err := u.firstPass(); err != nil {
-		return compileError(src, err)
+		return stageError(src, err)
 	}
 	return nil
 }
@@ -567,6 +590,9 @@ func (u *unit) Children() []decl {
 // touched, and the defines the children made are undone by the state the
 // first load ended in. The children's files must then fit the buffer OpenSpin
 // links them from.
+//
+// A child whose file was not found is nil among the children: the walk went
+// on past it, and the second pass takes every member of it as there.
 func (u *unit) Adopt(children []*Object) error {
 	if len(children) == 0 {
 		return nil
@@ -593,6 +619,9 @@ func (u *unit) Adopt(children []*Object) error {
 	}
 	total := 0
 	for _, c := range children {
+		if c == nil {
+			continue
+		}
 		if total += len(c.Bytes); total > dataLimit {
 			return &Error{File: u.src.name, Msg: msgObjFilesBig}
 		}
@@ -616,18 +645,22 @@ func (u *unit) Finish() (*Object, int, error) {
 	}
 	o.ChildLines = make([][]linetable.Record, len(u.children))
 	for i, c := range u.children {
-		o.ChildLines[i] = c.Lines
+		if c != nil {
+			o.ChildLines[i] = c.Lines
+		}
 	}
 	if t.keys != nil {
 		keys := make([]dce.Key, len(u.children))
 		interfaces := make([]objfile.Interface, len(u.children))
 		for i, c := range u.children {
-			keys[i], interfaces[i] = t.keys[c], c.File.Interface
+			if c != nil {
+				keys[i], interfaces[i] = t.keys[c], c.File.Interface
+			}
 		}
 		o.Record.Children(keys, interfaces)
 	}
 	if err := u.secondPass(u.childFiles()); err != nil {
-		return nil, 0, compileError(u.src, err)
+		return nil, 0, err
 	}
 	if !t.cfg.SkipSizeCheck {
 		need := uint32(stackHeader + len(o.File.Program) + o.File.VarSize + int(o.Clock.StackRequirement)<<2)
@@ -713,7 +746,7 @@ func (u *unit) Resume() {
 func (u *unit) childFiles() [][]byte {
 	files := make([][]byte, len(u.o.ObjFiles))
 	for i := range files {
-		if i < len(u.children) {
+		if i < len(u.children) && u.children[i] != nil {
 			files[i] = u.children[i].Bytes
 		}
 	}
@@ -722,24 +755,44 @@ func (u *unit) childFiles() [][]byte {
 
 // secondPass runs the object's stages after its children are compiled, whose
 // files are files.
-func (u *unit) secondPass(files [][]byte) *token.Error {
+//
+// An object with a child whose file was not found is compiled through its
+// methods, which finds the errors of its own source, and goes no further: there
+// is no program of the child to link. It ends with errlist.ErrRecorded, the file
+// not found being reported already.
+func (u *unit) secondPass(files [][]byte) error {
 	o := u.o
-	if err := o.AdoptChildren(files); err != nil {
-		return err
-	}
-	stages := []func() *token.Error{
-		func() *token.Error { return o.CompileCon(expr.SecondPass) },
-		o.DeclareVars, o.CompileDat, o.CompileMethods, o.LinkChildren, o.Distill, o.Final,
-	}
-	if !o.Options.DatOnly {
-		stages = append(stages, o.DetermineClock, o.PrintObject, o.Document)
-	}
-	for _, stage := range stages {
-		if err := stage(); err != nil {
-			return err
+	for i, c := range u.children {
+		if c == nil {
+			o.MarkAbsent(i)
 		}
 	}
-	return nil
+	if err := o.AdoptChildren(files); err != nil {
+		return stageError(u.src, err)
+	}
+	read := []func() *token.Error{
+		func() *token.Error { return o.CompileCon(expr.SecondPass) },
+		o.DeclareVars, o.CompileDat, o.CompileMethods,
+	}
+	link := []func() *token.Error{o.LinkChildren, o.Distill, o.Final}
+	if !o.Options.DatOnly {
+		link = append(link, o.DetermineClock, o.PrintObject, o.Document)
+	}
+	run := func(stages []func() *token.Error) error {
+		for _, stage := range stages {
+			if err := stage(); err != nil {
+				return stageError(u.src, err)
+			}
+		}
+		return nil
+	}
+	if err := run(read); err != nil {
+		return err
+	}
+	if o.HasAbsent() {
+		return errlist.ErrRecorded
+	}
+	return run(link)
 }
 
 // loadDatFiles loads the files the object's FILE lines name, in the order

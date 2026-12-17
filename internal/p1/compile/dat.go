@@ -32,7 +32,7 @@ func (o *Object) CompileDat() *token.Error {
 	o.Names.Labels = nil
 	for _, final := range []bool{false, true} {
 		o.Image.rewind(start)
-		p := &datPass{reader: newReader(o.Text, o.Symbols), o: o, final: final}
+		p := &datPass{reader: o.newReader(), o: o, final: final}
 		if final && o.Record != nil {
 			p.label = o.Record.labelTerm
 		} else if !final && o.Report != nil {
@@ -231,7 +231,7 @@ func (p *datPass) blocks() *token.Error {
 func (p *datPass) passLine(from, lines int, err *token.Error) *token.Error {
 	p.failed = true
 	if !p.addrFail || !p.addrUnknown && !p.touched {
-		if !p.o.Report(err) {
+		if !p.o.report(err) {
 			return err
 		}
 	}

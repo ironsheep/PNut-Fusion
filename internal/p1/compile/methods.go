@@ -62,7 +62,7 @@ func (m *Method) Key() string { return symbols.Fold(m.Name) }
 // taken in their second, and before the object table is entered. The image
 // holds the object's first long.
 func (o *Object) DeclareMethods() *token.Error {
-	r := newReader(o.Text, o.Symbols)
+	r := o.newReader()
 	o.Methods = o.Methods[:0]
 	first := false
 	for _, kind := range []int32{symbols.BlockPub, symbols.BlockPri} {
@@ -198,15 +198,16 @@ func (o *Object) declareMethod(r *reader, pub bool) (Method, *token.Error) {
 			return m, r.fail(errtext.ExpectedUniqueVariableName)
 		}
 		if r.check(symbols.LeftB) {
-			n, err := r.value(expr.Options{MustResolve: true, Integer: true})
+			n, err := r.valueOrUnknown(expr.Options{MustResolve: true, Integer: true})
 			if err != nil {
 				return m, err
 			}
 			// A negative count is refused with the limit's message; OpenSpin
 			// checks the top alone, and gives the locals after it negative
-			// offsets (ledger entry 11).
+			// offsets (ledger entry 11). A count not known takes no room, and is
+			// not judged.
 			size := n.Value << 2
-			if n.Value < 0 || size > localLimit {
+			if !n.Undefined && (n.Value < 0 || size > localLimit) {
 				return m, r.fail(errtext.TooManyLocals)
 			}
 			m.Locals += size
@@ -266,7 +267,7 @@ func (o *Object) CompileMethods() *token.Error {
 	if o.Options.DatOnly {
 		return nil
 	}
-	r := newReader(o.Text, o.Symbols)
+	r := o.newReader()
 	if o.Record != nil {
 		r.label = o.Record.labelTerm
 		defer o.Record.enter("")
@@ -371,7 +372,7 @@ func (o *Object) defineLocals(r *reader, m *Method, sub int) *token.Error {
 		}
 		size := int32(4)
 		if r.check(symbols.LeftB) {
-			n, err := r.value(expr.Options{MustResolve: true, Integer: true})
+			n, err := r.valueOrUnknown(expr.Options{MustResolve: true, Integer: true})
 			if err != nil {
 				return err
 			}

@@ -26,6 +26,9 @@ type reader struct {
 	// label, when set, is told of each DAT label a constant expression reads
 	// (expr.Options.Label).
 	label func(tok token.Token, hub bool)
+	// absent is told of the names and members an expression uses that are not
+	// there; nil when the compile ends at its first error.
+	absent expr.Absences
 }
 
 func newReader(f *token.File, syms *symbols.Table) *reader {
@@ -111,8 +114,26 @@ func (r *reader) commaOrEnd() (bool, *token.Error) {
 // found in its value blames the whole expression. An error left pending is
 // the error the expression starts with (expr.Options.Pending), so the
 // expression fails.
+//
+// In a compile that goes on past errors, an expression that must resolve and
+// uses a name that is not there fails with an error that adds nothing to the
+// errors (token.Error.Recorded): the stage that reads it cannot go on without
+// its value.
 func (r *reader) value(o expr.Options) (expr.Result, *token.Error) {
+	res, err := r.valueOrUnknown(o)
+	if err == nil && o.MustResolve && res.Undefined && r.absent != nil {
+		return res, r.unknown()
+	}
+	return res, err
+}
+
+// valueOrUnknown is value for a stage that can go on without the value of an
+// expression that uses a name that is not there: Result.Undefined says it did.
+func (r *reader) valueOrUnknown(o expr.Options) (expr.Result, *token.Error) {
 	o.Pending, o.Label = r.pending, r.label
+	if o.MustResolve {
+		o.Absent = r.absent
+	}
 	res, err := r.res.Resolve(o)
 	if err != nil {
 		return res, err

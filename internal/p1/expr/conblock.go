@@ -46,7 +46,7 @@ type Constant struct {
 //
 // The error is the first one the pass meets, with the bytes it blames.
 func Constants(f *token.File, syms *symbols.Table, pass Pass) ([]Constant, *token.Error) {
-	return ConstantsListed(f, syms, pass, nil)
+	return ConstantsListed(f, syms, pass, nil, nil)
 }
 
 // ConstantsListed is Constants for an object whose interface lists each
@@ -55,8 +55,13 @@ func Constants(f *token.File, syms *symbols.Table, pass Pass) ([]Constant, *toke
 // and five more. When it says no, the pass fails with "PUB/CON list overflow"
 // (OpenSpin d1991aa Utilities.cpp:650-722), blaming the bytes the pass read
 // last. A nil room has room for every constant.
-func ConstantsListed(f *token.File, syms *symbols.Table, pass Pass, room func(n int) bool) ([]Constant, *token.Error) {
-	c := &conPass{r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass, room: room}
+//
+// With absent set, the second pass goes on past a name no table has, or a
+// constant a child lacks, which absent is told of: the constant whose
+// expression uses it is left with no value (Absences.NoValue), and so is each
+// name of an enumeration after an item with none.
+func ConstantsListed(f *token.File, syms *symbols.Table, pass Pass, room func(n int) bool, absent Absences) ([]Constant, *token.Error) {
+	c := &conPass{r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass, room: room, absent: absent}
 	if !c.blocks() {
 		return nil, c.r.fail()
 	}
@@ -72,6 +77,9 @@ type conPass struct {
 	// room tells whether the object's list has room for a constant's bytes; nil
 	// when the pass keeps no list.
 	room func(n int) bool
+	// absent is told of what the second pass uses that is not there; nil when
+	// the pass ends at its first error.
+	absent Absences
 
 	// The enumeration a block is in: the value its next name takes, and whether
 	// the value is known. It is not when an expression of the enumeration
@@ -117,7 +125,7 @@ func (c *conPass) blocks() bool {
 						return false
 					}
 				case symbols.Pound:
-					res, ok := r.resolve(Options{MustResolve: c.second, Integer: true})
+					res, ok := r.resolve(c.options(true))
 					if !ok {
 						return false
 					}
@@ -208,15 +216,16 @@ func (c *conPass) item() bool {
 	r.next()
 	switch r.tok.Type {
 	case symbols.Equal:
-		res, ok := r.resolve(Options{MustResolve: c.second})
+		res, ok := r.resolve(c.options(false))
 		if !ok {
 			return false
 		}
 		if !res.Undefined {
 			return c.assign(name, at, res.Float, res.Value)
 		}
+		c.noValue(name)
 	case symbols.LeftB:
-		res, ok := r.resolve(Options{MustResolve: c.second, Integer: true})
+		res, ok := r.resolve(c.options(true))
 		if !ok || !r.expect(symbols.RightB) {
 			return false
 		}
@@ -227,6 +236,7 @@ func (c *conPass) item() bool {
 			c.enumValue = res.Value + value
 			return c.assign(name, at, false, value)
 		}
+		c.noValue(name)
 	case symbols.Comma, symbols.End:
 		r.cur.Backup()
 		if c.enumValid {
@@ -234,11 +244,26 @@ func (c *conPass) item() bool {
 			c.enumValue = 1 + value
 			return c.assign(name, at, false, value)
 		}
+		c.noValue(name)
 	default:
 		r.err = errtext.ExpectedConItemEnd
 		return false
 	}
 	return true
+}
+
+// options are the options of an expression of the pass: it must resolve on the
+// second pass, and goes on past what is not there when the pass is told of it.
+func (c *conPass) options(integer bool) Options {
+	return Options{MustResolve: c.second, Integer: integer, Absent: c.absent}
+}
+
+// noValue tells the pass's Absences that the constant name has no value. Before
+// the second pass a later one may find it; on the second none will.
+func (c *conPass) noValue(name string) {
+	if c.second && c.absent != nil {
+		c.absent.NoValue(name)
+	}
 }
 
 // assign defines the constant name, whose name is the bytes at, as value: or,
