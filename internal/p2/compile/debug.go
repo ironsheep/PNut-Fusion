@@ -90,6 +90,7 @@ func (o *object) ciDebug() error {
 	o.debugFirst = true
 	o.record.Clear()
 	o.debugDepth = 0
+	o.debugEnd = 0
 	emit, err := o.debugWillEmit()
 	if err != nil {
 		return err
@@ -833,6 +834,9 @@ func (o *object) debugTickString() (bool, error) {
 	o.debugFirst = true
 	for c.peek() != spin2.TypeEndFile && c.peekToken().Pos.Line-1 < endLine {
 		c.getRaw()
+	}
+	if endLine > tick.Pos.Line-1 {
+		o.debugEnd = c.mark()
 	}
 	return endsWithTick, nil
 }

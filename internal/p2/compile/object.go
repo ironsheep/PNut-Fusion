@@ -123,6 +123,11 @@ type object struct {
 	// taken from.
 	record debugdata.Record
 	source *source.Document
+	// debugEnd is the cursor's mark on the last line a DEBUG statement's
+	// backtick string ran on to, and 0 for a statement whose string, if it
+	// has one, ends on its own line: the statement's tokens end with that
+	// line.
+	debugEnd int
 
 	// rec records what the object's code names, for a compile given an
 	// Analysis; nil otherwise.

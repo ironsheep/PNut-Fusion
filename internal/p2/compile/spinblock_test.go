@@ -3,10 +3,15 @@ package compile
 import (
 	"bytes"
 	"errors"
+	"slices"
+	"strings"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
+	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
 // compileNested compiles nestedBlocks in the session s and returns its
@@ -153,6 +158,180 @@ func TestReplayVerification(t *testing.T) {
 	unchecked.kept = corrupt.kept
 	if got, err := compileNested(t, unchecked); err != nil || bytes.Equal(got, want) {
 		t.Errorf("unverified corrupted replay: % x, %v; want bytes other than % x", got, err, want)
+	}
+}
+
+// A block in which a statement failed and was passed over is not kept, nor
+// is any block around it, so it is compiled again where a block that met no
+// error would be replayed; its error, found again, is reported once.
+func TestABlockThatPassedOverAStatementIsNotKept(t *testing.T) {
+	for _, c := range []struct {
+		src    string
+		errors int
+	}{
+		{nestedBlocks, 0},
+		{"PUB main() | x\n  repeat\n    if x\n      x := nosuch\n    x--\n", 1},
+	} {
+		s := NewSession()
+		s.Configure(Options{Errors: &errlist.Policy{Max: 0}})
+		kept := 0
+		s.kept = func(*memoEntry) { kept++ }
+		_, err := s.Compile(lexV(t, spin2.MaxVersion, c.src))
+		if c.errors == 0 {
+			if err != nil || kept == 0 {
+				t.Errorf("control %q: %v, %d kept; want a block kept", c.src, err, kept)
+			}
+			continue
+		}
+		l, ok := errors.AsType[*errlist.List](err)
+		if !ok || len(l.Errs) != c.errors || kept != 0 {
+			t.Errorf("%q: %v, %d kept; want %d error and none kept", c.src, err, kept, c.errors)
+		}
+	}
+}
+
+// A statement that fails, having written part of its code, is passed over as
+// if its line were blank: the object compiles to the bytes of the program with
+// each failed statement taken out of its line, though each is in a block
+// compiled more than once, and each error is recorded once.
+func TestAFailedStatementCompilesAsABlankLine(t *testing.T) {
+	const src = "VAR\n  long x, y\n\nPUB main()\n  repeat 3\n    if x\n      x := 1 + nosuch1\n    y++\n" +
+		"  repeat y\n    x := y +\n  case x\n    1: y := 2 * nosuch2\n    2: y := 3\n  x := nosuch3 * 2\n  y := x\n"
+	failed := []string{"x := 1 + nosuch1", "x := y +", "y := 2 * nosuch2", "x := nosuch3 * 2"}
+	blank := src
+	for _, s := range failed {
+		blank = strings.Replace(blank, s, "", 1)
+	}
+	want, err := NewSession().Compile(lexV(t, spin2.MaxVersion, blank))
+	if err != nil {
+		t.Fatalf("the program with its failed statements blank: %v", err)
+	}
+
+	s := NewSession()
+	s.errs = errlist.New(&errlist.Policy{})
+	b, _, err := s.compileTree(lexV(t, spin2.MaxVersion, src))
+	if !errors.Is(err, errlist.ErrRecorded) || b == nil {
+		t.Fatalf("compileTree: %v, %v; want the object and ErrRecorded", b, err)
+	}
+	if !bytes.Equal(b.file, want.Object()) {
+		t.Errorf("object\n got: % x\nwant: % x", b.file, want.Object())
+	}
+	if l, ok := errors.AsType[*errlist.List](s.errs.Err(err)); !ok || len(l.Errs) != len(failed) {
+		t.Errorf("errors %v, want %d", s.errs.Err(err), len(failed))
+	}
+}
+
+// blankLines is src with the lines of each span, numbered from 1 and
+// inclusive, left empty, so the lines after them keep their numbers.
+func blankLines(t *testing.T, src string, spans ...[2]int) string {
+	t.Helper()
+	lines := strings.Split(src, "\n")
+	for _, s := range spans {
+		if s[0] < 1 || s[1] < s[0] || s[1] > len(lines) {
+			t.Fatalf("no lines %d to %d in a source of %d", s[0], s[1], len(lines))
+		}
+		for i := s[0] - 1; i < s[1]; i++ {
+			lines[i] = ""
+		}
+	}
+	return strings.Join(lines, "\n")
+}
+
+// debugSession is a session for a DEBUG build of src, whose lines it is given
+// as the top object's text, as a DEBUG statement reads them.
+func debugSession(t *testing.T, src string) (*Session, []token.Token) {
+	t.Helper()
+	d := &source.Document{ID: testFile, Version: spin2.MaxVersion}
+	for i, text := range strings.Split(src, "\n") {
+		d.Lines = append(d.Lines, source.Line{Text: text, Num: i + 1, File: testFile})
+	}
+	toks, err := token.Lex(d)
+	if err != nil {
+		t.Fatalf("Lex: %v", err)
+	}
+	s := NewSession()
+	s.Configure(Options{Debug: true, Source: d})
+	return s, toks
+}
+
+// failedConstructs is a method whose constructs fail, each after compiling
+// part of itself, and the lines of each: a statement of an IF, then the IF's
+// ELSEIF condition; a REPEAT count, with a NEXT and an error in its block; a
+// CASE's second value, with an error in OTHER's block; an inline ORGH block,
+// after which an inline ORG block starts at $; a DEBUG statement that fails
+// once its record is entered; and a DEBUG statement whose string runs on to
+// its next line.
+// After them a DEBUG statement and a NEXT compile.
+const failedConstructs = "PUB main() | x, y\n" + //  1
+	"  if x\n" + //                                  2
+	"    x := nosuch1\n" + //                        3
+	"  elseif nosuch2\n" + //                        4
+	"    y++\n" + //                                 5
+	"  else\n" + //                                  6
+	"    y--\n" + //                                 7
+	"  repeat nosuch3\n" + //                        8
+	"    next\n" + //                                9
+	"    x := nosuch4\n" + //                       10
+	"  case x\n" + //                               11
+	"    1: y := 2\n" + //                          12
+	"    nosuch5: y := 3\n" + //                    13
+	"    other: y := nosuch6\n" + //                14
+	"  orgh\n" + //                                 15
+	"    mov x, #1\n" + //                          16
+	"    add x, #nosuch7\n" + //                    17
+	"  end\n" + //                                  18
+	"  org $ & $FF\n" + //                          19
+	"    nop\n" + //                                20
+	"  end\n" + //                                  21
+	"  debug(udec(x)) 5\n" + //                     22
+	"  debug(`abc\n" + //                           23
+	"  def`(nosuch8))\n" + //                       24
+	"  debug(udec(y))\n" + //                       25
+	"  repeat 2\n" + //                             26
+	"    if y\n" + //                               27
+	"      next\n" //                               28
+
+// A construct that fails is passed over as if its lines were blank: an IF,
+// a REPEAT or a CASE whose header fails with its whole block, an inline block
+// to its END, a DEBUG statement to the last line its string runs on to. The
+// object, and the DEBUG records, are those of the program with those lines
+// blank: the location counter the inline block moved, the DEBUG records the
+// failed statements entered, and the lines they opened are taken back.
+func TestAFailedConstructCompilesAsBlankLines(t *testing.T) {
+	spans := [][2]int{{3, 3}, {2, 7}, {8, 10}, {11, 14}, {15, 18}, {22, 22}, {23, 24}}
+	blank := blankLines(t, failedConstructs, spans...)
+	ws, wtoks := debugSession(t, blank)
+	ws.opts.Lines = true
+	want, _, err := ws.compileTree(wtoks)
+	if err != nil {
+		t.Fatalf("the program with its failed constructs blank: %v", err)
+	}
+
+	s, toks := debugSession(t, failedConstructs)
+	s.opts.Lines = true
+	s.errs = errlist.New(&errlist.Policy{})
+	b, _, err := s.compileTree(toks)
+	if !errors.Is(err, errlist.ErrRecorded) || b == nil {
+		t.Fatalf("compileTree: %v, %v; want the object and ErrRecorded", b, err)
+	}
+	if !bytes.Equal(b.file, want.file) {
+		t.Errorf("object\n got: % x\nwant: % x", b.file, want.file)
+	}
+	if got, want := s.debug.Collapse(), ws.debug.Collapse(); !bytes.Equal(got, want) {
+		t.Errorf("DEBUG records\n got: % x\nwant: % x", got, want)
+	}
+	if len(want.lines) == 0 || !slices.Equal(b.lines, want.lines) {
+		t.Errorf("line records\n got: %v\nwant: %v", b.lines, want.lines)
+	}
+	l, ok := errors.AsType[*errlist.List](s.errs.Err(err))
+	if !ok || len(l.Errs) != len(spans) {
+		t.Fatalf("errors %v, want %d", s.errs.Err(err), len(spans))
+	}
+	for i, e := range l.Errs {
+		p, _ := errors.AsType[*Error](e)
+		if p == nil || p.Pos.Line < spans[i][0] || p.Pos.Line > spans[i][1] {
+			t.Errorf("error %d, %v, is not in lines %d to %d", i+1, e, spans[i][0], spans[i][1])
+		}
 	}
 }
 

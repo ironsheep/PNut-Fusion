@@ -86,6 +86,23 @@ func (m *objImage) endLine() {
 	}
 }
 
+// openLines is the number of lines open in the line table, 0 when the image
+// keeps none.
+func (m *objImage) openLines() int {
+	if m.lines == nil {
+		return 0
+	}
+	return m.lines.Depth()
+}
+
+// unwindLines forgets the lines opened after the first n, whose bytes the
+// compile has taken back and which it will not end.
+func (m *objImage) unwindLines(n int) {
+	if m.lines != nil {
+		m.lines.Unwind(n)
+	}
+}
+
 // linesSince is what the line table recorded from offset at on, empty when
 // the image keeps no table.
 func (m *objImage) linesSince(at int) linetable.Span {

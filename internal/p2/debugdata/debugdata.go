@@ -128,6 +128,24 @@ func (t *Table) Record(n int) []byte {
 	return slices.Clone(t.img[t.word(n<<1):end])
 }
 
+// Truncate takes the table back to the length it had, length, before the
+// records after it were entered: they are dropped, and the table is as if
+// they had never been entered. A length the table has not passed changes
+// nothing.
+func (t *Table) Truncate(length int) {
+	if length >= t.end {
+		return
+	}
+	for n := 1; n <= MaxRecords && t.word(n<<1) != 0; n++ {
+		if t.word(n<<1) >= length {
+			t.setWord(n<<1, 0)
+		}
+	}
+	clear(t.img[length:t.end])
+	t.end = length
+	t.setWord(0, length)
+}
+
 // Snapshot is a copy of a table, to put it back as it was.
 type Snapshot struct{ t Table }
 

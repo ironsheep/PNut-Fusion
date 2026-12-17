@@ -58,6 +58,30 @@ func TestTruncate(t *testing.T) {
 	}
 }
 
+// Lines left open past bytes taken back are forgotten: the line open around
+// them ends as if they had never begun.
+func TestUnwind(t *testing.T) {
+	var tab Table
+	tab.Begin(1, 1, 0)
+	tab.End(2, NoCog)
+	tab.Begin(1, 2, 2) // the statement whose bytes are taken back
+	depth := tab.Depth()
+	tab.Begin(1, 3, 4)
+	tab.Begin(1, 4, 6)
+	if tab.Depth() != depth+2 {
+		t.Fatalf("depth %d, want %d", tab.Depth(), depth+2)
+	}
+	tab.Truncate(2)
+	tab.Unwind(depth)
+	tab.Unwind(depth + 1) // deeper than open: nothing
+	tab.End(2, NoCog)
+	tab.Begin(1, 5, 2)
+	tab.End(3, NoCog)
+	if want := []Record{src(1, 0, 2), src(5, 2, 1)}; !slices.Equal(tab.Records(), want) || tab.Depth() != 0 {
+		t.Errorf("records\n%v\nwant\n%v, depth %d", tab.Records(), want, tab.Depth())
+	}
+}
+
 // A span taken from an offset replays at another, with the open line's run
 // where it was relative to the span.
 func TestSinceReplay(t *testing.T) {

@@ -51,6 +51,40 @@ func TestRecordsReplayedInOrderMakeTheSameTable(t *testing.T) {
 	}
 }
 
+// A table truncated to a length it had is the table that never had the
+// records entered after it, byte for byte: a record entered next gets the
+// number and the place the first of them had, and a record whose first bytes
+// are a kept record and then the bytes of a dropped one is not that record.
+func TestTruncateDropsTheRecordsAfterALength(t *testing.T) {
+	tab, want := New(), New()
+	for _, tb := range []*Table{tab, want} {
+		mustInject(t, tb, 1, 1, 0)
+		mustInject(t, tb, 2, 2, 0)
+	}
+	length := tab.Len()
+	mustInject(t, tab, 3, 3, 0, 7)
+	mustInject(t, tab, 4, 4, 0)
+	mustInject(t, tab, 1, 1, 0) // a record it has, which adds nothing
+	tab.Truncate(length)
+	if *tab != *want {
+		t.Fatalf("truncated: %d records, length %d; want %d, %d", tab.Count(), tab.Len(), want.Count(), want.Len())
+	}
+	for _, tb := range []*Table{tab, want} {
+		if n := mustInject(t, tb, 2, 2, 0, 3); n != 3 {
+			t.Errorf("the next record is %d, want 3", n)
+		}
+	}
+	if *tab != *want {
+		t.Error("the tables differ after the same record is entered in each")
+	}
+	before := *tab
+	tab.Truncate(tab.Len())
+	tab.Truncate(tab.Len() + 5)
+	if *tab != before {
+		t.Error("a truncation to the table's length, or past it, changed it")
+	}
+}
+
 func TestRestorePutsTheTableBack(t *testing.T) {
 	tab := New()
 	mustInject(t, tab, 1, 1, 0)

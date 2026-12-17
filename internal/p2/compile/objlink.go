@@ -6,6 +6,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
@@ -59,11 +60,17 @@ type built struct {
 // from the images of all of them: PNut's total of the duplicate objects
 // removed, which the listing reports. With the compile's collector, an object
 // that fails is reported to it and the walk goes on with its siblings
-// (objtree.Compile).
+// (objtree.Compile), and a tree whose objects finished past errors they
+// recorded fails with errlist.ErrRecorded.
 func (s *Session) compileTree(toks []token.Token) (*built, int, error) {
 	top := ObjectSource{Source: s.opts.Source, Lex: func() ([]token.Token, error) { return toks, nil }}
 	limits := objtree.Limits{Levels: objStackLimit, Errors: s.errs}
 	b, removed, err := objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, limits)
+	if err == nil && s.errs.Held() {
+		// Every object finished past the errors it recorded: the program they
+		// make is not the one written, and no image is made of it.
+		err = errlist.ErrRecorded
+	}
 	s.treeDone = err == nil
 	return b, removed, err
 }

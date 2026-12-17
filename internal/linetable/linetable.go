@@ -172,6 +172,17 @@ func (t *Table) Truncate(at int) {
 	}
 }
 
+// Depth is the number of lines open.
+func (t *Table) Depth() int { return len(t.open) }
+
+// Unwind forgets the lines opened after the first depth, which are left open
+// by a compile that took their bytes back (Truncate) and will not end them.
+func (t *Table) Unwind(depth int) {
+	if depth < len(t.open) {
+		t.open = t.open[:depth]
+	}
+}
+
 // Records returns the records of the table, in the order of their offsets.
 func (t *Table) Records() []Record { return slices.Clone(t.records) }
 

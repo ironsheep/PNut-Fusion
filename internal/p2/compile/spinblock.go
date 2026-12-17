@@ -9,6 +9,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
@@ -193,6 +194,10 @@ type blockMemo struct {
 	// taint counts the inline PASM blocks compiled. Their labels change the
 	// symbol tables, so a block that compiled one is not kept.
 	taint int
+	// passed counts the statements passed over after an error (restore). A
+	// block that passed one over is not kept: only a compile that met no
+	// error is replayed.
+	passed int
 	// verifying counts the blocks being compiled again to check a kept
 	// compile. Within one, a block whose kept compile is already checked is
 	// replayed, which keeps checking every replay from costing what the
@@ -242,7 +247,7 @@ func (o *object) optimizeBlock(body blockBody, sub int) error {
 	}
 
 	start := o.image.offset()
-	taint := o.memo.taint
+	taint, passed := o.memo.taint, o.memo.passed
 	frame := &memoFrame{level: o.blocks.top()}
 	o.memo.frames = append(o.memo.frames, frame)
 	if known != nil {
@@ -253,7 +258,7 @@ func (o *object) optimizeBlock(body blockBody, sub int) error {
 		o.memo.verifying--
 	}
 	o.memo.frames = o.memo.frames[:len(o.memo.frames)-1]
-	if err != nil || o.memo.taint != taint {
+	if err != nil || o.memo.taint != taint || o.memo.passed != passed {
 		return err
 	}
 
@@ -424,9 +429,19 @@ func (o *object) compileBlock(col int) error {
 	o.scopeColumn = col
 	defer func() { o.scopeColumn = col }()
 	for {
+		first := c.mark()
 		t, err := o.getObj()
 		if err != nil {
-			return err
+			// The line starts with a child object's member that the child
+			// does not have, and is passed over as a statement that failed,
+			// whatever block its indent puts it in: without the line, the
+			// line after it is read by this block first.
+			at := o.markStatement()
+			at.next = first
+			if err := o.passStatement(at, c.toks[first], err); err != nil {
+				return err
+			}
+			continue
 		}
 		switch t.Type {
 		case spin2.TypeEndFile:
@@ -446,6 +461,7 @@ func (o *object) compileBlock(col int) error {
 			return nil
 		}
 		o.image.beginLine(t.Pos)
+		at := o.markStatement()
 		switch t.Type {
 		case spin2.TypeIf, spin2.TypeIfnot:
 			err = o.cbIf()
@@ -460,11 +476,162 @@ func (o *object) compileBlock(col int) error {
 				err = o.cur.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine)
 			}
 		}
+		if err != nil {
+			err = o.passStatement(at, t, err)
+		}
 		o.image.endLine()
 		if err != nil {
 			return err
 		}
 	}
+}
+
+// statementStart is the state of the compile where a statement of a method
+// begins, which a statement that fails is passed over from: the cursor's mark
+// after its first token, and what the statement can change that a blank line
+// in its place would not.
+type statementStart struct {
+	next, offset int
+	// lines is the number of lines open in the image's line table.
+	lines int
+	// records is the DEBUG table's length, and injects the number of its
+	// records the compile has noted for the cache.
+	records, injects int
+	debugFirst       bool
+	debugDepth       int
+	scope            int
+	// asmLocal, loc and listed are what an inline block moves: the count
+	// of local-label scopes, the location counter, and the names the
+	// listing shows.
+	asmLocal int
+	loc      location
+	listed   int
+}
+
+// markStatement is where the statement whose first token the cursor has just
+// read begins.
+func (o *object) markStatement() statementStart {
+	return statementStart{
+		next: o.cur.mark(), offset: o.image.offset(), lines: o.image.openLines(),
+		records: o.s.debug.Len(), injects: len(o.s.injects),
+		debugFirst: o.debugFirst, debugDepth: o.debugDepth, scope: o.scopeColumn,
+		asmLocal: o.asmLocal, loc: o.s.loc, listed: len(o.listingLocal),
+	}
+}
+
+// passStatement reports err, the error of the statement that began at at
+// with the token t, to the compile's errors, and returns the error the
+// compile ends with, if it ends there. When it goes on, the statement is
+// passed over as if its lines were blank: what it compiled is taken back, and
+// the cursor is left at the end of its last line, from which its block goes
+// on with the next line, or ends there as the next line's indent says.
+//
+// A statement's lines are its own line; for IF, IFNOT, CASE, CASE_FAST and
+// REPEAT, every line of the block it opens (constructEnd); for an inline ORG
+// or ORGH block, its lines to its END (inlineSpanEnd); and for a DEBUG
+// statement, the lines its backtick string runs on to.
+func (o *object) passStatement(at statementStart, t token.Token, err error) error {
+	if end := o.s.errs.Add(o.cur.at(err)); end != nil {
+		return end
+	}
+	toks := o.cur.toks
+	var resume int
+	switch t.Type {
+	case spin2.TypeIf, spin2.TypeIfnot, spin2.TypeCase, spin2.TypeCaseFast, spin2.TypeRepeat:
+		resume = constructEnd(toks, at.next, t.Pos.Col, t.Type)
+	case spin2.TypeDebug:
+		resume = lineEnd(toks, max(at.next, o.debugEnd))
+	default:
+		if d := spin2.Directive(t.Value); t.Type == spin2.TypeAsmDir && (d == spin2.DirOrg || d == spin2.DirOrgh) {
+			resume = inlineSpanEnd(toks, at.next)
+		} else {
+			resume = lineEnd(toks, at.next)
+		}
+	}
+	o.restore(at)
+	o.cur.reset(resume)
+	return nil
+}
+
+// restore puts back the state of the compile that a statement which began at
+// at changed, as if it had not been compiled, and notes that a statement was
+// passed over: no block around it is kept.
+func (o *object) restore(at statementStart) {
+	o.image.setOffset(at.offset)
+	o.image.unwindLines(at.lines)
+	o.s.debug.Truncate(at.records)
+	o.s.injects = o.s.injects[:at.injects]
+	o.record.Clear()
+	o.debugFirst, o.debugDepth = at.debugFirst, at.debugDepth
+	o.scopeColumn = at.scope
+	o.asmLocal, o.s.loc = at.asmLocal, at.loc
+	o.listingLocal = o.listingLocal[:at.listed]
+	if o.dat != nil {
+		// An inline block failed: its labels go, as they go after it.
+		o.dat = nil
+		o.inline = symbols.NewTable[symbol](&o.s.seq)
+	}
+	o.memo.passed++
+}
+
+// lineEnd is the index of the end of the line toks[i] is on: its TypeEnd, or
+// the TypeEndFile.
+func lineEnd(toks []token.Token, i int) int {
+	for t := toks[i].Type; t != spin2.TypeEnd && t != spin2.TypeEndFile; t = toks[i].Type {
+		i++
+	}
+	return i
+}
+
+// constructEnd is the end of the last line of the flow-control construct of
+// kind typ whose first token, in column col, is just before toks[next], as
+// its block reads it: lines indented past col, and, at col, the ELSEIF,
+// ELSEIFNOT and ELSE lines of an IF or IFNOT and their blocks, up to and with
+// an ELSE's, and the WHILE or UNTIL line after a REPEAT that has nothing after
+// its keyword. A block designator, or the end of the file, ends it.
+func constructEnd(toks []token.Token, next, col int, typ spin2.ElementType) int {
+	isIf := typ == spin2.TypeIf || typ == spin2.TypeIfnot
+	plainRepeat := typ == spin2.TypeRepeat && toks[next].Type == spin2.TypeEnd
+	end := lineEnd(toks, next)
+	for toks[end].Type == spin2.TypeEnd {
+		t := toks[end+1]
+		switch {
+		case t.Type == spin2.TypeEndFile || t.Type == spin2.TypeBlock:
+			return end
+		case t.Pos.Col > col:
+			// a line of a block
+		case t.Pos.Col < col:
+			return end
+		case isIf && (t.Type == spin2.TypeElseif || t.Type == spin2.TypeElseifnot):
+		case isIf && t.Type == spin2.TypeElse:
+			isIf = false // the last arm
+		case plainRepeat && (t.Type == spin2.TypeWhile || t.Type == spin2.TypeUntil):
+			return lineEnd(toks, end+1)
+		default:
+			return end
+		}
+		end = lineEnd(toks, end+1)
+	}
+	return end
+}
+
+// inlineSpanEnd is the end of the END line of the inline ORG or ORGH block
+// whose first line ends at or after toks[next]: the first line after it that
+// starts with END. A block with no END before the next block designator or
+// the end of the file runs to the end of its method, and the end returned is
+// that of the method's last line.
+func inlineSpanEnd(toks []token.Token, next int) int {
+	end := lineEnd(toks, next)
+	for toks[end].Type == spin2.TypeEnd {
+		switch toks[end+1].Type {
+		case spin2.TypeAsmEnd:
+			return lineEnd(toks, end+1)
+		case spin2.TypeBlock, spin2.TypeEndFile:
+			return end
+		}
+		end = lineEnd(toks, end+1)
+	}
+	return end
 }
 
 // skipBlock reads a block and writes nothing for it.
