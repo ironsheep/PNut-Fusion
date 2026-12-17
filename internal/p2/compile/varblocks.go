@@ -169,9 +169,12 @@ func (o *object) varName(l *varLineType) error {
 		if err != nil {
 			return err
 		}
-		if n.v > objSizeLimit {
+		if n.resolved && n.v > objSizeLimit {
 			return errtext.VarSpaceCount
 		}
+		// A count that is not known takes no room: the variables after it are
+		// where the source puts them or sooner, and the limits on the space
+		// are not reported once an error is held.
 		count = n.v
 		if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
 			return err

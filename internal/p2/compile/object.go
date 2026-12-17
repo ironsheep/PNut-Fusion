@@ -46,6 +46,15 @@ type object struct {
 	// unresolved, which calls for another.
 	conUnresolved bool
 
+	// gone is what the object's source uses that is not there, each cause
+	// reported once.
+	gone absences
+
+	// unknownMember is set by getObj when the token it read stands for a
+	// member of a child that is not there, whose value no part of the compile
+	// knows.
+	unknownMember bool
+
 	// pasmMode is set for an object with DAT blocks and no blocks but CON
 	// and DAT: its image is its DAT bytes alone.
 	pasmMode bool

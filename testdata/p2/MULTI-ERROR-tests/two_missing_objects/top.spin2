@@ -1,0 +1,8 @@
+OBJ
+  a : "gone1"
+  b : "gone2"
+
+PUB main() | x
+  x := a.get()
+  b.put(x)
+  x := nosuch

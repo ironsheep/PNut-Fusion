@@ -213,6 +213,7 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 			return o.defineConstant(name, v)
 		}
 		o.conUnresolved = true
+		o.noValue(p, name)
 	case spin2.TypeLeftb:
 		count, err := o.getValue(exprInt, p.resolve)
 		if err != nil {
@@ -226,11 +227,13 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 		}
 		en.valid = false
 		o.conUnresolved = true
+		o.noValue(p, name)
 	case spin2.TypeComma, spin2.TypeEnd:
 		c.back()
 		if en.valid {
 			return o.defineConstant(name, value{v: en.next(1), resolved: true})
 		}
+		o.noValue(p, name)
 	default:
 		if v := symbols.RequiredVersion(name); v > 0 {
 			return errtext.RequiresVersion(name, v)
@@ -238,6 +241,16 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 		return errtext.ExpectedAfterName
 	}
 	return nil
+}
+
+// noValue notes that the constant name has no value the compile knows. Before
+// the last pass a later one may find it; on the last pass none will, because the
+// value depends on a name that is not there, and the constant's uses are
+// unknown and silent.
+func (o *object) noValue(p conPass, name string) {
+	if p.resolve == resolveMust {
+		o.markGone(name)
+	}
 }
 
 // conSeenAgain compiles, on a pass after the first, the line of a constant

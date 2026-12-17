@@ -1,0 +1,3 @@
+top.spin2:2:error:Cannot find gone1.spin2
+top.spin2:3:error:Cannot find gone2.spin2
+top.spin2:8:error:Expected an expression term (m172)

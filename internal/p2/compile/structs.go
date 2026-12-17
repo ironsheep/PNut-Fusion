@@ -200,6 +200,10 @@ func (o *object) memberCount(unit uint32) (uint32, error) {
 	if err != nil {
 		return 0, err
 	}
+	if !v.resolved {
+		// The structure's size depends on the count.
+		return 0, unknownValue
+	}
 	n := int32(v.v)
 	switch {
 	case n < 1:
@@ -233,6 +237,10 @@ func (o *object) bitfields(bits uint32, enter func(int) error) ([]structBitfield
 		if err != nil {
 			return nil, err
 		}
+		if !high.resolved {
+			// The bitfield's place and width are its bit numbers.
+			return nil, unknownValue
+		}
 		if high.v >= bits {
 			return nil, errtext.BitNumber
 		}
@@ -240,6 +248,9 @@ func (o *object) bitfields(bits uint32, enter func(int) error) ([]structBitfield
 		if c.accept(spin2.TypeDotdot) {
 			if low, err = o.getValue(exprInt, resolveMust); err != nil {
 				return nil, err
+			}
+			if !low.resolved {
+				return nil, unknownValue
 			}
 			if low.v > high.v {
 				return nil, errtext.BitNumberOrder
@@ -444,6 +455,10 @@ func (o *object) offsetIndex(size, offset uint32) (uint32, error) {
 	v, err := o.getValue(exprInt, resolveMust)
 	if err != nil {
 		return 0, err
+	}
+	if !v.resolved {
+		// The offset depends on the index.
+		return 0, unknownValue
 	}
 	switch {
 	case size > 0xFFFF:

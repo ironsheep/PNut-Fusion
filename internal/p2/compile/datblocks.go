@@ -87,7 +87,7 @@ func (o *object) datLineOrSkip(d *datAssembler) (bool, error) {
 	}
 	start := o.cur.mark()
 	o.addrUsed = false
-	d.line = datLineState{}
+	d.line = datLineState{start: start}
 	done, err := o.datLine(d)
 	if err != nil {
 		return false, o.passDatLine(d, start, err)
@@ -98,6 +98,8 @@ func (o *object) datLineOrSkip(d *datAssembler) (bool, error) {
 // datLineState is what the DAT line being assembled has done, which passing it
 // over when it fails reads.
 type datLineState struct {
+	// start is the index of the line's first token.
+	start int
 	// entered is set once the line has defined its label.
 	entered bool
 	// ditto is set for a DITTO line.
@@ -543,6 +545,10 @@ func (o *object) ditto(d *datAssembler) error {
 	if err != nil {
 		return err
 	}
+	if !n.resolved {
+		// How many times the block is assembled is not known.
+		return unknownValue
+	}
 	if int32(n.v) < 0 {
 		return errtext.DittoCount
 	}
@@ -555,9 +561,13 @@ func (o *object) ditto(d *datAssembler) error {
 }
 
 // operandValue is a directive's operand: an integer that may use $ and the
-// labels, which must be defined.
+// labels, which must be defined. The directives that call it place code by the
+// value, which is a name's that is not there: they go no further.
 func (o *object) operandValue() (uint32, error) {
 	v, err := o.getValue(exprOperandInt, resolveMust)
+	if err == nil && !v.resolved {
+		err = unknownValue
+	}
 	return v.v, err
 }
 
@@ -566,10 +576,15 @@ func (o *object) fit(d *datAssembler) error {
 	if err := d.errorIfSymbol(); err != nil {
 		return err
 	}
-	addr, err := o.operandValue()
+	v, err := o.getValue(exprOperandInt, resolveMust)
 	if err != nil {
 		return err
 	}
+	if !v.resolved {
+		// An address that is not known is no limit.
+		return nil
+	}
+	addr := v.v
 	switch {
 	case d.loc.hubMode && uint64(d.loc.hubOrg) > uint64(addr):
 		return errtext.HubFit

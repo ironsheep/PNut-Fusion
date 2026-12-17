@@ -228,7 +228,7 @@ func (o *object) compileTerm() error {
 		return err
 	}
 	if !ok {
-		return errtext.ExpectedTerm172
+		return o.unknownTerm(errtext.ExpectedTerm172)
 	}
 	if isStruct(v.typ) && !v.structBWL {
 		if v.structSize <= 4 {
@@ -562,6 +562,15 @@ func (o *object) compileParametersNoParens(n int) error {
 		if err != nil {
 			return err
 		}
+		if got == parameterWild {
+			// A call of a method that takes the parameters it is given gives
+			// the values the slot needs: all that are left, unless more
+			// parameters follow, and then one.
+			if o.cur.peek() != spin2.TypeComma {
+				return nil
+			}
+			got = 1
+		}
 		if n -= got; n < 0 {
 			return errtext.TooManyParameters
 		} else if n == 0 {
@@ -572,6 +581,11 @@ func (o *object) compileParametersNoParens(n int) error {
 		}
 	}
 }
+
+// parameterWild is what compileParameter returns for a call of a method that
+// takes the parameters it is given, which gives as many values as the
+// parameter list needs.
+const parameterWild = -2
 
 // compileParameter compiles one parameter and returns the number of values
 // it gives: one for an expression, more for a structure or a call that
@@ -653,7 +667,8 @@ func (o *object) compileParameter() (int, error) {
 			if typ != spin2.TypeObjPub {
 				return 0, errtext.ObjectIndexBeforeConstant
 			}
-			if n := int(val>>20) & 0xF; n >= 2 {
+			if n := int(val>>20) & 0xF; wildMethod(val) || n >= 2 {
+				at := o.image.offset()
 				c.reset(mark)
 				if _, err := o.getObj(); err != nil {
 					return 0, err
@@ -662,6 +677,16 @@ func (o *object) compileParameter() (int, error) {
 					return 0, err
 				}
 				count = n
+				if wildMethod(val) {
+					// Its results are as many as the parameters need if the call
+					// is the whole parameter. If an operator follows, it is a
+					// term of an expression, which is compiled as one.
+					count = parameterWild
+					if p := c.peek(); p != spin2.TypeComma && p != spin2.TypeRight && p != spin2.TypeEnd {
+						o.image.setOffset(at)
+						count = -1
+					}
+				}
 			}
 		case spin2.TypeMethod:
 			if n := int(t.Bits()>>20) & 0xF; n >= 2 {
@@ -913,8 +938,13 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 		if typ != spin2.TypeObjPub {
 			return errtext.ExpectedMethodName180
 		}
-		params = int(val >> 24)
-		if err := o.compileParameters(params); err != nil {
+		if wildMethod(val) {
+			err = o.compileParametersAny()
+		} else {
+			params = int(val >> 24)
+			err = o.compileParameters(params)
+		}
+		if err != nil {
 			return err
 		}
 		if err := pointerHere(o.ctAt); err != nil {
@@ -1015,7 +1045,9 @@ func (o *object) ctAt() error {
 		}
 		o.emitRfvar(t.Bits() & 0xFFFFFF)
 		o.emitRfvar(val & 0xFFFFF)
-		o.rec.childMethod(t, member, found, true)
+		if !wildMethod(val) {
+			o.rec.childMethod(t, member, found, true)
+		}
 		return nil
 	case spin2.TypeMethod:
 		o.emit(spin2.BcMptrSub)
@@ -1052,7 +1084,7 @@ func (o *object) ctAtString(escape bool) error {
 		if err != nil {
 			return err
 		}
-		if v.v < 1 || v.v > 255 {
+		if v.resolved && (v.v < 1 || v.v > 255) {
 			return errtext.StringChar510
 		}
 		b := byte(v.v)
@@ -1183,11 +1215,23 @@ func (o *object) ctObjPub(need results, bc spin2.ByteCode) error {
 	if typ != spin2.TypeObjPub {
 		return errtext.ExpectedMethodName182
 	}
-	if err := confirmResult(need, val); err != nil {
-		return err
-	}
-	if err := o.compileParameters(int(val>>24) & 0x7F); err != nil {
-		return err
+	if wildMethod(val) {
+		// A method of a child that is not there: it takes the parameters it is
+		// given, and gives the results the call needs. A member that is not
+		// called is not a method, and is nothing the statement can go on with.
+		if c.peek() != spin2.TypeLeft {
+			return unknownValue
+		}
+		if err := o.compileParametersAny(); err != nil {
+			return err
+		}
+	} else {
+		if err := confirmResult(need, val); err != nil {
+			return err
+		}
+		if err := o.compileParameters(int(val>>24) & 0x7F); err != nil {
+			return err
+		}
 	}
 	if found {
 		if err := o.compileOutOfSequenceExpression(indexMark); err != nil {
@@ -1199,8 +1243,31 @@ func (o *object) ctObjPub(need results, bc spin2.ByteCode) error {
 	}
 	o.emitRfvar(obj.Bits() & 0xFFFFFF)
 	o.emitRfvar(val & 0xFFFFF)
-	o.rec.childMethod(obj, member, found, false)
+	if !wildMethod(val) {
+		o.rec.childMethod(obj, member, found, false)
+	}
 	return nil
+}
+
+// compileParametersAny compiles a parenthesized list of parameters of whatever
+// number it holds, for a method that takes the parameters it is given.
+func (o *object) compileParametersAny() error {
+	c := o.cur
+	if err := c.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
+		return err
+	}
+	if c.accept(spin2.TypeRight) {
+		return nil
+	}
+	for {
+		if _, err := o.compileParameter(); err != nil {
+			return err
+		}
+		more, err := o.commaOrRightParen()
+		if err != nil || !more {
+			return err
+		}
+	}
 }
 
 // ctMethod compiles method({params}).
@@ -1298,6 +1365,9 @@ func (o *object) compileParametersMethodPtr() (int, error) {
 		if err != nil {
 			return 0, err
 		}
+		if got == parameterWild {
+			got = 1
+		}
 		if n += got; n > methodParamsLimit {
 			return 0, errtext.ParamsLimitPtr
 		}
@@ -1389,7 +1459,7 @@ func (o *object) compileConString() error {
 		if err != nil {
 			return err
 		}
-		if v.v < 1 || v.v > 255 {
+		if v.resolved && (v.v < 1 || v.v > 255) {
 			return errtext.StringChar512
 		}
 		o.image.put(byte(v.v))

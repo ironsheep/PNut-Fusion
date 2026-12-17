@@ -33,9 +33,10 @@ var ErrReported = errors.New("error reported")
 // at gives err the position of the cursor's current token, unless it has a
 // position already. A stage below the cursor (the folder, the float
 // package) returns its text alone, and the position is added here, as the
-// error leaves the step that met it.
+// error leaves the step that met it. An error that is in the compile's list
+// already has no position to add.
 func (c *cursor) at(err error) error {
-	if err == nil || errors.Is(err, ErrReported) || errors.Is(err, errNotConstant) {
+	if err == nil || errors.Is(err, ErrReported) || errors.Is(err, errNotConstant) || errors.Is(err, errlist.ErrRecorded) {
 		return err
 	}
 	if e, ok := errors.AsType[*Error](err); ok {

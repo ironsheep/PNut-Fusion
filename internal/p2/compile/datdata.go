@@ -75,6 +75,10 @@ func (o *object) datValue(d *datAssembler, size wordSize, fit bool) error {
 		if err != nil {
 			return err
 		}
+		if !n.resolved {
+			// How many bytes the line takes is not known.
+			return unknownValue
+		}
 		count = n.v
 		if err := o.cur.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
 			return err
@@ -88,6 +92,10 @@ func (o *object) fvar(d *datAssembler, signed bool) error {
 	v, err := o.getValue(exprOperandInt, resolveMust)
 	if err != nil {
 		return err
+	}
+	if !v.resolved {
+		// The number of bytes depends on the value.
+		return unknownValue
 	}
 	var bytes []byte
 	if signed {

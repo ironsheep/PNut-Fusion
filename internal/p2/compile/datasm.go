@@ -97,7 +97,15 @@ type asmLine struct {
 	skip    bool   // the instruction is not written: a DEBUG in a build with no DEBUG
 	brk     int    // the record number a BRK instruction holds, 0 for none
 	launch  bool   // COGINIT, whose S is the address the cog starts at
+	// unknown is set when an operand used a name that is not there. The line
+	// takes the room it takes whatever the operand is, but no check of an
+	// address or a distance is made.
+	unknown bool
 }
+
+// checksAddresses reports whether the instruction's addresses are checked: on
+// the pass that resolves every name, when every operand read so far is known.
+func (a *asmLine) checksAddresses() bool { return a.d.resolve == resolveMust && !a.unknown }
 
 func (a *asmLine) cur() *cursor { return a.o.cur }
 
@@ -110,7 +118,13 @@ func (a *asmLine) place() isa.Place {
 }
 
 // value reads an operand's value, resolved or not by the pass.
-func (a *asmLine) value() (value, error) { return a.o.getValue(exprOperandInt, a.d.resolve) }
+func (a *asmLine) value() (value, error) {
+	v, err := a.o.getValue(exprOperandInt, a.d.resolve)
+	if err == nil && !v.resolved {
+		a.unknown = true
+	}
+	return v, err
+}
 
 // valueAs reads an operand's value as value does, for code that does what
 // form says with the address.
@@ -222,7 +236,7 @@ func (a *asmLine) sourceRelative() error {
 		return err
 	}
 	var s uint32
-	if a.d.resolve == resolveMust {
+	if a.checksAddresses() {
 		if long {
 			s, err = isa.Rel20Aug(a.place(), v.v)
 		} else {
@@ -586,7 +600,7 @@ func (a *asmLine) rep() error {
 	if err := a.sourceImmediate(); err != nil {
 		return err
 	}
-	if a.d.resolve == resolveMust {
+	if a.checksAddresses() {
 		n, err := isa.RepEnd(a.place(), end.v)
 		if err != nil {
 			return err
@@ -645,7 +659,7 @@ func (a *asmLine) calld() error {
 	if err != nil {
 		return err
 	}
-	if a.d.resolve != resolveMust {
+	if !a.checksAddresses() {
 		return nil
 	}
 	r, err := isa.CalldAddress(a.img, a.place(), d, addr, relative)
@@ -665,7 +679,7 @@ func (a *asmLine) loc() error {
 	if err != nil {
 		return err
 	}
-	if a.d.resolve == resolveMust {
+	if a.checksAddresses() {
 		if a.img, err = isa.LocRegister(a.img, d); err != nil {
 			return err
 		}

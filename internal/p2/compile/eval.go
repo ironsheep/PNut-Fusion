@@ -120,6 +120,12 @@ func (o *object) trySpin2() (uint32, bool, error) {
 		}
 		return 0, false, o.cur.at(err)
 	}
+	if e.unresolved {
+		// A term the compile does not know the value of: the expression is
+		// compiled as the code it is, which checks no value.
+		o.cur.reset(m)
+		return 0, false, nil
+	}
 	return e.pop(), true, nil
 }
 
@@ -237,6 +243,10 @@ func (e *evaluator) term() error {
 		return err
 	}
 	if found {
+		if e.o.unknownMember {
+			// A member of a child that is not there: its value is not known.
+			e.unresolved, v = true, 0
+		}
 		e.push(v)
 		return nil
 	}
@@ -609,6 +619,7 @@ func (e *evaluator) undefined() (bool, error) {
 	if cur.cur.Type != spin2.TypeUndefined {
 		return false, nil
 	}
+	name := cur.cur.Name
 	e.unresolved = true
 	if cur.accept(spin2.TypeDot) {
 		if _, ok := e.o.getSymbol(); !ok {
@@ -616,7 +627,11 @@ func (e *evaluator) undefined() (bool, error) {
 		}
 	}
 	if e.resolve == resolveMust {
-		return false, errtext.UndefinedSymbol
+		// A compile that goes on past the name reports it once, and the
+		// expression is unknown.
+		if err := e.o.useMissing(name, errtext.UndefinedSymbol); err != nil {
+			return false, err
+		}
 	}
 	return true, nil
 }

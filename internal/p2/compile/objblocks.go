@@ -47,6 +47,10 @@ type objDecl struct {
 	// dropped is set when the used set drops the line: it keeps its symbol,
 	// but makes no instance, and its object is compiled as an interface alone.
 	dropped bool
+	// absent is set when the file the line names was not found, in a compile
+	// that goes on past the error. The line keeps its symbol and its instances;
+	// its object is not compiled, and has every member a use asks for.
+	absent bool
 }
 
 // objBlocksID reads the object's OBJ blocks. Each line declares a name for a
@@ -103,10 +107,12 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 		if err != nil {
 			return objDecl{}, err
 		}
-		if n := int32(v.v); n < 1 || n > 255 {
-			return objDecl{}, errtext.ObjectCountRange
+		if v.resolved {
+			if n := int32(v.v); n < 1 || n > 255 {
+				return objDecl{}, errtext.ObjectCountRange
+			}
+			count = int(v.v)
 		}
-		count = int(v.v)
 		if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
 			return objDecl{}, err
 		}
@@ -119,8 +125,20 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 		return objDecl{}, err
 	}
 	d := objDecl{pos: c.cur.Pos, count: count, array: array}
-	if d.spec, err = o.findObject(file, decls); err != nil {
+	var found objFile
+	if d.spec, found, err = o.findObject(file, decls); err != nil {
 		return objDecl{}, err
+	}
+	if found != objFound {
+		// The file is not there. The line is reported once for the file, and
+		// the child is a wildcard.
+		if found == objAbsent {
+			if end := o.report(errtext.CannotFind(d.spec)); end != nil {
+				return objDecl{}, end
+			}
+		}
+		d.absent = true
+		o.markAbsent(id)
 	}
 	if d.dropped, err = o.dropsInstance(name); err != nil {
 		return objDecl{}, err
@@ -170,6 +188,11 @@ func (o *object) objOverride(table *symbols.Table[symbol]) error {
 	if err != nil {
 		return err
 	}
+	if !v.resolved {
+		// The child would compile with a constant of no value: its own
+		// checks would be about a program the source does not say.
+		return unknownValue
+	}
 	if table.Len() >= objParamsLimit {
 		return errtext.ObjectParamsLimit
 	}
@@ -177,10 +200,28 @@ func (o *object) objOverride(table *symbols.Table[symbol]) error {
 	return nil
 }
 
+// objFile says whether findObject found the file a line names.
+type objFile uint8
+
+const (
+	// objFound is a file that is there.
+	objFound objFile = iota
+	// objAbsent is a file that is not, in a compile that goes on past the
+	// error. The name returned with it is the file's, for the error.
+	objAbsent
+	// objAbsentAgain is a file that is not there, which an earlier line has
+	// named, and reported.
+	objAbsentAgain
+)
+
 // findObject returns where the object file a line names is. PNut keeps the
 // first 32 characters of the name and a .spin2 extension, which a name
 // without one gets. A name an earlier line used is found where that one was.
-func (o *object) findObject(file string, decls []objDecl) (string, error) {
+//
+// A file that is not there ends the compile with the error that says so,
+// unless the compile goes on past errors: then it is reported as absent, with
+// the name PNut gives the file in the error.
+func (o *object) findObject(file string, decls []objDecl) (string, objFile, error) {
 	const ext = ".spin2"
 	tail := ext
 	if len(file) >= len(ext) && strings.EqualFold(file[len(file)-len(ext):], ext) {
@@ -189,21 +230,27 @@ func (o *object) findObject(file string, decls []objDecl) (string, error) {
 	}
 	file = file[:min(len(file), objNameLimit)] + tail
 	if len(decls) >= objFilesLimit {
-		return "", errtext.ObjectFilesLimit
+		return "", objFound, errtext.ObjectFilesLimit
 	}
 	for _, d := range decls {
 		if strings.EqualFold(jsstr.Base(d.spec, ""), file) {
-			return d.spec, nil
+			if d.absent {
+				return d.spec, objAbsentAgain, nil
+			}
+			return d.spec, objFound, nil
 		}
 	}
 	if finder := o.s.opts.Objects; finder != nil {
 		spec, err := finder.Find(file)
 		if err == nil {
-			return spec, nil
+			return spec, objFound, nil
 		}
 		if !errors.Is(err, source.ErrNotFound) {
-			return "", err
+			return "", objFound, err
 		}
 	}
-	return "", errtext.CannotFind(file)
+	if o.s.errs == nil {
+		return "", objFound, errtext.CannotFind(file)
+	}
+	return file, objAbsent, nil
 }

@@ -194,7 +194,7 @@ func (o *object) checkVariable() (*varRef, bool, error) {
 		if err != nil {
 			return nil, false, err
 		}
-		if int32(r.v) < 0 || r.v > 511 {
+		if r.resolved && (int32(r.v) < 0 || r.v > 511) {
 			return nil, false, errtext.RegisterRange
 		}
 		if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {

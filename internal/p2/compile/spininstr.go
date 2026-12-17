@@ -71,7 +71,7 @@ func (o *object) compileInstruction() error {
 		return err
 	}
 	if !ok {
-		return errtext.ExpectedInstructionOrVariable
+		return o.unknownTerm(errtext.ExpectedInstructionOrVariable)
 	}
 	next, err := o.getObj()
 	if err != nil {
@@ -230,6 +230,10 @@ func (o *object) compileOrg() error {
 		if err != nil {
 			return err
 		}
+		if !v.resolved {
+			// The addresses of the block's lines depend on where it starts.
+			return unknownValue
+		}
 		if v.v > inlineOrgLimit {
 			return errtext.InlineOrgStart
 		}
@@ -238,6 +242,9 @@ func (o *object) compileOrg() error {
 			v, err := o.getValue(exprInt, resolveMust)
 			if err != nil {
 				return err
+			}
+			if !v.resolved {
+				return unknownValue
 			}
 			if v.v > inlineOrgLimit {
 				return errtext.InlineOrgLimit
@@ -334,6 +341,10 @@ func (o *object) ciNextQuit() error {
 		v, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
 			return err
+		}
+		if !v.resolved {
+			// How many blocks the statement leaves is not known.
+			return unknownValue
 		}
 		if n := int32(v.v); n < 1 || n > 15 {
 			return errtext.NextQuitLevel
@@ -518,6 +529,8 @@ func (o *object) compileParameterSend() (bool, error) {
 		c.reset(mark)
 		if typ == spin2.TypeObjPub {
 			switch n := val >> 20 & 0xF; {
+			case wildMethod(val):
+				// A method of a child that is not there gives the one value sent.
 			case n > 1:
 				return false, errtext.SendMultiple590
 			case n == 0:

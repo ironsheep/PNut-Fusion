@@ -15,6 +15,7 @@ import (
 // then returns the object name.
 func (o *object) getObj() (token.Token, error) {
 	c := o.cur
+	o.unknownMember = false
 	obj := c.get()
 	if obj.Type != spin2.TypeObj {
 		return obj, nil
@@ -28,6 +29,12 @@ func (o *object) getObj() (token.Token, error) {
 	typ, v, err := o.objMember(obj)
 	if err != nil {
 		return token.Token{}, err
+	}
+	if typ == spin2.TypeObjPub && wildMethod(v) && !o.callFollows(dot) {
+		// A member of a child that is not there, which is not called, is a
+		// constant whose value is not known.
+		typ, v = spin2.TypeConInt, 0
+		o.unknownMember = true
 	}
 	if typ == spin2.TypeObjPub {
 		c.back()
@@ -52,9 +59,18 @@ func (o *object) objMember(obj token.Token) (spin2.ElementType, uint32, error) {
 
 // objMemberNamed is objMember with the member's name, upper case. A
 // constant or structure it reads is a use of the child's interface.
+//
+// A member a child does not have is reported once, for the child and the
+// member, with the error the compile ends with when it can go on no further;
+// any member of a child whose file is missing is there. Either is then a method
+// that takes the parameters it is given, which getObj reads as an unknown
+// constant when it is not called.
 func (o *object) objMemberNamed(obj token.Token) (spin2.ElementType, uint32, string, error) {
 	if name, ok := o.getSymbol(); ok {
 		id := int(obj.Bits() >> 24)
+		if o.absentChild(id) {
+			return spin2.TypeObjPub, anyParams, name, nil
+		}
 		if sym, ok := o.lookupIn(name, id); ok && !o.keyTaken(name, id) {
 			switch sym.Type {
 			case spin2.TypeObjPub:
@@ -70,8 +86,23 @@ func (o *object) objMemberNamed(obj token.Token) (spin2.ElementType, uint32, str
 				return spin2.TypeConStruct, sym.Value, name, nil
 			}
 		}
+		if err := o.missingMember(id, name); err != nil {
+			return 0, 0, "", err
+		}
+		return spin2.TypeObjPub, anyParams, name, nil
 	}
 	return 0, 0, "", errtext.ExpectedObjectMember
+}
+
+// callFollows reports whether the member of a child that the dot at index dot
+// of the tokens introduces is called, or has its address taken: a parenthesis
+// follows its name, or an @ comes before the child.
+func (o *object) callFollows(dot int) bool {
+	c := o.cur
+	if c.peek() == spin2.TypeLeft {
+		return true
+	}
+	return dot >= 2 && c.toks[dot-2].Type == spin2.TypeAt
 }
 
 // keyTaken reports whether a name other than the member name of child id

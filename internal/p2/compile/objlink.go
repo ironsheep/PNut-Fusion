@@ -50,6 +50,10 @@ type built struct {
 	// iface is the interface of an object the used set drops, which is all of
 	// it that is compiled: its constants and structures. It has no file.
 	iface []objfile.Entry
+	// partial is set for an object that ends past the errors it recorded with
+	// no file to link, because a child of it has none: like an object the used
+	// set drops, it has an interface and no program.
+	partial bool
 	// baud is the DOWNLOAD_BAUD the object's subtree set last, nil when it
 	// set none.
 	baud *uint32
@@ -95,6 +99,10 @@ type treeTarget struct{ s *Session }
 // Load loads the file an OBJ declaration names, from the registry the
 // includes are loaded from, and notes the preprocessor symbols it exported.
 func (t treeTarget) Load(d objDecl) (ObjectSource, error) {
+	if d.absent {
+		// The declaration's file was not found, and is reported already.
+		return ObjectSource{}, nil
+	}
 	if tr := t.s.opts.Trace; tr.On(trace.Outline) {
 		tr.Printf(trace.Outline, "loading object file %s", d.spec)
 	}
@@ -122,6 +130,9 @@ func (t treeTarget) TooDeep(objDecl) error {
 // CON blocks' first passes, the OBJ declarations, and the FILE names. d
 // carries the constants the parent sets for the object.
 func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[objDecl, *built], error) {
+	if d.absent {
+		return absentUnit{}, nil
+	}
 	s := t.s
 	baudSets := s.baudSets
 	var mark *cacheMark
@@ -256,6 +267,15 @@ func (s *Session) atBrokenTerm(err error) bool {
 	return broken
 }
 
+// absentUnit is the object of a declaration whose file was not found: it has
+// no children and compiles to nothing, so that its parent goes on with the
+// other objects it declares.
+type absentUnit struct{}
+
+func (absentUnit) Children() []objDecl          { return nil }
+func (absentUnit) Adopt([]*built) error         { return nil }
+func (absentUnit) Finish() (*built, int, error) { return &built{}, 0, nil }
+
 // objUnit is an object between its passes.
 type objUnit struct {
 	o     *object
@@ -318,7 +338,7 @@ func (u *objUnit) Adopt(children []*built) error {
 	u.lines = make([][]linetable.Record, len(children))
 	offset := 0
 	for i, c := range children {
-		if u.decls[i].dropped {
+		if u.decls[i].dropped || u.decls[i].absent || c.partial {
 			continue
 		}
 		files[i] = c.file
@@ -341,7 +361,7 @@ func (u *objUnit) Adopt(children []*built) error {
 	}
 	u.kids = make([]*layout.Node, 0, len(children))
 	for i, c := range children {
-		if !u.decls[i].dropped {
+		if !u.decls[i].dropped && !u.decls[i].absent && !c.partial {
 			u.kids = append(u.kids, u.decls[i].node(i, c))
 		}
 	}
@@ -449,6 +469,12 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [
 		return nil, 0, o.cur.at(err)
 	}
 	o.rec.readsDone()
+	if o.gone.unlinked {
+		// A child with no program leaves nothing to link in its place. The
+		// object ends here, with its interface, which is what its parent needs
+		// of it.
+		return &built{o: o, partial: true, iface: o.interfaceEntries()}, 0, nil
+	}
 	// What comes next is the limits of the program's size: its image, its
 	// variables' space, the DEBUG data. A compile that holds an error does not
 	// report them, since the program they measure is not complete.
@@ -479,7 +505,14 @@ func (o *object) importChildren(decls []objDecl, files [][]byte, children []*bui
 	out := make([]objfile.File, len(decls))
 	for id, d := range decls {
 		invalid := &Error{Msg: string(errtext.InvalidObjectImage(jsstr.Base(d.spec, ""))), Pos: d.pos}
-		if d.dropped {
+		if d.absent {
+			// A child with no file has no interface: every member is there.
+			continue
+		}
+		if d.dropped || children[id].partial {
+			if children[id].partial {
+				o.gone.unlinked = true
+			}
 			if err := o.importEntries(id, children[id].iface, 0, invalid); err != nil {
 				return nil, err
 			}

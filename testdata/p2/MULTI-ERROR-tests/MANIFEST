@@ -24,6 +24,18 @@ case case_body
 	step top.spin2:9 blank 9
 	step top.spin2:11 blank 11
 
+# A member the child lacks is reported at each use; the member of a constant
+# comes before the undefined name of the line above it, as the two are found in
+# different passes, and a method's uses follow in source order.
+case child_lacking_members
+	file kid.spin2
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:6 replace 6 "k.NOSUCH1" "1"
+	step top.spin2:5 replace-all X1 1
+	step top.spin2:9 replace 9 "k.nosuch2(x)" "1"
+	step top.spin2:10 replace 10 "k.nosuch3" "1"
+
 # A line of data that fails has a size not known, so the error of a FIT that
 # depends on the address after it is not reported: the reference reports it once
 # the line is repaired.
@@ -104,6 +116,35 @@ case limit_cut_off
 	step top.spin2:5 blank 5
 	step top.spin2:7 blank 7
 
+# A name that is not defined is reported at its first use and then is unknown
+# and silent: the constants that hold it, and the method that uses them, give no
+# error of their own.
+case missing_con_names
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:3 replace-all X1 1
+	step top.spin2:4 replace-all X2 1
+	step top.spin2:9 replace-all nosuch 1
+
+# A divisor that is not defined is unknown, not zero: no division error is
+# reported for it.
+case missing_name_in_divisor
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:3 replace-all X1 2
+	step top.spin2:6 replace-all X2 2
+	step top.spin2:7 replace-all X3 2
+	step top.spin2:8 blank 8
+
+# An array size that is not defined is unknown, not zero: no size error is
+# reported for it, and the uses of the array are silent.
+case missing_var_sizes
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:5 replace-all X1 4
+	step top.spin2:6 replace-all X2 3
+	step top.spin2:11 blank 11
+
 # The child's errors are reported first, as the child is compiled first, then
 # the parent's.
 case parent_and_child
@@ -149,3 +190,13 @@ case structure_use
 	step top.spin2:7 blank 7
 	step top.spin2:9 blank 9
 	step top.spin2:11 blank 11
+
+# Two OBJ lines name files that are not there: each is reported once at its OBJ
+# line, a missing object takes every member, and the error of the method after
+# them is still reported.
+case two_missing_objects
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:2 file gone1.spin2
+	step top.spin2:3 file gone2.spin2
+	step top.spin2:8 replace-all nosuch 1

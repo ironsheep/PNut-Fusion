@@ -1,0 +1,2 @@
+PUB get(v) : r
+  r := v

@@ -60,6 +60,10 @@ func (o *object) debugWillEmit() (bool, error) {
 	if err != nil {
 		return false, err
 	}
+	if !bit.resolved {
+		// Whether the statement compiles to anything depends on the bit.
+		return false, unknownValue
+	}
 	if bit.v > 31 {
 		return false, errtext.DebugMaskBit
 	}

@@ -278,7 +278,7 @@ const failedConstructs = "PUB main() | x, y\n" + //  1
 	"    other: y := nosuch6\n" + //                14
 	"  orgh\n" + //                                 15
 	"    mov x, #1\n" + //                          16
-	"    add x, #nosuch7\n" + //                    17
+	"    add x, #1 +\n" + //                        17
 	"  end\n" + //                                  18
 	"  org $ & $FF\n" + //                          19
 	"    nop\n" + //                                20

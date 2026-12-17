@@ -432,6 +432,10 @@ func (o *object) compileBlock(col int) error {
 		first := c.mark()
 		o.addrUsed = false
 		t, err := o.getObj()
+		if err == nil && o.unknownMember {
+			// The member is reported already, where it was first met.
+			err = unknownValue
+		}
 		if err != nil {
 			// The line starts with a child object's member that the child
 			// does not have, and is passed over as a statement that failed,
@@ -1046,12 +1050,19 @@ func (o *object) getRange() (int, int, error) {
 	if err != nil {
 		return 0, 0, err
 	}
+	if !v.resolved {
+		// The table of cases is laid out by their values.
+		return 0, 0, unknownValue
+	}
 	lo := int(int32(v.v))
 	hi := lo
 	if o.cur.accept(spin2.TypeDotdot) {
 		v, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
 			return 0, 0, err
+		}
+		if !v.resolved {
+			return 0, 0, unknownValue
 		}
 		hi = int(int32(v.v))
 		if lo > hi {

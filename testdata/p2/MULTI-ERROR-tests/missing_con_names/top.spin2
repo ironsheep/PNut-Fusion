@@ -1,0 +1,9 @@
+CON
+  A = 5
+  B = X1 + 1
+  C = X2 * 2
+  D = A + B + C
+
+PUB main() | x
+  x := D + B + C
+  x := nosuch

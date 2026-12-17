@@ -1,0 +1,8 @@
+CON
+  A = 10
+  B = A / X1
+
+PUB main() | x
+  x := 100 / X2
+  x := A // X3
+  x := A +

@@ -1,0 +1,11 @@
+CON
+  N = 4
+
+VAR
+  long buf[X1]
+  byte raw[X2 * 2]
+  long ok[N]
+
+PUB main() | x
+  x := buf[0] + raw[1] + ok[0]
+  x := ok[1] +
