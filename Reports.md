@@ -51,6 +51,7 @@ Where they are written:
 - `--doc` and `--archive` are the last files written, and the archive is the very last.
 - A build that fails writes none of them.
 - `-t` writes no file: it prints the tree after the files are written.
+- With `-u` each report describes the program that is left, so the tree lists the objects `-u` kept, and `-m` adds a `REMOVED` section at the end of the map ([DeadCodeRemoval](DeadCodeRemoval.md#the-report)).
 
 `--openspin` has reports of its own, and they are OpenSpin's text for text: [CommandLine](CommandLine.md#openspins-command-line) says what they are.
 

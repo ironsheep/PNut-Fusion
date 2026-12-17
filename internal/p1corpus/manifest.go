@@ -32,7 +32,7 @@ type Term string
 // stands for; the harness translates a term for the compiler it drives.
 const (
 	Quiet           Term = "quiet"            // -q: no banner, no text but errors
-	Unused          Term = "unused"           // -u: unused method elimination
+	Unused          Term = "unused"           // -u: OpenSpin's unused method elimination; PNut-Fusion's own -u is its dead-code removal
 	Listing         Term = "listing"          // -v: the verbose listing
 	Doc             Term = "doc"              // -d: documentation mode
 	Tree            Term = "tree"             // -t: the object file tree only

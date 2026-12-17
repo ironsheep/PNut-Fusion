@@ -1,5 +1,7 @@
 exit 0
 Removed unused code: 2 DAT regions
 Hub bytes freed: 12 program, 0 variables
+Kept whole, reached at run time: 1 place (listed with -v and in the map)
 Removed DAT region at top.spin2:14
 Removed DAT region at top.spin2:17
+Reached at run time: DAT region at top.spin2:11, address taken at top.spin2:8

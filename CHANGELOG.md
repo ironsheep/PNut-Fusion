@@ -1,5 +1,36 @@
 # Changelog
 
+## [v0.3.0] (2026-12-16)
+
+Dead-code removal for both chips with one option, `-u`, and an executable that is now `pnuts`.
+
+Without `-u` the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+
+### New Features
+
+- `-u` leaves out the methods, objects, variables and DAT regions a program never reaches, on P2 and on P1, and never makes the image larger. Without `-u` no output changes. [DeadCodeRemoval](DeadCodeRemoval.md) says what is kept and why.
+- **`-u` report**: what was removed by kind, the hub bytes freed, and a line for each thing kept out of caution. `-v` adds each removal, and `-m` ends the map with a `REMOVED` section. [CommandLine](CommandLine.md#removing-unused-code-with--u) shows each form.
+- `{Spin2_Keep}`, `{Spin2_Keep_Begin}` and `{Spin2_Keep_End}` comments keep a method, variables, a DAT region or a whole object that something outside the source uses. Without `-u` they are comments.
+- `-i` on P1 writes the preprocessed source as `name__pre.spin`, beside the source and beside each object it names, as P2 writes `name__pre.spin2`.
+- **Executable name**: the program is `pnuts`. Every package also holds `pnut-fusion`, which behaves the same and names itself by the name it was started as.
+
+### Improvements
+
+- On P1 an object that declares children prints each preprocessor message of its file once, and each of its files counts once toward the limit of 2048 open files. `--openspin` loads the object twice, as OpenSpin does.
+- [P1](P1.md#where-pnut-fusion-differs-from-openspin) lists the file name written as constants and the constant `a >< n` with `n` above 32, two places the P1 compiler gives Parallax's answer and not OpenSpin's.
+
+### Breaking Changes
+
+- **BREAKING**: on P1, and under `--openspin`, `-u` runs PNut-Fusion's removal and not OpenSpin's unused method elimination. Its image differs from OpenSpin's, and the new report replaces the `Unused Method Elimination:` block, so a script that reads the block needs the new lines.
+
+### For contributors
+
+- The source tree checks out on Windows: the three Go files named `con.go`, a Windows device name, are `conblock.go`, and a test holds every tracked path portable.
+- `make regress-dcr-ref` has `pnut-ts` and OpenSpin judge the removal and holds the run-time exposure sites to `testdata/dcr/CENSUS`. `make regress` runs the pruned-program leg and the cases of `testdata/dcr`. [Testing](Testing.md#how-the-golden-suites-run) describes them.
+- `make release-gate` runs fourteen steps, `make regress-dcr-ref` among them.
+- The prune tool, `internal/tools/dcrprune`, writes a program with everything `-u` removes deleted, to reproduce a case a user sends. It is not in a release package.
+- The regression harness stops a compiler process that runs past 3 minutes and fails its case.
+
 ## [v0.2.0] (2026-12-14)
 
 A native Propeller 1 (Spin and PASM) compiler beside the Propeller 2 one, on one command line, with reports for both chips.
@@ -51,5 +82,6 @@ Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLin
 Two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
+[v0.3.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.3.0
 [v0.2.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.2.0
 [v0.1.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.1.0

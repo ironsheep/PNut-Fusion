@@ -37,6 +37,7 @@ Kept variable FYM at MPU-9150_Spin.spin:275 out of caution: address taken at MPU
 Kept variable FZA at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
 Kept variable FZG at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
 Kept variable FZM at MPU-9150_Spin.spin:275 out of caution: address taken at MPU-9150_Spin.spin:590
+Kept whole, reached at run time: 1 place (listed with -v and in the map)
 Removed variable SPROUT at FME.spin:38
 Removed variable SPUD at FME.spin:39
 Removed method SEED at FME.spin:41
@@ -153,3 +154,4 @@ Removed method SETFIFO at MPU-9150_Spin.spin:1153
 Removed method FACTORYRESET at MPU-9150_Spin.spin:1168
 Removed method I2CREADPAGE at MPU-9150_Spin.spin:1537
 Removed method I2CWRITEPAGE at MPU-9150_Spin.spin:1552
+Reached at run time: DAT region at FME.spin:485, run-time index at FME.spin:458

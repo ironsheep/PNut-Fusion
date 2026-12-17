@@ -215,7 +215,7 @@ func (c dcrCase) stage(t testing.TB) legAProgram {
 }
 
 // reportLine is a line of the compiler's output that tells what removal did.
-var reportLine = regexp.MustCompile(`^(Removed |Hub bytes freed|Nothing removed|Kept |Removal not applied)`)
+var reportLine = regexp.MustCompile(`^(Removed |Hub bytes freed|Nothing removed|Kept |Reached at run time|Removal not applied)`)
 
 // programPrefix is how the compiler's lines begin, by the name it runs as.
 var programPrefix = regexp.MustCompile(`^pnut[a-z-]*: `)

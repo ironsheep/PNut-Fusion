@@ -15,8 +15,9 @@
 //     (BannerVersion);
 //   - how an eeprom image follows from its program part, so only the program
 //     part is kept (DeriveEeprom, ProgramPart);
-//   - which part of a PROGRAMS removal leg's stdout is kept, and the grammar
-//     it must follow (RemovalBlock);
+//   - which part of a PROGRAMS removal leg's stdout, OpenSpin's unused method
+//     elimination block, is kept, and the grammar it must follow
+//     (RemovalBlock);
 //   - which golden files an outcome of a run makes (Names.Goldens), what a
 //     default compile is (DefaultCompile) and the eeprom compile that proves
 //     the derivation rule for it (DerivedEepromRun);

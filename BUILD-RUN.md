@@ -28,6 +28,7 @@ Additional pages:
 
 - [README](README.md) - what PNut-Fusion is and how to install it
 - [Testing](Testing.md) - how outside testers compare PNut-Fusion with PNut
+- [DeadCodeRemoval](DeadCodeRemoval.md) - what `-u` removes, and how to send us a case
 - [Coverage](Coverage.md) - what the regression suite exercises
 - [PACKAGING](PACKAGING.md) - how a release is built and published
 
@@ -88,7 +89,7 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make build` | builds `dist/pnuts` | no |
 | `make test` | unit tests, race detector on | no |
 | `make lint` | `golangci-lint run ./...`, the same version CI uses | no |
-| `make regress` | builds `dist/pnuts` and runs the P2 golden corpus and the P1 cases against that binary | no |
+| `make regress` | builds `dist/pnuts` and runs the P2 golden corpus, the P1 cases, the pruned-program leg over both corpora and the dead-code-removal cases (`testdata/dcr`) against that binary | no |
 | `make regress-inproc` | the same suites with the compiler called from the test process, for development speed; it certifies nothing | no |
 | `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes, `pnut-ts` |
 | `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |
@@ -98,7 +99,8 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make p1-tools` | builds the P1 reference tools into `dist/ref/` from the sources listed in [The P1 reference tools](#the-p1-reference-tools); a second run rebuilds nothing | no, it builds them |
 | `make p1-openspin`, `make p1-spinc`, `make p1-openspin-gcov` | build only OpenSpin, only `spinc`, or only OpenSpin's coverage build; each P1 target below builds the one it uses | no, each builds its tool |
 | `make regress-p1-ref` | the P1 golden corpus (`testdata/p1`) against the pinned OpenSpin, which must report the level `testdata/p1/REFERENCE` names. `P1_PARALLEL=<n>` sets how many OpenSpin processes run at once, one by default | yes, OpenSpin |
-| `make regress-p1-spinc` | the P1 corpus's default and unused-method compiles with `spinc`, set against the goldens; its list of disagreements must equal `testdata/p1/spinc-classes.txt` | yes, `spinc` |
+| `make regress-p1-spinc` | the P1 corpus's default and `-u` compiles with `spinc`, set against the goldens; its list of disagreements must equal `testdata/p1/spinc-classes.txt` | yes, `spinc` |
+| `make regress-dcr-ref` | `pnut-ts` and OpenSpin judge dead-code removal: each is given the pruned source of every corpus program and DCR case (Leg B) and of each with one more kept item deleted (Leg C), and the run-time exposure sites must equal `testdata/dcr/CENSUS`. `DCR_PARALLEL=<n>` sets how many reference processes run at once, one by default; `DCR_FLAGS=-update-census` and `-update-golds` write the census and the DCR golds | yes, `pnut-ts` and OpenSpin |
 | `make p1-refcover` | OpenSpin's line coverage over every run of the P1 corpus, into `dist/p1-refcover/` | yes, OpenSpin's coverage build |
 | `make p1-coverage-check` | every OpenSpin line the corpus does not run must be reviewed in `coverage/openspin-reviewed.json`. Exit codes as `make coverage-check` | no, it reads the `make p1-refcover` report |
 | `make doc-audit` | reports where the tracked documents have drifted from the built binary: ORPHAN, DUPLICATE and COUNT findings, and POINTER findings for a tracked file that names a git-ignored folder or a working record. `DOC_AUDIT_FLAGS=-strict` makes any finding exit 1 | no |
@@ -108,6 +110,8 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make clean` | removes `dist/` | no |
 
 The version in the binary comes from `VERSION`, which defaults to `git describe`. A release build gets it from the tag. `make build VERSION=0.1.0` shows what a release binary prints.
+
+The prune tool is not a make target and is not in a release package. From the top of a clone, `go run ./internal/tools/dcrprune [-I dir]... [-D symbol]... [-p1 | -p2] top.spin2 outdir` writes a program with everything `-u` removes deleted, which is how we reproduce a case that a user sends ([DeadCodeRemoval](DeadCodeRemoval.md#sending-us-a-case)).
 
 ## The P1 reference tools
 

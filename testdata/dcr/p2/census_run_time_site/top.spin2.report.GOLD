@@ -1,4 +1,6 @@
 exit 0
 Removed unused code: 1 variable
 Hub bytes freed: 0 program, 4 variables
+Kept whole, reached at run time: 1 place (listed with -v and in the map)
 Removed variable SPARE at top.spin2:8
+Reached at run time: VAR statement at top.spin2:4, address taken at top.spin2:12

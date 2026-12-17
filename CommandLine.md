@@ -38,6 +38,7 @@ Additional pages:
 
 - [README](README.md) - what PNut-Fusion is and how to install it
 - [P1](P1.md) - what the P1 compiler does, and where it differs from OpenSpin
+- [DeadCodeRemoval](DeadCodeRemoval.md) - what `-u` removes and keeps, the keep marker, and how to send us a case
 - [Reports](Reports.md) - the listing, the map, the interface document and the project archive
 - [Preprocessor](Preprocessor.md) - `-D`, `-U`, `-I` and the directives they feed
 - [Porting](Porting.md) - what PNut-Fusion accepts that PNut does not
@@ -209,6 +210,8 @@ Type the letter as the table gives it. Under `--openspin` the letters are OpenSp
 
 On either chip, `-u` (`--unused`) leaves out of the program what no code reaches: methods, objects (an `OBJ` line whose object nothing calls, with everything below it), variables and DAT regions. The compiler compiles the whole program once to learn what it uses, then compiles what it uses, and every output (the `.bin`, `.flash`, `.obj`, listing, map, `-t` and `--doc`) describes that second program. Without `-u` not one byte or message changes.
 
+[DeadCodeRemoval](DeadCodeRemoval.md) says what is kept and why, how to write a `VAR` statement for each cog stack so it can go, and how to send us a program that `-u` breaks. This section is the option and its report.
+
 What was removed is reported on the lines before the files written. `-q` leaves the report out, so `-u -q` prints only the `Wrote` lines. Each line begins with the program name, as every message does:
 
 | Line | Meaning |
@@ -217,9 +220,10 @@ What was removed is reported on the lines before the files written. `-q` leaves 
 | `Hub bytes freed: <n> program, <n> variables` | the bytes the program and its variables took before and no longer take |
 | `Nothing removed.` | nothing was unused, or the program has no `PUB` (a PASM-only program), which has nothing to start from |
 | `Kept <kind> <name> at <file>:<line> out of caution: <reason> at <file>:<line>` | one line for each pin or marker that kept something nothing calls: the thing it kept and where it is, then the reason and where the pin is (the reasons are `address taken`, `run-time index`, `constant index past the variable`, `size override past the variable`, `hub address`, `unclassed address use`, `code runs on`, `constant length crosses`, `keep marker` and, on P2, `removing it would misalign a later long`, for a variable whose removal would move a long, at the place the line gives, off a multiple of four, where its accesses take a byte more) |
+| `Kept whole, reached at run time: <n> places (listed with -v and in the map)` | the program has [run-time exposure sites](DeadCodeRemoval.md#exposure-sites): a `VAR` statement or DAT region kept whole beside something removed, reached by an index or length known only at run time. Not printed when there are none |
 | `Removal not applied: $ is read outside DAT at <file>:<line>[, <file>:<line>...]; removal would move what it reads, so the output is the default build` | the program reads `$` in a `VAR` block or a method, where its value depends on the DAT before it; nothing is removed and every output is the default build's (P2 only: P1 reads `$` only in a PASM operand) |
 
-With `-v` the itemised list follows: one `Removed <kind> <name> at <file>:<line>` line for each method, object, variable and DAT region (a DAT region has no name, so its line has none), in the order of the files and lines. The listing (`-l`) describes the program that is left and has no list of its own. The map written under `-u` ends with a `REMOVED` section that lists the same items ([the map's format](docs/internals/MAP-File-Format.md)).
+With `-v` the itemised list follows: one `Removed <kind> <name> at <file>:<line>` line for each method, object, variable and DAT region (a DAT region has no name, so its line has none), in the order of the files and lines, and then one `Reached at run time: <unit> at <file>:<line>, <reason> at <file>:<line>` line for each run-time site, naming the `VAR` statement or DAT region and each access to it. The listing (`-l`) describes the program that is left and has no list of its own. The map written under `-u` ends with a `REMOVED` section that lists the same items, and a `REACHED` row for each run-time access ([the map's format](docs/internals/MAP-File-Format.md)).
 
 The sources:
 
@@ -450,7 +454,7 @@ usage: pnuts --openspin
          <name.spin>            spin file to compile
 ```
 
-The date on the second line is the day the compiler was built.
+The date on the second line is the day the compiler was built. The `-u` line is OpenSpin's own wording: the option is read as OpenSpin reads it, and it runs [the removal both chips share](#removing-unused-code-with--u).
 
 Its reports are OpenSpin's, text for text, and they are not the reports of the [unified command line](Reports.md). `-v` without `-q` or `-c` prints the top object's listing after the program's size: a line for every symbol it defines, the count of longs distilled, and the object's bytes. `-d` with it adds the object's documentation. `-s` prints the top object's constants and PUB methods. `-t` prints the object tree and `-f` lists the files the compile opened. These three write no image, and exit with 0 when the program compiles, where OpenSpin exits with 1 ([P1](P1.md#command-line-and-reports)). The listing, and with `-d` the documentation, each have a buffer of 2,000,000 bytes, and an object whose text does not fit its buffer fails with `List is too large`, with or without `-v`.
 
@@ -543,11 +547,12 @@ pnuts: ERROR- Output file [top.spin2] would overwrite the source
 - a file ending in `.spin`, which `pnut-ts` refuses as not a `.spin2` file, is compiled for P1;
 - a name with no extension is compiled for P1 when only `name.spin` exists, which `pnut-ts` reports as a file that does not exist, and is refused when `name.spin` and `name.spin2` both exist, where `pnut-ts` compiles `name.spin2`.
 
-Three more differences come with the target words and the reports:
+Four more differences come with the target words, the reports and the removal:
 
 - `-p1` and `-p2` are target words. OpenSpin reads any word that starts with `-p` as its `-p`, which turns its preprocessor off, so it would read `-p1` that way. PNut-Fusion takes `-p1`, `-p2` and `--openspin` out of the command line first, wherever they stand, and `--openspin` then reads every other word as OpenSpin does, a bare `-p` included ([below](#openspins-command-line)).
 - `-m` and `-M`, and `-u` and `-U`, are different options on both chips ([the note](#options-that-differ-only-by-case)).
 - `--doc` writes the top object's interface document, which `pnut-ts` does not have; its lines end with LF on every system, and a method's doc comments end at the next `PUB` or `PRI` ([Reports](Reports.md#line-endings-and-where-doc-comments-stop)).
+- `-u` removes the methods, objects, variables and DAT regions a P2 program never reaches, which `pnut-ts` cannot. Without `-u` the output is the same as `pnut-ts`'s, byte for byte, and a `{Spin2_Keep}` comment is a comment ([DeadCodeRemoval](DeadCodeRemoval.md)).
 
 ### File names and letter case
 

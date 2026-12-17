@@ -729,12 +729,12 @@ already gone, and this one lists what was left out.
 
 | Column | Content |
 |---|---|
-| `Kind` | `METHOD`, `OBJECT` (an `OBJ` line whose object nothing calls, and everything below it), `VAR` or `DAT` (a DAT region) |
-| `Name` | the method, `OBJ` or variable name; `-` for a DAT region, which has none |
-| `Source` | the declaring file, written as in a `Source` cell, a colon, and the line where it begins |
+| `Kind` | `METHOD`, `OBJECT` (an `OBJ` line whose object nothing calls, and everything below it), `VAR` or `DAT` (a DAT region); or `REACHED`, a run-time access to a `VAR` statement or DAT region that was kept whole beside something removed |
+| `Name` | the method, `OBJ` or variable name; `-` for a DAT region, which has none; for `REACHED`, the reason of the access, `of`, and the unit with its first line (`run-time index of VAR statement at top.spin2:1`) |
+| `Source` | the declaring file, written as in a `Source` cell, a colon, and the line where it begins; for `REACHED`, the place of the access |
 
-Rows are in the order of file, then line. A build with nothing removed, and a
-build to which removal was not applied (a program with no `PUB`, or one that
+The removed items come first, in the order of file, then line, and the `REACHED` rows follow them in the order of the units. A build with nothing removed and no
+`REACHED` row, and a build to which removal was not applied (a program with no `PUB`, or one that
 reads `$` outside DAT), holds the single line `  (none)`.
 
 ---

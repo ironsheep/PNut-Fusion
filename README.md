@@ -12,9 +12,9 @@ A Parallax Propeller Spin/PASM (P1) and Spin2/PASM2 (P2 or P2X8C4M64P) compiler 
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-PNut-Fusion compiles Spin and PASM for the P1, and Spin2 and PASM2 for the P2, as one native executable for Windows, macOS and Linux. For the P2 it reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. For the P1 it writes the `.binary`, `.eeprom` and `.dat` images, the same bytes OpenSpin writes for a program OpenSpin compiles correctly. There is nothing to install beside it: no Node, no runtime.
+PNut-Fusion compiles Spin and PASM for the P1, and Spin2 and PASM2 for the P2, as one native executable for Windows, macOS and Linux. For the P2 it reads the same options as PNut-TS (`pnut-ts`) and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics. For the P1 it writes the `.binary`, `.eeprom` and `.dat` images, the same bytes OpenSpin writes for a program OpenSpin compiles correctly, when you do not ask for `-u`. There is nothing to install beside it: no Node, no runtime.
 
-**This is release 0.2.0, which adds the P1.** A file ending in `.spin` is compiled for the P1 and a file ending in `.spin2` for the P2, and `-p1`, `-p2` and `--openspin` choose instead ([CommandLine](CommandLine.md#choosing-the-chip)). Removing unused code from the output beyond what OpenSpin's `-u` does is planned, and is not part of this release. Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference, and where it differs from OpenSpin, [P1](P1.md#where-pnut-fusion-differs-from-openspin) does.
+**Release 0.3.0 adds dead-code removal.** The program is now `pnuts`, with `pnut-fusion` as a second name for it. A file ending in `.spin` is compiled for the P1 and a file ending in `.spin2` for the P2, and `-p1`, `-p2` and `--openspin` choose instead ([CommandLine](CommandLine.md#choosing-the-chip)). `-u` leaves out the methods, objects, variables and DAT your program never reaches, on either chip, and tells you what it left out ([DeadCodeRemoval](DeadCodeRemoval.md)). Where PNut-Fusion differs from `pnut-ts`, [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists each difference, and where it differs from OpenSpin, [P1](P1.md#where-pnut-fusion-differs-from-openspin) does.
 
 ## Table of Contents
 
@@ -30,6 +30,7 @@ Additional pages:
 
 - [PNut-Fusion Command-line](CommandLine.md) - command line reference, and where we differ from pnut-ts
 - [PNut-Fusion P1](P1.md) - what the P1 compiler does, and where we differ from OpenSpin
+- [PNut-Fusion Dead-Code Removal](DeadCodeRemoval.md) - what `-u` removes and keeps on either chip, the keep marker, and how to send us a case
 - [PNut-Fusion Reports](Reports.md) - the listing, the memory map, the interface document and the project archive
 - [PNut-Fusion Preprocessor](Preprocessor.md) - conditional compilation support
 - [PNut-Fusion Porting Guide](Porting.md) - what PNut-Fusion accepts that PNut does not
@@ -48,7 +49,8 @@ Additional pages:
 The features of this implementation are:
 
 - A full P2 compiler (equivalent to PNut on Windows) for all platforms, as one executable written in Go
-- A full P1 compiler, which writes the `.binary`, `.eeprom` and `.dat` images. With `-u` it removes the unused methods and objects OpenSpin's `-u` removes. [P1](P1.md) lists the places where it corrects OpenSpin's mistakes, and `-i` writes the P1 preprocessed source
+- A full P1 compiler, which writes the `.binary`, `.eeprom` and `.dat` images. [P1](P1.md) lists the places where it corrects OpenSpin's mistakes, and `-i` writes the P1 preprocessed source
+- Dead-code removal on both chips with one option, `-u`: it leaves out the methods, objects, variables and DAT regions the program never reaches, reports what it left out and how many hub bytes that freed, and never makes the image larger. A `{Spin2_Keep}` comment keeps what only something outside your source uses. Without `-u` the output does not change. [DeadCodeRemoval](DeadCodeRemoval.md) has the rules
 - Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against the PNut-TS 1.55.13 regression corpus of 893 golden cases
 - A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). `--openspin` reads the rest of the command line as OpenSpin does
 - A full featured light-weight [preprocessor](Preprocessor.md), and OpenSpin's own dialect on the P1
@@ -91,7 +93,7 @@ Install .zip files available for each release:
 
 **NOTE:** *where {MMmmpp} is the packed release version. (E.g., 000100 means v0.1.0, 010003 means v1.0.3)*
 
-The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **P1.md**, **Reports.md**, **Preprocessor.md**, **Porting.md**, **ERRATA.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
+The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **P1.md**, **DeadCodeRemoval.md**, **Reports.md**, **Preprocessor.md**, **Porting.md**, **ERRATA.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
 
 The general steps:
 

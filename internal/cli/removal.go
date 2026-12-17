@@ -65,7 +65,56 @@ func (r *removal) summary() []string {
 	} else {
 		lines = append(lines, nothingRemoved)
 	}
-	return append(lines, r.cautions()...)
+	lines = append(lines, r.cautions()...)
+	if n := len(r.runTimeSites()); n > 0 {
+		places := "places"
+		if n == 1 {
+			places = "place"
+		}
+		lines = append(lines, fmt.Sprintf("Kept whole, reached at run time: %d %s (listed with -v and in the map)", n, places))
+	}
+	return lines
+}
+
+// runTimeSite is a VAR statement or DAT region that a pin of kept code keeps
+// whole beside something removal removed, with the accesses to it whose length
+// or index is known only at run time.
+type runTimeSite struct {
+	unit dce.Span
+	kind dce.Kind
+	pins []dce.Pin
+}
+
+// runTimeSites is the exposure sites of the build that have a run-time access,
+// in the order of the units' places. A site whose accesses are all settled at
+// compile time is not one.
+func (r *removal) runTimeSites() []runTimeSite {
+	if r.used == nil {
+		return nil
+	}
+	var sites []runTimeSite
+	for _, x := range r.used.Exposures() {
+		site := runTimeSite{unit: x.At, kind: x.Unit.Kind}
+		for _, p := range x.Pins {
+			if p.Class == dce.RunTime {
+				site.pins = append(site.pins, p)
+			}
+		}
+		if len(site.pins) > 0 {
+			sites = append(sites, site)
+		}
+	}
+	return sites
+}
+
+// text is the site as a report line says it: the unit, and each access to it
+// with where it is.
+func (s runTimeSite) text() string {
+	parts := []string{s.kind.String() + " at " + s.unit.Pos().String()}
+	for _, p := range s.pins {
+		parts = append(parts, p.Reason.String()+" at "+p.At.String())
+	}
+	return strings.Join(parts, ", ")
 }
 
 // nothingRemoved is the report of a program from which nothing was left out.
@@ -135,6 +184,9 @@ func (r *removal) items() []string {
 	for _, it := range r.removed() {
 		lines = append(lines, "Removed "+describe(it))
 	}
+	for _, s := range r.runTimeSites() {
+		lines = append(lines, "Reached at run time: "+s.text())
+	}
 	return lines
 }
 
@@ -167,6 +219,14 @@ func (r *removal) mapRows() []mapfile.Removed {
 			row.Kind, row.Name = "DAT", "-"
 		}
 		rows = append(rows, row)
+	}
+	for _, s := range r.runTimeSites() {
+		for _, p := range s.pins {
+			rows = append(rows, mapfile.Removed{
+				Kind: "REACHED", Name: p.Reason.String() + " of " + s.kind.String() + " at " + s.unit.Pos().String(),
+				File: p.At.File, Line: p.At.Line,
+			})
+		}
 	}
 	return rows
 }
