@@ -10,6 +10,8 @@
 // target's.
 package objtree
 
+import "github.com/ironsheep/PNut-Fusion/internal/errlist"
+
 // Target compiles the objects of one language. S is a loaded source file, D
 // a child declaration as the language writes it, and R what an object
 // compiles to, which is what its parent takes of it.
@@ -44,7 +46,17 @@ type Unit[D, R any] interface {
 	Finish() (R, int, error)
 }
 
-// Limits are how deep a walk lets objects nest, and when it checks.
+// Resumer is a Unit whose target keeps state the compile of a child changes:
+// the walk calls Resume when a child of the object failed and the walk goes
+// on with the object's next child (Limits.Errors), so that the target can put
+// back what the failed compile left, and compile the next child as it would
+// after a child that compiled.
+type Resumer interface {
+	Resume()
+}
+
+// Limits are how deep a walk lets objects nest, and when it checks, and how
+// many errors it reports.
 type Limits struct {
 	// Levels is the most objects a program may nest, the top object's among
 	// them.
@@ -53,15 +65,31 @@ type Limits struct {
 	// loaded, as OpenSpin does; otherwise the file is loaded first, as PNut
 	// does, so a file that cannot be loaded is reported before the depth.
 	DepthBeforeLoad bool
+	// Errors is where the walk reports the error of a child object that
+	// failed, and is told whether to go on. Nil ends the walk at the first
+	// error.
+	Errors *errlist.Collector
 }
 
 // Compile compiles the object src and, first, the objects it declares, down
 // to the objects that declare none. A declaration that would nest beyond
-// limits.Levels ends the compile with the target's TooDeep, before its object
-// is compiled, and before or after its file is loaded as limits say.
+// limits.Levels fails with the target's TooDeep, before its object is
+// compiled, and before or after its file is loaded as limits say.
 //
 // It returns what the top object compiled to and the bytes the distillers
 // removed from it and from every object compiled for it.
+//
+// With no limits.Errors, the first error ends the compile, and is returned as
+// the target gave it. Otherwise the error of a child that fails, in its file,
+// its first pass or its second, is reported to limits.Errors, and the walk
+// goes on with the child's next sibling while the collector lets it, first
+// telling the parent, if it is a Resumer. An object a child of which failed
+// is not finished, since it lacks that child's result: it fails in turn with
+// errlist.ErrRecorded, adding nothing to the list, and its own parent goes on
+// with the next sibling the same way. So
+// every object a failed object is not below is compiled, and none above it is
+// finished. A declaration too deep fails its parent at once, since every
+// declaration after it is as deep.
 func Compile[S, D, R any](t Target[S, D, R], src S, limits Limits) (R, int, error) {
 	var none D
 	w := walk[S, D, R]{target: t, limits: limits}
@@ -84,24 +112,28 @@ func (w *walk[S, D, R]) object(src S, d D, depth int) (R, int, error) {
 	decls := u.Children()
 	children := make([]R, len(decls))
 	removed := 0
+	failed := false
 	tooDeep := depth+1 >= w.limits.Levels
 	for i, decl := range decls {
-		if tooDeep && w.limits.DepthBeforeLoad {
-			return zero, 0, w.target.TooDeep(decl)
-		}
-		child, err := w.target.Load(decl)
+		r, n, err := w.child(decl, depth, tooDeep)
 		if err != nil {
-			return zero, 0, err
-		}
-		if tooDeep {
-			return zero, 0, w.target.TooDeep(decl)
-		}
-		r, n, err := w.object(child, decl, depth+1)
-		if err != nil {
-			return zero, 0, err
+			if end := w.limits.Errors.Add(err); end != nil {
+				return zero, 0, end
+			}
+			failed = true
+			if tooDeep {
+				break
+			}
+			if r, ok := u.(Resumer); ok {
+				r.Resume()
+			}
+			continue
 		}
 		children[i] = r
 		removed += n
+	}
+	if failed {
+		return zero, 0, errlist.ErrRecorded
 	}
 	if err := u.Adopt(children); err != nil {
 		return zero, 0, err
@@ -111,4 +143,22 @@ func (w *walk[S, D, R]) object(src S, d D, depth int) (R, int, error) {
 		return zero, 0, err
 	}
 	return r, removed + own, nil
+}
+
+// child loads and compiles the object the declaration decl names, in an
+// object depth levels below the top; tooDeep says decl is past the levels
+// objects nest to.
+func (w *walk[S, D, R]) child(decl D, depth int, tooDeep bool) (R, int, error) {
+	var zero R
+	if tooDeep && w.limits.DepthBeforeLoad {
+		return zero, 0, w.target.TooDeep(decl)
+	}
+	src, err := w.target.Load(decl)
+	if err != nil {
+		return zero, 0, err
+	}
+	if tooDeep {
+		return zero, 0, w.target.TooDeep(decl)
+	}
+	return w.object(src, decl, depth+1)
 }

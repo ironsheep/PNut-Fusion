@@ -3,6 +3,7 @@ package cli
 import (
 	"cmp"
 	"io"
+	"strconv"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cli/cmdline"
@@ -59,6 +60,17 @@ func (r *reporter) enableVerbose() {
 
 // error writes msg to stderr as an error.
 func (r *reporter) error(msg string) { r.line(r.stderr, "ERROR- "+msg) }
+
+// notice writes msg to stderr as a line about the run that is not an error:
+// one that qualifies the diagnostics before it. It is shown with or without
+// -q.
+func (r *reporter) notice(msg string) { r.line(r.stderr, msg) }
+
+// stoppedAfter is the line a compile cut off at its limit of n errors ends
+// with: there are more errors than it reported.
+func stoppedAfter(n int) string {
+	return "Stopped after " + strconv.Itoa(n) + " errors; use --max-errors 0 to report them all"
+}
 
 // diagnostic writes a message about a source line to stderr in the format
 // --diagnostics chose: its first line, then any facts it carries, each line

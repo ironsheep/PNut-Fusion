@@ -191,7 +191,7 @@ var (
 	// leftOutOptions do not change the image: they name or add outputs, report,
 	// use the cache, or are searched for beside the files the archive holds.
 	leftOutOptions = []string{
-		"List", "ListVerbose", "Map", "Tree", "Verbose", "AltBin", "Output", "Intermediate", "Diagnostics",
+		"List", "ListVerbose", "Map", "Tree", "Verbose", "AltBin", "Output", "Intermediate", "Diagnostics", "MaxErrors",
 		"Obj", "Doc", "Archive", "Include", "Cache", "CacheDir", "CacheClear", "CacheVerify",
 		"Log", "Regression", "Pass",
 	}

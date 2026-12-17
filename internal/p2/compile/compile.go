@@ -5,6 +5,7 @@ import (
 	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
@@ -161,11 +162,25 @@ func (o *object) mapRecord(b *built, code, downloaded []byte, vars int, pasm boo
 }
 
 // Compile compiles the top object, whose tokens are toks, and the objects
-// its OBJ blocks name, which the session's Objects supply. A compile error is
-// returned as an *Error. The result is the program as the session's options
-// make it: a DEBUG build has the debugger and its records in its image, and
-// a build asked for a flash image has one.
+// its OBJ blocks name, which the session's Objects supply. The result is the
+// program as the session's options make it: a DEBUG build has the debugger
+// and its records in its image, and a build asked for a flash image has one.
+//
+// A compile error is returned as an *Error. A compile given Options.Errors
+// goes on past an error, and returns the errors it found as an *errlist.List,
+// with no result; an error that ends it and is not a compile error is the
+// List's End, or, with no error before it, returned as it is.
 func (s *Session) Compile(toks []token.Token) (*Result, error) {
+	s.errs = errlist.New(s.opts.Errors)
+	res, err := s.compile(toks)
+	if err = s.errs.Err(err); err != nil {
+		return nil, err
+	}
+	return res, nil
+}
+
+// compile is Compile's run: it ends at the first error it cannot go on from.
+func (s *Session) compile(toks []token.Token) (*Result, error) {
 	b, removed, err := s.compileTree(toks)
 	if err != nil {
 		return nil, err

@@ -32,6 +32,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
@@ -149,6 +150,11 @@ type Config struct {
 	// interface of the object it names, as the compile that analysed made it,
 	// for an OBJ line Used removes.
 	Interface func(file string) (objfile.Interface, bool)
+	// Errors, when set, lets the compile go on past an error in a child
+	// object and report the errors it finds, up to the Policy's limit
+	// (package errlist). Without it, as with a limit of 1, the compile ends at
+	// its first error and returns it as it is.
+	Errors *errlist.Policy
 
 	// prune is set for a compile a Program runs: what the analysis compile
 	// records of each object's children, and the emit compile replays.
@@ -299,7 +305,10 @@ type Lines struct {
 
 // Compile compiles the program whose top file cfg names. The error is an
 // *Error, source.ErrTooManyFiles for the open past OpenSpin's limit, which
-// OpenSpin reports as "Too many files!", or ErrStopped.
+// OpenSpin reports as "Too many files!", or ErrStopped. A compile given
+// Config.Errors goes on past an error in a child object, and returns the
+// errors it found as an *errlist.List; an error that ends it and is not an
+// *Error is the List's End, or, with no error before it, returned as it is.
 //
 // What the compile opened and the preprocessor's messages are in the Result
 // whether or not it fails.
@@ -309,13 +318,21 @@ func Compile(cfg Config) (*Result, error) {
 	defer func() {
 		res.Opened, res.Messages, res.State = t.opens.Opened(), t.messages, t.state
 	}()
+	return res, t.errs.Err(t.compile(res))
+}
+
+// compile is Compile's run, which fills res: it ends at the first error it
+// cannot go on from.
+func (t *target) compile(res *Result) error {
+	cfg := t.cfg
 	top, err := t.load(cfg.Top, source.Data)
 	if err != nil {
-		return res, err
+		return err
 	}
-	obj, distilled, err := objtree.Compile[*loaded, decl, *Object](t, top, objtree.Limits{Levels: nestLimit, DepthBeforeLoad: true})
+	limits := objtree.Limits{Levels: nestLimit, DepthBeforeLoad: true, Errors: t.errs}
+	obj, distilled, err := objtree.Compile[*loaded, decl, *Object](t, top, limits)
 	if err != nil {
-		return res, err
+		return err
 	}
 	res.Top, res.Distilled = obj, distilled
 	if cfg.DatOnly {
@@ -326,7 +343,7 @@ func Compile(cfg Config) (*Result, error) {
 	if cfg.Lines {
 		res.Lines = res.lines(t.docs, cfg.DatOnly)
 	}
-	return res, nil
+	return nil
 }
 
 // lines is the line table of the compiled program's image, whose lines are

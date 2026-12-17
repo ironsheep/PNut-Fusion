@@ -65,7 +65,10 @@ func NewProgram(opts Options, toks []token.Token) *Program {
 }
 
 // Analyze compiles the whole program, recording what its code names into g,
-// and the $ reads outside DAT, which make removal unsafe.
+// and the $ reads outside DAT, which make removal unsafe. It is the compile of
+// the program that reports its errors, every one the options' Errors policy
+// lets it (Session.Compile); the compiles after it run only on a program it
+// found no error in, and end at their first.
 func (p *Program) Analyze(g *dce.Graph) (prune.Facts, error) {
 	a := &Analysis{Graph: g, FileName: p.fileName}
 	s := p.session(func(o *Options) { o.Analysis = a })
@@ -102,9 +105,10 @@ func sizes(res *Result) prune.Bytes {
 // variables.
 func (r *Result) Sizes() prune.Bytes { return sizes(r) }
 
-// Emit compiles the program keeping what used keeps.
+// Emit compiles the program keeping what used keeps. It ends at its first
+// error.
 func (p *Program) Emit(used *dce.Result) (*Result, error) {
-	s := p.session(func(o *Options) { o.Used = used })
+	s := p.session(func(o *Options) { o.Used, o.Errors = used, nil })
 	s.prune = &pruning{emit: true, left: p.left, keys: p.keys, rekey: p.rekey}
 	return s.Compile(p.toks)
 }
@@ -141,9 +145,9 @@ func isHubExceeded(msg errtext.Error) bool {
 }
 
 // Plain compiles the program as a build without removal does, but for the
-// object cache, which removal does not use.
+// object cache, which removal does not use. It ends at its first error.
 func (p *Program) Plain() (*Result, error) {
-	return p.session(func(*Options) {}).Compile(p.toks)
+	return p.session(func(o *Options) { o.Errors = nil }).Compile(p.toks)
 }
 
 // session is a new compile of the program, with its options set by set.

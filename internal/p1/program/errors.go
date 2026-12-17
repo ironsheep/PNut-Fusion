@@ -1,9 +1,11 @@
 package program
 
 import (
+	"cmp"
 	"errors"
 	"strconv"
 
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
 
@@ -118,6 +120,17 @@ func (e *Error) Detail() Detail {
 		d.File, d.Line = e.placeOf(d.Line)
 	}
 	return d
+}
+
+var _ errlist.Placed = (*Error)(nil)
+
+// Place is the file, by name, the line and the column the error is reported
+// at: its place in the object's text, in the file the line came from, or line
+// 1 of the object's file, with no column, for an error of the object as a
+// whole.
+func (e *Error) Place() (file string, line, column int) {
+	d := e.Detail()
+	return cmp.Or(d.File, e.File), max(d.Line, 1), d.Column
 }
 
 // compileError is the error at the compiler found in the text of the object

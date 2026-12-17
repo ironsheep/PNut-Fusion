@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -101,6 +102,10 @@ type Session struct {
 	// lineSources are the documents of the objects compiled, whose lines the
 	// line tables name, when the compile records them.
 	lineSources []*source.Document
+
+	// errs are the errors the compile has found, nil when it ends at its first
+	// (Options.Errors).
+	errs *errlist.Collector
 }
 
 // ReplayCheck makes a compile check its replays of kept block compiles: the
@@ -165,6 +170,11 @@ type Options struct {
 	// structures alone. The compile uses no object cache and enforces every
 	// limit. A compile without a set keeps everything.
 	Used UsedSet
+	// Errors, when set, lets the compile go on past an error and report the
+	// errors it finds, up to the Policy's limit (package errlist). Without it,
+	// as with a limit of 1, the compile ends at its first error and returns it
+	// as it is.
+	Errors *errlist.Policy
 }
 
 // defersLimits reports whether the compile leaves out the checks of the limits

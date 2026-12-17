@@ -3,7 +3,6 @@ package program
 import (
 	"errors"
 	"fmt"
-	"slices"
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
@@ -303,7 +302,7 @@ func (t *target) serves(depth int, p *replayPayload, paths []string, own *Object
 		return false
 	}
 	for _, path := range paths {
-		if slices.Contains(t.paths[:depth], path) {
+		if t.under(depth, path) {
 			return false
 		}
 	}

@@ -16,6 +16,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/docgen"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/mapfile"
@@ -447,8 +448,10 @@ func (s *session) reportFolders(haveSource bool) {
 
 // compile builds the preprocessed source, after writing the resolver
 // report when --regression asks for it. A compile error ends the run with
-// the error and nothing more. A build that gets past the part of the
-// compiler that is built fails with a line saying so.
+// the error and nothing more; under --max-errors, with each error the compile
+// found, and, when it stopped at its limit, a line saying there are more. A
+// build that gets past the part of the compiler that is built fails with a
+// line saying so.
 func (s *session) compile() int {
 	if s.opts.CacheVerify {
 		ref, ok := s.captureReference()
@@ -479,6 +482,18 @@ func (s *session) compile() int {
 	}
 	res, cs, err := s.build()
 	s.reportCache(cs)
+	if list, ok := errors.AsType[*errlist.List](err); ok {
+		// The compile reported each error it recorded as it found it
+		// (errorPolicy). What remains is the error it ended at, if it was not
+		// one to record, or else the line saying it stopped at its limit.
+		if list.End == nil {
+			if list.More {
+				s.report.notice(stoppedAfter(len(list.Errs)))
+			}
+			return 1
+		}
+		err = list.End
+	}
 	if errors.Is(err, compile.ErrReported) {
 		return 1
 	}
@@ -603,7 +618,22 @@ func (s *session) compileOptions() compile.Options {
 		VerifyReplays: s.env.VerifyReplays,
 		Lines:         s.opts.ListVerbose || s.env.Inspect != nil,
 		Analysis:      s.analysis(),
+		// Each error is printed as the compile finds it, so it comes in order
+		// among the preprocessor's messages of the object files loaded after it.
+		Errors: s.errorPolicy(func(err error) { s.report.diagnostic(s.diagnostic(err)) }),
 	}
+}
+
+// errorPolicy is how the build's compile reports its errors: nil for a limit
+// of 1, the default, so the compile ends at its first error, which the
+// session reports; otherwise the --max-errors limit, with report, when set,
+// given each error as the compile finds it.
+func (s *session) errorPolicy(report func(error)) *errlist.Policy {
+	n := s.opts.ErrorLimit()
+	if n == 1 {
+		return nil
+	}
+	return &errlist.Policy{Max: n, Report: report}
 }
 
 // analysis is the build's Analysis, if the host gave one, with the files of

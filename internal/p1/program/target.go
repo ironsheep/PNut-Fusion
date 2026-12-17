@@ -7,6 +7,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
@@ -132,9 +133,9 @@ type target struct {
 	// of an object whose second load has undone them.
 	state    preproc.State
 	messages []preproc.Message
-	// paths are the recorded paths of the objects being compiled, the top
-	// object's first, as deep as the object last begun.
-	paths []string
+	// begun are the objects being compiled, the top object's first, as deep as
+	// the object last begun.
+	begun []*loaded
 	// level is the level below the top object of the object whose children
 	// the walk is compiling: 0 for the top's.
 	level int
@@ -154,9 +155,15 @@ type target struct {
 	// units are the objects being compiled, the top object's first, as deep
 	// as the object last begun, in a compile a Program runs.
 	units []*unit
+	// errs are the errors the compile has found, nil when it ends at its first
+	// (Config.Errors).
+	errs *errlist.Collector
 }
 
-var _ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
+var (
+	_ objtree.Target[*loaded, decl, *Object] = (*target)(nil)
+	_ objtree.Resumer                        = (*unit)(nil)
+)
 
 func newTarget(cfg Config) *target {
 	t := &target{
@@ -164,6 +171,7 @@ func newTarget(cfg Config) *target {
 		roots: source.Roots{Order: source.OpenSpin, Includes: cfg.Includes},
 		opens: &source.OpenLog{Max: source.MaxOpens},
 		state: preproc.State{Defs: cfg.Defines},
+		errs:  errlist.New(cfg.Errors),
 	}
 	if cfg.caches() || cfg.prune != nil {
 		t.trail = &trail{}
@@ -360,8 +368,8 @@ func (t *target) Begin(src *loaded, _ decl, depth int) (objtree.Unit[decl, *Obje
 	if src.dropped {
 		return droppedUnit{}, nil
 	}
-	t.paths = append(t.paths[:depth], src.path)
-	if slices.Contains(t.paths[:depth], src.path) {
+	t.begun = append(t.begun[:depth], src)
+	if t.under(depth, src.path) {
 		return nil, &Error{File: src.name, Msg: msgCircular}
 	}
 	t.level = depth
@@ -383,6 +391,13 @@ func (t *target) Begin(src *loaded, _ decl, depth int) (objtree.Unit[decl, *Obje
 		return nil, err
 	}
 	return u, nil
+}
+
+// under reports whether an object depth levels below the top is declared
+// under the object read from path: whether one of the objects being compiled
+// above it was read from there.
+func (t *target) under(depth int, path string) bool {
+	return slices.ContainsFunc(t.begun[:depth], func(l *loaded) bool { return l.path == path })
 }
 
 // unit is one object between its passes.
@@ -610,7 +625,9 @@ func (u *unit) Finish() (*Object, int, error) {
 	if t.trail != nil {
 		t.trail.distilled += o.Distilled
 	}
-	if u.mark != nil {
+	// Once the compile holds an error, it stores nothing more in the cache: an
+	// object compiled after a failed one is not kept for a later build.
+	if u.mark != nil && !t.errs.Held() {
 		if err := t.store(u.mark, obj, heapAt); err != nil {
 			return nil, 0, err
 		}
@@ -623,6 +640,20 @@ func (u *unit) Finish() (*Object, int, error) {
 		return obj, o.Distilled, nil
 	}
 	return held, o.Distilled, nil
+}
+
+// Resume puts the compile back as the object's failed child would have left
+// it had it compiled, for the walk to go on with the object's next child: the
+// walk at the object's level, and the preprocessor's state the child's load
+// ended in, without the defines of any object below the child. A child that
+// failed before it began leaves the state of the sibling begun before it, or
+// of none, which is the state in force.
+func (u *unit) Resume() {
+	t := u.t
+	t.level = u.depth
+	if child := u.depth + 1; child < len(t.begun) {
+		t.state = t.begun[child].out
+	}
 }
 
 // childFiles are the files the second pass links, one for each file the

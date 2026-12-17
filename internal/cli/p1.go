@@ -10,6 +10,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/docgen"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/listing"
@@ -132,6 +133,9 @@ func (s *session) compileP1() int {
 		// The interface document reads which lines are active from the
 		// documents a compile with line tables keeps.
 		Lines: o.ListVerbose || o.Doc || s.env.InspectP1 != nil,
+		// The errors are printed after the compile, after the preprocessor's
+		// messages, as the first error alone is.
+		Errors: s.errorPolicy(nil),
 	}
 	if !o.NoPreprocess {
 		cfg.Defines = p1Defines(s.p1Defines, "1")
@@ -263,8 +267,23 @@ func compilePruned(cfg program.Config) (*program.Result, *removal, []preproc.Mes
 var errDatOnlyLayout = errors.New("--dat-only compiles the DAT blocks alone, which are not a program to lay out; leave out --dat-only")
 
 // p1Failure reports the error a P1 compile ended with. A compile an #error
-// ended has said why in the preprocessor's messages.
+// ended has said why in the preprocessor's messages. A compile under
+// --max-errors that found its errors reports each, in the order found, then
+// the error it ended at, if it was not one to record, or else, when it
+// stopped at its limit, a line saying there are more.
 func (s *session) p1Failure(err error) {
+	if list, ok := errors.AsType[*errlist.List](err); ok {
+		for _, e := range list.Errs {
+			s.p1Failure(e)
+		}
+		switch {
+		case list.End != nil:
+			s.p1Failure(list.End)
+		case list.More:
+			s.report.notice(stoppedAfter(len(list.Errs)))
+		}
+		return
+	}
 	var pe *program.Error
 	switch {
 	case errors.Is(err, program.ErrStopped):

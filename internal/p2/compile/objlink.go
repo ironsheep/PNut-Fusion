@@ -57,10 +57,13 @@ type built struct {
 // compileTree compiles the top object, whose tokens are toks, and the objects
 // its OBJ blocks name, and returns it and the bytes the distillers removed
 // from the images of all of them: PNut's total of the duplicate objects
-// removed, which the listing reports.
+// removed, which the listing reports. With the compile's collector, an object
+// that fails is reported to it and the walk goes on with its siblings
+// (objtree.Compile).
 func (s *Session) compileTree(toks []token.Token) (*built, int, error) {
 	top := ObjectSource{Source: s.opts.Source, Lex: func() ([]token.Token, error) { return toks, nil }}
-	b, removed, err := objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, objtree.Limits{Levels: objStackLimit})
+	limits := objtree.Limits{Levels: objStackLimit, Errors: s.errs}
+	b, removed, err := objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, limits)
 	s.treeDone = err == nil
 	return b, removed, err
 }
@@ -331,7 +334,9 @@ func (u *objUnit) Finish() (*built, int, error) {
 	if err := u.finishPruned(); err != nil {
 		return nil, 0, err
 	}
-	if u.mark != nil {
+	// Once the compile holds an error, it stores nothing more in the cache: an
+	// object compiled after a failed one is not kept for a later build.
+	if u.mark != nil && !o.s.errs.Held() {
 		if err := u.store(b); err != nil {
 			return nil, 0, err
 		}

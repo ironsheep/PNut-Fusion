@@ -76,6 +76,7 @@ type Options struct {
 	Intermediate bool   // -i, --intermediate
 	Quiet        bool   // -q, --quiet
 	Diagnostics  string // --diagnostics; the last one given, "" for the default
+	MaxErrors    string // --max-errors; the last one given, "" for the default
 	FlashFile    bool   // -F, --flashfile
 	EepromSize   string // -M, --eeprom-size; the last one given
 	DatOnly      bool   // --dat-only
@@ -180,6 +181,8 @@ var table = []option{
 		"Error and warning format; gcc puts the column in the first line (default: pnut)",
 		[]string{DiagnosticsPNut, DiagnosticsGCC},
 		func(o *Options) *string { return &o.Diagnostics }),
+	valueOpt("", "--max-errors", "n", "Report at most n errors before stopping; 0 reports them all (default: 1)",
+		func(o *Options) *string { return &o.MaxErrors }),
 	flagOpt("-F", "--flashfile", "Generate FLASH image file (.flash) suitable for writing to flash chip (P1: EEPROM image file (.eeprom))",
 		func(o *Options) *bool { return &o.FlashFile }),
 	refusedOn(P2, "a P2 image has no EEPROM size",
@@ -250,8 +253,8 @@ func (opt *option) given(o *Options) bool {
 // CheckFor returns the first option given in o, in table order, that a
 // compile for t cannot honour, as the error that refuses it: it names the
 // chip the option belongs to and why. It also refuses an EEPROM size that is
-// not a decimal number of bytes up to MaxEepromSize. It returns nil when t
-// takes every option given.
+// not a decimal number of bytes up to MaxEepromSize, and an error count that
+// is not a decimal number. It returns nil when t takes every option given.
 func (o *Options) CheckFor(t Target) *UsageError {
 	for i := range table {
 		opt := &table[i]
@@ -269,17 +272,51 @@ func (o *Options) CheckFor(t Target) *UsageError {
 				lookup("-M").flags(), o.EepromSize, MaxEepromSize)}
 		}
 	}
+	if o.MaxErrors != "" {
+		if _, ok := ParseMaxErrors(o.MaxErrors); !ok {
+			return &UsageError{Msg: fmt.Sprintf("option '%s' argument '%s' is invalid. Allowed counts are 0 (no limit) and up.",
+				lookup("--max-errors").flags(), o.MaxErrors)}
+		}
+	}
 	return nil
+}
+
+// DefaultMaxErrors is the error count a compile reports with no --max-errors:
+// its first error.
+const DefaultMaxErrors = 1
+
+// ParseMaxErrors reads a --max-errors value: decimal digits only, a count
+// that fits an int.
+func ParseMaxErrors(s string) (int, bool) { return parseCount(s) }
+
+// parseCount reads a count an option gives: decimal digits only, no sign,
+// fitting an int.
+func parseCount(s string) (int, bool) {
+	if s == "" || strings.Trim(s, "0123456789") != "" {
+		return 0, false
+	}
+	n, err := strconv.Atoi(s)
+	return n, err == nil
+}
+
+// ErrorLimit is the most errors a compile reports, as --max-errors asks: 0
+// for no limit, and DefaultMaxErrors when no --max-errors is given. The count
+// must have passed CheckFor.
+func (o *Options) ErrorLimit() int {
+	if n, ok := ParseMaxErrors(o.MaxErrors); ok {
+		return n
+	}
+	return DefaultMaxErrors
 }
 
 // ParseEepromSize reads an -M value: decimal digits only, at most
 // MaxEepromSize.
 func ParseEepromSize(s string) (int, bool) {
-	if s == "" || len(s) > len(strconv.Itoa(MaxEepromSize)) || strings.Trim(s, "0123456789") != "" {
+	if len(s) > len(strconv.Itoa(MaxEepromSize)) {
 		return 0, false
 	}
-	n, err := strconv.Atoi(s)
-	if err != nil || n > MaxEepromSize {
+	n, ok := parseCount(s)
+	if !ok || n > MaxEepromSize {
 		return 0, false
 	}
 	return n, true

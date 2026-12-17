@@ -63,6 +63,9 @@ func NewProgram(cfg Config) *Program {
 func (p *Program) Messages() []preproc.Message { return p.messages }
 
 // Analyze compiles the whole program, recording what its code names into g.
+// It is the compile of the program that reports its errors, every one the
+// Config's Errors policy lets it (Compile); the compiles after it run only on
+// a program it found no error in, and end at their first.
 func (p *Program) Analyze(g *dce.Graph) (prune.Facts, error) {
 	graph := &rootGraph{Graph: g}
 	p.pr = &pruning{
@@ -93,10 +96,11 @@ func (r *Result) Sizes() prune.Bytes {
 	return prune.Bytes{Program: len(r.Top.File.Program), Variables: r.Top.File.VarSize}
 }
 
-// Emit compiles the program keeping what used keeps.
+// Emit compiles the program keeping what used keeps. It ends at its first
+// error.
 func (p *Program) Emit(used *dce.Result) (*Result, error) {
 	cfg := p.cfg
-	cfg.Used, cfg.Preprocessed = used, nil
+	cfg.Used, cfg.Preprocessed, cfg.Errors = used, nil, nil
 	cfg.prune = &pruning{emit: true, kids: p.pr.kids, interfaces: p.pr.interfaces, left: p.pr.left, rekey: p.rekey}
 	res, err := Compile(cfg)
 	if err != nil {
@@ -104,7 +108,7 @@ func (p *Program) Emit(used *dce.Result) (*Result, error) {
 			// Still too big with what the program keeps: the program's own
 			// error, which the build without removal gives in its own words.
 			plain := p.cfg
-			plain.Preprocessed, plain.Reached, plain.Compiled = nil, nil, nil
+			plain.Preprocessed, plain.Reached, plain.Compiled, plain.Errors = nil, nil, nil, nil
 			if _, perr := Compile(plain); perr != nil {
 				return nil, perr
 			}
@@ -123,10 +127,10 @@ func overLimit(err error) bool {
 }
 
 // Plain compiles the program as a build without removal does, but for the
-// object cache, which removal does not use.
+// object cache, which removal does not use. It ends at its first error.
 func (p *Program) Plain() (*Result, error) {
 	cfg := p.cfg
-	cfg.Preprocessed = nil
+	cfg.Preprocessed, cfg.Errors = nil, nil
 	res, err := Compile(cfg)
 	if err != nil {
 		return nil, err

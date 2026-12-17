@@ -24,6 +24,8 @@ type fake struct {
 	log    []string
 	failAt string // the step that fails: "Load x", "Begin x", "Adopt x" or "Finish x"
 	err    error
+	// fails are more steps that fail, each with its error.
+	fails map[string]error
 }
 
 var errTooDeep = errors.New("too deep")
@@ -33,7 +35,7 @@ func (f *fake) step(s string) error {
 	if s == f.failAt {
 		return f.err
 	}
-	return nil
+	return f.fails[s]
 }
 
 func (f *fake) Load(d *tree) (*tree, error) { return d, f.step("Load " + d.name) }

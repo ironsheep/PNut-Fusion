@@ -2,7 +2,9 @@ package compile
 
 import (
 	"errors"
+	"strconv"
 
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
@@ -14,7 +16,15 @@ type Error struct {
 	Pos token.Pos
 }
 
+var _ errlist.Placed = (*Error)(nil)
+
 func (e *Error) Error() string { return e.Msg }
+
+// Place is the file, by its document's number, the line and the column the
+// error is reported at.
+func (e *Error) Place() (file string, line, column int) {
+	return strconv.Itoa(e.Pos.File), e.Pos.Line, e.Pos.Col
+}
 
 // ErrReported is the end of a compile because of an error whose diagnostics
 // the object loader has already given. The caller says nothing more.

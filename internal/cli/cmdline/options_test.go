@@ -47,12 +47,12 @@ func TestOptionGiven(t *testing.T) {
 	}
 }
 
-// TestOneTableForBothChips checks the table both chips read: thirty-one
+// TestOneTableForBothChips checks the table both chips read: thirty-two
 // options, none of them a target word, and each refused on at most one chip,
 // for a reason.
 func TestOneTableForBothChips(t *testing.T) {
-	if n := len(Terms()); n != 31 {
-		t.Errorf("the table has %d options, want 31", n)
+	if n := len(Terms()); n != 32 {
+		t.Errorf("the table has %d options, want 32", n)
 	}
 	for _, word := range TargetWords() {
 		if lookup(word) != nil {
@@ -93,6 +93,42 @@ func TestEepromSize(t *testing.T) {
 	}
 	if got := (&Options{}).EepromBytes(); got != DefaultEepromSize {
 		t.Errorf("no -M gives %d, want %d", got, DefaultEepromSize)
+	}
+}
+
+// TestMaxErrors checks the --max-errors values both chips take, and the
+// refusal of any other, which names the option and the value as the -M
+// refusal does.
+func TestMaxErrors(t *testing.T) {
+	if got := (&Options{}).ErrorLimit(); got != 1 {
+		t.Errorf("no --max-errors gives %d, want 1, the first error alone", got)
+	}
+	for _, value := range []string{"0", "1", "2", "25"} {
+		o, err := Parse([]string{"--max-errors", value, "top.spin2"})
+		if err != nil {
+			t.Fatalf("--max-errors %s: %v", value, err)
+		}
+		for _, chip := range []Target{P1, P2} {
+			if refused := o.CheckFor(chip); refused != nil {
+				t.Errorf("--max-errors %s refused on %s: %v", value, chip, refused)
+			}
+		}
+		if want, _ := ParseMaxErrors(value); o.ErrorLimit() != want {
+			t.Errorf("--max-errors %s gives %d", value, o.ErrorLimit())
+		}
+	}
+	for _, value := range []string{"-1", "x", "1.5", "+2", "2x", "99999999999999999999999"} {
+		o, err := Parse([]string{"--max-errors", value, "top.spin2"})
+		if err != nil {
+			t.Fatalf("--max-errors %s: refused while parsing (%v), want the value read and refused by CheckFor", value, err)
+		}
+		for _, chip := range []Target{P1, P2} {
+			refused := o.CheckFor(chip)
+			want := "option '--max-errors <n>' argument '" + value + "' is invalid. Allowed counts are 0 (no limit) and up."
+			if refused == nil || refused.Msg != want {
+				t.Errorf("--max-errors %s on %s: %v, want %q", value, chip, refused, want)
+			}
+		}
 	}
 }
 

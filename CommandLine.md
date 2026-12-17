@@ -47,7 +47,7 @@ Additional pages:
 
 ## Usage
 
-PNut-Fusion reads one command line for both chips. It takes 31 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, and `--diagnostics`, which chooses how errors are written. `-h` or `--help` shows them all (this is the help of v0.2.0):
+PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.2.0):
 
 ```text
 
@@ -73,6 +73,8 @@ Options:
   --diagnostics <format>      Error and warning format; gcc puts the column in
                               the first line (default: pnut) (choices: "pnut",
                               "gcc")
+  --max-errors <n>            Report at most n errors before stopping; 0
+                              reports them all (default: 1)
   -F, --flashfile             Generate FLASH image file (.flash) suitable for
                               writing to flash chip (P1: EEPROM image file
                               (.eeprom))
@@ -500,7 +502,7 @@ PNut-Fusion is built to give the same output as `pnut-ts`. These are the places 
 | --- | --- | --- |
 | Program name | `PNut-TS` and `pnut-ts` | `pnuts`, on every line the command writes about itself; started as its alias `pnut-fusion` it writes `pnut-fusion` there instead |
 | Help layout | the usage line is `PNut-TS: Usage: pnut-ts [options] filename` | the usage line is `pnuts: Usage: pnuts [options] filename`, after a blank line, and the text is always laid out for 80 columns, whatever your terminal's width |
-| Help text | `Propeller Spin2 compiler`, the pnut-ts options, two examples | `Propeller Spin/PASM and Spin2/PASM2 compiler`, the 31 options, the chip that `-d`, `-a`, `-i`, `-F`, `-O` and `-U` belong to or what they do on P1, the target words, and a P1 example |
+| Help text | `Propeller Spin2 compiler`, the pnut-ts options, two examples | `Propeller Spin/PASM and Spin2/PASM2 compiler`, the 32 options, the chip that `-d`, `-a`, `-i`, `-F`, `-O` and `-U` belong to or what they do on P1, the target words, and a P1 example |
 | `-o, --output` help text | `Specify output filename` | `Specify output file basename` (the option itself behaves the same) |
 | Cache folder | `.pnut-cache` in the current directory | `.pnut-fusion-cache` in the current directory, so the two compilers do not share a cache |
 | Banner | `(c) 2024-2026 Iron Sheep Productions, LLC., Parallax Inc.` | `(c) 2026 Iron Sheep Productions, LLC, Parallax Inc.` |

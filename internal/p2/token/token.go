@@ -3,6 +3,8 @@
 package token
 
 import (
+	"strconv"
+
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
@@ -111,3 +113,7 @@ type Error struct {
 }
 
 func (e *Error) Error() string { return e.Msg }
+
+// Place is the file, by its document's number, and the line the error is
+// reported at. The lexer reports no column: it is 0.
+func (e *Error) Place() (file string, line, column int) { return strconv.Itoa(e.File), e.Line, 0 }
