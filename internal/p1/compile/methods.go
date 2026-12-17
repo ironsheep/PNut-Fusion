@@ -273,28 +273,38 @@ func (o *Object) CompileMethods() *token.Error {
 	}
 	entry := 0
 	for i := range o.Methods {
-		m := &o.Methods[i]
-		r.cur.Seek(m.decl + 1)
-		o.Record.enter(m.Key())
-		if err := o.defineLocals(r, m, entry); err != nil {
+		if err := o.compileMethod(r, &o.Methods[i], &entry); err != nil {
 			return err
 		}
-		if m.Index != 0 {
-			start := o.Image.Len()
-			o.Image.setWord(4+4*entry, uint16(start))
-			if err := o.compileBody(r, m); err != nil {
-				return err
-			}
-			m.Start, m.End = start, o.Image.Len()
-			kind := listing.Pri
-			if m.Pub {
-				kind = listing.Pub
-			}
-			o.Info.Add(listing.Info{Kind: kind, Name: m.Name, Index: entry, Params: m.Params})
-			entry++
-		}
-		o.Symbols.ResetLocals()
 	}
+	return nil
+}
+
+// compileMethod compiles the method m, read by r, whose entry in the method
+// table is the entry'th; entry is advanced when the object keeps the method.
+// The method's locals are forgotten however the compile ends.
+func (o *Object) compileMethod(r *reader, m *Method, entry *int) *token.Error {
+	defer o.Symbols.ResetLocals()
+	r.cur.Seek(m.decl + 1)
+	o.Record.enter(m.Key())
+	if err := o.defineLocals(r, m, *entry); err != nil {
+		return err
+	}
+	if m.Index == 0 {
+		return nil
+	}
+	start := o.Image.Len()
+	o.Image.setWord(4+4*(*entry), uint16(start))
+	if err := o.compileBody(r, m); err != nil {
+		return err
+	}
+	m.Start, m.End = start, o.Image.Len()
+	kind := listing.Pri
+	if m.Pub {
+		kind = listing.Pub
+	}
+	o.Info.Add(listing.Info{Kind: kind, Name: m.Name, Index: *entry, Params: m.Params})
+	*entry++
 	return nil
 }
 

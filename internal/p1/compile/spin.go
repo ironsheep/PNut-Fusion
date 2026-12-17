@@ -143,6 +143,7 @@ func (p *methodPass) block(column int) *token.Error {
 		if col <= column {
 			break
 		}
+		at := p.markStatement()
 		switch tok.Type {
 		case symbols.If, symbols.IfNot:
 			err = p.ifBlock(tok, col)
@@ -158,11 +159,119 @@ func (p *methodPass) block(column int) *token.Error {
 			p.endLine()
 		}
 		if err != nil {
+			err = p.passOver(at, tok, err)
+		}
+		if err != nil {
 			return err
 		}
 	}
 	p.backup()
 	return nil
+}
+
+// statementStart is the state of a method's compile where a statement begins,
+// which a statement that fails is passed over from: the cursor's mark after
+// its first token, and what the statement can change that a blank line in its
+// place would not.
+type statementStart struct {
+	next int
+	// image is the offset in the image, and lines the number of lines open in
+	// its line table.
+	image, lines int
+	// blocks and passes are the open blocks and the passes taken so far.
+	blocks, passes int
+	hasPost        bool
+	strs           poolMark
+	// start, end and pending are the reader's.
+	start, end int
+	pending    errtext.Error
+}
+
+// markStatement is where the statement whose first token the cursor has just
+// read begins.
+func (p *methodPass) markStatement() statementStart {
+	return statementStart{
+		next: p.cur.Mark(), image: p.o.Image.Len(), lines: p.o.Image.openLines(),
+		blocks: len(p.blocks), passes: len(p.o.passes), hasPost: p.hasPost, strs: p.strs.mark(),
+		start: p.start, end: p.end, pending: p.pending,
+	}
+}
+
+// passOver reports err, the error of the statement or block that began at at
+// with the token tok, when the compile can go on from it, and returns the error
+// the compile ends with otherwise. When it goes on, the statement is passed
+// over as if its lines were blank: what it compiled is taken back, and the
+// cursor is left at the end of its last line, from which the block it is in
+// goes on with the next line, or ends there as the next line's indent says.
+//
+// A statement's lines are its own line; for IF, IFNOT, CASE and REPEAT, every
+// line of the block it opens (constructEnd), so nothing inside a block whose
+// header failed is compiled.
+func (p *methodPass) passOver(at statementStart, tok token.Token, err *token.Error) *token.Error {
+	if p.o.Report == nil || !p.o.Report(err) {
+		return err
+	}
+	toks := p.f.Tokens
+	resume := lineEnd(toks, at.next)
+	switch tok.Type {
+	case symbols.If, symbols.IfNot, symbols.Case, symbols.Repeat:
+		resume = constructEnd(toks, at.next, tok.Pos.Col, tok.Type)
+	}
+	p.o.Image.rewind(at.image)
+	p.o.Image.unwindLines(at.lines)
+	p.blocks = p.blocks[:at.blocks]
+	p.o.passes = p.o.passes[:at.passes]
+	p.hasPost = at.hasPost
+	p.strs.restore(at.strs)
+	p.start, p.end, p.pending = at.start, at.end, at.pending
+	p.cur.Seek(resume)
+	return nil
+}
+
+// lineEnd is the index of the end of the line toks[i] is on: its end, or the
+// last element, which is the end of the file or an element in lexical error.
+func lineEnd(toks []token.Token, i int) int {
+	for i < len(toks)-1 && toks[i].Type != symbols.End {
+		i++
+	}
+	return i
+}
+
+// constructEnd is the end of the last line of the flow-control block of kind
+// typ whose first element, in column col, is just before toks[next], as the
+// compile reads it: the lines indented past col, and, at col, the ELSEIF,
+// ELSEIFNOT and ELSE lines of an IF or IFNOT and their blocks, up to and with an
+// ELSE's, and the WHILE or UNTIL line after a REPEAT that has nothing after its
+// keyword. A block designator, or the end of the file, ends it.
+func constructEnd(toks []token.Token, next, col int, typ symbols.Type) int {
+	isIf := typ == symbols.If || typ == symbols.IfNot
+	plainRepeat := typ == symbols.Repeat && next < len(toks) && toks[next].Type == symbols.End
+	last := len(toks) - 1
+	end := lineEnd(toks, next)
+	for end < last && !toks[end].EOF {
+		i := end + 1
+		for i < last && toks[i].Type == symbols.End && !toks[i].EOF {
+			i++
+		}
+		t := toks[i]
+		switch {
+		case t.EOF || t.Type == symbols.Block:
+			return end
+		case t.Pos.Col > col:
+			// a line of the block
+		case t.Pos.Col < col:
+			return end
+		case isIf && (t.Type == symbols.ElseIf || t.Type == symbols.ElseIfNot):
+		case isIf && t.Type == symbols.Else:
+			isIf = false // the last arm
+		case plainRepeat && (t.Type == symbols.While || t.Type == symbols.Until):
+			return lineEnd(toks, i)
+		default:
+			return end
+		}
+		end = lineEnd(toks, i)
+	}
+	return end
 }
 
 // statement compiles the statement that starts with tok, which is not a

@@ -334,6 +334,11 @@ func (t *target) compile(res *Result) error {
 	if err != nil {
 		return err
 	}
+	if t.errs.Held() {
+		// Every object finished past the errors it recorded: the program they
+		// make is not the one written, and no image is made of it.
+		return errlist.ErrRecorded
+	}
 	res.Top, res.Distilled = obj, distilled
 	if cfg.DatOnly {
 		res.Image = compose.Dat(obj.File.Program)

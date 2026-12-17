@@ -51,6 +51,26 @@ type stringSite struct {
 
 func newStringPool() stringPool { return stringPool{allowed: true, patching: true} }
 
+// poolMark is the state of a stringPool a compile that fails is taken back to.
+type poolMark struct {
+	sites, n          int
+	allowed, patching bool
+}
+
+// mark returns the state of the pool, for restore.
+func (s *stringPool) mark() poolMark {
+	return poolMark{sites: len(s.sites), n: s.n, allowed: s.allowed, patching: s.patching}
+}
+
+// restore puts the pool back as it was at m: the sites entered since are
+// forgotten, the characters entered since are written over, and a compile that
+// ended in the middle of a skipped or STRING-free expression does not leave
+// its settings behind.
+func (s *stringPool) restore(m poolMark) {
+	s.sites = s.sites[:m.sites]
+	s.n, s.allowed, s.patching = m.n, m.allowed, m.patching
+}
+
 // site returns the site whose key is key, entering it, on line line, when it
 // is new, and sets the pool to enter its characters from its start.
 func (s *stringPool) site(key, line int) (int, errtext.Error) {

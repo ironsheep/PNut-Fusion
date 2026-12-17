@@ -87,6 +87,12 @@ type Object struct {
 	// names, for dead-code removal (Analysis.Object); nil records nothing.
 	// Recording changes no byte of what the object compiles to.
 	Record *Recorder
+	// Report, when set, is given each error of a method's body the compile can
+	// go on from: a statement, or a flow-control block whose header fails, is
+	// passed over as if its lines were blank, when Report returns true. When it
+	// returns false, or is nil, the error ends the compile and is returned as
+	// it is.
+	Report func(err *token.Error) bool
 
 	// Vars is the size of the object's variables, which DeclareVars lays out.
 	Vars Vars

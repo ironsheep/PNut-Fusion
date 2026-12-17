@@ -52,13 +52,15 @@ type spinConfig struct {
 	// the object's children after the methods are declared, as those stages
 	// do, and returns how many entries of the object table it gave them.
 	children func(*symbols.Table) int
+	// report is Object.Report.
+	report func(*token.Error) bool
 }
 
 // compileSpinWith compiles f through its methods as compileSpin does.
 func compileSpinWith(f *token.File, cfg spinConfig) *compiled {
 	syms := symbols.NewTable()
 	lines := &linetable.Table{}
-	o := &Object{Text: f, Symbols: syms, Image: NewImage(defaultLimit, lines), Files: cfg.files, Doc: 1, Options: cfg.opts}
+	o := &Object{Text: f, Symbols: syms, Image: NewImage(defaultLimit, lines), Files: cfg.files, Doc: 1, Options: cfg.opts, Report: cfg.report}
 	if cfg.keep != nil {
 		o.Used = NewKept(cfg.keep, "test")
 	}

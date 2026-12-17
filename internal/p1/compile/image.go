@@ -84,3 +84,20 @@ func (m *Image) rewind(at int) {
 		m.lines.Truncate(at)
 	}
 }
+
+// openLines is the number of lines open in the line table, 0 when the image
+// keeps none.
+func (m *Image) openLines() int {
+	if m.lines == nil {
+		return 0
+	}
+	return m.lines.Depth()
+}
+
+// unwindLines forgets the lines opened after the first n, whose bytes a
+// rewind has taken back and which the compile will not end.
+func (m *Image) unwindLines(n int) {
+	if m.lines != nil {
+		m.lines.Unwind(n)
+	}
+}
