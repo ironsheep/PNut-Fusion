@@ -21,9 +21,16 @@ type removal struct {
 }
 
 // newRemoval is the removal of a build that prune.Run compiled to the program
-// of sizes after.
-func newRemoval[R any](out prune.Outcome[R], after prune.Bytes) *removal {
-	return &removal{off: out.Off, used: out.Used, guards: out.Guards, before: out.Bytes, after: after}
+// of sizes after. A build that removal made larger is an *prune.InternalError:
+// removal never grows a program, and the report never says it freed less than
+// nothing.
+func newRemoval[R any](out prune.Outcome[R], after prune.Bytes) (*removal, error) {
+	if out.Off == prune.Applied {
+		if p, v := out.Bytes.Program-after.Program, out.Bytes.Variables-after.Variables; p < 0 || v < 0 {
+			return nil, &prune.InternalError{Err: fmt.Errorf("removal made the program larger: %d program bytes and %d variable bytes freed", p, v)}
+		}
+	}
+	return &removal{off: out.Off, used: out.Used, guards: out.Guards, before: out.Bytes, after: after}, nil
 }
 
 // removed is what removal left out, one item for each method, object, variable

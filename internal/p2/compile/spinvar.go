@@ -691,6 +691,9 @@ func (o *object) noteVar(v *varRef, idx uint32, known bool) {
 	if o.rec == nil {
 		return
 	}
+	if v.size == 2 && !v.index {
+		o.rec.alignedAccess(v.name, v.addr)
+	}
 	a := varAccess{name: v.name, addr: v.addr}
 	switch {
 	case v.op == opAssign && (v.assign == spin2.BcGetAddr || v.assign == spin2.BcGetField):

@@ -248,7 +248,11 @@ func compilePruned(cfg program.Config) (*program.Result, *removal, []preproc.Mes
 	if err != nil {
 		return nil, nil, prog.Messages(), err
 	}
-	return out.Result, newRemoval(out, out.Result.Sizes()), prog.Messages(), nil
+	rem, err := newRemoval(out, out.Result.Sizes())
+	if err != nil {
+		return nil, nil, prog.Messages(), err
+	}
+	return out.Result, rem, prog.Messages(), nil
 }
 
 // errDatOnlyLayout is why a compile of DAT blocks alone has no memory map or

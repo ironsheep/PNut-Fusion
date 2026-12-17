@@ -1,6 +1,9 @@
 package dce
 
-import "strconv"
+import (
+	"slices"
+	"strconv"
+)
 
 // Graph is what the analysis pass records of a program: the nodes its
 // objects declare, the edges and pins its code makes, the joins of its
@@ -19,6 +22,51 @@ type Graph struct {
 	joins      set[Join]
 	keeps      set[keepRecord]
 	roots      set[Node]
+	layouts    map[Key]layout
+	aligned    map[Node]int
+}
+
+// LayoutItem is one thing of an object's VAR layout, in source order: a
+// variable, or an alignment that moves the next variable to a multiple of the
+// alignment.
+type LayoutItem struct {
+	// Name is the variable's name, and Bytes the bytes it takes. A variable has
+	// a name.
+	Name  string
+	Bytes int
+	// Mask is, for an alignment, the alignment less one: 1 aligns to a word and
+	// 3 to a long. An alignment has no name.
+	Mask int
+}
+
+// layout is an object's VAR layout: where its variables begin and what it
+// lays out.
+type layout struct {
+	start int
+	items []LayoutItem
+}
+
+// DeclareLayout declares the VAR layout of the object key: its variables and
+// alignments in source order, the first variable at offset start. An object
+// declared twice has the layout of the first.
+func (g *Graph) DeclareLayout(key Key, start int, items ...LayoutItem) {
+	if g.layouts == nil {
+		g.layouts = make(map[Key]layout)
+	}
+	if _, ok := g.layouts[key]; !ok {
+		g.layouts[key] = layout{start: start, items: slices.Clone(items)}
+	}
+}
+
+// DeclareAlignedAccess records that code of the object key accesses the
+// variable name in a form that is shorter when the variable is at a multiple of
+// four bytes below limit. Removal keeps what a variable's alignment needs.
+func (g *Graph) DeclareAlignedAccess(key Key, name string, limit int) {
+	if g.aligned == nil {
+		g.aligned = make(map[Node]int)
+	}
+	n := VariableNode(key, name)
+	g.aligned[n] = max(g.aligned[n], limit)
 }
 
 // decl is what a declaration says of its node.
@@ -180,6 +228,9 @@ const (
 	ConstantCrossing
 	// Marked is a keep marker.
 	Marked
+	// Misaligned is a variable kept because removing it would move a later
+	// variable off the alignment its accesses encode shorter at.
+	Misaligned
 )
 
 var reasonNames = [...]string{
@@ -192,6 +243,7 @@ var reasonNames = [...]string{
 	RunOn:            "code runs on",
 	ConstantCrossing: "constant length crosses",
 	Marked:           "keep marker",
+	Misaligned:       "removing it would misalign a later long",
 }
 
 func (r Reason) String() string {

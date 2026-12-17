@@ -552,7 +552,11 @@ func (s *session) buildPruned(toks []token.Token) (*compile.Result, error) {
 	if err != nil {
 		return nil, err
 	}
-	s.removal = newRemoval(out, out.Result.Sizes())
+	rem, err := newRemoval(out, out.Result.Sizes())
+	if err != nil {
+		return nil, err
+	}
+	s.removal = rem
 	return out.Result, nil
 }
 

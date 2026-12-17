@@ -215,6 +215,21 @@ func TestDCRLegCDeletesAnItemAPinKeeps(t *testing.T) {
 	}
 }
 
+// A variable kept for the alignment of a later long is one the reference compiles
+// the program without, and Leg C does not delete it: its reported reason excuses
+// it, as a pin's or a marker's does, and it is not counted as kept by another
+// record.
+func TestDCRLegCExcusesAVariableKeptForAlignment(t *testing.T) {
+	p := seedProgram(t, "P2/seed/aligned", map[string]string{"top.spin2": "VAR\n  byte one\n  byte pad[7]\n  long b\n\nPUB main()\n  one := 1\n  b := one + 1\n"})
+	o := seedDCR(InProcess{Bare: true}).check(t, p)
+	if len(o.problems) != 0 {
+		t.Fatalf("problems: %q", o.problems)
+	}
+	if m := o.minimal; m.excused != 1 || m.retained != 0 || m.items != 2 || m.compiles != 2 || m.refused != 2 {
+		t.Errorf("Leg C: %+v", m)
+	}
+}
+
 // A changed census without a changed CENSUS fails naming the sites: a run-time
 // site the file does not list, and a site the file lists that is not found.
 func TestDCRCensusFailsNamingTheSites(t *testing.T) {

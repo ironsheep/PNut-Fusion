@@ -15,6 +15,7 @@ func (g *Graph) Mark() (*Result, error) {
 	}
 	marked := ix.closure(true)
 	plain := ix.closure(false)
+	ix.keepAligned(marked)
 	return newResult(ix, marked, plain), nil
 }
 
@@ -37,19 +38,27 @@ type index struct {
 	joins map[Node][]Join
 	// markers is each object's attached keep markers.
 	markers map[Key][]Marker
+	// layouts and aligned are the graph's.
+	layouts map[Key]layout
+	aligned map[Node]int
+	// misaligned is each variable keepAligned kept, with the cause of it.
+	misaligned map[Node]Cause
 }
 
 func newIndex(g *Graph) *index {
 	ix := &index{
-		decls:   g.decls,
-		root:    g.roots.list[0],
-		nodes:   make(map[Key][]Node),
-		out:     make(map[Node][]Edge),
-		pins:    make(map[Node][]Pin),
-		members: make(map[Node][]Node),
-		layout:  make(map[Key][]Node),
-		joins:   make(map[Node][]Join),
-		markers: make(map[Key][]Marker),
+		decls:      g.decls,
+		root:       g.roots.list[0],
+		nodes:      make(map[Key][]Node),
+		out:        make(map[Node][]Edge),
+		pins:       make(map[Node][]Pin),
+		members:    make(map[Node][]Node),
+		layout:     make(map[Key][]Node),
+		joins:      make(map[Node][]Join),
+		markers:    make(map[Key][]Marker),
+		layouts:    g.layouts,
+		aligned:    g.aligned,
+		misaligned: make(map[Node]Cause),
 	}
 	for _, n := range sortedNodes(g.decls) {
 		ix.nodes[n.Key] = append(ix.nodes[n.Key], n)
@@ -224,10 +233,14 @@ func (ix *index) closure(all bool) map[Node]bool {
 // causes is, for each node marked but not by a plain use from the root, the
 // pins, joins and markers whose keep reaches it: those of every step into it
 // from a marked node, and the causes of that node when it too is kept out of
-// caution.
+// caution. A variable kept for alignment is its own cause, and its VAR
+// statement takes it.
 func (ix *index) causes(marked, plain map[Node]bool) map[Node]map[Cause]bool {
 	caution := func(n Node) bool { return marked[n] && !plain[n] }
 	causes := make(map[Node]map[Cause]bool)
+	for n, c := range ix.misaligned {
+		causes[n] = map[Cause]bool{c: true}
+	}
 	var work []Node
 	queued := make(map[Node]bool)
 	for _, n := range sortedNodes(ix.decls) {

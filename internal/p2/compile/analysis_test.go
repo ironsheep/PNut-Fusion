@@ -425,6 +425,38 @@ func TestAnalysisDeclaresTheLayout(t *testing.T) {
 	}
 }
 
+// TestAnalysisAlignedLongs: a long variable at a multiple of four below 64 is
+// set up with one byte, and anywhere else with more, so the analysis records the
+// accesses that depend on it, and marking keeps the variable whose removal would
+// move such a long off its alignment. A long that is indexed, or is at an
+// offset the short form does not reach, depends on nothing.
+func TestAnalysisAlignedLongs(t *testing.T) {
+	const uses = "  one := 1\n  b := one + 1\n  b := b + b\n  b := b + b\n  b := b + b\n  b := b + b\n"
+	const aligned = "VAR\n  byte one\n  byte pad[7]\n  long b\nPUB main()\n" + uses
+	const moved = "VAR\n  byte one\n  long b\nPUB main()\n" + uses
+	short, long := len(mustCompile(t, files{"top.spin2": aligned}, "top.spin2").Object()), len(mustCompile(t, files{"top.spin2": moved}, "top.spin2").Object())
+	if short >= long {
+		t.Errorf("a long at offset 12 makes an object of %d bytes, and one at offset 5 %d: the aligned one is not shorter", short, long)
+	}
+	for _, c := range []struct {
+		name, src string
+		keepsPad  bool
+	}{
+		{"aligned long", aligned, true},
+		{"indexed long", "VAR\n  byte one\n  byte pad[7]\n  long b[2]\nPUB main()\n  one := 1\n  b[1] := one\n", false},
+		{"long past the limit", "VAR\n  byte one\n  byte pad[7]\n  long big[16]\n  long b\nPUB main()\n  one := 1\n  b := one\n  big[0] := one\n", false},
+		{"unused long", "VAR\n  byte one\n  byte pad[7]\n  long b\nPUB main()\n  one := 1\n", false},
+		{"long through a byte", "VAR\n  byte one\n  byte pad[7]\n  long b\nPUB main()\n  one := 1\n  b.byte := one\n", false},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			g, _, res := analyze(t, files{"top.spin2": c.src})
+			if kept, ok := res.Kept(dce.VariableNode(g.topKey(), "PAD")); !ok || kept != c.keepsPad {
+				t.Errorf("PAD kept = %v (declared %v), want %v", kept, ok, c.keepsPad)
+			}
+		})
+	}
+}
+
 // TestAnalysisDollarOutsideDat: a $ read outside a DAT block, here in a VAR
 // block's count, is recorded with its place; one in a DAT block, or in a
 // method's inline PASM, is not.

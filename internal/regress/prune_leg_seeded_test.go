@@ -205,6 +205,27 @@ func TestLegAFailsAnImageLargerThanDefault(t *testing.T) {
 	problemWith(t, same, listed.check(t, same), "is in the list of those whose -u image is larger")
 }
 
+// A variable whose removal would move a later long off its alignment is kept, so
+// the -u image is the default one and not a larger one: nothing is removed, the
+// report lists the variable as kept for the long, and no program needs to be in
+// the list of larger images.
+func TestLegAKeepsAVariableForAlignment(t *testing.T) {
+	const top = `VAR
+  byte one
+  byte pad[7]
+  long b
+
+PUB main()
+  one := 1
+  b := one + 1
+`
+	p := seedProgram(t, "P2/seed/misaligned", map[string]string{"top.spin2": top})
+	o := seedCheck().check(t, p)
+	if len(o.problems) != 0 || o.removed != 0 || o.aligned != 1 || !o.identical || o.larger {
+		t.Errorf("a variable kept for the alignment of a long: %+v", o)
+	}
+}
+
 // A diagnostic the -u compile gives and the default one does not fails the leg.
 func TestLegAFailsAnEmitDiagnostic(t *testing.T) {
 	p := seedProgram(t, "P2/seed/diagnostic", map[string]string{"top.spin2": seedTop, "live.spin2": seedLive})

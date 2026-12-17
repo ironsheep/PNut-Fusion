@@ -1,0 +1,14 @@
+{Spin2_v45}
+CON
+  _clkfreq = 200_000_000
+  STRUCT pair(long u, long v)
+
+VAR
+  long y
+  pair spare
+  long x
+
+PUB main()
+  y := 1
+  x := y + 1
+  repeat

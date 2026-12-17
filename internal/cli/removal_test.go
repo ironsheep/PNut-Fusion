@@ -185,6 +185,58 @@ func TestUnusedCautionLine(t *testing.T) {
 	}
 }
 
+// TestUnusedKeepsWhatWouldMisalignALong checks that a P2 variable whose removal
+// would move a later long off a multiple of four is kept and reported, with the
+// reason and the place of the long, that nothing is then removed, and that the
+// build is the default one's. Variables removed together whose sizes sum to a
+// multiple of four are removed.
+func TestUnusedKeepsWhatWouldMisalignALong(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin2": "VAR\n  byte one\n  byte pad[7]\n  long b\n\nPUB main()\n  one := 1\n  b := one + 1\n"})
+	r := testkit.Run(dir, "-u", "top.spin2")
+	want := []string{
+		"pnuts: Nothing removed.\r\n",
+		"pnuts: Kept variable PAD at top.spin2:3 out of caution: removing it would misalign a later long at top.spin2:4\r\n",
+	}
+	for _, w := range want {
+		if r.Code != 0 || !strings.Contains(r.Stdout, w) {
+			t.Errorf("exit %d, stdout %q, want it to hold %q", r.Code, r.Stdout, w)
+		}
+	}
+	pruned := readFile(t, dir, "top.bin")
+	if d := testkit.Run(dir, "-q", "top.spin2"); d.Code != 0 {
+		t.Fatalf("default build: %q", d.Stderr)
+	}
+	if got := readFile(t, dir, "top.bin"); string(got) != string(pruned) {
+		t.Error("-u wrote another binary than the default build for a program that keeps its variable for alignment")
+	}
+
+	// Removed with a byte that takes the sizes to a multiple of four.
+	dir = testkit.Dir(t, testkit.Files{"top.spin2": "VAR\n  long a\n  byte three[3]\n  byte one\n  long b\n\nPUB main()\n  a := 1\n  b := a + 1\n"})
+	r = testkit.Run(dir, "-u", "top.spin2")
+	if w := "pnuts: Removed unused code: 2 variables\r\n"; r.Code != 0 || !strings.Contains(r.Stdout, w) || strings.Contains(r.Stdout, "would misalign") {
+		t.Errorf("exit %d, stdout %q, want it to hold %q and no misalignment", r.Code, r.Stdout, w)
+	}
+}
+
+// TestP1UnusedNeverMisaligns checks that P1, which lays its variables out
+// grouped by size, longs first, never has a long moved off its alignment by a
+// removal: a byte variable before a long is removed, the long is no further
+// along, and nothing is kept for alignment.
+func TestP1UnusedNeverMisaligns(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "VAR\n  byte pad\n  long used\n\nPUB main\n  used := 1\n"})
+	r := testkit.Run(dir, "-u", "top.spin")
+	if r.Code != 0 || !strings.Contains(r.Stdout, "Removed unused code: 1 variable") || strings.Contains(r.Stdout, "misalign") {
+		t.Fatalf("exit %d, stdout %q: the byte is not removed, or is kept for alignment", r.Code, r.Stdout)
+	}
+	pruned := readFile(t, dir, "top.binary")
+	if d := testkit.Run(dir, "-q", "top.spin"); d.Code != 0 {
+		t.Fatalf("default build: %q", d.Stderr)
+	}
+	if def := readFile(t, dir, "top.binary"); len(pruned) > len(def) {
+		t.Errorf("the -u image is %d bytes, larger than the default one of %d", len(pruned), len(def))
+	}
+}
+
 // TestUnusedMapHasTheRemovedSection checks that the map of a -u build ends with
 // the REMOVED section, and that the map of a build without -u has none.
 func TestUnusedMapHasTheRemovedSection(t *testing.T) {

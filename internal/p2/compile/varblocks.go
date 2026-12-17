@@ -15,7 +15,7 @@ import (
 // the next variable.
 func (o *object) varBlocks() error {
 	c := o.cur
-	o.varSize = 4
+	o.varSize = varsStart
 	o.varSizes = make(map[string]int)
 	c.reset(0)
 	for {
@@ -90,6 +90,7 @@ func (o *object) varLine() error {
 			if err := o.alignVar(mask); err != nil {
 				return err
 			}
+			o.rec.align(mask)
 		} else if err := o.varName(&l); err != nil {
 			return err
 		}

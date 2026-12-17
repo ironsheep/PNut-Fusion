@@ -47,13 +47,11 @@ var legARefused = map[string]string{
 }
 
 // legALarger names the programs whose -u image is larger than the default one,
-// each with the reason. Removing a variable next to a structure moves the
-// variables after it off their alignment, and an unaligned long is addressed
-// with a longer encoding at every use. A program whose image grows and is not in
-// it fails the leg, and so does an entry whose image does not grow.
-var legALarger = map[string]string{
-	"P2/LANG-FEAT/struct_operations": "removing the 7-byte structure variable S2 leaves RESULT at offset $29, off its long alignment, and each of its uses is a byte longer",
-}
+// each with the reason. It is empty: removal keeps the variable whose removal
+// would move a later long off its alignment, so no image grows. A program whose
+// image grows and is not in it fails the leg, and so does an entry whose image
+// does not grow.
+var legALarger = map[string]string{}
 
 // legAProgram is one program the leg compiles.
 type legAProgram struct {
@@ -98,8 +96,9 @@ func (p legAProgram) config(out string) prunetree.Config {
 type legAOutcome struct {
 	// problems are what is wrong, each naming what was compared.
 	problems []string
-	// removed is how many removals the report itemised.
-	removed int
+	// removed is how many removals the report itemised, and aligned how many
+	// variables it lists as kept for the alignment of a later one.
+	removed, aligned int
 	// identical is set when nothing was removed and the image is the default one.
 	identical bool
 	// unwritable is set when the pruned tree could not be written, and pinned
@@ -182,6 +181,7 @@ func (c legACheck) check(t testing.TB, p legAProgram) legAOutcome {
 	}
 	reported := reportedRemovals(used.result.Stdout)
 	o.removed = len(reported)
+	o.aligned = bytes.Count(used.result.Stdout, []byte(": "+dce.Misaligned.String()+" at "))
 
 	res, err := c.prune(p.config(filepath.Join(scratch, "pruned")))
 	var unwritable *dceprune.UnwritableError
@@ -286,6 +286,7 @@ func firstDifference(a, b []byte) string {
 type legATotals struct {
 	programs, removedSome, removedItems, identical atomic.Int64
 	unwritable, pinned, larger, refused            atomic.Int64
+	alignedPrograms, alignedItems                  atomic.Int64
 	sites                                          [dce.RunTime + 1]atomic.Int64
 
 	mu                                         sync.Mutex
@@ -300,6 +301,10 @@ func (l *legATotals) add(name string, o legAOutcome) {
 	}
 	if o.identical {
 		l.identical.Add(1)
+	}
+	if o.aligned > 0 {
+		l.alignedPrograms.Add(1)
+		l.alignedItems.Add(int64(o.aligned))
 	}
 	if o.unwritable {
 		l.unwritable.Add(1)
@@ -336,8 +341,9 @@ func (l *legATotals) report(target string, elapsed time.Duration) string {
 		return ""
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s pruned programs: %d programs, -u image equal to the pruned tree's default image in each; %d removed something (%d removals), %d removed nothing and equal the default image, %d trees unwritable (%d pinned), %d larger than default (pinned), %d refused by default (pinned), in %s\n",
-		target, l.programs.Load(), l.removedSome.Load(), l.removedItems.Load(), l.identical.Load(), l.unwritable.Load(), l.pinned.Load(), l.larger.Load(), l.refused.Load(), seconds(elapsed))
+	fmt.Fprintf(&b, "%s pruned programs: %d programs, -u image equal to the pruned tree's default image in each; %d removed something (%d removals), %d removed nothing and equal the default image, %d trees unwritable (%d pinned), %d larger than default (pinned), %d refused by default (pinned), %d keep %d variables for the alignment of a later one, in %s\n",
+		target, l.programs.Load(), l.removedSome.Load(), l.removedItems.Load(), l.identical.Load(), l.unwritable.Load(), l.pinned.Load(), l.larger.Load(), l.refused.Load(),
+		l.alignedPrograms.Load(), l.alignedItems.Load(), seconds(elapsed))
 	slices.Sort(l.refusedNames)
 	for _, name := range l.refusedNames {
 		fmt.Fprintf(&b, "  refused by default: %s\n", name)

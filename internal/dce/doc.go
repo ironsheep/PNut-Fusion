@@ -131,6 +131,25 @@
 // object is live (below). A marker only adds: it never removes, and a node it
 // marks keeps what the node names, as any marked node does.
 //
+// # Alignment
+//
+// A back end that lays its variables out in source order, packed, can make an
+// image larger by removing a variable: a later variable then falls off an offset
+// its accesses are shorter at. It declares each object's layout (DeclareLayout:
+// the variables with their sizes, and the alignments, in source order) and the
+// variables whose accesses are shorter at a multiple of four below a limit
+// (DeclareAlignedAccess). After the mark, for each object, the first marked
+// variable with such an access that was at such an offset with every variable
+// laid out, and no longer is with the ones kept, keeps the nearest removed
+// variable before it, preferring one whose size is not a multiple of four, and
+// the layout is read again until no variable is misplaced. The variable kept is
+// a node kept only out of caution, whose cause is Misaligned at the place of the
+// variable it keeps the alignment of; no variable moves, since addresses taken
+// in the program rely on the order of the declarations. A run of removed
+// variables whose sizes sum to a multiple of four moves nothing, and goes. A
+// graph with no layout, as a chip that groups its variables by size has, is
+// unchanged.
+//
 // # The mark
 //
 // Mark validates the graph, merges the joins, and marks from one root: the

@@ -58,6 +58,8 @@ type Graph interface {
 	DeclareInstance(key dce.Key, name string, child dce.Key, count int, at dce.Span)
 	DeclareVarStatement(key dce.Key, ordinal int, at dce.Span)
 	DeclareVariable(key dce.Key, name string, statement, place int, at dce.Span)
+	DeclareLayout(key dce.Key, start int, items ...dce.LayoutItem)
+	DeclareAlignedAccess(key dce.Key, name string, limit int)
 	DeclareDatRegion(key dce.Key, ordinal int, at dce.Span)
 	SetRoot(n dce.Node)
 	AddEdge(e dce.Edge)
@@ -287,12 +289,46 @@ func (r *recorder) variable(name string, offset, size int, p token.Pos) {
 		r.a.Graph.DeclareVariable(r.key, name, stmt, len(r.vars.vars), r.span(p, p.Line))
 	}
 	r.vars.vars = append(r.vars.vars, varDecl{name: name, stmt: stmt, offset: offset, size: size})
+	r.vars.items = append(r.vars.items, dce.LayoutItem{Name: name, Bytes: size})
 }
 
-// varsEnd notes where the object's own variables end.
-func (r *recorder) varsEnd(end int) {
+// align notes that the next variable is aligned with mask, the alignment less
+// one.
+func (r *recorder) align(mask int) {
 	if r != nil {
-		r.vars.end = end
+		r.vars.items = append(r.vars.items, dce.LayoutItem{Mask: mask})
+	}
+}
+
+// varsEnd notes where the object's own variables end, and declares the layout
+// they were laid out in.
+func (r *recorder) varsEnd(end int) {
+	if r == nil {
+		return
+	}
+	r.vars.end = end
+	if r.declares {
+		r.a.Graph.DeclareLayout(r.key, varsStart, r.vars.items...)
+	}
+}
+
+// varsStart is the offset of an object's first variable: after the long that
+// points to the object.
+const varsStart = 4
+
+// shortVarLimit is the offset below which an access to a long variable at a
+// multiple of four takes one byte: the setup the first sixteen longs have.
+const shortVarLimit = 16 * 4
+
+// alignedAccess notes that the code accesses a variable as a long, which the
+// compiler encodes shorter at a long-aligned offset: the variable name, or when
+// the access names none, the one whose bytes hold offset addr.
+func (r *recorder) alignedAccess(name string, addr uint32) {
+	if !r.recording() {
+		return
+	}
+	if v := r.vars.resolve(name, addr); v >= 0 {
+		r.a.Graph.DeclareAlignedAccess(r.key, r.vars.vars[v].name, shortVarLimit)
 	}
 }
 
@@ -476,6 +512,8 @@ func (r *recorder) closeBase() {
 type varLayout struct {
 	vars  []varDecl // by place: source order
 	stmts []varStmt // by ordinal
+	// items are the variables and the alignments between them, in source order.
+	items []dce.LayoutItem
 	// end is the end of the object's own variables, past the padding to a
 	// long.
 	end int

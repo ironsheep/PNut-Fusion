@@ -410,6 +410,21 @@ case taskspin_target
 	file pruned/top.spin2
 	run top.spin2 unused
 
+case var_align_kept
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case var_align_run_removed
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
+case var_align_struct_removed
+	file top.spin2
+	file pruned/top.spin2
+	run top.spin2 unused
+
 case var_by_name
 	file top.spin2
 	file pruned/top.spin2

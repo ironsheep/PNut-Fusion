@@ -47,6 +47,31 @@ func (g *Graph) check() error {
 			return err
 		}
 	}
+	return g.checkLayouts()
+}
+
+// checkLayouts reports a layout that names a variable never declared, or an
+// alignment that is not a mask, and an aligned access to a variable that is not
+// in its object's layout.
+func (g *Graph) checkLayouts() error {
+	for _, key := range slices.Sorted(maps.Keys(g.layouts)) {
+		for _, it := range g.layouts[key].items {
+			if it.Name == "" {
+				if it.Mask < 1 || it.Mask&(it.Mask+1) != 0 {
+					return internal(ErrMismatch, "%s: layout alignment %d is not a mask", key, it.Mask)
+				}
+				continue
+			}
+			if _, ok := g.decls[VariableNode(key, it.Name)]; !ok || it.Bytes < 0 {
+				return internal(ErrUnknownNode, "%s: layout variable %s of %d bytes", key, it.Name, it.Bytes)
+			}
+		}
+	}
+	for _, n := range slices.SortedFunc(maps.Keys(g.aligned), Compare) {
+		if !slices.ContainsFunc(g.layouts[n.Key].items, func(it LayoutItem) bool { return it.Name == n.Name }) {
+			return internal(ErrUnknownNode, "%s: aligned access to a variable of no layout", n)
+		}
+	}
 	return nil
 }
 

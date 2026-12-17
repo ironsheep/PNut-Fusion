@@ -1,0 +1,13 @@
+{Spin2_v45}
+CON
+  _clkfreq = 200_000_000
+
+VAR
+  byte one
+  byte pad[7]
+  long b
+
+PUB main()
+  one := 1
+  b := one + 1
+  repeat
