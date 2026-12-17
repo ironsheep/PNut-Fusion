@@ -84,7 +84,7 @@
 				
 				<option value="file18">github.com/ironsheep/PNut-Fusion/internal/cli/outputs.go (97.1%)</option>
 				
-				<option value="file19">github.com/ironsheep/PNut-Fusion/internal/cli/p1.go (95.7%)</option>
+				<option value="file19">github.com/ironsheep/PNut-Fusion/internal/cli/p1.go (95.8%)</option>
 				
 				<option value="file20">github.com/ironsheep/PNut-Fusion/internal/cli/preprocess.go (100.0%)</option>
 				
@@ -92,7 +92,7 @@
 				
 				<option value="file22">github.com/ironsheep/PNut-Fusion/internal/cli/report.go (100.0%)</option>
 				
-				<option value="file23">github.com/ironsheep/PNut-Fusion/internal/cli/session.go (95.8%)</option>
+				<option value="file23">github.com/ironsheep/PNut-Fusion/internal/cli/session.go (95.9%)</option>
 				
 				<option value="file24">github.com/ironsheep/PNut-Fusion/internal/cli/target.go (100.0%)</option>
 				
@@ -164,7 +164,7 @@
 				
 				<option value="file58">github.com/ironsheep/PNut-Fusion/internal/p1/compile/dev.go (100.0%)</option>
 				
-				<option value="file59">github.com/ironsheep/PNut-Fusion/internal/p1/compile/document.go (97.4%)</option>
+				<option value="file59">github.com/ironsheep/PNut-Fusion/internal/p1/compile/document.go (97.6%)</option>
 				
 				<option value="file60">github.com/ironsheep/PNut-Fusion/internal/p1/compile/edges.go (100.0%)</option>
 				
@@ -4740,7 +4740,10 @@ func (s *session) compileP1() int {
                 <span class="cov1">return res.Layout()</span>
         }, "Spin1")
         <span class="cov1">facts := docgen.Facts{Constant: res.Constant, Lines: res.Top.Activity, Code: token.Code, After: token.AfterComment}
-        if a.doc, err = s.interfaceDocument(facts); err != nil </span>{
+        if rem != nil </span>{
+                <span class="cov1">facts.Removed = rem.removesMethodAt(res.Top.Name)
+</span>        }
+        <span class="cov1">if a.doc, err = s.interfaceDocument(facts); err != nil </span>{
                 <span class="cov0">s.report.error(err.Error())
                 return 1
 </span>        }
@@ -4964,6 +4967,18 @@ func (r *removal) removed() []dce.Item {
 </span>                }
         }
         <span class="cov1">return items</span>
+}
+
+// removesMethodAt returns a test of whether removal left out the method
+// declared on a given line of file, counted from 1.
+func (r *removal) removesMethodAt(file string) func(line int) bool {
+        <span class="cov1">gone := make(map[int]bool)
+        for _, it := range r.removed() </span>{
+                <span class="cov1">if it.Node.Kind == dce.Method &amp;&amp; it.At.File == file </span>{
+                        <span class="cov1">gone[it.At.Line] = true
+</span>                }
+        }
+        <span class="cov1">return func(line int) bool </span>{ <span class="cov1">return gone[line] }</span>
 }
 
 // summary is the lines the report of a build with -u gives on info: the counts
@@ -5944,10 +5959,14 @@ func (s *session) writeBuild(res *compile.Result) int {
         }
         <span class="cov1">var tree []byte
         a.mapFile, tree = s.layoutReports(res.Layout, "Spin2_v"+strconv.Itoa(s.document.Version))
-        doc, err := s.interfaceDocument(docgen.Facts{
+        facts := docgen.Facts{
                 Version: res.RequiredVersion(), Constant: res.Constant, StructSize: res.StructSize,
                 Lines: res.Activity(), Code: preproc.Code, After: preproc.AfterComment,
-        })
+</span>        }
+        <span class="cov1">if s.removal != nil </span>{
+                <span class="cov1">facts.Removed = s.removal.removesMethodAt(s.document.Spec())
+</span>        }
+        <span class="cov1">doc, err := s.interfaceDocument(facts)
         if err != nil </span>{
                 <span class="cov0">s.report.error(err.Error())
                 return 1
@@ -8419,7 +8438,16 @@ type Facts struct {
         // begins inside closes on it, as the compiler reads it, and whether it
         // closes there. With no After, a comment never closes on such a line.
         After func(line string, in source.BlockComment) (rest string, closes bool)
+        // Removed reports whether the PUB method declared on the line numbered n,
+        // from 1, is left out of the program the compile built. The document names
+        // no such method and states none of its doc comments. With no Removed,
+        // every method is in the program.
+        Removed func(n int) bool
 }
+
+// removed reports whether the method declared on line n, from 1, is left out
+// of the program.
+func (f *Facts) removed(n int) bool { <span class="cov1">return f.Removed != nil &amp;&amp; f.Removed(n) }</span>
 
 func (f *Facts) constant(name string) (int32, bool) {
         <span class="cov1">if f.Constant == nil </span>{
@@ -8603,8 +8631,10 @@ func readOutline(lines []string, facts *Facts) outline {
                 }
                 <span class="cov1">if sec == pubSection </span>{
                         <span class="cov1">header = false
-                        o.methods = append(o.methods, signature(trimmed))
-</span>                }
+                        if !facts.removed(i + 1) </span>{
+                                <span class="cov1">o.methods = append(o.methods, signature(trimmed))
+</span>                        }
+                }
                 <span class="cov1">if inCon &amp;&amp; documented &amp;&amp; sec == noSection &amp;&amp; block != nil </span>{
                         <span class="cov1">pending = block.add(trimmed, pending)
 </span>                }
@@ -8787,8 +8817,10 @@ func writeMethods(p *page, lines []string, facts *Facts) {
                 case sec == priSection:
                         <span class="cov1">inPub = false</span>
                 case sec == pubSection:
-                        <span class="cov1">inPub = true
-                        sig := signature(trimmed)
+                        <span class="cov1">if inPub = !facts.removed(i + 1); !inPub </span>{
+                                <span class="cov1">continue</span>
+                        }
+                        <span class="cov1">sig := signature(trimmed)
                         p.line("")
                         p.line(strings.Repeat("_", units(sig)))
                         p.line(sig)
@@ -14965,7 +14997,13 @@ func (o *Object) Document() *token.Error {
                 <span class="cov1">return nil
 </span>        }
         <span class="cov1">d := &amp;docPass{f: o.Text, out: listing.NewBuffer(listing.Limit), mode: true}
-</span>
+        if o.Used != nil </span>{
+                <span class="cov1">d.dropped = func(name string) bool </span>{
+                        <span class="cov1">drop, _ := o.dropsMethod(symbols.Fold(name))
+                        return drop
+</span>                }
+        }
+
         // The doc comments at the top of the text print as the first elements are
         // read, up to the first that is not the end of a line.
         <span class="cov1">var first token.Token
@@ -15024,6 +15062,12 @@ type docPass struct {
         mode, flag bool
         // last is the token read last, which an error blames.
         last token.Token
+        // dropped reports whether the program leaves out the method of that name;
+        // nil when no method is left out. While the pass is in a method it leaves
+        // out, from its PUB designator to the next, skipping is set: the method's
+        // interface and doc comments are neither written nor counted.
+        dropped  func(name string) bool
+        skipping bool
 }
 
 // next reads the next token. A doc comment read with it sets flag, and prints
@@ -15034,7 +15078,10 @@ func (d *docPass) next() token.Token {
         again := d.at &gt; last
         d.at++
         d.last = d.f.Tokens[i]
-        if d.f.HasDoc(i) &amp;&amp; !d.quiet &amp;&amp; !again </span>{
+        if d.dropped != nil &amp;&amp; !again &amp;&amp; d.last.Type == symbols.Block &amp;&amp; d.last.Value == symbols.BlockPub </span>{
+                <span class="cov1">d.skipping = i &lt; last &amp;&amp; d.dropped(d.nameAt(i+1))
+</span>        }
+        <span class="cov1">if d.f.HasDoc(i) &amp;&amp; !d.quiet &amp;&amp; !again &amp;&amp; !d.skipping </span>{
                 <span class="cov1">d.flag = true
                 if d.mode </span>{
                         <span class="cov1">d.out.PutString(d.f.Doc(i))
@@ -15043,6 +15090,12 @@ func (d *docPass) next() token.Token {
         <span class="cov1">d.quiet = false
         return d.last</span>
 }
+
+// nameAt is the text of token i.
+func (d *docPass) nameAt(i int) string {
+        <span class="cov1">t := d.f.Tokens[i]
+        return string(d.f.Src[t.Start:t.End])
+</span>}
 
 // seek makes token i the next to read. The doc comments read with it are read
 // again, unless the place read from is the start of the token itself.
@@ -15061,7 +15114,11 @@ func (d *docPass) fail() *token.Error {
 // and with a blank line before and after.
 func (d *docPass) printAll(start int) *token.Error {
         <span class="cov1">d.seek(start, false)
+        d.skipping = false
         for d.nextPub() </span>{
+                <span class="cov1">if d.skipping </span>{
+                        <span class="cov1">continue</span>
+                }
                 <span class="cov1">if d.mode </span>{
                         // An extra CR and the underline.
                         <span class="cov1">if !d.out.Put('\r') </span>{

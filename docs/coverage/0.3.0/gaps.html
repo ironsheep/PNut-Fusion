@@ -18,14 +18,14 @@ code { font-size: 90%; }
 <tr><th>Region</th><th>Statements</th><th>Coverage</th><th>needs-test</th><th>defensive</th><th>host-failure</th></tr>
 <tr><td><a href="#internal%2fp2%2fcompile">internal/p2/compile</a></td><td>6258/6885</td><td>90.9%</td><td>231</td><td>33</td><td>0</td></tr>
 <tr><td><a href="#internal%2fjsstr">internal/jsstr</a></td><td>369/388</td><td>95.1%</td><td>16</td><td>0</td><td>1</td></tr>
-<tr><td><a href="#internal%2fcli">internal/cli</a></td><td>1183/1230</td><td>96.2%</td><td>15</td><td>10</td><td>10</td></tr>
+<tr><td><a href="#internal%2fcli">internal/cli</a></td><td>1194/1241</td><td>96.2%</td><td>15</td><td>10</td><td>10</td></tr>
 <tr><td><a href="#internal%2fcli%2fcmdline">internal/cli/cmdline</a></td><td>304/325</td><td>93.5%</td><td>14</td><td>0</td><td>0</td></tr>
 <tr><td><a href="#internal%2fpreproc">internal/preproc</a></td><td>745/759</td><td>98.2%</td><td>12</td><td>0</td><td>0</td></tr>
 <tr><td><a href="#cmd%2fpnuts">cmd/pnuts</a></td><td>0/10</td><td>0.0%</td><td>7</td><td>0</td><td>0</td></tr>
 <tr><td><a href="#internal%2fp2%2ftoken">internal/p2/token</a></td><td>366/373</td><td>98.1%</td><td>6</td><td>1</td><td>0</td></tr>
 <tr><td><a href="#internal%2fmapfile">internal/mapfile</a></td><td>337/344</td><td>98.0%</td><td>5</td><td>0</td><td>0</td></tr>
 <tr><td><a href="#internal%2fp2%2fcompose">internal/p2/compose</a></td><td>110/116</td><td>94.8%</td><td>5</td><td>1</td><td>0</td></tr>
-<tr><td><a href="#internal%2fp1%2fcompile">internal/p1/compile</a></td><td>2438/2525</td><td>96.6%</td><td>4</td><td>55</td><td>0</td></tr>
+<tr><td><a href="#internal%2fp1%2fcompile">internal/p1/compile</a></td><td>2449/2536</td><td>96.6%</td><td>4</td><td>55</td><td>0</td></tr>
 <tr><td><a href="#internal%2fp1%2fprogram">internal/p1/program</a></td><td>838/869</td><td>96.4%</td><td>4</td><td>20</td><td>2</td></tr>
 <tr><td><a href="#internal%2fcache">internal/cache</a></td><td>186/203</td><td>91.6%</td><td>3</td><td>0</td><td>8</td></tr>
 <tr><td><a href="#internal%2fp2%2fisa">internal/p2/isa</a></td><td>179/182</td><td>98.4%</td><td>3</td><td>0</td><td>0</td></tr>
@@ -44,7 +44,7 @@ code { font-size: 90%; }
 <tr><td><a href="#internal%2fdce">internal/dce</a></td><td>508/510</td><td>99.6%</td><td>0</td><td>2</td><td>0</td></tr>
 <tr><td><a href="#internal%2fdiag">internal/diag</a></td><td>20/20</td><td>100.0%</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td><a href="#internal%2fdistill">internal/distill</a></td><td>79/86</td><td>91.9%</td><td>0</td><td>6</td><td>0</td></tr>
-<tr><td><a href="#internal%2fdocgen">internal/docgen</a></td><td>381/381</td><td>100.0%</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><a href="#internal%2fdocgen">internal/docgen</a></td><td>384/384</td><td>100.0%</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td><a href="#internal%2flayout">internal/layout</a></td><td>150/158</td><td>94.9%</td><td>0</td><td>7</td><td>0</td></tr>
 <tr><td><a href="#internal%2flinetable">internal/linetable</a></td><td>127/127</td><td>100.0%</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td><a href="#internal%2flisting">internal/listing</a></td><td>159/159</td><td>100.0%</td><td>0</td><td>0</td><td>0</td></tr>
@@ -382,20 +382,20 @@ code { font-size: 90%; }
 <tr class="defensive"><td>internal/cli/openspin.go:340</td><td>verifyOpenSpin</td><td>defensive</td><td>the cached build is the uncached one, as the cache&#39;s warm and cold identity tests hold, so the two exit alike</td><td><code>v . add ( fmt . Sprintf ( &#34;exit code differs: cached %d, uncached %d&#34; , code , refCode ) )</code></td></tr>
 <tr class="host-failure"><td>internal/cli/outputs.go:122</td><td>session.interfaceDocument</td><td>host-failure</td><td>source.LoadBinary reads again the top file the compile read, and fails only when the OS read does</td><td><code>return nil , &amp; source . ReadError { Path : path , Err : err }</code></td></tr>
 <tr class="host-failure"><td>internal/cli/outputs.go:222</td><td>session.removeOutputs</td><td>host-failure</td><td>removing a stale output file fails: an OS failure</td><td><code>s . report . error ( err . Error ( ) )</code></td></tr>
-<tr class="defensive"><td>internal/cli/p1.go:253</td><td>compilePruned</td><td>defensive</td><td>newRemoval refuses a negative freed figure, which removal&#39;s alignment keep makes unreachable</td><td><code>return nil , nil , prog . Messages ( ) , err</code></td></tr>
-<tr class="defensive"><td>internal/cli/p1.go:235</td><td>session.compileP1</td><td>defensive</td><td>verifyAgainst finds a difference only when the cached build left other bytes than the uncached reference build, which the cache&#39;s identity with an uncached compile rules out</td><td><code>return 1</code></td></tr>
-<tr class="host-failure"><td>internal/cli/p1.go:221</td><td>session.compileP1</td><td>host-failure</td><td>interfaceDocument fails only when the top source cannot be read again, and writeOutputs only when an output file cannot be written</td><td><code>s . report . error ( err . Error ( ) ) ; return 1</code></td></tr>
-<tr class="host-failure"><td>internal/cli/p1.go:271</td><td>session.p1Failure</td><td>host-failure</td><td>a cache folder failure during the compile is the store&#39;s own mkdir or write failing after cache.Open succeeded</td><td><code>s . report . error ( err . Error ( ) )</code></td></tr>
-<tr class="needs-test"><td>internal/cli/session.go:817</td><td>buildDate</td><td>needs-test</td><td>reached only in a binary stamped with a commit time</td><td><code>return built . UTC ( ) . Format ( time . DateOnly )</code></td></tr>
+<tr class="defensive"><td>internal/cli/p1.go:256</td><td>compilePruned</td><td>defensive</td><td>newRemoval refuses a negative freed figure, which removal&#39;s alignment keep makes unreachable</td><td><code>return nil , nil , prog . Messages ( ) , err</code></td></tr>
+<tr class="defensive"><td>internal/cli/p1.go:238</td><td>session.compileP1</td><td>defensive</td><td>verifyAgainst finds a difference only when the cached build left other bytes than the uncached reference build, which the cache&#39;s identity with an uncached compile rules out</td><td><code>return 1</code></td></tr>
+<tr class="host-failure"><td>internal/cli/p1.go:224</td><td>session.compileP1</td><td>host-failure</td><td>interfaceDocument fails only when the top source cannot be read again, and writeOutputs only when an output file cannot be written</td><td><code>s . report . error ( err . Error ( ) ) ; return 1</code></td></tr>
+<tr class="host-failure"><td>internal/cli/p1.go:274</td><td>session.p1Failure</td><td>host-failure</td><td>a cache folder failure during the compile is the store&#39;s own mkdir or write failing after cache.Open succeeded</td><td><code>s . report . error ( err . Error ( ) )</code></td></tr>
+<tr class="needs-test"><td>internal/cli/session.go:821</td><td>buildDate</td><td>needs-test</td><td>reached only in a binary stamped with a commit time</td><td><code>return built . UTC ( ) . Format ( time . DateOnly )</code></td></tr>
 <tr class="defensive"><td>internal/cli/session.go:557</td><td>session.buildPruned</td><td>defensive</td><td>newRemoval refuses a negative freed figure, which removal&#39;s alignment keep makes unreachable</td><td><code>return nil , err</code></td></tr>
 <tr class="needs-test"><td>internal/cli/session.go:514</td><td>session.compile</td><td>needs-test</td><td>the build succeeds but verification against the reference compiler fails</td><td><code>return 1</code></td></tr>
 <tr class="defensive"><td>internal/cli/session.go:494</td><td>session.compile</td><td>defensive</td><td>the removal compiles&#39; own consistency error (prune.InternalError); no source makes the analysis and emit compiles differ</td><td><code>s . report . error ( ie . Error ( ) ) ; return 1</code></td></tr>
 <tr class="defensive"><td>internal/cli/session.go:625</td><td>session.fileName</td><td>defensive</td><td>the analysis names only documents the build read, so the registry always holds the id</td><td><code>return &#34;&#34;</code></td></tr>
 <tr class="needs-test"><td>internal/cli/session.go:371</td><td>session.includeFolders</td><td>needs-test</td><td>no test gives a -I folder whose name matches two folders that differ only in letter case</td><td><code>folders = append ( folders , abs ) ; continue</code></td></tr>
-<tr class="host-failure"><td>internal/cli/session.go:751</td><td>session.mapNotWritten</td><td>host-failure</td><td>removing a stale memory map fails: an OS failure</td><td><code>s . report . error ( err . Error ( ) )</code></td></tr>
+<tr class="host-failure"><td>internal/cli/session.go:755</td><td>session.mapNotWritten</td><td>host-failure</td><td>removing a stale memory map fails: an OS failure</td><td><code>s . report . error ( err . Error ( ) )</code></td></tr>
 <tr class="needs-test"><td>internal/cli/session.go:660</td><td>session.now</td><td>needs-test</td><td>no test runs a session with no clock</td><td><code>return time . Time { }</code></td></tr>
 <tr class="defensive"><td>internal/cli/session.go:439</td><td>session.reportFolders</td><td>defensive</td><td>the runtime images are embedded in the binary; loading them cannot fail</td><td><code>s . report . error ( err . Error ( ) ) ; s . abort = true ; return</code></td></tr>
-<tr class="host-failure"><td>internal/cli/session.go:689</td><td>session.writeBuild</td><td>host-failure</td><td>source.LoadBinary reads again the top file the compile read, and fails only when the OS read does</td><td><code>s . report . error ( err . Error ( ) ) ; return 1</code></td></tr>
+<tr class="host-failure"><td>internal/cli/session.go:693</td><td>session.writeBuild</td><td>host-failure</td><td>source.LoadBinary reads again the top file the compile read, and fails only when the OS read does</td><td><code>s . report . error ( err . Error ( ) ) ; return 1</code></td></tr>
 </table>
 <h2 id="internal/cli/cmdline">internal/cli/cmdline</h2>
 <table>
@@ -495,7 +495,7 @@ code { font-size: 90%; }
 <tr class="defensive"><td>internal/p1/compile/datasm.go:223</td><td>datPass.call</td><td>defensive</td><td>next fails only on an element in lexical error, and expr.Constants reads every element of the text before any later stage, so the first CON reading refuses it</td><td><code>return w , err</code></td></tr>
 <tr class="defensive"><td>internal/p1/compile/datasm.go:127</td><td>datPass.condition</td><td>defensive</td><td>next fails only on an element in lexical error, and expr.Constants reads every element of the text before any later stage, so the first CON reading refuses it</td><td><code>return err</code></td></tr>
 <tr class="defensive"><td>internal/p1/compile/datasm.go:272</td><td>datPass.effects</td><td>defensive</td><td>next fails only on an element in lexical error, and expr.Constants reads every element of the text before any later stage, so the first CON reading refuses it</td><td><code>return w , err</code></td></tr>
-<tr class="defensive"><td>internal/p1/compile/document.go:149</td><td>docPass.printAll</td><td>defensive</td><td>declaration(false) reports ok only as a write failure of the false-write pass does, and that pass writes nothing, so it never fails</td><td><code>return d . fail ( )</code></td></tr>
+<tr class="defensive"><td>internal/p1/compile/document.go:174</td><td>docPass.printAll</td><td>defensive</td><td>declaration(false) reports ok only as a write failure of the false-write pass does, and that pass writes nothing, so it never fails</td><td><code>return d . fail ( )</code></td></tr>
 <tr class="defensive"><td>internal/p1/compile/methods.go:148</td><td>Object.declareMethod</td><td>defensive</td><td>next fails only on an element in lexical error, and expr.Constants reads every element of the text before any later stage, so the first CON reading refuses it</td><td><code>return Method { } , err</code></td></tr>
 <tr class="defensive"><td>internal/p1/compile/methods.go:161</td><td>Object.declareMethod</td><td>defensive</td><td>next fails only on an element in lexical error, and expr.Constants reads every element of the text before any later stage, so the first CON reading refuses it</td><td><code>return m , err</code></td></tr>
 <tr class="defensive"><td>internal/p1/compile/methods.go:309</td><td>Object.defineLocals</td><td>defensive</td><td>a second reading of a declaration declareMethod accepted: its elements read and its brackets close again, and next fails only on a lexical error, which expr.Constants refuses first</td><td><code>return err</code></td></tr>
