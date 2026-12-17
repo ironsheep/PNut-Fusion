@@ -165,6 +165,10 @@ func (c *conPass) nextBlock() (eof, ok bool) {
 		var lexOK bool
 		eof, lexOK = r.next()
 		if !lexOK {
+			if r.skippable {
+				r.err = ""
+				continue
+			}
 			return false, false
 		}
 		if eof {

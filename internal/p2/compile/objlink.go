@@ -63,7 +63,12 @@ type built struct {
 // (objtree.Compile), and a tree whose objects finished past errors they
 // recorded fails with errlist.ErrRecorded.
 func (s *Session) compileTree(toks []token.Token) (*built, int, error) {
-	top := ObjectSource{Source: s.opts.Source, Lex: func() ([]token.Token, error) { return toks, nil }}
+	top := ObjectSource{Source: s.opts.Source, Lex: func() ([]token.Token, error) {
+		if s.opts.LexErrors != nil {
+			return toks, s.opts.LexErrors
+		}
+		return toks, nil
+	}}
 	limits := objtree.Limits{Levels: objStackLimit, Errors: s.errs}
 	b, removed, err := objtree.Compile[ObjectSource, objDecl, *built](treeTarget{s}, top, limits)
 	if err == nil && s.errs.Held() {
@@ -145,7 +150,9 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	}
 	toks, err := src.Lex()
 	if err != nil {
-		return nil, err
+		if err = s.lexical(toks, err); err != nil {
+			return nil, err
+		}
 	}
 	o, err := newObject(s, toks)
 	if err != nil {
@@ -196,6 +203,57 @@ func (t treeTarget) Begin(src ObjectSource, d objDecl, depth int) (objtree.Unit[
 	}
 	return &objUnit{o: o, decls: decls, top: depth == 0, mark: mark, doc: src.Source, pruned: pruned, order: order,
 		baudSets: baudSets}, nil
+}
+
+// lexical reports the lexical errors a lexing that went on past them found in
+// toks, in source order, and returns the error the compile ends with: nil to go
+// on with the tokens, with each element in error a Broken term. A lexing that
+// ended at an error that swallows the rest of the text ends the compile there,
+// since nothing after it can be told. Any other error is returned as it is.
+func (s *Session) lexical(toks []token.Token, err error) error {
+	lex, ok := errors.AsType[*token.Errors](err)
+	if !ok || s.errs == nil {
+		return err
+	}
+	if s.broken == nil {
+		s.broken = make(map[token.Pos]struct{})
+	}
+	for _, t := range toks {
+		if t.Broken {
+			s.broken[t.Pos] = struct{}{}
+		}
+	}
+	for i, e := range lex.List {
+		if lex.Barrier && i == len(lex.List)-1 {
+			return s.errs.Stop(e)
+		}
+		if end := s.errs.Add(e); end != nil {
+			return end
+		}
+	}
+	return nil
+}
+
+// limit is err, the error of a limit the program goes past, unless the compile
+// holds an error already: the program a limit measures is then not the one the
+// source says, so the limit is not reported, and the part of the compile that
+// met it ends with errlist.ErrRecorded.
+func (s *Session) limit(err error) error {
+	if err != nil && s.errs.Held() {
+		return errlist.ErrRecorded
+	}
+	return err
+}
+
+// atBrokenTerm reports whether err is found at a Broken term: the lexical
+// error recorded for the element, seen again by the compile of its holder.
+func (s *Session) atBrokenTerm(err error) bool {
+	e, ok := errors.AsType[*Error](err)
+	if !ok {
+		return false
+	}
+	_, broken := s.broken[e.Pos]
+	return broken
 }
 
 // objUnit is an object between its passes.
@@ -267,7 +325,7 @@ func (u *objUnit) Adopt(children []*built) error {
 		u.sites[i] = c.brk
 		u.lines[i] = c.lines
 		if err := o.s.copies.ensureFits("GlbObjData", offset, len(c.file)); err != nil {
-			return o.atEOF(err)
+			return o.s.limit(o.atEOF(err))
 		}
 		offset += len(c.file)
 	}
@@ -313,7 +371,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 		}
 		o.rec.readsDone()
 		if err := o.collapseDebug(u.top); err != nil {
-			return nil, 0, o.atEOF(err)
+			return nil, 0, o.s.limit(o.atEOF(err))
 		}
 		if tr := o.s.opts.Trace; tr.On(trace.Compile) {
 			tr.Printf(trace.Compile, "%s: PASM-only object, image of %d bytes", o.name, o.image.offset())
@@ -325,6 +383,11 @@ func (u *objUnit) Finish() (*built, int, error) {
 			baud: u.leftBaud()}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
+		if errors.Is(err, errtext.VarSpace) || errors.Is(err, errtext.VarSpaceCount) || errors.Is(err, errtext.VarSpaceAlign) {
+			if err = o.s.limit(err); errors.Is(err, errlist.ErrRecorded) {
+				return nil, 0, err
+			}
+		}
 		return nil, 0, o.cur.at(err)
 	}
 	b, removed, err := o.compileSpin(u.children, u.sites, u.lines, u.top)
@@ -349,7 +412,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 		}
 	}
 	if err := o.s.children.deposit(b.file); err != nil {
-		return nil, 0, o.atEOF(err)
+		return nil, 0, o.s.limit(o.atEOF(err))
 	}
 	return b, removed, nil
 }
@@ -386,19 +449,22 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [
 		return nil, 0, o.cur.at(err)
 	}
 	o.rec.readsDone()
+	// What comes next is the limits of the program's size: its image, its
+	// variables' space, the DEBUG data. A compile that holds an error does not
+	// report them, since the program they measure is not complete.
 	if err := o.linkChildren(children, sites, lines); err != nil {
-		return nil, 0, err
+		return nil, 0, o.s.limit(err)
 	}
 	removed, err := o.distill()
 	if err != nil {
-		return nil, 0, o.atEOF(err)
+		return nil, 0, o.s.limit(o.atEOF(err))
 	}
 	if err := o.collapseDebug(top); err != nil {
-		return nil, 0, o.atEOF(err)
+		return nil, 0, o.s.limit(o.atEOF(err))
 	}
 	file, program, err := o.compileFinal()
 	if err != nil {
-		return nil, 0, o.atEOF(err)
+		return nil, 0, o.s.limit(o.atEOF(err))
 	}
 	return &built{o: o, file: file, program: program, brk: o.image.sites, lines: o.image.lineRecords()}, removed, nil
 }

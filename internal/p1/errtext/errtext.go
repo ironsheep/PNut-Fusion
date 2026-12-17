@@ -10,7 +10,10 @@
 // through.
 package errtext
 
-import "strconv"
+import (
+	"strconv"
+	"strings"
+)
 
 // Error is the text of a compile error. A stage returns it as its error, and
 // the compiler gives it the place in the source it blames.
@@ -142,6 +145,18 @@ const (
 
 // defaultObjectLimit is the size, in bytes, ObjectTooBig names.
 const defaultObjectLimit = 0x20000
+
+// IsLimit reports whether msg is the text of a limit the program goes past: an
+// object image, the string constants, the variable space, the distiller's
+// table or the listing outgrowing what OpenSpin keeps room for. Such an error
+// measures the whole program, which is not complete once an error is found.
+func IsLimit(msg Error) bool {
+	switch msg {
+	case ObjectTooBig, TooManyStrings, TooManyStringChars, TooMuchVariableSpace, DistillerOverflow, ListTooLarge:
+		return true
+	}
+	return strings.HasPrefix(string(msg), "Object exceeds ") && strings.HasSuffix(string(msg), " bytes (before distilling)")
+}
 
 // ObjectExceeds is the text for an object image that outgrows limit bytes,
 // the most it may hold: ObjectTooBig for the default limit, of 128 KiB, and

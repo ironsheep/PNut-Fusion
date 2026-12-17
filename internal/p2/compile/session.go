@@ -106,6 +106,9 @@ type Session struct {
 	// errs are the errors the compile has found, nil when it ends at its first
 	// (Options.Errors).
 	errs *errlist.Collector
+	// broken are the places of the Broken terms of every object read: an error
+	// found at one is the lexical error already recorded, seen again.
+	broken map[token.Pos]struct{}
 }
 
 // ReplayCheck makes a compile check its replays of kept block compiles: the
@@ -175,6 +178,10 @@ type Options struct {
 	// as with a limit of 1, the compile ends at its first error and returns it
 	// as it is.
 	Errors *errlist.Policy
+	// LexErrors, when set, are the lexical errors LexAll found in the top
+	// object's text, whose tokens the compile is given: it reports them first,
+	// as it reports those of each object it loads.
+	LexErrors *token.Errors
 }
 
 // defersLimits reports whether the compile leaves out the checks of the limits
@@ -231,7 +238,9 @@ type ObjectSource struct {
 	// file takes its source from.
 	Source *source.Document
 	// Lex returns the file's tokens. It is called once the compile has
-	// reached the file, which is when its lexical errors are found.
+	// reached the file, which is when its lexical errors are found. A lexing
+	// that goes on past the errors of one element (token.LexAll) returns its
+	// tokens with a *token.Errors, which the compile reports.
 	Lex func() ([]token.Token, error)
 	// Exports are the preprocessor symbols the file's preprocessing
 	// exported, in the order it did.

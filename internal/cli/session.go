@@ -64,6 +64,8 @@ type session struct {
 	// file read, and the source's own.
 	registry *source.Registry
 	document *source.Document
+	// lexErrs are the lexical errors of the document the build goes on past.
+	lexErrs *token.Errors
 
 	// What the build is given besides the source.
 	includes  []string // -I folders that exist, absolute
@@ -543,7 +545,7 @@ func (s *session) noteDuplicate(path string) {
 // build lexes and compiles the preprocessed source. It returns the compile's
 // session, nil when the source did not lex, for what it knows of the compile.
 func (s *session) build() (*compile.Result, *compile.Session, error) {
-	toks, err := s.lex(s.document)
+	toks, err := s.lexTop()
 	if err != nil {
 		return nil, nil, err
 	}
@@ -580,16 +582,40 @@ func (s *session) buildPruned(toks []token.Token) (*compile.Result, error) {
 // then the compile of its CON blocks (con-block). Elementize ends first
 // when both are asked for.
 func (s *session) compileFront() error {
-	toks, err := s.lex(s.document)
+	toks, err := s.lex(s.document, false)
 	if err != nil || slices.Contains(s.opts.Pass, "elementize") {
 		return err
 	}
 	return s.compiler().CompileCon(toks)
 }
 
-// lex reads a preprocessed file into tokens, and traces what it read.
-func (s *session) lex(doc *source.Document) ([]token.Token, error) {
-	toks, err := token.Lex(doc)
+// lexTop reads the top object's preprocessed file into tokens. A build that
+// reports more than its first error goes on past the lexical errors of one
+// element, which the compile then reports (compile.Options.LexErrors); the
+// error returned is one that ends the build before it starts.
+func (s *session) lexTop() ([]token.Token, error) {
+	toks, err := s.lex(s.document, s.opts.ErrorLimit() != 1)
+	if lexErrs, ok := errors.AsType[*token.Errors](err); ok {
+		s.lexErrs = lexErrs
+		err = nil
+	}
+	return toks, err
+}
+
+// lex reads a preprocessed file into tokens, and traces what it read. With
+// all set it goes on past the errors of one element, and returns the tokens
+// with a *token.Errors holding them.
+func (s *session) lex(doc *source.Document, all bool) ([]token.Token, error) {
+	var toks []token.Token
+	var err error
+	if all {
+		var lexErrs *token.Errors
+		if toks, lexErrs = token.LexAll(doc); lexErrs != nil {
+			err = lexErrs
+		}
+	} else {
+		toks, err = token.Lex(doc)
+	}
 	if err == nil && s.trace.On(trace.Elementizer) {
 		s.trace.Printf(trace.Elementizer, "%s: %d lines read into %d tokens", doc.Base, len(doc.Lines), len(toks))
 	}
@@ -606,14 +632,15 @@ func (s *session) compiler() *compile.Session {
 // compileOptions are the options of the build's compiles.
 func (s *session) compileOptions() compile.Options {
 	return compile.Options{
-		Debug:    s.opts.Debug,
-		Flash:    s.opts.FlashFile,
-		Source:   s.document,
-		Defined:  slices.Concat(s.defines, s.exports),
-		DataFile: s.dataFile,
-		Objects:  newObjectFiles(s),
-		Cache:    s.cacheOptions(),
-		Trace:    s.trace,
+		Debug:     s.opts.Debug,
+		Flash:     s.opts.FlashFile,
+		Source:    s.document,
+		LexErrors: s.lexErrs,
+		Defined:   slices.Concat(s.defines, s.exports),
+		DataFile:  s.dataFile,
+		Objects:   newObjectFiles(s),
+		Cache:     s.cacheOptions(),
+		Trace:     s.trace,
 
 		VerifyReplays: s.env.VerifyReplays,
 		Lines:         s.opts.ListVerbose || s.env.Inspect != nil,

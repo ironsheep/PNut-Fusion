@@ -1,6 +1,7 @@
 package token
 
 import (
+	"errors"
 	"unicode/utf16"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
@@ -31,6 +32,44 @@ func Lex(doc *source.Document) ([]Token, error) {
 	}
 	return l.toks, nil
 }
+
+// LexAll lexes doc as Lex does, but goes on past each lexical error that
+// belongs to one element: a bad number, a name that is too long, a character
+// that is no operator, a stray "}" or an empty string. The element is skipped
+// and stands in the tokens as a Broken term, a TypeUndefined with no name, and
+// the error is kept. Errors that swallow the rest of the text (a comment, a
+// string or a brace that is never closed) end the lexing: the Errors say so
+// with Barrier, and the tokens are those read before it, with no end of file.
+//
+// The errors are in source order. They are nil when the text has none, and
+// then the tokens are Lex's.
+func LexAll(doc *source.Document) ([]Token, *Errors) {
+	l := newLexer(doc)
+	l.resume = true
+	for !l.done {
+		if err := l.scan(); err != nil {
+			if e, ok := errors.AsType[*Error](err); ok {
+				l.errs = append(l.errs, e)
+			}
+			l.barrier = true
+			break
+		}
+	}
+	if len(l.errs) == 0 {
+		return l.toks, nil
+	}
+	return l.toks, &Errors{List: l.errs, Barrier: l.barrier}
+}
+
+// Errors are the lexical errors of one document that LexAll found, in source
+// order. When Barrier is set the last of them is one that ended the lexing.
+type Errors struct {
+	List    []*Error
+	Barrier bool
+}
+
+// Error is the text of the first of the errors.
+func (e *Errors) Error() string { return e.List[0].Msg }
 
 // newLexer returns a lexer at the start of doc.
 func newLexer(doc *source.Document) *lexer {
@@ -77,6 +116,13 @@ type lexer struct {
 	// only by a backtick.
 	debug  debugState
 	parens int
+
+	// resume is set for a lexing that goes on past the errors of one element
+	// (LexAll); errs are the errors it has found, and barrier is set when it
+	// ended at one that swallows the rest of the text.
+	resume  bool
+	errs    []*Error
+	barrier bool
 }
 
 // debugState is where the scan is in a DEBUG statement.
@@ -168,7 +214,7 @@ func (l *lexer) scan() error {
 	case c == '%':
 		return l.percent()
 	case c == '}':
-		return l.fail(`"}" must be preceeded by "{" to form a comment`)
+		return l.lexical(`"}" must be preceeded by "{" to form a comment`, 1)
 	case isNameStart(c):
 		return l.name(first)
 	default:
@@ -187,7 +233,7 @@ func (l *lexer) name(first bool) error {
 		n++
 	}
 	if n > maxNameLen {
-		return l.fail("Symbol exceeds 30 characters")
+		return l.lexical("Symbol exceeds 30 characters", n)
 	}
 	name := l.upperText(n)
 	t := Token{Type: spin2.TypeUndefined, Name: name, Len: n}
@@ -212,7 +258,11 @@ func (l *lexer) operator() error {
 	}
 	op, ok := symbols.MatchOperator(string(b[:n]))
 	if !ok {
-		return l.fail("Unrecognized character")
+		width := 1
+		if hi := l.unit(0); hi >= 0xD800 && hi < 0xDC00 && l.unit(1) >= 0xDC00 && l.unit(1) < 0xE000 {
+			width = 2
+		}
+		return l.lexical("Unrecognized character", width)
 	}
 	t := Token{Type: op.Type, Name: op.Text, Len: len(op.Text)}
 	if op.Type == spin2.TypeOp {
@@ -258,7 +308,7 @@ func (l *lexer) str() error {
 	case end < 0:
 		return l.fail("Expected a terminating quote")
 	case end == 1:
-		return l.fail("Empty string (m021)")
+		return l.lexical("Empty string (m021)", 2)
 	}
 	l.chars(1, end, l.pos)
 	l.skip(end + 1)
@@ -369,6 +419,29 @@ func (l *lexer) emit(t Token) {
 
 func (l *lexer) fail(msg string) error {
 	return &Error{File: l.line.File, Line: l.line.Num, Msg: msg}
+}
+
+// lexical reports the error msg of the element of n units the scan is at. A
+// lexing that stops at its first error returns it. One that goes on notes it,
+// skips the element and emits a Broken term in its place, and returns nil.
+func (l *lexer) lexical(msg string, n int) error {
+	if err := l.soft(msg); err != nil {
+		return err
+	}
+	l.skip(n)
+	l.emit(Token{Type: spin2.TypeUndefined, Len: n, Broken: true})
+	return nil
+}
+
+// soft reports the error msg at the scan, one a lexing that goes on can go on
+// from: it notes it and returns nil. A lexing that stops at its first error
+// returns it.
+func (l *lexer) soft(msg string) error {
+	if !l.resume {
+		return l.fail(msg)
+	}
+	l.errs = append(l.errs, &Error{File: l.line.File, Line: l.line.Num, Col: l.column(l.pos), Msg: msg})
+	return nil
 }
 
 // nextLine makes the next line of the document current. Past the last line

@@ -94,9 +94,34 @@ func baseName(p string) string {
 	return p
 }
 
+// preprocessorError matches an error line in the preprocessor's form,
+// file:line: error: text, which a list holds in the form of diagnosticLine.
+var preprocessorError = regexp.MustCompile(`^(.*?):(\d+): error: (.*)$`)
+
+// warningLine matches a warning line of either form: file:line:warning:text,
+// or the preprocessor's file:line: warning: text.
+var warningLine = regexp.MustCompile(`^.*?:(?:\d+:)? ?warning:`)
+
+// isWarning reports whether line is a warning line.
+func isWarning(line string) bool { return warningLine.MatchString(line) }
+
+// withoutWarnings returns lines less its warning lines.
+func withoutWarnings(lines []string) []string {
+	return slices.DeleteFunc(slices.Clone(lines), isWarning)
+}
+
+// warningsOf returns the warning lines of lines.
+func warningsOf(lines []string) []string {
+	return slices.DeleteFunc(slices.Clone(lines), func(l string) bool { return !isWarning(l) })
+}
+
 // parseDiagnostic reads one error line, its file reduced to its base name.
 func parseDiagnostic(line string) (listError, bool) {
-	m := diagnosticLine.FindStringSubmatch(strings.TrimRight(line, " \t\r"))
+	line = strings.TrimRight(line, " \t\r")
+	m := diagnosticLine.FindStringSubmatch(line)
+	if m == nil {
+		m = preprocessorError.FindStringSubmatch(line)
+	}
 	if m == nil {
 		return listError{}, false
 	}
@@ -169,8 +194,10 @@ type multiErrorChip struct {
 	// PNut-Fusion's, with its own switches extra.
 	refArgs func(run p1corpus.Run) ([]string, error)
 	ownArgs func(run p1corpus.Run, extra ...string) ([]string, error)
-	// refError reads a reference run that must report one error.
-	refError func(r Result) (listError, error)
+	// refError reads a reference run that must report one error, warning
+	// lines aside. A barrier's run may report more than that one: its first
+	// error is the barrier's, and the reference's other lines are ignored.
+	refError func(r Result, barrier bool) (listError, error)
 	// ownErrors are the lines of PNut-Fusion's stderr that open its errors:
 	// every line for P2, and for P1 those that are not the indented detail
 	// below an error.
@@ -207,14 +234,14 @@ var multiErrorP2 = multiErrorChip{
 	terms:   []p1corpus.Term{p1corpus.Quiet, p1corpus.Debug, p1corpus.Include, p1corpus.Define},
 	refArgs: func(run p1corpus.Run) ([]string, error) { return p2MultiErrorArgs(run) },
 	ownArgs: p2MultiErrorArgs,
-	refError: func(r Result) (listError, error) {
-		lines := outputLines(r.Stderr)
+	refError: func(r Result, barrier bool) (listError, error) {
+		lines := withoutWarnings(outputLines(r.Stderr))
 		switch {
 		case r.ExitCode != 1:
 			return listError{}, fmt.Errorf("exit %d, not 1", r.ExitCode)
 		case len(r.Stdout) > 0:
 			return listError{}, fmt.Errorf("stdout is not empty: %q", r.Stdout)
-		case len(lines) != 1:
+		case len(lines) == 0 || len(lines) != 1 && !barrier:
 			return listError{}, fmt.Errorf("stderr holds %d lines, not one error: %q", len(lines), r.Stderr)
 		}
 		e, ok := parseDiagnostic(lines[0])
@@ -238,13 +265,22 @@ var multiErrorP1 = multiErrorChip{
 		}
 		return append(args, extra...), nil
 	},
-	refError: func(r Result) (listError, error) {
+	refError: func(r Result, barrier bool) (listError, error) {
+		// The preprocessor's messages are on stderr, before the compiler's
+		// errors on stdout: its errors are a barrier's, and its warnings are
+		// not the chain's.
+		pre := withoutWarnings(outputLines(r.Stderr))
+		if barrier && len(pre) > 0 {
+			if e, ok := parseDiagnostic(pre[0]); ok && r.ExitCode == 1 {
+				return e, nil
+			}
+		}
 		switch {
 		case r.ExitCode != 1:
 			return listError{}, fmt.Errorf("exit %d, not 1", r.ExitCode)
-		case len(r.Stderr) > 0:
+		case len(pre) > 0:
 			return listError{}, fmt.Errorf("stderr is not empty: %q", r.Stderr)
-		case bytes.Count(r.Stdout, []byte(" : error : ")) != 1:
+		case bytes.Count(r.Stdout, []byte(" : error : ")) != 1 && !barrier:
 			return listError{}, fmt.Errorf("stdout is not one error: %q", r.Stdout)
 		}
 		first, _, _ := strings.Cut(string(r.Stdout), "\n")
@@ -393,9 +429,9 @@ func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]l
 	caseDir := filepath.Join(a.dir, filepath.FromSlash(c.Name))
 	var list []listError
 	var done rewritten
-	next := func(line int, what string) (listError, error) {
+	next := func(line int, what string, barrier bool) (listError, error) {
 		r := lessDebugBanner(run, ref.Run(work, args))
-		e, err := a.chip.refError(r)
+		e, err := a.chip.refError(r, barrier)
 		if err != nil {
 			return listError{}, &chainError{a.m.Name, line, fmt.Sprintf("%s: the reference's run is not one error: %v", what, err)}
 		}
@@ -406,7 +442,7 @@ func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]l
 	}
 	for i, s := range c.Steps {
 		what := fmt.Sprintf("step %d", i+1)
-		e, err := next(s.Line, what)
+		e, err := next(s.Line, what, false)
 		if err != nil {
 			return nil, err
 		}
@@ -419,12 +455,17 @@ func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]l
 		}
 	}
 	if stop := c.Stop; stop != nil {
-		e, err := next(stop.Line, "the stop")
+		barrier := stop.Class == p1corpus.StopBarrier
+		e, err := next(stop.Line, "the stop", barrier)
 		if err != nil {
 			return nil, err
 		}
 		if !e.at(stop.At) || e.message() != stop.Text {
 			return nil, &chainError{a.m.Name, stop.Line, fmt.Sprintf("the stop expects %q at %s; the reference reports %s", stop.Text, stop.At, e)}
+		}
+		if barrier {
+			// The barrier's error is in the list, and ends it.
+			list = append(list, e)
 		}
 		return list, nil
 	}
@@ -432,7 +473,7 @@ func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]l
 	if n := len(c.Steps); n > 0 {
 		end = c.Steps[n-1].Line
 	}
-	if r := ref.Run(work, args); r.ExitCode != 0 || len(r.Stderr) > 0 {
+	if r := ref.Run(work, args); r.ExitCode != 0 || len(withoutWarnings(outputLines(r.Stderr))) > 0 {
 		return nil, &chainError{a.m.Name, end, fmt.Sprintf("after the last step the source must compile clean, exit 0 with nothing on stderr; the reference exits %d\n--- stdout ---\n%s--- stderr ---\n%s",
 			r.ExitCode, r.Stdout, r.Stderr)}
 	}
@@ -507,6 +548,21 @@ func (a *multiErrorArea) flowMultiError(runner Runner, c p1corpus.Case, referenc
 		}
 		r := lessDebugBanner(run, runner.Run(work, args))
 		label, before := strings.Join(args, " "), len(problems)
+		// The warnings are not the list's: they are those of the same
+		// source without --max-errors, which the option does not change.
+		plain, err := a.chip.ownArgs(run, extra...)
+		if err != nil {
+			return append(problems, err.Error())
+		}
+		bare, err := a.stage(c, scratch())
+		if err != nil {
+			return append(problems, err.Error())
+		}
+		base := lessDebugBanner(run, runner.Run(bare, plain))
+		if got, def := warningsOf(outputLines(r.Stderr)), warningsOf(outputLines(base.Stderr)); !slices.Equal(got, def) {
+			problems = append(problems, fmt.Sprintf("%s: the warnings are\n    %q\n  those of a run without --max-errors are\n    %q", label, got, def))
+		}
+		r.Stderr = []byte(strings.Join(withoutWarnings(outputLines(r.Stderr)), "\n") + "\n")
 		for _, p := range a.chip.ownListProblems(r, want, run.MaxErrors) {
 			problems = append(problems, fmt.Sprintf("%s: %s", label, p))
 		}

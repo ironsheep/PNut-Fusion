@@ -61,6 +61,8 @@ type Collector struct {
 	stopped bool
 	more    bool  // it ended at an error past the limit
 	end     error // it ended at an error it could not record
+	// cascade, when set, says an error is one an error already recorded caused.
+	cascade func(error) bool
 }
 
 // key is what makes two errors the same report: their place, to the column,
@@ -81,6 +83,16 @@ func New(p *Policy) *Collector {
 	return &Collector{max: max(p.Max, 0), report: p.Report, seen: make(map[key]struct{})}
 }
 
+// Cascade sets how the collector knows an error that an error already recorded
+// caused, which Add drops: the compile's account of the elements it could not
+// read, that every error found at one is the error recorded for it. It is for
+// a compile to set once, before it adds an error; a nil collector ignores it.
+func (c *Collector) Cascade(is func(error) bool) {
+	if c != nil {
+		c.cascade = is
+	}
+}
+
 // Add reports err, an error the compile can go on from, and returns nil when
 // the compile is to go on; otherwise it returns the error the compile is to
 // end with, which the caller returns as it would return err.
@@ -89,6 +101,8 @@ func New(p *Policy) *Collector {
 //   - Once the collector has ended the compile, every error is the compile
 //     unwinding, and Add returns it as it is.
 //   - ErrRecorded is already in the list: the compile goes on.
+//   - An error the Cascade says an earlier error caused is dropped, and the
+//     compile goes on.
 //   - An error that is not Placed ends the compile there.
 //   - An error with the place, to the column, and the text of one recorded is
 //     the same report, made again (a block compiled twice): it is dropped,
@@ -102,6 +116,8 @@ func (c *Collector) Add(err error) error {
 	case c == nil, c.stopped:
 		return err
 	case errors.Is(err, ErrRecorded):
+		return nil
+	case c.cascade != nil && c.cascade(err):
 		return nil
 	}
 	p, ok := errors.AsType[Placed](err)

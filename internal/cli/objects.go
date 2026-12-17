@@ -107,7 +107,7 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 			if toks, ok := f.tokens[path]; ok {
 				return toks, nil
 			}
-			toks, err := s.lex(doc)
+			toks, err := s.lex(doc, s.opts.ErrorLimit() != 1)
 			if err == nil {
 				f.tokens[path] = toks
 			}

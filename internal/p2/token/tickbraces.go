@@ -21,7 +21,10 @@ func (l *lexer) checkTickBraces(end int) error {
 		case '\'':
 			return nil
 		case '}':
-			return l.fail(`"}" must be preceeded by "{" to form a comment`)
+			if err := l.soft(`"}" must be preceeded by "{" to form a comment`); err != nil {
+				return err
+			}
+			i++
 		case '{':
 			closeEnd := l.tickCommentEnd(i, end)
 			if closeEnd >= 0 {

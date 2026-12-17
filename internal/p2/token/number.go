@@ -14,7 +14,7 @@ func (l *lexer) decimal() error {
 	if next := l.unit(end); next == '.' && isDigit(l.unit(end+1)) || next == 'E' || next == 'e' {
 		bits, n, err := pfloat.Scan(l.ascii())
 		if err != nil {
-			return l.fail(err.Error())
+			return l.lexical(err.Error(), l.floatLen(end))
 		}
 		text := l.upperText(n)
 		l.skip(n)
@@ -46,7 +46,11 @@ func (l *lexer) percent() error {
 	switch {
 	case l.unit(1) == '%':
 		if !isQuat(l.unit(2)) {
-			return l.fail("Invalid double-binary number")
+			n := 2
+			for isNameChar(l.unit(n)) {
+				n++
+			}
+			return l.lexical("Invalid double-binary number", n)
 		}
 		return l.integer(2, l.run(2, isQuat), 4)
 	case isBin(l.unit(1)):
@@ -67,9 +71,9 @@ func (l *lexer) packed() error {
 	n := l.indexOf('"', 2) - 2
 	switch {
 	case n == 0:
-		return l.fail("Empty string (m022)")
+		return l.lexical("Empty string (m022)", n+3)
 	case n > 4:
-		return l.fail("No more than 4 characters can be packed into a long")
+		return l.lexical("No more than 4 characters can be packed into a long", n+3)
 	}
 	var v int64
 	for i := range n {
@@ -93,13 +97,36 @@ func (l *lexer) integer(start, end int, radix uint64) error {
 		}
 		v = v*radix + digitValue(c)
 		if v > 0xFFFFFFFF {
-			return l.fail("Constant exceeds 32 bits")
+			return l.lexical("Constant exceeds 32 bits", end)
 		}
 	}
 	text := l.upperText(end)
 	l.skip(end)
 	l.emit(Token{Type: spin2.TypeConInt, Value: int64(v), Name: text, Len: end})
 	return nil
+}
+
+// floatLen is the length of the float literal that starts the rest, whose
+// integer digits end at index end: a fraction, then an exponent with its sign,
+// as far as they are there. It is the element a float in error is.
+func (l *lexer) floatLen(end int) int {
+	n := end
+	if l.unit(n) == '.' && isDigit(l.unit(n+1)) {
+		n++
+		for isDigit(l.unit(n)) || l.unit(n) == '_' {
+			n++
+		}
+	}
+	if c := l.unit(n); c == 'E' || c == 'e' {
+		n++
+		if c := l.unit(n); c == '+' || c == '-' {
+			n++
+		}
+		for isDigit(l.unit(n)) || l.unit(n) == '_' {
+			n++
+		}
+	}
+	return n
 }
 
 // run returns the end of the digit run that starts at index start of the

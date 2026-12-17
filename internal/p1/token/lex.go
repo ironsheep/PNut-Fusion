@@ -82,13 +82,36 @@ func blank(text []rune) bool {
 // Lex lexes the text src of the object in the file name. It stops at the end
 // of the text, or at its first NUL, or at the first lexical error, which it
 // records in the File's Err.
-func Lex(name string, src []byte) *File {
+func Lex(name string, src []byte) *File { return lex(name, src, false) }
+
+// LexAll lexes the text as Lex does, but goes on past each lexical error that
+// belongs to one element: a bad number, a name that is too long, a character
+// that is no operator, a stray "}" or an empty string. Each such element is a
+// token of the File as it was found, with no name and no meaning, and the
+// cursor returns the element's error for it, as it returns Lex's for its last
+// token. Every error is in the File's Errs, in the order of the text, and Err
+// is nil.
+//
+// An error that swallows the rest of the text (a comment, a string or a brace
+// that is never closed) ends the lexing, as it ends Lex's: Barrier is set, and
+// the element is the last token.
+func LexAll(name string, src []byte) *File { return lex(name, src, true) }
+
+// lex lexes the text, and with all goes on past the errors of one element.
+func lex(name string, src []byte, all bool) *File {
 	f := &File{Name: name, Src: src}
 	l := &lexer{src: src}
 	pos, markPos := newTracker(src), newTracker(src)
 	for {
 		tok, err := l.next()
 		tok.Pos = pos.at(tok.Start)
+		var failed *Error
+		if err != "" && all {
+			failed = &Error{Msg: err, Start: tok.Start, End: tok.End, Pos: tok.Pos, Lexical: true}
+			if !endsText(err) {
+				tok = l.skipElement(tok, err)
+			}
+		}
 		for _, m := range l.markers {
 			f.Markers = append(f.Markers, Marker{Kind: m.kind, Pos: markPos.at(m.off), At: len(f.Tokens)})
 		}
@@ -100,6 +123,17 @@ func Lex(name string, src []byte) *File {
 			f.docs[len(f.Tokens)] = string(l.doc)
 		}
 		f.Tokens = append(f.Tokens, tok)
+		if failed != nil {
+			f.Errs = append(f.Errs, failed)
+			if f.broken == nil {
+				f.broken = make(map[int]*Error)
+			}
+			f.broken[len(f.Tokens)-1] = failed
+			if f.Barrier = endsText(err); f.Barrier {
+				break
+			}
+			continue
+		}
 		if err != "" {
 			f.Err = &Error{Msg: err, Start: tok.Start, End: tok.End, Pos: tok.Pos}
 			break
@@ -116,6 +150,46 @@ func Lex(name string, src []byte) *File {
 		f.Comments = append(f.Comments, CommentLine{Line: line, Doc: s.doc, Depth: s.depth})
 	}
 	return f
+}
+
+// endsText reports whether the lexical error msg swallows the rest of the text,
+// so that nothing after it can be read: a comment, a string or a brace never
+// closed.
+func endsText(msg errtext.Error) bool {
+	switch msg {
+	case errtext.NoClosingBrace, errtext.NoClosingDocBrace, errtext.NoClosingQuote:
+		return true
+	}
+	return false
+}
+
+// skipElement moves the lexer past the rest of the element tok, which was read
+// in error msg, and returns it as the term that stands for it: a name with no
+// name. The element's bytes are what the error blames, but for what the error
+// read of the next element, which it gives back.
+func (l *lexer) skipElement(tok Token, msg errtext.Error) Token {
+	switch msg {
+	case errtext.BadBinary, errtext.BadDoubleBinary:
+		// The character that is no digit was read with the prefix. A letter or a
+		// digit is the rest of the element; any other is the next one's.
+		if !isWordChar(upper(l.at(l.off - 1))) {
+			l.off--
+			break
+		}
+		for isWordChar(upper(l.at(l.off))) {
+			l.off++
+		}
+	case errtext.FloatOutOfRange:
+		l.off = tok.Start
+		l.skipFloat()
+	case errtext.SymbolTooLong:
+		for isWordChar(upper(l.at(l.off))) {
+			l.off++
+		}
+	}
+	tok.Entry = symbols.Entry{Type: symbols.Undefined}
+	tok.End = min(l.off, len(l.src))
+	return tok
 }
 
 // lexer reads one element at a time from the text.

@@ -1,12 +1,16 @@
 // Package token turns the text of a Spin1 object into its elements, the
 // tokens every later stage of the compiler reads.
 //
-// The whole text is lexed at once, before any stage reads it, and the lexer
-// stops at the first lexical error. The element the error was found in is the
-// last token, and a stage that reads that far meets the error there. The first
+// The whole text is lexed at once, before any stage reads it, and Lex stops at
+// the first lexical error. The element the error was found in is the last
+// token, and a stage that reads that far meets the error there. The first
 // stage reads the whole text, so a lexical error is reported before any error a
 // later stage would find, wherever that error is in the text; only an error the
 // first stage itself finds earlier in the text comes first.
+//
+// LexAll, for a compile that reports more than its first error, goes on past
+// each error that belongs to one element, which stays in the tokens as an
+// element a stage meets the error at, and keeps every error.
 //
 // A stage that requires one particular element next, such as "(", ")", "]",
 // ",", "#", ":", ".", a method name or the end of a line, and meets the
@@ -61,6 +65,9 @@ type Error struct {
 	Msg        errtext.Error
 	Start, End int
 	Pos        Pos
+	// Lexical is set for an error the lexer found, which LexAll keeps in the
+	// File's Errs. The compiler's own errors are not.
+	Lexical bool
 }
 
 func (e *Error) Error() string { return string(e.Msg) }
@@ -78,6 +85,11 @@ type File struct {
 	Tokens []Token
 	// Err is the lexical error that stopped the lexer, or nil.
 	Err *Error
+	// Errs are the lexical errors LexAll found, in the order of the text, each
+	// at a token of Tokens; Barrier is set when the last of them ended the
+	// lexing. A File that Lex lexed has neither.
+	Errs    []*Error
+	Barrier bool
 	// DocComments reports that a '' or {{ comment was read.
 	DocComments bool
 	// Comments are the lines of the text that begin inside a brace comment, in
@@ -90,6 +102,20 @@ type File struct {
 	// docs is the text of the '' and {{ comments read with each token, by
 	// token index.
 	docs map[int]string
+	// broken are the errors of the tokens LexAll went on past, by token index.
+	broken map[int]*Error
+}
+
+// Broken reports whether the bytes from start to end are those of an element
+// LexAll found in error, or part of one: an error found there is the lexical
+// error already, in Errs.
+func (f *File) Broken(start, end int) bool {
+	for i := range f.broken {
+		if t := f.Tokens[i]; t.Start <= start && end <= t.End {
+			return true
+		}
+	}
+	return false
 }
 
 // CommentLine is a line of the text, numbered from 1, that begins inside a
@@ -158,15 +184,16 @@ type Cursor struct {
 
 // Next returns the next token. At the end of the file it returns the end of
 // the file again each time it is called. At the element a lexical error was
-// found in it returns that element and the error, each time.
-func (c *Cursor) Next() (Token, error) {
+// found in it returns that element and the error, each time. A File LexAll
+// lexed has an error for each element it went on past.
+func (c *Cursor) Next() (Token, *Error) {
 	last := len(c.f.Tokens) - 1
 	i := min(c.i, last)
 	c.i++
 	if i == last && c.f.Err != nil {
 		return c.f.Tokens[i], c.f.Err
 	}
-	return c.f.Tokens[i], nil
+	return c.f.Tokens[i], c.f.broken[i]
 }
 
 // Backup steps back over the token Next returned last, so Next returns it

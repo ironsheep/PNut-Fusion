@@ -45,6 +45,10 @@ type Token struct {
 
 	// MidString marks the TypeComma between two characters of a string.
 	MidString bool
+
+	// Broken marks the TypeUndefined, with no name, that stands for an element
+	// the lexer found in error and skipped (LexAll).
+	Broken bool
 }
 
 // Bits returns the low 32 bits of Value: the float bits of a float literal,
@@ -109,11 +113,14 @@ func Markers(doc *source.Document) []Marker {
 type Error struct {
 	File int // ID of the document the line came from
 	Line int // line number in that file, from 1
-	Msg  string
+	// Col is the column of the element in error, from 1, for an error LexAll
+	// found; 0 for one Lex stops at, which is reported by its line alone.
+	Col int
+	Msg string
 }
 
 func (e *Error) Error() string { return e.Msg }
 
-// Place is the file, by its document's number, and the line the error is
-// reported at. The lexer reports no column: it is 0.
-func (e *Error) Place() (file string, line, column int) { return strconv.Itoa(e.File), e.Line, 0 }
+// Place is the file, by its document's number, the line and the column the
+// error is reported at.
+func (e *Error) Place() (file string, line, column int) { return strconv.Itoa(e.File), e.Line, e.Col }

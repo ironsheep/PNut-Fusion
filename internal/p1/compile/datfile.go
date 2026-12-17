@@ -34,7 +34,7 @@ func DatFileNames(f *token.File, syms *symbols.Table) ([]string, *token.Error) {
 			return names, err
 		}
 		for {
-			tok, err := r.next()
+			tok, err := r.scan()
 			switch {
 			case err != nil:
 				return names, err

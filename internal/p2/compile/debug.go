@@ -169,8 +169,9 @@ func (o *object) debugEnterRecord() (int, error) {
 		return 0, err
 	}
 	n, err := o.s.debug.Inject(o.record.Bytes())
-	if o.s.defersLimits() && (errors.Is(err, errtext.DebugRecordsFull) || errors.Is(err, errtext.DebugDataFull)) {
-		// Removing code may bring the records within the table.
+	if (o.s.defersLimits() || o.s.errs.Held()) && (errors.Is(err, errtext.DebugRecordsFull) || errors.Is(err, errtext.DebugDataFull)) {
+		// Removing code may bring the records within the table, and a table is
+		// not reported full once the compile holds an error.
 		n, err = 0, nil
 	}
 	if err == nil && o.s.opts.Cache != nil {

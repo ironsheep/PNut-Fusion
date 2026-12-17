@@ -31,10 +31,16 @@ func passedOver(t *testing.T, src string, stmts ...string) string {
 type rewrite struct {
 	stmt     string
 	from, to int
+	// old is a text of the program, which occurs once, written as with in
+	// its place.
+	old, with string
 }
 
 func stmt(s string) rewrite        { return rewrite{stmt: s} }
 func blanked(from, to int) rewrite { return rewrite{from: from, to: to} }
+
+// replaced is the rewrite that writes with where old is.
+func replaced(old, with string) rewrite { return rewrite{old: old, with: with} }
 
 // statements are the rewrites of the failed statements failed.
 func statements(failed ...string) []rewrite {
@@ -49,6 +55,12 @@ func (r rewrite) apply(t *testing.T, src string) string {
 	t.Helper()
 	if r.stmt != "" {
 		return passedOver(t, src, r.stmt)
+	}
+	if r.old != "" {
+		if strings.Count(src, r.old) != 1 {
+			t.Fatalf("the text %q is not in the program once", r.old)
+		}
+		return strings.Replace(src, r.old, r.with, 1)
 	}
 	lines := strings.Split(src, "\n")
 	if r.from < 1 || r.to < r.from || r.to > len(lines) {

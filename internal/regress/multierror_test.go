@@ -236,8 +236,13 @@ func TestMultiErrorAreasKeepTheRules(t *testing.T) {
 					t.Error(err)
 					continue
 				}
-				if c.Stop == nil && len(list) != len(c.Steps) {
-					t.Errorf("%s: %d errors in its list and %d steps", c.Name, len(list), len(c.Steps))
+				// A barrier's error is in the list; no other stop's is.
+				want := len(c.Steps)
+				if c.Stop != nil && c.Stop.Class == p1corpus.StopBarrier {
+					want++
+				}
+				if (c.Stop == nil || c.Stop.Class == p1corpus.StopBarrier) && len(list) != want {
+					t.Errorf("%s: %d errors in its list and %d expected", c.Name, len(list), want)
 				}
 			}
 		})
@@ -320,6 +325,9 @@ func TestMultiErrorChain(t *testing.T) {
 		{"a rewrite that is not neutral", "\tstep top.spin2:5 replace 5 nosuch1 nosuch3\n\tstep top.spin2:7 blank 7\n", nil,
 			"on what an earlier step rewrote", 0},
 		{"a stop the reference reports", "\tstep top.spin2:2 blank 2\n\tstep top.spin2:4 blank 4\n\tstop top.spin2:5 limit \"Limit exceeded\"\n", toobig, "", 2},
+		{"a barrier, whose error is in the list", "\tstep top.spin2:2 blank 2\n\tstop top.spin2:4 barrier \"Expected an expression term\"\n", toobig, "", 2},
+		{"a barrier at another place", "\tstep top.spin2:2 blank 2\n\tstop top.spin2:3 barrier \"Limit exceeded\"\n", toobig,
+			`the stop expects "Limit exceeded" at top.spin2:3`, 0},
 		{"a stop text the reference does not report", "\tstep top.spin2:2 blank 2\n\tstep top.spin2:4 blank 4\n\tstop top.spin2:5 limit \"Hub RAM exceeded\"\n", toobig,
 			`the stop expects "Hub RAM exceeded" at top.spin2:5; the reference reports top.spin2:5:error:Limit exceeded (m999)`, 0},
 		{"a stop at another place", "\tstep top.spin2:2 blank 2\n\tstep top.spin2:4 blank 4\n\tstop top.spin2:3 limit \"Limit exceeded\"\n", toobig,

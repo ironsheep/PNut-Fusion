@@ -172,6 +172,7 @@ func (o *object) mapRecord(b *built, code, downloaded []byte, vars int, pasm boo
 // List's End, or, with no error before it, returned as it is.
 func (s *Session) Compile(toks []token.Token) (*Result, error) {
 	s.errs = errlist.New(s.opts.Errors)
+	s.errs.Cascade(s.atBrokenTerm)
 	res, err := s.compile(toks)
 	if err = s.errs.Err(err); err != nil {
 		return nil, err

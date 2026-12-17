@@ -196,7 +196,7 @@ func (p *datPass) nextBlock() (bool, *token.Error) {
 // d1991aa Elementizer.cpp:609-631).
 func nextBlockOf(r *reader, kind int32) (bool, *token.Error) {
 	for {
-		tok, err := r.next()
+		tok, err := r.scan()
 		switch {
 		case err != nil:
 			return false, err

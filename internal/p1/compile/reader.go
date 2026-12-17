@@ -40,7 +40,7 @@ func (r *reader) next() (token.Token, *token.Error) {
 	tok, err := r.cur.Next()
 	r.start, r.end = tok.Start, tok.End
 	if err != nil {
-		return tok, r.f.Err
+		return tok, err
 	}
 	if tok.Type == symbols.Undefined && tok.Name != "" {
 		if e, ok := r.syms.Find(tok.Name); ok {
@@ -48,6 +48,19 @@ func (r *reader) next() (token.Token, *token.Error) {
 		}
 	}
 	return tok, nil
+}
+
+// scan reads the next element for a step that reads past elements it takes no
+// interest in, as one that looks for the next block designator does. An element
+// LexAll went on past is read over: the line that holds it has its own error.
+// With an element in the error Lex stopped at, it is next.
+func (r *reader) scan() (token.Token, *token.Error) {
+	for {
+		tok, err := r.next()
+		if err == nil || !err.Lexical {
+			return tok, err
+		}
+	}
 }
 
 // backup steps back over the element read last, so next reads it again. The

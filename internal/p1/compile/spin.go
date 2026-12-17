@@ -131,7 +131,15 @@ func (p *methodPass) block(column int) *token.Error {
 	for {
 		tok, err := p.next()
 		if err != nil {
-			return err
+			if !err.Lexical || p.o.Report == nil {
+				return err
+			}
+			// A line that starts with an element the lexer went on past is a
+			// statement that failed, whose error is the lexical one.
+			if err = p.passOver(p.markStatement(), tok, err); err != nil {
+				return err
+			}
+			continue
 		}
 		if tok.EOF || tok.Type == symbols.Block {
 			break

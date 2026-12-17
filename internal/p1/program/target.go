@@ -173,6 +173,7 @@ func newTarget(cfg Config) *target {
 		state: preproc.State{Defs: cfg.Defines},
 		errs:  errlist.New(cfg.Errors),
 	}
+	t.errs.Cascade(t.cascade)
 	if cfg.caches() || cfg.prune != nil {
 		t.trail = &trail{}
 	}
@@ -270,7 +271,9 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		var recursive *preproc.RecursiveIncludeError
 		switch {
 		case errors.As(err, &ambiguous), errors.As(err, &recursive):
-			return nil, &Error{File: name, Msg: err.Error()}
+			// The files the preprocessor reads are not known past this error, so
+			// it ends the compile where it stands.
+			return nil, t.errs.Stop(&Error{File: name, Msg: err.Error()})
 		case err != nil:
 			return nil, err
 		case res.Stop:
@@ -290,7 +293,11 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		}
 	}
 	l.out = t.state
-	l.text = token.Lex(name, text)
+	if t.errs != nil {
+		l.text = token.LexAll(name, text)
+	} else {
+		l.text = token.Lex(name, text)
+	}
 	l.key = newKey(l.text.Src, in, t.cfg.DatOnly)
 	if t.trail != nil {
 		l.own = slices.Clone(t.trail.reads[firstRead:])
@@ -387,10 +394,49 @@ func (t *target) Begin(src *loaded, _ decl, depth int) (objtree.Unit[decl, *Obje
 		t.units = append(t.units[:depth], u)
 	}
 	t.trail.begin(src.path, depth)
+	if err := t.lexical(src); err != nil {
+		return nil, err
+	}
 	if err := u.begin(src); err != nil {
 		return nil, err
 	}
 	return u, nil
+}
+
+// lexical reports the lexical errors of the object's text, which the lexer
+// went on past, in the order of the text: the first stage of OpenSpin reads
+// the whole text, so they come before any error a later stage finds. An error
+// that swallows the rest of the text (the last of them, when the lexer ended
+// there) ends the compile, since nothing after it can be told.
+func (t *target) lexical(src *loaded) error {
+	errs := src.text.Errs
+	for i, e := range errs {
+		err := compileError(src, e)
+		if src.text.Barrier && i == len(errs)-1 {
+			return t.errs.Stop(err)
+		}
+		if end := t.errs.Add(err); end != nil {
+			return end
+		}
+	}
+	return nil
+}
+
+// cascade reports whether err is one an error already recorded explains, and
+// the collector drops it. That is an error found at an element the lexer went
+// on past, which is the lexical error recorded for it, seen again by the
+// compile of the statement or block that holds it; and a limit, once the
+// compile holds an error, since the program a limit measures is then not the
+// one the source says.
+func (t *target) cascade(err error) bool {
+	e, ok := errors.AsType[*Error](err)
+	if !ok {
+		return false
+	}
+	if t.errs.Held() && (e.overLimit || e.limit()) {
+		return true
+	}
+	return e.At != nil && !e.At.Lexical && e.Text != nil && e.Text.Broken(e.At.Start, e.At.End)
 }
 
 // under reports whether an object depth levels below the top is declared

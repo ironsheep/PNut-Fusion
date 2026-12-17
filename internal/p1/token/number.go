@@ -39,6 +39,26 @@ read:
 	return floatBits(buf[:n])
 }
 
+// skipFloat moves the lexer past the characters float reads, without reading
+// their value: the lexer is left at the first other character.
+func (l *lexer) skipFloat() {
+	dot, exp, sign := false, false, false
+	for {
+		switch c := l.at(l.off); {
+		case c == '_', '0' <= c && c <= '9':
+		case c == '.' && !dot:
+			dot = true
+		case (c == 'e' || c == 'E') && !exp:
+			exp = true
+		case (c == '+' || c == '-') && exp && !sign:
+			sign = true
+		default:
+			return
+		}
+		l.off++
+	}
+}
+
 // floatBits converts the longest prefix of s that is a decimal number, with
 // an exponent only when a digit follows its "e" and sign, to a float, and
 // returns its bits. The number is read as Parallax's compiler reads a float

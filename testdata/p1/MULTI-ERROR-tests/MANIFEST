@@ -26,6 +26,31 @@ case case_body
 	step top.spin:9 blank 9
 	step top.spin:11 blank 11
 
+# A live #error ends the compile: its message is the list, though the text after
+# it has errors of its own.
+case error_directive_ends
+	file top.spin
+	run top.spin quiet
+	stop top.spin:2 barrier "#error:  stop here"
+
+# The lexical errors of the whole text come first, in the order of the text, and
+# the error of the CON line, which is not lexical, after them.
+case lexical_before_con
+	file top.spin
+	run top.spin quiet
+	step top.spin:7 blank 7
+	step top.spin:9 blank 9
+	step top.spin:3 replace 2 "5 /" "5"
+
+# A program too large for the runtime memory is reported when it is the only
+# error: with errors held already, the limit is not.
+case limit_after_errors
+	file top.spin
+	run top.spin quiet
+	step top.spin:4 blank 4
+	step top.spin:2 blank 2
+	stop top.spin limit "Object exceeds runtime memory limit by 8197 longs."
+
 # Four errors under --max-errors 2: the first two are reported, then the line
 # that says the compile stopped at the limit.
 case limit_cut_off
@@ -71,4 +96,13 @@ case statements_in_one_method
 	run top.spin quiet
 	step top.spin:5 blank 5
 	step top.spin:7 blank 7
+	step top.spin:9 blank 9
+
+# The preprocessor warnings of the parent and of its child are reported as
+# without the option, once each, beside the errors of the two.
+case warning_beside_errors
+	file kid.spin
+	file top.spin
+	run top.spin quiet
+	step kid.spin:8 blank 8
 	step top.spin:9 blank 9

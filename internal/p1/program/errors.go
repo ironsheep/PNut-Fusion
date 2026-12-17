@@ -6,6 +6,7 @@ import (
 	"strconv"
 
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
 
@@ -131,6 +132,17 @@ var _ errlist.Placed = (*Error)(nil)
 func (e *Error) Place() (file string, line, column int) {
 	d := e.Detail()
 	return cmp.Or(d.File, e.File), max(d.Line, 1), d.Column
+}
+
+// limit reports whether the error is the text of a limit the program goes
+// past: of an object's image, strings, variables, distiller or listing, or of
+// the files and heap the program's objects are kept in.
+func (e *Error) limit() bool {
+	switch e.Msg {
+	case msgObjFilesBig, msgDatFilesBig, msgHeapOverflow:
+		return true
+	}
+	return errtext.IsLimit(errtext.Error(e.Msg))
 }
 
 // compileError is the error at the compiler found in the text of the object

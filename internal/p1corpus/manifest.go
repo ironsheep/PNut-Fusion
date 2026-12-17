@@ -158,13 +158,17 @@ const (
 	StopDATAddress StopClass = "dat-address" // a P2 DAT address error after a failed line of unknown size
 	StopDATPass2   StopClass = "dat-pass2"   // a P1 DAT pass-2 error after a pass-1 error
 	StopCallCount  StopClass = "call-count"  // a call to a failed method header with another count
+	// StopBarrier is an error after which no more are collected: an unclosed
+	// comment, string or brace, a failed include, a live #error. Unlike the
+	// others, the error is in the list, and ends it.
+	StopBarrier StopClass = "barrier"
 )
 
-var stopClasses = []StopClass{StopLimit, StopDATAddress, StopDATPass2, StopCallCount}
+var stopClasses = []StopClass{StopLimit, StopDATAddress, StopDATPass2, StopCallCount, StopBarrier}
 
 // Stop is the last step of a multi-error case whose chain ends in a
 // suppressed class: the reference's next error must be at At with the
-// message Text.
+// message Text. A barrier's error is in the case's list.
 type Stop struct {
 	Line  int // the line of its stop keyword
 	At    Place

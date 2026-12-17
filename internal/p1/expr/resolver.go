@@ -125,10 +125,14 @@ type Resolver struct {
 	operand     *Operand
 	label       func(tok token.Token, hub bool)
 	undefined   bool
-	stack       [maxValues]int32
-	depth       int // values in use
-	pending     []symbols.Operator
-	term        int32 // the constant just read
+	// skippable is set when the element read last is one the lexer went on past
+	// (token.LexAll), which a step that reads past what it does not look at
+	// reads over.
+	skippable bool
+	stack     [maxValues]int32
+	depth     int // values in use
+	pending   []symbols.Operator
+	term      int32 // the constant just read
 	// tooComplex is set when an operator found maxOperators waiting. The
 	// error then stands at that operator: no element read after it replaces
 	// it or moves it.
@@ -206,8 +210,9 @@ func (r *Resolver) next() (eof, ok bool) {
 	}
 	r.tok = tok
 	r.at = span{tok.Start, tok.End}
+	r.skippable = lexErr != nil && lexErr.Lexical
 	if lexErr != nil {
-		r.err = r.f.Err.Msg
+		r.err = lexErr.Msg
 		return tok.EOF, false
 	}
 	return tok.EOF, true

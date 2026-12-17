@@ -1,0 +1,7 @@
+' the include below is not there
+#include "missing.spin2"
+
+PUB main() | t
+  t := 1 +
+  t := %%5
+  t := 3 +
