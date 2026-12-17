@@ -2,11 +2,11 @@
 #
 #   make            build ./dist/pnuts for this machine
 #   make test       unit tests (race detector on); the regression suites are opt-in, see make regress
-#   make regress    builds dist/pnuts with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary, the pruned-program leg over both corpora, and the DCR cases (testdata/dcr); prints each declared case
+#   make regress    builds dist/pnuts with the release flags and runs the golden suites (P2, and the P1 areas listed) against that binary, the pruned-program leg over both corpora, the DCR cases (testdata/dcr) and the multi-error cases of both chips; prints each declared case
 #   make regress-inproc the same suites with the compiler called from the test process, for development speed; builds nothing and certifies nothing
 #   make release-linux VERSION=x.y.z  builds the release's two Linux binaries, as release.yml builds them, from a clone of HEAD tagged v<VERSION> -> dist/release-linux/ with the sha256 lines of the tag message; HEAD must be committed
 #   make regress-release VERSION=x.y.z  the golden suites against both binaries of release-linux (the amd64 one under emulation on an arm64 host)
-#   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness)
+#   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness), and each P2 multi-error case's chain on pnut-ts against its .errlist.GOLD (MULTI_ERROR_FLAGS=-update-errlists writes them)
 #   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
 #   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
@@ -16,7 +16,7 @@
 #   make doc-audit  report drift of the tracked documents from the built binary: ORPHAN, DUPLICATE, COUNT, POINTER (advisory; prints its scope; fails only if it cannot run or its scope is empty)
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
 #   make p1-openspin, p1-spinc, p1-openspin-gcov  build only that one tool; each P1 target below builds the one it uses
-#   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level; P1_PARALLEL bounds the OpenSpin processes
+#   make regress-p1-ref the P1 golden corpus (testdata/p1) against the pinned OpenSpin at the corpus's REFERENCE level, and each P1 multi-error case's chain on OpenSpin against its .errlist.GOLD; P1_PARALLEL bounds the OpenSpin processes
 #   make regress-dcr-ref pnut-ts and the pinned OpenSpin judge dead-code removal: each is given the pruned tree of every corpus program (Leg B) and of each P1 PROGRAMS program and each DCR case with one more kept item deleted (Leg C), the DCR image golds are made again from the committed pruned trees, and the run-time exposure sites are held to testdata/dcr/CENSUS (DCR_FLAGS=-update-census writes it, -update-golds the DCR cases' golds, pruned trees and manifest); needs pnut-ts and make p1-tools
 #   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
 #   make p1-refcover the coverage build of OpenSpin over every run of the P1 corpus -> per-line report of OpenSpin's lines in dist/p1-refcover (needs make p1-tools)
@@ -109,11 +109,12 @@ test:
 	go test -race ./...
 
 # The certifying run: the golden suites (P2, then the P1 areas that are listed)
-# against dist/pnuts, built just now with the release flags and run as the
-# binary it is. The harness tells it from a reference by its own -V, and holds
-# its -V to VERSION, the string stamped into it by the build above, which it is
-# given in the environment. REGRESS_RUN narrows the run, as go test -run.
-REGRESS_RUN ?= ^(TestP2|TestP2Include|TestP1|TestPrunedProgramsOfTheCorpus|TestDCRCases)$$
+# and the multi-error areas of both chips against dist/pnuts, built just now
+# with the release flags and run as the binary it is. The harness tells it from
+# a reference by its own -V, and holds its -V to VERSION, the string stamped
+# into it by the build above, which it is given in the environment. REGRESS_RUN
+# narrows the run, as go test -run.
+REGRESS_RUN ?= ^(TestP2|TestP2Include|TestP1|TestPrunedProgramsOfTheCorpus|TestDCRCases|TestMultiError|TestMultiErrorEditedListFails)$$
 regress: build
 	PNUT_FUSION_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_P1_COMPILER=$(abspath $(DIST)/$(BINARY)) PNUT_FUSION_STAMPED_VERSION=$(VERSION) $(REGRESS) -run '$(REGRESS_RUN)'
 
@@ -149,10 +150,15 @@ regress-release: release-linux
 	  PNUT_FUSION_COMPILER=$(abspath $(RELEASE_LINUX))/$$bin PNUT_FUSION_P1_COMPILER=$(abspath $(RELEASE_LINUX))/$$bin PNUT_FUSION_STAMPED_VERSION=$(VERSION) $(REGRESS) -run '$(REGRESS_RUN)' || exit 1; \
 	done
 
-# Only the golden suites run against an external compiler; it must report
-# the level testdata/p2/REFERENCE names.
+# Only the golden suites and the P2 multi-error area run against an external
+# compiler; it must report the level testdata/p2/REFERENCE names. Under
+# MULTI_ERROR_REFERENCE=1 each multi-error case's chain runs on pnut-ts, which
+# is never given --max-errors, and its list must equal the case's
+# .errlist.GOLD. MULTI_ERROR_FLAGS carries -update-errlists to the test, which
+# writes each P2 .errlist.GOLD from pnut-ts's chain in place of comparing.
+MULTI_ERROR_FLAGS ?=
 regress-ref:
-	PNUT_FUSION_COMPILER=$(PNUT_TS) $(REGRESS) -run '^(TestP2|TestP2Include)$$'
+	MULTI_ERROR_REFERENCE=1 PNUT_FUSION_COMPILER=$(PNUT_TS) $(REGRESS) -run '^(TestP2|TestP2Include|TestMultiError|TestMultiErrorEditedListFails)$$' -args $(MULTI_ERROR_FLAGS)
 
 # The Go compiler and the reference each compile the diagnostic cases in their
 # own copy of the corpus; any difference not in the declared list fails.
@@ -162,9 +168,12 @@ regress-diff:
 # The P1 corpus against the pinned OpenSpin, which must first report the level
 # testdata/p1/REFERENCE names. Every run compiles in its own staging folder, so
 # the compiler is given as an absolute path. Every test that needs the P1
-# compiler is named here, since it skips anywhere the variable is unset.
+# compiler is named here, since it skips anywhere the variable is unset. Under
+# MULTI_ERROR_REFERENCE=1 each P1 multi-error case's chain runs on OpenSpin and
+# its list must equal the case's .errlist.GOLD; MULTI_ERROR_FLAGS (see
+# regress-ref) set to -update-errlists writes each P1 .errlist.GOLD instead.
 regress-p1-ref: p1-openspin
-	PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^(TestP1|TestP1NestedTopResolvesItsChildrenThere)$$' -timeout 20m -parallel $(P1_PARALLEL)
+	MULTI_ERROR_REFERENCE=1 PNUT_FUSION_P1_COMPILER=$(abspath $(OPENSPIN)) go -C internal/regress test -count=1 -run '^(TestP1|TestP1NestedTopResolvesItsChildrenThere|TestMultiError|TestMultiErrorEditedListFails)$$' -timeout 20m -parallel $(P1_PARALLEL) -args $(MULTI_ERROR_FLAGS)
 
 # Legs B and C of the pruned-program checks, and the exposure census, with the
 # references as judges: pnut-ts for P2, the pinned OpenSpin for P1, each held to

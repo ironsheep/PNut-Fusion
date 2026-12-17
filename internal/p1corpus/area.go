@@ -50,6 +50,7 @@ func Load(dir string) (*Manifest, error) {
 //     holds no empty folder and the harness makes it in its staging copy;
 //   - every file the manifest names exists, under exactly that name, whatever
 //     the host's case rules;
+//   - every stub a file step adds exists in its case's StubDir;
 //   - every file in dir is named, apart from the manifest itself, the
 //     provenance record of the expected files (ProvenanceName), the .GOLD,
 //     .EXPECT and .EXPECT-ABSENT files in a case folder, and hidden files;
@@ -138,6 +139,16 @@ func (v *verifier) verifyCase(c Case, shared []Shared, named map[string]bool) {
 		rel := c.Name + "/" + g.Path
 		if v.tree.files[rel] {
 			v.errorf(rel, "generated input is present; it is made by %s, not committed", g.Generator)
+		}
+	}
+	for _, s := range c.Steps {
+		if s.Rewrite.Kind != RewriteFile {
+			continue
+		}
+		rel := c.Name + "/" + StubDir + "/" + s.Rewrite.Stub
+		named[rel] = true
+		if !v.tree.files[rel] {
+			v.errorf(rel, "stub of the step on line %d is missing", s.Line)
 		}
 	}
 	for _, r := range c.Runs {

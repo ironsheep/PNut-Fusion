@@ -1,0 +1,108 @@
+# The P2 multi-error cases: programs with several independent errors. Each
+# case's steps are written by hand: where pnut-ts reports each error in turn,
+# and the rewrite that recovers from it, as PNut-Fusion's compiler does. The
+# chain carries the steps out on pnut-ts and writes <top>.errlist.GOLD from
+# what it reports (MULTI_ERROR_REFERENCE=1 ... -update-errlists); PNut-Fusion's
+# compiler, given --max-errors, must report that list. Syntax: package
+# p1corpus; the rules of a rewrite: internal/regress/multierror_rewrite.go.
+
+# A failed statement in each of three methods, two PUB and a PRI: each method
+# is compiled to its end, and the next is compiled after it.
+case across_methods
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:6 blank 6
+	step top.spin2:10 blank 10
+	step top.spin2:15 blank 15
+
+# The statements of a CASE's bodies are compiled more than once; each error is
+# reported once, in source order.
+case case_body
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:5 blank 5
+	step top.spin2:9 blank 9
+	step top.spin2:11 blank 11
+
+# DEBUG statements are compiled only under -d, and a failed one is blanked like
+# any statement.
+case debug_with_d
+	file top.spin2
+	run top.spin2 quiet debug
+	step top.spin2:2 blank 2
+	step top.spin2:3 blank 3
+	step top.spin2:6 blank 6
+
+# Errors in a file the top includes are reported at their place in that file.
+case include_file
+	file inc.spin2
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:7 blank 7
+	step inc.spin2:3 blank 3
+	step inc.spin2:4 blank 4
+
+# A failed instruction of an inline ORG block fails the block: its lines to END
+# are blanked whole, and the method goes on after it.
+case inline_org
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:2 blank 2
+	step top.spin2:5 blank 3-6
+	step top.spin2:8 blank 8
+
+# Four errors under --max-errors 2: the first two are reported, then the line
+# that says the compile stopped at the limit.
+case limit_cut_off
+	file top.spin2
+	run max-errors=2 top.spin2 quiet
+	step top.spin2:2 blank 2
+	step top.spin2:4 blank 4
+	step top.spin2:5 blank 5
+	step top.spin2:7 blank 7
+
+# The child's errors are reported first, as the child is compiled first, then
+# the parent's.
+case parent_and_child
+	file kid.spin2
+	file top.spin2
+	run top.spin2 quiet
+	step kid.spin2:6 blank 6
+	step kid.spin2:8 blank 8
+	step top.spin2:9 blank 9
+	step top.spin2:11 blank 11
+
+# Every PUB method is compiled before the PRI methods, so a PRI written first
+# reports its error after the PUB's.
+case pri_before_pub
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:10 blank 10
+	step top.spin2:6 blank 6
+	step top.spin2:14 blank 14
+
+# A failed REPEAT header fails the whole construct, its body with the NEXT in
+# it; a failed trailing UNTIL fails its REPEAT from the top.
+case repeat_header_with_next
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:2 blank 2
+	step top.spin2:3 blank 3-7
+	step top.spin2:11 blank 9-11
+
+# Three statements of one method fail; each is blanked, and the method goes on.
+case statements_in_one_method
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:5 blank 5
+	step top.spin2:7 blank 7
+	step top.spin2:9 blank 9
+
+# Uses of a structure's members: a member the structure lacks, and a failed
+# expression beside a member.
+case structure_use
+	file top.spin2
+	run top.spin2 quiet
+	step top.spin2:7 blank 7
+	step top.spin2:9 blank 9
+	step top.spin2:11 blank 11

@@ -194,6 +194,90 @@ func TestParseRejects(t *testing.T) {
 	}
 }
 
+// multiErrorManifest is a multi-error case with every rewrite and a stop.
+const multiErrorManifest = `case m
+	file top.spin2
+	run max-errors=2 top.spin2 quiet
+	step top.spin2:5 blank 5
+	step top.spin2:8 blank 8-10
+	step top.spin2:12 replace 2 "5 +" 0
+	step top.spin2:14 replace-all nosuch $1F
+	step top.spin2:16 file kid.spin2
+	step nofile.spin file nofile.spin
+	stop top.spin2:20 limit "Hub RAM usage exceeds 512KB"
+`
+
+// TestParseReadsMultiErrorTerms reads max-errors=, each rewrite of step and
+// the stop, and keeps the limit in the run's ID.
+func TestParseReadsMultiErrorTerms(t *testing.T) {
+	m, err := Parse("m", strings.NewReader(multiErrorManifest))
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := m.Cases[0]
+	if r := c.Runs[0]; r.MaxErrors != 2 || r.ID() != "max-errors=2 top.spin2 quiet" {
+		t.Errorf("run: max-errors %d, ID %q", r.MaxErrors, r.ID())
+	}
+	at := func(line int) Place { return Place{File: "top.spin2", Line: line} }
+	want := []Step{
+		{Line: 4, At: at(5), Rewrite: Rewrite{Kind: RewriteBlank, From: 5, To: 5}},
+		{Line: 5, At: at(8), Rewrite: Rewrite{Kind: RewriteBlank, From: 8, To: 10}},
+		{Line: 6, At: at(12), Rewrite: Rewrite{Kind: RewriteReplace, From: 2, To: 2, Old: "5 +", New: "0"}},
+		{Line: 7, At: at(14), Rewrite: Rewrite{Kind: RewriteReplaceAll, Old: "nosuch", New: "$1F"}},
+		{Line: 8, At: at(16), Rewrite: Rewrite{Kind: RewriteFile, Stub: "kid.spin2"}},
+		{Line: 9, At: Place{File: "nofile.spin"}, Rewrite: Rewrite{Kind: RewriteFile, Stub: "nofile.spin"}},
+	}
+	if !reflect.DeepEqual(c.Steps, want) {
+		t.Errorf("steps = %+v\nwant %+v", c.Steps, want)
+	}
+	if s := c.Stop; s == nil || *s != (Stop{Line: 10, At: at(20), Class: StopLimit, Text: "Hub RAM usage exceeds 512KB"}) {
+		t.Errorf("stop = %+v", s)
+	}
+	if !c.MultiError() || !m.UsesMultiError() || c.Steps[5].At.String() != "nofile.spin" || c.Steps[0].At.String() != "top.spin2:5" {
+		t.Error("the case is not told as a multi-error case, or a place does not print as written")
+	}
+	plain, err := Parse("m", strings.NewReader(goodManifest))
+	if err != nil || plain.UsesMultiError() {
+		t.Errorf("a golden manifest uses the multi-error terms: %v", err)
+	}
+}
+
+func TestParseRejectsMultiErrorTerms(t *testing.T) {
+	const top = "case a\n\tfile top.spin\n\trun top.spin quiet\n"
+	for _, tc := range []struct{ name, text, want string }{
+		{"max-errors 0", "case a\n\tfile top.spin\n\trun max-errors=0 top.spin\n", "a limit is a decimal number from 1"},
+		{"max-errors not decimal", "case a\n\tfile top.spin\n\trun max-errors=two top.spin\n", "a limit is a decimal number from 1"},
+		{"max-errors twice", "case a\n\tfile top.spin\n\trun max-errors=2 max-errors=3 top.spin\n", "run names max-errors= twice"},
+		{"step outside a case", "step top.spin:2 blank 2\n", "step outside a case entry"},
+		{"step without a rewrite", top + "\tstep top.spin:2\n", "step takes a place and a rewrite"},
+		{"step unknown rewrite", top + "\tstep top.spin:2 delete 2\n", `step rewrite "delete"`},
+		{"step place line 0", top + "\tstep top.spin:0 blank 2\n", "a line is numbered from 1"},
+		{"step place climbing out", top + "\tstep ../top.spin:2 blank 2\n", "not a path inside its folder"},
+		{"blank backwards", top + "\tstep top.spin:2 blank 5-3\n", "the first before the last"},
+		{"blank not lines", top + "\tstep top.spin:2 blank two\n", "lines are <line> or <first>-<last>"},
+		{"blank extra token", top + "\tstep top.spin:2 blank 2 3\n", "step blank takes 1 tokens, got 2"},
+		{"replace empty", top + "\tstep top.spin:2 replace 2 \"\" x\n", "the text replaced is empty"},
+		{"replace line break", top + "\tstep top.spin:2 replace 2 a \"b\\nc\"\n", "a line break would change the line count"},
+		{"replace-all a literal name", top + "\tstep top.spin:2 replace-all nosuch other\n", "a numeric literal, never a name"},
+		{"replace-all not a name", top + "\tstep top.spin:2 replace-all 3x 4\n", "not a name"},
+		{"file with a slash", top + "\tstep top.spin:2 file sub/kid.spin\n", "no slash"},
+		{"stop unknown class", top + "\tstop top.spin:2 hub \"x\"\n", `stop class "hub"`},
+		{"stop empty text", top + "\tstop top.spin:2 limit \"\"\n", "the reference's text is empty"},
+		{"step after the stop", top + "\tstop top.spin:2 limit x\n\tstep top.spin:3 blank 3\n", "step after the stop of line 4"},
+		{"stop twice", top + "\tstop top.spin:2 limit x\n\tstop top.spin:3 limit y\n", "stop after the stop of line 4"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := Parse("m", strings.NewReader(tc.text))
+			if err == nil {
+				t.Fatalf("Parse accepted:\n%s", tc.text)
+			}
+			if !strings.Contains(err.Error(), tc.want) {
+				t.Errorf("error %q does not hold %q", err, tc.want)
+			}
+		})
+	}
+}
+
 func TestParseReportsEveryProblemWithItsLine(t *testing.T) {
 	text := "case a\n\tfile top.spin\n\trun top.spin verbose\n\trun no-golden=0 top.spin\n"
 	_, err := Parse("UNUSED-tests/MANIFEST", strings.NewReader(text))

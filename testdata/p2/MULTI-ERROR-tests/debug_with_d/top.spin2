@@ -1,0 +1,7 @@
+PUB main() | x
+  x := nosuch1
+  debug(udec(nosuch2))
+  x := 1
+  debug(udec(x))
+  debug(udec(x +))
+  x := 2

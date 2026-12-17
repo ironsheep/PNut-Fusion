@@ -1,0 +1,74 @@
+# The P1 multi-error cases: programs with several independent errors. Each
+# case's steps are written by hand: where OpenSpin reports each error in turn,
+# and the rewrite that recovers from it, as PNut-Fusion's compiler does. The
+# chain carries the steps out on OpenSpin and writes <top>.errlist.GOLD from
+# what it reports, in the unified form (MULTI_ERROR_REFERENCE=1 ...
+# -update-errlists); PNut-Fusion's compiler, given --max-errors on its unified
+# command line, must report that list. Syntax: package p1corpus; the rules of a
+# rewrite: internal/regress/multierror_rewrite.go. No case has an error on its
+# first line (ledger entry 32).
+
+# A failed statement in each of three methods, two PUB and a PRI: each method
+# is compiled to its end, and the next is compiled after it.
+case across_methods
+	file top.spin
+	run top.spin quiet
+	step top.spin:6 blank 6
+	step top.spin:10 blank 10
+	step top.spin:15 blank 15
+
+# The statements of a CASE's bodies are compiled more than once; each error is
+# reported once, in source order.
+case case_body
+	file top.spin
+	run top.spin quiet
+	step top.spin:5 blank 5
+	step top.spin:9 blank 9
+	step top.spin:11 blank 11
+
+# Four errors under --max-errors 2: the first two are reported, then the line
+# that says the compile stopped at the limit.
+case limit_cut_off
+	file top.spin
+	run max-errors=2 top.spin quiet
+	step top.spin:2 blank 2
+	step top.spin:4 blank 4
+	step top.spin:5 blank 5
+	step top.spin:7 blank 7
+
+# The child's errors are reported first, as the child is compiled first, then
+# the parent's.
+case parent_and_child
+	file kid.spin
+	file top.spin
+	run top.spin quiet
+	step kid.spin:6 blank 6
+	step kid.spin:8 blank 8
+	step top.spin:9 blank 9
+	step top.spin:11 blank 11
+
+# Every PUB method is compiled before the PRI methods, so a PRI written first
+# reports its error after the PUB's.
+case pri_before_pub
+	file top.spin
+	run top.spin quiet
+	step top.spin:10 blank 10
+	step top.spin:6 blank 6
+	step top.spin:14 blank 14
+
+# A failed REPEAT header fails the whole construct, its body with the NEXT in
+# it; a failed trailing UNTIL fails its REPEAT from the top.
+case repeat_header_with_next
+	file top.spin
+	run top.spin quiet
+	step top.spin:2 blank 2
+	step top.spin:3 blank 3-7
+	step top.spin:11 blank 9-11
+
+# Three statements of one method fail; each is blanked, and the method goes on.
+case statements_in_one_method
+	file top.spin
+	run top.spin quiet
+	step top.spin:5 blank 5
+	step top.spin:7 blank 7
+	step top.spin:9 blank 9

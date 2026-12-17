@@ -66,6 +66,25 @@ func TestLoadAcceptsAConformingArea(t *testing.T) {
 	}
 }
 
+// A stub a file step adds is named by its step, in the case's StubDir: present,
+// the area loads; missing, the step is named.
+func TestVerifyHoldsTheStubs(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "MULTI-ERROR-tests")
+	writeTree(t, dir, map[string]string{
+		ManifestName:                 "case m\n\tfile top.spin\n\trun top.spin quiet\n\tstep top.spin:2 file kid.spin\n",
+		"m/top.spin":                 "OBJ\n  k : \"kid\"\n",
+		"m/" + StubDir + "/kid.spin": "PUB go\n",
+		"m/top.errlist.GOLD":         "top.spin:2:error:x\n",
+	})
+	if _, err := Load(dir); err != nil {
+		t.Fatal(err)
+	}
+	removeAll(t, filepath.Join(dir, "m", StubDir))
+	if _, err := Load(dir); err == nil || !strings.Contains(err.Error(), "m/stubs/kid.spin: stub of the step on line 4 is missing") {
+		t.Errorf("a missing stub: %v", err)
+	}
+}
+
 // TestVerifyRejects mutates a conforming area once per rule; each mutation
 // must fail with a message holding the given text, which names the path.
 func TestVerifyRejects(t *testing.T) {

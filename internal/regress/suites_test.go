@@ -27,8 +27,9 @@ func TestSuiteCommandLine(t *testing.T) {
 	}
 }
 
-// TestP1SuitesAreTheAreas requires P1Suites to name every area directory of
-// the P1 corpus that holds a manifest, and nothing else.
+// TestP1SuitesAreTheAreas requires P1Suites and the P1 multi-error area
+// (MultiErrorSuites) to name every area directory of the P1 corpus that holds
+// a manifest, and nothing else.
 func TestP1SuitesAreTheAreas(t *testing.T) {
 	root := filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root))
 	entries, err := os.ReadDir(root)
@@ -44,6 +45,11 @@ func TestP1SuitesAreTheAreas(t *testing.T) {
 	var suites []string
 	for _, s := range P1Suites {
 		suites = append(suites, s.Dir)
+	}
+	for _, s := range MultiErrorSuites {
+		if s.Target == TargetP1 {
+			suites = append(suites, s.Dir)
+		}
 	}
 	slices.Sort(areas)
 	slices.Sort(suites)

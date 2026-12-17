@@ -1,6 +1,7 @@
 package p1run
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
@@ -26,11 +27,15 @@ func AbsentName(gold string) string { return strings.TrimSuffix(gold, GoldSuffix
 // Load reads the area directory area, a corpus of kind, as p1corpus.Load
 // does, and also holds its expected files to its runs by their golden names
 // (p1corpus.Manifest.VerifyExpected). The harness, which reads the expected
-// files, loads an area this way.
+// files, loads an area this way. A golden area holds no multi-error step,
+// stop or max-errors=: their cases are judged by their own test.
 func Load(area string, kind Kind) (*p1corpus.Manifest, error) {
 	m, err := p1corpus.Load(area)
 	if err != nil {
 		return nil, err
+	}
+	if m.UsesMultiError() {
+		return nil, fmt.Errorf("%s: a golden area holds no step, stop or max-errors=", m.Name)
 	}
 	if err := m.VerifyExpected(area, goldenNamer(kind)); err != nil {
 		return nil, err

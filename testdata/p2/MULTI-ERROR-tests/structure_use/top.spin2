@@ -1,0 +1,11 @@
+{Spin2_v45}
+CON
+  STRUCT point(long px, long py)
+
+PUB main() | point p, x
+  p.px := 1
+  p.pz := 2
+  p.py := 3
+  x := p.px + nosuch2
+  x := p.py
+  x := p.qq + 1

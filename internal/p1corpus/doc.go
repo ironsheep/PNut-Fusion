@@ -34,6 +34,8 @@
 //		gen <path> <sha256> <generator> [<arg>...]
 //		run [dir=<folder>] [no-golden=<entry>] [corrects=<entry>[,<entry>...]] <top> [<option>...]
 //		run [dir=<folder>] [no-golden=<entry>] [corrects=<entry>[,<entry>...]] raw: [<arg>...]
+//		step <place> <rewrite>
+//		stop <place> <class> <text>
 //	shared <folder>
 //		file <path>
 //
@@ -84,6 +86,33 @@
 // shared declares a folder of include data, relative to the area directory,
 // and file names its files relative to that folder. Shared folders appear in
 // byte order, each once. A run reaches one through an include option.
+//
+// # Multi-error cases
+//
+// The multi-error areas (testdata/p2/MULTI-ERROR-tests and
+// testdata/p1/MULTI-ERROR-tests) use the same format, with three more terms.
+// A golden area uses none of them (Manifest.UsesMultiError).
+//   - max-errors=<n> is an attribute of a run: the limit PNut-Fusion's
+//     compiler is given as --max-errors. Without it every error is reported.
+//   - step is one step of the case's certification, in the order the
+//     reference reports the errors. <place> is file:line, the file relative
+//     to the run's working folder, or the file alone for an error the
+//     reference reports with no place: the reference's next error must be
+//     there. <rewrite> is the recovery the step then applies, written as
+//     source; every rewrite keeps each file's line count:
+//     blank <line>[-<line>] empties lines of the place's file;
+//     replace <line> <old> <new> replaces the one occurrence of <old> on a
+//     line of the place's file with <new>; replace-all <name> <literal>
+//     replaces every use of a name in the place's file with a numeric
+//     literal; file <stub> adds the stub <stub> from the case's StubDir to
+//     the working folder.
+//   - stop is the case's last step, for an error the reference reports once
+//     the earlier ones are repaired and PNut-Fusion's compiler rightly does
+//     not report (StopClass): the reference's next error must be at <place>
+//     with the message <text>.
+//
+// The rules a rewrite must keep, so that it repairs and never deletes a
+// definition, are the harness's (package regress), which applies the steps.
 //
 // # Expected files
 //
