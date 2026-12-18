@@ -64,7 +64,7 @@ func TestJudgeLanguage(t *testing.T) {
 	list := []langform.Key{sub, add, nop, addReg, addImm, pi, left}
 
 	notes := map[langform.Key]string{left: "no reference", add: "now covered", gone: "not on the list"}
-	l, err := judgeLanguage(list, items(add, addImm, pi), notes, "0.5.0", items(pi, nop, gone))
+	l, err := judgeLanguage(list, items(add, addImm, pi), notes, lastLanguage{"0.5.0", items(pi, nop, gone)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -109,7 +109,7 @@ func TestJudgeLanguage(t *testing.T) {
 		t.Errorf("holes %+v", holes)
 	}
 
-	if l, err = judgeLanguage(list, items(add), nil, "", nil); err != nil || len(l.changed) > 0 || l.change(0, 0) != "first figures" {
+	if l, err = judgeLanguage(list, items(add), nil, lastLanguage{}); err != nil || len(l.changed) > 0 || l.change(0, 0) != "first figures" {
 		t.Errorf("the first release with a record: %v, changed %v", err, l.changed)
 	}
 }
@@ -122,7 +122,7 @@ func TestLargestHoles(t *testing.T) {
 			list = append(list, key2(kind, fmt.Sprint("N", n), ""))
 		}
 	}
-	l, err := judgeLanguage(list, nil, nil, "", nil)
+	l, err := judgeLanguage(list, nil, nil, lastLanguage{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -213,17 +213,29 @@ func TestReportFiguresAgree(t *testing.T) {
 	}
 }
 
+// git runs git in the fixture's folder.
+func (f *fixture) git(args ...string) {
+	f.t.Helper()
+	args = append([]string{"-C", f.root, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"}, args...)
+	if code, out := exitCode(f.t, exec.Command("git", args...)); code != 0 {
+		f.t.Fatalf("git %v: %s", args, out)
+	}
+}
+
+// tag makes the fixture's folder a repository whose one commit holds its
+// reports, tagged as the release version.
+func (f *fixture) tag(version string) {
+	f.t.Helper()
+	f.git("init", "-q")
+	f.git("add", "docs")
+	f.git("commit", "-q", "-m", version)
+	f.git("tag", "v"+version)
+}
+
 // The changes are since the record at the last release's tag, whatever the tree
 // has in its place.
 func TestReportComparesWithTheTag(t *testing.T) {
 	f := newFixture(t)
-	git := func(args ...string) {
-		t.Helper()
-		args = append([]string{"-C", f.root, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"}, args...)
-		if code, out := exitCode(t, exec.Command("git", args...)); code != 0 {
-			t.Fatalf("git %v: %s", args, out)
-		}
-	}
 	report := func(version string) string {
 		t.Helper()
 		if code, _, errw := f.run("-report", "docs/coverage", "-version", version); code != 0 {
@@ -232,10 +244,7 @@ func TestReportComparesWithTheTag(t *testing.T) {
 		return f.read("docs/coverage/" + version + "/language-p2.html")
 	}
 	report("0.5.0")
-	git("init", "-q")
-	git("add", "docs")
-	git("commit", "-q", "-m", "0.5.0")
-	git("tag", "v0.5.0")
+	f.tag("0.5.0")
 	f.write("docs/coverage/0.5.0/language.tsv", strings.Replace(languageRecord, "p2 instruction ADD", "p2 instruction SUB", 1))
 	f.write("dist/coverage/language.tsv", strings.Replace(languageRecord, "p2 instruction ADD", "p2 instruction XOR", 1))
 	for range 2 { // the second run finds the last release's folder gone from the tree

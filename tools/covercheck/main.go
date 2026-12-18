@@ -45,6 +45,11 @@
 //	                       with no review is reported and stops nothing
 //	-language-report DIR   write the languages' pages alone, of a run of the
 //	                       suites that measured no code (make language-coverage)
+//	-compare               hold the run to the last release before -version, as
+//	                       it is at its tag: exit 1 when the coverage of our
+//	                       code, of OpenSpin or of a language's names or forms
+//	                       is lower, or when a name or form covered then is not
+//	                       covered now (make coverage-compare)
 //	-summary               print the release-gate summary line
 //	-generate-review FILE  with -gcov, write the review of OpenSpin's lines
 //	                       from the region review TSVs given as arguments
@@ -77,6 +82,7 @@ type options struct {
 	openspin       string // the folder of the make p1-refcover report
 	languageReport string
 	historyDir     string // the folder of the releases' reports
+	compare        bool
 	version        string
 	summary        bool
 	generateReview string   // the review file -generate-review writes
@@ -99,7 +105,8 @@ func parseFlags(args []string, errw io.Writer) (options, error) {
 	fs.StringVar(&o.notes, "language-notes", "coverage/language-notes.json", "the names and forms no reference compiler can judge, each with the reason")
 	fs.StringVar(&o.openspin, "openspin", "dist/p1-refcover", "the make p1-refcover report in `dir`, for the report's OpenSpin figure")
 	fs.StringVar(&o.languageReport, "language-report", "", "write the pages of the language record alone under `dir`, and print their summary")
-	fs.StringVar(&o.historyDir, "history", "docs/coverage", "with -language-report, the releases' reports in `dir`, for the last release's record")
+	fs.BoolVar(&o.compare, "compare", false, "compare the run with the last release before -version, and exit 1 when anything is worse")
+	fs.StringVar(&o.historyDir, "history", "docs/coverage", "with -language-report and -compare, the releases' reports in `dir`")
 	fs.BoolVar(&o.emitUnlisted, "emit-unlisted", false, "write the unreviewed blocks as entries to classify, and exit 0")
 	fs.BoolVar(&o.listStale, "list-stale", false, "write the reviewed entries whose block no longer goes unexecuted, and exit 0")
 	fs.StringVar(&o.mergeReviewed, "merge-reviewed", "", "merge the classified entries in `file` into the review")
@@ -150,8 +157,8 @@ func run(args []string, out, errw io.Writer) int {
 			o.tsvs[i] = filepath.Join(o.in.root, t)
 		}
 	}
-	if o.in.gcov != "" && (o.report != "" || o.languageReport != "" || o.summary) {
-		return fail(errw, notEvaluable("-report, -language-report and -summary are not for a -gcov report"))
+	if o.in.gcov != "" && (o.report != "" || o.languageReport != "" || o.compare || o.summary) {
+		return fail(errw, notEvaluable("-report, -language-report, -compare and -summary are not for a -gcov report"))
 	}
 	var code int
 	switch {
@@ -161,6 +168,8 @@ func run(args []string, out, errw io.Writer) int {
 		code = runMerge(o, out, errw)
 	case o.summary:
 		code = runSummary(o, out, errw)
+	case o.compare:
+		code = runCompare(o, out, errw)
 	case o.report != "":
 		code = runReport(o, out, errw)
 	case o.languageReport != "":

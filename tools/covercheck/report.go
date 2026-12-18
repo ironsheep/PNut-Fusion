@@ -74,9 +74,14 @@ func readHistory(file string) (history, error) {
 	if err != nil {
 		return history{}, err
 	}
+	return parseHistory(file, data)
+}
+
+// parseHistory reads the text of a history file. Its errors call the file name.
+func parseHistory(name string, data []byte) (history, error) {
 	var h history
 	if err := json.Unmarshal(data, &h); err != nil {
-		return history{}, fmt.Errorf("%s: %w", file, err)
+		return history{}, fmt.Errorf("%s: %w", name, err)
 	}
 	return h, nil
 }
@@ -286,19 +291,16 @@ code { font-size: 90%; }
 
 // releaseReport is everything the report of one release is written from.
 type releaseReport struct {
-	dir      string // the folder of every release's report
-	release  release
-	history  history
-	ev       *evaluation
-	source   []byte // the annotated source
-	record   []byte // the language record
-	language *language
-	summary  summary
+	figures
+	dir     string // the folder of every release's report
+	history history
+	source  []byte // the annotated source
+	record  []byte // the language record
+	summary summary
 }
 
-// readLanguage judges the language record of a run, against the last release
-// before version.
-func readLanguage(o options, h history, version string) (*language, error) {
+// readLanguage judges the language record of a run, beside the last release's.
+func readLanguage(o options, last lastLanguage) (*language, error) {
 	items, err := readRecord(o.language)
 	if err != nil {
 		return nil, err
@@ -307,30 +309,54 @@ func readLanguage(o options, h history, version string) (*language, error) {
 	if err != nil {
 		return nil, err
 	}
-	lastVersion, last, err := lastRecord(o.in.root, o.historyDir, h, version)
-	if err != nil {
-		return nil, err
-	}
-	return judgeLanguage(languageElements(), items, notes, lastVersion, last)
+	return judgeLanguage(languageElements(), items, notes, last)
 }
 
-// readReport reads the run and judges it. Nothing is written, so a run that
-// cannot be judged leaves the report as it was.
-func readReport(o options) (*releaseReport, error) {
-	r := &releaseReport{dir: o.report}
-	var err error
-	if r.ev, err = evaluate(o.in); err != nil {
-		return nil, err
+// figures are what one run measured: of our code, of OpenSpin and of the two
+// languages.
+type figures struct {
+	release  release
+	ev       *evaluation
+	language *language
+}
+
+// readFigures reads the run and judges it, beside the last release's language.
+func readFigures(o options, last lastLanguage) (figures, error) {
+	ev, err := evaluate(o.in)
+	if err != nil {
+		return figures{}, err
 	}
 	openspin, err := readGcovRun(inputs{gcov: o.openspin})
 	if err != nil {
-		return nil, err
+		return figures{}, err
 	}
-	if r.history, err = readHistory(filepath.Join(o.report, historyName)); err != nil {
+	l, err := readLanguage(o, last)
+	if err != nil {
+		return figures{}, err
+	}
+	r := release{Version: o.version, Coverage: ev.coverage, NeedsTest: ev.count(classNeedsTest),
+		OpenSpin: count{openspin.executed(), len(openspin.lines)}}
+	for _, g := range ev.regions {
+		r.Statements = r.Statements.plus(count{g.covered, g.stmts})
+	}
+	r.P1Names, r.P1Forms = l.totals(langform.P1)
+	r.P2Names, r.P2Forms = l.totals(langform.P2)
+	return figures{r, ev, l}, nil
+}
+
+// readReport reads what the report is written from. Nothing is written, so a
+// run that cannot be judged leaves the report as it was.
+func readReport(o options) (*releaseReport, error) {
+	h, err := readHistory(filepath.Join(o.report, historyName))
+	if err != nil {
 		return nil, notEvaluable("%v", err)
 	}
-	o.historyDir = o.report
-	if r.language, err = readLanguage(o, r.history, o.version); err != nil {
+	last, err := lastRecord(o.in.root, o.report, h, o.version)
+	if err != nil {
+		return nil, err
+	}
+	r := &releaseReport{dir: o.report, history: h}
+	if r.figures, err = readFigures(o, last); err != nil {
 		return nil, err
 	}
 	if r.record, err = os.ReadFile(o.language); err != nil {
@@ -347,15 +373,6 @@ func readReport(o options) (*releaseReport, error) {
 	if err != nil {
 		return nil, notEvaluable("%v", err)
 	}
-
-	r.release = release{Version: o.version, Coverage: r.ev.coverage, NeedsTest: r.ev.count(classNeedsTest),
-		OpenSpin: count{openspin.executed(), len(openspin.lines)}}
-	for _, g := range r.ev.regions {
-		r.release.Statements = r.release.Statements.plus(count{g.covered, g.stmts})
-	}
-	r.release.P1Names, r.release.P1Forms = r.language.totals(langform.P1)
-	r.release.P2Names, r.release.P2Forms = r.language.totals(langform.P2)
-
 	change := noPrevious
 	if last := r.history.before(o.version); last != nil {
 		change = "was " + last.Coverage + "%"
@@ -398,7 +415,11 @@ func runLanguage(o options, out, errw io.Writer) int {
 	if err != nil {
 		return fail(errw, notEvaluable("%v", err))
 	}
-	l, err := readLanguage(o, h, "")
+	last, err := lastRecord(o.in.root, o.historyDir, h, "")
+	if err != nil {
+		return fail(errw, err)
+	}
+	l, err := readLanguage(o, last)
 	if err != nil {
 		return fail(errw, err)
 	}

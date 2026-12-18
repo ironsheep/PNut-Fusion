@@ -145,12 +145,10 @@ type language struct {
 }
 
 // judgeLanguage holds the record's items and the notes to the list of elements.
-// last is the record of the last release, whose version is lastVersion; "" when
-// there is none to compare with.
-func judgeLanguage(list []langform.Key, items []langcov.Item, notes map[langform.Key]string, lastVersion string, last []langcov.Item) (*language, error) {
+func judgeLanguage(list []langform.Key, items []langcov.Item, notes map[langform.Key]string, last lastLanguage) (*language, error) {
 	covered := byKey(items)
-	before := byKey(last)
-	l := &language{last: lastVersion}
+	before := byKey(last.items)
+	l := &language{last: last.version}
 	listed := make(map[langform.Key]bool, len(list))
 	byGroup := make(map[langform.Key]*group)
 	list = slices.SortedFunc(slices.Values(list), langform.Compare)
@@ -159,7 +157,7 @@ func judgeLanguage(list []langform.Key, items []langcov.Item, notes map[langform
 		e := element{Item: covered[k], note: notes[k]}
 		e.Key = k
 		isCovered, wasCovered := e.Cases > 0, before[k].Cases > 0
-		e.isNew = lastVersion != "" && isCovered && !wasCovered
+		e.isNew = last.version != "" && isCovered && !wasCovered
 		e.lost = !isCovered && wasCovered
 		if e.isNew || e.lost {
 			l.changed = append(l.changed, e)
@@ -188,7 +186,7 @@ func judgeLanguage(list []langform.Key, items []langcov.Item, notes map[langform
 			return nil, notEvaluable("the language record has the name %v, which the language does not: it is not this tree's record", it.Key)
 		}
 	}
-	for _, it := range last {
+	for _, it := range last.items {
 		if !listed[it.Key] {
 			l.delisted = append(l.delisted, it.Key)
 		}
@@ -251,37 +249,49 @@ func readRecord(file string) ([]langcov.Item, error) {
 	return items, nil
 }
 
-// lastRecord returns the language record of the last release of h before
-// version ("" for the last of all) and that release's version. A release that
-// recorded no language has none, and the version is then "".
-func lastRecord(root, dir string, h history, version string) (string, []langcov.Item, error) {
+// lastLanguage is the language record of the last release. Its version is "" when
+// there is no such release or it recorded no language.
+type lastLanguage struct {
+	version string
+	items   []langcov.Item
+}
+
+// lastRecord returns the record of the last release of h before version ("" for
+// the last of all). The report of a release is at its tag; until it is tagged it
+// is only in the tree, under dir.
+func lastRecord(root, dir string, h history, version string) (lastLanguage, error) {
 	last := h.before(version)
 	if last == nil || last.P1Names == (count{}) {
-		return "", nil, nil
+		return lastLanguage{}, nil
 	}
-	v := last.Version
-	rel, err := filepath.Rel(root, filepath.Join(dir, v, languageRecordName))
+	file := filepath.Join(dir, last.Version, languageRecordName)
+	data, err := atTag(root, last.Version, file)
 	if err != nil {
-		return "", nil, notEvaluable("%v", err)
+		data, err = os.ReadFile(file)
 	}
-	// The report of a release is at its tag. Until it is tagged it is only in
-	// the tree.
-	file := filepath.Join(root, rel)
-	text, gitErr := exec.Command("git", "-C", root, "show", "v"+v+":"+filepath.ToSlash(rel)).Output()
-	if gitErr == nil {
-		tmp, err := os.MkdirTemp("", "covercheck-last-")
-		if err != nil {
-			return "", nil, notEvaluable("%v", err)
-		}
-		defer func() { _ = os.RemoveAll(tmp) }()
-		file = filepath.Join(tmp, languageRecordName)
-		if err := os.WriteFile(file, text, 0o600); err != nil {
-			return "", nil, notEvaluable("%v", err)
-		}
-	}
-	items, err := langcov.Read(file)
 	if err != nil {
-		return "", nil, notEvaluable("the language record of %s is neither at its tag nor in the tree: %v", v, err)
+		return lastLanguage{}, notEvaluable("the language record of %s is neither at its tag nor in the tree: %v", last.Version, err)
 	}
-	return v, items, nil
+	items, err := langcov.Parse(file, data)
+	if err != nil {
+		return lastLanguage{}, notEvaluable("%v", err)
+	}
+	return lastLanguage{last.Version, items}, nil
+}
+
+// atTag returns what file, a path under root, holds at the tag of the release
+// version.
+func atTag(root, version, file string) ([]byte, error) {
+	rel, err := filepath.Rel(root, file)
+	if err != nil {
+		return nil, err
+	}
+	cmd := exec.Command("git", "-C", root, "show", "v"+version+":./"+filepath.ToSlash(rel))
+	var stderr strings.Builder
+	cmd.Stderr = &stderr
+	data, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("git show: %w: %s", err, strings.TrimSpace(stderr.String()))
+	}
+	return data, nil
 }

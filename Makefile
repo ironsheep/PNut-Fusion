@@ -11,6 +11,7 @@
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
 #   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
 #   make coverage-report VERSION=x.y.z  the HTML report (history index, summary, the languages' names and forms, go tool cover -html, gap report by compiler region) -> docs/coverage/; needs make coverage and make p1-refcover runs
+#   make coverage-compare VERSION=x.y.z  fails when the coverage of our code, of OpenSpin or of a language's names and forms is worse than at the last release, and names what; exit 0 nothing is worse, 1 something is, 2 not evaluable
 #   make language-coverage  which names and forms of the two languages the golden suites prove, from one in-process run -> dist/language/
 #   make release-gate VERSION=x.y.z  the thirteen checks that must pass on the committed tree before it is tagged, P2 and P1; run locally, stops at the first failure
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs PNut v55's p2com.asm, see REF_ASM)
@@ -104,7 +105,7 @@ export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # One by default, so a run leaves the machine's other work its share.
 P1_PARALLEL ?= 1
 
-.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-dcr-ref regress-p1-spinc coverage coverage-check coverage-report language-coverage release-gate ref-extract lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
+.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-dcr-ref regress-p1-spinc coverage coverage-check coverage-report coverage-compare language-coverage release-gate ref-extract lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
 
 all: build
 
@@ -273,6 +274,16 @@ coverage-report:
 	@[ "$(origin VERSION)" = "command line" ] || { echo "coverage-report: pass the release, VERSION=x.y.z" >&2; exit 2; }
 	go run ./tools/covercheck -report $(COVREPORT) -version $(VERSION) -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -language $(COVLANG) -language-notes $(COVNOTES) -openspin $(P1_REFCOVER) -stats $(COVSTATS)
 
+# Coverage never gets worse from one release to the next. The latest make
+# coverage and make p1-refcover runs are held to the last release before VERSION,
+# as it is at its tag: exit 1 when the share of our code, of OpenSpin or of a
+# language's names or forms is lower, or when a name or form that was covered is
+# not, each of them named; exit 2 when there is nothing to judge, as with a
+# filtered run or a missing tag. What is not covered, and was not, stops nothing.
+coverage-compare:
+	@[ "$(origin VERSION)" = "command line" ] || { echo "coverage-compare: pass the release, VERSION=x.y.z" >&2; exit 2; }
+	go run ./tools/covercheck -compare -version $(VERSION) -history $(COVREPORT) -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -language $(COVLANG) -language-notes $(COVNOTES) -openspin $(P1_REFCOVER)
+
 # The languages' part of the report alone, from one in-process run of the golden
 # suites: write a regression case, run this, and see which names and forms it
 # covers.
@@ -284,13 +295,16 @@ language-coverage:
 # Run locally on the tree to be tagged; GitHub runs none of it. Any later edit
 # means running it again. It stops at the first failure and never tags or
 # pushes. A missing reference compiler, OpenSpin, spinc or coverage build is a
-# failure, never a skip: steps 5, 6 and 10 each build only the P1 tool they use
+# failure, never a skip: steps 5, 6 and 9 each build only the P1 tool they use
 # (make p1-openspin, p1-spinc, p1-openspin-gcov), so a missing one stops the
 # step that needs it, check it, and run with PNUT_FUSION_P1_REQUIRE_REFS=1 (GATE_ON),
 # which makes the P1 harness fail where it would otherwise skip. Every other
 # step runs with the variable removed (GATE_OFF), so the by-design skips of
 # make test stay skips. Step 7 builds OpenSpin itself and fails where pnut-ts
-# or OpenSpin is missing. Step 11 runs git check-ignore without -v: only that
+# or OpenSpin is missing. Step 10 is the one judgement of coverage: it fails when
+# anything is worse than at the last release, and a gap that was there before
+# stops nothing (coverage-check and p1-coverage-check, which keep the reasons of
+# the gaps current, are not steps). Step 11 runs git check-ignore without -v: only that
 # form leaves out the negated matches that keep docs/coverage tracked, so exit 1
 # (nothing ignored) is the pass. The n/13 labels are held to covercheck's
 # gateSteps by its tests: a step added or removed changes every one of them.
@@ -328,13 +342,12 @@ release-gate:
 	@$(GATE_OFF) $(MAKE) --no-print-directory regress-dcr-ref
 	@echo "release-gate $(VERSION): 8/13 coverage"
 	@$(GATE_OFF) $(MAKE) --no-print-directory coverage
-	@echo "release-gate $(VERSION): 9/13 coverage-check"
-	@$(GATE_OFF) $(MAKE) --no-print-directory coverage-check
-	@echo "release-gate $(VERSION): 10/13 p1-refcover, p1-coverage-check"
-	@$(GATE_OFF) $(MAKE) --no-print-directory p1-openspin-gcov || { echo "release-gate: step 10 p1-refcover: make p1-openspin-gcov could not build the OpenSpin coverage build $(OPENSPIN_GCOV)" >&2; exit 1; }
-	@[ -x '$(OPENSPIN_GCOV)' ] || { echo "release-gate: step 10 p1-refcover: the OpenSpin coverage build $(OPENSPIN_GCOV) is missing" >&2; exit 1; }
+	@echo "release-gate $(VERSION): 9/13 p1-refcover"
+	@$(GATE_OFF) $(MAKE) --no-print-directory p1-openspin-gcov || { echo "release-gate: step 9 p1-refcover: make p1-openspin-gcov could not build the OpenSpin coverage build $(OPENSPIN_GCOV)" >&2; exit 1; }
+	@[ -x '$(OPENSPIN_GCOV)' ] || { echo "release-gate: step 9 p1-refcover: the OpenSpin coverage build $(OPENSPIN_GCOV) is missing" >&2; exit 1; }
 	@$(GATE_ON) $(MAKE) --no-print-directory p1-refcover
-	@$(GATE_ON) $(MAKE) --no-print-directory p1-coverage-check
+	@echo "release-gate $(VERSION): 10/13 coverage-compare"
+	@$(GATE_OFF) $(MAKE) --no-print-directory coverage-compare
 	@echo "release-gate $(VERSION): 11/13 coverage-report, report files not ignored"
 	@$(GATE_OFF) $(MAKE) --no-print-directory coverage-report
 	@files=$$(find $(COVREPORT) -type f); [ -n "$$files" ] || { echo "release-gate: step 11: no files under $(COVREPORT)" >&2; exit 1; }; \

@@ -31,6 +31,10 @@ const (
 	exitEntryNoReason = 3 // a reviewed entry has a bad class or no reason
 )
 
+// exitWorse is the exit status of a comparison that found a figure, a name or a
+// form worse than at the last release.
+const exitWorse = 1
+
 // inputs names what one evaluation reads.
 type inputs struct {
 	root     string

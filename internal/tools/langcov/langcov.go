@@ -109,15 +109,20 @@ func Read(path string) ([]Item, error) {
 	if err != nil {
 		return nil, err
 	}
+	return Parse(path, data)
+}
+
+// Parse reads the text of a file Write wrote. Its errors call the file name.
+func Parse(name string, data []byte) ([]Item, error) {
 	lines := strings.Split(strings.TrimSuffix(string(data), "\n"), "\n")
 	if lines[0] != header {
-		return nil, fmt.Errorf("%s: its first line is not the columns of a language record", path)
+		return nil, fmt.Errorf("%s: its first line is not the columns of a language record", name)
 	}
 	items := make([]Item, 0, len(lines)-1)
 	for i, line := range lines[1:] {
 		it, err := parseItem(line)
 		if err != nil {
-			return nil, fmt.Errorf("%s:%d: %w", path, i+2, err)
+			return nil, fmt.Errorf("%s:%d: %w", name, i+2, err)
 		}
 		items = append(items, it)
 	}
