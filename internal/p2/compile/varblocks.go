@@ -17,6 +17,8 @@ import (
 // the next variable.
 func (o *object) varBlocks() error {
 	c := o.cur
+	o.block = inVarBlock
+	defer func() { o.block = inOtherBlock }()
 	o.varSize = varsStart
 	o.varSizes = make(map[string]int)
 	c.reset(0)

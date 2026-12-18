@@ -207,7 +207,7 @@ func (t *target) cacheLookup(src *loaded, depth int) (objtree.Unit[decl, *Object
 		own:         src.own,
 		heap:        t.heap.mark(),
 	}
-	if !c.NoServe {
+	if !c.NoServe && !t.cfg.Forms {
 		hit, err := c.Store.Find(m.key)
 		if corrupt, ok := errors.AsType[*cache.CorruptError](err); ok {
 			return nil, nil, damaged(m.name, "the "+corrupt.File+" file does not match the entry's manifest", m.key)

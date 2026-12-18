@@ -77,6 +77,10 @@ type Env struct {
 	// is given the result of each P1 compile that succeeds, before its
 	// outputs are written. Tests set it; the command does not.
 	InspectP1 func(*program.Result)
+	// Forms makes every compile record the forms of the language it emits,
+	// which the results Inspect and InspectP1 are given report (Result.Forms).
+	// The object cache then serves nothing. Tests set it; the command does not.
+	Forms bool
 	// Analysis, when set, is given what the P2 build's compile names, for
 	// dead-code removal (compile.Options.Analysis), its positions named as
 	// the diagnostics name files when it names none itself. Tests set it; the

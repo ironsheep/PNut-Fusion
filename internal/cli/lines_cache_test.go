@@ -6,6 +6,7 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
@@ -34,6 +35,34 @@ func TestP1InspectHookIsGivenTheResultWithItsLines(t *testing.T) {
 	}
 	if written := readFile(t, dir, "hook.binary"); !bytes.Equal(res.Image, written) {
 		t.Errorf("the result's image is % X, the .binary written % X", res.Image, written)
+	}
+}
+
+// A P2 build that records forms gives them to the inspection hook, and is served
+// nothing from the object cache, whose entries hold none. The hook alone keeps
+// the cache from serving, so the cache is tried without it, after a build that
+// records nothing has shown the cache has something to serve.
+func TestFormsAreNotServedFromTheCache(t *testing.T) {
+	tree := testkit.StageCache(t, allCacheFixtures(t)...)
+	const entry = "optblock_rewind_parent.spin2"
+	var forms []langform.Key
+	build := func(inv testkit.Invocation) (served bool) {
+		inv.Dir = tree.Dir
+		r := inv.Run("-q", "-l", "-m", "-O", "--cache", "--cache-dir", tree.CacheDir, "--", entry)
+		if r.Code != 0 {
+			t.Fatalf("exit %d\n%s", r.Code, r.Stderr)
+		}
+		return servedFrom.MatchString(r.Stdout)
+	}
+	build(testkit.Invocation{Forms: true, Inspect: func(r *compile.Result) { forms = r.Forms }})
+	if len(forms) == 0 {
+		t.Error("the hook was given no forms")
+	}
+	if !build(testkit.Invocation{}) {
+		t.Error("a build that records nothing was served nothing")
+	}
+	if build(testkit.Invocation{Forms: true}) {
+		t.Error("a build that records forms was served an object")
 	}
 }
 

@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -71,8 +72,43 @@ func (o *Object) absence() expr.Absences {
 // goes on past what the text uses and the object does not have.
 func (o *Object) newReader() *reader {
 	r := newReader(o.Text, o.Symbols)
-	r.absent = o.absence()
+	r.absent, r.forms = o.absence(), o.placeForms()
 	return r
+}
+
+// newDeclReader is newReader for a block that writes nothing in the image,
+// whose forms are recorded outside it.
+func (o *Object) newDeclReader() *reader {
+	r := o.newReader()
+	r.forms = o.declareForms()
+	return r
+}
+
+// placeForms returns what an expression is to tell of the forms it is made of
+// (expr.Options.Forms), nil for a compile that records none. They are recorded
+// where the image ends, as what the value is for is written next.
+func (o *Object) placeForms() func([]langform.Key) {
+	if o.Image.forms == nil {
+		return nil
+	}
+	return func(keys []langform.Key) {
+		for _, k := range keys {
+			o.Image.forms.Place(k, o.Image.Len())
+		}
+	}
+}
+
+// declareForms is placeForms for an expression of a block that writes nothing
+// in the image: its forms are recorded outside it.
+func (o *Object) declareForms() func([]langform.Key) {
+	if o.Image.forms == nil {
+		return nil
+	}
+	return func(keys []langform.Key) {
+		for _, k := range keys {
+			o.Image.forms.Declare(k)
+		}
+	}
 }
 
 // isGone reports whether name is known to be missing, or to have no known value.

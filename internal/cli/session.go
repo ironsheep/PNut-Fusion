@@ -640,6 +640,7 @@ func (s *session) compileOptions() compile.Options {
 
 		VerifyReplays: s.env.VerifyReplays,
 		Lines:         s.opts.ListVerbose || s.env.Inspect != nil,
+		Forms:         s.env.Forms,
 		Analysis:      s.analysis(),
 		// Each error is printed as the compile finds it, so it comes in order
 		// among the preprocessor's messages of the object files loaded after it.

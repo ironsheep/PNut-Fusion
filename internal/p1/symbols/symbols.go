@@ -5,6 +5,8 @@
 // a to z have a case: a name is stored with them in upper case (Fold).
 package symbols
 
+import "fmt"
+
 // Type is what an element or a symbol is. The numbers are OpenSpin's: the
 // compiler's listing prints them, and a stage that turns one type into another
 // counts on their order (an object constant is turned into a constant by the
@@ -139,6 +141,49 @@ const (
 	OpCmpAe
 	OpLogNot
 )
+
+var operatorNames = [...]string{
+	OpRor:    "ror",
+	OpRol:    "rol",
+	OpShr:    "shr",
+	OpShl:    "shl",
+	OpMin:    "min",
+	OpMax:    "max",
+	OpNeg:    "neg",
+	OpNot:    "not",
+	OpAnd:    "and",
+	OpAbs:    "abs",
+	OpOr:     "or",
+	OpXor:    "xor",
+	OpAdd:    "add",
+	OpSub:    "sub",
+	OpSar:    "sar",
+	OpRev:    "rev",
+	OpLogAnd: "logand",
+	OpNcd:    "ncd",
+	OpLogOr:  "logor",
+	OpDcd:    "dcd",
+	OpMul:    "mul",
+	OpScl:    "scl",
+	OpDiv:    "div",
+	OpRem:    "rem",
+	OpSqr:    "sqr",
+	OpCmpB:   "cmpb",
+	OpCmpA:   "cmpa",
+	OpCmpNe:  "cmpne",
+	OpCmpE:   "cmpe",
+	OpCmpBe:  "cmpbe",
+	OpCmpAe:  "cmpae",
+	OpLogNot: "lognot",
+}
+
+// String is the name of the operation.
+func (o Operator) String() string {
+	if int(o) < len(operatorNames) {
+		return operatorNames[o]
+	}
+	return fmt.Sprintf("operator(%d)", uint8(o))
+}
 
 // Values of a Block symbol.
 const (

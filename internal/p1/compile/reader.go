@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -29,6 +30,9 @@ type reader struct {
 	// absent is told of the names and members an expression uses that are not
 	// there; nil when the compile ends at its first error.
 	absent expr.Absences
+	// forms, when set, is told of the forms each expression's value is made of
+	// (expr.Options.Forms).
+	forms func(keys []langform.Key)
 }
 
 func newReader(f *token.File, syms *symbols.Table) *reader {
@@ -130,7 +134,7 @@ func (r *reader) value(o expr.Options) (expr.Result, *token.Error) {
 // valueOrUnknown is value for a stage that can go on without the value of an
 // expression that uses a name that is not there: Result.Undefined says it did.
 func (r *reader) valueOrUnknown(o expr.Options) (expr.Result, *token.Error) {
-	o.Pending, o.Label = r.pending, r.label
+	o.Pending, o.Label, o.Forms = r.pending, r.label, r.forms
 	if o.MustResolve {
 		o.Absent = r.absent
 	}

@@ -44,7 +44,9 @@ const (
 // interface (OpenSpin d1991aa PropellerCompiler.cpp:350-462,
 // Utilities.cpp:679-722).
 func (o *Object) CompileCon(pass expr.Pass) *token.Error {
-	defined, err := expr.ConstantsListed(o.Text, o.Symbols, pass, o.listRoom, o.absence())
+	defined, err := expr.ConstantsWith(o.Text, o.Symbols, pass, expr.ConOptions{
+		Room: o.listRoom, Absent: o.absence(), Forms: o.declareForms(),
+	})
 	if err != nil {
 		return err
 	}
@@ -87,7 +89,7 @@ func (o *Object) DeclareObjects() *token.Error {
 	o.ObjFiles, o.dropped, o.DroppedFiles = o.ObjFiles[:0], nil, nil
 	o.objFileAt = o.objFileAt[:0]
 	o.Names.Objects = nil
-	r := o.newReader()
+	r := o.newDeclReader()
 	for {
 		found, err := nextBlockOf(r, symbols.BlockObj)
 		if err != nil || !found {

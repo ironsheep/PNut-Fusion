@@ -2,6 +2,7 @@ package compile
 
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -620,18 +621,21 @@ func (o *object) compileVarAt(v *varRef) error {
 	case v.typ == spin2.TypeVarByte && firstLong:
 		o.noteVar(v, 0, true)
 		o.emit(spin2.BcSetupVar0_15 + spin2.ByteCode(v.addr>>2))
+		o.emittedVariable("VAR", "first 16 longs")
 		return o.compileVarTail(v)
 	case v.typ == spin2.TypeLocByte && firstLong:
 		n := spin2.ByteCode(v.addr >> 2)
 		switch {
 		case v.bitfield || v.op == opAssign:
 			o.emit(spin2.BcSetupLocal0_15 + n)
+			o.emittedVariable("local", "first 16 longs")
 			return o.compileVarTail(v)
 		case v.op == opWrite:
 			o.emit(spin2.BcWriteLocal0_15 + n)
 		default:
 			o.emit(spin2.BcReadLocal0_15 + n)
 		}
+		o.emittedVariable("local", "first 16 longs")
 		return nil
 	case v.typ == spin2.TypeHubByte:
 		o.compileConstant(v.addr)
@@ -653,6 +657,7 @@ func (o *object) compileVarAt(v *varRef) error {
 	case spin2.TypeLocByte:
 		access += 2
 	}
+	form := "offset"
 	if v.index {
 		idx, ok, err := o.compileIndexCheckCon()
 		if err != nil {
@@ -668,6 +673,7 @@ func (o *object) compileVarAt(v *varRef) error {
 			o.emit(access)
 			o.emitRfvar(v.addr + idx<<v.size)
 		} else {
+			form = "offset and index"
 			o.emit(access + 3)
 			o.emitRfvar(v.addr)
 		}
@@ -681,6 +687,7 @@ func (o *object) compileVarAt(v *varRef) error {
 		o.emit(access)
 		o.emitRfvar(v.addr)
 	}
+	o.emittedVariable(variableHolder(v.typ), form)
 	return o.compileVarTail(v)
 }
 
@@ -927,11 +934,12 @@ func (o *object) compileRuntimeBitfield(v *varRef) error {
 // compilePtrValue compiles a pointer's own value, [ptr]: a long variable,
 // whose ++ and -- step by the size of what it points to.
 func (o *object) compilePtrValue(v *varRef) error {
-	step := uint32(1)
+	step, steps := uint32(1), false
 	if v.op == opAssign {
 		switch v.assign {
 		case spin2.BcVarInc, spin2.BcVarDec, spin2.BcVarPreincPush, spin2.BcVarPredecPush,
 			spin2.BcVarPostincPush, spin2.BcVarPostdecPush:
+			steps = true
 			switch v.typ {
 			case spin2.TypeLocStructPtrVal, spin2.TypeVarStructPtrVal:
 				step = o.structSize(v.addr >> 20)
@@ -955,17 +963,43 @@ func (o *object) compilePtrValue(v *varRef) error {
 	if err := o.compileVar(v); err != nil {
 		return err
 	}
+	form := "step 1"
 	if step != 1 {
 		o.image.setOffset(o.image.offset() - 1) // back over the assignment
 		if step <= 33 {
+			form = "step 2 to 33"
 			o.emit(spin2.BcSetIncdec2_33 + spin2.ByteCode(step-2))
 		} else {
+			form = "step over 33"
 			o.emit(spin2.BcSetIncdecRfvar)
 			o.emitRfvar(step)
 		}
 		o.emit(v.assign)
 	}
+	if steps {
+		o.emittedVariable("pointer", form)
+	}
 	return nil
+}
+
+// emittedVariable records the form of a variable, by the way the code just
+// written reaches it: name is what holds it, and form the code's form.
+func (o *object) emittedVariable(name, form string) {
+	o.image.emitted(langform.Key{Chip: langform.P2, Kind: langform.Variable, Name: name, Form: form})
+}
+
+// variableHolder names what holds the variables of type typ, a type of plain or
+// structure variable, for the record of forms.
+func variableHolder(typ spin2.ElementType) string {
+	switch typ {
+	case spin2.TypeVarByte, spin2.TypeVarStruct:
+		return "VAR"
+	case spin2.TypeDatByte, spin2.TypeDatStruct:
+		return "DAT"
+	case spin2.TypeLocByte, spin2.TypeLocStruct:
+		return "local"
+	}
+	return "address"
 }
 
 // compileRegister compiles the setup of a register: one byte for PR0..PR7

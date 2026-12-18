@@ -133,6 +133,7 @@ func (s *session) compileP1() int {
 		// The interface document reads which lines are active from the
 		// documents a compile with line tables keeps.
 		Lines: o.ListVerbose || o.Doc || s.env.InspectP1 != nil,
+		Forms: s.env.Forms,
 		// The errors are printed after the compile, after the preprocessor's
 		// messages, as the first error alone is.
 		Errors: s.errorPolicy(nil),

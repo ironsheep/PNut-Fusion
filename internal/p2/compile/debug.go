@@ -73,7 +73,11 @@ func (o *object) debugWillEmit() (bool, error) {
 	if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
 		return false, err
 	}
-	return o.debug.mask&(1<<bit.v) != 0, nil
+	if o.debug.mask&(1<<bit.v) == 0 {
+		o.image.forms.Truncate(o.image.offset()) // nothing holds the bit's value
+		return false, nil
+	}
+	return true, nil
 }
 
 // skipToEnd reads to the end of the line, which it leaves unread. The line

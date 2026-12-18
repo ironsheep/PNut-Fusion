@@ -7,10 +7,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
@@ -325,6 +327,25 @@ func TestAnnotationTextOfAChangedIncludeLine(t *testing.T) {
 	a := res.Annotation(nil)
 	if got, ok := a.Text(inc, 3); !ok || got != "  a := K" {
 		t.Errorf("Text(%d, 3) = %q, %v; want %q", inc, got, ok, "  a := K")
+	}
+}
+
+// The forms of a program are those of every object linked in it, each once
+// however many parents an object has.
+func TestFormsOfAnObjectTree(t *testing.T) {
+	res := mustCompile(t, files{
+		"top.spin2":  "OBJ\n  a : \"mid\"\n  b : \"leaf\"\nPUB main() | x\n  x := 5-1\n  a.go()\n",
+		"mid.spin2":  "OBJ\n  b : \"leaf\"\nPUB go() : r\n  r := 2*3\n",
+		"leaf.spin2": "PUB go() : r\n  r := 1+2\n",
+	}, "top.spin2", func(o *compile.Options) { o.Forms = true })
+	var got []string
+	for _, k := range res.Forms {
+		if k.Kind == langform.Operator {
+			got = append(got, k.Name)
+		}
+	}
+	if want := []string{"add", "mul", "sub"}; !slices.Equal(got, want) {
+		t.Errorf("operators %q, want %q", got, want)
 	}
 }
 

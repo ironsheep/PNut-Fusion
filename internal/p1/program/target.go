@@ -8,9 +8,11 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/compose"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
@@ -518,6 +520,9 @@ func (u *unit) begin(src *loaded) error {
 		LineOf:  src.lineOf,
 		Options: compile.Options{DatOnly: t.cfg.DatOnly, Doc: t.cfg.Doc, Title: title(t.cfg.Top)},
 	}
+	if t.cfg.Forms {
+		o.Image.RecordForms()
+	}
 	if t.cfg.Analysis != nil || t.cfg.Used != nil {
 		u.key = dce.Key(cache.Key(t.keyInputs(src)))
 	}
@@ -691,6 +696,7 @@ func (u *unit) Finish() (*Object, int, error) {
 		Clock:          o.Clock,
 		Distilled:      o.Distilled,
 		Lines:          o.Image.Lines(),
+		Forms:          u.forms(),
 	}
 	if u.src.doc < len(t.docs) {
 		obj.Activity = t.docs[u.src.doc].Activity
@@ -754,6 +760,23 @@ func (u *unit) childFiles() [][]byte {
 		}
 	}
 	return files
+}
+
+// forms are the forms of the finished object's program: its own and its
+// children's. A compile of DAT blocks alone keeps only the object's own DAT
+// bytes, and the forms in them.
+func (u *unit) forms() []langform.Key {
+	own := u.o.Image.Forms()
+	if u.t.cfg.DatOnly {
+		return own.Within(compose.DatSpan(u.o.File.Program))
+	}
+	all := own.Keys()
+	for _, c := range u.children {
+		if c != nil {
+			all = langform.Union(all, c.Forms)
+		}
+	}
+	return all
 }
 
 // secondPass runs the object's stages after its children are compiled, whose

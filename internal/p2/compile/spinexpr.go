@@ -39,12 +39,15 @@ func (o *object) compileExpressionValue() (uint32, bool, error) {
 }
 
 // compileExpressionCheckCon compiles an expression, and writes nothing for
-// it when it is a constant, whose value it returns.
+// it when it is a constant, whose value it returns. The caller uses the value,
+// so the forms the constant was folded from stay recorded.
 func (o *object) compileExpressionCheckCon() (uint32, bool, error) {
 	at := o.image.offset()
 	v, ok, err := o.compileExpressionValue()
 	if err == nil && ok {
+		folded := o.image.forms.Since(at)
 		o.image.setOffset(at)
+		o.image.forms.Replay(folded)
 	}
 	return v, ok, err
 }

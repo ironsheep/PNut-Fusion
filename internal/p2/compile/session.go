@@ -157,6 +157,10 @@ type Options struct {
 	// in the cache, but is served none from the cache, whose entries hold no
 	// line table.
 	Lines bool
+	// Forms makes the compile record the forms of the language it emits, which
+	// Result.Forms reports. A compile without it records nothing. As with
+	// Lines, it compiles every object and is served none from the cache.
+	Forms bool
 	// Analysis, when set, is given what the program's code names, for
 	// dead-code removal, and the compile uses no object cache. What the
 	// compile makes is the same with it and without, but that it leaves out

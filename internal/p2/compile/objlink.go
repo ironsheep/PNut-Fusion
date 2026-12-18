@@ -8,6 +8,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
@@ -41,6 +42,9 @@ type built struct {
 	// lines is the object's line table, at its places in file as brk is; nil
 	// when the compile records none.
 	lines []linetable.Record
+	// forms are the forms the code in file was made of, the children's that
+	// file holds among them; nil when the compile records none.
+	forms []langform.Key
 	// variant is what the object's compile recorded for the memory map, and
 	// kids the records of the children the object declares.
 	variant layout.Variant
@@ -286,6 +290,8 @@ type objUnit struct {
 	// the child's file, and lines their line tables, placed likewise.
 	sites [][]BrkSite
 	lines [][]linetable.Record
+	// forms are the forms of all the children linked.
+	forms []langform.Key
 	// kids are the memory-map records of the children, with the declarations
 	// that made them.
 	kids []*layout.Node
@@ -344,6 +350,7 @@ func (u *objUnit) Adopt(children []*built) error {
 		files[i] = c.file
 		u.sites[i] = c.brk
 		u.lines[i] = c.lines
+		u.forms = langform.Union(u.forms, c.forms)
 		if err := o.s.copies.ensureFits("GlbObjData", offset, len(c.file)); err != nil {
 			return o.s.limit(o.atEOF(err))
 		}
@@ -399,8 +406,8 @@ func (u *objUnit) Finish() (*built, int, error) {
 		if tr := o.s.opts.Trace; tr.On(trace.Distiller) {
 			tr.Printf(trace.Distiller, "%s: PASM-only object, nothing to distill", o.name)
 		}
-		return &built{o: o, name: o.name, brk: o.image.sites, lines: o.image.lineRecords(), variant: o.variant(),
-			baud: u.leftBaud()}, 0, nil
+		return &built{o: o, name: o.name, brk: o.image.sites, lines: o.image.lineRecords(),
+			forms: o.image.forms.Keys(), variant: o.variant(), baud: u.leftBaud()}, 0, nil
 	}
 	if err := o.varBlocks(); err != nil {
 		if errors.Is(err, errtext.VarSpace) || errors.Is(err, errtext.VarSpaceCount) || errors.Is(err, errtext.VarSpaceAlign) {
@@ -414,6 +421,7 @@ func (u *objUnit) Finish() (*built, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
+	b.forms = langform.Union(b.forms, u.forms)
 	b.variant, b.kids, b.name, b.key, b.baud = o.variant(), u.kids, o.name, o.rec.objectKey(), u.leftBaud()
 	if tr := o.s.opts.Trace; tr.On(trace.Compile) {
 		tr.Printf(trace.Compile, "%s: object file of %d bytes, program %d bytes, variables %d bytes",
@@ -478,6 +486,7 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [
 	// What comes next is the limits of the program's size: its image, its
 	// variables' space, the DEBUG data. A compile that holds an error does not
 	// report them, since the program they measure is not complete.
+	forms := o.image.forms.Keys() // the object's own code ends here
 	if err := o.linkChildren(children, sites, lines); err != nil {
 		return nil, 0, o.s.limit(err)
 	}
@@ -492,7 +501,7 @@ func (o *object) compileSpin(children []objfile.File, sites [][]BrkSite, lines [
 	if err != nil {
 		return nil, 0, o.s.limit(o.atEOF(err))
 	}
-	return &built{o: o, file: file, program: program, brk: o.image.sites, lines: o.image.lineRecords()}, removed, nil
+	return &built{o: o, file: file, program: program, brk: o.image.sites, lines: o.image.lineRecords(), forms: forms}, removed, nil
 }
 
 // importChildren reads the object files of the declared children, enters

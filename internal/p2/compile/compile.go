@@ -6,6 +6,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	model "github.com/ironsheep/PNut-Fusion/internal/layout"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compose"
@@ -43,6 +44,10 @@ type Result struct {
 	// Lines is the line table of the program's code, for a compile asked to
 	// record one (Options.Lines); nil otherwise.
 	Lines *Lines
+	// Forms are the forms of the language the program's code was made of, its
+	// children's among them, each once and in order, for a compile asked to
+	// record them (Options.Forms); nil otherwise.
+	Forms []langform.Key
 	// structSizes are the sizes in bytes of the top object's structures, by
 	// the ids its symbols give them.
 	structSizes []uint32
@@ -197,7 +202,7 @@ func (s *Session) compile(toks []token.Token) (*Result, error) {
 	if err != nil {
 		return nil, err
 	}
-	res.BrkSites = b.brk
+	res.BrkSites, res.Forms = b.brk, b.forms
 	res.End = o.eofPos()
 	if s.opts.Flash {
 		if res.Flash, err = flash.Pack(res.Image, o.image.beyond(len(res.Image))); err != nil {

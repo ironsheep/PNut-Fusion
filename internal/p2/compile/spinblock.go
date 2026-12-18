@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -160,6 +161,7 @@ type memoEntry struct {
 	bytes      []byte
 	brk        []BrkSite
 	lines      linetable.Span
+	forms      []langform.Placed
 	next       int
 	cur        token.Token
 	scope      int
@@ -267,6 +269,7 @@ func (o *object) optimizeBlock(body blockBody, sub int) error {
 		bytes:      bytes.Clone(o.image.bytes()[start:]),
 		brk:        o.image.brkFrom(start),
 		lines:      o.image.linesSince(start),
+		forms:      o.image.forms.Since(start),
 		next:       c.mark(),
 		cur:        c.cur,
 		scope:      o.scopeColumn,
@@ -305,12 +308,14 @@ func (o *object) memoLabelsMatch(e *memoEntry) bool {
 
 // replayMemo puts a kept compile in place of compiling the block again. Its
 // line records are kept relative to the block's start, and are recorded
-// again at the offset it is replayed at.
+// again at the offset it is replayed at. Its forms keep their places, since a
+// block is replayed only at the offset it was compiled at.
 func (o *object) replayMemo(e *memoEntry) {
 	for _, l := range e.labels {
 		o.noteLabel(l.level, l.index, l.value)
 	}
 	o.image.replayLines(e.lines, o.image.offset())
+	o.image.forms.Replay(e.forms)
 	o.image.putAll(e.bytes)
 	for _, s := range e.brk {
 		o.image.addBrk(s)
@@ -338,7 +343,7 @@ func sameCompile(a, b *memoEntry) bool {
 		}
 	}
 	return bytes.Equal(a.bytes, b.bytes) && slices.Equal(a.brk, b.brk) && a.lines.Equal(b.lines) &&
-		a.next == b.next && a.cur == b.cur &&
+		slices.Equal(a.forms, b.forms) && a.next == b.next && a.cur == b.cur &&
 		a.scope == b.scope && a.line == b.line && a.math == b.math &&
 		a.debugFirst == b.debugFirst && a.debugDepth == b.debugDepth && a.hubMode == b.hubMode
 }

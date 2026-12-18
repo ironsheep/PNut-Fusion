@@ -1,0 +1,200 @@
+// Package langform records which forms of the language a compile emitted: the
+// instructions it assembled with the operands and effects they had, the
+// operators it folded, and so on. A coverage report reads it to say which
+// parts of the language a set of programs exercises. The record is the same for
+// both chips.
+//
+// A form is recorded where the compiler emits it, not where the source names
+// it, and a compiler writes much of an image more than once: the assembler
+// makes two passes, a flow-control block is compiled until its size settles,
+// and an expression is tried as a constant before it is compiled as code. So a
+// Record holds each form at a place in the image, and when the compiler sets
+// its write offset back, Truncate drops the forms there, which the compiler
+// records again if it emits them again. What is left when the compile ends is
+// what the image holds.
+//
+// The record errs one way only. A form it holds was emitted; a form that was
+// emitted may be missing from it, where a compiler could not be sure.
+//
+// A nil *Record records nothing, so a compiler that is not asked for the forms
+// pays only for the test of the pointer.
+package langform
+
+import (
+	"cmp"
+	"fmt"
+	"slices"
+)
+
+// Chip is the Propeller a form is of.
+type Chip uint8
+
+// Chips.
+const (
+	P1 Chip = 1
+	P2 Chip = 2
+)
+
+func (c Chip) String() string { return fmt.Sprintf("p%d", uint8(c)) }
+
+// Kind is the kind of language element a form is of.
+type Kind uint8
+
+// Kinds.
+const (
+	// Instruction is an assembly instruction.
+	Instruction Kind = iota
+	// Condition is the condition an assembly instruction has.
+	Condition
+	// Operator is an operator of an expression.
+	Operator
+	// Constant is a constant the language defines.
+	Constant
+	// Variable is a variable of a method, by the way the code reaches it.
+	Variable
+)
+
+var kindNames = [...]string{
+	Instruction: "instruction",
+	Condition:   "condition",
+	Operator:    "operator",
+	Constant:    "constant",
+	Variable:    "variable",
+}
+
+func (k Kind) String() string {
+	if int(k) < len(kindNames) {
+		return kindNames[k]
+	}
+	return fmt.Sprintf("kind(%d)", uint8(k))
+}
+
+// Key names one form of one language element.
+type Key struct {
+	Chip Chip
+	Kind Kind
+	// Name is the element's name, which holds no space.
+	Name string
+	// Form is the form of it, or "" for the use of the name alone.
+	Form string
+}
+
+// String is the key as one line of text: its fields, with a space between.
+func (k Key) String() string {
+	s := fmt.Sprintf("%s %s %s", k.Chip, k.Kind, k.Name)
+	if k.Form != "" {
+		s += " " + k.Form
+	}
+	return s
+}
+
+// Compare orders keys by chip, kind, name and form.
+func Compare(a, b Key) int {
+	return cmp.Or(cmp.Compare(a.Chip, b.Chip), cmp.Compare(a.Kind, b.Kind), cmp.Compare(a.Name, b.Name), cmp.Compare(a.Form, b.Form))
+}
+
+// Union is the keys of all the sets, each once, in order.
+func Union(sets ...[]Key) []Key {
+	all := slices.Concat(sets...)
+	slices.SortFunc(all, Compare)
+	return slices.Compact(all)
+}
+
+// Placed is a form at its place in an image.
+type Placed struct {
+	Key Key
+	// At is the offset of the last byte the element wrote, or, for one that
+	// wrote none, the offset the next byte goes to.
+	At int
+}
+
+// Record is the forms one object's compile emitted. Its zero value is empty and
+// ready to use.
+type Record struct {
+	// placed are the forms in the image, in the order of their places.
+	placed []Placed
+	// declared are the forms outside the image.
+	declared []Key
+}
+
+// Place records k at offset at. A place before that of the form recorded last
+// is taken as that form's place, so the form is dropped whenever that one is.
+func (r *Record) Place(k Key, at int) {
+	if r == nil {
+		return
+	}
+	if n := len(r.placed); n > 0 {
+		at = max(at, r.placed[n-1].At)
+	}
+	r.placed = append(r.placed, Placed{Key: k, At: at})
+}
+
+// Declare records k outside the image: a form of a declaration, which writes
+// no byte and which no change of the write offset takes back.
+func (r *Record) Declare(k Key) {
+	if r != nil {
+		r.declared = append(r.declared, k)
+	}
+}
+
+// Truncate drops the forms at and past offset at, which the compiler is about
+// to write from. A form that wrote no byte is at the offset it was recorded at,
+// so one recorded at at is dropped even when no byte is taken back.
+func (r *Record) Truncate(at int) {
+	if r == nil {
+		return
+	}
+	r.placed = r.placed[:r.from(at)]
+}
+
+// Since returns the forms at and past offset at, for Replay.
+func (r *Record) Since(at int) []Placed {
+	if r == nil {
+		return nil
+	}
+	return slices.Clone(r.placed[r.from(at):])
+}
+
+// Replay records forms Since returned again, at the places they had.
+func (r *Record) Replay(forms []Placed) {
+	for _, f := range forms {
+		r.Place(f.Key, f.At)
+	}
+}
+
+// from is the index of the first form at or past offset at.
+func (r *Record) from(at int) int {
+	n := len(r.placed)
+	for n > 0 && r.placed[n-1].At >= at {
+		n--
+	}
+	return n
+}
+
+// Keys returns the forms recorded, in the image and outside it, each once, in
+// order; nil for a nil Record.
+func (r *Record) Keys() []Key {
+	if r == nil {
+		return nil
+	}
+	keys := slices.Clone(r.declared)
+	for _, f := range r.placed {
+		keys = append(keys, f.Key)
+	}
+	return Union(keys)
+}
+
+// Within returns the forms in the image from offset start up to end, each once,
+// in order: those of a program that is only that part of the image.
+func (r *Record) Within(start, end int) []Key {
+	if r == nil {
+		return nil
+	}
+	var keys []Key
+	for _, f := range r.placed {
+		if start <= f.At && f.At < end {
+			keys = append(keys, f.Key)
+		}
+	}
+	return Union(keys)
+}

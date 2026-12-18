@@ -54,6 +54,8 @@ type spinConfig struct {
 	children func(*symbols.Table) int
 	// report is Object.Report.
 	report func(*token.Error) bool
+	// forms makes the object's image record forms.
+	forms bool
 }
 
 // compileSpinWith compiles f through its methods as compileSpin does.
@@ -63,6 +65,9 @@ func compileSpinWith(f *token.File, cfg spinConfig) *compiled {
 	o := &Object{Text: f, Symbols: syms, Image: NewImage(defaultLimit, lines), Files: cfg.files, Doc: 1, Options: cfg.opts, Report: cfg.report}
 	if cfg.keep != nil {
 		o.Used = NewKept(cfg.keep, "test")
+	}
+	if cfg.forms {
+		o.Image.RecordForms()
 	}
 	c := &compiled{f: f, lines: lines, o: o}
 	if err := o.Image.Reserve(4); err != nil {

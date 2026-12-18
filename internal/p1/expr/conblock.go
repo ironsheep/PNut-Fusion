@@ -1,6 +1,7 @@
 package expr
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -46,23 +47,35 @@ type Constant struct {
 //
 // The error is the first one the pass meets, with the bytes it blames.
 func Constants(f *token.File, syms *symbols.Table, pass Pass) ([]Constant, *token.Error) {
-	return ConstantsListed(f, syms, pass, nil, nil)
+	return ConstantsWith(f, syms, pass, ConOptions{})
 }
 
-// ConstantsListed is Constants for an object whose interface lists each
-// constant it defines: room is asked, before a constant is defined, whether
-// the list has room for the bytes the constant takes there, its name's length
-// and five more. When it says no, the pass fails with "PUB/CON list overflow"
-// (OpenSpin d1991aa Utilities.cpp:650-722), blaming the bytes the pass read
-// last. A nil room has room for every constant.
-//
-// With absent set, the second pass goes on past a name no table has, or a
-// constant a child lacks, which absent is told of: the constant whose
-// expression uses it is left with no value (Absences.NoValue), and so is each
-// name of an enumeration after an item with none. An item that fails is
-// reported to absent (Absences.Failed), and the pass goes on at the next one.
-func ConstantsListed(f *token.File, syms *symbols.Table, pass Pass, room func(n int) bool, absent Absences) ([]Constant, *token.Error) {
-	c := &conPass{r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass, room: room, absent: absent}
+// ConOptions are what a reading of the CON blocks is given besides the text.
+type ConOptions struct {
+	// Room, for an object whose interface lists each constant it defines, is
+	// asked, before a constant is defined, whether the list has room for the
+	// bytes the constant takes there, its name's length and five more. When it
+	// says no, the pass fails with "PUB/CON list overflow" (OpenSpin d1991aa
+	// Utilities.cpp:650-722), blaming the bytes the pass read last. A nil Room
+	// has room for every constant.
+	Room func(n int) bool
+	// Absent, when set, makes the second pass go on past a name no table has,
+	// or a constant a child lacks, which Absent is told of: the constant whose
+	// expression uses it is left with no value (Absences.NoValue), and so is
+	// each name of an enumeration after an item with none. An item that fails
+	// is reported to Absent (Absences.Failed), and the pass goes on at the next
+	// one.
+	Absent Absences
+	// Forms is Options.Forms for each expression of the pass.
+	Forms func(keys []langform.Key)
+}
+
+// ConstantsWith is Constants with the options o.
+func ConstantsWith(f *token.File, syms *symbols.Table, pass Pass, o ConOptions) ([]Constant, *token.Error) {
+	c := &conPass{
+		r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass,
+		room: o.Room, absent: o.Absent, forms: o.Forms,
+	}
 	if !c.blocks() {
 		return nil, c.r.fail()
 	}
@@ -81,6 +94,9 @@ type conPass struct {
 	// absent is told of what the second pass uses that is not there; nil when
 	// the pass ends at its first error.
 	absent Absences
+	// forms is told of the forms the constants' values are made of; nil when no
+	// one asks.
+	forms func(keys []langform.Key)
 
 	// The enumeration a block is in: the value its next name takes, and whether
 	// the value is known. It is not when an expression of the enumeration
@@ -321,7 +337,7 @@ func (c *conPass) item() bool {
 // options are the options of an expression of the pass: it must resolve on the
 // second pass, and goes on past what is not there when the pass is told of it.
 func (c *conPass) options(integer bool) Options {
-	return Options{MustResolve: c.second, Integer: integer, Absent: c.absent}
+	return Options{MustResolve: c.second, Integer: integer, Absent: c.absent, Forms: c.forms}
 }
 
 // noValue tells the pass's Absences that the constant name has no value. Before

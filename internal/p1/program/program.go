@@ -33,6 +33,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/objtree"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
@@ -124,6 +125,11 @@ type Config struct {
 	// An object served from the object cache has no line table, and the files
 	// of the objects below it are not among the documents of the compile.
 	Lines bool
+	// Forms records the forms of the language the compile emits (Result.Forms).
+	// It changes no byte of what the compile makes. Every object compiles, and
+	// is kept in the object cache, but none is served from it, as an entry
+	// holds no forms.
+	Forms bool
 	// Cache, when set, keeps each object the compile finishes below the top in
 	// the object cache, and serves an object from it, with the objects below
 	// it, where it finds the object unchanged (cache.go). A compile of DAT
@@ -227,6 +233,10 @@ type Object struct {
 	// offsets there, the programs of its children among them; nil unless the
 	// compile records line tables (Config.Lines).
 	Lines []linetable.Record
+	// Forms are the forms of the language the code of the object's program was
+	// made of, its children's among them, for a compile that records them
+	// (Config.Forms); nil otherwise.
+	Forms []langform.Key
 	// Activity is what the preprocessor decided about the lines of the
 	// object's own file, for a compile that records line tables; without them
 	// every line is taken as active.
@@ -284,6 +294,10 @@ type Result struct {
 	// Lines is the line table of Image, for a compile that records one
 	// (Config.Lines); nil otherwise.
 	Lines *Lines
+	// Forms are the forms of the language Image was made of, each once and in
+	// order, for a compile that records them (Config.Forms); nil otherwise. A
+	// compile of DAT blocks alone has those of the top object's DAT blocks.
+	Forms []langform.Key
 }
 
 // Lines is the line table of a program's image: the source line, or other
@@ -344,7 +358,7 @@ func (t *target) compile(res *Result) error {
 		// make is not the one written, and no image is made of it.
 		return errlist.ErrRecorded
 	}
-	res.Top, res.Distilled = obj, distilled
+	res.Top, res.Distilled, res.Forms = obj, distilled, obj.Forms
 	if cfg.DatOnly {
 		res.Image = compose.Dat(obj.File.Program)
 	} else {

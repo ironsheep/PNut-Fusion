@@ -245,6 +245,7 @@ func (o *object) compileStructSetup(typ spin2.ElementType, value uint32, modifie
 	for i := liveCount - 1; i >= 0; i-- {
 		o.emitRfvar(liveSize[i])
 	}
+	o.emittedVariable(variableHolder(typ), "structure")
 	return st, nil
 }
 

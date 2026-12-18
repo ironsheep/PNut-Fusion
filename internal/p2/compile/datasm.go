@@ -1,6 +1,9 @@
 package compile
 
 import (
+	"cmp"
+
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/isa"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -101,6 +104,43 @@ type asmLine struct {
 	// takes the room it takes whatever the operand is, but no check of an
 	// address or a distance is made.
 	unknown bool
+	// dForm, sForm and effect are how the source wrote the operands and the
+	// effect, for the record of forms: "" for one the instruction does not
+	// have, and for an operand with a form of its own.
+	dForm, sForm, effect string
+}
+
+// The ways an operand is written, as the record of forms names them.
+const (
+	operandRegister     = "register"
+	operandImmediate    = "#"
+	operandLong         = "##"
+	operandRelative     = "# relative"
+	operandLongRelative = "## relative"
+)
+
+// recordForms records the forms of the instruction just written: its name with
+// its effect, with each operand, and its condition. name and cond are as the
+// source wrote them, cond "" for none.
+func (a *asmLine) recordForms(name, cond string) {
+	img := &a.o.image
+	if img.forms == nil || a.d.resolve != resolveMust {
+		return
+	}
+	key := langform.Key{Chip: langform.P2, Kind: langform.Instruction, Name: name}
+	key.Form = "effect " + cmp.Or(a.effect, "none")
+	img.emitted(key)
+	if a.dForm != "" {
+		key.Form = "D " + a.dForm
+		img.emitted(key)
+	}
+	if a.sForm != "" {
+		key.Form = "S " + a.sForm
+		img.emitted(key)
+	}
+	if cond != "" {
+		img.emitted(langform.Key{Chip: langform.P2, Kind: langform.Condition, Name: cond})
+	}
 }
 
 // checksAddresses reports whether the instruction's addresses are checked: on
@@ -162,6 +202,7 @@ func (a *asmLine) pound() error { return a.cur().expect(spin2.TypePound, errtext
 
 // destination reads D as a register.
 func (a *asmLine) destination() error {
+	a.dForm = operandRegister
 	v, err := a.reg()
 	a.img = a.img.WithD(v)
 	return err
@@ -174,8 +215,10 @@ func (a *asmLine) destinationImmediate(imm isa.Image) error {
 	if !c.accept(spin2.TypePound) {
 		return a.destination()
 	}
+	a.dForm = operandImmediate
 	a.img = a.img.With(imm)
 	if c.accept(spin2.TypePound) {
+		a.dForm = operandLong
 		v, err := a.value()
 		if err != nil {
 			return err
@@ -193,6 +236,7 @@ func (a *asmLine) destinationImmediate(imm isa.Image) error {
 
 // source reads S as a register.
 func (a *asmLine) source() error {
+	a.sForm = operandRegister
 	v, err := a.reg()
 	a.img = a.img.WithS(v)
 	return err
@@ -205,8 +249,10 @@ func (a *asmLine) sourceImmediate() error {
 	if !c.accept(spin2.TypePound) {
 		return a.source()
 	}
+	a.sForm = operandImmediate
 	a.img = a.img.With(isa.ImmS)
 	if c.accept(spin2.TypePound) {
+		a.sForm = operandLong
 		v, err := a.value()
 		if err != nil {
 			return err
@@ -229,8 +275,12 @@ func (a *asmLine) sourceRelative() error {
 	if !c.accept(spin2.TypePound) {
 		return a.source()
 	}
+	a.sForm = operandRelative
 	a.img = a.img.With(isa.ImmS)
 	long := c.accept(spin2.TypePound)
+	if long {
+		a.sForm = operandLongRelative
+	}
 	v, err := a.valueAs(formBranch)
 	if err != nil {
 		return err
@@ -284,6 +334,7 @@ func (a *asmLine) finish() error {
 	if c.cur.Type != spin2.TypeAsmEffect {
 		return errtext.ExpectedEffectOrEnd
 	}
+	a.effect = c.cur.Name
 	img, err := a.img.ApplyEffects(uint32(c.cur.Value), a.effects)
 	a.img = img
 	return err
@@ -294,6 +345,7 @@ func (a *asmLine) wcz() {
 	c := a.cur()
 	if t := c.peekToken(); t.Type == spin2.TypeAsmEffect && t.Value == 0b11 {
 		c.get()
+		a.effect = t.Name
 		a.img = a.img.WithEffects(0b11)
 	}
 }
@@ -311,6 +363,7 @@ func (a *asmLine) logic() (uint32, error) {
 	if !isLogic {
 		return 0, errtext.ExpectedLogicEffect
 	}
+	a.effect = t.Name
 	a.img = a.img.WithEffects(uint32(t.Value) & 0b11)
 	return uint32(t.Value) >> 2, nil
 }
@@ -319,9 +372,9 @@ func (a *asmLine) logic() (uint32, error) {
 // after its condition if it has one, and writes it.
 func (o *object) assembleInstruction(d *datAssembler) error {
 	c := o.cur
-	cond := spin2.IfAlways
+	cond, condName := spin2.IfAlways, ""
 	if c.cur.Type == spin2.TypeAsmCond {
-		cond = spin2.Cond(c.cur.Value)
+		cond, condName = spin2.Cond(c.cur.Value), c.cur.Name
 		if _, err := o.getObj(); err != nil {
 			return err
 		}
@@ -330,6 +383,7 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 	if !ok {
 		return errtext.ExpectedAsmInstruction
 	}
+	name := c.cur.Name
 	a := &asmLine{o: o, d: d, img: isa.New(cond, info), effects: uint32(info.CZ), launch: info == symbols.AcCoginit.Info()}
 	if info.Operand == spin2.OperandDebug {
 		// DEBUG takes none, one or two longs, by the build and its condition.
@@ -347,7 +401,11 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 	if a.brk > 0 {
 		o.image.addBrk(BrkSite{Offset: o.image.offset(), Kind: BrkPasm, Index: a.brk})
 	}
-	return o.enterData(d, a.img.Long(), sizeLong, 1, false)
+	if err := o.enterData(d, a.img.Long(), sizeLong, 1, false); err != nil {
+		return err
+	}
+	a.recordForms(name, condName)
+	return nil
 }
 
 // operands reads the operands of an instruction of the operand class, and

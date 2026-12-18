@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 )
@@ -13,6 +14,9 @@ type Image struct {
 	limit int
 	// lines is the image's line table, or nil when no table is kept.
 	lines *linetable.Table
+	// forms are the forms of the language the stages emitted, or nil when none
+	// are recorded.
+	forms *langform.Record
 }
 
 // NewImage returns an empty image that may hold limit bytes, and enters the
@@ -22,6 +26,18 @@ type Image struct {
 func NewImage(limit int, lines *linetable.Table) *Image {
 	return &Image{limit: limit, lines: lines}
 }
+
+// RecordForms makes the stages record the forms of the language they emit
+// (Forms). It is called before the first of them.
+func (m *Image) RecordForms() { m.forms = &langform.Record{} }
+
+// Forms is the record of the forms the stages emitted, nil without
+// RecordForms.
+func (m *Image) Forms() *langform.Record { return m.forms }
+
+// emitted records form k, whose last byte is the one just written: a compile
+// that goes back over any of its last bytes did not emit it.
+func (m *Image) emitted(k langform.Key) { m.forms.Place(k, max(len(m.b)-1, 0)) }
 
 // Len is the number of bytes written, which is the offset of the next.
 func (m *Image) Len() int { return len(m.b) }
@@ -77,9 +93,12 @@ func (m *Image) setWord(at int, v uint16) {
 func (m *Image) set(at int, c byte) { m.b[at] = c }
 
 // rewind sets the image back to its first at bytes, which are written again
-// from there: the line table drops what it holds from at on.
+// from there: the line table drops what it holds from at on, and so does the
+// record of forms, also when at is the end of the image already, as a folded
+// constant wrote no byte and is about to be read again.
 func (m *Image) rewind(at int) {
 	m.b = m.b[:at]
+	m.forms.Truncate(at)
 	if m.lines != nil {
 		m.lines.Truncate(at)
 	}

@@ -19,6 +19,7 @@
 package expr
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/pfloat"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -81,6 +82,10 @@ type Options struct {
 	// unknown, as an undefined name of an expression that need not resolve is,
 	// when Absent says to; Result.Undefined says one was seen.
 	Absent Absences
+	// Forms, when set, is told of the forms of the language the value is made
+	// of, once the expression has resolved: not one that need not resolve, nor
+	// one with a term unknown. The slice is valid during the call.
+	Forms func(keys []langform.Key)
 }
 
 // Absences is what a compile that goes on past errors does with what an
@@ -175,6 +180,9 @@ type Resolver struct {
 	// error then stands at that operator: no element read after it replaces
 	// it or moves it.
 	tooComplex bool
+	// tellForms is Options.Forms, and forms what it is to be told.
+	tellForms func(keys []langform.Key)
+	forms     []langform.Key
 }
 
 // NewResolver returns a Resolver that reads f's tokens from cur and looks
@@ -208,6 +216,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	r.depth = 0
 	r.pending = r.pending[:0]
 	r.tooComplex = false
+	r.tellForms, r.forms = o.Forms, r.forms[:0]
 	r.err = o.Pending
 	if r.syms.List().Refused() {
 		// The listing the symbols print into is full, which OpenSpin notes in
@@ -229,6 +238,9 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 		return Result{}, false
 	}
 	r.at.start = start
+	if r.tellForms != nil && r.mustResolve && !r.undefined {
+		r.tellForms(r.forms)
+	}
 	return Result{Value: r.slot(r.depth - 1), Float: r.mode == float, Undefined: r.undefined, Gone: r.gone, Start: r.at.start, End: r.at.end}, true
 }
 
@@ -791,7 +803,9 @@ func (r *Resolver) perform() bool {
 		v   int32
 		err errtext.Error
 	)
+	form := "folded integer"
 	if r.mode == float {
+		form = "folded float"
 		var bits uint32
 		bits, err = foldFloat(op, uint32(a), uint32(b))
 		v = int32(bits)
@@ -803,5 +817,8 @@ func (r *Resolver) perform() bool {
 		return false
 	}
 	r.setSlot(r.depth-1, v)
+	if r.tellForms != nil {
+		r.forms = append(r.forms, langform.Key{Chip: langform.P1, Kind: langform.Operator, Name: op.String(), Form: form})
+	}
 	return true
 }

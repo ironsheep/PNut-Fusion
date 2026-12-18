@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"slices"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
@@ -37,21 +38,31 @@ type BrkSite struct {
 // bytes written over by the next write.
 //
 // The image also lists its break sites, and, when the compile records them,
-// the source lines its bytes came from. Setting the offset back drops the
-// sites and the lines' bytes at and past it, which are written again.
+// the source lines its bytes came from and the forms of the language it
+// emitted. Setting the offset back drops the sites, the lines' bytes and the
+// forms at and past it, which are written again.
 type objImage struct {
 	buf   []byte
 	off   int
 	sites []BrkSite
 	// lines is the image's line table, nil when the compile records none.
 	lines *linetable.Table
+	// forms are the forms the compile emitted, nil when it records none.
+	forms *langform.Record
 }
 
 // offset is where the next byte is written, which is the image's length.
 func (m *objImage) offset() int { return m.off }
 
-// setOffset moves the write offset.
+// emitted records form k, whose last byte is the one just written: a compile
+// that goes back over any of its last bytes did not emit it.
+func (m *objImage) emitted(k langform.Key) { m.forms.Place(k, max(m.off-1, 0)) }
+
+// setOffset moves the write offset. Every form at n or past it is dropped, also
+// when n is the offset already: a folded constant wrote no byte, and the
+// compile is about to read it again.
 func (m *objImage) setOffset(n int) {
+	m.forms.Truncate(n)
 	m.grow(n)
 	if n < m.off {
 		m.sites = slices.DeleteFunc(m.sites, func(s BrkSite) bool { return s.Offset >= n })

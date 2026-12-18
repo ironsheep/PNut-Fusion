@@ -5,10 +5,12 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -18,6 +20,45 @@ import (
 
 // corpus is the P1 corpus.
 const corpus = "../../../testdata/p1"
+
+// missingNames is Absences for a source whose names may be missing and whose
+// items do not fail.
+type missingNames struct{}
+
+func (missingNames) Name(string, *token.Error) bool               { return true }
+func (missingNames) Member(int, string, *token.Error) bool        { return true }
+func (missingNames) NoValue(string)                               {}
+func (missingNames) Failed(*token.Error, int, int, []string) bool { return false }
+func (missingNames) Failure(int) (end int, failed bool)           { return 0, false }
+func (missingNames) Gone(string) bool                             { return false }
+
+// The forms told of are those of the values the second pass defines: the first
+// pass, which need not resolve, tells none, nor does an expression with a name
+// that is missing.
+func TestFormsOfConstants(t *testing.T) {
+	f := lexSrc("CON\n  a = 1 + 2\n  b = 2 * 3 + nosuch\n  c = 1.5 - 0.5\n")
+	syms := symbols.NewTable()
+	for _, tc := range []struct {
+		pass Pass
+		want []string
+	}{
+		{FirstPass, nil},
+		{SecondPass, []string{"p1 operator add folded integer", "p1 operator sub folded float"}},
+	} {
+		var got []string
+		_, err := ConstantsWith(f, syms, tc.pass, ConOptions{Absent: missingNames{}, Forms: func(keys []langform.Key) {
+			for _, k := range keys {
+				got = append(got, k.String())
+			}
+		}})
+		if err != nil {
+			t.Fatal(err.Msg)
+		}
+		if !slices.Equal(got, tc.want) {
+			t.Errorf("pass %v: got %q, want %q", tc.pass, got, tc.want)
+		}
+	}
+}
 
 // lexCase preprocesses and lexes a case's top.spin as a default compile does.
 func lexCase(t *testing.T, area, name string) *token.File {

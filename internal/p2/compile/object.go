@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
@@ -199,13 +200,15 @@ type export struct {
 }
 
 // blockKind is the kind of block whose lines are being compiled, as far as
-// the expression rules tell blocks apart.
+// the expression rules and the record of forms tell blocks apart: CON, OBJ and
+// VAR blocks write nothing in the image.
 type blockKind uint8
 
 const (
 	inOtherBlock blockKind = iota
 	inConBlock
 	inObjBlock
+	inVarBlock
 )
 
 // newObject starts the compile of the object whose tokens are toks.
@@ -223,6 +226,9 @@ func newObject(s *Session, toks []token.Token) (*object, error) {
 	o.cur = c
 	if s.opts.Lines {
 		o.image.lines = &linetable.Table{}
+	}
+	if s.opts.Forms {
+		o.image.forms = &langform.Record{}
 	}
 	return o, nil
 }

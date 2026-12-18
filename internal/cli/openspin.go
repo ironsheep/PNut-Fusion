@@ -186,6 +186,7 @@ func buildOpenSpin(cfg openspinargs.Config, defines preproc.Defs, env Env, workD
 		DatOnly:      cfg.DatOnly,
 		Doc:          cfg.Doc,
 		Lines:        env.InspectP1 != nil,
+		Forms:        env.Forms,
 
 		// OpenSpin loads an object with children again after them.
 		ReloadParents: true,

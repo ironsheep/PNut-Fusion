@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -37,10 +38,19 @@ func (p *methodPass) level(prec int) *token.Error {
 		if err := p.level(prec - 1); err != nil {
 			return err
 		}
-		if err := p.put(byte(tok.Op) | 0xE0); err != nil {
+		if err := p.operator(tok.Op); err != nil {
 			return err
 		}
 	}
+}
+
+// operator writes the math bytecode of op, whose operands are on the stack.
+func (p *methodPass) operator(op symbols.Operator) *token.Error {
+	if err := p.put(byte(op) | 0xE0); err != nil {
+		return err
+	}
+	p.o.Image.emitted(langform.Key{Chip: langform.P1, Kind: langform.Operator, Name: op.String(), Form: "run time"})
+	return nil
 }
 
 // operand compiles a term, a unary operator with its operand, @@ with its
@@ -69,7 +79,7 @@ func (p *methodPass) operand() *token.Error {
 		if err := p.level(int(tok.Value) - 1); err != nil {
 			return err
 		}
-		return p.put(byte(tok.Op) | 0xE0)
+		return p.operator(tok.Op)
 	case symbols.Left:
 		if err := p.expression(); err != nil {
 			return err

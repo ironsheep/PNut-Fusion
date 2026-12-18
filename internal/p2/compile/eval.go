@@ -2,7 +2,10 @@ package compile
 
 import (
 	"errors"
+	"slices"
+	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/fold"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/pfloat"
@@ -77,6 +80,34 @@ type evaluator struct {
 	math       mathMode
 	stack      []uint32
 	unresolved bool
+	// forms are the forms the value is made of so far. They are the object's
+	// only once the expression ends with a value (commitForms).
+	forms []langform.Key
+}
+
+// noteForm adds a form to those the value is made of, in a compile that records
+// forms.
+func (e *evaluator) noteForm(kind langform.Kind, name, form string) {
+	if e.o.image.forms != nil {
+		e.forms = append(e.forms, langform.Key{Chip: langform.P2, Kind: kind, Name: name, Form: form})
+	}
+}
+
+// commitForms records the forms the finished value is made of: in the image,
+// where what the value is for is written next, or, for a declaration, outside
+// it. A name not yet defined leaves no value, and the pass that defines it
+// evaluates the expression again.
+func (e *evaluator) commitForms() {
+	if e.resolve != resolveMust || e.unresolved {
+		return
+	}
+	for _, k := range e.forms {
+		if e.o.block == inOtherBlock {
+			e.o.image.forms.Place(k, e.o.image.offset())
+		} else {
+			e.o.image.forms.Declare(k)
+		}
+	}
 }
 
 // getValue evaluates the constant expression at the cursor, in a CON, DAT
@@ -103,6 +134,7 @@ func (o *object) evaluate(mode exprMode, resolve resolveMode, integer bool) (val
 	if err != nil {
 		return value{}, o.cur.at(err)
 	}
+	e.commitForms()
 	return value{v: e.pop(), resolved: !e.unresolved, float: e.math == mathFloat}, nil
 }
 
@@ -126,6 +158,7 @@ func (o *object) trySpin2() (uint32, bool, error) {
 		o.cur.reset(m)
 		return 0, false, nil
 	}
+	e.commitForms()
 	return e.pop(), true, nil
 }
 
@@ -142,10 +175,16 @@ func (e *evaluator) pop() uint32 {
 func (e *evaluator) fold(op spin2.Op, a, b uint32) error {
 	var r uint32
 	if !e.unresolved {
+		float := e.mode != exprSpin2 && e.math == mathFloat
 		var err error
-		if r, err = fold.Fold(op, a, b, e.mode != exprSpin2 && e.math == mathFloat); err != nil {
+		if r, err = fold.Fold(op, a, b, float); err != nil {
 			return err
 		}
+		form := "folded integer"
+		if float {
+			form = "folded float"
+		}
+		e.noteForm(langform.Operator, strings.TrimPrefix(op.String(), "op_"), form)
 	}
 	e.push(r)
 	return nil
@@ -202,14 +241,17 @@ func (e *evaluator) exp(prec uint8) error {
 }
 
 // ternary evaluates the true and false values of a ? : whose decision is
-// on the stack. Any non-zero decision is true, -0.0 included.
+// on the stack. Any non-zero decision is true, -0.0 included. The forms of the
+// value not chosen are dropped, as nothing the compile emits holds them.
 func (e *evaluator) ternary() error {
+	yesForms := len(e.forms)
 	if err := e.exp(symbols.LowestPrecedence); err != nil {
 		return err
 	}
 	if err := e.o.cur.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
 		return err
 	}
+	noForms := len(e.forms)
 	if err := e.exp(symbols.LowestPrecedence); err != nil {
 		return err
 	}
@@ -219,8 +261,10 @@ func (e *evaluator) ternary() error {
 	case e.unresolved:
 	case decision != 0:
 		r = yes
+		e.forms = e.forms[:noForms]
 	default:
 		r = no
+		e.forms = slices.Delete(e.forms, yesForms, noForms)
 	}
 	e.push(r)
 	return nil
@@ -243,6 +287,9 @@ func (e *evaluator) term() error {
 		return err
 	}
 	if found {
+		if name, ok := e.o.cur.builtinConstant(); ok {
+			e.noteForm(langform.Constant, name, "")
+		}
 		if e.o.unknownMember {
 			// A member of a child that is not there: its value is not known.
 			e.unresolved, v = true, 0

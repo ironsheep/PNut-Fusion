@@ -38,7 +38,7 @@ func (v Vars) offset(size, at int32) int32 {
 // PropellerCompiler.cpp:1053-1183). A variable's value is that offset; the
 // method compiler adds the sizes of the larger parts before it.
 func (o *Object) DeclareVars() *token.Error {
-	r := o.newReader()
+	r := o.newDeclReader()
 	o.Vars = Vars{}
 	o.Names.Vars = nil
 	for {
