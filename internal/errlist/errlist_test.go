@@ -230,6 +230,19 @@ func TestAnErrorWithNoPlaceEndsTheCompile(t *testing.T) {
 	}
 }
 
+// The text of a list is its errors, one to a line, then the error the compile
+// ended at.
+func TestAListTextEndsWithTheEndError(t *testing.T) {
+	cache := errors.New("cache folder unreadable")
+	c := errlist.New(&errlist.Policy{})
+	_ = c.Add(at("f", 1, "one"))
+	_ = c.Add(cache)
+	l := list(t, c.Err(cache))
+	if got, want := l.Error(), "one\ncache folder unreadable"; got != want {
+		t.Errorf("list text %q, want %q", got, want)
+	}
+}
+
 // Stop records an error past which nothing can be found, and ends the compile
 // whatever room the limit leaves; at the limit it is the error past it.
 func TestStopEndsTheCompileAtABarrier(t *testing.T) {

@@ -70,6 +70,43 @@ func TestLexAllGoesOnPastAnElementInError(t *testing.T) {
 	}
 }
 
+// A character outside the basic plane that nothing reads is one element in
+// error of two units, and the text after it is read as it is.
+func TestLexAllTakesASurrogatePairAsOneElement(t *testing.T) {
+	toks, errs := lexAll("PUB main()", "  x := \U0001F600 + 1")
+	if errs == nil || len(errs.List) != 1 || errs.List[0].Msg != "Unrecognized character" {
+		t.Fatalf("errors %v, want one unrecognized character", errs)
+	}
+	for _, tk := range toks {
+		if tk.Broken && tk.Len != 2 {
+			t.Errorf("broken term of %d units, want 2", tk.Len)
+		}
+	}
+	if tail := toks[len(toks)-4:]; tail[0].Type != spin2.TypeOp || tail[1].Value != 1 {
+		t.Errorf("tokens after the element %+v", tail)
+	}
+}
+
+// The text of the errors of a document is the first one's.
+func TestLexicalErrorsTextIsTheFirstErrors(t *testing.T) {
+	_, errs := lexAll("PUB main()", "  x := %%5 + `", "  x := 99999999999")
+	if errs == nil || len(errs.List) < 2 {
+		t.Fatalf("errors %v, want several", errs)
+	}
+	if got, want := errs.Error(), errs.List[0].Msg; got != want {
+		t.Errorf("text %q, want %q", got, want)
+	}
+}
+
+// A "}" in the text of a backtick string that nothing opened is an error that
+// the lexing goes on past.
+func TestLexAllGoesOnPastAStrayBraceInATickString(t *testing.T) {
+	_, errs := lexAll("PUB main()", "  debug(`a } b`)")
+	if errs == nil || len(errs.List) != 1 || errs.List[0].Msg != `"}" must be preceeded by "{" to form a comment` {
+		t.Errorf("errors %v, want one stray brace", errs)
+	}
+}
+
 // The errors of several lines are all kept, in the order of the text, and Lex
 // stops at the first of them.
 func TestLexAllKeepsEveryErrorInSourceOrder(t *testing.T) {

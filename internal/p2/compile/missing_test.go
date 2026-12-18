@@ -2,7 +2,6 @@ package compile_test
 
 import (
 	"errors"
-	"fmt"
 	"slices"
 	"testing"
 
@@ -14,21 +13,7 @@ import (
 // and returns the errors as file, line and text, in the order they were found.
 func listed(t *testing.T, fs files) []string {
 	t.Helper()
-	b := compileTree(t, fs, "top.spin2", func(o *compile.Options) { o.Errors = &errlist.Policy{} })
-	l, ok := errors.AsType[*errlist.List](b.err)
-	if !ok {
-		t.Fatalf("error %v, want a list of errors", b.err)
-	}
-	out := make([]string, len(l.Errs))
-	for i, e := range l.Errs {
-		ce, ok := errors.AsType[*compile.Error](e)
-		if !ok {
-			t.Fatalf("error %v is not a compile error", e)
-		}
-		doc, _ := b.reg.ByID(ce.Pos.File)
-		out[i] = fmt.Sprintf("%s:%d:%s", doc.Base, ce.Pos.Line, ce.Msg)
-	}
-	return out
+	return listedMax(t, fs, 0)
 }
 
 // expectErrors fails the test unless got is want.

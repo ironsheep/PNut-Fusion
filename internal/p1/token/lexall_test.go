@@ -82,6 +82,66 @@ func TestLexAllGoesOnPastAnElementInError(t *testing.T) {
 	}
 }
 
+// An element in error ends where its characters do: a number that is out of
+// range takes its fraction and exponent, and a binary number that is not one
+// takes the word it starts, or no more than its prefix when a character that is
+// not part of a word follows.
+func TestLexAllElementInErrorTakesItsOwnCharacters(t *testing.T) {
+	for _, c := range []struct {
+		name, src string
+		msg       errtext.Error
+	}{
+		{"float with a fraction and a signed exponent", "1.5e+999", errtext.FloatOutOfRange},
+		{"binary with a word after it", "%2zz", errtext.BadBinary},
+		{"double-binary with a word after it", "%%9ab", errtext.BadDoubleBinary},
+		{"binary with a separator after it", "% ", errtext.BadBinary},
+	} {
+		f := lexAll("t := " + c.src + " + 1\n")
+		if len(f.Errs) != 1 || f.Errs[0].Msg != c.msg {
+			t.Errorf("%s: errors %v, want the one %q", c.name, f.Errs, c.msg)
+			continue
+		}
+		cur, seen := f.Cursor(), false
+		for {
+			tok, err := cur.Next()
+			if tok.EOF {
+				break
+			}
+			if err == nil {
+				continue
+			}
+			seen = true
+			// What follows the element is a "+", a 1 and the end of the line.
+			plus, _ := cur.Next()
+			one, _ := cur.Next()
+			if plus.Name != "+" || one.Value != 1 {
+				t.Errorf("%s: after the element %+v %+v", c.name, plus, one)
+			}
+		}
+		if !seen {
+			t.Errorf("%s: the cursor met no error", c.name)
+		}
+	}
+}
+
+// A list item on a last line that has no end of line ends at the end of the
+// file, and is balanced only when its brackets are closed.
+func TestItemEndOfALastLineWithNoEndOfLine(t *testing.T) {
+	for _, c := range []struct {
+		src      string
+		balanced bool
+	}{
+		{"a = 1", true},
+		{"a = (1", false},
+	} {
+		f := lexAll(c.src)
+		last := len(f.Tokens) - 1
+		if end, balanced := f.ItemEnd(0); end != last || balanced != c.balanced {
+			t.Errorf("%q: item ends at %d, balanced %t; want %d, %t", c.src, end, balanced, last, c.balanced)
+		}
+	}
+}
+
 // Every error is kept, in the order of the text.
 func TestLexAllKeepsEveryErrorInSourceOrder(t *testing.T) {
 	f := lexAll("PUB main | t\n  t := %%5\n  t := 2\n  t := 99999999999 + `\n  t := 3\n")
