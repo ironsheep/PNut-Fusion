@@ -39,7 +39,12 @@
 //	-list-stale            write the reviewed entries whose block is no longer
 //	                       unexecuted
 //	-merge-reviewed FILE   merge a classified entries file into the review
-//	-report DIR            write the HTML report for -version under DIR
+//	-report DIR            write the HTML report for -version under DIR, its
+//	                       summary first: the languages' names and forms that
+//	                       are covered, and the compiler's own code. A block
+//	                       with no review is reported and stops nothing
+//	-language-report DIR   write the languages' pages alone, of a run of the
+//	                       suites that measured no code (make language-coverage)
 //	-summary               print the release-gate summary line
 //	-generate-review FILE  with -gcov, write the review of OpenSpin's lines
 //	                       from the region review TSVs given as arguments
@@ -67,6 +72,11 @@ type options struct {
 	listStale      bool
 	mergeReviewed  string
 	report         string
+	language       string // the language record the suites wrote
+	notes          string // the elements no reference compiler can judge
+	openspin       string // the folder of the make p1-refcover report
+	languageReport string
+	historyDir     string // the folder of the releases' reports
 	version        string
 	summary        bool
 	generateReview string   // the review file -generate-review writes
@@ -84,7 +94,12 @@ func parseFlags(args []string, errw io.Writer) (options, error) {
 	fs.StringVar(&o.in.stamp, "stamp", "dist/coverage/run.stamp", "record of the command make coverage ran")
 	fs.StringVar(&o.in.gcov, "gcov", "", "judge the make p1-refcover report in `dir` instead of the Go profile")
 	fs.StringVar(&o.in.reviewed, "reviewed", "coverage/reviewed.json", "the review of unexecuted blocks")
-	fs.StringVar(&o.stats, "stats", "dist/coverage/stats.txt", "record of a clean check: written by the check, read by the report and the summary (with -gcov, default <dir>/stats.txt)")
+	fs.StringVar(&o.stats, "stats", "dist/coverage/stats.txt", "record of the run's figures: written by a clean check and by the report, read by the summary (with -gcov, default <dir>/stats.txt)")
+	fs.StringVar(&o.language, "language", "dist/coverage/language.tsv", "the language record the regression suites wrote")
+	fs.StringVar(&o.notes, "language-notes", "coverage/language-notes.json", "the names and forms no reference compiler can judge, each with the reason")
+	fs.StringVar(&o.openspin, "openspin", "dist/p1-refcover", "the make p1-refcover report in `dir`, for the report's OpenSpin figure")
+	fs.StringVar(&o.languageReport, "language-report", "", "write the pages of the language record alone under `dir`, and print their summary")
+	fs.StringVar(&o.historyDir, "history", "docs/coverage", "with -language-report, the releases' reports in `dir`, for the last release's record")
 	fs.BoolVar(&o.emitUnlisted, "emit-unlisted", false, "write the unreviewed blocks as entries to classify, and exit 0")
 	fs.BoolVar(&o.listStale, "list-stale", false, "write the reviewed entries whose block no longer goes unexecuted, and exit 0")
 	fs.StringVar(&o.mergeReviewed, "merge-reviewed", "", "merge the classified entries in `file` into the review")
@@ -120,12 +135,12 @@ func run(args []string, out, errw io.Writer) int {
 		return exitNotEvaluable
 	}
 	// Paths are relative to the root unless absolute.
-	for _, p := range []*string{&o.in.profile, &o.in.funcFile, &o.in.stamp, &o.in.reviewed, &o.stats} {
+	for _, p := range []*string{&o.in.profile, &o.in.funcFile, &o.in.stamp, &o.in.reviewed, &o.stats, &o.language, &o.notes, &o.openspin, &o.historyDir} {
 		if !filepath.IsAbs(*p) {
 			*p = filepath.Join(o.in.root, *p)
 		}
 	}
-	for _, p := range []*string{&o.report, &o.generateReview, &o.in.gcov, &o.corpus} {
+	for _, p := range []*string{&o.report, &o.languageReport, &o.generateReview, &o.in.gcov, &o.corpus} {
 		if *p != "" && !filepath.IsAbs(*p) {
 			*p = filepath.Join(o.in.root, *p)
 		}
@@ -135,8 +150,8 @@ func run(args []string, out, errw io.Writer) int {
 			o.tsvs[i] = filepath.Join(o.in.root, t)
 		}
 	}
-	if o.in.gcov != "" && (o.report != "" || o.summary) {
-		return fail(errw, notEvaluable("-report and -summary are for the Go profile; a -gcov report has neither"))
+	if o.in.gcov != "" && (o.report != "" || o.languageReport != "" || o.summary) {
+		return fail(errw, notEvaluable("-report, -language-report and -summary are not for a -gcov report"))
 	}
 	var code int
 	switch {
@@ -148,6 +163,8 @@ func run(args []string, out, errw io.Writer) int {
 		code = runSummary(o, out, errw)
 	case o.report != "":
 		code = runReport(o, out, errw)
+	case o.languageReport != "":
+		code = runLanguage(o, out, errw)
 	default:
 		code = runCheck(o, out, errw)
 	}

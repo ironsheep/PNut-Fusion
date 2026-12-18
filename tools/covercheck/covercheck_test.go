@@ -36,6 +36,10 @@ func newFixture(t *testing.T) *fixture {
 	f.write("dist/coverage/func.txt", fixtureFunc)
 	f.write("dist/coverage/run.stamp", fixtureStamp)
 	f.write("coverage/reviewed.json", goodReview)
+	f.write("dist/coverage/language.tsv", languageRecord)
+	f.write("coverage/language-notes.json", `{"notes":[]}`)
+	f.write("dist/p1-refcover/run.stamp", gcovStamp)
+	f.write("dist/p1-refcover/lines.tsv", gcovLines)
 	return f
 }
 
@@ -157,7 +161,7 @@ func TestCleanCheckRecordsCoverageAndCounts(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("exit %d: %s", code, errw)
 	}
-	if want := "coverage: 66.7\nneeds-test: 1\ndefensive: 0\nhost-failure: 0\n"; f.read("dist/coverage/stats.txt") != want {
+	if want := "coverage: 66.7\nneeds-test: 1\ndefensive: 0\nhost-failure: 0\nnot-classified: 0\n"; f.read("dist/coverage/stats.txt") != want {
 		t.Errorf("stats = %q, want %q", f.read("dist/coverage/stats.txt"), want)
 	}
 	if !strings.Contains(out, "66.7%") || !strings.Contains(out, "1 needs-test") {
@@ -282,9 +286,6 @@ func TestMethodAndFunctionNames(t *testing.T) {
 
 func TestReportKeepsHistoryBesideThePreviousRelease(t *testing.T) {
 	f := newFixture(t)
-	if code, _, errw := f.run(); code != 0 {
-		t.Fatalf("check: exit %d: %s", code, errw)
-	}
 	// An earlier release, whose detail must not survive in the tree.
 	f.write("docs/coverage/history.json", `{"releases":[{"version":"0.0.9","coverage":"60.0","needsTest":9}]}`)
 	f.write("docs/coverage/0.0.9/gaps.html", "old")
@@ -317,22 +318,64 @@ func TestReportKeepsHistoryBesideThePreviousRelease(t *testing.T) {
 	}
 }
 
-func TestReportRefusesWhatTheCheckRefuses(t *testing.T) {
+// A block with no review is a line of the report and of the record, and stops
+// nothing.
+func TestReportShowsWhatIsNotClassified(t *testing.T) {
 	f := newFixture(t)
-	if code, _, errw := f.run(); code != 0 {
-		t.Fatalf("check: exit %d: %s", code, errw)
-	}
-	if code, _, _ := f.run("-report", "docs/coverage", "-version", "dev-dirty"); code != 2 {
-		t.Errorf("a version that is not x.y.z: exit %d, want 2", code)
-	}
 	f.write("coverage/reviewed.json", `{"entries":[]}`)
-	if code, _, _ := f.run("-report", "docs/coverage", "-version", "0.1.0"); code != 1 {
-		t.Errorf("an unreviewed block: exit %d, want 1", code)
+	f.write("dist/coverage/stats.txt", "coverage: 99.9\n") // another run's
+	if code, _, errw := f.run("-report", "docs/coverage", "-version", "0.1.0"); code != 0 {
+		t.Fatalf("exit %d: %s", code, errw)
 	}
-	f.write("coverage/reviewed.json", goodReview)
-	f.write("dist/coverage/stats.txt", "coverage: 99.9\nneeds-test: 1\ndefensive: 0\nhost-failure: 0\n")
-	if code, _, errw := f.run("-report", "docs/coverage", "-version", "0.1.0"); code != 2 || !strings.Contains(errw, "not this run's record") {
-		t.Errorf("a record of another run: exit %d: %s", code, errw)
+	if gaps := f.read("docs/coverage/0.1.0/gaps.html"); !strings.Contains(gaps, "<td>not classified</td>") {
+		t.Errorf("gaps.html does not show the block as not classified:\n%s", gaps)
+	}
+	want := "coverage: 66.7\nneeds-test: 0\ndefensive: 0\nhost-failure: 0\nnot-classified: 1\nnames: 3 of "
+	if got := f.read("dist/coverage/stats.txt"); !strings.HasPrefix(got, want) {
+		t.Errorf("stats = %q, want %q and the total", got, want)
+	}
+}
+
+// A run that cannot be judged leaves the report as it was.
+func TestReportRefusesWhatCannotBeJudged(t *testing.T) {
+	remove := func(name string) func(*fixture) {
+		return func(f *fixture) {
+			if err := os.Remove(filepath.Join(f.root, name)); err != nil {
+				f.t.Fatal(err)
+			}
+		}
+	}
+	write := func(name, text string) func(*fixture) { return func(f *fixture) { f.write(name, text) } }
+	const notes = "coverage/language-notes.json"
+	for _, tt := range []struct {
+		name    string
+		version string
+		spoil   func(*fixture)
+		want    int
+		stderr  string
+	}{
+		{"a version that is not x.y.z", "dev-dirty", func(*fixture) {}, 2, "not a release version"},
+		{"no language record", "0.1.0", remove("dist/coverage/language.tsv"), 2, "no language record"},
+		{"an empty language record", "0.1.0", write("dist/coverage/language.tsv", strings.SplitAfter(languageRecord, "\n")[0]), 2, "holds nothing"},
+		{"a name the language does not have", "0.1.0", write("dist/coverage/language.tsv", languageRecord+"p2 instruction GONE\t1\tSPIN/a\tgolden\n"), 2, "not this tree's record"},
+		{"no notes", "0.1.0", remove(notes), 2, "no language notes"},
+		{"a note with no reason", "0.1.0", write(notes, `{"notes":[{"chip":"p2","kind":"instruction","name":"SUB","reason":""}]}`), 3, "SUB"},
+		{"a note of no element", "0.1.0", write(notes, `{"notes":[{"chip":"p3","kind":"instruction","name":"SUB","reason":"a real reason"}]}`), 2, "is no key"},
+		{"two notes of one element", "0.1.0", write(notes, `{"notes":[{"chip":"p2","kind":"instruction","name":"SUB","reason":"a real reason"},{"chip":"p2","kind":"instruction","name":"SUB","reason":"a real reason"}]}`), 2, "two notes"},
+		{"no OpenSpin report", "0.1.0", remove("dist/p1-refcover/lines.tsv"), 2, "p1-refcover"},
+		{"the last release's record is lost", "0.1.0", write("docs/coverage/history.json", `{"releases":[{"version":"0.0.9","coverage":"60.0","needsTest":9,"p1Names":"1/2"}]}`), 2, "language record of 0.0.9"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			f := newFixture(t)
+			tt.spoil(f)
+			code, _, errw := f.run("-report", "docs/coverage", "-version", tt.version)
+			if code != tt.want || !strings.Contains(errw, tt.stderr) {
+				t.Errorf("exit %d, want %d with %q: %s", code, tt.want, tt.stderr, errw)
+			}
+			if _, err := os.Stat(filepath.Join(f.root, "docs/coverage/index.html")); err == nil {
+				t.Error("a report was written")
+			}
+		})
 	}
 }
 

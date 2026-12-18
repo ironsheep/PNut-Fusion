@@ -74,12 +74,14 @@ To change the review, `go run ./tools/covercheck -emit-unlisted` writes the unre
 
 One row for each release, newest first. A row is written from the `make coverage` and `make coverage-check` run on the tree that is tagged, and `make release-gate` refuses to pass until the row matches that run.
 
-| Release | Coverage | needs-test | defensive | host-failure | Detail |
-| --- | --- | --- | --- | --- | --- |
-| 0.4.0 | 95.4% (was 95.0%) | 352 (was 339) | 158 | 25 | [gap report](docs/coverage/0.4.0/gaps.html) |
-| 0.3.0 | 95.0% (was 94.9%) | 339 (was 329) | 158 | 25 | [at the v0.3.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.3.0/docs/coverage/0.3.0) |
-| 0.2.0 | 94.9% (was 92.6%) | 329 (was 330) | 106 | 24 | [at the v0.2.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.2.0/docs/coverage/0.2.0) |
-| 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | [at the v0.1.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.1.0/docs/coverage/0.1.0) |
+| Release | Coverage | needs-test | defensive | host-failure | Names | Forms | Detail |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.4.0 | 95.4% (was 95.0%) | 352 (was 339) | 158 | 25 | – | – | [gap report](docs/coverage/0.4.0/gaps.html) |
+| 0.3.0 | 95.0% (was 94.9%) | 339 (was 329) | 158 | 25 | – | – | [at the v0.3.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.3.0/docs/coverage/0.3.0) |
+| 0.2.0 | 94.9% (was 92.6%) | 329 (was 330) | 106 | 24 | – | – | [at the v0.2.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.2.0/docs/coverage/0.2.0) |
+| 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | – | – | [at the v0.1.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.1.0/docs/coverage/0.1.0) |
+
+`Names` and `Forms` count the elements of both chips' languages that a regression case proves. They are recorded from 0.4.1 on, so the earlier releases show a dash.
 
 The tree keeps the detail of the current release only; an older release's detail is at its tag.
 

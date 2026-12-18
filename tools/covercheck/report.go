@@ -13,6 +13,7 @@ import (
 	"sort"
 	"strconv"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/regress"
 )
 
@@ -22,11 +23,18 @@ const tagURL = "https://github.com/ironsheep/PNut-Fusion/tree/v%s/docs/coverage/
 
 var versionPattern = regexp.MustCompile(`^(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.-]+)?$`)
 
-// release is one row of the history.
+// release is one row of the history. The releases before 0.4.1 recorded the
+// first three figures only.
 type release struct {
-	Version   string `json:"version"`
-	Coverage  string `json:"coverage"`
-	NeedsTest int    `json:"needsTest"`
+	Version    string `json:"version"`
+	Coverage   string `json:"coverage"`
+	NeedsTest  int    `json:"needsTest"`
+	Statements count  `json:"statements,omitzero"`
+	OpenSpin   count  `json:"openspin,omitzero"` // the lines the P1 corpus executes
+	P1Names    count  `json:"p1Names,omitzero"`
+	P1Forms    count  `json:"p1Forms,omitzero"`
+	P2Names    count  `json:"p2Names,omitzero"`
+	P2Forms    count  `json:"p2Forms,omitzero"`
 }
 
 type history struct {
@@ -88,6 +96,17 @@ func (h *history) record(r release) {
 	sort.SliceStable(h.Releases, func(i, j int) bool { return versionLess(h.Releases[i].Version, h.Releases[j].Version) })
 }
 
+// before is the last release before version, nil when there is none. The last of
+// all comes before "", the version of a tree that is not being released.
+func (h history) before(version string) *release {
+	for i := len(h.Releases) - 1; i >= 0; i-- {
+		if version == "" || versionLess(h.Releases[i].Version, version) {
+			return &h.Releases[i]
+		}
+	}
+	return nil
+}
+
 func (h history) write(file string) error {
 	var buf bytes.Buffer
 	buf.WriteString("{\n \"releases\": [\n")
@@ -118,8 +137,11 @@ type historyRow struct {
 	PrevCoverage string
 	NeedsTest    int
 	PrevNeeds    string
-	Current      bool
-	DetailURL    string
+	// Counts are the figures the first releases did not record, in the order of
+	// the index's columns.
+	Counts    []string
+	Current   bool
+	DetailURL string
 }
 
 func (h history) rows(current string) []historyRow {
@@ -130,8 +152,15 @@ func (h history) rows(current string) []historyRow {
 			row.PrevCoverage = "was " + h.Releases[i-1].Coverage + "%"
 			row.PrevNeeds = "was " + strconv.Itoa(h.Releases[i-1].NeedsTest)
 		}
+		for _, c := range []count{r.Statements, r.P1Names, r.P1Forms, r.P2Names, r.P2Forms, r.OpenSpin} {
+			text := "–"
+			if c.all > 0 {
+				text = fmt.Sprintf("%v (%s)", c, c.percent())
+			}
+			row.Counts = append(row.Counts, text)
+		}
 		if row.Current {
-			row.DetailURL = r.Version + "/gaps.html"
+			row.DetailURL = r.Version + "/summary.html"
 		} else {
 			row.DetailURL = fmt.Sprintf(tagURL, r.Version, r.Version)
 		}
@@ -151,8 +180,12 @@ type regionReport struct {
 	NeedsTest int
 	Defensive int
 	HostFail  int
+	NoClass   int
 	Gaps      []gapRow
 }
+
+// notClassified stands for the class of a block that has no entry in the review.
+const notClassified = "not classified"
 
 type gapRow struct {
 	At     string
@@ -173,8 +206,14 @@ func regionReports(ev *evaluation) []regionReport {
 	}
 	for _, g := range ev.gaps {
 		rr := byDir[path.Dir(g.key.File)]
-		rr.Gaps = append(rr.Gaps, gapRow{At: g.at(), Func: g.key.Func, Class: g.entry.Class, Reason: g.entry.Reason, Text: g.key.Text, Blocks: g.blocks})
-		switch g.entry.Class {
+		row := gapRow{At: g.at(), Func: g.key.Func, Class: notClassified, Text: g.key.Text, Blocks: g.blocks}
+		if g.entry != nil {
+			row.Class, row.Reason = g.entry.Class, g.entry.Reason
+		}
+		rr.Gaps = append(rr.Gaps, row)
+		switch row.Class {
+		case notClassified:
+			rr.NoClass++
 		case classNeedsTest:
 			rr.NeedsTest++
 		case classDefensive:
@@ -206,11 +245,11 @@ th:first-child, td:first-child, td:last-child { text-align: left; }
 </head>
 <body>
 <h1>PNut-Fusion coverage by release</h1>
-<p>Coverage is the <code>go tool cover -func</code> total over every package the release binary links, measured over the unit tests and every regression suite together. The needs-test count is the number of unexecuted blocks the review classes as reachable by a test that does not exist yet. Each figure is shown beside the previous release's.</p>
-<p>Current release {{.Current}}: <a href="{{.Current}}/coverage.html">annotated source</a>, <a href="{{.Current}}/gaps.html">gap report by compiler region</a>. Detail for older releases is at their tags.</p>
+<p>Coverage is the <code>go tool cover -func</code> total over every package the release binary links, measured over the unit tests and every regression suite together. The needs-test count is the number of unexecuted blocks the review classes as reachable by a test that does not exist yet. Each of these two is shown beside the previous release's. A name or form of a language is covered when a regression case that uses it compiles to output equal to its expected file. The OpenSpin figure is the lines of that reference compiler the P1 corpus executes. A dash is a figure the release did not record.</p>
+<p>Current release {{.Current}}: <a href="{{.Current}}/summary.html">summary</a>, <a href="{{.Current}}/language-p1.html">P1 language</a>, <a href="{{.Current}}/language-p2.html">P2 language</a>, <a href="{{.Current}}/gaps.html">gap report by compiler region</a>, <a href="{{.Current}}/coverage.html">annotated source</a>. Detail for older releases is at their tags.</p>
 <table>
-<tr><th>Version</th><th>Coverage</th><th>Needs-test</th><th>Detail</th></tr>
-{{range .Rows}}<tr><td>{{.Version}}</td><td>{{.Coverage}}% ({{.PrevCoverage}})</td><td>{{.NeedsTest}} ({{.PrevNeeds}})</td><td><a href="{{.DetailURL}}">{{if .Current}}current{{else}}tag{{end}}</a></td></tr>
+<tr><th>Version</th><th>Coverage</th><th>Needs-test</th><th>Statements</th><th>P1 names</th><th>P1 forms</th><th>P2 names</th><th>P2 forms</th><th>OpenSpin lines</th><th>Detail</th></tr>
+{{range .Rows}}<tr><td>{{.Version}}</td><td>{{.Coverage}}% ({{.PrevCoverage}})</td><td>{{.NeedsTest}} ({{.PrevNeeds}})</td>{{range .Counts}}<td>{{.}}</td>{{end}}<td><a href="{{.DetailURL}}">{{if .Current}}current{{else}}tag{{end}}</a></td></tr>
 {{end}}</table>
 </body>
 </html>
@@ -231,10 +270,10 @@ code { font-size: 90%; }
 </head>
 <body>
 <h1>PNut-Fusion {{.Version}} coverage gaps</h1>
-<p>Coverage {{.Coverage}}%. Unexecuted blocks by compiler region (package), regions with the most needs-test blocks first. <a href="coverage.html">Annotated source</a>. <a href="../index.html">History</a>.</p>
+<p>Coverage {{.Coverage}}%. Unexecuted blocks by compiler region (package), regions with the most needs-test blocks first. <a href="summary.html">Summary</a>. <a href="coverage.html">Annotated source</a>. <a href="../index.html">History</a>.</p>
 <table>
-<tr><th>Region</th><th>Statements</th><th>Coverage</th><th>needs-test</th><th>defensive</th><th>host-failure</th></tr>
-{{range .Regions}}<tr><td><a href="#{{.Dir}}">{{.Dir}}</a></td><td>{{.Statement}}</td><td>{{.Percent}}%</td><td>{{.NeedsTest}}</td><td>{{.Defensive}}</td><td>{{.HostFail}}</td></tr>
+<tr><th>Region</th><th>Statements</th><th>Coverage</th><th>needs-test</th><th>defensive</th><th>host-failure</th><th>not classified</th></tr>
+{{range .Regions}}<tr><td><a href="#{{.Dir}}">{{.Dir}}</a></td><td>{{.Statement}}</td><td>{{.Percent}}%</td><td>{{.NeedsTest}}</td><td>{{.Defensive}}</td><td>{{.HostFail}}</td><td>{{.NoClass}}</td></tr>
 {{end}}</table>
 {{range .Regions}}{{if .Gaps}}<h2 id="{{.Dir}}">{{.Dir}}</h2>
 <table>
@@ -245,42 +284,144 @@ code { font-size: 90%; }
 </html>
 `))
 
-// runReport writes the report for one release under o.report: the gap
-// report, the history file and the index. It judges the run first, exactly as
-// the check does, and refuses a run the check would not pass or a check
-// record that is not this run's.
+// releaseReport is everything the report of one release is written from.
+type releaseReport struct {
+	dir      string // the folder of every release's report
+	release  release
+	history  history
+	ev       *evaluation
+	source   []byte // the annotated source
+	record   []byte // the language record
+	language *language
+	summary  summary
+}
+
+// readLanguage judges the language record of a run, against the last release
+// before version.
+func readLanguage(o options, h history, version string) (*language, error) {
+	items, err := readRecord(o.language)
+	if err != nil {
+		return nil, err
+	}
+	notes, err := readNotes(o.notes)
+	if err != nil {
+		return nil, err
+	}
+	lastVersion, last, err := lastRecord(o.in.root, o.historyDir, h, version)
+	if err != nil {
+		return nil, err
+	}
+	return judgeLanguage(languageElements(), items, notes, lastVersion, last)
+}
+
+// readReport reads the run and judges it. Nothing is written, so a run that
+// cannot be judged leaves the report as it was.
+func readReport(o options) (*releaseReport, error) {
+	r := &releaseReport{dir: o.report}
+	var err error
+	if r.ev, err = evaluate(o.in); err != nil {
+		return nil, err
+	}
+	openspin, err := readGcovRun(inputs{gcov: o.openspin})
+	if err != nil {
+		return nil, err
+	}
+	if r.history, err = readHistory(filepath.Join(o.report, historyName)); err != nil {
+		return nil, notEvaluable("%v", err)
+	}
+	o.historyDir = o.report
+	if r.language, err = readLanguage(o, r.history, o.version); err != nil {
+		return nil, err
+	}
+	if r.record, err = os.ReadFile(o.language); err != nil {
+		return nil, notEvaluable("%v", err)
+	}
+	if r.source, err = coverHTML(o.in.root, o.in.profile); err != nil {
+		return nil, notEvaluable("%v", err)
+	}
+	funcText, err := os.ReadFile(o.in.funcFile)
+	if err != nil {
+		return nil, notEvaluable("%v", err)
+	}
+	module, err := moduleOf(o.in.root)
+	if err != nil {
+		return nil, notEvaluable("%v", err)
+	}
+
+	r.release = release{Version: o.version, Coverage: r.ev.coverage, NeedsTest: r.ev.count(classNeedsTest),
+		OpenSpin: count{openspin.executed(), len(openspin.lines)}}
+	for _, g := range r.ev.regions {
+		r.release.Statements = r.release.Statements.plus(count{g.covered, g.stmts})
+	}
+	r.release.P1Names, r.release.P1Forms = r.language.totals(langform.P1)
+	r.release.P2Names, r.release.P2Forms = r.language.totals(langform.P2)
+
+	change := noPrevious
+	if last := r.history.before(o.version); last != nil {
+		change = "was " + last.Coverage + "%"
+	}
+	r.summary = summary{Version: o.version, Last: r.language.last, Compiler: compilerRows(r.ev.regions, string(funcText), module, change)}
+	r.summary.Languages, r.summary.Holes = r.language.tables()
+	return r, nil
+}
+
+// runReport writes the report for one release under o.report, records its
+// figures in o.stats and prints its summary. An unexecuted block with no review
+// is in the report as such, and stops nothing.
 func runReport(o options, out, errw io.Writer) int {
 	if !versionPattern.MatchString(o.version) {
 		return fail(errw, notEvaluable("-version %q is not a release version x.y.z", o.version))
 	}
-	recorded, err := readStats(o.stats)
+	r, err := readReport(o)
 	if err != nil {
 		return fail(errw, err)
 	}
-	ev, err := evaluate(o.in)
-	if err != nil {
-		return fail(errw, err)
-	}
-	if n := len(ev.unreviewed()); n > 0 {
-		return fail(errw, &exitError{code: exitUnreviewed, msg: fmt.Sprintf("%d unexecuted blocks are not reviewed; run make coverage-check", n)})
-	}
-	if statsOf(ev) != recorded {
-		return fail(errw, notEvaluable("%s is not this run's record; run make coverage-check again", o.stats))
-	}
-	// The annotated source comes first: a profile go tool cover cannot read
-	// leaves the report directory as it was.
-	source, err := coverHTML(o.in.root, o.in.profile)
-	if err != nil {
+	if err := r.write(); err != nil {
 		return fail(errw, notEvaluable("%v", err))
 	}
-	if err := writeReport(o.report, o.version, ev, source); err != nil {
+	s := statsOf(r.ev)
+	s.names, s.forms = r.release.P1Names.plus(r.release.P2Names), r.release.P1Forms.plus(r.release.P2Forms)
+	if err := writeStats(o.stats, s); err != nil {
 		return fail(errw, notEvaluable("%v", err))
 	}
-	_, _ = fmt.Fprintf(out, "report for %s written under %s: coverage %s%%, %d needs-test\n", o.version, o.report, ev.coverage, ev.count(classNeedsTest))
+	if err := r.summary.text(out); err != nil {
+		return fail(errw, notEvaluable("%v", err))
+	}
+	_, _ = fmt.Fprintf(out, "\nreport for %s written under %s: coverage %s%%, %d needs-test\n", o.version, o.report, r.ev.coverage, r.release.NeedsTest)
 	return exitReviewed
 }
 
-func writeReport(dir, version string, ev *evaluation, source []byte) error {
+// runLanguage writes the language pages of a run that measured no code, the
+// suites alone, and prints the summary.
+func runLanguage(o options, out, errw io.Writer) int {
+	h, err := readHistory(filepath.Join(o.historyDir, historyName))
+	if err != nil {
+		return fail(errw, notEvaluable("%v", err))
+	}
+	l, err := readLanguage(o, h, "")
+	if err != nil {
+		return fail(errw, err)
+	}
+	s := summary{Last: l.last}
+	s.Languages, s.Holes = l.tables()
+	if err := os.MkdirAll(o.languageReport, 0o755); err != nil {
+		return fail(errw, notEvaluable("%v", err))
+	}
+	if err := writeLanguage(o.languageReport, s, l); err != nil {
+		return fail(errw, notEvaluable("%v", err))
+	}
+	if err := s.text(out); err != nil {
+		return fail(errw, notEvaluable("%v", err))
+	}
+	_, _ = fmt.Fprintf(out, "pages written under %s\n", o.languageReport)
+	return exitReviewed
+}
+
+// historyName is the history's name in the folder of every release's report.
+const historyName = "history.json"
+
+func (r *releaseReport) write() error {
+	dir, version := r.dir, r.release.Version
 	detail := filepath.Join(dir, version)
 	if err := os.MkdirAll(detail, 0o755); err != nil {
 		return err
@@ -297,31 +438,24 @@ func writeReport(dir, version string, ev *evaluation, source []byte) error {
 			}
 		}
 	}
-	if err := os.WriteFile(filepath.Join(detail, "coverage.html"), source, 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(detail, "coverage.html"), r.source, 0o644); err != nil {
 		return err
 	}
-	var gaps bytes.Buffer
-	err = gapsTemplate.Execute(&gaps, map[string]any{"Version": version, "Coverage": ev.coverage, "Regions": regionReports(ev)})
-	if err != nil {
+	if err := os.WriteFile(filepath.Join(detail, languageRecordName), r.record, 0o644); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(detail, "gaps.html"), gaps.Bytes(), 0o644); err != nil {
+	if err := writeLanguage(detail, r.summary, r.language); err != nil {
 		return err
 	}
-	histFile := filepath.Join(dir, "history.json")
-	h, err := readHistory(histFile)
-	if err != nil {
+	gaps := map[string]any{"Version": version, "Coverage": r.ev.coverage, "Regions": regionReports(r.ev)}
+	if err := writePage(filepath.Join(detail, "gaps.html"), gapsTemplate, gaps); err != nil {
 		return err
 	}
-	h.record(release{Version: version, Coverage: ev.coverage, NeedsTest: ev.count(classNeedsTest)})
-	if err := h.write(histFile); err != nil {
+	r.history.record(r.release)
+	if err := r.history.write(filepath.Join(dir, historyName)); err != nil {
 		return err
 	}
-	var index bytes.Buffer
-	if err := indexTemplate.Execute(&index, map[string]any{"Current": version, "Rows": h.rows(version)}); err != nil {
-		return err
-	}
-	return os.WriteFile(filepath.Join(dir, "index.html"), index.Bytes(), 0o644)
+	return writePage(filepath.Join(dir, "index.html"), indexTemplate, map[string]any{"Current": version, "Rows": r.history.rows(version)})
 }
 
 // gateSteps is the number of steps of the Makefile's release-gate recipe, the
@@ -347,7 +481,7 @@ func runSummary(o options, out, errw io.Writer) int {
 	if err != nil {
 		return fail(errw, notEvaluable("%v", err))
 	}
-	_, _ = fmt.Fprintf(out, "release-gate %s: all %d steps passed; %d P2 golden cases (%d declared in internal/regress/declared.go); %d P1 golden cases; coverage %s%%; unexecuted blocks reviewed: %d needs-test, %d defensive, %d host-failure\n",
-		o.version, gateSteps, p2, len(regress.Declared), p1, s.coverage, s.needsTest, s.defensive, s.hostFailure)
+	_, _ = fmt.Fprintf(out, "release-gate %s: all %d steps passed; %d P2 golden cases (%d declared in internal/regress/declared.go); %d P1 golden cases; coverage %s%%; language names %v, forms %v; unexecuted blocks: %d needs-test, %d defensive, %d host-failure, %d not classified\n",
+		o.version, gateSteps, p2, len(regress.Declared), p1, s.coverage, s.names, s.forms, s.needsTest, s.defensive, s.hostFailure, s.notClassified)
 	return exitReviewed
 }

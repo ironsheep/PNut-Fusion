@@ -312,21 +312,29 @@ func gapsOf(units []unit, idx map[key]*entry) []gap {
 	return gaps
 }
 
-// stats is the record of a clean check that the report, the summary and
-// tools/coverage-row.sh read.
+// stats is the record of a run's figures that the summary line and
+// tools/coverage-row.sh read. A clean check writes it, and the report writes it
+// with the language's names and forms, of both chips together.
 type stats struct {
-	coverage    string
-	needsTest   int
-	defensive   int
-	hostFailure int
+	coverage      string
+	needsTest     int
+	defensive     int
+	hostFailure   int
+	notClassified int
+	names, forms  count
 }
 
 func (s stats) text() string {
-	return fmt.Sprintf("coverage: %s\nneeds-test: %d\ndefensive: %d\nhost-failure: %d\n", s.coverage, s.needsTest, s.defensive, s.hostFailure)
+	text := fmt.Sprintf("coverage: %s\nneeds-test: %d\ndefensive: %d\nhost-failure: %d\nnot-classified: %d\n", s.coverage, s.needsTest, s.defensive, s.hostFailure, s.notClassified)
+	if s.names.all > 0 {
+		text += fmt.Sprintf("names: %v\nforms: %v\n", s.names, s.forms)
+	}
+	return text
 }
 
 func statsOf(ev *evaluation) stats {
-	return stats{ev.coverage, ev.count(classNeedsTest), ev.count(classDefensive), ev.count(classHostFailure)}
+	return stats{coverage: ev.coverage, needsTest: ev.count(classNeedsTest), defensive: ev.count(classDefensive),
+		hostFailure: ev.count(classHostFailure), notClassified: len(ev.unreviewed())}
 }
 
 func writeStats(file string, s stats) error {
@@ -340,7 +348,7 @@ func writeStats(file string, s stats) error {
 func readStats(file string) (stats, error) {
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return stats{}, notEvaluable("no coverage-check record: %v (run make coverage-check first)", err)
+		return stats{}, notEvaluable("no record of the run's figures: %v (run make coverage-report first)", err)
 	}
 	var s stats
 	seen := 0
@@ -361,6 +369,17 @@ func readStats(file string) (stats, error) {
 			n = &s.defensive
 		case "host-failure":
 			n = &s.hostFailure
+		case "not-classified":
+			n = &s.notClassified
+		case "names", "forms":
+			c := &s.names
+			if k == "forms" {
+				c = &s.forms
+			}
+			if err := c.UnmarshalText([]byte(strings.Replace(v, " of ", "/", 1))); err != nil {
+				return stats{}, notEvaluable("%s: %v", file, err)
+			}
+			continue
 		default:
 			continue
 		}
@@ -369,7 +388,7 @@ func readStats(file string) (stats, error) {
 		}
 		seen++
 	}
-	if seen != 4 {
+	if seen != 5 {
 		return stats{}, notEvaluable("%s is incomplete", file)
 	}
 	return s, nil

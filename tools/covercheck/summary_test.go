@@ -89,7 +89,7 @@ func summaryRoot(t *testing.T) (root string, p2, p1 int) {
 func TestSummaryLine(t *testing.T) {
 	root, p2, p1 := summaryRoot(t)
 	stats := filepath.Join(root, "stats.txt")
-	if err := os.WriteFile(stats, []byte("coverage: 92.6\nneeds-test: 333\ndefensive: 34\nhost-failure: 16\n"), 0o644); err != nil {
+	if err := os.WriteFile(stats, []byte("coverage: 92.6\nneeds-test: 333\ndefensive: 34\nhost-failure: 16\nnot-classified: 2\nnames: 12 of 15\nforms: 3 of 9\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	var out, errw strings.Builder
@@ -97,7 +97,7 @@ func TestSummaryLine(t *testing.T) {
 	if code != exitReviewed || errw.String() != "" {
 		t.Fatalf("exit %d, stderr %q", code, errw.String())
 	}
-	want := fmt.Sprintf("release-gate 0.2.0: all 13 steps passed; %d P2 golden cases (%d declared in internal/regress/declared.go); %d P1 golden cases; coverage 92.6%%; unexecuted blocks reviewed: 333 needs-test, 34 defensive, 16 host-failure\n",
+	want := fmt.Sprintf("release-gate 0.2.0: all 13 steps passed; %d P2 golden cases (%d declared in internal/regress/declared.go); %d P1 golden cases; coverage 92.6%%; language names 12 of 15, forms 3 of 9; unexecuted blocks: 333 needs-test, 34 defensive, 16 host-failure, 2 not classified\n",
 		p2, len(regress.Declared), p1)
 	if out.String() != want {
 		t.Errorf("summary line\n got %q\nwant %q", out.String(), want)
@@ -111,7 +111,7 @@ func TestSummaryStopsWhenAnInputIsMissing(t *testing.T) {
 	good := func(t *testing.T) (root, stats string) {
 		root, _, _ = summaryRoot(t)
 		stats = filepath.Join(root, "stats.txt")
-		if err := os.WriteFile(stats, []byte("coverage: 92.6\nneeds-test: 1\ndefensive: 0\nhost-failure: 0\n"), 0o644); err != nil {
+		if err := os.WriteFile(stats, []byte("coverage: 92.6\nneeds-test: 1\ndefensive: 0\nhost-failure: 0\nnot-classified: 0\n"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 		return root, stats
@@ -132,11 +132,11 @@ func TestSummaryStopsWhenAnInputIsMissing(t *testing.T) {
 				t.Fatal(err)
 			}
 		}, "testdata"},
-		{"no coverage-check record", "0.2.0", func(_, stats string) {
+		{"no record of the run", "0.2.0", func(_, stats string) {
 			if err := os.Remove(stats); err != nil {
 				t.Fatal(err)
 			}
-		}, "no coverage-check record"},
+		}, "no record of the run's figures"},
 		{"not a release version", "0.2", func(string, string) {}, "not a release version"},
 	}
 	for _, tt := range tests {

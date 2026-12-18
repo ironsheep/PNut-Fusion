@@ -10,7 +10,8 @@
 #   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
 #   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
-#   make coverage-report VERSION=x.y.z  the HTML report (history index, go tool cover -html, gap report by compiler region) -> docs/coverage/
+#   make coverage-report VERSION=x.y.z  the HTML report (history index, summary, the languages' names and forms, go tool cover -html, gap report by compiler region) -> docs/coverage/; needs make coverage and make p1-refcover runs
+#   make language-coverage  which names and forms of the two languages the golden suites prove, from one in-process run -> dist/language/
 #   make release-gate VERSION=x.y.z  the thirteen checks that must pass on the committed tree before it is tagged, P2 and P1; run locally, stops at the first failure
 #   make ref-extract regenerate the committed extract of PNut's p2com.asm that the pfloat audits read (needs PNut v55's p2com.asm, see REF_ASM)
 #   make p1-tools   build the pinned P1 reference tools (OpenSpin, its coverage and sanitizer builds, Spin Tools) into dist/ref from local files; a second run rebuilds nothing
@@ -54,6 +55,9 @@ COVSTATS   := $(COVDIR)/stats.txt
 # that equalled an expected file. The suites write it, and only when all of them
 # ran whole and passed.
 COVLANG    := $(COVDIR)/language.tsv
+# The names and forms no reference compiler can judge, each with the reason.
+COVNOTES   := coverage/language-notes.json
+LANGDIR    := dist/language
 COVREVIEW  := coverage/reviewed.json
 COVREPORT  := docs/coverage
 # The coverage denominator is every package the release binary links: the
@@ -100,7 +104,7 @@ export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # One by default, so a run leaves the machine's other work its share.
 P1_PARALLEL ?= 1
 
-.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-dcr-ref regress-p1-spinc coverage coverage-check coverage-report release-gate ref-extract lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
+.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-dcr-ref regress-p1-spinc coverage coverage-check coverage-report language-coverage release-gate ref-extract lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
 
 all: build
 
@@ -258,14 +262,24 @@ coverage:
 coverage-check:
 	go run ./tools/covercheck -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -stats $(COVSTATS)
 
-# The report for one release: the annotated source (go tool cover -html, with
-# the execution counts left out), the gap report by compiler region and the
-# history index, in docs/coverage/<version>/. covercheck writes all of it, so two
-# runs that cover the same blocks give the same bytes. Detail for older releases lives at their
-# tags, so only the current one is kept in the tree.
+# The report for one release: the summary, every name and form of each chip's
+# language, the annotated source (go tool cover -html, with the execution counts
+# left out), the gap report by compiler region and the history index, in
+# docs/coverage/<version>/. covercheck writes all of it from the latest make
+# coverage and make p1-refcover runs, so two runs that cover the same things give
+# the same bytes. Detail for older releases lives at their tags, so only the
+# current one is kept in the tree.
 coverage-report:
 	@[ "$(origin VERSION)" = "command line" ] || { echo "coverage-report: pass the release, VERSION=x.y.z" >&2; exit 2; }
-	go run ./tools/covercheck -report $(COVREPORT) -version $(VERSION) -profile $(COVPROFILE) -reviewed $(COVREVIEW) -stats $(COVSTATS)
+	go run ./tools/covercheck -report $(COVREPORT) -version $(VERSION) -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -language $(COVLANG) -language-notes $(COVNOTES) -openspin $(P1_REFCOVER) -stats $(COVSTATS)
+
+# The languages' part of the report alone, from one in-process run of the golden
+# suites: write a regression case, run this, and see which names and forms it
+# covers.
+language-coverage:
+	@mkdir -p $(LANGDIR)
+	@PNUT_FUSION_REGRESS=1 PNUT_FUSION_LANGUAGE=$(CURDIR)/$(LANGDIR)/language.tsv go test -count=1 -timeout 60m -run '^(TestP1|TestP2|TestP2Include)$$' ./internal/regress > $(LANGDIR)/go-test.log 2>&1 || { cat $(LANGDIR)/go-test.log; exit 1; }
+	@go run ./tools/covercheck -language-report $(LANGDIR) -language $(LANGDIR)/language.tsv -language-notes $(COVNOTES) -history $(COVREPORT)
 
 # Run locally on the tree to be tagged; GitHub runs none of it. Any later edit
 # means running it again. It stops at the first failure and never tags or

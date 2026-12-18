@@ -111,7 +111,7 @@ func TestGcovCleanCheck(t *testing.T) {
 	if want := "OpenSpin coverage 50.0% (2 of 4 lines executed); 3 unexecuted or partial lines, all reviewed: 1 needs-test, 1 defensive, 1 host-failure; 3 reviewed entries, 0 stale\n"; out != want {
 		t.Errorf("stdout = %q, want %q", out, want)
 	}
-	if got, want := f.read("dist/p1-refcover/stats.txt"), "coverage: 50.0\nneeds-test: 1\ndefensive: 1\nhost-failure: 1\n"; got != want {
+	if got, want := f.read("dist/p1-refcover/stats.txt"), "coverage: 50.0\nneeds-test: 1\ndefensive: 1\nhost-failure: 1\nnot-classified: 0\n"; got != want {
 		t.Errorf("stats = %q, want %q", got, want)
 	}
 	if f.read("dist/coverage/stats.txt") != "the Go profile's record\n" {
