@@ -97,6 +97,12 @@ type Object struct {
 	// have, which it reports once: the expression that holds it is unknown, takes
 	// part in no check, and a later use of the name is silent. A child file not
 	// found is told by MarkAbsent.
+	//
+	// It goes on past a definition that fails, too, which it reports once, as
+	// the source would have it repaired in place: a CON or VAR item is passed
+	// over, with its name unknown; an OBJ line is a child that is not there; a
+	// method's header is the method's, with every parameter count when its
+	// parameters were not counted, and its body is not compiled.
 	Report func(err *token.Error) bool
 
 	// Vars is the size of the object's variables, which DeclareVars lays out.

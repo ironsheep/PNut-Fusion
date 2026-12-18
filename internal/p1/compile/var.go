@@ -94,55 +94,88 @@ func (o *Object) varBlock(r *reader) *token.Error {
 // an optional count in brackets, from 0 to varLimit. OpenSpin checks the top
 // alone, and gives the variable after a negative count a negative offset
 // (ledger entry 11).
+//
+// A compile that goes on past errors reports an item that fails and goes on at
+// the next one: the name it declares has no place the compile knows, so its uses
+// are unknown and silent.
 func (o *Object) varLine(r *reader, size int32) *token.Error {
 	for {
-		tok, err := r.next()
+		first := r.cur.Mark()
+		more, err := o.varItem(r, size)
 		if err != nil {
-			return err
-		}
-		if tok.Type != symbols.Undefined {
-			return r.fail(errtext.ExpectedUniqueVariableName)
-		}
-		count := int32(1)
-		if r.check(symbols.LeftB) {
-			n, err := r.valueOrUnknown(expr.Options{MustResolve: true, Integer: true})
-			if err != nil {
+			if !o.failure(err) {
 				return err
 			}
-			// A count not known takes no room, and is not judged: the variables
-			// after it are where the source puts them or sooner, and the limits
-			// on the space are not reported once an error is held.
-			if count = n.Value; !n.Undefined && (count < 0 || count > varLimit) {
-				return r.fail(errtext.TooMuchVariableSpace)
-			}
-			if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {
-				return err
-			}
+			more, err = o.skipVarItem(r, first)
 		}
-		drop, uerr := o.dropsVariable(tok.Name)
-		if uerr != nil {
-			return r.failUsed(uerr)
-		}
-		if !drop {
-			part := &o.Vars.Long
-			switch size {
-			case symbols.SizeByte:
-				part = &o.Vars.Byte
-			case symbols.SizeWord:
-				part = &o.Vars.Word
-			}
-			at := *part
-			*part += count << size
-			if at+count<<size > varLimit {
-				return r.fail(errtext.TooMuchVariableSpace)
-			}
-			o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
-			o.Names.Vars = append(o.Names.Vars, VarDecl{Name: tok.Name, Size: size, Count: count, Offset: int(at)})
-			o.Record.variable(tok.Pos.Line)
-		}
-		more, err := r.commaOrEnd()
 		if err != nil || !more {
 			return err
 		}
 	}
+}
+
+// skipVarItem goes on after the item of a line of variables whose first element
+// is the token at index first, and which failed: at the comma or the end of the
+// line that ends it, with the names the item declares, or may have hidden,
+// failed. It reports whether another item follows.
+func (o *Object) skipVarItem(r *reader, first int) (bool, *token.Error) {
+	toks := r.f.Tokens
+	end, names := r.f.FailedItem(first, r.cur.Mark()-1)
+	if t := toks[first]; t.Type == symbols.Undefined && t.Name != "" {
+		names = append(names, t.Name)
+	}
+	o.markFailed(names)
+	r.cur.Seek(end)
+	return r.commaOrEnd()
+}
+
+// varItem reads one item of a line of variables of the size size, a name with its
+// count, declares it, and reads the comma or the end of the line after it. It
+// reports whether another item follows.
+func (o *Object) varItem(r *reader, size int32) (bool, *token.Error) {
+	tok, err := r.next()
+	if err != nil {
+		return false, err
+	}
+	if tok.Type != symbols.Undefined {
+		return false, r.fail(errtext.ExpectedUniqueVariableName)
+	}
+	count := int32(1)
+	if r.check(symbols.LeftB) {
+		n, err := r.valueOrUnknown(expr.Options{MustResolve: true, Integer: true})
+		if err != nil {
+			return false, err
+		}
+		// A count not known takes no room, and is not judged: the variables
+		// after it are where the source puts them or sooner, and the limits
+		// on the space are not reported once an error is held.
+		if count = n.Value; !n.Undefined && (count < 0 || count > varLimit) {
+			return false, r.fail(errtext.TooMuchVariableSpace)
+		}
+		if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {
+			return false, err
+		}
+	}
+	drop, uerr := o.dropsVariable(tok.Name)
+	if uerr != nil {
+		return false, r.failUsed(uerr)
+	}
+	if !drop {
+		part := &o.Vars.Long
+		switch size {
+		case symbols.SizeByte:
+			part = &o.Vars.Byte
+		case symbols.SizeWord:
+			part = &o.Vars.Word
+		}
+		at := *part
+		*part += count << size
+		if at+count<<size > varLimit {
+			return false, r.fail(errtext.TooMuchVariableSpace)
+		}
+		o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
+		o.Names.Vars = append(o.Names.Vars, VarDecl{Name: tok.Name, Size: size, Count: count, Offset: int(at)})
+		o.Record.variable(tok.Pos.Line)
+	}
+	return r.commaOrEnd()
 }

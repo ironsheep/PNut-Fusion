@@ -44,6 +44,25 @@ type Method struct {
 
 	// decl is the place of the method's designator among the tokens.
 	decl int
+	// counted is set once the declaration has been read through its parameters'
+	// closing parenthesis: Params is then the method's count.
+	counted bool
+	// failed is set when the declaration failed, in a compile that goes on past
+	// errors: the method's body is not compiled.
+	failed bool
+}
+
+// anyParams is the parameter count of a method whose declaration failed before
+// its parameters were counted, in the field of the method's symbol that holds
+// the count: a call of the method takes any parameters.
+const anyParams = 0xFF
+
+// symbolParams is the parameter count the method's symbol holds.
+func (m *Method) symbolParams() int32 {
+	if m.failed && !m.counted {
+		return anyParams
+	}
+	return int32(m.Params)
 }
 
 // Key is the method's name in upper case: its name among the object's
@@ -64,7 +83,7 @@ func (m *Method) Key() string { return symbols.Fold(m.Name) }
 func (o *Object) DeclareMethods() *token.Error {
 	r := o.newReader()
 	o.Methods = o.Methods[:0]
-	first := false
+	first, failedPub := false, false
 	for _, kind := range []int32{symbols.BlockPub, symbols.BlockPri} {
 		r.cur.Seek(0)
 		for {
@@ -78,7 +97,16 @@ func (o *Object) DeclareMethods() *token.Error {
 			decl := r.cur.Mark() - 1
 			m, err := o.declareMethod(r, kind == symbols.BlockPub)
 			if err != nil {
-				return err
+				// A header that fails is reported, and its method is the one the
+				// source declares: its body is not compiled.
+				if !o.failure(err) {
+					return err
+				}
+				o.gone.skipped, failedPub = true, failedPub || kind == symbols.BlockPub
+				if m.Name == "" {
+					continue
+				}
+				m.failed = true
 			}
 			m.decl = decl
 			if o.Record != nil {
@@ -93,7 +121,7 @@ func (o *Object) DeclareMethods() *token.Error {
 				// the object's first; without a table every method has the
 				// first entry's.
 				m.Index = o.Image.Len() >> 2 & 0xFF
-				o.Symbols.Add(m.Key(), symbols.Sub, int32(m.Params)<<8|int32(m.Index), kind)
+				o.Symbols.Add(m.Key(), symbols.Sub, m.symbolParams()<<8|int32(m.Index), kind)
 				if !o.Options.DatOnly {
 					o.beginLine(o.Text.Tokens[decl].Pos.Line)
 					err := o.Image.putLong(uint32(m.Locals) << 16)
@@ -112,7 +140,7 @@ func (o *Object) DeclareMethods() *token.Error {
 			}
 			o.Methods = append(o.Methods, m)
 		}
-		if kind == symbols.BlockPub && !first {
+		if kind == symbols.BlockPub && !first && !failedPub {
 			r.start = r.end
 			return r.fail(errtext.NoPubMethods)
 		}
@@ -176,6 +204,7 @@ func (o *Object) declareMethod(r *reader, pub bool) (Method, *token.Error) {
 			}
 		}
 	}
+	m.counted = true
 	if r.check(symbols.Colon) {
 		tok, err := r.next()
 		if err != nil {
@@ -286,10 +315,26 @@ func (o *Object) CompileMethods() *token.Error {
 // The method's locals are forgotten however the compile ends.
 func (o *Object) compileMethod(r *reader, m *Method, entry *int) *token.Error {
 	defer o.Symbols.ResetLocals()
+	if m.failed {
+		// Its declaration is reported already, and its body is not compiled.
+		if m.Index != 0 {
+			*entry++
+		}
+		return nil
+	}
 	r.cur.Seek(m.decl + 1)
 	o.Record.enter(m.Key())
 	if err := o.defineLocals(r, m, *entry); err != nil {
-		return err
+		// A name the declaration takes that the source defines elsewhere: the
+		// declaration is reported, and the body is not compiled.
+		if !o.failure(err) {
+			return err
+		}
+		o.gone.skipped, m.failed = true, true
+		if m.Index != 0 {
+			*entry++
+		}
+		return nil
 	}
 	if m.Index == 0 {
 		return nil

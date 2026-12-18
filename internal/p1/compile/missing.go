@@ -21,10 +21,25 @@ type absences struct {
 	names map[string]struct{}
 	// members are the members a child lacks.
 	members map[memberRef]struct{}
-	// children are the numbers of the files of the children that were not found.
-	// Such a child is a wildcard: every member it is asked for is there.
+	// children are the numbers of the files of the children that were not found,
+	// and of the children whose OBJ line failed. Such a child is a wildcard:
+	// every member it is asked for is there.
 	children map[int]struct{}
+	// items are the CON items that failed, by the index of the token each starts
+	// at, to the index of the token that ends it. Every reading of the CON blocks
+	// passes them over.
+	items map[int]int
+	// skipped is set when a method's header failed: its body is not compiled, so
+	// the object's program is not whole.
+	skipped bool
+	// wild is the number of OBJ lines that failed, each a child with a file
+	// number of its own.
+	wild int
 }
+
+// wildFile is the file number of the first child whose OBJ line failed, past
+// every number the object's children and dropped children have.
+const wildFile = 0x80
 
 // memberRef names a member of a child, by the number of its file.
 type memberRef struct {
@@ -149,8 +164,51 @@ func (o *Object) MarkAbsent(file int) {
 	o.gone.children[file] = struct{}{}
 }
 
-// HasAbsent reports whether any child of the object was not found.
+// HasAbsent reports whether any child of the object was not found, or its OBJ
+// line failed.
 func (o *Object) HasAbsent() bool { return len(o.gone.children) > 0 }
+
+// Unfinished reports whether the object's program is not whole, so that it ends
+// before it is linked: a child of it is not there, or the body of a method was
+// not compiled.
+func (o *Object) Unfinished() bool { return o.HasAbsent() || o.gone.skipped }
+
+// markFailed records that the definition of each of names failed, those of them
+// that nothing defines: every use of one is unknown and silent.
+func (o *Object) markFailed(names []string) {
+	for _, name := range names {
+		if e, ok := o.Symbols.Find(name); !ok || e.Type == symbols.Undefined {
+			o.markGone(name)
+		}
+	}
+}
+
+// itemFailed reports err, the error of the CON item that starts at the token at
+// index at and ends at the token at index end, and records that its names have no
+// value. It says whether the compile goes on.
+func (o *Object) itemFailed(err *token.Error, at, end int, names []string) bool {
+	if !o.report(err) {
+		return false
+	}
+	if o.gone.items == nil {
+		o.gone.items = make(map[int]int)
+	}
+	o.gone.items[at] = end
+	o.markFailed(names)
+	return true
+}
+
+// resumeAt moves the reader to the end of the line the element it read last is
+// on, which is where it goes on after a definition that failed.
+func (r *reader) resumeAt() {
+	r.cur.Seek(lineEnd(r.f.Tokens, max(r.cur.Mark()-1, 0)))
+}
+
+// failure is the error err of a definition that the compile can go on past, and
+// reports it: it returns false when the compile ends at err instead.
+func (o *Object) failure(err *token.Error) bool {
+	return o.Report != nil && errtext.PerItem(err.Msg) && o.report(err)
+}
 
 // absentChild reports whether the child whose file number is file was not found.
 func (o *Object) absentChild(file int) bool {
@@ -168,6 +226,17 @@ func (a absent) Member(file int, name string, err *token.Error) bool {
 }
 
 func (a absent) NoValue(name string) { a.o.markGone(name) }
+
+func (a absent) Failed(err *token.Error, at, end int, names []string) bool {
+	return a.o.itemFailed(err, at, end, names)
+}
+
+func (a absent) Gone(name string) bool { return a.o.isGone(name) }
+
+func (a absent) Failure(at int) (end int, failed bool) {
+	end, failed = a.o.gone.items[at]
+	return end, failed
+}
 
 // unknown is the error of a statement, line or item that cannot go on past a
 // value it does not know, because what it lays out or checks depends on it. The

@@ -29,6 +29,9 @@ const defaultStack = 16
 // maxStack is the most longs _STACK and _FREE may add up to.
 const maxStack = 0x2000
 
+// Names are the constants the rules read, in upper case.
+var Names = []string{"_STACK", "_FREE", "_CLKMODE", "_CLKFREQ", "_XINFREQ", "_DEBUG"}
+
 // Symbols is what the rules read: the symbols of the object, any scope. A
 // *symbols.Table is one.
 type Symbols interface {

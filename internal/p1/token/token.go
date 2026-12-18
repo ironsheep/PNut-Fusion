@@ -122,6 +122,53 @@ func (f *File) Broken(start, end int) bool {
 	return false
 }
 
+// ItemEnd returns the index of the element that ends the list item whose first
+// element is Tokens[from]: the comma after it, outside parentheses and brackets,
+// or the end of its line. balanced is false when the line ended inside them.
+func (f *File) ItemEnd(from int) (end int, balanced bool) {
+	last := len(f.Tokens) - 1
+	depth := 0
+	for i := max(from, 0); ; i++ {
+		if i >= last {
+			return last, depth <= 0
+		}
+		switch f.Tokens[i].Type {
+		case symbols.End:
+			return i, depth <= 0
+		case symbols.Comma:
+			if depth <= 0 {
+				return i, true
+			}
+		case symbols.Left, symbols.LeftB:
+			depth++
+		case symbols.Right, symbols.RightB:
+			depth--
+		}
+	}
+}
+
+// FailedItem returns where the list item whose first element is Tokens[from]
+// ends, once it has failed with the cursor at the element Tokens[at]: at the
+// comma or the end of the line that ends it, or past the element the failure
+// was found at, when that is further on, as it is when an operator at the end of
+// a line has the next line for its operand. The names it takes with it are the
+// elements of the span that may have been definitions of their own: a name that
+// starts a line, and, when the line ended inside parentheses or brackets, a name
+// after a comma. Their names are in upper case.
+func (f *File) FailedItem(from, at int) (end int, hidden []string) {
+	end, balanced := f.ItemEnd(from)
+	if at > end {
+		end, balanced = f.ItemEnd(at)
+	}
+	for i := from + 1; i < end; i++ {
+		t, before := f.Tokens[i], f.Tokens[i-1].Type
+		if t.Type == symbols.Undefined && t.Name != "" && (before == symbols.End || !balanced && before == symbols.Comma) {
+			hidden = append(hidden, t.Name)
+		}
+	}
+	return end, hidden
+}
+
 // CommentLine is a line of the text, numbered from 1, that begins inside a
 // brace comment: one read as a doc comment, which ends at "}}", or a { }
 // comment nested Depth deep. A doc comment's depth is 1.

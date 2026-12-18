@@ -756,10 +756,11 @@ func (u *unit) childFiles() [][]byte {
 // secondPass runs the object's stages after its children are compiled, whose
 // files are files.
 //
-// An object with a child whose file was not found is compiled through its
-// methods, which finds the errors of its own source, and goes no further: there
-// is no program of the child to link. It ends with errlist.ErrRecorded, the file
-// not found being reported already.
+// An object with a child whose file was not found, or whose OBJ line failed, or
+// with a method whose body was not compiled, is compiled through its methods,
+// which finds the errors of its own source, and goes no further: its program is
+// not whole, and cannot be linked. It ends with errlist.ErrRecorded, the cause
+// being reported already.
 func (u *unit) secondPass(files [][]byte) error {
 	o := u.o
 	for i, c := range u.children {
@@ -789,7 +790,7 @@ func (u *unit) secondPass(files [][]byte) error {
 	if err := run(read); err != nil {
 		return err
 	}
-	if o.HasAbsent() {
+	if o.Unfinished() {
 		return errlist.ErrRecorded
 	}
 	return run(link)

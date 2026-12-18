@@ -97,6 +97,17 @@ type Absences interface {
 	// NoValue is told of a constant a CON pass defines no value for, because
 	// its expression has none; a use of it is unknown.
 	NoValue(name string)
+	// Failed is told of an item of a CON block that fails with err. The item's
+	// first element is the token at index at, and it ends at the token at index
+	// end; names are the names it defines or may have hidden. It returns true
+	// when the compile goes on past the item, which every later pass passes over.
+	Failed(err *token.Error, at, end int, names []string) bool
+	// Failure reports whether the item whose first element is the token at index
+	// at failed, and the index of the token that ends it.
+	Failure(at int) (end int, failed bool)
+	// Gone reports whether name is known to have no value in any pass: its
+	// definition failed, or it depends on a name whose definition failed.
+	Gone(name string) bool
 }
 
 // Operand is what a DAT operand knows that a constant expression does not.
@@ -117,6 +128,9 @@ type Result struct {
 	// Undefined is set when a name in the expression was undefined. The value
 	// of such an expression is not meaningful.
 	Undefined bool
+	// Gone is set when a name in the expression was undefined, and Options.Absent
+	// knows it has no value in any pass.
+	Gone bool
 	// Start and End are the bytes of the expression, from its first element to
 	// the end of its last, which an error a stage finds in the value blames
 	// (OpenSpin d1991aa ExpressionResolver.cpp:66-82).
@@ -148,6 +162,7 @@ type Resolver struct {
 	label       func(tok token.Token, hub bool)
 	absent      Absences
 	undefined   bool
+	gone        bool
 	// skippable is set when the element read last is one the lexer went on past
 	// (token.LexAll), which a step that reads past what it does not look at
 	// reads over.
@@ -189,7 +204,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	r.operand = o.Operand
 	r.label = o.Label
 	r.absent = o.Absent
-	r.undefined = false
+	r.undefined, r.gone = false, false
 	r.depth = 0
 	r.pending = r.pending[:0]
 	r.tooComplex = false
@@ -214,7 +229,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 		return Result{}, false
 	}
 	r.at.start = start
-	return Result{Value: r.slot(r.depth - 1), Float: r.mode == float, Undefined: r.undefined, Start: r.at.start, End: r.at.end}, true
+	return Result{Value: r.slot(r.depth - 1), Float: r.mode == float, Undefined: r.undefined, Gone: r.gone, Start: r.at.start, End: r.at.end}, true
 }
 
 // fail returns the error that has been set, blaming the bytes at.
@@ -718,6 +733,7 @@ func (r *Resolver) checkUndefined() (undefined, ok bool) {
 		}
 		return true, false
 	}
+	r.gone = r.gone || r.absent != nil && r.absent.Gone(name)
 	return true, true
 }
 

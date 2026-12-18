@@ -231,11 +231,23 @@ func (p *methodPass) call(anchor byte, sub token.Token) *token.Error {
 	if err := p.put(anchor); err != nil {
 		return err
 	}
-	if err := p.parameters(int(sub.Value&0xFF00) >> 8); err != nil {
+	if err := p.callParameters(sub); err != nil {
 		return err
 	}
 	p.edge(Call, sub)
 	return p.emit(0x05, byte(sub.Value))
+}
+
+// callParameters compiles the parameters of a call of the method of this object
+// sub, as many as its declaration counts: or, for a method whose declaration
+// failed before it counted them, as many as the call gives, in parentheses or
+// none.
+func (p *methodPass) callParameters(sub token.Token) *token.Error {
+	n := int(sub.Value&0xFF00) >> 8
+	if n == anyParams {
+		return p.anyParameters()
+	}
+	return p.parameters(n)
 }
 
 // try compiles \sub or \obj.pub, a call that catches an ABORT, after the
@@ -406,7 +418,7 @@ func (p *methodPass) cogNew(value int32) *token.Error {
 // its parameters, the constant that names it, which records the edge, the
 // stack after a comma, and the ")" and the start of the cog, 0x15.
 func (p *methodPass) spinCog(sub token.Token) *token.Error {
-	if err := p.parameters(int(sub.Value&0xFF00) >> 8); err != nil {
+	if err := p.callParameters(sub); err != nil {
 		return err
 	}
 	p.edge(CogSpin, sub)

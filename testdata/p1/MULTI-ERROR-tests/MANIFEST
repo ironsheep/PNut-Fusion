@@ -38,6 +38,16 @@ case child_lacking_members
 	step top.spin:9 replace 9 "k.nosuch2(x)" "1"
 	step top.spin:10 replace 10 "k.nosuch3" "1"
 
+# A constant that follows an operator at the end of its line runs on to the next
+# line, and the error is found there: both lines are one failed item. The name
+# that starts the second line is defined by the repaired source, so its uses are
+# silent, and the error of the method after them is reported.
+case con_run_on
+	file top.spin
+	run top.spin quiet
+	step top.spin:3 replace 2 "5 +" "5"
+	step top.spin:7 blank 7
+
 # A line of data that fails has a size not known, so the error of a FIT that
 # depends on the address after it is not reported: the reference reports it once
 # the line is repaired.
@@ -72,6 +82,35 @@ case error_directive_ends
 	file top.spin
 	run top.spin quiet
 	stop top.spin:2 barrier "#error:  stop here"
+
+# A constant whose definition fails is reported at its definition: the constants
+# that read it and its uses in a method are silent, and the error of the method
+# after them is reported.
+case failed_con_uses
+	file top.spin
+	run top.spin quiet
+	step top.spin:2 replace 2 "5 5" "5"
+	step top.spin:9 blank 9
+
+# An enumeration item that fails leaves the counter unknown to the next #: the
+# items after it are silent where they are used, and the items after the # have
+# their values, whose division by zero is reported.
+case failed_enum_item
+	file top.spin
+	run top.spin quiet
+	step top.spin:2 replace 2 "GREEN +" "GREEN"
+	step top.spin:8 replace 8 "Q - 11" "Q - 10"
+
+# A method header that fails before its parameters are counted takes every
+# call: its calls, with any number of parameters, are silent, and the error of
+# the method that makes them is reported. Once the header is repaired, the
+# reference checks the calls' counts.
+case failed_method_header
+	file top.spin
+	run top.spin quiet
+	step top.spin:7 replace 7 "a b" "a, b"
+	step top.spin:2 blank 2
+	stop top.spin:3 call-count "Expected \",\""
 
 # A size in a method's header is read in the first pass, so a constant defined
 # after the line that uses it is not yet there and is reported before the errors

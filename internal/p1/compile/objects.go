@@ -114,15 +114,37 @@ func (o *Object) objBlock(r *reader) *token.Error {
 			r.backup()
 			return nil
 		case tok.Type != symbols.Undefined:
-			return r.fail(errtext.ExpectedUniqueObjectName)
+			// The name is taken: the line declares no child.
+			if err := r.fail(errtext.ExpectedUniqueObjectName); !o.failure(err) {
+				return err
+			}
+			r.resumeAt()
+			continue
 		}
 		o.beginLine(tok.Pos.Line)
 		err = o.objLine(r, tok.Name, tok.Pos.Line)
 		o.Image.endOther()
 		if err != nil {
-			return err
+			if !o.failure(err) {
+				return err
+			}
+			o.failedObject(tok.Name)
+			r.resumeAt()
 		}
 	}
+}
+
+// failedObject enters the name of an OBJ line that failed as a child that is not
+// there, unless the line declared it before it failed: a child that is not
+// walked, and has every member.
+func (o *Object) failedObject(name string) {
+	if e, ok := o.Symbols.Find(name); ok && e.Type == symbols.Obj {
+		return
+	}
+	file := wildFile + min(o.gone.wild, 0x7F)
+	o.gone.wild++
+	o.Symbols.Add(name, symbols.Obj, int32(file)<<8, 0)
+	o.MarkAbsent(file)
 }
 
 // objLine reads the rest of the OBJ line, line n of the text, that declares
@@ -407,6 +429,11 @@ func appendConstants(in objfile.Interface, cs []expr.Constant) objfile.Interface
 // and sets Clock. An error blames the object's first CON designator
 // (clock.Where).
 func (o *Object) DetermineClock() *token.Error {
+	if slices.ContainsFunc(clock.Names, o.isGone) {
+		// A constant the rules read has no value the compile knows: the clock is
+		// unknown, and no rule is judged on it.
+		return nil
+	}
 	res, msg := clock.Determine(o.Symbols)
 	if msg != "" {
 		start, end := clock.Where(o.Text)

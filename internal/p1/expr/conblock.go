@@ -59,7 +59,8 @@ func Constants(f *token.File, syms *symbols.Table, pass Pass) ([]Constant, *toke
 // With absent set, the second pass goes on past a name no table has, or a
 // constant a child lacks, which absent is told of: the constant whose
 // expression uses it is left with no value (Absences.NoValue), and so is each
-// name of an enumeration after an item with none.
+// name of an enumeration after an item with none. An item that fails is
+// reported to absent (Absences.Failed), and the pass goes on at the next one.
 func ConstantsListed(f *token.File, syms *symbols.Table, pass Pass, room func(n int) bool, absent Absences) ([]Constant, *token.Error) {
 	c := &conPass{r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass, room: room, absent: absent}
 	if !c.blocks() {
@@ -86,6 +87,10 @@ type conPass struct {
 	// could not be resolved yet.
 	enumValid bool
 	enumValue int32
+	// enumFailed is set when an item of the block failed: the enumeration then
+	// has no known value until its next "#", in the first pass as in the second,
+	// since no later pass will find one.
+	enumFailed bool
 
 	// verify is set while the item being read starts with a constant that is
 	// already defined, whose type and value are those verified.
@@ -99,7 +104,7 @@ func (c *conPass) blocks() bool {
 	r := c.r
 	var eof, ok bool
 	for !eof {
-		c.enumValid, c.enumValue = true, 0
+		c.enumValid, c.enumValue, c.enumFailed = true, 0, false
 		blockEnded := false
 		for !eof && !blockEnded {
 			if eof, ok = r.next(); !ok {
@@ -109,45 +114,15 @@ func (c *conPass) blocks() bool {
 				continue
 			}
 			for !eof {
-				c.verify = false
-				switch r.tok.Type {
-				case symbols.Con, symbols.ConFloat:
-					if !c.second {
-						r.err = errtext.ExpectedUniqueConstantName
-						return false
-					}
-					c.verify, c.verifyType, c.verifyValue = true, r.tok.Type, r.tok.Value
-					if !c.item() {
-						return false
-					}
-				case symbols.Undefined:
-					if !c.item() {
-						return false
-					}
-				case symbols.Pound:
-					res, ok := r.resolve(c.options(true))
-					if !ok {
-						return false
-					}
-					c.enumValid = !res.Undefined
-					if c.enumValid {
-						c.enumValue = res.Value
-					}
-				case symbols.Block:
-					r.cur.Backup()
-					blockEnded = true
-				default:
-					r.err = errtext.ExpectedUniqueConstantName
-					return false
-				}
-				if blockEnded {
-					break
-				}
-				comma, ok := c.commaOrEnd()
+				more, ended, ok := c.listItem()
 				if !ok {
 					return false
 				}
-				if !comma {
+				if ended {
+					blockEnded = true
+					break
+				}
+				if !more {
 					break
 				}
 				if eof, ok = r.next(); !ok {
@@ -162,6 +137,96 @@ func (c *conPass) blocks() bool {
 		}
 	}
 	return true
+}
+
+// listItem reads the item that starts with the element read last, and the comma
+// or the end of the line after it. more reports that another item follows on the
+// line, and ended that the element is a block designator, which is left to be
+// read again. ok is false when the pass ends at an error.
+//
+// In a pass that goes on past errors, an item that fails is reported, and the
+// pass goes on at the next item: the names the item defines or may have hidden
+// have no value, and nor has the enumeration until its next "#". Every pass after
+// it passes the item over in the same way.
+func (c *conPass) listItem() (more, ended, ok bool) {
+	r := c.r
+	at := r.cur.Mark() - 1
+	if c.absent != nil {
+		if end, failed := c.absent.Failure(at); failed {
+			c.enumFailed, c.enumValid = true, false
+			return c.resume(end)
+		}
+	}
+	name, free := r.tok.Name, r.tok.Type == symbols.Undefined
+	defined := len(c.defined)
+	more, ended, ok = c.readItem()
+	if ok || c.absent == nil || r.skippable || !errtext.PerItem(r.err) {
+		return more, ended, ok
+	}
+	err := r.fail()
+	end, names := r.f.FailedItem(at, r.cur.Mark()-1)
+	if free && name != "" {
+		names = append(names, name)
+	}
+	if len(c.defined) > defined {
+		// The item gave its name a value before it failed, which is not the
+		// source's: the name is no more defined than before.
+		c.defined = c.defined[:defined]
+		c.syms.Add(name, symbols.Undefined, 0, 0)
+	}
+	if !c.absent.Failed(err, at, end, names) {
+		return false, false, false
+	}
+	r.err = ""
+	c.enumFailed, c.enumValid = true, false
+	return c.resume(end)
+}
+
+// resume goes on after an item that failed, whose comma or end of line is the
+// token at index end.
+func (c *conPass) resume(end int) (more, ended, ok bool) {
+	c.r.cur.Seek(end)
+	more, ok = c.commaOrEnd()
+	return more, false, ok
+}
+
+// readItem reads the item that starts with the element read last, and the comma
+// or the end of the line after it.
+func (c *conPass) readItem() (more, ended, ok bool) {
+	r := c.r
+	c.verify = false
+	switch r.tok.Type {
+	case symbols.Con, symbols.ConFloat:
+		if !c.second {
+			r.err = errtext.ExpectedUniqueConstantName
+			return false, false, false
+		}
+		c.verify, c.verifyType, c.verifyValue = true, r.tok.Type, r.tok.Value
+		if !c.item() {
+			return false, false, false
+		}
+	case symbols.Undefined:
+		if !c.item() {
+			return false, false, false
+		}
+	case symbols.Pound:
+		res, ok := r.resolve(c.options(true))
+		if !ok {
+			return false, false, false
+		}
+		c.enumValid, c.enumFailed = !res.Undefined, res.Gone
+		if c.enumValid {
+			c.enumValue = res.Value
+		}
+	case symbols.Block:
+		r.cur.Backup()
+		return false, true, true
+	default:
+		r.err = errtext.ExpectedUniqueConstantName
+		return false, false, false
+	}
+	more, ok = c.commaOrEnd()
+	return more, false, ok
 }
 
 // nextBlock reads on to the next CON designator, which must start its line, and
@@ -223,7 +288,7 @@ func (c *conPass) item() bool {
 		if !res.Undefined {
 			return c.assign(name, at, res.Float, res.Value)
 		}
-		c.noValue(name)
+		c.noValue(name, res.Gone)
 	case symbols.LeftB:
 		res, ok := r.resolve(c.options(true))
 		if !ok || !r.expect(symbols.RightB) {
@@ -231,12 +296,13 @@ func (c *conPass) item() bool {
 		}
 		if res.Undefined {
 			c.enumValid = false
+			c.enumFailed = c.enumFailed || res.Gone
 		} else if c.enumValid {
 			value := c.enumValue
 			c.enumValue = res.Value + value
 			return c.assign(name, at, false, value)
 		}
-		c.noValue(name)
+		c.noValue(name, c.enumFailed)
 	case symbols.Comma, symbols.End:
 		r.cur.Backup()
 		if c.enumValid {
@@ -244,7 +310,7 @@ func (c *conPass) item() bool {
 			c.enumValue = 1 + value
 			return c.assign(name, at, false, value)
 		}
-		c.noValue(name)
+		c.noValue(name, c.enumFailed)
 	default:
 		r.err = errtext.ExpectedConItemEnd
 		return false
@@ -259,9 +325,11 @@ func (c *conPass) options(integer bool) Options {
 }
 
 // noValue tells the pass's Absences that the constant name has no value. Before
-// the second pass a later one may find it; on the second none will.
-func (c *conPass) noValue(name string) {
-	if c.second && c.absent != nil {
+// the second pass a later one may find it; on the second none will. gone is set
+// when none will in the first pass either: the value depends on a name whose
+// definition failed, or on an enumeration whose item did.
+func (c *conPass) noValue(name string, gone bool) {
+	if (c.second || gone) && c.absent != nil {
 		c.absent.NoValue(name)
 	}
 }

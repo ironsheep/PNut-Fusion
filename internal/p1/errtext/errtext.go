@@ -158,6 +158,18 @@ func IsLimit(msg Error) bool {
 	return strings.HasPrefix(string(msg), "Object exceeds ") && strings.HasSuffix(string(msg), " bytes (before distilling)")
 }
 
+// PerItem reports whether msg is the error of the one definition that has it, a
+// CON item, a VAR item, an OBJ line or a method header, which the compile can
+// pass over. It is not for a limit, nor for the error of a table that is full,
+// which every definition after it meets again.
+func PerItem(msg Error) bool {
+	switch msg {
+	case PubConListOverflow, TooManyObjects, TooManySubroutines, SymbolTableFull:
+		return false
+	}
+	return !IsLimit(msg)
+}
+
 // ObjectExceeds is the text for an object image that outgrows limit bytes,
 // the most it may hold: ObjectTooBig for the default limit, of 128 KiB, and
 // otherwise a text that names the limit, which OpenSpin's does not.

@@ -1,0 +1,2 @@
+top.spin:2:error:Expected "=" "[" "," or end of line
+top.spin:8:error:String characters must range from 1 to 255
