@@ -12,14 +12,21 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 )
 
-// isSpinForm reports whether k is a form of Spin2's expressions, variables and
-// literals, and not one of PASM2 or of a DAT block's data.
+// isSpinForm reports whether k is a form the bank of programs covers: one of
+// Spin2, or of DEBUG, and not one of PASM2 or of a DAT block's data.
 func isSpinForm(k langform.Key) bool {
 	switch k.Kind {
-	case langform.Operator, langform.Method, langform.Separator, langform.Variable, langform.Literal:
+	case langform.Operator, langform.Method, langform.Separator, langform.Variable, langform.Literal,
+		langform.Declaration, langform.Constant:
 		return true
 	case langform.Keyword:
-		return k.Name == "_" || slices.Contains([]string{symbols.ExprValue, symbols.ExprOverride, symbols.ExprFloat}, k.Form)
+		dataForms := []string{symbols.DataValue, symbols.DataNone, symbols.DataOverride, symbols.DataCount, symbols.DataString,
+			symbols.DataFloat, symbols.DataLowest, symbols.DataHighest, symbols.DataStruct}
+		return !strings.HasPrefix(k.Name, "FVAR") && !slices.Contains(dataForms, k.Form)
+	case langform.Directive:
+		return k.Form == symbols.PaddedVar || k.Form == symbols.PaddedLocal
+	case langform.Instruction:
+		return k.Name == "DEBUG"
 	}
 	return false
 }
@@ -67,10 +74,11 @@ func constantProgram(e string) string {
 }
 
 // spinBankProgram is a program of the bank, with the keys it is to record of
-// the names those keys have.
+// the names those keys have, compiled in a build with DEBUG if debug is set.
 type spinBankProgram struct {
-	src  string
-	want []langform.Key
+	src   string
+	want  []langform.Key
+	debug bool
 }
 
 func operatorKeys(name string, forms ...string) []langform.Key {
@@ -94,7 +102,7 @@ func operatorSource(op symbols.OpInfo, a, b string) string {
 func operatorPrograms() []spinBankProgram {
 	var all []spinBankProgram
 	add := func(line, name string, forms ...string) {
-		all = append(all, spinBankProgram{spinProgram(line), operatorKeys(name, forms...)})
+		all = append(all, spinBankProgram{src: spinProgram(line), want: operatorKeys(name, forms...)})
 	}
 	for oc := symbols.Opcode(0); oc <= symbols.OcTernary; oc++ {
 		op := oc.Info()
@@ -111,8 +119,8 @@ func operatorPrograms() []spinBankProgram {
 		if op.Float && symbols.FoldForm(op.Op, true) != symbols.OpFolded {
 			add("r := "+operatorSource(op, "5", "(7)"), name, symbols.OpFoldedInteger)
 			all = append(all,
-				spinBankProgram{constantProgram(operatorSource(op, "5", "(7)")), operatorKeys(name, symbols.OpFoldedInteger)},
-				spinBankProgram{constantProgram(operatorSource(op, "1.5", "(2.5)")), operatorKeys(name, symbols.OpFoldedFloat)})
+				spinBankProgram{src: constantProgram(operatorSource(op, "5", "(7)")), want: operatorKeys(name, symbols.OpFoldedInteger)},
+				spinBankProgram{src: constantProgram(operatorSource(op, "1.5", "(2.5)")), want: operatorKeys(name, symbols.OpFoldedFloat)})
 		} else {
 			add("r := "+operatorSource(op, "5", "(7)"), name, symbols.OpFolded)
 		}
@@ -136,7 +144,7 @@ func variablePrograms() []spinBankProgram {
 		for _, form := range forms {
 			keys = append(keys, formKey(langform.Variable, name, form))
 		}
-		all = append(all, spinBankProgram{spinProgram(line), keys})
+		all = append(all, spinBankProgram{src: spinProgram(line), want: keys})
 	}
 	for _, v := range []struct{ text, holder, way string }{
 		{"va", symbols.VarHolder, symbols.First16},
@@ -211,7 +219,7 @@ func variablePrograms() []spinBankProgram {
 	add("[pl]++", symbols.PointerValue, symbols.Modified, symbols.StepShort)
 	add("r := pl[++]", symbols.PointerValue, symbols.Modified, symbols.StepShort)
 	add("pg[++].a[1]~", symbols.PointerValue, symbols.Modified, symbols.StepLong)
-	all = append(all, spinBankProgram{"PUB main(^byte q)\n  [q]++\n", []langform.Key{
+	all = append(all, spinBankProgram{src: "PUB main(^byte q)\n  [q]++\n", want: []langform.Key{
 		formKey(langform.Variable, symbols.PointerValue, symbols.Modified),
 		formKey(langform.Variable, symbols.PointerValue, symbols.StepOne),
 	}})
@@ -237,10 +245,10 @@ func constantPrograms() []spinBankProgram {
 		{"5", "in the bytecode"}, {"$63", "byte"}, {"!$63", "byte, inverted"}, {"$1000", "one bit"}, {"!$1000", "one bit, inverted"},
 		{"$FFF", "low bits"}, {"!$FFF", "low bits, inverted"}, {"$1234", "word"}, {"!$1234", "word, inverted"}, {"$1234_5678", "long"},
 	} {
-		all = append(all, spinBankProgram{spinProgram("r := " + c.v), []langform.Key{formKey(langform.Literal, symbols.ConstantCode, c.form)}})
+		all = append(all, spinBankProgram{src: spinProgram("r := " + c.v), want: []langform.Key{formKey(langform.Literal, symbols.ConstantCode, c.form)}})
 	}
 	for _, v := range []string{"-1", "14", "15", "255", "257", "65534", "-2", "-256", "-258", "-65535"} {
-		all = append(all, spinBankProgram{spinProgram("r := " + v), []langform.Key{formKey(langform.Literal, symbols.ConstantEdge, v)}})
+		all = append(all, spinBankProgram{src: spinProgram("r := " + v), want: []langform.Key{formKey(langform.Literal, symbols.ConstantEdge, v)}})
 	}
 	return all
 }
@@ -364,7 +372,7 @@ func otherPrograms(t *testing.T) []spinBankProgram {
 		case want[0].Kind == langform.Literal:
 			src = "PUB main(i) : r\n  " + p.line + "\n" // with no other number
 		}
-		all = append(all, spinBankProgram{src, want})
+		all = append(all, spinBankProgram{src: src, want: want})
 	}
 	return all
 }
@@ -381,12 +389,12 @@ func formOf(t *testing.T, text string) langform.Key {
 	return langform.Key{}
 }
 
-// spinForms compiles src, whose DEBUG it leaves out, and returns the Spin2 forms
-// it recorded.
-func spinForms(t *testing.T, src string) ([]langform.Key, error) {
+// spinForms compiles src, in a build with DEBUG if debug is set, and returns the
+// forms of the bank it recorded.
+func spinForms(t *testing.T, src string, debug bool) ([]langform.Key, error) {
 	t.Helper()
 	s, toks := debugSession(t, src)
-	s.opts.Debug, s.opts.Forms = false, true
+	s.opts.Debug, s.opts.Forms, s.opts.Objects = debug, true, leafObjects{}
 	res, err := s.Compile(toks)
 	if err != nil {
 		return nil, err
@@ -398,10 +406,11 @@ func spinForms(t *testing.T, src string) ([]langform.Key, error) {
 // recorded that is not on the list. Of the names a program is for, it records
 // the forms it is for and no others.
 func TestSpinForms(t *testing.T) {
-	programs := slices.Concat(operatorPrograms(), variablePrograms(), constantPrograms(), otherPrograms(t))
+	programs := slices.Concat(operatorPrograms(), variablePrograms(), constantPrograms(), otherPrograms(t),
+		statementPrograms(t), debugPrograms(t), declarationPrograms(t), settingPrograms(t))
 	covered := make(map[langform.Key]bool)
 	for _, p := range programs {
-		got, err := spinForms(t, p.src)
+		got, err := spinForms(t, p.src, p.debug)
 		if err != nil {
 			t.Errorf("%v\n%s", err, strings.TrimPrefix(p.src, spinDeclarations))
 			continue
@@ -419,9 +428,7 @@ func TestSpinForms(t *testing.T) {
 		}
 	}
 	for _, k := range symbols.LanguageForms() {
-		// A method of an object needs two files.
-		inTree := k.Name == "@" && (k.Form == symbols.AtObjectMethod || k.Form == symbols.AtIndexMethod)
-		if isSpinForm(k) && !covered[k] && !inTree {
+		if isSpinForm(k) && !covered[k] {
 			t.Errorf("%q is on the list and no program here has it", k)
 		}
 		delete(covered, k)
@@ -502,7 +509,7 @@ func TestFormsOfTriedConstants(t *testing.T) {
 		{"r := (1 + 2) * 3", []string{"operator * folded integer", "operator + folded integer", "operator := statement"}},
 		{"r := -(i)", []string{"operator -x run time", "operator := statement"}},
 	} {
-		forms, err := spinForms(t, spinProgram(tc.line))
+		forms, err := spinForms(t, spinProgram(tc.line), false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -511,7 +518,7 @@ func TestFormsOfTriedConstants(t *testing.T) {
 			t.Errorf("%s: got %q, want %q", tc.line, got, tc.want)
 		}
 	}
-	forms, err := spinForms(t, spinProgram("vl[1 + 1] := i"))
+	forms, err := spinForms(t, spinProgram("vl[1 + 1] := i"), false)
 	if err != nil {
 		t.Fatal(err)
 	}

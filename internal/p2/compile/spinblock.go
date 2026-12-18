@@ -398,6 +398,7 @@ func (o *object) compileUntilStable(body blockBody, sub int) error {
 // in the shortest form for its value.
 func (o *object) compileBlockAddress(i int) {
 	a := uint32(o.blocks.read(i))
+	start := o.image.offset() + 1 // past the bytecode
 	switch {
 	case a > 0xFFFF:
 		o.emit(spin2.BcConRflong)
@@ -409,6 +410,7 @@ func (o *object) compileBlockAddress(i int) {
 		o.emit(spin2.BcConRfbyte)
 		o.image.put(byte(a))
 	}
+	o.image.emitted(formKey(langform.Literal, symbols.BlockAddress, symbols.BytesForm(o.image.offset()-start)))
 }
 
 // compileBlockBranch writes a branch to label i of the innermost block.
@@ -420,7 +422,15 @@ func (o *object) compileBlockBranch(i int, bc spin2.ByteCode) {
 // end of the branch's bytecode.
 func (o *object) compileBranch(bc spin2.ByteCode, addr int) {
 	o.emit(bc)
-	o.emitRfvars(uint32(addr - o.image.offset()))
+	start := o.image.offset()
+	o.emitRfvars(uint32(addr - start))
+	o.image.emitted(formKey(langform.Literal, symbols.BranchDistance, symbols.BytesForm(o.image.offset()-start)))
+}
+
+// emittedStatement records a form of the statement whose keyword is name, at the
+// last byte written.
+func (o *object) emittedStatement(name, form string) {
+	o.image.emitted(formKey(langform.Keyword, name, form))
 }
 
 // here sets label i of the innermost block to the current offset.
@@ -689,8 +699,12 @@ func (o *object) cbIf() error {
 // ELSE's line.
 func (o *object) blockIfNot(bc spin2.ByteCode) error {
 	c := o.cur
+	name := "IF"
+	if bc == spin2.BcJnz {
+		name = "IFNOT"
+	}
 	slot := 1
-	elseIfOpen := false
+	elseIfOpen, hasElse := false, false
 	for {
 		line := c.mark() - 1
 		if err := o.compileExpression(); err != nil {
@@ -740,6 +754,7 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 			if err := o.compileBlock(o.scopeColumn); err != nil {
 				return err
 			}
+			hasElse = true
 			break
 		}
 		elseIfOpen = true
@@ -747,6 +762,7 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 			return errtext.ElseIfLimit
 		}
 	}
+	o.emittedStatement(name, symbols.IfForm(elseIfOpen, hasElse))
 	o.here(slot)
 	o.here(0)
 	return nil
@@ -812,14 +828,16 @@ func (o *object) blockCase() error {
 				if err != nil {
 					return err
 				}
-				bc := spin2.BcCaseValue
+				bc, form := spin2.BcCaseValue, symbols.CaseValue
 				if isRange {
-					bc = spin2.BcCaseRange
+					bc, form = spin2.BcCaseRange, symbols.CaseRange
 				}
 				o.compileBlockBranch(count, bc)
+				o.emittedStatement("CASE", form)
 				if !c.accept(spin2.TypeComma) {
 					break
 				}
+				o.emittedStatement("CASE", symbols.CaseSeveral)
 			}
 		}
 		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
@@ -854,6 +872,7 @@ func (o *object) blockCase() error {
 	}
 	o.emit(spin2.BcCaseDone)
 	if other {
+		o.emittedStatement("CASE", symbols.CaseOther)
 		o.recordNames(otherMark, otherMark+1)
 		o.image.endLine()
 	}
@@ -1020,6 +1039,7 @@ func (o *object) blockCaseFast() error {
 		line = c.mark()
 		if isOther {
 			c.get()
+			o.emittedStatement("CASE_FAST", symbols.CaseOther)
 		} else {
 			for {
 				lo, hi, err := o.getRange()
@@ -1037,6 +1057,7 @@ func (o *object) blockCaseFast() error {
 				if !c.accept(spin2.TypeComma) {
 					break
 				}
+				o.emittedStatement("CASE_FAST", symbols.CaseSeveral)
 			}
 		}
 		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
@@ -1081,7 +1102,9 @@ func (o *object) getRange() (int, int, error) {
 	}
 	lo := int(int32(v.v))
 	hi := lo
+	form := symbols.CaseValue
 	if o.cur.accept(spin2.TypeDotdot) {
+		form = symbols.CaseRange
 		v, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
 			return 0, 0, err
@@ -1092,8 +1115,10 @@ func (o *object) getRange() (int, int, error) {
 		hi = int(int32(v.v))
 		if lo > hi {
 			lo, hi = hi, lo
+			form = symbols.CaseReversed
 		}
 	}
+	o.emittedStatement("CASE_FAST", form)
 	return lo, hi, nil
 }
 
@@ -1135,7 +1160,13 @@ func (o *object) cbRepeat() error {
 	switch t.Type {
 	case spin2.TypeEnd:
 		o.blocks.setKind(spin2.TypeRepeatCount)
-		return o.optimizeBlock(blockRepeatCount, 0)
+		start := o.image.offset()
+		err := o.optimizeBlock(blockRepeatCount, 0)
+		if err == nil && o.image.offset() == start {
+			// The block wrote nothing, so a kept compile of it has no forms.
+			o.emittedStatement("REPEAT", symbols.RepeatZero)
+		}
+		return err
 	case spin2.TypeWith:
 		o.blocks.setKind(spin2.TypeRepeatCountVar)
 		return o.optimizeBlock(blockRepeatCountVar, 0)
@@ -1174,11 +1205,12 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 		if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
 			return postWhileUntil, err
 		}
-		bc := spin2.BcJnz
+		bc, form := spin2.BcJnz, symbols.RepeatThenWhile
 		if t.Type == spin2.TypeUntil {
-			bc = spin2.BcJz
+			bc, form = spin2.BcJz, symbols.RepeatThenUntil
 		}
 		o.compileBlockBranch(repeatLoop, bc)
+		o.emittedStatement("REPEAT", form)
 		o.recordNames(first-2, first)
 		o.recordNames(last, c.mark())
 		o.image.endLine()
@@ -1188,6 +1220,7 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 		c.back()
 	}
 	o.compileBlockBranch(repeatLoop, spin2.BcJmp)
+	o.emittedStatement("REPEAT", symbols.RepeatForever)
 	o.recordNames(first-2, first)
 	o.here(repeatQuit)
 	return postWhileUntil, nil
@@ -1207,11 +1240,14 @@ func (o *object) blockRepeatCount() error {
 	if ok && v == 0 {
 		return o.skipBlock()
 	}
+	form := symbols.RepeatRunTime
 	if ok {
 		o.compileConstant(v)
+		form = symbols.RepeatConstant
 	} else {
 		o.compileBlockBranch(repeatQuit, spin2.BcTjz)
 	}
+	o.emittedStatement("REPEAT", form)
 	o.recordNames(line, c.mark())
 	o.here(repeatLoop)
 	if err := o.compileBlock(o.scopeColumn); err != nil {
@@ -1244,6 +1280,7 @@ func (o *object) blockRepeatCountVar() error {
 	if err := o.compileVarAssign(v, spin2.BcRepeatVarInitN); err != nil {
 		return err
 	}
+	o.emittedStatement("REPEAT", symbols.RepeatWith)
 	o.recordNames(line, c.mark())
 	o.here(repeatLoop)
 	if err := o.compileBlock(o.scopeColumn); err != nil {
@@ -1269,6 +1306,11 @@ func (o *object) blockRepeatPreWhileUntil(bc spin2.ByteCode) error {
 		return err
 	}
 	o.compileBlockBranch(repeatQuit, bc)
+	form := symbols.RepeatWhile
+	if bc == spin2.BcJnz {
+		form = symbols.RepeatUntil
+	}
+	o.emittedStatement("REPEAT", form)
 	o.recordNames(line, c.mark())
 	if err := o.compileBlock(o.scopeColumn); err != nil {
 		return err
@@ -1301,10 +1343,10 @@ func (o *object) blockRepeatVar() error {
 	if err := o.compileExpression(); err != nil {
 		return err
 	}
-	bc := spin2.BcRepeatVarInit1
+	bc, form := spin2.BcRepeatVarInit1, symbols.RepeatFrom
 	switch c.get().Type {
 	case spin2.TypeStep:
-		bc = spin2.BcRepeatVarInit
+		bc, form = spin2.BcRepeatVarInit, symbols.RepeatStep
 		if err := o.compileExpression(); err != nil {
 			return err
 		}
@@ -1321,6 +1363,7 @@ func (o *object) blockRepeatVar() error {
 	if err := o.compileVarAssign(v, bc); err != nil {
 		return err
 	}
+	o.emittedStatement("REPEAT", form)
 	o.recordNames(line, c.mark())
 	o.here(repeatLoop)
 	if err := o.compileBlock(o.scopeColumn); err != nil {

@@ -24,7 +24,6 @@ var asmOperands = []string{
 	"@here+8,x", "@here+8,#1",
 	"x,x,#1", "x,#1,#1", "x,##1,#1", "#1,x,#1", "x,x,#8", "x,x,x",
 	"_clr", "_set,_set",
-	"(\"a\")",
 }
 
 // asmEffects are what may follow the operands.
@@ -70,14 +69,13 @@ func instructionForms() map[string][]langform.Key {
 // What the compiler accepts is what the list has: every instruction is compiled
 // with each of the operands and each of the effects, and the forms of the
 // programs it accepts are the instruction's forms on the list, no more and no
-// fewer.
+// fewer. DEBUG, which has a list in place of operands, is TestSpinForms's.
 func TestInstructionFormsAreWhatCompiles(t *testing.T) {
 	// The forms the operands above do not give: no reference has the first, and
 	// the others need more than the line.
 	elsewhere := map[string][]string{
 		"CALLD":  {symbols.CalldEffect},
 		"ASMCLK": {symbols.AsmclkRC},
-		"DEBUG":  {symbols.DebugCondition},
 	}
 	list := instructionForms()
 	if len(list) != 359 {
@@ -88,6 +86,9 @@ func TestInstructionFormsAreWhatCompiles(t *testing.T) {
 		b, _ := symbols.Lookup(name, spin2.MaxVersion)
 		info, _ := symbols.InstructionFor(b.Type, b.Value)
 		classes[info.Operand] = true
+		if info.Operand == spin2.OperandDebug {
+			continue
+		}
 		var got []langform.Key
 		for _, operands := range asmOperands {
 			for _, effect := range asmEffects {
@@ -332,27 +333,16 @@ func TestAssemblyForms(t *testing.T) {
 	}
 }
 
-// The forms of DEBUG and ASMCLK that a condition and a clock setting make.
-func TestFormsOfDebugAndAsmclk(t *testing.T) {
-	for _, tc := range []struct {
-		src, name string
-		want      []string
-	}{
-		{"DAT\n  org\n  debug\n", "DEBUG", []string{symbols.DebugAlone}},
-		{"DAT\n  org\n  if_c debug(\"a\")\n", "DEBUG", []string{symbols.DebugCondition, symbols.DebugList}},
-		{"DAT\n  org\n  if_always debug\n", "DEBUG", []string{symbols.DebugAlone}},
-		{"CON\n  _clkfreq = 100_000_000\nDAT\n  org\n  asmclk\n", "ASMCLK", []string{symbols.AsmclkPLL}},
-		{"CON\n  _rcfast\nDAT\n  org\n  asmclk\n", "ASMCLK", []string{symbols.AsmclkRC}},
+// The forms of ASMCLK are those of the clock setting it sets.
+func TestFormsOfAsmclk(t *testing.T) {
+	for setting, want := range map[string]string{
+		"_clkfreq = 100_000_000": symbols.AsmclkPLL,
+		"_rcfast":                symbols.AsmclkRC,
 	} {
 		// A build with DEBUG has no RCFAST clock.
-		keys, ok := asmForms(t, tc.src, tc.name, tc.name == "DEBUG")
-		var got []string
-		for _, k := range keys {
-			got = append(got, k.Form)
-		}
-		slices.Sort(tc.want)
-		if !ok || !slices.Equal(got, tc.want) {
-			t.Errorf("%q, want %q\n%s", got, tc.want, tc.src)
+		keys, ok := asmForms(t, "CON\n  "+setting+"\nDAT\n  org\n  asmclk\n", "ASMCLK", false)
+		if !ok || len(keys) != 1 || keys[0].Form != want {
+			t.Errorf("%s: %q, want %q", setting, keys, want)
 		}
 	}
 }

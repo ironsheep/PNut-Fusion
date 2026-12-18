@@ -432,13 +432,31 @@ func (o *object) ciNextQuit() error {
 	addr := o.blocks.readAt(level, slot)
 	o.noteLabel(level, slot, addr)
 	o.compileBranch(bc, addr)
+	o.emittedNextQuit(quit, level)
 	return nil
+}
+
+// emittedNextQuit records the forms of a NEXT, or a QUIT, of the REPEAT at
+// level: that REPEAT's kind, and the kind of each block it leaves inside it.
+func (o *object) emittedNextQuit(quit bool, level int) {
+	if o.image.forms == nil {
+		return
+	}
+	name := "NEXT"
+	if quit {
+		name = "QUIT"
+	}
+	for l := o.blocks.top(); l > level; l-- {
+		o.emittedStatement(name, symbols.LoopThroughForm(o.blocks.kindAt(l)))
+	}
+	o.emittedStatement(name, symbols.LoopOfForm(o.blocks.kindAt(level)))
 }
 
 // ciReturn compiles RETURN, with the method's results when it has values.
 func (o *object) ciReturn() error {
 	if o.cur.peek() == spin2.TypeEnd {
 		o.emit(spin2.BcReturnResults)
+		o.emittedStatement("RETURN", symbols.NoValue)
 		return nil
 	}
 	if o.results == 0 {
@@ -448,6 +466,7 @@ func (o *object) ciReturn() error {
 		return err
 	}
 	o.emit(spin2.BcReturnArgs)
+	o.emittedStatement("RETURN", symbols.WithValue)
 	return nil
 }
 
@@ -455,12 +474,14 @@ func (o *object) ciReturn() error {
 func (o *object) ciAbort() error {
 	if o.cur.peek() == spin2.TypeEnd {
 		o.emit(spin2.BcAbort0)
+		o.emittedStatement("ABORT", symbols.NoValue)
 		return nil
 	}
 	if err := o.compileExpression(); err != nil {
 		return err
 	}
 	o.emit(spin2.BcAbortArg)
+	o.emittedStatement("ABORT", symbols.WithValue)
 	return nil
 }
 
@@ -468,6 +489,7 @@ func (o *object) ciAbort() error {
 // bytecode, and each other value, or method called for its side effect.
 func (o *object) ciSend() error {
 	c := o.cur
+	emitted := func(form string) { o.image.emitted(formKey(langform.Variable, "SEND", form)) }
 	if err := c.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
 		return err
 	}
@@ -506,6 +528,7 @@ func (o *object) ciSend() error {
 					}
 				}
 			}
+			emitted(symbols.SendBytes)
 		} else {
 			pushed, err := o.compileParameterSend()
 			if err != nil {
@@ -513,6 +536,9 @@ func (o *object) ciSend() error {
 			}
 			if pushed {
 				o.emit(spin2.BcCallSend)
+				emitted(symbols.SendValue)
+			} else {
+				emitted(symbols.SendMethod)
 			}
 		}
 		more, err := o.commaOrRightParen()

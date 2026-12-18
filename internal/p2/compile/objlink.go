@@ -392,6 +392,9 @@ func (u *objUnit) Finish() (*built, int, error) {
 		}
 		return &built{o: o, name: o.name, iface: o.interfaceEntries(), baud: u.leftBaud()}, 0, nil
 	}
+	if u.top {
+		o.noteSettings()
+	}
 	if o.pasmMode {
 		if err := o.compileDat(); err != nil {
 			return nil, 0, err

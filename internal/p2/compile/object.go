@@ -174,11 +174,15 @@ type object struct {
 	debugEnd int
 
 	// uses are what the tokens name where their types do not say, by index, and
-	// constantNames the built-in names the values of the object's constants were
-	// made of, by the constant's name. Both are nil until there is one, and in a
-	// compile that records no forms.
-	uses          []nameUse
-	constantNames map[string][]langform.Key
+	// constantKeys what each of the object's constants is made of, by its name:
+	// the built-in names of its value and the forms of its definition. debugForms
+	// are the forms the DEBUG statement being compiled has so far, and clockKeys
+	// those of the constants the clock setting is made from. All are nil until
+	// there is one, and in a compile that records no forms.
+	uses         []nameUse
+	constantKeys map[string][]langform.Key
+	debugForms   []string
+	clockKeys    []langform.Key
 
 	// rec records what the object's code names, for a compile given an
 	// Analysis; nil otherwise.

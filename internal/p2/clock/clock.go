@@ -128,9 +128,9 @@ func Determine(lookup Lookup, debug bool) (Config, error) {
 		if err != nil {
 			return Config{}, err
 		}
-		caps := uint32(modePLL30pf)
-		if xtl >= pllCapSplit {
-			caps = modePLL15pf
+		caps := uint32(modePLL15pf)
+		if SlowCrystal(xtl) {
+			caps = modePLL30pf
 		}
 		cfg = Config{Mode: mode | caps, Freq: freq, XinFreq: uint32(xtl)}
 	case bitCLKFREQ | bitXinFreq:
@@ -140,9 +140,9 @@ func Determine(lookup Lookup, debug bool) (Config, error) {
 		}
 		cfg = Config{Mode: mode | modePLLNoCp, Freq: freq, XinFreq: uint32(xin)}
 	case bitXtlFreq:
-		mode := uint32(modeXI30pf)
-		if xtl >= pllCapSplit {
-			mode = modeXI15pf
+		mode := uint32(modeXI15pf)
+		if SlowCrystal(xtl) {
+			mode = modeXI30pf
 		}
 		cfg = Config{Mode: mode, Freq: uint32(xtl), XinFreq: uint32(xtl)}
 	case bitXinFreq:
@@ -156,6 +156,10 @@ func Determine(lookup Lookup, debug bool) (Config, error) {
 	}
 	return cfg, nil
 }
+
+// SlowCrystal reports whether a crystal of freq Hz has the larger capacitance,
+// as one below 16 MHz has.
+func SlowCrystal(freq float64) bool { return freq < pllCapSplit }
 
 // The limits of the PLL's input and output, and of what a setting may
 // ask of the VCO.

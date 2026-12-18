@@ -309,7 +309,8 @@ func LanguageForms() []langform.Key {
 			add(langform.Instruction, name, info.forms())
 		}
 	}
-	for _, s := range slices.Concat(sharedForms, spinForms, operatorForms(), variableForms(), literalForms()) {
+	for _, s := range slices.Concat(sharedForms, spinForms, operatorForms(), variableForms(), literalForms(),
+		statementForms(), declarationForms()) {
 		add(s.kind, s.name, s.forms)
 	}
 	slices.SortFunc(keys, langform.Compare)

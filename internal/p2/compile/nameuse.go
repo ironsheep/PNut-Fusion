@@ -26,6 +26,11 @@ const (
 	useInstruction
 	// useDebugCommand is a word that is a command of a DEBUG statement.
 	useDebugCommand
+	// useObjectInteger, useObjectFloat and useObjectStruct are the name of a
+	// child object's constant or structure after the object's name.
+	useObjectInteger
+	useObjectFloat
+	useObjectStruct
 )
 
 // noteUse notes what the tokens from index from up to to name.
@@ -63,6 +68,15 @@ func (o *object) namesOf(from, to int) []langform.Key {
 		switch {
 		case use == useNone:
 			continue
+		case use == useObjectInteger:
+			keys = append(keys, formKey(langform.Constant, symbols.ObjectConstant, symbols.IntegerType))
+			continue
+		case use == useObjectFloat:
+			keys = append(keys, formKey(langform.Constant, symbols.ObjectConstant, symbols.FloatType))
+			continue
+		case use == useObjectStruct:
+			keys = append(keys, formKey(langform.Keyword, "STRUCT", symbols.StructOfObject))
+			continue
 		case isStringCharacter(t):
 			form := symbols.StringOne
 			if i > from && o.cur.toks[i-1].MidString || i+1 < to && o.cur.toks[i+1].MidString {
@@ -73,7 +87,7 @@ func (o *object) namesOf(from, to int) []langform.Key {
 		case t.Name == "":
 			continue
 		case t.Type == spin2.TypeUndefined:
-			keys = append(keys, o.constantNames[t.Name]...)
+			keys = append(keys, o.constantKeys[t.Name]...)
 			continue
 		case isNumber(t.Type) && !isNameStart(t.Name[0]):
 			name, forms := symbols.LiteralForms(t.Name, t.Len-len(`%""`))
@@ -180,17 +194,32 @@ func (o *object) declareNames(from int) {
 	}
 }
 
-// keepConstantNames keeps the names the value of the constant name was made of,
-// which are the tokens from index from up to the cursor. They are used where the
-// constant is.
-func (o *object) keepConstantNames(name string, from int) {
+// declareForm records a form of a declaration.
+func (o *object) declareForm(name, form string) {
+	o.image.forms.Declare(formKey(langform.Declaration, name, form))
+}
+
+// keepConstant keeps what the constant name, whose value pass p found, is made
+// of: the names of its value, which are the tokens from index from up to the
+// cursor, and the forms of its definition. They are used where the constant is.
+func (o *object) keepConstant(p conPass, name string, from int, forms ...string) {
 	if o.image.forms == nil {
 		return
 	}
-	if keys := o.namesOf(from, o.cur.mark()); len(keys) > 0 {
-		if o.constantNames == nil {
-			o.constantNames = make(map[string][]langform.Key)
+	var keys []langform.Key
+	if _, ok := o.override(name); ok {
+		forms = []string{symbols.ConOverridden} // the definition gives no value
+	} else {
+		keys = o.namesOf(from, o.cur.mark())
+		if p.number > 1 {
+			forms = append(forms, symbols.ConPassForm(p.number))
 		}
-		o.constantNames[name] = langform.Union(keys)
 	}
+	for _, form := range forms {
+		keys = append(keys, formKey(langform.Declaration, symbols.ConDeclaration, form))
+	}
+	if o.constantKeys == nil {
+		o.constantKeys = make(map[string][]langform.Key)
+	}
+	o.constantKeys[name] = langform.Union(keys)
 }

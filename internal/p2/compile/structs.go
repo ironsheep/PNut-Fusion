@@ -5,6 +5,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 )
 
 // maxStructures is the number of structures an object defines at most.
@@ -82,6 +83,7 @@ func (o *object) buildStruct() (uint32, error) {
 		if err := o.structEnter(rec.recLen); err != nil {
 			return 0, err
 		}
+		o.declareForm(symbols.StructDeclaration, symbols.StructCopy)
 		return o.addStruct(rec), nil
 	}
 	if !c.accept(spin2.TypeLeft) {
@@ -128,17 +130,21 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 		return false, err
 	}
 	typeLen := 1
+	declare := func(form string) { o.declareForm(symbols.StructDeclaration, form) }
 	switch c.cur.Type {
 	case spin2.TypeSize:
 		m.size = uint32(c.cur.Value)
 		unit = 1 << m.size
+		declare(symbols.SizeNames[m.size])
 	case spin2.TypeConStruct:
 		m.size, m.nested = memberStruct, o.structRecords[c.cur.Value]
 		unit = m.nested.size
 		typeLen += m.nested.recLen
+		declare(symbols.TypeStructure)
 	default:
 		m.size, unit = 2, 4
 		c.back()
+		declare(symbols.TypeNone)
 	}
 	if err := enter(typeLen); err != nil {
 		return false, err
@@ -153,6 +159,7 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 	default:
 		c.back()
 		nameless = true
+		declare(symbols.StructNameless)
 	}
 	if err := enter(1 + len(m.name)); err != nil {
 		return false, err
@@ -162,6 +169,7 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 		if count, err = o.memberCount(unit); err != nil {
 			return false, err
 		}
+		declare(symbols.WithCount)
 	}
 	if elem := uint64(unit) * uint64(count); elem > objSizeLimit {
 		return false, errtext.StructSizeMember
@@ -174,6 +182,9 @@ func (o *object) structMember(rec *structRecord, first bool) (more bool, err err
 		}
 		if m.bitfields, err = o.bitfields(8<<m.size, enter); err != nil {
 			return false, err
+		}
+		if len(m.bitfields) > 1 {
+			declare(symbols.StructBitfields)
 		}
 	}
 	rec.members = append(rec.members, m)
@@ -244,8 +255,9 @@ func (o *object) bitfields(bits uint32, enter func(int) error) ([]structBitfield
 		if high.v >= bits {
 			return nil, errtext.BitNumber
 		}
-		low := high
+		low, form := high, symbols.StructBit
 		if c.accept(spin2.TypeDotdot) {
+			form = symbols.StructBits
 			if low, err = o.getValue(exprInt, resolveMust); err != nil {
 				return nil, err
 			}
@@ -259,6 +271,7 @@ func (o *object) bitfields(bits uint32, enter func(int) error) ([]structBitfield
 		if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
 			return nil, err
 		}
+		o.declareForm(symbols.StructDeclaration, form)
 		span := high.v - low.v + 1
 		out = append(out, structBitfield{name: name, desc: low.v&0x1F | (span-1)&0x3FF<<5})
 		if err := enter(4 + len(name)); err != nil {

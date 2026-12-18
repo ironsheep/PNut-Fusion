@@ -93,23 +93,45 @@ func TestFormsWrittenOverInPart(t *testing.T) {
 // A block replayed from a kept compile has the forms it had, so the same
 // program gives the same forms with every replay checked by a real compile.
 func TestFormsOfReplayedBlocks(t *testing.T) {
-	toks := lexV(t, spin2.MaxVersion, nestedBlocks)
-	forms := func(verify *ReplayCheck) []string {
-		s := NewSession()
-		s.Configure(Options{Forms: true, VerifyReplays: verify})
-		res, err := s.Compile(toks)
-		if err != nil {
-			t.Fatal(err)
+	long := strings.Repeat("\n    x := $1234_5678", 30)
+	for _, tc := range []struct {
+		src  string
+		want []string // some of the forms
+	}{
+		{nestedBlocks, []string{"keyword REPEAT endless", "keyword IF alone", "operator ++ after, statement"}},
+		{"PUB main(i, j) | x, y\n  repeat 3\n    if i\n      repeat 0\n        x++\n      debug(udec(x), y)\n" +
+			"      case j\n        1: next\n        2..3: quit\n        other: repeat y from 1 to 2\n          x += y" + long, []string{
+			"keyword REPEAT constant count", "keyword REPEAT constant count of 0", "keyword REPEAT variable FROM TO",
+			"keyword DEBUG UDEC and its like", "keyword DEBUG value with no command",
+			"keyword CASE value", "keyword CASE range", "keyword CASE with OTHER",
+			"keyword NEXT leaving CASE", "keyword NEXT leaving IF", "keyword QUIT of REPEAT with a count",
+			"literal branch-distance 2 bytes",
+		}},
+	} {
+		forms := func(verify *ReplayCheck) []string {
+			s, toks := debugSession(t, tc.src)
+			opts := s.opts
+			opts.Forms, opts.VerifyReplays = true, verify
+			s.Configure(opts)
+			res, err := s.Compile(toks)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return formLines(res.Forms)
 		}
-		return formLines(res.Forms)
-	}
-	check := &ReplayCheck{}
-	got, want := forms(nil), forms(check)
-	if check.checked.Load() == 0 {
-		t.Fatal("no block was replayed")
-	}
-	if len(want) == 0 || !slices.Equal(got, want) {
-		t.Errorf("replayed: %q\ncompiled: %q", got, want)
+		check := &ReplayCheck{}
+		got, compiled := forms(nil), forms(check)
+		if check.Checked() == 0 {
+			t.Error("no block was replayed")
+		}
+		if !slices.Equal(got, compiled) {
+			t.Errorf("replayed: %q\ncompiled: %q", got, compiled)
+		}
+		for _, want := range tc.want {
+			if !slices.Contains(got, want) {
+				t.Errorf("no %q in %q", want, got)
+			}
+		}
 	}
 }
 
@@ -146,9 +168,11 @@ func TestFormsOfAMaskedDebug(t *testing.T) {
 		mask string
 		want []string
 	}{
-		{"%10", []string{"operator +", "operator + folded integer", "keyword CON", "keyword DEBUG", "keyword PUB",
+		{"%10", []string{"operator +", "operator + folded integer", "constant CLKMODE_ no clock set, DEBUG", "constant DEBUG_MASK set",
+			"keyword CON", "keyword DEBUG", "keyword DEBUG [bit]", "keyword DEBUG alone", "keyword PUB",
 			"separator (", "separator )", "separator [", "separator ]", "literal decimal plain"}},
-		{"%01", []string{"keyword CON", "keyword PUB", "separator (", "separator )"}},
+		{"%01", []string{"constant CLKMODE_ no clock set, DEBUG", "constant DEBUG_MASK set",
+			"keyword CON", "keyword PUB", "separator (", "separator )"}},
 	} {
 		s, toks := debugSession(t, "CON\n  DEBUG_MASK = "+tc.mask+"\nPUB main()\n  debug[0+1]\n")
 		s.opts.Forms = true

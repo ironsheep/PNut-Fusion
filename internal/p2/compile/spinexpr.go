@@ -959,6 +959,7 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 	}
 	start := c.mark() - 1
 	var params int
+	var callee string
 	pointerHere := func(compile func() error) error {
 		saved := c.mark()
 		c.reset(start)
@@ -968,9 +969,11 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 	}
 	switch t := c.cur; t.Type {
 	case spin2.TypeObj:
-		if _, err := o.checkIndex(); err != nil {
+		indexed, err := o.checkIndex()
+		if err != nil {
 			return err
 		}
+		callee = objectCallee(indexed)
 		if err := c.expect(spin2.TypeDot, errtext.ExpectedDot); err != nil {
 			return err
 		}
@@ -994,6 +997,7 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 			return err
 		}
 	case spin2.TypeMethod:
+		callee = symbols.OwnMethod
 		var err error
 		if wildMethod(t.Bits()) {
 			err = o.compileParametersAny()
@@ -1008,6 +1012,7 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 			return err
 		}
 	default:
+		callee = symbols.PointerMethod
 		_, ok, err := o.checkVariable()
 		if err != nil {
 			return err
@@ -1054,6 +1059,7 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 		o.image.put(flag)
 	}
 	o.image.emitted(formKey(langform.Method, name, form))
+	o.emittedCall(callee, symbols.CallStart)
 	return nil
 }
 
@@ -1312,10 +1318,25 @@ func (o *object) ctObjPub(need results, bc spin2.ByteCode) error {
 	}
 	o.emitRfvar(obj.Bits() & 0xFFFFFF)
 	o.emitRfvar(val & 0xFFFFF)
+	o.emittedCall(objectCallee(found), symbols.CallForm(bc, need == resultsOneOrMore))
 	if !wildMethod(val) {
 		o.rec.childMethod(obj, member, found, false)
 	}
 	return nil
+}
+
+// objectCallee is the name in the record of forms of a method of a child
+// object, or of one of an array of them.
+func objectCallee(indexed bool) string {
+	if indexed {
+		return symbols.IndexedMethod
+	}
+	return symbols.ObjectMethod
+}
+
+// emittedCall records a call of a method the program declares.
+func (o *object) emittedCall(callee, form string) {
+	o.image.emitted(formKey(langform.Method, callee, form))
 }
 
 // compileParametersAny compiles a parenthesized list of parameters of whatever
@@ -1361,6 +1382,7 @@ func (o *object) ctMethod(need results, bc spin2.ByteCode) error {
 	}
 	o.emit(spin2.BcCallSub)
 	o.emitRfvar(v & 0xFFFFF)
+	o.emittedCall(symbols.OwnMethod, symbols.CallForm(bc, need == resultsOneOrMore))
 	o.rec.call(callee.Name)
 	return nil
 }
@@ -1411,6 +1433,7 @@ func (o *object) ctMethodPtr(mark int, need results, bc spin2.ByteCode) error {
 	}
 	c.reset(saved)
 	o.emit(spin2.BcCallPtr)
+	o.emittedCall(symbols.PointerMethod, symbols.CallForm(bc, need == resultsOneOrMore))
 	return nil
 }
 

@@ -2,6 +2,7 @@ package compile
 
 import (
 	"errors"
+	"slices"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
@@ -159,6 +160,7 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 	if d.spec, found, err = o.findObject(file, decls); err != nil {
 		return objDecl{}, err
 	}
+	o.declareObject(file, d, decls)
 	if found != objFound {
 		// The file is not there. The line is reported once for the file, and
 		// the child is a wildcard.
@@ -203,6 +205,22 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 	}
 }
 
+// declareObject records the forms of the OBJ line d, which names its object's
+// file as file and comes after those of decls.
+func (o *object) declareObject(file string, d objDecl, decls []objDecl) {
+	form := symbols.ObjOne
+	if d.array {
+		form = symbols.ObjArray
+	}
+	o.declareForm(symbols.ObjDeclaration, form)
+	if hasObjectExt(file) {
+		o.declareForm(symbols.ObjDeclaration, symbols.ObjExtension)
+	}
+	if slices.ContainsFunc(decls, func(before objDecl) bool { return before.spec == d.spec }) {
+		o.declareForm(symbols.ObjDeclaration, symbols.ObjSameFile)
+	}
+}
+
 // objOverride reads one constant an OBJ line sets in its child, name = value,
 // and adds it to the line's overrides.
 func (o *object) objOverride(table *symbols.Table[symbol]) error {
@@ -230,7 +248,20 @@ func (o *object) objOverride(table *symbols.Table[symbol]) error {
 		return errtext.ObjectParamsLimit
 	}
 	table.Add(t.Name, symbols.Own, conSymbol(v))
+	form := symbols.ObjSetInteger
+	if v.float {
+		form = symbols.ObjSetFloat
+	}
+	o.declareForm(symbols.ObjDeclaration, form)
 	return nil
+}
+
+// objectExt is the extension of an object's file.
+const objectExt = ".spin2"
+
+// hasObjectExt reports whether an OBJ line's file name has its extension.
+func hasObjectExt(file string) bool {
+	return len(file) >= len(objectExt) && strings.EqualFold(file[len(file)-len(objectExt):], objectExt)
 }
 
 // objFile says whether findObject found the file a line names.
@@ -255,11 +286,10 @@ const (
 // unless the compile goes on past errors: then it is reported as absent, with
 // the name PNut gives the file in the error.
 func (o *object) findObject(file string, decls []objDecl) (string, objFile, error) {
-	const ext = ".spin2"
-	tail := ext
-	if len(file) >= len(ext) && strings.EqualFold(file[len(file)-len(ext):], ext) {
-		tail = file[len(file)-len(ext):]
-		file = file[:len(file)-len(ext)]
+	tail := objectExt
+	if hasObjectExt(file) {
+		tail = file[len(file)-len(objectExt):]
+		file = file[:len(file)-len(objectExt)]
 	}
 	file = file[:min(len(file), objNameLimit)] + tail
 	if len(decls) >= objFilesLimit {

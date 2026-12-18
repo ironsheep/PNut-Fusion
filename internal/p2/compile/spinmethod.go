@@ -3,6 +3,7 @@ package compile
 import (
 	"encoding/binary"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
@@ -442,7 +443,7 @@ func (o *object) methodNames() (offset, localsStart uint32, err error) {
 	}
 	if !c.accept(spin2.TypeRight) {
 		for {
-			if err := o.methodParam(&offset, errtext.ExpectedParamName221); err != nil {
+			if err := o.methodParam(&offset, symbols.ParameterDeclaration, errtext.ExpectedParamName221); err != nil {
 				return 0, 0, err
 			}
 			more, err := o.commaOrRightParen()
@@ -456,7 +457,7 @@ func (o *object) methodNames() (offset, localsStart uint32, err error) {
 	}
 	if c.accept(spin2.TypeColon) {
 		for {
-			if err := o.methodParam(&offset, errtext.ExpectedResultName231); err != nil {
+			if err := o.methodParam(&offset, symbols.ResultDeclaration, errtext.ExpectedResultName231); err != nil {
 				return 0, 0, err
 			}
 			if !c.accept(spin2.TypeComma) {
@@ -494,9 +495,9 @@ func (o *object) compileMethodBody(method uint32, name int, offset, localsStart 
 	return o.compileTopBlock()
 }
 
-// methodParam reads a parameter or result and defines it at offset, which
-// it moves past it.
-func (o *object) methodParam(offset *uint32, notName errtext.Error) error {
+// methodParam reads a parameter or result, whichever kind says, and defines it
+// at offset, which it moves past it.
+func (o *object) methodParam(offset *uint32, kind string, notName errtext.Error) error {
 	c := o.cur
 	if _, err := o.getObj(); err != nil {
 		return err
@@ -524,8 +525,19 @@ func (o *object) methodParam(offset *uint32, notName errtext.Error) error {
 		return notName
 	}
 	o.defineLocal(c.cur.Name, symbol{Type: typ, Value: id<<20 | *offset})
+	o.declareTyped(kind, typ, named)
 	*offset += size
 	return nil
+}
+
+// declareTyped records the declaration of a method's variable of the type typ,
+// which it names or, when named is false, leaves out.
+func (o *object) declareTyped(kind string, typ spin2.ElementType, named bool) {
+	form := symbols.TypeNone
+	if named {
+		form = symbols.VariableTypeForm(typ)
+	}
+	o.declareForm(kind, form)
 }
 
 // pointerType is the local type of a pointer to what the current token
@@ -548,6 +560,7 @@ func (o *object) methodLocal(offset *uint32) error {
 	if mask, ok := alignMask(c.cur); ok {
 		if *offset&uint32(mask) != 0 {
 			*offset = (*offset | uint32(mask)) + 1
+			o.image.forms.Declare(formKey(langform.Directive, c.cur.Name, symbols.PaddedLocal))
 		}
 		if _, err := o.getObj(); err != nil {
 			return err
@@ -593,8 +606,10 @@ func (o *object) methodLocal(offset *uint32) error {
 		return errtext.ExpectedLocalName242
 	}
 	o.defineLocal(c.cur.Name, symbol{Type: typ, Value: id<<20 | *offset})
+	o.declareTyped(symbols.LocalDeclaration, typ, named)
 	count := uint32(1)
 	if c.accept(spin2.TypeLeftb) {
+		o.declareForm(symbols.LocalDeclaration, symbols.WithCount)
 		v, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
 			return err

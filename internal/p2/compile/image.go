@@ -3,6 +3,7 @@ package compile
 import (
 	"errors"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
@@ -64,6 +65,9 @@ func (o *object) clockSetting(debug bool) (clock.Config, error) {
 			return clock.Config{}, nil
 		}
 		return clock.Config{}, err
+	}
+	if o.image.forms != nil {
+		o.clockKeys = o.clockForms(debug)
 	}
 	o.main.Add("CLKMODE_", symbols.Own, symbol{Type: spin2.TypeConInt, Value: cfg.Mode})
 	o.main.Add("CLKFREQ_", symbols.Own, symbol{Type: spin2.TypeConInt, Value: cfg.Freq})
@@ -147,6 +151,77 @@ func (o *object) debugEnables() error {
 		return err
 	}
 	return nil
+}
+
+// clockForms are the forms of the constants a clock setting is made from, as
+// they are when it is made: one whose value a later CON pass finds has no part
+// in it.
+func (o *object) clockForms(debug bool) []langform.Key {
+	defined := func(name string) bool {
+		_, ok := o.mainConstant(name)
+		return ok
+	}
+	key := func(name, form string) []langform.Key { return []langform.Key{formKey(langform.Constant, name, form)} }
+	xtl, hasXtl := o.mainConstant("_XTLFREQ")
+	slow := hasXtl && clock.SlowCrystal(float64(xtl.Value))
+	switch {
+	case defined("_CLKFREQ"):
+		form := symbols.ClockAlone
+		switch {
+		case slow:
+			form = symbols.ClockLowXtl
+		case hasXtl:
+			form = symbols.ClockHighXtl
+		case defined("_XINFREQ"):
+			form = symbols.ClockXin
+		}
+		keys := key("_CLKFREQ", form)
+		if defined("_ERRFREQ") {
+			keys = append(keys, key("_ERRFREQ", symbols.SettingSet)...)
+		}
+		return keys
+	case slow:
+		return key("_XTLFREQ", symbols.ClockXtlLow)
+	case hasXtl:
+		return key("_XTLFREQ", symbols.ClockXtlHigh)
+	case defined("_XINFREQ"):
+		return key("_XINFREQ", symbols.ClockAlone)
+	case defined("_RCFAST"):
+		return key("_RCFAST", symbols.SettingSet)
+	case defined("_RCSLOW"):
+		return key("_RCSLOW", symbols.SettingSet)
+	case debug:
+		return key("CLKMODE_", symbols.ClockDefaultDebug)
+	}
+	return key("CLKMODE_", symbols.ClockDefault)
+}
+
+// noteSettings records the constants of the top object that set the program's
+// clock and, in a DEBUG build, its debugger.
+func (o *object) noteSettings() {
+	if o.image.forms == nil {
+		return
+	}
+	for _, k := range o.clockKeys {
+		o.image.forms.Declare(k)
+	}
+	set := func(name, form string) { o.image.forms.Declare(formKey(langform.Constant, name, form)) }
+	if o.s.opts.Debug {
+		for _, name := range symbols.DebugSettings {
+			if _, ok := o.mainConstant(name); ok {
+				set(name, symbols.SettingSet)
+			}
+		}
+		return
+	}
+	// Only a program without methods has a clock setter to leave out.
+	if auto, ok := o.mainConstant("_AUTOCLK"); ok && o.pasmMode && o.clock.Mode != 0 {
+		form := symbols.AutoClockOn
+		if auto.Value == 0 {
+			form = symbols.AutoClockOff
+		}
+		set("_AUTOCLK", form)
+	}
 }
 
 // autoClock reports whether _AUTOCLK allows the clock setter.

@@ -49,7 +49,8 @@ const (
 	Condition
 	// Operator is an operator of an expression.
 	Operator
-	// Constant is a constant the language defines.
+	// Constant is a constant the language defines, or one the program defines
+	// that the compiler reads.
 	Constant
 	// Variable is a variable of a method, by the way the code reaches it, or
 	// one the language defines.
@@ -61,7 +62,8 @@ const (
 	Directive
 	// Register is a register with a name.
 	Register
-	// Method is a method the language defines.
+	// Method is a method the language defines, or a method of the program's, by
+	// the way the code that calls it reaches it.
 	Method
 	// Keyword is a word of a statement or a declaration.
 	Keyword
@@ -75,6 +77,9 @@ const (
 	// Literal is a number or a string as the source writes it, or as the code
 	// of a method holds it. It has forms, and is no name of the language.
 	Literal
+	// Declaration is what a program declares: a constant, a variable, an object.
+	// It has forms, and is no name of the language.
+	Declaration
 )
 
 var kindNames = [...]string{
@@ -92,6 +97,7 @@ var kindNames = [...]string{
 	Separator:    "separator",
 	Operand:      "operand",
 	Literal:      "literal",
+	Declaration:  "declaration",
 }
 
 func (k Kind) String() string {

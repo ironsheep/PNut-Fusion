@@ -78,12 +78,15 @@ func (o *object) objMemberNamed(obj token.Token) (spin2.ElementType, uint32, str
 				return spin2.TypeObjPub, sym.Value, name, nil
 			case spin2.TypeObjConInt:
 				o.rec.constantUse(obj)
+				o.noteCurrent(useObjectInteger)
 				return spin2.TypeConInt, sym.Value, name, nil
 			case spin2.TypeObjConFloat:
 				o.rec.constantUse(obj)
+				o.noteCurrent(useObjectFloat)
 				return spin2.TypeConFloat, sym.Value, name, nil
 			case spin2.TypeObjConStruct:
 				o.rec.constantUse(obj)
+				o.noteCurrent(useObjectStruct)
 				return spin2.TypeConStruct, sym.Value, name, nil
 			}
 		}

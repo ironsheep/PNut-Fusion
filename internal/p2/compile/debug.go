@@ -8,9 +8,11 @@ import (
 	"unicode/utf16"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/debugdata"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
@@ -43,6 +45,26 @@ var braceComment = regexp.MustCompile(`\{[^}]*\}`)
 
 // debugByte adds a byte to the DEBUG record.
 func (o *object) debugByte(v int) error { return o.record.Append(v) }
+
+// noteDebug notes a form of the DEBUG being compiled: an instruction's is the
+// assembled line's, and a method's is recorded once the statement is written
+// (emittedDebug).
+func (o *object) noteDebug(form string) {
+	switch {
+	case o.dat != nil:
+		o.noteForm(langform.Instruction, "DEBUG", form)
+	case o.image.forms != nil:
+		o.debugForms = append(o.debugForms, form)
+	}
+}
+
+// emittedDebug records the forms of a method's DEBUG statement, all of which is
+// written.
+func (o *object) emittedDebug() {
+	for _, form := range o.debugForms {
+		o.emittedStatement("DEBUG", form)
+	}
+}
 
 // debugWillEmit reports whether a DEBUG statement compiles to anything: the
 // build must be a DEBUG build, DEBUG_DISABLE must not be set, and the
@@ -77,6 +99,7 @@ func (o *object) debugWillEmit() (bool, error) {
 		o.image.forms.Truncate(o.image.offset()) // nothing holds the bit's value
 		return false, nil
 	}
+	o.noteDebug(symbols.DebugMask)
 	return true, nil
 }
 
@@ -99,6 +122,7 @@ func (o *object) ciDebug() error {
 	c := o.cur
 	o.debugFirst = true
 	o.record.Clear()
+	o.debugForms = o.debugForms[:0]
 	o.debugDepth = 0
 	o.debugEnd = 0
 	emit, err := o.debugWillEmit()
@@ -119,8 +143,11 @@ func (o *object) ciDebug() error {
 		o.emit(spin2.BcDebug)
 		o.image.put(0)
 		o.image.put(0)
+		o.noteDebug(symbols.DebugAlone)
+		o.emittedDebug()
 		return nil
 	case c.accept(spin2.TypeRight):
+		o.noteDebug(symbols.DebugEmpty)
 		_, err = o.enterDebug(false)
 		return err
 	}
@@ -140,6 +167,7 @@ func (o *object) ciDebugAsm() (int, error) {
 	o.debugFirst = true
 	o.record.Clear()
 	if c.accept(spin2.TypeRight) {
+		o.noteDebug(symbols.DebugEmpty)
 		return o.enterDebug(true)
 	}
 	if err := o.debugByte(int(spin2.DcAsm)); err != nil {
@@ -170,6 +198,7 @@ func (o *object) enterDebug(asm bool) (int, error) {
 	if brk > 0 {
 		o.image.addBrk(BrkSite{Offset: at, Kind: BrkSpin, Index: brk})
 	}
+	o.emittedDebug()
 	return brk, nil
 }
 
@@ -230,24 +259,33 @@ func (o *object) debugTick(asm bool) (int, error) {
 		t := c.get()
 		switch {
 		case t.Type == spin2.TypeDebugCmd:
+			o.noteDebug(symbols.DebugTickCommand)
 			err = o.tickCmd(int(t.Value), asm, true)
 		case t.Type == spin2.TypeIf:
+			o.noteDebug(symbols.DebugTickIf)
 			err = o.singleParam(int(spin2.DcIf), asm)
 		case t.Type == spin2.TypeIfnot:
+			o.noteDebug(symbols.DebugTickIf)
 			err = o.singleParam(int(spin2.DcIfnot), asm)
 		case isTernary(t):
 			o.noteCurrent(useNone) // the command's ?, not the operator
+			o.noteDebug(symbols.DebugTickBool)
 			err = o.tickCmd(debugBool, asm, false)
 		case t.Type == spin2.TypeDot:
+			o.noteDebug(symbols.DebugTickFloat)
 			err = o.tickCmd(debugFdec, asm, false)
 		case t.Type == spin2.TypeLeft:
 			c.back() // the ( is the command's own
+			o.noteDebug(symbols.DebugTickDecimal)
 			err = o.tickCmd(debugSdec, asm, false)
 		case t.Type == spin2.TypeDollar:
+			o.noteDebug(symbols.DebugTickHex)
 			err = o.tickCmd(debugUhex, asm, false)
 		case t.Type == spin2.TypePercent:
+			o.noteDebug(symbols.DebugTickBinary)
 			err = o.tickCmd(debugUbin, asm, false)
 		case t.Type == spin2.TypePound:
+			o.noteDebug(symbols.DebugTickCharacters)
 			err = o.tickChars(asm)
 		default:
 			err = errtext.DebugBackTickCommand
@@ -342,6 +380,9 @@ func (o *object) debugList(asm bool) (int, error) {
 	default:
 		c.back()
 	}
+	if first {
+		o.noteDebug(symbols.DebugIfFirst)
+	}
 	if err := o.debugByte(int(spin2.DcCogn)); err != nil {
 		return 0, err
 	}
@@ -367,8 +408,10 @@ func (o *object) debugListItem(asm bool) error {
 	c := o.cur
 	switch t := c.get(); t.Type {
 	case spin2.TypeIf:
+		o.noteDebug(symbols.DebugIfLater)
 		return o.singleParam(int(spin2.DcIf), asm)
 	case spin2.TypeIfnot:
+		o.noteDebug(symbols.DebugIfLater)
 		return o.singleParam(int(spin2.DcIfnot), asm)
 	case spin2.TypeDebugCmd:
 		return o.tickCmd(int(t.Value), asm, true)
@@ -383,6 +426,7 @@ func (o *object) debugListItem(asm bool) error {
 	if err := o.debugValue(asm); err != nil {
 		return err
 	}
+	o.noteDebug(symbols.DebugValue)
 	o.debugFirst = true
 	return nil
 }
@@ -395,6 +439,7 @@ func (o *object) tickCmd(cmd int, asm, inList bool) error {
 	switch {
 	case cmd == int(spin2.DcDly) || cmd == int(spin2.DcPcKey) || cmd == int(spin2.DcPcMouse):
 		// These end the statement.
+		o.noteDebug(symbols.DebugLast)
 		if err := o.singleParam(cmd, asm); err != nil {
 			return err
 		}
@@ -406,15 +451,19 @@ func (o *object) tickCmd(cmd int, asm, inList bool) error {
 		}
 		return nil
 	case asm:
+		o.noteDebug(symbols.DebugCommandForm(cmd))
 		return o.tickCmdAsm(cmd)
 	case cmd == int(spin2.DcCZPre):
+		o.noteDebug(symbols.DebugFlags)
 		if o.debugFirst {
 			cmd++
 		}
 		_, err := o.debugByteFlag(cmd)
 		o.debugFirst = false
 		return err
-	case cmd&0x10 != 0:
+	}
+	o.noteDebug(symbols.DebugCommandForm(cmd))
+	if cmd&0x10 != 0 {
 		return o.dualParam(cmd)
 	}
 	return o.singleParamCheck(cmd)
@@ -427,6 +476,8 @@ func (o *object) debugByteFlag(cmd int) (int, error) {
 	flag := 0
 	if o.debugFirst {
 		flag = 1
+	} else {
+		o.noteDebug(symbols.DebugAfter)
 	}
 	err := o.debugByte(cmd | flag)
 	o.debugFirst = false
@@ -503,6 +554,7 @@ func (o *object) singleParamCheck(cmd int) error {
 		if n--; n > 0 {
 			// A parameter that gives several values shows the rest as plain
 			// values of the same command.
+			o.noteDebug(symbols.DebugResults)
 			cmd |= 2
 			for ; n > 0; n-- {
 				if cmd, err = o.debugByteFlag(cmd); err != nil {
@@ -631,6 +683,7 @@ func (o *object) debugOperand() error {
 	n := int(v.v)
 	if imm {
 		if v.v&0xFFFFC000 != 0 {
+			o.noteDebug(symbols.DebugLongConstant)
 			for _, b := range []int{0x40, n, n >> 8, n >> 16, n >> 24} {
 				if err := o.debugByte(b); err != nil {
 					return err
@@ -638,6 +691,7 @@ func (o *object) debugOperand() error {
 			}
 			return nil
 		}
+		o.noteDebug(symbols.DebugConstant)
 		if err := o.debugByte(n >> 8); err != nil {
 			return err
 		}
@@ -646,6 +700,7 @@ func (o *object) debugOperand() error {
 	if v.v > 0x3FF {
 		return errtext.DebugRegisterRange
 	}
+	o.noteDebug(symbols.DebugRegister)
 	if err := o.debugByte(n>>8 | 0x80); err != nil {
 		return err
 	}
@@ -760,6 +815,7 @@ func (o *object) debugCheckString() (bool, error) {
 			}
 		}
 	}
+	o.noteDebug(symbols.DebugString)
 	o.debugFirst = true
 	return found, o.debugByte(0)
 }
@@ -797,6 +853,7 @@ func (o *object) debugWhiteSpace() error {
 			}
 		}
 	}
+	o.noteDebug(symbols.DebugTickText)
 	o.debugFirst = true
 	return o.debugByte(0)
 }
@@ -852,9 +909,12 @@ func (o *object) debugTickString() (bool, error) {
 		c.getRaw()
 	}
 	o.noteUse(from, c.mark(), useNone)
+	form := symbols.DebugTick
 	if endLine > tick.Pos.Line-1 {
+		form = symbols.DebugTickLines
 		o.debugEnd = c.mark()
 	}
+	o.noteDebug(form)
 	return endsWithTick, nil
 }
 

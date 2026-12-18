@@ -3,6 +3,7 @@ package compile
 import (
 	"errors"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -118,8 +119,12 @@ func (o *object) varItem(l *varLineType) (bool, error) {
 		return false, err
 	}
 	if mask, ok := alignMask(c.cur); ok {
+		before := o.varSize
 		if err := o.alignVar(mask); err != nil {
 			return false, err
+		}
+		if o.varSize != before {
+			o.image.forms.Declare(formKey(langform.Directive, c.cur.Name, symbols.PaddedVar))
 		}
 		o.rec.align(mask)
 	} else if err := o.varName(l); err != nil {
@@ -161,12 +166,14 @@ func isVarSpaceLimit(err error) bool {
 // varLineType is the type the last variable of a VAR line was given, which
 // the variables after it on the line take unless they give their own: its
 // type, its size, and the structure it is or points to. The structure is
-// kept by a variable that gives a size, as PNut keeps it. failed is set when
-// the type is one whose definition failed.
+// kept by a variable that gives a size, as PNut keeps it. given is set once a
+// variable gives a type, and failed when the type is one whose definition
+// failed.
 type varLineType struct {
 	typ    spin2.ElementType
 	size   int
 	id     uint32
+	given  bool
 	failed bool
 }
 
@@ -221,7 +228,7 @@ func (o *object) varName(l *varLineType) error {
 		}
 	}
 	if hadType {
-		l.failed = false
+		l.given, l.failed = true, false
 	} else if l.failed && c.cur.Type == spin2.TypeUndefined {
 		return o.failedVariable()
 	}
@@ -237,7 +244,8 @@ func (o *object) varName(l *varLineType) error {
 	}
 	name, namePos := c.cur.Name, c.cur.Pos
 	count := uint32(1)
-	if c.accept(spin2.TypeLeftb) {
+	hasCount := c.accept(spin2.TypeLeftb)
+	if hasCount {
 		if isPointer(l.typ) {
 			return errtext.PointerArray
 		}
@@ -267,6 +275,17 @@ func (o *object) varName(l *varLineType) error {
 	o.main.Add(name, symbols.Own, symbol{Type: l.typ, Value: l.id<<20 | uint32(at)})
 	o.varSizes[name] = int(count) * l.size
 	o.rec.variable(name, at, int(count)*l.size, namePos)
+	switch {
+	case hadType:
+		o.declareForm(symbols.VarDeclaration, symbols.VariableTypeForm(l.typ))
+	case l.given:
+		o.declareForm(symbols.VarDeclaration, symbols.TypeBefore)
+	default:
+		o.declareForm(symbols.VarDeclaration, symbols.TypeNone)
+	}
+	if hasCount {
+		o.declareForm(symbols.VarDeclaration, symbols.WithCount)
+	}
 	return nil
 }
 

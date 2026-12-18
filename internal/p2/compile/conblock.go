@@ -25,18 +25,22 @@ import (
 
 // conPass is one pass over the CON blocks.
 type conPass struct {
+	number  int         // 1 for pass A to 4 for pass D
 	resolve resolveMode // resolveMust on the last pass
-	first   bool        // the first pass: a defined name starting a line is a duplicate
 }
+
+// first reports whether p is the first pass: a defined name starting a line is
+// a duplicate.
+func (p conPass) first() bool { return p.number == 1 }
 
 // conFirst runs passes A and B.
 func (o *object) conFirst() error {
-	if err := o.conBlocks(conPass{resolve: resolveTry, first: true}); err != nil {
+	if err := o.conBlocks(conPass{number: 1, resolve: resolveTry}); err != nil {
 		return err
 	}
 	o.traceConPass("A")
 	if o.conUnresolved {
-		err := o.conBlocks(conPass{resolve: resolveTry})
+		err := o.conBlocks(conPass{number: 2, resolve: resolveTry})
 		if err == nil {
 			o.traceConPass("B")
 		}
@@ -48,12 +52,12 @@ func (o *object) conFirst() error {
 // conSecond runs passes C and D.
 func (o *object) conSecond() error {
 	if o.conUnresolved {
-		if err := o.conBlocks(conPass{resolve: resolveTry}); err != nil {
+		if err := o.conBlocks(conPass{number: 3, resolve: resolveTry}); err != nil {
 			return err
 		}
 		o.traceConPass("C")
 	}
-	err := o.conBlocks(conPass{resolve: resolveMust})
+	err := o.conBlocks(conPass{number: 4, resolve: resolveMust})
 	if err == nil {
 		o.traceConPass("D")
 	}
@@ -79,6 +83,7 @@ type enumeration struct {
 	// #: the names after it have no value any pass will find.
 	failed      bool
 	value, step uint32
+	form        string // the form of the constants it numbers
 }
 
 // conBlocks makes one pass over the object's CON blocks. The lines before
@@ -118,7 +123,7 @@ func (o *object) conBlocks(p conPass) error {
 // keyword or the end of the file.
 func (o *object) conBlock(p conPass) error {
 	c := o.cur
-	en := enumeration{valid: true, step: 1}
+	en := enumeration{valid: true, step: 1, form: symbols.ConEnumerated}
 	for {
 		c.accept(spin2.TypeEnd)
 		if t := c.peekToken(); t.Type == spin2.TypeEndFile ||
@@ -148,12 +153,12 @@ func (o *object) conItem(p conPass, en *enumeration) (atBlock bool, err error) {
 	case spin2.TypePound:
 		return false, o.enumStart(p, en)
 	case spin2.TypeConInt, spin2.TypeConFloat:
-		if p.first {
+		if p.first() {
 			return false, errtext.ConstantDefined
 		}
 		return false, o.conSeenAgain(t.Name, symbol{Type: t.Type, Value: t.Bits()}, en)
 	case spin2.TypeUndefined:
-		if p.first && o.isFailed(t.Name) {
+		if p.first() && o.isFailed(t.Name) {
 			// A constant whose definition failed, which the source defines.
 			return false, errtext.ConstantDefined
 		}
@@ -177,6 +182,7 @@ func (o *object) enumStart(p conPass, en *enumeration) error {
 		return err
 	}
 	en.valid, en.failed = false, false
+	en.form = symbols.ConFromStart
 	if v.resolved {
 		en.valid, en.value, en.step = true, v.v, 1
 	} else {
@@ -189,6 +195,7 @@ func (o *object) enumStart(p conPass, en *enumeration) error {
 	if err != nil {
 		return err
 	}
+	en.form = symbols.ConByStep
 	if step.resolved {
 		en.step = step.v
 	} else {
@@ -209,17 +216,20 @@ func (en *enumeration) next(count uint32) uint32 {
 // name alone, the last two taking the enumeration's value.
 func (o *object) conNew(p conPass, name string, en *enumeration) error {
 	c := o.cur
-	switch c.get().Type {
+	sign := c.get()
+	from := c.mark()
+	switch sign.Type {
 	case spin2.TypeEqual:
-		from := c.mark()
 		v, err := o.getValue(exprIntOrFloat, p.resolve)
 		if err != nil {
 			return err
 		}
 		if v.resolved {
-			if _, ok := o.override(name); !ok {
-				o.keepConstantNames(name, from)
+			form := symbols.ConInteger
+			if v.float {
+				form = symbols.ConFloat
 			}
+			o.keepConstant(p, name, from, form)
 			return o.defineConstant(name, v)
 		}
 		o.conUnresolved = true
@@ -233,6 +243,7 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 			return err
 		}
 		if count.resolved && en.valid {
+			o.keepConstant(p, name, from, en.form, symbols.ConCount)
 			return o.defineConstant(name, value{v: en.next(count.v), resolved: true})
 		}
 		en.valid = false
@@ -241,6 +252,7 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 	case spin2.TypeComma, spin2.TypeEnd:
 		c.back()
 		if en.valid {
+			o.keepConstant(p, name, c.mark(), en.form)
 			return o.defineConstant(name, value{v: en.next(1), resolved: true})
 		}
 		o.noValue(p, name, en.failed)
