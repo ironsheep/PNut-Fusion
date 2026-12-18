@@ -159,6 +159,10 @@ type Config struct {
 	// prune is set for a compile a Program runs: what the analysis compile
 	// records of each object's children, and the emit compile replays.
 	prune *pruning
+	// errs, when set, is the collector the compile reports its errors to, in
+	// place of one made from Errors: the analysis compile's, which reports the
+	// keep markers after the compile.
+	errs *errlist.Collector
 }
 
 // CacheOptions are what a compile is given to use the object cache.

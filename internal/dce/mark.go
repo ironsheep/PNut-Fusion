@@ -1,17 +1,33 @@
 package dce
 
-import "slices"
+import (
+	"slices"
+
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
+)
 
 // Mark marks g from its root and returns what the program keeps. A record
 // the back end made wrongly is an *InternalError, and a keep marker the
-// program places wrongly a *MarkerError; either returns no result.
-func (g *Graph) Mark() (*Result, error) {
+// program places wrongly a *MarkerError, the first in the walk of the markers;
+// either returns no result.
+func (g *Graph) Mark() (*Result, error) { return g.MarkReporting(nil) }
+
+// MarkReporting marks g as Mark does, but reports each keep marker the program
+// places wrongly to errs, until errs ends the walk of the markers or one with
+// nothing to keep ends it. It returns no result once errs holds an error: the
+// error errs ended the walk with, or errlist.ErrRecorded. With no collector it
+// is Mark. A record the back end made wrongly is an *InternalError, returned
+// as it is.
+func (g *Graph) MarkReporting(errs *errlist.Collector) (*Result, error) {
 	if err := g.check(); err != nil {
 		return nil, err
 	}
 	ix := newIndex(g)
-	if err := ix.attach(g.keeps.list); err != nil {
+	if err := walkKeeps(g.keeps.list, ix, errs); err != nil {
 		return nil, err
+	}
+	if errs.Held() {
+		return nil, errlist.ErrRecorded
 	}
 	marked := ix.closure(true)
 	plain := ix.closure(false)

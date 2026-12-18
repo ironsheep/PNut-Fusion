@@ -7,6 +7,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/cache"
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/preproc"
@@ -65,7 +66,8 @@ func (p *Program) Messages() []preproc.Message { return p.messages }
 // Analyze compiles the whole program, recording what its code names into g.
 // It is the compile of the program that reports its errors, every one the
 // Config's Errors policy lets it (Compile); the compiles after it run only on
-// a program it found no error in, and end at their first.
+// a program it found no error in, and end at their first. A compile that fails
+// has a root when it named one.
 func (p *Program) Analyze(g *dce.Graph) (prune.Facts, error) {
 	graph := &rootGraph{Graph: g}
 	p.pr = &pruning{
@@ -79,15 +81,15 @@ func (p *Program) Analyze(g *dce.Graph) (prune.Facts, error) {
 	// An object too big for the memory it runs in may be small enough once the
 	// code nothing reaches is out: the emit compile checks the limit.
 	cfg.SkipSizeCheck = true
+	cfg.errs = errlist.New(cfg.Errors)
 	res, err := Compile(cfg)
 	p.messages = res.Messages
+	f := prune.Facts{Root: graph.root, Errors: cfg.errs}
 	if err != nil {
-		return prune.Facts{}, err
+		return f, err
 	}
-	return prune.Facts{
-		Root:  graph.root,
-		Bytes: res.Sizes(),
-	}, nil
+	f.Bytes = res.Sizes()
+	return f, nil
 }
 
 // Sizes are the sizes of the compiled program: the bytes of the top object's

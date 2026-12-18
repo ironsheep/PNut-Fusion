@@ -174,7 +174,10 @@ func newTarget(cfg Config) *target {
 		roots: source.Roots{Order: source.OpenSpin, Includes: cfg.Includes},
 		opens: &source.OpenLog{Max: source.MaxOpens},
 		state: preproc.State{Defs: cfg.Defines},
-		errs:  errlist.New(cfg.Errors),
+		errs:  cfg.errs,
+	}
+	if t.errs == nil {
+		t.errs = errlist.New(cfg.Errors)
 	}
 	t.errs.Cascade(t.cascade)
 	if cfg.caches() || cfg.prune != nil {

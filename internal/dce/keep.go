@@ -1,48 +1,97 @@
 package dce
 
-import "slices"
+import (
+	"slices"
 
-// attach attaches each keep comment to the nodes it marks, as markers of its
-// object, and returns the first marker the program places wrongly. The
-// comments of each object and file are taken in order of position; a Begin
-// and the End after it are a pair.
-func (ix *index) attach(keeps []keepRecord) error {
-	var open *keepRecord
-	unclosed := func() error {
-		if open == nil {
-			return nil
-		}
-		return &MarkerError{At: open.At, Msg: "keep begin marker has no keep end marker"}
-	}
+	"github.com/ironsheep/PNut-Fusion/internal/errlist"
+)
+
+// CheckMarkerPairs reports to errs each keep marker of g that does not pair up
+// with the others of its object and file: an End with no Begin, a Begin with no
+// End, and a Begin inside a pair, each the first of its group, in the walk Mark
+// makes. It reads only the keep comments, so it holds for a program whose
+// compile failed, as what a marker keeps does not. It returns the error errs
+// ended the walk with, nil when the walk went to its end.
+func (g *Graph) CheckMarkerPairs(errs *errlist.Collector) error {
+	return walkKeeps(g.keeps.list, nil, errs)
+}
+
+// walkKeeps takes the keep comments in compareKeep's order, a group at a time:
+// the comments of one object in one file, in order of position, where a Begin
+// and the End after it are a pair. With ix it attaches each comment to the
+// nodes it marks, as markers of its object; without, it checks only how the
+// comments pair up.
+//
+// Each marker the program places wrongly is reported to errs, and the walk ends
+// where errs ends it, with the error errs returns; with no collector, that is
+// the first. A Begin with no End, an End with no Begin and a Begin inside a pair
+// end their group: the walk goes on at the next group, with no Begin open, since
+// a fix of the marker may pair the markers after it. A marker with nothing to
+// keep, and a pair with nothing between, end the walk.
+func walkKeeps(keeps []keepRecord, ix *index, errs *errlist.Collector) error {
+	var open, ended *keepRecord
 	for _, c := range slices.SortedFunc(slices.Values(keeps), compareKeep) {
-		if open != nil && (c.key != open.key || c.At.File != open.At.File) {
-			return unclosed()
+		if ended != nil && sameGroup(c, *ended) {
+			continue
 		}
+		ended = nil
+		if open != nil && !sameGroup(c, *open) {
+			if err := errs.Add(unclosed(*open)); err != nil {
+				return err
+			}
+			open = nil
+		}
+		var wrong *MarkerError
 		switch c.Kind {
 		case Keep:
+			if ix == nil {
+				continue
+			}
 			nodes := ix.keepTargets(c)
 			if len(nodes) == 0 {
-				return &MarkerError{At: c.At, Msg: "keep marker has nothing to keep"}
+				return errs.Stop(&MarkerError{At: c.At, Msg: "keep marker has nothing to keep"})
 			}
 			ix.addMarkers(c.key, c.At, nodes)
 		case KeepBegin:
 			if open != nil {
-				return &MarkerError{At: c.At, Msg: "keep begin marker inside a keep begin and end pair"}
+				wrong = &MarkerError{At: c.At, Msg: "keep begin marker inside a keep begin and end pair"}
+				break
 			}
 			open = &c
 		case KeepEnd:
 			if open == nil {
-				return &MarkerError{At: c.At, Msg: "keep end marker has no keep begin marker"}
+				wrong = &MarkerError{At: c.At, Msg: "keep end marker has no keep begin marker"}
+				break
 			}
-			nodes := ix.rangeTargets(open.key, open.At.File, open.Next, c.Prev)
-			if len(nodes) == 0 {
-				return &MarkerError{At: open.At, Msg: "keep begin and end markers have nothing to keep between them"}
+			if ix != nil {
+				nodes := ix.rangeTargets(open.key, open.At.File, open.Next, c.Prev)
+				if len(nodes) == 0 {
+					return errs.Stop(&MarkerError{At: open.At, Msg: "keep begin and end markers have nothing to keep between them"})
+				}
+				ix.addMarkers(open.key, open.At, nodes)
 			}
-			ix.addMarkers(open.key, open.At, nodes)
 			open = nil
 		}
+		if wrong != nil {
+			if err := errs.Add(wrong); err != nil {
+				return err
+			}
+			open, ended = nil, &c
+		}
 	}
-	return unclosed()
+	if open != nil {
+		return errs.Add(unclosed(*open))
+	}
+	return nil
+}
+
+// sameGroup reports whether keep comments a and b are of one object and one
+// file.
+func sameGroup(a, b keepRecord) bool { return a.key == b.key && a.At.File == b.At.File }
+
+// unclosed is the error of the Begin open, which has no End in its group.
+func unclosed(open keepRecord) *MarkerError {
+	return &MarkerError{At: open.At, Msg: "keep begin marker has no keep end marker"}
 }
 
 func (ix *index) addMarkers(key Key, at Pos, nodes []Node) {

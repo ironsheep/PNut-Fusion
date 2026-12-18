@@ -48,3 +48,7 @@ type MarkerError struct {
 }
 
 func (e *MarkerError) Error() string { return e.At.String() + ": " + e.Msg }
+
+// Place is the file and line the marker is at, for a collector of errors
+// (errlist.Placed); a marker's error has no column.
+func (e *MarkerError) Place() (file string, line, column int) { return e.At.File, e.At.Line, 0 }

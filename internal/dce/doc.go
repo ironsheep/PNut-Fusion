@@ -127,6 +127,17 @@
 // a pair inside a pair are a MarkerError naming the marker's line: an error
 // of the program, not of the compiler.
 //
+// The markers are taken in groups: the markers of one object in one file, in
+// order of position. Three errors depend only on how the markers of a group
+// pair up: an End with no Begin, a Begin with no End, and a Begin inside a
+// pair. Each ends its group, whose later markers are not looked at, since a
+// fix of the marker may pair them. The other two, a marker with nothing to
+// keep and a pair with nothing between, depend on what the program declares,
+// and end the walk. Mark returns the first error; MarkReporting reports each
+// to a collector of errors (package errlist) until it ends the walk, and
+// CheckMarkerPairs reports the pairing errors alone, for a program whose
+// compile failed, whose declarations are not the program written.
+//
 // An attached marker is a root of its object, and takes effect when its
 // object is live (below). A marker only adds: it never removes, and a node it
 // marks keeps what the node names, as any marked node does.

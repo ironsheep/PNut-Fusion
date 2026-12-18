@@ -131,6 +131,7 @@ func (o *object) varItem(l *varLineType) (bool, error) {
 func (o *object) varItemFailed(start int) bool {
 	toks := o.cur.toks
 	end := o.failedItemEnd(start)
+	o.rec.passedOver(toks[start:end])
 	depth := 0
 	for i := start; i < end; i++ {
 		switch t := toks[i]; t.Type {

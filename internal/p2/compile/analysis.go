@@ -32,7 +32,8 @@ type Analysis struct {
 	// Dollars are the places a $ was read outside a DAT block, in a VAR block
 	// or a method, once each, in the order the compile read them. Such a $
 	// reads the location counter as the last assembler pass of any object
-	// left it, which removing a DAT region would move.
+	// left it, which removing a DAT region would move. A compile that goes on
+	// past its errors adds every $ of the lines outside DAT it passed over.
 	Dollars []DollarRead
 	// Instances are the OBJ declarations of every object, each recorded once,
 	// in the order each object declares them: what the child supplies its
@@ -415,6 +416,20 @@ func (r *recorder) dollar(p token.Pos) {
 	d := DollarRead{Key: r.key, At: r.pos(p)}
 	if !slices.Contains(r.a.Dollars, d) {
 		r.a.Dollars = append(r.a.Dollars, d)
+	}
+}
+
+// passedOver records each $ of toks, the tokens of lines outside a DAT block
+// that the compile passed over after an error, as a $ read: the program, once
+// the error is repaired, may read the location counter there.
+func (r *recorder) passedOver(toks []token.Token) {
+	if r == nil {
+		return
+	}
+	for _, t := range toks {
+		if t.Type == spin2.TypeDollar {
+			r.dollar(t.Pos)
+		}
 	}
 }
 

@@ -362,6 +362,7 @@ func (o *object) compileMethodBlocks(kind spin2.Block) (uint32, error) {
 			continue
 		}
 		if _, failed := o.failedHeaders[c.mark()-1]; failed {
+			o.rec.passedOver(o.restOfBlock(c.mark() - 1))
 			continue
 		}
 		method = t.Bits()
@@ -414,9 +415,21 @@ func (o *object) compileMethod(method uint32) error {
 			return err
 		}
 		o.gone.unlinked = true
+		o.rec.passedOver(o.restOfBlock(at))
 		return nil
 	}
 	return o.compileMethodBody(method, name, offset, localsStart)
+}
+
+// restOfBlock is the tokens of the block from the token at index from, up to
+// the next block or the end of the file.
+func (o *object) restOfBlock(from int) []token.Token {
+	toks := o.cur.toks
+	end := from
+	for end < len(toks) && toks[end].Type != spin2.TypeBlock && toks[end].Type != spin2.TypeEndFile {
+		end++
+	}
+	return toks[from:end]
 }
 
 // methodNames reads a method's header, whose name is the current token, and

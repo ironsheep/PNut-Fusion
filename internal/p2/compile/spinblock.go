@@ -560,6 +560,7 @@ func (o *object) passStatement(at statementStart, t token.Token, err error) erro
 			resume = lineEnd(toks, at.next)
 		}
 	}
+	o.rec.passedOver(toks[max(at.next-1, 0):resume])
 	o.restore(at)
 	o.cur.reset(resume)
 	return nil

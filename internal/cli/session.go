@@ -503,10 +503,6 @@ func (s *session) compile() int {
 		s.report.error(dir.Error())
 		return 1
 	}
-	if me, ok := errors.AsType[*dce.MarkerError](err); ok {
-		s.report.diagnostic(diag.Diagnostic{File: me.At.File, Line: me.At.Line, Msg: me.Msg})
-		return 1
-	}
 	if ie, ok := errors.AsType[*prune.InternalError](err); ok {
 		s.report.error(ie.Error())
 		return 1
@@ -814,9 +810,12 @@ func (s *session) mapNotWritten(reason string) {
 	}
 }
 
-// diagnostic is a lexer or compiler error as a diagnostic: the message
-// and the line of the file it was found in.
+// diagnostic is a lexer or compiler error, or a keep marker placed wrongly, as
+// a diagnostic: the message and the line of the file it was found in.
 func (s *session) diagnostic(err error) diag.Diagnostic {
+	if me, ok := errors.AsType[*dce.MarkerError](err); ok {
+		return diag.Diagnostic{File: me.At.File, Line: me.At.Line, Msg: me.Msg}
+	}
 	d := diag.Diagnostic{File: s.document.Spec(), Msg: err.Error()}
 	file := s.document.ID
 	if e, ok := errors.AsType[*token.Error](err); ok {

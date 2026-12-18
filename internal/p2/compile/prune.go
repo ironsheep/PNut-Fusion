@@ -68,21 +68,37 @@ func NewProgram(opts Options, toks []token.Token) *Program {
 // and the $ reads outside DAT, which make removal unsafe. It is the compile of
 // the program that reports its errors, every one the options' Errors policy
 // lets it (Session.Compile); the compiles after it run only on a program it
-// found no error in, and end at their first.
+// found no error in, and end at their first. A compile that fails has a root
+// when it named one, and its guards count every $ of the lines it passed over.
 func (p *Program) Analyze(g *dce.Graph) (prune.Facts, error) {
-	a := &Analysis{Graph: g, FileName: p.fileName}
+	root := &rootGraph{Graph: g}
+	a := &Analysis{Graph: root, FileName: p.fileName}
 	s := p.session(func(o *Options) { o.Analysis = a })
 	s.prune = &pruning{}
 	res, err := s.Compile(p.toks)
-	if err != nil {
-		return prune.Facts{}, err
-	}
-	p.left, p.keys = s.prune.left, s.prune.keys
-	f := prune.Facts{Root: res.Program.Spin, Bytes: sizes(res)}
+	f := prune.Facts{Errors: s.errs}
 	for _, d := range a.Dollars {
 		f.Guards = append(f.Guards, d.At)
 	}
+	if err != nil {
+		f.Root = root.root
+		return f, err
+	}
+	p.left, p.keys = s.prune.left, s.prune.keys
+	f.Root, f.Bytes = res.Program.Spin, sizes(res)
 	return f, nil
+}
+
+// rootGraph is the graph of an analysis, which notes whether the compile named
+// the program's root: the first PUB of a top object with methods.
+type rootGraph struct {
+	*dce.Graph
+	root bool
+}
+
+func (g *rootGraph) SetRoot(n dce.Node) {
+	g.root = true
+	g.Graph.SetRoot(n)
 }
 
 // sizes are the sizes of the compiled program: a program with methods has
