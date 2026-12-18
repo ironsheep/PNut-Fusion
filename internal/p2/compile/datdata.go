@@ -6,8 +6,11 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
 )
 
@@ -18,20 +21,22 @@ import (
 // starts.
 func (o *object) datData(d *datAssembler, fit bool) error {
 	c := o.cur
+	keyword := c.cur.Name
 	d.wordSize = wordSize(c.cur.Value)
 	if err := o.enterDatSymbol(d); err != nil {
 		return err
 	}
 	for {
-		size := d.wordSize
+		size, name, form := d.wordSize, keyword, symbols.DataValue
 		if _, err := o.getObj(); err != nil {
 			return err
 		}
 		switch c.cur.Type {
 		case spin2.TypeEnd:
+			o.noteForm(langform.Keyword, keyword, symbols.DataNone)
 			return nil
 		case spin2.TypeSize:
-			size = wordSize(c.cur.Value)
+			size, name, form = wordSize(c.cur.Value), c.cur.Name, symbols.DataOverride
 		case spin2.TypeFvar:
 			if err := o.fvar(d, c.cur.Value == 1); err != nil {
 				return err
@@ -43,7 +48,8 @@ func (o *object) datData(d *datAssembler, fit bool) error {
 		default:
 			c.back()
 		}
-		if err := o.datValue(d, size, fit); err != nil {
+		o.noteForm(langform.Keyword, name, form)
+		if err := o.datValue(d, name, size, fit); err != nil {
 			return err
 		}
 		if more, err := o.commaOrEnd(); err != nil || !more {
@@ -55,12 +61,16 @@ func (o *object) datData(d *datAssembler, fit bool) error {
 // datValue enters one value of a data line, repeated as many times as its
 // bracketed count says. A long may be a float, which is its bits; a byte or
 // a word is an integer, so a float in one is an error, and so is a float in a
-// byte or word override inside long data.
-func (o *object) datValue(d *datAssembler, size wordSize, fit bool) error {
+// byte or word override inside long data. keyword is the name of the value's
+// size.
+func (o *object) datValue(d *datAssembler, keyword string, size wordSize, fit bool) error {
 	var (
 		v   value
 		err error
 	)
+	if isStringCharacter(o.cur.peekToken()) {
+		o.noteForm(langform.Keyword, keyword, symbols.DataString)
+	}
 	if size == sizeLong {
 		v, err = o.getValue(exprOperandIntOrFloat, d.resolve)
 	} else {
@@ -69,8 +79,15 @@ func (o *object) datValue(d *datAssembler, size wordSize, fit bool) error {
 	if err != nil {
 		return err
 	}
+	if v.float {
+		o.noteForm(langform.Keyword, keyword, symbols.DataFloat)
+	}
+	if fit {
+		o.noteFitLimit(keyword, int32(v.v))
+	}
 	count := uint32(1)
 	if o.cur.accept(spin2.TypeLeftb) {
+		o.noteForm(langform.Keyword, keyword, symbols.DataCount)
 		n, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
 			return err
@@ -87,6 +104,32 @@ func (o *object) datValue(d *datAssembler, size wordSize, fit bool) error {
 	return o.enterData(d, v.v, size, count, fit)
 }
 
+// isStringCharacter reports whether a token is a character of a string: of the
+// numbers, only these have no text of their own.
+func isStringCharacter(t token.Token) bool { return t.Type == spin2.TypeConInt && t.Name == "" }
+
+// fitLimits are the lowest and the highest value of each keyword that checks its
+// values.
+var fitLimits = map[string]struct{ lowest, highest int32 }{
+	"BYTEFIT": {-0x80, 0xFF},
+	"WORDFIT": {-0x8000, 0xFFFF},
+}
+
+// noteFitLimit notes that v is the lowest or the highest value of keyword, which
+// is the size of one value of a line that checks its values, or the line's own.
+func (o *object) noteFitLimit(keyword string, v int32) {
+	limits, ok := fitLimits[keyword]
+	if !ok {
+		return
+	}
+	switch v {
+	case limits.lowest:
+		o.noteForm(langform.Keyword, keyword, symbols.DataLowest)
+	case limits.highest:
+		o.noteForm(langform.Keyword, keyword, symbols.DataHighest)
+	}
+}
+
 // fvar enters a variable-length number: the bytes of its shortest form.
 func (o *object) fvar(d *datAssembler, signed bool) error {
 	v, err := o.getValue(exprOperandInt, resolveMust)
@@ -97,8 +140,10 @@ func (o *object) fvar(d *datAssembler, signed bool) error {
 		// The number of bytes depends on the value.
 		return unknownValue
 	}
+	name := "FVAR"
 	var bytes []byte
 	if signed {
+		name = "FVARS"
 		if top := v.v >> 28 & 0xF; top != 0 && top != 0xF {
 			return errtext.FvarTooBigSigned
 		}
@@ -109,6 +154,7 @@ func (o *object) fvar(d *datAssembler, signed bool) error {
 		}
 		bytes = encodeRfvar(v.v)
 	}
+	o.noteForm(langform.Keyword, name, symbols.FvarForm(len(bytes)))
 	for _, b := range bytes {
 		if err := o.enterData(d, uint32(b), sizeByte, 1, false); err != nil {
 			return err

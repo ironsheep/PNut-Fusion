@@ -196,7 +196,7 @@ func TestFormsEmitted(t *testing.T) {
 		{"DITTO 2", "DAT\n  org\n  ditto 2\n  mov 0,#1+2\n  ditto end\n", append([]string{add}, mov...)},
 		{"three instructions", "DAT\n  org\n  add 1,##2 wc\n  if_z mov 0,#1\n  djnz 3,#$\n", slices.Concat(mov, []string{
 			"instruction ADD effect WC", "instruction ADD D register", "instruction ADD S ##",
-			"instruction DJNZ effect none", "instruction DJNZ D register", "instruction DJNZ S # relative",
+			"instruction DJNZ D register", "instruction DJNZ S # relative",
 		})},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

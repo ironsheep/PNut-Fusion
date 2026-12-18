@@ -69,6 +69,9 @@ const (
 	DebugCommand
 	// Separator is a symbol that only separates others, as a comma does.
 	Separator
+	// Operand is an operand of assembly instructions that is encoded the same
+	// way for all that take it. It has forms, and is no name of the language.
+	Operand
 )
 
 var kindNames = [...]string{
@@ -84,6 +87,7 @@ var kindNames = [...]string{
 	Keyword:      "keyword",
 	DebugCommand: "debug-command",
 	Separator:    "separator",
+	Operand:      "operand",
 }
 
 func (k Kind) String() string {

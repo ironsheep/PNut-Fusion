@@ -48,6 +48,9 @@ const (
 	MaxRegister = 0x1FF
 	// MaxImmediate is the highest 9-bit immediate.
 	MaxImmediate = 0x1FF
+	// MaxPtrConstant is the highest immediate of an instruction that takes a
+	// pointer.
+	MaxPtrConstant = 0xFF
 	// MaxAddress is the highest 20-bit address.
 	MaxAddress = 0xFFFFF
 )
@@ -438,6 +441,26 @@ func NewPointer(b bool, form PtrForm) Pointer {
 	return p
 }
 
+// IsB reports whether the pointer is PTRB.
+func (p Pointer) IsB() bool { return p&ptrB != 0 }
+
+// Form is the update the pointer makes.
+func (p Pointer) Form() PtrForm {
+	form := PtrPlain
+	switch p & (ptrUpdate | ptrPost) {
+	case ptrUpdate:
+		form = PtrPreInc
+	case ptrUpdate | ptrPost:
+		form = PtrPostInc
+	default:
+		return form
+	}
+	if p&ptrDec != 0 {
+		form++ // the decrement follows its increment
+	}
+	return form
+}
+
 // S is the pointer as the S field of an instruction, which it also makes an
 // immediate.
 func (p Pointer) S() Image { return ImmS | 0x100 | Image(p) }
@@ -483,7 +506,7 @@ func IsPointerRegister(reg uint32) (b, ok bool) {
 // pointer, which has the bit above it for a pointer: a constant over 255 is
 // not an address.
 func ConstantPtrForm(v uint32) (Image, error) {
-	if v > 255 {
+	if v > MaxPtrConstant {
 		return 0, errtext.ConstantTooBigPtr
 	}
 	return ImmS | Image(v), nil

@@ -562,6 +562,7 @@ func (e *evaluator) symbolConstant() (bool, uint32, error) {
 		if !e.mode.operand() || o.dat == nil || !o.dat.inDitto {
 			return false, 0, errtext.DittoIndexOnlyInDitto
 		}
+		o.noteForm(langform.Directive, "DITTO", symbols.DittoIndex)
 		return true, o.dat.dittoIndex, nil
 	case t.Type == spin2.TypeRegister:
 		if o.block != inConBlock && !e.mode.operand() {

@@ -1,1 +1,11 @@
-{"notes": []}
+{
+ "notes": [
+  {
+   "chip": "p2",
+   "kind": "instruction",
+   "name": "CALLD",
+   "form": "#address with an effect",
+   "reason": "The chip has CALLD D,#address with WC, WZ or WCZ. PNut v55 and pnut-ts 1.55.13 refuse it with \"This effect is not allowed for this instruction\", and PNut-Fusion refuses it as they do, so no expected output exists."
+  }
+ ]
+}

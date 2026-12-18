@@ -104,6 +104,13 @@ func nameKey(kind langform.Kind, name string) langform.Key {
 	return langform.Key{Chip: langform.P2, Kind: kind, Name: name}
 }
 
+// formKey is the key of a form of a name.
+func formKey(kind langform.Kind, name, form string) langform.Key {
+	key := nameKey(kind, name)
+	key.Form = form
+	return key
+}
+
 // isNumber reports whether a token of type typ is a number, which a built-in
 // constant is too.
 func isNumber(typ spin2.ElementType) bool {
@@ -133,19 +140,19 @@ func (o *object) recordStatement(from, start int) {
 	}
 }
 
-// recordDatLine records the names of the assembled line whose first token is at
-// index from and whose bytes start at offset start, the cursor being past it. A
-// line that wrote none, as ORG, is where the next byte goes.
+// recordDatLine records the names and the forms of the assembled line whose first
+// token is at index from and whose bytes start at offset start, the cursor being
+// past it. A line that wrote none, as ORG, is where the next byte goes.
 func (o *object) recordDatLine(from, start int) {
-	if o.image.offset() > start {
-		o.recordNames(from, o.cur.mark())
-		return
-	}
 	if o.image.forms == nil {
 		return
 	}
-	for _, k := range o.namesOf(from, o.cur.mark()) {
-		o.image.forms.Place(k, o.image.offset())
+	at := o.image.offset()
+	if at > start {
+		at--
+	}
+	for _, k := range append(o.namesOf(from, o.cur.mark()), o.dat.line.forms...) {
+		o.image.forms.Place(k, at)
 	}
 }
 

@@ -26,7 +26,7 @@ const languageRecordName = "language.tsv"
 // languageElements are the names and forms of both languages, the list the
 // language record is held to.
 func languageElements() []langform.Key {
-	return slices.Concat(p1symbols.LanguageNames(), p2symbols.LanguageNames())
+	return slices.Concat(p1symbols.LanguageNames(), p2symbols.LanguageNames(), p2symbols.LanguageForms())
 }
 
 // count is how many of a number of things are covered. Its text, in the files

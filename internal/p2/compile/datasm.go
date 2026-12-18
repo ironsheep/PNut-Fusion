@@ -1,7 +1,7 @@
 package compile
 
 import (
-	"cmp"
+	"strconv"
 
 	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
@@ -49,38 +49,52 @@ type asmLine struct {
 	// takes the room it takes whatever the operand is, but no check of an
 	// address or a distance is made.
 	unknown bool
-	// dForm, sForm and effect are how the source wrote the operands and the
-	// effect, for the record of forms: "" for one the instruction does not
-	// have, and for an operand with a form of its own.
-	dForm, sForm, effect string
+	// name is the instruction's name in the source. dForm, sForm and effect are
+	// how the source wrote the operands and the effect, for the record of forms:
+	// "" for one the instruction does not have, and for an operand that is
+	// neither D nor S.
+	name, dForm, sForm, effect string
 }
 
-// The ways an operand is written, as the record of forms names them.
-const (
-	operandRegister     = "register"
-	operandImmediate    = "#"
-	operandLong         = "##"
-	operandRelative     = "# relative"
-	operandLongRelative = "## relative"
-)
+// noteForm notes a form of the instruction.
+func (a *asmLine) noteForm(form string) { a.o.noteForm(langform.Instruction, a.name, form) }
 
-// recordForms records the forms of the instruction just written, which the
-// source calls name: with its effect, and with each operand.
-func (a *asmLine) recordForms(name string) {
-	img := &a.o.image
-	if img.forms == nil || a.d.resolve != resolveMust {
+// noteOperand notes a form of an operand that instructions share.
+func (a *asmLine) noteOperand(name, form string) { a.o.noteForm(langform.Operand, name, form) }
+
+// noteAddress notes how the address after a # was encoded, for an instruction
+// whose addresses are of the operand name. relative is how a relative one is.
+func (a *asmLine) noteAddress(name string, absolute bool, relative string) {
+	form := relative
+	switch {
+	case absolute:
+		form = symbols.AbsoluteForced
+	case relative == "":
+		form = a.d.byMode(symbols.AbsoluteFromCog, symbols.AbsoluteFromHub)
+	}
+	a.noteOperand(name, form)
+}
+
+// noteForms notes the forms of an instruction of the table row info, all of it
+// read: its operands, and its effect if it takes any.
+func (a *asmLine) noteForms(info symbols.AsmInfo) {
+	if a.o.image.forms == nil {
 		return
 	}
-	key := nameKey(langform.Instruction, name)
-	key.Form = "effect " + cmp.Or(a.effect, "none")
-	img.emitted(key)
 	if a.dForm != "" {
-		key.Form = "D " + a.dForm
-		img.emitted(key)
+		a.noteForm(symbols.DForm(a.dForm))
 	}
 	if a.sForm != "" {
-		key.Form = "S " + a.sForm
-		img.emitted(key)
+		a.noteForm(symbols.SForm(a.sForm))
+	}
+	if a.dForm == symbols.OperandLong && a.sForm == symbols.OperandLong {
+		a.noteOperand(symbols.LongOperand, symbols.LongBoth)
+	}
+	switch {
+	case a.effect != "":
+		a.noteForm(symbols.EffectForm(a.effect))
+	case info.TakesEffects():
+		a.noteForm(symbols.EffectNone)
 	}
 }
 
@@ -130,11 +144,17 @@ func (a *asmLine) immediate() (uint32, error) {
 	if err != nil {
 		return 0, err
 	}
+	if v.v == isa.MaxImmediate {
+		a.noteOperand(symbols.ConstantOperand, symbols.ConstantHighest)
+	}
 	return v.v, isa.CheckImmediate(v.v)
 }
 
 // augment writes the AUGS or AUGD an operand of 32 bits needs.
 func (a *asmLine) augment(kind isa.AugKind, v uint32) error {
+	if a.img.Cond() == spin2.IfRet {
+		a.o.noteForm(langform.Condition, "_RET_", symbols.RetLong)
+	}
 	return a.o.enterData(a.d, isa.Aug(kind, a.img.Cond(), v), sizeLong, 1, false)
 }
 
@@ -143,7 +163,7 @@ func (a *asmLine) pound() error { return a.cur().expect(spin2.TypePound, errtext
 
 // destination reads D as a register.
 func (a *asmLine) destination() error {
-	a.dForm = operandRegister
+	a.dForm = symbols.OperandRegister
 	v, err := a.reg()
 	a.img = a.img.WithD(v)
 	return err
@@ -156,10 +176,10 @@ func (a *asmLine) destinationImmediate(imm isa.Image) error {
 	if !c.accept(spin2.TypePound) {
 		return a.destination()
 	}
-	a.dForm = operandImmediate
+	a.dForm = symbols.OperandImmediate
 	a.img = a.img.With(imm)
 	if c.accept(spin2.TypePound) {
-		a.dForm = operandLong
+		a.dForm = symbols.OperandLong
 		v, err := a.value()
 		if err != nil {
 			return err
@@ -177,7 +197,7 @@ func (a *asmLine) destinationImmediate(imm isa.Image) error {
 
 // source reads S as a register.
 func (a *asmLine) source() error {
-	a.sForm = operandRegister
+	a.sForm = symbols.OperandRegister
 	v, err := a.reg()
 	a.img = a.img.WithS(v)
 	return err
@@ -190,10 +210,10 @@ func (a *asmLine) sourceImmediate() error {
 	if !c.accept(spin2.TypePound) {
 		return a.source()
 	}
-	a.sForm = operandImmediate
+	a.sForm = symbols.OperandImmediate
 	a.img = a.img.With(isa.ImmS)
 	if c.accept(spin2.TypePound) {
-		a.sForm = operandLong
+		a.sForm = symbols.OperandLong
 		v, err := a.value()
 		if err != nil {
 			return err
@@ -216,11 +236,11 @@ func (a *asmLine) sourceRelative() error {
 	if !c.accept(spin2.TypePound) {
 		return a.source()
 	}
-	a.sForm = operandRelative
+	a.sForm = symbols.OperandRelative
 	a.img = a.img.With(isa.ImmS)
 	long := c.accept(spin2.TypePound)
 	if long {
-		a.sForm = operandLongRelative
+		a.sForm = symbols.OperandLongRelative
 	}
 	v, err := a.valueAs(formBranch)
 	if err != nil {
@@ -237,13 +257,29 @@ func (a *asmLine) sourceRelative() error {
 			return err
 		}
 	}
+	inMode := a.d.byMode(symbols.InCog, symbols.InHub)
 	if long {
+		a.noteOperand(symbols.LongRelativeOperand, inMode)
 		if err := a.augment(isa.AugS, s); err != nil {
 			return err
 		}
+	} else {
+		a.noteOperand(symbols.RelativeOperand, inMode)
+		a.noteLimits(symbols.RelativeOperand, s)
 	}
 	a.img = a.img.WithS(s & isa.MaxImmediate)
 	return nil
+}
+
+// noteLimits notes that the 9-bit relative address s, of the operand name, is as
+// far back or as far on as one can be.
+func (a *asmLine) noteLimits(name string, s uint32) {
+	switch s {
+	case 0x100:
+		a.noteOperand(name, symbols.Lowest9)
+	case 0x0FF:
+		a.noteOperand(name, symbols.Highest9)
+	}
 }
 
 // selector reads the # and the selector of SETNIB, GETBYTE and the like.
@@ -257,6 +293,9 @@ func (a *asmLine) selector(highest uint32, bad errtext.Error) error {
 	v, err := a.value()
 	if err != nil {
 		return err
+	}
+	if v.v == highest {
+		a.noteOperand(symbols.SelectorOperand, "#"+strconv.Itoa(int(highest)))
 	}
 	a.img = a.img.WithSelector(v.v)
 	return isa.CheckSelector(v.v, highest, bad)
@@ -325,9 +364,8 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 	if !ok {
 		return errtext.ExpectedAsmInstruction
 	}
-	name := c.cur.Name
 	o.noteCurrent(useInstruction)
-	a := &asmLine{o: o, d: d, img: isa.New(cond, info), effects: uint32(info.CZ), launch: info == symbols.AcCoginit.Info()}
+	a := &asmLine{o: o, d: d, name: c.cur.Name, img: isa.New(cond, info), effects: uint32(info.CZ), launch: info == symbols.AcCoginit.Info()}
 	if info.Operand == spin2.OperandDebug {
 		// DEBUG takes none, one or two longs, by the build and its condition.
 		d.line.instr = false
@@ -345,11 +383,8 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 	if a.brk > 0 {
 		o.image.addBrk(BrkSite{Offset: o.image.offset(), Kind: BrkPasm, Index: a.brk})
 	}
-	if err := o.enterData(d, a.img.Long(), sizeLong, 1, false); err != nil {
-		return err
-	}
-	a.recordForms(name)
-	return nil
+	a.noteForms(info)
+	return o.enterData(d, a.img.Long(), sizeLong, 1, false)
 }
 
 // operands reads the operands of an instruction of the operand class, and
@@ -378,6 +413,7 @@ func (a *asmLine) operands(class spin2.Operand) error {
 		if c.accept(spin2.TypeComma) {
 			return a.sourceImmediate()
 		}
+		a.sForm = symbols.OperandNone
 		a.img = a.img.CopyDToS()
 	case spin2.OperandDuii:
 		// ALTI: with no S, S is the immediate that makes it execute D in
@@ -388,6 +424,7 @@ func (a *asmLine) operands(class spin2.Operand) error {
 		if c.accept(spin2.TypeComma) {
 			return a.sourceImmediate()
 		}
+		a.sForm = symbols.OperandNone
 		a.img = a.img.With(isa.ImmS + 0b101100100)
 	case spin2.OperandDuiz:
 		if err := a.destination(); err != nil {
@@ -396,6 +433,7 @@ func (a *asmLine) operands(class spin2.Operand) error {
 		if c.accept(spin2.TypeComma) {
 			return a.sourceImmediate()
 		}
+		a.sForm = symbols.OperandNone
 		a.img = a.img.With(isa.ImmS)
 	case spin2.OperandDs3set:
 		return a.selected(7, errtext.SelectorTo7Set)
@@ -470,6 +508,7 @@ func (a *asmLine) operands(class spin2.Operand) error {
 		if err := a.pound(); err != nil {
 			return err
 		}
+		a.noteForm(symbols.FormValue)
 		v, err := a.value()
 		a.img = a.img.With(isa.Image(v.v >> 9))
 		return err
@@ -478,6 +517,7 @@ func (a *asmLine) operands(class spin2.Operand) error {
 	case spin2.OperandDe:
 		// GETRND with no D, only effects, is the form with S immediate.
 		if c.peek() == spin2.TypeAsmEffect {
+			a.dForm = symbols.OperandNone
 			a.img = a.img.With(isa.ImmS)
 			return nil
 		}
@@ -554,9 +594,11 @@ func (a *asmLine) selected(highest uint32, bad errtext.Error) error {
 		return err
 	}
 	if a.img.Has(isa.ImmS) || !a.cur().accept(spin2.TypeComma) {
+		a.dForm = symbols.OperandNone
 		return nil
 	}
 	// What was read as S was D.
+	a.dForm = symbols.OperandRegister
 	a.img = a.img.MoveSToD()
 	if err := a.sourceImmediate(); err != nil {
 		return err
@@ -570,6 +612,7 @@ func (a *asmLine) selectedGet(highest uint32, bad errtext.Error) error {
 		return err
 	}
 	if !a.cur().accept(spin2.TypeComma) {
+		a.sForm = symbols.OperandNone
 		return nil
 	}
 	if err := a.sourceImmediate(); err != nil {
@@ -591,6 +634,7 @@ func (a *asmLine) rep() error {
 		}
 		return a.sourceImmediate()
 	}
+	a.dForm = symbols.OperandEnd
 	a.img = a.img.With(isa.ImmD)
 	end, err := a.valueAs(formBranch)
 	if err != nil {
@@ -608,6 +652,13 @@ func (a *asmLine) rep() error {
 			return err
 		}
 		a.img = a.img.WithD(n)
+		a.noteOperand(symbols.RepOperand, a.d.byMode(symbols.InCog, symbols.InHub))
+		switch n {
+		case 0:
+			a.noteOperand(symbols.RepOperand, symbols.RepShortest)
+		case isa.MaxImmediate:
+			a.noteOperand(symbols.RepOperand, symbols.RepLongest)
+		}
 	}
 	return nil
 }
@@ -616,10 +667,15 @@ func (a *asmLine) rep() error {
 // or a register, which makes it the instruction on a register.
 func (a *asmLine) jump(register func() isa.Image) error {
 	if a.cur().accept(spin2.TypePound) {
-		addr, relative, err := a.address()
+		addr, absolute, err := a.address()
 		if err != nil {
 			return err
 		}
+		form, relative := "", isa.IsRelative(a.place(), addr, absolute)
+		if relative {
+			form = a.d.byMode(symbols.RelativeInCog, symbols.RelativeInHub)
+		}
+		a.noteAddress(symbols.AddressOperand, absolute, form)
 		a.img = a.img.With(isa.Branch20(a.place(), addr, relative))
 		return nil
 	}
@@ -628,10 +684,11 @@ func (a *asmLine) jump(register func() isa.Image) error {
 	return a.destination()
 }
 
-// address reads the address after the # of a jump, CALLD or LOC: a
-// backslash may force it absolute.
-func (a *asmLine) address() (addr uint32, relative bool, err error) {
-	absolute := a.cur().accept(spin2.TypeBack)
+// address reads the address after the # of a jump or CALLD, and reports
+// whether a backslash forces it absolute.
+func (a *asmLine) address() (addr uint32, absolute bool, err error) {
+	a.noteForm(symbols.FormAddress)
+	absolute = a.cur().accept(spin2.TypeBack)
 	v, err := a.valueAs(formBranch)
 	if err != nil {
 		return 0, false, err
@@ -639,11 +696,12 @@ func (a *asmLine) address() (addr uint32, relative bool, err error) {
 	if v.v > isa.MaxAddress {
 		return 0, false, errtext.AddressTooBigBr
 	}
-	return v.v, isa.IsRelative(a.place(), v.v, absolute), nil
+	return v.v, absolute, nil
 }
 
 // calld reads CALLD: PA, PB, PTRA or PTRB and a # address, or D and S.
 func (a *asmLine) calld() error {
+	a.dForm = symbols.OperandRegister
 	d, err := a.reg()
 	if err != nil {
 		return err
@@ -652,31 +710,43 @@ func (a *asmLine) calld() error {
 		return err
 	}
 	if !a.cur().accept(spin2.TypePound) {
+		a.sForm = symbols.OperandRegister
 		s, err := a.reg()
 		a.img = isa.CalldRegisters(a.img, d, s)
 		a.effects = 0b11
 		return err
 	}
-	addr, relative, err := a.address()
+	addr, absolute, err := a.address()
 	if err != nil {
 		return err
 	}
 	if !a.checksAddresses() {
 		return nil
 	}
+	relative := isa.IsRelative(a.place(), addr, absolute)
 	r, err := isa.CalldAddress(a.img, a.place(), d, addr, relative)
 	if err != nil {
 		return err
 	}
 	a.img = r.Image
-	if r.Effects {
+	form := ""
+	switch {
+	case r.Effects:
 		a.effects = 0b11
+		form = a.d.byMode(symbols.NearInCog, symbols.NearInHub)
+		a.noteLimits(symbols.CalldOperand, r.Image.SField())
+	case relative && a.d.loc.hubMode && (addr-a.d.loc.hubOrg)&3 != 0:
+		form = symbols.FarUnaligned
+	case relative:
+		form = a.d.byMode(symbols.FarInCog, symbols.FarInHub)
 	}
+	a.noteAddress(symbols.CalldOperand, absolute, form)
 	return nil
 }
 
 // loc reads LOC: PA, PB, PTRA or PTRB, and # and an address.
 func (a *asmLine) loc() error {
+	a.dForm = symbols.OperandRegister
 	d, err := a.reg()
 	if err != nil {
 		return err
@@ -692,6 +762,7 @@ func (a *asmLine) loc() error {
 	if err := a.pound(); err != nil {
 		return err
 	}
+	a.noteForm(symbols.FormAddress)
 	absolute := a.cur().accept(spin2.TypeBack)
 	a.d.orghSymbol = false
 	v, err := a.value()
@@ -702,6 +773,14 @@ func (a *asmLine) loc() error {
 		return errtext.AddressTooBigLoc
 	}
 	a.img = isa.LocAddress(a.img, a.place(), v.v, absolute, a.d.orghSymbol)
+	form := ""
+	if a.img.Has(isa.Relative) {
+		form = a.d.byMode(symbols.RelativeInCog, symbols.RelativeInHub)
+	}
+	a.noteAddress(symbols.LocOperand, absolute, form)
+	if a.d.orghSymbol && v.v < hubCodeStart {
+		a.noteOperand(symbols.LocOperand, symbols.HubLabelLow)
+	}
 	return nil
 }
 
@@ -739,6 +818,11 @@ func (a *asmLine) asmclk() error {
 		a.d.addrUnknown = true
 	}
 	longs := isa.AsmClk(a.img, a.o.clock.Mode)
+	if len(longs) == 1 {
+		a.noteForm(symbols.AsmclkRC)
+	} else {
+		a.noteForm(symbols.AsmclkPLL)
+	}
 	for _, l := range longs[:len(longs)-1] {
 		if err := a.o.enterData(a.d, l, sizeLong, 1, false); err != nil {
 			return err
@@ -771,8 +855,10 @@ func (a *asmLine) debug() error {
 			return err
 		}
 		a.img = a.img.With(0xF0000000)
+		a.noteForm(symbols.DebugCondition)
 	}
 	if !c.accept(spin2.TypeLeft) {
+		a.noteForm(symbols.DebugAlone)
 		a.img = a.img.With(1 << 18)
 		if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
 			return err
@@ -780,6 +866,7 @@ func (a *asmLine) debug() error {
 		c.back()
 		return nil
 	}
+	a.noteForm(symbols.DebugList)
 	if a.d.pass == 0 {
 		o.skipToEnd()
 		return nil
@@ -807,8 +894,10 @@ func (a *asmLine) sourcePointer() error {
 		if !c.accept(spin2.TypePound) {
 			return a.source()
 		}
+		a.sForm = symbols.OperandImmediate
 		a.img = a.img.With(isa.ImmS)
 		if c.accept(spin2.TypePound) {
+			a.sForm = symbols.OperandLong
 			v, err := a.value()
 			if err != nil {
 				return err
@@ -823,15 +912,21 @@ func (a *asmLine) sourcePointer() error {
 		if err != nil {
 			return err
 		}
+		if v.v == isa.MaxPtrConstant {
+			a.noteOperand(symbols.ConstantOperand, symbols.ConstantHighestPt)
+		}
 		s, err := isa.ConstantPtrForm(v.v)
 		a.img = a.img.With(s)
 		return err
 	}
+	a.sForm = symbols.OperandPointer
 	if !c.accept(spin2.TypeLeftb) {
+		a.notePointer(ptr, symbols.PointerPlain, 0)
 		a.img = a.img.With(ptr.S())
 		return nil
 	}
 	if c.accept(spin2.TypePound) {
+		a.notePointer(ptr, symbols.PointerLongIndex, 0)
 		if err := a.pound(); err != nil {
 			return err
 		}
@@ -853,9 +948,31 @@ func (a *asmLine) sourcePointer() error {
 		if err != nil {
 			return err
 		}
+		a.notePointer(ptr, symbols.PointerIndex, int32(v.v))
 		a.img = a.img.With(s)
 	}
 	return c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack)
+}
+
+// notePointer notes the forms of the pointer operand ptr, whose index, written
+// the way way says, is index.
+func (a *asmLine) notePointer(ptr isa.Pointer, way string, index int32) {
+	if a.o.image.forms == nil {
+		return
+	}
+	note := func(form string) { a.noteOperand(symbols.PointerOperand, form) }
+	note(symbols.PointerUpdates[ptr.Form()] + way)
+	if ptr.IsB() {
+		note(symbols.PointerB)
+	}
+	switch updates := ptr.Form() != isa.PtrPlain; {
+	case updates && index == 16:
+		note(symbols.PointerStepHigh)
+	case !updates && index == -32:
+		note(symbols.PointerIndexLow)
+	case !updates && index == 31:
+		note(symbols.PointerIndexHigh)
+	}
 }
 
 // pointer reads a PTRA or PTRB operand, with a ++ or -- before or after,

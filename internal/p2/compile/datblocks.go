@@ -3,6 +3,7 @@ package compile
 import (
 	"strconv"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/isa"
@@ -110,6 +111,26 @@ type datLineState struct {
 	instr  bool
 	offset int
 	loc    location
+	// forms are the forms the line has, for the record of forms.
+	forms []langform.Key
+}
+
+// noteForm notes a form of the DAT line being assembled, which is recorded with
+// the line's names once the line is written.
+func (o *object) noteForm(kind langform.Kind, name, form string) {
+	if o.image.forms == nil {
+		return
+	}
+	o.dat.line.forms = append(o.dat.line.forms, formKey(kind, name, form))
+}
+
+// byMode is the one of two names that fits the code of the pass: cog code's, or
+// hub code's.
+func (d *datAssembler) byMode(inCog, inHub string) string {
+	if d.loc.hubMode {
+		return inHub
+	}
+	return inCog
 }
 
 // locationErrors are the errors that depend on where the assembler is, which
@@ -235,6 +256,7 @@ func (o *object) datLine(d *datAssembler) (done bool, err error) {
 		return true, nil
 	}
 	from, at := c.mark()-1, o.image.offset()
+	d.line.forms = d.line.forms[:0]
 	if lines := o.image.lines; lines == nil || d.pass == 0 {
 		done, err = o.datStatement(d)
 	} else {
@@ -393,6 +415,7 @@ func (o *object) datStruct(d *datAssembler) error {
 		id := uint32(o.cur.cur.Value)
 		o.recordSymbol(d, d.label, symbol{Type: spin2.TypeDatStruct, Value: id<<20 | uint32(o.image.offset())})
 	}
+	o.noteForm(langform.Keyword, "STRUCT", symbols.DataStruct)
 	return o.endOfLine()
 }
 
@@ -507,6 +530,9 @@ func (o *object) directive(d *datAssembler) error {
 		if dir == spin2.DirAlignl {
 			mask = 3
 		}
+		if o.image.offset()&mask != 0 {
+			o.noteForm(langform.Directive, c.cur.Name, symbols.AlignPadded)
+		}
 		for o.image.offset()&mask != 0 {
 			if err = o.enterData(d, 0, sizeByte, 1, false); err != nil {
 				return err
@@ -533,8 +559,10 @@ func (o *object) ditto(d *datAssembler) error {
 		done := false
 		if d.dittoCount == 0 {
 			o.image.setOffset(d.dittoOffset)
+			o.noteForm(langform.Directive, "DITTO", symbols.DittoZero)
 			done = true
 		} else if d.dittoIndex++; d.dittoIndex < d.dittoCount {
+			o.noteForm(langform.Directive, "DITTO", symbols.DittoRepeated)
 			c.reset(d.dittoMark)
 		} else {
 			done = true
@@ -598,6 +626,7 @@ func (o *object) fit(d *datAssembler) error {
 	case !d.loc.hubMode && int64(d.loc.cogOrg) > int64(int32(addr)<<2):
 		return errtext.CogFit
 	}
+	o.noteForm(langform.Directive, "FIT", d.byMode(symbols.InCog, symbols.InHub))
 	return nil
 }
 
@@ -663,6 +692,7 @@ func (o *object) org(d *datAssembler) error {
 	d.loc.cogOrg = 0
 	d.cogOrgLimit = 0x1F8 << 2
 	if o.cur.peek() == spin2.TypeEnd {
+		o.noteForm(langform.Directive, "ORG", symbols.OrgAlone)
 		return nil
 	}
 	start, err := o.operandValue()
@@ -675,12 +705,16 @@ func (o *object) org(d *datAssembler) error {
 	d.addrUnknown = false
 	d.loc.cogOrg = start << 2
 	d.cogOrgLimit = 0x200 << 2
+	form := symbols.OrgAddress
 	if start >= 0x200 {
 		d.cogOrgLimit = 0x400 << 2
+		form = symbols.OrgLUT
 	}
 	if !o.cur.accept(spin2.TypeComma) {
+		o.noteForm(langform.Directive, "ORG", form)
 		return nil
 	}
+	o.noteForm(langform.Directive, "ORG", symbols.OrgLimit)
 	limit, err := o.operandValue()
 	if err != nil {
 		return err
@@ -716,6 +750,7 @@ func (o *object) orgh(d *datAssembler) error {
 	d.orghOffset = int(loc.hubOrg) - o.image.offset()
 	d.hubOrgLimit = objSizeLimit
 	if o.cur.peek() == spin2.TypeEnd {
+		o.noteForm(langform.Directive, "ORGH", symbols.OrgAlone)
 		return nil
 	}
 	addr, err := o.operandValue()
@@ -731,7 +766,9 @@ func (o *object) orgh(d *datAssembler) error {
 	d.addrUnknown = false
 	loc.hubOrg = addr
 	d.orghOffset = int(addr) - o.image.offset()
+	form := symbols.OrgAddress
 	if o.cur.accept(spin2.TypeComma) {
+		form = symbols.OrgLimit
 		limit, err := o.operandValue()
 		if err != nil {
 			return err
@@ -744,6 +781,7 @@ func (o *object) orgh(d *datAssembler) error {
 			return errtext.HubCeilingOrghEnd
 		}
 	}
+	o.noteForm(langform.Directive, "ORGH", form)
 	if !o.pasmMode {
 		return nil
 	}
@@ -751,6 +789,9 @@ func (o *object) orgh(d *datAssembler) error {
 		return errtext.HubDecrease
 	}
 	fill := uint32(int(loc.hubOrg) - o.image.offset())
+	if fill > 0 {
+		o.noteForm(langform.Directive, "ORGH", symbols.OrghFill)
+	}
 	loc.hubOrg -= fill
 	return o.enterData(d, 0, sizeByte, fill, false)
 }

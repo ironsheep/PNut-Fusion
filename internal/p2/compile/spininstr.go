@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -225,7 +226,9 @@ func (o *object) compileOrg() error {
 	c := o.cur
 	var origin uint32
 	limit := uint32(inlineOrgLimit)
+	form := symbols.InlineAlone
 	if !c.accept(spin2.TypeEnd) {
+		form = symbols.InlineAddress
 		v, err := o.getValue(exprInt, resolveMust)
 		if err != nil {
 			return err
@@ -250,6 +253,7 @@ func (o *object) compileOrg() error {
 				return errtext.InlineOrgLimit
 			}
 			limit = v.v
+			form = symbols.InlineLimit
 		}
 		if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
 			return err
@@ -269,6 +273,7 @@ func (o *object) compileOrg() error {
 		return err
 	}
 	o.image.replaceWord(patch-2, uint16(longs-1))
+	o.image.emitted(formKey(langform.Directive, "ORG", form))
 	return nil
 }
 
@@ -294,6 +299,7 @@ func (o *object) compileOrgh() error {
 		return errtext.InlineOrghTooBig
 	}
 	o.image.replaceWord(patch-2, uint16(longs))
+	o.image.emitted(formKey(langform.Directive, "ORGH", symbols.InlineAlone))
 	return nil
 }
 
