@@ -42,6 +42,9 @@ type Truth struct {
 	Cases int
 	// P1Cases is the number of cases the P1 regression run judges.
 	P1Cases int
+	// MultiErrorCases and P1MultiErrorCases are the numbers of cases of the
+	// P2 and P1 multi-error areas, as TestMultiError runs them.
+	MultiErrorCases, P1MultiErrorCases int
 	// GateSteps is the number of steps of the release gate, read from the
 	// labels of the Makefile's release-gate recipe.
 	GateSteps int
@@ -465,6 +468,8 @@ func findDuplicates(blocks []block) []Finding {
 var (
 	caseClaim    = regexp.MustCompile(`\b(\d[\d,]*)[- ](?:(P[12])[- ])?(?:golden[- ])?cases?\b`)
 	caseContext  = regexp.MustCompile(`(?i)corpus|golden|regress`)
+	areaName     = regexp.MustCompile(`(?i)multi-?error`)
+	corpusName   = regexp.MustCompile(`(?i)corpus|golden`)
 	passTally    = regexp.MustCompile(`\b(\d[\d,]*)/(\d[\d,]*)\s+pass`)
 	optionClaim  = regexp.MustCompile(`\b(\d+)\s+(?:command[- ]line\s+)?options\b`)
 	spinRangeRef = regexp.MustCompile(`Spin2 v(\d+)\s*[–-]\s*v?(\d+)`)
@@ -475,6 +480,25 @@ var (
 func atoi(s string) int {
 	n, _ := strconv.Atoi(strings.ReplaceAll(s, ",", ""))
 	return n
+}
+
+// claimIsArea reports whether the count at offset at of line counts the cases of
+// a multi-error area rather than a golden corpus: the area is named before it on
+// the line, after any corpus is, or, with neither named before it, later on the
+// line.
+func claimIsArea(line string, at int) bool {
+	last := func(re *regexp.Regexp) int {
+		ms := re.FindAllStringIndex(line[:at], -1)
+		if len(ms) == 0 {
+			return -1
+		}
+		return ms[len(ms)-1][0]
+	}
+	area, corpus := last(areaName), last(corpusName)
+	if area < 0 && corpus < 0 {
+		return areaName.MatchString(line[at:])
+	}
+	return area > corpus
 }
 
 // claimIsP1 reports whether the count claim at line[at:] speaks of the P1
@@ -587,28 +611,34 @@ func checkCounts(doc string, prose []proseLine, truth Truth, seen *Examined) []F
 	add := func(p proseLine, quote, verdict string) {
 		out = append(out, Finding{classCount, doc, p.N, quote, verdict})
 	}
-	corpusVerdict := func(isP1 bool) (int, string) {
-		if isP1 {
+	corpusVerdict := func(line string, at int, tag string) (int, string) {
+		isP1, isArea := claimIsP1(line, at, tag), claimIsArea(line, at)
+		switch {
+		case isArea && isP1:
+			return truth.P1MultiErrorCases, fmt.Sprintf("the P1 multi-error area has %d cases (as TestMultiError runs them)", truth.P1MultiErrorCases)
+		case isArea:
+			return truth.MultiErrorCases, fmt.Sprintf("the P2 multi-error area has %d cases (as TestMultiError runs them)", truth.MultiErrorCases)
+		case isP1:
 			return truth.P1Cases, fmt.Sprintf("the P1 golden corpus has %d cases (as TestP1 counts them, one per case folder)", truth.P1Cases)
 		}
 		return truth.Cases, fmt.Sprintf("the golden corpus has %d cases (as TestP2 counts them)", truth.Cases)
 	}
 	for _, p := range prose {
-		if caseContext.MatchString(p.Text) {
+		if caseContext.MatchString(p.Text) || areaName.MatchString(p.Text) {
 			for _, m := range caseClaim.FindAllStringSubmatchIndex(p.Text, -1) {
 				seen.CountClaims++
 				tag := ""
 				if m[4] >= 0 {
 					tag = p.Text[m[4]:m[5]]
 				}
-				want, verdict := corpusVerdict(claimIsP1(p.Text, m[0], tag))
+				want, verdict := corpusVerdict(p.Text, m[0], tag)
 				if n := atoi(p.Text[m[2]:m[3]]); n != want {
 					add(p, p.Text[m[0]:m[1]], verdict)
 				}
 			}
 			for _, m := range passTally.FindAllStringSubmatchIndex(p.Text, -1) {
 				seen.CountClaims++
-				want, verdict := corpusVerdict(claimIsP1(p.Text, m[0], ""))
+				want, verdict := corpusVerdict(p.Text, m[0], "")
 				if atoi(p.Text[m[2]:m[3]]) != want || atoi(p.Text[m[4]:m[5]]) != want {
 					add(p, p.Text[m[0]:m[1]], verdict)
 				}

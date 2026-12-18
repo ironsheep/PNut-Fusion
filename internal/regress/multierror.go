@@ -42,6 +42,26 @@ var MultiErrorSuites = []MultiErrorSuite{
 	{Target: TargetP1, Name: "MULTI-ERROR", Dir: "MULTI-ERROR-tests"},
 }
 
+// MultiErrorCaseCount returns how many cases the multi-error area of target
+// has under corpusRoot (the target's testdata directory): the cases of its
+// MANIFEST, each of which TestMultiError runs as one subtest.
+func MultiErrorCaseCount(corpusRoot string, target Target) (int, error) {
+	for _, suite := range MultiErrorSuites {
+		if suite.Target != target {
+			continue
+		}
+		area, err := loadMultiErrorArea(suite, filepath.Join(corpusRoot, suite.Dir))
+		if err != nil {
+			return 0, err
+		}
+		if len(area.m.Cases) == 0 {
+			return 0, fmt.Errorf("the %s multi-error area has no case", target.Name)
+		}
+		return len(area.m.Cases), nil
+	}
+	return 0, fmt.Errorf("no multi-error area for %s", target.Name)
+}
+
 // ErrListSuffix ends the name of a case's list: the top's name less its
 // extension, then this suffix.
 const ErrListSuffix = ".errlist.GOLD"

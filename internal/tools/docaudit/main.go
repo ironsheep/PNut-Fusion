@@ -173,6 +173,9 @@ func run(cfg Config, out, errw io.Writer) int {
 	say("  option table: %d options (internal/cli/cmdline)\n", len(truth.Terms))
 	say("  corpus: %d P2 golden cases (counted as TestP2 selects them, %s)\n", truth.Cases, cfg.Corpus)
 	say("  corpus: %d P1 golden cases (counted as TestP1 judges them, one per case folder, %s)\n", truth.P1Cases, cfg.P1Corpus)
+	say("  multi-error area: %d P2 cases, %d P1 cases (counted as TestMultiError runs them, %s and %s)\n",
+		truth.MultiErrorCases, truth.P1MultiErrorCases,
+		filepath.Join(cfg.Corpus, regress.MultiErrorSuites[0].Dir), filepath.Join(cfg.P1Corpus, regress.MultiErrorSuites[1].Dir))
 	say("  release gate: %d steps (the n/%d labels of release-gate in %s)\n", truth.GateSteps, truth.GateSteps, cfg.Makefile)
 
 	docs := make([]Doc, 0, len(audited))
@@ -295,6 +298,14 @@ func gather(cfg Config) (Truth, error) {
 	if err != nil {
 		return Truth{}, fmt.Errorf("P1 corpus: %w", err)
 	}
+	areaCases, err := regress.MultiErrorCaseCount(cfg.Corpus, regress.TargetP2)
+	if err != nil {
+		return Truth{}, fmt.Errorf("corpus: %w", err)
+	}
+	p1AreaCases, err := regress.MultiErrorCaseCount(cfg.P1Corpus, regress.TargetP1)
+	if err != nil {
+		return Truth{}, fmt.Errorf("P1 corpus: %w", err)
+	}
 	makefile, err := os.ReadFile(cfg.Makefile)
 	if err != nil {
 		return Truth{}, err
@@ -319,6 +330,9 @@ func gather(cfg Config) (Truth, error) {
 		Cases:       cases,
 		P1Cases:     p1Cases,
 		GateSteps:   steps,
+
+		MultiErrorCases:   areaCases,
+		P1MultiErrorCases: p1AreaCases,
 	}, nil
 }
 

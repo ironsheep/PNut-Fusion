@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-var countTruth = Truth{Cases: 893, P1Cases: 1412, GateSteps: 13}
+var countTruth = Truth{Cases: 893, P1Cases: 1412, GateSteps: 13, MultiErrorCases: 25, P1MultiErrorCases: 24}
 
 // countFindings audits one document with the given text against countTruth and
 // returns its COUNT findings.
@@ -56,6 +56,57 @@ func TestCaseCountsAreCheckedAgainstTheirCorpus(t *testing.T) {
 				t.Errorf("findings %q, want %q", got, tt.want)
 			}
 		})
+	}
+}
+
+// A count on a line that names the multi-error area is a count of the area's
+// cases, P2's or P1's as a corpus count is; a corpus count before the area's
+// name on the line is still the corpus's.
+func TestMultiErrorAreaCountsAreCheckedAgainstTheArea(t *testing.T) {
+	tests := []struct {
+		name string
+		text string
+		want []string
+	}{
+		{"the P2 area count", "The P2 MULTI-ERROR area has 25 cases.", nil},
+		{"the P1 area count", "The P1 MULTI-ERROR area has 24 cases.", nil},
+		{"the area unmarked is P2's", "The multi-error area holds 25 cases.", nil},
+		{"both area counts", "The multi-error areas hold 25 P2 cases and 24 P1 cases.", nil},
+		{"a wrong P2 area count", "The P2 MULTI-ERROR area has 26 cases.", []string{"26 cases"}},
+		{"a wrong P1 area count", "The P1 MULTI-ERROR area has 25 cases.", []string{"25 cases"}},
+		{"the corpus count taken for the area's", "The P2 MULTI-ERROR area has 893 cases.", []string{"893 cases"}},
+		{"an area pass tally", "TestMultiError on the P1 multi-error area: 24/24 pass.", nil},
+		{"a wrong area pass tally", "The P2 multi-error area: 24/25 pass.", []string{"24/25 pass"}},
+		{"the corpus, then the area", "The P2 golden corpus has 893 cases, beside the multi-error area's 25 cases.", nil},
+		{"the area, then the corpus", "Beside the multi-error area's 25 cases, the P2 golden corpus has 893 cases.", nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var got []string
+			for _, f := range countFindings(tt.text) {
+				got = append(got, f.Quote)
+			}
+			if strings.Join(got, "|") != strings.Join(tt.want, "|") {
+				t.Errorf("findings %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestWrongAreaCountNamesTheArea(t *testing.T) {
+	got := countFindings("The P1 MULTI-ERROR area has 25 cases.")
+	if len(got) != 1 || !strings.Contains(got[0].Verdict, "P1 multi-error area has 24 cases") {
+		t.Errorf("findings %+v; want one naming the P1 area count 24", got)
+	}
+}
+
+// A document stating a wrong area count, audited from disk against the
+// repository's own areas, gets a COUNT finding.
+func TestFixtureWithAWrongAreaCount(t *testing.T) {
+	out := fixtureAudit(t, "The P2 MULTI-ERROR area has 1 case.\n")
+	got := findingsOf(out, classCount, "")
+	if len(got) != 1 || !strings.Contains(got[0], "1 case") {
+		t.Errorf("want one COUNT naming 1 case; got %q\n%s", got, out)
 	}
 }
 
@@ -184,7 +235,7 @@ func TestFixtureMakefileOf13StepsDisagreesWithTheTenSteps(t *testing.T) {
 
 func TestTruthBlockReportsBothCorpora(t *testing.T) {
 	out := mustRun(t, realConfig())
-	for _, want := range []string{"P2 golden cases (counted as TestP2", "P1 golden cases (counted as TestP1", "release gate: "} {
+	for _, want := range []string{"P2 golden cases (counted as TestP2", "P1 golden cases (counted as TestP1", "P1 cases (counted as TestMultiError", "release gate: "} {
 		if !strings.Contains(out, want) {
 			t.Errorf("the truth block lacks %q:\n%s", want, out)
 		}
