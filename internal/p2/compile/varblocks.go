@@ -113,6 +113,7 @@ func (o *object) varLine() error {
 // another item follows.
 func (o *object) varItem(l *varLineType) (bool, error) {
 	c := o.cur
+	from := c.mark()
 	if _, err := o.getObj(); err != nil {
 		return false, err
 	}
@@ -124,6 +125,7 @@ func (o *object) varItem(l *varLineType) (bool, error) {
 	} else if err := o.varName(l); err != nil {
 		return false, err
 	}
+	o.declareNames(from)
 	return o.commaOrEnd()
 }
 

@@ -173,6 +173,13 @@ type object struct {
 	// line.
 	debugEnd int
 
+	// uses are what the tokens name where their types do not say, by index, and
+	// constantNames the built-in names the values of the object's constants were
+	// made of, by the constant's name. Both are nil until there is one, and in a
+	// compile that records no forms.
+	uses          []nameUse
+	constantNames map[string][]langform.Key
+
 	// rec records what the object's code names, for a compile given an
 	// Analysis; nil otherwise.
 	rec *recorder

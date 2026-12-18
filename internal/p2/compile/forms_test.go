@@ -37,8 +37,8 @@ func formLines(keys []langform.Key) []string {
 	return lines
 }
 
-// compileForms compiles src and returns the forms it emitted, those of kinds
-// alone when any is given.
+// compileForms compiles src and returns the forms it emitted, without the uses
+// of a name alone, and those of kinds only when any is given.
 func compileForms(t *testing.T, src string, kinds ...langform.Kind) []string {
 	t.Helper()
 	s := NewSession()
@@ -48,7 +48,7 @@ func compileForms(t *testing.T, src string, kinds ...langform.Kind) []string {
 		t.Fatalf("%v\n%s", err, src)
 	}
 	return formLines(slices.DeleteFunc(res.Forms, func(k langform.Key) bool {
-		return len(kinds) > 0 && !slices.Contains(kinds, k.Kind)
+		return k.Form == "" || len(kinds) > 0 && !slices.Contains(kinds, k.Kind)
 	}))
 }
 
@@ -124,7 +124,7 @@ func TestFormsOfAFailedCompile(t *testing.T) {
 			t.Fatalf("compileTree: %v, %v; want the object and ErrRecorded", b, err)
 		}
 		operators := slices.DeleteFunc(b.forms, func(k langform.Key) bool { return k.Kind != langform.Operator })
-		if got, want := formLines(operators), []string{"operator add folded integer"}; !slices.Equal(got, want) {
+		if got, want := formLines(operators), []string{"operator +", "operator :=", "operator add folded integer"}; !slices.Equal(got, want) {
 			t.Errorf("%q: got %q, want %q", debug, got, want)
 		}
 	}
@@ -143,8 +143,8 @@ func TestFormsOfAMaskedDebug(t *testing.T) {
 		mask string
 		want []string
 	}{
-		{"%10", []string{"operator add folded integer"}},
-		{"%01", nil},
+		{"%10", []string{"operator +", "operator add folded integer", "keyword CON", "keyword DEBUG", "keyword PUB"}},
+		{"%01", []string{"keyword CON", "keyword PUB"}},
 	} {
 		s, toks := debugSession(t, "CON\n  DEBUG_MASK = "+tc.mask+"\nPUB main()\n  debug[0+1]\n")
 		s.opts.Forms = true
@@ -179,9 +179,6 @@ func TestFormsEmitted(t *testing.T) {
 	}{
 		{"an expression that is not constant", "PUB main(y) | x\n  x := (1+2)*y\n", nil},
 		{"a constant expression", "PUB main(y) | x\n  x := (1+2)*3\n", []string{add, mul}},
-		{"a built-in constant in an expression that is not constant", "PUB main(y) | x\n  x := P_HIGH_FAST + y\n", nil},
-		{"a built-in constant", "PUB main(y) | x\n  x := P_HIGH_FAST + 1\n", []string{add, "constant P_HIGH_FAST"}},
-		{"a program's own constant", "CON\n  MINE = 4\nPUB main(y) | x\n  x := MINE\n", nil},
 		{"an index that adds to an address", "PUB main(y) | x\n  x := byte[@x][1+2]\n", []string{add}},
 		{"an index of a local", "PUB main(y) | x[8]\n  x[1+2] := y\n", []string{add}},
 		{"the value ? : chose", "PUB main(y) | x\n  x := 1 ? 2+3 : 5-4\n", []string{add}},
@@ -202,7 +199,7 @@ func TestFormsEmitted(t *testing.T) {
 		})},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got := compileForms(t, tc.src, langform.Operator, langform.Constant, langform.Instruction)
+			got := compileForms(t, tc.src, langform.Operator, langform.Instruction)
 			slices.Sort(got)
 			want := slices.Sorted(slices.Values(tc.want))
 			if !slices.Equal(got, want) {

@@ -130,6 +130,7 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 	c := o.cur
 	id := len(decls)
 	count := 1
+	from := c.mark()
 	array := c.accept(spin2.TypeLeftb)
 	if array {
 		v, err := o.getValue(exprInt, resolveMust)
@@ -184,6 +185,9 @@ func (o *object) objLine(name string, decls []objDecl) (objDecl, error) {
 		o.putLong(0)
 		o.instances++
 	}
+	// The names the overrides use are not known to be used: the child may not
+	// use the constant.
+	o.declareNames(from)
 	more, err := o.pipeOrEnd()
 	if err != nil || !more {
 		return d, err

@@ -76,6 +76,7 @@ func (o *object) compileSubExpression(prec uint8) error {
 			if !isPlus(t) {
 				break
 			}
+			o.noteCurrent(useNone)
 		}
 		o.negConToCon()
 		subToNeg(&c.cur)

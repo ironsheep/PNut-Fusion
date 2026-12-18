@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -90,6 +91,7 @@ func (o *object) conBlocks(p conPass) error {
 	c.reset(0)
 	if t := c.peekToken(); t.Type == spin2.TypeBlock && spin2.Block(t.Value) == spin2.BlockCon {
 		c.get()
+		o.image.forms.Declare(nameKey(langform.Keyword, t.Name))
 		c.accept(spin2.TypeEnd)
 	}
 	if c.peek() == spin2.TypeEndFile {
@@ -209,11 +211,15 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 	c := o.cur
 	switch c.get().Type {
 	case spin2.TypeEqual:
+		from := c.mark()
 		v, err := o.getValue(exprIntOrFloat, p.resolve)
 		if err != nil {
 			return err
 		}
 		if v.resolved {
+			if _, ok := o.override(name); !ok {
+				o.keepConstantNames(name, from)
+			}
 			return o.defineConstant(name, v)
 		}
 		o.conUnresolved = true
@@ -302,6 +308,7 @@ func (o *object) conSeenAgain(name string, defined symbol, en *enumeration) erro
 // stepped over; the last pass defines the structure.
 func (o *object) conStruct(p conPass) error {
 	c := o.cur
+	from := c.mark() - 1
 	name := c.get()
 	if o.taken(name) {
 		return errtext.ExpectedStructName
@@ -311,6 +318,7 @@ func (o *object) conStruct(p conPass) error {
 		if err != nil {
 			return err
 		}
+		o.declareNames(from)
 		o.main.Add(name.Name, symbols.Own, symbol{Type: spin2.TypeConStruct, Value: id})
 		return o.addExport(export{name: name.Name, record: o.structRecords[id].bytes()})
 	}
@@ -422,6 +430,7 @@ func (o *object) nextBlock(kind spin2.Block) (bool, error) {
 	if c.lineColumn != 1 {
 		return false, errtext.BlockNotInFirstColumn
 	}
+	o.image.forms.Declare(nameKey(langform.Keyword, c.cur.Name))
 	c.accept(spin2.TypeEnd)
 	return true, nil
 }

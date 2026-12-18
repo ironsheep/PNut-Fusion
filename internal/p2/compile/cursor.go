@@ -107,18 +107,6 @@ func (c *cursor) peek() spin2.ElementType { return c.toks[c.next].Type }
 // it.
 func (c *cursor) peekToken() token.Token { return c.toks[c.next] }
 
-// builtinConstant is the name of the constant just read, if it is one the
-// language defines: the lexer gives such a name its value, and leaves the name
-// of a constant of the program's own undefined.
-func (c *cursor) builtinConstant() (string, bool) {
-	t := c.toks[c.next-1]
-	if t.Type != spin2.TypeConInt && t.Type != spin2.TypeConFloat || t.Name == "" {
-		return "", false
-	}
-	first := t.Name[0]
-	return t.Name, first == '_' || 'A' <= first && first <= 'Z'
-}
-
 // accept reads the next token if it is of type typ, and reports whether it
 // did.
 func (c *cursor) accept(typ spin2.ElementType) bool {

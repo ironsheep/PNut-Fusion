@@ -83,14 +83,10 @@ type evaluator struct {
 	// forms are the forms the value is made of so far. They are the object's
 	// only once the expression ends with a value (commitForms).
 	forms []langform.Key
-}
-
-// noteForm adds a form to those the value is made of, in a compile that records
-// forms.
-func (e *evaluator) noteForm(kind langform.Kind, name, form string) {
-	if e.o.image.forms != nil {
-		e.forms = append(e.forms, langform.Key{Chip: langform.P2, Kind: kind, Name: name, Form: form})
-	}
+	// unused are the tokens the value is not made of, the sides of ? : not
+	// chosen, each from its first index up to its second. They are noted so
+	// only once the expression ends with a value.
+	unused [][2]int
 }
 
 // commitForms records the forms the finished value is made of: in the image,
@@ -98,7 +94,13 @@ func (e *evaluator) noteForm(kind langform.Kind, name, form string) {
 // it. A name not yet defined leaves no value, and the pass that defines it
 // evaluates the expression again.
 func (e *evaluator) commitForms() {
-	if e.resolve != resolveMust || e.unresolved {
+	if e.unresolved {
+		return
+	}
+	for _, span := range e.unused {
+		e.o.noteUse(span[0], span[1], useNone)
+	}
+	if e.resolve != resolveMust {
 		return
 	}
 	for _, k := range e.forms {
@@ -180,11 +182,14 @@ func (e *evaluator) fold(op spin2.Op, a, b uint32) error {
 		if r, err = fold.Fold(op, a, b, float); err != nil {
 			return err
 		}
-		form := "folded integer"
-		if float {
-			form = "folded float"
+		if e.o.image.forms != nil {
+			k := nameKey(langform.Operator, strings.TrimPrefix(op.String(), "op_"))
+			k.Form = "folded integer"
+			if float {
+				k.Form = "folded float"
+			}
+			e.forms = append(e.forms, k)
 		}
-		e.noteForm(langform.Operator, strings.TrimPrefix(op.String(), "op_"), form)
 	}
 	e.push(r)
 	return nil
@@ -244,14 +249,14 @@ func (e *evaluator) exp(prec uint8) error {
 // on the stack. Any non-zero decision is true, -0.0 included. The forms of the
 // value not chosen are dropped, as nothing the compile emits holds them.
 func (e *evaluator) ternary() error {
-	yesForms := len(e.forms)
+	yesForms, yesMark := len(e.forms), e.o.cur.mark()
 	if err := e.exp(symbols.LowestPrecedence); err != nil {
 		return err
 	}
 	if err := e.o.cur.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
 		return err
 	}
-	noForms := len(e.forms)
+	noForms, noMark := len(e.forms), e.o.cur.mark()
 	if err := e.exp(symbols.LowestPrecedence); err != nil {
 		return err
 	}
@@ -262,9 +267,11 @@ func (e *evaluator) ternary() error {
 	case decision != 0:
 		r = yes
 		e.forms = e.forms[:noForms]
+		e.unused = append(e.unused, [2]int{noMark, e.o.cur.mark()})
 	default:
 		r = no
 		e.forms = slices.Delete(e.forms, yesForms, noForms)
+		e.unused = append(e.unused, [2]int{yesMark, noMark})
 	}
 	e.push(r)
 	return nil
@@ -281,15 +288,13 @@ func (e *evaluator) term() error {
 		if !isPlus(t) {
 			break
 		}
+		e.o.noteCurrent(useNone)
 	}
 	found, v, err := e.constant()
 	if err != nil {
 		return err
 	}
 	if found {
-		if name, ok := e.o.cur.builtinConstant(); ok {
-			e.noteForm(langform.Constant, name, "")
-		}
 		if e.o.unknownMember {
 			// A member of a child that is not there: its value is not known.
 			e.unresolved, v = true, 0

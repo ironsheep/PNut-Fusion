@@ -327,6 +327,8 @@ func (o *object) compileInline(cogOrg, cogLimit uint32) error {
 		o.asmLocal = d.asmLocal
 	}
 	o.dat = nil
+	// The block's lines recorded their own names.
+	o.noteUse(start, o.cur.mark(), useNone)
 	o.inline = symbols.NewTable[symbol](&o.s.seq)
 	return nil
 }

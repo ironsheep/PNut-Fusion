@@ -27,6 +27,15 @@ func TestKeyString(t *testing.T) {
 	}
 }
 
+func TestExcept(t *testing.T) {
+	if got, want := Except([]Key{sum, neg, add, sum}, []Key{neg}), []Key{add, sum}; !slices.Equal(got, want) {
+		t.Errorf("got %v, want %v", got, want)
+	}
+	if got := Except([]Key{neg}, []Key{add, neg}); len(got) != 0 {
+		t.Errorf("got %v, want none", got)
+	}
+}
+
 func TestTruncate(t *testing.T) {
 	for _, tc := range []struct {
 		name string

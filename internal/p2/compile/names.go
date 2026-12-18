@@ -140,6 +140,7 @@ func (o *object) getSymbol() (string, bool) {
 	t := o.cur.getRaw()
 	switch {
 	case t.Type == spin2.TypeUndefined:
+		o.noteCurrent(useNone) // whatever else has the name
 		return t.Name, true
 	case t.Type == spin2.TypeConInt && t.Len == 0:
 		c := t.Value

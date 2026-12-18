@@ -300,6 +300,7 @@ func (o *object) checkPtr() (bool, error) {
 	if op, ok := operatorOf(o.cur.cur); !ok || op.Op != spin2.OpBitxor {
 		return false, nil
 	}
+	o.noteCurrent(useNone) // not the operator
 	t, err := o.getObj()
 	if err != nil {
 		return false, err
@@ -314,6 +315,7 @@ func (o *object) checkPtr() (bool, error) {
 func (o *object) pipeOrEnd() (bool, error) {
 	t := o.cur.get()
 	if op, ok := operatorOf(t); ok && op.Op == spin2.OpBitor {
+		o.noteCurrent(useNone) // not the operator
 		return true, nil
 	}
 	if t.Type != spin2.TypeEnd {
@@ -401,9 +403,7 @@ func (o *object) blockEnd(file int) int {
 // the method was entered with its counts, is reported, and the method's body
 // is not compiled.
 func (o *object) compileMethod(method uint32) error {
-	c := o.cur
-	name := c.cur.Pos
-	at := c.mark() - 1
+	at := o.cur.mark() - 1
 	o.local = symbols.NewTable[symbol](&o.s.seq)
 	defer func() {
 		o.local = symbols.NewTable[symbol](&o.s.seq)
@@ -418,7 +418,7 @@ func (o *object) compileMethod(method uint32) error {
 		o.rec.passedOver(o.restOfBlock(at))
 		return nil
 	}
-	return o.compileMethodBody(method, name, offset, localsStart)
+	return o.compileMethodBody(method, at, offset, localsStart)
 }
 
 // restOfBlock is the tokens of the block from the token at index from, up to
@@ -481,13 +481,14 @@ func (o *object) methodNames() (offset, localsStart uint32, err error) {
 }
 
 // compileMethodBody compiles the code of the method whose symbol value is
-// method and whose name is at name, after its header: the count of its local
-// longs, past localsStart to offset, then its statements.
-func (o *object) compileMethodBody(method uint32, name token.Pos, offset, localsStart uint32) error {
+// method and whose name is the token at index name, after its header: the count
+// of its local longs, past localsStart to offset, then its statements.
+func (o *object) compileMethodBody(method uint32, name int, offset, localsStart uint32) error {
 	at := int(method&0xFFFFF) << 2
 	o.image.replaceLong(at, o.image.readLong(at)|uint32(o.image.offset()))
-	o.image.beginLine(name)
+	o.image.beginLine(o.cur.toks[name].Pos)
 	o.emitRfvar((offset - localsStart + 3) >> 2)
+	o.recordNames(name, o.cur.mark())
 	o.image.endLine()
 	o.results = int(method>>20) & 0xF
 	return o.compileTopBlock()

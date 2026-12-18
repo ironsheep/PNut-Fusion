@@ -85,9 +85,11 @@ func (o *object) debugWillEmit() (bool, error) {
 func (o *object) skipToEnd() {
 	o.rec.skip(true)
 	defer o.rec.skip(false)
+	from := o.cur.mark()
 	for t := o.cur.peek(); t != spin2.TypeEnd && t != spin2.TypeEndFile; t = o.cur.peek() {
 		o.cur.get()
 	}
+	o.noteUse(from, o.cur.mark(), useNone)
 }
 
 // ciDebug compiles a DEBUG statement of a method: DEBUG alone, DEBUG(), or
@@ -234,6 +236,7 @@ func (o *object) debugTick(asm bool) (int, error) {
 		case t.Type == spin2.TypeIfnot:
 			err = o.singleParam(int(spin2.DcIfnot), asm)
 		case isTernary(t):
+			o.noteCurrent(useNone) // the command's ?, not the operator
 			err = o.tickCmd(debugBool, asm, false)
 		case t.Type == spin2.TypeDot:
 			err = o.tickCmd(debugFdec, asm, false)
@@ -271,9 +274,11 @@ func isTernary(t token.Token) bool {
 }
 
 // skipToTick reads up to the next `, which it reads too, and reports whether
-// there is one on the line.
+// there is one on the line. What it reads is a string's text.
 func (o *object) skipToTick() bool {
 	c := o.cur
+	from := c.mark()
+	defer func() { o.noteUse(from, c.mark(), useNone) }()
 	for t := c.peek(); t != spin2.TypeEnd && t != spin2.TypeEndFile; t = c.peek() {
 		if c.get().Type == spin2.TypeTick {
 			return true
@@ -431,6 +436,7 @@ func (o *object) debugByteFlag(cmd int) (int, error) {
 // singleParam compiles a command that takes one parameter, in parentheses:
 // IF, IFNOT, DLY, PC_KEY and PC_MOUSE.
 func (o *object) singleParam(cmd int, asm bool) error {
+	o.noteCurrent(useDebugCommand)
 	if err := o.debugByte(cmd); err != nil {
 		return err
 	}
@@ -841,9 +847,11 @@ func (o *object) debugTickString() (bool, error) {
 		return false, err
 	}
 	o.debugFirst = true
+	from := c.mark()
 	for c.peek() != spin2.TypeEndFile && c.peekToken().Pos.Line-1 < endLine {
 		c.getRaw()
 	}
+	o.noteUse(from, c.mark(), useNone)
 	if endLine > tick.Pos.Line-1 {
 		o.debugEnd = c.mark()
 	}

@@ -12,64 +12,9 @@ import (
 )
 
 // instructionRow returns the instruction table row the token names, if it
-// names one. Besides the instruction names, some are operators (ROR, ENCOD,
-// NOT, ...) and some built-in methods (COGINIT, WRPIN, ...) of Spin2.
+// names one.
 func instructionRow(t token.Token) (symbols.AsmInfo, bool) {
-	var ac symbols.Asmcode
-	switch t.Type {
-	case spin2.TypeAsmInst:
-		return symbols.UnpackAsm(t.Bits()), true
-	case spin2.TypeOp:
-		op, _ := operatorOf(t)
-		var ok bool
-		if ac, ok = operatorInstructions[op.Op]; !ok {
-			if op.Alias {
-				return symbols.AsmInfo{}, false
-			}
-			if ac, ok = nameOperatorInstructions[op.Op]; !ok {
-				return symbols.AsmInfo{}, false
-			}
-		}
-	case spin2.TypeIFlex:
-		var ok bool
-		if ac, ok = flexInstructions[symbols.UnpackFlex(t.Bits()).ByteCode]; !ok {
-			return symbols.AsmInfo{}, false
-		}
-	case spin2.TypeDebug:
-		ac = symbols.AcDebug
-	default:
-		return symbols.AsmInfo{}, false
-	}
-	return ac.Info(), true
-}
-
-// operatorInstructions are the operators of Spin2 that are also PASM2
-// instructions, whichever way they are spelt.
-var operatorInstructions = map[spin2.Op]symbols.Asmcode{
-	spin2.OpAbs: symbols.AcAbs, spin2.OpEncod: symbols.AcEncod, spin2.OpDecod: symbols.AcDecod,
-	spin2.OpBmask: symbols.AcBmask, spin2.OpOnes: symbols.AcOnes, spin2.OpQlog: symbols.AcQlog,
-	spin2.OpQexp: symbols.AcQexp, spin2.OpSar: symbols.AcSar, spin2.OpRor: symbols.AcRor,
-	spin2.OpRol: symbols.AcRol, spin2.OpRev: symbols.AcRev, spin2.OpZerox: symbols.AcZerox,
-	spin2.OpSignx: symbols.AcSignx, spin2.OpSca: symbols.AcSca, spin2.OpScas: symbols.AcScas,
-}
-
-// nameOperatorInstructions are the operators that are instructions only
-// when written as names (NOT, AND, XOR, OR), not as symbols (!!, &&, ^^, ||).
-var nameOperatorInstructions = map[spin2.Op]symbols.Asmcode{
-	spin2.OpLognot: symbols.AcNot, spin2.OpLogand: symbols.AcAnd,
-	spin2.OpLogxor: symbols.AcXor, spin2.OpLogor: symbols.AcOr,
-}
-
-// flexInstructions are the built-in methods of Spin2 that are also PASM2
-// instructions.
-var flexInstructions = map[spin2.ByteCode]symbols.Asmcode{
-	spin2.BcMovbyts: symbols.AcMovbyts, spin2.BcHubset: symbols.AcHubset, spin2.BcCoginit: symbols.AcCoginit,
-	spin2.BcCogstop: symbols.AcCogstop, spin2.BcCogid: symbols.AcCogid, spin2.BcGetrnd: symbols.AcGetrnd,
-	spin2.BcGetct: symbols.AcGetct, spin2.BcWrpin: symbols.AcWrpin, spin2.BcWxpin: symbols.AcWxpin,
-	spin2.BcWypin: symbols.AcWypin, spin2.BcAkpin: symbols.AcAkpin, spin2.BcRdpin: symbols.AcRdpin,
-	spin2.BcRqpin: symbols.AcRqpin, spin2.BcLocknew: symbols.AcLocknew, spin2.BcLockret: symbols.AcLockret,
-	spin2.BcLocktry: symbols.AcLocktry, spin2.BcLockrel: symbols.AcLockrel, spin2.BcCogatn: symbols.AcCogatn,
-	spin2.BcPollatn: symbols.AcPollatn, spin2.BcWaitatn: symbols.AcWaitatn, spin2.BcCall: symbols.AcCall,
+	return symbols.InstructionFor(t.Type, t.Bits())
 }
 
 // isInstruction reports whether the DAT line, whose first token is the
@@ -119,15 +64,14 @@ const (
 	operandLongRelative = "## relative"
 )
 
-// recordForms records the forms of the instruction just written: its name with
-// its effect, with each operand, and its condition. name and cond are as the
-// source wrote them, cond "" for none.
-func (a *asmLine) recordForms(name, cond string) {
+// recordForms records the forms of the instruction just written, which the
+// source calls name: with its effect, and with each operand.
+func (a *asmLine) recordForms(name string) {
 	img := &a.o.image
 	if img.forms == nil || a.d.resolve != resolveMust {
 		return
 	}
-	key := langform.Key{Chip: langform.P2, Kind: langform.Instruction, Name: name}
+	key := nameKey(langform.Instruction, name)
 	key.Form = "effect " + cmp.Or(a.effect, "none")
 	img.emitted(key)
 	if a.dForm != "" {
@@ -137,9 +81,6 @@ func (a *asmLine) recordForms(name, cond string) {
 	if a.sForm != "" {
 		key.Form = "S " + a.sForm
 		img.emitted(key)
-	}
-	if cond != "" {
-		img.emitted(langform.Key{Chip: langform.P2, Kind: langform.Condition, Name: cond})
 	}
 }
 
@@ -372,9 +313,10 @@ func (a *asmLine) logic() (uint32, error) {
 // after its condition if it has one, and writes it.
 func (o *object) assembleInstruction(d *datAssembler) error {
 	c := o.cur
-	cond, condName := spin2.IfAlways, ""
+	first := c.mark() - 1
+	cond := spin2.IfAlways
 	if c.cur.Type == spin2.TypeAsmCond {
-		cond, condName = spin2.Cond(c.cur.Value), c.cur.Name
+		cond = spin2.Cond(c.cur.Value)
 		if _, err := o.getObj(); err != nil {
 			return err
 		}
@@ -384,6 +326,7 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 		return errtext.ExpectedAsmInstruction
 	}
 	name := c.cur.Name
+	o.noteCurrent(useInstruction)
 	a := &asmLine{o: o, d: d, img: isa.New(cond, info), effects: uint32(info.CZ), launch: info == symbols.AcCoginit.Info()}
 	if info.Operand == spin2.OperandDebug {
 		// DEBUG takes none, one or two longs, by the build and its condition.
@@ -396,6 +339,7 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 		return err
 	}
 	if a.skip {
+		o.noteUse(first, c.mark(), useNone)
 		return nil
 	}
 	if a.brk > 0 {
@@ -404,7 +348,7 @@ func (o *object) assembleInstruction(d *datAssembler) error {
 	if err := o.enterData(d, a.img.Long(), sizeLong, 1, false); err != nil {
 		return err
 	}
-	a.recordForms(name, condName)
+	a.recordForms(name)
 	return nil
 }
 

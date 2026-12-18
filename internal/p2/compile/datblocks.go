@@ -234,18 +234,22 @@ func (o *object) datLine(d *datAssembler) (done bool, err error) {
 		}
 		return true, nil
 	}
-	lines := o.image.lines
-	if lines == nil || d.pass == 0 {
-		return o.datStatement(d)
+	from, at := c.mark()-1, o.image.offset()
+	if lines := o.image.lines; lines == nil || d.pass == 0 {
+		done, err = o.datStatement(d)
+	} else {
+		start := int(d.loc.cogOrg)
+		lines.Begin(c.cur.Pos.File, c.cur.Pos.Line, at)
+		done, err = o.datStatement(d)
+		cog := linetable.NoCog
+		if !d.loc.hubMode {
+			cog = start
+		}
+		lines.End(o.image.offset(), cog)
 	}
-	start := int(d.loc.cogOrg)
-	lines.Begin(c.cur.Pos.File, c.cur.Pos.Line, o.image.offset())
-	done, err = o.datStatement(d)
-	cog := linetable.NoCog
-	if !d.loc.hubMode {
-		cog = start
+	if err == nil {
+		o.recordDatLine(from, at)
 	}
-	lines.End(o.image.offset(), cog)
 	return done, err
 }
 
@@ -362,6 +366,7 @@ func (o *object) localSymbol(d *datAssembler) (bool, error) {
 		c.cur.Type, c.cur.Value = spin2.TypeUndefined, 0
 	}
 	c.cur.Name = name
+	o.noteCurrent(useNone)
 	return true, nil
 }
 

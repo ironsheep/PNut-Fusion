@@ -340,12 +340,31 @@ func TestFormsOfAnObjectTree(t *testing.T) {
 	}, "top.spin2", func(o *compile.Options) { o.Forms = true })
 	var got []string
 	for _, k := range res.Forms {
-		if k.Kind == langform.Operator {
+		if k.Kind == langform.Operator && k.Form != "" {
 			got = append(got, k.Name)
 		}
 	}
 	if want := []string{"add", "mul", "sub"}; !slices.Equal(got, want) {
 		t.Errorf("operators %q, want %q", got, want)
+	}
+}
+
+// An OBJ line uses the names its count is made of. Those of a constant it sets
+// are not known to be used, and those of the child's own value for the constant
+// are not, nor those of a line the preprocessor leaves out.
+func TestNamesOfAnObjectLine(t *testing.T) {
+	res := mustCompile(t, files{
+		"top.spin2":  "OBJ\n  a[1 << 1] : \"leaf\" | SIZE = 3 - 1\nPUB main()\n  a.go()\n#ifdef NOSUCH\n  waitms(1)\n#endif\n",
+		"leaf.spin2": "CON\n  SIZE = P_HIGH_FAST\nPUB go() : r\n  r := SIZE\n",
+	}, "top.spin2", func(o *compile.Options) { o.Forms = true })
+	var got []string
+	for _, k := range res.Forms {
+		if k.Form == "" {
+			got = append(got, k.Name)
+		}
+	}
+	if want := []string{":=", "<<", "CON", "OBJ", "PUB"}; !slices.Equal(got, want) {
+		t.Errorf("names %q, want %q", got, want)
 	}
 }
 

@@ -485,6 +485,9 @@ func (o *object) compileBlock(col int) error {
 			if err = o.compileInstruction(); err == nil {
 				err = o.cur.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine)
 			}
+			if err == nil {
+				o.recordStatement(first, at.offset)
+			}
 		}
 		if err != nil {
 			err = o.passStatement(at, t, err)
@@ -689,6 +692,7 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 	slot := 1
 	elseIfOpen := false
 	for {
+		line := c.mark() - 1
 		if err := o.compileExpression(); err != nil {
 			return err
 		}
@@ -696,6 +700,7 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 			return err
 		}
 		o.compileBlockBranch(slot, bc)
+		o.recordNames(line, c.mark())
 		if elseIfOpen {
 			o.image.endLine()
 		}
@@ -730,6 +735,7 @@ func (o *object) blockIfNot(bc spin2.ByteCode) error {
 			if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
 				return err
 			}
+			o.recordNames(c.mark()-2, c.mark())
 			o.image.endLine()
 			if err := o.compileBlock(o.scopeColumn); err != nil {
 				return err
@@ -760,6 +766,7 @@ func (o *object) cbCase() error {
 // line's; the CASE_DONE after OTHER's block is OTHER's line's.
 func (o *object) blockCase() error {
 	c := o.cur
+	line := c.mark() - 1
 	o.compileBlockAddress(0)
 	if err := o.compileExpression(); err != nil {
 		return err
@@ -767,6 +774,7 @@ func (o *object) blockCase() error {
 	if err := c.expect(spin2.TypeEnd, errtext.ExpectedEndOfLine); err != nil {
 		return err
 	}
+	o.recordNames(line, c.mark())
 	first := c.mark()
 	count := 0
 	other := false
@@ -798,6 +806,7 @@ func (o *object) blockCase() error {
 				return errtext.CaseLimit
 			}
 			o.image.beginLine(t.Pos)
+			line = c.mark()
 			for {
 				isRange, err := o.compileRange()
 				if err != nil {
@@ -817,6 +826,7 @@ func (o *object) blockCase() error {
 			return err
 		}
 		if !isOther {
+			o.recordNames(line, c.mark())
 			o.image.endLine()
 		}
 		if err := o.skipBlock(); err != nil {
@@ -844,6 +854,7 @@ func (o *object) blockCase() error {
 	}
 	o.emit(spin2.BcCaseDone)
 	if other {
+		o.recordNames(otherMark, otherMark+1)
 		o.image.endLine()
 	}
 	c.reset(first)
@@ -911,6 +922,7 @@ func (o *object) cbCaseFast() error {
 func (o *object) blockCaseFast() error {
 	c := o.cur
 	b := &o.blocks
+	line := c.mark() - 1
 	o.compileBlockAddress(caseFastFinal)
 	if err := o.compileExpression(); err != nil {
 		return err
@@ -920,6 +932,7 @@ func (o *object) blockCaseFast() error {
 	}
 	o.emit(spin2.BcCaseFastInit)
 	o.image.putAll(make([]byte, 6)) // the lowest value, a long, and the span, a word
+	o.recordNames(line, c.mark())
 	o.here(caseFastTable)
 	b.writeHere(caseFastSource, c.mark())
 	b.writeHere(caseFastMin, 0x7FFFFFFF)
@@ -1004,6 +1017,7 @@ func (o *object) blockCaseFast() error {
 		saved := o.scopeColumn
 		o.scopeColumn = c.lineColumn
 		o.image.beginLine(t.Pos)
+		line = c.mark()
 		if isOther {
 			c.get()
 		} else {
@@ -1028,6 +1042,7 @@ func (o *object) blockCaseFast() error {
 		if err := c.expect(spin2.TypeColon, errtext.ExpectedColon); err != nil {
 			return err
 		}
+		colon := c.mark()
 		o.here(caseFastAddrs + count)
 		if err := o.compileBlock(o.scopeColumn); err != nil {
 			return err
@@ -1039,6 +1054,7 @@ func (o *object) blockCaseFast() error {
 			return errtext.CaseFastTooBig
 		}
 		o.emit(spin2.BcCaseFastDone)
+		o.recordNames(line, colon)
 		o.image.endLine()
 		o.scopeColumn = saved
 	}
@@ -1133,6 +1149,7 @@ func (o *object) cbRepeat() error {
 // which, with its branch back, is that line's.
 func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 	c := o.cur
+	first := c.mark()
 	o.here(repeatLoop)
 	if !postWhileUntil {
 		o.here(repeatNext)
@@ -1148,6 +1165,7 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 		c.back()
 	case t.Type == spin2.TypeWhile || t.Type == spin2.TypeUntil:
 		postWhileUntil = true
+		last := c.mark() - 1
 		o.here(repeatNext)
 		o.image.beginLine(t.Pos)
 		if err := o.compileExpression(); err != nil {
@@ -1161,6 +1179,8 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 			bc = spin2.BcJz
 		}
 		o.compileBlockBranch(repeatLoop, bc)
+		o.recordNames(first-2, first)
+		o.recordNames(last, c.mark())
 		o.image.endLine()
 		o.here(repeatQuit)
 		return postWhileUntil, nil
@@ -1168,6 +1188,7 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 		c.back()
 	}
 	o.compileBlockBranch(repeatLoop, spin2.BcJmp)
+	o.recordNames(first-2, first)
 	o.here(repeatQuit)
 	return postWhileUntil, nil
 }
@@ -1175,6 +1196,7 @@ func (o *object) blockRepeat(postWhileUntil bool) (bool, error) {
 // blockRepeatCount is the body of REPEAT count.
 func (o *object) blockRepeatCount() error {
 	c := o.cur
+	line := c.mark() - 1
 	v, ok, err := o.compileExpressionCheckCon()
 	if err != nil {
 		return err
@@ -1190,6 +1212,7 @@ func (o *object) blockRepeatCount() error {
 	} else {
 		o.compileBlockBranch(repeatQuit, spin2.BcTjz)
 	}
+	o.recordNames(line, c.mark())
 	o.here(repeatLoop)
 	if err := o.compileBlock(o.scopeColumn); err != nil {
 		return err
@@ -1203,6 +1226,7 @@ func (o *object) blockRepeatCount() error {
 // blockRepeatCountVar is the body of REPEAT count WITH variable.
 func (o *object) blockRepeatCountVar() error {
 	c := o.cur
+	line := c.mark() - 1
 	o.compileBlockAddress(repeatLoop)
 	if err := o.compileExpression(); err != nil {
 		return err
@@ -1220,6 +1244,7 @@ func (o *object) blockRepeatCountVar() error {
 	if err := o.compileVarAssign(v, spin2.BcRepeatVarInitN); err != nil {
 		return err
 	}
+	o.recordNames(line, c.mark())
 	o.here(repeatLoop)
 	if err := o.compileBlock(o.scopeColumn); err != nil {
 		return err
@@ -1235,6 +1260,7 @@ func (o *object) blockRepeatCountVar() error {
 // blockRepeatPreWhileUntil is the body of REPEAT WHILE or REPEAT UNTIL.
 func (o *object) blockRepeatPreWhileUntil(bc spin2.ByteCode) error {
 	c := o.cur
+	line := c.mark() - 2
 	o.here(repeatNext)
 	if err := o.compileExpression(); err != nil {
 		return err
@@ -1243,6 +1269,7 @@ func (o *object) blockRepeatPreWhileUntil(bc spin2.ByteCode) error {
 		return err
 	}
 	o.compileBlockBranch(repeatQuit, bc)
+	o.recordNames(line, c.mark())
 	if err := o.compileBlock(o.scopeColumn); err != nil {
 		return err
 	}
@@ -1255,6 +1282,7 @@ func (o *object) blockRepeatPreWhileUntil(bc spin2.ByteCode) error {
 // TO, the STEP and then the FROM expressions are compiled, in that order.
 func (o *object) blockRepeatVar() error {
 	c := o.cur
+	line := c.mark() - 1
 	o.compileBlockAddress(repeatLoop)
 	v, err := o.getVariable()
 	if err != nil {
@@ -1293,6 +1321,7 @@ func (o *object) blockRepeatVar() error {
 	if err := o.compileVarAssign(v, bc); err != nil {
 		return err
 	}
+	o.recordNames(line, c.mark())
 	o.here(repeatLoop)
 	if err := o.compileBlock(o.scopeColumn); err != nil {
 		return err

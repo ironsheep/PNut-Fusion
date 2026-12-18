@@ -50,16 +50,36 @@ const (
 	Operator
 	// Constant is a constant the language defines.
 	Constant
-	// Variable is a variable of a method, by the way the code reaches it.
+	// Variable is a variable of a method, by the way the code reaches it, or
+	// one the language defines.
 	Variable
+	// Effect is a flag effect of an assembly instruction.
+	Effect
+	// Directive is a line of an assembly block that is no instruction and no
+	// datum, as ORG is.
+	Directive
+	// Register is a register with a name.
+	Register
+	// Method is a method the language defines.
+	Method
+	// Keyword is a word of a statement or a declaration.
+	Keyword
+	// DebugCommand is a command of a DEBUG statement.
+	DebugCommand
 )
 
 var kindNames = [...]string{
-	Instruction: "instruction",
-	Condition:   "condition",
-	Operator:    "operator",
-	Constant:    "constant",
-	Variable:    "variable",
+	Instruction:  "instruction",
+	Condition:    "condition",
+	Operator:     "operator",
+	Constant:     "constant",
+	Variable:     "variable",
+	Effect:       "effect",
+	Directive:    "directive",
+	Register:     "register",
+	Method:       "method",
+	Keyword:      "keyword",
+	DebugCommand: "debug-command",
 }
 
 func (k Kind) String() string {
@@ -98,6 +118,18 @@ func Union(sets ...[]Key) []Key {
 	all := slices.Concat(sets...)
 	slices.SortFunc(all, Compare)
 	return slices.Compact(all)
+}
+
+// Except is the keys that are not among others, each once, in order.
+func Except(keys, others []Key) []Key {
+	known := make(map[Key]struct{}, len(others))
+	for _, k := range others {
+		known[k] = struct{}{}
+	}
+	return slices.DeleteFunc(Union(keys), func(k Key) bool {
+		_, ok := known[k]
+		return ok
+	})
 }
 
 // Placed is a form at its place in an image.
