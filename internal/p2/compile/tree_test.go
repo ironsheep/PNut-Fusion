@@ -17,6 +17,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objfile"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/objlayout"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 	"github.com/ironsheep/PNut-Fusion/internal/preproc"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -340,12 +341,35 @@ func TestFormsOfAnObjectTree(t *testing.T) {
 	}, "top.spin2", func(o *compile.Options) { o.Forms = true })
 	var got []string
 	for _, k := range res.Forms {
-		if k.Kind == langform.Operator && k.Form != "" {
+		if k.Kind == langform.Operator && strings.HasPrefix(k.Form, "folded") {
 			got = append(got, k.Name)
 		}
 	}
-	if want := []string{"add", "mul", "sub"}; !slices.Equal(got, want) {
+	if want := []string{"*", "+", "-"}; !slices.Equal(got, want) {
 		t.Errorf("operators %q, want %q", got, want)
+	}
+}
+
+// The address of a method of an object, and of one of an object of an array.
+func TestFormsOfAnObjectsMethodAddress(t *testing.T) {
+	for address, want := range map[string]string{
+		"@a.go":    symbols.AtObjectMethod,
+		"@b.go":    symbols.AtObjectMethod,
+		"@b[x].go": symbols.AtIndexMethod,
+	} {
+		res := mustCompile(t, files{
+			"top.spin2":  "OBJ\n  a : \"leaf\"\n  b[2] : \"leaf\"\nPUB main() | x\n  x := " + address + "\n",
+			"leaf.spin2": "PUB go() : r\n  r := 1\n",
+		}, "top.spin2", func(o *compile.Options) { o.Forms = true })
+		var got []string
+		for _, k := range res.Forms {
+			if k.Name == "@" && k.Form != "" {
+				got = append(got, k.Form)
+			}
+		}
+		if !slices.Equal(got, []string{want}) {
+			t.Errorf("%s: got %q, want %q", address, got, want)
+		}
 	}
 }
 

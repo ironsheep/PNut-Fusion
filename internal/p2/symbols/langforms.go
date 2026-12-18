@@ -245,12 +245,15 @@ func (a AsmInfo) forms() []string {
 	return forms
 }
 
-// sharedForms are the forms of PASM2 that are of no one instruction.
-var sharedForms = []struct {
+// nameForms are forms of one name.
+type nameForms struct {
 	kind  langform.Kind
 	name  string
 	forms []string
-}{
+}
+
+// sharedForms are the forms of PASM2 that are of no one instruction.
+var sharedForms = []nameForms{
 	{langform.Condition, "_RET_", []string{RetLong}},
 
 	{langform.Operand, PointerOperand, append(pointerForms(), PointerB, PointerIndexLow, PointerIndexHigh, PointerStepHigh)},
@@ -293,7 +296,7 @@ func pointerForms() []string {
 }
 
 // LanguageForms are the forms of the language: a key for every form a compile
-// that records forms can record of PASM2 and the data of DAT blocks, in order.
+// that records forms can record, in order.
 func LanguageForms() []langform.Key {
 	var keys []langform.Key
 	add := func(kind langform.Kind, name string, forms []string) {
@@ -306,7 +309,7 @@ func LanguageForms() []langform.Key {
 			add(langform.Instruction, name, info.forms())
 		}
 	}
-	for _, s := range sharedForms {
+	for _, s := range slices.Concat(sharedForms, spinForms, operatorForms(), variableForms(), literalForms()) {
 		add(s.kind, s.name, s.forms)
 	}
 	slices.SortFunc(keys, langform.Compare)

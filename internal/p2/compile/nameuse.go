@@ -61,12 +61,25 @@ func (o *object) namesOf(from, to int) []langform.Key {
 		}
 		t := o.cur.toks[i]
 		switch {
-		case use == useNone || t.Name == "":
+		case use == useNone:
+			continue
+		case isStringCharacter(t):
+			form := symbols.StringOne
+			if i > from && o.cur.toks[i-1].MidString || i+1 < to && o.cur.toks[i+1].MidString {
+				form = symbols.StringSeveral
+			}
+			keys = append(keys, formKey(langform.Literal, symbols.String, form))
+			continue
+		case t.Name == "":
 			continue
 		case t.Type == spin2.TypeUndefined:
 			keys = append(keys, o.constantNames[t.Name]...)
 			continue
 		case isNumber(t.Type) && !isNameStart(t.Name[0]):
+			name, forms := symbols.LiteralForms(t.Name, t.Len-len(`%""`))
+			for _, form := range forms {
+				keys = append(keys, formKey(langform.Literal, name, form))
+			}
 			continue
 		case o.punctuates(i):
 			continue

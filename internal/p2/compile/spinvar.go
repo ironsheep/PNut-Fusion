@@ -48,6 +48,10 @@ type varRef struct {
 	// whole is set when the address of a structure is taken for its own
 	// bytes alone: a copy, a compare or a fill.
 	whole bool
+
+	// holder and way are how the code written for it reaches the variable, for
+	// the record of forms: what holds it, and the way it is set up there.
+	holder, way string
 }
 
 func isStruct(t spin2.ElementType) bool {
@@ -430,7 +434,32 @@ func (o *object) compileVarPre(bc spin2.ByteCode) error {
 	if err != nil {
 		return err
 	}
-	return o.compileVarAssign(v, bc)
+	if err := o.compileVarAssign(v, bc); err != nil {
+		return err
+	}
+	o.emittedChange(bc, true)
+	return nil
+}
+
+// compileVarPost compiles the assignment bc to v, which an operator after it
+// makes.
+func (o *object) compileVarPost(v *varRef, bc spin2.ByteCode) error {
+	if err := o.compileVarAssign(v, bc); err != nil {
+		return err
+	}
+	o.emittedChange(bc, false)
+	return nil
+}
+
+// emittedChange records the form of the operator that changes a variable by the
+// bytecode just written, bc, from before the variable or after it.
+func (o *object) emittedChange(bc spin2.ByteCode, before bool) {
+	if o.image.forms == nil {
+		return
+	}
+	if name, form := symbols.ChangeForm(bc, before); name != "" {
+		o.image.emitted(formKey(langform.Operator, name, form))
+	}
 }
 
 // compileVarAssign compiles the assignment bc to v.
@@ -446,7 +475,15 @@ func (o *object) compileVarExpression(v *varRef, bc spin2.ByteCode) error {
 	if err := o.compileExpression(); err != nil {
 		return err
 	}
-	return o.compileVarAssign(v, bc)
+	if err := o.compileVarAssign(v, bc); err != nil {
+		return err
+	}
+	name, form := ":=", symbols.AsTerm
+	if bc == spin2.BcVarSwap {
+		name, form = `\`, symbols.SwapTerm
+	}
+	o.image.emitted(formKey(langform.Operator, name, form))
+	return nil
 }
 
 // compileVarClearSetInst compiles var~ or var~~ as a statement: a write of
@@ -454,14 +491,30 @@ func (o *object) compileVarExpression(v *varRef, bc spin2.ByteCode) error {
 func (o *object) compileVarClearSetInst(v *varRef, set bool) error {
 	o.emit(clearSetConstant(set))
 	v.op = opWrite
-	return o.compileVar(v)
+	if err := o.compileVar(v); err != nil {
+		return err
+	}
+	o.image.emitted(formKey(langform.Operator, clearSetName(set), symbols.AsStatement))
+	return nil
 }
 
 // compileVarClearSetTerm compiles var~ or var~~ as a term: the variable's
 // value, swapped for 0 or -1.
 func (o *object) compileVarClearSetTerm(v *varRef, set bool) error {
 	o.emit(clearSetConstant(set))
-	return o.compileVarAssign(v, spin2.BcVarSwap)
+	if err := o.compileVarAssign(v, spin2.BcVarSwap); err != nil {
+		return err
+	}
+	o.image.emitted(formKey(langform.Operator, clearSetName(set), symbols.AsTerm))
+	return nil
+}
+
+// clearSetName is the operator that writes 0, or -1.
+func clearSetName(set bool) string {
+	if set {
+		return "~~"
+	}
+	return "~"
 }
 
 // clearSetConstant is the bytecode of the constant ~~ (-1) or ~ (0) writes.
@@ -513,11 +566,13 @@ func (o *object) compileVarAt(v *varRef) error {
 		if err := o.compileVar(ptr); err != nil {
 			return err
 		}
+		o.emittedPointerUpdate(v.modifier)
 		if v.sizeOverride {
 			if err := o.getDotSize(); err != nil {
 				return err
 			}
 		}
+		v.holder, v.way = symbols.TargetHolder, indexWay(v)
 		if v.index {
 			if err := o.compileIndex(); err != nil {
 				return err
@@ -540,12 +595,15 @@ func (o *object) compileVarAt(v *varRef) error {
 				o.noteDatStruct(v, st)
 			}
 		}
+		v.holder = variableHolder(v.typ)
 		if st.flags != structBWL {
+			v.way = symbols.WholeStructure
 			if v.op == opAssign {
 				if v.assign != spin2.BcGetAddr {
 					return errtext.StructOnlyAddress
 				}
 				o.image.put(0)
+				o.image.emitted(formKey(langform.Variable, v.holder, symbols.VariableForm(v.way, symbols.Address)))
 				return nil
 			}
 			if err := checkStructStackFit(st.size); err != nil {
@@ -556,9 +614,15 @@ func (o *object) compileVarAt(v *varRef) error {
 				flagged |= 0x80
 			}
 			o.image.put(byte(flagged))
+			o.emittedAccess(v)
 			return nil
 		}
-		if v.typ == spin2.TypeConStruct || isStructPtr(v.typ) || st.indexMode > 1 {
+		if v.typ == spin2.TypeConStruct || isStructPtr(v.typ) {
+			v.way = symbols.Member
+			return o.compileVarTail(v)
+		}
+		if st.indexMode > 1 {
+			v.way = symbols.IndexedMember
 			return o.compileVarTail(v)
 		}
 		if st.indexMode == 1 {
@@ -573,6 +637,7 @@ func (o *object) compileVarAt(v *varRef) error {
 
 	switch v.typ {
 	case spin2.TypeField:
+		v.holder, v.way = symbols.FieldHolder, indexWay(v)
 		if err := o.compileIndex(); err != nil {
 			return err
 		}
@@ -588,6 +653,7 @@ func (o *object) compileVarAt(v *varRef) error {
 	case spin2.TypeRegister:
 		return o.compileRegister(v)
 	case spin2.TypeSize:
+		v.holder, v.way = symbols.AddressHolder, indexWay(v)
 		base := o.addressBase()
 		o.rec.openBase(base.name)
 		if err := o.compileIndex(); err != nil {
@@ -616,28 +682,30 @@ func (o *object) compileVarAt(v *varRef) error {
 			return err
 		}
 	}
+	v.holder = variableHolder(v.typ)
 	firstLong := v.size == 2 && v.addr&3 == 0 && v.addr < 16*4 && !v.index
 	switch {
 	case v.typ == spin2.TypeVarByte && firstLong:
+		v.way = symbols.First16
 		o.noteVar(v, 0, true)
 		o.emit(spin2.BcSetupVar0_15 + spin2.ByteCode(v.addr>>2))
-		o.emittedVariable("VAR", "first 16 longs")
 		return o.compileVarTail(v)
 	case v.typ == spin2.TypeLocByte && firstLong:
+		v.way = symbols.First16
 		n := spin2.ByteCode(v.addr >> 2)
 		switch {
 		case v.bitfield || v.op == opAssign:
 			o.emit(spin2.BcSetupLocal0_15 + n)
-			o.emittedVariable("local", "first 16 longs")
 			return o.compileVarTail(v)
 		case v.op == opWrite:
 			o.emit(spin2.BcWriteLocal0_15 + n)
 		default:
 			o.emit(spin2.BcReadLocal0_15 + n)
 		}
-		o.emittedVariable("local", "first 16 longs")
+		o.emittedAccess(v)
 		return nil
 	case v.typ == spin2.TypeHubByte:
+		v.way = indexWay(v)
 		o.compileConstant(v.addr)
 		if v.index {
 			if err := o.compileIndex(); err != nil {
@@ -657,7 +725,7 @@ func (o *object) compileVarAt(v *varRef) error {
 	case spin2.TypeLocByte:
 		access += 2
 	}
-	form := "offset"
+	v.way = symbols.AtOffset
 	if v.index {
 		idx, ok, err := o.compileIndexCheckCon()
 		if err != nil {
@@ -673,7 +741,7 @@ func (o *object) compileVarAt(v *varRef) error {
 			o.emit(access)
 			o.emitRfvar(v.addr + idx<<v.size)
 		} else {
-			form = "offset and index"
+			v.way = symbols.OffsetAndIndex
 			o.emit(access + 3)
 			o.emitRfvar(v.addr)
 		}
@@ -687,7 +755,6 @@ func (o *object) compileVarAt(v *varRef) error {
 		o.emit(access)
 		o.emitRfvar(v.addr)
 	}
-	o.emittedVariable(variableHolder(v.typ), form)
 	return o.compileVarTail(v)
 }
 
@@ -923,6 +990,7 @@ func (o *object) compileRuntimeBitfield(v *varRef) error {
 		}
 		o.emit(spin2.BcBitrange)
 		o.emit(spin2.BcAddbits)
+		o.image.emitted(formKey(langform.Variable, symbols.Bitfield, symbols.BitfieldRange))
 	}
 	if err := c.expect(spin2.TypeRightb, errtext.ExpectedRightBrack); err != nil {
 		return err
@@ -963,54 +1031,104 @@ func (o *object) compilePtrValue(v *varRef) error {
 	if err := o.compileVar(v); err != nil {
 		return err
 	}
-	form := "step 1"
+	form := symbols.StepOne
 	if step != 1 {
 		o.image.setOffset(o.image.offset() - 1) // back over the assignment
 		if step <= 33 {
-			form = "step 2 to 33"
+			form = symbols.StepShort
 			o.emit(spin2.BcSetIncdec2_33 + spin2.ByteCode(step-2))
 		} else {
-			form = "step over 33"
+			form = symbols.StepLong
 			o.emit(spin2.BcSetIncdecRfvar)
 			o.emitRfvar(step)
 		}
 		o.emit(v.assign)
+		o.emittedAccess(v)
 	}
 	if steps {
-		o.emittedVariable("pointer", form)
+		o.image.emitted(formKey(langform.Variable, symbols.PointerValue, form))
+	}
+	if done := v.done(); done != "" {
+		o.image.emitted(formKey(langform.Variable, symbols.PointerValue, done))
 	}
 	return nil
 }
 
-// emittedVariable records the form of a variable, by the way the code just
-// written reaches it: name is what holds it, and form the code's form.
-func (o *object) emittedVariable(name, form string) {
-	o.image.emitted(langform.Key{Chip: langform.P2, Kind: langform.Variable, Name: name, Form: form})
+// done is what the code of v does to it, for the record of forms, or "" when
+// the code only takes its address.
+func (v *varRef) done() string {
+	switch {
+	case v.op == opRead:
+		return symbols.Read
+	case v.op == opWrite:
+		return symbols.Written
+	case v.assign == spin2.BcGetAddr || v.assign == spin2.BcGetField:
+		return ""
+	}
+	return symbols.Modified
 }
 
-// variableHolder names what holds the variables of type typ, a type of plain or
-// structure variable, for the record of forms.
+// emittedAccess records the form of v: how the code just written reaches it,
+// and what it does to it.
+func (o *object) emittedAccess(v *varRef) {
+	done := v.done()
+	if o.image.forms == nil || done == "" {
+		return
+	}
+	o.image.emitted(formKey(langform.Variable, v.holder, symbols.VariableForm(v.way, done)))
+	if v.sizeOverride {
+		o.image.emitted(formKey(langform.Variable, symbols.SizeOverride, symbols.SizeNames[v.size]))
+	}
+}
+
+// emittedPointerUpdate records the form of a pointer that bc, unless it is 0,
+// updates as it is used.
+func (o *object) emittedPointerUpdate(bc spin2.ByteCode) {
+	if bc != 0 {
+		o.image.emitted(formKey(langform.Variable, symbols.PointerUpdate, symbols.UpdateForm(bc)))
+	}
+}
+
+// indexWay is the way of a variable that is reached alike with an index and
+// without one, but for the index.
+func indexWay(v *varRef) string {
+	if v.index {
+		return symbols.Indexed
+	}
+	return symbols.Unindexed
+}
+
+// variableHolder names what holds the variables of type typ, for the record of
+// forms.
 func variableHolder(typ spin2.ElementType) string {
 	switch typ {
 	case spin2.TypeVarByte, spin2.TypeVarStruct:
-		return "VAR"
+		return symbols.VarHolder
 	case spin2.TypeDatByte, spin2.TypeDatStruct:
-		return "DAT"
+		return symbols.DatHolder
 	case spin2.TypeLocByte, spin2.TypeLocStruct:
-		return "local"
+		return symbols.LocalHolder
+	case spin2.TypeVarStructPtr, spin2.TypeLocStructPtr:
+		return symbols.TargetHolder
+	case spin2.TypeHubByte:
+		return symbols.HubHolder
 	}
-	return "address"
+	return symbols.AddressHolder
 }
 
 // compileRegister compiles the setup of a register: one byte for PR0..PR7
 // and $1F8..$1FF, else the register's number, plus a constant index.
 func (o *object) compileRegister(v *varRef) error {
+	v.holder = symbols.RegisterHolder
 	switch {
 	case v.addr >= prxRegs && v.addr <= prxRegs+7 && !v.index:
+		v.way = symbols.RegisterPR
 		o.emit(spin2.BcSetupReg1D8_1F8 + spin2.ByteCode(v.addr-prxRegs))
 	case v.addr >= 0x1F8 && v.addr <= 0x1FF && !v.index:
+		v.way = symbols.RegisterSpecial
 		o.emit(spin2.BcSetupReg1D8_1F8 + spin2.ByteCode(v.addr-0x1F8+8))
 	default:
+		v.way = symbols.RegisterNumber
 		if v.index {
 			idx, ok, err := o.compileIndexCheckCon()
 			if err != nil {
@@ -1020,6 +1138,7 @@ func (o *object) compileRegister(v *varRef) error {
 				o.emit(spin2.BcSetupReg)
 				v.addr += idx
 			} else {
+				v.way = symbols.Indexed
 				o.emit(spin2.BcSetupRegPi)
 			}
 		} else {
@@ -1030,6 +1149,9 @@ func (o *object) compileRegister(v *varRef) error {
 			reg = v.addr | 0xFFFFFE00
 		}
 		o.emitRfvars(reg)
+		if v.addr&0x100 != 0 {
+			o.image.emitted(formKey(langform.Variable, symbols.RegisterHolder, symbols.RegisterHigh))
+		}
 	}
 	return o.compileVarTail(v)
 }
@@ -1046,17 +1168,16 @@ func (o *object) compileVarTail(v *varRef) error {
 // compileVarReadWriteAssign compiles the read, write or assignment of a set
 // up variable. A bitfield's read and write bytecodes do it themselves.
 func (o *object) compileVarReadWriteAssign(v *varRef) error {
-	if v.bitfield && (v.op == opRead || v.op == opWrite) {
-		return nil
-	}
-	switch v.op {
-	case opRead:
-		o.emit(spin2.BcRead)
-	case opWrite:
-		o.emit(spin2.BcWrite)
-	case opAssign:
+	switch {
+	case v.op == opAssign:
 		o.emit(v.assign)
+	case v.bitfield:
+	case v.op == opRead:
+		o.emit(spin2.BcRead)
+	case v.op == opWrite:
+		o.emit(spin2.BcWrite)
 	}
+	o.emittedAccess(v)
 	return nil
 }
 
@@ -1074,12 +1195,19 @@ func (o *object) compileVarBitfield(v *varRef) error {
 		pop, rfvar, single = spin2.BcWriteBfieldPop, spin2.BcWriteBfieldRfvar, spin2.BcWriteBfield0_31
 	}
 	c := o.cur
+	emitted := func(way string) {
+		if done := v.done(); done != "" && o.image.forms != nil {
+			o.image.emitted(formKey(langform.Variable, symbols.Bitfield, symbols.VariableForm(way, done)))
+		}
+	}
 	emitDesc := func(desc uint32) {
 		if desc <= 0x1F {
 			o.emit(single + spin2.ByteCode(desc))
+			emitted(symbols.BitfieldShort)
 		} else {
 			o.emit(rfvar)
 			o.emitRfvar(desc)
+			emitted(symbols.BitfieldLong)
 		}
 	}
 	if v.bitfieldStruct {
@@ -1088,6 +1216,7 @@ func (o *object) compileVarBitfield(v *varRef) error {
 		}
 		c.get() // the bitfield's name
 		emitDesc(v.bitfieldDesc & 0xFFFF)
+		o.image.emitted(formKey(langform.Variable, symbols.Bitfield, symbols.BitfieldMember))
 		return nil
 	}
 	if err := c.expect(spin2.TypeDot, errtext.ExpectedDot); err != nil {
@@ -1106,6 +1235,7 @@ func (o *object) compileVarBitfield(v *varRef) error {
 			}
 		}
 		o.emit(pop)
+		emitted(symbols.BitfieldRunTime)
 	} else {
 		first, ok, err := o.skipExpressionCheckCon()
 		if err != nil {

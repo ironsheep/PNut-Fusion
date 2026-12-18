@@ -305,7 +305,7 @@ func TestAssemblyForms(t *testing.T) {
 		// what the program is for.
 		ofOrigin := len(tc.want) > 0 && strings.HasPrefix(tc.want[0], "directive ORG")
 		got := formLines(slices.DeleteFunc(res.Forms, func(k langform.Key) bool {
-			return k.Form == "" || k.Kind == langform.Instruction || k.Kind == langform.Operator ||
+			return k.Form == "" || k.Kind == langform.Instruction || isSpinForm(k) ||
 				!ofOrigin && (k.Name == "ORG" || k.Name == "ORGH")
 		}))
 		slices.Sort(tc.want)
@@ -318,7 +318,7 @@ func TestAssemblyForms(t *testing.T) {
 		}
 	}
 	for _, k := range symbols.LanguageForms() {
-		if k.Kind == langform.Instruction {
+		if k.Kind == langform.Instruction || isSpinForm(k) {
 			continue
 		}
 		line := strings.TrimPrefix(k.String(), "p2 ")

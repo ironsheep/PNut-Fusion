@@ -3,6 +3,7 @@ package compile
 import (
 	"encoding/binary"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -19,37 +20,24 @@ const (
 )
 
 // compileExpression compiles an expression: as a constant when it folds to
-// one, else as the bytecode of its terms and operators. It returns the
-// constant and true when it was one.
+// one, else as the bytecode of its terms and operators.
 func (o *object) compileExpression() error {
-	_, _, err := o.compileExpressionValue()
-	return err
-}
-
-func (o *object) compileExpressionValue() (uint32, bool, error) {
-	v, ok, err := o.trySpin2()
-	if err != nil {
-		return 0, false, err
-	}
-	if ok {
+	v, ok, err := o.compileExpressionCheckCon()
+	if err == nil && ok {
 		o.compileConstant(v)
-		return v, true, nil
 	}
-	return 0, false, o.compileSubExpression(symbols.LowestPrecedence)
+	return err
 }
 
 // compileExpressionCheckCon compiles an expression, and writes nothing for
 // it when it is a constant, whose value it returns. The caller uses the value,
-// so the forms the constant was folded from stay recorded.
+// so the forms the constant was folded from are recorded.
 func (o *object) compileExpressionCheckCon() (uint32, bool, error) {
-	at := o.image.offset()
-	v, ok, err := o.compileExpressionValue()
-	if err == nil && ok {
-		folded := o.image.forms.Since(at)
-		o.image.setOffset(at)
-		o.image.forms.Replay(folded)
+	v, ok, err := o.trySpin2()
+	if err != nil || ok {
+		return v, ok, err
 	}
-	return v, ok, err
+	return 0, false, o.compileSubExpression(symbols.LowestPrecedence)
 }
 
 // compileOutOfSequenceExpression compiles the expression at mark, leaving
@@ -78,7 +66,9 @@ func (o *object) compileSubExpression(prec uint8) error {
 			}
 			o.noteCurrent(useNone)
 		}
-		o.negConToCon()
+		if o.negConToCon() {
+			return o.compileNegativeLiteral()
+		}
 		subToNeg(&c.cur)
 		fsubToFneg(&c.cur)
 		op, isOp := operatorOf(c.cur)
@@ -131,6 +121,7 @@ func (o *object) compileSubExpression(prec uint8) error {
 				return err
 			}
 			o.emit(spin2.BcTernary)
+			o.image.emitted(formKey(langform.Operator, "?", symbols.OpRunTime))
 			return nil
 		case !isOp || !op.Binary || op.Prec != level:
 			c.back()
@@ -149,13 +140,17 @@ func (o *object) enterExpOp(op symbols.OpInfo) {
 		o.emit(spin2.BcHubBytecode)
 	}
 	o.emit(op.ByteCode)
+	if o.image.forms != nil {
+		o.image.emitted(formKey(langform.Operator, symbols.Spelling(op.Op), symbols.OpRunTime))
+	}
 }
 
-// negConToCon reads a - before a literal as the literal negated.
-func (o *object) negConToCon() {
+// negConToCon reads a - before a literal as the literal negated, and reports
+// whether there was one.
+func (o *object) negConToCon() bool {
 	c := o.cur
 	if op, ok := operatorOf(c.cur); !ok || op.Op != spin2.OpSub {
-		return
+		return false
 	}
 	switch t := c.get(); t.Type {
 	case spin2.TypeConInt:
@@ -164,7 +159,21 @@ func (o *object) negConToCon() {
 		c.cur.Value = int64(t.Bits() ^ signBit)
 	default:
 		c.back()
+		return false
 	}
+	return true
+}
+
+// compileNegativeLiteral compiles the literal that negConToCon negated.
+func (o *object) compileNegativeLiteral() error {
+	t := o.cur.cur
+	form := symbols.NegativeIntegerRunTime
+	if t.Type == spin2.TypeConFloat {
+		form = symbols.NegativeFloatRunTime
+	}
+	o.compileConstant(t.Bits())
+	o.image.emitted(formKey(langform.Literal, symbols.Negative, form))
+	return nil
 }
 
 // compileTerm compiles the term the current token starts.
@@ -184,11 +193,11 @@ func (o *object) compileTerm() error {
 	case spin2.TypeConlstr:
 		return o.compileConLString()
 	case spin2.TypeFloat:
-		return o.compileFlex(symbols.FcFloat)
+		return o.compileConversion("FLOAT", symbols.FcFloat)
 	case spin2.TypeRound:
-		return o.compileFlex(symbols.FcRound)
+		return o.compileConversion("ROUND", symbols.FcRound)
 	case spin2.TypeTrunc:
-		return o.compileFlex(symbols.FcTrunc)
+		return o.compileConversion("TRUNC", symbols.FcTrunc)
 	case spin2.TypeBack:
 		return o.ctTry(resultsNone, spin2.BcDropTrapPush)
 	case spin2.TypeObj:
@@ -204,7 +213,11 @@ func (o *object) compileTerm() error {
 	case spin2.TypeIFlex:
 		info := symbols.UnpackFlex(t.Bits())
 		if info.ByteCode == spin2.BcCoginit {
-			return o.compileFlex(symbols.FcCoginitPush)
+			if err := o.compileFlex(symbols.FcCoginitPush); err != nil {
+				return err
+			}
+			o.image.emitted(formKey(langform.Method, "COGINIT", symbols.AsTerm))
+			return nil
 		}
 		if info.Results != 1 {
 			return errtext.TermSingleResult
@@ -251,13 +264,13 @@ func (o *object) compileTerm() error {
 	case next.Type == spin2.TypeLeft:
 		return o.ctMethodPtr(start, resultsOne, spin2.BcDropPush)
 	case next.Type == spin2.TypeInc:
-		return o.compileVarAssign(v, spin2.BcVarPostincPush)
+		return o.compileVarPost(v, spin2.BcVarPostincPush)
 	case next.Type == spin2.TypeDec:
-		return o.compileVarAssign(v, spin2.BcVarPostdecPush)
+		return o.compileVarPost(v, spin2.BcVarPostdecPush)
 	case isOp && op.Op == spin2.OpLognot:
-		return o.compileVarAssign(v, spin2.BcVarLognotPush)
+		return o.compileVarPost(v, spin2.BcVarLognotPush)
 	case isOp && op.Op == spin2.OpBitnot:
-		return o.compileVarAssign(v, spin2.BcVarBitnotPush)
+		return o.compileVarPost(v, spin2.BcVarBitnotPush)
 	case next.Type == spin2.TypeBack:
 		return o.compileVarExpression(v, spin2.BcVarSwap)
 	case next.Type == spin2.TypeTil:
@@ -271,11 +284,21 @@ func (o *object) compileTerm() error {
 		if err := o.compileExpression(); err != nil {
 			return err
 		}
-		return o.compileVarAssign(v, op.ByteCode-spin2.BcLognot+spin2.BcLognotWritePush)
+		return o.compileVarPost(v, op.ByteCode-spin2.BcLognot+spin2.BcLognotWritePush)
 	}
 	c.back()
 	v.op = opRead
 	return o.compileVar(v)
+}
+
+// compileConversion compiles FLOAT, ROUND or TRUNC, whose name is given. In a
+// method it is never folded.
+func (o *object) compileConversion(name string, f symbols.Flexcode) error {
+	if err := o.compileFlex(f); err != nil {
+		return err
+	}
+	o.image.emitted(formKey(langform.Method, name, symbols.CallInMethod))
+	return nil
 }
 
 // compileFlexByteCode compiles the built-in method whose bytecode is bc.
@@ -479,6 +502,7 @@ func (o *object) compilePinFieldParams(params int) error {
 				return errtext.PinsSamePort
 			}
 			o.compileConstant((first-second)&0x1F<<6 | second&0x3F)
+			o.image.emitted(formKey(langform.Separator, "..", symbols.PinFieldConstant))
 			return rest()
 		}
 	}
@@ -494,6 +518,7 @@ func (o *object) compilePinFieldParams(params int) error {
 	}
 	o.emit(spin2.BcBitrange)
 	o.emit(spin2.BcAddpins)
+	o.image.emitted(formKey(langform.Separator, "..", symbols.PinFieldRunTime))
 	return rest()
 }
 
@@ -797,6 +822,7 @@ func (o *object) ctSizeof() error {
 		return err
 	}
 	o.compileConstant(size)
+	o.image.emitted(formKey(langform.Method, "SIZEOF", symbols.CallInMethod))
 	return c.expect(spin2.TypeRight, errtext.ExpectedRightParen)
 }
 
@@ -811,6 +837,7 @@ func (o *object) ctOffsetof() error {
 		return err
 	}
 	o.compileConstant(off)
+	o.image.emitted(formKey(langform.Method, "OFFSETOF", symbols.CallInMethod))
 	return c.expect(spin2.TypeRight, errtext.ExpectedRightParen)
 }
 
@@ -871,10 +898,13 @@ func (o *object) blockLook(kind int) error {
 		if err != nil {
 			return err
 		}
+		form := symbols.LookValue
 		if isRange {
 			look |= 2
+			form = symbols.LookRange
 		}
 		o.emit(spin2.BcLookupValue + look)
+		o.image.emitted(formKey(langform.Method, symbols.LookNames[kind], form))
 		more, err := o.commaOrRightParen()
 		if err != nil {
 			return err
@@ -1005,25 +1035,32 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 	if err := c.expect(spin2.TypeRight, errtext.ExpectedRightParen); err != nil {
 		return err
 	}
+	name, form := "COGSPIN", symbols.AsStatement
+	if push || bc == spin2.BcCoginitPush {
+		form = symbols.AsTerm
+	}
 	o.emit(spin2.BcHubBytecode)
 	if !task {
 		o.emit(spin2.BcCogspin)
 		o.image.put(byte(params))
 		o.emit(bc)
-		return nil
+	} else {
+		name = "TASKSPIN"
+		o.emit(bc)
+		flag := byte(params)
+		if push {
+			flag |= 0x80
+		}
+		o.image.put(flag)
 	}
-	o.emit(bc)
-	flag := byte(params)
-	if push {
-		flag |= 0x80
-	}
-	o.image.put(flag)
+	o.image.emitted(formKey(langform.Method, name, form))
 	return nil
 }
 
 // ctAt compiles @"string", @\"string", @obj.method, @method or @variable.
 func (o *object) ctAt() error {
 	c := o.cur
+	emitted := func(form string) { o.image.emitted(formKey(langform.Operator, "@", form)) }
 	t, err := o.getObj()
 	if err != nil {
 		return err
@@ -1054,16 +1091,19 @@ func (o *object) ctAt() error {
 		if typ != spin2.TypeObjPub {
 			return errtext.ExpectedMethodName181
 		}
+		form := symbols.AtObjectMethod
 		if found {
 			if err := o.compileOutOfSequenceExpression(indexMark); err != nil {
 				return err
 			}
 			o.emit(spin2.BcMptrObjiSub)
+			form = symbols.AtIndexMethod
 		} else {
 			o.emit(spin2.BcMptrObjSub)
 		}
 		o.emitRfvar(t.Bits() & 0xFFFFFF)
 		o.emitRfvar(val & 0xFFFFF)
+		emitted(form)
 		if !wildMethod(val) {
 			o.rec.childMethod(t, member, found, true)
 		}
@@ -1071,6 +1111,7 @@ func (o *object) ctAt() error {
 	case spin2.TypeMethod:
 		o.emit(spin2.BcMptrSub)
 		o.emitRfvar(t.Bits() & 0xFFFFF)
+		emitted(symbols.AtMethod)
 		o.rec.methodAddress(t.Name)
 		return nil
 	}
@@ -1086,7 +1127,11 @@ func (o *object) ctAt() error {
 	case v.bitfield:
 		return errtext.AtBitfield
 	}
-	return o.compileVarAssign(v, spin2.BcGetAddr)
+	if err := o.compileVarAssign(v, spin2.BcGetAddr); err != nil {
+		return err
+	}
+	emitted(symbols.AtVariable)
+	return nil
 }
 
 // ctAtString compiles the string of @"string": its characters, with
@@ -1125,6 +1170,11 @@ func (o *object) ctAtString(escape bool) error {
 	c.back()
 	o.image.put(0)
 	o.image.buf[patch] = byte(length)
+	form := symbols.AtString
+	if escape {
+		form = symbols.AtEscapeString
+	}
+	o.image.emitted(formKey(langform.Operator, "@", form))
 	return nil
 }
 
@@ -1433,9 +1483,9 @@ func (o *object) compileConData(size uint32) error {
 	o.image.put(0)
 	count := 0
 	for {
-		ws := size
+		ws, form := size, symbols.ExprValue
 		if c.peek() == spin2.TypeSize {
-			ws = c.get().Bits()
+			ws, form = c.get().Bits(), symbols.ExprOverride
 		}
 		mode := exprInt
 		if ws == 2 {
@@ -1458,6 +1508,10 @@ func (o *object) compileConData(size uint32) error {
 		}
 		if count > 255 {
 			return errtext.ConDataTooLong
+		}
+		o.image.emitted(formKey(langform.Keyword, symbols.SizeNames[ws], form))
+		if v.float {
+			o.image.emitted(formKey(langform.Keyword, symbols.SizeNames[ws], symbols.ExprFloat))
 		}
 		more, err := o.commaOrRightParen()
 		if err != nil {
@@ -1546,7 +1600,15 @@ func (o *object) compileConLString() error {
 
 // compileConstant writes the shortest bytecode that pushes v.
 func (o *object) compileConstant(v uint32) {
-	o.image.putAll(constantBytes(v))
+	b := constantBytes(v)
+	o.image.putAll(b)
+	if o.image.forms == nil {
+		return
+	}
+	o.image.emitted(formKey(langform.Literal, symbols.ConstantCode, symbols.ConstantForm(spin2.ByteCode(b[0]))))
+	if form, ok := symbols.ConstantEdgeForm(int32(v)); ok {
+		o.image.emitted(formKey(langform.Literal, symbols.ConstantEdge, form))
+	}
 }
 
 // constantBytes is the shortest bytecode that pushes v: a one-byte

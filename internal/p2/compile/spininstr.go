@@ -35,7 +35,13 @@ func (o *object) compileInstruction() error {
 		if info.Results > 0 {
 			return errtext.InstructionReturnsResults
 		}
-		return o.compileFlexByteCode(info.ByteCode)
+		if err := o.compileFlexByteCode(info.ByteCode); err != nil {
+			return err
+		}
+		if info.ByteCode == spin2.BcCoginit {
+			o.image.emitted(formKey(langform.Method, "COGINIT", symbols.AsStatement))
+		}
+		return nil
 	case spin2.TypeAsmDir:
 		switch spin2.Directive(t.Value) {
 		case spin2.DirOrg:
@@ -102,13 +108,13 @@ func (o *object) compileInstruction() error {
 	case next.Type == spin2.TypeLeft:
 		return o.ctMethodPtr(start, resultsNone, spin2.BcDrop)
 	case next.Type == spin2.TypeInc:
-		return o.compileVarAssign(v, spin2.BcVarInc)
+		return o.compileVarPost(v, spin2.BcVarInc)
 	case next.Type == spin2.TypeDec:
-		return o.compileVarAssign(v, spin2.BcVarDec)
+		return o.compileVarPost(v, spin2.BcVarDec)
 	case isOp && op.Op == spin2.OpLognot:
-		return o.compileVarAssign(v, spin2.BcVarLognot)
+		return o.compileVarPost(v, spin2.BcVarLognot)
 	case isOp && op.Op == spin2.OpBitnot:
-		return o.compileVarAssign(v, spin2.BcVarBitnot)
+		return o.compileVarPost(v, spin2.BcVarBitnot)
 	case next.Type == spin2.TypeTil:
 		return o.compileVarClearSetInst(v, false)
 	case next.Type == spin2.TypeTiltil:
@@ -121,7 +127,7 @@ func (o *object) compileInstruction() error {
 		if err := o.compileExpression(); err != nil {
 			return err
 		}
-		return o.compileVarAssign(v, op.ByteCode-spin2.BcLognot+spin2.BcLognotWrite)
+		return o.compileVarPost(v, op.ByteCode-spin2.BcLognot+spin2.BcLognotWrite)
 	}
 	c.back()
 	return errtext.VariableNeedsOperator
@@ -211,12 +217,19 @@ func (o *object) compileVarMultiple(start int) error {
 			}
 		case n == 1:
 			o.emit(spin2.BcPop)
+			o.image.emitted(formKey(langform.Keyword, "_", symbols.SkipOne))
 		default:
 			o.emit(spin2.BcPopRfvar)
 			o.emitRfvar(uint32(n-1) << 2)
+			o.image.emitted(formKey(langform.Keyword, "_", symbols.SkipSeveral))
 		}
 	}
 	c.reset(end)
+	form := symbols.AsStatement
+	if len(marks) > 1 {
+		form = symbols.AssignSeveral
+	}
+	o.image.emitted(formKey(langform.Operator, ":=", form))
 	return nil
 }
 

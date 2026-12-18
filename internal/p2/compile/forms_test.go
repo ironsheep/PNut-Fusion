@@ -9,6 +9,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 )
 
 // Setting the write offset drops the forms at it, also when it does not move: a
@@ -58,20 +59,22 @@ func compileForms(t *testing.T, src string, kinds ...langform.Kind) []string {
 // plain variable it is. Each is recorded as what it ends as.
 func TestFormsWrittenOverInPart(t *testing.T) {
 	const structs = "CON\n  STRUCT pt(x, y, a[4])\n  STRUCT large(a[20])\nVAR\n  pt p\n"
-	step := func(form string) []string { return []string{"variable pointer " + form} }
+	step := func(form string) []string {
+		return []string{"variable [pointer] " + symbols.Modified, "variable [pointer] " + form}
+	}
 	for _, tc := range []struct {
 		name, src string
 		holder    string // the forms looked at are of this variable
 		want      []string
 	}{
-		{"step 1", "PUB main(^byte q) | x\n  x := q[++]\n", "pointer", step("step 1")},
-		{"step 2", "PUB main(^word q) | x\n  x := q[--]\n", "pointer", step("step 2 to 33")},
-		{"step 24", "PUB main(^pt q) | x\n  x := q[++].x\n", "pointer", step("step 2 to 33")},
-		{"step 80", "PUB main(^large q) | x\n  x := [++]q.a[1]\n", "pointer", step("step over 33")},
-		{"no step", "PUB main(^large q) | x\n  x := q.a[1]\n", "pointer", nil},
-		{"a member of a structure", "PUB main() | x\n  x := p.y\n", "VAR", []string{"variable VAR first 16 longs"}},
-		{"a member's own index", "PUB main() | x\n  x := p.a[x]\n", "VAR", []string{"variable VAR offset and index"}},
-		{"a structure", "PUB main() | x\n  p~\n", "VAR", []string{"variable VAR structure"}},
+		{"step 1", "PUB main(^byte q) | x\n  x := q[++]\n", "[pointer]", step(symbols.StepOne)},
+		{"step 2", "PUB main(^word q) | x\n  x := q[--]\n", "[pointer]", step(symbols.StepShort)},
+		{"step 24", "PUB main(^pt q) | x\n  x := q[++].x\n", "[pointer]", step(symbols.StepShort)},
+		{"step 80", "PUB main(^large q) | x\n  x := [++]q.a[1]\n", "[pointer]", step(symbols.StepLong)},
+		{"no step", "PUB main(^large q) | x\n  x := q.a[1]\n", "[pointer]", []string{"variable [pointer] " + symbols.Read}},
+		{"a member of a structure", "PUB main() | x\n  x := p.y\n", "VAR", []string{"variable VAR first 16 longs, read"}},
+		{"a member's own index", "PUB main() | x\n  x := p.a[x]\n", "VAR", []string{"variable VAR offset and index, read"}},
+		{"a structure", "PUB main() | x\n  p~\n", "VAR", []string{"variable VAR structure, address"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var got []string
@@ -124,7 +127,7 @@ func TestFormsOfAFailedCompile(t *testing.T) {
 			t.Fatalf("compileTree: %v, %v; want the object and ErrRecorded", b, err)
 		}
 		operators := slices.DeleteFunc(b.forms, func(k langform.Key) bool { return k.Kind != langform.Operator })
-		if got, want := formLines(operators), []string{"operator +", "operator :=", "operator add folded integer"}; !slices.Equal(got, want) {
+		if got, want := formLines(operators), []string{"operator +", "operator + folded integer", "operator :=", "operator := statement"}; !slices.Equal(got, want) {
 			t.Errorf("%q: got %q, want %q", debug, got, want)
 		}
 	}
@@ -143,8 +146,8 @@ func TestFormsOfAMaskedDebug(t *testing.T) {
 		mask string
 		want []string
 	}{
-		{"%10", []string{"operator +", "operator add folded integer", "keyword CON", "keyword DEBUG", "keyword PUB",
-			"separator (", "separator )", "separator [", "separator ]"}},
+		{"%10", []string{"operator +", "operator + folded integer", "keyword CON", "keyword DEBUG", "keyword PUB",
+			"separator (", "separator )", "separator [", "separator ]", "literal decimal plain"}},
 		{"%01", []string{"keyword CON", "keyword PUB", "separator (", "separator )"}},
 	} {
 		s, toks := debugSession(t, "CON\n  DEBUG_MASK = "+tc.mask+"\nPUB main()\n  debug[0+1]\n")
@@ -172,7 +175,7 @@ func TestFormsNotAskedFor(t *testing.T) {
 // bytes were taken back; and one that wrote no byte of its own is recorded when
 // what it folded to was used.
 func TestFormsEmitted(t *testing.T) {
-	const add, sub, mul = "operator add folded integer", "operator sub folded integer", "operator mul folded integer"
+	const add, sub, mul, choose = "operator + folded integer", "operator - folded integer", "operator * folded integer", "operator ? folded"
 	mov := []string{"instruction MOV effect none", "instruction MOV D register", "instruction MOV S #"}
 	for _, tc := range []struct {
 		name, src string
@@ -182,13 +185,13 @@ func TestFormsEmitted(t *testing.T) {
 		{"a constant expression", "PUB main(y) | x\n  x := (1+2)*3\n", []string{add, mul}},
 		{"an index that adds to an address", "PUB main(y) | x\n  x := byte[@x][1+2]\n", []string{add}},
 		{"an index of a local", "PUB main(y) | x[8]\n  x[1+2] := y\n", []string{add}},
-		{"the value ? : chose", "PUB main(y) | x\n  x := 1 ? 2+3 : 5-4\n", []string{add}},
-		{"the other value ? : chose", "PUB main(y) | x\n  x := 0 ? 2+3 : 5-4\n", []string{sub}},
+		{"the value ? : chose", "PUB main(y) | x\n  x := 1 ? 2+3 : 5-4\n", []string{add, choose}},
+		{"the other value ? : chose", "PUB main(y) | x\n  x := 0 ? 2+3 : 5-4\n", []string{sub, choose}},
 		{"blocks compiled in several passes", "PUB main(y) | x\n  repeat y\n    x := 5-1\n    if x\n      x := 1+1\n", []string{add, sub}},
 		{"a CASE range, read out of sequence", "PUB main(y) | x\n  case y\n    1+2..5: x := 1\n    other: x := 2\n", []string{add}},
 		{"a CON value", "CON\n  A = B + 1\n  B = 4\nPUB main()\n", []string{add}},
 		{"a CON value of a PASM-only object", "CON\n  A = 1+2\nDAT\n  long A\n", []string{add}},
-		{"a CON float", "CON\n  A = 1.5 - 1.0\nPUB main()\n", []string{"operator sub folded float"}},
+		{"a CON float", "CON\n  A = 1.5 - 1.0\nPUB main()\n", []string{"operator - folded float"}},
 		{"a VAR count", "VAR long a[2+3]\nPUB main()\n", []string{add}},
 		{"a local's count", "PUB main() | a[2+3]\n", []string{add}},
 		{"a DAT name defined after its use", "DAT\n  org\n  mov 0,#A+1\nCON\n  A = 2\n", append([]string{add}, mov...)},
@@ -200,7 +203,10 @@ func TestFormsEmitted(t *testing.T) {
 		})},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			got := compileForms(t, tc.src, langform.Operator, langform.Instruction)
+			// Of the operators, only what is folded is looked at.
+			got := slices.DeleteFunc(compileForms(t, tc.src, langform.Operator, langform.Instruction), func(line string) bool {
+				return strings.HasPrefix(line, "operator ") && !strings.Contains(line, " folded")
+			})
 			slices.Sort(got)
 			want := slices.Sorted(slices.Values(tc.want))
 			if !slices.Equal(got, want) {

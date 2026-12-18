@@ -3,7 +3,6 @@ package compile
 import (
 	"errors"
 	"slices"
-	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
@@ -182,17 +181,28 @@ func (e *evaluator) fold(op spin2.Op, a, b uint32) error {
 		if r, err = fold.Fold(op, a, b, float); err != nil {
 			return err
 		}
-		if e.o.image.forms != nil {
-			k := nameKey(langform.Operator, strings.TrimPrefix(op.String(), "op_"))
-			k.Form = "folded integer"
-			if float {
-				k.Form = "folded float"
-			}
-			e.forms = append(e.forms, k)
-		}
+		e.note(langform.Operator, symbols.Spelling(op), symbols.FoldForm(op, float))
 	}
 	e.push(r)
 	return nil
+}
+
+// note notes a form the value is made of.
+func (e *evaluator) note(kind langform.Kind, name, form string) {
+	if e.o.image.forms != nil {
+		e.forms = append(e.forms, formKey(kind, name, form))
+	}
+}
+
+// negative notes the literal t, which a - is in front of, and returns its value
+// negated.
+func (e *evaluator) negative(t token.Token) uint32 {
+	if t.Type == spin2.TypeConFloat {
+		e.note(langform.Literal, symbols.Negative, symbols.NegativeFloat)
+		return t.Bits() ^ signBit
+	}
+	e.note(langform.Literal, symbols.Negative, symbols.NegativeInteger)
+	return -t.Bits()
 }
 
 // exp evaluates the operators of precedence prec-1 and the operands they
@@ -273,6 +283,7 @@ func (e *evaluator) ternary() error {
 		e.forms = slices.Delete(e.forms, yesForms, noForms)
 		e.unused = append(e.unused, [2]int{yesMark, noMark})
 	}
+	e.note(langform.Operator, "?", symbols.OpFolded)
 	e.push(r)
 	return nil
 }
@@ -374,9 +385,9 @@ func (e *evaluator) constant() (bool, uint32, error) {
 		}
 		switch t.Type {
 		case spin2.TypeConInt:
-			return true, -t.Bits(), e.intTerm()
+			return true, e.negative(t), e.intTerm()
 		case spin2.TypeConFloat:
-			return true, t.Bits() ^ signBit, e.floatTerm()
+			return true, e.negative(t), e.floatTerm()
 		}
 		cur.back()
 		return false, 0, nil
@@ -411,11 +422,8 @@ func (e *evaluator) spin2Constant() (bool, uint32, error) {
 		if err != nil {
 			return false, 0, err
 		}
-		switch t.Type {
-		case spin2.TypeConInt:
-			return true, -t.Bits(), nil
-		case spin2.TypeConFloat:
-			return true, t.Bits() ^ signBit, nil
+		if isNumber(t.Type) {
+			return true, e.negative(t), nil
 		}
 		// Back to the minus, read again as the lexer wrote it.
 		cur.back()
@@ -429,11 +437,13 @@ func (e *evaluator) spin2Constant() (bool, uint32, error) {
 	case spin2.TypePound:
 		switch r := cur.get(); r.Type {
 		case spin2.TypeRegister:
+			e.note(langform.Separator, "#", symbols.PoundRegister)
 			return true, r.Bits(), nil
 		case spin2.TypeDatByte, spin2.TypeDatWord, spin2.TypeDatLong, spin2.TypeDatLongRes:
 			// A DAT symbol is a register when its cog address is one.
 			if addr := r.Bits() >> 20; addr < 0x400 {
 				e.noteLabel(r, cur.mark()-1, false)
+				e.note(langform.Separator, "#", symbols.PoundLabel)
 				return true, addr, nil
 			}
 		}
@@ -458,6 +468,7 @@ func (e *evaluator) toFloat() (uint32, error) {
 	if err := e.o.cur.expect(spin2.TypeRight, errtext.ExpectedRightParen); err != nil {
 		return 0, err
 	}
+	e.note(langform.Method, "FLOAT", symbols.CallConstant)
 	return pfloat.FromInt(int32(e.pop())), nil
 }
 
@@ -477,10 +488,11 @@ func (e *evaluator) toInt(round bool) (uint32, error) {
 	if err := e.o.cur.expect(spin2.TypeRight, errtext.ExpectedRightParen); err != nil {
 		return 0, err
 	}
-	convert := pfloat.Trunc
+	name, convert := "TRUNC", pfloat.Trunc
 	if round {
-		convert = pfloat.Round
+		name, convert = "ROUND", pfloat.Round
 	}
+	e.note(langform.Method, name, symbols.CallConstant)
 	n, err := convert(e.pop())
 	if errors.Is(err, pfloat.ErrOverflow) {
 		return 0, errtext.FloatOverflowConvert
@@ -507,6 +519,7 @@ func (e *evaluator) sizeof() (uint32, error) {
 	if !ok {
 		return 0, errtext.ExpectedStructure
 	}
+	e.note(langform.Method, "SIZEOF", symbols.CallConstant)
 	return size, e.o.cur.expect(spin2.TypeRight, errtext.ExpectedRightParen)
 }
 
@@ -526,6 +539,7 @@ func (e *evaluator) offsetof() (uint32, error) {
 	if err != nil {
 		return 0, err
 	}
+	e.note(langform.Method, "OFFSETOF", symbols.CallConstant)
 	return off, e.o.cur.expect(spin2.TypeRight, errtext.ExpectedRightParen)
 }
 

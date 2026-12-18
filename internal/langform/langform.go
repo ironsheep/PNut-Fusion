@@ -72,6 +72,9 @@ const (
 	// Operand is an operand of assembly instructions that is encoded the same
 	// way for all that take it. It has forms, and is no name of the language.
 	Operand
+	// Literal is a number or a string as the source writes it, or as the code
+	// of a method holds it. It has forms, and is no name of the language.
+	Literal
 )
 
 var kindNames = [...]string{
@@ -88,6 +91,7 @@ var kindNames = [...]string{
 	DebugCommand: "debug-command",
 	Separator:    "separator",
 	Operand:      "operand",
+	Literal:      "literal",
 }
 
 func (k Kind) String() string {

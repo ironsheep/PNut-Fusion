@@ -1,8 +1,10 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 )
 
 // structFlags is what a structure path ends at.
@@ -229,6 +231,7 @@ func (o *object) compileStructSetup(typ spin2.ElementType, value uint32, modifie
 		if err := o.compileVar(ptr); err != nil {
 			return st, err
 		}
+		o.emittedPointerUpdate(modifier)
 	}
 
 	switch typ {
@@ -245,7 +248,9 @@ func (o *object) compileStructSetup(typ spin2.ElementType, value uint32, modifie
 	for i := liveCount - 1; i >= 0; i-- {
 		o.emitRfvar(liveSize[i])
 	}
-	o.emittedVariable(variableHolder(typ), "structure")
+	if liveCount > 0 && o.image.forms != nil {
+		o.image.emitted(formKey(langform.Variable, symbols.StructureIndexes, symbols.IndexesForm(liveCount)))
+	}
 	return st, nil
 }
 
@@ -360,9 +365,12 @@ func (o *object) compileStructCompare(notEqual bool, v *varRef) error {
 	o.compileConstant(v.structSize)
 	o.emit(spin2.BcHubBytecode)
 	o.emit(spin2.BcBytecomp)
+	name := "=="
 	if notEqual {
 		o.emit(spin2.BcLognot)
+		name = "<>"
 	}
+	o.image.emitted(formKey(langform.Operator, name, symbols.OpStructures))
 	return nil
 }
 
@@ -387,6 +395,9 @@ func (o *object) compileStructCopy(bc spin2.ByteCode, v *varRef) error {
 	o.compileConstant(v.structSize)
 	o.emit(spin2.BcHubBytecode)
 	o.emit(bc)
+	if bc == spin2.BcBytemove {
+		o.image.emitted(formKey(langform.Operator, ":=", symbols.AssignStructure))
+	}
 	return nil
 }
 
@@ -400,5 +411,6 @@ func (o *object) compileStructFill(fill spin2.ByteCode, v *varRef) error {
 	o.compileConstant(v.structSize)
 	o.emit(spin2.BcHubBytecode)
 	o.emit(spin2.BcBytefill)
+	o.image.emitted(formKey(langform.Operator, clearSetName(fill == clearSetConstant(true)), symbols.ClearStructure))
 	return nil
 }
