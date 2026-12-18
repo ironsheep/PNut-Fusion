@@ -20,7 +20,8 @@ import (
 )
 
 // Result is what a compile makes of a program: the program to compose the
-// image of, the object file, and what the listing reports.
+// image of, the object file, and what the listing reports. A compile that
+// found any error, however many it reports, makes no Result.
 type Result struct {
 	Program compose.Program
 	// Image is the program as it is downloaded: the file the .bin holds.

@@ -26,6 +26,7 @@ On this Page:
 - [If you use the object cache](#if-you-use-the-object-cache) - one more check for `--cache` builds
 - [Send us your project](#send-us-your-project) - what to send us when you find a difference, and how we reproduce a `-u` case
 - [How the golden suites run](#how-the-golden-suites-run) - what `make regress` certifies, how our binary is told from a reference, and the suites that stay in process
+- [The multi-error areas](#the-multi-error-areas) - the cases that check `--max-errors`, the chain that makes their goldens, and what each target does with them
 - [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, the expected files of corrected runs, and the three targets that run it
 - [The --doc expected files](#the---doc-expected-files) - the documents the `--doc` tests compare with
 - [Before a release is tagged](#before-a-release-is-tagged) - `make release-gate`
@@ -99,12 +100,14 @@ We perform the same steps you did and inspect everything ourselves. If you found
 
 ## How the golden suites run
 
-`make regress` is the run that certifies a build. It builds `dist/pnuts` with the release flags, then runs the P2 suites (893 cases), the three include cases, the P1 suite, the pruned-program leg and the DCR cases against that binary as it stands, as a user would run it. `make regress-inproc` runs the same suites with the compiler called from the test process instead of the binary, which is faster and builds nothing, so it certifies nothing. `REGRESS_RUN` narrows either one, as `go test -run` does. The release gate does not use either: its third step builds the release's two Linux binaries from the committed tree and runs these suites against each (`make regress-release`).
+`make regress` is the run that certifies a build. It builds `dist/pnuts` with the release flags, then runs the P2 suites (893 cases), the three include cases, the P1 suite, the pruned-program leg and the DCR cases against that binary as it stands, as a user would run it.
+It runs the multi-error cases of both chips the same way ([below](#the-multi-error-areas)).
+`make regress-inproc` runs the same suites with the compiler called from the test process instead of the binary, which is faster and builds nothing, so it certifies nothing. `REGRESS_RUN` narrows either one, as `go test -run` does. The release gate does not use either: its third step builds the release's two Linux binaries from the committed tree and runs these suites against each (`make regress-release`).
 
 The harness tells our binary from a reference compiler by asking it for `-V`, never by how it is run:
 
 - **A binary that reports `pnuts` or `pnut-fusion` is ours.** It must report the version the build stamped into it. `make` hands that version to the harness (`PNUT_FUSION_STAMPED_VERSION`) in the same invocation that built the binary: a local build is held to the version `git describe` gave it, and `make release-gate VERSION=x.y.z` to `x.y.z`. The list of declared differences applies to our binary, whether the suites call it or the test process does.
-- **Any other binary is a reference.** It must report the level the corpus `REFERENCE` names, and no declared difference applies to it. `make regress-ref` runs the P2 suites against `pnut-ts` this way, and `make regress-p1-ref` runs the P1 corpus against OpenSpin.
+- **Any other binary is a reference.** It must report the level the corpus `REFERENCE` names, and no declared difference applies to it. `make regress-ref` runs the P2 suites against `pnut-ts` this way, and `make regress-p1-ref` runs the P1 corpus against OpenSpin. Each also runs its chip's multi-error cases, which the reference answers in a chain ([below](#the-multi-error-areas)).
 
 A binary that fails its check stops the run before any case, and the message names the binary and both strings.
 
@@ -187,6 +190,20 @@ These suites do not use the built binary. Each calls `cli.Run` in process throug
 
 `internal/cli/preprocess_test.go` reads the injected clock for `__DATE__` and `__TIME__`, and `internal/cli/outputs_internal_test.go` builds the `cli.Env` itself. A suite that needs an injected `Env` stays in process, because the binary reads the real clock and takes its folder and version from the host.
 
+## The multi-error areas
+
+`--max-errors` has two areas of its own: `testdata/p2/MULTI-ERROR-tests` with 25 P2 cases, and `testdata/p1/MULTI-ERROR-tests` with 24 P1 cases. They are not part of the golden corpora, and the counts of those do not include them. Each area has its own `MANIFEST`, and `make doc-audit` reads both counts from the manifests, so a count claim on a line that names the multi-error area is checked against them.
+
+Each case is a program with several independent errors, and no reference compiler reports a list of them. The reference list is made by a chain. The reference (`pnut-ts` for P2, OpenSpin for P1), never given `--max-errors`, reports the program's first error. The case's manifest holds a `step` for it, which rewrites the source the way PNut-Fusion recovers from that error: a line blanked, a whole construct blanked, a value replaced, or a stub file written. The reference compiles the rewritten source, and the chain goes on until the reference compiles clean or reaches the case's `stop`. The harness checks that each reference error is at the place its step names and not on a line an earlier step rewrote, and it refuses a rewrite that would delete a definition (a `CON`, `VAR` or `OBJ` line, a method header, a DAT label something uses), so a cascade can never be certified as an error. The errors the reference reported, in order, are `<top>.errlist.GOLD`. Only the chain writes it (`MULTI_ERROR_REFERENCE=1`, with `-update-errlists` in `MULTI_ERROR_FLAGS`), and nothing else edits it.
+
+- **`make regress`** runs our binary on each case with `--max-errors` and with `-u`, and the list must equal the gold. When the limit cuts the list, the gold ends with the limit line. Under `-u` no image is written.
+- **`make regress-ref`** and **`make regress-p1-ref`** run each chip's chains on the reference, and the errors it reports must equal the gold. They never pass `--max-errors` to it.
+- **`TestMultiErrorEditedListFails`** edits a gold and requires both runs above to fail.
+
+`TestMultiError` and `TestMultiErrorEditedListFails` are in the run list of all three targets, so the release gate has no step of its own for them. On the dev container the areas add about 7 seconds to `make regress-ref`, which takes 30 seconds, and about 10 seconds to `make regress-p1-ref`, which takes 96 seconds (2026-12-17, one job). In `make regress` the P2 suite takes 4.6 seconds and the P1 suite about 32.
+
+No reference compiler checks keep markers, so the marker errors that `-u` lists after the compile errors are held by the tests of `internal/dce` and `internal/prune`, and by the DCR suite, and not by these areas.
+
 ## The P1 corpus
 
 PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regression corpus in `testdata/p1` and the harness that runs it judge the P1 compiler against a fixed reference, the same way the P2 compiler is judged. Nothing here changes what the compiler produces; it is for contributors and maintainers.
@@ -244,14 +261,14 @@ Every run is staged in a folder of its own, so one run never sees another's outp
 
 | Target | What it does | Measured |
 | --- | --- | --- |
-| `make regress-p1-ref` | judges the whole corpus against the pinned OpenSpin | 87 seconds (1.5 minutes) |
+| `make regress-p1-ref` | judges the whole corpus against the pinned OpenSpin, and the P1 multi-error chains | 96 seconds (1.6 minutes) |
 | `make regress-p1-spinc` | compiles the default and `-u` run of every case with Spin Tools' `spinc` and compares it with the goldens, OpenSpin's for the `-u` runs | 166 seconds (2.8 minutes) |
 | `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 3 minutes 10 seconds |
 | `make regress-dcr-ref` | the dead-code-removal reference legs and the exposure census, over both corpora and the DCR cases, with `pnut-ts` and OpenSpin as judges | 361 seconds (6.0 minutes) |
 
-These were measured on 2026-12-14, one job at a time, on the dev container (`aarch64`, 24 CPUs) with no other heavy job running: the first two inside `make release-gate`, `make p1-refcover` on its own. `make regress-dcr-ref` was measured the same way on 2026-12-16, on its own, with the DCR cases included, and the release gate runs it at that one job. One job is the default, so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it (`DCR_PARALLEL=<n>` for the last). `make regress-dcr-ref` takes the longest of the four. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
+These were measured on 2026-12-14 (`make regress-p1-ref` again on 2026-12-17, with the multi-error cases in it), one job at a time, on the dev container (`aarch64`, 24 CPUs) with no other heavy job running: the first two inside `make release-gate`, `make p1-refcover` on its own. `make regress-dcr-ref` was measured the same way on 2026-12-16, on its own, with the DCR cases included, and the release gate runs it at that one job. One job is the default, so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it (`DCR_PARALLEL=<n>` for the last). `make regress-dcr-ref` takes the longest of the four. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
 
-**`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr.
+**`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr, or if the chain of a P1 multi-error case reports other errors than its `.errlist.GOLD` holds ([the multi-error areas](#the-multi-error-areas)).
 
 **`regress-p1-spinc`** uses a second, independent compiler as a disagreement detector. It does not decide what is right: the goldens do. Where `spinc` and OpenSpin disagree, the leg has to be listed in the committed baseline `testdata/p1/spinc-classes.txt`, under a named class of disagreement that admits the kind of difference the leg shows (one compiler rejects what the other compiles, or both compile and the images differ). The run writes its own list to `dist/p1-spinc/p1-spinc-disagreements.txt` and requires it to equal the baseline. A new disagreement, a leg that moved to another class, or a `spinc` that does not behave as a compiler fails the run.
 

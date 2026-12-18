@@ -10,7 +10,9 @@ import (
 
 // Error is a compile error: its message and the position it is reported
 // at, which is that of the token the compiler had read last when it found
-// the error.
+// the error. It is an errlist.Placed, by its file, line and column, which is
+// what a compile that reports more than its first error keeps it by: two
+// errors with the same place and text are one report.
 type Error struct {
 	Msg string
 	Pos token.Pos

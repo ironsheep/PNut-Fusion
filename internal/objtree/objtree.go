@@ -90,6 +90,12 @@ type Limits struct {
 // every object a failed object is not below is compiled, and none above it is
 // finished. A declaration too deep fails its parent at once, since every
 // declaration after it is as deep.
+//
+// A target that goes on past the errors inside an object, recording them to
+// the same collector, finishes the object and returns what it made of it as if
+// it had compiled. The walk does not see those errors, and the target's
+// compile ends with errlist.ErrRecorded when the walk is done, since the
+// program the objects make is not the one the source says.
 func Compile[S, D, R any](t Target[S, D, R], src S, limits Limits) (R, int, error) {
 	var none D
 	w := walk[S, D, R]{target: t, limits: limits}

@@ -12,7 +12,7 @@ import (
 const commandLineDoc = "../../CommandLine.md"
 
 // docVersion is the version whose help CommandLine.md shows.
-const docVersion = "0.2.0"
+const docVersion = "0.4.0"
 
 // usageBlock returns the first ```text block after the "## Usage" heading
 // of CommandLine.md, with the LF that ends its last line.

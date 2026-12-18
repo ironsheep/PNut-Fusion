@@ -337,6 +337,30 @@ $ pnuts -q -u top.spin2
 top.spin2:2:error:keep begin marker has no keep end marker
 ```
 
+With `--max-errors` ([CommandLine](CommandLine.md#several-errors-in-one-compile)) the markers are checked in groups, one for each file of each object, and the pairing errors are listed after the program's compile errors: a begin with no end (also when the file ends first), an end with no begin, and a begin inside a pair. Each group ends at its first, so one fault is not reported again as the markers after it. The other two, a marker with nothing after it to keep and a pair with nothing between, depend on what the compile found, so they are reported only for a program with no compile error, and the first of them ends the list. The marker check runs where removal would: the top object has a `PUB` and, on P2, no `$` is read outside DAT. This program has two compile errors and a begin with no end:
+
+`top.spin2`:
+
+```spin2
+VAR
+  {Spin2_Keep_Begin}
+  long hubSlot
+  long scratch
+
+PUB main()
+  pinlow(undefinedName)
+  pinhigh(otherName)
+```
+
+```text
+$ pnuts -q -u --max-errors 0 top.spin2
+top.spin2:7:error:Expected an expression term (m172)
+top.spin2:8:error:Expected an expression term (m172)
+top.spin2:2:error:keep begin marker has no keep end marker
+```
+
+At the default limit the list is the first of these, as before, and the marker error is reported only for a program that compiles. With `--max-errors 2` the marker error would be a third error, so the list ends with the line `pnuts: Stopped after 2 errors; use --max-errors 0 to report them all`.
+
 Without `-u` every marker is an ordinary comment, so a misplaced one costs nothing and the output is the default output. `--doc` leaves a `''` marker out of the document it writes.
 
 ## The report
@@ -488,7 +512,9 @@ $ pnuts -q -u top.spin2
 top.spin2:5:error:Expected an expression term (m172)
 ```
 
-The limits removal can cure, the hub size and the DEBUG capacity, are the exception, and only because removal cures them: a program that is too big by default and fits under `-u` is built. One that is still too big after removal fails with the message the default build gives. A failure of the removal itself is reported as `internal error: dead-code removal: ...` and exits with 1. That one is ours: please send us the program.
+With `--max-errors` ([CommandLine](CommandLine.md#several-errors-in-one-compile)) `-u` reports the same errors as the same command without `-u`, the error in the method nothing calls included, and the keep-marker errors listed after them ([above](#keeping-what-no-compiler-can-see)). No image is written.
+
+The limits removal can cure, the hub size and the DEBUG capacity, are the exception, and only because removal cures them: a program that is too big by default and fits under `-u` is built. They are checked only for a program with no error, so an error in the program is reported and the limit is not, as without `-u`. One that is still too big after removal fails with the message the default build gives. A failure of the removal itself is reported as `internal error: dead-code removal: ...` and exits with 1. That one is ours: please send us the program.
 
 ## The object cache
 

@@ -47,6 +47,9 @@ var pageExamples = []pageExample{
 	{"a begin marker with no end", "spin2", testkit.Files{
 		"top.spin2": "VAR\n  {Spin2_Keep_Begin}\n  long hubSlot\n  long scratch\n\nPUB main()\n  pinlow(1)\n",
 	}, []string{"-q", "-u", "top.spin2"}, 1},
+	{"compile errors, then a begin marker with no end", "spin2", testkit.Files{
+		"top.spin2": "VAR\n  {Spin2_Keep_Begin}\n  long hubSlot\n  long scratch\n\nPUB main()\n  pinlow(undefinedName)\n  pinhigh(otherName)\n",
+	}, []string{"-q", "-u", "--max-errors", "0", "top.spin2"}, 1},
 	{"a run-time exposure site", "spin2", testkit.Files{
 		"top.spin2": "VAR\n  long buf[8]\n\nVAR\n  long spare\n\nPUB main() | i\n  i := getct()\n  buf[i] := 1\n  repeat\n",
 	}, []string{"-u", "-v", "top.spin2"}, 0},
@@ -104,7 +107,7 @@ func TestDeadCodeRemovalPageQuotesTheMap(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, ex := range []pageExample{pageExamples[0], pageExamples[7]} {
+	for _, ex := range []pageExample{pageExamples[0], pageExamples[8]} {
 		t.Run(ex.name, func(t *testing.T) {
 			dir := testkit.Dir(t, ex.files)
 			if r := testkit.Run(dir, "-q", "-u", "-m", "top.spin2"); r.Code != 0 {

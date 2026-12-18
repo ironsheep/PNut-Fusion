@@ -7,7 +7,8 @@
 //
 // The analysis compile is the program's default compile, but that it defers
 // the limits removal can cure, so an error there is the program's, reported as
-// the default compile reports it. The emit compile compiles a program the
+// the default compile reports it, and the errors it reports are those of the
+// default compile at the same limit. The emit compile compiles a program the
 // analysis compiled: an error there is the compiler's, an *InternalError, but
 // for a deferred limit the program still passes with what it keeps, which is
 // the program's own.

@@ -262,7 +262,8 @@ func title(top string) string {
 	return top
 }
 
-// Result is a compiled program.
+// Result is a compiled program. A compile that found any error, however many
+// it reports, fills Opened, Messages and State alone: no Top and no Image.
 type Result struct {
 	// Top is the compile of the top object.
 	Top *Object

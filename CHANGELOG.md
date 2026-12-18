@@ -1,5 +1,28 @@
 # Changelog
 
+## [v0.4.0] (2026-12-17)
+
+Several errors from one compile, with `--max-errors`, on both chips.
+
+Without `--max-errors` a compile reports its first error and stops, as before, and the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+
+### New Features
+
+- `--max-errors <n>`: one compile reports up to `n` errors, in the order the compiler meets them, and `0` reports every one. The default is 1. A build with any error writes no file and exits 1, as for one error. Under `--openspin` the option is an unknown word, as OpenSpin has none. [CommandLine](CommandLine.md#several-errors-in-one-compile) shows the list in each `--diagnostics` form.
+- **Limit line**: when a compile finds more errors than `--max-errors` allows, `pnuts: Stopped after N errors; use --max-errors 0 to report them all` follows the last diagnostic, on standard error, with or without `-q`.
+- `-u` with `--max-errors` reports the errors the same command reports without `-u`, an error in a method nothing calls included. The keep-marker errors then follow them: a begin with no end, an end with no begin, and a begin inside a pair. A marker with nothing to keep, and a pair with nothing between, are reported only for a program with no compile error. [DeadCodeRemoval](DeadCodeRemoval.md#keeping-what-no-compiler-can-see) shows an example.
+
+### Improvements
+
+- **One report for each cause**, under `--max-errors`: a name or an object that is missing is reported once, at its first use, and the uses of a definition that failed are not reported. Lexical errors come first, in source order. A hub, object-size or other limit is not reported after an earlier error. A statement, an `IF`, `REPEAT` or `CASE` construct or a `DAT` line that fails is passed over, and the compile goes on at the next. An unclosed comment, a preprocessor error or a failed `#include` ends the list.
+
+### For contributors
+
+- The multi-error areas, `testdata/p2/MULTI-ERROR-tests` with 25 P2 cases and `testdata/p1/MULTI-ERROR-tests` with 24 P1 cases, hold each `--max-errors` list to the errors a reference compiler reports when each is repaired in turn: `pnut-ts` for P2, OpenSpin for P1. `make regress` runs them against our binary, with and without `-u`, and `make regress-ref` and `make regress-p1-ref` run the chains on the references. The release gate has no new step. [Testing](Testing.md#the-multi-error-areas) describes them.
+- `make doc-audit` reads the case counts of the multi-error areas, and checks a count claim on a line that names them.
+- `make coverage-check` reviews the blocks the recovery paths leave unexecuted.
+- [Architecture](docs/architecture.md#the-error-list-internalerrlist) describes the collector, `internal/errlist`, and the contract every recovery site follows.
+
 ## [v0.3.0] (2026-12-16)
 
 Dead-code removal for both chips with one option, `-u`, and an executable that is now `pnuts`.
@@ -82,6 +105,7 @@ Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLin
 Two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
+[v0.4.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.0
 [v0.3.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.3.0
 [v0.2.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.2.0
 [v0.1.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.1.0

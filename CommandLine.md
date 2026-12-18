@@ -22,6 +22,7 @@ On this Page:
   - [Options that differ only by case](#options-that-differ-only-by-case) - `-m` and `-M`, `-u` and `-U`
   - [Removing unused code with -u](#removing-unused-code-with--u) - what `-u` removes on either chip, and the report it prints
   - [Error and warning format](#error-and-warning-format) - `--diagnostics`, and the line an editor reads
+  - [Several errors in one compile](#several-errors-in-one-compile) - `--max-errors`, the order of the list, and the line that ends it
   - [The reports](#the-reports) - `-l`, `--list-verbose`, `-m`, `-t`, `--doc` and `--archive`
 - [OpenSpin's command line](#openspins-command-line) - `--openspin`, its usage text, and where it differs from OpenSpin
 - [Version](#version) - what `-V` prints
@@ -47,13 +48,13 @@ Additional pages:
 
 ## Usage
 
-PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.2.0):
+PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.4.0):
 
 ```text
 
 pnuts: Usage: pnuts [options] filename
 
-Propeller Spin/PASM and Spin2/PASM2 compiler - v0.2.0
+Propeller Spin/PASM and Spin2/PASM2 compiler - v0.4.0
 
 Options:
   -V, --version               Output the version number
@@ -184,6 +185,7 @@ pnuts: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `-O` | writes the `.obj` files | refused: no P1 object file format is defined |
 | `--log`, `--pass`, `--regression` | [as described below](#options-that-differ) | refused: they look inside the P2 compiler |
 | `--diagnostics` | the form of each error's first line, [below](#error-and-warning-format) | the same |
+| `--max-errors` | how many errors one compile reports, [below](#error-and-warning-format) | the same |
 
 A P1 compile prints what a P2 compile prints: the same banner, the same `Wrote` and verbose lines, the same exit codes, on the same streams. Its output files are named by the same rules (`-o` is described [below](#how-it-presents-itself)). A P1 error is reported in the form of a P2 error, on standard error, followed by what OpenSpin tells about it, so a tool that reads P2 errors reads P1 errors too:
 
@@ -404,9 +406,9 @@ pnuts: Wrote top.bin (6300 bytes)
 pnuts: Done
 ```
 
-A marker that keeps nothing is an error under `-u`: a `Spin2_Keep_Begin` with no `Spin2_Keep_End`, an end with no begin, a begin inside a pair, a pair with nothing between, or a marker with nothing after it to keep. The error names the file and line of the marker, exits 1 and writes nothing. Without `-u` every marker is a comment, and nothing changes. A marker on a line that a preprocessor conditional leaves out marks nothing. `--doc` leaves a `''` marker out of the document ([P1](P1.md#removing-unused-code-with--u) lists this as a difference from OpenSpin's document).
+A marker that keeps nothing is an error under `-u`: a `Spin2_Keep_Begin` with no `Spin2_Keep_End`, an end with no begin, a begin inside a pair, a pair with nothing between, or a marker with nothing after it to keep. The error names the file and line of the marker, exits 1 and writes nothing. With `--max-errors`, the first three are listed after the program's compile errors, one for each file of each object; the last two are reported only for a program with no compile error, and the first of them ends the list ([DeadCodeRemoval](DeadCodeRemoval.md#keeping-what-no-compiler-can-see) shows an example). Without `-u` every marker is a comment, and nothing changes. A marker on a line that a preprocessor conditional leaves out marks nothing. `--doc` leaves a `''` marker out of the document ([P1](P1.md#removing-unused-code-with--u) lists this as a difference from OpenSpin's document).
 
-`-u` uses no object cache: with `-C` it says so, and the cache folder is left as it was ([the object cache](#the-object-cache)). An error in the program is reported as without `-u`; an error of the removal itself is reported as `internal error: dead-code removal: ...` and exits 1.
+`-u` uses no object cache: with `-C` it says so, and the cache folder is left as it was ([the object cache](#the-object-cache)). An error in the program is reported as without `-u`, at every `--max-errors` limit, and the list is the same ([DeadCodeRemoval](DeadCodeRemoval.md#errors-in-code-nothing-calls)); an error of the removal itself is reported as `internal error: dead-code removal: ...` and exits 1.
 
 ### Error and warning format
 
@@ -422,6 +424,84 @@ top.spin:2:8: error: Expected an expression term
 The column moves into the first line, so there is no `Column:` line; the other indented lines are unchanged. A P2 error carries no column, so it is `top.spin2:2: error: Expected an expression term (m172)`. `--diagnostics pnut` is the default. Under `--openspin` errors keep OpenSpin's own form, `top.spin(2:8) : error : ...`, and `--diagnostics` is not one of OpenSpin's options.
 
 **NOTE:** *Keep the default when a tool reads the line with a pattern like the one above. A `file:line:column:` line still matches it, but the file is read as `top.spin:2` and the line as `8`.*
+
+### Several errors in one compile
+
+A compile reports its first error and stops, as `pnut-ts` and OpenSpin do. `--max-errors <n>` reports up to `n` errors, and `--max-errors 0` reports every one it finds. The default is 1, and with it, or with no option, the output is what it was before the option existed. A value that is not a whole number, or is negative, is refused as the other numeric options are, and under `--openspin` the option is an unknown word, as OpenSpin has none. Both chips take it.
+
+Each error is written in the form above, in the order the compiler meets them, and the exit code is 1, as for one error. A build with any error writes no file, however many it reports. This `top.spin` has three:
+
+```spin
+PUB main | x
+  x := foo(1 2
+  x := missing + 1
+  y := 3
+```
+
+```text
+$ pnuts -q --max-errors 0 top.spin
+top.spin:2:error:Expected an expression term
+    Column: 8
+    Line:   x := foo(1 2
+    Offending Item: foo
+top.spin:3:error:Expected an expression term
+    Column: 8
+    Line:   x := missing + 1
+    Offending Item: missing
+top.spin:4:error:Expected an instruction or variable
+    Column: 3
+    Line:   y := 3
+    Offending Item: y
+```
+
+`--diagnostics gcc` writes each of them in the gcc form:
+
+```text
+$ pnuts -q --max-errors 0 --diagnostics gcc top.spin
+top.spin:2:8: error: Expected an expression term
+    Line:   x := foo(1 2
+    Offending Item: foo
+top.spin:3:8: error: Expected an expression term
+    Line:   x := missing + 1
+    Offending Item: missing
+top.spin:4:3: error: Expected an instruction or variable
+    Line:   y := 3
+    Offending Item: y
+```
+
+When the compile finds one more error than the limit allows, it stops there, and one line follows the last diagnostic: the program's name, and what to do. It is written on standard error, with or without `-q`, so whatever captures the errors gets the whole account. It has no file and line, so an editor's pattern skips it. It is not printed when the errors found are exactly as many as the limit. The same program for P2, `top.spin2`, with the limit 2:
+
+```spin2
+PUB main() | x
+  x := foo(1 2
+  x := missing + 1
+  y := 3
+```
+
+```text
+$ pnuts -q --max-errors 2 top.spin2
+top.spin2:2:error:Expected an expression term (m172)
+top.spin2:3:error:Expected an expression term (m172)
+pnuts: Stopped after 2 errors; use --max-errors 0 to report them all
+```
+
+```text
+$ pnuts -q --max-errors 2 --diagnostics gcc top.spin2
+top.spin2:2: error: Expected an expression term (m172)
+top.spin2:3: error: Expected an expression term (m172)
+pnuts: Stopped after 2 errors; use --max-errors 0 to report them all
+```
+
+What is an error of its own, and what is not:
+
+- A statement that fails is passed over as if its line were blank, and the compile goes on at the next one. A failed `IF`, `REPEAT` or `CASE` header passes over the whole construct, so nothing inside it is reported. A DAT line that fails is passed over, and assembly goes on at the next.
+- A name that is not defined, and an object that is not there, is reported once, at its first use. Every later use of it is silent, and so is every use of a name whose own definition failed.
+- Lexical errors, such as a bad number or a character the language does not use, come first, in source order, before any other error. The element that failed is not reported again by the statement that holds it.
+- An error that leaves nothing sound to read after it ends the list: an unclosed `{` comment or string, a preprocessor error or `#error`, and an `#include` that fails, is ambiguous or includes itself. It is the last entry.
+- A limit, such as the hub size on P2 or the object size on P1, is reported only when no error came before it. A program that fails only for its size is still told so.
+- Warnings are as they are without the option, at every limit.
+
+The list is what you would meet by repairing each error in turn and compiling again, and it holds no error that those repairs would not leave. It can leave out an error that a repair would show, such as one after the fault inside a failed construct. [Testing](Testing.md#the-multi-error-areas) says how the lists are checked against `pnut-ts` and OpenSpin. With `-u` the list is the same, and the keep-marker errors follow it ([above](#removing-unused-code-with--u)).
 
 ### The reports
 
@@ -542,7 +622,7 @@ pnuts: ERROR- Output file [top.spin2] would overwrite the source
 
 ### Options pnut-ts does not have
 
-`pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds nine options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess`, `-u, --unused` and `--diagnostics`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Without `--diagnostics gcc`, an error is written exactly as `pnut-ts` writes it. Given any of them, `pnut-ts` stops with `error: unknown option`.
+`pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds ten options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess`, `-u, --unused`, `--diagnostics` and `--max-errors`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Without `--diagnostics gcc`, an error is written exactly as `pnut-ts` writes it, and without `--max-errors` a compile stops at its first error, as `pnut-ts` does. Given any of them, `pnut-ts` stops with `error: unknown option`.
 
 `-M` and `--dat-only` are refused on P2, and `--no-preprocess` on P2 compiles the source as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
 
@@ -632,7 +712,7 @@ $ pnuts -q -l -O -m gen_err_f_hub_ram.spin2
 gen_err_f_hub_ram.spin2:6:error:Program requirement exceeds 512KB hub RAM by 7320 bytes
 ```
 
-The diagnostic, its text and the exit code (1) are the same in both. A build that succeeds prints a `Wrote` line for every file it writes, in both.
+The diagnostic, its text and the exit code (1) are the same in both. A build that fails with several errors under `--max-errors` writes no file either, and prints the errors it reports and nothing else, the line that ends a cut-off list included ([above](#several-errors-in-one-compile)). A build that succeeds prints a `Wrote` line for every file it writes, in both.
 
 ### Where pnut-ts 1.55.13 has a defect
 

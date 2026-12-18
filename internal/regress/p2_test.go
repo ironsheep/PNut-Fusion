@@ -22,6 +22,11 @@ import (
 //	PNUT_FUSION_REGRESS=1 PNUT_FUSION_COMPILER=/usr/local/bin/pnut-ts \
 //	    go -C internal/regress test -run '^(TestP2|TestP2Include)$'   (the reference)
 //
+// make regress-ref adds TestMultiError and TestMultiErrorEditedListFails to
+// that run list, with MULTI_ERROR_REFERENCE=1: the multi-error cases then run
+// their chains on the reference, and the errors it meets, in order, must equal
+// each case's .errlist.GOLD.
+//
 // Without package arguments go test shows a passing run's output, which
 // holds the declared lines. The compiler at PNUT_FUSION_COMPILER is told from
 // its own -V. A binary that reports pnuts or pnut-fusion is PNut-Fusion's own,

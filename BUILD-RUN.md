@@ -73,7 +73,7 @@ make test
 make regress
 ```
 
-`make regress` builds the binary and runs every case of both corpora with it, P2 and P1, as a user would run it, and `make regress-ref` runs the P2 cases against `pnut-ts`, which takes longer. `make regress-inproc` calls the compiler from the test process instead of running the binary, which is faster while you work and builds nothing. It certifies nothing: only `make regress` does. To run a single case that way, set `PNUT_FUSION_REGRESS=1` and name it:
+`make regress` builds the binary and runs every case of both corpora with it, P2 and P1, as a user would run it, and `make regress-ref` runs the P2 cases against `pnut-ts`, which takes longer. Both also run the multi-error cases, which check `--max-errors`. `make regress-inproc` calls the compiler from the test process instead of running the binary, which is faster while you work and builds nothing. It certifies nothing: only `make regress` does. To run a single case that way, set `PNUT_FUSION_REGRESS=1` and name it:
 
 ```bash
 # one case of the golden corpus
@@ -89,16 +89,16 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make build` | builds `dist/pnuts` | no |
 | `make test` | unit tests, race detector on | no |
 | `make lint` | `golangci-lint run ./...`, the same version CI uses | no |
-| `make regress` | builds `dist/pnuts` and runs the P2 golden corpus, the P1 cases, the pruned-program leg over both corpora and the dead-code-removal cases (`testdata/dcr`) against that binary | no |
+| `make regress` | builds `dist/pnuts` and runs the P2 golden corpus, the P1 cases, the pruned-program leg over both corpora, the dead-code-removal cases (`testdata/dcr`) and the multi-error cases of both chips (`MULTI-ERROR-tests`, [Testing](Testing.md#the-multi-error-areas)) against that binary | no |
 | `make regress-inproc` | the same suites with the compiler called from the test process, for development speed; it certifies nothing | no |
-| `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness | yes, `pnut-ts` |
+| `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness. It also runs each P2 multi-error case's chain on `pnut-ts` and requires the errors it reports to equal the case's `.errlist.GOLD` | yes, `pnut-ts` |
 | `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |
 | `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes, `pnut-ts` |
 | `make coverage-check` | every unexecuted block must be reviewed in `coverage/reviewed.json`. Exit 0 reviewed, 1 a new block, 2 not evaluable, 3 an entry with no reason | no |
 | `make coverage-report VERSION=x.y.z` | the HTML report into `docs/coverage/`: history index, `go tool cover -html`, and a gap report by compiler region | no |
 | `make p1-tools` | builds the P1 reference tools into `dist/ref/` from the sources listed in [The P1 reference tools](#the-p1-reference-tools); a second run rebuilds nothing | no, it builds them |
 | `make p1-openspin`, `make p1-spinc`, `make p1-openspin-gcov` | build only OpenSpin, only `spinc`, or only OpenSpin's coverage build; each P1 target below builds the one it uses | no, each builds its tool |
-| `make regress-p1-ref` | the P1 golden corpus (`testdata/p1`) against the pinned OpenSpin, which must report the level `testdata/p1/REFERENCE` names. `P1_PARALLEL=<n>` sets how many OpenSpin processes run at once, one by default | yes, OpenSpin |
+| `make regress-p1-ref` | the P1 golden corpus (`testdata/p1`) against the pinned OpenSpin, which must report the level `testdata/p1/REFERENCE` names, and each P1 multi-error case's chain on OpenSpin against its `.errlist.GOLD`. `P1_PARALLEL=<n>` sets how many OpenSpin processes run at once, one by default | yes, OpenSpin |
 | `make regress-p1-spinc` | the P1 corpus's default and `-u` compiles with `spinc`, set against the goldens; its list of disagreements must equal `testdata/p1/spinc-classes.txt` | yes, `spinc` |
 | `make regress-dcr-ref` | `pnut-ts` and OpenSpin judge dead-code removal: each is given the pruned source of every corpus program and DCR case (Leg B) and of each with one more kept item deleted (Leg C), and the run-time exposure sites must equal `testdata/dcr/CENSUS`. `DCR_PARALLEL=<n>` sets how many reference processes run at once, one by default; `DCR_FLAGS=-update-census` and `-update-golds` write the census and the DCR golds | yes, `pnut-ts` and OpenSpin |
 | `make p1-refcover` | OpenSpin's line coverage over every run of the P1 corpus, into `dist/p1-refcover/` | yes, OpenSpin's coverage build |
