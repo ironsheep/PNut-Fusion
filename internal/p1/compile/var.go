@@ -84,9 +84,11 @@ func (o *Object) varBlock(r *reader) *token.Error {
 		case tok.Type != symbols.Size:
 			return r.fail(errtext.ExpectedSize)
 		}
+		from := r.last()
 		if err := o.varLine(r, tok.Value&0xFF); err != nil {
 			return err
 		}
+		o.declareNames(from, r.cur.Mark())
 	}
 }
 

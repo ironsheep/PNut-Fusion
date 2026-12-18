@@ -72,6 +72,20 @@ func TestPlaceInOrder(t *testing.T) {
 	}
 }
 
+// A form that wrote no byte is kept, once settled, by a compiler that goes back
+// to where it was recorded.
+func TestSettle(t *testing.T) {
+	r := &Record{}
+	r.Place(add, 3)
+	r.Place(sum, 4)
+	r.Settle(4)
+	r.Place(neg, 4)
+	r.Truncate(4)
+	if got, want := r.Keys(), []Key{add, sum}; !slices.Equal(got, want) {
+		t.Errorf("got %v, want %v", got, want)
+	}
+}
+
 func TestReplay(t *testing.T) {
 	r := &Record{}
 	r.Place(neg, 3)
@@ -116,6 +130,7 @@ func TestNilRecord(t *testing.T) {
 	r.Place(add, 1)
 	r.Declare(add)
 	r.Truncate(0)
+	r.Settle(0)
 	r.Replay(nil)
 	if r.Since(0) != nil || r.Keys() != nil || r.Within(0, 9) != nil {
 		t.Error("a nil Record holds a form")

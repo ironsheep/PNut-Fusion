@@ -27,7 +27,7 @@ func (o *Object) DevBlocks() *token.Error {
 		if err != nil || !found {
 			return err
 		}
-		if err := devBlock(r, &pre, &arc); err != nil {
+		if err := o.devBlock(r, &pre, &arc); err != nil {
 			return err
 		}
 	}
@@ -35,8 +35,9 @@ func (o *Object) DevBlocks() *token.Error {
 
 // devBlock reads the lines of one DEV block, up to the next block, collecting
 // the unique file names its lines give in pre and arc.
-func devBlock(r *reader, pre, arc *[]string) *token.Error {
+func (o *Object) devBlock(r *reader, pre, arc *[]string) *token.Error {
 	for {
+		from := r.cur.Mark()
 		tok, err := r.next()
 		switch {
 		case err != nil:
@@ -59,6 +60,7 @@ func devBlock(r *reader, pre, arc *[]string) *token.Error {
 		default:
 			return r.fail(errtext.ExpectedPrecompileOrArchive)
 		}
+		o.declareNames(from, r.cur.Mark())
 	}
 }
 

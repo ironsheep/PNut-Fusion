@@ -27,13 +27,12 @@ func TestLanguageNames(t *testing.T) {
 		}
 	}
 	want := make(map[langform.Kind]int)
-	none := make(map[spin2.ElementType]int)
 	for typ, n := range rows {
-		if kind, ok := NameKind(typ); ok {
-			want[kind] += n
-		} else {
-			none[typ] = n
+		kind, ok := NameKind(typ)
+		if !ok {
+			t.Errorf("type %v of %d names has no kind", typ, n)
 		}
+		want[kind] += n
 	}
 	// The second roles: the operators, methods and DEBUG that are instructions,
 	// and the IF and IFNOT of a DEBUG statement.
@@ -51,12 +50,8 @@ func TestLanguageNames(t *testing.T) {
 	if !maps.Equal(got, want) {
 		t.Errorf("names by kind %v, want %v", got, want)
 	}
-	separators := map[spin2.ElementType]int{
-		spin2.TypeDotdot: 1, spin2.TypeLeft: 1, spin2.TypeRight: 1, spin2.TypeLeftb: 1, spin2.TypeRightb: 1,
-		spin2.TypeComma: 1, spin2.TypeEqual: 1, spin2.TypePound: 1, spin2.TypeColon: 1, spin2.TypeDot: 1, spin2.TypeTick: 1,
-	}
-	if !maps.Equal(none, separators) {
-		t.Errorf("types of no kind %v, want only the separators %v", none, separators)
+	if got[langform.Separator] != 11 {
+		t.Errorf("%d separators, want 11", got[langform.Separator])
 	}
 }
 

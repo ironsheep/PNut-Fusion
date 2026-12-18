@@ -86,6 +86,11 @@ type Options struct {
 	// of, once the expression has resolved: not one that need not resolve, nor
 	// one with a term unknown. The slice is valid during the call.
 	Forms func(keys []langform.Key)
+	// Unnamed, when set, is told of each element the expression reads without
+	// using what its name names, by the element's index among the tokens: a "+"
+	// before a term, which is read past, and the name of a local label or of
+	// another object's constant, which may be a built-in's or a constant's here.
+	Unnamed func(at int)
 }
 
 // Absences is what a compile that goes on past errors does with what an
@@ -183,6 +188,8 @@ type Resolver struct {
 	// tellForms is Options.Forms, and forms what it is to be told.
 	tellForms func(keys []langform.Key)
 	forms     []langform.Key
+	// tellUnnamed is Options.Unnamed.
+	tellUnnamed func(at int)
 }
 
 // NewResolver returns a Resolver that reads f's tokens from cur and looks
@@ -217,6 +224,7 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	r.pending = r.pending[:0]
 	r.tooComplex = false
 	r.tellForms, r.forms = o.Forms, r.forms[:0]
+	r.tellUnnamed = o.Unnamed
 	r.err = o.Pending
 	if r.syms.List().Refused() {
 		// The listing the symbols print into is full, which OpenSpin notes in
@@ -381,6 +389,7 @@ func (r *Resolver) readTerm() {
 	for {
 		r.next()
 		if r.tok.Type == symbols.Binary && r.tok.Op == symbols.OpAdd {
+			r.unnamed()
 			continue
 		}
 		break
@@ -617,6 +626,13 @@ func (r *Resolver) constant() (constant, ok bool) {
 	return false, true
 }
 
+// unnamed tells Options.Unnamed, if set, of the element read last.
+func (r *Resolver) unnamed() {
+	if r.tellUnnamed != nil {
+		r.tellUnnamed(r.cur.Mark() - 1)
+	}
+}
+
 // labelRead tells Options.Label, if set, that the element, a DAT label, is
 // read as a term: its offset in the image with hub, else its cog address.
 func (r *Resolver) labelRead(hub bool) {
@@ -698,13 +714,14 @@ func (r *Resolver) objConstant(file int) (unknown, ok bool) {
 	return false, false
 }
 
-// symbolName reads the next element, and returns the length of its name: 0 when
-// it is not a name.
+// symbolName reads the next element, the name of a symbol of another object or of
+// a local label, and returns the length of its name: 0 when it is not a name.
 func (r *Resolver) symbolName() (length int, ok bool) {
 	if _, ok := r.next(); !ok {
 		return 0, false
 	}
 	if n := r.tok.Name; n != "" && isWordChar(n[0]) {
+		r.unnamed()
 		return len(n), true
 	}
 	return 0, true

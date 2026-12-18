@@ -24,6 +24,7 @@ func (p *methodPass) repeatBlock(tok token.Token, column int) *token.Error {
 	if err != nil {
 		return err
 	}
+	line := p.last()
 	form, err := p.next()
 	if err != nil {
 		return err
@@ -62,6 +63,7 @@ func (p *methodPass) repeatBlock(tok token.Token, column int) *token.Error {
 		if err := pass(); err != nil {
 			return err
 		}
+		p.o.recordNames(line, lineEnd(p.f.Tokens, line))
 		p.endLine()
 		return nil
 	}); err != nil {
@@ -93,6 +95,7 @@ func (p *methodPass) repeatPlain(b *block, column int) *token.Error {
 		return err
 	}
 	jump := byte(0x04) // jump back
+	line := p.last()
 	post := false
 	if !tok.EOF {
 		switch {
@@ -124,6 +127,7 @@ func (p *methodPass) repeatPlain(b *block, column int) *token.Error {
 		return err
 	}
 	if post {
+		p.o.recordNames(line, p.cur.Mark())
 		p.endLine()
 	}
 	b.slots[repeatQuit] = int32(p.o.Image.Len())

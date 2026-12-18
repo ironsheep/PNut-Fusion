@@ -29,7 +29,7 @@ func TestDevBlocks(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			f := lexText(tc.src)
-			o := &Object{Text: f, Symbols: symbols.NewTable()}
+			o := &Object{Text: f, Symbols: symbols.NewTable(), Image: NewImage(defaultLimit, nil)}
 			err := o.DevBlocks()
 			switch {
 			case tc.want == "" && err != nil:
@@ -59,12 +59,12 @@ func TestDevBlocksFileLimit(t *testing.T) {
 		}
 		b.WriteString("  " + tc.word + " \"f0\"\n")
 		f := lexText(b.String())
-		if err := (&Object{Text: f, Symbols: symbols.NewTable()}).DevBlocks(); err != nil {
+		if err := (&Object{Text: f, Symbols: symbols.NewTable(), Image: NewImage(defaultLimit, nil)}).DevBlocks(); err != nil {
 			t.Fatalf("%s: %d unique files and a repeat: %s", tc.word, devFileLimit, report(f, err))
 		}
 		b.WriteString("  " + tc.word + " \"g\"\n")
 		f = lexText(b.String())
-		err := (&Object{Text: f, Symbols: symbols.NewTable()}).DevBlocks()
+		err := (&Object{Text: f, Symbols: symbols.NewTable(), Image: NewImage(defaultLimit, nil)}).DevBlocks()
 		if err == nil || err.Msg != tc.want || string(f.Src[err.Start:err.End]) != `"g"` {
 			t.Errorf("%s: a 33rd unique file: %v, want %q at \"g\"", tc.word, err, tc.want)
 		}

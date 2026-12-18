@@ -10,13 +10,17 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 )
 
-// names are the keys that are the use of a name, as lines of text.
+// names are the keys that are the use of a name, punctuation left out, as lines
+// of text.
 func names(keys []langform.Key) []string {
-	return formLines(slices.DeleteFunc(slices.Clone(keys), func(k langform.Key) bool { return k.Form != "" }))
+	return formLines(slices.DeleteFunc(slices.Clone(keys), func(k langform.Key) bool {
+		return k.Form != "" || k.Kind == langform.Separator
+	}))
 }
 
 // compileNames compiles src, in a build with DEBUG if debug is set, and returns
-// the names it used. Every one must be on the list of the language's names.
+// the names it used, punctuation left out. Every one must be on the list of the
+// language's names.
 func compileNames(t *testing.T, src string, debug bool) []string {
 	t.Helper()
 	s, toks := debugSession(t, src)
@@ -25,14 +29,32 @@ func compileNames(t *testing.T, src string, debug bool) []string {
 	if err != nil {
 		t.Fatalf("%v\n%s", err, src)
 	}
-	used := names(res.Forms)
-	all := names(symbols.LanguageNames())
-	for _, name := range used {
-		if !slices.Contains(all, name) {
-			t.Errorf("%s is recorded and is no name of the language", name)
+	for _, k := range langform.Except(res.Forms, symbols.LanguageNames()) {
+		if k.Form == "" {
+			t.Errorf("%v is recorded and is no name of the language", k)
 		}
 	}
-	return used
+	return names(res.Forms)
+}
+
+// Punctuation is recorded where it stands, as any name is, and not in the text of
+// a DEBUG statement.
+func TestSeparatorsUsed(t *testing.T) {
+	s, toks := debugSession(t, "PUB main() | x[2]\n  x.byte[1] := lookup(x: 1..2)\n  debug(`a = # `udec(x))\nDAT\n  mov 0, #1\n")
+	s.opts.Debug, s.opts.Forms = true, true
+	res, err := s.Compile(toks)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, k := range res.Forms {
+		if k.Kind == langform.Separator {
+			got = append(got, k.Name)
+		}
+	}
+	if want := []string{"#", "(", ")", ",", ".", "..", ":", "[", "]", "`"}; !slices.Equal(got, want) {
+		t.Errorf("got %q, want %q", got, want)
+	}
 }
 
 // A program uses the names its code came from, each as the kind it is where it

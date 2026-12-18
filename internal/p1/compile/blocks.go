@@ -144,10 +144,12 @@ func (p *methodPass) ifBlock(tok token.Token, column int) *token.Error {
 // ifPass is one pass of an IF block.
 func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *token.Error {
 	n := 1
+	line := p.last()
 	p.beginLine(tok)
 	if err := p.condition(b, n, jump); err != nil {
 		return err
 	}
+	p.o.recordNames(line, p.cur.Mark())
 	p.endLine()
 	for {
 		if err := p.block(column); err != nil {
@@ -164,6 +166,7 @@ func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *t
 			p.backup()
 			break
 		}
+		line = p.last()
 		switch tok.Type {
 		case symbols.ElseIf, symbols.ElseIfNot:
 			p.beginLine(tok)
@@ -180,6 +183,7 @@ func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *t
 			if err := p.condition(b, n, jump); err != nil {
 				return err
 			}
+			p.o.recordNames(line, p.cur.Mark())
 			p.endLine()
 			continue
 		case symbols.Else:
@@ -190,6 +194,7 @@ func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *t
 			if err := p.expect(symbols.End, errtext.ExpectedEnd); err != nil {
 				return err
 			}
+			p.o.recordNames(line, p.cur.Mark())
 			p.endLine()
 			if err := p.block(column); err != nil {
 				return err

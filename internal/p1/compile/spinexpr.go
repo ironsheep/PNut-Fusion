@@ -59,6 +59,7 @@ func (p *methodPass) operator(op symbols.Operator) *token.Error {
 func (p *methodPass) operand() *token.Error {
 	tok, err := p.next()
 	for err == nil && tok.Type == symbols.Binary && tok.Op == symbols.OpAdd {
+		p.o.noteUse(p.last(), useNone)
 		tok, err = p.next()
 	}
 	if err != nil {
@@ -347,6 +348,7 @@ func (p *methodPass) objSymbol(obj token.Token, pub bool) (symbols.Entry, *token
 	}
 	name := ""
 	if isName(tok) {
+		p.o.noteUse(p.last(), useNone)
 		name = symbols.Fold(tok.Name)
 		if e, ok := p.syms.Find(symbols.ObjectName(name, objFile(obj))); ok {
 			e.Name = name

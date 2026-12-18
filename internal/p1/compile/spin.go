@@ -164,6 +164,9 @@ func (p *methodPass) block(column int) *token.Error {
 			if err = p.statement(tok); err == nil {
 				err = p.expect(symbols.End, errtext.ExpectedEnd)
 			}
+			if err == nil {
+				p.o.recordNames(at.next-1, p.cur.Mark())
+			}
 			p.endLine()
 		}
 		if err != nil {

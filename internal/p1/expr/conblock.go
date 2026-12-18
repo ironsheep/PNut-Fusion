@@ -66,15 +66,20 @@ type ConOptions struct {
 	// is reported to Absent (Absences.Failed), and the pass goes on at the next
 	// one.
 	Absent Absences
-	// Forms is Options.Forms for each expression of the pass.
-	Forms func(keys []langform.Key)
+	// Forms and Unnamed are those of Options for each expression of the pass.
+	Forms   func(keys []langform.Key)
+	Unnamed func(at int)
+	// Value, when set, is told of each constant the pass finds to be the value of
+	// an expression, and the elements of the expression, from index from up to to
+	// among the tokens. It is not told of a name of an enumeration.
+	Value func(name string, from, to int)
 }
 
 // ConstantsWith is Constants with the options o.
 func ConstantsWith(f *token.File, syms *symbols.Table, pass Pass, o ConOptions) ([]Constant, *token.Error) {
 	c := &conPass{
 		r: NewResolver(f, f.Cursor(), syms), syms: syms, second: pass == SecondPass,
-		room: o.Room, absent: o.Absent, forms: o.Forms,
+		o: o,
 	}
 	if !c.blocks() {
 		return nil, c.r.fail()
@@ -88,15 +93,7 @@ type conPass struct {
 	syms    *symbols.Table
 	second  bool
 	defined []Constant
-	// room tells whether the object's list has room for a constant's bytes; nil
-	// when the pass keeps no list.
-	room func(n int) bool
-	// absent is told of what the second pass uses that is not there; nil when
-	// the pass ends at its first error.
-	absent Absences
-	// forms is told of the forms the constants' values are made of; nil when no
-	// one asks.
-	forms func(keys []langform.Key)
+	o       ConOptions
 
 	// The enumeration a block is in: the value its next name takes, and whether
 	// the value is known. It is not when an expression of the enumeration
@@ -167,8 +164,8 @@ func (c *conPass) blocks() bool {
 func (c *conPass) listItem() (more, ended, ok bool) {
 	r := c.r
 	at := r.cur.Mark() - 1
-	if c.absent != nil {
-		if end, failed := c.absent.Failure(at); failed {
+	if c.o.Absent != nil {
+		if end, failed := c.o.Absent.Failure(at); failed {
 			c.enumFailed, c.enumValid = true, false
 			return c.resume(end)
 		}
@@ -176,7 +173,7 @@ func (c *conPass) listItem() (more, ended, ok bool) {
 	name, free := r.tok.Name, r.tok.Type == symbols.Undefined
 	defined := len(c.defined)
 	more, ended, ok = c.readItem()
-	if ok || c.absent == nil || r.skippable || !errtext.PerItem(r.err) {
+	if ok || c.o.Absent == nil || r.skippable || !errtext.PerItem(r.err) {
 		return more, ended, ok
 	}
 	err := r.fail()
@@ -190,7 +187,7 @@ func (c *conPass) listItem() (more, ended, ok bool) {
 		c.defined = c.defined[:defined]
 		c.syms.Add(name, symbols.Undefined, 0, 0)
 	}
-	if !c.absent.Failed(err, at, end, names) {
+	if !c.o.Absent.Failed(err, at, end, names) {
 		return false, false, false
 	}
 	r.err = ""
@@ -297,11 +294,15 @@ func (c *conPass) item() bool {
 	r.next()
 	switch r.tok.Type {
 	case symbols.Equal:
+		from := r.cur.Mark()
 		res, ok := r.resolve(c.options(false))
 		if !ok {
 			return false
 		}
 		if !res.Undefined {
+			if c.o.Value != nil {
+				c.o.Value(name, from, r.cur.Mark())
+			}
 			return c.assign(name, at, res.Float, res.Value)
 		}
 		c.noValue(name, res.Gone)
@@ -337,7 +338,7 @@ func (c *conPass) item() bool {
 // options are the options of an expression of the pass: it must resolve on the
 // second pass, and goes on past what is not there when the pass is told of it.
 func (c *conPass) options(integer bool) Options {
-	return Options{MustResolve: c.second, Integer: integer, Absent: c.absent, Forms: c.forms}
+	return Options{MustResolve: c.second, Integer: integer, Absent: c.o.Absent, Forms: c.o.Forms, Unnamed: c.o.Unnamed}
 }
 
 // noValue tells the pass's Absences that the constant name has no value. Before
@@ -345,8 +346,8 @@ func (c *conPass) options(integer bool) Options {
 // when none will in the first pass either: the value depends on a name whose
 // definition failed, or on an enumeration whose item did.
 func (c *conPass) noValue(name string, gone bool) {
-	if (c.second || gone) && c.absent != nil {
-		c.absent.NoValue(name)
+	if (c.second || gone) && c.o.Absent != nil {
+		c.o.Absent.NoValue(name)
 	}
 }
 
@@ -367,7 +368,7 @@ func (c *conPass) assign(name string, at span, float bool, value int32) bool {
 		return true
 	}
 	// The list takes the name, a type byte and the four bytes of the value.
-	if c.room != nil && !c.room(len(name)+5) {
+	if c.o.Room != nil && !c.o.Room(len(name)+5) {
 		c.r.err = errtext.PubConListOverflow
 		return false
 	}

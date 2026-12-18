@@ -359,7 +359,7 @@ func TestNamesOfAnObjectLine(t *testing.T) {
 	}, "top.spin2", func(o *compile.Options) { o.Forms = true })
 	var got []string
 	for _, k := range res.Forms {
-		if k.Form == "" {
+		if k.Form == "" && k.Kind != langform.Separator {
 			got = append(got, k.Name)
 		}
 	}

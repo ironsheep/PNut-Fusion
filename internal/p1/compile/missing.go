@@ -72,7 +72,7 @@ func (o *Object) absence() expr.Absences {
 // goes on past what the text uses and the object does not have.
 func (o *Object) newReader() *reader {
 	r := newReader(o.Text, o.Symbols)
-	r.absent, r.forms = o.absence(), o.placeForms()
+	r.absent, r.forms, r.unnamed = o.absence(), o.placeForms(), o.unnamed()
 	return r
 }
 

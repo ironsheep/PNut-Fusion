@@ -66,6 +66,8 @@ const (
 	Keyword
 	// DebugCommand is a command of a DEBUG statement.
 	DebugCommand
+	// Separator is a symbol that only separates others, as a comma does.
+	Separator
 )
 
 var kindNames = [...]string{
@@ -80,6 +82,7 @@ var kindNames = [...]string{
 	Method:       "method",
 	Keyword:      "keyword",
 	DebugCommand: "debug-command",
+	Separator:    "separator",
 }
 
 func (k Kind) String() string {
@@ -177,6 +180,17 @@ func (r *Record) Truncate(at int) {
 		return
 	}
 	r.placed = r.placed[:r.from(at)]
+}
+
+// Settle puts the forms at and past offset at at the byte before it: what the
+// compiler writes from at on no longer takes them back.
+func (r *Record) Settle(at int) {
+	if r == nil {
+		return
+	}
+	for i := r.from(at); i < len(r.placed); i++ {
+		r.placed[i].At = at - 1
+	}
 }
 
 // Since returns the forms at and past offset at, for Replay.

@@ -1,7 +1,6 @@
 package compile
 
 import (
-	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/isa"
@@ -144,6 +143,7 @@ func (p *datPass) condition(tok token.Token, label string) *token.Error {
 // (ledger entry 45).
 func (p *datPass) instruction(tok token.Token, label string, cond uint8) *token.Error {
 	p.size = symbols.SizeLong
+	p.o.noteUse(p.last(), useInstruction)
 	p.o.Record.datCode()
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
@@ -177,13 +177,7 @@ func (p *datPass) instruction(tok token.Token, label string, cond uint8) *token.
 	if w, err = p.effects(w); err != nil {
 		return err
 	}
-	if err := p.enter(w, 1, symbols.SizeLong); err != nil {
-		return err
-	}
-	if p.final {
-		p.o.Image.emitted(langform.Key{Chip: langform.P1, Kind: langform.Instruction, Name: tok.Name})
-	}
-	return nil
+	return p.enter(w, 1, symbols.SizeLong)
 }
 
 // dest reads the destination operand into w.

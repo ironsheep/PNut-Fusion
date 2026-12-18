@@ -45,11 +45,13 @@ const (
 // Utilities.cpp:679-722).
 func (o *Object) CompileCon(pass expr.Pass) *token.Error {
 	defined, err := expr.ConstantsWith(o.Text, o.Symbols, pass, expr.ConOptions{
-		Room: o.listRoom, Absent: o.absence(), Forms: o.declareForms(),
+		Room: o.listRoom, Absent: o.absence(),
+		Forms: o.declareForms(), Unnamed: o.unnamed(), Value: o.keepConstantNames,
 	})
 	if err != nil {
 		return err
 	}
+	o.declareBlocks()
 	o.constants[pass] = defined
 	for _, c := range defined {
 		kind := listing.Con
@@ -123,6 +125,7 @@ func (o *Object) objBlock(r *reader) *token.Error {
 			r.resumeAt()
 			continue
 		}
+		from := r.last()
 		o.beginLine(tok.Pos.Line)
 		err = o.objLine(r, tok.Name, tok.Pos.Line)
 		o.Image.endOther()
@@ -132,7 +135,9 @@ func (o *Object) objBlock(r *reader) *token.Error {
 			}
 			o.failedObject(tok.Name)
 			r.resumeAt()
+			continue
 		}
+		o.declareNames(from, r.cur.Mark())
 	}
 }
 

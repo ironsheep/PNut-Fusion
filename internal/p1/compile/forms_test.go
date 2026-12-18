@@ -9,11 +9,13 @@ import (
 )
 
 // formLines are the forms c's object emitted, as their lines of text, without
-// the chip.
+// the chip. The names it used are not among them.
 func formLines(c *compiled) []string {
 	var lines []string
 	for _, k := range c.o.Image.Forms().Keys() {
-		lines = append(lines, strings.TrimPrefix(k.String(), "p1 "))
+		if k.Form != "" {
+			lines = append(lines, strings.TrimPrefix(k.String(), "p1 "))
+		}
 	}
 	return lines
 }
@@ -37,11 +39,11 @@ func TestFormsEmitted(t *testing.T) {
 		{"STRING()", "PUB main(y)\n  y := string(\"a\", 1 + 2)\n", []string{add}},
 		{"a DAT count", "PUB main\nDAT\n  long 1[2+1]\n", []string{add}},
 		{"a DAT name defined after its use", "PUB main\nDAT\n  org 0\n  mov a, #b + 1\na long 0\nb long 0\n",
-			[]string{"instruction MOV", add}},
+			[]string{add}},
+		{"a FIT before a method that starts with a block", "PUB main(y)\n  repeat y\nDAT\n  long 0\n  fit 1 + 2\n", []string{add}},
+		{"a local's count before a block", "PUB main(y) | x[2+1]\n  repeat y\n", []string{add}},
 		{"a local's count", "PUB main | x[2+1]\n", []string{add}},
 		{"a VAR count", "VAR\n  long v[2+1]\nPUB main\n", []string{add}},
-		{"three instructions", "PUB main\nDAT\n  org 0\na add a, #1 wc\n  if_z mov a, a\n  jmp #a\n",
-			[]string{"instruction ADD", "instruction JMP", "instruction MOV"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			c := compileSpinWith(lexText(tc.src), spinConfig{forms: true})

@@ -8,10 +8,12 @@ import (
 )
 
 // NameKind is the kind of language element a built-in name or an operator
-// symbol of type typ is. The symbols that only separate others, such as
-// brackets and commas, are none.
+// symbol of type typ is, and false for a type no built-in has.
 func NameKind(typ spin2.ElementType) (langform.Kind, bool) {
 	switch typ {
+	case spin2.TypeLeft, spin2.TypeRight, spin2.TypeLeftb, spin2.TypeRightb, spin2.TypeComma, spin2.TypeEqual,
+		spin2.TypePound, spin2.TypeColon, spin2.TypeDot, spin2.TypeDotdot, spin2.TypeTick:
+		return langform.Separator, true
 	case spin2.TypeAsmInst:
 		return langform.Instruction, true
 	case spin2.TypeAsmCond:

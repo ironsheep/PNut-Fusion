@@ -143,8 +143,9 @@ func TestFormsOfAMaskedDebug(t *testing.T) {
 		mask string
 		want []string
 	}{
-		{"%10", []string{"operator +", "operator add folded integer", "keyword CON", "keyword DEBUG", "keyword PUB"}},
-		{"%01", []string{"keyword CON", "keyword PUB"}},
+		{"%10", []string{"operator +", "operator add folded integer", "keyword CON", "keyword DEBUG", "keyword PUB",
+			"separator (", "separator )", "separator [", "separator ]"}},
+		{"%01", []string{"keyword CON", "keyword PUB", "separator (", "separator )"}},
 	} {
 		s, toks := debugSession(t, "CON\n  DEBUG_MASK = "+tc.mask+"\nPUB main()\n  debug[0+1]\n")
 		s.opts.Forms = true

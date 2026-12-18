@@ -53,6 +53,9 @@ func (o *Object) CompileDat() *token.Error {
 			}
 		}
 	}
+	// A method that starts with a flow-control block is compiled from here more
+	// than once, which does not touch the DAT blocks' last lines.
+	o.Image.forms.Settle(o.Image.Len())
 	return nil
 }
 
@@ -213,6 +216,7 @@ func (p *datPass) blocks() *token.Error {
 				p.noteBlock(read, skipped, assembled, true)
 				break
 			}
+			p.o.recordDatLine(from-1, p.cur.Mark())
 			assembled = true
 			p.o.regions.line()
 		}
@@ -411,6 +415,7 @@ func (p *datPass) localLabel(tok token.Token) (token.Token, bool, *token.Error) 
 	if !isName(name) {
 		return tok, false, p.fail(errtext.ExpectedLocalSymbol)
 	}
+	p.o.noteUse(p.last(), useNone)
 	if len(name.Name) > symbols.MaxLocalName {
 		return tok, false, p.fail(errtext.SymbolTooLong)
 	}

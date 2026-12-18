@@ -341,6 +341,9 @@ func (o *Object) compileMethod(r *reader, m *Method, entry *int) *token.Error {
 	}
 	start := o.Image.Len()
 	o.Image.setWord(4+4*(*entry), uint16(start))
+	// The header's names go before the body, whose first block may be compiled
+	// from its start more than once.
+	o.recordNames(m.decl, r.cur.Mark())
 	if err := o.compileBody(r, m); err != nil {
 		return err
 	}
@@ -395,6 +398,7 @@ func (o *Object) defineLocals(r *reader, m *Method, sub int) *token.Error {
 		if err != nil {
 			return err
 		}
+		o.noteUse(r.last(), useNone)
 		// RESULT names the result already; a local of another offset does not.
 		if tok.Type != symbols.Undefined && tok.Type != symbols.LocLong || tok.Type == symbols.LocLong && tok.Value != 0 {
 			return r.fail(errtext.ExpectedUniqueResultName)
@@ -407,6 +411,7 @@ func (o *Object) defineLocals(r *reader, m *Method, sub int) *token.Error {
 	if err != nil || !pipe {
 		return err
 	}
+	o.noteUse(r.last(), useNone) // the |, which is no operator here
 	for {
 		tok, err := r.next()
 		if err != nil {

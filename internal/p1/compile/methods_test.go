@@ -83,15 +83,24 @@ func compileSpinWith(f *token.File, cfg spinConfig) *compiled {
 		}
 		return nil
 	}
+	con := func(pass expr.Pass) func() *token.Error {
+		return func() *token.Error {
+			if cfg.forms {
+				return o.CompileCon(pass)
+			}
+			_, err := expr.Constants(f, syms, pass)
+			return err
+		}
+	}
 	stages := []struct {
 		name string
 		run  func() *token.Error
 	}{
-		{"con", func() *token.Error { _, err := expr.Constants(f, syms, expr.FirstPass); return err }},
+		{"con", con(expr.FirstPass)},
 		{"methods", o.DeclareMethods},
 		{"obj", children},
 		{"files", func() *token.Error { _, err := DatFileNames(f, syms); return err }},
-		{"con", func() *token.Error { _, err := expr.Constants(f, syms, expr.SecondPass); return err }},
+		{"con", con(expr.SecondPass)},
 		{"var", o.DeclareVars},
 		{"dat", o.CompileDat},
 		{"spin", o.CompileMethods},

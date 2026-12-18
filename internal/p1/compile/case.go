@@ -34,6 +34,7 @@ func (p *methodPass) caseBlock(tok token.Token, column int) *token.Error {
 // last value. The second compiles the bodies of the other lines, in order,
 // each ended by the bytecode that leaves the CASE.
 func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Error {
+	first := p.last()
 	p.beginLine(tok)
 	if err := p.slotConstant(b); err != nil {
 		return err
@@ -44,6 +45,7 @@ func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Erro
 	if err := p.expect(symbols.End, errtext.ExpectedEnd); err != nil {
 		return err
 	}
+	p.o.recordNames(first, p.cur.Mark())
 	lines := p.cur.Mark()
 	other := -1
 	cases := 0
@@ -67,6 +69,7 @@ func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Erro
 			if cases++; cases > maxCases {
 				return p.fail(errtext.TooManyCases)
 			}
+			first = p.cur.Mark()
 			p.beginLine(line)
 			for {
 				isRange, err := p.rangeOf()
@@ -87,6 +90,7 @@ func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Erro
 					break
 				}
 			}
+			p.o.recordNames(first, p.cur.Mark()+1) // the colon too
 			p.endLine()
 		}
 		if err := p.expect(symbols.Colon, errtext.ExpectedColon); err != nil {
@@ -113,6 +117,7 @@ func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Erro
 		}
 		p.beginLine(otherTok)
 		err = p.put(0x0C)
+		p.o.recordNames(other, other+1)
 		p.endLine()
 		if err != nil {
 			return err

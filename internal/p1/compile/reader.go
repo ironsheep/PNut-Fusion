@@ -31,8 +31,10 @@ type reader struct {
 	// there; nil when the compile ends at its first error.
 	absent expr.Absences
 	// forms, when set, is told of the forms each expression's value is made of
-	// (expr.Options.Forms).
-	forms func(keys []langform.Key)
+	// (expr.Options.Forms), and unnamed of the elements whose names it does not
+	// use (expr.Options.Unnamed).
+	forms   func(keys []langform.Key)
+	unnamed func(at int)
 }
 
 func newReader(f *token.File, syms *symbols.Table) *reader {
@@ -73,6 +75,9 @@ func (r *reader) scan() (token.Token, *token.Error) {
 // backup steps back over the element read last, so next reads it again. The
 // bytes an error blames stay those of the element.
 func (r *reader) backup() { r.cur.Backup() }
+
+// last is the index among the tokens of the element read last.
+func (r *reader) last() int { return r.cur.Mark() - 1 }
 
 // fail returns the error msg, blaming the bytes the reader holds.
 func (r *reader) fail(msg errtext.Error) *token.Error {
@@ -134,7 +139,7 @@ func (r *reader) value(o expr.Options) (expr.Result, *token.Error) {
 // valueOrUnknown is value for a stage that can go on without the value of an
 // expression that uses a name that is not there: Result.Undefined says it did.
 func (r *reader) valueOrUnknown(o expr.Options) (expr.Result, *token.Error) {
-	o.Pending, o.Label, o.Forms = r.pending, r.label, r.forms
+	o.Pending, o.Label, o.Forms, o.Unnamed = r.pending, r.label, r.forms, r.unnamed
 	if o.MustResolve {
 		o.Absent = r.absent
 	}
