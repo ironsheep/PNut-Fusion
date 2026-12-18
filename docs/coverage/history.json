@@ -2,6 +2,7 @@
  "releases": [
   {"version":"0.1.0","coverage":"92.6","needsTest":330},
   {"version":"0.2.0","coverage":"94.9","needsTest":329},
-  {"version":"0.3.0","coverage":"95.0","needsTest":339}
+  {"version":"0.3.0","coverage":"95.0","needsTest":339},
+  {"version":"0.4.0","coverage":"95.4","needsTest":352}
  ]
 }

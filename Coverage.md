@@ -76,7 +76,8 @@ One row for each release, newest first. A row is written from the `make coverage
 
 | Release | Coverage | needs-test | defensive | host-failure | Detail |
 | --- | --- | --- | --- | --- | --- |
-| 0.3.0 | 95.0% (was 94.9%) | 339 (was 329) | 158 | 25 | [gap report](docs/coverage/0.3.0/gaps.html) |
+| 0.4.0 | 95.4% (was 95.0%) | 352 (was 339) | 158 | 25 | [gap report](docs/coverage/0.4.0/gaps.html) |
+| 0.3.0 | 95.0% (was 94.9%) | 339 (was 329) | 158 | 25 | [at the v0.3.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.3.0/docs/coverage/0.3.0) |
 | 0.2.0 | 94.9% (was 92.6%) | 329 (was 330) | 106 | 24 | [at the v0.2.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.2.0/docs/coverage/0.2.0) |
 | 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | [at the v0.1.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.1.0/docs/coverage/0.1.0) |
 
@@ -84,7 +85,7 @@ The tree keeps the detail of the current release only; an older release's detail
 
 ## The next gap
 
-The needs-test blocks are not spread evenly. In 0.2.0, `internal/p2/compile` holds 230 of the 329, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The gap report lists each block with its reason.
+The needs-test blocks are not spread evenly. In 0.4.0, `internal/p2/compile` holds 243 of the 352, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The gap report lists each block with its reason.
 
 ## OpenSpin's coverage
 
