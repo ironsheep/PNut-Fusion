@@ -7,6 +7,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
@@ -29,7 +30,9 @@ import (
 //   - replace: the text replaced occurs once on its line, after the line's
 //     first word, which is the name the line defines, and holds no comma, so
 //     it lies within one item of a list; on a method's header the method's
-//     name stays too.
+//     name stays too, and so does every name outside its array sizes (a
+//     parameter, result, local or type), so a repair may part two names but
+//     never leave one out.
 //   - replace-all: the name has a use in the file and no definition there:
 //     it is not the first word of a CON, VAR, OBJ or DAT line or of an inline
 //     assembly line, not on a method's header, not assigned with = in CON, not
@@ -87,6 +90,19 @@ func (l sourceLine) hasCode() bool {
 }
 
 var reWord = regexp.MustCompile(`[.:]?[A-Za-z_][A-Za-z0-9_]*`)
+
+// identifier is a name.
+var identifier = regexp.MustCompile(`[A-Za-z_][A-Za-z0-9_]*`)
+
+// arraySize is an array size, whose names are uses.
+var arraySize = regexp.MustCompile(`\[[^\]]*\]`)
+
+// headerNames are the names on a method's header outside its array sizes:
+// its name, parameters, results and locals, and the types it names, which a
+// repair keeps.
+func headerNames(header string) []string {
+	return identifier.FindAllString(arraySize.ReplaceAllString(header, " "), -1)
+}
 
 // words are the words of the line's code, each with its span.
 func (l sourceLine) words() []span {
@@ -411,7 +427,16 @@ func (s *spinSource) replace(n int, text, with string) ([]int, error) {
 	if w, ok := l.methodName(); ok && got.from < w.to && w.from < got.to {
 		return nil, refuse("replace %d: %q reaches the method's name %s, which stays", n, text, l.text[w.from:w.to])
 	}
-	s.lines[n-1].text = l.text[:at] + with + l.text[got.to:]
+	after := l.text[:at] + with + l.text[got.to:]
+	if l.header && (l.block == blockPUB || l.block == blockPRI) {
+		kept := headerNames(after)
+		for _, name := range headerNames(l.text) {
+			if !slices.ContainsFunc(kept, func(k string) bool { return strings.EqualFold(k, name) }) {
+				return nil, refuse("replace %d: %q leaves out %s, a name the method's header defines, which stays", n, text, name)
+			}
+		}
+	}
+	s.lines[n-1].text = after
 	return []int{n}, nil
 }
 

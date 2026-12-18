@@ -62,13 +62,14 @@ func (o *object) objMember(obj token.Token) (spin2.ElementType, uint32, error) {
 //
 // A member a child does not have is reported once, for the child and the
 // member, with the error the compile ends with when it can go on no further;
-// any member of a child whose file is missing is there. Either is then a method
-// that takes the parameters it is given, which getObj reads as an unknown
-// constant when it is not called.
+// any member of a child whose file is missing is there, and so is a member
+// whose definition in the child failed, which the child reported. Each is then
+// a method that takes the parameters it is given, which getObj reads as an
+// unknown constant when it is not called.
 func (o *object) objMemberNamed(obj token.Token) (spin2.ElementType, uint32, string, error) {
 	if name, ok := o.getSymbol(); ok {
 		id := int(obj.Bits() >> 24)
-		if o.absentChild(id) {
+		if _, gone := o.gone.members[memberRef{child: id, name: name}]; gone || o.absentChild(id) {
 			return spin2.TypeObjPub, anyParams, name, nil
 		}
 		if sym, ok := o.lookupIn(name, id); ok && !o.keyTaken(name, id) {

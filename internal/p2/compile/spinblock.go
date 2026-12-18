@@ -536,14 +536,17 @@ func (o *object) markStatement() statementStart {
 // or ORGH block, its lines to its END (inlineSpanEnd); and for a DEBUG
 // statement, the lines its backtick string runs on to.
 func (o *object) passStatement(at statementStart, t token.Token, err error) error {
+	toks := o.cur.toks
 	// An error that depends on an address a failed DAT line left unknown is not
-	// the source's.
-	if err = o.cur.at(err); !dependsOnAddress(err, false, o.addrUsed) {
+	// the source's, nor is one of a statement that uses a name whose
+	// definition failed.
+	err = o.cur.at(err)
+	failedUse := o.failedUse(at.next-1, lineEnd(toks, max(at.next, o.cur.mark()-1)), -1)
+	if !dependsOnAddress(err, false, o.addrUsed) && !failedUse {
 		if end := o.s.errs.Add(err); end != nil {
 			return end
 		}
 	}
-	toks := o.cur.toks
 	var resume int
 	switch t.Type {
 	case spin2.TypeIf, spin2.TypeIfnot, spin2.TypeCase, spin2.TypeCaseFast, spin2.TypeRepeat:

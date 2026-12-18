@@ -689,7 +689,8 @@ func (o *object) compileParameter() (int, error) {
 				}
 			}
 		case spin2.TypeMethod:
-			if n := int(t.Bits()>>20) & 0xF; n >= 2 {
+			if n := int(t.Bits()>>20) & 0xF; wildMethod(t.Bits()) || n >= 2 {
+				at := o.image.offset()
 				c.reset(mark)
 				if _, err := o.getObj(); err != nil {
 					return 0, err
@@ -698,6 +699,14 @@ func (o *object) compileParameter() (int, error) {
 					return 0, err
 				}
 				count = n
+				if wildMethod(t.Bits()) {
+					// As for a child's method that is not there.
+					count = parameterWild
+					if p := c.peek(); p != spin2.TypeComma && p != spin2.TypeRight && p != spin2.TypeEnd {
+						o.image.setOffset(at)
+						count = -1
+					}
+				}
 			}
 		default:
 			isMethod, n, err := o.checkVariableMethod()
@@ -951,8 +960,14 @@ func (o *object) ctCogspinTaskspin(bc spin2.ByteCode, push bool) error {
 			return err
 		}
 	case spin2.TypeMethod:
-		params = int(t.Bits()>>24) & 0x7F
-		if err := o.compileParameters(params); err != nil {
+		var err error
+		if wildMethod(t.Bits()) {
+			err = o.compileParametersAny()
+		} else {
+			params = int(t.Bits()>>24) & 0x7F
+			err = o.compileParameters(params)
+		}
+		if err != nil {
 			return err
 		}
 		if err := pointerHere(o.ctAt); err != nil {
@@ -1270,16 +1285,25 @@ func (o *object) compileParametersAny() error {
 	}
 }
 
-// ctMethod compiles method({params}).
+// ctMethod compiles method({params}). A method whose header failed before its
+// counts were known takes the parameters it is given, and gives the results
+// the call needs.
 func (o *object) ctMethod(need results, bc spin2.ByteCode) error {
 	callee := o.cur.cur
 	v := callee.Bits()
-	if err := confirmResult(need, v); err != nil {
-		return err
-	}
-	o.emit(bc)
-	if err := o.compileParameters(int(v>>24) & 0x7F); err != nil {
-		return err
+	if wildMethod(v) {
+		o.emit(bc)
+		if err := o.compileParametersAny(); err != nil {
+			return err
+		}
+	} else {
+		if err := confirmResult(need, v); err != nil {
+			return err
+		}
+		o.emit(bc)
+		if err := o.compileParameters(int(v>>24) & 0x7F); err != nil {
+			return err
+		}
 	}
 	o.emit(spin2.BcCallSub)
 	o.emitRfvar(v & 0xFFFFF)

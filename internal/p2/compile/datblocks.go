@@ -173,7 +173,9 @@ func (o *object) passDatLine(d *datAssembler, start int, err error) error {
 		o.datFailed[start] = struct{}{}
 	}
 	_, again := o.datFailed[start]
-	if (d.pass != 1 || !again) && !dependsOnAddress(err, d.addrUnknown, o.addrUsed) {
+	// Nor is an error of a line that uses a name whose definition failed.
+	failedUse := o.failedUse(start, lineEnd(c.toks, start), -1)
+	if (d.pass != 1 || !again) && !dependsOnAddress(err, d.addrUnknown, o.addrUsed) && !failedUse {
 		if end := o.s.errs.Add(err); end != nil {
 			return end
 		}

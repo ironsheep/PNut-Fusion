@@ -8,6 +8,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/p2/listing"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/token"
 )
 
 // Limits of an object's methods and of a method's locals.
@@ -45,6 +46,13 @@ func (o *object) methodTable() error {
 }
 
 // methodIDs enters the methods of the PUB or PRI blocks.
+//
+// In a compile that goes on past its errors, a header that fails is reported,
+// and its method's body is not compiled. The method is entered all the same,
+// so its calls are not reported: with its counts, when the header failed in
+// its locals, after they were read; otherwise as a method that takes the
+// parameters it is given and gives the results its use needs (anyParams). A
+// header whose name is taken enters nothing.
 func (o *object) methodIDs(kind spin2.Block, start int) (bool, error) {
 	c := o.cur
 	c.reset(0)
@@ -59,6 +67,7 @@ func (o *object) methodIDs(kind spin2.Block, start int) (bool, error) {
 			return found, err
 		}
 		name := t.Name
+		at := c.mark() - 1
 		// A removed method is not entered: its name is free, and the methods
 		// after it are numbered as if it were not there.
 		if drop, err := o.dropsMethod(name); err != nil || drop {
@@ -67,56 +76,109 @@ func (o *object) methodIDs(kind spin2.Block, start int) (bool, error) {
 			}
 			continue
 		}
-		if t.Type != spin2.TypeUndefined {
-			return found, errtext.ExpectedUniqueMethodName
+		if o.taken(t) {
+			if err := o.headerFailed(errtext.ExpectedUniqueMethodName, at, at); err != nil {
+				return found, err
+			}
+			continue
 		}
-		params, results, err := o.methodSignatureSizes()
-		if err != nil {
-			return found, err
+		var sig signature
+		if err := o.methodSignatureSizes(&sig); err != nil {
+			if err := o.headerFailed(err, at, o.exceptAt(err, signatureNameErrors[:]...)); err != nil {
+				return found, err
+			}
+		}
+		if !sig.counted {
+			// Counts not known: its calls are not checked, and its body,
+			// which would read them, is not compiled.
+			sig.params, sig.results = 0, 0
+			o.failedHeader(at)
 		}
 		index := o.image.offset() >> 2
 		if index-start >= subsLimit {
 			return found, errtext.SubsLimit
 		}
-		o.main.Add(name, symbols.Own, symbol{
-			Type:  spin2.TypeMethod,
-			Value: uint32(params)<<24 | uint32(results)<<20 | uint32(index),
-		})
+		value := uint32(sig.params)<<24 | uint32(sig.results)<<20 | uint32(index)
+		if !sig.counted {
+			value = anyParams | uint32(index)
+			o.markFailed(name)
+		}
+		o.main.Add(name, symbols.Own, symbol{Type: spin2.TypeMethod, Value: value})
 		if o.rec != nil {
 			o.rec.declareMethod(name, t.Pos, o.blockEnd(t.Pos.File))
 		}
 		o.image.beginLine(t.Pos)
-		o.putLong(0x80000000 | uint32(params)<<24 | uint32(results)<<20)
+		o.putLong(0x80000000 | uint32(sig.params)<<24 | uint32(sig.results)<<20)
 		o.image.endLine()
 		if kind == spin2.BlockPub {
 			if err := o.reserveInterface(1 + len(name) + 2); err != nil {
 				return found, err
 			}
-			o.pubs = append(o.pubs, pubExport{name: name, params: params, results: results})
+			o.pubs = append(o.pubs, pubExport{name: name, params: sig.params, results: sig.results})
 		}
 		found = true
 	}
 }
 
+// signatureNameErrors are the errors of a method's header that say a name it
+// declares is taken, which are found at the name.
+var signatureNameErrors = [...]errtext.Error{
+	errtext.ExpectedParamName220, errtext.ExpectedResultName230, errtext.ExpectedLocalName241,
+	errtext.ExpectedParamName221, errtext.ExpectedResultName231, errtext.ExpectedLocalName242,
+}
+
+// headerFailed reports err, the error of the header of the method whose name
+// is at name, to the compile's errors, as definitionFailed does, and notes
+// that the method's body is not compiled. It returns the error the compile
+// ends with, if it ends there.
+func (o *object) headerFailed(err error, name, except int) error {
+	if err := o.definitionFailed(err, name, except); err != nil {
+		return err
+	}
+	o.failedHeader(name)
+	return nil
+}
+
+// failedHeader notes that the body of the method whose name is at name is not
+// compiled, so the object's program is not whole.
+func (o *object) failedHeader(name int) {
+	if o.failedHeaders == nil {
+		o.failedHeaders = make(map[int]struct{})
+	}
+	o.failedHeaders[name] = struct{}{}
+	o.gone.unlinked = true
+}
+
+// signature is what the method table takes of a method's header: the longs
+// its parameters and its results take. counted is set when both are known:
+// the header was read past its results, and no parameter or result has a type
+// whose definition failed.
+type signature struct {
+	params, results int
+	counted         bool
+}
+
 // methodSignatureSizes reads a method's parameters, results and locals for
 // the method table: the longs its parameters and results take.
-func (o *object) methodSignatureSizes() (params, results int, err error) {
+func (o *object) methodSignatureSizes(sig *signature) error {
 	c := o.cur
 	if err := c.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
-		return 0, 0, err
+		return err
 	}
+	typed := true
 	if !c.accept(spin2.TypeRight) {
 		for {
-			n, err := o.signatureItem(errtext.ExpectedParamName220)
+			n, known, err := o.signatureItem(errtext.ExpectedParamName220)
 			if err != nil {
-				return 0, 0, err
+				return err
 			}
-			if params += n; params > methodParamsLimit {
-				return 0, 0, errtext.ParamsLimit
+			typed = typed && known
+			if sig.params += n; sig.params > methodParamsLimit {
+				return errtext.ParamsLimit
 			}
 			more, err := o.commaOrRightParen()
 			if err != nil {
-				return 0, 0, err
+				return err
 			}
 			if !more {
 				break
@@ -125,12 +187,13 @@ func (o *object) methodSignatureSizes() (params, results int, err error) {
 	}
 	if c.accept(spin2.TypeColon) {
 		for {
-			n, err := o.signatureItem(errtext.ExpectedResultName230)
+			n, known, err := o.signatureItem(errtext.ExpectedResultName230)
 			if err != nil {
-				return 0, 0, err
+				return err
 			}
-			if results += n; results > methodResultsLimit {
-				return 0, 0, errtext.ResultsLimit
+			typed = typed && known
+			if sig.results += n; sig.results > methodResultsLimit {
+				return errtext.ResultsLimit
 			}
 			if !c.accept(spin2.TypeComma) {
 				break
@@ -138,62 +201,78 @@ func (o *object) methodSignatureSizes() (params, results int, err error) {
 		}
 	}
 	hasLocals, err := o.pipeOrEnd()
-	if err != nil || !hasLocals {
-		return params, results, err
+	if err != nil {
+		return err
+	}
+	sig.counted = typed
+	if !hasLocals {
+		return nil
 	}
 	for {
 		if _, err := o.getObj(); err != nil {
-			return 0, 0, err
+			return err
 		}
 		if _, ok := alignMask(c.cur); ok {
 			if _, err := o.getObj(); err != nil {
-				return 0, 0, err
+				return err
 			}
 		}
 		pointer, named := false, false
-		if c.cur.Type == spin2.TypeSize {
+		if o.failedType() {
+			named = true
+		} else if c.cur.Type == spin2.TypeSize {
 			if _, err := o.getObj(); err != nil {
-				return 0, 0, err
+				return err
 			}
 		} else if c.cur.Type == spin2.TypeConStruct {
 			named = true
 		} else if isPtr, err := o.checkPtr(); err != nil {
-			return 0, 0, err
+			return err
 		} else if isPtr {
 			pointer, named = true, true
 		}
 		if named {
 			if _, err := o.getObj(); err != nil {
-				return 0, 0, err
+				return err
 			}
 		}
-		if c.cur.Type != spin2.TypeUndefined {
-			return 0, 0, errtext.ExpectedLocalName241
+		if o.taken(c.cur) {
+			return errtext.ExpectedLocalName241
 		}
 		if c.accept(spin2.TypeLeftb) {
 			if pointer {
-				return 0, 0, errtext.PointerArrayLocal
+				return errtext.PointerArrayLocal
 			}
 			if err := o.scanToRightBracket(); err != nil {
-				return 0, 0, err
+				return err
 			}
 		}
 		more, err := o.commaOrEnd()
 		if err != nil {
-			return 0, 0, err
+			return err
 		}
 		if !more {
-			return params, results, nil
+			return nil
 		}
 	}
 }
 
 // signatureItem reads a parameter or result for the method table, and
-// returns the longs it takes.
-func (o *object) signatureItem(notName errtext.Error) (int, error) {
+// returns the longs it takes; known is false for one whose type's definition
+// failed, whose size is not known.
+func (o *object) signatureItem(notName errtext.Error) (n int, known bool, err error) {
 	c := o.cur
 	if _, err := o.getObj(); err != nil {
-		return 0, err
+		return 0, false, err
+	}
+	if o.failedType() {
+		if _, err := o.getObj(); err != nil {
+			return 0, false, err
+		}
+		if o.taken(c.cur) {
+			return 0, false, notName
+		}
+		return 0, false, nil
 	}
 	n, named := 1, false
 	if c.cur.Type == spin2.TypeConStruct {
@@ -202,17 +281,17 @@ func (o *object) signatureItem(notName errtext.Error) (int, error) {
 	}
 	isPtr, err := o.checkPtr()
 	if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	if named || isPtr {
 		if _, err := o.getObj(); err != nil {
-			return 0, err
+			return 0, false, err
 		}
 	}
-	if c.cur.Type != spin2.TypeUndefined {
-		return 0, notName
+	if o.taken(c.cur) {
+		return 0, false, notName
 	}
-	return n, nil
+	return n, true, nil
 }
 
 // checkPtr reads ^ and the type it points to, BYTE, WORD, LONG or a
@@ -282,6 +361,9 @@ func (o *object) compileMethodBlocks(kind spin2.Block) (uint32, error) {
 			}
 			continue
 		}
+		if _, failed := o.failedHeaders[c.mark()-1]; failed {
+			continue
+		}
 		method = t.Bits()
 		// The search for the next method reads the blocks between, whose
 		// names are no method's.
@@ -313,23 +395,46 @@ func (o *object) blockEnd(file int) int {
 // compileMethod compiles one method, whose symbol value is method: its
 // parameters, results and locals become its local names, and its code
 // follows the count of its local longs.
+//
+// In a compile that goes on past its errors, a header that fails here, after
+// the method was entered with its counts, is reported, and the method's body
+// is not compiled.
 func (o *object) compileMethod(method uint32) error {
 	c := o.cur
 	name := c.cur.Pos
+	at := c.mark() - 1
 	o.local = symbols.NewTable[symbol](&o.s.seq)
-	defer func() { o.local = symbols.NewTable[symbol](&o.s.seq) }()
-	offset := uint32(0)
+	defer func() {
+		o.local = symbols.NewTable[symbol](&o.s.seq)
+		clear(o.gone.locals)
+	}()
+	offset, localsStart, err := o.methodNames()
+	if err != nil {
+		if err := o.definitionFailed(err, at, o.exceptAt(err, signatureNameErrors[:]...)); err != nil {
+			return err
+		}
+		o.gone.unlinked = true
+		return nil
+	}
+	return o.compileMethodBody(method, name, offset, localsStart)
+}
+
+// methodNames reads a method's header, whose name is the current token, and
+// defines its parameters, results and locals. It returns the bytes they take,
+// and where the locals start.
+func (o *object) methodNames() (offset, localsStart uint32, err error) {
+	c := o.cur
 	if err := c.expect(spin2.TypeLeft, errtext.ExpectedLeftParen); err != nil {
-		return err
+		return 0, 0, err
 	}
 	if !c.accept(spin2.TypeRight) {
 		for {
 			if err := o.methodParam(&offset, errtext.ExpectedParamName221); err != nil {
-				return err
+				return 0, 0, err
 			}
 			more, err := o.commaOrRightParen()
 			if err != nil {
-				return err
+				return 0, 0, err
 			}
 			if !more {
 				break
@@ -339,26 +444,33 @@ func (o *object) compileMethod(method uint32) error {
 	if c.accept(spin2.TypeColon) {
 		for {
 			if err := o.methodParam(&offset, errtext.ExpectedResultName231); err != nil {
-				return err
+				return 0, 0, err
 			}
 			if !c.accept(spin2.TypeComma) {
 				break
 			}
 		}
 	}
-	localsStart := offset
+	localsStart = offset
 	hasLocals, err := o.pipeOrEnd()
 	if err != nil {
-		return err
+		return 0, 0, err
 	}
 	for hasLocals {
 		if err := o.methodLocal(&offset); err != nil {
-			return err
+			return 0, 0, err
 		}
 		if hasLocals, err = o.commaOrEnd(); err != nil {
-			return err
+			return 0, 0, err
 		}
 	}
+	return offset, localsStart, nil
+}
+
+// compileMethodBody compiles the code of the method whose symbol value is
+// method and whose name is at name, after its header: the count of its local
+// longs, past localsStart to offset, then its statements.
+func (o *object) compileMethodBody(method uint32, name token.Pos, offset, localsStart uint32) error {
 	at := int(method&0xFFFFF) << 2
 	o.image.replaceLong(at, o.image.readLong(at)|uint32(o.image.offset()))
 	o.image.beginLine(name)
@@ -426,6 +538,18 @@ func (o *object) methodLocal(offset *uint32) error {
 		if _, err := o.getObj(); err != nil {
 			return err
 		}
+	}
+	if o.failedType() {
+		// A local whose type's definition failed: its uses are unknown and
+		// silent, and it takes no room.
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+		o.markFailedLocal(c.cur.Name)
+		if c.accept(spin2.TypeLeftb) {
+			return o.scanToRightBracket()
+		}
+		return nil
 	}
 	size, typ, id, named := uint32(4), spin2.TypeLocLong, uint32(0), false
 	if c.cur.Type == spin2.TypeSize {

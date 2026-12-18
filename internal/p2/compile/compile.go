@@ -286,6 +286,9 @@ func (o *object) conLast() error {
 	if err := o.conSecond(); err != nil {
 		return o.cur.at(err)
 	}
+	if err := o.settleClock(); err != nil {
+		return err
+	}
 	if err := o.bauds(); err != nil {
 		return err
 	}

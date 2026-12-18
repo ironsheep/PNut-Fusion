@@ -1,6 +1,8 @@
 package compile
 
 import (
+	"errors"
+
 	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
@@ -79,41 +81,105 @@ func (o *object) blockStart() token.Pos {
 }
 
 // varLine lays out the variables of one line.
+//
+// In a compile that goes on past its errors, an item that fails is reported,
+// and the line goes on at its next item. The names the item declares are
+// failed. A limit of the variables' space is not an item's error: it ends the
+// VAR blocks, as it does any compile.
 func (o *object) varLine() error {
-	c := o.cur
 	l := varLineType{typ: spin2.TypeVarLong, size: 4}
 	for {
-		if _, err := o.getObj(); err != nil {
-			return err
-		}
-		if mask, ok := alignMask(c.cur); ok {
-			if err := o.alignVar(mask); err != nil {
+		start := o.cur.mark()
+		more, err := o.varItem(&l)
+		if err != nil {
+			if o.s.errs == nil || isVarSpaceLimit(err) {
 				return err
 			}
-			o.rec.align(mask)
-		} else if err := o.varName(&l); err != nil {
-			return err
+			if err := o.definitionFailed(err, start, o.exceptAt(err, errtext.ExpectedVarStart, errtext.ExpectedVarName)); err != nil {
+				return err
+			}
+			more = o.varItemFailed(start)
 		}
-		if more, err := o.commaOrEnd(); err != nil || !more {
-			return err
+		if !more {
+			return nil
 		}
 	}
+}
+
+// varItem lays out one item of a VAR line, an alignment or a variable, and
+// reads the comma or the end of the line after it, and reports whether
+// another item follows.
+func (o *object) varItem(l *varLineType) (bool, error) {
+	c := o.cur
+	if _, err := o.getObj(); err != nil {
+		return false, err
+	}
+	if mask, ok := alignMask(c.cur); ok {
+		if err := o.alignVar(mask); err != nil {
+			return false, err
+		}
+		o.rec.align(mask)
+	} else if err := o.varName(l); err != nil {
+		return false, err
+	}
+	return o.commaOrEnd()
+}
+
+// varItemFailed passes over the VAR item that began at start and failed, and
+// reports whether another item follows. Each name the item declares, outside
+// its brackets, that has not been defined is failed.
+func (o *object) varItemFailed(start int) bool {
+	toks := o.cur.toks
+	end := o.failedItemEnd(start)
+	depth := 0
+	for i := start; i < end; i++ {
+		switch t := toks[i]; t.Type {
+		case spin2.TypeLeft, spin2.TypeLeftb:
+			depth++
+		case spin2.TypeRight, spin2.TypeRightb:
+			depth--
+		case spin2.TypeUndefined:
+			if _, defined := o.lookupIn(t.Name, symbols.Own); depth == 0 && !defined {
+				o.markFailed(t.Name)
+			}
+		}
+	}
+	return o.resumeItem(end)
+}
+
+// isVarSpaceLimit reports whether err is an error of the limit of the
+// variables' space.
+func isVarSpaceLimit(err error) bool {
+	return errors.Is(err, errtext.VarSpace) || errors.Is(err, errtext.VarSpaceCount) || errors.Is(err, errtext.VarSpaceAlign)
 }
 
 // varLineType is the type the last variable of a VAR line was given, which
 // the variables after it on the line take unless they give their own: its
 // type, its size, and the structure it is or points to. The structure is
-// kept by a variable that gives a size, as PNut keeps it.
+// kept by a variable that gives a size, as PNut keeps it. failed is set when
+// the type is one whose definition failed.
 type varLineType struct {
-	typ  spin2.ElementType
-	size int
-	id   uint32
+	typ    spin2.ElementType
+	size   int
+	id     uint32
+	failed bool
 }
 
 // varName lays out one variable of a line, whose type the line's last type
 // set, and which this variable's own type may change.
+//
+// A variable whose type's definition failed is failed, and takes no room: the
+// variables after it are where the source puts them or sooner, and the limits
+// on the space are not reported once an error is held.
 func (o *object) varName(l *varLineType) error {
 	c := o.cur
+	if o.failedType() {
+		l.failed = true
+		if _, err := o.getObj(); err != nil {
+			return err
+		}
+		return o.failedVariable()
+	}
 	hadType := false
 	if c.cur.Type == spin2.TypeSize {
 		n := spin2.ElementType(c.cur.Value)
@@ -149,14 +215,19 @@ func (o *object) varName(l *varLineType) error {
 			return err
 		}
 	}
-	if c.cur.Type != spin2.TypeUndefined && !hadType {
+	if hadType {
+		l.failed = false
+	} else if l.failed && c.cur.Type == spin2.TypeUndefined {
+		return o.failedVariable()
+	}
+	if o.taken(c.cur) && !hadType {
 		return errtext.ExpectedVarStart
 	}
 	c.back()
 	if _, err := o.getObj(); err != nil {
 		return err
 	}
-	if c.cur.Type != spin2.TypeUndefined {
+	if o.taken(c.cur) {
 		return errtext.ExpectedVarName
 	}
 	name, namePos := c.cur.Name, c.cur.Pos
@@ -191,6 +262,21 @@ func (o *object) varName(l *varLineType) error {
 	o.main.Add(name, symbols.Own, symbol{Type: l.typ, Value: l.id<<20 | uint32(at)})
 	o.varSizes[name] = int(count) * l.size
 	o.rec.variable(name, at, int(count)*l.size, namePos)
+	return nil
+}
+
+// failedVariable passes over the variable whose name is the current token, of
+// a type whose definition failed: the name is failed, and its count is read
+// past.
+func (o *object) failedVariable() error {
+	c := o.cur
+	if o.taken(c.cur) {
+		return errtext.ExpectedVarName
+	}
+	o.markFailed(c.cur.Name)
+	if c.accept(spin2.TypeLeftb) {
+		return o.scanToRightBracket()
+	}
 	return nil
 }
 

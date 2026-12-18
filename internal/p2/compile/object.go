@@ -50,6 +50,30 @@ type object struct {
 	// reported once.
 	gone absences
 
+	// conFailed are the CON items a pass failed, by the index of the item's
+	// first token: the index of the comma or the line end after it. The
+	// passes after it pass the item over. failedHeaders are the methods whose
+	// headers failed, by the index of the method's name: their bodies are not
+	// compiled.
+	conFailed     map[int]int
+	failedHeaders map[int]struct{}
+
+	// unresolved are the constants the last CON pass left with no value, in a
+	// compile that goes on past its errors.
+	unresolved map[string]struct{}
+
+	// unknownClock is set when the clock setting is not known: a constant it
+	// reads failed, or it was made without a constant that had no value yet.
+	// clockDoubt is the error of a setting that failed so, and clockPending is
+	// set for one that did not, whose readers' errors clockHeld holds, until
+	// the last CON pass settles them; clockGone is set when that constant then
+	// had no value at all.
+	unknownClock bool
+	clockDoubt   error
+	clockPending bool
+	clockHeld    []error
+	clockGone    bool
+
 	// unknownMember is set by getObj when the token it read stands for a
 	// member of a child that is not there, whose value no part of the compile
 	// knows.

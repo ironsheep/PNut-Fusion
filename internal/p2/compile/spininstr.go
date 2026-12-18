@@ -543,6 +543,9 @@ func (o *object) compileParameterSend() (bool, error) {
 		return expression()
 	case spin2.TypeMethod:
 		switch n := t.Bits() >> 20 & 0xF; {
+		case wildMethod(t.Bits()):
+			// A method whose header failed gives the one value sent.
+			return expression()
 		case n > 1:
 			return false, errtext.SendMultiple591
 		case n == 1:

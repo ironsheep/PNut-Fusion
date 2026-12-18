@@ -730,8 +730,12 @@ func (a *asmLine) modcz() error {
 	return nil
 }
 
-// asmclk is ASMCLK: the longs that set the clock the program asks for.
+// asmclk is ASMCLK: the longs that set the clock the program asks for. When the
+// setting is not known, nor is their number, and the address after them.
 func (a *asmLine) asmclk() error {
+	if a.o.unknownClock {
+		a.d.addrUnknown = true
+	}
 	longs := isa.AsmClk(a.img, a.o.clock.Mode)
 	for _, l := range longs[:len(longs)-1] {
 		if err := a.o.enterData(a.d, l, sizeLong, 1, false); err != nil {

@@ -9,8 +9,8 @@ import (
 // absences is what an object's source uses that is not there, kept so that
 // each cause is reported once however many places meet it. It holds names the
 // object does not define, names it defines with a value no part of the compile
-// knows, the members a child object lacks, and the children whose file was
-// not found.
+// knows, names whose definition failed, the members a child object lacks, and
+// the children whose file was not found.
 //
 // A use of anything in it is unknown: its value takes part in no check, and
 // the use is silent. The record is the object's own: a name another object
@@ -19,13 +19,22 @@ type absences struct {
 	// names are the names known to be missing, or defined with no known value,
 	// each reported once, upper case.
 	names map[string]struct{}
+	// failed are the names whose definition failed, upper case, each in names
+	// too: the source defines the name, on a line whose error is reported. A
+	// later definition of the name is a second one.
+	failed map[string]struct{}
+	// locals are the names the method being compiled declares with a type
+	// whose definition failed, upper case. They are the method's alone, and
+	// are cleared for each method.
+	locals map[string]struct{}
 	// members are the members a child lacks, by the child's declaration number.
 	members map[memberRef]struct{}
 	// children are the declaration numbers of the OBJ lines whose file was not
 	// found. Such a child is a wildcard: every member it is asked for is there.
 	children map[int]struct{}
-	// unlinked is set when a child of the object has no program to link: its
-	// file was not found, or it ended past its errors without one.
+	// unlinked is set when the object's program is not whole: a child of the
+	// object has no program to link, because its file was not found or it
+	// ended past its errors without one, or a method's body was not compiled.
 	unlinked bool
 }
 
@@ -35,12 +44,13 @@ type memberRef struct {
 	name  string
 }
 
-// anyParams marks the value of a child's method that is a wildcard: it takes
-// the parameters it is given, and gives the results its use needs. The bit is
-// above every field of a method's value.
+// anyParams marks the value of a method that is a wildcard: it takes the
+// parameters it is given, and gives the results its use needs. Such a method
+// is a child's that is not there, or one whose header failed before its
+// counts were known. The bit is above every field of a method's value.
 const anyParams uint32 = 1 << 31
 
-// wildMethod reports whether v, the value of a child's method, is a wildcard.
+// wildMethod reports whether v, the value of a method, is a wildcard.
 func wildMethod(v uint32) bool { return v&anyParams != 0 }
 
 // report gives err, an error found at the cursor that the compile can go on
@@ -64,8 +74,11 @@ func (o *object) report(err error) error {
 
 // isGone reports whether name is known to be missing, or to have no known value.
 func (o *object) isGone(name string) bool {
-	_, gone := o.gone.names[name]
-	return gone
+	if _, gone := o.gone.names[name]; gone {
+		return true
+	}
+	_, local := o.gone.locals[name]
+	return local
 }
 
 // markGone records that name has no value the compile knows, so that its uses
@@ -126,17 +139,22 @@ func (o *object) missingMember(child int, name string) error {
 	if o.s.errs == nil {
 		return errtext.ExpectedObjectMember
 	}
-	ref := memberRef{child: child, name: name}
-	if _, seen := o.gone.members[ref]; !seen {
+	if _, seen := o.gone.members[memberRef{child: child, name: name}]; !seen {
 		if end := o.report(errtext.ExpectedObjectMember); end != nil {
 			return end
 		}
-		if o.gone.members == nil {
-			o.gone.members = make(map[memberRef]struct{})
-		}
-		o.gone.members[ref] = struct{}{}
+		o.memberGone(child, name)
 	}
 	return nil
+}
+
+// memberGone records that the member name of the child declared as child is a
+// wildcard, reported where its cause is.
+func (o *object) memberGone(child int, name string) {
+	if o.gone.members == nil {
+		o.gone.members = make(map[memberRef]struct{})
+	}
+	o.gone.members[memberRef{child: child, name: name}] = struct{}{}
 }
 
 // absentChild reports whether the child declared as id is one whose file was

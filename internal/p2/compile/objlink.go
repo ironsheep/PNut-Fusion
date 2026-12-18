@@ -509,6 +509,12 @@ func (o *object) importChildren(decls []objDecl, files [][]byte, children []*bui
 			// A child with no file has no interface: every member is there.
 			continue
 		}
+		if c := children[id].o; c != nil {
+			// A member whose definition in the child failed is there too.
+			for name := range c.gone.failed {
+				o.memberGone(id, name)
+			}
+		}
 		if d.dropped || children[id].partial {
 			if children[id].partial {
 				o.gone.unlinked = true

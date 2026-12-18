@@ -80,19 +80,48 @@ func (o *object) objBlocksID() ([]objDecl, error) {
 				c.back()
 				break
 			}
-			if t.Type != spin2.TypeUndefined {
-				return nil, errtext.ExpectedUniqueObjectName
+			at := c.mark() - 1
+			if o.taken(t) {
+				if err := o.definitionFailed(errtext.ExpectedUniqueObjectName, at, at); err != nil {
+					return nil, err
+				}
+				o.skipLine(at)
+				continue
 			}
 			o.image.beginLine(t.Pos)
 			d, err := o.objLine(t.Name, decls)
 			o.image.endLine()
 			if err != nil {
-				return nil, err
+				if err := o.definitionFailed(err, at, -1); err != nil {
+					return nil, err
+				}
+				d = o.failedObj(t.Name, len(decls))
+				o.skipLine(at)
 			}
 			d.name, d.at = t.Name, t.Pos
 			decls = append(decls, d)
 		}
 	}
+}
+
+// failedObj is the declaration of an OBJ line that failed, in a compile that
+// goes on past its errors, whose name is name and declaration number id: a
+// child that is not there, which has every member a use asks for, and is not
+// compiled. It makes no instance.
+func (o *object) failedObj(name string, id int) objDecl {
+	o.markAbsent(id)
+	if _, defined := o.lookupIn(name, symbols.Own); !defined {
+		o.main.Add(name, symbols.Own, symbol{Type: spin2.TypeObj, Value: uint32(id)<<24 | uint32(o.instances)})
+	}
+	return objDecl{absent: true}
+}
+
+// skipLine goes on at the line after the one the cursor is on, which the
+// token at from began.
+func (o *object) skipLine(from int) {
+	c := o.cur
+	c.reset(lineEnd(c.toks, max(from, c.mark()-1)))
+	c.accept(spin2.TypeEnd)
 }
 
 // objLine reads the rest of an OBJ line after the name it declares, which is

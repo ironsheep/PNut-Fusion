@@ -73,7 +73,10 @@ func (o *object) traceConPass(pass string) {
 
 // enumeration is the counter of a CON block's #start[step] enumeration.
 type enumeration struct {
-	valid       bool // false while its start or step is unresolved
+	valid bool // false while its start or step is unresolved
+	// failed is set from an item of the enumeration that failed to its next
+	// #: the names after it have no value any pass will find.
+	failed      bool
 	value, step uint32
 }
 
@@ -83,6 +86,7 @@ func (o *object) conBlocks(p conPass) error {
 	c := o.cur
 	o.block = inConBlock
 	o.conUnresolved = false
+	clear(o.unresolved)
 	c.reset(0)
 	if t := c.peekToken(); t.Type == spin2.TypeBlock && spin2.Block(t.Value) == spin2.BlockCon {
 		c.get()
@@ -120,12 +124,8 @@ func (o *object) conBlock(p conPass) error {
 			return nil
 		}
 		for {
-			atBlock, err := o.conItem(p, &en)
+			more, atBlock, err := o.conListItem(p, &en)
 			if err != nil || atBlock {
-				return err
-			}
-			more, err := o.commaOrEnd()
-			if err != nil {
 				return err
 			}
 			if !more {
@@ -151,6 +151,10 @@ func (o *object) conItem(p conPass, en *enumeration) (atBlock bool, err error) {
 		}
 		return false, o.conSeenAgain(t.Name, symbol{Type: t.Type, Value: t.Bits()}, en)
 	case spin2.TypeUndefined:
+		if p.first && o.isFailed(t.Name) {
+			// A constant whose definition failed, which the source defines.
+			return false, errtext.ConstantDefined
+		}
 		return false, o.conNew(p, t.Name, en)
 	case spin2.TypeStruct:
 		return false, o.conStruct(p)
@@ -170,7 +174,7 @@ func (o *object) enumStart(p conPass, en *enumeration) error {
 	if err != nil {
 		return err
 	}
-	en.valid = false
+	en.valid, en.failed = false, false
 	if v.resolved {
 		en.valid, en.value, en.step = true, v.v, 1
 	} else {
@@ -213,7 +217,7 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 			return o.defineConstant(name, v)
 		}
 		o.conUnresolved = true
-		o.noValue(p, name)
+		o.noValue(p, name, false)
 	case spin2.TypeLeftb:
 		count, err := o.getValue(exprInt, p.resolve)
 		if err != nil {
@@ -227,13 +231,13 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 		}
 		en.valid = false
 		o.conUnresolved = true
-		o.noValue(p, name)
+		o.noValue(p, name, en.failed)
 	case spin2.TypeComma, spin2.TypeEnd:
 		c.back()
 		if en.valid {
 			return o.defineConstant(name, value{v: en.next(1), resolved: true})
 		}
-		o.noValue(p, name)
+		o.noValue(p, name, en.failed)
 	default:
 		if v := symbols.RequiredVersion(name); v > 0 {
 			return errtext.RequiresVersion(name, v)
@@ -246,10 +250,17 @@ func (o *object) conNew(p conPass, name string, en *enumeration) error {
 // noValue notes that the constant name has no value the compile knows. Before
 // the last pass a later one may find it; on the last pass none will, because the
 // value depends on a name that is not there, and the constant's uses are
-// unknown and silent.
-func (o *object) noValue(p conPass, name string) {
-	if p.resolve == resolveMust {
+// unknown and silent. Nor will any pass find the value of an item of an
+// enumeration after one that failed (failed).
+func (o *object) noValue(p conPass, name string, failed bool) {
+	if p.resolve == resolveMust || failed {
 		o.markGone(name)
+	}
+	if o.s.errs != nil {
+		if o.unresolved == nil {
+			o.unresolved = make(map[string]struct{})
+		}
+		o.unresolved[name] = struct{}{}
 	}
 }
 
@@ -292,7 +303,7 @@ func (o *object) conSeenAgain(name string, defined symbol, en *enumeration) erro
 func (o *object) conStruct(p conPass) error {
 	c := o.cur
 	name := c.get()
-	if name.Type != spin2.TypeUndefined {
+	if o.taken(name) {
 		return errtext.ExpectedStructName
 	}
 	if p.resolve == resolveMust {

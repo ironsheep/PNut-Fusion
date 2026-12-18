@@ -1,0 +1,13 @@
+{Spin2_v45}
+CON
+  STRUCT pt(x, y +)
+  STRUCT sz(w, h)
+
+VAR
+  pt here
+  sz box
+
+PUB main() | pt p, sz s, t
+  t := here.x + p.y
+  s.w := sizeof(sz)
+  box.h := t +

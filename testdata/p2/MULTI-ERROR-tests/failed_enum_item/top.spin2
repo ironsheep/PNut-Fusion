@@ -1,0 +1,9 @@
+CON
+  #0, RED, GREEN +, BLUE, WHITE
+  #10, P, Q
+  Z = BLUE * 2
+
+PUB main() | x
+  x := BLUE + WHITE + Z
+  x := P / (Q - 11)
+  x := GREEN

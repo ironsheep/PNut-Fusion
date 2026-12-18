@@ -43,13 +43,31 @@ func (o *object) mainConstant(name string) (clock.Constant, bool) {
 // ask for, and defines CLKMODE_ and CLKFREQ_ as the setting. It comes after
 // the first CON passes and before the child objects and the last CON passes.
 // debug is whether the build is a DEBUG build.
+//
+// In a compile that goes on past its errors, a constant the setting reads whose
+// definition failed makes the setting unknown, and it is not checked. A
+// setting made while a constant it reads has no value yet is in doubt until
+// the last CON pass, which settles it (settleClock): when it fails, it is
+// unknown, and its error waits; when it does not, the errors of the constants
+// that read it wait.
 func (o *object) clockSetting(debug bool) (clock.Config, error) {
+	if o.s.errs != nil && o.clockSettingFailed() {
+		o.clockNotKnown()
+		return clock.Config{}, nil
+	}
 	cfg, err := clock.Determine(o.mainConstant, debug)
 	if err != nil {
-		return clock.Config{}, o.clockError(err)
+		err = o.clockError(err)
+		if o.s.errs != nil && o.clockSettingPending() {
+			o.clockDoubt = err
+			o.clockNotKnown()
+			return clock.Config{}, nil
+		}
+		return clock.Config{}, err
 	}
 	o.main.Add("CLKMODE_", symbols.Own, symbol{Type: spin2.TypeConInt, Value: cfg.Mode})
 	o.main.Add("CLKFREQ_", symbols.Own, symbol{Type: spin2.TypeConInt, Value: cfg.Freq})
+	o.clockPending = o.s.errs != nil && o.clockSettingPending()
 	return cfg, nil
 }
 
