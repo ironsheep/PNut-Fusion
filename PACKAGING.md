@@ -20,7 +20,7 @@ On this Page:
 
 - [Distribution shape](#distribution-shape) - the six packages, and which are signed
 - [What release.yml does](#what-releaseyml-does) - the jobs, step by step
-- [Before you tag](#before-you-tag) - the local gate that runs first
+- [Before you tag](#before-you-tag) - the document audit and the local gate that come first
 - [Version numbering](#version-numbering) - the tag, the CHANGELOG heading and the binary agree
 
 Additional pages:
@@ -80,6 +80,8 @@ It is skipped for a dry run and for a run that is not from a tag. It downloads a
 
 ## Before you tag
 
+First read the documents against the code: what changed since the last tag, every user page, and every example the pages show ([Testing](Testing.md#before-a-release-is-tagged) describes the audit). No script does this for you. Commit the fixes before you go on.
+
 The workflow checks a few things, and it cannot check what only the reference compiler can. That is what `make release-gate` is for. Run it locally on the tree to be tagged:
 
 ```bash
@@ -87,7 +89,7 @@ The workflow checks a few things, and it cannot check what only the reference co
 make release-gate VERSION=0.2.0
 ```
 
-It runs lint, the unit tests, the golden corpora of both chips against the two Linux binaries it builds from the committed tree for the release (their hashes go in the tag message, as the workflow's check above reads), the corpus against `pnut-ts`, the P1 corpus against OpenSpin and against `spinc`, the dead-code-removal legs and census against both references, the coverage run and its review, OpenSpin's coverage and its review, the report, the Coverage.md row, the CHANGELOG.md section and a strict document audit; [Testing](Testing.md#before-a-release-is-tagged) lists the fourteen steps. The P1 steps need OpenSpin and `spinc`, which `make p1-tools` builds from sources you fetch first; [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) says where to get each. A release is a tag on a tree where it passed, and the tag is annotated with the message the gate prints. The gate refuses a tree with changes, since a binary built from anything but a commit has no hash the workflow could check. Any edit after a run means running it again.
+It runs lint, the unit tests, the golden corpora of both chips against the two Linux binaries it builds from the committed tree for the release (their hashes go in the tag message, as the workflow's check above reads), the corpus against `pnut-ts`, the P1 corpus against OpenSpin and against `spinc`, the dead-code-removal legs and census against both references, the coverage run and its review, OpenSpin's coverage and its review, the report, the Coverage.md row and the CHANGELOG.md section; [Testing](Testing.md#before-a-release-is-tagged) lists the thirteen steps. The P1 steps need OpenSpin and `spinc`, which `make p1-tools` builds from sources you fetch first; [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) says where to get each. A release is a tag on a tree where it passed, and the tag is annotated with the message the gate prints. The gate refuses a tree with changes, since a binary built from anything but a commit has no hash the workflow could check. Any edit after a run means running it again.
 
 ## Version numbering
 

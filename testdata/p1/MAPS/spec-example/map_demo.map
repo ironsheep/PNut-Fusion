@@ -1,0 +1,211 @@
+================================================================================
+PNut-Fusion Memory Map: map_demo.spin
+Spin1
+Generated: 2026-12-09T20:00:00.000Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object and 5 OBJ declarations became 9 instances, built from 4 images; 3 images are shared by more than one instance.
+
+  Code/DAT bytes  156
+  VAR bytes        36
+  Total bytes     192
+  Hub base        $00010
+  Stack base      $000C8
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance       Image  Source
+  -------------  -----  ---------------
+  (top)          #1     map_demo.spin
+    LED[0]       #2     demo_led.spin
+    LED[1]       #2     demo_led.spin
+    LED[2]       #2     demo_led.spin
+    LEFT         #3     demo_motor.spin
+      LEFT.LOG   #4     demo_buf.spin
+    RIGHT        #3     demo_motor.spin
+      RIGHT.LOG  #4     demo_buf.spin
+    TRACE        #4     demo_twin.spin
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source                        Instances
+  -------------  ----  -----  ----------------------------  ------------------------
+  $00000-$00057    88  #1     map_demo.spin                 (top)
+  $00058-$00067    16  #2     demo_led.spin                 LED[0..2]
+  $00068-$0007F    24  #3     demo_motor.spin               LEFT,RIGHT
+  $00080-$0009B    28  #4     demo_buf.spin,demo_twin.spin  LEFT.LOG,RIGHT.LOG,TRACE
+
+  VAR blocks
+  Range          Size  Image  Instance
+  -------------  ----  -----  ---------
+  $0009C-$000A3     8  #1     (top)
+  $000A4-$000A7     4  #2     LED[0]
+  $000A8-$000AB     4  #2     LED[1]
+  $000AC-$000AF     4  #2     LED[2]
+  $000B0-$000B7     8  #3     LEFT
+  -                 0  #4     LEFT.LOG
+  $000B8-$000BF     8  #3     RIGHT
+  -                 0  #4     RIGHT.LOG
+  -                 0  #4     TRACE
+
+  Stack
+  Range          Size  Name
+  -------------  ----  -----
+  $000C8-$00107    64  STACK
+
+=== OBJECT DETAILS ===
+
+--- #1 map_demo.spin ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  MAIN  +$00030  $00030
+
+  DAT
+  Type  Name     Offset   Address
+  ----  -------  -------  -------
+  BYTE  VERSION  +$00020  $00020
+
+  PASM labels
+  Name   Cog   Offset   Address
+  -----  ----  -------  -------
+  BLINK  $000  +$00024  $00024
+
+  Child slots
+  Slot  Name    Image  VAR
+  ----  ------  -----  -------
+  0     LED[0]  #2     +$00008
+  1     LED[1]  #2     +$0000C
+  2     LED[2]  #2     +$00010
+  3     LEFT    #3     +$00014
+  4     RIGHT   #3     +$0001C
+  5     TRACE   #4     +$00024
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  (top)     LONG  TICKS     4  +$00000  $0009C
+  (top)     WORD  COUNT     2  +$00004  $000A0
+  (top)     BYTE  FLAG      1  +$00006  $000A2
+
+--- #2 demo_led.spin ---
+
+  Methods
+  Name    Offset   Address
+  ------  -------  -------
+  TOGGLE  +$00008  $00060
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  LED[0]    BYTE  STATE     1  +$00000  $000A4
+  LED[1]    BYTE  STATE     1  +$00000  $000A8
+  LED[2]    BYTE  STATE     1  +$00000  $000AC
+
+--- #3 demo_motor.spin ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  GO    +$0000C  $00074
+
+  Child slots
+  Slot  Name  Image  VAR
+  ----  ----  -----  -------
+  0     LOG   #4     +$00008
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  LEFT      LONG  SPEED     4  +$00000  $000B0
+  LEFT      WORD  LIMIT     2  +$00004  $000B4
+  RIGHT     LONG  SPEED     4  +$00000  $000B8
+  RIGHT     WORD  LIMIT     2  +$00004  $000BC
+
+--- #4 demo_buf.spin,demo_twin.spin ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  PUT   +$00014  $00094
+
+  DAT
+  Type  Name    Offset   Address
+  ----  ------  -------  -------
+  BYTE  BUFFER  +$00008  $00088
+  BYTE  STORE   +$00008  $00088
+  LONG  LAST    +$00010  $00090
+  LONG  TAIL    +$00010  $00090
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner   Name
+  -------  ------  ------  -------
+  $00000   IMAGE   #1      (start)
+  $00020   DAT     #1      VERSION
+  $00024   PASM    #1      BLINK
+  $00030   METHOD  #1      MAIN
+  $00058   IMAGE   #2      (start)
+  $00060   METHOD  #2      TOGGLE
+  $00068   IMAGE   #3      (start)
+  $00074   METHOD  #3      GO
+  $00080   IMAGE   #4      (start)
+  $00088   DAT     #4      BUFFER
+  $00088   DAT     #4      STORE
+  $00090   DAT     #4      LAST
+  $00090   DAT     #4      TAIL
+  $00094   METHOD  #4      PUT
+  $0009C   VAR     (top)   (start)
+  $0009C   VAR     (top)   TICKS
+  $000A0   VAR     (top)   COUNT
+  $000A2   VAR     (top)   FLAG
+  $000A4   VAR     LED[0]  (start)
+  $000A4   VAR     LED[0]  STATE
+  $000A8   VAR     LED[1]  (start)
+  $000A8   VAR     LED[1]  STATE
+  $000AC   VAR     LED[2]  (start)
+  $000AC   VAR     LED[2]  STATE
+  $000B0   VAR     LEFT    (start)
+  $000B0   VAR     LEFT    SPEED
+  $000B4   VAR     LEFT    LIMIT
+  $000B8   VAR     RIGHT   (start)
+  $000B8   VAR     RIGHT   SPEED
+  $000BC   VAR     RIGHT   LIMIT
+
+=== SYMBOL INDEX ===
+
+  Symbol   Type    Owner   Address
+  -------  ------  ------  -------
+  BLINK    PASM    #1      $00024
+  BUFFER   DAT     #4      $00088
+  COUNT    VAR     (top)   $000A0
+  FLAG     VAR     (top)   $000A2
+  GO       METHOD  #3      $00074
+  LAST     DAT     #4      $00090
+  LIMIT    VAR     LEFT    $000B4
+  LIMIT    VAR     RIGHT   $000BC
+  MAIN     METHOD  #1      $00030
+  PUT      METHOD  #4      $00094
+  SPEED    VAR     LEFT    $000B0
+  SPEED    VAR     RIGHT   $000B8
+  STATE    VAR     LED[0]  $000A4
+  STATE    VAR     LED[1]  $000A8
+  STATE    VAR     LED[2]  $000AC
+  STORE    DAT     #4      $00088
+  TAIL     DAT     #4      $00090
+  TICKS    VAR     (top)   $0009C
+  TOGGLE   METHOD  #2      $00060
+  VERSION  DAT     #1      $00020
+

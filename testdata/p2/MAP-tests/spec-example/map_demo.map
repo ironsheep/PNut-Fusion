@@ -1,0 +1,241 @@
+================================================================================
+PNut-Fusion Memory Map: map_demo.spin2
+Spin2_v55
+Generated: 2026-09-16T20:00:00.000Z
+================================================================================
+
+=== SUMMARY ===
+
+  The top object and 5 OBJ declarations became 9 instances, built from 5 images; 3 images are shared by more than one instance.
+
+  Code/DAT bytes  284
+  VAR bytes        80
+  Total bytes     364
+  Hub base        $01888
+
+  image       compiled code and DAT, shared by every instance that uses it
+  instance    the top object, or one OBJ declaration or array element below it
+  shared DAT  an image holds its DAT once; all of its instances use the same bytes
+  own VAR     each instance has its own VAR block; the first long of it is reserved
+  #n          image number: #1 is the top object, the rest ascend in address order
+  path        instance name: (top) A A.LEAF D[1] A.D[1].LEAF; D[0..4] means D[0] to D[4]
+  address     offset from the first byte of the top object image; hub address = address + hub base
+
+=== OBJECT TREE ===
+
+  Instance       Image  Source            Overrides
+  -------------  -----  ----------------  ---------
+  (top)          #1     map_demo.spin2    -
+    LED[0]       #2     demo_led.spin2    -
+    LED[1]       #2     demo_led.spin2    -
+    LED[2]       #2     demo_led.spin2    -
+    LEFT         #3     demo_motor.spin2  -
+      LEFT.LOG   #4     demo_buf.spin2    SIZE=4
+    RIGHT        #3     demo_motor.spin2  -
+      RIGHT.LOG  #4     demo_buf.spin2    SIZE=4
+    TRACE        #5     demo_buf.spin2    SIZE=32
+
+=== MEMORY LAYOUT ===
+
+  Images
+  Range          Size  Image  Source            Instances
+  -------------  ----  -----  ----------------  ------------------
+  $00000-$00071   114  #1     map_demo.spin2    (top)
+  $00074-$00092    31  #2     demo_led.spin2    LED[0..2]
+  $00094-$000B0    29  #3     demo_motor.spin2  LEFT,RIGHT
+  $000B4-$000D7    36  #4     demo_buf.spin2    LEFT.LOG,RIGHT.LOG
+  $000D8-$00118    65  #5     demo_buf.spin2    TRACE
+
+  VAR blocks
+  Range          Size  Image  Instance
+  -------------  ----  -----  ---------
+  $0011C-$00123     8  #1     (top)
+  $00124-$0012B     8  #2     LED[0]
+  $0012C-$00133     8  #2     LED[1]
+  $00134-$0013B     8  #2     LED[2]
+  $0013C-$00147    12  #3     LEFT
+  $00148-$0014F     8  #4     LEFT.LOG
+  $00150-$0015B    12  #3     RIGHT
+  $0015C-$00163     8  #4     RIGHT.LOG
+  $00164-$0016B     8  #5     TRACE
+
+=== OBJECT DETAILS ===
+
+--- #1 map_demo.spin2 ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  MAIN  +$0004A  $0004A
+
+  DAT
+  Type  Name     Offset   Address
+  ----  -------  -------  -------
+  BYTE  VERSION  +$00038  $00038
+
+  PASM labels
+  Name   Cog   Offset   Address
+  -----  ----  -------  -------
+  BLINK  $000  +$0003A  $0003A
+
+  Child slots
+  Slot  Name    Image  VAR
+  ----  ------  -----  -------
+  0     LED[0]  #2     +$00008
+  1     LED[1]  #2     +$00010
+  2     LED[2]  #2     +$00018
+  3     LEFT    #3     +$00020
+  4     RIGHT   #3     +$00034
+  5     TRACE   #5     +$00048
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  (top)     LONG  TICKS     4  +$00004  $00120
+
+--- #2 demo_led.spin2 ---
+
+  Methods
+  Name    Offset   Address
+  ------  -------  -------
+  TOGGLE  +$00008  $0007C
+
+  Inline PASM
+  Name  Cog   Offset   Address
+  ----  ----  -------  -------
+  FLIP  $000  +$00016  $0008A
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  LED[0]    BYTE  STATE     1  +$00004  $00128
+  LED[1]    BYTE  STATE     1  +$00004  $00130
+  LED[2]    BYTE  STATE     1  +$00004  $00138
+
+--- #3 demo_motor.spin2 ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  GO    +$00010  $000A4
+
+  Child slots
+  Slot  Name  Image  VAR
+  ----  ----  -----  -------
+  0     LOG   #4     +$0000C
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  LEFT      LONG  SPEED     4  +$00004  $00140
+  LEFT      WORD  LIMIT     2  +$00008  $00144
+  RIGHT     LONG  SPEED     4  +$00004  $00154
+  RIGHT     WORD  LIMIT     2  +$00008  $00158
+
+--- #4 demo_buf.spin2 ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  PUT   +$00010  $000C4
+
+  DAT
+  Type  Name    Offset   Address
+  ----  ------  -------  -------
+  BYTE  BUFFER  +$00008  $000BC
+  LONG  TAIL    +$0000C  $000C0
+
+  VAR
+  Instance   Type  Name   Size  Offset   Address
+  ---------  ----  -----  ----  -------  -------
+  LEFT.LOG   LONG  COUNT     4  +$00004  $0014C
+  RIGHT.LOG  LONG  COUNT     4  +$00004  $00160
+
+--- #5 demo_buf.spin2 ---
+
+  Methods
+  Name  Offset   Address
+  ----  -------  -------
+  PUT   +$0002C  $00104
+
+  DAT
+  Type  Name    Offset   Address
+  ----  ------  -------  -------
+  BYTE  BUFFER  +$00008  $000E0
+  LONG  TAIL    +$00028  $00100
+
+  VAR
+  Instance  Type  Name   Size  Offset   Address
+  --------  ----  -----  ----  -------  -------
+  TRACE     LONG  COUNT     4  +$00004  $00168
+
+=== ADDRESS INDEX ===
+
+  Address  Type    Owner      Name
+  -------  ------  ---------  -------
+  $00000   IMAGE   #1         (start)
+  $00038   DAT     #1         VERSION
+  $0003A   PASM    #1         BLINK
+  $0004A   METHOD  #1         MAIN
+  $00074   IMAGE   #2         (start)
+  $0007C   METHOD  #2         TOGGLE
+  $0008A   INLINE  #2         FLIP
+  $00094   IMAGE   #3         (start)
+  $000A4   METHOD  #3         GO
+  $000B4   IMAGE   #4         (start)
+  $000BC   DAT     #4         BUFFER
+  $000C0   DAT     #4         TAIL
+  $000C4   METHOD  #4         PUT
+  $000D8   IMAGE   #5         (start)
+  $000E0   DAT     #5         BUFFER
+  $00100   DAT     #5         TAIL
+  $00104   METHOD  #5         PUT
+  $0011C   VAR     (top)      (start)
+  $00120   VAR     (top)      TICKS
+  $00124   VAR     LED[0]     (start)
+  $00128   VAR     LED[0]     STATE
+  $0012C   VAR     LED[1]     (start)
+  $00130   VAR     LED[1]     STATE
+  $00134   VAR     LED[2]     (start)
+  $00138   VAR     LED[2]     STATE
+  $0013C   VAR     LEFT       (start)
+  $00140   VAR     LEFT       SPEED
+  $00144   VAR     LEFT       LIMIT
+  $00148   VAR     LEFT.LOG   (start)
+  $0014C   VAR     LEFT.LOG   COUNT
+  $00150   VAR     RIGHT      (start)
+  $00154   VAR     RIGHT      SPEED
+  $00158   VAR     RIGHT      LIMIT
+  $0015C   VAR     RIGHT.LOG  (start)
+  $00160   VAR     RIGHT.LOG  COUNT
+  $00164   VAR     TRACE      (start)
+  $00168   VAR     TRACE      COUNT
+
+=== SYMBOL INDEX ===
+
+  Symbol   Type    Owner      Address
+  -------  ------  ---------  -------
+  BLINK    PASM    #1         $0003A
+  BUFFER   DAT     #4         $000BC
+  BUFFER   DAT     #5         $000E0
+  COUNT    VAR     LEFT.LOG   $0014C
+  COUNT    VAR     RIGHT.LOG  $00160
+  COUNT    VAR     TRACE      $00168
+  FLIP     INLINE  #2         $0008A
+  GO       METHOD  #3         $000A4
+  LIMIT    VAR     LEFT       $00144
+  LIMIT    VAR     RIGHT      $00158
+  MAIN     METHOD  #1         $0004A
+  PUT      METHOD  #4         $000C4
+  PUT      METHOD  #5         $00104
+  SPEED    VAR     LEFT       $00140
+  SPEED    VAR     RIGHT      $00154
+  STATE    VAR     LED[0]     $00128
+  STATE    VAR     LED[1]     $00130
+  STATE    VAR     LED[2]     $00138
+  TAIL     DAT     #4         $000C0
+  TAIL     DAT     #5         $00100
+  TICKS    VAR     (top)      $00120
+  TOGGLE   METHOD  #2         $0007C
+  VERSION  DAT     #1         $00038
+

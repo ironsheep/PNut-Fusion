@@ -13,7 +13,7 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
 
-// The P1 map: the worked example on the page, the maps of five programs of the
+// The P1 map: the worked example, the maps of five programs of the
 // P1 corpus, and the facts every P1 map states, read back from the image the
 // same build wrote beside it.
 
@@ -43,37 +43,15 @@ func stageP1Spec(t testing.TB) string {
 	return testkit.StageFiles(t, p1SpecRel, p1SpecFiles...)
 }
 
-// The sources of the P1 worked example, built with -m, make the map the page
-// prints, byte for byte, apart from the Generated: line.
-func TestP1WorkedExampleMatchesThePage(t *testing.T) {
+// The sources of the P1 worked example, built with -m, make the map kept beside
+// them, byte for byte, apart from the Generated: line.
+func TestP1WorkedExampleMap(t *testing.T) {
 	dir := stageP1Spec(t)
 	build(t, dir, p1Top, "-m")
 	got := stripGenerated(readMap(t, dir, p1Top))
-	want := stripGenerated(pageExample(t, p1ExampleMarker))
+	want := stripGenerated(expectedMap(t, p1SpecRel, p1Top))
 	if got != want {
-		t.Errorf("the map differs from the page's example\n%s", firstDifference(got, want))
-	}
-}
-
-// The comparison can fail: an altered example does not match the map.
-func TestP1WorkedExampleComparisonCanFail(t *testing.T) {
-	dir := stageP1Spec(t)
-	build(t, dir, p1Top, "-m")
-	got := stripGenerated(readMap(t, dir, p1Top))
-	altered := strings.Replace(stripGenerated(pageExample(t, p1ExampleMarker)), "TOGGLE", "TOGGLE_WRONG", 1)
-	if altered == stripGenerated(pageExample(t, p1ExampleMarker)) {
-		t.Fatal("the alteration changed nothing")
-	}
-	if got == altered {
-		t.Error("an altered example still matches the map")
-	}
-}
-
-// The page's example names the language, and the program, in its header.
-func TestP1WorkedExampleHeader(t *testing.T) {
-	lines := strings.SplitN(pageExample(t, p1ExampleMarker), "\n", 4)
-	if lines[1] != "PNut-Fusion Memory Map: map_demo.spin" || lines[2] != "Spin1" {
-		t.Errorf("header lines %q", lines[1:3])
+		t.Errorf("the map differs from the expected map\n%s", firstDifference(got, want))
 	}
 }
 

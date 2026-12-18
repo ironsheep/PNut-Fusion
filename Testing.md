@@ -192,7 +192,7 @@ These suites do not use the built binary. Each calls `cli.Run` in process throug
 
 ## The multi-error areas
 
-`--max-errors` has two areas of its own: `testdata/p2/MULTI-ERROR-tests` with 25 P2 cases, and `testdata/p1/MULTI-ERROR-tests` with 25 P1 cases. They are not part of the golden corpora, and the counts of those do not include them. Each area has its own `MANIFEST`, and `make doc-audit` reads both counts from the manifests, so a count claim on a line that names the multi-error area is checked against them.
+`--max-errors` has two areas of its own: `testdata/p2/MULTI-ERROR-tests` with 25 P2 cases, and `testdata/p1/MULTI-ERROR-tests` with 25 P1 cases. They are not part of the golden corpora, and the counts of those do not include them. Each area has its own `MANIFEST`.
 
 Each case is a program with several independent errors, and no reference compiler reports a list of them. The reference list is made by a chain. The reference (`pnut-ts` for P2, OpenSpin for P1), never given `--max-errors`, reports the program's first error. The case's manifest holds a `step` for it, which rewrites the source the way PNut-Fusion recovers from that error: a line blanked, a whole construct blanked, a value replaced, or a stub file written. The reference compiles the rewritten source, and the chain goes on until the reference compiles clean or reaches the case's `stop`. The harness checks that each reference error is at the place its step names and not on a line an earlier step rewrote, and it refuses a rewrite that would delete a definition (a `CON`, `VAR` or `OBJ` line, a method header, a DAT label something uses), so a cascade can never be certified as an error. The errors the reference reported, in order, are `<top>.errlist.GOLD`. Only the chain writes it (`MULTI_ERROR_REFERENCE=1`, with `-update-errlists` in `MULTI_ERROR_FLAGS`), and nothing else edits it.
 
@@ -212,7 +212,7 @@ PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regressi
 
 ### What the corpus holds
 
-The corpus has 679 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted. `make doc-audit` reads this number from the corpus, so it is the one the documents are checked against.
+The corpus has 679 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted.
 
 | Folder | What it holds |
 | --- | --- |
@@ -282,14 +282,18 @@ The `--doc` tests are not part of the golden corpora. `testdata/docgen` holds on
 
 ## Before a release is tagged
 
-The maintainers run one command on the tree to be tagged, and tag only when it passes:
+Two things come before a tag: the documents are read against the code, and then the release gate passes on the tree to be tagged.
+
+**The document audit is done by reading, not by a script.** The maintainers list what changed in the code since the last tag, read every user page against the code as it now is, and run every example the pages show. They agree the findings, fix them and record the audit with the release. No test or tool judges what a document says. The audit comes first, because any edit after the gate means running the gate again.
+
+The gate is one command:
 
 ```bash
 # stops at the first failure; nothing is tagged or pushed
 make release-gate VERSION=0.2.0
 ```
 
-It runs fourteen steps, in order:
+It runs thirteen steps, in order:
 
 1. `make lint`
 1. `make test`
@@ -304,7 +308,6 @@ It runs fourteen steps, in order:
 1. `make coverage-report`, then a check that the report files are not ignored by git
 1. `tools/coverage-row.sh`, which requires [Coverage.md](Coverage.md) to carry a row for the version with the figures just measured
 1. `tools/changelog-section.sh`, which requires [CHANGELOG.md](CHANGELOG.md) to carry a section for the version
-1. `make doc-audit` with `-strict`, which requires the tracked documents to agree with the built binary
 
 A missing reference compiler, OpenSpin, `spinc` or OpenSpin coverage build fails the gate; none is ever skipped. Any edit after a run means running it again.
 

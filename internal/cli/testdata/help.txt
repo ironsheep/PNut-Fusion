@@ -1,0 +1,74 @@
+
+pnuts: Usage: pnuts [options] filename
+
+Propeller Spin/PASM and Spin2/PASM2 compiler - v0.4.0
+
+Options:
+  -V, --version               Output the version number
+  -d, --debug                 Compile with DEBUG (P2 only)
+  -l, --list                  Generate listing files (.lst) from compilation
+  --list-verbose              Generate annotated listing files (.lst) from
+                              compilation (implies --list)
+  -m, --map                   Generate memory map file (.map) from compilation
+  -t, --tree                  Output the object tree of the compilation
+  -v, --verbose               Output verbose messages
+  -a, --altbin                Use alternate .binary name vs. .bin (P1 always
+                              writes .binary)
+  -o, --output <name>         Specify output file basename
+  -i, --intermediate          Generate *__pre.spin2 (P1: *__pre.spin) after
+                              preprocessing
+  -q, --quiet                 Quiet mode (suppress banner and non-error text)
+  --diagnostics <format>      Error and warning format; gcc puts the column in
+                              the first line (default: pnut) (choices: "pnut",
+                              "gcc")
+  --max-errors <n>            Report at most n errors before stopping; 0
+                              reports them all (default: 1)
+  -F, --flashfile             Generate FLASH image file (.flash) suitable for
+                              writing to flash chip (P1: EEPROM image file
+                              (.eeprom))
+  -M, --eeprom-size <bytes>   EEPROM image size for --flashfile (P1 only;
+                              default 32768, up to 16777216)
+  --dat-only                  Generate the DAT sections only (.dat) in place of
+                              the binary (P1 only)
+  -O, --obj                   Generate object files (.obj) from compilation (P2
+                              only)
+  --doc                       Generate the documentation of the top object
+  --archive                   Generate a zip archive (.zip) of every file the
+                              compilation read
+  -D, --Define <symbol...>    Define (add) preprocessor symbol(s)
+  -U, --Undefine <symbol...>  Undefine (remove) preprocessor symbol(s) (P2
+                              only)
+  -I, --Include <dir...>      Add preprocessor include directories
+  --no-preprocess             Compile the source as written, without
+                              preprocessing
+  -u, --unused                Remove unused code: methods, objects, variables
+                              and DAT
+  -C, --cache                 Enable object compilation cache
+  --cache-dir <dir>           Set object cache directory (default:
+                              .pnut-fusion-cache in current directory)
+  --cache-clear               Clear object cache before compiling
+  --cache-verify              Prove the cache is honest: also compile without
+                              it and fail if the results differ (implies
+                              --cache)
+  --log <objectName...>       objectName (choices: "all", "outline",
+                              "compiler", "elementizer", "parser", "distiller",
+                              "preproc", "resolver")
+  --regression <testName...>  testName (choices: "resolver", "preproc")
+  --pass <passName...>        Stop after passName (choices: "preprocess",
+                              "elementize", "con-block")
+  -h, --help                  display help for command
+
+Target (a .spin file is compiled for P1, a .spin2 file for P2; these words,
+anywhere in the command line, choose instead):
+  -p1                         Compile for P1 (Spin/PASM), whatever the file's
+                              extension
+  -p2                         Compile for P2 (Spin2/PASM2), whatever the file's
+                              extension
+  --openspin                  Compile for P1, reading every other argument as
+                              OpenSpin does (--openspin -h lists them)
+
+      Example:
+         $ pnuts my-top-level.spin2         # compile leaving .bin file
+         $ pnuts -l my-top-level.spin2      # compile file leaving .bin and .lst files
+         $ pnuts my-top-level.spin          # compile for P1 leaving .binary file
+         

@@ -326,7 +326,7 @@ func writeReport(dir, version string, ev *evaluation, source []byte) error {
 
 // gateSteps is the number of steps of the Makefile's release-gate recipe, the
 // n/N of its labels.
-const gateSteps = 14
+const gateSteps = 13
 
 // runSummary prints the line that ends a passing release gate: the corpora's
 // case counts, as the P2 and P1 golden tests count them, and the coverage
