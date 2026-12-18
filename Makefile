@@ -50,6 +50,10 @@ COVSTAMP   := $(COVDIR)/run.stamp
 COVLOG     := $(COVDIR)/go-test.log
 comma      := ,
 COVSTATS   := $(COVDIR)/stats.txt
+# The names and forms of the two languages the golden suites compiled to output
+# that equalled an expected file. The suites write it, and only when all of them
+# ran whole and passed.
+COVLANG    := $(COVDIR)/language.tsv
 COVREVIEW  := coverage/reviewed.json
 COVREPORT  := docs/coverage
 # The coverage denominator is every package the release binary links: the
@@ -241,11 +245,11 @@ p1-coverage-check:
 # refuse a run that was filtered with -run, -skip or -short.
 coverage:
 	@mkdir -p $(COVDIR)
-	@rm -f $(COVPROFILE) $(COVFUNC) $(COVSTAMP) $(COVSTATS)
+	@rm -f $(COVPROFILE) $(COVFUNC) $(COVSTAMP) $(COVSTATS) $(COVLANG)
 	@echo "go test -covermode=set -coverpkg=<the $(words $(subst $(comma), ,$(COVPKGS))) packages the binary links> $(COVER_EXTRA) ./... (log: $(COVLOG))"
-	@PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=$(PNUT_TS) go test $(COVER_ARGS) $(COVER_EXTRA) ./... > $(COVLOG) 2>&1 || { cat $(COVLOG); exit 1; }
+	@PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=$(PNUT_TS) PNUT_FUSION_LANGUAGE=$(CURDIR)/$(COVLANG) go test $(COVER_ARGS) $(COVER_EXTRA) ./... > $(COVLOG) 2>&1 || { cat $(COVLOG); exit 1; }
 	go tool cover -func=$(COVPROFILE) > $(COVFUNC)
-	@printf 'cmd: PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=%s GOFLAGS=%s go test %s %s ./...\n' '$(PNUT_TS)' '$(GOFLAGS)' '$(COVER_ARGS)' '$(COVER_EXTRA)' > $(COVSTAMP)
+	@printf 'cmd: PNUT_FUSION_REGRESS=1 PNUT_FUSION_DIFF=%s PNUT_FUSION_LANGUAGE=%s GOFLAGS=%s go test %s %s ./...\n' '$(PNUT_TS)' '$(CURDIR)/$(COVLANG)' '$(GOFLAGS)' '$(COVER_ARGS)' '$(COVER_EXTRA)' > $(COVSTAMP)
 	@tail -1 $(COVFUNC)
 
 # Exit 0: every unexecuted block is reviewed in coverage/reviewed.json. 1: a

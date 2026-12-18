@@ -24,6 +24,7 @@ import (
 	"cmp"
 	"fmt"
 	"slices"
+	"strings"
 )
 
 // Chip is the Propeller a form is of.
@@ -109,6 +110,29 @@ func (k Key) String() string {
 		s += " " + k.Form
 	}
 	return s
+}
+
+// Parse is the key that String writes as s.
+func Parse(s string) (Key, error) {
+	fields := strings.SplitN(s, " ", 4)
+	if len(fields) < 3 {
+		return Key{}, fmt.Errorf("%q is no key: it has no chip, kind and name", s)
+	}
+	k := Key{Name: fields[2]}
+	for _, c := range []Chip{P1, P2} {
+		if fields[0] == c.String() {
+			k.Chip = c
+		}
+	}
+	kind := slices.Index(kindNames[:], fields[1])
+	if k.Chip == 0 || kind < 0 || k.Name == "" {
+		return Key{}, fmt.Errorf("%q is no key: its chip, kind or name is unknown", s)
+	}
+	k.Kind = Kind(kind)
+	if len(fields) == 4 {
+		k.Form = fields[3]
+	}
+	return k, nil
 }
 
 // Compare orders keys by chip, kind, name and form.

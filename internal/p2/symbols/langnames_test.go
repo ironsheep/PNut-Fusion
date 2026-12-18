@@ -55,6 +55,13 @@ func TestLanguageNames(t *testing.T) {
 	}
 }
 
+// A name the program defines, or has not defined, is no element of the language.
+func TestNameKindOfAUsersName(t *testing.T) {
+	if kind, ok := NameKind(spin2.TypeUndefined); ok {
+		t.Errorf("an undefined name is a %v", kind)
+	}
+}
+
 // A name added to the tables is one more name that nothing covers, and a name
 // taken from them leaves one that is recorded and not on the list.
 func TestLanguageNamesFollowTheTables(t *testing.T) {

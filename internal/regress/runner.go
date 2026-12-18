@@ -43,6 +43,10 @@ type InProcess struct {
 	// Bare, when set, compiles as the command does: no line tables are
 	// recorded, and Result.Built and Result.BuiltP1 stay nil.
 	Bare bool
+	// Forms makes every compile record the names and forms of the language it
+	// emits (Forms of the two results). Such a compile is served nothing from a
+	// cache.
+	Forms bool
 }
 
 // Name identifies the runner in test output.
@@ -53,7 +57,7 @@ func (InProcess) Name() string { return "in-process pnuts" }
 func (p InProcess) Run(dir string, args []string) Result {
 	var built *compile.Result
 	var builtP1 *program.Result
-	inv := testkit.Invocation{Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays}
+	inv := testkit.Invocation{Dir: dir, Version: "regress", VerifyReplays: p.VerifyReplays, Forms: p.Forms}
 	if !p.Bare {
 		inv.Inspect = func(res *compile.Result) { built = res }
 		inv.InspectP1 = func(res *program.Result) { builtP1 = res }

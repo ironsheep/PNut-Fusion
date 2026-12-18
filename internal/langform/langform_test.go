@@ -27,6 +27,19 @@ func TestKeyString(t *testing.T) {
 	}
 }
 
+func TestParse(t *testing.T) {
+	for _, k := range []Key{add, sum, neg, {Chip: P2, Kind: Separator, Name: "("}} {
+		if got, err := Parse(k.String()); err != nil || got != k {
+			t.Errorf("Parse(%q) = %v, %v", k, got, err)
+		}
+	}
+	for _, s := range []string{"", "p1 operator", "p3 operator neg", "p1 operators neg", "p1 operator  x"} {
+		if k, err := Parse(s); err == nil {
+			t.Errorf("Parse(%q) = %v, want an error", s, k)
+		}
+	}
+}
+
 func TestExcept(t *testing.T) {
 	if got, want := Except([]Key{sum, neg, add, sum}, []Key{neg}), []Key{add, sum}; !slices.Equal(got, want) {
 		t.Errorf("got %v, want %v", got, want)

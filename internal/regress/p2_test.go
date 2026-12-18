@@ -96,6 +96,7 @@ func TestP2(t *testing.T) {
 	runner := runnerFromEnv(t)
 	declared := declarationsFor(runner)
 	t.Logf("compiler under test: %s", runner.Name())
+	record := language.begin(t, runner)
 	var cases atomic.Int64
 	var lines lineLeg
 	var trees treeLeg
@@ -117,13 +118,15 @@ func TestP2(t *testing.T) {
 				name := caseName(dir, file)
 				t.Run(name, func(t *testing.T) {
 					t.Parallel()
-					c := newCaseRun(t, runner, suite, file)
+					c := newCaseRun(t, record.recording(runner), suite, file)
 					c.run()
 					c.checkLines(&lines)
 					c.checkTree(&trees)
 					casesRun.Add(1)
 					cases.Add(1)
-					declared.settle(t, os.Stdout, suite.Name+"/"+name, c.problems)
+					casePath := suite.Name + "/" + name
+					record.addP2(casePath, c, declared)
+					declared.settle(t, os.Stdout, casePath, c.problems)
 				})
 			}
 		})
@@ -182,20 +185,25 @@ type caseRun struct {
 	base   string // basename without .spin2
 	dir    string // directory holding the file
 	stem   string // file without .spin2; outputs are stem + ext
-	result Result
+	// goldStem is stem, or where the goldens are when they are not beside the
+	// file; they are goldStem + ext + .GOLD.
+	goldStem string
+	result   Result
 	// problems are the case's differences from its golden, in the order
 	// found. Whether they fail the case is the declarations' decision.
 	problems []string
+	// compared says that an image or a listing was compared with its golden.
+	compared bool
 }
 
 func newCaseRun(t *testing.T, runner Runner, suite Suite, file string) *caseRun {
 	stem := strings.TrimSuffix(file, ".spin2")
 	return &caseRun{t: t, runner: runner, suite: suite, file: file,
-		base: filepath.Base(stem), dir: filepath.Dir(file), stem: stem}
+		base: filepath.Base(stem), dir: filepath.Dir(file), stem: stem, goldStem: stem}
 }
 
 func (c *caseRun) out(ext string) string  { return c.stem + ext }
-func (c *caseRun) gold(ext string) string { return c.stem + ext + ".GOLD" }
+func (c *caseRun) gold(ext string) string { return c.goldStem + ext + ".GOLD" }
 
 func exists(path string) bool {
 	_, err := os.Stat(path)
@@ -212,10 +220,11 @@ func (c *caseRun) fail(format string, args ...any) {
 
 func (c *caseRun) diagnostics() string { return c.diagnosticsOf(c.result) }
 
-// compareArtifact compares one output with its GOLD, choosing the listing
-// rule for .lst and the byte rule for everything else.
+// compareArtifact compares one output, the listing or an image, with its GOLD,
+// choosing the listing rule for .lst and the byte rule for everything else.
 func (c *caseRun) compareArtifact(ext string) {
 	c.t.Helper()
+	c.compared = true
 	var err error
 	if ext == ".lst" {
 		err = CompareListing(c.out(ext), c.gold(ext), listingExclusions())
@@ -395,6 +404,7 @@ func (c *caseRun) flowPreproc() {
 func TestP2Include(t *testing.T) {
 	runner := runnerFromEnv(t)
 	declared := declarationsFor(runner)
+	record := language.begin(t, runner)
 	var cases atomic.Int64
 	started := time.Now()
 	t.Cleanup(func() {
@@ -408,19 +418,22 @@ func TestP2Include(t *testing.T) {
 	}
 	for _, c := range includeCases {
 		t.Run(c.name, func(t *testing.T) {
-			declared.settle(t, os.Stdout, "INCLUDE/"+c.name, c.check(runner, dir, c.name))
+			run := newCaseRun(t, record.recording(runner), Suite{Name: "INCLUDE"}, filepath.Join(dir, c.name+".spin2"))
+			c.check(run)
+			record.addP2("INCLUDE/"+c.name, run, declared)
+			declared.settle(t, os.Stdout, "INCLUDE/"+c.name, run.problems)
 			casesRun.Add(1)
 			cases.Add(1)
 		})
 	}
 }
 
-// includeCase is one case of TestP2Include. check compiles <name>.spin2 in
-// the staged INCLUDE-tests directory and returns its differences from its
-// golden, in the order found.
+// includeCase is one case of TestP2Include. check compiles <name>.spin2, the
+// case's file in the staged INCLUDE-tests directory, and compares what the case
+// compares.
 type includeCase struct {
 	name  string
-	check func(runner Runner, dir, name string) []string
+	check func(c *caseRun)
 }
 
 var includeCases = []includeCase{
@@ -431,38 +444,25 @@ var includeCases = []includeCase{
 
 // checkIncludeLibrary requires a .bin from compiling with lib/ as an
 // include folder; the jest suite compares nothing else.
-func checkIncludeLibrary(runner Runner, dir, name string) []string {
-	file := filepath.Join(dir, name+".spin2")
-	r := runner.Run(dir, []string{"-l", "-I", filepath.Join(dir, "lib"), "--", file})
-	if !exists(filepath.Join(dir, name+".bin")) {
-		return []string{fmt.Sprintf("no .bin produced (exit %d)\n%s", r.ExitCode, r.Stderr)}
+func checkIncludeLibrary(c *caseRun) {
+	c.result = c.runner.Run(c.dir, []string{"-l", "-I", filepath.Join(c.dir, "lib"), "--", c.file})
+	if !exists(c.out(".bin")) {
+		c.fail("no .bin produced (exit %d)\n%s", c.result.ExitCode, c.result.Stderr)
 	}
-	return nil
 }
 
 // checkIncludeFlattened compiles with inc/ as an include folder and
 // compares .lst, .obj and .bin with the goldens under flattened/.
-func checkIncludeFlattened(runner Runner, dir, name string) []string {
-	file := filepath.Join(dir, name+".spin2")
-	r := runner.Run(dir, []string{"-l", "-O", "-I", filepath.Join(dir, "inc"), "--", file})
-	if r.ExitCode != 0 {
-		return []string{fmt.Sprintf("compile failed (exit %d)\n%s", r.ExitCode, r.Stderr)}
+func checkIncludeFlattened(c *caseRun) {
+	c.result = c.runner.Run(c.dir, []string{"-l", "-O", "-I", filepath.Join(c.dir, "inc"), "--", c.file})
+	if c.result.ExitCode != 0 {
+		c.fail("compile failed (exit %d)\n%s", c.result.ExitCode, c.result.Stderr)
+		return
 	}
-	var problems []string
+	c.goldStem = filepath.Join(c.dir, "flattened", c.base)
 	for _, ext := range []string{".lst", ".obj", ".bin"} {
-		out := filepath.Join(dir, name+ext)
-		gold := filepath.Join(dir, "flattened", name+ext+".GOLD")
-		var err error
-		if ext == ".lst" {
-			err = CompareListing(out, gold, listingExclusions())
-		} else {
-			err = CompareBinary(out, gold)
-		}
-		if err != nil {
-			problems = append(problems, fmt.Sprintf("%s: %v", ext, err))
-		}
+		c.compareArtifact(ext)
 	}
-	return problems
 }
 
 // TestCorpusPresent guards against a partial checkout: every suite's

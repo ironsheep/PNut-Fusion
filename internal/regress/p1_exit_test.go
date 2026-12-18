@@ -88,7 +88,7 @@ func TestP1BigDefaultCompileIsJudgedOnItsBinaryOnly(t *testing.T) {
 	}}
 	judged, _, _ := p1Legs(area, mustLoad(t, area), p1run.Focused, p1Full)
 	for _, leg := range judged {
-		if problems := leg.judge(t, runner, nil); len(problems) != 0 {
+		if problems := leg.judge(t, runner); len(problems) != 0 {
 			t.Errorf("problems %q", problems)
 		}
 	}
@@ -110,7 +110,7 @@ func TestP1BigDefaultCompileIsJudgedOnItsBinaryOnly(t *testing.T) {
 	judged, _, _ = p1Legs(area, mustLoad(t, area), p1run.Focused, p1Full)
 	var problems []string
 	for _, leg := range judged {
-		problems = append(problems, leg.judge(t, runner, nil)...)
+		problems = append(problems, leg.judge(t, runner)...)
 	}
 	requireProblem(t, problems, "big/top.M=262144.binary.GOLD (derived eeprom)")
 }

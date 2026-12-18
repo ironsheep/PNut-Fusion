@@ -126,12 +126,10 @@ func languageNames(names map[string]Builtin, operators []Operator) []langform.Ke
 	return keys
 }
 
-// appendRoles appends the key of each role of a name.
+// appendRoles appends the key of each role of a name, whose type has a kind as
+// every built-in's has.
 func appendRoles(keys []langform.Key, name string, typ spin2.ElementType, v uint32) []langform.Key {
-	kind, ok := NameKind(typ)
-	if !ok {
-		return keys
-	}
+	kind, _ := NameKind(typ)
 	key := langform.Key{Chip: langform.P2, Kind: kind, Name: name}
 	keys = append(keys, key)
 	if _, ok := InstructionFor(typ, v); ok && kind != langform.Instruction {

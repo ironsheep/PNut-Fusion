@@ -27,6 +27,9 @@ func TestLanguageNames(t *testing.T) {
 		if e.HasAsm() {
 			want, second = 2, second+1
 		}
+		if _, ok := NameKind(e); !ok {
+			t.Errorf("%s has no kind", e.Name)
+		}
 		if rows[e.Name] != want {
 			t.Errorf("%s is on the list %d times, want %d", e.Name, rows[e.Name], want)
 		}
@@ -41,6 +44,13 @@ func TestLanguageNames(t *testing.T) {
 	}
 	if !maps.Equal(got, want) {
 		t.Errorf("names by kind %v, want %v", got, want)
+	}
+}
+
+// A name the program defines is no element of the language.
+func TestNameKindOfAUsersName(t *testing.T) {
+	if kind, ok := NameKind(Entry{Name: "MAIN", Type: Undefined}); ok {
+		t.Errorf("a name of the program's is a %v", kind)
 	}
 }
 

@@ -95,7 +95,7 @@ func TestP1(t *testing.T) {
 		fmt.Print(cache.report(TargetP1.Name))
 		fmt.Print(archives.report(TargetP1.Name))
 	})
-	own := &ownLegs{lines: &lines, cache: &cache}
+	own := &ownLegs{lines: &lines, cache: &cache, language: language.begin(t, runner)}
 	var dcr dcrUnusedLegs
 	runP1Gated(t, runner, root, P1Suites, p1Full, enabledP1Gate(), own, os.Stdout)
 	runP1Unified(t, unified, root, P1Suites, enabledP1Gate(), os.Stdout, &dcr)
@@ -231,7 +231,11 @@ func runP1Gated(t *testing.T, runner Runner, root string, suites []P1Suite, mode
 					for _, leg := range legs {
 						t.Run(leg.run.ID(), func(t *testing.T) {
 							t.Parallel()
-							for _, problem := range leg.judge(t, runner, own) {
+							j := leg.judgement(t, runner, own)
+							if own != nil {
+								own.language.addP1(suite.Name+"/"+c.Name, j)
+							}
+							for _, problem := range j.problems {
 								t.Error(problem)
 							}
 						})
@@ -303,29 +307,40 @@ func isAre(n int) string {
 	return "are"
 }
 
-// judge stages the leg in a folder of t's, runs it with runner and returns
-// its differences from its goldens, each naming the case and the golden. When
+// judge is the problems of the leg's judgement against its goldens alone.
+func (l p1Leg) judge(t testing.TB, runner Runner) []string {
+	t.Helper()
+	return l.judgement(t, runner, nil).problems
+}
+
+// judgement stages the leg in a folder of t's, runs it with runner and compares
+// it with its goldens, each difference naming the case and the golden. When
 // legs is not nil, it then runs the run's line-table leg (checkLines) and its
-// object cache leg (checkCache), each counted in legs.
-func (l p1Leg) judge(t testing.TB, runner Runner, legs *ownLegs) []string {
+// object cache leg (checkCache), each counted in legs. The compile that is
+// compared is the one the language record of legs is of.
+func (l p1Leg) judgement(t testing.TB, runner Runner, legs *ownLegs) *p1Judgement {
 	t.Helper()
 	j := &p1Judgement{leg: l, runner: runner}
 	names, err := p1run.NamesOf(l.run, l.kind)
 	if err != nil {
 		j.fail("", "%v", err)
-		return j.problems
+		return j
 	}
 	args, err := p1Argv(runner, l.run)
 	if err != nil {
 		j.fail("", "%v", err)
-		return j.problems
+		return j
 	}
 	work, err := p1run.Stage(l.area, l.m, l.c, l.run, t.TempDir())
 	if err != nil {
 		j.fail("", "%v", err)
-		return j.problems
+		return j
 	}
-	j.names, j.work, j.result = names, work, runner.Run(work, args)
+	compared := runner
+	if legs != nil {
+		compared = legs.language.recording(runner)
+	}
+	j.names, j.work, j.result = names, work, compared.Run(work, args)
 	if isOwn(runner) {
 		j.result.Stderr = p1run.OwnStderr(j.result.Stderr)
 	}
@@ -338,14 +353,16 @@ func (l p1Leg) judge(t testing.TB, runner Runner, legs *ownLegs) []string {
 		j.checkLines(legs.lines)
 		j.checkCache(t, legs.cache)
 	}
-	return j.problems
+	return j
 }
 
 // ownLegs are the legs a run of PNut-Fusion's compiler has besides its
-// comparison with the goldens.
+// comparison with the goldens, and the language record its names go to, nil when
+// there is none.
 type ownLegs struct {
-	lines *lineLeg
-	cache *cacheLeg
+	lines    *lineLeg
+	cache    *cacheLeg
+	language *languageRun
 }
 
 // p1Judgement is one leg's run and its comparison with its goldens.
@@ -356,6 +373,8 @@ type p1Judgement struct {
 	work     string // the run's working folder in its staging copy
 	result   Result
 	problems []string
+	// compared says that the image the run writes was compared with a golden.
+	compared bool
 	// trees counts the object trees the unified leg held to a map.
 	trees treeCount
 }
@@ -555,6 +574,7 @@ func (j *p1Judgement) compareImage() {
 		}
 		return
 	}
+	j.compared = true
 	if n.Format == p1run.FormatEeprom {
 		j.compareEeprom(n.Image, out, n.EepromSize)
 		return

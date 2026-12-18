@@ -50,10 +50,7 @@ func LanguageNames() []langform.Key { return languageNames(builtins[:]) }
 func languageNames(names []Entry) []langform.Key {
 	var keys []langform.Key
 	for _, e := range names {
-		kind, ok := NameKind(e)
-		if !ok {
-			continue
-		}
+		kind, _ := NameKind(e) // every built-in has one
 		key := langform.Key{Chip: langform.P1, Kind: kind, Name: e.Name}
 		keys = append(keys, key)
 		if e.HasAsm() {

@@ -304,14 +304,20 @@ func stageFixtureArea(t *testing.T, dir string) string {
 	if err := os.CopyFS(area, os.DirFS(filepath.Join(p1FixtureRoot, dir))); err != nil {
 		t.Fatal(err)
 	}
+	copyLedger(t, filepath.Dir(area))
+	return area
+}
+
+// copyLedger puts the committed defect ledger in dir.
+func copyLedger(t *testing.T, dir string) {
+	t.Helper()
 	ledger, err := os.ReadFile(filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root), p1corpus.LedgerName))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(filepath.Dir(area), p1corpus.LedgerName), ledger, 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, p1corpus.LedgerName), ledger, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	return area
 }
 
 // judgeCase judges every judged run of the named case of area, a corpus of
@@ -328,7 +334,7 @@ func judgeCase(t *testing.T, area string, kind p1run.Kind, name string, mode p1M
 	var problems []string
 	for _, leg := range judged {
 		if leg.c.Name == name {
-			problems = append(problems, leg.judge(t, runner, nil)...)
+			problems = append(problems, leg.judge(t, runner)...)
 		}
 	}
 	return problems
@@ -644,13 +650,7 @@ func writeCorrectedArea(t *testing.T, edit map[string]*string) string {
 		files[name] = *content
 	}
 	area := writeArea(t, correctedManifest, files)
-	ledger, err := os.ReadFile(filepath.Join(repoRoot, filepath.FromSlash(TargetP1.Root), p1corpus.LedgerName))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(filepath.Dir(area), p1corpus.LedgerName), ledger, 0o644); err != nil {
-		t.Fatal(err)
-	}
+	copyLedger(t, filepath.Dir(area))
 	return area
 }
 
@@ -685,7 +685,7 @@ func judgeWith(t *testing.T, area, name string, runner Runner) []string {
 	var problems []string
 	for _, leg := range judged {
 		if leg.c.Name == name {
-			problems = append(problems, leg.judge(t, runner, nil)...)
+			problems = append(problems, leg.judge(t, runner)...)
 		}
 	}
 	return problems
