@@ -4,7 +4,8 @@
 # chain carries the steps out on OpenSpin and writes <top>.errlist.GOLD from
 # what it reports, in the unified form (MULTI_ERROR_REFERENCE=1 ...
 # -update-errlists); PNut-Fusion's compiler, given --max-errors on its unified
-# command line, must report that list. Syntax: package p1corpus; the rules of a
+# command line, must report that list, or for a run that carries corrects=39 the
+# <top>.errlist.EXPECT beside it. Syntax: package p1corpus; the rules of a
 # rewrite: internal/regress/multierror_rewrite.go. No case has an error on its
 # first line (ledger entry 32).
 
@@ -120,6 +121,20 @@ case forward_local_size
 	run top.spin quiet
 	step top.spin:6 replace 6 "LATE" "3"
 	step top.spin:4 replace-all NOTDEF 1
+
+# Errors in a file the top includes are reported at their place in that file,
+# and an error of the top after the #include at its own line. OpenSpin places
+# each error after an #include by the line of the text its preprocessor makes
+# (ledger entry 39, D9): the gold keeps the places it printed, the chain judges
+# each at its place in the source, and top.errlist.EXPECT holds the corrected
+# places (EXPECT-PROVENANCE.md).
+case include_file
+	file inc.spin
+	file top.spin
+	run corrects=39 top.spin quiet
+	step top.spin:7 blank 7
+	step inc.spin:3 blank 3
+	step inc.spin:4 blank 4
 
 # The lexical errors of the whole text come first, in the order of the text, and
 # the error of the CON line, which is not lexical, after them.

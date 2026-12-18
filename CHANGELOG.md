@@ -18,7 +18,7 @@ Without `--max-errors` a compile reports its first error and stops, as before, a
 
 ### For contributors
 
-- The multi-error areas, `testdata/p2/MULTI-ERROR-tests` with 25 P2 cases and `testdata/p1/MULTI-ERROR-tests` with 24 P1 cases, hold each `--max-errors` list to the errors a reference compiler reports when each is repaired in turn: `pnut-ts` for P2, OpenSpin for P1. `make regress` runs them against our binary, with and without `-u`, and `make regress-ref` and `make regress-p1-ref` run the chains on the references. The release gate has no new step. [Testing](Testing.md#the-multi-error-areas) describes them.
+- The multi-error areas, `testdata/p2/MULTI-ERROR-tests` with 25 P2 cases and `testdata/p1/MULTI-ERROR-tests` with 25 P1 cases, hold each `--max-errors` list to the errors a reference compiler reports when each is repaired in turn: `pnut-ts` for P2, OpenSpin for P1. `make regress` runs them against our binary, with and without `-u`, and `make regress-ref` and `make regress-p1-ref` run the chains on the references. The release gate has no new step. One P1 case, with errors in an `#include`d file, carries ledger entry 39: OpenSpin numbers an included file's lines, and the includer's after them, as one text under the includer's name, so the case's gold keeps OpenSpin's places and an `.errlist.EXPECT` holds each error's own. [Testing](Testing.md#the-multi-error-areas) describes them.
 - `make doc-audit` reads the case counts of the multi-error areas, and checks a count claim on a line that names them.
 - `make coverage-check` reviews the blocks the recovery paths leave unexecuted.
 - [Architecture](docs/architecture.md#the-error-list-internalerrlist) describes the collector, `internal/errlist`, and the contract every recovery site follows.

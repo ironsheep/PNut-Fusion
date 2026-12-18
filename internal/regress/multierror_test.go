@@ -100,7 +100,10 @@ func requireSomeJudged(t *testing.T, judged int, reference bool) {
 // An edited list fails: each area is copied with every case's list edited, its
 // first error moved one line on, and each case then fails against the
 // compilers this run names, as TestMultiError chooses them: the reference's
-// chain under MULTI_ERROR_REFERENCE=1, PNut-Fusion's compiler otherwise.
+// chain under MULTI_ERROR_REFERENCE=1, PNut-Fusion's compiler otherwise. A
+// case with an expected list is then given its golden back and its expected
+// list edited the same way, and fails again: the expected list's check fails,
+// and so, for PNut-Fusion's compiler, does its run.
 func TestMultiErrorEditedListFails(t *testing.T) {
 	reference := os.Getenv(multiErrorReferenceEnv) == "1"
 	judged := 0
@@ -112,34 +115,69 @@ func TestMultiErrorEditedListFails(t *testing.T) {
 		judged++
 		t.Run(suite.Target.Name, func(t *testing.T) {
 			requireMultiErrorRunner(t, suite.Target, runner, binary, reference)
+			root := filepath.Join(repoRoot, filepath.FromSlash(suite.Target.Root))
 			dir := filepath.Join(t.TempDir(), suite.Dir)
-			if err := os.CopyFS(dir, os.DirFS(filepath.Join(repoRoot, filepath.FromSlash(suite.Target.Root), suite.Dir))); err != nil {
+			if err := os.CopyFS(dir, os.DirFS(filepath.Join(root, suite.Dir))); err != nil {
 				t.Fatal(err)
+			}
+			if ledger, err := os.ReadFile(filepath.Join(root, p1corpus.LedgerName)); err == nil {
+				if err := os.WriteFile(filepath.Join(filepath.Dir(dir), p1corpus.LedgerName), ledger, 0o644); err != nil {
+					t.Fatal(err)
+				}
 			}
 			area, err := loadMultiErrorArea(suite, dir)
 			if err != nil {
 				t.Fatal(err)
 			}
 			for _, c := range area.m.Cases {
-				list, err := readErrList(area.goldPath(c))
+				gold, err := os.ReadFile(area.goldPath(c))
 				if err != nil {
 					t.Fatal(err)
 				}
-				list[0].Line++
-				if err := os.WriteFile(area.goldPath(c), formatErrList(list), 0o644); err != nil {
-					t.Fatal(err)
-				}
+				line := editFirstLine(t, area.goldPath(c))
 				problems := area.flowMultiError(runner, c, reference, false, t.TempDir)
 				if len(problems) == 0 {
-					t.Errorf("%s: the list with its first error at line %d passed", c.Name, list[0].Line)
+					t.Errorf("%s: the list with its first error at line %d passed", c.Name, line)
 					continue
 				}
 				first, _, _ := strings.Cut(problems[0], "\n")
 				t.Logf("%s, the edited list: %s", c.Name, first)
+				if !correctsD9(c.Runs[0]) {
+					continue
+				}
+				if err := os.WriteFile(area.goldPath(c), gold, 0o644); err != nil {
+					t.Fatal(err)
+				}
+				expect := expectPath(area.goldPath(c))
+				line = editFirstLine(t, expect)
+				problems = area.flowMultiError(runner, c, reference, false, t.TempDir)
+				checked := slices.ContainsFunc(problems, func(p string) bool { return strings.HasPrefix(p, filepath.Base(expect)+": ") })
+				ran := slices.ContainsFunc(problems, func(p string) bool { return strings.Contains(p, "--max-errors") })
+				if !checked || !reference && !ran {
+					t.Errorf("%s: the expected list with its first error at line %d: the check failed %v, our run failed %v: %q", c.Name, line, checked, ran, problems)
+					continue
+				}
+				first, _, _ = strings.Cut(problems[0], "\n")
+				t.Logf("%s, the edited expected list: %s", c.Name, first)
 			}
 		})
 	}
 	requireSomeJudged(t, judged, reference)
+}
+
+// editFirstLine moves the first error of the list file name one line on, and
+// returns its new line.
+func editFirstLine(t *testing.T, name string) int {
+	t.Helper()
+	list, err := readErrList(name)
+	if err != nil {
+		t.Fatal(err)
+	}
+	list[0].Line++
+	if err := os.WriteFile(name, formatErrList(list), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return list[0].Line
 }
 
 // multiErrorReferenceEnv, set to 1, makes TestMultiError run each case's
@@ -194,7 +232,7 @@ func runMultiErrorSuite(t *testing.T, suite MultiErrorSuite, runner Runner, refe
 	var cases atomic.Int64
 	start := time.Now()
 	t.Cleanup(func() {
-		what := "each list from --max-errors, with and without -u, equal to its .errlist.GOLD"
+		what := "each list from --max-errors, with and without -u, equal to its .errlist.GOLD or its .errlist.EXPECT"
 		switch {
 		case reference && *updateErrLists:
 			what = "each .errlist.GOLD written from the reference's chain"
@@ -216,7 +254,8 @@ func runMultiErrorSuite(t *testing.T, suite MultiErrorSuite, runner Runner, refe
 
 // TestMultiErrorAreasKeepTheRules applies every step of every case of the
 // multi-error areas to a staged copy, with no compiler, and reads every case's
-// list: each step keeps the rules of its rewrite, and each list is well formed.
+// list: each step keeps the rules of its rewrite, each list is well formed,
+// and each expected list is held to its golden (checkExpect).
 func TestMultiErrorAreasKeepTheRules(t *testing.T) {
 	for _, suite := range MultiErrorSuites {
 		t.Run(suite.Target.Name, func(t *testing.T) {
@@ -243,6 +282,12 @@ func TestMultiErrorAreasKeepTheRules(t *testing.T) {
 				}
 				if (c.Stop == nil || c.Stop.Class == p1corpus.StopBarrier) && len(list) != want {
 					t.Errorf("%s: %d errors in its list and %d expected", c.Name, len(list), want)
+				}
+				if correctsD9(c.Runs[0]) {
+					_, problems := area.checkExpect(c, list, t.TempDir())
+					for _, p := range problems {
+						t.Errorf("%s: %s", c.Name, p)
+					}
 				}
 			}
 		})

@@ -340,7 +340,9 @@ type multiErrorArea struct {
 
 // loadMultiErrorArea reads the area directory dir of suite and holds each
 // case to the shape the flow needs: one run, not raw, naming quiet and only
-// the chip's terms, and at least one step or a stop.
+// the chip's terms, and at least one step or a stop. A run names no ledger
+// entry, but a P1 run may carry corrects=39 alone (correctsD9), and then has
+// an .errlist.EXPECT beside its gold; no other run has one.
 func loadMultiErrorArea(suite MultiErrorSuite, dir string) (*multiErrorArea, error) {
 	m, err := p1corpus.Load(dir)
 	if err != nil {
@@ -362,10 +364,14 @@ func loadMultiErrorArea(suite MultiErrorSuite, dir string) (*multiErrorArea, err
 			fail("a multi-error run is not raw")
 		case !run.Has(p1corpus.Quiet):
 			fail("a multi-error run names quiet: both compilers print nothing but errors")
-		case run.NoGolden != 0 || run.Corrected():
+		case run.NoGolden != 0:
 			fail("a multi-error run names no ledger entry")
+		case run.Corrected() && (suite.Target != TargetP1 || !correctsD9(run)):
+			fail("a multi-error run names no ledger entry but corrects=%d, on P1, alone", d9Entry)
 		case !c.MultiError():
 			fail("a multi-error case has a step or a stop")
+		case correctsD9(run) && !fileExists(expectPath(filepath.Join(dir, filepath.FromSlash(c.Name), filepath.FromSlash(ErrListName(run))))):
+			fail("a run that carries corrects=%d is held to the %s file beside its gold, which is missing", d9Entry, p1corpus.ExpectSuffix)
 		}
 		for _, o := range run.Options {
 			if !slices.Contains(chip.terms, o.Term) {
@@ -374,6 +380,10 @@ func loadMultiErrorArea(suite MultiErrorSuite, dir string) (*multiErrorArea, err
 			}
 		}
 	}
+	errs = append(errs, m.VerifyExpected(dir, func(run p1corpus.Run) (p1corpus.GoldenNames, error) {
+		name := ErrListName(run)
+		return p1corpus.GoldenNames{All: []string{name}, Outcome: []string{name}}, nil
+	}))
 	if err := errors.Join(errs...); err != nil {
 		return nil, err
 	}
@@ -436,6 +446,11 @@ func (e *chainError) Error() string {
 // (applyRewrite), a stop whose text the reference does not report, or a last
 // source that does not compile clean (exit 0, nothing on stderr; stdout may
 // name the file written), each stops the chain with its reason.
+//
+// Each error is judged at its place in the source: for a run that corrects
+// D9, the place the D9 map gives the place OpenSpin printed (d9Placer), which
+// must be found; for any other run, the place printed. The list keeps each
+// error as the reference printed it.
 func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]listError, error) {
 	run := c.Runs[0]
 	work, err := a.stage(c, scratch)
@@ -447,27 +462,34 @@ func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]l
 		return nil, err
 	}
 	caseDir := filepath.Join(a.dir, filepath.FromSlash(c.Name))
+	place := d9Placer(run, work)
 	var list []listError
 	var done rewritten
-	next := func(line int, what string, barrier bool) (listError, error) {
+	// next returns the reference's next error as printed, and its place in
+	// the source.
+	next := func(line int, what string, barrier bool) (printed, at listError, err error) {
 		r := lessDebugBanner(run, ref.Run(work, args))
 		e, err := a.chip.refError(r, barrier)
 		if err != nil {
-			return listError{}, &chainError{a.m.Name, line, fmt.Sprintf("%s: the reference's run is not one error: %v", what, err)}
+			return listError{}, listError{}, &chainError{a.m.Name, line, fmt.Sprintf("%s: the reference's run is not one error: %v", what, err)}
 		}
-		if done.holds(e) {
-			return listError{}, &chainError{a.m.Name, line, fmt.Sprintf("%s: the reference reports %s, on what an earlier step rewrote: that rewrite is not neutral", what, e)}
+		t, err := place(e)
+		if err != nil {
+			return listError{}, listError{}, &chainError{a.m.Name, line, fmt.Sprintf("%s: the reference reports %s: %v", what, e, err)}
 		}
-		return e, nil
+		if done.holds(t) {
+			return listError{}, listError{}, &chainError{a.m.Name, line, fmt.Sprintf("%s: the reference reports %s, on what an earlier step rewrote: that rewrite is not neutral", what, sourcePlace(e, t))}
+		}
+		return e, t, nil
 	}
 	for i, s := range c.Steps {
 		what := fmt.Sprintf("step %d", i+1)
-		e, err := next(s.Line, what, false)
+		e, t, err := next(s.Line, what, false)
 		if err != nil {
 			return nil, err
 		}
-		if !e.at(s.At) {
-			return nil, &chainError{a.m.Name, s.Line, fmt.Sprintf("%s expects the reference's error at %s; it reports %s", what, s.At, e)}
+		if !t.at(s.At) {
+			return nil, &chainError{a.m.Name, s.Line, fmt.Sprintf("%s expects the reference's error at %s; it reports %s", what, s.At, sourcePlace(e, t))}
 		}
 		list = append(list, e)
 		if err := applyRewrite(work, caseDir, a.suite.Target, s, &done); err != nil {
@@ -476,12 +498,12 @@ func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]l
 	}
 	if stop := c.Stop; stop != nil {
 		barrier := stop.Class == p1corpus.StopBarrier
-		e, err := next(stop.Line, "the stop", barrier)
+		e, t, err := next(stop.Line, "the stop", barrier)
 		if err != nil {
 			return nil, err
 		}
-		if !e.at(stop.At) || e.message() != stop.Text {
-			return nil, &chainError{a.m.Name, stop.Line, fmt.Sprintf("the stop expects %q at %s; the reference reports %s", stop.Text, stop.At, e)}
+		if !t.at(stop.At) || e.message() != stop.Text {
+			return nil, &chainError{a.m.Name, stop.Line, fmt.Sprintf("the stop expects %q at %s; the reference reports %s", stop.Text, stop.At, sourcePlace(e, t))}
 		}
 		if barrier {
 			// The barrier's error is in the list, and ends it.
@@ -498,6 +520,15 @@ func (a *multiErrorArea) chain(ref Runner, c p1corpus.Case, scratch string) ([]l
 			r.ExitCode, r.Stdout, r.Stderr)}
 	}
 	return list, nil
+}
+
+// sourcePlace describes the error e as the reference printed it and, when it
+// lies elsewhere in the source, the place t it lies at.
+func sourcePlace(e, t listError) string {
+	if e == t {
+		return e.String()
+	}
+	return fmt.Sprintf("%s (at %s in the source)", e, p1corpus.Place{File: t.File, Line: t.Line})
 }
 
 // applySteps applies case c's rewrites in order to a staged copy under
@@ -528,9 +559,13 @@ func (a *multiErrorArea) goldPath(c p1corpus.Case) string {
 // out the case's chain, in a folder scratch gives it, and its list must equal
 // the golden; with update it writes the golden instead. PNut-Fusion's compiler
 // compiles the source as written twice, with --max-errors and the run's limit,
-// and again with -u added: each must report the golden list and write no image.
+// and again with -u added: each must report the case's list and write no
+// image. The list is the golden, or for a run that corrects D9 its expected
+// list, which is held to the golden first (checkExpect); that check, which
+// needs no compiler, is made against a reference too, unless it writes.
 func (a *multiErrorArea) flowMultiError(runner Runner, c p1corpus.Case, reference, update bool, scratch func() string) []string {
 	gold := a.goldPath(c)
+	run := c.Runs[0]
 	if reference {
 		list, err := a.chain(runner, c, scratch())
 		if err != nil {
@@ -546,17 +581,28 @@ func (a *multiErrorArea) flowMultiError(runner Runner, c p1corpus.Case, referenc
 		if err != nil {
 			return []string{err.Error()}
 		}
+		var problems []string
 		if d := listDifference(list, want); d != "" {
-			return []string{fmt.Sprintf("the reference's chain differs from %s: %s", filepath.Base(gold), d)}
+			problems = append(problems, fmt.Sprintf("the reference's chain differs from %s: %s", filepath.Base(gold), d))
 		}
-		return nil
+		if correctsD9(run) {
+			_, expectErrs := a.checkExpect(c, want, scratch())
+			problems = append(problems, expectErrs...)
+		}
+		return problems
 	}
 	want, err := readErrList(gold)
 	if err != nil {
 		return []string{err.Error()}
 	}
-	run := c.Runs[0]
 	var problems []string
+	if correctsD9(run) {
+		expect, expectErrs := a.checkExpect(c, want, scratch())
+		if expect == nil {
+			return expectErrs
+		}
+		want, problems = expect, expectErrs
+	}
 	for _, extra := range [][]string{nil, {"-u"}} {
 		args, err := a.chip.ownArgs(run, append([]string{"--max-errors", strconv.Itoa(run.MaxErrors)}, extra...)...)
 		if err != nil {
