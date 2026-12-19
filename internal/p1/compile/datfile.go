@@ -67,7 +67,7 @@ func DatFileNames(f *token.File, syms *symbols.Table) ([]string, *token.Error) {
 // fileName reads the name of a FILE line: a list of characters, joined by
 // commas, as a string is, each a constant whose low byte is the character.
 // After it the bytes an error blames are those of the whole name (OpenSpin
-// d1991aa Utilities.cpp:474-526).
+// d1991aa Utilities.cpp:474-526). Its characters are no string of the program's.
 func fileName(r *reader) (string, *token.Error) {
 	if _, err := r.next(); err != nil {
 		return "", err
@@ -84,6 +84,9 @@ func fileName(r *reader) (string, *token.Error) {
 			return "", r.fail(errtext.BadFilenameChar)
 		}
 		name = append(name, byte(tok.Value))
+		if r.unnamed != nil {
+			r.unnamed(r.last())
+		}
 		end := r.end
 		if len(name) > fileNameLimit {
 			return "", r.fail(errtext.FilenameTooLong)

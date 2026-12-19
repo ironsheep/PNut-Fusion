@@ -410,7 +410,7 @@ func (o *object) compileBlockAddress(i int) {
 		o.emit(spin2.BcConRfbyte)
 		o.image.put(byte(a))
 	}
-	o.image.emitted(formKey(langform.Literal, symbols.BlockAddress, symbols.BytesForm(o.image.offset()-start)))
+	o.image.emitted(formKey(langform.Literal, symbols.BlockAddress, langform.ByteCounts[o.image.offset()-start]))
 }
 
 // compileBlockBranch writes a branch to label i of the innermost block.
@@ -424,7 +424,7 @@ func (o *object) compileBranch(bc spin2.ByteCode, addr int) {
 	o.emit(bc)
 	start := o.image.offset()
 	o.emitRfvars(uint32(addr - start))
-	o.image.emitted(formKey(langform.Literal, symbols.BranchDistance, symbols.BytesForm(o.image.offset()-start)))
+	o.image.emitted(formKey(langform.Literal, symbols.BranchDistance, langform.ByteCounts[o.image.offset()-start]))
 }
 
 // emittedStatement records a form of the statement whose keyword is name, at the

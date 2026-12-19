@@ -15,19 +15,6 @@ import (
 // one of the functions below that gives it one result, and every float one is
 // integer arithmetic in package pfloat.
 
-// intOnly reports whether op is defined over integers only. Such an operator
-// turns an expression to integer mode, and is an error in a float one.
-func intOnly(op symbols.Operator) bool {
-	switch op {
-	case symbols.OpRor, symbols.OpRol, symbols.OpShr, symbols.OpShl,
-		symbols.OpNot, symbols.OpAnd, symbols.OpOr, symbols.OpXor,
-		symbols.OpSar, symbols.OpRev, symbols.OpNcd, symbols.OpDcd,
-		symbols.OpScl, symbols.OpRem:
-		return true
-	}
-	return false
-}
-
 // foldInt applies op to the integers a and b; a unary operator ignores b. The
 // only error is a division by zero.
 func foldInt(op symbols.Operator, a, b int32) (int32, errtext.Error) {

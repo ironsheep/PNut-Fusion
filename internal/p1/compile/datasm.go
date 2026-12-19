@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/isa"
@@ -47,11 +48,13 @@ func (p *datPass) directive(tok token.Token, label string) *token.Error {
 
 // optionalOperand reads the operand of FIT, RES or ORG, which must resolve,
 // and the end of the line, or returns def for a line that ends with the
-// directive. It reports whether the line gave an operand.
-func (p *datPass) optionalOperand(def int32) (v int32, given bool, err *token.Error) {
+// directive. It reports whether the line gave an operand. name is the directive's.
+func (p *datPass) optionalOperand(name string, def int32) (v int32, given bool, err *token.Error) {
 	if p.check(symbols.End) {
+		p.o.placeForm(langform.Directive, name, symbols.NoOperand)
 		return def, false, nil
 	}
+	p.o.placeForm(langform.Directive, name, symbols.WithOperand)
 	r, err := p.value(p.operand(true, true))
 	if err != nil {
 		return 0, true, err
@@ -66,7 +69,7 @@ func (p *datPass) fit(label string) *token.Error {
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
 	}
-	limit, _, err := p.optionalOperand(cogLimit)
+	limit, _, err := p.optionalOperand("FIT", cogLimit)
 	if err != nil {
 		return err
 	}
@@ -90,7 +93,7 @@ func (p *datPass) res(label string) *token.Error {
 	if err := p.align(label, true, symbols.SizeLong); err != nil {
 		return err
 	}
-	n, _, err := p.optionalOperand(1)
+	n, _, err := p.optionalOperand("RES", 1)
 	if err != nil {
 		return err
 	}
@@ -108,7 +111,7 @@ func (p *datPass) org(label string) *token.Error {
 	if err := p.align(label, false, symbols.SizeLong); err != nil {
 		return err
 	}
-	n, given, err := p.optionalOperand(0)
+	n, given, err := p.optionalOperand("ORG", 0)
 	if err != nil {
 		return err
 	}
@@ -155,13 +158,16 @@ func (p *datPass) instruction(tok token.Token, label string, cond uint8) *token.
 	}
 	w := isa.Word(code, cond)
 	var err *token.Error
+	var form string
 	switch isa.FormOf(code) {
 	case isa.HubOp:
+		form = symbols.DRegister
 		w, err = p.dest(w)
 	case isa.Call:
+		form = symbols.CallAddress
 		w, err = p.call(w)
 	case isa.Jmp:
-		w, err = p.source(w)
+		form, w, err = p.source(w)
 	case isa.DestSource:
 		if w, err = p.dest(w); err != nil {
 			return err
@@ -169,10 +175,13 @@ func (p *datPass) instruction(tok token.Token, label string, cond uint8) *token.
 		if err := p.expect(symbols.Comma, errtext.ExpectedComma); err != nil {
 			return err
 		}
-		w, err = p.source(w)
+		form, w, err = p.source(w)
 	}
 	if err != nil {
 		return err
+	}
+	if form != "" {
+		p.o.placeForm(langform.Instruction, tok.Name, form)
 	}
 	if w, err = p.effects(w); err != nil {
 		return err
@@ -193,19 +202,21 @@ func (p *datPass) dest(w uint32) (uint32, *token.Error) {
 }
 
 // source reads the source operand into w, with a "#" before it for a
-// constant.
-func (p *datPass) source(w uint32) (uint32, *token.Error) {
+// constant, and returns which of the two the instruction's form has.
+func (p *datPass) source(w uint32) (form string, _ uint32, _ *token.Error) {
+	form = symbols.SRegister
 	if p.check(symbols.Pound) {
+		form = symbols.SImmediate
 		w |= isa.Immediate
 	}
 	s, err := p.value(p.operand(p.final, true))
 	if err != nil {
-		return w, err
+		return form, w, err
 	}
 	if !operandFits(s) {
-		return w, p.failOperand(errtext.SourceTooBig)
+		return form, w, p.failOperand(errtext.SourceTooBig)
 	}
-	return isa.SetS(w, s.Value), nil
+	return form, isa.SetS(w, s.Value), nil
 }
 
 // operandFits reports whether the operand v fits its nine-bit field: 0 to
@@ -274,6 +285,7 @@ func (p *datPass) callTarget(name string, e symbols.Entry, ret bool) *token.Erro
 // into w, and the end of the line.
 func (p *datPass) effects(w uint32) (uint32, *token.Error) {
 	afterComma := false
+	writes := isa.Writes(w)
 	for {
 		tok, err := p.next()
 		switch {
@@ -285,6 +297,19 @@ func (p *datPass) effects(w uint32) (uint32, *token.Error) {
 				return w, p.fail(errtext.MemoryInstructionEffect)
 			}
 			w = isa.Apply(w, e)
+			place := symbols.EffectFirst
+			if afterComma {
+				place = symbols.EffectLater
+			}
+			p.o.placeForm(langform.Effect, tok.Name, place)
+			switch {
+			case e.SetsWrite() && writes:
+				p.o.placeForm(langform.Effect, tok.Name, symbols.EffectOnWriter)
+			case e.SetsWrite():
+				p.o.placeForm(langform.Effect, tok.Name, symbols.EffectOnReader)
+			case isa.IsMemory(w):
+				p.o.placeForm(langform.Effect, tok.Name, symbols.EffectOnHubData)
+			}
 			more, err := p.commaOrEnd()
 			if err != nil || !more {
 				return w, err

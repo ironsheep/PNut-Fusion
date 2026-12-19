@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
@@ -372,10 +373,19 @@ func (p *datPass) statement(tok token.Token) (blockEnd bool, err *token.Error) {
 		if !p.final {
 			return false, p.fail(errtext.SymbolDefined)
 		}
+		form := symbols.LabelGlobal
+		if local {
+			form = symbols.LabelLocal
+		}
+		p.o.placeForm(langform.Declaration, symbols.LabelDeclaration, form)
+		if tok.Type == symbols.DatLongRes {
+			p.o.placeForm(langform.Declaration, symbols.LabelDeclaration, symbols.LabelOfRes)
+		}
 		if tok, err = p.next(); err != nil {
 			return false, err
 		}
 		if tok.Type == symbols.End {
+			p.o.placeForm(langform.Declaration, symbols.LabelDeclaration, symbols.LabelAlone)
 			return false, nil
 		}
 	}
@@ -550,14 +560,20 @@ func (p *datPass) operand(mustResolve, integer bool) expr.Options {
 func (p *datPass) data(tok token.Token, label string) *token.Error {
 	p.size = tok.Value & 0xFF
 	size := p.size
+	record := func(form string) { p.o.placeForm(langform.Keyword, symbols.SizeNames[size], form) }
+	before := p.o.Image.Len()
 	if err := p.align(label, false, p.size); err != nil {
 		return err
+	}
+	if p.o.Image.Len() > before {
+		record(symbols.DataPadded)
 	}
 	tok, err := p.next()
 	if err != nil {
 		return err
 	}
 	if tok.Type == symbols.End {
+		record(symbols.DataNone)
 		return nil
 	}
 	for {
@@ -565,6 +581,7 @@ func (p *datPass) data(tok token.Token, label string) *token.Error {
 			if size = tok.Value & 0xFF; size < p.size {
 				return p.fail(errtext.SizeOverrideLarger)
 			}
+			record(symbols.DataOverride)
 		} else {
 			p.backup()
 		}
@@ -582,6 +599,11 @@ func (p *datPass) data(tok token.Token, label string) *token.Error {
 				return err
 			}
 			count = n.Value
+			record(symbols.DataCount)
+		}
+		record(symbols.DataValue)
+		if v.Float {
+			record(symbols.DataFloat)
 		}
 		if err := p.enter(uint32(v.Value), count, size); err != nil {
 			return err

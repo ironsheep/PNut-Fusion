@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -76,9 +77,9 @@ func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Erro
 				if err != nil {
 					return err
 				}
-				op := byte(0x0D) // a value
+				op, form := byte(0x0D), symbols.CaseValue
 				if isRange {
-					op = 0x0E
+					op, form = 0x0E, symbols.CaseRange
 				}
 				if err := p.put(op); err != nil {
 					return err
@@ -86,9 +87,11 @@ func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Erro
 				if err := p.address(b.slots[cases]); err != nil {
 					return err
 				}
+				p.o.emittedForm(langform.Keyword, "CASE", form)
 				if !p.check(symbols.Comma) {
 					break
 				}
+				p.o.emittedForm(langform.Keyword, "CASE", symbols.CaseSeveral)
 			}
 			p.o.recordNames(first, p.cur.Mark()+1) // the colon too
 			p.endLine()
@@ -118,6 +121,7 @@ func (p *methodPass) casePass(b *block, tok token.Token, column int) *token.Erro
 		p.beginLine(otherTok)
 		err = p.put(0x0C)
 		p.o.recordNames(other, other+1)
+		p.o.emittedForm(langform.Keyword, "CASE", symbols.CaseOther)
 		p.endLine()
 		if err != nil {
 			return err
@@ -204,25 +208,25 @@ func (p *methodPass) skipTokens(n int) *token.Error {
 	return nil
 }
 
-// look compiles LOOKUP, LOOKUPZ, LOOKDOWN or LOOKDOWNZ, whose value is
-// value, as a block relaxed on its own (OpenSpin d1991aa
-// CompileExpression.cpp:402-488): its base, 0 or 1, the offset of its end,
-// the value looked for, then each value or range of its list with its
-// bytecode, and the bytecode that ends the list. Slot 0 is the end.
-func (p *methodPass) look(value int32) *token.Error {
+// look compiles LOOKUP, LOOKUPZ, LOOKDOWN or LOOKDOWNZ, tok, as a block relaxed
+// on its own (OpenSpin d1991aa CompileExpression.cpp:402-488): its base, 0 or 1,
+// the offset of its end, the value looked for, then each value or range of its
+// list with its bytecode, and the bytecode that ends the list. Slot 0 is the end.
+func (p *methodPass) look(tok token.Token) *token.Error {
 	b, err := p.openBlock(blockLook, 1)
 	if err != nil {
 		return err
 	}
-	if err := p.relax(func() *token.Error { return p.lookPass(b, value&0xFF) }); err != nil {
+	if err := p.relax(func() *token.Error { return p.lookPass(b, tok) }); err != nil {
 		return err
 	}
 	p.blocks.close()
 	return nil
 }
 
-// lookPass is one pass of a LOOKUP or LOOKDOWN, whose value is value.
-func (p *methodPass) lookPass(b *block, value int32) *token.Error {
+// lookPass is one pass of a LOOKUP or LOOKDOWN, tok.
+func (p *methodPass) lookPass(b *block, tok token.Token) *token.Error {
+	value := byte(tok.Value)
 	base := byte(0x35) // 0
 	if value < 0x80 {
 		base = 0x36 // 1
@@ -247,13 +251,14 @@ func (p *methodPass) lookPass(b *block, value int32) *token.Error {
 		if err != nil {
 			return err
 		}
-		op := byte(value)
+		op, form := value, symbols.LookValue
 		if isRange {
-			op |= 2
+			op, form = op|2, symbols.LookRange
 		}
 		if err := p.put(op & 0x7F); err != nil {
 			return err
 		}
+		p.o.emittedForm(langform.Method, tok.Name, form)
 		more, err := commaOrRight(p.reader)
 		if err != nil {
 			return err

@@ -2,19 +2,21 @@ package compile
 
 import (
 	"slices"
-	"strings"
+	"strconv"
 	"testing"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
 
-// formLines are the forms c's object emitted, as their lines of text, without
-// the chip. The names it used are not among them.
-func formLines(c *compiled) []string {
+// operatorForms are the forms of the operators c's object emitted, := aside, as
+// "name form".
+func operatorForms(c *compiled) []string {
 	var lines []string
 	for _, k := range c.o.Image.Forms().Keys() {
-		if k.Form != "" {
-			lines = append(lines, strings.TrimPrefix(k.String(), "p1 "))
+		if k.Form != "" && k.Kind == langform.Operator && k.Name != ":=" {
+			lines = append(lines, k.Name+" "+k.Form)
 		}
 	}
 	return lines
@@ -24,16 +26,16 @@ func formLines(c *compiled) []string {
 // nor one whose bytes were taken back; and one that wrote no byte of its own is
 // recorded when what it folded to was used.
 func TestFormsEmitted(t *testing.T) {
-	const add = "operator add folded integer"
+	const add = "+ folded integer"
 	for _, tc := range []struct {
 		name, src string
 		want      []string
 	}{
 		{"blocks compiled in several passes", "PUB main(y) | x\n  repeat y\n    x := y - 1\n    if x\n      x := y + 2\n",
-			[]string{"operator add run time", "operator sub run time"}},
+			[]string{"+ run time", "- run time"}},
 		{"a CASE range, read out of sequence", "PUB main(y) | x\n  case y\n    1..y+2: x := y * 3\n    other: x := y / 2\n",
-			[]string{"operator add run time", "operator div run time", "operator mul run time"}},
-		{"a unary operator", "PUB main(y) | x\n  x := ||y\n", []string{"operator abs run time"}},
+			[]string{"* run time", "+ run time", "/ run time"}},
+		{"a unary operator", "PUB main(y) | x\n  x := ||y\n", []string{"|| run time"}},
 		{"CONSTANT()", "PUB main(y) | x\n  x := constant(1 + 2)\n", []string{add}},
 		{"CONSTANT() in a loop", "PUB main(y) | x\n  repeat\n    x := constant(1 + 2)\n", []string{add}},
 		{"STRING()", "PUB main(y)\n  y := string(\"a\", 1 + 2)\n", []string{add}},
@@ -50,7 +52,7 @@ func TestFormsEmitted(t *testing.T) {
 			if c.err != nil {
 				t.Fatalf("%s error: %s", c.stage, report(c.f, c.err))
 			}
-			if got := formLines(c); !slices.Equal(got, tc.want) {
+			if got := operatorForms(c); !slices.Equal(got, tc.want) {
 				t.Errorf("got %q\nwant %q", got, tc.want)
 			}
 		})
@@ -68,16 +70,55 @@ func TestFormsOfAFailedStatement(t *testing.T) {
 		if c.err != nil || failed != 1 {
 			t.Fatalf("%s: %v, %d errors reported; want one and no end of the compile", failing, c.err, failed)
 		}
-		if got, want := formLines(c), []string{"operator add run time"}; !slices.Equal(got, want) {
+		if got, want := operatorForms(c), []string{"+ run time"}; !slices.Equal(got, want) {
 			t.Errorf("%s: got %q, want %q", failing, got, want)
 		}
+	}
+}
+
+// The constants on the list are those beside which another bytecode pushes the
+// constant, powers of two and their like aside, whose bytecode pushes them
+// wherever they are.
+func TestConstantLimits(t *testing.T) {
+	mask := func(form string) bool { return slices.Contains(maskForms[:], form) }
+	var got []int32
+	for _, step := range []int32{1, -1} {
+		last, lastForm := int32(0), symbols.ConstantInCode
+		for v := step; v > -1<<17 && v < 1<<24+16; v += step {
+			if v == 1<<17 {
+				v = 1<<24 - 16 // three bytes push every constant between
+			}
+			_, form := constantCode(v)
+			if mask(form) {
+				continue
+			}
+			if form != lastForm {
+				got = append(got, last, v)
+			}
+			last, lastForm = v, form
+		}
+	}
+	var want []int32
+	for _, k := range symbols.LanguageForms() {
+		if k.Name == symbols.ConstantEdge {
+			v, err := strconv.Atoi(k.Form)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want = append(want, int32(v))
+		}
+	}
+	slices.Sort(want)
+	slices.Sort(got)
+	if !slices.Equal(got, want) {
+		t.Errorf("limits %v, on the list %v", got, want)
 	}
 }
 
 // A compile not asked for its forms has none.
 func TestFormsNotAskedFor(t *testing.T) {
 	c := mustCompileSpin(t, "PUB main | x\n  x := constant(1 + 2)\n", nil)
-	if got := formLines(c); got != nil {
-		t.Errorf("got %q, want none", got)
+	if got := c.o.Image.Forms().Keys(); got != nil {
+		t.Errorf("got %v, want none", got)
 	}
 }

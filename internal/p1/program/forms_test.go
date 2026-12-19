@@ -13,7 +13,7 @@ import (
 // formsTree is a top object with two children, one of which names the other.
 var formsTree = map[string]string{
 	"top.spin": "CON\n  A = B * 2\n  B = 4\n  F = 1.5 / 0.5\nOBJ\n  m : \"mid\"\n  l : \"leaf\"\n" +
-		"PUB main | x\n  x := main - 1\n  m.go\nDAT\n  org 0\n  mov 0, #1 + 2\n",
+		"PUB main | x\n  x := a - f\n  m.go\nDAT\n  org 0\n  mov 0, #1 + 2\n",
 	"mid.spin":  "OBJ\n  l : \"leaf\"\nPUB go | x\n  x := x ^ 2\n",
 	"leaf.spin": "PUB go | x\n  x := x & 2\nDAT\n  add 0, #1 << 2\n",
 }
@@ -25,6 +25,18 @@ func formLines(keys []langform.Key) []string {
 	for _, k := range keys {
 		if k.Form != "" {
 			lines = append(lines, strings.TrimPrefix(k.String(), "p1 "))
+		}
+	}
+	return lines
+}
+
+// operatorForms are the forms of the operators among keys, := aside, as "name
+// form".
+func operatorForms(keys []langform.Key) []string {
+	var lines []string
+	for _, k := range keys {
+		if k.Form != "" && k.Kind == langform.Operator && k.Name != ":=" {
+			lines = append(lines, k.Name+" "+k.Form)
 		}
 	}
 	return lines
@@ -42,9 +54,9 @@ func nameLines(keys []langform.Key) []string {
 }
 
 // The names of a program are those its objects use, with the ones the clock of
-// its header was made of: the top object's, not a child's, and none in a compile
-// of DAT blocks alone, which makes no header. A line the preprocessor leaves out
-// uses none.
+// its header and its stack were made of: the top object's, not a child's, and
+// none in a compile of DAT blocks alone, which makes no header. A line the
+// preprocessor leaves out uses none.
 func TestNamesOfAProgram(t *testing.T) {
 	dir := writeFiles(t, map[string]string{
 		"top.spin": "CON\n  _clkmode = xtal1 + pll16x\n  _xinfreq = 5_000_000 * rcfast\n  _stack = posx & 7\nDEV\n  precompile \"p\"\n  archive \"a\"\n" +
@@ -53,9 +65,9 @@ func TestNamesOfAProgram(t *testing.T) {
 		"freq.spin": "CON\n  _clkmode = xtal1\n  _clkfreq = 5_000_000 * rcfast\nPUB main\n",
 	})
 	whole := []string{
-		"constant PLL16X", "constant RCFAST", "constant XINPUT", "constant XTAL1", "directive FIT", "directive ORG", "directive RES", "instruction NOP",
+		"constant PLL16X", "constant POSX", "constant RCFAST", "constant XINPUT", "constant XTAL1", "directive FIT", "directive ORG", "directive RES", "instruction NOP",
 		"keyword ARCHIVE", "keyword CON", "keyword DAT", "keyword DEV", "keyword OBJ", "keyword PRECOMPILE", "keyword PUB",
-		"method REBOOT", "operator *", "operator +", "operator >>",
+		"method REBOOT", "operator &", "operator *", "operator +", "operator >>",
 	}
 	for _, tc := range []struct {
 		name, top string
@@ -91,16 +103,14 @@ func TestNamesOfAProgram(t *testing.T) {
 // object's DAT blocks.
 func TestFormsOfAProgram(t *testing.T) {
 	dir := writeFiles(t, formsTree)
-	dat := []string{"operator add folded integer"}
+	dat := []string{"+ folded integer"}
 	for _, tc := range []struct {
 		name string
 		cfg  Config
 		want []string
 	}{
 		{"whole program", Config{Forms: true}, []string{
-			"operator add folded integer", "operator and run time",
-			"operator div folded float", "operator mul folded integer", "operator shl folded integer",
-			"operator sub run time", "operator xor run time",
+			"& run time", "* folded integer", "+ folded integer", "- run time", "/ folded float", "<< folded", "^ run time",
 		}},
 		{"DAT blocks alone", Config{Forms: true, DatOnly: true}, dat},
 		{"objects loaded again", Config{Forms: true, DatOnly: true, ReloadParents: true}, dat},
@@ -111,8 +121,11 @@ func TestFormsOfAProgram(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if got := formLines(res.Forms); !slices.Equal(got, tc.want) {
+			if got := operatorForms(res.Forms); !slices.Equal(got, tc.want) {
 				t.Errorf("got %q\nwant %q", got, tc.want)
+			}
+			if tc.want == nil && res.Forms != nil {
+				t.Errorf("got %q, want none", formLines(res.Forms))
 			}
 		})
 	}
@@ -137,7 +150,7 @@ func TestFormsAreNotServedFromTheCache(t *testing.T) {
 		if out.err != nil {
 			t.Fatal(out.err)
 		}
-		if !slices.Contains(formLines(out.res.Forms), "operator and run time") {
+		if !slices.Contains(formLines(out.res.Forms), "operator & run time") {
 			t.Errorf("run %d: the child's forms are missing: %q", run, formLines(out.res.Forms))
 		}
 	}

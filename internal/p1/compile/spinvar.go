@@ -2,6 +2,7 @@ package compile
 
 import (
 	"github.com/ironsheep/PNut-Fusion/internal/dce"
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
@@ -190,10 +191,18 @@ func (p *methodPass) compileVariable(op, operator byte, v varRef) *token.Error {
 	}
 	p.record(op, v, base, isBase)
 	var c byte
+	// What the access is, for the record of forms: how the variable is reached
+	// (symbols.VariableForm), whether the bytecode holds its size, and the bytes
+	// of its offset.
+	var way string
+	var sized bool
+	var offset int
 	switch {
 	case v.kind == varSpr:
+		way = symbols.Unindexed
 		c = 0x24 | op
 	case v.kind == varReg:
+		way = symbols.WholeRegister
 		c = 0x3F
 		if v.size != symbols.SizeLong {
 			var isRange bool
@@ -205,8 +214,10 @@ func (p *methodPass) compileVariable(op, operator byte, v varRef) *token.Error {
 			if err != nil {
 				return err
 			}
+			way = symbols.RegisterBit
 			c = 0x3D
 			if isRange {
+				way = symbols.RegisterBits
 				c = 0x3E
 			}
 		}
@@ -215,16 +226,19 @@ func (p *methodPass) compileVariable(op, operator byte, v varRef) *token.Error {
 		}
 		c = 0x80 | (op&3)<<5 | byte(v.addr&0x1F)
 	case (v.kind == varVar || v.kind == varLoc) && v.size == symbols.SizeLong && v.addr < 8*4 && v.index == noIndex:
+		way = symbols.First8
 		c = 0x40
 		if v.kind == varLoc {
 			c = 0x60
 		}
 		c |= byte(v.addr) | op
 	default:
+		indexed := v.index != noIndex
 		c = 0x80 | byte(v.size)<<5 | op
-		if v.index != noIndex {
+		if indexed {
 			c |= 0x10
 		}
+		way = wayOf(v.kind == varMem, indexed)
 		if v.kind != varMem {
 			switch v.kind {
 			case varDat:
@@ -237,21 +251,60 @@ func (p *methodPass) compileVariable(op, operator byte, v varRef) *token.Error {
 			if err := p.put(c); err != nil {
 				return err
 			}
+			offset = 1
 			if v.addr > 0x7F {
+				offset = 2
 				if err := p.put(byte(v.addr>>8) | 0x80); err != nil {
 					return err
 				}
 			}
 			c = byte(v.addr)
 		}
+		sized = true
 	}
 	if err := p.put(c); err != nil {
 		return err
 	}
 	if op == opAssign {
-		return p.put(operator)
+		if err := p.put(operator); err != nil {
+			return err
+		}
+		if name, form := symbols.ChangeForm(operator); name != "" {
+			p.o.emittedForm(langform.Operator, name, form)
+		}
+	}
+	p.o.emittedForm(langform.Variable, holders[v.kind], symbols.VariableForm(way, op))
+	if sized {
+		p.o.emittedForm(langform.Variable, symbols.AccessSize, symbols.SizeNames[v.size])
+	}
+	if offset > 0 {
+		p.o.emittedForm(langform.Variable, symbols.AccessOffset, langform.ByteCounts[offset])
+	}
+	if v.override {
+		p.o.emittedForm(langform.Variable, symbols.SizeOverride, symbols.SizeNames[v.size])
 	}
 	return nil
+}
+
+// holders are the names of the kinds of variable in the list of the language's
+// forms.
+var holders = [...]string{
+	varVar: symbols.VarHolder, varDat: symbols.DatHolder, varLoc: symbols.LocalHolder,
+	varMem: symbols.MemoryHolder, varSpr: symbols.SprHolder, varReg: symbols.RegisterHolder,
+}
+
+// wayOf is how a variable with a size in its bytecode is reached: at an address,
+// in memory, or at an offset, and either with an index or without.
+func wayOf(memory, indexed bool) string {
+	switch {
+	case memory && indexed:
+		return symbols.Indexed
+	case memory:
+		return symbols.Unindexed
+	case indexed:
+		return symbols.OffsetAndIndex
+	}
+	return symbols.AtOffset
 }
 
 // record records, for dead-code removal, the access op of v, when it is to
@@ -383,7 +436,15 @@ func (p *methodPass) nextIs(typ symbols.Type) bool {
 // incDec compiles an increment or decrement of v, whose operator is
 // operator with v's size in it.
 func (p *methodPass) incDec(operator byte, v varRef) *token.Error {
-	return p.compileVariable(opAssign, operator|byte((v.size+1)&3)<<1, v)
+	if err := p.compileVariable(opAssign, operator|byte((v.size+1)&3)<<1, v); err != nil {
+		return err
+	}
+	size := symbols.SizeBits
+	if int(v.size) < len(symbols.SizeNames) {
+		size = symbols.SizeNames[v.size]
+	}
+	p.o.emittedForm(langform.Variable, symbols.IncrementSize, size)
+	return nil
 }
 
 // preIncDec compiles ++ or -- before the variable that follows.

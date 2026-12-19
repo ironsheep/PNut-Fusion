@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -68,21 +69,46 @@ func (p *methodPass) emit(bs ...byte) *token.Error {
 // CompileUtilities.cpp:643-665).
 func (p *methodPass) address(target int32) *token.Error {
 	rel := target - int32(p.o.Image.Len()) - 1
-	if -64 <= rel && rel < 64 {
-		return p.put(byte(rel & 0x7F))
+	code := []byte{byte(rel & 0x7F)}
+	if rel < -64 || rel >= 64 {
+		rel--
+		code = []byte{byte(rel>>8) | 0x80, byte(rel)}
 	}
-	rel--
-	return p.emit(byte(rel>>8)|0x80, byte(rel))
+	if err := p.emit(code...); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Literal, symbols.BranchDistance, langform.ByteCounts[len(code)])
+	return nil
 }
 
-// constant writes the bytecode that pushes v, in the shortest of OpenSpin's
+// constant writes the bytecode that pushes v.
+func (p *methodPass) constant(v int32) *token.Error {
+	code, form := constantCode(v)
+	if err := p.emit(code...); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Literal, symbols.ConstantCode, form)
+	if edge, ok := symbols.ConstantEdgeForm(v); ok {
+		p.o.emittedForm(langform.Literal, symbols.ConstantEdge, edge)
+	}
+	return nil
+}
+
+// maskForms are the forms of the constants that are masks, by the high bits of
+// the mask's number.
+var maskForms = [...]string{
+	symbols.ConstantOneBit, symbols.ConstantLowBits, symbols.ConstantNotOneBit, symbols.ConstantNotLow,
+}
+
+// constantCode returns the bytecode that pushes v, in the shortest of OpenSpin's
 // forms, tried in its order (OpenSpin d1991aa CompileUtilities.cpp:475-592):
 // -1, 0 and 1 in one byte; a mask, by its number; a value whose high three or
 // two bytes are all ones, as the complement of its low ones; and otherwise
-// its low bytes up to the highest that is not zero, big-endian.
-func (p *methodPass) constant(v int32) *token.Error {
+// its low bytes up to the highest that is not zero, big-endian. It returns the
+// name of the form too.
+func constantCode(v int32) (code []byte, form string) {
 	if -1 <= v && v <= 1 {
-		return p.put(byte(v+1) | 0x34)
+		return []byte{byte(v+1) | 0x34}, symbols.ConstantInCode
 	}
 	for i := range 128 {
 		mask := int32(2) << (i & 0x1F)
@@ -93,15 +119,15 @@ func (p *methodPass) constant(v int32) *token.Error {
 			mask = ^mask
 		}
 		if mask == v {
-			return p.emit(0x37, byte(i))
+			return []byte{0x37, byte(i)}, maskForms[i>>5]
 		}
 	}
 	u := uint32(v)
 	switch {
 	case u&0xFFFFFF00 == 0xFFFFFF00:
-		return p.emit(0x38, ^byte(u), 0xE7)
+		return []byte{0x38, ^byte(u), 0xE7}, symbols.ConstantNotByte
 	case u&0xFFFF0000 == 0xFFFF0000:
-		return p.emit(0x39, ^byte(u>>8), ^byte(u), 0xE7)
+		return []byte{0x39, ^byte(u >> 8), ^byte(u), 0xE7}, symbols.ConstantNotWord
 	}
 	size := 1
 	switch {
@@ -112,15 +138,11 @@ func (p *methodPass) constant(v int32) *token.Error {
 	case u&0x0000FF00 != 0:
 		size = 2
 	}
-	if err := p.put(0x37 + byte(size)); err != nil {
-		return err
-	}
+	code = []byte{0x37 + byte(size)}
 	for i := size - 1; i >= 0; i-- {
-		if err := p.put(byte(u >> (8 * i))); err != nil {
-			return err
-		}
+		code = append(code, byte(u>>(8*i)))
 	}
-	return nil
+	return code, langform.ByteCounts[size]
 }
 
 // block compiles the statements of a block whose lines are indented past
@@ -297,9 +319,9 @@ func (p *methodPass) statement(tok token.Token) *token.Error {
 	case symbols.Obj:
 		return p.objCall(0x01, tok)
 	case symbols.NextQuit:
-		return p.nextQuit(tok.Value)
+		return p.nextQuit(tok)
 	case symbols.AbortReturn:
-		return p.abortReturn(tok.Value)
+		return p.abortReturn(tok)
 	case symbols.Reboot:
 		// CLKSET(0x80, 0).
 		return p.emit(0x37, 0x06, 0x35, 0x20)
@@ -308,7 +330,11 @@ func (p *methodPass) statement(tok token.Token) *token.Error {
 	case symbols.CogInit:
 		return p.cogInit(tok.Value)
 	case symbols.MayReturn:
-		return p.instruction(tok.Value ^ 0x04)
+		if err := p.instruction(tok.Value ^ 0x04); err != nil {
+			return err
+		}
+		p.o.emittedForm(langform.Method, tok.Name, symbols.AsStatement)
+		return nil
 	case symbols.NoReturn:
 		return p.instruction(tok.Value)
 	case symbols.Inc:
@@ -354,7 +380,11 @@ func (p *methodPass) statement(tok token.Token) *token.Error {
 		if err := p.expression(); err != nil {
 			return err
 		}
-		return p.compileVariable(opWrite, 0, v)
+		if err := p.compileVariable(opWrite, 0, v); err != nil {
+			return err
+		}
+		p.o.emittedForm(langform.Operator, ":=", symbols.AsStatement)
+		return nil
 	case symbols.Binary:
 		if p.check(symbols.Equal) {
 			if err := p.expression(); err != nil {
@@ -372,21 +402,26 @@ func (p *methodPass) statement(tok token.Token) *token.Error {
 	return p.fail(errtext.VariableNeedsOperator)
 }
 
-// abortReturn compiles ABORT or RETURN, whose bytecode is value, with the
-// value an expression after it gives, if one does.
-func (p *methodPass) abortReturn(value int32) *token.Error {
-	tok, err := p.next()
+// abortReturn compiles ABORT or RETURN, tok, whose value is its bytecode, with
+// the value an expression after it gives, if one does.
+func (p *methodPass) abortReturn(tok token.Token) *token.Error {
+	after, err := p.next()
 	if err != nil {
 		return err
 	}
 	p.backup()
-	if tok.Type != symbols.End {
+	code, form := byte(tok.Value), symbols.NoValue
+	if after.Type != symbols.End {
 		if err := p.expression(); err != nil {
 			return err
 		}
-		value |= 0x01
+		code, form = code|0x01, symbols.WithValue
 	}
-	return p.put(byte(value))
+	if err := p.put(code); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Keyword, tok.Name, form)
+	return nil
 }
 
 // instruction compiles an instruction whose value is value: its parameters,

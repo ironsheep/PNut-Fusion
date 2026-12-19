@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -115,10 +116,15 @@ func (p *methodPass) relax(pass func() *token.Error) *token.Error {
 // maxForward, two bytes.
 func (p *methodPass) slotConstant(b *block) *token.Error {
 	v := b.slots[0]
+	code := []byte{0x38, byte(v)}
 	if v >= 0x100 {
-		return p.emit(0x39, byte(v>>8), byte(v))
+		code = []byte{0x39, byte(v >> 8), byte(v)}
 	}
-	return p.emit(0x38, byte(v))
+	if err := p.emit(code...); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Literal, symbols.BlockAddress, langform.ByteCounts[len(code)-1])
+	return nil
 }
 
 // ifBlock compiles an IF or IFNOT, tok, at column column, with its ELSEIF,
@@ -144,7 +150,8 @@ func (p *methodPass) ifBlock(tok token.Token, column int) *token.Error {
 // ifPass is one pass of an IF block.
 func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *token.Error {
 	n := 1
-	line := p.last()
+	hasElseIf, hasElse := false, false
+	name, line := tok.Name, p.last()
 	p.beginLine(tok)
 	if err := p.condition(b, n, jump); err != nil {
 		return err
@@ -169,6 +176,7 @@ func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *t
 		line = p.last()
 		switch tok.Type {
 		case symbols.ElseIf, symbols.ElseIfNot:
+			hasElseIf = true
 			p.beginLine(tok)
 			if err := p.finalJump(b, &n); err != nil {
 				return err
@@ -187,6 +195,7 @@ func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *t
 			p.endLine()
 			continue
 		case symbols.Else:
+			hasElse = true
 			p.beginLine(tok)
 			if err := p.finalJump(b, &n); err != nil {
 				return err
@@ -206,6 +215,7 @@ func (p *methodPass) ifPass(b *block, tok token.Token, column int, jump byte) *t
 	}
 	b.slots[n] = int32(p.o.Image.Len())
 	b.slots[0] = int32(p.o.Image.Len())
+	p.o.emittedForm(langform.Keyword, name, symbols.IfForm(hasElseIf, hasElse))
 	return nil
 }
 

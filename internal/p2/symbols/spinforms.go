@@ -158,14 +158,9 @@ const (
 // IndexesForm is the form of a structure path with n run-time indexes, 1 to 3.
 func IndexesForm(n int) string { return strconv.Itoa(n) + " at run time" }
 
-// Numbers and strings, as the names of the kind langform.Literal, and how a
-// constant is encoded in a method.
+// The names of the kind langform.Literal beside the numbers: characters and
+// strings, and how a constant is encoded in a method.
 const (
-	Decimal      = "decimal"
-	Hexadecimal  = "hexadecimal"
-	Binary       = "binary"
-	Quaternary   = "quaternary"
-	Float        = "float"
 	Characters   = "characters"
 	String       = "string"
 	Negative     = "negative"
@@ -175,14 +170,6 @@ const (
 
 // The forms of those.
 const (
-	Plain      = "plain"
-	Underscore = "with _"
-
-	FloatPoint         = "point"
-	FloatExponent      = "exponent"
-	FloatExponentPlus  = "exponent with +"
-	FloatExponentMinus = "exponent with -"
-
 	StringOne     = "one character"
 	StringSeveral = "several characters"
 
@@ -196,40 +183,10 @@ const (
 // text is upper case, as a token's is, and chars is how many characters are
 // between the quotes of one like %"abcd".
 func LiteralForms(text string, chars int) (name string, forms []string) {
-	plainOr := func(digits string) []string {
-		if strings.Contains(digits, "_") {
-			return []string{Underscore}
-		}
-		return []string{Plain}
-	}
-	switch {
-	case strings.HasPrefix(text, `%"`):
+	if strings.HasPrefix(text, `%"`) {
 		return Characters, []string{strconv.Itoa(chars)}
-	case strings.HasPrefix(text, "%%"):
-		return Quaternary, plainOr(text)
-	case strings.HasPrefix(text, "%"):
-		return Binary, plainOr(text)
-	case strings.HasPrefix(text, "$"):
-		return Hexadecimal, plainOr(text)
-	case !strings.ContainsAny(text, ".E"):
-		return Decimal, plainOr(text)
 	}
-	if strings.Contains(text, ".") {
-		forms = append(forms, FloatPoint)
-	}
-	switch _, exponent, ok := strings.Cut(text, "E"); {
-	case !ok:
-	case strings.HasPrefix(exponent, "+"):
-		forms = append(forms, FloatExponentPlus)
-	case strings.HasPrefix(exponent, "-"):
-		forms = append(forms, FloatExponentMinus)
-	default:
-		forms = append(forms, FloatExponent)
-	}
-	if strings.Contains(text, "_") {
-		forms = append(forms, Underscore)
-	}
-	return Float, forms
+	return langform.NumberForms(text)
 }
 
 // constantCodes are the ways a constant is pushed by the code of a method, by
@@ -476,19 +433,17 @@ func literalForms() []nameForms {
 	for _, v := range constantEdges {
 		edges = append(edges, strconv.Itoa(int(v)))
 	}
-	number := []string{Plain, Underscore}
-	return []nameForms{
-		{langform.Literal, Decimal, number},
-		{langform.Literal, Hexadecimal, number},
-		{langform.Literal, Binary, number},
-		{langform.Literal, Quaternary, number},
-		{langform.Literal, Float, []string{FloatPoint, FloatExponent, FloatExponentPlus, FloatExponentMinus, Underscore}},
+	all := []nameForms{
 		{langform.Literal, Characters, []string{"1", "2", "3", "4"}},
 		{langform.Literal, String, []string{StringOne, StringSeveral}},
 		{langform.Literal, Negative, []string{NegativeInteger, NegativeFloat, NegativeIntegerRunTime, NegativeFloatRunTime}},
 		{langform.Literal, ConstantCode, codes},
 		{langform.Literal, ConstantEdge, edges},
 	}
+	for name, forms := range langform.Numbers() {
+		all = append(all, nameForms{langform.Literal, name, forms})
+	}
+	return all
 }
 
 // spinForms are the other forms of Spin2's expressions and assignments.

@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/listing"
@@ -341,9 +342,10 @@ func (o *Object) compileMethod(r *reader, m *Method, entry *int) *token.Error {
 	}
 	start := o.Image.Len()
 	o.Image.setWord(4+4*(*entry), uint16(start))
-	// The header's names go before the body, whose first block may be compiled
-	// from its start more than once.
+	// The header's names and forms go before the body, whose first block may be
+	// compiled from its start more than once.
 	o.recordNames(m.decl, r.cur.Mark())
+	o.Image.forms.Settle(start)
 	if err := o.compileBody(r, m); err != nil {
 		return err
 	}
@@ -367,8 +369,14 @@ func (o *Object) defineLocals(r *reader, m *Method, sub int) *token.Error {
 	if _, err := r.next(); err != nil {
 		return err
 	}
+	record := func(form string) {
+		if m.Index != 0 {
+			o.Image.emitted(formKey(langform.Declaration, symbols.MethodDeclaration, form))
+		}
+	}
 	at := int32(4)
 	if r.check(symbols.Left) {
+		record(symbols.MethodParameters)
 		for param := 0; ; param++ {
 			tok, err := r.next()
 			if err != nil {
@@ -406,12 +414,14 @@ func (o *Object) defineLocals(r *reader, m *Method, sub int) *token.Error {
 		if tok.Type != symbols.LocLong {
 			o.Symbols.AddLocal(tok.Name, symbols.LocLong, 0, 0)
 		}
+		record(symbols.MethodResult)
 	}
 	pipe, err := pipeOrEnd(r)
 	if err != nil || !pipe {
 		return err
 	}
 	o.noteUse(r.last(), useNone) // the |, which is no operator here
+	record(symbols.MethodLocals)
 	for {
 		tok, err := r.next()
 		if err != nil {
@@ -430,6 +440,7 @@ func (o *Object) defineLocals(r *reader, m *Method, sub int) *token.Error {
 			if err := r.expect(symbols.RightB, errtext.ExpectedRightBracket); err != nil {
 				return err
 			}
+			record(symbols.WithCount)
 		}
 		o.Symbols.AddLocal(tok.Name, symbols.LocLong, at, 0)
 		at += size

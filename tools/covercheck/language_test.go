@@ -163,9 +163,11 @@ func TestReportFiguresAgree(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("exit %d: %s", code, errw)
 	}
-	p1, p2 := 0, 0
+	p1, p1Forms, p2 := 0, 0, 0
 	for _, k := range languageElements() {
 		switch {
+		case k.Form != "" && k.Chip == langform.P1:
+			p1Forms++
 		case k.Form != "":
 		case k.Chip == langform.P1:
 			p1++
@@ -190,8 +192,8 @@ func TestReportFiguresAgree(t *testing.T) {
 		t.Errorf("the printed summary lacks %q or its first figures:\n%s", want, out)
 	}
 	page := f.read("docs/coverage/0.5.0/language-p1.html")
-	if got := strings.Count(page, "<tr class=\"gap\">"); got != p1-2 {
-		t.Errorf("%d rows of uncovered names, want %d", got, p1-2)
+	if got, want := strings.Count(page, "<tr class=\"gap\">"), p1-2+p1Forms; got != want {
+		t.Errorf("%d rows of uncovered names and forms, want %d", got, want)
 	}
 	if !strings.Contains(page, `<tr class="single"><td><code>PI</code></td><td></td><td class="n">1</td><td>PROGRAMS/pi (expected file corrects the reference)`) {
 		t.Error("PI is not shown as resting on one case that corrects the reference")

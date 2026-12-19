@@ -763,8 +763,8 @@ func (u *unit) childFiles() [][]byte {
 }
 
 // forms are the forms of the finished object's program: its own and its
-// children's, and for the top object those of the clock the program's header
-// sets. A compile of DAT blocks alone keeps only the object's own DAT bytes, and
+// children's, and for the top object those of the clock and the stack it sets. A
+// compile of DAT blocks alone keeps only the object's own DAT bytes, and
 // the forms in them.
 func (u *unit) forms() []langform.Key {
 	own := u.o.Image.Forms()
@@ -773,7 +773,7 @@ func (u *unit) forms() []langform.Key {
 	}
 	all := own.Keys()
 	if u.depth == 0 {
-		all = langform.Union(all, u.o.ClockNames())
+		all = langform.Union(all, u.o.ClockForms())
 	}
 	for _, c := range u.children {
 		if c != nil {

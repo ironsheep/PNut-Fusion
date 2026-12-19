@@ -520,7 +520,8 @@ func (r *Resolver) constant() (constant, ok bool) {
 		return true, true
 	}
 
-	if r.operand != nil && !r.local() {
+	local := r.operand != nil && r.tok.Type == symbols.Colon
+	if local && !r.local() {
 		return true, false
 	}
 
@@ -540,6 +541,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 			return true, false
 		}
 		r.term = r.operand.Org >> 2
+		r.note(langform.Operand, symbols.OperandTerm, symbols.TermHere)
 		return true, true
 
 	case symbols.Reg:
@@ -553,6 +555,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 		}
 		r.mode = integer
 		r.term = r.tok.Value | 0x1E0
+		r.note(langform.Operand, symbols.OperandTerm, symbols.TermRegister)
 		return true, true
 
 	case symbols.Obj:
@@ -568,6 +571,11 @@ func (r *Resolver) constant() (constant, ok bool) {
 			r.undefined, r.term = true, 0
 			return true, true
 		}
+		form := symbols.IntegerFolded
+		if r.tok.Type == symbols.ConFloat {
+			form = symbols.FloatFolded
+		}
+		r.note(langform.Constant, symbols.ObjectConstant, form)
 		return r.constant()
 
 	case symbols.At:
@@ -582,6 +590,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 		if r.datSymbol() {
 			r.term = r.tok.Value
 			r.labelRead(true)
+			r.note(langform.Operator, "@", symbols.AtLabel)
 			return true, true
 		}
 		undefined, ok := r.checkUndefined()
@@ -607,6 +616,7 @@ func (r *Resolver) constant() (constant, ok bool) {
 		r.labelRead(r.operand == nil)
 		if r.operand == nil {
 			r.term = r.tok.Value
+			r.note(langform.Operand, symbols.OperandTerm, symbols.TermMethod)
 			return true, true
 		}
 		// The address in the cog, as a long's number.
@@ -620,6 +630,11 @@ func (r *Resolver) constant() (constant, ok bool) {
 			r.err = errtext.AddressOutOfRange
 			return true, false
 		}
+		form := symbols.TermLabel
+		if local {
+			form = symbols.TermLocalLabel
+		}
+		r.note(langform.Operand, symbols.OperandTerm, form)
 		return true, true
 	}
 
@@ -654,12 +669,9 @@ func (r *Resolver) datSymbol() bool {
 	return false
 }
 
-// local reads the name after a ":" in a DAT operand, and makes the element the
-// DAT symbol it is the local label of, if the table has one.
+// local reads the name after the ":" read last, in a DAT operand, and makes the
+// element the DAT symbol it is the local label of, if the table has one.
 func (r *Resolver) local() bool {
-	if r.tok.Type != symbols.Colon {
-		return true
-	}
 	start := r.at.start
 	length, ok := r.symbolName()
 	if !ok {
@@ -770,7 +782,7 @@ func (r *Resolver) checkUndefined() (undefined, ok bool) {
 // compared: an operator of integers makes the expression an integer one, or is
 // an error in a float one.
 func (r *Resolver) previewOp() bool {
-	if !intOnly(r.tok.Op) {
+	if !r.tok.Op.IntegerOnly() {
 		return true
 	}
 	if r.mode == float {
@@ -820,9 +832,7 @@ func (r *Resolver) perform() bool {
 		v   int32
 		err errtext.Error
 	)
-	form := "folded integer"
 	if r.mode == float {
-		form = "folded float"
 		var bits uint32
 		bits, err = foldFloat(op, uint32(a), uint32(b))
 		v = int32(bits)
@@ -834,8 +844,13 @@ func (r *Resolver) perform() bool {
 		return false
 	}
 	r.setSlot(r.depth-1, v)
-	if r.tellForms != nil {
-		r.forms = append(r.forms, langform.Key{Chip: langform.P1, Kind: langform.Operator, Name: op.String(), Form: form})
-	}
+	r.note(langform.Operator, symbols.Spelling(op), symbols.FoldForm(op, r.mode == float))
 	return true
+}
+
+// note adds a form to those Options.Forms, if set, is told.
+func (r *Resolver) note(kind langform.Kind, name, form string) {
+	if r.tellForms != nil {
+		r.forms = append(r.forms, langform.Key{Chip: langform.P1, Kind: kind, Name: name, Form: form})
+	}
 }

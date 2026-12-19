@@ -32,23 +32,40 @@ func (missingNames) Failed(*token.Error, int, int, []string) bool { return false
 func (missingNames) Failure(int) (end int, failed bool)           { return 0, false }
 func (missingNames) Gone(string) bool                             { return false }
 
-// The forms told of are those of the values the second pass defines: the first
-// pass, which need not resolve, tells none, nor does an expression with a name
-// that is missing.
+// A constant is told of with the forms of its value: how it was declared, and
+// what its expression, or the enumeration so far, folded. The first pass, which
+// need not resolve, has none of what is folded. A constant whose expression has a
+// name that is missing is not told of.
 func TestFormsOfConstants(t *testing.T) {
-	f := lexSrc("CON\n  a = 1 + 2\n  b = 2 * 3 + nosuch\n  c = 1.5 - 0.5\n")
+	f := lexSrc("CON\n  a = 1 + 2\n  b = 2 * 3 + nosuch\n  c = 1.5 - 0.5\n  z\n  #2 * 3, d[1 << 2], e\n  f = g\n  g = 1\n")
 	syms := symbols.NewTable()
 	for _, tc := range []struct {
 		pass Pass
 		want []string
 	}{
-		{FirstPass, nil},
-		{SecondPass, []string{"p1 operator add folded integer", "p1 operator sub folded float"}},
+		{FirstPass, []string{
+			"A p1 declaration CON integer value",
+			"C p1 declaration CON float value",
+			"Z p1 declaration CON enumerated",
+			"D p1 declaration CON enumerated from #start",
+			"E p1 declaration CON enumerated from #start", "E p1 declaration CON enumerated, after a [step]",
+			"G p1 declaration CON integer value",
+		}},
+		{SecondPass, []string{
+			"A p1 operator + folded integer", "A p1 declaration CON integer value",
+			"C p1 operator - folded float", "C p1 declaration CON float value",
+			"Z p1 declaration CON enumerated",
+			"D p1 operator * folded integer", "D p1 declaration CON enumerated from #start",
+			"E p1 operator * folded integer", "E p1 operator << folded",
+			"E p1 declaration CON enumerated from #start", "E p1 declaration CON enumerated, after a [step]",
+			"F p1 declaration CON integer value", "F p1 declaration CON value found by the second pass",
+			"G p1 declaration CON integer value",
+		}},
 	} {
 		var got []string
-		_, err := ConstantsWith(f, syms, tc.pass, ConOptions{Absent: missingNames{}, Forms: func(keys []langform.Key) {
-			for _, k := range keys {
-				got = append(got, k.String())
+		_, err := ConstantsWith(f, syms, tc.pass, ConOptions{Absent: missingNames{}, Value: func(name string, v ConValue) {
+			for _, k := range langform.Union(v.Forms) {
+				got = append(got, name+" "+k.String())
 			}
 		}})
 		if err != nil {

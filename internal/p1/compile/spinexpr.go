@@ -49,7 +49,7 @@ func (p *methodPass) operator(op symbols.Operator) *token.Error {
 	if err := p.put(byte(op) | 0xE0); err != nil {
 		return err
 	}
-	p.o.Image.emitted(langform.Key{Chip: langform.P1, Kind: langform.Operator, Name: op.String(), Form: "run time"})
+	p.o.emittedForm(langform.Operator, symbols.Spelling(op), symbols.OpRunTime)
 	return nil
 }
 
@@ -104,9 +104,11 @@ func (p *methodPass) negative(tok token.Token) (token.Token, *token.Error) {
 	switch num.Type {
 	case symbols.Con:
 		num.Value = -num.Value
+		p.o.placeForm(langform.Literal, symbols.Negative, symbols.IntegerRunTime)
 		return num, nil
 	case symbols.ConFloat:
 		num.Value |= -0x80000000
+		p.o.placeForm(langform.Literal, symbols.Negative, symbols.FloatRunTime)
 		return num, nil
 	}
 	p.backup()
@@ -154,9 +156,17 @@ func (p *methodPass) term(tok token.Token) *token.Error {
 		if err != nil {
 			return err
 		}
-		return p.constant(con.Value)
+		if err := p.constant(con.Value); err != nil {
+			return err
+		}
+		form := symbols.IntegerRunTime
+		if con.Type == symbols.ConFloat {
+			form = symbols.FloatRunTime
+		}
+		p.o.emittedForm(langform.Constant, symbols.ObjectConstant, form)
+		return nil
 	case symbols.Look:
-		return p.look(tok.Value)
+		return p.look(tok)
 	case symbols.ClkMode:
 		// BYTE[4].
 		return p.emit(0x38, 0x04, 0x80)
@@ -170,8 +180,14 @@ func (p *methodPass) term(tok token.Token) *token.Error {
 		return p.emit(0x3F, 0x89)
 	case symbols.CogNew:
 		return p.cogNew(tok.Value)
-	case symbols.AlwaysReturns, symbols.MayReturn:
+	case symbols.AlwaysReturns:
 		return p.instruction(tok.Value)
+	case symbols.MayReturn:
+		if err := p.instruction(tok.Value); err != nil {
+			return err
+		}
+		p.o.emittedForm(langform.Method, tok.Name, symbols.AsTerm)
+		return nil
 	case symbols.At:
 		at := p.cur.Mark() - 1
 		v, err := p.nextVariable()
@@ -183,7 +199,11 @@ func (p *methodPass) term(tok token.Token) *token.Error {
 		}
 		v.launch = p.o.Record.isLaunch(at) && v.kind == varDat && v.index == noIndex && !v.override && p.nextIs(symbols.Comma)
 		v.block = p.blockReach[at]
-		return p.compileVariable(opAddress, 0, v)
+		if err := p.compileVariable(opAddress, 0, v); err != nil {
+			return err
+		}
+		p.o.emittedForm(langform.Operator, "@", symbols.AtVariable)
+		return nil
 	case symbols.Inc:
 		return p.preIncDec(0xA0)
 	case symbols.Dec:
@@ -246,7 +266,11 @@ func (p *methodPass) call(anchor byte, sub token.Token) *token.Error {
 		return err
 	}
 	p.edge(Call, sub)
-	return p.emit(0x05, byte(sub.Value))
+	if err := p.emit(0x05, byte(sub.Value)); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Method, symbols.OwnMethod, symbols.CallForm(anchor))
+	return nil
 }
 
 // callParameters compiles the parameters of a call of the method of this object
@@ -320,16 +344,20 @@ func (p *methodPass) objCall(anchor byte, obj token.Token) *token.Error {
 	if err := p.parameters(int(pub.Value&0xFF00) >> 8); err != nil {
 		return err
 	}
-	op, kind := byte(0x06), CallChild
+	op, kind, name := byte(0x06), CallChild, symbols.ObjectMethod
 	if at != noIndex {
 		if err := p.outOfSequence(at, p.expression); err != nil {
 			return err
 		}
-		op, kind = 0x07, CallChildIndexed
+		op, kind, name = 0x07, CallChildIndexed, symbols.IndexedMethod
 	}
 	p.o.Edges.record(Edge{Caller: p.caller, Child: objFile(obj), Callee: pub.Name, Kind: kind})
 	p.o.Record.callEdge(kind, obj.Name, objFile(obj), pub.Name)
-	return p.emit(op, byte(obj.Value), byte(pub.Value))
+	if err := p.emit(op, byte(obj.Value), byte(pub.Value)); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Method, name, symbols.CallForm(anchor))
+	return nil
 }
 
 // objFile is the index, in the object's files, of the child object obj
@@ -401,7 +429,7 @@ func (p *methodPass) anyParameters() *token.Error {
 // parameter count and index, which names the method, the stack, and the
 // start of a cog; of PASM, COGNEW(address, parameter), as COGINIT with a cog
 // number of -1 (OpenSpin d1991aa CompileExpression.cpp:539-597). value's bit
-// 2 is clear for a statement, which drops the cog number.
+// 2 is set for a statement, which drops the cog number.
 func (p *methodPass) cogNew(value int32) *token.Error {
 	if err := p.expect(symbols.Left, errtext.ExpectedLeftParen); err != nil {
 		return err
@@ -410,6 +438,24 @@ func (p *methodPass) cogNew(value int32) *token.Error {
 	if err != nil {
 		return err
 	}
+	if err := p.startCog(value, sub); err != nil {
+		return err
+	}
+	use, starts := symbols.AsTerm, symbols.StartsCode
+	if value&0x04 != 0 {
+		use = symbols.AsStatement
+	}
+	if sub.Type == symbols.Sub {
+		starts = symbols.StartsMethod
+	}
+	p.o.emittedForm(langform.Method, "COGNEW", use)
+	p.o.emittedForm(langform.Method, "COGNEW", starts)
+	return nil
+}
+
+// startCog compiles a COGNEW whose value is value, past its "(" and its first
+// element, sub.
+func (p *methodPass) startCog(value int32, sub token.Token) *token.Error {
 	if sub.Type != symbols.Sub {
 		// The code address: an @label alone there is the entry of a cog launch.
 		p.o.Record.launchAt(p.cur.Mark() - 1)
@@ -437,6 +483,7 @@ func (p *methodPass) spinCog(sub token.Token) *token.Error {
 	if err := p.constant(sub.Value); err != nil {
 		return err
 	}
+	p.o.emittedForm(langform.Method, symbols.OwnMethod, symbols.CallStart)
 	if err := p.expect(symbols.Comma, errtext.ExpectedComma); err != nil {
 		return err
 	}
@@ -475,7 +522,11 @@ func (p *methodPass) cogInit(value int32) *token.Error {
 		// The code address: an @label alone there is the entry of a cog launch.
 		p.o.Record.launchAt(p.cur.Mark() - 1)
 		p.cur.Seek(back)
-		return p.instruction(value)
+		if err := p.instruction(value); err != nil {
+			return err
+		}
+		p.o.emittedForm(langform.Method, "COGINIT", symbols.StartsCode)
+		return nil
 	}
 	if err := p.spinCog(sub); err != nil {
 		return err
@@ -484,7 +535,11 @@ func (p *methodPass) cogInit(value int32) *token.Error {
 		return err
 	}
 	// LONG[DCURR][-4] := id, then COGINIT.
-	return p.emit(0x3F, 0x8F, 0x37, 0x61, 0xD1, 0x2C)
+	if err := p.emit(0x3F, 0x8F, 0x37, 0x61, 0xD1, 0x2C); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Method, "COGINIT", symbols.StartsMethod)
+	return nil
 }
 
 // stringTerm compiles STRING(characters), tok, as the address of the

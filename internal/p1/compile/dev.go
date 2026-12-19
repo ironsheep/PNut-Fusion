@@ -21,6 +21,7 @@ const devFileLimit = 32
 // where the line must end, is replaced by that error's text.
 func (o *Object) DevBlocks() *token.Error {
 	r := newReader(o.Text, o.Symbols)
+	r.unnamed = o.unnamed()
 	var pre, arc []string
 	for {
 		found, err := nextBlockOf(r, symbols.BlockDev)

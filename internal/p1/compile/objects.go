@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/distill"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
@@ -45,8 +46,7 @@ const (
 // Utilities.cpp:679-722).
 func (o *Object) CompileCon(pass expr.Pass) *token.Error {
 	defined, err := expr.ConstantsWith(o.Text, o.Symbols, pass, expr.ConOptions{
-		Room: o.listRoom, Absent: o.absence(),
-		Forms: o.declareForms(), Unnamed: o.unnamed(), Value: o.keepConstantNames,
+		Room: o.listRoom, Absent: o.absence(), Unnamed: o.unnamed(), Value: o.keepConstant(),
 	})
 	if err != nil {
 		return err
@@ -219,6 +219,17 @@ func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 			_ = o.Image.putLong(uint32(index))
 			o.objCount++
 		}
+	}
+	if array {
+		o.declareForm(symbols.ObjDeclaration, symbols.ObjArray)
+	} else {
+		o.declareForm(symbols.ObjDeclaration, symbols.ObjOne)
+	}
+	if !added {
+		o.declareForm(symbols.ObjDeclaration, symbols.ObjSameFile)
+	}
+	if strings.Contains(file, ".spin") {
+		o.declareForm(symbols.ObjDeclaration, symbols.ObjExtension)
 	}
 	return r.expect(symbols.End, errtext.ExpectedEnd)
 }

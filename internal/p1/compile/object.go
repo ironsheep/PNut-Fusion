@@ -1,7 +1,6 @@
 package compile
 
 import (
-	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/clock"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/expr"
@@ -159,11 +158,11 @@ type Object struct {
 	// in the order it defined them, which the object's interface lists.
 	constants [2][]expr.Constant
 	// uses are what the elements of the text name where their symbols do not
-	// say, by index, and constantNames the built-in names the values of the
-	// object's constants were made of, by the constant's name. Both are nil until
-	// there is one, and in a compile that records no forms.
-	uses          []nameUse
-	constantNames map[string][]langform.Key
+	// say, by index, and constantValues how the object's constants got their
+	// values, by the constant's name (constantKeys). Both are nil until there is
+	// one, and in a compile that records no forms.
+	uses           []nameUse
+	constantValues map[string]expr.ConValue
 	// objStart is where the object table starts in the image, and objCount
 	// the entries it has, one for each child instance.
 	objStart, objCount int

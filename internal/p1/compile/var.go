@@ -143,7 +143,8 @@ func (o *Object) varItem(r *reader, size int32) (bool, *token.Error) {
 		return false, r.fail(errtext.ExpectedUniqueVariableName)
 	}
 	count := int32(1)
-	if r.check(symbols.LeftB) {
+	array := r.check(symbols.LeftB)
+	if array {
 		n, err := r.valueOrUnknown(expr.Options{MustResolve: true, Integer: true})
 		if err != nil {
 			return false, err
@@ -178,6 +179,10 @@ func (o *Object) varItem(r *reader, size int32) (bool, *token.Error) {
 		o.Symbols.Add(tok.Name, symbols.VarByte+symbols.Type(size), at, 0)
 		o.Names.Vars = append(o.Names.Vars, VarDecl{Name: tok.Name, Size: size, Count: count, Offset: int(at)})
 		o.Record.variable(tok.Pos.Line)
+		o.declareForm(symbols.VarDeclaration, symbols.SizeNames[size])
+		if array {
+			o.declareForm(symbols.VarDeclaration, symbols.WithCount)
+		}
 	}
 	return r.commaOrEnd()
 }

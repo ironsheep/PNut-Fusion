@@ -66,13 +66,22 @@ type ConOptions struct {
 	// is reported to Absent (Absences.Failed), and the pass goes on at the next
 	// one.
 	Absent Absences
-	// Forms and Unnamed are those of Options for each expression of the pass.
-	Forms   func(keys []langform.Key)
+	// Unnamed is that of Options for each expression of the pass.
 	Unnamed func(at int)
-	// Value, when set, is told of each constant the pass finds to be the value of
-	// an expression, and the elements of the expression, from index from up to to
-	// among the tokens. It is not told of a name of an enumeration.
-	Value func(name string, from, to int)
+	// Value, when set, is told how each constant the pass finds a value for got
+	// it. The second pass tells it again of those the first found, with the forms
+	// of their expressions, which only an expression that must resolve has.
+	Value func(name string, v ConValue)
+}
+
+// ConValue is how a constant of a CON block got its value.
+type ConValue struct {
+	// From and To are the elements of its expression, from index From up to To
+	// among the tokens. Both are 0 for a name of an enumeration.
+	From, To int
+	// Forms are the forms of the language the value is made of. The slice is valid
+	// while Value is called.
+	Forms []langform.Key
 }
 
 // ConstantsWith is Constants with the options o.
@@ -110,6 +119,11 @@ type conPass struct {
 	verify      bool
 	verifyType  symbols.Type
 	verifyValue int32
+
+	// forms are the forms of the expression being read, and enumForms those of the
+	// enumeration so far, which its next name's value is made of. Both are for
+	// ConOptions.Value.
+	forms, enumForms []langform.Key
 }
 
 // blocks reads every CON block of the text.
@@ -118,6 +132,7 @@ func (c *conPass) blocks() bool {
 	var eof, ok bool
 	for !eof {
 		c.enumValid, c.enumValue, c.enumFailed = true, 0, false
+		c.enumForms = append(c.enumForms[:0], conForm(symbols.ConEnumerated))
 		blockEnded := false
 		for !eof && !blockEnded {
 			if eof, ok = r.next(); !ok {
@@ -231,6 +246,7 @@ func (c *conPass) readItem() (more, ended, ok bool) {
 		if c.enumValid {
 			c.enumValue = res.Value
 		}
+		c.enumForms = append(append(c.enumForms[:0], c.forms...), conForm(symbols.ConFromStart))
 	case symbols.Block:
 		r.cur.Backup()
 		return false, true, true
@@ -300,9 +316,11 @@ func (c *conPass) item() bool {
 			return false
 		}
 		if !res.Undefined {
-			if c.o.Value != nil {
-				c.o.Value(name, from, r.cur.Mark())
+			form := symbols.ConInteger
+			if res.Float {
+				form = symbols.ConFloatValue
 			}
+			c.tell(name, from, r.cur.Mark(), append(c.forms, conForm(form)))
 			return c.assign(name, at, res.Float, res.Value)
 		}
 		c.noValue(name, res.Gone)
@@ -317,6 +335,8 @@ func (c *conPass) item() bool {
 		} else if c.enumValid {
 			value := c.enumValue
 			c.enumValue = res.Value + value
+			c.tell(name, 0, 0, c.enumForms)
+			c.enumForms = append(append(c.enumForms, c.forms...), conForm(symbols.ConAfterStep))
 			return c.assign(name, at, false, value)
 		}
 		c.noValue(name, c.enumFailed)
@@ -325,6 +345,7 @@ func (c *conPass) item() bool {
 		if c.enumValid {
 			value := c.enumValue
 			c.enumValue = 1 + value
+			c.tell(name, 0, 0, c.enumForms)
 			return c.assign(name, at, false, value)
 		}
 		c.noValue(name, c.enumFailed)
@@ -338,7 +359,29 @@ func (c *conPass) item() bool {
 // options are the options of an expression of the pass: it must resolve on the
 // second pass, and goes on past what is not there when the pass is told of it.
 func (c *conPass) options(integer bool) Options {
-	return Options{MustResolve: c.second, Integer: integer, Absent: c.o.Absent, Forms: c.o.Forms, Unnamed: c.o.Unnamed}
+	o := Options{MustResolve: c.second, Integer: integer, Absent: c.o.Absent, Unnamed: c.o.Unnamed}
+	if c.o.Value != nil {
+		c.forms = c.forms[:0]
+		o.Forms = func(keys []langform.Key) { c.forms = append(c.forms, keys...) }
+	}
+	return o
+}
+
+// tell tells ConOptions.Value, if set, of the constant name, whose value is that
+// of the elements from index from up to to, if any, and made of forms.
+func (c *conPass) tell(name string, from, to int, forms []langform.Key) {
+	if c.o.Value == nil {
+		return
+	}
+	if c.second && !c.verify {
+		forms = append(forms[:len(forms):len(forms)], conForm(symbols.ConSecondPass))
+	}
+	c.o.Value(name, ConValue{From: from, To: to, Forms: forms})
+}
+
+// conForm is the key of a form of a constant a CON block declares.
+func conForm(form string) langform.Key {
+	return langform.Key{Chip: langform.P1, Kind: langform.Declaration, Name: symbols.ConDeclaration, Form: form}
 }
 
 // noValue tells the pass's Absences that the constant name has no value. Before

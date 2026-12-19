@@ -353,17 +353,17 @@ func TestFoldFloat(t *testing.T) {
 		}
 	}
 	for op := symbols.OpRor; op <= symbols.OpLogNot; op++ {
-		if !intOnly(op) && !seen[op] {
+		if !op.IntegerOnly() && !seen[op] {
 			t.Errorf("no case folds operator %d over floats", op)
 		}
-		if intOnly(op) && seen[op] {
+		if op.IntegerOnly() && seen[op] {
 			t.Errorf("operator %d is for integers only, and has a float case", op)
 		}
 	}
 }
 
 // The operators of integers only are those OpenSpin's check lists.
-func TestIntOnly(t *testing.T) {
+func TestIntegerOnly(t *testing.T) {
 	want := map[symbols.Operator]bool{
 		symbols.OpRor: true, symbols.OpRol: true, symbols.OpShr: true, symbols.OpShl: true,
 		symbols.OpNot: true, symbols.OpAnd: true, symbols.OpOr: true, symbols.OpXor: true,
@@ -371,8 +371,8 @@ func TestIntOnly(t *testing.T) {
 		symbols.OpScl: true, symbols.OpRem: true,
 	}
 	for op := symbols.OpRor; op <= symbols.OpLogNot; op++ {
-		if intOnly(op) != want[op] {
-			t.Errorf("intOnly(%d) = %v", op, intOnly(op))
+		if op.IntegerOnly() != want[op] {
+			t.Errorf("%v: IntegerOnly is %v", op, op.IntegerOnly())
 		}
 	}
 }

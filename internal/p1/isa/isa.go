@@ -142,6 +142,9 @@ const (
 	NR Effect = 0x08
 )
 
+// Writes reports whether the long w writes its instruction's result.
+func Writes(w uint32) bool { return w&(1<<23) != 0 }
+
 // IsMemory reports whether w is a hub memory instruction: RDBYTE, RDWORD,
 // RDLONG or their writes, which take no WR or NR.
 func IsMemory(w uint32) bool { return w>>26 <= 2 }

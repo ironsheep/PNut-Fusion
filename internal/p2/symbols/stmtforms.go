@@ -137,12 +137,6 @@ const (
 	BlockAddress   = "block-address"
 )
 
-// byteCounts are the forms of those, each at the index of the bytes it takes.
-var byteCounts = [...]string{1: "1 byte", 2: "2 bytes", 3: "3 bytes", 4: "4 bytes"}
-
-// BytesForm is the form of a value that takes n bytes, which is 1 to 4.
-func BytesForm(n int) string { return byteCounts[n] }
-
 // The forms of a DEBUG with a list: what the list holds. A command's is the
 // way its parameters are read, named for one that has it.
 const (
@@ -354,8 +348,8 @@ func statementForms() []nameForms {
 		{langform.Instruction, "DEBUG", []string{DebugRegister, DebugConstant, DebugLongConstant}},
 
 		// A longer branch is out of a method's reach.
-		{langform.Literal, BranchDistance, byteCounts[1:4]},
-		{langform.Literal, BlockAddress, []string{BytesForm(1), BytesForm(2), BytesForm(4)}},
+		{langform.Literal, BranchDistance, langform.ByteCounts[1:4]},
+		{langform.Literal, BlockAddress, []string{langform.ByteCounts[1], langform.ByteCounts[2], langform.ByteCounts[4]}},
 	}
 	for _, callee := range []string{OwnMethod, ObjectMethod, IndexedMethod, PointerMethod} {
 		all = append(all, nameForms{langform.Method, callee, calls})

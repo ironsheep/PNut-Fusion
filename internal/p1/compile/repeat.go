@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -35,11 +36,7 @@ func (p *methodPass) repeatBlock(tok token.Token, column int) *token.Error {
 		p.hasPost = false
 		pass = func() *token.Error { return p.repeatPlain(b, column) }
 	case symbols.While, symbols.Until:
-		jump := byte(0x0A) // WHILE: leave the loop if zero
-		if form.Type == symbols.Until {
-			jump = 0x0B
-		}
-		pass = func() *token.Error { return p.repeatPre(b, column, jump) }
+		pass = func() *token.Error { return p.repeatPre(b, column, form.Type) }
 	default:
 		p.backup()
 		start := p.cur.Mark()
@@ -94,7 +91,7 @@ func (p *methodPass) repeatPlain(b *block, column int) *token.Error {
 	if err != nil {
 		return err
 	}
-	jump := byte(0x04) // jump back
+	jump, form := byte(0x04), symbols.RepeatForever // jump back
 	line := p.last()
 	post := false
 	if !tok.EOF {
@@ -112,9 +109,9 @@ func (p *methodPass) repeatPlain(b *block, column int) *token.Error {
 			if err := p.expect(symbols.End, errtext.ExpectedEnd); err != nil {
 				return err
 			}
-			jump = 0x0A // UNTIL: back if zero
+			jump, form = 0x0A, symbols.RepeatThenUntil // back if zero
 			if tok.Type == symbols.While {
-				jump = 0x0B
+				jump, form = 0x0B, symbols.RepeatThenWhile
 			}
 		default:
 			p.backup()
@@ -130,14 +127,19 @@ func (p *methodPass) repeatPlain(b *block, column int) *token.Error {
 		p.o.recordNames(line, p.cur.Mark())
 		p.endLine()
 	}
+	p.o.emittedForm(langform.Keyword, "REPEAT", form)
 	b.slots[repeatQuit] = int32(p.o.Image.Len())
 	return nil
 }
 
-// repeatPre is one pass of REPEAT WHILE or REPEAT UNTIL, whose jump out of
-// the loop is jump: the condition, the jump out, the body and the jump back
-// (OpenSpin d1991aa InstructionBlockCompiler.cpp:556-589).
-func (p *methodPass) repeatPre(b *block, column int, jump byte) *token.Error {
+// repeatPre is one pass of REPEAT WHILE or REPEAT UNTIL, as typ, While or Until,
+// says: the condition, the jump out, the body and the jump back (OpenSpin
+// d1991aa InstructionBlockCompiler.cpp:556-589).
+func (p *methodPass) repeatPre(b *block, column int, typ symbols.Type) *token.Error {
+	jump, form := byte(0x0A), symbols.RepeatWhile // leave the loop if zero
+	if typ == symbols.Until {
+		jump, form = 0x0B, symbols.RepeatUntil
+	}
 	b.slots[repeatNext] = int32(p.o.Image.Len())
 	if err := p.expression(); err != nil {
 		return err
@@ -160,6 +162,7 @@ func (p *methodPass) repeatPre(b *block, column int, jump byte) *token.Error {
 	if err := p.address(b.slots[repeatNext]); err != nil {
 		return err
 	}
+	p.o.emittedForm(langform.Keyword, "REPEAT", form)
 	b.slots[repeatQuit] = int32(p.o.Image.Len())
 	return nil
 }
@@ -192,6 +195,7 @@ func (p *methodPass) repeatCount(b *block, column int) *token.Error {
 	if err := p.address(b.slots[repeatReverse]); err != nil {
 		return err
 	}
+	p.o.emittedForm(langform.Keyword, "REPEAT", symbols.RepeatCounted)
 	b.slots[repeatQuit] = int32(p.o.Image.Len())
 	return nil
 }
@@ -230,7 +234,7 @@ func (p *methodPass) repeatVariable(b *block, column int) *token.Error {
 	if err != nil {
 		return err
 	}
-	var op byte
+	op, form := byte(0x02), symbols.RepeatFrom // step the variable by one
 	switch tok.Type {
 	case symbols.Step:
 		step := p.cur.Mark()
@@ -247,13 +251,12 @@ func (p *methodPass) repeatVariable(b *block, column int) *token.Error {
 		if err := p.outOfSequence(step, p.expression); err != nil {
 			return err
 		}
-		op = 0x06 // step the variable by the step
+		op, form = 0x06, symbols.RepeatStep // by the step
 	case symbols.End:
 		if err := p.block(column); err != nil {
 			return err
 		}
 		b.slots[repeatNext] = int32(p.o.Image.Len())
-		op = 0x02 // step the variable by one
 	default:
 		return p.fail(errtext.ExpectedStepOrEnd)
 	}
@@ -275,6 +278,7 @@ func (p *methodPass) repeatVariable(b *block, column int) *token.Error {
 	if err := p.address(b.slots[repeatReverse]); err != nil {
 		return err
 	}
+	p.o.emittedForm(langform.Keyword, "REPEAT", form)
 	b.slots[repeatQuit] = int32(p.o.Image.Len())
 	return nil
 }
@@ -291,13 +295,13 @@ func (p *methodPass) withoutStrings(compile func() *token.Error) *token.Error {
 	return nil
 }
 
-// nextQuit compiles NEXT or QUIT, whose value is value: 0 for NEXT. It
+// nextQuit compiles NEXT or QUIT, tok, whose value is 0 for NEXT. It
 // jumps to the innermost REPEAT's next or quit slot, after popping what each
 // CASE between leaves on the stack (OpenSpin d1991aa
 // CompileInstruction.cpp:31-107). The QUIT of a REPEAT n jumps if not zero,
 // which pops the count, which is not zero inside the loop.
-func (p *methodPass) nextQuit(value int32) *token.Error {
-	jump := byte(0x04)
+func (p *methodPass) nextQuit(tok token.Token) *token.Error {
+	jump, form := byte(0x04), symbols.LoopOfRepeat
 	pop := int32(0)
 	var loop *block
 	for i := len(p.blocks) - 1; i >= 0 && loop == nil; i-- {
@@ -305,7 +309,7 @@ func (p *methodPass) nextQuit(value int32) *token.Error {
 		case blockRepeat:
 			loop = b
 		case blockRepeatCount:
-			loop, jump = b, 0x0B
+			loop, jump, form = b, 0x0B, symbols.LoopOfCount
 		case blockCase:
 			// A CASE leaves its end and its value: two longs.
 			pop += 8
@@ -323,15 +327,18 @@ func (p *methodPass) nextQuit(value int32) *token.Error {
 		if err := p.put(0x14); err != nil { // pop
 			return err
 		}
+		p.o.emittedForm(langform.Keyword, tok.Name, symbols.LoopFromACase)
 	}
-	if value&0xFF == 0 {
-		if err := p.put(0x04); err != nil {
-			return err
-		}
-		return p.address(loop.slots[repeatNext])
+	slot := repeatQuit
+	if tok.Value&0xFF == 0 {
+		slot, jump, form = repeatNext, 0x04, symbols.LoopOfRepeat
 	}
 	if err := p.put(jump); err != nil {
 		return err
 	}
-	return p.address(loop.slots[repeatQuit])
+	if err := p.address(loop.slots[slot]); err != nil {
+		return err
+	}
+	p.o.emittedForm(langform.Keyword, tok.Name, form)
+	return nil
 }
