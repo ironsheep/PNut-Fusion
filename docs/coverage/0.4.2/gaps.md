@@ -12,7 +12,7 @@ The tests run 95.9% of the compiler's statements. This page lists every block th
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [internal/p2/compile](#internalp2compile) | 7627 of 8211 | 92.9% | 227 | 43 | 0 | 0 |
 | [internal/jsstr](#internaljsstr) | 373 of 392 | 95.2% | 16 | 0 | 1 | 0 |
-| [internal/cli](#internalcli) | 1229 of 1276 | 96.3% | 15 | 10 | 10 | 0 |
+| [internal/cli](#internalcli) | 1231 of 1279 | 96.2% | 15 | 10 | 10 | 0 |
 | [internal/cli/cmdline](#internalclicmdline) | 316 of 337 | 93.8% | 14 | 0 | 0 | 0 |
 | [internal/preproc](#internalpreproc) | 745 of 759 | 98.2% | 12 | 0 | 0 | 0 |
 | [internal/p1/compile](#internalp1compile) | 3001 of 3095 | 97.0% | 8 | 54 | 0 | 0 |
@@ -53,7 +53,7 @@ The tests run 95.9% of the compiler's statements. This page lists every block th
 | internal/p1/objfile | 70 of 70 | 100.0% | 0 | 0 | 0 | 0 |
 | [internal/p1/objlayout](#internalp1objlayout) | 45 of 47 | 95.7% | 0 | 2 | 0 | 0 |
 | internal/p1/pfloat | 50 of 50 | 100.0% | 0 | 0 | 0 | 0 |
-| internal/p1/preproc | 367 of 367 | 100.0% | 0 | 0 | 0 | 0 |
+| internal/p1/preproc | 371 of 371 | 100.0% | 0 | 0 | 0 | 0 |
 | internal/p1/symbols | 217 of 217 | 100.0% | 0 | 0 | 0 | 0 |
 | [internal/p1/token](#internalp1token) | 476 of 477 | 99.8% | 0 | 1 | 0 | 0 |
 | [internal/p2/ext](#internalp2ext) | 27 of 28 | 96.4% | 0 | 1 | 0 | 0 |
@@ -387,11 +387,11 @@ The tests run 95.9% of the compiler's statements. This page lists every block th
 | [openspin.go:341](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/openspin.go#L341) | `verifyOpenSpin` | defensive | the cached build is the uncached one, as the cache's warm and cold identity tests hold, so the two exit alike | `v . add ( fmt . Sprintf ( "exit code differs: cached %d, uncached %d" , code , refCode ) )` |
 | [outputs.go:122](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/outputs.go#L122) | `session.interfaceDocument` | host-failure | source.LoadBinary reads again the top file the compile read, and fails only when the OS read does | `return nil , & source . ReadError { Path : path , Err : err }` |
 | [outputs.go:222](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/outputs.go#L222) | `session.removeOutputs` | host-failure | removing a stale output file fails: an OS failure | `s . report . error ( err . Error ( ) )` |
-| [p1.go:261](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L261) | `compilePruned` | defensive | newRemoval refuses a negative freed figure, which removal's alignment keep makes unreachable | `return nil , nil , prog . Messages ( ) , err` |
-| [p1.go:243](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L243) | `session.compileP1` | defensive | verifyAgainst finds a difference only when the cached build left other bytes than the uncached reference build, which the cache's identity with an uncached compile rules out | `return 1` |
-| [p1.go:229](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L229) | `session.compileP1` | host-failure | interfaceDocument fails only when the top source cannot be read again, and writeOutputs only when an output file cannot be written | `s . report . error ( err . Error ( ) ) ; return 1` |
-| [p1.go:294](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L294) | `session.p1Failure` | host-failure | a cache folder failure during the compile is the store's own mkdir or write failing after cache.Open succeeded | `s . report . error ( err . Error ( ) )` |
-| [session.go:887](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/session.go#L887) | `buildDate` | needs-test | reached only in a binary stamped with a commit time | `return built . UTC ( ) . Format ( time . DateOnly )` |
+| [p1.go:262](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L262) | `compilePruned` | defensive | newRemoval refuses a negative freed figure, which removal's alignment keep makes unreachable | `return nil , nil , prog . Messages ( ) , err` |
+| [p1.go:244](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L244) | `session.compileP1` | defensive | verifyAgainst finds a difference only when the cached build left other bytes than the uncached reference build, which the cache's identity with an uncached compile rules out | `return 1` |
+| [p1.go:230](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L230) | `session.compileP1` | host-failure | interfaceDocument fails only when the top source cannot be read again, and writeOutputs only when an output file cannot be written | `s . report . error ( err . Error ( ) ) ; return 1` |
+| [p1.go:296](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/p1.go#L296) | `session.p1Failure` | host-failure | a cache folder failure during the compile is the store's own mkdir or write failing after cache.Open succeeded | `s . report . error ( err . Error ( ) )` |
+| [session.go:893](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/session.go#L893) | `buildDate` | needs-test | reached only in a binary stamped with a commit time | `return built . UTC ( ) . Format ( time . DateOnly )` |
 | [session.go:579](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/session.go#L579) | `session.buildPruned` | defensive | newRemoval refuses a negative freed figure, which removal's alignment keep makes unreachable | `return nil , err` |
 | [session.go:536](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/session.go#L536) | `session.compile` | needs-test | the build succeeds but verification against the reference compiler fails | `return 1` |
 | [session.go:516](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/cli/session.go#L516) | `session.compile` | defensive | the removal compiles' own consistency error (prune.InternalError); no source makes the analysis and emit compiles differ | `s . report . error ( ie . Error ( ) ) ; return 1` |
@@ -615,7 +615,7 @@ The tests run 95.9% of the compiler's statements. This page lists every block th
 | [cache.go:274](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/cache.go#L274) | `target.replayLeft` | host-failure | the file set refuses a read the cache recorded, as when a file changed on the host between the compiles | `return err` |
 | [cache.go:371](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/cache.go#L371) | `target.store` | defensive | encodeReplay marshals plain structs of strings, numbers and slices, which json.Marshal cannot refuse | `return err` |
 | [cache.go:367](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/cache.go#L367) | `target.store` | defensive | the check of the heap's found list above returns for any child outside the heap range stored, so every child is stored and encodeObjects finds it | `return nil` |
-| [errors.go:153](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/errors.go#L153) | `stageError` | defensive | a stage ends with a recorded error only where a statement or line is not passed over, and each stage passes such an error over: no input reaches it | `return errlist . ErrRecorded` |
+| [errors.go:161](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/errors.go#L161) | `stageError` | defensive | a stage ends with a recorded error only where a statement or line is not passed over, and each stage passes such an error over: no input reaches it | `return errlist . ErrRecorded` |
 | [layout.go:209](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/layout.go#L209) | `datTypeName` | defensive | layout validates the compiler's own image tree; the recorded structure cannot be inconsistent when the compiler is correct | `return "" , false` |
 | [layout.go:136](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/layout.go#L136) | `reader.Declaration` | defensive | layout validates the compiler's own image tree; the recorded structure cannot be inconsistent when the compiler is correct | `return layout . Declared [ * Object ] { } , layout . Fail ( where , "OBJ %s names the file numbered  ~ac9b8f20` |
 | [layout.go:127](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/layout.go#L127) | `reader.Open` | defensive | layout validates the compiler's own image tree; the recorded structure cannot be inconsistent when the compiler is correct | `return layout . Facts { } , err` |
@@ -631,8 +631,8 @@ The tests run 95.9% of the compiler's statements. This page lists every block th
 | [prune.go:295](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/prune.go#L295) | `target.replayDropped` | defensive | the key of a dropped object's file, loaded already by the same compile, cannot fail | `return nil , err` |
 | [prune.go:291](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/prune.go#L291) | `target.replayDropped` | defensive | the emit compile drops only objects the analysis compile compiled there; a difference is a defect of the compiler | `return nil , fmt . Errorf ( "the emit compile dropped object %s, which the analysis compile did not  ~af22c1e4` |
 | [target.go:289](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/target.go#L289) | `target.load` | needs-test | -i with preprocessing off on a P1 compile; no run combines them | `t . cfg . Preprocessed ( file . Path , data )` |
-| [target.go:346](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/target.go#L346) | `target.recordComments` | defensive | a comment's line comes from the load's own text, whose origins name a document noteRead registered, and a line number is at least 1 | `continue` |
-| [target.go:617](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/target.go#L617) | `unit.Adopt` | defensive | the parent's own file loaded once already; the reload for the children's defines fails only where the first load did | `return err` |
+| [target.go:345](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/target.go#L345) | `target.recordComments` | defensive | a comment's line comes from the load's own text, whose origins name a document noteRead registered, and a line number is at least 1 | `continue` |
+| [target.go:616](https://github.com/ironsheep/PNut-Fusion/blob/v0.4.2/internal/p1/program/target.go#L616) | `unit.Adopt` | defensive | the parent's own file loaded once already; the reload for the children's defines fails only where the first load did | `return err` |
 
 ## internal/p2/clock
 

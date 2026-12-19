@@ -71,10 +71,10 @@ Go measures statements, not lines. [The code no test runs](gaps.md) is listed wi
 
 | Part | Statements covered | % | Functions reached | Functions fully covered |
 | --- | ---: | ---: | ---: | ---: |
-| P1 compiler | 6094 of 6226 | 97.9% | 725 of 725 | 641 of 725 |
+| P1 compiler | 6098 of 6230 | 97.9% | 728 of 728 | 644 of 728 |
 | P2 compiler | 9715 of 10339 | 94.0% | 1009 of 1014 | 761 of 1014 |
-| Shared code | 5490 of 5652 | 97.1% | 703 of 707 | 635 of 707 |
-| Total | 21299 of 22217 | 95.9% | 2437 of 2446 | 2037 of 2446 |
+| Shared code | 5492 of 5655 | 97.1% | 704 of 708 | 636 of 708 |
+| Total | 21305 of 22224 | 95.9% | 2441 of 2450 | 2041 of 2450 |
 
 ## What no reference compiler can judge
 

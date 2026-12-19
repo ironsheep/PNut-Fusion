@@ -698,7 +698,6 @@ func (r *run) include(c *cursor) error {
 		return nil
 	}
 	found, err := source.LocateAs(source.Include, r.env.Roots, name, r.env.Files)
-	var ambiguous *source.AmbiguousError
 	switch {
 	case errors.Is(err, source.ErrNotFound):
 		if err := r.env.Opens.Record(name); err != nil {
@@ -706,10 +705,8 @@ func (r *run) include(c *cursor) error {
 		}
 		r.cannotOpen(name)
 		return nil
-	case errors.As(err, &ambiguous):
-		return r.includeError(err)
 	case err != nil:
-		return err
+		return r.includeError(err)
 	case r.rereads(found.Path):
 		return r.includeError(&RecursiveIncludeError{Name: name})
 	}
