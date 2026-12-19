@@ -246,7 +246,7 @@ func (pr *pruning) adopt(u *unit, children []*Object) ([]*Object, error) {
 	for _, f := range u.o.ObjFiles {
 		i := slices.Index(u.names, f)
 		if i < 0 || children[i] == nil {
-			return nil, fmt.Errorf("the emit compile links object %s, which the analysis compile did not compile there", decl(f).file())
+			return nil, fmt.Errorf("the emit compile links object %s, which the analysis compile did not compile there", childFile(f))
 		}
 		linked = append(linked, children[i])
 	}
@@ -271,7 +271,7 @@ func (t *target) loadPruned(d decl) (*loaded, error) {
 		pr.pending = &pendingMark{mark: m, at: at}
 	}
 	t.reached(d)
-	l, err := t.load(d.file(), source.Object)
+	l, err := t.loadChild(d)
 	if err != nil && t.errs != nil {
 		// A child not found has no unit to take the mark.
 		pr.pending = nil

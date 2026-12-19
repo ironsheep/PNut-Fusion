@@ -89,7 +89,7 @@ func (o *Object) listRoom(n int) bool {
 func (o *Object) DeclareObjects() *token.Error {
 	o.objStart, o.objCount = o.Image.Len(), 0
 	o.ObjFiles, o.dropped, o.DroppedFiles = o.ObjFiles[:0], nil, nil
-	o.objFileAt = o.objFileAt[:0]
+	o.ObjFileAt = o.ObjFileAt[:0]
 	o.Names.Objects = nil
 	r := o.newDeclReader()
 	for {
@@ -189,7 +189,7 @@ func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 			return r.fail(errtext.TooManyObjects)
 		}
 		o.ObjFiles = append(o.ObjFiles, file)
-		o.objFileAt = append(o.objFileAt, span{r.start, r.end})
+		o.ObjFileAt = append(o.ObjFileAt, token.Span{Start: r.start, End: r.end})
 		index = len(o.ObjFiles) - 1
 	}
 	in, dropped, uerr := o.dropsChild(name, file)
@@ -201,7 +201,7 @@ func (o *Object) objLine(r *reader, name string, n int) *token.Error {
 		// file another line names stays.
 		if added {
 			o.ObjFiles = o.ObjFiles[:len(o.ObjFiles)-1]
-			o.objFileAt = o.objFileAt[:len(o.objFileAt)-1]
+			o.ObjFileAt = o.ObjFileAt[:len(o.ObjFileAt)-1]
 		}
 		o.Symbols.Add(name, symbols.Obj, int32(droppedFile|len(o.dropped))<<8, 0)
 		o.dropped = append(o.dropped, in)
@@ -312,15 +312,12 @@ func (o *Object) addConstant(e objfile.Entry, file int) {
 // slots of names, the tail of another name for any child but the first
 // (OpenSpin d1991aa PropellerCompiler.cpp:913-922, ledger entry 10).
 func (o *Object) badObject(i int) *token.Error {
-	at := o.objFileAt[i]
+	at := o.ObjFileAt[i]
 	return &token.Error{
 		Msg:   errtext.InvalidObjectFile(o.ObjFiles[i]),
-		Start: at.start, End: at.end, Pos: o.Text.Position(at.start),
+		Start: at.Start, End: at.End, Pos: o.Text.Position(at.Start),
 	}
 }
-
-// span is a run of bytes of an object's text.
-type span struct{ start, end int }
 
 // LinkChildren ends the object's own bytes at a long, unless the compile is
 // of DAT blocks alone, writes the object's first long, and appends the
@@ -339,7 +336,7 @@ func (o *Object) LinkChildren() *token.Error {
 		vars = (vars | 3) + 1
 	}
 	if vars > varLimit {
-		return o.atEnd(errtext.TooMuchVariableSpace)
+		return o.causedAt(o.firstVar(), errtext.TooMuchVariableSpace)
 	}
 	if !o.Options.DatOnly {
 		o.Image.beginOther(linetable.Fill)
@@ -358,7 +355,7 @@ func (o *Object) LinkChildren() *token.Error {
 		at[i] = o.Image.Len()
 		for _, b := range c.Program {
 			if err := o.Image.put(b); err != nil {
-				return o.atEnd(o.Image.tooBig())
+				return o.causedAt(&o.ObjFileAt[i], o.Image.tooBig())
 			}
 		}
 		if i < len(o.ChildLines) {
@@ -371,7 +368,7 @@ func (o *Object) LinkChildren() *token.Error {
 		o.Image.setWord(entry, uint16(at[file]))
 		o.Image.setWord(entry+2, uint16(vars))
 		if vars += o.children[file].VarSize; vars > varLimit {
-			return o.atEnd(errtext.TooMuchVariableSpace)
+			return o.causedAt(&o.ObjFileAt[file], errtext.TooMuchVariableSpace)
 		}
 	}
 	o.VarSize = vars
@@ -445,7 +442,7 @@ func appendConstants(in objfile.Interface, cs []expr.Constant) objfile.Interface
 
 // DetermineClock applies the clock and stack rules to the object's symbols
 // and sets Clock. An error blames the object's first CON designator
-// (clock.Where).
+// (clock.Where), and its cause is the constant to change (clock.Cause).
 func (o *Object) DetermineClock() *token.Error {
 	if slices.ContainsFunc(clock.Names, o.isGone) {
 		// A constant the rules read has no value the compile knows: the clock is
@@ -455,10 +452,27 @@ func (o *Object) DetermineClock() *token.Error {
 	res, msg := clock.Determine(o.Symbols)
 	if msg != "" {
 		start, end := clock.Where(o.Text)
-		return &token.Error{Msg: msg, Start: start, End: end, Pos: o.Text.Position(start)}
+		return &token.Error{Msg: msg, Start: start, End: end, Pos: o.Text.Position(start), Cause: clock.Cause(o.Text, o.Symbols, msg)}
 	}
 	o.Clock = res
 	return nil
+}
+
+// firstVar is the first VAR designator of the text, or nil when it has none.
+func (o *Object) firstVar() *token.Span {
+	for _, t := range o.Text.Tokens {
+		if t.Type == symbols.Block && t.Value == symbols.BlockVar {
+			return &token.Span{Start: t.Start, End: t.End}
+		}
+	}
+	return nil
+}
+
+// causedAt is atEnd's error for a mistake in the bytes cause.
+func (o *Object) causedAt(cause *token.Span, msg errtext.Error) *token.Error {
+	err := o.atEnd(msg)
+	err.Cause = cause
+	return err
 }
 
 // atEnd is the error msg at the element the stages read last, the end of the

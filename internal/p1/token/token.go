@@ -60,11 +60,23 @@ type Pos struct {
 	Line, Col int
 }
 
+// Span is a run of bytes of the text, End exclusive.
+type Span struct{ Start, End int }
+
 // Error is the lexical error that stopped the lexer, and the bytes it blames.
 type Error struct {
 	Msg        errtext.Error
 	Start, End int
 	Pos        Pos
+	// Cause is the bytes the mistake is in, where they are not the ones blamed:
+	// OpenSpin reports some errors at the place it notices them, as a comment
+	// that is never closed at the end of the text. It is nil when the bytes
+	// blamed are the mistake's own, or no bytes are.
+	Cause *Span
+	// CauseMsg is the text of the mistake at Cause, where it is another than
+	// Msg: the one that tells what is missing there, for an error met further on
+	// because something was. It is "" when Msg tells it.
+	CauseMsg errtext.Error
 	// Lexical is set for an error the lexer found, which LexAll keeps in the
 	// File's Errs. The compiler's own errors are not.
 	Lexical bool
@@ -222,6 +234,23 @@ func (f *File) LineBounds(off int) (start, end int) {
 		end++
 	}
 	return start, end
+}
+
+// BeforeLineEnd returns the bytes of the element before the end of a line whose
+// element starts at offset end, as that of a line that ends in a ' comment does
+// at the comment. ok is false when the element at end is not the end of a line,
+// or is one with no element before it on the line.
+func (f *File) BeforeLineEnd(end int) (last Span, ok bool) {
+	for i, t := range f.Tokens {
+		if t.Start < end {
+			continue
+		}
+		if t.Start > end || t.Type != symbols.End || t.EOF || i == 0 || f.Tokens[i-1].Type == symbols.End {
+			break
+		}
+		return Span{Start: f.Tokens[i-1].Start, End: f.Tokens[i-1].End}, true
+	}
+	return Span{}, false
 }
 
 // Cursor returns a cursor at the first token of f.

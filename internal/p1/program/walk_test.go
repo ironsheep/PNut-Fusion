@@ -400,7 +400,7 @@ func TestImageOf64KiBIsRefused(t *testing.T) {
 	if err == nil {
 		t.Fatalf("compiled an image of %d bytes", len(res.Image))
 	}
-	if want := "top.spin : error : " + msgRuntimeLimit(1139) + "\n"; openSpinText(err) != want {
+	if want := "top.spin : error : Object exceeds runtime memory limit by 1139 longs.\n"; openSpinText(err) != want {
 		t.Errorf("error %q, want %q", openSpinText(err), want)
 	}
 	dir = filepath.Join(corpus, "CLI-tests", "datonly_big")

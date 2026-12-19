@@ -328,6 +328,7 @@ func nextBlockOf(r *reader, kind int32) (bool, *token.Error) {
 // which ends the DAT block.
 func (p *datPass) line(tok token.Token) (blockEnd bool, err *token.Error) {
 	p.beginLine(tok)
+	p.reader.res.BeginItem()
 	blockEnd, err = p.statement(tok)
 	if err == nil {
 		p.endLine()

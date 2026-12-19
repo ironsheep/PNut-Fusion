@@ -164,6 +164,14 @@ type Resolver struct {
 	tok token.Token
 	at  span
 	err errtext.Error
+	// cause is the bytes the mistake is in, where they are not at
+	// (token.Error.Cause).
+	cause *token.Span
+	// noTerm is the first element of the item being read that stood where an
+	// expression needs a term and is none, as the end of the line is after an
+	// operator. An expression that need not resolve reads it as a term not known,
+	// and goes on.
+	noTerm *token.Span
 
 	// The expression being resolved.
 	mode        mode
@@ -252,9 +260,25 @@ func (r *Resolver) resolve(o Options) (Result, bool) {
 	return Result{Value: r.slot(r.depth - 1), Float: r.mode == float, Undefined: r.undefined, Gone: r.gone, Start: r.at.start, End: r.at.end}, true
 }
 
+// BeginItem tells the Resolver that the expressions it resolves next are those
+// of another item, a constant of a CON block or a line of a DAT block, for
+// Explain.
+func (r *Resolver) BeginItem() { r.noTerm = nil }
+
+// Explain gives err, an error found in the item being read, the cause that an
+// expression before it is missing a term, when one is: err is then what the
+// compiler made of the elements after the gap, which for an item that ends its
+// line unfinished are the next line's. It returns err.
+func (r *Resolver) Explain(err *token.Error) *token.Error {
+	if r.noTerm != nil && err.Cause == nil && err.Start >= r.noTerm.End {
+		err.Cause, err.CauseMsg = r.noTerm, errtext.ExpectedTerm
+	}
+	return err
+}
+
 // fail returns the error that has been set, blaming the bytes at.
 func (r *Resolver) fail() *token.Error {
-	return &token.Error{Msg: r.err, Start: r.at.start, End: r.at.end, Pos: r.f.Position(r.at.start)}
+	return r.Explain(&token.Error{Msg: r.err, Start: r.at.start, End: r.at.end, Pos: r.f.Position(r.at.start), Cause: r.cause})
 }
 
 // next reads the next element, with a name looked up among the symbols. It
@@ -432,6 +456,8 @@ func (r *Resolver) readTerm() {
 		r.expect(symbols.Right)
 	case r.mustResolve:
 		r.err = errtext.ExpectedTerm
+	case r.noTerm == nil && r.err == "":
+		r.noTerm = &token.Span{Start: r.at.start, End: r.at.end}
 	}
 }
 

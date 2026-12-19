@@ -33,7 +33,7 @@ Additional pages:
 PNut-Fusion compiles for both Propeller chips, and it inherits two families of messages:
 
 - **P2 messages** are pnut-ts's, word for word. PNut-Fusion's P2 output is byte-identical to pnut-ts, so these texts are kept exactly as they are, `(mNNN)` codes included.
-- **P1 messages** are OpenSpin's, word for word, but for three that state a limit OpenSpin does not enforce and say the real one instead. The P1 corpus pins all but three rare ones, and all of these texts are kept too.
+- **P1 messages** are OpenSpin's. Under `--openspin` they are OpenSpin's word for word and at OpenSpin's place, but for three that state a limit OpenSpin does not enforce and say the real one instead. On the `pnuts` command line their spelling and grammar are put right, and each is reported where the mistake is. The corrected texts are in `internal/p1/errtext/wording.go` and `internal/p1/program/errors.go`, and [P1](../../P1.md#error-messages) tells users what differs. The golden suites hold both forms.
 
 Both families come from the same lineage of Parallax messages (`Expected an expression term`, `Symbol is already defined`, `OTHER must be last case`), and they share a voice: short, sentence case, naming the thing that is wrong.
 
@@ -83,6 +83,7 @@ top.spin:4:error:Expected an expression term
 1. **Say what failed, then how to avoid it.** `<what failed>; <what to do>`. The fix is one clause in the imperative, and it is a sound technical recommendation, not a restatement of the failure.
 1. **One message per cause.** If two causes share a text, the message cannot tell the reader which one they hit.
 1. **Warnings follow the same rules.** They say what was ignored or assumed, and how to make the intent explicit.
+1. **Point at the mistake**, not at the place the compiler noticed it: the brace that was never closed and not the end of the file, the `OBJ` line that names a missing file and not the file.
 1. **Spell correctly, keep units consistent** (`KB` throughout), and never copy a typo from an older message.
 
 ## Templates
@@ -106,13 +107,14 @@ Each form takes the bracketed value and the `; <what to do>` clause from the rul
 | `Symbol is already defined` | `Symbol [count] is already defined at line 12; rename one of them` |
 | `Expected an expression term` | `Expected a value or expression after [+]; add the right-hand operand` |
 
-The left column stays as it is wherever pnut-ts or OpenSpin prints it; these rewrites show the voice for messages PNut-Fusion adds.
+The left column stays as it is wherever it is a message of pnut-ts's or OpenSpin's with no mistake in it; these rewrites show the voice for messages PNut-Fusion adds.
 
 ## Checklist
 
 - [ ] It uses one of the templates.
 - [ ] It names what the source has, in brackets, and the limit in force.
 - [ ] It ends with how to avoid the failure.
+- [ ] Its line and column are those of the mistake.
 - [ ] A message about a source line reaches stderr through `internal/diag`, so both `--diagnostics` forms carry it.
 - [ ] A test reaches it, and checks the text.
 

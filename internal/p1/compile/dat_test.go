@@ -558,8 +558,12 @@ func TestDatFileNames(t *testing.T) {
 	if err != nil {
 		t.Fatal(report(f, err))
 	}
-	if fmt.Sprint(names) != "[a.bin a.bin2 c.bin]" {
-		t.Errorf("names %q", names)
+	var got []string
+	for _, n := range names {
+		got = append(got, n.Name+" at "+string(f.Src[n.At.Start:n.At.End]))
+	}
+	if want := []string{`a.bin at "a.bin"`, `a.bin2 at "a", ".", B, "in2"`, `c.bin at "c.bin"`}; !slices.Equal(got, want) {
+		t.Errorf("names %q, want %q", got, want)
 	}
 	var src strings.Builder
 	src.WriteString("PUB main\nDAT\n")

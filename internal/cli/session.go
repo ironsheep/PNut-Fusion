@@ -33,9 +33,12 @@ import (
 
 // Texts the driver reports.
 const (
-	errMoreThanOne  = "Compiling more than one .spin2 files at a time, not supported!"
-	errNoFilename   = "Missing filename argument"
-	defaultCacheDir = ".pnut-fusion-cache"
+	// errMoreThanOne is pnut-ts's text, and errMoreThanOneP1 what a P1 command
+	// line says instead.
+	errMoreThanOne   = "Compiling more than one .spin2 files at a time, not supported!"
+	errMoreThanOneP1 = "Cannot compile more than one file at a time; give one .spin file"
+	errNoFilename    = "Missing filename argument"
+	defaultCacheDir  = ".pnut-fusion-cache"
 )
 
 // signOn is the sign-on line of a P2 build run as program.
@@ -171,7 +174,11 @@ func (s *session) run() int {
 
 	chosen, named, ok := chooseSource(o)
 	if !ok {
-		s.report.error(errMoreThanOne)
+		if s.target == cmdline.P1 {
+			s.report.error(errMoreThanOneP1)
+		} else {
+			s.report.error(errMoreThanOne)
+		}
 		return 1
 	}
 	filename := chosen

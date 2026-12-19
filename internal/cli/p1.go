@@ -303,16 +303,18 @@ func (s *session) p1Failure(err error) {
 	}
 }
 
-// p1Diagnostic is a P1 compile error as a diagnostic: at its place, in the
-// file and line it is on, which may be a file the object's text #includes,
-// or at line 1 of the object's file when it has none, with what OpenSpin
-// tells of it.
+// p1Diagnostic is a P1 compile error as a diagnostic: at the place of the
+// mistake, in the file and line it is on, which may be a file the object's
+// text #includes, or at line 1 of the object's file when it is of the object
+// as a whole, with the source line and the item it blames.
 func p1Diagnostic(e *program.Error) diag.Diagnostic {
-	d := e.Detail()
-	out := diag.Diagnostic{File: cmp.Or(d.File, e.File), Line: max(d.Line, 1), Column: d.Column, Msg: strings.TrimSpace(e.Msg)}
+	d := e.Where()
+	out := diag.Diagnostic{File: cmp.Or(d.File, e.File), Line: max(d.Line, 1), Column: d.Column, Msg: e.Message()}
 	switch {
 	case d.EndOfFile:
 		out.Context = &diag.Context{EndOfFile: true}
+	case d.EndOfLine:
+		out.Context = &diag.Context{Source: d.Source, Item: "end of line"}
 	case d.Item != "":
 		out.Context = &diag.Context{Source: d.Source, Item: d.Item}
 	}

@@ -81,7 +81,7 @@ func (r *reader) last() int { return r.cur.Mark() - 1 }
 
 // fail returns the error msg, blaming the bytes the reader holds.
 func (r *reader) fail(msg errtext.Error) *token.Error {
-	return &token.Error{Msg: msg, Start: r.start, End: r.end, Pos: r.f.Position(r.start)}
+	return r.res.Explain(&token.Error{Msg: msg, Start: r.start, End: r.end, Pos: r.f.Position(r.start)})
 }
 
 // expect reads the next element and requires it to be a typ, or returns msg,

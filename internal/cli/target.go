@@ -77,6 +77,20 @@ func spinTarget(name string) (t cmdline.Target, ok bool) {
 	return cmdline.P2, false
 }
 
+// targetOfAll returns P1 when every one of the files names is a .spin file, and
+// P2 otherwise.
+func targetOfAll(names []string) cmdline.Target {
+	for _, name := range names {
+		if t, _ := spinTarget(name); t != cmdline.P1 {
+			return cmdline.P2
+		}
+	}
+	if len(names) == 0 {
+		return cmdline.P2
+	}
+	return cmdline.P1
+}
+
 // chooseTarget decides the chip of a command line read by the unified
 // option table, before anything is printed:
 //
@@ -86,12 +100,18 @@ func spinTarget(name string) (t cmdline.Target, ok bool) {
 //     name.spin2: the one that exists decides, and when both exist the
 //     command line is refused, naming both and the words that choose;
 //  4. else, when no file decides (none named, or another extension), P2.
+//
+// A command line with several source files, which is refused, is P1 when all of
+// them are .spin files.
 func (s *session) chooseTarget(words targetWords) (cmdline.Target, *cmdline.UsageError) {
 	if words.forced {
 		return words.target, nil
 	}
 	name, named, ok := chooseSource(&s.opts)
-	if !ok || !named || name == "" {
+	if !ok {
+		return targetOfAll(s.opts.Operands), nil
+	}
+	if !named || name == "" {
 		return cmdline.P2, nil
 	}
 	if t, ok := spinTarget(name); ok {

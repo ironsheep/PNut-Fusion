@@ -24,9 +24,8 @@ const (
 func TestP1MaxErrorsReportsLexicalErrorsFirst(t *testing.T) {
 	files := testkit.Files{"top.spin": p1LexicalCON}
 	want := p1RewriteChain(t, files, []rewrite{replaced("%%5", "5"), replaced("%%7", "7"), replaced("5 /", "5")}, "-q")
-	// OpenSpin reports the CON line's error at the line after it.
-	if n := strings.Count(want, "error"); n != 3 || !strings.Contains(want, ":7:error") || strings.Index(want, ":3:error") < strings.Index(want, ":9:error") {
-		t.Fatalf("the chain is not lexical lines 7 and 9, then the CON error at line 3:\n%s", want)
+	if n := strings.Count(want, "error"); n != 3 || !strings.Contains(want, ":7:error") || strings.Index(want, ":2:error") < strings.Index(want, ":9:error") {
+		t.Fatalf("the chain is not lexical lines 7 and 9, then the CON error at line 2:\n%s", want)
 	}
 	p1WantList(t, files, want, "-q")
 	p1WantList(t, files, want, "-q", "-u")

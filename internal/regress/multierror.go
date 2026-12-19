@@ -562,7 +562,8 @@ func (a *multiErrorArea) goldPath(c p1corpus.Case) string {
 // and again with -u added: each must report the case's list and write no
 // image. The list is the golden, or for a run that corrects D9 its expected
 // list, which is held to the golden first (checkExpect); that check, which
-// needs no compiler, is made against a reference too, unless it writes.
+// needs no compiler, is made against a reference too, unless it writes. For P1
+// each error of the list is the one ownP1Error makes of it.
 func (a *multiErrorArea) flowMultiError(runner Runner, c p1corpus.Case, reference, update bool, scratch func() string) []string {
 	gold := a.goldPath(c)
 	run := c.Runs[0]
@@ -602,6 +603,11 @@ func (a *multiErrorArea) flowMultiError(runner Runner, c p1corpus.Case, referenc
 			return expectErrs
 		}
 		want, problems = expect, expectErrs
+	}
+	if a.suite.Target == TargetP1 {
+		for i, e := range want {
+			want[i], _ = ownP1Error(a.dir, c.Name, e)
+		}
 	}
 	for _, extra := range [][]string{nil, {"-u"}} {
 		args, err := a.chip.ownArgs(run, append([]string{"--max-errors", strconv.Itoa(run.MaxErrors)}, extra...)...)

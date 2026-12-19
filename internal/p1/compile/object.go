@@ -126,6 +126,9 @@ type Object struct {
 	// number names is the child at that index. A dropped child is not among
 	// them.
 	ObjFiles []string
+	// ObjFileAt is where each of ObjFiles is first named: the bytes of the
+	// quoted name on its OBJ line, which an error about the file blames.
+	ObjFileAt []token.Span
 	// DroppedFiles are the files the object's OBJ lines name that the used set
 	// took as interfaces only, as written, one for each such line, in the order
 	// of the lines: the same file named by two lines is in it twice.
@@ -169,9 +172,6 @@ type Object struct {
 	// dropped are the interfaces of the children the object takes as their
 	// interface only, in the order of their OBJ lines.
 	dropped []objfile.Interface
-	// objFileAt is where each of ObjFiles is first named: the bytes of the
-	// quoted name on its OBJ line, which an error about the file blames.
-	objFileAt []span
 	// children are the files of the children AdoptChildren read, in the order
 	// of ObjFiles.
 	children []objfile.File

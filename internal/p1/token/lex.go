@@ -107,7 +107,7 @@ func lex(name string, src []byte, all bool) *File {
 		tok.Pos = pos.at(tok.Start)
 		var failed *Error
 		if err != "" && all {
-			failed = &Error{Msg: err, Start: tok.Start, End: tok.End, Pos: tok.Pos, Lexical: true}
+			failed = &Error{Msg: err, Start: tok.Start, End: tok.End, Pos: tok.Pos, Cause: l.cause(err), Lexical: true}
 			if !endsText(err) {
 				tok = l.skipElement(tok, err)
 			}
@@ -135,7 +135,7 @@ func lex(name string, src []byte, all bool) *File {
 			continue
 		}
 		if err != "" {
-			f.Err = &Error{Msg: err, Start: tok.Start, End: tok.End, Pos: tok.Pos}
+			f.Err = &Error{Msg: err, Start: tok.Start, End: tok.End, Pos: tok.Pos, Cause: l.cause(err)}
 			break
 		}
 		if tok.EOF {
@@ -161,6 +161,24 @@ func endsText(msg errtext.Error) bool {
 		return true
 	}
 	return false
+}
+
+// cause returns the bytes the mistake of the lexical error msg is in, where
+// they are not the element's: for a comment or a string that is never closed,
+// the braces or the quote that open it.
+func (l *lexer) cause(msg errtext.Error) *Span {
+	var opener string
+	switch msg {
+	case errtext.NoClosingBrace:
+		opener = "{"
+	case errtext.NoClosingDocBrace:
+		opener = "{{"
+	case errtext.NoClosingQuote:
+		opener = `"`
+	default:
+		return nil
+	}
+	return &Span{Start: l.opened, End: l.opened + len(opener)}
 }
 
 // skipElement moves the lexer past the rest of the element tok, which was read
@@ -210,6 +228,9 @@ type lexer struct {
 	// until the element is over (OpenSpin d1991aa Elementizer.cpp:89,284-382).
 	// A ' comment then keeps its text, and a { comment ends at "}}" alone.
 	docMode bool
+	// opened is the offset of the quote or the first brace that opens the string
+	// or the brace comment read last, the outermost of comments that nest.
+	opened int
 	// sawDoc is set when a '' or {{ comment has been read.
 	sawDoc bool
 	// inComment are the lines that begin inside a brace comment, each by the
@@ -361,6 +382,7 @@ scan:
 			break scan
 
 		case c == '"':
+			l.opened = l.off - 1
 			c = l.read()
 			if err = stringChar(c); err != "" {
 				if c == 0 {
@@ -520,6 +542,7 @@ func (l *lexer) endOrContinueString() {
 // }}, as does a { comment read after a doc comment of the same element
 // (docMode).
 func (l *lexer) braceComment() errtext.Error {
+	l.opened = l.off - 1
 	if l.at(l.off) == '{' {
 		l.off++
 		l.sawDoc, l.docSeen, l.docMode = true, true, true

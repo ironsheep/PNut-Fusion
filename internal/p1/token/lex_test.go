@@ -388,6 +388,38 @@ func TestLexicalErrors(t *testing.T) {
 	}
 }
 
+// A comment that is never closed is blamed at the end of the text, and a string
+// at the end of its line or after its last character. The cause is the brace or
+// quote that opens it: the outermost of comments that nest, and never one of a
+// comment or string before it that was closed. Any other lexical error is where
+// its cause is, and has none.
+func TestUnclosedCause(t *testing.T) {
+	for _, tc := range []struct {
+		src        string
+		start, end int
+	}{
+		{"x { a", 2, 3},
+		{"x { a { b }", 2, 3},
+		{"{ a } y { b\nc\n", 8, 9},
+		{"x {{ a }\n b", 2, 4},
+		{"{{ a }} {{", 8, 10},
+		{"x \"\nab", 2, 3},
+		{"x \"a\nb", 2, 3},
+		{`x "ab`, 2, 3},
+		{`x "a", "b`, 7, 8},
+	} {
+		src := token.FromUTF8(tc.src)
+		for name, err := range map[string]*token.Error{"Lex": token.Lex("t", src).Err, "LexAll": token.LexAll("t", src).Errs[0]} {
+			if want := (token.Span{Start: tc.start, End: tc.end}); err == nil || err.Cause == nil || *err.Cause != want {
+				t.Errorf("%s(%q): error %+v, want its cause at %+v", name, tc.src, err, want)
+			}
+		}
+	}
+	if err := lex("x { a } }").Err; err == nil || err.Cause != nil {
+		t.Errorf("a brace that closes nothing: %+v, want an error with no cause of its own", err)
+	}
+}
+
 // A float literal of 127 characters, not counting "_", is out of range; one of
 // 126 is read.
 func TestFloatLength(t *testing.T) {

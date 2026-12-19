@@ -16,8 +16,15 @@ const (
 	datFileLimit = 32
 )
 
-// DatFileNames returns the names of the files the FILE lines of f's DAT
-// blocks include, each once, in the order they first appear: the files the
+// NamedFile is a file the source names, and the bytes of the name where it is
+// first named.
+type NamedFile struct {
+	Name string
+	At   token.Span
+}
+
+// DatFileNames returns the files the FILE lines of f's DAT blocks include,
+// each once, in the order they first appear: the files the
 // object's compile reads before its DAT blocks are assembled (OpenSpin d1991aa
 // PropellerCompiler.cpp:853-911). The names are compared as written, letter
 // case included. syms are the object's symbols so far, whose constants may
@@ -25,9 +32,9 @@ const (
 //
 // It reads every DAT block, and its errors are those of the names and of the
 // DAT designators, which come before any the assembler finds.
-func DatFileNames(f *token.File, syms *symbols.Table) ([]string, *token.Error) {
+func DatFileNames(f *token.File, syms *symbols.Table) ([]NamedFile, *token.Error) {
 	r := newReader(f, syms)
-	var names []string
+	var names []NamedFile
 	for {
 		found, err := nextBlockOf(r, symbols.BlockDat)
 		if err != nil || !found {
@@ -45,11 +52,11 @@ func DatFileNames(f *token.File, syms *symbols.Table) ([]string, *token.Error) {
 				if err != nil {
 					return names, err
 				}
-				if !slices.Contains(names, name) {
+				if !slices.ContainsFunc(names, func(n NamedFile) bool { return n.Name == name }) {
 					if len(names) == datFileLimit {
 						return names, r.fail(errtext.TooManyDatFiles)
 					}
-					names = append(names, name)
+					names = append(names, NamedFile{Name: name, At: token.Span{Start: r.start, End: r.end}})
 				}
 				if err := r.expect(symbols.End, errtext.ExpectedEnd); err != nil {
 					return names, err

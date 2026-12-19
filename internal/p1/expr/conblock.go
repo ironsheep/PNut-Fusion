@@ -178,6 +178,7 @@ func (c *conPass) blocks() bool {
 // it passes the item over in the same way.
 func (c *conPass) listItem() (more, ended, ok bool) {
 	r := c.r
+	r.BeginItem()
 	at := r.cur.Mark() - 1
 	if c.o.Absent != nil {
 		if end, failed := c.o.Absent.Failure(at); failed {
@@ -205,7 +206,7 @@ func (c *conPass) listItem() (more, ended, ok bool) {
 	if !c.o.Absent.Failed(err, at, end, names) {
 		return false, false, false
 	}
-	r.err = ""
+	r.err, r.cause = "", nil
 	c.enumFailed, c.enumValid = true, false
 	return c.resume(end)
 }
@@ -394,6 +395,24 @@ func (c *conPass) noValue(name string, gone bool) {
 	}
 }
 
+// definedAgain is where a CON item after the one at at defines name again, or
+// nil when none does. The first pass passes over a constant whose value it does
+// not know yet and takes the later definition, so the second meets the earlier
+// one as the repeat, which to a reader is the later.
+func (c *conPass) definedAgain(name string, at span) *token.Span {
+	inCon, starts := true, true
+	for _, t := range c.r.f.Tokens {
+		if inCon && starts && t.Start > at.start && t.Name == name {
+			return &token.Span{Start: t.Start, End: t.End}
+		}
+		if t.Type == symbols.Block {
+			inCon = t.Value == symbols.BlockCon
+		}
+		starts = t.Type == symbols.End || t.Type == symbols.Comma || t.Type == symbols.Block
+	}
+	return nil
+}
+
 // assign defines the constant name, whose name is the bytes at, as value: or,
 // for a constant that is already defined, checks that it has that type and
 // value.
@@ -405,7 +424,7 @@ func (c *conPass) assign(name string, at span, float bool, value int32) bool {
 	if c.verify {
 		c.r.at = at
 		if c.verifyType != typ || c.verifyValue != value {
-			c.r.err = errtext.SymbolDefined
+			c.r.err, c.r.cause = errtext.SymbolDefined, c.definedAgain(name, at)
 			return false
 		}
 		return true

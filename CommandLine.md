@@ -187,7 +187,7 @@ pnuts: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `--diagnostics` | the form of each error's first line, [below](#error-and-warning-format) | the same |
 | `--max-errors` | how many errors one compile reports, [below](#several-errors-in-one-compile) | the same |
 
-A P1 compile prints what a P2 compile prints: the same banner, the same `Wrote` and verbose lines, the same exit codes, on the same streams. Its output files are named by the same rules (`-o` is described [below](#how-it-presents-itself)). A P1 error is reported in the form of a P2 error, on standard error, followed by what OpenSpin tells about it, so a tool that reads P2 errors reads P1 errors too:
+A P1 compile prints what a P2 compile prints: the same banner, the same `Wrote` and verbose lines, the same exit codes, on the same streams. Its output files are named by the same rules (`-o` is described [below](#how-it-presents-itself)). A P1 error is reported in the form of a P2 error, on standard error, followed by the column, the source line and the item at fault, so a tool that reads P2 errors reads P1 errors too:
 
 ```text
 $ pnuts -q top.spin
@@ -197,7 +197,7 @@ top.spin:2:error:Expected an expression term
     Offending Item: foo
 ```
 
-An error at the end of the file shows `Line: End Of File` and no offending item. An error that has no place in the file is its first line alone, at line 1.
+Where something is missing at the end of a line, the column is the one after the line's last word and the last line reads `Offending Item: end of line`. An error at the end of the file shows `Line: End Of File` and no offending item. An error about the whole program, such as one too big for the chip, is its first line alone, at line 1. [P1](P1.md#error-messages) lists the messages that differ from OpenSpin's.
 
 ### Options that differ only by case
 

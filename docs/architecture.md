@@ -319,6 +319,8 @@ No reference compiler produces this output, so it is certified by legs, each sho
 
 *Built.* The P1 compiler implements OpenSpin 1.00.81 in Go. OpenSpin's C++ specifies behaviour only: the output bytes, which error is reported and in what order, the error text and position, and the text of the listing, documentation and reports. Its structure does not carry over. OpenSpin is unmaintained, so where it is proven wrong PNut-Fusion is correct, and each difference is published to P1 users on the [P1](../P1.md#where-pnut-fusion-differs-from-openspin) page. The maintainers' record of each is the committed ledger, `testdata/p1/OPENSPIN-DEFECTS.md`, which the corpus holds the test cases to.
 
+An error is kept in both forms. `program.Error` holds OpenSpin's text and place, which `Error` prints for `--openspin`. `Where` and `Message` give the place of the mistake and the corrected text, which the `pnuts` command line prints. Where the two places differ, the stage that finds the error sets its cause (`token.Error.Cause`): the brace that opens an unclosed comment, or the point where an expression lacks a term.
+
 ### Stages
 
 ```
@@ -345,7 +347,7 @@ internal/p1/
   token/        the lexer: columns with a tab stop of 8, number parsing, the whole-file lex
   symbols/      the built-in table as Go data, three scopes (built-in, object, method locals),
                 ASCII-only case folding
-  errtext/      the texts of the compiler's error messages
+  errtext/      the texts of the compiler's error messages, and those the pnuts command line corrects
   pfloat/       the Propeller Tool's compile-time floating point: reading a float literal, and the
                 float arithmetic constants fold with, on the bits alone; every routine but the square
                 root is PNut's, so the package calls the P2 one for them

@@ -187,6 +187,55 @@ func TestWhere(t *testing.T) {
 	}
 }
 
+// The cause of an error is the definition of the constant to change, and not a
+// use of it before.
+func TestCause(t *testing.T) {
+	for _, tc := range []struct {
+		con  string
+		msg  errtext.Error
+		want string // the line of the constant, and its name
+	}{
+		{"a = 1\n_stack = 1.0", errtext.StackFreeNotInteger, "3 _stack"},
+		{"_stack = 1\n_free = 1.0", errtext.StackFreeNotInteger, "3 _free"},
+		{"_stack = 9000\n_free = 1", errtext.StackFreeTooBig, "2 _stack"},
+		{"_stack = 1\n_free = 9000", errtext.StackFreeTooBig, "3 _free"},
+		{"a = 1\n_free = 9000", errtext.StackFreeTooBig, "3 _free"},
+		{"_clkmode = 1.0", errtext.ClockSymbolNotInteger, "2 _clkmode"},
+		{"_clkmode = xtal1\n_xinfreq = 1.0", errtext.ClockSymbolNotInteger, "3 _xinfreq"},
+		{"a = 1\n_clkfreq = 80_000_000", errtext.ClkFreqWithoutClkMode, "3 _clkfreq"},
+		{"_xinfreq = 5_000_000", errtext.ClkFreqWithoutClkMode, "2 _xinfreq"},
+		{"_clkmode = rcfast\n_xinfreq = 5_000_000", errtext.ClkFreqWithRC, "3 _xinfreq"},
+		{"_clkmode = xtal1\n_clkfreq = 5_000_000\n_xinfreq = 5_000_000", errtext.ClkFreqAndXinFreq, "4 _xinfreq"},
+		{"_clkmode = xtal1 + xtal2\n_xinfreq = 5_000_000", errtext.BadClkMode, "2 _clkmode"},
+		{"b = _clkmode\n_clkmode = xtal1", errtext.ClkFreqRequired, "3 _clkmode"},
+		{"a = 1\n_debug = 1.0", errtext.DebugSymbolNotInteger, "3 _debug"},
+	} {
+		f := token.Lex("top.spin", token.FromUTF8("CON\n"+tc.con+"\nPUB main\n"))
+		syms := constants(t, f, nil)
+		_, msg := clock.Determine(syms)
+		if msg != tc.msg {
+			t.Errorf("%q: error %q, want %q", tc.con, msg, tc.msg)
+			continue
+		}
+		at := clock.Cause(f, syms, msg)
+		if at == nil {
+			t.Errorf("%q: no cause, want %s", tc.con, tc.want)
+			continue
+		}
+		if got := strconv.Itoa(f.Position(at.Start).Line) + " " + string(f.Src[at.Start:at.End]); got != tc.want {
+			t.Errorf("%q: the cause is %s, want %s", tc.con, got, tc.want)
+		}
+	}
+	// A constant that the text does not define, and an error of no constant.
+	f := token.Lex("top.spin", token.FromUTF8("PUB main\n"))
+	if at := clock.Cause(f, with(map[string]int32{"_FREE": 9000}), errtext.StackFreeTooBig); at != nil {
+		t.Errorf("a cause at %+v in a text without the constant", *at)
+	}
+	if at := clock.Cause(f, symbols.NewTable(), errtext.TooMuchVariableSpace); at != nil {
+		t.Errorf("a cause at %+v for an error of no constant", *at)
+	}
+}
+
 // The clock mode byte of every crystal and multiplier, and the frequency of a
 // crystal times its multiplier.
 func TestCrystalAndMultiplier(t *testing.T) {

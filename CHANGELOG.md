@@ -1,5 +1,22 @@
 # Changelog
 
+## [Unreleased]
+
+P1 error messages in correct English, at the line and column of the mistake.
+
+The programs the compiler writes are those of 0.4.2, for both chips. Every P2 message is still pnut-ts's, word for word, and `--openspin` still prints OpenSpin's.
+
+### Improvements
+
+- **P1 errors point at the mistake.** A comment or string that is never closed is reported at the brace or quote that opens it, not at the end of the file. A line that ends too soon, such as `A = 5 +`, is reported at its own end, not at the next line. A missing object or data file is reported at the `OBJ` or `FILE` line that names it, and a clock or stack setting that cannot be used at the constant to change. An error at the end of a line now gives the column there and `Offending Item: end of line`, where it gave column 1 and nothing. [P1](P1.md#error-messages) has the whole list.
+- **P1 messages are corrected**: spelling, articles, commas, and verbs that were left out. A missing file is named (`Cannot find sensor.spin`), and a file that is empty, cannot be read or is in another encoding is said to be so, where the message was `Can not find/open file.` for all of them. If a script of yours matches the text of a P1 message, check it against [P1](P1.md#error-messages).
+- Two `.spin` files on one command line are refused with a message about `.spin` files. It spoke of `.spin2`.
+
+### For contributors
+
+- The P1 unified leg and the P1 multi-error area hold each error to the line of the mistake and the corrected text. The corrections are two hand-written tables beside OpenSpin's goldens, which are unchanged ([Testing](Testing.md#how-the-golden-suites-run)).
+- Parallax's own compiler makes the cog address of a DAT label after `ORGX` 0, as OpenSpin and PNut-Fusion do. It had not been asked when 0.4.2 was released.
+
 ## [v0.4.2] (2026-12-19)
 
 A regression case for every name and form of Spin and PASM on both chips, and readable names in the P1 listing.

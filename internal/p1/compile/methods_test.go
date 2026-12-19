@@ -1264,7 +1264,7 @@ func TestDatFileNamesFindsALexicalError(t *testing.T) {
 		f := lexText(src)
 		names, err := DatFileNames(f, symbols.NewTable())
 		if err == nil || err.Msg != errtext.UnrecognizedChar || len(names) != 0 {
-			t.Errorf("%q: names %q, error %v", src, names, err)
+			t.Errorf("%q: names %v, error %v", src, names, err)
 		}
 	}
 }

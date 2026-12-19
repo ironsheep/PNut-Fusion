@@ -8,6 +8,8 @@
 package clock
 
 import (
+	"slices"
+
 	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
@@ -61,6 +63,69 @@ func Determine(syms Symbols) (Result, errtext.Error) {
 		return res, err
 	}
 	return res, debug(syms)
+}
+
+// Cause returns the bytes of f the mistake behind msg, an error of Determine,
+// is in: the name of the constant to change, where the text defines it. It is
+// nil when the text has no such name.
+func Cause(f *token.File, syms Symbols, msg errtext.Error) *token.Span {
+	name := blamed(syms, msg)
+	if name == "" {
+		return nil
+	}
+	var first *token.Span
+	for i, t := range f.Tokens {
+		if t.Name != name {
+			continue
+		}
+		at := &token.Span{Start: t.Start, End: t.End}
+		if i+1 < len(f.Tokens) && f.Tokens[i+1].Type == symbols.Equal {
+			return at
+		}
+		if first == nil {
+			first = at
+		}
+	}
+	return first
+}
+
+// blamed names the constant msg is about. Where a rule is broken by two
+// constants together it is the one that is there without the other it needs,
+// the second of two that exclude each other, or the larger of two whose sum is
+// too large.
+func blamed(syms Symbols, msg errtext.Error) string {
+	defined := func(name string) bool {
+		e, ok := syms.Find(name)
+		return ok && e.Type != symbols.Undefined
+	}
+	notInteger := func(name string) bool {
+		e, _ := syms.Find(name)
+		return defined(name) && e.Type != symbols.Con
+	}
+	first := func(is func(string) bool, names ...string) string {
+		if i := slices.IndexFunc(names, is); i >= 0 {
+			return names[i]
+		}
+		return ""
+	}
+	switch msg {
+	case errtext.StackFreeNotInteger, errtext.ClockSymbolNotInteger, errtext.DebugSymbolNotInteger:
+		return first(notInteger, Names...)
+	case errtext.StackFreeTooBig:
+		stack, _ := syms.Find("_STACK")
+		free, _ := syms.Find("_FREE")
+		if !defined("_STACK") || defined("_FREE") && uint32(free.Value) > uint32(stack.Value) {
+			return "_FREE"
+		}
+		return "_STACK"
+	case errtext.ClkFreqWithoutClkMode, errtext.ClkFreqWithRC:
+		return first(defined, "_CLKFREQ", "_XINFREQ")
+	case errtext.ClkFreqAndXinFreq:
+		return "_XINFREQ"
+	case errtext.BadClkMode, errtext.ClkFreqRequired:
+		return "_CLKMODE"
+	}
+	return ""
 }
 
 // Where returns the bytes an error of Determine blames: the first CON

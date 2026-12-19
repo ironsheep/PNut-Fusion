@@ -33,7 +33,8 @@ const (
 	// .eeprom under -F or the .dat under --dat-only, equals the golden.
 	unifiedImage unifiedClass = "image"
 	// unifiedError is a run whose golden is a compile error: exit 1, and the
-	// golden's message, with its line when it has one, on stderr. A run
+	// golden's error on stderr, with its file and line, line 1 when it has
+	// none, as ownP1Error corrects it. A run
 	// OpenSpin ends with "Too many files!" (exit 254), or with exit 0 and no
 	// image, is in it with no message: only exit 1 is compared.
 	unifiedError unifiedClass = "error"
@@ -80,10 +81,12 @@ type unifiedPlan struct {
 	skip  string // the reason the run is skipped; "" when it is compared
 	class unifiedClass
 
-	// errLine and errMsg are the golden's error, for unifiedError: its line,
-	// 0 when it gives none, and its message.
-	errLine int
-	errMsg  string
+	// err is the error the run must report, for unifiedError: the golden's, with
+	// PNut-Fusion's own corrections of OpenSpin's text and place (ownP1Error),
+	// its line 0 when it is of the object as a whole. item is the text of the
+	// source it must blame. Either is empty when there is none to compare.
+	err  listError
+	item string
 	// preErrors are the lines of stderr, for unifiedPreprocessor.
 	preErrors []string
 	// sibling is the plain run whose image a unifiedTree run must write.
@@ -190,8 +193,16 @@ func (l p1Leg) unifiedPlan() unifiedPlan {
 		// fails it as a P2 compile does, exit 1 with an error in its own words.
 		return unifiedPlan{class: unifiedError}
 	case exit == 1 && m != nil:
-		line, _ := strconv.Atoi(string(m[1]))
-		return unifiedPlan{class: unifiedError, errLine: line, errMsg: string(m[2])}
+		e, ok := parseOpenSpinError(text)
+		if !ok {
+			return skip(skipUnplanned)
+		}
+		own, item := ownP1Error(l.area, l.c.Name, e)
+		return unifiedPlan{class: unifiedError, err: own, item: item}
+	case exit == 1 && bytes.HasPrefix(text, []byte(openSpinNoDatFile)):
+		line, _, _ := strings.Cut(string(text), "\n")
+		own, item := ownP1Error(l.area, l.c.Name, listError{Text: strings.TrimRight(line, " \r")})
+		return unifiedPlan{class: unifiedError, err: own, item: item}
 	case exit == 1 && !hasImage:
 		return unifiedPlan{class: unifiedUsage}
 	case exit == 0 && hasImage:

@@ -34,7 +34,7 @@ type place struct {
 }
 
 // A child whose file is not found is reported once, where the walk reaches it,
-// blamed on the file, however many OBJ lines name it. The walk goes on with the
+// at the first OBJ line that names it, however many do. The walk goes on with the
 // next child, and the parent is compiled past it: a method of the missing child,
 // as a term, as a statement and as a parameter, and its constants, give no
 // error, and the error of the parent's own line is reported after the others.
@@ -45,7 +45,7 @@ func TestAMissingChildIsReportedOnceAndTheParentGoesOn(t *testing.T) {
 		"b.spin": "PUB go(p) | y\n  y := 5 +\n",
 	})
 	_, err := compileIn(dir, "top.spin", Config{Errors: &errlist.Policy{}})
-	want := []place{{"gone.spin", 1}, {"b.spin", 2}, {"top.spin", 10}}
+	want := []place{{"top.spin", 2}, {"b.spin", 2}, {"top.spin", 10}}
 	if got := placesOf(t, err); !slices.Equal(got, want) {
 		t.Errorf("errors at %v, want %v", got, want)
 	}
@@ -62,7 +62,7 @@ func TestAMissingChildAndAMissingNameAreReportedOnceEach(t *testing.T) {
 		"top.spin": "OBJ\n  g : \"gone\"\nCON\n  A = X1\nPUB main | x\n  x := X1 + g.start(A)\n  x := g#K / X1\n",
 	})
 	_, err := compileIn(dir, "top.spin", Config{Errors: &errlist.Policy{}})
-	want := []place{{"gone.spin", 1}, {"top.spin", 4}}
+	want := []place{{"top.spin", 2}, {"top.spin", 4}}
 	if got := placesOf(t, err); !slices.Equal(got, want) {
 		t.Errorf("errors at %v, want %v", got, want)
 	}

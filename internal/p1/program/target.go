@@ -115,17 +115,29 @@ func (l *loaded) placeOf(n int) (file string, line int) {
 	return l.files[o.File], o.Line
 }
 
-// decl is a child file an object's OBJ lines name, as written.
-type decl string
+// decl is a child file an object's OBJ lines name, as written, and where they
+// first name it: the bytes at of the text of parent, which is nil when the
+// place is not known.
+type decl struct {
+	name   string
+	parent *loaded
+	at     token.Span
+}
 
-// file is the name the child's file is loaded by, and the heap knows it by:
-// the name as written, with ".spin" added when it holds none anywhere
-// (OpenSpin d1991aa CompileSpin.cpp:276).
-func (d decl) file() string {
-	if strings.Contains(string(d), ".spin") {
-		return string(d)
+// file is the name the child's file is loaded by.
+func (d decl) file() string { return childFile(d.name) }
+
+// blame gives err, an error about the file d names, the place of d.
+func (d decl) blame(err error) error { return named(err, d.parent, d.at) }
+
+// childFile is the name the file an OBJ line names as name is loaded by, and
+// the heap knows it by: the name as written, with ".spin" added when it holds
+// none anywhere (OpenSpin d1991aa CompileSpin.cpp:276).
+func childFile(name string) string {
+	if strings.Contains(name, ".spin") {
+		return name
 	}
-	return string(d) + ".spin"
+	return name + ".spin"
 }
 
 // target is the P1 compile of the objects of one program.
@@ -197,11 +209,18 @@ func (t *target) Load(d decl) (*loaded, error) {
 		return t.loadPruned(d)
 	}
 	t.reached(d)
-	l, err := t.load(d.file(), source.Object)
+	l, err := t.loadChild(d)
 	if err != nil && t.errs != nil {
 		return t.absent(d, err)
 	}
 	return l, err
+}
+
+// loadChild loads the child file d names. An error about the file itself is
+// placed on the OBJ line that names it.
+func (t *target) loadChild(d decl) (*loaded, error) {
+	l, err := t.load(d.file(), source.Object)
+	return l, d.blame(err)
 }
 
 // absent is Load's answer to the error err of loading the child file d names,
@@ -267,11 +286,14 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		return nil, err
 	}
 	if !found {
-		return nil, &Error{File: name, Msg: msgCannotOpen}
+		return nil, cannotOpen(name, "Cannot find "+name)
 	}
 	data, err := t.cfg.Files.LoadBinary(file.Path)
-	if err != nil || len(data) == 0 {
-		return nil, &Error{File: name, Msg: msgCannotOpen}
+	switch {
+	case err != nil:
+		return nil, cannotOpen(name, "Cannot read "+name)
+	case len(data) == 0:
+		return nil, cannotOpen(name, "Cannot compile "+name+"; the file is empty")
 	}
 	firstRead := t.noteRead(kind, file, data)
 	in := t.state
@@ -280,7 +302,9 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 	if t.cfg.NoPreprocess {
 		var ok bool
 		if text, ok = token.FromFile(data); !ok {
-			return nil, &Error{File: name, Msg: msgCannotOpen, Encoding: true}
+			e := cannotOpen(name, "Cannot read the text of "+name+"; save it as UTF-8")
+			e.Encoding = true
+			return nil, e
 		}
 		if t.cfg.Lines {
 			t.addFile(name, file.Path, text)
@@ -393,18 +417,18 @@ func (t *target) addDocument(name, path string, lines []string) *source.Document
 // nest to.
 func (t *target) TooDeep(d decl) error {
 	t.reached(d)
-	return &Error{File: d.file(), Msg: msgNesting}
+	return d.blame(&Error{File: d.file(), Msg: msgNesting})
 }
 
 // Begin checks that the object is not one it is declared under, and runs its
 // first pass.
-func (t *target) Begin(src *loaded, _ decl, depth int) (objtree.Unit[decl, *Object], error) {
+func (t *target) Begin(src *loaded, d decl, depth int) (objtree.Unit[decl, *Object], error) {
 	if src.dropped || src.absent {
 		return droppedUnit{}, nil
 	}
 	t.begun = append(t.begun[:depth], src)
 	if t.under(depth, src.path) {
-		return nil, &Error{File: src.name, Msg: msgCircular}
+		return nil, d.blame(&Error{File: src.name, Msg: msgCircular})
 	}
 	t.level = depth
 	u := &unit{t: t, depth: depth}
@@ -480,9 +504,9 @@ type unit struct {
 	o   *compile.Object
 	// depth is the object's level below the top object.
 	depth int
-	// datFiles are the names the object's FILE lines give, and children the
+	// datFiles are the files the object's FILE lines name, and children the
 	// objects it links, in the order of its file numbers.
-	datFiles []string
+	datFiles []compile.NamedFile
 	children []*Object
 	// mark is where the compile stood when the object began, for an object
 	// the cache keeps; nil for one it does not.
@@ -579,9 +603,20 @@ func (u *unit) Children() []decl {
 	}
 	out := make([]decl, len(files))
 	for i, f := range files {
-		out[i] = decl(f)
+		out[i] = u.declOf(f)
 	}
 	return out
+}
+
+// declOf is the declaration of the child file name, as an OBJ line of the
+// object's last first pass writes it. A name none of them writes has no place:
+// the emit compile of a Program drops some the analysis compile found.
+func (u *unit) declOf(name string) decl {
+	d := decl{name: name}
+	if i := slices.Index(u.o.ObjFiles, name); i >= 0 {
+		d.parent, d.at = u.src, u.o.ObjFileAt[i]
+	}
+	return d
 }
 
 // Adopt takes the compiled children. OpenSpin loads and preprocesses an
@@ -625,12 +660,16 @@ func (u *unit) Adopt(children []*Object) error {
 		}
 	}
 	total := 0
-	for _, c := range children {
+	for i, c := range children {
 		if c == nil {
 			continue
 		}
 		if total += len(c.Bytes); total > dataLimit {
-			return &Error{File: u.src.name, Msg: msgObjFilesBig}
+			err := &Error{File: u.src.name, Msg: msgObjFilesBig}
+			if i < len(u.o.ObjFiles) {
+				return named(err, u.src, u.o.ObjFileAt[i])
+			}
+			return err
 		}
 	}
 	u.children = children
@@ -672,12 +711,12 @@ func (u *unit) Finish() (*Object, int, error) {
 	if !t.cfg.SkipSizeCheck {
 		need := uint32(stackHeader + len(o.File.Program) + o.File.VarSize + int(o.Clock.StackRequirement)<<2)
 		if size := runtimeLimit(t.cfg.EepromSize, t.cfg.DatOnly); need > size {
-			return nil, 0, &Error{File: name, Msg: msgRuntimeLimit((need - size) >> 2), overLimit: true}
+			return nil, 0, overRuntimeLimit(name, (need-size)>>2)
 		}
 	}
 	childFiles := make([]string, len(o.ObjFiles))
 	for i, f := range o.ObjFiles {
-		childFiles[i] = decl(f).file()
+		childFiles[i] = childFile(f)
 	}
 	obj := &Object{
 		Name:           name,
@@ -827,26 +866,32 @@ func (u *unit) secondPass(files [][]byte) error {
 
 // loadDatFiles loads the files the object's FILE lines name, in the order
 // first named, each searched for as OpenSpin searches and counted as an
-// open. An empty file loads as no bytes.
+// open. An empty file loads as no bytes. An error about a file is placed on
+// the FILE line that names it.
 func (u *unit) loadDatFiles() (map[string][]byte, error) {
 	t := u.t
 	data := make(map[string][]byte, len(u.datFiles))
 	total := 0
-	for _, name := range u.datFiles {
+	for _, f := range u.datFiles {
+		name := f.Name
 		file, _, found, err := t.open(source.Data, name)
 		if err != nil {
-			return nil, err
+			return nil, named(err, u.src, f.At)
 		}
 		var b []byte
 		if found {
 			b, err = t.cfg.Files.LoadBinary(file.Path)
 		}
 		if !found || err != nil {
-			return nil, &Error{File: u.src.name, Msg: "Cannot find/open dat file: " + name + " ", Bare: true}
+			e := &Error{File: u.src.name, Msg: "Cannot find/open dat file: " + name + " ", Wording: "Cannot find " + name, Bare: true}
+			if found {
+				e.Wording = "Cannot read " + name
+			}
+			return nil, named(e, u.src, f.At)
 		}
 		t.noteRead(source.Data, file, b)
 		if total += len(b); total > dataLimit {
-			return nil, &Error{File: u.src.name, Msg: msgDatFilesBig}
+			return nil, named(&Error{File: u.src.name, Msg: msgDatFilesBig}, u.src, f.At)
 		}
 		data[name] = b
 	}

@@ -7,7 +7,6 @@ import (
 	"path"
 	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -130,15 +129,16 @@ func (j *p1Judgement) compareUnified(args []string, plan unifiedPlan) {
 	case unifiedError:
 		exit(1)
 		j.requireNoListing(args)
-		if plan.errMsg == "" {
+		if plan.err.Text == "" {
 			return
 		}
-		want := ":error:" + plan.errMsg
-		if plan.errLine > 0 {
-			want = ":" + strconv.Itoa(plan.errLine) + want
-		}
-		if !strings.Contains(string(r.Stderr), want) {
+		want := plan.err
+		want.Line = max(want.Line, 1)
+		if !strings.Contains(string(r.Stderr), want.String()) {
 			j.fail(j.names.Errout, "the unified stderr must hold %q\n%s", want, j.diagnostics())
+		}
+		if !strings.Contains(string(r.Stderr), "Offending Item: "+plan.item) && plan.item != "" {
+			j.fail(j.names.Errout, "the unified stderr must blame %q\n%s", plan.item, j.diagnostics())
 		}
 	case unifiedPreprocessor:
 		exit(1)
@@ -476,7 +476,7 @@ func TestP1UnifiedLegUnwritableOutput(t *testing.T) {
 	m := mustLoad(t, area)
 	leg := p1Leg{area: area, kind: p1run.Focused, m: m, c: m.Cases[0], run: m.Cases[0].Runs[0], mode: p1Full}
 	plan := leg.unifiedPlan()
-	if plan.skip != "" || plan.class != unifiedError || plan.errMsg != "" {
+	if plan.skip != "" || plan.class != unifiedError || plan.err.Text != "" {
 		t.Fatalf("plan %+v, want class %s with no message", plan, unifiedError)
 	}
 	key := "no_write: top.spin -q -o nodir/x.binary"

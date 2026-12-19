@@ -23,8 +23,8 @@ func TestAChildThatCannotBeBegunLeavesTheWalkWhereItStood(t *testing.T) {
 	if want := []reach{{1, "a.spin"}, {2, "top.spin"}, {1, "b.spin"}}; !slices.Equal(reached, want) {
 		t.Errorf("reached %v, want %v", reached, want)
 	}
-	// The circular declaration is blamed on the file it names.
-	if got := listFiles(t, err); !slices.Equal(got, []string{"top.spin", "b.spin"}) {
+	// The circular declaration is blamed on the file whose OBJ line makes it.
+	if got := listFiles(t, err); !slices.Equal(got, []string{"a.spin", "b.spin"}) {
 		t.Errorf("errors in %q, want the circular declaration's and b's", got)
 	}
 }
