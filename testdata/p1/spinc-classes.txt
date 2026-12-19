@@ -245,7 +245,7 @@
 #
 # ORGX-LABEL: 0 research cases, 0 committed tops, 1 focused top; 1 line: image-differs-same-size 1
 #   what differs: the cog address of a label after ORGX: OpenSpin holds it at 0, spinc counts on from the code before the ORGX
-#   adjudication: OpenSpin behaviour, the P1 specification, unsettled until checked against a Parallax compiler
+#   adjudication: OpenSpin behaviour, the P1 specification; Parallax's Propeller Tool v2.9.3 makes the same image
 #   authority:    CompileDatBlocks.cpp:57-60, 377-378; OBJ-tests/lang_mixed_forms: the one difference outside the checksum is the source of mov one, #after, 0 against 5
 #
 # BITINC: 0 research cases, 0 committed tops, 1 focused top; 1 line: image-differs-same-size 1

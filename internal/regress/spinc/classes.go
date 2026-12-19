@@ -374,7 +374,7 @@ var Classes = []Class{
 	{
 		Name:         "ORGX-LABEL",
 		Symptom:      "the cog address of a label after ORGX: OpenSpin holds it at 0, spinc counts on from the code before the ORGX",
-		Adjudication: "OpenSpin behaviour, the P1 specification, unsettled until checked against a Parallax compiler",
+		Adjudication: "OpenSpin behaviour, the P1 specification; Parallax's Propeller Tool v2.9.3 makes the same image",
 		Authority:    "CompileDatBlocks.cpp:57-60, 377-378; OBJ-tests/lang_mixed_forms: the one difference outside the checksum is the source of mov one, #after, 0 against 5",
 		Kinds:        []Kind{ImageSameSize},
 	},

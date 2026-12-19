@@ -1635,6 +1635,10 @@ the infinities, the NaNs and `1e-50`, which were not asked. The ordinary integer
 3 found are the entries below, which are NEW: found after the corpus was closed. Batches 1 and 2 answered questions on
 entries already in the ledger.
 
+A later run settled two doubts in OpenSpin's favour. The program of `OBJ/lang_mixed_forms` holds a label after `ORGX`,
+whose cog address is 0, and every binary and unary operator that assigns inside an expression: Propeller Tool v2.9.3
+makes OpenSpin's 332 bytes of it.
+
 ## 48. `^^` of an integer reads its operand signed - NEW
 
 **Defect.** The integer square root (`ExpressionResolver.cpp:869`) loops on the signed `value1`, so a value with its
