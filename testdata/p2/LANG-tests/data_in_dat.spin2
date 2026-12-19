@@ -1,0 +1,60 @@
+' Data in a DAT block: BYTE, WORD, LONG, BYTEFIT and WORDFIT.
+'
+' A line of data starts with the size of its values. BYTEFIT and WORDFIT are like
+' BYTE and WORD, but a value that does not fit is an error. A value can have a
+' count in brackets, and BYTE, WORD or LONG before a value sets the size of that
+' value alone. Each character of a string is a value of its own. The values
+' differ, so a lost one or a wrong size changes the image.
+
+DAT
+
+' A size with no value: a label and no data
+
+empty_byte      byte
+empty_word      word
+empty_long      long
+empty_bytefit   bytefit
+empty_wordfit   wordfit
+
+' Values
+
+                byte    $11, $12
+                word    $2122, $2324
+                long    $3132_3334, 1.5
+                bytefit -$80, $FF
+                wordfit -$8000, $FFFF
+
+' Values with a count
+
+                byte    $41[3]
+                word    $4243[3]
+                long    $4445_4647[3]
+                bytefit $48[3]
+                wordfit $494A[3]
+
+' Strings
+
+                byte    "byte", 0
+                word    "word", 0
+                long    "long", 0
+                bytefit "bytefit", 0
+                wordfit "wordfit", 0
+
+' The size of one value
+
+                byte    $51, word $52, long $53, $54
+                word    $61, byte $62, long $63, $64
+                long    $71, byte $72, word $73, $74
+
+' The same, with a count
+
+                long    byte $81[3], $82
+
+' Padding up to the next word, and up to the next long
+
+                byte    $91
+                alignw
+                word    $92
+                byte    $93
+                alignl
+                long    $94

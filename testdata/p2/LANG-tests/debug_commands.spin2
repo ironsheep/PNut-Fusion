@@ -1,0 +1,156 @@
+' DEBUG commands that show a value, an array or a string, in Spin2 and in PASM2.
+'
+' A name is built from parts. UDEC, SDEC, UHEX, SHEX, UBIN and SBIN say how a
+' value is shown: decimal, hexadecimal or binary, each unsigned or signed, and
+' FDEC shows a float. BYTE, WORD or LONG is the size of the value, and ARRAY shows
+' several of them from the hub, or with REG from the cog. A name with _ at its end
+' shows the value alone, and one without shows "name = " before it. Every name of
+' this kind is below, once in Spin2 and once in PASM2.
+
+VAR
+  long list[4]
+  long key
+  long mouse[7]
+
+PUB main(value)
+  unsigned_decimal(value)
+  signed_decimal(value)
+  unsigned_hexadecimal(value)
+  signed_hexadecimal(value)
+  unsigned_binary(value)
+  signed_binary(value)
+  floats(value)
+  strings()
+  keyboard_and_mouse()
+
+PRI unsigned_decimal(value)
+  debug(udec(value), udec_byte(value), udec_word(value), udec_long(value))
+  debug(udec_(value), udec_byte_(value), udec_word_(value), udec_long_(value))
+  debug(udec_reg_array(pr0, 4), udec_byte_array(@list, 5), udec_word_array(@list, 6), udec_long_array(@list, 7))
+  debug(udec_reg_array_(pr0, 4), udec_byte_array_(@list, 5), udec_word_array_(@list, 6), udec_long_array_(@list, 7))
+
+PRI signed_decimal(value)
+  debug(sdec(value), sdec_byte(value), sdec_word(value), sdec_long(value))
+  debug(sdec_(value), sdec_byte_(value), sdec_word_(value), sdec_long_(value))
+  debug(sdec_reg_array(pr0, 4), sdec_byte_array(@list, 5), sdec_word_array(@list, 6), sdec_long_array(@list, 7))
+  debug(sdec_reg_array_(pr0, 4), sdec_byte_array_(@list, 5), sdec_word_array_(@list, 6), sdec_long_array_(@list, 7))
+
+PRI unsigned_hexadecimal(value)
+  debug(uhex(value), uhex_byte(value), uhex_word(value), uhex_long(value))
+  debug(uhex_(value), uhex_byte_(value), uhex_word_(value), uhex_long_(value))
+  debug(uhex_reg_array(pr0, 4), uhex_byte_array(@list, 5), uhex_word_array(@list, 6), uhex_long_array(@list, 7))
+  debug(uhex_reg_array_(pr0, 4), uhex_byte_array_(@list, 5), uhex_word_array_(@list, 6), uhex_long_array_(@list, 7))
+
+PRI signed_hexadecimal(value)
+  debug(shex(value), shex_byte(value), shex_word(value), shex_long(value))
+  debug(shex_(value), shex_byte_(value), shex_word_(value), shex_long_(value))
+  debug(shex_reg_array(pr0, 4), shex_byte_array(@list, 5), shex_word_array(@list, 6), shex_long_array(@list, 7))
+  debug(shex_reg_array_(pr0, 4), shex_byte_array_(@list, 5), shex_word_array_(@list, 6), shex_long_array_(@list, 7))
+
+PRI unsigned_binary(value)
+  debug(ubin(value), ubin_byte(value), ubin_word(value), ubin_long(value))
+  debug(ubin_(value), ubin_byte_(value), ubin_word_(value), ubin_long_(value))
+  debug(ubin_reg_array(pr0, 4), ubin_byte_array(@list, 5), ubin_word_array(@list, 6), ubin_long_array(@list, 7))
+  debug(ubin_reg_array_(pr0, 4), ubin_byte_array_(@list, 5), ubin_word_array_(@list, 6), ubin_long_array_(@list, 7))
+
+PRI signed_binary(value)
+  debug(sbin(value), sbin_byte(value), sbin_word(value), sbin_long(value))
+  debug(sbin_(value), sbin_byte_(value), sbin_word_(value), sbin_long_(value))
+  debug(sbin_reg_array(pr0, 4), sbin_byte_array(@list, 5), sbin_word_array(@list, 6), sbin_long_array(@list, 7))
+  debug(sbin_reg_array_(pr0, 4), sbin_byte_array_(@list, 5), sbin_word_array_(@list, 6), sbin_long_array_(@list, 7))
+
+PRI floats(value)
+  debug(fdec(value), fdec_reg_array(pr0, 4), fdec_array(@list, 5))
+  debug(fdec_(value), fdec_reg_array_(pr0, 4), fdec_array_(@list, 5))
+
+' A string that ends with a zero, and one with its length given
+
+PRI strings()
+  debug(zstr(@list), lstr(@list, 5))
+  debug(zstr_(@list), lstr_(@list, 5))
+
+' Input from the PC: each must be the last command of its DEBUG
+
+PRI keyboard_and_mouse()
+  debug(pc_key(@key))
+  debug(pc_mouse(@mouse))
+
+' In PASM2 a value is in a register or is a constant after #. The start of an
+' array in the cog is a register after #, and the start of one in the hub is an
+' address in a register.
+
+DAT
+                org     0
+
+' Unsigned decimal
+
+                debug(udec(count), udec_byte(count), udec_word(count), udec_long(count))
+                debug(udec_(count), udec_byte_(count), udec_word_(count), udec_long_(count))
+                debug(udec_reg_array(#table, #4), udec_byte_array(address, #5))
+                debug(udec_word_array(address, #6), udec_long_array(address, #7))
+                debug(udec_reg_array_(#table, #4), udec_byte_array_(address, #5))
+                debug(udec_word_array_(address, #6), udec_long_array_(address, #7))
+
+' Signed decimal
+
+                debug(sdec(count), sdec_byte(count), sdec_word(count), sdec_long(count))
+                debug(sdec_(count), sdec_byte_(count), sdec_word_(count), sdec_long_(count))
+                debug(sdec_reg_array(#table, #4), sdec_byte_array(address, #5))
+                debug(sdec_word_array(address, #6), sdec_long_array(address, #7))
+                debug(sdec_reg_array_(#table, #4), sdec_byte_array_(address, #5))
+                debug(sdec_word_array_(address, #6), sdec_long_array_(address, #7))
+
+' Unsigned hexadecimal
+
+                debug(uhex(count), uhex_byte(count), uhex_word(count), uhex_long(count))
+                debug(uhex_(count), uhex_byte_(count), uhex_word_(count), uhex_long_(count))
+                debug(uhex_reg_array(#table, #4), uhex_byte_array(address, #5))
+                debug(uhex_word_array(address, #6), uhex_long_array(address, #7))
+                debug(uhex_reg_array_(#table, #4), uhex_byte_array_(address, #5))
+                debug(uhex_word_array_(address, #6), uhex_long_array_(address, #7))
+
+' Signed hexadecimal
+
+                debug(shex(count), shex_byte(count), shex_word(count), shex_long(count))
+                debug(shex_(count), shex_byte_(count), shex_word_(count), shex_long_(count))
+                debug(shex_reg_array(#table, #4), shex_byte_array(address, #5))
+                debug(shex_word_array(address, #6), shex_long_array(address, #7))
+                debug(shex_reg_array_(#table, #4), shex_byte_array_(address, #5))
+                debug(shex_word_array_(address, #6), shex_long_array_(address, #7))
+
+' Unsigned binary
+
+                debug(ubin(count), ubin_byte(count), ubin_word(count), ubin_long(count))
+                debug(ubin_(count), ubin_byte_(count), ubin_word_(count), ubin_long_(count))
+                debug(ubin_reg_array(#table, #4), ubin_byte_array(address, #5))
+                debug(ubin_word_array(address, #6), ubin_long_array(address, #7))
+                debug(ubin_reg_array_(#table, #4), ubin_byte_array_(address, #5))
+                debug(ubin_word_array_(address, #6), ubin_long_array_(address, #7))
+
+' Signed binary
+
+                debug(sbin(count), sbin_byte(count), sbin_word(count), sbin_long(count))
+                debug(sbin_(count), sbin_byte_(count), sbin_word_(count), sbin_long_(count))
+                debug(sbin_reg_array(#table, #4), sbin_byte_array(address, #5))
+                debug(sbin_word_array(address, #6), sbin_long_array(address, #7))
+                debug(sbin_reg_array_(#table, #4), sbin_byte_array_(address, #5))
+                debug(sbin_word_array_(address, #6), sbin_long_array_(address, #7))
+
+' Floats
+
+                debug(fdec(count), fdec_reg_array(#table, #4), fdec_array(address, #5))
+                debug(fdec_(count), fdec_reg_array_(#table, #4), fdec_array_(address, #5))
+
+' Strings
+
+                debug(zstr(address), lstr(address, #5))
+                debug(zstr_(address), lstr_(address, #5))
+
+' Input from the PC, into registers
+
+                debug(pc_key(#count))
+                debug(pc_mouse(#table))
+
+count           long    0
+address         long    0
+table           long    0[7]

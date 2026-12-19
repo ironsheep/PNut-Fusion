@@ -1,0 +1,50 @@
+' DEBUG in PASM2: the ways to write one, apart from the names of the commands.
+'
+' A DEBUG can have a channel in brackets, and it is compiled only when DEBUG_MASK
+' has the bit of that channel set. IF and IFNOT stop the rest of a DEBUG, and can
+' come after another item. A DEBUG that starts with a backtick is a message to a
+' display: all of it is text, and another backtick puts a value into the text.
+
+CON
+  DEBUG_MASK = %1000
+
+DAT
+                org     0
+
+' Channels: the mask has the bit of channel 3, so the second line gives nothing
+
+                debug[3]("channel three")
+                debug[2]("channel two")
+
+' IF and IFNOT as the first item, and after another one
+
+                debug(if(count), "count is ", udec_(count))
+                debug(ifnot(count), "no count")
+                debug("count", if(count), " is ", udec_(count))
+                debug("count", ifnot(count), " is zero")
+
+' Messages to a display, with values: decimal, hexadecimal, binary, a float, true
+' or false, and a character
+
+                debug(`chart `(count))
+                debug(`chart `$(count))
+                debug(`chart `%(count))
+                debug(`chart `.(count))
+                debug(`chart `?(count))
+                debug(`chart `#(count))
+
+' Text on both sides of a value, and a command by its name
+
+                debug(`chart line `%(#5) and `?(#0) end)
+                debug(`chart `uhex_byte_(count))
+
+count           long    0
+
+' A message that goes on to the next line. The text ends at the last bracket, and
+' that line has to be legal as code as well.
+
+DAT
+                org     0
+
+                debug(`chart
+                nop ')
