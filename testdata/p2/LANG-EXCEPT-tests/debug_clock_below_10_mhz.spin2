@@ -1,0 +1,9 @@
+' A program with DEBUG whose clock is too slow. DEBUG needs at least 10 MHz from a
+' crystal or an external clock, and this program sets 8 MHz.
+
+CON
+  _xtlfreq = 5_000_000
+  _clkfreq = 8_000_000
+
+PUB main()
+  debug("ready")

@@ -1,0 +1,10 @@
+{Spin2_v43}
+' A name that v44 adds, BYTESWAP, in a source that declares an earlier version.
+' To that version the name is free, so "byteswap = 5" would define a constant. A
+' CON line that starts with the name and defines nothing is refused. No source
+' may declare v44, so the error names v45 as the version to declare.
+
+CON
+  byteswap 5
+
+PUB main()

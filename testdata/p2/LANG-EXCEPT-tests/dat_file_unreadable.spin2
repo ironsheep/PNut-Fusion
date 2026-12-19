@@ -1,0 +1,5 @@
+' A DAT line that names something which is there and cannot be read as a file: a
+' folder that has the name of a data file.
+
+DAT
+                file    "folder.dat"

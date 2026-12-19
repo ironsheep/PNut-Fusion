@@ -1,0 +1,1 @@
+endianl_below_v52.spin2:8:error:"ENDIANL" requires {Spin2_v52} or later

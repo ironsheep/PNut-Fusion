@@ -1,0 +1,1 @@
+debug_clock_below_10_mhz.spin2:10:error:DEBUG requires at least 10 MHz of crystal/external clocking

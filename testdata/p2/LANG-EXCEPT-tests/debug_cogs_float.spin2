@@ -1,0 +1,8 @@
+' The setting DEBUG_COGS as a float. It can only be an integer, and it is looked
+' at when the program is built with DEBUG.
+
+CON
+  DEBUG_COGS = 1.5
+
+PUB main()
+  debug("ready")

@@ -1,0 +1,10 @@
+{Spin2_v50}
+' A name that v51 adds, POW, in a source that declares an earlier version. To
+' that version the name is free, so "pow = 5" would define a constant. A CON line
+' that starts with the name and defines nothing is refused, and the error names
+' the version to declare.
+
+CON
+  pow 5
+
+PUB main()

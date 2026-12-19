@@ -1,0 +1,10 @@
+' The setting _AUTOCLK as a float. It can only be an integer, and it is looked at
+' in a program that is PASM2 only and sets a clock.
+
+CON
+  _clkfreq = 100_000_000
+  _autoclk = 1.5
+
+DAT
+                org     0
+                nop

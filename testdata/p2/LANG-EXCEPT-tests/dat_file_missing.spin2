@@ -1,0 +1,4 @@
+' A DAT line that names a file which is not there. The error names the file.
+
+DAT
+                file    "absent.dat"

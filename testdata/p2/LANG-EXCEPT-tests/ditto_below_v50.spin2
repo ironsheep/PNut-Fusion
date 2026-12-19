@@ -1,0 +1,10 @@
+{Spin2_v49}
+' A name that v50 adds, DITTO, in a source that declares an earlier version. To
+' that version the name is free, so "ditto = 5" would define a constant. A CON
+' line that starts with the name and defines nothing is refused, and the error
+' names the version to declare.
+
+CON
+  ditto 5
+
+PUB main()
