@@ -15,6 +15,7 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/regress"
+	"github.com/ironsheep/PNut-Fusion/internal/tools/langcov"
 )
 
 // tagURL is where the detail of a release lives once it is no longer the
@@ -309,9 +310,9 @@ func readLanguage(o options, last lastLanguage) (*language, error) {
 	if err != nil {
 		return nil, err
 	}
-	elements, err := languageElements(o.in.root)
+	elements, err := langcov.Elements(o.in.root)
 	if err != nil {
-		return nil, err
+		return nil, notEvaluable("%v", err)
 	}
 	return judgeLanguage(elements, items, notes, last)
 }

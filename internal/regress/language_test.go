@@ -11,7 +11,6 @@ import (
 
 	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/program"
-	p1symbols "github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
 	p2symbols "github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/regress/p1run"
@@ -105,9 +104,14 @@ func (l *languageRun) finish(t *testing.T) {
 	if slices.ContainsFunc(l.suites, func(name string) bool { return !l.done[name] }) {
 		return
 	}
+	elements, err := langcov.Elements(repoRoot)
+	if err != nil {
+		t.Error(err)
+		return
+	}
 	items := l.judged.Items()
-	for _, k := range unlistedNames(items) {
-		t.Errorf("the compiler recorded the name %v, and the list of the language's names does not have it", k)
+	for _, k := range langcov.Unlisted(items, elements) {
+		t.Errorf("the compiler recorded %v, and the list of the language's elements does not have it", k)
 	}
 	if t.Failed() {
 		return
@@ -115,17 +119,6 @@ func (l *languageRun) finish(t *testing.T) {
 	if err := langcov.Write(l.path, items); err != nil {
 		t.Error(err)
 	}
-}
-
-// unlistedNames are the names among items that are on neither chip's list.
-func unlistedNames(items []langcov.Item) []langform.Key {
-	var names []langform.Key
-	for _, it := range items {
-		if it.Key.Form == "" {
-			names = append(names, it.Key)
-		}
-	}
-	return langform.Except(names, slices.Concat(p1symbols.LanguageNames(), p2symbols.LanguageNames()))
 }
 
 // addP2 adds what the P2 case with the given name compiled, if it was judged,
@@ -200,8 +193,11 @@ func (l *languageRun) addP1(name string, j *p1Judgement) {
 // the items of the file it wrote.
 func recordLanguage(t *testing.T, body func(t *testing.T, l *languageRun)) []langcov.Item {
 	t.Helper()
-	l := &languageRun{path: filepath.Join(t.TempDir(), "language.tsv"), suites: []string{t.Name() + "/suite"}}
-	t.Run("suite", func(t *testing.T) { body(t, l.begin(t, InProcess{})) })
+	l := &languageRun{path: filepath.Join(t.TempDir(), "language.tsv")}
+	t.Run("suite", func(t *testing.T) {
+		l.suites = []string{t.Name()}
+		body(t, l.begin(t, InProcess{}))
+	})
 	items, err := langcov.Read(l.path)
 	if err != nil {
 		t.Fatal(err)
@@ -233,11 +229,66 @@ func writeP2Case(t *testing.T, suite Suite, src string, edit func(stem string)) 
 	return file
 }
 
+// recordP2Case returns what is recorded of the suite's case in file, which is to
+// have problems or none.
+func recordP2Case(t *testing.T, suite Suite, file string, declared Declarations, problems bool) []langcov.Item {
+	t.Helper()
+	return recordLanguage(t, func(t *testing.T, l *languageRun) {
+		c := newCaseRun(t, l.recording(InProcess{}), suite, file)
+		c.run()
+		if (len(c.problems) > 0) != problems {
+			t.Fatalf("problems %q, want any: %v", c.problems, problems)
+		}
+		l.addP2("S/c", c, declared)
+	})
+}
+
+// p1Top compiles src as top.spin and returns what it printed and the folder its
+// image is in.
+func p1Top(t *testing.T, src string) (printed, dir string) {
+	t.Helper()
+	dir = t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "top.spin"), []byte(src), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return string(InProcess{}.Run(dir, []string{ownOpenSpinSwitch, "-q", "top.spin"}).Stdout), dir
+}
+
+// p1Image is the image src compiles to.
+func p1Image(t *testing.T, src string) string {
+	t.Helper()
+	printed, dir := p1Top(t, src)
+	image, err := os.ReadFile(filepath.Join(dir, "top.binary"))
+	if err != nil {
+		t.Fatalf("compile: %s", printed)
+	}
+	return string(image)
+}
+
+// recordP1Run returns what is recorded of the manifest's line run in a case that
+// holds files, which is to have problems or none.
+func recordP1Run(t *testing.T, run string, files map[string]string, problems bool) []langcov.Item {
+	t.Helper()
+	area := writeArea(t, "case c\n\tfile top.spin\n\trun "+run+"\n", files)
+	copyLedger(t, filepath.Dir(area))
+	m, err := p1run.Load(area, p1run.Focused)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return recordLanguage(t, func(t *testing.T, l *languageRun) {
+		judged, _, _ := p1Legs(area, m, p1run.Focused, p1Full)
+		j := judged[0].judgement(t, InProcess{}, &ownLegs{lines: &lineLeg{}, cache: &cacheLeg{}, language: l})
+		if (len(j.problems) > 0) != problems {
+			t.Fatalf("problems %q, want any: %v", j.problems, problems)
+		}
+		l.addP1("S/c", j)
+	})
+}
+
 // A P2 case gives its names when it compared an image or a listing with its
 // golden and they are equal, and is not a declared difference.
 func TestLanguageOfAP2Case(t *testing.T) {
 	const src = "PUB main() | x\n  waitms(x)\n"
-	golden := Suite{Name: "S", Args: fixed("-l", "-O"), Flow: FlowGolden, Compare: lstObjBin}
 	pre := Suite{Name: "S", Args: fixed("--regression", "preproc"), Flow: FlowFullPreproc}
 	alter := func(stem string) {
 		path := stem + ".bin.GOLD"
@@ -253,27 +304,19 @@ func TestLanguageOfAP2Case(t *testing.T) {
 	for _, tc := range []struct {
 		name     string
 		suite    Suite
-		src      string
 		edit     func(stem string)
 		declared Declarations
 		problems bool
 		want     bool
 	}{
-		{name: "judged", suite: golden, src: src, want: true},
-		{name: "its golden altered", suite: golden, src: src, edit: alter, problems: true},
-		{name: "its golden altered and declared", suite: golden, src: src, edit: alter, declared: Declarations{"S/c": "x"}, problems: true},
-		{name: "declared and equal", suite: golden, src: src, declared: Declarations{"S/c": "x"}},
-		{name: "only .pre compared", suite: pre, src: src},
+		{name: "judged", suite: goldenSuite, want: true},
+		{name: "its golden altered", suite: goldenSuite, edit: alter, problems: true},
+		{name: "its golden altered and declared", suite: goldenSuite, edit: alter, declared: Declarations{"S/c": "x"}, problems: true},
+		{name: "declared and equal", suite: goldenSuite, declared: Declarations{"S/c": "x"}},
+		{name: "only .pre compared", suite: pre},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			items := recordLanguage(t, func(t *testing.T, l *languageRun) {
-				c := newCaseRun(t, l.recording(InProcess{}), tc.suite, writeP2Case(t, tc.suite, tc.src, tc.edit))
-				c.run()
-				if c.result.Built == nil || (len(c.problems) > 0) != tc.problems {
-					t.Fatalf("problems %q, want any: %v", c.problems, tc.problems)
-				}
-				l.addP2("S/c", c, tc.declared)
-			})
+			items := recordP2Case(t, tc.suite, writeP2Case(t, tc.suite, src, tc.edit), tc.declared, tc.problems)
 			found := slices.ContainsFunc(items, func(it langcov.Item) bool { return it.Key.Name == "WAITMS" })
 			if found != tc.want || !tc.want && len(items) > 0 {
 				t.Errorf("recorded %v, want WAITMS: %v", items, tc.want)
@@ -287,46 +330,22 @@ func TestLanguageOfAP2Case(t *testing.T) {
 // expected file.
 func TestLanguageOfAP1Run(t *testing.T) {
 	const src = "PUB main\n  waitcnt(0)\n"
-	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, "top.spin"), []byte(src), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if r := (InProcess{}).Run(dir, []string{ownOpenSpinSwitch, "-q", "top.spin"}); r.ExitCode != 0 {
-		t.Fatalf("compile: %s%s", r.Stdout, r.Stderr)
-	}
-	image, err := os.ReadFile(filepath.Join(dir, "top.binary"))
-	if err != nil {
-		t.Fatal(err)
-	}
+	image := p1Image(t, src)
 	for _, tc := range []struct {
 		name, run, golden string
 		image             string
 		want              langcov.Basis // "" for nothing recorded
 	}{
-		{"judged", "top.spin quiet", "top.binary.GOLD", string(image), langcov.Golden},
-		{"its golden altered", "top.spin quiet", "top.binary.GOLD", string(image[:len(image)-1]) + "\x7f", ""},
-		{"corrected", "corrects=47 top.spin quiet", "top.binary.EXPECT", string(image), langcov.Reviewed},
+		{"judged", "top.spin quiet", "top.binary.GOLD", image, langcov.Golden},
+		{"its golden altered", "top.spin quiet", "top.binary.GOLD", image[:len(image)-1] + "\x7f", ""},
+		{"corrected", "corrects=47 top.spin quiet", "top.binary.EXPECT", image, langcov.Reviewed},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			files := map[string]string{"c/top.spin": src, "c/" + tc.golden: tc.image}
 			if tc.want == langcov.Reviewed {
 				files["c/top.binary.GOLD"] = "what the reference makes"
 			}
-			area := writeArea(t, "case c\n\tfile top.spin\n\trun "+tc.run+"\n", files)
-			copyLedger(t, filepath.Dir(area))
-			m, err := p1run.Load(area, p1run.Focused)
-			if err != nil {
-				t.Fatal(err)
-			}
-			items := recordLanguage(t, func(t *testing.T, l *languageRun) {
-				judged, _, _ := p1Legs(area, m, p1run.Focused, p1Full)
-				own := &ownLegs{lines: &lineLeg{}, cache: &cacheLeg{}, language: l}
-				j := judged[0].judgement(t, InProcess{}, own)
-				if (len(j.problems) > 0) != (tc.want == "") {
-					t.Fatalf("problems %q", j.problems)
-				}
-				l.addP1("S/c", j)
-			})
+			items := recordP1Run(t, tc.run, files, tc.want == "")
 			i := slices.IndexFunc(items, func(it langcov.Item) bool { return it.Key.Name == "WAITCNT" })
 			switch {
 			case tc.want == "" && len(items) > 0:
@@ -340,8 +359,7 @@ func TestLanguageOfAP1Run(t *testing.T) {
 
 // The errors of a P2 case that fails as its golden says are recorded, and with
 // the error of a name a later version adds, that version's refusal; those of a
-// case that differs from its golden, or is declared to, are not. A use of such a
-// name is one of its version.
+// case that differs from its golden, or is declared to, are not.
 func TestLanguageOfAP2CasesErrors(t *testing.T) {
 	const (
 		above    = "{Spin2_v52}\nCON\n  offsetof 5\n"
@@ -368,37 +386,13 @@ func TestLanguageOfAP2CasesErrors(t *testing.T) {
 				}
 			}
 			var got []string
-			for _, it := range recordLanguage(t, func(t *testing.T, l *languageRun) {
-				c := newCaseRun(t, l.recording(InProcess{}), except, file)
-				c.run()
-				if (len(c.problems) > 0) != tc.problems {
-					t.Fatalf("problems %q, want any: %v", c.problems, tc.problems)
-				}
-				l.addP2("S/c", c, tc.declared)
-			}) {
+			for _, it := range recordP2Case(t, except, file, tc.declared, tc.problems) {
 				got = append(got, it.Key.String())
 			}
 			if !slices.Equal(got, tc.want) {
 				t.Errorf("recorded %q, want %q", got, tc.want)
 			}
 		})
-	}
-
-	golden := Suite{Name: "S", Args: fixed("-l", "-O"), Flow: FlowGolden, Compare: lstObjBin}
-	src := "{Spin2_v45}\nPUB main() | x, y\n  byteswap(@x, @y, 4)\n"
-	items := recordLanguage(t, func(t *testing.T, l *languageRun) {
-		c := newCaseRun(t, l.recording(InProcess{}), golden, writeP2Case(t, golden, src, nil))
-		c.run()
-		l.addP2("S/c", c, nil)
-	})
-	var versions []string
-	for _, it := range items {
-		if it.Key.Kind == langform.Version {
-			versions = append(versions, it.Key.String())
-		}
-	}
-	if !slices.Equal(versions, []string{"p2 version v44 a name it adds, used"}) {
-		t.Errorf("versions recorded: %q", versions)
 	}
 }
 
@@ -409,11 +403,7 @@ func TestLanguageOfAP1RunsError(t *testing.T) {
 		src  = "PUB main\nDAT\n  fit x\n"
 		text = "p1 diagnostic error Undefined symbol"
 	)
-	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, "top.spin"), []byte(src), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	printed := string(InProcess{}.Run(dir, []string{ownOpenSpinSwitch, "-q", "top.spin"}).Stdout)
+	printed, _ := p1Top(t, src)
 	for _, tc := range []struct {
 		name, run, golden, text string
 		want                    langcov.Basis
@@ -427,20 +417,7 @@ func TestLanguageOfAP1RunsError(t *testing.T) {
 			if tc.want == langcov.Reviewed {
 				files["c/top.errout.GOLD"] = "top.spin(2:3) : error : What the reference says\n"
 			}
-			area := writeArea(t, "case c\n\tfile top.spin\n\trun "+tc.run+"\n", files)
-			copyLedger(t, filepath.Dir(area))
-			m, err := p1run.Load(area, p1run.Focused)
-			if err != nil {
-				t.Fatal(err)
-			}
-			items := recordLanguage(t, func(t *testing.T, l *languageRun) {
-				judged, _, _ := p1Legs(area, m, p1run.Focused, p1Full)
-				j := judged[0].judgement(t, InProcess{}, &ownLegs{lines: &lineLeg{}, cache: &cacheLeg{}, language: l})
-				if (len(j.problems) > 0) != (tc.want == "") {
-					t.Fatalf("problems %q", j.problems)
-				}
-				l.addP1("S/c", j)
-			})
+			items := recordP1Run(t, tc.run, files, tc.want == "")
 			switch {
 			case tc.want == "" && len(items) > 0:
 				t.Errorf("recorded %v, want nothing", items)
@@ -559,14 +536,139 @@ func TestLanguageFileIsOfAWholeRun(t *testing.T) {
 	}
 }
 
-// A name the compiler records that its list does not have is reported, and a
-// form is not a name.
-func TestUnlistedNames(t *testing.T) {
-	key := func(chip langform.Chip, name, form string) langcov.Item {
-		return langcov.Item{Key: langform.Key{Chip: chip, Kind: langform.Instruction, Name: name, Form: form}}
+// goldenSuite is a suite that compares the listing, the object and the image, of
+// a compile with DEBUG.
+var goldenSuite = Suite{Name: "S", Args: fixed("-l", "-O", "-d"), Flow: FlowGolden, Compare: lstObjBin}
+
+// recordOf returns the keys recorded of a case whose source for the chip is src,
+// and which equals its golden.
+func recordOf(t *testing.T, chip langform.Chip, src string) []langform.Key {
+	t.Helper()
+	var items []langcov.Item
+	if chip == langform.P1 {
+		items = recordP1Run(t, "top.spin quiet", map[string]string{"c/top.spin": src, "c/top.binary.GOLD": p1Image(t, src)}, false)
+	} else {
+		items = recordP2Case(t, goldenSuite, writeP2Case(t, goldenSuite, src, nil), nil, false)
 	}
-	items := []langcov.Item{key(langform.P1, "HUBOP", ""), key(langform.P1, "GETCT", ""), key(langform.P2, "GETCT", ""), key(langform.P2, "NONE", "S register")}
-	if got := unlistedNames(items); len(got) != 1 || got[0] != items[1].Key {
-		t.Errorf("got %v, want only %v", got, items[1].Key)
+	keys := make([]langform.Key, len(items))
+	for i, it := range items {
+		keys[i] = it.Key
+	}
+	return keys
+}
+
+// An element of any kind is recorded when a program uses it once, and is not
+// when that use is taken out.
+func TestAnElementGoesWithItsOnlyUse(t *testing.T) {
+	// Each line stands for the % of its program.
+	const (
+		p1Method = "VAR\n  long v[4]\nPUB main(a) | x\n  %\nPRI helper(y)\n"
+		p1Dat    = "PUB main\nDAT\n  org 0\n  %\n"
+		p1Con    = "CON\n  %\nPUB main | x\n  x := K\n"
+		p2Method = p1Method
+		p2Dat    = "PUB main()\nDAT\n  org 0\n  %\n"
+		p2Var    = "VAR\n  %\nPUB main()\n"
+		v45      = "{Spin2_v45}\nPUB main() | x, y\n  %\n"
+	)
+	tested := make(map[langform.Key]bool) // by chip and kind
+	for _, tc := range []struct {
+		program, with, without string
+		keys                   []string
+	}{
+		{p1Dat, "add 1, #2", "mov 1, #2", []string{"p1 instruction ADD", "p1 instruction ADD S #"}},
+		{p1Dat, "if_c mov 1, 2", "mov 1, 2", []string{"p1 condition IF_C"}},
+		{p1Dat, "mov 1, 2 wz", "mov 1, 2", []string{"p1 effect WZ", "p1 effect WZ first or only"}},
+		{p1Dat, "mov 1, ina", "mov 1, 2", []string{"p1 register INA"}},
+		{p1Dat, "fit 9", "long 9", []string{"p1 directive FIT", "p1 directive FIT with an operand"}},
+		{p1Dat, "mov 1, $", "mov 1, 2", []string{"p1 operand term $"}},
+		{p1Dat, "byte 1[2]", "byte 1", []string{"p1 keyword BYTE DAT, repeat count"}},
+		{p1Method, "x := a * 3", "x := a", []string{"p1 operator *", "p1 operator * run time"}},
+		{p1Method, "x := v[a]", "x := a", []string{"p1 variable VAR offset and index, read"}},
+		{p1Method, "waitcnt(a)", "x := a", []string{"p1 method WAITCNT"}},
+		{p1Method, "\\helper(a)", "x := a", []string{"p1 method method with \\, statement"}},
+		{p1Method, "x := cnt", "x := a", []string{"p1 register CNT"}},
+		{p1Method, "x := posx", "x := a", []string{"p1 constant POSX"}},
+		{p1Method, "abort a", "x := a", []string{"p1 keyword ABORT", "p1 keyword ABORT with a value"}},
+		{p1Method, "x := 1.5e3", "x := 1", []string{"p1 literal float exponent"}},
+		{p1Method, "x := a == 1", "x := a", []string{"p1 operator =="}},
+		{p1Con, "#4, K", "K = 4", []string{"p1 declaration CON enumerated from #start"}},
+		{p1Dat, "long 1, 2", "long 1", []string{"p1 separator ,"}},
+		{p1Con, "K = 4, _stack = 9", "K = 4", []string{"p1 constant _STACK set"}},
+
+		{p2Dat, "add 1, #2", "mov 1, #2", []string{"p2 instruction ADD", "p2 instruction ADD S #"}},
+		{p2Dat, "if_c mov 1, 2", "mov 1, 2", []string{"p2 condition IF_C"}},
+		{p2Dat, "add 1, 2 wcz", "add 1, 2", []string{"p2 effect WCZ", "p2 instruction ADD effect WCZ"}},
+		{p2Dat, "mov 1, ptra", "mov 1, 2", []string{"p2 register PTRA"}},
+		{p2Dat, "orgh", "long 9", []string{"p2 directive ORGH", "p2 directive ORGH DAT, no operand"}},
+		{p2Dat, "rdlong 1, ptra[3]", "rdlong 1, 2", []string{"p2 operand pointer PTRx[index]"}},
+		{p2Dat, "long 1, 2", "long 1", []string{"p2 separator ,"}},
+		{p2Method, "x := a * 3", "x := a", []string{"p2 operator *", "p2 operator * run time"}},
+		{p2Method, "x := byte[a][a]", "x := a", []string{"p2 variable BYTE[address] with an index, read"}},
+		{p2Method, "waitms(a)", "x := a", []string{"p2 method WAITMS"}},
+		{p2Method, "\\helper(a)", "x := a", []string{"p2 method method with \\, statement"}},
+		{p2Method, "x := p_oe", "x := a", []string{"p2 constant P_OE"}},
+		{p2Method, "abort a", "x := a", []string{"p2 keyword ABORT", "p2 keyword ABORT with a value"}},
+		{p2Method, "debug(udec(a))", "x := a", []string{"p2 debug-command UDEC", "p2 keyword DEBUG"}},
+		{p2Method, "x := 1.5e3", "x := 1", []string{"p2 literal float exponent"}},
+		{p2Method, "pinh(4 addpins 1)", "pinh(4)", []string{"p2 operator ADDPINS"}},
+		{p2Var, "word w", "long w", []string{"p2 declaration VAR WORD"}},
+		{v45, "byteswap(@x, @y, 4)", "bytemove(@x, @y, 4)", []string{"p2 version v44 a name it adds, used", "p2 method BYTESWAP"}},
+	} {
+		t.Run(tc.keys[0], func(t *testing.T) {
+			var keys []langform.Key
+			for _, line := range tc.keys {
+				k, err := langform.Parse(line)
+				if err != nil {
+					t.Fatal(err)
+				}
+				keys = append(keys, k)
+				tested[langform.Key{Chip: k.Chip, Kind: k.Kind}] = true
+			}
+			with := recordOf(t, keys[0].Chip, strings.Replace(tc.program, "%", tc.with, 1))
+			without := recordOf(t, keys[0].Chip, strings.Replace(tc.program, "%", tc.without, 1))
+			if missing := langform.Except(keys, with); len(missing) > 0 {
+				t.Errorf("with its use, %v not recorded; recorded %v", missing, with)
+			}
+			if left := langform.Except(keys, without); len(left) != len(keys) {
+				t.Errorf("with its use taken out, only %v of %v not recorded", left, keys)
+			}
+		})
+	}
+
+	elements, err := langcov.Elements(repoRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range elements {
+		kind := langform.Key{Chip: k.Chip, Kind: k.Kind}
+		// A program that has an error compiles to nothing.
+		if k.Kind != langform.Diagnostic && !tested[kind] {
+			t.Errorf("no line here uses a %v %v", k.Chip, k.Kind)
+			tested[kind] = true
+		}
+	}
+}
+
+// A name in a comment, a string, or text a condition leaves out is no use of it.
+func TestANameInNoCodeIsNotRecorded(t *testing.T) {
+	const code = "PUB main(a) | x\n  x := a\n"
+	for _, tc := range []struct {
+		chip        langform.Chip
+		where       string
+		plain, with string
+	}{
+		{langform.P1, "a comment", code, code + "  ' waitcnt(cnt)\n  { waitcnt(cnt) }\n"},
+		{langform.P1, "a string", "PUB main(a)\n  a := string(\"xxxxxxx\")\n", "PUB main(a)\n  a := string(\"waitcnt\")\n"},
+		{langform.P1, "an inactive condition", code, code + "#ifdef NOSUCH\n  waitcnt(cnt)\n#endif\n"},
+		{langform.P2, "a comment", code, code + "  ' waitms(a)\n  { waitms(a) }\n"},
+		{langform.P2, "a string", "PUB main(a)\n  a := string(\"xxxxxx\")\n", "PUB main(a)\n  a := string(\"waitms\")\n"},
+		{langform.P2, "an inactive condition", code, code + "#ifdef NOSUCH\n  waitms(a)\n#endif\n"},
+	} {
+		t.Run(tc.chip.String()+" "+tc.where, func(t *testing.T) {
+			plain, with := recordOf(t, tc.chip, tc.plain), recordOf(t, tc.chip, tc.with)
+			if !slices.Equal(with, plain) {
+				t.Errorf("recorded %v more and %v less than without the name", langform.Except(with, plain), langform.Except(plain, with))
+			}
+		})
 	}
 }

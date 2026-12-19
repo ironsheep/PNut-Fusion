@@ -15,29 +15,11 @@ import (
 	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/langform"
-	p1symbols "github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
-	p2symbols "github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/tools/langcov"
 )
 
 // languageRecordName is the language record's name in a report's folder.
 const languageRecordName = "language.tsv"
-
-// languageElements are the names and forms of both languages, the list the
-// language record is held to. The errors among them are read from the source of
-// the repository at root.
-func languageElements(root string) ([]langform.Key, error) {
-	keys := slices.Concat(p1symbols.LanguageNames(), p1symbols.LanguageForms(),
-		p2symbols.LanguageNames(), p2symbols.LanguageForms(), p2symbols.LanguageVersions())
-	for _, chip := range []langform.Chip{langform.P1, langform.P2} {
-		texts, err := langcov.ReadErrorTexts(root, chip)
-		if err != nil {
-			return nil, notEvaluable("the errors of the compiler: %v", err)
-		}
-		keys = append(keys, texts.Keys()...)
-	}
-	return keys, nil
-}
 
 // count is how many of a number of things are covered. Its text, in the files
 // the reports keep, is "covered/all".
@@ -191,10 +173,8 @@ func judgeLanguage(list []langform.Key, items []langcov.Item, notes map[langform
 	for _, g := range l.groups {
 		slices.SortStableFunc(g.elements, func(a, b element) int { return cmp.Compare(min(a.Cases, 1), min(b.Cases, 1)) })
 	}
-	for _, it := range items {
-		if it.Key.Form == "" && !listed[it.Key] {
-			return nil, notEvaluable("the language record has the name %v, which the language does not: it is not this tree's record", it.Key)
-		}
+	if unlisted := langcov.Unlisted(items, list); len(unlisted) > 0 {
+		return nil, notEvaluable("the language record has %v, which the language does not: it is not this tree's record", unlisted[0])
 	}
 	for _, it := range last.items {
 		if !listed[it.Key] {

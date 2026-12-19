@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -112,6 +113,13 @@ func TestJudgeLanguage(t *testing.T) {
 	if l, err = judgeLanguage(list, items(add), nil, lastLanguage{}); err != nil || len(l.changed) > 0 || l.change(0, 0) != "first figures" {
 		t.Errorf("the first release with a record: %v, changed %v", err, l.changed)
 	}
+
+	for _, k := range []langform.Key{gone, key1(langform.Instruction, "ADD", "gone")} {
+		var exit *exitError
+		if _, err := judgeLanguage(list, items(add, k), nil, lastLanguage{}); !errors.As(err, &exit) || exit.code != exitNotEvaluable || !strings.Contains(exit.msg, k.String()) {
+			t.Errorf("a record with %v, which is not on the list: %v", k, err)
+		}
+	}
 }
 
 // The largest holes come first, and there are no more than ten.
@@ -134,7 +142,7 @@ func TestLargestHoles(t *testing.T) {
 
 // Every kind of the languages' elements has a title.
 func TestKindTitles(t *testing.T) {
-	elements, err := languageElements(repoRoot(t))
+	elements, err := langcov.Elements(repoRoot(t))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -167,7 +175,7 @@ func TestReportFiguresAgree(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("exit %d: %s", code, errw)
 	}
-	elements, err := languageElements(f.root)
+	elements, err := langcov.Elements(f.root)
 	if err != nil {
 		t.Fatal(err)
 	}
