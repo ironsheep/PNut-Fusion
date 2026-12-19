@@ -309,7 +309,11 @@ func readLanguage(o options, last lastLanguage) (*language, error) {
 	if err != nil {
 		return nil, err
 	}
-	return judgeLanguage(languageElements(), items, notes, last)
+	elements, err := languageElements(o.in.root)
+	if err != nil {
+		return nil, err
+	}
+	return judgeLanguage(elements, items, notes, last)
 }
 
 // figures are what one run measured: of our code, of OpenSpin and of the two

@@ -58,6 +58,16 @@ func TestBitfieldNeedsABracket(t *testing.T) {
 	}
 }
 
+// A conversion needs a value. Measured on pnut-ts 1.55.13, which gives each the
+// same error.
+func TestConversionNeedsAValue(t *testing.T) {
+	for _, name := range []string{"float", "round", "trunc"} {
+		src := "PUB main() | x\n  x := " + name + "(n())\nPRI n()\n"
+		_, err := assemble(t, src)
+		wantError(t, src, err, errtext.MethodNoResults, 2)
+	}
+}
+
 // Variable-length operands take the shortest form that holds the value:
 // 7 bits a byte for RFVAR, the top bit of the field the sign for RFVARS.
 func TestRfvarBoundaries(t *testing.T) {

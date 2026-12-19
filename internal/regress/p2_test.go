@@ -11,6 +11,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/compile"
 	"github.com/ironsheep/PNut-Fusion/internal/testkit"
 )
@@ -194,6 +195,8 @@ type caseRun struct {
 	problems []string
 	// compared says that an image or a listing was compared with its golden.
 	compared bool
+	// errors are the errors of the golden that the case's were compared with.
+	errors []listError
 }
 
 func newCaseRun(t *testing.T, runner Runner, suite Suite, file string) *caseRun {
@@ -329,6 +332,8 @@ func (c *caseRun) flowExcept() {
 				c.fail("(MISSING) exception file\n%s", c.diagnostics())
 			} else if err := CompareException(c.out(".errout"), c.gold(".errout")); err != nil {
 				c.fail(".errout: %v", err)
+			} else {
+				c.errors = goldenErrors(c.t, c.gold(".errout"))
 			}
 		}
 	}
@@ -339,6 +344,23 @@ func (c *caseRun) flowExcept() {
 			}
 		}
 	}
+}
+
+// goldenErrors reads the errors of an .errout golden. One that says only that the
+// source is refused has none.
+func goldenErrors(t *testing.T, gold string) []listError {
+	t.Helper()
+	data, err := os.ReadFile(gold)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var errs []listError
+	for _, line := range jsstr.SplitSpaceCR(string(data)) {
+		if e, ok := parseDiagnostic(line); ok && e.Text != "" {
+			errs = append(errs, e)
+		}
+	}
+	return errs
 }
 
 // flowLarge ports LARGE-tests/pnut-ts-large.test.ts: each artifact with a

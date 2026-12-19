@@ -12,7 +12,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/langform"
 	"github.com/ironsheep/PNut-Fusion/internal/p1corpus"
+	"github.com/ironsheep/PNut-Fusion/internal/tools/langcov"
 )
 
 // TestMultiError judges the multi-error areas (MultiErrorSuites):
@@ -229,6 +231,11 @@ func runMultiErrorSuite(t *testing.T, suite MultiErrorSuite, runner Runner, refe
 	if err != nil {
 		t.Fatal(err)
 	}
+	record := language.begin(t, runner)
+	chip := langform.P2
+	if suite.Target == TargetP1 {
+		chip = langform.P1
+	}
 	var cases atomic.Int64
 	start := time.Now()
 	t.Cleanup(func() {
@@ -244,12 +251,36 @@ func runMultiErrorSuite(t *testing.T, suite MultiErrorSuite, runner Runner, refe
 	for _, c := range area.m.Cases {
 		t.Run(c.Name, func(t *testing.T) {
 			t.Parallel()
-			for _, problem := range area.flowMultiError(runner, c, reference, *updateErrLists, t.TempDir) {
+			problems := area.flowMultiError(runner, c, reference, *updateErrLists, t.TempDir)
+			for _, problem := range problems {
 				t.Errorf("%s: %s", c.Name, problem)
+			}
+			if record != nil && len(problems) == 0 {
+				list, basis, err := area.judgedList(c)
+				if err != nil {
+					t.Fatal(err)
+				}
+				record.addErrors(suite.Name+"/"+c.Name, basis, chip, list)
 			}
 			cases.Add(1)
 		})
 	}
+}
+
+// judgedList returns the errors a run of case c by PNut-Fusion's compiler is held
+// to: those of its list its limit lets it report, and the kind of file the list
+// is.
+func (a *multiErrorArea) judgedList(c p1corpus.Case) ([]listError, langcov.Basis, error) {
+	name, basis := a.goldPath(c), langcov.Golden
+	if correctsD9(c.Runs[0]) {
+		name, basis = expectPath(name), langcov.Reviewed
+	}
+	list, err := readErrList(name)
+	if err != nil {
+		return nil, "", err
+	}
+	reported, _ := expectedOwnLines(list, c.Runs[0].MaxErrors)
+	return reported, basis, nil
 }
 
 // TestMultiErrorAreasKeepTheRules applies every step of every case of the

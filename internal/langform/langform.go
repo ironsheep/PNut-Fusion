@@ -80,6 +80,12 @@ const (
 	// Declaration is what a program declares: a constant, a variable, an object.
 	// It has forms, and is no name of the language.
 	Declaration
+	// Version is a version of the language that adds names to it. Its forms are
+	// the two sides of it: a name it adds, used, and refused below it.
+	Version
+	// Diagnostic is an error of the compiler's. It has the texts of the errors
+	// as its forms, and is no name of the language.
+	Diagnostic
 )
 
 var kindNames = [...]string{
@@ -98,6 +104,8 @@ var kindNames = [...]string{
 	Operand:      "operand",
 	Literal:      "literal",
 	Declaration:  "declaration",
+	Version:      "version",
+	Diagnostic:   "diagnostic",
 }
 
 func (k Kind) String() string {

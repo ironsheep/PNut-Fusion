@@ -5,6 +5,7 @@ import (
 	"unicode/utf16"
 
 	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/source"
@@ -214,7 +215,7 @@ func (l *lexer) scan() error {
 	case c == '%':
 		return l.percent()
 	case c == '}':
-		return l.lexical(`"}" must be preceeded by "{" to form a comment`, 1)
+		return l.lexical(errtext.StrayClosingBrace, 1)
 	case isNameStart(c):
 		return l.name(first)
 	default:
@@ -233,7 +234,7 @@ func (l *lexer) name(first bool) error {
 		n++
 	}
 	if n > maxNameLen {
-		return l.lexical("Symbol exceeds 30 characters", n)
+		return l.lexical(errtext.SymbolTooLong, n)
 	}
 	name := l.upperText(n)
 	t := Token{Type: spin2.TypeUndefined, Name: name, Len: n}
@@ -262,7 +263,7 @@ func (l *lexer) operator() error {
 		if hi := l.unit(0); hi >= 0xD800 && hi < 0xDC00 && l.unit(1) >= 0xDC00 && l.unit(1) < 0xE000 {
 			width = 2
 		}
-		return l.lexical("Unrecognized character", width)
+		return l.lexical(errtext.UnrecognizedCharacter, width)
 	}
 	t := Token{Type: op.Type, Name: op.Text, Len: len(op.Text)}
 	if op.Type == spin2.TypeOp {
@@ -306,9 +307,9 @@ func (l *lexer) str() error {
 	end := l.indexOf('"', 1)
 	switch {
 	case end < 0:
-		return l.fail("Expected a terminating quote")
+		return l.fail(errtext.NoClosingQuote)
 	case end == 1:
-		return l.lexical("Empty string (m021)", 2)
+		return l.lexical(errtext.EmptyString, 2)
 	}
 	l.chars(1, end, l.pos)
 	l.skip(end + 1)
@@ -364,7 +365,7 @@ func (l *lexer) skipDocComment() error {
 		}
 		l.nextLine()
 		if l.eof {
-			return l.fail(`Expected "}}"`)
+			return l.fail(errtext.NoClosingDocBrace)
 		}
 	}
 }
@@ -380,7 +381,7 @@ func (l *lexer) skipComment() error {
 		if i < 0 {
 			l.nextLine()
 			if l.eof {
-				return l.fail(`Expected "}"`)
+				return l.fail(errtext.NoClosingBrace)
 			}
 			continue
 		}
@@ -417,14 +418,14 @@ func (l *lexer) emit(t Token) {
 	l.toks = append(l.toks, t)
 }
 
-func (l *lexer) fail(msg string) error {
-	return &Error{File: l.line.File, Line: l.line.Num, Msg: msg}
+func (l *lexer) fail(msg errtext.Error) error {
+	return &Error{File: l.line.File, Line: l.line.Num, Msg: string(msg)}
 }
 
 // lexical reports the error msg of the element of n units the scan is at. A
 // lexing that stops at its first error returns it. One that goes on notes it,
 // skips the element and emits a Broken term in its place, and returns nil.
-func (l *lexer) lexical(msg string, n int) error {
+func (l *lexer) lexical(msg errtext.Error, n int) error {
 	if err := l.soft(msg); err != nil {
 		return err
 	}
@@ -436,11 +437,11 @@ func (l *lexer) lexical(msg string, n int) error {
 // soft reports the error msg at the scan, one a lexing that goes on can go on
 // from: it notes it and returns nil. A lexing that stops at its first error
 // returns it.
-func (l *lexer) soft(msg string) error {
+func (l *lexer) soft(msg errtext.Error) error {
 	if !l.resume {
 		return l.fail(msg)
 	}
-	l.errs = append(l.errs, &Error{File: l.line.File, Line: l.line.Num, Col: l.column(l.pos), Msg: msg})
+	l.errs = append(l.errs, &Error{File: l.line.File, Line: l.line.Num, Col: l.column(l.pos), Msg: string(msg)})
 	return nil
 }
 

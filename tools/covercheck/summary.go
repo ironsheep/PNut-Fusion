@@ -34,6 +34,8 @@ var kindTitles = map[langform.Kind]string{
 	langform.Operand:      "Assembly operands",
 	langform.Literal:      "Numbers and strings",
 	langform.Declaration:  "Declarations",
+	langform.Version:      "Language versions",
+	langform.Diagnostic:   "Error messages",
 }
 
 // maxHoles is how many of the groups with the most left to cover the summary

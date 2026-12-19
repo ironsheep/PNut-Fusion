@@ -38,6 +38,9 @@ func newFixture(t *testing.T) *fixture {
 	f.write("coverage/reviewed.json", goodReview)
 	f.write("dist/coverage/language.tsv", languageRecord)
 	f.write("coverage/language-notes.json", `{"notes":[]}`)
+	for _, dir := range []string{"internal/p1/errtext", "internal/p2/errtext", "internal/p2/pfloat"} {
+		f.write(dir+"/errors.go", "package p\n\ntype Error string\n\nconst First Error = \"Expected "+dir+"\"\n")
+	}
 	f.write("dist/p1-refcover/run.stamp", gcovStamp)
 	f.write("dist/p1-refcover/lines.tsv", gcovLines)
 	return f

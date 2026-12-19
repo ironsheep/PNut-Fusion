@@ -1,6 +1,10 @@
 package token
 
-import "unicode/utf16"
+import (
+	"unicode/utf16"
+
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
+)
 
 // checkTickBraces checks the braces in the text of a backtick string, which
 // ends at index end of the rest, the way PNut's own reader sees them. The text
@@ -21,7 +25,7 @@ func (l *lexer) checkTickBraces(end int) error {
 		case '\'':
 			return nil
 		case '}':
-			if err := l.soft(`"}" must be preceeded by "{" to form a comment`); err != nil {
+			if err := l.soft(errtext.StrayClosingBrace); err != nil {
 				return err
 			}
 			i++

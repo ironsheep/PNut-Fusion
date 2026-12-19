@@ -134,7 +134,11 @@ func TestLargestHoles(t *testing.T) {
 
 // Every kind of the languages' elements has a title.
 func TestKindTitles(t *testing.T) {
-	for _, k := range languageElements() {
+	elements, err := languageElements(repoRoot(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range elements {
 		if kindTitles[k.Kind] == "" {
 			t.Errorf("%v has no title", k.Kind)
 		}
@@ -163,8 +167,12 @@ func TestReportFiguresAgree(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("exit %d: %s", code, errw)
 	}
+	elements, err := languageElements(f.root)
+	if err != nil {
+		t.Fatal(err)
+	}
 	p1, p1Forms, p2 := 0, 0, 0
-	for _, k := range languageElements() {
+	for _, k := range elements {
 		switch {
 		case k.Form != "" && k.Chip == langform.P1:
 			p1Forms++

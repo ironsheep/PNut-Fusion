@@ -375,6 +375,9 @@ type p1Judgement struct {
 	problems []string
 	// compared says that the image the run writes was compared with a golden.
 	compared bool
+	// refused is the error of a run that must fail, as the text it was compared
+	// with has it.
+	refused *listError
 	// trees counts the object trees the unified leg held to a map.
 	trees treeCount
 }
@@ -457,6 +460,8 @@ func (j *p1Judgement) compare() {
 		j.compareFailureExit()
 		if d := textDifference(r.Stdout, errout); d != "" {
 			j.fail(n.Errout, "stdout differs: %s", d)
+		} else if e, ok := parseOpenSpinError(errout); ok {
+			j.refused = &e
 		}
 		j.requireNoOutput(n.Errout)
 		return

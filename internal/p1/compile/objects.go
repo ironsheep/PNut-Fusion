@@ -314,7 +314,7 @@ func (o *Object) addConstant(e objfile.Entry, file int) {
 func (o *Object) badObject(i int) *token.Error {
 	at := o.objFileAt[i]
 	return &token.Error{
-		Msg:   errtext.Error("Invalid object file " + o.ObjFiles[i] + ".OBJ"),
+		Msg:   errtext.InvalidObjectFile(o.ObjFiles[i]),
 		Start: at.start, End: at.end, Pos: o.Text.Position(at.start),
 	}
 }

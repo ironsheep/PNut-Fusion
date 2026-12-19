@@ -1,6 +1,7 @@
 package token
 
 import (
+	"github.com/ironsheep/PNut-Fusion/internal/p2/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/pfloat"
 	"github.com/ironsheep/PNut-Fusion/internal/p2/spin2"
 )
@@ -14,7 +15,7 @@ func (l *lexer) decimal() error {
 	if next := l.unit(end); next == '.' && isDigit(l.unit(end+1)) || next == 'E' || next == 'e' {
 		bits, n, err := pfloat.Scan(l.ascii())
 		if err != nil {
-			return l.lexical(err.Error(), l.floatLen(end))
+			return l.lexical(errtext.Error(err.Error()), l.floatLen(end))
 		}
 		text := l.upperText(n)
 		l.skip(n)
@@ -50,7 +51,7 @@ func (l *lexer) percent() error {
 			for isNameChar(l.unit(n)) {
 				n++
 			}
-			return l.lexical("Invalid double-binary number", n)
+			return l.lexical(errtext.BadQuaternary, n)
 		}
 		return l.integer(2, l.run(2, isQuat), 4)
 	case isBin(l.unit(1)):
@@ -71,9 +72,9 @@ func (l *lexer) packed() error {
 	n := l.indexOf('"', 2) - 2
 	switch {
 	case n == 0:
-		return l.lexical("Empty string (m022)", n+3)
+		return l.lexical(errtext.EmptyPacked, n+3)
 	case n > 4:
-		return l.lexical("No more than 4 characters can be packed into a long", n+3)
+		return l.lexical(errtext.PackedTooLong, n+3)
 	}
 	var v int64
 	for i := range n {
@@ -97,7 +98,7 @@ func (l *lexer) integer(start, end int, radix uint64) error {
 		}
 		v = v*radix + digitValue(c)
 		if v > 0xFFFFFFFF {
-			return l.lexical("Constant exceeds 32 bits", end)
+			return l.lexical(errtext.IntegerTooBig, end)
 		}
 	}
 	text := l.upperText(end)

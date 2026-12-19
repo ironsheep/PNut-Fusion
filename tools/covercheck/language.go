@@ -24,10 +24,19 @@ import (
 const languageRecordName = "language.tsv"
 
 // languageElements are the names and forms of both languages, the list the
-// language record is held to.
-func languageElements() []langform.Key {
-	return slices.Concat(p1symbols.LanguageNames(), p1symbols.LanguageForms(),
-		p2symbols.LanguageNames(), p2symbols.LanguageForms())
+// language record is held to. The errors among them are read from the source of
+// the repository at root.
+func languageElements(root string) ([]langform.Key, error) {
+	keys := slices.Concat(p1symbols.LanguageNames(), p1symbols.LanguageForms(),
+		p2symbols.LanguageNames(), p2symbols.LanguageForms(), p2symbols.LanguageVersions())
+	for _, chip := range []langform.Chip{langform.P1, langform.P2} {
+		texts, err := langcov.ReadErrorTexts(root, chip)
+		if err != nil {
+			return nil, notEvaluable("the errors of the compiler: %v", err)
+		}
+		keys = append(keys, texts.Keys()...)
+	}
+	return keys, nil
 }
 
 // count is how many of a number of things are covered. Its text, in the files

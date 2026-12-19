@@ -6,6 +6,174 @@
    "name": "CALLD",
    "form": "#address with an effect",
    "reason": "The chip has CALLD D,#address with WC, WZ or WCZ. PNut v55 and pnut-ts 1.55.13 refuse it with \"This effect is not allowed for this instruction\", and PNut-Fusion refuses it as they do, so no expected output exists."
+  },
+  {
+   "chip": "p1",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "CALL symbol must not exceed 252 characters",
+   "reason": "OpenSpin's text. Parallax's limit of 30 characters for a name refuses the name first, so PNut-Fusion does not print it (entry 20 of testdata/p1/OPENSPIN-DEFECTS.md)."
+  },
+  {
+   "chip": "p1",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Expected a binary operator or \")\"",
+   "reason": "OpenSpin has the text and no code that prints it."
+  },
+  {
+   "chip": "p1",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Integer not allowed in floating-point expression",
+   "reason": "OpenSpin's text. Parallax's compiler reports every mix of an integer and a float as \"Floating-point not allowed in integer expression\", and PNut-Fusion does as it does (entry 23 of testdata/p1/OPENSPIN-DEFECTS.md)."
+  },
+  {
+   "chip": "p1",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Internal",
+   "reason": "OpenSpin's guard against a kind of block or variable it does not have. PNut-Fusion has no such place."
+  },
+  {
+   "chip": "p1",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Internal DAT file not found",
+   "reason": "A guard: every file the FILE lines name is read, and a missing one refused, before the DAT blocks are assembled."
+  },
+  {
+   "chip": "p1",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Symbol table is full",
+   "reason": "OpenSpin has the text and no code that prints it."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "DAT file not found […]",
+   "reason": "A guard: the files of all FILE lines are looked for before the DAT blocks are assembled, and a missing one is refused there, with \"(preload)\" after this text."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "ERROR: couldn't find existing structure RCD#…",
+   "reason": "A guard: a structure's number is one the compiler gave it, and always has its record."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "ERROR[INTERNAL] file […] missing from mid-pass list of data files",
+   "reason": "A guard: the file was entered in the list just before it is looked up there."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "ERROR[INTERNAL]: failed to decode object symbol type (…) for […]",
+   "reason": "A guard: the interface of a child object is the one the compiler wrote in the same run."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Expected \"..\"",
+   "reason": "A guard: a pin field is compiled as a range only after its \"..\" was seen."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Expected \"=\", or \"(\"",
+   "reason": "A guard: the first pass over the CON blocks refuses such a STRUCT line, with \"Expected \"(\" or \"=\"\"."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Expected BYTE/WORD/LONG",
+   "reason": "A guard: a variable is compiled with a size override only after the size was read."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Expected WITH",
+   "reason": "A guard: REPEAT count WITH variable is compiled as that only after its WITH was seen."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Expected integer constant",
+   "reason": "A guard: a bitfield is compiled as a constant one only after its bounds were read as constants."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Internal error! - ci_next_quit()",
+   "reason": "A guard: the blocks a NEXT or QUIT leaves are of the kinds the compiler opened."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Internal error! - optimizeBlock() replay differs from a real compile",
+   "reason": "The compiler's check of itself: it is printed only for a defect of the compiler."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Invalid object image found for file: …",
+   "reason": "A guard: the image of a child object is the one the compiler wrote in the same run."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "LOOP EXCEEDED EMPTY BUFFER",
+   "reason": "A guard: the table of objects and methods the compiler writes always has an end."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "NO Elements",
+   "reason": "A guard: the elements of a source always have the end of the file, so there is one at least."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "ORG/ORGH inline block is empty",
+   "reason": "A guard: the END of an inline block is assembled as a RET, so no block is empty."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "Off end of Element List",
+   "reason": "A guard: the elements of a source always end with the end of the file."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "[CODE] unknown built-in method bytecode",
+   "reason": "A guard: every built-in method is in the table it is looked up in."
+  },
+  {
+   "chip": "p2",
+   "kind": "diagnostic",
+   "name": "error",
+   "form": "this operation NOT YET IMPLEMENTED",
+   "reason": "A guard: every operator of the language has its computation."
   }
  ]
 }

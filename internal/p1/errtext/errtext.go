@@ -4,10 +4,10 @@
 // A text is the message exactly as the compiler prints it after
 // "file(line:column) : error : ". The texts are OpenSpin's 118, in OpenSpin's
 // order, from OpenSpin d1991aa PropellerCompiler/ErrorStrings.cpp; the line of
-// that file is given beside each one. Two of them state a limit the compiler
-// does not have, and say the one it has instead (SymbolTooLong, TooManyDatSymbols, TooManyLocals).
-// The texts after OpenSpin's are PNut-Fusion's own, for mistakes OpenSpin lets
-// through.
+// that file is given beside each one. Three of them state a limit the compiler
+// does not have, and say the one it has instead (SymbolTooLong,
+// TooManyDatSymbols, TooManyLocals). The functions after them make the texts
+// that name a size or a file.
 package errtext
 
 import (
@@ -178,4 +178,12 @@ func ObjectExceeds(limit int) Error {
 		return ObjectTooBig
 	}
 	return Error("Object exceeds " + strconv.Itoa(limit) + " bytes (before distilling)")
+}
+
+// InvalidObjectFile is the text for the child object name, whose object file a
+// parent cannot use. OpenSpin prints it with no place, and with the wrong name
+// for a child that is not the first (OpenSpin d1991aa
+// PropellerCompiler.cpp:913-922).
+func InvalidObjectFile(name string) Error {
+	return Error("Invalid object file " + name + ".OBJ")
 }

@@ -26,6 +26,32 @@ const (
 	NoEndOfFile Error = "Off end of Element List"
 )
 
+// Texts of the lexer.
+const (
+	// StrayClosingBrace is a } outside a comment.
+	StrayClosingBrace Error = `"}" must be preceeded by "{" to form a comment`
+	// SymbolTooLong is a name of more than 30 characters.
+	SymbolTooLong Error = "Symbol exceeds 30 characters"
+	// UnrecognizedCharacter is a character no element starts with.
+	UnrecognizedCharacter Error = "Unrecognized character"
+	// NoClosingQuote is a string the line ends before the end of.
+	NoClosingQuote Error = "Expected a terminating quote"
+	// EmptyString is "".
+	EmptyString Error = "Empty string (m021)"
+	// EmptyPacked is %"".
+	EmptyPacked Error = "Empty string (m022)"
+	// PackedTooLong is a %"abcd" of more than four characters.
+	PackedTooLong Error = "No more than 4 characters can be packed into a long"
+	// NoClosingBrace is a { comment the file ends before the end of.
+	NoClosingBrace Error = `Expected "}"`
+	// NoClosingDocBrace is a {{ comment the file ends before the end of.
+	NoClosingDocBrace Error = `Expected "}}"`
+	// BadQuaternary is a %% with no quaternary digit after it.
+	BadQuaternary Error = "Invalid double-binary number"
+	// IntegerTooBig is an integer that does not fit a long.
+	IntegerTooBig Error = "Constant exceeds 32 bits"
+)
+
 // Texts of the constant evaluator.
 const (
 	// ExpectedTerm is an expression term that is not a constant, a unary

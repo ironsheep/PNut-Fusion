@@ -289,7 +289,7 @@ coverage-compare:
 # covers.
 language-coverage:
 	@mkdir -p $(LANGDIR)
-	@PNUT_FUSION_REGRESS=1 PNUT_FUSION_LANGUAGE=$(CURDIR)/$(LANGDIR)/language.tsv go test -count=1 -timeout 60m -run '^(TestP1|TestP2|TestP2Include)$$' ./internal/regress > $(LANGDIR)/go-test.log 2>&1 || { cat $(LANGDIR)/go-test.log; exit 1; }
+	@PNUT_FUSION_REGRESS=1 PNUT_FUSION_LANGUAGE=$(CURDIR)/$(LANGDIR)/language.tsv go test -count=1 -timeout 60m -run '^(TestP1|TestP2|TestP2Include|TestMultiError)$$' ./internal/regress > $(LANGDIR)/go-test.log 2>&1 || { cat $(LANGDIR)/go-test.log; exit 1; }
 	@go run ./tools/covercheck -language-report $(LANGDIR) -language $(LANGDIR)/language.tsv -language-notes $(COVNOTES) -history $(COVREPORT)
 
 # Run locally on the tree to be tagged; GitHub runs none of it. Any later edit

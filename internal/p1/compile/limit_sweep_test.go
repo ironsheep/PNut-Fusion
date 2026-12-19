@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/ironsheep/PNut-Fusion/internal/linetable"
+	"github.com/ironsheep/PNut-Fusion/internal/p1/errtext"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/symbols"
 	"github.com/ironsheep/PNut-Fusion/internal/p1/token"
 )
@@ -29,6 +30,33 @@ func toldWithLimit(t *testing.T, src string, limit int) (told []string, end *tok
 		return true
 	}
 	return told, runStages(o)
+}
+
+// Wherever in a method the image's limit falls, the compile ends with the error
+// of the limit: in the pop, the jump and the address of a QUIT, in a change of a
+// variable, and in the rest.
+func TestTheImagesLimitFallsAnywhereInAMethod(t *testing.T) {
+	const src = "VAR\n  long v[4]\nPUB main | t\n  repeat\n    case t\n      1: quit\n      2: next\n    v[t]++\n    t := v[1]--\n"
+	compileIn := func(limit int) (int, *token.Error) {
+		img := NewImage(limit, &linetable.Table{})
+		if err := img.Reserve(4); err != nil {
+			t.Fatal(err)
+		}
+		err := runStages(&Object{Text: lexText(src), Symbols: symbols.NewTable(), Image: img, Doc: 1})
+		return len(img.Bytes()), err
+	}
+	size, err := compileIn(defaultLimit)
+	if err != nil {
+		t.Fatalf("the compile failed: %s at line %d", err.Msg, err.Pos.Line)
+	}
+	for limit := 4; limit < size; limit++ {
+		if _, err := compileIn(limit); err == nil || !errtext.IsLimit(err.Msg) {
+			t.Errorf("a limit of %d bytes for an image of %d: error %v", limit, size, err)
+		}
+	}
+	if _, err := compileIn(size); err != nil {
+		t.Errorf("an image of its limit's size, %d: %v", size, err)
+	}
 }
 
 // However many errors a compile is let tell, it tells the first of the errors it

@@ -4,8 +4,9 @@ import "testing"
 
 // texts is every text in OpenSpin's order, each beside the string OpenSpin
 // d1991aa PropellerCompiler/ErrorStrings.cpp:15-132 holds at its index, but
-// for the two limits OpenSpin's texts misstate: 256 cases where it says 64,
-// and 8192 local variables where it says 4096.
+// for the three limits that are not OpenSpin's: names of 30 characters where it
+// says 256, 1024 DAT symbols where it says 1,048,576, and 8192 local variables
+// where it says 4096.
 var texts = []struct {
 	got  Error
 	want string
@@ -146,8 +147,8 @@ func TestTexts(t *testing.T) {
 	}
 }
 
-// The texts PNut-Fusion adds: an object over a limit other than the default
-// one, which the text names.
+// The texts that name what they are of: an object over a limit other than the
+// default one, and an object file a parent cannot use.
 func TestOwnTexts(t *testing.T) {
 	for _, tc := range []struct {
 		got  Error
@@ -156,6 +157,7 @@ func TestOwnTexts(t *testing.T) {
 		{ObjectExceeds(0x20000), "Object exceeds 128k (before distilling)"},
 		{ObjectExceeds(131075), "Object exceeds 131075 bytes (before distilling)"},
 		{ObjectExceeds(262144), "Object exceeds 262144 bytes (before distilling)"},
+		{InvalidObjectFile("child"), "Invalid object file child.OBJ"},
 	} {
 		if string(tc.got) != tc.want {
 			t.Errorf("text %q, want %q", tc.got, tc.want)
