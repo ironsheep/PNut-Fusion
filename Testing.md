@@ -27,7 +27,7 @@ On this Page:
 - [Send us your project](#send-us-your-project) - what to send us when you find a difference, and how we reproduce a `-u` case
 - [How the golden suites run](#how-the-golden-suites-run) - what `make regress` certifies, how our binary is told from a reference, and the suites that stay in process
 - [The multi-error areas](#the-multi-error-areas) - the cases that check `--max-errors`, the chain that makes their goldens, and what each target does with them
-- [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, the expected files of corrected runs, and the three targets that run it
+- [The P1 corpus](#the-p1-corpus) - what it holds, where its goldens come from, the expected files of corrected runs, and the four targets that run it
 - [The --doc expected files](#the---doc-expected-files) - the documents the `--doc` tests compare with
 - [Before a release is tagged](#before-a-release-is-tagged) - `make release-gate`
 - [Thank You!](#thank-you)
@@ -223,7 +223,7 @@ The corpus has 679 P1 golden cases. A case counts when at least one of its runs 
 | `EXCEPT-tests`, `CLI-tests` | the error paths, and OpenSpin's own option parsing |
 | `PROGRAMS` | a sample of whole programs from the Parallax Object Exchange, one folder per program, run through the default compile, OpenSpin's unused method elimination and its removal report (reference-only runs: [above](#how-the-golden-suites-run)) and the four report modes |
 
-There are 684 focused case folders and 25 program folders, and the programs come from 77 top-level files. `internal/tools/p1import/keep.txt` lists the programs kept, with the reason for each. The programs are other authors' work, each under its own licence, and [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names the source, the licence decisions, the exclusions and the programs not kept.
+There are 688 focused cases and 25 program folders, and the programs come from 77 top-level files. `internal/tools/p1import/keep.txt` lists the programs kept, with the reason for each. The programs are other authors' work, each under its own licence, and [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names the source, the licence decisions, the exclusions and the programs not kept.
 
 ### Where the goldens come from
 
@@ -299,7 +299,7 @@ It runs thirteen steps, in order:
 
 1. `make lint`
 1. `make test`
-1. `make regress-release`, the golden corpora of both chips against each of the release's two Linux binaries, built from the committed tree, with their hashes checked against the tag message (the amd64 one runs under emulation on an arm64 host)
+1. `make regress-release`, the golden corpora of both chips against each of the release's two Linux binaries, built from the committed tree (the amd64 one runs under emulation on an arm64 host). It writes their hashes into the message for the tag, and the release workflow checks the binaries it builds against them
 1. `make regress-ref` and `make regress-diff`, which need `pnut-ts`: the same harness against the reference compiler, and the diagnostic cases through both, line for line
 1. `make regress-p1-ref`, the P1 corpus against OpenSpin
 1. `make regress-p1-spinc`, the P1 corpus's disagreements with `spinc`, which must equal the committed baseline

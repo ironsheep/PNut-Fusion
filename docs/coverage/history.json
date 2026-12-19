@@ -3,6 +3,7 @@
   {"version":"0.1.0","coverage":"92.6","needsTest":330},
   {"version":"0.2.0","coverage":"94.9","needsTest":329},
   {"version":"0.3.0","coverage":"95.0","needsTest":339},
-  {"version":"0.4.0","coverage":"95.4","needsTest":352}
+  {"version":"0.4.0","coverage":"95.4","needsTest":352},
+  {"version":"0.4.1","coverage":"95.8","needsTest":336,"statements":"21278/22198","openspin":"5742/5893","p1Names":"271/271","p1Forms":"628/677","p2Names":"858/1070","p2Forms":"2007/2733"}
  ]
 }

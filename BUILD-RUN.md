@@ -105,6 +105,8 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make regress-dcr-ref` | `pnut-ts` and OpenSpin judge dead-code removal: each is given the pruned source of every corpus program and DCR case (Leg B) and of each with one more kept item deleted (Leg C), and the run-time exposure sites must equal `testdata/dcr/CENSUS`. `DCR_PARALLEL=<n>` sets how many reference processes run at once, one by default; `DCR_FLAGS=-update-census` and `-update-golds` write the census and the DCR golds | yes, `pnut-ts` and OpenSpin |
 | `make p1-refcover` | OpenSpin's line coverage over every run of the P1 corpus, into `dist/p1-refcover/` | yes, OpenSpin's coverage build |
 | `make p1-coverage-check` | every OpenSpin line the corpus does not run must be reviewed in `coverage/openspin-reviewed.json`. Exit codes as `make coverage-check`, and like it for upkeep | no, it reads the `make p1-refcover` report |
+| `make release-linux VERSION=x.y.z` | builds the release's two Linux binaries from a clone of the committed tree into `dist/release-linux/`, with the tag message that holds their hashes | no |
+| `make regress-release VERSION=x.y.z` | `make release-linux`, then the suites of `make regress` against each of those two binaries | no |
 | `make release-gate VERSION=x.y.z` | every check that must pass on the tree before it is tagged (see [PACKAGING](PACKAGING.md)) | yes, `pnut-ts`, OpenSpin and `spinc` |
 | `make ref-extract` | regenerates the committed extract of PNut's `p2com.asm` that the `pfloat` audits read; set `REF_ASM` to a new PNut's file | no, but needs the PNut source |
 | `make cross` | CGO-off builds for the six release platforms into `dist/` | no |

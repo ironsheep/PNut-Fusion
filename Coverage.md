@@ -145,7 +145,8 @@ One row for each release, newest first. A row is written from the runs on the tr
 
 | Release | Coverage | needs-test | defensive | host-failure | Names | Forms | Detail |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.4.0 | 95.4% (was 95.0%) | 352 (was 339) | 158 | 25 | – | – | [gap report](docs/coverage/0.4.0/gaps.html) |
+| 0.4.1 | 95.8% (was 95.4%) | 336 (was 352) | 168 | 25 | 1129 of 1341 | 2635 of 3410 | [summary](docs/coverage/0.4.1/summary.html), [gap report](docs/coverage/0.4.1/gaps.html) |
+| 0.4.0 | 95.4% (was 95.0%) | 352 (was 339) | 158 | 25 | – | – | [at the v0.4.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.4.0/docs/coverage/0.4.0) |
 | 0.3.0 | 95.0% (was 94.9%) | 339 (was 329) | 158 | 25 | – | – | [at the v0.3.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.3.0/docs/coverage/0.3.0) |
 | 0.2.0 | 94.9% (was 92.6%) | 329 (was 330) | 106 | 24 | – | – | [at the v0.2.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.2.0/docs/coverage/0.2.0) |
 | 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | – | – | [at the v0.1.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.1.0/docs/coverage/0.1.0) |
@@ -156,7 +157,9 @@ The tree keeps the detail of the current release only; an older release's detail
 
 ## The next gap
 
-The needs-test blocks are not spread evenly. In 0.4.0, `internal/p2/compile` holds 243 of the 352, which is where the next tests are written. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The gap report lists each block with its reason.
+Among the languages, the largest hole is the P2 instructions: every one of their names is covered, and 559 of their 1,706 forms are not. The summary lists the next ones.
+
+In the compiler's code the needs-test blocks are not spread evenly. In 0.4.1, `internal/p2/compile` holds 228 of the 336. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The gap report lists each block with its reason.
 
 ## OpenSpin's coverage
 

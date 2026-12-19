@@ -105,7 +105,7 @@ The general steps:
    - **macOS**: contains a DMG installer
 1. On **Windows** and **Linux** move the `pnut_fusion/` folder to your preferred install location. On **macOS** open the DMG and drag the `pnut_fusion/` folder to the /Applications folder.
 1. Set up an environment variable (typically PATH) so that the **pnuts** executable (and **pnut-fusion**, its alias) can be run from anywhere.
-1. Run `pnuts -V` to check it. A release prints its own version, for example `pnuts v0.2.0 (Spin2 v41–v55)`.
+1. Run `pnuts -V` to check it. A release prints its own version, for example `pnuts v0.4.1 (Spin2 v41–v55)`.
 
 **NOTE:** *The macOS installers are signed and notarized, so they should run without Gatekeeper warnings. The Windows and Linux zips are not signed. See [PACKAGING](PACKAGING.md) for how each is built.*
 

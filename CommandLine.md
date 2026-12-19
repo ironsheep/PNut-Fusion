@@ -48,13 +48,13 @@ Additional pages:
 
 ## Usage
 
-PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.4.0):
+PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.4.1):
 
 ```text
 
 pnuts: Usage: pnuts [options] filename
 
-Propeller Spin/PASM and Spin2/PASM2 compiler - v0.4.0
+Propeller Spin/PASM and Spin2/PASM2 compiler - v0.4.1
 
 Options:
   -V, --version               Output the version number
@@ -185,7 +185,7 @@ pnuts: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `-O` | writes the `.obj` files | refused: no P1 object file format is defined |
 | `--log`, `--pass`, `--regression` | [as described below](#options-that-differ) | refused: they look inside the P2 compiler |
 | `--diagnostics` | the form of each error's first line, [below](#error-and-warning-format) | the same |
-| `--max-errors` | how many errors one compile reports, [below](#error-and-warning-format) | the same |
+| `--max-errors` | how many errors one compile reports, [below](#several-errors-in-one-compile) | the same |
 
 A P1 compile prints what a P2 compile prints: the same banner, the same `Wrote` and verbose lines, the same exit codes, on the same streams. Its output files are named by the same rules (`-o` is described [below](#how-it-presents-itself)). A P1 error is reported in the form of a P2 error, on standard error, followed by what OpenSpin tells about it, so a tool that reads P2 errors reads P1 errors too:
 
@@ -514,7 +514,7 @@ The list is what you would meet by repairing each error in turn and compiling ag
 ```text
 $ pnuts --openspin -h
 Propeller Spin/PASM Compiler 'pnuts' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
-Version 0.2.0 Compiled on 2026-12-15
+Version 0.4.1 Compiled on 2026-12-19
 usage: pnuts --openspin
          [ -h ]                 display this help
          [ -L or -I <path> ]    add a directory to the include path
@@ -563,7 +563,7 @@ It differs from OpenSpin in these ways:
 `-V` or `--version` prints the compiler's version and the range of Spin2 language versions it compiles, then stops (`pnuts -V`):
 
 ```text
-pnuts v0.2.0 (Spin2 v41–v55)
+pnuts v0.4.1 (Spin2 v41–v55)
 ```
 
 A local build reports what `git describe` says instead of a release number. A release build carries the number of its tag.

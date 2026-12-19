@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PNut-Fusion 0.4.1 P1 language coverage</title>
+<style>
+body { font-family: sans-serif; margin: 2em; }
+table { border-collapse: collapse; margin-bottom: 1.5em; }
+th, td { border: 1px solid #999; padding: 0.2em 0.6em; text-align: left; vertical-align: top; }
+td.n, th.n { text-align: right; }
+tr.total { font-weight: bold; }
+tr.gap { background: #fdd; }
+tr.single { background: #ffd; }
+</style>
+</head>
+<body>
+<h1>PNut-Fusion 0.4.1 P1 language coverage</h1>
+<p>271 of 271 names covered (100.0%), 628 of 677 forms covered (92.8%). In each table the uncovered ones come first (red); one that a single case proves is yellow. <a href="summary.html">Summary</a>.</p>
+<h2>No reference compiler can judge these</h2>
+<p>They are in no figure on this page.</p>
+<table>
+<tr><th>Element</th><th>Reason</th></tr>
+<tr><td>Error messages: error, CALL symbol must not exceed 252 characters</td><td>OpenSpin&#39;s text. Parallax&#39;s limit of 30 characters for a name refuses the name first, so PNut-Fusion does not print it (entry 20 of testdata/p1/OPENSPIN-DEFECTS.md).</td></tr>
+<tr><td>Error messages: error, Expected a binary operator or &#34;)&#34;</td><td>OpenSpin has the text and no code that prints it.</td></tr>
+<tr><td>Error messages: error, Integer not allowed in floating-point expression</td><td>OpenSpin&#39;s text. Parallax&#39;s compiler reports every mix of an integer and a float as &#34;Floating-point not allowed in integer expression&#34;, and PNut-Fusion does as it does (entry 23 of testdata/p1/OPENSPIN-DEFECTS.md).</td></tr>
+<tr><td>Error messages: error, Internal</td><td>OpenSpin&#39;s guard against a kind of block or variable it does not have. PNut-Fusion has no such place.</td></tr>
+<tr><td>Error messages: error, Internal DAT file not found</td><td>A guard: every file the FILE lines name is read, and a missing one refused, before the DAT blocks are assembled.</td></tr>
+<tr><td>Error messages: error, Symbol table is full</td><td>OpenSpin has the text and no code that prints it.</td></tr>
+</table>
+<h2 id="instruction">Instructions</h2>
+<p>83 of 83 names covered (100.0%), 153 of 153 forms covered (100.0%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr><td><code>ABS</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ABS</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ABS</code></td><td>S register</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ABSNEG</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ABSNEG</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ABSNEG</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ADD</code></td><td></td><td class="n">25</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>ADD</code></td><td>S #</td><td class="n">22</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>ADD</code></td><td>S register</td><td class="n">25</td><td>DAT-PASM/dat_directives</td></tr>
+<tr class="single"><td><code>ADDABS</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>ADDABS</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>ADDABS</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>ADDS</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>ADDS</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>ADDS</code></td><td>S register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>ADDSX</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>ADDSX</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>ADDSX</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>ADDX</code></td><td></td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>ADDX</code></td><td>S #</td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>ADDX</code></td><td>S register</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>AND</code></td><td></td><td class="n">23</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>AND</code></td><td>S #</td><td class="n">19</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>AND</code></td><td>S register</td><td class="n">15</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>ANDN</code></td><td></td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ANDN</code></td><td>S #</td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ANDN</code></td><td>S register</td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>CALL</code></td><td></td><td class="n">19</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>CALL</code></td><td>#label</td><td class="n">19</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>CLKSET</code></td><td></td><td class="n">4</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>CLKSET</code></td><td>D register</td><td class="n">4</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>CMP</code></td><td></td><td class="n">21</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>CMP</code></td><td>S #</td><td class="n">12</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>CMP</code></td><td>S register</td><td class="n">20</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>CMPS</code></td><td></td><td class="n">14</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>CMPS</code></td><td>S #</td><td class="n">13</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>CMPS</code></td><td>S register</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>CMPSUB</code></td><td></td><td class="n">12</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>CMPSUB</code></td><td>S #</td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>CMPSUB</code></td><td>S register</td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>CMPSX</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>CMPSX</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>CMPSX</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>CMPX</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>CMPX</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>CMPX</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>COGID</code></td><td></td><td class="n">6</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>COGID</code></td><td>D register</td><td class="n">6</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>COGINIT</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>COGINIT</code></td><td>D register</td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>COGSTOP</code></td><td></td><td class="n">6</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>COGSTOP</code></td><td>D register</td><td class="n">6</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>DJNZ</code></td><td></td><td class="n">24</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>DJNZ</code></td><td>S #</td><td class="n">24</td><td>DAT-PASM/dat_directives</td></tr>
+<tr class="single"><td><code>DJNZ</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>ENC</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ENC</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ENC</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>HUBOP</code></td><td></td><td class="n">2</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>HUBOP</code></td><td>S #</td><td class="n">2</td><td>DAT-PASM/encodings</td></tr>
+<tr class="single"><td><code>HUBOP</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>JMP</code></td><td></td><td class="n">27</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>JMP</code></td><td>S #</td><td class="n">27</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>JMP</code></td><td>S register</td><td class="n">12</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>JMPRET</code></td><td></td><td class="n">16</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>JMPRET</code></td><td>S #</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>JMPRET</code></td><td>S register</td><td class="n">14</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>LOCKCLR</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>LOCKCLR</code></td><td>D register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>LOCKNEW</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>LOCKNEW</code></td><td>D register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>LOCKRET</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>LOCKRET</code></td><td>D register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>LOCKSET</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>LOCKSET</code></td><td>D register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>MAX</code></td><td></td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MAX</code></td><td>S #</td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MAX</code></td><td>S register</td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MAXS</code></td><td></td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>MAXS</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MAXS</code></td><td>S register</td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MIN</code></td><td></td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MIN</code></td><td>S #</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MIN</code></td><td>S register</td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MINS</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MINS</code></td><td>S #</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MINS</code></td><td>S register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOV</code></td><td></td><td class="n">31</td><td>CLI/basic</td></tr>
+<tr><td><code>MOV</code></td><td>S #</td><td class="n">26</td><td>CLI/basic</td></tr>
+<tr><td><code>MOV</code></td><td>S register</td><td class="n">28</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>MOVD</code></td><td></td><td class="n">12</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVD</code></td><td>S #</td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVD</code></td><td>S register</td><td class="n">8</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVI</code></td><td></td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVI</code></td><td>S #</td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVI</code></td><td>S register</td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVS</code></td><td></td><td class="n">13</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVS</code></td><td>S #</td><td class="n">10</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MOVS</code></td><td>S register</td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>MUL</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>MUL</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>MUL</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>MULS</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>MULS</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>MULS</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXC</code></td><td></td><td class="n">18</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXC</code></td><td>S #</td><td class="n">10</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXC</code></td><td>S register</td><td class="n">15</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXNC</code></td><td></td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXNC</code></td><td>S #</td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXNC</code></td><td>S register</td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXNZ</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXNZ</code></td><td>S #</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXNZ</code></td><td>S register</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXZ</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXZ</code></td><td>S #</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>MUXZ</code></td><td>S register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEG</code></td><td></td><td class="n">13</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEG</code></td><td>S #</td><td class="n">8</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEG</code></td><td>S register</td><td class="n">10</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGC</code></td><td></td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGC</code></td><td>S #</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGC</code></td><td>S register</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>NEGNC</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>NEGNC</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>NEGNC</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGNZ</code></td><td></td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGNZ</code></td><td>S #</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGNZ</code></td><td>S register</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGZ</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NEGZ</code></td><td>S #</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>NEGZ</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>NOP</code></td><td></td><td class="n">5</td><td>DAT-PASM/dat_directives</td></tr>
+<tr class="single"><td><code>ONES</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ONES</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>ONES</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>OR</code></td><td></td><td class="n">24</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>OR</code></td><td>S #</td><td class="n">18</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>OR</code></td><td>S register</td><td class="n">23</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>RCL</code></td><td></td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RCL</code></td><td>S #</td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>RCL</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RCR</code></td><td></td><td class="n">15</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RCR</code></td><td>S #</td><td class="n">15</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>RCR</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RDBYTE</code></td><td></td><td class="n">18</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RDBYTE</code></td><td>S #</td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RDBYTE</code></td><td>S register</td><td class="n">18</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RDLONG</code></td><td></td><td class="n">22</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>RDLONG</code></td><td>S #</td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RDLONG</code></td><td>S register</td><td class="n">22</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>RDWORD</code></td><td></td><td class="n">10</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RDWORD</code></td><td>S #</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RDWORD</code></td><td>S register</td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>RET</code></td><td></td><td class="n">19</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>REV</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>REV</code></td><td>S #</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>REV</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ROL</code></td><td></td><td class="n">12</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ROL</code></td><td>S #</td><td class="n">11</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ROL</code></td><td>S register</td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ROR</code></td><td></td><td class="n">12</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ROR</code></td><td>S #</td><td class="n">10</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>ROR</code></td><td>S register</td><td class="n">8</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SAR</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SAR</code></td><td>S #</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SAR</code></td><td>S register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SHL</code></td><td></td><td class="n">21</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SHL</code></td><td>S #</td><td class="n">21</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SHL</code></td><td>S register</td><td class="n">20</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SHR</code></td><td></td><td class="n">21</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SHR</code></td><td>S #</td><td class="n">21</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SHR</code></td><td>S register</td><td class="n">9</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>SUB</code></td><td></td><td class="n">21</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>SUB</code></td><td>S #</td><td class="n">13</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>SUB</code></td><td>S register</td><td class="n">19</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBABS</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBABS</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBABS</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUBS</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBS</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUBS</code></td><td>S register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBSX</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBSX</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBSX</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUBX</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUBX</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUBX</code></td><td>S register</td><td class="n">3</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUMC</code></td><td></td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUMC</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUMC</code></td><td>S register</td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUMNC</code></td><td></td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUMNC</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUMNC</code></td><td>S register</td><td class="n">4</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUMNZ</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>SUMNZ</code></td><td>S #</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUMNZ</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUMZ</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUMZ</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>SUMZ</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>TEST</code></td><td></td><td class="n">22</td><td>DAT-PASM/ina_dest</td></tr>
+<tr><td><code>TEST</code></td><td>S #</td><td class="n">20</td><td>DAT-PASM/ina_dest</td></tr>
+<tr><td><code>TEST</code></td><td>S register</td><td class="n">20</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>TESTN</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>TESTN</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>TESTN</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>TJNZ</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>TJNZ</code></td><td>S #</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>TJNZ</code></td><td>S register</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>TJZ</code></td><td></td><td class="n">8</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>TJZ</code></td><td>S #</td><td class="n">8</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>TJZ</code></td><td>S register</td><td class="n">2</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITCNT</code></td><td></td><td class="n">15</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WAITCNT</code></td><td>S #</td><td class="n">9</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WAITCNT</code></td><td>S register</td><td class="n">10</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITPEQ</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>WAITPEQ</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITPEQ</code></td><td>S register</td><td class="n">6</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITPNE</code></td><td></td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr class="single"><td><code>WAITPNE</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITPNE</code></td><td>S register</td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITVID</code></td><td></td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITVID</code></td><td>S #</td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WAITVID</code></td><td>S register</td><td class="n">7</td><td>DAT-PASM/lang_pasm_instructions_b</td></tr>
+<tr><td><code>WRBYTE</code></td><td></td><td class="n">16</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WRBYTE</code></td><td>S #</td><td class="n">2</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WRBYTE</code></td><td>S register</td><td class="n">15</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>WRLONG</code></td><td></td><td class="n">21</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>WRLONG</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>WRLONG</code></td><td>S register</td><td class="n">21</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>WRWORD</code></td><td></td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr class="single"><td><code>WRWORD</code></td><td>S #</td><td class="n">1</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>WRWORD</code></td><td>S register</td><td class="n">5</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>XOR</code></td><td></td><td class="n">19</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>XOR</code></td><td>S #</td><td class="n">14</td><td>DAT-PASM/lang_pasm_instructions_a</td></tr>
+<tr><td><code>XOR</code></td><td>S register</td><td class="n">13</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+</table>
+<h2 id="condition">Conditions</h2>
+<p>32 of 32 names covered (100.0%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr><td><code>IF_A</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_AE</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr class="single"><td><code>IF_ALWAYS</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_B</code></td><td></td><td class="n">4</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_BE</code></td><td></td><td class="n">4</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_C</code></td><td></td><td class="n">14</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_C_AND_NZ</code></td><td></td><td class="n">4</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_C_AND_Z</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr class="single"><td><code>IF_C_EQ_Z</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr class="single"><td><code>IF_C_NE_Z</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_C_OR_NZ</code></td><td></td><td class="n">4</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr class="single"><td><code>IF_C_OR_Z</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_E</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NC</code></td><td></td><td class="n">20</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NC_AND_NZ</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NC_AND_Z</code></td><td></td><td class="n">4</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NC_OR_NZ</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NC_OR_Z</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NE</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NEVER</code></td><td></td><td class="n">4</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>IF_NZ</code></td><td></td><td class="n">19</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NZ_AND_C</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NZ_AND_NC</code></td><td></td><td class="n">4</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_NZ_OR_C</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr class="single"><td><code>IF_NZ_OR_NC</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_Z</code></td><td></td><td class="n">23</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>IF_Z_AND_C</code></td><td></td><td class="n">12</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_Z_AND_NC</code></td><td></td><td class="n">3</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_Z_EQ_C</code></td><td></td><td class="n">13</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_Z_NE_C</code></td><td></td><td class="n">10</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_Z_OR_C</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+<tr><td><code>IF_Z_OR_NC</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_pasm_conditions</td></tr>
+</table>
+<h2 id="operator">Operators</h2>
+<p>40 of 40 names covered (100.0%), 141 of 163 forms covered (86.5%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>#&gt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>*</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>**</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>/</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>//</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>&lt;#</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>&lt;&lt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>&lt;&gt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>=&lt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>==</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>=&gt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>&gt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>&gt;&lt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>&gt;&gt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>&gt;|</code></td><td>before a variable, statement</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>AND</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>OR</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>^</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>^^</code></td><td>before a variable, statement</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>|</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>|&lt;</code></td><td>before a variable, statement</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>~&gt;</code></td><td>assigned, in an expression</td><td class="n">0</td><td></td></tr>
+<tr><td><code>!</code></td><td></td><td class="n">14</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>!</code></td><td>before a variable, statement</td><td class="n">4</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>!</code></td><td>folded</td><td class="n">5</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>!</code></td><td>run time</td><td class="n">10</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>#&gt;</code></td><td></td><td class="n">19</td><td>CON/con_float_limit_arms</td></tr>
+<tr><td><code>#&gt;</code></td><td>assigned, statement</td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>#&gt;</code></td><td>folded float</td><td class="n">2</td><td>CON/con_float_limit_arms</td></tr>
+<tr><td><code>#&gt;</code></td><td>folded integer</td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>#&gt;</code></td><td>run time</td><td class="n">16</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&amp;</code></td><td></td><td class="n">25</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>&amp;</code></td><td>assigned, in an expression</td><td class="n">1</td><td>PROGRAMS/MPU-9150_Driver_Spin (expected file corrects the reference)</td></tr>
+<tr><td><code>&amp;</code></td><td>assigned, statement</td><td class="n">11</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>&amp;</code></td><td>folded</td><td class="n">4</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&amp;</code></td><td>run time</td><td class="n">23</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>*</code></td><td></td><td class="n">30</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>*</code></td><td>assigned, statement</td><td class="n">5</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>*</code></td><td>folded float</td><td class="n">4</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>*</code></td><td>folded integer</td><td class="n">11</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>*</code></td><td>run time</td><td class="n">27</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>**</code></td><td></td><td class="n">6</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>**</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr><td><code>**</code></td><td>folded</td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>**</code></td><td>run time</td><td class="n">3</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>&#43;</code></td><td></td><td class="n">53</td><td>CLI/basic</td></tr>
+<tr><td><code>&#43;</code></td><td>assigned, in an expression</td><td class="n">5</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>&#43;</code></td><td>assigned, statement</td><td class="n">18</td><td>CON/lang_constants</td></tr>
+<tr><td><code>&#43;</code></td><td>folded float</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&#43;</code></td><td>folded integer</td><td class="n">35</td><td>CLI/basic</td></tr>
+<tr><td><code>&#43;</code></td><td>run time</td><td class="n">44</td><td>CLI/basic</td></tr>
+<tr><td><code>&#43;&#43;</code></td><td></td><td class="n">24</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&#43;&#43;</code></td><td>after, in an expression</td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&#43;&#43;</code></td><td>after, statement</td><td class="n">17</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>&#43;&#43;</code></td><td>before, in an expression</td><td class="n">7</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&#43;&#43;</code></td><td>before, statement</td><td class="n">4</td><td>PROGRAMS/SDM_graphics_XOR</td></tr>
+<tr><td><code>-</code></td><td></td><td class="n">34</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>-</code></td><td>assigned, in an expression</td><td class="n">1</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>-</code></td><td>assigned, statement</td><td class="n">15</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>-</code></td><td>folded float</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>-</code></td><td>folded integer</td><td class="n">23</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>-</code></td><td>run time</td><td class="n">26</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>--</code></td><td></td><td class="n">16</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>--</code></td><td>after, in an expression</td><td class="n">8</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>--</code></td><td>after, statement</td><td class="n">13</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>--</code></td><td>before, in an expression</td><td class="n">9</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>--</code></td><td>before, statement</td><td class="n">3</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>-&gt;</code></td><td></td><td class="n">8</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>-&gt;</code></td><td>assigned, in an expression</td><td class="n">1</td><td>PROGRAMS/LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0</td></tr>
+<tr><td><code>-&gt;</code></td><td>assigned, statement</td><td class="n">2</td><td>PROGRAMS/Mother_of_all_LED_sequencers</td></tr>
+<tr><td><code>-&gt;</code></td><td>folded</td><td class="n">4</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>-&gt;</code></td><td>run time</td><td class="n">2</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>-x</code></td><td>before a variable, statement</td><td class="n">8</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>-x</code></td><td>folded float</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>-x</code></td><td>folded integer</td><td class="n">13</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>-x</code></td><td>run time</td><td class="n">11</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>/</code></td><td></td><td class="n">29</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>/</code></td><td>assigned, statement</td><td class="n">13</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>/</code></td><td>folded float</td><td class="n">5</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>/</code></td><td>folded integer</td><td class="n">16</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>/</code></td><td>run time</td><td class="n">25</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>//</code></td><td></td><td class="n">20</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>//</code></td><td>assigned, statement</td><td class="n">14</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>//</code></td><td>folded</td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>//</code></td><td>run time</td><td class="n">11</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>:=</code></td><td></td><td class="n">49</td><td>CLI/basic</td></tr>
+<tr><td><code>:=</code></td><td>in an expression</td><td class="n">19</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>:=</code></td><td>statement</td><td class="n">49</td><td>CLI/basic</td></tr>
+<tr><td><code>&lt;</code></td><td></td><td class="n">24</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>&lt;</code></td><td>assigned, in an expression</td><td class="n">1</td><td>PROGRAMS/DMX_Dimmer24</td></tr>
+<tr class="single"><td><code>&lt;</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr class="single"><td><code>&lt;</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;</code></td><td>run time</td><td class="n">21</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&lt;#</code></td><td></td><td class="n">19</td><td>CON/con_float_limit_arms</td></tr>
+<tr><td><code>&lt;#</code></td><td>assigned, statement</td><td class="n">2</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>&lt;#</code></td><td>folded float</td><td class="n">2</td><td>CON/con_float_limit_arms</td></tr>
+<tr><td><code>&lt;#</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;#</code></td><td>run time</td><td class="n">16</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&lt;-</code></td><td></td><td class="n">20</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;-</code></td><td>assigned, in an expression</td><td class="n">13</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>&lt;-</code></td><td>assigned, statement</td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&lt;-</code></td><td>folded</td><td class="n">5</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;-</code></td><td>run time</td><td class="n">2</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>&lt;&lt;</code></td><td></td><td class="n">27</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;&lt;</code></td><td>assigned, statement</td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&lt;&lt;</code></td><td>folded</td><td class="n">21</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;&lt;</code></td><td>run time</td><td class="n">21</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&lt;&gt;</code></td><td></td><td class="n">21</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>&lt;&gt;</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr class="single"><td><code>&lt;&gt;</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;&gt;</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&lt;&gt;</code></td><td>run time</td><td class="n">19</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>=&lt;</code></td><td></td><td class="n">12</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>=&lt;</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr class="single"><td><code>=&lt;</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>=&lt;</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>=&lt;</code></td><td>run time</td><td class="n">10</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>==</code></td><td></td><td class="n">25</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>==</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr class="single"><td><code>==</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>==</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>==</code></td><td>run time</td><td class="n">23</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>=&gt;</code></td><td></td><td class="n">21</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>=&gt;</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr class="single"><td><code>=&gt;</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>=&gt;</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>=&gt;</code></td><td>run time</td><td class="n">19</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&gt;</code></td><td></td><td class="n">24</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>&gt;</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr class="single"><td><code>&gt;</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;</code></td><td>run time</td><td class="n">22</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&gt;&lt;</code></td><td></td><td class="n">8</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;&lt;</code></td><td>assigned, statement</td><td class="n">3</td><td>PROGRAMS/GPS_SD_Card_TV_Demo.spin</td></tr>
+<tr><td><code>&gt;&lt;</code></td><td>folded</td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;&lt;</code></td><td>run time</td><td class="n">3</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>&gt;&gt;</code></td><td></td><td class="n">19</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>assigned, statement</td><td class="n">9</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>folded</td><td class="n">8</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>run time</td><td class="n">14</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>&gt;|</code></td><td></td><td class="n">7</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;|</code></td><td>folded</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>&gt;|</code></td><td>run time</td><td class="n">5</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>?</code></td><td></td><td class="n">8</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>?</code></td><td>after, in an expression</td><td class="n">3</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>?</code></td><td>after, statement</td><td class="n">2</td><td>SPIN/lang_operators_unary</td></tr>
+<tr><td><code>?</code></td><td>before, in an expression</td><td class="n">4</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>?</code></td><td>before, statement</td><td class="n">4</td><td>PROGRAMS/SDM_graphics_XOR</td></tr>
+<tr><td><code>@</code></td><td></td><td class="n">31</td><td>DAT-PASM/data_label_refs</td></tr>
+<tr><td><code>@</code></td><td>DAT symbol, in a constant expression</td><td class="n">8</td><td>DAT-PASM/data_label_refs</td></tr>
+<tr><td><code>@</code></td><td>variable</td><td class="n">29</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>@@</code></td><td></td><td class="n">5</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>AND</code></td><td></td><td class="n">20</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>AND</code></td><td>assigned, statement</td><td class="n">1</td><td>SPIN/lang_operators_binary</td></tr>
+<tr class="single"><td><code>AND</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>AND</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>AND</code></td><td>run time</td><td class="n">18</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>NOT</code></td><td></td><td class="n">13</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>NOT</code></td><td>before a variable, statement</td><td class="n">1</td><td>PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2 (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>NOT</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>NOT</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>NOT</code></td><td>run time</td><td class="n">11</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>OR</code></td><td></td><td class="n">19</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>OR</code></td><td>assigned, statement</td><td class="n">3</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>OR</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>OR</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>OR</code></td><td>run time</td><td class="n">17</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>\</code></td><td></td><td class="n">4</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>^</code></td><td></td><td class="n">13</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>^</code></td><td>assigned, statement</td><td class="n">6</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>^</code></td><td>folded</td><td class="n">4</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>^</code></td><td>run time</td><td class="n">9</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>^^</code></td><td></td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>^^</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>^^</code></td><td>folded integer</td><td class="n">2</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>^^</code></td><td>run time</td><td class="n">1</td><td>SPIN/lang_operators_unary</td></tr>
+<tr><td><code>|</code></td><td></td><td class="n">22</td><td>CON/lang_constants</td></tr>
+<tr><td><code>|</code></td><td>assigned, statement</td><td class="n">13</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>|</code></td><td>folded</td><td class="n">7</td><td>CON/lang_constants</td></tr>
+<tr><td><code>|</code></td><td>run time</td><td class="n">17</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>|&lt;</code></td><td></td><td class="n">17</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>|&lt;</code></td><td>folded</td><td class="n">7</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>|&lt;</code></td><td>run time</td><td class="n">13</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>||</code></td><td></td><td class="n">18</td><td>CON/lang_operators_const</td></tr>
+<tr class="single"><td><code>||</code></td><td>before a variable, statement</td><td class="n">1</td><td>PROGRAMS/MPU-9150_Driver_Spin (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>||</code></td><td>folded float</td><td class="n">1</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>||</code></td><td>folded integer</td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>||</code></td><td>run time</td><td class="n">15</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>~</code></td><td></td><td class="n">25</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>~</code></td><td>after, in an expression</td><td class="n">21</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>~</code></td><td>after, statement</td><td class="n">22</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr class="single"><td><code>~</code></td><td>before, in an expression</td><td class="n">1</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>~</code></td><td>before, statement</td><td class="n">1</td><td>SPIN/til_statement</td></tr>
+<tr><td><code>~&gt;</code></td><td></td><td class="n">9</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>~&gt;</code></td><td>assigned, statement</td><td class="n">2</td><td>SPIN/lang_operators_binary</td></tr>
+<tr><td><code>~&gt;</code></td><td>folded</td><td class="n">4</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>~&gt;</code></td><td>run time</td><td class="n">5</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>~~</code></td><td></td><td class="n">21</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>~~</code></td><td>after, in an expression</td><td class="n">2</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr><td><code>~~</code></td><td>after, statement</td><td class="n">21</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr class="single"><td><code>~~</code></td><td>before, in an expression</td><td class="n">1</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>~~</code></td><td>before, statement</td><td class="n">2</td><td>SPIN/til_statement</td></tr>
+</table>
+<h2 id="constant">Constants</h2>
+<p>16 of 16 names covered (100.0%), 11 of 13 forms covered (84.6%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>object#constant</code></td><td>float, in a constant expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>object#constant</code></td><td>float, in an expression that runs</td><td class="n">0</td><td></td></tr>
+<tr><td><code>FALSE</code></td><td></td><td class="n">10</td><td>CON/lang_constants</td></tr>
+<tr><td><code>NEGX</code></td><td></td><td class="n">10</td><td>CON/lang_constants</td></tr>
+<tr class="single"><td><code>PI</code></td><td></td><td class="n">1</td><td>PROGRAMS/MPU-9150_Driver_Spin (expected file corrects the reference)</td></tr>
+<tr><td><code>PLL16X</code></td><td></td><td class="n">28</td><td>CLI/basic</td></tr>
+<tr><td><code>PLL1X</code></td><td></td><td class="n">2</td><td>CON/lang_constants</td></tr>
+<tr><td><code>PLL2X</code></td><td></td><td class="n">2</td><td>CON/lang_constants</td></tr>
+<tr><td><code>PLL4X</code></td><td></td><td class="n">2</td><td>CON/lang_constants</td></tr>
+<tr><td><code>PLL8X</code></td><td></td><td class="n">4</td><td>CON/clk_xtal_pll_encodings</td></tr>
+<tr><td><code>POSX</code></td><td></td><td class="n">3</td><td>CON/lang_constants</td></tr>
+<tr><td><code>RCFAST</code></td><td></td><td class="n">2</td><td>CON/clk_rcfast_only</td></tr>
+<tr><td><code>RCSLOW</code></td><td></td><td class="n">2</td><td>CON/clk_rcslow</td></tr>
+<tr><td><code>TRUE</code></td><td></td><td class="n">15</td><td>CON/lang_constants</td></tr>
+<tr><td><code>XINPUT</code></td><td></td><td class="n">2</td><td>CON/clk_xinput_clkfreq</td></tr>
+<tr><td><code>XTAL1</code></td><td></td><td class="n">28</td><td>CLI/basic</td></tr>
+<tr><td><code>XTAL2</code></td><td></td><td class="n">2</td><td>CON/clk_xtal_pll_encodings</td></tr>
+<tr class="single"><td><code>XTAL3</code></td><td></td><td class="n">1</td><td>CON/lang_constants</td></tr>
+<tr><td><code>_CLKFREQ</code></td><td>set</td><td class="n">4</td><td>CON/clk_xinput_clkfreq</td></tr>
+<tr class="single"><td><code>_CLKMODE</code></td><td>RCFAST</td><td class="n">1</td><td>CON/clk_rcfast_only</td></tr>
+<tr class="single"><td><code>_CLKMODE</code></td><td>RCSLOW</td><td class="n">1</td><td>CON/clk_rcslow</td></tr>
+<tr class="single"><td><code>_CLKMODE</code></td><td>crystal</td><td class="n">1</td><td>CON/clk_xinput_clkfreq</td></tr>
+<tr><td><code>_CLKMODE</code></td><td>crystal and PLL</td><td class="n">28</td><td>CLI/basic</td></tr>
+<tr><td><code>_CLKMODE</code></td><td>not set</td><td class="n">116</td><td>CLI/enc_line_endings</td></tr>
+<tr><td><code>_FREE</code></td><td>set</td><td class="n">4</td><td>CON/debug_baud_const</td></tr>
+<tr><td><code>_STACK</code></td><td>set</td><td class="n">4</td><td>CON/debug_baud_const</td></tr>
+<tr><td><code>_XINFREQ</code></td><td>set</td><td class="n">26</td><td>CLI/basic</td></tr>
+<tr><td><code>object#constant</code></td><td>integer, in a constant expression</td><td class="n">6</td><td>OBJ/child_const_local_size</td></tr>
+<tr><td><code>object#constant</code></td><td>integer, in an expression that runs</td><td class="n">9</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+</table>
+<h2 id="variable">Variables</h2>
+<p>4 of 4 names covered (100.0%), 61 of 64 forms covered (95.3%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>BYTE[address]</code></td><td>alone, address</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>local</code></td><td>offset and index, address</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>local</code></td><td>offset and index, modified</td><td class="n">0</td><td></td></tr>
+<tr><td><code>BYTE[address]</code></td><td>alone, modified</td><td class="n">9</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>BYTE[address]</code></td><td>alone, read</td><td class="n">19</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>BYTE[address]</code></td><td>alone, written</td><td class="n">13</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>BYTE[address]</code></td><td>with an index, address</td><td class="n">2</td><td>PROGRAMS/MCP2515_Engine_custom_SPI</td></tr>
+<tr><td><code>BYTE[address]</code></td><td>with an index, modified</td><td class="n">4</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>BYTE[address]</code></td><td>with an index, read</td><td class="n">15</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>BYTE[address]</code></td><td>with an index, written</td><td class="n">9</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>CHIPVER</code></td><td></td><td class="n">3</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>CLKFREQ</code></td><td></td><td class="n">23</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>CLKMODE</code></td><td></td><td class="n">3</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>DAT</code></td><td>offset and index, address</td><td class="n">3</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>DAT</code></td><td>offset and index, modified</td><td class="n">2</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>DAT</code></td><td>offset and index, read</td><td class="n">11</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>DAT</code></td><td>offset and index, written</td><td class="n">9</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>DAT</code></td><td>offset, address</td><td class="n">22</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>DAT</code></td><td>offset, modified</td><td class="n">8</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>DAT</code></td><td>offset, read</td><td class="n">16</td><td>DAT-PASM/label_size_carry</td></tr>
+<tr><td><code>DAT</code></td><td>offset, written</td><td class="n">13</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>RESULT</code></td><td></td><td class="n">17</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>SPR[number]</code></td><td>alone, modified</td><td class="n">2</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr class="single"><td><code>SPR[number]</code></td><td>alone, read</td><td class="n">1</td><td>SPIN/lang_result_spr</td></tr>
+<tr><td><code>SPR[number]</code></td><td>alone, written</td><td class="n">2</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr><td><code>VAR</code></td><td>first 8 longs, address</td><td class="n">24</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>VAR</code></td><td>first 8 longs, modified</td><td class="n">21</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>VAR</code></td><td>first 8 longs, read</td><td class="n">27</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>VAR</code></td><td>first 8 longs, written</td><td class="n">27</td><td>CLI/basic</td></tr>
+<tr><td><code>VAR</code></td><td>offset and index, address</td><td class="n">8</td><td>PROGRAMS/DMX_Dimmer24</td></tr>
+<tr><td><code>VAR</code></td><td>offset and index, modified</td><td class="n">6</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>VAR</code></td><td>offset and index, read</td><td class="n">20</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>VAR</code></td><td>offset and index, written</td><td class="n">20</td><td>OBJ/child_const_local_size</td></tr>
+<tr><td><code>VAR</code></td><td>offset, address</td><td class="n">23</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>VAR</code></td><td>offset, modified</td><td class="n">16</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>VAR</code></td><td>offset, read</td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>VAR</code></td><td>offset, written</td><td class="n">21</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>access-size</code></td><td>BYTE</td><td class="n">29</td><td>DAT-PASM/label_size_carry</td></tr>
+<tr><td><code>access-size</code></td><td>LONG</td><td class="n">31</td><td>DAT-PASM/label_size_carry</td></tr>
+<tr><td><code>access-size</code></td><td>WORD</td><td class="n">19</td><td>DAT-PASM/label_size_carry</td></tr>
+<tr><td><code>increment-size</code></td><td>BYTE</td><td class="n">9</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>increment-size</code></td><td>LONG</td><td class="n">22</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>increment-size</code></td><td>WORD</td><td class="n">1</td><td>PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2 (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>increment-size</code></td><td>bits of a register</td><td class="n">1</td><td>SPIN/bit_range_increment</td></tr>
+<tr><td><code>local</code></td><td>first 8 longs, address</td><td class="n">19</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>local</code></td><td>first 8 longs, modified</td><td class="n">30</td><td>CON/lang_constants</td></tr>
+<tr><td><code>local</code></td><td>first 8 longs, read</td><td class="n">43</td><td>CLI/basic</td></tr>
+<tr><td><code>local</code></td><td>first 8 longs, written</td><td class="n">47</td><td>CLI/basic</td></tr>
+<tr><td><code>local</code></td><td>offset and index, read</td><td class="n">4</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>local</code></td><td>offset and index, written</td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>local</code></td><td>offset, address</td><td class="n">4</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>local</code></td><td>offset, modified</td><td class="n">8</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>local</code></td><td>offset, read</td><td class="n">16</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>local</code></td><td>offset, written</td><td class="n">13</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>offset</code></td><td>1 byte</td><td class="n">32</td><td>DAT-PASM/label_size_carry</td></tr>
+<tr><td><code>offset</code></td><td>2 bytes</td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>register</code></td><td>one bit, modified</td><td class="n">16</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>register</code></td><td>one bit, read</td><td class="n">12</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>register</code></td><td>one bit, written</td><td class="n">12</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>register</code></td><td>range of bits, modified</td><td class="n">6</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>register</code></td><td>range of bits, read</td><td class="n">5</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>register</code></td><td>range of bits, written</td><td class="n">4</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>register</code></td><td>whole, modified</td><td class="n">4</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>register</code></td><td>whole, read</td><td class="n">23</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>register</code></td><td>whole, written</td><td class="n">8</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>size-override</code></td><td>BYTE</td><td class="n">7</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>size-override</code></td><td>LONG</td><td class="n">1</td><td>SPIN/lang_result_spr</td></tr>
+<tr><td><code>size-override</code></td><td>WORD</td><td class="n">4</td><td>PROGRAMS/FemtoBasic</td></tr>
+</table>
+<h2 id="effect">Flag effects</h2>
+<p>4 of 4 names covered (100.0%), 13 of 14 forms covered (92.9%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>WC</code></td><td>of an instruction that reads or writes hub memory</td><td class="n">0</td><td></td></tr>
+<tr><td><code>NR</code></td><td></td><td class="n">11</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>NR</code></td><td>after another</td><td class="n">7</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>NR</code></td><td>first or only</td><td class="n">7</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>NR</code></td><td>of an instruction that does not write its result</td><td class="n">2</td><td>PROGRAMS/LR3_DriverDemo_1</td></tr>
+<tr><td><code>NR</code></td><td>of an instruction that writes its result</td><td class="n">10</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WC</code></td><td></td><td class="n">22</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WC</code></td><td>after another</td><td class="n">9</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WC</code></td><td>first or only</td><td class="n">22</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WR</code></td><td></td><td class="n">4</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WR</code></td><td>after another</td><td class="n">2</td><td>PROGRAMS/GPS_SD_Card_TV_Demo.spin</td></tr>
+<tr><td><code>WR</code></td><td>first or only</td><td class="n">2</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WR</code></td><td>of an instruction that does not write its result</td><td class="n">2</td><td>PROGRAMS/GPS_SD_Card_TV_Demo.spin</td></tr>
+<tr><td><code>WR</code></td><td>of an instruction that writes its result</td><td class="n">2</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WZ</code></td><td></td><td class="n">23</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WZ</code></td><td>after another</td><td class="n">8</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>WZ</code></td><td>first or only</td><td class="n">23</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>WZ</code></td><td>of an instruction that reads or writes hub memory</td><td class="n">10</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+</table>
+<h2 id="directive">Assembly directives</h2>
+<p>4 of 4 names covered (100.0%), 6 of 6 forms covered (100.0%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr><td><code>FIT</code></td><td></td><td class="n">17</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>FIT</code></td><td>no operand</td><td class="n">10</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>FIT</code></td><td>with an operand</td><td class="n">13</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>ORG</code></td><td></td><td class="n">34</td><td>CLI/basic</td></tr>
+<tr><td><code>ORG</code></td><td>no operand</td><td class="n">18</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>ORG</code></td><td>with an operand</td><td class="n">26</td><td>CLI/basic</td></tr>
+<tr><td><code>ORGX</code></td><td></td><td class="n">2</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>RES</code></td><td></td><td class="n">23</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>RES</code></td><td>no operand</td><td class="n">2</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>RES</code></td><td>with an operand</td><td class="n">23</td><td>DAT-PASM/dat_directives</td></tr>
+</table>
+<h2 id="register">Registers</h2>
+<p>16 of 16 names covered (100.0%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr><td><code>CNT</code></td><td></td><td class="n">26</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>CTRA</code></td><td></td><td class="n">14</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>CTRB</code></td><td></td><td class="n">11</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>DIRA</code></td><td></td><td class="n">24</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>DIRB</code></td><td></td><td class="n">6</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>FRQA</code></td><td></td><td class="n">15</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>FRQB</code></td><td></td><td class="n">12</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>INA</code></td><td></td><td class="n">21</td><td>DAT-PASM/ina_dest</td></tr>
+<tr class="single"><td><code>INB</code></td><td></td><td class="n">1</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>OUTA</code></td><td></td><td class="n">22</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>OUTB</code></td><td></td><td class="n">2</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>PAR</code></td><td></td><td class="n">22</td><td>DAT-PASM/encodings</td></tr>
+<tr><td><code>PHSA</code></td><td></td><td class="n">9</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>PHSB</code></td><td></td><td class="n">7</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>VCFG</code></td><td></td><td class="n">7</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>VSCL</code></td><td></td><td class="n">8</td><td>DAT-PASM/lang_registers</td></tr>
+</table>
+<h2 id="method">Methods</h2>
+<p>31 of 31 names covered (100.0%), 30 of 33 forms covered (90.9%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>LOCKNEW</code></td><td>statement</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>object[index].method</code></td><td>with \, in an expression</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>object[index].method</code></td><td>with \, statement</td><td class="n">0</td><td></td></tr>
+<tr><td><code>BYTEFILL</code></td><td></td><td class="n">9</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>BYTEMOVE</code></td><td></td><td class="n">12</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>CLKSET</code></td><td></td><td class="n">3</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>COGID</code></td><td></td><td class="n">3</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>COGINIT</code></td><td></td><td class="n">2</td><td>SPIN/coginit_sub_ok</td></tr>
+<tr class="single"><td><code>COGINIT</code></td><td>PASM at an address</td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr class="single"><td><code>COGINIT</code></td><td>Spin method</td><td class="n">1</td><td>SPIN/coginit_sub_ok</td></tr>
+<tr><td><code>COGNEW</code></td><td></td><td class="n">25</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>COGNEW</code></td><td>PASM at an address</td><td class="n">21</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>COGNEW</code></td><td>Spin method</td><td class="n">11</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>COGNEW</code></td><td>in an expression</td><td class="n">22</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>COGNEW</code></td><td>statement</td><td class="n">7</td><td>PROGRAMS/Clock__Clock_Clock_v1.2_-_Archive_Date_2013.05.02_Time_08.04</td></tr>
+<tr><td><code>COGSTOP</code></td><td></td><td class="n">22</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>CONSTANT</code></td><td></td><td class="n">12</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>FLOAT</code></td><td></td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>LOCKCLR</code></td><td></td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>LOCKCLR</code></td><td>in an expression</td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr><td><code>LOCKCLR</code></td><td>statement</td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>LOCKNEW</code></td><td></td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>LOCKNEW</code></td><td>in an expression</td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>LOCKRET</code></td><td></td><td class="n">4</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>LOCKSET</code></td><td></td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>LOCKSET</code></td><td>in an expression</td><td class="n">5</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>LOCKSET</code></td><td>statement</td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr><td><code>LONGFILL</code></td><td></td><td class="n">16</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>LONGMOVE</code></td><td></td><td class="n">17</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>LOOKDOWN</code></td><td></td><td class="n">3</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr><td><code>LOOKDOWN</code></td><td>range</td><td class="n">2</td><td>PROGRAMS/TPA81Object</td></tr>
+<tr><td><code>LOOKDOWN</code></td><td>value</td><td class="n">2</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr class="single"><td><code>LOOKDOWNZ</code></td><td></td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr class="single"><td><code>LOOKDOWNZ</code></td><td>range</td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr class="single"><td><code>LOOKDOWNZ</code></td><td>value</td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr><td><code>LOOKUP</code></td><td></td><td class="n">3</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr class="single"><td><code>LOOKUP</code></td><td>range</td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr><td><code>LOOKUP</code></td><td>value</td><td class="n">3</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr><td><code>LOOKUPZ</code></td><td></td><td class="n">16</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>LOOKUPZ</code></td><td>range</td><td class="n">13</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>LOOKUPZ</code></td><td>value</td><td class="n">5</td><td>PROGRAMS/GPS_SD_Card_TV_Demo.spin</td></tr>
+<tr><td><code>REBOOT</code></td><td></td><td class="n">3</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>ROUND</code></td><td></td><td class="n">3</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>STRCOMP</code></td><td></td><td class="n">2</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr><td><code>STRING</code></td><td></td><td class="n">24</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>STRSIZE</code></td><td></td><td class="n">15</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>TRUNC</code></td><td></td><td class="n">4</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>WAITCNT</code></td><td></td><td class="n">21</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>WAITPEQ</code></td><td></td><td class="n">3</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>WAITPNE</code></td><td></td><td class="n">2</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr class="single"><td><code>WAITVID</code></td><td></td><td class="n">1</td><td>SPIN/lang_methods</td></tr>
+<tr><td><code>WORDFILL</code></td><td></td><td class="n">4</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>WORDMOVE</code></td><td></td><td class="n">4</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>method</code></td><td>in an expression</td><td class="n">24</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>method</code></td><td>started by COGNEW or COGINIT</td><td class="n">12</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>method</code></td><td>statement</td><td class="n">25</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>method</code></td><td>with \, in an expression</td><td class="n">2</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr class="single"><td><code>method</code></td><td>with \, statement</td><td class="n">1</td><td>SPIN/lang_operators_unary</td></tr>
+<tr><td><code>object.method</code></td><td>in an expression</td><td class="n">20</td><td>OBJ/define_scope</td></tr>
+<tr><td><code>object.method</code></td><td>statement</td><td class="n">28</td><td>CLI/basic</td></tr>
+<tr><td><code>object.method</code></td><td>with \, in an expression</td><td class="n">3</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr class="single"><td><code>object.method</code></td><td>with \, statement</td><td class="n">1</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>object[index].method</code></td><td>in an expression</td><td class="n">2</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>object[index].method</code></td><td>statement</td><td class="n">7</td><td>OBJ/dis_lim_4096</td></tr>
+</table>
+<h2 id="keyword">Keywords</h2>
+<p>31 of 31 names covered (100.0%), 39 of 44 forms covered (88.6%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>BYTE</code></td><td>DAT, no value</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>BYTE</code></td><td>DAT, size of one value</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>IFNOT</code></td><td>with ELSEIF or ELSEIFNOT</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>LONG</code></td><td>DAT, size of one value</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>NEXT</code></td><td>leaving CASE</td><td class="n">0</td><td></td></tr>
+<tr><td><code>ABORT</code></td><td></td><td class="n">6</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>ABORT</code></td><td>no value</td><td class="n">3</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>ABORT</code></td><td>with a value</td><td class="n">6</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>ARCHIVE</code></td><td></td><td class="n">2</td><td>CON/dev_block_ok</td></tr>
+<tr><td><code>BYTE</code></td><td></td><td class="n">43</td><td>CLI/datonly_big</td></tr>
+<tr><td><code>BYTE</code></td><td>DAT, repeat count</td><td class="n">12</td><td>CLI/datonly_big</td></tr>
+<tr><td><code>BYTE</code></td><td>DAT, value</td><td class="n">28</td><td>CLI/datonly_big</td></tr>
+<tr><td><code>CASE</code></td><td></td><td class="n">13</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>CASE</code></td><td>range</td><td class="n">6</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>CASE</code></td><td>several in one case</td><td class="n">5</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>CASE</code></td><td>value</td><td class="n">13</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>CASE</code></td><td>with OTHER</td><td class="n">10</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>CON</code></td><td></td><td class="n">67</td><td>CLI/basic</td></tr>
+<tr><td><code>DAT</code></td><td></td><td class="n">57</td><td>CLI/basic</td></tr>
+<tr><td><code>DEV</code></td><td></td><td class="n">2</td><td>CON/dev_block_ok</td></tr>
+<tr><td><code>ELSE</code></td><td></td><td class="n">19</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>ELSEIF</code></td><td></td><td class="n">18</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr class="single"><td><code>ELSEIFNOT</code></td><td></td><td class="n">1</td><td>SPIN/lang_statements</td></tr>
+<tr><td><code>FILE</code></td><td></td><td class="n">5</td><td>DAT-PASM/dat_file_empty</td></tr>
+<tr><td><code>FROM</code></td><td></td><td class="n">19</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>IF</code></td><td></td><td class="n">29</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>IF</code></td><td>alone</td><td class="n">28</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>IF</code></td><td>with ELSE</td><td class="n">18</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>IF</code></td><td>with ELSEIF or ELSEIFNOT</td><td class="n">14</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>IF</code></td><td>with ELSEIF or ELSEIFNOT, and ELSE</td><td class="n">12</td><td>PROGRAMS/Eight_Talking_Cogs</td></tr>
+<tr><td><code>IFNOT</code></td><td></td><td class="n">9</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>IFNOT</code></td><td>alone</td><td class="n">9</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>IFNOT</code></td><td>with ELSE</td><td class="n">1</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr class="single"><td><code>IFNOT</code></td><td>with ELSEIF or ELSEIFNOT, and ELSE</td><td class="n">1</td><td>SPIN/lang_statements</td></tr>
+<tr><td><code>LONG</code></td><td></td><td class="n">60</td><td>CLI/basic</td></tr>
+<tr><td><code>LONG</code></td><td>DAT, float</td><td class="n">5</td><td>CON/con_float_limit_arms</td></tr>
+<tr class="single"><td><code>LONG</code></td><td>DAT, no value</td><td class="n">1</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>LONG</code></td><td>DAT, repeat count</td><td class="n">6</td><td>DAT-PASM/lang_pasm_effects_directives</td></tr>
+<tr><td><code>LONG</code></td><td>DAT, value</td><td class="n">46</td><td>CLI/basic</td></tr>
+<tr><td><code>LONG</code></td><td>DAT, with padding</td><td class="n">5</td><td>DAT-PASM/data_label_refs</td></tr>
+<tr><td><code>NEXT</code></td><td></td><td class="n">7</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>NEXT</code></td><td>of REPEAT</td><td class="n">7</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>OBJ</code></td><td></td><td class="n">37</td><td>CLI/basic</td></tr>
+<tr><td><code>OTHER</code></td><td></td><td class="n">10</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>PRECOMPILE</code></td><td></td><td class="n">2</td><td>CON/dev_block_ok</td></tr>
+<tr><td><code>PRI</code></td><td></td><td class="n">30</td><td>CLI/basic</td></tr>
+<tr><td><code>PUB</code></td><td></td><td class="n">134</td><td>CLI/basic</td></tr>
+<tr><td><code>QUIT</code></td><td></td><td class="n">16</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>QUIT</code></td><td>leaving CASE</td><td class="n">2</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>QUIT</code></td><td>of REPEAT</td><td class="n">15</td><td>PROGRAMS/CM2302_Temperature_and_Humidity_Driver</td></tr>
+<tr><td><code>QUIT</code></td><td>of REPEAT with a count</td><td class="n">4</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>REPEAT</code></td><td></td><td class="n">32</td><td>PREPROC/warning_twice_unused</td></tr>
+<tr><td><code>REPEAT</code></td><td>UNTIL after the block</td><td class="n">3</td><td>PROGRAMS/LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0</td></tr>
+<tr><td><code>REPEAT</code></td><td>UNTIL before the block</td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>REPEAT</code></td><td>WHILE after the block</td><td class="n">9</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>REPEAT</code></td><td>WHILE before the block</td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>REPEAT</code></td><td>count</td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>REPEAT</code></td><td>endless</td><td class="n">29</td><td>PREPROC/warning_twice_unused</td></tr>
+<tr><td><code>REPEAT</code></td><td>variable FROM TO</td><td class="n">18</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr><td><code>REPEAT</code></td><td>variable FROM TO STEP</td><td class="n">6</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>RETURN</code></td><td></td><td class="n">99</td><td>CLI/enc_line_endings</td></tr>
+<tr><td><code>RETURN</code></td><td>no value</td><td class="n">33</td><td>CLI/enc_line_endings</td></tr>
+<tr><td><code>RETURN</code></td><td>with a value</td><td class="n">72</td><td>CLI/include_path</td></tr>
+<tr><td><code>SPR</code></td><td></td><td class="n">2</td><td>PROGRAMS/Servos_and_Encoders_Calibration</td></tr>
+<tr><td><code>STEP</code></td><td></td><td class="n">6</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>TO</code></td><td></td><td class="n">19</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>UNTIL</code></td><td></td><td class="n">20</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>VAR</code></td><td></td><td class="n">37</td><td>CLI/basic</td></tr>
+<tr><td><code>WHILE</code></td><td></td><td class="n">23</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>WORD</code></td><td></td><td class="n">22</td><td>DAT-PASM/data_label_refs</td></tr>
+<tr><td><code>WORD</code></td><td>DAT, no value</td><td class="n">2</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>WORD</code></td><td>DAT, repeat count</td><td class="n">4</td><td>DAT-PASM/data_label_refs</td></tr>
+<tr class="single"><td><code>WORD</code></td><td>DAT, size of one value</td><td class="n">1</td><td>PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2 (expected file corrects the reference)</td></tr>
+<tr><td><code>WORD</code></td><td>DAT, value</td><td class="n">13</td><td>DAT-PASM/data_label_refs</td></tr>
+<tr><td><code>WORD</code></td><td>DAT, with padding</td><td class="n">5</td><td>DAT-PASM/label_size_carry</td></tr>
+</table>
+<h2 id="separator">Separators</h2>
+<p>10 of 10 names covered (100.0%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr><td><code>#</code></td><td></td><td class="n">33</td><td>CLI/basic</td></tr>
+<tr><td><code>(</code></td><td></td><td class="n">48</td><td>CLI/basic</td></tr>
+<tr><td><code>)</code></td><td></td><td class="n">48</td><td>CLI/basic</td></tr>
+<tr><td><code>,</code></td><td></td><td class="n">51</td><td>CLI/basic</td></tr>
+<tr><td><code>.</code></td><td></td><td class="n">34</td><td>CLI/basic</td></tr>
+<tr><td><code>..</code></td><td></td><td class="n">18</td><td>DAT-PASM/lang_registers</td></tr>
+<tr><td><code>:</code></td><td></td><td class="n">51</td><td>CLI/basic</td></tr>
+<tr><td><code>=</code></td><td></td><td class="n">26</td><td>CON/lang_constants</td></tr>
+<tr><td><code>[</code></td><td></td><td class="n">46</td><td>CLI/datonly_big</td></tr>
+<tr><td><code>]</code></td><td></td><td class="n">46</td><td>CLI/datonly_big</td></tr>
+</table>
+<h2 id="operand">Assembly operands</h2>
+<p>5 of 5 forms covered (100.0%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr><td><code>term</code></td><td>$</td><td class="n">2</td><td>DAT-PASM/data_label_refs</td></tr>
+<tr><td><code>term</code></td><td>label</td><td class="n">33</td><td>CLI/basic</td></tr>
+<tr class="single"><td><code>term</code></td><td>label, in a constant expression of a method</td><td class="n">1</td><td>PROGRAMS/LRFCam_LRF_Game_Boy_Printer__LRFCam_OVM7690_1.0</td></tr>
+<tr><td><code>term</code></td><td>local label</td><td class="n">20</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>term</code></td><td>register</td><td class="n">24</td><td>DAT-PASM/encodings</td></tr>
+</table>
+<h2 id="literal">Numbers and strings</h2>
+<p>38 of 46 forms covered (82.6%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>-255</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>-258</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>-65535</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>-65538</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>16777214</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>16777217</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>65534</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>constant-limit</code></td><td>65537</td><td class="n">0</td><td></td></tr>
+<tr><td><code>binary</code></td><td>plain</td><td class="n">22</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>binary</code></td><td>with _</td><td class="n">15</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>block-address</code></td><td>1 byte</td><td class="n">7</td><td>PROGRAMS/MCP2515_Engine_custom_SPI</td></tr>
+<tr><td><code>block-address</code></td><td>2 bytes</td><td class="n">19</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>branch-distance</code></td><td>1 byte</td><td class="n">33</td><td>PREPROC/warning_twice_unused</td></tr>
+<tr><td><code>branch-distance</code></td><td>2 bytes</td><td class="n">21</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>1 byte</td><td class="n">38</td><td>CLI/basic</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>1 byte, inverted</td><td class="n">11</td><td>PROGRAMS/ADC0808driver.spin</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>2 bytes</td><td class="n">24</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>2 bytes, inverted</td><td class="n">4</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>3 bytes</td><td class="n">18</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>4 bytes</td><td class="n">21</td><td>CON/float_forms</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>in the bytecode</td><td class="n">82</td><td>CLI/basic</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>low bits</td><td class="n">37</td><td>CLI/include_path</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>low bits, inverted</td><td class="n">8</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>one bit</td><td class="n">43</td><td>CON/con_forward_enum</td></tr>
+<tr><td><code>constant-bytecode</code></td><td>one bit, inverted</td><td class="n">5</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>constant-limit</code></td><td>-1</td><td class="n">23</td><td>CON/lang_constants</td></tr>
+<tr><td><code>constant-limit</code></td><td>-6</td><td class="n">3</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>constant-limit</code></td><td>1</td><td class="n">67</td><td>CLI/basic</td></tr>
+<tr><td><code>constant-limit</code></td><td>254</td><td class="n">5</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+<tr class="single"><td><code>constant-limit</code></td><td>257</td><td class="n">1</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>constant-limit</code></td><td>5</td><td class="n">26</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>decimal</code></td><td>plain</td><td class="n">115</td><td>CLI/basic</td></tr>
+<tr><td><code>decimal</code></td><td>with _</td><td class="n">34</td><td>CLI/basic</td></tr>
+<tr><td><code>float</code></td><td>exponent</td><td class="n">4</td><td>CON/float_forms</td></tr>
+<tr class="single"><td><code>float</code></td><td>exponent with &#43;</td><td class="n">1</td><td>PROGRAMS/MPU-9150_Driver_Spin (expected file corrects the reference)</td></tr>
+<tr><td><code>float</code></td><td>exponent with -</td><td class="n">2</td><td>CON/float_values (expected file corrects the reference)</td></tr>
+<tr><td><code>float</code></td><td>point</td><td class="n">8</td><td>CON/con_float_limit_arms</td></tr>
+<tr class="single"><td><code>float</code></td><td>with _</td><td class="n">1</td><td>PROGRAMS/JET_Engine_Tile_Sprite_driver__JETENGN2 (expected file corrects the reference)</td></tr>
+<tr><td><code>hexadecimal</code></td><td>plain</td><td class="n">36</td><td>CON/lang_operators_const</td></tr>
+<tr><td><code>hexadecimal</code></td><td>with _</td><td class="n">11</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr class="single"><td><code>negative</code></td><td>float, in an expression that runs</td><td class="n">1</td><td>PROGRAMS/MPU-9150_Driver_Spin (expected file corrects the reference)</td></tr>
+<tr><td><code>negative</code></td><td>integer, in an expression that runs</td><td class="n">19</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>quaternary</code></td><td>plain</td><td class="n">4</td><td>PROGRAMS/640_x_480_VGA_Tile_Map_Driver_with_Mouse_Cursor__VGA64_TMPDemo_3</td></tr>
+<tr><td><code>quaternary</code></td><td>with _</td><td class="n">2</td><td>PROGRAMS/FemtoBasic</td></tr>
+<tr><td><code>string</code></td><td>one character</td><td class="n">23</td><td>OBJ/incomment_leak_control</td></tr>
+<tr><td><code>string</code></td><td>several characters</td><td class="n">23</td><td>CON/lang_operators_const</td></tr>
+</table>
+<h2 id="declaration">Declarations</h2>
+<p>21 of 22 forms covered (95.5%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>CON</code></td><td>enumerated</td><td class="n">0</td><td></td></tr>
+<tr><td><code>CON</code></td><td>enumerated from #start</td><td class="n">10</td><td>CON/con_forward_enum</td></tr>
+<tr><td><code>CON</code></td><td>enumerated, after a [step]</td><td class="n">3</td><td>CON/enum_forward</td></tr>
+<tr><td><code>CON</code></td><td>float value</td><td class="n">4</td><td>CON/float_forms</td></tr>
+<tr><td><code>CON</code></td><td>integer value</td><td class="n">58</td><td>CLI/basic</td></tr>
+<tr><td><code>CON</code></td><td>value found by the second pass</td><td class="n">4</td><td>CON/con_forward_enum</td></tr>
+<tr><td><code>DAT-label</code></td><td>alone on its line</td><td class="n">17</td><td>DAT-PASM/label_size_carry</td></tr>
+<tr><td><code>DAT-label</code></td><td>local</td><td class="n">20</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>DAT-label</code></td><td>of RES</td><td class="n">23</td><td>DAT-PASM/dat_directives</td></tr>
+<tr><td><code>DAT-label</code></td><td>of a line</td><td class="n">44</td><td>CLI/basic</td></tr>
+<tr><td><code>OBJ</code></td><td>array</td><td class="n">7</td><td>OBJ/dis_lim_4096</td></tr>
+<tr><td><code>OBJ</code></td><td>file name with its extension</td><td class="n">5</td><td>OBJ/ext_dedupe</td></tr>
+<tr><td><code>OBJ</code></td><td>file of a line before</td><td class="n">3</td><td>OBJ/ext_dedupe</td></tr>
+<tr><td><code>OBJ</code></td><td>one</td><td class="n">34</td><td>CLI/basic</td></tr>
+<tr><td><code>VAR</code></td><td>BYTE</td><td class="n">28</td><td>OBJ/image_layout_two_files</td></tr>
+<tr><td><code>VAR</code></td><td>LONG</td><td class="n">36</td><td>CLI/basic</td></tr>
+<tr><td><code>VAR</code></td><td>WORD</td><td class="n">13</td><td>OBJ/image_layout_two_files</td></tr>
+<tr><td><code>VAR</code></td><td>with a count</td><td class="n">28</td><td>OBJ/child_const_local_size</td></tr>
+<tr><td><code>method</code></td><td>locals</td><td class="n">45</td><td>CLI/basic</td></tr>
+<tr><td><code>method</code></td><td>parameters</td><td class="n">36</td><td>CLI/basic</td></tr>
+<tr><td><code>method</code></td><td>result with a name</td><td class="n">35</td><td>CLI/basic</td></tr>
+<tr><td><code>method</code></td><td>with a count</td><td class="n">9</td><td>PROGRAMS/Automated_Home_Security</td></tr>
+</table>
+<h2 id="diagnostic">Error messages</h2>
+<p>110 of 114 forms covered (96.5%).</p>
+<table>
+<tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
+<tr class="gap"><td><code>error</code></td><td>Blocknest stack overflow</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>error</code></td><td>Limit of 32 unique ARCHIVE files exceeded</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>error</code></td><td>Limit of 32 unique DAT files exceeded</td><td class="n">0</td><td></td></tr>
+<tr class="gap"><td><code>error</code></td><td>Limit of 32 unique PRECOMPILE files exceeded</td><td class="n">0</td><td></td></tr>
+<tr class="single"><td><code>error</code></td><td>&#34;$&#34; is not allowed here</td><td class="n">1</td><td>EXCEPT/res_asm_org_in_con</td></tr>
+<tr class="single"><td><code>error</code></td><td>&#34;}&#34; must be preceeded by &#34;{&#34; to form a comment</td><td class="n">1</td><td>EXCEPT/lex_stray_brace</td></tr>
+<tr class="single"><td><code>error</code></td><td>?_RET address is not long</td><td class="n">1</td><td>EXCEPT/dat_call_ret_unaligned</td></tr>
+<tr class="single"><td><code>error</code></td><td>?_RET address is out of range</td><td class="n">1</td><td>EXCEPT/dat_call_ret_range</td></tr>
+<tr><td><code>error</code></td><td>Address is not long</td><td class="n">3</td><td>EXCEPT/dat_call_unaligned</td></tr>
+<tr><td><code>error</code></td><td>Address is out of range</td><td class="n">2</td><td>EXCEPT/dat_call_range</td></tr>
+<tr><td><code>error</code></td><td>Block designator must be in first column</td><td class="n">11</td><td>CON/line1col</td></tr>
+<tr class="single"><td><code>error</code></td><td>Cannot compute square root of negative floating-point number</td><td class="n">1</td><td>EXCEPT/res_sqrt_negative</td></tr>
+<tr><td><code>error</code></td><td>Constant exceeds 32 bits</td><td class="n">6</td><td>EXCEPT/lex_const_overflow</td></tr>
+<tr><td><code>error</code></td><td>Destination register cannot exceed $1FF</td><td class="n">3</td><td>DAT-PASM/ina_dest</td></tr>
+<tr><td><code>error</code></td><td>Divide by zero</td><td class="n">2</td><td>CON/con_int_fold_e25 (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>error</code></td><td>Either _CLKFREQ or _XINFREQ must be specified, but not both</td><td class="n">1</td><td>EXCEPT/clk_both_freqs</td></tr>
+<tr class="single"><td><code>error</code></td><td>Empty string</td><td class="n">1</td><td>EXCEPT/lex_string_empty</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;#&#34;</td><td class="n">3</td><td>EXCEPT/dat_call_nopound</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;(&#34;</td><td class="n">11</td><td>EXCEPT/call_no_paren</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;)&#34;</td><td class="n">9</td><td>EXCEPT/call_missing_paren</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;,&#34;</td><td class="n">7</td><td>EXCEPT/call_missing_comma</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;,&#34; or &#34;)&#34;</td><td class="n">5</td><td>EXCEPT/rt_lookup_noclose</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;,&#34; or end of line</td><td class="n">13</td><td>EXCEPT/con_missing_comma</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;.&#34;</td><td class="n">2</td><td>EXCEPT/ge_dot</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;:&#34;</td><td class="n">4</td><td>EXCEPT/case_missing_colon</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;=&#34; &#34;[&#34; &#34;,&#34; or end of line</td><td class="n">3</td><td>EXCEPT/con_bad_after_symbol</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected &#34;[&#34;</td><td class="n">1</td><td>EXCEPT/size_no_bracket</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;]&#34;</td><td class="n">8</td><td>EXCEPT/con_enumx_noclose</td></tr>
+<tr><td><code>error</code></td><td>Expected &#34;|&#34; or end of line</td><td class="n">2</td><td>EXCEPT/sub_header_trailing (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected &#34;}&#34;</td><td class="n">1</td><td>EXCEPT/lex_brace_eof</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected &#34;}}&#34;</td><td class="n">1</td><td>EXCEPT/lex_docbrace_eof</td></tr>
+<tr><td><code>error</code></td><td>Expected BYTE, WORD, or LONG</td><td class="n">2</td><td>EXCEPT/dot_not_size</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected FROM</td><td class="n">1</td><td>EXCEPT/rep_var_no_from</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected PRECOMPILE or ARCHIVE</td><td class="n">1</td><td>EXCEPT/dev_bad_element</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected STEP or end of line</td><td class="n">1</td><td>EXCEPT/rep_var_junk</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected TO</td><td class="n">1</td><td>EXCEPT/rep_var_no_to</td></tr>
+<tr><td><code>error</code></td><td>Expected a DAT symbol</td><td class="n">3</td><td>EXCEPT/dat_call_nosymbol</td></tr>
+<tr><td><code>error</code></td><td>Expected a constant name</td><td class="n">3</td><td>EXCEPT/res_hash_noname</td></tr>
+<tr><td><code>error</code></td><td>Expected a constant, unary operator, or &#34;(&#34;</td><td class="n">3</td><td>EXCEPT/con_bad</td></tr>
+<tr><td><code>error</code></td><td>Expected a local symbol</td><td class="n">2</td><td>EXCEPT/dat_local_nosymbol</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected a memory variable after &#34;@&#34;</td><td class="n">1</td><td>EXCEPT/rt_at_reg</td></tr>
+<tr><td><code>error</code></td><td>Expected a subroutine name</td><td class="n">3</td><td>EXCEPT/rt_obj_nosuchpub</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected a subroutine or object name</td><td class="n">1</td><td>EXCEPT/rt_back_noname</td></tr>
+<tr><td><code>error</code></td><td>Expected a terminating quote</td><td class="n">4</td><td>EXCEPT/lex_string_cr_cont</td></tr>
+<tr><td><code>error</code></td><td>Expected a unique constant name or &#34;#&#34;</td><td class="n">5</td><td>EXCEPT/con_bad_element</td></tr>
+<tr><td><code>error</code></td><td>Expected a unique name, BYTE, WORD, LONG, or assembly instruction</td><td class="n">2</td><td>EXCEPT/dat_line_start_constant</td></tr>
+<tr><td><code>error</code></td><td>Expected a unique object name</td><td class="n">2</td><td>EXCEPT/obj_bad_element</td></tr>
+<tr><td><code>error</code></td><td>Expected a unique parameter name</td><td class="n">3</td><td>EXCEPT/p2_param_is_var</td></tr>
+<tr><td><code>error</code></td><td>Expected a unique result name</td><td class="n">2</td><td>EXCEPT/p2_result_is_var</td></tr>
+<tr><td><code>error</code></td><td>Expected a unique subroutine name</td><td class="n">3</td><td>EXCEPT/pri_name_missing</td></tr>
+<tr><td><code>error</code></td><td>Expected a unique variable name</td><td class="n">3</td><td>EXCEPT/local_is_const</td></tr>
+<tr><td><code>error</code></td><td>Expected a variable</td><td class="n">4</td><td>EXCEPT/preinc_not_var</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected an assembly effect</td><td class="n">1</td><td>EXCEPT/dat_effect_after_comma</td></tr>
+<tr><td><code>error</code></td><td>Expected an assembly effect or end of line</td><td class="n">3</td><td>EXCEPT/dat_effect_garbage</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expected an assembly instruction</td><td class="n">1</td><td>EXCEPT/dat_cond_no_instruction</td></tr>
+<tr><td><code>error</code></td><td>Expected an expression term</td><td class="n">55</td><td>EXCEPT/call_param_error</td></tr>
+<tr><td><code>error</code></td><td>Expected an instruction or variable</td><td class="n">8</td><td>EXCEPT/case_body_error</td></tr>
+<tr><td><code>error</code></td><td>Expected end of line</td><td class="n">18</td><td>EXCEPT/case_expr_extra</td></tr>
+<tr class="single"><td><code>error</code></td><td>Expression is too complex</td><td class="n">1</td><td>CON/con_int_fold_e40 (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>error</code></td><td>Filename too long</td><td class="n">1</td><td>EXCEPT/util_filename_long</td></tr>
+<tr><td><code>error</code></td><td>Floating-point constant must be within &#43;/- 3.4e&#43;38</td><td class="n">7</td><td>EXCEPT/lex_bin_e</td></tr>
+<tr><td><code>error</code></td><td>Floating-point not allowed in integer expression</td><td class="n">12</td><td>EXCEPT/res_at_float</td></tr>
+<tr><td><code>error</code></td><td>Floating-point overflow</td><td class="n">2</td><td>CON/con_float_fold (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Integer operator not allowed in floating-point expression</td><td class="n">2</td><td>EXCEPT/res_intop_in_float</td></tr>
+<tr><td><code>error</code></td><td>Invalid _CLKMODE specified</td><td class="n">3</td><td>EXCEPT/clk_mode_zero</td></tr>
+<tr class="single"><td><code>error</code></td><td>Invalid binary number</td><td class="n">1</td><td>EXCEPT/lex_bin_invalid (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Invalid double-binary number</td><td class="n">3</td><td>EXCEPT/lex_dblbin_invalid</td></tr>
+<tr><td><code>error</code></td><td>Invalid filename character</td><td class="n">8</td><td>EXCEPT/dat_file_badchar</td></tr>
+<tr class="single"><td><code>error</code></td><td>Invalid filename, use &#34;FilenameInQuotes&#34;</td><td class="n">1</td><td>EXCEPT/util_filename_noquote</td></tr>
+<tr><td><code>error</code></td><td>Invalid object file ….OBJ</td><td class="n">2</td><td>CLI/datonly_bad_obj (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Limit of 1024 DAT symbols exceeded</td><td class="n">12</td><td>DAT-PASM/dat_label_limit_minus1 (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>error</code></td><td>Limit of 15 parameters exceeded</td><td class="n">1</td><td>EXCEPT/sub_param_16 (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>error</code></td><td>Limit of 16 ELSEIFs exceeded</td><td class="n">1</td><td>EXCEPT/elseif_17</td></tr>
+<tr><td><code>error</code></td><td>Limit of 256 subroutines &#43; objects exceeded</td><td class="n">2</td><td>EXCEPT/obj_instances_overflow</td></tr>
+<tr class="single"><td><code>error</code></td><td>Limit of 32 unique objects exceeded</td><td class="n">1</td><td>EXCEPT/util_objname_limit</td></tr>
+<tr><td><code>error</code></td><td>Limit of 64 cases exceeded</td><td class="n">2</td><td>EXCEPT/case_257 (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Limit of 8 nested blocks exceeded</td><td class="n">5</td><td>EXCEPT/nest_case_10 (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Limit of 8192 local variables exceeded</td><td class="n">4</td><td>EXCEPT/first_line_column (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>List is too large</td><td class="n">16</td><td>CLI/doc_full_1884</td></tr>
+<tr class="single"><td><code>error</code></td><td>Memory instructions cannot use WR/NR</td><td class="n">1</td><td>EXCEPT/dat_effect_mem_wr</td></tr>
+<tr><td><code>error</code></td><td>No PUB routines found</td><td class="n">3</td><td>EXCEPT/con_eof</td></tr>
+<tr class="single"><td><code>error</code></td><td>No cases encountered</td><td class="n">1</td><td>EXCEPT/case_none</td></tr>
+<tr class="single"><td><code>error</code></td><td>OTHER must be last case</td><td class="n">1</td><td>EXCEPT/case_other_not_last</td></tr>
+<tr class="single"><td><code>error</code></td><td>Object count must be from 1 to 255</td><td class="n">1</td><td>EXCEPT/obj_count_zero</td></tr>
+<tr><td><code>error</code></td><td>Object distiller overflow</td><td class="n">6</td><td>OBJ/dis_lim_4097</td></tr>
+<tr><td><code>error</code></td><td>Object exceeds 128k (before distilling)</td><td class="n">115</td><td>EXCEPT/dat_full_byte</td></tr>
+<tr><td><code>error</code></td><td>Object exceeds … bytes (before distilling)</td><td class="n">5</td><td>EXCEPT/align_overflow (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Origin exceeds $1F0 limit</td><td class="n">3</td><td>EXCEPT/dat_org_limit</td></tr>
+<tr class="single"><td><code>error</code></td><td>Origin exceeds FIT limit</td><td class="n">1</td><td>EXCEPT/dat_fit_exceeded</td></tr>
+<tr class="single"><td><code>error</code></td><td>PUB/CON list overflow</td><td class="n">1</td><td>CON/info_overflow (expected file corrects the reference)</td></tr>
+<tr class="single"><td><code>error</code></td><td>RES is not allowed in ORGX mode</td><td class="n">1</td><td>EXCEPT/dat_res_in_orgx</td></tr>
+<tr class="single"><td><code>error</code></td><td>Register is not allowed here</td><td class="n">1</td><td>EXCEPT/res_reg_in_con</td></tr>
+<tr><td><code>error</code></td><td>STRING not allowed here</td><td class="n">2</td><td>EXCEPT/rep_var_from_string</td></tr>
+<tr class="single"><td><code>error</code></td><td>Size override must be larger</td><td class="n">1</td><td>EXCEPT/dat_size_override</td></tr>
+<tr class="single"><td><code>error</code></td><td>Size override must be smaller</td><td class="n">1</td><td>EXCEPT/size_override_larger</td></tr>
+<tr><td><code>error</code></td><td>Source register/constant cannot exceed $1FF</td><td class="n">3</td><td>EXCEPT/dat_jmp_range</td></tr>
+<tr><td><code>error</code></td><td>String characters must range from 1 to 255</td><td class="n">2</td><td>EXCEPT/rt_string_zero</td></tr>
+<tr class="single"><td><code>error</code></td><td>Symbol _DEBUG can only be used as an integer constant</td><td class="n">1</td><td>EXCEPT/debug_not_const</td></tr>
+<tr><td><code>error</code></td><td>Symbol exceeds 30 characters</td><td class="n">14</td><td>CON/sym_256_ok (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Symbol is already defined</td><td class="n">5</td><td>EXCEPT/con_dup_forward</td></tr>
+<tr><td><code>error</code></td><td>Symbols _CLKMODE, _CLKFREQ, _XINFREQ can only be used as integer constants</td><td class="n">3</td><td>EXCEPT/clk_freq_float</td></tr>
+<tr><td><code>error</code></td><td>Symbols _STACK and _FREE can only be used as integer constants</td><td class="n">2</td><td>EXCEPT/free_not_const</td></tr>
+<tr><td><code>error</code></td><td>This instruction is only allowed within a REPEAT block</td><td class="n">2</td><td>EXCEPT/next_outside</td></tr>
+<tr><td><code>error</code></td><td>Too many string constant characters</td><td class="n">2</td><td>EXCEPT/str_buffer_limit</td></tr>
+<tr><td><code>error</code></td><td>Too many string constants</td><td class="n">3</td><td>EXCEPT/string_count_257 (expected file corrects the reference)</td></tr>
+<tr><td><code>error</code></td><td>Too much variable space is declared</td><td class="n">5</td><td>EXCEPT/obj_var_overflow</td></tr>
+<tr class="single"><td><code>error</code></td><td>Undefined ?_RET symbol</td><td class="n">1</td><td>EXCEPT/dat_call_noret</td></tr>
+<tr><td><code>error</code></td><td>Undefined symbol</td><td class="n">34</td><td>EXCEPT/con_pound_undefined</td></tr>
+<tr><td><code>error</code></td><td>Unrecognized character</td><td class="n">11</td><td>EXCEPT/col_tab</td></tr>
+<tr><td><code>error</code></td><td>Variable needs an operator</td><td class="n">3</td><td>EXCEPT/var_alone</td></tr>
+<tr class="single"><td><code>error</code></td><td>_CLKFREQ or _XINFREQ must be specified</td><td class="n">1</td><td>EXCEPT/clk_xtal_without_freq</td></tr>
+<tr class="single"><td><code>error</code></td><td>_CLKFREQ/_XINFREQ not allowed with RCFAST/RCSLOW</td><td class="n">1</td><td>EXCEPT/clk_rc_with_freq</td></tr>
+<tr><td><code>error</code></td><td>_CLKFREQ/_XINFREQ specified without _CLKMODE</td><td class="n">2</td><td>EXCEPT/clk_freq_without_mode</td></tr>
+<tr><td><code>error</code></td><td>_STACK and _FREE must sum to under 8k</td><td class="n">2</td><td>EXCEPT/stack_too_big</td></tr>
+</table>
+</body>
+</html>
