@@ -9,8 +9,8 @@ The programs the compiler writes are those of 0.4.1, for both chips, except unde
 ### Improvements
 
 - **P1 listing** (`-l` and `--list-verbose`): a child object's method or constant is listed as `START,01`, and a DAT local label as `LOOP'0001`, as in a P2 listing. Unreadable bytes stood there before, and two local labels of one name could look the same. `--openspin -v` still prints OpenSpin's text. [Reports](Reports.md#the-listing) says what the numbers mean.
-
 - **Keep-marker errors** (`-u`) name the marker as you write it and say how to fix it: `Spin2_Keep_Begin has no Spin2_Keep_End; add one below what it keeps`. On P1 they now have the same `file:line:error:` form as on P2, so an editor can jump to the line. [DeadCodeRemoval](DeadCodeRemoval.md#keeping-what-no-compiler-can-see) shows them.
+- **Licence notices**: [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md) now gives the notices of PNut-TS, OpenSpin and its preprocessor, Commander and Go, beside that of the Spin2 VS Code extension. The [README](README.md#what-this-repository-distributes) says that the test programs in the repository are not for distribution, and that some are copies we have modified.
 
 ### Fixes
 

@@ -150,7 +150,9 @@ PNut-Fusion is jointly owned by Iron Sheep Productions and Parallax Inc., as the
 
 **The P1 compiler** follows **OpenSpin**, by Roy Eltham, from Chip Gracey's x86 code (MIT, 2012-2016 Parallax Inc.). Its preprocessor is by Eric R. Smith (2012 Total Spectrum Software Inc., MIT).
 
-**The `--doc` document** is written by code derived from the Spin2 VS Code extension (MIT, Iron Sheep Productions). [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md) carries its notice in full.
+**The `--doc` document** is written by code derived from the Spin2 VS Code extension (MIT, Iron Sheep Productions).
+
+[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md) carries the licence notice of each of these in full, with those of Go and of the Commander library, whose command-line rules we follow.
 
 **Parallax material committed in this repository.** Two things in the source tree are Parallax's, not ours:
 
