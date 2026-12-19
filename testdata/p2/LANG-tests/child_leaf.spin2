@@ -1,0 +1,8 @@
+' A small object that other cases name in their OBJ blocks. It has a constant and
+' a method that takes a value and returns one.
+
+CON
+  SIZE = 4
+
+PUB leaf(value) : answer
+  answer := value + SIZE

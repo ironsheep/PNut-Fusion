@@ -1,0 +1,24 @@
+' Spin2 local variables that lie beyond the first sixteen longs of a method.
+'
+' A local that is among the first sixteen longs of the locals is reached in one
+' way, and one that is past them in another, with an offset. The locals below put
+' a padding array of sixteen longs first, so that the variables after it are past
+' that point, and the index into the array is a variable.
+
+PUB main(i, x) : total
+  total := at_offset(x)
+  total += indexed(i, x)
+
+' A local past the sixteenth long, with no index: read, written and modified
+
+PRI at_offset(x) : r | pad[16], tail
+  r := tail
+  tail := x
+  tail += x
+
+' A local array past the sixteenth long, with an index: read, written and modified
+
+PRI indexed(i, x) : r | pad[16], list[4]
+  r := list[i]
+  list[i] := x
+  list[i] += x

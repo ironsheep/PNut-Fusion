@@ -1,0 +1,25 @@
+TYPE: CON_INT           VALUE: 0BEBC200          NAME: _CLKFREQ
+TYPE: CON_INT           VALUE: 0001C200          NAME: DOWNLOAD_BAUD
+TYPE: CON_INT           VALUE: 010009FB          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 0BEBC200          NAME: CLKFREQ_
+TYPE: METHOD            VALUE: 00000000          NAME: MAIN
+
+Spin2_v41
+
+CLKMODE:   $010009FB
+CLKFREQ: 200_000_000
+XINFREQ:  20_000_000
+
+
+OBJ bytes:          16
+VAR bytes:           4
+
+DEBUG records:           1 of 255 (0.4%)
+DEBUG data:              9 of 10748 bytes (0.1%)
+
+00000- 08 00 00 80 0D 00 00 00 00 41 00 01 04 00 00 00   '.........A......'
+
+
+DEBUG data
+
+00000- 0D 00 04 00 04 06 72 65 61 64 79 00 00            '......ready..'

@@ -1,0 +1,68 @@
+' Spin2 QUIT, which leaves a REPEAT loop, written in each kind of loop and from
+' inside the blocks of other statements, with and without the number of loops to
+' leave.
+'
+' Each QUIT is in a loop or in a pair of loops of a method of its own. A QUIT
+' with no number leaves the loop it is in. A number counts outward from that loop:
+' QUIT 1 leaves the loop that holds it, and so the loop inside as well.
+
+PUB main(count) : total
+  total := plain_loops(count)
+  total += counted_loops(count)
+  total += two_loops(count)
+  total += inside_blocks(count)
+
+' QUIT in an endless loop, a loop with a count, and a loop with a variable
+
+PRI plain_loops(n) : r | i
+  repeat
+    quit
+  repeat 5
+    quit
+  repeat 5 with i
+    quit
+  repeat i from 1 to 5
+    quit
+  r := i
+
+' A loop with a count inside an endless loop, and the other way round, leaving
+' both loops
+
+PRI counted_loops(n) : r
+  repeat 5
+    repeat
+      quit 1
+  repeat
+    repeat 3
+      quit 1
+  r := n
+
+' A loop with a count inside another one, and a loop with a variable inside an
+' endless loop
+
+PRI two_loops(n) : r | i
+  repeat 5
+    repeat 3
+      quit 1
+  repeat
+    repeat i from 1 to 5
+      quit 1
+  r := i
+
+' QUIT inside an IF, a CASE and a CASE_FAST of a loop, and of a loop in a loop
+
+PRI inside_blocks(n) : r
+  repeat
+    if n
+      quit
+  repeat
+    case n
+      1: quit
+  repeat
+    case_fast n
+      2: quit
+  repeat 5
+    repeat
+      if n
+        quit 1
+  r := n

@@ -1,0 +1,53 @@
+{Spin2_v55}
+' Spin2 built-in methods for smart pins, cogs, locks, time, math and cog registers.
+'
+' Each method is called once, in the way it is written: a statement when it gives
+' no value, and a term of an expression when it does. The values in the
+' parameters change from call to call, so a dropped or swapped argument changes
+' the bytecode.
+
+DAT
+chunk           word    first, last - first - 1
+                org     $118
+first           mov     pr0, #123
+                ret
+last
+
+PUB main(pin, cog, lock, tick) : total
+  total := smart_pins(pin)
+  total += cogs_and_locks(cog, lock)
+  total += time(tick)
+  total += math(pin, cog, lock)
+  registers()
+
+' Smart pins: read the result without acknowledging, then acknowledge
+
+PRI smart_pins(pin) : r
+  r := rqpin(pin)
+  akpin(pin)
+
+' Whether a cog runs, who holds a lock, and the attention signal
+
+PRI cogs_and_locks(cog, lock) : r
+  r := cogchk(cog)
+  r += lockchk(lock)
+  r += pollatn()
+  waitatn()
+
+' Seconds since the start, and whether the system counter has passed a value
+
+PRI time(tick) : r
+  r := getsec()
+  r += pollct(tick)
+
+' A cosine from the CORDIC solver, and a test for a float that is not a number
+
+PRI math(radius, angle, circle) : r
+  r := qcos(radius, angle, circle)
+  r += nan(radius)
+
+' A chunk of PASM2 in the hub: load it into cog registers, and load it and run it
+
+PRI registers()
+  regload(@chunk)
+  regexec(@chunk)

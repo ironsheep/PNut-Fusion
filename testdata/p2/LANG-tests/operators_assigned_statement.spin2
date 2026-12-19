@@ -1,0 +1,85 @@
+' Spin2 assigned operators as a statement of their own.
+'
+' An operator with an equals sign after it changes its left operand: a += b is the
+' same as a := a + b. An operator that has one operand has the sign after it and
+' the variable after that, as in encod= a. Every operator that can be assigned has
+' a line below. The operands are variables, so the compiler cannot work the value
+' out, and they change from line to line, so a swapped operand changes the
+' bytecode.
+
+PUB main(a, b, c) : total
+  one_operand(a, b)
+  arithmetic(a, b, c)
+  scaling(a, b, c)
+  shifts(a, b, c)
+  fields(a, b, c)
+  bitwise(a, b, c)
+  logical(a, b, c)
+  total := a + b + c
+
+' The operators that take one operand
+
+PRI one_operand(a, b)
+  -= a
+  abs= b
+  != a
+  encod= b
+  decod= a
+  bmask= b
+  ones= a
+  sqrt= b
+  qlog= a
+  qexp= b
+  !!= a
+
+' Add, subtract, multiply, divide, the remainder, and the unsigned divide and remainder
+
+PRI arithmetic(a, b, c)
+  a += b
+  b -= c
+  c *= a
+  a /= c
+  b //= a
+  c +/= b
+  a +//= c
+
+' Fixed-point scaling, the fraction, and limiting from below and above
+
+PRI scaling(a, b, c)
+  b sca= a
+  c scas= b
+  a frac= c
+  b #>= a
+  c <#= b
+
+' Shifts, rotates and REV
+
+PRI shifts(a, b, c)
+  a <<= b
+  b >>= c
+  c sar= a
+  a ror= c
+  b rol= a
+  c rev= b
+
+' Fields of bits
+
+PRI fields(a, b, c)
+  a zerox= b
+  b signx= c
+  c addbits= a
+  a addpins= b
+
+' Bitwise and, exclusive or, or
+
+PRI bitwise(a, b, c)
+  a &= b
+  b ^= c
+  c |= a
+
+' The logical operators written as symbols
+
+PRI logical(a, b, c)
+  a &&= b
+  b ^^= c
+  c ||= a

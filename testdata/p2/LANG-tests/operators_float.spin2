@@ -1,0 +1,45 @@
+{Spin2_v55}
+' Spin2 floating-point operators, written with variables so that they run.
+'
+' A float operator has a symbol of its own, with a dot after the symbol of the
+' integer operator it matches, or a name. The operands are variables, so the
+' compiler cannot work the value out and each operator is a bytecode of the
+' method. The parameters stand for floats. The operands change from line to line,
+' so a swapped operand changes the bytecode.
+
+PUB main(x, y, z) : total
+  total := arithmetic(x, y, z)
+  total += comparisons(x, y, z)
+  total += functions(x, y)
+
+' Arithmetic: add, subtract, multiply, divide, negate
+
+PRI arithmetic(a, b, c) : r
+  r := a +. b
+  r := b -. c
+  r := c *. a
+  r := a /. c
+  r := -. b
+
+' Comparisons: each gives true or false
+
+PRI comparisons(a, b, c) : r
+  r := a <. b
+  r := b >. c
+  r := c <=. a
+  r := a >=. c
+  r := b ==. a
+  r := c <>. b
+
+' Functions of one float, and the power of one float by another
+
+PRI functions(a, b) : r
+  r := fabs a
+  r := fsqrt b
+  r := log2 a
+  r := log10 b
+  r := log a
+  r := exp2 b
+  r := exp10 a
+  r := exp b
+  r := a pow b

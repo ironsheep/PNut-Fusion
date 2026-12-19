@@ -1,0 +1,42 @@
+{Spin2_v55}
+' Spin2 CON declarations: a value, a float, enumerated names, and names whose
+' value is known only after later lines.
+'
+' An enumerated name takes the next number after the one before it. A # sets the
+' number to start from, with a step in brackets after it if the number is to
+' change by more than one. A number in brackets after a name says how many
+' numbers the name takes up. A constant can be used before the line that gives its
+' value, and a constant of a child object can be used as well. The method uses
+' each constant below.
+
+CON
+  size = 5
+  ratio = 1.5
+
+  first, second, third
+  #10, ten, eleven
+  #20[2], twenty, forty
+  #1, one, group[3], after_group
+
+  lowest = middle - 1
+  middle = highest - 1
+  highest = 100
+
+  chain_a = chain_b + 1
+  chain_b = chain_c + 1
+  chain_c = chain_d + 1
+  chain_d = 5
+
+  from_child = single.SIZE
+
+OBJ
+  single        : "child_leaf"
+
+PUB main() : total
+  total := size + first + second + third
+  total += ten + eleven + twenty + forty
+  total += one + group + after_group
+  total += lowest + middle + highest
+  total += chain_a + chain_b + chain_c + chain_d
+  total += from_child
+  total := total *. ratio

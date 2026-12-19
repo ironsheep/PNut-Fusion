@@ -1,0 +1,34 @@
+' Constants of a Spin2 method, whose bytecode depends on the value.
+'
+' A method pushes a constant with one of several bytecodes, chosen by its value.
+' The first method has a value of each kind: small, one byte, one bit, low bits, a
+' word and a long, and the inverse of the byte, the bit, the low bits and the
+' word. The second has values at or near the limits of the kinds.
+
+PUB main() : total
+  total := each_kind()
+  total += at_the_limits()
+
+PRI each_kind() : r
+  r := 5
+  r := $63
+  r := !$63
+  r := $1000
+  r := !$1000
+  r := $FFF
+  r := !$FFF
+  r := $1234
+  r := !$1234
+  r := $1234_5678
+
+PRI at_the_limits() : r
+  r := -1
+  r := 14
+  r := 15
+  r := 255
+  r := 257
+  r := 65534
+  r := -2
+  r := -256
+  r := -258
+  r := -65535

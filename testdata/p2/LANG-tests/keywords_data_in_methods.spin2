@@ -1,0 +1,26 @@
+' Spin2 BYTE, WORD and LONG with a list in brackets, as data of a method.
+'
+' The name before the brackets sets the size of each item of the list, and a name
+' before one item sets the size of that item alone.
+
+PUB main() : total
+  total := bytes()
+  total += words()
+  total += longs()
+  total += mixed()
+
+PRI bytes() : r
+  r := byte(1, 2, 3)
+
+PRI words() : r
+  r := word(400, 500)
+
+PRI longs() : r
+  r := long(70000, 1.5)
+
+' Each name sets the size of the item after it, in lists of each of the names
+
+PRI mixed() : r
+  r := byte(1, word 2, long 3)
+  r := word(4, byte 5, long 6)
+  r := long(7, byte 8, word 9)

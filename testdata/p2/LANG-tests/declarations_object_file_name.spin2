@@ -1,0 +1,12 @@
+{Spin2_v55}
+' A Spin2 OBJ declaration whose file name is written with its extension.
+'
+' The name of the file in quotes is "child_leaf.spin2", with .spin2 at its end.
+' It means the same object as the name written without the extension.
+
+OBJ
+  leaf          : "child_leaf.spin2"
+
+PUB main(value) : total
+  total := leaf.leaf(value)
+  total += leaf.SIZE

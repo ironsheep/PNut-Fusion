@@ -1,0 +1,41 @@
+' Spin2 integer arithmetic operators, written with variables so that they run.
+'
+' The operands are variables, so the compiler cannot work the value out and each
+' operator is a bytecode of the method. The operands change from line to line, so
+' a swapped operand changes the bytecode.
+
+PUB main(left, right, scale) : total
+  total := basic(left, right, scale)
+  total += unsigned(left, right, scale)
+  total += fractions(left, right, scale)
+  total += limits(left, right, scale)
+
+' Add, subtract, negate, absolute value, multiply, divide and the remainder
+
+PRI basic(a, b, c) : r
+  r := a + b
+  r := b - c
+  r := -c
+  r := abs a
+  r := c * a
+  r := a / b
+  r := b // c
+
+' The unsigned divide and remainder
+
+PRI unsigned(a, b, c) : r
+  r := a +/ b
+  r := b +// c
+
+' Fixed-point operators: scale a value by a fraction, and form a fraction
+
+PRI fractions(a, b, c) : r
+  r := a sca b
+  r := b scas c
+  r := c frac a
+
+' Limit a value from below, then from above
+
+PRI limits(a, b, c) : r
+  r := a #> b
+  r := b <# c

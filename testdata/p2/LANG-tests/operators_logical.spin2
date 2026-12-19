@@ -1,0 +1,31 @@
+' Spin2 logical operators, each written as a name and as a symbol.
+'
+' NOT, AND, XOR and OR each have a symbol as well: !!, &&, ^^ and ||. The operands
+' are variables, so the compiler cannot work the value out and each operator is a
+' bytecode of the method.
+
+PUB main(left, right, third) : total
+  total := names(left, right, third)
+  total += symbols(left, right, third)
+  total += choice(left, right, third)
+
+' The names
+
+PRI names(a, b, c) : r
+  r := not a
+  r := a and b
+  r := b xor c
+  r := c or a
+
+' The symbols, with the operands in another order
+
+PRI symbols(a, b, c) : r
+  r := !!c
+  r := c && b
+  r := a ^^ c
+  r := b || a
+
+' The conditional operator picks one of two values by a third
+
+PRI choice(a, b, c) : r
+  r := a ? b : c

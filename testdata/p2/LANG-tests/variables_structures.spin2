@@ -1,0 +1,62 @@
+{Spin2_v55}
+' Spin2 structure variables, kept in VAR, in DAT and as locals of a method.
+'
+' A structure is a type that CON declares. Its members are reached by name, and a
+' member that is an array of structures is reached by an index at each level. An
+' index that is a variable is known only at run time, so the address of the member
+' is worked out by the bytecode.
+
+CON
+  struct arr(z[3], w[4])
+  struct two(arr m[3])
+  struct small(byte u, byte v)
+  struct pt(x, y)
+
+VAR
+  two vv
+
+DAT
+dr two
+  long 0[21]
+ds small
+  byte 0[2]
+
+PUB main(i, j, x) : total
+  total := in_var(i, j, x)
+  total += in_dat(i, j, x)
+  total += in_local(i, j, x)
+  total += whole_dat(x)
+  total += by_pointer()
+
+' A member of a structure in VAR: read, written and modified
+
+PRI in_var(i, j, x) : r
+  r := vv.m[i].w[j]
+  vv.m[j].z[i] := x
+  vv.m[i].w[j] += x
+
+' A member of a structure in DAT
+
+PRI in_dat(i, j, x) : r
+  r := dr.m[i].w[j]
+  dr.m[j].z[i] := x
+  dr.m[i].w[j] += x
+
+' A member of a structure that is a local of the method
+
+PRI in_local(i, j, x) : r | two lv
+  r := lv.m[i].w[j]
+  lv.m[j].z[i] := x
+  lv.m[i].w[j] += x
+
+' A whole structure in DAT: its address, its value and a value stored in it
+
+PRI whole_dat(x) : r
+  r := @ds
+  r := ds
+  ds := x
+
+' The address of a structure that a pointer to a structure points to
+
+PRI by_pointer() : r | ^pt p
+  r := @p

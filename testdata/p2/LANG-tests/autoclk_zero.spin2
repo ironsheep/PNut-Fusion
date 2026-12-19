@@ -1,0 +1,15 @@
+' The clock setting _AUTOCLK given the value 0, beside a clock frequency, in a
+' program that is PASM2 only.
+'
+' The CON block gives a clock frequency of 100 MHz and sets _AUTOCLK to 0. The
+' program has no Spin2 method, only a DAT block of PASM2 code, so that the clock
+' setting is what the program starts with.
+
+CON
+  _clkfreq = 100_000_000
+  _autoclk = 0
+
+DAT
+                org     0
+
+                nop

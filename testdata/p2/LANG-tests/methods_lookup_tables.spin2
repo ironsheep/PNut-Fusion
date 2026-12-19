@@ -1,0 +1,35 @@
+{Spin2_v55}
+' Spin2 LOOKUP, LOOKUPZ, LOOKDOWN and LOOKDOWNZ, with a list of values, with a
+' range and with both.
+'
+' LOOKUP and LOOKUPZ pick the value at an index of a list; LOOKDOWN and LOOKDOWNZ
+' find the index of a value in it. The Z forms count from zero. A list item is a
+' value, or two values with .. between them for a range. The list items differ
+' from method to method, so a list that is swapped for another changes the
+' bytecode.
+
+PUB main(index, value) : total
+  total := pick_by_index(index)
+  total += pick_by_index_from_zero(index)
+  total += find_index(value)
+  total += find_index_from_zero(value)
+
+PRI pick_by_index(n) : r
+  r := lookup(n : 10, 20, 30)
+  r += lookup(n : 100..110)
+  r += lookup(n : 5, 7..9, 12)
+
+PRI pick_by_index_from_zero(n) : r
+  r := lookupz(n : 11, 21, 31)
+  r += lookupz(n : 200..210)
+  r += lookupz(n : 6, 8..10, 13)
+
+PRI find_index(v) : r
+  r := lookdown(v : 12, 22, 32)
+  r += lookdown(v : 300..310)
+  r += lookdown(v : 7, 9..11, 14)
+
+PRI find_index_from_zero(v) : r
+  r := lookdownz(v : 13, 23, 33)
+  r += lookdownz(v : 400..410)
+  r += lookdownz(v : 8, 10..12, 15)

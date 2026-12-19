@@ -1,0 +1,36 @@
+{Spin2_v55}
+' Spin2 variables that the chip or the interpreter owns: hub variables, cog
+' registers and VARBASE.
+'
+' CLKFREQ and CLKMODE live in the hub, and DIRA, OUTA and PR3 are cog registers.
+' Each is read, written and modified like a variable of the method, and a hub
+' variable or a register can be indexed. VARBASE is the base address of the VAR
+' section.
+
+PUB main(x, i) : total
+  total := hub_variables(x, i)
+  total += registers(x, i)
+  total += varbase
+
+' CLKFREQ alone and CLKMODE with an index
+
+PRI hub_variables(a, b) : r
+  r := clkfreq
+  clkfreq := a
+  clkfreq += a
+  r := clkmode[b]
+  clkmode[b] := a
+  clkmode[b] += a
+
+' Registers: DIRA, PR3, and OUTA with an index
+
+PRI registers(a, b) : r
+  r := dira
+  dira := a
+  dira += a
+  r := pr3
+  pr3 := a
+  pr3 += a
+  r := outa[b]
+  outa[b] := a
+  outa[b] += a

@@ -1,0 +1,48 @@
+' Spin2 operators on the bits of a long, written with variables so that they run.
+'
+' The operands are variables, so the compiler cannot work the value out and each
+' operator is a bytecode of the method. The operands change from line to line, so
+' a swapped operand changes the bytecode.
+
+PUB main(value, count, width) : total
+  total := one_operand(value)
+  total += shifts_and_rotates(value, count)
+  total += fields(value, count, width)
+  total += bitwise(value, count, width)
+
+' Operators that take one long
+
+PRI one_operand(a) : r
+  r := !a
+  r := encod a
+  r := decod a
+  r := bmask a
+  r := ones a
+  r := sqrt a
+  r := qlog a
+  r := qexp a
+
+' Shifts, rotates and REV, which turns the order of bits round
+
+PRI shifts_and_rotates(a, n) : r
+  r := a << n
+  r := n >> a
+  r := a sar n
+  r := n ror a
+  r := a rol n
+  r := n rev a
+
+' Operators that cut or build a field of bits
+
+PRI fields(a, n, w) : r
+  r := a zerox n
+  r := n signx w
+  r := w addbits a
+  r := a addpins n
+
+' Bitwise and, exclusive or, or
+
+PRI bitwise(a, b, c) : r
+  r := a & b
+  r := b ^ c
+  r := c | a

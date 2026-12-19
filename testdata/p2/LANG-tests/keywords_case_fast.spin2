@@ -1,0 +1,35 @@
+{Spin2_v55}
+' Spin2 CASE_FAST, with a value, with a range, with a range written high end first,
+' with several values in one case, and with an OTHER case.
+'
+' Each CASE_FAST below is in a method of its own, so that a form is not hidden by
+' another in the same method. The numbers differ from method to method.
+
+PUB main(selector) : total
+  total := one_value(selector)
+  total += one_range(selector)
+  total += range_high_first(selector)
+  total += several_values(selector)
+  total += with_other(selector)
+
+PRI one_value(s) : r
+  case_fast s
+    3: r := 30
+
+PRI one_range(s) : r
+  case_fast s
+    4..9: r := 40
+
+PRI range_high_first(s) : r
+  case_fast s
+    19..14: r := 50
+
+PRI several_values(s) : r
+  case_fast s
+    1, 3: r := 7
+    10, 12..14, 20: r := 8
+
+PRI with_other(s) : r
+  case_fast s
+    5: r := 60
+    other: r := 61

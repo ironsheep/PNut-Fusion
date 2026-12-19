@@ -1,0 +1,43 @@
+{Spin2_v55}
+' Spin2 bitfields: a part of a long reached with .[ ] after a variable.
+'
+' The position is one bit, as .[31], or a range of bits, as .[3..0]. Either can
+' be a constant or a variable. A position that is a variable is known only at run
+' time, so the bytecode works out the field. A structure can name its bitfields,
+' and the name then stands for the range.
+
+CON
+  struct status(long flags.low[3..0].high[20..10])
+
+VAR
+  long bits
+  status st
+
+PUB main(i, j, x) : total
+  total := constant_position(x)
+  total += run_time_position(i, j, x)
+  total += named(x)
+
+' A position that is a constant: one bit, and a range: read, written and modified
+
+PRI constant_position(x) : r
+  r := bits.[31]
+  bits.[31] := x
+  bits.[31] ^= x
+  r := bits.[3..0]
+  bits.[3..0] := x
+  bits.[3..0] += x
+
+' A position that is a variable: one bit, and a range with both ends variables
+
+PRI run_time_position(i, j, x) : r
+  r := bits.[i]
+  bits.[i] := x
+  bits.[i] ^= x
+  r := bits.[i..j]
+
+' The names of the bitfields of a structure
+
+PRI named(x) : r
+  r := st.flags.high
+  st.flags.low := x

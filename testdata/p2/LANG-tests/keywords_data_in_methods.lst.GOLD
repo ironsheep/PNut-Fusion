@@ -1,0 +1,30 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: METHOD            VALUE: 00100000          NAME: MAIN
+TYPE: METHOD            VALUE: 00100001          NAME: BYTES
+TYPE: METHOD            VALUE: 00100002          NAME: WORDS
+TYPE: METHOD            VALUE: 00100003          NAME: LONGS
+TYPE: METHOD            VALUE: 00100004          NAME: MIXED
+TYPE: LOC_LONG          VALUE: 00000000          NAME: TOTAL
+TYPE: LOC_LONG          VALUE: 00000000          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: R
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+OBJ bytes:         108
+VAR bytes:           4
+
+00000- 18 00 10 80 2D 00 10 80 35 00 10 80 3E 00 10 80   '....-...5...>...'
+00010- 4B 00 10 80 6B 00 00 00 00 01 0A 01 F0 01 0A 02   'K...k...........'
+00020- D0 3F 01 0A 03 D0 3F 01 0A 04 D0 3F 04 00 9E 03   '.?....?....?....'
+00030- 01 02 03 F0 04 00 9E 04 90 01 F4 01 F0 04 00 9E   '................'
+00040- 08 70 11 01 00 00 00 C0 3F F0 04 00 9E 07 01 02   '.p......?.......'
+00050- 00 03 00 00 00 F0 9E 07 04 00 05 06 00 00 00 F0   '................'
+00060- 9E 07 07 00 00 00 08 09 00 F0 04 00               '............'

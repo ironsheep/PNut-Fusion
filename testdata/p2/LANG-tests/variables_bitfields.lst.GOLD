@@ -1,0 +1,39 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: CON_STRUCT        VALUE: 00000000          NAME: STATUS
+TYPE: VAR_LONG          VALUE: 00000004          NAME: BITS
+TYPE: VAR_STRUCT        VALUE: 00000008          NAME: ST
+TYPE: METHOD            VALUE: 03100000          NAME: MAIN
+TYPE: METHOD            VALUE: 01100001          NAME: CONSTANT_POSITION
+TYPE: METHOD            VALUE: 03100002          NAME: RUN_TIME_POSITION
+TYPE: METHOD            VALUE: 01100003          NAME: NAMED
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I
+TYPE: LOC_LONG          VALUE: 00000004          NAME: J
+TYPE: LOC_LONG          VALUE: 00000008          NAME: X
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: TOTAL
+TYPE: LOC_LONG          VALUE: 00000000          NAME: X
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I
+TYPE: LOC_LONG          VALUE: 00000004          NAME: J
+TYPE: LOC_LONG          VALUE: 00000008          NAME: X
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: X
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+
+Spin2_v55
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+OBJ bytes:         100
+VAR bytes:          12
+
+00000- 14 00 10 83 29 00 10 81 42 00 10 83 58 00 10 81   '....)...B...X...'
+00010- 63 00 00 00 00 01 E2 0A 01 F3 01 E0 E1 E2 0A 02   'c...............'
+00020- D3 3F 01 E2 0A 03 D3 3F 04 00 C1 DF F1 E0 C1 FF   '.?.....?........'
+00030- E0 C1 BF 45 C1 7E 60 F1 E0 C1 7F 60 E0 C1 7D 60   '...E.~`....`..}`'
+00040- 3F 04 00 E0 C1 7B F3 E2 E0 C1 7C E2 E0 C1 7A 45   '?....{....|...zE'
+00050- E0 E1 9F 94 C1 7B F3 04 00 C2 7E CA 02 F1 E0 C2   '.....{....~.....'
+00060- 7F 60 04 00                                       '.`..'

@@ -1,0 +1,19 @@
+' Spin2 characters as numbers, and strings.
+'
+' A quoted string of one to four characters after a % is a number, one for each
+' length. A quoted string of one character with no % is the code of that
+' character. A string after @ is stored and gives its address.
+
+PUB main() : total
+  total := packed()
+  total += single_and_several()
+
+PRI packed() : r
+  r := %"a"
+  r := %"ab"
+  r := %"abc"
+  r := %"abcd"
+
+PRI single_and_several() : r
+  r := "a"
+  r := @"ab"

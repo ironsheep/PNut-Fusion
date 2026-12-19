@@ -1,0 +1,58 @@
+{Spin2_v55}
+' Spin2 COGSPIN and TASKSPIN, started on a method of the same object, on a method
+' of a child object, on a method of one of an array of child objects and on a
+' method that a pointer holds.
+'
+' Each call names the cog or the task, the method with its arguments, and a stack
+' for the new cog or task. COGSPIN and TASKSPIN give a value, so each can be a
+' term of an expression too.
+
+OBJ
+  single        : "child_leaf"
+  several[2]    : "child_leaf"
+
+VAR
+  long stack[64]
+  long method_pointer
+
+PUB main(index) : total
+  method_pointer := @worker
+  total := own_method(index)
+  total += one_object(index)
+  total += object_array(index)
+  total += pointers(index)
+
+PRI worker(n) : r
+  r := n + 1
+
+' A method of this object
+
+PRI own_method(n) : r
+  cogspin(1, worker(n), @stack)
+  taskspin(2, worker(n), @stack)
+  r := cogspin(3, worker(n + 1), @stack)
+  r += taskspin(4, worker(n + 2), @stack)
+
+' A method of a child object
+
+PRI one_object(n) : r
+  cogspin(1, single.leaf(n), @stack)
+  taskspin(2, single.leaf(n), @stack)
+  r := cogspin(3, single.leaf(n + 1), @stack)
+  r += taskspin(4, single.leaf(n + 2), @stack)
+
+' A method of one of an array of child objects
+
+PRI object_array(n) : r
+  cogspin(1, several[n].leaf(n), @stack)
+  taskspin(2, several[n].leaf(n), @stack)
+  r := cogspin(3, several[n].leaf(n + 1), @stack)
+  r += taskspin(4, several[n].leaf(n + 2), @stack)
+
+' A method that a pointer holds
+
+PRI pointers(n) : r
+  cogspin(1, method_pointer(n), @stack)
+  taskspin(2, method_pointer(n), @stack)
+  r := cogspin(3, method_pointer(n + 1), @stack)
+  r += taskspin(4, method_pointer(n + 2), @stack)

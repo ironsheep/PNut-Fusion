@@ -1,0 +1,39 @@
+' Spin2 numbers: decimal, hexadecimal, binary, quaternary and floating point, each
+' written plain and with underscores.
+'
+' An underscore inside a number is only a separator. A float has a point, an
+' exponent, a plus or a minus after the exponent mark, or any of these with
+' underscores. The expression in each method is a constant, so each number is
+' pushed by the method as a value of its own.
+
+PUB main() : total
+  total := decimal()
+  total += hexadecimal()
+  total += binary()
+  total += quaternary()
+  total += floating_point()
+
+PRI decimal() : r
+  r := 1234
+  r := 1_234_567
+
+PRI hexadecimal() : r
+  r := $1E2F
+  r := $1E_2F_30
+
+PRI binary() : r
+  r := %1011
+  r := %10_11_01
+
+PRI quaternary() : r
+  r := %%3120
+  r := %%12_3
+
+PRI floating_point() : r
+  r := 1.5
+  r := 2e3
+  r := 2.5e+3
+  r := 2.5e-3
+  r := 1_0.5
+  r := 1_0e0
+  r := 2_5.5e-1

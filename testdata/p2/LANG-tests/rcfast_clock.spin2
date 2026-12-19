@@ -1,0 +1,13 @@
+' The clock setting _RCFAST, which runs the chip from its internal fast
+' oscillator.
+'
+' The CON block gives no clock frequency and no crystal. _RCFAST is set to TRUE
+' and is the only clock setting of the program. A program with no clock setting
+' runs from the same oscillator, so this one has the same image: another clock
+' mode in the image is a wrong one.
+
+CON
+  _rcfast = TRUE
+
+PUB main()
+  waitms(1)

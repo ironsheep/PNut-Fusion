@@ -1,0 +1,12 @@
+' The setting DEBUG_PIN, the pin that the DEBUG serial output uses.
+'
+' The CON block sets a clock of 200 MHz, since a program with DEBUG needs a clock
+' of at least 10 MHz, and sets DEBUG_PIN to pin 40. The method has a DEBUG
+' statement, so that the program is one that uses it.
+
+CON
+  _clkfreq = 200_000_000
+  DEBUG_PIN = 40
+
+PUB main()
+  debug("ready")

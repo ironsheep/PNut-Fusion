@@ -1,0 +1,23 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: METHOD            VALUE: 00100000          NAME: MAIN
+TYPE: METHOD            VALUE: 00100001          NAME: PACKED
+TYPE: METHOD            VALUE: 00100002          NAME: SINGLE_AND_SEVERAL
+TYPE: LOC_LONG          VALUE: 00000000          NAME: TOTAL
+TYPE: LOC_LONG          VALUE: 00000000          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: R
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+OBJ bytes:          60
+VAR bytes:           4
+
+00000- 10 00 10 80 1B 00 10 80 30 00 10 80 3B 00 00 00   '........0...;...'
+00010- 00 01 0A 01 F0 01 0A 02 D0 3F 04 00 42 61 F0 44   '.........?..Ba.D'
+00020- 61 62 F0 46 61 62 63 00 F0 46 61 62 63 64 F0 04   'ab.Fabc..Fabcd..'
+00030- 00 42 61 F0 9E 03 61 62 00 F0 04 00               '.Ba...ab....'

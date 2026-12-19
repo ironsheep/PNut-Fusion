@@ -1,0 +1,49 @@
+{Spin2_v55}
+' Spin2 variables reached through a pointer: typed pointers and FIELD.
+'
+' A local variable declared with a ^ before its type is a pointer to that type.
+' The pointer can be indexed, and a pointer to a long steps four bytes when it is
+' incremented, so a pointer to a structure steps the size of the structure.
+' FIELD with a field pointer in brackets, alone or followed by an index, is a
+' variable of its own: it is read, written and modified like any other.
+
+CON
+  struct large(a[20])
+
+DAT
+flags           byte    0[16]
+
+PUB main(x, i) : total
+  total := typed(x, i)
+  total += stepping()
+  total += fields(x, i)
+
+' A pointer to a long, indexed, read, written and modified
+
+PRI typed(x, i) : r | ^long pl
+  r := pl[i]
+  pl[i] := x
+  pl[i] += x
+  r := [pl]
+  [pl] := x
+  [pl] += i
+
+' A pointer to a structure of 80 bytes steps 80 bytes, before or after the use
+
+PRI stepping() : r | ^large pg
+  [pg]++
+  [pg]--
+  r := pg[++].a[1]
+  r := pg[--].a[2]
+
+' FIELD with a field pointer that ^@ makes of the low four bits of an array of
+' bytes, alone and with an index: read, written and modified
+
+PRI fields(a, b) : r | p
+  p := ^@flags.[3..0]
+  r := field[p]
+  field[p] := a
+  field[p] += a
+  r := field[p][b]
+  field[p][b] := a
+  field[p][b] += a

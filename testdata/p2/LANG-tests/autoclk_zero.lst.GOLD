@@ -1,0 +1,15 @@
+TYPE: CON_INT           VALUE: 05F5E100          NAME: _CLKFREQ
+TYPE: CON_INT           VALUE: 00000000          NAME: _AUTOCLK
+TYPE: CON_INT           VALUE: 0100090B          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 05F5E100          NAME: CLKFREQ_
+
+Spin2_v41
+
+CLKMODE:   $0100090B
+CLKFREQ: 100_000_000
+XINFREQ:  20_000_000
+
+
+Hub bytes:           4
+
+00000- 00 00 00 00                                       '....'

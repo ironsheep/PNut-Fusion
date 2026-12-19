@@ -1,0 +1,84 @@
+' Spin2 assigned operators inside a larger expression.
+'
+' An assigned operator changes its left operand, as a += b does, and it also
+' gives the new value, so it can be a part of an expression. Every operator that
+' can be assigned has a line below, with the assignment inside an expression that
+' adds one to its value. The operands are variables, so the compiler cannot work
+' the value out, and they change from line to line, so a swapped operand changes
+' the bytecode.
+
+PUB main(a, b, c) : total
+  total := one_operand(a, b)
+  total += arithmetic(a, b, c)
+  total += scaling(a, b, c)
+  total += shifts(a, b, c)
+  total += fields(a, b, c)
+  total += bitwise(a, b, c)
+  total += logical(a, b, c)
+
+' The operators that take one operand
+
+PRI one_operand(a, b) : r
+  r := (-= a) + 1
+  r := (abs= b) + 1
+  r := (!= a) + 1
+  r := (encod= b) + 1
+  r := (decod= a) + 1
+  r := (bmask= b) + 1
+  r := (ones= a) + 1
+  r := (sqrt= b) + 1
+  r := (qlog= a) + 1
+  r := (qexp= b) + 1
+  r := (!!= a) + 1
+
+' Add, subtract, multiply, divide, the remainder, and the unsigned divide and remainder
+
+PRI arithmetic(a, b, c) : r
+  r := (a += b) + 1
+  r := (b -= c) + 1
+  r := (c *= a) + 1
+  r := (a /= c) + 1
+  r := (b //= a) + 1
+  r := (c +/= b) + 1
+  r := (a +//= c) + 1
+
+' Fixed-point scaling, the fraction, and limiting from below and above
+
+PRI scaling(a, b, c) : r
+  r := (b sca= a) + 1
+  r := (c scas= b) + 1
+  r := (a frac= c) + 1
+  r := (b #>= a) + 1
+  r := (c <#= b) + 1
+
+' Shifts, rotates and REV
+
+PRI shifts(a, b, c) : r
+  r := (a <<= b) + 1
+  r := (b >>= c) + 1
+  r := (c sar= a) + 1
+  r := (a ror= c) + 1
+  r := (b rol= a) + 1
+  r := (c rev= b) + 1
+
+' Fields of bits
+
+PRI fields(a, b, c) : r
+  r := (a zerox= b) + 1
+  r := (b signx= c) + 1
+  r := (c addbits= a) + 1
+  r := (a addpins= b) + 1
+
+' Bitwise and, exclusive or, or
+
+PRI bitwise(a, b, c) : r
+  r := (a &= b) + 1
+  r := (b ^= c) + 1
+  r := (c |= a) + 1
+
+' The logical operators written as symbols
+
+PRI logical(a, b, c) : r
+  r := (a &&= b) + 1
+  r := (b ^^= c) + 1
+  r := (c ||= a) + 1

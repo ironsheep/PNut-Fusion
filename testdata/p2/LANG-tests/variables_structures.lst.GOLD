@@ -1,0 +1,64 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: CON_STRUCT        VALUE: 00000000          NAME: ARR
+TYPE: CON_STRUCT        VALUE: 00000001          NAME: TWO
+TYPE: CON_STRUCT        VALUE: 00000002          NAME: SMALL
+TYPE: CON_STRUCT        VALUE: 00000003          NAME: PT
+TYPE: VAR_STRUCT        VALUE: 00100004          NAME: VV
+TYPE: METHOD            VALUE: 03100000          NAME: MAIN
+TYPE: METHOD            VALUE: 03100001          NAME: IN_VAR
+TYPE: METHOD            VALUE: 03100002          NAME: IN_DAT
+TYPE: METHOD            VALUE: 03100003          NAME: IN_LOCAL
+TYPE: METHOD            VALUE: 01100004          NAME: WHOLE_DAT
+TYPE: METHOD            VALUE: 00100005          NAME: BY_POINTER
+TYPE: DAT_STRUCT        VALUE: 0010001C          NAME: DR
+TYPE: DAT_STRUCT        VALUE: 00200070          NAME: DS
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I
+TYPE: LOC_LONG          VALUE: 00000004          NAME: J
+TYPE: LOC_LONG          VALUE: 00000008          NAME: X
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: TOTAL
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I
+TYPE: LOC_LONG          VALUE: 00000004          NAME: J
+TYPE: LOC_LONG          VALUE: 00000008          NAME: X
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I
+TYPE: LOC_LONG          VALUE: 00000004          NAME: J
+TYPE: LOC_LONG          VALUE: 00000008          NAME: X
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: I
+TYPE: LOC_LONG          VALUE: 00000004          NAME: J
+TYPE: LOC_LONG          VALUE: 00000008          NAME: X
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+TYPE: LOC_STRUCT        VALUE: 00100010          NAME: LV
+TYPE: LOC_LONG          VALUE: 00000000          NAME: X
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: R
+TYPE: LOC_STRUCT_PTR    VALUE: 00300004          NAME: P
+
+Spin2_v55
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+OBJ bytes:         260
+VAR bytes:          88
+
+00000- 72 00 10 83 96 00 10 83 B2 00 10 83 CF 00 10 83   'r...............'
+00010- EC 00 10 81 FD 00 10 80 04 01 00 00 00 00 00 00   '................'
+00020- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   '................'
+00030- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   '................'
+00040- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   '................'
+00050- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   '................'
+00060- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   '................'
+00070- 00 00 00 01 E0 E1 E2 0A 01 F3 01 E0 E1 E2 0A 02   '................'
+00080- D3 3F 01 E0 E1 E2 0A 03 D3 3F 01 E2 0A 04 D3 3F   '.?.......?.....?'
+00090- 01 0A 05 D3 3F 04 00 E0 E1 68 8E 02 04 1C 1C F3   '....?....h......'
+000A0- E2 E1 E0 68 4E 04 1C 1D E2 E0 E1 68 8E 02 04 1C   '...hN......h....'
+000B0- 3F 04 00 E0 E1 67 8E 05 04 1C 1C F3 E2 E1 E0 67   '?....g.........g'
+000C0- CE 03 04 1C 1D E2 E0 E1 67 8E 05 04 1C 3F 04 15   '........g....?..'
+000D0- E0 E1 69 CE 03 04 1C 1C F3 E2 E1 E0 69 8E 02 04   '..i.........i...'
+000E0- 1C 1D E2 E0 E1 69 CE 03 04 1C 3F 04 00 67 80 0E   '.....i....?..g..'
+000F0- 00 F1 67 80 0E 82 F1 E0 67 80 0E 02 04 01 E1 6A   '..g.....g......j'
+00100- 00 00 F0 04                                       '....'

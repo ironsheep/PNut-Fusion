@@ -1,0 +1,12 @@
+' The setting DOWNLOAD_BAUD, the baud rate that the program is downloaded at.
+'
+' The CON block sets a clock of 200 MHz, since a program with DEBUG needs a clock
+' of at least 10 MHz, and sets DOWNLOAD_BAUD to 115200. The method has a DEBUG
+' statement, so that the program is one that uses it.
+
+CON
+  _clkfreq = 200_000_000
+  DOWNLOAD_BAUD = 115200
+
+PUB main()
+  debug("ready")

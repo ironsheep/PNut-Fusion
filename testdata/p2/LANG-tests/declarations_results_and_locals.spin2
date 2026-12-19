@@ -1,0 +1,37 @@
+{Spin2_v55}
+' Spin2 method results that are pointers, and local variables with padding.
+'
+' A result can be a pointer to a byte, a word, a long or a structure, with a ^
+' before the type. A local variable can have a size, and ALIGNW or ALIGNL before it
+' pads the locals to a word or a long.
+
+CON
+  struct pt(x, y)
+
+PUB main() : total | ^long target
+  total := byte_result()
+  total += word_result()
+  target := long_result()
+  total += structure_result()
+  total += padded()
+
+PRI byte_result() : ^byte p
+  p := 1
+
+PRI word_result() : ^word p
+  p := 2
+
+PRI long_result() : ^long p
+  p := 5
+
+PRI structure_result() : ^pt p
+  p.x := 3
+
+' A byte then a word then a long, each after padding to its size
+
+PRI padded() : r | byte small, alignw word medium, byte another, alignl long large
+  small := 1
+  medium := 2
+  another := 3
+  large := 4
+  r := small + medium + another + large

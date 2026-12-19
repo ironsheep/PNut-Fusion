@@ -1,0 +1,61 @@
+TYPE: OBJ               VALUE: 00000000          NAME: SINGLE
+TYPE: OBJ               VALUE: 01000001          NAME: SEVERAL
+TYPE: OBJ_CON_INT       VALUE: 00000004          NAME: SIZE,01
+TYPE: OBJ_PUB           VALUE: 01100000          NAME: LEAF,01
+TYPE: OBJ_CON_INT       VALUE: 00000004          NAME: SIZE,02
+TYPE: OBJ_PUB           VALUE: 01100000          NAME: LEAF,02
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: VAR_LONG          VALUE: 00000004          NAME: STACK
+TYPE: VAR_LONG          VALUE: 00000104          NAME: METHOD_POINTER
+TYPE: METHOD            VALUE: 01100006          NAME: MAIN
+TYPE: METHOD            VALUE: 01100007          NAME: WORKER
+TYPE: METHOD            VALUE: 01100008          NAME: OWN_METHOD
+TYPE: METHOD            VALUE: 01100009          NAME: ONE_OBJECT
+TYPE: METHOD            VALUE: 0110000A          NAME: OBJECT_ARRAY
+TYPE: METHOD            VALUE: 0110000B          NAME: POINTERS
+TYPE: LOC_LONG          VALUE: 00000000          NAME: INDEX
+TYPE: LOC_LONG          VALUE: 00000004          NAME: TOTAL
+TYPE: LOC_LONG          VALUE: 00000000          NAME: N
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: N
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: N
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: N
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: N
+TYPE: LOC_LONG          VALUE: 00000004          NAME: R
+
+Spin2_v55
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Redundant OBJ bytes removed:          16
+
+OBJ bytes:         316
+VAR bytes:         276
+
+00000- 2C 01 00 00 08 01 00 00 2C 01 00 00 0C 01 00 00   ',.......,.......'
+00010- 2C 01 00 00 10 01 00 00 34 00 10 81 53 00 10 81   ',.......4...S...'
+00020- 59 00 10 81 88 00 10 81 BB 00 10 81 F2 00 10 81   'Y...............'
+00030- 29 01 00 00 00 11 07 5C 84 02 1D 01 E0 0A 08 F1   ')......\........'
+00040- 01 E0 0A 09 D1 3F 01 E0 0A 0A D1 3F 01 E0 0A 0B   '.....?.....?....'
+00050- D1 3F 04 00 E0 A2 8A F1 04 00 A2 E0 11 07 C1 1B   '.?..............'
+00060- 19 58 01 25 A3 E0 11 07 C1 1B 19 D6 01 A4 E0 A2   '.X.%............'
+00070- 8A 11 07 C1 1B 19 58 01 26 F1 A5 E0 A3 8A 11 07   '......X.&.......'
+00080- C1 1B 19 D6 81 D1 3F 04 00 A2 E0 0F 00 00 C1 1B   '......?.........'
+00090- 19 58 01 25 A3 E0 0F 00 00 C1 1B 19 D6 01 A4 E0   '.X.%............'
+000A0- A2 8A 0F 00 00 C1 1B 19 58 01 26 F1 A5 E0 A3 8A   '........X.&.....'
+000B0- 0F 00 00 C1 1B 19 D6 81 D1 3F 04 00 A2 E0 E0 10   '.........?......'
+000C0- 01 00 C1 1B 19 58 01 25 A3 E0 E0 10 01 00 C1 1B   '.....X.%........'
+000D0- 19 D6 01 A4 E0 A2 8A E0 10 01 00 C1 1B 19 58 01   '..............X.'
+000E0- 26 F1 A5 E0 A3 8A E0 10 01 00 C1 1B 19 D6 81 D1   '&...............'
+000F0- 3F 04 00 A2 E0 5C 84 02 1C C1 1B 19 58 01 25 A3   '?....\......X.%.'
+00100- E0 5C 84 02 1C C1 1B 19 D6 01 A4 E0 A2 8A 5C 84   '.\............\.'
+00110- 02 1C C1 1B 19 58 01 26 F1 A5 E0 A3 8A 5C 84 02   '.....X.&.....\..'
+00120- 1C C1 1B 19 D6 81 D1 3F 04 00 00 00 08 00 10 81   '.......?........'
+00130- 0E 00 00 00 00 E0 A5 8A F1 04 00 00               '............'

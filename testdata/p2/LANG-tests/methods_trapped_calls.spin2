@@ -1,0 +1,59 @@
+{Spin2_v55}
+' Spin2 calls with a backslash before them, to a method of the same object, a
+' method of a child object, a method of one of an array of child objects, and a
+' method that a pointer holds.
+'
+' ABORT unwinds the calls to the nearest call made with a backslash, which gets
+' the value of the ABORT. A call with a backslash is a statement of its own, or a
+' term of an expression. Each kind of call is also made once without the
+' backslash.
+
+OBJ
+  single        : "child_leaf"
+  several[2]    : "child_leaf"
+
+VAR
+  long method_pointer
+
+PUB main(index) : total
+  method_pointer := @risky
+  total := own_methods(index)
+  total += one_object(index)
+  total += object_array(index)
+  total += pointers(index)
+
+' A method that aborts unless it is given zero
+
+PRI risky(code) : r
+  if code
+    abort code
+  r := code
+
+' A method of this object: plain, trapped as a statement, trapped in an expression
+
+PRI own_methods(n) : r
+  risky(n)
+  \risky(n)
+  r := \risky(n + 1)
+
+' A method of a child object
+
+PRI one_object(n) : r
+  single.leaf(n)
+  \single.leaf(n)
+  r := \single.leaf(n + 1)
+
+' A method of one of an array of child objects, chosen by an index
+
+PRI object_array(n) : r
+  several[n].leaf(n)
+  \several[n].leaf(n)
+  r := \several[n].leaf(n + 1)
+
+' A method that a pointer holds: the call says how many values it gives
+
+PRI pointers(n) : r
+  method_pointer(n)
+  \method_pointer(n)
+  r := method_pointer(n + 1) : 1
+  r := \method_pointer(n + 2) : 1

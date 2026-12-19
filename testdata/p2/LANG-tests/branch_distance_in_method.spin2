@@ -1,0 +1,15 @@
+{Spin2_v55}
+' A Spin2 branch over a block of more than 8191 bytes.
+'
+' The IF below skips a block that holds PASM2 code in the hub. The code is a NOP
+' repeated 2100 times with DITTO, and a NOP is four bytes, so the block is 8400
+' bytes long. The distance that the branch has to cover takes three bytes in the
+' bytecode.
+
+PUB main(flag)
+  if flag
+    orgh
+      ditto 2100
+      nop
+      ditto end
+    end

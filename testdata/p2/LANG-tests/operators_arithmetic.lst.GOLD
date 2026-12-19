@@ -1,0 +1,46 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: METHOD            VALUE: 03100000          NAME: MAIN
+TYPE: METHOD            VALUE: 03100001          NAME: BASIC
+TYPE: METHOD            VALUE: 03100002          NAME: UNSIGNED
+TYPE: METHOD            VALUE: 03100003          NAME: FRACTIONS
+TYPE: METHOD            VALUE: 03100004          NAME: LIMITS
+TYPE: LOC_LONG          VALUE: 00000000          NAME: LEFT
+TYPE: LOC_LONG          VALUE: 00000004          NAME: RIGHT
+TYPE: LOC_LONG          VALUE: 00000008          NAME: SCALE
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: TOTAL
+TYPE: LOC_LONG          VALUE: 00000000          NAME: A
+TYPE: LOC_LONG          VALUE: 00000004          NAME: B
+TYPE: LOC_LONG          VALUE: 00000008          NAME: C
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: A
+TYPE: LOC_LONG          VALUE: 00000004          NAME: B
+TYPE: LOC_LONG          VALUE: 00000008          NAME: C
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: A
+TYPE: LOC_LONG          VALUE: 00000004          NAME: B
+TYPE: LOC_LONG          VALUE: 00000008          NAME: C
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+TYPE: LOC_LONG          VALUE: 00000000          NAME: A
+TYPE: LOC_LONG          VALUE: 00000004          NAME: B
+TYPE: LOC_LONG          VALUE: 00000008          NAME: C
+TYPE: LOC_LONG          VALUE: 0000000C          NAME: R
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+OBJ bytes:         120
+VAR bytes:           4
+
+00000- 18 00 10 83 39 00 10 83 55 00 10 83 5F 00 10 83   '....9...U..._...'
+00010- 6D 00 10 83 77 00 00 00 00 01 E0 E1 E2 0A 01 F3   'm...w...........'
+00020- 01 E0 E1 E2 0A 02 D3 3F 01 E0 E1 E2 0A 03 D3 3F   '.......?.......?'
+00030- 01 E0 E1 E2 0A 04 D3 3F 04 00 E0 E1 8A F3 E1 E2   '.......?........'
+00040- 8B F3 E2 79 F3 E0 7A F3 E2 E0 96 F3 E0 E1 97 F3   '...y..z.........'
+00050- E1 E2 99 F3 04 00 E0 E1 98 F3 E1 E2 9A F3 04 00   '................'
+00060- E0 E1 9B F3 E1 E2 9C F3 E2 E0 9D F3 04 00 E0 E1   '................'
+00070- 92 F3 E1 E2 93 F3 04 00                           '........'
