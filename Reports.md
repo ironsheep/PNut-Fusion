@@ -128,6 +128,11 @@ PUB toggle()
 
 `-l` writes the listing. It opens with one line for each symbol, in the order the compile defined them (`TYPE`, `VALUE` and `NAME`), then the language, the clock settings, the size of the program and of its variables, and a hex dump of the program with its characters. The offsets in the dump count from the first byte of the top object, as the addresses of the [map](#the-map-and-the-object-tree) do.
 
+Two kinds of name carry a number, so that names spelled the same stay apart:
+
+- `START,01` is a method or constant of a child object. The number, in hex, says which child, and the first is `01`. The P1 counts each child file once, and the P2 counts each object in `OBJ`, so a file used twice has two numbers there.
+- `LOOP'0001` is a local label in DAT, written `:loop` on the P1 and `.loop` on the P2. The number, in decimal, counts the ordinary labels above it, so each `LOOP` has its own.
+
 On a P1 program:
 
 ```text
@@ -144,8 +149,8 @@ TYPE: CON_INT           VALUE: 004C4B40          NAME: _XINFREQ
 TYPE: CON_INT           VALUE: 00000010          NAME: PIN
 TYPE: METHOD            VALUE: 00000001          NAME: MAIN
 TYPE: OBJ               VALUE: 00000002          NAME: LED
-TYPE: OBJ_PUB           VALUE: 00000101          NAME: START
-TYPE: OBJ_PUB           VALUE: 00000002          NAME: TOGGLE
+TYPE: OBJ_PUB           VALUE: 00000101          NAME: START,01
+TYPE: OBJ_PUB           VALUE: 00000002          NAME: TOGGLE,01
 
 Spin1
 
@@ -255,8 +260,8 @@ TYPE: CON_INT           VALUE: 004C4B40          NAME: _XINFREQ
 TYPE: CON_INT           VALUE: 00000010          NAME: PIN
 TYPE: METHOD            VALUE: 00000001          NAME: MAIN
 TYPE: OBJ               VALUE: 00000002          NAME: LED
-TYPE: OBJ_PUB           VALUE: 00000101          NAME: START
-TYPE: OBJ_PUB           VALUE: 00000002          NAME: TOGGLE
+TYPE: OBJ_PUB           VALUE: 00000101          NAME: START,01
+TYPE: OBJ_PUB           VALUE: 00000002          NAME: TOGGLE,01
 ```
 
 On the P2 program:

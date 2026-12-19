@@ -157,9 +157,9 @@ The tree keeps the detail of the current release only; an older release's detail
 
 ## The next gap
 
-Among the languages, the largest hole is the P2 instructions: every one of their names is covered, and 559 of their 1,706 forms are not. The summary lists the next ones.
+In the languages there is none: since 0.4.2 a regression case proves every name and form of both chips. What no reference compiler can judge is still listed apart ([above](#language-coverage)), and a name or form we add later starts out uncovered.
 
-In the compiler's code the needs-test blocks are not spread evenly. In 0.4.1, `internal/p2/compile` holds 228 of the 336. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The gap report lists each block with its reason.
+In the compiler's code the needs-test blocks are not spread evenly. In 0.4.2, `internal/p2/compile` holds 227 of the 335. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The gap report lists each block with its reason.
 
 ## OpenSpin's coverage
 
@@ -175,7 +175,7 @@ make p1-refcover
 make p1-coverage-check
 ```
 
-`make p1-refcover` runs every run the corpus's manifests name, the focused cases and the programs, the runs with no golden and the raw runs included, and the eeprom compile derived from each default compile. The counters of all the runs are added into one set, `gcov` reports each object of the coverage build, and the reports are merged by source line into `dist/p1-refcover/lines.tsv`, with the totals by file in `summary.txt`. It measures the lines of OpenSpin's `PropellerCompiler/` and `SpinSource/` that hold code. On the corpus as it stands, 5,742 of 5,893 lines are executed (97.4%) across 25 files, 151 are unexecuted and 16 are partial. Measured one job at a time on 2026-12-14, the run takes 3 minutes 10 seconds. [Testing](Testing.md#the-p1-corpus) has the other P1 timings.
+`make p1-refcover` runs every run the corpus's manifests name, the focused cases and the programs, the runs with no golden and the raw runs included, and the eeprom compile derived from each default compile. The counters of all the runs are added into one set, `gcov` reports each object of the coverage build, and the reports are merged by source line into `dist/p1-refcover/lines.tsv`, with the totals by file in `summary.txt`. It measures the lines of OpenSpin's `PropellerCompiler/` and `SpinSource/` that hold code. On the corpus as it stands, 5,742 of 5,893 lines are executed (97.4%) across 25 files, 151 are unexecuted and 16 are partial. Measured one job at a time on 2026-12-19, the run takes 3 minutes 9 seconds. [Testing](Testing.md#the-p1-corpus) has the other P1 timings.
 
 **The partial-line rule.** A line is *partial* when a run executed it but every object that counted it reports a block on it that never ran. A partial line is held to the review exactly as an unexecuted one is, so a branch hidden inside an executed line cannot go unlooked-at.
 

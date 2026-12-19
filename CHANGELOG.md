@@ -1,5 +1,22 @@
 # Changelog
 
+## [v0.4.2] (2026-12-19)
+
+A regression case for every name and form of Spin and PASM on both chips, and readable names in the P1 listing.
+
+The programs the compiler writes are those of 0.4.1, for both chips, and it takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+
+### Improvements
+
+- **P1 listing** (`-l` and `--list-verbose`): a child object's method or constant is listed as `START,01`, and a DAT local label as `LOOP'0001`, as in a P2 listing. Unreadable bytes stood there before, and two local labels of one name could look the same. `--openspin -v` still prints OpenSpin's text. [Reports](Reports.md#the-listing) says what the numbers mean.
+
+### For contributors
+
+- **Language coverage is complete**: 271 of 271 names and 677 of 677 forms for P1, and 1070 of 1070 names and 2733 of 2733 forms for P2. The 987 that had no case at 0.4.1 have one now. [Coverage](Coverage.md#language-coverage) says what the figures cannot show.
+- 71 P2 cases of our own, with goldens from `pnut-ts`: 57 programs in `testdata/p2/LANG-tests`, and 14 that must be refused in `testdata/p2/LANG-EXCEPT-tests`. The P2 corpus is now 964 cases. [Testing](Testing.md#how-the-golden-suites-run) describes the two suites.
+- Five P1 cases: `OBJ-tests/lang_mixed_forms`, and four refusals in `EXCEPT-tests`. One of them, four nested `CASE`s, is a program OpenSpin compiles and Parallax's compiler refuses ([ledger](testdata/p1/OPENSPIN-DEFECTS.md), entry 17).
+- For a DAT label after `ORGX`, OpenSpin and PNut-Fusion make the cog address 0, and Spin Tools' `spinc` counts on from the code above. Parallax's own compiler has not been asked yet.
+
 ## [v0.4.1] (2026-12-18)
 
 Coverage of the Spin and PASM languages, beside coverage of the compiler's code.
@@ -119,6 +136,7 @@ Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLin
 Two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
+[v0.4.2]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.2
 [v0.4.1]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.1
 [v0.4.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.0
 [v0.3.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.3.0
