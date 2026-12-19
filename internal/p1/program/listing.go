@@ -2,7 +2,6 @@ package program
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/ironsheep/PNut-Fusion/internal/layout"
 	shared "github.com/ironsheep/PNut-Fusion/internal/listing"
@@ -61,7 +60,7 @@ func (r *Result) Listing() shared.Listing {
 	}
 	var xinFreq *shared.Setting
 	for _, e := range top.Report.Symbols {
-		l.Symbols = append(l.Symbols, shared.Symbol{Type: typeName(e.Type), Value: uint32(e.Value), Name: symbolName(e.Name)})
+		l.Symbols = append(l.Symbols, shared.Symbol{Type: typeName(e.Type), Value: uint32(e.Value), Name: symbolName(e)})
 		if xinFreq == nil && e.Type == symbols.Con && e.Name == "_XINFREQ" {
 			xinFreq = &shared.Setting{Label: "XINFREQ", Value: shared.Decimal(int(uint32(e.Value)))}
 		}
@@ -114,18 +113,19 @@ func (r *Result) Annotation() shared.Annotation {
 	return a
 }
 
-// symbolName is the name of a symbol as the listing shows it, with each byte of
-// it one character: up to the first byte that ends the name in OpenSpin's
-// listing, a NUL, which ends the name in its line, or a CR or LF, which end
-// the line. A DAT local label's name has bytes that count its place in the
-// text, whose first can be one of these.
-func symbolName(name string) string {
-	if i := strings.IndexAny(name, "\x00\r\n"); i >= 0 {
-		name = name[:i]
+// symbolName is the name of a symbol as the listing shows it. The table keeps
+// two kinds of name with bytes that no text can show, and the listing writes
+// those as numbers: a child object's method or constant as START,01, where 01
+// is the child's number in hexadecimal, from 1, and a DAT local label as
+// LOOP'0001, where 0001 is the number of its scope in decimal, from 0.
+func symbolName(e symbols.Entry) string {
+	switch e.Type {
+	case symbols.ObjPub, symbols.ObjCon, symbols.ObjConFloat:
+		name, file := symbols.SplitObjectName(e.Name)
+		return fmt.Sprintf("%s,%02X", name, file+1)
 	}
-	chars := make([]rune, len(name))
-	for i := range len(name) {
-		chars[i] = rune(name[i])
+	if name, scope, ok := symbols.SplitLocalLabel(e.Name); ok {
+		return fmt.Sprintf("%s'%04d", name, scope)
 	}
-	return string(chars)
+	return e.Name
 }

@@ -19,6 +19,11 @@ import (
 // unified run wrote. OpenSpin's -u report has no counterpart: the unified -u is
 // this compiler's own removal, with a report of its own.
 //
+// A name differs in form. OpenSpin prints the bytes it keeps after the name of
+// a child object's symbol and of a DAT local label, and the unified listing
+// writes them as numbers, so the check turns each number back into those bytes
+// (openSpinName) before it compares.
+//
 // -d has no unified form, and -s is not carried out on the unified command
 // line. -t is checked against --tree by the tree leg (tree.go): each file name
 // of OpenSpin's tree is a file of a row of the tree --tree prints.
@@ -121,6 +126,35 @@ func openSpinDumpBytes(line string) ([]byte, bool) {
 	return row, len(row) > 0
 }
 
+var (
+	unifiedChildName = regexp.MustCompile(`^(\w+),([0-9A-F]{2})$`)
+	unifiedLocalName = regexp.MustCompile(`^(\w+)'([0-9]{4})$`)
+	unifiedPlainName = regexp.MustCompile(`^\w+$`)
+)
+
+// openSpinName returns a name of the unified listing as OpenSpin prints it: the
+// child object's number as one byte, and a local label's scope as four, each a
+// digit of base 32 plus one, the lowest first. OpenSpin's text of a name ends at
+// a NUL, CR or LF, which a number's byte can be. ok is false for a name in none
+// of the unified forms.
+func openSpinName(name string) (printed string, ok bool) {
+	if m := unifiedChildName.FindStringSubmatch(name); m != nil {
+		n, _ := strconv.ParseUint(m[2], 16, 8)
+		printed = m[1] + string([]byte{byte(n)})
+	} else if m := unifiedLocalName.FindStringSubmatch(name); m != nil {
+		n, _ := strconv.Atoi(m[2])
+		printed = m[1] + string([]byte{byte(n%32 + 1), byte(n/32%32 + 1), byte(n/1024 + 1), 1})
+	} else if unifiedPlainName.MatchString(name) {
+		printed = name
+	} else {
+		return name, false
+	}
+	if i := strings.IndexAny(printed, "\x00\r\n"); i >= 0 {
+		printed = printed[:i]
+	}
+	return printed, true
+}
+
 // sameListing returns what the unified listing lst lacks of the listing in
 // the stdout of an OpenSpin -v run. A stdout with no listing needs nothing of
 // lst.
@@ -135,7 +169,11 @@ func sameListing(stdout, lst []byte) []string {
 	var dump []byte
 	for _, line := range strings.Split(string(lst), "\n") {
 		if m := unifiedSymbol.FindStringSubmatch(line); m != nil {
-			got = append(got, listedSymbol{m[1], m[2], m[3]})
+			name, ok := openSpinName(m[3])
+			if !ok {
+				problems = append(problems, fmt.Sprintf("the name %q is in no form the listing has", m[3]))
+			}
+			got = append(got, listedSymbol{m[1], m[2], name})
 		} else if m := unifiedObjBytes.FindStringSubmatch(line); m != nil {
 			gotObj = m[1]
 		} else if m := unifiedClkMode.FindStringSubmatch(line); m != nil {

@@ -189,6 +189,29 @@ func TestLocalBucketKeepsTheOlderName(t *testing.T) {
 	}
 }
 
+// A kept name splits into what it was made of, at each place where a byte of it
+// is also a control character or a space, or a digit carries.
+func TestSplitNames(t *testing.T) {
+	for _, file := range []int{0, 8, 9, 12, 31, 32} {
+		if name, got := SplitObjectName(ObjectName("FOO", file)); name != "FOO" || got != file {
+			t.Errorf("SplitObjectName of file %d = %q, %d", file, name, got)
+		}
+	}
+	for _, c := range []struct {
+		counter uint32
+		scope   int
+	}{{0, 0}, {9, 9}, {12, 12}, {31, 31}, {0x0100, 32}, {0x1F1F, 1023}} {
+		if name, got, ok := SplitLocalLabel(LocalLabel("LOOP", c.counter)); name != "LOOP" || got != c.scope || !ok {
+			t.Errorf("SplitLocalLabel of counter %#x = %q, %d, %v; want scope %d", c.counter, name, got, ok, c.scope)
+		}
+	}
+	for _, plain := range []string{"A", "LOOP", "LOOP_RET", "_0000", "\x01\x01\x01\x01"} {
+		if name, scope, ok := SplitLocalLabel(plain); ok || name != plain || scope != 0 {
+			t.Errorf("SplitLocalLabel(%q) = %q, %d, %v; want it whole", plain, name, scope, ok)
+		}
+	}
+}
+
 func TestNameHelpers(t *testing.T) {
 	if got := ObjectName("FOO", 0); got != "FOO\x01" {
 		t.Errorf("ObjectName(FOO, 0) = %q", got)

@@ -24,7 +24,7 @@ Spin1   CLKMODE $00000000   CLKFREQ 12_000_000   OBJ bytes 74   VAR bytes 0
 ---- symbols ----
 TYPE: METHOD            VALUE: 00000001          NAME: MAIN
 TYPE: DAT_LONG          VALUE: 00000008          NAME: START
-TYPE: DAT_LONG          VALUE: 00000018          NAME: LOOP
+TYPE: DAT_LONG          VALUE: 00000018          NAME: LOOP'0001
 TYPE: DAT_LONG          VALUE: 0000001C          NAME: SUBR
 TYPE: DAT_LONG          VALUE: 00000020          NAME: SUBR_RET
 TYPE: DAT_LONG          VALUE: 00000028          NAME: A

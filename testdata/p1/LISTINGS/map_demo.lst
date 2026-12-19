@@ -62,9 +62,9 @@ TYPE: OBJ               VALUE: 00000002          NAME: LED
 TYPE: OBJ               VALUE: 00000105          NAME: LEFT
 TYPE: OBJ               VALUE: 00000106          NAME: RIGHT
 TYPE: OBJ               VALUE: 00000207          NAME: TRACE
-TYPE: OBJ_PUB           VALUE: 00000001          NAME: TOGGLE
-TYPE: OBJ_PUB           VALUE: 00000101          NAME: GO
-TYPE: OBJ_PUB           VALUE: 00000101          NAME: PUT
+TYPE: OBJ_PUB           VALUE: 00000001          NAME: TOGGLE,01
+TYPE: OBJ_PUB           VALUE: 00000101          NAME: GO,02
+TYPE: OBJ_PUB           VALUE: 00000101          NAME: PUT,03
 TYPE: VAR_BYTE          VALUE: 00000000          NAME: FLAG
 TYPE: VAR_LONG          VALUE: 00000000          NAME: TICKS
 TYPE: VAR_WORD          VALUE: 00000000          NAME: COUNT

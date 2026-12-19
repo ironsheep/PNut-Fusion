@@ -161,7 +161,7 @@ func (reader) Symbols(obj *Object, t *layout.Tables, where string) (layout.Symbo
 		s.Methods = append(s.Methods, layout.MethodSymbol{Name: m.Key(), Index: m.Index, Offset: methods[m.Index-1].Offset})
 	}
 	for _, l := range obj.Names.Labels {
-		if isLocal(l.Name) {
+		if _, _, local := symbols.SplitLocalLabel(l.Name); local {
 			continue
 		}
 		switch {
@@ -224,10 +224,4 @@ func varSymbols(vars []compile.VarDecl, where string) ([]layout.VarSymbol, error
 		return cmp.Or(cmp.Compare(a.Offset, b.Offset), strings.Compare(a.Name, b.Name))
 	})
 	return rows, nil
-}
-
-// isLocal reports whether the name is a local label's: the compiler adds bytes
-// below a space to it, which no name a user writes has.
-func isLocal(name string) bool {
-	return strings.ContainsFunc(name, func(c rune) bool { return c < ' ' })
 }

@@ -164,6 +164,12 @@ func ObjectName(name string, file int) string {
 	return name + string([]byte{byte(file + 1)})
 }
 
+// SplitObjectName returns the name and the file that ObjectName made kept of.
+func SplitObjectName(kept string) (name string, file int) {
+	last := len(kept) - 1
+	return kept[:last], int(kept[last]) - 1
+}
+
 // MaxName is the most characters a name may have. A DAT local label's name
 // may have one fewer, MaxLocalName, because the label is kept with the scope's
 // digits after it.
@@ -179,6 +185,26 @@ const (
 func LocalLabel(name string, counter uint32) string {
 	v := counter + 0x01010101
 	return name + string([]byte{byte(v), byte(v >> 8), byte(v >> 16), byte(v >> 24)})
+}
+
+// SplitLocalLabel returns the label that LocalLabel made kept of, and the number
+// of its scope, counted from 0: each byte of the counter is a digit from 0 to
+// 31, the lowest first. ok is false for any other name, since no character of a
+// name is as low as a digit's byte.
+func SplitLocalLabel(kept string) (name string, scope int, ok bool) {
+	const digits = 4
+	at := len(kept) - digits
+	if at < 1 {
+		return kept, 0, false
+	}
+	for i := len(kept) - 1; i >= at; i-- {
+		digit := int(kept[i]) - 1
+		if digit < 0 || digit > 31 {
+			return kept, 0, false
+		}
+		scope = scope*32 + digit
+	}
+	return kept[:at], scope, true
 }
 
 // RetName returns the name of the return label a CALL of name jumps through
