@@ -65,13 +65,14 @@ DAT
 
 **Symptom.** When the compiler folds `EXP2(x)`, `EXP10(x)` or `EXP(x)` for a constant `x` with `0 < |x * log2(base)| < 2^-32`, the folded value is not 1.0: it is up to a factor of two away from it. `EXP2(2.3e-10)` folds to about 1.98 (`$3FFD_DA0E`) and `EXP2(-2.3e-10)` to about 0.50 (`$3F01_154D`). In single precision the correct answer for every argument in that range is exactly 1.0 (`$3F80_0000`).
 
-**Affected code.** A constant expression that calls `EXP2`, `EXP10` or `EXP` with a nonzero argument that small, such as `EXP2(1e-20)`. The run-time `EXP2` of a variable is not in it: this is a compile-time fold only. Arguments of 2.4e-10 and above, and zero, fold correctly.
+**Affected code.** A constant expression that calls `EXP2`, `EXP10` or `EXP` with a nonzero argument that small, such as `EXP2(1e-20)`. These functions need `{Spin2_v51}` or later. The run-time `EXP2` of a variable is not in it: this is a compile-time fold only. Arguments of 2.4e-10 and above, and zero, fold correctly.
 
 **How to recognise it.** A constant that should be 1.0 reads another value in the listing. `EXP2(1e-20)` reads `$3F91_7578`, `EXP10(1e-20)` reads `$3FC3_BD30` and `EXP(1e-20)` reads `$3F99_EE12`.
 
 **Workaround.** Guard the call so the fold never sees a tiny argument, or write `1.0` where the argument is known. The guard is exact for `EXP2`, `EXP10` and `EXP` alike, and leaves ordinary arguments alone:
 
 ```spin2
+{Spin2_v51}
 CON
   tiny = 1e-20
   e2   = FABS(tiny) <. 1e-9 ? 1.0 : EXP2(tiny)

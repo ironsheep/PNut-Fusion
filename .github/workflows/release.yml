@@ -444,7 +444,7 @@ jobs:
           x = (width - (bbox[2] - bbox[0])) // 2
           draw.text((x, 25), title, fill=title_color, font=font_title)
 
-          subtitle = "Propeller 2 Spin2/PASM2 Compiler"
+          subtitle = "Propeller 1 and 2 Spin Compiler"
           bbox = draw.textbbox((0, 0), subtitle, font=font_subtitle)
           x = (width - (bbox[2] - bbox[0])) // 2
           draw.text((x, 58), subtitle, fill=(80, 80, 80), font=font_subtitle)
@@ -882,7 +882,7 @@ jobs:
           cat > release_body.md << RELEASE_EOF
           ## PNut-Fusion ${TAG}
 
-          A native, cross-platform compiler for the Parallax Propeller 2 (Spin2 and PASM2).
+          A native, cross-platform compiler for the Parallax Propeller 1 (Spin and PASM) and Propeller 2 (Spin2 and PASM2).
 
           **This release:** ${SUMMARY_LINE:-Bug fixes and improvements}
 

@@ -2,7 +2,7 @@
 
 *Thank you for considering helping us do further testing of our new PNut-Fusion compiler!*
 
-A native, cross-platform compiler for the Parallax Propeller 2, written in Go.
+A native, cross-platform compiler for the Parallax Propeller 1 and Propeller 2, written in Go.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -86,9 +86,9 @@ The object cache (`-C` / `--cache`) skips recompiling child objects whose inputs
 pnuts --cache-verify -d -m my-top-level.spin2
 ```
 
-`--cache-verify` compiles your project twice. The uncached build runs first, in a separate process, so nothing about the cached build can influence it. If the two results differ the build fails and names the artifact that disagreed. A plain `--cache` build has no such check, so this is a cheap thing to run in CI on a project layout our tests do not cover. A mismatch is worth reporting, always: include the command line, the output, and the sources if you can.
+`--cache-verify` compiles your project twice. The uncached build runs first, as a compile of its own that never opens the cache, and its output is kept in memory for the comparison. If the two results differ the build fails and names the artifact that disagreed. A plain `--cache` build has no such check, so this is a cheap thing to run in CI on a project layout our tests do not cover. A mismatch is worth reporting, always: include the command line, the output, and the sources if you can.
 
-After upgrading the compiler, expect the first cached build to be slow if the release changed the cache format; the old entries are discarded and everything recompiles.
+After upgrading the compiler, expect the first cached build to be slow: every entry is keyed by the compiler's version, so everything recompiles. The old entries stay in the folder until `--cache-clear`.
 
 ## Send us your project
 
@@ -177,17 +177,17 @@ Each compile the harness starts as a process, by our binary or a reference compi
 
 ### Suites that call cli.Run directly
 
-These suites do not use the built binary. Each calls `cli.Run` in process through `internal/testkit`, which captures stdout and stderr and injects the working folder, the version (`test`) and a fixed clock (2026-03-04 05:06:07 UTC). `make test` runs them.
+These suites do not use the built binary. Most call `cli.Run` in process through `internal/testkit`, which captures stdout and stderr and injects the working folder, the version (`test`) and a fixed clock (2026-03-04 05:06:07 UTC). `make test` runs them.
 
 | Suite | Where | How it runs |
 | --- | --- | --- |
 | CLI | the rest of `internal/cli/*_test.go`: options, help, diagnostics, output names, symbols | in process, through `testkit` |
-| MAP | `internal/cli/memory_map_internal_test.go` | in process, through `testkit` |
-| CACHE | `internal/cli/cache_*_test.go` | in process, through `testkit` |
+| MAP | `internal/cli/memory_map_internal_test.go`, `internal/mapfile` | in process, calling the packages |
+| CACHE | `internal/cli/cache_*_test.go` | in process, through `testkit`; `cache_internal_test.go` calls its own package |
 | CACHE (store) | `internal/cache/cache_test.go` | calls the cache package, not `cli.Run` |
 | CLEANUP | `internal/cli/cleanup_test.go`, `internal/cli/failed_build_output_test.go` | in process, through `testkit` |
 | logging | `internal/cli/log_identity_test.go` | in process, through `testkit` |
-| Choosing the chip, and OpenSpin's options | `internal/cli/target_test.go`, `internal/cli/openspinargs/` | in process, through `testkit` |
+| Choosing the chip, and OpenSpin's options | `internal/cli/target_test.go`, `internal/cli/openspinargs/` | in process, through `testkit`; `openspinargs` calls its own package |
 | P1 object cache | `internal/cli/p1cache_test.go`, and the P1 cache tests of `internal/p1/program` | in process, through `testkit`, and the package's own |
 | Reports | `internal/cli/list_verbose_test.go`, `doc_test.go`, `archive_test.go`; `internal/listing`, `internal/mapfile`, `internal/docgen`, `internal/archive` | in process, through `testkit`, and each package's own |
 | File names and letter case | `internal/cli/casefold_test.go`, `folder_case_test.go` | in process, through `testkit` |
@@ -273,7 +273,7 @@ Every run is staged in a folder of its own, so one run never sees another's outp
 | `make p1-refcover` | runs every P1 corpus run through a coverage build of OpenSpin, and reports which of OpenSpin's lines ran | 189 seconds (3.2 minutes) |
 | `make regress-dcr-ref` | the dead-code-removal reference legs and the exposure census, over both corpora and the DCR cases, with `pnut-ts` and OpenSpin as judges | 341 seconds (5.7 minutes) |
 
-These were measured on 2026-12-19, one after the other, one job at a time, on the dev container (`aarch64`, 24 CPUs) with no other heavy job running. The release gate runs each at that one job. One job is the default, so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it (`DCR_PARALLEL=<n>` for the last). `make regress-dcr-ref` takes the longest of the four. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
+These were measured on 2026-12-19, one after the other, one job at a time, on the dev container (`aarch64`, 24 CPUs) with no other heavy job running. The release gate runs each at that one job. One job is the default, so a run leaves the rest of the machine its share, and `P1_PARALLEL=<n>` raises it for `regress-p1-ref` and `regress-p1-spinc`, `DCR_PARALLEL=<n>` for `regress-dcr-ref`; `p1-refcover` always runs one job. `make regress-dcr-ref` takes the longest of the four. Each first builds the one tool it uses, when `dist/ref` does not hold it; `make p1-tools` builds them all, as [BUILD-RUN](BUILD-RUN.md#the-p1-reference-tools) describes.
 
 **`regress-p1-ref`** is the harness proper. It fails if OpenSpin does not report the level in `REFERENCE`, or if any judged run differs from its goldens in output image, text, exit code or stderr, or if the chain of a P1 multi-error case reports other errors than its `.errlist.GOLD` holds ([the multi-error areas](#the-multi-error-areas)).
 

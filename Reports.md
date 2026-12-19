@@ -50,6 +50,8 @@ Where they are written:
 - Each is written beside the source, whatever `-o` names the binary.
 - `--doc` and `--archive` are the last files written, and the archive is the very last.
 - A build that fails writes none of them.
+- `--archive` is checked by building from it. When the archive cannot hold the project or does not rebuild it, the archive is refused with the reason and the exit code is 1; the files already written stay.
+- With `--dat-only` (P1) there is no program to lay out, so `-l`, `--list-verbose`, `-m` and `-t` give a warning in place of the report.
 - `-t` writes no file: it prints the tree after the files are written.
 - With `-u` each report describes the program that is left, so the tree lists the objects `-u` kept, and `-m` adds a `REMOVED` section at the end of the map ([DeadCodeRemoval](DeadCodeRemoval.md#the-report)).
 
@@ -126,11 +128,13 @@ PUB toggle()
 
 ## The listing
 
-`-l` writes the listing. It opens with one line for each symbol, in the order the compile defined them (`TYPE`, `VALUE` and `NAME`), then the language, the clock settings, the size of the program and of its variables, and a hex dump of the program with its characters. The offsets in the dump count from the first byte of the top object, as the addresses of the [map](#the-map-and-the-object-tree) do.
+`-l` writes the listing. It opens with one line for each symbol, in the order the compile defined them (`TYPE`, `VALUE` and `NAME`), then the language, the clock settings, the size of the program and of its variables, and a hex dump of the program with its characters. On the P2 these are the size and the bytes of the program, and the offsets in the dump are the addresses of the [map](#the-map-and-the-object-tree). On the P1 they are those of the top object's object file: four bytes of sizes, the program, a checksum byte, and the list of its `PUB` methods and constants. So the P1 figure is larger than the map's `Code/DAT bytes`, and an offset in the dump is 4 more than the map's address. `VAR bytes` is the variables of every object in the program, as in the map.
+
+Two P2 programs have a few lines of their own. One that is only PASM has `Hub bytes` in place of `OBJ bytes` and `VAR bytes`. One compiled with `-d` has `DEBUG records` and `DEBUG data` too, and a second dump, of the DEBUG data, after the program's.
 
 Two kinds of name carry a number, so that names spelled the same stay apart:
 
-- `START,01` is a method or constant of a child object. The number, in hex, says which child, and the first is `01`. The P1 counts each child file once, and the P2 counts each object in `OBJ`, so a file used twice has two numbers there.
+- `START,01` is a method or constant of a child object. The number, in hex, says which child, and the first is `01`. The P1 counts each child file once, and the P2 counts each object in `OBJ`, so a file used twice has two numbers there. On the P2 an object past the 32nd has the character of that code in place of `,XX`.
 - `LOOP'0001` is a local label in DAT, written `:loop` on the P1 and `.loop` on the P2. The number, in decimal, counts the ordinary labels above it, so each `LOOP` has its own.
 
 On a P1 program:
@@ -206,7 +210,7 @@ VAR bytes:          12
 00030- 00 E0 C1 1D C1 1C 35 04 00 C1 1C 37 04 00 00 00   '......5....7....'
 ```
 
-A listing may also say how many bytes the compiler removed because two objects were the same, as `Redundant OBJ bytes removed 28`, between the clock fields and `OBJ bytes`.
+A listing may also say how many bytes the compiler removed because two objects were the same, as `Redundant OBJ bytes removed:          28`, between the clock fields and `OBJ bytes`.
 
 ## The annotated listing
 

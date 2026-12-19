@@ -4,11 +4,18 @@
 
 A regression case for every name and form of Spin and PASM on both chips, and readable names in the P1 listing.
 
-The programs the compiler writes are those of 0.4.1, for both chips, and it takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+The programs the compiler writes are those of 0.4.1, for both chips, except under `--no-preprocess` on P2 (below), and it takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 
 ### Improvements
 
 - **P1 listing** (`-l` and `--list-verbose`): a child object's method or constant is listed as `START,01`, and a DAT local label as `LOOP'0001`, as in a P2 listing. Unreadable bytes stood there before, and two local labels of one name could look the same. `--openspin -v` still prints OpenSpin's text. [Reports](Reports.md#the-listing) says what the numbers mean.
+
+### Fixes
+
+- `--no-preprocess` on P2 now compiles the objects of a program as written too. Before, only the source file was, and its objects were still preprocessed.
+- The memory map (`-m`) of a P2 program whose file name holds letters outside ASCII lines up its columns, as `pnut-ts` writes them.
+- `-v` on a P1 build prints the folders in the order P1 searches them: the folder you run in, the `-I` folders, then the source's own. It printed P2's order.
+- The user pages were read against the compiler, statement by statement, and corrected where they differed. The largest corrections: the limits a P1 program can meet ([P1](P1.md#the-limits-you-can-meet)), what a P1 listing's `OBJ bytes` counts ([Reports](Reports.md#the-listing)), and what `-u` keeps at an `ORGX` or an `ORGH` ([DeadCodeRemoval](DeadCodeRemoval.md)).
 
 ### For contributors
 

@@ -99,7 +99,7 @@ PUB unused()
   pinlow(LED)
 ```
 
-`-u -v` leaves out `beep`, `settle` and the `pins` object, and gives back the 4 bytes the `pins` instance claimed in the variables:
+`-u -v` leaves out `beep`, `settle` and the `pins` object, and gives back the 4 bytes the `pins` instance claimed in the variables. The transcripts on this page start after the banner and, with `-v`, after the lines that describe the build:
 
 ```text
 $ pnuts -u -v top.spin2
@@ -188,12 +188,12 @@ Some code reaches a variable or a DAT label in a way the compiler cannot follow 
 | `size override past the variable` | a size override (`byte[...]`) that reaches past the variable | the same |
 | `hub address` | PASM uses the hub address of a DAT label | keep what shares the region apart: its own `DAT` statement |
 | `unclassed address use` | the compiler met an address use it cannot class, so it keeps rather than guess | send us the program, it is one of ours to teach |
-| `code runs on` | a DAT region that follows PASM code is kept with it, since the code can run from one into the next; a region that begins with `ORG` or `ORGX` is not | begin the region with `ORG` |
+| `code runs on` | a DAT region that follows PASM code is kept with it, since the code can run from one into the next, and on P2 a region that begins with `ORGH` is kept with whatever region comes before it; a region that begins with `ORG` is not | begin the region with `ORG` |
 | `constant length crosses` | a fill, move or compare with a constant count runs across two statements or regions, so both stay | none; the use stays inside what is kept |
 | `keep marker` | you asked for it | [the marker](#keeping-what-no-compiler-can-see) |
 | `removing it would misalign a later long` | P2 only: [never larger](#never-larger) | none |
 
-A DAT label named in Spin by name, or the `@entry` of `cognew` and `cogspin` and `coginit`, is an ordinary use and not a caution: the region is kept while the launching code is kept, and removed when it is not.
+A DAT label named in Spin by name, or the `@entry` of `cognew` and `coginit` on P1, and of `coginit`, `regload` and `regexec` on P2, is an ordinary use and not a caution: the region is kept while the launching code is kept, and removed when it is not.
 
 The caution is a statement about address taking, not a verdict on your program. A program that takes `@buf` and indexes `buf` inside its length is fine under `-u`: what stays beside it is the price of not knowing.
 
@@ -264,10 +264,10 @@ Something outside your source may use code your source never reaches: a debugger
 | Where the marker stands | What it keeps |
 | --- | --- |
 | on a `PUB` or `PRI` line, or in the doc comments under it | the method |
-| above a `VAR` line | the variables that line declares |
+| above a line of a `VAR` block that declares variables (below the `VAR` keyword when that has a line of its own) | the variables that line declares |
 | above a DAT label's line | the DAT region that line is in |
 | above an `OBJ` line | the object that line names, whole: every method, variable and DAT region of it, as built without `-u` (the objects it declares are decided as usual) |
-| `Spin2_Keep_Begin` and `Spin2_Keep_End` around lines | the variables they declare and the DAT regions they hold |
+| `Spin2_Keep_Begin` and `Spin2_Keep_End` around lines | the variables they declare and the DAT regions they hold; not a method or an object, which take a marker of their own |
 
 What a marker keeps keeps what it calls. A marker in a library applies in every program that uses the library and keeps an instance of it; one in an object that is dropped keeps nothing, since there is nothing of that object to reach. A marker in code a preprocessor conditional leaves out marks nothing.
 
@@ -463,7 +463,7 @@ pnuts: Wrote top.bin (6304 bytes)
 pnuts: Done
 ```
 
-`$` inside a DAT block is unaffected. P1 reads `$` only in a PASM operand, so it has no guard.
+`$` inside a DAT block is unaffected. P1 accepts `$` only inside DAT, so it has no guard.
 
 ## Never larger
 

@@ -54,9 +54,9 @@ make coverage-check
 
 `make coverage` runs the unit tests and every regression suite in one `go test` run with `-coverpkg` over the packages the release binary links, so the profile is merged by the go command and unfiltered. It needs the reference compiler `pnut-ts`, because the diagnostic comparison drives it. The figure is the `go tool cover -func` total to one decimal place. Those packages hold both compilers: the P2 compiler under `internal/p2`, the P1 compiler under `internal/p1`, and what they share (`internal/cli`, `internal/cache`, `internal/listing`, `internal/mapfile`, `internal/docgen`, `internal/archive` and the others the binary links). The packages left out of the measure are the ones that are not shipped and exist to measure the compiler: the regression harness, the test support and the developer tools. They still run their tests.
 
-`make coverage-check` reads the profile and the review, and exits:
+`make coverage-check` reads the profile and the review with `tools/covercheck`, which reports one of these on the `exit status N` line. `make` itself exits 2 for every failure:
 
-| Exit code | Meaning |
+| Exit status | Meaning |
 | --- | --- |
 | 0 | Clean. Every unexecuted block is in the review. |
 | 1 | At least one unexecuted block is not in the review. |
@@ -75,9 +75,9 @@ make p1-refcover
 make coverage-compare VERSION=0.4.1
 ```
 
-It compares the share of our code, of OpenSpin, and of each chip's names and forms, and exits:
+It compares the share of our code, of OpenSpin, and of each chip's names and forms, and reports in the same way:
 
-| Exit code | Meaning |
+| Exit status | Meaning |
 | --- | --- |
 | 0 | Nothing is worse. |
 | 1 | A figure is lower, or a name or form that was covered is not. Each is named. |
@@ -114,7 +114,7 @@ The list of names and forms is computed from the compiler's own tables, so a nam
 make language-coverage
 ```
 
-It compiles the regression cases in the test process, needs no reference compiler, and writes its pages to `dist/language/`. `summary.html` ends with the largest holes. When you add a regression case, this shows what the case covers.
+It compiles the regression cases in the test process, needs no reference compiler, and writes its pages to `dist/language/`. `summary.html` ends with the largest holes, when there are any. When you add a regression case, this shows what the case covers.
 
 **What it cannot say:**
 
@@ -141,7 +141,7 @@ The annotated source shows no execution counts: some change from one run to the 
 
 ## Coverage history
 
-One row for each release, newest first. A row is written from the runs on the tree that is tagged, and `make release-gate` refuses to pass until the row matches them.
+One row for each release, newest first. A row is written from the runs on the tree that is tagged, and `make release-gate` refuses to pass until the row's coverage, needs-test, names and forms match them.
 
 | Release | Coverage | needs-test | defensive | host-failure | Names | Forms | Detail |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -187,9 +187,9 @@ make p1-coverage-check
 | `defensive` | A guard that no source can fire. |
 | `host-failure` | Reached only by an operating-system or I/O failure. |
 
-The review holds 167 entries, the 151 unexecuted and the 16 partial lines: none is `needs-test`, 153 are `defensive` and 14 are `host-failure`. `make p1-coverage-check` exits as `make coverage-check` does:
+The review holds 167 entries, the 151 unexecuted and the 16 partial lines: none is `needs-test`, 153 are `defensive` and 14 are `host-failure`. `make p1-coverage-check` reports as `make coverage-check` does:
 
-| Exit code | Meaning |
+| Exit status | Meaning |
 | --- | --- |
 | 0 | Clean. Every unexecuted or partial line is in the review. |
 | 1 | At least one such line is not in the review. |

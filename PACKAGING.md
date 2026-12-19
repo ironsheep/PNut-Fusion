@@ -48,17 +48,18 @@ The program is **pnuts**, and every package also holds **pnut-fusion**, a second
 
 ## What release.yml does
 
-The workflow runs on a push of a tag matching `v*`. A manual run from the Actions page does the same work, and its `dry_run` option stops it before it creates a release.
+The workflow runs on a push of a tag matching `v*`. A manual run from the Actions page does the same work, and its `dry_run` option stops it before it creates a release. Its `break_smoke` option makes the smoke tests expect a version no binary reports, to show that a failure stops the release.
 
 ### Job 1: build (ubuntu-latest)
 
 1. Takes the version from the tag. A `-test`, `-rc`, `-beta`, `-alpha` or `-dev` suffix marks a pre-release; the base version, which must be `MAJOR.MINOR.PATCH`, gives the packed version in the file names. A run that is not from a tag builds as `0.0.0-dev`.
 1. Runs `go test -race ./...`.
-1. On a tag, runs `tools/coverage-row.sh` for the version, which fails unless [Coverage.md](Coverage.md) has a row whose figures equal the committed coverage report's, and `tools/changelog-section.sh`, which fails unless [CHANGELOG.md](CHANGELOG.md) has a section for the version.
+1. On a tag, runs `tools/coverage-row.sh` for the version, which fails unless [Coverage.md](Coverage.md) has a row whose coverage, needs-test, names and forms equal the committed coverage report's, and `tools/changelog-section.sh`, which fails unless [CHANGELOG.md](CHANGELOG.md) has a section for the version.
+1. Fails if the checkout has any change, since the binaries would be stamped as built from a modified tree.
 1. Builds the six executables with `-ldflags="-s -w -X main.version=<tag version>"`.
 1. Runs the linux-x64 executable with `-V` and fails unless its output contains `v<tag version>`.
-1. Copies the executable and the required documents into each package folder, and makes the second name of the executable: a copy on Windows, a link on Linux. A missing document fails the job, so a release never publishes without its documentation.
 1. On a tag, runs `tools/release-hashes.sh check`, which fails unless the sha256 of each of the two Linux executables (`linux-x64/pnuts` and `linux-arm64/pnuts` of the build folder) equals the one in the message of the annotated tag. Those are the hashes the release gate recorded for the binaries it regressed, so a binary that was not regressed cannot be published. A run that is not from a tag only lists what it built.
+1. Copies the executable and the required documents into each package folder, and makes the second name of the executable: a copy on Windows, a link on Linux. A missing document fails the job, so a release never publishes without its documentation.
 1. Zips the Windows and Linux folders (keeping the Linux link as a link), fails unless each holds `LICENSE.txt`, `THIRD-PARTY-NOTICES.md`, the executable and its second name, and uploads them. It uploads the two macOS folders for the next job.
 
 ### Job 2: macos-sign (macos-latest)
@@ -67,8 +68,9 @@ The workflow runs on a push of a tag matching `v*`. A manual run from the Action
 1. Imports the signing certificate from the repository's secrets. **With no certificate configured, the DMGs are built unsigned** and the signing and notarizing steps are skipped.
 1. Signs each executable with the hardened runtime, builds a DMG for each (the folder, an Applications link and a background), signs it, submits it to Apple's notary service, checks the verdict itself (a rejected submission can still exit 0), and staples the ticket.
 1. Links `pnut-fusion` to the signed `pnuts` in each folder before the DMGs are built, and checks in the DMG that it is still a link.
-1. Opens the DMG, mounts it, and runs `tools/release-smoke.sh` on the binary inside, which checks that the notices are there, that the link is there, that each of the two names reports its own name and the version, and that the binary compiles a P2 program, a P1 program, an `#include` spelt in another letter case, an error and a cached build to their golden results.
-1. Zips each DMG and uploads it.
+1. Zips each DMG.
+1. Opens each zip, mounts the DMG in it, checks that the notices and the link are there, and runs `tools/release-smoke.sh` on the binary, which checks that each of the two names reports its own name and the version, and that the binary compiles a P2 program, a P1 program, an `#include` spelt in another letter case, an error and a cached build to their golden results.
+1. Uploads the zips.
 
 ### Job: smoke-windows
 

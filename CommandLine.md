@@ -48,13 +48,13 @@ Additional pages:
 
 ## Usage
 
-PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.4.1):
+PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.4.2):
 
 ```text
 
 pnuts: Usage: pnuts [options] filename
 
-Propeller Spin/PASM and Spin2/PASM2 compiler - v0.4.1
+Propeller Spin/PASM and Spin2/PASM2 compiler - v0.4.2
 
 Options:
   -V, --version               Output the version number
@@ -172,13 +172,13 @@ pnuts: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 | `-h`, `-V`, `-q`, `-v`, `-o`, `-I`, `-C` and the other cache options | as in pnut-ts | the same; which builds read the cache and which write it is [below](#the-object-cache) |
 | `-D` | a presence-only symbol; `NAME=value` is refused | the same; the symbol is defined with the value 1, as OpenSpin defines it, and keeps the case you give, since OpenSpin's preprocessor tells names apart by case |
 | `-U` | blocks a `#pragma exportdef` | refused: P1 has no `#pragma exportdef` |
-| `-i` | writes the preprocessed source as `name__pre.spin2` | writes the preprocessed source as `name__pre.spin`, beside the source and beside each object it names; the text of an `#include` is in the file that includes it, which has no `#include` or other directive left in it |
+| `-i` | writes the preprocessed source as `name__pre.spin2`, for the source, each file it includes and each object, beside each | writes the preprocessed source as `name__pre.spin`, beside the source and beside each object it names; the text of an `#include` is in the file that includes it, which has no `#include` or other directive left in it |
 | `-l`, `-m` | the listing and the memory map | the same files, for the P1 program |
 | `--list-verbose`, `-t, --tree`, `--doc`, `--archive` | the annotated listing, the object tree, the documentation, the project zip | the same: [Reports](Reports.md) shows each, with an example on each chip |
 | `-F` | the `.flash` file beside the `.bin` | the `.eeprom` file beside the `.binary`, `-M` bytes long |
-| `-M, --eeprom-size` | refused | the size of the EEPROM image: 32768 bytes unless you give it, at most 16777216 |
+| `-M, --eeprom-size` | refused | the size of the EEPROM image: 32768 bytes unless you give it, at most 16777216. It is also the memory the program, its variables and its stack must fit in, with or without `-F` |
 | `--dat-only` | refused | writes `name.dat`, holding only the DAT sections, in place of the `.binary` |
-| `--no-preprocess` | compiles the source as written: a `#` line is a line of source | the preprocessor is off, as with OpenSpin's `-p` |
+| `--no-preprocess` | compiles the source and its objects as written: a `#` line is a line of source | the preprocessor is off, as with OpenSpin's `-p` |
 | `-u, --unused` | removes the methods, objects, variables and DAT regions the program never reaches, and reports what it removed ([below](#removing-unused-code-with--u)) | the same removal and the same report as on P2 ([below](#removing-unused-code-with--u)). It is not OpenSpin's unused method elimination, and it prints no `Unused Method Elimination:` block ([P1](P1.md#removing-unused-code-with--u)) |
 | `-d` | compiles with DEBUG | refused |
 | `-a` | names the binary `.binary` | accepted, with no effect: the P1 image is always `.binary` |
@@ -265,7 +265,7 @@ PUB nothing()
   pinlow(0)
 ```
 
-and the report, from the line after the banner:
+and the report, after the banner and the verbose lines about the folders:
 
 ```text
 $ pnuts -u -v top.spin2
@@ -370,7 +370,7 @@ Under `--openspin`, `-u` is still read as OpenSpin reads it, but it runs this re
 **Keeping what no compiler can see.** Something outside the source may use code the source never reaches, as a debugger or another program calls a method by its address. A marker comment keeps it. A marker is a comment on one line whose whole text is `Spin2_Keep`, `Spin2_Keep_Begin` or `Spin2_Keep_End`, in any letter case, written in braces (`{Spin2_Keep}`) or alone after two apostrophes (`'' Spin2_Keep`). What it keeps depends on where it stands, with only blank and comment lines between it and what it keeps:
 
 - on a `PUB` or `PRI` line, or below it: the method;
-- above a `VAR` line: the variables that line declares;
+- above a line of a `VAR` block that declares variables (below the `VAR` keyword when that has a line of its own): the variables that line declares;
 - above a DAT label's line: the DAT region that line is in;
 - above an `OBJ` line: the object that line names, whole, with every method, variable and DAT region of it (the objects it declares are decided as usual);
 - `Spin2_Keep_Begin` and `Spin2_Keep_End` around lines: the variables they declare and the DAT regions they hold.
@@ -408,11 +408,11 @@ pnuts: Done
 
 A marker that keeps nothing is an error under `-u`: a `Spin2_Keep_Begin` with no `Spin2_Keep_End`, an end with no begin, a begin inside a pair, a pair with nothing between, or a marker with nothing after it to keep. The error names the file and line of the marker, exits 1 and writes nothing. With `--max-errors`, the first three are listed after the program's compile errors, one for each file of each object; the last two are reported only for a program with no compile error, and the first of them ends the list ([DeadCodeRemoval](DeadCodeRemoval.md#keeping-what-no-compiler-can-see) shows an example). Without `-u` every marker is a comment, and nothing changes. A marker on a line that a preprocessor conditional leaves out marks nothing. `--doc` leaves a `''` marker out of the document ([P1](P1.md#removing-unused-code-with--u) lists this as a difference from OpenSpin's document).
 
-`-u` uses no object cache: with `-C` it says so, and the cache folder is left as it was ([the object cache](#the-object-cache)). An error in the program is reported as without `-u`, at every `--max-errors` limit, and the list is the same ([DeadCodeRemoval](DeadCodeRemoval.md#errors-in-code-nothing-calls)); an error of the removal itself is reported as `internal error: dead-code removal: ...` and exits 1.
+`-u` uses no object cache: with `-C` it says so, and the cache folder is left as it was ([the object cache](#the-object-cache)). An error in the program is reported as without `-u`, at every `--max-errors` limit, and the list is the same, except for a limit that removal cures, the hub size and the DEBUG capacity: a program too big by default that fits under `-u` is built ([DeadCodeRemoval](DeadCodeRemoval.md#errors-in-code-nothing-calls)); an error of the removal itself is reported as `internal error: dead-code removal: ...` and exits 1.
 
 ### Error and warning format
 
-The first line of every error and warning, on both chips, is `file:line:error:message` (or `warning`), with no spaces around the colons. That is the line an editor reads, with a pattern such as `^(.*):(\d+):\s*(warning|error):\s*(.*)$`. `--diagnostics gcc` writes the first line the way gcc and clang do instead, with the column when the compiler knows it, so an editor that reads that form can jump to the place in the line:
+The first line of every error and warning, on both chips, is `file:line:error:message` (or `warning`), with no spaces around the colons. The P1 preprocessor's messages are the exception: they keep OpenSpin's form, `file:line: error: text` ([Preprocessor](Preprocessor.md#spin-p1-source)), which the pattern below matches too. The first line is the one an editor reads, with a pattern such as `^(.*):(\d+):\s*(warning|error):\s*(.*)$`. `--diagnostics gcc` writes the first line the way gcc and clang do instead, with the column when the compiler knows it, so an editor that reads that form can jump to the place in the line:
 
 ```text
 $ pnuts -q --diagnostics gcc top.spin
@@ -427,7 +427,7 @@ The column moves into the first line, so there is no `Column:` line; the other i
 
 ### Several errors in one compile
 
-A compile reports its first error and stops, as `pnut-ts` and OpenSpin do. `--max-errors <n>` reports up to `n` errors, and `--max-errors 0` reports every one it finds. The default is 1, and with it, or with no option, the output is what it was before the option existed. A value that is not a whole number, or is negative, is refused as the other numeric options are, and under `--openspin` the option is an unknown word, as OpenSpin has none. Both chips take it.
+A compile reports its first error and stops, as `pnut-ts` and OpenSpin do. `--max-errors <n>` reports up to `n` errors, and `--max-errors 0` reports every one it finds. The default is 1, and with it, or with no option, the output is what it was before the option existed. The limit does not count preprocessor errors: a P2 file prints every one the preprocessor finds, as `pnut-ts` does. A value that is not a whole number, or is negative, is refused as the other numeric options are, and under `--openspin` the option is an unknown word, as OpenSpin has none. Both chips take it.
 
 Each error is written in the form above, in the order the compiler meets them, and the exit code is 1, as for one error. A build with any error writes no file, however many it reports. This `top.spin` has three:
 
@@ -501,7 +501,7 @@ What is an error of its own, and what is not:
 - A limit, such as the hub size on P2 or the object size on P1, is reported only when no error came before it. A program that fails only for its size is still told so.
 - Warnings are as they are without the option, at every limit.
 
-The list is what you would meet by repairing each error in turn and compiling again, and it holds no error that those repairs would not leave. It can leave out an error that a repair would show, such as one after the fault inside a failed construct. [Testing](Testing.md#the-multi-error-areas) says how the lists are checked against `pnut-ts` and OpenSpin. With `-u` the list is the same, and the keep-marker errors follow it ([above](#removing-unused-code-with--u)).
+The list is what you would meet by repairing each error in turn and compiling again, and it holds no error that those repairs would not leave. It can leave out an error that a repair would show, such as one after the fault inside a failed construct. [Testing](Testing.md#the-multi-error-areas) says how the lists are checked against `pnut-ts` and OpenSpin. With `-u` the list is the same, but for a limit that removal cures, and the keep-marker errors follow it ([above](#removing-unused-code-with--u)).
 
 ### The reports
 
@@ -514,7 +514,7 @@ The list is what you would meet by repairing each error in turn and compiling ag
 ```text
 $ pnuts --openspin -h
 Propeller Spin/PASM Compiler 'pnuts' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
-Version 0.4.1 Compiled on 2026-12-19
+Version 0.4.2 Compiled on 2026-12-19
 usage: pnuts --openspin
          [ -h ]                 display this help
          [ -L or -I <path> ]    add a directory to the include path
@@ -536,7 +536,7 @@ usage: pnuts --openspin
          <name.spin>            spin file to compile
 ```
 
-The date on the second line is the day the compiler was built. The `-u` line is OpenSpin's own wording: the option is read as OpenSpin reads it, and it runs [the removal both chips share](#removing-unused-code-with--u).
+The date on the second line is the day, in UTC, of the commit the compiler was built from. The `-u` line is OpenSpin's own wording: the option is read as OpenSpin reads it, and it runs [the removal both chips share](#removing-unused-code-with--u).
 
 Its reports are OpenSpin's, text for text, and they are not the reports of the [unified command line](Reports.md). `-v` without `-q` or `-c` prints the top object's listing after the program's size: a line for every symbol it defines, the count of longs distilled, and the object's bytes. `-d` with it adds the object's documentation. `-s` prints the top object's constants and PUB methods. `-t` prints the object tree and `-f` lists the files the compile opened. These three write no image, and exit with 0 when the program compiles, where OpenSpin exits with 1 ([P1](P1.md#command-line-and-reports)). The listing, and with `-d` the documentation, each have a buffer of 2,000,000 bytes, and an object whose text does not fit its buffer fails with `List is too large`, with or without `-v`.
 
@@ -563,14 +563,14 @@ It differs from OpenSpin in these ways:
 `-V` or `--version` prints the compiler's version and the range of Spin2 language versions it compiles, then stops (`pnuts -V`):
 
 ```text
-pnuts v0.4.1 (Spin2 v41–v55)
+pnuts v0.4.2 (Spin2 v41–v55)
 ```
 
 A local build reports what `git describe` says instead of a release number. A release build carries the number of its tag.
 
 If your source names a Spin2 version with `{Spin2_vNN}`, the compiler accepts the versions in that range. The line names no Spin range: Spin, the P1 language, has no version numbers to select.
 
-**NOTE:** *A variadic option (`-D`, `-U`, `-I`, `--log`, `--regression` and `--pass`) takes every word after it as a value, your source file's name included. Write the source file first, or put `--` before it. Both compilers read it this way. `-p1`, `-p2` and `--openspin` are the exception: they are never taken as a value.*
+**NOTE:** *A variadic option (`-D`, `-U`, `-I`, `--log`, `--regression` and `--pass`) takes every word after it, up to the next one that starts with `-`, as a value. After `-D`, `-U` or `-I` a name ending in `.spin` or `.spin2` is still found as the source. After `--log`, `--regression` or `--pass`, or for a name with no extension, write the source file first, or put `--` before it. Both compilers read it this way. `-p1`, `-p2` and `--openspin` are the exception: they are never taken as a value.*
 
 ## Where PNut-Fusion differs from pnut-ts
 
@@ -609,7 +609,7 @@ pnuts: Verbose- runtime embedded: interpreter v55, debugger v51, flash loader, c
 pnuts: Verbose- Go version: go1.27.2
 ```
 
-There is no `ext dir` line because the four runtime images (interpreter, debugger, flash loader and clock setter) are part of the executable. The `inc dir` and `cache dir` lines say where each folder is searched, and `Go version` takes the place of `Node version`.
+There is no `ext dir` line because the four runtime images (interpreter, debugger, flash loader and clock setter) are part of the executable. The folder lines say in what order each folder is searched. A P1 build searches in another order, and its lines say so: `wkg dir` is the folder you run in, searched first, `inc dir` the `-I` folders, searched second, and `src dir` the folder of the source, searched third; it has no library folder. `cache dir` says where the object cache is and whether it is on, and `Go version` takes the place of `Node version`.
 
 The `-o` option names the binary outright: the name is a full file name and nothing is added to it. A relative name is placed beside the source file. Only the binary takes the name; the `.lst`, `.map`, `.flash` and `.obj` files still take theirs from the source. If the name, or any output name, is the source file itself, whether by its path or through a link, the build is refused and nothing is written:
 
@@ -624,14 +624,14 @@ pnuts: ERROR- Output file [top.spin2] would overwrite the source
 
 `pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds ten options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess`, `-u, --unused`, `--diagnostics` and `--max-errors`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Without `--diagnostics gcc`, an error is written exactly as `pnut-ts` writes it, and without `--max-errors` a compile stops at its first error, as `pnut-ts` does. Given any of them, `pnut-ts` stops with `error: unknown option`.
 
-`-M` and `--dat-only` are refused on P2, and `--no-preprocess` on P2 compiles the source as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
+`-M` and `--dat-only` are refused on P2, and `--no-preprocess` on P2 compiles the source and its objects as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
 
 - a file ending in `.spin`, which `pnut-ts` refuses as not a `.spin2` file, is compiled for P1;
 - a name with no extension is compiled for P1 when only `name.spin` exists, which `pnut-ts` reports as a file that does not exist, and is refused when `name.spin` and `name.spin2` both exist, where `pnut-ts` compiles `name.spin2`.
 
 Four more differences come with the target words, the reports and the removal:
 
-- `-p1` and `-p2` are target words. OpenSpin reads any word that starts with `-p` as its `-p`, which turns its preprocessor off, so it would read `-p1` that way. PNut-Fusion takes `-p1`, `-p2` and `--openspin` out of the command line first, wherever they stand, and `--openspin` then reads every other word as OpenSpin does, a bare `-p` included ([below](#openspins-command-line)).
+- `-p1` and `-p2` are target words. OpenSpin reads any word that starts with `-p` as its `-p`, which turns its preprocessor off, so it would read `-p1` that way. PNut-Fusion takes `-p1`, `-p2` and `--openspin` out of the command line first, wherever they stand, and `--openspin` then reads every other word as OpenSpin does, a bare `-p` included ([above](#openspins-command-line)).
 - `-m` and `-M`, and `-u` and `-U`, are different options on both chips ([the note](#options-that-differ-only-by-case)).
 - `--doc` writes the top object's interface document, which `pnut-ts` does not have; its lines end with LF on every system, and a method's doc comments end at the next `PUB` or `PRI` ([Reports](Reports.md#line-endings-and-where-doc-comments-stop)).
 - `-u` removes the methods, objects, variables and DAT regions a P2 program never reaches, which `pnut-ts` cannot. Without `-u` the output is the same as `pnut-ts`'s, byte for byte, and a `{Spin2_Keep}` comment is a comment ([DeadCodeRemoval](DeadCodeRemoval.md)).
@@ -651,7 +651,7 @@ The same holds for every folder on the way to the file: a folder written in anot
 
 ### The object cache
 
-`-C` (`--cache`) keeps each compiled object in `.pnut-fusion-cache` and serves it to a later build whose inputs have not changed. Which builds read the cache, and which write it:
+`-C` (`--cache`) keeps each compiled child object in `.pnut-fusion-cache` and serves it to a later build whose inputs have not changed. Which builds read the cache, and which write it:
 
 | Build | Reads the cache | Writes it |
 | --- | --- | --- |
@@ -663,7 +663,7 @@ The same holds for every folder on the way to the file: a folder written in anot
 | `--openspin`, with `-v`, `-s` or `-d` | no | yes |
 | `--openspin`, with `-u` or `-c` | no | no |
 
-A build that does not use the cache as a plain one does says so, in a line that `-q` does not silence. `--list-verbose` needs each object's line table, which no entry holds, so it reads nothing, keeps what it compiles, and says so:
+A build that does not use the cache as a plain one does says so, in a line that `-q` does not silence. Under `--openspin` the line needs `-v` and no `-q` ([above](#openspins-command-line)). `--list-verbose` needs each object's line table, which no entry holds, so it reads nothing, keeps what it compiles, and says so:
 
 ```text
 $ pnuts -q --list-verbose -C blink.spin2
@@ -680,7 +680,7 @@ pnuts: Object cache: not used under [-u], which compiles the program twice
 pnuts: Wrote top.binary (36 bytes)
 ```
 
-The cache format is 2: every entry names its chip, and a cache a v0.1.0 compiler filled (format 1) is not read but filled again. A P1 entry is keyed by everything that changes the object's bytes: its preprocessed text, the defines in force where it begins, the search folders, the preprocessor's rules, `--no-preprocess` and the memory size. `-l`, `-m` and `-t` come out of a warm build as out of a cold one. `--cache-verify` compiles the project a second time without the cache, in a separate process, and fails if the two results differ.
+The cache format is 2: every entry names its chip, and a cache a v0.1.0 compiler filled (format 1) is not read but filled again. A P1 entry is keyed by everything that changes the object's bytes: its preprocessed text, the defines in force where it begins, the search folders, the preprocessor's rules, `--no-preprocess` and the memory size. `-l`, `-m` and `-t` come out of a warm build as out of a cold one. `--cache-verify` compiles the project a second time, in a compile of its own that never opens the cache, and fails if the two results differ.
 
 ### Options that differ
 

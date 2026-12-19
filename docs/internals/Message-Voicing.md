@@ -33,7 +33,7 @@ Additional pages:
 PNut-Fusion compiles for both Propeller chips, and it inherits two families of messages:
 
 - **P2 messages** are pnut-ts's, word for word. PNut-Fusion's P2 output is byte-identical to pnut-ts, so these texts are kept exactly as they are, `(mNNN)` codes included.
-- **P1 messages** are OpenSpin's, word for word. The P1 corpus pins each one, so these texts are kept too.
+- **P1 messages** are OpenSpin's, word for word, but for three that state a limit OpenSpin does not enforce and say the real one instead. The P1 corpus pins all but three rare ones, and all of these texts are kept too.
 
 Both families come from the same lineage of Parallax messages (`Expected an expression term`, `Symbol is already defined`, `OTHER must be last case`), and they share a voice: short, sentence case, naming the thing that is wrong.
 
@@ -48,6 +48,18 @@ The compiler prints an error or a warning in this form, on both chips:
 <file>:<line>:warning:<message>
 ```
 
+The P1 preprocessor's messages are the exception: they keep OpenSpin's form, `<file>:<line>: error: <message>` (or `warning`, or `info`), under either `--diagnostics` format.
+
+A message about the run, not about a source line, has no file and line. It names the program instead, as one of these:
+
+```text
+pnuts: ERROR- <message>
+pnuts: WARNING: <message>
+pnuts: error: <message>
+```
+
+The first is an error and goes to standard error, the second a warning and goes to standard output, and the third is a command line the program refuses, on standard error. The rest of this section is about messages at a source line.
+
 - There are no spaces around the colons. This first line is what editors read, with a pattern such as `^(.*):(\d+):\s*(warning|error):\s*(.*)$`, which takes the file, line, severity and message from it.
 - Where the compiler knows more about the place, it adds indented lines below the first line. A P1 compile adds the column, the source line and the offending item:
 
@@ -60,7 +72,7 @@ top.spin:4:error:Expected an expression term
 
 - Matchers ignore the indented lines; people read them.
 - **Never put a column or anything else between the line number and the severity in this form.** `top.spin:4:8:error:...` still matches the pattern above, but it reads the file as `top.spin:4` and the line as `8`, so every editor would jump to the wrong place.
-- `--diagnostics gcc` writes the first line the way gcc and clang do, with a space after each colon that follows the place: `top.spin:4:8: error: <message>`, or `top.spin2:2: error: <message>` where no column is known. The column then leaves the indented lines. Tools that read gcc's form take the column from it. Both forms come from one formatter (`internal/diag`), so a new message is written once and appears correctly in either.
+- `--diagnostics gcc` writes the first line the way gcc and clang do, with a space after each colon that follows the place: `top.spin:4:8: error: <message>`, or `top.spin2:2: error: <message>` where no column is known. The column then leaves the indented lines. Tools that read gcc's form take the column from it. Both forms of every other message come from one formatter (`internal/diag`), so a new message is written once and appears correctly in either.
 - Under `--openspin`, P1 errors keep OpenSpin's own form, `top.spin(4:8) : error : <message>` followed by `Line:` and `Offending Item:`, because that switch promises OpenSpin's output.
 
 ## Wording a new message
@@ -101,7 +113,7 @@ The left column stays as it is wherever pnut-ts or OpenSpin prints it; these rew
 - [ ] It uses one of the templates.
 - [ ] It names what the source has, in brackets, and the limit in force.
 - [ ] It ends with how to avoid the failure.
-- [ ] It reaches stderr through `internal/diag`, so both `--diagnostics` forms carry it.
+- [ ] A message about a source line reaches stderr through `internal/diag`, so both `--diagnostics` forms carry it.
 - [ ] A test reaches it, and checks the text.
 
 ---

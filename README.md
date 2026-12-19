@@ -58,7 +58,7 @@ The features of this implementation are:
 - A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). `--openspin` reads the rest of the command line as OpenSpin does
 - A full featured light-weight [preprocessor](Preprocessor.md), and OpenSpin's own dialect on the P1
 - A persistent object cache that skips recompiling child objects whose inputs have not changed, including inputs further down the tree, such as an object your object uses, a file kept with `#include`, or a file embedded with `DAT ... FILE`. A warm cached build always equals a cold one
-- `--cache-verify` proves a cached build is honest: it compiles the project a second time without the cache, in a separate process, and fails the build if the two results differ
+- `--cache-verify` proves a cached build is honest: it compiles the project a second time, in a compile of its own that never opens the cache, and fails the build if the two results differ
 - A warning when one build reaches byte-identical source through two different paths, naming both files
 - Reports, on both chips: the listing (`-l` and `--list-verbose`), the memory map and the object tree (`-m` and `-t`), the interface document of the top object (`--doc`) and a zip of the project (`--archive`). [Reports](Reports.md) shows each, with an example for each chip
 - A failed build prints its diagnostic and nothing else: no `Wrote` line for a file it then removes
@@ -106,7 +106,7 @@ The general steps:
    - **macOS**: contains a DMG installer
 1. On **Windows** and **Linux** move the `pnut_fusion/` folder to your preferred install location. On **macOS** open the DMG and drag the `pnut_fusion/` folder to the /Applications folder.
 1. Set up an environment variable (typically PATH) so that the **pnuts** executable (and **pnut-fusion**, its alias) can be run from anywhere.
-1. Run `pnuts -V` to check it. A release prints its own version, for example `pnuts v0.4.1 (Spin2 v41–v55)`.
+1. Run `pnuts -V` to check it. A release prints its own version, for example `pnuts v0.4.2 (Spin2 v41–v55)`.
 
 **NOTE:** *The macOS installers are signed and notarized, so they should run without Gatekeeper warnings. The Windows and Linux zips are not signed. See [PACKAGING](PACKAGING.md) for how each is built.*
 

@@ -26,7 +26,7 @@ Every probe compiles with DEBUG (`-d`) and ends by printing `END_SESSION`, so
 the headless run stops by itself. `pnut-term-ts` writes the run's log into
 `logs/` here; those logs are the record of each result.
 
-**Every probe has positive and negative legs.** A positive leg reaches each
+**Every probe from 1b on has positive and negative legs.** A positive leg reaches each
 possible outcome by an unambiguous route and shows it reports; a negative leg
 shows a wrong landing is caught rather than misread. A probe's answer counts
 only when all its control legs pass in the same run.

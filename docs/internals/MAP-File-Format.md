@@ -69,8 +69,7 @@ its parent's VAR base plus the slot's VAR offset, at every depth.
 
 The name is the source filename with its extension replaced by `.map`, in the
 source's directory: `map_demo.spin2` produces `map_demo.map`. `-o` does not
-rename it; the output override applies only to the binary and the flash-loader
-binary.
+rename it; the output override applies only to the binary.
 
 The file is assembled in memory and written in one piece, so a tool that reads
 it after the compiler reports `Wrote <name>.map` sees the complete file.
@@ -139,7 +138,7 @@ That is decided by the bytes, not by the declaration:
 | Elements of one `OBJ` array | one image, one instance per element |
 | An override that changes any byte (a DAT layout, a constant pushed by code, a method's size) | a **fork**: separate images, each with its own method entries and DAT offsets |
 | An override that changes only the VAR size, when no byte of code depends on it | one image; the instances' VAR blocks differ in size |
-| Two differently named source files that compile to the same bytes | one image; its `Source` cell lists both files (the compiler also warns `Duplicate source`) |
+| Two differently named source files that compile to the same bytes | one image; its `Source` cell lists both files (when the two source files are also byte-identical, the compiler warns `Duplicate source`) |
 
 Because a shared image holds its DAT once, every instance of that image reads
 and writes the same DAT bytes. That is the **shared DAT** the legend names.
@@ -154,8 +153,9 @@ therefore produces two instances.
 Every instance of a Spin program has its own VAR block, its **own VAR**. The
 first long of each block is reserved for the interpreter, so the block is at
 least 4 bytes and the first VAR symbol sits at offset `+$00004`. VAR symbols
-follow in declaration order with no padding between them, and the block is then
-padded to a multiple of 4. VAR blocks are laid end to end, starting at the first
+follow in declaration order, with no padding between them except where an
+`ALIGNW` or `ALIGNL` line asks for it, and the block is then padded to a
+multiple of 4. VAR blocks are laid end to end, starting at the first
 long after the last image, in depth-first order: an instance's own block, then
 each of its children's blocks in slot order.
 
@@ -198,12 +198,13 @@ The hub base depends on how the program was built:
 | Spin program with `-d` | the interpreter, the debugger and the program's debug data |
 | PASM-only program, no clock setting | nothing: the hub base is `$00000` |
 | PASM-only program with a clock setting (such as `_clkfreq`) | the clock-setting code |
-| PASM-only program with `-d` | the debugger |
+| PASM-only program with `-d` | the debugger and the program's debug data |
 
 A `-d` build and a plain build of the same source therefore print different hub
 bases, and a `-d` hub base need not be a multiple of 4. The rest of the map is
 the same for both unless the source contains `DEBUG` statements, which only a
-`-d` build compiles into the image.
+`-d` build compiles into the image, or tests `__DEBUG__`, which only a `-d`
+build defines.
 
 ### Where each fact lives
 
@@ -258,8 +259,10 @@ Most content is in tables of this shape:
 - Cells are left-aligned and padded with spaces to the column width, except
   `Size` columns, which are right-aligned (header included).
 - The last cell of a line is never padded.
-- **No cell contains whitespace**, and every row of a table has the same number
-  of cells. A parser may split each row on runs of whitespace.
+- **No cell contains whitespace**, except the `Name` cell of a `REACHED` row
+  (see the `REMOVED` section), which is a phrase, and every row of a table has
+  the same number of cells. A parser may split every other row on runs of whitespace,
+  and a `REMOVED` row on runs of two or more spaces.
 - A cell with nothing to say holds `-`.
 - A table with no rows is not printed. Where a whole section would be empty,
   the section holds the single line `  (none)`.
@@ -294,12 +297,13 @@ other path cell names exactly one instance.
 
 ### Source file names
 
-A source file name is printed with its extension, as found on disk:
-`demo_led.spin2`. Inside a table cell, each byte that is a control character,
-a space, `%`, `,` or DEL (`$00`–`$20`, `$25`, `$2C`, `$7F`) is written as `%`
-followed by two uppercase hex digits, so `my drv.spin2` prints as
-`my%20drv.spin2`. A byte above `$7F` passes through unchanged, so the file is
-UTF-8 when a name is. The header line prints the top file name unescaped.
+A source file name is printed with its extension, `demo_led.spin2`, in the letter
+case the `OBJ` line writes it, and the top file as it was typed on the command
+line; how the disk spells it does not matter. Inside a table cell, each byte that
+is a control character, a space, `%`, `,` or DEL (`$00`–`$20`, `$25`, `$2C`,
+`$7F`) is written as `%` followed by two uppercase hex digits, so `my drv.spin2`
+prints as `my%20drv.spin2`. A byte above `$7F` passes through unchanged, so the
+file is UTF-8 when a name is. The header line prints the top file name unescaped.
 
 ### Overrides
 
@@ -531,8 +535,7 @@ number of instances using it. `VAR` holds one group of rows per instance.
 Instances sharing an image can know its bytes by different names (see Shared
 images with different symbols). `Methods`, `DAT`, `PASM labels` and `Inline
 PASM` therefore list every **distinct** row gathered from all instances using
-the image: two rows are the same row only when they have the same kind, name and
-offset.
+the image: two rows are the same row only when every cell is the same.
 
 ### Methods
 
@@ -593,6 +596,10 @@ Cog-mode DAT labels (after `ORG`).
 
 Sorted by offset, then name.
 
+A local label (`.name` or `:name`) is listed as its name, `'` and the four-digit
+number of its scope: `.loc` prints as `LOC'0002`. Inline PASM labels print the
+same way.
+
 ### Inline PASM
 
 ```
@@ -613,9 +620,9 @@ image base, the same as a `DAT` or `PASM labels` offset:
 
 ```
   Inline PASM
-  Name  Cog  Offset   Address
-  ----  ---  -------  -------
-  STEP  -    +$00042  $000C6
+  Name   Cog  Offset   Address
+  -----  ---  -------  -------
+  WAIT1  -    +$00042  $000C6
 ```
 
 ### Child slots
@@ -709,8 +716,9 @@ Forward lookup: holding a name, find every address it has.
 
 One row per `Methods`, `DAT`, `PASM labels`, `Inline PASM` and `VAR` row in
 `OBJECT DETAILS`; columns as in `ADDRESS INDEX` (types `METHOD`, `DAT`, `PASM`,
-`INLINE`, `VAR`). Sorted by symbol (ordinal), then address, then owner. A name
-held by several images or instances lands on adjacent rows, in address order.
+`INLINE`, `VAR`). Sorted by symbol (ordinal), then address, then type in the
+order above, then owner. A name held by several images or instances lands on
+adjacent rows, in address order.
 
 ## `=== REMOVED ===`
 
@@ -862,7 +870,8 @@ the warm map of a P1 program is compared with the cold one in
 
 Four source files in one directory. The same files are kept in the repository
 under `testdata/p2/MAP-tests/spec-example/`, where a test compiles them and
-compares the map with the text below, which it reads from this page. The program
+compares the map with the `map_demo.map` kept beside them, which is the text
+below. The program
 has an `OBJ` array of three
 elements, two identical copies of an object that declares a child of its own,
 and a fork whose override changes a DAT layout; it has hub DAT, a cog-mode PASM
@@ -1318,13 +1327,14 @@ address in the cog. The labels are listed as P2's are:
 | after an `ORGX` line | `PASM labels` | `-`: the code runs from the hub |
 
 A local label, the kind written `:name`, has no name of its own once the compiler
-has made it unique, and is not listed.
+has made it unique, and is not listed, unlike on P2.
 
 ### Worked example
 
 Five source files in one directory. The same files are kept in the repository
 under `testdata/p1/MAPS/spec-example/`, where a test compiles them and
-compares the map with the text below, which it reads from this page. The program
+compares the map with the `map_demo.map` kept beside them, which is the text
+below. The program
 has an `OBJ` array of three elements, two identical copies of an object that
 declares a child of its own, and a second file that compiles to the same bytes as
 that child, so that the two are one image. The top object has a hub DAT label and
@@ -1676,16 +1686,18 @@ Generated: 2026-12-09T20:00:00.000Z
 
 ## Notes for parser authors
 
-- Split table rows on runs of whitespace. Every row of a table has the same
-  number of cells.
+- Split table rows on runs of whitespace, and the rows of `REMOVED` on runs of
+  two or more spaces, since the `Name` cell of a `REACHED` row is a phrase. Every
+  row of a table has the same number of cells.
 - Recognize a table by the section header or title line above it, not by
   column position.
 - Skip the `Generated:` line when comparing maps.
 - Add `Hub base` to a map address to get a hub address. Two maps of the same
   source built with and without `-d` differ in that line, and elsewhere too when
-  the source contains `DEBUG` statements.
+  the source contains `DEBUG` statements or tests `__DEBUG__`.
 - Within one image's `OBJECT DETAILS`, a name can have several offsets and an
-  offset several names; treat (kind, name, offset) as the row's identity.
+  offset several names; treat the whole row as its identity. An index can repeat
+  a line.
 - `(top)`, `(start)`, `(none)` and `-` are reserved literals. Instance names
   come from `OBJ` declarations and cannot collide with them.
 - Expand `NAME[a..b]` in list cells to `NAME[a]` … `NAME[b]`. A run never
