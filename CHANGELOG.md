@@ -1,5 +1,19 @@
 # Changelog
 
+## [v0.4.1] (2026-12-18)
+
+Coverage of the Spin and PASM languages, beside coverage of the compiler's code.
+
+The compiler writes what 0.4.0 writes, for both chips, and takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+
+### For contributors
+
+- **Language coverage**: the coverage report shows which instructions, operators, constants, methods, keywords and DEBUG commands of each chip a regression case compiles to the expected output, and which forms of each. It lists the uncovered ones first and names the largest holes. The figures to start from are 271 of 271 names and 628 of 677 forms for P1, and 858 of 1070 names and 2007 of 2733 forms for P2. [Coverage](Coverage.md#language-coverage) says what they mean and what they cannot say.
+- `make language-coverage`: those pages alone, in about 30 seconds and with no reference compiler, for work on a regression case.
+- `make coverage-report` adds a one-page summary of both languages and the compiler's code, and a page for each chip with every name and form.
+- `make coverage-compare`, a new step of the release gate, fails when a coverage figure is lower than the last release's, or when a name or form covered then is not covered now. A gap that was there before stops no release. `make coverage-check` and `make p1-coverage-check` are for upkeep and are not steps of the gate.
+- `make doc-audit` is removed. The user pages are read against the code before each release ([Testing](Testing.md#before-a-release-is-tagged)): a script could check a count or a link and never whether a statement is true.
+
 ## [v0.4.0] (2026-12-17)
 
 Several errors from one compile, with `--max-errors`, on both chips.
@@ -105,6 +119,7 @@ Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLin
 Two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
+[v0.4.1]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.1
 [v0.4.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.0
 [v0.3.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.3.0
 [v0.2.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.2.0

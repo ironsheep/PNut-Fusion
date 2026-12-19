@@ -212,7 +212,7 @@ PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regressi
 
 ### What the corpus holds
 
-The corpus has 679 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see [Runs with no golden](#runs-with-no-golden)) is not counted.
+The corpus has 679 P1 golden cases. A case counts when at least one of its runs has a golden; a case whose runs all have none (see "Runs with no golden" under [The manifest](#the-manifest)) is not counted.
 
 | Folder | What it holds |
 | --- | --- |
@@ -274,7 +274,7 @@ These were measured on 2026-12-14 (`make regress-p1-ref` again on 2026-12-17, wi
 
 **`regress-p1-spinc`** uses a second, independent compiler as a disagreement detector. It does not decide what is right: the goldens do. Where `spinc` and OpenSpin disagree, the leg has to be listed in the committed baseline `testdata/p1/spinc-classes.txt`, under a named class of disagreement that admits the kind of difference the leg shows (one compiler rejects what the other compiles, or both compile and the images differ). The run writes its own list to `dist/p1-spinc/p1-spinc-disagreements.txt` and requires it to equal the baseline. A new disagreement, a leg that moved to another class, or a `spinc` that does not behave as a compiler fails the run.
 
-**`p1-refcover`** and its check, `make p1-coverage-check`, measure how much of OpenSpin the corpus reaches and require every line it does not to be reviewed. They belong with the Go coverage, so [Coverage.md](Coverage.md#openspins-coverage) describes them, kept apart from PNut-Fusion's own figure.
+**`p1-refcover`** and its check, `make p1-coverage-check`, measure how much of OpenSpin the corpus reaches and keep a reviewed reason for every line it does not. The release gate runs the first and not the second. They belong with the Go coverage, so [Coverage.md](Coverage.md#openspins-coverage) describes them, kept apart from PNut-Fusion's own figure.
 
 ## The --doc expected files
 
@@ -302,9 +302,9 @@ It runs thirteen steps, in order:
 1. `make regress-p1-ref`, the P1 corpus against OpenSpin
 1. `make regress-p1-spinc`, the P1 corpus's disagreements with `spinc`, which must equal the committed baseline
 1. `make regress-dcr-ref`, the dead-code-removal legs and the exposure census with `pnut-ts` and OpenSpin as judges, which must equal `testdata/dcr/CENSUS`
-1. `make coverage`, one merged coverage profile
-1. `make coverage-check`, which requires every unexecuted block to be reviewed
-1. `make p1-refcover` and `make p1-coverage-check`, which require every line of OpenSpin the P1 corpus does not run to be reviewed
+1. `make coverage`, one merged coverage profile and the record of the language names and forms the regression cases prove
+1. `make p1-refcover`, how much of OpenSpin the P1 corpus reaches
+1. `make coverage-compare`, which fails when any of those figures is worse than at the last release, or when a name or form covered then is not covered now. A gap that was there before stops nothing: [Coverage.md](Coverage.md#what-stops-a-release) has the rule
 1. `make coverage-report`, then a check that the report files are not ignored by git
 1. `tools/coverage-row.sh`, which requires [Coverage.md](Coverage.md) to carry a row for the version with the figures just measured
 1. `tools/changelog-section.sh`, which requires [CHANGELOG.md](CHANGELOG.md) to carry a section for the version

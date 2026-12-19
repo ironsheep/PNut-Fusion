@@ -12,14 +12,17 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-This page covers how we measure which compiler lines the unit tests and the regression suite execute, how every line they miss is reviewed, and the history of those figures from release to release.
+This page covers two measures and their history from release to release: which lines of the compiler our tests execute, and which parts of the Spin and PASM languages our regression cases prove.
 
 ## Table of Contents
 
 On this Page:
 
-- [Running coverage](#running-coverage) - the commands, and the exit codes of the check
+- [What stops a release](#what-stops-a-release) - a step backwards does, a gap does not
+- [Running coverage](#running-coverage) - the commands, and the exit codes of the checks
 - [The review of unexecuted blocks](#the-review-of-unexecuted-blocks) - the three classes
+- [Language coverage](#language-coverage) - the names and forms of both languages that a regression case proves
+- [The reports](#the-reports) - a one-page summary, and the detail behind it
 - [Coverage history](#coverage-history) - one row per release
 - [The next gap](#the-next-gap) - where the needs-test blocks are
 - [OpenSpin's coverage](#openspins-coverage) - how much of the P1 reference the P1 corpus reaches, kept apart from the figure above
@@ -31,9 +34,15 @@ Additional pages:
 - [Testing](Testing.md) - how outside testers compare PNut-Fusion against PNut, and the release gate
 - [PACKAGING](PACKAGING.md) - where the gate sits in a release
 
+## What stops a release
+
+**A gap never stops a release.** Each release records the coverage it reached, and the gaps that are left are where the next tests come from.
+
+**A step backwards does.** Coverage never gets worse from one release to the next. `make coverage-compare`, a step of `make release-gate`, holds the new figures to the last release's and fails when one is lower, or when a name or form that was covered then is not covered now. It names each one.
+
 ## Running coverage
 
-Two commands measure and check:
+Two commands measure the compiler's code and check what was missed:
 
 ```bash
 # one go test run over the unit tests and every regression suite (needs pnut-ts)
@@ -54,9 +63,27 @@ make coverage-check
 | 2 | Not evaluable. The run was filtered with `-run`, `-skip` or `-short`, or there is no profile. |
 | 3 | A reviewed entry has no real reason. |
 
-There is no percentage threshold: the check asks whether we have looked at every block, and not how many we executed.
+There is no percentage threshold: the check asks whether we have looked at every block, and not how many we executed. It is for upkeep, keeping the reasons current, and it is not a step of the release gate.
 
-`make coverage-report VERSION=x.y.z` writes the HTML report to `docs/coverage/`: a history index, the `go tool cover -html` view and a gap report that groups the unexecuted blocks by compiler region. The annotated source marks each block as covered or not covered and shows no execution counts: some counts change from one run to the next, and leaving them out means two runs that cover the same code write the same report. Only the current release's detail is kept in the tree; the detail of an older release is at its tag.
+Two more commands hold a release to the one before it. `make coverage-compare` reads the figures of both, so run `make coverage` and `make p1-refcover` first:
+
+```bash
+# how much of OpenSpin the P1 corpus reaches
+make p1-refcover
+
+# hold this run to the last release before 0.4.1
+make coverage-compare VERSION=0.4.1
+```
+
+It compares the share of our code, of OpenSpin, and of each chip's names and forms, and exits:
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Nothing is worse. |
+| 1 | A figure is lower, or a name or form that was covered is not. Each is named. |
+| 2 | Not evaluable. No version was given, a run is missing or was filtered, or the last release's tag is not in the clone. |
+
+A figure the last release did not record is printed and not compared. Release 0.4.0 recorded only the share of our code.
 
 ## The review of unexecuted blocks
 
@@ -70,9 +97,51 @@ There is no percentage threshold: the check asks whether we have looked at every
 
 To change the review, `go run ./tools/covercheck -emit-unlisted` writes the unreviewed blocks as entries to classify, `-merge-reviewed FILE` merges the classified entries, and `-list-stale` names the entries whose block now runs, which are then removed.
 
+## Language coverage
+
+Code coverage says which lines of the compiler ran. It does not say which instructions, operators, methods or constants a regression case compiles, or whether what they compile to is right. Language coverage does.
+
+**Name.** A word or symbol of the language: `ADD`, `IF_C`, `WAITMS`, `P_OE`, `<<`, `REPEAT`.
+
+**Form.** One way to write a name that gives different code. `ADD` with a register source, with `#` and with `##` are three forms, and so are `REPEAT` with a constant count and `REPEAT` with a run-time one.
+
+**Covered.** A name or form is covered when a regression case that uses it compiles to output equal to an expected file. Those files come from the reference compilers, `pnut-ts` for P2 and OpenSpin for P1, or are the [reviewed corrections](Testing.md#expected-files) of OpenSpin's. These do not count: a name in a source that does not compile, in a comment, in a string or in text that an `#ifdef` leaves out, and a constant that is declared and never used.
+
+The list of names and forms is computed from the compiler's own tables, so a name added to the compiler is on the list, uncovered, until a case uses it. It also holds the texts of the compilers' errors and, for P2, the language versions. An error text is covered when a case expects that error and the compiler reports it. Errors of the preprocessor and of the command line's files are not in the list.
+
+```bash
+# which names and forms the regression cases prove (about 30 seconds)
+make language-coverage
+```
+
+It compiles the regression cases in the test process, needs no reference compiler, and writes its pages to `dist/language/`. `summary.html` ends with the largest holes. When you add a regression case, this shows what the case covers.
+
+**What it cannot say:**
+
+- *Nothing about combinations.* A covered operator and a covered variable form may never have been used together.
+- *Nothing about running the program.* The output equals the reference compiler's. The figures do not say that it does the right thing on the chip.
+- *A use can have no effect on the output.* An `ORGX` with no label after it is a use, and the case would pass if the compiler read it as `ORG`. The same goes for a `FIT` where the code fits and an `ALIGNL` where the address is already aligned. The report counts these uses, and such a case would not notice them going wrong.
+- *What no reference compiler can judge is in no figure.* The report lists these apart, each with its reason, from `coverage/language-notes.json`.
+
+## The reports
+
+`make coverage-report VERSION=x.y.z` writes the HTML pages to `docs/coverage/`, from the latest `make coverage` and `make p1-refcover` runs:
+
+| Page | What it shows |
+| --- | --- |
+| `index.html` | the history, one line for each release, OpenSpin's lines included |
+| `<version>/summary.html` | one page: the names and forms of each chip by kind, the largest holes, the code of the P1 compiler, of the P2 compiler and of what they share, and what changed since the last release |
+| `<version>/language-p1.html`, `language-p2.html` | every name and form, the uncovered first, with the number of cases that prove it and one of them |
+| `<version>/coverage.html` | the compiler's source, each block marked as covered or not covered |
+| `<version>/gaps.html` | the unexecuted blocks by compiler region, each with its reason |
+
+The summary counts every statement, and the `go tool cover -func` total counts only those inside a declared function, so the two percentages can differ by 0.1. `Coverage`, in the history and in the table below, is the Go tool's.
+
+The annotated source shows no execution counts: some change from one run to the next, and leaving them out means two runs that cover the same code write the same report.
+
 ## Coverage history
 
-One row for each release, newest first. A row is written from the `make coverage` and `make coverage-check` run on the tree that is tagged, and `make release-gate` refuses to pass until the row matches that run.
+One row for each release, newest first. A row is written from the runs on the tree that is tagged, and `make release-gate` refuses to pass until the row matches them.
 
 | Release | Coverage | needs-test | defensive | host-failure | Names | Forms | Detail |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -124,7 +193,7 @@ The review holds 167 entries, the 151 unexecuted and the 16 partial lines: none 
 | 2 | Not evaluable. The report is of a selection of the corpus (for example one area or one case), not the whole of it. |
 | 3 | A reviewed entry has no real reason. |
 
-There is no percentage threshold here either. `make release-gate` runs both commands as one step.
+There is no percentage threshold here either. `make release-gate` runs `make p1-refcover`, and `make coverage-compare` holds its figure to the last release's. `make p1-coverage-check`, like `make coverage-check`, is for upkeep and stops no release.
 
 ## How to Contribute
 
