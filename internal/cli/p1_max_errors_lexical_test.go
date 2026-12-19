@@ -1,6 +1,8 @@
 package cli_test
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -102,10 +104,46 @@ func TestP1MaxErrorsEndsAtAFailedInclude(t *testing.T) {
 		"kid2.spin": "PUB go2 | t\n  t := 3 +\n",
 	}
 	one := testkit.Run(testkit.Dir(t, files), "-q", "top.spin")
-	if one.Code != 1 || strings.Count(one.Stderr, "error") != 1 || !strings.Contains(one.Stderr, "Recursive include") {
+	if one.Code != 1 || strings.Count(one.Stderr, "error") != 1 || !strings.Contains(one.Stderr, "inc.spin:1:error:File [inc.spin] includes itself; ") {
 		t.Fatalf("a default run: exit %d, stderr %q; want the include's error", one.Code, one.Stderr)
 	}
 	p1WantList(t, files, one.Stderr, "-q")
+}
+
+// An error the preprocessor reports fails a P1 compile and writes no image, as
+// on P2: every one in the file is told, at each limit, and no error of the
+// text they leave. Under --openspin it is a message, and the compile goes on.
+func TestP1PreprocessorErrorsFailTheCompile(t *testing.T) {
+	const use = "\nPUB main\n  return LED\n"
+	for _, tc := range []struct{ name, directives, want string }{
+		{"missing includes", "#include \"pins\"\n#include \"more\"", "top.spin:1: error: Unable to open file pins\r\ntop.spin:2: error: Unable to open file more\r\n"},
+		{"an include without quotes", "#include pins", "top.spin:1: error: no string found for include\r\n"},
+		{"an #endif alone", "#endif", "top.spin:1: error: #endif without matching #if\r\n"},
+		{"an #else alone", "#else", "top.spin:1: error: #else without matching #if\r\n"},
+		{"an #if never closed", "#ifdef Q\n#else", "top.spin:5: error: Unterminated #if starting at line 1\r\n"},
+		{"an #error after another", "#endif\n#error stop\n#endif", "top.spin:1: error: #endif without matching #if\r\ntop.spin:2: error: #error:  stop\r\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			files := testkit.Files{"top.spin": tc.directives + use}
+			for _, args := range [][]string{{"-q"}, {"-q", "--max-errors", "0"}, {"-q", "-u"}} {
+				dir := testkit.Dir(t, files)
+				r := testkit.Run(dir, append(args, "top.spin")...)
+				if r.Code != 1 || r.Stderr != tc.want {
+					t.Errorf("%q: exit %d, stderr %q; want 1 and %q", args, r.Code, r.Stderr, tc.want)
+				}
+				if _, err := os.Stat(filepath.Join(dir, "top.binary")); err == nil {
+					t.Errorf("%q wrote an image", args)
+				}
+			}
+		})
+	}
+	dir := testkit.Dir(t, testkit.Files{"top.spin": "#include \"pins\"\nPUB main\n  repeat\n"})
+	if r := testkit.Run(dir, "--openspin", "-q", "top.spin"); r.Code != 0 || r.Stderr != "top.spin:1: error: Unable to open file pins\n" {
+		t.Errorf("--openspin: exit %d, stderr %q; want 0 and the message", r.Code, r.Stderr)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "top.binary")); err != nil {
+		t.Errorf("--openspin wrote no image: %v", err)
+	}
 }
 
 // A live #error in an object ends the compile: the objects before it have

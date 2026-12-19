@@ -824,7 +824,7 @@ func (s *session) mapNotWritten(reason string) {
 // a diagnostic: the message and the line of the file it was found in.
 func (s *session) diagnostic(err error) diag.Diagnostic {
 	if me, ok := errors.AsType[*dce.MarkerError](err); ok {
-		return diag.Diagnostic{File: me.At.File, Line: me.At.Line, Msg: me.Msg}
+		return markerDiagnostic(me)
 	}
 	d := diag.Diagnostic{File: s.document.Spec(), Msg: err.Error()}
 	file := s.document.ID
@@ -837,6 +837,12 @@ func (s *session) diagnostic(err error) diag.Diagnostic {
 		d.File = doc.Spec()
 	}
 	return d
+}
+
+// markerDiagnostic is the error of a keep marker placed wrongly, of either
+// chip, as a diagnostic at the marker's line.
+func markerDiagnostic(e *dce.MarkerError) diag.Diagnostic {
+	return diag.Diagnostic{File: e.At.File, Line: e.At.Line, Msg: e.Msg}
 }
 
 // exists reports whether name, relative to the working directory, is an

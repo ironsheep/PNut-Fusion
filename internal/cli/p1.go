@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/ironsheep/PNut-Fusion/internal/dce"
 	"github.com/ironsheep/PNut-Fusion/internal/diag"
 	"github.com/ironsheep/PNut-Fusion/internal/docgen"
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
@@ -267,8 +268,8 @@ func compilePruned(cfg program.Config) (*program.Result, *removal, []preproc.Mes
 // object tree: it makes no program.
 var errDatOnlyLayout = errors.New("--dat-only compiles the DAT blocks alone, which are not a program to lay out; leave out --dat-only")
 
-// p1Failure reports the error a P1 compile ended with. A compile an #error
-// ended has said why in the preprocessor's messages. A compile under
+// p1Failure reports the error a P1 compile ended with. A compile the
+// preprocessor ended has said why in its messages. A compile under
 // --max-errors that found its errors reports each, in the order found, then
 // the error it ended at, if it was not one to record, or else, when it
 // stopped at its limit, a line saying there are more.
@@ -286,6 +287,7 @@ func (s *session) p1Failure(err error) {
 		return
 	}
 	var pe *program.Error
+	var marker *dce.MarkerError
 	switch {
 	case errors.Is(err, program.ErrStopped):
 	case errors.Is(err, source.ErrTooManyFiles):
@@ -294,6 +296,8 @@ func (s *session) p1Failure(err error) {
 		s.report.error(err.Error())
 	case errors.As(err, &pe):
 		s.report.diagnostic(p1Diagnostic(pe))
+	case errors.As(err, &marker):
+		s.report.diagnostic(markerDiagnostic(marker))
 	default:
 		s.report.error(err.Error())
 	}

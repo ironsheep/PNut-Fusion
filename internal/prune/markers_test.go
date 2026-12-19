@@ -92,9 +92,9 @@ func keepAt(file string, line int, kind dce.KeepKind, msg string, next int) keep
 }
 
 const (
-	noBegin = "keep end marker has no keep begin marker"
-	noEnd   = "keep begin marker has no keep end marker"
-	nothing = "keep marker has nothing to keep"
+	noBegin = "Spin2_Keep_End has no Spin2_Keep_Begin; add one above what it keeps, or remove it"
+	noEnd   = "Spin2_Keep_Begin has no Spin2_Keep_End; add one below what it keeps"
+	nothing = "Spin2_Keep has nothing to keep; put it at the end of a PUB or PRI line, or above the variable, object or data it keeps"
 )
 
 // pairing is two pairing errors, in two files of K, in the order of the walk.

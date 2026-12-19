@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -474,11 +475,12 @@ func TestRecursiveIncludeIsRefused(t *testing.T) {
 		files memFS
 		path  string
 		want  string
+		at    string
 	}{
-		{"itself", memFS{"top.spin": "\n#include \"top.spin\"\n"}, "", "top.spin"},
-		{"itself, by its path", memFS{"top.spin": "\n#include \"top.spin\"\n"}, "./top.spin", "top.spin"},
-		{"through another", memFS{"top.spin": "\n#include \"a.spin\"\n", "a.spin": "\n#include \"b.spin\"\n", "b.spin": "\n#include \"a.spin\"\n"}, "", "a.spin"},
-		{"after a define it makes each time", memFS{"top.spin": "\n#define X\n#include \"top.spin\"\n"}, "", "top.spin"},
+		{"itself", memFS{"top.spin": "\n#include \"top.spin\"\n"}, "", "top.spin", "top.spin:2"},
+		{"itself, by its path", memFS{"top.spin": "\n#include \"top.spin\"\n"}, "./top.spin", "top.spin", "top.spin:2"},
+		{"through another", memFS{"top.spin": "\n#include \"a.spin\"\n", "a.spin": "\n#include \"b.spin\"\n", "b.spin": "\n\n#include \"a.spin\"\n"}, "", "a.spin", "b.spin:3"},
+		{"after a define it makes each time", memFS{"top.spin": "\n#define X\n#include \"top.spin\"\n"}, "", "top.spin", "top.spin:3"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			log := &source.OpenLog{Max: 2048}
@@ -488,8 +490,12 @@ func TestRecursiveIncludeIsRefused(t *testing.T) {
 			if !errors.As(err, &rec) || rec.Name != tc.want {
 				t.Fatalf("err %v, want a recursive include of %s", err, tc.want)
 			}
-			if got, want := err.Error(), "Recursive include of "+tc.want; got != want {
+			if got, want := err.Error(), "File ["+tc.want+"] includes itself; remove this #include, or guard the file with #ifndef"; got != want {
 				t.Errorf("text %q, want %q", got, want)
+			}
+			var inc *preproc.IncludeError
+			if !errors.As(err, &inc) || inc.File+":"+strconv.Itoa(inc.Line) != tc.at {
+				t.Errorf("err %+v, want it at %s", inc, tc.at)
 			}
 			if n := len(log.Opened()); n > 2 {
 				t.Errorf("%d opens: %q", n, log.Opened())
@@ -676,7 +682,7 @@ func TestAlternateEmptyDefineOfCorpusCase(t *testing.T) {
 	}
 }
 
-func TestErrorDirectiveStops(t *testing.T) {
+func TestWhatAnErrorStops(t *testing.T) {
 	live := "\nA\n#error stop\nB\n"
 	skipped := "\nA\n#ifdef Q\n#error never\n#endif\nB\n"
 	tests := []struct {
@@ -691,6 +697,13 @@ func TestErrorDirectiveStops(t *testing.T) {
 		{"OpenSpin -a, skipped", preproc.OpenSpin(true), skipped, true, false},
 		{"unified, live", preproc.Unified(), live, true, false},
 		{"unified, skipped", preproc.Unified(), skipped, false, true},
+		// Any other error is a message to OpenSpin and fails a unified compile,
+		// which reads on for the errors after it.
+		{"OpenSpin, an error", preproc.OpenSpin(false), "\n#endif\nB\n", false, true},
+		{"OpenSpin -a, an error", preproc.OpenSpin(true), "\n#endif\nB\n", false, true},
+		{"unified, an error", preproc.Unified(), "\n#endif\nB\n", true, true},
+		{"unified, an error in a skipped branch", preproc.Unified(), "\n#ifdef Q\n#include none\n#endif\nB\n", false, true},
+		{"unified, a warning", preproc.Unified(), "\n#warning careful\nB\n", false, true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

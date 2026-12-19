@@ -12,11 +12,11 @@ import (
 )
 
 const (
-	nothingMsg   = "keep marker has nothing to keep"
-	noBeginMsg   = "keep end marker has no keep begin marker"
-	noEndMsg     = "keep begin marker has no keep end marker"
-	nestedMsg    = "keep begin marker inside a keep begin and end pair"
-	noBetweenMsg = "keep begin and end markers have nothing to keep between them"
+	nothingMsg   = "Spin2_Keep has nothing to keep; put it at the end of a PUB or PRI line, or above the variable, object or data it keeps"
+	noBeginMsg   = "Spin2_Keep_End has no Spin2_Keep_Begin; add one above what it keeps, or remove it"
+	noEndMsg     = "Spin2_Keep_Begin has no Spin2_Keep_End; add one below what it keeps"
+	nestedMsg    = "Spin2_Keep_Begin is not allowed inside another keep pair; put a Spin2_Keep_End before it"
+	noBetweenMsg = "Spin2_Keep_Begin and Spin2_Keep_End have nothing to keep between them; put the variables or data to keep there"
 )
 
 // markerAt is a marker error, as the walk reports it, with the object it is of.

@@ -1,1 +1,1 @@
-top.spin : error : Recursive include of top.spin
+top.spin : error : File [top.spin] includes itself; remove this #include, or guard the file with #ifndef

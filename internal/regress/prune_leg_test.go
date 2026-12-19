@@ -43,8 +43,15 @@ var legAPinned = map[string]string{}
 // reason: they make no image to remove from. A program that is refused and is not
 // in it fails the leg.
 var legARefused = map[string]string{
-	"P1/EXCEPT/dir_errors/top.spin quiet": "the unified command line refuses the program's preprocessor directives, which only OpenSpin's command line lets through",
+	"P1/EXCEPT/dir_errors/top.spin quiet":         refusedDirectives,
+	"P1/EXCEPT/include_badquote/top.spin quiet":   refusedDirectives,
+	"P1/EXCEPT/unterminated_cross/top.spin quiet": refusedDirectives,
+	"P1/PREPROC/include_basic/top.spin quiet":     refusedDirectives,
+	"P1/PREPROC/stray_endif/top.spin quiet":       refusedDirectives,
+	"P1/PREPROC/unterm_ctl/top.spin quiet":        refusedDirectives,
 }
+
+const refusedDirectives = "the unified command line refuses the program's preprocessor errors, which only OpenSpin's command line lets through"
 
 // legALarger names the programs whose -u image is larger than the default one,
 // each with the reason. It is empty: removal keeps the variable whose removal

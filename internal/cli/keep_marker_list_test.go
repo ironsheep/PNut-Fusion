@@ -72,7 +72,7 @@ func markerChain(t *testing.T, files testkit.Files, top string, args ...string) 
 }
 
 // isMarkerError reports whether the stderr of a run is a keep marker's error.
-func isMarkerError(stderr string) bool { return strings.Contains(stderr, " keep ") }
+func isMarkerError(stderr string) bool { return strings.Contains(stderr, ":error:Spin2_Keep") }
 
 func notMarkerError(stderr string) bool { return !isMarkerError(stderr) }
 
@@ -217,7 +217,7 @@ func TestKeepMarkerListWhereRemovalWouldNotApply(t *testing.T) {
 					return
 				}
 				zero := chip.program(testkit.Files{"top": strings.ReplaceAll(tc.text, "$", "0")})
-				if got := markerList(t, zero, top, tc.limit); !strings.Contains(got, "keep end marker has no keep begin marker") {
+				if got := markerList(t, zero, top, tc.limit); !strings.Contains(got, "Spin2_Keep_End has no Spin2_Keep_Begin") {
 					t.Errorf("with 0 for the $, no marker error:\n%s", got)
 				}
 			})

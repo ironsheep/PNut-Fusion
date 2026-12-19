@@ -295,13 +295,12 @@ func (t *target) load(name string, kind source.Kind) (*loaded, error) {
 		}
 		res, err := preproc.Run(name, data, in, env)
 		t.messages = append(t.messages, res.Messages...)
-		var ambiguous *source.AmbiguousError
-		var recursive *preproc.RecursiveIncludeError
+		var include *preproc.IncludeError
 		switch {
-		case errors.As(err, &ambiguous), errors.As(err, &recursive):
+		case errors.As(err, &include):
 			// The files the preprocessor reads are not known past this error, so
 			// it ends the compile where it stands.
-			return nil, t.errs.Stop(&Error{File: name, Msg: err.Error()})
+			return nil, t.errs.Stop(&Error{File: include.File, Line: include.Line, Msg: include.Error()})
 		case err != nil:
 			return nil, err
 		case res.Stop:

@@ -1,2 +1,2 @@
 exit 1
-top.spin2:7:error:keep marker has nothing to keep
+top.spin2:7:error:Spin2_Keep has nothing to keep; put it at the end of a PUB or PRI line, or above the variable, object or data it keeps

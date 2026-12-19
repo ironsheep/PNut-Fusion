@@ -37,10 +37,11 @@ const (
 	// OpenSpin ends with "Too many files!" (exit 254), or with exit 0 and no
 	// image, is in it with no message: only exit 1 is compared.
 	unifiedError unifiedClass = "error"
-	// unifiedErrorDirective is a run whose source holds an active #error,
-	// where OpenSpin wrote an image: the unified compile stops at it, exit 1,
-	// with the directive's text on stderr.
-	unifiedErrorDirective unifiedClass = "#error"
+	// unifiedPreprocessor is a run whose preprocessor reports an error, an
+	// active #error among them, where OpenSpin goes on to its image: the unified
+	// compile ends after the object that has it, exit 1 and no image, with the
+	// preprocessor's errors and no other on stderr.
+	unifiedPreprocessor unifiedClass = "preprocessor error"
 	// unifiedTree is a -t run whose plain sibling has an image: --tree exits
 	// 0 and writes the sibling's image. A -t run whose sibling fails is in
 	// unifiedError, with the sibling's error.
@@ -52,7 +53,7 @@ const (
 )
 
 // unifiedClasses is every compared class, in the order the leg reports them.
-var unifiedClasses = []unifiedClass{unifiedImage, unifiedError, unifiedErrorDirective, unifiedTree, unifiedTreeAlone, unifiedUsage}
+var unifiedClasses = []unifiedClass{unifiedImage, unifiedError, unifiedPreprocessor, unifiedTree, unifiedTreeAlone, unifiedUsage}
 
 // The reasons a run is skipped by the unified leg.
 const (
@@ -83,8 +84,8 @@ type unifiedPlan struct {
 	// 0 when it gives none, and its message.
 	errLine int
 	errMsg  string
-	// directive is the text of the active #error, for unifiedErrorDirective.
-	directive string
+	// preErrors are the lines of stderr, for unifiedPreprocessor.
+	preErrors []string
 	// sibling is the plain run whose image a unifiedTree run must write.
 	sibling p1corpus.Run
 }
@@ -98,9 +99,26 @@ var openSpinError = regexp.MustCompile(`(?m)^(?:.*?\((\d+):\d+\)|.*?) : error : 
 // for an image it cannot write to its output file.
 const unwritableOutput = "Unable to write output file "
 
-// activeDirective matches OpenSpin's report of an #error directive it acted
-// on, on stderr; an #error in a branch that is not taken is not reported.
-var activeDirective = regexp.MustCompile(`(?m)^.*: error: #error: (.*)$`)
+// preprocessorErrors returns the errors in the stderr of an OpenSpin run that a
+// unified compile reports before it ends: those up to an #error, which ends
+// the reading of the file. An #error in a branch that is not taken is not
+// reported. A run with errors in two objects has no case: the unified compile
+// ends after the first object.
+func preprocessorErrors(stderr []byte) []string {
+	var lines []string
+	for line := range strings.Lines(string(stderr)) {
+		line = strings.TrimRight(line, "\r\n")
+		m := preprocessorError.FindStringSubmatch(line)
+		if m == nil {
+			continue
+		}
+		lines = append(lines, line)
+		if strings.HasPrefix(m[3], "#error:") {
+			break
+		}
+	}
+	return lines
+}
 
 // unifiedPlan returns how the unified leg treats the leg's run, from the run
 // and its goldens.
@@ -144,14 +162,14 @@ func (l p1Leg) unifiedPlan() unifiedPlan {
 		switch plan := leg.unifiedPlan(); plan.class {
 		case unifiedImage:
 			return unifiedPlan{class: unifiedTree, sibling: sibling}
-		case unifiedError:
+		case unifiedError, unifiedPreprocessor:
 			return plan
 		}
 		return unifiedPlan{class: unifiedTreeAlone}
 	}
 	if stderr, ok := l.goldText(names.Stderr); ok {
-		if m := activeDirective.FindSubmatch(stderr); m != nil {
-			return unifiedPlan{class: unifiedErrorDirective, directive: strings.TrimSpace(string(m[1]))}
+		if errs := preprocessorErrors(stderr); len(errs) > 0 {
+			return unifiedPlan{class: unifiedPreprocessor, preErrors: errs}
 		}
 	}
 	_, hasImage := l.goldText(names.Image)

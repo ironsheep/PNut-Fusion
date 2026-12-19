@@ -1,2 +1,2 @@
 exit 1
-pnuts: ERROR- top.spin:4: keep begin marker inside a keep begin and end pair
+top.spin:4:error:Spin2_Keep_Begin is not allowed inside another keep pair; put a Spin2_Keep_End before it

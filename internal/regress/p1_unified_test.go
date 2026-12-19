@@ -140,11 +140,21 @@ func (j *p1Judgement) compareUnified(args []string, plan unifiedPlan) {
 		if !strings.Contains(string(r.Stderr), want) {
 			j.fail(j.names.Errout, "the unified stderr must hold %q\n%s", want, j.diagnostics())
 		}
-	case unifiedErrorDirective:
+	case unifiedPreprocessor:
 		exit(1)
 		j.requireNoListing(args)
-		if !strings.Contains(string(r.Stderr), plan.directive) {
-			j.fail(j.names.Stderr, "the unified stderr must hold the #error text %q\n%s", plan.directive, j.diagnostics())
+		var got []string
+		for line := range strings.Lines(string(r.Stderr)) {
+			if strings.Contains(line, "error:") {
+				got = append(got, strings.TrimRight(line, "\r\n"))
+			}
+		}
+		if !slices.Equal(got, plan.preErrors) {
+			j.fail(j.names.Stderr, "the unified stderr must hold the errors %q and no other\n%s", plan.preErrors, j.diagnostics())
+		}
+		top, datOnly, output, _ := unifiedReading(args)
+		if image, _ := p1run.UnifiedOutputs(top, datOnly, output); fileExists(filepath.Join(j.work, filepath.FromSlash(image))) {
+			j.fail(j.names.Image, "a failing unified compile must write no image, but %s exists", image)
 		}
 	case unifiedTree:
 		exit(0)
@@ -350,9 +360,9 @@ case whole
 
 func unifiedFixtureFiles() map[string]string {
 	return map[string]string{
-		"dir_error/top.spin":                "#error stop here\nPUB main\n",
+		"dir_error/top.spin":                "#endif\n#error stop here\n#endif\nPUB main\n",
 		"dir_error/top.binary.GOLD":         fixtureImage,
-		"dir_error/top.stderr.GOLD":         "top.spin:1: error: #error:  stop here\n",
+		"dir_error/top.stderr.GOLD":         "top.spin:1: error: #endif without matching #if\ntop.spin:2: error: #error:  stop here\ntop.spin:3: error: #endif without matching #if\n",
 		"eeprom/top.spin":                   "PUB main\n",
 		"eeprom/top.e.M=65536.binary.GOLD":  fixtureImage,
 		"fails/top.spin":                    "PUB main\n  x := foo(1 2\n",
@@ -383,7 +393,7 @@ func TestP1UnifiedLegJudges(t *testing.T) {
 	const eepromSize = 65536
 	right := map[string]cannedAnswer{
 		"dir_error: top.spin -q": {result: Result{ExitCode: 1,
-			Stderr: []byte("top.spin:1:error:#error: stop here\r\n")}},
+			Stderr: []byte("top.spin:1: error: #endif without matching #if\r\ntop.spin:2: error: #error:  stop here\r\n")}},
 		"eeprom: top.spin -q -F -M 65536": {files: map[string]string{
 			"top.binary": fixtureImage, "top.eeprom": fixtureEeprom(eepromSize)}},
 		"eeprom: top.spin -q -F -M 65536 -m --tree": fixtureMapRun,
@@ -411,7 +421,7 @@ func TestP1UnifiedLegJudges(t *testing.T) {
 		"no_image: top.spin -q -o nodir/x.binary": {},
 	}
 	want := map[string]unifiedClass{
-		"dir_error": unifiedErrorDirective, "eeprom": unifiedImage, "fails": unifiedError,
+		"dir_error": unifiedPreprocessor, "eeprom": unifiedImage, "fails": unifiedError,
 		"image": unifiedImage, "no_image": unifiedError, "too_many": unifiedError, "usage": unifiedUsage,
 	}
 	area := writeArea(t, unifiedFixture, unifiedFixtureFiles())

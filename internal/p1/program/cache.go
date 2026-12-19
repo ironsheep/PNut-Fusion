@@ -158,7 +158,7 @@ type cacheMark struct {
 // replays differ with it.
 func rulesOf(cfg *Config) string {
 	o := cfg.Preprocess
-	return fmt.Sprintf("alternate=%t error-stop=%d reload=%t", o.Alternate, o.ErrorStop, cfg.ReloadParents)
+	return fmt.Sprintf("alternate=%t strict=%t reload=%t", o.Alternate, o.Strict, cfg.ReloadParents)
 }
 
 // keyInputs are what decides what the object src compiles to, apart from the

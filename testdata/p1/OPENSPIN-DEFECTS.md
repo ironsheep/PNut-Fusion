@@ -1355,8 +1355,8 @@ also `no-golden=39`. A case without an area is in `PREPROC`. Recorded in `PREPRO
   image keeps its golden.
 - D14: `EXCEPT/dir_errors` `top.stderr.EXPECT`, lines 3 and 4 `#elseifdef without matching #if` and `#elseifndef
   without matching #if` (class G); the image keeps its golden.
-- D15: `EXCEPT/self_include` `top.errout.EXPECT`, `top.spin : error : Recursive include of top.spin`, and
-  `top.exit.EXPECT`, `1` (class H).
+- D15: `EXCEPT/self_include` `top.errout.EXPECT`, `top.spin : error : File [top.spin] includes itself; remove this
+  #include, or guard the file with #ifndef`, and `top.exit.EXPECT`, `1` (class H).
 
 **Decided where the table's corrected behaviour left a choice.** D11: a conditional belongs to the reading of the file
 it began in, and is reported once, when that reading ends, innermost first; a file included twice is two readings, so
@@ -1368,8 +1368,13 @@ the text is placed at the end of the object's own file.
 
 **New and changed message texts.** `Unable to open file <name>` (OpenSpin's own, `preprocess.cpp:328`, which it never
 reaches), on stderr in the preprocessor's form, `<file>:<line>: error: Unable to open file <name>`. `#elseifdef without
-matching #if` and `#elseifndef without matching #if`, where OpenSpin says `#else`. `Recursive include of <name>`, new,
-in the form `<file> : error : Recursive include of <name>` on stdout, as OpenSpin reports an error about a whole file.
+matching #if` and `#elseifndef without matching #if`, where OpenSpin says `#else`. `File [<name>] includes itself;
+remove this #include, or guard the file with #ifndef`, new, on stdout after `<file> : error : `, as OpenSpin reports an
+error about a whole file. The `pnuts` command line names the line of the `#include` too.
+
+**On the `pnuts` command line** an error the preprocessor reports, D12's among them, fails the compile: the errors of
+the file are told, no image is written, and the exit code is 1, as for a P2 program. The expected files of this entry
+are those of `--openspin`, which goes on to the image as OpenSpin does.
 
 **PNut-Fusion's behaviour, as built (D2-D9, D11-D15).** `internal/p1/preproc`:
 - D2, D3: `expand` keeps a string as one word, and a `'` outside a comment ends the line's brace counting, so neither

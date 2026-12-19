@@ -82,14 +82,16 @@ func builtProject(t *testing.T, files map[string]string, chip cmdline.Target, to
 
 // An archive is made only when its files rebuild the image: one whose files
 // make a build that fails, or another image, is refused with the reason, and
-// no zip is written. The archives here are made short of the file the program
-// includes, which is what a misplaced file does to a rebuild.
+// no zip is written. A rebuild fails here for an archive made short of the file
+// the program includes, as a misplaced file makes it, and differs for a source
+// that was changed after the build.
 func TestArchiveIsRefusedWhenItsRebuildFailsOrDiffers(t *testing.T) {
 	for _, c := range []struct {
 		name    string
 		files   map[string]string
 		chip    cmdline.Target
 		source  string
+		changed string // the source after the build; "" when it stays
 		image   string
 		message string
 	}{
@@ -99,24 +101,33 @@ func TestArchiveIsRefusedWhenItsRebuildFailsOrDiffers(t *testing.T) {
 				"top.spin2":  "#include \"defs\"\nCON\n  _clkfreq = 10_000_000\nPUB main() : r\n  r := WIDTH\n",
 				"defs.spin2": "CON\n  WIDTH = 8\n",
 			},
-			cmdline.P2, "top.spin2", "top.bin",
+			cmdline.P2, "top.spin2", "", "top.bin",
 			"--archive refused, no archive written: a build from the files archived fails: ",
 		},
 		{
-			// OpenSpin reads an include it cannot find as empty, so the rebuild
-			// succeeds and makes a smaller program.
-			"P1 rebuild differs",
+			"P1 rebuild fails",
 			map[string]string{
 				"top.spin":  "' x\n#include \"defs.spin\"\nPUB main\n  return\n",
 				"defs.spin": "PUB extra\n  return\n",
 			},
-			cmdline.P1, "top.spin", "top.binary",
+			cmdline.P1, "top.spin", "", "top.binary",
+			"--archive refused, no archive written: a build from the files archived fails: ",
+		},
+		{
+			"P1 rebuild differs",
+			map[string]string{"top.spin": "PUB main\n  return\n"},
+			cmdline.P1, "top.spin", "PUB main\n  return 5\n", "top.binary",
 			"--archive refused, no archive written: a build from the files archived builds a different image (top.binary)",
 		},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			dir, s, built, errs := builtProject(t, c.files, c.chip, c.source, c.image)
 			top := []archive.File{{Path: filepath.Join(dir, c.source), Name: c.source}}
+			if c.changed != "" {
+				if err := os.WriteFile(top[0].Path, []byte(c.changed), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
 			if code := s.writeArchive(&archive.Node{File: c.source}, top, built); code != 1 {
 				t.Fatalf("exit %d, want 1\n%s", code, errs)
 			}

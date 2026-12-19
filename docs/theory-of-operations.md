@@ -272,6 +272,8 @@ It also reads the header comments for `{Spin2_v##}`. That number decides which b
 
 The P1 preprocessor is a different language, OpenSpin's. Names are case sensitive, and the result is one merged text in which each removed line has become an empty one. A separate table says which file and line each line of the merged text came from.
 
+On both chips an error in this step, such as an `#include` whose file is missing, ends the compile. Every such error in the file is reported first. Nothing after it is, because a program with text missing would give errors that are not yours.
+
 Here symbols do travel. A child is preprocessed with the symbols of the files read before it: its parents and the children declared ahead of it. When a parent has all its children, the symbols they made are dropped.
 
 ### Tokens

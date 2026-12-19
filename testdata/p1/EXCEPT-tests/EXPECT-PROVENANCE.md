@@ -200,7 +200,7 @@ further along the line than on line 1.
   `#include`, before the file is opened again, and reported in OpenSpin's form of an error about a whole file, then
   exit 1:
 
-      top.spin : error : Recursive include of top.spin
+      top.spin : error : File [top.spin] includes itself; remove this #include, or guard the file with #ifndef
 
 ### The filename characters of entry 53
 

@@ -146,15 +146,15 @@ func TestKeepMarkerErrors(t *testing.T) {
 		line       int
 		msg        string
 	}{
-		{"begin without end", main + "{Spin2_Keep_Begin}\nPUB gone() : r\n  r := 2\n", 4, "keep begin marker has no keep end marker"},
-		{"end without begin", main + "VAR\n  long a\n  {Spin2_Keep_End}\n", 6, "keep end marker has no keep begin marker"},
+		{"begin without end", main + "{Spin2_Keep_Begin}\nPUB gone() : r\n  r := 2\n", 4, "Spin2_Keep_Begin has no Spin2_Keep_End; "},
+		{"end without begin", main + "VAR\n  long a\n  {Spin2_Keep_End}\n", 6, "Spin2_Keep_End has no Spin2_Keep_Begin; "},
 		{"begin in a pair", "VAR\n{Spin2_Keep_Begin}\n  long a\n{Spin2_Keep_Begin}\n  long b\n{Spin2_Keep_End}\n" + main, 4,
-			"keep begin marker inside a keep begin and end pair"},
+			"Spin2_Keep_Begin is not allowed inside another keep pair; "},
 		{"nothing between", "VAR\n  long a\n{Spin2_Keep_Begin}\n{Spin2_Keep_End}\n" + main, 3,
-			"keep begin and end markers have nothing to keep between them"},
-		{"nothing to keep, above a PUB line", main + "{Spin2_Keep}\nPUB gone() : r\n  r := 2\n", 4, "keep marker has nothing to keep"},
-		{"nothing to keep, at the end", main + "{Spin2_Keep}\n", 4, "keep marker has nothing to keep"},
-		{"'' form", main + "'' Spin2_Keep\nPUB gone() : r\n  r := 2\n", 4, "keep marker has nothing to keep"},
+			"Spin2_Keep_Begin and Spin2_Keep_End have nothing to keep between them; "},
+		{"nothing to keep, above a PUB line", main + "{Spin2_Keep}\nPUB gone() : r\n  r := 2\n", 4, "Spin2_Keep has nothing to keep; "},
+		{"nothing to keep, at the end", main + "{Spin2_Keep}\n", 4, "Spin2_Keep has nothing to keep; "},
+		{"'' form", main + "'' Spin2_Keep\nPUB gone() : r\n  r := 2\n", 4, "Spin2_Keep has nothing to keep; "},
 	}
 	for _, chip := range keepChips {
 		for _, tc := range cases {
@@ -162,8 +162,8 @@ func TestKeepMarkerErrors(t *testing.T) {
 				dir := testkit.Dir(t, chip.files(testkit.Files{"top": tc.text, "plain": unmarked(tc.text)}))
 				top := "top" + chip.ext
 				r := testkit.Run(dir, "-u", "-q", top)
-				if r.Code != 1 || !strings.Contains(r.Stderr, top+":"+strconv.Itoa(tc.line)) || !strings.Contains(r.Stderr, tc.msg) {
-					t.Errorf("-u: exit %d, want 1 and %q at line %d\n%s", r.Code, tc.msg, tc.line, output(r))
+				if want := top + ":" + strconv.Itoa(tc.line) + ":error:" + tc.msg; r.Code != 1 || !strings.HasPrefix(r.Stderr, want) {
+					t.Errorf("-u: exit %d, want 1 and %q\n%s", r.Code, want, output(r))
 				}
 				if _, err := os.Stat(filepath.Join(dir, chip.binary)); err == nil {
 					t.Errorf("-u wrote %s for a misplaced marker", chip.binary)

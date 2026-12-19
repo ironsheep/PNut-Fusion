@@ -16,8 +16,8 @@
 // lines, which are active and which symbols its conditionals tested.
 //
 // A preprocess takes a State, the defines in force, and returns the next. It
-// returns its messages instead of printing them. They never fail a compile,
-// except that an #error may, as Options says.
+// returns its messages instead of printing them. Whether an error among them
+// fails the compile is for Options to say.
 package preproc
 
 import (
@@ -37,7 +37,8 @@ import (
 type Level uint8
 
 const (
-	// LevelError is an error message; it does not fail the compile by itself.
+	// LevelError is an error message; it fails the compile under
+	// Options.Strict.
 	LevelError Level = iota
 	// LevelWarning is a warning.
 	LevelWarning
@@ -71,41 +72,26 @@ func (m Message) String() string {
 	return fmt.Sprintf("%s:%d: %s: %s", m.File, m.Line, m.Level, m.Text)
 }
 
-// ErrorStop is when an #error directive ends the compile.
-type ErrorStop uint8
-
-const (
-	// ErrorMessageOnly reports the message and goes on, as OpenSpin does
-	// without its alternate rules.
-	ErrorMessageOnly ErrorStop = iota
-	// ErrorStopAny ends the compile at every #error line, whether its branch is
-	// live or skipped, as OpenSpin does with its alternate rules.
-	ErrorStopAny
-	// ErrorStopLive ends the compile at an #error line in a live branch.
-	ErrorStopLive
-)
-
-// Options are the rules a preprocess follows.
+// Options are the rules a preprocess follows. Without either, an error is a
+// message only, an #error among them, and the compile goes on.
 type Options struct {
 	// Alternate is OpenSpin's alternate rules: a name defined as nothing is not
-	// substituted.
+	// substituted, and every #error line ends the compile where it stands,
+	// whether its branch is live or skipped.
 	Alternate bool
-	// ErrorStop is when an #error ends the compile.
-	ErrorStop ErrorStop
+	// Strict makes an error fail the compile. The rest of the text is still
+	// read, so that every error in it is reported, but an #error in a live
+	// branch ends the reading where it stands.
+	Strict bool
 }
 
 // OpenSpin returns the options of an OpenSpin compile, with or without its -a
 // switch, which exists only there.
-func OpenSpin(alternate bool) Options {
-	if alternate {
-		return Options{Alternate: true, ErrorStop: ErrorStopAny}
-	}
-	return Options{}
-}
+func OpenSpin(alternate bool) Options { return Options{Alternate: alternate} }
 
-// Unified returns the options of a compile under the unified switches, where an
-// #error in a live branch always fails the compile.
-func Unified() Options { return Options{ErrorStop: ErrorStopLive} }
+// Unified returns the options of a compile under the unified switches, where
+// an error the preprocessor reports fails the compile, as it does on P2.
+func Unified() Options { return Options{Strict: true} }
 
 // FS is the files a preprocess reads: the search of an #include and the bytes
 // of the file it finds. source.Tree is one.
@@ -146,8 +132,8 @@ type Result struct {
 	Messages []Message
 	// State is the state the next preprocess starts from.
 	State State
-	// Stop says an #error ended the compile where it stood: Text is what was
-	// merged before it.
+	// Stop says the compile ends here, for an error among Messages. When that
+	// is an #error, Text is what was merged before it.
 	Stop bool
 	// Files are the files the merged text was read from: the file
 	// preprocessed first, then the file of each #include, in the order the
@@ -198,7 +184,21 @@ type RecursiveIncludeError struct {
 	Name string
 }
 
-func (e *RecursiveIncludeError) Error() string { return "Recursive include of " + e.Name }
+func (e *RecursiveIncludeError) Error() string {
+	return "File [" + e.Name + "] includes itself; remove this #include, or guard the file with #ifndef"
+}
+
+// IncludeError is an #include that ends the preprocess, at the file and line
+// it is on: a *source.AmbiguousError or a *RecursiveIncludeError.
+type IncludeError struct {
+	File string
+	Line int
+	Err  error
+}
+
+func (e *IncludeError) Error() string { return e.Err.Error() }
+
+func (e *IncludeError) Unwrap() error { return e.Err }
 
 // Origin is the line of a file that a line of the merged text came from.
 type Origin struct {
@@ -252,7 +252,9 @@ type run struct {
 	files []*fileFrame
 	out   []byte
 	msgs  []Message
-	stop  bool
+	// stop ends the reading at the line it is set on, and failed fails the
+	// compile once the reading has ended.
+	stop, failed bool
 	// read are the files read, in the order they were opened, and chunks
 	// what each line read put in out, in order.
 	read   []readFile
@@ -294,8 +296,9 @@ type chunk struct {
 // Run preprocesses the file name, whose bytes are src, starting from st.
 // The error, which is nil unless the run could not finish, is
 // source.ErrTooManyFiles when an #include opens a file past the limit of
-// env.Opens, a *source.AmbiguousError when the name of an #include is two
-// files that differ from it only in letter case, or a *RecursiveIncludeError.
+// env.Opens, or an *IncludeError: a *source.AmbiguousError when the name of
+// an #include is two files that differ from it only in letter case, or a
+// *RecursiveIncludeError.
 // The Result is what had been done up to there.
 func Run(name string, src []byte, st State, env Env) (Result, error) {
 	env.Roots.Order = source.OpenSpin
@@ -323,7 +326,7 @@ func Run(name string, src []byte, st State, env Env) (Result, error) {
 		Text:     string(r.out),
 		Messages: r.msgs,
 		State:    State{Defs: r.defs},
-		Stop:     r.stop,
+		Stop:     r.stop || r.failed,
 		Files:    r.filesRead(),
 		Lines:    r.origins(),
 	}, err
@@ -471,6 +474,9 @@ func (r *run) rereads(path string) bool {
 func (r *run) report(level Level, text string) {
 	f := r.current()
 	r.msgs = append(r.msgs, Message{File: f.name, Line: f.lineno, Level: level, Text: text})
+	if level == LevelError && r.env.Options.Strict {
+		r.failed = true
+	}
 }
 
 func (r *run) active() bool {
@@ -544,7 +550,7 @@ func (r *run) directive(line string, at int) (text string, active bool, err erro
 	case "error":
 		live := r.active()
 		r.message(c, LevelError)
-		if stop := r.env.Options.ErrorStop; stop == ErrorStopAny || (stop == ErrorStopLive && live) {
+		if o := r.env.Options; o.Alternate || (o.Strict && live) {
 			r.stop = true
 		}
 	case "warning", "warn":
@@ -692,6 +698,7 @@ func (r *run) include(c *cursor) error {
 		return nil
 	}
 	found, err := source.LocateAs(source.Include, r.env.Roots, name, r.env.Files)
+	var ambiguous *source.AmbiguousError
 	switch {
 	case errors.Is(err, source.ErrNotFound):
 		if err := r.env.Opens.Record(name); err != nil {
@@ -699,10 +706,12 @@ func (r *run) include(c *cursor) error {
 		}
 		r.cannotOpen(name)
 		return nil
+	case errors.As(err, &ambiguous):
+		return r.includeError(err)
 	case err != nil:
 		return err
 	case r.rereads(found.Path):
-		return &RecursiveIncludeError{Name: name}
+		return r.includeError(&RecursiveIncludeError{Name: name})
 	}
 	if err := r.env.Opens.Record(found.Spec); err != nil {
 		return err
@@ -717,6 +726,12 @@ func (r *run) include(c *cursor) error {
 	}
 	r.push(name, found.Path, data)
 	return nil
+}
+
+// includeError is err at the line the current file has read to.
+func (r *run) includeError(err error) error {
+	f := r.current()
+	return &IncludeError{File: f.name, Line: f.lineno, Err: err}
 }
 
 // cannotOpen reports that the file an #include names, name, could not be

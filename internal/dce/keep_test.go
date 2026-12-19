@@ -155,11 +155,11 @@ func TestKeepOrderedByColumn(t *testing.T) {
 // whether or not its object is live.
 func TestMarkerErrors(t *testing.T) {
 	const (
-		nothing   = "keep marker has nothing to keep"
-		noBegin   = "keep end marker has no keep begin marker"
-		noEnd     = "keep begin marker has no keep end marker"
-		nested    = "keep begin marker inside a keep begin and end pair"
-		noBetween = "keep begin and end markers have nothing to keep between them"
+		nothing   = nothingMsg
+		noBegin   = noBeginMsg
+		noEnd     = noEndMsg
+		nested    = nestedMsg
+		noBetween = noBetweenMsg
 	)
 	cases := []struct {
 		name  string

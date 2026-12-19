@@ -38,6 +38,9 @@ type archiveProgram struct {
 	// runs in it.
 	stage  []string
 	source string
+	// without is a line of the source that is made empty before the compile,
+	// for a case written to hold an error; "" leaves the source as it is.
+	without string
 	// flags are options the rebuild keeps, and include the -I folders, relative
 	// to dir, that it does without.
 	flags, include []string
@@ -114,7 +117,7 @@ var archivePrograms = map[string][]archiveProgram{
 		},
 		{
 			name: "include_basic", stage: []string{"p1/PREPROC-tests/include_basic"}, source: "top.spin", image: ".binary",
-			covers: "#include of a file, of an empty file and of one that is not there",
+			without: "#include \"missing.spin\"", covers: "#include of a file and of an empty file",
 		},
 	},
 }
@@ -179,6 +182,19 @@ func (p archiveProgram) stageFolders(t *testing.T) string {
 func (p archiveProgram) check(t *testing.T, runner Runner) {
 	t.Helper()
 	dir := p.stageFolders(t)
+	if p.without != "" {
+		source := filepath.Join(dir, p.source)
+		text, err := os.ReadFile(source)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if n := bytes.Count(text, []byte(p.without)); n != 1 {
+			t.Fatalf("%s holds %q %d times, want once", p.source, p.without, n)
+		}
+		if err := os.WriteFile(source, bytes.Replace(text, []byte(p.without), nil, 1), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
 	args := slices.Concat([]string{"-q", "--archive"}, p.flags)
 	if len(p.include) > 0 {
 		args = append(append(args, "-I"), p.include...)

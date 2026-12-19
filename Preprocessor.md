@@ -152,6 +152,14 @@ A `.spin` file is preprocessed by the P1 preprocessor, whose dialect is the one 
   ```
 
 - **`--no-preprocess`.** The source is compiled as written. On a `.spin` file it is OpenSpin's `-p`, and a `#` line is then a line of source. Under `--openspin` the option is OpenSpin's own `-p`, and `-a` is OpenSpin's alternate rules.
+- **Errors.** An `#include` whose file is missing or has no quotes, an `#else` or `#endif` with no `#if` before it, and an `#ifdef` that is never closed stop the compile, as on P2: the preprocessor reports every error it finds in the file, no file is written, and the exit code is 1. With an `#include "pins.spin"` on line 1 and no such file:
+
+  ```text
+  $ pnuts -q top.spin
+  top.spin:1: error: Unable to open file pins.spin
+  ```
+
+  Under `--openspin` these are messages only, as in OpenSpin: the compile goes on without the missing text, and writes a program if it can.
 - **`#error`.** On both chips an `#error` in a branch that is taken stops the compile, with exit code 1; one in a branch that is not taken does nothing. With this source in `top.spin` (and the same lines in `top.spin2`):
 
   ```text

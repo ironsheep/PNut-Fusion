@@ -27,9 +27,10 @@ func msgRuntimeLimit(longs uint32) string {
 	return "Object exceeds runtime memory limit by " + strconv.FormatUint(uint64(longs), 10) + " longs."
 }
 
-// ErrStopped is a compile an #error directive ended, as OpenSpin's alternate
-// rules end it, with no message but the directive's own.
-var ErrStopped = errors.New("an #error directive ended the compile")
+// ErrStopped is a compile the preprocessor ended at an error it reported, as
+// its Options say it does. The errors are among the Result's Messages, and
+// there is no message but those.
+var ErrStopped = errors.New("the preprocessor's errors ended the compile")
 
 // Error is an error of one object of the program, as OpenSpin prints it.
 type Error struct {
@@ -44,6 +45,9 @@ type Error struct {
 	// of the object as a whole.
 	Text *token.File
 	At   *token.Error
+	// Line is the line of File that an error with no Text is on, 0 when it is
+	// of the object as a whole. OpenSpin's form has no place for it.
+	Line int
 	// Bare is set for a message OpenSpin prints alone, with no file name,
 	// though File still names the object it is about.
 	Bare bool
@@ -91,7 +95,8 @@ type Detail struct {
 	// File and Line are the file the place is in and its line there, which
 	// for a line an #include brought into the object's text is the included
 	// file's own; Line and Column are each from 1. File is "" and both are 0
-	// for an error of the object as a whole.
+	// for an error of the object as a whole, and Column is 0 for one that
+	// blames a whole line.
 	File         string
 	Line, Column int
 	// EndOfFile is set for an error at the end of the text, which has no
@@ -105,7 +110,10 @@ type Detail struct {
 
 // Detail returns what the error tells of its place.
 func (e *Error) Detail() Detail {
-	if e.At == nil {
+	switch {
+	case e.At == nil && e.Line > 0:
+		return Detail{File: e.File, Line: e.Line}
+	case e.At == nil:
 		return Detail{}
 	}
 	d := Detail{File: e.File, Line: e.At.Pos.Line, Column: e.At.Pos.Col}

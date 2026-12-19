@@ -1,2 +1,2 @@
 exit 1
-top.spin2:7:error:keep begin marker has no keep end marker
+top.spin2:7:error:Spin2_Keep_Begin has no Spin2_Keep_End; add one below what it keeps

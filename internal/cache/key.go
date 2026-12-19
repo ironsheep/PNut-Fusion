@@ -84,7 +84,7 @@ type KeyInputs struct {
 	// case, and substitutes their text. InComment is how many brace comments
 	// were open where the text before the object ended, which the object's text
 	// is read inside. Rules names the preprocessor's rules (OpenSpin's
-	// alternate rules, and when #error ends a compile). MemorySize is the
+	// alternate rules, and whether an error fails a compile). MemorySize is the
 	// memory an object and its stack must fit, which decides whether a compile
 	// succeeds.
 	Defs       []Define

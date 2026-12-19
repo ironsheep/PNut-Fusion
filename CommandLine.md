@@ -427,7 +427,7 @@ The column moves into the first line, so there is no `Column:` line; the other i
 
 ### Several errors in one compile
 
-A compile reports its first error and stops, as `pnut-ts` and OpenSpin do. `--max-errors <n>` reports up to `n` errors, and `--max-errors 0` reports every one it finds. The default is 1, and with it, or with no option, the output is what it was before the option existed. The limit does not count preprocessor errors: a P2 file prints every one the preprocessor finds, as `pnut-ts` does. A value that is not a whole number, or is negative, is refused as the other numeric options are, and under `--openspin` the option is an unknown word, as OpenSpin has none. Both chips take it.
+A compile reports its first error and stops, as `pnut-ts` and OpenSpin do. `--max-errors <n>` reports up to `n` errors, and `--max-errors 0` reports every one it finds. The default is 1, and with it, or with no option, the output is what it was before the option existed. The limit does not count preprocessor errors: on both chips a file prints every one the preprocessor finds, such as each `#include` whose file is missing, and the compile ends there. A value that is not a whole number, or is negative, is refused as the other numeric options are, and under `--openspin` the option is an unknown word, as OpenSpin has none. Both chips take it.
 
 Each error is written in the form above, in the order the compiler meets them, and the exit code is 1, as for one error. A build with any error writes no file, however many it reports. This `top.spin` has three:
 

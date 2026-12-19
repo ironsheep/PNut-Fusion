@@ -4,14 +4,18 @@
 
 A regression case for every name and form of Spin and PASM on both chips, and readable names in the P1 listing.
 
-The programs the compiler writes are those of 0.4.1, for both chips, except under `--no-preprocess` on P2 (below), and it takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+The programs the compiler writes are those of 0.4.1, for both chips, except under `--no-preprocess` on P2, and it takes the same options. A P1 program with a preprocessor error, such as a missing `#include`, is now refused. Both are below. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 
 ### Improvements
 
 - **P1 listing** (`-l` and `--list-verbose`): a child object's method or constant is listed as `START,01`, and a DAT local label as `LOOP'0001`, as in a P2 listing. Unreadable bytes stood there before, and two local labels of one name could look the same. `--openspin -v` still prints OpenSpin's text. [Reports](Reports.md#the-listing) says what the numbers mean.
 
+- **Keep-marker errors** (`-u`) name the marker as you write it and say how to fix it: `Spin2_Keep_Begin has no Spin2_Keep_End; add one below what it keeps`. On P1 they now have the same `file:line:error:` form as on P2, so an editor can jump to the line. [DeadCodeRemoval](DeadCodeRemoval.md#keeping-what-no-compiler-can-see) shows them.
+
 ### Fixes
 
+- **A missing `#include` fails a P1 build**, as it does on P2: no file is written and the exit code is 1. Before, the error was printed, and a program without the missing text was written as if all was well. The same holds for an `#include` without quotes, an `#else`, `#elseifdef` or `#endif` with no `#if` before it, and an `#ifdef` that is never closed. If a P1 program of yours stops building, correct the line the error names; `--openspin` still goes on as OpenSpin does. [Preprocessor](Preprocessor.md#spin-p1-source)
+- A P1 file that includes itself is reported at the line of the `#include`, with how to avoid it. The error named line 1 of the object before.
 - `--no-preprocess` on P2 now compiles the objects of a program as written too. Before, only the source file was, and its objects were still preprocessed.
 - The memory map (`-m`) of a P2 program whose file name holds letters outside ASCII lines up its columns, as `pnut-ts` writes them.
 - `-v` on a P1 build prints the folders in the order P1 searches them: the folder you run in, the `-I` folders, then the source's own. It printed P2's order.

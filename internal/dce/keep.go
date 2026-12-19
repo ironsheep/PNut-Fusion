@@ -6,6 +6,15 @@ import (
 	"github.com/ironsheep/PNut-Fusion/internal/errlist"
 )
 
+// The texts of the errors of a marker the program places wrongly.
+const (
+	msgNothingToKeep = "Spin2_Keep has nothing to keep; put it at the end of a PUB or PRI line, or above the variable, object or data it keeps"
+	msgNothingInPair = "Spin2_Keep_Begin and Spin2_Keep_End have nothing to keep between them; put the variables or data to keep there"
+	msgBeginInPair   = "Spin2_Keep_Begin is not allowed inside another keep pair; put a Spin2_Keep_End before it"
+	msgNoBegin       = "Spin2_Keep_End has no Spin2_Keep_Begin; add one above what it keeps, or remove it"
+	msgNoEnd         = "Spin2_Keep_Begin has no Spin2_Keep_End; add one below what it keeps"
+)
+
 // CheckMarkerPairs reports to errs each keep marker of g that does not pair up
 // with the others of its object and file: an End with no Begin, a Begin with no
 // End, and a Begin inside a pair, each the first of its group, in the walk Mark
@@ -49,24 +58,24 @@ func walkKeeps(keeps []keepRecord, ix *index, errs *errlist.Collector) error {
 			}
 			nodes := ix.keepTargets(c)
 			if len(nodes) == 0 {
-				return errs.Stop(&MarkerError{At: c.At, Msg: "keep marker has nothing to keep"})
+				return errs.Stop(&MarkerError{At: c.At, Msg: msgNothingToKeep})
 			}
 			ix.addMarkers(c.key, c.At, nodes)
 		case KeepBegin:
 			if open != nil {
-				wrong = &MarkerError{At: c.At, Msg: "keep begin marker inside a keep begin and end pair"}
+				wrong = &MarkerError{At: c.At, Msg: msgBeginInPair}
 				break
 			}
 			open = &c
 		case KeepEnd:
 			if open == nil {
-				wrong = &MarkerError{At: c.At, Msg: "keep end marker has no keep begin marker"}
+				wrong = &MarkerError{At: c.At, Msg: msgNoBegin}
 				break
 			}
 			if ix != nil {
 				nodes := ix.rangeTargets(open.key, open.At.File, open.Next, c.Prev)
 				if len(nodes) == 0 {
-					return errs.Stop(&MarkerError{At: open.At, Msg: "keep begin and end markers have nothing to keep between them"})
+					return errs.Stop(&MarkerError{At: open.At, Msg: msgNothingInPair})
 				}
 				ix.addMarkers(open.key, open.At, nodes)
 			}
@@ -91,7 +100,7 @@ func sameGroup(a, b keepRecord) bool { return a.key == b.key && a.At.File == b.A
 
 // unclosed is the error of the Begin open, which has no End in its group.
 func unclosed(open keepRecord) *MarkerError {
-	return &MarkerError{At: open.At, Msg: "keep begin marker has no keep end marker"}
+	return &MarkerError{At: open.At, Msg: msgNoEnd}
 }
 
 func (ix *index) addMarkers(key Key, at Pos, nodes []Node) {
