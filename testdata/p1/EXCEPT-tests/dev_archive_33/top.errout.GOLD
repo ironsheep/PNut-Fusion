@@ -1,0 +1,4 @@
+top.spin(39:11) : error : Limit of 32 unique ARCHIVE files exceeded
+Line:
+  archive "f32"
+Offending Item: "f32"

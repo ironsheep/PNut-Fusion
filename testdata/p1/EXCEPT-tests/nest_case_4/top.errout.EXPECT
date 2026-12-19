@@ -1,0 +1,4 @@
+top.spin(11:15) : error : Blocknest stack overflow
+Line:
+              case x
+Offending Item: case

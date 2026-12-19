@@ -1,0 +1,4 @@
+top.spin(39:8) : error : Limit of 32 unique DAT files exceeded
+Line:
+  file "f32.bin"
+Offending Item: "f32.bin"

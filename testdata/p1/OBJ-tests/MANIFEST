@@ -397,6 +397,11 @@ case incomment_leak_control
 	file child1.spin
 	run top.spin quiet
 
+case lang_mixed_forms
+	file top.spin
+	file child.spin
+	run top.spin quiet
+
 case nest_limit
 	file top.spin
 	file c10.spin

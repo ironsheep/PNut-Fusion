@@ -659,7 +659,8 @@ limit.
 **Control** (`SPIN/case_256_ok`): rc 0, a 2,332-byte image. `case_limit` is 256 (`PropellerCompiler.h:54`); the text
 is `ErrorStrings.cpp:86`, which says 64, the number Parallax's compiler enforces. OpenSpin's block stack holds 4096
 slots (`PropellerCompiler.h:53`) against Parallax's 256.
-**Goldens.** Defect `case_257/top.errout.GOLD`; control `case_256_ok/top.binary.GOLD`.
+Four nested CASEs (`EXCEPT/nest_case_4`) compile: rc 0.
+**Goldens.** Defects `case_257/top.errout.GOLD` and `nest_case_4/top.binary.GOLD`; control `case_256_ok/top.binary.GOLD`.
 **Corrected behaviour (decided).** A `case` has at most 64 case lines besides OTHER, and the 65th is refused with
 "Limit of 64 cases exceeded", blaming its value. The open blocks of a method share 256 slots: a CASE takes 65, an IF 19,
 a REPEAT 3 and a LOOKUP 1. A block that would make the slots in use 256 is refused with "Blocknest stack overflow",
@@ -667,16 +668,18 @@ blaming the element that opens it, so four nested CASEs, or three CASEs, three I
 The limit of 8 open blocks (entry 18) is checked first.
 **Authority.** Parallax's compiler enforces both limits as stated; its message for the case limit says 64, as the text
 does. A program with 65 cases or four nested CASEs cannot be compiled by it.
-**Runs and expected files.** `EXCEPT/case_257` and `SPIN/case_256_ok` `[quiet]` carry `corrects=17`, each held to an
-errout written by hand (class H, `EXCEPT-tests/EXPECT-PROVENANCE.md` and `SPIN-tests/EXPECT-PROVENANCE.md`):
-`top.errout.EXPECT`, `top.spin(67:5) : error : Limit of 64 cases exceeded`, the line `    65: x := 65`, Offending Item
-`65`; the control also has `top.binary.EXPECT-ABSENT`.
+**Runs and expected files.** `EXCEPT/case_257`, `SPIN/case_256_ok` and `EXCEPT/nest_case_4` `[quiet]` carry
+`corrects=17`, each held to an errout written by hand (class H, `EXCEPT-tests/EXPECT-PROVENANCE.md` and
+`SPIN-tests/EXPECT-PROVENANCE.md`), `top.errout.EXPECT`. For the first two it is `top.spin(67:5) : error : Limit of 64
+cases exceeded`, the line `    65: x := 65`, Offending Item `65`; for `nest_case_4` it is `top.spin(11:15) : error :
+Blocknest stack overflow`, the line `              case x`, Offending Item `case`. `case_256_ok` and `nest_case_4`, which
+OpenSpin compiles, also have `top.binary.EXPECT-ABSENT`.
 **PNut-Fusion's behaviour, as built.** `errtext.TooManyCases` is `Limit of 64 cases exceeded`; `internal/p1/compile`
 (`maxCases`, `maxBlockSlots`, `blockStack.open`) holds both limits. The unit tests `TestCaseCountLimit` (64 compile, the
 65th refused), `TestBlockSlotLimit` (255 slots compile, 256 refused, four nested CASEs refused), `TestTexts` and
 `TestSpinErrorGoldens` hold them.
 **Difference for users.** OpenSpin accepts a `case` of 256 lines and deeper nesting of CASEs; PNut-Fusion refuses what
-Parallax's compiler refuses. No program of the corpus is refused except the two cases that probe the limit.
+Parallax's compiler refuses. No program of the corpus is refused except the three cases that probe the limits.
 
 ## 18. A ninth block level overruns the block stack (UB) before the limit error at the tenth
 

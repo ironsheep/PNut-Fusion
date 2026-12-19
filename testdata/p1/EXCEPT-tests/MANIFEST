@@ -356,6 +356,43 @@ case dat_error_order_ctl
 	file top.spin
 	run top.spin quiet
 
+case dat_file_33
+	file top.spin
+	gen f00.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f01.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f02.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f03.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f04.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f05.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f06.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f07.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f08.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f09.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f10.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f11.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f12.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f13.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f14.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f15.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f16.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f17.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f18.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f19.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f20.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f21.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f22.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f23.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f24.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f25.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f26.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f27.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f28.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f29.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f30.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f31.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	gen f32.bin 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d zero-bytes 1
+	run top.spin quiet
+
 case dat_file_badchar
 	file top.spin
 	run top.spin quiet
@@ -534,6 +571,10 @@ case debug_not_const
 	file top.spin
 	run top.spin quiet
 
+case dev_archive_33
+	file top.spin
+	run top.spin quiet
+
 case dev_archive_badname
 	file top.spin
 	run top.spin quiet
@@ -555,6 +596,10 @@ case dev_lex_error_inside
 	run top.spin quiet
 
 case dev_lex_error_overwritten
+	file top.spin
+	run top.spin quiet
+
+case dev_precompile_33
 	file top.spin
 	run top.spin quiet
 
@@ -953,6 +998,10 @@ case missing_top
 case nest_case_10
 	file top.spin
 	run no-golden=18 corrects=18 top.spin quiet
+
+case nest_case_4
+	file top.spin
+	run corrects=17 top.spin quiet
 
 case nest_if_10
 	file top.spin

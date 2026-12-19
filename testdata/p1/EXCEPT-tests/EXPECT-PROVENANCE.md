@@ -32,6 +32,7 @@ A file is derived by one of these methods, named by its letter below:
 | `locals_total_too_big/top.errout.EXPECT` | 12 | G | the compiler's own limit, 8192 longs |
 | `first_line_column/top.errout.EXPECT` | 12 | G | the compiler's own limit, 8192 longs |
 | `case_257/top.errout.EXPECT` | 17 | H | the entry: a case has at most 64 case lines, and the 65th is refused, at line 67 |
+| `nest_case_4/top.errout.EXPECT`, `top.binary.EXPECT-ABSENT` | 17 | H | the entry: the open blocks of a method share 256 slots and a CASE takes 65, so the fourth is refused, at line 11 |
 | `{lex_sym_toolong,dat_local_name_256,dat_call_long_symbol}/top.errout.EXPECT`, `dat_local_name_256/top.binary.EXPECT-ABSENT` | 20 | H | the entry: a name has at most 30 characters; the error blames the first 31 |
 | `{pubcon_full_pub_name,pubcon_full_pub_params,util_pubcon_name,util_pubcon_type,util_pubcon_value}/top.errout.EXPECT` | 20 | H | as above: each case's names have 256 characters, so the first error is the name on line 2 |
 | `{list_overflow,list_overflow_printobj}/top.errout.EXPECT` | 20 | H | as above: the first of its 256-character names is on line 2 |
@@ -237,4 +238,6 @@ from line 1).
 
 `case_257` has a value on each line from line 3, so the 65th, `65`, on line 67 at column 5, is refused with `Limit of 64
 cases exceeded`, and `res_too_complex`'s ten closing parentheses close nine open, so the tenth, at column 46, ends
-the constant's expression with `Expected "," or end of line`, blaming `)`.
+the constant's expression with `Expected "," or end of line`, blaming `)`. `nest_case_4` opens four CASEs inside each
+other. Three take 195 of the 256 slots and the fourth would make it 260, so the `case` on line 11, at column 15, is
+refused with `Blocknest stack overflow`.

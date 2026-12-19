@@ -147,3 +147,5 @@ EXCEPT-tests/free_not_const/top.spin|default|spinc-fails|REJ-SPECIAL-SILENT
 EXCEPT-tests/stack_not_const/top.spin|default|spinc-fails|REJ-SPECIAL-SILENT
 CON-tests/con_int_fold_e26/top.spin|default|image-differs-same-size|SCL-HIGH
 CON-tests/con_int_fold_e54/top.spin|default|image-differs-same-size|REV-WIDTH
+EXCEPT-tests/dat_file_33/top.spin|default|openspin-rejects|OS-LIMIT-TABLE
+OBJ-tests/lang_mixed_forms/top.spin|default|image-differs-same-size|ORGX-LABEL

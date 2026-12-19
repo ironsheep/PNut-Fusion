@@ -229,9 +229,9 @@ var Classes = []Class{
 	},
 	{
 		Name:         "OS-LIMIT-TABLE",
-		Symptom:      "a fixed compiler table overflows: the listing (List is too large), the PUB and CON list, the DAT symbols, the object distiller, the object heap, the nesting depth, the file count",
+		Symptom:      "a fixed compiler table overflows: the listing (List is too large), the PUB and CON list, the DAT symbols, the object distiller, the object heap, the nesting depth, the file count, the files a program's DAT blocks name",
 		Adjudication: "OpenSpin behaviour, the P1 specification: spinc has no such table",
-		Authority:    "Utilities.cpp:37, 608, 660; DistillObjects.cpp:27-31; CompileSpin.cpp:220-222, 380; SpinSource/openspin.cpp:107",
+		Authority:    "Utilities.cpp:37, 608, 660; DistillObjects.cpp:27-31; CompileSpin.cpp:220-222, 380; PropellerCompiler.cpp:882; SpinSource/openspin.cpp:107",
 		Kinds:        []Kind{OpenSpinRejects},
 	},
 	{
@@ -369,6 +369,13 @@ var Classes = []Class{
 		Symptom:      "$ in a DAT data line of several items: OpenSpin counts the items already emitted, spinc takes the line start",
 		Adjudication: "OpenSpin behaviour, the P1 specification",
 		Authority:    "DAT-PASM-tests/data_label_refs: the one difference outside the checksum is the fourth item of long lab, @lab, lab + 1, $",
+		Kinds:        []Kind{ImageSameSize},
+	},
+	{
+		Name:         "ORGX-LABEL",
+		Symptom:      "the cog address of a label after ORGX: OpenSpin holds it at 0, spinc counts on from the code before the ORGX",
+		Adjudication: "OpenSpin behaviour, the P1 specification, unsettled until checked against a Parallax compiler",
+		Authority:    "CompileDatBlocks.cpp:57-60, 377-378; OBJ-tests/lang_mixed_forms: the one difference outside the checksum is the source of mov one, #after, 0 against 5",
 		Kinds:        []Kind{ImageSameSize},
 	},
 	{

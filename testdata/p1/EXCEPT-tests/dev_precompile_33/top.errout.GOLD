@@ -1,0 +1,4 @@
+top.spin(39:14) : error : Limit of 32 unique PRECOMPILE files exceeded
+Line:
+  precompile "f32"
+Offending Item: "f32"

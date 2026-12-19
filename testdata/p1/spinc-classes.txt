@@ -143,10 +143,10 @@
 #   adjudication: OpenSpin behaviour, the P1 specification: spinc has no such limit
 #   authority:    InstructionBlockCompiler.cpp:179, 337; PropellerCompiler.cpp:527, 590, 611, 673, 809; Elementizer.cpp:456
 #
-# OS-LIMIT-TABLE: 0 research cases, 0 committed tops, 28 focused tops; 28 lines: openspin-rejects 28
-#   what differs: a fixed compiler table overflows: the listing (List is too large), the PUB and CON list, the DAT symbols, the object distiller, the object heap, the nesting depth, the file count
+# OS-LIMIT-TABLE: 0 research cases, 0 committed tops, 29 focused tops; 29 lines: openspin-rejects 29
+#   what differs: a fixed compiler table overflows: the listing (List is too large), the PUB and CON list, the DAT symbols, the object distiller, the object heap, the nesting depth, the file count, the files a program's DAT blocks name
 #   adjudication: OpenSpin behaviour, the P1 specification: spinc has no such table
-#   authority:    Utilities.cpp:37, 608, 660; DistillObjects.cpp:27-31; CompileSpin.cpp:220-222, 380; SpinSource/openspin.cpp:107
+#   authority:    Utilities.cpp:37, 608, 660; DistillObjects.cpp:27-31; CompileSpin.cpp:220-222, 380; PropellerCompiler.cpp:882; SpinSource/openspin.cpp:107
 #
 # OS-DAT-CALL: 0 research cases, 0 committed tops, 8 focused tops; 8 lines: openspin-rejects 8
 #   what differs: the DAT CALL rules: a # operand, a DAT symbol with its _RET, long-aligned addresses in range
@@ -242,6 +242,11 @@
 #   what differs: $ in a DAT data line of several items: OpenSpin counts the items already emitted, spinc takes the line start
 #   adjudication: OpenSpin behaviour, the P1 specification
 #   authority:    DAT-PASM-tests/data_label_refs: the one difference outside the checksum is the fourth item of long lab, @lab, lab + 1, $
+#
+# ORGX-LABEL: 0 research cases, 0 committed tops, 1 focused top; 1 line: image-differs-same-size 1
+#   what differs: the cog address of a label after ORGX: OpenSpin holds it at 0, spinc counts on from the code before the ORGX
+#   adjudication: OpenSpin behaviour, the P1 specification, unsettled until checked against a Parallax compiler
+#   authority:    CompileDatBlocks.cpp:57-60, 377-378; OBJ-tests/lang_mixed_forms: the one difference outside the checksum is the source of mov one, #after, 0 against 5
 #
 # BITINC: 0 research cases, 0 committed tops, 1 focused top; 1 line: image-differs-same-size 1
 #   what differs: reg[a..b]++ differs in the operator byte after the register-range prefix: OpenSpin $28, spinc $2E
@@ -2187,6 +2192,7 @@ EXCEPT-tests/dat_data_ref_unaligned/top.spin	default	OS-DAT-ADDR
 EXCEPT-tests/dat_effect_after_comma/top.spin	default	OS-DAT-SYNTAX
 EXCEPT-tests/dat_effect_mem_wr/top.spin	default	OS-DAT-SYNTAX
 EXCEPT-tests/dat_effect_no_comma/top.spin	default	OS-DAT-SYNTAX
+EXCEPT-tests/dat_file_33/top.spin	default	OS-LIMIT-TABLE
 EXCEPT-tests/dat_line_start_constant/top.spin	default	OS-DAT-SYNTAX
 EXCEPT-tests/dat_org_limit/top.spin	default	OS-DAT-RANGE
 EXCEPT-tests/dat_res_in_orgx/top.spin	default	OS-DAT-RANGE
@@ -2276,6 +2282,7 @@ OBJ-tests/dis_ovf_subid/top.spin	default	OS-LIMIT-TABLE
 OBJ-tests/dis_ovf_trail/top.spin	default	OS-LIMIT-TABLE
 OBJ-tests/heap_overflow/top.spin	default	OS-LIMIT-TABLE
 OBJ-tests/incomment_leak/top.spin	default	OS-PP-INCOMMENT
+OBJ-tests/lang_mixed_forms/top.spin	default	ORGX-LABEL
 OBJ-tests/nest_limit/top.spin	default	OS-LIMIT-TABLE
 OBJ-tests/too_many_files/top.spin	default	OS-LIMIT-TABLE
 PREPROC-tests/brace_string/top.spin	default	OS-PP-INCOMMENT
