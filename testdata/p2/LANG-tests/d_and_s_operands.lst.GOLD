@@ -1,0 +1,51 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 07B001EC          NAME: VALUE
+TYPE: DAT_LONG          VALUE: 07C001F0          NAME: TOTAL
+TYPE: DAT_LONG          VALUE: 07D001F4          NAME: COUNT
+TYPE: DAT_LONG          VALUE: 07E001F8          NAME: MASK
+TYPE: DAT_LONG          VALUE: 07F001FC          NAME: LIMIT
+TYPE: DAT_LONG          VALUE: 08000200          NAME: AMOUNT
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:         516
+
+00000- 91 00 00 FF 45 F9 44 F1 1A 01 00 FF 56 FA 64 F1   '....E.D.....V.d.'
+00010- A2 01 00 FF 67 FD 24 F1 2B 02 00 FF 78 F6 C4 F2   '....g.$.+...x...'
+00020- B3 02 00 FF 89 F9 C4 F1 3C 03 00 FF 9A FA E4 F1   '........<.......'
+00030- C4 03 00 FF AB FD A4 F1 4D 04 00 FF BC F6 84 F3   '........M.......'
+00040- D5 04 00 FF CD F9 A4 F3 5E 05 00 FF DE FA E4 F3   '........^.......'
+00050- E6 05 00 FF EF FD C4 F3 A3 00 00 FF 25 F7 14 FA   '............%...'
+00060- 2C 01 00 FF 36 F8 24 FA B4 01 00 FF 47 FB 34 FA   ',...6.$.....G.4.'
+00070- 3D 02 00 FF 58 FC 04 F3 C5 02 00 FF 69 F7 24 F3   '=...X.......i.$.'
+00080- 4E 03 00 FF 7A F8 64 F3 D6 03 00 FF 8B FB A4 F2   'N...z.d.........'
+00090- 5F 04 00 FF 9C FC E4 F2 E7 04 00 FF AD F7 64 F2   '_.............d.'
+000A0- 6D 05 00 FF 0E F9 24 F2 F9 00 00 FF E3 FA 24 F5   'm.....$.......$.'
+000B0- 71 01 00 FF D4 FD 84 F5 EA 01 00 FF C5 F6 A4 F5   'q...............'
+000C0- 62 02 00 FF B6 F9 E4 F5 DB 02 00 FF A7 FA C4 F5   'b...............'
+000D0- 53 03 00 FF 98 FD F4 F9 CC 03 00 FF 89 F6 EC F9   'S...............'
+000E0- 44 04 00 FF 7A F9 E4 F9 BC 04 00 FF 6B FA E4 F7   'D...z.......k...'
+000F0- 33 05 00 FF 5C FD A4 F0 AB 05 00 FF 4D F6 84 F0   '3...\.......M...'
+00100- 22 06 00 FF 3E F9 24 F0 9A 06 00 FF 2F FA 04 F0   '"...>.$...../...'
+00110- 11 07 00 FF 10 FD E4 F0 89 07 00 FF 01 F6 C4 F0   '................'
+00120- 87 00 00 FF F2 F9 64 F0 07 01 00 FF E3 FA 44 F0   '......d.......D.'
+00130- 86 01 00 FF D4 FD 64 F7 06 02 00 FF C5 F6 44 F7   '......d.......D.'
+00140- 85 02 00 FF B6 F9 24 F7 05 03 00 FF A7 FA 04 F7   '......$.........'
+00150- 84 03 00 FF 98 FD FC F9 04 04 00 FF 89 F6 AC F9   '................'
+00160- 83 04 00 FF 7A F9 BC F9 03 05 00 FF 6B FA 6C FA   '....z.......k.l.'
+00170- 82 05 00 FF 5C FD 74 FA 02 06 00 FF 4D F6 D4 F9   '....\.t.....M...'
+00180- 81 06 00 FF 3E F9 DC F9 01 07 00 FF 2F FA 8C FA   '....>......./...'
+00190- 80 07 00 FF 10 FD 84 FA 1A F6 44 FA 2B F8 54 FA   '..........D.+.T.'
+001A0- 3C FA 5C FA 4D FC 4C FA 5E F6 A4 F2 6F F8 64 F2   '<.\.M.L.^...o.d.'
+001B0- 70 FA D4 F9 81 FC DC F9 92 F6 F4 F9 A3 F8 EC F9   'p...............'
+001C0- B4 FA E4 F9 7F FC 20 F7 80 F6 E0 F0 80 F8 38 F7   '...... .......8.'
+001D0- 80 FA 28 F7 7F FC 18 F7 80 F6 F8 F0 03 F8 EC F0   '..(.............'
+001E0- 7E FA D0 F2 7D FC C8 F2 7C F6 80 F2 00 00 00 00   '~...}...|.......'
+001F0- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   '................'
+00200- 00 00 00 00                                       '....'

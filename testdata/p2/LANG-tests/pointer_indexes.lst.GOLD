@@ -1,0 +1,17 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 00500014          NAME: VALUE
+TYPE: DAT_LONG          VALUE: 00600018          NAME: TOTAL
+TYPE: DAT_LONG          VALUE: 0070001C          NAME: COUNT
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:          32
+
+00000- D1 58 00 FF B3 0A 04 FB 86 7F 00 FF 5B 0D E4 FA   '.X..........[...'
+00010- F7 0F 04 FB 00 00 00 00 00 00 00 00 00 00 00 00   '................'

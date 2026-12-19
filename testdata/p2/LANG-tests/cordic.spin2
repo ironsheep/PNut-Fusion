@@ -1,0 +1,39 @@
+' PASM2 CORDIC commands: D and S written as constants.
+'
+' The commands QDIV, QFRAC, QMUL, QROTATE, QSQRT and QVECTOR take two operands.
+' Each can be a register, a constant of nine bits after #, or a long constant
+' after ##. The ## constants are two longs each. Each line has its own D and S,
+' and where one of them is a constant the other is a register, so a swapped or
+' dropped operand changes the image.
+
+DAT
+                org     0
+
+' D as a constant of nine bits
+
+                qdiv    #$1A, divisor
+                qmul    #$2B, factor
+                qrotate #$3C, angle
+                qvector #$4D, factor
+
+' D as a long constant
+
+                qdiv    ##$12345, divisor
+                qfrac   ##$2345A, divisor
+                qmul    ##$345AB, factor
+                qrotate ##$45ABC, angle
+                qsqrt   ##$5ABCD, factor
+                qvector ##$6BCDE, angle
+
+' S as a long constant
+
+                qdiv    dividend, ##$7CDEF
+                qfrac   dividend, ##$8DEF0
+                qrotate dividend, ##$9EF01
+                qsqrt   dividend, ##$AF012
+                qvector dividend, ##$B0123
+
+dividend        long    0
+divisor         long    0
+factor          long    0
+angle           long    0

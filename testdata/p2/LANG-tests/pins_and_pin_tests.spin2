@@ -1,0 +1,70 @@
+' PASM2 pin instructions: DIR, DRV, FLT and OUT, and the pin tests.
+'
+' The pin instructions take one operand, D, which names a pin. D can be a
+' register, a constant of nine bits after #, or a long constant after ##. The ##
+' lines are two longs each and each has its own value. The test instructions at
+' the end are written with the flag effects ANDC, ANDZ, ORC, ORZ, XORC and XORZ.
+
+DAT
+                org     0
+
+' D as a long constant
+
+                dirc    ##$10A01
+                dirh    ##$10A02
+                dirl    ##$10A03
+                dirnc   ##$10A04
+                dirnot  ##$10A05
+                dirnz   ##$10A06
+                dirrnd  ##$10A07
+                dirz    ##$10A08
+
+                drvc    ##$20B01
+                drvh    ##$20B02
+                drvl    ##$20B03
+                drvnc   ##$20B04
+                drvnot  ##$20B05
+                drvnz   ##$20B06
+                drvrnd  ##$20B07
+                drvz    ##$20B08
+
+                fltc    ##$30C01
+                flth    ##$30C02
+                fltl    ##$30C03
+                fltnc   ##$30C04
+                fltnot  ##$30C05
+                fltnz   ##$30C06
+                fltrnd  ##$30C07
+                fltz    ##$30C08
+
+                outc    ##$40D01
+                outh    ##$40D02
+                outl    ##$40D03
+                outnc   ##$40D04
+                outnot  ##$40D05
+                outnz   ##$40D06
+                outrnd  ##$40D07
+                outz    ##$40D08
+
+' Pin tests
+
+                testp   ##$50E01 wc
+                testpn  ##$50E02 wz
+                testpn  #$1B wc
+
+' Pin tests with a flag effect
+
+                testp   pin andc
+                testp   pin andz
+                testp   pin orc
+                testp   pin orz
+                testp   pin xorc
+                testp   pin xorz
+                testpn  pin andc
+                testpn  pin andz
+                testpn  pin orc
+                testpn  pin orz
+                testpn  pin xorc
+                testpn  pin xorz
+
+pin             long    0

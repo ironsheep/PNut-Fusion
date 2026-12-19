@@ -1,0 +1,15 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:          40
+
+00000- 6F 4A 7D FD 6F 86 7D FD 6F 3C 7C FD 6F 04 7D FD   'oJ}.o.}.o<|.o.}.'
+00010- 6F 82 7C FD 6F D6 7D FD 6F AE 7D FD 6F 2C 7D FD   'o.|.o.}.o.}.o,}.'
+00020- 6F 20 74 FD 6F 18 6C FD                           'o t.o.l.'

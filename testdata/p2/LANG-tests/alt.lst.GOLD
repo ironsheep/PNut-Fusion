@@ -1,0 +1,27 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 01C00070          NAME: VALUE
+TYPE: DAT_LONG          VALUE: 01D00074          NAME: TOTAL
+TYPE: DAT_LONG          VALUE: 01E00078          NAME: COUNT
+TYPE: DAT_LONG          VALUE: 01F0007C          NAME: MASK
+TYPE: DAT_LONG          VALUE: 02000080          NAME: INDEX
+TYPE: DAT_LONG          VALUE: 02100084          NAME: STRIDE
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:         136
+
+00000- 91 00 00 FF 45 39 9C F9 1A 01 00 FF 5A 3A 8C F9   '....E9......Z:..'
+00010- A2 01 00 FF AB 3D 6C F9 2D 02 00 FF BC 3E 5C F9   '.....=l.-....>\.'
+00020- D5 02 00 FF CD 39 7C F9 5E 03 00 FF DE 3A A4 F9   '.....9|.^....:..'
+00030- E6 03 00 FF EF 3D 84 F9 6F 04 00 FF F0 3E 94 F9   '.....=..o....>..'
+00040- F7 04 00 FF 01 39 64 F9 78 05 00 FF 12 3A 54 F9   '.....9d.x....:T.'
+00050- 80 05 00 FF 23 3D 74 F9 20 3E 98 F9 20 38 58 F9   '....#=t. >.. 8X.'
+00060- 21 3A 78 F9 21 3C 60 F9 20 3E 50 F9 21 38 70 F9   '!:x.!<`. >P.!8p.'
+00070- 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   '................'
+00080- 00 00 00 00 00 00 00 00                           '........'

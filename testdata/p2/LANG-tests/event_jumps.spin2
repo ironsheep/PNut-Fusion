@@ -1,0 +1,88 @@
+' PASM2 event jumps: the J and JN instructions, one pair for each event.
+'
+' Each event has a jump taken when it is set, such as JATN, and one taken when it
+' is not, such as JNATN. Their one operand is the target, which is a register or
+' a long distance after ##. The ## lines are two longs each and name a label
+' above or below the line. The events are ATN, CT1, CT2, CT3, FBW, INT, PAT, QMT,
+' SE1 to SE4, XFI, XMT, XRL and XRO. The two targets alternate, so a jump that
+' lost its target changes the image.
+
+DAT
+                org     0
+
+top             nop
+
+' Target as a long distance
+
+                jatn    ##top
+                jnatn   ##bottom
+                jct1    ##bottom
+                jnct1   ##top
+                jct2    ##top
+                jnct2   ##bottom
+                jct3    ##bottom
+                jnct3   ##top
+                jfbw    ##top
+                jnfbw   ##bottom
+                jint    ##bottom
+                jnint   ##top
+                jpat    ##top
+                jnpat   ##bottom
+                jqmt    ##bottom
+                jnqmt   ##top
+                jse1    ##top
+                jnse1   ##bottom
+                jse2    ##bottom
+                jnse2   ##top
+                jse3    ##top
+                jnse3   ##bottom
+                jse4    ##bottom
+                jnse4   ##top
+                jxfi    ##top
+                jnxfi   ##bottom
+                jxmt    ##bottom
+                jnxmt   ##top
+                jxrl    ##top
+                jnxrl   ##bottom
+                jxro    ##bottom
+                jnxro   ##top
+
+' Target as a register
+
+                jatn    handler
+                jnatn   retry
+                jct1    retry
+                jnct1   handler
+                jct2    handler
+                jnct2   retry
+                jct3    retry
+                jnct3   handler
+                jfbw    handler
+                jnfbw   retry
+                jint    retry
+                jnint   handler
+                jpat    handler
+                jnpat   retry
+                jqmt    retry
+                jnqmt   handler
+                jse1    handler
+                jnse1   retry
+                jse2    retry
+                jnse2   handler
+                jse3    handler
+                jnse3   retry
+                jse4    retry
+                jnse4   handler
+                jxfi    handler
+                jnxfi   retry
+                jxmt    retry
+                jnxmt   handler
+                jxrl    handler
+                jnxrl   retry
+                jxro    retry
+                jnxro   handler
+
+bottom          nop
+
+handler         long    0
+retry           long    0

@@ -1,0 +1,178 @@
+' PASM2 event polls and waits: POLL and WAIT for each event, with every flag effect.
+'
+' A poll or a wait names an event and takes no operand. The events are ATN, CT1,
+' CT2, CT3, FBW, INT, PAT, SE1 to SE4, XFI, XMT, XRL and XRO, and POLL also has
+' QMT. Each is written with no effect, then with WC, WZ and WCZ, so a wrong event
+' or a wrong effect changes the image. WAITX takes a count in D and is written in
+' the same four ways.
+
+DAT
+                org     0
+
+' Polls
+
+                pollatn
+                pollatn wc
+                pollatn wz
+                pollatn wcz
+
+                pollct1
+                pollct1 wc
+                pollct1 wz
+                pollct1 wcz
+
+                pollct2
+                pollct2 wc
+                pollct2 wz
+                pollct2 wcz
+
+                pollct3
+                pollct3 wc
+                pollct3 wz
+                pollct3 wcz
+
+                pollfbw
+                pollfbw wc
+                pollfbw wz
+                pollfbw wcz
+
+                pollint
+                pollint wc
+                pollint wz
+                pollint wcz
+
+                pollpat
+                pollpat wc
+                pollpat wz
+                pollpat wcz
+
+                pollqmt
+                pollqmt wc
+                pollqmt wz
+                pollqmt wcz
+
+                pollse1
+                pollse1 wc
+                pollse1 wz
+                pollse1 wcz
+
+                pollse2
+                pollse2 wc
+                pollse2 wz
+                pollse2 wcz
+
+                pollse3
+                pollse3 wc
+                pollse3 wz
+                pollse3 wcz
+
+                pollse4
+                pollse4 wc
+                pollse4 wz
+                pollse4 wcz
+
+                pollxfi
+                pollxfi wc
+                pollxfi wz
+                pollxfi wcz
+
+                pollxmt
+                pollxmt wc
+                pollxmt wz
+                pollxmt wcz
+
+                pollxrl
+                pollxrl wc
+                pollxrl wz
+                pollxrl wcz
+
+                pollxro
+                pollxro wc
+                pollxro wz
+                pollxro wcz
+
+' Waits
+
+                waitatn
+                waitatn wc
+                waitatn wz
+                waitatn wcz
+
+                waitct1
+                waitct1 wc
+                waitct1 wz
+                waitct1 wcz
+
+                waitct2
+                waitct2 wc
+                waitct2 wz
+                waitct2 wcz
+
+                waitct3
+                waitct3 wc
+                waitct3 wz
+                waitct3 wcz
+
+                waitfbw
+                waitfbw wc
+                waitfbw wz
+                waitfbw wcz
+
+                waitint
+                waitint wc
+                waitint wz
+                waitint wcz
+
+                waitpat
+                waitpat wc
+                waitpat wz
+                waitpat wcz
+
+                waitse1
+                waitse1 wc
+                waitse1 wz
+                waitse1 wcz
+
+                waitse2
+                waitse2 wc
+                waitse2 wz
+                waitse2 wcz
+
+                waitse3
+                waitse3 wc
+                waitse3 wz
+                waitse3 wcz
+
+                waitse4
+                waitse4 wc
+                waitse4 wz
+                waitse4 wcz
+
+                waitxfi
+                waitxfi wc
+                waitxfi wz
+                waitxfi wcz
+
+                waitxmt
+                waitxmt wc
+                waitxmt wz
+                waitxmt wcz
+
+                waitxrl
+                waitxrl wc
+                waitxrl wz
+                waitxrl wcz
+
+                waitxro
+                waitxro wc
+                waitxro wz
+                waitxro wcz
+
+' Wait for a count
+
+                waitx   delay
+                waitx   delay wc
+                waitx   delay wz
+                waitx   delay wcz
+
+delay           long    0

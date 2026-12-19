@@ -1,0 +1,40 @@
+' PASM2 REP: the block-repeat instruction with D and S written in each way.
+'
+' REP takes D, the size of the block that follows, and S, how many times the
+' block runs. D can be a register, a constant after # or ##, or the label after
+' the block written with @. S can be a register, or a constant after # or ##. The
+' ## lines are two longs each. Each line has its own D and S, so a swapped or
+' dropped operand changes the image.
+
+DAT
+                org     0
+
+' D as a long constant
+
+                rep     ##$4C2B1, #7
+                nop
+
+' D as a register
+
+                rep     blocksize, #9
+                nop
+
+' S as a long constant
+
+                rep     #5, ##$6C3F2
+                nop
+
+' D as the label after the block
+
+                rep     @after, #3
+                nop
+                nop
+after
+
+' D as the label right here: a block of no instructions
+
+                rep     @here, #6
+here
+                nop
+
+blocksize       long    0

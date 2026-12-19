@@ -1,0 +1,22 @@
+' PASM2 short jumps at the limits of their distance.
+'
+' A short jump, written with # and a label, has a distance of nine bits in longs:
+' from -256, the farthest back, to 255, the farthest ahead. Each distance is
+' counted from the long after the jump. The first jump below has its target 256
+' longs back, which is the limit, and the second has its target 255 longs ahead.
+
+DAT
+                org     0
+
+' The farthest back
+
+farthest_back   long    0[255]
+                djnz    pa, #farthest_back
+
+' The farthest ahead
+
+                org     0
+
+                tjnz    pb, #farthest_ahead
+                long    0[255]
+farthest_ahead  long    0

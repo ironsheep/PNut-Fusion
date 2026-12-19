@@ -1,0 +1,61 @@
+' Smart pin mode constants: the P_ names that build the mode written to a pin.
+'
+' Each line writes one P_ name to a pin with WRPIN, as a long constant after ##,
+' so the value of the name is in the image. The lines are in groups by the look
+' of the names: those with PLUS or MINUS, FILT, LOGIC, LEVEL, SCHMITT or COMPARE,
+' COUNTER, EVENTS or PERIODS, and the rest. They are two longs each.
+
+DAT
+                org     0
+
+' PLUS and MINUS, with A or B
+
+                wrpin   ##P_PLUS1_A, pin
+                wrpin   ##P_PLUS3_A, pin
+                wrpin   ##P_PLUS2_B, pin
+                wrpin   ##P_MINUS1_B, pin
+                wrpin   ##P_MINUS2_A, pin
+                wrpin   ##P_MINUS2_B, pin
+                wrpin   ##P_MINUS3_A, pin
+                wrpin   ##P_MINUS3_B, pin
+
+' Filters
+
+                wrpin   ##P_FILT0_AB, pin
+                wrpin   ##P_FILT1_AB, pin
+                wrpin   ##P_FILT2_AB, pin
+                wrpin   ##P_FILT3_AB, pin
+
+' LOGIC, LEVEL, SCHMITT and COMPARE
+
+                wrpin   ##P_LOGIC_A, pin
+                wrpin   ##P_LOGIC_A_FB, pin
+                wrpin   ##P_LOGIC_B_FB, pin
+                wrpin   ##P_LEVEL_A, pin
+                wrpin   ##P_LEVEL_A_FBN, pin
+                wrpin   ##P_LEVEL_B_FBN, pin
+                wrpin   ##P_LEVEL_B_FBP, pin
+                wrpin   ##P_SCHMITT_A, pin
+                wrpin   ##P_SCHMITT_A_FB, pin
+                wrpin   ##P_SCHMITT_B_FB, pin
+                wrpin   ##P_COMPARE_AB, pin
+                wrpin   ##P_COMPARE_AB_FB, pin
+
+' COUNTER, EVENTS and PERIODS
+
+                wrpin   ##P_COUNTER_TICKS, pin
+                wrpin   ##P_COUNTER_HIGHS, pin
+                wrpin   ##P_COUNTER_PERIODS, pin
+                wrpin   ##P_EVENTS_TICKS, pin
+                wrpin   ##P_PERIODS_TICKS, pin
+                wrpin   ##P_PERIODS_HIGHS, pin
+
+' The rest
+
+                wrpin   ##P_OUTBIT_A, pin
+                wrpin   ##P_TRUE_OUTPUT, pin
+                wrpin   ##P_PWM_SMPS, pin
+                wrpin   ##P_REG_UP, pin
+                wrpin   ##P_REPOSITORY, pin
+
+pin             long    0

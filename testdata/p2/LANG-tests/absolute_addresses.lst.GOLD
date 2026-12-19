@@ -1,0 +1,15 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: FFF00010          NAME: TABLE
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:          24
+
+00000- 23 01 A0 FE 08 00 B0 FE 44 33 22 11 88 77 66 55   '#.......D3"..wfU'
+00010- 99 00 00 00 45 23 21 FE                           '....E#!.'

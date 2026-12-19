@@ -1,0 +1,42 @@
+' PASM2 stack instructions: push, pop and the returns, with a flag.
+'
+' PUSHA and PUSHB take a value in D, which can be a long constant after ##. POP,
+' POPA and POPB take a register in D. RET, RETA and RETB take no operand. Each
+' pop and each return is written with WC, WZ and WCZ, so a wrong effect changes
+' the image.
+
+DAT
+                org     0
+
+' Pushes
+
+                pusha   ##$12345
+                pushb   ##$2345A
+
+' Pops
+
+                pop     value wc
+                pop     value wz
+                pop     value wcz
+                popa    total wc
+                popa    total wz
+                popa    total wcz
+                popb    count wc
+                popb    count wz
+                popb    count wcz
+
+' Returns
+
+                ret     wc
+                ret     wz
+                ret     wcz
+                reta    wc
+                reta    wz
+                reta    wcz
+                retb    wc
+                retb    wz
+                retb    wcz
+
+value           long    0
+total           long    0
+count           long    0

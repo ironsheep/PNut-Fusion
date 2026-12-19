@@ -1,0 +1,32 @@
+' Flag name constants: the _E and _NZ_AND_C style names for MODCZ, MODC and MODZ.
+'
+' Each name stands for the states of the C and Z flags that give a 1, such as
+' _Z_EQ_C for the states where C equals Z. MODCZ takes two of them, one for C and
+' one for Z. MODC takes one for C and MODZ one for Z. The two names on a line
+' differ, so a name that stood for the wrong states changes the image, and so
+' does a pair that was swapped.
+
+DAT
+                org     0
+
+' Names for equal, unequal and ordered compares
+
+                modcz   _e, _ne wcz
+                modcz   _lt, _ge wcz
+                modcz   _gt, _le wcz
+
+' Names that join the flags with AND and OR
+
+                modcz   _z_and_c, _z_and_nc wcz
+                modcz   _nz_and_c, _nz_and_nc wcz
+                modcz   _z_or_c, _z_or_nc wcz
+                modcz   _nz_or_c, _nz_or_nc wcz
+
+' Names that compare one flag with the other
+
+                modcz   _z_eq_c, _z_ne_c wcz
+
+' One flag at a time
+
+                modc    _gt wc
+                modz    _lt wz

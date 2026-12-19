@@ -1,0 +1,53 @@
+' PASM2 hub and lookup-table access: the read and write instructions.
+'
+' The reads take a register in D and an address in S; the writes take a value in D
+' and an address in S. An address can be a register, a constant of nine bits
+' after #, a long constant after ##, or a pointer such as PTRA or PTRB++. A value
+' in D can also be a constant after # or ##. The ## lines are two longs each. Each
+' line has its own operands so a swapped or dropped operand changes the image.
+' Some reads are also written with a flag.
+
+DAT
+                org     0
+
+' Reads with an address in a constant
+
+                rdbyte  value, #$1A
+                rdbyte  total, ##$12345
+                rdword  count, #$2B
+                rdword  mask, ##$2345A
+                rdlut   value, ##$345AB
+
+' Reads with a flag
+
+                rdbyte  total, address wcz
+                rdword  count, address wc
+                rdlong  mask, address wc
+                rdlong  value, address wcz
+
+' Writes of a register to an address in a constant
+
+                wrbyte  value, #$3C
+                wrbyte  total, ##$45ABC
+                wrword  count, #$4D
+                wrword  mask, ##$5ABCD
+                wrlut   value, ##$6BCDE
+
+' Writes of a constant
+
+                wrbyte  ##$7CDEF, address
+                wrword  #$5E, address
+                wrword  ##$8DEF0, address
+                wrlut   ##$9EF01, address
+
+' WMLONG with a constant and with a pointer
+
+                wmlong  value, #$6F
+                wmlong  total, ##$AF012
+                wmlong  count, ptrb++
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0
+address         long    0

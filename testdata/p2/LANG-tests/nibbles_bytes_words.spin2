@@ -1,0 +1,48 @@
+' PASM2 nibble, byte and word instructions: GET, ROL and SET.
+'
+' These take D, S and a third operand, written as # and a number, that picks the
+' nibble (0 to 7), the byte (0 to 3) or the word (0 or 1). S can be a register, a
+' constant of nine bits after #, or a long constant after ##. The ## lines are two
+' longs each. Some of them can be written with S left out, and the SET ones can
+' be written with D left out. Each line has its own D, S and selector, so a
+' swapped or dropped operand changes the image.
+
+DAT
+                org     0
+
+' Bytes
+
+                getbyte value, #$1A, #2
+                getbyte total, ##$2B3C4, #3
+                rolbyte count, ##$3C4D5, #1
+                setbyte mask, ##$4D5E6, #0
+
+' Nibbles
+
+                getnib  value, #$2B, #5
+                getnib  total, ##$5E6F7, #6
+                rolnib  count, ##$6F708, #7
+                setnib  mask, ##$70819, #4
+
+' Words
+
+                getword value, #$3C, #1
+                getword total, ##$8192A, #0
+                rolword count, ##$92A3B, #1
+                setword mask, ##$A3B4C, #0
+
+' S left out
+
+                rolnib  total
+                rolword count
+                getword mask
+
+' D left out, with one operand
+
+                setnib  #$1C9
+                setword #$1B4
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0

@@ -1,0 +1,41 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 00000000          NAME: TOP
+TYPE: DAT_LONG          VALUE: 06100184          NAME: BOTTOM
+TYPE: DAT_LONG          VALUE: 06200188          NAME: HANDLER
+TYPE: DAT_LONG          VALUE: 0630018C          NAME: RETRY
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:         400
+
+00000- 00 00 00 00 FF 01 00 FF FD 1D CC FB 00 00 00 FF   '................'
+00010- 5C 3C CC FB 00 00 00 FF 5A 02 CC FB FF 01 00 FF   '\<......Z.......'
+00020- F7 23 CC FB FF 01 00 FF F5 05 CC FB 00 00 00 FF   '.#..............'
+00030- 54 24 CC FB 00 00 00 FF 52 06 CC FB FF 01 00 FF   'T$......R.......'
+00040- EF 27 CC FB FF 01 00 FF ED 13 CC FB 00 00 00 FF   '.'..............'
+00050- 4C 32 CC FB 00 00 00 FF 4A 00 CC FB FF 01 00 FF   'L2......J.......'
+00060- E7 21 CC FB FF 01 00 FF E5 11 CC FB 00 00 00 FF   '.!..............'
+00070- 44 30 CC FB 00 00 00 FF 42 1E CC FB FF 01 00 FF   'D0......B.......'
+00080- DF 3F CC FB FF 01 00 FF DD 09 CC FB 00 00 00 FF   '.?..............'
+00090- 3C 28 CC FB 00 00 00 FF 3A 0A CC FB FF 01 00 FF   '<(......:.......'
+000A0- D7 2B CC FB FF 01 00 FF D5 0D CC FB 00 00 00 FF   '.+..............'
+000B0- 34 2C CC FB 00 00 00 FF 32 0E CC FB FF 01 00 FF   '4,......2.......'
+000C0- CF 2F CC FB FF 01 00 FF CD 17 CC FB 00 00 00 FF   './..............'
+000D0- 2C 36 CC FB 00 00 00 FF 2A 14 CC FB FF 01 00 FF   ',6......*.......'
+000E0- C7 35 CC FB FF 01 00 FF C5 1B CC FB 00 00 00 FF   '.5..............'
+000F0- 24 3A CC FB 00 00 00 FF 22 18 CC FB FF 01 00 FF   '$:......".......'
+00100- BF 39 CC FB 62 1C C8 FB 63 3C C8 FB 63 02 C8 FB   '.9..b...c<..c...'
+00110- 62 22 C8 FB 62 04 C8 FB 63 24 C8 FB 63 06 C8 FB   'b"..b...c$..c...'
+00120- 62 26 C8 FB 62 12 C8 FB 63 32 C8 FB 63 00 C8 FB   'b&..b...c2..c...'
+00130- 62 20 C8 FB 62 10 C8 FB 63 30 C8 FB 63 1E C8 FB   'b ..b...c0..c...'
+00140- 62 3E C8 FB 62 08 C8 FB 63 28 C8 FB 63 0A C8 FB   'b>..b...c(..c...'
+00150- 62 2A C8 FB 62 0C C8 FB 63 2C C8 FB 63 0E C8 FB   'b*..b...c,..c...'
+00160- 62 2E C8 FB 62 16 C8 FB 63 36 C8 FB 63 14 C8 FB   'b...b...c6..c...'
+00170- 62 34 C8 FB 62 1A C8 FB 63 3A C8 FB 63 18 C8 FB   'b4..b...c:..c...'
+00180- 62 38 C8 FB 00 00 00 00 00 00 00 00 00 00 00 00   'b8..............'

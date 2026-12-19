@@ -1,0 +1,38 @@
+' PASM2 instructions with one register and a flag: the carry and zero rotates
+' and the FIFO reads.
+'
+' Each takes a register in D and is written with WC, WZ and WCZ, so a wrong
+' effect changes the image. The register changes from line to line, so a dropped
+' D changes the image too.
+
+DAT
+                org     0
+
+' Carry and zero rotates
+
+                rczl    value wc
+                rczl    total wz
+                rczl    count wcz
+                rczr    count wc
+                rczr    mask wz
+                rczr    value wcz
+
+' FIFO reads
+
+                rflong  value wc
+                rflong  total wz
+                rflong  count wcz
+                rfvar   count wc
+                rfvar   mask wz
+                rfvar   value wcz
+                rfvars  value wc
+                rfvars  total wz
+                rfvars  count wcz
+                rfword  count wc
+                rfword  mask wz
+                rfword  value wcz
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0

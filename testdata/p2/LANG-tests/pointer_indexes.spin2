@@ -1,0 +1,17 @@
+' PASM2 pointers with ++ or -- after PTRA or PTRB, and an index.
+'
+' A pointer can be written with an index in brackets, and with ++ or -- after it.
+' The index is a small number, or a long constant after ## inside the brackets,
+' which takes two longs. These lines use ++ or -- after the pointer, with a long
+' index and with a short one.
+
+DAT
+                org     0
+
+                rdlong  value, ptra++[##$1A2B3]
+                rdword  total, ptrb--[##$F2A5]
+                rdlong  count, ptrb--[9]
+
+value           long    0
+total           long    0
+count           long    0

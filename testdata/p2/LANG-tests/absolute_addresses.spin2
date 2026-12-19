@@ -1,0 +1,14 @@
+' PASM2 LOC and CALLD with an address that is written as a number or a label.
+'
+' The first two lines are LOC in hub code: one with an address written as a
+' number, and one with the address of a label in the hub below $400. The last line
+' is CALLD in cog code with an address written as a number.
+
+DAT
+                loc     pb, #$123
+                loc     pb, #table
+                long    $11223344, $55667788
+table           long    $99
+
+                org     0
+                calld   pb, #$12345

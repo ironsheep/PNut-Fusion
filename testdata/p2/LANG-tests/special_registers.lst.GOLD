@@ -1,0 +1,25 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: METHOD            VALUE: 00100000          NAME: MAIN
+TYPE: LOC_LONG          VALUE: 00000000          NAME: TOTAL
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+OBJ bytes:         152
+VAR bytes:           4
+
+00000- 30 00 10 80 97 00 00 00 01 B2 07 F6 D9 B5 03 F6   '0...............'
+00010- DA B7 03 F6 DB B9 03 F6 DC BB 03 F6 DD BD 03 F6   '................'
+00020- DE BF 03 F6 DF EB 03 F6 F5 E7 03 F6 F3 E3 03 F6   '................'
+00030- 00 AC B1 1D B1 1C AD 8A B2 1D B2 1C AE 8A B3 1D   '................'
+00040- B3 1C AF 8A B4 1D B4 1C 42 0F 8A B5 1D B5 1C 42   '........B......B'
+00050- 10 8A B6 1D B6 1C 42 11 8A B7 1D B7 1C 42 15 8A   '......B......B..'
+00060- 4D 75 1D 4D 75 1C 42 16 8A 4D 73 1D 4D 73 1C 42   'Mu.Mu.B..Ms.Ms.B'
+00070- 17 8A 4D 71 1D B1 1C B2 1C 8A B3 1C 8A B4 1C 8A   '..Mq............'
+00080- B5 1C 8A B6 1C 8A B7 1C 8A 4D 75 1C 8A 4D 73 1C   '.........Mu..Ms.'
+00090- 8A 4D 71 1C 8A F0 04 00                           '.Mq.....'

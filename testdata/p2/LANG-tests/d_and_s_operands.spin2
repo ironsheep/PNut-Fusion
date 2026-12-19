@@ -1,0 +1,111 @@
+' PASM2 instructions with a destination and a source: D and S written in each way.
+'
+' These instructions all take a register as D, and S can be a register, a
+' constant of nine bits after #, or a long constant after ##. The ## form is
+' written with an AUGS before the instruction, so each ## line below is two longs.
+' Some of them are also written with WC, WZ or WCZ, and some with none. Each line
+' has a D and an S that differ, so a swapped or dropped operand changes the
+' image.
+
+DAT
+                org     0
+
+' S as a long constant: add, subtract and compare
+
+                adds    total, ##$12345
+                addsx   count, ##$23456
+                addx    mask, ##$34567
+                subr    value, ##$45678
+                subs    total, ##$56789
+                subsx   count, ##$6789A
+                subx    mask, ##$789AB
+                sumc    value, ##$89ABC
+                sumnc   total, ##$9ABCD
+                sumnz   count, ##$ABCDE
+                sumz    mask, ##$BCDEF
+                muls    value, ##$14725
+                sca     total, ##$25836
+                scas    count, ##$36947
+                fge     mask, ##$47A58
+                fle     value, ##$58B69
+                fles    total, ##$69C7A
+                cmpm    count, ##$7AD8B
+                cmpsub  mask, ##$8BE9C
+                cmpsx   value, ##$9CFAD
+                cmpx    total, ##$ADB0E
+
+' S as a long constant: logic and multiplexing
+
+                andn    count, ##$1F2E3
+                muxc    mask, ##$2E3D4
+                muxnc   value, ##$3D4C5
+                muxnz   total, ##$4C5B6
+                muxz    count, ##$5B6A7
+                muxq    mask, ##$6A798
+                muxnibs value, ##$79889
+                muxnits total, ##$8897A
+                testn   count, ##$9786B
+
+' S as a long constant: shifts, rotates and others
+
+                rcl     mask, ##$A675C
+                rcr     value, ##$B564D
+                rol     total, ##$C453E
+                ror     count, ##$D342F
+                sal     mask, ##$E2310
+                sar     value, ##$F1201
+                shl     total, ##$10FF2
+                shr     count, ##$20EE3
+                signx   mask, ##$30DD4
+                zerox   value, ##$40CC5
+                decmod  total, ##$50BB6
+                incmod  count, ##$60AA7
+                movbyts mask, ##$70998
+                setr    value, ##$80889
+                sets    total, ##$9077A
+
+' S as a long constant: counters, checksums, smart pins
+
+                addct2  count, ##$A066B
+                addct3  mask, ##$B055C
+                crcbit  value, ##$C044D
+                crcnib  total, ##$D033E
+                rdpin   count, ##$E022F
+                rqpin   mask, ##$F0110
+
+' S as a constant of nine bits: pixels, checksums, compares and multiplexing
+
+                addpix  value, #$1A
+                blnpix  total, #$2B
+                mixpix  count, #$3C
+                mulpix  mask, #$4D
+                cmpm    value, #$5E
+                cmpsx   total, #$6F
+                crcbit  count, #$70
+                crcnib  mask, #$81
+                muxq    value, #$92
+                muxnibs total, #$A3
+                muxnits count, #$B4
+
+' S as a register
+
+                decmod  mask, limit
+                sal     value, amount
+
+' With a flag, and with none
+
+                decmod  total, amount wcz
+                decmod  count, amount wz
+                incmod  mask, limit wcz
+                sal     value, amount wcz
+                sal     total, #3 wz
+                subr    count, mask wc
+                subr    mask, count wz
+                cmpr    value, total
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0
+limit           long    0
+amount          long    0

@@ -1,0 +1,24 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 01A00068          NAME: DIVIDEND
+TYPE: DAT_LONG          VALUE: 01B0006C          NAME: DIVISOR
+TYPE: DAT_LONG          VALUE: 01C00070          NAME: FACTOR
+TYPE: DAT_LONG          VALUE: 01D00074          NAME: ANGLE
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:         120
+
+00000- 1B 34 18 FD 1C 56 08 FD 1D 78 48 FD 1C 9A 58 FD   '.4...V...xH...X.'
+00010- 91 00 80 FF 1B 8A 1A FD 1A 01 80 FF 1B B4 28 FD   '..............(.'
+00020- A2 01 80 FF 1C 56 0B FD 2D 02 80 FF 1D 78 49 FD   '.....V..-....xI.'
+00030- D5 02 80 FF 1C 9A 3B FD 5E 03 80 FF 1D BC 59 FD   '......;.^.....Y.'
+00040- E6 03 00 FF EF 35 14 FD 6F 04 00 FF F0 34 24 FD   '.....5..o....4$.'
+00050- F7 04 00 FF 01 35 44 FD 78 05 00 FF 12 34 34 FD   '.....5D.x....44.'
+00060- 80 05 00 FF 23 35 54 FD 00 00 00 00 00 00 00 00   '....#5T.........'
+00070- 00 00 00 00 00 00 00 00                           '........'

@@ -1,0 +1,22 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 01200048          NAME: VALUE
+TYPE: DAT_LONG          VALUE: 0130004C          NAME: TOTAL
+TYPE: DAT_LONG          VALUE: 01400050          NAME: COUNT
+TYPE: DAT_LONG          VALUE: 01500054          NAME: MASK
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:          88
+
+00000- 6B 24 70 FD 6B 26 68 FD 6B 28 78 FD 6A 28 70 FD   'k$p.k&h.k(x.j(p.'
+00010- 6A 2A 68 FD 6A 24 78 FD 12 24 70 FD 12 26 68 FD   'j*h.j$x..$p..&h.'
+00020- 12 28 78 FD 13 28 70 FD 13 2A 68 FD 13 24 78 FD   '.(x..(p..*h..$x.'
+00030- 14 24 70 FD 14 26 68 FD 14 28 78 FD 11 28 70 FD   '.$p..&h..(x..(p.'
+00040- 11 2A 68 FD 11 24 78 FD 00 00 00 00 00 00 00 00   '.*h..$x.........'
+00050- 00 00 00 00 00 00 00 00                           '........'

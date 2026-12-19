@@ -1,0 +1,38 @@
+' PASM2 ALT instructions: D, and S written as a register or a constant.
+'
+' D is a register and S is optional. S can be a register, a constant of nine bits
+' after #, or a long constant after ##. The ## lines are two longs each. Each line
+' has its own D and S so a swapped or dropped operand changes the image.
+
+DAT
+                org     0
+
+' S as a long constant
+
+                altb    value, ##$12345
+                altd    total, ##$2345A
+                altgb   count, ##$345AB
+                altgn   mask, ##$45ABC
+                altgw   value, ##$5ABCD
+                alti    total, ##$6BCDE
+                altr    count, ##$7CDEF
+                alts    mask, ##$8DEF0
+                altsb   value, ##$9EF01
+                altsn   total, ##$AF012
+                altsw   count, ##$B0123
+
+' S as a register
+
+                altb    mask, index
+                altgn   value, index
+                altgw   total, stride
+                altsb   count, stride
+                altsn   mask, index
+                altsw   value, stride
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0
+index           long    0
+stride          long    0

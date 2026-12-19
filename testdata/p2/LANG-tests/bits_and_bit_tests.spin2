@@ -1,0 +1,47 @@
+' PASM2 bit instructions: the BIT group and the bit tests.
+'
+' D is a register and S names a bit. S can be a register, a constant of nine bits
+' after #, or a long constant after ##. The ## lines are two longs each. The test
+' instructions at the end are also written with the flag effects ORZ, ORC, XORZ
+' and XORC. Each line has its own D and S so a swapped or dropped operand changes
+' the image.
+
+DAT
+                org     0
+
+' S as a long constant
+
+                bitc    value, ##$12345
+                bith    total, ##$2345A
+                bitl    count, ##$345AB
+                bitnc   mask, ##$45ABC
+                bitnot  value, ##$5ABCD
+                bitnz   total, ##$6BCDE
+                bitrnd  count, ##$7CDEF
+                bitz    mask, ##$8DEF0
+
+' S as a register
+
+                bitnc   total, which
+                bitnot  count, which
+                bitrnd  mask, which
+                bitz    value, which
+
+' Bit tests
+
+                testb   total, ##$9EF01 wz
+                testbn  count, ##$AF012 wc
+
+' Bit tests with a flag effect
+
+                testb   mask, #9 orz
+                testb   value, #10 xorz
+                testbn  total, #11 orc
+                testbn  count, #12 xorc
+                testbn  mask, #13 xorz
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0
+which           long    0

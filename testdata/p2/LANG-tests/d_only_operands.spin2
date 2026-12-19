@@ -1,0 +1,84 @@
+' PASM2 instructions with one operand, D, written as a constant.
+'
+' D is a register, a constant of nine bits after #, or a long constant after ##.
+' The ## lines are two longs each. Each line has its own value so a dropped or
+' swapped operand changes the image. Similar names are on lines next to each
+' other: the cog and its locks, the SET group, the interrupts and events, and the
+' FIFO writes.
+
+DAT
+                org     0
+
+' D as a constant of nine bits
+
+                cogatn  #$11
+                cogid   #$12
+                execf   #$13
+                jmprel  #$14
+                lockret #$15
+                setxfrq #$16
+                wfbyte  #$17
+                wflong  #$18
+                wfword  #$19
+
+                setcfrq #$1A
+                setci   #$1B
+                setdacs #$1C
+                setpiv  #$1D
+                setscp  #$1E
+                qexp    #$1F
+                qlog    #$20
+
+' D as a long constant
+
+                cogatn  ##$12A01
+                cogbrk  ##$12A02
+                cogid   ##$12A03
+                cogstop ##$12A04
+                brk     ##$12A05
+                execf   ##$12A06
+                jmprel  ##$12A07
+                skipf   ##$12A08
+                hubset  ##$12A09
+                lockrel ##$12A0A
+                lockret ##$12A0B
+                locktry ##$12A0C
+
+                setcfrq ##$23B01
+                setci   ##$23B02
+                setcmod ##$23B03
+                setcq   ##$23B04
+                setcy   ##$23B05
+                setdacs ##$23B06
+                setluts ##$23B07
+                setpiv  ##$23B08
+                setpix  ##$23B09
+                setq2   ##$23B0A
+                setscp  ##$23B0B
+
+                setint1 ##$34C01
+                setint2 ##$34C02
+                setint3 ##$34C03
+                setse1  ##$34C04
+                setse2  ##$34C05
+                setse3  ##$34C06
+                setse4  ##$34C07
+
+                qexp    ##$45D01
+                qlog    ##$45D02
+
+                wfbyte  ##$56E01
+                wflong  ##$56E02
+                wfword  ##$56E03
+
+' D as a register, with no flag
+
+                locktry lockid
+
+' Break and random, which take a flag
+
+                getbrk  #$21 wc
+                getbrk  ##$67F01 wcz
+                getrnd  wcz
+
+lockid          long    0

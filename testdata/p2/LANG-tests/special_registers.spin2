@@ -1,0 +1,37 @@
+' The cog registers PR1 to PR7 and IRET1 to IRET3, in Spin2 and in PASM2.
+'
+' Each register has a place in the cog, and its name stands for that place. The
+' method writes each register and reads it back into a sum, and the PASM2 code
+' after it uses the same names as operands, so a name with the wrong place
+' changes both the bytecode and the image.
+
+PUB main() : total
+
+  pr1 := 11
+  pr2 := pr1 + 12
+  pr3 := pr2 + 13
+  pr4 := pr3 + 14
+  pr5 := pr4 + 15
+  pr6 := pr5 + 16
+  pr7 := pr6 + 17
+
+  iret1 := pr7 + 21
+  iret2 := iret1 + 22
+  iret3 := iret2 + 23
+
+  total := pr1 + pr2 + pr3 + pr4 + pr5 + pr6 + pr7 + iret1 + iret2 + iret3
+
+DAT
+                org     0
+
+                mov     pr1, #1
+                mov     pr2, pr1
+                mov     pr3, pr2
+                mov     pr4, pr3
+                mov     pr5, pr4
+                mov     pr6, pr5
+                mov     pr7, pr6
+
+                mov     iret1, pr7
+                mov     iret2, iret1
+                mov     iret3, iret2

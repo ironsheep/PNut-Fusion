@@ -1,0 +1,24 @@
+TYPE: CON_INT           VALUE: 00000000          NAME: CLKMODE_
+TYPE: CON_INT           VALUE: 01312D00          NAME: CLKFREQ_
+TYPE: DAT_LONG          VALUE: 02400090          NAME: SOURCE
+TYPE: DAT_LONG          VALUE: 02500094          NAME: MODE
+
+Spin2_v41
+
+CLKMODE:   $00000000
+CLKFREQ:  20_000_000
+XINFREQ:           0
+
+
+Hub bytes:         152
+
+00000- 24 34 98 FC 24 56 F8 FB 24 78 C8 FC 24 9A A8 FC   '$4..$V..$x..$...'
+00010- 24 BC B8 FC 91 00 80 FF 24 8A EA FC 1A 01 80 FF   '$.......$.......'
+00020- 24 B4 98 FC A2 01 80 FF 24 56 FB FB 2D 02 80 FF   '$.......$V..-...'
+00030- 24 78 29 FC D5 02 80 FF 24 9A BB FC 6F 4A 94 FC   '$x).....$...oJ..'
+00040- 70 4A F4 FB 81 4A 84 FC 5E 03 00 FF DE 02 0C FC   'pJ...J..^.......'
+00050- E6 03 00 FF EF 4B 94 FC 6F 04 00 FF F0 4A F4 FB   '.....K..o....J..'
+00060- F7 04 00 FF 01 4B 04 FC 78 05 00 FF 12 4A 14 FC   '.....K..x....J..'
+00070- 80 05 00 FF 23 4B 24 FC 09 06 00 FF 34 4A C4 FC   '....#K$.....4J..'
+00080- 91 06 00 FF 45 4B A4 FC 1A 07 00 FF 56 4A B4 FC   '....EK......VJ..'
+00090- 00 00 00 00 00 00 00 00                           '........'

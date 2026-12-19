@@ -1,0 +1,59 @@
+' PASM2 instructions whose S may be left out: the single-source group.
+'
+' D is a register. S can be a register, a constant of nine bits after #, or a
+' long constant after ##, or it can be left out for some of them. The ## lines
+' are two longs each, and each line has its own D and S so a swapped or dropped
+' operand changes the image. The NEG and ONES lines at the end are written with a
+' flag.
+
+DAT
+                org     0
+
+' S as a long constant
+
+                abs     value, ##$12345
+                bmask   total, ##$2345A
+                decod   count, ##$345AB
+                encod   mask, ##$45ABC
+                neg     value, ##$5ABCD
+                negc    total, ##$6BCDE
+                negnc   count, ##$7CDEF
+                negnz   mask, ##$8DEF0
+                negz    value, ##$9EF01
+                not     total, ##$AF012
+                ones    count, ##$B0123
+                test    mask, ##$C1234
+
+' S as a constant of nine bits
+
+                negc    value, #$1B
+                negnc   total, #$2C
+                negnz   count, #$3D
+                negz    mask, #$4E
+
+' S left out
+
+                negnc   value
+                negz    total
+
+' With a flag
+
+                negc    count, mask wc
+                negc    total, mask wz
+                negc    value, mask wcz
+                negnc   count, mask wc
+                negnc   total, mask wz
+                negnc   mask, count wcz
+                negnz   count, value wc
+                negnz   total, value wz
+                negnz   mask, value wcz
+                negz    count, total wc
+                negz    mask, total wz
+                negz    value, count wcz
+                ones    total, mask wz
+                ones    count, mask wcz
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0

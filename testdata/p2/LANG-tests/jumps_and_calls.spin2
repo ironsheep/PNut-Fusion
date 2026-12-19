@@ -1,0 +1,76 @@
+' PASM2 jumps and calls: DJ, IJ and TJ, CALLPA and CALLPB, and the jumps and
+' calls that take a flag.
+'
+' The jumps that take a D and an S have the target in S. The target is a register
+' or a long distance after ##; the ## lines are two longs each and name a label
+' above or below the line. CALLPA and CALLPB take a value in D,
+' which can also be a long constant after ##, and a target in S. JMP, CALL,
+' CALLA, CALLB and CALLD take their target in a register when they are written
+' with a flag. Each line has its own D, S or target, so a swapped or dropped
+' operand changes the image.
+
+DAT
+                org     0
+
+top             nop
+
+' Target as a long distance
+
+                djf     count, ##top
+                djnf    total, ##bottom
+                djz     mask, ##top
+                ijnz    count, ##bottom
+                ijz     total, ##top
+                tjf     mask, ##bottom
+                tjnf    count, ##top
+                tjns    total, ##bottom
+                tjnz    mask, ##top
+                tjs     count, ##bottom
+                tjv     total, ##top
+                tjz     mask, ##bottom
+
+' Target as a register
+
+                djf     total, handler
+                djnf    mask, handler
+                djz     count, handler
+                ijnz    total, handler
+                ijz     mask, handler
+                tjf     count, handler
+                tjnf    total, handler
+                tjns    mask, handler
+                tjs     count, handler
+                tjv     total, handler
+
+' CALLPA and CALLPB
+
+                callpa  ##$15B3C, handler
+                callpa  count, ##bottom
+                callpa  total, handler
+                callpb  ##$26C4D, handler
+                callpb  mask, ##top
+                callpb  count, handler
+
+' Jumps and calls with a flag
+
+                jmp     handler wcz
+                jmp     handler wz
+                call    handler wcz
+                call    handler wz
+                calla   handler wc
+                calla   handler wcz
+                calla   handler wz
+                callb   handler wc
+                callb   handler wcz
+                callb   handler wz
+                calld   value, handler wc
+                calld   count, handler wcz
+                calld   total, handler wz
+
+bottom          nop
+
+value           long    0
+total           long    0
+count           long    0
+mask            long    0
+handler         long    0

@@ -1,0 +1,47 @@
+' PASM2 commands of the streamer, the smart pins, the FIFO and the cogs.
+'
+' COGINIT, FBLOCK, SETPAT, WRFAST, WRPIN, WXPIN, WYPIN, AKPIN, XCONT, XINIT and
+' XZERO take D and S, each a register, a constant of nine bits after #, or a long
+' constant after ##. AKPIN has only S. The ## constants are two longs each. Each
+' line has its own operands, and where one is a constant the other is a register,
+' so a swapped or dropped operand changes the image.
+
+DAT
+                org     0
+
+' D as a constant of nine bits
+
+                fblock  #$1A, source
+                setpat  #$2B, source
+                xcont   #$3C, source
+                xinit   #$4D, source
+                xzero   #$5E, source
+
+' D as a long constant
+
+                coginit ##$12345, source
+                fblock  ##$2345A, source
+                setpat  ##$345AB, source
+                wypin   ##$45ABC, source
+                xzero   ##$5ABCD, source
+
+' S as a constant of nine bits
+
+                fblock  mode, #$6F
+                setpat  mode, #$70
+                wrfast  mode, #$81
+
+' S as a long constant
+
+                akpin   ##$6BCDE
+                fblock  mode, ##$7CDEF
+                setpat  mode, ##$8DEF0
+                wrpin   mode, ##$9EF01
+                wxpin   mode, ##$AF012
+                wypin   mode, ##$B0123
+                xcont   mode, ##$C1234
+                xinit   mode, ##$D2345
+                xzero   mode, ##$E3456
+
+source          long    0
+mode            long    0
