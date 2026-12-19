@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/ironsheep/PNut-Fusion/internal/regress"
 )
 
 const (
@@ -43,6 +45,8 @@ func newFixture(t *testing.T) *fixture {
 	}
 	f.write("dist/p1-refcover/run.stamp", gcovStamp)
 	f.write("dist/p1-refcover/lines.tsv", gcovLines)
+	writeP1Corpus(t, filepath.Join(f.root, filepath.FromSlash(regress.TargetP1.Root)))
+	writeP2Corpus(t, filepath.Join(f.root, filepath.FromSlash(regress.TargetP2.Root)))
 	return f
 }
 
@@ -287,37 +291,47 @@ func TestMethodAndFunctionNames(t *testing.T) {
 	}
 }
 
-func TestReportKeepsHistoryBesideThePreviousRelease(t *testing.T) {
+// The front page of all releases shows each beside the one before, and links the
+// report of each: its folder, or its tag where the tree has no pages of it. What
+// the tree has of the others is left as it is.
+func TestReportKeepsTheOtherReleases(t *testing.T) {
 	f := newFixture(t)
-	// An earlier release, whose detail must not survive in the tree.
-	f.write("docs/coverage/history.json", `{"releases":[{"version":"0.0.9","coverage":"60.0","needsTest":9}]}`)
-	f.write("docs/coverage/0.0.9/gaps.html", "old")
-	code, out, errw := f.run("-report", "docs/coverage", "-version", "0.1.0")
-	if code != 0 {
-		t.Fatalf("report: exit %d: %s", code, errw)
-	}
-	if !strings.Contains(out, "0.1.0") {
-		t.Errorf("stdout = %q", out)
-	}
-	index := f.read("docs/coverage/index.html")
-	for _, want := range []string{"0.1.0", "66.7% (was 60.0%)", "1 (was 9)", "0.0.9", "60.0% (no previous release)", `href="0.1.0/coverage.html"`, "/tree/v0.0.9/docs/coverage/0.0.9"} {
-		if !strings.Contains(index, want) {
-			t.Errorf("index.html lacks %q:\n%s", want, index)
+	f.write("docs/coverage/history.json", `{"releases":[{"version":"0.0.8","coverage":"50.0","needsTest":9},{"version":"0.0.9","coverage":"60.0","needsTest":9}]}`)
+	f.write("docs/coverage/0.0.8/gaps.html", "old")
+	f.write("docs/coverage/0.0.9/README.md", "kept")
+	for range 2 { // the second run replaces the release's row
+		if code, out, errw := f.run("-report", "docs/coverage", "-version", "0.1.0"); code != 0 || !strings.Contains(out, "0.1.0") {
+			t.Fatalf("report: exit %d: %s%s", code, out, errw)
+		}
+		if strings.Count(f.read("docs/coverage/history.json"), `"version"`) != 3 {
+			t.Errorf("history = %s", f.read("docs/coverage/history.json"))
+		}
+		front := f.read("docs/coverage/README.md")
+		for _, want := range []string{
+			"| [0.1.0](0.1.0/README.md) | 66.7% (+6.7) | 66.7% | 1 (−8) |\n" +
+				"| [0.0.9](0.0.9/README.md) | 60.0% (+10.0) | not recorded | 9 |\n" +
+				"| [0.0.8](https://github.com/ironsheep/PNut-Fusion/tree/v0.0.8/docs/coverage/0.0.8) | 50.0% | not recorded | 9 |\n",
+			"[**The report of 0.1.0**](0.1.0/README.md)",
+		} {
+			if !strings.Contains(front, want) {
+				t.Errorf("the front page lacks %q:\n%s", want, front)
+			}
+		}
+		// A release with none of a chip's figures has no row in its table.
+		p1, _, _ := strings.Cut(front, "## Propeller 2")
+		if strings.Contains(p1, "0.0.9") || !strings.Contains(p1, "| [0.1.0](0.1.0/README.md) | 19 |") {
+			t.Errorf("the table of the Propeller 1:\n%s", p1)
 		}
 	}
-	gaps := f.read("docs/coverage/0.1.0/gaps.html")
-	if !strings.Contains(gaps, "a</a>") || !strings.Contains(gaps, "no test calls F with a positive argument") {
-		t.Errorf("gaps.html lacks the region or the reason:\n%s", gaps)
+	gaps := f.read("docs/coverage/0.1.0/gaps.md")
+	for _, want := range []string{"| [a](#a) | 2 of 3 | 66.7% | 1 | 0 | 0 | 0 |", "## a\n",
+		"| [a.go:4](https://github.com/ironsheep/PNut-Fusion/blob/v0.1.0/a/a.go#L4) | `F` | needs-test | no test calls F with a positive argument | `{ return 1 ; }` |"} {
+		if !strings.Contains(gaps, want) {
+			t.Errorf("gaps.md lacks %q:\n%s", want, gaps)
+		}
 	}
-	if _, err := os.Stat(filepath.Join(f.root, "docs/coverage/0.0.9")); err == nil {
-		t.Error("the older release's detail was kept in the tree")
-	}
-	// Running again for the same release replaces its row.
-	if code, _, errw := f.run("-report", "docs/coverage", "-version", "0.1.0"); code != 0 {
-		t.Fatalf("second report: exit %d: %s", code, errw)
-	}
-	if strings.Count(f.read("docs/coverage/history.json"), `"version"`) != 2 {
-		t.Errorf("history = %s", f.read("docs/coverage/history.json"))
+	if f.read("docs/coverage/0.0.9/README.md") != "kept" || f.read("docs/coverage/0.0.8/gaps.html") != "old" {
+		t.Error("another release's folder was changed")
 	}
 }
 
@@ -330,8 +344,8 @@ func TestReportShowsWhatIsNotClassified(t *testing.T) {
 	if code, _, errw := f.run("-report", "docs/coverage", "-version", "0.1.0"); code != 0 {
 		t.Fatalf("exit %d: %s", code, errw)
 	}
-	if gaps := f.read("docs/coverage/0.1.0/gaps.html"); !strings.Contains(gaps, "<td>not classified</td>") {
-		t.Errorf("gaps.html does not show the block as not classified:\n%s", gaps)
+	if gaps := f.read("docs/coverage/0.1.0/gaps.md"); !strings.Contains(gaps, "| `F` | not classified |  |") {
+		t.Errorf("gaps.md does not show the block as not classified:\n%s", gaps)
 	}
 	want := "coverage: 66.7\nneeds-test: 0\ndefensive: 0\nhost-failure: 0\nnot-classified: 1\nnames: 3 of "
 	if got := f.read("dist/coverage/stats.txt"); !strings.HasPrefix(got, want) {
@@ -366,6 +380,7 @@ func TestReportRefusesWhatCannotBeJudged(t *testing.T) {
 		{"a note of no element", "0.1.0", write(notes, `{"notes":[{"chip":"p3","kind":"instruction","name":"SUB","reason":"a real reason"}]}`), 2, "is no key"},
 		{"two notes of one element", "0.1.0", write(notes, `{"notes":[{"chip":"p2","kind":"instruction","name":"SUB","reason":"a real reason"},{"chip":"p2","kind":"instruction","name":"SUB","reason":"a real reason"}]}`), 2, "two notes"},
 		{"no OpenSpin report", "0.1.0", remove("dist/p1-refcover/lines.tsv"), 2, "p1-refcover"},
+		{"no P1 corpus", "0.1.0", remove("testdata/p1/CON-tests/MANIFEST"), 2, "MANIFEST"},
 		{"the last release's record is lost", "0.1.0", write("docs/coverage/history.json", `{"releases":[{"version":"0.0.9","coverage":"60.0","needsTest":9,"p1Names":"1/2"}]}`), 2, "language record of 0.0.9"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -375,7 +390,7 @@ func TestReportRefusesWhatCannotBeJudged(t *testing.T) {
 			if code != tt.want || !strings.Contains(errw, tt.stderr) {
 				t.Errorf("exit %d, want %d with %q: %s", code, tt.want, tt.stderr, errw)
 			}
-			if _, err := os.Stat(filepath.Join(f.root, "docs/coverage/index.html")); err == nil {
+			if _, err := os.Stat(filepath.Join(f.root, "docs/coverage/README.md")); err == nil {
 				t.Error("a report was written")
 			}
 		})

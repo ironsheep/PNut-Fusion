@@ -12,7 +12,9 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-This page covers two measures and their history from release to release: which lines of the compiler our tests execute, and which parts of the Spin and PASM languages our regression cases prove.
+This page says how we measure two things: which lines of the compiler our tests execute, and which parts of the Spin and PASM languages our regression cases prove.
+
+**For the figures themselves, go to [Test coverage by release](docs/coverage/README.md)**: every release side by side for each chip, and the full report of each one.
 
 ## Table of Contents
 
@@ -22,8 +24,7 @@ On this Page:
 - [Running coverage](#running-coverage) - the commands, and the exit codes of the checks
 - [The review of unexecuted blocks](#the-review-of-unexecuted-blocks) - the three classes
 - [Language coverage](#language-coverage) - the names and forms of both languages that a regression case proves
-- [The reports](#the-reports) - a one-page summary, and the detail behind it
-- [Coverage history](#coverage-history) - one row per release
+- [The reports](#the-reports) - the progress over all releases, and the report of each
 - [The next gap](#the-next-gap) - where the needs-test blocks are
 - [OpenSpin's coverage](#openspins-coverage) - how much of the P1 reference the P1 corpus reaches, kept apart from the figure above
 
@@ -114,7 +115,7 @@ The list of names and forms is computed from the compiler's own tables, so a nam
 make language-coverage
 ```
 
-It compiles the regression cases in the test process, needs no reference compiler, and writes its pages to `dist/language/`. `summary.html` ends with the largest holes, when there are any. When you add a regression case, this shows what the case covers.
+It compiles the regression cases in the test process, needs no reference compiler, and writes its pages to `dist/language/`. `README.md` there is the summary, and shows where most is missing, when anything is. When you add a regression case, this shows what the case covers.
 
 **What it cannot say:**
 
@@ -125,45 +126,44 @@ It compiles the regression cases in the test process, needs no reference compile
 
 ## The reports
 
-`make coverage-report VERSION=x.y.z` writes the HTML pages to `docs/coverage/`, from the latest `make coverage` and `make p1-refcover` runs:
+The reports are in [docs/coverage](docs/coverage/README.md), as pages GitHub shows as they are:
 
 | Page | What it shows |
 | --- | --- |
-| `index.html` | the history, one line for each release, OpenSpin's lines included |
-| `<version>/summary.html` | one page: the names and forms of each chip by kind, the largest holes, the code of the P1 compiler, of the P2 compiler and of what they share, and what changed since the last release |
-| `<version>/language-p1.html`, `language-p2.html` | every name and form, the uncovered first, with the number of cases that prove it and one of them. An uncovered condition says when a covered one gives the same code, as `IF_LT` and `IF_C` do |
-| `<version>/coverage.html` | the compiler's source, each block marked as covered or not covered |
-| `<version>/gaps.html` | the unexecuted blocks by compiler region, each with its reason |
+| [docs/coverage](docs/coverage/README.md) | the progress: the figures of every release, for each chip and for the code both use, with the change from the release before |
+| `<version>/README.md` | one release: what changed since the last one, the names and forms of each chip by kind, the code of each compiler, and what no reference compiler can judge |
+| `<version>/p1.md` | every name and form of the P1 language, the uncovered first, with the number of cases that prove it and a link to one of them. An uncovered condition says when a covered one gives the same code, as `IF_LT` and `IF_C` do |
+| `<version>/p2-<kind>.md` | the same for the P2 language, one page for each kind: `p2-instructions.md`, `p2-operators.md` and so on |
+| `<version>/gaps.md` | the unexecuted blocks by package, each with its class, its reason and a link to the source line |
 
-The summary counts every statement, and the `go tool cover -func` total counts only those inside a declared function, so the two percentages can differ by 0.1. `Coverage`, in the history and in the table below, is the Go tool's.
+**Every release from 0.4.2 on has a folder that stays.** The links in it lead to the files as they are at that release's tag, so they work once the tag is on GitHub, and a later change to a file does not move them. The reports of 0.1.0 to 0.4.1 are HTML pages at their tags, and the progress page links them. GitHub shows those as source: download one and open it in a browser to read it.
 
-The annotated source shows no execution counts: some change from one run to the next, and leaving them out means two runs that cover the same code write the same report.
+```bash
+# write the report of a release (run make coverage and make p1-refcover first)
+make coverage-report VERSION=x.y.z
+```
 
-## Coverage history
+It writes the release's folder, adds its figures to `docs/coverage/history.json` and writes the progress page from that file. Two runs that cover the same things write the same report. `make release-gate` does this on the tree to be tagged, and passes only when the figures it just measured are the committed ones.
 
-One row for each release, newest first. A row is written from the runs on the tree that is tagged, and `make release-gate` refuses to pass until the row's coverage, needs-test, names and forms match them.
+`Language names`, `Language forms` and OpenSpin's figure are recorded from 0.4.1 on, so the earlier releases say "not recorded".
 
-| Release | Coverage | needs-test | defensive | host-failure | Names | Forms | Detail |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.4.1 | 95.8% (was 95.4%) | 336 (was 352) | 168 | 25 | 1129 of 1341 | 2635 of 3410 | [summary](docs/coverage/0.4.1/summary.html), [gap report](docs/coverage/0.4.1/gaps.html) |
-| 0.4.0 | 95.4% (was 95.0%) | 352 (was 339) | 158 | 25 | – | – | [at the v0.4.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.4.0/docs/coverage/0.4.0) |
-| 0.3.0 | 95.0% (was 94.9%) | 339 (was 329) | 158 | 25 | – | – | [at the v0.3.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.3.0/docs/coverage/0.3.0) |
-| 0.2.0 | 94.9% (was 92.6%) | 329 (was 330) | 106 | 24 | – | – | [at the v0.2.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.2.0/docs/coverage/0.2.0) |
-| 0.1.0 | 92.6% (no previous release) | 330 (no previous release) | 34 | 16 | – | – | [at the v0.1.0 tag](https://github.com/ironsheep/PNut-Fusion/tree/v0.1.0/docs/coverage/0.1.0) |
+The tables of one release count every statement, and the `go tool cover -func` total counts only those inside a declared function, so the two percentages can differ by 0.1. `All code`, in the progress, is the Go tool's.
 
-`Names` and `Forms` count the elements of both chips' languages that a regression case proves. They are recorded from 0.4.1 on, so the earlier releases show a dash.
+To see the compiler's source with each block marked as covered or not, run this after `make coverage`. The page is for your own use and is not part of the report:
 
-The tree keeps the detail of the current release only; an older release's detail is at its tag.
+```bash
+go tool cover -html=dist/coverage/coverage.out
+```
 
 ## The next gap
 
 In the languages there is none: since 0.4.2 a regression case proves every name and form of both chips. What no reference compiler can judge is still listed apart ([above](#language-coverage)), and a name or form we add later starts out uncovered.
 
-In the compiler's code the needs-test blocks are not spread evenly. In 0.4.2, `internal/p2/compile` holds 227 of the 335. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The gap report lists each block with its reason.
+In the compiler's code the needs-test blocks are not spread evenly. In 0.4.2, `internal/p2/compile` holds 227 of the 335. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The [gap report](docs/coverage/0.4.2/gaps.md) lists each block with its reason.
 
 ## OpenSpin's coverage
 
-The figures above are PNut-Fusion's own Go code, which since 0.2.0 includes the P1 compiler under `internal/p1`: the release binary links it, so `make coverage` measures it with the rest, and the P1 corpus is one of the suites that exercises it. The Go figure says nothing about OpenSpin. What we can also measure is how much of **OpenSpin**, the compiler the P1 goldens come from, the P1 corpus reaches, which tells us which of its behaviour the goldens pin and which they do not. This measure is kept apart: it is never a row of the history table and never part of the Go percentage.
+The figures above are PNut-Fusion's own Go code, which since 0.2.0 includes the P1 compiler under `internal/p1`: the release binary links it, so `make coverage` measures it with the rest, and the P1 corpus is one of the suites that exercises it. The Go figure says nothing about OpenSpin. What we can also measure is how much of **OpenSpin**, the compiler the P1 goldens come from, the P1 corpus reaches, which tells us which of its behaviour the goldens pin and which they do not. This measure is kept apart: the reports show it in a column of its own, and it is never part of the Go percentage.
 
 Two commands measure and check, the same shape as the Go pair:
 

@@ -35,98 +35,69 @@ func exitCode(t *testing.T, cmd *exec.Cmd) (int, string) {
 	return -1, ""
 }
 
-// rowScript runs tools/coverage-row.sh for version against a Coverage.md with
-// the given content (nothing when md is nil) and a coverage-check record.
-func rowScript(t *testing.T, version string, md *string, stats string) (int, string) {
-	t.Helper()
-	dir := t.TempDir()
-	cmd := exec.Command("sh", filepath.Join(repoRoot(t), "tools", "coverage-row.sh"), version)
-	cmd.Env = append(os.Environ(), "COVERAGE_MD="+filepath.Join(dir, "Coverage.md"), "COVERAGE_STATS="+filepath.Join(dir, "stats.txt"))
-	if md != nil {
-		if err := os.WriteFile(filepath.Join(dir, "Coverage.md"), []byte(*md), 0o644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if stats != "" {
-		if err := os.WriteFile(filepath.Join(dir, "stats.txt"), []byte(stats), 0o644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	return exitCode(t, cmd)
-}
-
+// tools/coverage-row.sh finds a release in the report as the report writes it,
+// and holds its figures to the record of a run where there is one.
 func TestCoverageRowScript(t *testing.T) {
-	const stats = "coverage: 92.6\nneeds-test: 333\ndefensive: 34\nhost-failure: 16\n"
-	const language = stats + "not-classified: 0\nnames: 12 of 15\nforms: 3 of 9\n"
-	table := func(rows ...string) *string {
-		s := "# Coverage\n\n| Version | Coverage | Needs-test |\n|---|---|---|\n" + strings.Join(rows, "\n") + "\n"
-		return &s
+	f := newFixture(t)
+	if code, _, errw := f.run("-report", "docs/coverage", "-version", "0.5.0"); code != 0 {
+		t.Fatalf("report: exit %d: %s", code, errw)
 	}
-	tests := []struct {
-		name    string
-		version string
-		md      *string
-		stats   string
-		want    int
-		stderr  string
+	const record = "dist/coverage/stats.txt"
+	stats := f.read(record)
+	for _, tt := range []struct {
+		name     string
+		version  string
+		from, to string // an edit of the record of the run
+		want     int
+		output   string
 	}{
-		{"the row matches", "0.1.0", table("| 0.1.0 | 92.6% | 333 |"), stats, 0, ""},
-		{"the row matches beside the previous release", "0.1.0", table("| `v0.1.0` | 92.6% (was 91.0%) | 333 (was 340) | [detail](x) |", "| 0.0.9 | 1.0% | 1 |"), stats, 0, ""},
-		{"no row for the version", "0.1.0", table("| 0.0.9 | 92.6% | 333 |"), stats, 1, "no row for 0.1.0"},
-		{"no Coverage.md", "0.1.0", nil, stats, 1, "does not exist"},
-		{"the coverage differs in the first decimal", "0.1.0", table("| 0.1.0 | 92.7% | 333 |"), stats, 1, "92.7% for 0.1.0; the latest run measured 92.6%"},
-		{"the needs-test count differs", "0.1.0", table("| 0.1.0 | 92.6% | 332 |"), stats, 1, "needs-test 332"},
-		{"a coverage figure with a second decimal", "0.1.0", table("| 0.1.0 | 92.65% | 333 |"), stats, 1, "is not"},
-		{"another version's row is not taken for this one", "0.1.1", table("| 0.1.0 | 92.6% | 333 |"), stats, 1, "no row for 0.1.1"},
-		{"no record of a run", "0.1.0", table("| 0.1.0 | 92.6% | 333 |"), "", 2, "no record"},
-		{"the language counts match", "0.5.0", table("| 0.5.0 | 92.6% | 333 | 34 | 16 | 12 of 15 (was 11 of 15) | 3 of 9 | x |"), language, 0, "names 12 of 15, forms 3 of 9"},
-		{"the names differ", "0.5.0", table("| 0.5.0 | 92.6% | 333 | 34 | 16 | 12 of 16 | 3 of 9 | x |"), language, 1, "names '12 of 16' for 0.5.0; the latest run measured 12 of 15"},
-		{"the forms differ", "0.5.0", table("| 0.5.0 | 92.6% | 333 | 34 | 16 | 12 of 15 | 33 of 9 | x |"), language, 1, "the latest run measured 3 of 9"},
-		{"a row with no language counts", "0.5.0", table("| 0.5.0 | 92.6% | 333 | 34 | 16 | – | – | x |"), language, 1, "names '–'"},
-		{"no version", "", table("| 0.1.0 | 92.6% | 333 |"), stats, 2, "usage"},
-	}
-	for _, tt := range tests {
+		{"the run's figures", "0.5.0", "", "", 0, "holds 0.5.0: coverage 66.7%, needs-test 1"},
+		{"a leading v", "v0.5.0", "", "", 0, "holds 0.5.0"},
+		{"other coverage", "0.5.0", "coverage: 66.7", "coverage: 66.8", 1, "coverage 66.7 for 0.5.0; the latest run measured 66.8"},
+		{"another needs-test count", "0.5.0", "needs-test: 1", "needs-test: 2", 1, "needs-test 1 for 0.5.0; the latest run measured 2"},
+		{"other names", "0.5.0", "names: 3 of", "names: 4 of", 1, "says names 3 of"},
+		{"other forms", "0.5.0", "forms: 0 of", "forms: 1 of", 1, "says forms 0 of"},
+		{"a release the report does not have", "0.5.1", "", "", 1, "no figures for 0.5.1"},
+		{"the start of a version", "0.5", "", "", 1, "no figures for 0.5"},
+		{"no version", "", "", "", 2, "usage"},
+	} {
 		t.Run(tt.name, func(t *testing.T) {
-			code, out := rowScript(t, tt.version, tt.md, tt.stats)
-			if code != tt.want {
-				t.Fatalf("exit %d, want %d: %s", code, tt.want, out)
+			if !strings.Contains(stats, tt.from) {
+				t.Fatalf("the record does not hold %q:\n%s", tt.from, stats)
 			}
-			if !strings.Contains(out, tt.stderr) {
-				t.Errorf("output lacks %q: %s", tt.stderr, out)
+			f.write(record, strings.Replace(stats, tt.from, tt.to, 1))
+			if code, out := f.row(tt.version); code != tt.want || !strings.Contains(out, tt.output) {
+				t.Errorf("exit %d, want %d with %q: %s", code, tt.want, tt.output, out)
 			}
 		})
 	}
-}
-
-// With no record of a run, the row is held to the release's entry of the
-// committed history, whose language counts are one for each chip.
-func TestCoverageRowScriptReadsTheHistory(t *testing.T) {
-	h := history{Releases: []release{
-		{Version: "0.4.0", Coverage: "95.4", NeedsTest: 352},
-		{Version: "0.5.0", Coverage: "92.6", NeedsTest: 333, P1Names: count{2, 5}, P2Names: count{10, 10}, P1Forms: count{1, 4}, P2Forms: count{2, 5}},
-	}}
-	dir := t.TempDir()
-	if err := h.write(filepath.Join(dir, historyName)); err != nil {
+	// The release workflow runs no coverage.
+	if err := os.Remove(filepath.Join(f.root, filepath.FromSlash(record))); err != nil {
 		t.Fatal(err)
 	}
-	for _, tt := range []struct {
-		version, row string
-		want         int
-	}{
-		{"0.4.0", "| 0.4.0 | 95.4% | 352 | 158 | 25 | – | – | x |", 0},
-		{"0.5.0", "| 0.5.0 | 92.6% | 333 | 34 | 16 | 12 of 15 | 3 of 9 | x |", 0},
-		{"0.5.0", "| 0.5.0 | 92.6% | 333 | 34 | 16 | 12 of 15 | 2 of 9 | x |", 1},
-	} {
-		md := filepath.Join(dir, "Coverage.md")
-		if err := os.WriteFile(md, []byte(tt.row+"\n"), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		cmd := exec.Command("sh", filepath.Join(repoRoot(t), "tools", "coverage-row.sh"), tt.version)
-		cmd.Env = append(os.Environ(), "COVERAGE_MD="+md, "COVERAGE_STATS="+filepath.Join(dir, "none"), "COVERAGE_HISTORY="+filepath.Join(dir, historyName))
-		if code, out := exitCode(t, cmd); code != tt.want {
-			t.Errorf("%s: exit %d, want %d: %s", tt.row, code, tt.want, out)
-		}
+	if code, out := f.row("0.5.0"); code != 0 {
+		t.Errorf("no record of a run: exit %d: %s", code, out)
 	}
+	if err := os.Remove(filepath.Join(f.root, "docs/coverage/0.5.0/README.md")); err != nil {
+		t.Fatal(err)
+	}
+	if code, out := f.row("0.5.0"); code != 1 || !strings.Contains(out, "has no README.md") {
+		t.Errorf("a release whose folder is gone: exit %d: %s", code, out)
+	}
+	if err := os.RemoveAll(filepath.Join(f.root, "docs")); err != nil {
+		t.Fatal(err)
+	}
+	if code, out := f.row("0.5.0"); code != 2 || !strings.Contains(out, "there is no report") {
+		t.Errorf("no report: exit %d: %s", code, out)
+	}
+}
+
+// row runs tools/coverage-row.sh in the fixture's folder.
+func (f *fixture) row(version string) (int, string) {
+	f.t.Helper()
+	cmd := exec.Command("sh", filepath.Join(repoRoot(f.t), "tools", "coverage-row.sh"), version)
+	cmd.Dir = f.root
+	return exitCode(f.t, cmd)
 }
 
 // TestReportFilesAreNotIgnored runs git check-ignore with the repository's own
@@ -143,14 +114,11 @@ func TestReportFilesAreNotIgnored(t *testing.T) {
 		return code == 0
 	}
 	for _, p := range []string{
-		"docs/coverage/index.html",
+		"docs/coverage/README.md",
 		"docs/coverage/history.json",
-		"docs/coverage/0.1.0/coverage.html",
-		"docs/coverage/0.1.0/gaps.html",
-		"docs/coverage/0.1.0/summary.html",
-		"docs/coverage/0.1.0/language-p2.html",
+		"docs/coverage/0.1.0/README.md",
+		"docs/coverage/0.1.0/gaps.md",
 		"docs/coverage/0.1.0/language.tsv",
-		"docs/coverage/0.1.0/coverage.out",
 	} {
 		if ignored(p) {
 			t.Errorf("%s is ignored; the committed report would lose it", p)

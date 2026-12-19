@@ -41,6 +41,7 @@ Additional pages:
 - [PNut-Fusion Theory of Operations](docs/theory-of-operations.md) - how the two compilers work, from source file to image
 - [PNut-Fusion Repository notes](BUILD-RUN.md) - how to build, run tests, etc.
 - [PNut-Fusion Testing](Testing.md) - how to compare a release against PNut
+- [PNut-Fusion Test coverage by release](docs/coverage/README.md) - what the tests prove of each compiler, release by release
 - [PNut-Fusion Coverage notes](Coverage.md) - how we measure what the regression suite exercises
 - [PNut-Fusion Packaging](PACKAGING.md) - how a release is built and published
 - [PNut-Fusion ChangeLog](CHANGELOG.md) - history of releases (including what's new in this release)

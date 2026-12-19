@@ -13,8 +13,8 @@
 
 # Code coverage profiles and other test artifacts
 *.out
-# The release coverage report is committed: docs/coverage/ holds the history
-# index and the current release's detail, which includes generated HTML.
+# The coverage report is committed: docs/coverage/ holds the progress over all
+# releases and a folder for each.
 !/docs/coverage/**
 /coverage.html
 /coverage.txt

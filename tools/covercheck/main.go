@@ -39,9 +39,10 @@
 //	-list-stale            write the reviewed entries whose block is no longer
 //	                       unexecuted
 //	-merge-reviewed FILE   merge a classified entries file into the review
-//	-report DIR            write the HTML report for -version under DIR, its
-//	                       summary first: the languages' names and forms that
-//	                       are covered, and the compiler's own code. A block
+//	-report DIR            write the report for -version to its folder under
+//	                       DIR, as Markdown: the languages' names and forms
+//	                       that are covered, and the compiler's own code. DIR's
+//	                       README.md shows the figures of every release. A block
 //	                       with no review is reported and stops nothing
 //	-language-report DIR   write the languages' pages alone, of a run of the
 //	                       suites that measured no code (make language-coverage)
@@ -110,7 +111,7 @@ func parseFlags(args []string, errw io.Writer) (options, error) {
 	fs.BoolVar(&o.emitUnlisted, "emit-unlisted", false, "write the unreviewed blocks as entries to classify, and exit 0")
 	fs.BoolVar(&o.listStale, "list-stale", false, "write the reviewed entries whose block no longer goes unexecuted, and exit 0")
 	fs.StringVar(&o.mergeReviewed, "merge-reviewed", "", "merge the classified entries in `file` into the review")
-	fs.StringVar(&o.report, "report", "", "write the HTML report under `dir`; needs -version")
+	fs.StringVar(&o.report, "report", "", "write the release's report under `dir`; needs -version")
 	fs.StringVar(&o.version, "version", "", "the release the report or summary is for")
 	fs.BoolVar(&o.summary, "summary", false, "print the release-gate summary line; needs -version")
 	fs.StringVar(&o.generateReview, "generate-review", "", "with -gcov, write to `file` the review of the report's unexecuted and partial lines, from the review TSVs given as arguments")

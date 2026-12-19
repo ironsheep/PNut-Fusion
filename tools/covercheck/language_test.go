@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -89,15 +90,20 @@ func TestJudgeLanguage(t *testing.T) {
 	if !slices.Equal(l.delisted, []langform.Key{gone}) || !slices.Equal(l.staleNotes, []langform.Key{add, gone}) {
 		t.Errorf("delisted %v, notes out of date %v", l.delisted, l.staleNotes)
 	}
-	d := l.detail("0.6.0", langform.P1)
-	if want := []string{"Instructions: ADD", "Instructions: ADD, immediate"}; !slices.Equal(d.New, want) {
-		t.Errorf("newly covered %q, want %q", d.New, want)
+	var gained, lost []langform.Key
+	for _, e := range l.changed {
+		if e.isNew {
+			gained = append(gained, e.Key)
+		}
+		if e.lost {
+			lost = append(lost, e.Key)
+		}
 	}
-	if want := []string{"Instructions: NOP"}; !slices.Equal(d.Lost, want) {
-		t.Errorf("no longer covered %q, want %q", d.Lost, want)
+	if !slices.Equal(gained, []langform.Key{add, addImm}) || !slices.Equal(lost, []langform.Key{nop}) {
+		t.Errorf("newly covered %v, no longer covered %v", gained, lost)
 	}
-	if noted := l.detail("0.6.0", langform.P2).Noted; len(noted) != 1 || noted[0].Reason != "no reference" {
-		t.Errorf("noted %v", noted)
+	if len(l.noted) != 1 || l.noted[0].Key != left || l.noted[0].note != "no reference" {
+		t.Errorf("noted %v", l.noted)
 	}
 	tables, holes := l.tables()
 	if got := tables[0].Rows[0]; got.Change != "+2 −1" || got.Names != "1 of 3" || got.FormsPercent != "50.0%" {
@@ -134,19 +140,20 @@ func TestSameCodeIsMarked(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for chip, want := range map[langform.Chip]map[string]string{
+	want := map[langform.Chip]map[string]string{
 		langform.P1: {"IF_B": "IF_C", "IF_C": "", "IF_E": "", "IF_Z": ""},
 		langform.P2: {"IF_B": "", "IF_C": "", "IF_E": "", "IF_Z": "IF_E"},
-	} {
+	}
+	for _, g := range l.groups {
 		got := make(map[string]string)
-		for _, r := range l.detail("0.6.0", chip).Groups[0].Rows {
-			got[r.Name] = r.SameAs
+		for _, e := range g.elements {
+			got[e.Key.Name] = e.sameAs
 		}
-		if !maps.Equal(got, want) {
-			t.Errorf("%v: %v, want %v", chip, got, want)
+		if !maps.Equal(got, want[g.chip]) {
+			t.Errorf("%v: %v, want %v", g.chip, got, want[g.chip])
 		}
-		if names, _ := l.totals(chip); names != (count{1, 4}) {
-			t.Errorf("%v: %v names covered, want 1 of 4", chip, names)
+		if g.names != (count{1, 4}) {
+			t.Errorf("%v: %v names covered, want 1 of 4", g.chip, g.names)
 		}
 	}
 }
@@ -186,12 +193,12 @@ func TestCompilerRows(t *testing.T) {
 	regions := []region{{"internal/p1/a", 10, 9}, {"internal/p2/b", 20, 10}, {"cmd/pnuts", 5, 5}}
 	const funcs = "m/internal/p1/a/a.go:3:\tF\t\t100.0%\nm/internal/p2/b/b.go:3:\tG\t0.0%\nm/internal/p2/b/b.go:9:\tH\t50.0%\nm/cmd/pnuts/main.go:1:\tmain\t100.0%\ntotal:\t(statements)\t68.6%\n"
 	want := []compilerRow{
-		{"P1 compiler", "9 of 10", "90.0%", "1 of 1", "1 of 1", "–"},
-		{"P2 compiler", "10 of 20", "50.0%", "1 of 2", "0 of 2", "–"},
-		{"Shared code", "5 of 5", "100.0%", "1 of 1", "1 of 1", "–"},
-		{"Total", "24 of 35", "68.6%", "3 of 4", "2 of 4", "was 60.0%"},
+		{"P1 compiler", "9 of 10", "90.0%", "1 of 1", "1 of 1"},
+		{"P2 compiler", "10 of 20", "50.0%", "1 of 2", "0 of 2"},
+		{"Shared code", "5 of 5", "100.0%", "1 of 1", "1 of 1"},
+		{"Total", "24 of 35", "68.6%", "3 of 4", "2 of 4"},
 	}
-	if got := compilerRows(regions, funcs, "m", "was 60.0%"); !slices.Equal(got, want) {
+	if got := compilerRows(regions, funcs, "m"); !slices.Equal(got, want) {
 		t.Errorf("got  %+v\nwant %+v", got, want)
 	}
 }
@@ -200,6 +207,7 @@ func TestCompilerRows(t *testing.T) {
 // same ones, and a second run writes the same bytes.
 func TestReportFiguresAgree(t *testing.T) {
 	f := newFixture(t)
+	f.write("testdata/p2/SPIN-tests/add.spin2", "PUB main()\n")
 	code, out, errw := f.run("-report", "docs/coverage", "-version", "0.5.0")
 	if code != 0 {
 		t.Fatalf("exit %d: %s", code, errw)
@@ -221,13 +229,13 @@ func TestReportFiguresAgree(t *testing.T) {
 		}
 	}
 	for file, want := range map[string]string{
-		"docs/coverage/0.5.0/summary.html":     fmt.Sprintf("2 of %d</td>", p1),
-		"docs/coverage/0.5.0/language-p1.html": fmt.Sprintf("2 of %d names covered", p1),
-		"docs/coverage/0.5.0/language-p2.html": fmt.Sprintf("1 of %d names covered", p2),
-		"docs/coverage/history.json":           fmt.Sprintf(`"statements":"2/3","openspin":"2/4","p1Names":"2/%d"`, p1),
-		"docs/coverage/index.html":             fmt.Sprintf("1 of %d (0.", p2),
-		"dist/coverage/stats.txt":              fmt.Sprintf("names: 3 of %d\n", p1+p2),
-		"docs/coverage/0.5.0/language.tsv":     languageRecord,
+		"docs/coverage/0.5.0/README.md":          fmt.Sprintf("| Propeller 2 | Language names | 1 of %d |", p2),
+		"docs/coverage/0.5.0/p1.md":              fmt.Sprintf("2 of %d names covered", p1),
+		"docs/coverage/0.5.0/p2-instructions.md": "| `ADD` |  | 1 | [SPIN/add][1] |\n",
+		"docs/coverage/history.json":             fmt.Sprintf(`"statements":"2/3","sharedCode":"2/3","openspin":"2/4","p1Cases":19,"p1Names":"2/%d"`, p1),
+		"docs/coverage/README.md":                fmt.Sprintf("| 1 of %d |", p2),
+		"dist/coverage/stats.txt":                fmt.Sprintf("names: 3 of %d\n", p1+p2),
+		"docs/coverage/0.5.0/language.tsv":       languageRecord,
 	} {
 		if !strings.Contains(f.read(file), want) {
 			t.Errorf("%s lacks %q", file, want)
@@ -236,11 +244,14 @@ func TestReportFiguresAgree(t *testing.T) {
 	if want := fmt.Sprintf("2 of %d", p1); !strings.Contains(out, want) || !strings.Contains(out, "first figures") {
 		t.Errorf("the printed summary lacks %q or its first figures:\n%s", want, out)
 	}
-	page := f.read("docs/coverage/0.5.0/language-p1.html")
-	if got, want := strings.Count(page, "<tr class=\"gap\">"), p1-2+p1Forms; got != want {
+	if want := "[1]: https://github.com/ironsheep/PNut-Fusion/blob/v0.5.0/testdata/p2/SPIN-tests/add.spin2\n"; !strings.HasSuffix(f.read("docs/coverage/0.5.0/p2-instructions.md"), want) {
+		t.Errorf("the page does not end with the link %q", want)
+	}
+	page := f.read("docs/coverage/0.5.0/p1.md")
+	if got, want := strings.Count(page, "| 0 | **not covered**"), p1-2+p1Forms; got != want {
 		t.Errorf("%d rows of uncovered names and forms, want %d", got, want)
 	}
-	if !strings.Contains(page, `<tr class="single"><td><code>PI</code></td><td></td><td class="n">1</td><td>PROGRAMS/pi (expected file corrects the reference)`) {
+	if !strings.Contains(page, "| `PI` |  | 1 | PROGRAMS/pi (expected file corrects the reference) |") {
 		t.Error("PI is not shown as resting on one case that corrects the reference")
 	}
 	before := map[string]string{}
@@ -249,9 +260,10 @@ func TestReportFiguresAgree(t *testing.T) {
 		data, _ := os.ReadFile(file)
 		before[file] = string(data)
 	}
-	if len(before) != 6 {
-		t.Errorf("%d files in the release's folder, want 6", len(before))
+	if len(before) < 4 {
+		t.Errorf("%d files in the release's folder", len(before))
 	}
+	f.checkLinks("docs/coverage")
 	f.run("-report", "docs/coverage", "-version", "0.5.0")
 	for file, text := range before {
 		if data, _ := os.ReadFile(file); string(data) != text {
@@ -288,17 +300,72 @@ func TestReportComparesWithTheTag(t *testing.T) {
 		if code, _, errw := f.run("-report", "docs/coverage", "-version", version); code != 0 {
 			t.Fatalf("%s: exit %d: %s", version, code, errw)
 		}
-		return f.read("docs/coverage/" + version + "/language-p2.html")
+		return f.read("docs/coverage/"+version+"/README.md") + f.read("docs/coverage/"+version+"/p2-instructions.md")
 	}
 	report("0.5.0")
 	f.tag("0.5.0")
 	f.write("docs/coverage/0.5.0/language.tsv", strings.Replace(languageRecord, "p2 instruction ADD", "p2 instruction SUB", 1))
 	f.write("dist/coverage/language.tsv", strings.Replace(languageRecord, "p2 instruction ADD", "p2 instruction XOR", 1))
-	for range 2 { // the second run finds the last release's folder gone from the tree
-		page := report("0.6.0")
-		for _, want := range []string{"<h2>Covered at 0.5.0 and not now</h2>\n<ul>\n<li>Instructions: ADD</li>\n</ul>", "<h2>Newly covered since 0.5.0</h2>\n<ul>\n<li>Instructions: XOR</li>\n</ul>"} {
-			if !strings.Contains(page, want) {
-				t.Errorf("the page lacks %q", want)
+	for range 2 {
+		pages := report("0.6.0")
+		for _, want := range []string{
+			"covered now and not at 0.5.0: **1**.",
+			"covered at 0.5.0 and not now: **1**.",
+			"## Covered at 0.5.0 and not now\n\n- P2 Instructions: ADD\n",
+			"| `ADD` |  | 0 | **not covered**, and was at 0.5.0 |  |\n",
+			"| `XOR` |  | 1 | SPIN/add | new |\n",
+		} {
+			if !strings.Contains(pages, want) {
+				t.Errorf("the pages lack %q", want)
+			}
+		}
+	}
+}
+
+var (
+	pageLink      = regexp.MustCompile(`\]\(([^)]*)\)`)
+	pageReference = regexp.MustCompile(`\]\[(\d+)\]`)
+	pageHeading   = regexp.MustCompile(`(?m)^#+ (.*)$`)
+)
+
+// checkLinks requires every link between the pages under a folder to lead to a
+// page that is there, and to a heading it has.
+func (f *fixture) checkLinks(folder string) {
+	f.t.Helper()
+	headings := map[string]map[string]bool{}
+	pages := map[string]string{}
+	root := filepath.Join(f.root, filepath.FromSlash(folder))
+	err := filepath.WalkDir(root, func(file string, _ os.DirEntry, err error) error {
+		if err != nil || filepath.Ext(file) != ".md" {
+			return err
+		}
+		data, err := os.ReadFile(file)
+		pages[file], headings[file] = string(data), map[string]bool{}
+		for _, m := range pageHeading.FindAllStringSubmatch(pages[file], -1) {
+			headings[file][anchor(m[1])] = true
+		}
+		return err
+	})
+	if err != nil || len(pages) == 0 {
+		f.t.Fatalf("%d pages under %s: %v", len(pages), folder, err)
+	}
+	for file, text := range pages {
+		for _, m := range pageLink.FindAllStringSubmatch(text, -1) {
+			if strings.HasPrefix(m[1], "https://") || strings.HasSuffix(m[1], "/Coverage.md") {
+				continue
+			}
+			target, place, hasPlace := strings.Cut(m[1], "#")
+			at := file
+			if target != "" {
+				at = filepath.Join(filepath.Dir(file), filepath.FromSlash(target))
+			}
+			if headings[at] == nil || hasPlace && !headings[at][place] {
+				f.t.Errorf("%s links %s, which is not there", filepath.Base(file), m[1])
+			}
+		}
+		for _, m := range pageReference.FindAllStringSubmatch(text, -1) {
+			if !strings.Contains(text, "\n["+m[1]+"]: ") {
+				f.t.Errorf("%s has no target %s", filepath.Base(file), m[1])
 			}
 		}
 	}
@@ -308,6 +375,7 @@ func TestReportComparesWithTheTag(t *testing.T) {
 // said of the compiler's code.
 func TestLanguageReport(t *testing.T) {
 	f := newFixture(t)
+	f.write("testdata/p2/SPIN-tests/add.spin2", "PUB main()\n")
 	if err := os.Remove(filepath.Join(f.root, "dist/coverage/coverage.out")); err != nil {
 		t.Fatal(err)
 	}
@@ -315,11 +383,9 @@ func TestLanguageReport(t *testing.T) {
 	if code != 0 || !strings.Contains(out, "P2 language") || strings.Contains(out, "The compiler itself") {
 		t.Fatalf("exit %d: %s%s", code, out, errw)
 	}
-	for _, name := range []string{"summary.html", "language-p1.html", "language-p2.html"} {
-		f.read("dist/language/" + name)
-	}
-	if strings.Contains(f.read("dist/language/summary.html"), "gaps.html") {
-		t.Error("the summary links a page that was not written")
+	f.checkLinks("dist/language")
+	if page := f.read("dist/language/p2-instructions.md"); !strings.HasSuffix(page, "[1]: ../../testdata/p2/SPIN-tests/add.spin2\n") {
+		t.Errorf("the page does not end with the link to the case in the tree:\n%s", page[max(0, len(page)-200):])
 	}
 	if err := os.Remove(filepath.Join(f.root, "dist/coverage/language.tsv")); err != nil {
 		t.Fatal(err)

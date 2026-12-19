@@ -311,7 +311,7 @@ It runs thirteen steps, in order:
 1. `make p1-refcover`, how much of OpenSpin the P1 corpus reaches
 1. `make coverage-compare`, which fails when any of those figures is worse than at the last release, or when a name or form covered then is not covered now. A gap that was there before stops nothing: [Coverage.md](Coverage.md#what-stops-a-release) has the rule
 1. `make coverage-report`, then a check that the report files are not ignored by git
-1. `tools/coverage-row.sh`, which requires [Coverage.md](Coverage.md) to carry a row for the version with the figures just measured
+1. `tools/coverage-row.sh`, which requires the [coverage report](docs/coverage/README.md) to hold the version, with the figures just measured
 1. `tools/changelog-section.sh`, which requires [CHANGELOG.md](CHANGELOG.md) to carry a section for the version
 
 A missing reference compiler, OpenSpin, `spinc` or OpenSpin coverage build fails the gate; none is ever skipped. Any edit after a run means running it again.

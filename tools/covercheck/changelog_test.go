@@ -21,39 +21,6 @@ func sectionScript(t *testing.T, version, changelog string) (int, string) {
 	return exitCode(t, cmd)
 }
 
-// With no coverage-check record, as on the release runner, tools/coverage-row.sh
-// takes the figures from the committed report's history.
-func TestCoverageRowFromReportHistory(t *testing.T) {
-	const history = "{\n \"releases\": [\n  {\"version\":\"0.1.0\",\"coverage\":\"92.6\",\"needsTest\":333}\n ]\n}\n"
-	run := func(t *testing.T, version, row string) (int, string) {
-		t.Helper()
-		dir := t.TempDir()
-		for name, text := range map[string]string{
-			"Coverage.md":  "| Version | Coverage | Needs-test |\n|---|---|---|\n" + row + "\n",
-			"history.json": history,
-		} {
-			if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o644); err != nil {
-				t.Fatal(err)
-			}
-		}
-		cmd := exec.Command("sh", filepath.Join(repoRoot(t), "tools", "coverage-row.sh"), version)
-		cmd.Env = append(os.Environ(),
-			"COVERAGE_MD="+filepath.Join(dir, "Coverage.md"),
-			"COVERAGE_STATS="+filepath.Join(dir, "no-such-stats.txt"),
-			"COVERAGE_HISTORY="+filepath.Join(dir, "history.json"))
-		return exitCode(t, cmd)
-	}
-	if code, out := run(t, "0.1.0", "| 0.1.0 | 92.6% | 333 |"); code != 0 {
-		t.Errorf("a row equal to the history: exit %d: %s", code, out)
-	}
-	if code, out := run(t, "0.1.0", "| 0.1.0 | 92.5% | 333 |"); code != 1 || !strings.Contains(out, "latest run measured 92.6%") {
-		t.Errorf("a row that differs from the history: exit %d: %s", code, out)
-	}
-	if code, out := run(t, "0.2.0", "| 0.2.0 | 92.6% | 333 |"); code != 2 || !strings.Contains(out, "no coverage and needs-test figures for 0.2.0") {
-		t.Errorf("a version the history lacks: exit %d: %s", code, out)
-	}
-}
-
 func TestChangelogSectionScript(t *testing.T) {
 	const log = "# Changelog\n\n" +
 		"## [0.1.10] - 2026-12-09\n\nThe tenth patch.\n\n" +

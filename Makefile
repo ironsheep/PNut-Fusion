@@ -10,7 +10,7 @@
 #   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, LANG-EXCEPT, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
 #   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
-#   make coverage-report VERSION=x.y.z  the HTML report (history index, summary, the languages' names and forms, go tool cover -html, gap report by compiler region) -> docs/coverage/; needs make coverage and make p1-refcover runs
+#   make coverage-report VERSION=x.y.z  the release's report (summary, the languages' names and forms, the code no test runs) -> docs/coverage/<version>/, and the progress over all releases -> docs/coverage/README.md; needs make coverage and make p1-refcover runs
 #   make coverage-compare VERSION=x.y.z  fails when the coverage of our code, of OpenSpin or of a language's names and forms is worse than at the last release, and names what; exit 0 nothing is worse, 1 something is, 2 not evaluable
 #   make language-coverage  which names and forms of the two languages the golden suites prove, from one in-process run -> dist/language/
 #   make release-gate VERSION=x.y.z  the thirteen checks that must pass on the committed tree before it is tagged, P2 and P1; run locally, stops at the first failure
@@ -263,13 +263,12 @@ coverage:
 coverage-check:
 	go run ./tools/covercheck -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -stats $(COVSTATS)
 
-# The report for one release: the summary, every name and form of each chip's
-# language, the annotated source (go tool cover -html, with the execution counts
-# left out), the gap report by compiler region and the history index, in
-# docs/coverage/<version>/. covercheck writes all of it from the latest make
-# coverage and make p1-refcover runs, so two runs that cover the same things give
-# the same bytes. Detail for older releases lives at their tags, so only the
-# current one is kept in the tree.
+# The report for one release, as Markdown, in docs/coverage/<version>/: the
+# summary, every name and form of each chip's language, and the code no test runs
+# by package. docs/coverage/README.md shows every release's figures beside the
+# others'. covercheck writes all of it from the latest make coverage and make
+# p1-refcover runs, so two runs that cover the same things give the same bytes.
+# The folders of the other releases are left as they are.
 coverage-report:
 	@[ "$(origin VERSION)" = "command line" ] || { echo "coverage-report: pass the release, VERSION=x.y.z" >&2; exit 2; }
 	go run ./tools/covercheck -report $(COVREPORT) -version $(VERSION) -profile $(COVPROFILE) -func $(COVFUNC) -stamp $(COVSTAMP) -reviewed $(COVREVIEW) -language $(COVLANG) -language-notes $(COVNOTES) -openspin $(P1_REFCOVER) -stats $(COVSTATS)
@@ -353,7 +352,7 @@ release-gate:
 	@files=$$(find $(COVREPORT) -type f); [ -n "$$files" ] || { echo "release-gate: step 11: no files under $(COVREPORT)" >&2; exit 1; }; \
 		hits=$$(git check-ignore --no-index $$files); rc=$$?; \
 		[ $$rc -eq 1 ] || { echo "release-gate: step 11: git check-ignore (exit $$rc) reports ignored report files:" >&2; echo "$$hits" >&2; exit 1; }
-	@echo "release-gate $(VERSION): 12/13 Coverage.md row"
+	@echo "release-gate $(VERSION): 12/13 the report holds the release"
 	@tools/coverage-row.sh $(VERSION)
 	@echo "release-gate $(VERSION): 13/13 CHANGELOG.md section"
 	@[ -x tools/changelog-section.sh ] || { echo "release-gate: step 13: tools/changelog-section.sh is missing or not executable" >&2; exit 1; }

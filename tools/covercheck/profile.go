@@ -286,13 +286,6 @@ type region struct {
 	covered int
 }
 
-func (r region) percent() float64 {
-	if r.stmts == 0 {
-		return 100
-	}
-	return 100 * float64(r.covered) / float64(r.stmts)
-}
-
 // regions totals statements per package directory, sorted by directory.
 func regions(blocks []block) []region {
 	byDir := map[string]*region{}
