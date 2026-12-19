@@ -1,0 +1,59 @@
+' PASM2 conditions: the names that say a condition in another way.
+'
+' A condition is four bits, one for each state of the C and Z flags. The
+' lowest bit stands for C=0 Z=0, then C=0 Z=1, C=1 Z=0, and C=1 Z=1. The
+' instruction runs when the bit of the present state is set. With no bit set it
+' is _ret_: the instruction always runs, then returns. Most conditions have
+' several names, and the MOV lines below differ only in their condition, so a
+' name with the wrong bits changes the image.
+
+DAT
+                org     0
+
+' The four bits, written out
+
+                if_0000         mov     x, #1           ' the same bits as _ret_
+                if_0001         mov     x, #1
+                if_0010         mov     x, #1
+                if_0011         mov     x, #1
+                if_0100         mov     x, #1
+                if_0101         mov     x, #1
+                if_0110         mov     x, #1
+                if_0111         mov     x, #1
+                if_1000         mov     x, #1
+                if_1001         mov     x, #1
+                if_1010         mov     x, #1
+                if_1011         mov     x, #1
+                if_1100         mov     x, #1
+                if_1101         mov     x, #1
+                if_1110         mov     x, #1
+                if_1111         mov     x, #1
+                if_always       mov     x, #1
+
+' After a compare
+
+                if_lt           mov     x, #1
+                if_le           mov     x, #1
+                if_ge           mov     x, #1
+                if_gt           mov     x, #1
+
+' One state of C and Z, or all but one. An x is a flag that does not matter.
+
+                if_x0           mov     x, #1
+                if_not_01       mov     x, #1
+                if_not_10       mov     x, #1
+                if_not_11       mov     x, #1
+
+' Z named before C
+
+                if_nz_or_c      mov     x, #1
+                if_nz_or_nc     mov     x, #1
+                if_z_or_nc      mov     x, #1
+                if_z_eq_c       mov     x, #1
+                if_z_ne_c       mov     x, #1
+
+' _ret_ with a long immediate: the AUGS before the ADD does not return
+
+                _ret_           add     x, ##$12345
+
+x               long    0

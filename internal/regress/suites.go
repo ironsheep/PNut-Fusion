@@ -121,10 +121,23 @@ var (
 	exceptDbgPrefix = []string{"debug_", "isp_", "coverage_debug_"}
 )
 
-// P2Suites is the P2 regression corpus as PNut-TS runs it. Selections and
-// compared artifacts are copied from src/tests/*/*.test.ts, and so are the
-// options, less the element report the jest suites also request: no suite
-// compares that report.
+// debugFirst returns the options opts for a case, with -d before them when its
+// name starts with debug_.
+func debugFirst(opts ...string) func(string, string) []string {
+	return func(base, _ string) []string {
+		if strings.HasPrefix(base, "debug_") {
+			return append([]string{"-d"}, opts...)
+		}
+		return opts
+	}
+}
+
+// P2Suites is the P2 regression corpus. LANG and LANG-EXCEPT are this
+// project's own cases, one for each family of names and forms that no other
+// suite proves. Every other row is a PNut-TS suite, run as PNut-TS runs it:
+// selections and compared artifacts are copied from src/tests/*/*.test.ts, and
+// so are the options, less the element report the jest suites also request: no
+// suite compares that report.
 var P2Suites = []Suite{
 	{Name: "CON", Dir: "CON-tests", Select: notPre, Flow: FlowGolden,
 		Args: fixed("-v", "-l"), Compare: []string{".lst"}},
@@ -178,6 +191,10 @@ var P2Suites = []Suite{
 	{Name: "EXCEPT", Dir: "EXCEPT-tests", Flow: FlowExcept, CheckAbsent: true,
 		Select: func(b string) bool { return !hasAnyPrefixOf(b, exceptDbgPrefix...) && !reExceptChild.MatchString(b) },
 		Args:   fixed()},
+	{Name: "LANG", Dir: "LANG-tests", Flow: FlowGolden, Args: debugFirst(listOpts...), Compare: lstObjBin,
+		// A child_ source is an object that a case uses.
+		Select: func(b string) bool { return !strings.HasPrefix(b, "child_") }},
+	{Name: "LANG-EXCEPT", Dir: "LANG-EXCEPT-tests", Flow: FlowExcept, CheckAbsent: true, Args: debugFirst()},
 	{Name: "LARGE", Dir: "LARGE-tests", Glob: "*/*.spin2", Flow: FlowLarge, CaseGold: ".lst",
 		Args: func(b, _ string) []string {
 			if hasAnyPrefixOf(b, "flash_fs_demo", "demo_octo", "demo_p2gw", "demo_180", "demo_quad") {

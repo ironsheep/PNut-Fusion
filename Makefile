@@ -7,7 +7,7 @@
 #   make release-linux VERSION=x.y.z  builds the release's two Linux binaries, as release.yml builds them, from a clone of HEAD tagged v<VERSION> -> dist/release-linux/ with the sha256 lines of the tag message; HEAD must be committed
 #   make regress-release VERSION=x.y.z  the golden suites against both binaries of release-linux (the amd64 one under emulation on an arm64 host)
 #   make regress-ref the golden suites against the reference pnut-ts at the corpus's REFERENCE level (proves the harness), and each P2 multi-error case's chain on pnut-ts against its .errlist.GOLD (MULTI_ERROR_FLAGS=-update-errlists writes them)
-#   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
+#   make regress-diff the diagnostic cases (EXCEPT, EXCEPT-debug, LANG-EXCEPT, PREPROC warnings) against pnut-ts, line for line, (mNNN) codes included; needs the reference binary, so not in CI
 #   make coverage   one merged, unfiltered coverage profile over make test and every regress suite -> dist/coverage/ (needs the reference binary)
 #   make coverage-check  every unexecuted block must be reviewed in coverage/reviewed.json; exit 0 reviewed, 1 new block, 2 not evaluable, 3 entry without a reason
 #   make coverage-report VERSION=x.y.z  the HTML report (history index, summary, the languages' names and forms, go tool cover -html, gap report by compiler region) -> docs/coverage/; needs make coverage and make p1-refcover runs

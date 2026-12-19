@@ -17,14 +17,14 @@ import (
 //
 //	PNUT_FUSION_DIFF=/usr/local/bin/pnut-ts PNUT_FUSION_REGRESS=1 go -C internal/regress test -run '^TestP2Diff$'
 //
-// The cases are every EXCEPT and EXCEPT-debug source, and the PREPROC sources
-// whose run reports anything on stderr (a warning or an error) in either
-// compiler. A difference passes only when its case is in Declared; the
+// The cases are every EXCEPT, EXCEPT-debug and LANG-EXCEPT source, and the
+// PREPROC sources whose run reports anything on stderr (a warning or an error)
+// in either compiler. A difference passes only when its case is in Declared; the
 // declared list is judged against goldens, so a declared case that happens
 // to agree with the reference here is not stale for this test.
 
 // diffSuites are the suites whose cases are compared, by name.
-var diffSuites = map[string]bool{"EXCEPT": true, "EXCEPT-debug": true, "PREPROC": true}
+var diffSuites = map[string]bool{"EXCEPT": true, "EXCEPT-debug": true, "LANG-EXCEPT": true, "PREPROC": true}
 
 // diffTally counts one suite's cases.
 type diffTally struct {

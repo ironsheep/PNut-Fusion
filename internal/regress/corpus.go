@@ -45,9 +45,9 @@ func SuiteFiles(suite Suite, dir string) ([]string, error) {
 }
 
 // CaseCount returns how many cases the P2 golden corpus has: the files every
-// suite selects under corpusRoot (the testdata/p2 directory), which is what
-// TestP2 compiles and what the corpus's 893/893 pass tally counts. The three
-// fixed cases of TestP2Include are not part of it.
+// suite selects under corpusRoot (the testdata/p2 directory), PNut-TS's cases
+// and this project's own alike. That is what TestP2 compiles and what its pass
+// tally counts. The fixed cases of TestP2Include are not part of it.
 func CaseCount(corpusRoot string) (int, error) {
 	if _, err := os.Stat(corpusRoot); err != nil {
 		return 0, err

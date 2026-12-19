@@ -292,9 +292,9 @@ func (c *caseRun) flowGolden() {
 
 // flowExcept ports EXCEPT-tests/pnut-ts-except.test.ts. Only artifacts
 // with a GOLD are compared; .errout holds stderr and is written only when
-// stderr is non-empty and an .errout.GOLD exists. A generated fixture with
-// no GOLD at all is an error. With CheckAbsent, an artifact with no GOLD
-// must not have been produced.
+// stderr is non-empty and an .errout.GOLD exists. A case with no GOLD at all
+// fails (jest lets a hand-written one pass). With CheckAbsent, an artifact with
+// no GOLD must not have been produced.
 func (c *caseRun) flowExcept() {
 	if c.result.ExitCode != 0 && c.result.ExitCode != 1 {
 		c.fail("unexpected exit code\n%s", c.diagnostics())
@@ -310,9 +310,7 @@ func (c *caseRun) flowExcept() {
 		}
 	}
 	if len(expected) == 0 {
-		if reLangFeatGen.MatchString(strings.TrimPrefix(c.base, "debug_")) {
-			c.fail("%s: generated fixture has no GOLD to compare against", c.base)
-		}
+		c.fail("%s has no GOLD to compare against", c.base)
 	} else {
 		var missing []string
 		for _, ext := range expected {

@@ -27,6 +27,47 @@ func TestSuiteCommandLine(t *testing.T) {
 	}
 }
 
+// TestLangSuites pins which sources of this project's own P2 suites are cases
+// and the options each is built with.
+func TestLangSuites(t *testing.T) {
+	for _, tc := range []struct {
+		suite string
+		files []string
+		want  [][]string // each case's command line, less its file's folder
+	}{
+		{"LANG", []string{"child_leaf", "debug_commands", "operators"}, [][]string{
+			{"-d", "-v", "-l", "-O", "--", "debug_commands.spin2"},
+			{"-v", "-l", "-O", "--", "operators.spin2"},
+		}},
+		{"LANG-EXCEPT", []string{"dat_file_missing", "debug_slow_clock"}, [][]string{
+			{"--", "dat_file_missing.spin2"},
+			{"-d", "--", "debug_slow_clock.spin2"},
+		}},
+	} {
+		t.Run(tc.suite, func(t *testing.T) {
+			i := slices.IndexFunc(P2Suites, func(s Suite) bool { return s.Name == tc.suite })
+			if i < 0 {
+				t.Fatalf("P2Suites has no %s", tc.suite)
+			}
+			suite, dir := P2Suites[i], t.TempDir()
+			for _, name := range tc.files {
+				if err := os.WriteFile(filepath.Join(dir, name+".spin2"), nil, 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			var got [][]string
+			for _, file := range suiteFiles(t, suite, dir) {
+				args := suite.CommandLine(file)
+				args[len(args)-1] = filepath.Base(file)
+				got = append(got, args)
+			}
+			if !slices.EqualFunc(got, tc.want, slices.Equal) {
+				t.Errorf("command lines %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
 // TestP1SuitesAreTheAreas requires P1Suites and the P1 multi-error area
 // (MultiErrorSuites) to name every area directory of the P1 corpus that holds
 // a manifest, and nothing else.
