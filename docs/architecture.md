@@ -28,6 +28,7 @@ On this Page:
 Additional pages:
 
 - [README](../README.md) - what PNut-Fusion is and how to install it
+- [Theory of Operations](theory-of-operations.md) - how the two compilers work, followed through one small program
 - [BUILD-RUN](../BUILD-RUN.md) - how to build, run tests, etc.
 - [MAP-File-Format](internals/MAP-File-Format.md) - the `.map` format
 - [CommandLine](../CommandLine.md) - every option, and where we differ from pnut-ts

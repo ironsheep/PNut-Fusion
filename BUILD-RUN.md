@@ -27,6 +27,8 @@ On this Page:
 Additional pages:
 
 - [README](README.md) - what PNut-Fusion is and how to install it
+- [Theory of Operations](docs/theory-of-operations.md) - how the two compilers work, from source file to image
+- [Architecture](docs/architecture.md) - the packages, and the seams between them
 - [Testing](Testing.md) - how outside testers compare PNut-Fusion with PNut
 - [DeadCodeRemoval](DeadCodeRemoval.md) - what `-u` removes, and how to send us a case
 - [Coverage](Coverage.md) - what the regression suite exercises

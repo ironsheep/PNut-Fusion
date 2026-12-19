@@ -12,6 +12,7 @@ The programs the compiler writes are those of 0.4.1, for both chips, and it take
 
 ### For contributors
 
+- **A theory of operations** for both compilers: [how a source file becomes an image](docs/theory-of-operations.md), followed through one small program on each chip with the bytes every step leaves.
 - **Language coverage is complete**: 271 of 271 names and 677 of 677 forms for P1, and 1070 of 1070 names and 2733 of 2733 forms for P2. The 987 that had no case at 0.4.1 have one now. [Coverage](Coverage.md#language-coverage) says what the figures cannot show.
 - 71 P2 cases of our own, with goldens from `pnut-ts`: 57 programs in `testdata/p2/LANG-tests`, and 14 that must be refused in `testdata/p2/LANG-EXCEPT-tests`. The P2 corpus is now 964 cases. [Testing](Testing.md#how-the-golden-suites-run) describes the two suites.
 - Five P1 cases: `OBJ-tests/lang_mixed_forms`, and four refusals in `EXCEPT-tests`. One of them, four nested `CASE`s, is a program OpenSpin compiles and Parallax's compiler refuses ([ledger](testdata/p1/OPENSPIN-DEFECTS.md), entry 17).

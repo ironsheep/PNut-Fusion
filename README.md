@@ -38,6 +38,7 @@ Additional pages:
 - [PNut-Fusion Porting Guide](Porting.md) - what PNut-Fusion accepts that PNut does not
 - [PNut-Fusion Errata](ERRATA.md) - errors carried from PNut v55, with workarounds
 - [PNut-Fusion Third-Party Notices](THIRD-PARTY-NOTICES.md) - the work of others the compiler contains, and its licences
+- [PNut-Fusion Theory of Operations](docs/theory-of-operations.md) - how the two compilers work, from source file to image
 - [PNut-Fusion Repository notes](BUILD-RUN.md) - how to build, run tests, etc.
 - [PNut-Fusion Testing](Testing.md) - how to compare a release against PNut
 - [PNut-Fusion Coverage notes](Coverage.md) - how we measure what the regression suite exercises
