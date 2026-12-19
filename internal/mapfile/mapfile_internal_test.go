@@ -131,6 +131,21 @@ func TestTable(t *testing.T) {
 	}
 }
 
+// A column is as wide as its widest cell in characters, not in bytes, as
+// pnut-ts 1.55.13 writes the map of a program whose file name is not ASCII.
+func TestTableCountsCharacters(t *testing.T) {
+	got := table([]string{"Source", "Note"}, [][]string{{"drv\u00e9\u00e9\u00e9.spin2", "x"}, {"a.spin2", "-"}})
+	want := []string{
+		"  Source        Note",
+		"  ------------  ----",
+		"  drv\u00e9\u00e9\u00e9.spin2  x",
+		"  a.spin2       -",
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("table:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
 // The Generated line is the clock's time in UTC, with milliseconds.
 func TestGeneratedLine(t *testing.T) {
 	l := &layout.Layout{Pasm: true, TopSource: "p.spin2", Images: []*layout.Image{{Number: 1, Size: 4, Sources: []string{"p.spin2"}}}}

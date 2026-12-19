@@ -112,7 +112,7 @@ const (
 	setterRCSlow    = 0x28 // the instruction that sets the slow RC oscillator, cleared otherwise
 	setterClkMode1  = 0x34 // the clock mode with its source bits clear
 	setterClkMode2  = 0x38 // the clock mode
-	setterAppBlocks = 0x3C // the application's length in 512-byte blocks, rounded up
+	setterAppBlocks = 0x3C // how many blocks of 512 longs to move, enough for the whole application
 )
 
 // modeRCSlow is the clock mode of the slow RC oscillator.

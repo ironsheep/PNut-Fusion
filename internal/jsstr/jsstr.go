@@ -10,6 +10,7 @@ package jsstr
 
 import (
 	"strings"
+	"unicode/utf16"
 	"unicode/utf8"
 )
 
@@ -38,6 +39,16 @@ func IsSpace(r rune) bool {
 // characters. strings.TrimSpace differs on U+0085 and U+FEFF.
 func Trim(s string) string {
 	return strings.TrimFunc(s, IsSpace)
+}
+
+// Len is s.length: the number of UTF-16 code units, two for a character
+// above U+FFFF.
+func Len(s string) int {
+	n := 0
+	for _, r := range s {
+		n += utf16.RuneLen(r)
+	}
+	return n
 }
 
 // SplitLines is s.split(/\r\n|\r|\n/): CRLF, CR and LF each end a line,

@@ -415,7 +415,9 @@ func (s *session) symbols(flag, label string, values []string, filename string, 
 }
 
 // reportFolders writes, in verbose output, the folders the build uses and
-// what each is for, the runtime images the compiler carries and their
+// what each is for, which differs by chip: a P1 compile searches the working
+// folder first and the source's own last, and has no library folder. After
+// them come the runtime images the compiler carries and their
 // versions, and the Go runtime the compiler runs on. A compiler whose
 // embedded runtime is unusable stops the run.
 func (s *session) reportFolders(haveSource bool) {
@@ -431,10 +433,17 @@ func (s *session) reportFolders(haveSource bool) {
 	if s.opts.Cache || s.opts.CacheVerify {
 		cacheState = "on"
 	}
+	inc := strings.Join(s.includes, ",")
 	s.report.verboseLine("")
-	s.report.verboseLine("wkg dir [" + wkg + "] (searched 1st for OBJ and FILE)")
-	s.report.verboseLine("lib dir [" + s.resolve("lib") + "] (searched 2nd for OBJ and FILE)")
-	s.report.verboseLine("inc dir [" + strings.Join(s.includes, ",") + "] (searched 3rd for OBJ and FILE, 1st for #include)")
+	if s.target == cmdline.P1 {
+		s.report.verboseLine("wkg dir [" + s.workDir + "] (searched 1st for OBJ, FILE and #include)")
+		s.report.verboseLine("inc dir [" + inc + "] (searched 2nd for OBJ, FILE and #include)")
+		s.report.verboseLine("src dir [" + wkg + "] (searched 3rd for OBJ, FILE and #include)")
+	} else {
+		s.report.verboseLine("wkg dir [" + wkg + "] (searched 1st for OBJ and FILE)")
+		s.report.verboseLine("lib dir [" + s.resolve("lib") + "] (searched 2nd for OBJ and FILE)")
+		s.report.verboseLine("inc dir [" + inc + "] (searched 3rd for OBJ and FILE, 1st for #include)")
+	}
 	s.report.verboseLine("cache dir [" + s.resolve(cacheDir) + "] (object cache " + cacheState + ")")
 	s.report.verboseLine("")
 	rt, err := ext.Get()

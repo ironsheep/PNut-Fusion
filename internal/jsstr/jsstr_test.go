@@ -71,6 +71,19 @@ func TestTrim(t *testing.T) {
 	}
 }
 
+func TestLen(t *testing.T) {
+	for s, want := range map[string]int{
+		"": 0, "abc": 3,
+		string([]rune{'d', 0x00E9, 0x20AC}): 3,
+		string(rune(0x1F600)):               2, // a surrogate pair
+		"a\xffb":                            3, // a byte that is not UTF-8 reads as U+FFFD
+	} {
+		if got := Len(s); got != want {
+			t.Errorf("Len(%q) = %d, want %d", s, got, want)
+		}
+	}
+}
+
 // TestSpaceClassMatchesIsSpace holds the regexp class and the predicate to
 // the same set over U+0000-U+00FF, U+1600-U+3100 and around U+FEFF, the
 // ranges that hold every rune either accepts.

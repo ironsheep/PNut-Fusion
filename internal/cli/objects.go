@@ -83,6 +83,7 @@ func (f *objectFiles) Load(spec string) (compile.ObjectSource, error) {
 			Exported:    s.exports,
 			Undefines:   s.undefines,
 			IncludeDirs: s.includes,
+			AsWritten:   s.opts.NoPreprocess,
 			Trace:       s.trace,
 		})
 		for _, d := range res.Diagnostics {

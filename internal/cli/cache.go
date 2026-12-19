@@ -63,12 +63,13 @@ func (s *session) cacheOptions() *compile.CacheOptions {
 		return nil
 	}
 	return &compile.CacheOptions{
-		Store:     s.store,
-		Version:   s.env.Version,
-		Includes:  s.includes,
-		Undefines: s.undefines,
-		Now:       s.now(),
-		Files:     s.tree(),
+		Store:        s.store,
+		Version:      s.env.Version,
+		Includes:     s.includes,
+		Undefines:    s.undefines,
+		NoPreprocess: s.opts.NoPreprocess,
+		Now:          s.now(),
+		Files:        s.tree(),
 	}
 }
 

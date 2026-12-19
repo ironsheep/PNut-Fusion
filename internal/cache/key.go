@@ -58,6 +58,10 @@ type KeyInputs struct {
 	// Version is the compiler's version: a new compiler is a new key.
 	Version string
 	Debug   bool
+	// NoPreprocess says the object and its children are compiled as written.
+	// The text of an object with no directive is the same either way, and that
+	// of its children may not be.
+	NoPreprocess bool
 	// Defines are the preprocessor symbols in force when the object is looked
 	// up: those -D defined and those #pragma exportdef passed on. Undefines are
 	// the -U symbols, which stop an exportdef anywhere in the subtree and so
@@ -80,14 +84,13 @@ type KeyInputs struct {
 	// case, and substitutes their text. InComment is how many brace comments
 	// were open where the text before the object ended, which the object's text
 	// is read inside. Rules names the preprocessor's rules (OpenSpin's
-	// alternate rules, and when #error ends a compile), and NoPreprocess says
-	// the object is compiled as written. MemorySize is the memory an object
-	// and its stack must fit, which decides whether a compile succeeds.
-	Defs         []Define
-	InComment    int
-	Rules        string
-	NoPreprocess bool
-	MemorySize   int
+	// alternate rules, and when #error ends a compile). MemorySize is the
+	// memory an object and its stack must fit, which decides whether a compile
+	// succeeds.
+	Defs       []Define
+	InComment  int
+	Rules      string
+	MemorySize int
 }
 
 // Key returns the key of an object, 64 lower-case hexadecimal characters.

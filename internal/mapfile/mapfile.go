@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/ironsheep/PNut-Fusion/internal/jsstr"
 	"github.com/ironsheep/PNut-Fusion/internal/layout"
 )
 
@@ -203,14 +204,15 @@ func runs(items []string) string {
 
 // table renders a table: the header, a rule and the rows, each line indented
 // two spaces and its cells separated by two. A column is as wide as its widest
-// cell; the Size column is right-aligned, the others left-aligned, and the
-// last cell of a line is not padded.
+// cell, counted as JavaScript counts a string, since a file name may hold
+// characters of several bytes; the Size column is right-aligned, the others
+// left-aligned, and the last cell of a line is not padded.
 func table(headers []string, rows [][]string) []string {
 	widths := make([]int, len(headers))
 	for i, h := range headers {
-		widths[i] = len(h)
+		widths[i] = jsstr.Len(h)
 		for _, r := range rows {
-			widths[i] = max(widths[i], len(r[i]))
+			widths[i] = max(widths[i], jsstr.Len(r[i]))
 		}
 	}
 	render := func(cells []string) string {
@@ -224,7 +226,7 @@ func table(headers []string, rows [][]string) []string {
 				b.WriteString(c)
 				break
 			}
-			pad := strings.Repeat(" ", widths[i]-len(c))
+			pad := strings.Repeat(" ", widths[i]-jsstr.Len(c))
 			if headers[i] == "Size" {
 				b.WriteString(pad + c)
 			} else {

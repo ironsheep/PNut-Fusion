@@ -137,8 +137,9 @@ func (s *Session) noteReads(src ObjectSource) {
 // keyInputs is what decides what the object compiles to, as the object cache
 // keys it: its name and text, the constants its OBJ line sets, and the
 // settings of the compile. Without a cache the compiler's version, the -I
-// folders and the -U symbols are left out, which are the same for every
-// object of the compile; so is the folder of the top file, without one.
+// folders, the -U symbols and whether the files are preprocessed are left out,
+// which are the same for every object of the compile; so is the folder of the
+// top file, without one.
 func (s *Session) keyInputs(src ObjectSource, d objDecl) cache.KeyInputs {
 	in := cache.KeyInputs{
 		Target:  cache.P2,
@@ -161,7 +162,7 @@ func (s *Session) keyInputs(src ObjectSource, d objDecl) cache.KeyInputs {
 		in.Root = filepath.Dir(s.opts.Source.Path)
 	}
 	if c := s.opts.Cache; c != nil {
-		in.Version, in.Undefines, in.Includes = c.Version, c.Undefines, c.Includes
+		in.Version, in.Undefines, in.Includes, in.NoPreprocess = c.Version, c.Undefines, c.Includes, c.NoPreprocess
 	}
 	return in
 }

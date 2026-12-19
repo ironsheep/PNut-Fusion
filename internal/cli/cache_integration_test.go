@@ -235,6 +235,23 @@ func TestDebugToggleDoesNotReturnTheNonDebugBinary(t *testing.T) {
 	}
 }
 
+// Whether the files are preprocessed is part of the key: an object with no
+// directive reads the same either way, but the object it declares may not.
+func TestNoPreprocessIsNotServedAPreprocessedObject(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin2":  "OBJ\n  m : \"mid\"\nPUB main()\n  m.go()\n",
+		"mid.spin2":  "OBJ\n  l : \"leaf\"\nPUB go()\n  l.go()\n",
+		"leaf.spin2": "#define PIN 5\nPUB go()\n  pinlow(PIN)\n",
+	})
+	if r := testkit.Run(dir, "-q", "-C", "top.spin2"); r.Code != 0 {
+		t.Fatalf("with the preprocessor: exit %d, stderr %q", r.Code, r.Stderr)
+	}
+	r := testkit.Run(dir, "-q", "-C", "--no-preprocess", "top.spin2")
+	if r.Code != 1 || !strings.HasPrefix(r.Stderr, "leaf.spin2:1:error:") {
+		t.Errorf("--no-preprocess from a warm cache: exit %d, stderr %q; want the error of leaf.spin2", r.Code, r.Stderr)
+	}
+}
+
 func TestWarmMapEqualsUncachedMap(t *testing.T) {
 	tree := stageObj(t, obj14)
 	uncached := built(t, tree.Build(testkit.Uncached, "spin_test14.spin2"))

@@ -202,6 +202,9 @@ type CacheOptions struct {
 	// the -U symbols. Both decide what an object compiles to, and are part of
 	// every key.
 	Includes, Undefines []string
+	// NoPreprocess says the object files are compiled as written, which is
+	// part of every key.
+	NoPreprocess bool
 	// Now is the time the entries are stamped with in their notes.
 	Now time.Time
 	// Files is the build's file system, whose record of the files the build

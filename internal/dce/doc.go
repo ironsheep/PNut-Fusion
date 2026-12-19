@@ -85,8 +85,8 @@
 // A. Two reasons join:
 //
 //   - RunOn: code can run from region A into region B: a region after one
-//     that holds instructions, unless it begins with ORG or ORGX, and every P2
-//     ORGH region. The object's DAT is one assembly whose cog address runs on
+//     that holds instructions, unless it begins with ORG, and every P2 ORGH
+//     region. The object's DAT is one assembly whose cog address runs on
 //     across regions, so such a region is never removed alone.
 //   - ConstantCrossing: an address use with a constant length runs past the
 //     end of A into B, so the two are one unit and the use stays inside it.

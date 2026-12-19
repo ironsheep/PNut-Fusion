@@ -113,6 +113,17 @@ func TestVerboseFolders(t *testing.T) {
 		}
 	}
 
+	// A P1 compile searches the working folder first and the source's own
+	// last, and has no library folder.
+	r = testkit.Run(dir, "-v", "-q", "-p1", "-I", "inc", "--", "src/ok.spin2")
+	folders := "pnuts: Verbose- wkg dir [" + dir + "] (searched 1st for OBJ, FILE and #include)\r\n" +
+		"pnuts: Verbose- inc dir [" + filepath.Join(dir, "inc") + "] (searched 2nd for OBJ, FILE and #include)\r\n" +
+		"pnuts: Verbose- src dir [src] (searched 3rd for OBJ, FILE and #include)\r\n" +
+		"pnuts: Verbose- cache dir ["
+	if !strings.Contains(r.Stdout, folders) {
+		t.Errorf("-p1: stdout lacks %q:\n%s", folders, r.Stdout)
+	}
+
 	// With no source, the working folder is the absolute working directory.
 	// Measured on pnut-ts 1.55.13: "-v -- '' -h" (an empty file name, and
 	// -h as an operand) printed the folder block with "wkg dir [<cwd>]"

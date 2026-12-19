@@ -282,6 +282,26 @@ func TestNoPreprocessOnP2(t *testing.T) {
 	}
 }
 
+// TestNoPreprocessReachesObjects checks, on both chips, that --no-preprocess
+// compiles the objects of a program as written too, and not its source alone.
+func TestNoPreprocessReachesObjects(t *testing.T) {
+	dir := testkit.Dir(t, testkit.Files{
+		"top.spin2": "OBJ\n  k : \"kid\"\nPUB main()\n  k.go()\n",
+		"kid.spin2": "#define PIN 5\nPUB go()\n  pinlow(PIN)\n",
+		"top.spin":  "OBJ\n  k : \"kid\"\nPUB main\n  k.go\n",
+		"kid.spin":  "#define PIN 5\nPUB go\n  outa[PIN]~\n",
+	})
+	for _, ext := range []string{".spin2", ".spin"} {
+		if r := testkit.Run(dir, "-q", "top"+ext); r.Code != 0 {
+			t.Errorf("%s with the preprocessor: exit %d, stderr %q", ext, r.Code, r.Stderr)
+		}
+		r := testkit.Run(dir, "-q", "--no-preprocess", "top"+ext)
+		if r.Code != 1 || !strings.HasPrefix(r.Stderr, "kid"+ext+":1:error:") {
+			t.Errorf("%s --no-preprocess: exit %d, stderr %q; want an error at line 1 of the object", ext, r.Code, r.Stderr)
+		}
+	}
+}
+
 // A P1 error in an #include is reported at the included file's own name and
 // line, in the unified diagnostic as in OpenSpin's form (ledger entry 39, D9).
 func TestP1ErrorInAnInclude(t *testing.T) {
