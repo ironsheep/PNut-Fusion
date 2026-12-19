@@ -92,7 +92,7 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 | `make regress` | builds `dist/pnuts` and runs the P2 golden corpus, the P1 cases, the pruned-program leg over both corpora, the dead-code-removal cases (`testdata/dcr`) and the multi-error cases of both chips (`MULTI-ERROR-tests`, [Testing](Testing.md#the-multi-error-areas)) against that binary | no |
 | `make regress-inproc` | the same suites with the compiler called from the test process, for development speed; it certifies nothing | no |
 | `make regress-ref` | the same harness against `pnut-ts`, which must report the level `testdata/p2/REFERENCE` names; it proves the harness. It also runs each P2 multi-error case's chain on `pnut-ts` and requires the errors it reports to equal the case's `.errlist.GOLD` | yes, `pnut-ts` |
-| `make regress-diff` | the EXCEPT, EXCEPT-debug and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |
+| `make regress-diff` | the EXCEPT, EXCEPT-debug, LANG-EXCEPT and PREPROC-warning cases through both compilers, comparing stderr line for line, `(mNNN)` codes included | yes, `pnut-ts` |
 | `make coverage` | one merged coverage profile over `make test` and every regression suite, into `dist/coverage/` | yes, `pnut-ts` |
 | `make coverage-check` | every unexecuted block must be reviewed in `coverage/reviewed.json`. Exit 0 reviewed, 1 a new block, 2 not evaluable, 3 an entry with no reason. For upkeep; it stops no release | no |
 | `make language-coverage` | which names and forms of both languages the regression cases prove, as pages in `dist/language/` ([Coverage](Coverage.md#language-coverage)); about 30 seconds | no |
