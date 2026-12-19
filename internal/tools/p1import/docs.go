@@ -81,7 +81,9 @@ func (p *pipeline) sourcesDoc(l *layout, files []committed, counts map[string]in
 	w("relicensed to MIT for this repository (below). No single licence covers `PROGRAMS/`, so it has no\n")
 	w("`LICENSE` of its own: a file's licence is the text in the file, its package's licence file where the package\n")
 	w("ships one (copied into the case folder beside the sources), or else the source repository's MIT grant.\n\n")
-	w("This file is the single record of where the files came from.\n\n")
+	w("This file is the single record of where the files came from. The dead-code removal tests hold copies of these\n")
+	w("programs in `../dcr/p1/prog_*/`, under the same licences. Those in a `pruned/` folder are modified, with the\n")
+	w("unused code taken out, and are not for distribution ([dcr](../dcr/README.md)).\n\n")
 
 	w("## Provenance\n\n")
 	w("- Source: `%s`, folder `%s`, commit `%s`, read from its `All/` folder only.\n", sourceRepo, sourceFolder, sourceCommit)

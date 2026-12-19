@@ -22,6 +22,7 @@ Release 0.3.0 added dead-code removal. The program is now `pnuts`, with `pnut-fu
 
 On this Page:
 
+- [What this Repository Distributes](#what-this-repository-distributes) - the compiler, and not the test programs beside it
 - [PNut-Fusion Features](#pnut-fusion-features) - what this compiler does
 - [Using PNut-Fusion](#using-pnut-fusion) - a first compile
 - [Installing PNut-Fusion](#installing-pnut-fusion) - installation notes for the supported platforms
@@ -47,6 +48,14 @@ Additional pages:
 - [PNut-Fusion ChangeLog](CHANGELOG.md) - history of releases (including what's new in this release)
 - [P2\_PNut_Public](https://github.com/parallaxinc/P2_PNut_Public) - PNut (for Windows) source is found in the Parallax Repo
 - [PNut-TS](https://github.com/ironsheep/PNut-TS) - the TypeScript compiler whose behaviour we follow
+
+## What this Repository Distributes
+
+This repository distributes one thing: the PNut-Fusion compiler. The programs under `testdata/` are how we prove that it works correctly. **They are not for distribution**, and the packages you install contain none of them.
+
+Some of those test programs are other authors' work, each under its author's own licence, which PNut-Fusion's licence does not cover. **Some are copies we have modified**: the `pruned/` folders under `testdata/dcr/` hold programs with code taken out, to test dead-code removal. Please don't use them in a project or pass them on. Get the author's original instead.
+
+[testdata/dcr/README.md](testdata/dcr/README.md) says which copies are modified, and [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) says where each P1 program came from and under what terms.
 
 ## PNut-Fusion Features
 
@@ -148,7 +157,7 @@ PNut-Fusion is jointly owned by Iron Sheep Productions and Parallax Inc., as the
 - the four runtime images every P2 program is built with (the Spin2 interpreter, the debugger, the flash loader and the clock setter), in `internal/p2/ext`
 - the extract of PNut's `p2com.asm` that the floating-point audits read, `internal/p2/pfloat/testdata/p2com_extract.txt`
 
-**Other authors' code committed in this repository.** The P1 programs under `testdata/p1/PROGRAMS/` are third-party code from the Parallax Object Exchange, kept only as inputs to the regression tests. Each file is under its author's own licence (MIT for most, and also CC BY, "unmodified only" terms and the `Basic_I2C_Driver` grant), and PNut-Fusion's licence does not cover them. [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names where each came from and under what terms.
+**Other authors' code committed in this repository.** The P1 programs under `testdata/p1/PROGRAMS/` are third-party code from the Parallax Object Exchange, kept only as inputs to the regression tests. Each file is under its author's own licence (MIT for most, and also CC BY, "unmodified only" terms and the `Basic_I2C_Driver` grant), and PNut-Fusion's licence does not cover them. [testdata/p1/SOURCES.md](testdata/p1/SOURCES.md) is the notice that names where each came from and under what terms. The dead-code removal tests, `testdata/dcr/p1/prog_*/`, hold copies of these programs, and the copies in their `pruned/` folders are modified by us and not for distribution ([testdata/dcr/README.md](testdata/dcr/README.md)).
 
 ## Disclaimer and Legal
 

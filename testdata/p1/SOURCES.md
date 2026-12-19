@@ -11,7 +11,9 @@ relicensed to MIT for this repository (below). No single licence covers `PROGRAM
 `LICENSE` of its own: a file's licence is the text in the file, its package's licence file where the package
 ships one (copied into the case folder beside the sources), or else the source repository's MIT grant.
 
-This file is the single record of where the files came from.
+This file is the single record of where the files came from. The dead-code removal tests hold copies of these
+programs in `../dcr/p1/prog_*/`, under the same licences. Those in a `pruned/` folder are modified, with the
+unused code taken out, and are not for distribution ([dcr](../dcr/README.md)).
 
 ## Provenance
 
