@@ -24,6 +24,24 @@ func Elements(root string) ([]langform.Key, error) {
 	return keys, nil
 }
 
+// SameCode are the other names that give the same code as the name k, in order.
+// Only conditions have any: IF_C, IF_B and IF_LT are one condition of P2.
+func SameCode(k langform.Key) []langform.Key {
+	if k.Kind != langform.Condition || k.Form != "" {
+		return nil
+	}
+	names := p2symbols.SameCondition
+	if k.Chip == langform.P1 {
+		names = p1symbols.SameCondition
+	}
+	var same []langform.Key
+	for _, name := range names(k.Name) {
+		k.Name = name
+		same = append(same, k)
+	}
+	return same
+}
+
 // Unlisted are the keys of items that elements does not have, each once, in
 // order. A record has none, unless the compiler or the list is wrong, or the
 // record is of another tree.

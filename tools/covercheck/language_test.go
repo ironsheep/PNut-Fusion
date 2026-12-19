@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -24,8 +25,8 @@ func key1(kind langform.Kind, name, form string) langform.Key {
 	return langform.Key{Chip: langform.P1, Kind: kind, Name: name, Form: form}
 }
 
-func key2(kind langform.Kind, name, form string) langform.Key {
-	return langform.Key{Chip: langform.P2, Kind: kind, Name: name, Form: form}
+func key2(kind langform.Kind, name string) langform.Key {
+	return langform.Key{Chip: langform.P2, Kind: kind, Name: name}
 }
 
 func items(keys ...langform.Key) []langcov.Item {
@@ -61,7 +62,7 @@ func TestCount(t *testing.T) {
 func TestJudgeLanguage(t *testing.T) {
 	add, sub, nop := key1(langform.Instruction, "ADD", ""), key1(langform.Instruction, "SUB", ""), key1(langform.Instruction, "NOP", "")
 	addImm, addReg := key1(langform.Instruction, "ADD", "immediate"), key1(langform.Instruction, "ADD", "register")
-	pi, gone, left := key1(langform.Constant, "PI", ""), key1(langform.Constant, "GONE", ""), key2(langform.Method, "LEFT", "")
+	pi, gone, left := key1(langform.Constant, "PI", ""), key1(langform.Constant, "GONE", ""), key2(langform.Method, "LEFT")
 	list := []langform.Key{sub, add, nop, addReg, addImm, pi, left}
 
 	notes := map[langform.Key]string{left: "no reference", add: "now covered", gone: "not on the list"}
@@ -122,12 +123,40 @@ func TestJudgeLanguage(t *testing.T) {
 	}
 }
 
+// A name that is not covered is marked with a covered one that gives the same
+// code, on its own chip, and is still not covered.
+func TestSameCodeIsMarked(t *testing.T) {
+	var list []langform.Key
+	for _, name := range []string{"IF_B", "IF_C", "IF_E", "IF_Z"} {
+		list = append(list, key1(langform.Condition, name, ""), key2(langform.Condition, name))
+	}
+	l, err := judgeLanguage(list, items(key1(langform.Condition, "IF_C", ""), key2(langform.Condition, "IF_E")), nil, lastLanguage{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for chip, want := range map[langform.Chip]map[string]string{
+		langform.P1: {"IF_B": "IF_C", "IF_C": "", "IF_E": "", "IF_Z": ""},
+		langform.P2: {"IF_B": "", "IF_C": "", "IF_E": "", "IF_Z": "IF_E"},
+	} {
+		got := make(map[string]string)
+		for _, r := range l.detail("0.6.0", chip).Groups[0].Rows {
+			got[r.Name] = r.SameAs
+		}
+		if !maps.Equal(got, want) {
+			t.Errorf("%v: %v, want %v", chip, got, want)
+		}
+		if names, _ := l.totals(chip); names != (count{1, 4}) {
+			t.Errorf("%v: %v names covered, want 1 of 4", chip, names)
+		}
+	}
+}
+
 // The largest holes come first, and there are no more than ten.
 func TestLargestHoles(t *testing.T) {
 	var list []langform.Key
 	for kind := range kindTitles {
 		for n := range int(kind) + 1 {
-			list = append(list, key2(kind, fmt.Sprint("N", n), ""))
+			list = append(list, key2(kind, fmt.Sprint("N", n)))
 		}
 	}
 	l, err := judgeLanguage(list, nil, nil, lastLanguage{})

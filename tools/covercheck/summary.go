@@ -280,6 +280,7 @@ type detailRow struct {
 	Cases      int
 	Case       string
 	Reviewed   bool
+	SameAs     string
 	Class      string
 }
 
@@ -326,7 +327,7 @@ func (l *language) detail(version string, chip langform.Chip) detail {
 		}
 		dg := detailGroup{ID: g.kind.String(), Title: kindTitles[g.kind], Summary: covered(g.names, g.forms)}
 		for _, e := range g.elements {
-			r := detailRow{Name: e.Key.Name, Form: e.Key.Form, Cases: e.Cases, Case: e.Case, Reviewed: e.Basis == langcov.Reviewed}
+			r := detailRow{Name: e.Key.Name, Form: e.Key.Form, Cases: e.Cases, Case: e.Case, Reviewed: e.Basis == langcov.Reviewed, SameAs: e.sameAs}
 			switch e.Cases {
 			case 0:
 				r.Class = "gap"
@@ -379,7 +380,7 @@ var detailTemplate = template.Must(template.New("detail").Parse(`<!DOCTYPE html>
 <p>{{.Summary}}.</p>
 <table>
 <tr><th>Name</th><th>Form</th><th class="n">Cases</th><th>First case</th></tr>
-{{range .Rows}}<tr{{if .Class}} class="{{.Class}}"{{end}}><td><code>{{.Name}}</code></td><td>{{.Form}}</td><td class="n">{{.Cases}}</td><td>{{.Case}}{{if .Reviewed}} (expected file corrects the reference){{end}}</td></tr>
+{{range .Rows}}<tr{{if .Class}} class="{{.Class}}"{{end}}><td><code>{{.Name}}</code></td><td>{{.Form}}</td><td class="n">{{.Cases}}</td><td>{{.Case}}{{if .Reviewed}} (expected file corrects the reference){{end}}{{if .SameAs}}same code as <code>{{.SameAs}}</code>{{end}}</td></tr>
 {{end}}</table>
 {{end}}</body>
 </html>

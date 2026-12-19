@@ -108,6 +108,7 @@ type element struct {
 	langcov.Item        // Cases is 0 when no case proves it
 	note         string // why no reference can judge it, if that is so
 	isNew, lost  bool   // covered now and not at the last release, or the reverse
+	sameAs       string // a covered name that gives the same code, when this one is not covered
 }
 
 // group is the elements of one kind of one chip: those not covered first, each
@@ -160,6 +161,12 @@ func judgeLanguage(list []langform.Key, items []langcov.Item, notes map[langform
 				continue
 			}
 			l.staleNotes = append(l.staleNotes, k)
+		}
+		if !isCovered {
+			same := langcov.SameCode(k)
+			if i := slices.IndexFunc(same, func(s langform.Key) bool { return covered[s].Cases > 0 }); i >= 0 {
+				e.sameAs = same[i].Name
+			}
 		}
 		at := langform.Key{Chip: k.Chip, Kind: k.Kind}
 		g := byGroup[at]

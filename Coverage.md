@@ -131,7 +131,7 @@ It compiles the regression cases in the test process, needs no reference compile
 | --- | --- |
 | `index.html` | the history, one line for each release, OpenSpin's lines included |
 | `<version>/summary.html` | one page: the names and forms of each chip by kind, the largest holes, the code of the P1 compiler, of the P2 compiler and of what they share, and what changed since the last release |
-| `<version>/language-p1.html`, `language-p2.html` | every name and form, the uncovered first, with the number of cases that prove it and one of them |
+| `<version>/language-p1.html`, `language-p2.html` | every name and form, the uncovered first, with the number of cases that prove it and one of them. An uncovered condition says when a covered one gives the same code, as `IF_LT` and `IF_C` do |
 | `<version>/coverage.html` | the compiler's source, each block marked as covered or not covered |
 | `<version>/gaps.html` | the unexecuted blocks by compiler region, each with its reason |
 
