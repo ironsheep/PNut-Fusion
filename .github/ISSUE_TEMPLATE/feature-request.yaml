@@ -1,5 +1,5 @@
 name: 🎗️ Feature Request
-description: Suggest an idea for improving the PNut Fusion Implementation
+description: Suggest an idea for improving PNut-Fusion (PNuts).
 labels:
   - enhancement
 
@@ -50,4 +50,4 @@ body:
 
   - type: markdown
     attributes:
-      value: Thank you for taking the time to request this enhancement! By doing so you are helping us make the PNut Fusion Implementation better
+      value: Thank you for taking the time to request this enhancement! By doing so you are helping us make PNuts better.

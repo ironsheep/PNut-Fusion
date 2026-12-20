@@ -1,5 +1,5 @@
 name: 🐛 Bug Report
-description: Report an issue you are experiencing with the PNut Fusion Implementation.
+description: Report a problem you are having with PNut-Fusion (PNuts).
 labels:
   - bug
 
@@ -8,14 +8,15 @@ body:
     attributes:
       value: |
         #### Read this first
-        - Provide as many details as possible.
+        - Give as many details as you can.
+        - A small program that shows the problem is the biggest help.
 
   - type: checkboxes
     attributes:
-      label: and have you...
-      description: Have you accomplished the following before submitting this issue?
+      label: Before you report
+      description: Have you done this?
       options:
-        - label: I updated to the latest PNut Fusion version available
+        - label: I updated to the latest version of PNuts
           required: true
 
   - type: input
@@ -23,17 +24,29 @@ body:
     validations:
       required: true
     attributes:
-      label: Version of PNut Fusion Implementation with the issue
-      description: Please specify which version of PNut Fusion Implementation you are using, and if this is a regression, what is the last known version that worked?
+      label: Version of PNuts with the problem
+      description: Run `pnuts -V` to see it. If an earlier version worked, tell us which one.
       placeholder: |
-        Failing in v1.43.0, last worked in v0.43.1
+        Fails in v0.4.2, last worked in v0.4.1
+
+  - type: dropdown
+    id: chip
+    validations:
+      required: true
+    attributes:
+      label: Which chip are you compiling for?
+      multiple: false
+      options:
+        - P1 (Spin, PASM)
+        - P2 (Spin2, PASM2)
+        - Both, or neither
 
   - type: dropdown
     id: regression
     validations:
       required: true
     attributes:
-      label: Is this a regression?
+      label: Did this work before?
       multiple: false
       options:
         - Yes. This used to work, but now it doesn't.
@@ -44,32 +57,34 @@ body:
     validations:
       required: true
     attributes:
-      label: Hardware, Operating System, Operating System version, PNut Fusion version, Node version
-      description: |
-        Provide details about the machine/software you are running on,
-        which operating system this is on, and what PNut Fusion & Node version you are using.
-        If possible try to replicate the issue in other installations and include your findings here.
+      label: Your computer and operating system
       placeholder: |
-        Hardware: Mac Pro
-        OS Ver: macOS Monterey v12.6.6
-        PNut Fusion Ver: 1.79.1 (Fm: pnuts --help -v)
-        Node Ver: 16.13.0
+        Computer: Raspberry Pi 5
+        Operating system: Raspberry Pi OS 12 (64-bit)
       value: |
-        Hardware:
-        OS Ver:
-        PNut Fusion Ver:
+        Computer:
+        Operating system:
+
+  - type: textarea
+    id: command
+    validations:
+      required: true
+    attributes:
+      label: The command, and what it printed
+      description: Copy the whole command line and everything it printed. If you compile from an editor, say which one.
+      placeholder: |
+        pnuts -l blink.spin2
+      render: text
 
   - type: textarea
     id: problem
     validations:
       required: true
     attributes:
-      label: Description of problem
+      label: Description of the problem
       description: |
-        Explain what the issue is, and how things should look/behave. If possible provide a screenshot with a description.
-      placeholder: |
-        Please describe the issue you are experiencing.
-        (If possible provide a screenshot, or a link to a video, showing the issue)
+        Tell us what is wrong, and what you expected instead.
+        If PNut, PNut-TS, OpenSpin or the Propeller Tool compiles the same program differently, tell us which one and what it does.
 
   - type: textarea
     id: additionalInfo
@@ -78,9 +93,9 @@ body:
     attributes:
       label: Additional information
       description: |
-        Is there anything else that you think might help us identify the problem?
-        (If possible attach your source file (.spin/.spin2) exhibiting the problem you are describing.)
+        Is there anything else that might help us find the problem?
+        If you can, attach a .zip of the source files (.spin or .spin2) that show it.
 
   - type: markdown
     attributes:
-      value: 'Thank you for taking the time to report this issue! By doing so you are helping us make the PNut Fusion Implementation better.'
+      value: 'Thank you for taking the time to report this. You are helping us make PNuts better.'
