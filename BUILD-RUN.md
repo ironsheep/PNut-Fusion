@@ -20,6 +20,7 @@ On this Page:
 
 - [Starting with this Repository](#starting-with-this-repository) - clone, build, run
 - [Reference: make targets](#reference-make-targets) - every target, and what it needs
+- [The dev container](#the-dev-container) - the two files you supply, and where they go
 - [The P1 reference tools](#the-p1-reference-tools) - what `make p1-tools` builds, and where to get its inputs
 - [Reminder: getting latest from repository](#reminder-getting-latest-from-repository) - before you resume work
 - [Preparing a pull request](#preparing-a-pull-request) - how to get your changes back to us
@@ -36,7 +37,9 @@ Additional pages:
 
 ## Starting with this Repository
 
-You need Go 1.27 (the version `go.mod` names) and `make`. The dev container in `.devcontainer/` has both, plus `golangci-lint` v2.14.0 for `make lint`, `g++`, and the reference compiler `pnut-ts` at `/usr/local/bin/pnut-ts`. You only need a reference compiler for the targets marked below; the compiler itself is Go from end to end. The P1 reference tools, OpenSpin and `spinc`, are not in the image: `make p1-tools` builds them into `dist/ref/` when a P1 target needs them (see [The P1 reference tools](#the-p1-reference-tools)).
+You need Go 1.27 (the version `go.mod` names) and `make`. That is enough to build the compiler and to run `make regress`. `make test` uses Go's race detector, which on Linux and Windows also needs a C compiler such as `gcc`, and `make lint` needs `golangci-lint` v2.14.0. You only need a reference compiler for the targets marked below; the compiler itself is Go from end to end.
+
+You can also work in our dev container, which has all of these and the reference compiler `pnut-ts`. Two of the files it is built from are not in this repository, and you supply them: see [The dev container](#the-dev-container).
 
 ### Step 1
 
@@ -117,6 +120,59 @@ If you change the compiler, `make regress` is the one that matters: the golden f
 The version in the binary comes from `VERSION`, which defaults to `git describe`. A release build gets it from the tag. `make build VERSION=0.1.0` shows what a release binary prints.
 
 The prune tool is not a make target and is not in a release package. From the top of a clone, `go run ./internal/tools/dcrprune [-I dir]... [-D symbol]... [-p1 | -p2] top.spin2 outdir` writes a program with everything `-u` removes deleted, which is how we reproduce a case that a user sends ([DeadCodeRemoval](DeadCodeRemoval.md#sending-us-a-case)).
+
+## The dev container
+
+The folder `.devcontainer/` describes a dev container for VS Code. You don't need it, but it saves you installing the tools: it has Go 1.27, `make`, `g++`, `golangci-lint` v2.14.0, the Go debugger, and the reference compiler `pnut-ts` at `/usr/local/bin/pnut-ts`.
+
+To use it you need Docker, and VS Code with the **Dev Containers** extension. The commands that build it are written for a Mac or Linux shell, so on Windows open the repository from WSL.
+
+### Step 1: get the two files
+
+The image is built from two zip files that we do not provide. Put both in the `.devcontainer/` folder of your clone, under the names shown. Git ignores them there. If either one is missing, the image does not build.
+
+| File | Where to get it | Where it goes |
+| --- | --- | --- |
+| **pnut-ts-linux-arm64-015513.zip** | the [PNut-TS releases](https://github.com/ironsheep/PNut-TS/releases), version 1.55.13 | `.devcontainer/`, with the name it has |
+| **flexprop-linux-arm64-{version}.zip** | you make it: [FlexProp](https://github.com/totalspectrum/flexprop#building-from-source) has no Linux download | `.devcontainer/` |
+
+**PNut-TS** is the compiler that `make regress-ref` and the other targets marked `pnut-ts` compare against. It has to be the version that `testdata/p2/REFERENCE` names. If there are several zips, the image takes the newest.
+
+**FlexProp** gives you its `flexspin` compiler, to try a program on another compiler. No `make` target uses it. Build it on Linux as its page says, with `make install INSTALL=~/flexprop`, then zip the folder that makes:
+
+```bash
+# the zip must hold the folder flexprop/, with bin/ and include/ in it
+cd ~
+zip -r flexprop-linux-arm64-7.6.1.zip flexprop/bin flexprop/include
+```
+
+The image is Debian 12, and it runs `flexspin` once while it builds. A `flexspin` you built on a newer Linux may not start there, and then the build stops.
+
+If you don't want FlexProp, delete its section from your copy of **.devcontainer/Dockerfile**, from the line `# --- FlexProp CLI` to the line that starts `ENV PATH=`. Please leave that change out of your pull request.
+
+### Step 2: if your computer is not ARM64
+
+The file names above are for an ARM64 computer, such as a Mac with Apple silicon. On an x64 computer, get or make the `linux-x64` zips, and change each `linux-arm64` in **.devcontainer/Dockerfile** to `linux-x64`.
+
+### Step 3: give git your own name
+
+The image sets git's name and email address to the maintainer's. Set your own in your clone before you commit, or your commits will carry the wrong name:
+
+```bash
+# from the top of your clone; this stays set when the container is rebuilt
+git config user.name "Your Name"
+git config user.email "you@example.com"
+```
+
+### Step 4: open it
+
+Open the folder in VS Code, and choose **Dev Containers: Reopen in Container** from the command palette. The first build takes a while, and later ones are quick.
+
+To add folders or settings of your own, such as your SSH keys, edit **.devcontainer/docker-compose.override.yml**. It is made for you the first time, git ignores it, and **docker-compose.override.yml.example** beside it shows what can go in it.
+
+No Propeller board is reachable from inside the container. Compile there, and load your program from your own computer.
+
+The P1 reference tools, OpenSpin and `spinc`, are not in the image: `make p1-tools` builds them when a P1 target needs them, as the next section says.
 
 ## The P1 reference tools
 

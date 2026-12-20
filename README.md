@@ -133,7 +133,7 @@ The folder goes beside PNut-TS's on each system, and you can keep both compilers
 
 ## Repository Configuration
 
-This project builds with Go 1.27 and `make`. The dev container in `.devcontainer/` has both, and the tools the tests need. To clone the repository, build the compiler and run the regression corpus, start with [BUILD-RUN](BUILD-RUN.md).
+This project builds with Go 1.27 and `make`. To clone the repository, build the compiler and run the regression corpus, start with [BUILD-RUN](BUILD-RUN.md). There is also a dev container in `.devcontainer/`, with both and the tools the tests need. It is built from two files that we do not provide, and [BUILD-RUN](BUILD-RUN.md#the-dev-container) says where to get them and where to put them.
 
 ## How to Contribute
 

@@ -19,6 +19,7 @@ The programs the compiler writes are those of 0.4.2, for both chips. Every P2 me
 
 - The P1 unified leg and the P1 multi-error area hold each error to the line of the mistake and the corrected text. The corrections are two hand-written tables beside OpenSpin's goldens, which are unchanged ([Testing](Testing.md#how-the-golden-suites-run)).
 - Parallax's own compiler makes the cog address of a DAT label after `ORGX` 0, as OpenSpin and PNut-Fusion do. It had not been asked when 0.4.2 was released.
+- [BUILD-RUN](BUILD-RUN.md#the-dev-container) says what the dev container needs: the two files you supply, where they go, and how to give git your own name.
 
 ## [v0.4.2] (2026-12-19)
 
