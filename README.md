@@ -31,6 +31,8 @@ On this Page:
 
 Additional pages:
 
+- Installing on [Windows](INSTALL-Windows.md), [macOS](INSTALL-macOS.md), or [Linux and Raspberry Pi](INSTALL-Linux.md) - step by step, to your first compiled program
+- [Using VS Code](VSCODE.md) - compile from the editor
 - [PNut-Fusion Command-line](CommandLine.md) - command line reference, and where we differ from pnut-ts
 - [PNut-Fusion P1](P1.md) - what the P1 compiler does, and where we differ from OpenSpin
 - [PNut-Fusion Dead-Code Removal](DeadCodeRemoval.md) - what `-u` removes and keeps on either chip, the keep marker, and how to send us a case
@@ -93,7 +95,15 @@ pnuts -F -m my-top-level.spin
 
 ## Installing PNut-Fusion
 
-Install .zip files available for each release:
+Follow the page for your machine. Each goes step by step from the download to your first compiled program, and says how to update:
+
+- [Installing on Windows](INSTALL-Windows.md)
+- [Installing on macOS](INSTALL-macOS.md)
+- [Installing on Linux and Raspberry Pi](INSTALL-Linux.md)
+
+Then, to compile from your editor, see [Using VS Code](VSCODE.md).
+
+These .zip files are available for each release:
 
 | Archive Name | Operating System | Architecture | Contents |
 | --- | --- | --- | --- |
@@ -108,15 +118,13 @@ Install .zip files available for each release:
 
 The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **P1.md**, **DeadCodeRemoval.md**, **Reports.md**, **Preprocessor.md**, **Porting.md**, **ERRATA.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
 
-The general steps:
+The folder goes beside PNut-TS's on each system, and you can keep both compilers:
 
-1. Identify and download the .zip file for your platform and architecture (from the latest release).
-1. Unzip the file:
-   - **Windows/Linux**: creates a `pnut-fusion-<platform>-{MMmmpp}/` folder with the `pnut_fusion/` folder one level down, containing the executable and its `pnut-fusion` alias
-   - **macOS**: contains a DMG installer
-1. On **Windows** and **Linux** move the `pnut_fusion/` folder to your preferred install location. On **macOS** open the DMG and drag the `pnut_fusion/` folder to the /Applications folder.
-1. Set up an environment variable (typically PATH) so that the **pnuts** executable (and **pnut-fusion**, its alias) can be run from anywhere.
-1. Run `pnuts -V` to check it. A release prints its own version, for example `pnuts v0.4.2 (Spin2 v41–v55)`.
+| System | PNut-Fusion | PNut-TS |
+| --- | --- | --- |
+| Windows | `C:\Programs\IronSheepProductions\pnut_fusion` | `C:\Programs\IronSheepProductions\pnut_ts` |
+| macOS | `/Applications/pnut_fusion` | `/Applications/pnut_ts` |
+| Linux, Raspberry Pi | `/opt/pnut_fusion` | `/opt/pnut_ts` |
 
 **NOTE:** *The macOS installers are signed and notarized, so they should run without Gatekeeper warnings. The Windows and Linux zips are not signed. See [PACKAGING](PACKAGING.md) for how each is built.*
 

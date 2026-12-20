@@ -11,6 +11,7 @@ The programs the compiler writes are those of 0.4.2, for both chips. Every P2 me
 - **P1 errors point at the mistake.** A comment or string that is never closed is reported at the brace or quote that opens it, not at the end of the file. A line that ends too soon, such as `A = 5 +`, is reported at its own end, not at the next line. A missing object or data file is reported at the `OBJ` or `FILE` line that names it, and a clock or stack setting that cannot be used at the constant to change. An error at the end of a line now gives the column there and `Offending Item: end of line`, where it gave column 1 and nothing. [P1](P1.md#error-messages) has the whole list.
 - **P1 messages are corrected**: spelling, articles, commas, and verbs that were left out. A missing file is named (`Cannot find sensor.spin`), and a file that is empty, cannot be read or is in another encoding is said to be so, where the message was `Can not find/open file.` for all of them. If a script of yours matches the text of a P1 message, check it against [P1](P1.md#error-messages).
 - Two `.spin` files on one command line are refused with a message about `.spin` files. It spoke of `.spin2`.
+- **Install pages** for [Windows](INSTALL-Windows.md), [macOS](INSTALL-macOS.md) and [Linux and Raspberry Pi](INSTALL-Linux.md) go step by step from the download to your first compiled program, and [Using VS Code](VSCODE.md) sets up the editor. PNut-Fusion installs beside PNut-TS, and you can keep both.
 
 ### For contributors
 
