@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [v0.5.0] (2026-12-20)
 
 P1 error messages in correct English, at the line and column of the mistake.
 
@@ -170,6 +170,7 @@ Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLin
 Two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
+[v0.5.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.5.0
 [v0.4.2]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.2
 [v0.4.1]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.1
 [v0.4.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.0

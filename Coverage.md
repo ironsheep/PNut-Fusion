@@ -159,7 +159,7 @@ go tool cover -html=dist/coverage/coverage.out
 
 In the languages there is none: since 0.4.2 a regression case proves every name and form of both chips. What no reference compiler can judge is still listed apart ([above](#language-coverage)), and a name or form we add later starts out uncovered.
 
-In the compiler's code the needs-test blocks are not spread evenly. In 0.4.2, `internal/p2/compile` holds 227 of the 335. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The [gap report](docs/coverage/0.4.2/gaps.md) lists each block with its reason.
+In the compiler's code the needs-test blocks are not spread evenly. In 0.5.0, `internal/p2/compile` holds 227 of the 335. The packages with the next most are `internal/jsstr` (16), `internal/cli` (15), `internal/cli/cmdline` (14) and `internal/preproc` (12). The [gap report](docs/coverage/0.5.0/gaps.md) lists each block with its reason.
 
 ## OpenSpin's coverage
 

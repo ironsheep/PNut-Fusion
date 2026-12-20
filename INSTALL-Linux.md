@@ -43,7 +43,7 @@ uname -m
 | `aarch64` | `pnut-fusion-linux-arm64-{MMmmpp}.zip`, for a Raspberry Pi with the 64-bit Raspberry Pi OS |
 | `x86_64` | `pnut-fusion-linux-x64-{MMmmpp}.zip`, for an Intel or AMD computer |
 
-`{MMmmpp}` is the version: `000402` is v0.4.2.
+`{MMmmpp}` is the version: `000500` is v0.5.0.
 
 If it answers `armv7l` or `armv6l`, the Pi runs a 32-bit system, which PNuts does not support. Install the 64-bit Raspberry Pi OS if your Pi can run it (a Pi 3 or later, or a Zero 2 W).
 
@@ -55,13 +55,13 @@ Download the .zip file for your machine from the [PNut-Fusion Releases](https://
 
 PNuts goes in `/opt/pnut_fusion`, beside PNut-TS in `/opt/pnut_ts` if you have it. You can keep both. We recommend this place because the Spin2 extension for VS Code looks for compilers in `/opt`, and because we can help each other more easily when our machines are set up the same.
 
-These commands are for version 0.4.2 on a Raspberry Pi. Put the name of your own download in their place:
+These commands are for version 0.5.0 on a Raspberry Pi. Put the name of your own download in their place:
 
 ```bash
 cd ~/Downloads
-unzip pnut-fusion-linux-arm64-000402.zip
-sudo mv pnut-fusion-linux-arm64-000402/pnut_fusion /opt
-rmdir pnut-fusion-linux-arm64-000402
+unzip pnut-fusion-linux-arm64-000500.zip
+sudo mv pnut-fusion-linux-arm64-000500/pnut_fusion /opt
+rmdir pnut-fusion-linux-arm64-000500
 ```
 
 `sudo` is there because an ordinary user cannot write in `/opt`.
@@ -69,7 +69,7 @@ rmdir pnut-fusion-linux-arm64-000402
 **To check the download first** (optional), compare its sum with the line for it in `checksums.txt`, which is on the same release page:
 
 ```bash
-sha256sum pnut-fusion-linux-arm64-000402.zip
+sha256sum pnut-fusion-linux-arm64-000500.zip
 ```
 
 ## Set the PATH
@@ -91,7 +91,7 @@ Open a **new** terminal, and check it:
 pnuts -V
 ```
 
-It prints its version, for example `pnuts v0.4.2 (Spin2 v41–v55)`.
+It prints its version, for example `pnuts v0.5.0 (Spin2 v41–v55)`.
 
 ## Your first compile
 

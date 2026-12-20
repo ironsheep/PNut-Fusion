@@ -5,6 +5,7 @@
   {"version":"0.3.0","coverage":"95.0","needsTest":339,"p1Code":"5136/5266","p2Code":"8037/8705","sharedCode":"5266/5428","p1Cases":679,"p2Cases":893},
   {"version":"0.4.0","coverage":"95.4","needsTest":352,"p1Code":"5594/5721","p2Code":"8728/9390","sharedCode":"5394/5556","p1Cases":679,"p2Cases":893},
   {"version":"0.4.1","coverage":"95.8","needsTest":336,"statements":"21278/22198","p1Code":"6084/6216","p2Code":"9713/10339","sharedCode":"5481/5643","openspin":"5742/5893","p1Cases":679,"p1Names":"271/271","p1Forms":"628/677","p2Cases":893,"p2Names":"858/1070","p2Forms":"2007/2733"},
-  {"version":"0.4.2","coverage":"95.9","needsTest":335,"statements":"21305/22224","p1Code":"6098/6230","p2Code":"9715/10339","sharedCode":"5492/5655","openspin":"5742/5893","p1Cases":684,"p1Names":"271/271","p1Forms":"677/677","p2Cases":964,"p2Names":"1070/1070","p2Forms":"2733/2733"}
+  {"version":"0.4.2","coverage":"95.9","needsTest":335,"statements":"21305/22224","p1Code":"6098/6230","p2Code":"9715/10339","sharedCode":"5492/5655","openspin":"5742/5893","p1Cases":684,"p1Names":"271/271","p1Forms":"677/677","p2Cases":964,"p2Names":"1070/1070","p2Forms":"2733/2733"},
+  {"version":"0.5.0","coverage":"95.9","needsTest":335,"statements":"21444/22366","p1Code":"6226/6361","p2Code":"9715/10339","sharedCode":"5503/5666","openspin":"5742/5893","p1Cases":684,"p1Names":"271/271","p1Forms":"677/677","p2Cases":964,"p2Names":"1070/1070","p2Forms":"2733/2733"}
  ]
 }
