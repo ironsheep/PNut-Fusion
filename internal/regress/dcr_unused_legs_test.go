@@ -104,22 +104,23 @@ func (c dcrCase) checkUnusedLegs(t *testing.T, runner, unified Runner, own *ownL
 }
 
 // built compiles the case with -u in a staging folder of its own, on runner, with
-// the words extra, and returns the folder, the image it wrote and what the compile
-// said.
-func (c dcrCase) built(t *testing.T, runner Runner, extra ...string) (dir string, image []byte, r Result) {
+// the words extra, and returns the folder its outputs are written to (the image's,
+// which -o names), the image it wrote and what the compile said.
+func (c dcrCase) built(t *testing.T, runner Runner, extra ...string) (outDir string, image []byte, r Result) {
 	t.Helper()
 	p := c.stage(t)
-	out := filepath.Join(t.TempDir(), "unused.img")
+	outDir = t.TempDir()
+	out := filepath.Join(outDir, "unused.img")
 	r = runner.Run(p.dir, p.args(out, append([]string{"-q", "-u"}, extra...)...))
 	if r.ExitCode != 0 {
 		t.Errorf("%s: the -u build with %q fails\n%s", c.name(), extra, resultText(r))
-		return p.dir, nil, r
+		return outDir, nil, r
 	}
 	image, err := os.ReadFile(out)
 	if err != nil {
 		t.Errorf("%s: the -u build with %q writes no image: %v", c.name(), extra, err)
 	}
-	return p.dir, image, r
+	return outDir, image, r
 }
 
 // checkLineTable holds the line table and the annotated listing of the case's -u
@@ -155,12 +156,12 @@ func (c dcrCase) checkLineTable(t *testing.T, runner Runner, want []byte, leg *l
 // section of the map it writes with -m.
 func (c dcrCase) checkObjectTree(t *testing.T, runner Runner, legs *dcrUnusedLegs) {
 	t.Helper()
-	dir, _, r := c.built(t, runner, "-m", "--tree")
+	outDir, _, r := c.built(t, runner, "-m", "--tree")
 	if r.ExitCode != 0 {
 		return
 	}
-	top := c.run.Top
-	mapText, err := os.ReadFile(filepath.Join(dir, strings.TrimSuffix(top, path.Ext(top))+".map"))
+	top := path.Base(c.run.Top)
+	mapText, err := os.ReadFile(filepath.Join(outDir, strings.TrimSuffix(top, path.Ext(top))+".map"))
 	if err != nil {
 		t.Errorf("%s: object tree: the -u build with -m wrote no map: %v", c.name(), err)
 		return

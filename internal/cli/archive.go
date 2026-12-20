@@ -46,10 +46,10 @@ func archiveFiles(reads []source.Read) []archive.File {
 	return files
 }
 
-// writeArchive writes the project zip --archive asks for, beside the source,
-// once the build has written its outputs: the object tree of the program that
-// was compiled and the files its compile read, the top source first. The zip is
-// then unpacked into a folder of its own and compiled there; a build that fails
+// writeArchive writes the project zip --archive asks for, in the folder of
+// the build's other outputs, once the build has written them: the object tree
+// of the program that was compiled and the files its compile read, the top
+// source first. The zip is then unpacked into a folder of its own and compiled there; a build that fails
 // or makes another image than built is refused. A file that cannot be archived
 // ends the run with exit 1, and the outputs the build wrote stay; no zip is
 // written.
@@ -62,7 +62,7 @@ func (s *session) writeArchive(tree *archive.Node, files []archive.File, built a
 		Tool:  s.env.program() + " v" + s.env.Version,
 		Now:   now,
 	}
-	name := s.paths.Join(s.paths.Dir(s.source), archive.FileName(project.Name, now))
+	name := s.paths.Join(s.paths.Dir(s.outputs.listing), archive.FileName(project.Name, now))
 	data, err := archive.Build(project)
 	if err == nil {
 		err = s.proveArchive(data, files[0].Name, built)

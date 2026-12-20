@@ -14,7 +14,8 @@ Options:
   -v, --verbose               Output verbose messages
   -a, --altbin                Use alternate .binary name vs. .bin (P1 always
                               writes .binary)
-  -o, --output <name>         Specify output file basename
+  -o, --output <name>         Specify output filename (every output goes in its
+                              folder)
   -i, --intermediate          Generate *__pre.spin2 (P1: *__pre.spin) after
                               preprocessing
   -q, --quiet                 Quiet mode (suppress banner and non-error text)

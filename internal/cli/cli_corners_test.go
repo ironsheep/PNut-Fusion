@@ -183,6 +183,49 @@ func TestCornersOutputName(t *testing.T) {
 	}
 }
 
+// -o naming a binary in another folder takes every output there, on both
+// chips: each file keeps its name from the source, nothing is written beside
+// the source, and a failed rebuild removes them from that folder.
+func TestCornersOutputFolderTakesEveryOutput(t *testing.T) {
+	for _, tc := range []struct {
+		chip, source, good, bad string
+		flags, outputs          []string
+	}{
+		{"P2", "top.spin2", minimalSource, "CON\n  X = \nPUB main()\n  return\n",
+			[]string{"-l", "-m", "-O", "-F"},
+			[]string{"x.img", "top.lst", "top.map", "top.obj", "top.flash"}},
+		{"P1", "top.spin", "PUB main\n  return\n", "CON\n  X = \nPUB main\n  return\n",
+			[]string{"-l", "-m", "-F"},
+			[]string{"x.img", "top.lst", "top.map", "top.eeprom"}},
+	} {
+		t.Run(tc.chip, func(t *testing.T) {
+			dir := testkit.Dir(t, testkit.Files{"src/" + tc.source: tc.good})
+			if err := os.Mkdir(filepath.Join(dir, "out"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			args := append(append([]string{"-q"}, tc.flags...), "-o", "../out/x.img", "--", "src/"+tc.source)
+			if r := testkit.Run(dir, args...); r.Code != 0 {
+				t.Fatalf("exit %d\n%s", r.Code, output(r))
+			}
+			for _, name := range tc.outputs {
+				if _, err := os.Stat(filepath.Join(dir, "out", name)); err != nil {
+					t.Error(err)
+				}
+			}
+			if entries, _ := os.ReadDir(filepath.Join(dir, "src")); len(entries) != 1 {
+				t.Errorf("src holds %d files, want the source alone", len(entries))
+			}
+			testkit.Write(t, dir, testkit.Files{"src/" + tc.source: tc.bad})
+			if r := testkit.Run(dir, args...); r.Code != 1 {
+				t.Errorf("failed rebuild: exit %d, want 1\n%s", r.Code, output(r))
+			}
+			if entries, _ := os.ReadDir(filepath.Join(dir, "out")); len(entries) != 0 {
+				t.Errorf("after the failed rebuild out holds %d files, want none", len(entries))
+			}
+		})
+	}
+}
+
 // 40 nested IF blocks compile. (PNut-TS also compiles them with its
 // environment's developer mode, which checks every reused block; that check
 // is the compiler's tests' here, and no environment reaches it.)

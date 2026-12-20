@@ -48,16 +48,20 @@ func TestOutputNames(t *testing.T) {
 			outputFiles{"sub/app.lst", "sub/app.map", "sub/app.flash", "sub/app.obj", "sub/custom.bin", ""}},
 		{"-o normalised", jsstr.Posix, "ok.spin2", cmdline.Options{Output: "./x/../y.bin"},
 			outputFiles{"ok.lst", "ok.map", "ok.flash", "ok.obj", "y.bin", ""}},
-		{"-o absolute", jsstr.Posix, "sub/ok.spin2", cmdline.Options{Output: "/abs/out.bin"},
-			outputFiles{"sub/ok.lst", "sub/ok.map", "sub/ok.flash", "sub/ok.obj", "/abs/out.bin", ""}},
-		{"--doc, beside the source whatever -o says", jsstr.Posix, "sub/Ok.SPIN2", cmdline.Options{Doc: true, Output: "/abs/out.bin"},
-			outputFiles{"sub/Ok.lst", "sub/Ok.map", "sub/Ok.flash", "sub/Ok.obj", "/abs/out.bin", "sub/Ok.txt"}},
+		{"-o absolute: every output in its folder", jsstr.Posix, "sub/ok.spin2", cmdline.Options{Output: "/abs/out.bin"},
+			outputFiles{"/abs/ok.lst", "/abs/ok.map", "/abs/ok.flash", "/abs/ok.obj", "/abs/out.bin", ""}},
+		{"-o relative folder, from the source's folder", jsstr.Posix, "src/ok.spin2", cmdline.Options{Output: "../out/x.bin"},
+			outputFiles{"out/ok.lst", "out/ok.map", "out/ok.flash", "out/ok.obj", "out/x.bin", ""}},
+		{"-o naming the source's own folder keeps the names as typed", jsstr.Posix, "./sub/../ok.spin2", cmdline.Options{Output: "./y.bin"},
+			outputFiles{"./sub/../ok.lst", "./sub/../ok.map", "./sub/../ok.flash", "./sub/../ok.obj", "y.bin", ""}},
+		{"--doc goes where -o sends the rest", jsstr.Posix, "sub/Ok.SPIN2", cmdline.Options{Doc: true, Output: "/abs/out.bin"},
+			outputFiles{"/abs/Ok.lst", "/abs/Ok.map", "/abs/Ok.flash", "/abs/Ok.obj", "/abs/out.bin", "/abs/Ok.txt"}},
 		{"Windows: drive path, upper case", jsstr.Win32, `C:\a\b.SPIN2`, everyOutput,
 			outputFiles{`C:\a\b.lst`, `C:\a\b.map`, `C:\a\b.flash`, `C:\a\b.obj`, `C:\a\b.bin`, ""}},
 		{"Windows: UNC path, -o relative", jsstr.Win32, `\\srv\share\x.spin2`, cmdline.Options{Output: "y.bin"},
 			outputFiles{`\\srv\share\x.lst`, `\\srv\share\x.map`, `\\srv\share\x.flash`, `\\srv\share\x.obj`, `\\srv\share\y.bin`, ""}},
 		{"Windows: -o absolute", jsstr.Win32, `src\x.spin2`, cmdline.Options{Output: `D:\out\x.bin`},
-			outputFiles{`src\x.lst`, `src\x.map`, `src\x.flash`, `src\x.obj`, `D:\out\x.bin`, ""}},
+			outputFiles{`D:\out\x.lst`, `D:\out\x.map`, `D:\out\x.flash`, `D:\out\x.obj`, `D:\out\x.bin`, ""}},
 		{"Windows: a folder named like a source", jsstr.Win32, `x.spin2dir\ok.SPIN2`, cmdline.Options{},
 			outputFiles{`x.spin2dir\ok.lst`, `x.spin2dir\ok.map`, `x.spin2dir\ok.flash`, `x.spin2dir\ok.obj`, `x.spin2dir\ok.bin`, ""}},
 	} {
@@ -87,6 +91,7 @@ func TestP1OutputNames(t *testing.T) {
 		{"-a changes nothing", "top.spin", cmdline.Options{AltBin: true}, outputFiles{"top.lst", "top.map", "top.eeprom", "top.obj", "top.binary", ""}},
 		{"--dat-only", "sub/Top.SPIN", cmdline.Options{DatOnly: true}, outputFiles{"sub/Top.lst", "sub/Top.map", "sub/Top.eeprom", "sub/Top.obj", "sub/Top.dat", ""}},
 		{"-o relative, beside the source", "sub/top.spin", cmdline.Options{Output: "out.bin"}, outputFiles{"sub/top.lst", "sub/top.map", "sub/top.eeprom", "sub/top.obj", "sub/out.bin", ""}},
+		{"-o in another folder takes every output there", "sub/top.spin", cmdline.Options{Output: "img/out.binary"}, outputFiles{"sub/img/top.lst", "sub/img/top.map", "sub/img/top.eeprom", "sub/img/top.obj", "sub/img/out.binary", ""}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if got := nameOutputs(jsstr.Posix, tc.source, &tc.opts, cmdline.P1); got != tc.want {

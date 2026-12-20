@@ -171,7 +171,7 @@ var table = []option{
 		func(o *Options) *bool { return &o.Verbose }),
 	flagOpt("-a", "--altbin", "Use alternate .binary name vs. .bin (P1 always writes .binary)",
 		func(o *Options) *bool { return &o.AltBin }),
-	valueOpt("-o", "--output", "name", "Specify output file basename",
+	valueOpt("-o", "--output", "name", "Specify output filename (every output goes in its folder)",
 		func(o *Options) *string { return &o.Output }),
 	flagOpt("-i", "--intermediate", "Generate *__pre.spin2 (P1: *__pre.spin) after preprocessing",
 		func(o *Options) *bool { return &o.Intermediate }),

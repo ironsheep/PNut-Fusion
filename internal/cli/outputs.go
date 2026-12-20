@@ -28,14 +28,26 @@ type outputFiles struct {
 
 // nameOutputs names the outputs of building source for target. Each name is
 // the listing name with its extension replaced; -o names the binary instead,
-// relative to the listing's folder unless it is absolute. The document is
-// named only under --doc, so a build without it never removes a .txt file.
+// relative to the source's folder unless it is absolute. The folder -o names
+// holds every output: when it is not the source's folder, each other output
+// keeps its name and moves there. The document is named only under --doc, so
+// a build without it never removes a .txt file.
 //
 // Only the extension of the last path element is replaced, whatever its
 // case, so an upper-case "OK.SPIN2" gives "OK.lst" rather than itself, and
 // a folder named "x.spin2dir" is left alone.
 func nameOutputs(paths jsstr.Flavor, source string, opts *cmdline.Options, target cmdline.Target) outputFiles {
 	listing := withExtension(paths, source, ".lst")
+	var binary string
+	if opts.Output != "" {
+		binary = opts.Output
+		if !paths.IsAbs(binary) {
+			binary = paths.Join(paths.Dir(listing), binary)
+		}
+		if dir := paths.Dir(binary); paths.Join(dir) != paths.Join(paths.Dir(listing)) {
+			listing = paths.Join(dir, paths.Base(listing, ""))
+		}
+	}
 	suffix, flash := ".bin", ".flash"
 	switch {
 	case target == cmdline.P1 && opts.DatOnly:
@@ -45,12 +57,8 @@ func nameOutputs(paths jsstr.Flavor, source string, opts *cmdline.Options, targe
 	case opts.AltBin:
 		suffix = ".binary"
 	}
-	binary := withExtension(paths, listing, suffix)
-	if opts.Output != "" {
-		binary = opts.Output
-		if !paths.IsAbs(binary) {
-			binary = paths.Join(paths.Dir(listing), binary)
-		}
+	if binary == "" {
+		binary = withExtension(paths, listing, suffix)
 	}
 	names := outputFiles{
 		listing: listing,

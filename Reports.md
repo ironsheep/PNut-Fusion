@@ -47,7 +47,7 @@ A report is a file, or a printout, that explains a build. The compile does not n
 
 Where they are written:
 
-- Each is written beside the source, whatever `-o` names the binary.
+- Each is written beside the source, or in the folder of the binary when `-o` names one in another folder ([CommandLine](CommandLine.md#where-the-outputs-go)).
 - `--doc` and `--archive` are the last files written, and the archive is the very last.
 - A build that fails writes none of them.
 - `--archive` is checked by building from it. When the archive cannot hold the project or does not rebuild it, the archive is refused with the reason and the exit code is 1; the files already written stay.

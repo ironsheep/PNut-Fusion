@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Improvements
+
+- **`-o` sends every output to its folder.** When `-o` names the binary in another folder, the `.lst`, `.map`, `.obj`, `.flash` (P1 `.eeprom`), `--doc` document and `--archive` zip go there too, each with the name it takes from the source; before, only the binary went there and the rest stayed beside the source. A name with no folder, such as `-o x.bin`, changes nothing. `pnut-ts` 1.55.13 still writes the rest beside the source ([CommandLine](CommandLine.md#where-the-outputs-go)). The help line for `-o` now says so, and no longer calls the name a basename: it is the binary's whole file name.
+
 ## [v0.5.0] (2026-12-20)
 
 P1 error messages in correct English, at the line and column of the mistake.

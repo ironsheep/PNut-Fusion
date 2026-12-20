@@ -68,7 +68,8 @@ Options:
   -v, --verbose               Output verbose messages
   -a, --altbin                Use alternate .binary name vs. .bin (P1 always
                               writes .binary)
-  -o, --output <name>         Specify output file basename
+  -o, --output <name>         Specify output filename (every output goes in its
+                              folder)
   -i, --intermediate          Generate *__pre.spin2 (P1: *__pre.spin) after
                               preprocessing
   -q, --quiet                 Quiet mode (suppress banner and non-error text)
@@ -170,7 +171,8 @@ pnuts: error: option '-d, --debug' is for P2 only: P1 has no DEBUG
 
 | Option | P2 | P1 |
 | --- | --- | --- |
-| `-h`, `-V`, `-q`, `-v`, `-o`, `-I`, `-C` and the other cache options | as in pnut-ts | the same; which builds read the cache and which write it is [below](#the-object-cache) |
+| `-h`, `-V`, `-q`, `-v`, `-I`, `-C` and the other cache options | as in pnut-ts | the same; which builds read the cache and which write it is [below](#the-object-cache) |
+| `-o` | names the binary, and its folder takes every output ([below](#where-the-outputs-go)) | the same |
 | `-D` | a presence-only symbol; `NAME=value` is refused | the same; the symbol is defined with the value 1, as OpenSpin defines it, and keeps the case you give, since OpenSpin's preprocessor tells names apart by case |
 | `-U` | blocks a `#pragma exportdef` | refused: P1 has no `#pragma exportdef` |
 | `-i` | writes the preprocessed source as `name__pre.spin2`, for the source, each file it includes and each object, beside each | writes the preprocessed source as `name__pre.spin`, beside the source and beside each object it names; the text of an `#include` is in the file that includes it, which has no `#include` or other directive left in it |
@@ -584,7 +586,7 @@ PNuts is built to give the same output as `pnut-ts`. These are the places where 
 | Program name | `PNut-TS` and `pnut-ts` | `pnuts`, on every line the command writes about itself; started as its alias `pnut-fusion` it writes `pnut-fusion` there instead |
 | Help layout | the usage line is `PNut-TS: Usage: pnut-ts [options] filename` | the usage line is `pnuts: Usage: pnuts [options] filename`, after a blank line, and the text is always laid out for 80 columns, whatever your terminal's width |
 | Help text | `Propeller Spin2 compiler`, the pnut-ts options, two examples | `Propeller Spin/PASM and Spin2/PASM2 compiler`, the 32 options, the chip that `-d`, `-a`, `-i`, `-F`, `-O` and `-U` belong to or what they do on P1, the target words, and a P1 example |
-| `-o, --output` help text | `Specify output filename` | `Specify output file basename` (the option itself behaves the same) |
+| `-o, --output` help text | `Specify output filename` | `Specify output filename (every output goes in its folder)`, because the option sends every output there ([below](#where-the-outputs-go)) |
 | Cache folder | `.pnut-cache` in the current directory | `.pnut-fusion-cache` in the current directory, so the two compilers do not share a cache |
 | Banner | `(c) 2024-2026 Iron Sheep Productions, LLC., Parallax Inc.` | `(c) 2026 Iron Sheep Productions, LLC, Parallax Inc.` |
 | Predefined `__VERSION__` | the PNut-TS version | the PNuts version (see [Preprocessor](Preprocessor.md#predefined-symbols)) |
@@ -612,7 +614,31 @@ pnuts: Verbose- Go version: go1.27.2
 
 There is no `ext dir` line because the four runtime images (interpreter, debugger, flash loader and clock setter) are part of the executable. The folder lines say in what order each folder is searched. A P1 build searches in another order, and its lines say so: `wkg dir` is the folder you run in, searched first, `inc dir` the `-I` folders, searched second, and `src dir` the folder of the source, searched third; it has no library folder. `cache dir` says where the object cache is and whether it is on, and `Go version` takes the place of `Node version`.
 
-The `-o` option names the binary outright: the name is a full file name and nothing is added to it. A relative name is placed beside the source file. Only the binary takes the name; the `.lst`, `.map`, `.flash` and `.obj` files still take theirs from the source. If the name, or any output name, is the source file itself, whether by its path or through a link, the build is refused and nothing is written:
+### Where the outputs go
+
+The `-o` option names the binary outright: the name is a full file name and nothing is added to it. A relative name is counted from the source file's folder, not from the folder you run in; an absolute name is used as written.
+
+The folder of that name takes every file the build writes: the `.lst`, `.map`, `.obj` and `.flash` (on P1 the `.eeprom`), the `--doc` document and the `--archive` zip. Each keeps the name it takes from the source; only the binary takes the name `-o` gives. A name with no folder, such as `-o x.bin`, leaves everything beside the source, as before. The `-i` files are not build output, and stay beside each source they come from. `pnut-ts` 1.55.13 sends only the binary to that folder and writes the rest beside the source.
+
+For `src/top.spin2`, built from the folder above `src`:
+
+```text
+$ pnuts -q -l -m -O -F -o ../out/top.bin src/top.spin2
+pnuts: Wrote out/top.obj (51 bytes)
+pnuts: Wrote out/top.lst
+pnuts: Wrote out/top.map
+pnuts: Wrote out/top.bin (6304 bytes)
+pnuts: Wrote out/top.flash (6448 bytes)
+```
+
+The folder must exist: the compiler does not make it. When it is missing, the first file the build writes fails, the error names it, nothing is written and the exit code is 1:
+
+```text
+$ pnuts -q -O -o ../nope/top.bin src/top.spin2
+src/top.spin2:8:error:ENOENT: no such file or directory, open 'nope/top.obj'
+```
+
+If the name, or any output name, is the source file itself, whether by its path or through a link, the build is refused and nothing is written:
 
 ```text
 $ pnuts -q -o top.spin2 top.spin2
@@ -620,6 +646,8 @@ pnuts: ERROR- Output file [top.spin2] would overwrite the source
 ```
 
 `pnut-ts` refuses the same builds with the same message, behind its own program name.
+
+`--openspin` keeps OpenSpin's `-o`, which names the image and nothing else ([below](#openspins-command-line)).
 
 ### Options pnut-ts does not have
 
