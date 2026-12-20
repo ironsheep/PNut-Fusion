@@ -1,4 +1,4 @@
-# PNut-Fusion - Installing on Linux and Raspberry Pi
+# PNut-Fusion (PNuts) - Installing on Linux and Raspberry Pi
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -8,7 +8,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
 
-On this page you'll install PNut-Fusion on a Raspberry Pi or another Linux machine, and compile your first program with it.
+On this page you'll install PNut-Fusion (PNuts) on a Raspberry Pi or another Linux machine, and compile your first program with it.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is
+- [README](README.md) - what PNuts is
 - [Installing on Windows](INSTALL-Windows.md)
 - [Installing on macOS](INSTALL-macOS.md)
 - [Using VS Code](VSCODE.md) - compile from the editor
@@ -45,15 +45,15 @@ uname -m
 
 `{MMmmpp}` is the version: `000402` is v0.4.2.
 
-If it answers `armv7l` or `armv6l`, the Pi runs a 32-bit system, which PNut-Fusion does not support. Install the 64-bit Raspberry Pi OS if your Pi can run it (a Pi 3 or later, or a Zero 2 W).
+If it answers `armv7l` or `armv6l`, the Pi runs a 32-bit system, which PNuts does not support. Install the 64-bit Raspberry Pi OS if your Pi can run it (a Pi 3 or later, or a Zero 2 W).
 
-There is nothing else to install. PNut-Fusion is one program and needs no runtime.
+There is nothing else to install. PNuts is one program and needs no runtime.
 
 ## Install PNut-Fusion
 
 Download the .zip file for your machine from the [PNut-Fusion Releases](https://github.com/ironsheep/PNut-Fusion/releases) page, under **Assets**.
 
-PNut-Fusion goes in `/opt/pnut_fusion`, beside PNut-TS in `/opt/pnut_ts` if you have it. You can keep both. We recommend this place because the Spin2 extension for VS Code looks for compilers in `/opt`, and because we can help each other more easily when our machines are set up the same.
+PNuts goes in `/opt/pnut_fusion`, beside PNut-TS in `/opt/pnut_ts` if you have it. You can keep both. We recommend this place because the Spin2 extension for VS Code looks for compilers in `/opt`, and because we can help each other more easily when our machines are set up the same.
 
 These commands are for version 0.4.2 on a Raspberry Pi. Put the name of your own download in their place:
 

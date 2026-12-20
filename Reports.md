@@ -1,4 +1,4 @@
-# PNut-Fusion - Reports
+# PNut-Fusion (PNuts) - Reports
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -26,7 +26,7 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is and how to install it
+- [README](README.md) - what PNuts is and how to install it
 - [CommandLine](CommandLine.md) - every option, and how the chip is chosen
 - [P1](P1.md) - what the P1 compiler does, and where it differs from OpenSpin
 - [MAP-File-Format](docs/internals/MAP-File-Format.md) - every section and column of the `.map` file, for both chips

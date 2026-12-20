@@ -1,6 +1,6 @@
-# PNut-Fusion - Writing Compiler Messages
+# PNut-Fusion (PNuts) - Writing Compiler Messages
 
-How a PNut-Fusion error or warning is shaped, and how a new one is worded.
+How a PNut-Fusion (PNuts) error or warning is shaped, and how a new one is worded.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -30,14 +30,14 @@ Additional pages:
 
 ## Overview
 
-PNut-Fusion compiles for both Propeller chips, and it inherits two families of messages:
+PNuts compiles for both Propeller chips, and it inherits two families of messages:
 
-- **P2 messages** are pnut-ts's, word for word. PNut-Fusion's P2 output is byte-identical to pnut-ts, so these texts are kept exactly as they are, `(mNNN)` codes included.
+- **P2 messages** are pnut-ts's, word for word. PNuts' P2 output is byte-identical to pnut-ts, so these texts are kept exactly as they are, `(mNNN)` codes included.
 - **P1 messages** are OpenSpin's. Under `--openspin` they are OpenSpin's word for word and at OpenSpin's place, but for three that state a limit OpenSpin does not enforce and say the real one instead. On the `pnuts` command line their spelling and grammar are put right, and each is reported where the mistake is. The corrected texts are in `internal/p1/errtext/wording.go` and `internal/p1/program/errors.go`, and [P1](../../P1.md#error-messages) tells users what differs. The golden suites hold both forms.
 
 Both families come from the same lineage of Parallax messages (`Expected an expression term`, `Symbol is already defined`, `OTHER must be last case`), and they share a voice: short, sentence case, naming the thing that is wrong.
 
-**This page governs every message PNut-Fusion adds**, on either chip: for example, a message for a P1 mistake that OpenSpin let through silently. A new message keeps the family's voice, and does two things the old ones rarely do: it names what it saw, and it tells you how to fix it.
+**This page governs every message PNuts adds**, on either chip: for example, a message for a P1 mistake that OpenSpin let through silently. A new message keeps the family's voice, and does two things the old ones rarely do: it names what it saw, and it tells you how to fix it.
 
 ## The shape of a message
 
@@ -107,7 +107,7 @@ Each form takes the bracketed value and the `; <what to do>` clause from the rul
 | `Symbol is already defined` | `Symbol [count] is already defined at line 12; rename one of them` |
 | `Expected an expression term` | `Expected a value or expression after [+]; add the right-hand operand` |
 
-The left column stays as it is wherever it is a message of pnut-ts's or OpenSpin's with no mistake in it; these rewrites show the voice for messages PNut-Fusion adds.
+The left column stays as it is wherever it is a message of pnut-ts's or OpenSpin's with no mistake in it; these rewrites show the voice for messages PNuts adds.
 
 ## Checklist
 

@@ -1,4 +1,4 @@
-# PNut-Fusion - Repository Build and Test Notes
+# PNut-Fusion (PNuts) - Repository Build and Test Notes
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -12,7 +12,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn how to get the PNut-Fusion source, build the compiler, run its tests and the golden regression corpus, and prepare a pull request. Everything here is a `make` target, and you run each from the top of the repository.
+On this page you'll learn how to get the PNut-Fusion (PNuts) source, build the compiler, run its tests and the golden regression corpus, and prepare a pull request. Everything here is a `make` target, and you run each from the top of the repository.
 
 ## Table of Contents
 
@@ -26,10 +26,10 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is and how to install it
+- [README](README.md) - what PNuts is and how to install it
 - [Theory of Operations](docs/theory-of-operations.md) - how the two compilers work, from source file to image
 - [Architecture](docs/architecture.md) - the packages, and the seams between them
-- [Testing](Testing.md) - how outside testers compare PNut-Fusion with PNut
+- [Testing](Testing.md) - how outside testers compare PNuts with PNut or PNut-TS
 - [DeadCodeRemoval](DeadCodeRemoval.md) - what `-u` removes, and how to send us a case
 - [Coverage](Coverage.md) - what the regression suite exercises
 - [PACKAGING](PACKAGING.md) - how a release is built and published
@@ -120,7 +120,7 @@ The prune tool is not a make target and is not in a release package. From the to
 
 ## The P1 reference tools
 
-The P1 targets compare against two tools that are not part of PNut-Fusion and are not in the dev container: **OpenSpin**, the compiler the P1 goldens come from, and **spinc**, the command-line compiler of Spin Tools, which only detects disagreements. `make p1-tools` builds them, and the coverage and sanitizer builds of OpenSpin, into `dist/ref/` (ignored by git). It needs `g++` and `make`, and it fetches nothing: you put each input in `ref-inputs/` first, and that folder is never committed.
+The P1 targets compare against two tools that are not part of PNuts and are not in the dev container: **OpenSpin**, the compiler the P1 goldens come from, and **spinc**, the command-line compiler of Spin Tools, which only detects disagreements. `make p1-tools` builds them, and the coverage and sanitizer builds of OpenSpin, into `dist/ref/` (ignored by git). It needs `g++` and `make`, and it fetches nothing: you put each input in `ref-inputs/` first, and that folder is never committed.
 
 | Input | Where to get it | Where it goes |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-# PNut-Fusion - Coverage Testing
+# PNut-Fusion (PNuts) - Coverage Testing
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -32,7 +32,7 @@ Additional pages:
 
 - [README](README.md) - top level page
 - [BUILD-RUN](BUILD-RUN.md) - how to build, run tests, etc.
-- [Testing](Testing.md) - how outside testers compare PNut-Fusion against PNut, and the release gate
+- [Testing](Testing.md) - how outside testers compare PNuts against PNut or PNut-TS, and the release gate
 - [PACKAGING](PACKAGING.md) - where the gate sits in a release
 
 ## What stops a release
@@ -163,7 +163,7 @@ In the compiler's code the needs-test blocks are not spread evenly. In 0.4.2, `i
 
 ## OpenSpin's coverage
 
-The figures above are PNut-Fusion's own Go code, which since 0.2.0 includes the P1 compiler under `internal/p1`: the release binary links it, so `make coverage` measures it with the rest, and the P1 corpus is one of the suites that exercises it. The Go figure says nothing about OpenSpin. What we can also measure is how much of **OpenSpin**, the compiler the P1 goldens come from, the P1 corpus reaches, which tells us which of its behaviour the goldens pin and which they do not. This measure is kept apart: the reports show it in a column of its own, and it is never part of the Go percentage.
+The figures above are PNuts' own Go code, which since 0.2.0 includes the P1 compiler under `internal/p1`: the release binary links it, so `make coverage` measures it with the rest, and the P1 corpus is one of the suites that exercises it. The Go figure says nothing about OpenSpin. What we can also measure is how much of **OpenSpin**, the compiler the P1 goldens come from, the P1 corpus reaches, which tells us which of its behaviour the goldens pin and which they do not. This measure is kept apart: the reports show it in a column of its own, and it is never part of the Go percentage.
 
 Two commands measure and check, the same shape as the Go pair:
 

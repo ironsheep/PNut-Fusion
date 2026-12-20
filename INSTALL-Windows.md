@@ -1,4 +1,4 @@
-# PNut-Fusion - Installing on Windows
+# PNut-Fusion (PNuts) - Installing on Windows
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -8,7 +8,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
 
-On this page you'll install PNut-Fusion on a Windows computer, and compile your first program with it.
+On this page you'll install PNut-Fusion (PNuts) on a Windows computer, and compile your first program with it.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is
+- [README](README.md) - what PNuts is
 - [Installing on macOS](INSTALL-macOS.md)
 - [Installing on Linux and Raspberry Pi](INSTALL-Linux.md)
 - [Using VS Code](VSCODE.md) - compile from the editor
@@ -32,7 +32,7 @@ Additional pages:
 
 ## Before you start
 
-PNut-Fusion needs Windows 10 or later. Open **Settings**, then **System**, then **About**, and look at **System type**:
+PNuts needs Windows 10 or later. Open **Settings**, then **System**, then **About**, and look at **System type**:
 
 | It says | Download |
 | --- | --- |
@@ -41,11 +41,11 @@ PNut-Fusion needs Windows 10 or later. Open **Settings**, then **System**, then 
 
 `{MMmmpp}` is the version: `000402` is v0.4.2.
 
-There is nothing else to install. PNut-Fusion is one program and needs no runtime.
+There is nothing else to install. PNuts is one program and needs no runtime.
 
 ## Install PNut-Fusion
 
-PNut-Fusion goes in `C:\Programs\IronSheepProductions\pnut_fusion`, beside PNut-TS in `C:\Programs\IronSheepProductions\pnut_ts` if you have it. You can keep both. We recommend this place because the Spin2 extension for VS Code looks for compilers there, and because we can help each other more easily when our machines are set up the same.
+PNuts goes in `C:\Programs\IronSheepProductions\pnut_fusion`, beside PNut-TS in `C:\Programs\IronSheepProductions\pnut_ts` if you have it. You can keep both. We recommend this place because the Spin2 extension for VS Code looks for compilers there, and because we can help each other more easily when our machines are set up the same.
 
 1. Download the .zip file for your computer from the [PNut-Fusion Releases](https://github.com/ironsheep/PNut-Fusion/releases) page, under **Assets**.
 1. In File Explorer, right-click the .zip file, choose **Extract All...**, and then **Extract**.

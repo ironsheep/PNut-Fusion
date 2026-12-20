@@ -1,4 +1,4 @@
-# PNut-Fusion - Theory of Operations
+# PNut-Fusion (PNuts) - Theory of Operations
 
 How the two compilers work: what happens between your source file and the image your Propeller runs, for the P2 and the P1.
 
@@ -37,7 +37,7 @@ On this Page:
 
 Additional pages:
 
-- [README](../README.md) - what PNut-Fusion is and how to install it
+- [README](../README.md) - what PNuts is and how to install it
 - [Architecture](architecture.md) - the packages, the seams between them, and the design of dead-code removal
 - [CommandLine](../CommandLine.md) - every option, and where we differ from pnut-ts
 - [P1](../P1.md) - what the P1 compiler does, and where we differ from OpenSpin
@@ -47,7 +47,7 @@ Additional pages:
 
 ## What you'll learn
 
-On this page you'll learn how PNut-Fusion turns Spin2 and PASM2, or Spin and PASM, into the bytes a Propeller runs. We follow one small program through every step, on both chips, and show the bytes each step leaves behind.
+On this page you'll learn how PNut-Fusion (PNuts) turns Spin2 and PASM2, or Spin and PASM, into the bytes a Propeller runs. We follow one small program through every step, on both chips, and show the bytes each step leaves behind.
 
 This page is about what the compilers *do*. Other pages cover the rest:
 
@@ -121,7 +121,7 @@ The steps are the same on both chips. What happens inside most of them is not, b
 Two rules hold throughout:
 
 - **Nothing is written until everything has compiled.** The compiler returns bytes, and only then does the command line write files. The exception is `-i`, which writes each file's preprocessed text as soon as it has it, so you can look at it when the compile fails. A build whose compile fails leaves no outputs, and removes those an earlier build left under the same names, so you never load an old program by mistake.
-- **The order of the steps can be seen from outside.** It decides which error you get when there are two, and the order of the symbols in the listing. So we keep the order PNut uses on the P2 and the order OpenSpin uses on the P1, even where another order would be simpler.
+- **The order of the steps can be seen from outside.** It decides which error you get when there are two, and the order of the symbols in the listing. So we keep the order PNut and PNut-TS use on the P2 and the order OpenSpin uses on the P1, even where another order would be simpler.
 
 The compiler is one program with two back ends. These parts are shared: finding and reading files, the walk of the object tree, distilling, dead-code removal, the object cache, the error list and the reports. The preprocessor, the tokenizer, the language itself and the image belong to each chip.
 

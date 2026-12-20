@@ -1,6 +1,6 @@
-# PNut-Fusion - The `.map` File Format
+# PNut-Fusion (PNuts) - The `.map` File Format
 
-How PNut-Fusion lays out a program in memory, and the exact text of the map file that says so.
+How PNut-Fusion (PNuts) lays out a program in memory, and the exact text of the map file that says so.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -32,12 +32,12 @@ On this Page:
 
 Additional pages:
 
-- [README](../../README.md) - what PNut-Fusion is and how to install it
-- [PNut-Fusion Command-line](../../CommandLine.md) - every option, `-m` included
-- [PNut-Fusion Reports](../../Reports.md) - the listing, the map, the interface document and the project archive, each with an example
-- [PNut-Fusion P1](../../P1.md) - what the P1 compiler does, and where it differs from OpenSpin
+- [README](../../README.md) - what PNuts is and how to install it
+- [PNuts Command-line](../../CommandLine.md) - every option, `-m` included
+- [PNuts Reports](../../Reports.md) - the listing, the map, the interface document and the project archive, each with an example
+- [PNuts P1](../../P1.md) - what the P1 compiler does, and where it differs from OpenSpin
 
-**Status:** the format PNut-TS 1.55.8 introduced, written by PNut-Fusion byte for byte as PNut-TS 1.55.13 writes it, apart from the program name in the header. Maps written before 1.55.8 use different sections and columns. A P1 program gets the same map with the differences [listed below](#the-p1-map).
+**Status:** the format PNut-TS 1.55.8 introduced, written by PNuts byte for byte as PNut-TS 1.55.13 writes it, apart from the program name in the header. Maps written before 1.55.8 use different sections and columns. A P1 program gets the same map with the differences [listed below](#the-p1-map).
 
 ## Overview
 

@@ -1,4 +1,4 @@
-# PNut-Fusion - Packaging
+# PNut-Fusion (PNuts) - Packaging
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -12,7 +12,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn how a PNut-Fusion release is built, what each package holds, which packages are signed, and what has to be true before a tag is pushed. It describes `.github/workflows/release.yml` as it is.
+On this page you'll learn how a PNut-Fusion (PNuts) release is built, what each package holds, which packages are signed, and what has to be true before a tag is pushed. It describes `.github/workflows/release.yml` as it is.
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is and how to install it
+- [README](README.md) - what PNuts is and how to install it
 - [BUILD-RUN](BUILD-RUN.md) - how to build, run tests, etc.
 - [Testing](Testing.md) - the release gate in detail
 - [ChangeLog](CHANGELOG.md) - history of releases

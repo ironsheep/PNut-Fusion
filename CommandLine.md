@@ -1,4 +1,4 @@
-# PNut-Fusion - Command Line
+# PNut-Fusion (PNuts) - Command Line
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -37,18 +37,19 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is and how to install it
+- [README](README.md) - what PNuts is and how to install it
+- [Comparison](Comparison.md) - the short version, if you use PNut-TS or OpenSpin today
 - [P1](P1.md) - what the P1 compiler does, and where it differs from OpenSpin
 - [DeadCodeRemoval](DeadCodeRemoval.md) - what `-u` removes and keeps, the keep marker, and how to send us a case
 - [Reports](Reports.md) - the listing, the map, the interface document and the project archive
 - [Preprocessor](Preprocessor.md) - `-D`, `-U`, `-I` and the directives they feed
-- [Porting](Porting.md) - what PNut-Fusion accepts that PNut does not
-- [ERRATA](ERRATA.md) - errors carried from PNut v55, with workarounds
+- [Porting](Porting.md) - what PNuts and PNut-TS accept that PNut does not
+- [ERRATA](ERRATA.md) - errors carried from PNut v55 and PNut-TS, with workarounds
 - [ChangeLog](CHANGELOG.md) - history of releases
 
 ## Usage
 
-PNut-Fusion reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.4.2):
+PNuts reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.4.2):
 
 ```text
 
@@ -574,11 +575,11 @@ If your source names a Spin2 version with `{Spin2_vNN}`, the compiler accepts th
 
 ## Where PNut-Fusion differs from pnut-ts
 
-PNut-Fusion is built to give the same output as `pnut-ts`. These are the places where it deliberately does not. Each was measured on both compilers, `pnut-ts` at 1.55.13 (the level `testdata/p2/REFERENCE` states) and `pnuts` at this release. Paths in the quoted output are shortened.
+PNuts is built to give the same output as `pnut-ts`. These are the places where it deliberately does not. Each was measured on both compilers, `pnut-ts` at 1.55.13 (the level `testdata/p2/REFERENCE` states) and `pnuts` at this release. Paths in the quoted output are shortened.
 
 ### How it presents itself
 
-| What | pnut-ts 1.55.13 | PNut-Fusion |
+| What | pnut-ts 1.55.13 | PNuts |
 | --- | --- | --- |
 | Program name | `PNut-TS` and `pnut-ts` | `pnuts`, on every line the command writes about itself; started as its alias `pnut-fusion` it writes `pnut-fusion` there instead |
 | Help layout | the usage line is `PNut-TS: Usage: pnut-ts [options] filename` | the usage line is `pnuts: Usage: pnuts [options] filename`, after a blank line, and the text is always laid out for 80 columns, whatever your terminal's width |
@@ -586,7 +587,7 @@ PNut-Fusion is built to give the same output as `pnut-ts`. These are the places 
 | `-o, --output` help text | `Specify output filename` | `Specify output file basename` (the option itself behaves the same) |
 | Cache folder | `.pnut-cache` in the current directory | `.pnut-fusion-cache` in the current directory, so the two compilers do not share a cache |
 | Banner | `(c) 2024-2026 Iron Sheep Productions, LLC., Parallax Inc.` | `(c) 2026 Iron Sheep Productions, LLC, Parallax Inc.` |
-| Predefined `__VERSION__` | the PNut-TS version | the PNut-Fusion version (see [Preprocessor](Preprocessor.md#predefined-symbols)) |
+| Predefined `__VERSION__` | the PNut-TS version | the PNuts version (see [Preprocessor](Preprocessor.md#predefined-symbols)) |
 
 With `-v`, both print the banner, the command line, the working folder and what they are about to write. These lines differ. `pnut-ts` prints:
 
@@ -622,7 +623,7 @@ pnuts: ERROR- Output file [top.spin2] would overwrite the source
 
 ### Options pnut-ts does not have
 
-`pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNut-Fusion adds ten options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess`, `-u, --unused`, `--diagnostics` and `--max-errors`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Without `--diagnostics gcc`, an error is written exactly as `pnut-ts` writes it, and without `--max-errors` a compile stops at its first error, as `pnut-ts` does. Given any of them, `pnut-ts` stops with `error: unknown option`.
+`pnut-ts` compiles only Spin2, so it has none of what P1 needs, and none of the new reports. PNuts adds ten options (`--list-verbose`, `-t, --tree`, `--doc`, `--archive`, `-M, --eeprom-size`, `--dat-only`, `--no-preprocess`, `-u, --unused`, `--diagnostics` and `--max-errors`) and the three target words (`-p1`, `-p2` and `--openspin`), all described [above](#options-on-each-chip). Without `--diagnostics gcc`, an error is written exactly as `pnut-ts` writes it, and without `--max-errors` a compile stops at its first error, as `pnut-ts` does. Given any of them, `pnut-ts` stops with `error: unknown option`.
 
 `-M` and `--dat-only` are refused on P2, and `--no-preprocess` on P2 compiles the source and its objects as written, which `pnut-ts` cannot do. A command line `pnut-ts` accepts compiles the same way in both, except where a P1 file is in reach:
 
@@ -631,7 +632,7 @@ pnuts: ERROR- Output file [top.spin2] would overwrite the source
 
 Four more differences come with the target words, the reports and the removal:
 
-- `-p1` and `-p2` are target words. OpenSpin reads any word that starts with `-p` as its `-p`, which turns its preprocessor off, so it would read `-p1` that way. PNut-Fusion takes `-p1`, `-p2` and `--openspin` out of the command line first, wherever they stand, and `--openspin` then reads every other word as OpenSpin does, a bare `-p` included ([above](#openspins-command-line)).
+- `-p1` and `-p2` are target words. OpenSpin reads any word that starts with `-p` as its `-p`, which turns its preprocessor off, so it would read `-p1` that way. PNuts takes `-p1`, `-p2` and `--openspin` out of the command line first, wherever they stand, and `--openspin` then reads every other word as OpenSpin does, a bare `-p` included ([above](#openspins-command-line)).
 - `-m` and `-M`, and `-u` and `-U`, are different options on both chips ([the note](#options-that-differ-only-by-case)).
 - `--doc` writes the top object's interface document, which `pnut-ts` does not have; its lines end with LF on every system, and a method's doc comments end at the next `PUB` or `PRI` ([Reports](Reports.md#line-endings-and-where-doc-comments-stop)).
 - `-u` removes the methods, objects, variables and DAT regions a P2 program never reaches, which `pnut-ts` cannot. Without `-u` the output is the same as `pnut-ts`'s, byte for byte, and a `{Spin2_Keep}` comment is a comment ([DeadCodeRemoval](DeadCodeRemoval.md)).
@@ -684,7 +685,7 @@ The cache format is 2: every entry names its chip, and a cache a v0.1.0 compiler
 
 ### Options that differ
 
-**`--regression`** takes `resolver` and `preproc`. PNut-TS also takes `element`, which PNut-Fusion rejects, because it writes no element report. Given `element`, `pnut-ts` carries on (it took the next word, the source file, as the one it rejected), and `pnuts` stops at `element`:
+**`--regression`** takes `resolver` and `preproc`. PNut-TS also takes `element`, which PNuts rejects, because it writes no element report. Given `element`, `pnut-ts` carries on (it took the next word, the source file, as the one it rejected), and `pnuts` stops at `element`:
 
 ```text
 $ pnuts -q --regression element top.spin2
@@ -693,7 +694,7 @@ pnuts: error: option '--regression <testName...>' argument 'element' is invalid.
   (See --help for available options)
 ```
 
-**`--log`** takes the areas the help lists. The channel and the framing match `pnut-ts`: the lines go to standard output, each ends with CRLF and carries no program-name prefix, and `-q` does not silence them. The text of each line is our own, since it traces PNut-Fusion's stages and not PNut-TS's. The choice `all` switches on every area except `preproc`, which you name yourself (`--log all preproc` for both). For example, `--log preproc` on a source of six lines, each ended by a line feed, prints the line below (the empty text after the last line feed counts as a line):
+**`--log`** takes the areas the help lists. The channel and the framing match `pnut-ts`: the lines go to standard output, each ends with CRLF and carries no program-name prefix, and `-q` does not silence them. The text of each line is our own, since it traces PNuts' stages and not PNut-TS's. The choice `all` switches on every area except `preproc`, which you name yourself (`--log all preproc` for both). For example, `--log preproc` on a source of six lines, each ended by a line feed, prints the line below (the empty text after the last line feed counts as a line):
 
 ```text
 $ pnuts -q a.spin2 --log preproc
@@ -705,7 +706,7 @@ and `--log all` prints lines tagged `elementizer:`, `resolver:`, `outline:`, `pa
 
 ### Failed builds
 
-A build that fails after its outputs would be written prints only the diagnostic. `pnut-ts` writes the files, says `Wrote` for each, finds the fault, and removes them again, so its output tells you about files that are gone. PNut-Fusion decides first. For the program `gen_err_f_hub_ram.spin2` (it needs more than 512KB of hub RAM), `pnut-ts -l -O -m` prints `Wrote` lines for the `.obj`, `.lst` and `.map` and then the error, and removes all three. `pnuts` prints:
+A build that fails after its outputs would be written prints only the diagnostic. `pnut-ts` writes the files, says `Wrote` for each, finds the fault, and removes them again, so its output tells you about files that are gone. PNuts decides first. For the program `gen_err_f_hub_ram.spin2` (it needs more than 512KB of hub RAM), `pnut-ts -l -O -m` prints `Wrote` lines for the `.obj`, `.lst` and `.map` and then the error, and removes all three. `pnuts` prints:
 
 ```text
 $ pnuts -q -l -O -m gen_err_f_hub_ram.spin2
@@ -716,7 +717,7 @@ The diagnostic, its text and the exit code (1) are the same in both. A build tha
 
 ### Where pnut-ts 1.55.13 has a defect
 
-In four places `pnut-ts` 1.55.13 does the wrong thing, and PNut-Fusion does the right one. Each was measured on both.
+In four places `pnut-ts` 1.55.13 does the wrong thing, and PNuts does the right one. Each was measured on both.
 
 **A CON redefinition by a built-in with bit 31 set compiles.** `TRUE`, `-1` and `$FFFF_FFFF` are one 32-bit value. With this source (`A = B`, then `A = TRUE`, then `B = $FFFF_FFFF`) `pnut-ts` stops:
 
@@ -735,7 +736,7 @@ r.spin2:3:error:EISDIR: illegal operation on a directory, open 'r.bin'
 
 `pnut-ts` then tries to delete the folder and ends with a Node stack trace and the Node version. `pnuts` stops after the first line, leaves the folder alone, and exits with 1.
 
-**A warm `--cache` build always equals a cold one.** `pnut-ts` can serve a wrong binary from the cache in two cases, and PNut-Fusion does not:
+**A warm `--cache` build always equals a cold one.** `pnut-ts` can serve a wrong binary from the cache in two cases, and PNuts does not:
 
 - With `-d`, when an object stored in the cache above a cache hit was stored with the wrong debug numbers. Building `sibrec_target`, then `top2`, then `top3` with `-d --cache`, the warm `top3.bin` from `pnut-ts` is 9649 bytes and differs from its own uncached build (9617 bytes) at byte 229. The warm `top3.bin` from `pnuts` is 9617 bytes, equal to its uncached build.
 - With a `$` outside DAT after a cached child object that has DAT data. The warm `.bin` from `pnut-ts` differs from its uncached build at byte 57. The warm one from `pnuts` is identical to its uncached build.

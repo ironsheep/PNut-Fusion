@@ -12,6 +12,8 @@ The programs the compiler writes are those of 0.4.2, for both chips. Every P2 me
 - **P1 messages are corrected**: spelling, articles, commas, and verbs that were left out. A missing file is named (`Cannot find sensor.spin`), and a file that is empty, cannot be read or is in another encoding is said to be so, where the message was `Can not find/open file.` for all of them. If a script of yours matches the text of a P1 message, check it against [P1](P1.md#error-messages).
 - Two `.spin` files on one command line are refused with a message about `.spin` files. It spoke of `.spin2`.
 - **Install pages** for [Windows](INSTALL-Windows.md), [macOS](INSTALL-macOS.md) and [Linux and Raspberry Pi](INSTALL-Linux.md) go step by step from the download to your first compiled program, and [Using VS Code](VSCODE.md) sets up the editor. PNut-Fusion installs beside PNut-TS, and you can keep both.
+- **[Comparison](Comparison.md)** is a page for users of PNut-TS and of OpenSpin: what stays the same, what you gain, what is different, and how long a compile takes.
+- **The name.** The pages now introduce the project as PNut-Fusion (PNuts) and then call it PNuts, after the program you type, `pnuts`. Nothing about the program changes. Where a page compares us with PNut, it now names PNut-TS too.
 
 ### For contributors
 

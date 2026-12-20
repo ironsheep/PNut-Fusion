@@ -1,6 +1,6 @@
-# PNut-Fusion - Third-Party Notices
+# PNut-Fusion (PNuts) - Third-Party Notices
 
-The work of others that the PNut-Fusion compiler contains, and the licence each comes under.
+The work of others that the PNut-Fusion (PNuts) compiler contains, and the licence each comes under.
 
 ![Project Maintenance][maintenance-shield]
 

@@ -1,6 +1,6 @@
-# PNut-Fusion - Errata
+# PNut-Fusion (PNuts) - Errata
 
-Known errors that PNut-Fusion carries from PNut v55 on purpose, so its output stays byte-identical to PNut's, with the way around each.
+Known errors that PNut-Fusion (PNuts) carries from PNut v55 and PNut-TS on purpose, so its output stays byte-identical to theirs, with the way around each.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -12,9 +12,9 @@ Known errors that PNut-Fusion carries from PNut v55 on purpose, so its output st
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn which errors in PNut v55 reach your program through PNut-Fusion, how to recognise each one in your code and your listing, and what to write instead. Each entry has its evidence: a program that was run on a P2 or compiled with PNut.exe, with control legs in the same run. An entry is listed here only when it has that.
+On this page you'll learn which errors in PNut v55 and PNut-TS reach your program through PNut-Fusion, how to recognise each one in your code and your listing, and what to write instead. Each entry has its evidence: a program that was run on a P2 or compiled with PNut.exe, with control legs in the same run. An entry is listed here only when it has that.
 
-PNut-Fusion matches PNut, so it matches PNut's errors. We do not fix them here: a fix would make our output differ from PNut's. The errors are reported to the PNut developer. When PNut changes, this page changes with the release that follows it.
+PNut-Fusion matches PNut and PNut-TS, which are kept in step, so it matches their errors. We do not fix them here: a fix would make our output differ from theirs. The errors are reported to the PNut developer. When PNut changes, PNut-TS follows it, and this page changes with our release after that.
 
 ## Table of Contents
 
@@ -28,7 +28,7 @@ Additional pages:
 
 - [README](README.md) - what PNut-Fusion is and how to install it
 - [CommandLine](CommandLine.md) - every option, and where we differ from pnut-ts
-- [Porting](Porting.md) - what PNut-Fusion accepts that PNut does not
+- [Porting](Porting.md) - what PNut-Fusion and PNut-TS accept that PNut does not
 - [ChangeLog](CHANGELOG.md) - history of releases
 
 ## Release 0.1.0

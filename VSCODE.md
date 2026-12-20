@@ -1,4 +1,4 @@
-# PNut-Fusion - Using VS Code
+# PNut-Fusion (PNuts) - Using VS Code
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -8,7 +8,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![Release][Release-shield]](https://github.com/ironsheep/PNut-Fusion/releases)
 
-On this page you'll set up Visual Studio Code so that one key compiles your program with PNut-Fusion and shows each error at its line. The steps are the same on Windows, macOS, Linux and Raspberry Pi.
+On this page you'll set up Visual Studio Code so that one key compiles your program with PNut-Fusion (PNuts) and shows each error at its line. The steps are the same on Windows, macOS, Linux and Raspberry Pi.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is
+- [README](README.md) - what PNuts is
 - [Installing on Windows](INSTALL-Windows.md)
 - [Installing on macOS](INSTALL-macOS.md)
 - [Installing on Linux and Raspberry Pi](INSTALL-Linux.md)
@@ -34,9 +34,9 @@ Additional pages:
 
 ## Before you start
 
-1. Install PNut-Fusion for [Windows](INSTALL-Windows.md), [macOS](INSTALL-macOS.md) or [Linux and Raspberry Pi](INSTALL-Linux.md), and check that `pnuts -V` prints its version in a terminal.
+1. Install PNuts for [Windows](INSTALL-Windows.md), [macOS](INSTALL-macOS.md) or [Linux and Raspberry Pi](INSTALL-Linux.md), and check that `pnuts -V` prints its version in a terminal.
 1. Install [Visual Studio Code](https://code.visualstudio.com/).
-1. In VS Code, open **Extensions** and install **Spin2**, by Iron Sheep Productions. It colours your source, shows its outline and finds your compilers. It must be a version that knows PNut-Fusion.
+1. In VS Code, open **Extensions** and install **Spin2**, by Iron Sheep Productions. It colours your source, shows its outline and finds your compilers. It must be a version that knows PNuts.
 1. If you like, install [Error Lens](https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens) as well. It shows each error on the line it belongs to.
 
 ## Choose the compiler

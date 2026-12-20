@@ -1,4 +1,4 @@
-# PNut-Fusion - Preprocessor
+# PNut-Fusion (PNuts) - Preprocessor
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -12,7 +12,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn what the PNut-Fusion preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. Spin2 source (`.spin2`) goes through the preprocessor described up to [Predefined Symbols](#predefined-symbols). It follows PNut-TS 1.55.13 rule for rule; every message and example in those sections was run on both `pnuts` and `pnut-ts` 1.55.13, and where they differ, the page says so. Spin source (`.spin`) goes through the P1 preprocessor, a different dialect (the one OpenSpin users know), which the last section describes.
+On this page you'll learn what the PNut-Fusion (PNuts) preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. Spin2 source (`.spin2`) goes through the preprocessor described up to [Predefined Symbols](#predefined-symbols). It follows PNut-TS 1.55.13 rule for rule; every message and example in those sections was run on both `pnuts` and `pnut-ts` 1.55.13, and where they differ, the page says so. Spin source (`.spin`) goes through the P1 preprocessor, a different dialect (the one OpenSpin users know), which the last section describes.
 
 ## Table of Contents
 
@@ -29,10 +29,10 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is and how to install it
+- [README](README.md) - what PNuts is and how to install it
 - [CommandLine](CommandLine.md) - every option the compiler takes
 - [P1](P1.md) - what the P1 compiler does, and where it differs from OpenSpin
-- [Porting](Porting.md) - what PNut-Fusion accepts that PNut does not
+- [Porting](Porting.md) - what PNuts and PNut-TS accept that PNut does not
 - [ChangeLog](CHANGELOG.md) - history of releases
 
 ## Command Line Options
@@ -49,7 +49,7 @@ A name that is not a legal symbol name (a leading digit, anything but letters, d
 
 ## Preprocessor Directives
 
-PNut-Fusion understands `#define`, `#undef`, `#ifdef`, `#ifndef`, `#else`, `#endif`, `#elseifdef`, `#elseifndef`, `#error`, `#warn`, `#include` and `#pragma`. The set is the one FlexSpin has, so source moves between the compilers with fewer surprises. C-style `#if` and `#elseif` are **not** supported: there is no expression evaluator. Writing `#if` is an error that names `#ifdef` and `#ifndef` instead.
+PNuts understands `#define`, `#undef`, `#ifdef`, `#ifndef`, `#else`, `#endif`, `#elseifdef`, `#elseifndef`, `#error`, `#warn`, `#include` and `#pragma`. The set is the one FlexSpin has, so source moves between the compilers with fewer surprises. C-style `#if` and `#elseif` are **not** supported: there is no expression evaluator. Writing `#if` is an error that names `#ifdef` and `#ifndef` instead.
 
 - **`#define SYMBOL value`** gives `SYMBOL` the value, which is everything after the symbol on the line (a trailing `'` or `{` comment is not part of it). `#define SYMBOL` alone gives it the value `1`. A function-like `#define F(x) x` is an error, `Expected end of line`.
 - **`#undef SYMBOL`** removes a definition. Removing a symbol that was never defined is a warning, `#undef symbol [FOO] not found`, and the build goes on.
@@ -111,7 +111,7 @@ Preprocessor errors and warnings go to standard error, one per line, in source o
 | `#define F(x) x` | error `Expected end of line` |
 | `-D FOO=1` | error, exit status 1 |
 
-(The misspelling in `Must be preceeded by` is PNut's, reproduced on purpose.)
+(The misspelling in `Must be preceeded by` is PNut's and PNut-TS's, reproduced on purpose.)
 
 ## Predefined Symbols
 
@@ -120,15 +120,15 @@ A presence-only symbol exists to be tested with `#ifdef`. A substituting symbol 
 | Symbol | Kind | Meaning |
 | --- | --- | --- |
 | `__propeller__`, `__P2__`, `__propeller2__` | presence-only | compiling for a Propeller 2 |
-| `__PNUT_FUSION__` | presence-only | the PNut-Fusion compiler is in use |
+| `__PNUT_FUSION__` | presence-only | the PNuts compiler is in use |
 | `__PNUT_TS__` | presence-only | also defined, so source written to test for PNut-TS selects the same branch here. `pnut-ts` defines `__PNUT_TS__` only |
 | `__DEBUG__` | presence-only | defined when `-d` is given |
 | `__DATE__` | substituting | the date compilation of the file began, as `YYYY-MM-DD` |
 | `__TIME__` | substituting | the time compilation of the file began, as `HH:MM` |
 | `__FILE__` | substituting | the name of the file being preprocessed |
-| `__VERSION__` | substituting | the PNut-Fusion version, with no `v` (for example `0.2.0` in a release), where `pnut-ts` gives its own, `1.55.13` |
+| `__VERSION__` | substituting | the PNuts version, with no `v` (for example `0.2.0` in a release), where `pnut-ts` gives its own, `1.55.13` |
 
-Because `__VERSION__` is the PNut-Fusion version, source that tests it against a PNut-TS version number selects a different branch here. Test for `__PNUT_FUSION__` or `__PNUT_TS__` instead.
+Because `__VERSION__` is the PNuts version, source that tests it against a PNut-TS version number selects a different branch here. Test for `__PNUT_FUSION__` or `__PNUT_TS__` instead.
 
 A symbol of the table above, when defined, is protected from `#undef` and redefinition. A `__NAME__` of your own is a symbol like any other.
 

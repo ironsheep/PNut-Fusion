@@ -1,6 +1,6 @@
-# PNut-Fusion - Testing a Release
+# PNut-Fusion (PNuts) - Testing a Release
 
-*Thank you for considering helping us do further testing of our new PNut-Fusion compiler!*
+*Thank you for considering helping us do further testing of our new PNut-Fusion (PNuts) compiler!*
 
 A native, cross-platform compiler for the Parallax Propeller 1 and Propeller 2, written in Go.
 
@@ -14,7 +14,7 @@ A native, cross-platform compiler for the Parallax Propeller 1 and Propeller 2, 
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-Testing consists of locating projects that compile with PNut on Windows, compiling that code on Windows, and then compiling the same code with PNut-Fusion. We then compare the two sets of output. This page covers that outside testing first, then the P1 regression corpus and its harness, then the check the maintainers run before a release is tagged.
+Testing consists of locating projects that compile with PNut on Windows, or with PNut-TS on any system, and then compiling the same code with PNuts. We then compare the two sets of output. PNut and PNut-TS are kept in step, so either one will do. This page covers that outside testing first, then the P1 regression corpus and its harness, then the check the maintainers run before a release is tagged.
 
 ## Table of Contents
 
@@ -34,25 +34,25 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is and how to install it
+- [README](README.md) - what PNuts is and how to install it
 - [CommandLine](CommandLine.md) - every option, and where we differ from pnut-ts
 - [BUILD-RUN](BUILD-RUN.md) - how to build, run tests, etc.
 - [Coverage](Coverage.md) - what the regression suite exercises
-- [ERRATA](ERRATA.md) - errors carried from PNut v55, which show up as differences from what the chip does, not from PNut
+- [ERRATA](ERRATA.md) - errors carried from PNut v55 and PNut-TS, which show up as differences from what the chip does, not from PNut or PNut-TS
 
 ## How testing works
 
-With each compile you generate `.obj`, `.bin` and `.lst` files. You rename the files PNut generated to `.obj.GOLD`, `.bin.GOLD` and `.lst.GOLD`. (*The .GOLD suffix marks these as the expected output that PNut-Fusion must also generate to be working correctly.*)
+With each compile you generate `.obj`, `.bin` and `.lst` files. You rename the files PNut or PNut-TS generated to `.obj.GOLD`, `.bin.GOLD` and `.lst.GOLD`. (*The .GOLD suffix marks these as the expected output that PNuts must also generate to be working correctly.*)
 
-Next you compile the same code with PNut-Fusion, then compare each file type to its `.GOLD` counterpart. We expect them to match. The compiler's own regression corpus is built the same way, from the golden files in `testdata/p2`.
+Next you compile the same code with PNuts, then compare each file type to its `.GOLD` counterpart. We expect them to match. The compiler's own regression corpus is built the same way, from the golden files in `testdata/p2`.
 
 ## Testing Steps
 
 1. Locate project source to be tested.
-2. Compile the project source on Windows with the headless PNut shell, **PNut_shell.bat**, which lives in your PNut install folder (v55 is the version PNut-Fusion matches):<br>non-debug: `PNut_shell.bat -c {filename}.spin2`<br>-OR-<br>with-debug: `PNut_shell.bat -cd {filename}.spin2`
-3. The shell writes the `.obj`, `.bin` and `.lst` files next to the source.
+2. Compile the project source on Windows with the headless PNut shell, **PNut_shell.bat**, which lives in your PNut install folder (v55 is the version PNuts matches):<br>non-debug: `PNut_shell.bat -c {filename}.spin2`<br>-OR-<br>with-debug: `PNut_shell.bat -cd {filename}.spin2`<br>Or compile it with PNut-TS, on any system:<br>non-debug: `pnut-ts -l -O {filename}.spin2`<br>-OR-<br>with-debug: `pnut-ts -l -O -d {filename}.spin2`
+3. Either one writes the `.obj`, `.bin` and `.lst` files next to the source.
 4. Rename these output files to their `.GOLD` counterparts (`.lst` to `.lst.GOLD`, and so on).
-5. Compile the same source with PNut-Fusion:<br>non-debug: `pnuts -l -O {filename}.spin2`<br>-OR-<br>with-debug: `pnuts -l -O -d {filename}.spin2`
+5. Compile the same source with PNuts:<br>non-debug: `pnuts -l -O {filename}.spin2`<br>-OR-<br>with-debug: `pnuts -l -O -d {filename}.spin2`
 6. Compare each of the file pairs (`.lst` with `.lst.GOLD`, `.obj` with `.obj.GOLD`, and `.bin` with `.bin.GOLD`).
 7. If any files differ, decide whether the difference is an allowed one (below) or a code-generation issue.
 8. If you think you've found a code-generation issue then send it to us. See [Send us your project](#send-us-your-project).
@@ -75,7 +75,7 @@ We expect the `.lst` and `.lst.GOLD` files to compare exactly except for the lin
 - `Total redundant OBJ bytes removed`
 - `DEBUG records:` and `DEBUG data:`
 
-**NOTE:** *Two errors in PNut v55 are reproduced on purpose, so PNut-Fusion matches PNut where PNut is wrong. See [ERRATA](ERRATA.md) before you report a difference in far `CALLD` code or in the folded value of `EXP2`, `EXP10` or `EXP` of a tiny constant.*
+**NOTE:** *Two errors in PNut v55 are reproduced on purpose, as PNut-TS reproduces them, so PNuts matches both where both are wrong. See [ERRATA](ERRATA.md) before you report a difference in far `CALLD` code or in the folded value of `EXP2`, `EXP10` or `EXP` of a tiny constant.*
 
 ## If you use the object cache
 
@@ -199,7 +199,7 @@ These suites do not use the built binary. Most call `cli.Run` in process through
 
 `--max-errors` has two areas of its own: `testdata/p2/MULTI-ERROR-tests` with 25 P2 cases, and `testdata/p1/MULTI-ERROR-tests` with 25 P1 cases. They are not part of the golden corpora, and the counts of those do not include them. Each area has its own `MANIFEST`.
 
-Each case is a program with several independent errors, and no reference compiler reports a list of them. The reference list is made by a chain. The reference (`pnut-ts` for P2, OpenSpin for P1), never given `--max-errors`, reports the program's first error. The case's manifest holds a `step` for it, which rewrites the source the way PNut-Fusion recovers from that error: a line blanked, a whole construct blanked, a value replaced, or a stub file written. The reference compiles the rewritten source, and the chain goes on until the reference compiles clean or reaches the case's `stop`. The harness checks that each reference error is at the place its step names and not on a line an earlier step rewrote, and it refuses a rewrite that would delete a definition (a `CON`, `VAR` or `OBJ` line, a method header, a DAT label something uses), so a cascade can never be certified as an error. The errors the reference reported, in order, are `<top>.errlist.GOLD`. Only the chain writes it (`MULTI_ERROR_REFERENCE=1`, with `-update-errlists` in `MULTI_ERROR_FLAGS`), and nothing else edits it.
+Each case is a program with several independent errors, and no reference compiler reports a list of them. The reference list is made by a chain. The reference (`pnut-ts` for P2, OpenSpin for P1), never given `--max-errors`, reports the program's first error. The case's manifest holds a `step` for it, which rewrites the source the way PNuts recovers from that error: a line blanked, a whole construct blanked, a value replaced, or a stub file written. The reference compiles the rewritten source, and the chain goes on until the reference compiles clean or reaches the case's `stop`. The harness checks that each reference error is at the place its step names and not on a line an earlier step rewrote, and it refuses a rewrite that would delete a definition (a `CON`, `VAR` or `OBJ` line, a method header, a DAT label something uses), so a cascade can never be certified as an error. The errors the reference reported, in order, are `<top>.errlist.GOLD`. Only the chain writes it (`MULTI_ERROR_REFERENCE=1`, with `-update-errlists` in `MULTI_ERROR_FLAGS`), and nothing else edits it.
 
 One P1 case, `include_file`, has errors in an `#include`d file, and its run carries `corrects=39`, the one ledger mark a multi-error run may carry. OpenSpin numbers an included file's lines, and the includer's lines after it, as one text under the includer's name (ledger entry 39, D9), so the chain reads each place OpenSpin prints back to its line in the source, judges the step there, and keeps OpenSpin's place in the gold. Beside the gold, `top.errlist.EXPECT` holds the list our binary must report, and the harness holds it to the gold: the same errors, order and texts, each at its step's place in the source. `MULTI-ERROR-tests/EXPECT-PROVENANCE.md` records how it was made.
 
@@ -213,7 +213,7 @@ No reference compiler checks keep markers, so the marker errors that `-u` lists 
 
 ## The P1 corpus
 
-PNut-Fusion compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regression corpus in `testdata/p1` and the harness that runs it judge the P1 compiler against a fixed reference, the same way the P2 compiler is judged. Nothing here changes what the compiler produces; it is for contributors and maintainers.
+PNuts compiles Propeller 1 (Spin1/PASM1) as OpenSpin does. The P1 regression corpus in `testdata/p1` and the harness that runs it judge the P1 compiler against a fixed reference, the same way the P2 compiler is judged. Nothing here changes what the compiler produces; it is for contributors and maintainers.
 
 ### What the corpus holds
 
@@ -250,16 +250,16 @@ case top_in_subdir
 
 - **Runs and their options.** A `run` names a top and its options in neutral terms (`quiet`, `listing`, `unused`, `include=<folder>` and so on), never OpenSpin's letters. The options are passed to the compiler in the order written, and the order matters: `eeprom` before `binary` is a different run from `binary` before `eeprom`. Several `include=` options are an ordered include list, handed to OpenSpin as `-I` options in the order written.
 - **Generated inputs.** A large input the repository can make is not committed. A `gen` line names the file, the sha256 it must have, and the generator (`internal/tools/p1gen`), and the harness makes it in its staging folder before the case's first compile.
-- **Raw runs.** A run written as `raw:` passes its arguments to OpenSpin as they are, for a case that tests OpenSpin's own option parsing. OpenSpin gets the arguments as written, and PNut-Fusion's binary gets them behind `--openspin`.
+- **Raw runs.** A run written as `raw:` passes its arguments to OpenSpin as they are, for a case that tests OpenSpin's own option parsing. OpenSpin gets the arguments as written, and PNuts' binary gets them behind `--openspin`.
 - **Runs with no golden.** A run marked `no-golden=<n>` has a result that rests on undefined behaviour in OpenSpin, and `<n>` is its entry in the committed ledger of OpenSpin's defects, [testdata/p1/OPENSPIN-DEFECTS.md](testdata/p1/OPENSPIN-DEFECTS.md). The manifest check requires that entry to exist and its "Legs with no golden" column to name a case. The run never gets a golden and is never compared with OpenSpin. The harness reports each such run by name, unless it also carries `corrects=` (below), when our binary is held to its expected files.
-- **Corrected runs.** A run marked `corrects=<n>[,<n>...]` is one where PNut-Fusion deliberately does not reproduce OpenSpin, because OpenSpin's output there is a defect recorded in the ledger. Each `<n>` must be an entry of class DEFECT, UB, NEW or implementation-defined. The option is not part of the run's identity, so a correction never renames a golden.
+- **Corrected runs.** A run marked `corrects=<n>[,<n>...]` is one where PNuts deliberately does not reproduce OpenSpin, because OpenSpin's output there is a defect recorded in the ledger. Each `<n>` must be an entry of class DEFECT, UB, NEW or implementation-defined. The option is not part of the run's identity, so a correction never renames a golden.
 
 ### Expected files
 
-A corrected run keeps its goldens, OpenSpin's output, and gets expected files beside them. `<golden>.EXPECT` holds what PNut-Fusion must produce in place of `<golden>.GOLD`, and an empty `<golden>.EXPECT-ABSENT` says PNut-Fusion must not produce that artifact at all. An artifact with no expected file is held to its golden as usual, so a correction that changes only the listing has one expected file and keeps the binary and exit goldens.
+A corrected run keeps its goldens, OpenSpin's output, and gets expected files beside them. `<golden>.EXPECT` holds what PNuts must produce in place of `<golden>.GOLD`, and an empty `<golden>.EXPECT-ABSENT` says PNuts must not produce that artifact at all. An artifact with no expected file is held to its golden as usual, so a correction that changes only the listing has one expected file and keeps the binary and exit goldens.
 
-- **Who reads them.** Only `make regress` and `make regress-inproc`, when they judge PNut-Fusion's own compiler. A reference compiler (`make regress-p1-ref`) is always judged on the goldens and never reads an expected file, so the goldens stay proof of what OpenSpin does. When an expected file differs, the failure names the `.EXPECT` file, not the golden.
-- **Where they come from.** An expected file is never copied from PNut-Fusion's output. It is derived from the ledger entry and its authority, for example by running the pinned OpenSpin on a variant of the source that avoids the defect. Each area that has expected files has an `EXPECT-PROVENANCE.md` that records, for each file, its ledger entry, the method, the authority and how to derive it again.
+- **Who reads them.** Only `make regress` and `make regress-inproc`, when they judge PNuts' own compiler. A reference compiler (`make regress-p1-ref`) is always judged on the goldens and never reads an expected file, so the goldens stay proof of what OpenSpin does. When an expected file differs, the failure names the `.EXPECT` file, not the golden.
+- **Where they come from.** An expected file is never copied from PNuts' output. It is derived from the ledger entry and its authority, for example by running the pinned OpenSpin on a variant of the source that avoids the defect. Each area that has expected files has an `EXPECT-PROVENANCE.md` that records, for each file, its ledger entry, the method, the authority and how to derive it again.
 - **What fails the corpus check.** A run marked `corrects=` with no expected file; an expected file whose golden name belongs to no run of its case, or to a run that carries no `corrects=`; both an `.EXPECT` and an `.EXPECT-ABSENT` for one golden; an `.EXPECT-ABSENT` that is not empty; and a corrected run with no golden that has no `.EXPECT` saying how it ends.
 
 Every run is staged in a folder of its own, so one run never sees another's output. A test also keeps every committed path usable on case-insensitive and Windows file systems.
@@ -279,7 +279,7 @@ These were measured on 2026-12-19, one after the other, one job at a time, on th
 
 **`regress-p1-spinc`** uses a second, independent compiler as a disagreement detector. It does not decide what is right: the goldens do. Where `spinc` and OpenSpin disagree, the leg has to be listed in the committed baseline `testdata/p1/spinc-classes.txt`, under a named class of disagreement that admits the kind of difference the leg shows (one compiler rejects what the other compiles, or both compile and the images differ). The run writes its own list to `dist/p1-spinc/p1-spinc-disagreements.txt` and requires it to equal the baseline. A new disagreement, a leg that moved to another class, or a `spinc` that does not behave as a compiler fails the run.
 
-**`p1-refcover`** and its check, `make p1-coverage-check`, measure how much of OpenSpin the corpus reaches and keep a reviewed reason for every line it does not. The release gate runs the first and not the second. They belong with the Go coverage, so [Coverage.md](Coverage.md#openspins-coverage) describes them, kept apart from PNut-Fusion's own figure.
+**`p1-refcover`** and its check, `make p1-coverage-check`, measure how much of OpenSpin the corpus reaches and keep a reviewed reason for every line it does not. The release gate runs the first and not the second. They belong with the Go coverage, so [Coverage.md](Coverage.md#openspins-coverage) describes them, kept apart from PNuts' own figure.
 
 ## The --doc expected files
 

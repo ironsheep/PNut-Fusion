@@ -1,4 +1,4 @@
-# PNut-Fusion - Porting Guide
+# PNut-Fusion (PNuts) - Porting Guide
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go.
 
@@ -12,18 +12,18 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-PNut-Fusion compiles everything PNut compiles and produces the same output. Like PNut-TS, it also accepts some source that PNut rejects. On this page you'll learn the cases we have run, so you can keep your code buildable under PNut as well when you share it.
+PNut-Fusion (PNuts) compiles everything PNut and PNut-TS compile and produces the same output. PNut and PNut-TS are kept in step, but PNut-TS accepts some source that PNut on Windows rejects, and PNut-Fusion accepts it too. On this page you'll learn the cases we have run, so you can keep your code buildable under PNut as well when you share it.
 
-**A source that builds under PNut-Fusion is not guaranteed to build under PNut.** If you share code with PNut users, check it against this page, or build it with PNut too.
+**A source that builds under PNut-Fusion or PNut-TS is not guaranteed to build under PNut.** If you share code with PNut users, check it against this page, or build it with PNut too. In the tables below, what is said of PNut-Fusion is true of PNut-TS as well.
 
 ## Table of Contents
 
 On this Page:
 
 - [Limits PNut has and PNut-Fusion does not](#limits-pnut-has-and-pnut-fusion-does-not) - source past these compiles here
-- [Language differences](#language-differences) - what PNut-Fusion accepts that PNut does not
+- [Language differences](#language-differences) - what PNut-Fusion and PNut-TS accept that PNut does not
 - [Source file encodings](#source-file-encodings) - byte-order marks and NUL bytes
-- [Limits that are the same in both](#limits-that-are-the-same-in-both) - no special care needed
+- [Limits that are the same in all three](#limits-that-are-the-same-in-all-three) - no special care needed
 - [Diagnostics](#diagnostics) - errors PNut reports without a message
 
 Additional pages:
@@ -31,39 +31,39 @@ Additional pages:
 - [README](README.md) - what PNut-Fusion is and how to install it
 - [CommandLine](CommandLine.md) - every option, and where we differ from pnut-ts
 - [Preprocessor](Preprocessor.md) - the directives and substitution rules
-- [ERRATA](ERRATA.md) - errors we carry from PNut v55, with workarounds
+- [ERRATA](ERRATA.md) - errors we carry from PNut v55 and PNut-TS, with workarounds
 - [ChangeLog](CHANGELOG.md) - history of releases
 
 The behaviour on this page is PNut-TS 1.55.13's, and each case below was run on both `pnuts` and `pnut-ts` 1.55.13 with the same result. The PNut side comes from the PNut-TS porting guide, which lists the full set of PNut's limits; we ran only what a Go compiler could be asked.
 
 ## Limits PNut has and PNut-Fusion does not
 
-| What | PNut's limit | PNut-Fusion |
+| What | PNut's limit | PNut-Fusion and PNut-TS |
 | --- | --- | --- |
 | Nested blocks (`IF`, `CASE`, `REPEAT` and the others) | 16 levels, then `Limit of 16 nested blocks exceeded` | 20 nested `REPEAT` blocks compile |
 | Preprocessor conditional nesting | 8 levels, then `Limit of 8 nested #IFDEF/#IFNDEFs exceeded` | 9 nested `#ifndef` blocks compile |
 
-PNut-Fusion does not stop at either number; we did not look for where a very deep nest would stop it. If your source must also build under PNut, stay within PNut's limits.
+PNut-Fusion and PNut-TS do not stop at either number; we did not look for where a very deep nest would stop them. If your source must also build under PNut, stay within PNut's limits.
 
 ## Language differences
 
-| What | PNut | PNut-Fusion |
+| What | PNut | PNut-Fusion and PNut-TS |
 | --- | --- | --- |
 | A `.spin2` extension in an `OBJ` file name, such as `"child.spin2"` | Always adds `.spin2`, so it looks for `child.spin2.spin2` and fails | Accepts it |
 | A value after the name in `#define`, such as `#define SPEED 5` | `#define` takes the symbol alone, so anything after it stops with `Expected end of line` | Takes the value and substitutes it into your text. See [How Substitution Works](Preprocessor.md#how-substitution-works) |
 | Directives | `#define`, `#undef`, `#ifdef`, `#ifndef`, `#elseifdef`, `#elseifndef`, `#else`, `#endif` | Those, plus `#error`, `#warn`, `#include` and `#pragma`. See [Preprocessor](Preprocessor.md) |
 
-To keep a source buildable under both compilers, write `OBJ` names without the extension, and use only the directives PNut has, each with its symbol alone.
+To keep a source buildable under all three compilers, write `OBJ` names without the extension, and use only the directives PNut has, each with its symbol alone.
 
 ## Source file encodings
 
-PNut reads your source as plain bytes. PNut-Fusion drops a UTF-8 byte-order mark (`EF BB BF`) at the start of a file and reads the rest, where PNut stops at line 1 with `Unrecognized character`. A NUL byte in a file stops the compile with `File contains NUL bytes at line N`, naming the line of the first one.
+PNut reads your source as plain bytes. PNut-Fusion and PNut-TS drop a UTF-8 byte-order mark (`EF BB BF`) at the start of a file and read the rest, where PNut stops at line 1 with `Unrecognized character`. A NUL byte in a file stops the compile with `File contains NUL bytes at line N`, naming the line of the first one.
 
-To keep a source buildable under both compilers, save it as plain 8-bit text with no byte-order mark.
+To keep a source buildable under all three compilers, save it as plain 8-bit text with no byte-order mark.
 
-## Limits that are the same in both
+## Limits that are the same in all three
 
-Object nesting stops at 16 levels, the top file counted, in both compilers. A source that names itself as a child object gets:
+Object nesting stops at 16 levels, the top file counted, in all three compilers. A source that names itself as a child object gets:
 
 ```text
 self.spin2:5:error:Object nesting exceeds 16 levels - illegal circular reference may exist
@@ -71,7 +71,7 @@ self.spin2:5:error:Object nesting exceeds 16 levels - illegal circular reference
 
 ## Diagnostics
 
-For a few errors raised outside its compile pass, PNut's command-line tool writes no message text: the build fails, but it doesn't say why. PNut-Fusion reports a message and a line for the same failures, including the circular reference above and `Cannot find <name>.spin2` for an `OBJ` file that is not there.
+For a few errors raised outside its compile pass, PNut's command-line tool writes no message text: the build fails, but it doesn't say why. PNut-Fusion and PNut-TS report a message and a line for the same failures, including the circular reference above and `Cannot find <name>.spin2` for an `OBJ` file that is not there.
 
 ---
 

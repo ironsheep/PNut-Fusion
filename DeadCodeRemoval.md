@@ -1,4 +1,4 @@
-# PNut-Fusion - Dead-Code Removal
+# PNut-Fusion (PNuts) - Dead-Code Removal
 
 A native, cross-platform compiler for the Parallax Propeller (P1 and P2), written in Go: this page is about leaving the code your program never reaches out of it, with `-u`.
 
@@ -33,7 +33,7 @@ On this Page:
 
 Additional pages:
 
-- [README](README.md) - what PNut-Fusion is and how to install it
+- [README](README.md) - what PNuts is and how to install it
 - [CommandLine](CommandLine.md#removing-unused-code-with--u) - the option, its report lines in a table, and the other options it works with
 - [P1](P1.md#removing-unused-code-with--u) - what `-u` is on P1 now that it is no longer OpenSpin's
 - [Reports](Reports.md) - the listing, the map, the interface document and the project archive
