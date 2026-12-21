@@ -10,8 +10,8 @@
 '' =========================================================================================
 
 {
-  Probe 2. Erratum: PNut v55 encodes a far, long-aligned relative CALLD PA|PB|PTRA|PTRB,#label
-  in hub code as a count of longs; the chip reads bytes (probe 1b). Two workarounds are tested
+  Probe 2. Known issue K1: the compiler encodes a far, long-aligned relative CALLD
+  PA|PB|PTRA|PTRB,#label in hub code as a count of longs; the chip reads bytes (probe 1b). Two workarounds are tested
   here, forward and backward, and the compiler's own form is run beside them as a negative leg.
 
     absolute:  calld pa,#\label                          (code runs at its assembled hub address)
@@ -19,10 +19,10 @@
 
   Each leg jumps to a site; wherever control lands, a marker reports an id. Every other long in
   the area jumps to TRAP (id 0). Markers: BACK at $404 (id 1), FWD at $1824 (id 2).
-  Expected listing addresses (check with pnut-ts -d -l): BACK $404, sites $800..$814, site E $820,
+  Expected listing addresses (check with pnuts -d -l): BACK $404, sites $800..$814, site E $820,
   site F $830, FWD $1824, TRAP $2000.
 
-  Run: pnut-ts -d calld_far_hub_workaround.spin2
+  Run: pnuts -d calld_far_hub_workaround.spin2
        pnut-term-ts --headless -r calld_far_hub_workaround.bin --end-marker --timeout 10
 }
 
@@ -117,7 +117,7 @@ legtable
                 long    site_d, 1               '  8 raw long, backward
                 long    site_g, 2               '  9 raw long, PTRA, forward
                 long    site_h, 1               ' 10 raw long, PTRA, backward
-' negative: the erratum itself (id 2 / 1 here would mean the compiler encodes it correctly)
+' negative: the issue itself (id 2 / 1 here would mean the compiler's form lands on its label)
                 long    site_e, 0               ' 11 compiler relative, forward
                 long    site_f, 0               ' 12 compiler relative, backward
                 long    0                       ' end of table

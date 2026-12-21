@@ -16,10 +16,11 @@ import (
 // everyOutput asks for all five outputs, as -l -m -O -F does.
 var everyOutput = cmdline.Options{List: true, Map: true, Obj: true, FlashFile: true}
 
-// TestOutputNames checks the names derived from a source name, including
-// the cases pnut-ts 1.55.13 gets wrong. It replaces the first ".spin2" in
-// the path, case-sensitively, so OK2.SPIN2 names its binary OK2.SPIN2 and
-// x.spin2dir/ok.spin2 names it x.bindir/ok.spin2.
+// TestOutputNames checks the names derived from a source name, including a
+// source in capitals and a folder whose name carries a source extension. A
+// derivation that replaced the first ".spin2" in the path, case-sensitively,
+// would name the binary of OK2.SPIN2 OK2.SPIN2 and that of
+// x.spin2dir/ok.spin2 x.bindir/ok.spin2.
 func TestOutputNames(t *testing.T) {
 	for _, tc := range []struct {
 		name   string

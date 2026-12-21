@@ -93,8 +93,7 @@ const (
 // reported the end of line 2 at offset 10 and the tokens after `{c}` on
 // line 5 one column to the left; PNut-TS 1.55.13 reports both at their true
 // offsets, as this lexer does. Where the report still differs from the true
-// offsets, the difference is a PNut-TS defect, and the report's line is
-// quoted:
+// offsets, the report's line is quoted:
 //
 //   - line 6, the string-quote shift: "a" is at offset 4 and "b" at 5,
 //     reported at 3 and 4:

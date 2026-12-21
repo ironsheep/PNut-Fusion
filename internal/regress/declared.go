@@ -6,8 +6,9 @@ import (
 	"sort"
 )
 
-// Declarations maps a case path to the id of the PNut-TS defect whose fix
-// in PNut-Fusion makes that case's output differ from its golden. A case
+// Declarations maps a case path to the reason PNut-Fusion's output for that
+// case deliberately differs from its golden: one line that says what each
+// compiler does, readable on its own, since it is printed with the case. A case
 // path is "<suite>/<name>", the case's subtest name below TestP2 (for
 // example "OBJ/spin_test10" or "LARGE/BLDC-Motor-drv/isp_hdmi_debug"), or
 // "INCLUDE/<name>" for a case of TestP2Include.

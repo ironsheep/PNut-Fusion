@@ -72,7 +72,7 @@ func TestAFailedBuildReportsNoFileAsWritten(t *testing.T) {
 
 // An output name that is a folder cannot be written. The diagnostic is the
 // first line pnut-ts prints, and the clean-up that follows leaves the folder
-// alone: pnut-ts 1.55.13 tries to unlink it and ends with a Node stack trace.
+// alone and prints nothing more.
 func TestAnOutputThatIsAFolderIsReportedOnceAndLeftAlone(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"r.spin2": goodSource})
 	if err := os.Mkdir(filepath.Join(dir, "r.bin"), 0o755); err != nil {

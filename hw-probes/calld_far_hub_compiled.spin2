@@ -11,13 +11,13 @@
 
 {
   The CALLD is written as an instruction aimed at land_target, 1024 bytes past
-  the next instruction. PNut v55 (p2com.asm @@op_calld_irh) and pnut-ts store
-  that distance in longs: field = 1024/4 = 256. Read by the chip as longs it
+  the next instruction. The compiler stores that distance in longs:
+  field = 1024/4 = 256. Read by the chip as longs it
   lands on land_target; read as bytes it lands 256 bytes ahead, on land_short.
   Every gap is filled with jumps to TRAP so nothing can slide into a marker.
 
   Expected listing addresses (check them before running; README.md probe 1):
-    probe        $00400   CALLD PA,#land_target (pnut-ts 1.55.12: long $FE10_0100)
+    probe        $00400   CALLD PA,#land_target (long $FE10_0100)
     land_short   $00504   = $400 + 4 + 256         (field 256 read as bytes)
     land_target  $00804   = $400 + 4 + 256 * 4     (field 256 read as longs = the label)
     trap         $01000   any other landing

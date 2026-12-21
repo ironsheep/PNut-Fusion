@@ -2,7 +2,7 @@
 '' =========================================================================================
 ''
 ''   File....... exp_tiny_workaround.spin2
-''   Purpose.... Check the workaround for the EXP2/EXP10/EXP tiny-constant fold (PNut v55)
+''   Purpose.... Check the workaround for the EXP2/EXP10/EXP tiny-constant fold (known issue K2)
 ''   Authors.... Stephen M Moraco
 ''   E-mail..... stephen@ironsheep.biz
 ''   Started.... 02 Dec 2026
@@ -14,16 +14,16 @@
   Compile with PNut.exe and read the CON values in its listing (or with -l).
   The fold happens at compile time, so the listing is the whole proof: nothing runs.
 
-  The defect: for a nonzero x with |x * log2(base)| < 2^-32, the fold shifts the mantissa
-  by (count mod 32) instead of clearing it. The true result is 1.0 ($3F80_0000).
+  The issue: for a nonzero x with |x * log2(base)| < 2^-32, the fold shifts the mantissa
+  by (count mod 32) instead of clearing it. Single precision gives 1.0 ($3F80_0000).
 
   Controls (must read exactly as shown, or the check is invalid):
     C0 = EXP2(0.0)        -> $3F80_0000 (1.0)
     C1 = EXP2(0.5)        -> $3FB5_04F3 (1.414..)
     C2 = EXP2(2.4e-10)    -> $3F80_0000 (just above 2^-32: unaffected)
-    D1 = EXP2(2.3e-10)    -> $3FFD_DA0E (just below 2^-32: the defect, ~1.98)
-    D2 = EXP2(-2.3e-10)   -> $3F01_154D (the defect, negative side, ~0.50)
-    D1 and D2 show this compiler still has the defect, so the W legs test something.
+    D1 = EXP2(2.3e-10)    -> $3FFD_DA0E (just below 2^-32: the issue, ~1.98)
+    D2 = EXP2(-2.3e-10)   -> $3F01_154D (the issue, negative side, ~0.50)
+    D1 and D2 show this compiler still folds this way, so the W legs test something.
   Workaround legs (every one must read as shown):
     W1..W3 guarded, tiny argument      -> $3F80_0000
     W4 = guarded EXP2(0.5)             -> $3FB5_04F3 (the guard leaves normal arguments alone)

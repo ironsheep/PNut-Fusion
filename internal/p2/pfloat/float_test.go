@@ -367,13 +367,13 @@ func TestErrorsAndRanges(t *testing.T) {
 	})
 }
 
-// TestExpShiftDownMasksCount pins PNut v55's behaviour for a tiny exponent
-// operand, which is wrong: EXP2 of 1e-20 should be 1.0. The shift-down in
-// fp_expn is a x86 shr by cl, and the hardware takes the count modulo 32, so
-// a count of 66 shifts by 2. This is known issue K2 (KnownIssues.md).
-// The values are what PNut v55 and pnut-ts compute; when PNut fixes the
-// issue and the fix is rolled in, these change deliberately and this test
-// changes with them.
+// TestExpShiftDownMasksCount pins PNut v55's fold for a tiny exponent
+// operand: EXP2 of 1e-20 folds to $3F91_7578, where single precision gives
+// 1.0. The shift-down in fp_expn is a x86 shr by cl, and the hardware takes
+// the count modulo 32, so a count of 66 shifts by 2. This is known issue K2
+// (KnownIssues.md). The values are what PNut v55 and pnut-ts compute; when
+// PNut changes this fold and the change is rolled in, these change
+// deliberately and this test changes with them.
 func TestExpShiftDownMasksCount(t *testing.T) {
 	cases := []struct {
 		name string
