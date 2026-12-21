@@ -7,6 +7,7 @@
 - **`-o` sends every output to its folder.** When `-o` names the binary in another folder, the `.lst`, `.map`, `.obj`, `.flash` (P1 `.eeprom`), `--doc` document and `--archive` zip go there too, each with the name it takes from the source; before, only the binary went there and the rest stayed beside the source. A name with no folder, such as `-o x.bin`, changes nothing ([CommandLine](CommandLine.md#where-the-outputs-go)). The help line for `-o` now says so, and no longer calls the name a basename: it is the binary's whole file name.
 - **`-q` silences `Compiling with DEBUG`**, as the help says it does ([CommandLine](CommandLine.md#options-that-differ)).
 - **[Known issues](KnownIssues.md)** replaces `ERRATA.md`, here and in every package: each issue, how to recognise it in your listing, and the way around it.
+- **[OpenSpin Issues](OpenSpinIssues.md)**, a new page in every package: every issue we have found in OpenSpin, by the number of its entry in the defect ledger, what it does to a program, and whether PNuts corrects it or keeps it as Parallax's compiler has it.
 
 ## [v0.5.0] (2026-12-20)
 

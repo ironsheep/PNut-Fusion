@@ -1283,6 +1283,11 @@ is that image's, so the regression's unified leg holds it to be a part of this t
 `internal/regress`), here `top.spin` and `used.spin`.
 **Difference for users.** With `-u`, OpenSpin's `-t` prints only the top file.
 **Since OpenSpin's `-u` was retired.** PNut-Fusion's `-u` is no longer OpenSpin's algorithm. DCR case: `ume_verbose`.
+The paragraph "as built" above is the behaviour before then. Under `--openspin`, `-u -t` now prints the tree of the
+program `-u` builds, with the objects it removes left out: `top.spin` and `|-used.spin` for this case, rc 0
+(`P1.md`, "Command line and reports"). `TestOpenSpinReportModes` holds `-u -t` to the `-t` tree for a program with no
+unused object. The `-u` runs of the corpus are judged on the reference only, so the expected files above stand for
+what a corrected OpenSpin `-u -t` prints, with OpenSpin's own `-u`.
 
 ## 39. The preprocessor defects D2-D15
 
@@ -1348,7 +1353,9 @@ also `no-golden=39`. A case without an area is in `PREPROC`. Recorded in `PREPRO
   `include_3byte_control` `top.errout.EXPECT`, `three.spin(1:1)` (class G, the control's own error placed in its own
   file); and, found when the change was made, `OBJ/dis_list_full` `top.errout.EXPECT`, `top.spin(284:1)` where the
   golden says `top.spin(564:1)`: the end of the text is placed at the end of the object's own file, after its 283
-  lines, though the last text read was an `#include`'s (class H).
+  lines, though the last text read was an `#include`'s (class H); and `MULTI-ERROR/include_file` `[quiet]`, whose
+  `top.errlist.EXPECT` holds each error of the chain at its place in the source, in `inc.spin` or in `top.spin` after
+  the `#include` (`MULTI-ERROR-tests/EXPECT-PROVENANCE.md`).
 - D11: `EXCEPT/unterminated_cross` `top.stderr.EXPECT`: `a.spin:5`, `b.spin:4`, `a.spin:5`, each
   `error: Unterminated #if starting at line 2` (class H); the image keeps its golden.
 - D12: `include_basic` `top.stderr.EXPECT`, `top.spin:4: error: Unable to open file missing.spin` (class H); the

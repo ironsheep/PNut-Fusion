@@ -93,7 +93,7 @@ Additional pages:
 
 ### What we corrected
 
-OpenSpin gets some things wrong: programs it refuses that are right, values it works out wrongly, and errors it reports at the wrong line. PNuts does the right thing in each. Where Parallax's own compiler, the Propeller Tool, gives an answer, PNuts gives that answer. [P1](P1.md#where-pnut-fusion-differs-from-openspin) lists every correction, with what each compiler does.
+OpenSpin gets some things wrong: programs it refuses that are right, values it works out wrongly, and errors it reports at the wrong line. PNuts does the right thing in each. Where Parallax's own compiler, the Propeller Tool, gives an answer, PNuts gives that answer. [P1](P1.md#where-pnut-fusion-differs-from-openspin) lists every correction, with what each compiler does, and [OpenSpin Issues](OpenSpinIssues.md) lists every issue we found in OpenSpin, corrected or not.
 
 ### What you gain
 

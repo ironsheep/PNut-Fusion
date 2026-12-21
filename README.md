@@ -38,6 +38,7 @@ Additional pages:
 - [Using VS Code](VSCODE.md) - compile from the editor
 - [PNuts Command-line](CommandLine.md) - command line reference, and where we differ from pnut-ts
 - [PNuts P1](P1.md) - what the P1 compiler does, and where we differ from OpenSpin
+- [OpenSpin Issues](OpenSpinIssues.md) - every issue we found in OpenSpin, and what PNuts does instead
 - [PNuts Dead-Code Removal](DeadCodeRemoval.md) - what `-u` removes and keeps on either chip, the keep marker, and how to send us a case
 - [PNuts Reports](Reports.md) - the listing, the memory map, the interface document and the project archive
 - [PNuts Preprocessor](Preprocessor.md) - conditional compilation support
@@ -119,7 +120,7 @@ These .zip files are available for each release:
 
 **NOTE:** *where {MMmmpp} is the packed release version. (E.g., 000100 means v0.1.0, 010003 means v1.0.3)*
 
-The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **P1.md**, **DeadCodeRemoval.md**, **Reports.md**, **Preprocessor.md**, **Porting.md**, **KnownIssues.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
+The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **P1.md**, **DeadCodeRemoval.md**, **Reports.md**, **Preprocessor.md**, **Porting.md**, **KnownIssues.md**, **OpenSpinIssues.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
 
 The folder goes beside PNut-TS's on each system, and you can keep both compilers:
 
