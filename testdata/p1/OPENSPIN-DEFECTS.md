@@ -1473,7 +1473,8 @@ reaches the adjacent `int mathCurrent`. Over the corpus scan it is 121 of 124 ho
 **Decision.** Entered, and exempt: no output differs, so the goldens stay, and `p1gold` counts it apart ("exempt
 mathStack finding, counted apart and golden kept"). It is an out-of-bounds read and write, so PNut-Fusion must not
 copy it, and the corrected behaviour ("PNut-Fusion reads no slot outside its stack") has no visible effect on this
-build either. It is not a user-visible difference and is left out of the user-facing list.
+build either. It is not a user-visible difference; the user-facing list, `OpenSpinIssues.md`, names it with the effect
+"None visible", as it names every issue found.
 **Reproduced** (`DAT-PASM/data_label_refs`, `-q`): rc 0, an 80-byte image, equal to the golden; sanitizer build:
 `ExpressionResolver.cpp:48:71 index -1 out of bounds for type 'int [16]'`. **Control** (`CON/clk_rcfast_only`):
 sanitizer reports no `ExpressionResolver.cpp:48`.

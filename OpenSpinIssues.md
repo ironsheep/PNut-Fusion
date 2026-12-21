@@ -46,7 +46,7 @@ Additional pages:
 
 **PNuts** says what PNut-Fusion does:
 
-- **Corrected**: PNuts does the right thing, and where Parallax's compiler gives a definite answer, PNuts gives that one. Under `--openspin` it keeps OpenSpin's command line and messages, but not the issue.
+- **Corrected**: PNuts does the right thing, and where Parallax's compiler gives a definite answer in what it compiles or refuses, PNuts gives that one; the words of a message are PNuts' own. Under `--openspin` it keeps OpenSpin's command line and messages, but not the issue.
 - **Kept**: the behaviour is Parallax's compiler's own, so PNuts keeps it, byte for byte.
 
 The issues marked `-u` are in OpenSpin's unused method elimination. PNuts' `-u` is a removal of its own ([DeadCodeRemoval](DeadCodeRemoval.md)), and has none of them.
@@ -66,7 +66,7 @@ The issues marked `-u` are in OpenSpin's unused method elimination. PNuts' `-u` 
 | [9][L9] | a child object of 32 KiB or more is read at a negative offset | Undefined behaviour | Corrected: compiles |
 | [10][L10] | a bad child object is reported with the wrong name, cut short, and no position | Wrong message or report | Corrected |
 | [11][L11] | a negative array size is accepted, and the next variable gets a negative offset | Accepts an invalid program | Corrected |
-| [12][L12] | the local-variable message says 4096, where the limit is 8192 | Wrong message or report | Corrected |
+| [12][L12] | the local-variable message says 4096, where the limit is 8192 | Wrong message or report | Corrected: the message says 8192 |
 | [13][L13] | a negative `_STACK` plus `_FREE` is accepted | Accepts an invalid program | Corrected |
 | [14][L14] | documentation mode prints a negative size for an object of 32 KiB or more | Wrong message or report | Corrected |
 | [15][L15] | documentation mode leaves a method's result names out | Wrong message or report | Corrected |
@@ -76,7 +76,7 @@ The issues marked `-u` are in OpenSpin's unused method elimination. PNuts' `-u` 
 | [19][L19] | a 257th string constant in one method overruns the string table and corrupts the first | Undefined behaviour | Corrected: refused |
 | [20][L20] | names, DAT label scopes and the `PUB`/`CON` list may be larger than Parallax's compiler allows, and a 256-character label overruns a buffer | Accepts an invalid program; undefined behaviour | Corrected |
 | [21][L21] | a negative DAT source or destination is accepted, and the instruction is corrupted | Wrong image | Corrected: refused |
-| [22][L22] | a negative `ORG` is accepted, and the words after it are corrupted | Wrong image | Corrected: refused |
+| [22][L22] | a negative `ORG` is accepted, and the words after it are corrupted | Wrong image | Corrected: refused. A negative `RES` that stays within the cog, and a negative `FIT`, still compile: Parallax's compiler reads both unsigned |
 | [23][L23] | the message for an integer in a float expression, or the reverse, depends on which came first | Wrong message or report | Corrected |
 | [24][L24] | a float literal beyond 3.4e38 is taken as infinity | Accepts an invalid program | Corrected: refused |
 | [25][L25] | a constant divide by zero gives an undefined result | Undefined behaviour | Corrected: "Divide by zero" |
