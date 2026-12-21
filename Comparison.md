@@ -76,7 +76,7 @@ Additional pages:
 - The program is called `pnuts`. `pnut-fusion` is a second name for it.
 - The object cache is in `.pnut-fusion-cache`, so the two compilers do not mix theirs.
 - `--log` prints our own lines, and `--regression element` is not there.
-- In four places where PNut-TS 1.55.13 has a fault, PNuts does the right thing.
+- `-o` sends every output to the folder it names, `-q` silences `Compiling with DEBUG` too, and a build that fails writes no file.
 
 [CommandLine](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) has every difference in full. You can keep both compilers on one machine and compare them on your own project.
 

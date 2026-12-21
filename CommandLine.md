@@ -28,12 +28,12 @@ On this Page:
 - [Version](#version) - what `-V` prints
 - [Where PNut-Fusion differs from pnut-ts](#where-pnut-fusion-differs-from-pnut-ts) - every deliberate difference, measured on both compilers
   - [How it presents itself](#how-it-presents-itself) - the program name, help, cache folder, verbose lines
+  - [Where the outputs go](#where-the-outputs-go) - `-o` and the folder that takes every output
   - [Options pnut-ts does not have](#options-pnut-ts-does-not-have) - the P1 options, the reports and the target words
   - [File names and letter case](#file-names-and-letter-case) - OBJ, `#include` and `FILE` match without regard to case, on both chips
   - [The object cache](#the-object-cache) - which builds read it and which write it
-  - [Options that differ](#options-that-differ) - `--regression` and `--log`
+  - [Options that differ](#options-that-differ) - `-q`, `--regression` and `--log`
   - [Failed builds](#failed-builds) - what a build that fails prints, and leaves
-  - [Where pnut-ts 1.55.13 has a defect](#where-pnut-ts-15513-has-a-defect) - four places we behave correctly instead
 
 Additional pages:
 
@@ -667,7 +667,7 @@ Four more differences come with the target words, the reports and the removal:
 
 ### File names and letter case
 
-On both chips, a file named in an `OBJ` line, in an `#include` or in a `DAT ... FILE` statement is matched against the files of the folder without regard to letter case, on every system. `pnut-ts` and OpenSpin need the exact spelling on a case-sensitive file system, and find the file only by the luck of the file system on one that is not. In each folder searched, an entry spelt exactly as the name is taken first, and failing that the one entry that differs from it only in case. When two or more entries differ only in case and none is exact, the build stops, the message names them all, and no other folder is tried:
+On both chips, a file named in an `OBJ` line, in an `#include` or in a `DAT ... FILE` statement is matched against the files of the folder without regard to letter case, on every system. `pnut-ts` and OpenSpin leave the match to the file system: exact on a case-sensitive one, without regard to case on one that is not. In each folder searched, an entry spelt exactly as the name is taken first, and failing that the one entry that differs from it only in case. When two or more entries differ only in case and none is exact, the build stops, the message names them all, and no other folder is tried:
 
 ```text
 $ pnuts -q top.spin2
@@ -709,11 +709,18 @@ pnuts: Object cache: not used under [-u], which compiles the program twice
 pnuts: Wrote top.binary (36 bytes)
 ```
 
-The cache format is 2: every entry names its chip, and a cache a v0.1.0 compiler filled (format 1) is not read but filled again. A P1 entry is keyed by everything that changes the object's bytes: its preprocessed text, the defines in force where it begins, the search folders, the preprocessor's rules, `--no-preprocess` and the memory size. `-l`, `-m` and `-t` come out of a warm build as out of a cold one. `--cache-verify` compiles the project a second time, in a compile of its own that never opens the cache, and fails if the two results differ.
+The cache format is 2: every entry names its chip, and a cache a v0.1.0 compiler filled (format 1) is not read but filled again. A P1 entry is keyed by everything that changes the object's bytes: its preprocessed text, the defines in force where it begins, the search folders, the preprocessor's rules, `--no-preprocess` and the memory size. A warm build writes the same bytes as a cold one, with or without `-d`, and `-l`, `-m` and `-t` come out of it as out of a cold one. `--cache-verify` compiles the project a second time, in a compile of its own that never opens the cache, and fails if the two results differ: proof on your own project.
 
 ### Options that differ
 
-**`--regression`** takes `resolver` and `preproc`. PNut-TS also takes `element`, which PNuts rejects, because it writes no element report. Given `element`, `pnut-ts` carries on (it took the next word, the source file, as the one it rejected), and `pnuts` stops at `element`:
+**`-q`** silences `Compiling with DEBUG` too, which `pnut-ts -q -d` prints. `pnuts` prints that line only without `-q`:
+
+```text
+$ pnuts -q -d top.spin2
+pnuts: Wrote top.bin (9238 bytes)
+```
+
+**`--regression`** takes `resolver` and `preproc`. PNut-TS also takes `element`, which PNuts rejects, because it writes no element report:
 
 ```text
 $ pnuts -q --regression element top.spin2
@@ -734,7 +741,7 @@ and `--log all` prints lines tagged `elementizer:`, `resolver:`, `outline:`, `pa
 
 ### Failed builds
 
-A build that fails after its outputs would be written prints only the diagnostic. `pnut-ts` writes the files, says `Wrote` for each, finds the fault, and removes them again, so its output tells you about files that are gone. PNuts decides first. For the program `gen_err_f_hub_ram.spin2` (it needs more than 512KB of hub RAM), `pnut-ts -l -O -m` prints `Wrote` lines for the `.obj`, `.lst` and `.map` and then the error, and removes all three. `pnuts` prints:
+PNuts checks every limit before it writes a file, so a build that fails writes nothing and prints only the diagnostic. `pnut-ts` writes the files first, prints `Wrote` for each, and removes them when the build fails. For the program `gen_err_f_hub_ram.spin2` (it needs more than 512KB of hub RAM), `pnut-ts -l -O -m` prints `Wrote` lines for the `.obj`, `.lst` and `.map`, then the error, and removes all three. `pnuts` prints:
 
 ```text
 $ pnuts -q -l -O -m gen_err_f_hub_ram.spin2
@@ -743,40 +750,12 @@ gen_err_f_hub_ram.spin2:6:error:Program requirement exceeds 512KB hub RAM by 732
 
 The diagnostic, its text and the exit code (1) are the same in both. A build that fails with several errors under `--max-errors` writes no file either, and prints the errors it reports and nothing else, the line that ends a cut-off list included ([above](#several-errors-in-one-compile)). A build that succeeds prints a `Wrote` line for every file it writes, in both.
 
-### Where pnut-ts 1.55.13 has a defect
-
-In five places `pnut-ts` 1.55.13 does the wrong thing, and PNuts does the right one. Each was measured on both.
-
-**`-q` silences `Compiling with DEBUG`.** The help says `-q` suppresses the banner and non-error text, but `pnut-ts -q -d` still prints that line. `pnuts` prints it only without `-q`:
-
-```text
-$ pnuts -q -d top.spin2
-pnuts: Wrote top.bin (9238 bytes)
-```
-
-**A CON redefinition by a built-in with bit 31 set compiles.** `TRUE`, `-1` and `$FFFF_FFFF` are one 32-bit value. With this source (`A = B`, then `A = TRUE`, then `B = $FFFF_FFFF`) `pnut-ts` stops:
-
-```text
-t1.spin2:2:error:Symbol is already defined (m541)
-```
-
-`pnuts` compiles it. A real conflict, such as `A = 5` against `C = 6`, still fails in both.
-
-**An output path that is a folder gives one diagnostic.** With a folder named `r.bin` beside `r.spin2`, both compilers print a first line like this one:
+An output path that is a folder, such as a folder named `r.bin` beside `r.spin2`, stops the build with one diagnostic and exit code 1, and the folder is left as it was:
 
 ```text
 $ pnuts -q r.spin2
 r.spin2:3:error:EISDIR: illegal operation on a directory, open 'r.bin'
 ```
-
-`pnut-ts` then tries to delete the folder and ends with a Node stack trace and the Node version. `pnuts` stops after the first line, leaves the folder alone, and exits with 1.
-
-**A warm `--cache` build always equals a cold one.** `pnut-ts` can serve a wrong binary from the cache in two cases, and PNuts does not:
-
-- With `-d`, when an object stored in the cache above a cache hit was stored with the wrong debug numbers. Building `sibrec_target`, then `top2`, then `top3` with `-d --cache`, the warm `top3.bin` from `pnut-ts` is 9649 bytes and differs from its own uncached build (9617 bytes) at byte 229. The warm `top3.bin` from `pnuts` is 9617 bytes, equal to its uncached build.
-- With a `$` outside DAT after a cached child object that has DAT data. The warm `.bin` from `pnut-ts` differs from its uncached build at byte 57. The warm one from `pnuts` is identical to its uncached build.
-
-If you want proof on your own project, `--cache-verify` compiles it both ways and fails if the results differ.
 
 ---
 
