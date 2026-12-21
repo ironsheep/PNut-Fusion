@@ -531,11 +531,11 @@ func TestFileLimits(t *testing.T) {
 }
 
 // A relative CALLD to a label in hub code, 512 longs on, is out of the reach
-// of the 9-bit form and is encoded in the 20-bit one. Erratum E1: PNut v55
-// writes the distance in longs, $1FF, where the chip reads bytes (see
-// isa.TestCalldFarHubEncodesLongsE1). The test pins the long PNut v55
+// of the 9-bit form and is encoded in the 20-bit one. Known issue K1: PNut
+// v55 writes the distance in longs, $1FF, where the chip reads bytes (see
+// isa.TestCalldFarHubEncodesLongsK1). The test pins the long PNut v55
 // writes, so the PNut fix, when it is rolled in, changes it deliberately.
-func TestCalldFarInHubCodeE1(t *testing.T) {
+func TestCalldFarInHubCodeK1(t *testing.T) {
 	src := "DAT\n  orgh $400\n  calld pa, #far\n  byte 0[$7FC]\nfar\n  nop\n"
 	got, err := assemble(t, src)
 	if err != nil {

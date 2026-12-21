@@ -297,9 +297,9 @@ type Calld struct {
 // In hub code a relative address too far for the 9-bit form, and a whole
 // number of longs away, is encoded as that number of longs, though the chip
 // reads the 20-bit field of that form as bytes (p2kbPasm2Calld,
-// anti-pattern; erratum E1). PNut v55 encodes it that way, and this does the
-// same until PNut changes. A distance that is not a whole number of longs is
-// encoded in bytes.
+// anti-pattern; known issue K1). PNut v55 encodes it that way, and this does
+// the same until PNut changes. A distance that is not a whole number of longs
+// is encoded in bytes.
 func CalldAddress(img Image, p Place, d, address uint32, relative bool) (Calld, error) {
 	far := func(s Image, err error) (Calld, error) {
 		if !IsMiniD(d) {

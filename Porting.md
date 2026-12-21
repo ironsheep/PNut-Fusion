@@ -31,7 +31,7 @@ Additional pages:
 - [README](README.md) - what PNut-Fusion is and how to install it
 - [CommandLine](CommandLine.md) - every option, and where we differ from pnut-ts
 - [Preprocessor](Preprocessor.md) - the directives and substitution rules
-- [ERRATA](ERRATA.md) - errors we carry from PNut v55 and PNut-TS, with workarounds
+- [Known Issues](KnownIssues.md) - known issues in P2 output, how to recognise each, and the way around it
 - [ChangeLog](CHANGELOG.md) - history of releases
 
 The behaviour on this page is PNut-TS 1.55.13's, and each case below was run on both `pnuts` and `pnut-ts` 1.55.13 with the same result. The PNut side comes from the PNut-TS porting guide, which lists the full set of PNut's limits; we ran only what a Go compiler could be asked.

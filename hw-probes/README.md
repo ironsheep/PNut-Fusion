@@ -1,6 +1,6 @@
 # Hardware probes
 
-Small Spin2/PASM2 programs that run on a real Propeller 2 to settle what the **chip** does, where a compiler cannot be its own witness, and PNut.exe checks that settle what PNut.exe compiles. The results are the evidence behind [ERRATA](../ERRATA.md).
+Small Spin2/PASM2 programs that run on a real Propeller 2 to settle what the **chip** does, where a compiler cannot be its own witness, and PNut.exe checks that settle what PNut.exe compiles. The results are the evidence behind [Known Issues](../KnownIssues.md).
 
 | Filename | Purpose | Description |
 | --- | --- | --- |

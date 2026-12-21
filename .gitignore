@@ -42,6 +42,9 @@ profile.cov
 /hw-probes/*.lst
 /hw-probes/*.obj
 
+# Debug logs PNut-Term-TS writes beside a test case it loads onto a P2
+/testdata/p2/*-tests/logs/
+
 # Dependency directories (remove the comment below to include it)
 # vendor/
 

@@ -4,9 +4,9 @@
 // Parity, not mathematical truth, is the goal. A constant folded here equals
 // the one PNut folds, truncations and all, so these routines are deliberately
 // not IEEE 754 arithmetic and must not be improved. In particular PNut v55's
-// exponential keeps the x86 shift-count mask on its shift-down (erratum E2),
-// and Go's shift operators do not mask, so every
-// shift whose count is not a constant masks it explicitly.
+// exponential keeps the x86 shift-count mask on its shift-down (known issue
+// K2), and Go's shift operators do not mask, so every shift whose count is
+// not a constant masks it explicitly.
 //
 // A float is its packed IEEE-754 single bit pattern in a uint32. Routines that
 // set the carry flag in PNut return ErrOverflow; routines that jump to one of
@@ -341,7 +341,7 @@ func expn(a, scale uint32) (uint32, error) {
 	} else {
 		// No whole exponent bits. The count is taken modulo 32, as the
 		// hardware takes it, so an exponent below -31 shifts by a smaller
-		// amount than its size (erratum E2).
+		// amount than its size (known issue K2).
 		cl := uint32(-ecx) & 31
 		eax >>= cl
 		esi = 0

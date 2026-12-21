@@ -1,6 +1,6 @@
-# PNut-Fusion (PNuts) - Errata
+# PNut-Fusion (PNuts) - Known Issues
 
-Known errors that PNut-Fusion (PNuts) carries from PNut v55 and PNut-TS on purpose, so its output stays byte-identical to theirs, with the way around each.
+The known issues in programs PNut-Fusion (PNuts) compiles, how to recognise each one, and the way around it.
 
 ![Project Maintenance][maintenance-shield]
 
@@ -12,17 +12,15 @@ Known errors that PNut-Fusion (PNuts) carries from PNut v55 and PNut-TS on purpo
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn which errors in PNut v55 and PNut-TS reach your program through PNut-Fusion, how to recognise each one in your code and your listing, and what to write instead. Each entry has its evidence: a program that was run on a P2 or compiled with PNut.exe, with control legs in the same run. An entry is listed here only when it has that.
-
-PNut-Fusion matches PNut and PNut-TS, which are kept in step, so it matches their errors. We do not fix them here: a fix would make our output differ from theirs. The errors are reported to the PNut developer. When PNut changes, PNut-TS follows it, and this page changes with our release after that.
+On this page you'll learn which known issues can reach your program through PNut-Fusion, how to recognise each one in your code and your listing, and what to write instead. Each entry has its evidence: a program run on a P2 with control legs in the same run, or a compile whose listing shows the value. An issue is listed here only when it has that.
 
 ## Table of Contents
 
 On this Page:
 
-- [Release 0.1.0](#release-010) - the errata of this release
-  - [E1 - far relative CALLD from hub](#e1---far-relative-calld-from-hub) - lands at a quarter of the distance
-  - [E2 - EXP2, EXP10 and EXP of a tiny constant](#e2---exp2-exp10-and-exp-of-a-tiny-constant) - folds to a value that is not 1.0
+- [Open issues](#open-issues) - present in this release
+  - [K1 - far relative CALLD from hub](#k1---far-relative-calld-from-hub) - lands at a quarter of the distance
+  - [K2 - EXP2, EXP10 and EXP of a tiny constant](#k2---exp2-exp10-and-exp-of-a-tiny-constant) - folds to a value that is not 1.0
 
 Additional pages:
 
@@ -31,15 +29,15 @@ Additional pages:
 - [Porting](Porting.md) - what PNut-Fusion and PNut-TS accept that PNut does not
 - [ChangeLog](CHANGELOG.md) - history of releases
 
-## Release 0.1.0
+## Open issues
 
-Compiled against the PNut v55 runtime and checked against PNut-TS 1.55.13. Both errors below are in PNut v55, and PNut-TS carries both.
+Both issues are in the P2 compiler and have been present since release 0.1.0.
 
-### E1 - far relative CALLD from hub
+### K1 - far relative CALLD from hub
 
 **Symptom.** A `CALLD PA|PB|PTRA|PTRB,#label` in hub code, where the label is too far for the short 9-bit form and its distance is a multiple of 4, assembles to the 20-bit relative form with the distance counted in **longs**. The chip reads that field as **bytes** when it executes from hub, so the call lands at one quarter of the distance to the label. This holds for calls forward and backward.
 
-**Affected code.** Only a `CALLD` with PA, PB, PTRA or PTRB as the register, written with a relative label (`calld pa,#label`), executed from hub, to a label beyond the short form's reach. The absolute form `#\label` is not in it (see the first workaround). The probes ran hub execution only, so nothing here is claimed about any other code.
+**Affected code.** Only a `CALLD` with PA, PB, PTRA or PTRB as the register, written with a relative label (`calld pa,#label`), executed from hub, to a label beyond the short form's reach. The absolute form `#\label` is not affected (see the first workaround). The probes ran hub execution only, so nothing here is claimed about any other code.
 
 **How to recognise it.** In the listing, the instruction long of such a call starts with `$FE1`, `$FE3`, `$FE5` or `$FE7` (PA, PB, PTRA, PTRB), and its low 20 bits hold one quarter of the byte distance to the label. A label 1024 bytes ahead assembles to `$FE10_0100`, where the chip wants `$FE10_0400`. At run time the call returns from the wrong place, or never lands on the label.
 
@@ -59,13 +57,13 @@ DAT
               long      $FE50_0000 | ((far_label - ($ + 4)) & $F_FFFF)    ' calld ptra,#far_label
 ```
 
-**Evidence.** A 14-leg program run on a P2 showed the chip reads the field as bytes, for both distances and all four registers, with control legs that reach each marker and a leg that shows a stray landing is caught. A second program, **hw-probes/calld_far_hub_workaround.spin2**, ran all 12 legs on 2026-12-02 with no unexpected result: both workarounds land on their label forward and backward, and the compiler's own relative form lands wrong in both directions. The log is **hw-probes/logs/debug_261202-003644.log**, and the [probe notes](hw-probes/README.md) explain each leg.
+**Evidence.** A 14-leg program, **hw-probes/calld_far_hub_legs.spin2**, run on a P2 showed the chip reads the field as bytes, for both distances and all four registers, with control legs that reach each marker and a leg that shows a stray landing is caught. A second program, **hw-probes/calld_far_hub_workaround.spin2**, ran all 12 legs on 2026-12-02 with no unexpected result: both workarounds land on their label forward and backward, and the compiler's own relative form lands wrong in both directions. The log is **hw-probes/logs/debug_261202-003644.log**, and the [probe notes](hw-probes/README.md) explain each leg. The binaries that ran are byte for byte the ones PNut-Fusion builds from these probes with `-d`.
 
-### E2 - EXP2, EXP10 and EXP of a tiny constant
+### K2 - EXP2, EXP10 and EXP of a tiny constant
 
 **Symptom.** When the compiler folds `EXP2(x)`, `EXP10(x)` or `EXP(x)` for a constant `x` with `0 < |x * log2(base)| < 2^-32`, the folded value is not 1.0: it is up to a factor of two away from it. `EXP2(2.3e-10)` folds to about 1.98 (`$3FFD_DA0E`) and `EXP2(-2.3e-10)` to about 0.50 (`$3F01_154D`). In single precision the correct answer for every argument in that range is exactly 1.0 (`$3F80_0000`).
 
-**Affected code.** A constant expression that calls `EXP2`, `EXP10` or `EXP` with a nonzero argument that small, such as `EXP2(1e-20)`. These functions need `{Spin2_v51}` or later. The run-time `EXP2` of a variable is not in it: this is a compile-time fold only. Arguments of 2.4e-10 and above, and zero, fold correctly.
+**Affected code.** A constant expression that calls `EXP2`, `EXP10` or `EXP` with a nonzero argument that small, such as `EXP2(1e-20)`. These functions need `{Spin2_v51}` or later. The run-time `EXP2` of a variable is not affected: this is a compile-time fold only. Arguments of 2.4e-10 and above, and zero, fold correctly.
 
 **How to recognise it.** A constant that should be 1.0 reads another value in the listing. `EXP2(1e-20)` reads `$3F91_7578`, `EXP10(1e-20)` reads `$3FC3_BD30` and `EXP(1e-20)` reads `$3F99_EE12`.
 
@@ -80,7 +78,7 @@ CON
   ee   = FABS(tiny) <. 1e-9 ? 1.0 : EXP(tiny)
 ```
 
-**Evidence.** Compiled with PNut.exe v55: **hw-probes/pnut-exe/exp_tiny.spin2** reproduces the three wrong values with its controls reading as stated. **hw-probes/pnut-exe/exp_tiny_workaround.spin2** shows the guarded forms and the literal read `$3F80_0000`, the guarded `EXP2(0.5)` reads `$3FB5_04F3`, and the unguarded `EXP2(2.3e-10)` still has the defect. The listing is **hw-probes/pnut-exe/exp_tiny_workaround.lst.GOLD**. PNut-Fusion's listing for `exp_tiny.spin2` carries the same three values.
+**Evidence.** PNut-Fusion's listing of **hw-probes/pnut-exe/exp_tiny.spin2** reads the three values above, and its controls `EXP2(0.0)`, `EXP2(1.0)` and `EXP2(1e-9)` read `$3F80_0000`, `$4000_0000` and `$3F80_0000`. Its listing of **hw-probes/pnut-exe/exp_tiny_workaround.spin2** shows the guarded forms and the literal reading `$3F80_0000`, the guarded `EXP2(0.5)` reading `$3FB5_04F3`, and the unguarded `EXP2(2.3e-10)` and `EXP2(-2.3e-10)` still reading `$3FFD_DA0E` and `$3F01_154D`.
 
 ---
 

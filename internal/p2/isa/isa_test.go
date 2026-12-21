@@ -351,14 +351,14 @@ func TestCalldRelativeBoundary(t *testing.T) {
 	}
 }
 
-// Erratum E1: a far relative CALLD PA|PB|PTRA|PTRB,#label in hub code,
+// Known issue K1: a far relative CALLD PA|PB|PTRA|PTRB,#label in hub code,
 // whose distance is a whole number of longs, is encoded by PNut v55 (and
 // pnut-ts) with the distance in longs, though the chip reads the 20-bit
-// field of that form as bytes (p2kbPasm2Calld, the anti-pattern; erratum
-// E1). This pins the v55 encoding so that rolling
+// field of that form as bytes (p2kbPasm2Calld, the anti-pattern; known
+// issue K1). This pins the v55 encoding so that rolling
 // the PNut fix in changes this test deliberately: the field would then be
 // the byte distance, 0x800 here.
-func TestCalldFarHubEncodesLongsE1(t *testing.T) {
+func TestCalldFarHubEncodesLongsK1(t *testing.T) {
 	calld := row(symbols.AcCalld)
 	p := isa.Place{Hub: true, Addr: 0x400}
 	got, err := isa.CalldAddress(calld, p, 0x1F6, 0x404+0x800, true)

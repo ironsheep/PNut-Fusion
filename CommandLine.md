@@ -44,7 +44,7 @@ Additional pages:
 - [Reports](Reports.md) - the listing, the map, the interface document and the project archive
 - [Preprocessor](Preprocessor.md) - `-D`, `-U`, `-I` and the directives they feed
 - [Porting](Porting.md) - what PNuts and PNut-TS accept that PNut does not
-- [ERRATA](ERRATA.md) - errors carried from PNut v55 and PNut-TS, with workarounds
+- [Known Issues](KnownIssues.md) - known issues in P2 output, how to recognise each, and the way around it
 - [ChangeLog](CHANGELOG.md) - history of releases
 
 ## Usage

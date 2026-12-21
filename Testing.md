@@ -38,7 +38,7 @@ Additional pages:
 - [CommandLine](CommandLine.md) - every option, and where we differ from pnut-ts
 - [BUILD-RUN](BUILD-RUN.md) - how to build, run tests, etc.
 - [Coverage](Coverage.md) - what the regression suite exercises
-- [ERRATA](ERRATA.md) - errors carried from PNut v55 and PNut-TS, which show up as differences from what the chip does, not from PNut or PNut-TS
+- [Known Issues](KnownIssues.md) - known issues in P2 output, how to recognise each, and the way around it
 
 ## How testing works
 
@@ -75,7 +75,7 @@ We expect the `.lst` and `.lst.GOLD` files to compare exactly except for the lin
 - `Total redundant OBJ bytes removed`
 - `DEBUG records:` and `DEBUG data:`
 
-**NOTE:** *Two errors in PNut v55 are reproduced on purpose, as PNut-TS reproduces them, so PNuts matches both where both are wrong. See [ERRATA](ERRATA.md) before you report a difference in far `CALLD` code or in the folded value of `EXP2`, `EXP10` or `EXP` of a tiny constant.*
+**NOTE:** *Two known issues affect P2 output. See [Known Issues](KnownIssues.md) before you report a difference in far `CALLD` code or in the folded value of `EXP2`, `EXP10` or `EXP` of a tiny constant.*
 
 ## If you use the object cache
 

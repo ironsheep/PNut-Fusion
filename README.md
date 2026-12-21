@@ -42,7 +42,7 @@ Additional pages:
 - [PNuts Reports](Reports.md) - the listing, the memory map, the interface document and the project archive
 - [PNuts Preprocessor](Preprocessor.md) - conditional compilation support
 - [PNuts Porting Guide](Porting.md) - what PNuts and PNut-TS accept that PNut does not
-- [PNuts Errata](ERRATA.md) - errors carried from PNut v55 and PNut-TS, with workarounds
+- [Known Issues](KnownIssues.md) - known issues in P2 output, how to recognise each, and the way around it
 - [PNuts Third-Party Notices](THIRD-PARTY-NOTICES.md) - the work of others the compiler contains, and its licences
 - [PNuts Theory of Operations](docs/theory-of-operations.md) - how the two compilers work, from source file to image
 - [PNuts Repository notes](BUILD-RUN.md) - how to build, run tests, etc.
@@ -119,7 +119,7 @@ These .zip files are available for each release:
 
 **NOTE:** *where {MMmmpp} is the packed release version. (E.g., 000100 means v0.1.0, 010003 means v1.0.3)*
 
-The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **P1.md**, **DeadCodeRemoval.md**, **Reports.md**, **Preprocessor.md**, **Porting.md**, **ERRATA.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
+The `pnut_fusion/` folder (on macOS, the folder inside the DMG) holds the compiler and this documentation: **README.md**, **CHANGELOG.md**, **CommandLine.md**, **P1.md**, **DeadCodeRemoval.md**, **Reports.md**, **Preprocessor.md**, **Porting.md**, **KnownIssues.md**, **THIRD-PARTY-NOTICES.md**, **AUTHORS**, **copyright** and **LICENSE.txt**.
 
 The folder goes beside PNut-TS's on each system, and you can keep both compilers:
 

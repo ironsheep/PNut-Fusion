@@ -6,6 +6,7 @@
 
 - **`-o` sends every output to its folder.** When `-o` names the binary in another folder, the `.lst`, `.map`, `.obj`, `.flash` (P1 `.eeprom`), `--doc` document and `--archive` zip go there too, each with the name it takes from the source; before, only the binary went there and the rest stayed beside the source. A name with no folder, such as `-o x.bin`, changes nothing. `pnut-ts` 1.55.13 still writes the rest beside the source ([CommandLine](CommandLine.md#where-the-outputs-go)). The help line for `-o` now says so, and no longer calls the name a basename: it is the binary's whole file name.
 - **`-q` silences `Compiling with DEBUG`**, as the help says it does. `pnut-ts` 1.55.13 still prints it under `-q` ([CommandLine](CommandLine.md#where-pnut-ts-15513-has-a-defect)).
+- **[Known issues](KnownIssues.md)** replaces `ERRATA.md`, here and in every package: each issue, how to recognise it in your listing, and the way around it.
 
 ## [v0.5.0] (2026-12-20)
 
@@ -32,7 +33,7 @@ The programs the compiler writes are those of 0.4.2, for both chips. Every P2 me
 
 A regression case for every name and form of Spin and PASM on both chips, and readable names in the P1 listing.
 
-The programs the compiler writes are those of 0.4.1, for both chips, except under `--no-preprocess` on P2, and it takes the same options. A P1 program with a preprocessor error, such as a missing `#include`, is now refused. Both are below. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+The programs the compiler writes are those of 0.4.1, for both chips, except under `--no-preprocess` on P2, and it takes the same options. A P1 program with a preprocessor error, such as a missing `#include`, is now refused. Both are below. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
 
 ### Improvements
 
@@ -62,7 +63,7 @@ The programs the compiler writes are those of 0.4.1, for both chips, except unde
 
 Coverage of the Spin and PASM languages, beside coverage of the compiler's code.
 
-The compiler writes what 0.4.0 writes, for both chips, and takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+The compiler writes what 0.4.0 writes, for both chips, and takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
 
 ### For contributors
 
@@ -76,7 +77,7 @@ The compiler writes what 0.4.0 writes, for both chips, and takes the same option
 
 Several errors from one compile, with `--max-errors`, on both chips.
 
-Without `--max-errors` a compile reports its first error and stops, as before, and the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+Without `--max-errors` a compile reports its first error and stops, as before, and the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
 
 ### New Features
 
@@ -99,7 +100,7 @@ Without `--max-errors` a compile reports its first error and stops, as before, a
 
 Dead-code removal for both chips with one option, `-u`, and an executable that is now `pnuts`.
 
-Without `-u` the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+Without `-u` the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
 
 ### New Features
 
@@ -130,7 +131,7 @@ Without `-u` the P2 output is unchanged. It matches PNut-TS 1.55.13, and the run
 
 A native Propeller 1 (Spin and PASM) compiler beside the Propeller 2 one, on one command line, with reports for both chips.
 
-The P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's. The two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
+The P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
 
 ### New Features
 
@@ -174,7 +175,6 @@ A native Go compiler for the Parallax Propeller 2 (Spin2 and PASM2), built to pr
 
 It reads the same options as `pnut-ts` and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics, for Spin2 versions v41 to v55, on Windows, macOS and Linux (x64 and arm64). It matches PNut-TS 1.55.13, and its runtime images are PNut v55's.
 Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts).
-Two errors carried over from PNut v55 are described, with workarounds, in [ERRATA.md](ERRATA.md).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
 [v0.5.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.5.0
