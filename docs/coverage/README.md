@@ -2,12 +2,13 @@
 
 What the tests prove of each compiler, release by release, newest first. The change from the release before is in brackets.
 
-[**The report of 0.5.0**](0.5.0/README.md) has every name and form, the case that covers it, and the code no test runs yet. [Coverage.md](../../Coverage.md) says how the figures are measured.
+[**The report of 0.5.1**](0.5.1/README.md) has every name and form, the case that covers it, and the code no test runs yet. [Coverage.md](../../Coverage.md) says how the figures are measured.
 
 ## Propeller 1
 
 | Release | Golden cases | Language names | Language forms | P1 compiler code | OpenSpin's code |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| [0.5.1](0.5.1/README.md) | 684 | 271 of 271 | 677 of 677 | 97.9% | 97.4% |
 | [0.5.0](0.5.0/README.md) | 684 | 271 of 271 | 677 of 677 | 97.9% | 97.4% |
 | [0.4.2](0.4.2/README.md) | 684 (+5) | 271 of 271 | 677 of 677 (+49) | 97.9% | 97.4% |
 | [0.4.1](https://github.com/ironsheep/PNut-Fusion/tree/v0.4.1/docs/coverage/0.4.1) | 679 | 271 of 271 | 628 of 677 | 97.9% (+0.1) | 97.4% |
@@ -19,6 +20,7 @@ What the tests prove of each compiler, release by release, newest first. The cha
 
 | Release | Golden cases | Language names | Language forms | P2 compiler code |
 | --- | ---: | ---: | ---: | ---: |
+| [0.5.1](0.5.1/README.md) | 964 | 1070 of 1070 | 2733 of 2733 | 94.0% |
 | [0.5.0](0.5.0/README.md) | 964 | 1070 of 1070 | 2733 of 2733 | 94.0% |
 | [0.4.2](0.4.2/README.md) | 964 (+71) | 1070 of 1070 (+212) | 2733 of 2733 (+726) | 94.0% (+0.1) |
 | [0.4.1](https://github.com/ironsheep/PNut-Fusion/tree/v0.4.1/docs/coverage/0.4.1) | 893 | 858 of 1070 | 2007 of 2733 | 93.9% (+1.0) |
@@ -31,6 +33,7 @@ What the tests prove of each compiler, release by release, newest first. The cha
 
 | Release | All code | Shared code | Blocks with no test yet |
 | --- | ---: | ---: | ---: |
+| [0.5.1](0.5.1/README.md) | 95.9% | 97.1% | 335 |
 | [0.5.0](0.5.0/README.md) | 95.9% | 97.1% | 335 |
 | [0.4.2](0.4.2/README.md) | 95.9% (+0.1) | 97.1% | 335 (−1) |
 | [0.4.1](https://github.com/ironsheep/PNut-Fusion/tree/v0.4.1/docs/coverage/0.4.1) | 95.8% (+0.4) | 97.1% | 336 (−16) |
