@@ -35,7 +35,7 @@ Additional pages:
 - [P1](../P1.md) - what the P1 compiler does, and where we differ from OpenSpin
 - [Reports](../Reports.md) - the listing, the map, the interface document and the project archive
 
-Status: **the design as built for release 0.5.0, which ships the P2 compiler, the P1 compiler, dead-code removal for both, and a list of errors for each compile.** The P2 compiler follows the behaviour of PNut-TS, and the P1 compiler (Spin1/PASM1) that of OpenSpin 1.00.81, corrected where the [P1](../P1.md#where-pnut-fusion-differs-from-openspin) page says. Dead-code removal is one removal for both chips and replaces OpenSpin's unused method elimination under `-u`. The design rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
+Status: **the design as built for release 0.5.1, which ships the P2 compiler, the P1 compiler, dead-code removal for both, and a list of errors for each compile.** The P2 compiler follows the behaviour of PNut-TS, and the P1 compiler (Spin1/PASM1) that of OpenSpin 1.00.81, corrected where the [P1](../P1.md#where-pnut-fusion-differs-from-openspin) page says. Dead-code removal is one removal for both chips and replaces OpenSpin's unused method elimination under `-u`. The design rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
 
 ## 1. Principles
 

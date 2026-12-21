@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [v0.5.1] (2026-12-21)
+
+Every issue found in OpenSpin on one page, a package to test a fixed OpenSpin against, and `-o` sending every output to its folder.
 
 ### Improvements
 
@@ -179,6 +181,7 @@ It reads the same options as `pnut-ts` and writes the same `.bin`, `.obj`, `.lst
 Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 
+[v0.5.1]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.5.1
 [v0.5.0]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.5.0
 [v0.4.2]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.2
 [v0.4.1]: https://github.com/ironsheep/PNut-Fusion/releases/tag/v0.4.1

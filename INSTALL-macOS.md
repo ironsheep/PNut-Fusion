@@ -39,7 +39,7 @@ PNuts needs macOS 13 (Ventura) or later. From the Apple menu choose **About This
 | Apple M1, M2 or any later Apple chip | `pnut-fusion-macos-arm64-{MMmmpp}.zip` |
 | Intel | `pnut-fusion-macos-x64-{MMmmpp}.zip` |
 
-`{MMmmpp}` is the version: `000500` is v0.5.0.
+`{MMmmpp}` is the version: `000501` is v0.5.1.
 
 There is nothing else to install. PNuts is one program and needs no runtime.
 
@@ -55,10 +55,10 @@ PNuts goes in `/Applications/pnut_fusion`, beside PNut-TS in `/Applications/pnut
 
 The .dmg file and the program in it are signed, and Apple has checked them, so macOS opens them without a warning.
 
-**To check the download first** (optional), compare its sum with the line for it in `checksums.txt`, which is on the same release page. In the Terminal, for version 0.5.0 on an Apple chip:
+**To check the download first** (optional), compare its sum with the line for it in `checksums.txt`, which is on the same release page. In the Terminal, for version 0.5.1 on an Apple chip:
 
 ```bash
-shasum -a 256 ~/Downloads/pnut-fusion-macos-arm64-000500.zip
+shasum -a 256 ~/Downloads/pnut-fusion-macos-arm64-000501.zip
 ```
 
 ## Set the PATH
@@ -77,7 +77,7 @@ Open a **new** Terminal window, and check it:
 pnuts -V
 ```
 
-It prints its version, for example `pnuts v0.5.0 (Spin2 v41–v55)`.
+It prints its version, for example `pnuts v0.5.1 (Spin2 v41–v55)`.
 
 ## Your first compile
 

@@ -39,7 +39,7 @@ PNuts needs Windows 10 or later. Open **Settings**, then **System**, then **Abou
 | x64-based processor (most computers) | `pnut-fusion-win-x64-{MMmmpp}.zip` |
 | ARM-based processor | `pnut-fusion-win-arm64-{MMmmpp}.zip` |
 
-`{MMmmpp}` is the version: `000500` is v0.5.0.
+`{MMmmpp}` is the version: `000501` is v0.5.1.
 
 There is nothing else to install. PNuts is one program and needs no runtime.
 
@@ -55,10 +55,10 @@ PNuts goes in `C:\Programs\IronSheepProductions\pnut_fusion`, beside PNut-TS in 
 
 You should now have `C:\Programs\IronSheepProductions\pnut_fusion\pnuts.exe`.
 
-The Windows program is not signed, so Windows may warn you about it. **To check the download**, open **PowerShell** and compare its sum with the line for it in `checksums.txt`, which is on the same release page (PowerShell prints it in capitals, which makes no difference). For version 0.5.0 on an x64 computer:
+The Windows program is not signed, so Windows may warn you about it. **To check the download**, open **PowerShell** and compare its sum with the line for it in `checksums.txt`, which is on the same release page (PowerShell prints it in capitals, which makes no difference). For version 0.5.1 on an x64 computer:
 
 ```powershell
-Get-FileHash "$HOME\Downloads\pnut-fusion-win-x64-000500.zip"
+Get-FileHash "$HOME\Downloads\pnut-fusion-win-x64-000501.zip"
 ```
 
 ## Set the PATH
@@ -77,7 +77,7 @@ Open a **new** Command Prompt or PowerShell window, and check it:
 pnuts -V
 ```
 
-It prints its version, for example `pnuts v0.5.0 (Spin2 v41–v55)`.
+It prints its version, for example `pnuts v0.5.1 (Spin2 v41–v55)`.
 
 ## Your first compile
 

@@ -49,13 +49,13 @@ Additional pages:
 
 ## Usage
 
-PNuts reads one command line for both chips. It takes 32 options: the 22 that PNut-TS takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. Three words more, `-p1`, `-p2` and `--openspin`, choose the chip ([below](#choosing-the-chip)). `-h` or `--help` shows them all (this is the help of v0.5.0):
+PNuts reads one command line for both chips. It takes 32 options: the 22 that PNut-TS takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. Three words more, `-p1`, `-p2` and `--openspin`, choose the chip ([below](#choosing-the-chip)). `-h` or `--help` shows them all (this is the help of v0.5.1):
 
 ```text
 
 pnuts: Usage: pnuts [options] filename
 
-Propeller Spin/PASM and Spin2/PASM2 compiler - v0.5.0
+Propeller Spin/PASM and Spin2/PASM2 compiler - v0.5.1
 
 Options:
   -V, --version               Output the version number
@@ -517,7 +517,7 @@ The list is what you would meet by repairing each error in turn and compiling ag
 ```text
 $ pnuts --openspin -h
 Propeller Spin/PASM Compiler 'pnuts' (c) 2026 Iron Sheep Productions, LLC, Parallax Inc.
-Version 0.5.0 Compiled on 2026-12-20
+Version 0.5.1 Compiled on 2026-12-21
 usage: pnuts --openspin
          [ -h ]                 display this help
          [ -L or -I <path> ]    add a directory to the include path
@@ -566,7 +566,7 @@ It differs from OpenSpin in these ways:
 `-V` or `--version` prints the compiler's version and the range of Spin2 language versions it compiles, then stops (`pnuts -V`):
 
 ```text
-pnuts v0.5.0 (Spin2 v41–v55)
+pnuts v0.5.1 (Spin2 v41–v55)
 ```
 
 A local build reports what `git describe` says instead of a release number. A release build carries the number of its tag.
