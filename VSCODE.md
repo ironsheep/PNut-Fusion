@@ -41,9 +41,9 @@ Additional pages:
 
 ## Choose the compiler
 
-1. Open VS Code's **Settings** and search for `spin2 toolchain`.
+1. Open VS Code's **Settings** and search for `spinExtension.toolchain.advanced.enable`.
 1. Turn on **Advanced: Enable**.
-1. Open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on a Mac), run **Spin2: Select Compiler**, and choose `pnuts`.
+1. Open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on a Mac), run **Spin2: Select Compiler**, and choose `pnuts`. When `pnuts` is the only compiler it finds, the extension chooses it for you and says so.
 
 The extension looks in the folder our install pages use, and then in your PATH. If you put the compiler in another place, run **Spin2: Add Compiler** and show it the program.
 
@@ -172,7 +172,7 @@ If you work on more than one computer:
 | --- | --- |
 | `pnuts` is not among the compilers | That `pnuts -V` works in a new terminal. Then restart VS Code, which reads the PATH when it starts. If it is still missing, your Spin2 extension may be an older version: update it |
 | The task says it cannot find the file | That the file is saved, and for `compileTopP2` that `settings.json` has its exact name, with the ending |
-| Nothing is in the **Problems** panel though the compile failed | That the task has the `problemMatcher` part above, and that you have not added `--diagnostics` to it, which changes the form of each error |
+| Nothing is in the **Problems** panel though the compile failed, or an error there leads nowhere | That the task has the `problemMatcher` part above, and that you have not added `--diagnostics gcc` to it: that form puts the column after the line, and the pattern above then reads the column as the line |
 
 ## License
 
