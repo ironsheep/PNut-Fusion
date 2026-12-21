@@ -745,7 +745,14 @@ The diagnostic, its text and the exit code (1) are the same in both. A build tha
 
 ### Where pnut-ts 1.55.13 has a defect
 
-In four places `pnut-ts` 1.55.13 does the wrong thing, and PNuts does the right one. Each was measured on both.
+In five places `pnut-ts` 1.55.13 does the wrong thing, and PNuts does the right one. Each was measured on both.
+
+**`-q` silences `Compiling with DEBUG`.** The help says `-q` suppresses the banner and non-error text, but `pnut-ts -q -d` still prints that line. `pnuts` prints it only without `-q`:
+
+```text
+$ pnuts -q -d top.spin2
+pnuts: Wrote top.bin (9238 bytes)
+```
 
 **A CON redefinition by a built-in with bit 31 set compiles.** `TRUE`, `-1` and `$FFFF_FFFF` are one 32-bit value. With this source (`A = B`, then `A = TRUE`, then `B = $FFFF_FFFF`) `pnut-ts` stops:
 

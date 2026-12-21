@@ -148,15 +148,16 @@ func TestVerboseFolders(t *testing.T) {
 }
 
 // TestQuiet checks what -q suppresses: the banner, the echo of the
-// command line, and Done or Aborted!. Verbose output and the DEBUG notice
-// still appear. Measured on pnut-ts 1.55.13: "-q -v -- ok.spin2" printed
+// command line, Done or Aborted!, and the DEBUG notice. Verbose output
+// still appears. Measured on pnut-ts 1.55.13: "-q -v -- ok.spin2" printed
 // "Verbose output is enabled" and every verbose line but no banner, echo
-// or Done; "-d -q -- nothere.spin2" printed "Compiling with DEBUG".
+// or Done; "-d -q -- nothere.spin2" printed "Compiling with DEBUG", which
+// pnuts does not.
 func TestQuiet(t *testing.T) {
 	dir := testkit.Dir(t, testkit.Files{"ok.spin2": okSource})
 
 	r := testkit.Run(dir, "-q", "-d", "--", "nothere.spin2")
-	if r.Stdout != "pnuts: Compiling with DEBUG\r\n" || r.Code != 1 ||
+	if r.Stdout != "" || r.Code != 1 ||
 		r.Stderr != "pnuts: ERROR- File [nothere.spin2] does not exist or is not a .spin2 file!\r\n" {
 		t.Errorf("-q -d nothere.spin2: exit %d, stdout %q, stderr %q", r.Code, r.Stdout, r.Stderr)
 	}

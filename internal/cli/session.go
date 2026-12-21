@@ -188,7 +188,7 @@ func (s *session) run() int {
 	if o.Output != "" {
 		s.report.verboseLine("* Override output filename, now [" + o.Output + "]")
 	}
-	if o.Debug {
+	if o.Debug && !o.Quiet {
 		s.report.info("Compiling with DEBUG")
 	}
 	s.includes = s.includeFolders()

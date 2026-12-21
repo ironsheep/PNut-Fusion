@@ -189,8 +189,9 @@ func outputLines(data []byte) []string {
 	return lines
 }
 
-// debugBanner is the line a P2 compile given -d prints on stdout first, -q or
-// not, by the compiler's name: pnut-ts's or PNut-Fusion's.
+// debugBanner is the line a P2 compile given -d prints on stdout first, by the
+// compiler's name: pnut-ts's, which prints it under -q too, or PNut-Fusion's,
+// which prints it only without -q.
 var debugBanner = regexp.MustCompile(`^(?:pnut-ts|pnuts|pnut-fusion): Compiling with DEBUG\r?\n`)
 
 // lessDebugBanner returns r with the DEBUG banner removed from the start of
