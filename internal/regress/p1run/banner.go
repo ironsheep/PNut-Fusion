@@ -6,9 +6,14 @@ import (
 	"slices"
 )
 
-// bannerTitle is the first line of OpenSpin's banner, which a run that is
-// not quiet prints first (SpinSource/openspin.cpp:26-30).
+// bannerTitle is the first line of the pinned OpenSpin's banner, which a run
+// that is not quiet prints first (SpinSource/openspin.cpp:26-30).
 const bannerTitle = "Propeller Spin/PASM Compiler 'OpenSpin' (c)2012-2018 Parallax Inc. DBA Parallax Semiconductor."
+
+// bannerTitleLine matches the first line of OpenSpin's banner whatever year
+// its copyright runs to, so that a later OpenSpin's banner is kept out of a
+// run's output as the pinned one's is.
+var bannerTitleLine = regexp.MustCompile(`^Propeller Spin/PASM Compiler 'OpenSpin' \(c\)2012-\d{4} Parallax Inc\. DBA Parallax Semiconductor\.$`)
 
 // bannerVersion matches the banner's second line, which ends in the date and
 // time the tool was built.
@@ -50,7 +55,7 @@ func StripBanner(stdout []byte) []byte {
 	var kept []byte
 	for _, line := range bytes.SplitAfter(stdout, []byte("\n")) {
 		text := bytes.TrimSuffix(bytes.TrimSuffix(line, []byte("\n")), []byte("\r"))
-		if string(text) == bannerTitle || bannerVersion.Match(text) ||
+		if bannerTitleLine.Match(text) || bannerVersion.Match(text) ||
 			hasOwnBannerTitle(text) || ownBannerVersion.Match(text) {
 			continue
 		}

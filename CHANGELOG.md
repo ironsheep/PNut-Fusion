@@ -8,6 +8,7 @@
 - **`-q` silences `Compiling with DEBUG`**, as the help says it does ([CommandLine](CommandLine.md#options-that-differ)).
 - **[Known issues](KnownIssues.md)** replaces `ERRATA.md`, here and in every package: each issue, how to recognise it in your listing, and the way around it.
 - **[OpenSpin Issues](OpenSpinIssues.md)**, a new page in every package: every issue we have found in OpenSpin, by the number of its entry in the defect ledger, what it does to a program, and whether PNuts corrects it or keeps it as Parallax's compiler has it.
+- **An OpenSpin regression package** (`make openspin-handoff`, [BUILD-RUN](BUILD-RUN.md#reference-make-targets)): the P1 corpus, its defect ledger and a checker that holds a changed OpenSpin to the corpus. A fix to one issue must change the runs of that issue and leave every other run as it was; the checker reports, entry by entry, which issues are still shown and which are corrected.
 
 ## [v0.5.0] (2026-12-20)
 

@@ -12,6 +12,8 @@ func TestStripBanner(t *testing.T) {
 		{"no banner", "top.spin(3:1) : error : Expected\n", "top.spin(3:1) : error : Expected\n"},
 		{"compile", title + version + "Compiling...\ntop.spin\nDone.\n", "Compiling...\ntop.spin\nDone.\n"},
 		{"another build time", title + "Version 1.00.81 Compiled on Jan  1 2030 00:00:00\nDone.\n", "Done.\n"},
+		{"a later OpenSpin", "Propeller Spin/PASM Compiler 'OpenSpin' (c)2012-2027 Parallax Inc. DBA Parallax Semiconductor.\nVersion 1.00.82 Compiled on a b\nDone.\n", "Done.\n"},
+		{"another program's title is kept", "Propeller Spin/PASM Compiler 'OpenSpin' (c)2012-27 Parallax Inc. DBA Parallax Semiconductor.\n", "Propeller Spin/PASM Compiler 'OpenSpin' (c)2012-27 Parallax Inc. DBA Parallax Semiconductor.\n"},
 		{"not first", "x\n" + title + version + "y", "x\ny"},
 		{"crlf", bannerTitle + "\r\nVersion 1.00.81 Compiled on a b\r\nDone.\r\n", "Done.\r\n"},
 		{"no final line feed", title + "Version 1.00.81 Compiled on a b", ""},

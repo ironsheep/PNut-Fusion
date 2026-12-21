@@ -31,6 +31,15 @@
 // A case is written whole or not at all. No eeprom golden is made: the eeprom
 // image a default compile writes is checked against its derivation, and an
 // eeprom-format run's golden holds only its program part.
+//
+// With -check it writes nothing. It runs the corpus with the OpenSpin
+// -openspin names, of any level, makes each run's goldens by the same rules,
+// and compares them with the stored ones; a run that carries corrects= is
+// also compared with its expected files, and a leg with no golden is run on
+// the sanitizer build where -sanitizer names one that exists. It prints each
+// run that changed, then a line for each ledger entry the corpus marks (not
+// judged, still shown, corrected, or changed), and exits 1 when a run with no
+// marker changed: a fix to one entry must leave every other run as it was.
 package main
 
 import (
@@ -61,9 +70,11 @@ func main() {
 	flag.StringVar(&cases, "case", "", "capture only these cases, comma separated (default: every case)")
 	flag.IntVar(&cfg.every, "every", 0, "in the PROGRAMS area, capture only every Nth case, the first, the (N+1)th and so on (default: every case)")
 	flag.IntVar(&cfg.jobs, "jobs", 1, "cases captured at once; a sanitizer run of a large program can take gigabytes, so raise it only where memory allows")
+	checkMode := flag.Bool("check", false, "write nothing: check the OpenSpin -openspin names, of any level, against the goldens and expected files, by ledger entry; the sanitizer build is used where it exists")
 	flag.Parse()
-	if cfg.work == "" || flag.NArg() != 0 || cfg.jobs < 1 || cfg.every < 0 {
+	if cfg.work == "" || flag.NArg() != 0 || cfg.jobs < 1 || cfg.every < 0 || (*checkMode && cfg.out != "") {
 		fmt.Fprintln(os.Stderr, "usage: p1gold -work <case-sensitive folder> [-corpus dir] [-out dir] [-openspin path] [-sanitizer path] [-area a,b] [-case c,d] [-every n] [-jobs n]")
+		fmt.Fprintln(os.Stderr, "       p1gold -check -work <case-sensitive folder> -openspin <candidate> [-corpus dir] [-sanitizer path] [-area a,b] [-case c,d] [-every n] [-jobs n]")
 		os.Exit(2)
 	}
 	cfg.areas, cfg.cases = splitList(areas), splitList(cases)
@@ -77,6 +88,16 @@ func main() {
 			os.Exit(1)
 		}
 		*p = abs
+	}
+	if *checkMode {
+		if _, err := os.Stat(sanitizer); err == nil {
+			cfg.san = execRunner{path: sanitizer, env: sanitizerEnv}
+		}
+		if err := check(cfg, execRunner{path: openspin}, os.Stdout); err != nil {
+			fmt.Fprintf(os.Stderr, "p1gold: %v\n", err)
+			os.Exit(1)
+		}
+		return
 	}
 	if cfg.out == "" {
 		cfg.out = cfg.corpus

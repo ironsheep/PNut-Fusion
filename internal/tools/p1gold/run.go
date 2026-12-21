@@ -33,28 +33,9 @@ func capture(cfg config, r runner, out, errs io.Writer) error {
 			return fmt.Errorf("the sanitizer build: %w", err)
 		}
 	}
-	areas, err := loadAreas(cfg)
+	tasks, err := selectTasks(cfg)
 	if err != nil {
 		return err
-	}
-	type task struct {
-		a *area
-		c p1corpus.Case
-	}
-	var tasks []task
-	for _, a := range areas {
-		for i, c := range a.m.Cases {
-			if len(cfg.cases) > 0 && !slices.Contains(cfg.cases, c.Name) {
-				continue
-			}
-			if a.kind == p1run.Programs && cfg.every > 1 && i%cfg.every != 0 {
-				continue
-			}
-			tasks = append(tasks, task{a, c})
-		}
-	}
-	if len(tasks) == 0 {
-		return errors.New("no case is selected")
 	}
 
 	type outcome struct {
@@ -63,19 +44,10 @@ func capture(cfg config, r runner, out, errs io.Writer) error {
 	}
 	outcomes := make([]outcome, len(tasks))
 	p := &capturer{runner: r, san: cfg.san, work: cfg.work}
-	slots := make(chan struct{}, cfg.jobs)
-	var wg sync.WaitGroup
-	for i, t := range tasks {
-		wg.Add(1)
-		slots <- struct{}{}
-		go func() {
-			defer wg.Done()
-			defer func() { <-slots }()
-			outDir := filepath.Join(cfg.out, t.a.name, t.c.Name)
-			outcomes[i].goldens, outcomes[i].err = p.captureCase(*t.a, t.c, outDir)
-		}()
-	}
-	wg.Wait()
+	forEach(tasks, cfg.jobs, func(i int, t task) {
+		outDir := filepath.Join(cfg.out, t.a.name, t.c.Name)
+		outcomes[i].goldens, outcomes[i].err = p.captureCase(*t.a, t.c, outDir)
+	})
 
 	stopped, files, runs, noGolden := 0, 0, 0, 0
 	var scan scanTally
@@ -102,6 +74,54 @@ func capture(cfg config, r runner, out, errs io.Writer) error {
 		return fmt.Errorf("%d cases stopped", stopped)
 	}
 	return nil
+}
+
+// task is one case of an area, selected for a run of the tool.
+type task struct {
+	a *area
+	c p1corpus.Case
+}
+
+// selectTasks reads the areas cfg selects and returns their selected cases,
+// in corpus order. A selection that names no case is an error.
+func selectTasks(cfg config) ([]task, error) {
+	areas, err := loadAreas(cfg)
+	if err != nil {
+		return nil, err
+	}
+	var tasks []task
+	for _, a := range areas {
+		for i, c := range a.m.Cases {
+			if len(cfg.cases) > 0 && !slices.Contains(cfg.cases, c.Name) {
+				continue
+			}
+			if a.kind == p1run.Programs && cfg.every > 1 && i%cfg.every != 0 {
+				continue
+			}
+			tasks = append(tasks, task{a, c})
+		}
+	}
+	if len(tasks) == 0 {
+		return nil, errors.New("no case is selected")
+	}
+	return tasks, nil
+}
+
+// forEach calls do for each task, jobs at a time, and returns when all have
+// returned. do is given the task's index, so it can keep its result in order.
+func forEach(tasks []task, jobs int, do func(i int, t task)) {
+	slots := make(chan struct{}, jobs)
+	var wg sync.WaitGroup
+	for i, t := range tasks {
+		wg.Add(1)
+		slots <- struct{}{}
+		go func() {
+			defer wg.Done()
+			defer func() { <-slots }()
+			do(i, t)
+		}()
+	}
+	wg.Wait()
 }
 
 // checkStagingRoot refuses a staging root that is not a folder or that

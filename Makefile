@@ -22,6 +22,7 @@
 #   make regress-p1-spinc the P1 corpus's default and unused compiles with Spin Tools' spinc against the goldens; the disagreement list (dist/p1-spinc) must equal testdata/p1/spinc-classes.txt
 #   make p1-refcover the coverage build of OpenSpin over every run of the P1 corpus -> per-line report of OpenSpin's lines in dist/p1-refcover (needs make p1-tools)
 #   make p1-coverage-check every unexecuted or partial OpenSpin line in dist/p1-refcover must be reviewed in coverage/openspin-reviewed.json; exit codes as coverage-check
+#   make openspin-handoff the OpenSpin regression package: the P1 corpus, its ledger, the checker p1gold -check for six platforms and tools/openspin-handoff/README.md -> dist/openspin-handoff-<version>.zip
 #   make lint       golangci-lint (same version as CI)
 #   make cross      CGO-off builds for the six release platforms -> dist/
 #   make clean      remove build and coverage outputs
@@ -105,7 +106,7 @@ export OPENSPIN OPENSPIN_GCOV OPENSPIN_SAN SPINC OPENSPIN_SRC SPIN_TOOLS_TGZ
 # One by default, so a run leaves the machine's other work its share.
 P1_PARALLEL ?= 1
 
-.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-dcr-ref regress-p1-spinc coverage coverage-check coverage-report coverage-compare language-coverage release-gate ref-extract lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check
+.PHONY: all build test regress regress-inproc release-linux regress-release regress-ref regress-diff regress-p1-ref regress-dcr-ref regress-p1-spinc coverage coverage-check coverage-report coverage-compare language-coverage release-gate ref-extract lint cross clean p1-tools p1-openspin p1-openspin-gcov p1-spinc p1-refcover p1-coverage-check openspin-handoff
 
 all: build
 
@@ -376,6 +377,9 @@ p1-openspin-gcov:
 	tools/p1-tools.sh openspin-gcov
 p1-spinc:
 	tools/p1-tools.sh spinc
+
+openspin-handoff:
+	tools/openspin-handoff.sh
 
 lint:
 	golangci-lint run ./...

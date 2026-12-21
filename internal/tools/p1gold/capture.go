@@ -136,26 +136,10 @@ func (p *capturer) sanitize(work string, args []string) result {
 // finding is refused, naming the location; a run with a no-golden marker is
 // expected to have one, and is listed for review when it does not.
 func (p *capturer) scanRun(a area, c p1corpus.Case, run p1corpus.Run, tally *scanTally) error {
-	args, err := p1run.OpenSpinArgs(run)
+	s, found, args, err := p.scanLeg(a, c, run)
 	if err != nil {
 		return err
 	}
-	stage, err := os.MkdirTemp(p.work, "san-")
-	if err != nil {
-		return err
-	}
-	defer func() { _ = os.RemoveAll(stage) }()
-	work, err := p1run.Stage(a.dir, a.m, c, run, stage)
-	if err != nil {
-		return err
-	}
-	res := p.sanitize(work, args)
-	if res.exit < 0 {
-		return fmt.Errorf("the sanitizer run of openspin %s did not end normally (exit %d) even run alone, so it has no report\n%s",
-			strings.Join(args, " "), res.exit, res.diagnostics(args))
-	}
-	found := parseReport(res.stdout, res.stderr)
-	s := summarize(found)
 	noGolden := run.NoGolden != 0
 	if s.varying && !noGolden {
 		var locs []string
@@ -170,6 +154,31 @@ func (p *capturer) scanRun(a area, c p1corpus.Case, run p1corpus.Run, tally *sca
 	return nil
 }
 
+// scanLeg puts run through the sanitizer build, in a staging copy of its own,
+// and returns what its report comes to, the findings, and the command line.
+func (p *capturer) scanLeg(a area, c p1corpus.Case, run p1corpus.Run) (legScan, []finding, []string, error) {
+	args, err := p1run.OpenSpinArgs(run)
+	if err != nil {
+		return legScan{}, nil, nil, err
+	}
+	stage, err := os.MkdirTemp(p.work, "san-")
+	if err != nil {
+		return legScan{}, nil, nil, err
+	}
+	defer func() { _ = os.RemoveAll(stage) }()
+	work, err := p1run.Stage(a.dir, a.m, c, run, stage)
+	if err != nil {
+		return legScan{}, nil, nil, err
+	}
+	res := p.sanitize(work, args)
+	if res.exit < 0 {
+		return legScan{}, nil, nil, fmt.Errorf("the sanitizer run of openspin %s did not end normally (exit %d) even run alone, so it has no report\n%s",
+			strings.Join(args, " "), res.exit, res.diagnostics(args))
+	}
+	found := parseReport(res.stdout, res.stderr)
+	return summarize(found), found, args, nil
+}
+
 // captureRun carries out run, which must have goldens, in a staging copy of
 // its own, and returns its outcome as its goldens. A default compile that
 // succeeds is also compiled for its eeprom image, which must be the one
@@ -179,6 +188,12 @@ func (p *capturer) captureRun(a area, c p1corpus.Case, run p1corpus.Run) (leg, e
 	if run.NoGolden != 0 {
 		return leg{}, fmt.Errorf("the run names entry %d of the committed ledger, so it has no golden and none is made", run.NoGolden)
 	}
+	return p.runLeg(a, c, run)
+}
+
+// runLeg carries out run as captureRun does, whether or not it has goldens,
+// and returns what its outcome makes by the capture rules.
+func (p *capturer) runLeg(a area, c p1corpus.Case, run p1corpus.Run) (leg, error) {
 	names, err := p1run.NamesOf(run, a.kind)
 	if err != nil {
 		return leg{}, err
