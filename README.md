@@ -69,7 +69,7 @@ The features of this implementation are:
 - A full P2 compiler (equivalent to PNut on Windows, and to PNut-TS) for all platforms, as one executable written in Go
 - A full P1 compiler, which writes the `.binary`, `.eeprom` and `.dat` images. [P1](P1.md) lists the places where it corrects OpenSpin's mistakes, and `-i` writes the P1 preprocessed source
 - Dead-code removal on both chips with one option, `-u`: it leaves out the methods, objects, variables and DAT regions the program never reaches, reports what it left out and how many hub bytes that freed, and never makes the image larger. A `{Spin2_Keep}` comment keeps what only something outside your source uses. Without `-u` removal does not run. [DeadCodeRemoval](DeadCodeRemoval.md) has the rules
-- Listing, object, binary, flash image and memory map output compatible with PNut v55, checked against PNut-TS 1.55.13 on 964 golden cases: its own regression corpus of 893, and 71 of ours for the names and forms of Spin2 and PASM2 that corpus does not show
+- Listing, object, binary, flash image and memory map output compatible with PNut, checked against PNut-TS on 964 golden cases: its own regression corpus of 893, and 71 of ours for the names and forms of Spin2 and PASM2 that corpus does not show
 - A command line tool with every option of `pnut-ts`, on one command line for both chips: a `.spin` file is compiled for P1, a `.spin2` file for P2, and `-p1` or `-p2` chooses instead ([CommandLine](CommandLine.md#choosing-the-chip)). `--openspin` reads the rest of the command line as OpenSpin does
 - A full featured light-weight [preprocessor](Preprocessor.md), and OpenSpin's own dialect on the P1
 - A persistent object cache that skips recompiling child objects whose inputs have not changed, including inputs further down the tree, such as an object your object uses, a file kept with `#include`, or a file embedded with `DAT ... FILE`. A warm cached build always equals a cold one
@@ -133,7 +133,7 @@ The folder goes beside PNut-TS's on each system, and you can keep both compilers
 
 ## Repository Configuration
 
-This project builds with Go 1.27 and `make`. To clone the repository, build the compiler and run the regression corpus, start with [BUILD-RUN](BUILD-RUN.md). There is also a dev container in `.devcontainer/`, with both and the tools the tests need. It is built from two files that we do not provide, and [BUILD-RUN](BUILD-RUN.md#the-dev-container) says where to get them and where to put them.
+This project builds with Go, at the version `go.mod` names, and `make`. To clone the repository, build the compiler and run the regression corpus, start with [BUILD-RUN](BUILD-RUN.md). There is also a dev container in `.devcontainer/`, with both and the tools the tests need. It is built from two files that we do not provide, and [BUILD-RUN](BUILD-RUN.md#the-dev-container) says where to get them and where to put them.
 
 ## How to Contribute
 
@@ -194,4 +194,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

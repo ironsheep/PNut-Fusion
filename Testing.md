@@ -49,7 +49,7 @@ Next you compile the same code with PNuts, then compare each file type to its `.
 ## Testing Steps
 
 1. Locate project source to be tested.
-2. Compile the project source on Windows with the headless PNut shell, **PNut_shell.bat**, which lives in your PNut install folder (v55 is the version PNuts matches):<br>non-debug: `PNut_shell.bat -c {filename}.spin2`<br>-OR-<br>with-debug: `PNut_shell.bat -cd {filename}.spin2`<br>Or compile it with PNut-TS, on any system:<br>non-debug: `pnut-ts -l -O {filename}.spin2`<br>-OR-<br>with-debug: `pnut-ts -l -O -d {filename}.spin2`
+2. Compile the project source on Windows with the headless PNut shell, **PNut_shell.bat**, which lives in your PNut install folder (use the PNut whose version is the last Spin2 version `pnuts -V` names):<br>non-debug: `PNut_shell.bat -c {filename}.spin2`<br>-OR-<br>with-debug: `PNut_shell.bat -cd {filename}.spin2`<br>Or compile it with PNut-TS, on any system:<br>non-debug: `pnut-ts -l -O {filename}.spin2`<br>-OR-<br>with-debug: `pnut-ts -l -O -d {filename}.spin2`
 3. Either one writes the `.obj`, `.bin` and `.lst` files next to the source.
 4. Rename these output files to their `.GOLD` counterparts (`.lst` to `.lst.GOLD`, and so on).
 5. Compile the same source with PNuts:<br>non-debug: `pnuts -l -O {filename}.spin2`<br>-OR-<br>with-debug: `pnuts -l -O -d {filename}.spin2`
@@ -103,7 +103,7 @@ We perform the same steps you did and inspect everything ourselves. If you found
 `make regress` is the run that certifies a build. It builds `dist/pnuts` with the release flags, then runs the P2 suites (964 cases), the three include cases, the P1 suite, the pruned-program leg and the DCR cases against that binary as it stands, as a user would run it.
 It runs the multi-error cases of both chips the same way ([below](#the-multi-error-areas)).
 
-The P2 cases come from two places, and `pnut-ts` made the goldens of both. 893 are the regression corpus of PNut-TS 1.55.13. The other 71 are ours, written for the names and forms of the language that corpus does not show: the 57 programs of [LANG-tests](testdata/p2/LANG-tests/README.md) compile, and the 14 of [LANG-EXCEPT-tests](testdata/p2/LANG-EXCEPT-tests/README.md) must be refused. Each folder's README says how to add a case.
+The P2 cases come from two places, and `pnut-ts` made the goldens of both. 893 are the regression corpus of PNut-TS, at the version `testdata/p2/REFERENCE` names. The other 71 are ours, written for the names and forms of the language that corpus does not show: the 57 programs of [LANG-tests](testdata/p2/LANG-tests/README.md) compile, and the 14 of [LANG-EXCEPT-tests](testdata/p2/LANG-EXCEPT-tests/README.md) must be refused. Each folder's README says how to add a case.
 
 `make regress-inproc` runs the same suites with the compiler called from the test process instead of the binary, which is faster and builds nothing, so it certifies nothing. `REGRESS_RUN` narrows either one, as `go test -run` does. The release gate does not use either: its third step builds the release's two Linux binaries from the committed tree and runs these suites against each (`make regress-release`).
 
@@ -359,4 +359,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

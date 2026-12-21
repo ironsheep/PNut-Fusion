@@ -86,7 +86,7 @@ These are in no figure.
 | P1 Error messages: Internal | OpenSpin's guard against a kind of block or variable it does not have. PNut-Fusion has no such place. |
 | P1 Error messages: Internal DAT file not found | A guard: every file the FILE lines name is read, and a missing one refused, before the DAT blocks are assembled. |
 | P1 Error messages: Symbol table is full | OpenSpin has the text and no code that prints it. |
-| P2 Instructions: CALLD, #address with an effect | The chip has CALLD D,#address with WC, WZ or WCZ. PNut v55 and pnut-ts 1.55.13 refuse it with "This effect is not allowed for this instruction", and PNut-Fusion refuses it as they do, so no expected output exists. |
+| P2 Instructions: CALLD, #address with an effect | The chip has CALLD D,#address with WC, WZ or WCZ. PNut-Fusion refuses it with "This effect is not allowed for this instruction", as PNut and PNut-TS do, so no expected output exists. |
 | P2 Error messages: DAT file not found \[…\] | A guard: the files of all FILE lines are looked for before the DAT blocks are assembled, and a missing one is refused there, with "(preload)" after this text. |
 | P2 Error messages: ERROR: couldn't find existing structure RCD#… | A guard: a structure's number is one the compiler gave it, and always has its record. |
 | P2 Error messages: ERROR\[INTERNAL\] file \[…\] missing from mid-pass list of data files | A guard: the file was entered in the list just before it is looked up there. |

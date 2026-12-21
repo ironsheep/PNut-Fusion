@@ -33,7 +33,7 @@ The programs the compiler writes are those of 0.4.2, for both chips. Every P2 me
 
 A regression case for every name and form of Spin and PASM on both chips, and readable names in the P1 listing.
 
-The programs the compiler writes are those of 0.4.1, for both chips, except under `--no-preprocess` on P2, and it takes the same options. A P1 program with a preprocessor error, such as a missing `#include`, is now refused. Both are below. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
+The programs the compiler writes are those of 0.4.1, for both chips, except under `--no-preprocess` on P2, and it takes the same options. A P1 program with a preprocessor error, such as a missing `#include`, is now refused. Both are below.
 
 ### Improvements
 
@@ -63,7 +63,7 @@ The programs the compiler writes are those of 0.4.1, for both chips, except unde
 
 Coverage of the Spin and PASM languages, beside coverage of the compiler's code.
 
-The compiler writes what 0.4.0 writes, for both chips, and takes the same options. The P2 output matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
+The compiler writes what 0.4.0 writes, for both chips, and takes the same options.
 
 ### For contributors
 
@@ -77,7 +77,7 @@ The compiler writes what 0.4.0 writes, for both chips, and takes the same option
 
 Several errors from one compile, with `--max-errors`, on both chips.
 
-Without `--max-errors` a compile reports its first error and stops, as before, and the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
+Without `--max-errors` a compile reports its first error and stops, as before, and the P2 output is unchanged.
 
 ### New Features
 
@@ -100,7 +100,7 @@ Without `--max-errors` a compile reports its first error and stops, as before, a
 
 Dead-code removal for both chips with one option, `-u`, and an executable that is now `pnuts`.
 
-Without `-u` the P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
+Without `-u` the P2 output is unchanged.
 
 ### New Features
 
@@ -131,7 +131,7 @@ Without `-u` the P2 output is unchanged. It matches PNut-TS 1.55.13, and the run
 
 A native Propeller 1 (Spin and PASM) compiler beside the Propeller 2 one, on one command line, with reports for both chips.
 
-The P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images are still PNut v55's.
+The P2 output is unchanged.
 
 ### New Features
 
@@ -173,7 +173,7 @@ The P2 output is unchanged. It matches PNut-TS 1.55.13, and the runtime images a
 
 A native Go compiler for the Parallax Propeller 2 (Spin2 and PASM2), built to produce the same output as PNut-TS.
 
-It reads the same options as `pnut-ts` and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics, for Spin2 versions v41 to v55, on Windows, macOS and Linux (x64 and arm64). It matches PNut-TS 1.55.13, and its runtime images are PNut v55's.
+It reads the same options as `pnut-ts` and writes the same `.bin`, `.obj`, `.lst`, `.flash` and `.map` files and the same diagnostics, for Spin2 versions v41 to v55, on Windows, macOS and Linux (x64 and arm64).
 Where it differs from `pnut-ts`, the full list is in [CommandLine.md](CommandLine.md#where-pnut-fusion-differs-from-pnut-ts).
 Propeller 1 (Spin1/PASM1) support is planned and is not part of this release.
 

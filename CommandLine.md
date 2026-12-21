@@ -49,7 +49,7 @@ Additional pages:
 
 ## Usage
 
-PNuts reads one command line for both chips. It takes 32 options: the 22 that PNut-TS 1.55.13 takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.5.0):
+PNuts reads one command line for both chips. It takes 32 options: the 22 that PNut-TS takes, read the same way apart from the differences listed [below](#where-pnut-fusion-differs-from-pnut-ts), eight more for the P1 images and the new reports, `--diagnostics`, which chooses how errors are written, and `--max-errors`, which chooses how many are reported. `-h` or `--help` shows them all (this is the help of v0.5.0):
 
 ```text
 
@@ -577,11 +577,11 @@ If your source names a Spin2 version with `{Spin2_vNN}`, the compiler accepts th
 
 ## Where PNut-Fusion differs from pnut-ts
 
-PNuts is built to give the same output as `pnut-ts`. These are the places where it deliberately does not. Each was measured on both compilers, `pnut-ts` at 1.55.13 (the level `testdata/p2/REFERENCE` states) and `pnuts` at this release. Paths in the quoted output are shortened.
+PNuts is built to give the same output as `pnut-ts`. These are the places where it deliberately does not. Each was measured on both compilers, `pnut-ts` at the version `testdata/p2/REFERENCE` names and `pnuts` at this release. Paths in the quoted output are shortened.
 
 ### How it presents itself
 
-| What | pnut-ts 1.55.13 | PNuts |
+| What | pnut-ts | PNuts |
 | --- | --- | --- |
 | Program name | `PNut-TS` and `pnut-ts` | `pnuts`, on every line the command writes about itself; started as its alias `pnut-fusion` it writes `pnut-fusion` there instead |
 | Help layout | the usage line is `PNut-TS: Usage: pnut-ts [options] filename` | the usage line is `pnuts: Usage: pnuts [options] filename`, after a blank line, and the text is always laid out for 80 columns, whatever your terminal's width |
@@ -618,7 +618,7 @@ There is no `ext dir` line because the four runtime images (interpreter, debugge
 
 The `-o` option names the binary outright: the name is a full file name and nothing is added to it. A relative name is counted from the source file's folder, not from the folder you run in; an absolute name is used as written.
 
-The folder of that name takes every file the build writes: the `.lst`, `.map`, `.obj` and `.flash` (on P1 the `.eeprom`), the `--doc` document and the `--archive` zip. Each keeps the name it takes from the source; only the binary takes the name `-o` gives. A name with no folder, such as `-o x.bin`, leaves everything beside the source, as before. The `-i` files are not build output, and stay beside each source they come from. `pnut-ts` 1.55.13 sends only the binary to that folder and writes the rest beside the source.
+The folder of that name takes every file the build writes: the `.lst`, `.map`, `.obj` and `.flash` (on P1 the `.eeprom`), the `--doc` document and the `--archive` zip. Each keeps the name it takes from the source; only the binary takes the name `-o` gives. A name with no folder, such as `-o x.bin`, leaves everything beside the source, as before. The `-i` files are not build output, and stay beside each source they come from. `pnut-ts` sends only the binary to that folder and writes the rest beside the source.
 
 For `src/top.spin2`, built from the folder above `src`:
 
@@ -794,4 +794,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

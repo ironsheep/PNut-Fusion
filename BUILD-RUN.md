@@ -37,7 +37,7 @@ Additional pages:
 
 ## Starting with this Repository
 
-You need Go 1.27 (the version `go.mod` names) and `make`. That is enough to build the compiler and to run `make regress`. `make test` uses Go's race detector, which on Linux and Windows also needs a C compiler such as `gcc`, and `make lint` needs `golangci-lint` v2.14.0. You only need a reference compiler for the targets marked below; the compiler itself is Go from end to end.
+You need Go, at the version `go.mod` names, and `make`. That is enough to build the compiler and to run `make regress`. `make test` uses Go's race detector, which on Linux and Windows also needs a C compiler such as `gcc`, and `make lint` needs `golangci-lint`, at the version `.devcontainer/Dockerfile` installs. You only need a reference compiler for the targets marked below; the compiler itself is Go from end to end.
 
 You can also work in our dev container, which has all of these and the reference compiler `pnut-ts`. Two of the files it is built from are not in this repository, and you supply them: see [The dev container](#the-dev-container).
 
@@ -123,7 +123,7 @@ The prune tool is not a make target and is not in a release package. From the to
 
 ## The dev container
 
-The folder `.devcontainer/` describes a dev container for VS Code. You don't need it, but it saves you installing the tools: it has Go 1.27, `make`, `g++`, `golangci-lint` v2.14.0, the Go debugger, and the reference compiler `pnut-ts` at `/usr/local/bin/pnut-ts`.
+The folder `.devcontainer/` describes a dev container for VS Code. You don't need it, but it saves you installing the tools: it has Go, `make`, `g++`, `golangci-lint`, the Go debugger, and the reference compiler `pnut-ts` at `/usr/local/bin/pnut-ts`.
 
 To use it you need Docker, and VS Code with the **Dev Containers** extension. The commands that build it are written for a Mac or Linux shell, so on Windows open the repository from WSL.
 
@@ -133,7 +133,7 @@ The image is built from two zip files that we do not provide. Put both in the `.
 
 | File | Where to get it | Where it goes |
 | --- | --- | --- |
-| **pnut-ts-linux-arm64-015513.zip** | the [PNut-TS releases](https://github.com/ironsheep/PNut-TS/releases), version 1.55.13 | `.devcontainer/`, with the name it has |
+| **pnut-ts-linux-arm64-{MMmmpp}.zip** | the [PNut-TS releases](https://github.com/ironsheep/PNut-TS/releases), the version `testdata/p2/REFERENCE` names | `.devcontainer/`, with the name it has |
 | **flexprop-linux-arm64-{version}.zip** | you make it: [FlexProp](https://github.com/totalspectrum/flexprop#building-from-source) has no Linux download | `.devcontainer/` |
 
 **PNut-TS** is the compiler that `make regress-ref` and the other targets marked `pnut-ts` compare against. It has to be the version that `testdata/p2/REFERENCE` names. If there are several zips, the image takes the newest.
@@ -141,12 +141,13 @@ The image is built from two zip files that we do not provide. Put both in the `.
 **FlexProp** gives you its `flexspin` compiler, to try a program on another compiler. No `make` target uses it. Build it on Linux as its page says, with `make install INSTALL=~/flexprop`, then zip the folder that makes:
 
 ```bash
-# the zip must hold the folder flexprop/, with bin/ and include/ in it
+# the zip must hold the folder flexprop/, with bin/ and include/ in it;
+# put the FlexProp version you built in its name
 cd ~
-zip -r flexprop-linux-arm64-7.6.1.zip flexprop/bin flexprop/include
+zip -r flexprop-linux-arm64-{version}.zip flexprop/bin flexprop/include
 ```
 
-The image is Debian 12, and it runs `flexspin` once while it builds. A `flexspin` you built on a newer Linux may not start there, and then the build stops.
+The image is the Debian release `.devcontainer/Dockerfile` names, and it runs `flexspin` once while it builds. A `flexspin` you built on a newer Linux may not start there, and then the build stops.
 
 If you don't want FlexProp, delete its section from your copy of **.devcontainer/Dockerfile**, from the line `# --- FlexProp CLI` to the line that starts `ENV PATH=`. Please leave that change out of your pull request.
 
@@ -181,7 +182,7 @@ The P1 targets compare against two tools that are not part of PNuts and are not 
 | Input | Where to get it | Where it goes |
 | --- | --- | --- |
 | OpenSpin source, at commit `d1991aa821179209cbd21396dfd1d88f226eb99d` | `https://github.com/parallaxinc/OpenSpin` | `ref-inputs/OpenSpin-master/` |
-| Spin Tools 0.58.1 for your machine: `spin-tools-0.58.1-linux-aarch64.tar.gz` or `spin-tools-0.58.1-linux-x86_64.tar.gz` | `https://github.com/maccasoft/spin-tools/releases/tag/0.58.1` | `ref-inputs/`, with the archive's own name |
+| Spin Tools for your machine, the release that `SPIN_TOOLS_TGZ` in the `Makefile` names: `spin-tools-{version}-linux-aarch64.tar.gz` or `spin-tools-{version}-linux-x86_64.tar.gz` | `https://github.com/maccasoft/spin-tools/releases` | `ref-inputs/`, with the archive's own name |
 
 The OpenSpin folder is checked against the checksum list `tools/p1ref/openspin-d1991aa.sha256`, and `make p1-tools` stops at the first file that is missing, extra or changed, so use exactly that commit. It copies the source to `dist/ref/openspin-src` and builds there, so your folder is never written to. A tool that is already built and newer than its inputs is left alone.
 
@@ -250,4 +251,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

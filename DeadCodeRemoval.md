@@ -576,4 +576,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

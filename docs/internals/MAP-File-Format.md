@@ -37,7 +37,7 @@ Additional pages:
 - [PNuts Reports](../../Reports.md) - the listing, the map, the interface document and the project archive, each with an example
 - [PNuts P1](../../P1.md) - what the P1 compiler does, and where it differs from OpenSpin
 
-**Status:** the format PNut-TS 1.55.8 introduced, written by PNuts byte for byte as PNut-TS 1.55.13 writes it, apart from the program name in the header. Maps written before 1.55.8 use different sections and columns. A P1 program gets the same map with the differences [listed below](#the-p1-map).
+**Status:** the format PNut-TS writes, written by PNuts byte for byte as PNut-TS writes it, apart from the program name in the header. Maps from earlier PNut-TS releases use different sections and columns. A P1 program gets the same map with the differences [listed below](#the-p1-map).
 
 ## Overview
 
@@ -1756,4 +1756,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

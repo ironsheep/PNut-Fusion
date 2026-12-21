@@ -35,7 +35,7 @@ Additional pages:
 - [P1](../P1.md) - what the P1 compiler does, and where we differ from OpenSpin
 - [Reports](../Reports.md) - the listing, the map, the interface document and the project archive
 
-Status: **the design as built for release 0.5.0, which ships the P2 compiler, the P1 compiler, dead-code removal for both, and a list of errors for each compile.** The P2 compiler follows the behaviour of PNut-TS 1.55.13, and the P1 compiler (Spin1/PASM1) that of OpenSpin 1.00.81, corrected where the [P1](../P1.md#where-pnut-fusion-differs-from-openspin) page says. Dead-code removal is one removal for both chips and replaces OpenSpin's unused method elimination under `-u`. The design rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
+Status: **the design as built for release 0.5.0, which ships the P2 compiler, the P1 compiler, dead-code removal for both, and a list of errors for each compile.** The P2 compiler follows the behaviour of PNut-TS, and the P1 compiler (Spin1/PASM1) that of OpenSpin 1.00.81, corrected where the [P1](../P1.md#where-pnut-fusion-differs-from-openspin) page says. Dead-code removal is one removal for both chips and replaces OpenSpin's unused method elimination under `-u`. The design rests on a study of how two existing Propeller compilers remove unused code: OpenSpin (`-u`) and Spin Tools ("remove unused methods").
 
 ## 1. Principles
 
@@ -433,7 +433,7 @@ The P1 port (OpenSpin) followed in release 0.2.0, reusing everything outside `p2
 
 ## 8. Command line
 
-There is one option table, in `internal/cli/cmdline`, and both chips read it. Its P2 options are those of pnut-ts 1.55.13, apart from the deliberate differences that [CommandLine.md](../CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists, and the P1 options are added to it as a union. [CommandLine.md](../CommandLine.md#options-on-each-chip) has the table of what each option does on each chip. Three rules shape it:
+There is one option table, in `internal/cli/cmdline`, and both chips read it. Its P2 options are those of pnut-ts, apart from the deliberate differences that [CommandLine.md](../CommandLine.md#where-pnut-fusion-differs-from-pnut-ts) lists, and the P1 options are added to it as a union. [CommandLine.md](../CommandLine.md#options-on-each-chip) has the table of what each option does on each chip. Three rules shape it:
 
 - **The chip is chosen before any option is read.** `internal/cli` takes `-p1`, `-p2` and `--openspin` out of the arguments first, wherever they stand, so none is ever an option's value, and then chooses by the file's extension. The option table then knows the chip, and an option that one chip cannot honour is refused on that chip, before anything is printed, with a message that names the chip it belongs to. Each option carries the chip it is refused on, so the refusal is data, not a check at each use.
 - **Where an OpenSpin letter collides with a pnut-ts letter, the pnut-ts meaning wins** and the OpenSpin feature gets a long-form name, or reuses the one pnut-ts has:
@@ -491,4 +491,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

@@ -39,7 +39,7 @@ Additional pages:
 
 ## At a glance
 
-| | PNuts | PNut-TS 1.55.13 | OpenSpin 1.00.81 |
+| | PNuts | PNut-TS | OpenSpin 1.00.81 |
 | --- | --- | --- | --- |
 | P1 (Spin, PASM) | yes | no | yes |
 | P2 (Spin2, PASM2) | yes | yes | no |
@@ -112,7 +112,7 @@ OpenSpin gets some things wrong: programs it refuses that are right, values it w
 
 These are real projects from our test suite. "Lines" counts the top file and every object it uses.
 
-**P2, beside PNut-TS 1.55.13:**
+**P2, beside PNut-TS:**
 
 | Project | Files | Lines | PNuts | PNut-TS | |
 | --- | --- | --- | --- | --- | --- |
@@ -159,4 +159,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion

@@ -12,7 +12,7 @@ A native, cross-platform compiler for the Parallax Propeller (P1 and P2), writte
 
 [![GitHub issues][Issues-shield]](https://github.com/ironsheep/PNut-Fusion/issues)
 
-On this page you'll learn what the PNut-Fusion (PNuts) preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. Spin2 source (`.spin2`) goes through the preprocessor described up to [Predefined Symbols](#predefined-symbols). It follows PNut-TS 1.55.13 rule for rule; every message and example in those sections was run on both `pnuts` and `pnut-ts` 1.55.13, and where they differ, the page says so. Spin source (`.spin`) goes through the P1 preprocessor, a different dialect (the one OpenSpin users know), which the last section describes.
+On this page you'll learn what the PNut-Fusion (PNuts) preprocessor does to your source before the compiler proper reads it: the options that reach it, each directive, how a `#define` value is substituted into your text, how includes and redefinitions behave, and the symbols it predefines. Spin2 source (`.spin2`) goes through the preprocessor described up to [Predefined Symbols](#predefined-symbols). It follows PNut-TS rule for rule; every message and example in those sections was run on both `pnuts` and `pnut-ts`, and where they differ, the page says so. Spin source (`.spin`) goes through the P1 preprocessor, a different dialect (the one OpenSpin users know), which the last section describes.
 
 ## Table of Contents
 
@@ -126,7 +126,7 @@ A presence-only symbol exists to be tested with `#ifdef`. A substituting symbol 
 | `__DATE__` | substituting | the date compilation of the file began, as `YYYY-MM-DD` |
 | `__TIME__` | substituting | the time compilation of the file began, as `HH:MM` |
 | `__FILE__` | substituting | the name of the file being preprocessed |
-| `__VERSION__` | substituting | the PNuts version, with no `v` (for example `0.2.0` in a release), where `pnut-ts` gives its own, `1.55.13` |
+| `__VERSION__` | substituting | the PNuts version, with no `v` (for example `0.2.0` in a release), where `pnut-ts` gives its own |
 
 Because `__VERSION__` is the PNuts version, source that tests it against a PNut-TS version number selects a different branch here. Test for `__PNUT_FUSION__` or `__PNUT_TS__` instead.
 
@@ -216,4 +216,4 @@ Follow these links for more information:
 
 [Issues-shield]: https://img.shields.io/github/issues/ironsheep/PNut-Fusion.svg
 
-[go-badge]: https://img.shields.io/badge/Go-v1.27-blue
+[go-badge]: https://img.shields.io/github/go-mod/go-version/ironsheep/PNut-Fusion
